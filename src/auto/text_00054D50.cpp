@@ -5,6 +5,24 @@
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+static __forceinline void set_vector(int* out, int x, int y, int z)
+{
+    out[0] = x;
+    out[1] = y;
+    out[2] = z;
+}
+static __forceinline float set_state_heading(int* state, float x, float z)
+{
+    float func_00047510(float, float);
+    *state = 13;
+    return func_00047510(x, z);
+}
+static __forceinline void sample_path(char* path, float* saved, float time, float* position, float* direction)
+{
+    void func_00048430(char*, float*, float*, float*, int, int);
+    *saved = time;
+    func_00048430(path, &time, position, direction, 0, 3);
+}
 
 struct GuardVec { float x, y, z; };
 __forceinline void guard_copy(GuardVec *to, const GuardVec *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
@@ -588,13 +606,13 @@ void func_000567A0(char* actor)
                 step = (frame - (float)(start + 9)) * D_001D5160 + D_001D515C;
             }
             if (step > D_001D4F88) step = D_001D4F88;
-            float* time = (float*)(state + 0x1f4);
-            *time = (float)(int)*time + step;
-            func_00048430(*(char**)(state + 0x60), time, position, direction, 0, 3);
+            *(float*)(state + 0x1f4) = (float)(int)*(float*)(state + 0x1f4) + step;
+            func_00048430(*(char**)(state + 0x60), (float*)(state + 0x1f4), position, direction, 0, 3);
             ((int*)direction)[1] = 0;
             func_0012EA60(direction);
             *(float*)(state + 0x158) = func_00047510(direction[0], direction[2]);
-            int pz = ((int*)position)[2], px = ((int*)position)[0], py = ((int*)position)[1];
+            int px = ((int*)position)[0], py = ((int*)position)[1], pz = ((int*)position)[2];
+            _ReadWriteBarrier();
             ((int*)(state + 0x138))[0] = px;
             ((int*)(state + 0x138))[1] = py;
             ((int*)(state + 0x138))[2] = pz;
@@ -628,9 +646,11 @@ void func_000567A0(char* actor)
         func_00048430(*(char**)(state + 0x60), &pathTime, position, direction, 0, 3);
         *(int*)(state + 0x98) = 13;
         *(float*)(state + 0x158) = func_00047510(direction[0], direction[2]);
-        ((int*)(state + 0x138))[0] = ((int*)position)[0];
-        ((int*)(state + 0x138))[1] = ((int*)position)[1];
-        ((int*)(state + 0x138))[2] = ((int*)position)[2];
+        int px = ((int*)position)[0], py = ((int*)position)[1], pz = ((int*)position)[2];
+        _ReadWriteBarrier();
+        ((int*)(state + 0x138))[0] = px;
+        ((int*)(state + 0x138))[1] = py;
+        ((int*)(state + 0x138))[2] = pz;
         *(int*)(state + 0x150) = 0;
         *(float*)(state + 0x154) = func_00131760() * *(float*)(state + 0x78) + *(float*)(state + 0x7c);
         unsigned* anim = *(unsigned**)(state + 0x48);
