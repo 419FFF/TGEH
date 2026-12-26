@@ -20,6 +20,9 @@ struct Mover_D2BC0 {
   char state; unsigned char timer; char pad106[0xa];
 };
 extern Mover_D2BC0 D_0031B090[3];
+extern int D_00318D44;
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 #pragma optimize("y", on)
 void _func_000D2040(void)
