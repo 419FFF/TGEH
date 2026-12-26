@@ -115,9 +115,8 @@ void func_0010B1BB(void)
   void __stdcall func_0010B145(int, int, int);
   void func_0010EB69(void);
   unsigned int func_0010C5C0(void);
-#define LATE ((int)init - (int)init)
   int init[12];
-  volatile int detail;
+  int detail;
   int *page = 0;
   int code, arg, status;
   unsigned int need;
@@ -126,42 +125,47 @@ void func_0010B1BB(void)
   HalRegisterShutdownNotification(&D_001E6770, 1);
   func_0010EB69();
   memset(init, 0, sizeof(init));
-  init[0] = 0x30;
-  D_0037C074 = func_0010D67B(2, 0, D_00010134, D_00010138, 0, init);
+  *(volatile int *)init = 0x30;
+  D_0037C074 = func_0010D67B(2, 0, *(volatile int *)&D_00010134, *(volatile int *)&D_00010138, 0, init);
   if (D_0037C074 == 0) {
-    code = 1;
-    arg = 1;
-    goto fail;
+    goto first;
   }
-  if (!(*(unsigned char *)&D_00010124 & 8) && func_0010B1AA((int)&D_001E62D8) < 0) {
+  if (!(*(volatile unsigned char *)&D_00010124 & 8) && func_0010B1AA((int)&D_001E62D8) < 0) {
     code = 1;
     arg = 2;
+    _ReadWriteBarrier();
 fail:
     func_0010B145(code, arg, detail);
     return;
   }
 next:
   if (!(*__imp__XboxHardwareInfo & 8)) {
+    if ((int)page & 1) _ReadWriteBarrier(); else _ReadWriteBarrier();
     status = __imp__IoCreateSymbolicLink(D_001E62C8, D_001E62D0);
     if (status < 0 && status != (int)0xc0000035) {
+first:
       code = 1;
+      _ReadWriteBarrier();
       arg = 1;
-      if (LATE) goto next;
+      if (LATE_ZERO(init)) goto next;
       goto fail;
     }
   }
-  if (!(*(unsigned char *)&D_00010124 & 0x18)) {
+  if (!(*(volatile unsigned char *)&D_00010124 & 0x18)) {
+    if ((int)page & 1) _ReadWriteBarrier(); else _ReadWriteBarrier();
     status = func_0010B0F0(D_00010118[2], (unsigned int)(D_00010118 + 3));
     if (status < 0) {
       if (status == (int)0xc000007f) {
         code = 2;
         arg = 0x54;
+        if (LATE_ZERO(init)) goto next;
         detail = 0x10;
       } else {
         code = 1;
         arg = 2;
+        if (LATE_ZERO(init)) goto next;
+        _ReadWriteBarrier();
       }
-      if (LATE) goto next;
       goto fail;
     }
   }
@@ -171,8 +175,9 @@ next:
   if (need < func_0010C5C0()) {
     code = 1;
     arg = 4;
+    _ReadWriteBarrier();
     detail = need;
-    if (LATE) goto next;
+    if (LATE_ZERO(init)) goto next;
     goto fail;
   }
   if (__imp__LaunchDataPage && *__imp__LaunchDataPage) {
@@ -186,7 +191,7 @@ next:
     *__imp__LaunchDataPage = 0;
     __imp__MmFreeContiguousMemory(page);
   }
-  if (LATE)
+  if (LATE_ZERO(init))
     goto next;
 }
 #pragma optimize("", on)
