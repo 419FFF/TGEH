@@ -28,7 +28,11 @@ static __forceinline float Clamp01(float v)
 #define EASE_S(k) { float v = t[k]; if (v > 1.0f) v = 1.0f; else if (v < 0.0f) v = 0.0f; t[k] = 1.0f - (1.0f - v) * (1.0f - v); }
 #define EASE_V(k) v = t[k]; if (v > 1.0f) v = 1.0f; else if (v < 0.0f) v = 0.0f; v = 1.0f - v; v = v * v; v = 1.0f - v; t[k] = v;
 #define EASE_C(k) if (t[k] > 1.0f) t[k] = 1.0f; else if (t[k] < 0.0f) t[k] = 0.0f; t[k] = 1.0f - (1.0f - t[k]) * (1.0f - t[k]);
-#define EASE_T(k) if (t[k] > 1.0f) t[k] = 1.0f; else if (t[k] < 0.0f) t[k] = 0.0f; t[k] = 1.0f - t[k]; t[k] *= t[k]; t[k] = 1.0f - t[k];
+#define EASE_T(k) { if (t[k] > 1.0f) t[k] = 1.0f; else if (t[k] < 0.0f) t[k] = 0.0f; float u = 1.0f - t[k]; u = u * u; t[k] = 1.0f - u; }
+struct LevelProgress {
+    unsigned short b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1, rest : 8;
+    char pad[0x2b2];
+};
 #define EASE_D(k) { double v = t[k]; if (v > 1.0f) v = 1.0f; else if (v < 0.0f) v = 0.0f; v = 1.0f - v; v = v * v; t[k] = 1.0f - v; }
 
 static __forceinline int LevelFlags(int level)
@@ -93,7 +97,7 @@ void func_00066C20(void)
   t[3] = t[2] - 0.1f;
   t[4] = t[3] - 0.1f;
   t[5] = t[4] - 0.1f;
-  EASE_D(0) EASE_D(1) EASE_D(2) EASE_D(3) EASE_D(4) EASE_D(5)
+  EASE_C(0) EASE_C(1) EASE_C(2) EASE_C(3) EASE_C(4) EASE_C(5)
   memset(state, 0, sizeof(state));
   state[0] = 1;
   state[1] = 1;
