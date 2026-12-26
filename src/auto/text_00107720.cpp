@@ -118,6 +118,9 @@ void func_00107BB0(void)
 
 void _func_00107BF0(short *param_1, int param_2) { extern int D_003251CC; extern char *D_0032519C; int *slot; if(*param_1 && !(*(unsigned char *)(*(int *)(*(int *)(param_1+2)+0x2c)+0x20)&1)){ slot=(int *)(D_0032519C+D_003251CC*36); ++D_003251CC; slot[0]=(int)param_1; slot[1]=*(int *)(param_1+2); slot[3]=param_2; } }
 
+struct Zone_00107C40 { char pad[0x44]; int type; float pos[3]; float size[3]; };
+struct Trigger_00107C40 { short active; unsigned short event; int object; int target; int pad[2]; Zone_00107C40 *zone; };
+
 void func_00107C40(unsigned int param_1, int param_2, int param_3)
 {
   extern unsigned int D_00325160, D_00325150, D_003251C4;
