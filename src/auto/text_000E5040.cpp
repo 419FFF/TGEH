@@ -27,7 +27,10 @@ static __inline void copyVecE5(float *dst, const Vec3E5 *src)
 
 #pragma optimize("", on)
 
-void func_000E5040(int a, int obj)
+/* Updates the owner's three items once per frame. An item in state 1 is launched from the owner's
+   bone matrix, state 2 flies along its path and grows, and state 3 drifts down and slows until its
+   timer runs out and it goes back to state 0. Every 3 seconds the owner's timer re-arms. */
+void func_000E5040(int trigger, int obj)
 {
     extern float D_001E461C;
     char _func_000E4FD0(int, int);
@@ -48,56 +51,56 @@ void func_000E5040(int a, int obj)
     int i;
 
     owner->timer -= D_001E461C;
-    if (owner->timer < 0.0f && _func_000E4FD0(a, obj))
+    if (owner->timer < 0.0f && _func_000E4FD0(trigger, obj))
         owner->timer = func_00131760() + 0.25f;
 
     for (i = 0; i != 3; i++) {
         EntE5 *item = &owner->items[i];
         switch (item->state) {
         case 1: {
-            struct Vec4E5 : Vec3E5 { float w; } p;
-            Vec3E5 q;
-            MtxE5 r;
-            int mp;
+            struct Vec4E5 : Vec3E5 { float w; } launch_pos;
+            Vec3E5 launch_dir;
+            MtxE5 launch_mtx;
+            int parent;
             item->f = 0.0f;
             item->timer = 3.0f;
             item->speed = 300.0f;
             item->scale = 0.02f;
             item->state = 2;
-            func_00048430(item->arg, &item->f, &p, &q, 0.0f, 3);
-            func_0012F120(&r);
-            scaleMatrixE5(&r, item->scale);
-            func_001100A0(*(int *)(owner->unkBA4 + 0x2c), &mp);
-            func_0012F7A0(&p, mp);
-            copyVecE5(&r.m[12], &p);
-            func_001105E0(*(int *)(item->obj + 0x2c), &r, 0);
+            func_00048430(item->arg, &item->f, &launch_pos, &launch_dir, 0.0f, 3);
+            func_0012F120(&launch_mtx);
+            scaleMatrixE5(&launch_mtx, item->scale);
+            func_001100A0(*(int *)(owner->unkBA4 + 0x2c), &parent);
+            func_0012F7A0(&launch_pos, parent);
+            copyVecE5(&launch_mtx.m[12], &launch_pos);
+            func_001105E0(*(int *)(item->obj + 0x2c), &launch_mtx, 0);
             func_00110000(*(int *)(item->obj + 0x2c));
             func_00110330(*(int *)(item->obj + 0x2c), 1);
         }
         case 2: {
-            MtxE5 s;
-            Vec3E5 u;
-            int mp2;
+            MtxE5 mtx;
+            Vec3E5 vel;
+            int parent2;
             item->speed += D_001E461C * 200.0f;
             item->scale += D_001E461C * 0.1f;
             if (item->scale > 0.1f)
                 item->scale = 0.1f;
-            func_00110060(*(int *)(item->obj + 0x2c), &s);
-            scaleMatrixE5(&s, item->scale);
-            func_00048430(item->arg, &item->f, &s.m[12], &u, item->speed, 3);
-            func_001100A0(*(int *)(owner->unkBA4 + 0x2c), &mp2);
-            func_0012F7A0(&s.m[12], mp2);
-            func_0012F610(&u, mp2);
-            func_001105E0(*(int *)(item->obj + 0x2c), &s, 0);
+            func_00110060(*(int *)(item->obj + 0x2c), &mtx);
+            scaleMatrixE5(&mtx, item->scale);
+            func_00048430(item->arg, &item->f, &mtx.m[12], &vel, item->speed, 3);
+            func_001100A0(*(int *)(owner->unkBA4 + 0x2c), &parent2);
+            func_0012F7A0(&mtx.m[12], parent2);
+            func_0012F610(&vel, parent2);
+            func_001105E0(*(int *)(item->obj + 0x2c), &mtx, 0);
             if (item->f > 1.7f) {
-                Vec3E5 w;
-                int mp3;
-                func_00048430(item->arg, &item->f, &s.m[12], &w, 0.0f, 3);
-                func_001100A0(*(int *)(owner->unkBA4 + 0x2c), &mp3);
-                func_0012F7A0(&s.m[12], mp3);
-                func_0012F610(&w, mp3);
-                w.y = 0.0f;
-                func_0012EB70(&item->v, &w);
+                Vec3E5 landing_dir;
+                int parent3;
+                func_00048430(item->arg, &item->f, &mtx.m[12], &landing_dir, 0.0f, 3);
+                func_001100A0(*(int *)(owner->unkBA4 + 0x2c), &parent3);
+                func_0012F7A0(&mtx.m[12], parent3);
+                func_0012F610(&landing_dir, parent3);
+                landing_dir.y = 0.0f;
+                func_0012EB70(&item->v, &landing_dir);
                 item->state = 3;
                 item->speed += owner->unkB80;
             }
