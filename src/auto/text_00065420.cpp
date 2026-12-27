@@ -97,7 +97,7 @@ void func_00065420(void)
 void func_00065550(void)
 {
     extern int keyframe_flag;
-    extern int *D_002F7720;
+    extern int *keyframe_target;
     extern int D_002F7730;
     void keyframe_path_update(void);
     void func_00110000(int);
@@ -114,7 +114,7 @@ void func_00065550(void)
     keyframe_path_update();
     keyframe_state = 3;
     keyframe_hold_timer = 1.0f;
-    func_00110000(D_002F7720[11]);
+    func_00110000(keyframe_target[11]);
     func_00110000(D_002F7730);
 }
 

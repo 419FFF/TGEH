@@ -45,7 +45,7 @@ void keyframe_path_update(void)
   extern float D_002F7724, D_002F7728, D_002F772C, D_002F76F0, D_002F76F4, D_002F76F8, D_001D27F0, D_001E3CA4;
   extern float D_001E3BEC, D_001D27EC, D_001D55BC, D_001D55B8, D_001E3BE0, D_001D31C8, D_001D55B4, D_001D55B0;
   extern float D_001D55AC, D_001D27B0, float_0_0;
-  extern int D_002F7720, D_002F7730;
+  extern int keyframe_target, D_002F7730;
   extern char D_001E3B48[], D_001E3C00[], D_001D5598[], D_002F76B0[];
   int func_001313C0(int);
   float func_00131250(float);
@@ -108,7 +108,7 @@ void keyframe_path_update(void)
     if (keyframe_hold_timer < float_0_0) {
       keyframe_state = 0;
       keyframe_time = 0.0f;
-      func_00110330(*(int *)(D_002F7720 + 0x2c), 1);
+      func_00110330(*(int *)(keyframe_target + 0x2c), 1);
     }
   } else if (keyframe_state == 0) {
     fv = 1.0f;
@@ -142,7 +142,7 @@ void keyframe_path_update(void)
   m1[13] = D_002F7704 - D_001D55AC;
   m1[12] = D_002F7700;
   m1[14] = D_002F7708 + 80.0f;
-  func_001105E0(*(int *)(D_002F7720 + 0x2c), m1, 0);
+  func_001105E0(*(int *)(keyframe_target + 0x2c), m1, 0);
   if (!((double)D_001D27B0 == (double)keyframe_time)) return;
   switch (keyframe_state) {
   case 0:
@@ -158,9 +158,9 @@ void keyframe_path_update(void)
   case 2:
     keyframe_flag = 0;
     keyframe_time = 0.0f;
-    func_001105E0(*(int *)(D_002F7720 + 0x2c), D_002F76B0, 0);
-    func_00110000(*(int *)(D_002F7720 + 0x2c));
-    func_00110330(*(int *)(D_002F7720 + 0x2c), 0);
+    func_001105E0(*(int *)(keyframe_target + 0x2c), D_002F76B0, 0);
+    func_00110000(*(int *)(keyframe_target + 0x2c));
+    func_00110330(*(int *)(keyframe_target + 0x2c), 0);
     break;
   }
 }
