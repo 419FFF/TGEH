@@ -6,7 +6,9 @@
 
 /* 11 functions from 0x0003F990 to 0x0004098B, found by Ghidra. */
 
-void func_0003F990(int param_1)
+// Tears down an actor: releases the resources and sound handles held in its
+// state block (at +0x110), runs the type-specific cleanup, then frees the block.
+void func_0003F990(int actor)
 {
   extern int D_00307CFC,D_00307D00,D_003080B0,g_player;
   extern char D_001D3BCC,D_001D3BE4;
@@ -22,78 +24,78 @@ void func_0003F990(int param_1)
   int func_00036970(...);
   int func_00036B00(...);
   int heap_free(...);
-  int *piVar1;
-  int iVar2;
-  undefined1 local_100 [256];
-  
-  piVar1 = *(int **)(param_1 + 0x110);
-  if (*piVar1 == 0x43) {
-    func_0002DF20(param_1);
+  int *state;
+  int sound;
+  char path[256];
+
+  state = *(int **)(actor + 0x110);
+  if (*state == 0x43) {
+    func_0002DF20(actor);
   }
-  func_000A1C00(piVar1[0x8e]);
-  func_000A1C00(piVar1[0x8f]);
-  func_000A1C00(piVar1[0x90]);
-  if (param_1 == D_00307CFC) {
-    func_000A1C00(piVar1[0x91]);
-    func_000A1C00(piVar1[0x94]);
-    func_000A1C00(piVar1[0x95]);
-    func_000A1C00(piVar1[0x96]);
-    func_000A1C00(piVar1[0x93]);
-    func_000A1C00(piVar1[0x92]);
+  func_000A1C00(state[0x8e]);
+  func_000A1C00(state[0x8f]);
+  func_000A1C00(state[0x90]);
+  if (actor == D_00307CFC) {
+    func_000A1C00(state[0x91]);
+    func_000A1C00(state[0x94]);
+    func_000A1C00(state[0x95]);
+    func_000A1C00(state[0x96]);
+    func_000A1C00(state[0x93]);
+    func_000A1C00(state[0x92]);
   }
-  func_000A1C00(piVar1[0x97]);
-  func_000A1C00(piVar1[0x98]);
-  func_000A1C00(piVar1[0x99]);
-  func_000A1C00(piVar1[0x9a]);
-  func_000A1C00(piVar1[0xac]);
-  func_000A1C00(piVar1[0xad]);
-  func_000A1C00(piVar1[0xae]);
-  func_000A1C00(piVar1[0xaf]);
-  func_000A1C00(piVar1[0xb0]);
-  func_000A1C00(piVar1[0xb1]);
-  func_000A1C00(piVar1[0xb2]);
-  func_000A1C00(piVar1[0xb3]);
-  func_000A1C00(piVar1[0xb4]);
-  func_000A1C00(piVar1[0xb5]);
-  func_000A1C00(piVar1[0xb6]);
-  func_000A1C00(piVar1[0xb7]);
-  func_000A1C00(piVar1[0x9d]);
-  func_000A1C00(piVar1[0x9e]);
-  func_000A1C00(piVar1[0x9f]);
-  func_000A1C00(piVar1[0xa0]);
-  func_000A1C00(piVar1[0xa1]);
-  func_000A1C00(piVar1[0xa2]);
-  func_000A1C00(piVar1[0xa3]);
-  func_000A1C00(piVar1[0xa4]);
-  if (param_1 == D_00307CFC) {
-    func_000A1C00(piVar1[0xa5]);
+  func_000A1C00(state[0x97]);
+  func_000A1C00(state[0x98]);
+  func_000A1C00(state[0x99]);
+  func_000A1C00(state[0x9a]);
+  func_000A1C00(state[0xac]);
+  func_000A1C00(state[0xad]);
+  func_000A1C00(state[0xae]);
+  func_000A1C00(state[0xaf]);
+  func_000A1C00(state[0xb0]);
+  func_000A1C00(state[0xb1]);
+  func_000A1C00(state[0xb2]);
+  func_000A1C00(state[0xb3]);
+  func_000A1C00(state[0xb4]);
+  func_000A1C00(state[0xb5]);
+  func_000A1C00(state[0xb6]);
+  func_000A1C00(state[0xb7]);
+  func_000A1C00(state[0x9d]);
+  func_000A1C00(state[0x9e]);
+  func_000A1C00(state[0x9f]);
+  func_000A1C00(state[0xa0]);
+  func_000A1C00(state[0xa1]);
+  func_000A1C00(state[0xa2]);
+  func_000A1C00(state[0xa3]);
+  func_000A1C00(state[0xa4]);
+  if (actor == D_00307CFC) {
+    func_000A1C00(state[0xa5]);
   }
-  if (param_1 == D_00307D00) {
-    func_000A1C00(piVar1[0xa6]);
-    func_000A1C00(piVar1[0xb8]);
+  if (actor == D_00307D00) {
+    func_000A1C00(state[0xa6]);
+    func_000A1C00(state[0xb8]);
   }
-  if (param_1 == D_003080B0) {
-    func_000A1C00(piVar1[0xa8]);
-    func_000A1C00(piVar1[0xa9]);
-    func_000A1C00(piVar1[0xaa]);
-    func_000A1C00(piVar1[0xab]);
+  if (actor == D_003080B0) {
+    func_000A1C00(state[0xa8]);
+    func_000A1C00(state[0xa9]);
+    func_000A1C00(state[0xaa]);
+    func_000A1C00(state[0xab]);
   }
   func_00089320(0,1);
-  func_0013E469(local_100,&D_001D3BCC,*(undefined4 *)(g_player + 0xc),&D_001D3BE4);
-  iVar2 = func_00103210(local_100);
-  if (iVar2 != 0) {
-    func_00102E80(iVar2);
+  func_0013E469(path,&D_001D3BCC,*(undefined4 *)(g_player + 0xc),&D_001D3BE4);
+  sound = func_00103210(path);
+  if (sound != 0) {
+    func_00102E80(sound);
   }
   if ((D_00313B54 == 5) || (D_00313B54 == 9)) {
-    iVar2 = *(int *)(param_1 + 0x110);
-    func_001160B0(*(undefined4 *)(iVar2 + 0x208));
-    func_00110760(*(undefined4 *)(iVar2 + 0x20c));
+    sound = *(int *)(actor + 0x110);
+    func_001160B0(*(undefined4 *)(sound + 0x208));
+    func_00110760(*(undefined4 *)(sound + 0x20c));
   }
-  piVar1 = *(int **)(param_1 + 0x110);
-  if (piVar1 != (int *)0x0) {
-    switch(*piVar1) { case 0x15: func_00036970(param_1,piVar1);break; case 0x17:func_00036B00(param_1,piVar1);break; }
-    heap_free(*(undefined4 *)(param_1 + 0x110));
-    *(undefined4 *)(param_1 + 0x110) = 0;
+  state = *(int **)(actor + 0x110);
+  if (state != (int *)0x0) {
+    switch(*state) { case 0x15: func_00036970(actor,state);break; case 0x17:func_00036B00(actor,state);break; }
+    heap_free(*(undefined4 *)(actor + 0x110));
+    *(undefined4 *)(actor + 0x110) = 0;
   }
   return;
 }
