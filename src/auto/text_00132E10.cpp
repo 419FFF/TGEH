@@ -39,6 +39,9 @@ signed char _func_00132F90(signed char index) { extern signed char _D_001E82AC[]
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
+/* Uploads the scene's lights to the GPU constant registers for the object at arg: up to 4
+   directional lights (type 1) and 4 point lights (type 2) that are in range, each as a direction
+   or position in the object's space, then zeroes the unused slots. Returns the number of lights. */
 int scene_lights_upload(float *arg)
 {
     extern float float_1_0, _D_00331CCC[], _D_00331CD0[];
@@ -50,58 +53,58 @@ int scene_lights_upload(float *arg)
     void __fastcall _func_0014CB30(int, float *);
     void __fastcall _func_0014CB90(int, float *);
     void __fastcall _func_0014CD20(int, float *, int);
-    struct { float b[4]; float c[4]; float a[16]; } L;
-    unsigned int n, m, i;
-    int *p;
-    char *q;
+    struct { float dir[4]; float pos[4]; float mtx[16]; } buf;
+    unsigned int dir_count, pt_count, i;
+    int *obj;
+    char *light;
     int r;
 
-    _func_00137D40(L.a);
-    _func_0014CB30(0x75, L.a);
-    n = 0;
-    m = 0;
+    _func_00137D40(buf.mtx);
+    _func_0014CB30(0x75, buf.mtx);
+    dir_count = 0;
+    pt_count = 0;
     for (i = 0; i < 8; i++) {
-        p = _func_00137C40(i);
-        if (p) {
-            switch (*p) {
+        obj = _func_00137C40(i);
+        if (obj) {
+            switch (*obj) {
             case 2:
-                q = _func_00137C30(i);
-                if (m < 4) {
-                    vec3_world_to_local(L.c, (float *)(q + 0x34), arg);
-                    _func_0014CB30(0x7e + m, L.c);
-                    _func_0014CB30(0x82 + m, (float *)(q + 4));
-                    m++;
-                    _D_00331CCC[m] = (float)((double)float_1_0 / (double)*(float *)(q + 0x5c));
+                light = _func_00137C30(i);
+                if (pt_count < 4) {
+                    vec3_world_to_local(buf.pos, (float *)(light + 0x34), arg);
+                    _func_0014CB30(0x7e + pt_count, buf.pos);
+                    _func_0014CB30(0x82 + pt_count, (float *)(light + 4));
+                    pt_count++;
+                    _D_00331CCC[pt_count] = (float)((double)float_1_0 / (double)*(float *)(light + 0x5c));
                 }
                 break;
             case 1:
-                q = _func_00137C30(i);
-                if (n < 4) {
-                    _func_0012F670(L.b, (float *)(q + 0x40), arg);
-                    *(int *)&L.b[3] = 0;
-                    _func_0014CB30(0x76 + n, L.b);
-                    _func_0014CB30(0x7a + n, (float *)(q + 4));
-                    n++;
+                light = _func_00137C30(i);
+                if (dir_count < 4) {
+                    _func_0012F670(buf.dir, (float *)(light + 0x40), arg);
+                    *(int *)&buf.dir[3] = 0;
+                    _func_0014CB30(0x76 + dir_count, buf.dir);
+                    _func_0014CB30(0x7a + dir_count, (float *)(light + 4));
+                    dir_count++;
                 }
                 break;
             }
         }
     }
-    if (m) _func_0014CB30(0x86, _D_00331CD0);
-    memset(L.a, 0, 64);
-    r = 4 - n;
+    if (pt_count) _func_0014CB30(0x86, _D_00331CD0);
+    memset(buf.mtx, 0, 64);
+    r = 4 - dir_count;
     if (r != 0) {
-        if (r == 1) _func_0014CB30(0x7a + n, L.a);
-        else if (r == 4) _func_0014CB90(0x7a + n, L.a);
-        else _func_0014CD20(0x7a + n, L.a, r * 4);
+        if (r == 1) _func_0014CB30(0x7a + dir_count, buf.mtx);
+        else if (r == 4) _func_0014CB90(0x7a + dir_count, buf.mtx);
+        else _func_0014CD20(0x7a + dir_count, buf.mtx, r * 4);
     }
-    r = 4 - m;
+    r = 4 - pt_count;
     if (r != 0) {
-        if (r == 1) _func_0014CB30(0x82 + n, L.a);
-        else if (r == 4) _func_0014CB90(0x82 + n, L.a);
-        else _func_0014CD20(0x82 + n, L.a, r * 4);
+        if (r == 1) _func_0014CB30(0x82 + dir_count, buf.mtx);
+        else if (r == 4) _func_0014CB90(0x82 + dir_count, buf.mtx);
+        else _func_0014CD20(0x82 + dir_count, buf.mtx, r * 4);
     }
-    return m + n;
+    return pt_count + dir_count;
 }
 
 static __declspec(noinline) void func_00133150(int *data)
