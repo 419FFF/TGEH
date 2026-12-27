@@ -396,7 +396,10 @@ void func_0002D720(int param_1)
 
 #pragma optimize("", on)
 #pragma optimize("ty", on)
-void func_0002D7B0(int param_1, char param_2)
+// Enters the stage state for actor: resets its state block, loads its sound bank
+// from the stage's bank name and starts the optional fade-in. Does nothing unless
+// the actor is in state 0x15 and its state block isn't already in state 0x43.
+void func_0002D7B0(int actor, char with_fade)
 {
   extern int func_0002D720(...);
   extern int func_0006F7F0(...);
@@ -424,51 +427,52 @@ void func_0002D7B0(int param_1, char param_2)
   extern int D_001D3BE4;
   extern int D_001D3BCC;
   struct State { int words[0x118]; };
-  char local[256];
-  int *obj = *(int **)(param_1 + 0x110);
-  int i;
-  if (*(char *)(param_1 + 0x15) == 0x15 && *obj != 0x43) {
-    if (*obj == 0x3f)
-      func_0002D720(param_1);
-    *(char *)(obj + 0x6b) = 0;
-    func_00110330(obj[0x84], 0);
+  char name[256];
+  int *state = *(int **)(actor + 0x110);
+  int node;
+  int sound;
+  if (*(char *)(actor + 0x15) == 0x15 && *state != 0x43) {
+    if (*state == 0x3f)
+      func_0002D720(actor);
+    *(char *)(state + 0x6b) = 0;
+    func_00110330(state[0x84], 0);
     func_0006F7F0(2, 0x3e19999a);
-    *(State *)&D_002ED780 = *(State *)obj;
-    D_002EDBF0 = func_000A2310(param_1 + 0x64);
-    D_002EDBE0 = *(unsigned short *)(**(int **)(*(int *)(param_1 + 0x84) + 0x10) + 0x18);
-    D_002EDBE4 = *(unsigned short *)(**(int **)(*(int *)(param_1 + 0x84) + 0x10) + 0x1a);
-    D_002EDBE8 = *(int *)(**(int **)(*(int *)(param_1 + 0x84) + 0x10) + 0x1c);
-    D_002EDBF4 = *(int *)(**(int **)(*(int *)(param_1 + 0x84) + 0x10) + 0x10) == 2;
-    i = *(int *)(param_1 + 0x2c);
-    if (*(unsigned char *)(i + 0x22) == D_003268B0) {
-      obj[0xc5] = *(int *)(i + 0x124);
+    *(State *)&D_002ED780 = *(State *)state;
+    D_002EDBF0 = func_000A2310(actor + 0x64);
+    D_002EDBE0 = *(unsigned short *)(**(int **)(*(int *)(actor + 0x84) + 0x10) + 0x18);
+    D_002EDBE4 = *(unsigned short *)(**(int **)(*(int *)(actor + 0x84) + 0x10) + 0x1a);
+    D_002EDBE8 = *(int *)(**(int **)(*(int *)(actor + 0x84) + 0x10) + 0x1c);
+    D_002EDBF4 = *(int *)(**(int **)(*(int *)(actor + 0x84) + 0x10) + 0x10) == 2;
+    node = *(int *)(actor + 0x2c);
+    if (*(unsigned char *)(node + 0x22) == D_003268B0) {
+      state[0xc5] = *(int *)(node + 0x124);
     } else {
       int *p;
-      for (p = *(int **)(i + 0x28); p; p = (int *)p[3]) {
+      for (p = *(int **)(node + 0x28); p; p = (int *)p[3]) {
         if (!(*((unsigned char *)p + 6) & 8) && *(unsigned char *)(*p + 0x22) == D_003268B0) {
-          obj[0xc5] = *(int *)(*p + 0x124);
+          state[0xc5] = *(int *)(*p + 0x124);
           break;
         }
       }
     }
-    func_0009C1F0(*(int *)(param_1 + 0x2c), 0);
+    func_0009C1F0(*(int *)(actor + 0x2c), 0);
     D_002EDBF5 = func_00089430();
     func_00089320(0, 1);
-    func_0013E469(local, &D_001D3BCC, *(int *)(D_00307DF8 + 0xc), &D_001D3BE4);
-    i = func_00103210(local);
-    if (i)
-      func_00102E80(i);
-    func_00099EB0(param_1 + 0x170);
-    func_00088A50(*(int *)(param_1 + 0x2c), 0x3f800000, 1);
-    obj[0xc4] = *obj;
-    *obj = 0x43;
-    if (param_2) {
-      func_000120B0(param_1 + 0x150, 0xbf800000, 0, 1);
-      func_00110330(*(int *)(param_1 + 0x2c), 0);
+    func_0013E469(name, &D_001D3BCC, *(int *)(D_00307DF8 + 0xc), &D_001D3BE4);
+    sound = func_00103210(name);
+    if (sound)
+      func_00102E80(sound);
+    func_00099EB0(actor + 0x170);
+    func_00088A50(*(int *)(actor + 0x2c), 0x3f800000, 1);
+    state[0xc4] = *state;
+    *state = 0x43;
+    if (with_fade) {
+      func_000120B0(actor + 0x150, 0xbf800000, 0, 1);
+      func_00110330(*(int *)(actor + 0x2c), 0);
     }
-    *(char *)(param_1 + 0x14) = 0;
+    *(char *)(actor + 0x14) = 0;
     D_00307D6C = 1;
-    obj[0xc6] = 0;
+    state[0xc6] = 0;
   }
 }
 
