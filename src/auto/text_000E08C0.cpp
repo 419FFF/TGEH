@@ -1,6 +1,8 @@
 /* 9 functions from 0x000E08C0 to 0x000E132D, found by Ghidra. */
 #include "common.h"
 
+/* Draws the results table: four labelled rows (Spouts, Rocker, Times, Pipes) with one
+   value cell per column, each taken from its own table. */
 void func_000E08C0(void)
 {
     extern int D_00313AB8, D_0031FDE8[], D_0031FD00[];
