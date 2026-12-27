@@ -190,7 +190,7 @@ void _func_000F49D0(char *, int);
 void _func_0009BF40(S_000F4C90_Obj *);
 void _func_00012D60(S_000F4C90_Obj *, int);
 void _func_000F8FA0(S_000F4C90_Obj *);
-void _func_0002FD50(S_000F4C90_Obj *);
+void actor_update_ik_targets(S_000F4C90_Obj *);
 void _func_0009A160(void);
 void _func_0009A0D0(int);
 void _func_00044FA0(S_000F4C90_Obj *);
@@ -516,7 +516,7 @@ void _func_000F4C90(void)
     case 7:
         _D_00324858 = 0.0f;
         if (_func_000F8580(g_player->unk_0x2C) && _func_000A24B0(&g_player->unk_0x64)) {
-            _func_0002FD50(g_player);
+            actor_update_ik_targets(g_player);
             _D_00324848 = 5;
         }
         mode = 1;

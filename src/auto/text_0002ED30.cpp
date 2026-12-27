@@ -601,7 +601,7 @@ void func_0002FAB0(char *obj)
 }
 
 #pragma optimize("y", on)
-void func_0002FD50(int param_1)
+void actor_update_ik_targets(int param_1)
 {
   int object_get_property(...);
   extern char D_001D3DE0;

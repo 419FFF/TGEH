@@ -357,7 +357,7 @@ void func_000F49D0(int name, char activate)
   void func_00110480(int, F4Frame *, int);
   void func_0011BED0(void);
   void func_0009BF40(F4Object *);
-  void func_0002FD50(F4Object *);
+  void actor_update_ik_targets(F4Object *);
   int func_000F9C00(F4Object *, char *);
   void func_000FA750(int);
   __declspec(align(16)) float matrix[16];
@@ -404,7 +404,7 @@ void func_000F49D0(int name, char activate)
     func_0009BF40(g_player);
     func_00012D60(g_player, 0x15);
     func_0011BED0();
-    func_0002FD50(g_player);
+    actor_update_ik_targets(g_player);
   } else {
     func_00012D60(g_player, 0x15);
   }

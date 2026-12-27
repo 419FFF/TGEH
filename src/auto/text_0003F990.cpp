@@ -223,7 +223,7 @@ void func_00040390(int param_1)
   int func_00116820(...);
   extern char D_002EEAA2, D_002EEAA3, D_002EEAA4;
   int func_0003FC90(...);
-  int func_0002FD50(...);
+  int actor_update_ik_targets(...);
   int func_0006B5A0(...);
   int func_0013E469(...);
   int func_0009C590(...);
@@ -283,7 +283,7 @@ void func_00040390(int param_1)
   *(char *)((char *)o + 0x1a0) = 0;
   *(char *)((char *)o + 0x1a1) = 0;
   func_0003FC90(param_1, o);
-  func_0002FD50(param_1);
+  actor_update_ik_targets(param_1);
   o[0x47] = 0;
   o[0x48] = 0x49742400;
   for (t = 0; t < 4; t++)

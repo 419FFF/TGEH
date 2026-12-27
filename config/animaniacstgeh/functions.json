@@ -562106,6 +562106,7 @@
   "D_003252D4": "_tls_index",
   "func_00017A20": "enemy_ai_update",
   "func_00018EB0": "enemy_watch_update",
+  "func_0002FD50": "actor_update_ik_targets",
   "func_00047960": "enemy_sense_player",
   "func_0004D210": "chase_enemy_can_reach_player",
   "func_0004D320": "chase_enemy_update",
