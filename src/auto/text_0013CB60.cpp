@@ -343,10 +343,13 @@ static __declspec(noinline) void func_0013D500(unsigned int *order, unsigned sho
   memcpy(tris, sorted, size);
   heap_free(sorted);
 }
-static __declspec(noinline) void remap_mesh_bones(int self, unsigned char *buf)
+/* Merges the two bone groups of a mesh: bones they share come first, in matching order, so each
+   group's bone list lines up. Then rewrites the bone indices of the vertices in buf (4 per vertex)
+   to the new order. */
+static __declspec(noinline) void remap_mesh_bones(int mesh_addr, unsigned char *buf)
 {
     struct BoneGroup { int faceCount; unsigned int boneCount; unsigned char bones[48]; };
-    struct Mesh { char unk0[0x24]; BoneGroup *groups; char unk28[0x20]; unsigned short verts; } *mesh = (Mesh *)self;
+    struct Mesh { char unk0[0x24]; BoneGroup *groups; char unk28[0x20]; unsigned short verts; } *mesh = (Mesh *)mesh_addr;
     unsigned char usedA[48];
     unsigned char usedB[48];
     unsigned char map[64];
