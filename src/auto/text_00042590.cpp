@@ -9,7 +9,7 @@ void func_000696A0(void *, float, void *, int);
 char func_0008F2E0(void);
 void func_0008F200(int, void *);
 void func_000303F0(int, int *); void func_00040990(int, int *); void func_00030790(int, int *); void func_000307D0(int, int *);
-void func_000326E0(int, int *); void func_00030F10(int, int *); void func_000327D0(int, int *); void func_000328C0(int, int *);
+void func_000326E0(int, int *); void func_00030F10(int, int *); void func_000327D0(int, int *); void fall_update_airborne(int, int *);
 void func_00032DB0(int, int *); void func_00033000(int, int *); void func_00033D50(int, int *); void func_00033E10(int, int *);
 void func_00034730(int, int *); void func_00034E50(int, int *); void func_00036300(int, int *); void func_00036370(int, int *);
 void func_00036820(int, int *); void func_00042150(int, int *); void func_000369B0(int, int *); void func_00036B40(int, int *);
@@ -123,7 +123,7 @@ void _func_00042590(int a)
     case 4: func_000326E0(a, s); s[0] = 5;
     case 5: func_00030F10(a, s); break;
     case 10: func_000327D0(a, s); s[0] = 0xb;
-    case 11: func_000328C0(a, s); break;
+    case 11: fall_update_airborne(a, s); break;
     case 14: func_00032DB0(a, s); s[0] = 0xf;
     case 15: func_00033000(a, s); break;
     case 12: func_00033D50(a, s); s[0] = 0xd;
