@@ -5,6 +5,9 @@
 /* 6 functions from 0x0008D870 to 0x0008E776, found by Ghidra. */
 
 #pragma optimize("y", on)
+/* Draws the particle grids (up to 12 active ones) as small quads, each cell
+   placed in the camera's rotated frame, and adds the drawn counts to the
+   running particle totals. */
 void func_0008D870()
 {
     struct Point { float x, y; };
