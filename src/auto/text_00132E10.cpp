@@ -223,66 +223,68 @@ static __declspec(noinline) void func_00133490(S33860 *p)
   p->indices[3] = D_00331D80;
 }
 
-/* Picks the vertex's four biggest blend weights and scales them to add up to 1. */
-void func_001334F0(S33860 *p)
+// Picks the vertex's four biggest blend weights and scales them to add up to 1.
+// Vertices with no weight table fall back to func_00133490; slots still empty
+// after the search (index 0x41) take the default weights and bones.
+void func_001334F0(S33860 *vtx)
 {
   extern float *D_00331C88;
-  if (!(p->f18 & 0x40000))
+  if (!(vtx->f18 & 0x40000))
     return;
-  float *weights = D_00331C88;
-  if (!weights) {
-    func_00133490(p);
+  float *blend_weights = D_00331C88;
+  if (!blend_weights) {
+    func_00133490(vtx);
     return;
   }
-  p->indices[0] = 0x41;
-  p->indices[1] = 0x41;
-  p->indices[2] = 0x41;
-  p->indices[3] = 0x41;
-  for (unsigned int i = 0; i < p->f28; i++) {
-    if (weights[i] != 0.0f) {
-      if (func_00133430((int *)weights, i, p->indices[0]) > 0) {
-        p->indices[3] = p->indices[2];
-        p->indices[2] = p->indices[1];
-        p->indices[1] = p->indices[0];
-        p->indices[0] = i;
+  vtx->indices[0] = 0x41;
+  vtx->indices[1] = 0x41;
+  vtx->indices[2] = 0x41;
+  vtx->indices[3] = 0x41;
+  for (unsigned int i = 0; i < vtx->f28; i++) {
+    if (blend_weights[i] != 0.0f) {
+      if (func_00133430((int *)blend_weights, i, vtx->indices[0]) > 0) {
+        vtx->indices[3] = vtx->indices[2];
+        vtx->indices[2] = vtx->indices[1];
+        vtx->indices[1] = vtx->indices[0];
+        vtx->indices[0] = i;
       }
-      else if (func_00133430((int *)weights, i, p->indices[1]) > 0) {
-        p->indices[3] = p->indices[2];
-        p->indices[2] = p->indices[1];
-        p->indices[1] = i;
+      else if (func_00133430((int *)blend_weights, i, vtx->indices[1]) > 0) {
+        vtx->indices[3] = vtx->indices[2];
+        vtx->indices[2] = vtx->indices[1];
+        vtx->indices[1] = i;
       }
-      else if (func_00133430((int *)weights, i, p->indices[2]) > 0) {
-        p->indices[3] = p->indices[2];
-        p->indices[2] = i;
+      else if (func_00133430((int *)blend_weights, i, vtx->indices[2]) > 0) {
+        vtx->indices[3] = vtx->indices[2];
+        vtx->indices[2] = i;
       }
-      else if (func_00133430((int *)weights, i, p->indices[3]) > 0) {
-        p->indices[3] = i;
+      else if (func_00133430((int *)blend_weights, i, vtx->indices[3]) > 0) {
+        vtx->indices[3] = i;
       }
     }
   }
-  if (p->indices[0] == 0x41) {
-    p->weights[0] = D_001E82DC;
-    p->weights[1] = D_00331D68;
-    p->weights[2] = D_00331D6C;
-    p->weights[3] = D_00331D70;
-    p->indices[0] = D_00331D74;
-    p->indices[1] = D_00331D78;
-    p->indices[2] = D_00331D7C;
-    p->indices[3] = D_00331D80;
+  if (vtx->indices[0] == 0x41) {
+    vtx->weights[0] = D_001E82DC;
+    vtx->weights[1] = D_00331D68;
+    vtx->weights[2] = D_00331D6C;
+    vtx->weights[3] = D_00331D70;
+    vtx->indices[0] = D_00331D74;
+    vtx->indices[1] = D_00331D78;
+    vtx->indices[2] = D_00331D7C;
+    vtx->indices[3] = D_00331D80;
     return;
   }
-  p->weights[0] = p->indices[0] == 0x41 ? 0.0f : weights[p->indices[0]];
-  p->weights[1] = p->indices[1] == 0x41 ? 0.0f : weights[p->indices[1]];
-  p->weights[2] = p->indices[2] == 0x41 ? 0.0f : weights[p->indices[2]];
-  p->weights[3] = p->indices[3] == 0x41 ? 0.0f : weights[p->indices[3]];
-  float scale = 1.0f / (p->weights[3] + p->weights[2] + p->weights[1] + p->weights[0]);
-  p->weights[0] *= scale;
-  p->weights[1] *= scale;
-  p->weights[2] *= scale;
-  p->weights[3] *= scale;
-  if (p->indices[1] == 0x41) p->indices[1] = p->indices[0];
-  if (p->indices[2] == 0x41) p->indices[2] = p->indices[1];
-  if (p->indices[3] == 0x41) p->indices[3] = p->indices[2];
+  vtx->weights[0] = vtx->indices[0] == 0x41 ? 0.0f : blend_weights[vtx->indices[0]];
+  vtx->weights[1] = vtx->indices[1] == 0x41 ? 0.0f : blend_weights[vtx->indices[1]];
+  vtx->weights[2] = vtx->indices[2] == 0x41 ? 0.0f : blend_weights[vtx->indices[2]];
+  vtx->weights[3] = vtx->indices[3] == 0x41 ? 0.0f : blend_weights[vtx->indices[3]];
+  float scale = 1.0f / (vtx->weights[3] + vtx->weights[2] + vtx->weights[1] + vtx->weights[0]);
+  vtx->weights[0] *= scale;
+  vtx->weights[1] *= scale;
+  vtx->weights[2] *= scale;
+  vtx->weights[3] *= scale;
+  if (vtx->indices[1] == 0x41) vtx->indices[1] = vtx->indices[0];
+  if (vtx->indices[2] == 0x41) vtx->indices[2] = vtx->indices[1];
+  if (vtx->indices[3] == 0x41) vtx->indices[3] = vtx->indices[2];
 }
 
 static __declspec(noinline) void func_001336F0(int *s)
