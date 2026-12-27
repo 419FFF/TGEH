@@ -474,7 +474,7 @@ static undefined4 D_002EB5B0;
 static undefined4 D_002EB5B4;
 
 #pragma optimize("y", on)
-void func_00017A20(int param_1)
+void enemy_ai_update(int param_1)
 {
   int func_00115100(...);
   extern char D_001D29E4[];
