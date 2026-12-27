@@ -98,13 +98,15 @@ static inline void goat_vec3_set(GoatVec3 *v, float x, float y, float z)
 
 static inline bool float_equal(float a, float b) { return a == b; }
 
+/* one step of a timed sequence: state 0..8 (see func_000BD6E0), its timers and the
+   four object handles (h18..h24) it starts animations on */
 struct S_BD6E0 {
-    int a0;
-    int a4;
+    int a0;     /* object passed to func_000F8FA0 when the sequence ends */
+    int a4;     /* passed to func_000BD3B0 each frame */
     int state;
-    float f0c;
-    float f10;
-    float f14;
+    float f0c;  /* step timer */
+    float f10;  /* progress, compared against D_001D31C8 / D_001D31CC */
+    float f14;  /* speed factor */
     int h18;
     int h1c;
     int h20;
