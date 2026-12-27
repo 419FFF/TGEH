@@ -208,7 +208,10 @@ void func_0007C3F0(float scale, unsigned int color, int a, int b) {
 
 void func_0007C4C0(int p) { extern int D_002FA71C; extern char D_002FA900; extern int D_002FA918; extern unsigned int D_001E4618; int i=0; char *q=&D_002FA900; while(i<D_002FA71C) { if(D_002FA918==p) { float f=1.0f/(float)D_001E4618; *(float*)(q+0xc)=f+f; return; } ++i; q+=0x1c; } }
 
-void _func_0007C520(int *p, void *q)
+// Builds a 10x10 mesh into *mesh: random jittered vertex positions, the
+// matching normals and a constant colour and texture set, then configures
+// the emitter q with its fixed parameters.
+void _func_0007C520(int *mesh, void *emitter)
 {
   int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...);
@@ -216,40 +219,40 @@ void _func_0007C520(int *p, void *q)
   extern float _D_001D27EC, _D_001D4270, _D_001D2BB4, float_1_0, _D_001D5D00;
   unsigned int i;
 
-  *p = mesh_alloc(10, 10, 1, 4, 1);
+  *mesh = mesh_alloc(10, 10, 1, 4, 1);
   for (i = 0; i < 120; i += 12) {
-    *(float *)(*(int *)(*p + 4) + i) = func_00131760() - _D_001D27EC;
-    *(float *)(*(int *)(*p + 4) + i + 4) = func_00131760() - _D_001D27EC;
-    *(float *)(*(int *)(*p + 4) + i + 8) = func_00131760() - _D_001D27EC;
-    func_0012EA60((void *)(*(int *)(*p + 4) + i));
-    *(float *)(*(int *)(*p + 4) + i) = func_00131760() * *(float *)(*(int *)(*p + 4) + i) * _D_001D4270;
-    *(float *)(*(int *)(*p + 4) + i + 4) = func_00131760() * *(float *)(*(int *)(*p + 4) + i + 4) * _D_001D4270;
-    *(float *)(*(int *)(*p + 4) + i + 8) = func_00131760() * *(float *)(*(int *)(*p + 4) + i + 8) * _D_001D4270;
+    *(float *)(*(int *)(*mesh + 4) + i) = func_00131760() - _D_001D27EC;
+    *(float *)(*(int *)(*mesh + 4) + i + 4) = func_00131760() - _D_001D27EC;
+    *(float *)(*(int *)(*mesh + 4) + i + 8) = func_00131760() - _D_001D27EC;
+    func_0012EA60((void *)(*(int *)(*mesh + 4) + i));
+    *(float *)(*(int *)(*mesh + 4) + i) = func_00131760() * *(float *)(*(int *)(*mesh + 4) + i) * _D_001D4270;
+    *(float *)(*(int *)(*mesh + 4) + i + 4) = func_00131760() * *(float *)(*(int *)(*mesh + 4) + i + 4) * _D_001D4270;
+    *(float *)(*(int *)(*mesh + 4) + i + 8) = func_00131760() * *(float *)(*(int *)(*mesh + 4) + i + 8) * _D_001D4270;
   }
   for (i = 0; i < 120; i += 12) {
-    *(float *)(*(int *)(*p + 12) + i) = -(*(float *)(*(int *)(*p + 4) + i) * 0.02f);
-    *(float *)(*(int *)(*p + 12) + i + 4) = float_1_0 - func_00131760() * 2;
-    *(float *)(*(int *)(*p + 12) + i + 8) = -(*(float *)(*(int *)(*p + 4) + i + 8) * 0.02f);
+    *(float *)(*(int *)(*mesh + 12) + i) = -(*(float *)(*(int *)(*mesh + 4) + i) * 0.02f);
+    *(float *)(*(int *)(*mesh + 12) + i + 4) = float_1_0 - func_00131760() * 2;
+    *(float *)(*(int *)(*mesh + 12) + i + 8) = -(*(float *)(*(int *)(*mesh + 4) + i + 8) * 0.02f);
   }
-  *(unsigned int *)(*(int *)(*p + 20)) = 0x3f800000;
-  *(unsigned int *)(*(int *)(*p + 20) + 4) = 0x3f800000;
-  *(unsigned int *)(*(int *)(*p + 20) + 8) = 0x3f800000;
-  *(unsigned int *)(*(int *)(*p + 20) + 12) = 0x3f800000;
+  *(unsigned int *)(*(int *)(*mesh + 20)) = 0x3f800000;
+  *(unsigned int *)(*(int *)(*mesh + 20) + 4) = 0x3f800000;
+  *(unsigned int *)(*(int *)(*mesh + 20) + 8) = 0x3f800000;
+  *(unsigned int *)(*(int *)(*mesh + 20) + 12) = 0x3f800000;
   for (i = 0; i < 32; i += 8) {
-    *(float *)(*(int *)(*p + 28) + i) = func_00131760() * _D_001D5D00 + 70.0f;
-    *(float *)(*(int *)(*p + 28) + i + 4) = *(float *)(*(int *)(*p + 28) + i);
+    *(float *)(*(int *)(*mesh + 28) + i) = func_00131760() * _D_001D5D00 + 70.0f;
+    *(float *)(*(int *)(*mesh + 28) + i + 4) = *(float *)(*(int *)(*mesh + 28) + i);
   }
-  *(unsigned int *)(*(int *)(*p + 36)) = 0;
-  *(unsigned int *)(*(int *)(*p + 36) + 4) = 0;
-  *(unsigned int *)(*(int *)(*p + 36) + 8) = 0x3f800000;
-  *(unsigned int *)(*(int *)(*p + 36) + 12) = 0x3f800000;
-  func_0011CDF0(q);
-  func_0011CE10(q, 0);
-  func_0011CE20(q, 0);
-  func_0011CE30(q, 0x42fa0000, 0x42fa0000);
-  func_0011CE50(q, 0, 0xbeb33333, 0xbeb33333, 0xbdcccccd);
-  func_0011CF30(q, 0xc3480000, 0xc3480000);
-  func_0011CFC0(q, 0x41700000);
+  *(unsigned int *)(*(int *)(*mesh + 36)) = 0;
+  *(unsigned int *)(*(int *)(*mesh + 36) + 4) = 0;
+  *(unsigned int *)(*(int *)(*mesh + 36) + 8) = 0x3f800000;
+  *(unsigned int *)(*(int *)(*mesh + 36) + 12) = 0x3f800000;
+  func_0011CDF0(emitter);
+  func_0011CE10(emitter, 0);
+  func_0011CE20(emitter, 0);
+  func_0011CE30(emitter, 0x42fa0000, 0x42fa0000);
+  func_0011CE50(emitter, 0, 0xbeb33333, 0xbeb33333, 0xbdcccccd);
+  func_0011CF30(emitter, 0xc3480000, 0xc3480000);
+  func_0011CFC0(emitter, 0x41700000);
 }
 #pragma optimize("", on)
 
