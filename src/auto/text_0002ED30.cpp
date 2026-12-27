@@ -862,7 +862,10 @@ void func_00030790(int param_1, int param_2)
   return;
 }
 
-void func_000307D0(int param_1, int *param_2)
+// Per-frame movement update of the player: the pad's shoulder button and the stick feed the
+// movement state (state[0]), and a timer in state[0xc4] that runs past 0.2 lets the state change.
+// Then a ground query under the player fills in the ground and the matrix kept in globals.
+void func_000307D0(int player, int *state)
 {
     struct Button { float value; int unk4[3]; short pressed; short unk12; int unk14; };
     struct Pad { int unk0[4]; Button *buttons; };
@@ -908,21 +911,21 @@ void func_000307D0(int param_1, int *param_2)
         func_000F9C00(g_player, &D_001D3E34);
     stick.x = (*(Pad **)&D_00307D08)->buttons[D_00313B34].value;
     stick.z = (*(Pad **)&D_00307D08)->buttons[D_00313AD0].value;
-    *(float *)&param_2[0xc4] += D_001E461C;
-    if (*(float *)&param_2[0xc4] > 0.2f) {
-        if (!anim_is_playing(param_1 + 0x64) || stick.x != 0.0f || stick.z != 0.0f) {
-            param_2[0] = 2;
-            param_2[0x27] = 0;
+    *(float *)&state[0xc4] += D_001E461C;
+    if (*(float *)&state[0xc4] > 0.2f) {
+        if (!anim_is_playing(player + 0x64) || stick.x != 0.0f || stick.z != 0.0f) {
+            state[0] = 2;
+            state[0x27] = 0;
             func_0002D450(&D_001D3E28);
         }
         if ((*(Pad **)&D_00307D08)->buttons[D_00313AF8].pressed) {
-            param_2[0] = 4;
-            *(float *)&param_2[0x104] = 1.0f;
-            *((char *)param_2 + 0x346) = 0;
-            *((char *)param_2 + 0x347) = 0;
+            state[0] = 4;
+            *(float *)&state[0x104] = 1.0f;
+            *((char *)state + 0x346) = 0;
+            *((char *)state + 0x347) = 0;
         }
         if ((*(Pad **)&D_00307D08)->buttons[D_00313A68].pressed)
-            param_2[0] = 0x18;
+            state[0] = 0x18;
     }
     memset(&query, 0, sizeof(query));
     query.flags = 0x19;
@@ -930,9 +933,9 @@ void func_000307D0(int param_1, int *param_2)
     query.height = 30.0f;
     query.x = D_002EE848 * 0.4f + 5.0f;
     query.z = D_002EE850 * 0.4f + 5.0f;
-    func_0006D7A0(param_1, param_2 + 4, &query);
+    func_0006D7A0(player, state + 4, &query);
     if (!(query.result & 0x102))
-        param_2[0] = 2;
+        state[0] = 2;
     D_003080FC = query.groundEC;
     D_00307DD8 = query.groundE8;
     *(Matrix *)&D_003080B8 = query.matrix;
