@@ -359,33 +359,36 @@ static __declspec(noinline) void _func_00121AD0(int a, int b, int c, unsigned in
     D_0032F730 = 1;
 }
 
-char func_00121B50(short *out, float *in, int a, float scale)
+/* Transforms the 8 corners of a box (3 floats each, from `corners`) and, for each of the 52
+   vertices in D_001E7D70, writes the scaled minimum dot product with the transformed corners
+   as a short into `coords`. Returns 0 if a value is above the upper limit, else 1. */
+char func_00121B50(short *coords, float *corners, int matrixSet, float scale)
 {
   extern float D_001E7D70[], D_001DF668, D_001DF664;
   int func_0012F730(float *, float *, int);
   short func_001313C0(float);
   float m[8][4];
-  float best, d;
+  float minDot, dot;
   int i;
   unsigned int off;
   for (i = 0; i < 8; i++) {
-    func_0012F730(m[i], in, a);
-    in += 3;
+    func_0012F730(m[i], corners, matrixSet);
+    corners += 3;
   }
   for (off = 0; off < 0x138; off += 12) {
     float x = *(float *)((char *)D_001E7D70 + off);
     float y = *(float *)((char *)D_001E7D70 + off + 4);
     float z = *(float *)((char *)D_001E7D70 + off + 8);
-    best = 3.402823466e+38f;
+    minDot = 3.402823466e+38f;
     for (i = 0; i < 8; i++) {
-      d = m[i][2] * z + m[i][1] * y + m[i][0] * x;
-      if (d < best) best = d;
+      dot = m[i][2] * z + m[i][1] * y + m[i][0] * x;
+      if (dot < minDot) minDot = dot;
     }
-    best = best * scale;
-    if (best > D_001DF668) return 0;
-    if (best < D_001DF664) best = -32767.0f;
-    *out = func_001313C0(best);
-    out++;
+    minDot = minDot * scale;
+    if (minDot > D_001DF668) return 0;
+    if (minDot < D_001DF664) minDot = -32767.0f;
+    *coords = func_001313C0(minDot);
+    coords++;
   }
   return 1;
 }
