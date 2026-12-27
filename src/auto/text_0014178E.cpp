@@ -500,6 +500,9 @@ static __forceinline int IsRethrow(int **info)
 }
 
 #define CALL_CATCH_BLOCK(handler, rec, rn, context, info, depth, marker) _func_001421B7(rec, rn, context, info, handler, depth, marker)
+// C++ exception helper (CRT frame handler): runs the try body of a function that has
+// try/catch or objects to destroy, unwinds to the matching catch state when an exception
+// comes in, restores the saved exception state, and runs the cleanup actions.
 static __declspec(noinline) int _func_001421B7(int *pExcept, int *pRN, int context, int *pFuncInfo, int handler, int depth, int marker)
 {
   extern int *_func_00142880(...);
