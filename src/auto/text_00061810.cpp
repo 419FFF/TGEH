@@ -5,6 +5,9 @@
 static int D_002EF474;
 
 #pragma optimize("y", on)
+// Moves the free camera from the pad each frame: one stick turns it, the other
+// moves it forward and sideways across its matrix. A press of the last pad
+// button also copies the camera's matrix onto the player's model.
 void _func_00061810(void)
 {
   struct Input { float value; char pad4[0xC]; short pressed; char pad12[6]; };
@@ -20,51 +23,51 @@ void _func_00061810(void)
   void func_0012F610(Vec3 *, void *), func_00130DD0(void *, void *, Vec3 *, float);
   void func_001105E0(void *, void *, int), func_0012F0F0(void *);
   void func_00110420(void *, int), func_00110480(int, void *, int), func_00110000(void *), func_000F8FA0(int);
-  __declspec(align(16)) float m[4][4];
+  __declspec(align(16)) float camMatrix[4][4];
   Vec3 axis;
 
   func_00060980();
   func_00060AA0();
-  float turn = -((Pads *)D_00307D08)->inputs[D_00313AC4].value;
-  float pitch = ((Pads *)D_00307D08)->inputs[D_00313A90].value;
-  if (turn > -0.15f && turn < 0.15f) turn = 0.0f;
-  if (pitch > -0.15f && pitch < 0.15f) pitch = 0.0f;
-  turn *= 0.05f;
-  pitch *= 0.05f;
+  float yawIn = -((Pads *)D_00307D08)->inputs[D_00313AC4].value;
+  float pitchIn = ((Pads *)D_00307D08)->inputs[D_00313A90].value;
+  if (yawIn > -0.15f && yawIn < 0.15f) yawIn = 0.0f;
+  if (pitchIn > -0.15f && pitchIn < 0.15f) pitchIn = 0.0f;
+  yawIn *= 0.05f;
+  pitchIn *= 0.05f;
   float strafe = ((Pads *)D_00307D08)->inputs[D_00313B34].value;
   float walk = ((Pads *)D_00307D08)->inputs[D_00313AD0].value;
   if (strafe > -0.15f && strafe < 0.15f) strafe = 0.0f;
   if (walk > -0.15f && walk < 0.15f) walk = 0.0f;
   strafe *= 25.0f;
   walk *= 25.0f;
-  func_00110060(D_00313B60, m);
-  D_002EF408 += turn;
-  D_002EF40C += pitch;
-  float px = m[0][0] * strafe + D_002EF410;
-  D_002EF410 = px + m[2][0] * walk;
-  float py = m[0][1] * strafe + D_002EF414;
-  D_002EF414 = py + m[2][1] * walk;
-  float pz = m[0][2] * strafe + D_002EF418;
-  D_002EF418 = pz + m[2][2] * walk;
-  func_0012F120(m);
-  func_0012FE20(m, 0.0f, D_002EF40C, 0.0f);
+  func_00110060(D_00313B60, camMatrix);
+  D_002EF408 += yawIn;
+  D_002EF40C += pitchIn;
+  float px = camMatrix[0][0] * strafe + D_002EF410;
+  D_002EF410 = px + camMatrix[2][0] * walk;
+  float py = camMatrix[0][1] * strafe + D_002EF414;
+  D_002EF414 = py + camMatrix[2][1] * walk;
+  float pz = camMatrix[0][2] * strafe + D_002EF418;
+  D_002EF418 = pz + camMatrix[2][2] * walk;
+  func_0012F120(camMatrix);
+  func_0012FE20(camMatrix, 0.0f, D_002EF40C, 0.0f);
   axis.x = -1.0f;
   axis.y = 0.0f;
   axis.z = 0.0f;
-  func_0012F610(&axis, m);
-  func_00130DD0(m[0], m[0], &axis, D_002EF408);
-  func_00130DD0(m[1], m[1], &axis, D_002EF408);
-  func_00130DD0(m[2], m[2], &axis, D_002EF408);
-  m[3][0] = D_002EF410;
-  m[3][1] = D_002EF414;
-  m[3][2] = D_002EF418;
-  func_001105E0((void *)D_00313B60, m, 1);
+  func_0012F610(&axis, camMatrix);
+  func_00130DD0(camMatrix[0], camMatrix[0], &axis, D_002EF408);
+  func_00130DD0(camMatrix[1], camMatrix[1], &axis, D_002EF408);
+  func_00130DD0(camMatrix[2], camMatrix[2], &axis, D_002EF408);
+  camMatrix[3][0] = D_002EF410;
+  camMatrix[3][1] = D_002EF414;
+  camMatrix[3][2] = D_002EF418;
+  func_001105E0((void *)D_00313B60, camMatrix, 1);
   if (((Pads *)D_00307D08)->inputs[D_00313A6C].pressed != 0) {
-    func_0012F0F0(m);
+    func_0012F0F0(camMatrix);
     if (((Scene *)D_00307DF8)->model->next)
       func_00110420(((Scene *)D_00307DF8)->model, ((Scene *)D_00307DF8)->model->next->unk0);
     func_00110480(((Scene *)D_00313B60)->model->unk0, ((Scene *)D_00307DF8)->model, 8);
-    func_001105E0(((Scene *)D_00307DF8)->model, m, 1);
+    func_001105E0(((Scene *)D_00307DF8)->model, camMatrix, 1);
     func_00110000(((Scene *)D_00307DF8)->model);
     func_000F8FA0(D_00307DF8);
   }
