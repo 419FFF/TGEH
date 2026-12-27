@@ -7,7 +7,7 @@ extern "C" void _ReadWriteBarrier(void);
 extern "C" void _WriteBarrier(void);
 #pragma intrinsic(_WriteBarrier)
 
-extern float _D_001D27B0, _D_00329234, float_0_0, _D_001D6F38;
+extern float float_1_0, _D_00329234, float_0_0, _D_001D6F38;
 extern float g_vertex_x, _D_0033273C, _D_00332740;
 float _func_0012EA60(float *);
 void _func_00137A20(void);
@@ -59,9 +59,9 @@ static __declspec(noinline) void _func_0008C970(float rate, float threshold, cha
 {
   TrailNode *first = head->node;
   float t = 0.0f;
-  float sx = (_D_001D27B0 - _D_00329234) * first->pos.x + _D_00329234 * head->pos.x;
-  float sy = (_D_001D27B0 - _D_00329234) * first->pos.y + _D_00329234 * head->pos.y;
-  float sz = (_D_001D27B0 - _D_00329234) * first->pos.z + _D_00329234 * head->pos.z;
+  float sx = (float_1_0 - _D_00329234) * first->pos.x + _D_00329234 * head->pos.x;
+  float sy = (float_1_0 - _D_00329234) * first->pos.y + _D_00329234 * head->pos.y;
+  float sz = (float_1_0 - _D_00329234) * first->pos.z + _D_00329234 * head->pos.z;
   if (threshold > float_0_0) {
     float d[3];
     float dz = head->pos.z - first->pos.z;
@@ -144,7 +144,7 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
     if (life < 2)
       continue;
     if (life > 0)
-      inv = _D_001D27B0 / (float)life;
+      inv = float_1_0 / (float)life;
     width = self->width;
     z = p->pos.z;
     y = p->pos.y;
@@ -172,7 +172,7 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
       v.y = a.x - b.x;
       v.z = 0.0f;
       {
-        float s = _D_001D27B0 / func_00131220(v.y * v.y + v.x * v.x);
+        float s = float_1_0 / func_00131220(v.y * v.y + v.x * v.x);
         v.x *= s;
         v.y *= s;
       }

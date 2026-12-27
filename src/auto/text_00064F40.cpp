@@ -48,7 +48,7 @@ void _func_00064F40(void)
   extern float float_0_1, D_001D55C0, D_002F7700, D_002F7704, D_002F7708;
   extern float D_002F7724, D_002F7728, D_002F772C, D_002F76F0, D_002F76F4, D_002F76F8, D_001D27F0, D_001E3CA4;
   extern float D_001E3BEC, D_001D27EC, D_001D55BC, D_001D55B8, D_001E3BE0, D_001D31C8, D_001D55B4, D_001D55B0;
-  extern float D_001D55AC, D_001D27B0, float_0_0;
+  extern float D_001D55AC, float_1_0, float_0_0;
   extern int keyframe_target, keyframe_node;
   extern char D_001E3B48[], D_001E3C00[], D_001D5598[], D_002F76B0[];
   int func_001313C0(int);
@@ -80,7 +80,7 @@ void _func_00064F40(void)
   } else {
     if (keyframe_state == 0 || keyframe_state == 2) {
       keyframe_time += D_001D55C0;
-      if (keyframe_time > D_001D27B0) keyframe_time = 1.0f;
+      if (keyframe_time > float_1_0) keyframe_time = 1.0f;
       blend = keyframe_time * 4.0f;
       seg = func_001313C0(*(int *)&blend);
       seg_clamped = seg + 1;
@@ -101,10 +101,10 @@ void _func_00064F40(void)
       D_002F76F8 = (hi[8] - lo[8]) * blend + lo[8];
     } else {
       keyframe_time += D_001D55C0;
-      if (keyframe_time > D_001D27B0) keyframe_time = 1.0f;
-      float t = (func_00131250((keyframe_time + D_001D27B0) * D_001D27F0) + D_001D27B0) * D_001D27EC;
+      if (keyframe_time > float_1_0) keyframe_time = 1.0f;
+      float t = (func_00131250((keyframe_time + float_1_0) * D_001D27F0) + float_1_0) * D_001D27EC;
       D_002F7708 = (D_001E3CA4 - D_001E3BEC) * t + D_001E3BEC;
-      D_002F772C = (func_00131250(keyframe_time * 3.14159265f - D_001D55BC) + D_001D27B0) * D_001D27EC * D_001D55B8 + D_001E3BE0;
+      D_002F772C = (func_00131250(keyframe_time * 3.14159265f - D_001D55BC) + float_1_0) * D_001D27EC * D_001D55B8 + D_001E3BE0;
     }
   }
   if (keyframe_state == 3) {
@@ -119,11 +119,11 @@ void _func_00064F40(void)
   } else if (keyframe_state == 2) {
     blend = 0.0f;
   } else {
-    blend = (D_001D27B0 - keyframe_time) * D_001D31C8 - D_001D55B4;
+    blend = (float_1_0 - keyframe_time) * D_001D31C8 - D_001D55B4;
     if (blend <= float_0_0) {
       blend = 0.0f;
     } else {
-      blend = func_00131230(blend * 1.57079506f + D_001D55B0) + D_001D27B0;
+      blend = func_00131230(blend * 1.57079506f + D_001D55B0) + float_1_0;
     }
   }
   pos[0] = *(float *)(keyframe_node + 0xc0);
@@ -147,7 +147,7 @@ void _func_00064F40(void)
   xf[12] = D_002F7700;
   xf[14] = D_002F7708 + 80.0f;
   func_001105E0(*(int *)(keyframe_target + 0x2c), xf, 0);
-  if (!((double)D_001D27B0 == (double)keyframe_time)) return;
+  if (!((double)float_1_0 == (double)keyframe_time)) return;
   switch (keyframe_state) {
   case 0:
     keyframe_state = 1;

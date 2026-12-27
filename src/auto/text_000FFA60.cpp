@@ -453,7 +453,7 @@ void func_001009B0(int a0) {
     D_00324D28 = a0;
 }
 
-void func_001009C0(char p) { extern char D_001E5EC8; extern float D_00324D30,D_001D4F8C,float_0_0,D_001D27B0; if(D_001E5EC8){ float v = D_00324D30; if(p){v-=D_001D4F8C;D_00324D30=v;if(v<float_0_0)D_00324D30=0.0f;}else{v+=D_001D4F8C;D_00324D30=v;if(v>D_001D27B0)D_00324D30=1.0f;}}}
+void func_001009C0(char p) { extern char D_001E5EC8; extern float D_00324D30,D_001D4F8C,float_0_0,float_1_0; if(D_001E5EC8){ float v = D_00324D30; if(p){v-=D_001D4F8C;D_00324D30=v;if(v<float_0_0)D_00324D30=0.0f;}else{v+=D_001D4F8C;D_00324D30=v;if(v>float_1_0)D_00324D30=1.0f;}}}
 
 void func_00100A20(undefined4 param_1)
 {

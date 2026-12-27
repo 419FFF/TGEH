@@ -12,7 +12,7 @@ extern void func_0012ECA0(void *, float);
 extern float vec3_length(void *);
 extern void func_0005D5D0(int *);
 extern bool _func_0005D690(int *p, int q);
-extern float _D_001D27B0;
+extern float float_1_0;
 
 extern float _D_001D2BC0;
 extern float _D_002EEE80;

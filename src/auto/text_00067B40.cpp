@@ -91,7 +91,7 @@ int func_00067E30(void){extern int D_002F7EF0; extern unsigned char D_002F7E50[]
 void func_00067E60(int p, int i)
 {
   extern unsigned char D_001E5ECA, D_002F7EF8;
-  extern float D_00324D04, D_00324D14, D_00324D30, D_001D27B0;
+  extern float D_00324D04, D_00324D14, D_00324D30, float_1_0;
   extern int func_00139460(...);
   extern long double func_00139440(...);
   if (!D_001E5ECA)
@@ -105,7 +105,7 @@ void func_00067E60(int p, int i)
     if (i == 0)
       *(float *)(p + 0x1c) = D_00324D30 * D_00324D14 * *(float *)(p + 4) * D_00324D04;
     else
-      *volume = (D_001D27B0 - D_00324D30) * D_00324D14 * *(float *)(p + 4) * D_00324D04;
+      *volume = (float_1_0 - D_00324D30) * D_00324D14 * *(float *)(p + 4) * D_00324D04;
   }
   else
     *volume = D_00324D14 * *(float *)(p + 4) * D_00324D04;

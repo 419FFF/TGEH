@@ -3,7 +3,7 @@
 struct S_002FE120 { int active; float t; float limit; float k0; float k1; char pad[0x40c]; struct { unsigned char pad; unsigned char c; unsigned short age; } p[100]; char pad2[0x50]; };
 #include "ghidra.h"
 
-extern float _D_001D27B0, _D_00329234, float_0_0, _D_001D6F38;
+extern float float_1_0, _D_00329234, float_0_0, _D_001D6F38;
 extern float g_vertex_x, _D_0033273C, _D_00332740;
 float _func_0012EA60(float *);
 void _func_00137A20(void);

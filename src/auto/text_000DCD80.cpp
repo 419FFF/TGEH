@@ -613,7 +613,7 @@ void _func_000DDB30(void) {
     extern int * D_0031F780;
     extern int * D_0031FA90;
     extern float D_0031FCA4;
-    extern float D_001D27B0;
+    extern float float_1_0;
     extern float D_001D2B64;
     extern float D_0031FC70;
     extern float D_0031FC74;
@@ -777,7 +777,7 @@ void _func_000DDB30(void) {
     D_0031E6C0 = 0;
     D_0031FC20 = 0xc59c4000;
     D_0031FC30 = 1;
-    D_0031FCA4 = (func_00131760() + D_001D27B0) * D_001D2B64;
+    D_0031FCA4 = (func_00131760() + float_1_0) * D_001D2B64;
     if (D_00312D8C != 0)
         func_00110330(D_00312D8C, 0);
     D_0031FC34 = func_0009CBE0(D_001DB680);
@@ -896,7 +896,7 @@ void func_000DE4F0(int *self)
   extern float D_0031FCA0;
   extern float D_0031FC9C;
   extern float D_001D2BF4;
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float D_001D35F8;
   extern char D_001DB864;
   extern char D_001D70F8;
@@ -1016,7 +1016,7 @@ void func_000DE4F0(int *self)
     D_0031FCB4 = 1;
     if (speed > D_001D31C8) {
       bounce = (speed - D_001D31C8) * D_001D2BF4;
-      if (bounce > D_001D27B0) bounce = 1.0f;
+      if (bounce > float_1_0) bounce = 1.0f;
       func_001031A0(func_00103210(&D_001DB840), bounce);
       sound_play(func_00103210(&D_001DB840), 0);
       D_0031FCB4 = 0;

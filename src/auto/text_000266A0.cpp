@@ -23,7 +23,7 @@ void func_000266A0(int param_1)
   int anim_play(...);
   char func_00011D20(...);
   extern int g_player;
-  extern float D_001D27B0;
+  extern float float_1_0;
   char func_0002EC40(char *, float, float, int, int);
   extern float D_001D35FC;
   extern float D_001D35F8;
@@ -75,7 +75,7 @@ void func_000266A0(int param_1)
     }
     if (func_00011D20(g_player) == '\0') {
       func_00110060(*(int *)(*piVar1 + 0x2c),local_90);
-      if (func_0002EC40(local_60,(*(float *)&piVar1[4] >= D_001D27B0 ? D_001D27B0 : *(float *)&piVar1[4]) * D_001D35FC + D_001D35F8,50.0f,g_player,0) != '\0') {
+      if (func_0002EC40(local_60,(*(float *)&piVar1[4] >= float_1_0 ? float_1_0 : *(float *)&piVar1[4]) * D_001D35FC + D_001D35F8,50.0f,g_player,0) != '\0') {
         memset((void *)(g_player + 0x150), 0, 0x2c);
         *(char *)(g_player + 0x174) = 1;
         *(int *)(g_player + 0x160) = param_1;

@@ -69,7 +69,7 @@ void func_0007AAA0(int *param_1, int param_2)
   float func_00131760(void);
   extern float D_001D27EC;
   extern float D_001D2808;
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float D_001D31C8;
   extern float D_001D2B64;
   int func_0011CDF0(...);
@@ -89,7 +89,7 @@ void func_0007AAA0(int *param_1, int param_2)
   *(int *)(*(int *)(*param_1 + 4) + 8) = 0;
   for (uVar4 = 0; uVar4 < 0x3c; uVar4 += 0xc) {
     *(float *)(uVar4 + *(int *)(*param_1 + 0xc)) = (func_00131760() - D_001D27EC) * D_001D2808;
-    *(float *)(*(int *)(*param_1 + 0xc) + 4 + uVar4) = (func_00131760() + D_001D27B0) * 2.0f;
+    *(float *)(*(int *)(*param_1 + 0xc) + 4 + uVar4) = (func_00131760() + float_1_0) * 2.0f;
     *(float *)(*(int *)(*param_1 + 0xc) + 8 + uVar4) = (func_00131760() - D_001D27EC) * D_001D2808;
   }
   **(int **)(*param_1 + 0x14) = 0x3f018182;

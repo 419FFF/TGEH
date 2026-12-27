@@ -140,7 +140,7 @@ static __declspec(noinline) int func_0008C310(int type)
 char *func_0008C380(char *s)
 {
   extern char D_0000FF00;
-  extern float D_001D27B0;
+  extern float float_1_0;
   int func_00116A90(...);
   float func_00131760(...);
   char *d;
@@ -189,7 +189,7 @@ char *func_0008C380(char *s)
           } while (j < *(short *)d);
         }
         r = func_00131760();
-        t = D_001D27B0 - r;
+        t = float_1_0 - r;
         *(unsigned char *)(e + 0x14) = (int)((double)(*(unsigned char *)(s + 0xa) * r) + *(unsigned char *)(s + 0xe) * t);
         *(unsigned char *)(e + 0x15) = (int)((double)(*(unsigned char *)(s + 9) * r) + *(unsigned char *)(s + 0xd) * t);
         *(unsigned char *)(e + 0x16) = (int)((double)((*(unsigned int *)(s + 8) & 0xff) * r) + (*(unsigned int *)(s + 0xc) & 0xff) * t);

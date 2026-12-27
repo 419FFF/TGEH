@@ -190,7 +190,7 @@ char __cdecl _func_000ABE30(int param_1)
 {
   extern signed char _D_003137D0;
   extern float g_game_time;
-  extern float _D_001D27B0;
+  extern float float_1_0;
   extern float _D_00313498;
   extern unsigned char _D_003137C4[];
   extern char _D_003135C0[];
@@ -204,7 +204,7 @@ char __cdecl _func_000ABE30(int param_1)
   {
     return 0;
   }
-  _D_00313498 = _D_001D27B0 + g_game_time;
+  _D_00313498 = float_1_0 + g_game_time;
   _D_003137D0 = (signed char) param_1;
   for (i = 0, out = _D_003137C4; i < 8; i++)
   {
@@ -303,14 +303,14 @@ void func_000AC150(void)
   void func_000AC0D0(int, int, int, int, int);
   extern int D_00308158;
   extern char D_001D82E0;
-  extern float float_0_0, D_001D27B0, D_001D29F4;
+  extern float float_0_0, float_1_0, D_001D29F4;
   extern unsigned char D_003137D0;
 
   if (*(float *)object_get_property(D_00308158, &D_001D82E0, 0) > float_0_0) {
     func_000AC0D0(0, 1, 2, 5, 6);
     func_000AC0D0(0, 1, 2, 5, 6);
   }
-  if (*(float *)object_get_property(D_00308158, &D_001D82E0, 0) > D_001D27B0) {
+  if (*(float *)object_get_property(D_00308158, &D_001D82E0, 0) > float_1_0) {
     func_000AC0D0(2, 1, 3, 5, 7);
     func_000AC0D0(2, 1, 3, 5, 7);
   }

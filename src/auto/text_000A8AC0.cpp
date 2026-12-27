@@ -9,7 +9,7 @@ union A8AC0Work {
 
 void func_000A8AC0(){
  extern int D_003080AC,D_00312E18,D_00312DE4,D_00312DE0,D_00308158,D_00313B60;
- extern unsigned char D_00313040;extern float D_00313044,D_001E461C,D_001D27F4,float_0_0,D_001D27B0,D_001D4508;extern unsigned int *D_00313048;
+ extern unsigned char D_00313040;extern float D_00313044,D_001E461C,D_001D27F4,float_0_0,float_1_0,D_001D4508;extern unsigned int *D_00313048;
  extern char D_001D7B64;
  int func_00110330(...),sound_play(...),func_00048430(...),func_0012F120(...),func_0012ECA0(...),vec3_cross(...),func_00110000(...),func_00110060(...),func_001105E0(...),func_00102E80(...),func_0009CB40(...),func_001100A0(...);
  float func_0012EA60(...);int func_001031A0(int,float);
@@ -34,7 +34,7 @@ void func_000A8AC0(){
    func_001105E0(*(int*)(D_00312E18+0x2c),matrix,0);func_00110000(*(int*)(D_00312E18+0x2c));func_001031A0(D_00312DE0,1.0f);
    goto moving;
   }
-  func_001031A0(D_00312DE0,D_001D27B0-(D_001D27F4-D_00313044)*D_001D4508);break;
+  func_001031A0(D_00312DE0,float_1_0-(D_001D27F4-D_00313044)*D_001D4508);break;
  case 2:
 moving:
   if((float)*D_00313048<D_00313044){

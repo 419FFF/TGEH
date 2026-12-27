@@ -4,7 +4,7 @@
 
 void func_000E5AC0(void)
 {
-    extern float D_001D5420, D_001E461C, D_001D27FC, float_0_0, D_001D27B0, D_001DC16C, D_003227CC;
+    extern float D_001D5420, D_001E461C, D_001D27FC, float_0_0, float_1_0, D_001DC16C, D_003227CC;
     extern int D_0032515C, D_00308158, D_00307DF8;
     extern char D_001D7BE0[], D_001DC170[];
     int func_0009CBE0(char *);
@@ -57,7 +57,7 @@ void func_000E5AC0(void)
         p[0x24] = 0;
         fVar6 = D_001E461C + *(float *)(iVar4 + 0xba0);
         *(float *)(iVar4 + 0xba0) = fVar6;
-        if (fVar6 > D_001D27B0)
+        if (fVar6 > float_1_0)
             p[0x25] = 0;
     }
     if (p[0x24] != 0) {

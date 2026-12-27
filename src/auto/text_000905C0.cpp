@@ -6,7 +6,7 @@ static int D_0030414C;
 
 void func_000905C0(int param_1, int param_2)
 {
-  extern float float_0_1, D_001D28C0, D_001D29D8, D_001D2C00, D_001D27EC, D_001D27B0;
+  extern float float_0_1, D_001D28C0, D_001D29D8, D_001D2C00, D_001D27EC, float_1_0;
   extern int D_003080F4, D_0030809C, D_00304154;
   int func_000F8F40(...); int func_00110420(...); int func_00110480(...); int func_00110060(...);
   float func_00131760(void);
@@ -36,7 +36,7 @@ void func_000905C0(int param_1, int param_2)
     *dest = (float)(v + D_001D2C00);
     (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 0x14))[1] = 1.0f;
     (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 0x14))[2] = func_00131760() * float_0_1 + D_001D28C0;
-    (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 0x14))[3] = (func_00131760() + D_001D27B0) * float_0_1;
+    (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 0x14))[3] = (func_00131760() + float_1_0) * float_0_1;
     break;
   }
   case 2:
@@ -125,7 +125,7 @@ void func_00090A90(int param_1,int param_2) { extern int D_0030414C,D_00304150,D
 void func_00090B30(int *param_1, int param_2)
 {
  int func_0011CD40(...); float func_00131760(void);
- extern float D_001D27EC,D_001D2808,D_001D27B0,D_001D27D4,D_001D2A2C;
+ extern float D_001D27EC,D_001D2808,float_1_0,D_001D27D4,D_001D2A2C;
  extern int D_003041BC,D_003041C0,D_003041C4,D_003041C8,D_003041CC,D_003041D0,D_003041D4,D_003041D8;
  int func_0011CDF0(...);int func_0011CE20(...);int func_0011CE10(...);int func_0011CE30(...);int func_0011CE50(...);int func_0011CF30(...);int func_0011CFC0(...);
  int obj=func_0011CD40(1,15,1,5,1);
@@ -136,7 +136,7 @@ void func_00090B30(int *param_1, int param_2)
  unsigned int i;
  for(i=0;i<0xb4;i+=12){
  *(float*)(*(int*)(*param_1+12)+i)=(func_00131760()-D_001D27EC)*D_001D2808;
- *(float*)(*(int*)(*param_1+12)+i+4)=(func_00131760()+D_001D27B0)*2.0f;
+ *(float*)(*(int*)(*param_1+12)+i+4)=(func_00131760()+float_1_0)*2.0f;
  *(float*)(*(int*)(*param_1+12)+i+8)=(func_00131760()-D_001D27EC)*D_001D2808;
  }
  **(int**)(*param_1+20)=0x3f800000;

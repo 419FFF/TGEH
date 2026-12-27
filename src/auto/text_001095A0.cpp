@@ -100,7 +100,7 @@ void func_001096B0(undefined4 param_1, undefined4 param_2)
 #pragma optimize("", on)
 
 #pragma optimize("p", off)
-unsigned int _func_001096F0(void) { extern float D_003252C4,float_0_0,D_001D27B0; if((long double)D_003252C4==(long double)float_0_0)return 0; if((long double)D_003252C4==(long double)D_001D27B0)return 2; return 1; }
+unsigned int _func_001096F0(void) { extern float D_003252C4,float_0_0,float_1_0; if((long double)D_003252C4==(long double)float_0_0)return 0; if((long double)D_003252C4==(long double)float_1_0)return 2; return 1; }
 #pragma optimize("", on)
 void _func_00109730(void)
 {
@@ -134,7 +134,7 @@ void _func_00109830(void)
 {
   extern float g_time, D_003252C4;
   extern int D_003252BC;
-  extern float D_001D27B0;
+  extern float float_1_0;
   int func_000688D0(...);
   int func_001383B0(...);
   int func_00133F30(...);
@@ -172,7 +172,7 @@ void _func_00109830(void)
     func_0011E4A0(0.0f, 0.0f, D_003252C4 * 320.0f, 480.0f, 0, 0, color, 1.0f);
     func_0011E4A0(640.0f, 0.0f, 640.0f - D_003252C4 * 320.0f, 480.0f, 0, 0, color, 1.0f);
   }
-  if ((double)D_003252C4 == (double)D_001D27B0)
+  if ((double)D_003252C4 == (double)float_1_0)
     func_00109730();
 }
 #pragma optimize("", on)

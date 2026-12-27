@@ -1,7 +1,7 @@
 /* 12 functions from 0x0007F4C0 to 0x0008017C, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
-extern float _D_001D27EC,_D_001D4270,_D_001D2BB4,_D_001D27B0,_D_001D2804;
+extern float _D_001D27EC,_D_001D4270,_D_001D2BB4,float_1_0,_D_001D2804;
 longdouble _func_00131760(...);
 float _func_0012EA60(...);
 struct SpVert { float pos[3]; unsigned char col[4]; unsigned q[4]; float f20, f24; int i28; int pad; };
@@ -191,8 +191,8 @@ void func_0007F8D0(int *param_1, undefined4 param_2)
   *(undefined4 *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f800000;
   *(undefined4 *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3f800000;
   for (i = 0; i < 0x20; i += 8) {
-    *(float *)(i + *(int *)(*param_1 + 0x1c)) = ((float)_func_00131760() + _D_001D27B0) * _D_001D2804;
-    *(float *)(*(int *)(*param_1 + 0x1c) + 4 + i) = ((float)_func_00131760() + _D_001D27B0) * _D_001D2804;
+    *(float *)(i + *(int *)(*param_1 + 0x1c)) = ((float)_func_00131760() + float_1_0) * _D_001D2804;
+    *(float *)(*(int *)(*param_1 + 0x1c) + 4 + i) = ((float)_func_00131760() + float_1_0) * _D_001D2804;
   }
   **(undefined4 **)(*param_1 + 0x24) = 0;
   *(undefined4 *)(*(int *)(*param_1 + 0x24) + 4) = 0;
@@ -255,7 +255,7 @@ void func_0007FD60(int *p, unsigned int q)
 {
   int func_0011CD40(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...), func_0012EA60(...);
-  extern float D_001D27EC, D_001D4270, D_001D2BB4, D_001D27B0, D_001D313C;
+  extern float D_001D27EC, D_001D4270, D_001D2BB4, float_1_0, D_001D313C;
   unsigned int i;
 #define SRC(o) (*(float *)(*(int *)(*p + 4) + (o)))
 #define DST(o) (*(float *)(*(int *)(*p + 12) + (o)))
@@ -284,7 +284,7 @@ void func_0007FD60(int *p, unsigned int q)
   *(int *)(*(int *)(*p + 20) + 8) = 0x3f800000;
   *(int *)(*(int *)(*p + 20) + 12) = 0x3f800000;
   do {
-    *(float *)(*(int *)(*p + 28) + i) = (func_00131760() + D_001D27B0) * D_001D313C;
+    *(float *)(*(int *)(*p + 28) + i) = (func_00131760() + float_1_0) * D_001D313C;
     int *a = (int *)(*(int *)(*p + 28) + i);
     int *b = (int *)(*(int *)(*p + 28) + i);
     i += 8;

@@ -44,7 +44,7 @@ extern "C" double __cdecl fmod(double, double);
 
 #pragma optimize("", on)
 
-float func_00131760(void) { extern unsigned int func_00131310(void); extern float D_001D27B0; unsigned int u=func_00131310(); u=(u&0x7fffff)|0x3f800000; return *(float*)&u-D_001D27B0; }
+float func_00131760(void) { extern unsigned int func_00131310(void); extern float float_1_0; unsigned int u=func_00131310(); u=(u&0x7fffff)|0x3f800000; return *(float*)&u-float_1_0; }
 
 void func_00131780(int arg0, char *arg1) {
     extern int func_00148220(int); extern int func_00116A90(int,int,int); extern int func_0011C3B0(int,int,int); extern char D_00331B64;

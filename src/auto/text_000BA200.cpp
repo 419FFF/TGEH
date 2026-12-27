@@ -20,7 +20,7 @@ void func_000BA200(int param_1)
 {
   extern unsigned char D_001D918C, D_00314B9C, D_00314374, D_00314B7C, D_003143A4, D_0031436C;
   extern unsigned int D_00314B20, D_00314B8C, D_00307D08, D_00313B34, D_00314360, D_00314364, D_00313AF8, D_00314368, D_00313AA8, D_00314B94;
-  extern float D_00314B78, D_00314B74, D_001D8FB4, D_001D2868, D_00314B70, D_001E461C, D_001D27B0, D_001D2D4C;
+  extern float D_00314B78, D_00314B74, D_001D8FB4, D_001D2868, D_00314B70, D_001E461C, float_1_0, D_001D2D4C;
   int find_object_by_name(...), func_00110060(...), func_0012E700(...), func_0011F270(unsigned int, float, void *, void *), func_00131460(float);
   float func_00131610(unsigned int, unsigned int), func_0011F7C0(...);
   __m128 aligned = _mm_setzero_ps();
@@ -48,7 +48,7 @@ void func_000BA200(int param_1)
   iVar3=func_00131460(fVar1);
   D_00314B74=(fVar1-iVar3)*D_001D2868;
   D_00314B70=D_00314B74/(D_001E461C+D_001E461C);
-  if(D_00314B70>D_001D27B0) D_00314B70=1.0f;
+  if(D_00314B70>float_1_0) D_00314B70=1.0f;
   else if(D_00314B70<D_001D2D4C) D_00314B70=-1.0f;
   *(float*)((char*)&D_00314360+iVar2)=D_00314B70;
   *(unsigned int*)((char*)&D_00314364+iVar2)=0x3f800000;

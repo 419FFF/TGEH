@@ -54,7 +54,7 @@ void func_000327D0(int p, int q)
   extern float __cdecl func_0012E910(void *);
   extern void __cdecl func_0012EC80(void *, float);
   extern unsigned char D_001D3FF0;
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern unsigned int D_002EE848;
   extern unsigned int D_002EE84C;
   extern unsigned int D_002EE850;
@@ -70,7 +70,7 @@ void func_000327D0(int p, int q)
   *((unsigned int *) (q + 0x310)) = a;
   *((unsigned int *) (q + 0x314)) = b;
   *((float *) (q + 0x318)) = func_0012E910((unsigned int *) (q + 0x310));
-  func_0012EC80((unsigned int *) (q + 0x310), D_001D27B0 / (*((float *) (q + 0x318))));
+  func_0012EC80((unsigned int *) (q + 0x310), float_1_0 / (*((float *) (q + 0x318))));
   *((unsigned char *) (q + 0x31c)) = (unsigned char) zero;
   *((unsigned int *) (q + 0x1e0)) = zero;
   *((unsigned int *) (q + 0x1e4)) = 0x3e4ccccd;

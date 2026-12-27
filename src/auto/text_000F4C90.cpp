@@ -118,7 +118,7 @@ extern char _D_001D734C[];
 extern char _D_001D7348[];
 extern char _D_001D42F0[];
 
-extern const float _D_001D27B0; /* 1.0f */
+extern const float float_1_0; /* 1.0f */
 extern const float _D_001D27B4; /* 1.0f / 3.0f */
 extern const float float_0_0; /* 0.0f */
 extern const float _D_001D27EC; /* 0.5f */

@@ -132,7 +132,7 @@ void func_000812A0(int *param_1, int param_2)
   extern float D_001D411C;
   extern float D_001D3E00;
   extern float D_001D2C00;
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float D_001D28C0;
   extern float D_001D2A14;
   int func_0011CDF0(...);
@@ -167,13 +167,13 @@ void func_000812A0(int *param_1, int param_2)
     uVar3 = uVar3 + 0xc;
     *(float *)(*(int *)(*param_1 + 0xc) + -4 + uVar3) = (float)(lVar4 * D_001D3E00 - D_001D2C00);
   } while (uVar3 < 300);
-  **(float **)(*param_1 + 0x14) = D_001D27B0 - func_00131760() * D_001D28C0;
-  *(float *)(*(int *)(*param_1 + 0x14) + 4) = D_001D27B0 - func_00131760() * D_001D2C00;
+  **(float **)(*param_1 + 0x14) = float_1_0 - func_00131760() * D_001D28C0;
+  *(float *)(*(int *)(*param_1 + 0x14) + 4) = float_1_0 - func_00131760() * D_001D2C00;
   *(int *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f800000;
   *(int *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3f000000;
   uVar3 = 0;
   do {
-    *(float *)(uVar3 + *(int *)(*param_1 + 0x1c)) = (func_00131760() + D_001D27B0) * D_001D2A14;
+    *(float *)(uVar3 + *(int *)(*param_1 + 0x1c)) = (func_00131760() + float_1_0) * D_001D2A14;
     puVar1 = (int *)(*(int *)(*param_1 + 0x1c) + uVar3);
     iVar2 = *(int *)(*param_1 + 0x1c) + uVar3;
     uVar3 = uVar3 + 8;
@@ -312,7 +312,7 @@ float func_00131760(void);
 extern float D_001D67AC;
 extern float D_001D3330;
 extern float D_001D3E00;
-extern float D_001D27B0;
+extern float float_1_0;
 extern float D_001D31C8;
 int func_0011CDF0(...);
 int func_0011CE10(...);

@@ -416,7 +416,7 @@ extern "C" void* func_00116A90(unsigned int, int, int);
 extern void* _D_0032619C[];
 extern void* _D_00326198[];
 extern float float_0_0;
-extern float _D_001D27B0;
+extern float float_1_0;
 extern float g_time;
 extern void* _D_0032619C[]; void _func_001160B0(unsigned short* p) { void (*f)(void*)=(void(*)(void*))_D_0032619C[p[0]*6]; if(f) f(p); func_00116FB0(p); }
 
@@ -658,7 +658,7 @@ extern float _func_001161D0(void *, int);
 extern void _func_00115FC0(void *, float);
 unsigned int func_001313C0(float v);
 extern float D_001D2D4C;
-extern float D_001D27B0;
+extern float float_1_0;
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 void func_00116490(int obj, unsigned int n, unsigned int *out)
@@ -675,12 +675,12 @@ void func_00116490(int obj, unsigned int n, unsigned int *out)
   b = _func_001161D0(obj, 1);
   out[0] = func_001313C0(a);
   out[1] = func_001313C0(b);
-  *(float *)&out[2] = D_001D27B0 - (a - (float)out[0]);
+  *(float *)&out[2] = float_1_0 - (a - (float)out[0]);
   if (*(int *)(obj + 0x10) == 4 || *(int *)(obj + 0x10) == 5)
-    *(float *)&out[2] = D_001D27B0 - *(float *)&out[2];
+    *(float *)&out[2] = float_1_0 - *(float *)&out[2];
   else if (*(int *)(obj + 0x10) == 3 && a > b)
-    *(float *)&out[2] = D_001D27B0 - *(float *)&out[2];
-  *(float *)&out[3] = D_001D27B0 - *(float *)&out[2];
+    *(float *)&out[2] = float_1_0 - *(float *)&out[2];
+  *(float *)&out[3] = float_1_0 - *(float *)&out[2];
   if (out[0] >= n) out[0] = n - 1;
   if (out[1] >= n) out[1] = n - 1;
 }

@@ -306,7 +306,7 @@
 #endif
   extern int D_00308158;
   extern char D_001DBA9C[];
-  extern const float D_001DBAB0, D_001DB888, D_001DB884, D_001DB3CC, D_001D7B70, D_001D27B0, D_001D27FC;
+  extern const float D_001DBAB0, D_001DB888, D_001DB884, D_001DB3CC, D_001D7B70, float_1_0, D_001D27FC;
 #if K & 1048576
   int func_0011BDD0(int, float);
 #else
@@ -628,7 +628,7 @@
 #define M89 m[8] = 0.0f; m[9] = 0.0f;
 #endif
     M89
-    func_00116130(g_waterPipeSounds[i], (D_001D27B0 - D_0031FD18[i]) * D_001D27FC);
+    func_00116130(g_waterPipeSounds[i], (float_1_0 - D_0031FD18[i]) * D_001D27FC);
 #ifndef L3DEC
 #define L3DEC (*(short *)(*(int *)(pipe + 0xe0) + 0x2a))--;
 #endif

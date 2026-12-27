@@ -16,7 +16,7 @@ float func_00131210(float);
 float vec3_length(float *);
 float func_0012EA60(float *);
 short func_00131460(float);
-extern float D_001DF668, D_001DF71C, D_001D72C0, D_001D27B0, D_001DF718;
+extern float D_001DF668, D_001DF71C, D_001D72C0, float_1_0, D_001DF718;
 extern double D_001DF710;
 
 struct Key9 { short v[9]; };

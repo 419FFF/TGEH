@@ -192,14 +192,14 @@ void func_0007C3F0(float scale, unsigned int color, int a, int b) {
  extern float D_001D290C;
  extern float D_001D6008;
  extern unsigned int D_001E4618;
- extern float D_001D27B0;
+ extern float float_1_0;
  if (D_002FA71C < 0x20) {
   char *entry = (char *)&D_002FA900 + D_002FA71C * 0x1c;
   *(float *)(entry+0x0) = (float)((color >> 16) & 0xff) * D_001D6008;
   *(float *)(entry+0x4) = (float)((color >> 8) & 0xff) * D_001D6008;
   *(float *)(entry+0x8) = (float)(color & 0xff) * D_001D6008;
   *(int *)(entry+0x10) = 0x3f800000;
-  *(float *)(entry+0xc) = D_001D27B0 / ((float)D_001E4618 * scale);
+  *(float *)(entry+0xc) = float_1_0 / ((float)D_001E4618 * scale);
   *(int *)(entry+0x18) = a;
   *(int *)(entry+0x14) = b;
   D_002FA71C++;
@@ -213,7 +213,7 @@ void _func_0007C520(int *p, void *q)
   int func_0011CD40(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...);
   float func_0012EA60(...);
-  extern float _D_001D27EC, _D_001D4270, _D_001D2BB4, _D_001D27B0, _D_001D5D00;
+  extern float _D_001D27EC, _D_001D4270, _D_001D2BB4, float_1_0, _D_001D5D00;
   unsigned int i;
 
   *p = func_0011CD40(10, 10, 1, 4, 1);
@@ -228,7 +228,7 @@ void _func_0007C520(int *p, void *q)
   }
   for (i = 0; i < 120; i += 12) {
     *(float *)(*(int *)(*p + 12) + i) = -(*(float *)(*(int *)(*p + 4) + i) * 0.02f);
-    *(float *)(*(int *)(*p + 12) + i + 4) = _D_001D27B0 - func_00131760() * 2;
+    *(float *)(*(int *)(*p + 12) + i + 4) = float_1_0 - func_00131760() * 2;
     *(float *)(*(int *)(*p + 12) + i + 8) = -(*(float *)(*(int *)(*p + 4) + i + 8) * 0.02f);
   }
   *(unsigned int *)(*(int *)(*p + 20)) = 0x3f800000;
@@ -276,7 +276,7 @@ void func_0007C750(void) {
     func_0011D0E0((int)&D_001D6654);
 }
 
-extern float D_001D27B0, D_001D2B64;
+extern float float_1_0, D_001D2B64;
 extern void __cdecl _func_0011CFC0(int, int);
 void _func_0007C760(int *param_1, undefined4 param_2)
 {
@@ -290,7 +290,7 @@ void _func_0007C760(int *param_1, undefined4 param_2)
   int func_0011CFC0(...);
   float func_00131760(...);
   float func_0012EA60(...);
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float D_001D2B64;
   unsigned int i;
   float f;
@@ -299,10 +299,10 @@ void _func_0007C760(int *param_1, undefined4 param_2)
   i = 0;
   do {
     f = func_00131760();
-    *(float *)(i + *(int *)(*param_1 + 4)) = f + f - D_001D27B0;
+    *(float *)(i + *(int *)(*param_1 + 4)) = f + f - float_1_0;
     *(undefined4 *)(*(int *)(*param_1 + 4) + 4 + i) = 0;
     f = func_00131760();
-    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = f + f - D_001D27B0;
+    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = f + f - float_1_0;
     func_0012EA60((float *)(*(int *)(*param_1 + 4) + i));
     *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + i) * D_001D2B64;
     *(float *)(*(int *)(*param_1 + 4) + 8 + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + 8 + i) * D_001D2B64;

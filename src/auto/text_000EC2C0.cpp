@@ -180,7 +180,7 @@ void func_0012ECD0(char *buf, float f);
 float func_0012EA60(int p);
 void func_000EC7F0(int param)
 {
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern char D_001DC7F4[];
   extern int D_00324588;
   int func_0012E760(...);
@@ -201,7 +201,7 @@ void func_000EC7F0(int param)
   func_0012E760(buf);
   for (i = 0; i < *(unsigned int *)(param + 0x64); i++)
     func_0012E5C0(buf, *(int *)(param + 0x78) + i * 0x10);
-  func_0012ECD0(buf, D_001D27B0 / (float)*(unsigned int *)(param + 0x64));
+  func_0012ECD0(buf, float_1_0 / (float)*(unsigned int *)(param + 0x64));
   vec3_sub(buf, *(int *)(param + 0x78), *(int *)(param + 0x78) + 0x20);
   vec3_sub(buf2, *(int *)(param + 0x78) + 0x10, *(int *)(param + 0x78) + 0x20);
   vec3_cross(param + 0x68, buf, buf2);

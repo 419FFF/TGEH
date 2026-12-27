@@ -87,7 +87,7 @@ unsigned char func_00126960(float a, float b, float h)
 
 extern float D_001D6014;
 extern float float_0_0;
-extern float D_001D27B0;
+extern float float_1_0;
 extern float D_001D4524;
 extern float D_001D66D8;
 extern double D_001DF0B0;

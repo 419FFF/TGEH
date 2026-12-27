@@ -240,7 +240,7 @@ void mixer_update_voices()
     extern int D_00324BE8, D_00324F78, D_00324D34, D_00324BD4;
     extern unsigned char D_00324D45, D_001E6231, D_001E6232, D_001E6233, D_001E6234;
     extern float D_00324D20, D_00324D10, D_00324D30, D_001D2B60;
-    extern float float_0_0, D_001D27B0, D_001D29D8, D_001D314C;
+    extern float float_0_0, float_1_0, D_001D29D8, D_001D314C;
     int func_000F8F40(int);
     int func_0011BDD0(...);
     void func_00128840(int, float);
@@ -281,7 +281,7 @@ void mixer_update_voices()
         unsigned int* entry = (unsigned int*)D_00324D34;
         for (unsigned int j = 0; j < count && entry[0x3b] <= voice->priority; ++j, entry += 2) {
             if (voice->bank == entry[0x3a]) {
-                if ((voice->fade = *(volatile float*)&voice->fade + D_001D2B60) > D_001D27B0)
+                if ((voice->fade = *(volatile float*)&voice->fade + D_001D2B60) > float_1_0)
                     voice->fade = 1.0f;
                 goto spatial;
             }
@@ -300,7 +300,7 @@ void mixer_update_voices()
         else if (distance <= voice->minDistance)
             voice->distanceGain = 1.0f;
         else
-            voice->distanceGain = D_001D27B0 - (distance - voice->minDistance) / (voice->maxDistance - voice->minDistance);
+            voice->distanceGain = float_1_0 - (distance - voice->minDistance) / (voice->maxDistance - voice->minDistance);
         float gain = voice->volume * voice->distanceGain * voice->fade;
         voice->gain = gain;
         _ReadWriteBarrier();
@@ -340,7 +340,7 @@ void mixer_update_voices()
             binIndex == (unsigned int)(signed char)D_001E6232 ||
             binIndex == (unsigned int)(signed char)D_001E6233 ||
             binIndex == (unsigned int)(signed char)D_001E6234)
-            MIXER->bins[binIndex].gain = (D_001D27B0 - D_00324D30) * D_001D29D8 + D_001D314C;
+            MIXER->bins[binIndex].gain = (float_1_0 - D_00324D30) * D_001D29D8 + D_001D314C;
         else
             MIXER->bins[binIndex].gain *= D_00324D30;
     }

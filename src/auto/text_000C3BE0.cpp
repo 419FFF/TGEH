@@ -385,7 +385,7 @@ void func_000C4600(void)
 void func_000C47A0(void)
 {
     extern unsigned char D_00315C90;
-    extern float D_00316020, D_00314FA8, D_00316024, D_00314FAC, D_001E461C, D_001D2808, D_001D27B0, D_001D2D4C;
+    extern float D_00316020, D_00314FA8, D_00316024, D_00314FAC, D_001E461C, D_001D2808, float_1_0, D_001D2D4C;
     
     extern int D_00313B34, D_00313AD0;
     extern char* D_00307D08;
@@ -396,11 +396,11 @@ void func_000C47A0(void)
         D_00314FAC += D_001E461C * *(float*)(*(char**)(D_00307D08 + 0x10) + D_00313AD0 * 0x18) * D_001D2808;
         D_00314FA8 *= 0.965f;
         D_00314FAC *= 0.965f;
-        if (D_00314FA8 > D_001D27B0)
+        if (D_00314FA8 > float_1_0)
             D_00314FA8 = 1.0f;
         else if (D_00314FA8 < D_001D2D4C)
             D_00314FA8 = -1.0f;
-        if (D_00314FAC > D_001D27B0)
+        if (D_00314FAC > float_1_0)
             D_00314FAC = 1.0f;
         else if (D_00314FAC < D_001D2D4C)
             D_00314FAC = -1.0f;
@@ -411,23 +411,23 @@ void func_000C48B0(void)
 {
   extern P_000C48B0 D_00315CE8[34];
   extern char *D_002FBA90;
-  extern float D_001D27B0, D_001D5050, D_00315C80, D_001D2A1C, D_00315C84, D_001D9CD8, D_00315C88, D_001D341C, D_001D27F8, D_001D2C00;
+  extern float float_1_0, D_001D5050, D_00315C80, D_001D2A1C, D_00315C84, D_001D9CD8, D_00315C88, D_001D341C, D_001D27F8, D_001D2C00;
   float func_00131760(void);
   int i;
   for (i = 0; i < 32; i++) {
     P_000C48B0 *p = &D_00315CE8[i + 1];
     char *q;
-    p->x = (func_00131760() * 2 - D_001D27B0) * D_001D5050 + D_00315C80;
-    p->y = (func_00131760() * 2 - D_001D27B0) * D_001D2A1C + D_00315C84;
+    p->x = (func_00131760() * 2 - float_1_0) * D_001D5050 + D_00315C80;
+    p->y = (func_00131760() * 2 - float_1_0) * D_001D2A1C + D_00315C84;
     p->z = func_00131760() * D_001D9CD8 + D_00315C88;
     *(float *)(D_002FBA90 + i * 0x30) = p->x;
     *(float *)(D_002FBA90 + i * 0x30 + 8) = p->z;
     *(float *)(D_002FBA90 + i * 0x30 + 4) = p->y;
     p[1].on = 1;
     p[1].w = func_00131760() * D_001D341C + D_001D2A1C;
-    *(float *)(D_002FBA90 + i * 0x30 + 0x20) = (func_00131760() + D_001D27B0) * D_001D27F8;
+    *(float *)(D_002FBA90 + i * 0x30 + 0x20) = (func_00131760() + float_1_0) * D_001D27F8;
     q = D_002FBA90 + i * 0x30;
-    *(float *)(q + 0x24) = *(float *)(q + 0x20) * ((func_00131760() + D_001D27B0) * D_001D2C00);
+    *(float *)(q + 0x24) = *(float *)(q + 0x20) * ((func_00131760() + float_1_0) * D_001D2C00);
   }
 }
 
@@ -436,22 +436,22 @@ void func_000C49A0(void)
 {
   extern P_000C48B0 D_00315CE8[34];
   extern char *D_002FBA90;
-  extern float D_001D27B0, D_001D5050, D_00315C80, D_001D2A1C, D_00315C84, D_001D9CD8, D_00315C88, D_001D341C, D_001D27F8, D_001D2C00, D_001E461C;
+  extern float float_1_0, D_001D5050, D_00315C80, D_001D2A1C, D_00315C84, D_001D9CD8, D_00315C88, D_001D341C, D_001D27F8, D_001D2C00, D_001E461C;
   float func_00131760(void);
   int i;
   float f;
   for (i = 0; i < 32; i++) {
     P_000C48B0 *p = &D_00315CE8[i];
     if (p[1].on == 0) {
-      p->x = (func_00131760() * 2 - D_001D27B0) * D_001D5050 + D_00315C80;
-      p->y = (func_00131760() * 2 - D_001D27B0) * D_001D2A1C + D_00315C84;
+      p->x = (func_00131760() * 2 - float_1_0) * D_001D5050 + D_00315C80;
+      p->y = (func_00131760() * 2 - float_1_0) * D_001D2A1C + D_00315C84;
       _ReadWriteBarrier();
       D_00315CE8[i + 1].on = 1;
       p->z = D_00315C88 + 20000.0f;
       p[1].w = func_00131760() * D_001D341C + D_001D2A1C;
-      *(float *)(D_002FBA90 + i * 0x30 + 0x20) = (func_00131760() + D_001D27B0) * D_001D27F8;
+      *(float *)(D_002FBA90 + i * 0x30 + 0x20) = (func_00131760() + float_1_0) * D_001D27F8;
       char *q = D_002FBA90 + i * 0x30;
-      *(float *)(q + 0x24) = *(float *)(q + 0x20) * ((func_00131760() + D_001D27B0) * D_001D2C00);
+      *(float *)(q + 0x24) = *(float *)(q + 0x20) * ((func_00131760() + float_1_0) * D_001D2C00);
     } else {
       p->z = p->z - D_001E461C * p[1].w;
       *(float *)(D_002FBA90 + i * 0x30) = p->x;

@@ -142,7 +142,7 @@ void func_00068DA0(int *dst, int *src, int *p)
 
 float func_00068EA0(float a, float b, int p)
 {
-  extern float D_001D27B0, D_001D2D4C, float_0_0;
+  extern float float_1_0, D_001D2D4C, float_0_0;
   void vec3_sub(float *, int, int);
   void vec3_cross(float *, float *, float *);
   float func_0012EA60(float *);
@@ -154,12 +154,12 @@ float func_00068EA0(float a, float b, int p)
   vec3_sub(u, p + 0x20, p);
   vec3_cross(w, v, u);
   func_0012EA60(w);
-  if (w[1] > D_001D27B0) w[1] = 1.0f;
+  if (w[1] > float_1_0) w[1] = 1.0f;
   else if (w[1] < D_001D2D4C) w[1] = -1.0f;
   t = w[1];
   f = func_00131260(w[1]);
   if (!(t < float_0_0) && ((f < a) || (f >= a && f <= b)))
-    return D_001D27B0;
+    return float_1_0;
   return float_0_0;
 }
 

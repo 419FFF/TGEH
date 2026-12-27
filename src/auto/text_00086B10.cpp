@@ -29,7 +29,7 @@ void func_00086C60(int *param_1, int param_2)
   extern float D_001D27EC;
   extern float D_001D541C;
   extern float D_001D27FC;
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float D_001D27F4;
   extern float D_001D2C00;
   extern float D_001D29D8;
@@ -66,7 +66,7 @@ void func_00086C60(int *param_1, int param_2)
     func_00131760();
     lVar5 = (double) func_00131760();
     *((float *) (uVar4 + (*((int *) ((*param_1) + 0xc))))) = (float) ((lVar5 - ((double) D_001D27EC)) + (lVar5 - ((double) D_001D27EC)));
-    *((float *) (((*((int *) ((*param_1) + 0xc))) + 4) + uVar4)) = (func_00131760() + D_001D27B0) * D_001D27F4;
+    *((float *) (((*((int *) ((*param_1) + 0xc))) + 4) + uVar4)) = (func_00131760() + float_1_0) * D_001D27F4;
     lVar5 = (double) func_00131760();
     uVar4 = uVar4 + 0xc;
     *((float *) (((*((int *) ((*param_1) + 0xc))) + (-4)) + uVar4)) = (float) ((lVar5 - ((double) D_001D27EC)) + (lVar5 - ((double) D_001D27EC)));

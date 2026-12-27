@@ -24,7 +24,7 @@ void func_0003BED0(int p1, int p2)
   int func_0012E750(...);
   int func_00110420(...);
   int func_00110480(...);
-  extern float D_001D27B0, D_001D2BB4, D_001E461C, D_001D2E24, D_001D4270;
+  extern float float_1_0, D_001D2BB4, D_001E461C, D_001D2E24, D_001D4270;
   extern int D_00307DF8;
   float func_0012EA60(...);
   int func_0012ECA0(void *, float);
@@ -84,10 +84,10 @@ void func_0003BED0(int p1, int p2)
     int node;
     float t, dist;
 
-    if (*(float *)(p2 + 0x384) < D_001D27B0)
+    if (*(float *)(p2 + 0x384) < float_1_0)
     {
       *(float *)(p2 + 0x384) += 0.02f;
-      if (*(float *)(p2 + 0x384) > D_001D27B0)
+      if (*(float *)(p2 + 0x384) > float_1_0)
         *(float *)(p2 + 0x384) = 1.0f;
       func_001031A0(*(int *)(p2 + 0x380), *(int *)(p2 + 0x384));
     }

@@ -2,7 +2,7 @@
 #include "common.h"
 #include <xmmintrin.h>
 
-extern float D_00314F0C, D_001E461C, D_001D29F4, D_001D27B0, D_001D27EC, D_001D2D4C, D_00314FCC, float_0_0, D_00314FD0, D_00315990, D_00315994, D_00315F98, D_00314FD4, D_001D39B4;
+extern float D_00314F0C, D_001E461C, D_001D29F4, float_1_0, D_001D27EC, D_001D2D4C, D_00314FCC, float_0_0, D_00314FD0, D_00315990, D_00315994, D_00315F98, D_00314FD4, D_001D39B4;
 extern int D_00314F08;
 extern float func_00131760(void);
 void func_000C4600(void);
@@ -43,8 +43,8 @@ void stargate_animate(void)
 
   *(int *)&D_00314FC0 = *(int *)&D_00314FB4;
   if (D_0031151C == 0) {
-    D_00314FEC = ((long double)func_00131250(D_001D2A2C * (long double)D_00314F04) + D_001D27B0) * D_001D27EC;
-    D_00314FF0 = ((long double)func_00131250(D_001D27D4 * (long double)D_00314F04) + D_001D27B0) * D_001D27EC;
+    D_00314FEC = ((long double)func_00131250(D_001D2A2C * (long double)D_00314F04) + float_1_0) * D_001D27EC;
+    D_00314FF0 = ((long double)func_00131250(D_001D27D4 * (long double)D_00314F04) + float_1_0) * D_001D27EC;
     goto draw;
   }
   if (D_003159A0 > 0) D_003159A0--;
@@ -120,8 +120,8 @@ void func_000C5040(void)
     float a, b;
     D_00314F0C = D_00314F0C + D_001E461C;
     if (D_00314F0C > D_001D29F4) {
-        a = (func_00131760() + D_001D27B0) * D_001D27EC;
-        b = (func_00131760() + D_001D27B0) * D_001D27EC;
+        a = (func_00131760() + float_1_0) * D_001D27EC;
+        b = (func_00131760() + float_1_0) * D_001D27EC;
         if (func_00131760() < D_001D27EC) a = a * -1.0f;
         if (func_00131760() < D_001D27EC) b = b * -1.0f;
         if (D_00314FCC * a > float_0_0 && D_00314FD0 * b > float_0_0) {

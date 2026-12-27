@@ -62,7 +62,7 @@
             }
             if (icon != -1) {
                 if (icon != D_00312470[0]) entry[24] += dt * (1.0f / 3.0f);
-                if (entry[24] > _D_001D27B0) entry[24] -= _D_001D27B0;
+                if (entry[24] > float_1_0) entry[24] -= float_1_0;
                 func_000A2620(entry);
                 func_000845F0(entry[0]-_D_0031248C,entry[1],entry[2],entry[3],HUD_FOV,1000.0f,HUD_ASPECT,icon,entry+8,1);
             }
@@ -144,7 +144,7 @@
         for (unsigned i = 0; i<4; ++i, entry+=28) {
             *(int*)(entry+4)=D_00311D00[i];
             entry[24]+=step;
-            if (entry[24]>_D_001D27B0) entry[24]-=_D_001D27B0;
+            if (entry[24]>float_1_0) entry[24]-=float_1_0;
             if (D_00311B30[i] > 0) {
                 hud_spin(entry+8);
                 func_000845F0(entry[0]-_D_00311D1C,entry[1],entry[2],entry[3],HUD_FOV,1000,HUD_ASPECT,*(int*)(entry+4),entry+8,1);
@@ -342,7 +342,7 @@
         HudMatrix matrix;
         func_0012F120(matrix.m);
         D_00311AA0 += dt;
-        if (D_00311AA0 > _D_001D27B0) D_00311AA0 -= _D_001D27B0;
+        if (D_00311AA0 > float_1_0) D_00311AA0 -= float_1_0;
         float saved;
         D_003126B0 += dt * 1.6f;
         D_003126B4 += dt * 1.3f;

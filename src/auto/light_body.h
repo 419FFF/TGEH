@@ -1,5 +1,5 @@
 /* Temporary: variants of func_00137EF0's body. */
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float D_00332AAC, D_00332AB0, D_00332AB4, D_00332AB8;
   extern unsigned char D_00332AA8;
   extern int g_texture_lock;
@@ -13,7 +13,7 @@
 #ifdef V_ONE
 #define ONE 1.0f
 #else
-#define ONE D_001D27B0
+#define ONE float_1_0
 #endif
 #ifdef V_VEC
 #define COPY(a, b) a = b

@@ -6,7 +6,7 @@ struct E660C0 { int w[16]; };
 #pragma optimize("y", on)
 
 extern float float_0_0;
-extern float D_001D27B0;
+extern float float_1_0;
 void func_0012E6B0(float *param_1, float *param_2, float *param_3);
 bool func_00065F50(float *a0, float *a1, float *b0, float *b1, float *out)
 {
@@ -36,7 +36,7 @@ bool func_00065F50(float *a0, float *a1, float *b0, float *b1, float *out)
       return false;
     u = -((ny * t + dy) / d1[1]);
   }
-  if (u < float_0_0 || u > D_001D27B0 || t < float_0_0 || t > D_001D27B0)
+  if (u < float_0_0 || u > float_1_0 || t < float_0_0 || t > float_1_0)
     return false;
   out[0] = u * d1[0] + a0[0];
   out[1] = u * d1[1] + a0[1];

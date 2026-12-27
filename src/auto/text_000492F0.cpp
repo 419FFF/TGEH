@@ -157,7 +157,7 @@ void func_000497B0(int param_1)
 {
   int func_00110060(...);
   int vec3_scale(void *, void *, float);
-  extern float D_001E461C, D_001D341C, D_001D27F4, D_001D27B0;
+  extern float D_001E461C, D_001D341C, D_001D27F4, float_1_0;
   int vec3_add_to(...);
   int func_0012F7A0(...);
   int func_00068DA0(...);
@@ -181,13 +181,13 @@ void func_000497B0(int param_1)
   func_0012F7A0(v, m);
   func_00068DA0(m, param_1 + 0x18, v);
   func_001105E0(*(int *)(param_1 + 4), m, 0);
-  if (*(float *)(param_1 + 0x28) > D_001D27B0) {
+  if (*(float *)(param_1 + 0x28) > float_1_0) {
     *(int *)(param_1 + 8) = 2;
     func_00088A50(*(int *)(param_1 + 4), 1.0f, 1);
     func_00110330(*(int *)(param_1 + 4), 0);
   } else {
-    f = (D_001D27B0 - *(float *)(param_1 + 0x28)) * D_001D27F4;
-    if (f < D_001D27B0)
+    f = (float_1_0 - *(float *)(param_1 + 0x28)) * D_001D27F4;
+    if (f < float_1_0)
       func_00088A50(*(int *)(param_1 + 4), f, 1);
   }
   *(float *)(param_1 + 0x28) += D_001E461C;

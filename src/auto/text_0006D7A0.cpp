@@ -538,7 +538,7 @@ extern "C" void func_00133F30(int *);
 extern "C" void func_0011E4A0(int, int, float, float, float *, float *, float *, float);
 extern "C" void func_000688D0(void);
 extern "C" float D_002FA010;
-extern "C" float D_001D27B0;
+extern "C" float float_1_0;
 void func_0006E680(void)
 {
     extern float D_002FA010;

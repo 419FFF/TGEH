@@ -14,7 +14,7 @@ void _func_001034C0(int* sound, int queued)
     extern int D_00324D28, D_00324D2C, D_00324EA4;
     extern char D_00324BF4, D_00324BDC;
     extern char (*D_00324EA8)(int*);
-    extern float float_0_0, D_001D27B0, D_00324D30, D_001D6C2C;
+    extern float float_0_0, float_1_0, D_00324D30, D_001D6C2C;
     void _func_0011C3B0(...);
     void _func_00101990(int*, int, bool);
     float _func_00131760();
@@ -82,7 +82,7 @@ void _func_001034C0(int* sound, int queued)
     unsigned char streamed = (unsigned char)(*(unsigned short*)(info + 0x32) >> 1) & 1;
     if (!streamed && !((double)float_0_0 != D_00324D30))
         return;
-    if (!((volatile SoundBits*)(info + 0x32))->b0 && !((double)D_001D27B0 != D_00324D30))
+    if (!((volatile SoundBits*)(info + 0x32))->b0 && !((double)float_1_0 != D_00324D30))
         return;
     _func_00102870(sound);
     if (_func_001019D0(sound) >= *(float*)(sound[0x1e] + 0x38))
@@ -228,7 +228,7 @@ void func_001039C0(void)
   int func_00128C50(int);
   int func_0011C3E0(int);
   extern int D_00324BF4, D_00324BDC, D_00324D2C;
-  extern float D_00324D30, D_001D27B0, float_0_0, D_001D6C2C;
+  extern float D_00324D30, float_1_0, float_0_0, D_001D6C2C;
   extern char D_001E5EC9;
   int *node;
   int obj, data, target;
@@ -285,7 +285,7 @@ void func_001039C0(void)
       if (!snd->bits.b1 && ((volatile Sound *)snd)->bits.b0)
         *(float *)(obj + 0xa4) = D_00324D30;
       else if (snd->bits.b1 && !((volatile Sound *)snd)->bits.b0)
-        *(float *)(obj + 0xa4) = D_001D27B0 - D_00324D30;
+        *(float *)(obj + 0xa4) = float_1_0 - D_00324D30;
       else
         *(float *)(obj + 0xa4) = 1.0f;
     }
@@ -327,15 +327,15 @@ void func_001039C0(void)
       if (!snd->bits.b1 && ((volatile Sound *)snd)->bits.b0)
         *(float *)(obj + 0xa4) = D_00324D30;
       else if (snd->bits.b1 && !((volatile Sound *)snd)->bits.b0)
-        *(float *)(obj + 0xa4) = D_001D27B0 - D_00324D30;
+        *(float *)(obj + 0xa4) = float_1_0 - D_00324D30;
       else
         *(float *)(obj + 0xa4) = 1.0f;
       func_00102CB0(obj);
       {
         int elapsed = *(volatile int *)&D_00324D2C - *(int *)(obj + 0xe0);
         float scale = func_00131230((float)elapsed * *(float *)(*(int *)(obj + 0x78) + 0x7c) * D_001DE730);
-        *(float *)(obj + 0xac) = scale * *(float *)(*(int *)(obj + 0x78) + 0x84) + D_001D27B0;
-        *(float *)(obj + 0x9c) = scale * *(float *)(*(int *)(obj + 0x78) + 0x80) + D_001D27B0;
+        *(float *)(obj + 0xac) = scale * *(float *)(*(int *)(obj + 0x78) + 0x84) + float_1_0;
+        *(float *)(obj + 0x9c) = scale * *(float *)(*(int *)(obj + 0x78) + 0x80) + float_1_0;
       }
       if (*(int *)(obj + 0xb8) != 0) {
         __declspec(align(16)) float mtx[16];

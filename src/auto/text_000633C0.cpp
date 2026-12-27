@@ -43,7 +43,7 @@ static __declspec(noinline) void _func_000633C0(float param_1, int *self)
 static __declspec(noinline) void _func_00063490(float *self, float *a)
 {
   extern unsigned int D_001E4618;
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern void vec3_sub(float *, float *, float *);
   extern float vec3_length(float *);
   extern float _func_0012EB70(float *, float *);
@@ -60,7 +60,7 @@ static __declspec(noinline) void _func_00063490(float *self, float *a)
   t = (vec3_length(d) - self[0xb]) * self[0xc];
   _func_0012EB70(w, d);
   r = _func_0012E8C0(w, (float *)v) * t;
-  _func_000633C0(D_001D27B0 / (float)D_001E4618 * r, (int *)self);
+  _func_000633C0(float_1_0 / (float)D_001E4618 * r, (int *)self);
 }
 
 #pragma optimize("p", off)
@@ -433,7 +433,7 @@ void _func_00063F60(float *v, float a, float b)
     D_002F7344 = 1.0f;
 }
 
-extern float D_002F7324, float_0_0, D_001E461C, D_002EECA4, D_002EECAC, D_001D54E4, D_002F7328, D_001D54E0, D_001D27B0, D_001D54DC;
+extern float D_002F7324, float_0_0, D_001E461C, D_002EECA4, D_002EECAC, D_001D54E4, D_002F7328, D_001D54E0, float_1_0, D_001D54DC;
 float func_00131250(float);
 float func_00131230(float);
 void func_000885F0(void);

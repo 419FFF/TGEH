@@ -895,7 +895,7 @@ void func_00039140(int p, undefined4 *out) { int anim_is_playing(...); char func
 int func_000ACFB0(int,int);
 int func_00039190(int a,int b) { return func_000ACFB0(2,0); }
 
-void func_000391B0(int p) { int object_get_property(...); int anim_play(...); void func_000120B0(int,float,int,int); extern char D_001D445C; extern float D_001D27B0; unsigned int *q=(unsigned int*)object_get_property(p,&D_001D445C,0); anim_play(p+100,1,q[0],q[1],q[2],0x3e4ccccd); func_000120B0(p+0x150,(float)(q[1]-q[0])/(*(float*)&q[2])+D_001D27B0,1,0); }
+void func_000391B0(int p) { int object_get_property(...); int anim_play(...); void func_000120B0(int,float,int,int); extern char D_001D445C; extern float float_1_0; unsigned int *q=(unsigned int*)object_get_property(p,&D_001D445C,0); anim_play(p+100,1,q[0],q[1],q[2],0x3e4ccccd); func_000120B0(p+0x150,(float)(q[1]-q[0])/(*(float*)&q[2])+float_1_0,1,0); }
 
 void func_00039220(int param_1, undefined4 *param_2)
 {

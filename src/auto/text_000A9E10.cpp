@@ -15,7 +15,7 @@ void func_000A9E10(void)
   extern int D_00313428, D_003130C8;
   extern char D_00313160, D_001D7F8C, D_001D7F7C, D_003130D8, D_00313430;
   static float next_time;
-  extern float g_game_time, D_001D27F4, D_001D29F4, D_001D27EC, D_001D27B0, D_003130AC, D_001D7F9C;
+  extern float g_game_time, D_001D27F4, D_001D29F4, D_001D27EC, float_1_0, D_003130AC, D_001D7F9C;
   int func_001100A0(...); int func_00107C40(...); int object_activate(...); int func_0005CCC0(...);
   int func_00110420(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...);
   int func_00110480(...); int func_0005F7D0(...); int func_000F8FA0(...); int func_0002D7B0(...);
@@ -89,8 +89,8 @@ void func_000A9E10(void)
     break;
   case 3:
     speed = (next_time - g_game_time) * D_001D27EC;
-    if (speed > D_001D27B0) speed = D_001D27B0;
-    if (D_00313094 == D_003130F4) speed = D_001D27B0 - speed;
+    if (speed > float_1_0) speed = float_1_0;
+    if (D_00313094 == D_003130F4) speed = float_1_0 - speed;
     D_003130AC = (speed - D_001D27EC) * D_001D7F9C;
     if (g_game_time > next_time) {
       sound_play(func_00103210(&D_001D7F8C), 0);

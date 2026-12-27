@@ -10,7 +10,7 @@ extern int _D_0030C630[];
 extern char _D_001D33EC,_D_001D33E4,_D_001D33D0,_D_001D33BC,_D_001D33A4,_D_001D338C,_D_001D337C,_D_001D2878,_D_001D3370,_D_001D28FC,_D_001D3358,_D_001D3350,_D_001D29C7,_D_001D3344;
 extern int _D_001D3364,_D_001D3368;
 extern short _D_001D336C;
-extern float _D_001D27B0,_D_001D31C8;
+extern float float_1_0,_D_001D31C8;
 int _func_00116A90(...),_func_0004FA80(...),_func_00048720(...),object_get_property(...),strnicmp_ci(...),_func_00116E50(...),_func_00110060(...),anim_play(...),_func_00115170(...),vec3_sub(...),_func_0009CC90(...),sound_find(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
 float _func_00047510(...),_func_0009A8A0(...);
 
@@ -50,7 +50,7 @@ extern "C" int g_player;
 extern "C" int D_001E461C;
 extern "C" unsigned int D_001E4618;
 extern "C" float D_001D2BF8;
-extern "C" float D_001D27B0;
+extern "C" float float_1_0;
 extern "C" float D_001D3330;
 extern "C" float D_001D280C;
 extern "C" float *D_002ED37C[];

@@ -73,7 +73,7 @@ void _func_00061810(void)
 #pragma optimize("a", on)
 char _func_00061B20(void)
 {
-  extern float g_game_time, D_002EF4D8, D_001D27B0;
+  extern float g_game_time, D_002EF4D8, float_1_0;
   extern float D_002EF484, D_002EF434, D_002EF488, D_002EF438, D_002EF48C, D_002EF43C;
   extern float D_002EF444, D_002EF424, D_002EF448, D_002EF428, D_002EF44C, D_002EF42C;
   extern int D_00313B60;
@@ -90,7 +90,7 @@ char _func_00061B20(void)
   f = (g_game_time - D_002EF4D8) * 2;
   t = f;
   r = 0;
-  if (f > D_001D27B0) {
+  if (f > float_1_0) {
     t = 1.0f;
     r = 1;
   }

@@ -11,7 +11,7 @@ extern float D_001D31D0;
 extern float D_001D9788;
 extern float D_001D2C00;
 extern float D_001D515C;
-extern float D_001D27B0;
+extern float float_1_0;
 extern float D_001D9B6C;
 extern float D_001D9B68;
 extern float D_001E48C0[];

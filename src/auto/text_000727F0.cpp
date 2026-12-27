@@ -469,7 +469,7 @@ extern unsigned int D_0032B70C;
 extern float D_002FA520;
 extern float D_001D3E00;
 extern float D_001D2C00;
-extern float D_001D27B0;
+extern float float_1_0;
 extern float D_001D27EC;
 extern unsigned char D_002FA5BB;
 extern char D_001D4E88;
@@ -499,7 +499,7 @@ void _func_000737F0(void *text, float x, float y, int selected)
  }
  p+=2;
  } else if(selected) {
- _func_00120E70(1,(float)(((longdouble)*(volatile float *)&D_002FA520+D_001D27B0)*D_001D27EC),(float)((longdouble)*(volatile float *)&D_002FA520*D_001D3E00+D_001D2C00),.7f);
+ _func_00120E70(1,(float)(((longdouble)*(volatile float *)&D_002FA520+float_1_0)*D_001D27EC),(float)((longdouble)*(volatile float *)&D_002FA520*D_001D3E00+D_001D2C00),.7f);
  D_002FA524=selected;
  }
  _func_00121990(&D_001D4E88,p); D_0032B70C=0; _func_000688D0(); D_002FA5BB=0;
@@ -628,7 +628,7 @@ void func_00073DD0(void) {
  extern int D_002FA544; extern unsigned char D_002FA3D8[];
  extern float D_001D2E24;
  extern float D_001D2A24;
- extern float D_001D27B0;
+ extern float float_1_0;
  extern float D_001E3EF8;
  extern float D_001D6018;
  extern float D_001D3E00;
@@ -641,11 +641,11 @@ void func_00073DD0(void) {
    ((MenuMotion737 *)D_002FA3D8)[i].y = 980.0f; ((MenuMotion737 *)D_002FA3D8)[i].x = 235.0f;
    ((MenuMotion737 *)D_002FA3D8)[i].d = 0.0f; ((MenuMotion737 *)D_002FA3D8)[i].active = 0; ((MenuMotion737 *)D_002FA3D8)[i].enabled = 0;
    ((MenuMotion737 *)D_002FA3D8)[i].a = i * D_001D2E24 + D_001D2A24;
-   t = D_001D27B0 / D_001E3EF8;
+   t = float_1_0 / D_001E3EF8;
    t = t * D_001D6018;
    ((MenuMotion737 *)D_002FA3D8)[i].b = t;
-   u = D_001D27B0 - t;
-   ((MenuMotion737 *)D_002FA3D8)[i].c = (D_001D27B0 - u * u) * D_001D3E00;
+   u = float_1_0 - t;
+   ((MenuMotion737 *)D_002FA3D8)[i].c = (float_1_0 - u * u) * D_001D3E00;
    if (((MenuEntry737 *)D_002FA380[D_002FA544])[i].callback) ((MenuEntry737 *)D_002FA380[D_002FA544])[i].callback(-1);
  }
 }
@@ -1407,7 +1407,7 @@ void func_000755D0(void)
 #undef D_00313A78
 #undef D_00313A7A
 
-extern float D_001D27B0;
+extern float float_1_0;
 extern unsigned char D_002FA5BA;
 extern unsigned char D_002FA5B8;
 extern unsigned char D_002FA5B9;
@@ -1415,7 +1415,7 @@ extern undefined D_002FA5B6;
 extern undefined D_002FA5B7;
 extern unsigned char * D_00313BAC;
 #define D_002FA550 (*(int *)&D_002FA550)
-#define D_001D27B0 (*(int *)&D_001D27B0)
+#define float_1_0 (*(int *)&float_1_0)
 #define D_00311515 (*(signed char *)&D_00311515)
 #define D_00311516 (*(signed char *)&D_00311516)
 #define D_00311518 (*(unsigned short *)&D_00311518)
@@ -1447,7 +1447,7 @@ void func_00075620(char param_1)
   colour[3] = 1.0f;
   if (D_002FA5ED) {
     if (D_002FA544 != D_002FA550)
-      colour[3] = *(float *)&D_001D27B0 - *(float *)&D_002FA3E8;
+      colour[3] = *(float *)&float_1_0 - *(float *)&D_002FA3E8;
     else
       colour[3] = *(float *)&D_002FA3E8;
     rect[0] = 20.0f; rect[1] = 20.0f; rect[2] = 40.0f; rect[3] = 23.0f;
@@ -1814,7 +1814,7 @@ void func_00075E50(void)
   }
 }
 #undef D_002FA550
-#undef D_001D27B0
+#undef float_1_0
 #undef D_00311515
 #undef D_00311516
 #undef D_00311518

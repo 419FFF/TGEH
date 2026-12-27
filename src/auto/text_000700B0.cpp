@@ -140,7 +140,7 @@ extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 void func_00070430(void)
 {
-  extern float D_00329234, D_002FA2E8, D_001D27B0, D_002FA2D4, float_0_0, D_002FA2FC;
+  extern float D_00329234, D_002FA2E8, float_1_0, D_002FA2D4, float_0_0, D_002FA2FC;
   int a[21];
   struct { int x, y, z; float w; } c;
   float r[4];
@@ -159,11 +159,11 @@ void func_00070430(void)
   c.x = 0;
   c.y = 0;
   c.z = 0;
-  float f = (D_001D27B0 - D_00329234) * D_002FA2D4 + D_002FA2E8 * D_00329234;
+  float f = (float_1_0 - D_00329234) * D_002FA2D4 + D_002FA2E8 * D_00329234;
   if (D_002FA2FC > float_0_0) {
     c.w = D_002FA2FC * D_002FA2FC;
     if ((long double)float_0_0 != (long double)f)
-      c.w = (D_001D27B0 - c.w) * f + c.w;
+      c.w = (float_1_0 - c.w) * f + c.w;
   } else {
     c.w = f;
   }
@@ -178,13 +178,13 @@ void func_00070560(int param_1)
 {
   extern int mode_next;
   extern float D_002FA304;
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float D_001E3EF8;
   extern float D_002FA2E8;
   extern float D_002FA2D4;
   float t;
   mode_next = param_1;
-  t = D_001D27B0 / D_001E3EF8;
+  t = float_1_0 / D_001E3EF8;
   D_002FA304 = t + t;
   D_002FA2E8 = D_002FA2E8 + D_002FA304;
   D_002FA2D4 = D_002FA2E8;
@@ -300,7 +300,7 @@ void mode_frame_update()
   extern float D_002FA304;
   extern float D_002FA2D4;
   extern float float_0_0;
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float D_001D313C;
   extern float D_001D314C;
   extern float D_001D5D04;
@@ -356,7 +356,7 @@ void mode_frame_update()
     D_002FA310 = func_000B06B0();
     if (func_000707B0(0xff) == 0)
     {
-      D_002FA308 += D_001D27B0 / D_001E4618;
+      D_002FA308 += float_1_0 / D_001E4618;
       if (D_002FA308 > D_001D313C)
       {
         float amount = D_002FA2FC + D_001D314C;
@@ -368,7 +368,7 @@ void mode_frame_update()
         if ((D_002FA2F0 && (D_002FA308 > D_001D5D00)) && (mode_current == 1))
         {
           mode_next = 2;
-          float step = D_001D27B0 / D_001E3EF8;
+          float step = float_1_0 / D_001E3EF8;
           step += step;
           D_002FA2E8 += (D_002FA304 = step);
           D_002FA2D4 = D_002FA2E8;
@@ -382,7 +382,7 @@ void mode_frame_update()
     }
     if (mode_current != mode_next)
     {
-      if (D_002FA2E8 >= D_001D27B0)
+      if (D_002FA2E8 >= float_1_0)
       {
         void (*exit_fn)() = mode_table[mode_current].exit;
         if (exit_fn)
@@ -401,7 +401,7 @@ void mode_frame_update()
         mode_current = mode_next;
         D_002FA2FC = 0.0f;
         D_002FA308 = 0.0f;
-        float step = (D_001D27B0 / D_001E3EF8) * D_001D3324;
+        float step = (float_1_0 / D_001E3EF8) * D_001D3324;
         D_002FA2E8 += (D_002FA304 = step);
         D_002FA2D4 = D_002FA2E8;
       }
@@ -417,7 +417,7 @@ void mode_frame_update()
     if (D_002FA2D4 > float_0_0)
     {
       D_002FA2D4 = D_002FA2E8;
-      if ((D_002FA2E8 += D_002FA304) > D_001D27B0)
+      if ((D_002FA2E8 += D_002FA304) > float_1_0)
       {
         D_002FA2E8 = 1.0f;
       }

@@ -209,8 +209,8 @@ void func_00045790(int param_1)
   case 1:
     s->time += D_001E461C * s->speed;
     t = s->time / s->length;
-    extern float D_001D27B0;
-    if (t > D_001D27B0) {
+    extern float float_1_0;
+    if (t > float_1_0) {
       t = 1.0f;
       s->state = 2;
     }

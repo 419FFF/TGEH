@@ -8,14 +8,14 @@
   TrailNode *first = head->node;
   float t = 0.0f;
 #if K & 1
-  float inv = _D_001D27B0 - _D_00329234;
+  float inv = float_1_0 - _D_00329234;
   float sx = inv * first->pos.x + _D_00329234 * head->pos.x;
   float sy = inv * first->pos.y + _D_00329234 * head->pos.y;
   float sz = inv * first->pos.z + _D_00329234 * head->pos.z;
 #else
-  float sx = (_D_001D27B0 - _D_00329234) * first->pos.x + _D_00329234 * head->pos.x;
-  float sy = (_D_001D27B0 - _D_00329234) * first->pos.y + _D_00329234 * head->pos.y;
-  float sz = (_D_001D27B0 - _D_00329234) * first->pos.z + _D_00329234 * head->pos.z;
+  float sx = (float_1_0 - _D_00329234) * first->pos.x + _D_00329234 * head->pos.x;
+  float sy = (float_1_0 - _D_00329234) * first->pos.y + _D_00329234 * head->pos.y;
+  float sz = (float_1_0 - _D_00329234) * first->pos.z + _D_00329234 * head->pos.z;
 #endif
   if (threshold > float_0_0) {
 #if K & 32768

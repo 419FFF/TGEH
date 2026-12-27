@@ -115,7 +115,7 @@ char func_0005E1C0()
     extern char D_002EEE84, D_002EEF29, D_002EEF28;
     extern int D_00307D08, D_00313A90, D_00313AC4, D_00307DF8, D_002EED64;
     extern V3 D_002EEEBC;
-    extern float D_001D27B0, D_002EEE8C, D_001E461C, D_001D31C8, D_001D27EC;
+    extern float float_1_0, D_002EEE8C, D_001E461C, D_001D31C8, D_001D27EC;
     extern float D_001D3FA8, D_001D3324, D_001D29F4, D_002EEEE0;
     extern float D_002EEE90;
     float func_0012E870(V3*, V3*);
@@ -143,7 +143,7 @@ char func_0005E1C0()
         return 1;
     a = ((Input*)D_00307D08)->axes[D_00313A90].value;
     b = ((Input*)D_00307D08)->axes[D_00313AC4].value;
-    if (func_0012E870(&D_002EEE94, &D_002EEEBC) > D_001D27B0) {
+    if (func_0012E870(&D_002EEE94, &D_002EEEBC) > float_1_0) {
         D_002EEE8C = 0.0f;
         D_002EEE90 = 0.0f;
         D_002EEF29 = 0;

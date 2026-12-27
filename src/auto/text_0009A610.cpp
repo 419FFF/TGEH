@@ -207,7 +207,7 @@ void func_0009A9C0(void)
   extern bool D_00308150, D_00308151, D_00308152;
   extern char D_001D3758, D_001D37EC, D_001D72D8;
   extern unsigned int D_00307DC8, D_001E4618;
-  extern float D_001D27B0, D_001D290C, g_game_time;
+  extern float float_1_0, D_001D290C, g_game_time;
   int Level_Load(...);
   int func_000679B0(...);
   bool func_00061610(...);
@@ -250,7 +250,7 @@ void func_0009A9C0(void)
     D_001E4625 = 1;
     if (D_00308150) {
       pf = object_get_property(D_00308158, &D_001D3758, 0);
-      *pf = *pf + (double)D_001D27B0;
+      *pf = *pf + (double)float_1_0;
       iVar4 = func_000F9C00(g_player, &D_001D37EC);
       *(int *)(iVar4 + 0x20) = iVar4 + 0x5c;
       *(int *)(iVar4 + 0x1c) = g_player;

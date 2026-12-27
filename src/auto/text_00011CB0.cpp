@@ -9,7 +9,7 @@ extern float _D_002EAEAC;
 extern float _D_002EAE60;
 extern float _D_002EAEA8;
 extern float _D_001D2808;
-extern float _D_001D27B0;
+extern float float_1_0;
 extern void __cdecl func_00011000(float);
 
 void func_00011CB0(undefined4 *param_1, undefined4 *param_2)

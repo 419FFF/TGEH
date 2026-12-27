@@ -12,7 +12,7 @@ extern void func_0012ECA0(void *, float);
 extern float vec3_length(void *);
 extern void func_0005D5D0(int *);
 extern bool _func_0005D690(int *p, int q);
-extern float _D_001D27B0;
+extern float float_1_0;
 
 extern float _D_001D2BC0;
 extern float _D_002EEE80;
@@ -23,7 +23,7 @@ void _func_0005DB00(void)
   extern float D_002EEEF8[3];
   extern float D_002EEE80;
   extern float D_002EEE6C;
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern int D_002EED18;
   extern int D_00324AFC;
   void func_0012F0F0(float *);
@@ -42,7 +42,7 @@ void _func_0005DB00(void)
   vec3_rotate(D_002EEEE8, m);
   vec3_rotate(D_002EEEF8, m);
   D_002EEE6C = 1.0f;
-  if (D_001D27B0 > *(float *)(D_002EED18 + 0x324))
+  if (float_1_0 > *(float *)(D_002EED18 + 0x324))
     D_002EEE6C = *(float *)(D_002EED18 + 0x324);
   if (D_002EEE6C > *(float *)(D_00324AFC + 0x324))
     D_002EEE6C = *(float *)(D_00324AFC + 0x324);
@@ -53,7 +53,7 @@ void _func_0005DBE0(float *p) { void _func_0005DA90(float *); void func_0012E6D0
 void func_0005DC60(void)
 {
   extern float D_002EEEDC;
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float D_001D27FC;
   extern float D_001D2BB4;
   float vec3_length(void *);
@@ -66,7 +66,7 @@ void func_0005DC60(void)
   char func_00060B60(int *, void *, int);
   struct { int a, b, c, d; } x;
   float v;
-  if (D_002EEEDC < D_001D27B0)
+  if (D_002EEEDC < float_1_0)
   {
     x.a = g_cameraPosition;
     x.b = D_002EEF0C;
@@ -77,7 +77,7 @@ void func_0005DC60(void)
     if (!func_00060B60(&D_002EEE94, &x, 0))
     {
       D_002EEEDC = D_002EEEDC + D_001D2BB4;
-      if (D_002EEEDC > D_001D27B0)
+      if (D_002EEEDC > float_1_0)
       {
         D_002EEEDC = 1.0f;
       }

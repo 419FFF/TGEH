@@ -229,8 +229,8 @@ bool func_00047840(int *param_1, float *m)
   m[6] = 0.0f;
   m[1] = 0.0f;
   m[9] = 0.0f;
-  extern float D_001D27B0;
-  if (p->t > D_001D27B0) p->t = -1.0f;
+  extern float float_1_0;
+  if (p->t > float_1_0) p->t = -1.0f;
   return false;
 }
 
@@ -329,7 +329,7 @@ float __cdecl _func_00047C90(int a, float f, int *out)
     void _func_0012ED20(int *, float *, float);
     float _func_0012E940(...);
     extern int _D_00307DF8;
-    extern float _D_001D27B0;
+    extern float float_1_0;
     float len;
     float p[4];
     float q[4];
@@ -346,7 +346,7 @@ float __cdecl _func_00047C90(int a, float f, int *out)
     p[1] = p[1] - f;
     _func_0012E6D0(v, q, p);
     len = _func_0012E940(v);
-    if (out) _func_0012ED20(out, v, _D_001D27B0 / len);
+    if (out) _func_0012ED20(out, v, float_1_0 / len);
     return len;
 }
 

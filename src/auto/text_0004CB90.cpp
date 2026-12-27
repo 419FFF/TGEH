@@ -293,7 +293,7 @@ void chase_enemy_update(int object)
   float *object_get_property(...);
   int func_000120B0(...);
   extern undefined4 D_001E461C;
-  extern float D_001D27B0, D_001D4270, float_0_0, float_0_1, D_001D29DC;
+  extern float float_1_0, D_001D4270, float_0_0, float_0_1, D_001D29DC;
   extern void (*D_002EAF80)(int *);
   extern int D_001D2AF8, D_001D5010, D_001D2910;
   int *enemy;
@@ -311,7 +311,7 @@ void chase_enemy_update(int object)
     frames = (uint *)enemy[CHASE_STAND_FRAMES];
     anim_play(object + 100, 2, frames[0], frames[1], frames[2], 0x3e4ccccd);
     *(float *)&enemy[CHASE_TIMER] = 0.0f;
-    *(float *)&enemy[CHASE_IDLE_DELAY] = (func_00131760() + D_001D27B0) * 20.0f;
+    *(float *)&enemy[CHASE_IDLE_DELAY] = (func_00131760() + float_1_0) * 20.0f;
     *enemy = CHASE_STANDING;
   case CHASE_STANDING:
     if ((senses & 3) != 0 && chase_enemy_can_reach_player(object, enemy) != 0) {
@@ -450,7 +450,7 @@ void chase_enemy_update(int object)
         D_002EAF80(event);
       }
       health = object_get_property(object, &D_001D2AF8, 2);
-      if ((int)(*health -= D_001D27B0) != 0) {
+      if ((int)(*health -= float_1_0) != 0) {
         *enemy = CHASE_HURT;
         frames = (uint *)object_get_property(object, &D_001D5010, 0);
         anim_play(object + 100, 1, frames[0], frames[1], frames[2], 0x3e4ccccd);

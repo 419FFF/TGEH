@@ -36,7 +36,7 @@ void stargate_update(void)
   int func_000B6600(int);
   extern int D_00308158, D_00307DF8;
   extern char D_001DBBE0[], D_001DBBD0[], D_001DBBC0[], D_001DBBB0[], D_001DBB94[], D_001DBB7C[];
-  extern float float_0_0, D_001E461C, D_001D35F8, D_001D28E4, D_001D2A2C, D_001D27B0, D_001D342C, D_001D27EC, D_001DBB78;
+  extern float float_0_0, D_001E461C, D_001D35F8, D_001D28E4, D_001D2A2C, float_1_0, D_001D342C, D_001D27EC, D_001DBB78;
   extern float D_0031FEBC, D_0031FE90;
   extern int D_0031FE8C, D_0031FEC8, D_0031FECC, D_0031FEAC, D_0031FEC4, D_0031FEE0, D_0031FEEC, D_0031FE84, D_0031FE88;
   extern int D_0031FEE4, D_0031FEDC, D_0031FEE8, D_0032520C;
@@ -111,10 +111,10 @@ void stargate_update(void)
     progress = D_0031FEBC / D_0031FE90;
     if (progress < float_0_0)
       progress = float_0_0;
-    else if (progress > D_001D27B0)
-      progress = D_001D27B0;
-    angle = (progress + progress - D_001D27B0) * D_001D342C;
-    blend = (func_00131230(angle) + D_001D27B0) * D_001D27EC;
+    else if (progress > float_1_0)
+      progress = float_1_0;
+    angle = (progress + progress - float_1_0) * D_001D342C;
+    blend = (func_00131230(angle) + float_1_0) * D_001D27EC;
     sin_angle = func_00131250(angle);
     func_001031A0(D_0031FEE4, sin_angle);
     height = ((float)D_0031FE88 - (float)D_0031FE84) * blend + (float)D_0031FE84;

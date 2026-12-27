@@ -50,7 +50,7 @@ struct TurretState {
     float turnSpeed;            /* 0x184 */
 };
 struct CamEvent { int id; char *obj; float pos[3]; float zero[3]; };
-extern float D_001D27B0, D_001E461C, D_001D286C, D_001D2868, D_001D2874, float_0_0;
+extern float float_1_0, D_001E461C, D_001D286C, D_001D2868, D_001D2874, float_0_0;
 extern float D_001D288C, D_001D280C, D_001D314C;
 extern int D_00307D04;
 extern void (*D_002EAF80)(CamEvent *);

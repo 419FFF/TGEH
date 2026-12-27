@@ -35,7 +35,7 @@ void func_000C65F0(void)
   extern volatile float D_00314F88;
   extern int D_00315710, D_00315734, D_00315738, D_00315740, D_00315744, D_00315CD0;
   extern float D_00315728, D_001D2A2C, D_001D341C;
-  extern float D_00315724, D_001D27B0, D_001D28E0;
+  extern float D_00315724, float_1_0, D_001D28E0;
   extern const float D_001D27EC;
   double func_00131760(void);
   int func_0012F120(void *);
@@ -69,7 +69,7 @@ found:
   *(volatile int *)((char *)&D_0031571C + i) = D_00314F84;
   *(float *)((char *)&D_00315720 + i) = D_00314F88 + D_001D341C;
   *(float *)((char *)&D_00315728 + i) = func_00131760() * D_001D2A2C;
-  *(float *)((char *)&D_00315724 + i) = (func_00131760() + D_001D27B0) * D_001D28E0;
+  *(float *)((char *)&D_00315724 + i) = (func_00131760() + float_1_0) * D_001D28E0;
   if ((float)func_00131760() > D_001D27EC) {
     *(float *)((char *)&D_00315724 + i) *= -1.0f;
   }
@@ -107,7 +107,7 @@ void func_000C67C0(float *p, float target, float step)
 
 void func_000C6810(void)
 {
-  extern float D_00314F90, D_001E461C, D_001D715C, D_001D27B0, float_0_0, D_00315C94, D_001D515C, D_001D341C, D_00314F68;
+  extern float D_00314F90, D_001E461C, D_001D715C, float_1_0, float_0_0, D_00315C94, D_001D515C, D_001D341C, D_00314F68;
   extern int D_0031501C[];
   extern Ent6810 D_003159B0[];
   extern char D_00315C80[], D_00314F80[], D_00315D00[];
@@ -134,9 +134,9 @@ void func_000C6810(void)
     }
     if (p->e0 != 0) {
       func_00110060(*piVar3, &buf);
-      f = (D_001D27B0 - func_0012E7B0(&buf.a, D_00315C80) * D_001D715C);
+      f = (float_1_0 - func_0012E7B0(&buf.a, D_00315C80) * D_001D715C);
       if (f < float_0_0) f = float_0_0;
-      else if (f > D_001D27B0) f = D_001D27B0;
+      else if (f > float_1_0) f = float_1_0;
       g = D_00315C94 * f;
       func_001031A0(piVar3[0x32f], g * D_001D515C);
       if (p->e1 == 0) {

@@ -23,7 +23,7 @@ void func_00080D20(int *p, unsigned q)
   float func_00131760(...);
   float func_00131230(float);
   float func_00131250(float);
-  extern float D_001D27AC, D_001D4270, D_001D31C8, D_001D27D4, D_001D2808, D_001D27B0, D_001D2A14;
+  extern float D_001D27AC, D_001D4270, D_001D31C8, D_001D27D4, D_001D2808, float_1_0, D_001D2A14;
   extern unsigned char D_002FBAFD, D_002FBAFC;
   unsigned i;
 
@@ -44,7 +44,7 @@ void func_00080D20(int *p, unsigned q)
   *(unsigned *)(*(int *)(*p + 20) + 8) = 0;
   *(unsigned *)(*(int *)(*p + 20) + 12) = 0;
   for (i = 0; i < 40; i += 8) {
-    *(float *)(*(int *)(*p + 28) + i + 4) = (func_00131760() + D_001D27B0) * D_001D2A14;
+    *(float *)(*(int *)(*p + 28) + i + 4) = (func_00131760() + float_1_0) * D_001D2A14;
     *(float *)(*(int *)(*p + 28) + i) = *(float *)(*(int *)(*p + 28) + i + 4);
   }
   *(unsigned *)(*(int *)(*p + 36)) = 0;

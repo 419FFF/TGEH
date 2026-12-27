@@ -271,9 +271,9 @@ void func_000658A0(Grid_658A0 *g)
   }
 }
 
-void func_00065C60(int p,float f){extern float float_0_0,D_001D27B0;unsigned int i;for(i=0;i<*(unsigned int*)(p+0x4c);i++){*(float*)(*(int*)(p+0x50)+i*0x58+4)=f;if(f>float_0_0)*(float*)(*(int*)(p+0x50)+i*0x58)=D_001D27B0/f;else *(float*)(*(int*)(p+0x50)+i*0x58)=0.0f;}}
+void func_00065C60(int p,float f){extern float float_0_0,float_1_0;unsigned int i;for(i=0;i<*(unsigned int*)(p+0x4c);i++){*(float*)(*(int*)(p+0x50)+i*0x58+4)=f;if(f>float_0_0)*(float*)(*(int*)(p+0x50)+i*0x58)=float_1_0/f;else *(float*)(*(int*)(p+0x50)+i*0x58)=0.0f;}}
 
-void func_00065CC0(int p,int a,int b,float f){extern float float_0_0,D_001D27B0;int i=*(int*)(p+8)*b+a;*(float*)(*(int*)(p+0x50)+i*0x58+4)=f;if(f>float_0_0)*(float*)(*(int*)(p+0x50)+i*0x58)=D_001D27B0/f;else *(int*)(*(int*)(p+0x50)+i*0x58)=0;}
+void func_00065CC0(int p,int a,int b,float f){extern float float_0_0,float_1_0;int i=*(int*)(p+8)*b+a;*(float*)(*(int*)(p+0x50)+i*0x58+4)=f;if(f>float_0_0)*(float*)(*(int*)(p+0x50)+i*0x58)=float_1_0/f;else *(int*)(*(int*)(p+0x50)+i*0x58)=0;}
 
 void func_00065D10(int p,float v,int x){int func_000658A0(...);*(float *)(p+0x14)=v;*(int *)(p+0x18)=x;func_000658A0(p);}
 

@@ -6,7 +6,7 @@ static int D_002FDDBC;
 static int D_002FDDB0,D_002FDDB4,D_002FDD9C,D_002FDD98;
 extern int D_002FDDAC,D_0030809C;
 extern unsigned int D_001E4618;
-extern float float_0_0,D_001D290C,D_001D27B0,D_001D65B0,D_001D27EC,D_001D2808,D_001D27D4;
+extern float float_0_0,D_001D290C,float_1_0,D_001D65B0,D_001D27EC,D_001D2808,D_001D27D4;
 struct TrailParticle { char unk0[0x20]; float alive; char unk24[0xc]; float velocity[3]; char unk3C[0x1c]; };
 static __forceinline float FrameTime(void) { return 1.0f / D_001E4618; }
 struct S856F0 { int unk0; float *a; int unk8; int *b; int unk10; int *c; int unk18; int *d; int unk20; int *e; };
@@ -23,7 +23,7 @@ void _func_000856F0(int *param_1, undefined4 param_2)
   int func_0011CFC0(...);
   float func_00131760(...);
   float func_0012EA60(...);
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float D_001D2B64;
   unsigned int i;
   float f;
@@ -32,10 +32,10 @@ void _func_000856F0(int *param_1, undefined4 param_2)
   i = 0;
   do {
     f = func_00131760();
-    *(float *)(i + *(int *)(*param_1 + 4)) = f + f - D_001D27B0;
+    *(float *)(i + *(int *)(*param_1 + 4)) = f + f - float_1_0;
     *(undefined4 *)(*(int *)(*param_1 + 4) + 4 + i) = 0;
     f = func_00131760();
-    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = f + f - D_001D27B0;
+    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = f + f - float_1_0;
     func_0012EA60((float *)(*(int *)(*param_1 + 4) + i));
     *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + i) * D_001D2B64;
     *(float *)(*(int *)(*param_1 + 4) + 8 + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + 8 + i) * D_001D2B64;

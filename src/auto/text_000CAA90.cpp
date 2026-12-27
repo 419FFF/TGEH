@@ -9,7 +9,7 @@ void func_000CAA90(float *param_1)
 {
  int func_00110300(...),func_00110060(...),func_0012F890(...);
  extern int D_00318D10,D_00313B60,D_001DA9F0;
- extern float D_001D27B0,D_001DA9EC,D_001D2800,D_0031AA10,D_0031AA0C;
+ extern float float_1_0,D_001DA9EC,D_001D2800,D_0031AA10,D_0031AA0C;
  float v[4];
  float fVar1,fVar2;
  __declspec(align(16)) float local_50[16];
@@ -22,9 +22,9 @@ void func_000CAA90(float *param_1)
  v[0]=param_1[0]; v[1]=param_1[1]; v[2]=param_1[2];
  func_0012F890(v,local_50);
  {
- float inv=D_001D27B0/v[2];
- D_0031AA10=(v[1]*inv*fVar2-D_001D27B0)*D_001DA9EC;
- D_0031AA0C=(v[0]*inv*fVar1+D_001D27B0)*D_001D2800;
+ float inv=float_1_0/v[2];
+ D_0031AA10=(v[1]*inv*fVar2-float_1_0)*D_001DA9EC;
+ D_0031AA0C=(v[0]*inv*fVar1+float_1_0)*D_001D2800;
  }
 }
 
@@ -47,12 +47,12 @@ void func_000CAB50(void)
 
 void func_000CABE0(void)
 {
- extern float D_001D27F4,D_0031A9D8,float_0_0,D_001D27B0;
+ extern float D_001D27F4,D_0031A9D8,float_0_0,float_1_0;
  extern int D_0031A9EC;
  int func_00116130(int,float);
  float value=D_001D27F4-D_0031A9D8;
  if(value<float_0_0) value=float_0_0;
- else if(value>D_001D27B0) value=D_001D27B0;
+ else if(value>float_1_0) value=float_1_0;
  func_00116130(D_0031A9EC,value*100.0f);
 }
 
@@ -243,7 +243,7 @@ void func_000CB2F0(void)
   extern int D_00318D18;
   extern float D_001D2BF4;
   extern float D_001D28E4;
-  extern float float_0_0, D_001D27B0;
+  extern float float_0_0, float_1_0;
   extern int D_0031A96C[7];
   extern volatile char D_0031A9A4[7];
   extern int D_0031A9B0, D_0031A9C4, D_0031A9AC;
@@ -255,7 +255,7 @@ void func_000CB2F0(void)
 
   if (D_0031A950 == 3 && D_00318D18 != 2) {
     *(float *)&D_0031A9C4 = *(float *)&D_0031A9C4 + D_001D2BF4;
-    if (*(float *)&D_0031A9C4 > D_001D27B0)
+    if (*(float *)&D_0031A9C4 > float_1_0)
       *(float *)&D_0031A9C4 = 1.0f;
   } else {
     *(float *)&D_0031A9C4 = *(float *)&D_0031A9C4 - D_001D28E4;

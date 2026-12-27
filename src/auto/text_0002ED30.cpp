@@ -464,7 +464,7 @@ extern float D_002EE850;
 extern float D_001D3E00;
 extern float D_001D2B64;
 extern float float_0_0;
-extern float D_001D27B0;
+extern float float_1_0;
 extern float D_001D290C;
 extern int g_game_time;
 /* The path a state follows (its +0x134). The original works on it through a pointer of its own: stores through

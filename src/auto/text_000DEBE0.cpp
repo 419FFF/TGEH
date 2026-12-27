@@ -404,7 +404,7 @@ extern int D_0031FD90, D_0031FD94, D_0031FD98, D_0031FD9C, D_0031FDA0, D_0031FDA
 
   extern const float D_001DB3CC;
   extern const float D_001D7B70;
-  extern const float D_001D27B0;
+  extern const float float_1_0;
   extern const float D_001D27FC;
   volatile unsigned long new_var;
   extern const float D_001D3ADC;
@@ -707,7 +707,7 @@ extern int D_0031FD90, D_0031FD94, D_0031FD98, D_0031FD9C, D_0031FDA0, D_0031FDA
 
     m[8] = 0.0f;
     m[9] = 0.0f;
-    func_00116130(D_0031FDB4[i], (D_001D27B0 - D_0031FD18[i]) * D_001D27FC);
+    func_00116130(D_0031FDB4[i], (float_1_0 - D_0031FD18[i]) * D_001D27FC);
     (*((short *) ((*((int *) (obj + 0xe0))) + 0x2a)))--;
   }
 

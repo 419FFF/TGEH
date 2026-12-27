@@ -63,7 +63,7 @@ void __cdecl _func_000ED920(void)
     int _func_00120E20(...), _func_00120E00(...), _func_00120EA0(...), _func_00120ED0(...), _func_00120F60(...), _func_00120F70(...), _func_00120F80(...), _func_001054B0(...), _func_00121990(...), _func_00105990(...), _func_000688D0(...);
     int _func_00120E50(float, float);
     extern int _D_00324650, _D_00313A74, _D_0032B70C, _D_003250F8, _D_00324648, _D_0032464C;
-    extern float _D_001D27B0, _D_00329234, _D_00324660, _D_00324654;
+    extern float float_1_0, _D_00329234, _D_00324660, _D_00324654;
     if (_D_00324650) {
         float d;
         _func_00120E20(0, 0, 0x459c4000, 0x43f00000);
@@ -74,7 +74,7 @@ void __cdecl _func_000ED920(void)
         _func_00120F60(0x3f4ccccd);
         _func_00120F70(0x3f4ccccd);
         _func_00120F80(0x3fe66666, 0x3fe66666);
-        d = (float)((double)_D_001D27B0 - _D_00329234);
+        d = (float)((double)float_1_0 - _D_00329234);
         _func_00120E50((float)((double)d * _D_00324660 + (double)_D_00329234 * _D_00324654), 395.0f);
         _D_003250F8 = 0;
         _func_001054B0(_D_00324648);
@@ -138,7 +138,7 @@ void func_000EDAE0(float x1, float y1, float x2, float y2, float scale, const ch
 #pragma optimize("", on)
 static __declspec(noinline) void _func_000EDBC0(float x1, float y1, float x2, float y2, int dimmed, int icon)
 {
-  extern float D_00324640, D_003246E0, D_001D27B0, D_001D27EC, D_001D31C8;
+  extern float D_00324640, D_003246E0, float_1_0, D_001D27EC, D_001D31C8;
   extern char D_001E59B8, D_001E59B0, D_001E59A8, D_00324670;
   extern int D_001E59A4, D_003246F8;
   int _func_0011BDD0(...), _func_00133F30(...), _func_0011E4A0(...);
@@ -178,7 +178,7 @@ static __declspec(noinline) void _func_000EDBC0(float x1, float y1, float x2, fl
 
 extern undefined4 D_001D27EC;
 extern undefined4 D_003246D4;
-extern undefined4 D_001D27B0;
+extern undefined4 float_1_0;
 extern undefined4 D_001D27AC;
 longdouble func_00131250(float param_1, float param_2);
 static __declspec(noinline) void _func_000EDD30(float x0, float y0, float x1, float y1, int icon)

@@ -6,7 +6,7 @@ void func_00087300(int *param_1, undefined4 param_2)
 {
   int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
   float func_00131760(...),func_0012EA60(...);
-  extern float D_001D27EC,D_001D411C,D_001D27B0,D_001D2B64;
+  extern float D_001D27EC,D_001D411C,float_1_0,D_001D2B64;
   extern float D_001D2E24;
   extern float D_001D4270;
   extern float D_001D2C00;
@@ -42,8 +42,8 @@ void func_00087300(int *param_1, undefined4 param_2)
   *(undefined4 *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3f4ccccd;
  uVar4=0;
  do {
- *(float *)(*(int *)(*param_1+28)+uVar4)=(func_00131760()+D_001D27B0)*D_001D2B64;
- float f=(func_00131760()+D_001D27B0)*D_001D2B64;
+ *(float *)(*(int *)(*param_1+28)+uVar4)=(func_00131760()+float_1_0)*D_001D2B64;
+ float f=(func_00131760()+float_1_0)*D_001D2B64;
  uVar4+=8;
  *(float *)(*(int *)(*param_1+28)+uVar4-4)=f;
  }while(uVar4<32);
@@ -250,14 +250,14 @@ void func_00087AF0(int *param_1, undefined4 param_2)
   int func_0011CE30(...);
   int func_0011CE50(...);
   int func_0011CF30(...);
-  extern float D_001D27B0, D_001D2B64, D_001D2A2C, D_001D29F4;
+  extern float float_1_0, D_001D2B64, D_001D2A2C, D_001D29F4;
   unsigned int i;
 
   *param_1 = func_0011CD40(10, 0x10, 1, 1, 1);
   for (i = 0; i < 120; i += 12) {
-    *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * 2 - D_001D27B0;
+    *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * 2 - float_1_0;
     *(int *)(*(int *)(*param_1 + 4) + i + 4) = 0;
-    *(float *)(*(int *)(*param_1 + 4) + i + 8) = func_00131760() * 2 - D_001D27B0;
+    *(float *)(*(int *)(*param_1 + 4) + i + 8) = func_00131760() * 2 - float_1_0;
     func_0012EA60((void *)(*(int *)(*param_1 + 4) + i));
     *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + i) * D_001D2B64;
     *(float *)(*(int *)(*param_1 + 4) + i + 8) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + i + 8) * D_001D2B64;

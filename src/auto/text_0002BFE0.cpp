@@ -76,7 +76,7 @@ void func_0002C170(int object)
 {
   extern float float_0_0;
   extern float D_001E461C;
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern char D_001D3AA8;
   extern char D_001D3A9C;
   extern char D_001D3A90;
@@ -140,8 +140,8 @@ void func_0002C170(int object)
       oldPosition[0] = model[12];
       oldPosition[1] = model[13];
       oldPosition[2] = model[14];
-      fraction = D_001D27B0 - (timers[0x18] - timers[0x1c]) / timers[0x18];
-      if (fraction > D_001D27B0)
+      fraction = float_1_0 - (timers[0x18] - timers[0x1c]) / timers[0x18];
+      if (fraction > float_1_0)
       {
         fraction = 1.0f;
         state[0] = 2;
@@ -283,7 +283,7 @@ void func_0002C770(int object)
 {
   extern float float_0_0;
   extern float D_001E461C;
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float D_001D27F8;
   extern float D_001D3AE4;
   extern float D_001D3AE0;
@@ -371,8 +371,8 @@ void func_0002C770(int object)
       oldPosition[2] = model[14];
       if (state[0] == 1)
       {
-        fraction = D_001D27B0 - (time[0x15] - time[0x1c]) / time[0x15];
-        if (fraction > D_001D27B0)
+        fraction = float_1_0 - (time[0x15] - time[0x1c]) / time[0x15];
+        if (fraction > float_1_0)
         {
           fraction = 1.0f;
           if (time[0x16] != float_0_0)
@@ -394,7 +394,7 @@ void func_0002C770(int object)
           else if (distance < D_001D3AE4)
           {
             door_settle_time = D_001D27EC + g_game_time;
-            D_00307DF4 = (D_001D27B0 - (distance - D_001D27F8) * D_001D3AE0) * D_001D3ADC;
+            D_00307DF4 = (float_1_0 - (distance - D_001D27F8) * D_001D3AE0) * D_001D3ADC;
           }
         }
         if (*((char *) (state + 0x1e)))
@@ -404,8 +404,8 @@ void func_0002C770(int object)
       }
       else
       {
-        fraction = D_001D27B0 - (time[0x17] - time[0x1c]) / time[0x17];
-        if (fraction > D_001D27B0)
+        fraction = float_1_0 - (time[0x17] - time[0x1c]) / time[0x17];
+        if (fraction > float_1_0)
         {
           fraction = 1.0f;
           if (time[0x18] != float_0_0)
@@ -429,7 +429,7 @@ void func_0002C770(int object)
           else if (distance < D_001D3AE4)
           {
             door_settle_time = g_game_time + D_001D28C0;
-            D_00307DF4 = (D_001D27B0 - (distance - D_001D27F8) * D_001D3AE0) * D_001D314C;
+            D_00307DF4 = (float_1_0 - (distance - D_001D27F8) * D_001D3AE0) * D_001D314C;
           }
         }
         if (*((char *) (state + 0x1e)))

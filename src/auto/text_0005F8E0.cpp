@@ -14,7 +14,7 @@
 
 #pragma optimize("y", off)
 
-extern float float_0_0,D_001D27B0;
+extern float float_0_0,float_1_0;
 extern void __cdecl func_0012F810(float*,int,int);
 #pragma optimize("y", on)
 

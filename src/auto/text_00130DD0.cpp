@@ -12,12 +12,12 @@ static inline void Cross_00130590(float *out, const float *a, const float *b)
   out[2] = a[0] * b[1] - a[1] * b[0];
 }
 
-extern float D_001D27B0;
+extern float float_1_0;
 extern double D_001DF1B0;
 void func_00011CB0(float *dst, void *src);
 #pragma intrinsic(fabs)
 
-extern float D_001D27B0, D_001D3324;
+extern float float_1_0, D_001D3324;
 
 void func_00130DD0(float *out, float *pa, float *b, float t)
 {

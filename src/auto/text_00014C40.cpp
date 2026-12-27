@@ -8,14 +8,14 @@ float func_00014C40(int p, int q, int r)
 {
   char func_00012120(...); int func_00011CB0(...); int func_0012F7A0(...); int func_000F8F40(...);
   int func_00069540(...); int func_00110060(...); char func_0011AFD0(...);
-  extern float D_001D27B0; extern float float_0_0;
+  extern float float_1_0; extern float float_0_0;
   V3 *ps = (V3*)(p + 0xf4); V3 *pd = (V3*)(p + 0xe8);
   struct { int cnt; int list[602]; int n; } buf;
   __declspec(align(16)) float m[4][4];
   __declspec(align(16)) float m2[4][4];
   V3 a; int b[4];
   int i;
-  if (func_00012120(p, pd, ps, q, r)) return D_001D27B0;
+  if (func_00012120(p, pd, ps, q, r)) return float_1_0;
   a = *ps;
   func_00011CB0(m, q);
   *(V3*)b = *pd;
@@ -28,7 +28,7 @@ float func_00014C40(int p, int q, int r)
     do {
       if (*e != 0) {
         func_00110060(*e, m2);
-        if (func_0011AFD0(*e, m, &a, m2)) return D_001D27B0;
+        if (func_0011AFD0(*e, m, &a, m2)) return float_1_0;
       }
       i++; e += 3;
     } while (i != buf.n);

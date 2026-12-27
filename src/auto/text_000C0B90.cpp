@@ -5,7 +5,7 @@
 #include <string.h>
 
 extern int g_player, D_00314D90;
-extern float g_game_time, D_001D27B0, float_0_0, D_001D27F8, D_001D35F8, D_001E461C, D_001D2B64, D_001D35FC, D_001D4EB0, D_001D2C00, D_001D27EC, D_001D9A24, D_001D5D00;
+extern float g_game_time, float_1_0, float_0_0, D_001D27F8, D_001D35F8, D_001E461C, D_001D2B64, D_001D35FC, D_001D4EB0, D_001D2C00, D_001D27EC, D_001D9A24, D_001D5D00;
 int func_00110060(...);
 int vec3_add_to(...);
 int func_0012EA60(...);

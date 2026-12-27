@@ -289,7 +289,7 @@ static __forceinline void light_inline(char &flag, int mesh, int on)
 
   extern const float D_001DB3CC;
   extern const float D_001D7B70;
-  extern const float D_001D27B0;
+  extern const float float_1_0;
   extern const float D_001D27FC;
   volatile unsigned long new_var;
   extern const float D_001D3ADC;
@@ -592,7 +592,7 @@ static __forceinline void light_inline(char &flag, int mesh, int on)
 
     m[8] = 0.0f;
     m[9] = 0.0f;
-    func_00116130(D_0031FDB4[i], (D_001D27B0 - D_0031FD18[i]) * D_001D27FC);
+    func_00116130(D_0031FDB4[i], (float_1_0 - D_0031FD18[i]) * D_001D27FC);
     (*((short *) ((*((int *) (obj + 0xe0))) + 0x2a)))--;
   }
 

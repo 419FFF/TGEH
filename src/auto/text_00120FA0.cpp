@@ -678,7 +678,7 @@ int *func_00122830(void)
     extern unsigned int D_0032F900;
     extern int *D_0032F76C[];
     extern int *D_0032F75C;
-    extern float float_0_0, float_0_1, D_001D27B0;
+    extern float float_0_0, float_0_1, float_1_0;
     int func_0013B380(...);
     int *p;
     int t;

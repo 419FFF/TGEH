@@ -5,7 +5,7 @@ extern "C" unsigned int strlen(const char*);
 extern "C" char* strcpy(char*, const char*);
 extern "C" char* strcat(char*, const char*);
 extern int _D_0032511C;
-extern float _D_001D27B0;
+extern float float_1_0;
 
 static inline void set_float_pair(float first, float second)
 {
@@ -319,7 +319,7 @@ extern int _D_0032511C;
 unsigned char func_000FC440(void *a,int *p){int func_00105F80(...);int func_00106B00(...);func_00105F80();func_00106B00(**(int **)((char*)p+4),&_D_0032511C);return 1;}
 
 extern int _D_0032511C;
-extern float _D_001D27B0;
+extern float float_1_0;
 unsigned char func_000FC460(void *a, int *p)
 {
     int func_00012D60(...);

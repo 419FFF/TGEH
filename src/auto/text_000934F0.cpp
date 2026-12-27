@@ -54,7 +54,7 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 void _func_000935A0(Buf **out, int obj)
 {
-  extern float D_001D27B0, D_001D411C, D_001D2BF4, D_001D2B60;
+  extern float float_1_0, D_001D411C, D_001D2BF4, D_001D2B60;
   Buf *_func_0011CD40(int,int,int,int,int);
   float _func_00131760();
   float _func_0012EA60(...);
@@ -68,9 +68,9 @@ void _func_000935A0(Buf **out, int obj)
   unsigned int i;
   *out = _func_0011CD40(10,10,1,4,1);
   for (i = 0; i < 0x78; i += 0xc) {
-    *(float *)((char *)(*out)->a + i) = _func_00131760() * 2 - D_001D27B0;
-    *(float *)((char *)(*out)->a + i + 4) = _func_00131760() * 2 - D_001D27B0;
-    *(float *)((char *)(*out)->a + i + 8) = _func_00131760() * 2 - D_001D27B0;
+    *(float *)((char *)(*out)->a + i) = _func_00131760() * 2 - float_1_0;
+    *(float *)((char *)(*out)->a + i + 4) = _func_00131760() * 2 - float_1_0;
+    *(float *)((char *)(*out)->a + i + 8) = _func_00131760() * 2 - float_1_0;
     _func_0012EA60((char *)(*out)->a + i);
     *(float *)((char *)(*out)->a + i) = (float)(_func_00131760() * (double)*(float *)((char *)(*out)->a + i) * D_001D411C);
     *(float *)((char *)(*out)->a + i + 4) = (float)(_func_00131760() * (double)*(float *)((char *)(*out)->a + i + 4) * D_001D411C);
@@ -86,8 +86,8 @@ void _func_000935A0(Buf **out, int obj)
   _ReadWriteBarrier(); i = 0; GG(29)
   ((int *)(*out)->c)[0] = 0x3f000000; ((int *)(*out)->c)[1] = 0x3f000000; ((int *)(*out)->c)[2] = 0x3f000000; ((int *)(*out)->c)[3] = 0x3f800000;
   for (; i < 0x20; i += 8) {
-    *(float *)((char *)(*out)->d + i) = (_func_00131760() + D_001D27B0) * D_001D2B60;
-    *(float *)((char *)(*out)->d + i + 4) = (_func_00131760() + D_001D27B0) * D_001D2B60;
+    *(float *)((char *)(*out)->d + i) = (_func_00131760() + float_1_0) * D_001D2B60;
+    *(float *)((char *)(*out)->d + i + 4) = (_func_00131760() + float_1_0) * D_001D2B60;
   }
   ((int *)(*out)->e)[0] = 0; ((int *)(*out)->e)[1] = 0; ((int *)(*out)->e)[2] = 0x3f800000; ((int *)(*out)->e)[3] = 0x3f800000;
   _func_0011CDF0(obj);
@@ -181,7 +181,7 @@ void func_00093C50(undefined4 param_1, int param_2)
 void func_00093CA0(int p)
 {
     static S_00306E68 *D_00306E68;
-    extern float D_001D27B0;
+    extern float float_1_0;
     extern char D_001D6BFC[];
     extern char D_001D29C7[];
     extern char D_001D7184[];
@@ -201,7 +201,7 @@ void func_00093CA0(int p)
     in = func_00096230(D_00306E68);
     D_00306E68->in = in;
     for (i = 0; i < D_00306E68->in->count; i++) {
-        *(float *)&D_00306E68->in->rows[i].b -= (double)D_001D27B0;
+        *(float *)&D_00306E68->in->rows[i].b -= (double)float_1_0;
     }
     func_00096E40(p);
     func_00093BC0();
@@ -384,7 +384,7 @@ struct S_D_00086B70_arg0 {
 
 // Global/External declarations from the brief
 extern undefined4 D_00306E68;
-extern undefined4 D_001D27B0;
+extern undefined4 float_1_0;
 extern undefined D_001D6BFC;
 extern undefined D_001D29C7;
 extern undefined D_001D7184;

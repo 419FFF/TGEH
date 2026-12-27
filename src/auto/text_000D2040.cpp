@@ -41,7 +41,7 @@ void _func_000D2040(void)
   extern float D_00318E04;
   extern float D_00318E08[3];
   extern float D_00318E14[3];
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern char D_0031AC4A;
   char _func_000CC2C0(void);
   void _func_000CC440(void);
@@ -156,8 +156,8 @@ void _func_000D2040(void)
       _func_00110060(*((unsigned *) (D_00318D10 + 0x2c)), md0);
       _func_0012F310(m90, md0);
       _func_0012F250(m110, m50, m90);
-      D_00318E04 = ((D_001D27B0 / ((float) D_001E4618)) / D_00318E20) + D_00318E04;
-      if (D_00318E04 >= D_001D27B0)
+      D_00318E04 = ((float_1_0 / ((float) D_001E4618)) / D_00318E20) + D_00318E04;
+      if (D_00318E04 >= float_1_0)
     {
       D_00318E04 = 1.0f;
       D_00318DF4 = D_0031AC90;
@@ -527,21 +527,21 @@ int func_000D2D40(int key)
 #pragma optimize("y", on)
 unsigned char func_000D2D70(char *p, int a, int b)
 {
-    extern float float_0_0, _D_001D27B0;
+    extern float float_0_0, float_1_0;
     struct Slot { char on; float time; };
     struct Fader { char pad[0xe0]; char active; Slot slot[1]; };
     Fader *f = (Fader *)p;
     f->active = 1;
     if (f->slot[a].on) {
         if (f->slot[a].time > float_0_0) {
-            f->slot[a].time -= _D_001D27B0;
+            f->slot[a].time -= float_1_0;
         } else {
             f->slot[a].on = 0;
             return 1;
         }
     } else if (f->slot[b].on) {
         if (f->slot[b].time > float_0_0) {
-            f->slot[b].time -= _D_001D27B0;
+            f->slot[b].time -= float_1_0;
         } else {
             f->slot[b].on = 0;
             return 1;

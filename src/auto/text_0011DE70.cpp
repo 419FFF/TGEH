@@ -12,7 +12,7 @@ static __forceinline void FreeEmitterData(int type)
 }
 
 extern float float_0_0;
-extern float D_001D27B0;
+extern float float_1_0;
 
 void func_0011DE70(int obj)
 {

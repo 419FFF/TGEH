@@ -171,7 +171,7 @@ void __movsd(unsigned int *, const unsigned int *, unsigned int);
 void func_00137D20(unsigned int *dst, const unsigned int *src) { memcpy(dst,src,36); }
 
 extern float D_001D6008;
-extern float D_001D27B0;
+extern float float_1_0;
 extern float float_0_0;
 void func_00137D40(float *param_1)
 {
@@ -180,24 +180,24 @@ void func_00137D40(float *param_1)
   param_1[1] = *(float *)&D_00332AB0 * D_001D6008;
   param_1[2] = *(float *)&D_00332AB4 * D_001D6008;
   param_1[3] = *(float *)&D_00332AB8 * D_001D6008;
-  if (*param_1 > D_001D27B0) {
+  if (*param_1 > float_1_0) {
     *param_1 = 1.0f;
   } else if (*param_1 < float_0_0) {
     *param_1 = 0.0f;
   }
-  if (param_1[1] > D_001D27B0) {
+  if (param_1[1] > float_1_0) {
     param_1[1] = 1.0f;
   }
   if (param_1[1] < float_0_0) {
     param_1[1] = 0.0f;
   }
-  if (param_1[2] > D_001D27B0) {
+  if (param_1[2] > float_1_0) {
     param_1[2] = 1.0f;
   }
   if (param_1[2] < float_0_0) {
     param_1[2] = 0.0f;
   }
-  if (param_1[3] > D_001D27B0) {
+  if (param_1[3] > float_1_0) {
     param_1[3] = 1.0f;
   }
   if (param_1[3] < float_0_0) {

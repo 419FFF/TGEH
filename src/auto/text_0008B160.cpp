@@ -214,7 +214,7 @@ void func_0008B640(int *param_1, int param_2)
   float func_00131760(void);
   int func_0011CDF0(...); int func_0011CE20(...); int func_0011CE10(...);
   int func_0011CE30(...); int func_0011CE50(...); int func_0011CF30(...); int func_0011CFC0(...);
-  extern float D_001D2804, D_001D313C, D_001D35F8, D_001D2A2C, D_001D29F4, D_001D27B0, D_001D2B60;
+  extern float D_001D2804, D_001D313C, D_001D35F8, D_001D2A2C, D_001D29F4, float_1_0, D_001D2B60;
   extern int D_00313B54;
   unsigned int i;
 
@@ -230,7 +230,7 @@ void func_0008B640(int *param_1, int param_2)
     *(float *)(*(int *)(*param_1 + 0xc) + i + 8) = func_00131760() * D_001D2A2C - D_001D29F4;
   }
   for (i = 0; i < 0x20; i += 8) {
-    *(float *)(*(int *)(*param_1 + 0x1c) + i + 4) = (func_00131760() + D_001D27B0) * D_001D2B60;
+    *(float *)(*(int *)(*param_1 + 0x1c) + i + 4) = (func_00131760() + float_1_0) * D_001D2B60;
     *(int *)(*(int *)(*param_1 + 0x1c) + i) = *(int *)(*(int *)(*param_1 + 0x1c) + i + 4);
   }
   *(int *)(*(int *)(*param_1 + 0x24)) = 0;
@@ -296,7 +296,7 @@ void func_0008B8F0(int *param_1, unsigned int param_2)
   float func_00131760(...);
   int func_0011CDF0(...); int func_0011CE20(...); int func_0011CE10(...);
   int func_0011CE30(...); int func_0011CE50(...); int func_0011CF30(...); int func_0011CFC0(...);
-  extern float D_001D4270, D_001D31C8, D_001D2B64, D_001D2A2C, D_001D29F4, D_001D27B0;
+  extern float D_001D4270, D_001D31C8, D_001D2B64, D_001D2A2C, D_001D29F4, float_1_0;
   unsigned int i;
 
   *param_1 = func_0011CD40(0x14, 0x14, 1, 4, 1);
@@ -311,7 +311,7 @@ void func_0008B8F0(int *param_1, unsigned int param_2)
     *(float *)(*(int *)(*param_1 + 0xc) + i + 8) = func_00131760() * D_001D2A2C - D_001D29F4;
   }
   for (i = 0; i < 0x20; i += 8) {
-    *(float *)(*(int *)(*param_1 + 0x1c) + i + 4) = (func_00131760() + D_001D27B0) * D_001D31C8;
+    *(float *)(*(int *)(*param_1 + 0x1c) + i + 4) = (func_00131760() + float_1_0) * D_001D31C8;
     *(int *)(*(int *)(*param_1 + 0x1c) + i) = *(int *)(*(int *)(*param_1 + 0x1c) + i + 4);
   }
   *(int *)(*(int *)(*param_1 + 0x24)) = 0;

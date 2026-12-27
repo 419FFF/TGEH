@@ -40,7 +40,7 @@ void func_00021500(int obj)
   extern float D_001E461C;
   extern float D_001D32C8;
   extern float D_001D32C4;
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern char D_001D32A0;
   extern int D_00307DF8;
   int func_00110330(...);
@@ -130,7 +130,7 @@ void func_00021500(int obj)
       else if (s->loud)
       {
         float t = (D_001D32C8 - func_000A2310(s->bank->voices[s->voice].sound)) * D_001D32C4;
-        if (t < D_001D27B0)
+        if (t < float_1_0)
           func_00088A50(s->bank->voices[s->voice].obj, t, 1);
       }
   }

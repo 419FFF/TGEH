@@ -20,7 +20,7 @@ void func_000276E0(int *p)
 {
   extern char *D_00313B60;
   extern int D_00313B54;
-  extern float D_001D3328, D_001D27B0, D_001D3324, D_001D3320;
+  extern float D_001D3328, float_1_0, D_001D3324, D_001D3320;
   int func_001100A0(char *, int *);
   void func_000A2B20(float *);
   void func_000A2B40(float *);
@@ -101,9 +101,9 @@ void func_000276E0(int *p)
     func_000A2AC0(e, w);
     break;
   }
-  ((float *)p)[0x128 / 4] = ((v[0] + v[0]) * D_001D3328 - D_001D27B0) / *(float *)(s + 0xe4) * ((float *)p)[0x134 / 4];
+  ((float *)p)[0x128 / 4] = ((v[0] + v[0]) * D_001D3328 - float_1_0) / *(float *)(s + 0xe4) * ((float *)p)[0x134 / 4];
   float scale = ((float *)p)[0x134 / 4];
-  ((float *)p)[0x12c / 4] = (*(volatile float *)&v[1] * D_001D3320 * D_001D3324 + D_001D27B0) / *(float *)(s + 0xe8) * ((float *)p)[0x134 / 4];
+  ((float *)p)[0x12c / 4] = (*(volatile float *)&v[1] * D_001D3320 * D_001D3324 + float_1_0) / *(float *)(s + 0xe8) * ((float *)p)[0x134 / 4];
   ((float *)p)[0x130 / 4] = scale;
 }
 

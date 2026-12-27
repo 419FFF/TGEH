@@ -13,11 +13,11 @@ struct Thing82CC0 { char pad[0x50]; Tint82CC0 tint; };
 static __forceinline void tintRed82CC0(Tint82CC0 &t)
 {
   float func_00131760(void);
-  extern float float_0_1, D_001D2C00, D_001D28C0, D_001D27B0;
+  extern float float_0_1, D_001D2C00, D_001D28C0, float_1_0;
   t.set(0, func_00131760() * float_0_1 + D_001D2C00);
   t.one(1);
   t.set(2, func_00131760() * float_0_1 + D_001D28C0);
-  t.set(3, (func_00131760() + D_001D27B0) * float_0_1);
+  t.set(3, (func_00131760() + float_1_0) * float_0_1);
 }
 static __forceinline void tintGold82CC0(Tint82CC0 &t)
 {
@@ -53,7 +53,7 @@ void func_00082CC0(int param_1)
   int func_00090180(...);
   extern int D_003080F4;
   float func_00131760(void);
-  extern float float_0_1, D_001D29D8, D_001D2C00, D_001D27EC, D_001D28C0, D_001D27B0;
+  extern float float_0_1, D_001D29D8, D_001D2C00, D_001D27EC, D_001D28C0, float_1_0;
   int func_001105E0(...);
   int func_00110480(...);
   int func_0011DED0(...);
@@ -93,7 +93,7 @@ void func_00082CC0(int param_1)
     *(float *)(*(volatile int *)(*(volatile int *)(*x+0x2c)+0x14)+0)=func_00131760()*float_0_1+D_001D2C00;
     *(int *)(*(int *)(*(int *)(*x+0x2c)+0x14)+4)=0x3f800000;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+8)=func_00131760()*float_0_1+D_001D28C0;
-    *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+12)=(func_00131760()+D_001D27B0)*float_0_1;
+    *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+12)=(func_00131760()+float_1_0)*float_0_1;
     break;
   case 2:
   case 10:
@@ -119,7 +119,7 @@ void func_00082F00(int param_1) {
 extern int D_002FBB14, D_002FBB18, D_002FBB1C, D_003080F4;
 int func_00110060(...),func_00110420(...),func_001105E0(...),func_00110000(...),func_000F8F40(...),func_00110480(...),func_0011E3A0(...),func_0011DED0(...),func_00090180(...);
 float func_00131760(void);
-extern float float_0_1,D_001D29D8,D_001D2C00,D_001D27EC,D_001D28C0,D_001D27B0;
+extern float float_0_1,D_001D29D8,D_001D2C00,D_001D27EC,D_001D28C0,float_1_0;
 __declspec(align(16)) float m[16];
 float v[3];
 int w[4];
@@ -153,7 +153,7 @@ switch(D_003080F4) { case 1: {
  *dest=(float)(a+D_001D2C00);
  (*(float**)(*(int*)(*pp+0x2c)+0x14))[1]=1.0f;
  (*(float**)(*(int*)(*pp+0x2c)+0x14))[2]=func_00131760()*float_0_1+D_001D28C0;
- (*(float**)(*(int*)(*pp+0x2c)+0x14))[3]=(func_00131760()+D_001D27B0)*float_0_1;
+ (*(float**)(*(int*)(*pp+0x2c)+0x14))[3]=(func_00131760()+float_1_0)*float_0_1;
  } break; case 2: case 10:
  pp=(int*)(x+0x50);
  if(pp)_ReadWriteBarrier();else _ReadWriteBarrier();
@@ -211,11 +211,11 @@ int func_000832D0(const char *s)
 {
   return (strcmp(s, "gun_gb") == 0) - 1;
 }
-void func_000832F0(int *p, undefined4 q){int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CF90(...); float func_00131760(...); float func_0012EA60(...); extern float D_001D27B0,D_001D2B60,D_001D31C8,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC; unsigned int i; *p=func_0011CD40(0x32,0x32,4,4,1);
+void func_000832F0(int *p, undefined4 q){int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CF90(...); float func_00131760(...); float func_0012EA60(...); extern float float_1_0,D_001D2B60,D_001D31C8,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC; unsigned int i; *p=func_0011CD40(0x32,0x32,4,4,1);
 for(i=0;i<600;){
-*(float *)(*(int *)(*p+4)+i)=func_00131760()*2-D_001D27B0;
+*(float *)(*(int *)(*p+4)+i)=func_00131760()*2-float_1_0;
 *(int *)(*(int *)(*p+4)+i+4)=0;
-*(float *)(*(int *)(*p+4)+i+8)=func_00131760()*2-D_001D27B0;
+*(float *)(*(int *)(*p+4)+i+8)=func_00131760()*2-float_1_0;
 func_0012EA60((void *)(*(int *)(*p+4)+i));
 *(int *)(*(int *)(*p+12)+i)=*(int *)(*(int *)(*p+4)+i);
 *(int *)(*(int *)(*p+12)+i+4)=0x3e99999a;

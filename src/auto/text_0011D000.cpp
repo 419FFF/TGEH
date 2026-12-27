@@ -10,7 +10,7 @@ struct V4u { unsigned int a, b, c, d; };
 
 int func_0011D1E0(int);
 extern float float_0_0;
-extern float D_001D27B0;
+extern float float_1_0;
 
 struct Obj_0011D000 {
   char name[0x20];
@@ -251,7 +251,7 @@ static __forceinline void FreeEmitterData(int type)
 }
 
 extern float float_0_0;
-extern float D_001D27B0;
+extern float float_1_0;
 void func_0011D0E0(char *s)
 {
   static unsigned int D_003281E0;

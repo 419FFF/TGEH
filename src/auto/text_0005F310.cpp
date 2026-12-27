@@ -270,6 +270,6 @@ void func_0005F8B0(void) {
     func_000A2DF0(0);
 }
 
-extern float float_0_0,D_001D27B0;
+extern float float_0_0,float_1_0;
 extern void __cdecl func_0012F810(float*,int,int);
 #pragma optimize("y", on)

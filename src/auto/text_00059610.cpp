@@ -13,7 +13,7 @@ int _func_00059610(void *arg)
 void func_00059630(char *p, float t, float *o)
 {
     int func_00059320(char *, float, float *);
-    extern float D_001D27B0;
+    extern float float_1_0;
     extern float float_0_0;
     float __cdecl func_00131230(float);
     float __cdecl func_00131250(float);
@@ -120,7 +120,7 @@ static __declspec(noinline) void _func_000598D0(int a, int b, int c, int d, int 
 
 extern int _D_002EEBC8;
 extern float _D_002FA028;
-extern float _D_001D27B0;
+extern float float_1_0;
 extern float _D_001D27EC;
 extern float _D_001D37AC;
 extern float _D_001D527C;

@@ -465,7 +465,7 @@ found:
 }
 longdouble func_0012E910(float*);
 void func_0012EA00(float*);
-extern float D_001D27B0;
+extern float float_1_0;
 void func_00046EB0(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, float *param_6);
 void func_00046EB0(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, float *param_6)
 {
@@ -481,7 +481,7 @@ void func_00046EB0(int param_1, undefined4 param_2, undefined4 param_3, undefine
   *(undefined4 *)(param_1 + 0x604) = 0;
   v[0] = *param_6 - *(float *)(param_1 + 0x5d4);
   v[1] = param_6[2] - *(float *)(param_1 + 0x5dc);
-  if ((float)func_0012E910(v) > D_001D27B0) {
+  if ((float)func_0012E910(v) > float_1_0) {
     ((float (*)(float *))func_0012EA00)(v);
     *(undefined1 *)(param_1 + 0x5e9) = 0;
     *(float *)(param_1 + 0x5e0) = v[0];

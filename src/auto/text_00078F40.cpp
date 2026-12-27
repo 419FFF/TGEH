@@ -146,7 +146,7 @@ void func_000792B0(void) {
     func_0011D0E0((int)&D_001D2F4C);
 }
 
-void func_000792C0(int *p, undefined4 q){int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...); float func_00131760(...); float func_0012EA60(...); extern float _D_001D27B0,_D_001D3F8C; unsigned int i; *p=func_0011CD40(10,4,1,1,1); for(i=0;i<120;i+=12){*(float *)(*(int *)(*p+4)+i)=func_00131760()*2-_D_001D27B0;*(int *)(*(int *)(*p+4)+i+4)=0;*(float *)(*(int *)(*p+4)+i+8)=func_00131760()*2-_D_001D27B0;func_0012EA60((void *)(*(int *)(*p+4)+i));*(float *)(*(int *)(*p+4)+i)=(func_00131760()*(*(float *)(*(int *)(*p+4)+i)))*_D_001D3F8C;*(float *)(*(int *)(*p+4)+i+8)=(func_00131760()*(*(float *)(*(int *)(*p+4)+i+8)))*_D_001D3F8C;} for(i=0;i<48;i+=12){*(float *)(*(int *)(*p+12)+i)=func_00131760();*(float *)(*(int *)(*p+12)+i+4)=func_00131760();*(float *)(*(int *)(*p+12)+i+8)=func_00131760();} *(unsigned int *)(*(int *)(*p+20))=0x3f000000;*(unsigned int *)(*(int *)(*p+20)+4)=0x3f19999a;*(unsigned int *)(*(int *)(*p+20)+8)=0x3f000000;*(unsigned int *)(*(int *)(*p+20)+12)=0x3e99999a;*(unsigned int *)(*(int *)(*p+28))=0x41f00000;*(unsigned int *)(*(int *)(*p+28)+4)=0x41f00000;*(unsigned int *)(*(int *)(*p+36))=0;*(unsigned int *)(*(int *)(*p+36)+4)=0;*(unsigned int *)(*(int *)(*p+36)+8)=0x3f800000;*(unsigned int *)(*(int *)(*p+36)+12)=0x3f800000;func_0011CDF0(q);func_0011CE10(q,0);func_0011CE20(q,0);func_0011CE30(q,0x40c00000,0x40e00000);func_0011CE50(q,0,0,0,0xbe99999a);func_0011CF30(q,0x42200000,0x42200000);func_0011CFC0(q,0x41a00000);}
+void func_000792C0(int *p, undefined4 q){int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...); float func_00131760(...); float func_0012EA60(...); extern float float_1_0,_D_001D3F8C; unsigned int i; *p=func_0011CD40(10,4,1,1,1); for(i=0;i<120;i+=12){*(float *)(*(int *)(*p+4)+i)=func_00131760()*2-float_1_0;*(int *)(*(int *)(*p+4)+i+4)=0;*(float *)(*(int *)(*p+4)+i+8)=func_00131760()*2-float_1_0;func_0012EA60((void *)(*(int *)(*p+4)+i));*(float *)(*(int *)(*p+4)+i)=(func_00131760()*(*(float *)(*(int *)(*p+4)+i)))*_D_001D3F8C;*(float *)(*(int *)(*p+4)+i+8)=(func_00131760()*(*(float *)(*(int *)(*p+4)+i+8)))*_D_001D3F8C;} for(i=0;i<48;i+=12){*(float *)(*(int *)(*p+12)+i)=func_00131760();*(float *)(*(int *)(*p+12)+i+4)=func_00131760();*(float *)(*(int *)(*p+12)+i+8)=func_00131760();} *(unsigned int *)(*(int *)(*p+20))=0x3f000000;*(unsigned int *)(*(int *)(*p+20)+4)=0x3f19999a;*(unsigned int *)(*(int *)(*p+20)+8)=0x3f000000;*(unsigned int *)(*(int *)(*p+20)+12)=0x3e99999a;*(unsigned int *)(*(int *)(*p+28))=0x41f00000;*(unsigned int *)(*(int *)(*p+28)+4)=0x41f00000;*(unsigned int *)(*(int *)(*p+36))=0;*(unsigned int *)(*(int *)(*p+36)+4)=0;*(unsigned int *)(*(int *)(*p+36)+8)=0x3f800000;*(unsigned int *)(*(int *)(*p+36)+12)=0x3f800000;func_0011CDF0(q);func_0011CE10(q,0);func_0011CE20(q,0);func_0011CE30(q,0x40c00000,0x40e00000);func_0011CE50(q,0,0,0,0xbe99999a);func_0011CF30(q,0x42200000,0x42200000);func_0011CFC0(q,0x41a00000);}
 
 void func_00079470(int param_1, int param_2)
 {
@@ -222,7 +222,7 @@ void _func_00079590(int *param_1, undefined4 param_2)
   int func_0011CFC0(...);
   float func_00131760(...);
   float func_0012EA60(...);
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float float_0_1;
   extern float D_001D411C;
   unsigned int i;
@@ -231,11 +231,11 @@ void _func_00079590(int *param_1, undefined4 param_2)
   *param_1 = func_0011CD40(10, 10, 1, 4, 1);
   for (i = 0; i < 0x78; i += 0xc) {
     f = func_00131760();
-    *(float *)(i + *(int *)(*param_1 + 4)) = f + f - D_001D27B0;
+    *(float *)(i + *(int *)(*param_1 + 4)) = f + f - float_1_0;
     f = func_00131760();
-    *(float *)(*(int *)(*param_1 + 4) + 4 + i) = f + f - D_001D27B0;
+    *(float *)(*(int *)(*param_1 + 4) + 4 + i) = f + f - float_1_0;
     f = func_00131760();
-    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = f + f - D_001D27B0;
+    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = f + f - float_1_0;
     func_0012EA60((float *)(*(int *)(*param_1 + 4) + i));
     *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + i) * 2;
     *(float *)(*(int *)(*param_1 + 4) + 4 + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + 4 + i) * 2;
@@ -260,8 +260,8 @@ void _func_00079590(int *param_1, undefined4 param_2)
   *(undefined4 *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f000000;
   *(undefined4 *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3f800000;
   for (i = 0; i < 0x20; i += 8) {
-    *(float *)(i + *(int *)(*param_1 + 0x1c)) = (func_00131760() + D_001D27B0) * D_001D411C;
-    *(float *)(*(int *)(*param_1 + 0x1c) + 4 + i) = (func_00131760() + D_001D27B0) * D_001D411C;
+    *(float *)(i + *(int *)(*param_1 + 0x1c)) = (func_00131760() + float_1_0) * D_001D411C;
+    *(float *)(*(int *)(*param_1 + 0x1c) + 4 + i) = (func_00131760() + float_1_0) * D_001D411C;
   }
   **(undefined4 **)(*param_1 + 0x24) = 0;
   *(undefined4 *)(*(int *)(*param_1 + 0x24) + 4) = 0;
@@ -311,7 +311,7 @@ void _func_000799A0(int *param_1, undefined4 param_2)
   int func_0011CFC0(...);
   float func_00131760(...);
   float func_0012EA60(...);
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float D_001D2B64;
   unsigned int i;
   float f;
@@ -320,10 +320,10 @@ void _func_000799A0(int *param_1, undefined4 param_2)
   i = 0;
   do {
     f = func_00131760();
-    *(float *)(i + *(int *)(*param_1 + 4)) = f + f - D_001D27B0;
+    *(float *)(i + *(int *)(*param_1 + 4)) = f + f - float_1_0;
     *(undefined4 *)(*(int *)(*param_1 + 4) + 4 + i) = 0;
     f = func_00131760();
-    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = f + f - D_001D27B0;
+    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = f + f - float_1_0;
     func_0012EA60((float *)(*(int *)(*param_1 + 4) + i));
     *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + i) * D_001D2B64;
     *(float *)(*(int *)(*param_1 + 4) + 8 + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + 8 + i) * D_001D2B64;
@@ -374,7 +374,7 @@ void func_00079B50(void) {
     func_0011D0E0((int)&D_001D6528);
 }
 
-void func_00079B60(int *p, undefined4 q){int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...); float func_00131760(...); float func_0012EA60(...); extern float _D_001D27B0,_D_001D2B64; unsigned int i; *p=func_0011CD40(4,4,1,1,1); for(i=0;i<48;i+=12){*(float *)(*(int *)(*p+4)+i)=func_00131760()*2-_D_001D27B0;*(int *)(*(int *)(*p+4)+i+4)=0;*(float *)(*(int *)(*p+4)+i+8)=func_00131760()*2-_D_001D27B0;func_0012EA60((void *)(*(int *)(*p+4)+i));*(float *)(*(int *)(*p+4)+i)=(func_00131760()*(*(float *)(*(int *)(*p+4)+i)))*_D_001D2B64;*(float *)(*(int *)(*p+4)+i+8)=(func_00131760()*(*(float *)(*(int *)(*p+4)+i+8)))*_D_001D2B64;} for(i=0;i<48;i+=12){*(float *)(*(int *)(*p+12)+i)=func_00131760();*(float *)(*(int *)(*p+12)+i+4)=func_00131760();*(float *)(*(int *)(*p+12)+i+8)=func_00131760();} *(unsigned int *)(*(int *)(*p+20))=0x3f333333;*(unsigned int *)(*(int *)(*p+20)+4)=0x3f19999a;*(unsigned int *)(*(int *)(*p+20)+8)=0x3ecccccd;*(unsigned int *)(*(int *)(*p+20)+12)=0x3ecccccd;*(unsigned int *)(*(int *)(*p+28))=0x41c00000;*(unsigned int *)(*(int *)(*p+28)+4)=0x41c00000;*(unsigned int *)(*(int *)(*p+36))=0;*(unsigned int *)(*(int *)(*p+36)+4)=0;*(unsigned int *)(*(int *)(*p+36)+8)=0x3f800000;*(unsigned int *)(*(int *)(*p+36)+12)=0x3f800000;func_0011CDF0(q);func_0011CE10(q,0);func_0011CE20(q,0);func_0011CE30(q,0x40400000,0x40800000);func_0011CE50(q,0,0,0,0xbf000000);func_0011CF30(q,0x42000000,0x42000000);func_0011CFC0(q,0x41f00000);}
+void func_00079B60(int *p, undefined4 q){int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...); float func_00131760(...); float func_0012EA60(...); extern float float_1_0,_D_001D2B64; unsigned int i; *p=func_0011CD40(4,4,1,1,1); for(i=0;i<48;i+=12){*(float *)(*(int *)(*p+4)+i)=func_00131760()*2-float_1_0;*(int *)(*(int *)(*p+4)+i+4)=0;*(float *)(*(int *)(*p+4)+i+8)=func_00131760()*2-float_1_0;func_0012EA60((void *)(*(int *)(*p+4)+i));*(float *)(*(int *)(*p+4)+i)=(func_00131760()*(*(float *)(*(int *)(*p+4)+i)))*_D_001D2B64;*(float *)(*(int *)(*p+4)+i+8)=(func_00131760()*(*(float *)(*(int *)(*p+4)+i+8)))*_D_001D2B64;} for(i=0;i<48;i+=12){*(float *)(*(int *)(*p+12)+i)=func_00131760();*(float *)(*(int *)(*p+12)+i+4)=func_00131760();*(float *)(*(int *)(*p+12)+i+8)=func_00131760();} *(unsigned int *)(*(int *)(*p+20))=0x3f333333;*(unsigned int *)(*(int *)(*p+20)+4)=0x3f19999a;*(unsigned int *)(*(int *)(*p+20)+8)=0x3ecccccd;*(unsigned int *)(*(int *)(*p+20)+12)=0x3ecccccd;*(unsigned int *)(*(int *)(*p+28))=0x41c00000;*(unsigned int *)(*(int *)(*p+28)+4)=0x41c00000;*(unsigned int *)(*(int *)(*p+36))=0;*(unsigned int *)(*(int *)(*p+36)+4)=0;*(unsigned int *)(*(int *)(*p+36)+8)=0x3f800000;*(unsigned int *)(*(int *)(*p+36)+12)=0x3f800000;func_0011CDF0(q);func_0011CE10(q,0);func_0011CE20(q,0);func_0011CE30(q,0x40400000,0x40800000);func_0011CE50(q,0,0,0,0xbf000000);func_0011CF30(q,0x42000000,0x42000000);func_0011CFC0(q,0x41f00000);}
 
 extern void func_0011DEF0(int);
 extern undefined4 D_002FA680;

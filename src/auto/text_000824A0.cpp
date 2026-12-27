@@ -43,7 +43,7 @@ void func_000824C0(int p)
 void func_00082570(int *p,unsigned q) {
  int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
  float func_00131760(void); float func_00131230(float);float func_00131250(float);
- extern float float_0_1,D_001D4270,D_001D27B0,D_001D3F88,D_001D2A14;
+ extern float float_0_1,D_001D4270,float_1_0,D_001D3F88,D_001D2A14;
  *p=func_0011CD40(20,20,1,10,4);
  float angle; volatile float row=0; int i=0;unsigned offset=0;
  do {
@@ -54,7 +54,7 @@ void func_00082570(int *p,unsigned q) {
  *(unsigned*)(*(int*)(*p+4)+offset+4)=0x40a00000;
  trig=func_00131250(angle);
  *(float*)(*(int*)(*p+4)+offset+8)=func_00131760()*trig*radius;
- if(++i==10){row+=D_001D27B0;i=0;}
+ if(++i==10){row+=float_1_0;i=0;}
  offset+=12;
  }while(offset<240);
  i=0;offset=0;

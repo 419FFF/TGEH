@@ -140,13 +140,13 @@ void func_0009F870(void)
 void __cdecl _func_0009F890(float x,float y,float *out)
 {
  extern char *_D_00313B60;
- extern float _D_001D68EC,_D_001D27B0,_D_001D6014;
+ extern float _D_001D68EC,float_1_0,_D_001D6014;
  extern void __cdecl _func_00110060(void *,void *);
  __declspec(align(16)) unsigned char local[64];
  double a,b;
  _func_00110060(_D_00313B60,local);
- a=(x*0.00312500005f-_D_001D27B0)/(*(float *)(_D_00313B60+0xe4));
- b=(_D_001D27B0-y*0.00416666688f)/(*(float *)(_D_00313B60+0xe8));
+ a=(x*0.00312500005f-float_1_0)/(*(float *)(_D_00313B60+0xe4));
+ b=(float_1_0-y*0.00416666688f)/(*(float *)(_D_00313B60+0xe8));
  *(unsigned int *)(out+2)=0x3f800000;
  out[0]=(float)a; out[1]=(float)b;
 }
@@ -252,7 +252,7 @@ char func_000B5650(int);
 extern int D_00311548, D_00311538;
 extern Vec3 D_003115A0, D_003115B4;
 extern float D_00311558, D_003115CC, D_00329234, D_00311534, D_003115AC;
-extern float D_001D27B0, D_001D7508, D_001D7504, D_001D7500, D_001D74FC, D_001D74F8, D_001D74F4;
+extern float float_1_0, D_001D7508, D_001D7504, D_001D7500, D_001D74FC, D_001D74F8, D_001D74F4;
 extern float D_001D2A1C, D_001D2BB4, D_001D27EC, D_001D313C, D_001D386C, D_001D2808, D_001D2B64, D_001D74F0;
 extern Vec3 g_vertex_x;
 extern int D_0033273C, D_00332740;

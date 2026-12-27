@@ -41,7 +41,7 @@ extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 int _func_00132FA0(float *arg)
 {
-    extern float _D_001D27B0, _D_00331CCC[], _D_00331CD0[];
+    extern float float_1_0, _D_00331CCC[], _D_00331CD0[];
     void _func_00137D40(float *);
     int *_func_00137C40(unsigned int);
     char *_func_00137C30(unsigned int);
@@ -71,7 +71,7 @@ int _func_00132FA0(float *arg)
                     _func_0014CB30(0x7e + m, L.c);
                     _func_0014CB30(0x82 + m, (float *)(q + 4));
                     m++;
-                    _D_00331CCC[m] = (float)((double)_D_001D27B0 / (double)*(float *)(q + 0x5c));
+                    _D_00331CCC[m] = (float)((double)float_1_0 / (double)*(float *)(q + 0x5c));
                 }
                 break;
             case 1:

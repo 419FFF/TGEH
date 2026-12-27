@@ -14,7 +14,7 @@ void _func_000AA9D0(void)
 {
   extern int D_00324AFC, D_0031312C, D_003130E8, D_002EEC00, g_player, D_00313B60, D_00313098, D_00329330;
   extern float *D_003130EC;
-  extern float D_001D27B0, D_001D7134, D_001D2D4C;
+  extern float float_1_0, D_001D7134, D_001D2D4C;
   extern char D_00329340[];
   extern float g_vertex_x, D_0033273C, D_00332740;
   int func_00110330(...);
@@ -50,7 +50,7 @@ void _func_000AA9D0(void)
     n[0] = 0; n[1] = 0; n[2] = 1.0f;
     func_0011FED0(D_003130EC, mat);
     *(struct V *)p = *(struct V *)D_003130EC;
-    p[2] = (D_003130EC[6] - D_001D27B0) + p[2];
+    p[2] = (D_003130EC[6] - float_1_0) + p[2];
     func_0011FED0(D_003130EC, mat);
     p[0] += mat[12];
     p[1] += mat[13];
@@ -175,7 +175,7 @@ void stargate_draw_overlay(void)
 {
   extern int D_00324AFC, D_0031344C, D_00313448, D_002EEC00, D_00307DF8, D_00313B60, D_00313444, D_00329330;
   extern float *D_00313450;
-  extern float D_001D27B0, D_001D27FC, D_001D7134, D_001D2D4C;
+  extern float float_1_0, D_001D27FC, D_001D7134, D_001D2D4C;
   extern char D_00329340[];
   extern float g_vertex_x, D_0033273C, D_00332740;
   int func_00110330(...);

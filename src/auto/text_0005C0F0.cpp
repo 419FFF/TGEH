@@ -249,7 +249,7 @@ void func_0005C500(int *p)
 
 #pragma optimize("y", on)
 #pragma optimize("p", off)
-void _func_0005C520(int p1,float* p2,int p3,char p4,int p5,int p6){extern float D_001D27B0,D_001D2A28;float vec3_length(int);int _func_001313C0(float);void _func_0005BFE0(int,int,int,int);void vec3_scale(char*,int,float);void vec3_add_to(int,char*);void _func_0005C0F0(int,int,float);if(*(char*)(p1+0x18))return;*(float*)(p1+4)=(double)*p2+(double)*(float*)(p1+4);float length=vec3_length(p1);unsigned n=_func_001313C0((double)length/(double)p2[1]*D_001D2A28)+1;if(p4){*(int*)(p1+0x10)=0;_func_0005BFE0(p1,p5,p3,p6);}if(n>0){float step=D_001D27B0/(float)n;for(;n>0;n--){char tmp[12];vec3_scale(tmp,p1,step);vec3_add_to(p3,tmp);_func_0005C0F0(p1,p3,p2[1]);}}}
+void _func_0005C520(int p1,float* p2,int p3,char p4,int p5,int p6){extern float float_1_0,D_001D2A28;float vec3_length(int);int _func_001313C0(float);void _func_0005BFE0(int,int,int,int);void vec3_scale(char*,int,float);void vec3_add_to(int,char*);void _func_0005C0F0(int,int,float);if(*(char*)(p1+0x18))return;*(float*)(p1+4)=(double)*p2+(double)*(float*)(p1+4);float length=vec3_length(p1);unsigned n=_func_001313C0((double)length/(double)p2[1]*D_001D2A28)+1;if(p4){*(int*)(p1+0x10)=0;_func_0005BFE0(p1,p5,p3,p6);}if(n>0){float step=float_1_0/(float)n;for(;n>0;n--){char tmp[12];vec3_scale(tmp,p1,step);vec3_add_to(p3,tmp);_func_0005C0F0(p1,p3,p2[1]);}}}
 #pragma optimize("", on)
 void func_0005C5E0(int param_1)
 {
@@ -320,7 +320,7 @@ void __cdecl _func_0005C780(void) { extern unsigned char _D_002EECB0; extern int
 void func_0005C800()
 {
     extern int D_002EED14, D_002EEC00, D_002EECA0, D_002EEC04, D_00313B60, D_002EED60, g_player;
-    extern float D_002EED00, D_002EEE40, D_001D2A0C, D_001D27B0, D_001D5410, D_002EEC50, D_002EECA8;
+    extern float D_002EED00, D_002EEE40, D_001D2A0C, float_1_0, D_001D5410, D_002EEC50, D_002EECA8;
     extern char D_002EED20, D_002EEDC0, D_002EED70, D_002EEC60, D_002EEC10, D_002EEE00, D_002EECC0;
     extern unsigned char D_002EECB0;
     float func_00131300(float);
@@ -339,12 +339,12 @@ void func_0005C800()
         int mode = D_002EEC00;
         if (mode == 0x13) {
             func_001105E0(D_00313B60, &D_002EED20, 0);
-            float scale = D_001D27B0 / func_00131300((double)D_001D2A0C * D_002EED00);
+            float scale = float_1_0 / func_00131300((double)D_001D2A0C * D_002EED00);
             D_002EEC50 = (float)scale;
             D_002EECA8 = (float)((double)D_001D5410 * scale);
         } else if (mode == 0xf) {
             func_000B7190();
-            float scale = D_001D27B0 / func_00131300((double)D_002EEE40 * D_001D2A0C);
+            float scale = float_1_0 / func_00131300((double)D_002EEE40 * D_001D2A0C);
             D_002EEC50 = (float)scale;
             D_002EECA8 = (float)((double)D_001D5410 * scale);
             func_001105E0(D_00313B60, &D_002EEDC0, 0);
@@ -397,7 +397,7 @@ void func_0005C800()
             break;
         case 19: {
             func_001105E0(D_00313B60, &D_002EED20, 0);
-            float scale = D_001D27B0 / func_00131300((double)D_001D2A0C * D_002EED00);
+            float scale = float_1_0 / func_00131300((double)D_001D2A0C * D_002EED00);
             D_002EEC50 = (float)scale;
             D_002EECA8 = (float)((double)D_001D5410 * scale);
             func_001105E0(D_00313B60, &D_002EECC0, 0);

@@ -87,13 +87,13 @@ void func_00058790(int param_1)
 
 float func_000587D0(float *a, float *b)
 {
-  extern float D_001D27B0, D_001D2D4C, D_001D5230, float_0_0, D_001D28AC;
+  extern float float_1_0, D_001D2D4C, D_001D5230, float_0_0, D_001D28AC;
   float func_00131260(float);
   void func_000139C0(float *, float);
   float v[2];
   float r;
   float d = a[0] * b[0] + b[1] * a[1];
-  if (d > D_001D27B0)
+  if (d > float_1_0)
     d = 1.0f;
   else if (d < D_001D2D4C)
     d = -1.0f;
@@ -182,7 +182,7 @@ void func_00058890(float *out,float *in)
 
 void func_00058B80(float *p, float t, float *o)
 {
-  extern float D_001D27B0;
+  extern float float_1_0;
   void func_00131270(float, float *, float *);
   float s, f;
   if (t < p[0x10])
@@ -195,7 +195,7 @@ void func_00058B80(float *p, float t, float *o)
   }
   else
   {
-    f = (t - p[0x10]) / (D_001D27B0 - p[0x10]);
+    f = (t - p[0x10]) / (float_1_0 - p[0x10]);
     o[6] = (p[0] - p[0xc]) * f + p[0xc];
     o[7] = (p[1] - p[0xd]) * f + p[0xd];
     o[3] = p[0xe];
@@ -238,7 +238,7 @@ int _func_00058C80(int param_1, float *p)
   float func_00131260(float);
   float func_00131250(float);
   float func_00131230(float);
-  extern float float_0_0, D_001D286C, D_001D5234, D_001D27EC, D_001D27B0;
+  extern float float_0_0, D_001D286C, D_001D5234, D_001D27EC, float_1_0;
   S *s = (S *)param_1;
   CurveVec2 v[3];
   CurveVec2 &v1 = v[0];
@@ -376,10 +376,10 @@ int _func_00058C80(int param_1, float *p)
   }
   float k = s->f70 * s->r;
   float len = func_0012E780(&s->f28, &s->f30);
-  float inv = D_001D27B0 / len;
+  float inv = float_1_0 / len;
   s->f38 = (s->f30 - s->f28) * inv;
   s->f3c = (s->f34 - s->f2c) * inv;
-  float inv2 = D_001D27B0 / (s->f40 = s->f74 * s->r + len + k);
+  float inv2 = float_1_0 / (s->f40 = s->f74 * s->r + len + k);
   s->f44 = k * inv2;
   s->f48 = (float)(1.0 * len) * inv2 + s->f44;
   return 0;
@@ -524,7 +524,7 @@ void func_00059390(char *param_1, float *param_2)
   func_00059390(param_1, param_2);
 }
 
-extern float D_001D27B0;
+extern float float_1_0;
 
 // Struct for param_1 (arg0)
 struct S_D_00058B80_arg0 {

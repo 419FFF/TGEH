@@ -20,7 +20,7 @@ void _func_000EDBC0(float, float, float, float, char);
 
 extern undefined4 D_001D27EC;
 extern undefined4 D_003246D4;
-extern undefined4 D_001D27B0;
+extern undefined4 float_1_0;
 extern undefined4 D_001D27AC;
 longdouble func_00131250(float param_1, float param_2);
 void func_000EDBC0(float param_1, float param_2, float param_3, float param_4, int param_5);

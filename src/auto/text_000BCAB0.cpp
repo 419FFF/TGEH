@@ -150,7 +150,7 @@ extern int D_00314CF0;
 extern float D_00314CF8;
 extern const float D_001D314C;
 extern const float D_001D27EC;
-extern const float D_001D27B0;
+extern const float float_1_0;
 extern const float float_0_0;
 extern const float D_001D286C;
 extern const float D_001D2BC0;
@@ -189,7 +189,7 @@ void func_000BCBB0(void)
     }
     if (D_00314CD8 < D_00314CD4) {
         D_00314CD8 = D_00314CDC + D_00314CD8;
-        if (D_00314CD8 > D_001D27B0)
+        if (D_00314CD8 > float_1_0)
             D_00314CD8 = 1.0f;
     }
     if (D_00314CD8 > D_00314CD4) {
@@ -199,7 +199,7 @@ void func_000BCBB0(void)
     }
     f = D_00314CD8;
     func_0012F120((unsigned *)m);
-    s = (func_00131230((f - D_001D27EC) * D_001D286C) + D_001D27B0) * D_001D27EC;
+    s = (func_00131230((f - D_001D27EC) * D_001D286C) + float_1_0) * D_001D27EC;
     from = D_00314CF0;
     to = D_00314CF4;
     v[2] = 4.88692191f;
@@ -495,7 +495,7 @@ void func_000BD6E0(S_BD6E0 *p)
 
     case 2:
       p->f0c = D_001E461C + p->f0c;
-      if (p->f0c > D_001D27B0)
+      if (p->f0c > float_1_0)
     {
       p->state = 3;
       p->f0c = 0.0f;
@@ -518,7 +518,7 @@ void func_000BD6E0(S_BD6E0 *p)
       break;
 
     case 4:
-      D_00314CC4 = D_00314CC4 + D_001D27B0;
+      D_00314CC4 = D_00314CC4 + float_1_0;
       a = D_001D2B64;
       b = D_00314CC4;
       if (a == b)
@@ -530,7 +530,7 @@ void func_000BD6E0(S_BD6E0 *p)
     {
       p->state = 7;
     }
-      if (((D_00314CC8 + D_001D27B0) < D_00314CC4) && (D_00314CF4 != 2))
+      if (((D_00314CC8 + float_1_0) < D_00314CC4) && (D_00314CF4 != 2))
     {
       func_000BC9D0(2.0f);
       D_00314C78 = 0;
@@ -543,7 +543,7 @@ void func_000BD6E0(S_BD6E0 *p)
 
     case 7:
       p->f14 = p->f14 - (D_001E461C + D_001E461C);
-      if (p->f14 < D_001D27B0)
+      if (p->f14 < float_1_0)
     {
       p->f14 = 1.0f;
     }

@@ -409,7 +409,7 @@ void func_00096950(int *p, int q)
 {
   int func_0011CD40(...), func_0011CDF0(...), func_0011CE20(...), func_0011CE10(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...), func_0011CF90(...), func_00131310(...);
   float func_00131760(...);
-  extern float float_0_0, D_001D27EC, D_001D3418, D_001D27F4, D_001D27B0, D_001D515C, D_001D3F50, D_001D2C00, D_001D29D8, D_001D31C8, D_001D605C;
+  extern float float_0_0, D_001D27EC, D_001D3418, D_001D27F4, float_1_0, D_001D515C, D_001D3F50, D_001D2C00, D_001D29D8, D_001D31C8, D_001D605C;
   unsigned int i;
   *p = func_0011CD40(0x23, 10, 5, 5, 1);
   i = 0;
@@ -432,13 +432,13 @@ void func_00096950(int *p, int q)
     if (r > 6)
     {
       *(int *)(*(int *)(*p + 12) + i) = 0;
-      *(float *)(*(int *)(*p + 12) + i + 4) = func_00131760() * D_001D27F4 + D_001D27B0;
+      *(float *)(*(int *)(*p + 12) + i + 4) = func_00131760() * D_001D27F4 + float_1_0;
       *(float *)(*(int *)(*p + 12) + i + 8) = func_00131760() * D_001D515C + D_001D27EC;
     }
     else
     {
       *(int *)(*(int *)(*p + 12) + i) = 0;
-      *(float *)(*(int *)(*p + 12) + i + 4) = func_00131760() * D_001D27F4 + D_001D27B0;
+      *(float *)(*(int *)(*p + 12) + i + 4) = func_00131760() * D_001D27F4 + float_1_0;
       *(float *)(*(int *)(*p + 12) + i + 8) = D_001D3F50 - func_00131760();
     }
     i += 12;
@@ -508,7 +508,7 @@ void func_00096BB0(int *param_1, int param_2)
   extern float D_001D27EC;
   extern float D_001D27FC;
   extern float D_001D27AC;
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float D_001D27F4;
   extern float D_001D2C00;
   extern float D_001D29D8;
@@ -538,7 +538,7 @@ void func_00096BB0(int *param_1, int param_2)
   for (i = 0; i < 10; i++) {
     float angle = func_00131760() * D_001D27AC;
     (*obj)->b[i].x = func_00131250(angle) + func_00131760() * func_00131250(angle);
-    (*obj)->b[i].y = (func_00131760() + D_001D27B0) * D_001D27F4;
+    (*obj)->b[i].y = (func_00131760() + float_1_0) * D_001D27F4;
     (*obj)->b[i].z = func_00131250(angle) + func_00131760() * func_00131250(angle);
   }
   for (i = 0; i < 5; i++) {

@@ -58,7 +58,7 @@ void func_0007ED60(void)
 
 void func_0007EEE0(void)
 {
-  extern float float_0_0, D_001D27B0;
+  extern float float_0_0, float_1_0;
   extern V3_7ED60 D_002FB318[];
   extern unsigned int D_002FB3D8;
   struct RenderState {
@@ -84,9 +84,9 @@ void func_0007EEE0(void)
       g += D_002FB318[i].y;
       b += D_002FB318[i].z;
     }
-    r *= D_001D27B0 / D_002FB3D8;
-    g *= D_001D27B0 / D_002FB3D8;
-    b *= D_001D27B0 / D_002FB3D8;
+    r *= float_1_0 / D_002FB3D8;
+    g *= float_1_0 / D_002FB3D8;
+    b *= float_1_0 / D_002FB3D8;
     func_001383B0();
     state.f00 = 0;
     state.f04 = 0;

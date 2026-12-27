@@ -50,7 +50,7 @@ void func_00095650(int a0, int a1) {
 #pragma optimize("y", on)
 float* _func_00095670(void)
 {
-  extern float D_00307BF4, float_0_0, g_time, D_001D28E4, D_00307BEC, D_001D27B0, D_00307BF8, D_001D4270, D_001D2BF4, D_001D2868, float_0_1, D_00307BFC, D_00307C00;
+  extern float D_00307BF4, float_0_0, g_time, D_001D28E4, D_00307BEC, float_1_0, D_00307BF8, D_001D4270, D_001D2BF4, D_001D2868, float_0_1, D_00307BFC, D_00307C00;
   extern int D_00307BF0;
   float func_00131230(float);
   float func_00131250(float);
@@ -63,8 +63,8 @@ float* _func_00095670(void)
     D_00307BF4 = g_time;
   }
   D_00307BEC = fVar1 * D_001D28E4 + D_00307BEC;
-  while (D_00307BEC > D_001D27B0) {
-    D_00307BEC = D_00307BEC - D_001D27B0;
+  while (D_00307BEC > float_1_0) {
+    D_00307BEC = D_00307BEC - float_1_0;
   }
   if (D_00307BF0 == 1) {
     local_4 = 1.0f;
@@ -72,8 +72,8 @@ float* _func_00095670(void)
       local_4 = D_00307BF8;
       local_4 *= 0.05f;
     }
-    D_00307BFC = (D_001D27B0 + float_0_1 * (func_00131230(D_00307BEC * 6.28318548f) * local_4));
-    D_00307C00 = (D_001D27B0 + float_0_1 * (func_00131250(D_00307BEC * D_001D2868) * local_4));
+    D_00307BFC = (float_1_0 + float_0_1 * (func_00131230(D_00307BEC * 6.28318548f) * local_4));
+    D_00307C00 = (float_1_0 + float_0_1 * (func_00131250(D_00307BEC * D_001D2868) * local_4));
     return &D_00307BFC;
   }
   D_00307BFC = 1.0f;

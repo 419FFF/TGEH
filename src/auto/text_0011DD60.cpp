@@ -10,7 +10,7 @@ struct V4u { unsigned int a, b, c, d; };
 
 int func_0011D1E0(int);
 extern float float_0_0;
-extern float D_001D27B0;
+extern float float_1_0;
 
 extern "C" int strcmp(const char *, const char *);
 #pragma intrinsic(strcmp)
@@ -116,7 +116,7 @@ static __forceinline void FreeEmitterData(int type)
 }
 
 extern float float_0_0;
-extern float D_001D27B0;
+extern float float_1_0;
 
 char *_func_0011DD60(int a, unsigned int count, int cbArg, char *buf)
 {

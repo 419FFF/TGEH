@@ -48,13 +48,13 @@ void func_00100C10(unsigned int param_1) {
 void _func_00100C30(float value)
 {
   extern unsigned char D_001E5EC8;
-  extern volatile float float_0_0, D_001D27B0, D_00324D14;
+  extern volatile float float_0_0, float_1_0, D_00324D14;
   if (D_001E5EC8)
   {
     if (value < *(float *)&float_0_0)
       value = *(float *)&float_0_0;
-    else if (value > *(float *)&D_001D27B0)
-      value = *(float *)&D_001D27B0;
+    else if (value > *(float *)&float_1_0)
+      value = *(float *)&float_1_0;
     *(float *)&D_00324D14 = value;
   }
 }
@@ -72,13 +72,13 @@ other:
 void func_00100CA0(float value)
 {
   extern unsigned char D_001E5EC8;
-  extern volatile float float_0_0, D_001D27B0, D_00324D18;
+  extern volatile float float_0_0, float_1_0, D_00324D18;
   if (D_001E5EC8)
   {
     if (value < *(float *)&float_0_0)
       value = *(float *)&float_0_0;
-    else if (value > *(float *)&D_001D27B0)
-      value = *(float *)&D_001D27B0;
+    else if (value > *(float *)&float_1_0)
+      value = *(float *)&float_1_0;
     *(float *)&D_00324D18 = value;
   }
 }
@@ -97,13 +97,13 @@ other:
 void func_00100D10(float value)
 {
   extern unsigned char D_001E5EC8;
-  extern volatile float float_0_0, D_001D27B0, D_00324D20;
+  extern volatile float float_0_0, float_1_0, D_00324D20;
   if (D_001E5EC8)
   {
     if (value < *(float *)&float_0_0)
       value = *(float *)&float_0_0;
-    else if (value > *(float *)&D_001D27B0)
-      value = *(float *)&D_001D27B0;
+    else if (value > *(float *)&float_1_0)
+      value = *(float *)&float_1_0;
     *(float *)&D_00324D20 = value;
   }
 }

@@ -9,7 +9,7 @@ struct Buf { int unk0; float *a; float *unk8; float *b; float *unk10; float *c; 
 
 void _func_00094380(Buf **out, int obj)
 {
-  extern float D_001D27B0, float_0_0, D_001D4210, D_001D71B0;
+  extern float float_1_0, float_0_0, D_001D4210, D_001D71B0;
   Buf *_func_0011CD40(int,int,int,int,int);
   float _func_00131760();
   float _func_0012EA60(...);
@@ -25,11 +25,11 @@ void _func_00094380(Buf **out, int obj)
   *out = _func_0011CD40(10,10,1,4,1);
   for (i = 0; i < 0x78; i += 0xc) {
     f = _func_00131760();
-    *(float *)(i + (char *)(*out)->a) = f + f - D_001D27B0;
+    *(float *)(i + (char *)(*out)->a) = f + f - float_1_0;
     f = _func_00131760();
-    *(float *)((char *)(*out)->a + 4 + i) = f + f - D_001D27B0;
+    *(float *)((char *)(*out)->a + 4 + i) = f + f - float_1_0;
     f = _func_00131760();
-    *(float *)((char *)(*out)->a + 8 + i) = f + f - D_001D27B0;
+    *(float *)((char *)(*out)->a + 8 + i) = f + f - float_1_0;
     _func_0012EA60((float *)((char *)(*out)->a + i));
     *(float *)((char *)(*out)->a + i) = _func_00131760() * *(float *)((char *)(*out)->a + i) * 5.0f;
     *(float *)((char *)(*out)->a + 4 + i) = (float)((double)*(float *)((char *)(*out)->a + 4 + i) * float_0_0);
@@ -51,8 +51,8 @@ void _func_00094380(Buf **out, int obj)
 #undef ONE
   ((int *)(*out)->c)[0] = 0x3f000000; ((int *)(*out)->c)[1] = 0x3f000000; ((int *)(*out)->c)[2] = 0x3f000000; ((int *)(*out)->c)[3] = 0x3f800000;
   for (i = 0; i < 0x20; i += 8) {
-    *(float *)(i + (char *)(*out)->d) = (_func_00131760() + D_001D27B0) * D_001D71B0;
-    *(float *)((char *)(*out)->d + 4 + i) = (_func_00131760() + D_001D27B0) * D_001D71B0;
+    *(float *)(i + (char *)(*out)->d) = (_func_00131760() + float_1_0) * D_001D71B0;
+    *(float *)((char *)(*out)->d + 4 + i) = (_func_00131760() + float_1_0) * D_001D71B0;
   }
   ((int *)(*out)->e)[0] = 0; ((int *)(*out)->e)[1] = 0; ((int *)(*out)->e)[2] = 0x3f800000; ((int *)(*out)->e)[3] = 0x3f800000;
   _func_0011CDF0(obj);
@@ -114,7 +114,7 @@ void func_000947D0(void) {
 // the object's five attribute blocks. Random values come from _func_00131760 (0..1).
 void _func_000947E0(Buf **out, int obj)
 {
-  extern float D_001D27B0, D_001D2BF4, D_001D411C;
+  extern float float_1_0, D_001D2BF4, D_001D411C;
   Buf *_func_0011CD40(int,int,int,int,int);
   float _func_00131760();
   float _func_0012EA60(...);
@@ -130,11 +130,11 @@ void _func_000947E0(Buf **out, int obj)
   *out = _func_0011CD40(10,10,1,4,1);
   for (off = 0; off < 0x78; off += 0xc) {
     r = _func_00131760();
-    *(float *)(off + (char *)(*out)->a) = r + r - D_001D27B0;
+    *(float *)(off + (char *)(*out)->a) = r + r - float_1_0;
     r = _func_00131760();
-    *(float *)((char *)(*out)->a + 4 + off) = r + r - D_001D27B0;
+    *(float *)((char *)(*out)->a + 4 + off) = r + r - float_1_0;
     r = _func_00131760();
-    *(float *)((char *)(*out)->a + 8 + off) = r + r - D_001D27B0;
+    *(float *)((char *)(*out)->a + 8 + off) = r + r - float_1_0;
     _func_0012EA60((float *)((char *)(*out)->a + off));
     *(float *)((char *)(*out)->a + off) = _func_00131760() * *(float *)((char *)(*out)->a + off) * 5.0f;
     *(float *)((char *)(*out)->a + 4 + off) = _func_00131760() * *(float *)((char *)(*out)->a + 4 + off) * 5.0f;
@@ -159,8 +159,8 @@ void _func_000947E0(Buf **out, int obj)
   ((int *)(*out)->c)[0] = 0x3f000000; ((int *)(*out)->c)[1] = 0x3f000000; ((int *)(*out)->c)[2] = 0x3f000000; ((int *)(*out)->c)[3] = 0x3f800000;
   /* d: eight random values in -1..1 scaled by D_001D411C */
   for (off = 0; off < 0x20; off += 8) {
-    *(float *)(off + (char *)(*out)->d) = (_func_00131760() + D_001D27B0) * D_001D411C;
-    *(float *)((char *)(*out)->d + 4 + off) = (_func_00131760() + D_001D27B0) * D_001D411C;
+    *(float *)(off + (char *)(*out)->d) = (_func_00131760() + float_1_0) * D_001D411C;
+    *(float *)((char *)(*out)->d + 4 + off) = (_func_00131760() + float_1_0) * D_001D411C;
   }
   /* e: zero vector followed by (1, 1) */
   ((int *)(*out)->e)[0] = 0; ((int *)(*out)->e)[1] = 0; ((int *)(*out)->e)[2] = 0x3f800000; ((int *)(*out)->e)[3] = 0x3f800000;

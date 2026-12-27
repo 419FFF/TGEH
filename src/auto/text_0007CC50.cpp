@@ -15,7 +15,7 @@ void func_0007CC50(int *param_1, undefined4 param_2)
   int func_0011CFC0(...);
   float func_00131760(...);
   float func_0012EA60(...);
-  extern float D_001D27B0;
+  extern float float_1_0;
   unsigned int i;
   float f;
   float shade;
@@ -25,10 +25,10 @@ void func_0007CC50(int *param_1, undefined4 param_2)
   i = 0;
   do {
     f = func_00131760();
-    *(float *)(i + *(int *)(*param_1 + 4)) = f + f - D_001D27B0;
+    *(float *)(i + *(int *)(*param_1 + 4)) = f + f - float_1_0;
     *(undefined4 *)(*(int *)(*param_1 + 4) + 4 + i) = 0;
     f = func_00131760();
-    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = f + f - D_001D27B0;
+    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = f + f - float_1_0;
     func_0012EA60((float *)(*(int *)(*param_1 + 4) + i));
     *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + i) * 2.0f;
     *(float *)(*(int *)(*param_1 + 4) + 8 + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + 8 + i) * 2.0f;

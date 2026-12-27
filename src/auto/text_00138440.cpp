@@ -516,7 +516,7 @@ extern "C" double pow(double, double);
 void func_00139460(int p, float v)
 {
     extern float float_0_0;
-    extern float D_001D27B0;
+    extern float float_1_0;
     extern float D_001D333C;
     extern float D_001D3340;
     extern float D_001DF7D8;
@@ -526,7 +526,7 @@ void func_00139460(int p, float v)
     void __stdcall func_001AFA11(int, int);
     if (v < float_0_0) {
         v = 0.0f;
-    } else if (v > D_001D27B0) {
+    } else if (v > float_1_0) {
         v = 1.0f;
     }
     *(float *)(p + 0xbc) = v;

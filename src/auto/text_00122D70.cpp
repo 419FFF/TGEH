@@ -10,21 +10,21 @@ struct Anim122 { unsigned char flags; char pad1[3]; int mode; int pad8; unsigned
 
 __declspec(noinline) float func_00122AF0(float a, float b)
 {
-  extern float float_0_0, D_001D27B0, D_001D2D4C;
+  extern float float_0_0, float_1_0, D_001D2D4C;
   float x;
   if (a > float_0_0) {
-    x = (a - b) / (D_001D27B0 - b);
+    x = (a - b) / (float_1_0 - b);
     if (x < float_0_0)
       return float_0_0;
   } else {
-    x = (a + b) / (D_001D27B0 - b);
+    x = (a + b) / (float_1_0 - b);
     if (x > float_0_0)
       return float_0_0;
   }
   if (x < D_001D2D4C)
     return D_001D2D4C;
-  if (x > D_001D27B0)
-    return D_001D27B0;
+  if (x > float_1_0)
+    return float_1_0;
   return x;
 }
 

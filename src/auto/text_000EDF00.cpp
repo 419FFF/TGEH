@@ -906,7 +906,7 @@ extern "C" const float D_001D2800, D_001D28C0;
    this file is part of the same original source file as text_000ED750.cpp. */
 static __declspec(noinline) void func_000EDBC0(float x1, float y1, float x2, float y2, int dimmed, int icon)
 {
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float D_001D27EC;
   extern float D_001D31C8;
   extern char D_001E59B8;

@@ -39,7 +39,7 @@ void func_00089B20(int *param_1, undefined4 param_2)
 {
   int func_0011CD40(...);
   float func_00131760(void);
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float D_001D2E24;
   extern float D_001D2B60;
   int func_0011CDF0(...);

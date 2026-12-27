@@ -280,7 +280,7 @@ void func_001090B0(Buf1090B0 **param_1, int param_2)
     float func_00131760(void);
     float func_0012E7F0(float *, float *);
     extern Pts1090B0 *D_003252AC;
-    extern float D_003252B0, D_001D27FC, D_001D2C00, D_001D29D8, D_001D27B0, D_001D27EC, D_001D28C0, D_001D5444;
+    extern float D_003252B0, D_001D27FC, D_001D2C00, D_001D29D8, float_1_0, D_001D27EC, D_001D28C0, D_001D5444;
     int func_0011CDF0(...);
     int func_0011CE20(...);
     int func_0011CE10(...);
@@ -320,14 +320,14 @@ void func_001090B0(Buf1090B0 **param_1, int param_2)
         *(int *)((char *)(*param_1)->fc + k + 8) = 0;
     }
     for (k = 0; k < 0xa0; k += 16) {
-        *(float *)((char *)(*param_1)->f14 + k) = (float)((double)func_00131760() + D_001D27B0) * 0.5f;
+        *(float *)((char *)(*param_1)->f14 + k) = (float)((double)func_00131760() + float_1_0) * 0.5f;
         *(int *)((char *)(*param_1)->f14 + k + 4) = *(int *)((char *)(*param_1)->f14 + k);
         *(int *)((char *)(*param_1)->f14 + k + 8) = *(int *)((char *)(*param_1)->f14 + k);
-        *(float *)((char *)(*param_1)->f14 + k + 12) = (float)((double)func_00131760() + D_001D27B0) * 0.3f;
+        *(float *)((char *)(*param_1)->f14 + k + 12) = (float)((double)func_00131760() + float_1_0) * 0.3f;
     }
     for (k = 0; k < 0x50; k += 8) {
-        *(float *)((char *)(*param_1)->f1c + k) = (float)((double)func_00131760() + D_001D27B0) * 60.0f;
-        *(float *)((char *)(*param_1)->f1c + k + 4) = (float)((double)func_00131760() + D_001D27B0) * 60.0f;
+        *(float *)((char *)(*param_1)->f1c + k) = (float)((double)func_00131760() + float_1_0) * 60.0f;
+        *(float *)((char *)(*param_1)->f1c + k + 4) = (float)((double)func_00131760() + float_1_0) * 60.0f;
     }
     *(int *)&(*param_1)->f24[0] = 0;
     *(int *)&(*param_1)->f24[1] = 0;

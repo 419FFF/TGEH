@@ -218,7 +218,7 @@ void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6
 {
   extern int mark_count;
   extern char marks[];
-  extern float D_001D290C, D_001D6008, D_001D27B0, D_001D3200, D_001D27AC;
+  extern float D_001D290C, D_001D6008, float_1_0, D_001D3200, D_001D27AC;
   extern unsigned int D_001E4618;
   float func_00131210(int);
   float func_00131760(void);
@@ -239,7 +239,7 @@ void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6
     ((float *)q)[2] = (float)(col & 0xff) * D_001D6008;
     q[4] = p3;
     ((float *)q)[5] = 1.0f;
-    ((float *)q)[3] = D_001D27B0 / ((float)D_001E4618 * p4);
+    ((float *)q)[3] = float_1_0 / ((float)D_001E4618 * p4);
     if (func_00131210(p1[1]) > D_001D3200) {
       ang = func_00131760() * D_001D27AC;
       b.x = ((V *)p1)->x;
@@ -287,7 +287,7 @@ void func_000903F0(int *param_1, undefined4 param_2)
 {
   int func_0011CD40(...);
   float func_00131760(void);
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float D_001D31C8;
   int func_0011CDF0(...);
   int func_0011CE20(...);
@@ -306,7 +306,7 @@ void func_000903F0(int *param_1, undefined4 param_2)
   i = 0;
   do {
     *(float *)(*(int *)(*param_1 + 12) + i) = (func_00131760() - 0.5f) * 5.0f;
-    *(float *)(*(int *)(*param_1 + 12) + i + 4) = (func_00131760() + D_001D27B0) * 2.0f;
+    *(float *)(*(int *)(*param_1 + 12) + i + 4) = (func_00131760() + float_1_0) * 2.0f;
     f = func_00131760();
     i += 12;
     *(float *)(*(int *)(*param_1 + 12) + i - 4) = (f - 0.5f) * 5.0f;
@@ -317,7 +317,7 @@ void func_000903F0(int *param_1, undefined4 param_2)
   *(int *)(*(int *)(*param_1 + 20) + 12) = 0x3e800000;
   i = 0;
   do {
-    *(float *)(*(int *)(*param_1 + 28) + i + 4) = (func_00131760() + D_001D27B0) * D_001D31C8;
+    *(float *)(*(int *)(*param_1 + 28) + i + 4) = (func_00131760() + float_1_0) * D_001D31C8;
     int *q = (int *)(*(int *)(*param_1 + 28) + i + 4);
     int *p = (int *)(*(int *)(*param_1 + 28) + i);
     i += 8;

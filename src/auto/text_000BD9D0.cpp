@@ -28,7 +28,7 @@ int func_00121990(...);
 int __ftol2(...);
 void func_000BD9D0(void)
 {
-    extern float D_001E461C, D_001D29F4, D_001D27B0, D_001D27EC;
+    extern float D_001E461C, D_001D29F4, float_1_0, D_001D27EC;
     extern float D_00314BB0;
     extern unsigned int D_00314BB4;
     extern Slot_BD9D0 D_00314BB8[];
@@ -90,7 +90,7 @@ void func_000BD9D0(void)
         }
         break;
     case 2:
-        if (D_00314BB0 > D_001D27B0) {
+        if (D_00314BB0 > float_1_0) {
             func_000B6600(0xb);
             func_000A3150(0, 0);
         }
@@ -235,7 +235,7 @@ void __cdecl _func_000BE0C0(void)
     extern float *_D_00314E54;
     extern Part *_D_00314E58;
     extern int _D_00314DB8;
-    extern float _D_001D27B0, _D_001D9790, _D_001D333C, float_0_1, float_0_0;
+    extern float float_1_0, _D_001D9790, _D_001D333C, float_0_1, float_0_0;
     float *p = _D_00314E54;
     if (p) {
         int i = 0;
@@ -247,7 +247,7 @@ void __cdecl _func_000BE0C0(void)
                 float v = e->f[6] + 0.4f;
                 *(int *)&e->f[7] = *(int *)&e->f[6];
                 e->f[6] = v;
-                if (v > _D_001D27B0)
+                if (v > float_1_0)
                     e->f[6] = 1.0f;
                 if (e->f[7] > _D_001D9790) {
                     end--;
@@ -298,7 +298,7 @@ void __cdecl _func_000BE0C0(void)
                 q--;
                 n--;
             } while (n != 0);
-            if (p[0] > _D_001D27B0)
+            if (p[0] > float_1_0)
                 p[0] = 0.0f;
         }
     }

@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include <xmmintrin.h>
-extern float D_001D3340; extern float D_001D27B0;
+extern float D_001D3340; extern float float_1_0;
 void func_0012AE40(...); void func_0012FA20(...); void func_0012F160(...); void func_0012F730(...); void func_0012F270(...); void vec3_add_to(...); void func_0012F250(...);
 void func_0012E590(...);
 struct __declspec(align(16)) AnimMatrix { float m[4][4]; };
@@ -138,7 +138,7 @@ void anim_blend_skin_matrices(unsigned int *model_ptr, int *bone_sets, unsigned 
             } else {
                 func_0012FA20(temp.m[0], pose.m[0], layers[mask].weight, nextPose.m[0], layers[mask].nextWeight);
                 func_0012AE40(bone_sets[set + bone], packed_set, &pose);
-                func_0012FA20(result.m[0], temp.m[0], 1.0f, pose.m[0], D_001D27B0 - animWeight(layers[mask]));
+                func_0012FA20(result.m[0], temp.m[0], 1.0f, pose.m[0], float_1_0 - animWeight(layers[mask]));
             }
             break;
         case 3:
@@ -149,7 +149,7 @@ void anim_blend_skin_matrices(unsigned int *model_ptr, int *bone_sets, unsigned 
             } else {
                 func_0012FA20(temp2.m[0], poseA.m[0], layers[0].weight, poseB.m[0], layers[0].nextWeight);
                 func_0012AE40(bone_sets[set + bone], packed_set, &poseA);
-                func_0012FA20(blendA.m[0], temp2.m[0], 1.0f, poseA.m[0], D_001D27B0 - (layers[0].weight + layers[0].nextWeight));
+                func_0012FA20(blendA.m[0], temp2.m[0], 1.0f, poseA.m[0], float_1_0 - (layers[0].weight + layers[0].nextWeight));
             }
             func_0012AE40(((int **)layer_bones)[1][bone], layers[1].frame, &poseA);
             func_0012AE40(((int **)layer_bones)[1][bone], layers[1].nextFrame, &poseB);
@@ -158,9 +158,9 @@ void anim_blend_skin_matrices(unsigned int *model_ptr, int *bone_sets, unsigned 
             } else {
                 func_0012FA20(temp2.m[0], poseA.m[0], layers[1].weight, poseB.m[0], layers[1].nextWeight);
                 func_0012AE40(bone_sets[set + bone], packed_set, &poseA);
-                func_0012FA20(blendB.m[0], temp2.m[0], 1.0f, poseA.m[0], D_001D27B0 - animWeight(layers[1]));
+                func_0012FA20(blendB.m[0], temp2.m[0], 1.0f, poseA.m[0], float_1_0 - animWeight(layers[1]));
             }
-            func_0012FA20(result.m[0], blendA.m[0], blend, blendB.m[0], D_001D27B0 - blend);
+            func_0012FA20(result.m[0], blendA.m[0], blend, blendB.m[0], float_1_0 - blend);
             break;
         }
         if (parent == -1) {

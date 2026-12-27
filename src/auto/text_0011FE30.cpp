@@ -60,7 +60,7 @@ void func_0011FEA0(int param_1)
   return;
 }
 
-void func_0011FED0(int p,int q){extern int D_00329238,D_00329234,D_00329330;extern float D_001D27B0;extern int D_00329340;int func_0010FC60(int),func_00011CB0(int,int),func_0012FA20(int,int,float,int,float),func_0012F2E0(int,int);if(*(unsigned char*)(p+0x20)&2)func_0010FC60(p);if(*(int*)(p+0xd4)!=D_00329238)func_00011CB0(q,p+((unsigned char)*(char*)(p+0x23)+1)*64);else {int a=(unsigned char)*(char*)(p+0x23);float x=D_001D27B0-*(float*)&D_00329234;func_0012FA20(q,p+(2-a)*64,x,p+(a+1)*64,*(float*)&D_00329234);}if((unsigned)D_00329330>0)func_0012F2E0(q,(int)&D_00329340);}
+void func_0011FED0(int p,int q){extern int D_00329238,D_00329234,D_00329330;extern float float_1_0;extern int D_00329340;int func_0010FC60(int),func_00011CB0(int,int),func_0012FA20(int,int,float,int,float),func_0012F2E0(int,int);if(*(unsigned char*)(p+0x20)&2)func_0010FC60(p);if(*(int*)(p+0xd4)!=D_00329238)func_00011CB0(q,p+((unsigned char)*(char*)(p+0x23)+1)*64);else {int a=(unsigned char)*(char*)(p+0x23);float x=float_1_0-*(float*)&D_00329234;func_0012FA20(q,p+(2-a)*64,x,p+(a+1)*64,*(float*)&D_00329234);}if((unsigned)D_00329330>0)func_0012F2E0(q,(int)&D_00329340);}
 
 void func_0011FF70(int a, int b)
 {
@@ -292,7 +292,7 @@ void func_001206B0(void)
 // visibility pass on the camera's root node.
 void func_00120750(char* camera, int* viewport)
 {
-    extern float D_001D2D4C, D_001D27B0;
+    extern float D_001D2D4C, float_1_0;
     extern char* D_003292E4;
     extern float D_00329280, D_00329284, D_00329288, D_0032928C;
     extern float D_00329290, D_00329294, D_00329298, D_0032929C;
@@ -316,8 +316,8 @@ void func_00120750(char* camera, int* viewport)
     left /= *(volatile float*)(camera + 0xe4);
     bounds[0] = left;
     bounds[1] = *(volatile float*)&D_001D2D4C / *(volatile float*)(camera + 0xe8);
-    bounds[2] = *(volatile float*)&D_001D27B0 / *(volatile float*)(camera + 0xe4);
-    bounds[3] = *(volatile float*)&D_001D27B0 / *(volatile float*)(camera + 0xe8);
+    bounds[2] = *(volatile float*)&float_1_0 / *(volatile float*)(camera + 0xe4);
+    bounds[3] = *(volatile float*)&float_1_0 / *(volatile float*)(camera + 0xe8);
     if (*(volatile unsigned char*)(camera + 0xe0) & 1) {
         float x = (*(float*)(camera + 0x104) / *(float*)(camera + 0xe4)) * D_001D2D4C;
         D_00329280 = -1.0f;
@@ -351,8 +351,8 @@ void func_00120750(char* camera, int* viewport)
         D_003292D8 = 1.0f;
         func_0012EA60(&D_003292D0);
     } else {
-        float ratio = *(volatile float*)&D_001D27B0 / *(volatile float*)(camera + 0xe4);
-        float normal = D_001D27B0 / func_00131220(ratio * ratio + D_001D27B0);
+        float ratio = *(volatile float*)&float_1_0 / *(volatile float*)(camera + 0xe4);
+        float normal = float_1_0 / func_00131220(ratio * ratio + float_1_0);
         D_00329284 = 0.0f;
         D_0032928C = 0.0f;
         D_00329294 = 0.0f;
@@ -361,8 +361,8 @@ void func_00120750(char* camera, int* viewport)
         D_00329288 = -(ratio * normal);
         D_00329290 = normal;
         D_00329298 = -(ratio * normal);
-        ratio = *(volatile float*)&D_001D27B0 / *(volatile float*)(D_003292E4 + 0xe8);
-        normal = D_001D27B0 / func_00131220(ratio * ratio + D_001D27B0);
+        ratio = *(volatile float*)&float_1_0 / *(volatile float*)(D_003292E4 + 0xe8);
+        normal = float_1_0 / func_00131220(ratio * ratio + float_1_0);
         D_003292A0 = 0.0f;
         D_003292AC = 0.0f;
         D_003292B0 = 0.0f;

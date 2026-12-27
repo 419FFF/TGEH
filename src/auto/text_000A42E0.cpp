@@ -33,9 +33,9 @@ extern int _D_00312480, _D_00311A30, _D_00311D10, _D_00312694, _D_00311EE4, _D_0
 extern float g_time, _D_00312570;
 extern int _D_00312480, _D_00311A30, _D_00311D10, _D_00312694, _D_00311EE4, _D_00311DB4, _D_00311664, _D_00311F74, _D_00312734, _D_00311D20, _D_003080AC;
 extern int _D_00312480, _D_00311A30, _D_00311D10, _D_00312694, _D_00311EE4, _D_00311DB4, _D_00311664, _D_00311F74, _D_00312734, _D_00311D20, _D_003080AC, _D_00311680;
-extern float g_time, _D_00312570, _D_00312484, _D_00312488, _D_0031248C, _D_001D2B64, _D_001D75FC, _D_001D27B0, float_0_0;
-extern float g_time, _D_00312570, _D_00312484, _D_00312488, _D_0031248C, _D_001D2B64, _D_001D75FC, _D_001D27B0, float_0_0, _D_00311A34, _D_00311A38, _D_00311A3C;
-extern float g_time, _D_00312570, _D_00312484, _D_00312488, _D_0031248C, _D_001D2B64, _D_001D75FC, _D_001D27B0, float_0_0, _D_00311A34, _D_00311A38, _D_00311A3C, _D_00311D14, _D_00311D18, _D_00311D1C;
+extern float g_time, _D_00312570, _D_00312484, _D_00312488, _D_0031248C, _D_001D2B64, _D_001D75FC, float_1_0, float_0_0;
+extern float g_time, _D_00312570, _D_00312484, _D_00312488, _D_0031248C, _D_001D2B64, _D_001D75FC, float_1_0, float_0_0, _D_00311A34, _D_00311A38, _D_00311A3C;
+extern float g_time, _D_00312570, _D_00312484, _D_00312488, _D_0031248C, _D_001D2B64, _D_001D75FC, float_1_0, float_0_0, _D_00311A34, _D_00311A38, _D_00311A3C, _D_00311D14, _D_00311D18, _D_00311D1C;
 extern float _D_00312698, _D_0031269C, _D_003126A0;
 extern float _D_00311EE8, _D_00311EEC, _D_00311EF0;
 extern float _D_00311DB8, _D_00311DBC, _D_00311DC0, _D_001D4EB0, _D_00311F78, _D_00311F7C, _D_001D5728;
@@ -136,7 +136,7 @@ void __stdcall func_0014E4A0(int,int,int,int,float,int);
 /* Turns an icon: a third of a turn each second. */
 #define HUD_TURN(angle)                                    \
     angle += dt * (1.0f / 3.0f);                           \
-    if (angle > _D_001D27B0) angle -= _D_001D27B0;
+    if (angle > float_1_0) angle -= float_1_0;
 
 /* A panel sliding in (state 2): it then stays for `time`. */
 #define HUD_SLIDE_IN(state, slide, offset, width, stay)    \
@@ -153,7 +153,7 @@ void __stdcall func_0014E4A0(int,int,int,int,float,int);
 #define HUD_SLIDE_OUT(state, slide, offset, width, end)    \
     slide += dt * 5.0f;                                    \
     offset = width*slide;                                  \
-    if (slide >= _D_001D27B0) {                            \
+    if (slide >= float_1_0) {                            \
         slide = 1;                                         \
         state = 0;                                         \
         end                                                \
@@ -404,7 +404,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             }
             if (trips.items[i].icon != -1) {
                 if (trips.items[i].icon != trips.icons[0]) trips.items[i].angle += dt * (1.0f / 3.0f);
-                if (trips.items[i].angle > _D_001D27B0) trips.items[i].angle -= _D_001D27B0;
+                if (trips.items[i].angle > float_1_0) trips.items[i].angle -= float_1_0;
                 func_000A2620(&trips.items[i].x);
                 HUD_DRAW(trips.items[i], trips.items[i].x - trips.offset)
             }
@@ -480,7 +480,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         for (unsigned i = 0; i<4; ++i) {
             pieces.items[i].icon = pieces.icons[i];
             pieces.items[i].angle += step;
-            if (pieces.items[i].angle > _D_001D27B0) pieces.items[i].angle -= _D_001D27B0;
+            if (pieces.items[i].angle > float_1_0) pieces.items[i].angle -= float_1_0;
             if (pieces.states[i] > 0) {
                 spin_floats(&pieces.items[i].x);
                 HUD_DRAW(pieces.items[i], pieces.items[i].x - pieces.offset)

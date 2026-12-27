@@ -211,9 +211,9 @@ unsigned char _func_000FAC80(undefined4 a, unsigned int *p) { int func_000FA5B0(
 
 extern char D_00307E08[];
 extern float g_game_time;
-extern float D_001D27B0;
+extern float float_1_0;
 extern float D_00307DBC;
-unsigned char _func_000FACA0(undefined4 a, int p) { char *src=*(char**)*(int**)(p+4); char *dst=D_00307E08; char c; do { c=*src++; *dst++=c; } while(c); D_00307DBC=g_game_time+D_001D27B0; return 1; }
+unsigned char _func_000FACA0(undefined4 a, int p) { char *src=*(char**)*(int**)(p+4); char *dst=D_00307E08; char c; do { c=*src++; *dst++=c; } while(c); D_00307DBC=g_game_time+float_1_0; return 1; }
 
 unsigned char _func_000FACD0(undefined4 param_1, undefined4 *param_2) { unsigned char func_00063C20(...); void func_00104380(...); if (!func_00063C20(param_1)) func_00104380(*param_2, *(undefined4 *)param_2[3]); return 1; }
 
@@ -608,7 +608,7 @@ struct D_00324B68_struct {
 };
 extern char D_00307E08[];
 extern float g_game_time;
-extern float D_001D27B0;
+extern float float_1_0;
 extern float D_00307DBC;
 extern u16 D_0000FFFF;
 extern int anim_play(int, int, int*, int, int, int);

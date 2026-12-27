@@ -280,7 +280,7 @@ void _func_0003D4F0(char *obj, char *s)
   int object_get_property(...); void anim_play(...);
   float func_0012E910(...); void func_0012EC80(int*, float);
   extern char D_001D3FF0, D_001D47F0, D_001D47D8, D_001D47C0, D_001D47A8;
-  extern float D_001D27B0, g_game_time, D_001D2808;
+  extern float float_1_0, g_game_time, D_001D2808;
   extern int D_002EE848, D_002EE84C, D_002EE850;
   int sound_find(...), func_00103210(...);
   void func_00103160(...), func_001031A0(...), sound_play(...);
@@ -290,7 +290,7 @@ void _func_0003D4F0(char *obj, char *s)
   int a=*(int*)(s+0x98); int b=*(int*)(s+0xa0); *(int*)(s+0x310)=a; *(int*)(s+0x314)=b;
   float f=func_0012E910(q);
   *(float*)(s+0x318)=f;
-  func_0012EC80(q,D_001D27B0/f);
+  func_0012EC80(q,float_1_0/f);
   s[0x31c]=0; *(int*)(s+0x1e0)=0; *(int*)(s+0x1e4)=0x3e4ccccd;
   *(int*)(s+0x134)=*(int*)(obj+0xf4);
   *(int*)(s+0x138)=*(int*)(obj+0xf8);
@@ -318,7 +318,7 @@ void _func_0003D4F0(char *obj, char *s)
 void func_0003D6C0(int param_1, char *s)
 {
   extern float float_0_0, D_001E461C, D_001D2A1C, D_001D39B4, D_001D3B18, D_001D3E00, D_001D2B64;
-  extern float D_002EE848, D_002EE850, g_game_time, D_001D27B0;
+  extern float D_002EE848, D_002EE850, g_game_time, float_1_0;
   extern char D_002EDDE8, D_001D4008, D_001D47FC;
   int func_0012ED20(...);
   int func_0006D7A0(...);
@@ -370,7 +370,7 @@ void func_0003D6C0(int param_1, char *s)
       func_00102E80(*(int *)(s + 0x32c));
       snd = func_00103210(&D_001D47FC);
       func_00103990(snd, 0);
-      *(float *)(s + 0x334) = D_001D27B0 + g_game_time;
+      *(float *)(s + 0x334) = float_1_0 + g_game_time;
     }
   }
 }

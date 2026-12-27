@@ -313,7 +313,7 @@ longdouble _func_0012E9D0(float *p){return (longdouble)p[2]*p[2]+(longdouble)p[1
 float func_0012EA00(float *p)
 {
   extern float float_0_0;
-  extern float D_001D27B0;
+  extern float float_1_0;
   float func_00131220(float);
   float n;
   float r;
@@ -326,34 +326,34 @@ float func_0012EA00(float *p)
   }
   else
   {
-    r = D_001D27B0 / n;
+    r = float_1_0 / n;
     p[0] *= r;
     p[1] *= r;
   }
   return n;
 }
 
-float func_0012EA60(float *p) { extern float float_0_0; extern float D_001D27B0; float n; float r; float func_00131220(float); n=func_00131220(p[2]*p[2]+p[1]*p[1]+p[0]*p[0]); if(float_0_0==(double)n){p[0]=0.0f;p[1]=0.0f;p[2]=1.0f;}else{r=D_001D27B0/n;p[0]*=r;p[1]*=r;p[2]*=r;} return n; }
+float func_0012EA60(float *p) { extern float float_0_0; extern float float_1_0; float n; float r; float func_00131220(float); n=func_00131220(p[2]*p[2]+p[1]*p[1]+p[0]*p[0]); if(float_0_0==(double)n){p[0]=0.0f;p[1]=0.0f;p[2]=1.0f;}else{r=float_1_0/n;p[0]*=r;p[1]*=r;p[2]*=r;} return n; }
 
 float func_0012EAE0(float *v)
 {
     extern float func_00131220(float);
-    extern float float_0_0, D_001D27B0;
+    extern float float_0_0, float_1_0;
     float len = func_00131220(v[0]*v[0] + v[1]*v[1] + v[2]*v[2] + v[3]*v[3]);
     if ((double)float_0_0 == (double)len) { v[0] = 0; v[1] = 0; v[2] = 0; v[3] = 1; return len; }
-    float scale = D_001D27B0 / len;
+    float scale = float_1_0 / len;
     v[0] = scale*v[0]; v[1] = scale*v[1]; v[2] = scale*v[2]; v[3] = scale*v[3];
     return len;
 }
 
-float func_0012EB70(float *out,float *v) { extern float float_0_0; extern float D_001D27B0; float n; float r; float func_00131220(float); n=func_00131220(v[2]*v[2]+v[1]*v[1]+v[0]*v[0]); if((double)float_0_0==(double)n){out[0]=0.0f;out[1]=0.0f;out[2]=1.0f;}else{r=D_001D27B0/n;out[0]=r*v[0];out[1]=r*v[1];out[2]=r*v[2];} return n; }
+float func_0012EB70(float *out,float *v) { extern float float_0_0; extern float float_1_0; float n; float r; float func_00131220(float); n=func_00131220(v[2]*v[2]+v[1]*v[1]+v[0]*v[0]); if((double)float_0_0==(double)n){out[0]=0.0f;out[1]=0.0f;out[2]=1.0f;}else{r=float_1_0/n;out[0]=r*v[0];out[1]=r*v[1];out[2]=r*v[2];} return n; }
 
 float func_0012EBF0(float *out,float *v) {
     extern float func_00131220(float);
-    extern float float_0_0, D_001D27B0;
+    extern float float_0_0, float_1_0;
     float len=func_00131220(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]+v[3]*v[3]);
     if((double)float_0_0==(double)len) { out[0]=0; out[1]=0; out[2]=0; out[3]=1; return len; }
-    float scale=D_001D27B0/len;
+    float scale=float_1_0/len;
     out[0]=scale*v[0]; out[1]=scale*v[1]; out[2]=scale*v[2]; out[3]=scale*v[3];
     return len;
 }
@@ -779,7 +779,7 @@ void func_0012FA20(float *param_1, float *param_2, float param_3, float *param_4
   param_1[15] = param_3 * param_2[15] + param_5 * param_4[15];
 }
 #pragma optimize("", on)
-void _func_0012FB60(float *p,float a,float b,float c,float d){extern float _D_001D29F4,_D_001D27B0;p[0]=_D_001D29F4/a;p[1]=0;p[2]=0;p[3]=0;p[4]=0;p[6]=0;p[7]=0;p[8]=0;p[9]=0;p[11]=0;p[12]=0;p[13]=0;p[15]=1;p[5]=_D_001D29F4/(a/b);p[14]=(p[10]=_D_001D27B0/(c-d))*c;}
+void _func_0012FB60(float *p,float a,float b,float c,float d){extern float _D_001D29F4,float_1_0;p[0]=_D_001D29F4/a;p[1]=0;p[2]=0;p[3]=0;p[4]=0;p[6]=0;p[7]=0;p[8]=0;p[9]=0;p[11]=0;p[12]=0;p[13]=0;p[15]=1;p[5]=_D_001D29F4/(a/b);p[14]=(p[10]=float_1_0/(c-d))*c;}
 
 float _func_00131300(float);
 void _func_0012FBD0(float *p,float a,float b,float c,float d){long double y=1.0f/_func_00131300(a*0.5f);p[1]=0;p[2]=0;p[3]=0;p[4]=0;p[6]=0;p[7]=0;p[8]=0;p[9]=0;p[12]=0;p[13]=0;p[15]=0;p[11]=1;p[0]=(float)(y/b);p[5]=(float)y;p[10]=d/(c-d);p[14]=c*d/(c-d);}
@@ -1081,7 +1081,7 @@ static __forceinline void CrossAxis(Axis &out, Axis &a, Axis &b)
   out[2] = a[0] * b[1] - a[1] * b[0];
 }
 
-extern float D_001D27B0;
+extern float float_1_0;
 extern double D_001DF1B0;
 void func_00011CB0(float *dst, void *src);
 #pragma intrinsic(fabs)
@@ -1141,7 +1141,7 @@ bool mat4_invert(float *out, void *src)
 }
 void func_001304A0(float *a, float *m)
 {
-  float inv = D_001D27B0 /
+  float inv = float_1_0 /
           ((m[9] * m[4] - m[8] * m[5]) * m[2] +
           ((m[5] * m[10] - m[9] * m[6]) * m[0] - (m[4] * m[10] - m[8] * m[6]) * m[1]));
   a[0] = (m[5] * m[10] - m[9] * m[6]) * inv;
@@ -1232,11 +1232,11 @@ void func_001307B0(float *out, float *a, float *b, float t)
   if (d <= D_001DF754) {
     ang = func_00131260(d);
     double sn = func_00131230(ang);
-    inv = D_001D27B0 / sn;
-    s0 = func_00131230((D_001D27B0 - t) * ang) * inv;
+    inv = float_1_0 / sn;
+    s0 = func_00131230((float_1_0 - t) * ang) * inv;
     s1 = func_00131230(ang * t) * inv * sign;
   } else {
-    s0 = D_001D27B0 - t;
+    s0 = float_1_0 - t;
     s1 = sign * t;
   }
   out[0] = s0 * a[0] + s1 * b[0];
@@ -1247,7 +1247,7 @@ void func_001307B0(float *out, float *a, float *b, float t)
 
 void func_001308D0(float *q, float *m)
 {
-  extern float D_001D27B0;
+  extern float float_1_0;
   float t[15];
   float x2, y2, wy, wz;
   x2 = q[0] + q[0];
@@ -1262,18 +1262,18 @@ void func_001308D0(float *q, float *m)
   t[12] = x2 * q[3];
   wy = y2 * q[3];
   wz = t[8] * q[3];
-  m[0] = D_001D27B0 - (t[11] + t[4]);
+  m[0] = float_1_0 - (t[11] + t[4]);
   m[1] = t[1] - wz;
   m[2] = wy + t[2];
   m[4] = wz + t[1];
-  m[5] = D_001D27B0 - (t[11] + *t);
+  m[5] = float_1_0 - (t[11] + *t);
   m[6] = t[5] - t[12];
   m[8] = t[2] - wy;
   m[9] = t[12] + t[5];
-  m[10] = D_001D27B0 - (t[4] + *t);
+  m[10] = float_1_0 - (t[4] + *t);
 }
 
-extern float D_001D27B0, D_001D3324;
+extern float float_1_0, D_001D3324;
 void _func_001309B0(float *m, float *a, float *b)
 {
   extern float D_001D3324;

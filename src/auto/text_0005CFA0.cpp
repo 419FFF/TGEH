@@ -274,7 +274,7 @@ extern void func_0012ECA0(void *, float);
 extern float vec3_length(void *);
 extern void func_0005D5D0(int *);
 extern bool _func_0005D690(int *p, int q);
-extern float _D_001D27B0;
+extern float float_1_0;
 void _func_0005D780(int *p, int *out)
 {
     float t[4];
@@ -290,7 +290,7 @@ void _func_0005D780(int *p, int *out)
         vec3_sub(t, *p, *p + 0x10);
         d = func_0012E8C0(t, (void *)(*p + 0x10));
         s = -(d / func_0012E8C0(t, t));
-        if (s >= float_0_0 && s <= _D_001D27B0) {
+        if (s >= float_0_0 && s <= float_1_0) {
             vec3_scale(out, t, s);
             vec3_add_to(out, (void *)(*p + 0x10));
             hit = 1;
@@ -298,7 +298,7 @@ void _func_0005D780(int *p, int *out)
         vec3_sub(t, *p + 0x10, *p + 0x20);
         d = func_0012E8C0(t, (void *)(*p + 0x20));
         s = -(d / func_0012E8C0(t, t));
-        if (s >= float_0_0 && s <= _D_001D27B0) {
+        if (s >= float_0_0 && s <= float_1_0) {
             if (!hit) {
                 vec3_scale(out, t, s);
                 vec3_add_to(out, (void *)(*p + 0x20));
@@ -314,7 +314,7 @@ void _func_0005D780(int *p, int *out)
         vec3_sub(t, *p + 0x20, *p);
         d = func_0012E8C0(t, (void *)*p);
         s = -(d / func_0012E8C0(t, t));
-        if (s >= float_0_0 && s <= _D_001D27B0) {
+        if (s >= float_0_0 && s <= float_1_0) {
             if (!hit) {
                 vec3_scale(out, t, s);
                 vec3_add_to(out, (void *)*p);

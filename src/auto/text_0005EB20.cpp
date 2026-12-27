@@ -35,7 +35,7 @@ void camera_update(char smooth)
   int func_0012E590(...);
   extern float D_001D2BF4;
   extern float D_001D35F8;
-  extern float D_001D27B0;
+  extern float float_1_0;
   extern float g_cameraLookAt, D_002EEE74, D_002EEE78;
   void func_0012ECA0(float *, float);
   float func_0012E9B0(...);
@@ -112,7 +112,7 @@ void camera_update(char smooth)
   case 0x1c:
     D_002EEEE4 = target[1];
   case 0x1d:
-    if (g_cameraLedgeBlend < D_001D27B0)
+    if (g_cameraLedgeBlend < float_1_0)
       g_cameraLedgeBlend = g_cameraLedgeBlend + D_001D2BF4;
     else
       g_cameraLedgeBlend = 1.0f;

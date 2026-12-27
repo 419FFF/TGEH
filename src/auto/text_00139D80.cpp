@@ -25,7 +25,7 @@ void func_00139D80(void)
 {
   extern int D_00334C9C, D_00334C98, D_00332B80, D_00332B84, D_001E8878, D_00332B18, D_00332B00, D_00334C8C;
   extern char D_001DF9FC, D_001E8334;
-  extern float D_00332C84[], D_001D27B0, float_0_0, D_001D2C6C, D_001DF9F8;
+  extern float D_00332C84[], float_1_0, float_0_0, D_001D2C6C, D_001DF9F8;
   extern int D_00332B10[];
   int func_0013AF00(...);
   int func_00132140(...);
@@ -57,12 +57,12 @@ void func_00139D80(void)
       func_00139CD0(1);
     }
     for (i = 0; i <= 0x800;) {
-      float d = (float)i * D_001DF9F8 - D_001D27B0;
-      d = D_001D27B0 - (float)acos(d) * D_001D2C6C;
-      if (d > D_001D27B0) d = D_001D27B0;
+      float d = (float)i * D_001DF9F8 - float_1_0;
+      d = float_1_0 - (float)acos(d) * D_001D2C6C;
+      if (d > float_1_0) d = float_1_0;
       else if (d < float_0_0) d = float_0_0;
       i++;
-      D_00332C84[i] = d + d - D_001D27B0;
+      D_00332C84[i] = d + d - float_1_0;
     }
     for (int k = 0; k < 0x1c; k++) D_00332B10[k] = 0;
     *(int *)&D_00332B18 = 0x3f800000;

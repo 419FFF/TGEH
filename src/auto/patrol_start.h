@@ -17,7 +17,7 @@
         d = s->t - d;
         if (d >= *(float *)(actor + 0x30) / s->length) {
             s->curSpeed = s->length * (d / s->backRate) * 1.5f;
-            if (s->curSpeed > D_001D27B0)
+            if (s->curSpeed > float_1_0)
                 s->curSpeed = 1.0f;
             s->curSpeed = *s->speed * s->curSpeed;
             func_000A1D10(s->animBack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
@@ -28,7 +28,7 @@
         d = d - s->t;
         if (d >= *(float *)(actor + 0x30) / s->length) {
             s->curSpeed = s->length * (d / s->forwardRate) * 1.5f;
-            if (s->curSpeed > D_001D27B0)
+            if (s->curSpeed > float_1_0)
                 s->curSpeed = 1.0f;
             s->curSpeed = *s->speed * s->curSpeed;
             func_000A1D10(s->animForward, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
