@@ -413,6 +413,9 @@ static __forceinline void BodyMtxCopy(float *dst, const float *src) {
   dst[12] = src[12]; dst[13] = src[13]; dst[14] = src[14]; dst[15] = src[15];
 }
 
+// Saves each body part's current matrix as its previous one (for motion blur or
+// interpolation) for the head, hands and feet of the three characters, and for
+// every limb segment, then does the same for the four 2D-coordinate pairs.
 void body_save_prev_matrices(void)
 {
   int func_00011CB0(...);
