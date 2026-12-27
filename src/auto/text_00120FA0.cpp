@@ -440,10 +440,10 @@ unsigned char func_00121E60(short*out,float*a,float*b,float scale){extern float 
 
 void func_00121F20(short *p,int list){extern int D_0032B710[],D_0032F750;unsigned int n,count,j,k;D_0032B710[0]=list;n=0;count=1;for(j=0;j<count;j++){short *d=(short*)D_0032B710[j];for(k=0;k<0x1a;k+=2){if(p[k]>d[k])break;if(p[k+1]>d[k+1]){k++;break;}}if(k==0x1a){if(*(char*)((char*)d+0x34))D_0032B710[n++]=(int)d;else{D_0032B710[count++]=*(int*)((char*)d+0x38);D_0032B710[count++]=*(int*)((char*)d+0x38)+0x40;}}}D_0032F750=n;}
 
-// Sweeps the segment from_pos -> to_pos through a collision tree: walks the tree's nodes
-// that the segment's box touches and tests each strip's triangles. Stops at the first hit when
-// hit_pos is null, otherwise keeps the closest hit point in hit_pos and returns whether anything
-// was hit.
+// Sweeps the segment from_pos -> to_pos through a collision tree: visits the nodes the segment's
+// box touches and tests each strip's triangles against it. In one mode a hit is reported through
+// hit_tri and ctx; in the other, hit_pos is moved to the impact point and the triangle is copied
+// to hit_tri. Returns whether anything was hit.
 unsigned char collide_segment_tree(int from_pos, int to_pos, int tree, float *hit_pos, int radius, int hit_tri, int ctx)
 {
     struct Vec {
