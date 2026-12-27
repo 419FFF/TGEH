@@ -340,7 +340,7 @@ void func_001019D0(int param_1)
 
 void _func_00101430(void)
 {
-    extern int D_003080AC, ambient_tick, ambient_state, D_00324D80, ambient_next_state, D_00307CFC;
+    extern int D_003080AC, ambient_tick, ambient_state, ambient_next_tick, ambient_next_state, D_00307CFC;
     extern char D_001DE4E4, D_001DE4D8, D_001DE4CC, D_001DE4C0, D_001DE4B4, D_001DE4A8, D_001DE49C;
     float _func_00131760(void); int sound_play(int, int); void _func_00101360(void); int sound_find(int, char *);
     float f;
@@ -352,10 +352,10 @@ void _func_00101430(void)
     }
     ambient_tick++;
     if (ambient_state == 0
-        || (ambient_state == 1 && ambient_tick >= D_00324D80)
-        || (ambient_state == 2 && ambient_tick >= D_00324D80)
-        || (ambient_state == 3 && ambient_tick >= D_00324D80)
-        || (ambient_state == 4 && ambient_tick >= D_00324D80)) {
+        || (ambient_state == 1 && ambient_tick >= ambient_next_tick)
+        || (ambient_state == 2 && ambient_tick >= ambient_next_tick)
+        || (ambient_state == 3 && ambient_tick >= ambient_next_tick)
+        || (ambient_state == 4 && ambient_tick >= ambient_next_tick)) {
         ambient_state = ambient_next_state;
         if (ambient_state == 4) ambient_next_state = 0;
         f = _func_00131760();
@@ -367,7 +367,7 @@ void _func_00101430(void)
             } else {
                 sound_play(sound_find(D_00307CFC, &D_001DE4CC), 0);
             }
-            D_00324D80 = ambient_tick + 0x1a;
+            ambient_next_tick = ambient_tick + 0x1a;
         }
         if (ambient_state == 2) {
             if (f < 0.5f) {
@@ -375,15 +375,15 @@ void _func_00101430(void)
             } else {
                 sound_play(sound_find(D_00307CFC, &D_001DE4B4), 0);
             }
-            D_00324D80 = ambient_tick + 0x1b;
+            ambient_next_tick = ambient_tick + 0x1b;
         }
         if (ambient_state == 3) {
             sound_play(sound_find(D_00307CFC, &D_001DE4A8), 0);
-            D_00324D80 = ambient_tick + 0x1c;
+            ambient_next_tick = ambient_tick + 0x1c;
         }
         if (ambient_state == 4) {
             sound_play(sound_find(D_00307CFC, &D_001DE49C), 0);
-            D_00324D80 = ambient_tick + 0x18;
+            ambient_next_tick = ambient_tick + 0x18;
         }
     }
 }

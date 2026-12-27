@@ -562164,6 +562164,7 @@
   "D_00324D74": "ambient_state",
   "D_00324D78": "ambient_next_state",
   "D_00324D7C": "ambient_tick",
+  "D_00324D80": "ambient_next_tick",
   "D_003252D4": "_tls_index",
   "D_0032923C": "g_time",
   "D_0032F910": "g_prev_chans",
