@@ -145,7 +145,58 @@ void func_0008A9F0(void) {
     func_0011D0E0((int)&D_001D6E2C);
 }
 
-void _func_0008AA00(int *p, undefined4 q){int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...); float func_00131760(...); float func_0012EA60(...); extern float _D_001D27EC,_D_001D4270,float_1_0,_D_001D2E24; unsigned int i; *p=mesh_alloc(20,20,1,4,1); for(i=0;i<240;i+=12){*(float *)(*(int *)(*p+4)+i)=func_00131760()-_D_001D27EC;*(float *)(*(int *)(*p+4)+i+4)=func_00131760()-_D_001D27EC;*(float *)(*(int *)(*p+4)+i+8)=func_00131760()-_D_001D27EC;func_0012EA60((void *)(*(int *)(*p+4)+i));*(float *)(*(int *)(*p+4)+i)=func_00131760()**(float *)(*(int *)(*p+4)+i)*_D_001D4270;*(float *)(*(int *)(*p+4)+i+4)=func_00131760()**(float *)(*(int *)(*p+4)+i+4)*_D_001D4270;*(float *)(*(int *)(*p+4)+i+8)=func_00131760()**(float *)(*(int *)(*p+4)+i+8)*_D_001D4270;} i=0; do{*(float *)(*(int *)(*p+12)+i)=func_00131760()*2-float_1_0;float f=func_00131760()*2-float_1_0;i+=12;*(float *)(*(int *)(*p+12)+i-8)=f;*(unsigned int *)(*(int *)(*p+12)+i-4)=0x3f800000;}while(i<240); *(unsigned int *)(*(int *)(*p+20))=0x3f800000;*(unsigned int *)(*(int *)(*p+20)+4)=0x3f800000;*(unsigned int *)(*(int *)(*p+20)+8)=0x3f800000;*(unsigned int *)(*(int *)(*p+20)+12)=0x3f800000; i=0; do{*(float *)(*(int *)(*p+28)+i)=func_00131760()*_D_001D4270+_D_001D2E24;float f=func_00131760()*_D_001D4270+_D_001D2E24;i+=8;*(float *)(*(int *)(*p+28)+i-4)=f;}while(i<32); *(unsigned int *)(*(int *)(*p+36))=0;*(unsigned int *)(*(int *)(*p+36)+4)=0;*(unsigned int *)(*(int *)(*p+36)+8)=0x3f800000;*(unsigned int *)(*(int *)(*p+36)+12)=0x3f800000;func_0011CDF0(q);func_0011CE10(q,0);func_0011CE20(q,0);func_0011CE30(q,0x43c80000,0x43c80000);func_0011CE50(q,0,0xbe800000,0xbe800000,0xbf800000);func_0011CF30(q,0xc2480000,0xc2480000);func_0011CFC0(q,0x42c80000);}
+// Creates a particle emitter with 20 particles (in *out): random positions, velocities in -1..1,
+// a fixed colour, random sizes and a whole-texture rectangle, then sets up the effect `effect`.
+// Field offsets in the emitter: +4 positions, +12 velocities, +20 colours, +28 sizes, +36 texture.
+void _func_0008AA00(int *out, undefined4 effect)
+{
+    int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+    float func_00131760(...);
+    float func_0012EA60(...);
+    extern float _D_001D27EC, _D_001D4270, float_1_0, _D_001D2E24;
+    unsigned int off;
+
+    *out = mesh_alloc(20, 20, 1, 4, 1);
+    for (off = 0; off < 240; off += 12) {
+        *(float *)(*(int *)(*out + 4) + off) = func_00131760() - _D_001D27EC;
+        *(float *)(*(int *)(*out + 4) + off + 4) = func_00131760() - _D_001D27EC;
+        *(float *)(*(int *)(*out + 4) + off + 8) = func_00131760() - _D_001D27EC;
+        func_0012EA60((void *)(*(int *)(*out + 4) + off));
+        *(float *)(*(int *)(*out + 4) + off) = func_00131760() * *(float *)(*(int *)(*out + 4) + off) * _D_001D4270;
+        *(float *)(*(int *)(*out + 4) + off + 4) = func_00131760() * *(float *)(*(int *)(*out + 4) + off + 4) * _D_001D4270;
+        *(float *)(*(int *)(*out + 4) + off + 8) = func_00131760() * *(float *)(*(int *)(*out + 4) + off + 8) * _D_001D4270;
+    }
+    off = 0;
+    do {
+        *(float *)(*(int *)(*out + 12) + off) = func_00131760() * 2 - float_1_0;
+        float value = func_00131760() * 2 - float_1_0;
+        off += 12;
+        *(float *)(*(int *)(*out + 12) + off - 8) = value;
+        *(unsigned int *)(*(int *)(*out + 12) + off - 4) = 0x3f800000;
+    } while (off < 240);
+    *(unsigned int *)(*(int *)(*out + 20)) = 0x3f800000;
+    *(unsigned int *)(*(int *)(*out + 20) + 4) = 0x3f800000;
+    *(unsigned int *)(*(int *)(*out + 20) + 8) = 0x3f800000;
+    *(unsigned int *)(*(int *)(*out + 20) + 12) = 0x3f800000;
+    off = 0;
+    do {
+        *(float *)(*(int *)(*out + 28) + off) = func_00131760() * _D_001D4270 + _D_001D2E24;
+        float value = func_00131760() * _D_001D4270 + _D_001D2E24;
+        off += 8;
+        *(float *)(*(int *)(*out + 28) + off - 4) = value;
+    } while (off < 32);
+    *(unsigned int *)(*(int *)(*out + 36)) = 0;
+    *(unsigned int *)(*(int *)(*out + 36) + 4) = 0;
+    *(unsigned int *)(*(int *)(*out + 36) + 8) = 0x3f800000;
+    *(unsigned int *)(*(int *)(*out + 36) + 12) = 0x3f800000;
+    func_0011CDF0(effect);
+    func_0011CE10(effect, 0);
+    func_0011CE20(effect, 0);
+    func_0011CE30(effect, 0x43c80000, 0x43c80000);
+    func_0011CE50(effect, 0, 0xbe800000, 0xbe800000, 0xbf800000);
+    func_0011CF30(effect, 0xc2480000, 0xc2480000);
+    func_0011CFC0(effect, 0x42c80000);
+}
 
 void func_0008AC00(char *p)
 {
