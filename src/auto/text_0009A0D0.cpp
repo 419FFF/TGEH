@@ -79,7 +79,7 @@ void func_0009A1E0(void)
   }
 }
 
-void func_0009A460(void)
+void Scene_CollectVisibleObjects(void)
 {
   extern int D_00307DD0, D_00313B60, D_00324AFC, D_00307F08;
   int func_001100A0(...);

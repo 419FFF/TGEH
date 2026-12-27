@@ -4,7 +4,7 @@
 void _func_00067D90(void); void _func_0006F410(void); void _func_0005A6F0(void); void _func_0006EC40(void);
 void _func_001100A0(int, int *); void _func_0007E5C0(int, char *, int); void _func_00124570(int, int);
 void _func_000885C0(void); void _func_0008F780(void); void _func_00064180(void); void _func_00091E60(void); void _func_0005CC80(void);
-void _func_0009A460(void); void _func_00099EC0(void); void _func_00110060(int, void *); void _func_0012F120(float *);
+void Scene_CollectVisibleObjects(void); void _func_00099EC0(void); void _func_00110060(int, void *); void _func_0012F120(float *);
 float _func_00131760(void); void _func_0012FE20(float *, float, float, float); void _func_0012F160(float *, void *, float *);
 void _func_001105E0(int, void *, int); void _func_00120B80(float *, int); void _func_000AA9D0(void); void stargate_draw_overlay(void);
 void _func_00120750(int, int); void _func_0004EA60(void); void _func_00088610(void); void _func_0008F7B0(void); void _func_001206B0(void);
@@ -87,7 +87,7 @@ void func_0009ABD0(void)
         e[0x28f] = e[0x28e];
         (*(char **)(D_00324AFC + k * 8 + 0xe8))[0x28e] = 0;
     }
-    _func_0009A460();
+    Scene_CollectVisibleObjects();
     _func_00099EC0();
     if (D_003080AC != 2 && door_settle_time > g_game_time) {
         _func_00110060(D_00313B60, D_00307D20);
