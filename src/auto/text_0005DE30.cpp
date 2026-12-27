@@ -41,6 +41,9 @@ struct CollisionTri { V3 a; float pad0; V3 b; float pad1; V3 c; float pad2; floa
 #pragma optimize("y", on)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+/* Pushes the camera out of the collision triangles it is too close to. Repeats up to
+   11 passes, moving the camera in front of each triangle it touches. Returns whether
+   the camera moved. */
 char func_0005DE30(void)
 {
   extern CollisionList D_0032F710;
