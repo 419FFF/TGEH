@@ -1075,7 +1075,10 @@ void func_00074900(int param_1)
     D_00313A70 = *(unsigned char *)(D_002FA588 * 0x106c + 0x105c + (int)D_00313BAC);
 }
 
-void save_menu_update(int param_1)
+// Runs the save/load menu for one frame. `input` is a button mask
+// (0x04 select, 0x02 back, 0x40/0x80 move the cursor), or -1 to open the
+// menu, or -2 to draw the title and -3 to advance the menu's state.
+void save_menu_update(int input)
 {
   extern unsigned char D_002FA5B8;
   extern unsigned char D_002FA5B9;
@@ -1123,7 +1126,7 @@ void save_menu_update(int param_1)
   if (((D_002FA5B8 != '\0') || (D_002FA5B9 != '\0')) || (D_002FA5BA != '\0')) {
     D_002FA5EC = '\x01';
   }
-  if (param_1 == -1) {
+  if (input == -1) {
     func_0013E469(local_280,&D_001D60D4,D_002FA588 * 0x106c + D_00313BAC);
     func_00073410((char **)(D_002FA3C0 + 0xc), (const char *)local_280);
     const unsigned char *saves = D_00313BAC;
@@ -1139,7 +1142,7 @@ void save_menu_update(int param_1)
     return;
   }
   int state = D_002FA5E8;
-  if (state >= nextState && param_1 == -3) {
+  if (state >= nextState && input == -3) {
     if (state > 5) {
     iVar5 = func_00071140();
     if (iVar5 == 0xb) {
@@ -1169,7 +1172,7 @@ void save_menu_update(int param_1)
     D_002FA5E8 = state + 1;
     return;
   }
-    if (param_1 == -2) {
+    if (input == -2) {
       if ((state == 1) && (D_002FA5EC != '\0')) {
         func_00072430();
         func_000688D0();
@@ -1195,8 +1198,8 @@ void save_menu_update(int param_1)
         return;
       }
     }
-    else if (param_1 != -3) {
-      if ((param_1 & 4) != 0) {
+    else if (input != -3) {
+      if ((input & 4) != 0) {
         if (state == 0) {
         func_00103430(D_002FA548);
         func_00103430(D_002FA59C);
@@ -1242,17 +1245,17 @@ void save_menu_update(int param_1)
         }
 
       }
-      if ((param_1 & 2) != 0) {
+      if ((input & 2) != 0) {
         D_002FA5BC = 0;
         func_00073B40(nextState);
         return;
       }
       int selection = D_002FA5E0;
-      if ((param_1 & 0x40) && (selection != 0)) {
+      if ((input & 0x40) && (selection != 0)) {
         D_002FA5E0 = selection - 1;
         return;
       }
-      if ((param_1 & 0x80) && (selection == 0)) {
+      if ((input & 0x80) && (selection == 0)) {
         D_002FA5E0 = 1;
       }
     }
