@@ -203,6 +203,10 @@ static __forceinline float line_height(void)
     return (*(float *)&D_001E7D34 * *(float *)&D_001E7D30) * D_0032B6F4[1];
 }
 
+// Draws a block of text line by line: first a shadow pass offset by D_0032B704/708
+// (when set), then the text itself, skipping the first `first` lines. Lines are
+// aligned by D_0032B6F8 (0 left, 1 centre, 2 right); the block is centred or
+// right-aligned vertically by D_0032B6FC, and the viewport is restored at the end.
 void func_001215E0(unsigned int first, char *text)
 {
     extern int D_0032B6FC, D_0032B6F8, D_001E7D44;
@@ -216,10 +220,10 @@ void func_001215E0(unsigned int first, char *text)
     void end_vertex_batch(void);
     void func_001313C0(float);
     int left, top, right, bottom;
-    float width;
-    float x, y;
-    unsigned int i;
-    char *p;
+    float line_width;
+    float start_x, start_y;
+    unsigned int line_no;
+    char *cur;
     RenderState215E0 state;
     char line[1024];
 
@@ -227,41 +231,41 @@ void func_001215E0(unsigned int first, char *text)
     func_00137090((int)D_0032B6E4, (int)D_0032B6E8, (int)*(float *)&D_001E7D38, (int)D_001E7D3C);
     func_001313C0(D_001E7D3C / line_height());
     if (D_0032B6FC == 1 || D_0032B6FC == 2) {
-        i = 0;
-        for (p = text; p != 0; i++) {
-            p = _func_00120FA0(p, line, &width);
+        line_no = 0;
+        for (cur = text; cur != 0; line_no++) {
+            cur = _func_00120FA0(cur, line, &line_width);
         }
         if (D_0032B6FC == 1) {
-            D_0032B6F0 -= line_height() * (float)i * 0.5f;
+            D_0032B6F0 -= line_height() * (float)line_no * 0.5f;
         } else {
-            D_0032B6F0 -= line_height() * (float)i;
+            D_0032B6F0 -= line_height() * (float)line_no;
         }
     }
-    x = D_0032B6EC;
-    y = D_0032B6F0;
+    start_x = D_0032B6EC;
+    start_y = D_0032B6F0;
     if (D_0032B704 != 0.0f || D_0032B708 != 0.0f) {
         state = D_00329388;
         state.fields[10] = 0;
         state.fields[11] = 5;
-        i = 0;
+        line_no = 0;
         func_00133F30(&state);
         func_001378E0(D_001E7D44, 7);
-        D_0032B6EC = x + D_0032B704;
-        D_0032B6F0 = y + D_0032B708;
-        p = text;
-        while (p != 0) {
-            p = _func_00120FA0(p, line, &width);
+        D_0032B6EC = start_x + D_0032B704;
+        D_0032B6F0 = start_y + D_0032B708;
+        cur = text;
+        while (cur != 0) {
+            cur = _func_00120FA0(cur, line, &line_width);
             if (D_0032B6F8 == 1) {
-                D_0032B6EC = x - width * 0.5f;
+                D_0032B6EC = start_x - line_width * 0.5f;
             } else if (D_0032B6F8 == 2) {
-                D_0032B6EC = x - width;
+                D_0032B6EC = start_x - line_width;
             } else {
-                D_0032B6EC = x;
+                D_0032B6EC = start_x;
             }
             D_0032B6EC += D_0032B704;
-            if (i >= first) func_00121140((unsigned char *)line);
-            if (p == 0) break;
-            i++;
+            if (line_no >= first) func_00121140((unsigned char *)line);
+            if (cur == 0) break;
+            line_no++;
             D_0032B6F0 += line_height();
             if (D_0032B6F0 > D_001E7D3C) break;
         }
@@ -269,22 +273,22 @@ void func_001215E0(unsigned int first, char *text)
     }
     func_00133F30(&D_00329388);
     func_001378E0(D_001E7D44, 7);
-    i = 0;
-    p = text;
-    D_0032B6EC = x;
-    D_0032B6F0 = y;
-    while (p != 0) {
-        p = _func_00120FA0(p, line, &width);
+    line_no = 0;
+    cur = text;
+    D_0032B6EC = start_x;
+    D_0032B6F0 = start_y;
+    while (cur != 0) {
+        cur = _func_00120FA0(cur, line, &line_width);
         if (D_0032B6F8 == 1) {
-            D_0032B6EC = x - width * 0.5f;
+            D_0032B6EC = start_x - line_width * 0.5f;
         } else if (D_0032B6F8 == 2) {
-            D_0032B6EC = x - width;
+            D_0032B6EC = start_x - line_width;
         } else {
-            D_0032B6EC = x;
+            D_0032B6EC = start_x;
         }
-        if (i >= first) func_00121140((unsigned char *)line);
-        if (p == 0) break;
-        i++;
+        if (line_no >= first) func_00121140((unsigned char *)line);
+        if (cur == 0) break;
+        line_no++;
         D_0032B6F0 += line_height();
         if (D_0032B6F0 > D_001E7D3C) break;
     }
