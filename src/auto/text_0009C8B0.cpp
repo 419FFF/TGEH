@@ -9,47 +9,51 @@ extern char D_0030C178[];
 
 
 struct ParamValue { float x, y, z, w; };
-void func_0009C8B0(int p, int q, float a, float b, float c, float d)
+// Sets one named parameter of an object from "object.param" in path: a kind-3
+// parameter takes the four values in a/b/c/d as raw ints, the others store the
+// values into the object's slot for that parameter (a string parameter goes
+// through the string pool). Does nothing if the object or parameter isn't found.
+void func_0009C8B0(int obj, int path, float a, float b, float c, float d)
 {
     struct Param { int name; short kind; unsigned short type; int value[4]; };
     struct Params { int unk0; unsigned short count; Param *list; };
     int func_0009C510(...), find_object_by_name(...), stricmp_ci(...);
     int string_pool_add(int, float);
     extern int g_string_pool;
-    char object[256], name[256];
+    char object_name[256], param_name[256];
 
-    func_0009C510(q, object, name);
-    if (!p) p = find_object_by_name(object);
-    Params *params = *(Params **)(p + 0x1c);
-    int n = 0;
+    func_0009C510(path, object_name, param_name);
+    if (!obj) obj = find_object_by_name(object_name);
+    Params *params = *(Params **)(obj + 0x1c);
+    int slot = 0;
     for (unsigned int i = 0; i < params->count; i++) {
-        if (stricmp_ci(params->list[i].name, name) == 0) {
+        if (stricmp_ci(params->list[i].name, param_name) == 0) {
             if (params->list[i].kind == 3) {
                 ((ParamValue *)D_0030C178)[i] = *(ParamValue *)&a;
                 return;
             }
             switch (params->list[i].type) {
             case 0:
-                (*(ParamValue **)(p + 0x24))[n].x = a;
+                (*(ParamValue **)(obj + 0x24))[slot].x = a;
                 return;
             case 1:
-                *(int *)&(*(ParamValue **)(p + 0x24))[n].x = string_pool_add(g_string_pool, a);
+                *(int *)&(*(ParamValue **)(obj + 0x24))[slot].x = string_pool_add(g_string_pool, a);
                 return;
             case 2:
-                (*(ParamValue **)(p + 0x24))[n].x = a;
-                (*(ParamValue **)(p + 0x24))[n].y = b;
-                (*(ParamValue **)(p + 0x24))[n].z = c;
-                (*(ParamValue **)(p + 0x24))[n].w = d;
+                (*(ParamValue **)(obj + 0x24))[slot].x = a;
+                (*(ParamValue **)(obj + 0x24))[slot].y = b;
+                (*(ParamValue **)(obj + 0x24))[slot].z = c;
+                (*(ParamValue **)(obj + 0x24))[slot].w = d;
                 return;
             case 3:
-                *(int *)&(*(ParamValue **)(p + 0x24))[n].x = *(int *)&a;
-                *(int *)&(*(ParamValue **)(p + 0x24))[n].y = *(int *)&b;
-                (*(ParamValue **)(p + 0x24))[n].z = c;
+                *(int *)&(*(ParamValue **)(obj + 0x24))[slot].x = *(int *)&a;
+                *(int *)&(*(ParamValue **)(obj + 0x24))[slot].y = *(int *)&b;
+                (*(ParamValue **)(obj + 0x24))[slot].z = c;
                 return;
             }
             return;
         }
-        if (params->list[i].kind == 2) n++;
+        if (params->list[i].kind == 2) slot++;
     }
 }
 #pragma optimize("", on)
