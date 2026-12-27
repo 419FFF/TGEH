@@ -223,7 +223,7 @@ void *func_00104B70(void *src)
 
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
-void func_00104D10()
+void mixer_update_voices()
 {
     struct Bin { char pad[0xc4]; float gain; };
     struct Mixer { int unk0, unk4; Bin* bins; char pad[0xc]; short numBins; char pad1a[0x142]; float level; };

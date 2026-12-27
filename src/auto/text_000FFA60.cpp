@@ -417,7 +417,7 @@ extern int _D_00324BE8;
 int _func_00110060(...);
 int _func_001105E0(...);
 int _func_001039C0(...);
-int _func_00104D10(...);
+int mixer_update_voices(...);
 int _func_001275D0(...);
 void _func_001008C0(void)
 {
@@ -434,7 +434,7 @@ void _func_001008C0(void)
             _func_001105E0(_D_00324BD4, a, 0);
         }
         _func_001039C0();
-        _func_00104D10();
+        mixer_update_voices();
         if (_D_001E5ECB && _D_00324BE8)
             _func_001275D0(_D_00324BE8);
     }
