@@ -28,6 +28,8 @@ static inline float Lerp61(const float &a, const float &b, const float &t) { ret
 #pragma optimize("p", on)
 
 #pragma optimize("y", on)
+// Keeps camera_ground_dist up to date: casts a ray down from the camera target to find the
+// ground under the camera, and stores the height above it (0 when nothing is below).
 void func_00060F70(void)
 {
   void func_00060980(void);
