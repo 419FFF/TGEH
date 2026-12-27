@@ -127,40 +127,43 @@ undefined4 func_000291F0(int param_1)
   return *(undefined4 *)(param_1 + 0x110);
 }
 
-void func_00029200(int o)
+/* Sets up an object's 0x90-byte motion state (stored at obj+0x110): copies its
+   properties, takes its target position (or a default), and clears the trail
+   buffer at obj+0x17c when the object is ready to move. */
+void func_00029200(int obj)
 {
  int func_00116A90(...),object_get_property(...),func_0009CD40(...),func_00045A60(...),func_000A1BB0(...),func_00131990(...);
  void func_00110060(...); float angle_from_xz(...);
  extern char D_001D3854,D_001D383C,D_001D2950,D_001D3830,D_001D2940,D_001D381C,D_001D3808,D_001D3800,D_001D29C7;
- int *t=(int*)(o+0x17c);
- int *p=(int*)func_00116A90(0x90,1,1),*q;
- *(int**)(o+0x110)=p;
- memset(p,0,0x90);
- p[1]=object_get_property(o,&D_001D3854,1);
- p[2]=object_get_property(o,&D_001D383C,1);
- p[3]=object_get_property(o,&D_001D2950,1);
- p[6]=object_get_property(o,&D_001D3830,1);
- q=(int*)func_0009CD40(o,&D_001D2940);
- if(q){p[0x18]=q[0x15];p[0x19]=q[0x16];p[0x1a]=q[0x17];}
- else {p[0x18]=0x44480000;p[0x19]=0x44160000;p[0x1a]=0x43480000;}
- q=(int*)object_get_property(o,&D_001D2940,0);
- if(q){p[0x18]=q[0];p[0x19]=q[1];p[0x1a]=q[2];}
- p[0x20]=-1;p[0x21]=-1;
- func_00110060(*(int*)(o+0x2c),p+8);
- *(float*)(p+0x1f)=angle_from_xz(p[0x10],p[0x12]);
- p[4]=object_get_property(o,&D_001D381C,0);
- p[5]=object_get_property(o,&D_001D3808,0);
- func_00045A60(o);
- p[7]=func_000A1BB0(o,&D_001D3800);
+ int *trail = (int*)(obj + 0x17c);
+ int *state = (int*)func_00116A90(0x90,1,1), *prop;
+ *(int**)(obj + 0x110) = state;
+ memset(state, 0, 0x90);
+ state[1] = object_get_property(obj, &D_001D3854, 1);
+ state[2] = object_get_property(obj, &D_001D383C, 1);
+ state[3] = object_get_property(obj, &D_001D2950, 1);
+ state[6] = object_get_property(obj, &D_001D3830, 1);
+ prop = (int*)func_0009CD40(obj, &D_001D2940);
+ if (prop) { state[0x18] = prop[0x15]; state[0x19] = prop[0x16]; state[0x1a] = prop[0x17]; }
+ else { state[0x18] = 0x44480000; state[0x19] = 0x44160000; state[0x1a] = 0x43480000; }
+ prop = (int*)object_get_property(obj, &D_001D2940, 0);
+ if (prop) { state[0x18] = prop[0]; state[0x19] = prop[1]; state[0x1a] = prop[2]; }
+ state[0x20] = -1; state[0x21] = -1;
+ func_00110060(*(int*)(obj + 0x2c), state + 8);
+ *(float*)(state + 0x1f) = angle_from_xz(state[0x10], state[0x12]);
+ state[4] = object_get_property(obj, &D_001D381C, 0);
+ state[5] = object_get_property(obj, &D_001D3808, 0);
+ func_00045A60(obj);
+ state[7] = func_000A1BB0(obj, &D_001D3800);
  func_00131990(&D_001D29C7);
- p[0]=0;
- int ready=p[4]&&p[5];
- *(char*)(p+0x22)=(char)ready;
- if(*(char*)(p+0x22)){
-  t[0]=0;
-  t[1]=0x3f800000; t[2]=0x3f800000; t[3]=0x3f800000; t[4]=0x3f800000;
-  t[5]=0x3f800000; t[6]=0x3f800000; t[7]=0x3f800000; t[8]=0x3f800000;
-  t[9]=0;
+ state[0] = 0;
+ int ready = state[4] && state[5];
+ *(char*)(state + 0x22) = (char)ready;
+ if (*(char*)(state + 0x22)) {
+  trail[0] = 0;
+  trail[1] = 0x3f800000; trail[2] = 0x3f800000; trail[3] = 0x3f800000; trail[4] = 0x3f800000;
+  trail[5] = 0x3f800000; trail[6] = 0x3f800000; trail[7] = 0x3f800000; trail[8] = 0x3f800000;
+  trail[9] = 0;
  }
 }
 
