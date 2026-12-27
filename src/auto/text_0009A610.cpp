@@ -203,6 +203,9 @@ void func_0009A920(int a0) {
 
 void func_0009A930(void){extern int D_00308154,g_player; extern int D_001D72D0,D_001D72C8,D_001D72C4; int func_0009A0D0(...); int func_000F49D0(...); int func_0009D8D0(...); int func_0009BF40(...); int func_0009A160(...); if(D_00308154){func_0009A0D0(2); if(D_00308154==1)func_000F49D0(&D_001D72D0,1); if(D_00308154==2)func_000F49D0(&D_001D72C8,1); if(D_00308154==3)func_000F49D0(&D_001D72C4,1); func_0009D8D0(g_player); func_0009BF40(g_player); D_00308154=0; func_0009A160();}}
 
+/* Runs one game frame: steps the level's start-up sequence (a fade-in, then the level
+   load), updates every game system, advances the game clock, and ends the level when
+   its timer ends. */
 void func_0009A9C0(void)
 {
   extern int D_002EED14, D_00308158, g_player, D_003080AC, D_00313B54, D_00307CC0, D_00307D08, D_00313B40, D_002EEC00, D_002EECA0;
@@ -243,8 +246,8 @@ void func_0009A9C0(void)
   bool func_00063C50(...);
   int func_00063C60(...);
   int func_0009A0D0(...);
-  float *pf;
-  int iVar4;
+  float *clock_value;
+  int obj;
 
   if (D_002EED14 != 0) {
     func_0005C800();
@@ -252,12 +255,12 @@ void func_0009A9C0(void)
     D_001E4624 = D_001E4625;
     D_001E4625 = 1;
     if (D_00308150) {
-      pf = object_get_property(D_00308158, &D_001D3758, 0);
-      *pf = *pf + (double)float_1_0;
-      iVar4 = func_000F9C00(g_player, &D_001D37EC);
-      *(int *)(iVar4 + 0x20) = iVar4 + 0x5c;
-      *(int *)(iVar4 + 0x1c) = g_player;
-      func_000FA660(iVar4, 1);
+      clock_value = object_get_property(D_00308158, &D_001D3758, 0);
+      *clock_value = *clock_value + (double)float_1_0;
+      obj = func_000F9C00(g_player, &D_001D37EC);
+      *(int *)(obj + 0x20) = obj + 0x5c;
+      *(int *)(obj + 0x1c) = g_player;
+      func_000FA660(obj, 1);
       D_00308150 = false;
       D_00308151 = true;
     } else if (D_00308151) {
