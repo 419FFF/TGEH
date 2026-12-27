@@ -143,7 +143,7 @@ char *read_token(char *s, char *out)
     return s;
 }
 
-char *_func_000AE390(char *p) { while (*p == ' ' || *p == '\t') p++; return p; }
+char *skip_blanks(char *p) { while (*p == ' ' || *p == '\t') p++; return p; }
 
 #pragma intrinsic(strlen, strcpy, strcat, memcpy)
 void parse_script_line(int param_1, char **param_2)
@@ -161,7 +161,7 @@ void parse_script_line(int param_1, char **param_2)
   extern char D_001D87A8[];
   extern int D_00307D18;
   char *read_token(...);
-  char *func_000AE390(...);
+  char *skip_blanks(...);
   short func_000F9D00(...);
   int func_00117100(...);
   int func_00116A90(...);
@@ -241,13 +241,13 @@ void parse_script_line(int param_1, char **param_2)
     *e = func_000F9D00(D_001D87AC);
     strcpy(tab[(unsigned short)e[1]], buf);
     e[1]++;
-    q = func_000AE390(p);
+    q = skip_blanks(p);
     q = read_token(q, buf);
-    q = func_000AE390(q);
+    q = skip_blanks(q);
     q = read_token(q, buf);
     strcpy(tab[(unsigned short)e[1]], buf);
     e[1]++;
-    s = func_000AE390(q);
+    s = skip_blanks(q);
     if (*s) {
       *e = func_000F9D00(D_001D87A8);
       r = read_token(s, buf);
@@ -255,7 +255,7 @@ void parse_script_line(int param_1, char **param_2)
       strcat(tab[(unsigned short)e[1]], buf);
       strcat(tab[(unsigned short)e[1]], "\"");
       e[1]++;
-      read_token(func_000AE390(r), buf);
+      read_token(skip_blanks(r), buf);
       strcpy(tab[(unsigned short)e[1]], buf);
       e[1]++;
     }
