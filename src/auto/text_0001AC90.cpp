@@ -8,7 +8,11 @@ void _func_0001AC90(int p){void _func_00065E70(...);void _func_0011B990(int);_fu
 
 static inline float Square_0001ACC0(float v) { return v * v; }
 
-void _func_0001ACC0(int a)
+/* Animates a water-like grid for one effect object: every so often it picks a
+   new wave amplitude, recomputes each vertex's normal from a radial wave
+   around the grid's centre, and moves the effect's position to the player's
+   position raised 130 units, in the effect's own space. */
+void _func_0001ACC0(int effect)
 {
   int _func_00131310(...);
   float _func_00131760(...);
@@ -22,7 +26,7 @@ void _func_0001ACC0(int a)
   struct Mtx { float m[12]; Pos pos; };
   struct Vert { char pad[0x48]; Pos n; char pad2[4]; };
   struct Grid { char pad[8]; unsigned int w, h; char pad2[0x40]; Vert *verts; char pad3[0x20]; Pos *pos; };
-  Grid *s = *(Grid **)(a + 0x110);
+  Grid *grid = *(Grid **)(effect + 0x110);
   if (_func_00131310() % 300 == 0)
     D_002EB5BC = 3.0f;
   if (_func_00131310() % 100 == 0)
@@ -30,37 +34,37 @@ void _func_0001ACC0(int a)
   if (_func_00131310() % 100 == 0)
     D_002EB5BC = 30.0f;
   float amp = (_func_00131760() * 0.3f + 1.0f) * D_002EB5BC;
-  for (unsigned int y = 0; y < s->h; y++)
+  for (unsigned int y = 0; y < grid->h; y++)
   {
-    for (unsigned int x = 0; x < s->w; x++)
+    for (unsigned int x = 0; x < grid->w; x++)
     {
-      unsigned int w = *(volatile unsigned int *)&s->w;
+      unsigned int w = *(volatile unsigned int *)&grid->w;
       int off = w * y + x;
       V2 d;
       d.x = (float)x / ((float)w - 1.0f);
-      d.y = (float)y / ((float)s->h - 1.0f);
+      d.y = (float)y / ((float)grid->h - 1.0f);
       d.y -= 0.5f;
       float dy2 = Square_0001ACC0(d.y);
       float v = d.x - 0.5f;
       volatile float dx = v;
       _func_00131220(v * v + dy2);
-      s->verts[off].n.x = dx * amp * 30.0f;
-      s->verts[off].n.y = 0.0f;
-      s->verts[off].n.z = (1.0f - dy2 * 4.0f) * amp * -60.0f;
+      grid->verts[off].n.x = dx * amp * 30.0f;
+      grid->verts[off].n.y = 0.0f;
+      grid->verts[off].n.z = (1.0f - dy2 * 4.0f) * amp * -60.0f;
     }
   }
-  Mtx *l18;
-  Mtx *l14;
+  Mtx *player_mtx;
+  Mtx *effect_mtx;
   struct Pos4 { float x, y, z, w; };
   Pos4 pos;
-  _func_001100A0(*(int *)(D_00307DF8 + 0x2c), &l18);
-  _func_001100A0(*(int *)(a + 0x2c), &l14);
-  pos.x = l18->pos.x;
-  pos.y = l18->pos.y;
-  pos.z = l18->pos.z;
+  _func_001100A0(*(int *)(D_00307DF8 + 0x2c), &player_mtx);
+  _func_001100A0(*(int *)(effect + 0x2c), &effect_mtx);
+  pos.x = player_mtx->pos.x;
+  pos.y = player_mtx->pos.y;
+  pos.z = player_mtx->pos.z;
   pos.y += 130.0f;
-  _func_0012F890(&pos, l14);
-  Pos *o = s->pos;
+  _func_0012F890(&pos, effect_mtx);
+  Pos *o = grid->pos;
   o->x = pos.x;
   o->y = pos.y;
   o->z = pos.z;
