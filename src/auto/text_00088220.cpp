@@ -5,10 +5,11 @@
 /* 23 functions from 0x00088220 to 0x0008921F, found by Ghidra. */
 struct Copy100 { int x[25]; };
 
-/* Spawns the effect or sets up the object of the given type, the first time it
-   is seen. The "ObjectType" property picks the case; "twater", "NoSplashes" and
-   "WaveHeight" properties feed the water and lava cases, "Scale" the gun
-   message. Returns the spawn result, or 0 when the object was already set up. */
+/* Sets up an object the first time it is seen, by its "ObjectType" property:
+   each type spawns its effect or setup (the "fxSwamp", "fxLava" and "twater"
+   names pick the variant; "NoSplashes" and "WaveHeight" are read as
+   properties), and type 0x33 takes its "Scale" property (default 100). Returns
+   the spawn result, or 0 when the object was already set up. */
 int func_00088220(int obj)
 {
   struct F { float f; };
