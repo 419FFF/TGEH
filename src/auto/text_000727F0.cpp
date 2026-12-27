@@ -433,24 +433,28 @@ static __forceinline void DrawGlyph(unsigned char &mode, float *a, float *b, int
   D_0032B70C = (unsigned int)&func_00073600;
 }
 
-void func_00073600(unsigned char mode, float *a, float *b, int color, float *u, float *v)
+// Draws one glyph edge pair clipped against the left boundary D_002FA508:
+// eases both vertices down by a slope that depends on their position, then
+// clips the segment (moving the texture coordinate with the cut) before
+// drawing it.
+void func_00073600(unsigned char mode, float *top, float *bottom, int color, float *uv0, float *uv1)
 {
   extern float D_002FA508, D_002FA510;
   int tint = color;
-  float slope = (a[0] - D_002FA508) / (D_002FA510 - D_002FA508) * ((a[1] - 240.0f) * 0.00416666688f) * 50.0f;
-  a[1] -= slope;
-  b[1] -= slope;
-  if (b[0] < D_002FA508) {
-    b[0] = a[0];
+  float slope = (top[0] - D_002FA508) / (D_002FA510 - D_002FA508) * ((top[1] - 240.0f) * 0.00416666688f) * 50.0f;
+  top[1] -= slope;
+  bottom[1] -= slope;
+  if (bottom[0] < D_002FA508) {
+    bottom[0] = top[0];
     return;
   }
-  if (a[0] > D_002FA508) {
-    DrawGlyph(mode, a, b, tint, u, v);
+  if (top[0] > D_002FA508) {
+    DrawGlyph(mode, top, bottom, tint, uv0, uv1);
   } else {
-    float t = (a[0] - D_002FA508) / (a[0] - b[0]);
-    a[0] = D_002FA508;
-    u[0] = (u[1] - u[0]) * t + u[0];
-    DrawGlyph(mode, a, b, tint, u, v);
+    float t = (top[0] - D_002FA508) / (top[0] - bottom[0]);
+    top[0] = D_002FA508;
+    uv0[0] = (uv0[1] - uv0[0]) * t + uv0[0];
+    DrawGlyph(mode, top, bottom, tint, uv0, uv1);
   }
 }
 
