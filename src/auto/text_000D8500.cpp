@@ -77,56 +77,59 @@ static __forceinline bool dig_open_at(DigRoom *room, char x, char y)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
-void dig_update_neighbours(char *param_1, char param_2)
+/* Refreshes the tiles around a dig position: the cell at pos (when move_player is set, which
+   also moves the player there) and the cells above, left and up-left of it, each set from its
+   neighbour mask. Cells already marked with tile 0x14 are left alone. */
+void dig_update_neighbours(char *pos_bytes, char move_player)
 {
     extern int D_0031E508;
-    DigPos *pos = (DigPos *)param_1;
+    DigPos *pos = (DigPos *)pos_bytes;
     DigWorld *world = (DigWorld *)D_0031E508;
     DigRoom *room = &world->rooms[0][pos->row * 6 + pos->col];
-    DigCell *c;
+    DigCell *cell;
     char x, y;
 
-    if (param_2) {
+    if (move_player) {
         int x0 = pos->x;
         char y0 = pos->y;
         int mask = (char)func_000D8500(x0 ? (int)room : (int)room, pos->x, pos->y);
-        c = room->cells[pos->x];
-        c[y0].tile = _D_001E5468[mask];
+        cell = room->cells[pos->x];
+        cell[y0].tile = _D_001E5468[mask];
     }
     x = pos->x;
     y = pos->y - 1;
     if (dig_inside(x, y)) {
-        c = &room->cells[x][y];
-        if (c->tile != 0x14 && !(char)func_000D74D0(c)) {
-            if ((int)c & 1) _ReadWriteBarrier(); else _ReadWriteBarrier();
-            if ((int)c & 2) _ReadWriteBarrier(); else _ReadWriteBarrier();
-            if ((int)c & 4) _ReadWriteBarrier(); else _ReadWriteBarrier();
-            c->tile = _D_001E5468[(char)func_000D8500((int)room, x, y)];
+        cell = &room->cells[x][y];
+        if (cell->tile != 0x14 && !(char)func_000D74D0(cell)) {
+            if ((int)cell & 1) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            if ((int)cell & 2) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            if ((int)cell & 4) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            cell->tile = _D_001E5468[(char)func_000D8500((int)room, x, y)];
         }
     }
     x = pos->x - 1;
     y = pos->y;
     if (dig_inside(x, y)) {
-        c = &room->cells[x][y];
-        if (c->tile != 0x14 && !(char)func_000D74D0(c)) {
-            if ((int)c & 1) _ReadWriteBarrier(); else _ReadWriteBarrier();
-            if ((int)c & 2) _ReadWriteBarrier(); else _ReadWriteBarrier();
-            if ((int)c & 4) _ReadWriteBarrier(); else _ReadWriteBarrier();
-            c->tile = _D_001E5468[(char)func_000D8500((int)room, x, y)];
+        cell = &room->cells[x][y];
+        if (cell->tile != 0x14 && !(char)func_000D74D0(cell)) {
+            if ((int)cell & 1) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            if ((int)cell & 2) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            if ((int)cell & 4) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            cell->tile = _D_001E5468[(char)func_000D8500((int)room, x, y)];
         }
     }
     x = pos->x - 1;
     y = pos->y - 1;
     if (dig_inside(x, y)) {
-        c = &room->cells[x][y];
-        if (c->tile != 0x14 && !(char)func_000D74D0(c)) {
-            if ((int)c & 1) _ReadWriteBarrier(); else _ReadWriteBarrier();
-            if ((int)c & 2) _ReadWriteBarrier(); else _ReadWriteBarrier();
-            if ((int)c & 4) _ReadWriteBarrier(); else _ReadWriteBarrier();
-            c->tile = _D_001E5468[(char)func_000D8500((int)room, x, y)];
+        cell = &room->cells[x][y];
+        if (cell->tile != 0x14 && !(char)func_000D74D0(cell)) {
+            if ((int)cell & 1) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            if ((int)cell & 2) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            if ((int)cell & 4) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            cell->tile = _D_001E5468[(char)func_000D8500((int)room, x, y)];
         }
     }
-    if (param_2)
+    if (move_player)
         world->player = *pos;
 }
 
