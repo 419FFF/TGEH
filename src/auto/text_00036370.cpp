@@ -61,6 +61,10 @@ int _func_0013E469(...);
 int _func_000A1BB0(...);
 int object_get_property(...);
 #pragma optimize("y", on)
+/* Per-frame ground movement for a character: probes the floor under the
+   character, lands on it (switching to the landing animation) when it is
+   close enough, or moves the character along the surface. The state
+   block lives at state; object is the character itself. */
 void func_00036370(int object, int* state)
 {
     void func_00035770(...);
@@ -139,8 +143,8 @@ void func_00036370(int object, int* state)
                     *(int*)(object + 0xf4) = *(int*)&_D_002EE848;
                     *(int*)(object + 0xf8) = *(int*)&D_002EE84C;
                     *(int*)(object + 0xfc) = *(int*)&_D_002EE850;
-                    int* clip = (int*)object_get_property(object, &D_001D42B8, 0);
-                    anim_play(object + 0x64, 2, clip[0], clip[1], clip[2], 0);
+                    int* anim_clip = (int*)object_get_property(object, &D_001D42B8, 0);
+                    anim_play(object + 0x64, 2, anim_clip[0], anim_clip[1], anim_clip[2], 0);
                     func_001105E0(*(int*)(object + 0x2c), state + 4, 1);
                     func_00110000(*(int*)(object + 0x2c));
                     return;
