@@ -415,6 +415,9 @@ static __declspec(noinline) void func_0008E590(ShadowEntry *entry, ShadowVec *ce
 /* The only caller of the static functions above. Its address falls in text_0008E780.cpp, where the automatic
    split starts a new file; the callees only get their register arguments with it in the same file. */
 #pragma optimize("y", on)
+/* Updates the shadow pass for the frame: the first shadow caster that is in view
+   and close to the camera is drawn directly; otherwise every nearby caster
+   contributes a fade, and the strongest one sets the shadow strength. */
 void func_0008E780(void)
 {
   extern char D_001E3FB8;
@@ -440,10 +443,10 @@ void func_0008E780(void)
   ShadowVec delta;
 
   if (D_001E3FB8 != 0) {
-    float best = 0.0f;
+    float max_fade = 0.0f;
     ShadowEntry *selected;
-    unsigned int hits;
-    unsigned int count;
+    unsigned int hit_count;
+    unsigned int candidate_count;
     unsigned int i;
 
     func_0012F120(&identity);
@@ -452,8 +455,8 @@ void func_0008E780(void)
     camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
     func_0008F1F0(0);
     selected = 0;
-    hits = 0;
-    count = 0;
+    hit_count = 0;
+    candidate_count = 0;
     for (i = 0; i < 8; i++) {
       if (D_003028D8[i].active && D_003028D8[i].object != 0) {
         if (D_003028D8[i].handle != -1)
@@ -464,23 +467,23 @@ void func_0008E780(void)
               if (D_003028D8[j].handle != -1)
                 func_0008D800(D_003028D8[j].handle);
             }
-            if (hits == 0) {
+            if (hit_count == 0) {
               func_0008F1F0(1);
               selected = &D_003028D8[i];
             }
-            hits++;
+            hit_count++;
           } else if (D_003028D8[i].radius >= 0.0f) {
-            candidates[count++] = &D_003028D8[i];
+            candidates[candidate_count++] = &D_003028D8[i];
           }
         }
       }
     }
     if (selected != 0) {
       void func_0008E140(int *entry, float *camera, char force);
-      func_0008E140((int *)selected, (float *)&camera, hits != 0);
+      func_0008E140((int *)selected, (float *)&camera, hit_count != 0);
       func_00101650(1.0f);
     } else {
-      for (i = 0; i < count; i++) {
+      for (i = 0; i < candidate_count; i++) {
         ShadowEntry *entry = candidates[i];
         if (entry->radius != 0.0f) {
           func_0008DEC0((char *)entry->object, (float *)corners, (int)&camera.row[3]);
@@ -495,11 +498,11 @@ void func_0008E780(void)
           delta.y = func_00131210(delta.z) - func_00131210(*(float *)(entry->object + 0x5c));
           float ratio = 1.0f - func_0012E910(&delta) / entry->radius;
           float fade = func_001312C0(1.0f, ratio);
-          if (fade > best)
-            best = fade;
+          if (fade > max_fade)
+            max_fade = fade;
         }
       }
-      func_00101650(best);
+      func_00101650(max_fade);
     }
   }
 }
