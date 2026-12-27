@@ -36,7 +36,9 @@ static __declspec(noinline) int _func_00095C90(float *p)
 
 extern "C" double fmod(double, double);
 #pragma intrinsic(fmod)
-static __declspec(noinline) void _func_00095CF0(float *tris, unsigned int n)
+// Collects the distinct 1000-unit grid cells that the triangles' centres fall into and
+// stores them as the mesh's parts (positions only), shrinking the array to fit at the end.
+static __declspec(noinline) void _func_00095CF0(float *tris, unsigned int tri_count)
 {
   struct Part { float pos[3]; float center[3]; float radius; int vertexCount[1]; unsigned short *indices[1]; unsigned int count[1]; int pad28[2]; };
   struct Mesh { Part *parts; unsigned int part_max; unsigned int part_count; };
@@ -46,7 +48,7 @@ static __declspec(noinline) void _func_00095CF0(float *tris, unsigned int n)
   int func_00117130(void);
   int heap_realloc(void *, int, int, int);
   int heap_free(void *);
-  Part *parts;
+  Part *shrunk;
   unsigned int i;
 
   ((Mesh *)D_00307C0C)->part_count = 0;
@@ -54,39 +56,39 @@ static __declspec(noinline) void _func_00095CF0(float *tris, unsigned int n)
   func_00117100();
   ((Mesh *)D_00307C0C)->parts = (Part *)func_00116A90(((Mesh *)D_00307C0C)->part_max * sizeof(Part), 1, 0);
   func_00117130();
-  for (i = 0; i < n; i++) {
-    float *q = tris + i * 16;
-    float t[3];
-    t[0] = (q[0] + q[4] + q[8]) * 0.33333334f;
-    t[1] = (q[1] + q[5] + q[9]) * 0.33333334f;
-    t[2] = (q[2] + q[6] + q[10]) * 0.33333334f;
-    t[0] = t[0] - (float)fmod(t[0], 1000.0);
-    t[1] = t[1] - (float)fmod(t[1], 1000.0);
-    t[2] = t[2] - (float)fmod(t[2], 1000.0);
-    if (_func_00095C90(t) == -1) {
+  for (i = 0; i < tri_count; i++) {
+    float *tri = tris + i * 16;
+    float cell[3];
+    cell[0] = (tri[0] + tri[4] + tri[8]) * 0.33333334f;
+    cell[1] = (tri[1] + tri[5] + tri[9]) * 0.33333334f;
+    cell[2] = (tri[2] + tri[6] + tri[10]) * 0.33333334f;
+    cell[0] = cell[0] - (float)fmod(cell[0], 1000.0);
+    cell[1] = cell[1] - (float)fmod(cell[1], 1000.0);
+    cell[2] = cell[2] - (float)fmod(cell[2], 1000.0);
+    if (_func_00095C90(cell) == -1) {
       if (((Mesh *)D_00307C0C)->part_count == ((Mesh *)D_00307C0C)->part_max) {
         ((Mesh *)D_00307C0C)->parts = (Part *)heap_realloc(((Mesh *)D_00307C0C)->parts, (((Mesh *)D_00307C0C)->part_max + 100) * sizeof(Part), 1, 1);
         ((Mesh *)D_00307C0C)->part_max += 100;
       }
-      ((Mesh *)D_00307C0C)->parts[((Mesh *)D_00307C0C)->part_count].pos[0] = t[0];
-      ((Mesh *)D_00307C0C)->parts[((Mesh *)D_00307C0C)->part_count].pos[1] = t[1];
-      ((Mesh *)D_00307C0C)->parts[((Mesh *)D_00307C0C)->part_count].pos[2] = t[2];
+      ((Mesh *)D_00307C0C)->parts[((Mesh *)D_00307C0C)->part_count].pos[0] = cell[0];
+      ((Mesh *)D_00307C0C)->parts[((Mesh *)D_00307C0C)->part_count].pos[1] = cell[1];
+      ((Mesh *)D_00307C0C)->parts[((Mesh *)D_00307C0C)->part_count].pos[2] = cell[2];
       ((Mesh *)D_00307C0C)->part_count++;
     }
   }
-  parts = (Part *)func_00116A90(((Mesh *)D_00307C0C)->part_count * sizeof(Part), 1, 0);
+  shrunk = (Part *)func_00116A90(((Mesh *)D_00307C0C)->part_count * sizeof(Part), 1, 0);
   for (i = 0; i < ((Mesh *)D_00307C0C)->part_count; i++) {
-    parts[i].pos[0] = ((Mesh *)D_00307C0C)->parts[i].pos[0];
-    parts[i].pos[1] = ((Mesh *)D_00307C0C)->parts[i].pos[1];
-    parts[i].pos[2] = ((Mesh *)D_00307C0C)->parts[i].pos[2];
+    shrunk[i].pos[0] = ((Mesh *)D_00307C0C)->parts[i].pos[0];
+    shrunk[i].pos[1] = ((Mesh *)D_00307C0C)->parts[i].pos[1];
+    shrunk[i].pos[2] = ((Mesh *)D_00307C0C)->parts[i].pos[2];
     for (int s = 0; s < 1; s++) {
-      parts[i].indices[s] = 0;
-      parts[i].vertexCount[s] = 0;
-      parts[i].count[s] = 0;
+      shrunk[i].indices[s] = 0;
+      shrunk[i].vertexCount[s] = 0;
+      shrunk[i].count[s] = 0;
     }
   }
   heap_free(((Mesh *)D_00307C0C)->parts);
-  ((Mesh *)D_00307C0C)->parts = parts;
+  ((Mesh *)D_00307C0C)->parts = shrunk;
   ((Mesh *)D_00307C0C)->part_max = ((Mesh *)D_00307C0C)->part_count;
 }
 void func_00095EF0(void)
