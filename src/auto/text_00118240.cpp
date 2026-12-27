@@ -62,7 +62,7 @@ Model *func_00118240(char *name)
   void func_00117710(MeshPart *, ModelEnt *);
   void func_00125E80(char *, MeshModel **);
   void func_001177F0(MeshModel *);
-  int func_00117C70(MeshModel *);
+  int weld_model_build(MeshModel *);
   int func_001329E0(MeshPart *);
   void func_00117460(MeshModel *);
   MeshModel *mesh;
@@ -152,7 +152,7 @@ Model *func_00118240(char *name)
   if (D_003268D4 == 1)
     collision = 0;
   else
-    collision = func_00117C70(mesh);
+    collision = weld_model_build(mesh);
   model = (Model *)func_00116A90(sizeof(Model), 1, 1);
   model->x24 = mesh->x18;
   model->x10 = mesh->x24;

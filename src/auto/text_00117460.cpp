@@ -5,7 +5,7 @@ struct S21 { int d[21]; };
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
-/* a model's parts, welded into one triangle and vertex list by func_00117C70 */
+/* a model's parts, welded into one triangle and vertex list by weld_model_build */
 struct WeldPos { float x, y, z; };
 struct WeldVertex { float x, y, z, w; };
 struct WeldUV { float u, v; };
@@ -231,7 +231,7 @@ void func_00117A10(unsigned int count, int vertices, unsigned short *indices, in
     }
 }
 
-unsigned int func_00117C70(WeldModel *model)
+unsigned int weld_model_build(WeldModel *model)
 {
   void func_00117100(void);
   void func_00117130(void);
