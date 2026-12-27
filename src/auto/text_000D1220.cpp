@@ -271,6 +271,10 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 extern "C" void _WriteBarrier(void);
 #pragma intrinsic(_WriteBarrier)
+// Per-frame update of the linked-object pairs (the two-hand tether puzzle).
+// While the puzzle is idle it checks which objects the player is touching;
+// once active, each pair runs a small state machine (pull together, hold,
+// lock or break apart, release) and both objects get their new matrices.
 void func_000D1AF0(void)
 {
   struct Pair {
@@ -296,12 +300,12 @@ void func_000D1AF0(void)
   void func_00068DA0(void *, void *, void *);
   void func_001105E0(int, void *, int);
   __declspec(align(16)) unsigned tmp[16], axis[4], v1[4], v2[4], mid[4], mat[16];
-  struct Pair *e, *a, *b;
-  unsigned *s;
-  int *p;
+  struct Pair *link, *end_a, *end_b;
+  unsigned *src;
+  int *cur;
   int i, k, idx;
   char done;
-  char *q;
+  char *flag_ptr;
 
   if (D_00318E30 == 0) {
     if (D_0031AC48 == 0) {
@@ -312,56 +316,56 @@ void func_000D1AF0(void)
     D_0031A954 = 1;
     D_0031A9F5 = 0;
     i = 0;
-    p = &D_00318E4C;
+    cur = &D_00318E4C;
     do {
-      if (func_000CC4F0(p[-3]) && i != D_0031A944[0] && !*(char *)(p - 2)) {
+      if (func_000CC4F0(cur[-3]) && i != D_0031A944[0] && !*(char *)(cur - 2)) {
         D_0031A9F5 = 1;
         _ReadWriteBarrier();
-        func_00110330(*p, 0);
+        func_00110330(*cur, 0);
       } else
-        func_00110330(*p, 1);
-      p += 0x30;
+        func_00110330(*cur, 1);
+      cur += 0x30;
       i++;
-    } while (p != (int *)&D_0031A94C);
+    } while (cur != (int *)&D_0031A94C);
     i = 0;
-    p = &D_00318E40;
+    cur = &D_00318E40;
     do {
-      if (*(short *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18 + 0x10) != 0 && func_000CC4F0(*p)) {
+      if (*(short *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18 + 0x10) != 0 && func_000CC4F0(*cur)) {
         func_00103990(func_001031C0(D_00318D14, &D_001DAA3C), 0);
         if (i != -1) func_000CBA10(i);
         break;
       }
-      p += 0x30;
+      cur += 0x30;
       i++;
-    } while (p != &D_0031A940);
+    } while (cur != &D_0031A940);
     for (k = 0; k != 2; k++) {
       idx = D_0031A944[k];
       if (idx == -1) continue;
-      e = (struct Pair *)&D_00318E40 + idx;
-      switch (e->state) {
+      link = (struct Pair *)&D_00318E40 + idx;
+      switch (link->state) {
       case 0:
-        e->f = e->f + 0.35f;
-        if (e->f >= D_001D3334) {
-          e->f = 3.14159298f;
-          e->state = 1;
+        link->f = link->f + 0.35f;
+        if (link->f >= D_001D3334) {
+          link->f = 3.14159298f;
+          link->state = 1;
         }
         break;
       case 1:
         if (k == 1) {
-          a = (struct Pair *)&D_00318E40 + D_0031A944[0];
-          b = (struct Pair *)&D_00318E40 + D_0031A948;
+          end_a = (struct Pair *)&D_00318E40 + D_0031A944[0];
+          end_b = (struct Pair *)&D_00318E40 + D_0031A948;
           D_0031A94C = 0.25f;
           _ReadWriteBarrier();
-          if (a->type == b->type) {
+          if (end_a->type == end_b->type) {
             func_00103990(func_001031C0(D_00318D14, &D_001DAB78), 0);
-            a->flag = 1;
-            b->flag = 1;
+            end_a->flag = 1;
+            end_b->flag = 1;
             done = 1;
-            q = &D_00318E44;
+            flag_ptr = &D_00318E44;
             do {
-              if (*q == 0) done = 0;
-              q += 0x180;
-            } while (q != (char *)D_0031A944);
+              if (*flag_ptr == 0) done = 0;
+              flag_ptr += 0x180;
+            } while (flag_ptr != (char *)D_0031A944);
             D_00318E30 = done;
             D_0031A944[0] = -1;
             D_0031A948 = -1;
@@ -384,10 +388,10 @@ void func_000D1AF0(void)
         }
         break;
       case 3:
-        e->f = e->f - 0.35f;
-        if (e->f <= D_001D27B8) {
-          e->f = 0.0f;
-          e->state = 4;
+        link->f = link->f - 0.35f;
+        if (link->f <= D_001D27B8) {
+          link->f = 0.0f;
+          link->state = 4;
         }
         break;
       case 4:
@@ -398,25 +402,25 @@ void func_000D1AF0(void)
         break;
       }
       func_00110060(*(int *)(D_00318D10 + 0x2c), mat);
-      func_0012F5B0(axis, e->vec, mat);
-      s = (unsigned *)e->obj; v1[0] = s[0]; v1[1] = s[1]; v1[2] = s[2];
-      s = (unsigned *)e->obj2; v2[0] = s[0]; v2[1] = s[1]; v2[2] = s[2];
-      func_0012F7A0(v1, e->m1);
-      func_0012F7A0(v2, e->m2);
+      func_0012F5B0(axis, link->vec, mat);
+      src = (unsigned *)link->obj; v1[0] = src[0]; v1[1] = src[1]; v1[2] = src[2];
+      src = (unsigned *)link->obj2; v2[0] = src[0]; v2[1] = src[1]; v2[2] = src[2];
+      func_0012F7A0(v1, link->m1);
+      func_0012F7A0(v2, link->m2);
       func_0012E5F0(mid, v1, v2);
       func_0012ECA0(mid, 0.5f);
-      s = e->m1;
-      tmp[0] = s[0]; tmp[1] = s[1]; tmp[2] = s[2]; tmp[3] = s[3]; tmp[4] = s[4]; tmp[5] = s[5]; tmp[6] = s[6]; tmp[7] = s[7];
-      tmp[8] = s[8]; tmp[9] = s[9]; tmp[10] = s[10]; tmp[11] = s[11]; tmp[12] = s[12]; tmp[13] = s[13]; tmp[14] = s[14]; tmp[15] = s[15];
-      axis[3] = *(unsigned *)&e->f;
+      src = link->m1;
+      tmp[0] = src[0]; tmp[1] = src[1]; tmp[2] = src[2]; tmp[3] = src[3]; tmp[4] = src[4]; tmp[5] = src[5]; tmp[6] = src[6]; tmp[7] = src[7];
+      tmp[8] = src[8]; tmp[9] = src[9]; tmp[10] = src[10]; tmp[11] = src[11]; tmp[12] = src[12]; tmp[13] = src[13]; tmp[14] = src[14]; tmp[15] = src[15];
+      axis[3] = *(unsigned *)&link->f;
       func_00068DA0(tmp, axis, mid);
-      func_001105E0(e->obj, tmp, 0);
-      s = e->m2;
-      tmp[0] = s[0]; tmp[1] = s[1]; tmp[2] = s[2]; tmp[3] = s[3]; tmp[4] = s[4]; tmp[5] = s[5]; tmp[6] = s[6]; tmp[7] = s[7];
-      tmp[8] = s[8]; tmp[9] = s[9]; tmp[10] = s[10]; tmp[11] = s[11]; tmp[12] = s[12]; tmp[13] = s[13]; tmp[14] = s[14]; tmp[15] = s[15];
-      axis[3] = *(unsigned *)&e->f;
+      func_001105E0(link->obj, tmp, 0);
+      src = link->m2;
+      tmp[0] = src[0]; tmp[1] = src[1]; tmp[2] = src[2]; tmp[3] = src[3]; tmp[4] = src[4]; tmp[5] = src[5]; tmp[6] = src[6]; tmp[7] = src[7];
+      tmp[8] = src[8]; tmp[9] = src[9]; tmp[10] = src[10]; tmp[11] = src[11]; tmp[12] = src[12]; tmp[13] = src[13]; tmp[14] = src[14]; tmp[15] = src[15];
+      axis[3] = *(unsigned *)&link->f;
       func_00068DA0(tmp, axis, mid);
-      func_001105E0(e->obj2, tmp, 0);
+      func_001105E0(link->obj2, tmp, 0);
     }
   }
   D_0031A954 = 1;
