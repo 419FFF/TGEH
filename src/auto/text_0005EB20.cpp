@@ -208,6 +208,9 @@ void camera_update(char smooth)
   *(char *)((char *)playerState + 0x1ac) = 0;
 }
 #pragma optimize("y", on)
+/* Moves the camera each frame: it looks at the followed object from a point behind
+   and above it, eases toward that point unless the camera is locked, and sets the
+   field of view to 35 degrees. */
 void func_0005F110(void)
 {
   struct Vec4 { float x, y, z, w; };
@@ -233,39 +236,39 @@ void func_0005F110(void)
   int func_0012E5C0(...);
   int func_00130620(...);
   float func_00131300(float);
-  Matrix camera;
-  Matrix target;
+  Matrix view;
+  Matrix follow;
   func_00110420(D_00313B60, **(int **)(D_00313B60 + 0x2c));
   func_00110480(**(int **)(*(int *)(D_002EED64 + 0x2c) + 0x2c), D_00313B60, 8);
-  func_00110060(*(int *)(D_002EED64 + 0x2c), &target);
-  target.pos.y += 150.0f;
-  func_00110060(D_00313B60, &camera);
+  func_00110060(*(int *)(D_002EED64 + 0x2c), &follow);
+  follow.pos.y += 150.0f;
+  func_00110060(D_00313B60, &view);
   if (D_002EEC00 != 1 && D_002EECA0 != 1) {
-    func_0012ED50(&g_cameraPosition, &target.at, -D_002EEF00);
-    func_0012E5C0(&g_cameraPosition, &target.pos);
+    func_0012ED50(&g_cameraPosition, &follow.at, -D_002EEF00);
+    func_0012E5C0(&g_cameraPosition, &follow.pos);
     D_002EEF0C += 300.0f;
-    func_00130620(&camera, &g_cameraPosition, &target.pos, 0);
-    *(int *)&camera.pos.x = g_cameraPosition;
-    *(int *)&camera.pos.y = *(int *)&D_002EEF0C;
-    *(int *)&camera.pos.z = D_002EEF10;
-    *(int *)&camera.pos.w = D_002EEF14;
-    func_001105E0(D_00313B60, &camera, 0);
+    func_00130620(&view, &g_cameraPosition, &follow.pos, 0);
+    *(int *)&view.pos.x = g_cameraPosition;
+    *(int *)&view.pos.y = *(int *)&D_002EEF0C;
+    *(int *)&view.pos.z = D_002EEF10;
+    *(int *)&view.pos.w = D_002EEF14;
+    func_001105E0(D_00313B60, &view, 0);
   } else {
-    camera.pos.x = target.pos.x;
-    camera.pos.y = target.pos.y;
-    camera.pos.z = target.pos.z;
-    camera.pos.w = target.pos.w;
-    func_001105E0(D_00313B60, &camera, 0);
+    view.pos.x = follow.pos.x;
+    view.pos.y = follow.pos.y;
+    view.pos.z = follow.pos.z;
+    view.pos.w = follow.pos.w;
+    func_001105E0(D_00313B60, &view, 0);
     func_00110000(D_00313B60);
   }
-  *(int *)&camera.pos.x = g_cameraPosition;
-  *(int *)&camera.pos.y = *(int *)&D_002EEF0C;
-  *(int *)&camera.pos.z = D_002EEF10;
-  *(int *)&camera.pos.w = D_002EEF14;
-  func_001105E0(D_00313B60, &camera, 1);
+  *(int *)&view.pos.x = g_cameraPosition;
+  *(int *)&view.pos.y = *(int *)&D_002EEF0C;
+  *(int *)&view.pos.z = D_002EEF10;
+  *(int *)&view.pos.w = D_002EEF14;
+  func_001105E0(D_00313B60, &view, 1);
   func_00110000(D_00313B60);
   D_002EEE68 = 30.0f;
-  D_002EEC50 = 1.0f / func_00131300(0.61086524f); // 35 degrees
+  D_002EEC50 = 1.0f / func_00131300(0.61086524f); /* 35 degrees */
   D_002EECA8 = D_002EEC50 * 1.3333334f;
 }
 #pragma optimize("", on)
