@@ -14,7 +14,10 @@ extern "C" void _ReadWriteBarrier(void);
 
 #pragma auto_inline(off)
 
-bool func_0008C740(unsigned char *param_1)
+// Advances one particle group by a fixed time step: ages every particle of each emitter, unlinks the dead ones, and
+// recolours the live ones. Returns true while the group still has particles to draw; once it runs out, it sets the
+// group's flags f22 and f23 and returns false.
+bool func_0008C740(unsigned char *group_data)
 {
   int pack_argb(float, float, float, float);
   struct Particle
@@ -58,7 +61,7 @@ bool func_0008C740(unsigned char *param_1)
     unsigned char f25;
     unsigned char f26;
   };
-  Group *group = (Group *) param_1;
+  Group *group = (Group *) group_data;
   Particle *prev;
   int i;
   group->prevTime = group->time;
