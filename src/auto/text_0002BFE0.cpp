@@ -69,6 +69,9 @@ void func_0002C020(int *param)
     s[0x16] = m[2];
 }
 
+/* Timed state machine for a moving object: state 0 waits, state 1 moves out
+   and carries the player while standing on it, state 2 waits, state 3 moves
+   back to the start. Sounds play on each change. */
 void func_0002C170(int object)
 {
   extern float float_0_0;
@@ -98,10 +101,10 @@ void func_0002C170(int object)
   float fraction;
   __declspec(align(16)) int pose[16];
   int *state = *((int **) (object + 0x110));
-  float *time = (float *) state;
-  if (time[0x1d] > float_0_0)
+  float *timers = (float *) state;
+  if (timers[0x1d] > float_0_0)
   {
-    time[0x1d] = time[0x1d] - D_001E461C;
+    timers[0x1d] = timers[0x1d] - D_001E461C;
     return;
   }
   int item = state[1];
@@ -109,11 +112,11 @@ void func_0002C170(int object)
   {
     return;
   }
-  float elapsed = (time[0x1c] = D_001E461C + time[0x1c]);
+  float elapsed = (timers[0x1c] = D_001E461C + timers[0x1c]);
   switch (state[0])
   {
     case 0:
-      if (elapsed > time[0x17])
+      if (elapsed > timers[0x17])
     {
       state[0] = 1;
       sound_play(sound_find(object, &D_001D3AA8), 1);
@@ -137,7 +140,7 @@ void func_0002C170(int object)
       oldPosition[0] = model[12];
       oldPosition[1] = model[13];
       oldPosition[2] = model[14];
-      fraction = D_001D27B0 - (time[0x18] - time[0x1c]) / time[0x18];
+      fraction = D_001D27B0 - (timers[0x18] - timers[0x1c]) / timers[0x18];
       if (fraction > D_001D27B0)
       {
         fraction = 1.0f;
@@ -146,7 +149,7 @@ void func_0002C170(int object)
         func_00102E80(sound_find(object, &D_001D3AA8));
         state[0x1c] = 0;
       }
-      vec3_scale(offset, state + 0x14, fraction * time[0x1b]);
+      vec3_scale(offset, state + 0x14, fraction * timers[0x1b]);
       func_00011CB0(pose, state + 4);
       vec3_add_to(pose + 12, offset);
       func_001105E0(state[1], pose, 0);
@@ -214,7 +217,7 @@ void func_0002C170(int object)
     }
 
     case 2:
-      if (elapsed > time[0x19])
+      if (elapsed > timers[0x19])
     {
       state[0x1c] = 0;
       state[0] = 3;
@@ -226,7 +229,7 @@ void func_0002C170(int object)
     {
       int returnMovement[3];
       int returnPose[16];
-      fraction = (time[0x1a] - elapsed) / time[0x1a];
+      fraction = (timers[0x1a] - elapsed) / timers[0x1a];
       if (fraction < float_0_0)
     {
       fraction = 0.0f;
@@ -235,7 +238,7 @@ void func_0002C170(int object)
       sound_play(sound_find(object, &D_001D3A90), 0);
       func_00102E80(sound_find(object, &D_001D3AA8));
     }
-      vec3_scale(returnMovement, state + 0x14, fraction * time[0x1b]);
+      vec3_scale(returnMovement, state + 0x14, fraction * timers[0x1b]);
       func_00011CB0(returnPose, state + 4);
       vec3_add_to(returnPose + 12, returnMovement);
       func_001105E0(state[1], returnPose, 0);
