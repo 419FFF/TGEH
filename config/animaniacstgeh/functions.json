@@ -562150,6 +562150,7 @@
   "D_003326AC": "g_texture_lock",
   "D_00332738": "g_vertex_x",
   "D_0033273C": "g_vertex_y",
+  "D_00332740": "g_vertex_z",
   "func_000156D0": "object_update_state",
   "func_00017A20": "enemy_ai_update",
   "func_00018EB0": "enemy_watch_update",

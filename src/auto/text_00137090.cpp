@@ -44,7 +44,7 @@ unsigned int func_001371E0(void)
 
 void func_00137260(float a0, float a1, float a2, float a3, int *a4, int *a5)
 {
-    extern float g_vertex_x, g_vertex_y, D_00332740;
+    extern float g_vertex_x, g_vertex_y, g_vertex_z;
     void func_001378E0(int, unsigned int);
     void func_00137A20(void);
     void func_00137A90(int, int);
@@ -53,32 +53,32 @@ void func_00137260(float a0, float a1, float a2, float a3, int *a4, int *a5)
     func_00137A20();
     g_vertex_x = a0;
     g_vertex_y = a1;
-    D_00332740 = 0.5f;
+    g_vertex_z = 0.5f;
     func_00137A90(a4[0], a4[1]);
     func_00137A20();
     g_vertex_x = a2;
     g_vertex_y = a1;
-    D_00332740 = 0.5f;
+    g_vertex_z = 0.5f;
     func_00137A90(a5[0], a4[1]);
     func_00137A20();
     g_vertex_x = a2;
     g_vertex_y = a3;
-    D_00332740 = 0.5f;
+    g_vertex_z = 0.5f;
     func_00137A90(a5[0], a5[1]);
     func_00137A20();
     g_vertex_x = a2;
     g_vertex_y = a3;
-    D_00332740 = 0.5f;
+    g_vertex_z = 0.5f;
     func_00137A90(a5[0], a5[1]);
     func_00137A20();
     g_vertex_x = a0;
     g_vertex_y = a3;
-    D_00332740 = 0.5f;
+    g_vertex_z = 0.5f;
     func_00137A90(a4[0], a5[1]);
     func_00137A20();
     g_vertex_x = a0;
     g_vertex_y = a1;
-    D_00332740 = 0.5f;
+    g_vertex_z = 0.5f;
     func_00137A90(a4[0], a4[1]);
     func_00137AB0();
 }

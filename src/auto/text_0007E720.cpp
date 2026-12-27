@@ -33,7 +33,7 @@ void func_0007E720(void)
   extern char D_0032F720, D_0032F728, D_0032F730;
   extern int D_0032F724, D_0032F72C, D_0032F710, D_0032F718, D_0032F71C, D_0032F714;
   extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
-  extern float g_vertex_x, g_vertex_y, D_00332740;
+  extern float g_vertex_x, g_vertex_y, g_vertex_z;
   int func_0011BDD0(int, int);
   int func_00133F30(int *);
   int func_001383B0(void);
@@ -175,21 +175,21 @@ void func_0007E720(void)
       func_00137A20();
       g_vertex_x = v[0];
       g_vertex_y = v[1];
-      D_00332740 = v[2];
+      g_vertex_z = v[2];
       t = obj->uvs[j].a;
       func_00137A90(t[0], t[1]);
       v = obj->pts[j].b;
       func_00137A20();
       g_vertex_x = v[0];
       g_vertex_y = v[1];
-      D_00332740 = v[2];
+      g_vertex_z = v[2];
       t = obj->uvs[j].b;
       func_00137A90(t[0], t[1]);
       v = obj->pts[j].c;
       func_00137A20();
       g_vertex_x = v[0];
       g_vertex_y = v[1];
-      D_00332740 = v[2];
+      g_vertex_z = v[2];
       t = obj->uvs[j].c;
       func_00137A90(t[0], t[1]);
     }

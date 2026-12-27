@@ -35,13 +35,13 @@ static __forceinline void vertex_000863E0(const Vec3_000863E0 *pos, int color, f
     _func_00137A90(u, v);
 }
 
-extern float g_vertex_y, _D_00332740;
+extern float g_vertex_y, g_vertex_z;
 static __forceinline void vert_000863E0(const Vec3_000863E0 &pos, int color, float u, float v)
 {
     _func_00137A20();
     *(float *)&g_vertex_x = pos.x;
     g_vertex_y = pos.y;
-    _D_00332740 = pos.z;
+    g_vertex_z = pos.z;
     _func_00137A60(color);
     _func_00137A90(u, v);
 }

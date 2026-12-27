@@ -4,7 +4,7 @@ struct S_002FE120 { int active; float t; float limit; float k0; float k1; char p
 #include "ghidra.h"
 
 extern float float_1_0, _D_00329234, float_0_0, _D_001D6F38;
-extern float g_vertex_x, g_vertex_y, _D_00332740;
+extern float g_vertex_x, g_vertex_y, g_vertex_z;
 float _func_0012EA60(float *);
 void _func_00137A20(void);
 void _func_00137A60(int);
