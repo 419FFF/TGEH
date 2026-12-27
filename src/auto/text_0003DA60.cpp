@@ -327,7 +327,14 @@ void func_0003E500(undefined4 param_1, int param_2)
   return;
 }
 
-void _func_0003E540(int param_1, int *param_2)
+/*
+ * Steps the actor's state machine. State 0 places the actor at its start
+ * position and attaches it to its node; state 1 plays the start sounds, blends
+ * between two poses and moves the node to the result, then goes to state 2;
+ * state 2 waits until the actor's animation has finished and then leaves the
+ * state machine (actor[0] = 2).
+ */
+void _func_0003E540(int obj, int *actor)
 {
     int func_000A1F50(...);
     int func_000A1D10(...);
@@ -348,57 +355,57 @@ void _func_0003E540(int param_1, int *param_2)
     int func_00110000(...);
     extern int g_player;
     extern char D_001D4818, D_001D3BE4;
-    int *p;
-    int r;
-    int local_94;
-    __declspec(align(16)) char local_90[64];
-    char local_50[64];
+    int *pos;
+    int handle;
+    int node;
+    __declspec(align(16)) char pose_a[64];
+    char pose_b[64];
 
-    switch (param_2[0xc4]) {
+    switch (actor[0xc4]) {
     case 0:
-        if (func_000A1F50(param_2[0x8f]) == 0) {
-            p = (int *)param_2[0xba];
-            func_000A1D10(param_2[0x8f], 1, p[0], p[1], p[2], 0);
-            func_0009D280(param_2[0x6d]);
-            func_00116160(*(int *)(*(int *)(param_2[0x6d] + 0x58) + param_2[0x74] * 4));
-            r = func_00115AB0(*(int *)(*(int *)(param_2[0x8f] + 0x18) + 0x34), param_2[0x75]);
-            *(int *)(*(int *)(param_2[0x6d] + 0x58) + param_2[0x74] * 4) = r;
-            func_0010FBA0(*(int *)(param_2[0x6d] + 0x2c), *(int *)(*(int *)(param_2[0x6d] + 0x58) + param_2[0x74] * 4));
-            func_001100A0(*(int *)(param_1 + 0x2c), &local_94);
-            func_001105E0(*(int *)(param_2[0x6d] + 0x2c), local_94, 0);
-            func_00110000(*(int *)(param_2[0x6d] + 0x2c));
-            param_2[0xc4] = 1;
+        if (func_000A1F50(actor[0x8f]) == 0) {
+            pos = (int *)actor[0xba];
+            func_000A1D10(actor[0x8f], 1, pos[0], pos[1], pos[2], 0);
+            func_0009D280(actor[0x6d]);
+            func_00116160(*(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4));
+            handle = func_00115AB0(*(int *)(*(int *)(actor[0x8f] + 0x18) + 0x34), actor[0x75]);
+            *(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4) = handle;
+            func_0010FBA0(*(int *)(actor[0x6d] + 0x2c), *(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4));
+            func_001100A0(*(int *)(obj + 0x2c), &node);
+            func_001105E0(*(int *)(actor[0x6d] + 0x2c), node, 0);
+            func_00110000(*(int *)(actor[0x6d] + 0x2c));
+            actor[0xc4] = 1;
         }
         break;
     case 1:
-        if (func_000A1F50(param_2[0x8f]) == 0) {
-            p = (int *)param_2[0xbb];
-            func_000A1D10(param_2[0x8f], 1, p[0], p[1], p[2], 0);
+        if (func_000A1F50(actor[0x8f]) == 0) {
+            pos = (int *)actor[0xbb];
+            func_000A1D10(actor[0x8f], 1, pos[0], pos[1], pos[2], 0);
             func_00089320(1, 1);
-            r = sound_find(g_player, &D_001D4818);
-            if (r != 0) sound_play(r, 0);
-            r = sound_find(g_player, &D_001D3BE4);
-            if (r != 0) sound_play(r, 1);
-            func_00110060(*(int *)(param_2[0x6d] + 0x2c), local_90);
-            func_001100A0(*(int *)(param_1 + 0x2c), &local_94);
-            func_0012F560(local_90, local_94);
-            func_00115170(*(int *)(*(int *)(param_2[0x8f] + 0x18) + 0x34), param_2[0x76], local_50);
-            func_0012F560(local_90, local_50);
-            func_00115260(*(int *)(*(int *)(param_2[0x8f] + 0x18) + 0x34), param_2[0x76], local_50);
-            func_0012F2E0(local_90, local_50);
-            func_0012F2E0(local_90, local_94);
-            func_00116160(*(int *)(*(int *)(param_2[0x6d] + 0x58) + param_2[0x74] * 4));
-            r = func_00115AB0(*(int *)(*(int *)(param_2[0x8f] + 0x18) + 0x34), param_2[0x76]);
-            *(int *)(*(int *)(param_2[0x6d] + 0x58) + param_2[0x74] * 4) = r;
-            func_0010FBA0(*(int *)(param_2[0x6d] + 0x2c), *(int *)(*(int *)(param_2[0x6d] + 0x58) + param_2[0x74] * 4));
-            func_001105E0(*(int *)(param_2[0x6d] + 0x2c), local_90, 0);
-            func_00110000(*(int *)(param_2[0x6d] + 0x2c));
-            param_2[0xc4] = 2;
+            handle = sound_find(g_player, &D_001D4818);
+            if (handle != 0) sound_play(handle, 0);
+            handle = sound_find(g_player, &D_001D3BE4);
+            if (handle != 0) sound_play(handle, 1);
+            func_00110060(*(int *)(actor[0x6d] + 0x2c), pose_a);
+            func_001100A0(*(int *)(obj + 0x2c), &node);
+            func_0012F560(pose_a, node);
+            func_00115170(*(int *)(*(int *)(actor[0x8f] + 0x18) + 0x34), actor[0x76], pose_b);
+            func_0012F560(pose_a, pose_b);
+            func_00115260(*(int *)(*(int *)(actor[0x8f] + 0x18) + 0x34), actor[0x76], pose_b);
+            func_0012F2E0(pose_a, pose_b);
+            func_0012F2E0(pose_a, node);
+            func_00116160(*(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4));
+            handle = func_00115AB0(*(int *)(*(int *)(actor[0x8f] + 0x18) + 0x34), actor[0x76]);
+            *(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4) = handle;
+            func_0010FBA0(*(int *)(actor[0x6d] + 0x2c), *(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4));
+            func_001105E0(*(int *)(actor[0x6d] + 0x2c), pose_a, 0);
+            func_00110000(*(int *)(actor[0x6d] + 0x2c));
+            actor[0xc4] = 2;
         }
         break;
     case 2:
-        if (func_000A1F50(param_2[0x8f]) == 0) {
-            param_2[0] = 2;
+        if (func_000A1F50(actor[0x8f]) == 0) {
+            actor[0] = 2;
         }
         break;
     }
