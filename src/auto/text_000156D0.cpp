@@ -160,7 +160,11 @@ void object_update_state(char* object)
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
-void _func_00015BC0(int param_1)
+/* Starts a move. Allocates the move state at object + 0x110 and fills it from the object's
+   params (speed, duration, and the anim clip), gets the frame count from the duration and speed,
+   takes the object's start and end poses from the clip's two keys, sets the move's direction from
+   them, and resets the object's direction and rotation fields. */
+void _func_00015BC0(int object)
 {
   int func_00116A90(...);
   int func_00048720(...);
@@ -172,53 +176,53 @@ void _func_00015BC0(int param_1)
   int func_00115170(...);
   int vec3_sub(...);
   __declspec(align(16)) struct Matrix { float m[4][4]; };
-  Matrix first, last;
-  int *params = (int *)(param_1 + 0x130);
-  int *p;
-  float *q;
+  Matrix start_pose, end_pose;
+  int *params = (int *)(object + 0x130);
+  int *move;
+  float *pos;
   int *clip;
   unsigned int frames;
 
-  p = (int *)func_00116A90(0x15c, 1, 1);
-  *(int **)(param_1 + 0x110) = p;
-  p[0xb] = params[2];
-  p[9] = params[0];
-  ((float *)p)[10] = ((float *)params)[1];
-  frames = (unsigned int)(((float *)p)[10] / *(float *)(p[9] + 0x74) * 2.0f);
-  p[0xf] = func_00048720(D_00307D10, frames, p[9], param_1);
-  p[8] = 0;
-  q = (float *)(func_0009CC90(param_1, &D_001D2940) + 0x54);
-  ((float *)p)[5] = q[0];
-  ((float *)p)[6] = q[1];
-  ((float *)p)[7] = q[2];
-  q = (float *)object_get_property(param_1, &D_001D2940, 0);
-  if (q != 0) {
-    ((float *)p)[5] = q[0];
-    ((float *)p)[6] = q[1];
-    ((float *)p)[7] = q[2];
+  move = (int *)func_00116A90(0x15c, 1, 1);
+  *(int **)(object + 0x110) = move;
+  move[0xb] = params[2];
+  move[9] = params[0];
+  ((float *)move)[10] = ((float *)params)[1];
+  frames = (unsigned int)(((float *)move)[10] / *(float *)(move[9] + 0x74) * 2.0f);
+  move[0xf] = func_00048720(D_00307D10, frames, move[9], object);
+  move[8] = 0;
+  pos = (float *)(func_0009CC90(object, &D_001D2940) + 0x54);
+  ((float *)move)[5] = pos[0];
+  ((float *)move)[6] = pos[1];
+  ((float *)move)[7] = pos[2];
+  pos = (float *)object_get_property(object, &D_001D2940, 0);
+  if (pos != 0) {
+    ((float *)move)[5] = pos[0];
+    ((float *)move)[6] = pos[1];
+    ((float *)move)[7] = pos[2];
   }
-  p[0] = object_get_property(param_1, &D_001D2A60, 0);
-  p[1] = object_get_property(param_1, &D_001D2ACC, 0);
-  p[2] = object_get_property(param_1, &D_001D2AC0, 0);
-  p[3] = object_get_property(param_1, &D_001D2AB4, 0);
-  p[4] = object_get_property(param_1, &D_001D2AA4, 0);
-  clip = (int *)object_get_property(param_1, &D_001D2A8C, 0);
-  anim_play(param_1 + 0x64, 1, clip[0], clip[0], clip[2], 0);
-  func_00115170(*(int *)(param_1 + 0x98), 0, &first);
-  anim_play(param_1 + 0x64, 1, clip[1], clip[1], clip[2], 0);
-  func_00115170(*(int *)(param_1 + 0x98), 0, &last);
-  vec3_sub(p + 0xc, last.m[3], first.m[3]);
-  ((float *)p)[0x2a] = 250.0f;
-  *(float *)(param_1 + 0x17c) = 0.0f;
-  *(float *)(param_1 + 0x180) = 1.0f;
-  *(float *)(param_1 + 0x184) = 0.0f;
-  *(float *)(param_1 + 0x188) = 0.0f;
-  *(float *)(param_1 + 0x18c) = 0.0f;
-  *(float *)(param_1 + 0x190) = 0.0f;
-  *(float *)(param_1 + 0x194) = 0.0f;
-  *(float *)(param_1 + 0x19c) = 0.0f;
-  *(float *)(param_1 + 0x198) = 1.0f;
-  *(float *)(param_1 + 0x1a0) = 1.0f;
+  move[0] = object_get_property(object, &D_001D2A60, 0);
+  move[1] = object_get_property(object, &D_001D2ACC, 0);
+  move[2] = object_get_property(object, &D_001D2AC0, 0);
+  move[3] = object_get_property(object, &D_001D2AB4, 0);
+  move[4] = object_get_property(object, &D_001D2AA4, 0);
+  clip = (int *)object_get_property(object, &D_001D2A8C, 0);
+  anim_play(object + 0x64, 1, clip[0], clip[0], clip[2], 0);
+  func_00115170(*(int *)(object + 0x98), 0, &start_pose);
+  anim_play(object + 0x64, 1, clip[1], clip[1], clip[2], 0);
+  func_00115170(*(int *)(object + 0x98), 0, &end_pose);
+  vec3_sub(move + 0xc, end_pose.m[3], start_pose.m[3]);
+  ((float *)move)[0x2a] = 250.0f;
+  *(float *)(object + 0x17c) = 0.0f;
+  *(float *)(object + 0x180) = 1.0f;
+  *(float *)(object + 0x184) = 0.0f;
+  *(float *)(object + 0x188) = 0.0f;
+  *(float *)(object + 0x18c) = 0.0f;
+  *(float *)(object + 0x190) = 0.0f;
+  *(float *)(object + 0x194) = 0.0f;
+  *(float *)(object + 0x19c) = 0.0f;
+  *(float *)(object + 0x198) = 1.0f;
+  *(float *)(object + 0x1a0) = 1.0f;
 }
 void _func_00015DA0(int param_1, int param_2)
 {
