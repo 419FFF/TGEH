@@ -52,7 +52,7 @@ void func_00093570(void)
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-void _func_000935A0(Buf **out, int obj)
+void sparkle_emitter_init(Buf **out, int obj)
 {
   extern float float_1_0, D_001D411C, D_001D2BF4, D_001D2B60;
   Buf *_func_0011CD40(int,int,int,int,int);
@@ -105,11 +105,11 @@ void _func_00093940(void)
   int _func_0011D270(...);
   int _func_0011D290(...);
   int _func_0011D2B0(...);
-  int _func_000935A0(...);
+  int sparkle_emitter_init(...);
   int _func_0007FC90(...);
   int _func_00085E20(...);
   int _func_000688D0(...);
-  _func_0011D000(&D_001D7174, _func_000935A0);
+  _func_0011D000(&D_001D7174, sparkle_emitter_init);
   _func_0011D270(&D_001D7174, _func_0007FC90);
   _func_0011D290(&D_001D7174, _func_00085E20);
   _func_0011D2B0(&D_001D7174, _func_000688D0);
