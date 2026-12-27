@@ -202,46 +202,49 @@ void func_001073F0(char *param_1, undefined4 *param_2)
 
 void _func_00107410(int p,int *q){int stricmp_ci(...);int _func_0013E9DB(...);extern char D_001D8750,D_001D8748,D_001D8734,D_001D8720;int n=_func_0013E9DB(*q)-1;if((unsigned int)*(unsigned int*)(p+0x20)<=(unsigned int)n)*(int*)(p+0x20)=n+1;int *out=(int*)(p+0x24+n*4);if(!stricmp_ci(q[1],&D_001D8750)){*out=0;return;}if(!stricmp_ci(q[1],&D_001D8748)){*out=1;return;}if(!stricmp_ci(q[1],&D_001D8734)){*out=2;return;}if(!stricmp_ci(q[1],&D_001D8720))*out=3;}
 
-char _func_001074C0(int a, unsigned int b)
+// Returns 1 if the probe node's origin lies inside the trigger volume of node.
+// The volume is described by the shape at node+0x14 (type at +0x44, centre offset at +0x48,
+// extents at +0x54..+0x5c, enable flag at +0x60) and is placed by node's transform.
+char _func_001074C0(int probe, unsigned int node)
 {
   int _func_001100A0(int, void *);
   void _func_0012E5F0(void *, unsigned int, int);
   void vec3_sub_out(void *, unsigned int, void *);
-  void vec3_world_to_local(void *, void *, int);
+  void _func_0012F810(void *, void *, int);
   float vec3_length_sq(void *);
   float fabs_f(float);
-  float x[4];
-  float w[4];
-  float v[4];
-  int s = *(int *)(b + 0x14);
-  if (*(char *)(s + 0x60)) {
-    _func_001100A0(*(int *)(*(int *)(b + 0xc) + 0x2c), &b);
-    _func_0012E5F0(w, b + 0x30, s + 0x48);
-    w[3] = 1.0f;
-    _func_001100A0(*(int *)(a + 0x2c), &b);
-    vec3_sub_out(x, b + 0x30, w);
-    vec3_world_to_local(v, x, s);
-    switch (*(int *)(s + 0x44)) {
+  float center[4];
+  float rel[4];
+  float local[4];
+  int shape = *(int *)(node + 0x14);
+  if (*(char *)(shape + 0x60)) {
+    _func_001100A0(*(int *)(*(int *)(node + 0xc) + 0x2c), &node);
+    _func_0012E5F0(center, node + 0x30, shape + 0x48);
+    center[3] = 1.0f;
+    _func_001100A0(*(int *)(probe + 0x2c), &node);
+    vec3_sub_out(rel, node + 0x30, center);
+    _func_0012F810(local, rel, shape);
+    switch (*(int *)(shape + 0x44)) {
     case 2: {
-      float rad = *(float *)(s + 0x54);
-      if (vec3_length_sq(v) < rad * rad) return 1;
+      float radius = *(float *)(shape + 0x54);
+      if (vec3_length_sq(local) < radius * radius) return 1;
       break; }
     case 3:
-      if (fabs_f(v[0]) < *(float *)(s + 0x54) && fabs_f(v[1]) < *(float *)(s + 0x58) && fabs_f(v[2]) < *(float *)(s + 0x5c)) return 1;
+      if (fabs_f(local[0]) < *(float *)(shape + 0x54) && fabs_f(local[1]) < *(float *)(shape + 0x58) && fabs_f(local[2]) < *(float *)(shape + 0x5c)) return 1;
       break;
     case 4: {
-      float rad = *(float *)(s + 0x54);
-      if (v[0] * v[0] + v[2] * v[2] < rad * rad && fabs_f(v[1]) < *(float *)(s + 0x58)) return 1;
+      float radius = *(float *)(shape + 0x54);
+      if (local[0] * local[0] + local[2] * local[2] < radius * radius && fabs_f(local[1]) < *(float *)(shape + 0x58)) return 1;
       break; }
     case 1:
-      if (fabs_f(v[0]) < *(float *)(s + 0x54) && fabs_f(v[2]) < *(float *)(s + 0x58)) return 1;
+      if (fabs_f(local[0]) < *(float *)(shape + 0x54) && fabs_f(local[2]) < *(float *)(shape + 0x58)) return 1;
       break;
     case 6: {
-      float d = v[0] * v[0] + v[2] * v[2];
-      float outer = *(float *)(s + 0x54);
-      if (d < outer * outer) {
-        float inner = *(float *)(s + 0x5c);
-        if (d >= inner * inner && fabs_f(v[1]) < *(float *)(s + 0x58)) return 1;
+      float dist_sq = local[0] * local[0] + local[2] * local[2];
+      float outer = *(float *)(shape + 0x54);
+      if (dist_sq < outer * outer) {
+        float inner = *(float *)(shape + 0x5c);
+        if (dist_sq >= inner * inner && fabs_f(local[1]) < *(float *)(shape + 0x58)) return 1;
       }
       break; }
     }
