@@ -21,6 +21,9 @@ extern void __cdecl func_0012F810(float*,int,int);
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
+// Clips a triangle (already transformed by matrix) against the plane at axis
+// and writes the crossing points as 2D segment endpoints. Returns true when
+// exactly two crossings were found.
 bool func_0005F8E0(float (*tri)[4], int matrix, float (*out)[2], int axis)
 {
   extern float float_0_0;
