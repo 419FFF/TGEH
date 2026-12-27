@@ -669,6 +669,9 @@ static __declspec(noinline) void func_001396C0(int reader, int slot)
     }
 }
 
+/* Main loop of the object manager: walks the active object list, advances each
+   object's state (5 = done, 6 = free it, 1/4 = waiting on its three slots) and
+   repeats while any object changed state. Runs until D_00332ADC is set. */
 void _func_001398C0(void)
 {
     extern int D_00332AD8;
