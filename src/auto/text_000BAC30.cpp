@@ -165,6 +165,10 @@ void func_000BAC30(EventBA3A0 *event)
 }
 
 #pragma optimize("y", on)
+// Snaps shot index to the ground: sweeps the shot's object along its path, then
+// drops a downward probe to find the floor under it. On a hit it stores the floor
+// height and the surface normal, and saves the pose; otherwise it restores the last
+// saved pose.
 void func_000BAD30(int index)
 {
     typedef Vec3BA3A0 Vec3;
@@ -193,10 +197,10 @@ void func_000BAD30(int index)
     void vec3_cross(void *, const void *, const void *);
     float func_0012EA60(void *);
     void func_00047E40(void *, void *, float);
-    Options options;
-    Query query;
-    Hit hit;
-    Matrix matrix;
+    Options probe_opts;
+    Query sweep;
+    Hit floor_hit;
+    Matrix xform;
     Vec3 second, first;
     Vec4 below;
     Vec3 cross;
@@ -204,10 +208,10 @@ void func_000BAD30(int index)
     Vec3 delta, initial, origin, translated;
     Vec3 *pos, *dir;
 
-    options.one = 1;
-    options.count = 10;
-    options.value = D_00314B2C;
-    options.flags = D_00314B30;
+    probe_opts.one = 1;
+    probe_opts.count = 10;
+    probe_opts.value = D_00314B2C;
+    probe_opts.flags = D_00314B30;
     origin.x = 0.0f;
     origin.y = 0.0f;
     origin.z = 0.0f;
@@ -215,17 +219,17 @@ void func_000BAD30(int index)
     pos = &D_0031436C[index].pos;
     initial.y = pos->y;
     initial.z = pos->z;
-    memset(&query, 0, sizeof(query));
+    memset(&sweep, 0, sizeof(sweep));
     D_00314B54 = index;
-    query.kind = 0x39;
-    query.callback = func_000BAC30;
-    query.scale = 1.3962636f;
-    func_0012ED20(query.matrix, D_0031436C[index].matrix, D_001E461C);
+    sweep.kind = 0x39;
+    sweep.callback = func_000BAC30;
+    sweep.scale = 1.3962636f;
+    func_0012ED20(sweep.matrix, D_0031436C[index].matrix, D_001E461C);
     dir = &D_0031436C[index].dir;
-    func_000475E0(&matrix, &origin, pos, -D_0031436C[index].angle, dir);
-    translated = *(Vec3 *)&matrix.pos;
-    func_0006D7A0(D_0031436C[index].object, &matrix, &query);
-    func_0012E6D0(&delta, &matrix.pos, &translated);
+    func_000475E0(&xform, &origin, pos, -D_0031436C[index].angle, dir);
+    translated = *(Vec3 *)&xform.pos;
+    func_0006D7A0(D_0031436C[index].object, &xform, &sweep);
+    func_0012E6D0(&delta, &xform.pos, &translated);
     delta.y = 0.0f;
     func_0012E5F0(pos, &initial, &delta);
     float up = *(volatile float *)&pos->y;
@@ -238,10 +242,10 @@ void func_000BAD30(int index)
     below.x = pos->x;
     below.y = low;
     below.z = pos->z;
-    if (func_00069E60(&above, &below, &options, &hit, 0)) {
-        D_0031436C[index].pos.y = hit.height;
-        func_0012E6D0(&first, &hit.b, &hit.a);
-        func_0012E6D0(&second, &hit.c, &hit.a);
+    if (func_00069E60(&above, &below, &probe_opts, &floor_hit, 0)) {
+        D_0031436C[index].pos.y = floor_hit.height;
+        func_0012E6D0(&first, &floor_hit.b, &floor_hit.a);
+        func_0012E6D0(&second, &floor_hit.c, &floor_hit.a);
         vec3_cross(&cross, &first, &second);
         func_0012EA60(&cross);
         func_00047E40(&cross, dir, 0.01f);
