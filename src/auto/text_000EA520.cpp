@@ -46,7 +46,7 @@ void func_000EA520(char *p)
   int func_0009CB40(int, void *);
   void func_00107BF0(int, int);
   void func_000475E0(void *, Vec3 *, Vec3 *, float, int);
-  void func_00047F00(char *, void *, Vec3 *, int, int, int, int);
+  void object_snap_to_ground(char *, void *, Vec3 *, int, int, int, int);
   void func_0012F7A0(Vec3 *, void *);
   char *s = D_00324198;
   Matrix f;
@@ -196,7 +196,7 @@ void func_000EA520(char *p)
     w = *(Vec3 *)&D_0032433C;
     Matrix g;
     func_000475E0(&g, &v, &w, D_0032435C, 0);
-    func_00047F00(D_00324194, &g, &w, 0, 0, 0, 0);
+    object_snap_to_ground(D_00324194, &g, &w, 0, 0, 0, 0);
     func_001105E0(*(int *)(D_00324194 + 0x2c), &g, 0);
     break;
   }

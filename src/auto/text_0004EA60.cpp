@@ -191,7 +191,7 @@ void _func_0004F060(int p,int q){ int t; int m[3]; int v[4]; _func_001100A0(*(in
 void func_0004F0F0(int a, int b, int c)
 {
   int func_00110060(...); int vec3_sub(...); float func_0012E9D0(...);
-  extern float D_001D280C; int func_00047F00(...); int func_00048240(...);
+  extern float D_001D280C; int object_snap_to_ground(...); int func_00048240(...);
   __declspec(align(16)) float m[16];
   float v[3];
   int t;
@@ -207,9 +207,9 @@ void func_0004F0F0(int a, int b, int c)
     return;
   }
   if (*(char *)(c + 0x94))
-    func_00047F00(a, b, c + 0x138, *(int *)(c + 0x84), c + 0x144, 0, *(int *)(c + 0x8c));
+    object_snap_to_ground(a, b, c + 0x138, *(int *)(c + 0x84), c + 0x144, 0, *(int *)(c + 0x8c));
   else
-    func_00047F00(a, b, c + 0x138, *(int *)(c + 0x84), 0, 0, 0);
+    object_snap_to_ground(a, b, c + 0x138, *(int *)(c + 0x84), 0, 0, 0);
 }
 
 unsigned char func_0004F1D0(int p) {

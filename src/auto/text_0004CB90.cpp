@@ -295,7 +295,7 @@ void chase_enemy_update(int object)
   int func_001100A0(...);
   int func_000124E0(...);
   int func_000475E0(...);
-  int func_00047F00(...);
+  int object_snap_to_ground(...);
   int func_001105E0(...);
   float *object_get_property(...);
   int func_000120B0(...);
@@ -438,7 +438,7 @@ void chase_enemy_update(int object)
   vec[3] = *(undefined4 *)(object + 0xf0);
   vec[2] = 0;
   func_000475E0(matrix, &vec[1], enemy + CHASE_POSITION, enemy[CHASE_HEADING], 0);
-  func_00047F00(object, matrix, enemy + CHASE_POSITION, 0, enemy + CHASE_VELOCITY, 0, 0x3ba3d70a);
+  object_snap_to_ground(object, matrix, enemy + CHASE_POSITION, 0, enemy + CHASE_VELOCITY, 0, 0x3ba3d70a);
   func_001105E0(*(int *)(object + 0x2c), matrix, 1);
   hitbox = (int *)(object + 0x150);
   if (*(char *)(hitbox + 9) != 0) {

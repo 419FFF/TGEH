@@ -376,7 +376,7 @@ void func_00110480(int, int, int);
 void object_activate(int);
 void func_0012F120(void *);
 void func_000475E0(void *, void *, void *, float, int);
-void func_00047F00(int, void *, void *, int, int, int, int);
+void object_snap_to_ground(int, void *, void *, int, int, int, int);
 void func_001105E0(int, void *, int);
 extern char D_0000FFFF;
 
@@ -829,7 +829,7 @@ done:
             func_00110060(IN(a, 0x2c), m2);
             vec3_sub(d, m + 12, m2 + 12);
             if (func_0012E9D0(d) > 1e-6f && !(CH(a, 0x10) & 0x20))
-                func_00047F00(a, m, s->pos, 0, 0, 0, 0);
+                object_snap_to_ground(a, m, s->pos, 0, 0, 0, 0);
         }
         func_001105E0(IN(a, 0x2c), m, 1);
     }

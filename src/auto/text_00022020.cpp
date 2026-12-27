@@ -44,7 +44,7 @@ extern "C" void func_001105E0(int, void *, int);
 extern "C" void func_000475E0(void *, void *, void *, int, void *);
 extern "C" void vec3_sub(void *, void *, void *);
 extern "C" float func_0012E9D0(void *);
-extern "C" void func_00047F00(int, void *, void *, int, void *, int, int);
+extern "C" void object_snap_to_ground(int, void *, void *, int, void *, int, int);
 extern "C" void func_00048240(int, void *, void *, int, int);
 extern "C" int g_player;
 extern "C" int D_001E461C;
@@ -281,11 +281,11 @@ void func_00022020(int actor)
       }
       else if (*(char *)(walk + 0xf))
       {
-        func_00047F00(actor, &mat, walk + 9, walk[0x13], walk + 0xc, 0, walk[0x11]);
+        object_snap_to_ground(actor, &mat, walk + 9, walk[0x13], walk + 0xc, 0, walk[0x11]);
       }
       else
       {
-        func_00047F00(actor, &mat, walk + 9, walk[0x13], 0, 0, 0);
+        object_snap_to_ground(actor, &mat, walk + 9, walk[0x13], 0, 0, 0);
       }
     }
     func_001105E0(*(int *)(actor + 0x2c), &mat, 1);

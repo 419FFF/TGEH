@@ -96,7 +96,7 @@ void func_00110480(int, int, int);
 void object_activate(int);
 void func_0012F120(float *);
 void func_000475E0(float *, float *, void *, int, void *);
-void func_00047F00(int, float *, void *, int, int, int, int);
+void object_snap_to_ground(int, float *, void *, int, int, int, int);
 void func_001105E0(int, float *, int);
 void func_00110000(int);
 void func_00048430(int, float *, void *, void *, float, int);
@@ -536,7 +536,7 @@ update:
     func_00110060(*(int *)(o + 0x2c), old);
     vec3_sub(&moved, &world[12], &old[12]);
     if (func_0012E9D0(&moved) > 0.000001f && !(*(unsigned char *)(o + 0x10) & 0x20))
-        func_00047F00(o, world, s + 0x58, 0, 0, 0, 0);
+        object_snap_to_ground(o, world, s + 0x58, 0, 0, 0, 0);
     func_001105E0(*(int *)(o + 0x2c), world, 1);
     if (turned)
         func_00110000(*(int *)(o + 0x2c));

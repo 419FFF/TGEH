@@ -432,7 +432,7 @@ static __forceinline float approach(float cur, float target, float step)
     return target;
 }
 
-void _func_00047F00(int self, int obj, float *pos, float dy, float *up, float lim, float turn)
+void object_snap_to_ground(int self, int obj, float *pos, float dy, float *up, float lim, float turn)
 {
     int vec3_add_to(...), _func_000F8F40(...);
     bool _func_00069E60(...);

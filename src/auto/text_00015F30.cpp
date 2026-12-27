@@ -79,7 +79,7 @@ void func_00015F30(char *a)
   void object_activate(char *);
   char func_00048AE0(char *, float *, float *);
   void func_000475E0(float *, float *, float *, float, int);
-  void func_00047F00(char *, float *, float *, int, int, float, int);
+  void object_snap_to_ground(char *, float *, float *, int, int, float, int);
   void func_00015DA0(char *, Mover *);
   void func_000476A0(char *, float *, float *);
   __declspec(align(16)) float camMtx[16];
@@ -298,7 +298,7 @@ void func_00015F30(char *a)
   func_000475E0(out, &here.x, s->pos, s->dist, 0);
   step = D_001E461C * step;
   if (manual) {
-    func_00047F00(a, out, s->pos, *s->unk10, 0, step, 0);
+    object_snap_to_ground(a, out, s->pos, *s->unk10, 0, step, 0);
   } else {
     float y = s->pos[1] - step;
     if (y > target) {

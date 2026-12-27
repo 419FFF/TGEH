@@ -516,7 +516,7 @@ void func_0002DA10(int obj, PathWalker *walker)
   float func_0011F5B0(WalkPath *, int, int, int);
   void func_0012E750(WalkVec3 *);
   void func_000475E0(char *, WalkVec3 *, WalkVec3 *, float, int);
-  void func_00047F00(int, char *, WalkVec3 *, int, int, int, int);
+  void object_snap_to_ground(int, char *, WalkVec3 *, int, int, int, int);
   WalkFrame frame;
 
   if (walker->state == 0)
@@ -636,6 +636,6 @@ void func_0002DA10(int obj, PathWalker *walker)
   }
   func_0012E750(&frame.drift);
   func_000475E0(walker->matrix, &frame.drift, &walker->target, walker->heading, 0);
-  func_00047F00(obj, walker->matrix, &walker->target, 0, 0, 0, 0);
+  object_snap_to_ground(obj, walker->matrix, &walker->target, 0, 0, 0, 0);
 }
 
