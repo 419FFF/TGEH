@@ -389,44 +389,47 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
     out->n = n;
 }
 
-void func_00114E80(int a, int b, float *dst, unsigned int idx)
+// Blends the bone matrices of a skin into 4x4 matrices, one per bone (`dst` is 16 floats each):
+// for bone `idx`, or for every bone when idx is 0xffffffff. Each matrix is the weighted sum of
+// up to eight 3x4 bone matrices; a bone with no influence gets the identity.
+void func_00114E80(int mesh, int skin, float *dst, unsigned int idx)
 {
     int func_001144B0(...);
     int func_0012F120(...);
-    struct { int ofs[8]; float w[8]; unsigned int n; } t;
-    unsigned int start, end, i, j;
+    struct { int ofs[8]; float w[8]; unsigned int n; } influence;
+    unsigned int start, end, bone, j;
     float *src;
-    func_001144B0(a, b, &t);
+    func_001144B0(mesh, skin, &influence);
     if (idx != 0xffffffff) {
         start = idx;
         end = idx + 1;
         dst += idx * 0x10;
     } else {
         start = 0;
-        end = *(unsigned int *)(b + 4);
+        end = *(unsigned int *)(skin + 4);
     }
-    if (t.n > 0) {
-        for (i = start; i < end; i++, dst += 0x10) {
-            src = (float *)(t.ofs[0] + i * 0x30);
-            dst[0] = t.w[0] * src[0];
-            dst[1] = t.w[0] * src[1];
-            dst[2] = t.w[0] * src[2];
-            dst[4] = t.w[0] * src[4];
-            dst[5] = t.w[0] * src[5];
-            dst[6] = t.w[0] * src[6];
-            dst[8] = t.w[0] * src[8];
-            dst[9] = t.w[0] * src[9];
-            dst[10] = t.w[0] * src[10];
-            dst[12] = t.w[0] * src[3];
-            dst[13] = t.w[0] * src[7];
-            dst[14] = t.w[0] * src[11];
+    if (influence.n > 0) {
+        for (bone = start; bone < end; bone++, dst += 0x10) {
+            src = (float *)(influence.ofs[0] + bone * 0x30);
+            dst[0] = influence.w[0] * src[0];
+            dst[1] = influence.w[0] * src[1];
+            dst[2] = influence.w[0] * src[2];
+            dst[4] = influence.w[0] * src[4];
+            dst[5] = influence.w[0] * src[5];
+            dst[6] = influence.w[0] * src[6];
+            dst[8] = influence.w[0] * src[8];
+            dst[9] = influence.w[0] * src[9];
+            dst[10] = influence.w[0] * src[10];
+            dst[12] = influence.w[0] * src[3];
+            dst[13] = influence.w[0] * src[7];
+            dst[14] = influence.w[0] * src[11];
             dst[3] = 0.0f;
             dst[7] = 0.0f;
             dst[11] = 0.0f;
             dst[15] = 1.0f;
-            for (j = 1; j < t.n; j++) {
-                float *s = (float *)(t.ofs[j] + i * 0x30);
-                float f = t.w[j];
+            for (j = 1; j < influence.n; j++) {
+                float *s = (float *)(influence.ofs[j] + bone * 0x30);
+                float f = influence.w[j];
                 dst[0] = f * s[0] + dst[0];
                 dst[1] = f * s[1] + dst[1];
                 dst[2] = f * s[2] + dst[2];
@@ -442,7 +445,7 @@ void func_00114E80(int a, int b, float *dst, unsigned int idx)
             }
         }
     } else {
-        for (i = start; i < end; i++, dst += 0x10) {
+        for (bone = start; bone < end; bone++, dst += 0x10) {
             func_0012F120(dst);
         }
     }
