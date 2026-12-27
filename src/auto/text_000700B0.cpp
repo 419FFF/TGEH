@@ -176,14 +176,14 @@ void func_00070430(void)
 }
 void func_00070560(int param_1)
 {
-  extern int D_002FA2F4;
+  extern int mode_next;
   extern float D_002FA304;
   extern float D_001D27B0;
   extern float D_001E3EF8;
   extern float D_002FA2E8;
   extern float D_002FA2D4;
   float t;
-  D_002FA2F4 = param_1;
+  mode_next = param_1;
   t = D_001D27B0 / D_001E3EF8;
   D_002FA304 = t + t;
   D_002FA2E8 = D_002FA2E8 + D_002FA304;
@@ -194,14 +194,14 @@ int func_000705A0(void) { extern int mode_current; switch (mode_current) { case 
 
 void func_000705C0(void) {
     int func_00116780(...); int func_0011FDF0(...); int func_000688D0(...); int func_00131780(...); int func_001016A0(...); int func_001033B0(...);
-    extern int mode_current, D_001E3EF8, D_002FA2F4, D_002FA2E8, D_002FA304;
+    extern int mode_current, D_001E3EF8, mode_next, D_002FA2E8, D_002FA304;
     extern float D_002FA2D0, D_002FA308, D_002FA2FC, D_002FA2F8;
     extern int D_002FA2E4, D_002FA300, D_002FA2D8, D_002FA2DC, D_002FA2E0, D_002FA30C;
     extern char D_001D29C7, D_001D5CC4, D_001D5CB8, D_001D5CAC, D_001D5CA0;
     func_00116780(1);
     D_002FA2D0 = 0.0;
     if (mode_current != 3) mode_current = 0;
-    D_002FA2F4 = 1;
+    mode_next = 1;
     D_002FA2E8 = 0x3f800000;
     D_002FA304 = 0x3f000000;
     func_0011FDF0(D_001E3EF8);
@@ -279,7 +279,7 @@ void mode_frame_update()
   extern int D_00313B00;
   extern int D_00313B54;
   extern int D_002FA2F0;
-  extern int D_002FA2F4;
+  extern int mode_next;
   extern unsigned int D_001E4620;
   extern unsigned int D_00307D64;
   extern unsigned int D_001E4618;
@@ -364,7 +364,7 @@ void mode_frame_update()
           }
           if ((D_002FA2F0 && (D_002FA308 > D_001D5D00)) && (mode_current == 1))
           {
-            D_002FA2F4 = 2;
+            mode_next = 2;
             float step = D_001D27B0 / D_001E3EF8;
             step += step;
             D_002FA2E8 += (D_002FA304 = step);
@@ -377,7 +377,7 @@ void mode_frame_update()
         D_002FA2FC = 0.0f;
         D_002FA308 = 0.0f;
       }
-      if (mode_current != D_002FA2F4)
+      if (mode_current != mode_next)
       {
         if (D_002FA2E8 >= D_001D27B0)
         {
@@ -386,7 +386,7 @@ void mode_frame_update()
           {
             exit();
           }
-          void (*enter)() = D_001E3F00[D_002FA2F4].enter;
+          void (*enter)() = D_001E3F00[mode_next].enter;
           if (enter)
           {
             enter();
@@ -395,7 +395,7 @@ void mode_frame_update()
           {
             func_00109650();
           }
-          mode_current = D_002FA2F4;
+          mode_current = mode_next;
           D_002FA2FC = 0.0f;
           D_002FA308 = 0.0f;
           float step = (D_001D27B0 / D_001E3EF8) * D_001D3324;
