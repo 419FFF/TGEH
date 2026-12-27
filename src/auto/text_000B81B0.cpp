@@ -24,7 +24,7 @@ extern void func_001105E0(int, float *, int);
 #pragma optimize("y", on)
 
 #pragma optimize("y", on)
-void func_000B81B0(void)
+void totem_update_steam(void)
 {
   extern float D_001D8FB4, float_0_1, D_001D2BB4, float_0_0, D_001D8FB0, D_001D4F8C;
   extern float D_001D8FAC, D_001D286C, D_001E461C, D_001D27EC;

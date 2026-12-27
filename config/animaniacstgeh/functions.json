@@ -562196,6 +562196,7 @@
   "func_000AE390": "skip_blanks",
   "func_000AE3B0": "parse_script_line",
   "func_000AFD10": "get_localized_string",
+  "func_000B81B0": "totem_update_steam",
   "func_000B8D50": "slide_menu_update",
   "func_000BA3A0": "kart_physics_update",
   "func_000BCDB0": "goat_game_init",
