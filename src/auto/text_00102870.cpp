@@ -6,14 +6,17 @@ struct V3_00102870 { int x, y, z; };
 struct F_00102A80 { unsigned short a:4, b:1, c:1; };
 struct G_00102F50 { unsigned char a:4, b:1, c:1; };
 
-void sound_emitter_update_position(int p)
+/* Puts a sound emitter where its sound is: on the attached object when the source is attached,
+   on its parent object, on its spline path, at the source's own position, or the source offset
+   transformed by its object. The result is copied to the emitter's x, y, z. */
+void sound_emitter_update_position(int emitter_addr)
 {
     int func_00110060(...); int func_001100A0(...); float func_0011F7C0(...); int spline_eval(int, float, void *, int); int func_0012F730(...);
     extern int D_00324BD4, D_00324D38, D_00308158;
     struct __declspec(align(16)) Mtx { int m[12]; int x, y, z, w; };
     struct Source { char pad0[0x1c]; V3_00102870 pos; char pad28[0xa]; unsigned short flags; };
     struct Emitter { char pad0[0x78]; Source *source; int object; int parent; char pad84[0x34]; int sound; char padbc[0x28]; int x, y, z; int path; };
-    Emitter *emitter = (Emitter *)p;
+    Emitter *emitter = (Emitter *)emitter_addr;
     Mtx mtx;
     struct { int x, y, z, w; } pos;
     float distance;
