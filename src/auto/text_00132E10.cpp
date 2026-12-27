@@ -140,56 +140,59 @@ static __declspec(noinline) void func_00133150(int *data)
 }
 
 #pragma optimize("p", on)
+// Sets up the render matrices for one S33860 block: the view and projection matrices (transposed,
+// as the device wants them) go to slots 0x60 and 0x64, then the block's own matrix and the
+// lighting weights are loaded, and the fixed constants of slot 0x74 are written last.
 void func_00133220(S33860 *p) {
  extern int D_003323A0,D_003326D0,D_003321C0;
  void func_0012F250(int *,int *,int *);
  void __fastcall func_0014CB90(int,int *); void __fastcall func_0014CB30(int,float *);
  int func_00132FA0(int *);
  void __stdcall func_0014DCF0(int,int);
- __declspec(align(16)) struct {int out[16],a[16],b[16];} L;
+ __declspec(align(16)) struct {int out[16],view[16],proj[16];} mtx;
  int i;
- memset(L.out,0,64);
- func_0012F250(L.a,&D_003326D0,&D_003323A0);
- func_0012F250(L.b,L.a,&D_003321C0);
- L.out[0]=L.b[0];
-L.out[1]=L.b[4];
-L.out[2]=L.b[8];
-L.out[3]=L.b[12];
-L.out[4]=L.b[1];
-L.out[5]=L.b[5];
-L.out[6]=L.b[9];
-L.out[7]=L.b[13];
-L.out[8]=L.b[2];
-L.out[9]=L.b[6];
-L.out[10]=L.b[10];
-L.out[11]=L.b[14];
-L.out[12]=L.b[3];
-L.out[13]=L.b[7];
-L.out[14]=L.b[11];
-L.out[15]=L.b[15];
- func_0014CB90(0x60,L.out);
- L.out[0]=L.a[0];
-L.out[1]=L.a[4];
-L.out[2]=L.a[8];
-L.out[3]=L.a[12];
-L.out[4]=L.a[1];
-L.out[5]=L.a[5];
-L.out[6]=L.a[9];
-L.out[7]=L.a[13];
-L.out[8]=L.a[2];
-L.out[9]=L.a[6];
-L.out[10]=L.a[10];
-L.out[11]=L.a[14];
-L.out[12]=L.a[3];
-L.out[13]=L.a[7];
-L.out[14]=L.a[11];
-L.out[15]=L.a[15];
- func_0014CB90(0x64,L.out);
+ memset(mtx.out,0,64);
+ func_0012F250(mtx.view,&D_003326D0,&D_003323A0);
+ func_0012F250(mtx.proj,mtx.view,&D_003321C0);
+ mtx.out[0]=mtx.proj[0];
+mtx.out[1]=mtx.proj[4];
+mtx.out[2]=mtx.proj[8];
+mtx.out[3]=mtx.proj[12];
+mtx.out[4]=mtx.proj[1];
+mtx.out[5]=mtx.proj[5];
+mtx.out[6]=mtx.proj[9];
+mtx.out[7]=mtx.proj[13];
+mtx.out[8]=mtx.proj[2];
+mtx.out[9]=mtx.proj[6];
+mtx.out[10]=mtx.proj[10];
+mtx.out[11]=mtx.proj[14];
+mtx.out[12]=mtx.proj[3];
+mtx.out[13]=mtx.proj[7];
+mtx.out[14]=mtx.proj[11];
+mtx.out[15]=mtx.proj[15];
+ func_0014CB90(0x60,mtx.out);
+ mtx.out[0]=mtx.view[0];
+mtx.out[1]=mtx.view[4];
+mtx.out[2]=mtx.view[8];
+mtx.out[3]=mtx.view[12];
+mtx.out[4]=mtx.view[1];
+mtx.out[5]=mtx.view[5];
+mtx.out[6]=mtx.view[9];
+mtx.out[7]=mtx.view[13];
+mtx.out[8]=mtx.view[2];
+mtx.out[9]=mtx.view[6];
+mtx.out[10]=mtx.view[10];
+mtx.out[11]=mtx.view[14];
+mtx.out[12]=mtx.view[3];
+mtx.out[13]=mtx.view[7];
+mtx.out[14]=mtx.view[11];
+mtx.out[15]=mtx.view[15];
+ func_0014CB90(0x64,mtx.out);
  func_00132FA0(&D_003326D0);
  func_00133150(p->f1c);
  func_0014CB30(0x87,p->weights);
- L.out[0]=0x3f800000;L.out[1]=0x40000000;L.out[2]=0x47800000;L.out[3]=0;
- func_0014CB30(0x74,(float *)L.out);
+ mtx.out[0]=0x3f800000;mtx.out[1]=0x40000000;mtx.out[2]=0x47800000;mtx.out[3]=0;
+ func_0014CB30(0x74,(float *)mtx.out);
  func_0014DCF0(3,0);
 }
 #pragma optimize("", on)
