@@ -672,6 +672,10 @@ char func_00089430(void) {
     return D_002FDF64;
 }
 
+/* Per-frame screen effect: works out whether the screen is in its
+   "flash" phase (state 2, drawn through an offscreen copy with a
+   noise-warped full-screen pass) or its fade phase (state 1, a single
+   quad that is faded out), and records the phase in D_002FDF6C. */
 void func_00089440(void)
 {
   extern int D_00313B00, D_001E46B4, D_002FDF6C, D_002FDF68, D_002FDF60, D_002FDF58, D_002FDF50, D_002FDF54;
