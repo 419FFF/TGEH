@@ -244,7 +244,10 @@ int func_00136B70(void) {
     return (int)&D_00332340;
 }
 
-void skin_blend_matrices(float *out, float **mats, unsigned int count, float *weights, unsigned int nw)
+/* Skinning: writes count 4x4 matrices to out, each the weighted sum of the bones' 3x4 matrices
+   for that vertex (bone_mats[j] holds count matrices, bone_weights[j] is bone j's weight).
+   With no bones, it just writes an identity matrix per vertex. */
+void skin_blend_matrices(float *out_matrices, float **bone_mats, unsigned int count, float *bone_weights, unsigned int bone_count)
 {
   void func_0012F120(float *);
   unsigned int i;
@@ -252,47 +255,47 @@ void skin_blend_matrices(float *out, float **mats, unsigned int count, float *we
   float w;
   float *m;
 
-  if (nw > 0) {
-    for (i = 0; i < count; i++, out += 16) {
-      m = mats[0] + i * 12;
-      w = weights[0];
-      out[0] = w * m[0];
-      out[1] = w * m[1];
-      out[2] = w * m[2];
-      out[4] = w * m[4];
-      out[5] = w * m[5];
-      out[6] = w * m[6];
-      out[8] = w * m[8];
-      out[9] = w * m[9];
-      out[10] = w * m[10];
-      out[12] = w * m[3];
-      out[13] = w * m[7];
-      out[14] = w * m[11];
-      out[3] = 0;
-      out[7] = 0;
-      out[11] = 0;
-      out[15] = 1;
-      for (j = 1; j < nw; j++) {
-        m = mats[j] + i * 12;
-        w = weights[j];
-        out[0] += w * m[0];
-        out[1] += w * m[1];
-        out[2] += w * m[2];
-        out[4] += w * m[4];
-        out[5] += w * m[5];
-        out[6] += w * m[6];
-        out[8] += w * m[8];
-        out[9] += w * m[9];
-        out[10] += w * m[10];
-        out[12] += w * m[3];
-        out[13] += w * m[7];
-        out[14] += w * m[11];
+  if (bone_count > 0) {
+    for (i = 0; i < count; i++, out_matrices += 16) {
+      m = bone_mats[0] + i * 12;
+      w = bone_weights[0];
+      out_matrices[0] = w * m[0];
+      out_matrices[1] = w * m[1];
+      out_matrices[2] = w * m[2];
+      out_matrices[4] = w * m[4];
+      out_matrices[5] = w * m[5];
+      out_matrices[6] = w * m[6];
+      out_matrices[8] = w * m[8];
+      out_matrices[9] = w * m[9];
+      out_matrices[10] = w * m[10];
+      out_matrices[12] = w * m[3];
+      out_matrices[13] = w * m[7];
+      out_matrices[14] = w * m[11];
+      out_matrices[3] = 0;
+      out_matrices[7] = 0;
+      out_matrices[11] = 0;
+      out_matrices[15] = 1;
+      for (j = 1; j < bone_count; j++) {
+        m = bone_mats[j] + i * 12;
+        w = bone_weights[j];
+        out_matrices[0] += w * m[0];
+        out_matrices[1] += w * m[1];
+        out_matrices[2] += w * m[2];
+        out_matrices[4] += w * m[4];
+        out_matrices[5] += w * m[5];
+        out_matrices[6] += w * m[6];
+        out_matrices[8] += w * m[8];
+        out_matrices[9] += w * m[9];
+        out_matrices[10] += w * m[10];
+        out_matrices[12] += w * m[3];
+        out_matrices[13] += w * m[7];
+        out_matrices[14] += w * m[11];
       }
     }
   } else {
     for (i = 0; i < count; i++) {
-      func_0012F120(out);
-      out += 16;
+      func_0012F120(out_matrices);
+      out_matrices += 16;
     }
   }
 }
