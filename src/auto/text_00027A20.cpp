@@ -46,50 +46,82 @@ void func_00027A20(int param_1)
 }
 
 #pragma optimize("p", on)
+// Per-frame update for one entity: refreshes its timer and type, stops it (state 6) when a
+// matching object is in range, and hands it to the group it belongs to when it is the
+// special type 21.
 void func_00027A70(int a)
 {
- int func_001100A0(...),object_get_property(...),func_001313C0(...),func_00110550(...),object_activate(...),find_object_by_name(...),func_0011C3E0(...),list_push_front(...),func_00110300(...),func_0011BDD0(...);
- float func_00131760(); float func_0012E870(...);
- extern char D_001D32D8,D_001D37C0,D_001D37B8;
- extern int D_00313B54;extern unsigned int D_003104B4;extern int g_objects[];extern float D_001D2888;
- int m,p,q,n;int object=a;unsigned int i;
- func_001100A0(*(int*)(object+44),&m);
- *(float*)(object+0x114)=0.0f;
- *(float*)(object+0x11c)=func_00131760();
- *(int*)(object+0x134)=0xbf800000;
- p=func_001313C0(*(int*)object_get_property(object,&D_001D32D8,0));
- *(int*)(object+0x118)=p;
- if(p==21)func_00110550(*(int*)(*(int*)(object+0x110)+0xe0),*(int*)(object+44),8);
- if(*(char*)(object+19)==0x34) goto remove;
- if(D_00313B54==8){
-   p=*(int*)(object+0x118);
-   if(p==13){remove: *(int*)(object+0x114)=6;object_activate(object);return;}
-   if(p==23){*(int*)(object+0x118)=13;return;}
- }
- for(i=0;i<D_003104B4;++i){
-  p=g_objects[i];
-  if(p){
-   if(*(char*)(p+19)==0x2d){
-    q=find_object_by_name(*(int*)object_get_property(p,&D_001D37C0,0));
-    if(object==q){*(int*)(object+0x114)=6;object_activate(object);break;}
-   }
-   if(*(char*)(g_objects[i]+19)==0x30){
-    func_001100A0(*(int*)(g_objects[i]+44),&n);
-    if(func_0012E870(m+48,n+48)<D_001D2888){
-     *(int*)(object+0x114)=6;object_activate(object);
-     p=g_objects[i];
-     *(short*)(p+0x12c+*(int*)(p+0x128)*2)=*(short*)(object+0x54);
-     ++*(int*)(p+0x128);break;
+  int func_001100A0(...), object_get_property(...), func_001313C0(...), func_00110550(...), object_activate(...), find_object_by_name(...), func_0011C3E0(...), list_push_front(...), func_00110300(...), func_0011BDD0(...);
+  float func_00131760();
+  float func_0012E870(...);
+  extern char D_001D32D8, D_001D37C0, D_001D37B8;
+  extern int D_00313B54;
+  extern unsigned int D_003104B4;
+  extern int g_objects[];
+  extern float D_001D2888;
+  Entity27A70 *self = (Entity27A70 *)a;
+  int self_mtx, other_mtx, p, q;
+  unsigned int i;
+
+  func_001100A0(self->node, &self_mtx);
+  self->state = 0;
+  self->timer = func_00131760();
+  self->value = -1.0f;
+  p = func_001313C0(*(int *)object_get_property((int)self, &D_001D32D8, 0));
+  self->type = p;
+  if (p == 21)
+    func_00110550(*(int *)(self->owner + 0xe0), self->node, 8);
+  if (self->kind == 0x34)
+    goto remove;
+  if (D_00313B54 == 8) {
+    p = self->type;
+    if (p == 13) {
+    remove:
+      self->state = 6;
+      object_activate((int)self);
+      return;
     }
-   }
+    if (p == 23) {
+      self->type = 13;
+      return;
+    }
   }
- }
- if(*(int*)(object+0x118)==21){func_0011C3E0(object);list_push_front(*(int*)(object+0x110)+0x2b8,object,object);}
- if(*(int*)(object+0x118)==1 && D_00313B54==7){
-  p=func_00110300(*(int*)(object+44),&D_001D37B8,0);
-  q=func_0011BDD0(*(int*)(p+0xe0),0);
-  if(q){*(int*)(*(int*)(*(int*)(q+8)+40)+0x54)=1;--*(short*)(*(int*)(p+0xe0)+42);}
- }
+  for (i = 0; i < D_003104B4; ++i) {
+    p = g_objects[i];
+    if (p) {
+      if (*(char *)(p + 19) == 0x2d) {
+        q = find_object_by_name(*(int *)object_get_property(p, &D_001D37C0, 0));
+        if ((int)self == q) {
+          self->state = 6;
+          object_activate((int)self);
+          break;
+        }
+      }
+      if (*(char *)(g_objects[i] + 19) == 0x30) {
+        func_001100A0(*(int *)(g_objects[i] + 44), &other_mtx);
+        if (func_0012E870(self_mtx + 48, other_mtx + 48) < D_001D2888) {
+          self->state = 6;
+          object_activate((int)self);
+          p = g_objects[i];
+          *(short *)(p + 0x12c + *(int *)(p + 0x128) * 2) = self->id;
+          ++*(int *)(p + 0x128);
+          break;
+        }
+      }
+    }
+  }
+  if (self->type == 21) {
+    func_0011C3E0((int)self);
+    list_push_front(self->owner + 0x2b8, (int)self, (int)self);
+  }
+  if (self->type == 1 && D_00313B54 == 7) {
+    p = func_00110300(self->node, &D_001D37B8, 0);
+    q = func_0011BDD0(*(int *)(p + 0xe0), 0);
+    if (q) {
+      *(int *)(*(int *)(*(int *)(q + 8) + 40) + 0x54) = 1;
+      --*(short *)(*(int *)(p + 0xe0) + 42);
+    }
+  }
 }
 #pragma optimize("", on)
 void _func_00027C80(int param_1)
