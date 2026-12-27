@@ -355,6 +355,8 @@ void func_0008BAD0(void) {
 }
 
 #pragma optimize("y", on)
+/* Creates the two game-side objects (D_002FE018 and D_002FE024) from a shared parameter
+   block: zeroes it, fills in the common fields, creates each object, and registers it. */
 void func_0008BAE0(void)
 {
   extern undefined4 D_001D6EF0;
@@ -371,75 +373,76 @@ void func_0008BAE0(void)
   extern char D_002FE020,D_002FE02C,D_001D6E98,D_001D6EAC;
   int func_0011DEF0(...); int func_00110480(...);
   double storage[31];
-  unsigned int *a=(unsigned int*)storage;
-  int iVar1; unsigned int *puVar2;
+  unsigned int *params=(unsigned int*)storage;
+  int i;
+  unsigned int *cursor;
 
-  puVar2 = a;
-  for (iVar1 = 0x3d; iVar1 != 0; iVar1 = iVar1 + -1) {
-    *puVar2 = 0;
-    puVar2 = puVar2 + 1;
+  cursor = params;
+  for (i = 0x3d; i != 0; i = i + -1) {
+    *cursor = 0;
+    cursor = cursor + 1;
   }
-  a[46] = 1;
-  a[47] = 1;
-  a[0] = D_001D6EE8;
-  a[1] = D_001D6EEC;
-  a[2] = D_001D6EF0;
-  a[36] = 2;
-  a[37] = 2;
-  a[32] = 0;
-  a[33] = 0;
-  a[34] = 0;
-  a[35] = 0;
-  a[42] = 3;
-  a[43] = 3;
-  a[44] = 3;
-  a[45] = 3;
-  a[48] = 0;
-  a[54] = 0;
-  a[53] = 0;
-  a[55] = 0;
-  a[60] = 10;
-  a[57] = 0x32;
-  a[3] = D_001D6EF4;
-  *(short*)&a[4] = D_001D6EF8;
-  a[59] = 0x58;
-  D_002FE018 = func_0011E840(((undefined *)&D_001D6ED4),a);
+  params[46] = 1;
+  params[47] = 1;
+  params[0] = D_001D6EE8;
+  params[1] = D_001D6EEC;
+  params[2] = D_001D6EF0;
+  params[36] = 2;
+  params[37] = 2;
+  params[32] = 0;
+  params[33] = 0;
+  params[34] = 0;
+  params[35] = 0;
+  params[42] = 3;
+  params[43] = 3;
+  params[44] = 3;
+  params[45] = 3;
+  params[48] = 0;
+  params[54] = 0;
+  params[53] = 0;
+  params[55] = 0;
+  params[60] = 10;
+  params[57] = 0x32;
+  params[3] = D_001D6EF4;
+  *(short*)&params[4] = D_001D6EF8;
+  params[59] = 0x58;
+  D_002FE018 = func_0011E840(((undefined *)&D_001D6ED4),params);
   D_002FE01C = func_0011DD60(((undefined *)&D_001D6E98),0x32,D_002FE018,*(undefined4 *)(D_002FE018 + 0x14c)
                                );
   func_0011E830(D_002FE018,D_002FE01C);
   func_0011DEF0(D_002FE01C);
   D_002FE020 = 0;
   func_00110480(D_0030809C,D_002FE018,8);
-  puVar2 = a;
-  for (iVar1 = 0x3d; iVar1 != 0; iVar1 = iVar1 + -1) {
-    *puVar2 = 0;
-    puVar2 = puVar2 + 1;
+  cursor = params;
+  for (i = 0x3d; i != 0; i = i + -1) {
+    *cursor = 0;
+    cursor = cursor + 1;
   }
-  a[46] = 1;
-  a[47] = 1;
-  a[36] = 2;
-  a[37] = 2;
-  a[32] = 0;
-  a[33] = 0;
-  a[34] = 0;
-  a[35] = 0;
-  a[42] = 3;
-  a[0] = D_001D6EE8;
-  a[1] = D_001D6EEC;
-  a[2] = D_001D6EF0;
-  a[43] = 3;
-  a[44] = 3;
-  a[45] = 3;
-  a[48] = 0;
-  a[54] = 0;
-  a[53] = 0;
-  a[55] = 0;
-  a[60] = 10;
-  a[57] = 0x32;
-  a[3] = D_001D6EF4;
-  *(short*)&a[4] = D_001D6EF8;
-  a[59] = 0x58;
-  D_002FE024 = func_0011E840(((undefined *)&D_001D6EC0),a);
+  params[46] = 1;
+  params[47] = 1;
+  params[36] = 2;
+  params[37] = 2;
+  params[32] = 0;
+  params[33] = 0;
+  params[34] = 0;
+  params[35] = 0;
+  params[42] = 3;
+  params[0] = D_001D6EE8;
+  params[1] = D_001D6EEC;
+  params[2] = D_001D6EF0;
+  params[43] = 3;
+  params[44] = 3;
+  params[45] = 3;
+  params[48] = 0;
+  params[54] = 0;
+  params[53] = 0;
+  params[55] = 0;
+  params[60] = 10;
+  params[57] = 0x32;
+  params[3] = D_001D6EF4;
+  *(short*)&params[4] = D_001D6EF8;
+  params[59] = 0x58;
+  D_002FE024 = func_0011E840(((undefined *)&D_001D6EC0),params);
   D_002FE028 = func_0011DD60(((undefined *)&D_001D6EAC),0x32,D_002FE024,*(undefined4 *)(D_002FE024 + 0x14c)
                                );
   func_0011E830(D_002FE024,D_002FE028);
