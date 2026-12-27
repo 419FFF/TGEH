@@ -11,6 +11,9 @@ extern "C" void *memcpy(void *, const void *, unsigned);
 
 extern "C" void *memset(void*,int,unsigned);
 
+/* One-time setup of the 16 plasma effect objects: each gets a fresh object built from the
+   template descriptor, a 12-vertex strip that narrows and dims toward the far end (random
+   frame per vertex), and is attached to its source model. Runs once; plasma_inited marks it done. */
 void plasma_init(void)
 {
   extern char plasma_inited;
@@ -22,39 +25,39 @@ void plasma_init(void)
   int func_00110480(...);
   int func_00131310(void);
   int desc[0x3d];
-  PlasmaVertex *v;
-  int i, j;
+  PlasmaVertex *vert;
+  int vi, plasma;
 
   if (!plasma_inited) {
     memset(desc, 0, sizeof(desc));
     desc[0x3a] = 0;
     desc[0x39] = 12;
     memcpy(desc, D_001D9C38, 25);
-    for (j = 0; j < 16; j++) {
-      plasma_objs[j] = func_0011E840(&D_001D9C28, desc);
-      *(int *)(plasma_objs[j] + 0xf4) = 2;
-      *(int *)(plasma_objs[j] + 0xf8) = 2;
-      *(int *)(plasma_objs[j] + 0x11c) = 1;
-      *(int *)(plasma_objs[j] + 0x120) = 1;
-      *(int *)(plasma_objs[j] + 0x10c) = 3;
-      func_00110480(D_00315190[j].obj[11], plasma_objs[j], 8);
-      v = *(PlasmaVertex **)(plasma_objs[j] + 0x14c);
-      for (i = 0; i < 12; i++, v++) {
-        float k;
-        v->x = 0.0f;
-        v->y = -1600.0f;
-        v->normal[0] = 0.0f;
-        v->normal[1] = 0.0f;
-        v->normal[2] = 1.0f;
-        v->normal[3] = 1.0f;
-        k = i * 0.0833333358f;
-        v->height = v->width = 300.0f - k * 250.0f;
-        v->z = k * 2500.0f - 300.0f;
-        v->frame = func_00131310() & 0x1f;
-        v->r = 0xff - (char)(k * 255.0f);
-        v->g = 0x7a - (char)(k * 122.0f);
-        v->b = 0x5e - (char)(k * 94.0f);
-        v->a = 0xff;
+    for (plasma = 0; plasma < 16; plasma++) {
+      plasma_objs[plasma] = func_0011E840(&D_001D9C28, desc);
+      *(int *)(plasma_objs[plasma] + 0xf4) = 2;
+      *(int *)(plasma_objs[plasma] + 0xf8) = 2;
+      *(int *)(plasma_objs[plasma] + 0x11c) = 1;
+      *(int *)(plasma_objs[plasma] + 0x120) = 1;
+      *(int *)(plasma_objs[plasma] + 0x10c) = 3;
+      func_00110480(D_00315190[plasma].obj[11], plasma_objs[plasma], 8);
+      vert = *(PlasmaVertex **)(plasma_objs[plasma] + 0x14c);
+      for (vi = 0; vi < 12; vi++, vert++) {
+        float t;
+        vert->x = 0.0f;
+        vert->y = -1600.0f;
+        vert->normal[0] = 0.0f;
+        vert->normal[1] = 0.0f;
+        vert->normal[2] = 1.0f;
+        vert->normal[3] = 1.0f;
+        t = vi * 0.0833333358f;
+        vert->height = vert->width = 300.0f - t * 250.0f;
+        vert->z = t * 2500.0f - 300.0f;
+        vert->frame = func_00131310() & 0x1f;
+        vert->r = 0xff - (char)(t * 255.0f);
+        vert->g = 0x7a - (char)(t * 122.0f);
+        vert->b = 0x5e - (char)(t * 94.0f);
+        vert->a = 0xff;
       }
     }
     plasma_inited = 1;
