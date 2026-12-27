@@ -158,22 +158,25 @@ void func_0007F8C0(void) {
     func_0011D0E0((int)&D_001D6748);
 }
 
-void func_0007F8D0(int *param_1, undefined4 param_2)
+// Sets up an effect object like _func_000947E0 (vertex buffer, mirrored copy,
+// colours, scale and attribute blocks), using the same random helper.
+void func_0007F8D0(int *out, undefined4 obj)
 {
-  unsigned int i;
+  unsigned int off;
 
-  *param_1 = _func_0011CD40(10, 10, 1, 4, 1);
-  for (i = 0; i < 0x78; i += 0xc) {
-    *(float *)(i + *(int *)(*param_1 + 4)) = (float)_func_00131760() - _D_001D27EC;
-    *(float *)(*(int *)(*param_1 + 4) + 4 + i) = (float)_func_00131760() - _D_001D27EC;
-    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = (float)_func_00131760() - _D_001D27EC;
-    _func_0012EA60((float *)(*(int *)(*param_1 + 4) + i));
-    *(float *)(*(int *)(*param_1 + 4) + i) = (float)_func_00131760() * *(float *)(*(int *)(*param_1 + 4) + i) * _D_001D4270;
-    *(float *)(*(int *)(*param_1 + 4) + 4 + i) = (float)_func_00131760() * *(float *)(*(int *)(*param_1 + 4) + 4 + i) * _D_001D4270;
-    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = (float)_func_00131760() * *(float *)(*(int *)(*param_1 + 4) + 8 + i) * _D_001D4270;
+  *out = _func_0011CD40(10, 10, 1, 4, 1);
+  for (off = 0; off < 0x78; off += 0xc) {
+    *(float *)(off + *(int *)(*out + 4)) = (float)_func_00131760() - _D_001D27EC;
+    *(float *)(*(int *)(*out + 4) + 4 + off) = (float)_func_00131760() - _D_001D27EC;
+    *(float *)(*(int *)(*out + 4) + 8 + off) = (float)_func_00131760() - _D_001D27EC;
+    _func_0012EA60((float *)(*(int *)(*out + 4) + off));
+    *(float *)(*(int *)(*out + 4) + off) = (float)_func_00131760() * *(float *)(*(int *)(*out + 4) + off) * _D_001D4270;
+    *(float *)(*(int *)(*out + 4) + 4 + off) = (float)_func_00131760() * *(float *)(*(int *)(*out + 4) + 4 + off) * _D_001D4270;
+    *(float *)(*(int *)(*out + 4) + 8 + off) = (float)_func_00131760() * *(float *)(*(int *)(*out + 4) + 8 + off) * _D_001D4270;
   }
-#define NEG(o) *(float *)(*(int *)(*param_1 + 0xc) + (o)) = (float)-((double)*(float *)(*(int *)(*param_1 + 4) + (o)) * _D_001D2BB4)
-#define ONE(o) *(undefined4 *)(*(int *)(*param_1 + 0xc) + (o)) = 0x3f800000
+  /* mirrored copy of the vertices with negated components, w = 1 */
+#define NEG(o) *(float *)(*(int *)(*out + 0xc) + (o)) = (float)-((double)*(float *)(*(int *)(*out + 4) + (o)) * _D_001D2BB4)
+#define ONE(o) *(undefined4 *)(*(int *)(*out + 0xc) + (o)) = 0x3f800000
   NEG(0); ONE(4); NEG(8);
   NEG(0xc); ONE(0x10); NEG(0x14);
   NEG(0x18); ONE(0x1c); NEG(0x20);
@@ -186,25 +189,27 @@ void func_0007F8D0(int *param_1, undefined4 param_2)
   NEG(0x6c); ONE(0x70); NEG(0x74);
 #undef NEG
 #undef ONE
-  **(undefined4 **)(*param_1 + 0x14) = 0x3f800000;
-  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 4) = 0x3f800000;
-  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f800000;
-  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3f800000;
-  for (i = 0; i < 0x20; i += 8) {
-    *(float *)(i + *(int *)(*param_1 + 0x1c)) = ((float)_func_00131760() + float_1_0) * _D_001D2804;
-    *(float *)(*(int *)(*param_1 + 0x1c) + 4 + i) = ((float)_func_00131760() + float_1_0) * _D_001D2804;
+  /* colour: four opaque components */
+  **(undefined4 **)(*out + 0x14) = 0x3f800000;
+  *(undefined4 *)(*(int *)(*out + 0x14) + 4) = 0x3f800000;
+  *(undefined4 *)(*(int *)(*out + 0x14) + 8) = 0x3f800000;
+  *(undefined4 *)(*(int *)(*out + 0x14) + 0xc) = 0x3f800000;
+  for (off = 0; off < 0x20; off += 8) {
+    *(float *)(off + *(int *)(*out + 0x1c)) = ((float)_func_00131760() + float_1_0) * _D_001D2804;
+    *(float *)(*(int *)(*out + 0x1c) + 4 + off) = ((float)_func_00131760() + float_1_0) * _D_001D2804;
   }
-  **(undefined4 **)(*param_1 + 0x24) = 0;
-  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 4) = 0;
-  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
-  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
-  _func_0011CDF0(param_2);
-  _func_0011CE10(param_2, 0);
-  _func_0011CE20(param_2, 0);
-  _func_0011CE30(param_2, 0x43200000, 0x432a0000);
-  _func_0011CE50(param_2, 0, 0xbeb33333, 0xbeb33333, 0);
-  _func_0011CF30(param_2, 0xc37a0000, 0xc37a0000);
-  _func_0011CFC0(param_2, 0x41700000);
+  /* zero vector followed by (1, 1) */
+  **(undefined4 **)(*out + 0x24) = 0;
+  *(undefined4 *)(*(int *)(*out + 0x24) + 4) = 0;
+  *(undefined4 *)(*(int *)(*out + 0x24) + 8) = 0x3f800000;
+  *(undefined4 *)(*(int *)(*out + 0x24) + 0xc) = 0x3f800000;
+  _func_0011CDF0(obj);
+  _func_0011CE10(obj, 0);
+  _func_0011CE20(obj, 0);
+  _func_0011CE30(obj, 0x43200000, 0x432a0000);
+  _func_0011CE50(obj, 0, 0xbeb33333, 0xbeb33333, 0);
+  _func_0011CF30(obj, 0xc37a0000, 0xc37a0000);
+  _func_0011CFC0(obj, 0x41700000);
 }
 
 void func_0007FC90(undefined4 param_1, int param_2)
