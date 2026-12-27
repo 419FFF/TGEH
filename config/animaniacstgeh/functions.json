@@ -562143,6 +562143,7 @@
   "D_00324190": "g_witch_state",
   "D_003252D4": "_tls_index",
   "D_0032923C": "g_time",
+  "D_0032F910": "g_prev_chans",
   "D_00331DB4": "g_texture_count",
   "D_003326AC": "g_texture_lock",
   "func_000156D0": "object_update_state",

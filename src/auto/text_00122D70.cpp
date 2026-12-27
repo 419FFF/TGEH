@@ -45,7 +45,7 @@ static __forceinline void limit_stick(Anim122 *p, int x, int y)
 
 void func_00122D70(Anim122 *p)
 {
-  extern Chan122 D_0032F910[];
+  extern Chan122 g_prev_chans[];
   extern float float_0_0;
   extern float g_time;
   extern float g_hit_hold_time;
@@ -62,7 +62,7 @@ void func_00122D70(Anim122 *p)
   unsigned int n;
   unsigned int mask;
   Trig122 *t;
-  memcpy(D_0032F910, p->chans, p->count * (sizeof(Chan122)));
+  memcpy(g_prev_chans, p->chans, p->count * (sizeof(Chan122)));
   for (i = 0; i < p->count; i++)
   {
     p->chans[i].value = 0.0f;
@@ -151,7 +151,7 @@ void func_00122D70(Anim122 *p)
   }
   for (i = 0; i < p->count; i++)
   {
-    if ((p->chans[i].value > p->chans[i].limit) && (D_0032F910[i].value <= p->chans[i].limit))
+    if ((p->chans[i].value > p->chans[i].limit) && (g_prev_chans[i].value <= p->chans[i].limit))
     {
       p->chans[i].over = 1;
       if (p->chans[i].timer > g_time)
@@ -161,7 +161,7 @@ void func_00122D70(Anim122 *p)
       p->chans[i].timer = g_hit_hold_time + g_time;
     }
     float neg = -p->chans[i].limit;
-    if ((neg > p->chans[i].value) && (neg <= D_0032F910[i].value))
+    if ((neg > p->chans[i].value) && (neg <= g_prev_chans[i].value))
     {
       p->chans[i].over = -1;
       if (p->chans[i].timer > g_time)
