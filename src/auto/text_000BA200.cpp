@@ -103,6 +103,10 @@ struct RaceBA3A0 {
 };
 
 #pragma optimize("y", on)
+// Advances one kart's speed and heading for the frame: uses a boost if one is
+// due, sets its top speed (the kart in the lead gets the most), applies drag
+// and the throttle in the kart's own frame, clamps the velocity, turns it by
+// the steering input, and works out the facing direction.
 void kart_physics_update(int index)
 {
     extern RaceBA3A0 D_00314338;
@@ -117,11 +121,11 @@ void kart_physics_update(int index)
     float func_00131250(float);
     float func_0012E8C0(Vec3BA3A0*, Vec3BA3A0*);
     float func_0012E940(Vec3BA3A0*);
-    float damp;
-    Vec3BA3A0 v;
+    float drag;
+    Vec3BA3A0 local_vel;
     Vec3BA3A0 dir;
     Vec3BA3A0 forward;
-    MtxBA3A0 m;
+    MtxBA3A0 mtx;
 
     if (D_00314338.karts[index].boost && D_00314338.boosts) {
         D_00314338.boosts--;
@@ -141,51 +145,51 @@ void kart_physics_update(int index)
     } else if (D_00314338.boostTimer > 0.0f) {
         D_00314338.karts[index].maxSpeed += 500.0f;
     }
-    damp = 0.98f;
+    drag = 0.98f;
     if (index == 0) {
         if (D_00314338.karts[0].slowed) {
-            damp *= 0.85f;
+            drag *= 0.85f;
         }
         if (D_00314338.karts[0].braking) {
-            damp *= 0.9f;
+            drag *= 0.9f;
         }
     }
     if (D_00314338.karts[index].dragged) {
-        damp *= 0.999f;
+        drag *= 0.999f;
     }
     D_00314338.karts[D_00314338.current].dragged = 0;
-    func_0012F0F0(&m);
-    func_0012FCF0(&m, -D_00314338.karts[index].heading);
-    func_0012F5B0(&v, &D_00314338.karts[index].vel, &m);
-    v.x *= damp;
-    v.z *= damp;
-    if (v.x > 0.0f) {
-        v.x -= D_001E461C * 10000.0f;
-        if (v.x < 0.0f) {
-            v.x = 0.0f;
+    func_0012F0F0(&mtx);
+    func_0012FCF0(&mtx, -D_00314338.karts[index].heading);
+    func_0012F5B0(&local_vel, &D_00314338.karts[index].vel, &mtx);
+    local_vel.x *= drag;
+    local_vel.z *= drag;
+    if (local_vel.x > 0.0f) {
+        local_vel.x -= D_001E461C * 10000.0f;
+        if (local_vel.x < 0.0f) {
+            local_vel.x = 0.0f;
         }
-    } else if (v.x < 0.0f) {
-        v.x += D_001E461C * 10000.0f;
-        if (v.x > 0.0f) {
-            v.x = 0.0f;
-        }
-    }
-    v.z += D_00314338.karts[index].throttle * D_00314338.karts[index].maxSpeed * D_001E461C;
-    if (v.z > 0.0f) {
-        v.z -= D_001E461C * 50.0f;
-        if (v.z < 0.0f) {
-            v.z = 0.0f;
-        }
-    } else if (v.z < 0.0f) {
-        v.z += D_001E461C * 50.0f;
-        if (v.z > 0.0f) {
-            v.z = 0.0f;
+    } else if (local_vel.x < 0.0f) {
+        local_vel.x += D_001E461C * 10000.0f;
+        if (local_vel.x > 0.0f) {
+            local_vel.x = 0.0f;
         }
     }
-    D_00314338.karts[index].speed = v.z;
-    func_0012F0F0(&m);
-    func_0012FCF0(&m, D_00314338.karts[index].heading);
-    func_0012F5B0(&D_00314338.karts[index].vel, &v, &m);
+    local_vel.z += D_00314338.karts[index].throttle * D_00314338.karts[index].maxSpeed * D_001E461C;
+    if (local_vel.z > 0.0f) {
+        local_vel.z -= D_001E461C * 50.0f;
+        if (local_vel.z < 0.0f) {
+            local_vel.z = 0.0f;
+        }
+    } else if (local_vel.z < 0.0f) {
+        local_vel.z += D_001E461C * 50.0f;
+        if (local_vel.z > 0.0f) {
+            local_vel.z = 0.0f;
+        }
+    }
+    D_00314338.karts[index].speed = local_vel.z;
+    func_0012F0F0(&mtx);
+    func_0012FCF0(&mtx, D_00314338.karts[index].heading);
+    func_0012F5B0(&D_00314338.karts[index].vel, &local_vel, &mtx);
     if (D_00314338.karts[index].vel.x > 3000.0f) {
         D_00314338.karts[index].vel.x = 3000.0f;
     }
