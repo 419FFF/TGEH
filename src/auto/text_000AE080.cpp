@@ -153,7 +153,7 @@ void parse_script_line(int param_1, char **param_2)
   extern char str_comment[];
   extern char str_if[];
   extern char D_001D87CC[];
-  extern char D_001D87C0[];
+  extern char str_else[];
   extern char D_001D87BC[];
   extern char D_001D87B4[];
   extern char D_001D87B0[];
@@ -232,7 +232,7 @@ void parse_script_line(int param_1, char **param_2)
     while (*q == ' ' || *q == '\t') q++;
     s = read_token(q, buf);
     while (*s == ' ' || *s == '\t') s++;
-  } else if (stricmp_ci(buf, D_001D87C0) == 0) {
+  } else if (stricmp_ci(buf, str_else) == 0) {
     *e = find_keyword(D_001D87BC);
     while (*p == ' ' || *p == '\t') p++;
   } else if (stricmp_ci(buf, D_001D87B4) == 0) {
