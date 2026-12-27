@@ -573,6 +573,10 @@ void func_00073A20(void)
   return;
 }
 
+/* Refreshes the current menu page: takes the selected value from the page's
+   entries (or, when flags has bit 4 set, from the entry at the current index),
+   stores it as the menu's value (14 when none), resets the eight menu slots
+   to their off-screen starting positions and starts the two menu tweens. */
 void _func_00073B40(unsigned char flags) {
  extern int D_002FA574;
  extern int D_002FA544;
@@ -594,32 +598,32 @@ void _func_00073B40(unsigned char flags) {
  }
  D_002FA550=value;
  if(value==-1) D_002FA550=14;
- MenuMotion737 *m=(MenuMotion737 *)D_002FA3D8;
+ MenuMotion737 *motion=(MenuMotion737 *)D_002FA3D8;
 
- m[0].y=235.0f; m[0].x=-580.0f;
- m[0].b=0.0f;m[0].c=0.0f;m[0].d=0.0f;
- m[0].active=0;m[0].enabled=1;
- m[1].y=235.0f; m[1].x=-580.0f;
- m[1].b=0.0f;m[1].c=0.0f;m[1].d=0.0f;
- m[1].active=0;m[1].enabled=1;
- m[2].y=235.0f; m[2].x=-580.0f;
- m[2].b=0.0f;m[2].c=0.0f;m[2].d=0.0f;
- m[2].active=0;m[2].enabled=1;
- m[3].y=235.0f; m[3].x=-580.0f;
- m[3].b=0.0f;m[3].c=0.0f;m[3].d=0.0f;
- m[3].active=0;m[3].enabled=1;
- m[4].y=235.0f; m[4].x=-580.0f;
- m[4].b=0.0f;m[4].c=0.0f;m[4].d=0.0f;
- m[4].active=0;m[4].enabled=1;
- m[5].y=235.0f; m[5].x=-580.0f;
- m[5].b=0.0f;m[5].c=0.0f;m[5].d=0.0f;
- m[5].active=0;m[5].enabled=1;
- m[6].y=235.0f; m[6].x=-580.0f;
- m[6].b=0.0f;m[6].c=0.0f;m[6].d=0.0f;
- m[6].active=0;m[6].enabled=1;
- m[7].y=235.0f; m[7].x=-580.0f;
- m[7].b=0.0f;m[7].c=0.0f;m[7].d=0.0f;
- m[7].active=0;m[7].enabled=1;
+ motion[0].y=235.0f; motion[0].x=-580.0f;
+ motion[0].b=0.0f;motion[0].c=0.0f;motion[0].d=0.0f;
+ motion[0].active=0;motion[0].enabled=1;
+ motion[1].y=235.0f; motion[1].x=-580.0f;
+ motion[1].b=0.0f;motion[1].c=0.0f;motion[1].d=0.0f;
+ motion[1].active=0;motion[1].enabled=1;
+ motion[2].y=235.0f; motion[2].x=-580.0f;
+ motion[2].b=0.0f;motion[2].c=0.0f;motion[2].d=0.0f;
+ motion[2].active=0;motion[2].enabled=1;
+ motion[3].y=235.0f; motion[3].x=-580.0f;
+ motion[3].b=0.0f;motion[3].c=0.0f;motion[3].d=0.0f;
+ motion[3].active=0;motion[3].enabled=1;
+ motion[4].y=235.0f; motion[4].x=-580.0f;
+ motion[4].b=0.0f;motion[4].c=0.0f;motion[4].d=0.0f;
+ motion[4].active=0;motion[4].enabled=1;
+ motion[5].y=235.0f; motion[5].x=-580.0f;
+ motion[5].b=0.0f;motion[5].c=0.0f;motion[5].d=0.0f;
+ motion[5].active=0;motion[5].enabled=1;
+ motion[6].y=235.0f; motion[6].x=-580.0f;
+ motion[6].b=0.0f;motion[6].c=0.0f;motion[6].d=0.0f;
+ motion[6].active=0;motion[6].enabled=1;
+ motion[7].y=235.0f; motion[7].x=-580.0f;
+ motion[7].b=0.0f;motion[7].c=0.0f;motion[7].d=0.0f;
+ motion[7].active=0;motion[7].enabled=1;
  _func_00103440(D_002FA548,1);_func_00103440(D_002FA59C,1);
 }
 
