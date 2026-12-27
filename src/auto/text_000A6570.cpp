@@ -454,6 +454,9 @@ static __declspec(noinline) void func_000A6F80(unsigned int state)
     default: func_0006E860(); return;
   }
 }
+// Runs one frame of the title/menu screen loop. The first switch advances the screen's load sequence (loading the
+// next level file and setting the next state) and returns while it does so; otherwise it clears the screen to black
+// and draws the page for the current state, then updates the screen's sub-systems.
 void func_000A7030(void)
 {
   extern int D_00312C40, D_00312C44, D_00312B08;
@@ -469,8 +472,8 @@ void func_000A7030(void)
   void func_0006E960(void);
   void func_00120BA0(void);
   extern int D_00312C80[], D_00312CB0[];
-  float color[4];
-  char text[128];
+  float clear_color[4];
+  char message[128];
 
   switch (D_00312C40) {
   case 0:
@@ -493,11 +496,11 @@ void func_000A7030(void)
     func_000A6F80(D_00312C44);
     return;
   }
-  color[0] = 0.0f;
-  color[1] = 0.0f;
-  color[2] = 0.0f;
-  color[3] = 1.0f;
-  func_00120B80(color, 0);
+  clear_color[0] = 0.0f;
+  clear_color[1] = 0.0f;
+  clear_color[2] = 0.0f;
+  clear_color[3] = 1.0f;
+  func_00120B80(clear_color, 0);
   switch (D_00312C40) {
   case 3:
     func_000A6B90(0.0f, 0.0f, 640.0f, 480.0f, D_00312C80);
@@ -513,8 +516,8 @@ void func_000A7030(void)
     func_000A6C20((int)D_001D7688);
     break;
   case 12: case 13: case 14: case 16: case 17:
-    func_0013E469(text, D_001D7660, get_localized_string(D_001D7668), get_localized_string(D_001D7678));
-    func_000A6C20((int)text);
+    func_0013E469(message, D_001D7660, get_localized_string(D_001D7668), get_localized_string(D_001D7678));
+    func_000A6C20((int)message);
     {
       float width = func_00121A30(D_001D572C);
       width *= 2.5f;
