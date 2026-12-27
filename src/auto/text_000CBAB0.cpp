@@ -86,7 +86,7 @@ int func_000CBE10(int obj, char *arr, int count)
 int func_000CBEB0(void) {
  extern int D_00318D10,D_00307D08,D_00313A90,D_001E4A3C,D_00318D14,D_00313B60,D_00318D18;
  extern unsigned char D_0031AC64;
- extern float D_0031AC68,D_001D27B8,D_001E461C,D_001D29E0,D_0031AC6C,D_001D27B0,D_001D2D4C;
+ extern float D_0031AC68,D_001D27B8,D_001E461C,trail_dt,D_0031AC6C,D_001D27B0,D_001D2D4C;
  extern char D_001DAA4C,D_001E4A40;
  extern float D_00317654,D_00317648,D_0031764C,D_00317650,D_00317260,D_00317274,D_00318570,D_00318574,D_00318578,D_0031857C;
  void func_00110060(int,void *); float func_00131210(float); int sound_find(...);void sound_play(int,int);
@@ -100,7 +100,7 @@ int func_000CBEB0(void) {
  if((double)D_001D27B8!=(double)D_0031AC68) {D_0031AC68-=D_001E461C;if(D_0031AC68<=D_001D27B8) D_0031AC68=0.0f;}
  else if(D_001E4A3C){--D_001E4A3C;input=1.0f;if(D_001E4A3C)D_0031AC68=0.5f;}
  }
- if(func_00131210(input)>D_001D29E0){
+ if(func_00131210(input)>trail_dt){
  D_0031AC6C=0.15f;sound_play(sound_find(D_00318D14,&D_001DAA4C),0);
  float old=input;input=1.0f;if(!(old>D_001D27B8))input=-1.0f;
  v[0]=0;v[1]=input;v[2]=0;

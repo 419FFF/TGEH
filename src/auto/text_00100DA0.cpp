@@ -232,7 +232,7 @@ void _func_001016A0(void)
   extern short _D_00313A78;
   extern short _D_00313A7A;
   extern short _D_00313A7C;
-  extern float _D_001D29E0;
+  extern float trail_dt;
   void _func_00102090(unsigned char);
   void _func_001019C0(int);
   void _func_001007F0(void);
@@ -256,9 +256,9 @@ void _func_001016A0(void)
   _func_00102090(m);
   _func_001019C0(_D_001E46C0);
   _func_001007F0();
-  _func_00100BC0((float) (((longdouble) _D_00313A78) * _D_001D29E0));
-  _func_00100BE0((float) (((longdouble) _D_00313A7A) * _D_001D29E0));
-  _func_00100C10((float) (((longdouble) _D_00313A7C) * _D_001D29E0));
+  _func_00100BC0((float) (((longdouble) _D_00313A78) * trail_dt));
+  _func_00100BE0((float) (((longdouble) _D_00313A7A) * trail_dt));
+  _func_00100C10((float) (((longdouble) _D_00313A7C) * trail_dt));
   _func_00068340((((_D_00313B54 == 4) || (_D_00313B54 == 6)) || (_D_00313B54 == 7)) || (_D_00313B54 == 3));
   _func_00100770(g_player);
   _func_00100750(_D_002EED18);

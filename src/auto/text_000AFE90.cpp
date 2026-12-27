@@ -397,7 +397,7 @@ void func_000B0730(int param_1)
   int func_00100BC0(float);
   int func_00100BE0(float);
   int func_00100C10(float);
-  extern float D_001D29E0;
+  extern float trail_dt;
   extern int D_00313B1C;
   int func_00116A90(...);
   extern char D_0000FA00;
@@ -468,9 +468,9 @@ void func_000B0730(int param_1)
   D_00313A7A = 10;
   D_00313A7C = 10;
   func_00100B90();
-  func_00100BC0((float) (((double) ((int) D_00313A78)) * D_001D29E0));
-  func_00100BE0((float) (((double) ((int) D_00313A7A)) * D_001D29E0));
-  func_00100C10((float) (((double) ((int) D_00313A7C)) * D_001D29E0));
+  func_00100BC0((float) (((double) ((int) D_00313A78)) * trail_dt));
+  func_00100BE0((float) (((double) ((int) D_00313A7A)) * trail_dt));
+  func_00100C10((float) (((double) ((int) D_00313A7C)) * trail_dt));
   D_00313B1C = func_00116A90(0xFA00, 1, 1);
   func_000688D0();
   func_00131990(&D_001D788C);

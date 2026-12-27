@@ -303,7 +303,7 @@ extern unsigned int D_002FDD80,D_002FDD90,D_002FDD94,D_003080F4;
 extern char D_002FDD74,D_002FDD84;
 int func_00110060(...),func_00110420(...),func_001105E0(...),func_00110000(...),func_000F8F40(...),func_00110480(...),func_0011E3A0(...),func_0011DED0(...);
 float func_00131760(void);
-extern float D_001D29E0,D_001D29D8,D_001D2C00,D_001D27EC,D_001D28C0,D_001D27B0;
+extern float trail_dt,D_001D29D8,D_001D2C00,D_001D27EC,D_001D28C0,D_001D27B0;
 unsigned int u=999999999;
 int *p=0;
 __declspec(align(16)) char local[64];
@@ -324,22 +324,22 @@ if(param_2) {
 int x=p[1];
 
 switch(D_003080F4) { case 1: {
- double v=func_00131760()*D_001D29E0;
+ double v=func_00131760()*trail_dt;
  float *dest=(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+0);
  *dest=(float)(v+D_001D2C00);
  *(int *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+4)=0x3f800000;
- *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+8)=func_00131760()*D_001D29E0+D_001D28C0;
- *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+12)=(func_00131760()+D_001D27B0)*D_001D29E0;
+ *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+8)=func_00131760()*trail_dt+D_001D28C0;
+ *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+12)=(func_00131760()+D_001D27B0)*trail_dt;
  } break; case 2: case 10: 
  *(int *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+0)=0x3f800000;
- *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+4)=func_00131760()*D_001D29E0+D_001D29D8;
- *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+8)=func_00131760()*D_001D29E0+D_001D27EC;
- *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+12)=func_00131760()*D_001D2C00+D_001D29E0;
+ *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+4)=func_00131760()*trail_dt+D_001D29D8;
+ *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+8)=func_00131760()*trail_dt+D_001D27EC;
+ *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+12)=func_00131760()*D_001D2C00+trail_dt;
  break; default: 
  *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+0)=func_00131760()*D_001D2C00+D_001D27EC;
  *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+4)=func_00131760()*D_001D2C00+D_001D27EC;
  *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+8)=func_00131760()*D_001D2C00+D_001D27EC;
- *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+12)=func_00131760()*D_001D2C00+D_001D29E0;
+ *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+12)=func_00131760()*D_001D2C00+trail_dt;
  break; }
 }
 }

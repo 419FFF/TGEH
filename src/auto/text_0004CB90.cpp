@@ -293,7 +293,7 @@ void chase_enemy_update(int object)
   float *object_get_property(...);
   int func_000120B0(...);
   extern undefined4 D_001E461C;
-  extern float D_001D27B0, D_001D4270, D_001D27B8, D_001D29E0, D_001D29DC;
+  extern float D_001D27B0, D_001D4270, D_001D27B8, trail_dt, D_001D29DC;
   extern void (*D_002EAF80)(int *);
   extern int D_001D2AF8, D_001D5010, D_001D2910;
   int *enemy;
@@ -409,7 +409,7 @@ void chase_enemy_update(int object)
       float turn;
       target = angle_to_player(object);
       turn = func_00012070(enemy[CHASE_HEADING], *(undefined4 *)&target);
-      if (turn > D_001D29E0) {
+      if (turn > trail_dt) {
         *(float *)&enemy[CHASE_HEADING] = *(float *)&enemy[CHASE_HEADING] + 0.1f;
       } else if (turn < D_001D29DC) {
         *(float *)&enemy[CHASE_HEADING] = *(float *)&enemy[CHASE_HEADING] - 0.1f;

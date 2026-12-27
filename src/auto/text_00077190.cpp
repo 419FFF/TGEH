@@ -212,10 +212,10 @@ void _func_00077190(void)
         SET(d, b3, 7, 0);
         D_00313A78 = D_0031151A;
         D_00313A7A = D_0031151B;
-        extern const float D_001D29E0;
-        func_00100BC0(D_00313A78 * D_001D29E0);
-        func_00104050(D_00313A78 * D_001D29E0);
-        func_00100BE0(D_00313A7A * D_001D29E0);
+        extern const float trail_dt;
+        func_00100BC0(D_00313A78 * trail_dt);
+        func_00104050(D_00313A78 * trail_dt);
+        func_00100BE0(D_00313A7A * trail_dt);
         func_00136F90(D_00311515, D_00311516);
     }
     SET(e, b1, 2, 0);

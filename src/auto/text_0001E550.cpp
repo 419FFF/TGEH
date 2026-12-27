@@ -225,7 +225,7 @@ extern float D_001D2A2C;
 extern float D_001D31CC;
 extern float D_001D31C8;
 extern float D_001D31C4;
-extern float D_001D29E0;
+extern float trail_dt;
 extern float D_001D29DC;
 #pragma optimize("y", on)
 void func_0001EAC0(int p)

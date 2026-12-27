@@ -66,7 +66,7 @@ struct Racer {
 void func_000BC190(void)
 {
   extern int D_00314B2C, D_00313B54, D_003080AC, D_00314B34, D_00314348, D_0031434C, D_00314350, D_00314354;
-  extern float D_00314338, D_001D29E0;
+  extern float D_00314338, trail_dt;
   extern char D_001D93F4, D_001D93E8, D_001D93E0, D_001D93D8, D_001D93D4, D_001D93D0, D_001D93CC, D_001D93C8;
   int func_000A2560(...), func_0013E469(...);
   int func_001313C0(float);
@@ -76,7 +76,7 @@ void func_000BC190(void)
   char buf[256];
   if (D_00314B2C != 0 && D_00313B54 == 8 && D_003080AC != 2) {
     func_000A2560(0x3f99999a);
-    level = func_001313C0((float)((double)D_001D29E0 * D_00314338)) + 1;
+    level = func_001313C0((float)((double)trail_dt * D_00314338)) + 1;
     if (level > 7)
       level = 7;
     func_0013E469(buf, &D_001D93E8, get_localized_string(&D_001D93F4), level, 7);

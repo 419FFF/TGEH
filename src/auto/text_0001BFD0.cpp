@@ -82,7 +82,7 @@ static __forceinline float *func_0001BFD0_world(int node)
 static __forceinline void func_0001BFD0_update(char *o)
 {
   extern char D_001D2CA0, D_0000FFFF, D_001D2F14, D_001D28FC, D_001D2F04, D_001D2878;
-  extern float D_001D2F24, D_001E461C, D_001D27B8, D_001D29E0, D_001D27EC;
+  extern float D_001D2F24, D_001E461C, D_001D27B8, trail_dt, D_001D27EC;
   extern char *g_player;
   int func_00115100(int, void *);
   void func_0004F290(char *);
@@ -183,7 +183,7 @@ static __forceinline void func_0001BFD0_update(char *o)
         float f = func_00011D40(o);
         p = object_get_property(o, &D_001D28FC, 2);
         *p = *p - f;
-        if (*p <= D_001D29E0)
+        if (*p <= trail_dt)
           *(int *)s = 5;
         else
           func_000120B0(b, 1.0f, 1, 1);
@@ -381,7 +381,7 @@ static __forceinline void func_0001BFD0_update(char *o)
 void _func_0001BFD0(char *o)
 {
   extern char D_001D2CA0, D_0000FFFF, D_001D2F14, D_001D28FC, D_001D2F04, D_001D2878;
-  extern float D_001D2F24, D_001E461C, D_001D27B8, D_001D29E0, D_001D27EC;
+  extern float D_001D2F24, D_001E461C, D_001D27B8, trail_dt, D_001D27EC;
   extern char *g_player;
   int func_00115100(int, void *);
   void func_0004F290(char *);
@@ -482,7 +482,7 @@ void _func_0001BFD0(char *o)
         float f = func_00011D40(o);
         p = object_get_property(o, &D_001D28FC, 2);
         *p = *p - f;
-        if (*p <= D_001D29E0)
+        if (*p <= trail_dt)
           *(int *)s = 5;
         else
           func_000120B0(b, 1.0f, 1, 1);
@@ -762,7 +762,7 @@ static __forceinline float *func_0001BFD0_world(int node)
 static __forceinline void func_0001BFD0_update(char *o)
 {
   extern char D_001D2CA0, D_0000FFFF, D_001D2F14, D_001D28FC, D_001D2F04, D_001D2878;
-  extern float D_001D2F24, D_001E461C, D_001D27B8, D_001D29E0, D_001D27EC;
+  extern float D_001D2F24, D_001E461C, D_001D27B8, trail_dt, D_001D27EC;
   extern char *g_player;
   int func_00115100(int, void *);
   void func_0004F290(char *);
@@ -864,7 +864,7 @@ static __forceinline void func_0001BFD0_update(char *o)
         float f = func_00011D40(o);
         p = object_get_property(o, &D_001D28FC, 2);
         *p = *p - f;
-        if (*p <= D_001D29E0)
+        if (*p <= trail_dt)
           *(int *)s = 5;
         else
           func_000120B0(b, 1.0f, 1, 1);

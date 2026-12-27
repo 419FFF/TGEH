@@ -223,7 +223,7 @@ void _func_00079590(int *param_1, undefined4 param_2)
   float func_00131760(...);
   float func_0012EA60(...);
   extern float D_001D27B0;
-  extern float D_001D29E0;
+  extern float trail_dt;
   extern float D_001D411C;
   unsigned int i;
   float f;
@@ -241,7 +241,7 @@ void _func_00079590(int *param_1, undefined4 param_2)
     *(float *)(*(int *)(*param_1 + 4) + 4 + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + 4 + i) * 2;
     *(float *)(*(int *)(*param_1 + 4) + 8 + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + 8 + i) * 2;
   }
-#define NEG(o) *(float *)(*(int *)(*param_1 + 0xc) + (o)) = (float)-((double)*(float *)(*(int *)(*param_1 + 4) + (o)) * D_001D29E0)
+#define NEG(o) *(float *)(*(int *)(*param_1 + 0xc) + (o)) = (float)-((double)*(float *)(*(int *)(*param_1 + 4) + (o)) * trail_dt)
 #define ONE(o) *(undefined4 *)(*(int *)(*param_1 + 0xc) + (o)) = 0x3f800000
   NEG(0); ONE(4); NEG(8);
   NEG(0xc); ONE(0x10); NEG(0x14);

@@ -41,7 +41,7 @@ void func_00077F50(void)
   extern char D_001D64AC[], D_001D64A0[], D_001D6488[], D_001D6468[], D_001D6448[], D_001D6428[], D_001D6408[], D_001D63E8[], D_001D5238[], D_001D63D4[], D_001D63C4[], D_001D63B0[], D_001D63A8[], D_001D639C[];
   extern char D_001D6394[], D_001D638C[], D_001D6378[], D_001D6368[], D_001D6358[], D_001D6348[], D_001D6338[], D_001D6328[], D_001D6318[], D_001D6304[], D_001D29C7[], D_001D62F4[], D_001D62E8[], D_001D62D4[], D_001D62C0[];
   extern short D_00313A78;
-  extern float D_001D29E0, D_001D2E24, D_001D2E1C, D_001D290C, D_001D27B0, D_001D2A2C;
+  extern float trail_dt, D_001D2E24, D_001D2E1C, D_001D290C, D_001D27B0, D_001D2A2C;
   extern char D_002FA5B4, D_002FA51C, D_002FA57C;
   extern int D_002FA4FC, D_003291E0, D_002FA53C, D_002FA554, D_002FA37C, D_002FA590, D_002FA578, D_002FA54C, D_002FA3D0, D_002FA504, D_002FA594, D_002FA5A0, D_002FA56C;
   extern float D_002FA5A4, D_002FA508, D_002FA50C, D_002FA510, D_002FA514, D_002FA4F8;
@@ -62,7 +62,7 @@ void func_00077F50(void)
 
   func_00103FA0();
   func_00103FB0(D_001D64AC, 1, 0);
-  func_00104050((float)D_00313A78 * D_001D29E0);
+  func_00104050((float)D_00313A78 * trail_dt);
   D_002FA5B4 = 0;
   D_002FA4FC = 0;
   func_000716C0();
@@ -181,7 +181,7 @@ void func_00078540(int *p, int q)
   float func_00131230(float);
   float func_00131250(float);
   extern float D_001D27AC, D_001D4270, D_001D31C8, D_001D27D4, D_001D2808, D_001D27B0, D_001D2A14;
-  extern float D_001D29E0, D_001D29D8, D_001D27EC, D_001D2C00;
+  extern float trail_dt, D_001D29D8, D_001D27EC, D_001D2C00;
   unsigned int i;
 
   *p = func_0011CD40(15, 10, 1, 5, 1);
@@ -197,8 +197,8 @@ void func_00078540(int *p, int q)
     *(unsigned int *)(*(int *)(*p + 12) + i + 8) = 0x40800000;
   }
   *(unsigned int *)(*(int *)(*p + 20)) = 0x3f800000;
-  *(float *)(*(int *)(*p + 20) + 4) = func_00131760() * D_001D29E0 + D_001D29D8;
-  *(float *)(*(int *)(*p + 20) + 8) = func_00131760() * D_001D29E0 + D_001D27EC;
+  *(float *)(*(int *)(*p + 20) + 4) = func_00131760() * trail_dt + D_001D29D8;
+  *(float *)(*(int *)(*p + 20) + 8) = func_00131760() * trail_dt + D_001D27EC;
   *(float *)(*(int *)(*p + 20) + 12) = (func_00131760() + D_001D27B0) * D_001D2C00;
   for (i = 0; i < 40; i += 8) {
     *(float *)(*(int *)(*p + 28) + i + 4) = (func_00131760() + D_001D27B0) * D_001D2A14;
@@ -233,7 +233,7 @@ void func_000787A0(void) {
     func_0011D0E0((int)&D_001D64BC);
 }
 
-void func_000787B0(int *p, int q){int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CF30(...); int func_0011CE50(int,float,float,float,float); int func_0011CFC0(int,float); float func_00131760(...); extern float D_001D54E4,D_001D2A14,D_001D3F8C,D_001D27B0,D_001D2808,D_001D29E0,D_001D27EC,D_001D2B64,D_001E461C,D_001D64CC,D_001D2B60; unsigned int i; float *c;
+void func_000787B0(int *p, int q){int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CF30(...); int func_0011CE50(int,float,float,float,float); int func_0011CFC0(int,float); float func_00131760(...); extern float D_001D54E4,D_001D2A14,D_001D3F8C,D_001D27B0,D_001D2808,trail_dt,D_001D27EC,D_001D2B64,D_001E461C,D_001D64CC,D_001D2B60; unsigned int i; float *c;
 *p=func_0011CD40(0x19,0x19,1,5,1);
 i=0; do{
 *(float *)(*(int *)(*p+4)+i)=func_00131760()*D_001D54E4-D_001D2A14;
@@ -250,8 +250,8 @@ i+=12;
 *(float *)(*(int *)(*p+12)+i-4)=f;
 }while(i<300);
 *(int *)(*(int *)(*p+20))=0x3f19999a;
-*(float *)(*(int *)(*p+20)+4)=func_00131760()*D_001D29E0+D_001D27EC;
-*(float *)(*(int *)(*p+20)+8)=(func_00131760()+D_001D27B0)*D_001D29E0;
+*(float *)(*(int *)(*p+20)+4)=func_00131760()*trail_dt+D_001D27EC;
+*(float *)(*(int *)(*p+20)+8)=(func_00131760()+D_001D27B0)*trail_dt;
 *(int *)(*(int *)(*p+20)+12)=0x3f800000;
 i=0; do{
 *(float *)(*(int *)(*p+28)+4+i)=(func_00131760()+D_001D27B0)*D_001D2B64;

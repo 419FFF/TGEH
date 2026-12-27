@@ -16,7 +16,7 @@ struct CameraScratch5E650 {
 };
 __declspec(align(16)) struct M5DE { int f[16]; };
 extern V3 D_002EEE58, D_002EEE94, g_cameraPosition;
-extern float D_002EEECC, D_002EEEDC, D_001D27B8, D_001D2E24, D_001D29E0;
+extern float D_002EEECC, D_002EEEDC, D_001D27B8, D_001D2E24, trail_dt;
 void func_0012E760(V3*);
 char func_00060700();
 char func_0005E1C0();
@@ -150,7 +150,7 @@ char func_0005E1C0()
     } else {
         D_002EEF29 = 1;
     }
-    if (func_00131210(a) > D_001D29E0 || func_00131210(b) > D_001D29E0) {
+    if (func_00131210(a) > trail_dt || func_00131210(b) > trail_dt) {
         D_002EEE8C = 0.0f;
         D_002EEE90 = 0.0f;
         D_002EEF29 = 0;
@@ -217,7 +217,7 @@ char func_0005E4B0()
             if (!func_00060C20(&g_cameraPosition, p, 0))
                 g_cameraPosition = probe.v;
         }
-        D_002EEEDC = D_002EEEDC - D_001D29E0;
+        D_002EEEDC = D_002EEEDC - trail_dt;
         if (D_002EEEDC < D_001D27B8) {
             D_002EEEDC = 0.0f;
             func_0012E760(&D_002EEE58);

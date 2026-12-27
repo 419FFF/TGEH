@@ -23,7 +23,7 @@ static __forceinline void ClampEase(float &v) {
 }
 
 #pragma optimize("ya", on)
-extern float D_001D27B0, D_00329234, D_002F7790, D_002F7788, D_001D4210, D_002F77A4, D_002F7780, D_001D5724, D_001D29E0, D_001D27B8;
+extern float D_001D27B0, D_00329234, D_002F7790, D_002F7788, D_001D4210, D_002F77A4, D_002F7780, D_001D5724, trail_dt, D_001D27B8;
 void func_00066C20(void)
 {
   int func_0011BDD0(int, int);
