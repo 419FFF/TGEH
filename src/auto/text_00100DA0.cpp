@@ -338,6 +338,9 @@ void func_001019D0(int param_1)
   return;
 }
 
+// Ambient sound scheduler, called once per frame. Counts ambient_tick up and, when the
+// current state's timer has run out, moves to ambient_next_state and plays one of its sounds
+// (picked by a random value); the state machine stops while the game is in mode 2.
 void _func_00101430(void)
 {
     extern int D_003080AC, ambient_tick, ambient_state, ambient_next_tick, ambient_next_state, D_00307CFC;
