@@ -436,12 +436,12 @@ void func_000C7D20(void)
   extern undefined D_001D9C38;
   extern undefined4 D_0031609C;
   extern undefined D_001D97BC;
-  extern undefined D_00316098;
+  extern undefined plasma_inited;
 
   func_00110330(*(undefined4 *)(find_object_by_name(&D_001D7918) + 0x2c), 0);
   D_00316050 = func_0011BF40(((undefined *)&D_001D9C38),0);
   D_0031609C = func_0011BF40(((undefined *)&D_001D97BC),0);
-  D_00316098 = 0;
+  plasma_inited = 0;
   return;
 }
 

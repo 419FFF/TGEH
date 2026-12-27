@@ -13,7 +13,7 @@ extern "C" void *memset(void*,int,unsigned);
 
 void plasma_init(void)
 {
-  extern char D_00316098;
+  extern char plasma_inited;
   extern char D_001D9C38[];
   extern char D_001D9C28;
   extern int D_00316058[];
@@ -25,7 +25,7 @@ void plasma_init(void)
   PlasmaVertex *v;
   int i, j;
 
-  if (!D_00316098) {
+  if (!plasma_inited) {
     memset(desc, 0, sizeof(desc));
     desc[0x3a] = 0;
     desc[0x39] = 12;
@@ -57,7 +57,7 @@ void plasma_init(void)
         v->a = 0xff;
       }
     }
-    D_00316098 = 1;
+    plasma_inited = 1;
   }
 }
 
@@ -89,13 +89,13 @@ void func_000C3760(char param_1)
 
 void func_000C3830(void)
 {
-  extern char D_00316098;
+  extern char plasma_inited;
   extern int *D_00316058[];
   int func_00110420(...);
   int func_00110760(...);
   int **pp;
 
-  if (D_00316098) {
+  if (plasma_inited) {
     pp = D_00316058;
     do {
       if (((int *volatile *)*pp)[11] != 0) {
@@ -103,7 +103,7 @@ void func_000C3830(void)
       }
       func_00110760(*pp);
       pp++;
-    } while ((int)pp < (int)&D_00316098);
+    } while ((int)pp < (int)&plasma_inited);
   }
-  D_00316098 = 0;
+  plasma_inited = 0;
 }
