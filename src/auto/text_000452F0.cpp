@@ -454,7 +454,10 @@ void func_000621F0_standin(float *normal)
     func_000459C0(normal, D_002EF464);
 }
 
-int func_00045F80(char *param_1, int param_2)
+// Plans a path for a unit to the nearest walkable cell to target_pos (a world position) and stores the
+// unit's position and waypoints (count at +0x5c8, buffer at +0x118). Returns 0 on success, 1 if target_pos
+// is off the grid, 2 if there is no reachable cell or the path is too short, 3 if the unit is inactive.
+int func_00045F80(char *unit, float *target_pos)
 {
   struct Cell2 { int x, y; };
   struct Flt2 { float x, y; };
@@ -467,66 +470,66 @@ int func_00045F80(char *param_1, int param_2)
   int func_00026F50(...);
   int func_00026EA0(...);
   Cell2 best;
-  int tile, idx, i, row, col, count;
-  unsigned char *p;
-  float bestd;
+  int tile, best_index, i, row, col, path_len;
+  unsigned char *cell_flags;
+  float best_dist;
 
-  if (!*param_1)
+  if (!*unit)
     return 3;
-  tile = func_00106830(*(int *)(param_1 + 8), param_2);
+  tile = func_00106830(*(int *)(unit + 8), target_pos);
   if (tile != -1) {
-    Cell2 pt;
-    Cell2 dst;
+    Cell2 from_cell;
+    Cell2 target_cell;
     {
-      Cell2 &ref = dst;
-      func_00106080(*(int *)(*(int *)(param_1 + 8) + 0x68), tile, &ref);
-      pt.x = ref.x - *(int *)(param_1 + 0x18);
-      (&pt.x)[1] = ref.y - *(int *)(param_1 + 0x1c);
+      Cell2 &ref = target_cell;
+      func_00106080(*(int *)(*(int *)(unit + 8) + 0x68), tile, &ref);
+      from_cell.x = ref.x - *(int *)(unit + 0x18);
+      (&from_cell.x)[1] = ref.y - *(int *)(unit + 0x1c);
     }
-    int v;
-    if (pt.x >= 0 && pt.x < *(int *)(param_1 + 0xc) && (v = pt.y, v >= 0) && v < *(int *)(param_1 + 0xc)) {
-      func_00106070(*(int *)(param_1 + 0xc), &pt);
+    int py;
+    if (from_cell.x >= 0 && from_cell.x < *(int *)(unit + 0xc) && (py = from_cell.y, py >= 0) && py < *(int *)(unit + 0xc)) {
+      func_00106070(*(int *)(unit + 0xc), &from_cell);
       i = 0;
-      bestd = 0.0f;
-      idx = -1;
-      p = *(unsigned char **)(*(int *)(param_1 + 0x28) + 4);
-      for (row = 0; row != *(int *)(param_1 + 0xc); row++) {
-        for (col = 0; col != *(int *)(param_1 + 0xc); col++) {
-          if ((p[2] & 0x50) == 0x50) {
-            Flt2 a, b;
-            a.x = (float)pt.x;
-            a.y = (float)pt.y;
-            b.x = (float)col;
-            b.y = (float)row;
-            float d = func_0012E840(&a, &b);
-            if (d > bestd) {
-              bestd = d;
-              idx = i;
+      best_dist = 0.0f;
+      best_index = -1;
+      cell_flags = *(unsigned char **)(*(int *)(unit + 0x28) + 4);
+      for (row = 0; row != *(int *)(unit + 0xc); row++) {
+        for (col = 0; col != *(int *)(unit + 0xc); col++) {
+          if ((cell_flags[2] & 0x50) == 0x50) {
+            Flt2 from, to;
+            from.x = (float)from_cell.x;
+            from.y = (float)from_cell.y;
+            to.x = (float)col;
+            to.y = (float)row;
+            float dist = func_0012E840(&from, &to);
+            if (dist > best_dist) {
+              best_dist = dist;
+              best_index = i;
               best.x = col;
               best.y = row;
             }
           }
           i++;
-          p += 4;
+          cell_flags += 4;
         }
       }
-      if (idx == -1)
+      if (best_index == -1)
         return 2;
       Flt3 out;
-      dst.x = *(int *)(param_1 + 0x18) + best.x;
-      dst.y = *(int *)(param_1 + 0x1c) + best.y;
-      func_00105F20(*(int *)(param_1 + 8), func_00106070(*(int *)(*(int *)(param_1 + 8) + 0x68), &dst), &out);
-      out.x += *(float *)(*(int *)(param_1 + 8) + 0xb0);
-      out.z = out.y + *(float *)(*(int *)(param_1 + 8) + 0xb8);
+      target_cell.x = *(int *)(unit + 0x18) + best.x;
+      target_cell.y = *(int *)(unit + 0x1c) + best.y;
+      func_00105F20(*(int *)(unit + 8), func_00106070(*(int *)(*(int *)(unit + 8) + 0x68), &target_cell), &out);
+      out.x += *(float *)(*(int *)(unit + 8) + 0xb0);
+      out.z = out.y + *(float *)(*(int *)(unit + 8) + 0xb8);
       out.y = 0.0f;
-      Flt3 *pos = (Flt3 *)(param_1 + 0x5d4);
-      pos->x = out.x;
-      pos->y = out.y;
-      pos->z = out.z;
-      count = func_00026F50(*(int *)(param_1 + 0x28), idx, param_1 + 0x118, 300);
-      if (count < 3)
+      Flt3 *position = (Flt3 *)(unit + 0x5d4);
+      position->x = out.x;
+      position->y = out.y;
+      position->z = out.z;
+      path_len = func_00026F50(*(int *)(unit + 0x28), best_index, (unsigned int *)(unit + 0x118), 300);
+      if (path_len < 3)
         return 2;
-      *(int *)(param_1 + 0x5c8) = func_00026EA0(*(int *)(param_1 + 0x28), param_1 + 0x118, count);
+      *(int *)(unit + 0x5c8) = func_00026EA0(*(int *)(unit + 0x28), unit + 0x118, path_len);
       return 0;
     }
   }
