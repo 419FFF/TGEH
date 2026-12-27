@@ -562138,6 +562138,7 @@
   "func_0005EB20": "camera_update",
   "func_0005FFD0": "span_visible_fraction",
   "func_00062B10": "camera_aim_update",
+  "func_000749F0": "save_menu_update",
   "func_0008FC60": "draw_marks",
   "func_00091510": "effect_start",
   "func_00094CB0": "trail_update_and_draw",

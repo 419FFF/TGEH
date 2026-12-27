@@ -175,7 +175,7 @@ void func_00073F90();
 void func_00074080();
 void func_00074760();
 void func_00074900();
-void func_000749F0();
+void save_menu_update();
 void func_00074EE0();
 void func_00075810();
 void func_000758F0();
@@ -319,7 +319,7 @@ void _func_00077190(void)
     SET(b, b1, -1, 0);
     SET(c, 0, -1, 0);
     SET(d, s2, 8, 0);
-    SET(e, s1, 17, func_000749F0);
+    SET(e, s1, 17, save_menu_update);
     SET(f, 0, 8, 0);
     D_002FA3C0 = func_00073260(&a, &b, &c, &d, &e, &f, 0, 0, 0);
 

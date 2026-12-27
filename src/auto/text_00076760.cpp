@@ -385,7 +385,7 @@ void func_00073F90();
 void func_00074080();
 void func_00074760();
 void func_00074900();
-void func_000749F0();
+void save_menu_update();
 void func_00074EE0();
 void func_00075810();
 void func_000758F0();

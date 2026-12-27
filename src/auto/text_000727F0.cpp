@@ -1075,7 +1075,7 @@ void func_00074900(int param_1)
     D_00313A70 = *(unsigned char *)(D_002FA588 * 0x106c + 0x105c + (int)D_00313BAC);
 }
 
-void func_000749F0(int param_1)
+void save_menu_update(int param_1)
 {
   extern unsigned char D_002FA5B8;
   extern unsigned char D_002FA5B9;
