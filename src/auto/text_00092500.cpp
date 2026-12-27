@@ -329,7 +329,7 @@ void func_000930A0(void) {
     func_0011D0E0((int)&D_001D2F30);
 }
 
-void func_000930B0(int *p, int q)
+void func_000930B0(int *out, int emitter)
 {
   struct Vec3 { float x, y, z; };
   struct Vec4 { float x, y, z, w; };
@@ -346,8 +346,12 @@ void func_000930B0(int *p, int q)
   float func_00131760(...);
   float func_0012EA60(...);
   extern char D_00306E52;
-  Particles **data = (Particles **)p;
+  Particles **data = (Particles **)out;
   unsigned int i;
+
+  /* Builds one particle emitter: 50 particles scattered in a cube of
+     side 50 with random velocities, 4 colors, the 4 size and UV
+     pairs, then sets up the emitter's state. */
   *data = mesh_alloc(50, 50, 4, 4, 1);
   for (i = 0; i < 50; i++) {
     (*data)->pos[i].x = func_00131760() * 2.0f - 1.0f;
@@ -381,14 +385,14 @@ void func_000930B0(int *p, int q)
   (*data)->uv[1] = 0.0f;
   (*data)->uv[2] = 1.0f;
   (*data)->uv[3] = 1.0f;
-  func_0011CDF0(q);
-  func_0011CE20(q, 0);
-  func_0011CE10(q, 0);
-  func_0011CE30(q, 0x42480000, 0x42c80000);
-  func_0011CE50(q, 0, 0, 0, 0);
-  func_0011CF30(q, 0xc20c0000, 0xc20c0000);
-  func_0011CFC0(q, 0x461c4000);
-  func_0011CF90(q, 0, 0, 0x42c80000, 0);
+  func_0011CDF0(emitter);
+  func_0011CE20(emitter, 0);
+  func_0011CE10(emitter, 0);
+  func_0011CE30(emitter, 0x42480000, 0x42c80000);
+  func_0011CE50(emitter, 0, 0, 0, 0);
+  func_0011CF30(emitter, 0xc20c0000, 0xc20c0000);
+  func_0011CFC0(emitter, 0x461c4000);
+  func_0011CF90(emitter, 0, 0, 0x42c80000, 0);
   D_00306E52 = 0;
 }
 
