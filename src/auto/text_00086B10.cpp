@@ -142,7 +142,7 @@ void func_00086EB0(void) {
     func_0011D0E0((int)&D_001D6C0C);
 }
 
-void func_00086EC0(int *p,int other) {
+void Banner_InitMesh(int *p,int other) {
  int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
  float func_00131760(...),func_0012EA60(...);
  extern float D_001D27EC,D_001D5444,D_001D4270,D_001D2BB4,D_001D313C,D_001D2E24;
@@ -179,11 +179,11 @@ void _func_000872B0(void)
   int _func_0011D270(...);
   int _func_0011D290(...);
   int _func_0011D2B0(...);
-  int _func_00086EC0(...);
+  int Banner_InitMesh(...);
   int _func_0007FC90(...);
   int _func_00085E20(...);
   int _func_000688D0(...);
-  _func_0011D000(&_D_001D6C18, _func_00086EC0);
+  _func_0011D000(&_D_001D6C18, Banner_InitMesh);
   _func_0011D270(&_D_001D6C18, _func_0007FC90);
   _func_0011D290(&_D_001D6C18, _func_00085E20);
   _func_0011D2B0(&_D_001D6C18, _func_000688D0);
