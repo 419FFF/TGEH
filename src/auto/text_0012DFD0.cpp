@@ -1295,41 +1295,46 @@ void _func_001309B0(float *m, float *a, float *b)
   m[15] = 1.0f;
 }
 
+/*
+ * Rotates the 4x4 matrix m by angle radians about the axis through pivot in
+ * direction axis (Rodrigues' formula): builds the rotation matrix t, then
+ * multiplies it into m after moving the pivot to the origin.
+ */
 void MatrixRotateAboutAxis(float *m, float *axis, float *pivot, float angle)
 {
   float Cos(float);
   float Sin(float);
   float Vec3Normalize(float *, float *);
-  void MatrixStore(float *, float *);
+  void func_00011CB0(float *, float *);
   void MatrixScale(float *, float);
   void __stdcall func_0010F29B(float *, float *, float *);
-  float c = Cos(angle);
-  float s = Sin(angle);
+  float cosine = Cos(angle);
+  float sine = Sin(angle);
   float n[3];
   __declspec(align(16)) float t[4][4];
-  __declspec(align(16)) float u[4][4];
-  __declspec(align(16)) float a[4][4];
+  __declspec(align(16)) float ident[4][4];
+  __declspec(align(16)) float outer[4][4];
   {
-  __declspec(align(16)) float r[4][4];
-  a[3][2] = 0.0f; a[3][1] = 0.0f; a[3][0] = 0.0f; a[2][3] = 0.0f; a[1][3] = 0.0f; a[0][3] = 0.0f; a[3][3] = 1.0f;
-  r[3][2] = 0.0f; r[3][1] = 0.0f; r[3][0] = 0.0f; r[2][3] = 0.0f; r[1][3] = 0.0f; r[0][3] = 0.0f; r[3][3] = 1.0f;
+  __declspec(align(16)) float cross[4][4];
+  outer[3][2] = 0.0f; outer[3][1] = 0.0f; outer[3][0] = 0.0f; outer[2][3] = 0.0f; outer[1][3] = 0.0f; outer[0][3] = 0.0f; outer[3][3] = 1.0f;
+  cross[3][2] = 0.0f; cross[3][1] = 0.0f; cross[3][0] = 0.0f; cross[2][3] = 0.0f; cross[1][3] = 0.0f; cross[0][3] = 0.0f; cross[3][3] = 1.0f;
   Vec3Normalize(n, axis);
-  a[0][0] = n[0] * n[0]; a[1][0] = n[1] * n[0]; a[2][0] = n[2] * n[0];
-  a[0][1] = n[1] * n[0]; a[1][1] = n[1] * n[1]; a[2][1] = n[2] * n[1];
-  a[0][2] = n[2] * n[0]; a[1][2] = n[2] * n[1]; a[2][2] = n[2] * n[2];
-  r[0][0] = 0.0f; r[1][0] = n[2]; r[2][0] = -n[1];
-  r[0][1] = -n[2]; r[1][1] = 0.0f; r[2][1] = n[0];
-  r[0][2] = n[1]; r[1][2] = -n[0]; r[2][2] = 0.0f;
-  MatrixStore((float *)t, (float *)a);
-  u[3][2] = 0.0f; u[3][1] = 0.0f; u[3][0] = 0.0f; u[2][3] = 0.0f; u[2][1] = 0.0f; u[2][0] = 0.0f;
-  u[1][3] = 0.0f; u[1][2] = 0.0f; u[1][0] = 0.0f; u[0][3] = 0.0f; u[0][2] = 0.0f; u[0][1] = 0.0f;
-  u[3][3] = 1.0f; u[2][2] = 1.0f; u[1][1] = 1.0f; u[0][0] = 1.0f;
-  MatrixScale((float *)a, -1.0f);
-  MatrixAdd((float *)u, (float *)a);
-  MatrixScale((float *)u, c);
-  MatrixAdd((float *)t, (float *)u);
-  MatrixScale((float *)r, s);
-  MatrixAdd((float *)t, (float *)r);
+  outer[0][0] = n[0] * n[0]; outer[1][0] = n[1] * n[0]; outer[2][0] = n[2] * n[0];
+  outer[0][1] = n[1] * n[0]; outer[1][1] = n[1] * n[1]; outer[2][1] = n[2] * n[1];
+  outer[0][2] = n[2] * n[0]; outer[1][2] = n[2] * n[1]; outer[2][2] = n[2] * n[2];
+  cross[0][0] = 0.0f; cross[1][0] = n[2]; cross[2][0] = -n[1];
+  cross[0][1] = -n[2]; cross[1][1] = 0.0f; cross[2][1] = n[0];
+  cross[0][2] = n[1]; cross[1][2] = -n[0]; cross[2][2] = 0.0f;
+  func_00011CB0((float *)t, (float *)outer);
+  ident[3][2] = 0.0f; ident[3][1] = 0.0f; ident[3][0] = 0.0f; ident[2][3] = 0.0f; ident[2][1] = 0.0f; ident[2][0] = 0.0f;
+  ident[1][3] = 0.0f; ident[1][2] = 0.0f; ident[1][0] = 0.0f; ident[0][3] = 0.0f; ident[0][2] = 0.0f; ident[0][1] = 0.0f;
+  ident[3][3] = 1.0f; ident[2][2] = 1.0f; ident[1][1] = 1.0f; ident[0][0] = 1.0f;
+  MatrixScale((float *)outer, -1.0f);
+  MatrixAdd((float *)ident, (float *)outer);
+  MatrixScale((float *)ident, cosine);
+  MatrixAdd((float *)t, (float *)ident);
+  MatrixScale((float *)cross, sine);
+  MatrixAdd((float *)t, (float *)cross);
   }
   m[12] -= pivot[0]; m[13] -= pivot[1]; m[14] -= pivot[2];
   MatrixMultiplyInPlace((undefined4 *)m, (undefined4 *)t);
