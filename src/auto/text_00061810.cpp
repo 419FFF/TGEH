@@ -114,7 +114,8 @@ char _func_00061B20(void)
   return r;
 }
 #pragma optimize("a", off)
-void func_00061CA0(float *p1, float *p2, float *p3, float *p4, float *p5, float *p6)
+/* Resets the camera: its default rotation and pivot, the target point (the player's position plus the camera's offset), and the eye point, which is lifted by 60 units and pushed forward along the player's heading. Flips the previous rotation to the shorter way round when it is opposite to the new one, then stamps the game time. */
+void func_00061CA0(float *rot, float *pivot, float *prev_rot, float *target, float *eye, float *new_rot)
 {
   extern float D_002EEF08[4], D_002EEE70[4], D_002EEE94[4];
   extern int D_00313B60, D_002EED64;
@@ -122,40 +123,40 @@ void func_00061CA0(float *p1, float *p2, float *p3, float *p4, float *p5, float 
   int func_00110060(...);
   int func_00130F00(...);
   __declspec(align(16)) float m[16];
-  p1[0] = D_002EEF08[0];
-  p1[1] = D_002EEF08[1];
-  p1[2] = D_002EEF08[2];
-  p1[3] = D_002EEF08[3];
-  p2[0] = D_002EEE70[0];
-  p2[1] = D_002EEE70[1];
-  p2[2] = D_002EEE70[2];
-  p2[3] = D_002EEE70[3];
-  if (p3 != 0 && p6 != 0) {
+  rot[0] = D_002EEF08[0];
+  rot[1] = D_002EEF08[1];
+  rot[2] = D_002EEF08[2];
+  rot[3] = D_002EEF08[3];
+  pivot[0] = D_002EEE70[0];
+  pivot[1] = D_002EEE70[1];
+  pivot[2] = D_002EEE70[2];
+  pivot[3] = D_002EEE70[3];
+  if (prev_rot != 0 && new_rot != 0) {
     func_00110060(D_00313B60, m);
-    func_00130F00(p3, m);
+    func_00130F00(prev_rot, m);
   }
   func_00110060(*(int *)(D_002EED64 + 0x2c), m);
-  p4[0] = D_002EEE94[0];
-  p4[1] = D_002EEE94[1];
-  p4[2] = D_002EEE94[2];
-  p4[3] = D_002EEE94[3];
-  p5[0] += m[8] * 5.0f;
-  p5[1] = p5[1] + m[9] * 5.0f - 60.0f;
-  p5[2] += m[10] * 5.0f;
-  p5[0] = p4[0];
-  p5[1] = p4[1];
-  p5[2] = p4[2];
-  p5[3] = p4[3];
-  p5[0] += m[8];
-  p5[1] += m[9];
-  p5[2] += m[10];
-  if (p3 != 0 && p6 != 0) {
-    func_00130F00(p6, m);
-    if (p3[0] * p6[0] + p3[1] * p6[1] + p3[2] * p6[2] + p3[3] * p6[3] < 0.0f) {
-      p3[0] = -p3[0];
-      p3[1] = -p3[1];
-      p3[2] = -p3[2];
-      p3[3] = -p3[3];
+  target[0] = D_002EEE94[0];
+  target[1] = D_002EEE94[1];
+  target[2] = D_002EEE94[2];
+  target[3] = D_002EEE94[3];
+  eye[0] += m[8] * 5.0f;
+  eye[1] = eye[1] + m[9] * 5.0f - 60.0f;
+  eye[2] += m[10] * 5.0f;
+  eye[0] = target[0];
+  eye[1] = target[1];
+  eye[2] = target[2];
+  eye[3] = target[3];
+  eye[0] += m[8];
+  eye[1] += m[9];
+  eye[2] += m[10];
+  if (prev_rot != 0 && new_rot != 0) {
+    func_00130F00(new_rot, m);
+    if (prev_rot[0] * new_rot[0] + prev_rot[1] * new_rot[1] + prev_rot[2] * new_rot[2] + prev_rot[3] * new_rot[3] < 0.0f) {
+      prev_rot[0] = -prev_rot[0];
+      prev_rot[1] = -prev_rot[1];
+      prev_rot[2] = -prev_rot[2];
+      prev_rot[3] = -prev_rot[3];
     }
   }
   D_002EF4D8 = g_game_time;
