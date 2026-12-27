@@ -208,7 +208,7 @@ void func_0009A9C0(void)
   extern char D_001D3758, D_001D37EC, D_001D72D8;
   extern unsigned int D_00307DC8, D_001E4618;
   extern float D_001D27B0, D_001D290C, g_game_time;
-  int func_000ECF20(...);
+  int Level_Load(...);
   int func_000679B0(...);
   bool func_00061610(...);
   float *object_get_property(...);
@@ -263,7 +263,7 @@ void func_0009A9C0(void)
         D_00308152 = true;
       }
     } else if (D_00308152) {
-      func_000ECF20(&D_001D72D8);
+      Level_Load(&D_001D72D8);
       func_000679B0(1);
       D_00308152 = false;
     }

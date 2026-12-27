@@ -346,9 +346,9 @@ unsigned char func_000FD170(int a, int *p)
 {
     extern int D_003080AC;
     extern char D_00307CC8[];
-    void func_000ECF20(char *);
+    void Level_Load(char *);
     if (D_003080AC == 1) {
-        func_000ECF20(**(char ***)(p + 1));
+        Level_Load(**(char ***)(p + 1));
         return 1;
     }
     char *src = **(char ***)(p + 1);

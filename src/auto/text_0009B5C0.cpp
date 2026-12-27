@@ -141,7 +141,7 @@ void func_0009B5C0(int param_1)
   int func_0006F3F0(...);
   int func_000AF480(...);
   int func_001170B0(...);
-  int func_000ECF20(...);
+  int Level_Load(...);
   int func_0013B3F0(...);
   int func_00116A90(...);
   int func_00116FB0(...);
@@ -347,7 +347,7 @@ void func_0009B5C0(int param_1)
   door_settle_time = 0.0f;
   D_00307DF4 = 0.0f;
   if (D_00307CC8)
-    func_000ECF20(&D_00307CC8);
+    Level_Load(&D_00307CC8);
   func_0013B3F0(D_00313B00, D_001E46B4 * D_00307D64 / D_001E4618 + 1);
   D_00307DFC = 1.0f;
   func_000688D0(((Timer *)D_00326880)->offset + ((Timer *)D_00326880)->base - 0x186a0, 0x7fffffff, D_001D72A0, 0x4e1);

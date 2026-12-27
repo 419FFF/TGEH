@@ -455,7 +455,7 @@ void func_000A7030(void)
 {
   extern int D_00312C40, D_00312C44, D_00312B08;
   extern char D_001D76B0[], D_001D76A8[], D_001D76A4[], D_001D7698[], D_001D7688[], D_001D7678[], D_001D7668[], D_001D7660[], D_001D572C[];
-  void func_000ECF20(char *);
+  void Level_Load(char *);
   void func_00120B80(float *, int);
   int get_localized_string(char *);
   void func_000727F0(void);
@@ -475,17 +475,17 @@ void func_000A7030(void)
     func_000A6F80(D_00312C44);
     return;
   case 1:
-    func_000ECF20(D_001D76B0);
+    Level_Load(D_001D76B0);
     D_00312C44 = 2;
     func_000A6F80(D_00312C44);
     return;
   case 2:
-    func_000ECF20(D_001D76A8);
+    Level_Load(D_001D76A8);
     D_00312C44 = 3;
     func_000A6F80(D_00312C44);
     return;
   case 5:
-    func_000ECF20(D_001D76A4);
+    Level_Load(D_001D76A4);
     D_00312C44 = 9;
     func_000A6F80(D_00312C44);
     return;
@@ -639,7 +639,7 @@ void func_000A75D0(void)
   extern float D_00312C48;
   void func_000688D0(void);
   u64 func_0013B380(int *);
-  void func_000ECF20(char *);
+  void Level_Load(char *);
   void func_00131780(char *, char *);
   void func_00100790(undefined4);
   void func_00116780(unsigned char);
@@ -651,7 +651,7 @@ void func_000A75D0(void)
   int func_000AFB90(char *);
   void func_00105BE0(void);
 
-  func_000ECF20(D_001D7894);
+  Level_Load(D_001D7894);
   func_000688D0();
   func_00131780(D_001D5CC4, D_001D29C7);
   func_000688D0();

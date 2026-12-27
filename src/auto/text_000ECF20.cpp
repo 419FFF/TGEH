@@ -3,7 +3,7 @@
 #include "ghidra.h"
 #include <string.h>
 
-void func_000ECF20(char *name)
+void Level_Load(char *name)
 {
   extern int D_001E599C, D_00313B54, D_00311520, D_0032459C, D_00313B6C, D_00313A94, D_00307D08;
   extern char D_001DC980[], D_001DC97C[], D_001D76A4[], D_001DC974[], D_001DC96C[], D_001DC964[], D_001DC95C[], D_001DC954[];
