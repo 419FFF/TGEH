@@ -111,7 +111,9 @@ void _func_000BF2B0(void)
   _func_00116820();
   _ReadWriteBarrier();
 }
-int func_000BF580(int param_1, float param_2)
+// Turns the actor at param_1 to face the player, by at most max_turn radians this step, and
+// points its model along the new heading. Returns 1 when it already faces the player.
+int func_000BF580(int param_1, float max_turn)
 {
   struct Vec {
     float x, y, z;
@@ -150,11 +152,11 @@ int func_000BF580(int param_1, float param_2)
   r = angle_from_xz(d.x, d.z);
   s = func_00012070(state->angle, r);
   Object *obj;
-  if (s > param_2) {
-    state->angle += param_2;
+  if (s > max_turn) {
+    state->angle += max_turn;
     obj = (Object *)D_00314D90;
-  } else if (s < -param_2) {
-    state->angle -= param_2;
+  } else if (s < -max_turn) {
+    state->angle -= max_turn;
     obj = (Object *)D_00314D90;
   } else {
     state->angle = r;
@@ -167,7 +169,7 @@ int func_000BF580(int param_1, float param_2)
   p.y = 0.0f;
   func_000475E0(target.mat, &p, &state->pos, state->angle, &up);
   func_001105E0(obj->model, target.mat, 0);
-  if (fabs_f(s) < param_2) {
+  if (fabs_f(s) < max_turn) {
     return 1;
   }
   return 0;
