@@ -34,7 +34,7 @@ extern int D_00316180;
 void _func_000C8C20(void)
 {
     extern float g_anim_timer, D_001E461C;
-    extern int D_0031691C;
+    extern int g_anim_obj;
     extern char D_00316924;
     extern char D_001DA85C;
     float func_00131760(...);
@@ -71,21 +71,21 @@ void _func_000C8C20(void)
         res.m[12] = pos.x;
         res.m[13] = pos.y;
         res.m[14] = pos.z;
-        func_001105E0(*(int *)(D_0031691C + 0x2c), &res, 0);
+        func_001105E0(*(int *)(g_anim_obj + 0x2c), &res, 0);
         if (D_00316924) {
-            func_0009D280(D_0031691C);
-            func_00110000(*(int *)(D_0031691C + 0x2c));
-            func_00088A50(*(int *)(D_0031691C + 0x2c), 0x3f800000, 1);
+            func_0009D280(g_anim_obj);
+            func_00110000(*(int *)(g_anim_obj + 0x2c));
+            func_00088A50(*(int *)(g_anim_obj + 0x2c), 0x3f800000, 1);
             D_00316924 = 0;
         }
         if (g_anim_timer > 3.0f) {
             g_anim_timer = 0.0f;
-            object_activate(D_0031691C);
+            object_activate(g_anim_obj);
         }
     } else if (func_00131760() < 0.01f) {
         g_anim_timer = 0.001f;
         D_00316924 = 1;
-        sound_play(sound_find(D_0031691C, &D_001DA85C), 0);
+        sound_play(sound_find(g_anim_obj, &D_001DA85C), 0);
     }
 }
 

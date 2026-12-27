@@ -188,7 +188,7 @@ float func_000C8100(float x)
 void _func_000C8180(int param_1)
 {
   extern int D_00316930, D_00316214, D_00316258, D_003161C0, D_00316218;
-  extern GtObj *D_003161CC, *D_0031691C, *D_00316928, *D_0031692C;
+  extern GtObj *D_003161CC, *g_anim_obj, *D_00316928, *D_0031692C;
   extern GtPath *D_00316210;
   extern float D_003161D0[16];
   extern float D_003161C4, D_003161C8, D_0031621C, D_00316220, g_anim_timer;
@@ -275,8 +275,8 @@ void _func_000C8180(int param_1)
   }
   for (i = 0; i < 8; i++)
     ((SlotFlag *)D_00316854)[i].set = 0;
-  D_0031691C = find_object_by_name(D_001DA7A4);
-  object_activate(D_0031691C);
+  g_anim_obj = find_object_by_name(D_001DA7A4);
+  object_activate(g_anim_obj);
   g_anim_timer = 0.0f;
   D_00316924 = 0;
   D_00316928 = find_object_by_name(D_001DA794);

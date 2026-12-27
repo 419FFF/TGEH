@@ -173,7 +173,7 @@ void func_000C9340(int param_1)
 {
   struct Emitter { int id; char on; char pad5[0x1b]; int fade; int unk24[2]; };
   extern int D_003161C0;
-  extern int D_0031691C;
+  extern int g_anim_obj;
   extern float g_anim_timer;
   extern char D_001DA8C0;
   extern int D_003163F0[];
@@ -185,11 +185,11 @@ void func_000C9340(int param_1)
   int sound;
 
   if (D_003161C0 == 1) {
-    if (param_1 == D_0031691C) {
-      func_000C8530(D_0031691C, 0x32);
-      object_activate(D_0031691C);
+    if (param_1 == g_anim_obj) {
+      func_000C8530(g_anim_obj, 0x32);
+      object_activate(g_anim_obj);
       g_anim_timer = 0.0f;
-      sound = sound_find(D_0031691C, &D_001DA8C0);
+      sound = sound_find(g_anim_obj, &D_001DA8C0);
       sound_play(sound, 0);
       return;
     }
