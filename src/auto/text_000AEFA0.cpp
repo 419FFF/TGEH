@@ -225,6 +225,9 @@ void func_000AF540(void)
 }
 
 #pragma optimize("", on)
+// Runs the fade-out loop: each frame it draws the screen with a black overlay whose alpha
+// rises by 0.05, advances the animation and the timer, and holds frames to about 31 ms.
+// Ends when the overlay is opaque, then plays the closing sound.
 void func_000AF5D0(void)
 {
   extern undefined4 D_00313B00, D_00313950, D_0031394C, D_00313924;
@@ -241,19 +244,19 @@ void func_000AF5D0(void)
   void __stdcall func_00109D05(int);
   int func_0013B280(...);
   struct Material { int unk[9]; };
-  float fade = 0.0f;
-  float color[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
-  float start;
-  float elapsed;
+  float fade_alpha = 0.0f;
+  float overlay_color[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+  float frame_start;
+  float frame_ms;
   Material material;
 
   for (;;) {
-    func_00120B80(color, 0);
-    start = (float)func_0013B380(D_00313B00) / (float)D_001E46B4;
+    func_00120B80(overlay_color, 0);
+    frame_start = (float)func_0013B380(D_00313B00) / (float)D_001E46B4;
     {
       int *anim = (int *)(D_00313950 + 0xe0);
       int obj = func_0011BDD0(*anim, 0);
-      *(float *)(*(int *)(obj + 8) + 0xc) = (start - D_0031393C) * -0.096f;
+      *(float *)(*(int *)(obj + 8) + 0xc) = (frame_start - D_0031393C) * -0.096f;
       --*(short *)(*anim + 0x2a);
     }
     material = *(Material *)(D_0031392C + 0xe4);
@@ -274,17 +277,17 @@ void func_000AF5D0(void)
     func_0011F8D0(D_0031392C, &material);
     func_00120B60(D_0031394C, 0);
     if (D_00313940) {
-      color[3] = fade;
-      fade += 0.05f;
-      func_000AF3C0((int)color);
+      overlay_color[3] = fade_alpha;
+      fade_alpha += 0.05f;
+      func_000AF3C0((int)overlay_color);
     }
     func_000AF540();
     func_00120BA0();
-    if (fade >= 1.0f)
+    if (fade_alpha >= 1.0f)
       break;
-    elapsed = ((float)func_0013B380(D_00313B00) / (float)D_001E46B4 - start) * 1000.0f;
-    if (elapsed < 31.0f)
-      func_00109D05(31 - (int)elapsed);
+    frame_ms = ((float)func_0013B380(D_00313B00) / (float)D_001E46B4 - frame_start) * 1000.0f;
+    if (frame_ms < 31.0f)
+      func_00109D05(31 - (int)frame_ms);
   }
   func_0013B280(D_00313924, 1);
 }
