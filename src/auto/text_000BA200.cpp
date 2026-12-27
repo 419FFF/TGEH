@@ -223,7 +223,10 @@ void kart_physics_update(int index)
 }
 #pragma optimize("", on)
 
-void func_000BA7E0(int param_1)
+// Per-slot update of the two side effects: each slot is 0x1f0 bytes. Measures the distance from
+// the midpoint of the two end-points to the tracked objects and starts a side effect the frame
+// one of them comes within range, once per approach.
+void func_000BA7E0(int slot)
 {
   extern unsigned char D_0031453C, D_0031453E, D_0031453D, D_00314540;
   int func_00110060(...);
@@ -239,8 +242,8 @@ void func_000BA7E0(int param_1)
   int func_00103990(...);
   int func_00091F00(...);
   int effect_start(...);
-  char cVar1;
-  char cVar2;
+  char was_near_a;
+  char was_near_b;
   int i;
   float mid[3];
   __declspec(align(16)) float m1[16];
@@ -249,57 +252,57 @@ void func_000BA7E0(int param_1)
   __declspec(align(16)) float target[16];
   __declspec(align(16)) float base[16];
 
-  param_1 = param_1 * 0x1f0;
-  cVar1 = (&D_0031453C)[param_1];
-  cVar2 = (&D_0031453E)[param_1];
-  (&D_0031453C)[param_1] = 0;
-  (&D_0031453E)[param_1] = 0;
-  func_00110060(*(int *)(*(int *)(&D_0031444C + param_1) + 0x2c), m1);
-  func_00110060(*(int *)(*(int *)(&D_00314464 + param_1) + 0x2c), m2);
-  func_00110060(*(int *)(*(int *)(&D_0031444C + param_1) + 0x2c), base);
+  slot = slot * 0x1f0;
+  was_near_a = (&D_0031453C)[slot];
+  was_near_b = (&D_0031453E)[slot];
+  (&D_0031453C)[slot] = 0;
+  (&D_0031453E)[slot] = 0;
+  func_00110060(*(int *)(*(int *)(&D_0031444C + slot) + 0x2c), m1);
+  func_00110060(*(int *)(*(int *)(&D_00314464 + slot) + 0x2c), m2);
+  func_00110060(*(int *)(*(int *)(&D_0031444C + slot) + 0x2c), base);
   func_0012F120(rot);
   func_0012FCF0(rot, 0xbfc90fdb);
-  func_0012F250(&D_00314480 + param_1, rot, base);
-  func_00110060(*(int *)(*(int *)(&D_00314464 + param_1) + 0x2c), base);
+  func_0012F250(&D_00314480 + slot, rot, base);
+  func_00110060(*(int *)(*(int *)(&D_00314464 + slot) + 0x2c), base);
   func_0012F120(rot);
   func_0012FCF0(rot, 0x3fc90fdb);
-  func_0012F250(&D_003144C0 + param_1, rot, base);
+  func_0012F250(&D_003144C0 + slot, rot, base);
   mid[0] = (m1[12] + m2[12]) * D_001D27EC;
   mid[1] = (m1[13] + m2[13]) * D_001D27EC;
   mid[2] = (m1[14] + m2[14]) * D_001D27EC;
   for (i = 0; i < 3; i++) {
     if (D_00314B48[i - 3] != 0) {
       func_00110060(*(int *)(D_00314B48[i - 3] + 0x2c), target);
-      target[13] = *(float *)(&D_00314378 + param_1);
+      target[13] = *(float *)(&D_00314378 + slot);
       if (func_0012E7B0(&target[12], mid) < D_001D35FC) {
-        (&D_0031453C)[param_1] = 1;
+        (&D_0031453C)[slot] = 1;
       }
     }
     if (D_00314B48[i] != 0) {
       func_00110060(*(int *)(D_00314B48[i] + 0x2c), target);
-      target[13] = *(float *)(&D_00314378 + param_1);
+      target[13] = *(float *)(&D_00314378 + slot);
       if (func_0012E7B0(&target[12], mid) < D_001D35FC) {
-        (&D_0031453E)[param_1] = 1;
+        (&D_0031453E)[slot] = 1;
       }
     }
   }
-  (&D_0031453D)[param_1] = 0;
-  (&D_00314540)[param_1] = 0;
-  if ((&D_0031453C)[param_1] != 0 && cVar1 == 0) {
-    func_00103990(func_001031C0(*(int *)(&D_00314414 + param_1), &D_001D91C4), 0);
-    (&D_0031453D)[param_1] = 1;
+  (&D_0031453D)[slot] = 0;
+  (&D_00314540)[slot] = 0;
+  if ((&D_0031453C)[slot] != 0 && was_near_a == 0) {
+    func_00103990(func_001031C0(*(int *)(&D_00314414 + slot), &D_001D91C4), 0);
+    (&D_0031453D)[slot] = 1;
     func_00091F00(m1);
     func_00091F00(m2);
-    effect_start(&D_001D7040, *(int *)(&D_00314418 + param_1), m1, 0, 0);
-    effect_start(&D_001D7040, *(int *)(&D_00314418 + param_1), m2, 0, 0);
+    effect_start(&D_001D7040, *(int *)(&D_00314418 + slot), m1, 0, 0);
+    effect_start(&D_001D7040, *(int *)(&D_00314418 + slot), m2, 0, 0);
   }
-  if ((&D_0031453E)[param_1] != 0 && cVar2 == 0) {
-    func_00103990(func_001031C0(*(int *)(&D_00314414 + param_1), &D_001D91B8), 0);
-    (&D_00314540)[param_1] = 1;
+  if ((&D_0031453E)[slot] != 0 && was_near_b == 0) {
+    func_00103990(func_001031C0(*(int *)(&D_00314414 + slot), &D_001D91B8), 0);
+    (&D_00314540)[slot] = 1;
     func_00091F00(m1);
     func_00091F00(m2);
-    effect_start(&D_001D7054, *(int *)(&D_00314418 + param_1), m1, 0, 0);
-    effect_start(&D_001D7054, *(int *)(&D_00314418 + param_1), m2, 0, 0);
+    effect_start(&D_001D7054, *(int *)(&D_00314418 + slot), m1, 0, 0);
+    effect_start(&D_001D7054, *(int *)(&D_00314418 + slot), m2, 0, 0);
   }
 }
 
