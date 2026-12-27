@@ -5,7 +5,7 @@
 
 
 #pragma optimize("y", on)
-void func_000156D0(char* object)
+void object_update_state(char* object)
 {
     void func_0004FA80(...);
     void func_00056D50(...);
