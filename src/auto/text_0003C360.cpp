@@ -9,6 +9,9 @@ struct IV3BD10 { int x, y, z; };
 
 #pragma optimize("y", on)
 
+// Draws a flat 80 x 80 textured quad on the ground below the object while its state is 0x3c-0x3e:
+// the quad is placed at a point in front of the camera, snapped down onto the floor by a ray test,
+// and its four corners are emitted with uv 0..1.
 void func_0003C360(void)
 {
     extern char *D_00307DF8;
