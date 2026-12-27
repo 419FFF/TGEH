@@ -562231,6 +562231,7 @@
   "func_000BA3A0": "kart_physics_update",
   "func_000BCDB0": "goat_game_init",
   "func_000C4AC0": "stargate_animate",
+  "func_000C65F0": "particle_spawn",
   "func_000C7790": "draw_arc_strip",
   "func_000D2360": "RotatingPlatform_Update",
   "func_000D44A0": "Piece_UpdateAll",

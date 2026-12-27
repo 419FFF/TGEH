@@ -27,7 +27,7 @@ void func_000C6D70(void)
   void func_000C3760(int);
   float func_00131760(void);
   void func_000C4370(float, float, float);
-  void func_000C65F0(void);
+  void particle_spawn(void);
   void Burst_Spawn(float, float *);
   void func_00110330(int, int);
   void func_00103990(int, int);
@@ -120,7 +120,7 @@ void func_000C6D70(void)
     break;
   case 5:
     if (D_00314F08 % 32 == 0 && D_00315998 < D_00315F88)
-      func_000C65F0();
+      particle_spawn();
     if (D_00315998 >= D_00315F88) {
       for (i = 0; i < 10; i++) {
         if (D_00315710[i].active) {

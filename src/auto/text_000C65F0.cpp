@@ -26,7 +26,7 @@ struct Vec65F0 { int x, y; float z; };
 struct Buf65F0 { char pad[0x30]; int x; int y; float z; };
 
 #pragma optimize("y", on)
-void func_000C65F0(void)
+void particle_spawn(void)
 {
   extern char D_00315714, D_00315994, D_00315716, D_00315715;
   extern volatile int D_00315718, D_0031571C;
