@@ -147,10 +147,13 @@ static void _func_0013E690(unsigned char *hi, unsigned char *lo, unsigned int wi
 
 typedef int (__cdecl *cmpfn)(const void *, const void *);
 void _func_0013E690(char *hi, char *lo, unsigned width, cmpfn comp);
+/* Quicksort (MSVC qsort): sorts num elements of width bytes at base with comp.
+   Small partitions go to the insertion sort; larger ones are split around a
+   median-of-three pivot, and the bigger side is pushed on an explicit stack. */
 void _func_0013E700(void *base, unsigned num, unsigned width, cmpfn comp)
 {
     char *lo, *hi, *mid, *l, *h;
-    char *lostk[30], *histk[30];
+    char *lo_stack[30], *hi_stack[30];
     int stkptr;
     unsigned size;
     if (num < 2 || width == 0) return;
@@ -187,16 +190,16 @@ recurse:
             do { h -= width; } while (h > lo && comp(h, mid) == 0);
         }
         if (h - lo >= hi - l) {
-            if (lo < h) { lostk[stkptr] = lo; histk[stkptr] = h; ++stkptr; }
+            if (lo < h) { lo_stack[stkptr] = lo; hi_stack[stkptr] = h; ++stkptr; }
             if (l < hi) { lo = l; goto recurse; }
         } else {
-            if (l < hi) { lostk[stkptr] = l; histk[stkptr] = hi; ++stkptr; }
+            if (l < hi) { lo_stack[stkptr] = l; hi_stack[stkptr] = hi; ++stkptr; }
             if (lo < h) { hi = h; goto recurse; }
         }
     }
     --stkptr;
     if (stkptr >= 0) {
-        lo = lostk[stkptr]; hi = histk[stkptr];
+        lo = lo_stack[stkptr]; hi = hi_stack[stkptr];
         goto recurse;
     }
 }
