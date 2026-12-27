@@ -36,7 +36,7 @@ void func_0006D7A0(SweepObject *self, SweepMatrix *m, SweepQuery *query)
   int func_0012ED20(void *, void *, float);
   int func_00110060(...);
   int func_0012F7A0(...);
-  float func_00131210(float);
+  float fabs_f(float);
   int func_0012F310(...);
   int func_0012F250(...);
   bool obb_overlap_test(...);
@@ -96,7 +96,7 @@ void func_0006D7A0(SweepObject *self, SweepMatrix *m, SweepQuery *query)
       func_0012F7A0(&center, &mtx);
       mtx.SetPos(center);
       box = *(SweepVec *)self->size;
-      box.y += func_00131210(v.y * 0.5f);
+      box.y += fabs_f(v.y * 0.5f);
       func_0012F310(&inverse, &mtx);
       for (i = 0; i < list->count; i++) {
         if (list->entries[i].obj) {

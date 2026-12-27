@@ -119,7 +119,7 @@ void func_000D3300(void) {
     void func_00110060(int, void *);
     void func_0012F7A0(void *, void *);
     void func_000D5450(void *, void *);
-    float func_00131210(float);
+    float fabs_f(float);
     unsigned char func_000D2D70(void *, int, int), func_000D2DF0(void *, void *);
     int func_0009A880();
 
@@ -165,7 +165,7 @@ void func_000D3300(void) {
             cam_pos[2] += D_001D2E24;
             func_0012F7A0(cam_pos, matrix);
             func_000D5450(cam_pos, d);
-            if (func_00131210(d[0] - c[0]) < D_001D5420 && func_00131210(d[1] - c[1]) < D_001D35F8) {
+            if (fabs_f(d[0] - c[0]) < D_001D5420 && fabs_f(d[1] - c[1]) < D_001D35F8) {
                 if (func_000D2D70(slot, 0, 1))
                     hit = func_000D2DF0(t, shot + (func_0009A880() & 1) * 5);
                 if (func_000D2D70(slot, 2, 3))

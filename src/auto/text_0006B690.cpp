@@ -60,7 +60,7 @@ float _func_0012E780(float *, float *);
 void _func_0012F5B0(float *, float *, float *);
 void _func_0012E650(float *, float *);
 float _func_0012E8C0(float *, float *);
-float _func_00131210(float);
+float fabs_f(float);
 void _func_0012F610(float *, float *);
 void _func_0012E590(float *, float *);
 bool _func_00069250(float *, float *, unsigned int, Tri6B690 *);
@@ -370,7 +370,7 @@ bool _func_0006B690(float *a, float *b, List6B690 *c, float *d, float *e, float 
         _func_0012EA60(M2);
         if ((dot = _func_0012E8C0(M2, a)) < 0.0f)
             _func_0012ECA0(M2, -1.0f);
-        if (_func_00131210(dot) < 0.8f)
+        if (fabs_f(dot) < 0.8f)
             continue;
         F_UP(M2);
         M2[1] = 0.0f;

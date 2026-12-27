@@ -9,7 +9,7 @@ void _func_000A90F0(void)
   extern int D_00312E0C[];
   float func_001165C0(int);
   int func_001313C0(float);
-  float func_00131210(float);
+  float fabs_f(float);
   int func_00116610(int);
   int func_001160E0(int, int, int, int, float);
   int func_00116130(int, float);
@@ -26,7 +26,7 @@ void _func_000A90F0(void)
       pos += 0.3f;
     pos = pos - (float)func_001313C0(pos);
     delta = pos - digits[i];
-    if (!(func_00131210(delta) < 0.02f) && !(func_00131210(delta) > 0.98f)) {
+    if (!(fabs_f(delta) < 0.02f) && !(fabs_f(delta) > 0.98f)) {
       func_001160E0(D_00312E0C[i], 5, 0, 100, 0.1f);
       if (i == 0)
         func_00116130(D_00312E0C[0], (pos - 0.3f) * 100.0f);

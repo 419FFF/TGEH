@@ -270,7 +270,7 @@ int func_0002F450(int entity, char *state)
   extern int D_00313AD0, D_00313B34, D_00313B60;
   extern char D_001D2968, D_001D3C70, D_001D2A30, D_001D3314;
   char func_000B5650(int);
-  float func_00131210(float);
+  float fabs_f(float);
   float func_00131220(float);
   float Cos(float);
   float Sin(float);
@@ -305,7 +305,7 @@ int func_0002F450(int entity, char *state)
   // Input device 3 gives a single axis; otherwise read the stick and clamp it to a 20 degree
   // cone (with button 5 held the stick snaps to the nearest of the four axes).
   if (*(int *)(D_00307D08 + 4) == 3) {
-    angle = func_00131210((*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6]);
+    angle = fabs_f((*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6]);
   } else {
     stick[0] = (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6];
     stick[1] = (*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6];
@@ -376,7 +376,7 @@ int func_0002F450(int entity, char *state)
     func_0012EA60(cam_dir);
     amount = func_00131610(cam_dir[0], cam_dir[2]);
     sign = amount < 0.0f ? -1.0f : 1.0f;
-    amount = func_00131210(amount);
+    amount = fabs_f(amount);
     // Cap the speed for each move mode.
     switch (mode) {
     case 0:

@@ -50,7 +50,7 @@ void _func_000D2040(void)
   char _func_000CC4F0(int);
   void _func_000CC300(int);
   unsigned _func_0009A880(void);
-  void _func_00131210(float);
+  void fabs_f(float);
   int _func_0013E3F4(void);
   void _func_00110060(unsigned, float *);
   void _func_0012F310(float *, float *);
@@ -133,7 +133,7 @@ void _func_000D2040(void)
     {
       do
       {
-        _func_00131210((float) _func_0009A880());
+        fabs_f((float) _func_0009A880());
         slot = _func_0013E3F4() % 9;
         if (((&D_00318D40)[(slot * 5) + 1] != (-1)) && (D_0031AC88 != (&D_00318D40)[slot * 5]))
         {
@@ -444,7 +444,7 @@ void func_000D2A00(void)
 }
 
 #pragma optimize("y", on)
-char func_000D2AF0(void* o) { extern float _D_001DABA0,_D_001DAB9C; float _func_0009A8A0(); void _func_00110060(int, float*); float _func_00131210(float);
+char func_000D2AF0(void* o) { extern float _D_001DABA0,_D_001DAB9C; float _func_0009A8A0(); void _func_00110060(int, float*); float fabs_f(float);
  char done=0; int count=10; float f; char found;
  do {
   if(count-- <= 0) goto out;
@@ -453,7 +453,7 @@ char func_000D2AF0(void* o) { extern float _D_001DABA0,_D_001DAB9C; float _func_
    Mover_D2BC0 *m = &D_0031B090[i];
    if(m->active) { __declspec(align(16)) float v[16]; _func_00110060(m->obj, v);
     float x=*(float*)(*(char**)((char*)m+4)+0x30);
-    if(_func_00131210(*(float*)((char*)m+0xdc)-f) < x*4.0f) found=1; }
+    if(fabs_f(*(float*)((char*)m+0xdc)-f) < x*4.0f) found=1; }
   }
  } while(found);
  done=1;

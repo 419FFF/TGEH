@@ -401,7 +401,7 @@ void func_000E39C0(void)
   int func_00110060(...);
   int func_0012E590(...);
   int func_0012E6D0(...);
-  float func_00131210(float);
+  float fabs_f(float);
   __declspec(align(16)) float m[16];
   __declspec(align(16)) float m2[16];
   float v[3];
@@ -419,7 +419,7 @@ void func_000E39C0(void)
         func_00110060(*(int *)((char *)*((int ***)(owner + 0x2c4))[i] + 0x2c), m2);
         func_0012E590(&m2[12], &D_001E5848[k * 12]);
         func_0012E6D0(v, &m2[12], &m[12]);
-        if (func_00131210(v[2]) < 100.0f && v[1] > 0.0f && v[1] < limit)
+        if (fabs_f(v[2]) < 100.0f && v[1] > 0.0f && v[1] < limit)
           ((void (*)(int, float))func_000E30F0)(obj, 0.5f);
       }
       bit += bit;

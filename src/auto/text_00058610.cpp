@@ -117,7 +117,7 @@ void func_00058890(float *out, float *in)
   float func_0012E840(float *, float *);
   float func_0012EA00(float *);
   float func_0012E910(float *);
-  float func_00131260(float), Sin(float), Cos(float), func_00131210(float);
+  float func_00131260(float), Sin(float), Cos(float), fabs_f(float);
   struct V { float x, y; __forceinline void add(const V &a) { x += a.x; y += a.y; } };
   struct { CurveVec2 delta, radial, gap; } work;
   float distance = func_0012E840(in, in + 2);
@@ -183,7 +183,7 @@ void func_00058890(float *out, float *in)
   out[13] = p.y + out[11];
   out[14] = cosine * out[5] - sine * dir[0];
   out[15] = cosine * out[6] - sine * out[4];
-  float arc = func_00131210(out[9] - out[8]) * out[2];
+  float arc = fabs_f(out[9] - out[8]) * out[2];
   work.gap.x = out[0] - out[12]; work.gap.y = out[1] - out[13];
   float total = func_0012E910(&work.gap.x) + arc;
   out[7] = total; out[16] = arc / total;
@@ -243,7 +243,7 @@ int _func_00058C80(int param_1, float *p)
   float func_0012EA00(float *);
   float func_000587D0(float *, float *);
   float func_0012E780(float *, float *);
-  float func_00131210(float);
+  float fabs_f(float);
   float func_00131260(float);
   float Cos(float);
   float Sin(float);
@@ -322,7 +322,7 @@ int _func_00058C80(int param_1, float *p)
   }
   case 1: {
     float h = func_0012E780(&s->x0, &s->x1) * D_001D27EC;
-    if (func_00131210(h) < s->r)
+    if (fabs_f(h) < s->r)
       return 2;
     float a = func_00131260(s->r / h);
     float c = Cos(a);
@@ -353,7 +353,7 @@ int _func_00058C80(int param_1, float *p)
   }
   case 2: {
     float h = func_0012E780(&s->x0, &s->x1) * D_001D27EC;
-    if (func_00131210(h) < s->r)
+    if (fabs_f(h) < s->r)
       return 2;
     float a = func_00131260(s->r / h);
     float c = Cos(a);

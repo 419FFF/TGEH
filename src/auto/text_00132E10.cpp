@@ -196,13 +196,13 @@ mtx.out[15]=mtx.view[15];
  func_0014DCF0(3,0);
 }
 #pragma optimize("", on)
-float _func_00131210(int);
+float fabs_f(int);
 /* Orders two blend weights by size: 1 when weight a is the bigger one (0x41: no weight yet), -1 when b is. */
 static __declspec(noinline) int func_00133430(int *weights, int a, int b)
 {
     if (b == 0x41) return 1;
-    if (_func_00131210(weights[a]) > _func_00131210(weights[b])) return 1;
-    if (_func_00131210(weights[a]) < _func_00131210(weights[b])) return -1;
+    if (fabs_f(weights[a]) > fabs_f(weights[b])) return 1;
+    if (fabs_f(weights[a]) < fabs_f(weights[b])) return -1;
     return 0;
 }
 

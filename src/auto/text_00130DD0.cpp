@@ -126,12 +126,12 @@ void func_00130F00(float *out, float *m)
 
 #pragma optimize("t", on)
 extern float func_0012EA60(float *);
-extern float func_00131210(float);
+extern float fabs_f(float);
 extern float func_00131260(float);
 #pragma optimize("a", off)
 void func_00131060(float *p1, float *p2, float *out)
 {
-    float func_0012EA60(float *); float func_00131210(float); float func_00131260(float); void func_00130DD0(float *, float *, float *, float);
+    float func_0012EA60(float *); float fabs_f(float); float func_00131260(float); void func_00130DD0(float *, float *, float *, float);
     float d[3], c[3];
     float b[3], a[3];
     float ang, dot;
@@ -146,7 +146,7 @@ void func_00131060(float *p1, float *p2, float *out)
     }
     func_0012EA60(c);
     dot = dot_00131060(a, b);
-    if (func_00131210(dot) > 1.0f) {
+    if (fabs_f(dot) > 1.0f) {
         out[0] = 0; out[1] = 0; out[2] = 0; out[3] = 0;
         return;
     }

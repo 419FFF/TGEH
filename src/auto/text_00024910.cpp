@@ -72,7 +72,7 @@ void _func_00024910(char *o)
   void func_00106210(void *, int *, Vec3_24910 *);
   float func_0004F060(char *, Vec3_24910 *);
   float func_00012070(float, float);
-  float func_00131210(float);
+  float fabs_f(float);
   void func_000A1D10(int, int, int, char *, float, float);
   void func_000473B0(float *);
   int func_000A1F50(int);
@@ -287,7 +287,7 @@ void _func_00024910(char *o)
     where.y = 0.0f;
     float turn = func_00012070(s->angle, func_0004F060(o, &where));
     s->turnAngle = turn;
-    if (func_00131210(turn) >= 1.0471976f) {
+    if (fabs_f(turn) >= 1.0471976f) {
       func_000A1D10(s->turnAnim, 1, 0, &D_0000FFFF, (float)D_001E4618, 0.0f);
       s->turnStep = s->turnAngle * 0.33333334f;
       s->turnAngle = s->angle + s->turnAngle;

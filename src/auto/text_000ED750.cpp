@@ -35,7 +35,7 @@ void _func_000ED830(int a, int b, int c, int d, int e, int g)
   extern char *D_00324650;
   extern float D_00324654, D_0032465C;
   float func_001219C0(char *);
-  float func_00131210(float);
+  float fabs_f(float);
   int pack_argb(float, float, float, float);
   int text_draw_char(int, int, int, int, int, int);
   char buf[0x400];
@@ -50,7 +50,7 @@ void _func_000ED830(int a, int b, int c, int d, int e, int g)
   D_0032464C = n;
   buf[n] = 0;
   end = func_001219C0(buf) + D_00324654;
-  v = 1.0f - func_00131210((320.0f - end) / D_0032465C);
+  v = 1.0f - fabs_f((320.0f - end) / D_0032465C);
   if (v < 0.0f || v > 1.0f)
     v = 0.0f;
   v = 1.0f - v;

@@ -3,7 +3,7 @@
     #include "common.h"
 struct BlendOut { int ofs[8]; float w[8]; unsigned int n; };
 void MatrixStore(float *, float *); void _func_0012FA20(float *, float *, float, float *, float);
-float _func_00131210(int); float _func_00131290(float, float, float); int *_func_0011BDD0(int, int);
+float fabs_f(int); float _func_00131290(float, float, float); int *_func_0011BDD0(int, int);
 void _func_00116490(int, int, float *); void _func_0013AF50(int); void _func_0013AF70(int);
 void _func_0011C3E0(int); void list_push_front(int, int, int);
 void anim_blend_skin_matrices(int, int, int, float *, float *, int, int, float *, int);
@@ -53,7 +53,7 @@ struct Animator {
 struct FramePair { int frame[2]; float weight[2]; };
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-float _func_00131210(float);
+float fabs_f(float);
 AnimClip *_func_0011BDD0(AnimHandle *, int);
 void _func_00116490(Anim *, int, FramePair *);
 void _func_0011C3E0(PoseLink *);
@@ -269,7 +269,7 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
                 if (fadeIn[k] < 0.0f) {
                     fadeIn[k] = 0.0f;
                 } else {
-                    fadeIn[k] /= _func_00131210(anim->fadeLength);
+                    fadeIn[k] /= fabs_f(anim->fadeLength);
                     fadeIn[k] = _func_00131290(fadeIn[k], 0.0f, 1.0f);
                 }
                 if (anim->mode != 2 && anim->mode != 5) {
@@ -277,7 +277,7 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
                     if (fadeOut[k] < 0.0f) {
                         fadeOut[k] = 0.0f;
                     } else {
-                        fadeOut[k] /= _func_00131210(anim->fadeLength);
+                        fadeOut[k] /= fabs_f(anim->fadeLength);
                         fadeOut[k] = _func_00131290(fadeOut[k], 0.0f, 1.0f);
                     }
                 } else {
@@ -286,7 +286,7 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
                 if (self->layers[0] && self->layers[1]) {
                     blend = g_time - self->fadeStart;
                     if (blend > 0.0f) {
-                        blend /= _func_00131210(anim->fadeLength);
+                        blend /= fabs_f(anim->fadeLength);
                         blend = _func_00131290(blend, 0.0f, 1.0f);
                         if (blend == 1.0f) {
                             self->layers[1] = 0;

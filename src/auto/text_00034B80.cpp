@@ -26,7 +26,7 @@ static __declspec(noinline) void func_00034B80(char *ground, char *state, int ob
     float func_0012E8C0(const float *, const float *);
     float vec3_length(const float *);
     float func_00131610(float, float);
-    float func_00131210(float);
+    float fabs_f(float);
     float func_00131240(float);
     void func_0012F0F0(float *);
     void func_0012FCF0(float *, float);
@@ -61,7 +61,7 @@ static __declspec(noinline) void func_00034B80(char *ground, char *state, int ob
     world_up[2] = 0.0f;
     vec3_cross(cross, normal, world_up);
     float tilt_angle = func_00131610(vec3_length(cross), func_0012E8C0(normal, world_up));
-    if (func_00131210(tilt_angle) > D_001D421C && func_00131210(tilt_angle) < D_001D4218) {
+    if (fabs_f(tilt_angle) > D_001D421C && fabs_f(tilt_angle) < D_001D4218) {
         double turn = normal[2];
         turn *= up[0];
         double back = up[2];
@@ -73,9 +73,9 @@ static __declspec(noinline) void func_00034B80(char *ground, char *state, int ob
             else
                 *(float *)(state + 0x35c) = *(float *)(state + 0x35c) + 0.05f;
         }
-    } else if (func_00131210(tilt_angle) < D_001D4214) {
+    } else if (fabs_f(tilt_angle) < D_001D4214) {
         *(float *)(state + 0x358) += 0.025f;
-    } else if (func_00131210(tilt_angle) > D_001D420C) {
+    } else if (fabs_f(tilt_angle) > D_001D420C) {
         *(float *)(state + 0x358) -= 0.025f;
     }
     if (*(float *)(state + 0x358) < D_001D4208)

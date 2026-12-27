@@ -43,7 +43,7 @@ void Air_Update(SweepObject *owner, AirState *air)
   char func_00011D20(SweepObject *);
   int func_00103210(void *);
   void func_00103960(int, SweepObject *, int);
-  float func_00131210(float);
+  float fabs_f(float);
   void func_0012F7A0(float *, SweepMatrix *);
   char func_00069E60(float *, float *, SweepList *, TraceHit *, int);
   void func_0012E6D0(float *, const float *, const float *);
@@ -93,7 +93,7 @@ void Air_Update(SweepObject *owner, AirState *air)
     air->speed.y = air->velocity.y;
     return;
   }
-  if (func_00131210(startHeight - air->mtx.pos.y) < 1.0f && func_00131210(query.delta.y) > 1.0f)
+  if (fabs_f(startHeight - air->mtx.pos.y) < 1.0f && fabs_f(query.delta.y) > 1.0f)
     air->speed.y *= 0.5f;
   air->slope -= D_001E461C * 120.0f;
   if (air->slope < 30.0f) air->slope = 30.0f;

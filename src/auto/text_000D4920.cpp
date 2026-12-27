@@ -69,7 +69,7 @@ void pulley_update(int mode)
     void func_0012ECA0(Vec3 *, float);
     void func_000ECB20(int, float, float);
     int func_0009C6A0(int, const char *);
-    float func_00131210(float);
+    float fabs_f(float);
     void func_001031A0(int, float);
     void func_000D35B0(float *, float *, float *);
     void func_000D5170(float *, int);
@@ -113,7 +113,7 @@ void pulley_update(int mode)
     }
 
     int pulley = func_0009C6A0(D_0031ACB4, "shoepulley");
-    float speed = func_00131210(D_0031ADA4 * 0.1f) - 0.1f;
+    float speed = fabs_f(D_0031ADA4 * 0.1f) - 0.1f;
     if (speed < 0.0f)
         speed = 0.0f;
     else if (speed > 1.0f)
@@ -205,7 +205,7 @@ void func_000D4DC0(void) {
         func_000D37F0(...), func_000B6C80(...), func_000B6BE0(...), func_000D2BC0(...),
         Piece_UpdateAll(...), func_000D3300(...), func_000D36B0(...);
     char func_000D32B0(...), func_000D3880(...), func_000D3960(...);
-    float vec3_length(char *), func_00131210(float);
+    float vec3_length(char *), fabs_f(float);
     extern int D_0031B9B0, D_0031ACA8, g_game_time, D_0031ACB0, D_0031B834, D_0031B830, D_0031B838;
     extern char D_001DADE8, D_0031ADAC, D_0031ACA0;
     extern signed char D_0031B7C8;
@@ -239,7 +239,7 @@ void func_000D4DC0(void) {
         func_000D2FF0();
         func_00110060(D_0031ACB0, matrix);
         float target = *(float *)(matrix + 0x30) - D_001DADB0;
-        if (func_00131210(D_0031AD40 - target) < D_001D35F8) {
+        if (fabs_f(D_0031AD40 - target) < D_001D35F8) {
             D_0031B9B0 = 14;
             D_0031B834 = 0;
             D_0031B830 = 0;

@@ -10,7 +10,7 @@ extern "C" void* __cdecl memset(void*,int,unsigned int);
 
 void func_0012E700(void*, void*, void*);
 void func_0012F810(void*, void*, void*);
-float func_00131210(float);
+float fabs_f(float);
 float func_0012E910(void*);
 
 int _func_00067B00(const char *param_1) { int _func_000F91D0(const char *); char local[128]; char *dst=local; while(*param_1 && *param_1!='_'){ *dst++=*param_1++; } *dst=0; return *(int *)(_func_000F91D0(local)+0xe0); }

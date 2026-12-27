@@ -198,7 +198,7 @@ void Piece_UpdateAll(void)
   void sound_play(int, int);
   unsigned int func_0009A880(void);
   float func_0009A8A0(void);
-  float func_00131210(float);
+  float fabs_f(float);
   void vec3_rotate(Vec3_000D44A0 *, char *);
   void func_000D2ED0(Piece_000D44A0 *, float *);
   __declspec(align(16)) float camera[16];
@@ -292,7 +292,7 @@ void Piece_UpdateAll(void)
         float edge = camera[12] - 380.0f;
         D_0031B7C4 = D_00307DC8;
         D_0031ADB8--;
-        if (func_00131210(D_0031AD40.x - edge) < 50.0f) {
+        if (fabs_f(D_0031AD40.x - edge) < 50.0f) {
           p->vel.x = 0.0f;
           p->vel.y = 0.0f;
           p->vel.z = 0.0f;

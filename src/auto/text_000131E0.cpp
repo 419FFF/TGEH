@@ -147,7 +147,7 @@ void func_00013350(int arg)
 void func_00013470(int p)
 {
     int MatrixStore(...);
-    float func_00131210(float);
+    float fabs_f(float);
     int func_00103990(...);
     int func_0012F7A0(...);
     int func_00068DA0(...);
@@ -162,10 +162,10 @@ void func_00013470(int p)
         float *angle = (float *)(state + 0x44);
         float value = (float)((double)angle[1] + angle[0]);
         *angle = value;
-        if (func_00131210(value) > 6.28318548f) {
+        if (fabs_f(value) > 6.28318548f) {
             func_00103990(*(int *)(state + 0x4c), 0);
             *(char *)(state + 0x54) = 0;
-        } else if (func_00131210(*angle) > 3.14159274f && !*(char *)(state + 0x54)) {
+        } else if (fabs_f(*angle) > 3.14159274f && !*(char *)(state + 0x54)) {
             func_00103990(*(int *)(state + 0x50), 0);
             *(char *)(state + 0x54) = 1;
         }

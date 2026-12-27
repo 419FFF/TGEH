@@ -129,7 +129,7 @@ int func_000BF580(int param_1, float param_2)
   float func_00012070(float, float);
   int func_000475E0(void *, void *, void *, float, void *);
   int func_001105E0(...);
-  float func_00131210(float);
+  float fabs_f(float);
   State *state = (State *)param_1;
   Placement target;
   Vec up;
@@ -167,7 +167,7 @@ int func_000BF580(int param_1, float param_2)
   p.y = 0.0f;
   func_000475E0(target.mat, &p, &state->pos, state->angle, &up);
   func_001105E0(obj->model, target.mat, 0);
-  if (func_00131210(s) < param_2) {
+  if (fabs_f(s) < param_2) {
     return 1;
   }
   return 0;

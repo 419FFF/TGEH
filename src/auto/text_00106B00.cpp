@@ -209,7 +209,7 @@ char _func_001074C0(int a, unsigned int b)
   void _func_0012E700(void *, unsigned int, void *);
   void _func_0012F810(void *, void *, int);
   float vec3_length_sq(void *);
-  float _func_00131210(float);
+  float fabs_f(float);
   float x[4];
   float w[4];
   float v[4];
@@ -227,21 +227,21 @@ char _func_001074C0(int a, unsigned int b)
       if (vec3_length_sq(v) < rad * rad) return 1;
       break; }
     case 3:
-      if (_func_00131210(v[0]) < *(float *)(s + 0x54) && _func_00131210(v[1]) < *(float *)(s + 0x58) && _func_00131210(v[2]) < *(float *)(s + 0x5c)) return 1;
+      if (fabs_f(v[0]) < *(float *)(s + 0x54) && fabs_f(v[1]) < *(float *)(s + 0x58) && fabs_f(v[2]) < *(float *)(s + 0x5c)) return 1;
       break;
     case 4: {
       float rad = *(float *)(s + 0x54);
-      if (v[0] * v[0] + v[2] * v[2] < rad * rad && _func_00131210(v[1]) < *(float *)(s + 0x58)) return 1;
+      if (v[0] * v[0] + v[2] * v[2] < rad * rad && fabs_f(v[1]) < *(float *)(s + 0x58)) return 1;
       break; }
     case 1:
-      if (_func_00131210(v[0]) < *(float *)(s + 0x54) && _func_00131210(v[2]) < *(float *)(s + 0x58)) return 1;
+      if (fabs_f(v[0]) < *(float *)(s + 0x54) && fabs_f(v[2]) < *(float *)(s + 0x58)) return 1;
       break;
     case 6: {
       float d = v[0] * v[0] + v[2] * v[2];
       float outer = *(float *)(s + 0x54);
       if (d < outer * outer) {
         float inner = *(float *)(s + 0x5c);
-        if (d >= inner * inner && _func_00131210(v[1]) < *(float *)(s + 0x58)) return 1;
+        if (d >= inner * inner && fabs_f(v[1]) < *(float *)(s + 0x58)) return 1;
       }
       break; }
     }

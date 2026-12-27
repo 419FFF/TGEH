@@ -47,7 +47,7 @@
     int func_00115100(int, char *);
     void func_00115170(int, int, WalkMatrix *);
     int func_0009CC90(WalkObject *, char *);
-    float func_00131210(float);
+    float fabs_f(float);
     void func_000700B0(int *);
     int func_00103210(char *);
     void func_00103960(int, WalkObject *, int);
@@ -357,10 +357,10 @@
             if (z > left.m[14])
                 z = left.m[14];
 #if K & 8
-            z = func_00131210(z - object->feet.z) + 5.0f;
+            z = fabs_f(z - object->feet.z) + 5.0f;
 #else
             z -= object->feet.z;
-            float depth = walk_max(D_002EE848.z * 0.4f + 5.0f, func_00131210(z) + 5.0f);
+            float depth = walk_max(D_002EE848.z * 0.4f + 5.0f, fabs_f(z) + 5.0f);
 #endif
             start.z = depth;
             start.x = D_002EE848.x * 0.4f + 5.0f;

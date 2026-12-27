@@ -12,7 +12,7 @@ extern float float_0_0, D_001D2868, D_001D286C, D_001D8F48;
 
 float func_000B7840(float a, float b)
 {
-  float func_00131210(float);
+  float fabs_f(float);
   float d;
   while (a < float_0_0) a += D_001D2868;
   while (a > D_001D2868) a -= D_001D2868;
@@ -25,7 +25,7 @@ float func_000B7840(float a, float b)
     if (a - b < D_001D286C) d = b - a;
     else d = b - a + D_001D2868;
   }
-  if (func_00131210(d) < D_001D8F48) return float_0_0;
+  if (fabs_f(d) < D_001D8F48) return float_0_0;
   return d;
 }
 
@@ -36,7 +36,7 @@ unsigned char func_000B7950(char *param)
   int func_00110060(...);
   int func_0012E6D0(...);
   float func_00131610(float, float);
-  float func_00131210(float);
+  float fabs_f(float);
   float func_000B7840(float, float);
   float t;
   float step;
@@ -54,7 +54,7 @@ unsigned char func_000B7950(char *param)
     if (t < step) *(float *)(param + 0x134) = t + *(float *)(param + 0x134);
     else *(float *)(param + 0x134) += step;
   } else if (t < 0.0f) {
-    *(float *)(param + 0x134) = func_00131210(t) < step ? *(float *)(param + 0x134) + t : *(float *)(param + 0x134) - step;
+    *(float *)(param + 0x134) = fabs_f(t) < step ? *(float *)(param + 0x134) + t : *(float *)(param + 0x134) - step;
   } else {
     result = 1;
   }

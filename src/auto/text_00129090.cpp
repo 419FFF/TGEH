@@ -263,7 +263,7 @@ void _func_00129790(int param_1, int param_2, float param_3)
 int *_func_00129820(int *param_1)
 {
     int _func_00116A90(int, int, int);
-    float _func_00131210(int);
+    float fabs_f(int);
     void _func_00129790(int, int, float);
     extern float _D_001DF708;
     struct Frame { int v[0x1a]; };
@@ -279,7 +279,7 @@ int *_func_00129820(int *param_1)
     max = 0.0f;
     for (i = 0; i < src->count; i++) {
         for (j = 0; j < 0x1a; j++) {
-            float v = _func_00131210(src->frames[i].v[j]);
+            float v = fabs_f(src->frames[i].v[j]);
             if (v > max) max = v;
         }
     }

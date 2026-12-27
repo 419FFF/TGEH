@@ -172,7 +172,7 @@ void _func_001308D0(float *, S_000F4C90_Mtx *);
 void _func_000B5860(void);
 float Sin(float);
 float Cos(float);
-float _func_00131210(float);
+float fabs_f(float);
 int sound_find(S_000F4C90_Obj *, char *);
 void sound_play(int, int);
 /* Looks the sound up before pushing the arguments of the call that plays it. */
@@ -447,7 +447,7 @@ void _func_000F4C90(void)
                 break;
             }
         }
-        if (_func_00131210(_D_0032484C - _D_0032489C * 6.2831853f) < 0.02f && !_func_00104600()) {
+        if (fabs_f(_D_0032484C - _D_0032489C * 6.2831853f) < 0.02f && !_func_00104600()) {
             x = _D_0032489C;
             if (x < 0) {
                 sel = 2 - (2 - x) % 3;

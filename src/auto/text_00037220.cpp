@@ -33,12 +33,12 @@ float func_0012E870(void*, void*);
 float angle_from_xz(int, int);
 int vec3_sub(void*, void*, void*);
 float func_00012070(int, int);
-float func_00131210(int);
+float fabs_f(int);
 float func_00012070(float, float);
-float func_00131210(float);
-inline float absolute(float x) { return func_00131210(x); }
+float fabs_f(float);
+inline float absolute(float x) { return fabs_f(x); }
 inline float angle_distance(float from, float to) { return absolute(func_00012070(from, to)); }
-inline float angle_distance2(float from, float to) { float d = func_00012070(from, to); return func_00131210(d); }
+inline float angle_distance2(float from, float to) { float d = func_00012070(from, to); return fabs_f(d); }
 struct __declspec(align(16)) Matrix { char bytes[64]; };
 struct __declspec(align(16)) Point { int x, y, z, w; };
 inline void copy_point(void* to, const void* from)
@@ -188,7 +188,7 @@ void func_00037220(int actor, int* data)
             *(float*)&r.y = 0.0f;
             float angle = angle_from_xz(r.x, r.z);
             float diff = func_00012070(angle, *(float*)(data + 199));
-            if (func_00131210(diff) > 1.04719758f) {
+            if (fabs_f(diff) > 1.04719758f) {
                 hit.obj = 0;
                 hit.vec = 0;
             }

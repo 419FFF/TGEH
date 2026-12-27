@@ -9,7 +9,7 @@ void func_00133BB0(int);
 void func_001100A0(int, float*);
 void vec3_rotate(float*, float);
 void func_0012F6D0(float*, int);
-float func_00131210(float);
+float fabs_f(float);
 extern float D_001E7D68;
 struct Caster {
   int object;
@@ -211,8 +211,8 @@ void _func_00123E40(int a, int b, float *c, float *d)
     if (i & 4) v[2] = q[7]; else v[2] = -q[7];
     vec3_rotate(v, m);
     func_0012F6D0(v, b);
-    if (func_00131210(v[0]) > d[0]) d[0] = func_00131210(v[0]);
-    if (func_00131210(v[1]) > d[1]) d[1] = func_00131210(v[1]);
+    if (fabs_f(v[0]) > d[0]) d[0] = fabs_f(v[0]);
+    if (fabs_f(v[1]) > d[1]) d[1] = fabs_f(v[1]);
     i++;
   } while (i < 8);
   float *q = (float*)p;
@@ -355,9 +355,9 @@ void _func_00123F90(ShadowSlot *shadow)
         caster->unk_0x12 = 0;
         return;
       }
-      if (func_00131210(shadow->matrix[12] - shadow->savedPos[0]) > D_001E7D68 ||
-          func_00131210(shadow->matrix[13] - shadow->savedPos[1]) > D_001E7D68 ||
-          func_00131210(shadow->matrix[14] - shadow->savedPos[2]) > D_001E7D68) {
+      if (fabs_f(shadow->matrix[12] - shadow->savedPos[0]) > D_001E7D68 ||
+          fabs_f(shadow->matrix[13] - shadow->savedPos[1]) > D_001E7D68 ||
+          fabs_f(shadow->matrix[14] - shadow->savedPos[2]) > D_001E7D68) {
         heap_free((int)shadow->verts);
         shadow->verts = 0;
       }

@@ -41,7 +41,7 @@ void func_0007E720(void)
   int func_001364D0(float *);
   int func_00136FF0(int);
   int func_001378E0(int, int);
-  float func_00131210(float);
+  float fabs_f(float);
   float vec3_length_sq(float *);
   int func_0007E630(int, float *, float *, float);
   int heap_free(void *);
@@ -88,7 +88,7 @@ void func_0007E720(void)
   func_001378E0(3, 5);
   for (i = 0; i < D_002FB30C; i++) {
     obj = (Obj *)D_002FAE58[i];
-    if (func_00131210(obj->x - obj->px) > D_001D333C || func_00131210(obj->z - obj->pz) > D_001D333C) {
+    if (fabs_f(obj->x - obj->px) > D_001D333C || fabs_f(obj->z - obj->pz) > D_001D333C) {
       D_0032F720 = 1;
       D_0032F724 = 0;
       D_0032F728 = 0;
@@ -141,7 +141,7 @@ void func_0007E720(void)
         float e2[3] = {cx - bx, cy - by, cz - bz};
         vec3_cross(nrm, e1, e2);
         func_0012EA60(nrm);
-        if (func_00131210(nrm[1]) > D_001D2BF4) {
+        if (fabs_f(nrm[1]) > D_001D2BF4) {
           obj->pts[j].a[0] = ax;
           obj->pts[j].a[1] = ay;
           obj->pts[j].a[2] = az;

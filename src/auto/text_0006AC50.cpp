@@ -80,7 +80,7 @@ bool func_0006AC50(Motion6AC50 *motion)
     void func_0012ED20(float *, float *, float);
     void func_0012F610(float *, float *);
     void func_0012E650(float *, float *);
-    float func_00131210(float);
+    float fabs_f(float);
     float func_00131220(float);
     float func_0012E910(float *);
     float func_0012EA00(float *);
@@ -225,7 +225,7 @@ bool func_0006AC50(Motion6AC50 *motion)
                         dir[0] = center[0] - position[0];
                         dir[1] = center[2] - position[2];
                         float dy = center[1] - position[1];
-                        float vertical = func_00131210(center[1] - position[1]);
+                        float vertical = fabs_f(center[1] - position[1]);
                         square = p->extent[0] * p->extent[0] + p->extent[2] * p->extent[2];
                         float radius = func_00131220(square);
                         float other = *(float *)(p->list->entries[i].item + 0xf4);

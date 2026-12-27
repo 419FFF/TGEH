@@ -105,7 +105,7 @@ void func_0007BE40(void)
   int func_00138440(...);
   int func_00133F30(...);
   int func_001378E0(...);
-  float func_00131210(float);
+  float fabs_f(float);
   int pack_argb(float, float, float, int);
   int func_00115170(...);
   int func_0011FED0(...);
@@ -132,7 +132,7 @@ void func_0007BE40(void)
   for (int i = 0; i < D_002FA71C; i++) {
     struct Seg *seg = (struct Seg *)&D_002FA900;
     float phase = seg[i].t;
-    float wave = func_00131210((seg[i].t - 0.5f) + (seg[i].t - 0.5f));
+    float wave = fabs_f((seg[i].t - 0.5f) + (seg[i].t - 0.5f));
     wave = wave * wave * wave;
     float fade = 1.0f - wave;
     int color = pack_argb(fade * seg[i].r, fade * seg[i].g, fade * seg[i].b, 0x3f800000);

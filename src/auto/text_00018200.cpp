@@ -21,7 +21,7 @@ void func_00018200(int param_1)
   int func_00115100(int, char *);
   void func_0007E470(int);
   int enemy_sense_player(int, int *, int, int, int, int);
-  float func_00131210(float);
+  float fabs_f(float);
   void func_0012F120(float *);
   void func_0012FCF0(float *, float);
   void func_001155F0(int, int, float *);
@@ -75,7 +75,7 @@ void func_00018200(int param_1)
     } else if (s->angle != 0.0f) {
       /* swing back to rest */
       __declspec(align(16)) float matrix[16];
-      float step = (1.0f - func_00131210(s->angle) * 0.31830987f) * 0.2f + 0.05f;
+      float step = (1.0f - fabs_f(s->angle) * 0.31830987f) * 0.2f + 0.05f;
       if (step < s->angle)
         s->angle = s->angle - step;
       else if (-step > s->angle)
@@ -137,7 +137,7 @@ void func_00018200(int param_1)
     Vec17A20 toPlayer;
     __declspec(align(16)) float turned[16];
     func_00047C90(param_1, 0, &toPlayer);
-    float step = (1.0f - func_00131210(s->angle) * 0.31830987f) * 0.2f + 0.05f;
+    float step = (1.0f - fabs_f(s->angle) * 0.31830987f) * 0.2f + 0.05f;
     if (step < 0.05f)
       step = 0.05f;
     float angle = angle_from_xz(toPlayer.x, toPlayer.z) - s->facing;

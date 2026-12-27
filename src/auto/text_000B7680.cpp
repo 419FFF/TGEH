@@ -17,7 +17,7 @@ void func_000B7680(void)
   extern float D_001D27FC;
   int func_0012E700(...);
   int func_0012F810(...);
-  float func_00131210(...);
+  float fabs_f(...);
   void func_000400C0(...);
   extern unsigned char D_0031151C;
   int find_object_by_name(...);
@@ -42,7 +42,7 @@ void func_000B7680(void)
     func_0012E700(a, &m[12], obj + 0x48);
     func_0012F810(v, a, obj);
     if (v[0] * v[0] + v[2] * v[2] < *(float *)(obj + 0x54) * *(float *)(obj + 0x54)) {
-      if (func_00131210(*(int *)&v[1]) < *(float *)(obj + 0x58)) {
+      if (fabs_f(*(int *)&v[1]) < *(float *)(obj + 0x58)) {
         D_003142F8++;
         return;
       }

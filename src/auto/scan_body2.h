@@ -208,7 +208,7 @@
         _func_0012EA60(M2);
         if ((dot = _func_0012E8C0(M2, a)) < 0.0f)
             _func_0012ECA0(M2, -1.0f);
-        if (_func_00131210(dot) < 0.8f)
+        if (fabs_f(dot) < 0.8f)
             continue;
         M2[4] = 0.0f;
         M2[5] = 1.0f;
@@ -448,7 +448,7 @@
         _func_0012EA60(M2);
         if ((dot = _func_0012E8C0(M2, a)) < 0.0f)
             _func_0012ECA0(M2, -1.0f);
-        if (_func_00131210(dot) < 0.8f)
+        if (fabs_f(dot) < 0.8f)
             continue;
         UP(M2);
         M2[1] = 0.0f;

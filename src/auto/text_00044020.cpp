@@ -86,7 +86,7 @@ unsigned char _func_00044020(int owner, int actorAddr, float *target)
   int func_00106070(int, Cell *);
   void func_00106410(Grid *, float *, Cell *);
   void func_0012E6D0(void *, void *, Vec3 *);
-  float func_00131210(float);
+  float fabs_f(float);
   void func_0012ECA0(void *, float);
   void func_0012E590(float *, Vec3 *);
   void func_00106080(int, int, Cell *);
@@ -136,7 +136,7 @@ unsigned char _func_00044020(int owner, int actorAddr, float *target)
           tried_other_axis = false;
           while (1)
           {
-            if (func_00131210(origin_diff.x) > func_00131210(origin_diff.z))
+            if (fabs_f(origin_diff.x) > fabs_f(origin_diff.z))
             {
               if (origin_diff.x > 0.0f)
               {

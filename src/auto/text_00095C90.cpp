@@ -232,7 +232,7 @@ int *func_00096230(int *obj)
   void func_0011AFD0(Ent *, void *, void *, void *);
   void func_0011A5A0(Ent *);
   void heap_free(void *);
-  float func_00131210(float);
+  float fabs_f(float);
   void func_00095EF0(void);
   void func_00096090(void);
   Matrix world;
@@ -356,9 +356,9 @@ int *func_00096230(int *obj)
   func_00095EF0();
   for (i = 0; i < ((Mesh *)D_00307C0C)->used; i++) {
     for (j = i + 1; j < ((Mesh *)D_00307C0C)->used; j++) {
-      if (func_00131210(((Mesh *)D_00307C0C)->vertices[a = i].x - ((Mesh *)D_00307C0C)->vertices[b = j].x) < 0.001f &&
-          func_00131210(((Mesh *)D_00307C0C)->vertices[a].y - ((Mesh *)D_00307C0C)->vertices[b].y) < 0.001f &&
-          func_00131210(((Mesh *)D_00307C0C)->vertices[a].z - ((Mesh *)D_00307C0C)->vertices[b].z) < 0.001f) {
+      if (fabs_f(((Mesh *)D_00307C0C)->vertices[a = i].x - ((Mesh *)D_00307C0C)->vertices[b = j].x) < 0.001f &&
+          fabs_f(((Mesh *)D_00307C0C)->vertices[a].y - ((Mesh *)D_00307C0C)->vertices[b].y) < 0.001f &&
+          fabs_f(((Mesh *)D_00307C0C)->vertices[a].z - ((Mesh *)D_00307C0C)->vertices[b].z) < 0.001f) {
         for (k = j + 1; k < ((Mesh *)D_00307C0C)->used; k++) {
           ((Mesh *)D_00307C0C)->vertices[k - 1].x = ((Mesh *)D_00307C0C)->vertices[k].x;
           ((Mesh *)D_00307C0C)->vertices[k - 1].y = ((Mesh *)D_00307C0C)->vertices[k].y;

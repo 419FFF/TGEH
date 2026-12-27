@@ -82,7 +82,7 @@ int func_000679C0(void) {
 
 void func_0012E700(void*, void*, void*);
 void func_0012F810(void*, void*, void*);
-float func_00131210(float);
+float fabs_f(float);
 float func_0012E910(void*);
 unsigned char func_000679D0(char *a, void *b)
 {
@@ -96,14 +96,14 @@ unsigned char func_000679D0(char *a, void *b)
     if (func_0012E910(v) < rad * rad) return 1;
     break; }
   case 3:
-    if (func_00131210(v[0]) < *(float*)(a + 0x54) && func_00131210(v[1]) < *(float*)(a + 0x58) && func_00131210(v[2]) < *(float*)(a + 0x5c)) return 1;
+    if (fabs_f(v[0]) < *(float*)(a + 0x54) && fabs_f(v[1]) < *(float*)(a + 0x58) && fabs_f(v[2]) < *(float*)(a + 0x5c)) return 1;
     break;
   case 4: {
     float rad = *(float*)(a + 0x54);
-    if (v[0]*v[0] + v[2]*v[2] < rad * rad && func_00131210(v[1]) < *(float*)(a + 0x58)) return 1;
+    if (v[0]*v[0] + v[2]*v[2] < rad * rad && fabs_f(v[1]) < *(float*)(a + 0x58)) return 1;
     break; }
   case 1:
-    if (func_00131210(v[0]) < *(float*)(a + 0x54) && func_00131210(v[2]) < *(float*)(a + 0x58)) return 1;
+    if (fabs_f(v[0]) < *(float*)(a + 0x54) && fabs_f(v[2]) < *(float*)(a + 0x58)) return 1;
     break;
   }
   return 0;

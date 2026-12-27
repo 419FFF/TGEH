@@ -94,7 +94,7 @@ bool func_00120040(char *obj, int arg, unsigned int n, unsigned int *counts, flo
     void func_0012F4C0(float *, int *, int);
     void func_0012F5B0(float *, float *, float *);
     float func_0012E8C0(float *, float *);
-    float func_00131210(float);
+    float fabs_f(float);
     extern int D_003292F0;
     extern float float_0_0;
     unsigned int i, j, k;
@@ -107,7 +107,7 @@ bool func_00120040(char *obj, int arg, unsigned int n, unsigned int *counts, flo
             float *p = pts + k * 4;
             func_0012F5B0(v, p, m);
             v[3] = p[3] - func_0012E8C0(&m[12], v);
-            if (func_00131210(v[2]) * *(float *)(obj + 0x18) + (func_00131210(v[0]) * *(float *)(obj + 0x10) + func_00131210(v[1]) * *(float *)(obj + 0x14))
+            if (fabs_f(v[2]) * *(float *)(obj + 0x18) + (fabs_f(v[0]) * *(float *)(obj + 0x10) + fabs_f(v[1]) * *(float *)(obj + 0x14))
                 - (func_0012E8C0((float *)obj, v) + v[3]) < float_0_0)
                 return false;
         }

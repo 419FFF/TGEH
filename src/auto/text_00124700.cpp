@@ -251,7 +251,7 @@ int *_func_00125120(int *p){extern void _func_00117100(void),_func_00117130(void
 
 extern float D_001D314C;
 float func_0012E8C0(char *a, char *b);
-float func_00131210(float x);
+float fabs_f(float x);
 int func_00129CA0(unsigned int n, int p, unsigned char f);
 void func_00125160(int *param_1)
 {
@@ -260,9 +260,9 @@ void func_00125160(int *param_1)
   unsigned char done = 0;
   if (i < (unsigned int)param_1[1]) {
     do {
-      if (func_00131210(func_0012E8C0(((Tri64 *)param_1[2])[i].v, ((Tri64 *)param_1[2])[i].v + 0x10)) > D_001D314C) break;
-      if (func_00131210(func_0012E8C0(((Tri64 *)param_1[2])[i].v + 0x10, ((Tri64 *)param_1[2])[i].v + 0x20)) > D_001D314C) break;
-      if (func_00131210(func_0012E8C0(((Tri64 *)param_1[2])[i].v + 0x20, ((Tri64 *)param_1[2])[i].v)) > D_001D314C) break;
+      if (fabs_f(func_0012E8C0(((Tri64 *)param_1[2])[i].v, ((Tri64 *)param_1[2])[i].v + 0x10)) > D_001D314C) break;
+      if (fabs_f(func_0012E8C0(((Tri64 *)param_1[2])[i].v + 0x10, ((Tri64 *)param_1[2])[i].v + 0x20)) > D_001D314C) break;
+      if (fabs_f(func_0012E8C0(((Tri64 *)param_1[2])[i].v + 0x20, ((Tri64 *)param_1[2])[i].v)) > D_001D314C) break;
       i++;
     } while (i < (unsigned int)param_1[1]);
   }

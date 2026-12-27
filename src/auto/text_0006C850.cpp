@@ -106,7 +106,7 @@ void func_0012F610(void *, void *);
 void func_0012E6D0(void *, void *, void *);
 void vec3_cross(void *, void *, void *);
 float func_0012EA60(void *);
-float func_00131210(float);
+float fabs_f(float);
 float func_0012E8C0(void *, void *);
 void func_0012F420(void *);
 void func_0012F250(void *, void *, void *);
@@ -157,7 +157,7 @@ void func_0006C850(uint *param_1, int *param_2)
   void func_0012E6D0(void *, void *, void *);
   void vec3_cross(void *, void *, void *);
   float func_0012EA60(void *);
-  float func_00131210(float);
+  float fabs_f(float);
   float func_0012E8C0(void *, void *);
   void func_0012F420(void *);
   void func_0012F250(void *, void *, void *);
@@ -379,11 +379,11 @@ void func_0006C850(uint *param_1, int *param_2)
           func_0012E6D0(&e2, ((char *) v) + 0x20, v);
           vec3_cross(&n, &e1, &e2);
           func_0012EA60(&n);
-          if (func_00131210(n.y) > 0.01f)
+          if (fabs_f(n.y) > 0.01f)
           {
             n.w = func_0012E8C0(&n, v);
             float y = ((((n.w - (*(float volatile *)&c.x * n.x)) - (*(float volatile *)&c.z * n.z)) / n.y) + (*((float *) (param_2[4] + 0x58)))) - a.y;
-            float delta = func_00131210((*((float *) ((*param_2) + 0x34))) - y);
+            float delta = fabs_f((*((float *) ((*param_2) + 0x34))) - y);
             if (best > delta)
             {
               best = delta;

@@ -96,7 +96,7 @@ void func_0003CDA0(char *obj, LimboState *s)
   void func_0012F670(LimboVec *, LimboVec *, char *);
   float func_0012E940(LimboVec *);
   void func_0012ECA0(LimboVec *, float);
-  float func_00131210(float);
+  float fabs_f(float);
   void func_0002D720(char *);
   void func_00131990(const char *);
   __declspec(align(16)) LimboQuery query;
@@ -180,7 +180,7 @@ void func_0003CDA0(char *obj, LimboState *s)
         }
       }
       float lean;
-      if (func_00131210(D_00307D08->axes[D_00313B34].value) >= 0.6f)
+      if (fabs_f(D_00307D08->axes[D_00313B34].value) >= 0.6f)
         lean = -(D_001E461C * D_00307D08->axes[D_00313B34].value);
       else
         lean = D_001E461C;

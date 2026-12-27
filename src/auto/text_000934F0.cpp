@@ -128,7 +128,7 @@ void func_00093990(void)
 {
   static S_00306E68 *D_00306E68;
   float Sin(float);
-  float func_00131210(int);
+  float fabs_f(int);
   int func_00131370(int);
   float func_00131760(void);
   int func_00116A90(int, int, int);
@@ -141,8 +141,8 @@ void func_00093990(void)
   D_00306E68->out1 = (short *)func_00116A90(D_00306E68->in->count * 2, 1, 0);
   D_00306E68->out2 = (short *)func_00116A90(D_00306E68->in->count * 2, 1, 0);
   for (i = 0; i < D_00306E68->in->count; i++) {
-    func_00131210(D_00306E68->in->rows[i].a);
-    func_00131210(D_00306E68->in->rows[i].c);
+    fabs_f(D_00306E68->in->rows[i].a);
+    fabs_f(D_00306E68->in->rows[i].c);
     func_00131370(D_00306E68->in->rows[i].a + D_00306E68->in->rows[i].c);
     D_00306E68->out1[i] = (short)(func_00131760() * 256.0f);
     D_00306E68->out2[i] = (short)(func_00131760() * 256.0f);

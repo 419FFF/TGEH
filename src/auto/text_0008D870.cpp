@@ -31,7 +31,7 @@ void func_0008D870()
     void func_00133F30(int *);
     void func_0011FED0(int, float *);
     float func_00131610(float, float);
-    float func_00131210(float);
+    float fabs_f(float);
     int func_00131460(float);
     void func_00131270(float, float *, float *);
     void update_pad_matrices(int, int);
@@ -62,8 +62,8 @@ void func_0008D870()
     func_0011FED0(D_00313B60, view);
     float heading = func_00131610(view[5], view[9]);
     func_00131270(heading, &sine, &cosine);
-    float halfWidth = func_00131210(sine) + D_001D29F4;
-    float halfHeight = func_00131210(sine * 14.0f) + D_001D29F4;
+    float halfWidth = fabs_f(sine) + D_001D29F4;
+    float halfHeight = fabs_f(sine * 14.0f) + D_001D29F4;
     if (!D_00334F50)
         update_pad_matrices(0, 0);
     func_0013C050();
@@ -135,7 +135,7 @@ void __cdecl _func_0008DD30(void)
 void func_0012E700(float*, int, int);
 void func_0012F810(float*, float*, int);
 float func_0012E910(float*);
-float func_00131210(float);
+float fabs_f(float);
 #pragma optimize("y", on)
 char _func_0008DD60(int o, int q, float r)
 {
@@ -149,14 +149,14 @@ char _func_0008DD60(int o, int q, float r)
     if (func_0012E910(v) - r < rad * rad) return 1;
     break; }
   case 3:
-    if (func_00131210(v[0]) - r < *(float*)(o + 0x54) && func_00131210(v[1]) - r < *(float*)(o + 0x58) && func_00131210(v[2]) - r < *(float*)(o + 0x5c)) return 1;
+    if (fabs_f(v[0]) - r < *(float*)(o + 0x54) && fabs_f(v[1]) - r < *(float*)(o + 0x58) && fabs_f(v[2]) - r < *(float*)(o + 0x5c)) return 1;
     break;
   case 4: {
     float rad = *(float*)(o + 0x54);
-    if (v[0]*v[0] + v[2]*v[2] - rad < rad * rad && func_00131210(v[1]) - rad < *(float*)(o + 0x58)) return 1;
+    if (v[0]*v[0] + v[2]*v[2] - rad < rad * rad && fabs_f(v[1]) - rad < *(float*)(o + 0x58)) return 1;
     break; }
   case 1:
-    if (func_00131210(v[0]) - r < *(float*)(o + 0x54) && func_00131210(v[2]) - r < *(float*)(o + 0x58)) return 1;
+    if (fabs_f(v[0]) - r < *(float*)(o + 0x54) && fabs_f(v[2]) - r < *(float*)(o + 0x58)) return 1;
     break;
   }
   return 0;
@@ -500,8 +500,8 @@ void func_0008E780(void)
             func_0008F1F0(1);
           func_0012E700(&delta, &camera.row[3], entry->object + 0x48);
           func_0012F890(&delta, entry->object);
-          delta.x = func_00131210(delta.x) - func_00131210(*(float *)(entry->object + 0x54));
-          delta.y = func_00131210(delta.z) - func_00131210(*(float *)(entry->object + 0x5c));
+          delta.x = fabs_f(delta.x) - fabs_f(*(float *)(entry->object + 0x54));
+          delta.y = fabs_f(delta.z) - fabs_f(*(float *)(entry->object + 0x5c));
           float ratio = 1.0f - func_0012E910(&delta) / entry->radius;
           float fade = func_001312C0(1.0f, ratio);
           if (fade > max_fade)
@@ -546,7 +546,7 @@ void func_0008E780(void)
   int func_0008E590(float *, float *, float *, int);
   int func_0012E700(float *, float *, int);
   int func_0012F890(float *, int);
-  float func_00131210(float);
+  float fabs_f(float);
   float func_0012E910(float *);
   float func_001312C0(float, float);
   __m128 dummy = _mm_setzero_ps();
@@ -616,8 +616,8 @@ void func_0008E780(void)
             func_0008F1F0(1);
           func_0012E700(dv, pos, *c + 0x48);
           func_0012F890(dv, *c);
-          dv[0] = func_00131210(dv[0]) - func_00131210(*(float *)(*c + 0x54));
-          dv[1] = func_00131210(dv[2]) - func_00131210(*(float *)(*c + 0x5c));
+          dv[0] = fabs_f(dv[0]) - fabs_f(*(float *)(*c + 0x54));
+          dv[1] = fabs_f(dv[2]) - fabs_f(*(float *)(*c + 0x5c));
           a = func_001312C0(1.0f, 1.0f - func_0012E910(dv) / *(float *)((char *)c + 0xc));
           if (a > best)
             best = a;

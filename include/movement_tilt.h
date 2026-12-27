@@ -12,7 +12,7 @@ static __declspec(noinline) void func_00034B80(char *state, char *query, int obj
     float func_0012E8C0(const float *, const float *);
     float vec3_length(const float *);
     float func_00131610(float, float);
-    float func_00131210(float);
+    float fabs_f(float);
     float func_00131240(float);
     void func_0012F0F0(float *);
     void func_0012FCF0(float *, float);
@@ -47,7 +47,7 @@ static __declspec(noinline) void func_00034B80(char *state, char *query, int obj
     b[2] = 0.0f;
     vec3_cross(cr, v, b);
     float angle = func_00131610(vec3_length(cr), func_0012E8C0(v, b));
-    if (func_00131210(angle) > D_001D421C && func_00131210(angle) < D_001D4218) {
+    if (fabs_f(angle) > D_001D421C && fabs_f(angle) < D_001D4218) {
         double turn = v[2];
         turn *= a[0];
         double back = a[2];
@@ -59,9 +59,9 @@ static __declspec(noinline) void func_00034B80(char *state, char *query, int obj
             else
                 *(float *)(state + 0x35c) = *(float *)(state + 0x35c) + 0.05f;
         }
-    } else if (func_00131210(angle) < D_001D4214) {
+    } else if (fabs_f(angle) < D_001D4214) {
         *(float *)(state + 0x358) += 0.025f;
-    } else if (func_00131210(angle) > D_001D420C) {
+    } else if (fabs_f(angle) > D_001D420C) {
         *(float *)(state + 0x358) -= 0.025f;
     }
     if (*(float *)(state + 0x358) < D_001D4208)

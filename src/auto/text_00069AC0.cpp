@@ -248,7 +248,7 @@ char _func_0006A1C0(int owner, int ball, float *point, int data, void (*on_hit)(
   int func_0012F7A0(...);
   int MatrixStore(...);
   char func_001127A0(...);
-  float func_00131210(float);
+  float fabs_f(float);
   float func_0012E910(...);
   extern float float_0_0;
   __declspec(align(16)) M mesh;
@@ -303,7 +303,7 @@ char _func_0006A1C0(int owner, int ball, float *point, int data, void (*on_hit)(
           func_0012F7A0(&q, &cylMtx);
           diff.x = q.x - pos.x;
           diff.z = q.z - pos.z;
-          float ly = func_00131210(q.y - pos.y);
+          float ly = fabs_f(q.y - pos.y);
           float ln = Calc::length(point[0], point[2]);
           float r = group->entries[i].item->size.x;
           float dd = func_0012E910(&diff) - ln - r;

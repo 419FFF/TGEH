@@ -46,7 +46,7 @@ extern Vec3_3EC00 D_002EF4B0, D_003115B4, D_003115A0;
 extern void __cdecl func_000A1D10(int, int, int, void *, float, float);
 extern void __cdecl func_000A1E60(int);
 extern void __cdecl func_000A1F10(int, float);
-extern float __cdecl func_00131210(float);
+extern float __cdecl fabs_f(float);
 extern void __cdecl func_00115170(int, int, float *);
 extern void __cdecl func_0012F7A0(float *, float *);
 extern void __cdecl func_0012FE20(float *, float, float, int);
@@ -113,8 +113,8 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
         if (INPUT->keys[D_00313B4C].value != 0.0f) {
             float turn = INPUT->keys[D_00313B34].value;
             float tilt = INPUT->keys[D_00313AD0].value;
-            turn = func_00131210(turn) * D_001E461C * turn;
-            tilt = func_00131210(tilt) * D_001E461C * tilt;
+            turn = fabs_f(turn) * D_001E461C * turn;
+            tilt = fabs_f(tilt) * D_001E461C * tilt;
             PF(0x314) += turn;
             if (PF(0x314) > 0.61086524f)
                 PF(0x314) = 0.61086524f;
@@ -205,7 +205,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
             if (input->keys[key].value != 0.0f) {
                 _ReadWriteBarrier();
                 float turn = input->keys[key].value;
-                turn = turn * (D_001E461C * func_00131210(turn)) * 2.0f;
+                turn = turn * (D_001E461C * fabs_f(turn)) * 2.0f;
                 func_0012F120(m1);
                 func_0012FCF0(m1, turn);
                 func_0012F270(&PF(0x10), m1);

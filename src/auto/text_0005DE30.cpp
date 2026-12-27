@@ -126,7 +126,7 @@ char func_0005E1C0()
     extern float D_001D3FA8, D_001D3324, D_001D29F4, D_002EEEE0;
     extern float D_002EEE90;
     float func_0012E870(V3*, V3*);
-    float func_00131210(float);
+    float fabs_f(float);
     float func_00131610(float, float);
     void func_001100A0(int, float*);
     void func_0012F6D0(V3*, float);
@@ -157,7 +157,7 @@ char func_0005E1C0()
     } else {
         D_002EEF29 = 1;
     }
-    if (func_00131210(stick_x) > float_0_1 || func_00131210(stick_y) > float_0_1) {
+    if (fabs_f(stick_x) > float_0_1 || fabs_f(stick_y) > float_0_1) {
         D_002EEE8C = 0.0f;
         D_002EEE90 = 0.0f;
         D_002EEF29 = 0;

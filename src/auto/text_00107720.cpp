@@ -158,7 +158,7 @@ void func_00107C40(unsigned int param_1, int param_2, int param_3)
   int func_001100A0(...);
   int vec3_sub(...);
   float vec3_length_sq(...);
-  float func_00131210(float);
+  float fabs_f(float);
   void func_00107BF0(short *, int);
   unsigned int i;
   short *e;
@@ -188,9 +188,9 @@ void func_00107C40(unsigned int param_1, int param_2, int param_3)
       if (vec3_length_sq(d) < r * r)
         func_00107BF0(*pp, param_3);
     } else if (type == 3) {
-      if (func_00131210(d[0]) < *(float *)(*(int *)(((short **)D_00325218)[i] + 10) + 0x54) &&
-          func_00131210(d[1]) < *(float *)(*(int *)(((short **)D_00325218)[i] + 10) + 0x58) &&
-          func_00131210(d[2]) < *(float *)(*(int *)(((short **)D_00325218)[i] + 10) + 0x5c))
+      if (fabs_f(d[0]) < *(float *)(*(int *)(((short **)D_00325218)[i] + 10) + 0x54) &&
+          fabs_f(d[1]) < *(float *)(*(int *)(((short **)D_00325218)[i] + 10) + 0x58) &&
+          fabs_f(d[2]) < *(float *)(*(int *)(((short **)D_00325218)[i] + 10) + 0x5c))
         func_00107BF0(((short **)D_00325218)[i], param_3);
     }
   }

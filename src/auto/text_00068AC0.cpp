@@ -355,7 +355,7 @@ struct Hit_693E0
 };
 void func_000693E0(World_693E0 *self, float *pos, float r, Hit_693E0 *out, int *cnt)
 {
-  float func_00131210(float);
+  float fabs_f(float);
   float func_0012E870(float *, float *);
   for (unsigned int i = 0; i < self->count; i++) {
     if (*cnt == 200) return;
@@ -365,9 +365,9 @@ void func_000693E0(World_693E0 *self, float *pos, float r, Hit_693E0 *out, int *
       float t = r * r + e->radiusSq;
       if (func_0012E870(pos, e->center) > t) continue;
     } else {
-      if (func_00131210(pos[0] - e->center[0]) > r + e->obj->half[0]) continue;
-      if (func_00131210(pos[1] - e->center[1]) > r + e->obj->half[1]) continue;
-      if (func_00131210(pos[2] - e->center[2]) > r + e->obj->half[2]) continue;
+      if (fabs_f(pos[0] - e->center[0]) > r + e->obj->half[0]) continue;
+      if (fabs_f(pos[1] - e->center[1]) > r + e->obj->half[1]) continue;
+      if (fabs_f(pos[2] - e->center[2]) > r + e->obj->half[2]) continue;
     }
     out[*cnt].obj = e->obj;
     out[*cnt].unk8 = 0;

@@ -8,7 +8,7 @@
   int func_0012ED20(void *, void *, float);
   int func_00110060(...);
   int func_0012F7A0(...);
-  float func_00131210(float);
+  float fabs_f(float);
   int func_0012F310(...);
   int func_0012F250(...);
   char obb_overlap_test(...);
@@ -149,7 +149,7 @@
 #define box move.box
 #endif
       COPYI(box, VEC(param_1 + 0xf4));
-      box.y += func_00131210(v[1] * 0.5f);
+      box.y += fabs_f(v[1] * 0.5f);
       func_0012F310(inv, mtx);
       for (i = 0; i < list->count; i++) {
 #ifdef E_INDEX

@@ -170,7 +170,7 @@ void func_00049D90(void){extern int D_002EEB7C;extern int D_002EEB78;int func_00
 
 void func_00049DD0(undefined4*a,undefined4*b,undefined4 c){void vec3_sub(float*,undefined4,undefined4*);float vec3_length(float*);void func_0012ECA0(float*,float);float func_0012EA00(float*);extern float float_1_0;float*p=(float*)(a+3);a[0]=b[0];a[1]=b[1];a[2]=b[2];vec3_sub(p,c,b);float l=vec3_length(p);*(float*)(a+8)=l;func_0012ECA0(p,float_1_0/l);float x=*p;float*q=(float*)(a+6);q[0]=-*(float*)(a+5);q[1]=x;func_0012EA00(q);}
 
-longdouble func_00049E40(int a,undefined4 b){int vec3_sub(...);float func_00131210(float);extern float float_0_0,float_1_0;float q[3];vec3_sub(q,b,a);float r;if(func_00131210(*(float*)(a+12))>func_00131210(*(float*)(a+20)))r=q[0]/(*(float*)(a+32)* *(float*)(a+12));else r=q[2]/(*(float*)(a+32)* *(float*)(a+20));if(r<float_0_0)return float_0_0;if(r>float_1_0)return float_1_0;return r;}
+longdouble func_00049E40(int a,undefined4 b){int vec3_sub(...);float fabs_f(float);extern float float_0_0,float_1_0;float q[3];vec3_sub(q,b,a);float r;if(fabs_f(*(float*)(a+12))>fabs_f(*(float*)(a+20)))r=q[0]/(*(float*)(a+32)* *(float*)(a+12));else r=q[2]/(*(float*)(a+32)* *(float*)(a+20));if(r<float_0_0)return float_0_0;if(r>float_1_0)return float_1_0;return r;}
 
 void func_00049ED0(int a,float *b,int c,float d)
 {

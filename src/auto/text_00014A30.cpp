@@ -8,11 +8,11 @@
 // velocity to output and returns the flight time.
 float _func_00014A30(float *origin, float *basis, float *direction, float angle, float *output, float gravity)
 {
-  float func_00131210(float); float func_00131220(float); float func_00131610(float, float); float func_00131300(float);
+  float fabs_f(float); float func_00131220(float); float func_00131610(float, float); float func_00131300(float);
   void func_0012ED20(float *, float *, float); void func_0012E590(float *, float *); void func_0012E6D0(float *, float *, float *);
   float flight_time, dist_xz, prev_time = 0.0f, tangent, dy;
   float target_pos[3], to_target[3];
-  bool stationary = func_00131210(direction[0]) <= 0.000001f && func_00131210(direction[1]) <= 0.000001f && func_00131210(direction[2]) <= 0.000001f;
+  bool stationary = fabs_f(direction[0]) <= 0.000001f && fabs_f(direction[1]) <= 0.000001f && fabs_f(direction[2]) <= 0.000001f;
   float speed;
   int i;
   for (i = 0; i < 5; ++i) {

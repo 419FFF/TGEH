@@ -449,18 +449,18 @@ void func_00017840(int p)
     x[0x9a] = 0xffffffff;
 }
 #pragma optimize("", on)
-float func_00131210(float);
+float fabs_f(float);
 extern float _D_001D2BF4;
 extern float float_0_0;
 #pragma optimize("p", on)
 static __declspec(noinline) void func_00017960(char *s, float a)
 {
-  if (func_00131210(a) >= _D_001D2BF4) {
+  if (fabs_f(a) >= _D_001D2BF4) {
     if (*(float *)(s + 0x260) != 0.0f && !(s[0x26c] && a < 0.0f) && !(!s[0x26c] && a > 0.0f)) {
-      *(float *)(s + 0x260) += func_00131210(a);
+      *(float *)(s + 0x260) += fabs_f(a);
     } else {
       s[0x26c] = (a > 0.0f) ? 1 : 0;
-      *(float *)(s + 0x260) = func_00131210(a);
+      *(float *)(s + 0x260) = fabs_f(a);
     }
   } else {
     *(float *)(s + 0x260) = 0.0f;

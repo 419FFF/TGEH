@@ -40,7 +40,7 @@ extern Vec3_3EC00 D_002EF4B0, D_003115B4, D_003115A0;
 extern void __cdecl func_000A1D10(int, int, int, void *, float, float);
 extern void __cdecl func_000A1E60(int);
 extern void __cdecl func_000A1F10(int, float);
-extern float __cdecl func_00131210(float);
+extern float __cdecl fabs_f(float);
 extern void __cdecl func_00115170(int, int, float *);
 extern void __cdecl func_0012F7A0(float *, float *);
 extern void __cdecl func_0012FE20(float *, float, float, int);

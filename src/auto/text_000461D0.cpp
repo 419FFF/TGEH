@@ -227,7 +227,7 @@ int path_update_target(char *walker, float *pos, float radius)
 }
 float func_00131760(void);
 float func_00131220(float);
-float func_00131210(float);
+float fabs_f(float);
 /* Finds the walkable grid cell nearest to target (x, z) within a radius that scales with the
    grid's size, then stores that cell's centre at +0x5d4 / +0x5dc and builds a path from the
    grid to it into the path at +0x118. Returns 0 when a path was found, 3 when the grid is
@@ -266,8 +266,8 @@ int path_find_to_target(char *grid, float *target)
         float squared = (float)(dx * dx + dz * dz);
         const float &distance = ((float (*)(int))func_00131220)(*(int *)&squared);
         delta = radius - distance;
-        if (func_00131210(delta) < nearest) {
-          nearest = func_00131210(delta);
+        if (fabs_f(delta) < nearest) {
+          nearest = fabs_f(delta);
           best = index;
           chosen[0] = point[0];
           chosen[2] = point[1];

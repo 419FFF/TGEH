@@ -149,11 +149,11 @@ void func_00113B10(int param_1)
 }
 
 float func_0012E8C0(...);
-float func_00131210(float);
+float fabs_f(float);
 int func_00129CA0(...);
 extern float D_001D314C;
 float func_0012E8C0(char *a, char *b);
-float func_00131210(float x);
+float fabs_f(float x);
 int func_00129CA0(unsigned int n, int p, unsigned char f);
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
@@ -175,9 +175,9 @@ static __forceinline bool isFlat(int *p)
 {
     unsigned int i;
     for (i = 0; i < (unsigned int)p[1]; i++) {
-        if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40, (char *)p[4] + i * 0x40 + 0x10)) > D_001D314C) break;
-        if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x10, (char *)p[4] + i * 0x40 + 0x20)) > D_001D314C) break;
-        if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x20, (char *)p[4] + i * 0x40)) > D_001D314C) break;
+        if (fabs_f(func_0012E8C0((char *)p[4] + i * 0x40, (char *)p[4] + i * 0x40 + 0x10)) > D_001D314C) break;
+        if (fabs_f(func_0012E8C0((char *)p[4] + i * 0x40 + 0x10, (char *)p[4] + i * 0x40 + 0x20)) > D_001D314C) break;
+        if (fabs_f(func_0012E8C0((char *)p[4] + i * 0x40 + 0x20, (char *)p[4] + i * 0x40)) > D_001D314C) break;
     }
     return i >= (unsigned int)p[1];
 }
@@ -196,9 +196,9 @@ static __forceinline bool CheckStripTriangles(int *p)
 {
     unsigned int i;
     for (i = 0; i < (unsigned int)p[1]; i++) {
-        if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40, (char *)p[4] + i * 0x40 + 0x10)) > D_001D314C) break;
-        if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x10, (char *)p[4] + i * 0x40 + 0x20)) > D_001D314C) break;
-        if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x20, (char *)p[4] + i * 0x40)) > D_001D314C) break;
+        if (fabs_f(func_0012E8C0((char *)p[4] + i * 0x40, (char *)p[4] + i * 0x40 + 0x10)) > D_001D314C) break;
+        if (fabs_f(func_0012E8C0((char *)p[4] + i * 0x40 + 0x10, (char *)p[4] + i * 0x40 + 0x20)) > D_001D314C) break;
+        if (fabs_f(func_0012E8C0((char *)p[4] + i * 0x40 + 0x20, (char *)p[4] + i * 0x40)) > D_001D314C) break;
     }
     return i >= (unsigned int)p[1];
 }
@@ -209,9 +209,9 @@ void func_00113B20(int *p)
     if (*(char *)((int)p + 0xd) == 0) {
         if (*(char *)(p + 3) == 0) {
             for (i = 0; i < (unsigned int)p[1]; i++) {
-                if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40, (char *)p[4] + i * 0x40 + 0x10)) > D_001D314C) break;
-                if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x10, (char *)p[4] + i * 0x40 + 0x20)) > D_001D314C) break;
-                if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x20, (char *)p[4] + i * 0x40)) > D_001D314C) break;
+                if (fabs_f(func_0012E8C0((char *)p[4] + i * 0x40, (char *)p[4] + i * 0x40 + 0x10)) > D_001D314C) break;
+                if (fabs_f(func_0012E8C0((char *)p[4] + i * 0x40 + 0x10, (char *)p[4] + i * 0x40 + 0x20)) > D_001D314C) break;
+                if (fabs_f(func_0012E8C0((char *)p[4] + i * 0x40 + 0x20, (char *)p[4] + i * 0x40)) > D_001D314C) break;
             }
             if (i >= (unsigned int)p[1]) *(char *)(p + 3) = 1;
         }

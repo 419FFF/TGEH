@@ -155,7 +155,7 @@ bool _func_0002EC40(float *p, float r, float h, int obj, float *out) {
   int _func_001100A0(...);
   void _func_0012F7A0(...);
   float _func_00131220(int);
-  float _func_00131210(float);
+  float fabs_f(float);
   struct V4 { float x, y, z, w; };
   char *mat;
   _func_001100A0(*(int *)(obj + 0x2c), &mat);
@@ -169,7 +169,7 @@ bool _func_0002EC40(float *p, float r, float h, int obj, float *out) {
   float ey = *(float *)(obj + 0x34);
   float len = ex * ex + ez * ez;
   len = _func_00131220(*(int *)&len);
-  if (_func_00131210(p[1] - v.y) > ey + h)
+  if (fabs_f(p[1] - v.y) > ey + h)
     return false;
   float dz = p[2] - v.z;
   float dx = p[0] - v.x;

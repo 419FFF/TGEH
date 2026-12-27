@@ -99,7 +99,7 @@ void _func_0003DA60(char *a, char *b)
     extern float _D_002EE850, _D_002EE848;
     void _func_0002E990(void*, int); void _func_00131270(float, float*, float*); int _func_000A1F50(int);
     float *_func_0009C7A0(void*, void*, int); void _func_0012F670(float*, float*, void*); float _func_0012EA60(float*);
-    float _func_00131610(float, float); float _func_00131210(float); void _func_0012F120(float*);
+    float _func_00131610(float, float); float fabs_f(float); void _func_0012F120(float*);
     void _func_0012FE20(float*, int, float, int); void MatrixStore(void*, void*); void _func_000A1D10(int, int, int, void*, float, int);
     void _func_0012ECA0(float*, float); float _func_0012E940(float*); float _func_0012E910(float*); void _func_0012EC80(float*, float);
     void _func_00068F90(void*, float*, void*); void _func_0012ED20(float*, float*, float); void _func_0002E300();
@@ -143,7 +143,7 @@ void _func_0003DA60(char *a, char *b)
         _func_0012EA60(r);
         ang = _func_00131610(r[0], r[2]);
         sign = ang < 0.0f ? -1.0f : 1.0f;
-        ang = _func_00131210(ang);
+        ang = fabs_f(ang);
         if (ang > 0.6f) {
             *(float*)(b + 0x178) *= 0.5f;
             ang = 0.6f;
@@ -265,7 +265,7 @@ void _func_0003DA60(char *a, char *b)
         float d = m.m[14];
         if (d > m2.m[14]) d = m2.m[14];
         d -= *(float*)(a + 0xf0);
-        float z = max_f(_D_002EE850 * 0.4f + 5.0f, _func_00131210(d) + 5.0f);
+        float z = max_f(_D_002EE850 * 0.4f + 5.0f, fabs_f(d) + 5.0f);
         r[2] = z;
         r[0] = _D_002EE848 * 0.4f + 5.0f;
         func_0002E000(b, (Vec3f*)v, (Vec3f*)r, 0.1f, 0);

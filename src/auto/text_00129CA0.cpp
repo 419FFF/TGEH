@@ -3,7 +3,7 @@
 
 int _func_00117100(void);
 int _func_00116A90(int, int, int);
-float _func_00131210(int);
+float fabs_f(int);
 float vec3_length(int);
 #include <math.h>
 #include <string.h>
@@ -12,7 +12,7 @@ void func_00117100(void);
 void func_00117130(void);
 void *func_00116A90(unsigned int, int, int);
 void heap_free(void *);
-float func_00131210(float);
+float fabs_f(float);
 float vec3_length(float *);
 float func_0012EA60(float *);
 short func_00131460(float);
@@ -80,8 +80,8 @@ Track *_func_00129CA0(unsigned int n, float (*mats)[4][4], bool noScale)
         if (!noScale) {
             for (unsigned int r = 0; r < 3; r++)
                 for (unsigned int c = 0; c < 3; c++)
-                    if (func_00131210(mats[i][r][c]) > mx[r][c])
-                        mx[r][c] = func_00131210(mats[i][r][c]);
+                    if (fabs_f(mats[i][r][c]) > mx[r][c])
+                        mx[r][c] = fabs_f(mats[i][r][c]);
         } else {
             for (unsigned int r = 0; r < 3; r++)
                 if (vec3_length(mats[i][r]) > smax[r])
@@ -90,8 +90,8 @@ Track *_func_00129CA0(unsigned int n, float (*mats)[4][4], bool noScale)
                 work.flags |= 2;
         }
         for (unsigned int r = 0; r < 3; r++)
-            if (func_00131210(mats[i][3][r]) > tmax[r])
-                tmax[r] = func_00131210(mats[i][3][r]);
+            if (fabs_f(mats[i][3][r]) > tmax[r])
+                tmax[r] = fabs_f(mats[i][3][r]);
         if (tmax[0] > 3200.0f || tmax[1] > 3200.0f || tmax[2] > 3200.0f)
             work.flags |= 4;
     }

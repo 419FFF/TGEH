@@ -39,7 +39,7 @@ int func_00033EB0(char *entity, char *state)
     extern int D_00313AD0, D_00313B34, D_00313B60;
     extern char D_001D3CD4, D_001D4150, D_001D4144, D_001D4138;
     extern unsigned char D_00307CF8;
-    float func_00131210(float);
+    float fabs_f(float);
     float func_00131610(float, float);
     float func_0012E910(const float *);
     signed char func_0009F820(void);
@@ -69,7 +69,7 @@ int func_00033EB0(char *entity, char *state)
     __declspec(align(16)) float cameraMatrix[16];
     float &speed = *(float *)(state + 0x314);
     if (*(int *)(D_00307D08 + 4) == 3) {
-        stickAngle = func_00131210((*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6]);
+        stickAngle = fabs_f((*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6]);
     } else {
         stick[0] = (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6];
         stick[1] = (*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6];
@@ -131,7 +131,7 @@ int func_00033EB0(char *entity, char *state)
     func_0012EA60(projected);
     stickMagnitude = func_00131610(projected[0], projected[2]);
     sign = stickMagnitude < 0.0f ? -1.0f : 1.0f;
-    stickMagnitude = func_00131210(stickMagnitude);
+    stickMagnitude = fabs_f(stickMagnitude);
     switch (moveMode) {
     case 0:
         if (stickMagnitude > 0.1f) {

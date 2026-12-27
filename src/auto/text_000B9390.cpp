@@ -111,7 +111,7 @@ void lid_update(void)
   int func_00011E30(...);
   int func_00103990(...);
   char func_000B8A40(void);
-  float func_00131210(float);
+  float fabs_f(float);
   int func_000B7320(...);
   extern char D_002EECC0[];
   extern float D_001E461C;
@@ -167,7 +167,7 @@ void lid_update(void)
     func_00110060(lid->model, lid_turn);
     func_0012FE20(&lid_turn[0][0], 0.0f, 0.0f, lid->angle);
     func_001105E0(lid->model, lid_turn, 0);
-    if (func_00131210(lid->speed) < 0.01f) {
+    if (fabs_f(lid->speed) < 0.01f) {
       lid->state = 3;
     }
     break;
@@ -461,7 +461,7 @@ void func_000B9EE0(int kart)
   int func_0012E700(...);
   int func_0012F810(...);
   int func_001313C0(float);
-  float func_00131210(float);
+  float fabs_f(float);
   int func_00103210(...);
   int func_00103990(...);
   extern char D_001D918C, D_001D9168;
@@ -486,9 +486,9 @@ void func_000B9EE0(int kart)
   for (i = 0; i < 10; i++) {
     func_0012E700(&from_checkpoint, &kart_from_track, D_00314310[i]->center);
     func_0012F810(&in_checkpoint, &from_checkpoint, D_00314310[i]);
-    if (func_00131210(in_checkpoint.x) < D_00314310[i]->size[0] &&
-        func_00131210(in_checkpoint.y) < D_00314310[i]->size[1] &&
-        func_00131210(in_checkpoint.z) < D_00314310[i]->size[2]) {
+    if (fabs_f(in_checkpoint.x) < D_00314310[i]->size[0] &&
+        fabs_f(in_checkpoint.y) < D_00314310[i]->size[1] &&
+        fabs_f(in_checkpoint.z) < D_00314310[i]->size[2]) {
       if (i - checkpoint == 1 || (i == 0 && checkpoint == 9)) {
         checkpoint++;
         fraction = 0.0f;

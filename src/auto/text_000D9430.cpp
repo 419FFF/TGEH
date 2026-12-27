@@ -322,7 +322,7 @@ void __cdecl _func_000DA100(void)
     }
 }
 
-unsigned char func_000DA2A0(char *p) { extern float D_001D27F4,D_001D3ADC; extern float func_00131210(float); extern void func_0012FE20(void*,int,int,float); extern int part_update_transform(...); float f=(*(float *)(p+0x130)-*(float *)(p+0x12c))*D_001D27F4; if(func_00131210(f)>D_001D3ADC) { f=f+*(float *)(p+0x12c); *(float *)(p+0x12c)=f; func_0012FE20(p+0xa0,0,0,f); part_update_transform(p+0xa0,*(int *)(p+0x94)); return 0; } return 1; }
+unsigned char func_000DA2A0(char *p) { extern float D_001D27F4,D_001D3ADC; extern float fabs_f(float); extern void func_0012FE20(void*,int,int,float); extern int part_update_transform(...); float f=(*(float *)(p+0x130)-*(float *)(p+0x12c))*D_001D27F4; if(fabs_f(f)>D_001D3ADC) { f=f+*(float *)(p+0x12c); *(float *)(p+0x12c)=f; func_0012FE20(p+0xa0,0,0,f); part_update_transform(p+0xa0,*(int *)(p+0x94)); return 0; } return 1; }
 
 float __cdecl _func_000DA320(float a,float b) { extern float _D_001D286C,_D_001D2868; if(b>a){ float d=b-a; if(d<_D_001D286C) return d; return d-_D_001D2868; } if(a-b<_D_001D286C) return b-a; return (b-a)+_D_001D2868; }
 

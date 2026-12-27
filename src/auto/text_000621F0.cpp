@@ -340,7 +340,7 @@ void camera_aim_update()
     void func_0012ECA0(float*, float);
     int func_0012F7A0(...);
     int func_000A06A0(...);
-    float func_00131210(float);
+    float fabs_f(float);
     int func_001105E0(...);
     int func_000B5650(...);
     int func_0012F120(...);
@@ -385,8 +385,8 @@ void camera_aim_update()
             int axes = *(int*)(D_00307D08 + 0x10);
             float stick_x = *(float*)(axes + D_00313B34 * 24);
             float stick_y = *(float*)(axes + D_00313AD0 * 24);
-            stick_x = func_00131210(stick_x + stick_x) * stick_x;
-            stick_y = func_00131210(stick_y + stick_y) * stick_y;
+            stick_x = fabs_f(stick_x + stick_x) * stick_x;
+            stick_y = fabs_f(stick_y + stick_y) * stick_y;
             camera_matrix[12] += stick_x * 20.0f;
             camera_matrix[13] -= stick_y * 20.0f;
             /* Clamp the camera's offset to -280..280 (x) and -200..200 (y), and nudge the

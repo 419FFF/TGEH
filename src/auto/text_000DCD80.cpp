@@ -915,7 +915,7 @@ void func_000DE4F0(int *self)
   extern int D_0031F530;
 
   float func_00131610(float, float);
-  float func_00131210(float);
+  float fabs_f(float);
   int func_00103210(char *);
   void sound_play(int, int);
   void func_001031A0(int, float);
@@ -959,7 +959,7 @@ void func_000DE4F0(int *self)
       *(float *)&self[0xbd] = 15.0f;
     else if (swing < -15.0f)
       *(float *)&self[0xbd] = -15.0f;
-    if (func_00131210(prev_swing) < D_001D2B64 && func_00131210(*(float *)&self[0xbd]) >= D_001D2B64)
+    if (fabs_f(prev_swing) < D_001D2B64 && fabs_f(*(float *)&self[0xbd]) >= D_001D2B64)
       sound_play(func_00103210(&D_001DB864), 0);
   }
   func_00110060(self[1], xform);

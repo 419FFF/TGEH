@@ -188,7 +188,7 @@ void func_0006FD40(void) {
 
 void func_0006FD50(int p) { extern int D_00308158; extern int D_002FA2CC; extern int D_002FA088[256]; extern int _func_0009CC90(int,int); int x=_func_0009CC90(D_00308158,p); D_002FA088[D_002FA2CC]=x; ++D_002FA2CC; }
 
-bool func_0006FD80(void) { extern int g_player; extern int D_002FA2CC; extern int D_002FA088[]; extern void _func_00110060(int, float *); extern void _func_0012E700(float *, float *, int); extern void _func_0012F810(float *, float *, int); extern float _func_00131210(float); __declspec(align(16)) float m[16]; __declspec(align(16)) float v[4]; __declspec(align(16)) float d[4]; int i; _func_00110060(*(int *)(g_player + 0x2c), m); for (i = 0; i < D_002FA2CC; i++) { _func_0012E700(v, &m[12], D_002FA088[i] + 0x48); _func_0012F810(d, v, D_002FA088[i]); if (_func_00131210(d[0]) < *(float *)(D_002FA088[i] + 0x54) && _func_00131210(d[1]) < *(float *)(D_002FA088[i] + 0x58) && _func_00131210(d[2]) < *(float *)(D_002FA088[i] + 0x5c)) return true; } return false; }
+bool func_0006FD80(void) { extern int g_player; extern int D_002FA2CC; extern int D_002FA088[]; extern void _func_00110060(int, float *); extern void _func_0012E700(float *, float *, int); extern void _func_0012F810(float *, float *, int); extern float fabs_f(float); __declspec(align(16)) float m[16]; __declspec(align(16)) float v[4]; __declspec(align(16)) float d[4]; int i; _func_00110060(*(int *)(g_player + 0x2c), m); for (i = 0; i < D_002FA2CC; i++) { _func_0012E700(v, &m[12], D_002FA088[i] + 0x48); _func_0012F810(d, v, D_002FA088[i]); if (fabs_f(d[0]) < *(float *)(D_002FA088[i] + 0x54) && fabs_f(d[1]) < *(float *)(D_002FA088[i] + 0x58) && fabs_f(d[2]) < *(float *)(D_002FA088[i] + 0x5c)) return true; } return false; }
 
 void func_0006FE60(void)
 {

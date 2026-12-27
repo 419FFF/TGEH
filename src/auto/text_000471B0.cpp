@@ -250,7 +250,7 @@ unsigned _func_00047960(int actor_addr, float *range, float lim_param, float eye
   extern int D_00307DF8;
   void func_00110060(int, Mat *);
   void func_0012F7A0(Vec3 *, Mat *);
-  float func_00131210(float);
+  float fabs_f(float);
   void func_0012E6D0(Vec3 *, Vec3 *, Vec3 *);
   float func_0012E940(Vec3 *);
   void func_0012ECA0(Vec3 *, float);
@@ -290,7 +290,7 @@ unsigned _func_00047960(int actor_addr, float *range, float lim_param, float eye
   func_0012F7A0(&self_pos, &self_mtx);
   func_0012F7A0(&player_pos, &player_mtx);
   self_pos.y -= eye_offset;
-  vert_gap = func_00131210(self_pos.y - player_pos.y);
+  vert_gap = fabs_f(self_pos.y - player_pos.y);
   func_0012E6D0(&to_player, &player_pos, &self_pos);
   dist = func_0012E940(&to_player);
   func_0012ECA0(&to_player, 1.0f / dist);
