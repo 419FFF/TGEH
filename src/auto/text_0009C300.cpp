@@ -23,7 +23,11 @@ static inline int CompareEntryNames(NamedEntry *x, NamedEntry *y)
     return func_0013F2E9(x->name, y->name);
 }
 
-void func_0009C300(void)
+// Builds the shared sound item pool: marks the sound objects that are used and counts their
+// items, allocates one pool (D_0030BFE0) for them, then moves every type-2 entry's items into
+// it with their names interned in the string pool, frees the old arrays, and sets each entry
+// to type 3.
+void _func_0009C300(void)
 {
   extern unsigned int D_003104B4;
   extern SoundObj *g_objects[];
