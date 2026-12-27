@@ -147,25 +147,28 @@ extern int D_00314FF4, D_00314FF8, D_00315000, D_00315010, D_00315014, D_00314F0
 extern float D_00314FE4, float_0_0, D_001D9CF4, D_001D9CF0, D_00314F60, D_00314F64, D_00314F68, D_00314F80, D_00314F84, D_00314F88;
 extern float D_00314FB4, D_00314FB8, D_00314FBC_f, D_00314FCC, D_00314FD0, D_00314FD4, D_001D9CC8, D_001D41D4, D_001D5050, D_001D9CC4, D_00314FE0, D_001D2A14, D_00314F9C, D_00314FA0, D_00314FA4, D_00314FDC, D_00314FD8, D_001D27EC;
 extern char D_0000FFFB[];
+// Per-frame update of the transforms of the scene's moving objects: aims the two first objects
+// at their positions (their sway is in D_00314FE4), sets the others from the animated offsets and
+// rotations, and clears bit 2 of each object's flags word (+0x20).
 void func_000C51B0(void)
 {
     struct Vec3 { float x, y, z; };
-    __declspec(align(16)) float a[16];
-    __declspec(align(16)) float b[16];
-    __declspec(align(16)) float c[16];
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float rot_a[16];
+    __declspec(align(16)) float rot_b[16];
 
-    func_0012F120(a);
-    func_0012FE20(a, -0.15f, 3.1415927f, 0.0f);
-    func_0012F120(a);
-    func_0012FE20(a, 0.0f, 3.1415927f, 0.0f);
-    a[12] = 0.0f;
-    a[13] = -3000.0f;
-    a[14] = 85000.0f;
-    func_001105E0(*(int *)(D_00314FF4 + 0x2c), a, 0);
+    func_0012F120(m);
+    func_0012FE20(m, -0.15f, 3.1415927f, 0.0f);
+    func_0012F120(m);
+    func_0012FE20(m, 0.0f, 3.1415927f, 0.0f);
+    m[12] = 0.0f;
+    m[13] = -3000.0f;
+    m[14] = 85000.0f;
+    func_001105E0(*(int *)(D_00314FF4 + 0x2c), m, 0);
     if (D_00314FE4 < float_0_0)
         D_00314FE4 += D_001D9CF4;
-    a[14] += D_00314FE4 - D_001D9CF0;
-    func_001105E0(D_00315010, a, 0);
+    m[14] += D_00314FE4 - D_001D9CF0;
+    func_001105E0(D_00315010, m, 0);
     func_00110000(D_00315010);
     *(unsigned short *)(*(int *)(D_00314FF4 + 0x2c) + 0x20) &= 0xfffb;
     *(unsigned short *)(D_00315010 + 0x20) &= 0xfffb;
@@ -177,26 +180,26 @@ void func_000C51B0(void)
     D_00314F84 = D_00314FD0 * D_001D41D4 + D_001D5050;
     D_00314F88 = D_00314FD4 + D_001D9CC4;
     if (D_00314F00 != 0xb) {
-        func_0012F120(a);
-        func_0012FE20(a, D_00314F9C, D_00314FA0, D_00314FA4);
+        func_0012F120(m);
+        func_0012FE20(m, D_00314F9C, D_00314FA0, D_00314FA4);
     } else {
-        func_0012F120(a);
-        func_0012F120(b);
-        func_0012FE20(b, 0.0f, D_00314FE0 * D_001D2A14, D_00314FE0);
-        func_0012F120(c);
-        func_0012FE20(c, D_00314FE0, 0.0f, 0.0f);
-        func_0012F250(a, c, b);
+        func_0012F120(m);
+        func_0012F120(rot_a);
+        func_0012FE20(rot_a, 0.0f, D_00314FE0 * D_001D2A14, D_00314FE0);
+        func_0012F120(rot_b);
+        func_0012FE20(rot_b, D_00314FE0, 0.0f, 0.0f);
+        func_0012F250(m, rot_b, rot_a);
     }
-    *(Vec3 *)&a[12] = *(Vec3 *)&D_00314F60;
-    func_001105E0(*(int *)(D_00314FF8 + 0x2c), a, 0);
-    func_0012F120(a);
-    func_0012F120(b);
-    func_0012FE20(b, 0.0f, 0.0f, D_00314FDC * D_001D27EC);
-    func_0012F120(c);
-    func_0012FE20(c, D_00314FDC, D_00314FD8, 0.0f);
-    func_0012F250(a, c, b);
-    *(Vec3 *)&a[12] = *(Vec3 *)&D_00314F80;
-    func_001105E0(*(int *)(D_00315000 + 0x2c), a, 0);
+    *(Vec3 *)&m[12] = *(Vec3 *)&D_00314F60;
+    func_001105E0(*(int *)(D_00314FF8 + 0x2c), m, 0);
+    func_0012F120(m);
+    func_0012F120(rot_a);
+    func_0012FE20(rot_a, 0.0f, 0.0f, D_00314FDC * D_001D27EC);
+    func_0012F120(rot_b);
+    func_0012FE20(rot_b, D_00314FDC, D_00314FD8, 0.0f);
+    func_0012F250(m, rot_b, rot_a);
+    *(Vec3 *)&m[12] = *(Vec3 *)&D_00314F80;
+    func_001105E0(*(int *)(D_00315000 + 0x2c), m, 0);
 }
 
 #pragma optimize("", on)
