@@ -36,7 +36,11 @@ void func_00123170(int a0, int a1, int a2) {
     D_001E7D58 = a2;
 }
 
-unsigned char func_00123190(float *p, float *lo, float *hi, int arg)
+// Grows the box lo..hi so it encloses a node: when the node is visible and
+// has its bounds flag set, its eight corners (center +/- half extents, moved
+// by the node's transform) are added. Then each child without the hide flag
+// is visited. Returns 0 if a child is rejected, 1 otherwise.
+unsigned char func_00123190(float *node, float *lo, float *hi, int arg)
 {
   extern int D_003268B0;
   extern int D_00325314[];
@@ -49,26 +53,26 @@ unsigned char func_00123190(float *p, float *lo, float *hi, int arg)
   struct Vec4 { float x, y, z, w; };
   Vec4 corner;
   Mat *world;
-  Mat local;
+  Mat local_mat;
   Mat matrix;
   unsigned int i;
   unsigned char *child;
-  unsigned int mode = ((unsigned char *)p)[0x22];
+  unsigned int kind = ((unsigned char *)node)[0x22];
 
-  if (D_00325314[mode * 7] != 0 && (((unsigned short *)p)[0x10] & 0x201) == 0 && mode == D_003268B0) {
-    if ((((unsigned short *)p)[0x10] & 0x400) == 0)
+  if (D_00325314[kind * 7] != 0 && (((unsigned short *)node)[0x10] & 0x201) == 0 && kind == D_003268B0) {
+    if ((((unsigned short *)node)[0x10] & 0x400) == 0)
       return 0;
-    func_001100A0(p, &world);
-    if ((((unsigned short *)p)[0x10] & 0x800) && *(int *)((char *)p + 0xe4) != 0) {
-      func_001151F0(*(int *)((char *)p + 0xe4), 0, &local);
-      MatrixMultiplyInPlace(&local, world);
-      world = &local;
+    func_001100A0(node, &world);
+    if ((((unsigned short *)node)[0x10] & 0x800) && *(int *)((char *)node + 0xe4) != 0) {
+      func_001151F0(*(int *)((char *)node + 0xe4), 0, &local_mat);
+      MatrixMultiplyInPlace(&local_mat, world);
+      world = &local_mat;
     }
     func_0012F4C0(&matrix, world, arg);
     for (i = 0; i < 8; i++) {
-      corner.x = (i & 1) ? p[4] + p[0] : p[0] - p[4];
-      corner.y = (i & 2) ? p[5] + p[1] : p[1] - p[5];
-      corner.z = (i & 4) ? p[2] + p[6] : p[2] - p[6];
+      corner.x = (i & 1) ? node[4] + node[0] : node[0] - node[4];
+      corner.y = (i & 2) ? node[5] + node[1] : node[1] - node[5];
+      corner.z = (i & 4) ? node[2] + node[6] : node[2] - node[6];
       corner.w = 1.0f;
       func_0012F7A0(&corner, &matrix);
       if (hi[0] < corner.x)
@@ -85,7 +89,7 @@ unsigned char func_00123190(float *p, float *lo, float *hi, int arg)
         lo[2] = corner.z;
     }
   }
-  for (child = *(unsigned char **)((char *)p + 0x28); child != 0; child = *(unsigned char **)(child + 0xc)) {
+  for (child = *(unsigned char **)((char *)node + 0x28); child != 0; child = *(unsigned char **)(child + 0xc)) {
     if ((child[6] & 0x38) == 0 && !func_00123190(*(float **)child, lo, hi, arg))
       return 0;
   }
