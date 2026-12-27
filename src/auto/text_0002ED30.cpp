@@ -601,7 +601,10 @@ void func_0002FAB0(char *obj)
 }
 
 #pragma optimize("y", on)
-void actor_update_ik_targets(int param_1)
+// Recomputes the actor's IK targets from the current animation pose and stores them in the
+// actor's IK state (ik, at actor+0x110): foot positions and their offsets, hand midpoint, head
+// position, and the body offset. Each target is sampled from the skeleton's bone matrices.
+void actor_update_ik_targets(int actor)
 {
   int object_get_property(...);
   extern char D_001D3DE0;
@@ -644,83 +647,91 @@ void actor_update_ik_targets(int param_1)
   __declspec(align(16)) float lfoot[16];
   __declspec(align(16)) float rfoot[16];
 
-  iVar2 = *(int *)(param_1 + 0x110);
-  puVar4 = (int *)object_get_property(param_1, &D_001D3DE0, 0);
-  iVar1 = param_1 + 100;
+  iVar2 = *(int *)(actor + 0x110);
+  puVar4 = (int *)object_get_property(actor, &D_001D3DE0, 0);
+  iVar1 = actor + 100;
   anim_play(iVar1, 1, puVar4[0], puVar4[1], puVar4[2], 0);
-  uVar5 = func_00115100(*(int *)(param_1 + 0x98), &D_001D3DD4);
-  uVar6 = func_00115100(*(int *)(param_1 + 0x98), &D_001D3408);
-  func_00115170(*(int *)(param_1 + 0x98), uVar5, lfoot);
-  func_00115170(*(int *)(param_1 + 0x98), uVar6, rfoot);
+  uVar5 = func_00115100(*(int *)(actor + 0x98), &D_001D3DD4);
+  uVar6 = func_00115100(*(int *)(actor + 0x98), &D_001D3408);
+  func_00115170(*(int *)(actor + 0x98), uVar5, lfoot);
+  func_00115170(*(int *)(actor + 0x98), uVar6, rfoot);
+  /* left and right foot positions */
   *(float *)(iVar2 + 0xbc) = lfoot[12];
   *(float *)(iVar2 + 0xc0) = lfoot[13];
   *(float *)(iVar2 + 0xc4) = lfoot[14];
   *(float *)(iVar2 + 200) = rfoot[12];
   *(float *)(iVar2 + 0xcc) = rfoot[13];
   *(float *)(iVar2 + 0xd0) = rfoot[14];
-  puVar4 = (int *)object_get_property(param_1, &D_001D3DB8, 0);
+  /* foot offsets between two poses, one per foot */
+  puVar4 = (int *)object_get_property(actor, &D_001D3DB8, 0);
   anim_play(iVar1, 1, puVar4[0], puVar4[0], puVar4[2], 0);
-  func_00115170(*(int *)(param_1 + 0x98), 0, m190);
+  func_00115170(*(int *)(actor + 0x98), 0, m190);
   anim_play(iVar1, 1, puVar4[1], puVar4[1], puVar4[2], 0);
-  func_00115170(*(int *)(param_1 + 0x98), 0, m150);
+  func_00115170(*(int *)(actor + 0x98), 0, m150);
   vec3_sub(iVar2 + 0xec, &m150[12], &m190[12]);
-  puVar4 = (int *)object_get_property(param_1, &D_001D3D9C, 0);
+  puVar4 = (int *)object_get_property(actor, &D_001D3D9C, 0);
   anim_play(iVar1, 1, puVar4[0], puVar4[0], puVar4[2], 0);
-  func_00115170(*(int *)(param_1 + 0x98), 0, m190);
+  func_00115170(*(int *)(actor + 0x98), 0, m190);
   anim_play(iVar1, 1, puVar4[1], puVar4[1], puVar4[2], 0);
-  func_00115170(*(int *)(param_1 + 0x98), 0, m150);
+  func_00115170(*(int *)(actor + 0x98), 0, m150);
   vec3_sub(iVar2 + 0xf8, &m150[12], &m190[12]);
-  *(int *)(iVar2 + 0x1c8) = func_00115100(*(int *)(param_1 + 0x98), &D_001D3D90);
-  *(int *)(iVar2 + 0x1cc) = func_00115100(*(int *)(param_1 + 0x98), &D_001D3D84);
+  /* hand bones */
+  *(int *)(iVar2 + 0x1c8) = func_00115100(*(int *)(actor + 0x98), &D_001D3D90);
+  *(int *)(iVar2 + 0x1cc) = func_00115100(*(int *)(actor + 0x98), &D_001D3D84);
   if (func_000A21A0(*(int *)(iVar2 + 0x238))) {
     __declspec(align(16)) float lhand[16];
     __declspec(align(16)) float rhand[16];
-    iVar8 = object_get_property(param_1, &D_001D3D68, 0);
+    iVar8 = object_get_property(actor, &D_001D3D68, 0);
     func_000A1D10(*(int *)(iVar2 + 0x238), 1, *(int *)(iVar8 + 4), *(int *)(iVar8 + 4), *(int *)(iVar8 + 8), 0);
     func_00115170(*(int *)(*(int *)(*(int *)(iVar2 + 0x238) + 0x18) + 0x34), *(int *)(iVar2 + 0x1cc), lhand);
     func_00115170(*(int *)(*(int *)(*(int *)(iVar2 + 0x238) + 0x18) + 0x34), *(int *)(iVar2 + 0x1c8), rhand);
+    /* hand midpoint, scaled by D_001D27EC */
     *(float *)(iVar2 + 0xe0) = (rhand[12] + lhand[12]) * D_001D27EC;
     *(float *)(iVar2 + 0xe4) = (rhand[13] + lhand[13]) * D_001D27EC;
     *(float *)(iVar2 + 0xe8) = (rhand[14] + lhand[14]) * D_001D27EC;
   }
-  iVar8 = object_get_property(param_1, &D_001D3D50, 0);
+  /* body position: midpoint of the two feet, lifted by 10 units */
+  iVar8 = object_get_property(actor, &D_001D3D50, 0);
   anim_play(iVar1, 1, *(int *)(iVar8 + 4), *(int *)(iVar8 + 4), *(int *)(iVar8 + 8), 0);
-  func_00115170(*(int *)(param_1 + 0x98), uVar5, m190);
-  func_00115170(*(int *)(param_1 + 0x98), uVar6, m150);
+  func_00115170(*(int *)(actor + 0x98), uVar5, m190);
+  func_00115170(*(int *)(actor + 0x98), uVar6, m150);
   vec3_add(local_19c, &m190[12], &m150[12]);
   func_0012ECA0(local_19c, 0x3f000000);
   *(int *)(iVar2 + 0xd4) = local_19c[0];
   *(int *)(iVar2 + 0xd8) = local_19c[1];
   *(int *)(iVar2 + 0xdc) = local_19c[2];
   *(float *)(iVar2 + 0xdc) = *(float *)(iVar2 + 0xdc) + 10.0f;
-  puVar4 = (int *)object_get_property(param_1, &D_001D3D3C, 0);
+  /* foot centre, then the offsets for the next pose */
+  puVar4 = (int *)object_get_property(actor, &D_001D3D3C, 0);
   anim_play(iVar1, 1, puVar4[0], puVar4[0], puVar4[2], 0);
-  func_00115170(*(int *)(param_1 + 0x98), uVar5, lfoot);
-  func_00115170(*(int *)(param_1 + 0x98), uVar6, rfoot);
+  func_00115170(*(int *)(actor + 0x98), uVar5, lfoot);
+  func_00115170(*(int *)(actor + 0x98), uVar6, rfoot);
   vec3_add(iVar2 + 0x104, &lfoot[12], &rfoot[12]);
   func_0012ECA0(iVar2 + 0x104, 0x3f000000);
-  puVar4 = (int *)object_get_property(param_1, &D_001D3D28, 0);
+  puVar4 = (int *)object_get_property(actor, &D_001D3D28, 0);
   anim_play(iVar1, 1, puVar4[0], puVar4[0], puVar4[2], 0);
-  func_00115170(*(int *)(param_1 + 0x98), 0, m190);
+  func_00115170(*(int *)(actor + 0x98), 0, m190);
   anim_play(iVar1, 1, puVar4[1], puVar4[1], puVar4[2], 0);
-  func_00115170(*(int *)(param_1 + 0x98), 0, m150);
+  func_00115170(*(int *)(actor + 0x98), 0, m150);
   vec3_sub(iVar2 + 0x110, &m150[12], &m190[12]);
-  iVar8 = object_get_property(param_1, &D_001D3D0C, 0);
+  /* head position, when the actor has a head pose */
+  iVar8 = object_get_property(actor, &D_001D3D0C, 0);
   if (iVar8 != 0) {
     __declspec(align(16)) float head[16];
     anim_play(iVar1, 1, *(int *)(iVar8 + 4), *(int *)(iVar8 + 4), *(int *)(iVar8 + 8), 0);
-    uVar5 = func_00115100(*(int *)(param_1 + 0x98), &D_001D31B8);
-    func_00115170(*(int *)(param_1 + 0x98), uVar5, head);
+    uVar5 = func_00115100(*(int *)(actor + 0x98), &D_001D31B8);
+    func_00115170(*(int *)(actor + 0x98), uVar5, head);
     D_002EE7C0 = head[12];
     D_002EE7C4 = head[13];
     D_002EE7C8 = head[14];
   }
-  puVar4 = (int *)object_get_property(param_1, &D_001D3CEC, 0);
+  /* last two offsets */
+  puVar4 = (int *)object_get_property(actor, &D_001D3CEC, 0);
   anim_play(iVar1, 1, puVar4[0], puVar4[0], puVar4[2], 0);
-  func_00115170(*(int *)(param_1 + 0x98), 0, m190);
-  puVar4 = (int *)object_get_property(param_1, &D_001D3CD4, 0);
+  func_00115170(*(int *)(actor + 0x98), 0, m190);
+  puVar4 = (int *)object_get_property(actor, &D_001D3CD4, 0);
   anim_play(iVar1, 1, puVar4[0], puVar4[0], puVar4[2], 0);
-  func_00115170(*(int *)(param_1 + 0x98), 0, m150);
+  func_00115170(*(int *)(actor + 0x98), 0, m150);
   vec3_sub(iVar2 + 0x164, &m150[12], &m190[12]);
 }
 
