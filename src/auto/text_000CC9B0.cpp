@@ -92,6 +92,9 @@ void func_000CCDA0(void) {
 }
 
 #pragma optimize("y", on)
+/* Scene setup: clears the big state block at D_00318D10, looks up the two named objects, resets the
+   global counters and flags, copies the default table into place, initialises the sub-systems, and
+   finally applies the scene's blend property (bits 1 and 3) to the output level. */
 void func_000CCDB0()
 {
  int find_object_by_name(...),func_0012F120(...),func_001105E0(...),func_00110000(...),func_000CB7B0(...),func_000CC190(...),func_000CAC40(...),func_000CAB50(...),func_000CB540(...);
@@ -125,19 +128,19 @@ D_001E4AD4=D_001E4A9C;
  memcpy(&D_001E4B50,&D_001E4F18,0x3c8);
  D_0031A9BC=-1;D_0031AC54=0;D_0031AC4C=0;D_0031AC48=0;D_0031AC49=0;D_0031AC4A=0;D_0031AC4B=0;
  func_000CB7B0();func_000CC190();func_000CAC40();func_000CAB50();
- float* p=object_get_property(D_00308158,&D_001DAA94,0);
- if(p){
-  unsigned int flags=(unsigned int)*p;
-  unsigned char third=(flags>>3)&1;
-  unsigned char second=(flags>>1)&1;
-  if(second)func_000CB540();
-  if(third)D_0031A9D8=0.99f;
+ float* prop=object_get_property(D_00308158,&D_001DAA94,0);
+ if(prop){
+  unsigned int prop_flags=(unsigned int)*prop;
+  unsigned char bit3=(prop_flags>>3)&1;
+  unsigned char bit1=(prop_flags>>1)&1;
+  if(bit1)func_000CB540();
+  if(bit3)D_0031A9D8=0.99f;
   float raw=D_001D27F4-D_0031A9D8;
-  double v;
-  if(raw<float_0_0)v=float_0_0;
-  else if(raw>float_1_0)v=float_1_0;
-  else v=raw;
-  func_00116130(D_0031A9EC,v*D_001D27FC);
+  double clamped;
+  if(raw<float_0_0)clamped=float_0_0;
+  else if(raw>float_1_0)clamped=float_1_0;
+  else clamped=raw;
+  func_00116130(D_0031A9EC,clamped*D_001D27FC);
  }
 }
 #pragma optimize("", on)
