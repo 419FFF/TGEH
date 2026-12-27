@@ -36,8 +36,8 @@ void func_00089A60(void)
 }
 
 /* Builds the random point mesh for one effect object: 10 vertices scattered in a box of
-   half-size 1 around the origin, a zeroed offset, fixed colours and sizes, a random
-   texture coordinate per vertex, then the object's draw settings. Stores the mesh in *mesh. */
+   half-size 1 around the origin, a zeroed offset, fixed colours and sizes, and random values
+   in the block at 0x1c, then the object's draw settings. Stores the mesh in *mesh. */
 void func_00089B20(int *mesh, undefined4 obj)
 {
   int mesh_alloc(...);
