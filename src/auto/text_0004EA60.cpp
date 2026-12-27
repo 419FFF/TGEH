@@ -260,7 +260,10 @@ void func_0004F2E0(void) {
 
 extern "C" void * __cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-void func_0004F310(int obj, int *st)
+/* Plays an actor's hurt reaction when it takes damage: picks the hurt and idle
+   animations for its state, reports the hit to the game hook, and applies damage
+   to its health (dying when it runs out). */
+void func_0004F310(int actor, int *st)
 {
   typedef struct { float x, y, z; } Vec3;
   typedef struct { int type; int obj; Vec3 pos; Vec3 dir; } Msg;
@@ -285,7 +288,7 @@ void func_0004F310(int obj, int *st)
     func_000471B0(st[0x1a], st + 0x4e, 1);
     func_00047040(st[0x1a]);
   }
-  *(char *)(obj + 0x174) = 0;
+  *(char *)(actor + 0x174) = 0;
 
   switch (st[0]) {
   case 5:
@@ -329,10 +332,10 @@ void func_0004F310(int obj, int *st)
     idleAnim = 0x7c;
     break;
   case 0:
-    if (*(char *)(obj + 0x13) == 'V')
-      func_00012D60(obj, 0x2e);
+    if (*(char *)(actor + 0x13) == 'V')
+      func_00012D60(actor, 0x2e);
     else
-      memset((void *)(obj + 0x150), 0, 0x2c);
+      memset((void *)(actor + 0x150), 0, 0x2c);
     return;
   }
 
@@ -343,23 +346,23 @@ void func_0004F310(int obj, int *st)
       Msg msg;
 
       msg.dir.x = msg.dir.y = msg.dir.z = 0.0f;
-      msg.pos.x = ((Vec3 *)(obj + 0x150))->x;
-      msg.pos.y = ((Vec3 *)(obj + 0x150))->y;
-      msg.pos.z = ((Vec3 *)(obj + 0x150))->z;
-      msg.type = *(int *)(obj + 0x160);
-      msg.obj = obj;
+      msg.pos.x = ((Vec3 *)(actor + 0x150))->x;
+      msg.pos.y = ((Vec3 *)(actor + 0x150))->y;
+      msg.pos.z = ((Vec3 *)(actor + 0x150))->z;
+      msg.type = *(int *)(actor + 0x160);
+      msg.obj = actor;
       D_002EAF80(&msg);
     }
-    func_0004F290(obj);
-    damage = func_00011D40(obj);
-    *(int *)(obj + 0x160) = 0;
+    func_0004F290(actor);
+    damage = func_00011D40(actor);
+    *(int *)(actor + 0x160) = 0;
     if (*(float *)st[0x4d] > D_001D288C && damage > D_001D280C) {
       st[0x5a] = *(int *)st[0x4d];
       *(float *)st[0x4d] -= damage;
       if (*(float *)st[0x4d] < D_001D314C) {
-        func_00028B40(obj);
+        func_00028B40(actor);
         st[0x26] = 0x81;
-        func_000120B0(obj + 0x150, -1.0f, 0, 0);
+        func_000120B0(actor + 0x150, -1.0f, 0, 0);
         *(float *)st[0x4d] = 0.0f;
         return;
       }
@@ -369,20 +372,20 @@ void func_0004F310(int obj, int *st)
       float rate;
       if (*(char *)((int)st + 0x96) == 0)
         blend = 0.0f;
-      func_000A22B0(obj + 0x64, 1, ((Anim *)st[7])->start, ((Anim *)st[7])->end, ((Anim *)st[7])->fps, blend);
+      func_000A22B0(actor + 0x64, 1, ((Anim *)st[7])->start, ((Anim *)st[7])->end, ((Anim *)st[7])->fps, blend);
       st[0x26] = hurtAnim;
       rate = (float)(((Anim *)st[7])->end - ((Anim *)st[7])->start) / ((Anim *)st[7])->fps;
       if (*(float *)st[0x4d] > D_001D288C)
-        func_000120B0(obj + 0x150, rate, 1, 1);
+        func_000120B0(actor + 0x150, rate, 1, 1);
       else
-        func_000120B0(obj + 0x150, rate, 0, 0);
+        func_000120B0(actor + 0x150, rate, 0, 0);
     } else {
       st[0x26] = idleAnim;
       if (*(float *)st[0x4d] > D_001D288C)
-        func_000120B0(obj + 0x150, 1.0f, 1, 1);
+        func_000120B0(actor + 0x150, 1.0f, 1, 1);
       else
-        func_000120B0(obj + 0x150, 1.0f, 0, 0);
-      func_000A22D0(obj + 0x64);
+        func_000120B0(actor + 0x150, 1.0f, 0, 0);
+      func_000A22D0(actor + 0x64);
     }
   }
 }
