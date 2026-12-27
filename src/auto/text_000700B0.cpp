@@ -273,7 +273,7 @@ void func_000708B0(void) {
 #pragma optimize("y", on)
 void mode_frame_update()
 {
-  extern ModeCallbacks D_001E3F00[];
+  extern ModeCallbacks mode_table[];
   extern int D_00313B60;
   extern int mode_current;
   extern int D_00313B00;
@@ -327,7 +327,7 @@ void mode_frame_update()
   func_0012F120(matrix);
   func_00136480(D_00313B60, matrix);
   func_001364D0(matrix);
-  void (*draw)() = D_001E3F00[mode_current].draw;
+  void (*draw)() = mode_table[mode_current].draw;
   if (draw)
   {
     draw();
@@ -381,12 +381,12 @@ void mode_frame_update()
       {
         if (D_002FA2E8 >= D_001D27B0)
         {
-          void (*exit)() = D_001E3F00[mode_current].exit;
+          void (*exit)() = mode_table[mode_current].exit;
           if (exit)
           {
             exit();
           }
-          void (*enter)() = D_001E3F00[mode_next].enter;
+          void (*enter)() = mode_table[mode_next].enter;
           if (enter)
           {
             enter();
@@ -405,7 +405,7 @@ void mode_frame_update()
       }
       else
       {
-        void (*update)() = D_001E3F00[mode_current].update;
+        void (*update)() = mode_table[mode_current].update;
         if (update)
         {
           update();

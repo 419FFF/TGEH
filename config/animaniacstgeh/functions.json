@@ -562096,6 +562096,7 @@
   "D_001D87C0": "str_else",
   "D_001D87D0": "str_if",
   "D_001D87D4": "str_comment",
+  "D_001E3F00": "mode_table",
   "D_001E4068": "effect_defs",
   "D_002EEE70": "g_cameraLookAt",
   "D_002EEEB8": "g_cameraLedgeBlend",
