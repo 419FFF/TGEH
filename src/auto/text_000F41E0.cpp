@@ -254,6 +254,10 @@ void func_000F46A0(void)
   }
 }
 
+// Sets up the level's lighting and camera: creates the camera and two lights (a key
+// and a fill) and aims the key at the scene, attaches the lights to the camera, looks
+// up the named objects and parents them to their frames, then resets the three
+// state counters.
 void func_000F4760(void)
 {
   struct Params { int kind; float color[3]; int flags[2]; float scale; int tail[2]; };
@@ -275,35 +279,35 @@ void func_000F4760(void)
   int func_00110300(Frame *, char *, int);
   void func_00110420(int, Frame *);
   void func_00110330(int, int);
-  __declspec(align(16)) float m[16];
+  __declspec(align(16)) float light_matrix[16];
 
   D_00324844 = camera_create(&D_001D5580);
   func_00063F30(D_00324844, 1.2f, 1.6f);
   {
-    Params a;
-    memset(&a, 0, sizeof(a));
-    a.kind = 1;
-    a.flags[1] = 0;
-    a.scale = 1.0f;
-    a.tail[0] = 0;
-    a.tail[1] = 0;
-    a.color[0] = 1.0f;
-    a.color[1] = 1.0f;
-    a.color[2] = 1.0f;
-    D_0032487C = light_create(&D_001D68E4, &a);
+    Params light;
+    memset(&light, 0, sizeof(light));
+    light.kind = 1;
+    light.flags[1] = 0;
+    light.scale = 1.0f;
+    light.tail[0] = 0;
+    light.tail[1] = 0;
+    light.color[0] = 1.0f;
+    light.color[1] = 1.0f;
+    light.color[2] = 1.0f;
+    D_0032487C = light_create(&D_001D68E4, &light);
   }
-  func_0012F120(m);
-  func_0012FE20(m, -2.74889125f, 2.3561925f, 0.0f);
-  func_001105E0(D_0032487C, m, 0);
+  func_0012F120(light_matrix);
+  func_0012FE20(light_matrix, -2.74889125f, 2.3561925f, 0.0f);
+  func_001105E0(D_0032487C, light_matrix, 0);
   {
-    Params a;
-    memset(&a, 0, sizeof(a));
-    a.kind = 0;
-    a.scale = 1.0f;
-    a.color[0] = 0.3f;
-    a.color[1] = 0.3f;
-    a.color[2] = 0.4f;
-    D_00324880 = light_create(&D_001D68E4, &a);
+    Params fill;
+    memset(&fill, 0, sizeof(fill));
+    fill.kind = 0;
+    fill.scale = 1.0f;
+    fill.color[0] = 0.3f;
+    fill.color[1] = 0.3f;
+    fill.color[2] = 0.4f;
+    D_00324880 = light_create(&D_001D68E4, &fill);
   }
   func_0010FB70(D_00324844, D_0032487C, 3);
   func_0010FB70(D_00324844, D_00324880, 3);
