@@ -108,7 +108,11 @@ char func_00069D30(int *a, int *b, int c, float *out)
   return found;
 }
 #pragma optimize("", on)
-char _func_00069E60(int a, int *b, int c, int *out, char flag)
+// Sight/ray test from start_pos toward end_pos against the level's objects and actors: each
+// object's mesh and each moving or flagged actor's bounding box is tested, and the nearest hit
+// shortens the segment. Writes the hit actor, object and triangle to hit_info and returns 1 when
+// something was hit.
+char _func_00069E60(int start_pos, int *end_pos, int level, int *hit_info, char include_actors)
 {
   typedef struct { float x, y, z, w; } V4u;
   typedef struct { __declspec(align(16)) float x; float y, z, w; } V4;
@@ -125,13 +129,13 @@ char _func_00069E60(int a, int *b, int c, int *out, char flag)
   char found;
   int i;
 
-  cur.x = ((V4u *)b)->x;
-  cur.y = ((V4u *)b)->y;
-  cur.z = ((V4u *)b)->z;
-  cur.w = ((V4u *)b)->w;
+  cur.x = ((V4u *)end_pos)->x;
+  cur.y = ((V4u *)end_pos)->y;
+  cur.z = ((V4u *)end_pos)->z;
+  cur.w = ((V4u *)end_pos)->w;
   found = 0;
-  for (i = 0; i != *(int *)(c + 0x96c); i++) {
-    Entry *p = (Entry *)(c + 4) + i;
+  for (i = 0; i != *(int *)(level + 0x96c); i++) {
+    Entry *p = (Entry *)(level + 4) + i;
     if (p->obj != 0) {
       if (p->obj != D_002F82F8) {
         int actor = p->actor;
@@ -143,7 +147,7 @@ char _func_00069E60(int a, int *b, int c, int *out, char flag)
           Tri tri;
 
           func_00110060(p->obj, &mtx);
-          func_0012F810(&start, a, &mtx);
+          func_0012F810(&start, start_pos, &mtx);
           func_0012F810(&end, (int)&cur, &mtx);
           if (func_0011B020(p->obj, &start, &end, &hit, 0, &tri)) {
             func_0012F7A0(&hit, &mtx);
@@ -153,9 +157,9 @@ char _func_00069E60(int a, int *b, int c, int *out, char flag)
             cur.x = hit.x;
             cur.y = hit.y;
             cur.z = hit.z;
-            *(Tri *)(out + 2) = tri;
-            out[0] = p->actor;
-            out[1] = p->obj;
+            *(Tri *)(hit_info + 2) = tri;
+            hit_info[0] = p->actor;
+            hit_info[1] = p->obj;
             found = 1;
           }
         }
@@ -166,7 +170,7 @@ char _func_00069E60(int a, int *b, int c, int *out, char flag)
       bool moving = false;
       if (type == 2)
         moving = true;
-      if ((flag && type == 4) || moving) {
+      if ((include_actors && type == 4) || moving) {
         Mtx mtx2;
         V4 center;
         V4 start2;
@@ -181,7 +185,7 @@ char _func_00069E60(int a, int *b, int c, int *out, char flag)
         center.z = src->z;
         func_0012F7A0(&center, &mtx2);
         *(V4 *)mtx2.m[3] = center;
-        func_0012F810(&start2, a, &mtx2);
+        func_0012F810(&start2, start_pos, &mtx2);
         func_0012F810(&end2, (int)&cur, &mtx2);
         shape = *(int *)(p->actor + 0xe4);
         if (shape >= 3 && shape <= 4) {
@@ -191,9 +195,9 @@ char _func_00069E60(int a, int *b, int c, int *out, char flag)
               cur.x = hit2.x;
               cur.y = hit2.y;
               cur.z = hit2.z;
-              memset(out + 2, 0, 0x40);
-              out[0] = p->actor;
-              out[1] = 0;
+              memset(hit_info + 2, 0, 0x40);
+              hit_info[0] = p->actor;
+              hit_info[1] = 0;
               found = 1;
             }
           }
@@ -201,9 +205,9 @@ char _func_00069E60(int a, int *b, int c, int *out, char flag)
       }
     }
   }
-  ((V4u *)(out + 0x12))->x = cur.x;
-  ((V4u *)(out + 0x12))->y = cur.y;
-  ((V4u *)(out + 0x12))->z = cur.z;
+  ((V4u *)(hit_info + 0x12))->x = cur.x;
+  ((V4u *)(hit_info + 0x12))->y = cur.y;
+  ((V4u *)(hit_info + 0x12))->z = cur.z;
   return found;
 }
 
