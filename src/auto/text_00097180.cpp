@@ -60,6 +60,8 @@ void __stdcall func_000972C0(char *p, int step, int count, void (MeshObj::*fn)()
 
 extern "C" double __cdecl sin(double);
 #pragma intrinsic(sin)
+/* Builds the plasma texture for every mip level of a width x height texture (D_00307C74):
+   each level gets a sine-wave pattern, faded by level, and is copied into the locked surface. */
 __declspec(noinline) static void func_000972F0(int width, int height)
 {
   struct LockedRect
@@ -95,18 +97,18 @@ __declspec(noinline) static void func_000972F0(int width, int height)
   void __stdcall func_00165A09(void *, int, void *, void *, int, int, void *, int);
   void heap_free(void *);
   void __stdcall func_0014DF80(int);
-  int surf;
-  LockedRect lr;
+  int surface;
+  LockedRect locked;
   SurfaceDesc desc;
-  float v;
+  float fade;
   unsigned int level;
   D_00307C74 = func_0014E270(width, height, 1, 6, 0, 6, 3);
   for (level = 0; level < func_0014E320(D_00307C74); level++)
   {
-    surf = func_0014E340(D_00307C74, level);
-    func_0014E250(surf, &lr, 0, 0);
-    func_0014E230(surf, &desc);
-    Pixel *buf = (Pixel *) func_00116A90(((desc.width * desc.height) * 32) >> 3, 1, 1);
+    surface = func_0014E340(D_00307C74, level);
+    func_0014E250(surface, &locked, 0, 0);
+    func_0014E230(surface, &desc);
+    Pixel *pixels = (Pixel *) func_00116A90(((desc.width * desc.height) * 32) >> 3, 1, 1);
     for (unsigned int x = 0; x < desc.width; x++)
     {
       for (unsigned int y = 0; y < desc.height; y++)
@@ -116,51 +118,51 @@ __declspec(noinline) static void func_000972F0(int width, int height)
         switch (level)
         {
           case 0:
-            v = 1.0f;
+            fade = 1.0f;
             break;
 
           case 1:
-            v = 0.8f;
+            fade = 0.8f;
             break;
 
           case 2:
- do { v = 0.6f; } while (0);
+ do { fade = 0.6f; } while (0);
             break;
 
           case 3:
-            v = 0.4f;
+            fade = 0.4f;
             break;
 
           case 4:
-            v = 0.2f;
+            fade = 0.2f;
             break;
 
           case 5:
-            v = 0.0f;
+            fade = 0.0f;
             break;
 
         }
 
-        float a = fx * 6.2831855f;
-        float b = fy * 6.2831855f;
-        float s1 = (float) sin(6.0f * b);
-        float s2 = (float) sin(a * 6.0f);
-        buf[(y * desc.width) + x].b = 0xff;
-        buf[(y * desc.width) + x].g = (char) (v * ((char) ((((((char) (((float) sin(b)) * 32.0f)) - ((char) (((float) sin(a)) * (-32.0f)))) - ((char) (((float) sin(a * 11.0f)) * (-32.0f)))) - ((char) (s2 * (-16.0f)))) - ((char) (s1 * (-32.0f))))));
-        buf[(y * desc.width) + x].r = (char) (v * ((char) ((((char) (s2 * 32.0f)) - ((char) (((float) sin(b * 11.0f)) * (-32.0f)))) - ((char) (s1 * (-16.0f))))));
-        buf[(y * desc.width) + x].a = 0xff;
+        float angleX = fx * 6.2831855f;
+        float angleY = fy * 6.2831855f;
+        float wave1 = (float) sin(6.0f * angleY);
+        float wave2 = (float) sin(angleX * 6.0f);
+        pixels[(y * desc.width) + x].b = 0xff;
+        pixels[(y * desc.width) + x].g = (char) (fade * ((char) ((((((char) (((float) sin(angleY)) * 32.0f)) - ((char) (((float) sin(angleX)) * (-32.0f)))) - ((char) (((float) sin(angleX * 11.0f)) * (-32.0f)))) - ((char) (wave2 * (-16.0f)))) - ((char) (wave1 * (-32.0f))))));
+        pixels[(y * desc.width) + x].r = (char) (fade * ((char) ((((char) (wave2 * 32.0f)) - ((char) (((float) sin(angleY * 11.0f)) * (-32.0f)))) - ((char) (wave1 * (-16.0f))))));
+        pixels[(y * desc.width) + x].a = 0xff;
       }
 
     }
 
     if (func_00165153(6))
     {
-      func_00165A09(buf, 0, 0, lr.bits, desc.width, desc.height, 0, 4);
+      func_00165A09(pixels, 0, 0, locked.bits, desc.width, desc.height, 0, 4);
     }
-    heap_free(buf);
+    heap_free(pixels);
   }
 
-  func_0014DF80(surf);
+  func_0014DF80(surface);
 }
 void func_00097600(void){void __stdcall func_0014D2D0(int,int);extern char D_00307C90;__declspec(align(8)) unsigned int a[60];for(int i=0;i<60;i++)a[i]=0;a[55]=0;a[56]=0;a[42]=0;a[45]=0xc0;a[26]=0xc0;a[54]=0xc1;a[53]=1;a[34]=0x9200000;a[0]=0x30200000;a[8]=0xc0c00;a[9]=0x1c00;func_0014D2D0((int)a,(int)&D_00307C90);}
 
