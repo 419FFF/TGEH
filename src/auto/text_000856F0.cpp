@@ -13,7 +13,7 @@ struct S856F0 { int unk0; float *a; int unk8; int *b; int unk10; int *c; int unk
 
 void _func_000856F0(int *param_1, undefined4 param_2)
 {
-  int func_0011CD40(...);
+  int mesh_alloc(...);
   int func_0011CDF0(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
@@ -28,7 +28,7 @@ void _func_000856F0(int *param_1, undefined4 param_2)
   unsigned int i;
   float f;
 
-  *param_1 = func_0011CD40(10, 1, 1, 1, 1);
+  *param_1 = mesh_alloc(10, 1, 1, 1, 1);
   i = 0;
   do {
     f = func_00131760();
@@ -97,10 +97,10 @@ void func_000858F0(void) {
 }
 
 void func_00085900(int*p,unsigned q){
- int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
+ int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
  float func_00131760(void);
  extern float D_001D27EC,D_001D2808,D_001D2A2C,D_001D2A14,D_001D54E4;
- *p=func_0011CD40(1,15,10,5,1);
+ *p=mesh_alloc(1,15,10,5,1);
  *(unsigned*)(*(int*)(*p+4))=0;*(unsigned*)(*(int*)(*p+4)+4)=0;*(unsigned*)(*(int*)(*p+4)+8)=0;
  unsigned offset=0;
  do{

@@ -127,7 +127,7 @@ char func_00081290(void) {
 
 void func_000812A0(int *param_1, int param_2)
 {
-  int func_0011CD40(...);
+  int mesh_alloc(...);
   float func_00131760(void);
   extern float D_001D411C;
   extern float D_001D3E00;
@@ -148,7 +148,7 @@ void func_000812A0(int *param_1, int param_2)
   unsigned int uVar3;
   double lVar4;
 
-  iVar2 = func_0011CD40(10,0x19,1,4,1);
+  iVar2 = mesh_alloc(10,0x19,1,4,1);
   *param_1 = iVar2;
   uVar3 = 0;
   do {
@@ -227,7 +227,7 @@ void func_000814D0(void) {
 
 void _func_000814E0(Emitter **param_1, int param_2)
 {
-    int func_0011CD40(...);
+    int mesh_alloc(...);
     float func_00131760(void);
     float func_0012EA60(...);
     int func_0011CDF0(...);
@@ -241,7 +241,7 @@ void _func_000814E0(Emitter **param_1, int param_2)
     unsigned int i;
     float r;
 
-    *param_1 = (Emitter *)func_0011CD40(10, 10, 1, 4, 1);
+    *param_1 = (Emitter *)mesh_alloc(10, 10, 1, 4, 1);
     for (i = 0; i < 0x78; i += 0xc) {
         *(float *)((int)(*param_1)->pos + i) = func_00131760() - D_001D27EC;
         *(float *)((int)(*param_1)->pos + i + 4) = func_00131760() - D_001D27EC;
@@ -307,7 +307,7 @@ void func_00081720(void) {
     func_0011D0E0((int)&D_001D67B0);
 }
 
-int func_0011CD40(...);
+int mesh_alloc(...);
 float func_00131760(void);
 extern float D_001D67AC;
 extern float D_001D3330;
@@ -325,7 +325,7 @@ void func_00081730(Emitter **out, int param_2)
 {
   unsigned int i;
 
-  *out = (Emitter *)func_0011CD40(1,1,1,4,1);
+  *out = (Emitter *)mesh_alloc(1,1,1,4,1);
   (*out)->pos[0] = 0.0f;
   (*out)->pos[1] = 0.0f;
   (*out)->pos[2] = 0.0f;

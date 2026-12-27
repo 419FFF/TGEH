@@ -58,7 +58,7 @@ extern "C" void _ReadWriteBarrier(void);
 void sparkle_emitter_init(Buf **buf, int obj)
 {
   extern float float_1_0, D_001D411C, D_001D2BF4, D_001D2B60;
-  Buf *_func_0011CD40(int,int,int,int,int);
+  Buf *mesh_alloc(int,int,int,int,int);
   float _func_00131760();
   float _func_0012EA60(...);
   void _func_0011CDF0(...);
@@ -69,7 +69,7 @@ void sparkle_emitter_init(Buf **buf, int obj)
   void _func_0011CF30(...);
   void _func_0011CFC0(...);
   unsigned int i;
-  *buf = _func_0011CD40(10,10,1,4,1);
+  *buf = mesh_alloc(10,10,1,4,1);
   for (i = 0; i < 0x78; i += 0xc) {
     *(float *)((char *)(*buf)->a + i) = _func_00131760() * 2 - float_1_0;
     *(float *)((char *)(*buf)->a + i + 4) = _func_00131760() * 2 - float_1_0;

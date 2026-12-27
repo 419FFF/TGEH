@@ -19,7 +19,7 @@ int _func_0011BDD0(...);
 
 void func_00080D20(int *p, unsigned q)
 {
-  int func_0011CD40(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+  int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...);
   float func_00131230(float);
   float func_00131250(float);
@@ -27,7 +27,7 @@ void func_00080D20(int *p, unsigned q)
   extern unsigned char D_002FBAFD, D_002FBAFC;
   unsigned i;
 
-  *p = func_0011CD40(15, 10, 1, 5, 1);
+  *p = mesh_alloc(15, 10, 1, 5, 1);
   for (i = 0; i < 180; i += 12) {
     float angle = func_00131760() * D_001D27AC;
     *(float *)(*(int *)(*p + 4) + i) = func_00131230(angle) * func_00131760() * D_001D4270;

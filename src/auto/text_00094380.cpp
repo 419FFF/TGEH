@@ -5,7 +5,7 @@
 
 struct Part { int a[3]; int b[3]; float life; int next; };
 
-/* Effect object from _func_0011CD40: five (count, data) pairs. */
+/* Effect object from mesh_alloc: five (count, data) pairs. */
 struct Buf {
   int count_a; float *a; /* a: positions, vec3 */
   int count_b; float *b; /* b: velocities, vec3 */
@@ -19,7 +19,7 @@ struct Buf {
 void _func_00094380(Buf **out, int obj)
 {
   extern float float_1_0, float_0_0, D_001D4210, float_13_0;
-  Buf *_func_0011CD40(int,int,int,int,int);
+  Buf *mesh_alloc(int,int,int,int,int);
   float _func_00131760();
   float _func_0012EA60(...);
   void _func_0011CDF0(...);
@@ -31,7 +31,7 @@ void _func_00094380(Buf **out, int obj)
   void _func_0011CFC0(...);
   unsigned int off;
   float rnd;
-  *out = _func_0011CD40(10, 10, 1, 4, 1);
+  *out = mesh_alloc(10, 10, 1, 4, 1);
   /* positions: random direction in the xz plane, length up to 5 */
   for (off = 0; off < 10 * 12; off += 12) {
     rnd = _func_00131760();
@@ -130,7 +130,7 @@ void func_000947D0(void) {
 void _func_000947E0(Buf **out, int obj)
 {
   extern float float_1_0, D_001D2BF4, D_001D411C;
-  Buf *_func_0011CD40(int,int,int,int,int);
+  Buf *mesh_alloc(int,int,int,int,int);
   float _func_00131760();
   float _func_0012EA60(...);
   void _func_0011CDF0(...);
@@ -142,7 +142,7 @@ void _func_000947E0(Buf **out, int obj)
   void _func_0011CFC0(...);
   unsigned int off;
   float r;
-  *out = _func_0011CD40(10,10,1,4,1);
+  *out = mesh_alloc(10,10,1,4,1);
   for (off = 0; off < 0x78; off += 0xc) {
     r = _func_00131760();
     *(float *)(off + (char *)(*out)->a) = r + r - float_1_0;

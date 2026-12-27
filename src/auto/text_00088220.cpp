@@ -388,14 +388,14 @@ void _func_00088BB0(int *param_1, int param_2)
   struct Vec3 { float x, y, z; };
   struct Uv { float u, v; };
   struct Mesh { int unk0; Vec3 *a; int unk8; Vec3 *b; int unk10; float *c; int unk18; Uv *d; int unk20; float *e; };
-  int func_0011CD40(int, int, int, int, int);
+  int mesh_alloc(int, int, int, int, int);
   void func_0011CDF0(int), func_0011CE10(int, float), func_0011CE20(int, float), func_0011CE30(int, float, float);
   void func_0011CE50(int, float, float, float, float), func_0011CF30(int, float, float), func_0011CFC0(int, float);
   void func_00131270(float, float *, float *); float func_00131760();
   unsigned int i;
   
 
-  *param_1 = func_0011CD40(0x14, 0x3c, 1, 4, 1);
+  *param_1 = mesh_alloc(0x14, 0x3c, 1, 4, 1);
   for (i = 0; i < 20; i++) {
     float s, c;
     func_00131270((float)i * 0.314159274f, &s, &c);

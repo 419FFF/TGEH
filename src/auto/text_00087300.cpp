@@ -4,7 +4,7 @@
 
 void func_00087300(int *param_1, undefined4 param_2)
 {
-  int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
+  int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
   float func_00131760(...),func_0012EA60(...);
   extern float D_001D27EC,D_001D411C,float_1_0,D_001D2B64;
   extern float D_001D2E24;
@@ -16,7 +16,7 @@ void func_00087300(int *param_1, undefined4 param_2)
   uint uVar4;
   longdouble lVar5;
   
-  iVar3 = func_0011CD40(10,10,1,4,1);
+  iVar3 = mesh_alloc(10,10,1,4,1);
   *param_1 = iVar3;
  for(uVar4=0;uVar4<120;uVar4+=12) {
  *(float *)(*(int *)(*param_1+4)+uVar4)=func_00131760()-D_001D27EC;
@@ -240,7 +240,7 @@ void sparkle_effect_update(const float *origin, const float *target)
 
 void func_00087AF0(int *param_1, undefined4 param_2)
 {
-  int func_0011CD40(...);
+  int mesh_alloc(...);
   float func_0012EA60(...);
   float func_00131760(...);
   int func_0011CFC0(...);
@@ -253,7 +253,7 @@ void func_00087AF0(int *param_1, undefined4 param_2)
   extern float float_1_0, D_001D2B64, D_001D2A2C, D_001D29F4;
   unsigned int i;
 
-  *param_1 = func_0011CD40(10, 0x10, 1, 1, 1);
+  *param_1 = mesh_alloc(10, 0x10, 1, 1, 1);
   for (i = 0; i < 120; i += 12) {
     *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * 2 - float_1_0;
     *(int *)(*(int *)(*param_1 + 4) + i + 4) = 0;

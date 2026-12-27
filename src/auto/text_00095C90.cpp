@@ -407,11 +407,11 @@ undefined4 func_00096940(int param_1)
 
 void func_00096950(int *p, int q)
 {
-  int func_0011CD40(...), func_0011CDF0(...), func_0011CE20(...), func_0011CE10(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...), func_0011CF90(...), func_00131310(...);
+  int mesh_alloc(...), func_0011CDF0(...), func_0011CE20(...), func_0011CE10(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...), func_0011CF90(...), func_00131310(...);
   float func_00131760(...);
   extern float float_0_0, D_001D27EC, D_001D3418, D_001D27F4, float_1_0, D_001D515C, D_001D3F50, D_001D2C00, D_001D29D8, D_001D31C8, D_001D605C;
   unsigned int i;
-  *p = func_0011CD40(0x23, 10, 5, 5, 1);
+  *p = mesh_alloc(0x23, 10, 5, 5, 1);
   i = 0;
   do
   {
@@ -501,7 +501,7 @@ void func_00096BA0(void) {
 
 void func_00096BB0(int *param_1, int param_2)
 {
-  int func_0011CD40(...);
+  int mesh_alloc(...);
   float func_00131760(void);
   float func_00131250(float);
   extern float float_0_0;
@@ -525,7 +525,7 @@ void func_00096BB0(int *param_1, int param_2)
   unsigned int i;
   PObj **obj = (PObj **)param_1;
 
-  *obj = (PObj *)func_0011CD40(0x23, 10, 5, 5, 1);
+  *obj = (PObj *)mesh_alloc(0x23, 10, 5, 5, 1);
   for (i = 0; i < 35; i++) {
     float t = 10.0f;
     do {

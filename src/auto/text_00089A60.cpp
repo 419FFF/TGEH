@@ -37,7 +37,7 @@ void func_00089A60(void)
 
 void func_00089B20(int *param_1, undefined4 param_2)
 {
-  int func_0011CD40(...);
+  int mesh_alloc(...);
   float func_00131760(void);
   extern float float_1_0;
   extern float D_001D2E24;
@@ -55,7 +55,7 @@ void func_00089B20(int *param_1, undefined4 param_2)
   uint uVar4;
   longdouble lVar5;
   
-  iVar2 = func_0011CD40(10,1,3,4,1);
+  iVar2 = mesh_alloc(10,1,3,4,1);
   *param_1 = iVar2;
   uVar4 = 0;
   do {
@@ -138,7 +138,7 @@ void func_00089D40(void) {
 
 void func_00089D50(int *param_1, int param_2)
 {
-  int func_0011CD40(...);
+  int mesh_alloc(...);
   float func_00131760(void);
   extern float D_001D27EC;
   int func_0011CDF0(...);
@@ -152,7 +152,7 @@ void func_00089D50(int *param_1, int param_2)
   int iVar1;
   unsigned int uVar2;
 
-  iVar1 = func_0011CD40(1, 10, 1, 4, 1);
+  iVar1 = mesh_alloc(1, 10, 1, 4, 1);
   *param_1 = iVar1;
   **(int **)(iVar1 + 4) = 0;
   *(int *)(*(int *)(*param_1 + 4) + 4) = 0;

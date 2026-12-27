@@ -24,7 +24,7 @@ void _func_00086B70(int param_1){
 
 void func_00086C60(int *param_1, int param_2)
 {
-  int func_0011CD40(...);
+  int mesh_alloc(...);
   float func_00131760(void);
   extern float D_001D27EC;
   extern float D_001D541C;
@@ -48,7 +48,7 @@ void func_00086C60(int *param_1, int param_2)
   int iVar3;
   uint uVar4;
   double lVar5;
-  iVar3 = func_0011CD40(0x23, 10, 5, 5, 1);
+  iVar3 = mesh_alloc(0x23, 10, 5, 5, 1);
   *param_1 = iVar3;
   uVar4 = 0;
   do
@@ -145,11 +145,11 @@ void func_00086EB0(void) {
 // Builds the banner's cloth mesh: a 20-vertex grid with jittered positions, normals,
 // white vertex colours and UVs, then sets up the material on `material`.
 void Banner_InitMesh(int *mesh, int material) {
- int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
+ int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
  float func_00131760(...),func_0012EA60(...);
  extern float D_001D27EC,D_001D5444,D_001D4270,D_001D2BB4,D_001D313C,D_001D2E24;
  unsigned int i; unsigned int j;
- *mesh=func_0011CD40(20,20,1,4,1);
+ *mesh=mesh_alloc(20,20,1,4,1);
  for(i=0;i<0xf0;i+=12) {
  *(float*)(*(int*)(*mesh+4)+i)=(double)func_00131760()-D_001D27EC;
  *(float*)(*(int*)(*mesh+4)+i+4)=(double)func_00131760()-D_001D27EC;

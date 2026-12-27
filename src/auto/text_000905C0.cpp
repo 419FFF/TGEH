@@ -124,11 +124,11 @@ void func_00090A90(int param_1,int param_2) { extern int D_0030414C,D_00304150,D
 
 void func_00090B30(int *param_1, int param_2)
 {
- int func_0011CD40(...); float func_00131760(void);
+ int mesh_alloc(...); float func_00131760(void);
  extern float D_001D27EC,D_001D2808,float_1_0,D_001D27D4,D_001D2A2C;
  extern int D_003041BC,D_003041C0,D_003041C4,D_003041C8,D_003041CC,D_003041D0,D_003041D4,D_003041D8;
  int func_0011CDF0(...);int func_0011CE20(...);int func_0011CE10(...);int func_0011CE30(...);int func_0011CE50(...);int func_0011CF30(...);int func_0011CFC0(...);
- int obj=func_0011CD40(1,15,1,5,1);
+ int obj=mesh_alloc(1,15,1,5,1);
  *param_1=obj;
  **(int**)(obj+4)=0;
  *(int*)(*(int*)(*param_1+4)+4)=0x42200000;

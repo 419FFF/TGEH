@@ -285,7 +285,7 @@ void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6
 }
 void func_000903F0(int *param_1, undefined4 param_2)
 {
-  int func_0011CD40(...);
+  int mesh_alloc(...);
   float func_00131760(void);
   extern float float_1_0;
   extern float D_001D31C8;
@@ -299,7 +299,7 @@ void func_000903F0(int *param_1, undefined4 param_2)
   unsigned int i;
   float f;
 
-  *param_1 = func_0011CD40(1,5,1,5,4);
+  *param_1 = mesh_alloc(1,5,1,5,4);
   *(int *)(*(int *)(*param_1 + 4) + 0) = 0;
   *(int *)(*(int *)(*param_1 + 4) + 4) = 0;
   *(int *)(*(int *)(*param_1 + 4) + 8) = 0;

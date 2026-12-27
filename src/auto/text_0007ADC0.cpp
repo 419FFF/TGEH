@@ -11,7 +11,7 @@ struct RingVec { float x, y, z; };
 struct RingBuffer { int texture; int count; int image; int pad; RingVec verts[32]; };
 void _func_0007ADC0(int *param_1, int param_2)
 {
-  int func_0011CD40(...);
+  int mesh_alloc(...);
   float func_00131760(void);
   extern float D_001D27EC;
   extern float D_001D2808;
@@ -29,7 +29,7 @@ void _func_0007ADC0(int *param_1, int param_2)
   int iVar2;
   unsigned int uVar4;
 
-  iVar2 = func_0011CD40(1, 5, 1, 5, 1);
+  iVar2 = mesh_alloc(1, 5, 1, 5, 1);
   *param_1 = iVar2;
   **(int **)(iVar2 + 4) = 0;
   *(int *)(*(int *)(*param_1 + 4) + 4) = 0;
@@ -245,7 +245,7 @@ void func_0007B3E0(int param_1)
 
 void func_0007B560(int *param_1, int param_2)
 {
-  int func_0011CD40(...);
+  int mesh_alloc(...);
   float func_00131760(void);
   int func_0011CDF0(...);
   int func_0011CE10(...);
@@ -257,7 +257,7 @@ void func_0007B560(int *param_1, int param_2)
   int func_0011CF90(...);
   unsigned int i;
 
-  *param_1 = func_0011CD40(10,0x19,1,10,1);
+  *param_1 = mesh_alloc(10,0x19,1,10,1);
   for (i = 0; i < 0x78; i += 0xc) {
     *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * 0.4f - 0.2f;
     *(float *)(*(int *)(*param_1 + 4) + i + 4) = 0.0f;
@@ -309,7 +309,7 @@ void func_0007B740(void) {
 
 void func_0007B750(int *param_1, int param_2)
 {
-  int func_0011CD40(...);
+  int mesh_alloc(...);
   float func_00131760(void);
   extern float D_001D3E00;
   extern float D_001D2C00;
@@ -327,7 +327,7 @@ void func_0007B750(int *param_1, int param_2)
   unsigned int uVar3;
   double lVar4;
 
-  iVar2 = func_0011CD40(1,0x32,1,10,1);
+  iVar2 = mesh_alloc(1,0x32,1,10,1);
   *param_1 = iVar2;
   **(int **)(iVar2 + 4) = 0;
   *(int *)(*(int *)(*param_1 + 4) + 4) = 0;

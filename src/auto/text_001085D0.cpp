@@ -276,7 +276,7 @@ found_E878:
 
 void func_001090B0(Buf1090B0 **param_1, int param_2)
 {
-    Buf1090B0 *func_0011CD40(...);
+    Buf1090B0 *mesh_alloc(...);
     float func_00131760(void);
     float func_0012E7F0(float *, float *);
     extern Pts1090B0 *D_003252AC;
@@ -292,7 +292,7 @@ void func_001090B0(Buf1090B0 **param_1, int param_2)
     unsigned int cnt;
     unsigned int i, n, j, k;
     float *a, *b;
-    *param_1 = func_0011CD40(100, 10, 10, 10, 1);
+    *param_1 = mesh_alloc(100, 10, 10, 10, 1);
     cnt = 0;
     for (i = 0; i < D_003252AC->cnt - 1; i++) {
         a = D_003252AC->pts + i * 4;

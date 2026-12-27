@@ -63,7 +63,7 @@ static __forceinline Burst *burst_find(void)
     if (_D_002FB3E8[i].time == 0.0f) return &_D_002FB3E8[i];
   return 0;
 }
-int _func_0011CD40(...),_func_0011CDF0(...),_func_0011CE10(...),_func_0011CE20(...),_func_0011CE30(...),_func_0011CE50(...),_func_0011CF30(...),_func_0011CFC0(...);
+int mesh_alloc(...),_func_0011CDF0(...),_func_0011CE10(...),_func_0011CE20(...),_func_0011CE30(...),_func_0011CE50(...),_func_0011CF30(...),_func_0011CFC0(...);
 
 
 // Spawns a particle burst at `pos` in the first free burst slot. Sixteen sprites on a
@@ -164,7 +164,7 @@ void func_0007F8D0(int *out, undefined4 obj)
 {
   unsigned int off;
 
-  *out = _func_0011CD40(10, 10, 1, 4, 1);
+  *out = mesh_alloc(10, 10, 1, 4, 1);
   for (off = 0; off < 0x78; off += 0xc) {
     *(float *)(off + *(int *)(*out + 4)) = (float)_func_00131760() - _D_001D27EC;
     *(float *)(*(int *)(*out + 4) + 4 + off) = (float)_func_00131760() - _D_001D27EC;
@@ -260,7 +260,7 @@ void func_0007FD50(void) {
    vertex data with random offsets and scales, and configures the effect's parameters. */
 void func_0007FD60(int *effect, unsigned int handle)
 {
-  int func_0011CD40(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+  int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...), func_0012EA60(...);
   extern float D_001D27EC, D_001D4270, D_001D2BB4, float_1_0, D_001D313C;
   unsigned int i;
@@ -270,7 +270,7 @@ void func_0007FD60(int *effect, unsigned int handle)
 #define SCALE_L(n) { long double f = SRC((n) * 4); DST((n) * 4) = (float)(f * D_001D2BB4); }
 #define SCALE_F(n) { float f = SRC((n) * 4); DST((n) * 4) = (float)((long double)f * D_001D2BB4); }
 #define ONE(n) *(int *)&DST((n) * 4) = 0x3f800000;
-  *effect = func_0011CD40(10, 10, 1, 4, 1);
+  *effect = mesh_alloc(10, 10, 1, 4, 1);
   for (i = 0; i < 0x78; i += 0xc) {
     SRC(i) = func_00131760() - D_001D27EC;
     SRC(i + 4) = func_00131760() - D_001D27EC;

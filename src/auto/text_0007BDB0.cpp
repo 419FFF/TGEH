@@ -3,7 +3,7 @@
 #include "ghidra.h"
 
 struct S_0007C760 { int *f0; char *f4; int *f8; float *fc; int *f10; float *f14; int *f18; float *f1c; int *f20; float *f24; };
-extern struct S_0007C760 *__cdecl _func_0011CD40(int, int, int, int, int);
+extern struct S_0007C760 *__cdecl mesh_alloc(int, int, int, int, int);
 extern float __cdecl _func_00131760(void);
 extern float __cdecl _func_0012EA60(void *);
 extern void __cdecl _func_0011CDF0(int);
@@ -210,13 +210,13 @@ void func_0007C4C0(int p) { extern int D_002FA71C; extern char D_002FA900; exter
 
 void _func_0007C520(int *p, void *q)
 {
-  int func_0011CD40(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+  int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...);
   float func_0012EA60(...);
   extern float _D_001D27EC, _D_001D4270, _D_001D2BB4, float_1_0, _D_001D5D00;
   unsigned int i;
 
-  *p = func_0011CD40(10, 10, 1, 4, 1);
+  *p = mesh_alloc(10, 10, 1, 4, 1);
   for (i = 0; i < 120; i += 12) {
     *(float *)(*(int *)(*p + 4) + i) = func_00131760() - _D_001D27EC;
     *(float *)(*(int *)(*p + 4) + i + 4) = func_00131760() - _D_001D27EC;
@@ -280,7 +280,7 @@ extern float float_1_0, D_001D2B64;
 extern void __cdecl _func_0011CFC0(int, int);
 void _func_0007C760(int *param_1, undefined4 param_2)
 {
-  int func_0011CD40(...);
+  int mesh_alloc(...);
   int func_0011CDF0(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
@@ -295,7 +295,7 @@ void _func_0007C760(int *param_1, undefined4 param_2)
   unsigned int i;
   float f;
 
-  *param_1 = func_0011CD40(10, 1, 1, 1, 1);
+  *param_1 = mesh_alloc(10, 1, 1, 1, 1);
   i = 0;
   do {
     f = func_00131760();
@@ -381,13 +381,13 @@ void func_0007C9F0(void) {
 
 void _func_0007CA00(int *p, void *q)
 {
-  int func_0011CD40(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+  int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...);
   float func_0012EA60(...);
   extern float _D_001D27EC, _D_001D27D4, _D_001D28C0, _D_001D386C, _D_001D2E24, _D_001D2B60;
   unsigned int i;
 
-  *p = func_0011CD40(20, 20, 1, 4, 1);
+  *p = mesh_alloc(20, 20, 1, 4, 1);
   for (i = 0; i < 240; i += 12) {
     *(float *)(*(int *)(*p + 4) + i) = func_00131760() - _D_001D27EC;
     *(float *)(*(int *)(*p + 4) + i + 4) = func_00131760() - _D_001D27EC;

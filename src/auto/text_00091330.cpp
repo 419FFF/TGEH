@@ -27,10 +27,10 @@ void _func_00091330(void)
 
 void func_00091380(undefined4 *param_1)
 {
-  int func_0011CD40(...);
+  int mesh_alloc(...);
   undefined4 uVar1;
   
-  uVar1 = func_0011CD40(1,0x32,10,10,1);
+  uVar1 = mesh_alloc(1,0x32,10,10,1);
   *param_1 = uVar1;
   return;
 }

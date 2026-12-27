@@ -87,13 +87,13 @@ int func_00084750(char *node)
 #pragma optimize("r", off)
 void func_00084E80(int *param_1, int param_2)
 {
- int func_0011CD40(...);
+ int mesh_alloc(...);
  float func_00131760(void);
  extern float D_001D31C8,D_001D2A2C;
  int func_0011CDF0(...),func_0011CE20(...),func_0011CE10(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
  unsigned int i;
  float f;
- *param_1=func_0011CD40(20,20,1,5,4);
+ *param_1=mesh_alloc(20,20,1,5,4);
  i=0;
  do {
  *(float *)(*(int *)(*param_1+4)+i)=(func_00131760()-0.5f)*2.0f;

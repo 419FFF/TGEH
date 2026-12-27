@@ -5,7 +5,7 @@
 
 void func_0007CC50(int *param_1, undefined4 param_2)
 {
-  int func_0011CD40(...);
+  int mesh_alloc(...);
   int func_0011CDF0(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
@@ -21,7 +21,7 @@ void func_0007CC50(int *param_1, undefined4 param_2)
   float shade;
   float alpha;
 
-  *param_1 = func_0011CD40(10, 1, 0x10, 1, 1);
+  *param_1 = mesh_alloc(10, 1, 0x10, 1, 1);
   i = 0;
   do {
     f = func_00131760();

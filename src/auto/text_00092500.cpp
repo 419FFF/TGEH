@@ -14,7 +14,7 @@ void func_00092500(void)
   func_0011D2D0(&D_001D7140,func_000920C0);
 }
 
-void func_00092550(int *p, undefined4 q){int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...),func_0011CF90(...); float func_00131760(...); float func_0012EA60(...); extern float float_1_0,D_001D2B60,D_001D35F8,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC; extern char D_00306E50; unsigned int i; *p=func_0011CD40(0x32,0x32,4,4,1);
+void func_00092550(int *p, undefined4 q){int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...),func_0011CF90(...); float func_00131760(...); float func_0012EA60(...); extern float float_1_0,D_001D2B60,D_001D35F8,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC; extern char D_00306E50; unsigned int i; *p=mesh_alloc(0x32,0x32,4,4,1);
 for(i=0;i<600;){
 *(float *)(*(int *)(*p+4)+i)=func_00131760()*2-float_1_0;
 *(int *)(*(int *)(*p+4)+i+4)=0;
@@ -198,7 +198,7 @@ void func_00092BA0(void) {
     func_0011D0E0((int)&D_001D2F38);
 }
 
-void func_00092BB0(int *p, undefined4 q){int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...),func_0011CF90(...); float func_00131760(...); float func_0012EA60(...); extern float float_1_0,D_001D2B60,D_001D31C8,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC; extern char D_00306E51; unsigned int i; *p=func_0011CD40(0x32,0x32,4,4,1);
+void func_00092BB0(int *p, undefined4 q){int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...),func_0011CF90(...); float func_00131760(...); float func_0012EA60(...); extern float float_1_0,D_001D2B60,D_001D31C8,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC; extern char D_00306E51; unsigned int i; *p=mesh_alloc(0x32,0x32,4,4,1);
 for(i=0;i<600;){
 *(float *)(*(int *)(*p+4)+i)=func_00131760()*2-float_1_0;
 *(int *)(*(int *)(*p+4)+i+4)=0;
@@ -334,7 +334,7 @@ void func_000930B0(int *p, int q)
   struct Vec3 { float x, y, z; };
   struct Vec4 { float x, y, z, w; };
   struct Particles { int unk_0x00; Vec3 *pos; int unk_0x08; Vec3 *vel; int unk_0x10; Vec4 *color; int unk_0x18; float *size; int unk_0x20; float *uv; };
-  Particles *func_0011CD40(...);
+  Particles *mesh_alloc(...);
   int func_0011CDF0(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
@@ -348,7 +348,7 @@ void func_000930B0(int *p, int q)
   extern char D_00306E52;
   Particles **data = (Particles **)p;
   unsigned int i;
-  *data = func_0011CD40(50, 50, 4, 4, 1);
+  *data = mesh_alloc(50, 50, 4, 4, 1);
   for (i = 0; i < 50; i++) {
     (*data)->pos[i].x = func_00131760() * 2.0f - 1.0f;
     (*data)->pos[i].y = func_00131760() * 2.0f - 1.0f;
