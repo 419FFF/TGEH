@@ -67,105 +67,97 @@ int func_0012ADA0(undefined4 param_1, unsigned int param_2)
   return (int) anims;
 }
 
-void func_0012AE40(char *param_1, int param_2, float *param_3)
+/* Samples one animation channel at frame `frame` into the 4x4 pose matrix `out`.
+   Rotation, scale and translation each come from a key table, read through a per-channel
+   index (8-bit or 16-bit depending on the channel type); the flags say whether the
+   values are packed 16-bit or full floats. */
+void _func_0012AE40(char *anim_data, int frame, float *out)
 {
   void func_0012FE20(float *, float, float, float);
   void func_0012ECA0(float *, float);
-  typedef struct 
+  AnimData12AE40 *anim = (AnimData12AE40 *) anim_data;
+  unsigned int rot_idx;
+  unsigned int scale_idx;
+  unsigned int trans_idx;
+  float *scale_factor;
+
+  trans_idx = 0;
+  scale_idx = 0;
+  rot_idx = 0;
+  if (anim->bits == 8)
   {
-    unsigned char type;
-    unsigned char flags;
-    int unk4;
-    float *scales;
-    short (*rot)[9];
-    void *scale;
-    void *trans;
-    void *rotIdx;
-    void *scaleIdx;
-    void *transIdx;
-  } Anim;
-  Anim *anim = (Anim *) param_1;
-  unsigned int r;
-  unsigned int s;
-  unsigned int t;
-  float *q;
-  t = 0;
-  s = 0;
-  r = 0;
-  if (anim->type == 8)
-  {
-    if (anim->rotIdx)
+    if (anim->rotationIndex)
     {
-      r = ((unsigned char *) anim->rotIdx)[param_2];
+      rot_idx = ((unsigned char *) anim->rotationIndex)[frame];
     }
-    if (anim->scaleIdx)
+    if (anim->sizeIndex)
     {
-      s = ((unsigned char *) anim->scaleIdx)[param_2];
+      scale_idx = ((unsigned char *) anim->sizeIndex)[frame];
     }
-    if (anim->transIdx)
+    if (anim->positionIndex)
     {
-      t = ((unsigned char *) anim->transIdx)[param_2];
+      trans_idx = ((unsigned char *) anim->positionIndex)[frame];
     }
   }
   else
   {
-    if (anim->rotIdx)
+    if (anim->rotationIndex)
     {
-      r = ((unsigned short *) anim->rotIdx)[param_2];
+      rot_idx = ((unsigned short *) anim->rotationIndex)[frame];
     }
-    if (anim->scaleIdx)
+    if (anim->sizeIndex)
     {
-      s = ((unsigned short *) anim->scaleIdx)[param_2];
+      scale_idx = ((unsigned short *) anim->sizeIndex)[frame];
     }
-    if (anim->transIdx)
+    if (anim->positionIndex)
     {
-      t = ((unsigned short *) anim->transIdx)[param_2];
+      trans_idx = ((unsigned short *) anim->positionIndex)[frame];
     }
   }
-  *((int *) (&param_3[3])) = 0;
-  *((int *) (&param_3[7])) = 0;
-  *((int *) (&param_3[11])) = 0;
-  param_3[15] = 1.0f;
-  q = anim->scales;
+  *((int *) (&out[3])) = 0;
+  *((int *) (&out[7])) = 0;
+  *((int *) (&out[11])) = 0;
+  out[15] = 1.0f;
+  scale_factor = anim->scale;
   if (anim->flags & 1)
   {
-    param_3[0] = anim->rot[r][0] * (*(q++));
-    param_3[1] = anim->rot[r][1] * (*(q++));
-    param_3[2] = anim->rot[r][2] * (*(q++));
-    param_3[4] = anim->rot[r][3] * (*(q++));
-    param_3[5] = anim->rot[r][4] * (*(q++));
-    param_3[6] = anim->rot[r][5] * (*(q++));
-    param_3[8] = anim->rot[r][6] * (*(q++));
-    param_3[9] = anim->rot[r][7] * (*(q++));
-    param_3[10] = anim->rot[r][8] * (*(q++));
+    out[0] = ((short (*)[9]) anim->rotation)[rot_idx][0] * (*(scale_factor++));
+    out[1] = ((short (*)[9]) anim->rotation)[rot_idx][1] * (*(scale_factor++));
+    out[2] = ((short (*)[9]) anim->rotation)[rot_idx][2] * (*(scale_factor++));
+    out[4] = ((short (*)[9]) anim->rotation)[rot_idx][3] * (*(scale_factor++));
+    out[5] = ((short (*)[9]) anim->rotation)[rot_idx][4] * (*(scale_factor++));
+    out[6] = ((short (*)[9]) anim->rotation)[rot_idx][5] * (*(scale_factor++));
+    out[8] = ((short (*)[9]) anim->rotation)[rot_idx][6] * (*(scale_factor++));
+    out[9] = ((short (*)[9]) anim->rotation)[rot_idx][7] * (*(scale_factor++));
+    out[10] = ((short (*)[9]) anim->rotation)[rot_idx][8] * (*(scale_factor++));
   }
   else
   {
-    func_0012FE20(param_3, ((unsigned short (*)[3]) anim->rot)[r][0] * (3.14159265f / 32767.0f), ((unsigned short (*)[3]) anim->rot)[r][1] * (3.14159265f / 32767.0f), ((unsigned short (*)[3]) anim->rot)[r][2] * (3.14159265f / 32767.0f));
+    func_0012FE20(out, ((unsigned short (*)[3]) anim->rotation)[rot_idx][0] * (3.14159265f / 32767.0f), ((unsigned short (*)[3]) anim->rotation)[rot_idx][1] * (3.14159265f / 32767.0f), ((unsigned short (*)[3]) anim->rotation)[rot_idx][2] * (3.14159265f / 32767.0f));
     if (anim->flags & 2)
     {
-      func_0012ECA0(param_3, ((float (*)[3]) anim->scale)[s][0]);
-      func_0012ECA0(param_3 + 4, ((float (*)[3]) anim->scale)[s][1]);
-      func_0012ECA0(param_3 + 8, ((float (*)[3]) anim->scale)[s][2]);
+      func_0012ECA0(out, ((float (*)[3]) anim->size)[scale_idx][0]);
+      func_0012ECA0(out + 4, ((float (*)[3]) anim->size)[scale_idx][1]);
+      func_0012ECA0(out + 8, ((float (*)[3]) anim->size)[scale_idx][2]);
     }
     else
     {
-      func_0012ECA0(param_3, ((short (*)[3]) anim->scale)[s][0] * (*(q++)));
-      func_0012ECA0(param_3 + 4, ((short (*)[3]) anim->scale)[s][1] * (*(q++)));
-      func_0012ECA0(param_3 + 8, ((short (*)[3]) anim->scale)[s][2] * (*(q++)));
+      func_0012ECA0(out, ((short (*)[3]) anim->size)[scale_idx][0] * (*(scale_factor++)));
+      func_0012ECA0(out + 4, ((short (*)[3]) anim->size)[scale_idx][1] * (*(scale_factor++)));
+      func_0012ECA0(out + 8, ((short (*)[3]) anim->size)[scale_idx][2] * (*(scale_factor++)));
     }
   }
   if (anim->flags & 4)
   {
-    param_3[12] = ((float (*)[3]) anim->trans)[t][0];
-    param_3[13] = ((float (*)[3]) anim->trans)[t][1];
-    param_3[14] = ((float (*)[3]) anim->trans)[t][2];
+    out[12] = ((float (*)[3]) anim->position)[trans_idx][0];
+    out[13] = ((float (*)[3]) anim->position)[trans_idx][1];
+    out[14] = ((float (*)[3]) anim->position)[trans_idx][2];
   }
   else
   {
-    param_3[12] = ((short (*)[3]) anim->trans)[t][0] * (*(q++));
-    param_3[13] = ((short (*)[3]) anim->trans)[t][1] * (*(q++));
-    param_3[14] = ((short (*)[3]) ((Anim *) param_1)->trans)[t][2] * (*q);
+    out[12] = ((short (*)[3]) anim->position)[trans_idx][0] * (*(scale_factor++));
+    out[13] = ((short (*)[3]) anim->position)[trans_idx][1] * (*(scale_factor++));
+    out[14] = ((short (*)[3]) ((AnimData12AE40 *) anim_data)->position)[trans_idx][2] * (*scale_factor);
   }
 }
 #pragma optimize("", on)
