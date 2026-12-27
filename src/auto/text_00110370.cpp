@@ -645,7 +645,10 @@ bool _func_001118C0(float *matrix, float *half, int unused, float *p0, float *p1
 extern void _func_00011CB0(float *, int);
 extern void _func_0012F3C0(float *);
 extern float _func_00131210(float);
-bool obb_overlap_test(float *p, int src, float *b)
+// Separating axis test between two oriented boxes: the box with half extents half_a at the
+// transform in src, and the box with half extents half_b, with its axes in b. Each of the
+// 15 candidate axes is checked; returns false as soon as one separates the boxes.
+bool obb_overlap_test(float *half_a, int src, float *half_b)
 {
   __declspec(align(16)) float m[16];
   float a[16];
@@ -656,67 +659,67 @@ bool obb_overlap_test(float *p, int src, float *b)
   a[1] = _func_00131210(m[1]);
   a[2] = _func_00131210(m[2]);
   f = _func_00131210(m[12]);
-  r = a[2] * b[2]; r += a[1] * b[1]; r += a[0] * b[0]; r += p[0];
+  r = a[2] * half_b[2]; r += a[1] * half_b[1]; r += a[0] * half_b[0]; r += half_a[0];
   if (f > r) return false;
   a[4] = _func_00131210(m[4]);
   a[5] = _func_00131210(m[5]);
   a[6] = _func_00131210(m[6]);
   f = _func_00131210(m[13]);
-  r = a[6] * b[2]; r += a[5] * b[1]; r += a[4] * b[0]; r += p[1];
+  r = a[6] * half_b[2]; r += a[5] * half_b[1]; r += a[4] * half_b[0]; r += half_a[1];
   if (f > r) return false;
   a[8] = _func_00131210(m[8]);
   a[9] = _func_00131210(m[9]);
   a[10] = _func_00131210(m[10]);
   f = _func_00131210(m[14]);
-  r = a[10] * b[2]; r += a[9] * b[1]; r += a[8] * b[0]; r += p[2];
+  r = a[10] * half_b[2]; r += a[9] * half_b[1]; r += a[8] * half_b[0]; r += half_a[2];
   if (f > r) return false;
   t = m[13] * m[4]; t += m[14] * m[8]; t += m[12] * m[0];
   f = _func_00131210(t);
-  r = a[4] * p[1]; r += a[0] * p[0]; r += a[8] * p[2]; r += b[0];
+  r = a[4] * half_a[1]; r += a[0] * half_a[0]; r += a[8] * half_a[2]; r += half_b[0];
   if (f > r) return false;
   t = m[13] * m[5]; t += m[14] * m[9]; t += m[12] * m[1];
   f = _func_00131210(t);
-  r = a[5] * p[1]; r += a[1] * p[0]; r += a[9] * p[2]; r += b[1];
+  r = a[5] * half_a[1]; r += a[1] * half_a[0]; r += a[9] * half_a[2]; r += half_b[1];
   if (f > r) return false;
   t = m[13] * m[6]; t += m[14] * m[10]; t += m[12] * m[2];
   f = _func_00131210(t);
-  r = a[6] * p[1]; r += a[2] * p[0]; r += a[10] * p[2]; r += b[2];
+  r = a[6] * half_a[1]; r += a[2] * half_a[0]; r += a[10] * half_a[2]; r += half_b[2];
   if (f > r) return false;
   t = m[14] * m[4] - m[8] * m[13];
   f = _func_00131210(t);
-  r = a[2] * b[1]; r += a[1] * b[2]; r += a[8] * p[1]; r += a[4] * p[2];
+  r = a[2] * half_b[1]; r += a[1] * half_b[2]; r += a[8] * half_a[1]; r += a[4] * half_a[2];
   if (f > r) return false;
   t = m[14] * m[5] - m[9] * m[13];
   f = _func_00131210(t);
-  r = a[0] * b[2]; r += a[9] * p[1]; r += a[5] * p[2]; r += a[2] * b[0];
+  r = a[0] * half_b[2]; r += a[9] * half_a[1]; r += a[5] * half_a[2]; r += a[2] * half_b[0];
   if (f > r) return false;
   t = m[14] * m[6] - m[10] * m[13];
   f = _func_00131210(t);
-  r = a[0] * b[1]; r += a[10] * p[1]; r += a[6] * p[2]; r += a[1] * b[0];
+  r = a[0] * half_b[1]; r += a[10] * half_a[1]; r += a[6] * half_a[2]; r += a[1] * half_b[0];
   if (f > r) return false;
   t = m[8] * m[12] - m[14] * m[0];
   f = _func_00131210(t);
-  r = a[6] * b[1]; r += a[5] * b[2]; r += a[8] * p[0]; r += a[0] * p[2];
+  r = a[6] * half_b[1]; r += a[5] * half_b[2]; r += a[8] * half_a[0]; r += a[0] * half_a[2];
   if (f > r) return false;
   t = m[9] * m[12] - m[14] * m[1];
   f = _func_00131210(t);
-  r = a[4] * b[2]; r += a[9] * p[0]; r += a[1] * p[2]; r += a[6] * b[0];
+  r = a[4] * half_b[2]; r += a[9] * half_a[0]; r += a[1] * half_a[2]; r += a[6] * half_b[0];
   if (f > r) return false;
   t = m[10] * m[12] - m[14] * m[2];
   f = _func_00131210(t);
-  r = a[4] * b[1]; r += a[10] * p[0]; r += a[2] * p[2]; r += a[5] * b[0];
+  r = a[4] * half_b[1]; r += a[10] * half_a[0]; r += a[2] * half_a[2]; r += a[5] * half_b[0];
   if (f > r) return false;
   t = m[13] * m[0] - m[4] * m[12];
   f = _func_00131210(t);
-  r = a[10] * b[1]; r += a[9] * b[2]; r += a[0] * p[1]; r += a[4] * p[0];
+  r = a[10] * half_b[1]; r += a[9] * half_b[2]; r += a[0] * half_a[1]; r += a[4] * half_a[0];
   if (f > r) return false;
   t = m[13] * m[1] - m[5] * m[12];
   f = _func_00131210(t);
-  r = a[8] * b[2]; r += a[1] * p[1]; r += a[5] * p[0]; r += a[10] * b[0];
+  r = a[8] * half_b[2]; r += a[1] * half_a[1]; r += a[5] * half_a[0]; r += a[10] * half_b[0];
   if (f > r) return false;
   t = m[13] * m[2] - m[6] * m[12];
   f = _func_00131210(t);
-  r = a[8] * b[1]; r += a[2] * p[1]; r += a[6] * p[0]; r += a[9] * b[0];
+  r = a[8] * half_b[1]; r += a[2] * half_a[1]; r += a[6] * half_a[0]; r += a[9] * half_b[0];
   if (f > r) return false;
   return true;
 }
