@@ -562126,6 +562126,7 @@
   "D_00313804": "door_objects",
   "D_00313814": "door_check_timer",
   "D_00313884": "door_hit_actors",
+  "D_003138E0": "door_hit_count",
   "D_003138E4": "door_sfx_played",
   "D_003138EC": "door_open_progress",
   "D_00313918": "g_exitPromptKind",

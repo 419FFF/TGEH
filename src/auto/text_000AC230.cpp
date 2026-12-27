@@ -245,7 +245,7 @@ void func_000AC9C0()
     extern int *D_003138B8[4], *D_003138D0[4];
     extern char door_sfx_played[4];
     extern DoorActor *door_hit_actors[], *D_00307DF8;
-    extern int D_00313908, D_003138E0;
+    extern int D_00313908, door_hit_count;
     int func_00110330(int, int);
     int func_00103990(int, int);
     void func_0012F120(void *);
@@ -304,7 +304,7 @@ void func_000AC9C0()
                     if (actor) {
                         int j;
                         bool isNew = true;
-                        for (j = 0; j != D_003138E0; j++) {
+                        for (j = 0; j != door_hit_count; j++) {
                             if (door_hit_actors[j] == actor) isNew = false;
                         }
                         if (isNew && (actor->type == 0x19 || actor == D_00307DF8)) {
@@ -328,7 +328,7 @@ void func_000AC9C0()
                                 func_001100A0(actor->node, &node);
                                 func_0012F7A0(&impact, node);
                                 copy_vec(actor->hit.pos, &impact.x);
-                                door_hit_actors[D_003138E0++] = actor;
+                                door_hit_actors[door_hit_count++] = actor;
                             }
                         }
                     }
@@ -343,7 +343,7 @@ void func_000ACE50(float *pos) {
     extern float door_open_progress[4];
     extern unsigned int *door_objects[4];
     extern int D_00313904, D_00307DF8;
-    extern float D_003138E0;
+    extern float door_hit_count;
     extern float door_check_timer, D_001D85C0;
     extern float __cdecl func_0012E870(void*,void*);
     extern void __cdecl func_00103960(int,int,int);
@@ -358,7 +358,7 @@ void func_000ACE50(float *pos) {
                 int sound = D_00313904;
                 if (sound) {
                     func_00103960(sound, D_00307DF8, 0);
-                    D_003138E0 = 0;
+                    door_hit_count = 0;
                     door_check_timer = 0.0f;
                 }
                 *(unsigned short *)(*(unsigned char **)door_objects[i] + 0xd0) |= 4;
