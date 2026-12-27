@@ -41,7 +41,7 @@ struct Walker_48BF0 {
 int func_00048BF0(Walker_48BF0 *w, float *pos, float *ang)
 {
     extern float D_001E461C;
-    void func_00130DD0(float *, float *, float *, float);
+    void vec3_rotate_axis(float *, float *, float *, float);
     void func_00059610(void *, float *);
     void func_00058890(void *, float *);
     char func_00047100(int, void *);
@@ -84,7 +84,7 @@ int func_00048BF0(Walker_48BF0 *w, float *pos, float *ang)
                 float fwd[3], up[3], out[3];
                 up[0] = 0.0f; up[1] = 0.0f; up[2] = 1.0f;
                 fwd[0] = 0.0f; fwd[1] = 1.0f; fwd[2] = 0.0f;
-                func_00130DD0(out, up, fwd, *ang);
+                vec3_rotate_axis(out, up, fwd, *ang);
                 rec[4] = out[0];
                 rec[5] = out[2];
             }
@@ -127,7 +127,7 @@ found:
                 float fwd[3], up[3], out[3];
                 up[0] = 0.0f; up[1] = 0.0f; up[2] = 1.0f;
                 fwd[0] = 0.0f; fwd[1] = 1.0f; fwd[2] = 0.0f;
-                func_00130DD0(out, up, fwd, *ang);
+                vec3_rotate_axis(out, up, fwd, *ang);
                 rec[5] = out[0];
                 rec[6] = out[2];
             }

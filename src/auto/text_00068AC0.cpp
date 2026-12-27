@@ -112,7 +112,7 @@ void func_00068D90(int a0) {
 
 void func_00068DA0(int *dst, int *src, int *p)
 {
-    void func_00130DD0(...);
+    void vec3_rotate_axis(...);
     void vec3_sub(...);
     void vec3_add(...);
     void func_00130590(...);
@@ -123,7 +123,7 @@ void func_00068DA0(int *dst, int *src, int *p)
     a[0] = src[0]; a[1] = src[1]; a[2] = src[2];
     d = dst;
     for (i = 3; i != 0; i--) {
-        func_00130DD0(t, d, a, src[3]);
+        vec3_rotate_axis(t, d, a, src[3]);
         d[0] = t[0]; d[1] = t[1]; d[2] = t[2];
         d += 4;
     }
@@ -132,7 +132,7 @@ void func_00068DA0(int *dst, int *src, int *p)
         q[0] = p[0]; q[1] = p[1]; q[2] = p[2];
         e = dst + 12;
         vec3_sub(t, e, q);
-        func_00130DD0(u, t, a, src[3]);
+        vec3_rotate_axis(u, t, a, src[3]);
         w[3] = 0x3f800000;
         vec3_add(w, u, q);
         e[0] = w[0]; e[1] = w[1]; e[2] = w[2]; e[3] = w[3];

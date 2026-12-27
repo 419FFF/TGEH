@@ -19,7 +19,7 @@ void MatrixStore(float *dst, void *src);
 
 extern float float_1_0, D_001D3324;
 
-void func_00130DD0(float *out, float *pa, float *b, float t)
+void vec3_rotate_axis(float *out, float *pa, float *b, float t)
 {
   float func_0012EA60(float *);
   void func_00131270(float, float *, float *);
@@ -131,7 +131,7 @@ extern float func_00131260(float);
 #pragma optimize("a", off)
 void axis_angle_from_vectors(float *p1, float *p2, float *out)
 {
-    float func_0012EA60(float *); float fabs_f(float); float func_00131260(float); void func_00130DD0(float *, float *, float *, float);
+    float func_0012EA60(float *); float fabs_f(float); float func_00131260(float); void vec3_rotate_axis(float *, float *, float *, float);
     float d[3], c[3];
     float b[3], a[3];
     float ang, dot;
@@ -151,7 +151,7 @@ void axis_angle_from_vectors(float *p1, float *p2, float *out)
         return;
     }
     ang = func_00131260(dot);
-    func_00130DD0(d, b, c, ang);
+    vec3_rotate_axis(d, b, c, ang);
     if (dot_00131060(a, d) < 0.9995f)
         ang = -ang;
     out[0] = c[0]; out[1] = c[1]; out[2] = c[2]; out[3] = ang;

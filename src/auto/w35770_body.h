@@ -139,7 +139,7 @@
         G[0] = 0.0f;
         G[1] = 0.0f;
         G[2] = 1.0f;
-        func_00130DD0(R, G, F, r);
+        vec3_rotate_axis(R, G, F, r);
         if (func_0012E8C0(R, (float *)(p + 0x30)) < 0.0f)
             r += 3.1415927f;
         *(float *)(p + 0x358) = 0.0f;

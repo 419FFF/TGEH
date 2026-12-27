@@ -20,7 +20,7 @@ void _func_00061810(void)
   extern float D_002EF408, D_002EF40C, D_002EF410, D_002EF414, D_002EF418;
   void func_00060980(void), func_00060AA0(void);
   void func_00110060(int, void *), func_0012F120(void *), func_0012FE20(void *, float, float, float);
-  void func_0012F610(Vec3 *, void *), func_00130DD0(void *, void *, Vec3 *, float);
+  void func_0012F610(Vec3 *, void *), vec3_rotate_axis(void *, void *, Vec3 *, float);
   void func_001105E0(void *, void *, int), func_0012F0F0(void *);
   void func_00110420(void *, int), func_00110480(int, void *, int), func_00110000(void *), func_000F8FA0(int);
   __declspec(align(16)) float camMatrix[4][4];
@@ -55,9 +55,9 @@ void _func_00061810(void)
   axis.y = 0.0f;
   axis.z = 0.0f;
   func_0012F610(&axis, camMatrix);
-  func_00130DD0(camMatrix[0], camMatrix[0], &axis, D_002EF408);
-  func_00130DD0(camMatrix[1], camMatrix[1], &axis, D_002EF408);
-  func_00130DD0(camMatrix[2], camMatrix[2], &axis, D_002EF408);
+  vec3_rotate_axis(camMatrix[0], camMatrix[0], &axis, D_002EF408);
+  vec3_rotate_axis(camMatrix[1], camMatrix[1], &axis, D_002EF408);
+  vec3_rotate_axis(camMatrix[2], camMatrix[2], &axis, D_002EF408);
   camMatrix[3][0] = D_002EF410;
   camMatrix[3][1] = D_002EF414;
   camMatrix[3][2] = D_002EF418;

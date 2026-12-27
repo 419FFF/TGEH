@@ -30,7 +30,7 @@ int anim_is_playing(char *);
 void func_001105E0(int, float *, int);
 void func_00110000(int);
 float func_00131550(float);
-void func_00130DD0(float *, float *, float *, float);
+void vec3_rotate_axis(float *, float *, float *, float);
 float func_0012E8C0(float *, float *);
 void func_00110060(int, float *);
 void func_0012F0F0(float *);
@@ -169,7 +169,7 @@ void func_00035770(char *a, char *p)
         G[0] = 0.0f;
         G[1] = 0.0f;
         G[2] = 1.0f;
-        func_00130DD0(R, G, F, r);
+        vec3_rotate_axis(R, G, F, r);
         if (func_0012E8C0(R, (float *)(p + 0x30)) < 0.0f)
             r += 3.14159298f;
         *(float *)(p + 0x358) = 0.0f;

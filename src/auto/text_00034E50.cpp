@@ -83,7 +83,7 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
   int object_get_property(Entity34E50 *, const char *, int);
   void anim_play(char *, int, unsigned, unsigned, unsigned, float);
   float func_00131550(float);
-  void func_00130DD0(float *, const float *, const float *, float);
+  void vec3_rotate_axis(float *, const float *, const float *, float);
   float func_0012E8C0(const float *, const float *);
   void func_0013E469(...);
   int find_object_by_name(char *);
@@ -158,7 +158,7 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
         forward[0] = 0.0f;
         forward[1] = 0.0f;
         forward[2] = 1.0f;
-        func_00130DD0(turned, forward, axis, angle);
+        vec3_rotate_axis(turned, forward, axis, angle);
         if (func_0012E8C0(turned, &p->m10[8]) < 0.0f) angle += 3.14159298f;
         *(float *)((char *)p + 0x35c) = angle;
         *(float *)((char *)p + 0x358) = 0.0f;

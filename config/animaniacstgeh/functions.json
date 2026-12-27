@@ -562324,6 +562324,7 @@
   "func_0012F970": "MatrixScale",
   "func_0012FF40": "mat4_invert",
   "func_00130AC0": "MatrixRotateAboutAxis",
+  "func_00130DD0": "vec3_rotate_axis",
   "func_00131060": "axis_angle_from_vectors",
   "func_00131210": "fabs_f",
   "func_00131230": "Sin",

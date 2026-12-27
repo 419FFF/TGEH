@@ -82,7 +82,7 @@ void __cdecl _func_000473B0(float *p)
 
 void _func_00047420(int *dst, int *src, int *p)
 {
-    void func_00130DD0(...);
+    void vec3_rotate_axis(...);
     void vec3_sub(...);
     void vec3_add(...);
     int L[17];
@@ -92,7 +92,7 @@ void _func_00047420(int *dst, int *src, int *p)
     a[0] = src[0]; a[1] = src[1]; a[2] = src[2];
     d = dst;
     for (i = 3; i != 0; i--) {
-        func_00130DD0(t, d, a, src[3]);
+        vec3_rotate_axis(t, d, a, src[3]);
         d[0] = t[0]; d[1] = t[1]; d[2] = t[2];
         d += 4;
     }
@@ -101,7 +101,7 @@ void _func_00047420(int *dst, int *src, int *p)
         q[0] = p[0]; q[1] = p[1]; q[2] = p[2];
         e = dst + 12;
         vec3_sub(t, e, q);
-        func_00130DD0(u, t, a, src[3]);
+        vec3_rotate_axis(u, t, a, src[3]);
         w[3] = 0x3f800000;
         vec3_add(w, u, q);
         e[0] = w[0]; e[1] = w[1]; e[2] = w[2]; e[3] = w[3];
@@ -112,7 +112,7 @@ float __cdecl angle_from_xz(float x, float y)
 {
     float _func_00131550(float);
     float _func_0012EA60(float *);
-    void _func_00130DD0(float *, float *, float *, float);
+    void vec3_rotate_axis(float *, float *, float *, float);
     float _func_0012E8C0(float *, float *);
     extern float _D_001D2870;
     void _func_000473B0(float *);
@@ -123,7 +123,7 @@ float __cdecl angle_from_xz(float x, float y)
     v[3]=0; v[4]=1; v[5]=0;
     v[0]=x; v[1]=0; v[2]=y;
     _func_0012EA60(v);
-    _func_00130DD0(v+9,v+6,v+3,angle);
+    vec3_rotate_axis(v+9,v+6,v+3,angle);
     if(_func_0012E8C0(v+9,v) < _D_001D2870) angle += 3.14159298f;
     _func_000473B0(&angle);
     return angle;
@@ -146,7 +146,7 @@ void __cdecl _func_000475E0(int a, int b, int c, float d, int *e)
 unsigned char func_000476A0(PathWalker_000476A0 *p, float *pos, float *ang)
 {
   extern float D_001E461C;
-  void func_00130DD0(float *, float *, float *, float);
+  void vec3_rotate_axis(float *, float *, float *, float);
   void func_00058890(void *, float *);
   void func_00058B80(void *, float, float *);
   float angle_from_xz(float, float);
@@ -162,7 +162,7 @@ unsigned char func_000476A0(PathWalker_000476A0 *p, float *pos, float *ang)
     if (p->idx == p->tbl->n) p->idx = 0;
     up[0] = 0.0f; up[1] = 0.0f; up[2] = 1.0f;
     fwd[0] = 0.0f; fwd[1] = 1.0f; fwd[2] = 0.0f;
-    func_00130DD0(out, up, fwd, *ang);
+    vec3_rotate_axis(out, up, fwd, *ang);
     rec.x0 = pos[0];
     rec.z0 = pos[2];
     int i = p->idx;
@@ -390,7 +390,7 @@ void __cdecl _func_00047DA0(int *out, int *list, int a2, int a3, int a4, int d)
 void __cdecl _func_00047E40(float *src, float *dst, float limit)
 {
     int axis_angle_from_vectors(...);
-    int _func_00130DD0(float *, float *, float *, float);
+    int vec3_rotate_axis(float *, float *, float *, float);
     float out[3], local[4];
 
     axis_angle_from_vectors(src, dst, local);
@@ -414,7 +414,7 @@ void __cdecl _func_00047E40(float *src, float *dst, float limit)
                 return;
             }
         }
-        _func_00130DD0(out, dst, local, local[3]);
+        vec3_rotate_axis(out, dst, local, local[3]);
         dst[0] = out[0];
         dst[1] = out[1];
         dst[2] = out[2];

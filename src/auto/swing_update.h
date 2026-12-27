@@ -51,7 +51,7 @@
     int func_00069540(SwingVec *, int, SwingHits *, int);
     bool func_0011AF80(SwingNode *, SwingMtx *, int, SwingMtx *);
     bool func_0011AFD0(SwingNode *, SwingMtx *, SwingVec *, SwingMtx *);
-    void func_00130DD0(SwingVec *, SwingVec *, SwingVec *, float);
+    void vec3_rotate_axis(SwingVec *, SwingVec *, SwingVec *, float);
     void func_0012E650(SwingVec *, SwingVec *);
     void func_00107C40(int, SwingObject *, SwingObject *);
 
@@ -390,7 +390,7 @@
                 side.x = 0.0f;
                 side.y = 1.0f;
                 side.z = 0.0f;
-                func_00130DD0(&axis, &move, &side, spin);
+                vec3_rotate_axis(&axis, &move, &side, spin);
                 func_0012E650(&axis, &move);
                 vec3_add_to(&mtx.pos, &axis);
             }

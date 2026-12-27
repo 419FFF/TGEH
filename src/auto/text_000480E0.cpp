@@ -225,7 +225,7 @@ void func_00048950(char *p, float *q, float v)
 {
   float angle_from_xz(float, float);
   float func_00012070(int, int);
-  int func_00130DD0(...);
+  int vec3_rotate_axis(...);
   float func_0012EA60(...);
   int vec3_cross(...);
   float r;
@@ -248,7 +248,7 @@ void func_00048950(char *p, float *q, float v)
   l[3] = 0.0f;
   l[4] = 0.0f;
   l[5] = 1.0f;
-  func_00130DD0(p + 0x20, &l[3], &l[0], *(int *)&s);
+  vec3_rotate_axis(p + 0x20, &l[3], &l[0], *(int *)&s);
   *(float *)(p + 0x24) = 0.0f;
   func_0012EA60(p + 0x20);
   float * up = (float *)(p + 0x10);
