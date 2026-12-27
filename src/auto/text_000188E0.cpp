@@ -185,7 +185,7 @@ float func_00018D90(int param_1)
 struct Vec4_18EB0 { float x, y, z, w; };
 
 #pragma optimize("y", on)
-void func_00018EB0(int param_1)
+void enemy_watch_update(int param_1)
 {
   struct Check {
     static __forceinline bool inFront(int param_1, int *puVar1)
