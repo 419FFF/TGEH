@@ -50,14 +50,14 @@ struct EffectSlot {
 };
 static __forceinline int find_effect_slot(int def)
 {
-    extern char effect_defs[], D_00304200[];
+    extern char effect_defs[], effect_slots[];
     extern int D_00305E20;
     float best = 100000.0f;
     int slot = -1;
     for (int i = 0; i < D_00305E20; i++) {
-        if (((EffectSlot *)D_00304200)[i].type == ((EffectDef *)effect_defs)[def].type && ((EffectSlot *)D_00304200)[i].time < best) {
+        if (((EffectSlot *)effect_slots)[i].type == ((EffectDef *)effect_defs)[def].type && ((EffectSlot *)effect_slots)[i].time < best) {
             slot = i;
-            best = ((EffectSlot *)D_00304200)[i].time;
+            best = ((EffectSlot *)effect_slots)[i].time;
         }
     }
     return slot;
@@ -70,7 +70,7 @@ void __cdecl effect_start(char *name, int b, int *c, unsigned char d, unsigned c
     extern char D_001E4098[], D_001E409C[], D_001E409D[], D_001E40A0[], D_001E40A4[], D_001E40A5[];
     extern char D_001E40A8[], D_001E40AC[], D_001E40B0[], D_001E40B8[];
     extern int D_00305E20;
-    extern char D_00304200[], D_00304260[];
+    extern char effect_slots[], D_00304260[];
     extern float D_001D7134, D_001D6008, D_001D286C, D_001D2868;
     float func_00131760(...);
     int func_0011CDF0(...);
@@ -120,7 +120,7 @@ void __cdecl effect_start(char *name, int b, int *c, unsigned char d, unsigned c
             min = *(float *)(D_00304260 + i * 0x90);
         }
     }
-    o = D_00304200 + best * 0x90;
+    o = effect_slots + best * 0x90;
     *(int *)(o + 0x64) = idx;
     *(int *)(o + 0x60) = *(int *)(D_001E4070 + idx * 0x54);
     off = idx * 0x54;
@@ -290,7 +290,7 @@ void _func_00091CF0(void)
 {
     extern int D_001E3FE0[], D_001E4064[], D_001E40B8[], D_001E464C[], D_001E3FE4[], effect_defs[];
     extern int D_00305E20;
-    extern char D_00304200[];
+    extern char effect_slots[];
     int func_0011D000(int, void *);
     int func_0011D270(int, void *);
     int func_0011D290(int, void *);
@@ -329,7 +329,7 @@ void _func_00091CF0(void)
         int i = 0;
         if (*r > 0) {
             do {
-                func_000913A0(D_00304200 + D_00305E20++ * 0x90, r - 1);
+                func_000913A0(effect_slots + D_00305E20++ * 0x90, r - 1);
                 i++;
             } while (i < *r);
         }
@@ -342,11 +342,11 @@ void func_00091DE0(void){ extern int D_00305E20; extern S91DE0_R D_00304204[]; i
 void func_00091E60(void)
 {
   extern int D_00305E20;
-  extern char D_00304200[];
+  extern char effect_slots[];
   int func_00091B50(...);
   int i = 0;
   if (D_00305E20 > 0) {
-    char *p = D_00304200;
+    char *p = effect_slots;
     do {
       if (p[0x6c] != 0) {
         func_00091B50(p);
