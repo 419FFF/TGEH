@@ -358,7 +358,7 @@ void func_00050130(GuardObject *obj, GuardState *s)
   void func_00045CC0(GuardPath *, GuardVec *);
   void func_00045D00(GuardPath *, GuardVec *);
   void func_00045C20(GuardPath *, int, int);
-  int func_00046730(GuardPath *, GuardVec *);
+  int path_find_to_target(GuardPath *, GuardVec *);
   void func_00046F90(GuardPath *, float, float, float, float, int);
   bool func_000471B0(GuardPath *, GuardVec *, int);
   void func_00047040(GuardPath *);
@@ -431,7 +431,7 @@ void func_00050130(GuardObject *obj, GuardState *s)
     func_00045CC0(s->path, &s->goal);
     func_00045D00(s->path, &s->goal);
     func_00045C20(s->path, 1, 0);
-    if (func_00046730(s->path, &s->goal))
+    if (path_find_to_target(s->path, &s->goal))
       break;
     s->state = 0x7d;
     s->timer = 0;
@@ -463,7 +463,7 @@ void func_00050130(GuardObject *obj, GuardState *s)
       func_00045CC0(s->path, &s->goal);
       func_00045D00(s->path, &s->goal);
       func_00045C20(s->path, 1, 0);
-      if (!func_00046730(s->path, &s->goal))
+      if (!path_find_to_target(s->path, &s->goal))
         func_00046F90(s->path, *s->speed, D_001E461C, s->turnRate * 0.5f, 10.0f, 0);
       else
         s->state = 0x79;
@@ -493,7 +493,7 @@ void func_00050130(GuardObject *obj, GuardState *s)
       func_00045CC0(s->path, &s->goal);
       func_00045D00(s->path, &s->goal);
       func_00045C20(s->path, 1, 0);
-      if (!func_00046730(s->path, &next)) {
+      if (!path_find_to_target(s->path, &next)) {
         s->path->step = 0;
         s->timer = 0;
         s->wait = func_00131760() * s->waitRange + s->waitMin;

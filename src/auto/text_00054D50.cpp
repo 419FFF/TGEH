@@ -153,7 +153,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
     int path_update_target(GuardPath *, void *, float);
     char func_0004F9B0(GuardObject *, GuardState *, int);
     char func_00047260(GuardObject *, int, void *, void *);
-    int func_00046730(GuardPath *, GuardVec *);
+    int path_find_to_target(GuardPath *, GuardVec *);
     void func_00046F90(GuardPath *, float, float, float, float, int);
     void func_00046EB0(GuardPath *, float, float, float, float, void *);
     char func_000471B0(GuardPath *, void *, int);
@@ -285,7 +285,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
         func_00045CC0(st->path, &st->position);
         func_00045D00(st->path, &st->position);
         func_00045C20(st->path, 1, 0);
-        if (func_00046730(st->path, &st->position) == 0) {
+        if (path_find_to_target(st->path, &st->position) == 0) {
             func_00046F90(st->path, *st->walkSpeed, D_001E461C, st->turnRate * 0.5f, 10.0f, 0);
             st->state = 0x64;
         } else {
@@ -334,7 +334,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
             func_00045CC0(st->path, &st->position);
             func_00045D00(st->path, &st->position);
             func_00045C20(st->path, 1, 0);
-            if (func_00046730(st->path, &st->position) == 0)
+            if (path_find_to_target(st->path, &st->position) == 0)
                 func_00046F90(st->path, *st->walkSpeed, D_001E461C, st->turnRate * 0.5f, 10.0f, 0);
             else
                 st->state = 0x5e;
@@ -499,7 +499,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
             }
             func_0004F290(self);
         }
-        if (func_00046730(st->path, &hit) == 0) {
+        if (path_find_to_target(st->path, &hit) == 0) {
             st->path->travelled = 0;
             st->idleTime = 0;
             st->idleLimit = func_00131760() * st->idleScale + st->idleBase;
@@ -597,7 +597,7 @@ void _func_00055E90(GuardObject *self, GuardState *st)
     void func_00045C20(GuardPath *, int, int);
     void func_0004ECC0(GuardObject *, GuardState *);
     char func_0004F9B0(GuardObject *, GuardState *, int);
-    int func_00046730(GuardPath *, GuardVec *);
+    int path_find_to_target(GuardPath *, GuardVec *);
     void func_00046F90(GuardPath *, float, float, float, float, int);
     void func_00047040(GuardPath *);
     float func_00047510(float, float);
@@ -686,7 +686,7 @@ void _func_00055E90(GuardObject *self, GuardState *st)
         func_00045CC0(st->path, &st->position);
         func_00045D00(st->path, &st->position);
         func_00045C20(st->path, 1, 0);
-        if (func_00046730(st->path, &st->position) != 0)
+        if (path_find_to_target(st->path, &st->position) != 0)
             break;
         st->state = 0x75;
         st->idleTime = 0;
@@ -735,7 +735,7 @@ void _func_00055E90(GuardObject *self, GuardState *st)
                     func_00045CC0(st->path, &st->position);
                     func_00045D00(st->path, &st->position);
                     func_00045C20(st->path, 1, 0);
-                    if (func_00046730(st->path, &st->position) == 0)
+                    if (path_find_to_target(st->path, &st->position) == 0)
                         func_00046F90(st->path, *st->walkSpeed, D_001E461C, st->turnRate, 10.0f, 0);
                     else if (st->idleClip)
                         st->state = 0x6f;
@@ -761,7 +761,7 @@ void _func_00055E90(GuardObject *self, GuardState *st)
                 func_0004FDE0(&target);
                 if (func_0004F660(self, st, &st->position, &target) == 0) {
                     func_00046F90(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, 0);
-                } else if (func_00046730(st->path, &st->position) == 0) {
+                } else if (path_find_to_target(st->path, &st->position) == 0) {
                     st->state = 0x75;
                     st->idleTime = 0;
                     st->idleLimit = func_00131760() * st->idleScale + st->idleBase;

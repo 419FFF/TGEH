@@ -64,7 +64,7 @@ void _func_00024910(char *o)
   bool func_00045E00(int, void *, Vec3_24910 *, float *, int, int, float, int);
   int *func_0009C7A0(char *, char *, int);
   float func_0012E870(Vec3_24910 *, Point_24910 *);
-  int func_00046730(int, Vec3_24910 *);
+  int path_find_to_target(int, Vec3_24910 *);
   int func_0004F910(char *, void *, int);
   void func_0004ECC0(char *, void *);
   float func_000A2310(int);
@@ -235,7 +235,7 @@ void _func_00024910(char *o)
         func_00046F90(s->mover, *s->speed, D_001E461C, s->step, 3.4028235e+38f, &heading);
         s->nextState = 15;
         s->state = 5;
-      } else if (!func_00046730(s->mover, &s->pos)) {
+      } else if (!path_find_to_target(s->mover, &s->pos)) {
         func_00046F90(s->mover, *s->speed, D_001E461C, s->step, 3.4028235e+38f, 0);
         s->nextState = 15;
         s->state = 5;

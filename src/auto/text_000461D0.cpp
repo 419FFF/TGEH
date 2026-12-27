@@ -228,7 +228,7 @@ int path_update_target(char *walker, float *pos, float radius)
 float func_00131760(void);
 float func_00131220(float);
 float func_00131210(float);
-int func_00046730(char *self, float *target)
+int path_find_to_target(char *self, float *target)
 {
   int func_00106210(...);
   int func_00026F50(...);

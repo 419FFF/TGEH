@@ -562180,6 +562180,7 @@
   "func_00042150": "slide_state_update",
   "func_00043AB0": "path_update_follow",
   "func_000463C0": "path_update_target",
+  "func_00046730": "path_find_to_target",
   "func_00047960": "enemy_sense_player",
   "func_00047F00": "object_snap_to_ground",
   "func_0004D210": "chase_enemy_can_reach_player",
