@@ -111,6 +111,10 @@ char func_0005DE30(void)
   return moved;
 }
 
+/* Per-frame camera/steering update: reads the two stick axes, resets the turn state when the
+   camera is far from its target or the stick is moving, and turns the camera (with a
+   lateral push when past the threshold) and pulls it back along its direction.
+   Always returns 1. */
 char func_0005E1C0()
 {
     int func_0012E6D0(...);
@@ -135,17 +139,17 @@ char func_0005E1C0()
     struct Cmp { static __forceinline int differs(float x, float y) { return x != y; } };
     struct Axis { float value; int pad[5]; };
     struct Input { int pad[4]; Axis *axes; };
-    float a, b;
+    float stick_x, stick_y;
     V4 vv;
     __declspec(align(16)) V4 qq;
-    float m[16];
-    V3* v = (V3*)&vv;
-    V3* q = (V3*)&qq;
+    float mat[16];
+    V3* dir = (V3*)&vv;
+    V3* rot = (V3*)&qq;
 
     if (D_002EEE84)
         return 1;
-    a = ((Input*)D_00307D08)->axes[D_00313A90].value;
-    b = ((Input*)D_00307D08)->axes[D_00313AC4].value;
+    stick_x = ((Input*)D_00307D08)->axes[D_00313A90].value;
+    stick_y = ((Input*)D_00307D08)->axes[D_00313AC4].value;
     if (func_0012E870(&D_002EEE94, &D_002EEEBC) > float_1_0) {
         D_002EEE8C = 0.0f;
         D_002EEE90 = 0.0f;
@@ -153,7 +157,7 @@ char func_0005E1C0()
     } else {
         D_002EEF29 = 1;
     }
-    if (func_00131210(a) > float_0_1 || func_00131210(b) > float_0_1) {
+    if (func_00131210(stick_x) > float_0_1 || func_00131210(stick_y) > float_0_1) {
         D_002EEE8C = 0.0f;
         D_002EEE90 = 0.0f;
         D_002EEF29 = 0;
@@ -161,40 +165,40 @@ char func_0005E1C0()
     if (Cmp::differs(D_002EEE8C, -1.0f)) {
         D_002EEE8C += D_001E461C;
     }
-    float th = D_001D31C8;
+    float threshold = D_001D31C8;
     if (**(int**)(D_00307DF8 + 0x110) == 0x58)
-        th = D_001D27EC;
-    if (D_002EEE8C > th) {
-        float mat;
-        func_001100A0(*(int*)(D_002EED64 + 0x2c), &mat);
-        func_0012E6D0(v, &D_002EEF08, &D_002EEE94);
-        func_0012F6D0(v, mat);
-        a = func_00131610(v->x, -v->z) * D_001D3FA8;
-        if (a < D_001D3324)
-            a = -2.0f;
-        else if (a > D_001D29F4)
-            a = 2.0f;
+        threshold = D_001D27EC;
+    if (D_002EEE8C > threshold) {
+        float mat0;
+        func_001100A0(*(int*)(D_002EED64 + 0x2c), &mat0);
+        func_0012E6D0(dir, &D_002EEF08, &D_002EEE94);
+        func_0012F6D0(dir, mat0);
+        stick_x = func_00131610(dir->x, -dir->z) * D_001D3FA8;
+        if (stick_x < D_001D3324)
+            stick_x = -2.0f;
+        else if (stick_x > D_001D29F4)
+            stick_x = 2.0f;
     }
     if (D_002EEF28) {
         D_002EEF28 = 0;
-    } else if (Cmp::differs(a, 0.0f)) {
-        func_0012E6D0(v, &D_002EEF08, &D_002EEE94);
-        func_0012F120(m);
-        func_0012FE20(m, 0.0f, a * -0.05f, 0.0f);
-        func_0012F5B0(q, v, m);
-        func_0012E650(q, v);
-        func_0012E590(&D_002EEE58, q);
+    } else if (Cmp::differs(stick_x, 0.0f)) {
+        func_0012E6D0(dir, &D_002EEF08, &D_002EEE94);
+        func_0012F120(mat);
+        func_0012FE20(mat, 0.0f, stick_x * -0.05f, 0.0f);
+        func_0012F5B0(rot, dir, mat);
+        func_0012E650(rot, dir);
+        func_0012E590(&D_002EEE58, rot);
     }
-    if (Cmp::differs(b, 0.0f)) {
-        func_0005DBE0(v);
-        func_0012E650(&D_002EEE58, v);
-        D_002EEEE0 = D_002EEEE0 - b * 0.05f;
+    if (Cmp::differs(stick_y, 0.0f)) {
+        func_0005DBE0(dir);
+        func_0012E650(&D_002EEE58, dir);
+        D_002EEEE0 = D_002EEEE0 - stick_y * 0.05f;
         if (D_002EEEE0 < 0.0f)
             D_002EEEE0 = 0;
         else if (D_002EEEE0 > D_001D29F4)
             D_002EEEE0 = 2.0f;
-        func_0005DBE0(v);
-        func_0012E590(&D_002EEE58, v);
+        func_0005DBE0(dir);
+        func_0012E590(&D_002EEE58, dir);
     }
     return 1;
 }
