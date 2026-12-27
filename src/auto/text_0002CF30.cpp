@@ -330,7 +330,7 @@ static __declspec(noinline) bool func_0002D4F0(MoveState *self)
 }
 
 /* STAND-IN, not in the game: the static above is only emitted, with the original's argument in eax, when a caller is
-   in the same file. Its real callers (_func_00040990, _func_00042150) are in text_0003F990.cpp and text_00042150.cpp.
+   in the same file. Its real callers (_func_00040990, slide_state_update) are in text_0003F990.cpp and text_00042150.cpp.
    Remove this function when those files are joined with this one. */
 bool func_0002D4F0_caller_stand_in(MoveState *self)
 {

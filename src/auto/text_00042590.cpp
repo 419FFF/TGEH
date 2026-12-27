@@ -12,7 +12,7 @@ void func_000303F0(int, int *); void func_00040990(int, int *); void func_000307
 void func_000326E0(int, int *); void func_00030F10(int, int *); void func_000327D0(int, int *); void fall_update_airborne(int, int *);
 void func_00032DB0(int, int *); void func_00033000(int, int *); void func_00033D50(int, int *); void func_00033E10(int, int *);
 void func_00034730(int, int *); void func_00034E50(int, int *); void func_00036300(int, int *); void func_00036370(int, int *);
-void func_00036820(int, int *); void func_00042150(int, int *); void func_000369B0(int, int *); void func_00036B40(int, int *);
+void func_00036820(int, int *); void slide_state_update(int, int *); void func_000369B0(int, int *); void func_00036B40(int, int *);
 void func_00036CA0(int, int *); void func_00036DC0(int, int *); void func_00037220(int, int *); void func_00037780(int, int *);
 void func_00038830(int, int *); void func_00038900(int, int *); void func_00039100(int, int *); void func_00039140(int, int *);
 void func_0002DA10(int, int *); void func_00039190(int, int *); void func_000391B0(int, int *); void func_00039220(int, int *);
@@ -133,7 +133,7 @@ void _func_00042590(int a)
     case 18: func_00036300(a, s); s[0] = 0x13;
     case 19: func_00036370(a, s); break;
     case 20: func_00036820(a, s); s[0] = 0x15;
-    case 21: D_00307CF8 = 0; func_00042150(a, s); break;
+    case 21: D_00307CF8 = 0; slide_state_update(a, s); break;
     case 22: func_000369B0(a, s); s[0] = 0x17;
     case 23: func_00036B40(a, s); break;
     case 24: func_00036CA0(a, s); s[0] = 0x19;

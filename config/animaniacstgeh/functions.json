@@ -562146,6 +562146,7 @@
   "func_0002FD50": "actor_update_ik_targets",
   "func_000328C0": "fall_update_airborne",
   "func_0003A710": "Air_Update",
+  "func_00042150": "slide_state_update",
   "func_00043AB0": "path_update_follow",
   "func_00047960": "enemy_sense_player",
   "func_0004D210": "chase_enemy_can_reach_player",

@@ -187,7 +187,7 @@ static __declspec(noinline) bool func_00040150(int gait, SlideState *self, char 
 }
 
 #pragma optimize("y", on)
-void _func_00042150(SlideObject *object, SlideState *self)
+void slide_state_update(SlideObject *object, SlideState *self)
 {
     extern int D_00313AF8, D_00313A88, D_00313A68, D_00313B54, D_003080FC;
     extern unsigned int D_001E4618;
