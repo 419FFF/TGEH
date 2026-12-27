@@ -382,52 +382,97 @@ void func_00036CA0(int param_1, int param_2)
 
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
-void func_00036DC0(int a,int* p){
-float ratio; int v[3]; __declspec(align(16)) int work[88]; float old;
-float frame=_func_000A2310(a+100);
-switch(p[0xc4]){
-case 0:
-ratio=(frame-*(float*)(p+0xd0))/((float)p[0xc6]-*(float*)(p+0xd0));
-vec3_sub(v,p+199,p+0xca);_func_0012ECA0(v,ratio);vec3_add_to(v,p+0xca);
-*(int*)(a+0xf4)=v[0];*(int*)(a+0xf8)=v[1];*(int*)(a+0xfc)=v[2];
-*(float*)(a+0xec)=*(float*)(p+0xd2)-(*(float*)(p+0xcb)-*(float*)(p+200))*ratio;
-if(!anim_is_playing(a+100) && *(float*)(*(int*)(_D_00307D08+0x10)+_D_00313A68*24)==float_0_0){
-p[0xc4]=1;int* params=(int*)p[0xc5];anim_play(a+100,1,p[0xc6],params[1],params[2],0);
-}
-*(float*)(p+39)-=_D_001D39B4*_D_001E461C;
-if(*(float*)(p+39)<_D_001D3B18)p[39]=0xc53b8000;
-old=*(float*)(p+17);memset(work,0,sizeof(work));
-work[0]=0x79;
-*(float*)(work+2)=_D_001E461C* *(float*)(p+39);
-*(float*)(work+5)=_D_001D3E00*_D_002EE848+_D_001D2B64;
-*(float*)(work+6)=_D_002EE850*_D_001D3E00+_D_001D2B64;
-work[80]=_D_001E3A90;work[82]=(int)&_func_0002E300;work[83]=(int)&_D_002EDDE8;
-work[4]=0x41f00000;
-_func_0006D7A0(a,p+4,work);
-if(work[59])_D_003080FC=work[59];
-if((work[16]&0x480) && (_D_00313B54!=5 || !_func_00011D20(a))){
-*(int*)(a+0xf4)=p[0xcd];*(int*)(a+0xf8)=p[0xce];*(int*)(a+0xfc)=p[0xcf];*(int*)(a+0xec)=p[0xd2];
-*((char*)p+0x410)=((unsigned)work[16]>>10)&1;p[0x105]=work[37];*p=0x4c;return;
-}
-if(work[16]&2){
-p[39]=0;if(*((char*)p+0x1a0)){
-*(int*)(a+0xf4)=p[0xcd];*(int*)(a+0xf8)=p[0xce];*(int*)(a+0xfc)=p[0xcf];*(int*)(a+0xec)=p[0xd2];
-p[0x104]=object_get_property(a,&_D_001D3FC4,0);*p=0x1e;}return;
-}
+/* Per-frame update of a landing: while the landing animation runs, blends the
+   character's position between the landing point and its start point by the
+   animation's progress, and tracks its fall speed and height. When the
+   animation ends it switches to the landed state. */
+void func_00036DC0(int object, int* state)
 {
-float delta=*(float*)(p+17)-old;
-if(*(float*)(p+39)<_D_001E461C*_D_001D3F90 && delta>_D_001E461C* *(float*)(p+39))
-*(float*)(p+39)=_D_001E4618*delta;
-if(delta<_D_001E461C*_D_001D3B2C){
-*p=2;_ReadWriteBarrier();*(int*)(a+0xf4)=p[0xcd];*(int*)(a+0xf8)=p[0xce];*(int*)(a+0xfc)=p[0xcf];*(int*)(a+0xec)=p[0xd2];
-}
-}
-break;
-case 1:
-*p=2;_ReadWriteBarrier();
-*(int*)(a+0xf4)=p[0xcd];*(int*)(a+0xf8)=p[0xce];*(int*)(a+0xfc)=p[0xcf];*(int*)(a+0xec)=p[0xd2];p[39]=0;
-break;
-}
+    LandingState36DC0 *landing = (LandingState36DC0 *)state;
+    float ratio;
+    int offset[3];
+    /* a MovementQuery36370 as ints: [0] type, [2] dy, [4] radius, [5]/[6] dims,
+       [16] flags, [37] hit, [59] result, [80] mask, [82]/[83] callback */
+    __declspec(align(16)) int query[88];
+    float prev_height;
+    float anim_time = _func_000A2310(object + 100);
+    switch (landing->land_phase) {
+    case 0:
+        ratio = (anim_time - landing->land_time) / ((float)landing->end_frame - landing->land_time);
+        vec3_sub(offset, landing->start_pos, landing->land_pos);
+        _func_0012ECA0(offset, ratio);
+        vec3_add_to(offset, landing->land_pos);
+        *(int*)(object + 0xf4) = offset[0];
+        *(int*)(object + 0xf8) = offset[1];
+        *(int*)(object + 0xfc) = offset[2];
+        *(float*)(object + 0xec) = landing->ground_y - (landing->land_pos[1] - landing->start_pos[1]) * ratio;
+        if (!anim_is_playing(object + 100) && *(float*)(*(int*)(_D_00307D08 + 0x10) + _D_00313A68 * 24) == float_0_0) {
+            landing->land_phase = 1;
+            int* params = (int*)landing->anim_params;
+            anim_play(object + 100, 1, landing->end_frame, params[1], params[2], 0);
+        }
+        landing->fall_speed -= _D_001D39B4 * _D_001E461C;
+        if (landing->fall_speed < _D_001D3B18)
+            *(int*)&landing->fall_speed = 0xc53b8000;
+        prev_height = landing->height;
+        memset(query, 0, sizeof(query));
+        query[0] = 0x79;
+        *(float*)(query + 2) = _D_001E461C * landing->fall_speed;
+        *(float*)(query + 5) = _D_001D3E00 * _D_002EE848 + _D_001D2B64;
+        *(float*)(query + 6) = _D_002EE850 * _D_001D3E00 + _D_001D2B64;
+        query[80] = _D_001E3A90;
+        query[82] = (int)&_func_0002E300;
+        query[83] = (int)&_D_002EDDE8;
+        query[4] = 0x41f00000;
+        _func_0006D7A0(object, landing->pos, query);
+        if (query[59])
+            _D_003080FC = query[59];
+        if ((query[16] & 0x480) && (_D_00313B54 != 5 || !_func_00011D20(object))) {
+            *(int*)(object + 0xf4) = landing->saved_pos[0];
+            *(int*)(object + 0xf8) = landing->saved_pos[1];
+            *(int*)(object + 0xfc) = landing->saved_pos[2];
+            *(int*)(object + 0xec) = *(int*)&landing->ground_y;
+            *(char*)&landing->anim_prop = ((unsigned)query[16] >> 10) & 1;
+            landing->hit_result = query[37];
+            landing->phase = 0x4c;
+            return;
+        }
+        if (query[16] & 2) {
+            *(int*)&landing->fall_speed = 0;
+            if (landing->landing_flag) {
+                *(int*)(object + 0xf4) = landing->saved_pos[0];
+                *(int*)(object + 0xf8) = landing->saved_pos[1];
+                *(int*)(object + 0xfc) = landing->saved_pos[2];
+                *(int*)(object + 0xec) = *(int*)&landing->ground_y;
+                landing->anim_prop = object_get_property(object, &_D_001D3FC4, 0);
+                landing->phase = 0x1e;
+            }
+            return;
+        }
+        {
+            float delta = landing->height - prev_height;
+            if (landing->fall_speed < _D_001E461C * _D_001D3F90 && delta > _D_001E461C * landing->fall_speed)
+                landing->fall_speed = _D_001E4618 * delta;
+            if (delta < _D_001E461C * _D_001D3B2C) {
+                landing->phase = 2;
+                _ReadWriteBarrier();
+                *(int*)(object + 0xf4) = landing->saved_pos[0];
+                *(int*)(object + 0xf8) = landing->saved_pos[1];
+                *(int*)(object + 0xfc) = landing->saved_pos[2];
+                *(int*)(object + 0xec) = *(int*)&landing->ground_y;
+            }
+        }
+        break;
+    case 1:
+        landing->phase = 2;
+        _ReadWriteBarrier();
+        *(int*)(object + 0xf4) = landing->saved_pos[0];
+        *(int*)(object + 0xf8) = landing->saved_pos[1];
+        *(int*)(object + 0xfc) = landing->saved_pos[2];
+        *(int*)(object + 0xec) = *(int*)&landing->ground_y;
+        *(int*)&landing->fall_speed = 0;
+        break;
+    }
 }
 unsigned char func_00037190(int param_1) {
  int func_0013F2E9(...);
