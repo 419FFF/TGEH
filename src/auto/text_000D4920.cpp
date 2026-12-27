@@ -195,9 +195,8 @@ void func_000D4D90(void)
 }
 
 // Per-frame update of the stage-clear sequence: runs the step in D_0031B9B0
-// (the pulley moves the shoe in steps 9 to 11, 14 and 15 finish the sequence,
-// 16 picks the end-of-stage music), then updates the scene and the stage-clear
-// flag D_0031ACA0.
+// (steps 9 to 11 move the pulley-driven shoe, 14 and 15 finish the sequence),
+// then updates the scene and the stage-clear flag D_0031ACA0.
 void func_000D4DC0(void) {
     void func_000D4D90();
     char func_000D5120();
