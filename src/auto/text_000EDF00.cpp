@@ -562,7 +562,7 @@ void func_000EEFD0(void)
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-void func_000EF5D0(void)
+void scene_init(void)
 {
   struct LightDesc {
     int type;

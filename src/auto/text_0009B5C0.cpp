@@ -80,7 +80,7 @@ void func_0009B5C0(int param_1)
   int func_00064EB0(...);
   int func_000F4760(...);
   int func_000F5F70(...);
-  int func_000EF5D0(...);
+  int scene_init(...);
   int func_00107720(...);
   int func_00110060(...);
   int func_001105E0(...);
@@ -230,7 +230,7 @@ void func_0009B5C0(int param_1)
   D_00307CC4 = 0;
   func_000F4760();
   func_000F5F70();
-  func_000EF5D0();
+  scene_init();
   func_00107720();
   D_00307DF8 = 0;
   D_003080B0 = func_0009C590(D_001D734C);
