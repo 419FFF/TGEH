@@ -20,7 +20,7 @@ void _func_0005C780(void); unsigned int _func_0013B380(int); void _func_0013B3F0
 void _func_0011FE30(unsigned int); void _func_0011FE60(float); char *_func_000B06B0(void);
 void _func_0009A9C0(void); void _func_00067800(void); void _func_000F3890(void); int _func_000F3230(void); void _func_0009A160(void); void _func_000F4C90(void); void _func_000F63F0(void); char _func_000AD0E0(void); void _func_0005A790(void); void _func_0006E3F0(void);
 void _func_000A87A0(void); void _func_000A9280(void); void _func_000AA9B0(void); void _func_000AB130(void); void _func_000AC0A0(void); void _func_000ACF20(void);
-void _func_001018B0(void); void _func_001008C0(void); void _func_000F8B60(int, int); void _func_0010F8A0(void); void _func_00122830(void);
+void _func_001018B0(void); void _func_001008C0(void); void Camera_UpdateRooms(int, int); void _func_0010F8A0(void); void _func_00122830(void);
 extern char *D_00324AFC; extern char *D_00308098; extern int D_003080AC; extern float door_settle_time; extern float g_game_time;
 extern int D_00313B60; extern int D_00307D20[]; extern float D_00307DF4; extern float D_00307D50; extern float D_00307D54; extern float D_00307D58;
 extern int D_00313B54; extern char *D_003248A0; extern char *D_00324850; extern char *D_00324924; extern char *D_003248C4;
@@ -292,9 +292,9 @@ void func_0009ABD0(void)
         }
     }
     if (D_00313B54 == 3 && D_002EEC00 == 6)
-        _func_000F8B60(0, 1);
+        Camera_UpdateRooms(0, 1);
     else
-        _func_000F8B60(0, 0);
+        Camera_UpdateRooms(0, 0);
     _func_0010F8A0();
     _func_0011FE60((float)(D_001E4618 * frames % D_001E46B4) / (float)D_001E46B4);
     _func_00122830();

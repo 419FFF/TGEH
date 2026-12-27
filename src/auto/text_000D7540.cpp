@@ -396,7 +396,7 @@ void _func_000D8090(void)
     int func_00116FB0(...);
     int func_0010F8A0(...);
     int func_0011BE30(...);
-    int func_000F8B60(...);
+    int Camera_UpdateRooms(...);
     int func_000A2E30(...);
     char *base = (char *)D_0031E508;
     int *p, *q;
@@ -493,7 +493,7 @@ void _func_000D8090(void)
     func_0011BE30();
     func_0011BE30();
     func_0011BE30();
-    func_000F8B60(1, 0);
+    Camera_UpdateRooms(1, 0);
     func_000A2E30(0);
 }
 

@@ -209,7 +209,7 @@ void func_000DD240(void)
   int func_0008F740(...);
   int func_0010F8A0(...);
   int func_0011BE30(...);
-  int func_000F8B60(...);
+  int Camera_UpdateRooms(...);
   int func_000F9700(...);
   int func_000B54C0(...);
   int func_000A2E30(...);
@@ -252,7 +252,7 @@ void func_000DD240(void)
   func_0011BE30();
   func_0011BE30();
   func_0011BE30();
-  func_000F8B60(1,0);
+  Camera_UpdateRooms(1,0);
   func_000F9700();
   func_000B54C0(0);
   func_000A2E30(0);

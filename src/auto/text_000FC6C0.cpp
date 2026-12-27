@@ -225,8 +225,8 @@ unsigned char func_000FCF10(void *param_1, int *param_2)
 
 unsigned char func_000FCF30(void)
 {
-  int func_000F8B60(...);
-  func_000F8B60(1, 0);
+  int Camera_UpdateRooms(...);
+  Camera_UpdateRooms(1, 0);
   return 1;
 }
 

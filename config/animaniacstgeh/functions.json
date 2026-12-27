@@ -562205,6 +562205,7 @@
   "func_000EAE90": "witch_update",
   "func_000ECF20": "Level_Load",
   "func_000EF5D0": "scene_init",
+  "func_000F8B60": "Camera_UpdateRooms",
   "func_000F9D00": "find_keyword",
   "func_001031C0": "sound_find",
   "func_00103990": "sound_play",

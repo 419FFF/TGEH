@@ -124,7 +124,7 @@ void func_0009B5C0(int param_1)
   int func_000F8F40(...);
   int stricmp_ci(...);
   int func_000F8870(...);
-  int func_000F8B60(...);
+  int Camera_UpdateRooms(...);
   int func_0005F310(...);
   int func_000B6E00(...);
   int func_00012DC0(...);
@@ -324,7 +324,7 @@ void func_0009B5C0(int param_1)
     if (D_00313B54 != 3 || stricmp_ci(((Group *)D_00324AFC)->slots[i].item->sub->name, D_001D72DC))
       func_000F8870(((Group *)D_00324AFC)->slots[i].item);
   }
-  func_000F8B60(0, 0);
+  Camera_UpdateRooms(0, 0);
   func_0005F310(0);
   func_000B6E00(D_00313B54);
   func_00012DC0();
@@ -351,7 +351,7 @@ void func_0009B5C0(int param_1)
   func_0013B3F0(D_00313B00, D_001E46B4 * D_00307D64 / D_001E4618 + 1);
   D_00307DFC = 1.0f;
   func_000688D0(((Timer *)D_00326880)->offset + ((Timer *)D_00326880)->base - 0x186a0, 0x7fffffff, D_001D72A0, 0x4e1);
-  func_000F8B60(1, 0);
+  Camera_UpdateRooms(1, 0);
   D_00307D68 = func_00116A90(0x400, 1, 1);
   func_00116FB0(D_00307D68);
   func_000688D0(D_00307D68, 0x7fffffff, D_001D72A0, 0x4eb);

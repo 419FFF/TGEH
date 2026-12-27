@@ -120,7 +120,7 @@ int object_activate(int);
 int func_0009D640(int);
 void func_0010F8A0();
 void func_0011BE30();
-int func_000F8B60(int, int);
+int Camera_UpdateRooms(int, int);
 void func_000F9700();
 void func_000F9610(int*);
 void func_00107C40(int, int, int);

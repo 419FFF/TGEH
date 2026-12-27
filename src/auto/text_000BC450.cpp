@@ -46,7 +46,7 @@ int object_activate(int);
 int func_0009D640(int);
 void func_0010F8A0();
 void func_0011BE30();
-int func_000F8B60(int, int);
+int Camera_UpdateRooms(int, int);
 void func_000F9700();
 void func_000F9610(int*);
 void func_00107C40(int, int, int);
@@ -274,7 +274,7 @@ void func_000BC800(void)
   func_0011BE30();
   func_0011BE30();
   func_0011BE30();
-  func_000F8B60(1, 0);
+  Camera_UpdateRooms(1, 0);
   func_000F9700();
   if (*(char *)(D_00324AFC + 0x308)) {
     func_000F9610(*(int **)(D_00324884 + 0x2c));

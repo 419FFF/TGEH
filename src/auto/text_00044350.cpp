@@ -489,7 +489,7 @@ void __cdecl func_00044C90(int p, float *v)
   int func_00110000(...);
   int func_0002FAB0(...);
   int func_000F8FA0(...);
-  int func_000F8B60(...);
+  int Camera_UpdateRooms(...);
   int func_00136450(...);
   int func_0011BE30(...);
   int func_000F9700(...);
@@ -515,13 +515,13 @@ void __cdecl func_00044C90(int p, float *v)
   func_0002FAB0(D_00307DF8);
   func_000F8FA0(D_00307DF8);
   if (D_00313B54 == 3 && D_002EEC00 == 6) {
-    func_000F8B60(1, 0);
+    Camera_UpdateRooms(1, 0);
   } else {
-    func_000F8B60(0, 0);
+    Camera_UpdateRooms(0, 0);
     func_00136450();
     func_0011BE30();
     func_0011BE30();
-    func_000F8B60(0, 0);
+    Camera_UpdateRooms(0, 0);
     func_000F9700();
   }
   func_0005F310(v[0] != 0.0f || v[1] != 0.0f || v[2] != 0.0f);

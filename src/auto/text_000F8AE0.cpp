@@ -50,7 +50,7 @@ void func_000F8AE0(int param_1)
   return;
 }
 
-void _func_000F8B60(char force, char keep)
+void Camera_UpdateRooms(char force, char keep)
 {
   extern int D_00324AFC, D_00313B54, D_00308158;
   extern unsigned int D_00324AF8;

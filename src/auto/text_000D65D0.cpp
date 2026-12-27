@@ -186,7 +186,7 @@ void func_000D6AB0(void)
   int func_000ECB60(...);
   int func_0010F8A0(...);
   int func_0011BE30(...);
-  int func_000F8B60(...);
+  int Camera_UpdateRooms(...);
   int func_000F9700(...);
   int func_0002DF20(...);
   extern undefined4 g_player;
@@ -214,7 +214,7 @@ void func_000D6AB0(void)
   func_0011BE30();
   func_0011BE30();
   func_0011BE30();
-  func_000F8B60(1,0);
+  Camera_UpdateRooms(1,0);
   func_000F9700();
   func_0002DF20(g_player);
   D_002EECA0 = 1;
