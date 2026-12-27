@@ -11,7 +11,7 @@
    the height toward the next keyframe, and 6 waits for the clip to finish. */
 void object_update_state(char* object)
 {
-    void func_0004FA80(...);
+    void asset_list_load(...);
     void func_00056D50(...);
     void func_00056C00(...);
     void func_00047960(...);
@@ -40,7 +40,7 @@ void object_update_state(char* object)
     switch (state[0]) {
     case 0:
         state[0] = 1;
-        func_0004FA80(object, state + 2);
+        asset_list_load(object, state + 2);
         state[2] = 0;
         func_00056D50(object, state + 2);
     case 1: {

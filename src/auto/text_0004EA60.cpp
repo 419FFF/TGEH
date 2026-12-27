@@ -4,7 +4,7 @@
 
 int _func_00045BC0(...);
 int _func_00116A90(...);
-int _func_0004FA80(...);
+int asset_list_load(...);
 int __ftol2(...);
 int _func_00048720(...);
 int _func_00056D50(...);
@@ -91,7 +91,7 @@ void func_0004EBF0(int p)
   int *&slot = *(int **)(p + 0x110);
   int *o = slot = (int *) _func_00116A90(0x254, 1, 1);
   o[0x18] = *(int *)(p + 0x134);
-  _func_0004FA80(p, o);
+  asset_list_load(p, o);
   o[0x1a] = _func_00048720(_D_00307D10, (int)(*(float *)(p + 0x138) / *(float *)(*(int *)(p + 0x130) + 0x74)) * 2, *(int *)(p + 0x130), p);
   *o = 5;
   _func_00056D50(p, o);

@@ -70,7 +70,7 @@ void _func_00056D50(int self, int *msg)
     }
 }
 
-void func_00056F00(int p){ int func_00116A90(...); int func_0004FA80(...); int func_0013F2E9(...); int func_00056D50(...); extern char D_001D5168; int **s=(int **)(p+0x110); unsigned int*q=(unsigned int*)func_00116A90(0x254,1,1); *s=(int*)q; *q=0; p=(int)(s-0x44); func_0004FA80(p,q); *((unsigned char*)q+0x174)=(func_0013F2E9(**(int**)(p+0x1c),(int)&D_001D5168)==0); if(q[0x1e]==0x41200000&&q[0x1f]==0x41200000){q[0x1e]=0x40800000;q[0x1f]=0x40000000;} func_00056D50(p,q); }
+void func_00056F00(int p){ int func_00116A90(...); int asset_list_load(...); int func_0013F2E9(...); int func_00056D50(...); extern char D_001D5168; int **s=(int **)(p+0x110); unsigned int*q=(unsigned int*)func_00116A90(0x254,1,1); *s=(int*)q; *q=0; p=(int)(s-0x44); asset_list_load(p,q); *((unsigned char*)q+0x174)=(func_0013F2E9(**(int**)(p+0x1c),(int)&D_001D5168)==0); if(q[0x1e]==0x41200000&&q[0x1f]==0x41200000){q[0x1e]=0x40800000;q[0x1f]=0x40000000;} func_00056D50(p,q); }
 
 void func_00056F80(int param_1)
 {
@@ -80,63 +80,63 @@ void func_00056F80(int param_1)
 }
 
 void func_00056FA0(int p) {
- int func_0004FA80(...);
+ int asset_list_load(...);
  int object_get_property(...);
  extern undefined D_001D387C;
  void _func_00056D50(int, int *);
  int **s=(int **)(p+0x110);
  int *o=(int *)func_00116A90(0x254,1,1); *s=o; *o=1;
  p=(int)(s-0x44);
- func_0004FA80(p,o);
+ asset_list_load(p,o);
  o[10]=object_get_property(p,&D_001D387C,0);
  _func_00056D50(p,o);
 }
 
-void func_00056FF0(int p){ int func_00116A90(...); int func_0004FA80(...); int func_00056D50(...); int **s=(int**)(p+0x110); int *q=(int*)func_00116A90(0x254,1,1); *s=q; p=(int)(s-0x44); q[0x18]=*(int*)(p+0x130); func_0004FA80(p,q); *q=4; func_00056D50(p,q); }
+void func_00056FF0(int p){ int func_00116A90(...); int asset_list_load(...); int func_00056D50(...); int **s=(int**)(p+0x110); int *q=(int*)func_00116A90(0x254,1,1); *s=q; p=(int)(s-0x44); q[0x18]=*(int*)(p+0x130); asset_list_load(p,q); *q=4; func_00056D50(p,q); }
 
 void func_00057030(int p) {
- int func_00116A90(...); int func_0004FA80(...); int func_00048720(...); int func_00056D50(...);
+ int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int func_00056D50(...);
  extern int D_00307D10;
  int **s=(int **)(p+0x110);
  int *o=(int *)func_00116A90(0x254,1,1); *s=o; *o=2;
  p=(int)(s-0x44);
- func_0004FA80(p,o); o[0x19]=*(int *)(p+0x134); o[0x20]=(unsigned int)(*(float *)(p+0x138) / *(float *)(o[0x19]+0x74))*2;
+ asset_list_load(p,o); o[0x19]=*(int *)(p+0x134); o[0x20]=(unsigned int)(*(float *)(p+0x138) / *(float *)(o[0x19]+0x74))*2;
  o[0x1a]=func_00048720(D_00307D10,o[0x20],o[0x19],p); func_00056D50(p,o);
 }
 
 void func_000570A0(int p) {
- int func_00116A90(...); int func_0004FA80(...); int func_00048720(...); int func_00056D50(...);
+ int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int func_00056D50(...);
  extern int D_00307D10;
  int **s=(int **)(p+0x110);
  int *o=(int *)func_00116A90(0x254,1,1); *s=o; *o=3;
  p=(int)(s-0x44);
- func_0004FA80(p,o); o[0x19]=*(int *)(p+0x134); o[0x20]=(unsigned int)(*(float *)(p+0x138) / *(float *)(o[0x19]+0x74))*2;
+ asset_list_load(p,o); o[0x19]=*(int *)(p+0x134); o[0x20]=(unsigned int)(*(float *)(p+0x138) / *(float *)(o[0x19]+0x74))*2;
  o[0x1a]=func_00048720(D_00307D10,o[0x20],o[0x19],p); func_00056D50(p,o);
 }
 
 void func_00057110(int p) {
- int func_00116A90(...); int func_0004FA80(...); int func_00048720(...); int func_00056D50(...);
+ int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int func_00056D50(...);
  extern int D_00307D10;
  int *o=(int *)func_00116A90(0x254,1,1); *(int **)(p+0x110)=o; *o=5;
- func_0004FA80(p,o); o[0x19]=*(int *)(p+0x134); o[0x18]=*(int *)(p+0x130);
+ asset_list_load(p,o); o[0x19]=*(int *)(p+0x134); o[0x18]=*(int *)(p+0x130);
  o[0x20]=(unsigned int)(*(float *)(p+0x138) / *(float *)(o[0x19]+0x74))*2;
  o[0x1a]=func_00048720(D_00307D10,o[0x20],o[0x19],p); func_00056D50(p,o);
 }
 
 void func_00057190(int p) {
- int func_00116A90(...); int func_0004FA80(...); int func_00048720(...); int func_00056D50(...);
+ int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int func_00056D50(...);
  extern int D_00307D10;
  int **s=(int **)(p+0x110);
  int *o=(int *)func_00116A90(0x254,1,1); *s=o; *o=6;
  p=(int)(s-0x44);
- func_0004FA80(p,o); o[0x19]=*(int *)(p+0x134); o[0x18]=*(int *)(p+0x130);
+ asset_list_load(p,o); o[0x19]=*(int *)(p+0x134); o[0x18]=*(int *)(p+0x130);
  int q=o[0x19];
  o[0x20]=(unsigned int)(*(float *)(p+0x138) / *(float *)(q+0x74))*2;
  o[0x1a]=func_00048720(D_00307D10,o[0x20],q,p); func_00056D50(p,o);
 }
 
 int _func_00116A90(...);
-int _func_0004FA80(...);
+int asset_list_load(...);
 int __ftol2(...);
 int _func_00048720(...);
 int _func_00056D50(...);
@@ -149,14 +149,14 @@ void _func_00057210(int p) {
  int **s=(int **)(p+0x110);
  int *o=(int *)_func_00116A90(0x254,1,1); *s=o; *o=7;
  p=(int)(s-0x44);
- _func_0004FA80(p,o); o[0x19]=*(int *)(p+0x134); o[0x20]=(unsigned int)(*(float *)(o+0x1b) / *(float *)(o[0x19]+0x74))*2;
+ asset_list_load(p,o); o[0x19]=*(int *)(p+0x134); o[0x20]=(unsigned int)(*(float *)(o+0x1b) / *(float *)(o[0x19]+0x74))*2;
  o[0x1a]=_func_00048720(_D_00307D10,o[0x20],o[0x19],p); _func_00056D50(p,o);
 }
 
 void func_00057280(int param_1)
 {
   int func_00116A90(...);
-  int func_0004FA80(...);
+  int asset_list_load(...);
   int func_00048720(...);
   extern int D_00307D10;
   int func_00056D50(...);
@@ -169,7 +169,7 @@ void func_00057280(int param_1)
   *s = p;
   *p = 8;
   param_1 = (int)(s - 0x44);
-  func_0004FA80(param_1,p);
+  asset_list_load(param_1,p);
   p[0x19] = *(int *)(param_1 + 0x134);
   n = (int)(*(float *)(p + 0x1b) / *(float *)(*(int *)(param_1 + 0x134) + 0x74)) << 1;
   p[0x20] = n;
@@ -181,7 +181,7 @@ void _func_000572F0(int p) {
  int **s=(int **)(p+0x110);
  int *o=(int *)_func_00116A90(0x254,1,1); *s=o; *o=10;
  p=(int)(s-0x44);
- _func_0004FA80(p,o);
+ asset_list_load(p,o);
  if (_func_0013F2E9(**(int **)(p+0x1c),&_D_001D5180)==0 || _func_0013F2E9(**(int **)(p+0x1c),&_D_001D5174)==0) { o[2]=0; o[1]=0; o[5]=0; }
  o[0x19]=*(int *)(p+0x134);
  int q=o[0x19];
@@ -191,12 +191,12 @@ void _func_000572F0(int p) {
 }
 
 void func_000573B0(int p) {
- int func_00116A90(...); int func_0004FA80(...); int func_00048720(...); int func_00056D50(...); int func_00048820(...);
+ int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int func_00056D50(...); int func_00048820(...);
  extern int D_00307D10;
  int **s=(int **)(p+0x110);
  int *o=(int *)func_00116A90(0x254,1,1); *s=o;
  p=(int)(s-0x44);
- func_0004FA80(p,o);
+ asset_list_load(p,o);
  float f=*(float *)(p+0x138);
  o[0x1a]=func_00048720(D_00307D10,(unsigned int)((f+f) / *(float *)(*(int *)(p+0x134)+0x74)),*(int *)(p+0x134),p);
  *o=0xb;
@@ -208,14 +208,14 @@ void func_000573B0(int p) {
 void func_00057430(int param_1)
 {
   int func_00116A90(...);
-  int func_0004FA80(...);
+  int asset_list_load(...);
   int func_00056D50(...);
   int **s = (int **)(param_1 + 0x110);
   int *q = (int *)func_00116A90(0x254, 1, 1);
   *s = q;
   param_1 = (int)(s - 0x44);
   q[0x18] = *(int *)(param_1 + 0x130);
-  func_0004FA80(param_1, q);
+  asset_list_load(param_1, q);
   *q = 4;
   func_00056D50(param_1, q);
   q[0x26] = 0xb;

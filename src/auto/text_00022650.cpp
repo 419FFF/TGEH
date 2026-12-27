@@ -11,7 +11,7 @@ extern char _D_001D33EC,_D_001D33E4,_D_001D33D0,_D_001D33BC,_D_001D33A4,_D_001D3
 extern int _D_001D3364,_D_001D3368;
 extern short _D_001D336C;
 extern float float_1_0,_D_001D31C8;
-int _func_00116A90(...),_func_0004FA80(...),_func_00048720(...),object_get_property(...),strnicmp_ci(...),heap_realloc(...),_func_00110060(...),anim_play(...),_func_00115170(...),vec3_sub(...),_func_0009CC90(...),sound_find(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
+int _func_00116A90(...),asset_list_load(...),_func_00048720(...),object_get_property(...),strnicmp_ci(...),heap_realloc(...),_func_00110060(...),anim_play(...),_func_00115170(...),vec3_sub(...),_func_0009CC90(...),sound_find(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
 float _func_00047510(...),_func_0009A8A0(...);
 
 void func_00022650(int param_1)
@@ -80,7 +80,7 @@ void Monkey_InitState(int a)
   int *state = (int *) _func_00116A90(0x300, 1, 1);
   *((int **) (a + 0x110)) = state;
   memset(state, 0, 0x300);
-  _func_0004FA80(a, state + 1);
+  asset_list_load(a, state + 1);
   *((int *) (a + 0x17c)) = 0;
   *((int *) (a + 0x180)) = 0x3f800000;
   *((int *) (a + 0x184)) = 0x3f800000;

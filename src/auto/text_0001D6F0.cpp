@@ -237,7 +237,7 @@ void func_0001DDF0(int p) { int func_000487A0(...),func_000A1C00(...),heap_free(
 
 void func_0001DE40(int p)
 {
-  int func_00116A90(...); int func_0004FA80(...); int object_get_property(...); int func_00056D50(...);
+  int func_00116A90(...); int asset_list_load(...); int object_get_property(...); int func_00056D50(...);
   int func_00045A60(...); int func_000A1BB0(...); int func_00131990(...); int func_0009C6A0(...);
   int func_00081B80(...); int sound_find(...);
   extern char D_001D3124, D_001D310C, D_001D28FC, D_001D3104, D_001D29C7, D_001D30FC, D_001D30F4, D_001D30E0, D_001D30D0;
@@ -246,7 +246,7 @@ void func_0001DE40(int p)
   unsigned int *x = (unsigned int*)func_00116A90(0x278, 1, 1);
   *(unsigned int**)(p + 0x110) = x;
   for (int i = 0; i < 0x9e; i++) x[i] = 0;
-  func_0004FA80(p, x);
+  asset_list_load(p, x);
   w[0] = 0; w[1] = 0; w[2] = 0; w[3] = 0; w[4] = 0; w[5] = 0; w[6] = 0; w[7] = 0; w[8] = 0;
   w[9] = 0x3eb33333;
   *((char*)x + 0x95) = 0;

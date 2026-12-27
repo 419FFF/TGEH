@@ -6,7 +6,7 @@ void _func_0001E7F0(int); void _func_0001E890(int);
 #pragma optimize("y", on)
 void func_0001E550(int p)
 {
-    int _func_00116A90(int, int, int); void _func_0004FA80(int, int *); int _func_00048720(int, int, int, int);
+    int _func_00116A90(int, int, int); void asset_list_load(int, int *); int _func_00048720(int, int, int, int);
     void _func_00056D50(int, int *); int _func_00110300(int, void *, int); int _func_0009C6A0(int, void *);
     void _func_00045A60(int); int _func_000A1BB0(int, void *); int _func_00131990(void *);
     float *_func_0009C7A0(int, void *, int);
@@ -23,7 +23,7 @@ void func_0001E550(int p)
     *(int **)(p + 0x110) = s;
     for (int i = 0; i < 0xa3; i++)
         s[i] = 0;
-    _func_0004FA80(p, s + 2);
+    asset_list_load(p, s + 2);
     w[0] = 0; w[1] = 0x3f800000; w[2] = 0; w[3] = 0; w[4] = 0; w[5] = 0; w[6] = 0; w[7] = 0; w[8] = 0x3f800000; w[9] = 0;
     *((char *)s + 0x9d) = 1;
     s[0xe] = 0;

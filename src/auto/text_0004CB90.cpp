@@ -471,7 +471,7 @@ void func_0004D960(int arg) { extern int D_00307D10; extern void func_000487A0(i
 void func_0004D990(int param_1)
 {
   int func_00116A90(...);
-  int func_0004FA80(...);
+  int asset_list_load(...);
   int func_00048720(...);
   extern int D_00307D10;
   extern int D_002EEB88, D_002EEB80;
@@ -499,7 +499,7 @@ void func_0004D990(int param_1)
   p = (int *)func_00116A90(0x330, 1, 1);
   *(int **)(param_1 + 0x110) = p;
   p[0x96] = (int)params->kind;
-  func_0004FA80(param_1, p + 1);
+  asset_list_load(param_1, p + 1);
   frames = params->duration / params->kind[0x1d];
   p[0x1b] = func_00048720(D_00307D10, (unsigned int)frames * 2, p[0x96], param_1);
   p[0] = 0;

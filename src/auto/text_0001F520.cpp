@@ -74,7 +74,7 @@ struct EnemyObject {
 
 void func_0001F520(int p)
 {
-    int func_00116A90(...); int func_0004FA80(...); int func_00048720(...); int func_00056D50(...);
+    int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int func_00056D50(...);
     int func_00045A60(...); int func_000A1BB0(...); int func_00131990(...);
     extern int D_00307D10;
     extern char D_001D31E4, D_001D31DC, D_001D31D4, D_001D29C7;
@@ -83,7 +83,7 @@ void func_0001F520(int p)
     int n;
     *(unsigned int **)(p + 0x110) = x;
     for (int i = 0; i < 0x98; i++) x[i] = 0;
-    func_0004FA80(p, x);
+    asset_list_load(p, x);
     w[0] = 0; w[1] = 0x3f800000; w[2] = 0x3f800000; w[3] = 0; w[4] = 0x3f800000; w[5] = 0; w[6] = 0; w[7] = 0; w[8] = 0x3f800000; w[9] = 0;
     *((char *)x + 0x95) = 0;
     x[0] = 10;
@@ -371,7 +371,7 @@ void func_0001FEC0(int param_1)
 
 void func_0001FF10(int p)
 {
-    int func_00116A90(...); int func_0004FA80(...); int func_00048720(...); int func_0012E750(...);
+    int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int func_0012E750(...);
     int object_get_property(...); int func_00103210(...); int func_0013E469(...);
     extern int D_00307D10;
     extern char D_001D321C, D_001D3214, D_001D320C, D_001D3204;
@@ -382,7 +382,7 @@ void func_0001FF10(int p)
     unsigned int *w = (unsigned int *)(p + 0x130);
     x = (unsigned int *)func_00116A90(0x330, 1, 1);
     *(unsigned int **)(q + 0x110) = x;
-    func_0004FA80(q, x + 2);
+    asset_list_load(q, x + 2);
     x[0] = w[1];
     x[0x97] = w[0];
     *(V4_1FF10 *)(x + 0x9d) = *(V4_1FF10 *)x[0x16];

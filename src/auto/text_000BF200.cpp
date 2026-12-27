@@ -31,7 +31,7 @@ void _func_000BF2B0(void)
   int *_func_00116A90(int, int, int);
   int _func_0013E469(char *, char *, ...);
   int _func_0009CBE0(char *);
-  void _func_0004FA80(int, void *);
+  void asset_list_load(int, void *);
   int _func_001060A0(char *);
   int _func_00048720(int, int, int, int);
   int _func_00110300(int, char *, int);
@@ -63,7 +63,7 @@ void _func_000BF2B0(void)
     data->b[i] = _func_0009CBE0(buf);
   }
   data->unk0 = 0x11;
-  _func_0004FA80(obj, data->unk104);
+  asset_list_load(obj, data->unk104);
   data->unk16C = _func_00048720(D_00307D10, 0x11, _func_001060A0(&D_001D98A0), obj);
   data->unkFC = 0;
 

@@ -38,7 +38,7 @@ static __declspec(noinline) void func_00024580(char *object)
 
 void func_0001BE60(int p)
 {
-  int func_00116A90(...); int func_0004FA80(...); int func_00048720(...); int func_00056D50(...);
+  int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int func_00056D50(...);
   int func_00045A60(...); int func_000A1BB0(...); int func_00131990(...); int func_0009C6A0(...);
   int func_0011DF00(...);
   extern int D_00307D10;
@@ -50,7 +50,7 @@ void func_0001BE60(int p)
   *(unsigned int**)(p + 0x110) = x;
   for (int i = 0; i < 0xa0; i++) x[i] = 0;
   y = x + 1;
-  func_0004FA80(p, y);
+  asset_list_load(p, y);
   w[0] = 0; w[1] = 0x3f800000; w[2] = 0; w[3] = 0; w[4] = 0; w[5] = 0; w[6] = 0; w[7] = 0; w[8] = 0; w[9] = 0;
   *((char*)x + 0x99) = 0;
   x[1] = 5;

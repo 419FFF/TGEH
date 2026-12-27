@@ -92,7 +92,7 @@ char func_0004F9B0(int param_1, int param_2, unsigned char param_3)
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-void func_0004FA80(int param_1, int param_2)
+void asset_list_load(int param_1, int param_2)
 {
   int *func_0009C7A0(int, char *, int);
   char *func_0009CD40(int, char *);

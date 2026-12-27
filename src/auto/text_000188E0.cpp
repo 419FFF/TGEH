@@ -13,7 +13,7 @@ void func_000188E0(int param_1)
 {
   struct Part { int object; int state; int pad[3]; };
   struct Data { int state; char pad_4[0x7c]; char body[0x18]; int prop; char pad_9c[0x4c]; int unk_0xe8; char pad_ec[0x1e8]; int kind; int unk_0x2d8; int pad_2dc; Part parts[3]; int unk_0x31c; int unk_0x320; int anim[2]; char unk_0x32c; };
-  int func_00116A90(...), func_0004FA80(...), func_00048720(...), func_0009C7A0(...);
+  int func_00116A90(...), asset_list_load(...), func_00048720(...), func_0009C7A0(...);
   int func_0013E469(...), func_0009C6A0(...), func_00110330(...), func_00110420(...);
   int func_00110480(...), func_00115100(...);
   extern int D_00307D10;
@@ -23,7 +23,7 @@ void func_000188E0(int param_1)
   Data **slot = (Data **)(self + 0x110);
   Data *d = *slot = (Data *)func_00116A90(0x330, 1, 1);
   d->kind = *(int *)(self + 0x130);
-  func_0004FA80(self, d->body);
+  asset_list_load(self, d->body);
   d->unk_0xe8 = func_00048720(D_00307D10, 0x11, d->kind, self);
   d->prop = func_0009C7A0(self, &D_001D2CC4, 0);
   d->state = 0;

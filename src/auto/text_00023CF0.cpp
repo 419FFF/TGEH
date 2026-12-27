@@ -441,7 +441,7 @@ void _func_00024620(int param_1)
     float v1a0;
   };
   int func_00116A90(...);
-  int func_0004FA80(...);
+  int asset_list_load(...);
   int func_0009C7A0(...);
   int func_00048720(...);
   int func_00110300(...);
@@ -471,7 +471,7 @@ void _func_00024620(int param_1)
   State *state;
   obj->state = (state = (State *) func_00116A90(0x27c, 1, 1));
   memset(state, 0, sizeof(State));
-  func_0004FA80(obj, &state->pad4);
+  asset_list_load(obj, &state->pad4);
   w[0] = 0.0f;
   w[1] = 1.0f;
   w[2] = 0.0f;

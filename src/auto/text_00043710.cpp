@@ -50,7 +50,7 @@ void _func_000438D0(char *param)
   static int _D_002EEAE0;
   extern char _D_002EEAE4[];
   extern int _func_00116A90(int, int, int);
-  extern void _func_0004FA80(char *, void *);
+  extern void asset_list_load(char *, void *);
   extern int _func_00048720(int, int, int, char *);
   float new_var4;
   extern void _func_001100A0(int, char **);
@@ -73,7 +73,7 @@ void _func_000438D0(char *param)
     s[i] = 0;
   }
 
-  _func_0004FA80(obj, s + 1);
+  asset_list_load(obj, s + 1);
   ptr = *((int *) (obj + 0x134));
   new_var4 = *((float *) (obj + 0x138));
   new_var3 = _func_00048720(_D_00307D10, (int) ((new_var4 * 2) / (*((float *) (ptr + 0x74)))), ptr, obj);

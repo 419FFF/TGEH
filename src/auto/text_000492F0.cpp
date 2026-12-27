@@ -85,14 +85,14 @@ void func_00049480(void) {
 }
 
 void func_000494B0(int param_1) {
-int func_00116A90(...), func_001060A0(...), func_00106150(...), func_0004FA80(...), func_0013E469(...), func_00110300(...), func_0013F2E9(...), func_00048720(...);
+int func_00116A90(...), func_001060A0(...), func_00106150(...), asset_list_load(...), func_0013E469(...), func_00110300(...), func_0013F2E9(...), func_00048720(...);
 extern char D_001D4E94,D_001D4E88,D_001D4E8C,D_001D4E74,D_001D4E7C,D_001D4E60;
 extern int D_002EEB78,D_001D4E50,D_001D4E54,D_001D4E58,D_001D4E5C,D_00307D10;
 struct Entry { int v[11]; };
 char local[256]; int *p; int v=param_1+0x130;
 p=(int*)func_00116A90(0x268,1,1);
 *(int**)(param_1+0x110)=p;
-func_00106150(func_001060A0(&D_001D4E94),param_1,1);func_0004FA80(param_1,p+1);
+func_00106150(func_001060A0(&D_001D4E94),param_1,1);asset_list_load(param_1,p+1);
 if(!D_002EEB78)D_002EEB78=func_00116A90(0x108,1,1);
 p[0x96]=(int)&((Entry*)D_002EEB78)[D_002EEB7C++];
 if(*(int*)(v+0xc))func_0013E469(local,&D_001D4E8C,v,*(int*)(v+0xc));else func_0013E469(local,&D_001D4E88,v);
