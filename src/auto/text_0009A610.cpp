@@ -2,6 +2,9 @@
 #include "common.h"
 #include "ghidra.h"
 
+/* Level/scene (re)initialisation: tears down and rebuilds the game's subsystems in order for the
+   current game mode, then clears the four-slot object table and unloads the two saved scene
+   handles that are set. */
 void func_0009A610(void)
 {
   int func_000F87B0(...);
@@ -80,9 +83,9 @@ void func_0009A610(void)
   int func_001167C0(...);
   int func_001317D0(...);
   extern undefined D_001D29C7;
-  int iVar1;
-  uint uVar2;
-  
+  int mode;
+  uint slot;
+
   func_000F87B0();
   func_00067D50();
   func_0005CF90(1);
@@ -124,8 +127,8 @@ void func_0009A610(void)
   }
   func_00105CC0();
   func_000688D0();
-  iVar1 = func_00070D60();
-  if (iVar1 != 3) {
+  mode = func_00070D60();
+  if (mode != 3) {
     func_00109650();
   }
   func_000A7B60();
@@ -167,14 +170,14 @@ void func_0009A610(void)
   func_0011BE30();
   func_0011BED0();
   func_0006F670();
-  uVar2 = 0;
+  slot = 0;
   do {
-    if (*(int *)(((undefined *)&D_00308100) + uVar2) != 0) {
-      func_00122710(*(int *)(((undefined *)&D_00308100) + uVar2));
-      *(undefined4 *)(((undefined *)&D_00308100) + uVar2) = 0;
+    if (*(int *)(((undefined *)&D_00308100) + slot) != 0) {
+      func_00122710(*(int *)(((undefined *)&D_00308100) + slot));
+      *(undefined4 *)(((undefined *)&D_00308100) + slot) = 0;
     }
-    uVar2 = uVar2 + 4;
-  } while (uVar2 < 0x50);
+    slot = slot + 4;
+  } while (slot < 0x50);
   func_000688D0(1,((undefined *)&D_001D72A0),0xa04);
   if (D_00307D04 != D_00326880) {
     func_00117340(D_00307D04);
