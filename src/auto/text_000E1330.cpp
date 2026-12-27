@@ -175,7 +175,7 @@ void func_000E1910(float *p0, float *p1, float r0, float r1, int segments, float
   float func_00131230(float);
   float func_00131250(float);
   void flush_vertex(void);
-  void func_00137A70(undefined4);
+  void draw_quad(undefined4);
   void func_00137A90(float, float);
   void func_00137AB0(void);
   extern float D_0032247C, D_00322480;
@@ -243,29 +243,29 @@ void func_000E1910(float *p0, float *p1, float r0, float r1, int segments, float
       t[1] = (float)(i + 1) / (float)segments;
       flush_vertex();
       g_vertex_x = quad[0];
-      func_00137A70(flags);
+      draw_quad(flags);
       float u0 = t[0] * 0.2f;
       func_00137A90(u0 + D_0032247C, length * 0.004f + D_00322480);
       flush_vertex();
       g_vertex_x = quad[1];
-      func_00137A70(flags);
+      draw_quad(flags);
       func_00137A90(u0 + D_0032247C, D_00322480);
       flush_vertex();
       g_vertex_x = quad[2];
-      func_00137A70(flags);
+      draw_quad(flags);
       float u1 = t[1] * 0.2f;
       func_00137A90(u1 + D_0032247C, length * 0.004f + D_00322480);
       flush_vertex();
       g_vertex_x = quad[2];
-      func_00137A70(flags);
+      draw_quad(flags);
       func_00137A90(u1 + D_0032247C, length * 0.004f + D_00322480);
       flush_vertex();
       g_vertex_x = quad[1];
-      func_00137A70(flags);
+      draw_quad(flags);
       func_00137A90(u0 + D_0032247C, D_00322480);
       flush_vertex();
       g_vertex_x = quad[3];
-      func_00137A70(flags);
+      draw_quad(flags);
       func_00137A90(u1 + D_0032247C, D_00322480);
     }
   }

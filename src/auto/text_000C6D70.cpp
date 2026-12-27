@@ -328,7 +328,7 @@ void draw_arc_strip(float *from, float *to, float r_from, float r_to, int segmen
   float func_00131230(float);
   float func_00131250(float);
   void flush_vertex(void);
-  void func_00137A70(undefined4);
+  void draw_quad(undefined4);
   void func_00137A90(float, float);
   void func_00137AB0(void);
   extern float D_003160A0, D_003160A4;
@@ -397,29 +397,29 @@ void draw_arc_strip(float *from, float *to, float r_from, float r_to, int segmen
       t[1] = (float)(i + 1) / (float)segments;
       flush_vertex();
       g_vertex_x = quad[0];
-      func_00137A70(color);
+      draw_quad(color);
       float u0 = t[0] * 0.2f;
       func_00137A90(u0 + D_003160A0, length * 0.004f + D_003160A4);
       flush_vertex();
       g_vertex_x = quad[1];
-      func_00137A70(color);
+      draw_quad(color);
       func_00137A90(u0 + D_003160A0, D_003160A4);
       flush_vertex();
       g_vertex_x = quad[2];
-      func_00137A70(color);
+      draw_quad(color);
       float u1 = t[1] * 0.2f;
       func_00137A90(u1 + D_003160A0, length * 0.004f + D_003160A4);
       flush_vertex();
       g_vertex_x = quad[2];
-      func_00137A70(color);
+      draw_quad(color);
       func_00137A90(u1 + D_003160A0, length * 0.004f + D_003160A4);
       flush_vertex();
       g_vertex_x = quad[1];
-      func_00137A70(color);
+      draw_quad(color);
       func_00137A90(u0 + D_003160A0, D_003160A4);
       flush_vertex();
       g_vertex_x = quad[3];
-      func_00137A70(color);
+      draw_quad(color);
       func_00137A90(u1 + D_003160A0, D_003160A4);
     }
   }

@@ -153,7 +153,7 @@ static void func_0007CFE0(const void *obj, int flag, float scale, float color)
   float func_00131230(float);
   float func_00131250(float);
   int flush_vertex(void);
-  int func_00137A70(const void *);
+  int draw_quad(const void *);
   struct Vec { float x, y, z; };
   unsigned int i;
   float a, b;
@@ -168,27 +168,27 @@ static void func_0007CFE0(const void *obj, int flag, float scale, float color)
     flush_vertex();
     g_vertex_x = 0.0f; g_vertex_y = 0.0f; g_vertex_z = color;
     *(float *)((char *)obj + 0xc) = 1.0f;
-    func_00137A70(obj);
+    draw_quad(obj);
     flush_vertex();
     g_vertex_x = p1.x; g_vertex_y = p1.y; g_vertex_z = color;
     *(float *)((char *)obj + 0xc) = flag ? 0.0f : 1.0f;
-    func_00137A70(obj);
+    draw_quad(obj);
     flush_vertex();
     g_vertex_x = p0.x; g_vertex_y = p0.y; g_vertex_z = color;
     *(float *)((char *)obj + 0xc) = flag ? 0.0f : 1.0f;
-    func_00137A70(obj);
+    draw_quad(obj);
     flush_vertex();
     g_vertex_x = 0.0f; g_vertex_y = 0.0f; g_vertex_z = color;
     *(float *)((char *)obj + 0xc) = 1.0f;
-    func_00137A70(obj);
+    draw_quad(obj);
     flush_vertex();
     g_vertex_x = p0.x; g_vertex_y = p0.y; g_vertex_z = color;
     *(float *)((char *)obj + 0xc) = flag ? 0.0f : 1.0f;
-    func_00137A70(obj);
+    draw_quad(obj);
     flush_vertex();
     g_vertex_x = p1.x; g_vertex_y = p1.y; g_vertex_z = color;
     *(float *)((char *)obj + 0xc) = flag ? 0.0f : 1.0f;
-    func_00137A70(obj);
+    draw_quad(obj);
   }
 }
 

@@ -60,7 +60,7 @@ void _func_00133F30(void*);
 void _func_0011E4A0(int,int,float,float,int,int,float*,float);
 void _func_0014E4A0_24(int,int,int,int,float,int);
 void flush_vertex();
-void func_00137A70(float *);
+void draw_quad(float *);
 extern float g_vertex_x, g_vertex_y, g_vertex_z;
 
 /* The HUD's panels: state, slide position and time left are the _D_ globals above. */
@@ -320,9 +320,9 @@ static __forceinline void draw_vertex(float x, float y, float z, float *color) {
     g_vertex_x = x;
     g_vertex_y = y;
     g_vertex_z = z;
-    func_00137A70(color);
+    draw_quad(color);
 }
-#define WEDGE_VERTEX(vx, vy) { float z = D_001E4654; flush_vertex(); g_vertex_x = vx; g_vertex_y = vy; g_vertex_z = z; func_00137A70(color); }
+#define WEDGE_VERTEX(vx, vy) { float z = D_001E4654; flush_vertex(); g_vertex_x = vx; g_vertex_y = vy; g_vertex_z = z; draw_quad(color); }
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
