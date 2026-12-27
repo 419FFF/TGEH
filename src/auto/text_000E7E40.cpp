@@ -397,13 +397,13 @@ void func_000E87E0(void)
 void _func_000E8A70(int param_1)
 {
   int func_00110060(...);
-  int func_000E78A0(...);
+  int slot_update_state(...);
   Mat16 mat;
   int i;
 
   func_00110060(*(undefined4 *)(param_1 + 0x2c), &mat);
   for (i = 0; i != 30; i++) {
-    func_000E78A0(param_1, &mat, i);
+    slot_update_state(param_1, &mat, i);
   }
 }
 #pragma optimize("", on)

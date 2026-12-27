@@ -149,7 +149,7 @@ void func_000E7460(char* actor, char track)
     if (!track && D_00323E40) func_001156D0(*(int*)(actor + 0x98));
 }
 
-void func_000E78A0(int param_1, int param_2, int param_3)
+void slot_update_state(int param_1, int param_2, int param_3)
 {
   extern Slot D_00323B64[];
   extern HitTarget D_00323500[], D_00323AA0[];
