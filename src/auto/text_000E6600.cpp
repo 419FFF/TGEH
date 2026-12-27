@@ -10,7 +10,10 @@ struct Bit20 { char pad[0x20]; unsigned short b0:1; };
 
 void func_000E6600(undefined4 a,int p){int func_0009CBE0(...);int func_0013E469(...);Bit20 *func_00110300(...);extern char D_001DBD80,D_001DC1E8;char tmp[52];int i;Bit20 **out;Bit20 *x;*(int*)(p+0xba4)=func_0009CBE0(&D_001DBD80);i=0;out=(Bit20**)(p+0xb90);do{func_0013E469(tmp,&D_001DC1E8,i+1);x=func_00110300(*(int*)(*(int*)(p+0xba4)+0x2c),tmp,0x18);*out=x;x->b0=1;out++;i++;}while(i!=4);(*(short*)(*(char**)(p+0xb90)+0x20))--;*(int*)(p+0xb8c)=3;*(int*)(p+0xba0)=0xbf800000;}
 
-void func_000E6690(int a, char *p)
+// Initialises the game state block at state (the unused argument a is kept for the caller's convention):
+// looks up the shared resources, then sets up the 19 object slots that start at +0x2f0, each with its
+// resource and property handles and its flag table.
+void func_000E6690(int a, char *state)
 {
   extern char D_001DC388[], D_001DC368[], D_001DC348[], D_001DC328[], D_001DC308[], D_001DC2F0[];
   extern char D_001DC2E4[], D_001DC2D8[], D_001D29C7[], D_001DC0FC[], D_001DC2CC[], D_001DC2C0[];
@@ -24,55 +27,55 @@ void func_000E6690(int a, char *p)
   int func_00110330(int, int);
   unsigned int func_00131310(void);
   int object_get_property(int, char *, int);
-  int *q;
-  int *r;
-  int n, k;
-  *(int *)(p + 0xba8) = func_0009CBE0(D_001DC388);
-  *(int *)(p + 0xbc0) = func_0009CBE0(D_001DC368);
-  *(int *)(p + 0xbc4) = func_0009CBE0(D_001DC348);
-  *(int *)(p + 0xbc8) = func_0009CBE0(D_001DC328);
-  *(int *)(p + 0xbcc) = func_0009CBE0(D_001DC308);
-  *(char *)(p + 0xbd0) = 1;
+  int *slot;
+  int *flag_ptr;
+  int slot_count, k;
+  *(int *)(state + 0xba8) = func_0009CBE0(D_001DC388);
+  *(int *)(state + 0xbc0) = func_0009CBE0(D_001DC368);
+  *(int *)(state + 0xbc4) = func_0009CBE0(D_001DC348);
+  *(int *)(state + 0xbc8) = func_0009CBE0(D_001DC328);
+  *(int *)(state + 0xbcc) = func_0009CBE0(D_001DC308);
+  *(char *)(state + 0xbd0) = 1;
   func_00131990(D_001DC2F0);
-  *(int *)(p + 0xce4) = func_000A1BB0(*(int *)(p + 0xba8), D_001DC2E4);
-  *(int *)(p + 0xce8) = func_000A1BB0(*(int *)(p + 0xba8), D_001DC2D8);
+  *(int *)(state + 0xce4) = func_000A1BB0(*(int *)(state + 0xba8), D_001DC2E4);
+  *(int *)(state + 0xce8) = func_000A1BB0(*(int *)(state + 0xba8), D_001DC2D8);
   func_00131990(D_001D29C7);
-  *(int *)(p + 0xec4) = func_00115100(*(int *)(*(int *)(p + 0xba8) + 0x98), D_001DC0FC);
-  *(int *)(p + 0xec8) = func_00110300(*(int *)(*(int *)(p + 0xba8) + 0x2c), D_001DC2CC, 0);
-  *(int *)(p + 0xecc) = func_00110300(*(int *)(*(int *)(p + 0xba8) + 0x2c), D_001DC2C0, 0);
-  func_00110330(*(int *)(p + 0xec8), 1);
-  func_00110330(*(int *)(p + 0xecc), 0);
-  func_00110330(*(int *)(*(int *)(p + 0xba8) + 0x2c), 0);
-  *(char *)(p + 0xcec) = 0;
-  *(int *)(p + 0xcf4) = 0;
-  *(char *)(p + 0xed4) = 0;
-  q = (int *)(p + 0x2f0);
-  n = 0x13;
+  *(int *)(state + 0xec4) = func_00115100(*(int *)(*(int *)(state + 0xba8) + 0x98), D_001DC0FC);
+  *(int *)(state + 0xec8) = func_00110300(*(int *)(*(int *)(state + 0xba8) + 0x2c), D_001DC2CC, 0);
+  *(int *)(state + 0xecc) = func_00110300(*(int *)(*(int *)(state + 0xba8) + 0x2c), D_001DC2C0, 0);
+  func_00110330(*(int *)(state + 0xec8), 1);
+  func_00110330(*(int *)(state + 0xecc), 0);
+  func_00110330(*(int *)(*(int *)(state + 0xba8) + 0x2c), 0);
+  *(char *)(state + 0xcec) = 0;
+  *(int *)(state + 0xcf4) = 0;
+  *(char *)(state + 0xed4) = 0;
+  slot = (int *)(state + 0x2f0);
+  slot_count = 0x13;
   do {
-    q[9] = func_00110300(*(int *)(*q + 0x2c), D_001DC2B8, 0x18);
-    q[0xe] = func_00110300(*(int *)(*q + 0x2c), D_001DC2B0, 0x18);
-    q[0x13] = func_00110300(*(int *)(*q + 0x2c), D_001DC2A8, 0x18);
-    r = q + 0xb;
+    slot[9] = func_00110300(*(int *)(*slot + 0x2c), D_001DC2B8, 0x18);
+    slot[0xe] = func_00110300(*(int *)(*slot + 0x2c), D_001DC2B0, 0x18);
+    slot[0x13] = func_00110300(*(int *)(*slot + 0x2c), D_001DC2A8, 0x18);
+    flag_ptr = slot + 0xb;
     k = 3;
     do {
-      *r = 0;
-      if (r[-2] != 0) {
+      *flag_ptr = 0;
+      if (flag_ptr[-2] != 0) {
         if (func_00131310() & 1)
-          *r = 1;
+          *flag_ptr = 1;
       }
-      *r = 1;
-      r += 5;
+      *flag_ptr = 1;
+      flag_ptr += 5;
       k--;
     } while (k != 0);
-    q[0xc] = object_get_property(*q, D_001DC28C, 0);
-    q[0xd] = object_get_property(*q, D_001DC270, 0);
-    q[0x11] = object_get_property(*q, D_001DC254, 0);
-    q[0x12] = object_get_property(*q, D_001DC238, 0);
-    q[0x16] = object_get_property(*q, D_001DC21C, 0);
-    q[0x17] = object_get_property(*q, D_001DC200, 0);
-    q += 0x1d;
-    n--;
-  } while (n != 0);
+    slot[0xc] = object_get_property(*slot, D_001DC28C, 0);
+    slot[0xd] = object_get_property(*slot, D_001DC270, 0);
+    slot[0x11] = object_get_property(*slot, D_001DC254, 0);
+    slot[0x12] = object_get_property(*slot, D_001DC238, 0);
+    slot[0x16] = object_get_property(*slot, D_001DC21C, 0);
+    slot[0x17] = object_get_property(*slot, D_001DC200, 0);
+    slot += 0x1d;
+    slot_count--;
+  } while (slot_count != 0);
 }
 
 void func_000E68E0(undefined4 a,int p){int func_0009CBE0(...);int func_0013E469(...);int func_00110330(...);int func_0009CBF0(...);extern char D_001DBD80,D_001DC3A4,D_001DC39C;char tmp[256];int base=func_0009CBE0(&D_001DBD80);int i=0;int*out=(int*)(p+0xd94);do{func_0013E469(tmp,&D_001DC3A4,i+1);int x=func_0009CBE0(tmp);out[1]=x;func_00110330(*(int*)(x+0x2c),0);out[0]=0;out+=10;i++;}while(i!=3);*(int*)(p+0xe18)=0x40a00000;i=0;out=(int*)(p+0xe0c);do{func_0013E469(tmp,&D_001DC39C,i+1);*out=func_0009CBF0(base,tmp)+4;out++;i++;}while(i!=3);}
