@@ -11,6 +11,9 @@ extern u16 D_00311510;
 
 extern "C" void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
+// Fills in the current character's save/status record: the flags for each collectible
+// the object reports, the count of Edgar tokens/pickups in the level, the per-level state
+// bits and the packed per-level bytes for the slot that matches the level number.
 void func_0009F370()
 {
     extern int D_00308158, D_00313B54, g_player, D_003080B0, D_00307D00;
