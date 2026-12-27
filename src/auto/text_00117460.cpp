@@ -171,63 +171,66 @@ void func_001177F0(uint *param_1)
 }
 
 #pragma optimize("p", on)
-void func_00117A10(unsigned int count, int vertices, unsigned short *indices, int uv, int output)
+/* For each triangle in the index list, gathers its three corner positions and UVs, builds the
+   position and UV edge matrices, and writes the resulting tangent-space basis (8 floats per triangle)
+   into the output buffer at offset 24. */
+void func_00117A10(unsigned int tri_count, int positions, unsigned short *tri_indices, int uvs, int output)
 {
     int func_0012F120(...), vec3_sub(...), vec3_cross(...), mat4_invert(...), func_0012F250(...);
-    __declspec(align(16)) WeldVertex tex[3], pos[3], tm[4], pm[4], result[4], inv[4];
-    unsigned int left;
-    float *out;
+    __declspec(align(16)) WeldVertex tri_uv[3], tri_pos[3], uv_basis[4], pos_basis[4], result[4], inv[4];
+    unsigned int remaining;
+    float *basis_out;
 
-    if (count > 0) {
-        out = (float *)(output + 24);
-        left = count;
+    if (tri_count > 0) {
+        basis_out = (float *)(output + 24);
+        remaining = tri_count;
         do {
-            unsigned short *index = indices;
+            unsigned short *index = tri_indices;
             int offset = 0;
-            int n = 3;
+            int corner = 3;
             do {
                 unsigned int v = *index;
-                WeldVertex *p = &((WeldVertex *)vertices)[v];
-                WeldVertex *vp = (WeldVertex *)((char *)pos + offset);
-                WeldVertex *vt = (WeldVertex *)((char *)tex + offset);
-                vp->x = p->x;
-                vp->y = p->y;
-                vp->z = p->z;
-                vp->w = 1.0f;
-                vt->x = ((WeldUV *)uv)[v].u;
-                vt->y = ((WeldUV *)uv)[v].v;
+                WeldVertex *src = &((WeldVertex *)positions)[v];
+                WeldVertex *dst_pos = (WeldVertex *)((char *)tri_pos + offset);
+                WeldVertex *dst_uv = (WeldVertex *)((char *)tri_uv + offset);
+                dst_pos->x = src->x;
+                dst_pos->y = src->y;
+                dst_pos->z = src->z;
+                dst_pos->w = 1.0f;
+                dst_uv->x = ((WeldUV *)uvs)[v].u;
+                dst_uv->y = ((WeldUV *)uvs)[v].v;
                 _ReadWriteBarrier();
-                vt->w = 1.0f;
-                vt->z = 0.0f;
+                dst_uv->w = 1.0f;
+                dst_uv->z = 0.0f;
                 index++;
                 offset += 16;
-            } while (--n);
-            func_0012F120(pm);
-            vec3_sub(&pm[0], &pos[1], &pos[0]);
-            vec3_sub(&pm[1], &pos[2], &pos[0]);
-            vec3_cross(&pm[2], &pm[0], &pm[1]);
-            pm[3] = pos[0];
-            mat4_invert(inv, pm);
-            func_0012F120(tm);
-            tm[0].x = tex[1].x - tex[0].x;
-            tm[0].y = tex[1].y - tex[0].y;
-            tm[1].x = tex[2].x - tex[0].x;
-            tm[1].y = tex[2].y - tex[0].y;
-            vec3_cross(&tm[2], &tm[0], &tm[1]);
-            tm[3].x = tex[0].x;
-            tm[3].y = tex[0].y;
-            func_0012F250(result, inv, tm);
-            out[-6] = result[0].x;
-            out[-5] = result[1].x;
-            out[-4] = result[2].x;
-            out[-3] = result[3].x;
-            out[-2] = result[0].y;
-            out[-1] = result[1].y;
-            out[0] = result[2].y;
-            out[1] = result[3].y;
-            out += 8;
-            indices += 4;
-        } while (--left);
+            } while (--corner);
+            func_0012F120(pos_basis);
+            vec3_sub(&pos_basis[0], &tri_pos[1], &tri_pos[0]);
+            vec3_sub(&pos_basis[1], &tri_pos[2], &tri_pos[0]);
+            vec3_cross(&pos_basis[2], &pos_basis[0], &pos_basis[1]);
+            pos_basis[3] = tri_pos[0];
+            mat4_invert(inv, pos_basis);
+            func_0012F120(uv_basis);
+            uv_basis[0].x = tri_uv[1].x - tri_uv[0].x;
+            uv_basis[0].y = tri_uv[1].y - tri_uv[0].y;
+            uv_basis[1].x = tri_uv[2].x - tri_uv[0].x;
+            uv_basis[1].y = tri_uv[2].y - tri_uv[0].y;
+            vec3_cross(&uv_basis[2], &uv_basis[0], &uv_basis[1]);
+            uv_basis[3].x = tri_uv[0].x;
+            uv_basis[3].y = tri_uv[0].y;
+            func_0012F250(result, inv, uv_basis);
+            basis_out[-6] = result[0].x;
+            basis_out[-5] = result[1].x;
+            basis_out[-4] = result[2].x;
+            basis_out[-3] = result[3].x;
+            basis_out[-2] = result[0].y;
+            basis_out[-1] = result[1].y;
+            basis_out[0] = result[2].y;
+            basis_out[1] = result[3].y;
+            basis_out += 8;
+            tri_indices += 4;
+        } while (--remaining);
     }
 }
 
