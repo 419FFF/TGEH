@@ -93,6 +93,7 @@ char _func_000AD0E0(void)
   return 0;
 }
 
+/* Draws the prompt box: the title in the centre, then up to three items separated by " / " on one line beneath it, each item in the highlight colour when its index matches D_00313914. */
 void prompt_draw_text(const char *title, const char *first, const char *second, const char *third)
 {
     extern int D_00313914;
