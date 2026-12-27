@@ -115,8 +115,8 @@ void _func_00100E80(void)
 void func_00101080(void) { extern int D_003080AC; void func_001007D0(char); void func_00102470(void); func_001007D0(D_003080AC != 0); func_00102470(); }
 
 void func_001010A0(void) {
-    int func_00104B70(...);
-    func_00104B70();
+    int object_clone_from_template(...);
+    object_clone_from_template();
 }
 
 void _func_001010B0(void) { extern int D_00324D60,D_00307D04; extern int D_00324D48[]; int _func_00116800(...); int sound_play(...); int _func_00116820(...); if(D_00324D48[D_00324D60]) { _func_00116800(D_00307D04); sound_play(D_00324D48[D_00324D60],0); _func_00116820(); D_00324D60 = (D_00324D60 + 1) % 4; } }

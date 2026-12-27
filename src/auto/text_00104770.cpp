@@ -199,7 +199,7 @@ void func_00104B30(void)
   return;
 }
 
-void *func_00104B70(void *src)
+void *object_clone_from_template(void *src)
 {
  int func_00116A90(...),object_create(...); float *object_get_property(...); void func_0011C410(...);
  extern int D_00326110,D_00324F80; extern char D_001DE834,D_001DE828,D_001DE81C,D_001DE810,D_001DE804,D_001DE7F8,D_001DE7EC,D_001DE7E0,D_001DE7D4,D_001DE600,D_001DE5F0,D_001DCFF4,D_001DE5BC,D_00324F78;

@@ -562302,6 +562302,7 @@
   "func_00102A80": "sound_emitter_update",
   "func_001031C0": "sound_find",
   "func_00103990": "sound_play",
+  "func_00104B70": "object_clone_from_template",
   "func_00104D10": "mixer_update_voices",
   "func_001053E0": "string_pool_add",
   "func_00105510": "text_draw_char",
