@@ -562180,6 +562180,7 @@
   "func_00017A20": "enemy_ai_update",
   "func_00017FF0": "object_setup_combat_state",
   "func_00018EB0": "enemy_watch_update",
+  "func_0001B0D0": "model_get_or_load",
   "func_0001FF10": "init_actor_state",
   "func_000200C0": "enemy_brain_update",
   "func_00022800": "Monkey_InitState",

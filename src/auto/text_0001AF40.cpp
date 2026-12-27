@@ -84,7 +84,7 @@ void func_0001AF40(int param_1)
 }
 
 #pragma intrinsic(strcpy, strcat)
-int func_0001B0D0(char *name, unsigned short count)
+int model_get_or_load(char *name, unsigned short count)
 {
   struct LoadParams { int mesh; char type; int anim; int *skin; char shared; char keep; };
   extern int *D_002EB5C0;
@@ -163,7 +163,7 @@ unsigned int *func_0001B2F0(unsigned int *p)
     struct S { unsigned int v[68]; };
     struct T { char pad0[0x114]; int tex; int alpha; char pad11c[0x10]; int ids[5]; int pad140; int last; };
     void *func_00116A90(int,int,int); int func_0009DAF0(void*); int *object_get_property(void*,void*,int);
-    int func_0001B0D0(int,int); int func_00012D60(void*,int);
+    int model_get_or_load(int,int); int func_00012D60(void*,int);
     extern char D_001D2E58, D_001D2E4C, D_001D2E3C;
     unsigned int *b = (unsigned int*)func_00116A90(0x150,1,1);
     int mode; int *r; int i;
@@ -177,7 +177,7 @@ unsigned int *func_0001B2F0(unsigned int *p)
     r = object_get_property(b, &D_001D2E4C, 0);
     if (r && *r == 0x40000000) mode = 1;
     r = object_get_property(b, &D_001D2E3C, 0);
-    ((T*)b)->tex = func_0001B0D0(*r, mode);
+    ((T*)b)->tex = model_get_or_load(*r, mode);
     ((T*)b)->alpha = 0xff;
     for (i = 0; i < 5; i++)
         memset(&((T*)b)->ids[i], 0xff, sizeof(int));
