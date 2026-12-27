@@ -10,6 +10,9 @@ extern "C" unsigned int __cdecl strlen(const char *);
 extern "C" char *__cdecl strcpy(char *, const char *);
 extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(strlen, strcpy, memcpy)
+// Reads a key/value text file: each line is "key<whitespace>value", lines starting with ';' are
+// comments. Copies the keys and values into one table (count, key/value pointer arrays and pooled
+// strings) and links it into g_key_value_list. Returns the table.
 int load_key_value_file(int name)
 {
     extern int g_key_value_list;
@@ -33,13 +36,13 @@ int load_key_value_file(int name)
     int koff = 0;
     int voff = 0;
     unsigned int len;
-    int f;
+    int file;
     func_00117100();
-    f = file_open(name, 0);
-    while (!file_at_end(f)) {
+    file = file_open(name, 0);
+    while (!file_at_end(file)) {
         int i = 0;
-        while (!file_at_end(f)) {
-            file_read(f, &line[i], 1);
+        while (!file_at_end(file)) {
+            file_read(file, &line[i], 1);
             if (line[i] == '\r') {
                 line[i] = 0;
                 break;
@@ -75,7 +78,7 @@ int load_key_value_file(int name)
             }
         }
     }
-    file_close(f);
+    file_close(file);
     func_00117130();
     res->keys = (char **)func_00116A90(res->count * 4, 1, 1);
     res->vals = (char **)func_00116A90(res->count * 4, 0x20, 1);
