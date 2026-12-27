@@ -299,12 +299,15 @@ void func_000EE7B0(void)
   func_001105E0(*(int *)(D_00324620[D_003246E8] + 0x2c), local, 0);
 }
 
+/* Places the effect's objects for the current state: the first attachment gets its spin matrix
+   and offset, a second one gets the mirrored spin when the state needs two objects, and each
+   result is handed to the object's matrix setter. Mode 6 and 7 are the two-object cases. */
 void __cdecl _func_000EE890(void)
 {
     extern int D_001E5BB0, D_00324638, D_0032463C, D_003246D8;
     extern float D_001D55BC, D_001DCA84;
-    struct __declspec(align(16)) Lt { float f; int v[3]; float mc[12]; float md[3]; float pad1; float mb[16]; float ma[16]; };
-    Lt L;
+    struct __declspec(align(16)) EffectScratch { float f; int v[3]; float mc[12]; float md[3]; float pad1; float mb[16]; float ma[16]; };
+    EffectScratch L;
     int (&v)[3] = L.v;
     float (&mc)[12] = L.mc;
     float (&md)[3] = L.md;
