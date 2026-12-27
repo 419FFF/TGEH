@@ -499,7 +499,9 @@ void func_00096BA0(void) {
     func_0011D0E0((int)&D_001D7210);
 }
 
-void func_00096BB0(int *param_1, int param_2)
+// Allocates this effect's mesh and fills its random initial state: 35 particle positions, 10 velocities, colour and
+// size tables, then sets up the effect's parameters through the callbacks on handle.
+void func_00096BB0(int *effect_out, int handle)
 {
   int mesh_alloc(...);
   float func_00131760(void);
@@ -523,7 +525,7 @@ void func_00096BB0(int *param_1, int param_2)
   int func_0011CFC0(...);
   int func_0011CF90(...);
   unsigned int i;
-  PObj **obj = (PObj **)param_1;
+  PObj **obj = (PObj **)effect_out;
 
   *obj = (PObj *)mesh_alloc(0x23, 10, 5, 5, 1);
   for (i = 0; i < 35; i++) {
@@ -555,14 +557,14 @@ void func_00096BB0(int *param_1, int param_2)
   *(int *)&(*obj)->e[1] = 0;
   *(int *)&(*obj)->e[2] = 0x3f800000;
   *(int *)&(*obj)->e[3] = 0x3f800000;
-  func_0011CDF0(param_2);
-  func_0011CE20(param_2, 0);
-  func_0011CE10(param_2, 0);
-  func_0011CE30(param_2, 0x42480000, 0x42c80000);
-  func_0011CE50(param_2, 0, 0, 0, 0xbf19999a);
-  func_0011CF30(param_2, 0x42200000, 0x42200000);
-  func_0011CFC0(param_2, 0x41f00000);
-  func_0011CF90(param_2, 0, 0, 0xc3340000, 0);
+  func_0011CDF0(handle);
+  func_0011CE20(handle, 0);
+  func_0011CE10(handle, 0);
+  func_0011CE30(handle, 0x42480000, 0x42c80000);
+  func_0011CE50(handle, 0, 0, 0, 0xbf19999a);
+  func_0011CF30(handle, 0x42200000, 0x42200000);
+  func_0011CFC0(handle, 0x41f00000);
+  func_0011CF90(handle, 0, 0, 0xc3340000, 0);
 }
 
 void _func_00096DE0(void)
