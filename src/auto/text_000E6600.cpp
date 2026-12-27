@@ -101,6 +101,8 @@ void func_000E69A0(int param_1)
   *(float *)(param_1 + 0xe24) = f;
 }
 
+/* Initialises the current stage: resets its counters and globals, sets up its
+   state block and objects, and starts its sounds. */
 void func_000E6A20(void)
 {
   extern char D_003234D4, D_003227C9, D_003227C8, D_003234AC;
@@ -135,51 +137,51 @@ void func_000E6A20(void)
   int func_001031A0(...);
   int func_000687C0(...);
   int func_000B5520(...);
-  int iVar3;
-  int iVar1;
+  int obj;
+  int state;
   int *p;
   long double t;
   int loc[5];
 
   D_003234D4 = 0;
-  iVar3 = func_0009CBE0(&D_001D7BE0);
-  iVar1 = *(int *)(iVar3 + 0x110);
-  *(int *)(iVar1 + 0xd90) = **(int **)(*(int *)(iVar3 + 0x2c) + 0x2c);
-  func_00110060(*(int *)(iVar3 + 0x2c), iVar1 + 0xd50);
+  obj = func_0009CBE0(&D_001D7BE0);
+  state = *(int *)(obj + 0x110);
+  *(int *)(state + 0xd90) = **(int **)(*(int *)(obj + 0x2c) + 0x2c);
+  func_00110060(*(int *)(obj + 0x2c), state + 0xd50);
   D_003227F4 = 0;
   D_00322498 = 0;
-  func_00012040(g_player, **(int **)(*(int *)(iVar3 + 0x2c) + 0x2c));
-  func_0009D280(iVar3);
-  func_0009D780(iVar3);
-  func_0009D8D0(iVar3);
-  func_0009D9E0(iVar3);
-  *(int *)(iVar1 + 0x40) = 1;
-  func_0012F120(iVar1);
-  *(int *)(iVar1 + 0x30) = 0;
-  *(int *)(iVar1 + 0x34) = 0xc59c4000;
-  *(int *)(iVar1 + 0x38) = 0;
-  object_get_property(iVar3, &D_001D3A20, 0);
-  *(int *)(iVar1 + 0xb80) = 0x43480000;
-  *(int *)(iVar1 + 0xb7c) = 0x44480000;
-  *(int *)(iVar1 + 0xb84) = 1;
-  func_000E5DD0(iVar3, iVar1);
-  func_000E5E60(iVar3, iVar1);
-  func_000E6540(iVar3, iVar1);
-  func_000E5EB0(iVar3, iVar1);
-  func_000E60A0(iVar3, iVar1);
-  func_000E6600(iVar3, iVar1);
-  func_000E6690(iVar3, iVar1);
-  func_000E68E0(iVar3, iVar1);
-  func_000E69A0(iVar1);
-  func_001100A0(*(int *)(*(int *)(iVar1 + 0x2f0) + 0x2c), &loc[0]);
-  p = *(int **)(*(int *)(iVar1 + 0x2f0) + 0x2c);
+  func_00012040(g_player, **(int **)(*(int *)(obj + 0x2c) + 0x2c));
+  func_0009D280(obj);
+  func_0009D780(obj);
+  func_0009D8D0(obj);
+  func_0009D9E0(obj);
+  *(int *)(state + 0x40) = 1;
+  func_0012F120(state);
+  *(int *)(state + 0x30) = 0;
+  *(int *)(state + 0x34) = 0xc59c4000;
+  *(int *)(state + 0x38) = 0;
+  object_get_property(obj, &D_001D3A20, 0);
+  *(int *)(state + 0xb80) = 0x43480000;
+  *(int *)(state + 0xb7c) = 0x44480000;
+  *(int *)(state + 0xb84) = 1;
+  func_000E5DD0(obj, state);
+  func_000E5E60(obj, state);
+  func_000E6540(obj, state);
+  func_000E5EB0(obj, state);
+  func_000E60A0(obj, state);
+  func_000E6600(obj, state);
+  func_000E6690(obj, state);
+  func_000E68E0(obj, state);
+  func_000E69A0(state);
+  func_001100A0(*(int *)(*(int *)(state + 0x2f0) + 0x2c), &loc[0]);
+  p = *(int **)(*(int *)(state + 0x2f0) + 0x2c);
   loc[1] = p[0];
   loc[2] = p[1];
   loc[3] = p[2];
   func_0012F7A0(&loc[1], loc[0]);
-  *(int *)(iVar1 + 0xe34) = loc[1];
-  *(int *)(iVar1 + 0xedc) = -1;
-  *(int *)(iVar1 + 0xee0) = -1;
+  *(int *)(state + 0xe34) = loc[1];
+  *(int *)(state + 0xedc) = -1;
+  *(int *)(state + 0xee0) = -1;
   D_001E583C = -1;
   D_003234B0 = 0;
   D_003234B4 = 0;
