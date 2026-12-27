@@ -237,7 +237,10 @@ struct CollisionList123 {
   void Begin(int b, int c) { buffer = b; capacity = c; active = 1; used = 0; f18 = 0; f1c = 0; f20 = 0; stride = 0x40; count = 0; normal[0] = normal[1] = normal[2] = 0; depth = 0; }
 };
 
-void _func_00123F90(ShadowSlot *s)
+/* Updates a shadow slot each frame: when its object is visible, it gathers the nearby
+   collision nodes and their items, builds the shadow geometry into D_0032F710 and
+   drops the cached vertices once the slot has moved too far. */
+void _func_00123F90(ShadowSlot *shadow)
 {
   float func_0012EA60(...);
   int func_00123E40(...);
@@ -251,17 +254,17 @@ void _func_00123F90(ShadowSlot *s)
   int func_0011BDD0(...);
   int func_00110930(...);
 
-  if (*(int *)(s->object + 0x2c) != 0 && s->unk_0x6C == 0) {
+  if (*(int *)(shadow->object + 0x2c) != 0 && shadow->unk_0x6C == 0) {
     V3i123 dir;
-    dir.x = s->matrix[8];
-    Caster *caster = s->caster;
-    dir.y = s->matrix[9];
-    dir.z = s->matrix[10];
+    dir.x = shadow->matrix[8];
+    Caster *caster = shadow->caster;
+    dir.y = shadow->matrix[9];
+    dir.z = shadow->matrix[10];
     func_0012EA60(&dir);
-    if ((caster->flags & 4) && s->verts) {
-      func_001238E0(0, 0, (float *)&dir, 1, s);
+    if ((caster->flags & 4) && shadow->verts) {
+      func_001238E0(0, 0, (float *)&dir, 1, shadow);
     } else {
-      M123 *src = (M123 *)s->matrix;
+      M123 *src = (M123 *)shadow->matrix;
       V3i123 pos;
       float ext[3];
       float radius[3];
@@ -270,12 +273,12 @@ void _func_00123F90(ShadowSlot *s)
       int nodes[32];
       char hit[72];
       int items[258];
-      func_00123E40(s, src, &pos, ext);
-      base.x = s->pos[0];
+      func_00123E40(shadow, src, &pos, ext);
+      base.x = shadow->pos[0];
       radius[0] = dir.z * ext[2];
-      base.y = s->pos[1];
-      base.z = s->pos[2];
-      nodes[0] = s->object;
+      base.y = shadow->pos[1];
+      base.z = shadow->pos[2];
+      nodes[0] = shadow->object;
       while (*(int **)(nodes[0] + 0x2c)) {
         nodes[0] = **(int **)(nodes[0] + 0x2c);
         if (*(unsigned char *)(nodes[0] + 0x20) & 8) break;
@@ -300,26 +303,26 @@ void _func_00123F90(ShadowSlot *s)
       extern char D_0032F720, D_0032F728, D_0032F730;
       extern int D_0032F718, D_0032F724, D_0032F72C, D_0032F71C, D_0032F714;
       extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
-      int none;
-      memset(&none, 0, 4);
+      int zero;
+      memset(&zero, 0, 4);
       D_0032F710.buffer = D_00331514;
       D_0032F718 = D_00331174;
       D_0032F720 = 1;
-      D_0032F724 = none;
-      D_0032F728 = (char)none;
-      D_0032F72C = none;
-      D_0032F730 = (char)none;
+      D_0032F724 = zero;
+      D_0032F728 = (char)zero;
+      D_0032F72C = zero;
+      D_0032F730 = (char)zero;
       D_0032F71C = 0x40;
-      D_0032F710.count = none;
-      *(int *)&D_0032F73C = none;
-      *(int *)&D_0032F738 = none;
-      *(int *)&D_0032F734 = none;
-      *(int *)&D_0032F740 = none;
+      D_0032F710.count = zero;
+      *(int *)&D_0032F73C = zero;
+      *(int *)&D_0032F738 = zero;
+      *(int *)&D_0032F734 = zero;
+      *(int *)&D_0032F740 = zero;
       int py = *(volatile int *)&pos.y;
       mtx = *src;
       *(float *)&mtx.d[12] = pos.x;
       int pz = *(volatile int *)&pos.z;
-      items[num] = none;
+      items[num] = zero;
       mtx.d[13] = py;
       mtx.d[14] = pz;
       unsigned int j = 0;
@@ -339,24 +342,24 @@ void _func_00123F90(ShadowSlot *s)
         }
         j++;
        } while (j < num);
-       none = D_0032F710.count;
+       zero = D_0032F710.count;
       }
-      if ((unsigned int)none > 0)
-        func_001238E0((float *)D_0032F710.buffer, none, (float *)&dir, 0, s);
+      if ((unsigned int)zero > 0)
+        func_001238E0((float *)D_0032F710.buffer, zero, (float *)&dir, 0, shadow);
       D_0032F710.active = 0;
     }
-    if (s->verts) {
+    if (shadow->verts) {
       if (caster->unk_0x12) {
-        func_00116FB0((int)s->verts);
-        s->verts = 0;
+        func_00116FB0((int)shadow->verts);
+        shadow->verts = 0;
         caster->unk_0x12 = 0;
         return;
       }
-      if (func_00131210(s->matrix[12] - s->savedPos[0]) > D_001E7D68 ||
-          func_00131210(s->matrix[13] - s->savedPos[1]) > D_001E7D68 ||
-          func_00131210(s->matrix[14] - s->savedPos[2]) > D_001E7D68) {
-        func_00116FB0((int)s->verts);
-        s->verts = 0;
+      if (func_00131210(shadow->matrix[12] - shadow->savedPos[0]) > D_001E7D68 ||
+          func_00131210(shadow->matrix[13] - shadow->savedPos[1]) > D_001E7D68 ||
+          func_00131210(shadow->matrix[14] - shadow->savedPos[2]) > D_001E7D68) {
+        func_00116FB0((int)shadow->verts);
+        shadow->verts = 0;
       }
     }
   }
