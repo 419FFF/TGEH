@@ -453,7 +453,10 @@ static __forceinline void tri_project(int count, TriVec *points, TriVec *axis, f
             *min = d;
     }
 }
-bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
+/* Triangle vs. box separating-axis test: projects the box and the triangle onto the box face normals, the
+   triangle normal and the cross products of the edges, and returns false as soon as one axis separates them.
+   On overlap it writes the overlap depth to tri[3] (scaled along the stored direction). */
+bool func_00111380(undefined4 transform, int param_2, undefined4 *param_3)
 {
   extern float D_00326150;
   int func_0012F890(...);
@@ -488,9 +491,9 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
   a.w = 1.0f;
   b.w = 1.0f;
   c.w = 1.0f;
-  func_0012F890(&a, param_1);
-  func_0012F890(&b, param_1);
-  func_0012F890(&c, param_1);
+  func_0012F890(&a, transform);
+  func_0012F890(&b, transform);
+  func_0012F890(&c, transform);
   verts[0] = *(TriVec *)&a;
   verts[1] = *(TriVec *)&b;
   verts[2] = *(TriVec *)&c;
