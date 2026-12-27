@@ -369,6 +369,9 @@ unsigned char func_00110A20(float, float, float, float, float *);
 
 
 #pragma optimize("", on)
+// Tests whether a triangle overlaps an axis-aligned box (center, half size radius) using the
+// separating axis test: the box axes, the triangle normal and the nine edge cross axes. Returns
+// false as soon as one axis separates them.
 bool triangle_intersects_box(float *center, float radius, float *v0, float *v1, float *v2)
 {
   void vec3_sub(float *, float *, float *);
