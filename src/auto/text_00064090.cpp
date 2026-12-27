@@ -54,7 +54,13 @@ void func_00064180(void)
 
 void _func_00064190(void) { extern int D_00308158; extern char D_001D54FC,D_001D54E8,D_002F7348,D_002F734C,D_002F7350; extern int _func_0013E469(...); extern int _func_00110300(...); char local[256]; int i=0; do { if(i!=0) { _func_0013E469(local,&D_001D54FC,i); } else { _func_0013E469(local,&D_001D54E8); } int a=_func_00110300(*(int*)(D_00308158+0x2c),local,0); *(int*)(&D_002F7348+i*12)=a; *(int*)(&D_002F734C+i*12)=0x3f800000; *(&D_002F7350+i*12)=0; ++i; } while(i<0x47); }
 
-void func_00064210(int name)
+/* Fades out the occluders that block the camera's view of the player while
+   the camera runs the "cowsplinecampathtest" path. For each occluder, the
+   view segments from the camera to the player, to a point 200 units below
+   it, and to points 200 units either side of it are tested against the
+   occluder. A hit sets the flag and fades the occluder down to 0.4; no hit
+   fades it back up to 1.0. Each occluder's fade is then applied to its model. */
+void func_00064210(int path_name)
 {
   struct Vec { float x, y, z; };
   int func_0013F294(...);
@@ -69,7 +75,7 @@ void func_00064210(int name)
   Vec player, camera, left, right, below, point;
   int i;
 
-  if (func_0013F294(name, D_001D5510, 20) == 0) {
+  if (func_0013F294(path_name, D_001D5510, 20) == 0) {
     func_00110060(*(int *)(D_00307DF8 + 0x2c), m);
     player.x = m[12];
     player.y = m[13];
