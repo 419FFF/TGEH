@@ -20,6 +20,9 @@ void _func_000BF200(void){
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 #pragma optimize("y", on)
+/* Sets up the level object: allocates its 0x484-byte state block, loads the named lookup
+   tables and asset list into it, and sets or clears bit 0 of the flag word on the parts of
+   the level's model nodes. */
 void _func_000BF2B0(void)
 {
   int find_object_by_name(...);
@@ -41,68 +44,68 @@ void _func_000BF2B0(void)
   int _func_0011BF40(char *, int);
   void _func_00116820(void);
   struct Data { int unk0; int a[15]; int b[45]; int unkF4; int unkF8; int unkFC; int unk100; char unk104[0x68]; int unk16C; };
-  int obj;
-  Data *data;
+  int level_obj;
+  Data *level;
   int elem;
-  int other;
+  int other_obj;
   int i;
   int mask;
   char buf[104];
 
-  obj = find_object_by_name(&D_001D9794);
-  D_00314D90 = obj;
+  level_obj = find_object_by_name(&D_001D9794);
+  D_00314D90 = level_obj;
   _func_00116800(D_00307D04);
-  data = (Data *)_func_00116A90(0x484, 1, 1);
-  *(Data **)(obj + 0x110) = data;
+  level = (Data *)_func_00116A90(0x484, 1, 1);
+  *(Data **)(level_obj + 0x110) = level;
   for (i = 0; i < 15; i++) {
     _func_0013E469(buf, &D_001D98B8, i + 1);
-    data->a[i] = _func_0009CBE0(buf);
+    level->a[i] = _func_0009CBE0(buf);
   }
   for (i = 0; i < 45; i++) {
     _func_0013E469(buf, &D_001D98AC, i + 1);
-    data->b[i] = _func_0009CBE0(buf);
+    level->b[i] = _func_0009CBE0(buf);
   }
-  data->unk0 = 0x11;
-  asset_list_load(obj, data->unk104);
-  data->unk16C = _func_00048720(D_00307D10, 0x11, _func_001060A0(&D_001D98A0), obj);
-  data->unkFC = 0;
+  level->unk0 = 0x11;
+  asset_list_load(level_obj, level->unk104);
+  level->unk16C = _func_00048720(D_00307D10, 0x11, _func_001060A0(&D_001D98A0), level_obj);
+  level->unkFC = 0;
 
-  elem = _func_00110300(*(int *)(obj + 0x2c), &D_001D9894, 0);
+  elem = _func_00110300(*(int *)(level_obj + 0x2c), &D_001D9894, 0);
   mask = (int)&D_0000FFFE;
   *(unsigned short *)(elem + 0x20) &= mask;
-  elem = _func_00110300(*(int *)(obj + 0x2c), &D_001D9888, 0);
+  elem = _func_00110300(*(int *)(level_obj + 0x2c), &D_001D9888, 0);
   *(unsigned short *)(elem + 0x20) &= mask;
-  elem = _func_00110300(*(int *)(obj + 0x2c), &D_001D69C8, 0);
+  elem = _func_00110300(*(int *)(level_obj + 0x2c), &D_001D69C8, 0);
   *(unsigned short *)(elem + 0x20) &= mask;
-  other = _func_0009CBE0(&D_001D9874);
-  elem = _func_00110300(*(int *)(other + 0x2c), &D_001D9894, 0);
+  other_obj = _func_0009CBE0(&D_001D9874);
+  elem = _func_00110300(*(int *)(other_obj + 0x2c), &D_001D9894, 0);
   *(unsigned short *)(elem + 0x20) |= 1;
-  elem = _func_00110300(*(int *)(other + 0x2c), &D_001D9888, 0);
+  elem = _func_00110300(*(int *)(other_obj + 0x2c), &D_001D9888, 0);
   *(unsigned short *)(elem + 0x20) |= 1;
-  elem = _func_00110300(*(int *)(other + 0x2c), &D_001D69C8, 0);
+  elem = _func_00110300(*(int *)(other_obj + 0x2c), &D_001D69C8, 0);
   *(unsigned short *)(elem + 0x20) |= 1;
-  other = _func_0009CBE0(&D_001D9860);
-  elem = _func_00110300(*(int *)(other + 0x2c), &D_001D9894, 0);
+  other_obj = _func_0009CBE0(&D_001D9860);
+  elem = _func_00110300(*(int *)(other_obj + 0x2c), &D_001D9894, 0);
   *(unsigned short *)(elem + 0x20) |= 1;
-  elem = _func_00110300(*(int *)(other + 0x2c), &D_001D9888, 0);
+  elem = _func_00110300(*(int *)(other_obj + 0x2c), &D_001D9888, 0);
   *(unsigned short *)(elem + 0x20) |= 1;
-  elem = _func_00110300(*(int *)(other + 0x2c), &D_001D69C8, 0);
+  elem = _func_00110300(*(int *)(other_obj + 0x2c), &D_001D69C8, 0);
   *(unsigned short *)(elem + 0x20) |= 1;
-  other = _func_0009CBE0(&D_001D984C);
-  elem = _func_00110300(*(int *)(other + 0x2c), &D_001D9894, 0);
+  other_obj = _func_0009CBE0(&D_001D984C);
+  elem = _func_00110300(*(int *)(other_obj + 0x2c), &D_001D9894, 0);
   *(unsigned short *)(elem + 0x20) |= 1;
-  elem = _func_00110300(*(int *)(other + 0x2c), &D_001D9888, 0);
+  elem = _func_00110300(*(int *)(other_obj + 0x2c), &D_001D9888, 0);
   *(unsigned short *)(elem + 0x20) |= 1;
-  elem = _func_00110300(*(int *)(other + 0x2c), &D_001D69C8, 0);
+  elem = _func_00110300(*(int *)(other_obj + 0x2c), &D_001D69C8, 0);
   *(unsigned short *)(elem + 0x20) |= 1;
-  *(int *)(*(int *)(obj + 0x110) + 0x470) = *_func_0009C7A0(obj, &D_001D9830, 0);
-  *(int *)(*(int *)(obj + 0x110) + 0x474) = *_func_0009C7A0(obj, &D_001D9814, 0);
-  *(int *)(*(int *)(obj + 0x110) + 0x478) = *_func_0009C7A0(obj, &D_001D97F8, 0);
+  *(int *)(*(int *)(level_obj + 0x110) + 0x470) = *_func_0009C7A0(level_obj, &D_001D9830, 0);
+  *(int *)(*(int *)(level_obj + 0x110) + 0x474) = *_func_0009C7A0(level_obj, &D_001D9814, 0);
+  *(int *)(*(int *)(level_obj + 0x110) + 0x478) = *_func_0009C7A0(level_obj, &D_001D97F8, 0);
   D_00314D94 = 0;
-  *(char *)(*(int *)(obj + 0x110) + 0x480) = 0;
+  *(char *)(*(int *)(level_obj + 0x110) + 0x480) = 0;
   _func_00131990(&D_001D97E0);
-  D_00314E40 = _func_000A1BB0(obj, &D_001D9688);
-  D_00314DE0 = _func_000A1BB0(obj, &D_001D97D4);
+  D_00314E40 = _func_000A1BB0(level_obj, &D_001D9688);
+  D_00314DE0 = _func_000A1BB0(level_obj, &D_001D97D4);
   _func_00131990(&D_001D29C7);
   D_00314DBC = _func_0011BF40(&D_001D97BC, 0);
   _func_00116820();
