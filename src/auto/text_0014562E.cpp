@@ -76,6 +76,7 @@ int _func_0014167E(int, int);
 void _func_00146422(char *, unsigned int, uint *);
 void _func_00146CAD(void *, int, int);
 #pragma optimize("s", on)
+/* Parses a decimal floating-point number from str (the C runtime's strtod core, for the 80-bit extended format): skips leading white space, reads the sign, digits, decimal point and exponent, stores the first unparsed character in *endptr, and writes the value as 10 bytes at result. Returns 0 for a value, 1 on underflow, 2 on overflow and 4 when no digits were found. */
 unsigned int _func_0014581B(void *result, const char **endptr, const char *str, int mult12, int scale, int decpt, int implicit_E)
 {
   char buf[28];
