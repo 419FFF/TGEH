@@ -258,8 +258,8 @@ void _func_0007A5C0(int p1, int p2)
     }
 }
 
-/* Builds a 64-vertex mesh in *param_1: random positions in a box and random values in its second stream, then fixed values in two more streams, and its render settings on param_2. */
-void func_0007A690(int *param_1, int param_2)
+/* Builds a 64-vertex mesh in *mesh: random positions in a box and random values in its second stream, then fixed values in two more streams, and its render settings on state. */
+void func_0007A690(int *mesh, int state)
 {
   int mesh_alloc(...);
   float func_00131760(void);
@@ -269,48 +269,48 @@ void func_0007A690(int *param_1, int param_2)
   unsigned int i;
   int *src;
   int *dst;
-  *param_1 = mesh_alloc(0x40,1,3,4,1);
+  *mesh = mesh_alloc(0x40,1,3,4,1);
   i = 0;
   do {
-    *(float *)(*(int *)(*param_1+4)+i)=func_00131760()*D_001D2804-D_001D313C;
-    *(float *)(*(int *)(*param_1+4)+i+4)=func_00131760()*D_001D35F8;
-    *(float *)(*(int *)(*param_1+4)+i+8)=func_00131760()*D_001D2804-D_001D313C;
+    *(float *)(*(int *)(*mesh+4)+i)=func_00131760()*D_001D2804-D_001D313C;
+    *(float *)(*(int *)(*mesh+4)+i+4)=func_00131760()*D_001D35F8;
+    *(float *)(*(int *)(*mesh+4)+i+8)=func_00131760()*D_001D2804-D_001D313C;
     i += 12;
   } while (i < 0x300);
-  *(int *)(*(int *)(*param_1+0xc)+8)=0;
-  *(int *)(*(int *)(*param_1+0xc)+4)=0;
-  **(int **)(*param_1+0xc)=0;
+  *(int *)(*(int *)(*mesh+0xc)+8)=0;
+  *(int *)(*(int *)(*mesh+0xc)+4)=0;
+  **(int **)(*mesh+0xc)=0;
   i = 0;
   do {
-    *(float *)(*(int *)(*param_1+0x1c)+i+4)=(func_00131760()+float_1_0)*D_001D4270;
-    src = (int *)(*(int *)(*param_1+0x1c)+i+4);
-    dst = (int *)(*(int *)(*param_1+0x1c)+i);
+    *(float *)(*(int *)(*mesh+0x1c)+i+4)=(func_00131760()+float_1_0)*D_001D4270;
+    src = (int *)(*(int *)(*mesh+0x1c)+i+4);
+    dst = (int *)(*(int *)(*mesh+0x1c)+i);
     i += 8;
     *dst = *src;
   } while (i < 0x20);
-  *(int *)(*(int *)(*param_1+0x24))=0;
-  *(int *)(*(int *)(*param_1+0x24)+4)=0;
-  *(int *)(*(int *)(*param_1+0x24)+8)=0x3f800000;
-  *(int *)(*(int *)(*param_1+0x24)+12)=0x3f800000;
-  *(int *)(*(int *)(*param_1+0x14))=0x3f800000;
-  *(int *)(*(int *)(*param_1+0x14)+4)=0x3e4ccccd;
-  *(int *)(*(int *)(*param_1+0x14)+8)=0x3e4ccccd;
-  *(int *)(*(int *)(*param_1+0x14)+12)=0x3f000000;
-  *(int *)(*(int *)(*param_1+0x14)+16)=0x3e4ccccd;
-  *(int *)(*(int *)(*param_1+0x14)+20)=0x3f800000;
-  *(int *)(*(int *)(*param_1+0x14)+24)=0x3e4ccccd;
-  *(int *)(*(int *)(*param_1+0x14)+28)=0x3f000000;
-  *(int *)(*(int *)(*param_1+0x14)+32)=0x3e4ccccd;
-  *(int *)(*(int *)(*param_1+0x14)+36)=0x3e4ccccd;
-  *(int *)(*(int *)(*param_1+0x14)+40)=0x3f800000;
-  *(int *)(*(int *)(*param_1+0x14)+44)=0x3f000000;
-  func_0011CDF0(param_2);
-  func_0011CE20(param_2,0x3dcccccd);
-  func_0011CE10(param_2,0x40000000);
-  func_0011CE30(param_2,0,0);
-  func_0011CE50(param_2,0,0,0,0);
-  func_0011CF30(param_2,0xc1a00000,0xc1a00000);
-  func_0011CFC0(param_2,0x461c4000);
+  *(int *)(*(int *)(*mesh+0x24))=0;
+  *(int *)(*(int *)(*mesh+0x24)+4)=0;
+  *(int *)(*(int *)(*mesh+0x24)+8)=0x3f800000;
+  *(int *)(*(int *)(*mesh+0x24)+12)=0x3f800000;
+  *(int *)(*(int *)(*mesh+0x14))=0x3f800000;
+  *(int *)(*(int *)(*mesh+0x14)+4)=0x3e4ccccd;
+  *(int *)(*(int *)(*mesh+0x14)+8)=0x3e4ccccd;
+  *(int *)(*(int *)(*mesh+0x14)+12)=0x3f000000;
+  *(int *)(*(int *)(*mesh+0x14)+16)=0x3e4ccccd;
+  *(int *)(*(int *)(*mesh+0x14)+20)=0x3f800000;
+  *(int *)(*(int *)(*mesh+0x14)+24)=0x3e4ccccd;
+  *(int *)(*(int *)(*mesh+0x14)+28)=0x3f000000;
+  *(int *)(*(int *)(*mesh+0x14)+32)=0x3e4ccccd;
+  *(int *)(*(int *)(*mesh+0x14)+36)=0x3e4ccccd;
+  *(int *)(*(int *)(*mesh+0x14)+40)=0x3f800000;
+  *(int *)(*(int *)(*mesh+0x14)+44)=0x3f000000;
+  func_0011CDF0(state);
+  func_0011CE20(state,0x3dcccccd);
+  func_0011CE10(state,0x40000000);
+  func_0011CE30(state,0,0);
+  func_0011CE50(state,0,0,0,0);
+  func_0011CF30(state,0xc1a00000,0xc1a00000);
+  func_0011CFC0(state,0x461c4000);
 }
 #pragma optimize("", on)
 
