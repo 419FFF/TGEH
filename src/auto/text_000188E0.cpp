@@ -188,7 +188,7 @@ struct Vec4_18EB0 { float x, y, z, w; };
 // Enemy that watches for the player: when the player stands in front of it, it
 // plays its alert animation and tracks them, turning its head toward them each
 // frame. The state (the first int of the state block) is 0 start, 1 watch,
-// 2 alert, 3 hold, 4 done; the three sub-objects are updated by enemy_part_update.
+// 2 alert, 3 hold, 4 done; func_00018A40 then updates each of its three sub-objects.
 void enemy_watch_update(int enemy)
 {
   struct Check {
