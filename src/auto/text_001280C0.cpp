@@ -17,79 +17,83 @@ static inline int inl_strlen(const char *s)
     return (int)((unsigned)s - (unsigned)e);
 }
 
-void texture_build_mipmaps(unsigned *img, unsigned minW, unsigned minH, unsigned maxLv)
+// Builds the mip chain of a 32-bit texture: picks how many levels fit between
+// min_w x min_h and max_levels, allocates a buffer for all of them and fills each
+// smaller level by averaging 2x2 blocks of the level above. Clears the mip flag
+// (img[0] bit 16) when the texture can't be mipped.
+void texture_build_mipmaps(unsigned *img, unsigned min_w, unsigned min_h, unsigned max_levels)
 {
   Desc36 func_00128050(...);
   int func_00127D60(...);
   int func_00127C50(...);
   unsigned char *func_00116A90(...);
   int func_00116FB0(...);
-  unsigned w;
-  unsigned h;
-  unsigned levels;
-  unsigned lvl;
+  unsigned width;
+  unsigned height;
+  unsigned mip_levels;
+  unsigned level;
   unsigned x;
   unsigned y;
   unsigned char *src;
   unsigned char *dst;
-  unsigned char *srcBase;
-  if (maxLv == 1)
+  unsigned char *old_pixels;
+  if (max_levels == 1)
   {
     img[0] &= 0xfffeffff;
     img[0xb] = 1;
     return;
   }
-  w = img[9];
-  if ((w != 2 && w != 4 && w != 8 && w != 0x10 && w != 0x20 && w != 0x40 && w != 0x80 && w != 0x100 && w != 0x200 && w != 0x400) ||
+  width = img[9];
+  if ((width != 2 && width != 4 && width != 8 && width != 0x10 && width != 0x20 && width != 0x40 && width != 0x80 && width != 0x100 && width != 0x200 && width != 0x400) ||
       (img[10] != 2 && img[10] != 4 && img[10] != 8 && img[10] != 0x10 && img[10] != 0x20 && img[10] != 0x40 && img[10] != 0x80 && img[10] != 0x100 && img[10] != 0x200 && img[10] != 0x400))
   {
     img[0] &= 0xfffeffff;
     img[0xb] = 1;
     return;
   }
-  h = img[10];
-  levels = 0;
-  while (w >= minW && h >= minH && levels < maxLv)
+  height = img[10];
+  mip_levels = 0;
+  while (width >= min_w && height >= min_h && mip_levels < max_levels)
   {
-    w >>= 1;
-    levels++;
-    h >>= 1;
+    width >>= 1;
+    mip_levels++;
+    height >>= 1;
   }
-  if (levels == 1)
+  if (mip_levels == 1)
   {
     img[0] &= 0xfffeffff;
     return;
   }
   func_00127D60(img, func_00128050(img[7] ? 0xff000000 : 0, 0xff0000, 0xff00, 0xff, img[0] | 0x10000));
-  img[0xb] = levels;
+  img[0xb] = mip_levels;
   int size = func_00127C50(img) * 4;
-  srcBase = (unsigned char *)img[0xc];
+  old_pixels = (unsigned char *)img[0xc];
   img[0xc] = (unsigned)func_00116A90(size, 1, 1);
   dst = (unsigned char *)img[0xc];
-  w = img[9];
-  h = img[10];
-  memcpy(dst, srcBase, w * h * 4);
-  for (lvl = 0; lvl < img[0xb] - 1; lvl++)
+  width = img[9];
+  height = img[10];
+  memcpy(dst, old_pixels, width * height * 4);
+  for (level = 0; level < img[0xb] - 1; level++)
   {
     src = dst;
-    dst += w * h * 4;
-    w >>= 1;
-    h >>= 1;
-    for (y = 0; y < h; y++)
+    dst += width * height * 4;
+    width >>= 1;
+    height >>= 1;
+    for (y = 0; y < height; y++)
     {
-      unsigned char *r0 = src + y * w * 16;
-      unsigned char *r1 = src + (y * 2 + 1) * w * 8;
+      unsigned char *row0 = src + y * width * 16;
+      unsigned char *row1 = src + (y * 2 + 1) * width * 8;
       unsigned row = y * 2 + 1;
-      for (x = 0; x < w; x++)
+      for (x = 0; x < width; x++)
       {
-        unsigned i = x * 8;
-        unsigned j = i + 4;
+        unsigned col0 = x * 8;
+        unsigned col1 = col0 + 4;
         for (unsigned c = 0; c < 4; c++)
-          dst[(y * w + x) * 4 + c] = (unsigned)(r0[i + c] + r0[j + c] + src[row * w * 8 + i + c] + r1[j + c]) >> 2;
+          dst[(y * width + x) * 4 + c] = (unsigned)(row0[col0 + c] + row0[col1 + c] + src[row * width * 8 + col0 + c] + row1[col1 + c]) >> 2;
       }
     }
   }
-  func_00116FB0(srcBase);
+  func_00116FB0(old_pixels);
 }
 
 int _func_00128450(char *param_1)
