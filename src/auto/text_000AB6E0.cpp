@@ -112,6 +112,12 @@ void func_000ABB80(void)
 
 void *memcpy(void *,const void *,unsigned int);
 #pragma optimize("p", off)
+/*
+ * Runs the current swing (mode D_003137D0: 0, 1 or 2 picks which way the rotation goes, -1 is idle). The
+ * swing's angle grows from 0 to a right angle as g_game_time reaches D_00313498. Each of the four parts
+ * (listed by D_003137C4) gets its base matrix from D_003135C0 turned by that rotation and placed on its object.
+ * When the time is up the swing is cleared.
+ */
 void func_000ABC40(void)
 {
   int func_0012F120(...);
@@ -131,8 +137,8 @@ void func_000ABC40(void)
   extern unsigned char D_003137C4[4];
   extern int *D_003135A0[];
   extern int D_003135C0[][4][4];
-  float t;
-  unsigned int i;
+  float angle;
+  unsigned int part;
   int obj;
   int *src;
   __declspec(align(16)) int m[4][4];
@@ -140,24 +146,24 @@ void func_000ABC40(void)
 
   if (D_003137D0 == -1) return;
   func_0012F120(rot);
-  t = 1.0f - (D_00313498 - g_game_time);
-  if (t > 1.0f) t = 1.0f;
-  if (D_003137F8) t = 1.0f;
-  t *= 1.57079637f;
+  angle = 1.0f - (D_00313498 - g_game_time);
+  if (angle > 1.0f) angle = 1.0f;
+  if (D_003137F8) angle = 1.0f;
+  angle *= 1.57079637f;
   switch (D_003137D0) {
     case 0:
-      func_0012FC50(rot, t);
+      func_0012FC50(rot, angle);
       break;
     case 1:
-      func_0012FCF0(rot, t);
+      func_0012FCF0(rot, angle);
       break;
     case 2:
-      func_0012FD80(rot, t);
+      func_0012FD80(rot, angle);
       break;
   }
-  for (i = 0; i < 4; i++) {
-    obj = D_003135A0[D_003137C4[i]][0];
-    src = D_003135C0[D_003137C4[i]][0];
+  for (part = 0; part < 4; part++) {
+    obj = D_003135A0[D_003137C4[part]][0];
+    src = D_003135C0[D_003137C4[part]][0];
     m[0][0] = src[0];
     m[0][1] = src[1];
     m[0][2] = src[2];
@@ -181,7 +187,7 @@ void func_000ABC40(void)
     func_0012F610(m[3], m);
     func_0012E590(m[3], obj + 0xc0);
     func_001105E0(obj, m, 0);
-    func_0012F730(&D_003135A0[D_003137C4[i]][2], obj, m);
+    func_0012F730(&D_003135A0[D_003137C4[part]][2], obj, m);
   }
   if (g_game_time > D_00313498) D_003137D0 = -1;
 }
