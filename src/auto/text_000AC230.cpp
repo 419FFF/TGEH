@@ -261,7 +261,7 @@ void func_000AC9C0()
     void func_0012F7A0(void *, void *);
     void func_0012F310(void *, void *);
     void func_0012F250(void *, void *, void *);
-    bool func_00112250(void *, void *, void *);
+    bool obb_overlap_test(void *, void *, void *);
     void func_001100A0(void *, void **);
 
     for (unsigned int i = 0; i < 4; i++) {
@@ -322,7 +322,7 @@ void func_000AC9C0()
                             size[0] = D_00313804[j]->node->halfX * 0.55f;
                             size[2] = D_00313804[j]->node->halfZ * 0.55f;
                             size[1] = D_00313804[j]->node->halfY;
-                            if (func_00112250(actor->bounds, &rel, size)) {
+                            if (obb_overlap_test(actor->bounds, &rel, size)) {
                                 init_hit(&actor->hit);
                                 copy_vec(&impact.x, actor->pos);
                                 func_001100A0(actor->node, &node);

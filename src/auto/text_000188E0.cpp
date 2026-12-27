@@ -63,7 +63,7 @@ void _func_00018A40(int a, int b, int idx)
   int func_0012F7A0(...);
   int func_0012F420(...);
   int func_0012F250(...);
-  char func_00112250(...);
+  char obb_overlap_test(...);
   char func_00011D20(...);
   extern float D_001E461C;
   extern char D_001D2CA0;
@@ -121,7 +121,7 @@ void _func_00018A40(int a, int b, int idx)
     ext.z = 40.0f;
     func_0012F420(&mtx);
     func_0012F250(&world, &tmp, &mtx);
-    if (func_00112250(&ext, &world, D_00307DF8 + 0xf4) && !func_00011D20(D_00307DF8)) {
+    if (obb_overlap_test(&ext, &world, D_00307DF8 + 0xf4) && !func_00011D20(D_00307DF8)) {
       char *hit = (char *)(D_00307DF8 + 0x150);
       hit[0x24] = 1;
       *(int *)(hit + 0x10) = item->obj;

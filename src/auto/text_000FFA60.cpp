@@ -32,7 +32,7 @@ int func_0012F730(...);
 int func_0012F7A0(...);
 int func_0012F420(...);
 int func_0012F250(...);
-bool func_00112250(...);
+bool obb_overlap_test(...);
 int func_00069540(SweepVec *, float, SweepList *, int *);
 bool func_0011AFD0(...);
 int func_001105E0(...);
@@ -129,7 +129,7 @@ void func_000FFAE0(void)
                 b.SetPos(to);
                 func_0012F420(&b);
                 func_0012F250(&c, &a, &b);
-                if (!func_00112250((char *)g_player + 0xf4, &c, (char *)glide->frame + 0x10))
+                if (!obb_overlap_test((char *)g_player + 0xf4, &c, (char *)glide->frame + 0x10))
                     continue;
             }
             SweepMatrix *old, *now;

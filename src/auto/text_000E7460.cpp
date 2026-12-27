@@ -180,7 +180,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
   int vec3_add_to(...);
   int func_0012F420(...);
   int func_0012F250(...);
-  char func_00112250(...);
+  char obb_overlap_test(...);
   char func_00011D20(...);
   int *object_get_property(...);
   int func_0001B520(...);
@@ -252,7 +252,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
       func_00110060(*(int *)(g_player + 0x2c), &m3);
       func_0012F420(&m3);
       func_0012F250(&rot, &m2, &m3);
-      if (func_00112250(&v0, &rot, g_player + 0xf4)) s->state = 3;
+      if (obb_overlap_test(&v0, &rot, g_player + 0xf4)) s->state = 3;
       HitTarget *r = D_00323500;
       do {
         func_00110060(*(int *)(r->obj + 0x2c), &m);

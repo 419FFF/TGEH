@@ -111,7 +111,7 @@ unsigned char func_00012120(int obj, int *pos, int *arg, int transform, unsigned
  void func_00110060(int,void *);
  void func_0012F310(void *,void *);
  void func_0012F250(void *,void *,void *);
- unsigned char func_00112250(int *,void *,int *);
+ unsigned char obb_overlap_test(int *,void *,int *);
  void func_00107C40(int,int,int);
  int pv[4]; int *p=pv;
  int v[10];
@@ -129,7 +129,7 @@ unsigned char func_00012120(int obj, int *pos, int *arg, int transform, unsigned
  d[0]=*(int*)(g_player+0xf4); d[1]=*(int*)(g_player+0xf8); d[2]=*(int*)(g_player+0xfc);
  func_0012F310(t,m);
  func_0012F250(m,n,t);
- if(func_00112250(d,m,r)) {
+ if(obb_overlap_test(d,m,r)) {
  int *out=(int*)g_player;
  char flag=*((char*)out+0x175);
  out+=0x150/4;
@@ -209,7 +209,7 @@ unsigned char func_000124E0(int param_1, undefined4 param_2, undefined4 param_3,
   extern undefined4 D_002EB004;
   extern undefined4 D_002EB008;
   int func_0012F2E0(...);
-  unsigned char func_00112250(int *,void *,int *);
+  unsigned char obb_overlap_test(int *,void *,int *);
   char cVar1;
   unsigned int uVar2;
   int iVar3;
@@ -251,7 +251,7 @@ unsigned char func_000124E0(int param_1, undefined4 param_2, undefined4 param_3,
       D_002EB004 = scale[1];
       D_002EB008 = scale[2];
       func_0012F2E0(n,t);
-      cVar1 = func_00112250(&scale[0],n,(int *)(g_player + 0xf4));
+      cVar1 = obb_overlap_test(&scale[0],n,(int *)(g_player + 0xf4));
       if (cVar1 != '\0') {
         if (*(char *)(g_player + 0x175) == '\0') {
           memset((void *)(g_player+0x150),0,44);

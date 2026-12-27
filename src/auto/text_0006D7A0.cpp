@@ -39,7 +39,7 @@ void func_0006D7A0(SweepObject *self, SweepMatrix *m, SweepQuery *query)
   float func_00131210(float);
   int func_0012F310(...);
   int func_0012F250(...);
-  bool func_00112250(...);
+  bool obb_overlap_test(...);
   int func_0012ECA0(void *, float);
   float func_0012EB70(...);
   float func_0012E9D0(...);
@@ -106,7 +106,7 @@ void func_0006D7A0(SweepObject *self, SweepMatrix *m, SweepQuery *query)
           func_0012F7A0(&offset, &objMtx);
           objMtx.SetPos(offset);
           func_0012F250(&mtx, &objMtx, &inverse);
-          if (!func_00112250(&box, &mtx, &objPos)) {
+          if (!obb_overlap_test(&box, &mtx, &objPos)) {
             list->entries[i] = list->entries[list->count - 1];
             list->count--;
             i--;

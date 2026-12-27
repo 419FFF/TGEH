@@ -285,7 +285,7 @@ void func_00027160(int param_1)
   int func_0012F7A0(...);
   int func_0012F420(...);
   int func_0012F250(...);
-  char func_00112250(...);
+  char obb_overlap_test(...);
   int func_001100A0(...);
   float v[4];
   int *lp;
@@ -319,7 +319,7 @@ void func_00027160(int param_1)
     m2[14] = ((int *) v)[2];
     func_0012F420(m1);
     func_0012F250(m3, m2, m1);
-    if (func_00112250(D_00307DF8 + 0xf4, m3, (*((int *) (param_1 + 0x110))) + 0x54))
+    if (obb_overlap_test(D_00307DF8 + 0xf4, m3, (*((int *) (param_1 + 0x110))) + 0x54))
     {
       char *h = (char *) (D_00307DF8 + 0x150);
       if (h[0x25] == 0)

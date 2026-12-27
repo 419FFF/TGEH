@@ -642,7 +642,7 @@ bool _func_001118C0(float *matrix, float *half, int unused, float *p0, float *p1
 extern void _func_00011CB0(float *, int);
 extern void _func_0012F3C0(float *);
 extern float _func_00131210(float);
-bool _func_00112250(float *p, int src, float *b)
+bool obb_overlap_test(float *p, int src, float *b)
 {
   __declspec(align(16)) float m[16];
   float a[16];

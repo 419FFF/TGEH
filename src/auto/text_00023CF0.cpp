@@ -86,7 +86,7 @@ void func_00023F00(int param_1)
   int func_0012E5F0(...);
   int func_0012F7A0(...);
   int func_0012F4C0(...);
-  bool func_00112250(...);
+  bool obb_overlap_test(...);
   int func_0001B7F0(...);
   int func_000480E0(...);
   int func_001105E0(...);
@@ -292,7 +292,7 @@ void func_00023F00(int param_1)
       *(Vec3 *)theirs.m[3] = *(Vec3 *)&dir;
       Matrix result;
       func_0012F4C0(&result, &theirs, &mine);
-      if (func_00112250(&obj->size, &result, &self->size))
+      if (obb_overlap_test(&obj->size, &result, &self->size))
         func_0001B7F0(obj, 0xff, 0);
     }
   }

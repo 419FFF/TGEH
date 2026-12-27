@@ -11,7 +11,7 @@
   float func_00131210(float);
   int func_0012F310(...);
   int func_0012F250(...);
-  char func_00112250(...);
+  char obb_overlap_test(...);
   int func_0012ECA0(void *, float);
   float func_0012EB70(...);
   float func_0012E9D0(...);
@@ -133,7 +133,7 @@
           omtx.m[13] = opt.y;
           omtx.m[14] = opt.z;
           func_0012F250(&mtx, &omtx, &inv);
-          if (!func_00112250(&box, &mtx, &opos)) {
+          if (!obb_overlap_test(&box, &mtx, &opos)) {
             list->e[i] = list->e[list->count - 1];
             list->count--;
             i--;
