@@ -240,7 +240,7 @@ void func_000AC9B0(void) {
 #pragma optimize("y", on)
 void func_000AC9C0()
 {
-    extern float door_open_progress[4], D_00313814, D_001E461C, g_game_time, D_00307DB0, D_00307DF4;
+    extern float door_open_progress[4], door_check_timer, D_001E461C, g_game_time, D_00307DB0, D_00307DF4;
     extern DoorObject *D_00313804[4];
     extern int *D_003138B8[4], *D_003138D0[4];
     extern char D_003138E4[4];
@@ -269,7 +269,7 @@ void func_000AC9C0()
             DoorMatrix mtx, rot;
 
             door_open_progress[i] += 0.04f;
-            D_00313814 += D_001E461C;
+            door_check_timer += D_001E461C;
             if (door_open_progress[i] > 1.0f) {
                 D_00307DB0 = g_game_time + 1.0f;
                 door_open_progress[i] = 1.0f;
@@ -289,7 +289,7 @@ void func_000AC9C0()
             func_001105E0(D_00313804[i]->node, &mtx, 0);
             func_0012F730(D_00313804[i]->extent, D_00313804[i]->node, &mtx);
 
-            if (D_00313814 > 0.25f) {
+            if (door_check_timer > 0.25f) {
                 DoorList list;
                 DoorMatrix box;
                 DoorVec4 extent;
@@ -344,7 +344,7 @@ void func_000ACE50(float *pos) {
     extern unsigned int *D_00313804[4];
     extern int D_00313904, D_00307DF8;
     extern float D_003138E0;
-    extern float D_00313814, D_001D85C0;
+    extern float door_check_timer, D_001D85C0;
     extern float __cdecl func_0012E870(void*,void*);
     extern void __cdecl func_00103960(int,int,int);
     float v[4];
@@ -359,7 +359,7 @@ void func_000ACE50(float *pos) {
                 if (sound) {
                     func_00103960(sound, D_00307DF8, 0);
                     D_003138E0 = 0;
-                    D_00313814 = 0.0f;
+                    door_check_timer = 0.0f;
                 }
                 *(unsigned short *)(*(unsigned char **)D_00313804[i] + 0xd0) |= 4;
                 door_open_progress[i] = 0.001f;

@@ -562122,6 +562122,7 @@
   "D_00307D18": "g_string_pool",
   "D_00307DB4": "g_game_time",
   "D_00307DF8": "g_player",
+  "D_00313814": "door_check_timer",
   "D_003138EC": "door_open_progress",
   "D_00313918": "g_exitPromptKind",
   "D_0031FCB8": "g_waterPipes",
