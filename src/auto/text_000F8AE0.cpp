@@ -171,7 +171,10 @@ unsigned int func_000F8F40(int *p) {
 extern "C" char* __cdecl strcpy(char*,const char*);
 extern "C" char* __cdecl strcat(char*,const char*);
 extern "C" unsigned __cdecl strlen(const char*);
-void _func_000F8FA0(int p)
+/* Links one script object into the tree: first gives the objects named after
+   it (its "name." prefix) their own links, then puts obj on its owner's list
+   for its kind (track, sound, child, ...) and into the owner's slot table. */
+void _func_000F8FA0(int obj)
 {
 extern unsigned short D_001D73E4;
 extern unsigned D_003104B4;
@@ -185,45 +188,45 @@ int func_0011C3E0(...);
 int list_push_front(...);
 int func_0009D780(...);
 int func_0009D640(...);
-char name[256];
-strcpy(name,*(char**)(p+12));
-strcat(name,".");
-for(unsigned i=*(unsigned short*)(p+0x54)+1; i<D_003104B4; ++i) {
- if(g_objects[i]) {
-  if(func_0009CE20(name,g_objects[i])) _func_000F8FA0(g_objects[i]);
-  else { if(strnicmp_ci(*(int*)(g_objects[i]+12),name,strlen(name))) break; }
+char full_name[256];
+strcpy(full_name,*(char**)(obj+12));
+strcat(full_name,".");
+for(unsigned index=*(unsigned short*)(obj+0x54)+1; index<D_003104B4; ++index) {
+ if(g_objects[index]) {
+  if(func_0009CE20(full_name,g_objects[index])) _func_000F8FA0(g_objects[index]);
+  else { if(strnicmp_ci(*(int*)(g_objects[index]+12),full_name,strlen(full_name))) break; }
  }
 }
 int owner;
-char type=*(char*)(p+0x13);
-if(type==8) owner=func_00103320(p);
-else if(type==4 || type==0x34) owner=func_000291F0(p);
-else owner=func_000F8F40(*(int*)(p+0x2c));
-func_0011C3E0(p);
+char kind=*(char*)(obj+0x13);
+if(kind==8) owner=func_00103320(obj);
+else if(kind==4 || kind==0x34) owner=func_000291F0(obj);
+else owner=func_000F8F40(*(int*)(obj+0x2c));
+func_0011C3E0(obj);
 if(owner) {
- if(*(unsigned char*)(*(int*)(p+0x2c)+0x20)&1) list_push_front(owner+0x2d0,p,p);
+ if(*(unsigned char*)(*(int*)(obj+0x2c)+0x20)&1) list_push_front(owner+0x2d0,obj,obj);
  else {
- type=*(char*)(p+0x13);
- if(type==4 || type==0x34) list_push_front(owner+0x2a0,p,p);
- else if(type==8) list_push_front(owner+0x2c4,p,p);
- else if(*(char*)(p+0x15)!=0 && *(char*)(p+0x15)!=1) list_push_front(owner+0x294,p,p);
- else if(*(char*)(p+0x14)) list_push_front(owner+0x2b8,p,p);
- else list_push_front(owner+0x2ac,p,p);
+ kind=*(char*)(obj+0x13);
+ if(kind==4 || kind==0x34) list_push_front(owner+0x2a0,obj,obj);
+ else if(kind==8) list_push_front(owner+0x2c4,obj,obj);
+ else if(*(char*)(obj+0x15)!=0 && *(char*)(obj+0x15)!=1) list_push_front(owner+0x294,obj,obj);
+ else if(*(char*)(obj+0x14)) list_push_front(owner+0x2b8,obj,obj);
+ else list_push_front(owner+0x2ac,obj,obj);
  }
- if(*(char*)(p+0x13)==0x2a) {
- unsigned i=0; int *q=(int*)(owner+0x2dc);
- do { if(*q==p) break; if(!*q) { *(int*)(owner+0x2dc+i*4)=p; break; } ++i; ++q; } while(i<10);
+ if(*(char*)(obj+0x13)==0x2a) {
+ unsigned i=0; int *slot=(int*)(owner+0x2dc);
+ do { if(*slot==obj) break; if(!*slot) { *(int*)(owner+0x2dc+i*4)=obj; break; } ++i; ++slot; } while(i<10);
  }
- if(!*(char*)(owner+0x284) && *(int*)(p+0x2c) && *(int*)(*(int*)(p+0x2c)+0x2c) && **(int**)(*(int*)(p+0x2c)+0x2c)==*(int*)(owner+0xe0)) {
- *(unsigned char*)(*(int*)(*(int*)(*(int*)(p+0x2c)+0x2c)+8)+6)|=0x10;
+ if(!*(char*)(owner+0x284) && *(int*)(obj+0x2c) && *(int*)(*(int*)(obj+0x2c)+0x2c) && **(int**)(*(int*)(obj+0x2c)+0x2c)==*(int*)(owner+0xe0)) {
+ *(unsigned char*)(*(int*)(*(int*)(*(int*)(obj+0x2c)+0x2c)+8)+6)|=0x10;
  }
- if(!(*(unsigned char*)(p+0x11)&2)) *(char*)(owner+0x28d)=0;
- unsigned short flags=*(unsigned short*)(p+0x10);
+ if(!(*(unsigned char*)(obj+0x11)&2)) *(char*)(owner+0x28d)=0;
+ unsigned short flags=*(unsigned short*)(obj+0x10);
  if(!(flags&0x40) && (flags&1)) {
- if(flags&8) { if(*(char*)(owner+0x284)) func_0009D780(p); }
- else if(!*(char*)(owner+0x284)) func_0009D640(p);
+ if(flags&8) { if(*(char*)(owner+0x284)) func_0009D780(obj); }
+ else if(!*(char*)(owner+0x284)) func_0009D640(obj);
  }
-} else if(p!=D_00308158) list_push_front(D_00308158,p,p);
+} else if(obj!=D_00308158) list_push_front(D_00308158,obj,obj);
 }
 
 undefined4 func_000F91D0(undefined4 param_1)
