@@ -127,7 +127,7 @@ void func_0009B5C0(int param_1)
   int Camera_UpdateRooms(...);
   int func_0005F310(...);
   int func_000B6E00(...);
-  int func_00012DC0(...);
+  int init_actor_states(...);
   int func_0005C800(...);
   int func_001018B0(...);
   int func_001008C0(...);
@@ -327,7 +327,7 @@ void func_0009B5C0(int param_1)
   Camera_UpdateRooms(0, 0);
   func_0005F310(0);
   func_000B6E00(D_00313B54);
-  func_00012DC0();
+  init_actor_states();
   func_0005C800();
   func_001018B0();
   func_001008C0();

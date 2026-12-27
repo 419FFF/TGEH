@@ -32,7 +32,7 @@ static inline void set_actor_state(Actor *actor, unsigned int state)
   func_000F8FA0(actor);
 }
 
-void func_00012DC0(void)
+void init_actor_states(void)
 {
   extern int D_003104B4;
   extern int D_002EB028;
