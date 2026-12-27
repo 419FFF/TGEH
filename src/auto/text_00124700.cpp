@@ -15,6 +15,9 @@ struct RNode { unsigned char k[4]; RNode *next; };
 extern unsigned int D_001DF6B8;
 extern unsigned char D_001DF6BC;
 
+/* Flushes the sort list: drops items not drawn for the last few frames, sorts the rest by depth,
+   then moves items flagged 0x10 to the back, and collects the visible transparent ones
+   (alpha > 0) into D_00331370 for drawing. */
 void _func_00124700(void)
 {
   extern SortGroup *D_00331504;
@@ -61,22 +64,22 @@ void _func_00124700(void)
     for (i = D_00331508 - 1; i >= 0; i--) {
       if (D_003311D8[i]->info && (D_003311D8[i]->info->flags & 0x10)) {
         for (j = i; j >= 1; j--) {
-          SortItem *t = D_003311D8[j - 1];
+          SortItem *tmp = D_003311D8[j - 1];
           D_003311D8[j - 1] = D_003311D8[j];
-          D_003311D8[j] = t;
+          D_003311D8[j] = tmp;
         }
       }
     }
   }
 
-  void *res = func_0011BDD0(D_00331504, 0);
-  if (res) {
-    int count = D_00331508;
-    if (count > D_001E7D64)
-      count = D_001E7D64;
+  void *batch = func_0011BDD0(D_00331504, 0);
+  if (batch) {
+    int visible = D_00331508;
+    if (visible > D_001E7D64)
+      visible = D_001E7D64;
     D_00331518 = 0;
-    D_00331120 = res;
-    for (i = 0; i < count; i++) {
+    D_00331120 = batch;
+    for (i = 0; i < visible; i++) {
       SortItem *item = D_003311D8[i];
       item->frame = D_00331520;
       if (item->depth > item->info->nearZ) {
