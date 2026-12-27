@@ -34,113 +34,119 @@ void _func_001463F5(void *);
 void _func_00146369(void *, void *);
 extern "C" char *strcpy(char *, const char *);
 #pragma intrinsic(strcpy)
-int _func_001464F0(LD80 ld, int ndigits, unsigned int flags, STRFLT_ *p)
+/* C runtime long double to decimal conversion (for printf %e/%f/%g): writes the
+   sign, the decimal point position and up to ndigits significant digits of value
+   into out, or the NaN/infinity text. Returns 0 for NaN/infinity, 1 otherwise. */
+int _func_001464F0(LD80 value, int ndigits, unsigned int flags, STRFLT_ *out)
 {
-    LDX_ ld12;
-    LDX_ tmp;
-    unsigned short expn = ld.se;
-    unsigned int hi = ld.hi;
-    unsigned int lo = ld.lo;
-    unsigned short sign = expn & 0x8000;
+    LDX_ work;
+    LDX_ saved;
+    unsigned short exponent = value.se;
+    unsigned int mant_hi = value.hi;
+    unsigned int mant_lo = value.lo;
+    unsigned short sign = exponent & 0x8000;
     LD12_ tenth = { { 0xcc, 0xcc, 0xcc, 0xcc, 0xcc, 0xcc, 0xcc, 0xcc, 0xcc, 0xcc, 0xfb, 0x3f } };
     int retval = 1;
     unsigned short hh, mm;
-    short ir;
-    char *q;
-    int ub_exp, i;
+    short decpt_est;
+    char *digit;
+    int unbiased_exp, i;
 
-    expn &= 0x7fff;
+    exponent &= 0x7fff;
     if (sign)
-        p->sign = '-';
+        out->sign = '-';
     else
-        p->sign = ' ';
-    if (expn == 0 && hi == 0 && lo == 0)
+        out->sign = ' ';
+    if (exponent == 0 && mant_hi == 0 && mant_lo == 0)
         goto zero1;
-    if (expn == 0x7fff) {
-        p->decpt = 1;
-        if (!(hi == 0x80000000 && lo == 0) && !(hi & 0x40000000)) {
-            strcpy(p->mant, "1#SNAN");
-            p->len = 6;
+    if (exponent == 0x7fff) {
+        out->decpt = 1;
+        if (!(mant_hi == 0x80000000 && mant_lo == 0) && !(mant_hi & 0x40000000)) {
+            strcpy(out->mant, "1#SNAN");
+            out->len = 6;
             retval = 0;
-        } else if (sign && hi == 0xc0000000 && lo == 0) {
-            strcpy(p->mant, "1#IND");
-            p->len = 5;
+        } else if (sign && mant_hi == 0xc0000000 && mant_lo == 0) {
+            strcpy(out->mant, "1#IND");
+            out->len = 5;
             retval = 0;
-        } else if (hi == 0x80000000 && lo == 0) {
-            strcpy(p->mant, "1#INF");
-            p->len = 5;
+        } else if (mant_hi == 0x80000000 && mant_lo == 0) {
+            strcpy(out->mant, "1#INF");
+            out->len = 5;
             retval = 0;
         } else {
-            strcpy(p->mant, "1#QNAN");
-            p->len = 6;
+            strcpy(out->mant, "1#QNAN");
+            out->len = 6;
             retval = 0;
         }
     } else {
-        hh = expn >> 8;
-        mm = (unsigned short)(hi >> 24);
-        ir = (short)(((int)(mm * 0x9a + expn * 0x4d10 + hh * 0x4d) - 0x134312f4) >> 16);
-        ld12.pad = 0;
-        ld12.lo = lo;
-        ld12.exp = expn;
-        ld12.hi = hi;
-        _func_00146CAD(&ld12, -ir, 1);
-        if (ld12.exp >= 0x3fff) {
-            ir++;
-            _func_00146A8B(&ld12, &tenth);
+        /* estimate the decimal exponent from the binary one (log10(2) fixed point) */
+        hh = exponent >> 8;
+        mm = (unsigned short)(mant_hi >> 24);
+        decpt_est = (short)(((int)(mm * 0x9a + exponent * 0x4d10 + hh * 0x4d) - 0x134312f4) >> 16);
+        work.pad = 0;
+        work.lo = mant_lo;
+        work.exp = exponent;
+        work.hi = mant_hi;
+        _func_00146CAD(&work, -decpt_est, 1);
+        if (work.exp >= 0x3fff) {
+            decpt_est++;
+            _func_00146A8B(&work, &tenth);
         }
-        p->decpt = ir;
+        out->decpt = decpt_est;
         if (flags & 1) {
-            ndigits += ir;
+            ndigits += decpt_est;
             if (ndigits <= 0) {
 zero1:
-                p->mant[0] = '0';
+                out->mant[0] = '0';
                 goto zero;
             }
         }
         if (ndigits > 0x15) ndigits = 0x15;
-        ub_exp = ld12.exp - 0x3ffe;
-        ld12.exp = 0;
+        unbiased_exp = work.exp - 0x3ffe;
+        work.exp = 0;
         for (i = 0; i < 8; i++)
-            _func_001463C7(&ld12);
-        if (ub_exp < 0) {
-            int shift = (-ub_exp) & 0xff;
+            _func_001463C7(&work);
+        if (unbiased_exp < 0) {
+            int shift = (-unbiased_exp) & 0xff;
             while (shift > 0) {
-                _func_001463F5(&ld12);
+                _func_001463F5(&work);
                 shift--;
             }
         }
-        q = p->mant;
+        digit = out->mant;
+        /* peel off one decimal digit per pass (multiply by 10 as x*4 + x*... + shift) */
         for (i = ndigits + 1; i > 0; i--) {
-            tmp = ld12;
-            _func_001463C7(&ld12);
-            _func_001463C7(&ld12);
-            _func_00146369(&ld12, &tmp);
-            _func_001463C7(&ld12);
-            *q++ = ((unsigned char *)&ld12)[11] + '0';
-            ((unsigned char *)&ld12)[11] = 0;
+            saved = work;
+            _func_001463C7(&work);
+            _func_001463C7(&work);
+            _func_00146369(&work, &saved);
+            _func_001463C7(&work);
+            *digit++ = ((unsigned char *)&work)[11] + '0';
+            ((unsigned char *)&work)[11] = 0;
         }
-        q--;
-        if (*q-- >= '5') {
-            while (q >= p->mant && *q == '9') *q-- = '0';
-            if (q < p->mant) {
-                q++;
-                p->decpt++;
+        digit--;
+        /* round half up on the digit after the last one kept */
+        if (*digit-- >= '5') {
+            while (digit >= out->mant && *digit == '9') *digit-- = '0';
+            if (digit < out->mant) {
+                digit++;
+                out->decpt++;
             }
-            (*q)++;
+            (*digit)++;
         } else {
-            while (q >= p->mant && *q == '0') q--;
-            if (q < p->mant) {
-                p->mant[0] = '0';
+            while (digit >= out->mant && *digit == '0') digit--;
+            if (digit < out->mant) {
+                out->mant[0] = '0';
 zero:
-                p->decpt = 0;
-                p->sign = ' ';
-                p->len = 1;
-                p->mant[1] = 0;
+                out->decpt = 0;
+                out->sign = ' ';
+                out->len = 1;
+                out->mant[1] = 0;
                 return 1;
             }
         }
-        p->len = (char)(q - p->mant + 1);
-        p->mant[p->len] = 0;
+        out->len = (char)(digit - out->mant + 1);
+        out->mant[out->len] = 0;
     }
     return retval;
 }
