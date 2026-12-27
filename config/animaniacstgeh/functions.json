@@ -562173,6 +562173,7 @@
   "func_000C4AC0": "stargate_animate",
   "func_000C7790": "draw_arc_strip",
   "func_000D44A0": "Piece_UpdateAll",
+  "func_000D4920": "pulley_update",
   "func_000D5170": "part_update_transform",
   "func_000DBE00": "squisher_grinder_update",
   "func_000DED90": "water_puzzle_init",

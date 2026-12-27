@@ -48,7 +48,7 @@ struct Input { char pad00[0x10]; Stick *sticks; };
 extern short D_001DAE50,D_001DAE48;
 extern char D_001DAE52,D_001DAE4A;
 
-void func_000D4920(int param_1)
+void pulley_update(int param_1)
 {
     extern int D_0031ACB0, D_0031ACB4, D_0031ADBC, D_00313AF8, D_0031AE80, D_0031AD00, D_0031ADF0;
     extern float D_0031ACAC, D_0031ADA0, D_0031ADA4;
@@ -193,7 +193,7 @@ void func_000D4D90(void)
 
 void func_000D4DC0(void) {
  void func_000D4D90(); char func_000D5120(); void func_00110060(int,char*);
- int func_000D56C0(...),func_0012E750(...),func_000D4920(...),func_000D2FF0(...),func_000D37F0(...),func_000B6C80(...),func_000B6BE0(...),func_000D2BC0(...),Piece_UpdateAll(...),func_000D3300(...),func_000D36B0(...);
+ int func_000D56C0(...),func_0012E750(...),pulley_update(...),func_000D2FF0(...),func_000D37F0(...),func_000B6C80(...),func_000B6BE0(...),func_000D2BC0(...),Piece_UpdateAll(...),func_000D3300(...),func_000D36B0(...);
  char func_000D32B0(...),func_000D3880(...),func_000D3960(...);
  float vec3_length(char*),func_00131210(float);
  extern int D_0031B9B0,D_0031ACA8,g_game_time,D_0031ACB0,D_0031B834,D_0031B830,D_0031B838;
@@ -202,13 +202,13 @@ void func_000D4DC0(void) {
  __declspec(align(16)) char matrix[64];
  switch(D_0031B9B0) {
  case 8: func_000D56C0(&D_001DADE8,9);D_0031ACA8=g_game_time;break;
- case 10: func_000D4920(1);if(!func_000D32B0())D_0031B9B0=9;break;
+ case 10: pulley_update(1);if(!func_000D32B0())D_0031B9B0=9;break;
  case 9:
- if(vec3_length(&D_0031ADAC)>D_001D27EC)func_000D4920(3);
- else {func_0012E750(&D_0031ADAC);func_000D4920(0);}
+ if(vec3_length(&D_0031ADAC)>D_001D27EC)pulley_update(3);
+ else {func_0012E750(&D_0031ADAC);pulley_update(0);}
  func_000D2FF0();func_000D4D90();if(D_0031B7C8>=16)D_0031B9B0=11;break;
  case 11: {
- func_000D4920(2);func_000D2FF0();func_00110060(D_0031ACB0,matrix);
+ pulley_update(2);func_000D2FF0();func_00110060(D_0031ACB0,matrix);
  float target=*(float *)(matrix+0x30)-D_001DADB0;
  if(func_00131210(D_0031AD40-target)<D_001D35F8) {
  D_0031B9B0=14;D_0031B834=0;D_0031B830=0;D_0031B838=0xc1f00000;
