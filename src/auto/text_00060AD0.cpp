@@ -77,7 +77,10 @@ unsigned char func_00060B60(int p1, int *p2, int *p3)
   return result;
 }
 
-unsigned char func_00060C20(int p1, Vec60 *p2, Vec60 *p3)
+/* Collision trace: moves `from` through every object in the list, testing against each one's triangles
+   (func_00060AD0). With no `hit_out`, returns true at the first hit; otherwise it resolves each hit
+   against the triangles and writes the final position to `hit_out`. Returns whether anything was hit. */
+unsigned char func_00060C20(int p1, Vec60 *from, Vec60 *hit_out)
 {
   extern unsigned int D_002EEF78;
   extern int *D_002EEF74;
@@ -90,7 +93,7 @@ unsigned char func_00060C20(int p1, Vec60 *p2, Vec60 *p3)
   int func_00110A80(...);
   bool result = false;
   Vec60 pos;
-  pos.x = p2->x; pos.y = p2->y; pos.z = p2->z; pos.w = p2->w;
+  pos.x = from->x; pos.y = from->y; pos.z = from->z; pos.w = from->w;
   unsigned int i, j;
 
   for (i = 0; i < D_002EEF78; i++) {
@@ -103,7 +106,7 @@ unsigned char func_00060C20(int p1, Vec60 *p2, Vec60 *p3)
       Ent60 *triangles = D_0032F710;
       for (j = 0; j < count; j++) {
         if (triangles[j].kind != 0x11) {
-          if (!p3) {
+          if (!hit_out) {
             D_0032F720 = 0; D_0032F724 = 0; D_0032F728 = 0; D_0032F72C = 0; D_0032F730 = 0;
             D_0032F710 = 0; D_0032F718 = 0; D_0032F71C = 0; D_0032F714 = 0;
             D_0032F73C = 0; D_0032F738 = 0; D_0032F734 = 0; D_0032F740 = 0;
@@ -119,7 +122,7 @@ unsigned char func_00060C20(int p1, Vec60 *p2, Vec60 *p3)
     D_0032F710 = 0; D_0032F718 = 0; D_0032F71C = 0; D_0032F714 = 0;
     D_0032F73C = 0; D_0032F738 = 0; D_0032F734 = 0; D_0032F740 = 0;
   }
-  if (p3)
-    *p3 = pos;
+  if (hit_out)
+    *hit_out = pos;
   return result;
 }
