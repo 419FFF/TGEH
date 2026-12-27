@@ -174,6 +174,8 @@ void func_000D4130(int index)
     s[0x105] = func_0009A880() % 15;
     s[0xd4] = 1;
 }
+/* Animates the 16 flying pieces each frame: they fly toward their slots, bounce when they land on
+   the floor, drop when they fall, and spin when they are done. Plays a sound when a piece lands. */
 void Piece_UpdateAll(void)
 {
   extern volatile int D_0031ACB4;
