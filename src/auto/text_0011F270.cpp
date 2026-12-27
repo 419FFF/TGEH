@@ -5,57 +5,71 @@ struct V3f { int x, y, z; };
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-void func_0011F270(int *s, float t, float *pos, float *dir)
+/* Evaluates the spline at parameter t (segment index plus fraction): writes the Catmull-Rom
+   position to pos (if not NULL) and its derivative to dir (if not NULL). */
+void _func_0011F270(int *spline, float t, float *pos, float *dir)
 {
-
- int func_001313C0(float);
- int count=*s;
- if(!*(char*)(s+2)) {
-   if(t<0.0f) t=0;
-   if(t>(float)(count-1)) t=(float)(count-1);
- }
- int i=func_001313C0(t);
- t=t-(float)i;
- int n=i;
- int a=n-1,b=n+1,c=n+2;
- if(!*(char*)(s+2)) {
- if(a<0)a=0;
- if(b>count-1)b=count-1;
- if(c>count-1)c=count-1;
- }else{
- a%=*(int volatile*)&count;int copy=n;i=copy%count;b%=count;c%=count;
- if(a<0)a+=count;if(i<0)i+=count;if(b<0)b+=count;if(c<0)c+=count;
- }
- if(pos){
- int j=*(int volatile*)&i;int bb=b*4;float *p=(float*)*(int volatile*)&s[1];int aa=a*4,cc=c*4,ii=j*4;
- float t2=t*t,t3=t*t2;
- float w[2];
- float &wa=w[0],&wb=w[1];
- wa=(t3+t3)-t2*3.0f+1.0f;
- wb=t2*3.0f-(t3+t3);
- float wc=t3-(t2+t2)+t;
- float wd=t3-t2;
- float x=((p[bb+0]-p[aa+0])*wc+(p[cc+0]-p[ii+0])*wd)*0.5f+wb*p[bb+0];
- pos[0]=x+wa*p[ii+0];
-pos[1]=((((float*)s[1])[bb+1]-((float*)s[1])[aa+1])*wc+(((float*)s[1])[cc+1]-((float*)s[1])[ii+1])*wd)*0.5f+wb*((float*)s[1])[bb+1]+wa*((float*)s[1])[ii+1];
-pos[2]=((((float*)s[1])[bb+2]-((float*)s[1])[aa+2])*wc+(((float*)s[1])[cc+2]-((float*)s[1])[ii+2])*wd)*0.5f+wa*((float*)s[1])[ii+2]+wb*((float*)s[1])[bb+2];
- _ReadWriteBarrier();
- pos[3]=0;
- }
- if(dir){
- float t2=t*t;
- float k=6.0f*t2;
- float wa=k-t*6.0f;
- float wb=t*6.0f-k;
- float wc=t2*3.0f-t*4.0f+1.0f;
- float wd=t2*3.0f-(t+t);
- int j=*(int volatile*)&i;int bb=b*4;float *p=(float*)*(int volatile*)&s[1];int aa=a*4,cc=c*4,ii=j*4;
- float x=((p[bb+0]-p[aa+0])*wc+(p[cc+0]-p[ii+0])*wd)*0.5f+wa*p[ii+0];
- dir[0]=x+wb*p[bb+0];
-dir[1]=((((float*)s[1])[bb+1]-((float*)s[1])[aa+1])*wc+(((float*)s[1])[cc+1]-((float*)s[1])[ii+1])*wd)*0.5f+wb*((float*)s[1])[bb+1]+wa*((float*)s[1])[ii+1];
-float z=((((float*)s[1])[bb+2]-((float*)s[1])[aa+2])*wc+(((float*)s[1])[cc+2]-((float*)s[1])[ii+2])*wd)*0.5f+wa*((float*)s[1])[ii+2];
- dir[2]=z+wb*((float*)s[1])[bb+2];
- _ReadWriteBarrier();
- dir[3]=0;
- }
+    int func_001313C0(float);
+    int count = *spline;
+    if (!*(char *)(spline + 2)) {
+        if (t < 0.0f) t = 0;
+        if (t > (float)(count - 1)) t = (float)(count - 1);
+    }
+    int seg = func_001313C0(t);
+    t = t - (float)seg;
+    int base = seg;
+    int prev = base - 1, next = base + 1, next2 = base + 2;
+    if (!*(char *)(spline + 2)) {
+        if (prev < 0) prev = 0;
+        if (next > count - 1) next = count - 1;
+        if (next2 > count - 1) next2 = count - 1;
+    } else {
+        prev %= *(int volatile *)&count;
+        int copy = base;
+        seg = copy % count;
+        next %= count;
+        next2 %= count;
+        if (prev < 0) prev += count;
+        if (seg < 0) seg += count;
+        if (next < 0) next += count;
+        if (next2 < 0) next2 += count;
+    }
+    if (pos) {
+        int cur = *(int volatile *)&seg;
+        int nextOff = next * 4;
+        float *points = (float *)*(int volatile *)&spline[1];
+        int prevOff = prev * 4, next2Off = next2 * 4, curOff = cur * 4;
+        float t2 = t * t, t3 = t * t2;
+        float w[2];
+        float &blendCur = w[0], &blendNext = w[1];
+        blendCur = (t3 + t3) - t2 * 3.0f + 1.0f;
+        blendNext = t2 * 3.0f - (t3 + t3);
+        float tanCur = t3 - (t2 + t2) + t;
+        float tanNext = t3 - t2;
+        float x = ((points[nextOff + 0] - points[prevOff + 0]) * tanCur + (points[next2Off + 0] - points[curOff + 0]) * tanNext) * 0.5f + blendNext * points[nextOff + 0];
+        pos[0] = x + blendCur * points[curOff + 0];
+        pos[1] = ((((float *)spline[1])[nextOff + 1] - ((float *)spline[1])[prevOff + 1]) * tanCur + (((float *)spline[1])[next2Off + 1] - ((float *)spline[1])[curOff + 1]) * tanNext) * 0.5f + blendNext * ((float *)spline[1])[nextOff + 1] + blendCur * ((float *)spline[1])[curOff + 1];
+        pos[2] = ((((float *)spline[1])[nextOff + 2] - ((float *)spline[1])[prevOff + 2]) * tanCur + (((float *)spline[1])[next2Off + 2] - ((float *)spline[1])[curOff + 2]) * tanNext) * 0.5f + blendCur * ((float *)spline[1])[curOff + 2] + blendNext * ((float *)spline[1])[nextOff + 2];
+        _ReadWriteBarrier();
+        pos[3] = 0;
+    }
+    if (dir) {
+        float t2 = t * t;
+        float k = 6.0f * t2;
+        float blendCur = k - t * 6.0f;
+        float blendNext = t * 6.0f - k;
+        float tanCur = t2 * 3.0f - t * 4.0f + 1.0f;
+        float tanNext = t2 * 3.0f - (t + t);
+        int cur = *(int volatile *)&seg;
+        int nextOff = next * 4;
+        float *points = (float *)*(int volatile *)&spline[1];
+        int prevOff = prev * 4, next2Off = next2 * 4, curOff = cur * 4;
+        float x = ((points[nextOff + 0] - points[prevOff + 0]) * tanCur + (points[next2Off + 0] - points[curOff + 0]) * tanNext) * 0.5f + blendCur * points[curOff + 0];
+        dir[0] = x + blendNext * points[nextOff + 0];
+        dir[1] = ((((float *)spline[1])[nextOff + 1] - ((float *)spline[1])[prevOff + 1]) * tanCur + (((float *)spline[1])[next2Off + 1] - ((float *)spline[1])[curOff + 1]) * tanNext) * 0.5f + blendNext * ((float *)spline[1])[nextOff + 1] + blendCur * ((float *)spline[1])[curOff + 1];
+        float z = ((((float *)spline[1])[nextOff + 2] - ((float *)spline[1])[prevOff + 2]) * tanCur + (((float *)spline[1])[next2Off + 2] - ((float *)spline[1])[curOff + 2]) * tanNext) * 0.5f + blendCur * ((float *)spline[1])[curOff + 2];
+        dir[2] = z + blendNext * ((float *)spline[1])[nextOff + 2];
+        _ReadWriteBarrier();
+        dir[3] = 0;
+    }
 }
