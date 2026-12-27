@@ -3,7 +3,10 @@
 #include "ghidra.h"
 #include <xmmintrin.h>
 
-void func_0007CC50(int *param_1, undefined4 param_2)
+// Builds a second particle sprite mesh at *mesh_out (10 points, 12-byte stride,
+// 16 shade entries, fixed colour and size states) and sets the emitter's
+// parameters on ctx. Same layout as the mesh in _func_00087AF0, other values.
+void func_0007CC50(int *mesh_out, undefined4 ctx)
 {
   int mesh_alloc(...);
   int func_0011CDF0(...);
@@ -21,47 +24,47 @@ void func_0007CC50(int *param_1, undefined4 param_2)
   float shade;
   float alpha;
 
-  *param_1 = mesh_alloc(10, 1, 0x10, 1, 1);
+  *mesh_out = mesh_alloc(10, 1, 0x10, 1, 1);
   i = 0;
   do {
     f = func_00131760();
-    *(float *)(i + *(int *)(*param_1 + 4)) = f + f - float_1_0;
-    *(undefined4 *)(*(int *)(*param_1 + 4) + 4 + i) = 0;
+    *(float *)(i + *(int *)(*mesh_out + 4)) = f + f - float_1_0;
+    *(undefined4 *)(*(int *)(*mesh_out + 4) + 4 + i) = 0;
     f = func_00131760();
-    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = f + f - float_1_0;
-    func_0012EA60((float *)(*(int *)(*param_1 + 4) + i));
-    *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + i) * 2.0f;
-    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + 8 + i) * 2.0f;
-    *(undefined4 *)(*(int *)(*param_1 + 4) + 4 + i) = 0xc2820000;
+    *(float *)(*(int *)(*mesh_out + 4) + 8 + i) = f + f - float_1_0;
+    func_0012EA60((float *)(*(int *)(*mesh_out + 4) + i));
+    *(float *)(*(int *)(*mesh_out + 4) + i) = func_00131760() * *(float *)(*(int *)(*mesh_out + 4) + i) * 2.0f;
+    *(float *)(*(int *)(*mesh_out + 4) + 8 + i) = func_00131760() * *(float *)(*(int *)(*mesh_out + 4) + 8 + i) * 2.0f;
+    *(undefined4 *)(*(int *)(*mesh_out + 4) + 4 + i) = 0xc2820000;
     i += 0xc;
   } while (i < 0x78);
-  **(undefined4 **)(*param_1 + 0xc) = 0xbc23d70a;
-  *(undefined4 *)(*(int *)(*param_1 + 0xc) + 4) = 0x3d4ccccd;
-  *(undefined4 *)(*(int *)(*param_1 + 0xc) + 8) = 0x3e99999a;
+  **(undefined4 **)(*mesh_out + 0xc) = 0xbc23d70a;
+  *(undefined4 *)(*(int *)(*mesh_out + 0xc) + 4) = 0x3d4ccccd;
+  *(undefined4 *)(*(int *)(*mesh_out + 0xc) + 8) = 0x3e99999a;
   i = 0;
   do {
     shade = func_00131760() * 0.4f;
     alpha = func_00131760() * 0.1f;
     shade = shade + 0.6f;
-    *(float *)(i + *(int *)(*param_1 + 0x14)) = shade;
-    *(float *)(*(int *)(*param_1 + 0x14) + 4 + i) = shade;
-    *(float *)(*(int *)(*param_1 + 0x14) + 8 + i) = shade;
-    *(float *)(*(int *)(*param_1 + 0x14) + 0xc + i) = alpha + 0.1f;
+    *(float *)(i + *(int *)(*mesh_out + 0x14)) = shade;
+    *(float *)(*(int *)(*mesh_out + 0x14) + 4 + i) = shade;
+    *(float *)(*(int *)(*mesh_out + 0x14) + 8 + i) = shade;
+    *(float *)(*(int *)(*mesh_out + 0x14) + 0xc + i) = alpha + 0.1f;
     i += 0x10;
   } while (i < 0x100);
-  **(undefined4 **)(*param_1 + 0x1c) = 0x40c00000;
-  *(undefined4 *)(*(int *)(*param_1 + 0x1c) + 4) = 0x40c00000;
-  **(undefined4 **)(*param_1 + 0x24) = 0;
-  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 4) = 0;
-  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
-  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(param_2);
-  func_0011CE10(param_2, 0);
-  func_0011CE20(param_2, 0);
-  func_0011CE30(param_2, 0x43c80000, 0x44480000);
-  func_0011CE50(param_2, 0, 0, 0, 0xbd23d70a);
-  func_0011CF30(param_2, 0x41900000, 0x41900000);
-  func_0011CFC0(param_2, 0);
+  **(undefined4 **)(*mesh_out + 0x1c) = 0x40c00000;
+  *(undefined4 *)(*(int *)(*mesh_out + 0x1c) + 4) = 0x40c00000;
+  **(undefined4 **)(*mesh_out + 0x24) = 0;
+  *(undefined4 *)(*(int *)(*mesh_out + 0x24) + 4) = 0;
+  *(undefined4 *)(*(int *)(*mesh_out + 0x24) + 8) = 0x3f800000;
+  *(undefined4 *)(*(int *)(*mesh_out + 0x24) + 0xc) = 0x3f800000;
+  func_0011CDF0(ctx);
+  func_0011CE10(ctx, 0);
+  func_0011CE20(ctx, 0);
+  func_0011CE30(ctx, 0x43c80000, 0x44480000);
+  func_0011CE50(ctx, 0, 0, 0, 0xbd23d70a);
+  func_0011CF30(ctx, 0x41900000, 0x41900000);
+  func_0011CFC0(ctx, 0);
 }
 
 /* state of the fade, private to this file */
