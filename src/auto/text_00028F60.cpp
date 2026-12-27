@@ -5,7 +5,11 @@
 
 void func_00028EF0(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4);
 
-void func_00028F60(int param_1)
+// Updates and draws every object in the list at world+0x2a0. Each object's animation
+// time and angle advance with the frame time, its transform is rebuilt, and it is
+// drawn only when it is close enough to the view (models of types 2 and 3 draw their
+// child parts; the others draw their model and, if they have a timer, their box).
+void func_00028F60(int world)
 {
     struct __declspec(align(16)) Vec { float x, y, z, w; };
     struct __declspec(align(16)) Matrix { Vec row[3]; Vec pos; };
@@ -54,7 +58,7 @@ void func_00028F60(int param_1)
     Matrix matrix;
 
     func_0012F120(&matrix);
-    for (node = *(Node **)(param_1 + 0x2a0); node != 0; node = node->next) {
+    for (node = *(Node **)(world + 0x2a0); node != 0; node = node->next) {
         object = node->object;
         if ((double)float_0_0 == (double)object->lastTime) {
             object->lastTime = g_time;
@@ -110,7 +114,7 @@ void func_00028F60(int param_1)
                             func_0007E420(object->box, &max, &min, 50.0f);
                         }
                     } else {
-                        func_0007E5C0(object->box, param_1, &matrix.pos);
+                        func_0007E5C0(object->box, world, &matrix.pos);
                     }
                 }
             }
