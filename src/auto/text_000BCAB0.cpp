@@ -377,74 +377,78 @@ extern void func_000A1D10(int, int, int, void *, float, int);
 extern void func_000BC990(int, char *);
 extern int sound_find(int, char *);
 extern void sound_play(int, int);
-void func_000BD440(int *p)
+/* Advances the goat stage's sequence by one step. seq[1] is the current step
+   (0..8); seq[4..9] are the animation tracks it starts and waits on, and
+   seq[0] is the stage object. A step waits until its track has finished or
+   the stage timer passes its threshold, then moves on to the next step. */
+void _func_000BD440(int *seq)
 {
-  int **new_var;
-  int new_var2;
-  float d;
-  switch (p[1])
+  int **goat_objs;
+  int player_ref;
+  float dist;
+  switch (seq[1])
   {
     case 0:
-      func_000A1D10(p[6], 2, 0, &D_0000FFFF, 24.0f, 0);
-      p[1] = 5;
+      func_000A1D10(seq[6], 2, 0, &D_0000FFFF, 24.0f, 0);
+      seq[1] = 5;
       return;
 
     case 1:
       if (D_00314CC4 > D_00314CD0)
     {
-      func_000A1D10(p[4], 1, 0, &D_0000FFFF, 24.0f, 0);
-      p[1] = 2;
+      func_000A1D10(seq[4], 1, 0, &D_0000FFFF, 24.0f, 0);
+      seq[1] = 2;
     }
       return;
 
     case 2:
       if (D_00314CC4 > D_00314CCC)
     {
-      p[1] = 3;
+      seq[1] = 3;
     }
       return;
 
     case 3:
       if (D_00314CC4 > D_00314CC8)
     {
-      p[1] = 7;
-      new_var = D_00314BB8;
-      ((int *) new_var)[(D_00314C74 * 12) + 2] = 5;
+      seq[1] = 7;
+      goat_objs = D_00314BB8;
+      ((int *) goat_objs)[(D_00314C74 * 12) + 2] = 5;
       func_000BC990(D_00314BB8[D_00314C74 * 12], D_001D95F4);
-      func_000A1D10(p[8], 1, 0, &D_0000FFFF, 24.0f, 0);
+      func_000A1D10(seq[8], 1, 0, &D_0000FFFF, 24.0f, 0);
       func_000A1D10(D_00314BE4[D_00314C74 * 12], 1, 9, &D_0000FFFF, 24.0f, 0);
       return;
     }
-      new_var2 = g_player + 100;
-      d = func_000A2310(new_var2);
-      if (((d > D_001D605C) && (d < D_001D95F0)) != 0)
+      player_ref = g_player + 100;
+      dist = func_000A2310(player_ref);
+      if (((dist > D_001D605C) && (dist < D_001D95F0)) != 0)
     {
-      p[1] = 4;
-      sound_play(sound_find(p[0], D_001D95E4), 0);
-      func_000A1D10(p[5], 1, 0, &D_0000FFFF, 24.0f, 0);
+      seq[1] = 4;
+      sound_play(sound_find(seq[0], D_001D95E4), 0);
+      func_000A1D10(seq[5], 1, 0, &D_0000FFFF, 24.0f, 0);
     }
       return;
 
     case 4:
-      if (func_000A1F50(p[5]) == 0)
+      if (func_000A1F50(seq[5]) == 0)
     {
       D_00314C78 = 0;
-      p[1] = 6;
-      func_000A1D10(p[7], 1, 0, &D_0000FFFF, 24.0f, 0);
+      seq[1] = 6;
+      func_000A1D10(seq[7], 1, 0, &D_0000FFFF, 24.0f, 0);
     }
       return;
 
     case 6:
-      if (func_000A1F50(p[7]) == 0)
+      if (func_000A1F50(seq[7]) == 0)
     {
       D_00314C78 = 0;
-      p[1] = 5;
-      func_000A1D10(p[6], 2, 0, &D_0000FFFF, 24.0f, 0);
+      seq[1] = 5;
+      func_000A1D10(seq[6], 2, 0, &D_0000FFFF, 24.0f, 0);
     }
       return;
 
     case 7:
-      if (func_000A1F50(p[8]) == 0)
+      if (func_000A1F50(seq[8]) == 0)
     {
       D_00314C78 = 0;
       D_00314BB4 = 3;
@@ -454,13 +458,13 @@ void func_000BD440(int *p)
       return;
 
     case 8:
-      if (func_000A1F50(p[9]) == 0)
+      if (func_000A1F50(seq[9]) == 0)
     {
       D_00314BB4 = 3;
       done:
       D_00314BB0 = 0;
 
-      p[1] = 9;
+      seq[1] = 9;
       D_00314BC0[0] = 9;
       D_00314BF0 = 9;
       D_00314C20 = 9;
