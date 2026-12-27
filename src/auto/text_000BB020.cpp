@@ -196,6 +196,11 @@ void func_000BB480(int slot)
   return;
 }
 
+// Per-frame update of one entry in the per-entry arrays (0x1f0 bytes per entry):
+// moves the entry's node to its anchor, and while the game flag D_00314B28 is 1
+// counts down the entry's timer. At the end of the countdown it plays the
+// animation and a sound and re-arms the timer with a random delay; between
+// those, the animation is played at a lower speed.
 void _func_000BB700(int index)
 {
     int func_00110060(...), func_001105E0(...);
