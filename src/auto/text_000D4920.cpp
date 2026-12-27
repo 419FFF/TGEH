@@ -459,19 +459,22 @@ void func_000D5450(int param_1, float *param_2)
   param_2[1] = v[1] * (1.0f / v[2]) * sy * 480.0f;
 }
 
-void func_000D54E0(int p, int a, int b) {
+// Sets up the two talking heads for a scene: stores their starting states, loads each head's
+// scene object from the scene's base name plus ".brain" or ".pinky", and attaches the head to
+// its object's root bone.
+void func_000D54E0(int spec, int pinky_state, int brain_state) {
  int func_0009CBE0(...),func_00110300(...);
  TalkingHead *brain=(TalkingHead *)&D_0031B910;
  TalkingHead *pinky=(TalkingHead *)&D_0031B860;
  char name[256];
- brain->state=b;
- pinky->state=a;
- strcpy(name,*(char **)(p+12));
+ brain->state=brain_state;
+ pinky->state=pinky_state;
+ strcpy(name,*(char **)(spec+12));
  strcat(name,".brain");
  brain->object=(SceneObject *)func_0009CBE0(name);
  brain->bone=func_00110300(brain->object->root,&D_001D748C,24);
  AttachHead(brain,brain->object);
- strcpy(name,*(char **)(p+12));
+ strcpy(name,*(char **)(spec+12));
  strcat(name,".pinky");
  pinky->object=(SceneObject *)func_0009CBE0(name);
  pinky->bone=func_00110300(pinky->object->root,&D_001DAE3C,24);
