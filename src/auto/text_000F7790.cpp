@@ -31,6 +31,9 @@ static inline unsigned int find_000F7E60(int p)
   return i;
 }
 
+// Draws the frame of the current menu screen: a white full-screen background for states 2
+// and up, and for state 5 the two localized labels with their values and the two boxed rows
+// of the screen (the second row's position is worked out from the first's bottom edge).
 void _func_000F7790(void)
 {
     extern unsigned int D_003248E0, D_00324928, D_00313A74;
