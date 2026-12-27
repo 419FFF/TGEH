@@ -142,34 +142,36 @@ void func_00086EB0(void) {
     func_0011D0E0((int)&D_001D6C0C);
 }
 
-void Banner_InitMesh(int *p,int other) {
+// Builds the banner's cloth mesh: a 20-vertex grid with jittered positions, normals,
+// white vertex colours and UVs, then sets up the material on `material`.
+void Banner_InitMesh(int *mesh, int material) {
  int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
  float func_00131760(...),func_0012EA60(...);
  extern float D_001D27EC,D_001D5444,D_001D4270,D_001D2BB4,D_001D313C,D_001D2E24;
  unsigned int i; unsigned int j;
- *p=func_0011CD40(20,20,1,4,1);
+ *mesh=func_0011CD40(20,20,1,4,1);
  for(i=0;i<0xf0;i+=12) {
- *(float*)(*(int*)(*p+4)+i)=(double)func_00131760()-D_001D27EC;
- *(float*)(*(int*)(*p+4)+i+4)=(double)func_00131760()-D_001D27EC;
- *(float*)(*(int*)(*p+4)+i+8)=(double)func_00131760()-D_001D27EC;
- func_0012EA60((float*)(*(int*)(*p+4)+i));
- *(float*)(*(int*)(*p+4)+i)=(double)func_00131760()* *(float*)(*(int*)(*p+4)+i)*D_001D5444;
- *(float*)(*(int*)(*p+4)+i+4)=(double)func_00131760()* *(float*)(*(int*)(*p+4)+i+4)*D_001D4270;
- *(float*)(*(int*)(*p+4)+i+8)=(double)func_00131760()* *(float*)(*(int*)(*p+4)+i+8)*D_001D5444;
+ *(float*)(*(int*)(*mesh+4)+i)=(double)func_00131760()-D_001D27EC;
+ *(float*)(*(int*)(*mesh+4)+i+4)=(double)func_00131760()-D_001D27EC;
+ *(float*)(*(int*)(*mesh+4)+i+8)=(double)func_00131760()-D_001D27EC;
+ func_0012EA60((float*)(*(int*)(*mesh+4)+i));
+ *(float*)(*(int*)(*mesh+4)+i)=(double)func_00131760()* *(float*)(*(int*)(*mesh+4)+i)*D_001D5444;
+ *(float*)(*(int*)(*mesh+4)+i+4)=(double)func_00131760()* *(float*)(*(int*)(*mesh+4)+i+4)*D_001D4270;
+ *(float*)(*(int*)(*mesh+4)+i+8)=(double)func_00131760()* *(float*)(*(int*)(*mesh+4)+i+8)*D_001D5444;
  }
  for(j=0;j<20;j++) {
- (*(float**)(*p+12))[j*3]=(float)-((double)(*(float**)(*p+4))[j*3]*D_001D2BB4);
- (*(int**)(*p+12))[j*3+1]=0x3f800000;
- (*(float**)(*p+12))[j*3+2]=(float)-((double)(*(float**)(*p+4))[j*3+2]*D_001D2BB4);
+ (*(float**)(*mesh+12))[j*3]=(float)-((double)(*(float**)(*mesh+4))[j*3]*D_001D2BB4);
+ (*(int**)(*mesh+12))[j*3+1]=0x3f800000;
+ (*(float**)(*mesh+12))[j*3+2]=(float)-((double)(*(float**)(*mesh+4))[j*3+2]*D_001D2BB4);
  }
- *(int*)(*(int*)(*p+20))=0x3f800000;*(int*)(*(int*)(*p+20)+4)=0x3f800000;*(int*)(*(int*)(*p+20)+8)=0x3f800000;*(int*)(*(int*)(*p+20)+12)=0x3f800000;
+ *(int*)(*(int*)(*mesh+20))=0x3f800000;*(int*)(*(int*)(*mesh+20)+4)=0x3f800000;*(int*)(*(int*)(*mesh+20)+8)=0x3f800000;*(int*)(*(int*)(*mesh+20)+12)=0x3f800000;
  for(i=0;i<32;i+=8) {
- *(float*)(*(int*)(*p+28)+i)=(double)func_00131760()*D_001D313C+D_001D2E24;
- *(int*)(*(int*)(*p+28)+i+4)=*(int*)(*(int*)(*p+28)+i);
+ *(float*)(*(int*)(*mesh+28)+i)=(double)func_00131760()*D_001D313C+D_001D2E24;
+ *(int*)(*(int*)(*mesh+28)+i+4)=*(int*)(*(int*)(*mesh+28)+i);
  }
- *(int*)(*(int*)(*p+36))=0;*(int*)(*(int*)(*p+36)+4)=0;*(int*)(*(int*)(*p+36)+8)=0x3f800000;*(int*)(*(int*)(*p+36)+12)=0x3f800000;
- func_0011CDF0(other);func_0011CE10(other,0);func_0011CE20(other,0);
- func_0011CE30(other,0x43200000,0x43200000);func_0011CE50(other,0,0xbe800000,0xbe800000,0);func_0011CF30(other,0xc2c80000,0xc2c80000);func_0011CFC0(other,0x420c0000);
+ *(int*)(*(int*)(*mesh+36))=0;*(int*)(*(int*)(*mesh+36)+4)=0;*(int*)(*(int*)(*mesh+36)+8)=0x3f800000;*(int*)(*(int*)(*mesh+36)+12)=0x3f800000;
+ func_0011CDF0(material);func_0011CE10(material,0);func_0011CE20(material,0);
+ func_0011CE30(material,0x43200000,0x43200000);func_0011CE50(material,0,0xbe800000,0xbe800000,0);func_0011CF30(material,0xc2c80000,0xc2c80000);func_0011CFC0(material,0x420c0000);
 }
 
 void _func_000872B0(void)
