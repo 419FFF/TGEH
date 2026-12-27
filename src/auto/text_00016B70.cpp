@@ -648,7 +648,11 @@ void enemy_ai_update(int enemy)
 
 void func_00017FB0(int param_1) { int func_000487A0(...),func_000A1C00(...),heap_free(...); extern undefined4 D_00307D10; int p=*(int*)(param_1+0x110); func_000487A0(D_00307D10,*(undefined4*)(p+0x6c));func_000A1C00(*(undefined4*)(p+0x25c));func_000A1C00(*(undefined4*)(p+0x258));heap_free(p); }
 
-void func_00017FF0(int param_1)
+/* Sets up an object's combat state: a 0x4c-byte block at object+0x110 that holds the
+   spawn position (the target's, or the object's own), the attack damage and the
+   animation and hit-back ids. Also records the spike objects in the global list the
+   first time any object sets up combat. */
+void _func_00017FF0(int object)
 {
   int func_00116A90(...);
   int object_get_property(...);
@@ -669,13 +673,13 @@ void func_00017FF0(int param_1)
   int state;
   int target;
   int *position;
-  float *mode;
+  float *attack_damage;
   __declspec(align(16)) float matrix[16];
 
   state = func_00116A90(0x4c, 1, 1);
-  *(int *)(param_1 + 0x110) = state;
-  *(int *)(state + 4) = object_get_property(param_1, &D_001D2C4C, 0);
-  target = func_0009CD40(param_1, &D_001D2C3C);
+  *(int *)(object + 0x110) = state;
+  *(int *)(state + 4) = object_get_property(object, &D_001D2C4C, 0);
+  target = func_0009CD40(object, &D_001D2C3C);
   if (target) {
     *(int *)(state + 0x18) = *(int *)(target + 0x54);
     *(int *)(state + 0x1c) = *(int *)(target + 0x58);
@@ -685,24 +689,24 @@ void func_00017FF0(int param_1)
     *(float *)(state + 0x1c) = 600.0f;
     *(float *)(state + 0x20) = 200.0f;
   }
-  position = (int *)object_get_property(param_1, &D_001D2940, 0);
+  position = (int *)object_get_property(object, &D_001D2940, 0);
   if (position) {
     *(int *)(state + 0x18) = position[0];
     *(int *)(state + 0x1c) = position[1];
     *(int *)(state + 0x20) = position[2];
   }
-  mode = (float *)object_get_property(param_1, &D_001D2878, 0);
-  if (mode)
-    *(char *)(state + 0x48) = (unsigned int)*mode;
+  attack_damage = (float *)object_get_property(object, &D_001D2878, 0);
+  if (attack_damage)
+    *(char *)(state + 0x48) = (unsigned int)*attack_damage;
   else
     *(char *)(state + 0x48) = 1;
   *(int *)(state + 0x28) = 0;
-  func_00110060(*(int *)(param_1 + 0x2c), matrix);
+  func_00110060(*(int *)(object + 0x2c), matrix);
   *(float *)(state + 0x2c) = angle_from_xz(matrix[8], matrix[10]);
-  func_00045A60(param_1);
-  *(int *)(state + 8) = func_000A1BB0(param_1, &D_001D2C2C);
-  *(int *)(state + 0x10) = func_000A1BB0(param_1, &D_001D2C1C);
-  *(int *)(state + 0xc) = func_000A1BB0(param_1, &D_001D2C10);
+  func_00045A60(object);
+  *(int *)(state + 8) = func_000A1BB0(object, &D_001D2C2C);
+  *(int *)(state + 0x10) = func_000A1BB0(object, &D_001D2C1C);
+  *(int *)(state + 0xc) = func_000A1BB0(object, &D_001D2C10);
   func_00131990(&D_001D29C7);
   if (D_002EB5B0 == 0) {
     for (unsigned int i = 0; i < D_003104B4; i++) {
@@ -715,7 +719,7 @@ void func_00017FF0(int param_1)
     }
   }
   D_002EB5B8++;
-  *(int *)(state + 0x14) = object_get_property(param_1, &D_001D28FC, 2);
+  *(int *)(state + 0x14) = object_get_property(object, &D_001D28FC, 2);
 }
 
 undefined4 func_000181C0(void)
