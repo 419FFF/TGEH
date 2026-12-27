@@ -196,18 +196,16 @@ unsigned int _func_00127CA0(unsigned int *p)
 // the new depth into a freshly allocated buffer. The old buffer is freed.
 void func_00127D60(unsigned *surface, PixelFormat127D60 format)
 {
-  unsigned get_pixel_count(unsigned *);
-  void *alloc_zeroed(unsigned, int, int);
   void heap_free(void *);
   if (surface[7] == format.a && surface[1] == format.r && surface[3] == format.g && surface[5] == format.b && surface[0] == format.flags)
     return;
   PixelFormat127D60 old;
   memcpy(&old, surface, 36);
   unsigned char *old_pixels = (unsigned char *)surface[12];
-  unsigned pixel_count = get_pixel_count(surface);
+  unsigned pixel_count = _func_00127C50(surface);
   unsigned new_bytes = format.Bytes();
   unsigned old_bytes = old.Bytes();
-  surface[12] = (unsigned)alloc_zeroed(new_bytes * pixel_count, 1, 1);
+  surface[12] = (unsigned)_func_00116A90(new_bytes * pixel_count, 1, 1);  // allocates zeroed memory
   unsigned char *dst = (unsigned char *)surface[12];
   unsigned char *src = old_pixels;
   unsigned pixel;

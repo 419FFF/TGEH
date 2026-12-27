@@ -1128,7 +1128,7 @@ int func_0008F620(int param_1, int p2, int p3, int p4, int p5, int p6, int p7, i
 void _func_0008F740(int value)
 {
     extern int _D_0033116C;
-    _D_0033116C = (value == 0) ? 0 : 0x8f620;
+    _D_0033116C = (value == 0) ? 0 : (int)&func_0008F620;
 }
 
 void func_0008F760(void)
