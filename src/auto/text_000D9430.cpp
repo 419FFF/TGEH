@@ -283,6 +283,10 @@ void __cdecl _func_000DA0A0(void) { extern int _D_0031E514; extern char _D_001DB
 
 static float D_0031E6B4;
 
+/* Ping-pongs the animation of the object at _D_0031B864 between its first and last frames
+   while the mode is 0x21: the accumulator D_0031E6B4 moves with the frame speed, and each time
+   it passes +1 or -1 the frame steps once (wrapping at the ends of the range) and the bounce
+   sound plays. */
 void __cdecl _func_000DA100(void)
 {
     extern int _D_0031E514, _D_0031B864, _D_0031B900;
@@ -293,29 +297,29 @@ void __cdecl _func_000DA100(void)
     extern void __cdecl _func_000A22B0(int, int, int, int, int, float);
     extern int __cdecl sound_find(int, void *);
     extern void __cdecl sound_play(int, int);
-    int g = _D_0031E514;
-    int anim;
-    int target;
+    int game = _D_0031E514;
+    int anim_info;
+    int frame_index;
     float frame;
 
     if (_D_0031B900 == 0x21) {
-        anim = _func_0009C7A0(_D_0031B864, &_D_001DB370, 0);
+        anim_info = _func_0009C7A0(_D_0031B864, &_D_001DB370, 0);
         frame = _func_000A2310(_D_0031B864 + 100);
-        D_0031E6B4 += *(float *)(g + 0x918) * 5.0f;
+        D_0031E6B4 += *(float *)(game + 0x918) * 5.0f;
         if (D_0031E6B4 >= 1.0f) {
             frame += 1.0f;
             if (frame > _D_0031B8F0[1])
                 frame = (float)_D_0031B8F0[0];
-            target = (int)frame;
-            _func_000A22B0(_D_0031B864 + 100, 1, target, target, *(int *)(anim + 8), 0.2f);
+            frame_index = (int)frame;
+            _func_000A22B0(_D_0031B864 + 100, 1, frame_index, frame_index, *(int *)(anim_info + 8), 0.2f);
             D_0031E6B4 = 0.0f;
             sound_play(sound_find(*(int *)(_D_0031E514 + 0x10), &_D_001DB360), 0);
         } else if (D_0031E6B4 <= -1.0f) {
             frame -= 1.0f;
             if (frame < _D_0031B8F0[0])
                 frame = (float)_D_0031B8F0[1];
-            target = (int)frame;
-            _func_000A22B0(_D_0031B864 + 100, 1, target, target, *(int *)(anim + 8), 0.2f);
+            frame_index = (int)frame;
+            _func_000A22B0(_D_0031B864 + 100, 1, frame_index, frame_index, *(int *)(anim_info + 8), 0.2f);
             D_0031E6B4 = 0.0f;
             sound_play(sound_find(*(int *)(_D_0031E514 + 0x10), &_D_001DB360), 0);
         }
