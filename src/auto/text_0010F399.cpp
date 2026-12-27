@@ -6,6 +6,8 @@ struct CopyBlock { unsigned int word[16]; };
 
 #pragma optimize("y", off)
 #pragma optimize("s", on)
+// Inverts the 4x4 column-major matrix m into out (16 floats) by cofactors, and stores its determinant
+// in *pdet when pdet is not null. Returns 0 and leaves out alone when the matrix is singular.
 float *__stdcall func_0010F399(float *out, float *pdet, float *m)
 {
   int func_0013FA6B(...);
