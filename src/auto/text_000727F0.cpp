@@ -386,29 +386,31 @@ static __forceinline void BeginVertex(float x, float y)
   g_vertex_z = 0.0f;
 }
 
-static __declspec(noinline) void func_00073450(float *a, float *b, int color, int *u, int *v)
+/* Emits one textured quad as two triangles (six vertices, the middle two repeated):
+   corners lo/hi in screen space, uv[0]/uv[1] as the u and v ranges. */
+static __declspec(noinline) void func_00073450(float *lo, float *hi, int color, int *uv_u, int *uv_v)
 {
   void func_00137A60(int);
   void func_00137A90(int, int);
 
-  BeginVertex(a[0], a[1]);
+  BeginVertex(lo[0], lo[1]);
   func_00137A60(color);
-  func_00137A90(u[0], v[0]);
-  BeginVertex(b[0], a[1]);
+  func_00137A90(uv_u[0], uv_v[0]);
+  BeginVertex(hi[0], lo[1]);
   func_00137A60(color);
-  func_00137A90(u[1], v[0]);
-  BeginVertex(b[0], b[1]);
+  func_00137A90(uv_u[1], uv_v[0]);
+  BeginVertex(hi[0], hi[1]);
   func_00137A60(color);
-  func_00137A90(u[1], v[1]);
-  BeginVertex(b[0], b[1]);
+  func_00137A90(uv_u[1], uv_v[1]);
+  BeginVertex(hi[0], hi[1]);
   func_00137A60(color);
-  func_00137A90(u[1], v[1]);
-  BeginVertex(a[0], b[1]);
+  func_00137A90(uv_u[1], uv_v[1]);
+  BeginVertex(lo[0], hi[1]);
   func_00137A60(color);
-  func_00137A90(u[0], v[1]);
-  BeginVertex(a[0], a[1]);
+  func_00137A90(uv_u[0], uv_v[1]);
+  BeginVertex(lo[0], lo[1]);
   func_00137A60(color);
-  func_00137A90(u[0], v[0]);
+  func_00137A90(uv_u[0], uv_v[0]);
 }
 
 /* Draws one glyph quad, or hands it to the pending callback when a selected entry is being drawn. */
