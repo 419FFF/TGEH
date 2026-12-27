@@ -233,76 +233,79 @@ void _func_000BDF50(int *p1, float *p2)
   }
 }
 
+/* Per-frame update of the beam tunnel: ages the particles in the list (each one that has
+   gone past its life is replaced by the last one), then, while the trail is in use, shifts
+   the trail's history of 16 values one step and fades the head toward 1.0. */
 void __cdecl _func_000BE0C0(void)
 {
     extern float *_D_00314E54;
     extern Part *_D_00314E58;
     extern int _D_00314DB8;
     extern float float_1_0, _D_001D9790, _D_001D333C, float_0_1, float_0_0;
-    float *p = _D_00314E54;
-    if (p) {
-        int i = 0;
-        int cnt = _D_00314DB8;
-        if (cnt > 0) {
-            Part *e = _D_00314E58;
-            Part *end = e + cnt;
+    float *trail = _D_00314E54;
+    if (trail) {
+        int idx = 0;
+        int count = _D_00314DB8;
+        if (count > 0) {
+            Part *part = _D_00314E58;
+            Part *last = part + count;
             do {
-                float v = e->f[6] + 0.4f;
-                *(int *)&e->f[7] = *(int *)&e->f[6];
-                e->f[6] = v;
-                if (v > float_1_0)
-                    e->f[6] = 1.0f;
-                if (e->f[7] > _D_001D9790) {
-                    end--;
-                    *e = *end;
-                    cnt--;
-                    i--;
-                    e--;
+                float life = part->f[6] + 0.4f;
+                *(int *)&part->f[7] = *(int *)&part->f[6];
+                part->f[6] = life;
+                if (life > float_1_0)
+                    part->f[6] = 1.0f;
+                if (part->f[7] > _D_001D9790) {
+                    last--;
+                    *part = *last;
+                    count--;
+                    idx--;
+                    part--;
                 }
-                i++;
-                e++;
-            } while (i < cnt);
-            _D_00314DB8 = cnt;
+                idx++;
+                part++;
+            } while (idx < count);
+            _D_00314DB8 = count;
         }
-        if (p[0] > _D_001D333C) {
-            float v = p[0] - float_0_1;
-            p[1] = p[0];
-            p[0x10] = p[2];
-            p[0] = v;
-            v = p[2] - float_0_1;
-            p[2] = v;
+        if (trail[0] > _D_001D333C) {
+            float v = trail[0] - float_0_1;
+            trail[1] = trail[0];
+            trail[0x10] = trail[2];
+            trail[0] = v;
+            v = trail[2] - float_0_1;
+            trail[2] = v;
             if (v < float_0_0)
-                p[2] = 0.0f;
-            if (p[0x10] <= _D_001D333C) {
-                p[2] = 1.0f;
-                p[0x10] = 0.0f;
+                trail[2] = 0.0f;
+            if (trail[0x10] <= _D_001D333C) {
+                trail[2] = 1.0f;
+                trail[0x10] = 0.0f;
             }
-            p[0x1d] = p[0xf];
-            p[0xf] = p[0xe];
-            p[0x1c] = p[0xe];
-            p[0xe] = p[0xd];
-            p[0x1b] = p[0xd];
-            p[0xd] = p[0xc];
-            p[0x1a] = p[0xc];
-            p[0xc] = p[0xb];
-            p[0x19] = p[0xb];
-            p[0xb] = p[10];
-            p[0x18] = p[10];
-            p[10] = p[9];
-            p[0x17] = p[9];
-            p[9] = p[8];
-            p[0x16] = p[8];
-            p[8] = p[7];
-            float *q = p + 7;
-            int n = 5;
+            trail[0x1d] = trail[0xf];
+            trail[0xf] = trail[0xe];
+            trail[0x1c] = trail[0xe];
+            trail[0xe] = trail[0xd];
+            trail[0x1b] = trail[0xd];
+            trail[0xd] = trail[0xc];
+            trail[0x1a] = trail[0xc];
+            trail[0xc] = trail[0xb];
+            trail[0x19] = trail[0xb];
+            trail[0xb] = trail[10];
+            trail[0x18] = trail[10];
+            trail[10] = trail[9];
+            trail[0x17] = trail[9];
+            trail[9] = trail[8];
+            trail[0x16] = trail[8];
+            trail[8] = trail[7];
+            float *slot = trail + 7;
+            int shift = 5;
             do {
-                q[0xe] = q[0];
-                q[0] = q[-1];
-                q--;
-                n--;
-            } while (n != 0);
-            if (p[0] > float_1_0)
-                p[0] = 0.0f;
+                slot[0xe] = slot[0];
+                slot[0] = slot[-1];
+                slot--;
+                shift--;
+            } while (shift != 0);
+            if (trail[0] > float_1_0)
+                trail[0] = 0.0f;
         }
     }
 }
