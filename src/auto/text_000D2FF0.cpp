@@ -7,6 +7,8 @@ struct D3300Entry { int model; int object; char rest[0xcc]; char active; char pa
 struct D3300Body { int object; char rest[0xcc]; char active; char padding[11]; char complete; char tail[0x2f]; };
 struct D3300Slot { int model; D3300Body body; };
 
+/* Per-frame follow update: refreshes the tracked target position and steps the
+   two follower objects toward it, using the chase mode chosen in D_0031B900. */
 void _func_000D2FF0(void)
 {
     extern Position2FF0 D_0031B8F4, D_0031B8A0, D_0031AD40, D_0031AD90;
@@ -17,30 +19,30 @@ void _func_000D2FF0(void)
     extern char _func_000D4FB0(void *, void *, float, float, int, float);
     extern void _func_000D50D0(void *, void *, int);
     extern void _func_000D51E0(void *, int);
-    Position2FF0 position;
-    float distance;
+    Position2FF0 target_pos;
+    float dist;
     char moved = 0;
 
-    _func_000D2F90((int *)&position);
-    distance = _func_0012E780(&position, &D_0031B8F4);
+    _func_000D2F90((int *)&target_pos);
+    dist = _func_0012E780(&target_pos, &D_0031B8F4);
     switch (D_0031B900) {
     case 3:
-        moved = _func_000D4FB0(&D_0031B860, &D_001DAC20, distance, 5.0f, 1, 0.2f);
-        _func_000D4FB0(&D_0031B910, &D_001DABE8, distance, 5.0f, 1, 0.2f);
+        moved = _func_000D4FB0(&D_0031B860, &D_001DAC20, dist, 5.0f, 1, 0.2f);
+        _func_000D4FB0(&D_0031B910, &D_001DABE8, dist, 5.0f, 1, 0.2f);
         break;
     case 2:
-        moved = _func_000D4FB0(&D_0031B860, &D_001DAC04, distance, 8.0f, 1, 0.2f);
-        _func_000D4FB0(&D_0031B910, &D_001DABE8, distance, 5.0f, 1, 0.2f);
+        moved = _func_000D4FB0(&D_0031B860, &D_001DAC04, dist, 8.0f, 1, 0.2f);
+        _func_000D4FB0(&D_0031B910, &D_001DABE8, dist, 5.0f, 1, 0.2f);
         break;
     case 4:
-        distance = _func_0012E780(&D_0031AD40, &D_0031AD90);
-        moved = _func_000D4FB0(&D_0031B860, &D_001DABCC, distance, 10.0f, -1, 0.2f);
-        _func_000D4FB0(&D_0031B910, &D_001DABE8, distance, 5.0f, 1, 0.2f);
+        dist = _func_0012E780(&D_0031AD40, &D_0031AD90);
+        moved = _func_000D4FB0(&D_0031B860, &D_001DABCC, dist, 10.0f, -1, 0.2f);
+        _func_000D4FB0(&D_0031B910, &D_001DABE8, dist, 5.0f, 1, 0.2f);
         break;
     case 5:
-        distance = _func_0012E780(&D_0031AD40, &D_0031AD90);
-        moved = _func_000D4FB0(&D_0031B860, &D_001DABCC, distance, 10.0f, 1, 0.2f);
-        _func_000D4FB0(&D_0031B910, &D_001DABE8, distance, 5.0f, 1, 0.2f);
+        dist = _func_0012E780(&D_0031AD40, &D_0031AD90);
+        moved = _func_000D4FB0(&D_0031B860, &D_001DABCC, dist, 10.0f, 1, 0.2f);
+        _func_000D4FB0(&D_0031B910, &D_001DABE8, dist, 5.0f, 1, 0.2f);
         break;
     case 6:
         _func_000D50D0(&D_0031B860, &D_001D2968, 2);
@@ -51,10 +53,10 @@ void _func_000D2FF0(void)
         break;
     }
     if (moved) {
-        D_0031B8F4 = position;
+        D_0031B8F4 = target_pos;
         D_0031AD90 = D_0031AD40;
     }
-    D_0031B8A0 = position;
+    D_0031B8A0 = target_pos;
     _func_000D51E0(&D_0031B870, D_0031B864);
     _func_000D51E0(&D_0031B920, D_0031B914);
 }
