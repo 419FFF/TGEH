@@ -137,101 +137,106 @@ static __declspec(noinline) int func_0008C310(int type)
   return p;
 }
 
-char *func_0008C380(char *s)
+/* Creates a new object from the template src: allocates its entries (each with
+   a buffer of 0x28-byte records that are zeroed, then given a random blend of
+   the two template colours), copies its settings, and pushes it onto the
+   global list D_002FE0C4. Returns the new object. */
+char *func_0008C380(char *src)
 {
   extern char D_0000FF00;
   extern float float_1_0;
   int func_00116A90(...);
   float func_00131760(...);
-  char *d;
-  short sv;
+  char *obj;
+  short count;
   int i;
   int j;
   int k;
-  int off;
-  char *e;
-  char *g;
-  int *ip;
-  float t, r;
+  int entry_off;
+  char *entry;
+  char *buf;
+  int *words;
+  float frac, r;
 
-  d = (char *)func_0008C310(*(int *)(s + 0x24));
-  *(char **)(d + 0x1c) = (char *)func_00116A90(*(int *)(s + 0x18) * 0x28, 1, 1);
-  memset(*(void **)(d + 0x1c), 0, *(int *)(s + 0x18) * 0x28);
-  sv = *(short *)(s + 0x18);
-  *(short *)(d + 2) = sv;
+  obj = (char *)func_0008C310(*(int *)(src + 0x24));
+  *(char **)(obj + 0x1c) = (char *)func_00116A90(*(int *)(src + 0x18) * 0x28, 1, 1);
+  memset(*(void **)(obj + 0x1c), 0, *(int *)(src + 0x18) * 0x28);
+  count = *(short *)(src + 0x18);
+  *(short *)(obj + 2) = count;
   i = 0;
-  if (0 < sv) {
-    off = 0;
+  if (0 < count) {
+    entry_off = 0;
     do {
-      e = *(char **)(d + 0x1c) + off;
-      *(short *)d = *(short *)s;
-      g = (char *)func_00116A90(*(short *)d * 0x28, 1, 1);
-      *(char **)(e + 0x18) = g;
-      *(char *)(e + 4) = 0;
-      *(short *)e = 0;
-      if (g != 0) {
-        *(volatile int *)(e + 8) = 0;
-        *(volatile int *)(e + 0xc) = 0;
-        *(volatile int *)(e + 0x10) = 0;
-        g = *(char *volatile *)(e + 0x18);
+      entry = *(char **)(obj + 0x1c) + entry_off;
+      *(short *)obj = *(short *)src;
+      buf = (char *)func_00116A90(*(short *)obj * 0x28, 1, 1);
+      *(char **)(entry + 0x18) = buf;
+      *(char *)(entry + 4) = 0;
+      *(short *)entry = 0;
+      if (buf != 0) {
+        *(volatile int *)(entry + 8) = 0;
+        *(volatile int *)(entry + 0xc) = 0;
+        *(volatile int *)(entry + 0x10) = 0;
+        buf = *(char *volatile *)(entry + 0x18);
         j = 0;
-        if (0 < *(short *)d) {
-          ip = (int *)(g + 0x10);
+        if (0 < *(short *)obj) {
+          words = (int *)(buf + 0x10);
           do {
-            for (k = 0; k < 3; k++) ip[k - 2] = 0;
-            ip[1] = 0;
-            ip[2] = 0;
-            *g = 0;
+            for (k = 0; k < 3; k++) words[k - 2] = 0;
+            words[1] = 0;
+            words[2] = 0;
+            *buf = 0;
             j++;
             _ReadWriteBarrier();
-            g += 0x28;
-            ip += 10;
-          } while (j < *(short *)d);
+            buf += 0x28;
+            words += 10;
+          } while (j < *(short *)obj);
         }
+        /* random blend of the two template colours, one channel at a time */
         r = func_00131760();
-        t = float_1_0 - r;
-        *(unsigned char *)(e + 0x14) = (int)((double)(*(unsigned char *)(s + 0xa) * r) + *(unsigned char *)(s + 0xe) * t);
-        *(unsigned char *)(e + 0x15) = (int)((double)(*(unsigned char *)(s + 9) * r) + *(unsigned char *)(s + 0xd) * t);
-        *(unsigned char *)(e + 0x16) = (int)((double)((*(unsigned int *)(s + 8) & 0xff) * r) + (*(unsigned int *)(s + 0xc) & 0xff) * t);
-        g = *(char *volatile *)(e + 0x18);
+        frac = float_1_0 - r;
+        *(unsigned char *)(entry + 0x14) = (int)((double)(*(unsigned char *)(src + 0xa) * r) + *(unsigned char *)(src + 0xe) * frac);
+        *(unsigned char *)(entry + 0x15) = (int)((double)(*(unsigned char *)(src + 9) * r) + *(unsigned char *)(src + 0xd) * frac);
+        *(unsigned char *)(entry + 0x16) = (int)((double)((*(unsigned int *)(src + 8) & 0xff) * r) + (*(unsigned int *)(src + 0xc) & 0xff) * frac);
+        buf = *(char *volatile *)(entry + 0x18);
         k = 0;
-        if (0 < *(short *)d) {
-          ip = (int *)(g + 4);
+        if (0 < *(short *)obj) {
+          words = (int *)(buf + 4);
           do {
-            *ip = ((((int)&D_0000FF00 + *(unsigned char *)(e + 0x14)) << 8) + *(unsigned char *)(e + 0x15)) * 0x100 + *(unsigned char *)(e + 0x16);
+            *words = ((((int)&D_0000FF00 + *(unsigned char *)(entry + 0x14)) << 8) + *(unsigned char *)(entry + 0x15)) * 0x100 + *(unsigned char *)(entry + 0x16);
             k++;
-            ip += 10;
-          } while (k < *(short *)d);
+            words += 10;
+          } while (k < *(short *)obj);
         }
-        *(int *)(e + 0x1c) = 0;
+        *(int *)(entry + 0x1c) = 0;
       }
       i++;
-      off += 0x28;
-    } while (i < *(short *)(d + 2));
+      entry_off += 0x28;
+    } while (i < *(short *)(obj + 2));
   }
-  *(char *)(d + 0x24) = s[0x1e];
-  *(int *)(d + 4) = *(int *)(s + 4);
-  *(char *)(d + 0x20) = s[0x1d];
-  *(char *)(d + 0x25) = s[0x1f];
-  *(int *)(d + 8) = *(int *)(s + 0x10);
-  *(char *)(d + 0x26) = s[0x20];
-  *(char *)(d + 0x27) = s[0x21];
-  *(int *)(d + 0x14) = *(int *)(s + 0x14);
-  *(char *)(d + 0x21) = s[0x1c];
-  *(int *)(d + 0xc) = 0;
-  *(int *)(d + 0x10) = 0;
+  *(char *)(obj + 0x24) = src[0x1e];
+  *(int *)(obj + 4) = *(int *)(src + 4);
+  *(char *)(obj + 0x20) = src[0x1d];
+  *(char *)(obj + 0x25) = src[0x1f];
+  *(int *)(obj + 8) = *(int *)(src + 0x10);
+  *(char *)(obj + 0x26) = src[0x20];
+  *(char *)(obj + 0x27) = src[0x21];
+  *(int *)(obj + 0x14) = *(int *)(src + 0x14);
+  *(char *)(obj + 0x21) = src[0x1c];
+  *(int *)(obj + 0xc) = 0;
+  *(int *)(obj + 0x10) = 0;
   if (D_002FE0C4 == 0) {
-    int *n = (int *)func_00116A90(8, 1, 1);
-    n[1] = 0;
-    n[0] = (int)d;
-    D_002FE0C4 = (int)n;
+    int *node = (int *)func_00116A90(8, 1, 1);
+    node[1] = 0;
+    node[0] = (int)obj;
+    D_002FE0C4 = (int)node;
   } else {
-    int *n = (int *)func_00116A90(8, 1, 1);
-    n[1] = D_002FE0C4;
-    n[0] = (int)d;
-    D_002FE0C4 = (int)n;
+    int *node = (int *)func_00116A90(8, 1, 1);
+    node[1] = D_002FE0C4;
+    node[0] = (int)obj;
+    D_002FE0C4 = (int)node;
   }
-  return d;
+  return obj;
 }
 
 extern "C" void _ReadWriteBarrier(void);
