@@ -562107,6 +562107,7 @@
   "D_002F7714": "keyframe_flag",
   "D_002F7720": "keyframe_target",
   "D_002F7730": "keyframe_node",
+  "D_002FA2EC": "mode_current",
   "D_00302E20": "marks",
   "D_00304144": "mark_count",
   "D_00304200": "effect_slots",

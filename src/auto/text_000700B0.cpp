@@ -190,17 +190,17 @@ void func_00070560(int param_1)
   D_002FA2D4 = D_002FA2E8;
 }
 
-int func_000705A0(void) { extern int D_002FA2EC; switch (D_002FA2EC) { case 1: return 2; case 2: return 1; } return 1; }
+int func_000705A0(void) { extern int mode_current; switch (mode_current) { case 1: return 2; case 2: return 1; } return 1; }
 
 void func_000705C0(void) {
     int func_00116780(...); int func_0011FDF0(...); int func_000688D0(...); int func_00131780(...); int func_001016A0(...); int func_001033B0(...);
-    extern int D_002FA2EC, D_001E3EF8, D_002FA2F4, D_002FA2E8, D_002FA304;
+    extern int mode_current, D_001E3EF8, D_002FA2F4, D_002FA2E8, D_002FA304;
     extern float D_002FA2D0, D_002FA308, D_002FA2FC, D_002FA2F8;
     extern int D_002FA2E4, D_002FA300, D_002FA2D8, D_002FA2DC, D_002FA2E0, D_002FA30C;
     extern char D_001D29C7, D_001D5CC4, D_001D5CB8, D_001D5CAC, D_001D5CA0;
     func_00116780(1);
     D_002FA2D0 = 0.0;
-    if (D_002FA2EC != 3) D_002FA2EC = 0;
+    if (mode_current != 3) mode_current = 0;
     D_002FA2F4 = 1;
     D_002FA2E8 = 0x3f800000;
     D_002FA304 = 0x3f000000;
@@ -222,7 +222,7 @@ void func_000705C0(void) {
 
 void func_000706B0(int p) { extern int D_002FA30C,D_002FA2F8,D_002FA300,D_002FA2E4; extern int D_002FA2D8[3]; if(!D_002FA30C)return; switch(p){case 1:func_00103440(D_002FA2E4,0);break;case 2:func_00103440(D_002FA300,0);return;case 3:func_00103440(D_002FA2D8[D_002FA2F8],0);if(++D_002FA2F8==3){D_002FA2F8=0;return;}break;}}
 
-void func_00070720(void) { extern int D_002FA2EC,D_002FA2E4,D_002FA300,D_002FA2D8,D_002FA2DC,D_002FA2E0,D_002FA30C; extern int D_001E3F04; extern char D_001D29C7,D_001D5CDC; int (*callback)(void); func_00136450(); callback=*(int (**)(void))((char*)&D_001E3F04+D_002FA2EC*16); if(callback)callback();func_00103400(D_002FA2E4);func_00103400(D_002FA300);func_00103400(D_002FA2D8);func_00103400(D_002FA2DC);func_00103400(D_002FA2E0);func_00100E50();D_002FA30C=0;func_001317D0(&D_001D29C7);func_000688D0(1,&D_001D5CDC,0x19c);func_001167C0(); }
+void func_00070720(void) { extern int mode_current,D_002FA2E4,D_002FA300,D_002FA2D8,D_002FA2DC,D_002FA2E0,D_002FA30C; extern int D_001E3F04; extern char D_001D29C7,D_001D5CDC; int (*callback)(void); func_00136450(); callback=*(int (**)(void))((char*)&D_001E3F04+mode_current*16); if(callback)callback();func_00103400(D_002FA2E4);func_00103400(D_002FA300);func_00103400(D_002FA2D8);func_00103400(D_002FA2DC);func_00103400(D_002FA2E0);func_00100E50();D_002FA30C=0;func_001317D0(&D_001D29C7);func_000688D0(1,&D_001D5CDC,0x19c);func_001167C0(); }
 
 extern int D_002FA310;
 int func_000707B0(unsigned char flags)
@@ -275,7 +275,7 @@ void mode_frame_update()
 {
   extern ModeCallbacks D_001E3F00[];
   extern int D_00313B60;
-  extern int D_002FA2EC;
+  extern int mode_current;
   extern int D_00313B00;
   extern int D_00313B54;
   extern int D_002FA2F0;
@@ -327,7 +327,7 @@ void mode_frame_update()
   func_0012F120(matrix);
   func_00136480(D_00313B60, matrix);
   func_001364D0(matrix);
-  void (*draw)() = D_001E3F00[D_002FA2EC].draw;
+  void (*draw)() = D_001E3F00[mode_current].draw;
   if (draw)
   {
     draw();
@@ -362,7 +362,7 @@ void mode_frame_update()
           {
             D_002FA2FC = 0.94f;
           }
-          if ((D_002FA2F0 && (D_002FA308 > D_001D5D00)) && (D_002FA2EC == 1))
+          if ((D_002FA2F0 && (D_002FA308 > D_001D5D00)) && (mode_current == 1))
           {
             D_002FA2F4 = 2;
             float step = D_001D27B0 / D_001E3EF8;
@@ -377,11 +377,11 @@ void mode_frame_update()
         D_002FA2FC = 0.0f;
         D_002FA308 = 0.0f;
       }
-      if (D_002FA2EC != D_002FA2F4)
+      if (mode_current != D_002FA2F4)
       {
         if (D_002FA2E8 >= D_001D27B0)
         {
-          void (*exit)() = D_001E3F00[D_002FA2EC].exit;
+          void (*exit)() = D_001E3F00[mode_current].exit;
           if (exit)
           {
             exit();
@@ -391,11 +391,11 @@ void mode_frame_update()
           {
             enter();
           }
-          if (D_002FA2EC == 3)
+          if (mode_current == 3)
           {
             func_00109650();
           }
-          D_002FA2EC = D_002FA2F4;
+          mode_current = D_002FA2F4;
           D_002FA2FC = 0.0f;
           D_002FA308 = 0.0f;
           float step = (D_001D27B0 / D_001E3EF8) * D_001D3324;
@@ -405,7 +405,7 @@ void mode_frame_update()
       }
       else
       {
-        void (*update)() = D_001E3F00[D_002FA2EC].update;
+        void (*update)() = D_001E3F00[mode_current].update;
         if (update)
         {
           update();
@@ -432,13 +432,13 @@ void mode_frame_update()
 #pragma optimize("", on)
 
 void func_00070D50(int a0) {
-    extern int D_002FA2EC;
-    D_002FA2EC = a0;
+    extern int mode_current;
+    mode_current = a0;
 }
 
 int func_00070D60(void) {
-    extern int D_002FA2EC;
-    return D_002FA2EC;
+    extern int mode_current;
+    return mode_current;
 }
 
 void func_00070D70(char c, float *p2, float *p3, int p4, int *p5, int *p6)
