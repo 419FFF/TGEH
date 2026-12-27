@@ -332,6 +332,10 @@ void func_00063C60(void) {
     D_002F7315 = 0;
 }
 
+// Samples the ground height under the camera at four points around the view and
+// updates the stored ground state. Each object in the scene list whose parent is
+// not a flagged object is raycast up and down from the sample point; the hits set
+// the ground flag and offset. Finally the saved state is copied out if it changed.
 void _func_00063C70(void)
 {
   struct Vector { float x, y, z, w; };
