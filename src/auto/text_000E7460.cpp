@@ -47,6 +47,10 @@ static __forceinline void approachAngle(float& angle, float desired, char& done)
     if (desired != angle) done = 0;
 }
 
+// Turns an actor's head joint toward the player: works out the yaw and pitch from the joint
+// to the player, eases the two angles toward them (clamped to +-70 degrees) and rotates the
+// joint with them. Clears the done flag while still moving; when not tracking, it eases
+// back to straight ahead and sets the joint back.
 void func_000E7460(char* actor, char track)
 {
     extern char D_00323E40, D_001DC4A8;
