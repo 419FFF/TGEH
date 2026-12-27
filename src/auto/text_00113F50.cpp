@@ -95,11 +95,15 @@ void func_00117130(void);
 
 #pragma optimize("y", on)
 
-void anim_blend_skin_matrices(unsigned int *p1, int *p2, unsigned int p3, int **p4, int *p5, float p6, char *p7, char *p8, float *p9)
+// Blends the animation layers for one model into a skin matrix per bone. Each bone takes its pose
+// from the layer that drives it (or blends the two layers), otherwise from the model's rest set
+// bone_sets[packed_set + bone]. Bones are then posed in order, and each bone's final matrix is
+// written to skin_out as 3x4 floats (12 per bone).
+void anim_blend_skin_matrices(unsigned int *model_ptr, int *bone_sets, unsigned int packed_set, int **layer_bones, int *layers_ptr, float blend, char *bone_mask, char *mask_out, float *skin_out)
 {
     void func_0012FA20(float *, float *, float, float *, float);
-    AnimModel *model = (AnimModel *)p1;
-    AnimLayer *layers = (AnimLayer *)p5;
+    AnimModel *model = (AnimModel *)model_ptr;
+    AnimLayer *layers = (AnimLayer *)layers_ptr;
     AnimMatrix result;
     AnimMatrix local;
     AnimMatrix world[64];
@@ -112,51 +116,51 @@ void anim_blend_skin_matrices(unsigned int *p1, int *p2, unsigned int p3, int **
     AnimMatrix blendA;
     AnimMatrix blendB;
     unsigned int i;
-    unsigned int set = (p3 >> 8) * model->boneCount;
-    p3 &= 0xff;
+    unsigned int set = (packed_set >> 8) * model->boneCount;
+    packed_set &= 0xff;
     for (i = 0; i < model->boneCount; i++) {
         unsigned char bone = model->boneOrder[i];
         int parent = model->bones[bone].parent;
         unsigned char mask = 0;
-        if (p4[0] != 0 && ((int *)p4[0])[bone] != 0) mask = 1;
-        if (p4[1] != 0 && ((int *)p4[1])[bone] != 0) mask |= 2;
+        if (layer_bones[0] != 0 && ((int *)layer_bones[0])[bone] != 0) mask = 1;
+        if (layer_bones[1] != 0 && ((int *)layer_bones[1])[bone] != 0) mask |= 2;
         switch (mask) {
         case 0:
-            func_0012AE40(p2[set + bone], p3, &result);
+            func_0012AE40(bone_sets[set + bone], packed_set, &result);
             break;
         case 1:
         case 2:
             mask--;
-            func_0012AE40(((int **)p4)[mask][bone], layers[mask].frame, &pose);
-            func_0012AE40(((int **)p4)[mask][bone], layers[mask].nextFrame, &nextPose);
+            func_0012AE40(((int **)layer_bones)[mask][bone], layers[mask].frame, &pose);
+            func_0012AE40(((int **)layer_bones)[mask][bone], layers[mask].nextFrame, &nextPose);
             if (animWeight(layers[mask]) > D_001D3340) {
                 func_0012FA20(result.m[0], pose.m[0], layers[mask].weight, nextPose.m[0], layers[mask].nextWeight);
             } else {
                 func_0012FA20(temp.m[0], pose.m[0], layers[mask].weight, nextPose.m[0], layers[mask].nextWeight);
-                func_0012AE40(p2[set + bone], p3, &pose);
+                func_0012AE40(bone_sets[set + bone], packed_set, &pose);
                 func_0012FA20(result.m[0], temp.m[0], 1.0f, pose.m[0], D_001D27B0 - animWeight(layers[mask]));
             }
             break;
         case 3:
-            func_0012AE40(((int **)p4)[0][bone], layers[0].frame, &poseA);
-            func_0012AE40(((int **)p4)[0][bone], layers[0].nextFrame, &poseB);
+            func_0012AE40(((int **)layer_bones)[0][bone], layers[0].frame, &poseA);
+            func_0012AE40(((int **)layer_bones)[0][bone], layers[0].nextFrame, &poseB);
             if (layers[0].weight + layers[0].nextWeight > D_001D3340) {
                 func_0012FA20(blendA.m[0], poseA.m[0], layers[0].weight, poseB.m[0], layers[0].nextWeight);
             } else {
                 func_0012FA20(temp2.m[0], poseA.m[0], layers[0].weight, poseB.m[0], layers[0].nextWeight);
-                func_0012AE40(p2[set + bone], p3, &poseA);
+                func_0012AE40(bone_sets[set + bone], packed_set, &poseA);
                 func_0012FA20(blendA.m[0], temp2.m[0], 1.0f, poseA.m[0], D_001D27B0 - (layers[0].weight + layers[0].nextWeight));
             }
-            func_0012AE40(((int **)p4)[1][bone], layers[1].frame, &poseA);
-            func_0012AE40(((int **)p4)[1][bone], layers[1].nextFrame, &poseB);
+            func_0012AE40(((int **)layer_bones)[1][bone], layers[1].frame, &poseA);
+            func_0012AE40(((int **)layer_bones)[1][bone], layers[1].nextFrame, &poseB);
             if (animWeight(layers[1]) > D_001D3340) {
                 func_0012FA20(blendB.m[0], poseA.m[0], layers[1].weight, poseB.m[0], layers[1].nextWeight);
             } else {
                 func_0012FA20(temp2.m[0], poseA.m[0], layers[1].weight, poseB.m[0], layers[1].nextWeight);
-                func_0012AE40(p2[set + bone], p3, &poseA);
+                func_0012AE40(bone_sets[set + bone], packed_set, &poseA);
                 func_0012FA20(blendB.m[0], temp2.m[0], 1.0f, poseA.m[0], D_001D27B0 - animWeight(layers[1]));
             }
-            func_0012FA20(result.m[0], blendA.m[0], p6, blendB.m[0], D_001D27B0 - p6);
+            func_0012FA20(result.m[0], blendA.m[0], blend, blendB.m[0], D_001D27B0 - blend);
             break;
         }
         if (parent == -1) {
@@ -167,13 +171,13 @@ void anim_blend_skin_matrices(unsigned int *p1, int *p2, unsigned int p3, int **
             func_0012F160(&world[bone], &local, &world[parent]);
             func_0012F730(world[bone].m[3], result.m[3], &world[parent]);
         }
-        if (p7 != 0 && p7[bone] != 0) {
-            func_0012F270(&world[bone], p8 + bone * 0x40);
-            func_0012E590(world[bone].m[3], p8 + bone * 0x40 + 0x30);
+        if (bone_mask != 0 && bone_mask[bone] != 0) {
+            func_0012F270(&world[bone], mask_out + bone * 0x40);
+            func_0012E590(world[bone].m[3], mask_out + bone * 0x40 + 0x30);
         }
     }
     for (i = 0; i < model->boneCount; i++) {
-        float *out = &p9[i * 12];
+        float *out = &skin_out[i * 12];
         func_0012F250(&result, model->bones[i].inverse, &world[i]);
         out[0] = result.m[0][0]; out[1] = result.m[0][1]; out[2] = result.m[0][2];
         out[4] = result.m[1][0]; out[5] = result.m[1][1]; out[6] = result.m[1][2];
