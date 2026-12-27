@@ -87,7 +87,7 @@ void func_0001AF40(int param_1)
 int model_get_or_load(char *name, unsigned short count)
 {
   struct LoadParams { int mesh; char type; int anim; int *skin; char shared; char keep; };
-  extern int *D_002EB5C0;
+  extern int *g_model_list;
   extern char D_001D29C7;
   int func_00116A90(...);
   int func_00131990(...);
@@ -102,7 +102,7 @@ int model_get_or_load(char *name, unsigned short count)
   LoadParams params;
   unsigned int i;
 
-  for (node = D_002EB5C0; node != 0; node = (int *)*node) {
+  for (node = g_model_list; node != 0; node = (int *)*node) {
     obj = node[2];
     if (stricmp_ci(name, obj + 0xc) == 0) {
       *(short *)(obj + 0x2c) = *(short *)(obj + 0x2c) + 1;
@@ -131,7 +131,7 @@ int model_get_or_load(char *name, unsigned short count)
     func_00110330(*slot, 0);
   }
   func_00131990(&D_001D29C7);
-  list_push_front(&D_002EB5C0, obj, obj);
+  list_push_front(&g_model_list, obj, obj);
   return obj;
 }
 short func_0001B280(int p)
