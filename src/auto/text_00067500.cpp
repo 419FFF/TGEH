@@ -7,7 +7,7 @@ extern "C" void* __cdecl memset(void*,int,unsigned int);
 #pragma optimize("p", on)
 
 #pragma optimize("p", off)
-void func_00067500(void) {
+void text_scroll_draw(void) {
     struct Vec2 { float x, y; };
     struct Vec4 { float x, y, z, w; };
     struct Line { char *text; unsigned char highlight; };

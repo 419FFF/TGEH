@@ -562177,6 +562177,7 @@
   "func_0005FFD0": "span_visible_fraction",
   "func_00062B10": "camera_aim_update",
   "func_00064F40": "keyframe_path_update",
+  "func_00067500": "text_scroll_draw",
   "func_000708D0": "mode_frame_update",
   "func_00072430": "Menu_DrawRects",
   "func_000749F0": "save_menu_update",
