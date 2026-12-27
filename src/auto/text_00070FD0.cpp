@@ -73,15 +73,18 @@ void func_00070FD0(void)
     *(short *)(D_00312D74 + 0x2a) -= 1;
 }
 
+// Per-frame menu/pause navigation: reads the pad (up/down, confirm, a secondary
+// button), moves the cursor for the current screen (D_002FA368) and returns the
+// next screen id to switch to, or 0 to stay on this one.
 int func_00071140(void)
 {
     int up = 0, dn = 0;
-    int ok, flag;
-    int s[0x300];
+    int confirm, alt_button;
+    int msg[0x300];
     if (func_000707B0(0x40) || func_000707B0(0x10)) up = 1;
     if (func_000707B0(0x80) || func_000707B0(0x20)) dn = 1;
-    ok = func_000707B0(4);
-    flag = func_000707B0(10);
+    confirm = func_000707B0(4);
+    alt_button = func_000707B0(10);
     if (D_002FA324 == -1) {
         func_000B0E00();
         D_002FA324 = 0;
@@ -100,7 +103,7 @@ int func_00071140(void)
         return 0xb;
     case 3:
         NAV(2)
-        if (ok) {
+        if (confirm) {
             switch (D_002FA318) {
             case 0:
                 func_000706B0(1);
@@ -118,7 +121,7 @@ int func_00071140(void)
         return 7;
     case 5:
         NAV(1)
-        if (!ok) break;
+        if (!confirm) break;
         switch (D_002FA318) {
         case 0:
             func_000B0E30();
@@ -130,7 +133,7 @@ int func_00071140(void)
         }
         break;
     case 6:
-        if (ok) {
+        if (confirm) {
             D_00313DD0 = 0x32;
             func_000706B0(1);
             func_000B0FA0(3);
@@ -138,7 +141,7 @@ int func_00071140(void)
         break;
     case 9:
         NAV(1)
-        if (!ok) break;
+        if (!confirm) break;
         switch (D_002FA318) {
         case 0:
             func_000706B0(1);
@@ -150,17 +153,17 @@ int func_00071140(void)
         }
         break;
     case 0x14:
-        if (flag) {
-            s[0] = 2; s[1] = 0; s[2] = 0x55; s[3] = 8;
-            func_00109A27(0, s);
+        if (alt_button) {
+            msg[0] = 2; msg[1] = 0; msg[2] = 0x55; msg[3] = 8;
+            func_00109A27(0, msg);
         }
-        if (ok) {
+        if (confirm) {
             func_000B0E30();
             return 3;
         }
         break;
     case 0x18:
-        if (ok) {
+        if (confirm) {
             func_000B50A0();
             func_000B0E30();
             return 3;
@@ -168,7 +171,7 @@ int func_00071140(void)
         break;
     case 0x19:
         NAV(1)
-        if (!ok) break;
+        if (!confirm) break;
         switch (D_002FA318) {
         case 0:
             func_000B0E30();
@@ -181,7 +184,7 @@ int func_00071140(void)
         break;
     case 0x13: case 0x1d:
         NAV(1)
-        if (!ok) break;
+        if (!confirm) break;
         switch (D_002FA318) {
         case 0:
             func_000706B0(1);
@@ -195,14 +198,14 @@ int func_00071140(void)
     case 0x2b:
         return 0;
     case 0x31:
-        if (ok) {
+        if (confirm) {
             func_000B0FA0(3);
             return 5;
         }
         break;
     case 0x28:
         NAV(1)
-        if (ok) {
+        if (confirm) {
             switch (D_002FA318) {
             case 0:
                 func_000706B0(1);
@@ -218,7 +221,7 @@ int func_00071140(void)
         return 7;
     case 0x29: case 0x2a:
         NAV(1)
-        if (!ok) break;
+        if (!confirm) break;
         switch (D_002FA318) {
         case 0:
             func_000706B0(1);
@@ -231,7 +234,7 @@ int func_00071140(void)
         break;
     case 0x2c:
         NAV(1)
-        if (!ok) break;
+        if (!confirm) break;
         switch (D_002FA318) {
         case 0:
             func_000706B0(1);
@@ -244,7 +247,7 @@ int func_00071140(void)
         break;
     case 0x2f:
         NAV(1)
-        if (ok) {
+        if (confirm) {
             switch (D_002FA318) {
             case 0:
                 func_000706B0(1);
@@ -258,7 +261,7 @@ int func_00071140(void)
         }
     case 0x27:
         NAV(1)
-        if (!ok) break;
+        if (!confirm) break;
         switch (D_002FA318) {
         case 0:
             func_000706B0(1);
@@ -272,7 +275,7 @@ int func_00071140(void)
         break;
     case 0x12c:
         NAV(1)
-        if (!ok) break;
+        if (!confirm) break;
         switch (D_002FA318) {
         case 0:
             func_000706B0(1);
@@ -284,7 +287,7 @@ int func_00071140(void)
         }
         break;
     case 0x1b: case 0x2e: case 0x12f: case 0x259:
-        if (ok) {
+        if (confirm) {
             func_000706B0(1);
             func_000B0FA0(3);
         }
