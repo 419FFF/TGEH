@@ -159,38 +159,41 @@ void func_00137400(void)
  }
 }
 
-unsigned char render_init(int* s) {
+/* Sets up the renderer. Creates its lock and device, and sets the default render states,
+   the display mode and the viewport. Registers the two callbacks it needs. Returns 0 when the
+   device can't be created. */
+unsigned char render_init(int *renderer) {
   int func_001359A0(...);
- int func_00116A90(...); void func_00040000(void);
- int __stdcall func_00157D30(int), __stdcall func_00157D40(int,int,void*), __stdcall func_00157DF0(int,int), __stdcall func_00157E10(int,int,int,int,void*,void*);
- int __stdcall func_0014E4A0(int,int,int,int,float,int), __stdcall func_0014F2F0(int), __stdcall func_0014AF50(int), __stdcall func_0014B100(void*);
- int func_00147245(void),func_00135A10(...),render_state_reset(void),func_00137C50(void),func_001314C0(void),func_000688D0(void),func_0014B4A0(void),func_0014B4C0(void),camera_set_viewport(...);
+  int func_00116A90(...); void func_00040000(void);
+  int __stdcall func_00157D30(int), __stdcall func_00157D40(int,int,void*), __stdcall func_00157DF0(int,int), __stdcall func_00157E10(int,int,int,int,void*,void*);
+  int __stdcall func_0014E4A0(int,int,int,int,float,int), __stdcall func_0014F2F0(int), __stdcall func_0014AF50(int), __stdcall func_0014B100(void*);
+  int func_00147245(void),func_00135A10(...),render_state_reset(void),func_00137C50(void),func_001314C0(void),func_000688D0(void),func_0014B4A0(void),func_0014B4C0(void),camera_set_viewport(...);
 
- extern int g_texture_lock,D_0033231C,D_00332288,D_00332290,D_003323E8,D_003323F4,D_00332334,D_00332240,D_003326A0,D_00332328;
- extern unsigned char D_00332710; extern unsigned short D_00332320,D_00332318;
- extern int D_00332658[10];
- void func_00135990(void);
- int mode[5]; char caps[212]; unsigned int i;
- D_0033231C=func_00116A90((int)&func_00040000,0x80,1);
- ((void (__stdcall *)(void*))__imp__RtlInitializeCriticalSection)(&g_texture_lock);
- D_00332288=func_00157D30(0);
- if(!D_00332288)return 0;
- s[12]=3;s[26]=8;
- func_00147245();func_00135A10(s);
- func_00157D40(0,1,caps);
- if(s[15])func_00157DF0(s[15],0x20000);
- func_00157E10(0,1,0,0x40,&D_003323E8,&D_00332290);
- for(i=0;i<=D_003323F4+1;i++){func_0014E4A0(0,0,0xf3,0,1.0f,0);func_0014F2F0(0);}
- render_state_reset();func_00137C50();func_001314C0();func_000688D0();func_000688D0();
- D_00332334=func_0014B4A0();D_00332240=func_0014B4C0();
- D_00332710=1;D_00332320=0;D_00332318=0;
- func_0014B100(mode); D_003326A0=mode[0];D_00332328=mode[1];
- camera_set_viewport(0xbf800000,0x3f800000,0xbf800000,0x3f800000);
- memset(D_00332658,0,sizeof(D_00332658));
- func_0014AF50((int)&func_001359A0);
- for(i=0;i<10;i++){if(D_00332658[i]==0){D_00332658[i]=(int)&func_00135990;break;}}
- func_00137090(0,0,0x280,0x1e0);
- return 1;
+  extern int g_texture_lock,D_0033231C,D_00332288,D_00332290,D_003323E8,D_003323F4,D_00332334,D_00332240,D_003326A0,D_00332328;
+  extern unsigned char D_00332710; extern unsigned short D_00332320,D_00332318;
+  extern int D_00332658[10];
+  void func_00135990(void);
+  int display_mode[5]; char device_caps[212]; unsigned int i;
+  D_0033231C=func_00116A90((int)&func_00040000,0x80,1);
+  ((void (__stdcall *)(void*))__imp__RtlInitializeCriticalSection)(&g_texture_lock);
+  D_00332288=func_00157D30(0);
+  if(!D_00332288)return 0;
+  renderer[12]=3;renderer[26]=8;
+  func_00147245();func_00135A10(renderer);
+  func_00157D40(0,1,device_caps);
+  if(renderer[15])func_00157DF0(renderer[15],0x20000);
+  func_00157E10(0,1,0,0x40,&D_003323E8,&D_00332290);
+  for(i=0;i<=D_003323F4+1;i++){func_0014E4A0(0,0,0xf3,0,1.0f,0);func_0014F2F0(0);}
+  render_state_reset();func_00137C50();func_001314C0();func_000688D0();func_000688D0();
+  D_00332334=func_0014B4A0();D_00332240=func_0014B4C0();
+  D_00332710=1;D_00332320=0;D_00332318=0;
+  func_0014B100(display_mode); D_003326A0=display_mode[0];D_00332328=display_mode[1];
+  camera_set_viewport(0xbf800000,0x3f800000,0xbf800000,0x3f800000);
+  memset(D_00332658,0,sizeof(D_00332658));
+  func_0014AF50((int)&func_001359A0);
+  for(i=0;i<10;i++){if(D_00332658[i]==0){D_00332658[i]=(int)&func_00135990;break;}}
+  func_00137090(0,0,0x280,0x1e0);
+  return 1;
 }
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
