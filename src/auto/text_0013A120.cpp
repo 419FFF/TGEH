@@ -264,6 +264,8 @@ static __declspec(noinline) void _func_0013A4F0(S960 *obj)
   }
 }
 
+/* Updates one positional sound: its volume and pan from the listener's distance and
+   direction, and its pitch from the Doppler shift. Stops the voice when out of range. */
 static __declspec(noinline) void _func_0013A700(S960 *obj)
 {
   int vec3_sub(...);
@@ -276,13 +278,13 @@ static __declspec(noinline) void _func_0013A700(S960 *obj)
   int __stdcall func_001B0346(int, unsigned int);
   int __stdcall func_001AF961(int, int);
   void func_0013A470(S960 *);
-  float diff[3];
-  float vel[3];
-  float len, vol, t, pan, gain, doppler, freq;
+  float offset[3];
+  float velocity[3];
+  float distance, volume, falloff, pan, gain, doppler, frequency;
 
-  vec3_sub(diff, (char *)obj + 0x28, D_00332B60);
-  len = func_0012E940(diff);
-  if (len >= *(float *)((char *)obj + 0x5c)) {
+  vec3_sub(offset, (char *)obj + 0x28, D_00332B60);
+  distance = func_0012E940(offset);
+  if (distance >= *(float *)((char *)obj + 0x5c)) {
     if (obj->b && obj->c) {
       func_001AF961(obj->g, -10000);
       func_0013A470(obj);
@@ -291,44 +293,44 @@ static __declspec(noinline) void _func_0013A700(S960 *obj)
   }
   if (!obj->b)
     func_0013A1B0(obj, obj->c);
-  if (len <= *(float *)((char *)obj + 0x58)) {
-    t = 1.0f / *(float *)((char *)obj + 0x58);
-    vol = 1.0f;
-    t *= len;
-    t *= t;
+  if (distance <= *(float *)((char *)obj + 0x58)) {
+    falloff = 1.0f / *(float *)((char *)obj + 0x58);
+    volume = 1.0f;
+    falloff *= distance;
+    falloff *= falloff;
   } else {
-    t = 1.0f;
-    vol = 1.0f - (len - *(float *)((char *)obj + 0x58)) / (*(float *)((char *)obj + 0x5c) - *(float *)((char *)obj + 0x58));
+    falloff = 1.0f;
+    volume = 1.0f - (distance - *(float *)((char *)obj + 0x58)) / (*(float *)((char *)obj + 0x5c) - *(float *)((char *)obj + 0x58));
   }
-  t = 1.0f - t * 0.5f;
-  func_0012EA60(diff);
-  pan = (func_0012E8C0(D_00332B50, diff) + 1.0f) * 0.5f;
-  if (len <= 1.0f)
+  falloff = 1.0f - falloff * 0.5f;
+  func_0012EA60(offset);
+  pan = (func_0012E8C0(D_00332B50, offset) + 1.0f) * 0.5f;
+  if (distance <= 1.0f)
     pan = 0.5f;
-  gain = ((1.0f - t) * pan + t) * vol;
+  gain = ((1.0f - falloff) * pan + falloff) * volume;
   if (obj->f)
     gain *= *(float *)(obj->f + 0x18);
   _func_0013A120(obj, gain * obj->e);
-  func_0012E8C0(D_00332B30, diff);
+  func_0012E8C0(D_00332B30, offset);
   if (*(float *)((char *)obj + 0x74) != 0.0f) {
-    vec3_sub(vel, D_00332B70, (char *)obj + 0x48);
-    doppler = (700.0f - func_0012E8C0(vel, diff) * *(float *)((char *)obj + 0x74) * D_00332B18) * (1.0f / 700.0f);
+    vec3_sub(velocity, D_00332B70, (char *)obj + 0x48);
+    doppler = (700.0f - func_0012E8C0(velocity, offset) * *(float *)((char *)obj + 0x74) * D_00332B18) * (1.0f / 700.0f);
   } else {
     doppler = 1.0f;
   }
   if ((obj->flags & 0x20) || doppler != 1.0f) {
-    freq = obj->d * doppler;
-    if (freq > 191983.0f) {
+    frequency = obj->d * doppler;
+    if (frequency > 191983.0f) {
       func_001B0346(obj->g, 0x2edef);
       obj->flags = 0;
       return;
     }
-    if (freq < 188.0f) {
+    if (frequency < 188.0f) {
       func_001B0346(obj->g, 0xbc);
       obj->flags = 0;
       return;
     }
-    func_001B0346(obj->g, (unsigned int)freq);
+    func_001B0346(obj->g, (unsigned int)frequency);
   }
   obj->flags = 0;
 }
