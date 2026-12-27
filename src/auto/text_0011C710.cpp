@@ -75,6 +75,10 @@ char func_0011C7E0(int param_1)
 }
 
 #pragma optimize("y", on)
+// Transforms a mesh into camera space, clips its outline against the given
+// planes (one per pass), stores the clipped polygon's edge planes and vertices,
+// and grows the screen-space bounds. Returns the vertex count, or 0 if the mesh
+// is culled or clipped away.
 unsigned int func_0011C8A0(int camera, MeshSrc *mesh, unsigned int planeCount,
                          const unsigned int (*planes)[4], float (*edges)[4],
                          float *bounds, unsigned int (*vertices)[4])
