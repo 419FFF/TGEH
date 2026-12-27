@@ -3,7 +3,7 @@
 #include "ghidra.h"
 #include "render_state.h"
 
-extern int g_vertex_x, D_0033273C, D_00332740;
+extern int g_vertex_x, g_vertex_y, D_00332740;
 extern int g_texture_lock, D_003323A0, D_0033244C, D_00332340, D_003326D0;
 extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(int *);
 extern void __stdcall __imp__RtlEnterCriticalSection(int *);
@@ -44,7 +44,7 @@ void func_00136320(void)
         func_00137A20();
         i--;
         *(float *)&g_vertex_x = 0.0f;
-        *(float *)&D_0033273C = 0.0f;
+        *(float *)&g_vertex_y = 0.0f;
         *(float *)&D_00332740 = 0.0f;
     } while (i != 0);
     func_00137AB0();

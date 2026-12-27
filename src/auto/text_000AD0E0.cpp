@@ -195,7 +195,7 @@ void prompt_draw_text(const char *title, const char *first, const char *second, 
 void exit_prompt_draw(void)
 {
   extern int D_00313910, g_exitPromptKind, D_00313AB8;
-  extern int g_vertex_x, D_0033273C, D_00332740; // current immediate-mode vertex
+  extern int g_vertex_x, g_vertex_y, D_00332740; // current immediate-mode vertex
   extern char D_001D871C, D_001D5400, D_001D870C, D_001D8700, D_001D86F4, D_001D86E8, D_001D86DC, D_001D86D0, D_001D86C4, D_001D86B8;
   int func_000688D0(...); int func_001383B0(...); int func_0012F120(...); int func_001364D0(...);
   int func_00133F30(...); int func_001378E0(...); int func_00137A20(...); int func_00137A70(...);
@@ -204,7 +204,7 @@ void exit_prompt_draw(void)
   M760 identity;
   int renderState[22];
   float colors[8];
-#define VERTEX(x, y) func_00137A20(); *(float *)&g_vertex_x = x; *(float *)&D_0033273C = y; *(float *)&D_00332740 = 0.5f
+#define VERTEX(x, y) func_00137A20(); *(float *)&g_vertex_x = x; *(float *)&g_vertex_y = y; *(float *)&D_00332740 = 0.5f
 // "YES" is D_001D5400, "No" is D_001D871C
 #define SHOW_PROMPT(question) prompt_draw_text(get_localized_string(&question), get_localized_string(&D_001D5400), get_localized_string(&D_001D871C), 0)
   func_000688D0();

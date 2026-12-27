@@ -64,11 +64,11 @@ found:
 void func_00105480(int a0, int a1, int a2) {
     int func_00137A20(...);
     extern int g_vertex_x;
-    extern int D_0033273C;
+    extern int g_vertex_y;
     extern int D_00332740;
     func_00137A20();
     g_vertex_x = a0;
-    D_0033273C = a1;
+    g_vertex_y = a1;
     D_00332740 = a2;
 }
 
@@ -105,7 +105,7 @@ void text_draw_char(char c, float *top_left, float *bottom_right, int color, flo
   static bool D_00325090;
   extern TextMark D_00325098[];
   extern float D_00325100[2], D_00325108[2];
-  extern float g_vertex_x, D_0033273C, D_00332740;
+  extern float g_vertex_x, g_vertex_y, D_00332740;
   void func_00137A20(void);
   void func_00137A60(int);
   void func_00137A90(float, float);
@@ -165,27 +165,27 @@ void text_draw_char(char c, float *top_left, float *bottom_right, int color, flo
     func_00137A90(D_00325100[0], D_00325108[0]);
   }
   pen_y = top_left[1]; pen_x = top_left[0];
-  func_00137A20(); g_vertex_x = pen_x; D_0033273C = pen_y; D_00332740 = 0;
+  func_00137A20(); g_vertex_x = pen_x; g_vertex_y = pen_y; D_00332740 = 0;
   func_00137A60(color);
   func_00137A90(u[0], v[0]);
   pen_y = top_left[1]; pen_x = bottom_right[0];
-  func_00137A20(); g_vertex_x = pen_x; D_0033273C = pen_y; D_00332740 = 0;
+  func_00137A20(); g_vertex_x = pen_x; g_vertex_y = pen_y; D_00332740 = 0;
   func_00137A60(color);
   func_00137A90(u[1], v[0]);
   pen_y = bottom_right[1]; pen_x = bottom_right[0];
-  func_00137A20(); g_vertex_x = pen_x; D_0033273C = pen_y; D_00332740 = 0;
+  func_00137A20(); g_vertex_x = pen_x; g_vertex_y = pen_y; D_00332740 = 0;
   func_00137A60(color);
   func_00137A90(u[1], v[1]);
   pen_y = bottom_right[1]; pen_x = bottom_right[0];
-  func_00137A20(); g_vertex_x = pen_x; D_0033273C = pen_y; D_00332740 = 0;
+  func_00137A20(); g_vertex_x = pen_x; g_vertex_y = pen_y; D_00332740 = 0;
   func_00137A60(color);
   func_00137A90(u[1], v[1]);
   pen_y = bottom_right[1]; pen_x = top_left[0];
-  func_00137A20(); g_vertex_x = pen_x; D_0033273C = pen_y; D_00332740 = 0;
+  func_00137A20(); g_vertex_x = pen_x; g_vertex_y = pen_y; D_00332740 = 0;
   func_00137A60(color);
   func_00137A90(u[0], v[1]);
   pen_y = top_left[1]; pen_x = top_left[0];
-  func_00137A20(); g_vertex_x = pen_x; D_0033273C = pen_y; D_00332740 = 0;
+  func_00137A20(); g_vertex_x = pen_x; g_vertex_y = pen_y; D_00332740 = 0;
   func_00137A60(color);
   func_00137A90(u[0], v[0]);
 }

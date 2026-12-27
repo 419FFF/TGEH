@@ -128,11 +128,11 @@ struct Mark { float r, g, b, fade, size, life; int pad[2]; float m[12]; V3 pos; 
 #pragma optimize("y", on)
 static __forceinline void Vertex_8FC60(float x, float y, float z)
 {
-  extern float g_vertex_x, D_0033273C, D_00332740;
+  extern float g_vertex_x, g_vertex_y, D_00332740;
   int func_00137A20(...);
   func_00137A20();
   g_vertex_x = x;
-  D_0033273C = y;
+  g_vertex_y = y;
   D_00332740 = z;
 }
 

@@ -812,11 +812,11 @@ static __declspec(noinline) void func_0008EDF0(float *p)
       void func_00137A60(int);
       void func_00137A90(float, float);
       extern float g_vertex_x;
-      extern float D_0033273C;
+      extern float g_vertex_y;
       extern float D_00332740;
       func_00137A20();
       g_vertex_x = x;
-      D_0033273C = y;
+      g_vertex_y = y;
       D_00332740 = z;
       func_00137A60(color);
       func_00137A90(u, v);

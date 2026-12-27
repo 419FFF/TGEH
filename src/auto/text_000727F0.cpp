@@ -379,10 +379,10 @@ static unsigned char D_002FA5BB;
 static __forceinline void BeginVertex(float x, float y)
 {
   void func_00137A20(void);
-  extern float g_vertex_x, D_0033273C, D_00332740;
+  extern float g_vertex_x, g_vertex_y, D_00332740;
   func_00137A20();
   g_vertex_x = x;
-  D_0033273C = y;
+  g_vertex_y = y;
   D_00332740 = 0.0f;
 }
 

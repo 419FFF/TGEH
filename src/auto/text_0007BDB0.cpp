@@ -20,7 +20,7 @@ extern void __cdecl _func_00137A90(int, int);
 static inline void vtx_7BE40(struct V3_7BE40 v, int col, int u, int w)
 {
   extern undefined4 g_vertex_x;
-  extern undefined4 D_0033273C;
+  extern undefined4 g_vertex_y;
   extern undefined4 D_00332740;
   _func_00137A20();
   *(struct V3_7BE40 *)&g_vertex_x = v;
@@ -31,11 +31,11 @@ static inline void vtx_7BE40(struct V3_7BE40 v, int col, int u, int w)
 static inline void vtx3_7BE40(float x, float y, float z, int col, int u, int w)
 {
   extern float g_vertex_x;
-  extern float D_0033273C;
+  extern float g_vertex_y;
   extern float D_00332740;
   _func_00137A20();
   g_vertex_x = x;
-  D_0033273C = y;
+  g_vertex_y = y;
   D_00332740 = z;
   _func_00137A60(col);
   _func_00137A90(u, w);
