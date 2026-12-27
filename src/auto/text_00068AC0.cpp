@@ -8,7 +8,7 @@ void func_00068AC0(int p, float t, int *out, int *out2)
 {
   extern float float_0_0;
   int func_000688E0(int);
-  void func_0011F270(int, float, int *, int *);
+  void spline_eval(int, float, int *, int *);
   unsigned type = *(unsigned *)(p + 4);
   if (type == 0)
   {
@@ -48,7 +48,7 @@ void func_00068AC0(int p, float t, int *out, int *out2)
   float max = (float)x[3];
   if (t > max)
     t = max;
-  func_0011F270(x[0] + 4, t, out, out2);
+  spline_eval(x[0] + 4, t, out, out2);
 }
 
 float func_00068B80(int p) { extern float float_0_0; int func_000688E0(int); if ((unsigned)*(int*)(p+4)<2) return float_0_0; int x=func_000688E0(p); return *(float*)(x+8); }

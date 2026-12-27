@@ -294,7 +294,7 @@ char _func_000D5C80(void)
   extern char D_0031BC50;
   extern char D_0031BC20;
   extern char D_0031D980;
-  void _func_0011F270(int *, float, void *, int);
+  void spline_eval(int *, float, void *, int);
   void _func_0012E650(void *, void *);
   void vec3_add(void *, void *, void *);
   void part_update_transform(void *, int);
@@ -308,8 +308,8 @@ char _func_000D5C80(void)
   t = (float)*(unsigned int *)(D_0031E4D0 + 4);
   t = t / D_0031E4C0 * f1 - D_001D27EC;
   f2 = t < float_0_0 ? 0.0f : t;
-  _func_0011F270((int *)(D_0031E4D0 + 4), 0.0f, b1, 0);
-  _func_0011F270((int *)(D_0031E4D0 + 4), f2, b2, 0);
+  spline_eval((int *)(D_0031E4D0 + 4), 0.0f, b1, 0);
+  spline_eval((int *)(D_0031E4D0 + 4), f2, b2, 0);
   _func_0012E650(b2, b1);
   vec3_add(&D_0031BC50, &D_0031BC90, b2);
   part_update_transform(&D_0031BC20, D_0031BC14);

@@ -324,7 +324,7 @@ void goat_game_init(void)
 
 #pragma optimize("", on)
 
-extern void func_0011F270(int, int, float *, float *);
+extern void spline_eval(int, int, float *, float *);
 extern float func_00131610(float, float);
 extern void func_0012FCF0(float *, float);
 extern void func_001105E0(int, float *, int);
@@ -336,7 +336,7 @@ void func_000BD3B0(int param_1, int param_2, int param_3)
     __declspec(align(16)) float dir[4];
     __declspec(align(16)) float m[16];
 
-    func_0011F270(param_2 + 4, param_3, pos, dir);
+    spline_eval(param_2 + 4, param_3, pos, dir);
     f = func_00131610(dir[0], dir[2]);
     func_0012F120((unsigned *)m);
     func_0012FCF0(m, f);

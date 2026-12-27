@@ -205,7 +205,7 @@ void _func_000C8180(int param_1)
   int object_activate(...);
   int func_0005CCC0(...);
   int func_0005CCE0(...);
-  int func_0011F270(int *, float, float *, float *);
+  int spline_eval(int *, float, float *, float *);
   float func_0012E7B0(float *, float *);
   int func_0013E469(...);
   GtObj *func_0009C6A0(GtObj *, char *);
@@ -235,8 +235,8 @@ void _func_000C8180(int param_1)
   D_0031621C = 0.0f;
   total = 0.0f;
   for (i = 0; i < D_00316214; i++) {
-    func_0011F270(&D_00316210->count, (float)i, a, 0);
-    func_0011F270(&D_00316210->count, (float)((i + 1) % D_00316214), b, 0);
+    spline_eval(&D_00316210->count, (float)i, a, 0);
+    spline_eval(&D_00316210->count, (float)((i + 1) % D_00316214), b, 0);
     D_0031625C[i] = total;
     total += func_0012E7B0(a, b);
   }
@@ -374,7 +374,7 @@ void func_000C85E0(void)
   int object_activate(...);
   int func_0009D280(...);
   float func_000C8100(float);
-  int func_0011F270(int, float, void *, int);
+  int spline_eval(int, float, void *, int);
   float func_00131610(float, float);
   float func_00131230(float);
   float func_00131760(void);
@@ -419,7 +419,7 @@ void func_000C85E0(void)
       float dir[4];
       __declspec(align(16)) Mtx_C85E0 m5, m1, m7, m3, m2, m4, m6;
       float radius = func_000C8100(D_003163F0[i].f8);
-      func_0011F270(D_00316210 + 4, radius, origin, (int)dir);
+      spline_eval(D_00316210 + 4, radius, origin, (int)dir);
       float angle = func_00131610(dir[0], dir[2]);
       func_0012F120(&m1);
       func_0012FCF0(&m1, angle + 1.57079633f);

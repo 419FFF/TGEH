@@ -35,7 +35,7 @@ extern int D_00316180;
 void _func_000C8EF0(void)
 {
   float func_000C8100(float);
-  void func_0011F270(int, float, void *, void *);
+  void spline_eval(int, float, void *, void *);
   void func_0012F7A0(...);
   int *new_var;
   void vec3_rotate(...);
@@ -48,8 +48,8 @@ void _func_000C8EF0(void)
   D_00316220 = func_000C8100(D_0031621C);
   new_var = &D_00316224;
   f = func_000C8100(((double) D_0031621C) + ((double) D_001D3418));
-  func_0011F270(D_00316210 + 4, D_00316220, &D_00316224, &D_00316244);
-  func_0011F270(D_00316210 + 4, f, &D_00316234, 0);
+  spline_eval(D_00316210 + 4, D_00316220, &D_00316224, &D_00316244);
+  spline_eval(D_00316210 + 4, f, &D_00316234, 0);
   func_0012F7A0(new_var, &D_003161D0);
   vec3_rotate(&D_00316244, &D_003161D0);
   func_0012F7A0(&D_00316234, &D_003161D0);

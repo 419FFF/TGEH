@@ -111,7 +111,7 @@ void func_00061130(void)
   int func_001105E0(...);
   int func_00110000(...);
   int func_0012ECA0(void *, float);
-  int func_0011F270(int, float, void *, int);
+  int spline_eval(int, float, void *, int);
   float func_00131230(float);
   char func_000B56A0(void);
   int obj_mtx;
@@ -164,7 +164,7 @@ void func_00061130(void)
     blend = 0.0f;
   else
     blend = (g_game_time - D_002EF000) / D_002EF004 * (float) (unsigned int) (*((int *) (D_002EEFF8[0].a + 4)) - 1);
-  func_0011F270(D_002EEFF8[0].a + 4, blend, &cam_pos, 0);
+  spline_eval(D_002EEFF8[0].a + 4, blend, &cam_pos, 0);
   cam_pos.w = 1.0f;
   func_00110060(*((int *) (D_002EEFFC + 0x2c)), view);
   func_0012F7A0(&cam_pos, view);

@@ -11,7 +11,7 @@ struct E660C0 { int w[16]; };
 float _func_00066480(unsigned int *tbl, int ctx, unsigned int scale)
 {
     extern float _func_0012E870(int, int);
-    extern void _func_0011F270(unsigned int*, float, float*, int);
+    extern void spline_eval(unsigned int*, float, float*, int);
     unsigned int i;
     int lo, hi;
     float bestIdx = -1.0f, bestDist = 1e8f;
@@ -29,7 +29,7 @@ float _func_00066480(unsigned int *tbl, int ctx, unsigned int scale)
     for (; lo < hi; lo++) {
         float t = (float)lo / (float)(unsigned int)scale;
         float d;
-        _func_0011F270(tbl, t, tmp, 0);
+        spline_eval(tbl, t, tmp, 0);
         d = _func_0012E870((int)tmp, ctx);
         if (d < bestDist) {
             bestDist = d;
@@ -45,7 +45,7 @@ void func_00066590(void)
   int func_00115100(...);
   int func_00115170(...);
   int func_0012F250(...);
-  void func_0011F270(int, float, float *, float *);
+  void spline_eval(int, float, float *, float *);
   float func_0012EA60(...);
   int func_0012F120(...);
   int func_00130620(...);
@@ -70,14 +70,14 @@ void func_00066590(void)
   func_00115170(*(int *)(D_00307DF8 + 0x98), bone, local_90);
   func_0012F250(p, local_90, m);
   t = _func_00066480((unsigned int *)(D_002F776C + 4), (int)(p + 12), 0x32);
-  func_0011F270(D_002F776C + 4, t, b, c);
+  spline_eval(D_002F776C + 4, t, b, c);
   func_0012EA60(c);
   a[0] = D_002F7774 * c[0] + b[0];
   a[1] = D_002F7774 * c[1] + b[1];
   a[2] = D_002F7774 * c[2] + b[2];
   a[3] = 1.0f;
   t = _func_00066480((unsigned int *)(D_002F776C + 4), (int)a, 0x32);
-  func_0011F270(D_002F776C + 4, t, a, 0);
+  spline_eval(D_002F776C + 4, t, a, 0);
   a[1] = D_002F7778 + a[1];
   b[1] = a[1];
   a[3] = 1.0f;

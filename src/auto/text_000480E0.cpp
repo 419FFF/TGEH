@@ -60,7 +60,7 @@ int func_000482B0(unsigned int *p, void *ctx) {
 
 void func_00048350(int *param_1, float *param_2, float *param_3, int param_4, float param_5)
 {
-  int func_0011F270(...);
+  int spline_eval(...);
   float vec3_length(...);
   extern float float_1_0;
   extern float float_0_0;
@@ -73,7 +73,7 @@ void func_00048350(int *param_1, float *param_2, float *param_3, int param_4, fl
   float v[4];
   float m[4];
 
-  func_0011F270(param_1, *(int *)param_2, v, m);
+  spline_eval(param_1, *(int *)param_2, v, m);
   len = vec3_length(m);
   if (param_4 != 0) {
     if (param_5 < float_0_0)
@@ -110,14 +110,14 @@ void func_000484A0(undefined4 a, undefined4 b, undefined4 c, undefined4 d, float
 void func_00048510(int *p, float *q, float *out, int n, float v)
 {
   extern float float_1_0, D_001E461C, float_0_0, D_001D290C;
-  int func_0011F270(...);
+  int spline_eval(...);
   float vec3_length(...);
   int vec3_scale(int, float*, float);
   float dir[4];
   float len;
   float tmp[4];
   if (((char*)p)[5]) v = (float)-(longdouble)v;
-  func_0011F270(*p, *(int*)q, tmp, dir);
+  spline_eval(*p, *(int*)q, tmp, dir);
   len = (float)(longdouble)vec3_length(dir);
   if (n) vec3_scale(n, dir, (float)((longdouble)float_1_0 / len));
   out[0] = (float)(longdouble)tmp[0]; ((int*)out)[1] = ((int*)tmp)[1]; ((int*)out)[2] = ((int*)tmp)[2];

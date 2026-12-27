@@ -506,7 +506,7 @@ void func_0002DA10(int obj, PathWalker *walker)
   void func_000A22B0(int, int, float, float, float, float);
   void func_00059610(char *, CurveEnds *);
   void func_00059630(char *, float, CurvePoint *);
-  void func_0011F270(WalkPath *, float, WalkVec3 *, WalkVec3 *);
+  void spline_eval(WalkPath *, float, WalkVec3 *, WalkVec3 *);
   float func_0011F5B0(WalkPath *, int, int, int);
   void func_0012E750(WalkVec3 *);
   void func_000475E0(char *, WalkVec3 *, WalkVec3 *, float, int);
@@ -614,7 +614,7 @@ void func_0002DA10(int obj, PathWalker *walker)
     if (done != 0.0f) {
       WalkVec4 pos, dir;
       walker->state = 3;
-      func_0011F270(walker->path, walker->node, &pos, &dir);
+      spline_eval(walker->path, walker->node, &pos, &dir);
       int i = (int)walker->node;
       walker->node += rest / func_0011F5B0(walker->path, 5, i, i + 1);
       func_00048430(walker->path, &walker->node, &pos, &dir, 0, 3);

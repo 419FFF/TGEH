@@ -15,7 +15,7 @@ void func_00023CF0(int param_1)
   int func_0009CBF0(...);
   int func_0013E469(...);
   int func_0009CBE0(...);
-  int func_0011F270(...);
+  int spline_eval(...);
   float func_0012EA60(...);
   int func_0012F120(...);
   int func_0006B640(...);
@@ -58,7 +58,7 @@ void func_00023CF0(int param_1)
     obj[i + 2] = func_0009CBE0(tmp);
   }
   obj[6] = **(int **)(*(int *)(param_1 + 0x2c) + 0x2c);
-  func_0011F270(obj[1], 0, &pos, &vec);
+  spline_eval(obj[1], 0, &pos, &vec);
   vec.y = 0;
   func_0012EA60(&vec);
   func_0012F120(&mat);

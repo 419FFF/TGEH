@@ -8,7 +8,7 @@ struct G_00102F50 { unsigned char a:4, b:1, c:1; };
 
 void _func_00102870(int p)
 {
-    int func_00110060(...); int func_001100A0(...); float func_0011F7C0(...); int func_0011F270(int, float, void *, int); int func_0012F730(...);
+    int func_00110060(...); int func_001100A0(...); float func_0011F7C0(...); int spline_eval(int, float, void *, int); int func_0012F730(...);
     extern int D_00324BD4, D_00324D38, D_00308158;
     struct __declspec(align(16)) Mtx { int m[12]; int x, y, z, w; };
     struct Source { char pad0[0x1c]; V3_00102870 pos; char pad28[0xa]; unsigned short flags; };
@@ -32,7 +32,7 @@ void _func_00102870(int p)
         func_001100A0(*(int *)(D_00324D38 + 0x2c), &frame);
         func_00110060(emitter->sound, &mtx);
         distance = func_0011F7C0(emitter->path + 4, frame + 12, 10);
-        func_0011F270(emitter->path + 4, distance, &mtx.x, 0);
+        spline_eval(emitter->path + 4, distance, &mtx.x, 0);
         emitter->x = mtx.x; emitter->y = mtx.y; emitter->z = mtx.z;
     } else if (emitter->object == D_00308158) {
         V3_00102870 *src = &emitter->source->pos;

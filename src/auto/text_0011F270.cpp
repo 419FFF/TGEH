@@ -7,7 +7,7 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 /* Evaluates the spline at parameter t (segment index plus fraction): writes the Catmull-Rom
    position to pos (if not NULL) and its derivative to dir (if not NULL). */
-void _func_0011F270(int *spline, float t, float *pos, float *dir)
+void spline_eval(int *spline, float t, float *pos, float *dir)
 {
     int func_001313C0(float);
     int count = *spline;

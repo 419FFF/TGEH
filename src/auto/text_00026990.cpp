@@ -362,7 +362,7 @@ void func_00027390(char *p) { struct T { int x, y, z; }; struct U { struct T v; 
 void func_000273C0(int param_1, int *param_2)
 {
   int func_00110060(...);
-  int func_0011F270(...);
+  int spline_eval(...);
   float func_0012EA60(...);
   int func_0006B640(...);
   int func_001105E0(...);
@@ -374,7 +374,7 @@ void func_000273C0(int param_1, int *param_2)
     float dir[4];
     func_00110060(*(int *)(param_1 + 0x2c), mtx);
     *(float *)(param_2 + 4) = 0.0f;
-    func_0011F270(*param_2, 0, mtx[3], dir);
+    spline_eval(*param_2, 0, mtx[3], dir);
     if (*((char *)param_2 + 8) != 0) {
       dir[1] = 0.0f;
       func_0012EA60(dir);

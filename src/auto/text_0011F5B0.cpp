@@ -11,20 +11,20 @@ float _func_0011F5B0(unsigned int *t, unsigned int n, unsigned int a, unsigned i
 {
     struct Vec3 { float x, y, z; };
     struct Point { Vec3 v; float w; };
-    extern void _func_0011F270(unsigned int*, float, Point*, int);
+    extern void spline_eval(unsigned int*, float, Point*, int);
     extern float _func_0012E7B0(Point*, Point*);
     unsigned int *spline = t;
     Point prev, cur;
     float total;
     unsigned int u, i;
     total = 0.0f;
-    _func_0011F270(spline, (float)a, &prev, 0);
+    spline_eval(spline, (float)a, &prev, 0);
     if (b < a) b += *spline;
     for (; a != b; a++) {
         u = a;
         if (u >= *spline) u -= *spline;
         for (i = 0; i != n; i++) {
-            _func_0011F270(spline, (float)i / (float)n + (float)u, &cur, 0);
+            spline_eval(spline, (float)i / (float)n + (float)u, &cur, 0);
             total += _func_0012E7B0(&prev, &cur);
             prev.v = cur.v;
         }
@@ -36,7 +36,7 @@ float func_0011F6C0(int *spline, unsigned int steps)
 {
     struct Vec3 { float x, y, z; };
     struct Point { Vec3 v; float w; };
-    void func_0011F270(int *, float, Point *, int);
+    void spline_eval(int *, float, Point *, int);
     float func_0012E7B0(Point *, Point *);
     unsigned int count = spline[0];
     unsigned int i, j;
@@ -45,10 +45,10 @@ float func_0011F6C0(int *spline, unsigned int steps)
     if (!*(char *)(spline + 2))
         count--;
     len = 0.0f;
-    func_0011F270(spline, 0.0f, &prev, 0);
+    spline_eval(spline, 0.0f, &prev, 0);
     for (i = 0; i != count; i++) {
         for (j = 0; j != steps; j++) {
-            func_0011F270(spline, (float)j / (float)steps + (float)i, &cur, 0);
+            spline_eval(spline, (float)j / (float)steps + (float)i, &cur, 0);
             len += func_0012E7B0(&prev, &cur);
             prev.v = cur.v;
         }
@@ -58,7 +58,7 @@ float func_0011F6C0(int *spline, unsigned int steps)
 
 float func_0011F7C0(int *p, void *target, unsigned int steps)
 {
-  extern void func_0011F270(int *, float, float *, int);
+  extern void spline_eval(int *, float, float *, int);
   extern float func_0012E870(float *, void *);
   unsigned int n;
   unsigned int i;
@@ -79,7 +79,7 @@ float func_0011F7C0(int *p, void *target, unsigned int steps)
   for (; i <= n; i++)
   {
     t = ((float) i) / ((float) steps);
-    func_0011F270(p, t, pt, 0);
+    spline_eval(p, t, pt, 0);
     d = func_0012E870(pt, target);
     if (best == -1.0f || d < best)
     {

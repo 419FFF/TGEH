@@ -85,7 +85,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
   void func_000A22B0(int *, int, int, int, float, float);
   void func_00059610(void *, void *);
   void func_00059630(void *, float, void *);
-  void func_0011F270(Path_50860 *, float, void *, void *);
+  void spline_eval(Path_50860 *, float, void *, void *);
   float func_0011F5B0(Path_50860 *, int, int, int);
   char func_0004F9B0(Actor_50860 *, PathWalker_50860 *, int);
   int func_000A2370(int *);
@@ -219,7 +219,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
       Vec4_50860 pos;
       Vec4_50860 dir;
       walker->state = 0xd;
-      func_0011F270(walker->path, walker->pathPos, &pos, &dir);
+      spline_eval(walker->path, walker->pathPos, &pos, &dir);
       int index = (int)walker->pathPos;
       walker->pathPos += excess / func_0011F5B0(walker->path, 5, index, index + 1);
       func_00048430(walker->path, &walker->pathPos, &pos, &dir, 0.0f, 3);
