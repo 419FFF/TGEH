@@ -562160,6 +562160,7 @@
   "D_003138E4": "door_sfx_played",
   "D_003138EC": "door_open_progress",
   "D_00313918": "g_exitPromptKind",
+  "D_00316920": "g_anim_timer",
   "D_0031FCB8": "g_waterPipes",
   "D_0031FCEC": "g_waterMeshVisible",
   "D_0031FD68": "g_waterMeshes",

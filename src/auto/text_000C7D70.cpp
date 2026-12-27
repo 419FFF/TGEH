@@ -191,7 +191,7 @@ void _func_000C8180(int param_1)
   extern GtObj *D_003161CC, *D_0031691C, *D_00316928, *D_0031692C;
   extern GtPath *D_00316210;
   extern float D_003161D0[16];
-  extern float D_003161C4, D_003161C8, D_0031621C, D_00316220, D_00316920;
+  extern float D_003161C4, D_003161C8, D_0031621C, D_00316220, g_anim_timer;
   extern float D_0031625C[];
   extern char D_00316924;
   struct SlotFlag { char set; char pad[0x1b]; };
@@ -277,7 +277,7 @@ void _func_000C8180(int param_1)
     ((SlotFlag *)D_00316854)[i].set = 0;
   D_0031691C = find_object_by_name(D_001DA7A4);
   object_activate(D_0031691C);
-  D_00316920 = 0.0f;
+  g_anim_timer = 0.0f;
   D_00316924 = 0;
   D_00316928 = find_object_by_name(D_001DA794);
   D_00316928->unk14 = 0;

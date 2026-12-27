@@ -33,7 +33,7 @@ extern int D_0031623C;
 extern int D_00316180;
 void _func_000C8C20(void)
 {
-    extern float D_00316920, D_001E461C;
+    extern float g_anim_timer, D_001E461C;
     extern int D_0031691C;
     extern char D_00316924;
     extern char D_001DA85C;
@@ -55,9 +55,9 @@ void _func_000C8C20(void)
     M res, mat, rot;
     float t;
 
-    if (D_00316920) {
-        t = D_00316920 + D_001E461C;
-        D_00316920 = t;
+    if (g_anim_timer) {
+        t = g_anim_timer + D_001E461C;
+        g_anim_timer = t;
         mat = *(M *)&D_00316180;
         t = (t - 1.5f) * 0.6666667f;
         t *= -600.0f;
@@ -78,12 +78,12 @@ void _func_000C8C20(void)
             func_00088A50(*(int *)(D_0031691C + 0x2c), 0x3f800000, 1);
             D_00316924 = 0;
         }
-        if (D_00316920 > 3.0f) {
-            D_00316920 = 0.0f;
+        if (g_anim_timer > 3.0f) {
+            g_anim_timer = 0.0f;
             object_activate(D_0031691C);
         }
     } else if (func_00131760() < 0.01f) {
-        D_00316920 = 0.001f;
+        g_anim_timer = 0.001f;
         D_00316924 = 1;
         sound_play(sound_find(D_0031691C, &D_001DA85C), 0);
     }
