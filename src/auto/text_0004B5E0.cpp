@@ -24,7 +24,10 @@ void func_0004B5E0(int param_1)
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-void func_0004B640(int param_1)
+/* Sets up an actor's path-following data when it spawns: allocates its state,
+   reads the animation, attack and speed properties, starts it at the path point
+   nearest its node, and loads its sounds. */
+void func_0004B640(int actor)
 {
   struct Vec3 {
     float x, y, z;
@@ -68,36 +71,36 @@ void func_0004B640(int param_1)
   float best;
   unsigned int bestIndex, i;
   Vec3 dir;
-  Obj *obj = (Obj *)param_1;
-  Colors *colors = (Colors *)(param_1 + 0x17c);
+  Obj *obj = (Obj *)actor;
+  Colors *colors = (Colors *)(actor + 0x17c);
 
   data = func_00116A90(0xa4, 1, 1);
   obj->data = data;
   memset(data, 0, 0xa4);
   data->path = obj->path;
   data->path->unk8 = 0;
-  data->anims[0] = func_0009C7A0(param_1, D_001D381C, 0);
-  data->anims[1] = func_0009C7A0(param_1, D_001D4F5C, 1);
-  data->anims[2] = func_0009C7A0(param_1, D_001D2ACC, 1);
-  data->anims[3] = func_0009C7A0(param_1, D_001D2A60, 1);
-  data->anims[4] = func_0009C7A0(param_1, D_001D383C, 1);
-  data->anims[5] = func_0009C7A0(param_1, D_001D3830, 1);
-  data->anims[6] = func_0009C7A0(param_1, D_001D2950, 1);
-  data->anims[7] = func_0009C7A0(param_1, D_001D3314, 1);
-  data->anims[8] = func_0009C7A0(param_1, D_001D2A30, 1);
-  prop = func_0009CD40(param_1, D_001D2940);
+  data->anims[0] = func_0009C7A0(actor, D_001D381C, 0);
+  data->anims[1] = func_0009C7A0(actor, D_001D4F5C, 1);
+  data->anims[2] = func_0009C7A0(actor, D_001D2ACC, 1);
+  data->anims[3] = func_0009C7A0(actor, D_001D2A60, 1);
+  data->anims[4] = func_0009C7A0(actor, D_001D383C, 1);
+  data->anims[5] = func_0009C7A0(actor, D_001D3830, 1);
+  data->anims[6] = func_0009C7A0(actor, D_001D2950, 1);
+  data->anims[7] = func_0009C7A0(actor, D_001D3314, 1);
+  data->anims[8] = func_0009C7A0(actor, D_001D2A30, 1);
+  prop = func_0009CD40(actor, D_001D2940);
   if (prop) {
     data->attack.Copy((Vec3 *)(prop + 0x54));
   } else {
     data->attack.Set(800.0f, 600.0f, 200.0f);
   }
-  Vec3 *v = (Vec3 *)func_0009C7A0(param_1, D_001D2940, 0);
+  Vec3 *v = (Vec3 *)func_0009C7A0(actor, D_001D2940, 0);
   if (v) data->attack.Copy(v);
-  float *f = (float *)func_0009C7A0(param_1, D_001D32F4, 0);
+  float *f = (float *)func_0009C7A0(actor, D_001D32F4, 0);
   if (f) data->turningRadius = *f;
   else data->noTurningRadius = 1;
-  data->chaseRange = *(float *)func_0009C7A0(param_1, D_001D4F48, 1);
-  data->health = func_0009C7A0(param_1, D_001D28FC, 3);
+  data->chaseRange = *(float *)func_0009C7A0(actor, D_001D4F48, 1);
+  data->health = func_0009C7A0(actor, D_001D28FC, 3);
   func_001100A0(obj->node, &mtx);
   best = 3.402823466e+38f;
   for (i = 0; i != data->path->count; i++) {
@@ -117,14 +120,14 @@ void func_0004B640(int param_1)
   data->unk9c = -1;
   colors->Init(0.0f, 1.0f, 0.5f);
   data->state = 5;
-  func_00045A60(param_1);
-  data->sounds[0] = func_000A1BB0(param_1, D_001D4F14);
-  data->sounds[1] = func_000A1BB0(param_1, D_001D4F00);
-  data->sounds[2] = func_000A1BB0(param_1, D_001D4EF0);
-  data->sounds[3] = func_000A1BB0(param_1, D_001D4EE4);
-  data->sounds[4] = func_000A1BB0(param_1, D_001D4F3C);
-  data->sounds[5] = func_000A1BB0(param_1, D_001D4F30);
-  data->sounds[6] = func_000A1BB0(param_1, D_001D3530);
+  func_00045A60(actor);
+  data->sounds[0] = func_000A1BB0(actor, D_001D4F14);
+  data->sounds[1] = func_000A1BB0(actor, D_001D4F00);
+  data->sounds[2] = func_000A1BB0(actor, D_001D4EF0);
+  data->sounds[3] = func_000A1BB0(actor, D_001D4EE4);
+  data->sounds[4] = func_000A1BB0(actor, D_001D4F3C);
+  data->sounds[5] = func_000A1BB0(actor, D_001D4F30);
+  data->sounds[6] = func_000A1BB0(actor, D_001D3530);
   _ReadWriteBarrier();
   func_00131990(D_001D29C7);
 }
