@@ -106,7 +106,7 @@ void func_0008F9E0(void)
   }
 }
 
-void func_0008FB40(void){extern int D_00302E20[0x380],D_001D6F98,mark_count,D_00304148,D_00303C50,D_00303C54,D_00303C58,D_00303C70,D_00303C6C,D_00303C78,D_00303C20,D_00303C28,D_00303C2C,D_00303C74,D_00303C30,D_00303C40;int func_0011BF40(...);int func_0011BDD0(...);void func_0008F860(void);mark_count=0;for(int i=0;i<0x380;i++)D_00302E20[i]=0;D_00304148=func_0011BF40(&D_001D6F98,0);D_00303C20=func_0011BDD0(D_00304148,0);D_00303C50=1;D_00303C54=1;D_00303C58=0;D_00303C70=0;D_00303C6C=0;D_00303C78=0;D_00303C28=2;D_00303C2C=2;D_00303C74=2;D_00303C30=D_00303C20;D_00303C40=3;func_0008F860();}
+void func_0008FB40(void){extern int marks[0x380],D_001D6F98,mark_count,D_00304148,D_00303C50,D_00303C54,D_00303C58,D_00303C70,D_00303C6C,D_00303C78,D_00303C20,D_00303C28,D_00303C2C,D_00303C74,D_00303C30,D_00303C40;int func_0011BF40(...);int func_0011BDD0(...);void func_0008F860(void);mark_count=0;for(int i=0;i<0x380;i++)marks[i]=0;D_00304148=func_0011BF40(&D_001D6F98,0);D_00303C20=func_0011BDD0(D_00304148,0);D_00303C50=1;D_00303C54=1;D_00303C58=0;D_00303C70=0;D_00303C6C=0;D_00303C78=0;D_00303C28=2;D_00303C2C=2;D_00303C74=2;D_00303C30=D_00303C20;D_00303C40=3;func_0008F860();}
 
 void func_0008FBD0(void)
 {
@@ -122,7 +122,7 @@ void func_0008FBD0(void)
   return;
 }
 
-void func_0008FBF0(void) { struct S { int a[3]; float c; int d; float t; int r[22]; }; extern int mark_count; extern int D_00302E20[0x380]; extern float D_001D27B8; int func_0008F9E0(...); S *p=(S*)D_00302E20; if(mark_count){ int i=0; int n=mark_count; if(n>0){ S *q=p; S *end=p+n; do { if((p->t-=p->c)<D_001D27B8){ mark_count=--n; end--; *q=*end; i--; n=*(volatile int*)&mark_count; q--; p=q; } i++; q++; p++; } while(i<n); } } func_0008F9E0(); }
+void func_0008FBF0(void) { struct S { int a[3]; float c; int d; float t; int r[22]; }; extern int mark_count; extern int marks[0x380]; extern float D_001D27B8; int func_0008F9E0(...); S *p=(S*)marks; if(mark_count){ int i=0; int n=mark_count; if(n>0){ S *q=p; S *end=p+n; do { if((p->t-=p->c)<D_001D27B8){ mark_count=--n; end--; *q=*end; i--; n=*(volatile int*)&mark_count; q--; p=q; } i++; q++; p++; } while(i<n); } } func_0008F9E0(); }
 
 struct Mark { float r, g, b, fade, size, life; int pad[2]; float m[12]; V3 pos; int w; unsigned char type; int q[3]; };
 #pragma optimize("y", on)
@@ -140,7 +140,7 @@ void draw_marks(void)
 {
   extern int mark_count;
   extern char D_00303C28;
-  extern Mark D_00302E20[];
+  extern Mark marks[];
   int func_0012F120(...);
   int func_001364D0(...);
   int func_00138440(...);
@@ -167,27 +167,27 @@ void draw_marks(void)
     func_00133F30(&D_00303C28);
     func_001378E0(3, 7);
     for (n = 0; n < mark_count; n++) {
-      if (last != D_00302E20[n].type) {
-        switch (D_00302E20[n].type) {
+      if (last != marks[n].type) {
+        switch (marks[n].type) {
         case 0: u0 = 0.0f; v0 = 0.0f; u1 = 0.5f; v1 = 0.5f; break;
         case 1: u0 = 0.5f; v0 = 0.0f; u1 = 1.0f; v1 = 0.5f; break;
         case 2: u0 = 0.0f; v0 = 0.5f; u1 = 0.5f; v1 = 1.0f; break;
         case 3: u0 = 0.5f; v0 = 0.5f; u1 = 1.0f; v1 = 1.0f; break;
         }
-        last = D_00302E20[n].type;
+        last = marks[n].type;
       }
-      a = D_00302E20[n].life * D_00302E20[n].life;
-      b = D_00302E20[n].size - a * D_00302E20[n].size;
-      colour = func_00137870(a * D_00302E20[n].r, a * D_00302E20[n].g, a * D_00302E20[n].b, 1.0f);
+      a = marks[n].life * marks[n].life;
+      b = marks[n].size - a * marks[n].size;
+      colour = func_00137870(a * marks[n].r, a * marks[n].g, a * marks[n].b, 1.0f);
       q0.x = -b; q0.y = b; q0.z = 0.0f;
       q1.x = b; q1.y = b; q1.z = 0.0f;
       q2.x = -b; q2.y = -b; q2.z = 0.0f;
       q3.x = b; q3.y = -b; q3.z = 0.0f;
-      func_0012F610(&q0, D_00302E20[n].m);
-      func_0012F610(&q1, D_00302E20[n].m);
-      func_0012F610(&q2, D_00302E20[n].m);
-      func_0012F610(&q3, D_00302E20[n].m);
-      ox = D_00302E20[n].pos.x; oy = D_00302E20[n].pos.y; oz = D_00302E20[n].pos.z;
+      func_0012F610(&q0, marks[n].m);
+      func_0012F610(&q1, marks[n].m);
+      func_0012F610(&q2, marks[n].m);
+      func_0012F610(&q3, marks[n].m);
+      ox = marks[n].pos.x; oy = marks[n].pos.y; oz = marks[n].pos.z;
       q0.x = *(volatile float *)&q0.x + ox; q0.y += oy; q0.z = *(volatile float *)&q0.z + oz;
       q1.x = *(volatile float *)&q1.x + ox; q1.y += oy; q1.z = *(volatile float *)&q1.z + oz;
       q2.x = *(volatile float *)&q2.x + ox; q2.y += oy; q2.z = *(volatile float *)&q2.z + oz;
@@ -213,7 +213,7 @@ void draw_marks(void)
 void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6)
 {
   extern int mark_count;
-  extern char D_00302E20[];
+  extern char marks[];
   extern float D_001D290C, D_001D6008, D_001D27B0, D_001D3200, D_001D27AC;
   extern unsigned int D_001E4618;
   float func_00131210(int);
@@ -229,7 +229,7 @@ void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6
   float ang, t1;
   int *q;
   if (mark_count < 0x20) {
-    q = (int *)(D_00302E20 + mark_count * 0x70);
+    q = (int *)(marks + mark_count * 0x70);
     ((float *)q)[0] = (float)((col >> 16) & 0xff) * D_001D6008;
     ((float *)q)[1] = (float)((col >> 8) & 0xff) * D_001D6008;
     ((float *)q)[2] = (float)(col & 0xff) * D_001D6008;

@@ -562095,6 +562095,7 @@
   "D_002EEEB8": "g_cameraLedgeBlend",
   "D_002EEF08": "g_cameraPosition",
   "D_002EEF30": "g_cameraMatrix",
+  "D_00302E20": "marks",
   "D_00304144": "mark_count",
   "D_00304200": "effect_slots",
   "D_00305E20": "effect_slot_count",
