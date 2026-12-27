@@ -1085,7 +1085,7 @@ extern float D_001D27B0;
 extern double D_001DF1B0;
 void func_00011CB0(float *dst, void *src);
 #pragma intrinsic(fabs)
-bool _func_0012FF40(float *out, void *src)
+bool mat4_invert(float *out, void *src)
 {
   __declspec(align(16)) float m[4][4];
   __declspec(align(16)) float inv[4][4];

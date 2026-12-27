@@ -173,7 +173,7 @@ void func_001177F0(uint *param_1)
 #pragma optimize("p", on)
 void func_00117A10(unsigned int count, int vertices, unsigned short *indices, int uv, int output)
 {
-    int func_0012F120(...), vec3_sub(...), func_0012EE00(...), func_0012FF40(...), func_0012F250(...);
+    int func_0012F120(...), vec3_sub(...), func_0012EE00(...), mat4_invert(...), func_0012F250(...);
     __declspec(align(16)) WeldVertex tex[3], pos[3], tm[4], pm[4], result[4], inv[4];
     unsigned int left;
     float *out;
@@ -207,7 +207,7 @@ void func_00117A10(unsigned int count, int vertices, unsigned short *indices, in
             vec3_sub(&pm[1], &pos[2], &pos[0]);
             func_0012EE00(&pm[2], &pm[0], &pm[1]);
             pm[3] = pos[0];
-            func_0012FF40(inv, pm);
+            mat4_invert(inv, pm);
             func_0012F120(tm);
             tm[0].x = tex[1].x - tex[0].x;
             tm[0].y = tex[1].y - tex[0].y;
