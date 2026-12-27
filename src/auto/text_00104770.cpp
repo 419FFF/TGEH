@@ -3,7 +3,11 @@
 #include "ghidra.h"
 #include "string.h"
 
-void func_00104770(void)
+// Per-frame update of the Edgar hunt's game state machine. In the first state it cleans up and
+// hands over to the stage once the player's props are gone; in the second it spawns the hunt
+// object at (0, 0, 100) with its name and limits, then runs the timed effects. Sets the state
+// back to 2 at the end.
+void _func_00104770(void)
 {
     extern int _D_00324F70, _D_00324F2C, _D_00324F1C, _D_00324EB8, _D_00324F20[3], _D_00313B60;
     extern char _D_001DE7CC, _D_00324EC0, _D_0000FFFF;
