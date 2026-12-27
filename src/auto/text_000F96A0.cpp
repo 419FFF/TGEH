@@ -109,6 +109,9 @@ void func_000F97A0(int param_1, int *param_2)
   }
 }
 
+/* Sets up this stage's state: clears the object pool counters, allocates the
+   pool and the stage record, fills the record's fields from the level's data,
+   and registers the update callbacks. */
 void _func_000F9910(void)
 {
     int func_00116A90(...);
@@ -133,7 +136,7 @@ void _func_000F9910(void)
     extern S12_ D_001DD148;
     extern char D_001DD13C, D_001DD130, D_001D88E8, D_001DD124, D_001D74E0, D_001DD114, D_001D29C7;
     unsigned int off;
-    int a, b;
+    int first_id, second_id;
 
     D_00324B68 = 0;
     D_00324B6C = 0;
@@ -173,15 +176,15 @@ void _func_000F9910(void)
     *(int *)(D_00324B80 + 0x1d4) = 1;
     *(int *)(D_00324B80 + 0x1d8) = 4;
     func_00117100();
-    a = func_00125BC0(0, &D_001DD13C, func_00136F80, 0);
-    b = func_00125BC0(a, &D_001DD130, func_000F9760, 0);
-    func_00125D20(b, &D_001D88E8, func_001073F0);
-    func_00125D20(b, &D_001DD124, func_000F97A0);
+    first_id = func_00125BC0(0, &D_001DD13C, func_00136F80, 0);
+    second_id = func_00125BC0(first_id, &D_001DD130, func_000F9760, 0);
+    func_00125D20(second_id, &D_001D88E8, func_001073F0);
+    func_00125D20(second_id, &D_001DD124, func_000F97A0);
     func_00117130();
     func_00131990(&D_001D74E0);
     func_00125E80(&D_001DD114, 0);
     func_00131990(&D_001D29C7);
-    func_00125D90(a);
+    func_00125D90(first_id);
 }
 
 int func_000F9BB0(int a,int b){extern int D_00324B74,D_00324B68;int func_0011C3E0(...);int list_push_front(...);int p=D_00324B74;func_0011C3E0(p);for(int i=0;i<0x13a;i++)((int*)p)[i]=0;*(int*)(p+0xc)=a;*(int*)(p+0x18)=0;*(char*)(p+0x15)=0;*(int*)(p+0x10)=b;list_push_front(&D_00324B68,p,p);return p;}
