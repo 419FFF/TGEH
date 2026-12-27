@@ -171,7 +171,7 @@ void func_00068F90(float *p, float *v, bool *hit)
   double func_0012EA60(float *);
   void func_0012ECA0(float *, float);
   double func_00068EA0(float, float, float *);
-  double func_0012EB70(float *, float *);
+  double Vec3Normalize(float *, float *);
   float func_0012E8C0(float *, float *);
   void func_0012ED20(float *, float *, float);
   void func_0012E650(float *, float *);
@@ -206,7 +206,7 @@ void func_00068F90(float *p, float *v, bool *hit)
     {
       float tmp[3];
       if ((v[0] == 0.0f && v[2] == 0.0f) ||
-          (func_0012EB70(tmp, v), tmp[1] = 0.0f, func_0012E8C0(tmp, dir) >= 0.0f))
+          (Vec3Normalize(tmp, v), tmp[1] = 0.0f, func_0012E8C0(tmp, dir) >= 0.0f))
         ahead = true;
     }
     if (*hit) {

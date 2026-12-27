@@ -33,7 +33,7 @@ void func_000EA520(char *p)
   void func_0006D7A0(char *, void *, Params *);
   void func_000EA330(char *);
   void func_0012F610(Vec3 *, void *);
-  float func_0012EB70(void *, Vec3 *);
+  float Vec3Normalize(void *, Vec3 *);
   int *func_0009C7A0(char *, void *, int);
   void func_000A22B0(char *, int, int, int, int, float);
   void func_00011CB0(void *, void *);
@@ -127,7 +127,7 @@ void func_000EA520(char *p)
         w.y = 0.0f;
         func_0012F610(&w, &g);
         w.y = 0.0f;
-        func_0012EB70(&D_003241EC, &w);
+        Vec3Normalize(&D_003241EC, &w);
         D_003241E8 = 1;
         int *anim = func_0009C7A0(D_00324194, &D_001D2A60, 0);
         func_000A22B0(D_00324194 + 0x64, 1, anim[0], anim[1], anim[2], 0.2f);

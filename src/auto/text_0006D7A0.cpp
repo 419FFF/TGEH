@@ -41,7 +41,7 @@ void func_0006D7A0(SweepObject *self, SweepMatrix *m, SweepQuery *query)
   int func_0012F250(...);
   bool obb_overlap_test(...);
   int func_0012ECA0(void *, float);
-  float func_0012EB70(...);
+  float Vec3Normalize(...);
   float func_0012E9D0(...);
   int func_0012E6D0(...);
   SweepList local;
@@ -126,7 +126,7 @@ void func_0006D7A0(SweepObject *self, SweepMatrix *m, SweepQuery *query)
     }
     func_0012ECA0(&dir, step);
     n = (int)(len / step);
-    func_0012EB70(&rem, &v);
+    Vec3Normalize(&rem, &v);
     func_0012ECA0(&rem, len - n * step);
     for (j = 0; j != n + 1; j++) {
       SweepVec delta;

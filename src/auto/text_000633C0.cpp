@@ -46,7 +46,7 @@ static __declspec(noinline) void _func_00063490(float *self, float *a)
   extern float float_1_0;
   extern void vec3_sub(float *, float *, float *);
   extern float vec3_length(float *);
-  extern float _func_0012EB70(float *, float *);
+  extern float Vec3Normalize(float *, float *);
   extern float _func_0012E8C0(float *, float *);
   float t;
   int v[4];
@@ -58,7 +58,7 @@ static __declspec(noinline) void _func_00063490(float *self, float *a)
   v[1] = ((int *)self)[6];
   v[2] = ((int *)self)[7];
   t = (vec3_length(d) - self[0xb]) * self[0xc];
-  _func_0012EB70(w, d);
+  Vec3Normalize(w, d);
   r = _func_0012E8C0(w, (float *)v) * t;
   _func_000633C0(float_1_0 / (float)D_001E4618 * r, (int *)self);
 }

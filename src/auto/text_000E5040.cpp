@@ -44,7 +44,7 @@ void func_000E5040(int trigger, int obj)
     void func_00110000(int);
     void func_00110330(int, int);
     void func_00110060(int, void *);
-    float func_0012EB70(void *, void *);
+    float Vec3Normalize(void *, void *);
     void func_0012ED20(void *, void *, float);
     void func_0012E590(void *, void *);
     OwnerE5 *owner = (OwnerE5 *)obj;
@@ -100,7 +100,7 @@ void func_000E5040(int trigger, int obj)
                 func_0012F7A0(&mtx.m[12], parent3);
                 func_0012F610(&landing_dir, parent3);
                 landing_dir.y = 0.0f;
-                func_0012EB70(&item->v, &landing_dir);
+                Vec3Normalize(&item->v, &landing_dir);
                 item->state = 3;
                 item->speed += owner->unkB80;
             }

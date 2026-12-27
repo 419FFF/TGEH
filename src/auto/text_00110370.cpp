@@ -381,7 +381,7 @@ bool triangle_intersects_box(float *center, float radius, float *v0, float *v1, 
   float func_0012E8C0(float *, float *);
   unsigned char func_00110A20(float, float, float, float, float *);
   void func_0012ECA0(float *, float);
-  float func_0012EB70(float *, float *);
+  float Vec3Normalize(float *, float *);
   float min, max, depth;
   float a[4], c[4], b[4];
   float axis1[4], edge2[4], axis2[4], edge1[4], axis3[4], edge3[4];
@@ -422,17 +422,17 @@ bool triangle_intersects_box(float *center, float radius, float *v0, float *v1, 
   func_001107C0(&min, &max, func_0012E8C0(a, axis3), func_0012E8C0(b, axis3), func_0012E8C0(c, axis3));
   if (!func_00110A20(min, max, -radius, radius, &depth)) return false;
 
-  func_0012EB70(axisA, a);
+  Vec3Normalize(axisA, a);
   func_0012ECA0(axisA, -1.0f);
   func_001107C0(&min, &max, func_0012E8C0(a, axisA), func_0012E8C0(b, axisA), func_0012E8C0(c, axisA));
   if (!func_00110A20(min, max, -radius, radius, &depth)) return false;
 
-  func_0012EB70(axisB, b);
+  Vec3Normalize(axisB, b);
   func_0012ECA0(axisB, -1.0f);
   func_001107C0(&min, &max, func_0012E8C0(a, axisB), func_0012E8C0(b, axisB), func_0012E8C0(c, axisB));
   if (!func_00110A20(min, max, -radius, radius, &depth)) return false;
 
-  func_0012EB70(axisC, c);
+  Vec3Normalize(axisC, c);
   func_0012ECA0(axisC, -1.0f);
   func_001107C0(&min, &max, func_0012E8C0(a, axisC), func_0012E8C0(b, axisC), func_0012E8C0(c, axisC));
   if (!func_00110A20(min, max, -radius, radius, &depth)) return false;

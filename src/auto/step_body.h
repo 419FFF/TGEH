@@ -13,7 +13,7 @@
   int func_0012F250(...);
   char obb_overlap_test(...);
   int func_0012ECA0(void *, float);
-  float func_0012EB70(...);
+  float Vec3Normalize(...);
   float func_0012E9D0(...);
   int func_0012E6D0(...);
 #ifdef OPASSIGN
@@ -202,7 +202,7 @@
     }
     func_0012ECA0(&dir, step);
     n = (int)(len / step);
-    func_0012EB70(&work.rem, v);
+    Vec3Normalize(&work.rem, v);
     func_0012ECA0(&work.rem, len - n * step);
     for (j = 0; j != n + 1; j++) {
 #ifdef CURFLOATS

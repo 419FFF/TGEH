@@ -261,7 +261,7 @@ void func_0005E650()
     void func_000A2DF0(int);
     void func_0005DD10();
     void func_0005DDA0();
-    float func_0012EB70(V3*, V3*);
+    float Vec3Normalize(V3*, V3*);
     float func_0012E8C0(V3*, V3*);
     void vec3_sub(V3*, V3*, V3*);
     float func_0012EA60(V3*);
@@ -328,7 +328,7 @@ void func_0005E650()
     }
 
     if ((float)func_0012E9D0(&D_002EEE58) > 0.0f) {
-        func_0012EB70(&work.temp, &D_002EEE58);
+        Vec3Normalize(&work.temp, &D_002EEE58);
         func_0012ECA0(&work.temp, func_0012E8C0(&work.temp, correction));
         func_0012E650(correction, &work.temp);
     }

@@ -346,7 +346,7 @@ float func_0012EAE0(float *v)
     return len;
 }
 
-float func_0012EB70(float *out,float *v) { extern float float_0_0; extern float float_1_0; float n; float r; float func_00131220(float); n=func_00131220(v[2]*v[2]+v[1]*v[1]+v[0]*v[0]); if((double)float_0_0==(double)n){out[0]=0.0f;out[1]=0.0f;out[2]=1.0f;}else{r=float_1_0/n;out[0]=r*v[0];out[1]=r*v[1];out[2]=r*v[2];} return n; }
+float Vec3Normalize(float *out,float *v) { extern float float_0_0; extern float float_1_0; float n; float r; float func_00131220(float); n=func_00131220(v[2]*v[2]+v[1]*v[1]+v[0]*v[0]); if((double)float_0_0==(double)n){out[0]=0.0f;out[1]=0.0f;out[2]=1.0f;}else{r=float_1_0/n;out[0]=r*v[0];out[1]=r*v[1];out[2]=r*v[2];} return n; }
 
 float func_0012EBF0(float *out,float *v) {
     extern float func_00131220(float);
@@ -1299,7 +1299,7 @@ void func_00130AC0(float *m, float *axis, float *pivot, float angle)
 {
   float func_00131250(float);
   float func_00131230(float);
-  float func_0012EB70(float *, float *);
+  float Vec3Normalize(float *, float *);
   void func_00011CB0(float *, float *);
   void MatrixScale(float *, float);
   void __stdcall func_0010F29B(float *, float *, float *);
@@ -1313,7 +1313,7 @@ void func_00130AC0(float *m, float *axis, float *pivot, float angle)
   __declspec(align(16)) float r[4][4];
   a[3][2] = 0.0f; a[3][1] = 0.0f; a[3][0] = 0.0f; a[2][3] = 0.0f; a[1][3] = 0.0f; a[0][3] = 0.0f; a[3][3] = 1.0f;
   r[3][2] = 0.0f; r[3][1] = 0.0f; r[3][0] = 0.0f; r[2][3] = 0.0f; r[1][3] = 0.0f; r[0][3] = 0.0f; r[3][3] = 1.0f;
-  func_0012EB70(n, axis);
+  Vec3Normalize(n, axis);
   a[0][0] = n[0] * n[0]; a[1][0] = n[1] * n[0]; a[2][0] = n[2] * n[0];
   a[0][1] = n[1] * n[0]; a[1][1] = n[1] * n[1]; a[2][1] = n[2] * n[1];
   a[0][2] = n[2] * n[0]; a[1][2] = n[2] * n[1]; a[2][2] = n[2] * n[2];

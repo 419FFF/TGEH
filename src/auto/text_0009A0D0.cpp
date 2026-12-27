@@ -82,7 +82,7 @@ void func_0009A460(void)
   extern int D_00307DD0, D_00313B60, D_00324AFC, D_00307F08;
   int func_001100A0(...);
   int vec3_sub(...);
-  float func_0012EB70(...);
+  float Vec3Normalize(...);
   float func_0012E8C0(...);
   float vec3_length(...);
   float func_0012E9D0(...);
@@ -109,7 +109,7 @@ void func_0009A460(void)
         continue;
       func_001100A0(*(int *)(obj + 0x2c), &matrix);
       vec3_sub(delta, matrix + 0x30, camera + 0x30);
-      func_0012EB70(dir, delta);
+      Vec3Normalize(dir, delta);
       if (func_0012E8C0(delta, camera + 0x20) > 0.5f) {
         size = *(float *)(obj + 0x34) / vec3_length(delta);
         if (func_0012E9D0(delta) >= 9000000.0f)

@@ -17,7 +17,7 @@ int func_0012F7A0(...);
 int vec3_sub(...);
 int vec3_length(...);
 int func_00131760(...);
-int func_0012EB70(...);
+int Vec3Normalize(...);
 int func_001105E0(...);
 int object_activate(...);
 float func_00131230(...);
@@ -73,7 +73,7 @@ void func_0012ECA0(GhostVec3 *, float);
 void func_0012F7A0(GhostVec3 *, const GhostMtx *);
 float func_0012EA60(GhostVec3 *);
 float func_0012E940(const GhostVec3 *);
-float func_0012EB70(GhostVec3 *, const GhostVec3 *);
+float Vec3Normalize(GhostVec3 *, const GhostVec3 *);
 void func_00068DA0(GhostMtx *, GhostColor *, int);
 void func_000120B0(int *, float, int, int);
 void func_0009D280(Ghost *);
@@ -217,7 +217,7 @@ void func_000C0B90(Ghost *ghost)
         } else {
             func_00110060(ghost->model, &m);
             func_0012E590(&m.pos, &ghost->velocity);
-            func_0012EB70(&push, &ghost->velocity);
+            Vec3Normalize(&push, &ghost->velocity);
             func_0012ECA0(&push, (float)*(int *)(info + 0x310));
             func_0012E590(&m.pos, &push);
             func_001105E0(ghost->model, &m, 0);

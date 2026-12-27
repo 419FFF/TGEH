@@ -37,7 +37,7 @@ void func_00014DD0(char *obj)
   void func_0012F2E0(void *, void *);
   void func_0012F910(void *, float);
   void func_0012F610(void *, void *);
-  float func_0012EB70(void *, void *);
+  float Vec3Normalize(void *, void *);
   float func_00014C40(int, int, bool);
   float func_00014A30(int, int, float *, int, float *, int);
   Thrown *s = (Thrown *)(*(int *)(obj + 0x110) + (int)&D_00307DF8 - (int)&D_00307DF8 + (int)&D_001E461C - (int)&D_001E461C);
@@ -171,7 +171,7 @@ void func_00014DD0(char *obj)
       func_0012FE20(&m4, pitch, yaw, 0.0f);
     }
     func_0012F610(&s->vel, &m4);
-    func_0012EB70(m.m[2], &s->vel);
+    Vec3Normalize(m.m[2], &s->vel);
     ((Vec3f *)m.m[0])->Set(m.m[2][2], m.m[2][1], -m.m[2][0]);
     func_00130590(&m);
     func_001105E0(*(int *)(obj + 0x2c), &m, 0);
