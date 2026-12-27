@@ -7,7 +7,10 @@ struct S_00026510 {
   void init() { a = 0; b = 0; c = 0; d = 0; e = 0; f = 0; g = 0; }
 };
 
-void func_000266A0(int param_1)
+/* Per-frame update of an object that latches onto the player: on first use it sets up its
+   attachment transform and starts its animation; while latched it counts its timer up, and when
+   the timer runs out it lets go of the player and plays the release animation. */
+void func_000266A0(int obj)
 {
   int func_00110060(...);
   int func_0012F910(...);
@@ -30,69 +33,69 @@ void func_000266A0(int param_1)
   int func_0012F730(...);
   int *object_get_property(...);
   extern undefined D_001D2878;
-  int *piVar1;
-  int *puVar4;
-  int local_a0[4];
-  __declspec(align(16)) char local_90 [48];
-  char local_60 [16];
-  char local_50 [64];
+  int *latch;
+  int *prop;
+  int player_pos[4];
+  __declspec(align(16)) char mtx[48];
+  char hit_info[16];
+  char player_mtx[64];
 
-  piVar1 = *(int **)(param_1 + 0x110);
-  if (!*(char *)((int)piVar1 + 0x1a)) {
-    if (!(*(unsigned char *)(param_1 + 0x11) & 2)) {
+  latch = *(int **)(obj + 0x110);
+  if (!*(char *)((int)latch + 0x1a)) {
+    if (!(*(unsigned char *)(obj + 0x11) & 2)) {
       return;
     }
-    func_00110060(*(int *)(param_1 + 0x2c),local_90);
-    func_0012F910(local_90,piVar1[5]);
-    func_001105E0(*(int *)(param_1 + 0x2c),local_90,0);
-    func_00110000(*(int *)(param_1 + 0x2c));
-    func_0012ECA0(param_1 + 0xf4,piVar1[5]);
-    func_0012ECA0(param_1 + 0x30,piVar1[5]);
-    *(float *)(param_1 + 0x50) = *(float *)&piVar1[5] * *(float *)(param_1 + 0x50);
-    *(char *)((int)piVar1 + 0x1a) = 1;
+    func_00110060(*(int *)(obj + 0x2c), mtx);
+    func_0012F910(mtx, latch[5]);
+    func_001105E0(*(int *)(obj + 0x2c), mtx, 0);
+    func_00110000(*(int *)(obj + 0x2c));
+    func_0012ECA0(obj + 0xf4, latch[5]);
+    func_0012ECA0(obj + 0x30, latch[5]);
+    *(float *)(obj + 0x50) = *(float *)&latch[5] * *(float *)(obj + 0x50);
+    *(char *)((int)latch + 0x1a) = 1;
   }
-  if (*(char *)((int)piVar1 + 0x19)) {
-    if (!*(char *)(piVar1 + 6)) {
-      *(char *)(piVar1 + 6) = 1;
-      func_0011DED0(piVar1[1]);
-      piVar1[4] = 0;
-      func_000A1D10(piVar1[3],2,0,((undefined *)&D_0000FFFF),0x41c00000,0x3e4ccccd);
+  if (*(char *)((int)latch + 0x19)) {
+    if (!*(char *)(latch + 6)) {
+      *(char *)(latch + 6) = 1;
+      func_0011DED0(latch[1]);
+      latch[4] = 0;
+      func_000A1D10(latch[3], 2, 0, ((undefined *)&D_0000FFFF), 0x41c00000, 0x3e4ccccd);
     }
     else {
-      piVar1[4] = 0x3f800000;
+      latch[4] = 0x3f800000;
     }
-    *(char *)((int)piVar1 + 0x19) = 0;
+    *(char *)((int)latch + 0x19) = 0;
   }
-  if (*(char *)(piVar1 + 6)) {
-    *(float *)&piVar1[4] = D_001E461C + *(float *)&piVar1[4];
-    if (*(float *)&piVar1[4] > D_001D2A2C) {
-      func_0011DEF0(piVar1[1]);
-      *(char *)(piVar1 + 6) = 0;
-      puVar4 = (int *)piVar1[2];
-      anim_play(param_1 + 100,2,*puVar4,puVar4[1],puVar4[2],0x3e4ccccd);
-      *(char *)(param_1 + 0x174) = 0;
+  if (*(char *)(latch + 6)) {
+    *(float *)&latch[4] = D_001E461C + *(float *)&latch[4];
+    if (*(float *)&latch[4] > D_001D2A2C) {
+      func_0011DEF0(latch[1]);
+      *(char *)(latch + 6) = 0;
+      prop = (int *)latch[2];
+      anim_play(obj + 100, 2, *prop, prop[1], prop[2], 0x3e4ccccd);
+      *(char *)(obj + 0x174) = 0;
       return;
     }
     if (func_00011D20(g_player) == '\0') {
-      func_00110060(*(int *)(*piVar1 + 0x2c),local_90);
-      if (func_0002EC40(local_60,(*(float *)&piVar1[4] >= float_1_0 ? float_1_0 : *(float *)&piVar1[4]) * D_001D35FC + D_001D35F8,50.0f,g_player,0) != '\0') {
+      func_00110060(*(int *)(*latch + 0x2c), mtx);
+      if (func_0002EC40(hit_info, (*(float *)&latch[4] >= float_1_0 ? float_1_0 : *(float *)&latch[4]) * D_001D35FC + D_001D35F8, 50.0f, g_player, 0) != '\0') {
         memset((void *)(g_player + 0x150), 0, 0x2c);
         *(char *)(g_player + 0x174) = 1;
-        *(int *)(g_player + 0x160) = param_1;
+        *(int *)(g_player + 0x160) = obj;
         *(int *)(g_player + 0x178) = 10;
-        local_a0[0] = *(int *)(g_player + 0xe8);
-        local_a0[1] = *(int *)(g_player + 0xec);
-        local_a0[2] = *(int *)(g_player + 0xf0);
-        func_00110060(*(int *)(g_player + 0x2c),local_50);
-        func_0012F730(g_player + 0x150,local_a0,local_50);
-        puVar4 = object_get_property(param_1,((undefined *)&D_001D2878),0);
-        if (puVar4 != 0) {
-          *(int *)(g_player + 0x16c) = *puVar4;
+        player_pos[0] = *(int *)(g_player + 0xe8);
+        player_pos[1] = *(int *)(g_player + 0xec);
+        player_pos[2] = *(int *)(g_player + 0xf0);
+        func_00110060(*(int *)(g_player + 0x2c), player_mtx);
+        func_0012F730(g_player + 0x150, player_pos, player_mtx);
+        prop = object_get_property(obj, ((undefined *)&D_001D2878), 0);
+        if (prop != 0) {
+          *(int *)(g_player + 0x16c) = *prop;
         }
       }
     }
   }
-  *(char *)(param_1 + 0x174) = 0;
+  *(char *)(obj + 0x174) = 0;
   return;
 }
 
