@@ -179,6 +179,9 @@ done:
     (*(void (**)(int))(D_00325318 + *(unsigned char *)(param_1 + 0x22) * 0x1c))(param_1);
   return count;
 }
+// Recursive sweep over the object tree under root: clips the segments of every
+// object in the region against the bounds, and when a segment passes near the
+// test edge, recurses into the object's child list with the clipped results.
 void _func_00120300(char *root, unsigned int n, unsigned int *counts, float *pts, float *bounds)
 {
   int func_0011FD20(...);
