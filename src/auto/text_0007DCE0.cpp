@@ -3,6 +3,19 @@
 #include "ghidra.h"
 #include <xmmintrin.h>
 struct V3 { float x, y, z; };
+/* The mesh_alloc() block for particles: five (count, array) pairs. */
+struct ParticleMesh {
+    int count;       /* +0x00 particles */
+    char *positions; /* +0x04 x, y, z (12 bytes each) */
+    int normal_count;
+    char *normals;   /* +0x0c (12 bytes each) */
+    int color_count;
+    char *colors;    /* +0x14 r, g, b, a (16 bytes each) */
+    int corner_count;
+    char *corners;   /* +0x1c (8 bytes each) */
+    int uv_count;
+    char *uvs;       /* +0x24 */
+};
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
