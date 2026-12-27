@@ -300,50 +300,69 @@ void func_000854B0(void)
   } while ((int)record < (int)&D_002FDD94);
 }
 
-void func_000854E0(int param_1, int param_2) {
-extern char D_002FDD64[], D_002FDD70[];
-extern unsigned int D_002FDD80,D_002FDD90,D_002FDD94,D_003080F4;
-extern char D_002FDD74,D_002FDD84;
-int func_00110060(...),func_00110420(...),func_001105E0(...),func_00110000(...),func_000F8F40(...),func_00110480(...),func_0011E3A0(...),func_0011DED0(...);
-float func_00131760(void);
-extern float float_0_1,D_001D29D8,D_001D2C00,D_001D27EC,D_001D28C0,float_1_0;
-unsigned int u=999999999;
-int *p=0;
-__declspec(align(16)) char local[64];
-if(*(unsigned int*)D_002FDD70<u){u=*(unsigned int*)D_002FDD70;p=(int*)D_002FDD64;}
-if(D_002FDD80<u){u=D_002FDD80;p=(int*)&D_002FDD74;}
-if(D_002FDD90<u)p=(int*)&D_002FDD84;
-func_00110060(*(int*)(param_1+0x2c),local);
-int *q=*(int**)(*p+0x2c);
-if(q)func_00110420(*p,*q);
-func_001105E0(*p,local,0);
-func_00110000(*p);
-int r=func_000F8F40(*(int*)(param_1+0x2c));
-func_00110480(*(int*)(r+0xe0),*p,8);
-func_0011E3A0(p[1],&param_2);
-func_0011DED0(p[1]);
-p[3]=D_002FDD94++;
-if(param_2) {
-int x=p[1];
+// Starts one effect emitter. Of the three pool slots it takes the one used longest ago, hands
+// it to the actor's effect owner and stamps its use count. When result is nonzero it also
+// writes the emitter's four-float block for the effect mode in D_003080F4.
+void func_000854E0(int param_1, int result)
+{
+  extern char D_002FDD64[], D_002FDD70[];
+  extern unsigned int D_002FDD80, D_002FDD90, D_002FDD94, D_003080F4;
+  extern char D_002FDD74, D_002FDD84;
+  int func_00110060(...), func_00110420(...), func_001105E0(...), func_00110000(...), func_000F8F40(...), func_00110480(...), func_0011E3A0(...), func_0011DED0(...);
+  float func_00131760(void);
+  extern float float_0_1, D_001D29D8, D_001D2C00, D_001D27EC, D_001D28C0, float_1_0;
+  unsigned int best = 999999999;
+  int *slot = 0;
+  __declspec(align(16)) char xform[64];
+  int *prev_node;
+  int owner;
 
-switch(D_003080F4) { case 1: {
- double v=func_00131760()*float_0_1;
- float *dest=(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+0);
- *dest=(float)(v+D_001D2C00);
- *(int *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+4)=0x3f800000;
- *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+8)=func_00131760()*float_0_1+D_001D28C0;
- *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+12)=(func_00131760()+float_1_0)*float_0_1;
- } break; case 2: case 10: 
- *(int *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+0)=0x3f800000;
- *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+4)=func_00131760()*float_0_1+D_001D29D8;
- *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+8)=func_00131760()*float_0_1+D_001D27EC;
- *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+12)=func_00131760()*D_001D2C00+float_0_1;
- break; default: 
- *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+0)=func_00131760()*D_001D2C00+D_001D27EC;
- *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+4)=func_00131760()*D_001D2C00+D_001D27EC;
- *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+8)=func_00131760()*D_001D2C00+D_001D27EC;
- *(float *)(*(int*)(*(int*)(*(int*)(x+0x50)+0x2c)+0x14)+12)=func_00131760()*D_001D2C00+float_0_1;
- break; }
-}
+  if (*(unsigned int *)D_002FDD70 < best) {
+    best = *(unsigned int *)D_002FDD70;
+    slot = (int *)D_002FDD64;
+  }
+  if (D_002FDD80 < best) {
+    best = D_002FDD80;
+    slot = (int *)&D_002FDD74;
+  }
+  if (D_002FDD90 < best)
+    slot = (int *)&D_002FDD84;
+  func_00110060(*(int *)(param_1 + 0x2c), xform);
+  prev_node = *(int **)(*slot + 0x2c);
+  if (prev_node)
+    func_00110420(*slot, *prev_node);
+  func_001105E0(*slot, xform, 0);
+  func_00110000(*slot);
+  owner = func_000F8F40(*(int *)(param_1 + 0x2c));
+  func_00110480(*(int *)(owner + 0xe0), *slot, 8);
+  func_0011E3A0(slot[1], &result);
+  func_0011DED0(slot[1]);
+  slot[3] = D_002FDD94++;
+  if (result) {
+    int actor = slot[1];
+    switch (D_003080F4) {
+    case 1: {
+      double v = func_00131760() * float_0_1;
+      float *dest = (float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 0);
+      *dest = (float)(v + D_001D2C00);
+      *(int *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 4) = 0x3f800000;
+      *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 8) = func_00131760() * float_0_1 + D_001D28C0;
+      *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 12) = (func_00131760() + float_1_0) * float_0_1;
+    } break;
+    case 2:
+    case 10:
+      *(int *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 0) = 0x3f800000;
+      *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 4) = func_00131760() * float_0_1 + D_001D29D8;
+      *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 8) = func_00131760() * float_0_1 + D_001D27EC;
+      *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 12) = func_00131760() * D_001D2C00 + float_0_1;
+      break;
+    default:
+      *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 0) = func_00131760() * D_001D2C00 + D_001D27EC;
+      *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 4) = func_00131760() * D_001D2C00 + D_001D27EC;
+      *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 8) = func_00131760() * D_001D2C00 + D_001D27EC;
+      *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 12) = func_00131760() * D_001D2C00 + float_0_1;
+      break;
+    }
+  }
 }
 
