@@ -475,7 +475,7 @@ extern unsigned char D_002FA5BB;
 extern char D_001D4E88;
 
 #pragma optimize("a", on)
-// Draws a text line at (x, y) with the glyph callback set to DrawGlyphHighlight, so the
+// Draws a text line at (x, y) with the glyph callback set to _func_00073600, so the
 // glyphs can take the highlight. A leading "^n" picks one of the color codes; a selected
 // line gets the pulsing highlight color instead, and the callback is cleared afterwards.
 void _func_000737F0(void *label, float x, float y, int selected)
