@@ -256,24 +256,26 @@ void func_0007FD50(void) {
     func_0011D0E0((int)&D_001D6750);
 }
 
-void func_0007FD60(int *p, unsigned int q)
+/* Sets up one effect object: allocates its buffers, fills the source and destination
+   vertex data with random offsets and scales, and configures the effect's parameters. */
+void func_0007FD60(int *effect, unsigned int handle)
 {
   int func_0011CD40(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...), func_0012EA60(...);
   extern float D_001D27EC, D_001D4270, D_001D2BB4, float_1_0, D_001D313C;
   unsigned int i;
-#define SRC(o) (*(float *)(*(int *)(*p + 4) + (o)))
-#define DST(o) (*(float *)(*(int *)(*p + 12) + (o)))
+#define SRC(o) (*(float *)(*(int *)(*effect + 4) + (o)))
+#define DST(o) (*(float *)(*(int *)(*effect + 12) + (o)))
 #define SCALE_D(n) DST((n) * 4) = (float)((double)SRC((n) * 4) * D_001D2BB4);
 #define SCALE_L(n) { long double f = SRC((n) * 4); DST((n) * 4) = (float)(f * D_001D2BB4); }
 #define SCALE_F(n) { float f = SRC((n) * 4); DST((n) * 4) = (float)((long double)f * D_001D2BB4); }
 #define ONE(n) *(int *)&DST((n) * 4) = 0x3f800000;
-  *p = func_0011CD40(10, 10, 1, 4, 1);
+  *effect = func_0011CD40(10, 10, 1, 4, 1);
   for (i = 0; i < 0x78; i += 0xc) {
     SRC(i) = func_00131760() - D_001D27EC;
     SRC(i + 4) = func_00131760() - D_001D27EC;
     SRC(i + 8) = func_00131760() - D_001D27EC;
-    func_0012EA60(*(int *)(*p + 4) + i);
+    func_0012EA60(*(int *)(*effect + 4) + i);
     SRC(i) = (float)(func_00131760() * (double)SRC(i) * D_001D4270);
     SRC(i + 4) = (float)(func_00131760() * (double)SRC(i + 4) * D_001D4270);
     SRC(i + 8) = (float)(func_00131760() * (double)SRC(i + 8) * D_001D4270);
@@ -284,28 +286,28 @@ void func_0007FD60(int *p, unsigned int q)
   _ReadWriteBarrier();
   i = 0;
   SCALE_F(29)
-  *(int *)(*(int *)(*p + 20)) = 0x3f800000;
-  *(int *)(*(int *)(*p + 20) + 4) = 0x3f800000;
-  *(int *)(*(int *)(*p + 20) + 8) = 0x3f800000;
-  *(int *)(*(int *)(*p + 20) + 12) = 0x3f800000;
+  *(int *)(*(int *)(*effect + 20)) = 0x3f800000;
+  *(int *)(*(int *)(*effect + 20) + 4) = 0x3f800000;
+  *(int *)(*(int *)(*effect + 20) + 8) = 0x3f800000;
+  *(int *)(*(int *)(*effect + 20) + 12) = 0x3f800000;
   do {
-    *(float *)(*(int *)(*p + 28) + i) = (func_00131760() + float_1_0) * D_001D313C;
-    int *a = (int *)(*(int *)(*p + 28) + i);
-    int *b = (int *)(*(int *)(*p + 28) + i);
+    *(float *)(*(int *)(*effect + 28) + i) = (func_00131760() + float_1_0) * D_001D313C;
+    int *a = (int *)(*(int *)(*effect + 28) + i);
+    int *b = (int *)(*(int *)(*effect + 28) + i);
     i += 8;
     b[1] = *a;
   } while (i < 32);
-  *(int *)(*(int *)(*p + 36)) = 0;
-  *(int *)(*(int *)(*p + 36) + 4) = 0;
-  *(int *)(*(int *)(*p + 36) + 8) = 0x3f800000;
-  *(int *)(*(int *)(*p + 36) + 12) = 0x3f800000;
-  func_0011CDF0(q);
-  func_0011CE10(q, 0);
-  func_0011CE20(q, 0);
-  func_0011CE30(q, 0x43750000, 0x43750000);
-  func_0011CE50(q, 0xbeb33333, 0xbeb33333, 0xbeb33333, 0);
-  func_0011CF30(q, 0xc3160000, 0xc3160000);
-  func_0011CFC0(q, 0x42480000);
+  *(int *)(*(int *)(*effect + 36)) = 0;
+  *(int *)(*(int *)(*effect + 36) + 4) = 0;
+  *(int *)(*(int *)(*effect + 36) + 8) = 0x3f800000;
+  *(int *)(*(int *)(*effect + 36) + 12) = 0x3f800000;
+  func_0011CDF0(handle);
+  func_0011CE10(handle, 0);
+  func_0011CE20(handle, 0);
+  func_0011CE30(handle, 0x43750000, 0x43750000);
+  func_0011CE50(handle, 0xbeb33333, 0xbeb33333, 0xbeb33333, 0);
+  func_0011CF30(handle, 0xc3160000, 0xc3160000);
+  func_0011CFC0(handle, 0x42480000);
 }
 
 #pragma optimize("p", off)
