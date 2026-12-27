@@ -185,10 +185,14 @@ float func_00018D90(int param_1)
 struct Vec4_18EB0 { float x, y, z, w; };
 
 #pragma optimize("y", on)
-void enemy_watch_update(int param_1)
+// Enemy that watches for the player: when the player stands in front of it, it
+// plays its alert animation and tracks them, turning its head toward them each
+// frame. The state (the first int of the state block) is 0 start, 1 watch,
+// 2 alert, 3 hold, 4 done; the three sub-objects are updated by enemy_part_update.
+void enemy_watch_update(int enemy)
 {
   struct Check {
-    static __forceinline bool inFront(int param_1, int *puVar1)
+    static __forceinline bool inFront(int enemy, int *state)
     {
       extern int D_00307DF8;
       extern float D_001D2CEC;
@@ -205,16 +209,16 @@ void enemy_watch_update(int param_1)
       v.w = *(float *)(D_00307DF8 + 0xf4);
       func_001100A0(*(int *)(D_00307DF8 + 0x2c), &h1);
       func_0012F7A0(&v, h1);
-      d[0] = v.x - *(float *)&puVar1[0x6e];
+      d[0] = v.x - *(float *)&state[0x6e];
       d[1] = 0.0f;
-      d[2] = v.z - *(float *)&puVar1[0x70];
+      d[2] = v.z - *(float *)&state[0x70];
       if (!(d[0] * d[0] + d[2] * d[2] < D_001D2CEC)) return false;
       func_0012EA60(d);
-      func_001100A0(*(int *)(param_1 + 0x2c), &h2);
+      func_001100A0(*(int *)(enemy + 0x2c), &h2);
       func_0012F6D0(d, h2);
       return d[2] > 0.5f;
     }
-    static __forceinline void rotate(void *m, float x, float y, float z, float w)
+    static __forceinline void rotate(void *mat, float x, float y, float z, float w)
     {
       int func_00068DA0(...);
       __declspec(align(16)) Vec4_18EB0 v;
@@ -222,7 +226,7 @@ void enemy_watch_update(int param_1)
       v.y = y;
       v.z = z;
       v.w = w;
-      func_00068DA0(m, &v, 0);
+      func_00068DA0(mat, &v, 0);
     }
   };
   int func_00056D50(...);
@@ -249,116 +253,116 @@ void enemy_watch_update(int param_1)
   int *func_0009C7A0(...);
   char func_00011D20(...);
   float func_00018D90(...);
-  int *puVar1;
-  int *puVar5;
-  bool bVar3;
-  int iVar7;
-  float local_74;
-  __declspec(align(16)) char local_50[64];
+  int *state;
+  int *anim;
+  bool alert;
+  int i;
+  float target_angle;
+  __declspec(align(16)) char rot_mat[64];
 
-  puVar1 = *(int **)(param_1 + 0x110);
-  bVar3 = false;
-  switch (*puVar1) {
+  state = *(int **)(enemy + 0x110);
+  alert = false;
+  switch (*state) {
   case 0:
-    puVar1[0x20] = 2;
-    func_00056D50(param_1, puVar1 + 0x20);
-    *puVar1 = 1;
+    state[0x20] = 2;
+    func_00056D50(enemy, state + 0x20);
+    *state = 1;
     break;
   case 1:
-    func_00056C00(param_1, puVar1 + 0x20);
-    if (puVar1[0x46] == 0x17 && Check::inFront(param_1, puVar1)) {
-      puVar5 = func_0009C7A0(param_1, D_001D2CC4, 0);
-      func_000A22B0(param_1 + 100, 1, puVar5[0], puVar5[1], puVar5[2], 0x3e4ccccd);
-      *puVar1 = 2;
-      *(char *)&puVar1[0xb7] = 1;
+    func_00056C00(enemy, state + 0x20);
+    if (state[0x46] == 0x17 && Check::inFront(enemy, state)) {
+      anim = func_0009C7A0(enemy, D_001D2CC4, 0);
+      func_000A22B0(enemy + 100, 1, anim[0], anim[1], anim[2], 0x3e4ccccd);
+      *state = 2;
+      *(char *)&state[0xb7] = 1;
     }
     break;
   case 2:
-    if (func_00011D20(param_1) != 0) {
-      func_000A22D0(param_1 + 100);
-      *puVar1 = 1;
+    if (func_00011D20(enemy) != 0) {
+      func_000A22D0(enemy + 100);
+      *state = 1;
       break;
     }
-    bVar3 = true;
-    if (*(char *)&puVar1[0xb7] != 0) {
-      if (*(float *)&puVar1[0xb6] <= func_000A2310(param_1 + 100)) {
-        *(char *)&puVar1[0xb7] = 0;
-        for (iVar7 = 0; iVar7 < 3; iVar7++) {
-          if (puVar1[iVar7 * 5 + 0xb9] == 0) {
-            puVar1[iVar7 * 5 + 0xb9] = 1;
+    alert = true;
+    if (*(char *)&state[0xb7] != 0) {
+      if (*(float *)&state[0xb6] <= func_000A2310(enemy + 100)) {
+        *(char *)&state[0xb7] = 0;
+        for (i = 0; i < 3; i++) {
+          if (state[i * 5 + 0xb9] == 0) {
+            state[i * 5 + 0xb9] = 1;
             break;
           }
         }
       }
     } else {
-      bVar3 = false;
+      alert = false;
     }
-    if (func_000A2370(param_1 + 100) == 0) {
-      puVar5 = (int *)puVar1[0x21];
-      *puVar1 = 3;
-      func_000A22B0(param_1 + 100, 2, puVar5[0], puVar5[1], puVar5[2], 0x3e4ccccd);
-      puVar1[199] = 0;
-      if (Check::inFront(param_1, puVar1)) {
-        puVar5 = func_0009C7A0(param_1, D_001D2CC4, 0);
-        func_000A22B0(param_1 + 100, 1, puVar5[0], puVar5[1], puVar5[2], 0x3e4ccccd);
-        *puVar1 = 2;
-        *(char *)&puVar1[0xb7] = 1;
+    if (func_000A2370(enemy + 100) == 0) {
+      anim = (int *)state[0x21];
+      *state = 3;
+      func_000A22B0(enemy + 100, 2, anim[0], anim[1], anim[2], 0x3e4ccccd);
+      state[199] = 0;
+      if (Check::inFront(enemy, state)) {
+        anim = func_0009C7A0(enemy, D_001D2CC4, 0);
+        func_000A22B0(enemy + 100, 1, anim[0], anim[1], anim[2], 0x3e4ccccd);
+        *state = 2;
+        *(char *)&state[0xb7] = 1;
       }
     }
     break;
   case 3:
-    if (func_00011D20(param_1) != 0) {
-      func_000A22D0(param_1 + 100);
-      *puVar1 = 1;
+    if (func_00011D20(enemy) != 0) {
+      func_000A22D0(enemy + 100);
+      *state = 1;
     }
-    if ((*(float *)&puVar1[199] += D_001E461C) > 0.5f) {
-      *puVar1 = 1;
-      func_00110060(*(int *)(D_00307DF8 + 0x2c), local_50);
-      func_00045D00(puVar1[0x3a], puVar1 + 0x6e);
-      func_00045C20(puVar1[0x3a], 1, 0);
-      if (func_000463C0(puVar1[0x3a], local_50 + 0x30, puVar1[0x3d]) == 0) {
-        puVar5 = (int *)puVar1[0x34];
-        func_000A22B0(param_1 + 100, 2, puVar5[0], puVar5[1], puVar5[2], 0x3e4ccccd);
-        func_00046F90(puVar1[0x3a], *(int *)puVar1[0x35], *(int *)&D_001E461C, puVar1[0x42], 0, 0);
-        puVar1[0x46] = 0x17;
+    if ((*(float *)&state[199] += D_001E461C) > 0.5f) {
+      *state = 1;
+      func_00110060(*(int *)(D_00307DF8 + 0x2c), rot_mat);
+      func_00045D00(state[0x3a], state + 0x6e);
+      func_00045C20(state[0x3a], 1, 0);
+      if (func_000463C0(state[0x3a], rot_mat + 0x30, state[0x3d]) == 0) {
+        anim = (int *)state[0x34];
+        func_000A22B0(enemy + 100, 2, anim[0], anim[1], anim[2], 0x3e4ccccd);
+        func_00046F90(state[0x3a], *(int *)state[0x35], *(int *)&D_001E461C, state[0x42], 0, 0);
+        state[0x46] = 0x17;
       } else {
-        puVar1[0x46] = 0x11;
+        state[0x46] = 0x11;
       }
-      *puVar1 = 1;
+      *state = 1;
     }
     break;
   }
-  if (puVar1[0x46] == 0x83) *puVar1 = 4;
-  if (bVar3) {
-    local_74 = func_00018D90(param_1);
-    *(char *)&puVar1[0xcb] = 0;
+  if (state[0x46] == 0x83) *state = 4;
+  if (alert) {
+    target_angle = func_00018D90(enemy);
+    *(char *)&state[0xcb] = 0;
   } else {
-    local_74 = 0.0f;
+    target_angle = 0.0f;
   }
-  if (*(char *)&puVar1[0xcb] == 0) {
-    if (*(float *)&puVar1[200] == 0.0f && !bVar3) {
-      *(char *)&puVar1[0xcb] = 1;
-      func_001156D0(*(int *)(param_1 + 0x98));
+  if (*(char *)&state[0xcb] == 0) {
+    if (*(float *)&state[200] == 0.0f && !alert) {
+      *(char *)&state[0xcb] = 1;
+      func_001156D0(*(int *)(enemy + 0x98));
     }
-    if (*(char *)&puVar1[0xcb] == 0) {
-      if (*(float *)&puVar1[200] + 0.1f < local_74)
-        *(float *)&puVar1[200] = *(float *)&puVar1[200] + 0.1f;
-      else if (*(float *)&puVar1[200] - 0.1f > local_74)
-        *(float *)&puVar1[200] = *(float *)&puVar1[200] - 0.1f;
+    if (*(char *)&state[0xcb] == 0) {
+      if (*(float *)&state[200] + 0.1f < target_angle)
+        *(float *)&state[200] = *(float *)&state[200] + 0.1f;
+      else if (*(float *)&state[200] - 0.1f > target_angle)
+        *(float *)&state[200] = *(float *)&state[200] - 0.1f;
       else
-        *(float *)&puVar1[200] = local_74;
-      func_0012F120(local_50);
-      Check::rotate(local_50, 0.0f, 1.0f, 0.0f, *(float *)&puVar1[200]);
+        *(float *)&state[200] = target_angle;
+      func_0012F120(rot_mat);
+      Check::rotate(rot_mat, 0.0f, 1.0f, 0.0f, *(float *)&state[200]);
       func_00116800(D_00307D04);
-      func_001155F0(*(int *)(param_1 + 0x98), puVar1[0xca], local_50);
+      func_001155F0(*(int *)(enemy + 0x98), state[0xca], rot_mat);
       func_00116820();
     }
   }
-  iVar7 = 0;
+  i = 0;
   do {
-    func_00018A40(param_1, puVar1, iVar7);
-    iVar7++;
-  } while (iVar7 != 3);
+    func_00018A40(enemy, state, i);
+    i++;
+  } while (i != 3);
 }
 #pragma optimize("", on)
 int _func_00019440(int param_1) { func_000487A0(D_00307D10, *(int *)(*(int *)(param_1 + 0x110) + 0xE8)); return func_00116FB0(*(int *)(param_1 + 0x110)); }
