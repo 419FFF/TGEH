@@ -27,12 +27,17 @@ void func_001031A0(int, float);
 void func_00103160(int, float);
 #pragma intrinsic(fabs)
 #pragma optimize("gy", on)
+// Star Gate animation, run every frame. While D_0031151C is 0 the rings idle on a
+// slow sine sweep. Otherwise a countdown (D_003159A0) plays the gate's opening
+// swing, and after it the ring angles ease toward the crystals' positions. Then
+// it places the three rings (D_00316030, D_00316034, D_00316038 and the matching
+// set on D_0031603C) around the gate and scales the glow object by distance.
 void stargate_animate(void)
 {
   __m128 dummy = _mm_setzero_ps();
   float t, u, a, b;
-  float v[3];
-  float m[16];
+  float axis[3];
+  float mat[16];
   long double n, lt, r, t2, s;
   int tbl;
 
@@ -81,27 +86,27 @@ void stargate_animate(void)
   D_00314FA0 = (D_00314F98 - D_00314FA0) * D_001D28C0 + D_00314FA0;
   D_00314FA4 = ((long double)D_00314FB4 - D_00314FC0) * D_001D9CE8;
 draw:
-  v[0] = 0.0f;
-  v[1] = 1.0f;
-  v[2] = 0.0f;
-  func_001100D0(D_00316030, m);
-  func_00022780(m, (char *)D_00316030 + 0xc0, v, D_00314FEC);
-  func_0010FF70(D_00316030, m);
-  func_00022780(m, (char *)D_00316030 + 0xc0, v, D_001D9CE4 * (long double)D_00314FEC);
-  func_0010FF70(D_00316034, m);
-  func_00022780(m, (char *)D_00316030 + 0xc0, v, D_001D9CE0 * (long double)D_00314FEC);
-  func_0010FF70(D_00316038, m);
-  v[1] = 0.0f;
-  v[2] = 1.0f;
-  func_001100D0(D_0031603C, m);
-  func_00022780(m, (char *)D_0031603C + 0xc0, v, D_00314FF0);
-  func_0010FF70(D_0031603C, m);
-  func_00022780(m, (char *)D_0031603C + 0xc0, v, D_001D9CE4 * (long double)D_00314FF0);
-  func_0010FF70(D_00316040, m);
-  func_00022780(m, (char *)D_0031603C + 0xc0, v, D_001D9CE0 * (long double)D_00314FF0);
-  func_0010FF70(D_00316044, m);
-  func_00110060(D_00316030, m);
-  a = 1.0f - func_0012E7B0(&m[12], &D_00315C80) * D_001D9CDC;
+  axis[0] = 0.0f;
+  axis[1] = 1.0f;
+  axis[2] = 0.0f;
+  func_001100D0(D_00316030, mat);
+  func_00022780(mat, (char *)D_00316030 + 0xc0, axis, D_00314FEC);
+  func_0010FF70(D_00316030, mat);
+  func_00022780(mat, (char *)D_00316030 + 0xc0, axis, D_001D9CE4 * (long double)D_00314FEC);
+  func_0010FF70(D_00316034, mat);
+  func_00022780(mat, (char *)D_00316030 + 0xc0, axis, D_001D9CE0 * (long double)D_00314FEC);
+  func_0010FF70(D_00316038, mat);
+  axis[1] = 0.0f;
+  axis[2] = 1.0f;
+  func_001100D0(D_0031603C, mat);
+  func_00022780(mat, (char *)D_0031603C + 0xc0, axis, D_00314FF0);
+  func_0010FF70(D_0031603C, mat);
+  func_00022780(mat, (char *)D_0031603C + 0xc0, axis, D_001D9CE4 * (long double)D_00314FF0);
+  func_0010FF70(D_00316040, mat);
+  func_00022780(mat, (char *)D_0031603C + 0xc0, axis, D_001D9CE0 * (long double)D_00314FF0);
+  func_0010FF70(D_00316044, mat);
+  func_00110060(D_00316030, mat);
+  a = 1.0f - func_0012E7B0(&mat[12], &D_00315C80) * D_001D9CDC;
   if (a < 0.0f) a = 0.0f;
   else if (a > 1.0f) a = 1.0f;
   func_001031A0(D_00314FE8, D_00315C94 * a * 0.7f);
