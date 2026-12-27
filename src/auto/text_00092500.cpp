@@ -258,7 +258,11 @@ func_0011CDF0(emitter);func_0011CE20(emitter,0);func_0011CE10(emitter,0);func_00
 void _func_00092E20(int p){int _func_0011CFC0(...),_func_0011DED0(...),_func_00116A90(...);int v;_func_0011CFC0(p+0x54,0);_func_0011DED0(p);v=_func_00116A90(0x10,1,0);*(int*)(p+0x17c)=v;*(int*)(v+4)=0;*(int*)(v+8)=0;}
 
 #pragma float_control(precise, on)
-void func_00092E60(int param_1, undefined4 param_2, int param_3)
+// Per-frame update of a spark glow: `active` says whether the glow should be on (the player's
+// mode is one of the spark modes, and a probe toward the target isn't blocked). While it's on,
+// its fade timer is set; while it's off, the light goes out. Once no spark has been alive for
+// 20 frames in a row, the effect ends through func_00110330.
+void func_00092E60(int glow, undefined4 object, int target)
 {
   float func_000957F0(...);
   extern undefined4 g_player;
@@ -268,12 +272,12 @@ void func_00092E60(int param_1, undefined4 param_2, int param_3)
   extern char D_00306E51;
   int func_00110330(...);
   int func_0011CFC0(...);
-  int state = *(int *)(param_1 + 0x17c);
+  int state = *(int *)(glow + 0x17c);
   int hit;
   int active;
   unsigned int i;
   unsigned int count;
-  func_000957F0(param_3 + 0x30, &hit, 0);
+  func_000957F0(target + 0x30, &hit, 0);
   int *mode = *(int **)(g_player + 0x110);
   if (!mode)
     active = 0;
@@ -291,25 +295,25 @@ void func_00092E60(int param_1, undefined4 param_2, int param_3)
   if (*(float *)(state + 8) > float_0_0) {
     *(float *)(state + 8) -= D_001D4210;
     if (*(float *)(state + 8) < float_0_0) {
-      func_0011CFC0(param_1 + 0x54, 0x47c35000);
+      func_0011CFC0(glow + 0x54, 0x47c35000);
       *(int *)(state + 8) = 0;
     }
   } else if (!*(int *)(state + 4) && active) {
     *(int *)(state + 8) = 0x3e4ccccd;
-    *(int *)(state + 0xc) = *(int *)(param_3 + 0x34);
+    *(int *)(state + 0xc) = *(int *)(target + 0x34);
   } else {
-    func_0011CFC0(param_1 + 0x54, 0);
+    func_0011CFC0(glow + 0x54, 0);
   }
   *(int *)(state + 4) = active;
-  *(int *)(param_3 + 0x34) = *(int *)(state + 0xc);
-  count = *(unsigned int *)(param_1 + 0x15c);
+  *(int *)(target + 0x34) = *(int *)(state + 0xc);
+  count = *(unsigned int *)(glow + 0x15c);
   for (i = 0; i < count; i++) {
-    if (*(float *)(*(int *)(param_1 + 0x160) + i * 0x58 + 0x20) != float_0_0)
+    if (*(float *)(*(int *)(glow + 0x160) + i * 0x58 + 0x20) != float_0_0)
       break;
   }
   if (i == count) {
     if (D_00306E51 >= 20) {
-      func_00110330(param_2, 0);
+      func_00110330(object, 0);
       D_00306E51 = 0;
     } else {
       D_00306E51++;
