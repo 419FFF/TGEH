@@ -317,6 +317,10 @@ undefined1 func_00062AB0(undefined4 param_1, undefined4 param_2, undefined4 para
 }
 
 #pragma optimize("y", on)
+/* Updates the camera's aim once per frame: the stick (or the fallback axes) turns the
+   camera's yaw and pitch, which are clamped to the level's bounds, then the camera matrix
+   is rebuilt from them and projected onto the screen, and the game mode is set from the
+   player's state. */
 void camera_aim_update()
 {
     extern float g_game_time, D_002EF4C4, D_001D2A14, D_001D2808;
@@ -348,9 +352,9 @@ void camera_aim_update()
     int func_000B5850(...);
     int func_0005CCC0(...);
     __m128 aligned = _mm_setzero_ps();
-    float matrix[16], yaw[16], pitch[16];
-    unsigned int* transform;
-    float projected[4];
+    float camera_matrix[16], yaw_matrix[16], pitch_matrix[16];
+    unsigned int* camera_transform;
+    float screen_point[4];
     unsigned int origin[4];
 
     if (g_game_time > D_002EF4C4) {
@@ -362,46 +366,48 @@ void camera_aim_update()
         }
     }
     int camera = D_00313B60;
-    func_00110060(D_002EF494, matrix);
-    func_001100A0(D_00313B60, &transform);
-    origin[0] = transform[12];
-    origin[1] = transform[13];
-    origin[2] = transform[14];
-    origin[3] = transform[15];
-    projected[0] = (D_002EF4D0 + matrix[12]) / (*(float*)(camera + 0xe4) * 320.0f);
-    projected[1] = -((D_002EF4D4 + matrix[13]) / (*(float*)(camera + 0xe8) * 240.0f));
-    projected[2] = 1.0f;
-    projected[3] = 1.0f;
-    func_0012ECA0(projected, 10000.0f);
-    func_0012F7A0(projected, transform);
+    func_00110060(D_002EF494, camera_matrix);
+    func_001100A0(D_00313B60, &camera_transform);
+    origin[0] = camera_transform[12];
+    origin[1] = camera_transform[13];
+    origin[2] = camera_transform[14];
+    origin[3] = camera_transform[15];
+    screen_point[0] = (D_002EF4D0 + camera_matrix[12]) / (*(float*)(camera + 0xe4) * 320.0f);
+    screen_point[1] = -((D_002EF4D4 + camera_matrix[13]) / (*(float*)(camera + 0xe8) * 240.0f));
+    screen_point[2] = 1.0f;
+    screen_point[3] = 1.0f;
+    func_0012ECA0(screen_point, 10000.0f);
+    func_0012F7A0(screen_point, camera_transform);
 
     if (D_002EF470) {
         if ((char)func_000A06A0()) {
             int axes = *(int*)(D_00307D08 + 0x10);
-            float x = *(float*)(axes + D_00313B34 * 24);
-            float y = *(float*)(axes + D_00313AD0 * 24);
-            x = func_00131210(x + x) * x;
-            y = func_00131210(y + y) * y;
-            matrix[12] += x * 20.0f;
-            matrix[13] -= y * 20.0f;
-            if (matrix[12] < D_001D5494) {
-                *(unsigned int*)&matrix[12] = 0xc38c0000;
+            float stick_x = *(float*)(axes + D_00313B34 * 24);
+            float stick_y = *(float*)(axes + D_00313AD0 * 24);
+            stick_x = func_00131210(stick_x + stick_x) * stick_x;
+            stick_y = func_00131210(stick_y + stick_y) * stick_y;
+            camera_matrix[12] += stick_x * 20.0f;
+            camera_matrix[13] -= stick_y * 20.0f;
+            /* Clamp the camera's offset to -280..280 (x) and -200..200 (y), and nudge the
+               yaw and pitch back the way they were pushed. */
+            if (camera_matrix[12] < D_001D5494) {
+                *(unsigned int*)&camera_matrix[12] = 0xc38c0000;
                 D_002EF4BC = D_002EF4BC - 0.05f;
-            } else if (matrix[12] > D_001D5490) {
-                *(unsigned int*)&matrix[12] = 0x438c0000;
+            } else if (camera_matrix[12] > D_001D5490) {
+                *(unsigned int*)&camera_matrix[12] = 0x438c0000;
                 D_002EF4BC = D_002EF4BC + 0.05f;
             }
-            if (matrix[13] < D_001D2BE8) {
-                *(unsigned int*)&matrix[13] = 0xc3480000;
+            if (camera_matrix[13] < D_001D2BE8) {
+                *(unsigned int*)&camera_matrix[13] = 0xc3480000;
                 if ((D_002EF474 = D_002EF474 - 0.05f) < D_001D548C)
                     *(unsigned int*)&D_002EF474 = 0xbf32b8c3;
-            } else if (matrix[13] > D_001D35FC) {
-                *(unsigned int*)&matrix[13] = 0x43480000;
+            } else if (camera_matrix[13] > D_001D35FC) {
+                *(unsigned int*)&camera_matrix[13] = 0x43480000;
                 if ((D_002EF474 = D_002EF474 + 0.05f) > D_001D5488)
                     *(unsigned int*)&D_002EF474 = 0x3f5f66f3;
             }
         }
-        func_001105E0(D_002EF494, matrix, 0);
+        func_001105E0(D_002EF494, camera_matrix, 0);
     } else {
         int axes = *(int*)(D_00307D08 + 0x10);
         D_002EF4BC = *(float*)(axes + D_00313B34 * 24) * 0.05f + D_002EF4BC;
@@ -412,13 +418,13 @@ void camera_aim_update()
     }
 
     if (!(char)func_000B5650(8)) {
-        func_00110060(D_00313B60, matrix);
-        func_0012F120(yaw);
-        func_0012F120(pitch);
-        func_0012FCF0(yaw, *(int*)&D_002EF4BC);
-        func_0012FC50(pitch, *(int*)&D_002EF474);
-        func_0012F160(matrix, pitch, yaw);
-        func_001105E0(D_00313B60, matrix, 0);
+        func_00110060(D_00313B60, camera_matrix);
+        func_0012F120(yaw_matrix);
+        func_0012F120(pitch_matrix);
+        func_0012FCF0(yaw_matrix, *(int*)&D_002EF4BC);
+        func_0012FC50(pitch_matrix, *(int*)&D_002EF474);
+        func_0012F160(camera_matrix, pitch_matrix, yaw_matrix);
+        func_001105E0(D_00313B60, camera_matrix, 0);
     } else {
         func_001105E0(D_00313B60, &D_00316180, 0);
     }
@@ -438,7 +444,7 @@ void camera_aim_update()
         if (active)
             D_002EF4C4 = g_game_time + 8.0f;
         func_0012E730(&D_002EF4D0);
-        func_00062AB0(active, D_002EF478, (unsigned int)origin, (unsigned int)projected);
+        func_00062AB0(active, D_002EF478, (unsigned int)origin, (unsigned int)screen_point);
         if (*(short*)(*(int*)(D_00307D08 + 0x10) + D_00313B30 * 24 + 16) && (char)func_000B5850()) {
             if ((char)func_000B5650(12)) {
                 func_0005CCC0(22);
