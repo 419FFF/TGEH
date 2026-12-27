@@ -4,8 +4,6 @@
 #include <xmmintrin.h>
 #include "string.h"
 __declspec(align(16)) struct M760 { float f[16]; };
-struct Item18 { int name; short type; short kind; union { int i; float f; } v[4]; };
-struct Table18 { int pad0; unsigned short count; short pad6; Item18 *items; };
 /* One parsed config line: its name (pooled string), type (1 plain, 2 amend), kind
    (0 number, 1 string, 2 vector, 3 range) and up to four values. */
 struct ConfigItem { char *name; short type; short kind; union { int i; float f; } v[4]; };
