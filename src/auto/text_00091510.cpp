@@ -236,55 +236,58 @@ struct S91B50 {
     float timer; int kind; int target; unsigned char active; char unk_6d; unsigned char follow; char unk_6f[5];
     S91B50_Vec pos; S91B50_Vec last;
 };
-void particle_trail_update(S91B50 *s)
+// Advances a particle trail by one frame: it stores the trail's last position, moves its
+// particles with the followed target when there is one, fades each particle by its kind's
+// rate, and ends the trail once every particle is dead and its timer has run out.
+void particle_trail_update(S91B50 *trail)
 {
     extern unsigned int frame_rate;
     extern float frame_time;
     extern S91B50_Kind particle_kinds[];
     int vec3_sub(...);
     int vec3_add_to(...);
-    int node_set_matrix(...);
-    int node_commit_matrix(...);
+    int func_001105E0(...);
+    int func_00110000(...);
     int func_0011CFC0(...);
     S91B50_Vec delta;
-    float sum;
+    float alive_sum;
     int i;
-    S91B50_Vec *pos = &s->pos;
-    S91B50_Vec *last = &s->last;
+    S91B50_Vec *pos = &trail->pos;
+    S91B50_Vec *last = &trail->last;
 
     last->x = pos->x;
     last->y = pos->y;
     last->z = pos->z;
-    if (s->follow && s->target) {
-        int target = s->target;
+    if (trail->follow && trail->target) {
+        int target = trail->target;
         pos->x = *(float *)(target + 0x30);
         pos->y = *(float *)(target + 0x34);
         pos->z = *(float *)(target + 0x38);
         vec3_sub(&delta, pos, last);
     }
-    sum = 0.0f;
-    for (i = 0; i < s->obj->count; i++) {
-        float dt = 1.0f / (float)frame_rate;
-        s->obj->entries[i].life -= dt * particle_kinds[s->kind].rate * 980.0f;
-        if (s->follow)
-            vec3_add_to(&s->obj->entries[i], &delta);
-        sum += s->obj->entries[i].alive;
+    alive_sum = 0.0f;
+    for (i = 0; i < trail->obj->count; i++) {
+        float step = 1.0f / (float)frame_rate;
+        trail->obj->entries[i].life -= step * particle_kinds[trail->kind].rate * 980.0f;
+        if (trail->follow)
+            vec3_add_to(&trail->obj->entries[i], &delta);
+        alive_sum += trail->obj->entries[i].alive;
     }
-    if (sum == 0.0f && s->timer == 0.0f) {
-        s->active = 0;
+    if (alive_sum == 0.0f && trail->timer == 0.0f) {
+        trail->active = 0;
         return;
     }
-    if (s->target) {
-        node_set_matrix(s->node, s->target, 0);
-        node_commit_matrix(s->node);
+    if (trail->target) {
+        func_001105E0(trail->node, trail->target, 0);
+        func_00110000(trail->node);
     }
-    if (s->timer > 0.0f) {
-        s->timer -= frame_time;
-        if (s->timer <= 0.0f) {
-            s->timer = 0.0f;
-            s->state = 2;
-            func_0011CFC0((int)s->obj + 0x54, 0x3727c5ac);
-            s->target = 0;
+    if (trail->timer > 0.0f) {
+        trail->timer -= frame_time;
+        if (trail->timer <= 0.0f) {
+            trail->timer = 0.0f;
+            trail->state = 2;
+            func_0011CFC0((int)trail->obj + 0x54, 0x3727c5ac);
+            trail->target = 0;
         }
     }
 }
