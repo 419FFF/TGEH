@@ -236,7 +236,7 @@ struct S91B50 {
     float timer; int kind; int target; unsigned char active; char unk_6d; unsigned char follow; char unk_6f[5];
     S91B50_Vec pos; S91B50_Vec last;
 };
-void _func_00091B50(S91B50 *s)
+void particle_trail_update(S91B50 *s)
 {
     extern unsigned int D_001E4618;
     extern float D_001E461C;
@@ -347,13 +347,13 @@ void func_00091E60(void)
 {
   extern int effect_slot_count;
   extern char effect_slots[];
-  int func_00091B50(...);
+  int particle_trail_update(...);
   int i = 0;
   if (effect_slot_count > 0) {
     char *p = effect_slots;
     do {
       if (p[0x6c] != 0) {
-        func_00091B50(p);
+        particle_trail_update(p);
       }
       i++;
       p += 0x90;
