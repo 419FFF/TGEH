@@ -103,6 +103,9 @@ void func_000120E0(int param_1)
   }
 }
 
+// Sweeps the player's oriented box (transformed by the player's rotation) against the object's box.
+// If they overlap and the player is free to be hit, marks the player as hit by obj (state at +0x174),
+// clears its three state blocks and calls the three per-part handlers. Returns 1 on overlap, 0 otherwise.
 unsigned char func_00012120(int obj, int *pos, int *arg, int transform, unsigned char c)
 {
  extern int g_player, D_003251B8, D_00325200, D_00325150;
@@ -115,21 +118,21 @@ unsigned char func_00012120(int obj, int *pos, int *arg, int transform, unsigned
  void func_00107C40(int,int,int);
  int pv[4]; int *p=pv;
  int v[10];
- int *q=v, *r=v+7, *d=v+4;
+ int *half_extents=v, *box_extents=v+7, *delta=v+4;
  __declspec(align(16)) char m[64], n[64], t[64];
- r[0]=arg[0]; r[1]=arg[1]; r[2]=arg[2];
+ box_extents[0]=arg[0]; box_extents[1]=arg[1]; box_extents[2]=arg[2];
  MatrixStore(n,transform);
  p[0]=pos[0]; p[1]=pos[1]; p[2]=pos[2];
  func_0012F7A0(p,transform);
  ((int*)n)[12]=p[0]; ((int*)n)[13]=p[1]; ((int*)n)[14]=p[2];
  func_00110060(*(int*)(g_player+0x2c),m);
- q[0]=*(int*)(g_player+0xe8); q[1]=*(int*)(g_player+0xec); q[2]=*(int*)(g_player+0xf0);
- func_0012F7A0(q,(int)m);
- ((int*)m)[12]=q[0]; ((int*)m)[13]=q[1]; ((int*)m)[14]=q[2];
- d[0]=*(int*)(g_player+0xf4); d[1]=*(int*)(g_player+0xf8); d[2]=*(int*)(g_player+0xfc);
+ half_extents[0]=*(int*)(g_player+0xe8); half_extents[1]=*(int*)(g_player+0xec); half_extents[2]=*(int*)(g_player+0xf0);
+ func_0012F7A0(half_extents,(int)m);
+ ((int*)m)[12]=half_extents[0]; ((int*)m)[13]=half_extents[1]; ((int*)m)[14]=half_extents[2];
+ delta[0]=*(int*)(g_player+0xf4); delta[1]=*(int*)(g_player+0xf8); delta[2]=*(int*)(g_player+0xfc);
  func_0012F310(t,m);
  func_0012F250(m,n,t);
- if(obb_overlap_test(d,m,r)) {
+ if(obb_overlap_test(delta,m,box_extents)) {
  int *out=(int*)g_player;
  char flag=*((char*)out+0x175);
  out+=0x150/4;
