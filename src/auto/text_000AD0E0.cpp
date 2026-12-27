@@ -10,6 +10,9 @@ struct ConfigItem { char *name; short type; short kind; union { int i; float f; 
 /* The table the parser appends to: items[0..count). */
 struct ConfigItemList { int pad0; unsigned short count; short pad6; ConfigItem *items; };
 
+// One step of the "leave level / quit" confirmation drawn by exit_prompt_draw. D_00313910 is its
+// state: 0 starts it, 1 takes the player's choice (D_00313914) from the pad, 2 and 3 close the
+// prompt, 4 runs the transition and returns 1 once the exit has been chosen.
 char _func_000AD0E0(void)
 {
   extern int D_00307D08, D_00313B38, D_00313B10, D_00313AC0, D_00313910, D_00313ABC, D_00313A94, D_00313B58, g_exitPromptKind, D_00313A70;
@@ -25,19 +28,19 @@ char _func_000AD0E0(void)
   int func_00065550(...);
   int keyframe_path_update(...);
   int func_00064F30(...);
-  int iVar4;
-  int bVar1, bVar2;
+  int items;
+  int left, right;
 
-  iVar4 = *(int *)(D_00307D08 + 0x10);
-  bVar1 = 0;
-  bVar2 = 0;
-  if ((*(short *)(iVar4 + 0x10 + D_00313B38 * 0x18) != 0) ||
-      (*(short *)(iVar4 + 0x10 + D_00313B10 * 0x18) == -1)) {
-    bVar1 = 1;
+  items = *(int *)(D_00307D08 + 0x10);
+  left = 0;
+  right = 0;
+  if ((*(short *)(items + 0x10 + D_00313B38 * 0x18) != 0) ||
+      (*(short *)(items + 0x10 + D_00313B10 * 0x18) == -1)) {
+    left = 1;
   }
-  if ((*(short *)(iVar4 + 0x10 + D_00313AC0 * 0x18) != 0) ||
-      (*(short *)(iVar4 + 0x10 + D_00313B10 * 0x18) == 1)) {
-    bVar2 = 1;
+  if ((*(short *)(items + 0x10 + D_00313AC0 * 0x18) != 0) ||
+      (*(short *)(items + 0x10 + D_00313B10 * 0x18) == 1)) {
+    right = 1;
   }
   switch (D_00313910) {
   case 0:
@@ -45,18 +48,18 @@ char _func_000AD0E0(void)
     D_00313914 = 1;
     break;
   case 1:
-    if (bVar1 && D_00313914 > 0) {
+    if (left && D_00313914 > 0) {
       sound_play(func_00103210(&D_001D52B0), 0);
       D_00313914 = D_00313914 - 1;
     }
-    if (bVar2 && D_00313914 < 1) {
+    if (right && D_00313914 < 1) {
       sound_play(func_00103210(&D_001D52B0), 0);
       D_00313914 = D_00313914 + 1;
     }
-    iVar4 = *(int *)(D_00307D08 + 0x10);
-    if (*(short *)(iVar4 + 0x10 + D_00313ABC * 0x18) == 0 &&
-        *(short *)(iVar4 + 0x10 + D_00313A94 * 0x18) == 0) {
-      if (*(short *)(iVar4 + 0x10 + D_00313B58 * 0x18) != 0) {
+    items = *(int *)(D_00307D08 + 0x10);
+    if (*(short *)(items + 0x10 + D_00313ABC * 0x18) == 0 &&
+        *(short *)(items + 0x10 + D_00313A94 * 0x18) == 0) {
+      if (*(short *)(items + 0x10 + D_00313B58 * 0x18) != 0) {
         sound_play(func_00103210(&D_001D5298), 0);
         func_0009A160();
         return 0;
