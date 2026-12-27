@@ -6,6 +6,9 @@ struct __declspec(align(16)) V4a { float x, y, z, w; };
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 
+// Runs one frame of the squisher grinder: the squisher's drop-and-rise cycle
+// (state machine on squisher+0x49c) and the grinder arm's extend/retract
+// cycle (state machine on arm+0x134), then updates both transforms.
 void squisher_grinder_update(void)
 {
   extern char *D_0031E514;
@@ -24,126 +27,126 @@ void squisher_grinder_update(void)
   int part_update_transform(...);
   float func_0009A8A0(...);
   char func_000DA2A0(...);
-  char *g;
-  char *e;
-  float V[3];
-  float T[3];
+  char *squisher;
+  char *arm;
+  float offset[3];
+  float delta[3];
 
-  g = D_0031E514;
-  e = g + 0x4b0;
-  switch (*(int *)(g + 0x49c)) {
+  squisher = D_0031E514;
+  arm = squisher + 0x4b0;
+  switch (*(int *)(squisher + 0x49c)) {
   case 0:
-    V[0] = 0.0f;
-    V[1] = 400.0f;
-    V[2] = 0.0f;
-    vec3_rotate(V, g + 0x410);
-    vec3_add(g + 0x490, g + 0x440, V);
-    *(int *)(g + 0x49c) = 1;
+    offset[0] = 0.0f;
+    offset[1] = 400.0f;
+    offset[2] = 0.0f;
+    vec3_rotate(offset, squisher + 0x410);
+    vec3_add(squisher + 0x490, squisher + 0x440, offset);
+    *(int *)(squisher + 0x49c) = 1;
     break;
   case 1:
-    vec3_sub(T, g + 0x490, g + 0x440);
-    vec3_scale(V, T, 0x3f000000);
-    if (vec3_length(V) > D_001D31C8) {
-      vec3_add_to(g + 0x440, V);
+    vec3_sub(delta, squisher + 0x490, squisher + 0x440);
+    vec3_scale(offset, delta, 0x3f000000);
+    if (vec3_length(offset) > D_001D31C8) {
+      vec3_add_to(squisher + 0x440, offset);
     } else {
-      *(int *)(g + 0x49c) = 2;
+      *(int *)(squisher + 0x49c) = 2;
     }
     break;
   case 2:
-    if (*(int *)(g + 0x5e4) == 1 && *(short *)(*(int *)(D_00307D08 + 0x10) + D_00313A88 * 0x18 + 0x10) != 0) {
-      *(int *)(g + 0x49c) = 3;
+    if (*(int *)(squisher + 0x5e4) == 1 && *(short *)(*(int *)(D_00307D08 + 0x10) + D_00313A88 * 0x18 + 0x10) != 0) {
+      *(int *)(squisher + 0x49c) = 3;
     }
     break;
   case 3:
-    V[0] = 0.0f;
-    V[1] = -400.0f;
-    V[2] = 0.0f;
-    vec3_rotate(V, g + 0x410);
-    vec3_add(g + 0x490, g + 0x440, V);
-    *(int *)(g + 0x49c) = 4;
+    offset[0] = 0.0f;
+    offset[1] = -400.0f;
+    offset[2] = 0.0f;
+    vec3_rotate(offset, squisher + 0x410);
+    vec3_add(squisher + 0x490, squisher + 0x440, offset);
+    *(int *)(squisher + 0x49c) = 4;
     break;
   case 4:
-    vec3_sub(T, g + 0x490, g + 0x440);
-    vec3_scale(V, T, 0x3f000000);
-    if (vec3_length(V) > D_001D31C8) {
-      vec3_add_to(g + 0x440, V);
+    vec3_sub(delta, squisher + 0x490, squisher + 0x440);
+    vec3_scale(offset, delta, 0x3f000000);
+    if (vec3_length(offset) > D_001D31C8) {
+      vec3_add_to(squisher + 0x440, offset);
     } else {
       sound_play(sound_find(*(int *)(D_0031E514 + 0x10), &D_001DB5D0), 0);
-      *(int *)(g + 0x49c) = 5;
+      *(int *)(squisher + 0x49c) = 5;
     }
     break;
   case 5:
-    if (*(int *)(g + 0x770) == 7) {
-      if (*(int *)(g + 0x778) >= 2) {
-        *(int *)(g + 0x770) = 9;
+    if (*(int *)(squisher + 0x770) == 7) {
+      if (*(int *)(squisher + 0x778) >= 2) {
+        *(int *)(squisher + 0x770) = 9;
       } else {
-        *(int *)(g + 0x778) = *(int *)(g + 0x778) + 1;
-        *(float *)(g + 0x6d4) = *(float *)(g + 0x6d4) * 0.75f;
-        *(float *)(g + 0x6e4) = *(float *)(g + 0x6e4) * 0.75f;
-        *(float *)(g + 0x6f4) = *(float *)(g + 0x6f4) * 0.75f;
+        *(int *)(squisher + 0x778) = *(int *)(squisher + 0x778) + 1;
+        *(float *)(squisher + 0x6d4) = *(float *)(squisher + 0x6d4) * 0.75f;
+        *(float *)(squisher + 0x6e4) = *(float *)(squisher + 0x6e4) * 0.75f;
+        *(float *)(squisher + 0x6f4) = *(float *)(squisher + 0x6f4) * 0.75f;
       }
     }
-    if (*(int *)(g + 0x6a0) == 7) {
-      *(int *)(g + 0x6a0) = 10;
-      *(float *)(g + 0x68c) = -30.0f;
-      *(float *)(g + 0x690) = 50.0f;
-      *(int *)(g + 0x694) = 0;
+    if (*(int *)(squisher + 0x6a0) == 7) {
+      *(int *)(squisher + 0x6a0) = 10;
+      *(float *)(squisher + 0x68c) = -30.0f;
+      *(float *)(squisher + 0x690) = 50.0f;
+      *(int *)(squisher + 0x694) = 0;
     }
-    *(int *)(g + 0x49c) = 0;
+    *(int *)(squisher + 0x49c) = 0;
     break;
   }
-  part_update_transform(g + 0x410, *(int *)(g + 0x404));
-  switch (*(int *)(e + 0x134)) {
+  part_update_transform(squisher + 0x410, *(int *)(squisher + 0x404));
+  switch (*(int *)(arm + 0x134)) {
   case 1:
     if (*(short *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18 + 0x10) != 0) {
       sound_play(sound_find(*(int *)(D_0031E514 + 0x10), &D_001DB5C4), 0);
-      if (*(int *)(g + 0x49c) == 2) {
-        V[0] = 0.0f;
-        V[1] = 100.0f;
-        V[2] = 0.0f;
-        vec3_rotate(V, e + 0x10);
-        vec3_add(e + 0x120, e + 0x40, V);
-        *(int *)(e + 0x134) = 2;
-        if (*(int *)(g + 0x770) == 7) {
-          *(int *)(g + 0x770) = 8;
-          *(float *)(g + 0x75c) = -30.0f;
-          *(float *)(g + 0x760) = 50.0f;
-          *(int *)(g + 0x764) = 0;
+      if (*(int *)(squisher + 0x49c) == 2) {
+        offset[0] = 0.0f;
+        offset[1] = 100.0f;
+        offset[2] = 0.0f;
+        vec3_rotate(offset, arm + 0x10);
+        vec3_add(arm + 0x120, arm + 0x40, offset);
+        *(int *)(arm + 0x134) = 2;
+        if (*(int *)(squisher + 0x770) == 7) {
+          *(int *)(squisher + 0x770) = 8;
+          *(float *)(squisher + 0x75c) = -30.0f;
+          *(float *)(squisher + 0x760) = 50.0f;
+          *(int *)(squisher + 0x764) = 0;
         }
-        if (*(int *)(g + 0x6a0) == 7) {
-          *(int *)(g + 0x6a0) = 8;
-          *(float *)(g + 0x68c) = -15.0f;
-          *(float *)(g + 0x690) = 50.0f;
-          *(int *)(g + 0x694) = 0;
+        if (*(int *)(squisher + 0x6a0) == 7) {
+          *(int *)(squisher + 0x6a0) = 8;
+          *(float *)(squisher + 0x68c) = -15.0f;
+          *(float *)(squisher + 0x690) = 50.0f;
+          *(int *)(squisher + 0x694) = 0;
         }
       }
     }
     break;
   case 2:
-    vec3_sub(T, e + 0x120, e + 0x40);
-    vec3_scale(V, T, 0x3f000000);
-    if (vec3_length(V) > D_001D2B64) {
-      vec3_add_to(e + 0x40, V);
-      vec3_add_to(e + 0xd0, V);
-      *(float *)(g + 0x820) = V[0];
-      *(float *)(g + 0x824) = V[1];
-      *(float *)(g + 0x828) = V[2];
+    vec3_sub(delta, arm + 0x120, arm + 0x40);
+    vec3_scale(offset, delta, 0x3f000000);
+    if (vec3_length(offset) > D_001D2B64) {
+      vec3_add_to(arm + 0x40, offset);
+      vec3_add_to(arm + 0xd0, offset);
+      *(float *)(squisher + 0x820) = offset[0];
+      *(float *)(squisher + 0x824) = offset[1];
+      *(float *)(squisher + 0x828) = offset[2];
       break;
     }
-    if (*(int *)(g + 0x830) == 1) {
-      *(int *)(g + 0x830) = 2;
+    if (*(int *)(squisher + 0x830) == 1) {
+      *(int *)(squisher + 0x830) = 2;
     }
-    *(int *)(e + 0x134) = 3;
+    *(int *)(arm + 0x134) = 3;
     break;
   case 3:
-    *(int *)(e + 0x12c) = 0;
-    *(int *)(e + 0x130) = 0x3f060a92;
-    *(int *)(e + 0x134) = 4;
-    if (*(int *)(g + 0x830) == 2) {
-      *(int *)(g + 0x830) = 3;
-      *(float *)(g + 0x82c) = (-(func_0009A8A0() * 20.0f + D_001D31C8)) * D_001D2BC0;
+    *(int *)(arm + 0x12c) = 0;
+    *(int *)(arm + 0x130) = 0x3f060a92;
+    *(int *)(arm + 0x134) = 4;
+    if (*(int *)(squisher + 0x830) == 2) {
+      *(int *)(squisher + 0x830) = 3;
+      *(float *)(squisher + 0x82c) = (-(func_0009A8A0() * 20.0f + D_001D31C8)) * D_001D2BC0;
       {
-        float *v = (float *)(g + 0x820);
+        float *v = (float *)(squisher + 0x820);
         v[0] = -15.0f;
         v[1] = 40.0f;
         *(int *)&v[2] = 0;
@@ -151,37 +154,37 @@ void squisher_grinder_update(void)
     }
     break;
   case 4:
-    if (func_000DA2A0(e) != 0) {
-      *(int *)(e + 0x134) = 5;
+    if (func_000DA2A0(arm) != 0) {
+      *(int *)(arm + 0x134) = 5;
     }
     break;
   case 5:
-    *(int *)(e + 0x130) = 0;
-    *(int *)(e + 0x134) = 6;
+    *(int *)(arm + 0x130) = 0;
+    *(int *)(arm + 0x134) = 6;
     break;
   case 6:
-    if (func_000DA2A0(e) != 0) {
-      V[0] = 0.0f;
-      V[1] = -100.0f;
-      V[2] = 0.0f;
-      vec3_rotate(V, e + 0x10);
-      vec3_add(e + 0x120, e + 0x40, V);
-      *(int *)(e + 0x134) = 7;
+    if (func_000DA2A0(arm) != 0) {
+      offset[0] = 0.0f;
+      offset[1] = -100.0f;
+      offset[2] = 0.0f;
+      vec3_rotate(offset, arm + 0x10);
+      vec3_add(arm + 0x120, arm + 0x40, offset);
+      *(int *)(arm + 0x134) = 7;
     }
     break;
   case 7:
-    vec3_sub(T, e + 0x120, e + 0x40);
-    vec3_scale(V, T, 0x3f000000);
-    if (vec3_length(V) > D_001D2B64) {
-      vec3_add_to(e + 0x40, V);
-      vec3_add_to(e + 0xd0, V);
+    vec3_sub(delta, arm + 0x120, arm + 0x40);
+    vec3_scale(offset, delta, 0x3f000000);
+    if (vec3_length(offset) > D_001D2B64) {
+      vec3_add_to(arm + 0x40, offset);
+      vec3_add_to(arm + 0xd0, offset);
     } else {
-      *(int *)(e + 0x134) = 1;
+      *(int *)(arm + 0x134) = 1;
     }
     break;
   }
-  part_update_transform(e + 0x10, *(int *)(e + 4));
-  part_update_transform(e + 0xa0, *(int *)(e + 0x94));
+  part_update_transform(arm + 0x10, *(int *)(arm + 4));
+  part_update_transform(arm + 0xa0, *(int *)(arm + 0x94));
 }
 
 void func_000DC430(void) { extern int D_0031E514,g_player,D_002EECA0,D_00308158,D_003251D8; extern char D_001D8018; int func_000687F0(...); int func_00136450(...); int func_000A29C0(...); int func_000A2840(...); int func_000A2780(...); int func_000A3070(...); int func_000DAE60(...); int func_0002DF20(...); int func_0009C590(...); int func_0009D3E0(...); int func_0009D640(...); int func_00107C40(...); int func_00116FB0(...); int func_000A2E30(...); char *p=(char*)D_0031E514,*q; func_000687F0();func_00136450();func_000A29C0(0);func_000A2840();q=(char*)D_0031E514;func_000A2780(0x3a,0,0);func_000A3070(q+0x9ec);func_000DAE60();func_0002DF20(g_player);D_002EECA0=1;func_0009D3E0(func_0009C590(&D_001D8018));func_0009D640(func_0009C590(&D_001D8018));if(*p)func_00107C40(D_003251D8,D_00308158,D_00308158);func_00116FB0(p);func_000A2E30(0); }
