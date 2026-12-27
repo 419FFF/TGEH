@@ -259,6 +259,9 @@ void _func_00013650(int param_1)
   }
 }
 
+// Resets an actor for a new spawn: copies its kind-2 parameter defaults into the value
+// slots, applies the overrides (all but type 1), places the model from the actor's
+// matrix, clears the unk150 block, and marks the actor's slot in D_00308158 as used.
 void func_00013790(Actor13790 *actor)
 {
   void func_0009C8B0(Actor13790 *, int, V4_13790);
@@ -271,28 +274,28 @@ void func_00013790(Actor13790 *actor)
   extern int D_003251D4;
   __declspec(align(16)) float matrix[13];
   unsigned int i;
-  int n;
+  int valueCount;
 
-  n = 0;
+  valueCount = 0;
   for (i = 0; i < actor->defaults->count; i++) {
     if (actor->defaults->params[i].kind == 2) {
       switch (actor->defaults->params[i].type) {
       case 0:
-        actor->values[n].a = actor->defaults->params[i].value.a;
+        actor->values[valueCount].a = actor->defaults->params[i].value.a;
         break;
       case 2:
-        actor->values[n].a = actor->defaults->params[i].value.a;
-        actor->values[n].b = actor->defaults->params[i].value.b;
-        actor->values[n].c = actor->defaults->params[i].value.c;
-        actor->values[n].d = actor->defaults->params[i].value.d;
+        actor->values[valueCount].a = actor->defaults->params[i].value.a;
+        actor->values[valueCount].b = actor->defaults->params[i].value.b;
+        actor->values[valueCount].c = actor->defaults->params[i].value.c;
+        actor->values[valueCount].d = actor->defaults->params[i].value.d;
         break;
       case 3:
-        actor->values[n].a = actor->defaults->params[i].value.a;
-        actor->values[n].b = actor->defaults->params[i].value.b;
-        actor->values[n].c = actor->defaults->params[i].value.c;
+        actor->values[valueCount].a = actor->defaults->params[i].value.a;
+        actor->values[valueCount].b = actor->defaults->params[i].value.b;
+        actor->values[valueCount].c = actor->defaults->params[i].value.c;
         break;
       }
-      n++;
+      valueCount++;
     }
   }
   if (actor->overrides) {
