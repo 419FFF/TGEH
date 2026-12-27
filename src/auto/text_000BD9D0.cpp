@@ -26,6 +26,9 @@ int func_00120E50(...);
 int get_localized_string(...);
 int func_00121990(...);
 int __ftol2(...);
+/* Per-frame update for the Edgar hunt's slot sequence: a timer (D_00314BB0) drives a
+ * small state machine (D_00314BB4) that starts the sequence, steps through its three
+ * cues, and then updates each active slot and the sequence's display. */
 void func_000BD9D0(void)
 {
     extern float D_001E461C, D_001D29F4, float_1_0, D_001D27EC;
@@ -44,13 +47,13 @@ void func_000BD9D0(void)
     int func_000BD6E0(...);
     int func_000BD440(...);
     void func_000BCBB0(void);
-    int n;
-    int p;
-    float t;
+    int count;
+    int slot_ptr;
+    float dt;
 #define IDX (*(volatile int *)&D_00314C74)
-    t = 0.0399999991f;
-    t += D_00314BB0;
-    D_00314BB0 = t;
+    dt = 0.0399999991f;
+    dt += D_00314BB0;
+    D_00314BB0 = dt;
     switch (D_00314BB4) {
     case 0:
         if (D_00314BB0 > D_001D29F4) {
@@ -103,13 +106,13 @@ void func_000BD9D0(void)
             if (D_00314C74 == 2) func_000F9C00(D_00308158, D_001D960C);
         }
     }
-    n = (int)*(float *)object_get_property(D_00308158, &D_001D9578, 0);
-    if (n < 3) {
-        p = (int)&D_00314BB8[n];
+    count = (int)*(float *)object_get_property(D_00308158, &D_001D9578, 0);
+    if (count < 3) {
+        slot_ptr = (int)&D_00314BB8[count];
         do {
-            func_000BD6E0(p);
-            p += 0x30;
-        } while (p < (int)D_00314C48);
+            func_000BD6E0(slot_ptr);
+            slot_ptr += 0x30;
+        } while (slot_ptr < (int)D_00314C48);
     }
     func_000BD440(D_00314C48);
     func_000BCBB0();
