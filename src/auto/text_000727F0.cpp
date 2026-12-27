@@ -1746,6 +1746,9 @@ void func_00075D70(int param_1)
   }
 }
 
+/* Handles the menu's button presses for the current entry: each pressed button (0x40, 0x80,
+   0x10, 0x20) calls the entry's callback; 10 confirms (callback or the default action), and
+   4 backs out (or runs the entry's action for types 10 and 7). */
 void func_00075E50(void)
 {
   int func_000707B0(...);
@@ -1756,13 +1759,9 @@ void func_00075E50(void)
   extern int D_002FA544;
   extern int D_002FA574;
 
-
-
-
-
   MenuEnt75 *e;
-  void (__cdecl *pcVar1)(int);
-  int iVar2;
+  void (__cdecl *callback)(int);
+  int entryType;
 
   if (func_000707B0(0x40) != 0 && D_002FA380[D_002FA544][D_002FA574].cb != 0) {
     func_000706B0(3);
@@ -1781,9 +1780,9 @@ void func_00075E50(void)
     D_002FA380[D_002FA544][D_002FA574].cb(0x20);
   }
   if (func_000707B0(10) != 0) {
-    pcVar1 = D_002FA380[D_002FA544][D_002FA574].cb;
-    if (pcVar1 != 0) {
-      pcVar1(2);
+    callback = D_002FA380[D_002FA544][D_002FA574].cb;
+    if (callback != 0) {
+      callback(2);
       func_000706B0(2);
     } else if (D_002FA544 != 0) {
       func_00073B40(2);
@@ -1793,12 +1792,12 @@ void func_00075E50(void)
   }
   if (func_000707B0(4) != 0) {
     func_000706B0(1);
-    iVar2 = D_002FA380[D_002FA544][D_002FA574].b;
+    entryType = D_002FA380[D_002FA544][D_002FA574].b;
     e = &D_002FA380[D_002FA544][D_002FA574];
-    if (iVar2 != 10 && iVar2 != 7) {
-      pcVar1 = e->cb;
-      if (pcVar1 != 0) {
-        pcVar1(4);
+    if (entryType != 10 && entryType != 7) {
+      callback = e->cb;
+      if (callback != 0) {
+        callback(4);
         return;
       }
       func_00073B40(4);
