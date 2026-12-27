@@ -4,7 +4,7 @@
   "version": "animaniacstgeh",
   "compiler": "MSVC/7.1",
   "analysis": 9,
-  "tools": "08f3e0c34071",
+  "tools": "a849f4d29272",
   "game": {
     "what": "the PE view of your copy of the game's program (default.xbe), which decompdecomp makes from it",
     "path": "orig/animaniacstgeh.exe",
@@ -16,7 +16,7 @@
       "tools/configure.py",
       "animaniacstgeh",
       "--msvc",
-      "C:\\Users\\oreos\\AppData\\Local\\decompnet\\toolchains\\msvc"
+      "%LOCALAPPDATA%\\decompnet\\toolchains\\msvc"
     ],
     [
       "ninja",
