@@ -14,6 +14,8 @@ struct Buf {
   int count_e; float *e; /* e: uv rectangle, vec4 */
 };
 
+// Builds one effect object into *out: 10 random horizontal positions with upward-pulling velocities,
+// a colour, four random pairs and a uv rectangle, then sets up the emitter fields of obj.
 void _func_00094380(Buf **out, int obj)
 {
   extern float float_1_0, float_0_0, D_001D4210, float_13_0;
@@ -27,41 +29,47 @@ void _func_00094380(Buf **out, int obj)
   void _func_0011CE50(...);
   void _func_0011CF30(...);
   void _func_0011CFC0(...);
-  unsigned int i;
-  float f;
-  *out = _func_0011CD40(10,10,1,4,1);
-  for (i = 0; i < 0x78; i += 0xc) {
-    f = _func_00131760();
-    *(float *)(i + (char *)(*out)->a) = f + f - float_1_0;
-    f = _func_00131760();
-    *(float *)((char *)(*out)->a + 4 + i) = f + f - float_1_0;
-    f = _func_00131760();
-    *(float *)((char *)(*out)->a + 8 + i) = f + f - float_1_0;
-    _func_0012EA60((float *)((char *)(*out)->a + i));
-    *(float *)((char *)(*out)->a + i) = _func_00131760() * *(float *)((char *)(*out)->a + i) * 5.0f;
-    *(float *)((char *)(*out)->a + 4 + i) = (float)((double)*(float *)((char *)(*out)->a + 4 + i) * float_0_0);
-    *(float *)((char *)(*out)->a + 8 + i) = _func_00131760() * *(float *)((char *)(*out)->a + 8 + i) * 5.0f;
+  unsigned int off;
+  float rnd;
+  *out = _func_0011CD40(10, 10, 1, 4, 1);
+  /* positions: random direction in the xz plane, length up to 5 */
+  for (off = 0; off < 10 * 12; off += 12) {
+    rnd = _func_00131760();
+    *(float *)(off + (char *)(*out)->a) = rnd + rnd - float_1_0;
+    rnd = _func_00131760();
+    *(float *)((char *)(*out)->a + 4 + off) = rnd + rnd - float_1_0;
+    rnd = _func_00131760();
+    *(float *)((char *)(*out)->a + 8 + off) = rnd + rnd - float_1_0;
+    _func_0012EA60((float *)((char *)(*out)->a + off));
+    *(float *)((char *)(*out)->a + off) = _func_00131760() * *(float *)((char *)(*out)->a + off) * 5.0f;
+    *(float *)((char *)(*out)->a + 4 + off) = (float)((double)*(float *)((char *)(*out)->a + 4 + off) * float_0_0);
+    *(float *)((char *)(*out)->a + 8 + off) = _func_00131760() * *(float *)((char *)(*out)->a + 8 + off) * 5.0f;
   }
-#define NEG(o) *(float *)((char *)(*out)->b + (o)) = (float)-((double)*(float *)((char *)(*out)->a + (o)) * D_001D4210)
-#define ONE(o) *(int *)((char *)(*out)->b + (o)) = 0x3f800000
-  NEG(0); ONE(4); NEG(8);
-  NEG(0xc); ONE(0x10); NEG(0x14);
-  NEG(0x18); ONE(0x1c); NEG(0x20);
-  NEG(0x24); ONE(0x28); NEG(0x2c);
-  NEG(0x30); ONE(0x34); NEG(0x38);
-  NEG(0x3c); ONE(0x40); NEG(0x44);
-  NEG(0x48); ONE(0x4c); NEG(0x50);
-  NEG(0x54); ONE(0x58); NEG(0x5c);
-  NEG(0x60); ONE(0x64); NEG(0x68);
-  NEG(0x6c); ONE(0x70); NEG(0x74);
-#undef NEG
-#undef ONE
+  /* velocities: pull each position back toward the centre and push up */
+#define SET_VEL_FROM_POS(o) *(float *)((char *)(*out)->b + (o)) = (float)-((double)*(float *)((char *)(*out)->a + (o)) * D_001D4210)
+#define SET_VEL_UP(o) *(int *)((char *)(*out)->b + (o)) = 0x3f800000
+  SET_VEL_FROM_POS(0); SET_VEL_UP(4); SET_VEL_FROM_POS(8);
+  SET_VEL_FROM_POS(0xc); SET_VEL_UP(0x10); SET_VEL_FROM_POS(0x14);
+  SET_VEL_FROM_POS(0x18); SET_VEL_UP(0x1c); SET_VEL_FROM_POS(0x20);
+  SET_VEL_FROM_POS(0x24); SET_VEL_UP(0x28); SET_VEL_FROM_POS(0x2c);
+  SET_VEL_FROM_POS(0x30); SET_VEL_UP(0x34); SET_VEL_FROM_POS(0x38);
+  SET_VEL_FROM_POS(0x3c); SET_VEL_UP(0x40); SET_VEL_FROM_POS(0x44);
+  SET_VEL_FROM_POS(0x48); SET_VEL_UP(0x4c); SET_VEL_FROM_POS(0x50);
+  SET_VEL_FROM_POS(0x54); SET_VEL_UP(0x58); SET_VEL_FROM_POS(0x5c);
+  SET_VEL_FROM_POS(0x60); SET_VEL_UP(0x64); SET_VEL_FROM_POS(0x68);
+  SET_VEL_FROM_POS(0x6c); SET_VEL_UP(0x70); SET_VEL_FROM_POS(0x74);
+#undef SET_VEL_FROM_POS
+#undef SET_VEL_UP
+  /* colour: (0.5, 0.5, 0.5, 1) */
   ((int *)(*out)->c)[0] = 0x3f000000; ((int *)(*out)->c)[1] = 0x3f000000; ((int *)(*out)->c)[2] = 0x3f000000; ((int *)(*out)->c)[3] = 0x3f800000;
-  for (i = 0; i < 0x20; i += 8) {
-    *(float *)(i + (char *)(*out)->d) = (_func_00131760() + float_1_0) * float_13_0;
-    *(float *)((char *)(*out)->d + 4 + i) = (_func_00131760() + float_1_0) * float_13_0;
+  /* random pairs in [13, 26) */
+  for (off = 0; off < 0x20; off += 8) {
+    *(float *)(off + (char *)(*out)->d) = (_func_00131760() + float_1_0) * float_13_0;
+    *(float *)((char *)(*out)->d + 4 + off) = (_func_00131760() + float_1_0) * float_13_0;
   }
+  /* uv rectangle (0, 0) to (1, 1) */
   ((int *)(*out)->e)[0] = 0; ((int *)(*out)->e)[1] = 0; ((int *)(*out)->e)[2] = 0x3f800000; ((int *)(*out)->e)[3] = 0x3f800000;
+  /* emitter setup on obj */
   _func_0011CDF0(obj);
   _func_0011CE10(obj, 0);
   _func_0011CE20(obj, 0);
