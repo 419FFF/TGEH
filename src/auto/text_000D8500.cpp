@@ -426,6 +426,8 @@ void func_000D8E30(undefined4 *param_1, undefined4 param_2)
   return;
 }
 
+/* Moves the item-grid cursor from the pad's d-pad or left stick, wraps it across
+   pages and rows, and selects the item under it (or sets the item's use action). */
 void func_000D8EC0(void)
 {
   struct Cursor { signed char page, row, x, y; };
@@ -455,104 +457,103 @@ void func_000D8EC0(void)
   char func_000D8410(Cursor *, char);
   char func_000D79D0(Cursor *, Cursor *, int);
   void func_000D85F0(Cursor *, int);
-  struct C { static __forceinline void next(int &out, int &v) { out = v + 1; v = out; } };
   char dir = -1;
-  Work *w = (Work *)D_0031E508;
+  Work *menu = (Work *)D_0031E508;
   Cursor cur;
-  short x, y;
-  float fx, fy;
+  short dx, dy;
+  float stick_x, stick_y;
 
-  int count = ++w->unkDA94;
-  if (!w->unkDA98)
+  int repeat = ++menu->unkDA94;
+  if (!menu->unkDA98)
     return;
-  cur = w->cur;
-  x = ((PadSys *)D_00307D08)->pads[D_00313B34].held;
-  y = -((PadSys *)D_00307D08)->pads[D_00313AD0].held;
-  fx = ((PadSys *)D_00307D08)->pads[D_00313B34].x;
-  fy = ((PadSys *)D_00307D08)->pads[D_00313AD0].x;
-  if (!(x | y) && fx == 0.0f && fy == 0.0f) {
+  cur = menu->cur;
+  dx = ((PadSys *)D_00307D08)->pads[D_00313B34].held;
+  dy = -((PadSys *)D_00307D08)->pads[D_00313AD0].held;
+  stick_x = ((PadSys *)D_00307D08)->pads[D_00313B34].x;
+  stick_y = ((PadSys *)D_00307D08)->pads[D_00313AD0].x;
+  if (!(dx | dy) && stick_x == 0.0f && stick_y == 0.0f) {
     Pad *pads = ((PadSys *)D_00307D08)->pads;
-    x = pads[13].held;
-    x = x - pads[12].held;
-    y = pads[11].held;
-    y = y - pads[10].held;
-    fx = pads[13].x;
-    fx -= pads[12].x;
-    fy = pads[10].x;
-    fy -= pads[11].x;
+    dx = pads[13].held;
+    dx = dx - pads[12].held;
+    dy = pads[11].held;
+    dy = dy - pads[10].held;
+    stick_x = pads[13].x;
+    stick_x -= pads[12].x;
+    stick_y = pads[10].x;
+    stick_y -= pads[11].x;
   }
-  if (!(x | y)) {
-    if (w->unkDA91 && count >= 4) {
-      w->unkDA94 = 0;
-      if (fx < -0.5f)
-        x = -1;
-      else if (fx > 0.5f)
-        x = 1;
-      else if (fy < -0.5f)
-        y = 1;
-      else if (fy > 0.5f)
-        y = -1;
+  if (!(dx | dy)) {
+    if (menu->unkDA91 && repeat >= 4) {
+      menu->unkDA94 = 0;
+      if (stick_x < -0.5f)
+        dx = -1;
+      else if (stick_x > 0.5f)
+        dx = 1;
+      else if (stick_y < -0.5f)
+        dy = 1;
+      else if (stick_y > 0.5f)
+        dy = -1;
       else
-        w->unkDA91 = 0;
+        menu->unkDA91 = 0;
     }
   } else {
-    w->unkDA91 = 1;
-    w->unkDA94 = 0;
+    menu->unkDA91 = 1;
+    menu->unkDA94 = 0;
   }
-  if (x != 0) {
-    if (cur.x + x < 0) {
+  if (dx != 0) {
+    if (cur.x + dx < 0) {
       if (cur.page > 0) {
         cur.page--;
         cur.x = 15;
         dir = 2;
       }
-    } else if (cur.x + x >= 16) {
+    } else if (cur.x + dx >= 16) {
       if (cur.page < 3) {
         cur.page++;
         cur.x = 0;
         dir = 3;
       }
     } else {
-      cur.x += x;
-      dir = (x >= 0) + 2;
+      cur.x += dx;
+      dir = (dx >= 0) + 2;
     }
-  } else if (y != 0) {
-    if (cur.y + y < 0) {
+  } else if (dy != 0) {
+    if (cur.y + dy < 0) {
       if (cur.row > 0) {
         cur.row--;
         cur.y = 11;
         dir = 1;
       }
-    } else if (cur.y + y >= 12) {
+    } else if (cur.y + dy >= 12) {
       if (cur.row < 5) {
         cur.row++;
         cur.y = 0;
         dir = 0;
       }
-    } else if (cur.row != 0 || cur.y + y >= 1) {
-      cur.y += y;
-      dir = y < 0;
+    } else if (cur.row != 0 || cur.y + dy >= 1) {
+      cur.y += dy;
+      dir = dy < 0;
     }
   }
   signed char page = cur.page;
-  if (page != w->cur.page || cur.row != w->cur.row)
-    w->prev = cur;
+  if (page != menu->cur.page || cur.row != menu->cur.row)
+    menu->prev = cur;
   if (dir >= 0) {
-    Item *item = &w->grid[page][cur.row][cur.x][cur.y];
+    Item *item = &menu->grid[page][cur.row][cur.x][cur.y];
     if (item->id == 0x14)
-      func_00103990(func_001031C0(w->unkEFEC, D_001DB278), 0);
+      func_00103990(func_001031C0(menu->unkEFEC, D_001DB278), 0);
     if (!func_000D74D0(item)) {
       switch (item->type) {
       case 1:
         if (func_000D8410(&cur, dir)) {
-          func_000D79D0(&w->cur, &cur, 3);
+          func_000D79D0(&menu->cur, &cur, 3);
           func_000D85F0(&cur, 1);
         }
         break;
       case 0:
-        w->unkDA8C = g_game_time;
-        w->unkDA90 = dir;
-        if (!func_000D79D0(&w->cur, &cur, 3))
+        menu->unkDA8C = g_game_time;
+        menu->unkDA90 = dir;
+        if (!func_000D79D0(&menu->cur, &cur, 3))
           func_000D85F0(&cur, 1);
         break;
       }
