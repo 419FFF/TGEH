@@ -402,35 +402,35 @@ void ring_effect_setup(int *effect, int emitter)
   int mesh_alloc(int, int, int, int, int);
   void func_0011CDF0(int), func_0011CE10(int, float), func_0011CE20(int, float), func_0011CE30(int, float, float);
   void func_0011CE50(int, float, float, float, float), func_0011CF30(int, float, float), func_0011CFC0(int, float);
-  void func_00131270(float, float *, float *); float func_00131760();
+  void sincos_f(float, float *, float *); float func_00131760();
   unsigned int i;
   
 
   *effect = mesh_alloc(0x14, 0x3c, 1, 4, 1);
   for (i = 0; i < 20; i++) {
     float s, c;
-    func_00131270((float)i * 0.314159274f, &s, &c);
+    sincos_f((float)i * 0.314159274f, &s, &c);
     (*(Mesh **)effect)->a[i].x = s * 25.0f;
     (*(Mesh **)effect)->a[i].y = 0.0f;
     (*(Mesh **)effect)->a[i].z = c * 25.0f;
   }
   for (i = 0; i < 20; i++) {
     float s, c;
-    func_00131270((float)i * 0.314159274f, &s, &c);
+    sincos_f((float)i * 0.314159274f, &s, &c);
     (*(Mesh **)effect)->b[i].x = s;
     (*(Mesh **)effect)->b[i].y = func_00131760() * 0.04f - 0.02f;
     (*(Mesh **)effect)->b[i].z = c;
   }
   for (i = 0; i < 20; i++) {
     float s, c;
-    func_00131270((float)(((float)i + 0.5f) * 0.05f) * 6.2831855f, &s, &c);
+    sincos_f((float)(((float)i + 0.5f) * 0.05f) * 6.2831855f, &s, &c);
     (*(Mesh **)effect)->b[i + 20].x = s;
     (*(Mesh **)effect)->b[i + 20].y = func_00131760() * 0.04f - 0.02f;
     (*(Mesh **)effect)->b[i + 20].z = c;
   }
   for (i = 0; i < 20; i++) {
     float s, c;
-    func_00131270((float)(((float)i - 0.5f) * 0.05f) * 6.2831855f, &s, &c);
+    sincos_f((float)(((float)i - 0.5f) * 0.05f) * 6.2831855f, &s, &c);
     (*(Mesh **)effect)->b[i + 40].x = s;
     (*(Mesh **)effect)->b[i + 40].y = func_00131760() * 0.04f - 0.02f;
     (*(Mesh **)effect)->b[i + 40].z = c;

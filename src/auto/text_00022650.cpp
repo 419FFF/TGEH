@@ -30,7 +30,7 @@ void func_00022650(int param_1)
 void _func_00022680(float *out, float *src, float *axis, float angle)
 {
   float _func_0012EA60(float *);
-  void _func_00131270(float, float *, float *);
+  void sincos_f(float, float *, float *);
   float _func_0012E8C0(float *, float *);
   void vec3_cross(float *, float *, float *);
   extern float float_0_0;
@@ -41,7 +41,7 @@ void _func_00022680(float *out, float *src, float *axis, float angle)
   float d;
   int i;
   _func_0012EA60(axis);
-  _func_00131270(angle, &rot.sn, &rot.cs);
+  sincos_f(angle, &rot.sn, &rot.cs);
   d = _func_0012E8C0(src, axis);
   i = 0;
   do {

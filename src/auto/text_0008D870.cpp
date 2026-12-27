@@ -33,7 +33,7 @@ void func_0008D870()
     float func_00131610(float, float);
     float fabs_f(float);
     int func_00131460(float);
-    void func_00131270(float, float *, float *);
+    void sincos_f(float, float *, float *);
     void update_pad_matrices(int, int);
     void func_0013C050();
     void func_0013C0C0();
@@ -61,7 +61,7 @@ void func_0008D870()
     func_00133F30(format);
     func_0011FED0(D_00313B60, view);
     float heading = func_00131610(view[5], view[9]);
-    func_00131270(heading, &sine, &cosine);
+    sincos_f(heading, &sine, &cosine);
     float halfWidth = fabs_f(sine) + D_001D29F4;
     float halfHeight = fabs_f(sine * 14.0f) + D_001D29F4;
     if (!D_00334F50)
@@ -295,7 +295,7 @@ static __declspec(noinline) void func_0008E140(int *entry, float *camera, char f
   void MatrixStore(void *, int);
   int func_00131460(float);
   float func_00131610(float, float);
-  void func_00131270(float, float *, float *);
+  void sincos_f(float, float *, float *);
   void func_0008D760(int, void *);
   void func_0008D820(int, float, float);
   struct Vec4 { float x, y, z, w; };
@@ -327,7 +327,7 @@ static __declspec(noinline) void func_0008E140(int *entry, float *camera, char f
   world.row[3].z = cell_z * 200.0f + *(float *)(*entry + 0x50);
   func_0008D760(entry[5], &world);
   heading = func_00131610(camera[8], camera[10]);
-  func_00131270(heading, &sine, &cosine);
+  sincos_f(heading, &sine, &cosine);
   for (i = 0; i < 15; i++) {
     pos.x = sine * points[i].z + cosine * points[i].x;
     pos.z = cosine * points[i].z - sine * points[i].x;

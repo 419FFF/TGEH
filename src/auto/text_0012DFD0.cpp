@@ -786,7 +786,7 @@ void _func_0012FB60(float *p,float a,float b,float c,float d){extern float _D_00
 float _func_00131300(float);
 void _func_0012FBD0(float *p,float a,float b,float c,float d){long double y=1.0f/_func_00131300(a*0.5f);p[1]=0;p[2]=0;p[3]=0;p[4]=0;p[6]=0;p[7]=0;p[8]=0;p[9]=0;p[12]=0;p[13]=0;p[15]=0;p[11]=1;p[0]=(float)(y/b);p[5]=(float)y;p[10]=d/(c-d);p[14]=c*d/(c-d);}
 
-extern "C" void _func_00131270(float a, float *s, float *c);
+extern "C" void sincos_f(float a, float *s, float *c);
 #pragma optimize("", on)
 
 /* 34 functions from 0x0012EF70 to 0x0012FF3B, found by Ghidra. */
@@ -819,13 +819,13 @@ extern "C" void _func_00131270(float a, float *s, float *c);
 
 float _func_00131300(float);
 
-extern "C" void _func_00131270(float a, float *s, float *c);
+extern "C" void sincos_f(float a, float *s, float *c);
 
 extern "C" void _func_0012FC50(float *m, float a)
 {
   float s, c;
   float t;
-  _func_00131270(a, &s, &c);
+  sincos_f(a, &s, &c);
   t = m[4];
   m[4] = s * m[8] + t * c;
   m[8] = c * m[8] - t * s;
@@ -837,7 +837,7 @@ extern "C" void _func_0012FC50(float *m, float a)
   m[10] = c * m[10] - t * s;
 }
 
-void _func_00131270(float a, float *s, float *c);
+void sincos_f(float a, float *s, float *c);
 #pragma optimize("", on)
 
 /* 34 functions from 0x0012EF70 to 0x0012FF3B, found by Ghidra. */
@@ -870,15 +870,15 @@ void _func_00131270(float a, float *s, float *c);
 
 float _func_00131300(float);
 
-extern "C" void _func_00131270(float a, float *s, float *c);
+extern "C" void sincos_f(float a, float *s, float *c);
 
-void _func_00131270(float a, float *s, float *c);
+void sincos_f(float a, float *s, float *c);
 
 void _func_0012FCF0(float *m, float a)
 {
   float s, c;
   float t;
-  _func_00131270(a, &s, &c);
+  sincos_f(a, &s, &c);
   t = m[0];
   m[0] = c * t - s * m[8];
   m[8] = t * s + c * m[8];
@@ -921,15 +921,15 @@ void _func_0012FCF0(float *m, float a)
 
 float _func_00131300(float);
 
-extern "C" void _func_00131270(float a, float *s, float *c);
+extern "C" void sincos_f(float a, float *s, float *c);
 
-void _func_00131270(float a, float *s, float *c);
+void sincos_f(float a, float *s, float *c);
 
 void _func_0012FD80(float *m, float a)
 {
   float c, s;
   float t;
-  _func_00131270(a, &s, &c);
+  sincos_f(a, &s, &c);
   t = m[0];
   m[0] = t * c + s * m[4];
   m[4] = c * m[4] - t * s;
@@ -941,7 +941,7 @@ void _func_0012FD80(float *m, float a)
   m[6] = c * m[6] - t * s;
 }
 
-extern "C" void func_00131270(float, float *, float *);
+extern "C" void sincos_f(float, float *, float *);
 #pragma optimize("", on)
 
 /* 34 functions from 0x0012EF70 to 0x0012FF3B, found by Ghidra. */
@@ -974,18 +974,18 @@ extern "C" void func_00131270(float, float *, float *);
 
 float _func_00131300(float);
 
-extern "C" void _func_00131270(float a, float *s, float *c);
+extern "C" void sincos_f(float a, float *s, float *c);
 
-void _func_00131270(float a, float *s, float *c);
+void sincos_f(float a, float *s, float *c);
 
-extern "C" void func_00131270(float, float *, float *);
+extern "C" void sincos_f(float, float *, float *);
 
 extern "C" void func_0012FE20(float *m, float x, float y, float z)
 {
     float sx, cx, sz, cz, sy, cy;
-    func_00131270(x, &sx, &cx);
-    func_00131270(y, &sy, &cy);
-    func_00131270(z, &sz, &cz);
+    sincos_f(x, &sx, &cx);
+    sincos_f(y, &sy, &cy);
+    sincos_f(z, &sz, &cz);
     float a = sz * sy;
     float b = cz * sy;
     *(int *)&m[8] = *(int *)&sy;

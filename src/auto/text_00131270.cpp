@@ -29,7 +29,7 @@ extern "C" double __cdecl cos(double);
 #pragma intrinsic(cos)
 extern void sincos(double, double *, double *);
 
-void func_00131270(float x, float *s, float *c)
+void sincos_f(float x, float *s, float *c)
 {
   double new_var2;
   double new_var;

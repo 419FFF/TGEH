@@ -192,11 +192,11 @@ void func_00058890(float *out, float *in)
 void func_00058B80(float *p, float t, float *o)
 {
   extern float float_1_0;
-  void func_00131270(float, float *, float *);
+  void sincos_f(float, float *, float *);
   float s, f;
   if (t < p[0x10])
   {
-    func_00131270((p[9] - p[8]) * (t / p[0x10]) + p[8], &s, &t);
+    sincos_f((p[9] - p[8]) * (t / p[0x10]) + p[8], &s, &t);
     o[6] = (t * p[3] + s * p[5]) * p[2] + p[10];
     o[7] = (t * p[4] + s * p[6]) * p[2] + p[11];
     o[3] = t * p[5] - s * p[3];

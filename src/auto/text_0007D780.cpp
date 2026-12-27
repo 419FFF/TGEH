@@ -21,7 +21,7 @@ void func_0007D780(int obj, int param_2, char draw)
   void func_00110060(int, float *);
   void MatrixStore(float *, int);
   void func_001364D0(float *);
-  void func_00131270(float, float *, float *);
+  void sincos_f(float, float *, float *);
   void func_001378E0(int, int);
   void flush_vertex(void);
   void func_00137A90(float, float);
@@ -71,7 +71,7 @@ void func_0007D780(int obj, int param_2, char draw)
   world_mtx[8] = view_mtx[8]; world_mtx[9] = view_mtx[9]; world_mtx[10] = view_mtx[10];
   func_001364D0(world_mtx);
 
-  func_00131270(spin->angle, &sin_a, &cos_a);
+  sincos_f(spin->angle, &sin_a, &cos_a);
   sin_sz = sin_a * spin->size;
   cos_sz = cos_a * spin->size;
   sin_a = sin_a * spin->size;
@@ -89,7 +89,7 @@ void func_0007D780(int obj, int param_2, char draw)
   flush_vertex(); g_vertex_x.x = corners[0]; g_vertex_y = corners[1]; g_vertex_z = 0.0f; func_00137A90(0.0f, 0.0f);
   end_vertex_batch();
 
-  func_00131270(D_001D2868 - spin->angle, &sin_a, &cos_a);
+  sincos_f(D_001D2868 - spin->angle, &sin_a, &cos_a);
   sin_sz = sin_a * spin->size;
   cos_sz = cos_a * spin->size;
   sin_a = sin_a * spin->size;

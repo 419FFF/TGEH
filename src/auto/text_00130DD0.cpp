@@ -22,7 +22,7 @@ extern float float_1_0, D_001D3324;
 void vec3_rotate_axis(float *out, float *pa, float *b, float t)
 {
   float func_0012EA60(float *);
-  void func_00131270(float, float *, float *);
+  void sincos_f(float, float *, float *);
   float proj[3];
   float cross[3];
   float rej[3];
@@ -30,7 +30,7 @@ void vec3_rotate_axis(float *out, float *pa, float *b, float t)
   float d;
   int i;
   func_0012EA60(b);
-  func_00131270(t, &sn, &cs);
+  sincos_f(t, &sn, &cs);
   d = pa[0] * b[0] + pa[1] * b[1] + pa[2] * b[2];
   i = 0;
   do {

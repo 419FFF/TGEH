@@ -260,7 +260,7 @@ void func_0006EF70(char phase, float *start, float *end, int color, int *u, int 
   int flush_vertex(...);
   int func_00137A60(...);
   int func_00137A90(...);
-  void func_00131270(float, float *, float *);
+  void sincos_f(float, float *, float *);
   float p[4][2];
   float dx = (end[0] - start[0]) * 0.5f;
   float dy = (end[1] - start[1]) * 0.5f;
@@ -269,7 +269,7 @@ void func_0006EF70(char phase, float *start, float *end, int color, int *u, int 
   float hx = dx * 1.3f;
   float hy = dy * 1.3f;
   float s, c;
-  func_00131270(D_002FA028[phase & 7] + 3.14159274f, &s, &c);
+  sincos_f(D_002FA028[phase & 7] + 3.14159274f, &s, &c);
   float a = s * hx;
   float b = c * hx;
   s *= hy;

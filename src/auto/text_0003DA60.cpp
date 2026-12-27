@@ -97,7 +97,7 @@ void _func_0003DA60(char *a, char *b)
     extern char _D_001D2B50[], _D_001D3F54[], _D_001D3F60[], _D_001D3D90[], _D_001D3D84[];
     extern const float float_0_0;
     extern float _D_002EE850, _D_002EE848;
-    void _func_0002E990(void*, int); void _func_00131270(float, float*, float*); int _func_000A1F50(int);
+    void _func_0002E990(void*, int); void sincos_f(float, float*, float*); int _func_000A1F50(int);
     float *_func_0009C7A0(void*, void*, int); void _func_0012F670(float*, float*, void*); float _func_0012EA60(float*);
     float _func_00131610(float, float); float fabs_f(float); void _func_0012F120(float*);
     void _func_0012FE20(float*, int, float, int); void MatrixStore(void*, void*); void _func_000A1D10(int, int, int, void*, float, int);
@@ -121,7 +121,7 @@ void _func_0003DA60(char *a, char *b)
     }
     if (pad_value(_D_00307D08, _D_00313B34) != 0.0f) {
         float c, s;
-        _func_00131270(-(pad_value(_D_00307D08, _D_00313B34) * *(float*)(b + 0x1f0) * _D_001E461C), &s, &c);
+        sincos_f(-(pad_value(_D_00307D08, _D_00313B34) * *(float*)(b + 0x1f0) * _D_001E461C), &s, &c);
         float nx = c * *(float*)(b + 0x368) - s * *(float*)(b + 0x36c);
         _ReadWriteBarrier();
         float nz = s * *(float*)(b + 0x368) + c * *(float*)(b + 0x36c);
