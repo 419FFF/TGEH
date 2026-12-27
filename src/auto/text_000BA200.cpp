@@ -103,7 +103,7 @@ struct RaceBA3A0 {
 };
 
 #pragma optimize("y", on)
-void func_000BA3A0(int index)
+void kart_physics_update(int index)
 {
     extern RaceBA3A0 D_00314338;
     extern float D_001E461C;
