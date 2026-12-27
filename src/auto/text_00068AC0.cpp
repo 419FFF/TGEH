@@ -6,7 +6,7 @@ struct Ent_000693E0 { int *o; float r2; float p[3]; int pad; };
 
 void func_00068AC0(int p, float t, int *out, int *out2)
 {
-  extern float D_001D27B8;
+  extern float trail_min_life;
   int func_000688E0(int);
   void func_0011F270(int, float, int *, int *);
   unsigned type = *(unsigned *)(p + 4);
@@ -43,7 +43,7 @@ void func_00068AC0(int p, float t, int *out, int *out2)
     return;
   }
   int *x = (int *)func_000688E0(p);
-  if (t < D_001D27B8)
+  if (t < trail_min_life)
     t = 0;
   float max = (float)x[3];
   if (t > max)
@@ -51,23 +51,23 @@ void func_00068AC0(int p, float t, int *out, int *out2)
   func_0011F270(x[0] + 4, t, out, out2);
 }
 
-float func_00068B80(int p) { extern float D_001D27B8; int func_000688E0(int); if ((unsigned)*(int*)(p+4)<2) return D_001D27B8; int x=func_000688E0(p); return *(float*)(x+8); }
+float func_00068B80(int p) { extern float trail_min_life; int func_000688E0(int); if ((unsigned)*(int*)(p+4)<2) return trail_min_life; int x=func_000688E0(p); return *(float*)(x+8); }
 
 float func_00068BA0(int p, float t)
 {
-  extern float D_001D27B8;
+  extern float trail_min_life;
   int func_000688E0(int);
   int x;
   int n;
   int i;
   float s;
   if (*(unsigned int *)(p + 4) < 2)
-    return D_001D27B8;
+    return trail_min_life;
   x = func_000688E0(p);
-  if (t < D_001D27B8)
+  if (t < trail_min_life)
     t = 0.0f;
   n = (int)t;
-  s = D_001D27B8;
+  s = trail_min_life;
   for (i = 0; i < n; i++)
     s += (*(float **)(x + 4))[i];
   if ((float)*(int *)(x + 0xc) > t)
@@ -77,14 +77,14 @@ float func_00068BA0(int p, float t)
 
 float func_00068C50(int p, float t)
 {
-  extern float D_001D27B8;
+  extern float trail_min_life;
   int func_000688E0(int);
   if ((unsigned)*(int *)(p + 4) < 2)
-    return D_001D27B8;
+    return trail_min_life;
   int x = func_000688E0(p);
-  float sum = D_001D27B8;
+  float sum = trail_min_life;
   int i = 0;
-  if (D_001D27B8 <= t) {
+  if (trail_min_life <= t) {
     do {
       if (i >= *(int *)(x + 0xc)) break;
       sum += (*(float **)(x + 4))[i];
@@ -93,17 +93,17 @@ float func_00068C50(int p, float t)
   }
   i--;
   float v = (t - (sum - (*(float **)(x + 4))[i])) / (*(float **)(x + 4))[i] + i;
-  if (v < D_001D27B8)
-    v = D_001D27B8;
+  if (v < trail_min_life)
+    v = trail_min_life;
   float nf = (float)*(int *)(x + 0xc);
   if (v > nf)
     v = nf;
   return v;
 }
 
-extern float D_001D27B8;
+extern float trail_min_life;
 extern float func_0011F7C0(void *);
-float func_00068CF0(int *p) { if ((unsigned)p[1] < 2) return D_001D27B8; return func_0011F7C0(p+1); }
+float func_00068CF0(int *p) { if ((unsigned)p[1] < 2) return trail_min_life; return func_0011F7C0(p+1); }
 
 void func_00068D90(int a0) {
     extern int D_002F82F8;
@@ -142,7 +142,7 @@ void func_00068DA0(int *dst, int *src, int *p)
 
 float func_00068EA0(float a, float b, int p)
 {
-  extern float D_001D27B0, D_001D2D4C, D_001D27B8;
+  extern float D_001D27B0, D_001D2D4C, trail_min_life;
   void vec3_sub(float *, int, int);
   void func_0012EE00(float *, float *, float *);
   float func_0012EA60(float *);
@@ -158,9 +158,9 @@ float func_00068EA0(float a, float b, int p)
   else if (w[1] < D_001D2D4C) w[1] = -1.0f;
   t = w[1];
   f = func_00131260(w[1]);
-  if (!(t < D_001D27B8) && ((f < a) || (f >= a && f <= b)))
+  if (!(t < trail_min_life) && ((f < a) || (f >= a && f <= b)))
     return D_001D27B0;
-  return D_001D27B8;
+  return trail_min_life;
 }
 
 struct V3_00068F90 { float x, y, z; };

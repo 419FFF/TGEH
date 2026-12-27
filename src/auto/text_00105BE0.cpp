@@ -90,7 +90,7 @@ void _func_00105D40(float param_1, char param_2)
   extern float D_003250F4;
   extern float D_00324F88;
   extern float D_001D54D4;
-  extern float D_001D27B8;
+  extern float trail_min_life;
   extern char D_00324F90;
   extern char D_00325090;
   extern char D_001D4E88;
@@ -143,7 +143,7 @@ void _func_00105D40(float param_1, char param_2)
     limit = D_003250EC - D_001D54D4;
     if (scroll > limit)
       scroll = limit;
-    if (scroll < D_001D27B8)
+    if (scroll < trail_min_life)
       scroll = 0.0f;
     func_00120F80(0, 0);
     func_00120E50(272.0f, -scroll);

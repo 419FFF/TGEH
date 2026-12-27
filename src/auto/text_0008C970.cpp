@@ -7,7 +7,7 @@ extern "C" void _ReadWriteBarrier(void);
 extern "C" void _WriteBarrier(void);
 #pragma intrinsic(_WriteBarrier)
 
-extern float _D_001D27B0, _D_00329234, _D_001D27B8, _D_001D6F38;
+extern float _D_001D27B0, _D_00329234, trail_min_life, _D_001D6F38;
 extern float _D_00332738, _D_0033273C, _D_00332740;
 float _func_0012EA60(float *);
 void _func_00137A20(void);
@@ -62,14 +62,14 @@ static __declspec(noinline) void _func_0008C970(float rate, float threshold, cha
   float sx = (_D_001D27B0 - _D_00329234) * first->pos.x + _D_00329234 * head->pos.x;
   float sy = (_D_001D27B0 - _D_00329234) * first->pos.y + _D_00329234 * head->pos.y;
   float sz = (_D_001D27B0 - _D_00329234) * first->pos.z + _D_00329234 * head->pos.z;
-  if (threshold > _D_001D27B8) {
+  if (threshold > trail_min_life) {
     float d[3];
     float dz = head->pos.z - first->pos.z;
     float dy = head->pos.y - first->pos.y;
     d[0] = *(volatile float *)&head->pos.x - *(volatile float *)&first->pos.x;
     *(volatile int *)&d[2] = *(int *)&dz;
     d[1] = dy;
-    if (!(d[0] == _D_001D27B8 && dy == _D_001D27B8 && dz == _D_001D27B8))
+    if (!(d[0] == trail_min_life && dy == trail_min_life && dz == trail_min_life))
       _func_0012EA60(d);
     t = 0.265625f;
     float x = d[0] * threshold + sx;

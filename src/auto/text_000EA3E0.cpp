@@ -53,7 +53,7 @@ static __forceinline bool launch_when_close(void)
 
 #pragma optimize("y", on)
 
-extern float D_00324570, D_0032456C, D_001D8FB4, D_001D2868, D_001D27B8, D_001D2BB4, D_001DADAC, D_001D715C, D_001E461C, D_00324568;
+extern float D_00324570, D_0032456C, D_001D8FB4, D_001D2868, trail_min_life, D_001D2BB4, D_001DADAC, D_001D715C, D_001E461C, D_00324568;
 extern int D_00324550, D_00324554, D_00324558;
 int func_00131460(float);
 void func_0012F120(void *);
@@ -76,7 +76,7 @@ void func_000EA3E0(int param_1)
     if (step < -0.02f) step = -0.02f;
   }
   D_0032456C = D_0032456C + step;
-  if (fabs((float)(step <= 0.0001f)) != D_001D27B8) {
+  if (fabs((float)(step <= 0.0001f)) != trail_min_life) {
     D_00324568 = D_001E461C + D_00324568;
   } else {
     D_00324568 = 0.0f;

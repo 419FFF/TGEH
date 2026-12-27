@@ -2,7 +2,7 @@
 #include "common.h"
 #include <xmmintrin.h>
 
-extern float D_00314F0C, D_001E461C, D_001D29F4, D_001D27B0, D_001D27EC, D_001D2D4C, D_00314FCC, D_001D27B8, D_00314FD0, D_00315990, D_00315994, D_00315F98, D_00314FD4, D_001D39B4;
+extern float D_00314F0C, D_001E461C, D_001D29F4, D_001D27B0, D_001D27EC, D_001D2D4C, D_00314FCC, trail_min_life, D_00314FD0, D_00315990, D_00315994, D_00315F98, D_00314FD4, D_001D39B4;
 extern int D_00314F08;
 extern float func_00131760(void);
 void func_000C4600(void);
@@ -71,7 +71,7 @@ void stargate_animate(void)
   if (D_00315C90 == 0) goto draw;
   *(float *)&D_00314FBC = 0.0f;
   tbl = *(int *)(D_00307D08 + 0x10);
-  if ((long double)D_001D27B8 == *(float *)(tbl + D_00313B34 * 0x18) && (long double)D_001D27B8 == *(float *)(tbl + D_00313AD0 * 0x18)) {
+  if ((long double)trail_min_life == *(float *)(tbl + D_00313B34 * 0x18) && (long double)trail_min_life == *(float *)(tbl + D_00313AD0 * 0x18)) {
     D_00314FB4 += fabs(D_00314FA8) * ((long double)D_00314FA8 - D_00314FB4) * D_001D55B8;
     D_00314FB8 += fabs(D_00314FAC) * ((long double)D_00314FAC - D_00314FB8) * D_001D55B8;
   } else {
@@ -124,7 +124,7 @@ void func_000C5040(void)
         b = (func_00131760() + D_001D27B0) * D_001D27EC;
         if (func_00131760() < D_001D27EC) a = a * -1.0f;
         if (func_00131760() < D_001D27EC) b = b * -1.0f;
-        if (D_00314FCC * a > D_001D27B8 && D_00314FD0 * b > D_001D27B8) {
+        if (D_00314FCC * a > trail_min_life && D_00314FD0 * b > trail_min_life) {
             a = a * -1.0f;
             b = b * -1.0f;
         }
@@ -144,7 +144,7 @@ void func_0012F250(float *, float *, float *);
 void func_001105E0(int, float *, int);
 void func_00110000(int);
 extern int D_00314FF4, D_00314FF8, D_00315000, D_00315010, D_00315014, D_00314F00;
-extern float D_00314FE4, D_001D27B8, D_001D9CF4, D_001D9CF0, D_00314F60, D_00314F64, D_00314F68, D_00314F80, D_00314F84, D_00314F88;
+extern float D_00314FE4, trail_min_life, D_001D9CF4, D_001D9CF0, D_00314F60, D_00314F64, D_00314F68, D_00314F80, D_00314F84, D_00314F88;
 extern float D_00314FB4, D_00314FB8, D_00314FBC_f, D_00314FCC, D_00314FD0, D_00314FD4, D_001D9CC8, D_001D41D4, D_001D5050, D_001D9CC4, D_00314FE0, D_001D2A14, D_00314F9C, D_00314FA0, D_00314FA4, D_00314FDC, D_00314FD8, D_001D27EC;
 extern char D_0000FFFB[];
 void func_000C51B0(void)
@@ -162,7 +162,7 @@ void func_000C51B0(void)
     a[13] = -3000.0f;
     a[14] = 85000.0f;
     func_001105E0(*(int *)(D_00314FF4 + 0x2c), a, 0);
-    if (D_00314FE4 < D_001D27B8)
+    if (D_00314FE4 < trail_min_life)
         D_00314FE4 += D_001D9CF4;
     a[14] += D_00314FE4 - D_001D9CF0;
     func_001105E0(D_00315010, a, 0);

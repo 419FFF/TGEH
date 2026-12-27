@@ -4,7 +4,7 @@
 /* Same body as in src/auto/text_00034B80.cpp: callers in other files need to see it for its register convention. */
 static __declspec(noinline) void func_00034B80(char *state, char *query, int object)
 {
-    extern float D_001D27B8, D_001D421C, D_001D4218, D_001D4214, D_001D420C, D_001D4208, D_001D4204;
+    extern float trail_min_life, D_001D421C, D_001D4218, D_001D4214, D_001D420C, D_001D4208, D_001D4204;
     float func_0012EA60(float *);
     void func_00110060(int, float *);
     void vec3_rotate(float *, const float *);
@@ -28,8 +28,8 @@ static __declspec(noinline) void func_00034B80(char *state, char *query, int obj
     __declspec(align(16)) float cr[4];
     __declspec(align(16)) float m[16];
     __declspec(align(16)) float m2[16];
-    if ((double)D_001D27B8 == (double)*(float *)(state + 0x98) && (double)D_001D27B8 == (double)*(float *)(state + 0x9c) &&
-        (double)D_001D27B8 == (double)*(float *)(state + 0xa0))
+    if ((double)trail_min_life == (double)*(float *)(state + 0x98) && (double)trail_min_life == (double)*(float *)(state + 0x9c) &&
+        (double)trail_min_life == (double)*(float *)(state + 0xa0))
         return;
     ((int *)v)[0] = *(int *)(query + 0x9c);
     ((int *)v)[1] = *(int *)(query + 0xa0);
@@ -53,8 +53,8 @@ static __declspec(noinline) void func_00034B80(char *state, char *query, int obj
         double back = a[2];
         back *= v[0];
         float side = func_00131240(turn - back);
-        if ((double)D_001D27B8 != (double)side) {
-            if (side < D_001D27B8)
+        if ((double)trail_min_life != (double)side) {
+            if (side < trail_min_life)
                 *(float *)(state + 0x35c) = *(float *)(state + 0x35c) - 0.05f;
             else
                 *(float *)(state + 0x35c) = *(float *)(state + 0x35c) + 0.05f;

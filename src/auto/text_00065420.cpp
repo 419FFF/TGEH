@@ -121,13 +121,13 @@ void func_00065550(void)
 float *_func_000655D0(unsigned int w, unsigned int h, float sx, float sy)
 {
   int func_00116A90(...);
-  extern float D_001D27B8;
+  extern float trail_min_life;
   float *p;
   unsigned int y;
   if (w < 2) return 0;
   if (h < 2) return 0;
-  if (sx <= D_001D27B8) return 0;
-  if (sy <= D_001D27B8) return 0;
+  if (sx <= trail_min_life) return 0;
+  if (sy <= trail_min_life) return 0;
   p = (float *)func_00116A90(0x80, 1, 1);
   p[0] = sx;
   *(unsigned int *)(p + 0x13) = w * h;
@@ -271,9 +271,9 @@ void func_000658A0(Grid_658A0 *g)
   }
 }
 
-void func_00065C60(int p,float f){extern float D_001D27B8,D_001D27B0;unsigned int i;for(i=0;i<*(unsigned int*)(p+0x4c);i++){*(float*)(*(int*)(p+0x50)+i*0x58+4)=f;if(f>D_001D27B8)*(float*)(*(int*)(p+0x50)+i*0x58)=D_001D27B0/f;else *(float*)(*(int*)(p+0x50)+i*0x58)=0.0f;}}
+void func_00065C60(int p,float f){extern float trail_min_life,D_001D27B0;unsigned int i;for(i=0;i<*(unsigned int*)(p+0x4c);i++){*(float*)(*(int*)(p+0x50)+i*0x58+4)=f;if(f>trail_min_life)*(float*)(*(int*)(p+0x50)+i*0x58)=D_001D27B0/f;else *(float*)(*(int*)(p+0x50)+i*0x58)=0.0f;}}
 
-void func_00065CC0(int p,int a,int b,float f){extern float D_001D27B8,D_001D27B0;int i=*(int*)(p+8)*b+a;*(float*)(*(int*)(p+0x50)+i*0x58+4)=f;if(f>D_001D27B8)*(float*)(*(int*)(p+0x50)+i*0x58)=D_001D27B0/f;else *(int*)(*(int*)(p+0x50)+i*0x58)=0;}
+void func_00065CC0(int p,int a,int b,float f){extern float trail_min_life,D_001D27B0;int i=*(int*)(p+8)*b+a;*(float*)(*(int*)(p+0x50)+i*0x58+4)=f;if(f>trail_min_life)*(float*)(*(int*)(p+0x50)+i*0x58)=D_001D27B0/f;else *(int*)(*(int*)(p+0x50)+i*0x58)=0;}
 
 void func_00065D10(int p,float v,int x){int func_000658A0(...);*(float *)(p+0x14)=v;*(int *)(p+0x18)=x;func_000658A0(p);}
 

@@ -6,7 +6,7 @@
 #include "movement_tilt.h"
 extern int _D_00313A68,_D_00307D08,_D_001E3A90,_D_003080FC,_D_00313B54;
 extern unsigned int _D_001E4618;
-extern float _D_001D27B8,_D_001E461C,_D_001D39B4,_D_001D3B18,_D_002EE848,_D_001D3E00,_D_001D2B64,_D_002EE850,_D_001D3F90,_D_001D290C,_D_001D3B2C;
+extern float trail_min_life,_D_001E461C,_D_001D39B4,_D_001D3B18,_D_002EE848,_D_001D3E00,_D_001D2B64,_D_002EE850,_D_001D3F90,_D_001D290C,_D_001D3B2C;
 extern char _D_002EDDE8,_D_001D3FC4;
 float _func_000A2310(...);
 int vec3_sub(...),_func_0012ECA0(int*,float),vec3_add_to(...),anim_is_playing(...),anim_play(...),_func_0002E300(...),_func_0006D7A0(...);
@@ -175,7 +175,7 @@ void func_00036370(int object, int* state)
     }
     if (vec3_length(work.query.normal) > _D_001D2B64)
         *(float*)(state + 0xc5) *= 0.8f;
-    if ((work.query.flags & 0x40) && vec3_length(work.query.normal) > _D_001D27B8)
+    if ((work.query.flags & 0x40) && vec3_length(work.query.normal) > trail_min_life)
         func_00034B80((char*)state, (char*)&work.query, object);
     } else if (state[199] != 1)
         *(char*)(state + 0xe2) = 0;
@@ -270,7 +270,7 @@ void func_00036B00(int param_1, int param_2)
 void __cdecl _func_00036B40(int a, int *p)
 {
   extern int D_00307D08;
-  extern float D_001D27B8;
+  extern float trail_min_life;
   extern char D_001D3CD4;
   int func_000A21A0(...);
   float func_000A2310(int);
@@ -310,7 +310,7 @@ void __cdecl _func_00036B40(int a, int *p)
   int *t = (int *)D_00307D08;
   unsigned i;
   for (i = 0; i < (unsigned)t[3]; i++) {
-    if ((long double)D_001D27B8 != (long double)((float *)t[4])[i * 6]) {
+    if ((long double)trail_min_life != (long double)((float *)t[4])[i * 6]) {
       func_000A1C00(p[0xc4]);
       v = (int *)object_get_property(a, &D_001D3CD4, 0);
       anim_play(a + 100, 1, v[0], v[1], v[2], 0);
@@ -361,7 +361,7 @@ ratio=(frame-*(float*)(p+0xd0))/((float)p[0xc6]-*(float*)(p+0xd0));
 vec3_sub(v,p+199,p+0xca);_func_0012ECA0(v,ratio);vec3_add_to(v,p+0xca);
 *(int*)(a+0xf4)=v[0];*(int*)(a+0xf8)=v[1];*(int*)(a+0xfc)=v[2];
 *(float*)(a+0xec)=*(float*)(p+0xd2)-(*(float*)(p+0xcb)-*(float*)(p+200))*ratio;
-if(!anim_is_playing(a+100) && *(float*)(*(int*)(_D_00307D08+0x10)+_D_00313A68*24)==_D_001D27B8){
+if(!anim_is_playing(a+100) && *(float*)(*(int*)(_D_00307D08+0x10)+_D_00313A68*24)==trail_min_life){
 p[0xc4]=1;int* params=(int*)p[0xc5];anim_play(a+100,1,p[0xc6],params[1],params[2],0);
 }
 *(float*)(p+39)-=_D_001D39B4*_D_001E461C;

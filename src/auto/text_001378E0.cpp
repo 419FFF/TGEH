@@ -172,7 +172,7 @@ void func_00137D20(unsigned int *dst, const unsigned int *src) { memcpy(dst,src,
 
 extern float D_001D6008;
 extern float D_001D27B0;
-extern float D_001D27B8;
+extern float trail_min_life;
 void func_00137D40(float *param_1)
 {
   extern int D_00332AAC, D_00332AB0, D_00332AB4, D_00332AB8;
@@ -182,25 +182,25 @@ void func_00137D40(float *param_1)
   param_1[3] = *(float *)&D_00332AB8 * D_001D6008;
   if (*param_1 > D_001D27B0) {
     *param_1 = 1.0f;
-  } else if (*param_1 < D_001D27B8) {
+  } else if (*param_1 < trail_min_life) {
     *param_1 = 0.0f;
   }
   if (param_1[1] > D_001D27B0) {
     param_1[1] = 1.0f;
   }
-  if (param_1[1] < D_001D27B8) {
+  if (param_1[1] < trail_min_life) {
     param_1[1] = 0.0f;
   }
   if (param_1[2] > D_001D27B0) {
     param_1[2] = 1.0f;
   }
-  if (param_1[2] < D_001D27B8) {
+  if (param_1[2] < trail_min_life) {
     param_1[2] = 0.0f;
   }
   if (param_1[3] > D_001D27B0) {
     param_1[3] = 1.0f;
   }
-  if (param_1[3] < D_001D27B8) {
+  if (param_1[3] < trail_min_life) {
     param_1[3] = 0.0f;
   }
 }

@@ -14,7 +14,7 @@ void func_00059630(char *p, float t, float *o)
 {
     int func_00059320(char *, float, float *);
     extern float D_001D27B0;
-    extern float D_001D27B8;
+    extern float trail_min_life;
     float __cdecl func_00131230(float);
     float __cdecl func_00131250(float);
     float s, c, a, k;
@@ -38,7 +38,7 @@ void func_00059630(char *p, float t, float *o)
             if (t > 1.0f)
                 t = 1.0f;
             k = 1.0f - *(float *)(p + 0x48);
-            if (k == D_001D27B8)
+            if (k == trail_min_life)
                 k = 1.0f;
             else
                 k = 1.0f - (1.0f - t) / k;
@@ -106,13 +106,13 @@ void func_00059880(void)
 
 static __declspec(noinline) void _func_000598D0(int a, int b, int c, int d, int e, float *out)
 {
-  extern float D_001D27B8;
+  extern float trail_min_life;
   extern char D_001D526C[];
   float _func_001219C0(...);
-  out[0] = a ? _func_001219C0(a) : D_001D27B8;
-  out[1] = b ? _func_001219C0(b) : D_001D27B8;
-  out[2] = c ? _func_001219C0(c) : D_001D27B8;
-  out[3] = d ? _func_001219C0(d) : D_001D27B8;
+  out[0] = a ? _func_001219C0(a) : trail_min_life;
+  out[1] = b ? _func_001219C0(b) : trail_min_life;
+  out[2] = c ? _func_001219C0(c) : trail_min_life;
+  out[3] = d ? _func_001219C0(d) : trail_min_life;
   if (c) out[2] = _func_001219C0(D_001D526C) + out[2];
   if (d) out[3] = _func_001219C0(D_001D526C) + out[3];
   out[4] = _func_001219C0(e);

@@ -33,9 +33,9 @@ extern int _D_00312480, _D_00311A30, _D_00311D10, _D_00312694, _D_00311EE4, _D_0
 extern float _D_0032923C, _D_00312570;
 extern int _D_00312480, _D_00311A30, _D_00311D10, _D_00312694, _D_00311EE4, _D_00311DB4, _D_00311664, _D_00311F74, _D_00312734, _D_00311D20, _D_003080AC;
 extern int _D_00312480, _D_00311A30, _D_00311D10, _D_00312694, _D_00311EE4, _D_00311DB4, _D_00311664, _D_00311F74, _D_00312734, _D_00311D20, _D_003080AC, _D_00311680;
-extern float _D_0032923C, _D_00312570, _D_00312484, _D_00312488, _D_0031248C, _D_001D2B64, _D_001D75FC, _D_001D27B0, _D_001D27B8;
-extern float _D_0032923C, _D_00312570, _D_00312484, _D_00312488, _D_0031248C, _D_001D2B64, _D_001D75FC, _D_001D27B0, _D_001D27B8, _D_00311A34, _D_00311A38, _D_00311A3C;
-extern float _D_0032923C, _D_00312570, _D_00312484, _D_00312488, _D_0031248C, _D_001D2B64, _D_001D75FC, _D_001D27B0, _D_001D27B8, _D_00311A34, _D_00311A38, _D_00311A3C, _D_00311D14, _D_00311D18, _D_00311D1C;
+extern float _D_0032923C, _D_00312570, _D_00312484, _D_00312488, _D_0031248C, _D_001D2B64, _D_001D75FC, _D_001D27B0, trail_min_life;
+extern float _D_0032923C, _D_00312570, _D_00312484, _D_00312488, _D_0031248C, _D_001D2B64, _D_001D75FC, _D_001D27B0, trail_min_life, _D_00311A34, _D_00311A38, _D_00311A3C;
+extern float _D_0032923C, _D_00312570, _D_00312484, _D_00312488, _D_0031248C, _D_001D2B64, _D_001D75FC, _D_001D27B0, trail_min_life, _D_00311A34, _D_00311A38, _D_00311A3C, _D_00311D14, _D_00311D18, _D_00311D1C;
 extern float _D_00312698, _D_0031269C, _D_003126A0;
 extern float _D_00311EE8, _D_00311EEC, _D_00311EF0;
 extern float _D_00311DB8, _D_00311DBC, _D_00311DC0, _D_001D4EB0, _D_00311F78, _D_00311F7C, _D_001D5728;
@@ -142,7 +142,7 @@ void __stdcall func_0014E4A0(int,int,int,int,float,int);
 #define HUD_SLIDE_IN(state, slide, offset, width, stay)    \
     slide -= dt * 5.0f;                                    \
     offset = width*slide;                                  \
-    if (slide <= _D_001D27B8) {                            \
+    if (slide <= trail_min_life) {                            \
         slide = 0;                                         \
         state = 1;                                         \
         offset = 0;                                        \
@@ -162,7 +162,7 @@ void __stdcall func_0014E4A0(int,int,int,int,float,int);
 /* A panel that's in (state 1) leaves when its time is over. */
 #define HUD_STAY(state, left)                              \
     left -= dt;                                            \
-    if (left <= _D_001D27B8) state = 3;
+    if (left <= trail_min_life) state = 3;
 
 /* The font settings of the HUD's numbers. */
 #define HUD_FONT(align)                                    \
@@ -579,7 +579,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         float slide = actor_sign.slide - dt * 5.0f;
         actor_sign.slide = slide;
         actor_sign.offset = _D_001D5444 * slide;
-        if (slide <= _D_001D27B8) {
+        if (slide <= trail_min_life) {
             actor_sign.slide = 0;
             actor_sign.state = 1;
             actor_sign.offset = 0;

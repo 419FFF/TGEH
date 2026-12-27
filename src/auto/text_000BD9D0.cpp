@@ -9,7 +9,7 @@ extern unsigned char D_00314C78;
 extern int D_003250F8;
 extern int D_001D9678;
 extern int D_001D967C;
-extern float D_001D27B8;
+extern float trail_min_life;
 struct Part { float f[9]; };
 struct Slot_BD9D0 { int a, b; int state; int f0c; int pad10[4]; int f20; int pad24[3]; };
 int object_get_property(...);
@@ -137,7 +137,7 @@ void func_000BDCF0(void) {
 void func_000BDD90(void) {
   func_000A3150(0,0);
   float *p=(float *)object_get_property(D_00308158,&D_001D967C,0);
-  if ((double)D_001D27B8 == (double)*p) return;
+  if ((double)trail_min_life == (double)*p) return;
   int *q=(int *)object_get_property(D_00308158,&D_001D9578,0);
   if (*q == 0x40400000) return;
   float *v=(float *)object_get_property(D_00308158,&D_001D9578,0);
@@ -235,7 +235,7 @@ void __cdecl _func_000BE0C0(void)
     extern float *_D_00314E54;
     extern Part *_D_00314E58;
     extern int _D_00314DB8;
-    extern float _D_001D27B0, _D_001D9790, _D_001D333C, trail_dt, _D_001D27B8;
+    extern float _D_001D27B0, _D_001D9790, _D_001D333C, trail_dt, trail_min_life;
     float *p = _D_00314E54;
     if (p) {
         int i = 0;
@@ -268,7 +268,7 @@ void __cdecl _func_000BE0C0(void)
             p[0] = v;
             v = p[2] - trail_dt;
             p[2] = v;
-            if (v < _D_001D27B8)
+            if (v < trail_min_life)
                 p[2] = 0.0f;
             if (p[0x10] <= _D_001D333C) {
                 p[2] = 1.0f;

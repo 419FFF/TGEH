@@ -12,7 +12,7 @@ struct Emitter823A0 { char pad[0x14c]; int frames; };
 
 void func_00082820(int param_1, int param_2)
 {
-  extern float D_001D27B8;
+  extern float trail_min_life;
   extern int D_002FBB18, D_0030809C, D_002FBB14;
   int func_000F8F40(...);
   int func_00110420(...);
@@ -22,7 +22,7 @@ void func_00082820(int param_1, int param_2)
 
   if (*(int *)(param_1 + 0x4c) == 0) {
     for (i = 0; i < *(unsigned int *)(param_1 + 0x15c); i++) {
-      if ((*(Target **)(param_1 + 0x160))[i].alive != D_001D27B8)
+      if ((*(Target **)(param_1 + 0x160))[i].alive != trail_min_life)
         break;
     }
     if (i == *(unsigned int *)(param_1 + 0x15c)) {

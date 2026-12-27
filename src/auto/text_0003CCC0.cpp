@@ -317,7 +317,7 @@ void _func_0003D4F0(char *obj, char *s)
 
 void func_0003D6C0(int param_1, char *s)
 {
-  extern float D_001D27B8, D_001E461C, D_001D2A1C, D_001D39B4, D_001D3B18, D_001D3E00, D_001D2B64;
+  extern float trail_min_life, D_001E461C, D_001D2A1C, D_001D39B4, D_001D3B18, D_001D3E00, D_001D2B64;
   extern float D_002EE848, D_002EE850, D_00307DB4, D_001D27B0;
   extern char D_002EDDE8, D_001D4008, D_001D47FC;
   int func_0012ED20(...);
@@ -333,9 +333,9 @@ void func_0003D6C0(int param_1, char *s)
   int *p;
   int snd;
   if (*(char *)(s + 0x31c) == 0) {
-    if (*(float *)(s + 0x318) > D_001D27B8) {
+    if (*(float *)(s + 0x318) > trail_min_life) {
       *(float *)(s + 0x318) -= D_001D2A1C * D_001E461C;
-      if (*(float *)(s + 0x318) < D_001D27B8) {
+      if (*(float *)(s + 0x318) < trail_min_life) {
         *(float *)(s + 0x318) = 0.0f;
       }
       *(float *)(s + 0x98) = *(float *)(s + 0x310) * *(float *)(s + 0x318);

@@ -147,7 +147,7 @@ extern "C" void* memcpy(void*, const void*, unsigned);
 
 #pragma optimize("", on)
 
-extern float D_001D27B8;
+extern float trail_min_life;
 float func_0012E910(void*);
 void func_0007E470(char*);
 void func_0004FFB0(char*, char*);
@@ -172,7 +172,7 @@ char func_00056C00(char* a, char* b)
         v[1] = *(int*)(a + 0xfc);
         double d = func_0012E910(v);
         *(float*)(b + 0x88) = d + d;
-        if (d + d == D_001D27B8) {
+        if (d + d == trail_min_life) {
             v[0] = *(int*)(a + 0x30);
             v[1] = *(int*)(a + 0x38);
             *(float*)(b + 0x88) = func_0012E910(v) * 2;

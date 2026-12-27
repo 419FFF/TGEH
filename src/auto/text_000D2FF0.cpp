@@ -67,7 +67,7 @@ void func_000D31E0(int a, float t)
   extern float D_0031AD44;
   extern float D_0031ADA0;
   extern float D_0031ADA4;
-  extern float D_001D27B8;
+  extern float trail_min_life;
   if (D_0031ADBC != 3)
   {
     if (D_0031AD44 < t)
@@ -78,14 +78,14 @@ void func_000D31E0(int a, float t)
     }
     float x = (float) fabs(D_0031ADA0);
     float y = (float) fabs(D_0031ADA4);
-    if (((double) (x + y)) == D_001D27B8)
+    if (((double) (x + y)) == trail_min_life)
     {
       D_0031B900 = 6;
       return;
     }
     if (x > y)
     {
-      if (D_0031ADA0 < D_001D27B8)
+      if (D_0031ADA0 < trail_min_life)
       {
         D_0031B900 = 3;
         return;
@@ -94,7 +94,7 @@ void func_000D31E0(int a, float t)
       return;
     }
     D_0031B900 = 4;
-    if (!(D_0031ADA4 > D_001D27B8))
+    if (!(D_0031ADA4 > trail_min_life))
     {
       D_0031B900 = 5;
     }
@@ -148,14 +148,14 @@ void func_000D3550(void) { extern char D_0031B130,D_0031AF24,D_0031B3C4,D_0031B4
 
 void func_000D35B0(float *a, float *b)
 {
-  extern int D_0031ACB4; extern char D_001DAC3C[]; extern float D_0031ACAC, D_001D27B8, D_001E461C, D_0031B7D8;
+  extern int D_0031ACB4; extern char D_001DAC3C[]; extern float D_0031ACAC, trail_min_life, D_001E461C, D_0031B7D8;
   extern char D_0031AD9C; extern int D_0031ADC0, D_0031ADC4, D_0031ADC8;
   int func_0009C6A0(int, char *); void func_000ECB20(int, int, int); void func_000ECB60(); void func_001031A0(int, float);
   int h = func_0009C6A0(D_0031ACB4, D_001DAC3C);
-  if (D_0031ACAC > D_001D27B8)
+  if (D_0031ACAC > trail_min_life)
     D_0031ACAC = D_0031ACAC - D_001E461C;
   if (D_0031AD9C == 1) {
-    if (D_0031ACAC <= D_001D27B8)
+    if (D_0031ACAC <= trail_min_life)
       func_000ECB20(D_0031ADC0, D_0031ADC4, D_0031ADC8);
     a[12] += D_0031B7D8;
     b[12] += D_0031B7D8;
@@ -165,7 +165,7 @@ void func_000D35B0(float *a, float *b)
   a[12] -= D_0031B7D8;
   b[12] -= D_0031B7D8;
   D_0031B7D8 = 0.0f;
-  if (D_0031ACAC <= D_001D27B8)
+  if (D_0031ACAC <= trail_min_life)
     func_000ECB60();
   func_001031A0(h, 0.0f);
 }
@@ -241,7 +241,7 @@ struct S_D_000D35B0_arg2 { float f32; };
 extern undefined4 _D_0031ACB4;
 extern undefined4 _D_001DAC3C;
 extern undefined4 _D_0031ACAC;
-extern undefined4 _D_001D27B8;
+extern undefined4 trail_min_life;
 extern undefined4 _D_001E461C;
 extern undefined4 _D_0031AD9C; // Used as a byte comparison, maybe char or u8? Let's stick to undefined4 for now.
 extern undefined4 _D_0031ADC8;

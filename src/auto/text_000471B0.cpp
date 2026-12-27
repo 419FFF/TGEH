@@ -74,9 +74,9 @@ bool _func_00047260(int self, int world, int *pos, int out)
 
 void __cdecl _func_000473B0(float *p)
 {
-    extern float _D_001D27B8, _D_001D2868;
+    extern float trail_min_life, _D_001D2868;
     float v;
-    if (*p < _D_001D27B8) { v = *p; do { v = v + _D_001D2868; } while (v < _D_001D27B8); *p = v; }
+    if (*p < trail_min_life) { v = *p; do { v = v + _D_001D2868; } while (v < trail_min_life); *p = v; }
     if (*p >= _D_001D2868) { v = *p; do { v = v - _D_001D2868; } while (v >= _D_001D2868); *p = v; }
 }
 
@@ -353,7 +353,7 @@ float __cdecl _func_00047C90(int a, float f, int *out)
 void __cdecl _func_00047DA0(int *out, int *list, int a2, int a3, int a4, int d)
 {
   float _func_0012E870(...);
-  extern float _D_001D27B8;
+  extern float trail_min_life;
   int best;
   int i;
   float min;
@@ -370,7 +370,7 @@ void __cdecl _func_00047DA0(int *out, int *list, int a2, int a3, int a4, int d)
     do
     {
       float x = _func_0012E870(list[1] + (i * 16), d);
-      if ((x < min) && (((double) _D_001D27B8) != ((double) x)))
+      if ((x < min) && (((double) trail_min_life) != ((double) x)))
       {
         min = x;
         best = i;

@@ -60,7 +60,7 @@ char func_0006E880(void) {
     return D_002FA00D;
 }
 
-int func_0006E890(void) { extern float D_002FA010,D_002FA008,D_001D27B8; if(D_002FA010>D_001D27B8 || D_002FA008>D_001D27B8) return 1; return 0; }
+int func_0006E890(void) { extern float D_002FA010,D_002FA008,trail_min_life; if(D_002FA010>trail_min_life || D_002FA008>trail_min_life) return 1; return 0; }
 
 #pragma optimize("", on)
 void func_0006E8C0(void)

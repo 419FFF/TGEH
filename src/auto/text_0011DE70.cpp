@@ -11,7 +11,7 @@ static __forceinline void FreeEmitterData(int type)
     func_00116FB0(data);
 }
 
-extern float D_001D27B8;
+extern float trail_min_life;
 extern float D_001D27B0;
 
 void func_0011DE70(int obj)

@@ -52,7 +52,7 @@ void func_000E7460(char* actor, char track)
     extern char D_00323E40, D_001DC4A8;
     extern int D_00307D04;
     extern char* g_player;
-    extern float D_00323E38, D_00323E3C, D_001D27B8, D_001E461C, D_001D27EC, D_001DC4A4, D_001DC4A0;
+    extern float D_00323E38, D_00323E3C, trail_min_life, D_001E461C, D_001D27EC, D_001DC4A4, D_001DC4A0;
     void func_00110060(int, void*);
     void func_0012F120(void*);
     int func_00115100(int, const char*);
@@ -96,7 +96,7 @@ void func_000E7460(char* actor, char track)
     func_0012EA60(frame.direction);
     {
     float desired = func_00131550(-(frame.direction[0] / frame.direction[2]));
-    if (!track) desired = D_001D27B8;
+    if (!track) desired = trail_min_life;
     if (D_00323E38 < desired) {
         D_00323E38 += D_001D27EC * D_001E461C;
         if (D_00323E38 > desired) D_00323E38 = desired;
@@ -124,7 +124,7 @@ void func_000E7460(char* actor, char track)
     func_0012EA60(frame.direction);
     {
     float desired = func_00131550(frame.direction[1] / frame.direction[2]);
-    if (!track) desired = D_001D27B8;
+    if (!track) desired = trail_min_life;
     if (D_00323E3C < desired) {
         D_00323E3C += D_001D27EC * D_001E461C;
         if (D_00323E3C > desired) D_00323E3C = desired;

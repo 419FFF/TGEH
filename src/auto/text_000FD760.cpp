@@ -158,7 +158,7 @@ unsigned char _func_000FDBF0(void *u, void *a) { int _func_0006E100(unsigned int
 
 unsigned char _func_000FDC60(void *u, void *a) { int _func_0006E180(unsigned int,char *); char buf[512]; unsigned int key=(unsigned int)**(float **)((char *)a+4); char *p=**(char ***)((char *)a+0xc); char *q=buf; char c; do { c=*p; p++; *q=c; q++; } while(c); _func_0006E180(key,buf); return 1; }
 
-unsigned char _func_000FDCB0(void *a, void *b) { extern float _D_001D27B8; unsigned char r; if((double)_D_001D27B8 != (double)**(float **)((char *)b+4)) r=1; else r=0; *((unsigned char *)(*(char **)((char *)a+0xc)+0x124))=r; return 1; }
+unsigned char _func_000FDCB0(void *a, void *b) { extern float trail_min_life; unsigned char r; if((double)trail_min_life != (double)**(float **)((char *)b+4)) r=1; else r=0; *((unsigned char *)(*(char **)((char *)a+0xc)+0x124))=r; return 1; }
 
 char func_000FDCF0(void) {
     int func_00100990(...);
@@ -339,10 +339,10 @@ unsigned char _func_000FE0A0(unsigned int a,unsigned int*p){int _func_00012D60(u
 #pragma optimize("p", off)
 unsigned char func_000FE0C0(unsigned int a, unsigned int *p)
 {
-  extern float _D_001D27B8;
+  extern float trail_min_life;
   int _func_00012890(...);
   int _func_000128D0(...);
-  if ((double)_D_001D27B8 != (double)*(float *)p[3])
+  if ((double)trail_min_life != (double)*(float *)p[3])
     _func_00012890(*p);
   else
     _func_000128D0(*p);
@@ -363,7 +363,7 @@ unsigned char func_000FE120(unsigned int a, unsigned int *p)
     return 1;
 }
 
-unsigned char func_000FE140(unsigned int a,int p){extern float _D_001D27B8;int _func_000FA660(...);long double d=_D_001D27B8;long double e=**(float**)(p+4);if(!(d!=e)){_func_000FA660(a,0);return 1;}_func_000FA660(a,1);return 1;}
+unsigned char func_000FE140(unsigned int a,int p){extern float trail_min_life;int _func_000FA660(...);long double d=trail_min_life;long double e=**(float**)(p+4);if(!(d!=e)){_func_000FA660(a,0);return 1;}_func_000FA660(a,1);return 1;}
 #pragma optimize("", on)
 unsigned char func_000FE180(void *ignored, int *p) { int func_000667A0(int,int,int,int,int); int func_0005CCC0(int); func_000667A0(p[1], **(int **)((char*)p+0xc), **(int **)((char*)p+0x14), **(int **)((char*)p+0x1c), **(int **)((char*)p+0x24)); func_0005CCC0(0x18); return 1; }
 

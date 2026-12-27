@@ -258,7 +258,7 @@ void func_000D5AD0(char *param_1)
 }
 
 int func_000D5C00(char a) {
- extern float D_001D27B8;
+ extern float trail_min_life;
  extern float D_0031E4C4;
  extern float D_0031E4C8;
  extern float D_0031E4C0;
@@ -267,11 +267,11 @@ int func_000D5C00(char a) {
  extern float D_001D27F8;
  extern float D_0031E4CC;
  float t;
- D_0031E4C8+=a?D_0031E4C4:D_001D27B8;
+ D_0031E4C8+=a?D_0031E4C4:trail_min_life;
  t=((D_0031E4C0-((D_00307DB4-D_0031E4E8)+D_0031E4C8))/D_0031E4C0)*D_001D27F8;
- if(!(t>D_001D27B8)) t=D_001D27B8;
+ if(!(t>trail_min_life)) t=trail_min_life;
  D_0031E4CC=t;
- return *(volatile float*)&D_001D27B8==(double)*(volatile float*)&D_0031E4CC;
+ return *(volatile float*)&trail_min_life==(double)*(volatile float*)&D_0031E4CC;
 }
 
 char _func_000D5C80(void)
@@ -283,7 +283,7 @@ char _func_000D5C80(void)
   extern float D_0031E4CC;
   extern float D_001D290C;
   extern float D_001D27EC;
-  extern float D_001D27B8;
+  extern float trail_min_life;
   extern float D_001D2BB4;
   extern float D_001D4F88;
   extern float D_001D411C;
@@ -307,7 +307,7 @@ char _func_000D5C80(void)
   p = &D_0031D980;
   t = (float)*(unsigned int *)(D_0031E4D0 + 4);
   t = t / D_0031E4C0 * f1 - D_001D27EC;
-  f2 = t < D_001D27B8 ? 0.0f : t;
+  f2 = t < trail_min_life ? 0.0f : t;
   _func_0011F270((int *)(D_0031E4D0 + 4), 0.0f, b1, 0);
   _func_0011F270((int *)(D_0031E4D0 + 4), f2, b2, 0);
   _func_0012E650(b2, b1);

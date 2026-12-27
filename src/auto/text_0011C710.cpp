@@ -218,7 +218,7 @@ void func_0011CE30(int p, float a, float b) { double x = *(volatile float *)&a; 
 
 void _func_0011CE50(int p, float a, float b, float c, float d)
 {
-    extern float D_001D27B8;
+    extern float trail_min_life;
     *(float *)(p + 0x18) = a;
     *(float *)(p + 0x1c) = b;
     *(float *)(p + 0x20) = c;

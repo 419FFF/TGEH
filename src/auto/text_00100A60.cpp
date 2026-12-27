@@ -48,11 +48,11 @@ void func_00100C10(unsigned int param_1) {
 void _func_00100C30(float value)
 {
   extern unsigned char D_001E5EC8;
-  extern volatile float D_001D27B8, D_001D27B0, D_00324D14;
+  extern volatile float trail_min_life, D_001D27B0, D_00324D14;
   if (D_001E5EC8)
   {
-    if (value < *(float *)&D_001D27B8)
-      value = *(float *)&D_001D27B8;
+    if (value < *(float *)&trail_min_life)
+      value = *(float *)&trail_min_life;
     else if (value > *(float *)&D_001D27B0)
       value = *(float *)&D_001D27B0;
     *(float *)&D_00324D14 = value;
@@ -61,10 +61,10 @@ void _func_00100C30(float value)
 
 float _func_00100C80(void) {
     extern unsigned char D_001E5EC8;
-    extern volatile float D_001D27B8;
+    extern volatile float trail_min_life;
     extern volatile float D_00324D14;
     if (D_001E5EC8 == 0) goto other;
-    return D_001D27B8;
+    return trail_min_life;
 other:
     return D_00324D14;
 }
@@ -72,11 +72,11 @@ other:
 void func_00100CA0(float value)
 {
   extern unsigned char D_001E5EC8;
-  extern volatile float D_001D27B8, D_001D27B0, D_00324D18;
+  extern volatile float trail_min_life, D_001D27B0, D_00324D18;
   if (D_001E5EC8)
   {
-    if (value < *(float *)&D_001D27B8)
-      value = *(float *)&D_001D27B8;
+    if (value < *(float *)&trail_min_life)
+      value = *(float *)&trail_min_life;
     else if (value > *(float *)&D_001D27B0)
       value = *(float *)&D_001D27B0;
     *(float *)&D_00324D18 = value;
@@ -85,10 +85,10 @@ void func_00100CA0(float value)
 
 float _func_00100CF0(void) {
     extern unsigned char D_001E5EC8;
-    extern volatile float D_001D27B8;
+    extern volatile float trail_min_life;
     extern volatile float D_00324D18;
     if (D_001E5EC8 == 0) goto other;
-    return D_001D27B8;
+    return trail_min_life;
 other:
     return D_00324D18;
 }
@@ -97,11 +97,11 @@ other:
 void func_00100D10(float value)
 {
   extern unsigned char D_001E5EC8;
-  extern volatile float D_001D27B8, D_001D27B0, D_00324D20;
+  extern volatile float trail_min_life, D_001D27B0, D_00324D20;
   if (D_001E5EC8)
   {
-    if (value < *(float *)&D_001D27B8)
-      value = *(float *)&D_001D27B8;
+    if (value < *(float *)&trail_min_life)
+      value = *(float *)&trail_min_life;
     else if (value > *(float *)&D_001D27B0)
       value = *(float *)&D_001D27B0;
     *(float *)&D_00324D20 = value;
@@ -110,10 +110,10 @@ void func_00100D10(float value)
 #pragma optimize("", on)
 float _func_00100D60(void) {
     extern unsigned char D_001E5EC8;
-    extern volatile float D_001D27B8;
+    extern volatile float trail_min_life;
     extern volatile float D_00324D20;
     if (D_001E5EC8 == 0) goto other;
-    return D_001D27B8;
+    return trail_min_life;
 other:
     return D_00324D20;
 }

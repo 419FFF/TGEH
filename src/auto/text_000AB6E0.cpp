@@ -6,14 +6,14 @@ void func_000AB6E0() {
  extern int D_003137C8,D_003137F4,D_00308158,D_003135A4,D_003135A8,D_003135AC,D_003135B0,D_003135B4,D_003135B8,D_003135BC,D_00313460,D_00313464,D_00313468,D_0031346C,D_00313470,D_00313474,D_00313478,D_0031347C,D_00313480,D_00313484,D_00313488,D_0031348C,D_00313490,D_00313494,D_003137E4,D_003137E8,D_003137EC,D_003137F0,D_003137CC,D_0031349C,D_003137C0;
  extern int D_003135A0[],D_003137D4[]; extern char D_003134A0[];
  static char D_003137D0;
- extern float D_001D27B8;
+ extern float trail_min_life;
  int func_00100540(...),func_00110300(...),func_0009C590(...),func_0009D3E0(...),func_000F9280(...),func_00110060(...),func_000F93A0(...),func_000AC150(...);
  unsigned char func_0009F820(...); float *func_0009C7A0(...);
  float *value; char *p; int i,j; char *m;
  D_003137C8=func_00100540(&D_001D82D0);
  D_003137F4=func_00110300(*(int*)(D_00308158+44),&D_001D82C8,0);
  value=func_0009C7A0(D_00308158,&D_001D7AB8,0);
- if(*value==D_001D27B8) func_0009D3E0(func_0009C590(&D_001D2B20)); else func_0009D3E0(func_0009C590(&D_001D7AAC));
+ if(*value==trail_min_life) func_0009D3E0(func_0009C590(&D_001D2B20)); else func_0009D3E0(func_0009C590(&D_001D7AAC));
  if(func_0009F820()&1) func_0009D3E0(func_0009C590(&D_001D2B20));
 D_003135A0[0]=func_000F9280(&D_001D82C0);
 D_003135A4=func_000F9280(&D_001D82B8);
@@ -300,10 +300,10 @@ void func_000AC150(void)
   void func_000AC0D0(int, int, int, int, int);
   extern int D_00308158;
   extern char D_001D82E0;
-  extern float D_001D27B8, D_001D27B0, D_001D29F4;
+  extern float trail_min_life, D_001D27B0, D_001D29F4;
   extern unsigned char D_003137D0;
 
-  if (*(float *)object_get_property(D_00308158, &D_001D82E0, 0) > D_001D27B8) {
+  if (*(float *)object_get_property(D_00308158, &D_001D82E0, 0) > trail_min_life) {
     func_000AC0D0(0, 1, 2, 5, 6);
     func_000AC0D0(0, 1, 2, 5, 6);
   }

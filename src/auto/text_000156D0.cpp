@@ -28,7 +28,7 @@ void func_000156D0(char* object)
     void func_000475E0(...);
     float func_00011D40(char*);
     extern char D_001D2A74, D_001D2A60, D_001D2A54, D_001D2A3C;
-    extern float D_001D27F4, D_001E461C, D_001D28E4, D_001D27B8, D_001D290C;
+    extern float D_001D27F4, D_001E461C, D_001D28E4, trail_min_life, D_001D290C;
     extern void (*D_002EAF80)(void*);
 
     __m128 aligned = _mm_setzero_ps();
@@ -126,7 +126,7 @@ void func_000156D0(char* object)
         matrix[13] = state[0xb5];
         func_001105E0(*(int*)(object + 0x2c), matrix, 0);
         if (object[0x174]) {
-            if (func_00011D40(object) != D_001D27B8) {
+            if (func_00011D40(object) != trail_min_life) {
                 int* clip = func_0009C7A0(object, &D_001D2A3C, 0);
                 func_000A22B0(object + 0x64, 1, clip[0], clip[1], clip[2], 0x3e4ccccd);
                 unsigned int frames = clip[1] - clip[0];

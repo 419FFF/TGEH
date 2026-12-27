@@ -19,7 +19,7 @@ struct CfgFile
 struct ObjDesc { int f0, f4, f8; int name; unsigned char flags; char p11, p12; char type; char f14; char f15; short p16; int key; CfgFile* file; CfgChild* parent; int rest[0x3b]; };
 extern unsigned D_003104B4, D_00308158, D_0030C498;
 extern SortEnt* D_0030C630[];
-extern int D_00313B54; extern int D_001D74D4; extern float D_001D27B8;
+extern int D_00313B54; extern int D_001D74D4; extern float trail_min_life;
 int* object_get_property(...); void func_00110330(int, int);
 int func_000F91D0(char*);
 static __forceinline int find_named(char* name) { return *name != 0 ? func_000F91D0(name) : 0; }
@@ -338,7 +338,7 @@ int func_0009C2E0(const void*, const void*);
 void func_00110330(int, int);
 void func_0009C300(void);
 void func_001053A0(void*);
-extern int D_00313B54; extern char D_003104D8[]; extern int D_001D74D4, D_001D32D8, D_001E39B0[]; extern float D_001D27B8;
+extern int D_00313B54; extern char D_003104D8[]; extern int D_001D74D4, D_001D32D8, D_001E39B0[]; extern float trail_min_life;
 void func_000A4260(int); void func_000A4120(int); int* object_get_property(...); void func_00027C80(void*); void func_000A40A0(int, int); void func_000A40E0(int); void func_000A2D70(void);
 void _func_0009EEA0(int a)
 {
@@ -482,7 +482,7 @@ void func_0009F1C0(void)
     float* f = (float*)object_get_property(D_00308158, *nm, 0);
     if (f) {
       if (m != 1) {
-        if (m > 3 && m <= 7 && *f > D_001D27B8) func_000A40A0(m - 4, 2);
+        if (m > 3 && m <= 7 && *f > trail_min_life) func_000A40A0(m - 4, 2);
       } else func_000A40E0((int)*f);
     }
     nm++; m++;

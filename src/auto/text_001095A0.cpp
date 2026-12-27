@@ -100,7 +100,7 @@ void func_001096B0(undefined4 param_1, undefined4 param_2)
 #pragma optimize("", on)
 
 #pragma optimize("p", off)
-unsigned int _func_001096F0(void) { extern float D_003252C4,D_001D27B8,D_001D27B0; if((long double)D_003252C4==(long double)D_001D27B8)return 0; if((long double)D_003252C4==(long double)D_001D27B0)return 2; return 1; }
+unsigned int _func_001096F0(void) { extern float D_003252C4,trail_min_life,D_001D27B0; if((long double)D_003252C4==(long double)trail_min_life)return 0; if((long double)D_003252C4==(long double)D_001D27B0)return 2; return 1; }
 #pragma optimize("", on)
 void _func_00109730(void)
 {

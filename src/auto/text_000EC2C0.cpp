@@ -388,7 +388,7 @@ void _func_000ECDB0(int unused, char **arg)
 {
  float _func_0013E9E0(char *);
  struct E { char name[0x20]; float a, b; };
- extern int _D_00324598; extern char *_D_0032459C; extern float _D_001D27B8;
+ extern int _D_00324598; extern char *_D_0032459C; extern float trail_min_life;
  char *s = arg[0]; char *d = ((struct E *)_D_0032459C)[_D_00324598].name; char c;
  do { c = *s; *d = c; s++; d++; } while (c);
  ((struct E *)_D_0032459C)[_D_00324598].a = _func_0013E9E0(arg[1]);
@@ -396,7 +396,7 @@ void _func_000ECDB0(int unused, char **arg)
  int i = _D_00324598;
  struct E *e = &((struct E *)_D_0032459C)[i];
  e->b = v;
- if (v <= _D_001D27B8) *(int *)&e->b = 0x461c4000;
+ if (v <= trail_min_life) *(int *)&e->b = 0x461c4000;
  v = e->a + e->b;
  _D_00324598 = i + 1;
  e->b = v;

@@ -155,7 +155,7 @@ void *_func_0007E220(int a,int *b){int _func_00110420(...);int _func_0012F120(..
 void _func_0007E330(int *param)
 {
   extern int D_00307DF8;
-  extern float D_001D27B8, D_001D66D8;
+  extern float trail_min_life, D_001D66D8;
   void *_func_0007E220(int, int *);
   struct Color { float r, g, b, a; };
   struct Colors { char pad[0x10]; unsigned int count; Color *color; };
@@ -165,7 +165,7 @@ void _func_0007E330(int *param)
   Model *m = *(Model **)((char *)_func_0007E220(t, param) + 4);
   for (unsigned int i = 0; i < m->mesh->colors->count; i++) {
     Colors *c = m->mesh->colors;
-    float f = (float)i / (float)c->count * D_001D27B8 + D_001D66D8;
+    float f = (float)i / (float)c->count * trail_min_life + D_001D66D8;
     c->color[i].r = f;
     m->mesh->colors->color[i].g = f;
     m->mesh->colors->color[i].b = f;
@@ -202,7 +202,7 @@ void func_0007E470(int p)
     }
 }
 
-void func_0007E4F0(int p,undefined4 *a) { int func_00116A90(...); extern float D_001D27B8; float *q; double x,y; if(*(int*)(p+0x60)==0) { q=(float*)func_00116A90(0x3c,1,1); *(float**)(p+0x60)=q; if(*(unsigned short*)(p+0x10)&0x200){x=*(float*)(p+0x40);y=*(float*)(p+0x48);} else {x=D_001D27B8;y=D_001D27B8;} memset(q,0,0x3c); ((int*)q)[10]=a[0];((int*)q)[11]=a[1];q[8]=x;((int*)q)[3]=0x49742400;q[9]=y;((int*)q)[4]=0x49742400;((int*)q)[12]=0x42480000;((char*)q)[0x38]=0;*(unsigned short*)(p+0x10)|=0x2000; } }
+void func_0007E4F0(int p,undefined4 *a) { int func_00116A90(...); extern float trail_min_life; float *q; double x,y; if(*(int*)(p+0x60)==0) { q=(float*)func_00116A90(0x3c,1,1); *(float**)(p+0x60)=q; if(*(unsigned short*)(p+0x10)&0x200){x=*(float*)(p+0x40);y=*(float*)(p+0x48);} else {x=trail_min_life;y=trail_min_life;} memset(q,0,0x3c); ((int*)q)[10]=a[0];((int*)q)[11]=a[1];q[8]=x;((int*)q)[3]=0x49742400;q[9]=y;((int*)q)[4]=0x49742400;((int*)q)[12]=0x42480000;((char*)q)[0x38]=0;*(unsigned short*)(p+0x10)|=0x2000; } }
 
 void func_0007E570(int param_1)
 {

@@ -50,7 +50,7 @@ void func_00013B60(int p)
   float *object_get_property(int, char *, int);
   char func_00012120(int, float *, float *, float *, int);
   void func_0003F820(int, int *);
-  extern float D_001D27B8, D_001E461C;
+  extern float trail_min_life, D_001E461C;
   extern int g_player;
   extern char D_001D2878[];
   int *s = *(int **)(p + 0x110);
@@ -64,7 +64,7 @@ void func_00013B60(int p)
     *s = 1;
   }
   case 1:
-    if (*(float *)(s + 10) <= D_001D27B8) {
+    if (*(float *)(s + 10) <= trail_min_life) {
       if (enemy_sense_player(p, s + 4, 0, 0, 25, 0) & 1)
         *s = 2;
       else

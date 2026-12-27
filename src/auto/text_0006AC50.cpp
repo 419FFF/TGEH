@@ -68,7 +68,7 @@ bool func_0006AC50(Motion6AC50 *motion)
     extern int D_00313B1C, D_0032F724, D_0032F72C, D_0032F710, D_0032F718, D_0032F71C, D_0032F714;
     extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
     extern unsigned char D_0032F720, D_0032F728, D_0032F730;
-    extern float D_001D27B8, D_001D579C, D_001D3FA8, D_001D27EC, D_001D57A0;
+    extern float trail_min_life, D_001D579C, D_001D3FA8, D_001D27EC, D_001D57A0;
     extern Obstacle6AC50 *D_00307DC0;
     extern unsigned D_00307DC4;
     void func_00112FA0(float *, float);
@@ -118,7 +118,7 @@ bool func_0006AC50(Motion6AC50 *motion)
         D_0032F734 = 0.0f;
         D_0032F740 = 0.0f;
         hit = 0;
-        if ((double)D_001D27B8 != (double)p->angle)
+        if ((double)trail_min_life != (double)p->angle)
             func_00112FA0(up, p->angle);
 
         for (unsigned i = 0; i != p->list->count; ++i) {
@@ -231,7 +231,7 @@ bool func_0006AC50(Motion6AC50 *motion)
                         float other = *(float *)(p->list->entries[i].item + 0xf4);
                         float horizontal = func_0012E910(dir) - radius - other;
                         vertical = vertical - p->extent[1] - *(float *)(p->list->entries[i].item + 0xf8);
-                        if (vertical < D_001D27B8 && horizontal < D_001D27B8) {
+                        if (vertical < trail_min_life && horizontal < trail_min_life) {
                             if (p->notify) {
                                 ContactEvent6AC50 event;
                                 event.entry = &p->list->entries[i];
@@ -241,10 +241,10 @@ bool func_0006AC50(Motion6AC50 *motion)
                             hit = 1;
                             p->item = p->list->entries[i].item;
                         }
-                        if (vertical > D_001D27B8) vertical = 0.0f;
-                        if (!(horizontal > D_001D27B8) && (double)D_001D27B8 != (double)horizontal && (double)D_001D27B8 != (double)vertical) {
+                        if (vertical > trail_min_life) vertical = 0.0f;
+                        if (!(horizontal > trail_min_life) && (double)trail_min_life != (double)horizontal && (double)trail_min_life != (double)vertical) {
                             if (vertical > horizontal) {
-                                if (dy < D_001D27B8) vertical = -vertical;
+                                if (dy < trail_min_life) vertical = -vertical;
                                 p->matrix[13] += vertical;
                             } else {
                                 if (horizontal < D_001D3FA8) horizontal = -10.0f;

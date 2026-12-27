@@ -10,16 +10,16 @@ struct Anim122 { unsigned char flags; char pad1[3]; int mode; int pad8; unsigned
 
 __declspec(noinline) float func_00122AF0(float a, float b)
 {
-  extern float D_001D27B8, D_001D27B0, D_001D2D4C;
+  extern float trail_min_life, D_001D27B0, D_001D2D4C;
   float x;
-  if (a > D_001D27B8) {
+  if (a > trail_min_life) {
     x = (a - b) / (D_001D27B0 - b);
-    if (x < D_001D27B8)
-      return D_001D27B8;
+    if (x < trail_min_life)
+      return trail_min_life;
   } else {
     x = (a + b) / (D_001D27B0 - b);
-    if (x > D_001D27B8)
-      return D_001D27B8;
+    if (x > trail_min_life)
+      return trail_min_life;
   }
   if (x < D_001D2D4C)
     return D_001D2D4C;
@@ -31,10 +31,10 @@ __declspec(noinline) float func_00122AF0(float a, float b)
 /* Applies the dead zone to a stick's two axes together. */
 static __forceinline void limit_stick(Anim122 *p, int x, int y)
 {
-  extern float D_001D27B8;
+  extern float trail_min_life;
   float func_00131220(float);
   float len = p->chans[x].value * p->chans[x].value + p->chans[y].value * p->chans[y].value;
-  if (len > D_001D27B8)
+  if (len > trail_min_life)
   {
     float r = func_00131220(len);
     float s = func_00122AF0(r, *(float *)&p->chans[x].target) / r;
@@ -46,7 +46,7 @@ static __forceinline void limit_stick(Anim122 *p, int x, int y)
 void func_00122D70(Anim122 *p)
 {
   extern Chan122 D_0032F910[];
-  extern float D_001D27B8;
+  extern float trail_min_life;
   extern float D_0032923C;
   extern float D_001E7D4C;
   void func_0013CDE0(Anim122 *);

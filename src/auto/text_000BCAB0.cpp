@@ -151,7 +151,7 @@ extern float D_00314CF8;
 extern const float D_001D314C;
 extern const float D_001D27EC;
 extern const float D_001D27B0;
-extern const float D_001D27B8;
+extern const float trail_min_life;
 extern const float D_001D286C;
 extern const float D_001D2BC0;
 extern int *D_00314BB8[];
@@ -194,7 +194,7 @@ void func_000BCBB0(void)
     }
     if (D_00314CD8 > D_00314CD4) {
         D_00314CD8 = D_00314CD8 - D_00314CDC;
-        if (D_00314CD8 < D_001D27B8)
+        if (D_00314CD8 < trail_min_life)
             D_00314CD8 = 0.0f;
     }
     f = D_00314CD8;

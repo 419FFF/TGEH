@@ -107,7 +107,7 @@ void func_000C67C0(float *p, float target, float step)
 
 void func_000C6810(void)
 {
-  extern float D_00314F90, D_001E461C, D_001D715C, D_001D27B0, D_001D27B8, D_00315C94, D_001D515C, D_001D341C, D_00314F68;
+  extern float D_00314F90, D_001E461C, D_001D715C, D_001D27B0, trail_min_life, D_00315C94, D_001D515C, D_001D341C, D_00314F68;
   extern int D_0031501C[];
   extern Ent6810 D_003159B0[];
   extern char D_00315C80[], D_00314F80[], D_00315D00[];
@@ -135,7 +135,7 @@ void func_000C6810(void)
     if (p->e0 != 0) {
       func_00110060(*piVar3, &buf);
       f = (D_001D27B0 - func_0012E7B0(&buf.a, D_00315C80) * D_001D715C);
-      if (f < D_001D27B8) f = D_001D27B8;
+      if (f < trail_min_life) f = trail_min_life;
       else if (f > D_001D27B0) f = D_001D27B0;
       g = D_00315C94 * f;
       func_001031A0(piVar3[0x32f], g * D_001D515C);

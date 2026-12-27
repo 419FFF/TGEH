@@ -140,7 +140,7 @@ extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 void func_00070430(void)
 {
-  extern float D_00329234, D_002FA2E8, D_001D27B0, D_002FA2D4, D_001D27B8, D_002FA2FC;
+  extern float D_00329234, D_002FA2E8, D_001D27B0, D_002FA2D4, trail_min_life, D_002FA2FC;
   int a[21];
   struct { int x, y, z; float w; } c;
   float r[4];
@@ -160,9 +160,9 @@ void func_00070430(void)
   c.y = 0;
   c.z = 0;
   float f = (D_001D27B0 - D_00329234) * D_002FA2D4 + D_002FA2E8 * D_00329234;
-  if (D_002FA2FC > D_001D27B8) {
+  if (D_002FA2FC > trail_min_life) {
     c.w = D_002FA2FC * D_002FA2FC;
-    if ((long double)D_001D27B8 != (long double)f)
+    if ((long double)trail_min_life != (long double)f)
       c.w = (D_001D27B0 - c.w) * f + c.w;
   } else {
     c.w = f;
@@ -296,7 +296,7 @@ void func_000708D0()
   extern float D_002FA308;
   extern float D_002FA304;
   extern float D_002FA2D4;
-  extern float D_001D27B8;
+  extern float trail_min_life;
   extern float D_001D27B0;
   extern float D_001D313C;
   extern float D_001D314C;
@@ -332,7 +332,7 @@ void func_000708D0()
   {
     draw();
   }
-  if ((D_002FA2E8 > D_001D27B8) || (D_002FA2FC > D_001D27B8))
+  if ((D_002FA2E8 > trail_min_life) || (D_002FA2FC > trail_min_life))
   {
     func_00070430();
   }
@@ -411,7 +411,7 @@ void func_000708D0()
           update();
         }
       }
-      if (D_002FA2D4 > D_001D27B8)
+      if (D_002FA2D4 > trail_min_life)
       {
         D_002FA2D4 = D_002FA2E8;
         if ((D_002FA2E8 += D_002FA304) > D_001D27B0)
@@ -419,7 +419,7 @@ void func_000708D0()
           D_002FA2E8 = 1.0f;
         }
         else
-          if (D_002FA2E8 < D_001D27B8)
+          if (D_002FA2E8 < trail_min_life)
         {
           D_002FA2E8 = 0.0f;
         }

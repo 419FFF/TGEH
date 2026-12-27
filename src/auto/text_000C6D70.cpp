@@ -12,7 +12,7 @@ struct StageModel { char pad0[0x14c]; StageFrame *frames; };
 
 void func_000C6D70(void)
 {
-  extern float D_001E461C, D_001D27B8;
+  extern float D_001E461C, trail_min_life;
   extern float D_00315C94, D_00314FE4, D_00314F04, D_00314F0C, D_00314F10, D_0031601C;
   extern float D_00314FCC, D_00314FD0, D_00314FD4, D_00314FD8, D_00314FDC, D_00314FE0, D_00314FB8;
   extern float D_00314F80, D_00314F84, D_00314F88, D_00314F60, D_00314F64, D_00314F68;

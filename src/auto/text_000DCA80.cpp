@@ -80,12 +80,12 @@ void func_000DCB30(void)
 
 void _func_000DCC40(void)
 {
-  extern float D_0031EA84, D_001D313C, D_001D2E24, D_0031E880, D_001D27B8, D_001D28E0, D_001DB60C, D_001D5D00, D_0031E920, D_001D2BC0, D_001D27EC;
+  extern float D_0031EA84, D_001D313C, D_001D2E24, D_0031E880, trail_min_life, D_001D28E0, D_001DB60C, D_001D5D00, D_0031E920, D_001D2BC0, D_001D27EC;
   extern float D_0031E820, D_0031E824, D_0031E828;
   int func_0012FCF0(char *, float); float func_0012EA60(void *); int func_0012FD80(char *, float);
   float *v = (float *)D_0031E800;
   float x = (D_0031EA84 * D_001D313C + D_001D2E24) - D_0031E880;
-  if (x > D_001D27B8) {
+  if (x > trail_min_life) {
     if (x > D_001D28E0) x = D_001D28E0;
   } else {
     x = D_0031E880 * D_001DB60C;

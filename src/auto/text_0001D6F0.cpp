@@ -270,7 +270,7 @@ void func_0001DE40(int p)
 
 void func_0001DFA0(int param_1)
 {
-  extern float D_001D27B8, D_001E461C, D_001D27EC, D_001D288C, D_001D280C, D_001D314C, D_001D27FC, D_001D313C;
+  extern float trail_min_life, D_001E461C, D_001D27EC, D_001D288C, D_001D280C, D_001D314C, D_001D27FC, D_001D313C;
   extern char D_00307D6C, D_002EDCD0, D_0000FFFF, D_001D3140;
   extern int g_player;
   float func_00011D40(...);
@@ -307,7 +307,7 @@ void func_0001DFA0(int param_1)
   ctl = (char *)(param_1 + 0x150);
   if (*(char *)(param_1 + 0x174) == 0) {
     pf = *(float **)(s + 0x25c);
-    if (*pf > D_001D27B8 && *pf < *(float *)(s + 0x260)) {
+    if (*pf > trail_min_life && *pf < *(float *)(s + 0x260)) {
       *pf = D_001E461C * *(float *)(s + 0x260) * D_001D27EC + *pf;
       pf = *(float **)(s + 0x25c);
       if (*pf > *(float *)(s + 0x260))
@@ -334,7 +334,7 @@ void func_0001DFA0(int param_1)
     } else {
       f = *(float *)(s + 0x264) - D_001E461C;
       *(float *)(s + 0x264) = f;
-      if (f <= D_001D27B8) {
+      if (f <= trail_min_life) {
         v = *(int **)(s + 0x48);
         *(int *)(s + 0x98) = 0xd;
         anim_play(param_1 + 100, 2, v[0], v[1], v[2], 0.1f);

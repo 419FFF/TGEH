@@ -409,7 +409,7 @@ void func_00096950(int *p, int q)
 {
   int func_0011CD40(...), func_0011CDF0(...), func_0011CE20(...), func_0011CE10(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...), func_0011CF90(...), func_00131310(...);
   float func_00131760(...);
-  extern float D_001D27B8, D_001D27EC, D_001D3418, D_001D27F4, D_001D27B0, D_001D515C, D_001D3F50, D_001D2C00, D_001D29D8, D_001D31C8, D_001D605C;
+  extern float trail_min_life, D_001D27EC, D_001D3418, D_001D27F4, D_001D27B0, D_001D515C, D_001D3F50, D_001D2C00, D_001D29D8, D_001D31C8, D_001D605C;
   unsigned int i;
   *p = func_0011CD40(0x23, 10, 5, 5, 1);
   i = 0;
@@ -418,7 +418,7 @@ void func_00096950(int *p, int q)
     float f = 10.0f;
     do
       f -= func_00131760();
-    while (f > D_001D27B8);
+    while (f > trail_min_life);
     *(float *)(*(int *)(*p + 4) + i) = (func_00131760() - D_001D27EC) * D_001D3418;
     i += 12;
     *(int *)(*(int *)(*p + 4) + i - 8) = 0;
@@ -504,7 +504,7 @@ void func_00096BB0(int *param_1, int param_2)
   int func_0011CD40(...);
   float func_00131760(void);
   float func_00131250(float);
-  extern float D_001D27B8;
+  extern float trail_min_life;
   extern float D_001D27EC;
   extern float D_001D27FC;
   extern float D_001D27AC;
@@ -530,7 +530,7 @@ void func_00096BB0(int *param_1, int param_2)
     float t = 10.0f;
     do {
       t = t - func_00131760();
-    } while (t > D_001D27B8);
+    } while (t > trail_min_life);
     (*obj)->a[i].x = (func_00131760() - D_001D27EC) * D_001D27FC;
     *(int *)&(*obj)->a[i].y = 0;
     *(int *)&(*obj)->a[i].z = 0;

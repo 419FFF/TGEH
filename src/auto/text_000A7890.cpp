@@ -166,7 +166,7 @@ void func_000A7C00(void)
   extern float D_001D5444;
   extern float D_001D5728;
   extern float D_001D27D0;
-  extern float D_001D27B8;
+  extern float trail_min_life;
   extern float D_001D4524;
   int local[25];
 
@@ -192,7 +192,7 @@ void func_000A7C00(void)
     func_0011E4A0(0, (D_001D5728 - D_00312D80), 640.0f, 480.0f, 0, 0, local, 1.0f);
     if (D_00312D84 == 3) {
       D_00312D80 -= (D_0032923C - D_00312D88) * D_001D27D0;
-      if (D_00312D80 <= D_001D27B8) {
+      if (D_00312D80 <= trail_min_life) {
         D_00312D80 = 0.0f;
         D_00312D84 = 0;
       }

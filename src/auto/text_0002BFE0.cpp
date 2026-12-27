@@ -71,7 +71,7 @@ void func_0002C020(int *param)
 
 void func_0002C170(int object)
 {
-  extern float D_001D27B8;
+  extern float trail_min_life;
   extern float D_001E461C;
   extern float D_001D27B0;
   extern char D_001D3AA8;
@@ -99,7 +99,7 @@ void func_0002C170(int object)
   __declspec(align(16)) int pose[16];
   int *state = *((int **) (object + 0x110));
   float *time = (float *) state;
-  if (time[0x1d] > D_001D27B8)
+  if (time[0x1d] > trail_min_life)
   {
     time[0x1d] = time[0x1d] - D_001E461C;
     return;
@@ -227,7 +227,7 @@ void func_0002C170(int object)
       int returnMovement[3];
       int returnPose[16];
       fraction = (time[0x1a] - elapsed) / time[0x1a];
-      if (fraction < D_001D27B8)
+      if (fraction < trail_min_life)
     {
       fraction = 0.0f;
       state[0x1c] = 0;
@@ -254,7 +254,7 @@ void func_0002C640(int param_1)
   int *object_get_property(int, void *, int);
   void func_00110060(int, int);
   extern char D_001D3AD4, D_001D3ACC, D_001D3A70, D_001D3A68, D_001D3AC4, D_001D3A60, D_001D3A58, D_001D3ABC, D_001D3AB4, D_001D3A40;
-  extern float D_001D27B8;
+  extern float trail_min_life;
   int *slot = (int *)param_1 + 0x44;
   int state = *slot = func_00116A90(0x80, 1, 1);
   *(int *)(state + 0x68) = *object_get_property(param_1, &D_001D3AD4, 1);
@@ -266,7 +266,7 @@ void func_0002C640(int param_1)
   *(int *)(state + 0x5c) = *object_get_property(param_1, &D_001D3A58, 1);
   *(int *)(state + 0x64) = *object_get_property(param_1, &D_001D3ABC, 1);
   float *flip = (float *)object_get_property(param_1, &D_001D3AB4, 0);
-  *(char *)(state + 0x78) = (flip != 0 && *flip != D_001D27B8) ? 1 : 0;
+  *(char *)(state + 0x78) = (flip != 0 && *flip != trail_min_life) ? 1 : 0;
   int *delay = object_get_property(param_1, &D_001D3A40, 0);
   if (delay != 0) {
     *(int *)(state + 0x74) = *delay;
@@ -278,7 +278,7 @@ void func_0002C640(int param_1)
 #pragma optimize("", on)
 void func_0002C770(int object)
 {
-  extern float D_001D27B8;
+  extern float trail_min_life;
   extern float D_001E461C;
   extern float D_001D27B0;
   extern float D_001D27F8;
@@ -320,7 +320,7 @@ void func_0002C770(int object)
   __declspec(align(16)) int pose[16];
   int *state = *((int **) (object + 0x110));
   float *time = (float *) state;
-  if (time[0x1d] > D_001D27B8)
+  if (time[0x1d] > trail_min_life)
   {
     time[0x1d] = time[0x1d] - D_001E461C;
     return;
@@ -372,7 +372,7 @@ void func_0002C770(int object)
         if (fraction > D_001D27B0)
         {
           fraction = 1.0f;
-          if (time[0x16] != D_001D27B8)
+          if (time[0x16] != trail_min_life)
             state[0] = 2;
           else
             state[0] = 3;
@@ -405,7 +405,7 @@ void func_0002C770(int object)
         if (fraction > D_001D27B0)
         {
           fraction = 1.0f;
-          if (time[0x18] != D_001D27B8)
+          if (time[0x18] != trail_min_life)
           {
             state[0] = 4;
             sound_play(sound_find(object, &D_001D3A9C), 0);
@@ -514,10 +514,10 @@ void func_0002C770(int object)
       int returnMovement[3];
       int playerPose[16];
       fraction = (time[0x19] - time[0x1c]) / time[0x19];
-      if (fraction < D_001D27B8)
+      if (fraction < trail_min_life)
       {
         fraction = 0.0f;
-        if (time[0x14] != D_001D27B8)
+        if (time[0x14] != trail_min_life)
         {
           state[0x1c] = 0;
           state[0] = 0;

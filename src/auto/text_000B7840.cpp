@@ -6,7 +6,7 @@
 
 #pragma optimize("", on)
 
-extern float D_001D27B8, D_001D2868, D_001D286C, D_001D8F48;
+extern float trail_min_life, D_001D2868, D_001D286C, D_001D8F48;
 #pragma optimize("", on)
 #pragma optimize("y", on)
 
@@ -14,9 +14,9 @@ float func_000B7840(float a, float b)
 {
   float func_00131210(float);
   float d;
-  while (a < D_001D27B8) a += D_001D2868;
+  while (a < trail_min_life) a += D_001D2868;
   while (a > D_001D2868) a -= D_001D2868;
-  while (b < D_001D27B8) b += D_001D2868;
+  while (b < trail_min_life) b += D_001D2868;
   while (b > D_001D2868) b -= D_001D2868;
   if (b > a) {
     if (b - a < D_001D286C) d = b - a;
@@ -25,7 +25,7 @@ float func_000B7840(float a, float b)
     if (a - b < D_001D286C) d = b - a;
     else d = b - a + D_001D2868;
   }
-  if (func_00131210(d) < D_001D8F48) return D_001D27B8;
+  if (func_00131210(d) < D_001D8F48) return trail_min_life;
   return d;
 }
 

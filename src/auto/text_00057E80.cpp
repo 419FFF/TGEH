@@ -101,7 +101,7 @@ void _func_00058200(int p)
     int func_000A2370(...);
     float func_00011D40(...);
     void func_000120B0(int, float, int, int);
-    extern float D_001E461C, D_001D27B8, D_001D280C;
+    extern float D_001E461C, trail_min_life, D_001D280C;
     struct Event { int msg; int obj; int pos[3]; float vel[3]; };
     typedef void (*Handler)(Event *);
     extern Handler D_002EAF80;
@@ -160,7 +160,7 @@ void _func_00058200(int p)
         break;
     case 7:
         *(float *)(s + 0xb) -= D_001E461C;
-        if (*(float *)(s + 0xb) <= D_001D27B8) {
+        if (*(float *)(s + 0xb) <= trail_min_life) {
             func_000A1D10(s[5], 1, 2, (int)&D_0000FFFF, 24.0f, 0.0f);
             s[0] = 8;
             *(char *)(p + 0x14) = 2;

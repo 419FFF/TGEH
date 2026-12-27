@@ -94,9 +94,9 @@ void func_000120E0(int param_1)
 {
   int func_00099EB0(...);
   extern float D_001E461C;
-  extern float D_001D27B8;
+  extern float trail_min_life;
   if (*(int *)(param_1 + 0x14) != -0x40800000) {
-    if ((*(float *)(param_1 + 0x14) -= D_001E461C) < D_001D27B8) {
+    if ((*(float *)(param_1 + 0x14) -= D_001E461C) < trail_min_life) {
       *(char *)(param_1 + 0x25) = 0;
       func_00099EB0(param_1 + 0x20);
     }
@@ -331,7 +331,7 @@ void _func_00012890(int param_1)
 
 extern unsigned int _D_002EAF90[10];
 extern float _D_001D286C, _D_001D2868, _D_001D2874;
-extern float _D_001E461C, _D_001D27B8;
+extern float _D_001E461C, trail_min_life;
 int func_00099EB0(int);
 void _func_000128D0(int param_1)
 {
@@ -384,7 +384,7 @@ void _func_000129B0(void)
   for (int j = 0; j != _D_00307DC4; j++) {
     if (*(float *)(_D_00307DC0 + j * 8 + 4) > _D_001D288C) {
       *(float *)(_D_00307DC0 + j * 8 + 4) -= _D_001E461C;
-      if (*(float *)(_D_00307DC0 + j * 8 + 4) < _D_001D27B8)
+      if (*(float *)(_D_00307DC0 + j * 8 + 4) < trail_min_life)
         *(unsigned int *)(_D_00307DC0 + j * 8 + 4) = 0xc0000000;
     }
   }

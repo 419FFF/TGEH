@@ -195,7 +195,7 @@ void _func_000DC4E0(void)
   extern char D_0031E6B2;
   extern int D_00313EF4, D_00307DB4;
   extern char *D_0031E514;
-  extern float D_001E461C, D_001D27B8, D_0031E510, D_001D28E0;
+  extern float D_001E461C, trail_min_life, D_0031E510, D_001D28E0;
   extern char D_001DB5E0;
   int func_000DA370(...); int func_000DA480(...); int squisher_grinder_update(...); int func_000DB0D0(...);
   int func_000DBCB0(...); int func_000DA100(...); int func_000DA6A0(...); int func_000D9FB0(...);
@@ -221,7 +221,7 @@ void _func_000DC4E0(void)
   }
   func_000DAFF0();
   if (*(float *)(s + 0xbf4) >= *(float *)(s + 8)) {
-    if ((long double)D_001D27B8 == (long double)D_0031E510) {
+    if ((long double)trail_min_life == (long double)D_0031E510) {
       sound_play(sound_find(*(int *)(D_0031E514 + 0x10), &D_001DB5E0), 0);
     }
     D_0031E510 = D_0031E510 + D_001E461C;

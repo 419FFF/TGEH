@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 
-extern float _D_001D27B8;
+extern float trail_min_life;
 void vec3_sub(void *out, int a, int b);
 float func_0012E8C0(void *a, void *b);
 
@@ -87,13 +87,13 @@ void func_0005DC60(void)
 
 void func_0005DD10(void) {
  int vec3_sub(...); extern int g_cameraPosition,D_002EEE94;
- float vec3_length(...); extern float D_002EEEAC,D_001D27B8;
+ float vec3_length(...); extern float D_002EEEAC,trail_min_life;
  float func_0012EA60(int); void func_0012ECA0(void *, float); int vec3_add_to(...); extern int D_002EEECC;
  float v; char local[16];
  vec3_sub(local,&D_002EEE94,&g_cameraPosition);
  v=vec3_length(local)-D_002EEEAC;
  func_0012EA60((int)local);
- if (v<D_001D27B8) func_0012ECA0(local,v*0.32f);
+ if (v<trail_min_life) func_0012ECA0(local,v*0.32f);
  else func_0012ECA0(local,v*0.08f);
  vec3_add_to(&D_002EEECC,local);
 }

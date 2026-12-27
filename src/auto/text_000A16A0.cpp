@@ -51,7 +51,7 @@ extern int func_00115F60(int, int);
 extern void func_000A1C00(...);
 extern void func_00116FB0(...);
 
-extern float _D_001D27B8;
+extern float trail_min_life;
 extern float _func_00116480(int);
 
 extern "C" char *strcpy(char *, const char *);

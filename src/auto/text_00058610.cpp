@@ -87,7 +87,7 @@ void func_00058790(int param_1)
 
 float func_000587D0(float *a, float *b)
 {
-  extern float D_001D27B0, D_001D2D4C, D_001D5230, D_001D27B8, D_001D28AC;
+  extern float D_001D27B0, D_001D2D4C, D_001D5230, trail_min_life, D_001D28AC;
   float func_00131260(float);
   void func_000139C0(float *, float);
   float v[2];
@@ -103,7 +103,7 @@ float func_000587D0(float *a, float *b)
   func_000139C0(v, r);
   if (v[0] * a[0] + v[1] * a[1] < D_001D5230)
     r = -r;
-  if (r < D_001D27B8)
+  if (r < trail_min_life)
     r += D_001D28AC;
   return r;
 }
@@ -238,7 +238,7 @@ int _func_00058C80(int param_1, float *p)
   float func_00131260(float);
   float func_00131250(float);
   float func_00131230(float);
-  extern float D_001D27B8, D_001D286C, D_001D5234, D_001D27EC, D_001D27B0;
+  extern float trail_min_life, D_001D286C, D_001D5234, D_001D27EC, D_001D27B0;
   S *s = (S *)param_1;
   CurveVec2 v[3];
   CurveVec2 &v1 = v[0];
@@ -255,12 +255,12 @@ int _func_00058C80(int param_1, float *p)
   v1.x = p[0] - s->x0;
   v1.y = p[1] - s->y0;
   func_0012EA00(&v1.x);
-  if (v1.y * p[4] - v1.x * p[5] > D_001D27B8)
+  if (v1.y * p[4] - v1.x * p[5] > trail_min_life)
     flags = 1;
   v2.x = p[2] - s->x1;
   v2.y = p[3] - s->y1;
   func_0012EA00(&v2.x);
-  if (v2.y * p[6] - v2.x * p[7] > D_001D27B8)
+  if (v2.y * p[6] - v2.x * p[7] > trail_min_life)
     flags |= 2;
   switch (flags) {
   case 0: {

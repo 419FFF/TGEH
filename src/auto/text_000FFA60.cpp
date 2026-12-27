@@ -49,7 +49,7 @@ struct Glide {
 };
 extern int* D_00324BA4;
 extern int* g_player;
-extern float D_001D27B8;
+extern float trail_min_life;
 extern int* D_00324BB0;
 extern int* D_00307DD8;
 extern int* D_00324AFC;
@@ -70,11 +70,11 @@ void func_000FFAE0(void)
         func_0012F4C0(&relative, playerWorld, world);
         bool done = true;
         float *speed = &glide->offsetSpeed.x;
-        if (speed[0] != D_001D27B8 || speed[1] != D_001D27B8 || speed[2] != D_001D27B8) {
+        if (speed[0] != trail_min_life || speed[1] != trail_min_life || speed[2] != trail_min_life) {
             float *offset = &glide->offset.x, *goal = &glide->offsetTarget.x;
             for (int i = 0; i < 3; i++) {
                 offset[i] += speed[i];
-                if (speed[i] > D_001D27B8) {
+                if (speed[i] > trail_min_life) {
                     if (offset[i] >= goal[i]) offset[i] = goal[i];
                     else done = false;
                 } else {
@@ -83,7 +83,7 @@ void func_000FFAE0(void)
                 }
             }
         }
-        if (glide->angleSpeed > D_001D27B8) {
+        if (glide->angleSpeed > trail_min_life) {
             float *angle = &glide->angle.x, *target = &glide->angleTarget.x;
             for (int i = 0; i < 3; i++) {
                 if (angle[i] > target[i]) {
@@ -453,7 +453,7 @@ void func_001009B0(int a0) {
     D_00324D28 = a0;
 }
 
-void func_001009C0(char p) { extern char D_001E5EC8; extern float D_00324D30,D_001D4F8C,D_001D27B8,D_001D27B0; if(D_001E5EC8){ float v = D_00324D30; if(p){v-=D_001D4F8C;D_00324D30=v;if(v<D_001D27B8)D_00324D30=0.0f;}else{v+=D_001D4F8C;D_00324D30=v;if(v>D_001D27B0)D_00324D30=1.0f;}}}
+void func_001009C0(char p) { extern char D_001E5EC8; extern float D_00324D30,D_001D4F8C,trail_min_life,D_001D27B0; if(D_001E5EC8){ float v = D_00324D30; if(p){v-=D_001D4F8C;D_00324D30=v;if(v<trail_min_life)D_00324D30=0.0f;}else{v+=D_001D4F8C;D_00324D30=v;if(v>D_001D27B0)D_00324D30=1.0f;}}}
 
 void func_00100A20(undefined4 param_1)
 {

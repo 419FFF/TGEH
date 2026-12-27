@@ -9,16 +9,16 @@ struct Anim122 { unsigned char flags; char pad1[3]; int mode; int pad8; unsigned
 
 __declspec(noinline) float func_00122AF0(float a, float b)
 {
-  extern float D_001D27B8, D_001D27B0, D_001D2D4C;
+  extern float trail_min_life, D_001D27B0, D_001D2D4C;
   float x;
-  if (a > D_001D27B8) {
+  if (a > trail_min_life) {
     x = (a - b) / (D_001D27B0 - b);
-    if (x < D_001D27B8)
-      return D_001D27B8;
+    if (x < trail_min_life)
+      return trail_min_life;
   } else {
     x = (a + b) / (D_001D27B0 - b);
-    if (x > D_001D27B8)
-      return D_001D27B8;
+    if (x > trail_min_life)
+      return trail_min_life;
   }
   if (x < D_001D2D4C)
     return D_001D2D4C;
@@ -96,13 +96,13 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 void _func_00123370(int *p, int q)
 {
-  extern float D_001D27B8, D_001DF674;
+  extern float trail_min_life, D_001DF674;
   static float D_001D27EC;
   char func_00123190(...);
   float func_0012E940(...);
   float *f = (float *)p;
   float a[4], b[4];
-  if (f[13] < D_001D27B8) {
+  if (f[13] < trail_min_life) {
     a[0] = 3.4028235e+38f;
     a[1] = 3.4028235e+38f;
     a[2] = 3.4028235e+38f;

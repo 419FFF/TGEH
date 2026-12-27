@@ -246,7 +246,7 @@ void func_0005D5D0(int *param_1)
   return;
 }
 
-extern float _D_001D27B8;
+extern float trail_min_life;
 void vec3_sub(void *out, int a, int b);
 float func_0012E8C0(void *a, void *b);
 bool _func_0005D690(int *p, int q)
@@ -261,8 +261,8 @@ bool _func_0005D690(int *p, int q)
     b = func_0012E8C0(tmp, p + 9);
     vec3_sub(tmp, q, *p + 0x20);
     c = func_0012E8C0(tmp, p + 13);
-    if ((a <= _D_001D27B8 && b <= _D_001D27B8 && c <= _D_001D27B8)
-        || (a >= _D_001D27B8 && b >= _D_001D27B8 && c >= _D_001D27B8))
+    if ((a <= trail_min_life && b <= trail_min_life && c <= trail_min_life)
+        || (a >= trail_min_life && b >= trail_min_life && c >= trail_min_life))
         return true;
     return false;
 }
@@ -289,7 +289,7 @@ void _func_0005D780(int *p, int *out)
         vec3_sub(t, *p, *p + 0x10);
         d = func_0012E8C0(t, (void *)(*p + 0x10));
         s = -(d / func_0012E8C0(t, t));
-        if (s >= _D_001D27B8 && s <= _D_001D27B0) {
+        if (s >= trail_min_life && s <= _D_001D27B0) {
             vec3_scale(out, t, s);
             vec3_add_to(out, (void *)(*p + 0x10));
             hit = 1;
@@ -297,7 +297,7 @@ void _func_0005D780(int *p, int *out)
         vec3_sub(t, *p + 0x10, *p + 0x20);
         d = func_0012E8C0(t, (void *)(*p + 0x20));
         s = -(d / func_0012E8C0(t, t));
-        if (s >= _D_001D27B8 && s <= _D_001D27B0) {
+        if (s >= trail_min_life && s <= _D_001D27B0) {
             if (!hit) {
                 vec3_scale(out, t, s);
                 vec3_add_to(out, (void *)(*p + 0x20));
@@ -313,7 +313,7 @@ void _func_0005D780(int *p, int *out)
         vec3_sub(t, *p + 0x20, *p);
         d = func_0012E8C0(t, (void *)*p);
         s = -(d / func_0012E8C0(t, t));
-        if (s >= _D_001D27B8 && s <= _D_001D27B0) {
+        if (s >= trail_min_life && s <= _D_001D27B0) {
             if (!hit) {
                 vec3_scale(out, t, s);
                 vec3_add_to(out, (void *)*p);

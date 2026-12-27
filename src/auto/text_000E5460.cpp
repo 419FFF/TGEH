@@ -142,7 +142,7 @@ void func_000E5960(undefined4 param_1, undefined4 param_2)
 void func_000E59B0(void)
 {
     extern char D_003234D4;
-    extern float D_001E461C, D_001D65B0, D_003234C4, D_003234C8, D_001D27B8, D_001D5CFC;
+    extern float D_001E461C, D_001D65B0, D_003234C4, D_003234C8, trail_min_life, D_001D5CFC;
     extern int D_003234D0, D_003234CC;
     extern char D_001D7BE0[], D_001DC158[];
     char* func_0009CBE0(char*);
@@ -157,7 +157,7 @@ void func_000E59B0(void)
         char* q;
         D_003234C4 = D_003234C4 - D_001D65B0 * D_001E461C;
         D_003234C8 = D_001E461C * D_003234C4 + D_003234C8;
-        if (D_003234C8 < D_001D27B8) {
+        if (D_003234C8 < trail_min_life) {
             D_003234C8 = 0.0f;
             D_003234C4 = D_003234C4 * D_001D5CFC;
         }

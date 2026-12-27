@@ -121,7 +121,7 @@ void func_0011AA30(int param_1, undefined4 param_2, char param_3)
   extern int D_00326890;
   extern int D_00331B18;
   extern unsigned int D_001E7D24;
-  extern float D_001D27B8;
+  extern float trail_min_life;
   int func_0011BDD0(void *, int);
   unsigned short func_0011F980(char *, int, int, char *);
   void func_0011FF70(char *, int);
@@ -300,7 +300,7 @@ void func_0011AA30(int param_1, undefined4 param_2, char param_3)
     {
       for (j = 0; j < frame->info->count; j++)
       {
-        if ((frame->uv[j][0] != D_001D27B8) || (frame->uv[j][1] != D_001D27B8))
+        if ((frame->uv[j][0] != trail_min_life) || (frame->uv[j][1] != trail_min_life))
         {
           func_0011A700(frame->uv[j], frame->info->tex[j]);
         }

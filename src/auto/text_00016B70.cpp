@@ -451,7 +451,7 @@ void func_00017840(int p)
 #pragma optimize("", on)
 float func_00131210(float);
 extern float _D_001D2BF4;
-extern float _D_001D27B8;
+extern float trail_min_life;
 #pragma optimize("p", on)
 static __declspec(noinline) void func_00017960(char *s, float a)
 {

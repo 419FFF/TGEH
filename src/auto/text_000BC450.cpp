@@ -301,8 +301,8 @@ void func_000BC9D0(float mode)
   extern int D_00314CD4, D_00314CD8, D_00314CDC, D_00314CF0, D_00314CF4, D_00314CF8;
   extern int D_00314C74, D_00314CE0, D_00314CE4, D_00314CE8, D_00314CEC;
   extern int D_002EEC40, D_002EEC44, D_002EEC48, D_002EEC4C;
-  extern float D_001D27B8, D_001D27B0, D_001D29F4;
-  if (mode == D_001D27B8) {
+  extern float trail_min_life, D_001D27B0, D_001D29F4;
+  if (mode == trail_min_life) {
     D_00314CD4 = 0;
     D_00314CD8 = 0;
     D_00314CDC = 0;

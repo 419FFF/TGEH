@@ -8,7 +8,7 @@ float func_00014C40(int p, int q, int r)
 {
   char func_00012120(...); int func_00011CB0(...); int func_0012F7A0(...); int func_000F8F40(...);
   int func_00069540(...); int func_00110060(...); char func_0011AFD0(...);
-  extern float D_001D27B0; extern float D_001D27B8;
+  extern float D_001D27B0; extern float trail_min_life;
   V3 *ps = (V3*)(p + 0xf4); V3 *pd = (V3*)(p + 0xe8);
   struct { int cnt; int list[602]; int n; } buf;
   __declspec(align(16)) float m[4][4];
@@ -33,7 +33,7 @@ float func_00014C40(int p, int q, int r)
       i++; e += 3;
     } while (i != buf.n);
   }
-  return D_001D27B8;
+  return trail_min_life;
 }
 
 unsigned char func_00014D70(int p) { int *x=*(int**)(p+0x110); if(*x==0){*x=1;return 1;}return 0; }

@@ -5,7 +5,7 @@ struct E660C0 { int w[16]; };
 #pragma optimize("f", on)
 #pragma optimize("y", on)
 
-extern float D_001D27B8;
+extern float trail_min_life;
 extern float D_001D27B0;
 void func_0012E6B0(float *param_1, float *param_2, float *param_3);
 bool func_00065F50(float *a0, float *a1, float *b0, float *b1, float *out)
@@ -23,20 +23,20 @@ bool func_00065F50(float *a0, float *a1, float *b0, float *b1, float *out)
   dx = a0[0] - b0[0];
   ny = -d2[1];
   dy = a0[1] - b0[1];
-  if (d1[0] != D_001D27B8) {
-    if (d1[1] * nx - ny * d1[0] == D_001D27B8)
+  if (d1[0] != trail_min_life) {
+    if (d1[1] * nx - ny * d1[0] == trail_min_life)
       return false;
     t = (dy * d1[0] - d1[1] * dx) / (d1[1] * nx - ny * d1[0]);
     u = -((nx * t + dx) / d1[0]);
   } else {
-    if (nx == D_001D27B8)
+    if (nx == trail_min_life)
       return false;
     t = -(dx / nx);
-    if (d1[1] == D_001D27B8)
+    if (d1[1] == trail_min_life)
       return false;
     u = -((ny * t + dy) / d1[1]);
   }
-  if (u < D_001D27B8 || u > D_001D27B0 || t < D_001D27B8 || t > D_001D27B0)
+  if (u < trail_min_life || u > D_001D27B0 || t < trail_min_life || t > D_001D27B0)
     return false;
   out[0] = u * d1[0] + a0[0];
   out[1] = u * d1[1] + a0[1];

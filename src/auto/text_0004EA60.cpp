@@ -133,7 +133,7 @@ void _func_0004ECC0(int a, int b)
 #pragma optimize("p", off)
 void func_0004ED30(int actor,int state,char active) {
  extern int D_00307DF8,D_00307D04;
- extern float D_001D286C,D_001D2868,D_001D27B8,D_001D2C00,D_001D4F28,D_001D4F24;
+ extern float D_001D286C,D_001D2868,trail_min_life,D_001D2C00,D_001D4F28,D_001D4F24;
  void func_0012F120(void *);void func_001100A0(int,int *);void func_0012F7A0(float *,int);float func_0012EA60(float *);void func_0012F6D0(float *,int);float func_00047510(float,float);
  void func_001156D0(int);void func_00068DA0(void *,float *,int);void func_00116800(int);void func_001155F0(int,int,void *);void func_00116820();
  int h;float h2;float delta[3];__declspec(align(16)) float other[3];__declspec(align(16)) float vec[4];__declspec(align(16)) char mat[64];
@@ -148,8 +148,8 @@ void func_0004ED30(int actor,int state,char active) {
  delta[0]=other[0]-vec[0];delta[1]=0;delta[2]=other[2]-vec[2];func_0012EA60(delta);func_0012F6D0(delta,h);
  angle=func_00047510(delta[0],delta[2]);if(angle>D_001D286C)angle-=D_001D2868;
  }else if(!*(char *)(state+0x171)){
- if(D_001D27B8==(double)*(volatile float *)(state+0x160)){*(char *)(state+0x171)=1;func_001156D0(*(int *)(actor+0x98));}
- angle=D_001D27B8;
+ if(trail_min_life==(double)*(volatile float *)(state+0x160)){*(char *)(state+0x171)=1;func_001156D0(*(int *)(actor+0x98));}
+ angle=trail_min_life;
  }else angle=h2;
  if(!*(char *)(state+0x171)){
  if(angle-D_001D2C00>*(volatile float *)(state+0x160))angle=(double)*(volatile float *)(state+0x160)+D_001D2C00;

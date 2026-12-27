@@ -11,7 +11,7 @@ void func_000294F0(int param_1)
   typedef void (*Handler)(Event *);
   extern Handler D_002EAF80;
   extern char D_001D387C[], D_001D3870[], D_001D28FC[];
-  extern float D_001E461C, D_001D27B4, D_001D27B8, D_001D288C, D_001D280C, D_001D314C;
+  extern float D_001E461C, D_001D27B4, trail_min_life, D_001D288C, D_001D280C, D_001D314C;
   int func_0007E470(...);
   int *func_0009C7A0(int, void *, int);
   int func_00115100(int, int);
@@ -79,7 +79,7 @@ void func_000294F0(int param_1)
       *(float *)&s[0x1d] = 1.0f;
     } else {
       *(float *)&s[0x1d] -= D_001E461C;
-      if (*(float *)&s[0x1d] <= D_001D27B8) {
+      if (*(float *)&s[0x1d] <= trail_min_life) {
         func_000A1D10(s[7], 1, 0, 8, 12.0f, 0.1f);
         s[0] = 1;
       }

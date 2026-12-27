@@ -63,7 +63,7 @@ void func_0007BDD0(void)
     struct E { int a[3]; float step; float time; int b[2]; };
     extern int D_002FA71C;
     extern char D_002FA900;
-    extern float D_001D27B8;
+    extern float trail_min_life;
     E *p = (E *)&D_002FA900;
     if (D_002FA71C) {
         int i = 0;
@@ -72,7 +72,7 @@ void func_0007BDD0(void)
             E *q = p;
             E *end = p + n;
             do {
-                if ((p->time -= p->step) < D_001D27B8) {
+                if ((p->time -= p->step) < trail_min_life) {
                     D_002FA71C = --n;
                     end--;
                     *q = *end;

@@ -673,7 +673,7 @@ int *func_00122830(void)
     extern unsigned int D_0032F900;
     extern int *D_0032F76C[];
     extern int *D_0032F75C;
-    extern float D_001D27B8, trail_dt, D_001D27B0;
+    extern float trail_min_life, trail_dt, D_001D27B0;
     int func_0013B380(...);
     int *p;
     int t;
@@ -683,7 +683,7 @@ int *func_00122830(void)
     if (++D_0032F768 == 1 && D_0032F900 > 0) {
         D_0032F76C[D_0032F900][0x4c / 4] += t;
     }
-    sum = D_001D27B8;
+    sum = trail_min_life;
     for (p = D_0032F75C; p != 0; p = (int *)*p) {
         int o = p[2];
         *(float *)(o + 0x50) = (float)*(unsigned int *)(o + 0x4c) * 0.00001f;

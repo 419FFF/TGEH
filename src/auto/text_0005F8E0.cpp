@@ -14,7 +14,7 @@
 
 #pragma optimize("y", off)
 
-extern float D_001D27B8,D_001D27B0;
+extern float trail_min_life,D_001D27B0;
 extern void __cdecl func_0012F810(float*,int,int);
 #pragma optimize("y", on)
 
@@ -23,7 +23,7 @@ extern "C" void _ReadWriteBarrier(void);
 
 bool func_0005F8E0(float (*tri)[4], int matrix, float (*out)[2], int axis)
 {
-  extern float D_001D27B8;
+  extern float trail_min_life;
   float *new_var2;
   int func_0012F810(...);
   float v[3][4];
@@ -44,10 +44,10 @@ bool func_0005F8E0(float (*tri)[4], int matrix, float (*out)[2], int axis)
   float *p0 = (float *)((char *)&v[0][1] + other);
   d = d - *p0;
   n = 0;
-  if (d != D_001D27B8)
+  if (d != trail_min_life)
   {
     t = new_var2[1 - axis] / d;
-    if ((t >= D_001D27B8) && (t <= 1.0f))
+    if ((t >= trail_min_life) && (t <= 1.0f))
     {
       out[n][0] = ((1.0f - t) * new_var[1][axis]) + (t * *(new_var2 + axis - 4));
       out[n][1] = ((1.0f - t) * new_var2[2]) + (t * new_var[0][2]);
@@ -55,10 +55,10 @@ bool func_0005F8E0(float (*tri)[4], int matrix, float (*out)[2], int axis)
     }
   }
   d = new_var[2][1 - axis] - *(float *)((char *)&v[1][1] + other);
-  if (d != D_001D27B8)
+  if (d != trail_min_life)
   {
     t = new_var[2][1 - axis] / d;
-    if ((t >= D_001D27B8) && (t <= 1.0f))
+    if ((t >= trail_min_life) && (t <= 1.0f))
     {
       out[n][0] = ((1.0f - t) * new_var[2][axis]) + (t * new_var[1][axis]);
       out[n][1] = ((1.0f - t) * new_var[2][2]) + (t * new_var2[2]);
@@ -66,10 +66,10 @@ bool func_0005F8E0(float (*tri)[4], int matrix, float (*out)[2], int axis)
     }
   }
   d = *(volatile float *)p0 - *(float *)((char *)&v[2][1] + other);
-  if (d != D_001D27B8)
+  if (d != trail_min_life)
   {
     t = *(volatile float *)p0 / d;
-    if ((t >= D_001D27B8) && (t <= 1.0f))
+    if ((t >= trail_min_life) && (t <= 1.0f))
     {
       out[n][0] = (*(volatile float *)&t * new_var[2][axis]) + ((1.0f - t) * *(new_var2 + axis - 4));
       out[n][1] = ((1.0f - t) * new_var[0][2]) + (t * new_var[2][2]);

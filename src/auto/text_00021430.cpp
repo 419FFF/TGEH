@@ -33,7 +33,7 @@ static __inline char hit21500(int o, float *m, float radius) { return func_00012
 
 void func_00021500(int o)
 {
-  extern float D_001D27B8;
+  extern float trail_min_life;
   extern float D_001E461C;
   extern float D_001D32C8;
   extern float D_001D32C4;
@@ -55,7 +55,7 @@ void func_00021500(int o)
   int func_00088A50(int, float, int);
   float func_000A2310(...);
   State21500 *s = *(State21500 **) (o + 0x110);
-  if (s->mode == 0 && ((long double) D_001D27B8 != (long double) *(float *) &s->velocity.x || (long double) D_001D27B8 != (long double) *(float *) &s->velocity.y || (long double) D_001D27B8 != (long double) *(float *) &s->velocity.z))
+  if (s->mode == 0 && ((long double) trail_min_life != (long double) *(float *) &s->velocity.x || (long double) trail_min_life != (long double) *(float *) &s->velocity.y || (long double) trail_min_life != (long double) *(float *) &s->velocity.z))
   {
     int v[3];
     int w[3];
@@ -63,7 +63,7 @@ void func_00021500(int o)
     switch (s->state)
     {
       case 0:
-        if (!((s->timer -= D_001E461C) <= D_001D27B8))
+        if (!((s->timer -= D_001E461C) <= trail_min_life))
           break;
         if (s->loud)
           func_00110330(*(int *) (o + 0x2c), 1);
@@ -107,7 +107,7 @@ void func_00021500(int o)
       s->state = 1;
       return;
     case 2:
-      if ((s->timer -= D_001E461C) <= D_001D27B8)
+      if ((s->timer -= D_001E461C) <= trail_min_life)
         func_00020D20(o);
       return;
     case 1:

@@ -310,12 +310,12 @@ void func_000DD510(void)
 {
   extern int D_003080AC;
   extern float D_0031E9C0;
-  extern float D_001D27B8;
+  extern float trail_min_life;
   extern float D_0031E9C4;
   void func_000A2780(int, int, float);
   if (D_003080AC != 2)
   {
-    func_000A2780(0x39, 1, ((D_001D27B8 < D_0031E9C0) ? (D_0031E9C0) : (D_001D27B8)) / D_0031E9C4);
+    func_000A2780(0x39, 1, ((trail_min_life < D_0031E9C0) ? (D_0031E9C0) : (trail_min_life)) / D_0031E9C4);
   }
 }
 
@@ -396,7 +396,7 @@ void func_000DD800(void)
 {
     extern int D_00307D08, D_00313AF8, D_0031E9D0;
     extern char D_0031EA90, D_001DB640;
-    extern float D_001D27EC, D_001D27B8, D_0031E9C0, D_0031E9C4, D_0031E9C8, D_0031E9CC, D_00307DB4, D_0031EA94;
+    extern float D_001D27EC, trail_min_life, D_0031E9C0, D_0031E9C4, D_0031E9C8, D_0031E9CC, D_00307DB4, D_0031EA94;
     extern char *D_0031FB50;
     int func_00103210(char *);
     int func_001031A0(int, float);
@@ -404,15 +404,15 @@ void func_000DD800(void)
     bool pos = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18) > D_001D27EC;
     float local = pos ? 1.0f : 0.0f;
     func_001031A0(func_00103210(&D_001DB640), local);
-    if (pos && D_0031E9C0 > D_001D27B8) {
+    if (pos && D_0031E9C0 > trail_min_life) {
         if (D_0031EA90 == 0) {
             if (D_00307DB4 - D_0031EA94 > D_001D27EC) {
                 D_0031EA90 = 1;
             }
         } else {
             float t = D_0031E9C0 - D_0031E9C8;
-            if (t < D_001D27B8) {
-                t = D_001D27B8;
+            if (t < trail_min_life) {
+                t = trail_min_life;
             }
             D_0031E9C0 = t;
         }
@@ -889,7 +889,7 @@ void func_000DE4F0(int *param_1)
   extern float D_001D2B64;
   extern float D_001D31C8;
   extern float D_001D27EC;
-  extern float D_001D27B8;
+  extern float trail_min_life;
   extern float D_0031FC98;
   extern float D_0031FCA0;
   extern float D_0031FC9C;

@@ -36,7 +36,7 @@ void stargate_update(void)
   int func_000B6600(int);
   extern int D_00308158, D_00307DF8;
   extern char D_001DBBE0[], D_001DBBD0[], D_001DBBC0[], D_001DBBB0[], D_001DBB94[], D_001DBB7C[];
-  extern float D_001D27B8, D_001E461C, D_001D35F8, D_001D28E4, D_001D2A2C, D_001D27B0, D_001D342C, D_001D27EC, D_001DBB78;
+  extern float trail_min_life, D_001E461C, D_001D35F8, D_001D28E4, D_001D2A2C, D_001D27B0, D_001D342C, D_001D27EC, D_001DBB78;
   extern float D_0031FEBC, D_0031FE90;
   extern int D_0031FE8C, D_0031FEC8, D_0031FECC, D_0031FEAC, D_0031FEC4, D_0031FEE0, D_0031FEEC, D_0031FE84, D_0031FE88;
   extern int D_0031FEE4, D_0031FEDC, D_0031FEE8, D_0032520C;
@@ -109,8 +109,8 @@ void stargate_update(void)
         func_00110330(D_0031FE94[idx], 1);
     }
     progress = D_0031FEBC / D_0031FE90;
-    if (progress < D_001D27B8)
-      progress = D_001D27B8;
+    if (progress < trail_min_life)
+      progress = trail_min_life;
     else if (progress > D_001D27B0)
       progress = D_001D27B0;
     angle = (progress + progress - D_001D27B0) * D_001D342C;

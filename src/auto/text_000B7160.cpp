@@ -124,7 +124,7 @@ void func_000B7340(void)
 
 void func_000B7480(void)
 {
-    extern float D_001E461C, D_00314054, D_00314170, D_001D27B8;
+    extern float D_001E461C, D_00314054, D_00314170, trail_min_life;
     extern int D_003142E4, D_00314240;
     void func_000B54A0(int);
     void func_000B54B0(int);
@@ -164,7 +164,7 @@ void func_000B7480(void)
             break;
         }
     }
-    if ((double)D_001D27B8 != (double)D_00314170) {
+    if ((double)trail_min_life != (double)D_00314170) {
         if ((D_00314170 -= D_001E461C) < 0.0f) {
             D_00314170 = 0.0f;
             func_000B7340();

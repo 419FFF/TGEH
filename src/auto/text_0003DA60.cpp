@@ -95,7 +95,7 @@ void _func_0003DA60(char *a, char *b)
     extern int _D_001E3A90, _D_002EDDE8, _D_003080FC, _D_00307DD8, _D_00313B54; extern unsigned int _D_001E4618;
     extern SurfaceMtx _D_00307D70, _D_003080B8;
     extern char _D_001D2B50[], _D_001D3F54[], _D_001D3F60[], _D_001D3D90[], _D_001D3D84[];
-    extern const float _D_001D27B8;
+    extern const float trail_min_life;
     extern float _D_002EE850, _D_002EE848;
     void _func_0002E990(void*, int); void _func_00131270(float, float*, float*); int _func_000A1F50(int);
     float *_func_0009C7A0(void*, void*, int); void _func_0012F670(float*, float*, void*); float _func_0012EA60(float*);

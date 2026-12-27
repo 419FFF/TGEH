@@ -21,7 +21,7 @@ void func_0001CC10(char *obj)
   void func_0011EC30(int, void *);
   void func_001160E0(int, int, int, int, int);
   extern char D_001D2FFC, D_001D2FF0, D_001D2FDC, D_001D2FC4, D_001D2FB4, D_001D2FA0, D_001D2F98, D_001D2F8C, D_001D2F80, D_001D2F78, D_001D2F70, D_001D2F64, D_001D2F5C, D_001D2F54;
-  extern float D_001D27B8;
+  extern float trail_min_life;
   union { double align; Params p; } u;
   float time;
 
@@ -57,7 +57,7 @@ void func_0001CC10(char *obj)
   u.p.f7c = 1.0f;
   u.p.f80 = 1.0f;
   func_0011EC30(*(int *)(obj + 0x110), &u.p);
-  if ((long double)D_001D27B8 == (long double)time)
+  if ((long double)trail_min_life == (long double)time)
     func_001160E0(*(int *)(obj + 0x110), 1, 0, 1, 0);
   else
     func_001160E0(*(int *)(obj + 0x110), 1, 0, (int)time, 0);
@@ -67,7 +67,7 @@ char *func_0001CE80(char *input,int param) {
  int func_00116A90(...),func_0009C7A0(...),func_001313C0(...),func_0011E840(...),func_0011B4F0(...),func_0011E7E0(...),func_00117100(...),func_0011E800(...),func_00117130(...),func_0011DD60(...),func_0011E830(...),func_0001D2D0(...),func_0011E3A0(...),func_0011E9E0(...),func_0001CC10(...);
  void func_0001C990(char*);
  extern char D_001D2DDC,D_001D302C,D_001D3024,D_001D301C,D_001D3014,D_001D3008,D_001D2F4C,D_001D2F40,D_001D2F38,D_001D2F30,D_001D2F28;
- extern float D_001D27B8;
+ extern float trail_min_life;
  Config1CE80 config;Zero1D160b zero;
  char *obj=(char*)func_00116A90(0x120,1,1);
  *(Base1D160*)obj=*(Base1D160*)input;
@@ -80,7 +80,7 @@ char *func_0001CE80(char *input,int param) {
  char c;do{c=*src++;*dst++=c;}while(c);
  state[25]=func_001313C0(*(int*)func_0009C7A0(obj,&D_001D302C,0));state[28]=10;
  float *v=(float*)func_0009C7A0(obj,&D_001D3024,0);
- if(v){ double value=*v; if(D_001D27B8!=value)state[28]&=~8;}
+ if(v){ double value=*v; if(trail_min_life!=value)state[28]&=~8;}
  int *kind=(int*)func_0009C7A0(obj,&D_001D301C,0);
  if(kind && *kind==0x40000000){
   state[27]=0x58;

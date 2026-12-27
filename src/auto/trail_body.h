@@ -17,7 +17,7 @@
   float sy = (_D_001D27B0 - _D_00329234) * first->pos.y + _D_00329234 * head->pos.y;
   float sz = (_D_001D27B0 - _D_00329234) * first->pos.z + _D_00329234 * head->pos.z;
 #endif
-  if (threshold > _D_001D27B8) {
+  if (threshold > trail_min_life) {
 #if K & 32768
     TrailVec dir = trail_diff(head->pos, first->pos);
 #define d (&dir.x)
@@ -37,7 +37,7 @@
 #define d (&dir.x)
 #endif
 #if K & (4096 | 8192 | 16384 | 32768 | 65536)
-    if (!(d[0] == _D_001D27B8 && d[1] == _D_001D27B8 && d[2] == _D_001D27B8))
+    if (!(d[0] == trail_min_life && d[1] == trail_min_life && d[2] == trail_min_life))
       _func_0012EA60(d);
 #else
     float d[3];
@@ -66,7 +66,7 @@
 #else
     *(int *)&d[2] = *(int *)&dz;
 #endif
-    if (!(d[0] == _D_001D27B8 && dy == _D_001D27B8 && dz == _D_001D27B8))
+    if (!(d[0] == trail_min_life && dy == trail_min_life && dz == trail_min_life))
       _func_0012EA60(d);
 #endif
     t = 0.265625f;
