@@ -97,6 +97,12 @@ extern void func_000B54A0(int);
 extern void func_000B54B0(int);
 extern void func_000687C0(char *);
 
+/*
+ * Runs the lid's state machine (the box lid opening and closing): 0 sets up the
+ * scene and camera and starts the cue, 1 waits for the trigger and then
+ * releases the lid, 2 swings it with a bouncing speed until it settles, and
+ * 3 to 5 close it again and hand control back.
+ */
 void lid_update(void)
 {
   struct LidVec { float x, y, z; };
@@ -110,8 +116,8 @@ void lid_update(void)
   extern char D_002EECC0[];
   extern float D_001E461C;
   LidVec view;
-  __declspec(align(16)) float mat[4][4];
-  __declspec(align(16)) float turn[4][4];
+  __declspec(align(16)) float view_mat[4][4];
+  __declspec(align(16)) float lid_turn[4][4];
   Lid *lid = (Lid *)(D_00314240 + 0x18a0);
   float step;
 
@@ -123,12 +129,12 @@ void lid_update(void)
     lid->unk98 = 0.05235988f;
     lid->state = 1;
     func_0005CCC0(0xe);
-    func_0012F120(mat);
-    *(LidVec *)mat[3] = *(LidVec *)D_00313F70;
+    func_0012F120(view_mat);
+    *(LidVec *)view_mat[3] = *(LidVec *)D_00313F70;
     view.x = 1000.0f;
     view.y = 1.0471976f;
     view.z = -1.5707964f;
-    func_00011E30(mat, D_002EECC0, &view);
+    func_00011E30(view_mat, D_002EECC0, &view);
     func_00103990(D_00314050, 0);
     D_00313F80 = 0.0f;
     if (D_003142E4 == 1) {
@@ -158,9 +164,9 @@ void lid_update(void)
     step = lid->speed;
     lid->angle = step + lid->angle;
     lid->speed = lid->speed < 0.0f ? -lid->speed : lid->speed * -0.8f;
-    func_00110060(lid->model, turn);
-    func_0012FE20(&turn[0][0], 0.0f, 0.0f, lid->angle);
-    func_001105E0(lid->model, turn, 0);
+    func_00110060(lid->model, lid_turn);
+    func_0012FE20(&lid_turn[0][0], 0.0f, 0.0f, lid->angle);
+    func_001105E0(lid->model, lid_turn, 0);
     if (func_00131210(lid->speed) < 0.01f) {
       lid->state = 3;
     }
