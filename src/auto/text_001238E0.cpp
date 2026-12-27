@@ -379,7 +379,7 @@ static ShadowCamera *D_0033150C;
 static ShadowCamera *D_00331510;
 extern "C" void *memset(void *, int, unsigned int);
 #pragma optimize("y", on)
-void func_00124330(int param_1, int param_2)
+void shadow_system_init(int param_1, int param_2)
 {
   extern int D_00331118[0x15];
   extern int D_00331180[0x15];

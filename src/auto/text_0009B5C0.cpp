@@ -62,7 +62,7 @@ void func_0009B5C0(int param_1)
   int func_000F41E0(...);
   int func_0006E2B0(...);
   int func_0011E3F0(...);
-  int func_00124330(...);
+  int shadow_system_init(...);
   int func_0011BF40(...);
   int func_0008F610(...);
   int func_00087DB0(...);
@@ -208,7 +208,7 @@ void func_0009B5C0(int param_1)
   func_000F41E0();
   func_0006E2B0();
   func_0011E3F0();
-  func_00124330(D_00313B1C, 0x3e8);
+  shadow_system_init(D_00313B1C, 0x3e8);
   func_000688D0();
   D_00331504 = func_0011BF40(D_001D737C, 0);
   D_00307DCC = func_0014E1A0(0x280, 0x1e0, 2, 0x2e);
