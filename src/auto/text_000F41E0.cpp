@@ -156,67 +156,71 @@ void func_000F4400(int param_1)
   }
 }
 
+/* Updates the list of particle-like sprites: each entry fades in over its limit
+ * time, then fades out; entries whose object is hidden, inactive or busy are
+ * released. While an entry is active its output is placed at the owner's
+ * transform, shaded by a lookup table, and dies when the phase passes 1. */
 void func_000F4460(void)
 {
   extern int D_003268B0;
   extern float D_00329310, D_00329314, D_00329318;
   extern float D_001E5DE8[];
   void func_001100A0(F4Owner *, float **);
-  float *m;
+  float *owner_mtx;
   int i;
-  F4Ent *e = (F4Ent *)D_00324834;
+  F4Ent *ent = (F4Ent *)D_00324834;
 
-  for (i = 0; i < D_00324838; i++, e++) {
-    F4Obj *o = e->obj;
-    if (o->type == 4 || o->type == 0x34) {
+  for (i = 0; i < D_00324838; i++, ent++) {
+    F4Obj *obj = ent->obj;
+    if (obj->type == 4 || obj->type == 0x34) {
       char hidden = 0;
-      if (o->owner->id == D_003268B0 && (o->owner->flags & 1))
+      if (obj->owner->id == D_003268B0 && (obj->owner->flags & 1))
         hidden = 1;
-      if (o->link == 0 || o->link->active == 0 || o->busy != 0 || (o->flags & 2) != 0 || hidden != 0)
+      if (obj->link == 0 || obj->link->active == 0 || obj->busy != 0 || (obj->flags & 2) != 0 || hidden != 0)
         goto cleanup;
     }
-    else if (o->flags & 2) {
+    else if (obj->flags & 2) {
 cleanup:
-      if (e->out != 0) {
-        *(int *)&e->out->s0 = 0;
-        e->out = 0;
+      if (ent->out != 0) {
+        *(int *)&ent->out->s0 = 0;
+        ent->out = 0;
       }
       continue;
     }
-    if (e->state == 0) {
-      e->t += 0.01f;
-      if (e->t > e->limit) {
-        e->phase = 0;
-        e->state = 1;
-        e->out = (F4Out *)func_000F42D0();
+    if (ent->state == 0) {
+      ent->t += 0.01f;
+      if (ent->t > ent->limit) {
+        ent->phase = 0;
+        ent->state = 1;
+        ent->out = (F4Out *)func_000F42D0();
       }
     }
     else {
-      e->phase += 0.02f;
-      if (e->phase >= 1.0f) {
-        e->t = 0;
-        e->state = 0;
-        e->phase = 0;
-        if (e->out != 0) {
-          e->out->s0 = 0;
-          e->out = 0;
+      ent->phase += 0.02f;
+      if (ent->phase >= 1.0f) {
+        ent->t = 0;
+        ent->state = 0;
+        ent->phase = 0;
+        if (ent->out != 0) {
+          ent->out->s0 = 0;
+          ent->out = 0;
         }
       }
     }
-    if (e->state != 0) {
-      F4Out *p = e->out;
-      if (p != 0) {
-        func_001100A0(o->owner, &m);
-        float *v = &e->x;
-        p->x = *v * m[0] + e->y * m[4] + e->z * m[8] + m[12];
-        p->y = m[9] * e->z + m[5] * e->y + m[1] * e->x + m[13];
-        p->z = m[10] * e->z + m[6] * e->y + m[2] * e->x + m[14];
-        p->x -= D_00329310 * 10.0f;
-        p->y -= D_00329314 * 10.0f;
-        p->z -= D_00329318 * 10.0f;
-        p->shade = (char)(int)((D_001E5DE8[-(int)(e->phase * -31.0f)] * 0.75f + 0.25f) * 255.0f);
-        p->s0 = D_001E5DE8[-(int)(e->phase * -31.0f)] * 25.0f;
-        p->s1 = D_001E5DE8[-(int)(e->phase * -31.0f)] * 25.0f;
+    if (ent->state != 0) {
+      F4Out *out = ent->out;
+      if (out != 0) {
+        func_001100A0(obj->owner, &owner_mtx);
+        float *pos = &ent->x;
+        out->x = *pos * owner_mtx[0] + ent->y * owner_mtx[4] + ent->z * owner_mtx[8] + owner_mtx[12];
+        out->y = owner_mtx[9] * ent->z + owner_mtx[5] * ent->y + owner_mtx[1] * ent->x + owner_mtx[13];
+        out->z = owner_mtx[10] * ent->z + owner_mtx[6] * ent->y + owner_mtx[2] * ent->x + owner_mtx[14];
+        out->x -= D_00329310 * 10.0f;
+        out->y -= D_00329314 * 10.0f;
+        out->z -= D_00329318 * 10.0f;
+        out->shade = (char)(int)((D_001E5DE8[-(int)(ent->phase * -31.0f)] * 0.75f + 0.25f) * 255.0f);
+        out->s0 = D_001E5DE8[-(int)(ent->phase * -31.0f)] * 25.0f;
+        out->s1 = D_001E5DE8[-(int)(ent->phase * -31.0f)] * 25.0f;
       }
     }
   }
