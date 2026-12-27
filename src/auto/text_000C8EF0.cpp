@@ -62,7 +62,7 @@ void _func_000C8EF0(void)
   object_activate(g_player);
 }
 
-/* One frame of the screen's state machine (D_003161C0): 0 starts it; 1 winds the bar D_003161C8 down while its speed D_00316254 builds up, then moves to 2; 2 waits out the timer D_00316258 and plays the end sound, then moves to 3. The sub-screens are updated every frame once past state 0, and the sound plays when a random roll falls under 0.01. */
+/* One frame of the screen's state machine (state D_003161C0). State 1 winds D_003161C8 down, accelerating D_00316254, and moves on to state 2 when it reaches 0; state 2 zeroes the speed and moves to state 3 after the timer D_00316258 passes 500 (playing the sound for the chosen sound slot). The sub-screens are updated every frame; the sound D_00316928 is played when a random roll falls under 0.01. */
 void _func_000C9000(void)
 {
     extern float D_003161C4, D_001E461C, D_001D5420, D_003161C8, D_001D429C, D_001D27FC;
