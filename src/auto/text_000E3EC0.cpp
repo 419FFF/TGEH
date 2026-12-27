@@ -68,7 +68,10 @@ void func_000E3EC0(void)
   return;
 }
 
-void func_000E3FF0(int param_1, int param_2)
+// Recomputes the curve of points (D_0032282C, four floats each) that a camera or rope follows
+// from the owner's matrices toward target_obj: each point blends from the owner's position to the
+// target, pushed out sideways by a sine bulge, and the point count is then cleared.
+void func_000E3FF0(int owner, int target_obj)
 {
   typedef union { __m128 r[4]; float m[4][4]; } Mtx;
   typedef struct { float x, y, z; } Vec3;
@@ -101,13 +104,13 @@ void func_000E3FF0(int param_1, int param_2)
   int i;
   float *p;
 
-  func_00115100(*(int *)(*(int *)(*(int *)(param_1 + 0xce4) + 0x18) + 0x34), &D_001DC0FC);
-  func_00115170(*(int *)(*(int *)(*(int *)(param_1 + 0xce4) + 0x18) + 0x34),
-                *(int *)(param_1 + 0xec4), (Mtx *)(param_1 + 0xe40));
-  from = *(Mtx *)(param_1 + 0xe40);
-  to = *(Mtx *)(param_1 + 0xe80);
-  func_00110060(*(int *)(*(int *)(param_1 + 0xba8) + 0x2c), &world);
-  func_00110060(*(int *)(param_2 + 0x2c), &target);
+  func_00115100(*(int *)(*(int *)(*(int *)(owner + 0xce4) + 0x18) + 0x34), &D_001DC0FC);
+  func_00115170(*(int *)(*(int *)(*(int *)(owner + 0xce4) + 0x18) + 0x34),
+                *(int *)(owner + 0xec4), (Mtx *)(owner + 0xe40));
+  from = *(Mtx *)(owner + 0xe40);
+  to = *(Mtx *)(owner + 0xe80);
+  func_00110060(*(int *)(*(int *)(owner + 0xba8) + 0x2c), &world);
+  func_00110060(*(int *)(target_obj + 0x2c), &target);
   func_0012F2E0(&from, &world);
   func_0012F2E0(&to, &world);
   delta.x = target.m[3][0] - world.m[3][0];
