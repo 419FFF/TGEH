@@ -76,6 +76,8 @@ unsigned char func_000BC460(int *out)
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+/* Sets up a new game level: loads the level's objects and the four player
+   slots, places each player at its spawn point and resets the player state. */
 void func_000BC4A0(void)
 {
   struct Vec4 { float x, y, z, w; };
@@ -149,19 +151,19 @@ void func_000BC4A0(void)
   int func_000BA0F0(...);
   int func_000687C0(...);
   int func_000B5520(...);
-  int uVar1;
+  int handle;
   int i;
   __declspec(align(16)) float m[4][4];
 
   D_0031151F |= 2;
   func_00136450();
-  uVar1 = **(int **)(*(int *)(D_00314B2C + 0x2c) + 0x2c);
+  handle = **(int **)(*(int *)(D_00314B2C + 0x2c) + 0x2c);
   func_00110420(D_00313B60, **(int **)(D_00313B60 + 0x2c));
-  func_00110480(uVar1, D_00313B60, 0);
-  func_00012040(D_00307DF8, uVar1);
+  func_00110480(handle, D_00313B60, 0);
+  func_00012040(D_00307DF8, handle);
   D_00324AFC = func_000F8F40(*(int *)(D_00314B2C + 0x2c));
-  uVar1 = func_000F91D0(&D_001D84D4);
-  func_000F86E0(uVar1);
+  handle = func_000F91D0(&D_001D84D4);
+  func_000F86E0(handle);
   func_0010F8A0();
   func_0010F8A0();
   func_0010F8A0();
@@ -169,13 +171,13 @@ void func_000BC4A0(void)
   func_0011BE30();
   func_0011BE30();
   func_000688D0();
-  uVar1 = func_000F91D0(&D_001D8484);
-  func_000F8870(uVar1);
-  uVar1 = find_object_by_name(&D_001D918C);
-  func_0009D280(uVar1);
-  func_0009D780(uVar1);
+  handle = func_000F91D0(&D_001D8484);
+  func_000F8870(handle);
+  handle = find_object_by_name(&D_001D918C);
+  func_0009D280(handle);
+  func_0009D780(handle);
   func_0011BED0();
-  func_0009D9E0(uVar1);
+  func_0009D9E0(handle);
   func_000688D0();
   for (i = 0; i < 4; i++) {
     func_001105E0(*(int *)(((Player *)&D_00314360)[i].obj + 0x2c), ((Player *)&D_00314360)[i].mtx, 0);
