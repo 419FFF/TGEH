@@ -20,7 +20,7 @@ char _func_000AD0E0(void)
   int func_000AD000(...);
   int func_0005A770(...);
   int func_00065550(...);
-  int func_00064F40(...);
+  int keyframe_path_update(...);
   int func_00064F30(...);
   int iVar4;
   int bVar1, bVar2;
@@ -84,7 +84,7 @@ char _func_000AD0E0(void)
     return 0;
   case 4:
     D_0031391C = (float)((double)D_001E461C + (double)D_0031391C);
-    func_00064F40();
+    keyframe_path_update();
     if (func_00064F30() != 0) {
       D_00313A70 = g_exitPromptKind;
       return 1;

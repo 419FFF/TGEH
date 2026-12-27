@@ -39,7 +39,7 @@ static float D_002F7710;
 static float D_002F76FC;
 static int D_002F7714;
 
-void func_00064F40(void)
+void keyframe_path_update(void)
 {
   extern float float_0_1, D_001D55C0, D_002F7700, D_002F7704, D_002F7708;
   extern float D_002F7724, D_002F7728, D_002F772C, D_002F76F0, D_002F76F4, D_002F76F8, D_001D27F0, D_001E3CA4;

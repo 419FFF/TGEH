@@ -99,19 +99,19 @@ void func_00065550(void)
     extern int D_002F7714;
     extern int *D_002F7720;
     extern int D_002F7730;
-    void func_00064F40(void);
+    void keyframe_path_update(void);
     void func_00110000(int);
 
     D_002F7714 = 1;
     D_002F770C = 3;
     D_002F7710 = 1.0f;
-    func_00064F40();
+    keyframe_path_update();
     D_002F770C = 3;
     D_002F7710 = 1.0f;
-    func_00064F40();
+    keyframe_path_update();
     D_002F770C = 3;
     D_002F7710 = 1.0f;
-    func_00064F40();
+    keyframe_path_update();
     D_002F770C = 3;
     D_002F7710 = 1.0f;
     func_00110000(D_002F7720[11]);

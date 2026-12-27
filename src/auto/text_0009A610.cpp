@@ -228,7 +228,7 @@ void func_0009A9C0(void)
   int func_00107E20(...);
   int func_000FA8A0(...);
   int func_0005C800(...);
-  int func_00064F40(...);
+  int keyframe_path_update(...);
   int func_000452F0(...);
   int func_0008FBF0(...);
   int func_0007BDD0(...);
@@ -282,7 +282,7 @@ void func_0009A9C0(void)
     func_00107E20();
     func_000FA8A0();
     func_0005C800();
-    func_00064F40();
+    keyframe_path_update();
     func_000452F0();
     func_0008FBF0();
     func_0007BDD0();
