@@ -77,7 +77,7 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
   int func_0012F250(...);
   int func_0012F2E0(...);
   int func_0013BB50(...);
-  int func_0013BB90(...);
+  int update_pad_matrices(...);
   int pack_argb(int, int, int, float);
   int func_00133F30(...);
   int func_001378E0(...);
@@ -119,7 +119,7 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
   func_0012F2E0(wvp, scale);
   func_0013BB50(D_0033136C, wvp);
   int handle = D_0033136C;
-  func_0013BB90(1, &handle);
+  update_pad_matrices(1, &handle);
   D_00331188 = s->texture;
   D_00331188 = s->texture;
   float k = 1.0f - s->fade;

@@ -34,7 +34,7 @@ void func_0008D870()
     float func_00131210(float);
     int func_00131460(float);
     void func_00131270(float, float *, float *);
-    void func_0013BB90(int, int);
+    void update_pad_matrices(int, int);
     void func_0013C050();
     void func_0013C0C0();
     void func_0012F250(float *, const void *, const void *);
@@ -65,7 +65,7 @@ void func_0008D870()
     float halfWidth = func_00131210(sine) + D_001D29F4;
     float halfHeight = func_00131210(sine * 14.0f) + D_001D29F4;
     if (!D_00334F50)
-        func_0013BB90(0, 0);
+        update_pad_matrices(0, 0);
     func_0013C050();
 
     for (unsigned int i = 0; i < 12; i++) {

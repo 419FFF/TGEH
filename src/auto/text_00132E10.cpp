@@ -319,7 +319,7 @@ void func_00133860(S33860 *p)
   extern char g_texture_lock;
   extern int D_001E82E0, D_001E82A8;
   extern unsigned int D_00329240, D_00329244;
-  void func_0013BB90(int, int *);
+  void update_pad_matrices(int, int *);
   void __stdcall func_0014D160(int);
   int func_0013E290(int *);
   void func_00138440(int);
@@ -333,7 +333,7 @@ void func_00133860(S33860 *p)
 
   if (p == 0) return;
   RtlEnterCriticalSection(&g_texture_lock);
-  func_0013BB90(p->f1c[1], p->f1c + 2);
+  update_pad_matrices(p->f1c[1], p->f1c + 2);
   func_001334F0(p);
   func_00132E10(p);
   r = p->f4;

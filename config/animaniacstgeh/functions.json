@@ -562244,6 +562244,7 @@
   "func_00136510": "camera_set_viewport",
   "func_00136B80": "skin_blend_matrices",
   "func_00137870": "pack_argb",
+  "func_0013BB90": "update_pad_matrices",
   "func_0013E3F4": "_ftol2",
   "func_0013E4F0": "__chkstk",
   "func_001480BA": "RtlUnwind"

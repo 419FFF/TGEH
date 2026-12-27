@@ -64,7 +64,7 @@ static inline void SetPadMatrix(unsigned int i, float *m)
     _func_0014ADB0(i + 2, m);
 }
 
-void _func_0013BB90(unsigned int count, char **objs)
+void update_pad_matrices(unsigned int count, char **objs)
 {
  extern int g_texture_lock, _D_003324C8, _D_003324AC, _D_00159EE8, _D_00159F44, _D_00332340;
  extern unsigned char _D_00334F50;
@@ -216,7 +216,7 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
     int func_00116A90(...);
     int func_00124BF0(...);
     extern void _func_0013C050(void);
-    extern void _func_0013BB90(unsigned int, char **);
+    extern void update_pad_matrices(unsigned int, char **);
     extern void __stdcall _func_0014DD40(int);
     extern void __stdcall _func_0014DCF0(int, int);
     extern void __stdcall _func_0014DC50(int, float, float);
@@ -231,7 +231,7 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
 
     n = self[0];
     if (n == 0) return;
-    if (!_D_00334F50) _func_0013BB90(0, 0);
+    if (!_D_00334F50) update_pad_matrices(0, 0);
     if (flags & 8) {
         m00 = D_003323A0[0]; m01 = D_003323A0[1]; m02 = D_003323A0[2];
         m10 = D_003323A0[4]; m11 = D_003323A0[5]; m12 = D_003323A0[6];
