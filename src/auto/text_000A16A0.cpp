@@ -99,7 +99,7 @@ AnimSet *_func_000A18A0(AnimArchive *arc, char *suffix, int type)
     extern void func_00116800(int);
     extern void func_00116820(void);
     extern void func_0011B810(int);
-    extern void func_0011C3B0(AnimArchive *, AnimSet *, AnimSet *);
+    extern void list_push_front(AnimArchive *, AnimSet *, AnimSet *);
     extern char *D_003080B0, *D_00307D00, *D_00307CFC;
     extern int D_00307CF4;
     bool valid[500];
@@ -143,7 +143,7 @@ AnimSet *_func_000A18A0(AnimArchive *arc, char *suffix, int type)
     set->items = (AnimItem *)((char *)set + 0x3c);
     strcpy(set->suffix, suffix);
     set->arc = arc;
-    func_0011C3B0(arc, set, set);
+    list_push_front(arc, set, set);
     if ((char *)arc == D_003080B0 + 0x64 || (char *)arc == D_00307D00 + 0x64 || (char *)arc == D_00307CFC + 0x64)
         func_00116800(D_00307CF4);
     if (num > 0) {

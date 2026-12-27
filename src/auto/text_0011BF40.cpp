@@ -29,7 +29,7 @@ int func_0011BF40(char *param_1, int param_2)
     int func_0013EB10(...);
     unsigned int func_0012B1A0(...);
     int func_0011BCA0(...);
-    int func_0011C3B0(...);
+    int list_push_front(...);
     char cVar1;
     int iVar2;
     char *iVar3;
@@ -107,7 +107,7 @@ int func_0011BF40(char *param_1, int param_2)
             F8(iVar3, 0x18) = 1;
         }
         uVar10 = func_0012B1A0(param_1);
-        func_0011C3B0(iVar2 + 0x1c + ((uVar10 >> 8) + (uVar10 >> 0x10) + uVar10 + (uVar10 >> 0x18) & 0xff) * 0xc, iVar3, iVar3);
+        list_push_front(iVar2 + 0x1c + ((uVar10 >> 8) + (uVar10 >> 0x10) + uVar10 + (uVar10 >> 0x18) & 0xff) * 0xc, iVar3, iVar3);
     }
     func_0013AF70(D_003278A8);
     return (int)iVar3;
@@ -203,7 +203,7 @@ void func_0011C340(void)
   return;
 }
 
-void func_0011C3B0(int *param_1, int *param_2, int param_3)
+void list_push_front(int *param_1, int *param_2, int param_3)
 {
   *param_2 = *param_1;
   param_2[1] = (int)param_1;

@@ -25,7 +25,7 @@ struct SoundThread
 void _func_0013AD40(char *p, char *arg)
 {
   void _func_0011C3E0(void *);
-  void _func_0011C3B0(void *, void *, void *);
+  void list_push_front(void *, void *, void *);
   void _func_0013A120(float);
   if (*(char **)(p + 0x78))
   {
@@ -34,7 +34,7 @@ void _func_0013AD40(char *p, char *arg)
   }
   *(char **)(p + 0x78) = arg;
   if (arg)
-    _func_0011C3B0(arg, p + 0x7c, p);
+    list_push_front(arg, p + 0x7c, p);
   if (!p[0x1c])
   {
     *(int *)(p + 0x10) |= 0x40;

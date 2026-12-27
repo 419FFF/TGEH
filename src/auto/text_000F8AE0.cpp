@@ -182,7 +182,7 @@ int func_00103320(...);
 int func_000291F0(...);
 int func_000F8F40(...);
 int func_0011C3E0(...);
-int func_0011C3B0(...);
+int list_push_front(...);
 int func_0009D780(...);
 int func_0009D640(...);
 char name[256];
@@ -201,14 +201,14 @@ else if(type==4 || type==0x34) owner=func_000291F0(p);
 else owner=func_000F8F40(*(int*)(p+0x2c));
 func_0011C3E0(p);
 if(owner) {
- if(*(unsigned char*)(*(int*)(p+0x2c)+0x20)&1) func_0011C3B0(owner+0x2d0,p,p);
+ if(*(unsigned char*)(*(int*)(p+0x2c)+0x20)&1) list_push_front(owner+0x2d0,p,p);
  else {
  type=*(char*)(p+0x13);
- if(type==4 || type==0x34) func_0011C3B0(owner+0x2a0,p,p);
- else if(type==8) func_0011C3B0(owner+0x2c4,p,p);
- else if(*(char*)(p+0x15)!=0 && *(char*)(p+0x15)!=1) func_0011C3B0(owner+0x294,p,p);
- else if(*(char*)(p+0x14)) func_0011C3B0(owner+0x2b8,p,p);
- else func_0011C3B0(owner+0x2ac,p,p);
+ if(type==4 || type==0x34) list_push_front(owner+0x2a0,p,p);
+ else if(type==8) list_push_front(owner+0x2c4,p,p);
+ else if(*(char*)(p+0x15)!=0 && *(char*)(p+0x15)!=1) list_push_front(owner+0x294,p,p);
+ else if(*(char*)(p+0x14)) list_push_front(owner+0x2b8,p,p);
+ else list_push_front(owner+0x2ac,p,p);
  }
  if(*(char*)(p+0x13)==0x2a) {
  unsigned i=0; int *q=(int*)(owner+0x2dc);
@@ -223,7 +223,7 @@ if(owner) {
  if(flags&8) { if(*(char*)(owner+0x284)) func_0009D780(p); }
  else if(!*(char*)(owner+0x284)) func_0009D640(p);
  }
-} else if(p!=D_00308158) func_0011C3B0(D_00308158,p,p);
+} else if(p!=D_00308158) list_push_front(D_00308158,p,p);
 }
 
 undefined4 func_000F91D0(undefined4 param_1)

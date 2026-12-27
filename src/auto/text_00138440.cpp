@@ -423,14 +423,14 @@ extern void __stdcall MmFreeContiguousMemory(void*);
 void _func_00131D10(void*);
 void _func_00116FB0(void*);
 void _func_0011C3E0(void*);
-void _func_0011C3B0(int*,void*,void*);
+void list_push_front(int*,void*,void*);
 int *v;
 if(!*(int*)((char*)p+0x90))return;
 void*q=*(void**)((char*)p+0x9c);
 if(q){(*(void(__stdcall**)(void*))(*(char**)q+4))(q);*(void**)((char*)p+0x9c)=0;v=(int*)((char*)p+0xa0);for(int i=0;i<3;i++){MmFreeContiguousMemory((void*)*v);*v++=0;}}
 if(*(void**)((char*)p+0x94)){_func_00131D10(*(void**)((char*)p+0x94));*(void**)((char*)p+0x94)=0;}
 if(*(void**)((char*)p+0xc)){_func_00116FB0(*(void**)((char*)p+0xc));*(void**)((char*)p+0xc)=0;}
-_func_0011C3E0(p);_func_0011C3B0(&_D_00332AC0,p,p);*(int*)((char*)p+0x90)=0;
+_func_0011C3E0(p);list_push_front(&_D_00332AC0,p,p);*(int*)((char*)p+0x90)=0;
 }
 
 #pragma optimize("g", on)
@@ -467,13 +467,13 @@ void func_001392D0(void) {
 #pragma intrinsic(strcpy)
 void *_func_001392E0(char *s,int a,unsigned short b) {
 void *_func_00116A90(int,int,int); int _func_00131C80(char*,int); void _func_00116FB0(void*);
-void _func_0011C3B0(void*,void*,void*); int __stdcall _func_00109C1F(int);
+void list_push_front(void*,void*,void*); int __stdcall _func_00109C1F(int);
 extern char _D_00332AE0; extern int _D_00332ACC;
 char*p=(char*)_func_00116A90(0xd0,0x20,1);
 strcpy(p+0x10,s);
 *(int*)(p+0x90)=1;int h=_func_00131C80(p+0x10,0);*(int*)(p+0x94)=h;
 if(!h){_func_00116FB0(p);return 0;}
-*(unsigned short*)(p+0xb8)=b;*(unsigned int*)(p+0xbc)=0x3f800000;_func_0011C3B0(&_D_00332AE0,p,p);_func_00109C1F(_D_00332ACC);return p;
+*(unsigned short*)(p+0xb8)=b;*(unsigned int*)(p+0xbc)=0x3f800000;list_push_front(&_D_00332AE0,p,p);_func_00109C1F(_D_00332ACC);return p;
 }
 void _func_00139370(void *p) {
 extern int _D_00332AD8;
@@ -767,7 +767,7 @@ void func_00139B80(char *p)
   void func_0013AF50(int);
   void func_0013AF70(int);
   void func_0011C3E0(void *);
-  void func_0011C3B0(void *, void *, void *);
+  void list_push_front(void *, void *, void *);
   int func_00131C80(char *, int);
   void __stdcall func_00109C1F(int);
   int __stdcall _func_00109C1F(int);
@@ -779,7 +779,7 @@ void func_00139B80(char *p)
     *(int *)(p + 0x90) = 1;
     *(int *)(p + 0x94) = func_00131C80(p + 0x10, 0);
     func_0011C3E0(p);
-    func_0011C3B0(&D_00332AE0, p, p);
+    list_push_front(&D_00332AE0, p, p);
     _func_00109C1F(D_00332ACC);
     break;
   case 1:

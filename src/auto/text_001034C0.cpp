@@ -15,7 +15,7 @@ void _func_001034C0(int* sound, int queued)
     extern char D_00324BF4, D_00324BDC;
     extern char (*D_00324EA8)(int*);
     extern float float_0_0, float_1_0, D_00324D30, D_001D6C2C;
-    void _func_0011C3B0(...);
+    void list_push_front(...);
     void _func_00101990(int*, int, bool);
     float _func_00131760();
     void _func_00103350(int*);
@@ -59,7 +59,7 @@ void _func_001034C0(int* sound, int queued)
         *flags &= ~2;
         sound[0x2a] = zero;
         sound[0x38] = D_00324D2C;
-        _func_0011C3B0(&D_00324BF4, sound + 0x22, sound);
+        list_push_front(&D_00324BF4, sound + 0x22, sound);
         D_00324EA4 += 1;
         return;
     }
@@ -170,7 +170,7 @@ void _func_001034C0(int* sound, int queued)
     _func_00102020(sound, 1, sound[0x25]);
     _func_00102070(sound, 1, *(float*)(sound + 0x26) * *(float*)(sound + 0x2c) * *(float*)(sound + 0x27));
     _func_00128A80(sound[0x2e], 0, one);
-    _func_0011C3B0(&D_00324BDC, sound + 0x22, sound);
+    list_push_front(&D_00324BDC, sound + 0x22, sound);
 }
 
 void func_00103960(int param_1, undefined4 param_2, undefined4 param_3)

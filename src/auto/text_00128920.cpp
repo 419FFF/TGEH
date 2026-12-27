@@ -102,7 +102,7 @@ void func_00128A80(int param_1, char param_2)
   int func_0013AC20(...);
   int func_0013AA30(...);
   int func_0011C3E0(...);
-  int func_0011C3B0(...);
+  int list_push_front(...);
   int uVar2;
   __declspec(align(16)) char local_50[64];
   if (*(int *)(param_1 + 0xec) != 0) {
@@ -132,7 +132,7 @@ void func_00128A80(int param_1, char param_2)
     func_0013AC20(*(int *)(param_1 + 0xf0), *(int *)(param_1 + 0x104));
     func_0013AA30(*(int *)(param_1 + 0xf0), param_2 != 0);
     func_0011C3E0(param_1 + 0xe0);
-    func_0011C3B0(&D_00331AF4, param_1 + 0xe0, param_1);
+    list_push_front(&D_00331AF4, param_1 + 0xe0, param_1);
   }
 }
 
@@ -143,13 +143,13 @@ void func_00128C00(int param_1)
   extern int D_00331AE0;
   int func_0013ADF0(...);
   int func_0011C3E0(...);
-  int func_0011C3B0(...);
+  int list_push_front(...);
   if (*(int *)(param_1 + 0xf0) != 0) {
     func_0013ADF0(*(int *)(param_1 + 0xf0));
     *(int *)(param_1 + 0xf0) = 0;
   }
   func_0011C3E0(param_1 + 0xe0);
-  func_0011C3B0(&D_00331AE0, param_1 + 0xe0, param_1);
+  list_push_front(&D_00331AE0, param_1 + 0xe0, param_1);
 }
 
 int func_00128C50(int *obj)
@@ -178,7 +178,7 @@ void func_00128C90(char *obj)
     int func_001289C0(...);
     int func_0013ADF0(...);
     int func_0011C3E0(...);
-    int func_0011C3B0(...);
+    int list_push_front(...);
     char *self = obj;
     int *node;
     int *next;
@@ -207,7 +207,7 @@ void func_00128C90(char *obj)
             *(int *)(e + 0xf0) = 0;
         }
         func_0011C3E0(e + 0xe0);
-        func_0011C3B0(&D_00331AE0, e + 0xe0, e);
+        list_push_front(&D_00331AE0, e + 0xe0, e);
     }
 }
 
@@ -227,7 +227,7 @@ void func_00128DB0(int a0) {
 void _func_00128DC0(int a)
 {
   extern int D_00331AE0;
-  int _func_0013ADF0(...);int _func_0011C3E0(...);int _func_0011C3B0(...);int _func_0011B990(...);int _func_0011BAE0(...);
+  int _func_0013ADF0(...);int _func_0011C3E0(...);int list_push_front(...);int _func_0011B990(...);int _func_0011BAE0(...);
   int e;
   if (*(int *)(a + 0xf0) != 0) {
     _func_0013ADF0(*(int *)(a + 0xf0));
@@ -235,7 +235,7 @@ void _func_00128DC0(int a)
   }
   e = a + 0xe0;
   _func_0011C3E0(e);
-  _func_0011C3B0(&D_00331AE0, e, a);
+  list_push_front(&D_00331AE0, e, a);
   if (*(int *)(a + 0xf0) != 0) {
     _func_0013ADF0(*(int *)(a + 0xf0));
     *(int *)(a + 0xf0) = 0;

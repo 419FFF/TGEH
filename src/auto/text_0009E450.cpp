@@ -74,7 +74,7 @@ void func_00110550(int, int, int);
 void func_0010FB70(int, int, int);
 void func_0012FE20(float*, float, float, float);
 void func_0011C3E0(char*);
-void func_0011C3B0(unsigned, char*, char*);
+void list_push_front(unsigned, char*, char*);
 void func_00088520(char*);
 void func_0012E750(char*);
 void func_0009BF40(char*);
@@ -290,7 +290,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
     char* sub = (char*)func_0009E450((unsigned int)obj, f->child[i].key, buf, (int)&f->child[i], flags & ~1u);
     if (sub) {
       func_0011C3E0(sub);
-      func_0011C3B0(D_00308158, sub, sub);
+      list_push_front(D_00308158, sub, sub);
       int parent;
       int t;
       if (obj == (char*)D_00308158 && *f->child[i].str != 0 && (t = func_000F91D0(f->child[i].str)) != 0)

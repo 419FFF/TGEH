@@ -23,7 +23,7 @@ int load_key_value_file(int name)
     int func_00117130(...);
     int func_00116E50(...);
     int func_00116FB0(...);
-    int func_0011C3B0(...);
+    int list_push_front(...);
     char line[0x1000];
     char key[0x1000];
     char val[0x1000];
@@ -93,6 +93,6 @@ int load_key_value_file(int name)
         res->vals[i] = res->valData + vo;
         vo += strlen(res->vals[i]) + 1;
     }
-    func_0011C3B0(&g_key_value_list, res, res);
+    list_push_front(&g_key_value_list, res, res);
     return (int)res;
 }

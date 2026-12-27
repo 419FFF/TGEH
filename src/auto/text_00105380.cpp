@@ -43,7 +43,7 @@ extern "C" unsigned int __cdecl strlen(const char *);
 char *string_pool_add(unsigned int *pool, const char *s)
 {
   int func_00116A90(...);
-  int func_0011C3B0(...);
+  int list_push_front(...);
   unsigned int len = strlen(s) + 1;
   int b;
   int *n;
@@ -53,7 +53,7 @@ char *string_pool_add(unsigned int *pool, const char *s)
       goto found;
   }
   b = func_00116A90(0x14, 1, 1);
-  func_0011C3B0(&pool[1], b, b);
+  list_push_front(&pool[1], b, b);
   *(int *)(b + 0x10) = func_00116A90(pool[0], 1, 1);
   *(int *)(b + 0xc) = 0;
 found:

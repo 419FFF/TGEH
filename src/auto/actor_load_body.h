@@ -9,7 +9,7 @@
   void func_0009DFB0(ObjDesc*, unsigned int); char* func_00019480(ObjDesc*); void func_000F7AC0(int, ObjDesc*);
   extern char D_001D2BD8[], D_001D2BC4[], D_001D74A4[]; void func_00110060(int, float*); void func_001105E0(int, float*, int); void func_00110000(int);
   void func_0012FE20(float*, float, float, float);
-  void func_0011C3E0(char*); void func_0011C3B0(unsigned, char*, char*); void func_00110550(int, int, int); extern int D_00328200;
+  void func_0011C3E0(char*); void list_push_front(unsigned, char*, char*); void func_00110550(int, int, int); extern int D_00328200;
   void func_0010FB70(int, int, int); void func_00088520(char*); void func_0012E750(char*); void func_0009BF40(char*);
 #if V & 32
   char* obj;
@@ -321,7 +321,7 @@ created:
     char* sub = (char*)func_0009E450((unsigned int)obj, C.key, buf, (int)&C, flags & ~1u);
     if (sub) {
       func_0011C3E0(sub);
-      func_0011C3B0(D_00308158, sub, sub);
+      list_push_front(D_00308158, sub, sub);
       int parent;
       int t;
 #if V & 512

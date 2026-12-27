@@ -183,7 +183,7 @@ void func_0010FB70(int a0, int a1, int a2) {
 void *memcpy(void *,const void *,unsigned int);
 void func_0010FBA0(int p, int value)
 {
- int func_00116A90(...),func_0011C3B0(...),func_0011C3E0(...),func_00116FB0(...);
+ int func_00116A90(...),list_push_front(...),func_0011C3E0(...),func_00116FB0(...);
  extern int *D_00326128;
  int obj=*(int *)(p+0x2c);
  if(!obj) return;
@@ -205,7 +205,7 @@ void func_0010FBA0(int p, int value)
  *(int *)(obj+0x10)=value;
  {
   int h=func_00116A90(0xc,1,1);
-  func_0011C3B0(&D_00326128,h,p);
+  list_push_front(&D_00326128,h,p);
  }
 }
 

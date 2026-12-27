@@ -60,7 +60,7 @@ void func_000FA750(int param_1)
   struct Thread { int pad0[4]; Script *script; char waiting; char pad15[3]; unsigned int pc; int pad1C[0x130]; int f4dc; int f4e0; Thread *parent; };
   extern int D_00324B80;
   extern char D_00324B74;
-  int func_00063BC0(...), func_0011C3E0(...), func_0011C3B0(...);
+  int func_00063BC0(...), func_0011C3E0(...), list_push_front(...);
   int func_000FA350(...);
   Arg_000FA750 args[8];
   Slot_000FA750 slots[8];
@@ -83,7 +83,7 @@ void func_000FA750(int param_1)
   if (thread->pc >= thread->script->count) {
     if (thread->parent) thread->parent->waiting--;
     func_0011C3E0(thread);
-    func_0011C3B0(&D_00324B74, thread, thread);
+    list_push_front(&D_00324B74, thread, thread);
   }
 }
 

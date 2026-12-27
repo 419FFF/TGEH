@@ -371,7 +371,7 @@ int func_00020F20(char *name)
   int func_000EBB10(...);
   int func_00110170(...);
   int func_00110330(...);
-  int func_0011C3B0(...);
+  int list_push_front(...);
   int stricmp_ci(...);
   int *node;
   int obj;
@@ -407,7 +407,7 @@ int func_00020F20(char *name)
     func_00110330(*slot, 0);
   }
   func_00131990(&D_001D29C7);
-  func_0011C3B0(&D_002EB5CC, obj, obj);
+  list_push_front(&D_002EB5CC, obj, obj);
   return obj;
 }
 void _func_00020D20(void *);

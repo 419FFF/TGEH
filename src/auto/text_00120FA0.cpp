@@ -651,10 +651,10 @@ int _func_001226D0(const char *name)
 {
   extern int D_0032F75C;
   int func_00116A90(int, int, int);
-  int func_0011C3B0(...);
+  int list_push_front(...);
   int i;
   i = func_00116A90(0x60, 1, 1);
-  func_0011C3B0(&D_0032F75C, i, i);
+  list_push_front(&D_0032F75C, i, i);
   strcpy((char *)(i + 0xc), name);
   *(int *)(i + 0x4c) = 0;
   return i;
@@ -723,7 +723,7 @@ void func_00122940(void)
   extern char D_001DF66C[];
   int func_0013B320(int);
   int func_00116A90(int, int, int);
-  int func_0011C3B0(...);
+  int list_push_front(...);
   void func_00122780(int);
   int i;
   D_0032F904 = func_0013B320(0x47c35000);
@@ -732,7 +732,7 @@ void func_00122940(void)
   D_0032F75C = 0;
   D_0032F760 = 0;
   i = func_00116A90(0x60, 1, 1);
-  func_0011C3B0(&D_0032F75C, i, i);
+  list_push_front(&D_0032F75C, i, i);
   strcpy((char *)(i + 0xc), D_001DF66C);
   *(int *)(i + 0x4c) = 0;
   D_0032F758 = i;

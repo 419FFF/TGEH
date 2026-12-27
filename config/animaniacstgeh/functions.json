@@ -562246,6 +562246,7 @@
   "func_0011B080": "ui_tree_init",
   "func_0011B4F0": "stricmp_ci",
   "func_0011B530": "strnicmp_ci",
+  "func_0011C3B0": "list_push_front",
   "func_0011DF50": "particle_emitter_update",
   "func_0011F890": "light_create",
   "func_001229B0": "camera_create",

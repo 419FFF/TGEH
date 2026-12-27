@@ -71,7 +71,7 @@ int func_001292B0(int *list, int arg)
     float func_001290F0(int, int);
     int func_00129240(int, int);
     int func_00129180(int, int);
-    int func_0011C3B0(int, int, int);
+    int list_push_front(int, int, int);
     int func_00116A90(int, int, int);
     int count = 0;
     int node = *list;
@@ -108,7 +108,7 @@ int func_001292B0(int *list, int arg)
             node = a;
         }
         m = func_00116A90(0xc, 1, 1);
-        func_0011C3B0(arg, m, node);
+        list_push_front(arg, m, node);
         count++;
         node = *list;
     }

@@ -173,12 +173,12 @@ void func_0011B5C0(char *name, int a, int b)
 {
     extern char D_003268DC;
     int func_00116A90(...);
-    int func_0011C3B0(...);
+    int list_push_front(...);
     char *p = (char *)func_00116A90(0xc1c, 1, 1);
     strcpy(p + 0xc, name);
     *(int *)(p + 0x10) = a;
     *(int *)(p + 0x14) = b;
-    func_0011C3B0(&D_003268DC, p, p);
+    list_push_front(&D_003268DC, p, p);
 }
 
 #pragma optimize("", on)
@@ -289,7 +289,7 @@ extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strlen)
 int func_0011B820(char *param_1)
 {
-  int func_0011B690(...), func_0011B700(...), func_0011C3E0(...), func_00116A90(...), func_0011C3B0(...), func_0012B1A0(...), func_0013B280(...);
+  int func_0011B690(...), func_0011B700(...), func_0011C3E0(...), func_00116A90(...), list_push_front(...), func_0012B1A0(...), func_0013B280(...);
   char *func_0013B1E0(...);
   void func_0013AF50(int);
   void func_0013AF70(int);
@@ -332,7 +332,7 @@ int func_0011B820(char *param_1)
       *(int *)(p + 0x30) = 0;
     }
     h = func_0012B1A0(param_1);
-    func_0011C3B0(iVar3 + 0x1c + ((h >> 8) + (h >> 0x10) + h + (h >> 0x18) & 0xff) * 0xc, p, p);
+    list_push_front(iVar3 + 0x1c + ((h >> 8) + (h >> 0x10) + h + (h >> 0x18) & 0xff) * 0xc, p, p);
     *(int *)(p + 0x24) = 0;
     p[0x18] = 3;
     func_0013B280(D_003278A0, 1);
@@ -443,7 +443,7 @@ void func_0011BB00(char* s)
 
 void _func_0011BC10(int p, char arg)
 {
- int _func_0011B690(...); int _func_0013AF50(...); int _func_0013AF70(...); int _func_0011C3B0(...);
+ int _func_0011B690(...); int _func_0013AF50(...); int _func_0013AF70(...); int list_push_front(...);
  extern int _D_003278A8; extern char _D_003268F0;
  _func_0011B690(*(int *)(p+0x1c)); _func_0013AF50(_D_003278A8);
  switch(*(unsigned char *)(p+0x18)) {
@@ -455,7 +455,7 @@ void _func_0011BC10(int p, char arg)
    ++*(short *)(p+0x2c);
    if(*(short *)(p+0x2c)==*(short *)(p+0x28)) {
     *(char *)(p+0x18)=4; *(char *)(p+0x19)=arg;
-    _func_0011C3B0(&_D_003268F0,p+0xc,p);
+    list_push_front(&_D_003268F0,p+0xc,p);
    }
    break;
  }

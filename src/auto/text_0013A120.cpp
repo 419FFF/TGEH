@@ -15,7 +15,7 @@ int _func_00139F00(...);
 int _func_00126180(...);
 int _func_00116A90(...);
 int _func_0012E760(...);
-int _func_0011C3B0(...);
+int list_push_front(...);
 int _func_00116FB0(...);
 static int _D_00334C98;
 extern int _D_00334C8C;
@@ -364,7 +364,7 @@ int __stdcall func_001AF9A1(int);
 int func_0013AF50(int);
 int func_0013A960(int);
 int func_0011C3E0(int);
-int func_0011C3B0(int,int,int);
+int list_push_front(int,int,int);
 int func_0013AF70(int);
 int func_0013A470(int);
 extern int D_00334C98;
@@ -383,7 +383,7 @@ void func_0013AA30(int p, int arg) {
         *(int *)(p + 0x10) = -1;
         func_0013A960(p);
         func_0011C3E0(p);
-        func_0011C3B0((int)&D_00332B00, p, p);
+        list_push_front((int)&D_00332B00, p, p);
         *(char *)(p + 0x1e) = 1;
         func_0013AF70(_D_00334C98);
     }
@@ -415,7 +415,7 @@ void func_0013AB30(int p)
     func_0013AF50(D_00334C98);
     func_0013A470(p);
     func_0011C3E0(p);
-    func_0011C3B0((int)&D_00334C8C, p, p);
+    list_push_front((int)&D_00334C8C, p, p);
     obj->pad1e = 0;
     obj->f14 = 0;
     func_0013AF70(D_00334C98);

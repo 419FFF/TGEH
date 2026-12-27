@@ -5,7 +5,7 @@ struct BlendOut { int ofs[8]; float w[8]; unsigned int n; };
 void _func_00011CB0(float *, float *); void _func_0012FA20(float *, float *, float, float *, float);
 float _func_00131210(int); float _func_00131290(float, float, float); int *_func_0011BDD0(int, int);
 void _func_00116490(int, int, float *); void _func_0013AF50(int); void _func_0013AF70(int);
-void _func_0011C3E0(int); void _func_0011C3B0(int, int, int);
+void _func_0011C3E0(int); void list_push_front(int, int, int);
 void anim_blend_skin_matrices(int, int, int, float *, float *, int, int, float *, int);
 static int D_00329238; static float D_00329234; static float g_time; static int D_0032615C; static int D_00326164; static int D_00326178[3];
 struct Pose;
@@ -58,8 +58,8 @@ AnimClip *_func_0011BDD0(AnimHandle *, int);
 void _func_00116490(Anim *, int, FramePair *);
 void _func_0011C3E0(PoseLink *);
 void _func_0011C3E0(Pose *);
-void _func_0011C3B0(PoseList *, PoseLink *, Pose *);
-void _func_0011C3B0(int *, Pose *, Pose *);
+void list_push_front(PoseList *, PoseLink *, Pose *);
+void list_push_front(int *, Pose *, Pose *);
 void anim_blend_skin_matrices(Skeleton *, int, int, int *, FramePair *, float, char *, float (*)[16], int);
 
 static __forceinline Pose *FindClipPose(AnimClip *clip, int frame)
@@ -93,7 +93,7 @@ static __forceinline Pose *NewClipPose(AnimClip *clip, int frame, float time)
     pose->anim = 0;
     pose->frame = frame;
     pose->time = time;
-    _func_0011C3B0(&clip->poses, &pose->clipLink, pose);
+    list_push_front(&clip->poses, &pose->clipLink, pose);
     return pose;
 }
 
@@ -108,7 +108,7 @@ static __forceinline Pose *NewAnimPose(Anim *anim, int frame, float time)
     pose->clip = 0;
     pose->frame = frame;
     pose->time = time;
-    _func_0011C3B0(&anim->poses, &pose->animLink, pose);
+    list_push_front(&anim->poses, &pose->animLink, pose);
     return pose;
 }
 
@@ -130,7 +130,7 @@ static __forceinline int GetPose(Skeleton *skel, Anim *anim, AnimClip *clip, con
         _func_0013AF50(D_0032615C);
     }
     _func_0011C3E0(pose);
-    _func_0011C3B0(D_00326178, pose, pose);
+    list_push_front(D_00326178, pose, pose);
     return pose->buffer;
 }
 
@@ -152,7 +152,7 @@ static __forceinline Pose *UsePose(Skeleton *skel, Anim *anim, AnimClip *clip, c
         _func_0013AF50(D_0032615C);
     }
     _func_0011C3E0(pose);
-    _func_0011C3B0(D_00326178, pose, pose);
+    list_push_front(D_00326178, pose, pose);
     return pose;
 }
 
@@ -182,7 +182,7 @@ found:
         _func_0013AF50(D_0032615C);
     }
     _func_0011C3E0(pose);
-    _func_0011C3B0(D_00326178, pose, pose);
+    list_push_front(D_00326178, pose, pose);
     return pose;
 }
 
@@ -216,7 +216,7 @@ static __forceinline int GetPose(Skeleton *skel, Anim *anim, AnimClip *clip, con
         _func_0013AF50(D_0032615C);
     }
     _func_0011C3E0(pose);
-    _func_0011C3B0(D_00326178, pose, pose);
+    list_push_front(D_00326178, pose, pose);
     return pose->buffer;
 }
 

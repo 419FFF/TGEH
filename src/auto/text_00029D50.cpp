@@ -98,7 +98,7 @@ extern char D_001D2E2C;
 int func_00116A90(...);
 int func_00131990(...);
 extern char D_001D29C7;
-int func_0011C3B0(...);
+int list_push_front(...);
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 int func_00029F00(char *name, unsigned short count)
@@ -111,7 +111,7 @@ int func_00029F00(char *name, unsigned short count)
   int func_000EBB10(...);
   int func_00110170(...);
   int func_00110330(...);
-  int func_0011C3B0(...);
+  int list_push_front(...);
   int stricmp_ci(...);
   int *node;
   int obj;
@@ -148,7 +148,7 @@ int func_00029F00(char *name, unsigned short count)
     func_00110330(*slot, 0);
   }
   func_00131990(&D_001D29C7);
-  func_0011C3B0(&D_002ED3EC, obj, obj);
+  list_push_front(&D_002ED3EC, obj, obj);
   return obj;
 }
 void func_0002A0C0(int param_1)

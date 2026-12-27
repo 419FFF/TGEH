@@ -39,7 +39,7 @@ int func_001298E0(int src_data, int quad_data, unsigned int vert_count, unsigned
     };
     int func_00116A90(...);
     int func_00116FB0(...);
-    int func_0011C3B0(...);
+    int list_push_front(...);
     int func_0011C3E0(...);
     int func_001292B0(...);
     int func_00129750(...);
@@ -72,7 +72,7 @@ int func_001298E0(int src_data, int quad_data, unsigned int vert_count, unsigned
         *(short *)(node + 0x68) = 1;
         func_00128EE0(tree, node);
         int link = func_00116A90(0xc, 1, 1);
-        func_0011C3B0(&lists[0], link, node);
+        list_push_front(&lists[0], link, node);
     }
     int done;
     do {

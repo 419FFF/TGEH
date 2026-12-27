@@ -208,7 +208,7 @@ void func_00115B10(unsigned int param_1)
   int func_00125BC0(...), func_00125D20(...);
   int func_00113400(...), func_00113430(...), func_00113780(...), func_001137C0(...), func_001073F0(...), func_001137E0(...), func_00113800(...), func_00113850(...), func_00113D30(...);
   int func_001139B0(...), func_001139E0(...), func_00113AB0(...), func_00113B10(...), func_00113B20(...), func_00113C70(...), func_00113CA0(...), func_00113CB0(...), func_00113CC0(...);
-  int func_00116A90(...), func_0011C3B0(...), func_0013AF00(...);
+  int func_00116A90(...), list_push_front(...), func_0013AF00(...);
   int uVar1, iVar2;
   unsigned int i;
   int loc[6];
@@ -251,7 +251,7 @@ void func_00115B10(unsigned int param_1)
     for (i = 0; i < param_1; i++) {
         iVar2 = func_00116A90(0x38, 1, 1);
         *(int *)(iVar2 + 0x2c) = i * 0xc00 + D_00326170;
-        func_0011C3B0(&D_00326178, iVar2, iVar2);
+        list_push_front(&D_00326178, iVar2, iVar2);
     }
     D_0032615C = func_0013AF00();
   }
@@ -293,12 +293,12 @@ void func_00115DE0(undefined2 param_1, undefined4 param_2)
 int func_00115E10(int param_1, undefined4 param_2)
 {
   int func_00116A90(...);
-  extern void func_0011C3B0(...);
+  extern void list_push_front(...);
   int iVar1;
   
   iVar1 = func_00116A90(param_2,1,1);
   *(int *)(iVar1 + 0xc) = param_1;
-  func_0011C3B0(*(undefined4 *)(param_1 + 0x14),iVar1,iVar1);
+  list_push_front(*(undefined4 *)(param_1 + 0x14),iVar1,iVar1);
   return iVar1;
 }
 
@@ -339,7 +339,7 @@ void func_00115EB0(int param_1, undefined4 param_2, undefined *param_3, undefine
   extern undefined D_00326194;
   extern undefined4 g_time;
   int func_0011C3E0(...);
-  int func_0011C3B0(...);
+  int list_push_front(...);
   undefined2 uVar1;
   
   *(undefined4 *)(param_1 + 0x10) = param_2;
@@ -361,7 +361,7 @@ void func_00115EB0(int param_1, undefined4 param_2, undefined *param_3, undefine
   *(undefined4 *)(param_1 + 0x28) = g_time;
   *(undefined4 *)(param_1 + 0x2c) = param_6;
   func_0011C3E0(param_1);
-  func_0011C3B0(*(int *)(param_1 + 0xc) + 4,param_1,param_1);
+  list_push_front(*(int *)(param_1 + 0xc) + 4,param_1,param_1);
   return;
 }
 
@@ -409,12 +409,12 @@ void func_00115FC0(int param_1, float param_2)
 }
 
 extern "C" void* func_00116A90(unsigned int,int,int);
-extern "C" void func_0011C3B0(void*,void*,void*);
-void* _func_00116070(unsigned short id, unsigned int size) { unsigned char* p=(unsigned char*)func_00116A90(size,1,1); *(unsigned short*)p=id; *(void**)(p+4)=p+0x10; *(void**)(p+0x14)=p+4; *(void**)(p+0x28)=p; func_0011C3B0(p+4,p+0x1c,p+0x1c); return p; }
+extern "C" void list_push_front(void*,void*,void*);
+void* _func_00116070(unsigned short id, unsigned int size) { unsigned char* p=(unsigned char*)func_00116A90(size,1,1); *(unsigned short*)p=id; *(void**)(p+4)=p+0x10; *(void**)(p+0x14)=p+4; *(void**)(p+0x28)=p; list_push_front(p+4,p+0x1c,p+0x1c); return p; }
 
 extern "C" void func_00116FB0(void*);
 extern "C" void func_0011C3E0(void*);
-extern "C" void func_0011C3B0(void*, void*, void*);
+extern "C" void list_push_front(void*, void*, void*);
 extern "C" void* func_00116A90(unsigned int, int, int);
 extern void* _D_0032619C[];
 extern void* _D_00326198[];

@@ -47,7 +47,7 @@ extern "C" double __cdecl fmod(double, double);
 float func_00131760(void) { extern unsigned int func_00131310(void); extern float float_1_0; unsigned int u=func_00131310(); u=(u&0x7fffff)|0x3f800000; return *(float*)&u-float_1_0; }
 
 void func_00131780(int arg0, char *arg1) {
-    extern int func_00148220(int); extern int func_00116A90(int,int,int); extern int func_0011C3B0(int,int,int); extern char D_00331B64;
+    extern int func_00148220(int); extern int func_00116A90(int,int,int); extern int list_push_front(int,int,int); extern char D_00331B64;
     int value = func_00148220(arg0);
     int obj = func_00116A90(0x90, 1, 1);
     char *s = arg1;
@@ -55,7 +55,7 @@ void func_00131780(int arg0, char *arg1) {
     char c;
     do { c = *s; *d = c; s++; d++; } while (c);
     *(int *)(obj + 0x8c) = value;
-    func_0011C3B0((int)&D_00331B64, obj, obj);
+    list_push_front((int)&D_00331B64, obj, obj);
 }
 
 #pragma optimize("t", on)
@@ -83,7 +83,7 @@ int *_func_00131850(void *name)
   extern int _func_0013F294(...);
   extern int _func_001486F0(...);
   extern void _func_0011C3E0(int);
-  extern void _func_0011C3B0(...);
+  extern void list_push_front(...);
   int *result = 0;
   int *node;
   for (node = D_00331B64; node; node = (int *) (*node))
@@ -93,7 +93,7 @@ int *_func_00131850(void *name)
     if (len > -1 && _func_0013F294(name, s, len) == 0 && (char) _func_001486F0(node[0x23], name))
     {
       _func_0011C3E0((int) node);
-      _func_0011C3B0(&D_00331B64, node, node);
+      list_push_front(&D_00331B64, node, node);
       result = node;
       break;
     }

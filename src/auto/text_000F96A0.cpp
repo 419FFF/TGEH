@@ -112,7 +112,7 @@ void func_000F97A0(int param_1, int *param_2)
 void _func_000F9910(void)
 {
     int func_00116A90(...);
-    int func_0011C3B0(...);
+    int list_push_front(...);
     int func_00117100(...);
     int func_00117130(...);
     int func_00125BC0(...);
@@ -143,7 +143,7 @@ void _func_000F9910(void)
     D_00324B80 = (char *)func_00116A90(0x1f8, 1, 1);
     off = 0;
     do {
-        func_0011C3B0(&D_00324B74, D_00324B64 + off, D_00324B64 + off);
+        list_push_front(&D_00324B74, D_00324B64 + off, D_00324B64 + off);
         off += 0x4e8;
     } while (off < (unsigned int)&D_0000F550);
     D_00324B84 = 7;
@@ -184,9 +184,9 @@ void _func_000F9910(void)
     func_00125D90(a);
 }
 
-int func_000F9BB0(int a,int b){extern int D_00324B74,D_00324B68;int func_0011C3E0(...);int func_0011C3B0(...);int p=D_00324B74;func_0011C3E0(p);for(int i=0;i<0x13a;i++)((int*)p)[i]=0;*(int*)(p+0xc)=a;*(int*)(p+0x18)=0;*(char*)(p+0x15)=0;*(int*)(p+0x10)=b;func_0011C3B0(&D_00324B68,p,p);return p;}
+int func_000F9BB0(int a,int b){extern int D_00324B74,D_00324B68;int func_0011C3E0(...);int list_push_front(...);int p=D_00324B74;func_0011C3E0(p);for(int i=0;i<0x13a;i++)((int*)p)[i]=0;*(int*)(p+0xc)=a;*(int*)(p+0x18)=0;*(char*)(p+0x15)=0;*(int*)(p+0x10)=b;list_push_front(&D_00324B68,p,p);return p;}
 
-int func_000F9C00(int a,int b){extern int D_00324B74,D_00324B68;int func_0009C510(...);int find_object_by_name(...);int func_0009CAA0(...);int func_0011C3E0(...);int func_0011C3B0(...);char x[128],y[128];func_0009C510(b,x,y);if(!a)a=find_object_by_name(x);int z=func_0009CAA0(a,y);if(z){int p=D_00324B74;func_0011C3E0(p);for(int i=0;i<0x13a;i++)((int*)p)[i]=0;*(int*)(p+0xc)=a;*(int*)(p+0x18)=0;*(char*)(p+0x15)=0;*(int*)(p+0x10)=z;func_0011C3B0(&D_00324B68,p,p);return p;}return 0;}
+int func_000F9C00(int a,int b){extern int D_00324B74,D_00324B68;int func_0009C510(...);int find_object_by_name(...);int func_0009CAA0(...);int func_0011C3E0(...);int list_push_front(...);char x[128],y[128];func_0009C510(b,x,y);if(!a)a=find_object_by_name(x);int z=func_0009CAA0(a,y);if(z){int p=D_00324B74;func_0011C3E0(p);for(int i=0;i<0x13a;i++)((int*)p)[i]=0;*(int*)(p+0xc)=a;*(int*)(p+0x18)=0;*(char*)(p+0x15)=0;*(int*)(p+0x10)=z;list_push_front(&D_00324B68,p,p);return p;}return 0;}
 
 unsigned int func_000F9CA0(int a,int value){extern int D_00324B84,D_00324B80;int stricmp_ci(...);unsigned int i=0;for(;i<(unsigned int)D_00324B84;i++){if(!stricmp_ci(D_00324B80+i*0x48,a)){*(int *)(D_00324B80+0x20+i*0x48)=value;return i;}}return 0xffffffff;}
 
@@ -413,8 +413,8 @@ void func_000FA600(void)
  extern int D_00324B68;
  extern int D_00324B74;
  void func_0011C3E0(...);
- void func_0011C3B0(...);
- struct Pool { static __forceinline void move(int value) { func_0011C3E0(value); func_0011C3B0(&D_00324B74, value, value); } };
+ void list_push_front(...);
+ struct Pool { static __forceinline void move(int value) { func_0011C3E0(value); list_push_front(&D_00324B74, value, value); } };
  while (D_00324B68 != 0) Pool::move(D_00324B68);
 }
 
