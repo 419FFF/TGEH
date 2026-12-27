@@ -3,6 +3,9 @@
 #include "ghidra.h"
 
 #pragma optimize("", on)
+// Updates one attached object (0x1f0-byte record at index): aims its basis at
+// the parent's transform, eases its offset toward the target, and writes the
+// resulting matrices back to the two linked nodes.
 static __declspec(noinline) void func_000BB020(int index)
 {
     extern char D_00314374[], D_0031436C[], D_00314398[], D_00314414[], D_00314420[], D_003143AC[], D_00314438[], D_00314418[];
@@ -14,7 +17,7 @@ static __declspec(noinline) void func_000BB020(int index)
     int vec3_cross(float *, float *, float *);
     float func_0012EA60(float *);
     int func_00130590(float *);
-    int o = index * 0x1f0;
+    int off = index * 0x1f0;
     float v[4];
     float up[3];
     __declspec(align(16)) float m[16];
@@ -23,26 +26,26 @@ static __declspec(noinline) void func_000BB020(int index)
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 0.0f;
-    func_000475E0(m, v, D_00314374 + o, -*(float *)(D_0031436C + o), D_00314398 + o);
-    func_001105E0(*(int *)(*(int *)(D_00314414 + o) + 0x2c), m, 0);
+    func_000475E0(m, v, D_00314374 + off, -*(float *)(D_0031436C + off), D_00314398 + off);
+    func_001105E0(*(int *)(*(int *)(D_00314414 + off) + 0x2c), m, 0);
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 0.0f;
-    *(float *)(D_003143AC + o) += (*(float *)(D_0031436C + o) - *(float *)(D_003143AC + o)) * 0.15f;
-    func_00110060(*(int *)(*(int *)(D_00314420 + o) + 0x2c), parent);
-    v[0] = *(float *)(D_00314438 + o);
-    v[1] = *(float *)(D_0031443C + o);
-    v[2] = *(float *)(D_00314440 + o);
+    *(float *)(D_003143AC + off) += (*(float *)(D_0031436C + off) - *(float *)(D_003143AC + off)) * 0.15f;
+    func_00110060(*(int *)(*(int *)(D_00314420 + off) + 0x2c), parent);
+    v[0] = *(float *)(D_00314438 + off);
+    v[1] = *(float *)(D_0031443C + off);
+    v[2] = *(float *)(D_00314440 + off);
     v[0] *= -1.0f;
     v[1] *= -1.0f;
     v[2] *= -1.0f;
     func_0012F120(m);
-    func_0012FCF0(m, *(float *)(D_003143AC + o));
+    func_0012FCF0(m, *(float *)(D_003143AC + off));
     vec3_rotate(v, m);
     vec3_add_to(v, &parent[12]);
     func_0012F120(m);
-    func_0012FCF0(m, *(float *)(D_003143AC + o));
-    float *normal = (float *)(D_00314398 + o);
+    func_0012FCF0(m, *(float *)(D_003143AC + off));
+    float *normal = (float *)(D_00314398 + off);
     m[12] = v[0];
     m[13] = v[1];
     m[14] = v[2];
@@ -57,7 +60,7 @@ static __declspec(noinline) void func_000BB020(int index)
     vec3_cross(&m[8], &m[0], &m[4]);
     func_0012EA60(&m[8]);
     func_00130590(m);
-    func_001105E0(*(int *)(*(int *)(D_00314418 + o) + 0x2c), m, 0);
+    func_001105E0(*(int *)(*(int *)(D_00314418 + off) + 0x2c), m, 0);
 }
 void func_000BB220(int i)
 {
