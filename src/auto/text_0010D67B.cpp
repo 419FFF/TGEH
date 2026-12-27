@@ -244,7 +244,10 @@ extern "C" void _ReadWriteBarrier(void);
 #define BARRIER8 BARRIER4 BARRIER4
 #define BARRIER16 BARRIER8 BARRIER8
 #define BARRIER32 BARRIER16 BARRIER16
-Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned long reserveSize, unsigned long commitSize, void *lock, HeapParameters *parameters)
+// RtlCreateHeap: sets up a heap in the given base (or reserves a new one),
+// fills in its header, free lists and critical section, and returns it.
+// Returns 0 when the arguments can't make a heap.
+Heap * __stdcall func_0010D67B(unsigned long Flags, void *HeapBase, unsigned long ReserveSize, unsigned long CommitSize, void *Lock, HeapParameters *Parameters)
 {
     unsigned long headerSize;
     Heap *heap = 0;
@@ -265,10 +268,10 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
     HeapParameters temp;
 
     memset(&temp, 0, sizeof(temp));
-    if (parameters) {
+    if (Parameters) {
         __try {
-            if (parameters->Length == sizeof(temp))
-                func_0013EB10(&temp, parameters, sizeof(temp));
+            if (Parameters->Length == sizeof(temp))
+                func_0013EB10(&temp, Parameters, sizeof(temp));
         } __except (1) {
             status = _exception_code();
         }
@@ -276,7 +279,7 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
             return 0;
     }
     if (D_0037C072 & 0x20)
-        *(unsigned char *)&flags |= 0x80;
+        *(unsigned char *)&Flags |= 0x80;
     if (temp.SegmentReserve == 0)
         temp.SegmentReserve = D_001E6760;
     if (temp.SegmentCommit == 0)
@@ -289,86 +292,86 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
         temp.MaximumAllocationSize = 0x7ffdefff;
     if (temp.VirtualMemoryThreshold == 0 || temp.VirtualMemoryThreshold > 0xff000)
         temp.VirtualMemoryThreshold = 0xff000;
-    if (commitSize == 0) {
-        commitSize = 0x1000;
-        if (reserveSize == 0)
-            reserveSize = (unsigned long)func_00040000;
+    if (CommitSize == 0) {
+        CommitSize = 0x1000;
+        if (ReserveSize == 0)
+            ReserveSize = (unsigned long)func_00040000;
         else
-            reserveSize = (reserveSize + 0xfff) & ~0xfff;
+            ReserveSize = (ReserveSize + 0xfff) & ~0xfff;
     } else {
-        int size = (commitSize + 0xfff) & ~0xfff;
-        commitSize = size;
-        if (reserveSize == 0) {
+        int size = (CommitSize + 0xfff) & ~0xfff;
+        CommitSize = size;
+        if (ReserveSize == 0) {
             size += (int)0xFFFF;
-            reserveSize = size & 0xffff0000;
+            ReserveSize = size & 0xffff0000;
         } else {
-            reserveSize = (reserveSize + 0xfff) & ~0xfff;
+            ReserveSize = (ReserveSize + 0xfff) & ~0xfff;
         }
     }
     headerSize = sizeof(Heap);
-    if (!(*(volatile unsigned long *)&flags & 1)) {
-        if (lock) {
-            ((unsigned char *)&flags)[3] |= 0x80;
+    if (!(*(volatile unsigned long *)&Flags & 1)) {
+        if (Lock) {
+            ((unsigned char *)&Flags)[3] |= 0x80;
         } else {
             headerSize += 0x1c;
-            lock = (void *)-1;
+            Lock = (void *)-1;
         }
-    } else if (lock != 0) {
+    } else if (Lock != 0) {
         return 0;
     }
-    base = *(void *volatile *)&heapBase;
+    base = *(void *volatile *)&HeapBase;
     if (base != 0) {
         if (temp.CommitRoutine != 0) {
             if (temp.InitialCommit == 0 || temp.InitialReserve == 0 ||
-                temp.InitialCommit > temp.InitialReserve || (flags & 2))
+                temp.InitialCommit > temp.InitialReserve || (Flags & 2))
                 return 0;
             committedBase = base;
             uncommittedBase = (char *)base + temp.InitialCommit;
-            reserveSize = temp.InitialReserve;
+            ReserveSize = temp.InitialReserve;
             memset(base, 0, 0x1000);
         } else {
-            if (NtQueryVirtualMemory(*(void *volatile *)&heapBase, &memory) < 0)
+            if (NtQueryVirtualMemory(*(void *volatile *)&HeapBase, &memory) < 0)
                 return 0;
-            if (memory.BaseAddress != heapBase)
+            if (memory.BaseAddress != HeapBase)
                 return 0;
             if (memory.State == (unsigned long)&D_00010000)
                 return 0;
             committedBase = memory.BaseAddress;
             if (memory.State == 0x1000) {
                 memset(committedBase, 0, 0x1000);
-                commitSize = memory.RegionSize;
-                uncommittedBase = (char *)committedBase + commitSize;
+                CommitSize = memory.RegionSize;
+                uncommittedBase = (char *)committedBase + CommitSize;
                 status = NtQueryVirtualMemory(uncommittedBase, &memory);
-                reserveSize = commitSize;
+                ReserveSize = CommitSize;
                 if (status >= 0 && memory.State == 0x2000)
-                    reserveSize = memory.RegionSize + commitSize;
+                    ReserveSize = memory.RegionSize + CommitSize;
             } else {
-                commitSize = 0x1000;
+                CommitSize = 0x1000;
                 uncommittedBase = (char *)committedBase;
             }
         }
         segmentFlags = 1;
-        heap = (Heap *)heapBase;
+        heap = (Heap *)HeapBase;
     } else {
         if (temp.CommitRoutine != 0)
             return 0;
-        status = NtAllocateVirtualMemory((void **)&heap, 0, &reserveSize, 0x2000, 4);
+        status = NtAllocateVirtualMemory((void **)&heap, 0, &ReserveSize, 0x2000, 4);
         if (status < 0)
             return 0;
         segmentFlags = 0;
-        if (commitSize == 0)
-            commitSize = 0x1000;
+        if (CommitSize == 0)
+            CommitSize = 0x1000;
         committedBase = heap;
         uncommittedBase = (char *)heap;
     }
     if (committedBase == uncommittedBase) {
-        status = NtAllocateVirtualMemory(&committedBase, 0, &commitSize, 0x1000, 4);
+        status = NtAllocateVirtualMemory(&committedBase, 0, &CommitSize, 0x1000, 4);
         if (status < 0) {
-            if (!heapBase)
-                NtFreeVirtualMemory((void **)&heap, &reserveSize, 0x8000);
+            if (!HeapBase)
+                NtFreeVirtualMemory((void **)&heap, &ReserveSize, 0x8000);
             return 0;
         }
-        uncommittedBase += commitSize;
+        uncommittedBase += CommitSize;
     }
     nextHeader = (char *)(((unsigned long)(heap + 1) + 7) & ~7);
     range = (HeapUncommittedRange *)nextHeader;
@@ -391,8 +394,8 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
     heap->Size = (unsigned short)(headerSize >> 4);
     heap->EntryFlags = 1;
     heap->Signature = 0xeeffeeff;
-    (*(Heap *volatile *)&heap)->Flags = flags;
-    heap->ForceFlags = flags & 0x6001007d;
+    (*(Heap *volatile *)&heap)->Flags = Flags;
+    heap->ForceFlags = Flags & 0x6001007d;
     heap->FreeListsInUseTerminate = 0xffff;
     heap->HeaderValidateLength = (unsigned short)(nextHeader - (char *)heap);
     heap->HeaderValidateCopy = 0;
@@ -402,14 +405,14 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
         freeList++;
     }
     InitializeListHead(&heap->VirtualAllocdBlocks);
-    heapLock = lock;
+    heapLock = Lock;
     if (heapLock == (void *)-1) {
         heapLock = nextHeader;
         RtlInitializeCriticalSection(heapLock);
     }
     heap->LockVariable = heapLock;
     if (!func_0010D12C(heap, (char *)heap + headerSize, 0, segmentFlags, committedBase, uncommittedBase,
-                       (char *)committedBase + reserveSize))
+                       (char *)committedBase + ReserveSize))
         return 0;
     heap->ProcessHeapsListIndex = 0;
     heap->SegmentReserve = temp.SegmentReserve;
