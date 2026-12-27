@@ -203,6 +203,8 @@ void func_0013A470(SndObj *obj)
   }
 }
 
+/* Per-frame update of one positional sound: when the listener is out of range it stops
+   the sound; when in range it updates its pitch, and its 3D position and velocity. */
 static __declspec(noinline) void _func_0013A4F0(S960 *obj)
 {
   int vec3_sub(...);
