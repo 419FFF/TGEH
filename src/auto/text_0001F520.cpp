@@ -409,7 +409,7 @@ void func_0001FF10(int p)
 }
 
 #pragma optimize("y", on)
-void func_000200C0(int self)
+void enemy_brain_update(int self)
 {
     struct Vec3 { float x, y, z; };
     struct Vec2 { float x, y; };
