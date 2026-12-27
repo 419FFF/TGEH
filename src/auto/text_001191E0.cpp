@@ -29,7 +29,7 @@ extern int D_001DF264;
 extern char D_001DF268;
 extern "C" char *strcpy(char *, const char *);
 #pragma intrinsic(strcpy)
-void func_00119250(char *obj, char **list)
+void material_parse_keywords(char *obj, char **list)
 {
     char buf[128];
     char *s;
