@@ -18,7 +18,7 @@ static inline int PathTest(unsigned char *bits, unsigned int n) { return bits[n 
 static inline void PathSet(unsigned char *bits, int n) { bits[n >> 3] |= 1 << (n & 7); }
 static inline void PathSetU(unsigned char *bits, unsigned int n) { bits[n >> 3] |= 1 << (n & 7); }
 
-unsigned char func_00026990(PathGrid *obj, unsigned char x, unsigned char y)
+unsigned char path_flood_fill(PathGrid *obj, unsigned char x, unsigned char y)
 {
   extern PathNode D_002EB608[];
   extern unsigned char D_002EB609;

@@ -314,7 +314,7 @@ void func_00045BC0(int p,char mode) { if(mode) { int q=p+0x64; float t=((float (
 int _func_001068B0(int,int,int,int,int);
 int _func_00106AC0(int,int,int *);
 int _func_00106070(int,int *);
-int _func_00026990(int,int,int);
+int path_flood_fill(int,int,int);
 void _func_00045C20(unsigned char *p, int a, int b)
 {
   int new_var[2];
@@ -325,7 +325,7 @@ void _func_00045C20(unsigned char *p, int a, int b)
     int x = _func_00106070(*((int *) (p + 0xc)), &new_var[0]);
     if ((*((unsigned char *) (((*((int *) ((*((int *) (p + 0x28))) + 4))) + (x * 4)) + 2))) & 0x10)
     {
-      _func_00026990(*((int *) (p + 0x28)), new_var[0], new_var[1]);
+      path_flood_fill(*((int *) (p + 0x28)), new_var[0], new_var[1]);
       p[0] = 1;
     }
   }

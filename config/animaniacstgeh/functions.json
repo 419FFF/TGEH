@@ -562149,6 +562149,7 @@
   "func_000156D0": "object_update_state",
   "func_00017A20": "enemy_ai_update",
   "func_00018EB0": "enemy_watch_update",
+  "func_00026990": "path_flood_fill",
   "func_0002FD50": "actor_update_ik_targets",
   "func_000328C0": "fall_update_airborne",
   "func_0003A710": "Air_Update",
