@@ -12,7 +12,11 @@ struct Emitter823A0 { char pad[0x14c]; int frames; };
 
 #pragma optimize("", on)
 
-void func_00082930(int *p, int *q)
+// Sets up the particle burst of an emitter: when *reset is 0 it throws a fresh
+// burst (20 points on a ring, 10 sizes) with a wide spread, otherwise it nudges
+// the existing burst outward with a narrower spread. The ring angle advances
+// by one step per point and wraps every 10 points.
+void func_00082930(int *emitter, int *reset)
 {
   extern float float_0_1, D_001D27AC, D_001D29D8, D_001D2C00, D_001D2A2C;
   extern float float_1_0, D_001D2A14, D_001D31C8, D_001D3F88;
@@ -28,47 +32,47 @@ void func_00082930(int *p, int *q)
     char unk_0x10[0xc];
     Size *sizes;
   };
-  Particles *particles = *(Particles **)(*(int *)((char *)p + 0x50) + 0x2c);
+  Particles *particles = *(Particles **)(*(int *)((char *)emitter + 0x50) + 0x2c);
   int i;
-  int k = 0;
+  int ring_step = 0;
   float angle;
   float speed;
 
-  if (*q == 0) {
+  if (*reset == 0) {
     for (i = 0; i < 20; i++) {
-      angle = (float)k * D_001D27AC * float_0_1;
+      angle = (float)ring_step * D_001D27AC * float_0_1;
       speed = (func_00131760() * D_001D29D8 + D_001D2C00) * D_001D31C8;
       Point *&points = particles->points;
       points[i].x = Sin(angle) * speed;
       points[i].y = (func_00131760() + float_1_0) * 2.0f;
       points[i].z = Cos(angle) * speed;
-      k++;
-      if (k == 10)
-        k = 0;
+      ring_step++;
+      if (ring_step == 10)
+        ring_step = 0;
     }
     for (i = 0; i < 10; i++) {
       particles->sizes[i].height = func_00131760() * D_001D3F88 + D_001D2A14;
       particles->sizes[i].width = particles->sizes[i].height;
     }
-    func_0011CF30((char *)p + 0x54, 0x42b40000, 0x42b40000);
+    func_0011CF30((char *)emitter + 0x54, 0x42b40000, 0x42b40000);
     return;
   }
   Point *&points = particles->points;
   for (i = 0; i < 20; i++) {
-    angle = (float)k * D_001D27AC * float_0_1;
+    angle = (float)ring_step * D_001D27AC * float_0_1;
     speed = (func_00131760() * D_001D29D8 + D_001D2C00) * D_001D2A2C;
     points[i].x = Sin(angle) * speed;
     points[i].y = func_00131760() + float_1_0;
     points[i].z = Cos(angle) * speed;
-    k++;
-    if (k == 10)
-      k = 0;
+    ring_step++;
+    if (ring_step == 10)
+      ring_step = 0;
   }
   for (i = 0; i < 10; i++) {
     particles->sizes[i].height = func_00131760() * D_001D2A14 + D_001D2A2C;
     particles->sizes[i].width = particles->sizes[i].height;
   }
-  func_0011CF30((char *)p + 0x54, 0x42200000, 0x42200000);
+  func_0011CF30((char *)emitter + 0x54, 0x42200000, 0x42200000);
 }
 
 void func_00082B20(void)
