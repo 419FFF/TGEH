@@ -84,7 +84,7 @@ void func_0009B5C0(int param_1)
   int func_00107720(...);
   int node_copy_front_matrix(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   unsigned int func_0013B380(...);
   int func_000F49D0(...);
   int func_0009D8D0(...);
@@ -238,9 +238,9 @@ void func_0009B5C0(int param_1)
   D_00307CFC = find_object_by_name(D_001D7348);
   node_copy_front_matrix(((Node *)D_003080B0)->node, &matrix);
   func_001105E0(((Node *)D_00307D00)->node, &matrix, 0);
-  func_00110000(((Node *)D_00307D00)->node);
+  node_commit_matrix(((Node *)D_00307D00)->node);
   func_001105E0(((Node *)D_00307CFC)->node, &matrix, 0);
-  func_00110000(((Node *)D_00307CFC)->node);
+  node_commit_matrix(((Node *)D_00307CFC)->node);
   if (D_00313B75)
     D_00311513 = func_0013B380(D_00313B00) % 3;
   if (D_00311513 == 0)

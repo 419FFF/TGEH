@@ -287,7 +287,7 @@ void func_00085FA0(int param_1, int param_2, int param_3)
   int func_0012F120(...);
   int func_00110420(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_000F8F40(...);
   int func_00110480(...);
   int func_0011CFC0(...);
@@ -311,7 +311,7 @@ void func_00085FA0(int param_1, int param_2, int param_3)
     func_00110420(D_002FDDA0, **(int **)(D_002FDDA0 + 0x2c));
   }
   func_001105E0(D_002FDDA0, local, 0);
-  func_00110000(D_002FDDA0);
+  node_commit_matrix(D_002FDDA0);
   iVar2 = func_000F8F40(*(int *)(param_1 + 0x2c));
   func_00110480(*(int *)(iVar2 + 0xe0), D_002FDDA0, 8);
   D_002FDDA8 = param_1;

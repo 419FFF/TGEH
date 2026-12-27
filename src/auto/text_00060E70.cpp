@@ -42,7 +42,7 @@ void func_00060ED0(void)
   int func_00110480(...);
   int node_copy_front_matrix(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   __declspec(align(16)) float mat[16];
 
   int parent = **(int **)(D_00313B60 + 0x2c);
@@ -52,7 +52,7 @@ void func_00060ED0(void)
   func_00110480(node, D_00313B60, 0);
   node_copy_front_matrix(*(int *)(D_002EF008 + 0x2c), mat);
   func_001105E0(D_00313B60, mat, 0);
-  func_00110000(D_00313B60);
+  node_commit_matrix(D_00313B60);
   *(float *)&D_002EF010 = *(float *)&g_game_time;
   *(float *)&D_002EF000 = *(float *)&g_game_time;
   camera_ground_dirty = 1;

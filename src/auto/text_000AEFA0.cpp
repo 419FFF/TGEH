@@ -341,7 +341,7 @@ void func_000AF7D0(void)
   extern undefined D_0030BFE8;
   int func_00122A50(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_0013B250(...);
   int func_0013AFB0(...);
   int func_000F7CE0(...);
@@ -410,7 +410,7 @@ void func_000AF7D0(void)
   matrix[15] = 0x3f800000;
   func_00122A50(D_0031394C, 0x3ff8e38a, 0x4025e269);
   func_001105E0(D_0031394C, &matrix[0], 0);
-  func_00110000(D_0031394C);
+  node_commit_matrix(D_0031394C);
   D_00313940 = 0;
   D_00313924 = func_0013B250();
   func_0013B280(D_00313924, 0);

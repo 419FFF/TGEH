@@ -62,7 +62,7 @@ void _func_00064F40(void)
   int vec3_add_to(...);
   int func_0010FF70(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_00103210(...);
   int sound_play(...);
   float pos[4];
@@ -163,7 +163,7 @@ void _func_00064F40(void)
     keyframe_flag = 0;
     keyframe_time = 0.0f;
     func_001105E0(*(int *)(keyframe_target + 0x2c), D_002F76B0, 0);
-    func_00110000(*(int *)(keyframe_target + 0x2c));
+    node_commit_matrix(*(int *)(keyframe_target + 0x2c));
     func_00110330(*(int *)(keyframe_target + 0x2c), 0);
     break;
   }

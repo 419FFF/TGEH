@@ -331,7 +331,7 @@ void _func_000D2750(void)
 {
     extern unsigned D_00308158, g_player;
     int func_00103210(...); int func_00102E80(...); int func_00110420(...); int func_00110480(...);
-    int func_00110330(...); int node_copy_front_matrix(...); int func_001105E0(...); int func_00110000(...);
+    int func_00110330(...); int node_copy_front_matrix(...); int func_001105E0(...); int node_commit_matrix(...);
     int func_000CC130(...); int func_000CD0A0(...); int object_get_property(...); int func_000CC7C0(...);
     int func_0005CCC0(...); int func_0002D7B0(...); int object_activate(...); int func_001033A0(...);
     int func_000CCB10(...); int func_00100C30(...);
@@ -351,7 +351,7 @@ void _func_000D2750(void)
     node_copy_front_matrix(*(unsigned *)(D_00318D10+0x2c),child_mtx);
     child_mtx[12]=0;child_mtx[13]=0;child_mtx[14]=0;
     func_001105E0(*(unsigned *)(D_00318D10+0x2c),child_mtx,1);
-    func_00110000(*(unsigned *)(D_00318D10+0x2c));
+    node_commit_matrix(*(unsigned *)(D_00318D10+0x2c));
     unsigned parent=**(unsigned **)(*(unsigned *)(D_00318D10+0x2c)+0x2c);
     if(parent) func_00110420(parent,*(unsigned *)(D_00318D10+0x2c));
     func_00110480(**(unsigned **)(*(unsigned *)(D_00318D14+0x2c)+0x2c),*(unsigned *)(D_00318D10+0x2c),8);
@@ -370,7 +370,7 @@ void _func_000D2750(void)
     node_copy_front_matrix(*(unsigned *)(D_00318D10+0x2c),cam_mtx);
     cam_mtx[12]=parent_mtx[12];cam_mtx[13]=parent_mtx[13];cam_mtx[14]=parent_mtx[14];
     func_001105E0(*(unsigned *)(D_00318D10+0x2c),cam_mtx,1);
-    func_00110000(*(unsigned *)(D_00318D10+0x2c));
+    node_commit_matrix(*(unsigned *)(D_00318D10+0x2c));
     func_000CC7C0();
     D_0031A954=1;D_0031A955=1;D_0031A9E4=0;
     func_0005CCC0(8);
@@ -397,7 +397,7 @@ void func_000D2A00(void)
   extern undefined D_0031AE40;
   extern undefined4 D_0031B7E8;
   extern undefined D_0031B7F0;
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int find_object_by_name(...);
   extern undefined D_001D7BD4;
   int object_activate(...);
@@ -425,8 +425,8 @@ void func_000D2A00(void)
   func_001105E0(D_0031AD00,((undefined *)&D_0031AD50),0);
   func_001105E0(D_0031ADF0,((undefined *)&D_0031AE40),0);
   func_001105E0(*(undefined4 *)(D_0031B7E8 + 0x2c),((undefined *)&D_0031B7F0),0);
-  func_00110000(D_0031AD00);
-  func_00110000(D_0031ADF0);
+  node_commit_matrix(D_0031AD00);
+  node_commit_matrix(D_0031ADF0);
   uVar1 = find_object_by_name(((undefined *)&D_001D7BD4));
   object_activate(uVar1);
   uVar1 = find_object_by_name(((undefined *)&D_001D7BD4));
@@ -565,7 +565,7 @@ char _func_000D2DF0(int *pos, int *dst)
     float _func_0009A8A0(void);
     void _func_0012FE20(float *, float, float, float);
     void _func_001105E0(unsigned, float *, int);
-    void _func_00110000(unsigned);
+    void node_commit_matrix(unsigned);
     __declspec(align(16)) float m[16];
     W *e = (W *)D_0031B3C0;
     do {
@@ -576,7 +576,7 @@ char _func_000D2DF0(int *pos, int *dst)
             e->angles.set(1.5707964f, 0.0f, _func_0009A8A0() * 6.2831855f - 3.1415927f);
             _func_0012FE20(m, e->angles.x, e->angles.y, e->angles.z);
             _func_001105E0(e->key, m, 0);
-            _func_00110000(e->key);
+            node_commit_matrix(e->key);
             ((int *)&e->pos)[0] = dst[0]; ((int *)&e->pos)[1] = dst[1]; ((int *)&e->pos)[2] = dst[2];
             e->vel.set(0.0f, 0.0f, 0.0f);
             e->active = 1;

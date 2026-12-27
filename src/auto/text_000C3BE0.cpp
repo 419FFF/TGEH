@@ -274,7 +274,7 @@ void func_000C4370(float param_1, float param_2, float param_3)
   int func_0012FE20(...);
   int func_001105E0(...);
   int func_00110330(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int sound_play(...);
   int i = 0;
   char *pc = &D_00315194;
@@ -299,7 +299,7 @@ void func_000C4370(float param_1, float param_2, float param_3)
       m[14] = *(float *)(&D_003151A0 + i);
       func_001105E0(*(int *)(*(int *)(&D_00315190 + i) + 0x2c), m, 0);
       func_00110330(*(int *)(*(int *)(&D_00315190 + i) + 0x2c), 1);
-      func_00110000(*(int *)(*(int *)(&D_00315190 + i) + 0x2c));
+      node_commit_matrix(*(int *)(*(int *)(&D_00315190 + i) + 0x2c));
       sound_play(D_00315C9C, 0);
       return;
     }
@@ -310,7 +310,7 @@ void func_000C4370(float param_1, float param_2, float param_3)
 #pragma optimize("", on)
 void func_000C44A0(float a, float b, int n)
 {
-  void func_0012F120(void *), func_0012FE20(void *, int, int, int), func_001105E0(int, void *, int), func_00110330(int, int), func_00110000(int), func_00103990(int, int);
+  void func_0012F120(void *), func_0012FE20(void *, int, int, int), func_001105E0(int, void *, int), func_00110330(int, int), node_commit_matrix(int), func_00103990(int, int);
   __declspec(align(16)) struct { char pad[0x30]; FlyVec pos; } buf;
   int i;
 
@@ -334,7 +334,7 @@ void func_000C44A0(float a, float b, int n)
       buf.pos.z = FLY->shots[i].pos.z;
       func_001105E0(FLY->shots[i].obj[11], &buf, 0);
       func_00110330(FLY->shots[i].obj[11], 1);
-      func_00110000(FLY->shots[i].obj[11]);
+      node_commit_matrix(FLY->shots[i].obj[11]);
       func_00103990(FLY->sfxDBC, 0);
       return;
     }
@@ -349,7 +349,7 @@ void func_000C4600(void)
   extern char D_00314F08[];
   extern int D_00315CCC;
   float Sin(float), Cos(float), func_00131760(void);
-  int func_0012F120(void *), func_0012FE20(void *, int, int, int), func_001105E0(int, void *, int), func_00110330(int, int), func_00110000(int), func_00103990(int, int);
+  int func_0012F120(void *), func_0012FE20(void *, int, int, int), func_001105E0(int, void *, int), func_00110330(int, int), node_commit_matrix(int), func_00103990(int, int);
   __declspec(align(16)) struct { char pad[0x30]; Vec pos; } buf;
   int n, i;
 
@@ -376,7 +376,7 @@ void func_000C4600(void)
         buf.pos.z = ((Game *)D_00314F08)->shots[i].pos.z;
         func_001105E0(*(int *)(((Game *)D_00314F08)->shots[i].obj + 0x2c), &buf, 0);
         func_00110330(*(int *)(((Game *)D_00314F08)->shots[i].obj + 0x2c), 1);
-        func_00110000(*(int *)(((Game *)D_00314F08)->shots[i].obj + 0x2c));
+        node_commit_matrix(*(int *)(((Game *)D_00314F08)->shots[i].obj + 0x2c));
         func_00103990(D_00315CCC, 0);
         break;
       }

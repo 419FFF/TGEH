@@ -27,7 +27,7 @@ void func_0003BD10(int actor, int self)
   int func_0012F5B0(...);
   int func_0012E650(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_00103210(...);
   int path;
   int *prop;
@@ -64,6 +64,6 @@ void func_0003BD10(int actor, int self)
   *(int *)(self + 0x44) = pos.w[1];
   *(int *)(self + 0x48) = pos.w[2];
   func_001105E0(*(int *)(actor + 0x2c), self + 0x10, 1);
-  func_00110000(*(int *)(actor + 0x2c));
+  node_commit_matrix(*(int *)(actor + 0x2c));
   *(int *)(self + 0x380) = func_00103210(&D_001D4644);
 }

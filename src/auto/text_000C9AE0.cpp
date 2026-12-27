@@ -81,7 +81,7 @@ void func_000C9AE0(void)
   float Cos(float);
   int func_001031C0(...);
   int func_00102E80(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_00110300(...);
   int func_00107C40(...);
   float *func_0009C7A0(int, char *, int);
@@ -187,14 +187,14 @@ void func_000C9AE0(void)
       g.timer = 0.0f;
       func_001105E0(NODE(g.cups[g.swapA]), &g.matA, 0);
       func_001105E0(NODE(g.cups[g.swapB]), &g.matB, 0);
-      func_00110000(NODE(g.cups[g.swapA]));
-      func_00110000(NODE(g.cups[g.swapB]));
+      node_commit_matrix(NODE(g.cups[g.swapA]));
+      node_commit_matrix(NODE(g.cups[g.swapB]));
       if (g.doubleSwap)
       {
         func_001105E0(NODE(g.cups[g.swapC]), &g.matC, 0);
         func_001105E0(NODE(g.cups[g.swapD]), &g.matD, 0);
-        func_00110000(NODE(g.cups[g.swapC]));
-        func_00110000(NODE(g.cups[g.swapD]));
+        node_commit_matrix(NODE(g.cups[g.swapC]));
+        node_commit_matrix(NODE(g.cups[g.swapD]));
       }
       if (g.selected == g.swapA)
       {

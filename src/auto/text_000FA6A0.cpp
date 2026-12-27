@@ -354,7 +354,7 @@ unsigned char func_000FB030(undefined4 param_1, int *param_2)
   int func_001100A0(...);
   int MatrixMultiplyInPlace(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_001153F0(...);
   __m128 dummy = _mm_setzero_ps();
   int e0;
@@ -371,7 +371,7 @@ unsigned char func_000FB030(undefined4 param_1, int *param_2)
   func_001100A0(*(undefined4 *)(iVar3 + 0x2c), &e0);
   MatrixMultiplyInPlace(m, e0);
   func_001105E0(*(undefined4 *)(iVar1 + 0x2c), m, 0);
-  func_00110000(*(undefined4 *)(iVar1 + 0x2c));
+  node_commit_matrix(*(undefined4 *)(iVar1 + 0x2c));
   if ((*(unsigned char *)(iVar3 + 0x10) & 8) != 0) {
     func_001153F0(*(undefined4 *)(iVar3 + 0x98));
   }

@@ -21,7 +21,7 @@ void func_000EA520(char *p)
   void func_00110330(int, int);
   void func_0009D280(char *);
   void func_001105E0(int, void *, int);
-  void func_00110000(int);
+  void node_commit_matrix(int);
   void object_activate(char *);
   void node_copy_front_matrix(int, void *);
   void func_0012ED20(Vec3 *, void *, float);
@@ -60,7 +60,7 @@ void func_000EA520(char *p)
     func_00110330(*(int *)(s + 0x2c), 1);
     func_0009D280(s);
     func_001105E0(*(int *)(s + 0x2c), &D_003241A0, 0);
-    func_00110000(*(int *)(s + 0x2c));
+    node_commit_matrix(*(int *)(s + 0x2c));
     g_witch_state = 2;
     D_003241E4 = 0.0f;
     break;

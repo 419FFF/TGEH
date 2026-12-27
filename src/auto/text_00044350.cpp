@@ -488,7 +488,7 @@ void __cdecl func_00044C90(int p, float *v)
   int func_0012F5B0(...);
   int func_0012E590(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_0002FAB0(...);
   int func_000F8FA0(...);
   int Camera_UpdateRooms(...);
@@ -513,7 +513,7 @@ void __cdecl func_00044C90(int p, float *v)
   func_0012F5B0(pos, v, matrix);
   func_0012E590(&matrix[12], pos);
   func_001105E0(*(int *)(D_00307DF8 + 0x2c), matrix, 0);
-  func_00110000(*(int *)(D_00307DF8 + 0x2c));
+  node_commit_matrix(*(int *)(D_00307DF8 + 0x2c));
   func_0002FAB0(D_00307DF8);
   func_000F8FA0(D_00307DF8);
   if (D_00313B54 == 3 && D_002EEC00 == 6) {

@@ -211,7 +211,7 @@
             vec3_rotate(t, m2);
             vec3_add_to(&m2[12], t);
             func_001105E0(g_player->node, m2, 0);
-            func_00110000(g_player->node);
+            node_commit_matrix(g_player->node);
         }
         break;
     case 6:
@@ -228,7 +228,7 @@
         vec3_rotate(t, m2);
         vec3_add_to(&m2[12], t);
         func_001105E0(g_player->node, m2, 0);
-        func_00110000(g_player->node);
+        node_commit_matrix(g_player->node);
         func_0002D030(g_player);
         func_000F8FA0(g_player);
         D_00324964 = func_00103210(D_001D47D8);
@@ -311,7 +311,7 @@
             MatrixScale(m2, 0.0f);
             func_001105E0(D_00324958[i], m2, 0);
             if (D_003248E0 == 1)
-                func_00110000(D_00324958[i]);
+                node_commit_matrix(D_00324958[i]);
         }
         break;
     case 1:
@@ -333,7 +333,7 @@
             m2[14] = 400.0f - Cos((D_003248E4 - ang) / 3.0f) * D_0032492C * 200.0f;
             func_001105E0(D_00324958[i], m2, 0);
             if (D_003248E0 == 1)
-                func_00110000(D_00324958[i]);
+                node_commit_matrix(D_00324958[i]);
         }
         break;
     case 2:
@@ -360,7 +360,7 @@
         func_001105E0(D_00324948->node, m2, 0);
         func_00088A50(D_00324948->node, D_0032492C, 1);
         if (D_0032492C >= 0.98f)
-            func_00110000(D_00324948->node);
+            node_commit_matrix(D_00324948->node);
         break;
     }
     if (D_00307D08->btns[D_00313B40].state != 0)

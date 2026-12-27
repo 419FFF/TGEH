@@ -144,7 +144,7 @@ void __cdecl _func_00027CE0(int a)
 {
   int node_copy_front_matrix(...);
   int _func_001105E0(...);
-  int _func_00110000(...);
+  int node_commit_matrix(...);
   bool _func_0011B020(...);
   GroundGroup *group = *(GroundGroup **)(a + 0x110);
   __declspec(align(16)) float m[16];
@@ -176,7 +176,7 @@ void __cdecl _func_00027CE0(int a)
     m[13] = lo.y;
     m[14] = lo.z;
     _func_001105E0(*(int *)(a + 0x2c), m, 1);
-    _func_00110000(*(int *)(a + 0x2c));
+    node_commit_matrix(*(int *)(a + 0x2c));
   }
 }
 

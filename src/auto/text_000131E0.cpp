@@ -267,7 +267,7 @@ void func_00013790(Actor13790 *actor)
   void func_0009C8B0(Actor13790 *, int, V4_13790);
   char func_0009D110(Actor13790 *, float *);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_00088A50(...);
   int func_0009D280(...);
   extern Slots13790 *D_00308158;
@@ -306,7 +306,7 @@ void func_00013790(Actor13790 *actor)
   }
   if (func_0009D110(actor, matrix)) {
     func_001105E0(actor->model, matrix, 1);
-    func_00110000(actor->model);
+    node_commit_matrix(actor->model);
   }
   memset(actor->unk150, 0, sizeof(actor->unk150));
   func_00088A50(actor->model, 0x3f800000, 1);

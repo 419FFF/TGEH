@@ -79,7 +79,7 @@ extern void func_001100A0(int, int *);
 extern void func_0012F7A0(float *, int);
 extern int node_copy_front_matrix(...);
 extern void func_0012FE20(float *, float, float, float);
-extern void func_00110000(int);
+extern void node_commit_matrix(int);
 extern int find_object_by_name(...);
 extern void func_000F9C00(int, char *);
 extern void func_00110330(int, int);
@@ -327,7 +327,7 @@ void func_000B9690(void)
   malletMatrix.z = position.local.z;
   func_0012FE20((float *)&malletMatrix, 0.0f, 0.0f, room->mallet.angle);
   func_001105E0(room->mallet.body.model, &malletMatrix, 0);
-  func_00110000(room->mallet.body.model);
+  node_commit_matrix(room->mallet.body.model);
 
   for (i = 0; i < 3; i++) {
     func_0013E469(name, D_001D9024, i + 1);

@@ -352,7 +352,7 @@ void _func_0003E540(int obj, int *actor)
     int func_00115AB0(...);
     int func_0010FBA0(...);
     int func_001105E0(...);
-    int func_00110000(...);
+    int node_commit_matrix(...);
     extern int g_player;
     extern char D_001D4818, D_001D3BE4;
     int *pos;
@@ -373,7 +373,7 @@ void _func_0003E540(int obj, int *actor)
             func_0010FBA0(*(int *)(actor[0x6d] + 0x2c), *(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4));
             func_001100A0(*(int *)(obj + 0x2c), &node);
             func_001105E0(*(int *)(actor[0x6d] + 0x2c), node, 0);
-            func_00110000(*(int *)(actor[0x6d] + 0x2c));
+            node_commit_matrix(*(int *)(actor[0x6d] + 0x2c));
             actor[0xc4] = 1;
         }
         break;
@@ -399,7 +399,7 @@ void _func_0003E540(int obj, int *actor)
             *(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4) = handle;
             func_0010FBA0(*(int *)(actor[0x6d] + 0x2c), *(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4));
             func_001105E0(*(int *)(actor[0x6d] + 0x2c), pose_a, 0);
-            func_00110000(*(int *)(actor[0x6d] + 0x2c));
+            node_commit_matrix(*(int *)(actor[0x6d] + 0x2c));
             actor[0xc4] = 2;
         }
         break;
@@ -430,7 +430,7 @@ void func_0003E880(int param_1, int *param_2)
   int func_0010FBA0(...);
   int func_001100A0(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_00089320(...);
   int func_0002D450(...);
   extern char D_001D3BE4;
@@ -474,7 +474,7 @@ void func_0003E880(int param_1, int *param_2)
       func_0010FBA0(actor->body->frame, actor->body->parts[actor->part]);
       func_001100A0(*(int *)(param_1 + 0x2c), &matrix);
       func_001105E0(actor->body->frame, matrix, 0);
-      func_00110000(actor->body->frame);
+      node_commit_matrix(actor->body->frame);
       func_00089320(0, 0);
       func_0002D450(&D_001D3BE4);
       sound = func_001031C0(D_00307DF8, &D_001D4828);

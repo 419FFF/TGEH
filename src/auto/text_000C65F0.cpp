@@ -47,7 +47,7 @@ void particle_spawn(void)
   int func_00088A50(int, float, int);
   int sound_play(int, int);
   int func_001105E0(int, void *, int);
-  int func_00110000(int);
+  int node_commit_matrix(int);
   __declspec(align(16)) struct {
     char pad[0x30];
     int x;
@@ -90,11 +90,11 @@ found:
   func_00110330(*(int *)((char *)&D_00315744 + slot_index), 1);
   sound_play(D_00315CD0, 0);
   func_001105E0(*(int *)(*(int *)((char *)&D_00315710 + slot_index) + 0x2c), &start_pos, 0);
-  func_00110000(*(int *)(*(int *)((char *)&D_00315710 + slot_index) + 0x2c));
-  func_00110000(*(int *)(*(int *)((char *)&D_00315738 + slot_index) + 0x2c));
-  func_00110000(*(int *)(*(int *)((char *)&D_00315734 + slot_index) + 0x2c));
-  func_00110000(*(int *)((char *)&D_00315740 + slot_index));
-  func_00110000(*(int *)((char *)&D_00315744 + slot_index));
+  node_commit_matrix(*(int *)(*(int *)((char *)&D_00315710 + slot_index) + 0x2c));
+  node_commit_matrix(*(int *)(*(int *)((char *)&D_00315738 + slot_index) + 0x2c));
+  node_commit_matrix(*(int *)(*(int *)((char *)&D_00315734 + slot_index) + 0x2c));
+  node_commit_matrix(*(int *)((char *)&D_00315740 + slot_index));
+  node_commit_matrix(*(int *)((char *)&D_00315744 + slot_index));
 }
 #pragma optimize("y", on)
 void func_000C67C0(float *p, float target, float step)

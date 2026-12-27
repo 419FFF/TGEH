@@ -25,7 +25,7 @@ unsigned char func_000FB670(unsigned int a, int **p)
   int *func_000F8F40(...);
   int node_copy_front_matrix(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_00110420(...);
   int func_00110480(...);
   int func_000F8FA0(...);
@@ -39,7 +39,7 @@ unsigned char func_000FB670(unsigned int a, int **p)
   int *r = func_000F8F40(func_0009DAC0(p[2]));
   node_copy_front_matrix(child, local);
   func_001105E0(node, local, 0);
-  func_00110000(node);
+  node_commit_matrix(node);
   if (node[11])
   {
     func_00110420(node, *node[11]);

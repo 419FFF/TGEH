@@ -74,7 +74,7 @@ extern Mtx44 D_002EDDA8;
 void vec3_rotate(LadderVec *, float *);
 void vec3_add_to(LadderVec *, LadderVec *);
 void func_001105E0(int, float *, int);
-void func_00110000(int);
+void node_commit_matrix(int);
 
 /* One input of the pad: how far it's pressed, and whether it was just pressed. */
 struct PadInput { float value; float unk4[3]; short pressed; short unk12[3]; };
@@ -89,7 +89,7 @@ static __forceinline void ladder_apply_offset(LadderObj *obj, LadderState *s)
   vec3_rotate(&s->offset, s->mtx);
   vec3_add_to(&s->pos, &s->offset);
   func_001105E0(obj->node, s->mtx, 1);
-  func_00110000(obj->node);
+  node_commit_matrix(obj->node);
 }
 
 void node_copy_front_matrix(int, LadderMtx *);
@@ -192,7 +192,7 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
         vec3_rotate(offset, p->mtx);
         vec3_add_to(&p->pos, offset);
         func_001105E0(a->node, p->mtx, 1);
-        func_00110000(a->node);
+        node_commit_matrix(a->node);
         *(HitSurface *)&D_002EDDA8 = hit.surface;
         *offset = delta;
         if (!flip) {
@@ -258,7 +258,7 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
         AnimProp *prop = object_get_property(a, D_001D4598, 0);
         anim_play(obj, 1, prop->start, prop->end, prop->speed, 0);
         func_001105E0(a->node, p->mtx, 1);
-        func_00110000(a->node);
+        node_commit_matrix(a->node);
         func_0003AC60(a);
         return;
       }
@@ -283,7 +283,7 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
       vec3_rotate(&diff, p->mtx);
       func_0012E650(&p->pos, &diff);
       func_001105E0(a->node, p->mtx, 1);
-      func_00110000(a->node);
+      node_commit_matrix(a->node);
       func_00030B20(a, p);
       p->state = 5;
       p->phase = 2;
@@ -333,7 +333,7 @@ static void ladder_update_old(int a, char *p)
   void vec3_add_to(void *, void *);
   void func_0012E650(void *, void *);
   void func_001105E0(int, void *, int);
-  void func_00110000(int);
+  void node_commit_matrix(int);
   void func_00115170(int, int, float *);
   int func_00115100(int, void *);
   void vec3_sub(float *, float *, float *);
@@ -386,7 +386,7 @@ static void ladder_update_old(int a, char *p)
       vec3_rotate(p + 0x360, p + 0x10);
       vec3_add_to(p + 0x40, p + 0x360);
       func_001105E0(*(int *)(a + 0x2c), p + 0x10, 1);
-      func_00110000(*(int *)(a + 0x2c));
+      node_commit_matrix(*(int *)(a + 0x2c));
       anim = object_get_property(a, D_001D45C8, 0);
       anim_play(obj, 1, *(unsigned int *)&anim[0], *(unsigned int *)&anim[1], anim[2] * D_001D2808, 0);
       *(int *)(p + 0x310) = 4;
@@ -440,7 +440,7 @@ static void ladder_update_old(int a, char *p)
       vec3_rotate(p + 0x360, mtx);
       vec3_add_to(p + 0x40, p + 0x360);
       func_001105E0(*(int *)(a + 0x2c), mtx, 1);
-      func_00110000(*(int *)(a + 0x2c));
+      node_commit_matrix(*(int *)(a + 0x2c));
       D_002EDDA8 = hit.mtx;
       ((float *)(p + 0x360))[0] = delta[0];
       ((float *)(p + 0x360))[1] = delta[1];
@@ -453,7 +453,7 @@ static void ladder_update_old(int a, char *p)
       vec3_rotate(p + 0x360, p + 0x10);
       vec3_add_to(p + 0x40, p + 0x360);
       func_001105E0(*(int *)(a + 0x2c), p + 0x10, 1);
-      func_00110000(*(int *)(a + 0x2c));
+      node_commit_matrix(*(int *)(a + 0x2c));
       ((float *)(p + 0x360))[0] = 0;
       ((float *)(p + 0x360))[1] = 0;
       ((float *)(p + 0x360))[2] = 0;
@@ -522,7 +522,7 @@ static void ladder_update_old(int a, char *p)
         anim = object_get_property(a, D_001D4598, 0);
         anim_play(obj, 1, *(unsigned int *)&anim[0], *(unsigned int *)&anim[1], anim[2], 0);
         func_001105E0(*(int *)(a + 0x2c), mtx, 1);
-        func_00110000(*(int *)(a + 0x2c));
+        node_commit_matrix(*(int *)(a + 0x2c));
         func_0003AC60(a);
         return;
       }
@@ -551,7 +551,7 @@ static void ladder_update_old(int a, char *p)
     vec3_rotate(diff, p + 0x10);
     func_0012E650(p + 0x40, diff);
     func_001105E0(*(int *)(a + 0x2c), p + 0x10, 1);
-    func_00110000(*(int *)(a + 0x2c));
+    node_commit_matrix(*(int *)(a + 0x2c));
     func_00030B20(a, p);
     *(int *)p = 5;
     *(int *)(p + 0x310) = 2;
@@ -610,7 +610,7 @@ void func_0003B990(int object, char *state)
   void func_00110420(int, int);
   void func_00110480(int, int, int);
   void MatrixStore(void *, void *);
-  void func_00110000(int);
+  void node_commit_matrix(int);
   void func_000F8FA0(int);
   void func_0005F310(int);
   void func_00100270(int, int, float *, float, int);
@@ -656,7 +656,7 @@ void func_0003B990(int object, char *state)
         func_00110480(*(int *)(state + 0x368), *(int *)(object + 0x2c), 8);
         MatrixStore(state + 0x10, state + 0x320);
         func_001105E0(*(int *)(object + 0x2c), state + 0x10, 1);
-        func_00110000(*(int *)(object + 0x2c));
+        node_commit_matrix(*(int *)(object + 0x2c));
         func_000F8FA0(object);
         func_0005F310(0);
         *(int *)state = 2;

@@ -157,7 +157,7 @@ void func_000E4340(int param_1)
   extern int D_003234BC;
   extern float D_00322838[];
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   struct L { float d0[16]; float a90[16]; float b50[16]; };
   __declspec(align(16)) L l;
   node_copy_front_matrix(*(int *)(*(int *)(param_1 + 0xba8) + 0x2c),l.a90);
@@ -170,7 +170,7 @@ void func_000E4340(int param_1)
   l.d0[14] = l.a90[14] + D_00322838[D_003234BC*4+2];
   func_001105E0(*(int *)(*(int *)(param_1 + 0xbc0) + 0x2c),l.d0,0);
   if (D_003234BC <= 1) {
-    func_00110000(*(int *)(*(int *)(param_1 + 0xbc0) + 0x2c));
+    node_commit_matrix(*(int *)(*(int *)(param_1 + 0xbc0) + 0x2c));
   }
   D_003234BC = D_003234BC + 1;
 }

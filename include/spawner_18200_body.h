@@ -21,7 +21,7 @@
   int func_000F8F40(int);
   void func_00110480(int, int, int);
   void func_001105E0(int, float *, int);
-  void func_00110000(int);
+  void node_commit_matrix(int);
   void func_00110330(int, int);
   void func_000F8FA0(int);
   void func_00014DB0(int);
@@ -127,7 +127,7 @@
 #endif
           node_copy_front_matrix(MODEL, unused);
           func_001105E0(*(int *)(shot + 0x2c), matrix, 0);
-          func_00110000(*(int *)(shot + 0x2c));
+          node_commit_matrix(*(int *)(shot + 0x2c));
           func_00110330(*(int *)(shot + 0x2c), 1);
           func_000F8FA0(shot);
           func_00014DB0(shot);

@@ -137,7 +137,7 @@ void func_000AA380(void)
   int func_00130620(...);
   int func_001105E0(...);
   extern int D_00313B60;
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int *p;
   float v[4];
   __declspec(align(16)) float m[16];
@@ -154,7 +154,7 @@ void func_000AA380(void)
   m[14] = m[14] + 800.0f;
   func_00130620(m,&m[12],v,0);
   func_001105E0(D_00313B60,m,0);
-  func_00110000(D_00313B60);
+  node_commit_matrix(D_00313B60);
 }
 
 /* Animates the clock's two hands while the clock is running (D_003130F8 set and

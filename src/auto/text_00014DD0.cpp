@@ -14,7 +14,7 @@ void func_00014DD0(char *obj)
   extern float D_001E461C;
   void node_copy_front_matrix(int, void *);
   void func_001105E0(int, void *, int);
-  void func_00110000(int);
+  void node_commit_matrix(int);
   void func_00110420(int, int);
   void func_00110480(int, int, int);
   void func_00110330(int, int);
@@ -64,7 +64,7 @@ void func_00014DD0(char *obj)
     s->scaleStep = (s->maxScale - 1.0f) * D_001E461C * 4.0f;
     func_00130590(&m);
     func_001105E0(*(int *)(obj + 0x2c), &m, 0);
-    func_00110000(*(int *)(obj + 0x2c));
+    node_commit_matrix(*(int *)(obj + 0x2c));
     {
       s->pos.Copy(*(Vec3f *)m.m[3]);
     }
@@ -175,7 +175,7 @@ void func_00014DD0(char *obj)
     ((Vec3f *)m.m[0])->Set(m.m[2][2], m.m[2][1], -m.m[2][0]);
     func_00130590(&m);
     func_001105E0(*(int *)(obj + 0x2c), &m, 0);
-    func_00110000(*(int *)(obj + 0x2c));
+    node_commit_matrix(*(int *)(obj + 0x2c));
   case 5:
     node_copy_front_matrix(*(int *)(obj + 0x2c), &m);
     func_0012ED20(&step, &s->vel, D_001E461C);

@@ -270,7 +270,7 @@ extern void __cdecl _func_0012E760(void *);
 extern void __cdecl _func_0012F7A0(void *, void *);
 extern void __cdecl _func_00011E30(void *, void *, void *);
 extern void __cdecl _func_001105E0(int, void *, int);
-extern void __cdecl _func_00110000(int);
+extern void __cdecl node_commit_matrix(int);
 void __cdecl _func_000DD390(void)
 {
   __declspec(align(16)) struct {
@@ -299,7 +299,7 @@ void __cdecl _func_000DD390(void)
   _func_00011E30(locals.temporary.storage.matrix, locals.m70, locals.a);
   _func_001105E0(D_00313B60, locals.m70, 1);
   if (D_0031FC30) {
-    _func_00110000(D_00313B60);
+    node_commit_matrix(D_00313B60);
     D_0031FC30 = 0;
   }
 }

@@ -159,7 +159,7 @@ void _func_00110140(S_000F4C90_Frame *, S_000F4C90_Vec3 *);
 void _func_0010FF70(S_000F4C90_Frame *, S_000F4C90_Mtx *);
 void _func_001105E0(int, S_000F4C90_Mtx *, int);
 void _func_001105E0(S_000F4C90_Frame *, S_000F4C90_Mtx *, int);
-void _func_00110000(S_000F4C90_Frame *);
+void node_commit_matrix(S_000F4C90_Frame *);
 void _func_00130F00(float *, S_000F4C90_Mtx *);
 void _func_0012F5B0(S_000F4C90_Vec3 *, int *, S_000F4C90_Mtx *);
 void _func_0012F120(S_000F4C90_Mtx *);
@@ -579,7 +579,7 @@ void _func_000F4C90(void)
             MatrixScale(&m4, 0.0f);
             _func_001105E0(obj->unk_0x2C, &m4, 0);
             if (_D_00324848 == 1) {
-                _func_00110000(obj->unk_0x2C);
+                node_commit_matrix(obj->unk_0x2C);
             }
         }
     } else {
@@ -595,7 +595,7 @@ void _func_000F4C90(void)
             m4.pos.z = 400.0f - Cos((angle + _D_0032484C) * (1.0f / 3.0f)) * _D_00324858 * 200.0f;
             _func_001105E0(obj->unk_0x2C, &m4, 0);
             if (_D_00324848 == 1) {
-                _func_00110000(obj->unk_0x2C);
+                node_commit_matrix(obj->unk_0x2C);
             }
         }
         if (!(_func_0009F820() & 0x10)) {

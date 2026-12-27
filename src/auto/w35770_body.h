@@ -124,7 +124,7 @@
         ((Vec35770 *)(p + 0x40))->set(*(Vec35770 *)(p + 0x37c));
 #endif
         func_001105E0(*(int *)(a + 0x2c), (float *)(p + 0x10), 1);
-        func_00110000(*(int *)(a + 0x2c));
+        node_commit_matrix(*(int *)(a + 0x2c));
         *(int *)(p + 0x31c) = 2;
 #if V & 4
         play_clip35770(a + 0x64, *(unsigned int **)(p + 0x350), 0.0f);

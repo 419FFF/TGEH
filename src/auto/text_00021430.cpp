@@ -9,10 +9,10 @@ static __inline void set21500(float *d, float x, float y, float z) { d[0] = x; d
 
 void func_00021430(int param_1, char param_2)
 {
- int func_001105E0(...),func_00110000(...),func_00110330(...);
+ int func_001105E0(...),node_commit_matrix(...),func_00110330(...);
  float func_00131760();
  float *p=*(float **)(param_1+0x110);
- if (!param_2) { func_001105E0(*(int*)(param_1+0x2c),(int)(p+4),1);func_00110000(*(int*)(param_1+0x2c)); }
+ if (!param_2) { func_001105E0(*(int*)(param_1+0x2c),(int)(p+4),1);node_commit_matrix(*(int*)(param_1+0x2c)); }
  if (p[0x2a]>0.0f) {
   if (*((char*)p+0xbc)) func_00110330(*(int*)(param_1+0x2c),0);
   p[0x2b]=func_00131760()*p[0x2a]+p[0x29]; *(int*)p=0; return;
@@ -53,7 +53,7 @@ void func_00021500(int obj)
   int func_001105E0(...);
   void func_00021410(int);
   void func_00020D20(int);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_000A2370(...);
   int func_00088A50(int, float, int);
   float func_000A2310(...);
@@ -106,7 +106,7 @@ void func_00021500(int obj)
       s->mode = 0;
       func_00110330(*(int *) (obj + 0x2c), 1);
       func_001105E0(*(int *) (obj + 0x2c), s->mtx, 1);
-      func_00110000(*(int *) (obj + 0x2c));
+      node_commit_matrix(*(int *) (obj + 0x2c));
       s->state = 1;
       return;
     case 2:
@@ -124,7 +124,7 @@ void func_00021500(int obj)
           s->mode = 0;
           func_00110330(*(int *) (obj + 0x2c), 1);
           func_001105E0(*(int *) (obj + 0x2c), s->mtx, 1);
-          func_00110000(*(int *) (obj + 0x2c));
+          node_commit_matrix(*(int *) (obj + 0x2c));
         }
       }
       else if (s->loud)

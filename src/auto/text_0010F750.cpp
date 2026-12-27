@@ -351,7 +351,7 @@ void func_0010FF70(int p, unsigned int *data)
   func_0010F930(p);
 }
 
-void func_00110000(int p)
+void node_commit_matrix(int p)
 {
  struct M { int m[16]; };
  struct G { int h[6]; int cur; int pad; struct M m[2]; };

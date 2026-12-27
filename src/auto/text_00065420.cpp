@@ -100,7 +100,7 @@ void func_00065550(void)
     extern int *keyframe_target;
     extern int keyframe_node;
     void keyframe_path_update(void);
-    void func_00110000(int);
+    void node_commit_matrix(int);
 
     keyframe_flag = 1;
     keyframe_state = 3;
@@ -114,8 +114,8 @@ void func_00065550(void)
     keyframe_path_update();
     keyframe_state = 3;
     keyframe_hold_timer = 1.0f;
-    func_00110000(keyframe_target[11]);
-    func_00110000(keyframe_node);
+    node_commit_matrix(keyframe_target[11]);
+    node_commit_matrix(keyframe_node);
 }
 
 /* Allocates a grid of w x h vertices covering a width sx by height sy, centred on the

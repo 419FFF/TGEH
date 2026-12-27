@@ -99,7 +99,7 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
     void MatrixStore(float *, float *);
     float func_0012EA60(FallVec *);
     void func_0002E000(FallState *, FallVec *, FallVec *, float, int);
-    void func_00110000(int);
+    void node_commit_matrix(int);
     int *func_0009C7A0(FallObject *, char *, int);
     void func_000A22B0(char *, int, int, int, int, int);
     void func_000ECB20(int, float, float);
@@ -287,7 +287,7 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
     }
     CUT(8);
     if (self->respawn) {
-        func_00110000(object->node);
+        node_commit_matrix(object->node);
         int *anim = func_0009C7A0(object, D_001D4008, 0);
         func_000A22B0(object->anim, 1, anim[0], anim[1], anim[2], 0);
         self->state = 0xc;
@@ -338,7 +338,7 @@ void fall_update_airborne(FallObject *volatile object, FallState *self)
     void MatrixStore(float *, float *);
     float func_0012EA60(FallVec *);
     void func_0002E000(FallState *, FallVec *, FallVec *, float, int);
-    void func_00110000(int);
+    void node_commit_matrix(int);
     int *func_0009C7A0(FallObject *, char *, int);
     void func_000A22B0(char *, int, int, int, int, int);
     void func_000ECB20(int, float, float);
@@ -438,7 +438,7 @@ skip:
         flags = FLAGS();
     }
     if (self->respawn) {
-        func_00110000(object->node);
+        node_commit_matrix(object->node);
         FallObject *o = object;
         int *anim = func_0009C7A0(o, D_001D4008, 0);
         func_000A22B0(o->anim, 1, anim[0], anim[1], anim[2], 0);

@@ -290,7 +290,7 @@ void func_000CB3E0(int a, int b)
     int func_0012E590(...);
     int func_0012E650(...);
     int func_001105E0(...);
-    int func_00110000(...);
+    int node_commit_matrix(...);
     int tmp = D_00318E4C[a * 48];
     int *pa = *(int **)((char *)D_00318E40 + a * 0xc0);
     int *pb = t[b].obj;
@@ -316,8 +316,8 @@ void func_000CB3E0(int a, int b)
     func_0012E650(m1 + 0x30, diff);
     func_001105E0(pa, m1, 0);
     func_001105E0(pb, m2, 0);
-    func_00110000(pa);
-    func_00110000(pb);
+    node_commit_matrix(pa);
+    node_commit_matrix(pb);
 }
 #pragma optimize("", on)
 

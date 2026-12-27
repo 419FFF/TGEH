@@ -33,7 +33,7 @@
   void func_0012FCF0(float *, float);
   void func_00130590(float *);
   void func_001105E0(int, float *, int);
-  void func_00110000(int);
+  void node_commit_matrix(int);
 #if K & 1
   char *o = object;
 #endif
@@ -309,7 +309,7 @@
   func_0012FCF0(m2, -*(float *)(s + 0x2c));
   func_00130590(m2);
   func_001105E0(*(int *)(o + 0x2c), m2, 0);
-  func_00110000(*(int *)(o + 0x2c));
+  node_commit_matrix(*(int *)(o + 0x2c));
   ip = (int *)object_get_property(o, &D_001D2BD8, 0);
   if (ip)
   {

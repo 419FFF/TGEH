@@ -131,7 +131,7 @@ void _func_000A1C50(AnimSet_000EBB10 *, int);
 Node_000EBB10 *_func_0011A4F0(char *, char *, int);
 void _func_001296A0(int);
 void _func_001105E0(Node_000EBB10 *, float *, int);
-void _func_00110000(Node_000EBB10 *);
+void node_commit_matrix(Node_000EBB10 *);
 void _func_0011AF30(Node_000EBB10 *, int);
 void _func_0011AF40(Node_000EBB10 *, int);
 void _func_0011AF50(Node_000EBB10 *, int);
@@ -434,7 +434,7 @@ void __cdecl model_load_file(char *name, Loaded_000EBB10 *out)
             }
         }
         _func_001105E0(desc->node, desc->matrix, 0);
-        _func_00110000(desc->node);
+        node_commit_matrix(desc->node);
         desc->node->unkC0.v.set(desc->unk60);
         desc->node->unkC0.w = 1.0f;
         desc->node->unk0.v.set(desc->unk6C);
@@ -499,7 +499,7 @@ void __cdecl model_load_file(char *name, Loaded_000EBB10 *out)
         _func_0010FB70(a, link->node, 2);
         _func_0010FB70(link->node, b, 2);
         _func_001105E0(link->node, link->matrix, 0);
-        _func_00110000(link->node);
+        node_commit_matrix(link->node);
         _func_00110480(a, link->node, 0);
         if (!(a->flags & 8))
             a->flags |= 8;

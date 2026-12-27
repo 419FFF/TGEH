@@ -116,7 +116,7 @@ void _func_000455A0(int owner)
   int func_0012F120(...);
   int vec3_cross(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   float func_0012E7B0(...);
   int func_0013E469(...);
   int func_00103210(...);
@@ -152,7 +152,7 @@ void _func_000455A0(int owner)
   origin = *(Vec3 **)(*link + 4);
   *(Vec3 *)&frame.m[12] = *origin;
   func_001105E0(*(int *)(owner + 0x2c), &frame, 0);
-  func_00110000(*(int *)(owner + 0x2c));
+  node_commit_matrix(*(int *)(owner + 0x2c));
   link[7] = **(int **)(*(int *)(owner + 0x2c) + 0x2c);
   link[3] = 0;
   *(float *)(link + 9) = func_0012E7B0(*(int *)(*link + 4), *(int *)(*link + 4) + 0x10);
@@ -179,7 +179,7 @@ void func_00045790(int param_1)
   void func_00110420(int, int);
   void func_00110480(int, int, int);
   void func_001105E0(int, float *, int);
-  void func_00110000(int);
+  void node_commit_matrix(int);
   int func_00131310(void);
   void func_00103990(int, int);
   void func_0012E6D0(Vec *, int, int);
@@ -204,7 +204,7 @@ void func_00045790(int param_1)
     func_00110480(mover->anim, *(int *)(param_1 + 0x2c), 8);
     *(Vec *)&m[12] = *(Vec *)mover->path[1];
     func_001105E0(*(int *)(param_1 + 0x2c), m, 0);
-    func_00110000(*(int *)(param_1 + 0x2c));
+    node_commit_matrix(*(int *)(param_1 + 0x2c));
     mover->state = 1;
     mover->time = 0;
     if (mover->startSound[0] != 0) {

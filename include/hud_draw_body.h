@@ -264,7 +264,7 @@
         matrix.m[15] = first.m[15];
         int obj = *(int *)(_D_00312744 + 0x2c);
         func_001105E0(obj, matrix.m, 0);
-        func_00110000(obj);
+        node_commit_matrix(obj);
         float local[4], offset[4];
         local[0] = (D_00312740 - D_001D27EC) * D_001D27FC;
         local[1] = 0;

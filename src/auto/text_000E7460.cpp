@@ -178,7 +178,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
   float func_0012EA60(...);
   int vec3_cross(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_00110330(...);
   void vec3_scale(Vec16 *, Vec16 *, float);
   int vec3_add_to(...);
@@ -238,7 +238,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
     rot.row[3].z = v1.z;
     m = rot;
     func_001105E0(*(int *)(s->obj + 0x2c), &m, 0);
-    func_00110000(*(int *)(s->obj + 0x2c));
+    node_commit_matrix(*(int *)(s->obj + 0x2c));
     func_00110330(*(int *)(s->obj + 0x2c), 1);
     s->t = 0.0f;
     s->state = 2;

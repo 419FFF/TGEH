@@ -41,7 +41,7 @@ void MatrixStore(float *, float *);
 void vec3_scale(float *, int, float);
 void func_0012F7A0(float *, float *);
 void func_001105E0(int, float *, int);
-void func_00110000(int);
+void node_commit_matrix(int);
 int sound_find(int, const void *);
 void sound_play(int, int);
 #define HOME_X (*(float *)&D_0031E518)
@@ -245,7 +245,7 @@ void func_000DB0D0(Obj_DB0D0 *s)
         ((V3 *)(g + 0x7d0))->set(POS);
         *(float *)(g + 0x7d4) -= 20.0f;
         part_update_transform((int)(g + 0x7a0), (void *)*(int *)(g + 0x794));
-        func_00110000(*(int *)(g + 0x794));
+        node_commit_matrix(*(int *)(g + 0x794));
         s->state = 0xb;
         GO_HOME();
         s->c0 = 1;
@@ -315,7 +315,7 @@ void func_000DB0D0(Obj_DB0D0 *s)
     mtx[14] = tv[2];
     func_001105E0(s->node, mtx, 0);
     if (s->c0) {
-        func_00110000(s->node);
+        node_commit_matrix(s->node);
         s->c0 = 0;
     }
 }
@@ -329,7 +329,7 @@ int func_0012FD80(...);
 int sound_find(...);
 int sound_play(...);
 int func_000DA570(...);
-int func_00110000(...);
+int node_commit_matrix(...);
 #pragma optimize("p", on)
 void func_000DBCB0(void)
 {
@@ -364,6 +364,6 @@ void func_000DBCB0(void)
   }
   part_update_transform((int) (s + 0x7a0), (void *) (*((int *) (s + 0x794))));
   if (b)
-    func_00110000(*((int *) (s + 0x794)));
+    node_commit_matrix(*((int *) (s + 0x794)));
 }
 #pragma optimize("", on)

@@ -65,7 +65,7 @@ void func_0005F310(char param_1)
   extern float D_001D35F8;
   float func_0012E7B0(float *, float *);
   extern float D_001D27FC;
-  int func_00110000(...);
+  int node_commit_matrix(...);
   extern undefined4 D_002EEF78;
   extern undefined4 D_002EEF74;
   extern float D_001D2888;
@@ -173,7 +173,7 @@ store_n:
       break;
   } while (++step < 5);
   *(int *)&D_002EEEDC = 0x3f800000;
-  func_00110000(D_00313B60);
+  node_commit_matrix(D_00313B60);
   savedCount = D_002EEF78;
   savedList = D_002EEF74;
   D_002EEF74 = D_00307C08;

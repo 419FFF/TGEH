@@ -61,7 +61,7 @@ void _func_00018A40(int enemy, int data, int idx)
   int func_00115170(...);
   int MatrixMultiplyInPlace(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_0012ED20(Vec3 *, float *, float);
   int func_0012E590(...);
   int func_0012F7A0(...);
@@ -89,7 +89,7 @@ void _func_00018A40(int enemy, int data, int idx)
     func_00115170(*(int *)(enemy + 0x98), node, &bone_mtx);
     MatrixMultiplyInPlace(&bone_mtx, &part_mtx);
     func_001105E0(*(int *)(part->obj + 0x2c), &bone_mtx, 0);
-    func_00110000(*(int *)(part->obj + 0x2c));
+    node_commit_matrix(*(int *)(part->obj + 0x2c));
     part->speed = 2000.0f;
     part->vy = -10.0f;
     part->timer = 0.0f;

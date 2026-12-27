@@ -75,7 +75,7 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
   void vec3_scale(Vec34E50 *, const Vec34E50 *, float);
   void MatrixStore(float *, const float *);
   void func_001105E0(int, const float *, int);
-  void func_00110000(int);
+  void node_commit_matrix(int);
   void func_0005CCC0(int);
   void func_0005F310(int);
   signed char func_0009F820();
@@ -122,7 +122,7 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
       p->s0 = 2;
       MatrixStore(p->m10, p->m360);
       func_001105E0(self->h2c, p->m360, 0);
-      func_00110000(self->h2c);
+      node_commit_matrix(self->h2c);
       p->f98 = 0.0f;
       p->f9c = 0.0f;
       p->fA0 = 0.0f;

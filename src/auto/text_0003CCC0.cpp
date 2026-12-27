@@ -330,7 +330,7 @@ void _func_0003D6C0(int owner, char *proj)
   int func_0012ED20(...);
   int func_0006D7A0(...);
   extern char func_0002E300;
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_00102E80(...);
   int func_00103210(...);
   int func_0009C7A0(...);
@@ -369,7 +369,7 @@ void _func_0003D6C0(int owner, char *proj)
     if (msg[16] & 0x20) *(char *)(proj + 0x31c) = 1;
     if (msg[16] & 0x40) *(char *)(proj + 0x31c) = 1;
     if (*(char *)(proj + 0x31c) != 0) {
-      func_00110000(*(int *)(owner + 0x2c));
+      node_commit_matrix(*(int *)(owner + 0x2c));
       pos = (int *)func_0009C7A0(owner, &D_001D4008, 0);
       func_000A22B0(owner + 100, 1, pos[0], pos[1], pos[2], 0);
       func_00102E80(*(int *)(proj + 0x324));

@@ -50,7 +50,7 @@ void _func_000C8C20(void)
     void func_0012F250(...);
     void func_001105E0(...);
     void func_0009D280(...);
-    void func_00110000(...);
+    void node_commit_matrix(...);
     void func_00088A50(...);
     void object_activate(...);
     struct V { float x, y, z, w; };
@@ -78,7 +78,7 @@ void _func_000C8C20(void)
         func_001105E0(*(int *)(g_anim_obj + 0x2c), &res, 0);
         if (D_00316924) {
             func_0009D280(g_anim_obj);
-            func_00110000(*(int *)(g_anim_obj + 0x2c));
+            node_commit_matrix(*(int *)(g_anim_obj + 0x2c));
             func_00088A50(*(int *)(g_anim_obj + 0x2c), 0x3f800000, 1);
             D_00316924 = 0;
         }

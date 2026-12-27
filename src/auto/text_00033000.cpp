@@ -63,7 +63,7 @@ void _func_00033000(void *a, char *s)
   int func_000A1F50(int);
   int func_0012F5B0(...);
   int vec3_add_to(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_0005CCF0(...);
   void anim_play(int, int, int, int, int, float);
   int vec3_rotate(...);
@@ -204,7 +204,7 @@ void _func_00033000(void *a, char *s)
       func_0012F5B0(pos, s + 0xe0, s + 0x10);
       vec3_add_to(s + 0x40, pos);
       func_001105E0(ILD(a, 0x2c), s + 0x10, 1);
-      func_00110000(ILD(a, 0x2c));
+      node_commit_matrix(ILD(a, 0x2c));
       func_0005CCF0(&D_002EEE94);
       anim = object_get_property(a, &D_001D2968, 0);
       anim_play((int)a + 0x64, 2, anim[0], anim[1], anim[2], 0);
@@ -367,7 +367,7 @@ void _func_00033000(void *a, char *s)
       MatrixStore(s + 0x310, s + 0x360);
       MatrixStore(s + 0x10, s + 0x310);
       func_001105E0(ILD(a, 0x2c), s + 0x10, 1);
-      func_00110000(ILD(a, 0x2c));
+      node_commit_matrix(ILD(a, 0x2c));
       t = *(float *)((char *)ILD(D_00307D08, 0x10) + D_00313B34 * 0x18);
       if (BLD(s, 0x3a0) == 'l' ? !(t >= 0.0f) : !(t <= 0.0f))
       {

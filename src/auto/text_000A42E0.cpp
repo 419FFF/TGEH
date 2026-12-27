@@ -121,7 +121,7 @@ void func_00120EA0(int,int,int,int);
 unsigned char func_000B5650(int);
 void func_00130620(float *, float *, float *, int);
 void func_001105E0(int, float *, int);
-void func_00110000(int);
+void node_commit_matrix(int);
 int func_00110300(int, char *, int);
 void func_0012F5B0(float *, float *, float *);
 void func_00095A30(int);
@@ -607,7 +607,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         matrix.m[15] = first.m[15];
         int obj = *(int *)(actor_sign.actor + 0x2c);
         func_001105E0(obj, matrix.m, 0);
-        func_00110000(obj);
+        node_commit_matrix(obj);
         float local[4], offset[4];
         local[0] = (actor_sign.height - 0.5f) * 100.0f;
         local[1] = 0;

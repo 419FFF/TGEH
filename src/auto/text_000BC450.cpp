@@ -131,7 +131,7 @@ void func_000BC4A0(void)
   int func_0009D9E0(...);
   extern int D_00314418, D_00314604, D_003147F4, D_003149E4;
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_0006B5A0(...);
   int func_0005CCC0(...);
   int func_0002D7B0(...);
@@ -181,7 +181,7 @@ void func_000BC4A0(void)
   func_000688D0();
   for (i = 0; i < 4; i++) {
     func_001105E0(*(int *)(((Player *)&D_00314360)[i].obj + 0x2c), ((Player *)&D_00314360)[i].mtx, 0);
-    func_00110000(*(int *)(((Player *)&D_00314360)[i].obj + 0x2c));
+    node_commit_matrix(*(int *)(((Player *)&D_00314360)[i].obj + 0x2c));
   }
   func_0006B5A0(D_00314414, &D_001D2B50);
   func_0006B5A0(D_00314418, &D_001D2B50);
@@ -193,7 +193,7 @@ void func_000BC4A0(void)
   func_0005CCC0(7);
   func_0002D7B0(D_00307DF8, 1);
   func_000BBAD0();
-  func_00110000(D_00313B60);
+  node_commit_matrix(D_00313B60);
   func_000BC360();
   for (i = 0; i < 4; i++) {
     func_00103990(func_001031C0(((Player *)&D_00314360)[i].obj, &D_001D9210), 1);

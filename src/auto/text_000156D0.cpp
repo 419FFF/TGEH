@@ -25,7 +25,7 @@ void object_update_state(char* object)
     void func_0012F610(...);
     void func_0012E590(...);
     void func_001105E0(...);
-    void func_00110000(...);
+    void node_commit_matrix(...);
     float angle_from_xz(...);
     void func_00047DA0(void*, int, float, int, int, void*);
     void func_000476A0(...);
@@ -85,7 +85,7 @@ void object_update_state(char* object)
             func_0012F610(direction, matrix);
             func_0012E590(position, direction);
             func_001105E0(*(int*)(object + 0x2c), matrix, 0);
-            func_00110000(*(int*)(object + 0x2c));
+            node_commit_matrix(*(int*)(object + 0x2c));
             clip = object_get_property(object, &D_001D2A60, 0);
             anim_play(object + 0x64, 2, clip[0], clip[1], clip[2], 0);
             *(float*)(state + 0xb3) = angle_from_xz(matrix[8], matrix[10]);

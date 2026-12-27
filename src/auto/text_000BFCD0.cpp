@@ -74,7 +74,7 @@ void _func_000BFCD0(void)
   void func_001100A0(int, void *);
   void func_0012F7A0(void *, void *);
   void func_001105E0(int, void *, int);
-  void func_00110000(int);
+  void node_commit_matrix(int);
   int func_00110300(int, char *, int);
   int func_00103210(char *);
   void sound_play(int, int);
@@ -437,7 +437,7 @@ void _func_000BFCD0(void)
             func_000A2350(other + 0x64, now);
           node_copy_front_matrix(from, &pm);
           func_001105E0(to, &pm, 0);
-          func_00110000(to);
+          node_commit_matrix(to);
           func_000BEB80(from);
           D_00314D40 = clip;
           *s = 15;

@@ -19,7 +19,7 @@ void func_000A8AC0()
   extern float D_00313044, D_001E461C, D_001D27F4, float_0_0, float_1_0, D_001D4508;
   extern unsigned int *D_00313048;
   extern char D_001D7B64;
-  int func_00110330(...), sound_play(...), func_00048430(...), func_0012F120(...), func_0012ECA0(...), vec3_cross(...), func_00110000(...), node_copy_front_matrix(...), func_001105E0(...), func_00102E80(...), func_0009CB40(...), func_001100A0(...);
+  int func_00110330(...), sound_play(...), func_00048430(...), func_0012F120(...), func_0012ECA0(...), vec3_cross(...), node_commit_matrix(...), node_copy_front_matrix(...), func_001105E0(...), func_00102E80(...), func_0009CB40(...), func_001100A0(...);
   float func_0012EA60(...);
   int func_001031A0(int, float);
   A8AC0Work work;
@@ -56,7 +56,7 @@ void func_000A8AC0()
       *(int *)&frame[13] = *(int *)&work.basis.position[1];
       *(int *)&frame[14] = *(int *)&work.basis.position[2];
       func_001105E0(*(int *)(D_00312E18 + 0x2c), frame, 0);
-      func_00110000(*(int *)(D_00312E18 + 0x2c));
+      node_commit_matrix(*(int *)(D_00312E18 + 0x2c));
       func_001031A0(D_00312DE0, 1.0f);
       goto moving;
     }

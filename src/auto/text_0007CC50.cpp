@@ -129,7 +129,7 @@ void func_0007CED0(void)
   int func_00110300(...);
   int node_copy_front_matrix(int, void *);
   int func_001105E0(int, void *, int);
-  int func_00110000(int);
+  int node_commit_matrix(int);
   __m128 dummy = _mm_setzero_ps();
   float a[16];
   int *object = (int *)(g_player + 44);
@@ -138,7 +138,7 @@ void func_0007CED0(void)
   node_copy_front_matrix(node, a);
   a[13] += 10000.0f;
   func_001105E0(node, a, 0);
-  func_00110000(node);
+  node_commit_matrix(node);
   D_002FAC8C = 1;
   D_002FAC90 = 0;
   D_002FAC80 = 0.0f;
@@ -148,7 +148,7 @@ void func_0007CED0(void)
 }
 
 #pragma optimize("y", on)
-void func_0007CF70(void) { extern int g_player; extern float D_001D2888; extern unsigned char D_00308151; extern int D_002FAC8C,D_002FAC90; int node_copy_front_matrix(int,void*); int func_001105E0(int,void*,int); int func_00110000(int); void func_0005A750(void); __m128 dummy = _mm_setzero_ps(); float a[16]; int esi=*(int*)(g_player+44); node_copy_front_matrix(esi,a); a[13] -= D_001D2888; func_001105E0(esi,a,0); func_00110000(esi); D_002FAC8C=0; D_002FAC90=0; if(!D_00308151)func_0005A750(); }
+void func_0007CF70(void) { extern int g_player; extern float D_001D2888; extern unsigned char D_00308151; extern int D_002FAC8C,D_002FAC90; int node_copy_front_matrix(int,void*); int func_001105E0(int,void*,int); int node_commit_matrix(int); void func_0005A750(void); __m128 dummy = _mm_setzero_ps(); float a[16]; int esi=*(int*)(g_player+44); node_copy_front_matrix(esi,a); a[13] -= D_001D2888; func_001105E0(esi,a,0); node_commit_matrix(esi); D_002FAC8C=0; D_002FAC90=0; if(!D_00308151)func_0005A750(); }
 #pragma optimize("", on)
 /* Draws a flat disc of radius scale in 20 wedges around the origin, each wedge
    a fan of quads from the centre to its two edge points. The vertex colour is

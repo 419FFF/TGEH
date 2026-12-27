@@ -361,7 +361,7 @@ void _func_000F49D0(int char_name, char activate)
   void func_0009D280(F4Object *);
   void func_0009D780(F4Object *);
   void func_001105E0(F4Frame *, float *, int);
-  void func_00110000(F4Frame *);
+  void node_commit_matrix(F4Frame *);
   void func_00110480(int, F4Frame *, int);
   void func_0011BED0(void);
   void func_0009BF40(F4Object *);
@@ -408,7 +408,7 @@ void _func_000F49D0(int char_name, char activate)
     func_0009D280(g_player);
   func_0009D780(g_player);
   func_001105E0(g_player->frame, matrix, 0);
-  func_00110000(g_player->frame);
+  node_commit_matrix(g_player->frame);
   func_00110480(root, g_player->frame, 8);
   if (activate) {
     func_0011BED0();

@@ -152,7 +152,7 @@ void sound_play(int, int);
 void func_00110480(int, SwingNode *, int);
 void node_copy_front_matrix(SwingNode *, SwingMtx *);
 void func_001105E0(SwingNode *, SwingMtx *, int);
-void func_00110000(SwingNode *);
+void node_commit_matrix(SwingNode *);
 void func_00110330(SwingNode *, int);
 bool func_00103130(int);
 float Cos(float);
@@ -293,7 +293,7 @@ void func_0002AE60(SwingObject *object)
                     func_00110480(*object->node->unk2C, self->otherNode, 8);
                 node_copy_front_matrix(object->node, &hitMtx);
                 func_001105E0(self->otherNode, &hitMtx, 0);
-                func_00110000(self->otherNode);
+                node_commit_matrix(self->otherNode);
                 SwingNode *node = object->node;
                 object->node = self->otherNode;
                 self->otherNode = node;
@@ -313,7 +313,7 @@ void func_0002AE60(SwingObject *object)
                 SwingMtx hitMtx;
                 node_copy_front_matrix(object->node, &hitMtx);
                 func_001105E0(self->otherNode, &hitMtx, 0);
-                func_00110000(self->otherNode);
+                node_commit_matrix(self->otherNode);
                 SwingNode *node = object->node;
                 object->node = self->otherNode;
                 self->otherNode = node;

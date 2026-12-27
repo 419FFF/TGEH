@@ -41,7 +41,7 @@ void func_000E5040(int trigger, int obj)
     void func_0012F7A0(void *, int);
     void func_0012F610(void *, int);
     void func_001105E0(int, void *, int);
-    void func_00110000(int);
+    void node_commit_matrix(int);
     void func_00110330(int, int);
     void node_copy_front_matrix(int, void *);
     float Vec3Normalize(void *, void *);
@@ -74,7 +74,7 @@ void func_000E5040(int trigger, int obj)
             func_0012F7A0(&launch_pos, parent);
             copyVecE5(&launch_mtx.m[12], &launch_pos);
             func_001105E0(*(int *)(item->obj + 0x2c), &launch_mtx, 0);
-            func_00110000(*(int *)(item->obj + 0x2c));
+            node_commit_matrix(*(int *)(item->obj + 0x2c));
             func_00110330(*(int *)(item->obj + 0x2c), 1);
         }
         case 2: {

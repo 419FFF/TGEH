@@ -16,7 +16,7 @@ void func_000B88B0(void)
   int func_00091F00(...);
   int effect_start(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   extern int D_00314058;
   struct __declspec(align(16)) Mtx { float m[12]; float x, y, z, w; };
   struct Slot { int unk0; int node; char pad8[0x134]; float y; char pad140[4]; int state; char pad148[0xc]; char active; char pad155[0xb]; };
@@ -51,7 +51,7 @@ void func_000B88B0(void)
   node_copy_front_matrix(slot->node, &mtx);
   mtx.y -= 5000.0f;
   func_001105E0(slot->node, &mtx, 0);
-  func_00110000(slot->node);
+  node_commit_matrix(slot->node);
   slot->active = 0;
   D_00314058 = 0;
 }

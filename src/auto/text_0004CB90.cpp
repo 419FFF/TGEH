@@ -100,7 +100,7 @@ void func_0004CE20(int p)
     extern float func_00131760(void);
     extern void node_copy_front_matrix(int, void *);
     extern void func_001105E0(int, void *, int);
-    extern void func_00110000(int);
+    extern void node_commit_matrix(int);
     __declspec(align(16)) float local[16];
     float *f = (float *)(p + 0x110);
     switch (*(int *)(p + 0x114)) {
@@ -112,7 +112,7 @@ void func_0004CE20(int p)
             node_copy_front_matrix(*(int *)(p + 0x2c), local);
             local[13] = *(float *)(p + 0x118);
             func_001105E0(*(int *)(p + 0x2c), local, 0);
-            func_00110000(*(int *)(p + 0x2c));
+            node_commit_matrix(*(int *)(p + 0x2c));
         }
         break;
     case 1:

@@ -324,7 +324,7 @@ void func_0005C800()
     extern char D_002EED20, D_002EEDC0, D_002EED70, D_002EEC60, D_002EEC10, D_002EEE00, D_002EECC0;
     extern unsigned char D_002EECB0;
     float func_00131300(float);
-    void func_001105E0(int, void *, int), func_00110000(int), func_00122780(int), func_001227E0(int);
+    void func_001105E0(int, void *, int), node_commit_matrix(int), func_00122780(int), func_001227E0(int);
     void func_000B7190(), func_000E83C0(), func_000C76E0(), func_00066590();
     void func_000615C0(), func_000621D0(), func_000C16B0(), func_000688D0(), func_00063340(), func_0005F2F0();
     void _func_000688D0();
@@ -393,7 +393,7 @@ void func_0005C800()
         switch (D_002EECA0) {
         case 14:
             func_001105E0(D_00313B60, &D_002EECC0, 0);
-            func_00110000(D_00313B60);
+            node_commit_matrix(D_00313B60);
             break;
         case 19: {
             func_001105E0(D_00313B60, &D_002EED20, 0);
@@ -401,7 +401,7 @@ void func_0005C800()
             D_002EEC50 = (float)scale;
             D_002EECA8 = (float)((double)D_001D5410 * scale);
             func_001105E0(D_00313B60, &D_002EECC0, 0);
-            func_00110000(D_00313B60);
+            node_commit_matrix(D_00313B60);
             break;
         }
         case 1:

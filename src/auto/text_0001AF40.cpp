@@ -18,7 +18,7 @@ void func_0001AF40(int param_1)
   int func_0001AED0(...);
   int func_0009C1F0(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_00110480(...);
   int anim_play(...);
   extern char D_0000FFFF;
@@ -78,7 +78,7 @@ void func_0001AF40(int param_1)
   func_0009C1F0(*(int *)(iVar5 + 0x30), local_60);
   func_00110330(*(int *)(iVar5 + 0x30), 1);
   func_001105E0(*(int *)(iVar5 + 0x30), local_50, 0);
-  func_00110000(*(int *)(iVar5 + 0x30));
+  node_commit_matrix(*(int *)(iVar5 + 0x30));
   func_00110480(uVar1, *(int *)(iVar5 + 0x30), 8);
   anim_play(iVar5 + 0x34, 1, 1, &D_0000FFFF, 0x41c00000, 0);
   *(int *)(param_1 + 0x124) = *(int *)(param_1 + 0x2c);

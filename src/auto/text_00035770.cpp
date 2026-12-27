@@ -28,7 +28,7 @@ void vec3_scale(float *, float *, float);
 void vec3_add(float *, float *, float *);
 int anim_is_playing(char *);
 void func_001105E0(int, float *, int);
-void func_00110000(int);
+void node_commit_matrix(int);
 float func_00131550(float);
 void vec3_rotate_axis(float *, float *, float *, float);
 float func_0012E8C0(float *, float *);
@@ -159,7 +159,7 @@ void func_00035770(char *a, char *p)
             return;
         ((Vec35770 *)(p + 0x40))->set(*(Vec35770 *)(p + 0x37c));
         func_001105E0(*(int *)(a + 0x2c), (float *)(p + 0x10), 1);
-        func_00110000(*(int *)(a + 0x2c));
+        node_commit_matrix(*(int *)(a + 0x2c));
         *(int *)(p + 0x31c) = 2;
         play_clip35770(a + 0x64, *(unsigned int **)(p + 0x350), 0.0f);
         r = func_00131550(-(*(float *)(p + 0x30) / *(float *)(p + 0x38)));

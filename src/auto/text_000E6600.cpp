@@ -86,7 +86,7 @@ void func_000E69A0(int param_1)
   extern float D_001D31C8;
   int node_copy_front_matrix(int,void*);
   int func_001105E0(int,void*,int);
-  int func_00110000(int);
+  int node_commit_matrix(int);
   int sound_play(int,int);
   float func_00131760(void);
   __declspec(align(16)) char local[0x40];
@@ -94,7 +94,7 @@ void func_000E69A0(int param_1)
 
   node_copy_front_matrix(g_player[0x2c/4],local);
   func_001105E0(*(int *)(*(int *)(param_1 + 0xe1c) + 0x2c),local,0);
-  func_00110000(*(int *)(*(int *)(param_1 + 0xe1c) + 0x2c));
+  node_commit_matrix(*(int *)(*(int *)(param_1 + 0xe1c) + 0x2c));
   sound_play(*(int *)(param_1 + 0xe1c),1);
   f = func_00131760() * D_001D31C8;
   *(int *)(param_1 + 0xe28) = 1;

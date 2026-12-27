@@ -231,7 +231,7 @@ void func_0005F110(void)
   int func_00110480(...);
   int node_copy_front_matrix(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   void func_0012ED50(void *, void *, float);
   int func_0012E5C0(...);
   int func_00130620(...);
@@ -259,14 +259,14 @@ void func_0005F110(void)
     view.pos.z = follow.pos.z;
     view.pos.w = follow.pos.w;
     func_001105E0(D_00313B60, &view, 0);
-    func_00110000(D_00313B60);
+    node_commit_matrix(D_00313B60);
   }
   *(int *)&view.pos.x = g_cameraPosition;
   *(int *)&view.pos.y = *(int *)&D_002EEF0C;
   *(int *)&view.pos.z = D_002EEF10;
   *(int *)&view.pos.w = D_002EEF14;
   func_001105E0(D_00313B60, &view, 1);
-  func_00110000(D_00313B60);
+  node_commit_matrix(D_00313B60);
   D_002EEE68 = 30.0f;
   D_002EEC50 = 1.0f / func_00131300(0.61086524f); /* 35 degrees */
   D_002EECA8 = D_002EEC50 * 1.3333334f;

@@ -107,7 +107,7 @@ void func_00036370(int object, int* state)
     void object_activate(...);
     int find_object_by_name(...);
     void func_001105E0(...);
-    void func_00110000(...);
+    void node_commit_matrix(...);
     void func_0006E280();
     float vec3_length(void*);
     extern char D_001D29E4, D_001D3CB8, D_001D42B8, D_001D4234;
@@ -172,7 +172,7 @@ void func_00036370(int object, int* state)
                     int* anim_clip = (int*)object_get_property(object, &D_001D42B8, 0);
                     anim_play(object + 0x64, 2, anim_clip[0], anim_clip[1], anim_clip[2], 0);
                     func_001105E0(*(int*)(object + 0x2c), state + 4, 1);
-                    func_00110000(*(int*)(object + 0x2c));
+                    node_commit_matrix(*(int*)(object + 0x2c));
                     return;
                 }
             }

@@ -347,14 +347,14 @@ int __stdcall func_00147D84(const char *name)
     extern int (__stdcall * __imp__NtSetInformationFile)(void*, void*, void*, unsigned int, unsigned int);
     extern int (__stdcall * __imp__NtClose)(void*);
     extern void __stdcall _func_0010AAD1(int);
-    extern int _func_00110000;
+    extern int node_commit_matrix;
     void *handle;
     int status;
     __imp__RtlInitAnsiString(l.ansi, name);
     l.ansiPtr = l.ansi;
     l.root = -3;
     l.attr = 0x40;
-    status = __imp__NtOpenFile(&handle, (unsigned int)&_func_00110000, &l.root, l.io, 7, 0x4021);
+    status = __imp__NtOpenFile(&handle, (unsigned int)&node_commit_matrix, &l.root, l.io, 7, 0x4021);
     if (status < 0) {
         _func_0010AAD1(status);
         return 0;

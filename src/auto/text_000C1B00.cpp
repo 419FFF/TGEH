@@ -53,7 +53,7 @@ void func_000C1BD0(void)
   int func_0012F120(...);
   int func_00130620(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int find_object_by_name(...);
   int func_00115170(...);
   int MatrixMultiplyInPlace(...);
@@ -83,7 +83,7 @@ void func_000C1BD0(void)
     func_00130620(&cam, &cam.pos, &player_xf.pos, 0);
     func_001105E0(D_00313B60, &cam, 0);
     if (D_00314ED4 == 1) {
-      func_00110000(D_00313B60);
+      node_commit_matrix(D_00313B60);
     }
     D_00314ED4 = 2;
     return;

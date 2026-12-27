@@ -23,7 +23,7 @@ void _func_00026510(int param_1)
   int func_0012ECA0(...);
   int MatrixMultiplyInPlace(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_00045A60(...);
   int func_000A1BB0(...);
   int func_00131990(...);
@@ -56,7 +56,7 @@ void _func_00026510(int param_1)
     func_0012ECA0(local_90 + 0x30, piVar1[5]);
     MatrixMultiplyInPlace(local_90, local_50);
     func_001105E0(*(int *)(*piVar1 + 0x2c), local_90, 0);
-    func_00110000(*(int *)(*piVar1 + 0x2c));
+    node_commit_matrix(*(int *)(*piVar1 + 0x2c));
     *(char *)((int)piVar1 + 0x1a) = 0;
   } else {
     *(char *)((int)piVar1 + 0x1a) = 1;

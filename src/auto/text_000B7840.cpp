@@ -81,7 +81,7 @@ void func_000B7AE0(char *param)
   int find_object_by_name(char *);
   void node_copy_front_matrix(int, void *);
   void func_001105E0(int, void *, int);
-  void func_00110000(int);
+  void node_commit_matrix(int);
   void func_00012D60(int *, int);
   struct Vec { float x, y, z; };
   struct Mat { Vec right; float w0; Vec up; float w1; Vec at; float w2; Vec pos; float w3; };
@@ -119,7 +119,7 @@ void func_000B7AE0(char *param)
   g->mat = mat;
   func_000D5170(&g->mat, g->unk1950[0xb]);
   func_001105E0(g->unk1954, &mat, 0);
-  func_00110000(g->unk1954);
+  node_commit_matrix(g->unk1954);
   func_00012D60(g->unk1950, 0x2f);
   g->unk19e0 = 1;
 }
@@ -154,7 +154,7 @@ void func_000B7C50(int arg)
   void func_00103990(...);
   void node_copy_front_matrix(...);
   void func_001105E0(...);
-  void func_00110000(int);
+  void node_commit_matrix(int);
   void func_000B7AB0(void);
   char *param = (char *) arg;
   int state;
@@ -256,7 +256,7 @@ void func_000B7C50(int arg)
     *((float *) (state + 0x1a38)) += sz * 200.0f;
   }
   func_001105E0(*((int *) ((*((int *) (state + 0x19f0))) + 0x2c)), mtx, 0);
-  func_00110000(*((int *) (state + 0x19f4)));
+  node_commit_matrix(*((int *) (state + 0x19f4)));
 }
 
 extern int D_00314240,D_003142E0,D_0031405C;

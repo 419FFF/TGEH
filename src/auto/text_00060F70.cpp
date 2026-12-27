@@ -111,7 +111,7 @@ void func_00061130(void)
   int node_copy_front_matrix(...);
   int func_00130620(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_0012ECA0(void *, float);
   int spline_eval(int, float, void *, int);
   float Sin(float);
@@ -197,8 +197,8 @@ void func_00061130(void)
   func_001105E0(D_002EEFF0, view, 0);
   if (D_002EF028)
   {
-    func_00110000(D_00313B60);
-    func_00110000(D_002EEFF0);
+    node_commit_matrix(D_00313B60);
+    node_commit_matrix(D_002EEFF0);
     D_002EF028 = 0;
   }
 }

@@ -55,7 +55,7 @@ void func_00015F30(char *a)
   void func_0012F5B0(float *, float *, float *);
   void vec3_add_to(float *, float *);
   void func_001105E0(int, float *, int);
-  void func_00110000(int);
+  void node_commit_matrix(int);
   void func_00047DA0(char *, unsigned int *, float, int, float, float *);
   int func_000492F0(char *, float *, float *);
   void func_00045D00(char *, float *);
@@ -146,7 +146,7 @@ void func_00015F30(char *a)
     anim = s->anim0;
     anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0);
     func_001105E0(*(int *)(a + 0x2c), m, 0);
-    func_00110000(*(int *)(a + 0x2c));
+    node_commit_matrix(*(int *)(a + 0x2c));
     s->state = 4;
     v[0] = *(float *)(a + 0xe8);
     v[2] = *(float *)(a + 0xf0);

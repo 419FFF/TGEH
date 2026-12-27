@@ -97,7 +97,7 @@ void func_000CCDA0(void) {
    finally applies the scene's blend property (bits 1 and 3) to the output level. */
 void func_000CCDB0()
 {
- int find_object_by_name(...),func_0012F120(...),func_001105E0(...),func_00110000(...),func_000CB7B0(...),func_000CC190(...),func_000CAC40(...),func_000CAB50(...),func_000CB540(...);
+ int find_object_by_name(...),func_0012F120(...),func_001105E0(...),node_commit_matrix(...),func_000CB7B0(...),func_000CC190(...),func_000CAC40(...),func_000CAB50(...),func_000CB540(...);
  float* object_get_property(int,void*,int);
  void func_00116130(int,float);
  extern char D_001DAB0C,D_001DAAF8;extern unsigned char D_001DAA94;
@@ -110,7 +110,7 @@ void func_000CCDB0()
  D_00318D10=find_object_by_name(&D_001DAB0C);D_00318D14=find_object_by_name(&D_001DAAF8);
  D_0031AA08=0;D_0031AC68=1.0f;D_001E4A3C=4;D_0031AC58=1.0f;D_0031A950=1;
  D_0031765C=0;D_00317644=0;
- func_0012F120(matrix);func_001105E0(*(int*)(D_00318D10+44),matrix,1);func_00110000(*(int*)(D_00318D10+44));
+ func_0012F120(matrix);func_001105E0(*(int*)(D_00318D10+44),matrix,1);node_commit_matrix(*(int*)(D_00318D10+44));
  D_001E4AC0=D_001E4A88;
 D_001E4ADC=D_001E4AA4;
 D_001E4AC4=D_001E4A8C;

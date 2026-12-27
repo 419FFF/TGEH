@@ -227,7 +227,7 @@ extern void __cdecl _func_0012F7A0(void *, void *);
 extern void __cdecl node_copy_front_matrix(int, void *);
 extern void __cdecl _func_0012F910(void *, float);
 extern void __cdecl _func_001105E0(int, void *, int);
-extern void __cdecl _func_00110000(int);
+extern void __cdecl node_commit_matrix(int);
 extern float __cdecl _func_00131760(void);
 #pragma optimize("y", on)
 void __cdecl _func_000BECD0(void)
@@ -258,7 +258,7 @@ void __cdecl _func_000BECD0(void)
       m[14] = v[2];
       _func_0012F910(m, 0.4f);
       _func_001105E0(*(int *)(list[i + 1] + 0x2c), m, 0);
-      _func_00110000(*(int *)(list[i + 1] + 0x2c));
+      node_commit_matrix(*(int *)(list[i + 1] + 0x2c));
       *s = 0xb;
       D_00314DE4 = _func_00131760() * D_001D28C0 + g_game_time;
       return;
@@ -343,7 +343,7 @@ void __cdecl _func_000BEE40(char slot, float base_yaw)
         else
           _func_0012FE20(&aim, zero, ang, zero);
         _func_001105E0(list->objs[i]->node, &aim, 0);
-        _func_00110000(list->objs[i]->node);
+        node_commit_matrix(list->objs[i]->node);
         if (vec3_length(&dir) > 50.0f)
           vec3_length(&dir);
         _func_0012F0F0(&spread);

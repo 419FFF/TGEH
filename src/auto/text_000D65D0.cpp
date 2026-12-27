@@ -266,7 +266,7 @@ void func_000D6C00(void)
   extern undefined D_0031B870;
   int func_000D6490(...);
   int func_000D51E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   char func_000D5E00(void);
   extern undefined4 D_0031B9B0;
   extern undefined4 D_0031B8F8;
@@ -312,7 +312,7 @@ void func_000D6C00(void)
       offset[2] = 0xc32a0000; /* (0, 0, -42.5): drop below the origin */
       func_000D6490(((undefined *)&D_0031B8A0), &offset[0], 0x3fc90fdb);
       func_000D51E0(((undefined *)&D_0031B870), D_0031B864);
-      func_00110000(D_0031B860);
+      node_commit_matrix(D_0031B860);
       D_0031B900 = 0x1f;
       pos[0] = D_0031B8A0;
       pos[1] = D_0031B8A4;

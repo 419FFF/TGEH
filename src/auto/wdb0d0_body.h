@@ -345,7 +345,7 @@
         ((V3 *)(g + 0x7d0))->set(POS);
         *(float *)(g + 0x7d4) -= 20.0f;
         part_update_transform((int)(g + 0x7a0), (void *)*(int *)(g + 0x794));
-        func_00110000(*(int *)(g + 0x794));
+        node_commit_matrix(*(int *)(g + 0x794));
         s->state = 0xb;
         GO_HOME();
         s->c0 = 1;
@@ -415,6 +415,6 @@
     mtx[14] = tv[2];
     func_001105E0(s->node, mtx, 0);
     if (s->c0) {
-        func_00110000(s->node);
+        node_commit_matrix(s->node);
         s->c0 = 0;
     }

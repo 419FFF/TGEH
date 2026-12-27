@@ -371,7 +371,7 @@ void spline_track_update(int param_1, int *param_2)
   float func_0012EA60(...);
   int func_0006B640(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_00048430(...);
   __declspec(align(16)) float mtx[4][4];
   switch (param_2[3]) {
@@ -386,7 +386,7 @@ void spline_track_update(int param_1, int *param_2)
       func_0006B640(mtx, dir);
     }
     func_001105E0(*(int *)(param_1 + 0x2c), mtx, 0);
-    func_00110000(*(int *)(param_1 + 0x2c));
+    node_commit_matrix(*(int *)(param_1 + 0x2c));
     param_2[3] = 1;
     break;
   }

@@ -1011,7 +1011,7 @@ void func_0008F400(void)
   int func_0011F920(int);
   float func_000957F0(float *, int *, int);
   void func_001105E0(int, float *, int);
-  void func_00110000(int);
+  void node_commit_matrix(int);
   int func_00096940(int);
   void func_00095A30(int);
   void func_001206B0(void);
@@ -1062,7 +1062,7 @@ void func_0008F400(void)
           m[14] = p->z;
           m[13] += func_000957F0(&m[12], &hit, 1);
           func_001105E0(obj, m, 0);
-          func_00110000(obj);
+          node_commit_matrix(obj);
           if (hit == 0 || func_00096940(hit) == 0) {
             func_00095A30(obj);
             func_001206B0();

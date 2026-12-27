@@ -129,7 +129,7 @@ int _func_00115100(int, void *); void _func_001100A0(int, int *); void vec3_sub(
 void _func_0004F290(int); float _func_000A1EE0(int); int _ftol2(void); void _func_000A1D10(int, int, int, int, float, float); void _func_000A1F10(int, float);
 void _func_000204F0(int); void _func_0007C3F0(float, int, int, int); void _func_0001E500(int); int _func_000A1F50(int); void _func_00110330(int, int);
 char _func_0004F1D0(int); void anim_play(int, int, int, int, int, float); int anim_is_playing(int); void _func_00056C00(int, int *);
-float angle_to_player(int); float _func_00012070(float, float); void _func_00110000(int); void _func_000F8FA0(int); void _func_00014DB0(int);
+float angle_to_player(int); float _func_00012070(float, float); void node_commit_matrix(int); void _func_000F8FA0(int); void _func_00014DB0(int);
 unsigned int enemy_sense_player(int, int *, int, int, int, int); int _func_000F8F40(int); void _func_00110420(int, int); void _func_00110480(int, int, int);
 void _func_0012F120(float *); void _func_000475E0(float *, int *, int *, int, int *); void _func_0004F0F0(int, float *, int *); void _func_001105E0(int, void *, int); void _func_0007C4C0(int);
 /* The end frame 0xFFFF (play to the last frame); the target's analysis read the constant as an address. */
@@ -379,7 +379,7 @@ void func_0001EAC0(int p)
                 if (_func_000A1EE0(s[0x99]) >= 11.0f) {
                     func_0001E7F0(p, s[0x9f]);
                     _func_00110330(*(int *)(s[0x9f] + 0x2c), 1);
-                    _func_00110000(*(int *)(s[0x9f] + 0x2c));
+                    node_commit_matrix(*(int *)(s[0x9f] + 0x2c));
                     _func_000F8FA0(s[0x9f]);
                     _func_00110330(s[0x9d], 0);
                     s[1] = 2;
@@ -402,7 +402,7 @@ void func_0001EAC0(int p)
                 if (_func_000A1EE0(s[0x98]) >= 11.0f) {
                     func_0001E890(p, s[0x9e]);
                     _func_00110330(*(int *)(s[0x9e] + 0x2c), 1);
-                    _func_00110000(*(int *)(s[0x9e] + 0x2c));
+                    node_commit_matrix(*(int *)(s[0x9e] + 0x2c));
                     _func_000F8FA0(s[0x9e]);
                     _func_00110330(s[0x9c], 0);
                     s[1] = 5;

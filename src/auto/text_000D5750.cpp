@@ -58,7 +58,7 @@ extern "C" void func_000D5750(char c)
   void vec3_sub_out(char *, char *, char *);
   void func_0012E620(char *, char *, char *);
   void part_update_transform(char *, int);
-  void func_00110000(int);
+  void node_commit_matrix(int);
   char buf[16];
   char *current = &D_0031E4E0;
   if (*current == 3) vec3_sub_out(buf, D_0031BBC0, D_0031D530);
@@ -66,7 +66,7 @@ extern "C" void func_000D5750(char c)
   if (c == 3) func_0012E620(D_0031BBC0, buf, D_0031D530);
   else func_0012E620(D_0031BBC0, buf, D_0031BD00[c][D_001E5380[c][6]]);
   part_update_transform(D_0031BB90, D_0031BB84);
-  func_00110000(D_0031BB84);
+  node_commit_matrix(D_0031BB84);
   *current = c;
 }
 

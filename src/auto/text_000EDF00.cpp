@@ -18,7 +18,7 @@ void func_000EDF00(void)
   extern undefined4 D_003246CC;
   int func_00110480(...);
   extern undefined4 D_003246D0;
-  int func_00110000(...);
+  int node_commit_matrix(...);
   D_003246F4 = 0;
   switch(D_00313B54) {
   case 3:
@@ -49,8 +49,8 @@ void func_000EDF00(void)
   func_0009D280(*(undefined4 *)(((undefined *)&D_00324620) + D_003246E8 * 4));
   func_00110480(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c),8);
   func_00110480(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c),8);
-  func_00110000(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c));
-  func_00110000(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c));
+  node_commit_matrix(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c));
+  node_commit_matrix(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c));
   return;
 }
 
@@ -99,7 +99,7 @@ void __cdecl _func_000EE040(void)
   _func_001105E0(*(int *)(_D_00324620[_D_003246CC] + 0x2c), s.a, 0);
 }
 
-extern void __cdecl _func_00110000(int);
+extern void __cdecl node_commit_matrix(int);
 void __cdecl _func_000EE120(void)
 {
   __declspec(align(16)) int m[16];
@@ -135,8 +135,8 @@ void __cdecl _func_000EE120(void)
     _func_001105E0(*(int *)(_D_00324620[D_003246E8] + 0x2c), m, 0);
     m[13] = 0;
   }
-  _func_00110000(*(int *)(_D_00324620[D_003246CC] + 0x2c));
-  _func_00110000(*(int *)(_D_00324620[D_003246E8] + 0x2c));
+  node_commit_matrix(*(int *)(_D_00324620[D_003246CC] + 0x2c));
+  node_commit_matrix(*(int *)(_D_00324620[D_003246E8] + 0x2c));
 }
 
 /* Sets up the three visible menu slots. With animate clear, it only re-activates them and
@@ -145,7 +145,7 @@ void __cdecl _func_000EE120(void)
 static __declspec(noinline) void func_000EE290(bool animate)
 {
   extern int D_00324638,D_0032463C,D_003246D0;
-  int func_0009D280(...); int func_00110480(...); int func_0012F120(...); int func_0012FE20(...); int func_001105E0(...); int func_00110000(...);
+  int func_0009D280(...); int func_00110480(...); int func_0012F120(...); int func_0012FE20(...); int func_001105E0(...); int node_commit_matrix(...);
   int object_activate(...);
   int func_00110420(...);
   int func_0012E650(...);
@@ -198,9 +198,9 @@ static __declspec(noinline) void func_000EE290(bool animate)
   func_001105E0(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246F4 * 4) + 0x2c),spin_mtx,0);
   func_0012FE20(spin_mtx,0,0xc0060a8b,0);
   func_001105E0(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c),spin_mtx,0);
-  func_00110000(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246F4 * 4) + 0x2c));
-  func_00110000(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c));
-  func_00110000(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c));
+  node_commit_matrix(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246F4 * 4) + 0x2c));
+  node_commit_matrix(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c));
+  node_commit_matrix(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c));
   return;
 }
 
@@ -211,7 +211,7 @@ void func_000EE570(void)
   int func_0012F120(...);
   int func_001105E0(...);
   int func_0012FE20(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   extern char D_0031125C;
   extern char D_00310FA8;
   extern char D_00310CF4;
@@ -279,9 +279,9 @@ LAB_00002725:
   func_001105E0(*(int *)(D_00324620[D_003246F4] + 0x2c),matrix,0);
   func_0012FE20(matrix,0,0xc0060a8b,0);
   func_001105E0(*(int *)(D_00324620[D_003246E8] + 0x2c),matrix,0);
-  func_00110000(*(int *)(D_00324620[D_003246F4] + 0x2c));
-  func_00110000(*(int *)(D_00324620[D_003246CC] + 0x2c));
-  func_00110000(*(int *)(D_00324620[D_003246E8] + 0x2c));
+  node_commit_matrix(*(int *)(D_00324620[D_003246F4] + 0x2c));
+  node_commit_matrix(*(int *)(D_00324620[D_003246CC] + 0x2c));
+  node_commit_matrix(*(int *)(D_00324620[D_003246E8] + 0x2c));
   return;
 }
 
@@ -1815,7 +1815,7 @@ void _func_000F3890(void)
   void func_000EDE70(void);
   void func_0009F370(void);
   void func_000EE040(void);
-  void func_00110000(int);
+  void node_commit_matrix(int);
   void func_000EFA70(void);
   void func_000EE570(void);
   void func_000EE890(void);
@@ -1857,7 +1857,7 @@ void _func_000F3890(void)
     D_003246CC = 7;
     func_000EE040();
     D_00324694 = 0xe;
-    func_00110000(D_003246F0);
+    node_commit_matrix(D_003246F0);
     D_003246D4 = 0.0f;
     D_003246B8 = 0;
   }
@@ -1869,7 +1869,7 @@ void _func_000F3890(void)
     func_0009F370();
     func_000EFA70();
     func_000EE570();
-    func_00110000(D_003246F0);
+    node_commit_matrix(D_003246F0);
     busy = 1;
     D_003246F8 = -1;
     break;

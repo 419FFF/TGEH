@@ -45,7 +45,7 @@ extern "C++" void node_copy_front_matrix(int, void *);
 extern "C++" void func_001105E0(int, void *, int);
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-extern "C++" void func_00110000(int);
+extern "C++" void node_commit_matrix(int);
 
 /* The minigame's state from its root model on: one object, so a horse's store may alias the root. */
 struct MagnetRoom_000D3A60 {
@@ -67,7 +67,7 @@ static __forceinline void place_model_000D3A60(int model)
   world[14] = root[14];
       extern void func_001105E0(int, void *, bool);
     func_001105E0(model, world, false);
-    func_00110000(model);
+    node_commit_matrix(model);
 }
 
 /* A copy of text_000D2FF0.cpp's function, which was in this function's file: the compiler sees what it leaves alone. */
@@ -81,7 +81,7 @@ inline __declspec(noinline) void func_000D3780(int model)
   world[13] = root[13] - D_001D3418;
   world[14] = root[14];
   func_001105E0(model, world, 0);
-  func_00110000(model);
+  node_commit_matrix(model);
 }
 
 #pragma optimize("y", on)
@@ -189,7 +189,7 @@ void func_000D3A60(void)
   func_000D2F90(&D_0031B8A0);
   D_0031B8F4 = D_0031B8A0;
   func_000D51E0(D_0031B870, D_0031B864);
-  func_00110000(D_0031B860);
+  node_commit_matrix(D_0031B860);
 
   for (i = 0; i < 16; i++) {
     func_0013E469(name, "peg%d", i + 1);

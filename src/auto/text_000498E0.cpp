@@ -12,7 +12,7 @@ void _func_000498E0(int self)
   int func_0012F7A0(...);
   int func_0012F120(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   extern int g_player;
   float func_0012E7B0(...);
   extern float D_001D3418;
@@ -67,7 +67,7 @@ void _func_000498E0(int self)
     m1[13] = local_12c[1];
     m1[14] = local_12c[2];
     func_001105E0(*(int *)(self + 0x2c), m1, 0);
-    func_00110000(*(int *)(self + 0x2c));
+    node_commit_matrix(*(int *)(self + 0x2c));
     *(char *)((char *)state + 0x264) = 0;
     node_copy_front_matrix(*(int *)(self + 0x2c), m3);
     node_copy_front_matrix(*(int *)(g_player + 0x2c), m2);
@@ -213,7 +213,7 @@ void func_00049F90(int *p)
   void func_0012F120(float *);
   void func_000475E0(float *, int *, int *, float, int);
   void func_001105E0(int, float *, int);
-  void func_00110000(int);
+  void node_commit_matrix(int);
   void func_00045A60(int *);
   int func_000A1BB0(int *, char *);
   void func_00131990(char *);
@@ -264,7 +264,7 @@ void func_00049F90(int *p)
   v[1] = 0;
   func_000475E0(m, v, state + 0x1a, *fp, 0);
   func_001105E0(p[0x2c / 4], m, 1);
-  func_00110000(p[0x2c / 4]);
+  node_commit_matrix(p[0x2c / 4]);
   cfg[0] = 0;
   cfg[1] = 0x3f800000;
   cfg[2] = 0x3f800000;

@@ -236,7 +236,7 @@ void _func_000E34A0(int param_1, float *param_2)
 }
 void func_000E35C0(char *base, E35C0Node *target)
 {
-  int func_00110000(...);
+  int node_commit_matrix(...);
   E35C0Node *arr = (E35C0Node *)(base + 0x2e0);
   int i;
   bool found = false;
@@ -253,7 +253,7 @@ void func_000E35C0(char *base, E35C0Node *target)
   volatile int val = *(int *)(base + 0xb80);
   float sum = 0.0f;
   _func_000E34A0((int)base, (float *)&arr[0x12]);
-  func_00110000(arr[0x12].obj[0xb]);
+  node_commit_matrix(arr[0x12].obj[0xb]);
   for (i = 0x11; i >= 0; i--) {
     if (arr[i].state == 1) {
       sum += *(float *)&arr[i + 1].obj[0xe];
@@ -261,7 +261,7 @@ void func_000E35C0(char *base, E35C0Node *target)
       arr[i].val = val;
       arr[i].y = *(float *)(base + 0xb24) - sum;
       _func_000E34A0((int)base, (float *)&arr[0x12]);
-      func_00110000(arr[i].obj[0xb]);
+      node_commit_matrix(arr[i].obj[0xb]);
     }
   }
 }
@@ -277,7 +277,7 @@ void func_000E3690(int param_1, int param_2, float param_3)
   int node_copy_front_matrix(...);
   int func_0012E650(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_000120B0(int, float, int, int);
   int iVar2;
   int in[3];
@@ -300,7 +300,7 @@ void func_000E3690(int param_1, int param_2, float param_3)
   ma[13] = mb[12 + 1];
   ma[14] = mb[12 + 2];
   func_001105E0(*(int *)(D_00307DF8 + 0x2c), ma, 0);
-  func_00110000(*(int *)(D_00307DF8 + 0x2c));
+  node_commit_matrix(*(int *)(D_00307DF8 + 0x2c));
   float zero = float_0_0;
   **(int **)(D_00307DF8 + 0x110) = 2;
   D_003080FC = *(int *)(param_2 + 0x10);
@@ -354,7 +354,7 @@ void func_000E3880(int param_1, char *owner, int **item, int mode)
     int func_00110330(int, int);
     int node_copy_front_matrix(int, void *);
     int func_001105E0(int, void *, int);
-    int func_00110000(int);
+    int node_commit_matrix(int);
     int func_000E37C0(int *);
     __declspec(align(16)) float m[16];
     int **list = (int **)(owner + 0x2c4);
@@ -374,7 +374,7 @@ void func_000E3880(int param_1, char *owner, int **item, int mode)
     node_copy_front_matrix((*(int ***)(owner + 0x2bc + D_001E5840 * 4))[0][0x2c / 4], m);
     m[14] = (float)((double)((float *)*item)[0x38 / 4] * 2.0 + m[14]);
     func_001105E0((*item)[0x2c / 4], m, 0);
-    func_00110000((*item)[0x2c / 4]);
+    node_commit_matrix((*item)[0x2c / 4]);
     v = func_000E37C0(*item);
     if (mode == 1)
         goto zero;
@@ -606,7 +606,7 @@ struct S_D_000E34A0_arg0 {
 };
 // Prototypes
 int func_000E34A0(int param_1, undefined4 *param_2);
-int func_00110000(undefined4 *param_1);
+int node_commit_matrix(undefined4 *param_1);
 extern unsigned int D_00322820;
 extern unsigned int g_player;
 extern float D_001D35F8; // Used in comparison (ABS(float - float) < float)

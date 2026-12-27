@@ -20,7 +20,7 @@ void func_00029D50(int actor)
   int func_00029CB0(...);
   int func_0009C1F0(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_00110480(...);
   int anim_play(...);
   int state;
@@ -79,7 +79,7 @@ void func_00029D50(int actor)
   func_0009C1F0(*(int *)(list + 0x30), anim);
   func_00110330(*(int *)(list + 0x30), 1);
   func_001105E0(*(int *)(list + 0x30), &xform, 0);
-  func_00110000(*(int *)(list + 0x30));
+  node_commit_matrix(*(int *)(list + 0x30));
   func_00110480(parent, *(int *)(list + 0x30), 8);
   anim_play(list + 0x34, 1, 1, 0x18, 0x41c00000, 0);
   *(int *)(state + 0xd4) = *(int *)(actor + 0x2c);
@@ -275,7 +275,7 @@ void func_0002A2C0(int obj)
     void func_0012FCF0(float *, float);
     void func_00130590(float *);
     void func_001105E0(int, float *, int);
-    void func_00110000(int);
+    void node_commit_matrix(int);
     void func_00110420(int, int);
     void func_00110480(int, int, int);
     void func_000F8FA0(int);
@@ -346,7 +346,7 @@ void func_0002A2C0(int obj)
     func_0012FCF0(world_mat, -state_f[0xb]);
     func_00130590(world_mat);
     func_001105E0(*(int *)(obj + 0x2c), world_mat, 0);
-    func_00110000(*(int *)(obj + 0x2c));
+    node_commit_matrix(*(int *)(obj + 0x2c));
     func_00110420(**(int **)(*(int *)(obj + 0x2c) + 0x2c), *(int *)(obj + 0x2c));
     func_00110480(*(int *)(state[0x13] + 0xe0), *(int *)(obj + 0x2c), 8);
     func_000F8FA0(obj);

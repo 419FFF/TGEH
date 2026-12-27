@@ -56,7 +56,7 @@ void func_000DA800(void)
   void vec3_rotate(float *, float *);
   void func_0012E590(float *, float *);
   void func_000D5170(float *, int);
-  void func_00110000(int);
+  void node_commit_matrix(int);
   void func_0012E730(float *);
   void func_0002D7B0(int, int);
   void func_00110420(int, int);
@@ -163,7 +163,7 @@ void func_000DA800(void)
   vec3_rotate(lift, grind);
   func_0012E590((float *)(game + 0x440), lift);
   func_000D5170(grind, *(int *)(game + 0x404));
-  func_00110000(*(int *)(game + 0x404));
+  node_commit_matrix(*(int *)(game + 0x404));
 
   *(int *)(game + 0x8) = *object_get_property(*(int *)scene, "NumLensesRequired", 0);
   *(int *)(game + 0xc) = *object_get_property(*(int *)scene, "SecsUntilEclipse", 0);

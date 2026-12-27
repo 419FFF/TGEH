@@ -68,7 +68,7 @@ void func_000C1E50(void)
     char func_000B5650(int);
     void func_000A68F0(float);
     void func_001105E0(int, void *, int);
-    void func_00110000(int);
+    void node_commit_matrix(int);
     int *object_get_property(int, void *, int);
     void state_enter(int, int *);
     void func_00056C00(int, int *);
@@ -123,7 +123,7 @@ void func_000C1E50(void)
     switch (s[0]) {
     case 0:
         func_001105E0(OI(0x2c), D_00314E80, 0);
-        func_00110000(OI(0x2c));
+        node_commit_matrix(OI(0x2c));
         memset(s + 2, 0, 0x95 * 4);
         s[3] = (int)object_get_property(obj, D_001D2968, 0);
         s[4] = (int)object_get_property(obj, D_001D4DDC, 0);
@@ -319,10 +319,10 @@ void func_000C1E50(void)
             vec3_rotate(v, m2);
             func_0012E650(m2 + 12, v);
             func_001105E0(OI(0x2c), m2, 0);
-            func_00110000(OI(0x2c));
+            node_commit_matrix(OI(0x2c));
         }
         func_001105E0(*(int *)(g_player + 0x2c), m2, 0);
-        func_00110000(*(int *)(g_player + 0x2c));
+        node_commit_matrix(*(int *)(g_player + 0x2c));
         if (SB(0x2dd)) {
             if (s[1] > D_001E48B8[D_00314ED8] / 2) {
                 s[0] = 0xa;
@@ -406,7 +406,7 @@ void func_000C1E50(void)
         ((int *)m)[14] = src[2];
         m[12] -= 3000.0f;
         func_001105E0(*(int *)(g_player + 0x2c), m, 0);
-        func_00110000(*(int *)(g_player + 0x2c));
+        node_commit_matrix(*(int *)(g_player + 0x2c));
         if (s[0xb1])
             func_000A1C00(s[0xb1]);
         s[0xb1] = 0;

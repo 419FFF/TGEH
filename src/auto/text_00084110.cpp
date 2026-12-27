@@ -42,7 +42,7 @@ void func_000841F0(int param_1, int param_2)
   int func_0011F920(...);
   extern float D_001D2B64;
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_00095B30(...);
   int func_001206B0(...);
   int func_0011F960(...);
@@ -64,7 +64,7 @@ void func_000841F0(int param_1, int param_2)
     *(float *)(param_2 + 0x30) = *(float *)(param_2 + 0x30) - D_001D2B64;
     *(float *)(param_2 + 0x34) = *(float *)(param_2 + 0x34) - D_001D2B64;
     func_001105E0(iVar1,param_2,0);
-    func_00110000(iVar1);
+    node_commit_matrix(iVar1);
     *(undefined4 *)(param_2 + 0x30) = uVar2;
     *(undefined4 *)(param_2 + 0x34) = uVar3;
     func_00095B30(iVar1);
@@ -85,7 +85,7 @@ void func_000842B0(int param_1, int param_2)
   int func_0011F920(...);
   extern float D_001E3F90;
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_00095A30(...);
   int func_001206B0(...);
   int func_0011F960(...);
@@ -107,7 +107,7 @@ void func_000842B0(int param_1, int param_2)
       *(float *)(param_2 + 0x38) = *(float *)(param_2 + 0x38) - D_001E3F90;
     }
     func_001105E0(iVar1,param_2,0);
-    func_00110000(iVar1);
+    node_commit_matrix(iVar1);
     if (param_1 == 5) {
       *(float *)(param_2 + 0x38) = D_001E3F90 + *(float *)(param_2 + 0x38);
     }

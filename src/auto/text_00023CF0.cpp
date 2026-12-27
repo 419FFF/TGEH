@@ -24,7 +24,7 @@ void _func_00023CF0(int self)
   int func_0006B640(...);
   int func_001105E0(...);
   int *func_0009C7A0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_00045A60(...);
   int func_000A1BB0(...);
   int func_00131990(...);
@@ -68,7 +68,7 @@ void _func_00023CF0(int self)
   func_0006B640(&mat, &vec);
   *(Vec3 *)mat.m[3] = *(Vec3 *)&pos;
   func_001105E0(*(int *)(self + 0x2c), &mat, 1);
-  func_00110000(*(int *)(self + 0x2c));
+  node_commit_matrix(*(int *)(self + 0x2c));
   *(char *)(path + 0x14) = 0;
   path[0xb] = *func_0009C7A0(self, "SpeedRun", 0);
   path[0xc] = 0;
@@ -93,7 +93,7 @@ void func_00023F00(int param_1)
   int func_0001B7F0(...);
   int func_000480E0(...);
   int func_001105E0(...);
-  int func_00110000(...);
+  int node_commit_matrix(...);
   int func_0006B640(...);
   int *func_0009C7A0(...);
   int func_000A1F50(...);
@@ -265,7 +265,7 @@ void func_00023F00(int param_1)
       func_0012ECA0(mat.m[0], -1.0f);
       func_0012ECA0(mat.m[2], -1.0f);
       func_001105E0(self->node, &mat, 1);
-      func_00110000(self->node);
+      node_commit_matrix(self->node);
       float *frames = (float *)func_0009C7A0(self, D_001D2968, 0);
       func_000A22B0(&self->anim, 2, frames[0], frames[1], frames[2], 0.0f);
     }

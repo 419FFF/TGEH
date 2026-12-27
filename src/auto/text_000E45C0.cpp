@@ -68,7 +68,7 @@ int func_001031C0(ObjE5 *, char *);
 void func_001100A0(void *, float **);
 void node_copy_front_matrix(int, MtxE5 *);
 void func_001105E0(int, MtxE5 *, int);
-void func_00110000(int);
+void node_commit_matrix(int);
 void func_00110330(int, int);
 void func_0012F7A0(Vec3E5 *, float *);
 void func_0012F890(Vec3E5 *, float *);
@@ -270,7 +270,7 @@ void func_000E45C0(int unused, ShowE5 *show)
       func_000475E0(&m, &dir, &pos, show->heading, 0);
       func_001105E0(show->hand->frame, &m, 0);
       if (started)
-        func_00110000(show->hand->frame);
+        node_commit_matrix(show->hand->frame);
       if (show->event->state >= 5 && show->event->state <= 12) {
         bool hit = false;
         if (func_00040110()) {
