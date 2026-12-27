@@ -34,14 +34,16 @@ struct FlyGame {
 extern char D_00314F08[];
 #define FLY ((FlyGame *)D_00314F08)
 
+// Updates the aiming reticle for the fly-through stage: aims at the camera-forward point, snaps it onto
+// the first whole ring in range, then (in stage 7) onto live enemies, and clears the aimed flags otherwise.
 void func_000C3BE0(void)
 {
   extern int D_00314F00;
   unsigned char func_0011B020(int, FlyVec *, FlyVec *, FlyVec *, int, void *);
   int i;
-  FlyVec target;
-  FlyVec hit;
-  char buf[64];
+  FlyVec aim_point;
+  FlyVec hit_point;
+  char hit_info[64];
 
   FLY->aiming = 0;
   FLY->aim.x = FLY->stick.x * 4400.0f + FLY->camera.x;
@@ -49,14 +51,14 @@ void func_000C3BE0(void)
   FLY->aim.z = FLY->camera.z + FLY->stick.z + 13000.0f;
   for (i = 0; i < 10; i++) {
     if (FLY->rings[i].active && FLY->rings[i].whole) {
-      float dz = FLY->rings[i].pos.z - FLY->camera.z;
-      target.x = FLY->stick.x * (dz * (1.0f / 13000.0f)) * 4400.0f + FLY->camera.x;
-      target.y = FLY->stick.y * (dz * (1.0f / 13000.0f)) * 3300.0f + FLY->camera.y;
-      target.z = FLY->rings[i].pos.z;
-      if ((float)fabs(target.x - FLY->rings[i].pos.x) < 400.0f && (float)fabs(target.y - FLY->rings[i].pos.y) < 400.0f) {
-        if (dz < 17500.0f) {
+      float ring_dz = FLY->rings[i].pos.z - FLY->camera.z;
+      aim_point.x = FLY->stick.x * (ring_dz * (1.0f / 13000.0f)) * 4400.0f + FLY->camera.x;
+      aim_point.y = FLY->stick.y * (ring_dz * (1.0f / 13000.0f)) * 3300.0f + FLY->camera.y;
+      aim_point.z = FLY->rings[i].pos.z;
+      if ((float)fabs(aim_point.x - FLY->rings[i].pos.x) < 400.0f && (float)fabs(aim_point.y - FLY->rings[i].pos.y) < 400.0f) {
+        if (ring_dz < 17500.0f) {
           FLY->rings[i].aimed = 1;
-          FLY->aim = target;
+          FLY->aim = aim_point;
           FLY->aiming = 1;
         }
       } else {
@@ -64,22 +66,22 @@ void func_000C3BE0(void)
       }
     }
   }
-  if (func_0011B020(FLY->world, &FLY->camera, &FLY->aim, &hit, 0, buf))
-    FLY->aim = hit;
+  if (func_0011B020(FLY->world, &FLY->camera, &FLY->aim, &hit_point, 0, hit_info))
+    FLY->aim = hit_point;
   if (D_00314F00 == 7) {
     for (i = 0; i < 5; i++) {
       if (FLY->enemies[i].health) {
-        float scale = (FLY->enemies[i].pos.z - FLY->camera.z) * (1.0f / 13000.0f);
-        target.z = FLY->enemies[i].pos.z;
-        // the second slot holds x here: y is never stored
-        target.y = FLY->stick.x * scale * 4400.0f + FLY->camera.x;
-        scale *= FLY->stick.y;
-        float y = scale * 3300.0f + FLY->camera.y;
-        if ((float)fabs(target.y - FLY->enemies[i].pos.x) < 200.0f && (float)fabs(y - FLY->enemies[i].pos.y) < 200.0f) {
+        float enemy_scale = (FLY->enemies[i].pos.z - FLY->camera.z) * (1.0f / 13000.0f);
+        aim_point.z = FLY->enemies[i].pos.z;
+        // the x aim value is parked in aim_point.y here, and copied to aim.x below
+        aim_point.y = FLY->stick.x * enemy_scale * 4400.0f + FLY->camera.x;
+        enemy_scale *= FLY->stick.y;
+        float aim_y = enemy_scale * 3300.0f + FLY->camera.y;
+        if ((float)fabs(aim_point.y - FLY->enemies[i].pos.x) < 200.0f && (float)fabs(aim_y - FLY->enemies[i].pos.y) < 200.0f) {
           FLY->enemies[i].aimed = 1;
-          FLY->aim.x = target.y;
-          FLY->aim.y = y;
-          FLY->aim.z = target.z;
+          FLY->aim.x = aim_point.y;
+          FLY->aim.y = aim_y;
+          FLY->aim.z = aim_point.z;
           FLY->aiming = 1;
         } else {
           FLY->enemies[i].aimed = 0;
