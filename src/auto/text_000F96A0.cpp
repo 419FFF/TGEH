@@ -362,48 +362,52 @@ void func_000FA2E0(int param_1, undefined4 param_2, undefined4 *param_3)
 }
 
 extern char D_001DD160;
-void _func_000FA350(int a, char *s, int mode, int *out)
+/* Turns one command argument (the token text from the script: "arg2", a number,
+   a quoted string or a variable name) into what the command expects, according
+   to the argument's type `mode`. Writes the result to out[0] and out[1]: the
+   object and its property, or the value itself. */
+void _func_000FA350(int scope, char *text, int mode, int *out)
 {
   int strnicmp_ci(...); double _func_0013E9E0(...);
-  char buf[128];
+  char name[128];
   int len;
   int i;
 
-  strcpy(buf, s);
-  if (strnicmp_ci(buf, &D_001DD160, 3) == 0) {
-    i = buf[3] - '1';
-    if (i >= 0 && i <= 7 && *(int *)(*(int *)(a + 0x10) + 8 + i * 4) != 8) {
-      out[0] = *(int *)(a + 0x1c + i * 8);
-      out[1] = *(int *)(a + 0x20 + i * 8);
+  strcpy(name, text);
+  if (strnicmp_ci(name, &D_001DD160, 3) == 0) {
+    i = name[3] - '1';
+    if (i >= 0 && i <= 7 && *(int *)(*(int *)(scope + 0x10) + 8 + i * 4) != 8) {
+      out[0] = *(int *)(scope + 0x1c + i * 8);
+      out[1] = *(int *)(scope + 0x20 + i * 8);
       return;
     }
   }
   switch (mode) {
   case 0:
-    out[0] = *(int *)(a + 0xc);
-    if ((buf[0] >= '0' && buf[0] <= '9') || buf[0] == '-')
-      *(float *)out[1] = _func_0013E9E0(buf);
+    out[0] = *(int *)(scope + 0xc);
+    if ((name[0] >= '0' && name[0] <= '9') || name[0] == '-')
+      *(float *)out[1] = _func_0013E9E0(name);
     else
-      func_000F9E50((int *)a, buf, out);
+      func_000F9E50((int *)scope, name, out);
     break;
   case 1:
-    out[0] = *(int *)(a + 0xc);
-    len = strlen(buf);
+    out[0] = *(int *)(scope + 0xc);
+    len = strlen(name);
     if (len == 0) return;
-    if (buf[0] == '"') {
-      strcpy(*(char **)out[1], buf + 1);
+    if (name[0] == '"') {
+      strcpy(*(char **)out[1], name + 1);
       (*(char **)out[1])[strlen(*(char **)out[1]) - 1] = 0;
     } else
-      func_000F9E50((int *)a, buf, out);
+      func_000F9E50((int *)scope, name, out);
     break;
   case 2:
-  case 3: func_000F9E50((int *)a, buf, out); break;
-  case 4: func_000FA0C0((int *)a, buf, out); break;
-  case 5: func_000FA000((int *)a, buf, out); break;
-  case 6: func_000F9F10((int *)a, buf, out); break;
-  case 7: func_000FA180((int *)a, buf, out); break;
-  case 8: func_000FA270(a, (undefined4)buf, (undefined4 *)out); break;
-  case 9: func_000FA2E0(a, (undefined4)buf, (undefined4 *)out); break;
+  case 3: func_000F9E50((int *)scope, name, out); break;
+  case 4: func_000FA0C0((int *)scope, name, out); break;
+  case 5: func_000FA000((int *)scope, name, out); break;
+  case 6: func_000F9F10((int *)scope, name, out); break;
+  case 7: func_000FA180((int *)scope, name, out); break;
+  case 8: func_000FA270(scope, (undefined4)name, (undefined4 *)out); break;
+  case 9: func_000FA2E0(scope, (undefined4)name, (undefined4 *)out); break;
   }
 }
 
