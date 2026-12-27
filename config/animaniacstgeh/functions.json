@@ -562150,6 +562150,7 @@
   "D_00307DF8": "g_player",
   "D_00307F08": "g_visible_objects",
   "D_0030C630": "g_objects",
+  "D_003137D4": "g_spin_angle",
   "D_00313804": "door_objects",
   "D_00313814": "door_check_timer",
   "D_00313884": "door_hit_actors",
