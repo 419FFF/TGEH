@@ -336,7 +336,7 @@ static __declspec(noinline) MeshData *func_00132660(MeshData *src)
   return copy;
 }
 
-static __declspec(noinline) char *func_00132890(MeshBuffers *buffers, MeshData *mesh, char *mem)
+static __declspec(noinline) char *build_morph_buffers(MeshBuffers *buffers, MeshData *mesh, char *mem)
 {
   unsigned int i;
   buffers->morphs = (MorphBuffer *)mem;
@@ -391,7 +391,7 @@ int mesh_buffers_create(int *arg)
   mem += buffers->streamCount * sizeof(VertexStream);
   memset(buffers->streams, 0, buffers->streamCount * sizeof(VertexStream));
   func_0013D0F0(buffers->streams, buffers->flags);
-  if (buffers->flags & 0x40000) mem = func_00132890(buffers, mesh, mem);
+  if (buffers->flags & 0x40000) mem = build_morph_buffers(buffers, mesh, mem);
   buffers->indices = mem;
   if (buffers->flags & 0x20000) {
     char *vertices = mem + buffers->indexCount * 2;
