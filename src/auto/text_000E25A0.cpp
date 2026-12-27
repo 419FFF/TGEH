@@ -54,6 +54,9 @@ extern "C" char* __cdecl strcat(char*,const char*);
 extern "C" char *__cdecl strcat(char *, const char *);
 #pragma optimize("p", off)
 
+/* Rebuilds the level's record table from the map: finds up to 20 placed objects and
+ * stores their positions, then for each of the 26 records sets its links to other
+ * records, its repeat count and the text of its label. */
 void func_000E25A0(void)
 {
   struct Record { int actor; char unk4[0x11c]; signed char links[5]; signed char number; signed char times; signed char count; char unk128[8]; };
