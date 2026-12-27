@@ -114,7 +114,7 @@ zero1:
             }
         }
         digit = out->mant;
-        /* peel off one decimal digit per pass (multiply by 10 as x*4 + x*... + shift) */
+        /* peel off one decimal digit per pass */
         for (i = ndigits + 1; i > 0; i--) {
             saved = work;
             _func_001463C7(&work);
