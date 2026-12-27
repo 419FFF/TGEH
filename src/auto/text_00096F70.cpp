@@ -42,6 +42,8 @@ struct MeshRender { char pad0[0xf4]; MeshData *mesh; VertexBuffer *vbuf; IndexBu
 struct MeshModel { char pad0[0x2c]; MeshRender *render; };
 struct __declspec(align(16)) MeshMatrix { float m[4][4]; };
 
+/* Uploads a model's mesh to the GPU: builds its vertex buffer (x, y, z, and a -1 pad),
+   its index buffer, then loads its texture and records the model's height. */
 void _func_00096F70(MeshModel *model)
 {
   MeshData *func_00096230(MeshRender *);
@@ -54,7 +56,7 @@ void _func_00096F70(MeshModel *model)
   extern char g_texture_lock;
   extern char D_001D6BFC;
   extern char D_001D29C7;
-  MeshRender *s = model->render;
+  MeshRender *render = model->render;
   unsigned int i;
   unsigned int j;
   int *v;
@@ -62,34 +64,34 @@ void _func_00096F70(MeshModel *model)
   unsigned short *dst;
   MeshMatrix matrix;
 
-  s->mesh = func_00096230(s);
+  render->mesh = func_00096230(render);
   func_00096E40(model);
   __imp__RtlEnterCriticalSection(&g_texture_lock);
-  CreateVertexBuffer(s->mesh->vertCount * 16, 0, 0, 0, &s->vbuf);
-  s->vbuf->Lock(0, 0, (unsigned char **)&v, 0);
-  for (i = 0; i < s->mesh->vertCount; i++)
+  CreateVertexBuffer(render->mesh->vertCount * 16, 0, 0, 0, &render->vbuf);
+  render->vbuf->Lock(0, 0, (unsigned char **)&v, 0);
+  for (i = 0; i < render->mesh->vertCount; i++)
   {
-    v[0] = s->mesh->verts[i * 3];
-    v[1] = s->mesh->verts[i * 3 + 1];
-    v[2] = s->mesh->verts[i * 3 + 2];
+    v[0] = render->mesh->verts[i * 3];
+    v[1] = render->mesh->verts[i * 3 + 1];
+    v[2] = render->mesh->verts[i * 3 + 2];
     v[3] = -1;
     v += 4;
   }
-  for (i = 0; i < s->mesh->entryCount; i++)
+  for (i = 0; i < render->mesh->entryCount; i++)
   {
-    s->total += s->mesh->entries[i].count;
+    render->total += render->mesh->entries[i].count;
   }
-  CreateIndexBuffer(s->total * 2, 0, 0, 0, &s->ibuf);
-  s->total = 0;
-  for (j = 0; j < s->mesh->entryCount; j++)
+  CreateIndexBuffer(render->total * 2, 0, 0, 0, &render->ibuf);
+  render->total = 0;
+  for (j = 0; j < render->mesh->entryCount; j++)
   {
-    dst = s->ibuf->data + s->total;
-    for (i = 0; i < s->mesh->entries[j].count; i++)
+    dst = render->ibuf->data + render->total;
+    for (i = 0; i < render->mesh->entries[j].count; i++)
     {
-      *dst = s->mesh->entries[j].indices[i];
+      *dst = render->mesh->entries[j].indices[i];
       dst++;
     }
-    s->total += s->mesh->entries[j].count;
+    render->total += render->mesh->entries[j].count;
   }
   name = func_0009C7A0(model, &D_001D6BFC, 0);
   if (name == 0)
@@ -99,10 +101,10 @@ void _func_00096F70(MeshModel *model)
     }
   }
   func_00131990(&D_001D29C7);
-  s->image = func_0011BF40(*name, 0);
-  s->texture = func_0011BDD0(s->image, 0);
+  render->image = func_0011BF40(*name, 0);
+  render->texture = func_0011BDD0(render->image, 0);
   func_00131990(&D_001D29C7);
   __imp__RtlLeaveCriticalSection(&g_texture_lock);
   func_00110060(model->render, &matrix);
-  s->height = matrix.m[3][1];
+  render->height = matrix.m[3][1];
 }
