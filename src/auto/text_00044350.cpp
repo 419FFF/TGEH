@@ -126,7 +126,7 @@ void func_00044350(FollowEntity *entity)
   int func_00045CC0(FollowPath *, FollowVec3 *);
   int func_00045C20(FollowPath *, int, int);
   char func_00044020(FollowEntity *, FollowState *, FollowVec3 *);
-  int func_00043AB0(FollowEntity *, FollowPath *, FollowVec3 *, float *);
+  int path_update_follow(FollowEntity *, FollowPath *, FollowVec3 *, float *);
   int func_00046F90(FollowPath *, float, float, float, float, int);
   int func_000492F0(FollowPath *, FollowVec3 *, float *);
   float func_00047510(float, float);
@@ -260,7 +260,7 @@ void func_00044350(FollowEntity *entity)
     if (func_00044020(entity, state, &target)) {
       anim_play(&entity->anim, 2, state->walkAnim->unk_0, state->walkAnim->unk_4, state->walkAnim->unk_8, 0.2f);
       state->mode = 7;
-    } else if (func_00043AB0(entity, state->path, &target, &radius) == 0) {
+    } else if (path_update_follow(entity, state->path, &target, &radius) == 0) {
       state->mode = 4;
       func_00046F90(state->path, *state->speed, D_001E461C, state->unk_8C, 0.5f, 0);
       anim_play(&entity->anim, 2, state->walkAnim->unk_0, state->walkAnim->unk_4, state->walkAnim->unk_8, 0.2f);
@@ -287,7 +287,7 @@ void func_00044350(FollowEntity *entity)
       func_00045D00(state->path, position);
       func_00045CC0(state->path, position);
       func_00045C20(state->path, 1, 0);
-      if (func_00043AB0(entity, state->path, &target, &radius) == 0) {
+      if (path_update_follow(entity, state->path, &target, &radius) == 0) {
         func_00046F90(state->path, *state->speed, D_001E461C, state->unk_8C, 0.5f, 0);
       } else {
         state->mode = 0;

@@ -137,7 +137,7 @@ void stand_in_00044020(int leader, int follower)
     func_00043A00(leader, follower);
 }
 
-int func_00043AB0(PathObject *object, Path *path, PathVec4 *pos, float *radius)
+int path_update_follow(PathObject *object, Path *path, PathVec4 *pos, float *radius)
 {
   int func_0004FDE0(...);
   extern unsigned int D_002EEADC, D_00307DC8, D_002EEAE0;
