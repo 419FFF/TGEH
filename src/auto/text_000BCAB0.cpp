@@ -224,7 +224,8 @@ void func_000BCBB0(void)
 // not yet saved, then sets the camera targets and starts the stage.
 void goat_game_init(void)
 {
-    static GoatGame goat_game;
+    extern int D_00314BB0;
+    GoatGame &goat_game = *(GoatGame *)&D_00314BB0;
     int saved_count;
     __declspec(align(16)) float node_mtx[16];
     __declspec(align(16)) float start_mtx[16];
