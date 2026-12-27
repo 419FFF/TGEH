@@ -60,117 +60,120 @@ extern "C" void func_0012E6D0(void *, void *, void *);
 struct WalkVec2 { float x, z; };
 struct WalkVec3 { float x, y, z; };
 struct WalkMatrix { float m[12]; WalkVec3 pos; float w; };
-void func_00022020(int param_1)
+/* Per-frame update of a walking actor: turns its walk speed into motion, runs
+   the walk state machine (lift, step, land, then the fade-out and respawn) and
+   moves the actor along the ground it is standing on. */
+void func_00022020(int actor)
 {
   int func_00047960(...);
   extern int D_00307DF8;
-  int *s = *(int **)(param_1 + 0x110);
+  int *walk = *(int **)(actor + 0x110);
   __declspec(align(16)) WalkMatrix mat;
   WalkMatrix old;
 
-  if (*((char *)s + 0x3d) != 0)
+  if (*((char *)walk + 0x3d) != 0)
   {
     WalkVec2 v;
-    v.x = *(float *)(param_1 + 0xf4);
-    v.z = *(float *)(param_1 + 0xfc);
+    v.x = *(float *)(actor + 0xf4);
+    v.z = *(float *)(actor + 0xfc);
     float speed = func_0012E910(&v);
     speed = speed + speed;
-    *(float *)(s + 0x12) = speed;
+    *(float *)(walk + 0x12) = speed;
     if (speed == 0.0f)
     {
-      v.x = *(float *)(param_1 + 0x30);
-      v.z = *(float *)(param_1 + 0x38);
+      v.x = *(float *)(actor + 0x30);
+      v.z = *(float *)(actor + 0x38);
       speed = func_0012E910(&v);
-      *(float *)(s + 0x12) = speed + speed;
+      *(float *)(walk + 0x12) = speed + speed;
     }
-    *((char *)s + 0x3d) = 0;
+    *((char *)walk + 0x3d) = 0;
   }
-  if (*(int *)(param_1 + 0x60) == 0)
+  if (*(int *)(actor + 0x60) == 0)
   {
-    func_0007E470(param_1);
+    func_0007E470(actor);
   }
-  switch (*s)
+  switch (*walk)
   {
     case 0:
-      *s = 1;
-      *(int *)(s[3] + 0x600) = 0;
-      func_00021E40(param_1, D_00307DF8);
+      *walk = 1;
+      *(int *)(walk[3] + 0x600) = 0;
+      func_00021E40(actor, D_00307DF8);
       break;
 
     case 1:
-      if (func_00047960(param_1, s + 0x15, s[0x14], 0, 0x18, 0) & 3)
+      if (func_00047960(actor, walk + 0x15, walk[0x14], 0, 0x18, 0) & 3)
       {
-        *s = 2;
+        *walk = 2;
       }
-      func_00021E40(param_1, D_00307DF8);
+      func_00021E40(actor, D_00307DF8);
       break;
 
     case 2:
       func_00110060(*(int *)(D_00307DF8 + 0x2c), &old);
-      func_00045D00(s[3], s + 9);
-      func_00045C20(s[3], 1, 1);
-      if (func_00045F80(s[3], &old.pos) == 0)
+      func_00045D00(walk[3], walk + 9);
+      func_00045C20(walk[3], 1, 1);
+      if (func_00045F80(walk[3], &old.pos) == 0)
       {
-        func_00046F90(s[3], *(int *)s[0x18], D_001E461C, *(float *)(s + 0x12), 0.5f, 0);
-        *s = 3;
+        func_00046F90(walk[3], *(int *)walk[0x18], D_001E461C, *(float *)(walk + 0x12), 0.5f, 0);
+        *walk = 3;
       }
       else
       {
-        *s = 1;
+        *walk = 1;
       }
-      func_00021E40(param_1, D_00307DF8);
+      func_00021E40(actor, D_00307DF8);
       break;
 
     case 3:
-      if (func_000492F0(s[3], s + 9, s + 0x10) != 0)
+      if (func_000492F0(walk[3], walk + 9, walk + 0x10) != 0)
       {
         func_00110060(*(int *)(D_00307DF8 + 0x2c), &old);
-        func_00045D00(s[3], s + 9);
-        func_00045C20(s[3], 1, 1);
-        if (func_00045F80(s[3], &old.pos) == 0)
+        func_00045D00(walk[3], walk + 9);
+        func_00045C20(walk[3], 1, 1);
+        if (func_00045F80(walk[3], &old.pos) == 0)
         {
-          func_00046F90(s[3], *(int *)s[0x18], D_001E461C, *(float *)(s + 0x12), 0.5f, 0);
+          func_00046F90(walk[3], *(int *)walk[0x18], D_001E461C, *(float *)(walk + 0x12), 0.5f, 0);
         }
         else
         {
-          *s = 4;
+          *walk = 4;
         }
       }
-      func_00021E40(param_1, D_00307DF8);
+      func_00021E40(actor, D_00307DF8);
       break;
 
     case 4:
-      func_00045D00(s[3], s + 9);
-      func_00045C20(s[3], 1, 0);
-      if (func_00046300(s[3], s + 6) == 0)
+      func_00045D00(walk[3], walk + 9);
+      func_00045C20(walk[3], 1, 0);
+      if (func_00046300(walk[3], walk + 6) == 0)
       {
-        func_00046F90(s[3], *(int *)s[0x19], D_001E461C, *(float *)(s + 0x12), 3.402823466e+38f, s + 4);
-        *s = 5;
+        func_00046F90(walk[3], *(int *)walk[0x19], D_001E461C, *(float *)(walk + 0x12), 3.402823466e+38f, walk + 4);
+        *walk = 5;
       }
-      func_00021E40(param_1, D_00307DF8);
+      func_00021E40(actor, D_00307DF8);
       break;
 
     case 5:
-      if (func_00047960(param_1, s + 0x15, s[0x14], 0, 0x18, 0) & 3)
+      if (func_00047960(actor, walk + 0x15, walk[0x14], 0, 0x18, 0) & 3)
       {
-        *s = 2;
+        *walk = 2;
       }
-      if (func_000492F0(s[3], s + 9, s + 0x10) == 2)
+      if (func_000492F0(walk[3], walk + 9, walk + 0x10) == 2)
       {
-        *s = 0;
+        *walk = 0;
       }
       else
       {
-        *(int *)(s[3] + 0x5fc) = 0;
+        *(int *)(walk[3] + 0x5fc) = 0;
       }
       break;
 
     case 6:
-      func_0009D3E0(param_1);
+      func_0009D3E0(actor);
       break;
 
     case 7:
-      switch (s[0x1a])
+      switch (walk[0x1a])
       {
         case 1:
           func_000A28D0(1);
@@ -185,7 +188,7 @@ void func_00022020(int param_1)
         case 5:
         case 6:
         case 7:
-          func_000A40A0(s[0x1a] - 4, 1);
+          func_000A40A0(walk[0x1a] - 4, 1);
           break;
         case 8:
         case 9:
@@ -200,41 +203,41 @@ void func_00022020(int param_1)
           func_000A2850(1);
           break;
       }
-      *s = 8;
+      *walk = 8;
 
     case 8:
-      *(float *)(s + 0x1b) += 2.5f / D_001E4618;
-      if (*(float *)(s + 0x1b) > 1.0f)
+      *(float *)(walk + 0x1b) += 2.5f / D_001E4618;
+      if (*(float *)(walk + 0x1b) > 1.0f)
       {
-        *s = 9;
-        *(float *)(s + 0x1b) = 1.0f;
+        *walk = 9;
+        *(float *)(walk + 0x1b) = 1.0f;
       }
-      func_00021F20(param_1);
+      func_00021F20(actor);
       break;
 
     case 9:
     {
-      float *counter = D_002ED37C[s[0x1a]];
+      float *counter = D_002ED37C[walk[0x1a]];
       if (counter != 0)
       {
         float count = *counter + 1.0f;
         *counter = count;
-        switch (s[0x1a])
+        switch (walk[0x1a])
         {
           case 4:
           case 5:
           case 6:
           case 7:
-            func_000A40A0(s[0x1a] - 4, 2);
+            func_000A40A0(walk[0x1a] - 4, 2);
             break;
           case 2:
             func_000A4120(func_001313C0(count));
             break;
         }
       }
-      func_00107C40(D_00325164, D_00308158, param_1);
-      func_00107C40(D_00325164, param_1, param_1);
-      func_0008A230(*(int *)(param_1 + 0x2c), param_1);
+      func_00107C40(D_00325164, D_00308158, actor);
+      func_00107C40(D_00325164, actor, actor);
+      func_0008A230(*(int *)(actor + 0x2c), actor);
       func_0012F120(&mat);
       mat.m[0] = 0.0001f;
       mat.m[5] = 0.0001f;
@@ -242,49 +245,49 @@ void func_00022020(int param_1)
       mat.pos.x = 0.0f;
       mat.pos.y = -50000.0f;
       mat.pos.z = 0.0f;
-      func_001105E0(*(int *)(param_1 + 0x2c), &mat, 0);
-      *s = 10;
-      s[0x1b] = 0;
+      func_001105E0(*(int *)(actor + 0x2c), &mat, 0);
+      *walk = 10;
+      walk[0x1b] = 0;
       return;
     }
 
     case 10:
-      *(float *)(s + 0x1b) += 2.5f / D_001E4618;
-      if (*(float *)(s + 0x1b) > 0.6f)
+      *(float *)(walk + 0x1b) += 2.5f / D_001E4618;
+      if (*(float *)(walk + 0x1b) > 0.6f)
       {
-        func_0008A270(*(int *)(param_1 + 0x2c), param_1);
-        *s = 6;
+        func_0008A270(*(int *)(actor + 0x2c), actor);
+        *walk = 6;
         return;
       }
       break;
   }
 
-  if (*s < 6)
+  if (*walk < 6)
   {
     WalkVec3 delta;
     WalkVec3 pos;
     func_0012F120(&mat);
-    pos.x = *(float *)(param_1 + 0xe8);
+    pos.x = *(float *)(actor + 0xe8);
     pos.y = 0.0f;
-    pos.z = *(float *)(param_1 + 0xf0);
-    func_000475E0(&mat, &pos, s + 9, s[0x10], s + 0xc);
-    func_00110060(*(int *)(param_1 + 0x2c), &old);
+    pos.z = *(float *)(actor + 0xf0);
+    func_000475E0(&mat, &pos, walk + 9, walk[0x10], walk + 0xc);
+    func_00110060(*(int *)(actor + 0x2c), &old);
     func_0012E6D0(&delta, &mat.pos, &old.pos);
     if (func_0012E9D0(&delta) > 1e-6f)
     {
-      if (*(unsigned char *)(param_1 + 0x10) & 0x20)
+      if (*(unsigned char *)(actor + 0x10) & 0x20)
       {
-        func_00048240(param_1, &mat, s + 9, *(int *)(s[3] + 8), s[0x13]);
+        func_00048240(actor, &mat, walk + 9, *(int *)(walk[3] + 8), walk[0x13]);
       }
-      else if (*(char *)(s + 0xf))
+      else if (*(char *)(walk + 0xf))
       {
-        func_00047F00(param_1, &mat, s + 9, s[0x13], s + 0xc, 0, s[0x11]);
+        func_00047F00(actor, &mat, walk + 9, walk[0x13], walk + 0xc, 0, walk[0x11]);
       }
       else
       {
-        func_00047F00(param_1, &mat, s + 9, s[0x13], 0, 0, 0);
+        func_00047F00(actor, &mat, walk + 9, walk[0x13], 0, 0, 0);
       }
     }
-    func_001105E0(*(int *)(param_1 + 0x2c), &mat, 1);
+    func_001105E0(*(int *)(actor + 0x2c), &mat, 1);
   }
 }
