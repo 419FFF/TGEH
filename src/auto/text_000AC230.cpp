@@ -240,7 +240,7 @@ void func_000AC9B0(void) {
 #pragma optimize("y", on)
 void func_000AC9C0()
 {
-    extern float door_open_progress[4], door_check_timer, D_001E461C, g_game_time, D_00307DB0, D_00307DF4;
+    extern float door_open_progress[4], door_check_timer, D_001E461C, g_game_time, door_settle_time, D_00307DF4;
     extern DoorObject *D_00313804[4];
     extern int *D_003138B8[4], *D_003138D0[4];
     extern char D_003138E4[4];
@@ -271,7 +271,7 @@ void func_000AC9C0()
             door_open_progress[i] += 0.04f;
             door_check_timer += D_001E461C;
             if (door_open_progress[i] > 1.0f) {
-                D_00307DB0 = g_game_time + 1.0f;
+                door_settle_time = g_game_time + 1.0f;
                 door_open_progress[i] = 1.0f;
                 D_00307DF4 = 0.01f;
                 if (D_00313908) func_00103990(D_00313908, 0);

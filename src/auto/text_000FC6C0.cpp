@@ -50,8 +50,8 @@ unsigned char func_000FC820(undefined4 param_1, int *param_2)
 
 unsigned char func_000FC850(int unused, float **msg)
 {
-  extern float D_00307DB0, g_game_time, D_00307DF4;
-  D_00307DB0 = g_game_time + *msg[1];
+  extern float door_settle_time, g_game_time, D_00307DF4;
+  door_settle_time = g_game_time + *msg[1];
   D_00307DF4 = *msg[3] * 0.01f;
   return 1;
 }

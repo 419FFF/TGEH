@@ -291,7 +291,7 @@ void func_0002C770(int object)
   extern float D_001D314C;
   extern float D_001D27EC;
   extern float D_001D28C0;
-  extern float D_00307DB0;
+  extern float door_settle_time;
   extern float g_game_time;
   extern float D_00307DF4;
   extern int D_003128A4;
@@ -380,7 +380,7 @@ void func_0002C770(int object)
           else
             state[0] = 3;
           state[0x1c] = 0;
-          D_00307DB0 = 0.0f;
+          door_settle_time = 0.0f;
           D_00307DF4 = 0.0f;
         }
         else
@@ -389,11 +389,11 @@ void func_0002C770(int object)
           if (distance <= D_001D27F8)
           {
             D_00307DF4 = 0.005f;
-            D_00307DB0 = D_001D27EC + g_game_time;
+            door_settle_time = D_001D27EC + g_game_time;
           }
           else if (distance < D_001D3AE4)
           {
-            D_00307DB0 = D_001D27EC + g_game_time;
+            door_settle_time = D_001D27EC + g_game_time;
             D_00307DF4 = (D_001D27B0 - (distance - D_001D27F8) * D_001D3AE0) * D_001D3ADC;
           }
         }
@@ -424,11 +424,11 @@ void func_0002C770(int object)
           if (distance <= D_001D27F8)
           {
             D_00307DF4 = 0.01f;
-            D_00307DB0 = D_001D28C0 + g_game_time;
+            door_settle_time = D_001D28C0 + g_game_time;
           }
           else if (distance < D_001D3AE4)
           {
-            D_00307DB0 = g_game_time + D_001D28C0;
+            door_settle_time = g_game_time + D_001D28C0;
             D_00307DF4 = (D_001D27B0 - (distance - D_001D27F8) * D_001D3AE0) * D_001D314C;
           }
         }
