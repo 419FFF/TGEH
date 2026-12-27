@@ -194,6 +194,9 @@ void func_00049F30(int a,float *b,int c,float d)
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
+// Builds the 0xac-byte state block for the object at p and stores it at p+0x110: the
+// sprite and animation lookups, the default position and scale, and the per-channel
+// lookup values read from the object's tables.
 void func_00049F90(int *p)
 {
   extern char D_001D381C[], D_001D3830[], D_001D2950[], D_001D2A30[], D_001D2940[], D_001D28FC[];
@@ -216,72 +219,72 @@ void func_00049F90(int *p)
   void func_00131990(char *);
   __declspec(align(16)) float m[16];
   int v[3];
-  int *pp = p + 0x17c / 4;
-  int *q = func_00116A90(0xac, 1, 1);
-  int *r;
-  int *t;
-  int *s;
-  float *f;
-  p[0x110 / 4] = (int)q;
-  memset(q, 0, 0xac);
-  q[10] = (int)func_0009C7A0(p, D_001D381C, 0);
-  q[11] = (int)func_0009C7A0(p, D_001D3830, 1);
-  q[12] = (int)func_0009C7A0(p, D_001D2950, 1);
-  q[13] = (int)func_0009C7A0(p, D_001D2A30, 1);
-  r = func_0009CD40(p, D_001D2940);
-  if (r) {
-    q[0x17] = r[0x54 / 4];
-    q[0x18] = r[0x58 / 4];
-    q[0x19] = r[0x5c / 4];
+  int *cfg = p + 0x17c / 4;
+  int *state = func_00116A90(0xac, 1, 1);
+  int *link;
+  int *other;
+  int *base;
+  float *fp;
+  p[0x110 / 4] = (int)state;
+  memset(state, 0, 0xac);
+  state[10] = (int)func_0009C7A0(p, D_001D381C, 0);
+  state[11] = (int)func_0009C7A0(p, D_001D3830, 1);
+  state[12] = (int)func_0009C7A0(p, D_001D2950, 1);
+  state[13] = (int)func_0009C7A0(p, D_001D2A30, 1);
+  link = func_0009CD40(p, D_001D2940);
+  if (link) {
+    state[0x17] = link[0x54 / 4];
+    state[0x18] = link[0x58 / 4];
+    state[0x19] = link[0x5c / 4];
   } else {
-    q[0x17] = 0x44480000;
-    q[0x18] = 0x44160000;
-    q[0x19] = 0x43480000;
+    state[0x17] = 0x44480000;
+    state[0x18] = 0x44160000;
+    state[0x19] = 0x43480000;
   }
-  t = func_0009C7A0(p, D_001D2940, 0);
-  if (t) {
-    q[0x17] = t[0];
-    q[0x18] = t[1];
-    q[0x19] = t[2];
+  other = func_0009C7A0(p, D_001D2940, 0);
+  if (other) {
+    state[0x17] = other[0];
+    state[0x18] = other[1];
+    state[0x19] = other[2];
   }
-  q[14] = (int)func_0009C7A0(p, D_001D28FC, 3);
-  r = *(int **)(p[0x130 / 4] + 4);
-  s = q + 1;
-  func_00049DD0(s, (int)r, (int)r + 0x10);
-  q[0x21] = 0x3f000000;
-  func_0012ED20(q + 0x1a, s + 3, *(float *)&s[8] * 0.5f);
-  func_0012E590(q + 0x1a, s);
-  f = (float *)(q + 0x25);
-  *f = func_00047510(q[4], q[6]) - D_001D342C;
-  func_000473B0(f);
-  q[0x26] = *(int *)f;
+  state[14] = (int)func_0009C7A0(p, D_001D28FC, 3);
+  link = *(int **)(p[0x130 / 4] + 4);
+  base = state + 1;
+  func_00049DD0(base, (int)link, (int)link + 0x10);
+  state[0x21] = 0x3f000000;
+  func_0012ED20(state + 0x1a, base + 3, *(float *)&base[8] * 0.5f);
+  func_0012E590(state + 0x1a, base);
+  fp = (float *)(state + 0x25);
+  *fp = func_00047510(state[4], state[6]) - D_001D342C;
+  func_000473B0(fp);
+  state[0x26] = *(int *)fp;
   func_0012F120(m);
   v[0] = p[0xe8 / 4];
   v[2] = p[0xf0 / 4];
   v[1] = 0;
-  func_000475E0(m, v, q + 0x1a, *f, 0);
+  func_000475E0(m, v, state + 0x1a, *fp, 0);
   func_001105E0(p[0x2c / 4], m, 1);
   func_00110000(p[0x2c / 4]);
-  pp[0] = 0;
-  pp[1] = 0x3f800000;
-  pp[2] = 0x3f800000;
-  pp[3] = 0x3f800000;
-  pp[4] = 0;
-  pp[5] = 0x3f800000;
-  pp[6] = 0x3f800000;
-  pp[7] = 0x3f800000;
-  pp[8] = 0x3f800000;
-  pp[9] = 0x3f000000;
-  q[0] = 0;
+  cfg[0] = 0;
+  cfg[1] = 0x3f800000;
+  cfg[2] = 0x3f800000;
+  cfg[3] = 0x3f800000;
+  cfg[4] = 0;
+  cfg[5] = 0x3f800000;
+  cfg[6] = 0x3f800000;
+  cfg[7] = 0x3f800000;
+  cfg[8] = 0x3f800000;
+  cfg[9] = 0x3f000000;
+  state[0] = 0;
   func_00045A60(p);
-  q[0xf] = func_000A1BB0(p, D_001D4F14);
-  q[0x10] = func_000A1BB0(p, D_001D4F0C);
-  q[0x11] = func_000A1BB0(p, D_001D4F00);
-  q[0x12] = func_000A1BB0(p, D_001D4EF0);
-  q[0x13] = func_000A1BB0(p, D_001D4EE4);
-  q[0x14] = func_000A1BB0(p, D_001D4ED4);
-  q[0x15] = func_000A1BB0(p, D_001D4EC4);
-  q[0x16] = func_000A1BB0(p, D_001D4904);
+  state[0xf] = func_000A1BB0(p, D_001D4F14);
+  state[0x10] = func_000A1BB0(p, D_001D4F0C);
+  state[0x11] = func_000A1BB0(p, D_001D4F00);
+  state[0x12] = func_000A1BB0(p, D_001D4EF0);
+  state[0x13] = func_000A1BB0(p, D_001D4EE4);
+  state[0x14] = func_000A1BB0(p, D_001D4ED4);
+  state[0x15] = func_000A1BB0(p, D_001D4EC4);
+  state[0x16] = func_000A1BB0(p, D_001D4904);
   func_00131990(D_001D29C7);
 }
 extern "C" void _ReadWriteBarrier(void);
