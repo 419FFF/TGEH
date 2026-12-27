@@ -162,7 +162,11 @@ void stargate_update(void)
 }
 #pragma function(fabs)
 
-void func_000E1910(float *param_1, float *param_2, float param_3, float param_4, int param_5, float param_6, float param_7, undefined4 param_8)
+// Builds a tube-like strip between two points: each ring of the strip is a
+// quad around the segment from p0 to p1, rotated by the angle range
+// [angle0, angle1], with radius r0 at p0 and r1 at p1; the strip is emitted
+// as textured quads with the texture scrolling along its length.
+void func_000E1910(float *p0, float *p1, float r0, float r1, int segments, float angle0, float angle1, undefined4 flags)
 {
   float func_0012E7B0(float *, float *);
   void func_0012EE00(StageVec *, StageVec *, StageVec *);
@@ -177,18 +181,18 @@ void func_000E1910(float *param_1, float *param_2, float param_3, float param_4,
   extern float D_0032247C, D_00322480;
   extern StageVec D_00332738;
   int i;
-  float len;
+  float length;
   StageVec n[2];
   StageVec &n0 = n[0], &n1 = n[1], &up = n[0];
   StageVec dir;
   StageVec sq[1];
   StageVec &side = sq[0];
-  len = func_0012E7B0(param_1, param_2);
+  length = func_0012E7B0(p0, p1);
   {
-  up.x = param_1[0] - param_2[0];
-  float dy = param_1[1] - param_2[1];
+  up.x = p0[0] - p1[0];
+  float dy = p0[1] - p1[1];
   up.y = dy;
-  up.z = param_1[2] - param_2[2];
+  up.z = p0[2] - p1[2];
   dir.x = up.x;
   dir.z = up.z;
   dir.y = dy;
@@ -203,10 +207,10 @@ void func_000E1910(float *param_1, float *param_2, float param_3, float param_4,
   func_0012EA60(&side);
   func_001378E0(3, 7);
   {
-    for (i = 0; i < param_5; i++) {
+    for (i = 0; i < segments; i++) {
       float a[2];
-      a[0] = (float)i * (param_7 - param_6) / (float)param_5 + param_6;
-      a[1] = (float)(i + 1) * (param_7 - param_6) / (float)param_5 + param_6;
+      a[0] = (float)i * (angle1 - angle0) / (float)segments + angle0;
+      a[1] = (float)(i + 1) * (angle1 - angle0) / (float)segments + angle0;
       float cs[2], sn[2];
       float &c0 = cs[0], &c1 = cs[1], &s0 = sn[0], &s1 = sn[1];
       s0 = func_00131230(a[0]);
@@ -222,46 +226,46 @@ void func_000E1910(float *param_1, float *param_2, float param_3, float param_4,
       n1.y = dir.y * c1 + side.y * s1;
       n1.z = dir.z * c1 + side.z * s1;
       func_0012EA60(&n1);
-      quad[0].x = n0.x * param_4 + param_2[0];
-      quad[0].y = n0.y * param_4 + param_2[1];
-      quad[0].z = n0.z * param_4 + param_2[2];
-      quad[1].x = n0.x * param_3 + param_1[0];
-      quad[1].y = n0.y * param_3 + param_1[1];
-      quad[1].z = n0.z * param_3 + param_1[2];
-      quad[2].x = n1.x * param_4 + param_2[0];
-      quad[2].y = n1.y * param_4 + param_2[1];
-      quad[2].z = n1.z * param_4 + param_2[2];
-      quad[3].x = n1.x * param_3 + param_1[0];
-      quad[3].y = n1.y * param_3 + param_1[1];
-      quad[3].z = n1.z * param_3 + param_1[2];
+      quad[0].x = n0.x * r1 + p1[0];
+      quad[0].y = n0.y * r1 + p1[1];
+      quad[0].z = n0.z * r1 + p1[2];
+      quad[1].x = n0.x * r0 + p0[0];
+      quad[1].y = n0.y * r0 + p0[1];
+      quad[1].z = n0.z * r0 + p0[2];
+      quad[2].x = n1.x * r1 + p1[0];
+      quad[2].y = n1.y * r1 + p1[1];
+      quad[2].z = n1.z * r1 + p1[2];
+      quad[3].x = n1.x * r0 + p0[0];
+      quad[3].y = n1.y * r0 + p0[1];
+      quad[3].z = n1.z * r0 + p0[2];
       float t[2];
-      t[0] = (float)i / (float)param_5;
-      t[1] = (float)(i + 1) / (float)param_5;
+      t[0] = (float)i / (float)segments;
+      t[1] = (float)(i + 1) / (float)segments;
       func_00137A20();
       D_00332738 = quad[0];
-      func_00137A70(param_8);
+      func_00137A70(flags);
       float u0 = t[0] * 0.2f;
-      func_00137A90(u0 + D_0032247C, len * 0.004f + D_00322480);
+      func_00137A90(u0 + D_0032247C, length * 0.004f + D_00322480);
       func_00137A20();
       D_00332738 = quad[1];
-      func_00137A70(param_8);
+      func_00137A70(flags);
       func_00137A90(u0 + D_0032247C, D_00322480);
       func_00137A20();
       D_00332738 = quad[2];
-      func_00137A70(param_8);
+      func_00137A70(flags);
       float u1 = t[1] * 0.2f;
-      func_00137A90(u1 + D_0032247C, len * 0.004f + D_00322480);
+      func_00137A90(u1 + D_0032247C, length * 0.004f + D_00322480);
       func_00137A20();
       D_00332738 = quad[2];
-      func_00137A70(param_8);
-      func_00137A90(u1 + D_0032247C, len * 0.004f + D_00322480);
+      func_00137A70(flags);
+      func_00137A90(u1 + D_0032247C, length * 0.004f + D_00322480);
       func_00137A20();
       D_00332738 = quad[1];
-      func_00137A70(param_8);
+      func_00137A70(flags);
       func_00137A90(u0 + D_0032247C, D_00322480);
       func_00137A20();
       D_00332738 = quad[3];
-      func_00137A70(param_8);
+      func_00137A70(flags);
       func_00137A90(u1 + D_0032247C, D_00322480);
     }
   }
