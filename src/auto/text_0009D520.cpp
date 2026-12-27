@@ -249,7 +249,7 @@ void _func_0009DAF0(int param_1)
 int _func_00116A90(...);
 void _func_0009DAF0(int);
 int object_create(...);
-int _func_000F9440(...);
+int object_group_build(...);
 int object_get_property(...);
 void _func_0006E2C0(int);
 extern int _D_00326110, _D_003104B4;
@@ -262,7 +262,7 @@ int *_func_0009DD00(int *p)
     *(char *)((char *)q+0x12)=0;
     _func_0009DAF0((int)q);
     if (!q->v[0xb]) q->v[0xb]=object_create(&_D_001D5814,_D_00326110,0xe0);
-    if (!_D_003104B4) _func_000F9440(q->v[0xb]);
+    if (!_D_003104B4) object_group_build(q->v[0xb]);
     if (object_get_property((int)q,&_D_001D740C,0)) _func_0006E2C0((int)q);
     return (int *)q;
 }

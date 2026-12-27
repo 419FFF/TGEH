@@ -276,7 +276,7 @@ void func_000F93A0(int a,int b) {
  }
 }
 
-void func_000F9440(int param_1)
+void object_group_build(int param_1)
 {
   struct Node { int object; char pad4[2]; unsigned char flags; char pad7[5]; Node *next; };
   extern unsigned int D_00324AF8;
