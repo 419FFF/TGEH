@@ -338,6 +338,9 @@ void func_00087DA0(void) {
     func_0011D0E0((int)&D_001D6C5C);
 }
 
+// Starts the level's subsystems in order (about 100 init and setup calls, the
+// last of them with a callback), clears the two flags at D_00307C04/D_00307C08,
+// then hands off to func_000875E0.
 void func_00087DB0(void)
 {
   int func_00088710(...);
