@@ -12,7 +12,7 @@ static unsigned char *D_0032B6F4;
 static float D_0032B6EC;
 extern char D_0032B700;
 extern char D_001E7D40;
-extern int D_001E7D38;
+extern int text_wrap_width;
 int func_0013FF19(...);
 struct Pair_120F40 { int a; int b; };
 extern int D_001E7D30;
@@ -42,7 +42,7 @@ char *text_wrap_line(char *s, char *out, float *width)
             ch = c;
         }
         if (D_001E7D40) {
-            if ((float)*(unsigned short *)(D_0032B6F4 + ch * 8 + 2) + cur > *(float *)&D_001E7D38) {
+            if ((float)*(unsigned short *)(D_0032B6F4 + ch * 8 + 2) + cur > *(float *)&text_wrap_width) {
                 if (lastSpace >= 0) {
                     out[lastSpace] = 0;
                     *width = spaceW;
@@ -228,7 +228,7 @@ void func_001215E0(unsigned int first, char *text)
     char line[1024];
 
     func_00137060(&left, &top, &right, &bottom);
-    func_00137090((int)D_0032B6E4, (int)D_0032B6E8, (int)*(float *)&D_001E7D38, (int)D_001E7D3C);
+    func_00137090((int)D_0032B6E4, (int)D_0032B6E8, (int)*(float *)&text_wrap_width, (int)D_001E7D3C);
     func_001313C0(D_001E7D3C / line_height());
     if (D_0032B6FC == 1 || D_0032B6FC == 2) {
         line_no = 0;

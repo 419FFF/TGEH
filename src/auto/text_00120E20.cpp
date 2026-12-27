@@ -8,7 +8,7 @@ extern int D_001E7D2C;
 extern unsigned char *D_0032B6F4;
 extern char D_0032B700;
 extern char D_001E7D40;
-extern int D_001E7D38;
+extern int text_wrap_width;
 int func_0013FF19(...);
 struct Pair_120F40 { int a; int b; };
 extern int D_001E7D30;
@@ -17,11 +17,11 @@ static __forceinline void Store2_120F40(int a, int b) { D_001E7D2C = a; D_001E7D
 void func_00120E20(int a0, int a1, int a2, int a3) {
     extern int D_0032B6E4;
     extern int D_0032B6E8;
-    extern int D_001E7D38;
+    extern int text_wrap_width;
     extern int D_001E7D3C;
     D_0032B6E4 = a0;
     D_0032B6E8 = a1;
-    D_001E7D38 = a2;
+    text_wrap_width = a2;
     D_001E7D3C = a3;
 }
 
