@@ -21,55 +21,58 @@ static __forceinline void Store2_120F40(int a, int b) { text_scale_x = a; D_001E
 void func_00120F60(int);
 void func_00120F70(int);
 
-char *text_wrap_line(char *s, char *out, float *width)
+// Copies the first line of `text` that fits within text_wrap_width into `line`, sets `*width`
+// to the width of what was copied, and returns the text after the line (0 at the end of the
+// string). A newline ends the line; a space is the break point when a word runs too long.
+char *text_wrap_line(char *text, char *line, float *width)
 {
-    unsigned int len = strlen(s);
-    float cur = 0.0f;
-    int lastSpace = -1;
-    float spaceW = 0.0f;
+    unsigned int length = strlen(text);
+    float line_width = 0.0f;
+    int last_space = -1;
+    float space_width = 0.0f;
     unsigned int i;
-    *out = 0;
-    for (i = 0; i < len; i++) {
-        unsigned char c = s[i];
-        unsigned short ch = c;
+    *line = 0;
+    for (i = 0; i < length; i++) {
+        unsigned char c = text[i];
+        unsigned short glyph = c;
         if (c == 10) break;
         if (c == 13) continue;
         if (c == 1) {
-            ch = (unsigned char)(s[i + 2] - 0x30) & 0x7f;
-            ch += (unsigned char)(s[i + 1] - 0x30) << 7;
+            glyph = (unsigned char)(text[i + 2] - 0x30) & 0x7f;
+            glyph += (unsigned char)(text[i + 1] - 0x30) << 7;
         } else if (text_uppercase) {
             c = func_0013FF19(c);
-            ch = c;
+            glyph = c;
         }
         if (text_wrap_enabled) {
-            if ((float)*(unsigned short *)(D_0032B6F4 + ch * 8 + 2) + cur > *(float *)&text_wrap_width) {
-                if (lastSpace >= 0) {
-                    out[lastSpace] = 0;
-                    *width = spaceW;
-                    return s + lastSpace + 1;
+            if ((float)*(unsigned short *)(D_0032B6F4 + glyph * 8 + 2) + line_width > *(float *)&text_wrap_width) {
+                if (last_space >= 0) {
+                    line[last_space] = 0;
+                    *width = space_width;
+                    return text + last_space + 1;
                 }
-                *width = cur;
-                return s + i;
+                *width = line_width;
+                return text + i;
             }
             if (c == 0x20) {
-                lastSpace = i;
-                spaceW = cur;
+                last_space = i;
+                space_width = line_width;
             }
         }
         if (c == 1) {
-            out[i] = c;
-            out[i + 1] = s[i + 1];
-            out[i + 2] = s[i + 2];
-            out[i + 3] = 0;
+            line[i] = c;
+            line[i + 1] = text[i + 1];
+            line[i + 2] = text[i + 2];
+            line[i + 3] = 0;
             i += 2;
         } else {
-            out[i] = c;
-            out[i + 1] = 0;
+            line[i] = c;
+            line[i + 1] = 0;
         }
-        cur += (float)*(unsigned short *)(D_0032B6F4 + ch * 8 + 2) * *(float *)&text_scale_x;
+        line_width += (float)*(unsigned short *)(D_0032B6F4 + glyph * 8 + 2) * *(float *)&text_scale_x;
     }
-    *width = cur;
-    if (i < len) return s + i + 1;
+    *width = line_width;
+    if (i < length) return text + i + 1;
     return 0;
 }
 
