@@ -364,7 +364,10 @@ void func_00027160(int obj)
 
 void func_00027390(char *p) { struct T { int x, y, z; }; struct U { struct T v; int w; }; struct U *d; struct T *s; d = (struct U *)(p + 0x110); s = (struct T *)(p + 0x130); d->v = *s; d->w = 0; }
 
-void spline_track_update(int param_1, int *param_2)
+// Moves an object along a spline track: phase 0 puts it at the start of the
+// track, phase 1 advances it one step and writes its matrix to the node, and a
+// track that ends either loops or moves on to phase 2.
+void spline_track_update(int obj, int *track)
 {
   int node_copy_front_matrix(...);
   int spline_eval(...);
@@ -374,30 +377,30 @@ void spline_track_update(int param_1, int *param_2)
   int node_commit_matrix(...);
   int func_00048430(...);
   __declspec(align(16)) float mtx[4][4];
-  switch (param_2[3]) {
+  switch (track[3]) {
   case 0: {
     float dir[4];
-    node_copy_front_matrix(*(int *)(param_1 + 0x2c), mtx);
-    *(float *)(param_2 + 4) = 0.0f;
-    spline_eval(*param_2, 0, mtx[3], dir);
-    if (*((char *)param_2 + 8) != 0) {
+    node_copy_front_matrix(*(int *)(obj + 0x2c), mtx);
+    *(float *)(track + 4) = 0.0f;
+    spline_eval(*track, 0, mtx[3], dir);
+    if (*((char *)track + 8) != 0) {
       dir[1] = 0.0f;
       func_0012EA60(dir);
       mat_set_from_direction(mtx, dir);
     }
-    node_set_matrix(*(int *)(param_1 + 0x2c), mtx, 0);
-    node_commit_matrix(*(int *)(param_1 + 0x2c));
-    param_2[3] = 1;
+    node_set_matrix(*(int *)(obj + 0x2c), mtx, 0);
+    node_commit_matrix(*(int *)(obj + 0x2c));
+    track[3] = 1;
     break;
   }
   case 1: {
     float dir[3];
     float pos[4];
-    node_copy_front_matrix(*(int *)(param_1 + 0x2c), mtx);
-    func_00048430(*param_2, (float *)(param_2 + 4), pos, dir, param_2[1], 3);
+    node_copy_front_matrix(*(int *)(obj + 0x2c), mtx);
+    func_00048430(*track, (float *)(track + 4), pos, dir, track[1], 3);
     bool done = false;
-    if ((float)(*(unsigned int *)*param_2 - 1) <= *(float *)(param_2 + 4)) done = true;
-    if (*((char *)param_2 + 8) != 0) {
+    if ((float)(*(unsigned int *)*track - 1) <= *(float *)(track + 4)) done = true;
+    if (*((char *)track + 8) != 0) {
       dir[1] = 0.0f;
       func_0012EA60(dir);
       mat_set_from_direction(mtx, dir);
@@ -406,13 +409,13 @@ void spline_track_update(int param_1, int *param_2)
     mtx[3][1] = pos[1];
     mtx[3][2] = pos[2];
     mtx[3][3] = 1.0f;
-    node_set_matrix(*(int *)(param_1 + 0x2c), mtx, 1);
+    node_set_matrix(*(int *)(obj + 0x2c), mtx, 1);
     if (done) {
-      if (*(char *)(*param_2 + 8) != 0) {
-        *(float *)(param_2 + 4) -= (float)*(unsigned int *)*param_2;
+      if (*(char *)(*track + 8) != 0) {
+        *(float *)(track + 4) -= (float)*(unsigned int *)*track;
         return;
       }
-      param_2[3] = 2;
+      track[3] = 2;
     }
   }
   }
