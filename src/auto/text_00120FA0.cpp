@@ -95,6 +95,11 @@ struct Font {
 };
 #define FONT ((Font *)D_0032B6F4)
 
+/* Draws a string of text with the current font, one glyph quad per character,
+   then leaves the pen position where it started. Byte 1 introduces a two-byte
+   character code; with D_0032B700 set, lowercase letters are drawn as
+   uppercase. The pen is moved left as it goes, so the string is drawn from
+   its end back to its start. */
 void func_00121140(unsigned char *text)
 {
   extern float D_0032B6E4;
@@ -106,25 +111,25 @@ void func_00121140(unsigned char *text)
   extern float _D_0032B6EC;
   void func_00137A60(undefined4);
   void func_00137A90(float, float);
-  unsigned char *p = text;
-  unsigned int c;
+  unsigned char *cursor = text;
+  unsigned int code;
   float min[4];
   float max[4];
   float u[2];
   float v[2];
   int advance;
 
-  for (c = *p; c != 0; c = *(++p), _D_0032B6EC += (float)advance * *(float *)&D_001E7D2C) {
-    if (c == 1) {
-      unsigned char hi = *(++p);
-      unsigned char lo = *(++p);
+  for (code = *cursor; code != 0; code = *(++cursor), _D_0032B6EC += (float)advance * *(float *)&D_001E7D2C) {
+    if (code == 1) {
+      unsigned char hi = *(++cursor);
+      unsigned char lo = *(++cursor);
       hi -= 0x30;
       lo -= 0x30;
-      c = (hi << 7) + (lo & 0x7f);
-    } else if (D_0032B700 && c > 0x60 && c < 0x7b) {
-      c -= 0x20;
+      code = (hi << 7) + (lo & 0x7f);
+    } else if (D_0032B700 && code > 0x60 && code < 0x7b) {
+      code -= 0x20;
     }
-    advance = _D_0032B6F4->glyphs[c].width;
+    advance = _D_0032B6F4->glyphs[code].width;
   }
 
   float startX = _D_0032B6EC;
@@ -134,35 +139,35 @@ void func_00121140(unsigned char *text)
   min[3] = 1.0f;
   max[2] = 1.0f;
   max[3] = 1.0f;
-  while (p > text) {
-    unsigned int ch;
-    if (p - 3 >= text && p[-3] == 1) {
-      unsigned char hi = p[-2];
+  while (cursor > text) {
+    unsigned int glyph;
+    if (cursor - 3 >= text && cursor[-3] == 1) {
+      unsigned char hi = cursor[-2];
       unsigned int lo;
-      if (D_0032B700) { lo = p[-1]; hi -= 0x30; lo = (unsigned char)(lo - 0x30) & 0x7f; lo += hi << 7; ch = lo; p -= 3; } else { lo = p[-1]; hi -= 0x30; lo = (unsigned char)(lo - 0x30) & 0x7f; lo += hi << 7; ch = lo; p -= 3; }
+      if (D_0032B700) { lo = cursor[-1]; hi -= 0x30; lo = (unsigned char)(lo - 0x30) & 0x7f; lo += hi << 7; glyph = lo; cursor -= 3; } else { lo = cursor[-1]; hi -= 0x30; lo = (unsigned char)(lo - 0x30) & 0x7f; lo += hi << 7; glyph = lo; cursor -= 3; }
     } else {
-      ch = *(--p);
-      if (D_0032B700 && ch > 0x60 && ch < 0x7b) {
-        ch -= 0x20;
+      glyph = *(--cursor);
+      if (D_0032B700 && glyph > 0x60 && glyph < 0x7b) {
+        glyph -= 0x20;
       }
     }
-    float w = (float)_D_0032B6F4->glyphs[ch].width;
-    float h = (float)_D_0032B6F4->glyphs[ch].height;
-    float s = (float)_D_0032B6F4->glyphs[ch].u;
-    float t = (float)_D_0032B6F4->glyphs[ch].v;
-    float width = *(float *)&D_001E7D2C * w;
+    float glyph_w = (float)_D_0032B6F4->glyphs[glyph].width;
+    float glyph_h = (float)_D_0032B6F4->glyphs[glyph].height;
+    float tex_u = (float)_D_0032B6F4->glyphs[glyph].u;
+    float tex_v = (float)_D_0032B6F4->glyphs[glyph].v;
+    float width = *(float *)&D_001E7D2C * glyph_w;
     _D_0032B6EC -= width;
     min[0] = D_0032B6E4 + _D_0032B6EC;
     min[1] = D_0032B6E8 + D_0032B6F0;
     max[0] = min[0] + width;
-    max[1] = *(float *)&D_001E7D30 * h + min[1];
-    u[0] = (s + 0.5f) * du;
-    u[1] = (s + w + 0.5f) * du;
-    v[0] = (t + 0.5f) * dv;
-    v[1] = (t + h + 0.5f) * dv;
+    max[1] = *(float *)&D_001E7D30 * glyph_h + min[1];
+    u[0] = (tex_u + 0.5f) * du;
+    u[1] = (tex_u + glyph_w + 0.5f) * du;
+    v[0] = (tex_v + 0.5f) * dv;
+    v[1] = (tex_v + glyph_h + 0.5f) * dv;
     if (D_0032B70C) {
-      if (ch <= 0xff) {
-        D_0032B70C(ch, min, max, D_003293DC, u, v);
+      if (glyph <= 0xff) {
+        D_0032B70C(glyph, min, max, D_003293DC, u, v);
       } else {
         D_0032B70C(0x20, min, max, D_003293DC, u, v);
       }
