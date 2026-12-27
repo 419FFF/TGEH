@@ -630,6 +630,10 @@ LookInNonDedicatedList:
     }
     return returnValue;
 }
+// Frees a block from the heap (the Xbox kernel's RtlFreeHeap): a small block goes back on
+// the dedicated free lists, a medium one on the non-dedicated lists, and a large one is
+// coalesced and decommitted. Blocks allocated straight from virtual memory are returned to
+// the kernel. Returns 0 only if that release fails.
 unsigned char __stdcall func_0010E21A(void *heapHandle, unsigned long flags, void *mem)
 {
     Heap *heap = (Heap *)heapHandle;
