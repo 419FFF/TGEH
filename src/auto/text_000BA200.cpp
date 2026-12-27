@@ -16,7 +16,10 @@ struct BA200_Ent {
 };
 
 #pragma optimize("y", on)
-void func_000BA200(int param_1)
+// Updates the sample record of one racer slot (0x1f0 bytes each) from the front matrix of the
+// object D_001D918C and the path spline. Slot 0 instead copies the path's current values into
+// the table; the other slots take the spline position, its angle and a blend weight.
+void func_000BA200(int slot)
 {
   extern unsigned char D_001D918C, D_00314B9C, D_00314374, D_00314B7C, D_003143A4, D_0031436C;
   extern unsigned int D_00314B20, D_00314B8C, D_00307D08, D_00313B34, D_00314360, D_00314364, D_00313AF8, D_00314368, D_00313AA8, D_00314B94;
@@ -25,34 +28,35 @@ void func_000BA200(int param_1)
   float func_00131610(unsigned int, unsigned int), func_0011F7C0(...);
   __m128 aligned = _mm_setzero_ps();
   float matrix[16];
-  int iVar2, iVar3;
-  float fVar1, lVar4;
-  iVar2=find_object_by_name(&D_001D918C);
-  node_copy_front_matrix(*(unsigned int*)((char*)iVar2+0x2c), matrix);
-  iVar2=param_1*0x1f0;
-  vec3_sub_out(&D_00314B9C,(char*)&D_00314374+iVar2,matrix + 12);
-  lVar4=func_0011F7C0(D_00314B20,&D_00314B9C,100);
-  spline_eval(D_00314B20,lVar4,&D_00314B7C,&D_00314B8C);
-  *(float*)((char*)&D_003143A4+iVar2)=lVar4;
-  if(param_1==0) {
+  int object, offset;
+  int turns;
+  float angle, t;
+  object = find_object_by_name(&D_001D918C);
+  node_copy_front_matrix(*(unsigned int*)((char*)object+0x2c), matrix);
+  offset = slot*0x1f0;
+  vec3_sub_out(&D_00314B9C,(char*)&D_00314374+offset,matrix + 12);
+  t = func_0011F7C0(D_00314B20,&D_00314B9C,100);
+  spline_eval(D_00314B20,t,&D_00314B7C,&D_00314B8C);
+  *(float*)((char*)&D_003143A4+offset)=t;
+  if(slot==0) {
     char *table = (char *)D_00307D08;
     *(float *)&D_00314360 = (*(float **)(table + 16))[D_00313B34 * 6];
     *(float *)&D_00314364 = (*(float **)(table + 16))[D_00313AF8 * 6];
     D_00314368 = *(short *)(*(char **)(table + 16) + D_00313AA8 * 24 + 16);
     return;
   }
-  lVar4=func_00131610(D_00314B8C,D_00314B94);
-  D_00314B78=lVar4;
-  D_00314B74=lVar4-*(float*)((char*)&D_0031436C+iVar2);
-  fVar1=D_00314B74*0.159154937f;
-  iVar3=func_00131460(fVar1);
-  D_00314B74=(fVar1-iVar3)*D_001D2868;
+  t=func_00131610(D_00314B8C,D_00314B94);
+  D_00314B78=t;
+  D_00314B74=t-*(float*)((char*)&D_0031436C+offset);
+  angle=D_00314B74*0.159154937f;
+  turns=func_00131460(angle);
+  D_00314B74=(angle-turns)*D_001D2868;
   D_00314B70=D_00314B74/(frame_time+frame_time);
   if(D_00314B70>float_1_0) D_00314B70=1.0f;
   else if(D_00314B70<D_001D2D4C) D_00314B70=-1.0f;
-  *(float*)((char*)&D_00314360+iVar2)=D_00314B70;
-  *(unsigned int*)((char*)&D_00314364+iVar2)=0x3f800000;
-  *(unsigned int*)((char*)&D_00314368+iVar2)=0;
+  *(float*)((char*)&D_00314360+offset)=D_00314B70;
+  *(unsigned int*)((char*)&D_00314364+offset)=0x3f800000;
+  *(unsigned int*)((char*)&D_00314368+offset)=0;
 }
 
 struct Vec3BA3A0 {
