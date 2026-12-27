@@ -52,7 +52,7 @@ void func_00110480(int,int,int);
 extern int D_00313B60;
 extern char D_002EED20,D_001DBD3C,D_001DBD4C,D_001DBD28;
 extern "C" char* __cdecl strcat(char*,const char*);
-void func_000E2080(PathHub *hub, char flag)
+void path_build_route(PathHub *hub, char flag)
 {
   extern char *D_00322478;
   extern int D_0031FEF0;
