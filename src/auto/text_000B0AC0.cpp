@@ -96,45 +96,47 @@ struct SaveSlot {
     int i1068;
 };
 
-void func_000B0AC0(int *sum)
+/* Computes a checksum over the three save slots (names, per-level progress and the
+ * slot settings) and stores it in *checksum, or in the default save value when none is given. */
+void func_000B0AC0(int *checksum)
 {
     extern int D_00313B90;
     extern SaveSlot *D_00313BAC;
-    int s, w, i;
+    int slot, level, i;
 
-    if (!sum)
-        sum = &D_00313B90;
-    *sum = 0;
-    for (s = 0; s < 3; s++) {
+    if (!checksum)
+        checksum = &D_00313B90;
+    *checksum = 0;
+    for (slot = 0; slot < 3; slot++) {
         for (i = 0; i < 32; i++) {
-            *sum += D_00313BAC[s].name[i];
-            if (D_00313BAC[s].name[i] == 0)
+            *checksum += D_00313BAC[slot].name[i];
+            if (D_00313BAC[slot].name[i] == 0)
                 break;
         }
-        for (w = 0; w < 6; w++) {
-            *sum += D_00313BAC[s].levels[w].flag;
+        for (level = 0; level < 6; level++) {
+            *checksum += D_00313BAC[slot].levels[level].flag;
             for (i = 0; i < 100; i++)
-                *sum += (int)D_00313BAC[s].levels[w].times[i];
+                *checksum += (int)D_00313BAC[slot].levels[level].times[i];
             for (i = 0; i < 64; i++)
-                *sum += D_00313BAC[s].levels[w].items[i];
-            *sum += D_00313BAC[s].levels[w].u29c;
-            *sum += D_00313BAC[s].levels[w].u29e;
-            *sum += D_00313BAC[s].levels[w].i2a0;
-            *sum += D_00313BAC[s].levels[w].i2a4;
+                *checksum += D_00313BAC[slot].levels[level].items[i];
+            *checksum += D_00313BAC[slot].levels[level].u29c;
+            *checksum += D_00313BAC[slot].levels[level].u29e;
+            *checksum += D_00313BAC[slot].levels[level].i2a0;
+            *checksum += D_00313BAC[slot].levels[level].i2a4;
         }
-        *sum += D_00313BAC[s].u1058;
-        *sum += D_00313BAC[s].b105a;
-        *sum += D_00313BAC[s].b105b;
-        *sum += D_00313BAC[s].b105c;
-        *sum += D_00313BAC[s].c105d;
-        *sum += D_00313BAC[s].c105e;
-        *sum += D_00313BAC[s].u1060;
-        *sum += D_00313BAC[s].c1062;
-        *sum += D_00313BAC[s].c1063;
-        *sum += D_00313BAC[s].b1064;
-        *sum += D_00313BAC[s].b1065;
-        *sum += D_00313BAC[s].s1066;
-        *sum += D_00313BAC[s].i1068;
+        *checksum += D_00313BAC[slot].u1058;
+        *checksum += D_00313BAC[slot].b105a;
+        *checksum += D_00313BAC[slot].b105b;
+        *checksum += D_00313BAC[slot].b105c;
+        *checksum += D_00313BAC[slot].c105d;
+        *checksum += D_00313BAC[slot].c105e;
+        *checksum += D_00313BAC[slot].u1060;
+        *checksum += D_00313BAC[slot].c1062;
+        *checksum += D_00313BAC[slot].c1063;
+        *checksum += D_00313BAC[slot].b1064;
+        *checksum += D_00313BAC[slot].b1065;
+        *checksum += D_00313BAC[slot].s1066;
+        *checksum += D_00313BAC[slot].i1068;
     }
 }
 
