@@ -9,7 +9,7 @@ extern float D_001D28E4;
 
 char func_00069AC0(int *a, int *b, int c, float *out)
 {
-  int func_00110060(...), func_0012F810(...), func_0011B020(...), func_0012F7A0(...);
+  int func_00110060(...), vec3_world_to_local(...), func_0011B020(...), func_0012F7A0(...);
   __declspec(align(16)) float v[4];
   float t[4];
   float m1[4], m2[4], m3[16];
@@ -24,8 +24,8 @@ char func_00069AC0(int *a, int *b, int c, float *out)
     do {
       if (p[1] && p[0] && (*(char *)(p[1] + 0x13) == 0x21 || *(char *)(p[1] + 0x13) == 0xd)) {
         func_00110060(p[0], m3);
-        func_0012F810(m1, a, m3);
-        func_0012F810(m2, v, m3);
+        vec3_world_to_local(m1, a, m3);
+        vec3_world_to_local(m2, v, m3);
         if ((char)func_0011B020(p[0], m1, m2, t, 0, 0)) {
           func_0012F7A0(t, m3);
           v[0] = t[0]; v[1] = t[1]; v[2] = t[2];
@@ -44,7 +44,7 @@ char func_00069AC0(int *a, int *b, int c, float *out)
 #pragma intrinsic(memcpy)
 char _func_00069C00(int *a, int *b, int c, float *out)
 {
-  int func_00110060(...), func_0012F810(...), func_0011B020(...), func_0012F7A0(...);
+  int func_00110060(...), vec3_world_to_local(...), func_0011B020(...), func_0012F7A0(...);
   __declspec(align(16)) float v[4];
   float t[4];
   float m1[4], m2[4], m3[16];
@@ -59,8 +59,8 @@ char _func_00069C00(int *a, int *b, int c, float *out)
     do {
       if (p[1] && p[0] && *(char *)(p[1] + 0x13) == 0x24) {
         func_00110060(p[0], m3);
-        func_0012F810(m1, a, m3);
-        func_0012F810(m2, v, m3);
+        vec3_world_to_local(m1, a, m3);
+        vec3_world_to_local(m2, v, m3);
         if ((char)func_0011B020(p[0], m1, m2, t, 0, 0)) {
           func_0012F7A0(t, m3);
           v[0] = t[0]; v[1] = t[1]; v[2] = t[2];
@@ -77,7 +77,7 @@ char _func_00069C00(int *a, int *b, int c, float *out)
 #pragma optimize("", on)
 char func_00069D30(int *a, int *b, int c, float *out)
 {
-  int func_00110060(...), func_0012F810(...), func_0011B020(...), func_0012F7A0(...);
+  int func_00110060(...), vec3_world_to_local(...), func_0011B020(...), func_0012F7A0(...);
   __declspec(align(16)) float v[4];
   float t[4];
   float m1[4], m2[4], m3[16];
@@ -92,8 +92,8 @@ char func_00069D30(int *a, int *b, int c, float *out)
     do {
       if (p[1] && p[0] && *(char *)(p[1] + 0x13) == 0x42) {
         func_00110060(p[0], m3);
-        func_0012F810(m1, a, m3);
-        func_0012F810(m2, v, m3);
+        vec3_world_to_local(m1, a, m3);
+        vec3_world_to_local(m2, v, m3);
         if ((char)func_0011B020(p[0], m1, m2, t, 0, 0)) {
           func_0012F7A0(t, m3);
           v[0] = t[0]; v[1] = t[1]; v[2] = t[2];
@@ -120,7 +120,7 @@ char _func_00069E60(int start_pos, int *end_pos, int level, int *hit_info, char 
   typedef struct { V4 v[4]; } Tri;
   typedef struct { int obj; int actor; int unk8; } Entry;
   int func_00110060(int, Mtx *);
-  int func_0012F810(V4 *, int, Mtx *);
+  int vec3_world_to_local(V4 *, int, Mtx *);
   char func_0011B020(int, V4 *, V4 *, V4 *, int, Tri *);
   int func_0012F7A0(V4 *, Mtx *);
   char segment_clip_aabb(V4 *, V4 *, int, V4 *);
@@ -147,8 +147,8 @@ char _func_00069E60(int start_pos, int *end_pos, int level, int *hit_info, char 
           Tri tri;
 
           func_00110060(p->obj, &mtx);
-          func_0012F810(&start, start_pos, &mtx);
-          func_0012F810(&end, (int)&cur, &mtx);
+          vec3_world_to_local(&start, start_pos, &mtx);
+          vec3_world_to_local(&end, (int)&cur, &mtx);
           if (func_0011B020(p->obj, &start, &end, &hit, 0, &tri)) {
             func_0012F7A0(&hit, &mtx);
             func_0012F7A0(&tri.v[0], &mtx);
@@ -185,8 +185,8 @@ char _func_00069E60(int start_pos, int *end_pos, int level, int *hit_info, char 
         center.z = src->z;
         func_0012F7A0(&center, &mtx2);
         *(V4 *)mtx2.m[3] = center;
-        func_0012F810(&start2, start_pos, &mtx2);
-        func_0012F810(&end2, (int)&cur, &mtx2);
+        vec3_world_to_local(&start2, start_pos, &mtx2);
+        vec3_world_to_local(&end2, (int)&cur, &mtx2);
         shape = *(int *)(p->actor + 0xe4);
         if (shape >= 3 && shape <= 4) {
           if (segment_clip_aabb(&start2, &end2, p->actor + 0xf4, &hit2)) {

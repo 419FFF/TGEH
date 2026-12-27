@@ -207,7 +207,7 @@ char _func_001074C0(int a, unsigned int b)
   int _func_001100A0(int, void *);
   void _func_0012E5F0(void *, unsigned int, int);
   void _func_0012E700(void *, unsigned int, void *);
-  void _func_0012F810(void *, void *, int);
+  void vec3_world_to_local(void *, void *, int);
   float vec3_length_sq(void *);
   float fabs_f(float);
   float x[4];
@@ -220,7 +220,7 @@ char _func_001074C0(int a, unsigned int b)
     w[3] = 1.0f;
     _func_001100A0(*(int *)(a + 0x2c), &b);
     _func_0012E700(x, b + 0x30, w);
-    _func_0012F810(v, x, s);
+    vec3_world_to_local(v, x, s);
     switch (*(int *)(s + 0x44)) {
     case 2: {
       float rad = *(float *)(s + 0x54);

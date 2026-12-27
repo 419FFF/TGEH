@@ -15,7 +15,7 @@ void camera_update(char smooth)
   extern float D_002EEE94, D_002EEE98, D_002EEE9C; // point the camera follows
   int func_001100A0(...);
   extern int D_002EED64;
-  extern void __cdecl func_0012F810(float *, float *, float *);
+  extern void __cdecl vec3_world_to_local(float *, float *, float *);
   extern float D_002EECA8;
   extern float D_001D515C;
   extern float D_001D37D0;
@@ -87,14 +87,14 @@ void camera_update(char smooth)
   a[2] = D_002EEE9C;
   a[1] = a[1] - (*(float *)(D_002EED64 + 0x34) + *(float *)(D_002EED64 + 0x34));
   a[3] = 1.0f;
-  func_0012F810(target, a, viewMatrix);
+  vec3_world_to_local(target, a, viewMatrix);
   a[1] = (target[2] / D_002EECA8) * D_001D515C + a[1];
   b[0] = *(float *)(playerMatrix + 0x30);
   b[1] = *(float *)(playerMatrix + 0x34);
   b[2] = *(float *)(playerMatrix + 0x38);
   b[1] = (*(float *)(D_002EED64 + 0x34) + *(float *)(D_002EED64 + 0x34)) + b[1];
   b[3] = 1.0f;
-  func_0012F810(target, b, viewMatrix);
+  vec3_world_to_local(target, b, viewMatrix);
   b[1] = b[1] - (target[2] / D_002EECA8) * D_001D37D0;
   if (b[1] > a[1]) {
     target[0] = b[0]; target[1] = b[1]; target[2] = b[2]; target[3] = b[3];

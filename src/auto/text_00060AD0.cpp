@@ -49,7 +49,7 @@ struct Entry61 { int a, b; float t0; int d, c0, c1; float t1; int z0, s0, s1; fl
 static inline bool FEq61(const float &a, const float &b) { return a == b; }
 static inline float Lerp61(const float &a, const float &b, const float &t) { return (1.0f - t) * a + b * t; }
 
-unsigned char func_00060AD0(int param_1, int param_2, int param_3){int func_001100A0(...);int func_0012F810(...);unsigned char func_0011B020(...);int func_0012F730(...);char local_30[16],local_20[16],local_10[16];int pos;if(*(unsigned char *)(param_1+0xd0)&2)return 0;func_001100A0(param_1,&pos);func_0012F810(local_20,param_2,pos);func_0012F810(local_30,param_3,pos);if(func_0011B020(param_1,local_20,local_30,local_10,0,0)){func_0012F730(param_3,local_10,pos);return 1;}return 0;}
+unsigned char func_00060AD0(int param_1, int param_2, int param_3){int func_001100A0(...);int vec3_world_to_local(...);unsigned char func_0011B020(...);int func_0012F730(...);char local_30[16],local_20[16],local_10[16];int pos;if(*(unsigned char *)(param_1+0xd0)&2)return 0;func_001100A0(param_1,&pos);vec3_world_to_local(local_20,param_2,pos);vec3_world_to_local(local_30,param_3,pos);if(func_0011B020(param_1,local_20,local_30,local_10,0,0)){func_0012F730(param_3,local_10,pos);return 1;}return 0;}
 
 unsigned char func_00060B60(int p1, int *p2, int *p3)
 {

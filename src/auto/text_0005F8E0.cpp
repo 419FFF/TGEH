@@ -15,7 +15,7 @@
 #pragma optimize("y", off)
 
 extern float float_0_0,float_1_0;
-extern void __cdecl func_0012F810(float*,int,int);
+extern void __cdecl vec3_world_to_local(float*,int,int);
 #pragma optimize("y", on)
 
 extern "C" void _ReadWriteBarrier(void);
@@ -28,16 +28,16 @@ bool func_0005F8E0(float (*tri)[4], int matrix, float (*out)[2], int axis)
 {
   extern float float_0_0;
   float *new_var2;
-  int func_0012F810(...);
+  int vec3_world_to_local(...);
   float v[3][4];
   float d;
   float (*new_var)[4];
   float t;
   int n;
   int other;
-  func_0012F810(v[0], tri[0], matrix);
-  func_0012F810(v[1], tri[1], matrix);
-  func_0012F810(v[2], tri[2], matrix);
+  vec3_world_to_local(v[0], tri[0], matrix);
+  vec3_world_to_local(v[1], tri[1], matrix);
+  vec3_world_to_local(v[2], tri[2], matrix);
   new_var = v;
   
   new_var2 = new_var[1];

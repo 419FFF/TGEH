@@ -188,7 +188,7 @@ void _func_00120300(char *root, unsigned int n, unsigned int *counts, float *pts
   int func_0011F920(...);
   int func_0011CCD0(...);
   unsigned int func_0011C8A0(...);
-  int func_0012F810(...);
+  int vec3_world_to_local(...);
   char func_00110A80(...);
   float func_0012E8C0(float *, float *);
   extern int D_00329380, D_00329238;
@@ -236,8 +236,8 @@ void _func_00120300(char *root, unsigned int n, unsigned int *counts, float *pts
       }
     }
     if (nfound == 0 && *(int *)(D_003292E4 + 0xd4) == D_00329238) {
-      func_0012F810(v10, D_003292E4 + 0xb0 - *(unsigned char *)(D_003292E4 + 0x23) * 0x40, obj + (*(unsigned char *)(obj + 0x23) + 1) * 0x40);
-      func_0012F810(v20, D_003292E4 + *(unsigned char *)(D_003292E4 + 0x23) * 0x40 + 0x70, obj + (*(unsigned char *)(obj + 0x23) + 1) * 0x40);
+      vec3_world_to_local(v10, D_003292E4 + 0xb0 - *(unsigned char *)(D_003292E4 + 0x23) * 0x40, obj + (*(unsigned char *)(obj + 0x23) + 1) * 0x40);
+      vec3_world_to_local(v20, D_003292E4 + *(unsigned char *)(D_003292E4 + 0x23) * 0x40 + 0x70, obj + (*(unsigned char *)(obj + 0x23) + 1) * 0x40);
       for (j = 0; j < *(unsigned int *)(obj + 0xe0); j++) {
         seg = (unsigned int *)(*(int *)(obj + 0xe4) + j * 0x18);
         p = (float *)(seg + 1);

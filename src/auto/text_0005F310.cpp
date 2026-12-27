@@ -271,5 +271,5 @@ void func_0005F8B0(void) {
 }
 
 extern float float_0_0,float_1_0;
-extern void __cdecl func_0012F810(float*,int,int);
+extern void __cdecl vec3_world_to_local(float*,int,int);
 #pragma optimize("y", on)

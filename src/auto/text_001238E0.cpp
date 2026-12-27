@@ -483,7 +483,7 @@ void func_00124570(int *param_1, int param_2)
   int func_001100A0(...);
   int func_00123370(...);
   int func_0012F730(...);
-  int func_0012F810(...);
+  int vec3_world_to_local(...);
   extern char D_003292F0, D_00329280[][16];
   float func_0012E8E0(...);
   float func_0012E940(...);
@@ -508,7 +508,7 @@ void func_00124570(int *param_1, int param_2)
   func_00123370(p, m);
   if (p->radius < 0.0f) return;
   func_0012F730(pos, p->center, m);
-  func_0012F810(plane, pos, &D_003292F0);
+  vec3_world_to_local(plane, pos, &D_003292F0);
   for (i = 0; i < 6; i++) {
     if (func_0012E8E0(plane, D_00329280[i]) > p->radius) break;
   }

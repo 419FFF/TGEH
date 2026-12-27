@@ -459,7 +459,7 @@ void func_000B9EE0(int kart)
   int find_object_by_name(...);
   int func_00110060(...);
   int func_0012E700(...);
-  int func_0012F810(...);
+  int vec3_world_to_local(...);
   int func_001313C0(float);
   float fabs_f(float);
   int func_00103210(...);
@@ -485,7 +485,7 @@ void func_000B9EE0(int kart)
   if (fraction > 0.99f) fraction = 0.99f;
   for (i = 0; i < 10; i++) {
     func_0012E700(&from_checkpoint, &kart_from_track, D_00314310[i]->center);
-    func_0012F810(&in_checkpoint, &from_checkpoint, D_00314310[i]);
+    vec3_world_to_local(&in_checkpoint, &from_checkpoint, D_00314310[i]);
     if (fabs_f(in_checkpoint.x) < D_00314310[i]->size[0] &&
         fabs_f(in_checkpoint.y) < D_00314310[i]->size[1] &&
         fabs_f(in_checkpoint.z) < D_00314310[i]->size[2]) {

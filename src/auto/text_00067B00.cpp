@@ -9,7 +9,7 @@ extern "C" void* __cdecl memset(void*,int,unsigned int);
 #pragma optimize("", on)
 
 void func_0012E700(void*, void*, void*);
-void func_0012F810(void*, void*, void*);
+void vec3_world_to_local(void*, void*, void*);
 float fabs_f(float);
 float func_0012E910(void*);
 

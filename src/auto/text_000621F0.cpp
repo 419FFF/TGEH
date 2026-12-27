@@ -64,7 +64,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     void func_000860B0(void);
     float func_00131760(void);
     void func_0012F120(float *);
-    void func_0012F810(float *, float *, float *);
+    void vec3_world_to_local(float *, float *, float *);
     char func_00110CD0(float *, float *, char *, float, float *);
     char func_00104600(void);
     void func_00101270(char *, char *, char *);
@@ -251,8 +251,8 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                 m[12] = src[0];
                 m[13] = src[1];
                 m[14] = src[2];
-                func_0012F810(v50, origin, m);
-                func_0012F810(v40, dir, m);
+                vec3_world_to_local(v50, origin, m);
+                vec3_world_to_local(v40, dir, m);
                 if (segment_clip_aabb(v50, v40, (float *)(*(int *)(D_00325218[i] + 0x14) + 0x54), v60)) {
                     D_002EF4C8 = 1;
                     if (doit) {

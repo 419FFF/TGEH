@@ -209,7 +209,7 @@ static __declspec(noinline) void _func_0013A4F0(S960 *obj)
 {
   int vec3_sub(...);
   float vec3_length_sq(...);
-  int func_0012F810(...);
+  int vec3_world_to_local(...);
   int func_0012F670(...);
   int func_0013FA6B(double);
   extern char D_00332B60[], D_00332B30[], D_00332B70[];
@@ -249,7 +249,7 @@ static __declspec(noinline) void _func_0013A4F0(S960 *obj)
     } else {
       func_001B0346(*(int *)(param_1 + 0x88), freq);
     }
-    func_0012F810(pos, param_1 + 0x28, D_00332B30);
+    vec3_world_to_local(pos, param_1 + 0x28, D_00332B30);
     if (func_0013FA6B(pos[0]) && func_0013FA6B(pos[1]) && func_0013FA6B(pos[2])) {
       func_001B03C6(*(int *)(param_1 + 0x88), pos[0], pos[1], pos[2], 1);
     }

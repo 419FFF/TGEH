@@ -487,7 +487,7 @@ void _func_000696A0(float *pos, float radius, int *hits, int skip_obj)
 
 int func_00069990(int *a, int *b, int c, float *out)
 {
-  int func_00110060(...), func_0012F810(...), func_0011B020(...), func_0012F7A0(...);
+  int func_00110060(...), vec3_world_to_local(...), func_0011B020(...), func_0012F7A0(...);
   extern int D_00307D60;
   __declspec(align(16)) float v[4];
   float t[4];
@@ -500,8 +500,8 @@ int func_00069990(int *a, int *b, int c, float *out)
     do {
       if (p[0] && p[-1] && *(char *)(p[0] + 0x13) == 12) {
         func_00110060(p[-1], m3);
-        func_0012F810(m1, a, m3);
-        func_0012F810(m2, v, m3);
+        vec3_world_to_local(m1, a, m3);
+        vec3_world_to_local(m2, v, m3);
         if ((char)func_0011B020(p[-1], m1, m2, t, 0, 0)) {
           func_0012F7A0(t, m3);
           v[0] = t[0]; v[1] = t[1]; v[2] = t[2];

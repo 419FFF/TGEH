@@ -45,7 +45,7 @@ int _func_00132FA0(float *arg)
     void _func_00137D40(float *);
     int *_func_00137C40(unsigned int);
     char *_func_00137C30(unsigned int);
-    void _func_0012F810(float *, float *, float *);
+    void vec3_world_to_local(float *, float *, float *);
     void _func_0012F670(float *, float *, float *);
     void __fastcall _func_0014CB30(int, float *);
     void __fastcall _func_0014CB90(int, float *);
@@ -67,7 +67,7 @@ int _func_00132FA0(float *arg)
             case 2:
                 q = _func_00137C30(i);
                 if (m < 4) {
-                    _func_0012F810(L.c, (float *)(q + 0x34), arg);
+                    vec3_world_to_local(L.c, (float *)(q + 0x34), arg);
                     _func_0014CB30(0x7e + m, L.c);
                     _func_0014CB30(0x82 + m, (float *)(q + 4));
                     m++;
@@ -109,7 +109,7 @@ static __declspec(noinline) void func_00133150(int *data)
   extern float D_003326D0[], D_00332370[];
   int func_0013BB70(int);
   int *func_0013BB80(int);
-  void func_0012F810(float *, float *, float *);
+  void vec3_world_to_local(float *, float *, float *);
   void __fastcall func_0014CB30(int, float *);
   void __fastcall func_0014CD20(int, int *, int);
   float out[4];
@@ -133,7 +133,7 @@ static __declspec(noinline) void func_00133150(int *data)
       i++;
     }
     if (any) {
-      func_0012F810(out, D_00332370, D_003326D0);
+      vec3_world_to_local(out, D_00332370, D_003326D0);
       func_0014CB30(0x88, out);
     }
   }

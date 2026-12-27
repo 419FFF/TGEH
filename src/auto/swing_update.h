@@ -13,7 +13,7 @@
     float fabs_f(float);
     float angle_from_xz(float, float);
     void func_001100A0(SwingNode *, SwingMtx **);
-    void func_0012F810(SwingVec *, SwingVec *, SwingMtx *);
+    void vec3_world_to_local(SwingVec *, SwingVec *, SwingMtx *);
     void sound_play(int, int);
     void func_00110480(int, SwingNode *, int);
     void func_00110060(SwingNode *, SwingMtx *);
@@ -113,7 +113,7 @@
     if (self->tiltX > 0.0f || self->tiltZ > 0.0f) {
         float x = 0.0f, z = 0.0f;
         if (HIT == object) {
-            func_0012F810(&turn, &playerFrame->pos, frame);
+            vec3_world_to_local(&turn, &playerFrame->pos, frame);
             x = turn.z / object->size.z * self->tiltX;
             z = -(turn.x / object->size.x * self->tiltZ);
         }

@@ -289,7 +289,7 @@ int func_0010FDA0(int from, int to, int view)
     struct Obj { char pad[0xe0]; unsigned int count; Poly *polys; };
     struct Link { Obj *obj; unsigned short a, flags; int c; Link *next; };
     extern int D_003291C0;
-    int func_0010FC60(...), func_0012F810(...), func_0011CCD0(...);
+    int func_0010FC60(...), vec3_world_to_local(...), func_0011CCD0(...);
     char func_00110A80(...);
     float func_0012E8C0(...);
     float a[4], b[4];
@@ -306,9 +306,9 @@ int func_0010FDA0(int from, int to, int view)
             Obj *o = l->obj;
             if (!(o->pad[0x20] & 0x10)) {
                 func_0010FC60(o);
-                func_0012F810(a, from + *(unsigned char *)(from + 0x23) * 0x40 + 0x70,
+                vec3_world_to_local(a, from + *(unsigned char *)(from + 0x23) * 0x40 + 0x70,
                               (char *)o + (*(unsigned char *)&o->pad[0x23] + 1) * 0x40);
-                func_0012F810(b, view + 0x30, (char *)o + (*(unsigned char *)&o->pad[0x23] + 1) * 0x40);
+                vec3_world_to_local(b, view + 0x30, (char *)o + (*(unsigned char *)&o->pad[0x23] + 1) * 0x40);
                 for (unsigned int i = 0; i < o->count; i++) {
                     Poly *p = &o->polys[i];
                     float x = func_0012E8C0(a, p->plane) - func_0012E8C0(p->v, p->plane);

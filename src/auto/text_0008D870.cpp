@@ -133,7 +133,7 @@ void __cdecl _func_0008DD30(void)
 }
 
 void func_0012E700(float*, int, int);
-void func_0012F810(float*, float*, int);
+void vec3_world_to_local(float*, float*, int);
 float func_0012E910(float*);
 float fabs_f(float);
 #pragma optimize("y", on)
@@ -142,7 +142,7 @@ char _func_0008DD60(int o, int q, float r)
   float v[4];
   float m[4];
   func_0012E700(m, q, o + 0x48);
-  func_0012F810(v, m, o);
+  vec3_world_to_local(v, m, o);
   switch (*(int*)(o + 0x44)) {
   case 2: {
     float rad = *(float*)(o + 0x54);
@@ -168,7 +168,7 @@ char _func_0008DD60(int o, int q, float r)
 static __declspec(noinline) void func_0008DEC0(char *self, float *contacts, int target)
 {
   int func_0012E700(...);
-  int func_0012F810(...);
+  int vec3_world_to_local(...);
   int func_00131460(float);
   int func_0012F610(...);
   float offset[4];
@@ -177,7 +177,7 @@ static __declspec(noinline) void func_0008DEC0(char *self, float *contacts, int 
   float half_z;
 
   func_0012E700(offset, target, self + 0x48);
-  func_0012F810(local, offset, self);
+  vec3_world_to_local(local, offset, self);
   half_x = func_00131460(*(float *)(self + 0x54) * 0.005f) * 200.0f;
   half_z = func_00131460(*(float *)(self + 0x5c) * 0.005f) * 200.0f;
   if (contacts) {

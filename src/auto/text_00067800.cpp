@@ -81,7 +81,7 @@ int func_000679C0(void) {
 }
 
 void func_0012E700(void*, void*, void*);
-void func_0012F810(void*, void*, void*);
+void vec3_world_to_local(void*, void*, void*);
 float fabs_f(float);
 float func_0012E910(void*);
 unsigned char func_000679D0(char *a, void *b)
@@ -89,7 +89,7 @@ unsigned char func_000679D0(char *a, void *b)
   float v[4];
   float m[4];
   func_0012E700(m, b, a + 0x48);
-  func_0012F810(v, m, a);
+  vec3_world_to_local(v, m, a);
   switch (*(int*)(a + 0x44)) {
   case 2: {
     float rad = *(float*)(a + 0x54);

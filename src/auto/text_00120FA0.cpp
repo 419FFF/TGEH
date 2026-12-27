@@ -457,7 +457,7 @@ unsigned char collide_segment_tree(int from_pos, int to_pos, int tree, float *hi
     struct Triangle { float corners[3][4]; int unk30[3]; unsigned int flag; };
     struct Strip { unsigned char count, packed; unsigned short indices[1]; };
     struct Node { short bounds[26]; int leaf; Strip *strip; int extra; };
-    int _func_0012F810(...); extern unsigned int D_0032F750; char _func_00121E60(...); int _func_00121F20(...);
+    int vec3_world_to_local(...); extern unsigned int D_0032F750; char _func_00121E60(...); int _func_00121F20(...);
     extern int D_0032B710[]; int _func_0012B1F0(...); extern char D_0032F720, D_0032F730; char _func_00110A80(...);
     extern int D_0032F74C;
     unsigned char hit = 0;
@@ -465,8 +465,8 @@ unsigned char collide_segment_tree(int from_pos, int to_pos, int tree, float *hi
     short bounds[26];
     unsigned short unpacked[128];
 
-    _func_0012F810(&start, from_pos, ctx);
-    _func_0012F810(&end, to_pos, ctx);
+    vec3_world_to_local(&start, from_pos, ctx);
+    vec3_world_to_local(&end, to_pos, ctx);
     D_0032F750 = 0;
     if (_func_00121E60(bounds, &start, &end, *(int *)(tree + 0x10))) {
         _func_00121F20(bounds, *(int *)(tree + 4));

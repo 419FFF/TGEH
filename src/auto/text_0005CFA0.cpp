@@ -55,7 +55,7 @@ void func_0005CFA0(void)
   extern unsigned int D_002EEF78;
   void func_00110060(FadeObj *, FadeMat *);
   void func_001100A0(FadeObj *, FadeMat **);
-  void func_0012F810(FadeVec *, FadeVec *, FadeMat *);
+  void vec3_world_to_local(FadeVec *, FadeVec *, FadeMat *);
   void func_0012E650(FadeVec *, FadeObj *);
   int func_0011BDD0(FadeModel *, int);
   bool func_0011B020(FadeObj *, FadeVec *, FadeVec *, FadeVec *, int, int);
@@ -87,8 +87,8 @@ void func_0005CFA0(void)
             FadeVec from, to, hit;
             bool r;
             func_001100A0(D_002EEF74[i], &mat);
-            func_0012F810(&from, &cam, mat);
-            func_0012F810(&to, &target, mat);
+            vec3_world_to_local(&from, &cam, mat);
+            vec3_world_to_local(&to, &target, mat);
             bool tree = *(int *)(func_0011BDD0(obj->model, 0) + 0xc) != 0;
             obj->model->refs--;
             if (tree) {

@@ -16,7 +16,7 @@ void func_000B7680(void)
   extern int g_player;
   extern float D_001D27FC;
   int func_0012E700(...);
-  int func_0012F810(...);
+  int vec3_world_to_local(...);
   float fabs_f(...);
   void func_000400C0(...);
   extern unsigned char D_0031151C;
@@ -40,7 +40,7 @@ void func_000B7680(void)
     func_00110060(*(int *)(g_player + 0x2c), m);
     m[13] = m[13] - D_001D27FC;
     func_0012E700(a, &m[12], obj + 0x48);
-    func_0012F810(v, a, obj);
+    vec3_world_to_local(v, a, obj);
     if (v[0] * v[0] + v[2] * v[2] < *(float *)(obj + 0x54) * *(float *)(obj + 0x54)) {
       if (fabs_f(*(int *)&v[1]) < *(float *)(obj + 0x58)) {
         D_003142F8++;
