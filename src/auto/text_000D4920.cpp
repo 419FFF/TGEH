@@ -193,7 +193,7 @@ void func_000D4D90(void)
 
 void func_000D4DC0(void) {
  void func_000D4D90(); char func_000D5120(); void func_00110060(int,char*);
- int func_000D56C0(...),func_0012E750(...),func_000D4920(...),func_000D2FF0(...),func_000D37F0(...),func_000B6C80(...),func_000B6BE0(...),func_000D2BC0(...),func_000D44A0(...),func_000D3300(...),func_000D36B0(...);
+ int func_000D56C0(...),func_0012E750(...),func_000D4920(...),func_000D2FF0(...),func_000D37F0(...),func_000B6C80(...),func_000B6BE0(...),func_000D2BC0(...),Piece_UpdateAll(...),func_000D3300(...),func_000D36B0(...);
  char func_000D32B0(...),func_000D3880(...),func_000D3960(...);
  float vec3_length(char*),func_00131210(float);
  extern int D_0031B9B0,D_0031ACA8,g_game_time,D_0031ACB0,D_0031B834,D_0031B830,D_0031B838;
@@ -218,7 +218,7 @@ void func_000D4DC0(void) {
  case 15:D_0031ACA0=1;break;
  case 16:if(D_0031ACA0)func_000B6BE0();else func_000B6C80();break;
  }
- func_000D2BC0();func_000D44A0();func_000D3300();func_000D36B0();
+ func_000D2BC0();Piece_UpdateAll();func_000D3300();func_000D36B0();
  if(!func_000D5120()&&!D_0031ACA0) {
  if(func_000D3960()){D_0031ACA0=0;func_000B6C80();return;}
  } else {D_0031ACA0=1;func_000B6BE0();}

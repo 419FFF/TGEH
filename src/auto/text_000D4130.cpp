@@ -174,7 +174,7 @@ void func_000D4130(int index)
     s[0x105] = func_0009A880() % 15;
     s[0xd4] = 1;
 }
-void func_000D44A0(void)
+void Piece_UpdateAll(void)
 {
   extern volatile int D_0031ACB4;
   extern int D_00307DC8, D_0031B7C4;
