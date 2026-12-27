@@ -526,21 +526,24 @@ unsigned char collide_segment_tree(int from_pos, int to_pos, int tree, float *hi
     return hit;
 }
 
+// Tests a mesh against an axis-aligned box: gathers the strips whose bounds meet the box,
+// then tests each triangle of those strips against it and records the hits. Returns 1 when
+// any triangle hit, or early when g_collide_abort is set.
 unsigned char _func_001222C0(int param_1, int param_2, int param_3, int param_4)
 {
     struct Vec { float x, y, z; };
     struct Strip { unsigned char count, packed; unsigned short indices[1]; };
     struct __declspec(align(16)) Matrix { float m[4][4]; };
     int _func_0012F4C0(...); extern unsigned int g_hit_strip_count; char _func_00121DB0(...); int _func_00121F20(...);
-    extern int g_hit_strips[]; int _func_0012B1F0(...); extern char D_0032F730; char triangle_intersects_box(...);
-    unsigned char hit = 0;
-    Matrix matrix;
+    extern int g_hit_strips[]; int _func_0012B1F0(...); extern char g_collide_abort; char triangle_intersects_box(...);
+    unsigned char any_hit = 0;
+    Matrix box_xform;
     short bounds[26];
     unsigned short unpacked[128];
 
-    _func_0012F4C0(&matrix, param_1, param_4);
+    _func_0012F4C0(&box_xform, param_1, param_4);
     g_hit_strip_count = 0;
-    if (_func_00121DB0(bounds, param_3, &matrix, *(int *)(param_2 + 0x10))) {
+    if (_func_00121DB0(bounds, param_3, &box_xform, *(int *)(param_2 + 0x10))) {
         _func_00121F20(bounds, *(int *)(param_2 + 4));
     }
     if (g_hit_strip_count != 0) {
@@ -557,21 +560,21 @@ unsigned char _func_001222C0(int param_1, int param_2, int param_3, int param_4)
             }
             unsigned short *next = indices;
             for (unsigned int j = 0; j < count; j++) {
-                if (D_0032F730 != 0) {
+                if (g_collide_abort != 0) {
                     return 1;
                 }
                 unsigned short s0 = *next++;
                 unsigned short s1 = *next++;
                 unsigned short s2 = *next++;
                 unsigned short flag = *next++;
-                if (triangle_intersects_box(matrix.m[3], param_3, &verts[s0], &verts[s1], &verts[s2])) {
+                if (triangle_intersects_box(box_xform.m[3], param_3, &verts[s0], &verts[s1], &verts[s2])) {
                     add_hit_triangle((int)&verts[s0], (int)&verts[s1], (int)&verts[s2], flag, param_4);
-                    hit = 1;
+                    any_hit = 1;
                 }
             }
         }
     }
-    return hit;
+    return any_hit;
 }
 
 static __declspec(noinline) void _func_00122470(char *dst, char *src)
