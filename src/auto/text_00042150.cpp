@@ -187,6 +187,9 @@ static __declspec(noinline) bool func_00040150(int gait, SlideState *self, char 
 }
 
 #pragma optimize("y", on)
+// Runs the slide state machine for one frame: the opening animation and sound
+// steps first, then the button presses that change state, then falling and
+// sliding along the surface, with a landing check each frame.
 void slide_state_update(SlideObject *object, SlideState *self)
 {
     extern int D_00313AF8, D_00313A88, D_00313A68, D_00313B54, D_003080FC;
