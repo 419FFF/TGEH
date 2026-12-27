@@ -102,7 +102,10 @@ static inline void point_set(CameraPoint *p, float x, float y, float z)
 }
 
 #pragma optimize("y", on)
-void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
+// Moves the camera's position out of the level's collision triangles: gathers
+// the triangles near the camera (up to 10 bounces), pushes the point back out
+// of the nearest one by the camera radius, and stops the motion on a floor hit.
+void func_0005C0F0(CameraMotion *motion, CameraBits *position, float radius)
 {
   void func_0012F120(void *);
   void func_00112FA0(CameraPoint *, float);
@@ -162,7 +165,7 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
       __declspec(align(16)) float matrix[16];
       func_00110060(motion->objects[i], matrix);
       *(CameraBits *)&query[12] = *position;
-      func_0011AF80(motion->objects[i], query, range, matrix);
+      func_0011AF80(motion->objects[i], query, radius, matrix);
     }
 
     count = D_0032F714;
@@ -175,7 +178,7 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
         CameraPoint normal;
         CameraPoint delta;
         CameraVec correction;
-        float nearest = range;
+        float nearest = radius;
         int hit = -1;
 
         for (i = 0; i < count; i++)
@@ -196,9 +199,9 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
         triangle_normal(&normal, &triangles[hit].vertices[0], &triangles[hit].vertices[1], &triangles[hit].vertices[2]);
         vec3_sub(&delta, position, triangles[hit].vertices);
         float distance = func_0012E8C0(&delta, &normal);
-        if (distance < range && distance > 0.0f)
+        if (distance < radius && distance > 0.0f)
         {
-          vec3_scale((CameraPoint *)&correction, &normal, range + 0.01f - distance);
+          vec3_scale((CameraPoint *)&correction, &normal, radius + 0.01f - distance);
           vec3_add_to(position, (CameraPoint *)&correction);
           if (func_00131210(normal.y) > func_00131210(normal.x) && func_00131210(normal.y) > func_00131210(normal.z))
           {
