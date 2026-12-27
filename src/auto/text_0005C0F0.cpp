@@ -516,7 +516,11 @@ void func_0005CCE0(char a0) {
 }
 
 #pragma optimize("p", on)
-void func_0005CCF0(unsigned int *p)
+/* Computes the camera position for the player's current animation state and
+   writes it to out[0..2]. Most states follow the camera matrix, offset by the
+   player's height; some keep the previous position, and states 0xf and 0x12..0x13
+   follow the player's object. */
+void _func_0005CCF0(unsigned int *out)
 {
     struct Vec3 { float x, y, z; };
     struct Vec4 { float x, y, z, w; };
@@ -531,66 +535,66 @@ void func_0005CCF0(unsigned int *p)
     struct Frame { Vec4 old; Matrix camera; Offset offset; Matrix joint; } f;
     Vec4 &old = f.old; Matrix &camera = f.camera; Matrix &joint = f.joint; Offset &offset = f.offset;
 
-    ((int *)&old)[0] = p[0]; ((int *)&old)[1] = p[1]; ((int *)&old)[2] = p[2];
+    ((int *)&old)[0] = out[0]; ((int *)&old)[1] = out[1]; ((int *)&old)[2] = out[2];
     func_00110060(((Player *)D_002EED64)->model, &camera);
     func_00115170(((Player *)D_002EED64)->anim, 0, &joint);
     MatrixMultiplyInPlace(&joint, &camera);
-    p[0] = *(int *)&joint.pos.x; p[1] = *(int *)&joint.pos.y; p[2] = *(int *)&joint.pos.z; p[3] = *(int *)&joint.pos.w;
+    out[0] = *(int *)&joint.pos.x; out[1] = *(int *)&joint.pos.y; out[2] = *(int *)&joint.pos.z; out[3] = *(int *)&joint.pos.w;
     int *obj = *(int **)(D_00307DF8 + 0x110);
     switch (obj[0]) {
     case 5:
         if (obj[0xc4] != 5 && obj[0xc4] != 6) {
-            ((float *)p)[0] = camera.pos.x;
-            ((float *)p)[1] = ((Player *)D_002EED64)->height * 2.0f + camera.pos.y;
-            ((float *)p)[2] = camera.pos.z;
-            if (old.y - D_001D4270 < *(volatile float *)&p[1])
-                ((float *)p)[1] = old.y;
+            ((float *)out)[0] = camera.pos.x;
+            ((float *)out)[1] = ((Player *)D_002EED64)->height * 2.0f + camera.pos.y;
+            ((float *)out)[2] = camera.pos.z;
+            if (old.y - D_001D4270 < *(volatile float *)&out[1])
+                ((float *)out)[1] = old.y;
         } else {
-            ((float *)p)[0] = camera.pos.x;
-            ((float *)p)[1] = ((Player *)D_002EED64)->height * 2.0f + camera.pos.y;
-            ((float *)p)[2] = camera.pos.z;
+            ((float *)out)[0] = camera.pos.x;
+            ((float *)out)[1] = ((Player *)D_002EED64)->height * 2.0f + camera.pos.y;
+            ((float *)out)[2] = camera.pos.z;
         }
         break;
     case 0x12:
     case 0x13:
-        ((float *)p)[0] = camera.pos.x;
-        ((float *)p)[1] = camera.pos.y + ((Player *)D_002EED64)->height;
-        ((float *)p)[2] = camera.pos.z;
+        ((float *)out)[0] = camera.pos.x;
+        ((float *)out)[1] = camera.pos.y + ((Player *)D_002EED64)->height;
+        ((float *)out)[2] = camera.pos.z;
         break;
     case 0x15:
     case 0x17:
-        p[0] = ((int *)&old)[0]; p[1] = ((int *)&old)[1]; p[2] = ((int *)&old)[2];
+        out[0] = ((int *)&old)[0]; out[1] = ((int *)&old)[1]; out[2] = ((int *)&old)[2];
         break;
     case 0xf:
-        ((float *)p)[1] = ((Player *)D_002EED64)->height * 2.0f + camera.pos.y;
+        ((float *)out)[1] = ((Player *)D_002EED64)->height * 2.0f + camera.pos.y;
         func_0012F5B0(&offset, obj + 0x38, obj + 4);
         switch (obj[0xd5]) {
         case 2:
-            ((float *)p)[0] = ((float *)obj)[0x10];
-            ((float *)p)[1] = ((Player *)D_002EED64)->height * 2.0f + ((float *)obj)[0x11];
-            ((float *)p)[2] = ((float *)obj)[0x12];
+            ((float *)out)[0] = ((float *)obj)[0x10];
+            ((float *)out)[1] = ((Player *)D_002EED64)->height * 2.0f + ((float *)obj)[0x11];
+            ((float *)out)[2] = ((float *)obj)[0x12];
             if (func_000A1F50(obj[0x8e]))
-                func_0012E590(p, &offset);
+                func_0012E590(out, &offset);
             break;
         case 1:
-            ((float *)p)[0] = ((float *)obj)[0x10];
-            ((float *)p)[1] = ((Player *)D_002EED64)->height * 2.0f + ((float *)obj)[0x11];
-            ((float *)p)[2] = ((float *)obj)[0x12];
+            ((float *)out)[0] = ((float *)obj)[0x10];
+            ((float *)out)[1] = ((Player *)D_002EED64)->height * 2.0f + ((float *)obj)[0x11];
+            ((float *)out)[2] = ((float *)obj)[0x12];
             if (func_000A1F50(obj[0x8e]))
-                func_0012E590(p, &offset);
+                func_0012E590(out, &offset);
             break;
         }
         break;
     case 0x31:
         break;
     default:
-        ((float *)p)[0] = camera.pos.x;
-        ((float *)p)[1] = ((Player *)D_002EED64)->height * 2.0f + camera.pos.y;
-        ((float *)p)[2] = camera.pos.z;
+        ((float *)out)[0] = camera.pos.x;
+        ((float *)out)[1] = ((Player *)D_002EED64)->height * 2.0f + camera.pos.y;
+        ((float *)out)[2] = camera.pos.z;
         break;
     }
     if (D_002EEC00 == 5 || D_002EECA0 == 5)
-        ((float *)p)[0] = old.x;
+        ((float *)out)[0] = old.x;
 }
 #pragma optimize("", on)
 void func_0005CF90(char a0) {
