@@ -155,7 +155,7 @@ void parse_script_line(int param_1, char **param_2)
   extern char D_001D87CC[];
   extern char str_else[];
   extern char D_001D87BC[];
-  extern char D_001D87B4[];
+  extern char str_endif[];
   extern char D_001D87B0[];
   extern char D_001D87AC[];
   extern char D_001D87A8[];
@@ -235,7 +235,7 @@ void parse_script_line(int param_1, char **param_2)
   } else if (stricmp_ci(buf, str_else) == 0) {
     *e = find_keyword(D_001D87BC);
     while (*p == ' ' || *p == '\t') p++;
-  } else if (stricmp_ci(buf, D_001D87B4) == 0) {
+  } else if (stricmp_ci(buf, str_endif) == 0) {
     *e = find_keyword(D_001D87B0);
   } else {
     *e = find_keyword(D_001D87AC);
