@@ -119,23 +119,25 @@ static inline void slide_menu_start(void)
   menu->unk1b22 = 0;
 }
 
+/* Runs the slide menu's three figures each frame: the state machine that
+   raises, sets and lowers each slot, and the row and camera follow-up. */
 void func_000B8D50(void)
 {
   SlideMenu *menu = (SlideMenu *)D_00314240;
-  bool done = true;
+  bool all_done = true;
   char i, j;
   int obj;
 
   for (i = 0; i < 3; i++) {
     SlideSlot *slot = &menu->slots[i];
-    SlideMtx m;
-    SlideMtx rel;
+    SlideMtx slot_mtx;
+    SlideMtx parent_rel;
     int root, parent, child;
 
     if (D_003080FC == slot->object) {
       func_001100A0(*(int *)(D_00307DF8 + 0x2c), &child);
       func_001100A0(*(int *)(slot->object + 0x2c), &parent);
-      func_0012F4C0(&rel, child, parent);
+      func_0012F4C0(&parent_rel, child, parent);
     }
     if (!slot->active)
       continue;
@@ -146,9 +148,9 @@ void func_000B8D50(void)
       case 2:
         for (j = 0; j < 3; j++) {
           if (menu->rows[j].third != 1)
-            done = false;
+            all_done = false;
         }
-        if (done) {
+        if (all_done) {
           D_00314298 += D_001E461C;
           if (D_00314298 > 2.0f) {
             SlideMtx target;
@@ -218,9 +220,9 @@ void func_000B8D50(void)
           func_000B8010(slot);
         for (j = 0; j < 3; j++) {
           if (menu->rows[j].second != 1)
-            done = false;
+            all_done = false;
         }
-        if (done) {
+        if (all_done) {
           D_00314298 += D_001E461C;
           if (D_00314298 > 2.0f) {
             menu->unk1940 = 0;
@@ -234,9 +236,9 @@ void func_000B8D50(void)
           menu->unk19e4 -= D_001E461C;
         for (j = 0; j < 3; j++) {
           if (menu->rows[j].first != 1)
-            done = false;
+            all_done = false;
         }
-        if (done) {
+        if (all_done) {
           D_00314298 += D_001E461C;
           if (D_00314298 > 2.0f) {
             menu->unk1940 = 0;
@@ -259,13 +261,13 @@ void func_000B8D50(void)
       break;
     case 5:
       slot->y += 2.0f;
-      func_00110060(slot->node, &m);
-      m.y += slot->y;
-      if (m.y > slot->limit) {
-        m.y = slot->limit;
+      func_00110060(slot->node, &slot_mtx);
+      slot_mtx.y += slot->y;
+      if (slot_mtx.y > slot->limit) {
+        slot_mtx.y = slot->limit;
         slot->state = 6;
       }
-      func_001105E0(slot->node, &m, 0);
+      func_001105E0(slot->node, &slot_mtx, 0);
       break;
     case 6:
       if (menu->current == i) {
@@ -279,14 +281,14 @@ void func_000B8D50(void)
       break;
     }
 
-    func_00110060(slot->node, &m);
-    func_0012FE20(&m, 0, slot->angle, 0);
-    func_001105E0(slot->node, &m, 0);
+    func_00110060(slot->node, &slot_mtx);
+    func_0012FE20(&slot_mtx, 0, slot->angle, 0);
+    func_001105E0(slot->node, &slot_mtx, 0);
     func_000D5250(slot->node, slot->body);
     if (D_003080FC == slot->object) {
       SlideMtx world;
       func_001100A0(*(int *)(slot->object + 0x2c), &root);
-      func_0012F250(&world, &rel, root);
+      func_0012F250(&world, &parent_rel, root);
       func_001105E0(*(int *)(D_00307DF8 + 0x2c), &world, 0);
     }
   }
