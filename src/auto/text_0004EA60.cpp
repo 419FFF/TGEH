@@ -131,34 +131,37 @@ void _func_0004ECC0(int a, int b)
 }
 
 #pragma optimize("p", off)
+/* Turns an actor's heading toward the player while `active` is set, measuring the horizontal angle to
+   the player; otherwise it eases the stored turn angle back toward zero. The result is clamped to
+   +-pi/4 and applied as a rotation about the Y axis. */
 void func_0004ED30(int actor,int state,char active) {
  extern int D_00307DF8,D_00307D04;
  extern float D_001D286C,D_001D2868,float_0_0,D_001D2C00,D_001D4F28,D_001D4F24;
  void func_0012F120(void *);void func_001100A0(int,int *);void func_0012F7A0(float *,int);float func_0012EA60(float *);void func_0012F6D0(float *,int);float func_00047510(float,float);
  void func_001156D0(int);void func_00068DA0(void *,float *,int);void func_00116800(int);void func_001155F0(int,int,void *);void func_00116820();
- int h;float h2;float delta[3];__declspec(align(16)) float other[3];__declspec(align(16)) float vec[4];__declspec(align(16)) char mat[64];
- float angle;
- func_0012F120(mat);
+ int slot;float slot_f;float to_target[3];__declspec(align(16)) float target_pos[3];__declspec(align(16)) float self_pos[4];__declspec(align(16)) char rot_mat[64];
+ float turn_angle;
+ func_0012F120(rot_mat);
  if(active){
  *(char *)(state+0x171)=0;
- ((int*)vec)[0]=*(int *)(actor+0xe8);((int*)vec)[1]=*(int *)(actor+0xec);((int*)vec)[2]=*(int *)(actor+0xf0);
- func_001100A0(*(int *)(actor+0x2c),&h);func_0012F7A0(vec,h);
- ((int*)other)[0]=*(int *)(D_00307DF8+0xe8);((int*)other)[1]=*(int *)(D_00307DF8+0xec);((int*)other)[2]=*(int *)(D_00307DF8+0xf0);
- func_001100A0(*(int *)(D_00307DF8+0x2c),(int*)&h2);func_0012F7A0(other,*(int*)&h2);
- delta[0]=other[0]-vec[0];delta[1]=0;delta[2]=other[2]-vec[2];func_0012EA60(delta);func_0012F6D0(delta,h);
- angle=func_00047510(delta[0],delta[2]);if(angle>D_001D286C)angle-=D_001D2868;
+ ((int*)self_pos)[0]=*(int *)(actor+0xe8);((int*)self_pos)[1]=*(int *)(actor+0xec);((int*)self_pos)[2]=*(int *)(actor+0xf0);
+ func_001100A0(*(int *)(actor+0x2c),&slot);func_0012F7A0(self_pos,slot);
+ ((int*)target_pos)[0]=*(int *)(D_00307DF8+0xe8);((int*)target_pos)[1]=*(int *)(D_00307DF8+0xec);((int*)target_pos)[2]=*(int *)(D_00307DF8+0xf0);
+ func_001100A0(*(int *)(D_00307DF8+0x2c),(int*)&slot_f);func_0012F7A0(target_pos,*(int*)&slot_f);
+ to_target[0]=target_pos[0]-self_pos[0];to_target[1]=0;to_target[2]=target_pos[2]-self_pos[2];func_0012EA60(to_target);func_0012F6D0(to_target,slot);
+ turn_angle=func_00047510(to_target[0],to_target[2]);if(turn_angle>D_001D286C)turn_angle-=D_001D2868;
  }else if(!*(char *)(state+0x171)){
  if(float_0_0==(double)*(volatile float *)(state+0x160)){*(char *)(state+0x171)=1;func_001156D0(*(int *)(actor+0x98));}
- angle=float_0_0;
- }else angle=h2;
+ turn_angle=float_0_0;
+ }else turn_angle=slot_f;
  if(!*(char *)(state+0x171)){
- if(angle-D_001D2C00>*(volatile float *)(state+0x160))angle=(double)*(volatile float *)(state+0x160)+D_001D2C00;
- else if(angle+D_001D2C00<*(volatile float *)(state+0x160))angle=*(volatile float *)(state+0x160)-D_001D2C00;
- *(volatile float *)(state+0x160)=(float)angle;
+ if(turn_angle-D_001D2C00>*(volatile float *)(state+0x160))turn_angle=(double)*(volatile float *)(state+0x160)+D_001D2C00;
+ else if(turn_angle+D_001D2C00<*(volatile float *)(state+0x160))turn_angle=*(volatile float *)(state+0x160)-D_001D2C00;
+ *(volatile float *)(state+0x160)=(float)turn_angle;
  if(*(volatile float *)(state+0x160)>D_001D4F28)*(volatile float *)(state+0x160)=0.785398185f;
  else if(*(volatile float *)(state+0x160)<D_001D4F24)*(volatile float *)(state+0x160)=-0.785398185f;
- vec[0]=0;vec[1]=1;vec[2]=0;((int*)vec)[3]=*(int *)(state+0x160);
- func_00068DA0(mat,vec,0);func_00116800(D_00307D04);func_001155F0(*(int *)(actor+0x98),*(int *)(state+0x16c),mat);func_00116820();
+ self_pos[0]=0;self_pos[1]=1;self_pos[2]=0;((int*)self_pos)[3]=*(int *)(state+0x160);
+ func_00068DA0(rot_mat,self_pos,0);func_00116800(D_00307D04);func_001155F0(*(int *)(actor+0x98),*(int *)(state+0x16c),rot_mat);func_00116820();
  }
 }
 #pragma optimize("", on)
