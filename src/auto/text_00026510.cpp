@@ -21,7 +21,7 @@ void _func_00026510(int param_1)
   float func_00131760(void);
   int func_0012F560(...);
   int func_0012ECA0(...);
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   int func_001105E0(...);
   int func_00110000(...);
   int func_00045A60(...);
@@ -54,7 +54,7 @@ void _func_00026510(int param_1)
     func_00110060(*(int *)(*piVar1 + 0x2c), local_90);
     func_0012F560(local_90, local_50);
     func_0012ECA0(local_90 + 0x30, piVar1[5]);
-    func_0012F2E0(local_90, local_50);
+    MatrixMultiplyInPlace(local_90, local_50);
     func_001105E0(*(int *)(*piVar1 + 0x2c), local_90, 0);
     func_00110000(*(int *)(*piVar1 + 0x2c));
     *(char *)((int)piVar1 + 0x1a) = 0;

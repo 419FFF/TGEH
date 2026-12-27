@@ -115,7 +115,7 @@ void _func_000A8E40(void)
   int func_0012F120(...);
   int func_0012FE20(...);
   int func_0012E650(...);
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   int func_0012E590(...);
   int func_001105E0(...);
   unsigned int i;
@@ -159,7 +159,7 @@ void _func_000A8E40(void)
     m[3][2] = src[14];
     m[3][3] = src[15];
     func_0012E650(m[3], D_00312DE8[i]);
-    func_0012F2E0(m, rot);
+    MatrixMultiplyInPlace(m, rot);
     func_0012E590(m[3], D_00312DE8[i]);
     func_001105E0(D_00312DE8[i], m, 0);
   }

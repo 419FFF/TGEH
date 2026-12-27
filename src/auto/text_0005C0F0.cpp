@@ -523,7 +523,7 @@ void func_0005CCF0(unsigned int *p)
     struct __declspec(align(16)) Matrix { Vec4 row[3]; Vec4 pos; };
     struct __declspec(align(16)) Offset { float v[4]; };
     struct Player { char pad0[0x2c]; int model; char pad30[4]; float height; char pad38[0x60]; int anim; };
-    int func_00110060(...), func_00115170(...), func_0012F2E0(...), func_0012F5B0(...), func_000A1F50(...), func_0012E590(...);
+    int func_00110060(...), func_00115170(...), MatrixMultiplyInPlace(...), func_0012F5B0(...), func_000A1F50(...), func_0012E590(...);
     extern int D_002EED64;
     extern int D_002EEC00, D_002EECA0;
     extern int D_00307DF8;
@@ -534,7 +534,7 @@ void func_0005CCF0(unsigned int *p)
     ((int *)&old)[0] = p[0]; ((int *)&old)[1] = p[1]; ((int *)&old)[2] = p[2];
     func_00110060(((Player *)D_002EED64)->model, &camera);
     func_00115170(((Player *)D_002EED64)->anim, 0, &joint);
-    func_0012F2E0(&joint, &camera);
+    MatrixMultiplyInPlace(&joint, &camera);
     p[0] = *(int *)&joint.pos.x; p[1] = *(int *)&joint.pos.y; p[2] = *(int *)&joint.pos.z; p[3] = *(int *)&joint.pos.w;
     int *obj = *(int **)(D_00307DF8 + 0x110);
     switch (obj[0]) {

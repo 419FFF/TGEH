@@ -24,7 +24,7 @@ int func_0011C3E0(...);
 int list_push_front(...);
 int func_0012E650(...);
 int func_0012FE20(void *, float, float, float);
-int func_0012F2E0(...);
+int MatrixMultiplyInPlace(...);
 int vec3_add_to(...);
 int func_0010FF70(...);
 int func_00110060(...);
@@ -106,7 +106,7 @@ void func_000FFAE0(void)
         mtx = glide->base;
         func_0012E650(&mtx.pos, (char *)frame + 0xc0);
         func_0012FE20(&rot, glide->angle.x, glide->angle.y, glide->angle.z);
-        func_0012F2E0(&mtx, &rot);
+        MatrixMultiplyInPlace(&mtx, &rot);
         vec3_add_to(&mtx.pos, (char *)frame + 0xc0);
         vec3_add_to(&mtx.pos, &glide->offset);
         func_0010FF70(frame, &mtx);

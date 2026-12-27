@@ -463,7 +463,7 @@ void func_0006E3F0(void)
     int func_001105E0(...);
     void func_0006E360(int);
     int func_00110140(...);
-    int func_0012F2E0(...);
+    int MatrixMultiplyInPlace(...);
     int func_0010FF70(...);
     unsigned int i;
     unsigned char *state = (unsigned char *)&D_002F9FA0;
@@ -522,7 +522,7 @@ void func_0006E3F0(void)
                     m1[14] = -pos.z;
                     func_0012F120(m2);
                     func_0012FE20(m2, 0, angle, 0);
-                    func_0012F2E0(m1, m2);
+                    MatrixMultiplyInPlace(m1, m2);
                     m1[12] += pos.x;
                     m1[13] += pos.y;
                     m1[14] += pos.z;

@@ -139,7 +139,7 @@ void func_0011A5E0(int p, int a)
 #pragma optimize("y", on)
 void _func_0011A600(undefined4 param_1)
 {
-  int _func_0012F120(...); int _func_0012F4F0(...); int _func_0012F2E0(...); int _func_0013BB50(...);
+  int _func_0012F120(...); int _func_0012F4F0(...); int MatrixMultiplyInPlace(...); int _func_0013BB50(...);
   extern undefined4 _D_003268BC;
   __declspec(align(16)) float a[16];
   __declspec(align(16)) float b[16];
@@ -147,7 +147,7 @@ void _func_0011A600(undefined4 param_1)
   _func_0012F4F0(a, param_1);
   _func_0012F120(b);
   b[0] = 0.5f; b[5] = -0.5f; b[12] = 0.5f; b[13] = 0.5f;
-  _func_0012F2E0(a, b);
+  MatrixMultiplyInPlace(a, b);
   a[2] = 0.0f; a[6] = 0.0f; a[10] = 0.0f; a[14] = 1.0f;
   _func_0013BB50(_D_003268BC, a);
 }

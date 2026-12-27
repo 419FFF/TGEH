@@ -352,7 +352,7 @@ unsigned char func_000FB030(undefined4 param_1, int *param_2)
   int func_00115100(...);
   int func_00115260(...);
   int func_001100A0(...);
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   int func_001105E0(...);
   int func_00110000(...);
   int func_001153F0(...);
@@ -369,7 +369,7 @@ unsigned char func_000FB030(undefined4 param_1, int *param_2)
   uVar4 = func_00115100(*(undefined4 *)(iVar3 + 0x98), *(undefined4 *)param_2[5]);
   func_00115260(*(undefined4 *)(iVar3 + 0x98), uVar4, m);
   func_001100A0(*(undefined4 *)(iVar3 + 0x2c), &e0);
-  func_0012F2E0(m, e0);
+  MatrixMultiplyInPlace(m, e0);
   func_001105E0(*(undefined4 *)(iVar1 + 0x2c), m, 0);
   func_00110000(*(undefined4 *)(iVar1 + 0x2c));
   if ((*(unsigned char *)(iVar3 + 0x10) & 8) != 0) {

@@ -60,7 +60,7 @@ void func_0011FEA0(int param_1)
   return;
 }
 
-void func_0011FED0(int p,int q){extern int D_00329238,D_00329234,D_00329330;extern float float_1_0;extern int D_00329340;int func_0010FC60(int),func_00011CB0(int,int),func_0012FA20(int,int,float,int,float),func_0012F2E0(int,int);if(*(unsigned char*)(p+0x20)&2)func_0010FC60(p);if(*(int*)(p+0xd4)!=D_00329238)func_00011CB0(q,p+((unsigned char)*(char*)(p+0x23)+1)*64);else {int a=(unsigned char)*(char*)(p+0x23);float x=float_1_0-*(float*)&D_00329234;func_0012FA20(q,p+(2-a)*64,x,p+(a+1)*64,*(float*)&D_00329234);}if((unsigned)D_00329330>0)func_0012F2E0(q,(int)&D_00329340);}
+void func_0011FED0(int p,int q){extern int D_00329238,D_00329234,D_00329330;extern float float_1_0;extern int D_00329340;int func_0010FC60(int),func_00011CB0(int,int),func_0012FA20(int,int,float,int,float),MatrixMultiplyInPlace(int,int);if(*(unsigned char*)(p+0x20)&2)func_0010FC60(p);if(*(int*)(p+0xd4)!=D_00329238)func_00011CB0(q,p+((unsigned char)*(char*)(p+0x23)+1)*64);else {int a=(unsigned char)*(char*)(p+0x23);float x=float_1_0-*(float*)&D_00329234;func_0012FA20(q,p+(2-a)*64,x,p+(a+1)*64,*(float*)&D_00329234);}if((unsigned)D_00329330>0)MatrixMultiplyInPlace(q,(int)&D_00329340);}
 
 void func_0011FF70(int a, int b)
 {

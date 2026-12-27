@@ -15,7 +15,7 @@
   void func_00110060(int, float *);
   float func_000A1EE0(int);
   void func_00115170(int, int, float *);
-  void func_0012F2E0(float *, float *);
+  void MatrixMultiplyInPlace(float *, float *);
   void func_00130590(float *);
   void func_00110420(int, int);
   int func_000F8F40(int);
@@ -96,7 +96,7 @@
         count = 0;
 #endif
         func_00115170(SKELETON(s->open), s->root, matrix);
-        func_0012F2E0(matrix, world);
+        MatrixMultiplyInPlace(matrix, world);
         func_00130590(matrix);
         do {
           shots[count] = func_000181C0();

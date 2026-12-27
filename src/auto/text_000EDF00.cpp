@@ -386,7 +386,7 @@ extern int D_00324638;
 extern void __cdecl _func_0012FE20(void *, float, int, int);
 extern void __cdecl _func_0012FE20b(void *, int, int, int);
 extern void __cdecl _func_0012E650(void *, void *);
-extern void __cdecl _func_0012F2E0(void *, void *);
+extern void __cdecl MatrixMultiplyInPlace(void *, void *);
 void __cdecl _func_000EEC80(void)
 {
   __declspec(align(16)) struct { int a[12]; int b[4]; } s;
@@ -403,7 +403,7 @@ void __cdecl _func_000EEC80(void)
   v[2] = D_001E5BC0;
   _func_0012F120(s.a);
   _func_0012E650(s.b, v);
-  _func_0012F2E0(s.a, m90);
+  MatrixMultiplyInPlace(s.a, m90);
   vec3_add_to(s.b, v);
   v[1] = D_001E5BBC;
   v[2] = 0;

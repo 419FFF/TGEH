@@ -125,7 +125,7 @@ void func_000BB480(int param_1)
   int func_000473B0(...);
   int func_00110140(...);
   extern undefined D_00314448;
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   int func_0010FF70(...);
   extern undefined D_00314464;
   extern undefined D_00314460;
@@ -158,7 +158,7 @@ void func_000BB480(int param_1)
   local_a0[14] = -pos[2];
   func_0012F120(local_50);
   func_0012FE20(local_50,*pfVar1,0,0);
-  func_0012F2E0(local_a0,local_50);
+  MatrixMultiplyInPlace(local_a0,local_50);
   local_a0[12] = local_a0[12] + pos[0];
   local_a0[13] = local_a0[13] + pos[1];
   local_a0[14] = local_a0[14] + pos[2];
@@ -183,7 +183,7 @@ void func_000BB480(int param_1)
   local_a0[14] = -pos[2];
   func_0012F120(local_50);
   func_0012FE20(local_50,*pfVar1,0,0);
-  func_0012F2E0(local_a0,local_50);
+  MatrixMultiplyInPlace(local_a0,local_50);
   local_a0[12] = local_a0[12] + pos[0];
   local_a0[13] = local_a0[13] + pos[1];
   local_a0[14] = local_a0[14] + pos[2];

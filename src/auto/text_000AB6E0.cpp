@@ -71,7 +71,7 @@ void _func_000ABAD0(void)
   extern int _D_00313B60, _D_003137F4;
   extern float _D_001D286C;
   int _func_001100A0(...); float _func_00131610(...); void _func_0012F120(...); void _func_0012FE20(...);
-  void _func_0012E650(...); void _func_0012F2E0(...); void vec3_add_to(...); void _func_001105E0(...);
+  void _func_0012E650(...); void MatrixMultiplyInPlace(...); void vec3_add_to(...); void _func_001105E0(...);
   struct { char a[0x30]; char b[16]; } s;
   __declspec(align(16)) char c[0x40];
   int p;
@@ -82,7 +82,7 @@ void _func_000ABAD0(void)
   _func_0012FE20(c, 0, *(int*)&f, 0);
   _func_0012F120(s.a);
   _func_0012E650(s.b, _D_003137F4);
-  _func_0012F2E0(s.a, c);
+  MatrixMultiplyInPlace(s.a, c);
   vec3_add_to(s.b, _D_003137F4);
   _func_001105E0(_D_003137F4, s.a, 0);
 }
@@ -92,7 +92,7 @@ void func_000ABB80(void)
   extern int D_00313B60, D_00313460[];
   extern float D_001D286C;
   int func_001100A0(...); float func_00131610(...); void func_0012F120(...); void func_0012FE20(...);
-  void func_0012E650(...); void func_0012F2E0(...); void vec3_add_to(...); void func_001105E0(...);
+  void func_0012E650(...); void MatrixMultiplyInPlace(...); void vec3_add_to(...); void func_001105E0(...);
   struct { char a[0x30]; char b[16]; } s;
   __declspec(align(16)) char c[0x40];
   int p;
@@ -104,7 +104,7 @@ void func_000ABB80(void)
   for (unsigned int i = 0; i < 0x38; i += 4) {
     func_0012F120(s.a);
     func_0012E650(s.b, *(int*)((char*)D_00313460 + i));
-    func_0012F2E0(s.a, c);
+    MatrixMultiplyInPlace(s.a, c);
     vec3_add_to(s.b, *(int*)((char*)D_00313460 + i));
     func_001105E0(*(int*)((char*)D_00313460 + i), s.a, 0);
   }
@@ -233,7 +233,7 @@ void func_000ABEF0(void)
   int func_0012F120(...);
   int func_0012FD80(...);
   int func_0012E650(...);
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   int func_0012E590(...);
   int func_001105E0(...);
   unsigned int i;
@@ -274,7 +274,7 @@ void func_000ABEF0(void)
     m[3][2] = src[14];
     m[3][3] = src[15];
     func_0012E650(m[3], obj + 0xc0);
-    func_0012F2E0(m, rot);
+    MatrixMultiplyInPlace(m, rot);
     func_0012E590(m[3], obj + 0xc0);
     func_001105E0(obj, m, 0);
   }

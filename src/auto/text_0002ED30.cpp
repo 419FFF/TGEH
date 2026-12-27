@@ -190,7 +190,7 @@ char func_0002F2A0(int p1, int p2, int p3, int p4)
 {
   int func_00115100(...);
   int func_001151F0(...);
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   int func_0012F7A0(...);
   int func_0002EFC0(...);
   extern int D_002EE754;
@@ -205,7 +205,7 @@ char func_0002F2A0(int p1, int p2, int p3, int p4)
   x = *((int *) (p1 + 0x110));
   a = func_00115100(*((int *) (p1 + 0x98)), p4);
   func_001151F0(*((int *) (p1 + 0x98)), a, m);
-  func_0012F2E0(m, p2);
+  MatrixMultiplyInPlace(m, p2);
   v[0] = *((int *) (p3 + 0x48));
   v[1] = *((int *) (p3 + 0x4c));
   v[2] = *((int *) (p3 + 0x50));

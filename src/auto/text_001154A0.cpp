@@ -95,7 +95,7 @@ char func_001156F0(unsigned char *blend, unsigned char *inst)
   int func_00115170(...);
   int func_001151F0(...);
   int func_0012F250(...);
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   __declspec(align(16)) float blended[16];
   __declspec(align(16)) float pose[16];
   int key[4];
@@ -154,7 +154,7 @@ char func_001156F0(unsigned char *blend, unsigned char *inst)
       }
     }
     func_00115170(*(int *)(blend + 0x1c), *(int *)(blend + 0x20), root_mat);
-    func_0012F2E0(blended, root_mat);
+    MatrixMultiplyInPlace(blended, root_mat);
     func_0012F250(inst + (cur_slot + 1) * 0x40, blended, *(unsigned char **)model + (other_slot + 1) * 0x40);
     cur_slot = 1 - cur_slot;
     if (*(int *)(*(unsigned char **)model + 0xd4) == D_00329238)
@@ -170,11 +170,11 @@ char func_001156F0(unsigned char *blend, unsigned char *inst)
   int &slot_ofs = ofs;
   unsigned char *m = *(unsigned char **)model;
   m += slot_ofs;
-  func_0012F2E0(inst + (cur_slot + 1) * 0x40, m + 0x40);
+  MatrixMultiplyInPlace(inst + (cur_slot + 1) * 0x40, m + 0x40);
   if (*(int *)(*(unsigned char **)model + 0xd4) == D_00329238)
-    func_0012F2E0(inst + (2 - cur_slot) * 0x40, *(unsigned char **)model + (2 - other_slot) * 0x40);
+    MatrixMultiplyInPlace(inst + (2 - cur_slot) * 0x40, *(unsigned char **)model + (2 - other_slot) * 0x40);
   else
-    func_0012F2E0(inst + (2 - cur_slot) * 0x40, *(unsigned char **)model + (other_slot + 1) * 0x40);
+    MatrixMultiplyInPlace(inst + (2 - cur_slot) * 0x40, *(unsigned char **)model + (other_slot + 1) * 0x40);
   return 1;
 }
 

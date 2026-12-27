@@ -58,7 +58,7 @@ void _func_000D2040(void)
   void _func_0012E6D0(float *, float *, float *);
   void _func_0012ECA0(float *, float);
   void _func_0012E5F0(float *, float *, float *);
-  void _func_0012F2E0(float *, float *);
+  void MatrixMultiplyInPlace(float *, float *);
   void _func_001105E0(unsigned, float *, int);
   unsigned target;
   int *entry;
@@ -167,7 +167,7 @@ void _func_000D2040(void)
       _func_0012E6D0(offset, D_00318E14, D_00318E08);
       _func_0012ECA0(offset, D_00318E04);
       _func_0012E5F0(blend + 12, D_00318E08, offset);
-      _func_0012F2E0(blend, proj);
+      MatrixMultiplyInPlace(blend, proj);
       _func_001105E0(target, blend, 1);
       return;
 

@@ -42,7 +42,7 @@ unsigned char func_00123190(float *p, float *lo, float *hi, int arg)
   extern int D_00325314[];
   int func_001100A0(...);
   int func_001151F0(...);
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   int func_0012F4C0(...);
   int func_0012F7A0(...);
   struct __declspec(align(16)) Mat { float m[16]; };
@@ -61,7 +61,7 @@ unsigned char func_00123190(float *p, float *lo, float *hi, int arg)
     func_001100A0(p, &world);
     if ((((unsigned short *)p)[0x10] & 0x800) && *(int *)((char *)p + 0xe4) != 0) {
       func_001151F0(*(int *)((char *)p + 0xe4), 0, &local);
-      func_0012F2E0(&local, world);
+      MatrixMultiplyInPlace(&local, world);
       world = &local;
     }
     func_0012F4C0(&matrix, world, arg);

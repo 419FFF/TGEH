@@ -34,7 +34,7 @@ void func_00014DD0(char *obj)
   void func_0012F120(void *);
   void func_0012FE20(void *, float, float, float);
   void func_0012F250(void *, void *, void *);
-  void func_0012F2E0(void *, void *);
+  void MatrixMultiplyInPlace(void *, void *);
   void func_0012F910(void *, float);
   void func_0012F610(void *, void *);
   float Vec3Normalize(void *, void *);
@@ -113,7 +113,7 @@ void func_00014DD0(char *obj)
     func_0012F120(&m2);
     ((Vec3f *)m2.m[3])->Copy(s->pos);
     func_0012F250(&m, &m4, &m5);
-    func_0012F2E0(&m, &m2);
+    MatrixMultiplyInPlace(&m, &m2);
     func_00130590(&m);
     if (s->scale < s->maxScale) {
       s->scale += s->scaleStep;

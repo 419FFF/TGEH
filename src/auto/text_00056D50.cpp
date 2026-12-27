@@ -285,7 +285,7 @@ float func_00057610(int a, int p)
 {
   float angle_to_player(...);
   float func_00012070(float, float);
-  int func_0012F120(...), func_00115170(...), func_0012F2E0(...), func_00068DA0(...), func_001105E0(...);
+  int func_0012F120(...), func_00115170(...), MatrixMultiplyInPlace(...), func_00068DA0(...), func_001105E0(...);
   float t, d;
   __declspec(align(16)) float dir[4];
   __declspec(align(16)) float m[16];
@@ -318,7 +318,7 @@ float func_00057610(int a, int p)
   dir[3] = *(float *)(p + 0x8c);
   dir[0] = 0; dir[1] = 1.0f; dir[2] = 0;
   func_00115170(*(int *)(a + 0x98), *(int *)(p + 0x90), rot);
-  func_0012F2E0(rot, m);
+  MatrixMultiplyInPlace(rot, m);
   func_00068DA0(m, dir, 0);
   func_001105E0(*(int *)(a + 0x2c), m, 0);
   return t;

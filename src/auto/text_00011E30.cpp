@@ -208,7 +208,7 @@ unsigned char func_000124E0(int param_1, undefined4 param_2, undefined4 param_3,
   extern undefined4 D_002EB000;
   extern undefined4 D_002EB004;
   extern undefined4 D_002EB008;
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   unsigned char obb_overlap_test(int *,void *,int *);
   char cVar1;
   unsigned int uVar2;
@@ -250,7 +250,7 @@ unsigned char func_000124E0(int param_1, undefined4 param_2, undefined4 param_3,
       D_002EB000 = scale[0];
       D_002EB004 = scale[1];
       D_002EB008 = scale[2];
-      func_0012F2E0(n,t);
+      MatrixMultiplyInPlace(n,t);
       cVar1 = obb_overlap_test(&scale[0],n,(int *)(g_player + 0xf4));
       if (cVar1 != '\0') {
         if (*(char *)(g_player + 0x175) == '\0') {

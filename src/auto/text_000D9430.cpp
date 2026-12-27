@@ -259,7 +259,7 @@ void _func_000D9FB0(void)
   extern float D_001E461C, D_001D3AE4, D_001D2808;
   extern void func_0012F120(D9FB0_Mat *);
   extern void func_0012FE20(D9FB0_Mat *, int, int, int);
-  extern void func_0012F2E0(D9FB0_Mat *, D9FB0_Obj *);
+  extern void MatrixMultiplyInPlace(D9FB0_Mat *, D9FB0_Obj *);
   extern void part_update_transform(D9FB0_Obj *, int);
   D9FB0_Mat m;
   D9FB0_Obj *g = D_0031E514;
@@ -272,7 +272,7 @@ void _func_000D9FB0(void)
     e->obj->f38 = D_001E461C * e->vz + e->obj->f38;
     func_0012F120(&m);
     func_0012FE20(&m, e->a, e->b, e->c);
-    func_0012F2E0(&m, e->obj);
+    MatrixMultiplyInPlace(&m, e->obj);
     *(D9FB0_Mat *)e->obj = m;
     part_update_transform(e->obj, e->d);
   }

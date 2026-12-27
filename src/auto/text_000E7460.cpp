@@ -168,7 +168,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
   int func_00115100(...);
   float func_00131760(...);
   int func_00115170(...);
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   int vec3_rotate(...);
   int func_00068DA0(...);
   int find_object_by_name(...);
@@ -203,7 +203,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
     a.y = 0.0f;
     a.z = 0.0f;
     func_00115170(*(int *)(actor + 0x98), h, &m);
-    func_0012F2E0(&m, param_2);
+    MatrixMultiplyInPlace(&m, param_2);
     vec3_rotate(&a, &m);
     func_00068DA0(&m, &a, 0);
     a.x = 0.0f;

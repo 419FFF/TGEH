@@ -332,7 +332,7 @@
   void func_0012F120(float *);
   void func_0012FE20(float *, float, float, float);
   void func_0012E650(float *, int);
-  void func_0012F2E0(float *, float *);
+  void MatrixMultiplyInPlace(float *, float *);
   void func_0012E590(float *, int);
 #if !(K & 2097152)
   void func_001105E0(int, float *, int);
@@ -420,7 +420,7 @@
     func_0012FE20(rot, D_0031FE1C[i], ZERO1, ZARG);
     func_0012F120(m);
     func_0012E650(&m[12], D_0031FD4C[i]);
-    func_0012F2E0(m, rot);
+    MatrixMultiplyInPlace(m, rot);
     func_0012E590(&m[12], D_0031FD4C[i]);
 #ifndef L2Z
 #define L2Z 0

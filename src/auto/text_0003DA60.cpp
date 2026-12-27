@@ -347,7 +347,7 @@ void _func_0003E540(int obj, int *actor)
     int func_0012F560(...);
     int func_00115170(...);
     int func_00115260(...);
-    int func_0012F2E0(...);
+    int MatrixMultiplyInPlace(...);
     int func_00116160(...);
     int func_00115AB0(...);
     int func_0010FBA0(...);
@@ -392,8 +392,8 @@ void _func_0003E540(int obj, int *actor)
             func_00115170(*(int *)(*(int *)(actor[0x8f] + 0x18) + 0x34), actor[0x76], pose_b);
             func_0012F560(pose_a, pose_b);
             func_00115260(*(int *)(*(int *)(actor[0x8f] + 0x18) + 0x34), actor[0x76], pose_b);
-            func_0012F2E0(pose_a, pose_b);
-            func_0012F2E0(pose_a, node);
+            MatrixMultiplyInPlace(pose_a, pose_b);
+            MatrixMultiplyInPlace(pose_a, node);
             func_00116160(*(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4));
             handle = func_00115AB0(*(int *)(*(int *)(actor[0x8f] + 0x18) + 0x34), actor[0x76]);
             *(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4) = handle;

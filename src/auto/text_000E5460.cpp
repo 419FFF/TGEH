@@ -63,7 +63,7 @@ void func_000E5610(int rig)
   void func_0012E680(float *, int);
   void func_0012F7A0(float *, float *);
   void vec3_add_to(float *, int);
-  void func_0012F2E0(float *, float *);
+  void MatrixMultiplyInPlace(float *, float *);
   void func_001105E0(int, float *, int);
   void vec3_rotate(float *, float *);
   float func_00131610(float, float);
@@ -84,7 +84,7 @@ void func_000E5610(int rig)
   func_0012F7A0(&q.x, &matrix.m[0][0]);
   *(Vec3 *)matrix.m[3] = *(Vec3 *)&q;
   vec3_add_to(matrix.m[3], *(int *)(rig + 0xbac) + 0xc0);
-  func_0012F2E0(&matrix.m[0][0], &parent.m[0][0]);
+  MatrixMultiplyInPlace(&matrix.m[0][0], &parent.m[0][0]);
   func_001105E0(*(int *)(rig + 0xbac), &matrix.m[0][0], 0);
   func_0012F120(&matrix.m[0][0]);
   func_0012FE20(&matrix.m[0][0], -*(float *)(rig + 0xbbc), 0, 0);
@@ -93,7 +93,7 @@ void func_000E5610(int rig)
   func_0012F7A0(&q.x, &matrix.m[0][0]);
   *(Vec3 *)matrix.m[3] = *(Vec3 *)&q;
   vec3_add_to(matrix.m[3], *(int *)(rig + 0xbb0) + 0xc0);
-  func_0012F2E0(&matrix.m[0][0], &parent.m[0][0]);
+  MatrixMultiplyInPlace(&matrix.m[0][0], &parent.m[0][0]);
   func_001105E0(*(int *)(rig + 0xbb0), &matrix.m[0][0], 0);
   offset.x = 0.0f;
   offset.y = 14.06f;
@@ -114,7 +114,7 @@ void func_000E5610(int rig)
   func_0012F7A0(&q.x, &matrix.m[0][0]);
   *(Vec3 *)matrix.m[3] = *(Vec3 *)&q;
   vec3_add_to(matrix.m[3], *(int *)(rig + 0xbb8) + 0xc0);
-  func_0012F2E0(&matrix.m[0][0], &parent.m[0][0]);
+  MatrixMultiplyInPlace(&matrix.m[0][0], &parent.m[0][0]);
   vec3_add_to(matrix.m[3], (int)&offset);
   func_001105E0(*(int *)(rig + 0xbb8), &matrix.m[0][0], 0);
 }

@@ -254,7 +254,7 @@ void door_update_all()
     void func_0012F120(void *);
     void func_0012E650(void *, void *);
     void func_0012FE20(void *, float, float, float);
-    void func_0012F2E0(void *, void *);
+    void MatrixMultiplyInPlace(void *, void *);
     void func_0012E590(void *, void *);
     void func_001105E0(void *, void *, int);
     void func_0012F730(void *, void *, void *);
@@ -287,7 +287,7 @@ void door_update_all()
             func_0012E650(door_mtx.m[3], door_objects[i]->node->pos);
             func_0012F120(&spin);
             func_0012FE20(&spin, 0, 0, door_open_progress[i] * 1.5707964f);
-            func_0012F2E0(&door_mtx, &spin);
+            MatrixMultiplyInPlace(&door_mtx, &spin);
             func_0012E590(door_mtx.m[3], door_objects[i]->node->pos);
             func_001105E0(door_objects[i]->node, &door_mtx, 0);
             func_0012F730(door_objects[i]->extent, door_objects[i]->node, &door_mtx);

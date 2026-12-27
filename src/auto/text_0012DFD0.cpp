@@ -558,7 +558,7 @@ void func_0012F270(unsigned int *matrix, unsigned int transform)
     matrix[10] = result[10];
 }
 #pragma optimize("", on)
-void func_0012F2E0(undefined4 *matrix, undefined4 *rhs)
+void MatrixMultiplyInPlace(undefined4 *matrix, undefined4 *rhs)
 {
   int __stdcall func_0010F29B(int, int, int);
   void func_00011CB0(undefined4 *, undefined4 *);
@@ -1332,7 +1332,7 @@ void MatrixRotateAboutAxis(float *m, float *axis, float *pivot, float angle)
   MatrixAdd((float *)t, (float *)r);
   }
   m[12] -= pivot[0]; m[13] -= pivot[1]; m[14] -= pivot[2];
-  func_0012F2E0((undefined4 *)m, (undefined4 *)t);
+  MatrixMultiplyInPlace((undefined4 *)m, (undefined4 *)t);
   m[12] += pivot[0]; m[13] += pivot[1]; m[14] += pivot[2];
 }
 #pragma optimize("", on)

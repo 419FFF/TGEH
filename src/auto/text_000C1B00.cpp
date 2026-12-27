@@ -18,7 +18,7 @@ void func_000C1B00(void)
   int find_object_by_name(...);
   int func_00110060(...);
   int func_00115170(...);
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   int vec3_scale(...);
   int *new_var;
   int vec3_add_to(...);
@@ -28,7 +28,7 @@ void func_000C1B00(void)
   new_var = &(*((int *) (D_00314E74 + 0x2c)));
   func_00110060(*new_var, a);
   func_00115170(*((int *) (D_00314E74 + 0x98)), 0, b);
-  func_0012F2E0(b, a);
+  MatrixMultiplyInPlace(b, a);
   D_00314EC4 = *((int *) (&b[12]));
   D_00314EC8 = ((double) b[13]) + D_001D35FC;
   D_00314ECC = *((int *) (&b[14]));
@@ -53,7 +53,7 @@ void func_000C1BD0(void)
   int func_00110000(...);
   int find_object_by_name(...);
   int func_00115170(...);
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   int func_0012ECA0(...);
   int vec3_add_to(...);
   int vec3_scale(...);
@@ -88,7 +88,7 @@ void func_000C1BD0(void)
   D_00314E74 = find_object_by_name(&D_001D9AAC);
   func_00110060(*(int *)(D_00314E74 + 0x2c), &camera);
   func_00115170(*(int *)(D_00314E74 + 0x98), 0, &bone);
-  func_0012F2E0(&bone, &camera);
+  MatrixMultiplyInPlace(&bone, &camera);
   func_0012ECA0(&D_00314EC4, 0x40800000);
   vec3_add_to(&D_00314EC4, &bone.pos);
   D_00314EC8 += 200.0f;

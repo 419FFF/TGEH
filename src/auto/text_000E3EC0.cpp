@@ -79,7 +79,7 @@ void func_000E3FF0(int owner, int target_obj)
   extern char D_001DC0FC;
   int func_00115170(...);
   int func_00110060(...);
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   float func_00131220(float);
   int vec3_cross(...);
   float Sin(float);
@@ -111,8 +111,8 @@ void func_000E3FF0(int owner, int target_obj)
   to = *(Mtx *)(owner + 0xe80);
   func_00110060(*(int *)(*(int *)(owner + 0xba8) + 0x2c), &world);
   func_00110060(*(int *)(target_obj + 0x2c), &target);
-  func_0012F2E0(&from, &world);
-  func_0012F2E0(&to, &world);
+  MatrixMultiplyInPlace(&from, &world);
+  MatrixMultiplyInPlace(&to, &world);
   delta.x = target.m[3][0] - world.m[3][0];
   D_003234C0 = 0x29;
   delta.y = target.m[3][1] - world.m[3][1];

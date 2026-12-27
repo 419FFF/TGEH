@@ -530,14 +530,14 @@ void func_00092300(void)
 void _func_00092330(int p)
 {
     extern int D_00306E4C, g_player, D_00306E38, D_00306E3C, D_00306E48, D_0030809C, D_00306E40;
-    int func_00115170(...), func_00110060(...), func_0012F2E0(...), func_00110420(...), func_00110480(...), func_0011CFC0(...);
+    int func_00115170(...), func_00110060(...), MatrixMultiplyInPlace(...), func_00110420(...), func_00110480(...), func_0011CFC0(...);
     __declspec(align(16)) float bone[16];
     __declspec(align(16)) float world[16];
     unsigned int i;
 
     func_00115170(*(int *)(g_player + 0x98), D_00306E4C, bone);
     func_00110060(*(int *)(g_player + 0x2c), world);
-    func_0012F2E0(bone, world);
+    MatrixMultiplyInPlace(bone, world);
     (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 4))[0] = bone[12];
     (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 4))[1] = bone[13];
     (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 4))[2] = bone[14];

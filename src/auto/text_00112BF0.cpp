@@ -272,7 +272,7 @@ void func_00113430(SkelSrc_00113430 *src)
 {
   void *func_00116A90(int, int, int);
   int stricmp_ci(char *, char *);
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   int heap_free(...);
   Skel_00113430 *skel = (Skel_00113430 *)func_00116A90(0x4c, 1, 1);
   unsigned int i, j, k, n;
@@ -316,7 +316,7 @@ void func_00113430(SkelSrc_00113430 *src)
     off2 = parent != -1 ? idx * 0x110 : idx * 0x110;
     skel->nodes[idx].mb0 = *(SkelMtx_00113430 *)((char *)src->nodes + off2 + 0x40);
     if (parent != -1)
-      func_0012F2E0(&skel->nodes[idx].mb0, &skel->nodes[parent].m70);
+      MatrixMultiplyInPlace(&skel->nodes[idx].mb0, &skel->nodes[parent].m70);
   }
   heap_free(src->nodes);
   heap_free(src);

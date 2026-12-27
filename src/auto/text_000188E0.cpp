@@ -59,7 +59,7 @@ void _func_00018A40(int enemy, int data, int idx)
   int func_00110060(...);
   int func_00115100(...);
   int func_00115170(...);
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   int func_001105E0(...);
   int func_00110000(...);
   int func_0012ED20(Vec3 *, float *, float);
@@ -87,7 +87,7 @@ void _func_00018A40(int enemy, int data, int idx)
     func_00110060(*(int *)(enemy + 0x2c), &part_mtx);
     node = func_00115100(*(int *)(enemy + 0x98), &D_001D2CA0);
     func_00115170(*(int *)(enemy + 0x98), node, &bone_mtx);
-    func_0012F2E0(&bone_mtx, &part_mtx);
+    MatrixMultiplyInPlace(&bone_mtx, &part_mtx);
     func_001105E0(*(int *)(part->obj + 0x2c), &bone_mtx, 0);
     func_00110000(*(int *)(part->obj + 0x2c));
     part->speed = 2000.0f;

@@ -22,7 +22,7 @@ unsigned func_0011F980(int listener, int listener_mtx, unsigned skip_mask, int *
   extern unsigned D_00329230;
   int func_001100A0(...);
   int func_001151F0(...);
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   int func_0012F730(...);
   float func_0012E7B0(...);
   struct Entity {
@@ -65,7 +65,7 @@ unsigned func_0011F980(int listener, int listener_mtx, unsigned skip_mask, int *
         if (*(unsigned char *)(listener + 0x22) == D_003268B0) {
           if ((*(unsigned char *)(listener + 0x21) & 8) && *(int *)(listener + 0xe4)) {
             func_001151F0(*(int *)(listener + 0xe4), 0, mat);
-            func_0012F2E0(mat, listener_mtx);
+            MatrixMultiplyInPlace(mat, listener_mtx);
             func_0012F730(vec, listener, mat);
           } else {
             func_0012F730(vec, listener, listener_mtx);

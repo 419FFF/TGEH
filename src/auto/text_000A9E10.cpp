@@ -20,7 +20,7 @@ void func_000A9E10(void)
   int func_00110420(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...);
   int func_00110480(...); int func_0005F7D0(...); int func_000F8FA0(...); int func_0002D7B0(...);
   int func_00103210(...); int sound_play(...); int func_0009D280(...); int func_0002DF20(...);
-  int func_0012F120(...); int func_0012FD80(void *, float); int func_0012E650(...); int func_0012F2E0(...);
+  int func_0012F120(...); int func_0012FD80(void *, float); int func_0012E650(...); int MatrixMultiplyInPlace(...);
   int func_001105E0(...);
   float speed;
   float *bounds;
@@ -116,7 +116,7 @@ void func_000A9E10(void)
   func_0012FD80(rot_mtx, D_003130AC);
   func_0012F120(cam_mtx);
   func_0012E650(cam_mtx + 48, D_00313428 + 0xc0);
-  func_0012F2E0(cam_mtx, rot_mtx);
+  MatrixMultiplyInPlace(cam_mtx, rot_mtx);
   vec3_add_to(cam_mtx + 48, D_00313428 + 0xc0);
   vec3_add_to(cam_mtx + 48, &D_003130D8);
   func_001105E0(D_00313428, cam_mtx, 0);
@@ -168,7 +168,7 @@ void func_000AA470(void)
   int func_0012F120(...);
   int func_0012FD80(void *, float);
   int func_0012E650(...);
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   int vec3_add_to(...);
   int func_001105E0(...);
   __declspec(align(16)) float hand[16];
@@ -184,7 +184,7 @@ void func_000AA470(void)
     func_0012FD80(rot, (minutes + 30.0f) * 0.104719755f);
     func_0012F120(hand);
     func_0012E650(&hand[12], D_003130A4 + 0xc0);
-    func_0012F2E0(hand, rot);
+    MatrixMultiplyInPlace(hand, rot);
     vec3_add_to(&hand[12], D_003130A4 + 0xc0);
     vec3_add_to(&hand[12], &D_00313168);
     func_001105E0(D_003130A4, hand, 0);
@@ -192,7 +192,7 @@ void func_000AA470(void)
     func_0012FD80(rot, (hours + 6.0f) * 0.5235988f);
     func_0012F120(hand);
     func_0012E650(&hand[12], D_00313164 + 0xc0);
-    func_0012F2E0(hand, rot);
+    MatrixMultiplyInPlace(hand, rot);
     vec3_add_to(&hand[12], D_00313164 + 0xc0);
     vec3_add_to(&hand[12], &D_003130B8);
     func_001105E0(D_00313164, hand, 0);
@@ -227,7 +227,7 @@ void func_000AA700(void)
     int func_0012F120(...);
     int func_0012FE20(void *, float, float, float);
     int func_0012E650(...);
-    int func_0012F2E0(...);
+    int MatrixMultiplyInPlace(...);
     int func_0012E590(...);
     int func_001105E0(...);
     unsigned int i;
@@ -276,7 +276,7 @@ void func_000AA700(void)
         m[3][2] = src[14];
         m[3][3] = src[15];
         func_0012E650(m[3], obj + 0xc0);
-        func_0012F2E0(m, rot);
+        MatrixMultiplyInPlace(m, rot);
         func_0012E590(m[3], obj + 0xc0);
         func_001105E0(obj, m, 0);
     }

@@ -58,7 +58,7 @@ void _func_00064F40(void)
   int func_0012F120(...);
   int func_0012E650(...);
   int func_0012FE20(float *, float, float, float);
-  int func_0012F2E0(...);
+  int MatrixMultiplyInPlace(...);
   int vec3_add_to(...);
   int func_0010FF70(...);
   int func_001105E0(...);
@@ -133,7 +133,7 @@ void _func_00064F40(void)
   func_0012E650(&xf[12], pos);
   func_0012F120(rot);
   func_0012FE20(rot, 0, 0, blend);
-  func_0012F2E0(xf, rot);
+  MatrixMultiplyInPlace(xf, rot);
   vec3_add_to(&xf[12], pos);
   func_0010FF70(keyframe_node, xf);
   func_0012F120(xf);
@@ -142,7 +142,7 @@ void _func_00064F40(void)
   xf[10] = D_002F76F8;
   func_0012F120(rot);
   func_0012FE20(rot, D_002F7724, D_002F7728 + 3.14159265f, D_002F772C);
-  func_0012F2E0(xf, rot);
+  MatrixMultiplyInPlace(xf, rot);
   xf[13] = D_002F7704 - D_001D55AC;
   xf[12] = D_002F7700;
   xf[14] = D_002F7708 + 80.0f;
