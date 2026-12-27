@@ -36,36 +36,38 @@ struct WeldModel {
   int welded;
 };
 
-void _func_00117460(unsigned int *p) {
+/* Frees everything a loaded object list owns: each record's sub-blocks, its
+   per-part pointer lists, and finally the record array and the list itself. */
+void _func_00117460(unsigned int *list) {
   void heap_free(void *);
   unsigned int i, j, k;
-  for (i=0; i<p[0]; i++) {
+  for (i=0; i<list[0]; i++) {
     unsigned int off=i*0xb8;
-    heap_free(*(void **)(*(char **)((char *)p[4]+off)+0x38));
-    { void *x=*(void **)(*(char **)((char *)p[4]+off)+16); if(x) heap_free(x); }
-    { void *x=*(void **)(*(char **)((char *)p[4]+off)+20); if(x) heap_free(x); }
-    { void *x=*(void **)(*(char **)((char *)p[4]+off)+24); if(x) heap_free(x); }
-    { void *x=*(void **)(*(char **)((char *)p[4]+off)+28); if(x) heap_free(x); }
-    { void *x=*(void **)(*(char **)((char *)p[4]+off)+32); if(x) heap_free(x); }
-    { void *x=*(void **)(*(char **)((char *)p[4]+off)+36); if(x) heap_free(x); }
-    { void *x=*(void **)(*(char **)((char *)p[4]+off)+40); if(x) heap_free(x); }
-    { void *x=*(void **)(*(char **)((char *)p[4]+off)+48); if(x) heap_free(x); }
-    for(j=0;j<*(unsigned int *)((char *)p[4]+off+0xa8);j++) {
+    heap_free(*(void **)(*(char **)((char *)list[4]+off)+0x38));
+    { void *x=*(void **)(*(char **)((char *)list[4]+off)+16); if(x) heap_free(x); }
+    { void *x=*(void **)(*(char **)((char *)list[4]+off)+20); if(x) heap_free(x); }
+    { void *x=*(void **)(*(char **)((char *)list[4]+off)+24); if(x) heap_free(x); }
+    { void *x=*(void **)(*(char **)((char *)list[4]+off)+28); if(x) heap_free(x); }
+    { void *x=*(void **)(*(char **)((char *)list[4]+off)+32); if(x) heap_free(x); }
+    { void *x=*(void **)(*(char **)((char *)list[4]+off)+36); if(x) heap_free(x); }
+    { void *x=*(void **)(*(char **)((char *)list[4]+off)+40); if(x) heap_free(x); }
+    { void *x=*(void **)(*(char **)((char *)list[4]+off)+48); if(x) heap_free(x); }
+    for(j=0;j<*(unsigned int *)((char *)list[4]+off+0xa8);j++) {
       for(k=0;k<4;k++) {
-        void *x=*(void **)(*(char **)((char *)p[4]+off+0xb0)+0x54+j*0x64+k*4);
+        void *x=*(void **)(*(char **)((char *)list[4]+off+0xb0)+0x54+j*0x64+k*4);
         if(x) heap_free(x);
       }
     }
-    if (*(void **)(*(char **)((char *)p[4]+off)+0x48)) {
-      for(j=0;j<*(unsigned int *)(*(char **)((char *)p[4]+off)+0x44);j++)
-        heap_free(*(void **)(*(char **)(*(char **)((char *)p[4]+off)+0x48)+j*4));
-      heap_free(*(void **)(*(char **)((char *)p[4]+off)+0x48));
+    if (*(void **)(*(char **)((char *)list[4]+off)+0x48)) {
+      for(j=0;j<*(unsigned int *)(*(char **)((char *)list[4]+off)+0x44);j++)
+        heap_free(*(void **)(*(char **)(*(char **)((char *)list[4]+off)+0x48)+j*4));
+      heap_free(*(void **)(*(char **)((char *)list[4]+off)+0x48));
     }
-    heap_free(*(void **)((char *)p[4]+off));
-    heap_free(*(void **)((char *)p[4]+off+0xb0));
+    heap_free(*(void **)((char *)list[4]+off));
+    heap_free(*(void **)((char *)list[4]+off+0xb0));
   }
-  heap_free((void *)p[4]);
-  heap_free(p);
+  heap_free((void *)list[4]);
+  heap_free(list);
 }
 
 #pragma optimize("p", on)
