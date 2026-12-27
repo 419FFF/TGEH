@@ -379,7 +379,9 @@ static ShadowCamera *D_0033150C;
 static ShadowCamera *D_00331510;
 extern "C" void *memset(void *, int, unsigned int);
 #pragma optimize("y", on)
-void shadow_system_init(int param_1, int param_2)
+// Sets up the shadow system: resets both shadow passes and the two shadow cameras, and draws
+// into the given shadow texture, or allocates a 0x1000-byte one when texture is 0.
+void shadow_system_init(int texture, int size)
 {
   extern int D_00331118[0x15];
   extern int D_00331180[0x15];
@@ -394,8 +396,8 @@ void shadow_system_init(int param_1, int param_2)
   int func_0013BB30(...);
   int func_00116A90(...);
   void func_00040000(void);
-  ShadowCamera *a;
-  ShadowCamera *b;
+  ShadowCamera *cam;
+  ShadowCamera *other;
 
   memset(D_00331118, 0, 0x54);
   D_00331508 = 0;
@@ -415,26 +417,26 @@ void shadow_system_init(int param_1, int param_2)
   D_00331160 = 6;
   D_00331164 = 0;
   D_00331368 = (ShadowCamera *)camera_create(&D_001DF694);
-  b = (ShadowCamera *)camera_create(&D_001DF67C);
-  a = D_00331368;
-  a->type = 1;
-  a->nearDist = 10.0f;
-  a->farDist = 1000000.0f;
-  a->scale = 1.0f;
-  b->type = 0;
-  b->nearDist = 10.0f;
-  b->farDist = 1000000.0f;
-  b->scale = 1.0f;
-  *(ShadowCamera *volatile *)&D_0033150C = b;
-  D_00331510 = a;
+  other = (ShadowCamera *)camera_create(&D_001DF67C);
+  cam = D_00331368;
+  cam->type = 1;
+  cam->nearDist = 10.0f;
+  cam->farDist = 1000000.0f;
+  cam->scale = 1.0f;
+  other->type = 0;
+  other->nearDist = 10.0f;
+  other->farDist = 1000000.0f;
+  other->scale = 1.0f;
+  *(ShadowCamera *volatile *)&D_0033150C = other;
+  D_00331510 = cam;
   D_0033136C = func_0013BB30(3);
-  if (param_1 == 0) {
+  if (texture == 0) {
     D_00331174 = 0x1000;
     D_00331514 = func_00116A90(func_00040000, 1, 1);
     D_0033151C = 1;
   } else {
-    D_00331514 = param_1;
-    D_00331174 = param_2;
+    D_00331514 = texture;
+    D_00331174 = size;
     D_0033151C = 0;
   }
   memset(D_00331180, 0, 0x54);
