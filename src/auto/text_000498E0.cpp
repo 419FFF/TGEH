@@ -5,7 +5,8 @@
 /* 11 functions from 0x000498E0 to 0x0004A574, found by Ghidra. */
 
 #pragma optimize("y", on)
-void _func_000498E0(int param_1)
+/* One step of the object's state machine (state 0: turn toward the player and wait until within range; 1: pick the approach point and start the animation; 2: move along the approach until it's done; 3: mark the nearby cell and show the prompt). The state is kept in the first word of the state block at self->0x110. */
+void _func_000498E0(int self)
 {
   int func_00110060(...);
   int func_0012F7A0(...);
@@ -42,18 +43,18 @@ void _func_000498E0(int param_1)
   int *local_104 = &work[2];
   int local_11c[4];
   int local_12c[4];
-  int *edi;
+  int *state;
   int *puVar4;
   int ebx, iVar5;
   float ft;
   __m128 dummy = _mm_setzero_ps();
 
-  edi = *(int **)(param_1 + 0x110);
-  switch (*edi) {
+  state = *(int **)(self + 0x110);
+  switch (*state) {
   case 0:
-    func_00110060(*(int *)edi[0x96], m1);
+    func_00110060(*(int *)state[0x96], m1);
     {
-      int **src = (int **)edi[0x96];
+      int **src = (int **)state[0x96];
       puVar4 = *src;
       local_12c[0] = puVar4[0];
       local_12c[1] = puVar4[1];
@@ -65,39 +66,39 @@ void _func_000498E0(int param_1)
     m1[12] = local_12c[0];
     m1[13] = local_12c[1];
     m1[14] = local_12c[2];
-    func_001105E0(*(int *)(param_1 + 0x2c), m1, 0);
-    func_00110000(*(int *)(param_1 + 0x2c));
-    *(char *)((char *)edi + 0x264) = 0;
-    func_00110060(*(int *)(param_1 + 0x2c), m3);
+    func_001105E0(*(int *)(self + 0x2c), m1, 0);
+    func_00110000(*(int *)(self + 0x2c));
+    *(char *)((char *)state + 0x264) = 0;
+    func_00110060(*(int *)(self + 0x2c), m3);
     func_00110060(*(int *)(g_player + 0x2c), m2);
-    local_104[0] = *(int *)(param_1 + 0xe8);
-    local_104[1] = *(int *)(param_1 + 0xec);
-    local_104[2] = *(int *)(param_1 + 0xf0);
+    local_104[0] = *(int *)(self + 0xe8);
+    local_104[1] = *(int *)(self + 0xec);
+    local_104[2] = *(int *)(self + 0xf0);
     local_11c[0] = *(int *)(g_player + 0xe8);
     local_11c[1] = *(int *)(g_player + 0xec);
     local_11c[2] = *(int *)(g_player + 0xf0);
     func_0012F7A0(local_104, m3);
     func_0012F7A0(local_11c, m2);
     if (func_0012E7B0(local_104, local_11c) < D_001D3418) {
-      *edi = 1;
+      *state = 1;
       return;
     }
     break;
   case 1:
-    func_00110060(*(int *)(param_1 + 0x2c), m1);
+    func_00110060(*(int *)(self + 0x2c), m1);
     func_00110060(*(int *)(g_player + 0x2c), m2);
-    local_11c[0] = *(int *)(param_1 + 0xe8);
-    local_11c[2] = *(int *)(param_1 + 0xf0);
+    local_11c[0] = *(int *)(self + 0xe8);
+    local_11c[2] = *(int *)(self + 0xf0);
     *(float *)&local_11c[1] = 0.0f;
     local_e0[0] = *(int *)(g_player + 0xe8);
     local_e0[1] = *(int *)(g_player + 0xec);
     local_e0[2] = *(int *)(g_player + 0xf0);
     func_0012F7A0(local_11c, m1);
     func_0012F7A0(local_e0, m2);
-    *edi = 2;
-    func_00049660(param_1, edi[0x96]);
+    *state = 2;
+    func_00049660(self, state[0x96]);
     {
-      int obj = edi[0x96];
+      int obj = state[0x96];
       puVar4 = *(int **)(obj + 4);
       local_f0[0] = puVar4[0];
       local_f0[1] = puVar4[1];
@@ -109,45 +110,45 @@ void _func_000498E0(int param_1)
     *(float *)&local_104[1] = 0.0f;
     func_0012EA60(local_104);
     *(float *)&local_10c[0] = func_00047510(local_104[0], local_104[2]);
-    local_12c[0] = *(int *)(param_1 + 0xe8);
-    local_12c[2] = *(int *)(param_1 + 0xf0);
+    local_12c[0] = *(int *)(self + 0xe8);
+    local_12c[2] = *(int *)(self + 0xf0);
     *(float *)&local_12c[1] = 0.0f;
     func_000475E0((int)m1, local_12c, local_11c, *(float *)&local_10c[0], 0);
-    func_001105E0(*(int *)(param_1 + 0x2c), m1, 0);
-    *(float *)&edi[0x97] = 0.0f;
-    puVar4 = object_get_property(param_1, D_001D2DB4, 0);
-    edi[0x98] = *puVar4;
-    puVar4 = object_get_property(param_1, D_001D4C84, 0);
-    anim_play(param_1 + 100, 2, puVar4[0], puVar4[1], puVar4[2], 0x3e4ccccd);
+    func_001105E0(*(int *)(self + 0x2c), m1, 0);
+    *(float *)&state[0x97] = 0.0f;
+    puVar4 = object_get_property(self, D_001D2DB4, 0);
+    state[0x98] = *puVar4;
+    puVar4 = object_get_property(self, D_001D4C84, 0);
+    anim_play(self + 100, 2, puVar4[0], puVar4[1], puVar4[2], 0x3e4ccccd);
   case 2:
-    ft = D_001E461C * *(float *)&edi[0x98] + *(float *)&edi[0x97];
-    *(float *)&edi[0x97] = ft;
+    ft = D_001E461C * *(float *)&state[0x98] + *(float *)&state[0x97];
+    *(float *)&state[0x97] = ft;
     if (ft > D_001D4EC0) {
-      *edi = 3;
+      *state = 3;
     }
-    func_00110060(*(int *)(param_1 + 0x2c), m1);
-    vec3_scale(local_12c, m1 + 8, D_001E461C * *(float *)&edi[0x98]);
+    func_00110060(*(int *)(self + 0x2c), m1);
+    vec3_scale(local_12c, m1 + 8, D_001E461C * *(float *)&state[0x98]);
     vec3_add_to(m1 + 12, local_12c);
-    func_001105E0(*(int *)(param_1 + 0x2c), m1, 0);
-    func_000480E0(param_1, 0);
+    func_001105E0(*(int *)(self + 0x2c), m1, 0);
+    func_000480E0(self, 0);
     return;
   case 3:
-    edi[1] = 10;
-    *edi = 4;
-    ebx = *(int *)(edi[0x1b] + 8);
-    func_00106410(ebx, edi + 0x4f, local_10c);
+    state[1] = 10;
+    *state = 4;
+    ebx = *(int *)(state[0x1b] + 8);
+    func_00106410(ebx, state + 0x4f, local_10c);
     iVar5 = *(int *)(ebx + 0x68) * local_10c[1] + local_10c[0];
     if ((*(unsigned char *)(iVar5 + *(int *)(ebx + 0xc4)) & 7) != 3) {
       *(char *)(iVar5 + *(int *)(ebx + 0xc4)) = 7;
     }
-    iVar5 = func_0013F2E9(**(int **)(param_1 + 0x1c), D_001D4EB4);
-    *(int *)(param_1 + 0x134) = 0x44bb8000;
-    *(int *)(param_1 + 0x130) = ebx;
+    iVar5 = func_0013F2E9(**(int **)(self + 0x1c), D_001D4EB4);
+    *(int *)(self + 0x134) = 0x44bb8000;
+    *(int *)(self + 0x130) = ebx;
     if (iVar5 == 0) {
-      func_00012D60(param_1, 0x3d);
+      func_00012D60(self, 0x3d);
       return;
     }
-    func_00012D60(param_1, 0x3e);
+    func_00012D60(self, 0x3e);
   }
 }
 #pragma optimize("", on)
