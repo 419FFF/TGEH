@@ -474,7 +474,10 @@ static undefined4 D_002EB5B0;
 static undefined4 D_002EB5B4;
 
 #pragma optimize("y", on)
-void enemy_ai_update(int param_1)
+// Enemy AI state machine, run every frame for one enemy. ai->state (the first int)
+// is: 0 idle/patrol, 1 alert, 2 aim, 3 fire wait, 4 chase, 5 turn toward the player,
+// 6 stunned, 7 recover. Senses the player, turns to face them and sets the animation.
+void enemy_ai_update(int enemy)
 {
   int func_00115100(...);
   extern char D_001D29E4[];
@@ -484,7 +487,7 @@ void enemy_ai_update(int param_1)
   int func_00056C00(...);
   float func_00047C90(...);
   float func_00048A60(...);
-  
+
   float func_000A1EE0(...);
   int func_000A1F10(...);
   unsigned int _ftol2(float);
@@ -505,141 +508,141 @@ void enemy_ai_update(int param_1)
   int func_001105E0(...);
   int func_0004F310(...);
   int func_0007C4C0(...);
-  int *piVar1;
-  int *puVar2;
-  int iVar4;
-  unsigned int uVar6;
-  float fVar8, local_b0, local_ac;
-  float local_a8[3];
-  __declspec(align(16)) char local_90[64];
-  __declspec(align(16)) char local_50[64];
+  int *ai;
+  int *anim;
+  int kind;
+  unsigned int sense;
+  float timer, dist, value;
+  float offset[3];
+  __declspec(align(16)) char mat[64];
+  __declspec(align(16)) char aim_mat[64];
 
-  piVar1 = *(int **)(param_1 + 0x110);
-  if (*(char *)(param_1 + 0x174) != 0 && *piVar1 != 7 && *(int *)(param_1 + 0x178) != 8)
-    *(char *)(param_1 + 0x174) = 0;
-  if (piVar1[0x9a] == -1)
-    piVar1[0x9a] = func_00115100(*(int *)(*(int *)(piVar1[0x96] + 0x18) + 0x34), D_001D29E4);
-  switch (*piVar1) {
+  ai = *(int **)(enemy + 0x110);
+  if (*(char *)(enemy + 0x174) != 0 && *ai != 7 && *(int *)(enemy + 0x178) != 8)
+    *(char *)(enemy + 0x174) = 0;
+  if (ai[0x9a] == -1)
+    ai[0x9a] = func_00115100(*(int *)(*(int *)(ai[0x96] + 0x18) + 0x34), D_001D29E4);
+  switch (*ai) {
   case 1: {
-    char local_9c[12];
-    func_00047C90(param_1, 0, local_9c);
-    local_b0 = func_00048A60(piVar1 + 0x57, local_9c, 0x3e4ccccd);
-    func_00017960((char *)piVar1, local_b0);
-    local_b0 = func_000A1EE0(piVar1[0x97]);
-    if (local_b0 >= D_001D27D4) {
-      func_000A1D10(piVar1[0x97], 2, 6, 0xc, 0x41000000, 0);
-      func_000A1F10(piVar1[0x97], *(int *)&local_b0);
-      *piVar1 = 2;
+    char dir[12];
+    func_00047C90(enemy, 0, dir);
+    dist = func_00048A60(ai + 0x57, dir, 0x3e4ccccd);
+    func_00017960((char *)ai, dist);
+    dist = func_000A1EE0(ai[0x97]);
+    if (dist >= D_001D27D4) {
+      func_000A1D10(ai[0x97], 2, 6, 0xc, 0x41000000, 0);
+      func_000A1F10(ai[0x97], *(int *)&dist);
+      *ai = 2;
     }
     break;
   }
   case 2: {
-    char local_9c[12];
-    local_b0 = func_00047C90(param_1, 0, local_9c);
-    local_ac = func_00048A60(piVar1 + 0x57, local_9c, 0x3e4ccccd);
-    func_00017960((char *)piVar1, local_ac);
-    if (*(float *)&piVar1[0x1e] * 2.6f < local_b0) {
-      local_ac = func_000A1EE0(piVar1[0x97]);
-      func_000A1D10(piVar1[0x97], 1, (unsigned int)local_ac, D_0000FFFF, 0x41c00000, 0);
-      func_000A1F10(piVar1[0x97], *(int *)&local_ac);
-      *piVar1 = 3;
+    char dir[12];
+    dist = func_00047C90(enemy, 0, dir);
+    value = func_00048A60(ai + 0x57, dir, 0x3e4ccccd);
+    func_00017960((char *)ai, value);
+    if (*(float *)&ai[0x1e] * 2.6f < dist) {
+      value = func_000A1EE0(ai[0x97]);
+      func_000A1D10(ai[0x97], 1, (unsigned int)value, D_0000FFFF, 0x41c00000, 0);
+      func_000A1F10(ai[0x97], *(int *)&value);
+      *ai = 3;
     }
-    if (local_b0 <= *(float *)&piVar1[0x1e] && func_0004F1D0(param_1) != 0) *piVar1 = 4;
+    if (dist <= *(float *)&ai[0x1e] && func_0004F1D0(enemy) != 0) *ai = 4;
     break;
   }
   case 4:
     if (D_00307D6C != 0) {
-      func_0004F290(param_1);
-      *piVar1 = 2;
+      func_0004F290(enemy);
+      *ai = 2;
     } else {
-      puVar2 = (int *)piVar1[7];
-      anim_play(param_1 + 100, 1, puVar2[0], puVar2[1], puVar2[2], 0x3e4ccccd);
-      *piVar1 = 5;
+      anim = (int *)ai[7];
+      anim_play(enemy + 100, 1, anim[0], anim[1], anim[2], 0x3e4ccccd);
+      *ai = 5;
     }
     break;
   case 5:
     if (D_00307D6C != 0) {
-      func_0004F290(param_1);
-      func_000A1D10(piVar1[0x97], 1, 0, 7, 0x41c00000, 0x3dcccccd);
-      *piVar1 = 1;
+      func_0004F290(enemy);
+      func_000A1D10(ai[0x97], 1, 0, 7, 0x41c00000, 0x3dcccccd);
+      *ai = 1;
       break;
     }
-    local_b0 = angle_to_player(param_1);
-    local_ac = func_00012070(piVar1[0x57], *(int *)&local_b0);
-    if (local_ac > D_001D2C00) {
-      *(float *)&piVar1[0x57] = *(float *)&piVar1[0x57] + 0.2f;
-      func_00017960((char *)piVar1, 0.2f);
-    } else if (local_ac < D_001D2BFC) {
-      *(float *)&piVar1[0x57] = *(float *)&piVar1[0x57] - 0.2f;
-      func_00017960((char *)piVar1, -0.2f);
+    dist = angle_to_player(enemy);
+    value = func_00012070(ai[0x57], *(int *)&dist);
+    if (value > D_001D2C00) {
+      *(float *)&ai[0x57] = *(float *)&ai[0x57] + 0.2f;
+      func_00017960((char *)ai, 0.2f);
+    } else if (value < D_001D2BFC) {
+      *(float *)&ai[0x57] = *(float *)&ai[0x57] - 0.2f;
+      func_00017960((char *)ai, -0.2f);
     } else {
-      *(float *)&piVar1[0x57] = local_b0;
-      func_00017960((char *)piVar1, local_ac);
+      *(float *)&ai[0x57] = dist;
+      func_00017960((char *)ai, value);
     }
-    if (anim_is_playing(param_1 + 100) == 0) {
-      if (enemy_sense_player(param_1, piVar1 + 0x1c, piVar1[0x25], 0, 1, 0) & 4) {
-        *piVar1 = 4;
+    if (anim_is_playing(enemy + 100) == 0) {
+      if (enemy_sense_player(enemy, ai + 0x1c, ai[0x25], 0, 1, 0) & 4) {
+        *ai = 4;
       } else {
-        func_0004F290(param_1);
-        func_000A1D10(piVar1[0x97], 1, 0, 7, 0x41c00000, 0x3dcccccd);
-        *piVar1 = 1;
+        func_0004F290(enemy);
+        func_000A1D10(ai[0x97], 1, 0, 7, 0x41c00000, 0x3dcccccd);
+        *ai = 1;
       }
     } else {
-      func_00110060(*(int *)(param_1 + 0x2c), local_50);
-      func_000124E0(param_1, local_50, *(int *)piVar1[0xc], 0x41700000);
+      func_00110060(*(int *)(enemy + 0x2c), aim_mat);
+      func_000124E0(enemy, aim_mat, *(int *)ai[0xc], 0x41700000);
     }
     break;
   case 6:
-    func_000A1D10(piVar1[0x96], 2, 0, D_0000FFFF, 0x41c00000, 0x3e4ccccd);
-    func_0007C3F0(0x40000000, 0xff00ff00, param_1, piVar1[0x9a]);
-    piVar1[0x98] = 0;
-    piVar1[0x99] = 0;
-    *piVar1 = 7;
+    func_000A1D10(ai[0x96], 2, 0, D_0000FFFF, 0x41c00000, 0x3e4ccccd);
+    func_0007C3F0(0x40000000, 0xff00ff00, enemy, ai[0x9a]);
+    ai[0x98] = 0;
+    ai[0x99] = 0;
+    *ai = 7;
     break;
   case 7:
-    fVar8 = D_001E461C + *(float *)&piVar1[0x99];
-    *(float *)&piVar1[0x99] = fVar8;
-    if (fVar8 >= D_001D29F4) {
-      func_000A1D10(piVar1[0x97], 1, 0, 7, 0x41c00000, 0x3dcccccd);
-      *piVar1 = 1;
+    timer = D_001E461C + *(float *)&ai[0x99];
+    *(float *)&ai[0x99] = timer;
+    if (timer >= D_001D29F4) {
+      func_000A1D10(ai[0x97], 1, 0, 7, 0x41c00000, 0x3dcccccd);
+      *ai = 1;
     }
     break;
   case 3:
-    if (func_000A1F50(piVar1[0x97]) == 0) {
-      *piVar1 = 0;
-      piVar1[0x27] = 0x33;
+    if (func_000A1F50(ai[0x97]) == 0) {
+      *ai = 0;
+      ai[0x27] = 0x33;
     }
     break;
   case 0:
-    iVar4 = piVar1[0x27];
-    if (iVar4 != 0x81 && iVar4 != 0x82 && iVar4 != 0x83 && iVar4 != 0x39 && iVar4 != 0x32 && iVar4 != 0x31) {
-      if (iVar4 == 0x35 || iVar4 == 0x36) {
-        piVar1[0x98] = 0;
-        *piVar1 = 4;
+    kind = ai[0x27];
+    if (kind != 0x81 && kind != 0x82 && kind != 0x83 && kind != 0x39 && kind != 0x32 && kind != 0x31) {
+      if (kind == 0x35 || kind == 0x36) {
+        ai[0x98] = 0;
+        *ai = 4;
       } else {
-        uVar6 = enemy_sense_player(param_1, piVar1 + 0x1c, 0, 0, 9, &local_b0);
-        if ((uVar6 & 3) != 0 && local_b0 < *(float *)&piVar1[0x1e] * 2.5f) {
-          func_000A1D10(piVar1[0x97], 1, 0, 7, 0x41c00000, 0x3dcccccd);
-          piVar1[0x98] = 0;
-          *piVar1 = 1;
+        sense = enemy_sense_player(enemy, ai + 0x1c, 0, 0, 9, &dist);
+        if ((sense & 3) != 0 && dist < *(float *)&ai[0x1e] * 2.5f) {
+          func_000A1D10(ai[0x97], 1, 0, 7, 0x41c00000, 0x3dcccccd);
+          ai[0x98] = 0;
+          *ai = 1;
           break;
         }
       }
     }
-    func_00056C00(param_1, piVar1 + 1);
+    func_00056C00(enemy, ai + 1);
     break;
   }
-  if (*(float *)&piVar1[0x98] > D_001D2868 && *piVar1 != 5) *piVar1 = 6;
-  func_0012F120(local_90);
-  *(int *)&local_a8[0] = *(int *)(param_1 + 0xe8);
-  *(int *)&local_a8[2] = *(int *)(param_1 + 0xf0);
-  local_a8[1] = 0.0f;
-  func_000475E0(local_90, local_a8, piVar1 + 0x4f, piVar1[0x57], 0);
-  func_001105E0(*(int *)(param_1 + 0x2c), local_90, 1);
-  if (*(char *)(param_1 + 0x174) != 0) {
-    func_0004F310(param_1, piVar1 + 1);
-    func_0007C4C0(param_1);
-    *piVar1 = 0;
+  if (*(float *)&ai[0x98] > D_001D2868 && *ai != 5) *ai = 6;
+  func_0012F120(mat);
+  *(int *)&offset[0] = *(int *)(enemy + 0xe8);
+  *(int *)&offset[2] = *(int *)(enemy + 0xf0);
+  offset[1] = 0.0f;
+  func_000475E0(mat, offset, ai + 0x4f, ai[0x57], 0);
+  func_001105E0(*(int *)(enemy + 0x2c), mat, 1);
+  if (*(char *)(enemy + 0x174) != 0) {
+    func_0004F310(enemy, ai + 1);
+    func_0007C4C0(enemy);
+    *ai = 0;
   }
 }
 
