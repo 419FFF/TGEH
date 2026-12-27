@@ -253,6 +253,9 @@ int func_0002F380(int a, int b, int n, float f)
   return i;
 }
 
+// Reads the analog stick for the player (entity) and turns it into a move mode (0 to 3, or 0
+// when not moving) and a speed; sets the player's velocity and facing from the stick and the
+// camera, and returns the move mode.
 int func_0002F450(int entity, char *state)
 {
   extern char *D_00307D08;
@@ -278,40 +281,43 @@ int func_0002F450(int entity, char *state)
   union Speed { int i; float f; };
   float amount;
   float angle;
-  float raw[2];
+  float stick[2];
   int mode;
-  float direction[3];
+  float dir[3];
   float sign;
-  float movement[4];
-  float projected[3];
-  __declspec(align(16)) float rotation[16];
-  __declspec(align(16)) float camera[16];
+  float velocity[4];
+  float cam_dir[3];
+  __declspec(align(16)) float yaw_mtx[16];
+  __declspec(align(16)) float cam_mtx[16];
   Speed &speed = *(Speed *)(state + 0x178);
 
+  // Dead zone: no input while button 4 is held (or the stick is out of range).
   if (func_000B5650(4))
     return 0;
+  // Input device 3 gives a single axis; otherwise read the stick and clamp it to a 20 degree
+  // cone (with button 5 held the stick snaps to the nearest of the four axes).
   if (*(int *)(D_00307D08 + 4) == 3) {
     angle = func_00131210((*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6]);
   } else {
-    raw[0] = (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6];
-    raw[1] = (*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6];
+    stick[0] = (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6];
+    stick[1] = (*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6];
     if (func_000B5650(5)) {
-      if (fabsf(raw[0] * 2.0f) < fabsf(raw[1])) {
-        raw[0] = 0.0f;
-        raw[1] = 0.0f;
+      if (fabsf(stick[0] * 2.0f) < fabsf(stick[1])) {
+        stick[0] = 0.0f;
+        stick[1] = 0.0f;
       } else {
-        float length = func_00131220(raw[0] * raw[0] + raw[1] * raw[1]);
-        if (raw[0] < 0.0f) {
-          raw[0] = -(func_00131250(0.34906587f) * length);
-          raw[1] = -(func_00131230(0.34906587f) * length);
+        float length = func_00131220(stick[0] * stick[0] + stick[1] * stick[1]);
+        if (stick[0] < 0.0f) {
+          stick[0] = -(func_00131250(0.34906587f) * length);
+          stick[1] = -(func_00131230(0.34906587f) * length);
         } else {
-          raw[0] = func_00131250(0.34906587f) * length;
-          raw[1] = func_00131230(0.34906587f) * length;
+          stick[0] = func_00131250(0.34906587f) * length;
+          stick[1] = func_00131230(0.34906587f) * length;
         }
       }
     }
-    func_00131610(raw[0], raw[1]);
-    angle = func_0012E910(raw);
+    func_00131610(stick[0], stick[1]);
+    angle = func_0012E910(stick);
   }
   mode = func_0002F380(entity, (int)state, *(int *)(state + 0x174), angle);
   if (state[0x1a9]) {
@@ -319,6 +325,7 @@ int func_0002F450(int entity, char *state)
     if (mode != 0)
       mode = 2;
   }
+  // Speed comes from the move mode's property (0 walk ... 3 run).
   switch (mode) {
   case 0:
     object_get_property(entity, &D_001D2968, 0);
@@ -336,30 +343,33 @@ int func_0002F450(int entity, char *state)
     break;
   }
 
-  movement[0] = 0.0f;
-  movement[1] = 0.0f;
-  movement[2] = speed.f;
+  velocity[0] = 0.0f;
+  velocity[1] = 0.0f;
+  velocity[2] = speed.f;
   if (*(int *)(D_00307D08 + 4) == 3) {
     if ((*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6] < 0.0f)
-      movement[2] = -movement[2];
+      velocity[2] = -velocity[2];
     func_0012FCF0((float *)(state + 0x10), (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6] * 0.1f);
-    vec3_rotate(movement, (float *)(state + 0x10));
-    *(float *)(state + 0xb0) = movement[0];
-    *(float *)(state + 0xb8) = movement[2];
+    vec3_rotate(velocity, (float *)(state + 0x10));
+    *(float *)(state + 0xb0) = velocity[0];
+    *(float *)(state + 0xb8) = velocity[2];
   } else if (speed.f != 0.0f) {
-    func_00110060(D_00313B60, camera);
-    direction[0] = raw[0];
-    direction[1] = 0.0f;
-    direction[2] = raw[1];
-    vec3_rotate(direction, camera);
-    func_0012F670(projected, direction, (float *)(state + 0x10));
-    direction[1] = 0.0f;
-    projected[1] = 0.0f;
-    func_0012EA60(direction);
-    func_0012EA60(projected);
-    amount = func_00131610(projected[0], projected[2]);
+    // Move relative to the camera: rotate the stick direction by the camera's matrix, then
+    // project it onto the ground plane.
+    func_00110060(D_00313B60, cam_mtx);
+    dir[0] = stick[0];
+    dir[1] = 0.0f;
+    dir[2] = stick[1];
+    vec3_rotate(dir, cam_mtx);
+    func_0012F670(cam_dir, dir, (float *)(state + 0x10));
+    dir[1] = 0.0f;
+    cam_dir[1] = 0.0f;
+    func_0012EA60(dir);
+    func_0012EA60(cam_dir);
+    amount = func_00131610(cam_dir[0], cam_dir[2]);
     sign = amount < 0.0f ? -1.0f : 1.0f;
     amount = func_00131210(amount);
+    // Cap the speed for each move mode.
     switch (mode) {
     case 0:
       if (amount > 0.1f) {
@@ -389,15 +399,15 @@ int func_0002F450(int entity, char *state)
     if (*(int *)(state + 0x1bc) != 0 || *(int *)(state + 0x1c0) != 0)
       amount *= 0.5f;
 
-    func_0012F120(rotation);
-    func_0012FE20(rotation, 0, func_00131610(*(float *)(state + 0x30), *(float *)(state + 0x38)) + sign * amount, 0);
-    *(float *)(state + 0xb0) = direction[0] * speed.f;
-    *(float *)(state + 0xb8) = direction[2] * speed.f;
-    rotation[12] = *(float *)(state + 0x40);
-    rotation[13] = *(float *)(state + 0x44);
-    rotation[14] = *(float *)(state + 0x48);
+    func_0012F120(yaw_mtx);
+    func_0012FE20(yaw_mtx, 0, func_00131610(*(float *)(state + 0x30), *(float *)(state + 0x38)) + sign * amount, 0);
+    *(float *)(state + 0xb0) = dir[0] * speed.f;
+    *(float *)(state + 0xb8) = dir[2] * speed.f;
+    yaw_mtx[12] = *(float *)(state + 0x40);
+    yaw_mtx[13] = *(float *)(state + 0x44);
+    yaw_mtx[14] = *(float *)(state + 0x48);
     if (angle != 0.0f)
-      func_00011CB0((float *)(state + 0x10), rotation);
+      func_00011CB0((float *)(state + 0x10), yaw_mtx);
   }
   return mode;
 }
