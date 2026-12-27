@@ -151,7 +151,7 @@ static void func_0007CFE0(const void *obj, int flag, float scale, float color)
 {
   extern float g_vertex_x, g_vertex_y, g_vertex_z;
   float Sin(float);
-  float func_00131250(float);
+  float Cos(float);
   int flush_vertex(void);
   int draw_quad(const void *);
   struct Vec { float x, y, z; };
@@ -162,9 +162,9 @@ static void func_0007CFE0(const void *obj, int flag, float scale, float color)
     a = (float)i * 0.314159006f;
     b = i == 19 ? 0.0f : (float)(i + 1) * 0.314159006f;
     p0.x = Sin(a) * scale;
-    p0.y = func_00131250(a) * scale;
+    p0.y = Cos(a) * scale;
     p1.x = Sin(b) * scale;
-    p1.y = func_00131250(b) * scale;
+    p1.y = Cos(b) * scale;
     flush_vertex();
     g_vertex_x = 0.0f; g_vertex_y = 0.0f; g_vertex_z = color;
     *(float *)((char *)obj + 0xc) = 1.0f;

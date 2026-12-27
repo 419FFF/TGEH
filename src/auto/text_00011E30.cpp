@@ -7,7 +7,7 @@ void func_00011E30(int param_1, int *param_2, int *param_3)
 {
   int func_0012F120(...);
   float Sin(float);
-  float func_00131250(float);
+  float Cos(float);
   int vec3_scale(void *, void *, float);
   int func_0012F730(...);
   float func_0012EA60(void *);
@@ -22,24 +22,24 @@ void func_00011E30(int param_1, int *param_2, int *param_3)
   Vec4 a, b, t;
 
   func_0012F120(param_2);
-  a.x = Sin(angles[1]) * func_00131250(angles[2]);
-  a.y = func_00131250(angles[1]);
+  a.x = Sin(angles[1]) * Cos(angles[2]);
+  a.y = Cos(angles[1]);
   a.z = Sin(angles[1]) * Sin(angles[2]);
   vec3_scale(&t, &a, angles[0]);
   func_0012F730(&b, &t, param_1);
   param_2[0xc] = *(int *)&b.x;
   param_2[0xd] = *(int *)&b.y;
   param_2[0xe] = *(int *)&b.z;
-  c.Set(-func_00131250(angles[1]) * func_00131250(angles[2]),
+  c.Set(-Cos(angles[1]) * Cos(angles[2]),
         Sin(angles[1]),
-        -func_00131250(angles[1]) * Sin(angles[2]));
+        -Cos(angles[1]) * Sin(angles[2]));
   func_0012EA60(&c);
   vec3_scale(&d, &a, -1.0f);
   vec3_rotate(&d, param_1);
   func_0012EA60(&d);
   e.Set(-(Sin(angles[1]) * Sin(angles[2])),
         0.0f,
-        Sin(angles[1]) * func_00131250(angles[2]));
+        Sin(angles[1]) * Cos(angles[2]));
   func_0012EA60(&e);
   vec3_rotate(&e, param_1);
   vec3_rotate(&c, param_1);

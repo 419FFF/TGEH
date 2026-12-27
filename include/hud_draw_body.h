@@ -411,11 +411,11 @@
             hud_vertex(0, 0, D_001E4654, color);
             float angle = step * 6.0f * D_001D2A10;
             float x = Sin(angle);
-            float y = func_00131250(angle);
+            float y = Cos(angle);
             hud_vertex(x * 20.0f, y * 20.0f, D_001E4654, color);
             angle = (float)(i+1) * 6.0f * D_001D2A10;
             x = Sin(angle);
-            y = func_00131250(angle);
+            y = Cos(angle);
             hud_vertex(x * 20.0f, y * 20.0f, D_001E4654, color);
         }
         end_vertex_batch();

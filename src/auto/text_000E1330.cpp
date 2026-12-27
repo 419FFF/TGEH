@@ -24,7 +24,7 @@ void stargate_update(void)
   int func_000F9C00(int, char *);
   int func_00110330(int, int);
   float Sin(float);
-  float func_00131250(float);
+  float Cos(float);
   int func_001031A0(int, float);
   void func_00011CB0(float *, float *);
   int func_0012F7A0(float *, float *);
@@ -115,7 +115,7 @@ void stargate_update(void)
       progress = float_1_0;
     angle = (progress + progress - float_1_0) * D_001D342C;
     blend = (Sin(angle) + float_1_0) * D_001D27EC;
-    sin_angle = func_00131250(angle);
+    sin_angle = Cos(angle);
     func_001031A0(D_0031FEE4, sin_angle);
     height = ((float)D_0031FE88 - (float)D_0031FE84) * blend + (float)D_0031FE84;
     func_00011CB0(view_mat, D_0031FE40);
@@ -173,7 +173,7 @@ void func_000E1910(float *p0, float *p1, float r0, float r1, int segments, float
   float func_0012EA60(StageVec *);
   void func_001378E0(int, int);
   float Sin(float);
-  float func_00131250(float);
+  float Cos(float);
   void flush_vertex(void);
   void draw_quad(undefined4);
   void func_00137A90(float, float);
@@ -214,9 +214,9 @@ void func_000E1910(float *p0, float *p1, float r0, float r1, int segments, float
       float cs[2], sn[2];
       float &c0 = cs[0], &c1 = cs[1], &s0 = sn[0], &s1 = sn[1];
       s0 = Sin(a[0]);
-      c0 = func_00131250(a[0]);
+      c0 = Cos(a[0]);
       s1 = Sin(a[1]);
-      c1 = func_00131250(a[1]);
+      c1 = Cos(a[1]);
       StageVec quad[4];
       n0.x = dir.x * c0 + side.x * s0;
       n0.y = dir.y * c0 + side.y * s0;

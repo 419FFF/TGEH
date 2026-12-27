@@ -200,7 +200,7 @@ undefined4 func_000E8390(void)
 void func_000E83C0(void) {
  void func_00110060(int,void *); int func_00115100(int,void *);void func_00115170(int,int,void *);
  void func_0012F250(void *,void *,void *);int find_object_by_name(void *);
- float func_00131610(float,float);float func_00131220(float);float Sin(float);float func_00131250(float);
+ float func_00131610(float,float);float func_00131220(float);float Sin(float);float Cos(float);
  void func_00130620(void *,void *,void *,int);
  float dx,dz,angle,dist,sine;
  float eye[4],at[4];
@@ -224,7 +224,7 @@ void func_000E83C0(void) {
  dz=(float)((float *)second.a)[14]-at[2];
  angle=((float)func_00131610(dx,dz)-angle)*D_001D28C0+angle;
  sine=Sin(angle);
- float cosine=func_00131250(angle);
+ float cosine=Cos(angle);
  float radius=*(volatile float *)&dist+D_001DC538;
  eye[0]=(float)sine*radius+at[0];eye[2]=radius*cosine+at[2];
  at[1]=(float)at[1]-D_001D2B98;

@@ -5,7 +5,7 @@
 void _func_00063530(float value);
 
 extern float D_001D54E4, D_001D54E0, D_001D54DC, D_002F7324, float_0_0, D_001E461C, D_002EECA4, D_002EECAC, D_002F7328, float_1_0;
-float func_00131250(float);
+float Cos(float);
 float Sin(float);
 void func_000885F0(void);
 
@@ -19,7 +19,7 @@ void func_00063FD0(void)
       return;
     }
     D_002F7328 += D_001E461C * 16.0f;
-    D_002EECA4 = func_00131250(D_002F7328) * D_002F7324 * (1.0f / 7.0f) + 1.0f;
+    D_002EECA4 = Cos(D_002F7328) * D_002F7324 * (1.0f / 7.0f) + 1.0f;
     D_002EECAC = Sin(D_002F7328) * D_002F7324 * 0.125f + 1.0f;
     return;
   }

@@ -217,7 +217,7 @@ unsigned char _func_00040110(void) { extern undefined4 g_player; extern float D_
 void func_00040390(int param_1)
 {
   extern char D_002EEAAC;
-  float func_00131250(int);
+  float Cos(int);
   extern float D_002EE7CC;
   extern int D_002EEA60, D_002EEA64, D_002EEA68, D_002EEA6C, D_002EEA70, D_002EEA74, D_002EEA78, D_002EEA7C, D_002EEA80, D_002EEA84;
   extern int D_002F82F4;
@@ -259,7 +259,7 @@ void func_00040390(int param_1)
   char buf2[64];
 
   D_002EEAAC = 0;
-  D_002EE7CC = func_00131250(0x3f44980a);
+  D_002EE7CC = Cos(0x3f44980a);
   int self = *(volatile int *)&param_1;
   D_002F82F4 = 0x3f44980a;
   memset(&D_002EEA60, 0, 40);

@@ -264,7 +264,7 @@ int func_0002F450(int entity, char *state)
   char func_000B5650(int);
   float func_00131210(float);
   float func_00131220(float);
-  float func_00131250(float);
+  float Cos(float);
   float Sin(float);
   float func_00131610(float, float);
   float func_0012E910(const float *);
@@ -308,10 +308,10 @@ int func_0002F450(int entity, char *state)
       } else {
         float length = func_00131220(stick[0] * stick[0] + stick[1] * stick[1]);
         if (stick[0] < 0.0f) {
-          stick[0] = -(func_00131250(0.34906587f) * length);
+          stick[0] = -(Cos(0.34906587f) * length);
           stick[1] = -(Sin(0.34906587f) * length);
         } else {
-          stick[0] = func_00131250(0.34906587f) * length;
+          stick[0] = Cos(0.34906587f) * length;
           stick[1] = Sin(0.34906587f) * length;
         }
       }
@@ -529,7 +529,7 @@ void func_0002FAB0(char *obj)
   int func_0006EC00(...);
   int func_00110060(...);
   int func_00011CB0(...);
-  float func_00131250(float);
+  float Cos(float);
   char name[64];
   char *data;
   int *pos;
@@ -541,7 +541,7 @@ void func_0002FAB0(char *obj)
     func_00012D60(obj, 0x15);
     return;
   }
-  D_002EE7CC = func_00131250(0.76794494f);
+  D_002EE7CC = Cos(0.76794494f);
   memset(D_002EEA60, 0, 40);
   D_002F82F4 = 0.76794494f;
   D_002EEAA2 = 0;

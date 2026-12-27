@@ -1119,7 +1119,7 @@ void func_00120E00(int a);
 static __declspec(noinline) void func_000EDD30(float x0, float y0, float x1, float y1, int icon)
 {
   extern float D_003246D4;
-  float _func_00131250(float);
+  float Cos(float);
   float w = (x1 - x0) * 0.5f;
   float h = (y1 - y0) * 0.5f;
   float cx = w + x0;
@@ -1128,7 +1128,7 @@ static __declspec(noinline) void func_000EDD30(float x0, float y0, float x1, flo
   float s, sw, sh;
   if (D_003246D4 > 1.0f)
     t = 1.0f;
-  s = 1.0f - (_func_00131250(t * 6.28318024f) + 1.0f) * 0.5f + 1.0f;
+  s = 1.0f - (Cos(t * 6.28318024f) + 1.0f) * 0.5f + 1.0f;
   sh = h * s;
   sw = w * s;
   func_000EDBC0(cx - sw, cy - sh, sw + cx, cy + sh, 0, icon);

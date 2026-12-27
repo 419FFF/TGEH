@@ -171,7 +171,7 @@ void _func_001307B0(float *, float *, float *, float);
 void _func_001308D0(float *, S_000F4C90_Mtx *);
 void _func_000B5860(void);
 float Sin(float);
-float _func_00131250(float);
+float Cos(float);
 float _func_00131210(float);
 int sound_find(S_000F4C90_Obj *, char *);
 void sound_play(int, int);
@@ -592,7 +592,7 @@ void _func_000F4C90(void)
             angle = i * 6.2831853f;
             m4.pos.x = Sin((angle + _D_0032484C) * (1.0f / 3.0f)) * _D_00324858 * 200.0f;
             m4.pos.y = _D_00324858 * -80.0f;
-            m4.pos.z = 400.0f - _func_00131250((angle + _D_0032484C) * (1.0f / 3.0f)) * _D_00324858 * 200.0f;
+            m4.pos.z = 400.0f - Cos((angle + _D_0032484C) * (1.0f / 3.0f)) * _D_00324858 * 200.0f;
             _func_001105E0(obj->unk_0x2C, &m4, 0);
             if (_D_00324848 == 1) {
                 _func_00110000(obj->unk_0x2C);

@@ -21,7 +21,7 @@
     void func_00110000(SwingNode *);
     void func_00110330(SwingNode *, int);
     bool func_00103130(int);
-    float func_00131250(float);
+    float Cos(float);
     int anim_is_playing(char *);
     float func_000A2310(char *);
     void func_00029CB0(SwingObject *);
@@ -200,7 +200,7 @@
     if (self->bobbing == 1) {
         self->bobTime += D_001E461C;
         float phase = self->bobTime / self->bobPeriod;
-        self->bob = func_00131250((float)fmod(phase, 1.0) * 6.2831855f) * self->bobSize;
+        self->bob = Cos((float)fmod(phase, 1.0) * 6.2831855f) * self->bobSize;
     }
     switch (self->dying) {
     case 3:

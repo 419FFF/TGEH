@@ -503,7 +503,7 @@ void func_00096BB0(int *param_1, int param_2)
 {
   int mesh_alloc(...);
   float func_00131760(void);
-  float func_00131250(float);
+  float Cos(float);
   extern float float_0_0;
   extern float D_001D27EC;
   extern float D_001D27FC;
@@ -537,9 +537,9 @@ void func_00096BB0(int *param_1, int param_2)
   }
   for (i = 0; i < 10; i++) {
     float angle = func_00131760() * D_001D27AC;
-    (*obj)->b[i].x = func_00131250(angle) + func_00131760() * func_00131250(angle);
+    (*obj)->b[i].x = Cos(angle) + func_00131760() * Cos(angle);
     (*obj)->b[i].y = (func_00131760() + float_1_0) * D_001D27F4;
-    (*obj)->b[i].z = func_00131250(angle) + func_00131760() * func_00131250(angle);
+    (*obj)->b[i].z = Cos(angle) + func_00131760() * Cos(angle);
   }
   for (i = 0; i < 5; i++) {
     (*obj)->c[i][0] = func_00131760() * D_001D2C00 + D_001D29D8;

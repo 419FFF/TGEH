@@ -126,10 +126,10 @@ void _func_00112FA0(unsigned int *p, float x)
  extern float float_0_0;
  extern unsigned int _D_0032F734,_D_0032F738,_D_0032F73C,_D_0032F72C;
  extern float _D_0032F740;
- float _func_00131250(float);
+ float Cos(float);
  if ((double)float_0_0 != (double)x) {
   _D_0032F734=p[0]; _D_0032F738=p[1]; _D_0032F73C=p[2];
-  _D_0032F740=_func_00131250(x); _D_0032F72C |= 2;
+  _D_0032F740=Cos(x); _D_0032F72C |= 2;
  } else _D_0032F72C &= 0xfffffffd;
 }
 

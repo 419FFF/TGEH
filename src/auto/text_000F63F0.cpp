@@ -79,7 +79,7 @@ void func_0012F2E0(float *, float *);
 void object_activate(void *);
 void func_000B5860(void);
 float Sin(float);
-float func_00131250(float);
+float Cos(float);
 void func_001307B0(float *, float *, float *, float);
 void func_001308D0(float *, float *);
 void func_001105E0(int, float *, int);
@@ -441,7 +441,7 @@ void _func_000F63F0(void)
             ang = (float)i * 6.2831855f;
             m2[12] = Sin((D_003248E4 - ang) / 3.0f) * D_0032492C * 200.0f;
             m2[13] = 32.0f - D_0032492C * 80.0f;
-            m2[14] = 400.0f - func_00131250((D_003248E4 - ang) / 3.0f) * D_0032492C * 200.0f;
+            m2[14] = 400.0f - Cos((D_003248E4 - ang) / 3.0f) * D_0032492C * 200.0f;
             func_001105E0(D_00324958[i], m2, 0);
             if (D_003248E0 == 1)
                 func_00110000(D_00324958[i]);
@@ -456,7 +456,7 @@ void _func_000F63F0(void)
         func_0012FD80(m2, (-D_003248E4) / 3.0f);
         MatrixScale(m2, D_0032492C);
         m2[12] = Sin((-D_003248E4) / 3.0f) * D_0032492C * 200.0f;
-        m2[13] = 32.0f - func_00131250((-D_003248E4) / 3.0f) * D_0032492C * 200.0f;
+        m2[13] = 32.0f - Cos((-D_003248E4) / 3.0f) * D_0032492C * 200.0f;
         m2[14] = D_0032492C * 100.0f + 220.0f;
         func_001105E0(D_00324948->node, m2, 0);
         func_00088A50(D_00324948->node, D_0032492C, 1);

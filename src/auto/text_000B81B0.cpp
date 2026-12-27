@@ -41,7 +41,7 @@ void totem_update_steam(void)
   void vec3_rotate(float *, char *);
   void vec3_add_to(float *, char *);
   float Sin(float);
-  float func_00131250(float);
+  float Cos(float);
   void func_0012F120(float *);
   void func_0012FCF0(float *, float);
   void func_000F9C00(int, char *);
@@ -91,7 +91,7 @@ void totem_update_steam(void)
           pos[1] = vec[1];
           pos[2] = vec[2];
           pos[0] += Sin(*(float *)(ent + 0x134)) * D_001D8FAC;
-          pos[2] += func_00131250(*(float *)(ent + 0x134)) * D_001D8FAC;
+          pos[2] += Cos(*(float *)(ent + 0x134)) * D_001D8FAC;
           func_0012F120(mat);
           func_0012FCF0(mat, *(float *)(ent + 0x134) + 3.14159274f);
           mat[12] = pos[0];

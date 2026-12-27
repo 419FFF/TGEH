@@ -222,7 +222,7 @@ void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6
   extern unsigned int D_001E4618;
   float func_00131210(int);
   float func_00131760(void);
-  float func_00131250(float);
+  float Cos(float);
   float Sin(float);
   float func_0012EA60(float *);
   void vec3_cross(float *, float *, float *);
@@ -246,7 +246,7 @@ void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6
       b.y = ((V *)p1)->y;
       b.z = ((V *)p1)->z;
       if (*(int *)&b.y == 0x3f800000) {
-        t1 = func_00131250(ang);
+        t1 = Cos(ang);
         a[0] = Sin(ang);
         a[2] = t1;
       } else {

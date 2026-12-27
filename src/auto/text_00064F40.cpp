@@ -52,7 +52,7 @@ void _func_00064F40(void)
   extern int keyframe_target, keyframe_node;
   extern char D_001E3B48[], D_001E3C00[], D_001D5598[], D_002F76B0[];
   int func_001313C0(int);
-  float func_00131250(float);
+  float Cos(float);
   float Sin(float);
   int func_00110330(...);
   int func_0012F120(...);
@@ -102,9 +102,9 @@ void _func_00064F40(void)
     } else {
       keyframe_time += D_001D55C0;
       if (keyframe_time > float_1_0) keyframe_time = 1.0f;
-      float t = (func_00131250((keyframe_time + float_1_0) * D_001D27F0) + float_1_0) * D_001D27EC;
+      float t = (Cos((keyframe_time + float_1_0) * D_001D27F0) + float_1_0) * D_001D27EC;
       D_002F7708 = (D_001E3CA4 - D_001E3BEC) * t + D_001E3BEC;
-      D_002F772C = (func_00131250(keyframe_time * 3.14159265f - D_001D55BC) + float_1_0) * D_001D27EC * D_001D55B8 + D_001E3BE0;
+      D_002F772C = (Cos(keyframe_time * 3.14159265f - D_001D55BC) + float_1_0) * D_001D27EC * D_001D55B8 + D_001E3BE0;
     }
   }
   if (keyframe_state == 3) {

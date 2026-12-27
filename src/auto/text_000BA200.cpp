@@ -118,7 +118,7 @@ void kart_physics_update(int index)
     void func_0012FCF0(MtxBA3A0*, float);
     void func_0012F5B0(Vec3BA3A0*, Vec3BA3A0*, MtxBA3A0*);
     float Sin(float);
-    float func_00131250(float);
+    float Cos(float);
     float func_0012E8C0(Vec3BA3A0*, Vec3BA3A0*);
     float func_0012E940(Vec3BA3A0*);
     float drag;
@@ -205,11 +205,11 @@ void kart_physics_update(int index)
     D_00314338.karts[index].vel.y = 0.0f;
     forward.y = 0.0f;
     forward.x = Sin(D_00314338.karts[index].heading);
-    forward.z = func_00131250(D_00314338.karts[index].heading);
+    forward.z = Cos(D_00314338.karts[index].heading);
     func_0012E8C0(&forward, &D_00314338.karts[index].vel);
     D_00314338.karts[index].heading += D_00314338.karts[index].turn * D_001E461C * 2.0f;
     forward.x = Sin(D_00314338.karts[index].heading);
-    forward.z = func_00131250(D_00314338.karts[index].heading);
+    forward.z = Cos(D_00314338.karts[index].heading);
     dir.x = D_00314338.karts[index].vel.x;
     dir.z = D_00314338.karts[index].vel.z;
     dir.y = 0.0f;

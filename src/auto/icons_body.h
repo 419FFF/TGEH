@@ -1,7 +1,7 @@
     extern int D_002EAEF0;
     extern float D_002EAF00[];
     extern char D_001D27BC[];
-    float func_00131250(float);
+    float Cos(float);
     float Sin(float);
     int func_00103210(void *);
     void sound_play(int, int);
@@ -32,10 +32,10 @@
             D_002EAE68 = D_002EAF6C->y;
             D_002EAEB0 = D_002EAF70->x;
             D_002EAE74 = D_002EAF70->y;
-            D_002EAEBC = func_00131250(3.4906557f) * 80.0f + 320.0f;
-            D_002EAE90 = func_00131250(1.9198606f) * 80.0f + 320.0f;
-            D_002EAEB8 = func_00131250(5.061451f) * 80.0f + 320.0f;
-            D_002EAE80 = func_00131250(0.34906557f) * 80.0f + 320.0f;
+            D_002EAEBC = Cos(3.4906557f) * 80.0f + 320.0f;
+            D_002EAE90 = Cos(1.9198606f) * 80.0f + 320.0f;
+            D_002EAEB8 = Cos(5.061451f) * 80.0f + 320.0f;
+            D_002EAE80 = Cos(0.34906557f) * 80.0f + 320.0f;
             D_002EAEC4 = 240.0f;
             D_002EAE98 = 240.0f;
             D_002EAE7C = 240.0f;
@@ -53,7 +53,7 @@
         if (D_002EAEA8 >= 1.0f)
             D_002EAEA8 = 1.0f;
         func_00011000(dt);
-        k = (func_00131250((D_002EAEA8 + 1.0f) * 3.14159f) + 1.0f) * 0.5f;
+        k = (Cos((D_002EAEA8 + 1.0f) * 3.14159f) + 1.0f) * 0.5f;
         D_002EAF64->x = (D_002EAEBC - D_002EAEA0) * k + D_002EAEA0;
         D_002EAF64->y = (D_002EAEC4 - D_002EAE88) * k + D_002EAE88;
         D_002EAE8C = (D_002EAE70 - D_002EAF60) * k + D_002EAF60;
@@ -88,10 +88,10 @@
             D_002EAEA8 = 1.0f;
         func_00011000(dt);
         D_002EAE9C = D_002EAEA8 * D_002EAEA8 * -6.28318f;
-        D_002EAF64->x = func_00131250(D_002EAE9C + 3.4906557f) * 80.0f + 320.0f;
-        D_002EAF68->x = func_00131250(D_002EAE9C + 1.9198606f) * 80.0f + 320.0f;
-        D_002EAF6C->x = func_00131250(D_002EAE9C + 5.061451f) * 80.0f + 320.0f;
-        D_002EAF70->x = func_00131250(D_002EAE9C + 0.34906557f) * 80.0f + 320.0f;
+        D_002EAF64->x = Cos(D_002EAE9C + 3.4906557f) * 80.0f + 320.0f;
+        D_002EAF68->x = Cos(D_002EAE9C + 1.9198606f) * 80.0f + 320.0f;
+        D_002EAF6C->x = Cos(D_002EAE9C + 5.061451f) * 80.0f + 320.0f;
+        D_002EAF70->x = Cos(D_002EAE9C + 0.34906557f) * 80.0f + 320.0f;
         D_002EAF64->y = 240.0f;
         D_002EAF68->y = 240.0f;
         D_002EAF6C->y = 240.0f;
@@ -124,16 +124,16 @@
         D_002EAE9C += dt * 6.0f;
         if (D_002EAE9C > 1.0f)
             D_002EAE9C -= 1.0f;
-        k = (func_00131250((D_002EAEA8 + 1.0f) * 3.14159f) + 1.0f) * 0.5f;
+        k = (Cos((D_002EAEA8 + 1.0f) * 3.14159f) + 1.0f) * 0.5f;
         D_002EAEC0 = (D_002EAF74->x - 320.0f) * k + 320.0f;
         ICON_Y = (D_002EAF74->y - 240.0f) * k + 240.0f;
-        D_002EAF64->x = func_00131250(D_002EAE9C + 3.4906557f) * (1.0f - D_002EAEA8) * 80.0f + D_002EAEC0;
-        D_002EAF68->x = func_00131250(D_002EAE9C + 1.9198606f) * (1.0f - D_002EAEA8) * 80.0f + D_002EAEC0;
-        D_002EAF6C->x = func_00131250(D_002EAE9C + 5.061451f) * (1.0f - D_002EAEA8) * 80.0f + D_002EAEC0;
+        D_002EAF64->x = Cos(D_002EAE9C + 3.4906557f) * (1.0f - D_002EAEA8) * 80.0f + D_002EAEC0;
+        D_002EAF68->x = Cos(D_002EAE9C + 1.9198606f) * (1.0f - D_002EAEA8) * 80.0f + D_002EAEC0;
+        D_002EAF6C->x = Cos(D_002EAE9C + 5.061451f) * (1.0f - D_002EAEA8) * 80.0f + D_002EAEC0;
 #ifdef SLIDE_WINDOW
         SLIDE_WINDOW
 #endif
-        D_002EAF70->x = func_00131250(D_002EAE9C + 0.34906557f) * (1.0f - D_002EAEA8) * 80.0f + D_002EAEC0;
+        D_002EAF70->x = Cos(D_002EAE9C + 0.34906557f) * (1.0f - D_002EAEA8) * 80.0f + D_002EAEC0;
         MOVE_ICONS
         D_002EAED0 = Sin(D_002EAE9C + 1.9198606f) * (1.0f - D_002EAEA8) * 100.0f + 1000.0f;
         D_002EAE94 = Sin(D_002EAE9C + 5.061451f) * (1.0f - D_002EAEA8) * 100.0f + 1000.0f;

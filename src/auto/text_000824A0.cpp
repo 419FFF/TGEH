@@ -42,7 +42,7 @@ void func_000824C0(int p)
 
 void func_00082570(int *p,unsigned q) {
  int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
- float func_00131760(void); float Sin(float);float func_00131250(float);
+ float func_00131760(void); float Sin(float);float Cos(float);
  extern float float_0_1,D_001D4270,float_1_0,D_001D3F88,D_001D2A14;
  *p=mesh_alloc(20,20,1,10,4);
  float angle; volatile float row=0; int i=0;unsigned offset=0;
@@ -52,7 +52,7 @@ void func_00082570(int *p,unsigned q) {
  float trig=Sin(angle);
  *(float*)(*(int*)(*p+4)+offset)=func_00131760()*trig*radius;
  *(unsigned*)(*(int*)(*p+4)+offset+4)=0x40a00000;
- trig=func_00131250(angle);
+ trig=Cos(angle);
  *(float*)(*(int*)(*p+4)+offset+8)=func_00131760()*trig*radius;
  if(++i==10){row+=float_1_0;i=0;}
  offset+=12;
@@ -64,7 +64,7 @@ void func_00082570(int *p,unsigned q) {
  radius=(func_00131760()*D_001D29D8+D_001D2C00)*D_001D31C8;
  *(float*)(*(int*)(*p+12)+offset)=Sin(angle)*radius;
  *(unsigned*)(*(int*)(*p+12)+offset+4)=0x3f800000;
- *(float*)(*(int*)(*p+12)+offset+8)=func_00131250(angle)*radius;
+ *(float*)(*(int*)(*p+12)+offset+8)=Cos(angle)*radius;
  if(++i==10)i=0;
  offset+=12;
  }while(offset<240);

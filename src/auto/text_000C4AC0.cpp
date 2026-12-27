@@ -15,7 +15,7 @@ extern float D_001D31D0, D_001D54DC, D_001D9CEC, D_00314FC4, D_00314FC8, float_0
 extern unsigned char D_0031151C, D_00315C90;
 extern int D_003159A0, D_00314FBC, D_00307D08, D_00313B34, D_00313AD0, D_00316030, D_00316034, D_00316038, D_0031603C, D_00316040, D_00316044, D_00314FE8;
 extern char D_00315C80;
-float func_00131250(float);
+float Cos(float);
 float Sin(float);
 float func_00131610(float, float);
 void func_001100D0(int, float *);
@@ -43,8 +43,8 @@ void stargate_animate(void)
 
   *(int *)&D_00314FC0 = *(int *)&D_00314FB4;
   if (D_0031151C == 0) {
-    D_00314FEC = ((long double)func_00131250(D_001D2A2C * (long double)D_00314F04) + float_1_0) * D_001D27EC;
-    D_00314FF0 = ((long double)func_00131250(D_001D27D4 * (long double)D_00314F04) + float_1_0) * D_001D27EC;
+    D_00314FEC = ((long double)Cos(D_001D2A2C * (long double)D_00314F04) + float_1_0) * D_001D27EC;
+    D_00314FF0 = ((long double)Cos(D_001D27D4 * (long double)D_00314F04) + float_1_0) * D_001D27EC;
     goto draw;
   }
   if (D_003159A0 > 0) D_003159A0--;
@@ -57,10 +57,10 @@ void stargate_animate(void)
   } else if (D_003159A0 > 25) {
     t = (75.0f - D_003159A0) * D_001D2BB4;
     u = t * 6.2831855f;
-    D_00314FEC = (func_00131250(u) + D_001D31D0) * 0.125f;
-    D_00314FF0 = (func_00131250(u) + D_001D31D0) * 0.125f;
+    D_00314FEC = (Cos(u) + D_001D31D0) * 0.125f;
+    D_00314FF0 = (Cos(u) + D_001D31D0) * 0.125f;
     D_00314FB4 = Sin(t * 25.132742f) * (1.0f - t) * D_001D2BB4 + D_00314FC4;
-    D_00314FB8 = D_00314FC8 - (1.0f - func_00131250(u)) * float_0_1;
+    D_00314FB8 = D_00314FC8 - (1.0f - Cos(u)) * float_0_1;
     D_00314F9C = Sin(u) * D_00315FA4 * D_001D28C0;
     D_00314FA0 = D_00315FA4 * t * 6.2831855f;
     D_00314FA4 = Sin(u) * D_00315FA4 * D_001D28C0;

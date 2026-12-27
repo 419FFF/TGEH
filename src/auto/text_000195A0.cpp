@@ -14,7 +14,7 @@ void _func_000195A0(int param_1)
     int func_00103210(char *);
     void func_00103990(int, int);
     unsigned int func_00131310();
-    float func_00131250(float);
+    float Cos(float);
     void func_0012F120(float *);
     void func_0012FD80(float *, float);
     void func_0012FCF0(float *, float);
@@ -103,7 +103,7 @@ void _func_000195A0(int param_1)
             s->start = g_game_time;
             s->state = 2;
         }
-        sway = (1.0f - func_00131250(t * 3.14159265f)) * 0.5f;
+        sway = (1.0f - Cos(t * 3.14159265f)) * 0.5f;
         break;
     case 2:
         if (s->duration + s->start < g_game_time) {
@@ -117,7 +117,7 @@ void _func_000195A0(int param_1)
                 s->start = g_game_time;
             }
         }
-        sway = func_00131250(t * 3.14159265f);
+        sway = Cos(t * 3.14159265f);
         break;
     case 3:
         if (s->duration + s->start < g_game_time) {
@@ -125,7 +125,7 @@ void _func_000195A0(int param_1)
             s->start = g_game_time;
             s->state = 5;
         }
-        sway = (func_00131250(t * 3.14159265f) + 1.0f) * -0.5f;
+        sway = (Cos(t * 3.14159265f) + 1.0f) * -0.5f;
         break;
     case 4:
         if (s->duration + s->start < g_game_time) {
@@ -133,7 +133,7 @@ void _func_000195A0(int param_1)
             s->duration = s->swayTime;
             s->start = g_game_time;
         }
-        sway = -func_00131250(t * 3.14159265f);
+        sway = -Cos(t * 3.14159265f);
         break;
     case 5:
         if (s->duration + s->start < g_game_time) {
@@ -141,7 +141,7 @@ void _func_000195A0(int param_1)
             s->start = g_game_time;
             s->state = 6;
         }
-        twist = (1.0f - func_00131250(t * 3.14159265f)) * 0.5f;
+        twist = (1.0f - Cos(t * 3.14159265f)) * 0.5f;
         break;
     case 6:
         if (s->duration + s->start < g_game_time) {
@@ -155,7 +155,7 @@ void _func_000195A0(int param_1)
                 s->state = 7;
             }
         }
-        twist = func_00131250(t * 3.14159265f);
+        twist = Cos(t * 3.14159265f);
         break;
     case 7:
         if (s->duration + s->start < g_game_time) {
@@ -163,7 +163,7 @@ void _func_000195A0(int param_1)
             s->start = g_game_time;
             s->state = 1;
         }
-        twist = (func_00131250(t * 3.14159265f) + 1.0f) * -0.5f;
+        twist = (Cos(t * 3.14159265f) + 1.0f) * -0.5f;
         break;
     case 8:
         if (s->duration + s->start < g_game_time) {
@@ -171,7 +171,7 @@ void _func_000195A0(int param_1)
             s->start = g_game_time;
             s->state = 6;
         }
-        twist = -func_00131250(t * 3.14159265f);
+        twist = -Cos(t * 3.14159265f);
         break;
     }
 

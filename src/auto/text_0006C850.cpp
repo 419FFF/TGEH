@@ -98,7 +98,7 @@ char func_00069C00(void *, void *, int, void *);
 char func_00069AC0(void *, void *, int, void *);
 char func_00069E60(void *, void *, int, void *, bool);
 char func_00069D30(void *, void *, int, void *);
-float func_00131250(float);
+float Cos(float);
 void func_00112FA0(void *, float);
 void func_00110060(int, void *);
 void func_000660C0(int, void *, void *, void *, int);
@@ -149,7 +149,7 @@ void func_0006C850(uint *param_1, int *param_2)
   char func_00069AC0(void *, void *, int, void *);
   char func_00069E60(void *, void *, int, void *, bool);
   char func_00069D30(void *, void *, int, void *);
-  float func_00131250(float);
+  float Cos(float);
   void func_00112FA0(void *, float);
   void func_00110060(int, void *);
   void func_000660C0(int, void *, void *, void *, int);
@@ -263,7 +263,7 @@ void func_0006C850(uint *param_1, int *param_2)
         func_000459C0((float (*)[4]) g.tm, n);
         float ny = n[1];
         float slope = (param_1[0] & 0x20) ? (o[0x50]) : (D_002F82F4);
-        if ((param_1[0] & 0x200) || (func_00131250(slope) < ny))
+        if ((param_1[0] & 0x200) || (Cos(slope) < ny))
         {
           memcpy(param_1 + 0x2a, g.tm, 0x40);
           param_1[0x3b] = g.tri;

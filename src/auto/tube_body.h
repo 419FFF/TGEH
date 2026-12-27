@@ -66,7 +66,7 @@
     float func_0012EA60(float *);
     void func_001378E0(int, int);
     float Sin(float);
-    float func_00131250(float);
+    float Cos(float);
     void flush_vertex(void);
     void draw_quad(int);
     void func_00137A90(float, float);
@@ -127,9 +127,9 @@
         A0 = i * (t1 - t0) / n + t0;
         A1 = (i + 1) * (t1 - t0) / n + t0;
         S0 = Sin(A0);
-        C0 = func_00131250(A0);
+        C0 = Cos(A0);
         S1 = Sin(A1);
-        C1 = func_00131250(A1);
+        C1 = Cos(A1);
         P0[0] = side[0] * S0 + C0 * up[0];
         P0[1] = side[1] * S0 + C0 * up[1];
         P0[2] = side[2] * S0 + C0 * up[2];

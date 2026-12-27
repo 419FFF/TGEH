@@ -30,7 +30,7 @@ static __forceinline bool launch_when_close(void)
   extern float D_00323E94, D_00323E98;
   extern int D_00323E8C, D_00323E88, D_00323EAC;
   void func_00110060(int, float *);
-  float func_00131250(float);
+  float Cos(float);
   float Sin(float);
   __declspec(align(16)) float m[16];
   float n[16];
@@ -43,7 +43,7 @@ static __forceinline bool launch_when_close(void)
     d *= 0.01f;
     d *= 1.3089969f;
     speed = random_from(5000.0f, 2500.0f);
-    D_00323E94 = func_00131250(d) * speed;
+    D_00323E94 = Cos(d) * speed;
     speed = random_from(2000.0f, 1000.0f);
     D_00323E98 = Sin(d) * speed;
     return true;

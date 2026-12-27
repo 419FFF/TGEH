@@ -313,7 +313,7 @@ void _func_00051170(int arg0, int *s)
   extern int D_001D514C;
   extern volatile float D_001E461C;
   extern int _func_0009C7A0(...);
-  extern float _func_00131250(float);
+  extern float Cos(float);
   float angle;
   unsigned int *p;
   float f;
@@ -325,7 +325,7 @@ void _func_00051170(int arg0, int *s)
     angle = (*v) * 0.0174532942f;
   else
     angle = 1.0471977f;
-  *((float *) (((char *) s) + 0x17c)) = _func_00131250(angle);
+  *((float *) (((char *) s) + 0x17c)) = Cos(angle);
   *((float *) (((char *) s) + 0x180)) = angle;
   p = (unsigned int *) s[6];
   f = ((float) (p[1] - p[0])) / ((float *) p)[2];

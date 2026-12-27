@@ -904,7 +904,7 @@ void func_0008F200(int obj, int arg)
   int func_00110060(...);
   float func_00131760(void);
   float Sin(float);
-  float func_00131250(float);
+  float Cos(float);
   int new_var;
   char func_00069E60(...);
   int func_0008F120(...);
@@ -920,7 +920,7 @@ void func_0008F200(int obj, int arg)
     from[0] = ((func_00131760() * _D_001D2B98) * s) + m[12];
     from[1] = m[13] + 300.0f;
     new_var = 2;
-    float c = func_00131250(ang);
+    float c = Cos(ang);
     from[new_var] = ((func_00131760() * _D_001D2B98) * c) + m[14];
     to[0] = from[0];
     to[1] = from[1] - _D_001D42A0;

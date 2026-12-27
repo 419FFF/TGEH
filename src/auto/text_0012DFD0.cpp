@@ -1297,13 +1297,13 @@ void _func_001309B0(float *m, float *a, float *b)
 
 void func_00130AC0(float *m, float *axis, float *pivot, float angle)
 {
-  float func_00131250(float);
+  float Cos(float);
   float Sin(float);
   float Vec3Normalize(float *, float *);
   void func_00011CB0(float *, float *);
   void MatrixScale(float *, float);
   void __stdcall func_0010F29B(float *, float *, float *);
-  float c = func_00131250(angle);
+  float c = Cos(angle);
   float s = Sin(angle);
   float n[3];
   __declspec(align(16)) float t[4][4];

@@ -192,7 +192,7 @@ extern char D_00314F08[];
 void func_000C6A00(void)
 {
     extern float D_001E461C;
-    float func_001312C0(float, float), Sin(float), func_00131250(float);
+    float func_001312C0(float, float), Sin(float), Cos(float);
     double func_00131760(void);
     int func_0012F120(void *), func_0012FE20(void *, float, float, float), func_001105E0(int, void *, int), func_0012F910(void *, float), func_00088A50(int, float, int), func_000C44A0(int, int, int);
     int i;
@@ -205,7 +205,7 @@ void func_000C6A00(void)
 
             if (((PieceGame *)D_00314F08)->pieces[i].spiral) {
                 ((PieceGame *)D_00314F08)->pieces[i].x = Sin(((PieceGame *)D_00314F08)->pieces[i].speed * ((PieceGame *)D_00314F08)->pieces[i].phase) * radius;
-                ((PieceGame *)D_00314F08)->pieces[i].y = func_00131250(((PieceGame *)D_00314F08)->pieces[i].speed * ((PieceGame *)D_00314F08)->pieces[i].phase) * radius + 5000.0f;
+                ((PieceGame *)D_00314F08)->pieces[i].y = Cos(((PieceGame *)D_00314F08)->pieces[i].speed * ((PieceGame *)D_00314F08)->pieces[i].phase) * radius + 5000.0f;
                 ((PieceGame *)D_00314F08)->pieces[i].z -= D_001E461C * 2000.0f;
             } else {
                 ((PieceGame *)D_00314F08)->pieces[i].x += (((PieceGame *)D_00314F08)->x - ((PieceGame *)D_00314F08)->pieces[i].x) * 0.07f;

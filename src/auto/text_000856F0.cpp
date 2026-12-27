@@ -344,7 +344,7 @@ void func_000862D0(void)
   extern int D_002FDDCC;
   int func_001313C0(float);
   float Sin(float);
-  float func_00131250(float);
+  float Cos(float);
   float dt;
   float a;
   if (D_001E3F94 >= 0.0f) {
@@ -365,6 +365,6 @@ void func_000862D0(void)
   }
   a = D_002FDDC8;
   D_002FDDD0 = Sin(D_002FDDC8 * 6.2831855f) * 0.5f;
-  D_002FDDD4 = func_00131250(a * 6.2831855f) * 0.5f;
+  D_002FDDD4 = Cos(a * 6.2831855f) * 0.5f;
 }
 

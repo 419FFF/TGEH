@@ -130,7 +130,7 @@ void func_000A31E0();
 void end_vertex_batch();
 void func_00084390();
 float Sin(float);
-float func_00131250(float);
+float Cos(float);
 void __stdcall func_0014E4A0(int,int,int,int,float,int);
 
 /* Turns an icon: a third of a turn each second. */
@@ -762,11 +762,11 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             WEDGE_VERTEX(0, 0)
             angle = D_001D2A10 * ((float)i * 6.0f);
             x = Sin(angle);
-            y = func_00131250(angle);
+            y = Cos(angle);
             WEDGE_VERTEX(x * 20.0f, y * 20.0f)
             angle = D_001D2A10 * ((float)(i + 1) * 6.0f);
             x = Sin(angle);
-            y = func_00131250(angle);
+            y = Cos(angle);
             WEDGE_VERTEX(x * 20.0f, y * 20.0f)
 
         }
