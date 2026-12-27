@@ -101,6 +101,9 @@ extern char D_001D29C7;
 int list_push_front(...);
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
+// Returns the cached model entry for name, loading it first if it isn't cached yet. Each cached
+// model keeps a reference count (+0x2c) and count meshes at +0x30, 0x40 bytes apart, loaded from
+// models/<name>/<name>.mdl.
 int func_00029F00(char *name, unsigned short count)
 {
   struct LoadParams { int mesh; char type; int anim; int *skin; char shared; char keep; };
