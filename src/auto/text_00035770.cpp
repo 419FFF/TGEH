@@ -170,7 +170,7 @@ void func_00035770(char *a, char *p)
         G[1] = 0.0f;
         G[2] = 1.0f;
         vec3_rotate_axis(R, G, F, r);
-        if (func_0012E8C0(R, (float *)(p + 0x30)) < 0.0f)
+        if (func_0012E8C0(R, (float *)(p + 0x30)) < 0.949999988f)
             r += 3.14159298f;
         *(float *)(p + 0x358) = 0.0f;
         *(float *)(p + 0x35c) = r;

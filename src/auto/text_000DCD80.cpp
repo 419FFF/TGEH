@@ -316,7 +316,7 @@ void func_000DD510(void)
   void func_000A2780(int, int, float);
   if (D_003080AC != 2)
   {
-    func_000A2780(0x39, 1, ((0.0f < D_001D27B8) ? (D_001D27B8) : (0.0f)) / D_0031E9C4);
+    func_000A2780(0x39, 1, ((D_0031E9C0 < D_001D27B8) ? (D_001D27B8) : (D_0031E9C0)) / D_0031E9C4);
   }
 }
 

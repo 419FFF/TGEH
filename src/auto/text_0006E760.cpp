@@ -218,8 +218,8 @@ void func_0006ED30(unsigned int angle_index, float *rect_min, float *rect_max, i
   rot = D_001E3CD4 * half_h;
   rot *= D_001D28E0;
   cy = rot * D_002FA028[(angle_index * 3) & 7] + (half_h + rect_min[1]);
-  cx += (!(angle_index & 1) ? 0.0f : 1.0f) * D_002FA050;
-  cy += (!(angle_index & 2) ? 0.0f : 1.0f) * D_002FA050;
+  cx += (!(angle_index & 1) ? -1.0f : 1.0f) * D_002FA050;
+  cy += (!(angle_index & 2) ? -1.0f : 1.0f) * D_002FA050;
   corners[0][0] = cx - half_w; corners[0][1] = cy - half_h;
   corners[1][0] = cx - half_w; corners[1][1] = cy + half_h;
   corners[2][0] = cx + half_w; corners[2][1] = cy + half_h;

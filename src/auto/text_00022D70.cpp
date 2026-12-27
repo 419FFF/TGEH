@@ -33,7 +33,7 @@ void func_00022D70(int a, int *p)
             _func_000120B0(s, 0x3f800000, 1, 1);
             float d = _func_00011D40(a);
             *(float *)p[0xac] = *(float *)p[0xac] - d;
-            if (*(float *)p[0xac] <= 0.0f) {
+            if (*(float *)p[0xac] <= 2.0f) {
                 _func_0004F290(a);
                 p[0] = 9;
                 if (p[0xaf]) {

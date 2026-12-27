@@ -65,7 +65,7 @@ float _func_00100C80(void) {
     extern volatile float float_0_0;
     extern volatile float D_00324D14;
     if (D_001E5EC8 == 0) goto other;
-    return 0.0f;
+    return D_00324D14;
 other:
     return D_001D27B8;
 }
@@ -90,7 +90,7 @@ float _func_00100CF0(void) {
     extern volatile float float_0_0;
     extern volatile float D_00324D18;
     if (D_001E5EC8 == 0) goto other;
-    return 0.0f;
+    return D_00324D18;
 other:
     return D_001D27B8;
 }
@@ -116,7 +116,7 @@ float _func_00100D60(void) {
     extern volatile float float_0_0;
     extern volatile float D_00324D20;
     if (D_001E5EC8 == 0) goto other;
-    return 0.0f;
+    return D_00324D20;
 other:
     return D_001D27B8;
 }
