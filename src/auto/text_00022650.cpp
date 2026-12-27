@@ -67,6 +67,9 @@ void _func_00022680(float *out, float *src, float *axis, float angle)
 void func_00022780(int a,int b,int c,int d){int func_00022680(...);int vec3_cross(...);float func_0012EA60(...);int vec3_sub(...);int vec3_add(...);char tmp[12];func_00022680(a,a,c,d);func_00022680(a+16,a+16,c,d);vec3_cross(a+32,a,a+16);(void)func_0012EA60(a+32);vec3_sub(tmp,a+48,b);func_00022680(tmp,tmp,c,d);vec3_add(a+48,tmp,b);}
 
 #pragma optimize("y", on)
+// Sets up a monkey when it spawns: allocates its 0x300-byte state block, stores it at
+// +0x110, and fills in its pose, its sound effects, its timer and its properties from
+// the level data.
 void Monkey_InitState(int a)
 {
   __m128 dummy = _mm_setzero_ps();
@@ -74,10 +77,10 @@ void Monkey_InitState(int a)
   char m2[64];
   int i;
   int *clip = (int *) (a + 0x130);
-  int *p = (int *) _func_00116A90(0x300, 1, 1);
-  *((int **) (a + 0x110)) = p;
-  memset(p, 0, 0x300);
-  _func_0004FA80(a, p + 1);
+  int *state = (int *) _func_00116A90(0x300, 1, 1);
+  *((int **) (a + 0x110)) = state;
+  memset(state, 0, 0x300);
+  _func_0004FA80(a, state + 1);
   *((int *) (a + 0x17c)) = 0;
   *((int *) (a + 0x180)) = 0x3f800000;
   *((int *) (a + 0x184)) = 0x3f800000;
@@ -88,9 +91,9 @@ void Monkey_InitState(int a)
   *((int *) (a + 0x198)) = 0x3f800000;
   *((int *) (a + 0x19c)) = 0x3f800000;
   *((int *) (a + 0x1a0)) = 0x3f800000;
-  *p = 0;
-  p[27] = _func_00048720(_D_00307D10, ((int) (((double) (*((float *) (clip + 1)))) / (*((float *) (clip[0] + 0x74))))) << 1, clip[0], a);
-  p[0xab] = object_get_property(a, &_D_001D33EC, 1);
+  *state = 0;
+  state[27] = _func_00048720(_D_00307D10, ((int) (((double) (*((float *) (clip + 1)))) / (*((float *) (clip[0] + 0x74))))) << 1, clip[0], a);
+  state[0xab] = object_get_property(a, &_D_001D33EC, 1);
   if (!_D_002EB5D8)
   {
     for (unsigned int n = 0; n < _D_003104B4; ++n)
@@ -106,37 +109,37 @@ void Monkey_InitState(int a)
     }
   }
   ++_D_002EB5E0;
-  _func_00110060(*((int *) (a + 0x2c)), p + 0x98);
-  float f = _func_00047510(p[0xa0], p[0xa2]);
-  *((float *) (p + 0xb6)) = f;
-  *((float *) (p + 0xb7)) = f;
+  _func_00110060(*((int *) (a + 0x2c)), state + 0x98);
+  float f = _func_00047510(state[0xa0], state[0xa2]);
+  *((float *) (state + 0xb6)) = f;
+  *((float *) (state + 0xb7)) = f;
   int *v = (int *) object_get_property(a, &_D_001D33D0, 1);
   anim_play(a + 100, 1, v[1], v[1], v[2], 0);
   _func_00115170(*((int *) (a + 0x98)), 0, m1);
   v = (int *) object_get_property(a, &_D_001D33BC, 1);
   anim_play(a + 100, 1, v[0], v[1], v[2], 0);
   _func_00115170(*((int *) (a + 0x98)), 0, m2);
-  vec3_sub(p + 0xa8, m2 + 48, m1 + 48);
+  vec3_sub(state + 0xa8, m2 + 48, m1 + 48);
   v = ((int *) _func_0009CC90(a, &_D_001D33A4)) + 21;
-  p[28] = v[0];
-  p[29] = v[1];
-  p[30] = v[2];
+  state[28] = v[0];
+  state[29] = v[1];
+  state[30] = v[2];
   v = (int *) object_get_property(a, &_D_001D338C, 0);
   if (v)
   {
-    p[28] = v[0];
-    p[29] = v[1];
-    p[30] = v[2];
+    state[28] = v[0];
+    state[29] = v[1];
+    state[30] = v[2];
   }
   memcpy((void *) (a + 0xa0), (void *) _func_0009CC90(a, &_D_001D337C), 0x70);
   float *q = (float *) object_get_property(a, &_D_001D2878, 0);
   if (q)
   {
-    *(((unsigned char *) p) + 0x2f5) = (unsigned int) *q;
+    *(((unsigned char *) state) + 0x2f5) = (unsigned int) *q;
   }
   else
   {
-    *(((char *) p) + 0x2f5) = 1;
+    *(((char *) state) + 0x2f5) = 1;
   }
   q = (float *) object_get_property(a, &_D_001D3370, 0);
   if (q)
@@ -144,33 +147,33 @@ void Monkey_InitState(int a)
     switch ((unsigned int) *q)
     {
       case 2:
-        *p = 13;
+        *state = 13;
         break;
       case 3:
-        *p = 15;
+        *state = 15;
         break;
       default:
-        *p = 0;
+        *state = 0;
     }
   }
   char name[] = "MonkeyFX0";
   for (i = 0; i < 3; ++i)
   {
     name[8] = ((char) i) + '1';
-    p[0xb0 + i] = sound_find(a, name);
+    state[0xb0 + i] = sound_find(a, name);
   }
-  *((float *) (p + 0xbc)) = (_func_0009A8A0() + 1.0f) * 10.0f;
+  *((float *) (state + 0xbc)) = (_func_0009A8A0() + 1.0f) * 10.0f;
   v = (int *) object_get_property(a, &_D_001D28FC, 3);
-  p[0xac] = (int) v;
+  state[0xac] = (int) v;
   *v = 0x40400000;
   _func_00045A60(a);
-  p[0xad] = _func_000A1BB0(a, &_D_001D3358);
-  p[0xae] = _func_000A1BB0(a, &_D_001D3350);
+  state[0xad] = _func_000A1BB0(a, &_D_001D3358);
+  state[0xae] = _func_000A1BB0(a, &_D_001D3350);
   _func_00131990(&_D_001D29C7);
   v = (int *) object_get_property(a, &_D_001D3344, 0);
   if (v)
   {
-    p[0xb4] = *v;
+    state[0xb4] = *v;
   }
 }
 #pragma optimize("", on)
