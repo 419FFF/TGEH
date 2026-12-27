@@ -129,7 +129,7 @@ extern float func_0012EA60(float *);
 extern float fabs_f(float);
 extern float func_00131260(float);
 #pragma optimize("a", off)
-void func_00131060(float *p1, float *p2, float *out)
+void axis_angle_from_vectors(float *p1, float *p2, float *out)
 {
     float func_0012EA60(float *); float fabs_f(float); float func_00131260(float); void func_00130DD0(float *, float *, float *, float);
     float d[3], c[3];

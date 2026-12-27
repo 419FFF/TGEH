@@ -389,11 +389,11 @@ void __cdecl _func_00047DA0(int *out, int *list, int a2, int a3, int a4, int d)
 
 void __cdecl _func_00047E40(float *src, float *dst, float limit)
 {
-    int _func_00131060(...);
+    int axis_angle_from_vectors(...);
     int _func_00130DD0(float *, float *, float *, float);
     float out[3], local[4];
 
-    _func_00131060(src, dst, local);
+    axis_angle_from_vectors(src, dst, local);
     if (local[3]) {
         if (local[3] > 0.0f) {
             if (local[3] > limit) {
