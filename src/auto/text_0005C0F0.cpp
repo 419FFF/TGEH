@@ -328,7 +328,7 @@ void func_0005C800()
     void func_000C17C0(), func_000C1B00(), func_000AA380(), func_0002DF20(int), func_00063320();
     void func_0005C780(), func_000617A0(), func_00061810();
     void func_000E61A0(), camera_update(int), func_00063C70(), func_00061E90(), func_000620E0();
-    void func_00061EF0(), func_00062100(), func_00062B10(), func_00061130(), func_000BBAD0();
+    void func_00061EF0(), func_00062100(), camera_aim_update(), func_00061130(), func_000BBAD0();
     void func_000CA9E0(), func_000C1BD0(), func_000C1570(), func_00063810();
 
     if (!D_002EED14) {
@@ -466,7 +466,7 @@ void func_0005C800()
             func_00062100();
             break;
         case 4:
-            func_00062B10();
+            camera_aim_update();
             break;
         case 6:
             func_00061130();

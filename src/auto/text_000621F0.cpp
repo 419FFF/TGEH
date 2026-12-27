@@ -317,7 +317,7 @@ undefined1 func_00062AB0(undefined4 param_1, undefined4 param_2, undefined4 para
 }
 
 #pragma optimize("y", on)
-void func_00062B10()
+void camera_aim_update()
 {
     extern float g_game_time, D_002EF4C4, D_001D2A14, D_001D2808;
     extern float D_002EF4D0, D_002EF4D4, D_001D2800, D_001D27D0;
