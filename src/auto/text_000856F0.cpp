@@ -162,45 +162,49 @@ offset=0;do{
  func_0011CDF0(gfx);func_0011CE20(gfx,0);func_0011CE10(gfx,0x3f000000);func_0011CE30(gfx,0x42200000,0x42200000);func_0011CE50(gfx,0xc0400000,0xc0400000,0xc0400000,0xc0000000);func_0011CF30(gfx,0x41400000,0x41400000);func_0011CFC0(gfx,0x42480000);
 }
 
-void func_00085BF0(int p)
+// Updates a particle system for one frame: copies the anchor position into the
+// model's first transform, ends a burst once every particle has died (detaching
+// it from its parent), applies gravity to the particles' vertical velocity, and
+// re-rolls the 15 spark points around the spread vector.
+void func_00085BF0(int system)
 {
   float func_00131760(void);
   int func_00110420(...);
   int func_00110480(...);
   int i;
-  int *new_var;
-  (*((float **) ((*((int *) ((*((int *) (p + 0x50))) + 0x2c))) + 4)))[0] = ((float *) D_002FDDB0)[0];
-  (*((float **) ((*((int *) ((*((int *) (p + 0x50))) + 0x2c))) + 4)))[1] = ((float *) D_002FDDB0)[1];
-  (*((float **) ((*((int *) ((*((int *) (p + 0x50))) + 0x2c))) + 4)))[2] = ((float *) D_002FDDB0)[2];
-  new_var = (int *) (D_002FDDAC + 0xe0);
+  int *handle;
+  (*((float **) ((*((int *) ((*((int *) (system + 0x50))) + 0x2c))) + 4)))[0] = ((float *) D_002FDDB0)[0];
+  (*((float **) ((*((int *) ((*((int *) (system + 0x50))) + 0x2c))) + 4)))[1] = ((float *) D_002FDDB0)[1];
+  (*((float **) ((*((int *) ((*((int *) (system + 0x50))) + 0x2c))) + 4)))[2] = ((float *) D_002FDDB0)[2];
+  handle = (int *) (D_002FDDAC + 0xe0);
   if (D_002FDD9C)
   {
-    for (i = 0; i < (*((int *) (p + 0x15c))); i++)
+    for (i = 0; i < (*((int *) (system + 0x15c))); i++)
     {
-      if ((*((float *) (((*((int *) (p + 0x160))) + (i * 0x58)) + 0x20))) != 0.0f)
+      if ((*((float *) (((*((int *) (system + 0x160))) + (i * 0x58)) + 0x20))) != 0.0f)
       {
         break;
       }
     }
 
-    if (i == (*((int *) (p + 0x15c))))
+    if (i == (*((int *) (system + 0x15c))))
     {
       D_002FDD9C = 0;
       D_002FDD98 = 0;
-      func_00110420(*new_var, D_002FDDA0);
+      func_00110420(*handle, D_002FDDA0);
       func_00110480(D_0030809C, D_002FDDA0, 8);
     }
   }
-  for (i = 0; i < (*((int *) (p + 0x15c))); i++)
+  for (i = 0; i < (*((int *) (system + 0x15c))); i++)
   {
-    *((float *) (((*((int *) (p + 0x160))) + (i * 0x58)) + 0x34)) -= (1.0f / D_001E4618) * 980.0f;
+    *((float *) (((*((int *) (system + 0x160))) + (i * 0x58)) + 0x34)) -= (1.0f / D_001E4618) * 980.0f;
   }
 
   for (i = 0; i < 15; i++)
   {
-    (*((float **) ((*((int *) ((*((int *) (p + 0x50))) + 0x2c))) + 0xc)))[i * 3] = ((func_00131760() - 0.5f) * 3.0f) + (((float *) D_002FDDB4)[0] * 6.0f);
-    (*((float **) ((*((int *) ((*((int *) (p + 0x50))) + 0x2c))) + 0xc)))[(i * 3) + 1] = ((func_00131760() - 0.5f) * 3.0f) + (((float *) D_002FDDB4)[1] * 6.0f);
-    (*((float **) ((*((int *) ((*((int *) (p + 0x50))) + 0x2c))) + 0xc)))[(i * 3) + 2] = ((func_00131760() - 0.5f) * 3.0f) + (((float *) D_002FDDB4)[2] * 6.0f);
+    (*((float **) ((*((int *) ((*((int *) (system + 0x50))) + 0x2c))) + 0xc)))[i * 3] = ((func_00131760() - 0.5f) * 3.0f) + (((float *) D_002FDDB4)[0] * 6.0f);
+    (*((float **) ((*((int *) ((*((int *) (system + 0x50))) + 0x2c))) + 0xc)))[(i * 3) + 1] = ((func_00131760() - 0.5f) * 3.0f) + (((float *) D_002FDDB4)[1] * 6.0f);
+    (*((float **) ((*((int *) ((*((int *) (system + 0x50))) + 0x2c))) + 0xc)))[(i * 3) + 2] = ((func_00131760() - 0.5f) * 3.0f) + (((float *) D_002FDDB4)[2] * 6.0f);
   }
 
 }
