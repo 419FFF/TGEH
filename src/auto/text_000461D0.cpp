@@ -285,7 +285,10 @@ int func_00046730(char *self, float *target)
 }
 
 #pragma optimize("y", on)
-int func_00046900(char *param_1, int *param_2, int *param_3, float param_4)
+/* Finds the nearest reachable walkable cell to goal (in the path's grid) that is ahead of `from`
+   by more than min_dist, computes a route to it and stores the route's cells in path->cells.
+   Returns 0 on success, 1 if the goal is off the grid, 2 if there is no route, 3 if the path is idle. */
+int func_00046900(char *path_ptr, int *from_ptr, int *goal_ptr, float min_dist)
 {
   struct Vec2 { float x, y; };
   struct Vec3 { float x, y, z; };
@@ -311,39 +314,39 @@ int func_00046900(char *param_1, int *param_2, int *param_3, float param_4)
     static __forceinline bool inside(IVec2 *p, int w) { return p->x >= 0 && p->x < w && p->y >= 0 && p->y < w; }
     static __forceinline void copy(Vec3 *d, Vec3 *s) { d->x = s->x; d->y = s->y; d->z = s->z; }
   };
-  Path *path = (Path *)param_1;
-  Vec3 *from = (Vec3 *)param_2;
-  Vec3 *pos = (Vec3 *)param_3;
+  Path *path = (Path *)path_ptr;
+  Vec3 *from = (Vec3 *)from_ptr;
+  Vec3 *goal = (Vec3 *)goal_ptr;
 
   if (path->active == 0)
     return 3;
-  int n = func_00106830(path->map.grid, pos);
-  if (n != -1) {
-    IVec2 cell;
+  int goal_cell = func_00106830(path->map.grid, goal);
+  if (goal_cell != -1) {
+    IVec2 grid_cell;
     IVec2 local;
-    IVec2 &ref = cell;
-    func_00106080(path->map.grid->width, n, &ref);
+    IVec2 &ref = grid_cell;
+    func_00106080(path->map.grid->width, goal_cell, &ref);
     local.x = ref.x - path->map.origin.x;
     *(volatile int *)&local.y = ref.y - path->map.origin.y;
     int v;
     if (local.x >= 0 && local.x < path->map.width && (v = local.y, v >= 0) && v < path->map.width) {
-      int index = func_00106070(path->map.width, &local);
-      float min = 1000000.0f;
-      int i = 0;
-      int best = -1;
-      Cell *c = path->nav->cells;
-      IVec2 bestCell;
+      int goal_index = func_00106070(path->map.width, &local);
+      float best_dist = 1000000.0f;
+      int cell_index = 0;
+      int best_index = -1;
+      Cell *cell = path->nav->cells;
+      IVec2 best_cell;
 
       for (int y = 0; y != path->map.width; y++) {
-        for (int x = 0; x != path->map.width; i++, c++, x++) {
-          if ((c->flags & 0x50) == 0x50) {
-            Vec2 a, b;
-            a.x = (float)local.x;
-            a.y = (float)local.y;
-            b.x = (float)x;
-            b.y = (float)y;
-            float d = func_0012E840(&a, &b);
-            if (d < min) {
+        for (int x = 0; x != path->map.width; cell_index++, cell++, x++) {
+          if ((cell->flags & 0x50) == 0x50) {
+            Vec2 goal_xy, cell_xy;
+            goal_xy.x = (float)local.x;
+            goal_xy.y = (float)local.y;
+            cell_xy.x = (float)x;
+            cell_xy.y = (float)y;
+            float dist = func_0012E840(&goal_xy, &cell_xy);
+            if (dist < best_dist) {
               IVec2 g;
               Vec2 p;
               Vec2 w;
@@ -352,37 +355,37 @@ int func_00046900(char *param_1, int *param_2, int *param_3, float param_4)
               func_00106210(&path->map, &g, &p);
               w.x = from->x;
               w.y = from->z;
-              if (func_0012E780(&p, &w) > param_4) {
-                best = i;
-                min = d;
-                bestCell.x = x;
-                bestCell.y = y;
+              if (func_0012E780(&p, &w) > min_dist) {
+                best_index = cell_index;
+                best_dist = dist;
+                best_cell.x = x;
+                best_cell.y = y;
               }
             }
           }
         }
       }
-      if (index == best) {
-        Set::copy(&path->target, pos);
+      if (goal_index == best_index) {
+        Set::copy(&path->target, goal);
       } else {
         IVec2 g;
         Vec3 t;
-        Vec3 diff;
-        index = best;
-        g.x = path->map.origin.x + bestCell.x;
-        g.y = path->map.origin.y + bestCell.y;
+        Vec3 offset;
+        goal_index = best_index;
+        g.x = path->map.origin.x + best_cell.x;
+        g.y = path->map.origin.y + best_cell.y;
         func_00105F20(path->map.grid, func_00106070(path->map.grid->width, &g), &t);
         t.x += path->map.grid->originX;
         t.z = t.y + path->map.grid->originZ;
         t.y = 0.0f;
-        func_0012E6D0(&diff, pos, &t);
-        diff.y = 0.0f;
-        func_0012E940(&diff);
+        func_0012E6D0(&offset, goal, &t);
+        offset.y = 0.0f;
+        func_0012E940(&offset);
         Set::copy(&path->target, &t);
       }
-      if (index == -1)
+      if (goal_index == -1)
         return 2;
-      int count = func_00026F50(path->nav, index, path->cells, 300);
+      int count = func_00026F50(path->nav, goal_index, path->cells, 300);
       if (count == 0)
         return 2;
       path->count = func_00026EA0(path->nav, path->cells, count);
