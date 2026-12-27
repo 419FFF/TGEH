@@ -30,6 +30,9 @@ undefined4 func_00135270(int param_1)
 }
 
 #pragma optimize("y", on)
+/* Builds a 0x80-byte texture object from a texture descriptor: picks the Xbox format from the
+   descriptor's flags, converts the pixels to it when needed, uploads every mip level into the
+   surface and returns the texture. */
 int *texture_load_desc(unsigned *desc)
 {
   extern int g_texture_count;
