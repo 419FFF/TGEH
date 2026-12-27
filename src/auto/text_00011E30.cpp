@@ -189,7 +189,11 @@ unsigned char _func_00012360(int obj, int *pos, int a, int b, unsigned char c)
 }
 
 #pragma optimize("y", on)
-unsigned char func_000124E0(int param_1, undefined4 param_2, undefined4 param_3, float param_4)
+/* Checks whether the player is touching object obj (its box, at scale) along the
+ * given path. If so, the player is caught: it is latched to obj with the hit point,
+ * and obj's property hook is read. Otherwise, a hit on an object of the same name
+ * is handled by func_00012120. Returns 1 when the player was caught. */
+unsigned char func_000124E0(int obj, undefined4 mtx, undefined4 name, float scale)
 {
   int func_00110300(...);
   int func_00115100(...);
@@ -217,13 +221,13 @@ unsigned char func_000124E0(int param_1, undefined4 param_2, undefined4 param_3,
   undefined4 *puVar5;
   unsigned char uVar6;
   byte bVar7;
-  int v[11]; int *p=v, *scale=v+4, *q=v+7;
+  int v[11]; int *p=v, *sv=v+4, *q=v+7;
   __declspec(align(16)) int t[16], b[16], m[16], n[16];
   
   bVar7 = 0;
-  if ((*(char *)(param_1 + 0x175) == '\0') && (*(char *)(param_1 + 0x174) == '\0')) {
-    iVar3 = func_00110300(*(undefined4 *)(param_1 + 0x2c),param_3,0x18);
-    iVar4 = func_00115100(*(undefined4 *)(param_1 + 0x98),param_3);
+  if ((*(char *)(obj + 0x175) == '\0') && (*(char *)(obj + 0x174) == '\0')) {
+    iVar3 = func_00110300(*(undefined4 *)(obj + 0x2c),name,0x18);
+    iVar4 = func_00115100(*(undefined4 *)(obj + 0x98),name);
     if (iVar4 != -1) {
       func_00110060(*(undefined4 *)(g_player + 0x2c),m);
       q[0] = *(undefined4 *)(g_player + 0xe8);
@@ -233,34 +237,34 @@ unsigned char func_000124E0(int param_1, undefined4 param_2, undefined4 param_3,
       m[12] = q[0];
       m[13] = q[1];
       m[14] = q[2];
-      func_00115170(*(undefined4 *)(param_1 + 0x98),iVar4,b);
+      func_00115170(*(undefined4 *)(obj + 0x98),iVar4,b);
       p[0] = b[12];
       p[1] = b[13];
       p[2] = b[14];
-      func_0012F7A0(&p[0],param_2);
-      *(float *)&scale[0] = param_4;
-      *(float *)&scale[1] = param_4;
-      *(float *)&scale[2] = param_4;
+      func_0012F7A0(&p[0],mtx);
+      *(float *)&sv[0] = scale;
+      *(float *)&sv[1] = scale;
+      *(float *)&sv[2] = scale;
       func_0012F310(t,m);
       func_0012F120(n);
       n[12] = p[0];
       n[13] = p[1];
       n[14] = p[2];
       MatrixStore(((undefined *)&D_002EAFC0),n);
-      D_002EB000 = scale[0];
-      D_002EB004 = scale[1];
-      D_002EB008 = scale[2];
+      D_002EB000 = sv[0];
+      D_002EB004 = sv[1];
+      D_002EB008 = sv[2];
       MatrixMultiplyInPlace(n,t);
-      cVar1 = obb_overlap_test(&scale[0],n,(int *)(g_player + 0xf4));
+      cVar1 = obb_overlap_test(&sv[0],n,(int *)(g_player + 0xf4));
       if (cVar1 != '\0') {
         if (*(char *)(g_player + 0x175) == '\0') {
           memset((void *)(g_player+0x150),0,44);
           *(undefined1 *)(g_player + 0x174) = 1;
-          *(int *)(g_player + 0x160) = param_1;
+          *(int *)(g_player + 0x160) = obj;
           *(undefined4 *)(g_player + 0x178) = 0;
           puVar5 = (undefined4 *)(g_player + 0x150);
           puVar5[0] = p[0]; puVar5[1] = p[1]; puVar5[2] = p[2];
-          puVar5 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D2878),0);
+          puVar5 = (undefined4 *)object_get_property(obj,((undefined *)&D_001D2878),0);
           if (puVar5 != (undefined4 *)0x0) {
             *(undefined4 *)(g_player + 0x168) = *puVar5;
           }
@@ -270,12 +274,12 @@ unsigned char func_000124E0(int param_1, undefined4 param_2, undefined4 param_3,
         } else {
       if (iVar3 != 0) {
         func_00110060(iVar3,t);
-        iVar4 = object_get_property(param_1,((undefined *)&D_001D2878),0);
+        iVar4 = object_get_property(obj,((undefined *)&D_001D2878),0);
         if (iVar4 != 0) {
           uVar2 = (unsigned char)(int)*(float *)iVar4;
         }
         else { uVar2 = 1; }
-        uVar6 = func_00012120(param_1,(int *)iVar3,(int *)(iVar3 + 0x10),(int)t,uVar2);
+        uVar6 = func_00012120(obj,(int *)iVar3,(int *)(iVar3 + 0x10),(int)t,uVar2);
         return uVar6;
       }
         }
