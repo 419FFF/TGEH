@@ -6,6 +6,8 @@ void func_0009A0D0(int param_1){extern int D_00307CC4,D_003080AC,D_003104B4; ext
 
 void func_0009A160(void){extern int D_00307CC4,D_003080AC,D_003104B4; extern int D_00307DDC,g_objects; int func_000A1EA0(...); int func_0001B4F0(...); int func_001015F0(...); int func_000ECB70(...); int i; --D_00307CC4; D_003080AC=*(int*)((char*)&D_00307DDC+D_00307CC4*4); for(i=0;i<D_003104B4;i++){int p=*(int*)((char*)&g_objects+i*4); if(p && !(*(unsigned char*)(p+0x11)&0x40)){int q=*(int*)(p+0x84); if(q)func_000A1EA0(q,0); p=*(int*)((char*)&g_objects+i*4); if(*(unsigned char*)(p+0x15)==0x19)func_0001B4F0(p,0);}} func_001015F0(0); func_000ECB70(0);}
 
+// Draws the translucent black panel (x 30..610, y 160..320, alpha 0.7) over the screen
+// when the overlay flag is set and the current mode is one of 3 to 8.
 void func_0009A1E0(void)
 {
   extern char D_00308153;
@@ -31,38 +33,38 @@ void func_0009A1E0(void)
   int func_00120F40(...);
   int func_000AFD70(...);
   int func_00121990(...);
-  float color[4];
-  int state[22];
-  __declspec(align(16)) float matrix[16];
+  float fill_color[4];
+  int render_state[22];
+  __declspec(align(16)) float view_matrix[16];
   if (D_00308153 != 0 && (D_00313B54 == 3 || D_00313B54 == 4 || D_00313B54 == 5 || D_00313B54 == 6 || D_00313B54 == 7 || D_00313B54 == 8)) {
     func_000688D0();
     func_001383B0();
-    func_0012F120(matrix);
-    func_001364D0(matrix);
-    state[0] = 0; state[1] = 0; state[2] = 0; state[6] = 0;
-    state[10] = 4; state[11] = 5; state[12] = 0;
-    state[18] = 6; state[17] = 0; state[19] = 2;
-    func_00133F30(state);
-    color[0] = 0.0f; color[1] = 0.0f; color[2] = 0.0f; color[3] = 0.7f;
+    func_0012F120(view_matrix);
+    func_001364D0(view_matrix);
+    render_state[0] = 0; render_state[1] = 0; render_state[2] = 0; render_state[6] = 0;
+    render_state[10] = 4; render_state[11] = 5; render_state[12] = 0;
+    render_state[18] = 6; render_state[17] = 0; render_state[19] = 2;
+    func_00133F30(render_state);
+    fill_color[0] = 0.0f; fill_color[1] = 0.0f; fill_color[2] = 0.0f; fill_color[3] = 0.7f;
     func_001378E0(8, 3);
     flush_vertex();
     g_vertex_x = 30.0f; g_vertex_y = 160.0f; g_vertex_z = 0.5f;
-    draw_quad(color);
+    draw_quad(fill_color);
     flush_vertex();
     g_vertex_x = 610.0f; g_vertex_y = 160.0f; g_vertex_z = 0.5f;
-    draw_quad(color);
+    draw_quad(fill_color);
     flush_vertex();
     g_vertex_x = 610.0f; g_vertex_y = 320.0f; g_vertex_z = 0.5f;
-    draw_quad(color);
+    draw_quad(fill_color);
     flush_vertex();
     g_vertex_x = 30.0f; g_vertex_y = 160.0f; g_vertex_z = 0.5f;
-    draw_quad(color);
+    draw_quad(fill_color);
     flush_vertex();
     g_vertex_x = 30.0f; g_vertex_y = 320.0f; g_vertex_z = 0.5f;
-    draw_quad(color);
+    draw_quad(fill_color);
     flush_vertex();
     g_vertex_x = 610.0f; g_vertex_y = 320.0f; g_vertex_z = 0.5f;
-    draw_quad(color);
+    draw_quad(fill_color);
     end_vertex_batch();
     func_000688D0();
     func_00120EA0(1, 1, 1, 0);
