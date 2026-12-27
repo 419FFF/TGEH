@@ -237,6 +237,9 @@ void _func_00093D80(void)
 }
 
 #pragma optimize("y", on)
+// Builds the wavy/rippling texture-coordinate mesh for one frame: each triangle vertex is
+// offset by a sine wave driven by the phase, its UVs are scrolled, and the vertices are
+// submitted to the renderer in turn.
 void func_00093E00(int param_1)
 {
   static S_00306E68 *D_00306E68;
@@ -289,9 +292,9 @@ void func_00093E00(int param_1)
     int index=group*12;
     index+=r;
     int *mesh=(int *)D_00306E68->in->pad0[0];
-    unsigned count=(unsigned)mesh[index+9]/3;
+    unsigned triCount=(unsigned)mesh[index+9]/3;
     ushort *indices=(ushort *)mesh[index+8];
-    for(unsigned i=0;i<count;i++){
+    for(unsigned tri=0;tri<triCount;tri++){
       ushort a=*indices++, b=*indices++, c=*indices++;
       float x=xs[a]+phase;
       if(x>256.0f) x-=256.0f;
