@@ -239,7 +239,7 @@ void func_00040390(int param_1)
   extern char D_00307D6C, D_002EDCD0, D_002EE758;
   int func_0009C6A0(...);
   int func_00089320(...);
-  int func_00116E50(...);
+  int heap_realloc(...);
   int func_000A1D10(...);
   int func_00115100(...);
   int func_00115AB0(...);
@@ -328,7 +328,7 @@ void func_00040390(int param_1)
   o[0xbe] = object_get_property(param_1, &D_001D4B9C, 0);
   o[0x74] = *(unsigned char *)(o[0x6d] + 0x56);
   (*(unsigned char *)(o[0x6d] + 0x56))++;
-  *(int *)(o[0x6d] + 0x58) = func_00116E50(*(int *)(o[0x6d] + 0x58), *(unsigned char *)(o[0x6d] + 0x56) << 2, 1, 1);
+  *(int *)(o[0x6d] + 0x58) = heap_realloc(*(int *)(o[0x6d] + 0x58), *(unsigned char *)(o[0x6d] + 0x56) << 2, 1, 1);
   r = (int *)o[0xbb];
   if (r != 0) {
     func_000A1D10(o[0x8f], 1, r[0], r[0], r[2], 0);

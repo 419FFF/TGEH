@@ -6,7 +6,7 @@ extern void _func_00110060(void *, void *);
 extern void _func_0012F730(void *, void *, void *);
 extern float _func_0012E870(void *, int);
 extern void _func_00117100(void);
-extern int _func_00116E50(int, int, int, int);
+extern int heap_realloc(int, int, int, int);
 extern void _func_00117130(void);
 #pragma optimize("y", on)
 extern "C" char *strcpy(char *, const char *);
@@ -329,7 +329,7 @@ void _func_0005BEF0(int param_1, int param_2, int param_3, float param_4)
         if (_func_0012E870(v, param_3) <= radius * radius) {
             if (!(*(unsigned char *)(param_1 + 0x10) & 0x1f)) {
                 _func_00117100();
-                *(int *)(param_1 + 0x14) = _func_00116E50(*(int *)(param_1 + 0x14), *(int *)(param_1 + 0x10) * 4 + 0x80, 1, 0);
+                *(int *)(param_1 + 0x14) = heap_realloc(*(int *)(param_1 + 0x14), *(int *)(param_1 + 0x10) * 4 + 0x80, 1, 0);
                 _func_00117130();
             }
             *(int *)(*(int *)(param_1 + 0x14) + *(int *)(param_1 + 0x10) * 4) = param_2;

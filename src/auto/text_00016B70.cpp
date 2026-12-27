@@ -657,7 +657,7 @@ void func_00017FF0(int param_1)
   int func_000A1BB0(...);
   int func_00131990(...);
   int strnicmp_ci(...);
-  int func_00116E50(...);
+  int heap_realloc(...);
   int func_00110060(...);
   float func_00047510(float, float);
   extern char D_001D2C4C, D_001D2C3C, D_001D2940, D_001D2878, D_001D2C2C, D_001D2C1C, D_001D2C10, D_001D29C7, D_001D2C08, D_001D28FC;
@@ -708,7 +708,7 @@ void func_00017FF0(int param_1)
     for (unsigned int i = 0; i < D_003104B4; i++) {
       int entry = g_objects[i];
       if (entry && *(char *)(entry + 0x13) == 'L' && strnicmp_ci(*(int *)(entry + 0xc), &D_001D2C08, 5) == 0) {
-        D_002EB5B0 = func_00116E50(D_002EB5B0, D_002EB5B4 * 4 + 4, 1, 1);
+        D_002EB5B0 = heap_realloc(D_002EB5B0, D_002EB5B4 * 4 + 4, 1, 1);
         ((int *)D_002EB5B0)[D_002EB5B4] = g_objects[i];
         D_002EB5B4++;
       }

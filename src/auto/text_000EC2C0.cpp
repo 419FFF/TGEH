@@ -115,12 +115,12 @@ void func_000EC5D0(int p,unsigned int*a){int func_0013E9DB(...);if(*a){if(func_0
 
 char *func_000EC600(int param_1)
 {
-  int func_00116E50(...);
+  int heap_realloc(...);
   struct Entry { char unk_0x0[0x50]; char name[0x30]; };
   struct List { int unk_0x0[2]; int count; Entry *entries; };
   List *list = (List *)param_1;
   Entry *entry;
-  list->entries = (Entry *)func_00116E50(list->entries, (list->count + 1) * sizeof(Entry), 1, 1);
+  list->entries = (Entry *)heap_realloc(list->entries, (list->count + 1) * sizeof(Entry), 1, 1);
   entry = &list->entries[list->count];
   entry->name[0] = 0;
   list->count++;

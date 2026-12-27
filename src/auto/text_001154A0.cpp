@@ -1044,7 +1044,7 @@ found:
     }
 }
 
-int _func_00116E50(int p, unsigned int size, int a, int b)
+int heap_realloc(int p, unsigned int size, int a, int b)
 {
     extern int D_00326810;
     extern int D_00326790[];

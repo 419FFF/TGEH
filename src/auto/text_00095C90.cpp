@@ -44,7 +44,7 @@ static __declspec(noinline) void _func_00095CF0(float *tris, unsigned int n)
   int func_00117100(void);
   int func_00116A90(int, int, int);
   int func_00117130(void);
-  int func_00116E50(void *, int, int, int);
+  int heap_realloc(void *, int, int, int);
   int heap_free(void *);
   Part *parts;
   unsigned int i;
@@ -65,7 +65,7 @@ static __declspec(noinline) void _func_00095CF0(float *tris, unsigned int n)
     t[2] = t[2] - (float)fmod(t[2], 1000.0);
     if (_func_00095C90(t) == -1) {
       if (((Mesh *)D_00307C0C)->part_count == ((Mesh *)D_00307C0C)->part_max) {
-        ((Mesh *)D_00307C0C)->parts = (Part *)func_00116E50(((Mesh *)D_00307C0C)->parts, (((Mesh *)D_00307C0C)->part_max + 100) * sizeof(Part), 1, 1);
+        ((Mesh *)D_00307C0C)->parts = (Part *)heap_realloc(((Mesh *)D_00307C0C)->parts, (((Mesh *)D_00307C0C)->part_max + 100) * sizeof(Part), 1, 1);
         ((Mesh *)D_00307C0C)->part_max += 100;
       }
       ((Mesh *)D_00307C0C)->parts[((Mesh *)D_00307C0C)->part_count].pos[0] = t[0];

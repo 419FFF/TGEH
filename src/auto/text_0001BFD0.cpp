@@ -117,7 +117,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   float func_00047510(int, int);
   void func_0004ECC0(char *, char *);
   void func_00056C00(char *, char *);
-  int func_00116E50(int, int, int, int);
+  int heap_realloc(int, int, int, int);
   int func_00115AB0(int, int);
   void func_0010FBA0(int, int);
   void func_00011CB0(float *, float *);
@@ -303,7 +303,7 @@ static __forceinline void func_0001BFD0_update(char *o)
           if (r > -1)
           {
             int k = (*(unsigned char *)(*(char **)(s + 0x25c) + 0x56))++;
-            *(int *)(*(char **)(s + 0x25c) + 0x58) = func_00116E50(*(int *)(*(char **)(s + 0x25c) + 0x58), *(unsigned char *)(*(char **)(s + 0x25c) + 0x56) * 4, 1, 1);
+            *(int *)(*(char **)(s + 0x25c) + 0x58) = heap_realloc(*(int *)(*(char **)(s + 0x25c) + 0x58), *(unsigned char *)(*(char **)(s + 0x25c) + 0x56) * 4, 1, 1);
             (*(int **)(*(char **)(s + 0x25c) + 0x58))[k] = func_00115AB0(*(int *)(o + 0x98), r);
             func_0010FBA0(*(int *)(*(char **)(s + 0x25c) + 0x2c), (*(int **)(*(char **)(s + 0x25c) + 0x58))[k]);
           }
@@ -416,7 +416,7 @@ void _func_0001BFD0(char *o)
   float func_00047510(int, int);
   void func_0004ECC0(char *, char *);
   void func_00056C00(char *, char *);
-  int func_00116E50(int, int, int, int);
+  int heap_realloc(int, int, int, int);
   int func_00115AB0(int, int);
   void func_0010FBA0(int, int);
   void func_00011CB0(float *, float *);
@@ -602,7 +602,7 @@ void _func_0001BFD0(char *o)
           if (r > -1)
           {
             int k = (*(unsigned char *)(*(char **)(s + 0x25c) + 0x56))++;
-            *(int *)(*(char **)(s + 0x25c) + 0x58) = func_00116E50(*(int *)(*(char **)(s + 0x25c) + 0x58), *(unsigned char *)(*(char **)(s + 0x25c) + 0x56) * 4, 1, 1);
+            *(int *)(*(char **)(s + 0x25c) + 0x58) = heap_realloc(*(int *)(*(char **)(s + 0x25c) + 0x58), *(unsigned char *)(*(char **)(s + 0x25c) + 0x56) * 4, 1, 1);
             (*(int **)(*(char **)(s + 0x25c) + 0x58))[k] = func_00115AB0(*(int *)(o + 0x98), r);
             func_0010FBA0(*(int *)(*(char **)(s + 0x25c) + 0x2c), (*(int **)(*(char **)(s + 0x25c) + 0x58))[k]);
             *(char *)(s + 0x265) = 1;
@@ -797,7 +797,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   float func_00047510(int, int);
   void func_0004ECC0(char *, char *);
   void func_00056C00(char *, char *);
-  int func_00116E50(int, int, int, int);
+  int heap_realloc(int, int, int, int);
   int func_00115AB0(int, int);
   void func_0010FBA0(int, int);
   void func_00011CB0(float *, float *);
@@ -990,7 +990,7 @@ static __forceinline void func_0001BFD0_update(char *o)
           if (r > -1)
           {
             int k = (*(unsigned char *)(*(char **)(s + 0x25c) + 0x56))++;
-            *(int *)(*(char **)(s + 0x25c) + 0x58) = func_00116E50(*(int *)(*(char **)(s + 0x25c) + 0x58), *(unsigned char *)(*(char **)(s + 0x25c) + 0x56) * 4, 1, 1);
+            *(int *)(*(char **)(s + 0x25c) + 0x58) = heap_realloc(*(int *)(*(char **)(s + 0x25c) + 0x58), *(unsigned char *)(*(char **)(s + 0x25c) + 0x56) * 4, 1, 1);
             (*(int **)(*(char **)(s + 0x25c) + 0x58))[k] = func_00115AB0(*(int *)(o + 0x98), r);
             func_0010FBA0(*(int *)(*(char **)(s + 0x25c) + 0x2c), (*(int **)(*(char **)(s + 0x25c) + 0x58))[k]);
           }

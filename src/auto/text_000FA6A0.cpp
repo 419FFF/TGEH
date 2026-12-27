@@ -387,7 +387,7 @@ unsigned char func_000FB0E0(undefined4 param_1, int *param_2)
   int func_00110480(...);
   int func_00115AB0(...);
   int func_0010FBA0(...);
-  int func_00116E50(...);
+  int heap_realloc(...);
   int func_001153F0(...);
   int iVar1;
   undefined4 *puVar2;
@@ -408,7 +408,7 @@ unsigned char func_000FB0E0(undefined4 param_1, int *param_2)
   func_00110480(*(undefined4 *)(iVar3 + 0x2c),*(undefined4 *)(iVar1 + 0x2c),8);
   uVar4 = func_00115AB0(*(undefined4 *)(iVar3 + 0x98),uVar4);
   func_0010FBA0(*(undefined4 *)(iVar1 + 0x2c),uVar4);
-  iVar5 = func_00116E50(*(undefined4 *)(iVar1 + 0x58),(uint)*(byte *)(iVar1 + 0x56) * 4 + 4,1,1);
+  iVar5 = heap_realloc(*(undefined4 *)(iVar1 + 0x58),(uint)*(byte *)(iVar1 + 0x56) * 4 + 4,1,1);
   *(int *)(iVar1 + 0x58) = iVar5;
   *(undefined4 *)(iVar5 + (uint)*(byte *)(iVar1 + 0x56) * 4) = uVar4;
   *(char *)(iVar1 + 0x56) = *(char *)(iVar1 + 0x56) + '\x01';

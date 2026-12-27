@@ -60,12 +60,12 @@ void _func_00080A70(int *a, int *b, float *c)
  extern S80A70 *D_002FBA90;
  extern float D_001D66D8;
  void *func_00116A90(int, int, int);
- void *func_00116E50(void *, int, int, int);
+ void *heap_realloc(void *, int, int, int);
  char func_001313C0(float);
  int n;
  if (D_002FBAF8 == 1) {
   if (D_002FBA90 == 0) D_002FBA90 = (S80A70 *)func_00116A90(0x30, 1, 1);
-  else D_002FBA90 = (S80A70 *)func_00116E50(D_002FBA90, (D_002FBAF0 * 3 + 3) * 16, 1, 1);
+  else D_002FBA90 = (S80A70 *)heap_realloc(D_002FBA90, (D_002FBAF0 * 3 + 3) * 16, 1, 1);
   n = D_002FBAF0;
   D_002FBA90[n].p[0] = a[0];
   D_002FBA90[n].p[1] = a[1];

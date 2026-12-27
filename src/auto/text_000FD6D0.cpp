@@ -11,7 +11,7 @@ extern unsigned int D_003114FC, D_00311248, D_00310F94, D_00310CE0, D_00310A2C;
 char func_000FD6D0(int unused, int *args)
 {
   int func_00131460(int);
-  int func_00116E50(void *, int, int, int);
+  int heap_realloc(void *, int, int, int);
   extern int D_00307DC4;
   extern int *D_00307DC0;
   int key = args[1];
@@ -23,7 +23,7 @@ char func_000FD6D0(int unused, int *args)
       return 1;
     }
   }
-  D_00307DC0 = (int *)func_00116E50(D_00307DC0, D_00307DC4 * 8 + 8, 1, 1);
+  D_00307DC0 = (int *)heap_realloc(D_00307DC0, D_00307DC4 * 8 + 8, 1, 1);
   D_00307DC0[D_00307DC4 * 2] = key;
   *(float *)&D_00307DC0[D_00307DC4 * 2 + 1] = value;
   D_00307DC4++;

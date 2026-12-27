@@ -423,7 +423,7 @@ void func_0013D7B0(int param_1, int param_2)
   };
   void func_00117100(void);
   void *func_00116A90(unsigned int, int, int);
-  void *func_00116E50(void *, unsigned int, int, int);
+  void *heap_realloc(void *, unsigned int, int, int);
   void heap_free(void *);
   void func_00117130(void);
   char func_00132F90(unsigned char);
@@ -451,7 +451,7 @@ void func_0013D7B0(int param_1, int param_2)
   while (count < triCount)
   {
     char set[0x42];
-    mesh->groups = (BoneGroup *) func_00116E50(mesh->groups, (mesh->groupCount + 1) * sizeof(BoneGroup), 1, 1);
+    mesh->groups = (BoneGroup *) heap_realloc(mesh->groups, (mesh->groupCount + 1) * sizeof(BoneGroup), 1, 1);
     memset(&mesh->groups[group], 0, sizeof(BoneGroup));
     memset(set, 0, sizeof(set));
     for (i = 0; i < triCount; i++)

@@ -21,7 +21,7 @@ int load_key_value_file(int name)
     int func_00131D60(...);
     int func_00131D10(...);
     int func_00117130(...);
-    int func_00116E50(...);
+    int heap_realloc(...);
     int heap_free(...);
     int list_push_front(...);
     char line[0x1000];
@@ -65,10 +65,10 @@ int load_key_value_file(int name)
             }
             strcpy(val, line + n);
             if ((len = strlen(key)) != 0 || (len = strlen(val)) != 0) {
-                keys = (char *)func_00116E50(keys, strlen(key) + koff + 1, 1, 1);
+                keys = (char *)heap_realloc(keys, strlen(key) + koff + 1, 1, 1);
                 strcpy(keys + koff, key);
                 koff += strlen(key) + 1;
-                vals = (char *)func_00116E50(vals, strlen(val) + voff + 1, 1, 1);
+                vals = (char *)heap_realloc(vals, strlen(val) + voff + 1, 1, 1);
                 strcpy(vals + voff, val);
                 voff += strlen(val) + 1;
                 res->count++;

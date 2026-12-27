@@ -38,9 +38,9 @@ void func_000F9700(void){extern unsigned int D_00324AF8;extern int D_00324968[];
 int func_000F9760(void)
 {
   extern undefined4 D_00324B80;
-  int func_00116E50(...);
+  int heap_realloc(...);
   extern undefined4 D_00324B84;
-  D_00324B80 = func_00116E50(D_00324B80,(D_00324B84 * 9 + 9) * 8,1,1);
+  D_00324B80 = heap_realloc(D_00324B80,(D_00324B84 * 9 + 9) * 8,1,1);
   D_00324B84 = D_00324B84 + 1;
   return D_00324B80 + -0x48 + D_00324B84 * 0x48;
 }

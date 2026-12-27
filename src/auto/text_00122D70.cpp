@@ -55,7 +55,7 @@ void func_00122D70(Anim122 *anim)
   void func_0013CDE0(Anim122 *);
   float func_00131220(float);
   float func_00122AF0(float, float);
-  char *func_00116E50(char *, unsigned int, int, int);
+  char *heap_realloc(char *, unsigned int, int, int);
   void func_0013D070(Anim122 *, unsigned int);
   float mag_sq;
   float mag;
@@ -145,7 +145,7 @@ void func_00122D70(Anim122 *anim)
 
       if (anim->cap <= (anim->pos + 0x100))
       {
-        anim->buf = func_00116E50(anim->buf, anim->cap + 0x400, 1, 1);
+        anim->buf = heap_realloc(anim->buf, anim->cap + 0x400, 1, 1);
         anim->cap += 0x400;
       }
       *((unsigned int *) (anim->buf + anim->pos)) = bits;

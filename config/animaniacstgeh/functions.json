@@ -562240,6 +562240,7 @@
   "func_00112250": "obb_overlap_test",
   "func_00112BF0": "segment_clip_aabb",
   "func_00113F50": "anim_blend_skin_matrices",
+  "func_00116E50": "heap_realloc",
   "func_00116FB0": "heap_free",
   "func_00117C70": "weld_model_build",
   "func_00118DC0": "texture_table_add_names",

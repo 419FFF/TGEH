@@ -126,7 +126,7 @@ void _func_000F8870(int param_1)
     int func_0001CB60(...);
     int func_00117100(...);
     char func_00012CF0(...);
-    int func_00116E50(...);
+    int heap_realloc(...);
     int func_00117130(...);
     int func_00013790(...);
     int heap_free(...);
@@ -183,7 +183,7 @@ void _func_000F8870(int param_1)
         for (puVar6 = *(int **)(param_1 + 0x2d0); puVar6 != 0; puVar6 = (int *)*puVar6) {
             iVar2 = puVar6[2];
             if (*(char *)(iVar2 + 0x13) == 0x19 && func_00012CF0(iVar2) != 0) {
-                iVar8 = func_00116E50(iVar8, uVar7 * 4 + 4, 1, 1);
+                iVar8 = heap_realloc(iVar8, uVar7 * 4 + 4, 1, 1);
                 *(int *)(iVar8 + uVar7 * 4) = iVar2;
                 uVar7 = uVar7 + 1;
             }

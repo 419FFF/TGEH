@@ -30,7 +30,7 @@ void func_00060780(int param_2, int param_3, float param_4)
   void func_0012F730(float *, void *, float *);
   float func_0012E870(float *, int);
   void func_00117100(void);
-  int func_00116E50(int, int, int, int);
+  int heap_realloc(int, int, int, int);
   void func_00117130(void);
   __declspec(align(16)) float v[4];
   float m[16];
@@ -45,7 +45,7 @@ void func_00060780(int param_2, int param_3, float param_4)
       if (!(D_002EEF78 & 0x1f))
       {
         func_00117100();
-        D_002EEF74 = func_00116E50(D_002EEF74, D_002EEF78 * 4 + 0x80, 1, 0);
+        D_002EEF74 = heap_realloc(D_002EEF74, D_002EEF78 * 4 + 0x80, 1, 0);
         func_00117130();
       }
       ((int *)D_002EEF74)[D_002EEF78] = param_2;
@@ -66,7 +66,7 @@ void func_00060880(char *p, int pos, float r)
     extern unsigned int D_002EEF78;
     void func_00117100(...);
     extern int D_002EEF74;
-    int func_00116E50(...);
+    int heap_realloc(...);
     void func_00117130(...);
     unsigned int i = 0;
     int off = 0;
@@ -81,7 +81,7 @@ void func_00060880(char *p, int pos, float r)
                 if (*(int *)(h + 0xc)) {
                     if ((D_002EEF78 & 0x1f) == 0) {
                         func_00117100();
-                        D_002EEF74 = func_00116E50(D_002EEF74, D_002EEF78 * 4 + 0x80, 1, 0);
+                        D_002EEF74 = heap_realloc(D_002EEF74, D_002EEF78 * 4 + 0x80, 1, 0);
                         func_00117130();
                     }
                     ((int *)D_002EEF74)[D_002EEF78] = *e;

@@ -19,9 +19,9 @@ void func_00125B00(void) {
 }
 
 int func_00125BC0(int param_1,char *param_2,int param_3,int param_4) {
- extern int D_0033153C; int func_00116A90(...),func_00116E50(...); int iVar2=func_00116A90(0x5c,1,1);
+ extern int D_0033153C; int func_00116A90(...),heap_realloc(...); int iVar2=func_00116A90(0x5c,1,1);
  if(param_1==0) { if(D_0033153C==0) {D_0033153C=func_00116A90(0x5c,1,1);*(int*)(D_0033153C+0x40)=0;*(int*)(D_0033153C+0x44)=0;*(int*)(D_0033153C+0x50)=0;*(int*)(D_0033153C+0x54)=0;*(int*)(D_0033153C+0x48)=0;*(int*)(D_0033153C+0x4c)=0;*(int*)(D_0033153C+0x58)=0;} param_1=D_0033153C; }
- if((*(unsigned int*)(param_1+0x48)&15)==0) *(int*)(param_1+0x4c)=func_00116E50(*(int*)(param_1+0x4c),*(unsigned int*)(param_1+0x48)*4+0x40,1,1);
+ if((*(unsigned int*)(param_1+0x48)&15)==0) *(int*)(param_1+0x4c)=heap_realloc(*(int*)(param_1+0x4c),*(unsigned int*)(param_1+0x48)*4+0x40,1,1);
  *(int*)(*(int*)(param_1+0x4c)+*(int*)(param_1+0x48)*4)=iVar2;*(int*)(param_1+0x48)=*(int*)(param_1+0x48)+1;
  int diff=iVar2-(int)param_2;char c;do{c=*param_2;param_2[diff]=c;param_2++;}while(c);
  *(int*)(iVar2+0x50)=0;*(int*)(iVar2+0x54)=0;*(int*)(iVar2+0x48)=0;*(int*)(iVar2+0x4c)=0;*(int*)(iVar2+0x58)=param_1;*(int*)(iVar2+0x40)=param_3;*(int*)(iVar2+0x44)=param_4;return iVar2;
@@ -57,10 +57,10 @@ unsigned int func_00125CE0(int param_1,unsigned int param_2) {
 }
 
 void _func_00125D20(int *p, char *name, int arg) {
-  int _func_00116E50(...);
+  int heap_realloc(...);
   int _func_00116A90(...);
   if ((p[20] & 15) == 0)
-    p[21] = _func_00116E50(p[21], p[20] * 4 + 0x40, 1, 1);
+    p[21] = heap_realloc(p[21], p[20] * 4 + 0x40, 1, 1);
   ((int *)p[21])[p[20]] = _func_00116A90(0x44, 1, 1);
   int s = ((int *)p[21])[p[20]];
   int d = s - (int)name;

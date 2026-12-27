@@ -81,7 +81,7 @@ float* _func_00095670(void)
   return &D_00307BFC;
 }
 #pragma optimize("", on)
-unsigned char func_000957A0(unsigned int param_1) { extern unsigned int D_00307C04,D_00307C08; int func_00116E50(int,int,int,int); if ((D_00307C04&0x3f)==0) D_00307C08=func_00116E50(D_00307C08,D_00307C04*4+0x100,1,1); *(unsigned int*)(D_00307C08+D_00307C04*4)=param_1; D_00307C04++; return 1; }
+unsigned char func_000957A0(unsigned int param_1) { extern unsigned int D_00307C04,D_00307C08; int heap_realloc(int,int,int,int); if ((D_00307C04&0x3f)==0) D_00307C08=heap_realloc(D_00307C08,D_00307C04*4+0x100,1,1); *(unsigned int*)(D_00307C08+D_00307C04*4)=param_1; D_00307C04++; return 1; }
 
 float _func_000957F0(float *p, float **out, int flag)
 {

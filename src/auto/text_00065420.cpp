@@ -301,9 +301,9 @@ void _func_00065D90(int param_1, float param_2, int param_3, int param_4)
   *(int *)(param_1 + 0x38) = param_4;
 }
 
-int func_00065DB0(int p,float value,int *src){struct E{int v[4];float f;};int func_00116E50(...);int count=*(int *)(p+0x70);int size=count*0x14;struct E *base=(struct E*)func_00116E50(*(int *)(p+0x74),size+0x14,1,1);*(struct E **)(p+0x74)=base;base[count].f=value;int *dst=(int *)(*(int *)(p+0x74)+size);dst[0]=src[0];dst[1]=src[1];dst[2]=src[2];dst[3]=src[3];*(int *)(p+0x70)=*(int *)(p+0x70)+1;return count;}
+int func_00065DB0(int p,float value,int *src){struct E{int v[4];float f;};int heap_realloc(...);int count=*(int *)(p+0x70);int size=count*0x14;struct E *base=(struct E*)heap_realloc(*(int *)(p+0x74),size+0x14,1,1);*(struct E **)(p+0x74)=base;base[count].f=value;int *dst=(int *)(*(int *)(p+0x74)+size);dst[0]=src[0];dst[1]=src[1];dst[2]=src[2];dst[3]=src[3];*(int *)(p+0x70)=*(int *)(p+0x70)+1;return count;}
 
-int func_00065E10(int p,int *src,int value){struct E{int v[3];float f;};int func_00116E50(...);float func_0012E8C0(...);int count=*(int *)(p+0x78);int size=count*0x10;struct E *base=(struct E*)func_00116E50(*(int *)(p+0x7c),size+0x10,1,1);*(struct E **)(p+0x7c)=base;base[count].v[0]=src[0];base[count].v[1]=src[1];base[count].v[2]=src[2];float v=func_0012E8C0(src,value);(*(struct E **)(p+0x7c))[count].f=v;*(int *)(p+0x78)=*(int *)(p+0x78)+1;return count;}
+int func_00065E10(int p,int *src,int value){struct E{int v[3];float f;};int heap_realloc(...);float func_0012E8C0(...);int count=*(int *)(p+0x78);int size=count*0x10;struct E *base=(struct E*)heap_realloc(*(int *)(p+0x7c),size+0x10,1,1);*(struct E **)(p+0x7c)=base;base[count].v[0]=src[0];base[count].v[1]=src[1];base[count].v[2]=src[2];float v=func_0012E8C0(src,value);(*(struct E **)(p+0x7c))[count].f=v;*(int *)(p+0x78)=*(int *)(p+0x78)+1;return count;}
 
 void func_00065E70(int param_1)
 {

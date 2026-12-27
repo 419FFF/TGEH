@@ -277,7 +277,7 @@ void func_001060F0(void)
 
 int func_00106150(int param_1, int param_2, undefined4 param_3)
 {
-  int func_00116E50(...);
+  int heap_realloc(...);
   int n = *(int *)(param_1 + 0xd4);
   int found = -1;
   int i = 0;
@@ -296,7 +296,7 @@ int func_00106150(int param_1, int param_2, undefined4 param_3)
       return found;
     }
   }
-  *(int *)(param_1 + 0xd8) = func_00116E50(*(int *)(param_1 + 0xd8), n * 8 + 8, 1, 1);
+  *(int *)(param_1 + 0xd8) = heap_realloc(*(int *)(param_1 + 0xd8), n * 8 + 8, 1, 1);
   (*(int **)(param_1 + 0xd8))[*(int *)(param_1 + 0xd4) * 2] = param_2;
   (*(int **)(param_1 + 0xd8))[*(int *)(param_1 + 0xd4) * 2 + 1] = param_3;
   return (*(int *)(param_1 + 0xd4))++;

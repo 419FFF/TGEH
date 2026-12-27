@@ -32,7 +32,7 @@ void func_0011D000(char *name, int arg)
   extern unsigned int D_003281E0;
   extern char **D_003281D8;
   char *func_00116A90(int, int, int);
-  char **func_00116E50(char **, int, int, int);
+  char **heap_realloc(char **, int, int, int);
   struct H {
     static __forceinline void copy(char *dst, const char *src) { char c; do { c = *src++; *dst++ = c; } while (c != 0); }
     static __forceinline int hash(const char *s) { int sum = 0; while (*s) sum += *s++; return sum; }
@@ -51,7 +51,7 @@ void func_0011D000(char *name, int arg)
     }
     if (slot != (unsigned int)-1)
       break;
-    D_003281D8 = func_00116E50(D_003281D8, D_003281E0 * 4 + 0x28, 1, 1);
+    D_003281D8 = heap_realloc(D_003281D8, D_003281E0 * 4 + 0x28, 1, 1);
     D_003281E0 = D_003281E0 + 10;
   }
   char *p = func_00116A90(0x14c, 1, 1);
