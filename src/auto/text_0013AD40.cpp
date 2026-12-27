@@ -110,14 +110,14 @@ extern "C" __declspec(dllimport) void __stdcall RtlInitializeCriticalSection(voi
 void _func_0013AEC0(void)
 {
   int _func_0010BA93(void);
-  extern float _D_00334DC0;
+  extern int _D_00334CA8, *_D_00334DC0;
   extern int _D_00334E10;
   extern int _D_00334D3C;
   extern int _D_00334D38;
   extern int _D_00334CAC;
   extern int _D_00334E14;
   extern bool _D_00334CB8;
-  _D_00334DC0 = 0.0f;
+  _D_00334DC0 = &_D_00334CA8;
   _D_00334E10 = 1;
   _D_00334CAC = _func_0010BA93();
   _D_00334CB8 = false;

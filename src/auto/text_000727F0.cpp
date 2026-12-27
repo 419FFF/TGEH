@@ -412,6 +412,7 @@ static __declspec(noinline) void func_00073450(float *a, float *b, int color, in
 }
 
 /* Draws one glyph quad, or hands it to the pending callback when a selected entry is being drawn. */
+void func_00073600(unsigned char, float *, float *, int, float *, float *);
 static __forceinline void DrawGlyph(unsigned char &mode, float *a, float *b, int &color, float *u, float *v)
 {
   extern unsigned int D_002FA524;
@@ -429,7 +430,7 @@ static __forceinline void DrawGlyph(unsigned char &mode, float *a, float *b, int
                           (D_002FA520 * 51.0f + 102.0f) * 0.00392156886f, 0.698039234f);
   func_0006F4D0(1);
   ((void (*)(unsigned char, float *, float *, int, float *, float *))D_0032B70C)(mode, a, b, color, u, v);
-  D_0032B70C = 0;
+  D_0032B70C = (unsigned int)&func_00073600;
 }
 
 void func_00073600(unsigned char mode, float *a, float *b, int color, float *u, float *v)

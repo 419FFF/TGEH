@@ -193,6 +193,7 @@ void _func_001099A0(void)
   extern int D_00313A70, D_00332730;
   int func_000B0730(...);
   int func_000B09A0(...);
+  char func_000D5120(void);
   Startup config;
   memset(&config, 0, sizeof(config));
   config.width = 640;
@@ -206,7 +207,7 @@ void _func_001099A0(void)
   config.unk24 = 32;
   config.pushBuffer = 0x400000;
   config.unk2c = 8;
-  D_00332730 = 0;
+  D_00332730 = (int)&func_000D5120;
   D_00313A70 = 1;
   func_000B0730(&config);
   for (;;)

@@ -204,6 +204,7 @@ void __cdecl _func_000D9C50(void)
 {
   extern char *D_0031E514;
   extern int _D_0031B860;
+  extern char _D_0031B870[];
   extern ShakePart _D_0031E570[10];
   char *g = D_0031E514;
   _D_0031E570[0].node = *(int *)(g + 0x404);
@@ -243,7 +244,7 @@ void __cdecl _func_000D9C50(void)
   _D_0031E570[8].move.set(0.0f, 1500.0f, 200.0f);
   _D_0031E570[8].turn.set(0.0f, 0.05f, 0.2f);
   _D_0031E570[9].node = _D_0031B860;
-  *(float *)&_D_0031E570[9].pos = 0.0f;
+  _D_0031E570[9].pos = _D_0031B870;
   _D_0031E570[9].move.set(0.0f, 1500.0f, 200.0f);
   _D_0031E570[9].turn.set(0.0f, 0.05f, 0.2f);
   g[3] = 1;

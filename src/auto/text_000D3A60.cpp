@@ -92,7 +92,10 @@ void func_000D3A60(void)
   extern char D_0031B7F0[], D_0031B870[], D_0031ADA0[];
   extern Vec3_000D3A60 D_0031AD40, D_0031AD90, D_0031B8A0, D_0031B8F4;
   extern int D_0031ADC0, D_0031ADC4, D_0031ADC8, D_0031ADD0, D_0031ADD4;
-  extern float D_0031ADCC, D_0031ACAC, D_0033116C, D_0031B848;
+  extern float D_0031ADCC, D_0031ACAC;
+  // the hook that lists what a caster may hit; the old one is kept to put back later
+  extern int (*D_0033116C)(int, int, int, int *), (*D_0031B848)(int, int, int, int *);
+  int func_000D39E0(int, int, int, int *);
   extern int D_0031B7D0, D_0031B7D4, D_0031B7E0, D_0031B7E4, D_0031B7E8, D_0031B7CC, D_0031ACA4, D_0031ACA8;
   extern int D_0031B7DC, D_0031B7D8, D_0031B7C4, D_0031ADDC, D_0031ADD8, D_0031ADE4, D_0031ADE0;
   extern char D_0031ADB8, D_0031AD9C, D_0031ACA0;
@@ -255,7 +258,7 @@ void func_000D3A60(void)
   func_0012FE20(lightMatrix, D_001E52E4, D_001E52E8, 0.0f);
   func_001105E0(D_0031B844, lightMatrix, 0);
   D_0031B848 = D_0033116C;
-  D_0033116C = 0.0f;
+  D_0033116C = func_000D39E0;
 
   sound = func_001031C0(D_0031ACB4, "shoepulley");
   func_001031A0(sound, 0);

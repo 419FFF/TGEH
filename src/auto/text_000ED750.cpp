@@ -67,7 +67,7 @@ void __cdecl _func_000ED920(void)
     if (_D_00324650) {
         float d;
         _func_00120E20(0, 0, 0x459c4000, 0x43f00000);
-        _D_0032B70C = 0;
+        _D_0032B70C = (int)&_func_000ED830;
         _func_00120E00(_D_00313A74);
         _func_00120EA0(0, 1, 1, 0);
         _func_00120ED0(4, 5);

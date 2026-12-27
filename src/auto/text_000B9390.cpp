@@ -434,7 +434,9 @@ void func_000B9E10(void) {
  if(func_000D5120() && !D_003142FC) D_003142FC=1;
  if(D_003142FC && *(int*)((char*)q + q[0x27b0/4]*0x160 + 0x154)==2) func_000B88B0();
  if(*(char*)p) { func_00107C40(D_00325144,D_00308158,D_00308158); func_000B6BE0(); }
- D_002EEAB0=0; D_002EEAB4=0;
+ // two callbacks that do nothing: the linker gave both empty functions one address
+ void func_000688D0(void), func_000688D0(int);
+ D_002EEAB0=(int)(void (*)(void))func_000688D0; D_002EEAB4=(int)(void (*)(int))func_000688D0;
  if(func_000400D0()) func_000B6C80();
 }
 

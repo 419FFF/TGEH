@@ -63,6 +63,7 @@ void func_000BC360(void)
   extern char D_001D68E4;
   extern int D_00314B30;
   extern int D_0033116C;
+  int func_000BC340(int, int, int, int *);
   __declspec(align(16)) char m[64];
   func_0008F610(0);
   func_0008F740(0);
@@ -82,6 +83,6 @@ void func_000BC360(void)
   func_001105E0(D_00314B38, m, 0);
   func_00124AD0();
   D_00314300 = D_0033116C;
-  D_0033116C = 0;
+  D_0033116C = (int)&func_000BC340;
   func_0009C1F0(D_00314B30, -1);
 }

@@ -837,7 +837,7 @@ void _func_000DDB30(void) {
     func_0010FB70(obj, D_0031FC38, 3);
     func_0010FB70(obj, D_0031FC3C, 3);
     D_0031FC44 = D_0033116C;
-    *(float *)&D_0033116C = 0.0f;
+    D_0033116C = (int)&func_000DD4A0;
     if (D_00312D8C != 0)
         func_00110330(D_00312D8C, 0);
     func_00110300(*(int *)(D_0031E7F0 + 0x2c), D_001DB764, 0x18);

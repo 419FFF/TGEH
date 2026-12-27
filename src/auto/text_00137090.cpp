@@ -166,6 +166,7 @@ unsigned char func_00137690(int* s) {
  extern int D_003326AC,D_0033231C,D_00332288,D_00332290,D_003323E8,D_003323F4,D_00332334,D_00332240,D_003326A0,D_00332328;
  extern unsigned char D_00332710; extern unsigned short D_00332320,D_00332318;
  extern int D_00332658[10];
+ void func_00135990(void);
  int mode[5]; char caps[212]; unsigned int i;
  D_0033231C=func_00116A90((int)&func_00040000,0x80,1);
  ((void (__stdcall *)(void*))__imp__RtlInitializeCriticalSection)(&D_003326AC);
@@ -184,7 +185,7 @@ unsigned char func_00137690(int* s) {
  func_00136510(0xbf800000,0x3f800000,0xbf800000,0x3f800000);
  memset(D_00332658,0,sizeof(D_00332658));
  func_0014AF50(0x1359a0);
- for(i=0;i<10;i++){if(D_00332658[i]==0){D_00332658[i]=0;break;}}
+ for(i=0;i<10;i++){if(D_00332658[i]==0){D_00332658[i]=(int)&func_00135990;break;}}
  func_00137090(0,0,0x280,0x1e0);
  return 1;
 }

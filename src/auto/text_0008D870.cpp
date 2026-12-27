@@ -1113,7 +1113,7 @@ void _func_0008F740(int value)
 void func_0008F760(void)
 {
   extern int _D_0033116C;
-  _D_0033116C = 0;
+  _D_0033116C = (int)&func_0008F620;
 }
 
 void func_0008F770(void) {
