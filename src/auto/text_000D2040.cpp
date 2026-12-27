@@ -327,7 +327,7 @@ void RotatingPlatform_Update(void)
     }
 }
 
-void func_000D2750(void)
+void _func_000D2750(void)
 {
     extern unsigned D_00308158, g_player;
     int func_00103210(...); int func_00102E80(...); int func_00110420(...); int func_00110480(...);
@@ -335,8 +335,12 @@ void func_000D2750(void)
     int func_000CC130(...); int func_000CD0A0(...); int object_get_property(...); int func_000CC7C0(...);
     int func_0005CCC0(...); int func_0002D7B0(...); int object_activate(...); int func_001033A0(...);
     int func_000CCB10(...); int func_00100C30(...);
-    float c[16], b[16];
-    __declspec(align(16)) float a[16];
+    float parent_mtx[16], child_mtx[16];
+    __declspec(align(16)) float cam_mtx[16];
+
+    /* Scene setup: resets the flags and timers for the two linked props, lines
+       them up with their parents, reads the scene's settings from its property
+       table, then makes the player active. */
     D_0031A9F6=0; D_0031A9F4=1; D_0031A9F5=0;
     D_00311524 |= 2;
     func_00102E80(func_00103210(&D_001DAA80));
@@ -344,28 +348,28 @@ void func_000D2750(void)
     func_00110480(**(unsigned **)(*(unsigned *)(D_00318D14+0x2c)+0x2c),D_00313B60,0);
     func_00110330(*(unsigned *)(D_00318D14+0x2c),0);
     func_00110330(*(unsigned *)(D_00318D10+0x2c),1);
-    func_00110060(*(unsigned *)(D_00318D10+0x2c),b);
-    b[12]=0;b[13]=0;b[14]=0;
-    func_001105E0(*(unsigned *)(D_00318D10+0x2c),b,1);
+    func_00110060(*(unsigned *)(D_00318D10+0x2c),child_mtx);
+    child_mtx[12]=0;child_mtx[13]=0;child_mtx[14]=0;
+    func_001105E0(*(unsigned *)(D_00318D10+0x2c),child_mtx,1);
     func_00110000(*(unsigned *)(D_00318D10+0x2c));
-    unsigned v=**(unsigned **)(*(unsigned *)(D_00318D10+0x2c)+0x2c);
-    if(v) func_00110420(v,*(unsigned *)(D_00318D10+0x2c));
+    unsigned parent=**(unsigned **)(*(unsigned *)(D_00318D10+0x2c)+0x2c);
+    if(parent) func_00110420(parent,*(unsigned *)(D_00318D10+0x2c));
     func_00110480(**(unsigned **)(*(unsigned *)(D_00318D14+0x2c)+0x2c),*(unsigned *)(D_00318D10+0x2c),8);
     func_000CC130();
     D_0031A9B0=0;D_0031A9C4=0;
     D_0031A9AC=((D_0031AC49!=0)-1)&2;
     func_000CD0A0();
     D_0031A9E8=0x3fa00000;
-    float *p=(float *)object_get_property(D_00308158,&D_001DAA94,0);
-    if(p){
-        unsigned f=(int)*p;
-        D_00318D1C=f&1;D_00318E30=(f>>1)&1;D_0031A9B4=(f>>2)&1;D_0031A9E0=(f>>3)&1;
+    float *prop=(float *)object_get_property(D_00308158,&D_001DAA94,0);
+    if(prop){
+        unsigned flags=(int)*prop;
+        D_00318D1C=flags&1;D_00318E30=(flags>>1)&1;D_0031A9B4=(flags>>2)&1;D_0031A9E0=(flags>>3)&1;
     }
     if(D_0031A9E0) D_0031A9D8=0x3f7d70a4;
-    func_00110060(*(unsigned *)(D_00318D14+0x2c),c);
-    func_00110060(*(unsigned *)(D_00318D10+0x2c),a);
-    a[12]=c[12];a[13]=c[13];a[14]=c[14];
-    func_001105E0(*(unsigned *)(D_00318D10+0x2c),a,1);
+    func_00110060(*(unsigned *)(D_00318D14+0x2c),parent_mtx);
+    func_00110060(*(unsigned *)(D_00318D10+0x2c),cam_mtx);
+    cam_mtx[12]=parent_mtx[12];cam_mtx[13]=parent_mtx[13];cam_mtx[14]=parent_mtx[14];
+    func_001105E0(*(unsigned *)(D_00318D10+0x2c),cam_mtx,1);
     func_00110000(*(unsigned *)(D_00318D10+0x2c));
     func_000CC7C0();
     D_0031A954=1;D_0031A955=1;D_0031A9E4=0;
