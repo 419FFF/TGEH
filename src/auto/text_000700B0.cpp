@@ -444,7 +444,10 @@ int func_00070D60(void) {
     return mode_current;
 }
 
-void func_00070D70(char c, float *p2, float *p3, int p4, int *p5, int *p6)
+/* Handles one command of the edge/line stream: '>' starts an edge at `to`, '<' ends it at
+   `from`, any other code tags the open edge. Outside an edge it emits a quad (two triangles
+   as six vertices) from the two points, using the texture coordinates in u/v. */
+void func_00070D70(char code, float *from, float *to, int material, int *u, int *v)
 {
   extern int D_002FA320;
   extern char D_002FA31C;
@@ -454,58 +457,58 @@ void func_00070D70(char c, float *p2, float *p3, int p4, int *p5, int *p6)
   int func_00137A90(int, int);
   extern EdgeSeg D_002FA328[];
   extern int D_002FA334, D_002FA338;
-  if (c == '>') {
-    int o = D_002FA320 * 20;
-    *(float *)((char *)&D_002FA334 + o) = p3[0];
-    *(float *)((char *)&D_002FA338 + o) = p3[1];
-    *((char *)D_002FA328 + o) = 0;
+  if (code == '>') {
+    int offset = D_002FA320 * 20;
+    *(float *)((char *)&D_002FA334 + offset) = to[0];
+    *(float *)((char *)&D_002FA338 + offset) = to[1];
+    *((char *)D_002FA328 + offset) = 0;
     D_002FA31C = 1;
     return;
   }
   if (D_002FA31C != 0) {
-    if (c == '<') {
-      *(float *)&D_002FA328[D_002FA320].a = p2[0];
-      *(float *)&D_002FA328[D_002FA320].b = p2[1];
+    if (code == '<') {
+      *(float *)&D_002FA328[D_002FA320].a = from[0];
+      *(float *)&D_002FA328[D_002FA320].b = from[1];
       D_002FA320++;
       D_002FA31C = 0;
       return;
     }
     if (D_002FA328[D_002FA320].c == 0)
-      D_002FA328[D_002FA320].c = c;
+      D_002FA328[D_002FA320].c = code;
     return;
   }
   {
     float x, y;
-    y = p2[1]; x = p2[0];
+    y = from[1]; x = from[0];
     flush_vertex();
     g_vertex_x = x; g_vertex_y = y; g_vertex_z = 0;
-    func_00137A60(p4);
-    func_00137A90(p5[0], p6[0]);
-    y = p2[1]; x = p3[0];
+    func_00137A60(material);
+    func_00137A90(u[0], v[0]);
+    y = from[1]; x = to[0];
     flush_vertex();
     g_vertex_x = x; g_vertex_y = y; g_vertex_z = 0;
-    func_00137A60(p4);
-    func_00137A90(p5[1], p6[0]);
-    y = p3[1]; x = p3[0];
+    func_00137A60(material);
+    func_00137A90(u[1], v[0]);
+    y = to[1]; x = to[0];
     flush_vertex();
     g_vertex_x = x; g_vertex_y = y; g_vertex_z = 0;
-    func_00137A60(p4);
-    func_00137A90(p5[1], p6[1]);
-    y = p3[1]; x = p3[0];
+    func_00137A60(material);
+    func_00137A90(u[1], v[1]);
+    y = to[1]; x = to[0];
     flush_vertex();
     g_vertex_x = x; g_vertex_y = y; g_vertex_z = 0;
-    func_00137A60(p4);
-    func_00137A90(p5[1], p6[1]);
-    y = p3[1]; x = p2[0];
+    func_00137A60(material);
+    func_00137A90(u[1], v[1]);
+    y = to[1]; x = from[0];
     flush_vertex();
     g_vertex_x = x; g_vertex_y = y; g_vertex_z = 0;
-    func_00137A60(p4);
-    func_00137A90(p5[0], p6[1]);
-    y = p2[1]; x = p2[0];
+    func_00137A60(material);
+    func_00137A90(u[0], v[1]);
+    y = from[1]; x = from[0];
     flush_vertex();
     g_vertex_x = x; g_vertex_y = y; g_vertex_z = 0;
-    func_00137A60(p4);
-    func_00137A90(p5[0], p6[0]);
+    func_00137A60(material);
+    func_00137A90(u[0], v[0]);
   }
 }
 
