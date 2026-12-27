@@ -562103,6 +562103,7 @@
   "D_002EEF30": "g_cameraMatrix",
   "D_002F76FC": "keyframe_time",
   "D_002F770C": "keyframe_state",
+  "D_002F7710": "keyframe_hold_timer",
   "D_00302E20": "marks",
   "D_00304144": "mark_count",
   "D_00304200": "effect_slots",

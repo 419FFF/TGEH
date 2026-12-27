@@ -35,7 +35,7 @@ struct Grid_658A0 {
 
 /* this file's own state: static, so stores to it never alias pointer reads */
 static int keyframe_state;
-static float D_002F7710;
+static float keyframe_hold_timer;
 static float keyframe_time;
 static int D_002F7714;
 
@@ -104,16 +104,16 @@ void func_00065550(void)
 
     D_002F7714 = 1;
     keyframe_state = 3;
-    D_002F7710 = 1.0f;
+    keyframe_hold_timer = 1.0f;
     keyframe_path_update();
     keyframe_state = 3;
-    D_002F7710 = 1.0f;
+    keyframe_hold_timer = 1.0f;
     keyframe_path_update();
     keyframe_state = 3;
-    D_002F7710 = 1.0f;
+    keyframe_hold_timer = 1.0f;
     keyframe_path_update();
     keyframe_state = 3;
-    D_002F7710 = 1.0f;
+    keyframe_hold_timer = 1.0f;
     func_00110000(D_002F7720[11]);
     func_00110000(D_002F7730);
 }
