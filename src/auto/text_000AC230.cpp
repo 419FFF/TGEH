@@ -238,6 +238,9 @@ void func_000AC9B0(void) {
 }
 
 #pragma optimize("y", on)
+// Animates the open doors: advances each opening door's progress, swings its
+// mesh, and once the doors are mostly open, sweeps for actors the door has
+// caught and records them as hit.
 void door_update_all()
 {
     extern float door_open_progress[4], door_check_timer, D_001E461C, g_game_time, door_settle_time, D_00307DF4;
@@ -266,7 +269,7 @@ void door_update_all()
 
     for (unsigned int i = 0; i < 4; i++) {
         if (door_open_progress[i] != 0.0f && door_open_progress[i] != 1.0f) {
-            DoorMatrix mtx, rot;
+            DoorMatrix door_mtx, spin;
 
             door_open_progress[i] += 0.04f;
             door_check_timer += D_001E461C;
@@ -280,54 +283,54 @@ void door_update_all()
                 func_00110330(*D_003138D0[i], 1);
                 door_sfx_played[i] = 1;
             }
-            func_0012F120(&mtx);
-            func_0012E650(mtx.m[3], door_objects[i]->node->pos);
-            func_0012F120(&rot);
-            func_0012FE20(&rot, 0, 0, door_open_progress[i] * 1.5707964f);
-            func_0012F2E0(&mtx, &rot);
-            func_0012E590(mtx.m[3], door_objects[i]->node->pos);
-            func_001105E0(door_objects[i]->node, &mtx, 0);
-            func_0012F730(door_objects[i]->extent, door_objects[i]->node, &mtx);
+            func_0012F120(&door_mtx);
+            func_0012E650(door_mtx.m[3], door_objects[i]->node->pos);
+            func_0012F120(&spin);
+            func_0012FE20(&spin, 0, 0, door_open_progress[i] * 1.5707964f);
+            func_0012F2E0(&door_mtx, &spin);
+            func_0012E590(door_mtx.m[3], door_objects[i]->node->pos);
+            func_001105E0(door_objects[i]->node, &door_mtx, 0);
+            func_0012F730(door_objects[i]->extent, door_objects[i]->node, &door_mtx);
 
             if (door_check_timer > 0.25f) {
-                DoorList list;
-                DoorMatrix box;
-                DoorVec4 extent;
+                DoorList hits;
+                DoorMatrix door_box;
+                DoorVec4 ext;
 
-                func_00011CB0(&box, &mtx);
+                func_00011CB0(&door_box, &door_mtx);
                 DoorObject *obj = door_objects[i];
-                copy_vec(&extent.x, obj->extent);
-                copy_vec(box.m[3], &extent.x);
-                func_000696A0(box.m[3], max_extent(obj->extent), &list, 0);
-                for (int k = 0; k != list.count; k++) {
-                    DoorActor *actor = list.entries[k].actor;
+                copy_vec(&ext.x, obj->extent);
+                copy_vec(door_box.m[3], &ext.x);
+                func_000696A0(door_box.m[3], max_extent(obj->extent), &hits, 0);
+                for (int k = 0; k != hits.count; k++) {
+                    DoorActor *actor = hits.entries[k].actor;
                     if (actor) {
                         int j;
-                        bool isNew = true;
+                        bool is_new = true;
                         for (j = 0; j != door_hit_count; j++) {
-                            if (door_hit_actors[j] == actor) isNew = false;
+                            if (door_hit_actors[j] == actor) is_new = false;
                         }
-                        if (isNew && (actor->type == 0x19 || actor == D_00307DF8)) {
-                            DoorMatrix world, rel, inv;
-                            DoorVec4 pos, impact;
-                            float size[3];
-                            void *node;
+                        if (is_new && (actor->type == 0x19 || actor == D_00307DF8)) {
+                            DoorMatrix actor_world, rel_box, inv_world;
+                            DoorVec4 actor_pos, impact_pos;
+                            float half_size[3];
+                            void *actor_node;
 
-                            func_00110060(actor->node, &world);
-                            copy_vec(&pos.x, actor->pos);
-                            func_0012F7A0(&pos, &world);
-                            copy_vec(world.m[3], &pos.x);
-                            func_0012F310(&inv, &world);
-                            func_0012F250(&rel, &box, &inv);
-                            size[0] = door_objects[j]->node->halfX * 0.55f;
-                            size[2] = door_objects[j]->node->halfZ * 0.55f;
-                            size[1] = door_objects[j]->node->halfY;
-                            if (obb_overlap_test(actor->bounds, &rel, size)) {
+                            func_00110060(actor->node, &actor_world);
+                            copy_vec(&actor_pos.x, actor->pos);
+                            func_0012F7A0(&actor_pos, &actor_world);
+                            copy_vec(actor_world.m[3], &actor_pos.x);
+                            func_0012F310(&inv_world, &actor_world);
+                            func_0012F250(&rel_box, &door_box, &inv_world);
+                            half_size[0] = door_objects[j]->node->halfX * 0.55f;
+                            half_size[2] = door_objects[j]->node->halfZ * 0.55f;
+                            half_size[1] = door_objects[j]->node->halfY;
+                            if (obb_overlap_test(actor->bounds, &rel_box, half_size)) {
                                 init_hit(&actor->hit);
-                                copy_vec(&impact.x, actor->pos);
-                                func_001100A0(actor->node, &node);
-                                func_0012F7A0(&impact, node);
-                                copy_vec(actor->hit.pos, &impact.x);
+                                copy_vec(&impact_pos.x, actor->pos);
+                                func_001100A0(actor->node, &actor_node);
+                                func_0012F7A0(&impact_pos, actor_node);
+                                copy_vec(actor->hit.pos, &impact_pos.x);
                                 door_hit_actors[door_hit_count++] = actor;
                             }
                         }
