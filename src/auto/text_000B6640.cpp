@@ -6,6 +6,9 @@ struct InputAxis { float value; char pad[0x14]; };
 struct InputState { char pad[0x10]; InputAxis *axes; };
 struct LevelVec { float x, y, z; };
 
+// Per-frame update of the level-select screen: a small state machine that plays the
+// countdown and selection sounds, handles the pad's cursor axes, and hands off to the chosen
+// level. Every 25 frames it also moves the pending camera marker out of view.
 void func_000B6640(void)
 {
   extern int D_00313EE8, D_00313EF4, D_00313ED8, D_00313EE0, D_00313EEC, D_00313AD0, D_00313AF8;
