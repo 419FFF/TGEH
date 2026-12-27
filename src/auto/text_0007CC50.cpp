@@ -127,7 +127,7 @@ void func_0007CED0(void)
   int sound_find(...);
   int func_00102E80(...);
   int func_00110300(...);
-  int func_00110060(int, void *);
+  int node_copy_front_matrix(int, void *);
   int func_001105E0(int, void *, int);
   int func_00110000(int);
   __m128 dummy = _mm_setzero_ps();
@@ -135,7 +135,7 @@ void func_0007CED0(void)
   int *object = (int *)(g_player + 44);
   int node = *object;
   func_00102E80(sound_find(g_player, &D_001D44F8));
-  func_00110060(node, a);
+  node_copy_front_matrix(node, a);
   a[13] += 10000.0f;
   func_001105E0(node, a, 0);
   func_00110000(node);
@@ -148,7 +148,7 @@ void func_0007CED0(void)
 }
 
 #pragma optimize("y", on)
-void func_0007CF70(void) { extern int g_player; extern float D_001D2888; extern unsigned char D_00308151; extern int D_002FAC8C,D_002FAC90; int func_00110060(int,void*); int func_001105E0(int,void*,int); int func_00110000(int); void func_0005A750(void); __m128 dummy = _mm_setzero_ps(); float a[16]; int esi=*(int*)(g_player+44); func_00110060(esi,a); a[13] -= D_001D2888; func_001105E0(esi,a,0); func_00110000(esi); D_002FAC8C=0; D_002FAC90=0; if(!D_00308151)func_0005A750(); }
+void func_0007CF70(void) { extern int g_player; extern float D_001D2888; extern unsigned char D_00308151; extern int D_002FAC8C,D_002FAC90; int node_copy_front_matrix(int,void*); int func_001105E0(int,void*,int); int func_00110000(int); void func_0005A750(void); __m128 dummy = _mm_setzero_ps(); float a[16]; int esi=*(int*)(g_player+44); node_copy_front_matrix(esi,a); a[13] -= D_001D2888; func_001105E0(esi,a,0); func_00110000(esi); D_002FAC8C=0; D_002FAC90=0; if(!D_00308151)func_0005A750(); }
 #pragma optimize("", on)
 /* Draws a flat disc of radius scale in 20 wedges around the origin, each wedge
    a fan of quads from the centre to its two edge points. The vertex colour is
@@ -205,7 +205,7 @@ void _func_0007D1F0(void)
 {
   extern int g_player;
   extern float D_002FAC84, D_001E3F60, D_001E3F64, D_001E3F5C, D_001D2804, D_001D35F8;
-  int func_00110060(...); int func_00133F30(...); int func_001364D0(...); int func_001383B0(...); int func_001378E0(...); int end_vertex_batch(...);
+  int node_copy_front_matrix(...); int func_00133F30(...); int func_001364D0(...); int func_001383B0(...); int func_001378E0(...); int end_vertex_batch(...);
   struct __declspec(align(16)) Matrix { float m[4][4]; };
   struct __declspec(align(16)) Color { float r, g, b, a; };
   struct Light { unsigned int z[22]; };
@@ -225,7 +225,7 @@ void _func_0007D1F0(void)
       D_002FAC90 = 1;
       D_002FAC84 = 0.0f;
     }
-    func_00110060(*(int *)(g_player + 0x2c), &xform);
+    node_copy_front_matrix(*(int *)(g_player + 0x2c), &xform);
     xform.m[3][0] += *(float *)(g_player + 0x40);
     xform.m[3][1] += D_001E3F64 + *(float *)(g_player + 0x44);
     xform.m[3][2] += *(float *)(g_player + 0x48);

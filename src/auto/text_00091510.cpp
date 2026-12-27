@@ -533,13 +533,13 @@ void func_00092300(void)
 void _func_00092330(int obj)
 {
     extern int D_00306E4C, g_player, D_00306E38, D_00306E3C, D_00306E48, D_0030809C, D_00306E40;
-    int func_00115170(...), func_00110060(...), MatrixMultiplyInPlace(...), func_00110420(...), func_00110480(...), func_0011CFC0(...);
+    int func_00115170(...), node_copy_front_matrix(...), MatrixMultiplyInPlace(...), func_00110420(...), func_00110480(...), func_0011CFC0(...);
     __declspec(align(16)) float bone[16];
     __declspec(align(16)) float world[16];
     unsigned int i;
 
     func_00115170(*(int *)(g_player + 0x98), D_00306E4C, bone);
-    func_00110060(*(int *)(g_player + 0x2c), world);
+    node_copy_front_matrix(*(int *)(g_player + 0x2c), world);
     MatrixMultiplyInPlace(bone, world);
     (*(float **)(*(int *)(*(int *)(obj + 0x50) + 0x2c) + 4))[0] = bone[12];
     (*(float **)(*(int *)(*(int *)(obj + 0x50) + 0x2c) + 4))[1] = bone[13];

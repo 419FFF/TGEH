@@ -100,7 +100,7 @@ char func_00069E60(void *, void *, int, void *, bool);
 char func_00069D30(void *, void *, int, void *);
 float Cos(float);
 void func_00112FA0(void *, float);
-void func_00110060(int, void *);
+void node_copy_front_matrix(int, void *);
 void func_000660C0(int, void *, void *, void *, int);
 void func_0012F610(void *, void *);
 void func_0012E6D0(void *, void *, void *);
@@ -151,7 +151,7 @@ void func_0006C850(uint *param_1, int *param_2)
   char func_00069D30(void *, void *, int, void *);
   float Cos(float);
   void func_00112FA0(void *, float);
-  void func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   void func_000660C0(int, void *, void *, void *, int);
   void func_0012F610(void *, void *);
   void func_0012E6D0(void *, void *, void *);
@@ -324,7 +324,7 @@ void func_0006C850(uint *param_1, int *param_2)
           {
             continue;
           }
-          func_00110060(*((int volatile *) mesh), &world);
+          node_copy_front_matrix(*((int volatile *) mesh), &world);
           func_000660C0((*(NearList *volatile *)&param_2[0xb])->entries[i].model, &inv, &scale, &world, 0);
         }
         if (*((volatile int *) &D_0032F714) > last)
@@ -412,7 +412,7 @@ void func_0006C850(uint *param_1, int *param_2)
           char *owner = (*(NearList *volatile *)&param_2[0xb])->entries[k].item;
           if (owner && (owner[0x14] == 2))
           {
-            func_00110060(*((int *) (owner + 0x2c)), &world);
+            node_copy_front_matrix(*((int *) (owner + 0x2c)), &world);
             M4 box;
             box.Copy(world);
             box.m[12] = *((float *) (owner + 0xe8));

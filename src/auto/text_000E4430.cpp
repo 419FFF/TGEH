@@ -21,7 +21,7 @@ struct Trail
 #pragma optimize("y", on)
 void func_000E4430(void *param)
 {
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_001105E0(...);
   int object_activate(...);
   int func_0009D280(...);
@@ -32,7 +32,7 @@ void func_000E4430(void *param)
   TrailMtx local;
   int i;
 
-  func_00110060(trail->nodes[0]->frame, &local);
+  node_copy_front_matrix(trail->nodes[0]->frame, &local);
   if (trail->reset) {
     for (i = 0; i < 4; i++) {
       trail->mats[i] = local;

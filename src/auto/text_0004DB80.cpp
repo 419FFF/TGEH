@@ -49,7 +49,7 @@ float __cdecl _func_0004DB80(int a, int b)
 }
 
 extern "C" int _func_00115100(int, void *);
-extern "C" void _func_00110060(int, float *);
+extern "C" void node_copy_front_matrix(int, float *);
 extern "C" void _func_001105E0(int, float *, int);
 extern "C" void _func_001100A0(int, float *);
 extern "C" void _func_0012F7A0(float *, float *);

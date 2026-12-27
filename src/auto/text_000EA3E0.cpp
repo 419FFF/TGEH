@@ -9,11 +9,11 @@ struct Mover { int obj; int state; float timer; float vx; float vy; int anim; };
 static __forceinline void copy_transform(int obj, char *name)
 {
   int find_object_by_name(char *);
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void func_001105E0(int, float *, int);
   __declspec(align(16)) float m[16];
   int source = *(int *)(find_object_by_name(name) + 0x2c);
-  func_00110060(source, m);
+  node_copy_front_matrix(source, m);
   func_001105E0(*(int *)(obj + 0x2c), m, 1);
 }
 
@@ -29,14 +29,14 @@ static __forceinline bool launch_when_close(void)
 {
   extern float D_00323E94, D_00323E98;
   extern int D_00323E8C, D_00323E88, D_00323EAC;
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   float Cos(float);
   float Sin(float);
   __declspec(align(16)) float m[16];
   float n[16];
   float d, speed;
-  func_00110060(*(int *)(D_00323E88 + 0x2c), m);
-  func_00110060(*(int *)(D_00323EAC + 0x2c), n);
+  node_copy_front_matrix(*(int *)(D_00323E88 + 0x2c), m);
+  node_copy_front_matrix(*(int *)(D_00323EAC + 0x2c), n);
   d = m[13] - n[13] - 50.0f;
   if (d > 0.0f && d < 100.0f) {
     D_00323E8C = 4;

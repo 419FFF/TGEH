@@ -92,7 +92,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
   void func_0004FE30(Actor_50860 *, PathWalker_50860 *);
   void func_0004FEC0(Actor_50860 *, PathWalker_50860 *);
   void func_0004FF10(Actor_50860 *, PathWalker_50860 *);
-  void func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   void func_0012F4C0(void *, void *, void *);
   void func_0012E750(void *);
   void func_000475E0(void *, void *, void *, float, void *);
@@ -282,8 +282,8 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
     break;
   }
 
-  func_00110060(*(int *)(g_player + 0x2c), &playerMatrix);
-  func_00110060(actor->node, &actorMatrix);
+  node_copy_front_matrix(*(int *)(g_player + 0x2c), &playerMatrix);
+  node_copy_front_matrix(actor->node, &actorMatrix);
   func_0012F4C0(&playerLocal, &playerMatrix, &actorMatrix);
   func_0012E750(&scale);
   if (walker->tilted)

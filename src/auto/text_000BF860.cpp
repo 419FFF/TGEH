@@ -29,7 +29,7 @@ extern "C" double fabs(double);
 void _func_000BF860(int *mode)
 {
   extern float D_001E461C;
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   float func_0012EA60(...);
   float func_00131760(void);
   int func_00103210(char *);
@@ -58,7 +58,7 @@ void _func_000BF860(int *mode)
     D_00314E68 = D_00314E68 + D_001E461C;
     if (D_00314E64 == 0 && D_00314E68 > 0.5f) {
       float dir[4];
-      func_00110060(*(int *)(D_00307DF8 + 0x2c), &D_00314E00);
+      node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &D_00314E00);
       dir[0] = D_00314D30 - D_00314D80;
       dir[1] = 0.0f;
       dir[3] = 0.0f;
@@ -76,7 +76,7 @@ void _func_000BF860(int *mode)
     if (D_00314E68 > 1.2f) {
       if (D_00314E65 != 0) {
         func_00103990(func_00103210(&D_001D98C8), 0);
-        func_00110060(*(int *)(D_00307DF8 + 0x2c), cam.mtx);
+        node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), cam.mtx);
         if ((float)fabs(cam.mtx[12] - D_00314E30) < 50.0f && (float)fabs(cam.mtx[14] - D_00314E38) < 50.0f) {
           char *p = D_00307DF8 + 0x150;
           if (p[0x25] == 0) {
@@ -97,8 +97,8 @@ void _func_000BF860(int *mode)
     Vec3 a;
     float f;
     int obj = find_object_by_name(&D_001D9794);
-    func_00110060(*(int *)(obj + 0x2c), &D_00314D00);
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), &D_00314D50);
+    node_copy_front_matrix(*(int *)(obj + 0x2c), &D_00314D00);
+    node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &D_00314D50);
     f = func_00131760() * 6.2831855f;
     func_0012FE20(&cam.m, 0, f, 0);
     BARRIER32 BARRIER16 BARRIER8 BARRIER1

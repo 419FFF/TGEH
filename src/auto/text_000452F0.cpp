@@ -175,7 +175,7 @@ void func_00045790(int param_1)
   struct Vec { int x, y, z; };
   struct S { int *path; float speed; float delay; int state; float wait; float waitEnd; char paused; int anim;
              float time; float length; int startSound[2]; int endSound[2]; };
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void func_00110420(int, int);
   void func_00110480(int, int, int);
   void func_001105E0(int, float *, int);
@@ -194,7 +194,7 @@ void func_00045790(int param_1)
   __declspec(align(16)) float m[16];
 
   mover = *(S **)(param_1 + 0x110);
-  func_00110060(*(int *)(param_1 + 0x2c), m);
+  node_copy_front_matrix(*(int *)(param_1 + 0x2c), m);
   switch (mover->state) {
   case 0:
     h = **(int **)(*(int *)(param_1 + 0x2c) + 0x2c);

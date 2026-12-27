@@ -92,7 +92,7 @@ static __forceinline void ladder_apply_offset(LadderObj *obj, LadderState *s)
   func_00110000(obj->node);
 }
 
-void func_00110060(int, LadderMtx *);
+void node_copy_front_matrix(int, LadderMtx *);
 float func_000A2310(int *);
 int anim_is_playing(int *);
 void anim_play(int *, int, int, int, float, float);
@@ -125,7 +125,7 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
   LadderMtx start, finish;
   LadderVec delta;
   AnimProp *anim = 0;
-  func_00110060(D_00313B60, &camMtx);
+  node_copy_front_matrix(D_00313B60, &camMtx);
   char flip = 0;
   int *obj = &a->anim;
   float frame = func_000A2310(obj);
@@ -322,7 +322,7 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
 /* An earlier attempt at func_0003AEB0, unused. */
 static void ladder_update_old(int a, char *p)
 {
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   float func_000A2310(int);
   int anim_is_playing(int);
   void anim_play(int, int, unsigned int, unsigned int, float, float);
@@ -360,7 +360,7 @@ static void ladder_update_old(int a, char *p)
   char dir;
   float speed;
 
-  func_00110060(D_00313B60, camMtx);
+  node_copy_front_matrix(D_00313B60, camMtx);
   anim = 0;
   obj = a + 0x64;
   flip = 0;
@@ -604,7 +604,7 @@ void func_0003B990(int object, char *state)
   int find_object_by_name(...);
   int func_00110300(int, void *, int);
   void func_00110330(int, int);
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void func_001105E0(int, void *, int);
   void func_00028AE0(int);
   void func_00110420(int, int);
@@ -644,7 +644,7 @@ void func_0003B990(int object, char *state)
         /* Target is a physical object: move its matrix up by 50 and release it. */
         __declspec(align(16)) float matrix[16];
         func_00110330(func_00110300(*(int *)(*(int *)(state + 0x360) + 0x2c), D_001D460C, 0x18), 0);
-        func_00110060(*(int *)(target + 0x2c), matrix);
+        node_copy_front_matrix(*(int *)(target + 0x2c), matrix);
         matrix[13] = matrix[13] + 50.0f;
         func_001105E0(*(int *)(target + 0x2c), matrix, 0);
         func_00028AE0((int)target);

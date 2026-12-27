@@ -20,7 +20,7 @@ static __declspec(noinline) void func_00034B80(char *ground, char *state, int ob
 {
     extern float float_0_0, D_001D421C, D_001D4218, D_001D4214, D_001D420C, D_001D4208, D_001D4204;
     float func_0012EA60(float *);
-    void func_00110060(int, float *);
+    void node_copy_front_matrix(int, float *);
     void vec3_rotate(float *, const float *);
     void vec3_cross(float *, const float *, const float *);
     float func_0012E8C0(const float *, const float *);
@@ -50,7 +50,7 @@ static __declspec(noinline) void func_00034B80(char *ground, char *state, int ob
     ((int *)normal)[2] = *(int *)(ground + 0xa4);
     ((int *)normal)[3] = *(int *)(ground + 0xa8);
     func_0012EA60(normal);
-    func_00110060(*(int *)(obj + 0x2c), rot);
+    node_copy_front_matrix(*(int *)(obj + 0x2c), rot);
     up[0] = 0.0f;
     up[1] = 0.0f;
     up[2] = 1.0f;

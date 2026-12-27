@@ -43,7 +43,7 @@ void func_000E5040(int trigger, int obj)
     void func_001105E0(int, void *, int);
     void func_00110000(int);
     void func_00110330(int, int);
-    void func_00110060(int, void *);
+    void node_copy_front_matrix(int, void *);
     float Vec3Normalize(void *, void *);
     void func_0012ED20(void *, void *, float);
     void func_0012E590(void *, void *);
@@ -85,7 +85,7 @@ void func_000E5040(int trigger, int obj)
             item->scale += D_001E461C * 0.1f;
             if (item->scale > 0.1f)
                 item->scale = 0.1f;
-            func_00110060(*(int *)(item->obj + 0x2c), &mtx);
+            node_copy_front_matrix(*(int *)(item->obj + 0x2c), &mtx);
             scaleMatrixE5(&mtx, item->scale);
             func_00048430(item->arg, &item->f, &mtx.m[12], &vel, item->speed, 3);
             func_001100A0(*(int *)(owner->unkBA4 + 0x2c), &parent2);
@@ -120,7 +120,7 @@ void func_000E5040(int trigger, int obj)
                 item->state = 0;
                 func_00110330(*(int *)(item->obj + 0x2c), 0);
             }
-            func_00110060(*(int *)(item->obj + 0x2c), &m);
+            node_copy_front_matrix(*(int *)(item->obj + 0x2c), &m);
             func_0012ED20(&tmp, &item->v, D_001E461C * item->speed);
             tmp.y += 0.25f;
             func_0012E590(&m.m[12], &tmp);

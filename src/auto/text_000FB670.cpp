@@ -23,7 +23,7 @@ unsigned char func_000FB670(unsigned int a, int **p)
   extern float D_001E3A48;
   int func_0009DAC0(...);
   int *func_000F8F40(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_001105E0(...);
   int func_00110000(...);
   int func_00110420(...);
@@ -37,7 +37,7 @@ unsigned char func_000FB670(unsigned int a, int **p)
     D_001E3A48 = g_game_time;
   }
   int *r = func_000F8F40(func_0009DAC0(p[2]));
-  func_00110060(child, local);
+  node_copy_front_matrix(child, local);
   func_001105E0(node, local, 0);
   func_00110000(node);
   if (node[11])

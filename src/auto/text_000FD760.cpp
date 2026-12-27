@@ -72,7 +72,7 @@ unsigned char _func_000FD950(int *p, int *q) { extern int D_003248E8, D_003248EC
 char func_000FD990(int param_1, int param_2)
 {
   extern int g_player, D_00308158;
-  char func_00011D20(...); int func_00110060(...); int func_0012F730(...);
+  char func_00011D20(...); int node_copy_front_matrix(...); int func_0012F730(...);
   int v[4];
   __declspec(align(16)) char m[0x40];
   if (func_00011D20(g_player) == 0) {
@@ -85,7 +85,7 @@ char func_000FD990(int param_1, int param_2)
     v[0] = *(int*)(g_player + 0xe8);
     v[1] = *(int*)(g_player + 0xec);
     v[2] = *(int*)(g_player + 0xf0);
-    func_00110060(*(int*)(g_player + 0x2c), m);
+    node_copy_front_matrix(*(int*)(g_player + 0x2c), m);
     func_0012F730(p, v, m);
     p[7] = **(int**)(param_2 + 4);
   }
@@ -316,7 +316,7 @@ char func_000FDF30(void) {
 
 unsigned char _func_000FDF40(void){extern char _D_001D7248;int find_object_by_name(void*);int _func_000688D0(int);int p=find_object_by_name(&_D_001D7248);_func_000688D0(*(int*)(p+0x2c));return 1;}
 
-unsigned char _func_000FDF60(void* self,int* p){extern int* func_0009CBE0(...);extern int func_00110060(...);extern int func_000B6510(...);extern int _D_001D7BE0;int** slot=(int**)(func_0009CBE0(&_D_001D7BE0)+0x110/4);int* c=(int*)*p;int value=*(int*)(*(int*)(c[0x2c/4]+0x2c));char* base=(char*)*slot;*(int*)(base+0xd90)=value;func_00110060(c[0x2c/4],base+0xd50);func_000B6510(5,0);return 1;}
+unsigned char _func_000FDF60(void* self,int* p){extern int* func_0009CBE0(...);extern int node_copy_front_matrix(...);extern int func_000B6510(...);extern int _D_001D7BE0;int** slot=(int**)(func_0009CBE0(&_D_001D7BE0)+0x110/4);int* c=(int*)*p;int value=*(int*)(*(int*)(c[0x2c/4]+0x2c));char* base=(char*)*slot;*(int*)(base+0xd90)=value;node_copy_front_matrix(c[0x2c/4],base+0xd50);func_000B6510(5,0);return 1;}
 
 void func_000FDFB0(void) {
     int func_000C1370(...);
@@ -384,7 +384,7 @@ unsigned char _func_000FE230(unsigned int a,unsigned int* p){extern int func_000
 
 unsigned char func_000FE250(int *p){int _func_00012D60(...);_func_00012D60(*(int*)((char*)p+0xc),0x46);return 1;}
 
-unsigned char func_000FE270(void) { extern int * volatile g_player; int func_00110060(int,void*); int func_0012ECA0(void*,int); int func_001105E0(int,void*,int); int func_00110000(int); __declspec(align(16)) char local[0x40]; func_00110060(g_player[0x2c/4],local); func_0012ECA0(local,0xbf800000); func_0012ECA0(local+0x20,0xbf800000); func_001105E0(g_player[0x2c/4],local,0); func_00110000(g_player[0x2c/4]); return 1; }
+unsigned char func_000FE270(void) { extern int * volatile g_player; int node_copy_front_matrix(int,void*); int func_0012ECA0(void*,int); int func_001105E0(int,void*,int); int func_00110000(int); __declspec(align(16)) char local[0x40]; node_copy_front_matrix(g_player[0x2c/4],local); func_0012ECA0(local,0xbf800000); func_0012ECA0(local+0x20,0xbf800000); func_001105E0(g_player[0x2c/4],local,0); func_00110000(g_player[0x2c/4]); return 1; }
 
 unsigned char _func_000FE2E0(int p,int q){int func_0002D9B0(...);extern int g_player;func_0002D9B0(g_player,*(int*)(q+4)+4);return 1;}
 

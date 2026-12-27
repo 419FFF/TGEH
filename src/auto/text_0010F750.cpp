@@ -366,7 +366,7 @@ void func_00110000(int p)
  }
 }
 
-void func_00110060(int p, struct CopyBlock *out)
+void node_copy_front_matrix(int p, struct CopyBlock *out)
 {
  int func_0010FC60(...);
  struct CopyBlock *src;

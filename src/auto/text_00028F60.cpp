@@ -133,7 +133,7 @@ undefined4 func_000291F0(int param_1)
 void func_00029200(int obj)
 {
  int func_00116A90(...),object_get_property(...),func_0009CD40(...),func_00045A60(...),func_000A1BB0(...),func_00131990(...);
- void func_00110060(...); float angle_from_xz(...);
+ void node_copy_front_matrix(...); float angle_from_xz(...);
  extern char D_001D3854,D_001D383C,D_001D2950,D_001D3830,D_001D2940,D_001D381C,D_001D3808,D_001D3800,D_001D29C7;
  int *trail = (int*)(obj + 0x17c);
  int *state = (int*)func_00116A90(0x90,1,1), *prop;
@@ -149,7 +149,7 @@ void func_00029200(int obj)
  prop = (int*)object_get_property(obj, &D_001D2940, 0);
  if (prop) { state[0x18] = prop[0]; state[0x19] = prop[1]; state[0x1a] = prop[2]; }
  state[0x20] = -1; state[0x21] = -1;
- func_00110060(*(int*)(obj + 0x2c), state + 8);
+ node_copy_front_matrix(*(int*)(obj + 0x2c), state + 8);
  *(float*)(state + 0x1f) = angle_from_xz(state[0x10], state[0x12]);
  state[4] = object_get_property(obj, &D_001D381C, 0);
  state[5] = object_get_property(obj, &D_001D3808, 0);

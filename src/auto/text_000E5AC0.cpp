@@ -17,7 +17,7 @@ void _func_000E5AC0(void)
     void func_000B6BE0(void);
     int func_00103210(char *);
     void func_00103990(int, int);
-    void func_00110060(int, void *);
+    void node_copy_front_matrix(int, void *);
     void func_0007E330(void *);
     void func_000120B0(char *, float, int, int);
     void func_000E45C0(int, int);
@@ -99,7 +99,7 @@ void _func_000E5AC0(void)
             func_00103990(handle, 0);
             break;
         }
-        func_00110060(*(int *)(level + 0xb90), mtx);
+        node_copy_front_matrix(*(int *)(level + 0xb90), mtx);
         func_0007E330(&mtx[12]);
         func_000120B0(p, -1.0f, 0, 0);
         *(int *)(level + 0xba0) = 0;

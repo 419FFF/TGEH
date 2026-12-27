@@ -114,7 +114,7 @@ unsigned char func_00012120(int obj, int *pos, int *arg, int transform, unsigned
  extern int g_player, D_003251B8, D_00325200, D_00325150;
  void MatrixStore(void *,int);
  void func_0012F7A0(int *,int);
- void func_00110060(int,void *);
+ void node_copy_front_matrix(int,void *);
  void func_0012F310(void *,void *);
  void func_0012F250(void *,void *,void *);
  unsigned char obb_overlap_test(int *,void *,int *);
@@ -128,7 +128,7 @@ unsigned char func_00012120(int obj, int *pos, int *arg, int transform, unsigned
  p[0]=pos[0]; p[1]=pos[1]; p[2]=pos[2];
  func_0012F7A0(p,transform);
  ((int*)n)[12]=p[0]; ((int*)n)[13]=p[1]; ((int*)n)[14]=p[2];
- func_00110060(*(int*)(g_player+0x2c),m);
+ node_copy_front_matrix(*(int*)(g_player+0x2c),m);
  half_extents[0]=*(int*)(g_player+0xe8); half_extents[1]=*(int*)(g_player+0xec); half_extents[2]=*(int*)(g_player+0xf0);
  func_0012F7A0(half_extents,(int)m);
  ((int*)m)[12]=half_extents[0]; ((int*)m)[13]=half_extents[1]; ((int*)m)[14]=half_extents[2];
@@ -158,7 +158,7 @@ unsigned char _func_00012360(int obj, int *pos, int a, int b, unsigned char c)
 {
     extern int g_player, D_003251B8, D_00325200, D_00325150;
     extern void _func_0012F7A0(int *, int);
-    extern void _func_00110060(int, void *);
+    extern void node_copy_front_matrix(int, void *);
     extern unsigned char _func_00113380(int *, int, int *, int);
     extern void _func_00107C40(int, int, int);
     int v[8];
@@ -167,7 +167,7 @@ unsigned char _func_00012360(int obj, int *pos, int a, int b, unsigned char c)
     int *q = v + 4;
     p[0] = pos[0]; p[1] = pos[1]; p[2] = pos[2];
     _func_0012F7A0(p, b);
-    _func_00110060(*(int *)(g_player + 0x2c), buf);
+    node_copy_front_matrix(*(int *)(g_player + 0x2c), buf);
     q[0] = *(int *)(g_player + 0xe8);
     q[1] = *(int *)(g_player + 0xec);
     q[2] = *(int *)(g_player + 0xf0);
@@ -203,7 +203,7 @@ unsigned char func_000124E0(int obj, undefined4 mtx, undefined4 name, float scal
 {
   int func_00110300(...);
   int func_00115100(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int object_get_property(...);
   extern undefined D_001D2878;
   int _ftol2(...);
@@ -235,7 +235,7 @@ unsigned char func_000124E0(int obj, undefined4 mtx, undefined4 name, float scal
     iVar3 = func_00110300(*(undefined4 *)(obj + 0x2c),name,0x18);
     iVar4 = func_00115100(*(undefined4 *)(obj + 0x98),name);
     if (iVar4 != -1) {
-      func_00110060(*(undefined4 *)(g_player + 0x2c),m);
+      node_copy_front_matrix(*(undefined4 *)(g_player + 0x2c),m);
       q[0] = *(undefined4 *)(g_player + 0xe8);
       q[1] = *(undefined4 *)(g_player + 0xec);
       q[2] = *(undefined4 *)(g_player + 0xf0);
@@ -279,7 +279,7 @@ unsigned char func_000124E0(int obj, undefined4 mtx, undefined4 name, float scal
       }
         } else {
       if (iVar3 != 0) {
-        func_00110060(iVar3,t);
+        node_copy_front_matrix(iVar3,t);
         iVar4 = object_get_property(obj,((undefined *)&D_001D2878),0);
         if (iVar4 != 0) {
           uVar2 = (unsigned char)(int)*(float *)iVar4;

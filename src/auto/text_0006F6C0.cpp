@@ -29,13 +29,13 @@ void func_0006F820(void)
   extern int D_001E3CD8, D_002FA068, D_002FA078;
   extern float D_002FA080, D_002FA060;
   extern char D_002FA05C;
-  int func_00110060(...), func_001105E0(...);
+  int node_copy_front_matrix(...), func_001105E0(...);
   __declspec(align(16)) float m[16];
   float t;
 
   switch (D_001E3CD8) {
   case 2:
-    func_00110060(D_002FA068, m);
+    node_copy_front_matrix(D_002FA068, m);
     t = (1.0f - D_002FA080) * (1.0f - D_002FA080);
     m[12] = 5.0f * t;
     m[13] = -40.0f * t;
@@ -52,7 +52,7 @@ void func_0006F820(void)
     func_001105E0(D_002FA078, m, 0);
     break;
   case 1:
-    func_00110060(D_002FA068, m);
+    node_copy_front_matrix(D_002FA068, m);
     t = (1.0f - D_002FA080) * (1.0f - D_002FA080);
     m[12] = 5.0f * t;
     m[13] = -40.0f * t;
@@ -188,7 +188,7 @@ void func_0006FD40(void) {
 
 void func_0006FD50(int p) { extern int D_00308158; extern int D_002FA2CC; extern int D_002FA088[256]; extern int _func_0009CC90(int,int); int x=_func_0009CC90(D_00308158,p); D_002FA088[D_002FA2CC]=x; ++D_002FA2CC; }
 
-bool func_0006FD80(void) { extern int g_player; extern int D_002FA2CC; extern int D_002FA088[]; extern void _func_00110060(int, float *); extern void vec3_sub_out(float *, float *, int); extern void vec3_world_to_local(float *, float *, int); extern float fabs_f(float); __declspec(align(16)) float m[16]; __declspec(align(16)) float v[4]; __declspec(align(16)) float d[4]; int i; _func_00110060(*(int *)(g_player + 0x2c), m); for (i = 0; i < D_002FA2CC; i++) { vec3_sub_out(v, &m[12], D_002FA088[i] + 0x48); vec3_world_to_local(d, v, D_002FA088[i]); if (fabs_f(d[0]) < *(float *)(D_002FA088[i] + 0x54) && fabs_f(d[1]) < *(float *)(D_002FA088[i] + 0x58) && fabs_f(d[2]) < *(float *)(D_002FA088[i] + 0x5c)) return true; } return false; }
+bool func_0006FD80(void) { extern int g_player; extern int D_002FA2CC; extern int D_002FA088[]; extern void node_copy_front_matrix(int, float *); extern void vec3_sub_out(float *, float *, int); extern void vec3_world_to_local(float *, float *, int); extern float fabs_f(float); __declspec(align(16)) float m[16]; __declspec(align(16)) float v[4]; __declspec(align(16)) float d[4]; int i; node_copy_front_matrix(*(int *)(g_player + 0x2c), m); for (i = 0; i < D_002FA2CC; i++) { vec3_sub_out(v, &m[12], D_002FA088[i] + 0x48); vec3_world_to_local(d, v, D_002FA088[i]); if (fabs_f(d[0]) < *(float *)(D_002FA088[i] + 0x54) && fabs_f(d[1]) < *(float *)(D_002FA088[i] + 0x58) && fabs_f(d[2]) < *(float *)(D_002FA088[i] + 0x5c)) return true; } return false; }
 
 void func_0006FE60(void)
 {
@@ -205,7 +205,7 @@ void func_0006FE60(void)
     void func_00116800(int);
     int func_0013A0A0(int, float);
     void func_00116820(void);
-    void func_00110060(int, float *);
+    void node_copy_front_matrix(int, float *);
     void func_0013ABA0(int, float *);
     void func_0013ABC0(int, float *);
     void func_0013AB80(int, float *);
@@ -254,7 +254,7 @@ void func_0006FE60(void)
             D_002FA2C4 = func_0013A0A0(sound, 1.0f);
             func_00116820();
             --*(short *)(D_002FA0AC[state * 5 + D_002FA2C8] + 0x2a);
-            func_00110060(*(int *)(g_player + 0x2c), listener_mtx);
+            node_copy_front_matrix(*(int *)(g_player + 0x2c), listener_mtx);
             vel[0] = 0.0f;
             vel[1] = 0.0f;
             vel[2] = 0.0f;

@@ -140,7 +140,7 @@ void func_000688D0(void);
 void func_0009D780(Obj *obj);
 void func_0011BED0(void);
 void func_0009D9E0(Obj *obj);
-void func_00110060(Model *model, void *out);
+void node_copy_front_matrix(Model *model, void *out);
 void object_activate(Obj *obj);
 int func_00110300(Model *model, const char *name, int flags);
 void func_00088A50(int a, float b, int c);

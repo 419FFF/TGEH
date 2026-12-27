@@ -14,7 +14,7 @@ struct Vec39D30 { int x,y,z; };
 extern char func_000A21A0(int);
 extern void func_000A1D10(int, int, int, int, int, int);
 extern float *object_get_property(int, void *, int);
-extern void func_00110060(int, void *);
+extern void node_copy_front_matrix(int, void *);
 extern void func_00090A90(int, void *);
 extern int sound_find(int, void *);
 extern void sound_play(int, int);

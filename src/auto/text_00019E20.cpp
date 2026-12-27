@@ -14,7 +14,7 @@ void _func_00019E20(int obj)
   int object_get_property(...);
   extern char D_001D2DC0, D_001D2DB4, D_001D2DA8, D_001D2D98, D_001D2940, D_001D2D80, D_001D2D68, D_001D2D5C;
   int func_0009CC90(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F7A0(...);
   float func_0012EA60(...);
   float angle_from_xz(float, float);
@@ -51,7 +51,7 @@ void _func_00019E20(int obj)
   data[8] = object_get_property(obj, &D_001D2D68, 0);
   data[9] = object_get_property(obj, &D_001D2D5C, 0);
   data[0] = 0;
-  func_00110060(*(int *)(obj + 0x2c), &place.matrix);
+  node_copy_front_matrix(*(int *)(obj + 0x2c), &place.matrix);
   place.pos.x = *(float *)(obj + 0xe8);
   place.pos.z = *(float *)(obj + 0xf0);
   place.pos.y = 0.0f;

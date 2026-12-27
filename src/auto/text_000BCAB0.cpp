@@ -15,7 +15,7 @@ extern void func_000B6600(int);
 extern void func_000B54A0(int);
 extern void func_000B54B0(int);
 extern void func_001105E0(int, float *, int);
-extern void func_00110060(int, float *);
+extern void node_copy_front_matrix(int, float *);
 extern void func_000BC9D0(float);
 extern void func_001007B0(int);
 extern int D_00314C74;
@@ -48,7 +48,7 @@ static inline void copy_node_matrix(int *obj, char *name)
 {
     __declspec(align(16)) float t[16];
     int r = find_object_by_name(name);
-    func_00110060(*(int *)(r + 0x2c), t);
+    node_copy_front_matrix(*(int *)(r + 0x2c), t);
     func_001105E0(obj[0x2c / 4], t, 1);
 }
 
@@ -85,7 +85,7 @@ static inline void place_goat_object(GoatObject *obj, char *name)
 {
     __declspec(align(16)) float m[16];
     int node = ((GoatObject *)find_object_by_name(name))->node;
-    func_00110060(node, m);
+    node_copy_front_matrix(node, m);
     node = obj->node;
     func_001105E0(node, m, 1);
 }
@@ -165,7 +165,7 @@ extern float D_00314CDC;
 extern float D_00314C7C[][3];
 extern float D_00314CA0[];
 extern float D_00314CB8[];
-extern void func_00110060(int, float *);
+extern void node_copy_front_matrix(int, float *);
 extern void _func_000BCAB0(float *, float *, float *, float);
 extern float Sin(float);
 extern void func_00011E30(float *, float *, float *);
@@ -190,7 +190,7 @@ void func_000BCBB0(void)
         D_00314CF8 -= D_001D314C;
         if (D_00314CF8 < D_001D27EC)
             D_00314CF8 = 0.5f;
-        func_00110060(D_00314BB8[D_00314CF0 * 12][0x2c / 4], pose);
+        node_copy_front_matrix(D_00314BB8[D_00314CF0 * 12][0x2c / 4], pose);
         _func_000BCAB0(D_002EEC10, D_00314CE0, &pose[12], D_00314CF8);
         return;
     }
@@ -232,7 +232,7 @@ void goat_game_init(void)
     func_0005CCC0(0x10);
     **(int **)(g_player + 0x110) = 2;
     func_00102E80(sound_find(g_player, D_001D44F8));
-    func_00110060(((GoatObject *)find_object_by_name(D_001D95D0))->node, start_mtx);
+    node_copy_front_matrix(((GoatObject *)find_object_by_name(D_001D95D0))->node, start_mtx);
     func_000BC9D0(0.0f);
 
     goat_game.goats[0].object = (GoatObject *)find_object_by_name(D_001D95C4);
@@ -309,11 +309,11 @@ void goat_game_init(void)
     }
     goat_game.timer = 0.0f;
     goat_game.savedCount = saved_count;
-    func_00110060(((GoatObject *)find_object_by_name(D_001D94BC))->node, node_mtx);
+    node_copy_front_matrix(((GoatObject *)find_object_by_name(D_001D94BC))->node, node_mtx);
     goat_vec3_set(&goat_game.cameraFocus, node_mtx[12], node_mtx[13], node_mtx[14]);
-    func_00110060(((GoatObject *)find_object_by_name(D_001D95D0))->node, node_mtx);
+    node_copy_front_matrix(((GoatObject *)find_object_by_name(D_001D95D0))->node, node_mtx);
     goat_vec3_set(&goat_game.cameraStart, node_mtx[12], node_mtx[13], node_mtx[14]);
-    func_00110060(((GoatObject *)find_object_by_name(D_001D94A4))->node, node_mtx);
+    node_copy_front_matrix(((GoatObject *)find_object_by_name(D_001D94A4))->node, node_mtx);
     goat_vec3_set(&goat_game.daddyPos, node_mtx[12], node_mtx[13], node_mtx[14]);
     goat_game.unkF0[0] = 1100.0f;
     goat_game.unkF0[1] = 2000.0f;
@@ -564,7 +564,7 @@ void _func_000BD6E0(S_BD6E0 *seq)
       seq->f10 = (D_001E461C * seq->f14) + seq->f10;
       if (seq->f10 > D_001D31CC)
     {
-      func_00110060(D_00314BB8[D_00314C74 * 12][0x2c / 4], m);
+      node_copy_front_matrix(D_00314BB8[D_00314C74 * 12][0x2c / 4], m);
       func_001105E0(D_00314BB8[D_00314C74 * 12][0x2c / 4], m, 1);
       func_000F8FA0(seq->a0);
       seq->state = 8;

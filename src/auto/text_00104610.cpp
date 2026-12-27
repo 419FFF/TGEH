@@ -12,7 +12,7 @@ void func_00104610(void)
     int *func_0009C7A0(int, char *, int);
     int func_0013E600(char *, char *);
     int find_object_by_name(char *);
-    void func_00110060(int, void *);
+    void node_copy_front_matrix(int, void *);
     float func_0012E7B0(float *, float *);
     void func_00128840(int, float);
     void func_000FA700(char *);
@@ -29,8 +29,8 @@ void func_00104610(void)
         return;
     if (!func_0013E600(&D_00324F30, &D_001DE79C))
         return;
-    func_00110060(*(int *)(find_object_by_name(&D_001DE78C) + 0x2c), mat2);
-    func_00110060(D_00313B60, mat1);
+    node_copy_front_matrix(*(int *)(find_object_by_name(&D_001DE78C) + 0x2c), mat2);
+    node_copy_front_matrix(D_00313B60, mat1);
     x = func_0012E7B0((float *)(mat2 + 0x30), (float *)(mat1 + 0x30));
     if (x < 100.0f)
         x = 1.0f;

@@ -11,7 +11,7 @@ struct Model_0001B0D0 { int unk0[3]; char name[32]; short refCount; unsigned sho
 
 void func_0001AF40(int param_1)
 {
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_00110330(...);
   extern int D_003268B0;
   float func_000A2310(...);
@@ -34,7 +34,7 @@ void func_0001AF40(int param_1)
 
   iVar5 = *(int *)(param_1 + 0x114);
   uVar1 = **(int **)(*(int *)(param_1 + 0x2c) + 0x2c);
-  func_00110060(*(int *)(param_1 + 0x2c), local_50);
+  node_copy_front_matrix(*(int *)(param_1 + 0x2c), local_50);
   func_00110330(*(int *)(param_1 + 0x2c), 0);
   iVar2 = *(int *)(param_1 + 0x2c);
   if (*(unsigned char *)(iVar2 + 0x22) == D_003268B0) {
@@ -262,7 +262,7 @@ void _func_0001B520(int actor, int kind, int state)
     int func_001100A0(int, float *);
     int func_0012F7A0(float *, float);
     float func_0012E870(float *, float *);
-    int func_00110060(...);
+    int node_copy_front_matrix(...);
     int func_0008F900(...);
     char func_000B5650(int);
     int func_000B8120(...);
@@ -320,7 +320,7 @@ void _func_0001B520(int actor, int kind, int state)
         char *name = *(char **)(actor + 0xc);
         if (name != 0 && name[0] == 'h' && name[1] == 'y' && name[2] == 'd' &&
             name[3] == 'r' && name[4] == 'a') {
-            func_00110060(*(int *)(actor + 0x2c), mtx);
+            node_copy_front_matrix(*(int *)(actor + 0x2c), mtx);
             func_0008F900(mtx[3]);
         }
         func_0001AF40(actor);

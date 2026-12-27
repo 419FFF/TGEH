@@ -16,7 +16,7 @@
     void vec3_world_to_local(SwingVec *, SwingVec *, SwingMtx *);
     void sound_play(int, int);
     void func_00110480(int, SwingNode *, int);
-    void func_00110060(SwingNode *, SwingMtx *);
+    void node_copy_front_matrix(SwingNode *, SwingMtx *);
     void func_001105E0(SwingNode *, SwingMtx *, int);
     void func_00110000(SwingNode *);
     void func_00110330(SwingNode *, int);
@@ -150,7 +150,7 @@
             if (self->otherNode) {
                 if (!self->otherNode->unk2C)
                     func_00110480(*object->node->unk2C, self->otherNode, 8);
-                func_00110060(object->node, &hitMtx);
+                node_copy_front_matrix(object->node, &hitMtx);
                 func_001105E0(self->otherNode, &hitMtx, 0);
                 func_00110000(self->otherNode);
                 SwingNode *node = object->node;
@@ -169,7 +169,7 @@
                 break;
             self->sinkState = 5;
             if (self->otherNode) {
-                func_00110060(object->node, &hitMtx);
+                node_copy_front_matrix(object->node, &hitMtx);
                 func_001105E0(self->otherNode, &hitMtx, 0);
                 func_00110000(self->otherNode);
                 SwingNode *node = object->node;
@@ -362,7 +362,7 @@
             for (int i = 0; i != hits.count; i++) {
                 if (hits.hits[i].node) {
                     bool touch;
-                    func_00110060(hits.hits[i].node, &hitMtx);
+                    node_copy_front_matrix(hits.hits[i].node, &hitMtx);
                     if (object->shape == 2)
                         touch = func_0011AF80(hits.hits[i].node, &mtx, object->radius, &hitMtx);
                     else
@@ -377,7 +377,7 @@
     }
     func_001105E0(object->node, &world, 1);
     if (HIT == object) {
-        func_00110060(PLAYER->node, &mtx);
+        node_copy_front_matrix(PLAYER->node, &mtx);
         if (!self->damage) {
             if (self->turning == 1) {
                 turn.x = PLAYER->center.x;

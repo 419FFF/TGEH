@@ -104,7 +104,7 @@
     func_0011BED0();
     func_0009D9E0(D_00314F14);
     func_000688D0();
-    func_00110060(D_00314F14->model, D_00314F20);
+    node_copy_front_matrix(D_00314F14->model, D_00314F20);
     object_activate(D_00307DF8);
 #if !(CUT & 8)
     D_00314FF8 = find_object_by_name(D_001DA658);

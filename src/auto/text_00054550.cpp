@@ -4,12 +4,12 @@
 
 #pragma optimize("y", on)
 void func_00054550(int a,int b){
-  int func_00110060(...);int func_0012F7A0(...);float sqrt_f(float);
+  int node_copy_front_matrix(...);int func_0012F7A0(...);float sqrt_f(float);
   __declspec(align(16)) float buf[16];
   int v[4];
   *(int*)(b+0x98)=0x49;
   v[0]=*(int*)(a+0xe8);v[2]=*(int*)(a+0xf0);v[1]=0;
-  func_00110060(*(int*)(a+0x2c),buf);
+  node_copy_front_matrix(*(int*)(a+0x2c),buf);
   func_0012F7A0(v,buf);
   *(int*)(b+0x138)=v[0];*(int*)(b+0x13c)=v[1];*(int*)(b+0x140)=v[2];
   float y=*(float*)(a+0xf8);
@@ -20,7 +20,7 @@ void func_00054550(int a,int b){
 }
 void _func_00054620(int p1, int p2)
 {
-  int _func_00110060(...);
+  int node_copy_front_matrix(...);
   int _func_0012F7A0(...);
   __declspec(align(16)) float local[16];
   int trip[4];
@@ -31,7 +31,7 @@ void _func_00054620(int p1, int p2)
   trip[0] = *(int *)(p1 + 0xe8);
   trip[2] = *(int *)(p1 + 0xf0);
   trip[1] = 0;
-  _func_00110060(*(int *)(p1 + 0x2c), local);
+  node_copy_front_matrix(*(int *)(p1 + 0x2c), local);
   _func_0012F7A0(trip, local);
   {
     int x = trip[0];
@@ -59,7 +59,7 @@ void _func_00054620(int p1, int p2)
 // rebuilds the actor's transform and draws its extra parts.
 void func_000546E0(char *actor, char *state)
 {
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   extern char *D_00307DF8;
   unsigned int func_00047960(...);
   int func_000A22B0(char *, int, int, int, int, float);
@@ -95,7 +95,7 @@ void func_000546E0(char *actor, char *state)
   char *p;
   float f;
 
-  func_00110060(*(int *)(D_00307DF8 + 0x2c), cam);
+  node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), cam);
   flags = func_00047960(actor, state + 0x6c, *(int *)(state + 0x90), *(int *)(state + 0x84), 0, 0);
   switch (*(int *)(state + 0x98)) {
   case 0x57:

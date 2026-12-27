@@ -11,7 +11,7 @@ extern char _D_001D33EC,_D_001D33E4,_D_001D33D0,_D_001D33BC,_D_001D33A4,_D_001D3
 extern int _D_001D3364,_D_001D3368;
 extern short _D_001D336C;
 extern float float_1_0,_D_001D31C8;
-int _func_00116A90(...),asset_list_load(...),_func_00048720(...),object_get_property(...),strnicmp_ci(...),heap_realloc(...),_func_00110060(...),anim_play(...),_func_00115170(...),vec3_sub(...),_func_0009CC90(...),sound_find(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
+int _func_00116A90(...),asset_list_load(...),_func_00048720(...),object_get_property(...),strnicmp_ci(...),heap_realloc(...),node_copy_front_matrix(...),anim_play(...),_func_00115170(...),vec3_sub(...),_func_0009CC90(...),sound_find(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
 float angle_from_xz(...),_func_0009A8A0(...);
 
 
@@ -19,7 +19,7 @@ extern "C" float func_0012E910(void *);
 extern "C" void func_0007E470(int);
 extern "C" unsigned int enemy_sense_player(int, void *, int, int, int, int);
 extern "C" void func_00021E40(int, int);
-extern "C" void func_00110060(int, void *);
+extern "C" void node_copy_front_matrix(int, void *);
 extern "C" void func_00045D00(int, void *);
 extern "C" void func_00045C20(int, int, int);
 extern "C" int func_00045F80(int, void *);
@@ -109,7 +109,7 @@ void func_00022020(int actor)
       break;
 
     case 2:
-      func_00110060(*(int *)(D_00307DF8 + 0x2c), &old);
+      node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &old);
       func_00045D00(walk[3], walk + 9);
       func_00045C20(walk[3], 1, 1);
       if (func_00045F80(walk[3], &old.pos) == 0)
@@ -127,7 +127,7 @@ void func_00022020(int actor)
     case 3:
       if (func_000492F0(walk[3], walk + 9, walk + 0x10) != 0)
       {
-        func_00110060(*(int *)(D_00307DF8 + 0x2c), &old);
+        node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &old);
         func_00045D00(walk[3], walk + 9);
         func_00045C20(walk[3], 1, 1);
         if (func_00045F80(walk[3], &old.pos) == 0)
@@ -271,7 +271,7 @@ void func_00022020(int actor)
     pos.y = 0.0f;
     pos.z = *(float *)(actor + 0xf0);
     func_000475E0(&mat, &pos, walk + 9, walk[0x10], walk + 0xc);
-    func_00110060(*(int *)(actor + 0x2c), &old);
+    node_copy_front_matrix(*(int *)(actor + 0x2c), &old);
     func_0012E6D0(&delta, &mat.pos, &old.pos);
     if (vec3_length_sq(&delta) > 1e-6f)
     {

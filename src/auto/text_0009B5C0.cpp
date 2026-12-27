@@ -82,7 +82,7 @@ void func_0009B5C0(int param_1)
   int func_000F5F70(...);
   int scene_init(...);
   int func_00107720(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_001105E0(...);
   int func_00110000(...);
   unsigned int func_0013B380(...);
@@ -236,7 +236,7 @@ void func_0009B5C0(int param_1)
   D_003080B0 = find_object_by_name(D_001D734C);
   D_00307D00 = find_object_by_name(D_001D42F0);
   D_00307CFC = find_object_by_name(D_001D7348);
-  func_00110060(((Node *)D_003080B0)->node, &matrix);
+  node_copy_front_matrix(((Node *)D_003080B0)->node, &matrix);
   func_001105E0(((Node *)D_00307D00)->node, &matrix, 0);
   func_00110000(((Node *)D_00307D00)->node);
   func_001105E0(((Node *)D_00307CFC)->node, &matrix, 0);

@@ -18,7 +18,7 @@ void func_0007D780(int obj, int param_2, char draw)
   void func_001383B0(void);
   int func_0011BDD0(int, int);
   void func_00133F30(int *);
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void MatrixStore(float *, int);
   void func_001364D0(float *);
   void sincos_f(float, float *, float *);
@@ -64,7 +64,7 @@ void func_0007D780(int obj, int param_2, char draw)
   render_state[17] = 0;
   render_state[19] = 2;
   func_00133F30(render_state);
-  func_00110060(D_00313B60, view_mtx);
+  node_copy_front_matrix(D_00313B60, view_mtx);
   MatrixStore(world_mtx, param_2);
   world_mtx[0] = view_mtx[0]; world_mtx[1] = view_mtx[1]; world_mtx[2] = view_mtx[2];
   world_mtx[4] = view_mtx[4]; world_mtx[5] = view_mtx[5]; world_mtx[6] = view_mtx[6];

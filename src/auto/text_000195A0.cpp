@@ -7,7 +7,7 @@ void _func_000195A0(int param_1)
     extern int D_003080FC, D_00307DF8, D_00307DD8;
     extern float g_game_time, D_001E461C, float_0_0;
     void func_001100A0(int, float **);
-    void func_00110060(int, float *);
+    void node_copy_front_matrix(int, float *);
     void func_0010FF70(int, float *);
     void func_001105E0(int, float *, int);
     int func_0013E469(char *, const char *, ...);
@@ -184,7 +184,7 @@ void _func_000195A0(int param_1)
     func_0012FD80(rotation.m[0], twist);
     if (D_00307DD8 == s->base) {
         float *pos;
-        func_00110060(*(int *)(D_00307DF8 + 0x2c), cameraMatrix.m[0]);
+        node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), cameraMatrix.m[0]);
         func_001100A0(s->base, &pos);
         func_0012F890(cameraMatrix.m[3], pos);
     }

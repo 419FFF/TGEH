@@ -34,7 +34,7 @@ void func_0006D7A0(SweepObject *self, SweepMatrix *m, SweepQuery *query)
   float func_0012E940(...);
   int func_0006C850(...);
   int func_0012ED20(void *, void *, float);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F7A0(...);
   float fabs_f(float);
   int func_0012F310(...);
@@ -90,7 +90,7 @@ void func_0006D7A0(SweepObject *self, SweepMatrix *m, SweepQuery *query)
       SweepVec box;
       int i;
       step = self->size[1];
-      func_00110060(self->frame, &mtx);
+      node_copy_front_matrix(self->frame, &mtx);
       center = self->center;
       center.y += v.y * 0.5f;
       func_0012F7A0(&center, &mtx);
@@ -101,7 +101,7 @@ void func_0006D7A0(SweepObject *self, SweepMatrix *m, SweepQuery *query)
       for (i = 0; i < list->count; i++) {
         if (list->entries[i].obj) {
           objPos = list->entries[i].obj->pos;
-          func_00110060(list->entries[i].obj->frame, &objMtx);
+          node_copy_front_matrix(list->entries[i].obj->frame, &objMtx);
           offset = list->entries[i].obj->offset;
           func_0012F7A0(&offset, &objMtx);
           objMtx.SetPos(offset);
@@ -463,7 +463,7 @@ void _func_0006E3F0(void)
     double func_00131610(...);
     int func_0012F120(float *);
     int func_0012FE20(float *, float, float, float);
-    int func_00110060(...);
+    int node_copy_front_matrix(...);
     int func_001105E0(...);
     void func_0006E360(int);
     int func_00110140(...);
@@ -498,7 +498,7 @@ void _func_0006E3F0(void)
                     yaw = func_00131610(*(int *)(ref_node + 0x20), *(int *)(ref_node + 0x28)) + D_001D286C;
                     func_0012F120(rot);
                     func_0012FE20(rot, 0, yaw, 0);
-                    func_00110060(obj, pose);
+                    node_copy_front_matrix(obj, pose);
                     pose[0] = rot[0];
                     pose[1] = rot[1];
                     pose[2] = rot[2];

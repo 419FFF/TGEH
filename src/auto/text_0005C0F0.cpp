@@ -109,7 +109,7 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float radius)
 {
   void func_0012F120(void *);
   void func_00112FA0(CameraPoint *, float);
-  void func_00110060(void *, void *);
+  void node_copy_front_matrix(void *, void *);
   void func_0011AF80(void *, void *, float, void *);
   void vec3_scale(CameraPoint *, CameraPoint *, float);
   void vec3_add_to(CameraBits *, CameraPoint *);
@@ -163,7 +163,7 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float radius)
     for (i = 0; i < motion->objectCount; i++)
     {
       __declspec(align(16)) float matrix[16];
-      func_00110060(motion->objects[i], matrix);
+      node_copy_front_matrix(motion->objects[i], matrix);
       *(CameraBits *)&query[12] = *position;
       func_0011AF80(motion->objects[i], query, radius, matrix);
     }
@@ -527,7 +527,7 @@ void _func_0005CCF0(unsigned int *out)
     struct __declspec(align(16)) Matrix { Vec4 row[3]; Vec4 pos; };
     struct __declspec(align(16)) Offset { float v[4]; };
     struct Player { char pad0[0x2c]; int model; char pad30[4]; float height; char pad38[0x60]; int anim; };
-    int func_00110060(...), func_00115170(...), MatrixMultiplyInPlace(...), func_0012F5B0(...), func_000A1F50(...), func_0012E590(...);
+    int node_copy_front_matrix(...), func_00115170(...), MatrixMultiplyInPlace(...), func_0012F5B0(...), func_000A1F50(...), func_0012E590(...);
     extern int D_002EED64;
     extern int D_002EEC00, D_002EECA0;
     extern int D_00307DF8;
@@ -536,7 +536,7 @@ void _func_0005CCF0(unsigned int *out)
     Vec4 &old = f.old; Matrix &camera = f.camera; Matrix &joint = f.joint; Offset &offset = f.offset;
 
     ((int *)&old)[0] = out[0]; ((int *)&old)[1] = out[1]; ((int *)&old)[2] = out[2];
-    func_00110060(((Player *)D_002EED64)->model, &camera);
+    node_copy_front_matrix(((Player *)D_002EED64)->model, &camera);
     func_00115170(((Player *)D_002EED64)->anim, 0, &joint);
     MatrixMultiplyInPlace(&joint, &camera);
     out[0] = *(int *)&joint.pos.x; out[1] = *(int *)&joint.pos.y; out[2] = *(int *)&joint.pos.z; out[3] = *(int *)&joint.pos.w;

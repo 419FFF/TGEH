@@ -23,7 +23,7 @@ void func_0005F310(char param_1)
   extern undefined4 D_002EED18;
   int func_000F8F40(...);
   extern undefined4 D_00313B60;
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   extern undefined4 D_002EED64;
   int func_0005DB00(...);
   int func_000606C0(...);
@@ -95,7 +95,7 @@ void func_0005F310(char param_1)
   *(int *)&D_002EEEE0 = 0x40000000;
   *(int *)&D_002EEEDC = 0x3f800000;
   D_002EED18 = func_000F8F40(**(undefined4 **)(D_00313B60 + 0x2c));
-  func_00110060(*(undefined4 *)(D_002EED64 + 0x2c),&work.follow);
+  node_copy_front_matrix(*(undefined4 *)(D_002EED64 + 0x2c),&work.follow);
   func_0005DB00();
   step = 0;
   do {

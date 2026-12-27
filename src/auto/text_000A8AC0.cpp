@@ -19,7 +19,7 @@ void func_000A8AC0()
   extern float D_00313044, D_001E461C, D_001D27F4, float_0_0, float_1_0, D_001D4508;
   extern unsigned int *D_00313048;
   extern char D_001D7B64;
-  int func_00110330(...), sound_play(...), func_00048430(...), func_0012F120(...), func_0012ECA0(...), vec3_cross(...), func_00110000(...), func_00110060(...), func_001105E0(...), func_00102E80(...), func_0009CB40(...), func_001100A0(...);
+  int func_00110330(...), sound_play(...), func_00048430(...), func_0012F120(...), func_0012ECA0(...), vec3_cross(...), func_00110000(...), node_copy_front_matrix(...), func_001105E0(...), func_00102E80(...), func_0009CB40(...), func_001100A0(...);
   float func_0012EA60(...);
   int func_001031A0(int, float);
   A8AC0Work work;
@@ -70,7 +70,7 @@ void func_000A8AC0()
       D_00313044 = float_0_0;
       goto ending;
     }
-    func_00110060(*(int *)(D_00312E18 + 0x2c), frame);
+    node_copy_front_matrix(*(int *)(D_00312E18 + 0x2c), frame);
     func_00048430(D_00313048, &D_00313044, &frame[12], 0, 0x44960000, 1);
     func_001105E0(*(int *)(D_00312E18 + 0x2c), frame, 0);
     break;
@@ -111,7 +111,7 @@ void _func_000A8E40(void)
   extern int D_00312E20[8][4][4];
   extern int D_00312DE8[8];
   extern float D_00313020[8], D_001E4680[8];
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F120(...);
   int func_0012FE20(...);
   int func_0012E650(...);
@@ -128,7 +128,7 @@ void _func_000A8E40(void)
   if (D_00312E1C == 0) {
     for (i = 0; i < 8; i++) {
       D_00313020[i] = 0.0f;
-      func_00110060(D_00312DE8[i], D_00312E20[i]);
+      node_copy_front_matrix(D_00312DE8[i], D_00312E20[i]);
     }
     D_00312E1C = 1;
   }

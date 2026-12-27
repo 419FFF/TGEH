@@ -27,7 +27,7 @@ void npc_patrol_update(int actor, int patrol)
   int func_00047960(...);
   float func_00131760(...);
   int anim_play(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   extern undefined4 g_player;
   int func_00045D00(...);
   int func_00045C20(...);
@@ -67,7 +67,7 @@ void npc_patrol_update(int actor, int patrol)
     break;
   case PATROL_IDLE:
     if ((senseFlags & 3) != 0) {
-      func_00110060(*(undefined4 *)(g_player + 0x2c),playerTransform.matrix);
+      node_copy_front_matrix(*(undefined4 *)(g_player + 0x2c),playerTransform.matrix);
       func_00045D00(*(undefined4 *)(patrol + 0x68),patrol + 0x138);
       func_00045C20(*(undefined4 *)(patrol + 0x68),1,0);
       result = func_0004F660(actor,patrol,patrol + 0x138,playerTransform.position);
@@ -90,7 +90,7 @@ void npc_patrol_update(int actor, int patrol)
       *(undefined4 *)(patrol + 0x98) = PATROL_START_IDLE;
     }
     if ((senseFlags & 3) != 0) {
-      func_00110060(*(undefined4 *)(g_player + 0x2c),playerTransform.matrix);
+      node_copy_front_matrix(*(undefined4 *)(g_player + 0x2c),playerTransform.matrix);
       func_00045D00(*(undefined4 *)(patrol + 0x68),patrol + 0x138);
       func_00045C20(*(undefined4 *)(patrol + 0x68),1,0);
       result = func_0004F660(actor,patrol,patrol + 0x138,playerTransform.position);
@@ -104,7 +104,7 @@ void npc_patrol_update(int actor, int patrol)
     }
     break;
   case PATROL_CHECK_PLAYER:
-    func_00110060(*(undefined4 *)(g_player + 0x2c),playerTransform.matrix);
+    node_copy_front_matrix(*(undefined4 *)(g_player + 0x2c),playerTransform.matrix);
     func_00045D00(*(undefined4 *)(patrol + 0x68),patrol + 0x138);
     func_00045C20(*(undefined4 *)(patrol + 0x68),1,0);
     result = func_0004F660(actor,patrol,patrol + 0x138,playerTransform.position);
@@ -122,7 +122,7 @@ void npc_patrol_update(int actor, int patrol)
   case PATROL_APPROACH:
     result = func_0004F910(actor,patrol,*(undefined4 *)(patrol + 0x68));
     if (result == 0) break;
-    func_00110060(*(undefined4 *)(g_player + 0x2c),playerTransform.matrix);
+    node_copy_front_matrix(*(undefined4 *)(g_player + 0x2c),playerTransform.matrix);
     func_00045D00(*(undefined4 *)(patrol + 0x68),patrol + 0x138);
     func_00045C20(*(undefined4 *)(patrol + 0x68),1,0);
     result = func_0004F660(actor,patrol,patrol + 0x138,playerTransform.position);
@@ -160,7 +160,7 @@ void npc_patrol_update(int actor, int patrol)
     result = anim_is_playing(actor + 100);
     if (result != 0) goto finishAlert;
     *(undefined1 *)(actor + 0x175) = 0;
-    func_00110060(*(undefined4 *)(g_player + 0x2c),playerTransform.matrix);
+    node_copy_front_matrix(*(undefined4 *)(g_player + 0x2c),playerTransform.matrix);
     func_00045D00(*(undefined4 *)(patrol + 0x68),patrol + 0x138);
     func_00045C20(*(undefined4 *)(patrol + 0x68),1,0);
     result = func_0004F660(actor,patrol,patrol + 0x138,playerTransform.position);

@@ -34,7 +34,7 @@ char _func_000B5650(int);
 void _func_0005CCC0(int);
 char _func_00011D20(int);
 char _func_0007D5B0(int);
-void _func_00110060(int, void *);
+void node_copy_front_matrix(int, void *);
 void _func_001100A0(int, float **);
 void _func_0012F7A0(float *, float *);
 void _func_0012F730(int, float *, void *);
@@ -49,7 +49,7 @@ void _func_00107C40(int, int, int);
     *(int *)(D_00307DF8 + 0x160) = obj; \
     *(int *)(D_00307DF8 + 0x178) = kind; \
     COPY_POS(v, D_00307DF8) \
-    _func_00110060(*(int *)(D_00307DF8 + 0x2c), m); \
+    node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), m); \
     _func_0012F730(D_00307DF8 + 0x150, v, m);
 #define HIT_NOTIFY() \
     _func_00107C40(D_003251B8, D_00307DF8, obj); \
@@ -127,19 +127,19 @@ void func_0002E990(int param_1, char param_2)
 }
 
 typedef unsigned int u32;
-extern int func_00110060(...),func_0012F7A0(...),func_0012F4C0(...),obb_overlap_test(...);
-bool func_0002EB20(int a,int b,int *p) { extern int func_00110060(...),func_0012F7A0(...),func_0012F4C0(...),obb_overlap_test(...); __declspec(align(16)) float v[4]; __declspec(align(16)) float m[16]; __declspec(align(16)) char out[0x40]; func_00110060(p[11],m); v[0]=((float*)p)[16]; v[1]=((float*)p)[17]; v[2]=((float*)p)[18]; func_0012F7A0(v,m); m[12]=v[0]; m[13]=v[1]; m[14]=v[2]; func_0012F4C0(out,a,m); return (bool)(char)obb_overlap_test(p+12,out,b); }
+extern int node_copy_front_matrix(...),func_0012F7A0(...),func_0012F4C0(...),obb_overlap_test(...);
+bool func_0002EB20(int a,int b,int *p) { extern int node_copy_front_matrix(...),func_0012F7A0(...),func_0012F4C0(...),obb_overlap_test(...); __declspec(align(16)) float v[4]; __declspec(align(16)) float m[16]; __declspec(align(16)) char out[0x40]; node_copy_front_matrix(p[11],m); v[0]=((float*)p)[16]; v[1]=((float*)p)[17]; v[2]=((float*)p)[18]; func_0012F7A0(v,m); m[12]=v[0]; m[13]=v[1]; m[14]=v[2]; func_0012F4C0(out,a,m); return (bool)(char)obb_overlap_test(p+12,out,b); }
 
 bool func_0002EBB0(int a, int b, int *p)
 {
-  extern int func_00110060(...);
+  extern int node_copy_front_matrix(...);
   extern int func_0012F7A0(...);
   extern int func_0012F4C0(...);
   extern int obb_overlap_test(...);
   __declspec(align(16)) unsigned int v[4];
   __declspec(align(16)) char local_90[0x30];
   __declspec(align(16)) unsigned int w[20];
-  func_00110060(p, local_90);
+  node_copy_front_matrix(p, local_90);
   v[0] = p[0];
   v[1] = p[1];
   v[2] = p[2];

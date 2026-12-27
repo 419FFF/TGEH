@@ -39,7 +39,7 @@ void func_000C6D70(void)
   void func_00102E80(int);
   void func_000B6BE0(void);
   void func_000B6C80(void);
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void func_000C47A0(void);
   void stargate_animate(void);
   void func_000C49A0(void);
@@ -267,7 +267,7 @@ void func_000C6D70(void)
     break;
   }
 
-  func_00110060(D_00313B60, m);
+  node_copy_front_matrix(D_00313B60, m);
   D_00315C80 = *(int *)&m[12];
   D_00315C84 = *(int *)&m[13];
   D_00315C88 = *(int *)&m[14];

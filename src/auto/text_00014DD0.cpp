@@ -12,7 +12,7 @@ void func_00014DD0(char *obj)
   extern char *D_00307DF8;
   extern int D_0030809C;
   extern float D_001E461C;
-  void func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   void func_001105E0(int, void *, int);
   void func_00110000(int);
   void func_00110420(int, int);
@@ -50,9 +50,9 @@ void func_00014DD0(char *obj)
   Vec3f dstep;
   switch (s->state) {
   case 2:
-    func_00110060(*(int *)(obj + 0x2c), &m);
+    node_copy_front_matrix(*(int *)(obj + 0x2c), &m);
     s->state = 3;
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), &m2);
+    node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &m2);
     {
       m2.m[3][1] += 100.0f;
       char *player = *(char **)(D_00307DF8 + 0x110);
@@ -72,7 +72,7 @@ void func_00014DD0(char *obj)
     s->spin.Set(func_00131760() - 0.5f, func_00131760() - 0.5f, func_00131760() - 0.5f);
   case 3:
     s->vel.y += D_001E461C * s->gravity;
-    func_00110060(*(int *)(obj + 0x2c), &m);
+    node_copy_front_matrix(*(int *)(obj + 0x2c), &m);
     func_0012ED20(&step, &s->vel, D_001E461C);
     s->life -= D_001E461C;
     if (s->life <= 0.0f) {
@@ -123,7 +123,7 @@ void func_00014DD0(char *obj)
     func_001105E0(*(int *)(obj + 0x2c), &m, 1);
     return;
   case 4:
-    func_00110060(*(int *)(obj + 0x2c), &m);
+    node_copy_front_matrix(*(int *)(obj + 0x2c), &m);
     s->state = 5;
     if (s->type != 0) {
       Thrown *o = *(Thrown **)(s->other + 0x110);
@@ -135,7 +135,7 @@ void func_00014DD0(char *obj)
       s->timer = o->timer;
       s->life = o->life;
     } else {
-      func_00110060(*(int *)(D_00307DF8 + 0x2c), &m2);
+      node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &m2);
       m2.m[3][1] += 140.0f;
       func_0012E6D0(&step, m2.m[3], m.m[3]);
       float d = sqrt_f(step.x * step.x + step.z * step.z) * -0.25f;
@@ -177,7 +177,7 @@ void func_00014DD0(char *obj)
     func_001105E0(*(int *)(obj + 0x2c), &m, 0);
     func_00110000(*(int *)(obj + 0x2c));
   case 5:
-    func_00110060(*(int *)(obj + 0x2c), &m);
+    node_copy_front_matrix(*(int *)(obj + 0x2c), &m);
     func_0012ED20(&step, &s->vel, D_001E461C);
     s->life -= D_001E461C;
     if (s->life <= 0.0f) {

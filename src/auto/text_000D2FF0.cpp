@@ -116,7 +116,7 @@ void func_000D3300(void) {
     extern D3300Slot D_0031B090[3];
     extern char D_0031AD9C;
     extern signed char D_0031ADB8;
-    void func_00110060(int, void *);
+    void node_copy_front_matrix(int, void *);
     void func_0012F7A0(void *, void *);
     void func_000D5450(void *, void *);
     float fabs_f(float);
@@ -143,7 +143,7 @@ void func_000D3300(void) {
     shot[8] = 1;
     shot[7] = (float)z;
 
-    func_00110060(D_0031AD04, matrix);
+    node_copy_front_matrix(D_0031AD04, matrix);
     view_pos[3] = 1;
     ((int *)view_pos)[0] = *(int *)D_0031AD04;
     ((int *)view_pos)[1] = *(int *)(D_0031AD04 + 4);
@@ -156,7 +156,7 @@ void func_000D3300(void) {
         D3300Slot *slot = &D_0031B090[i];
         slot->body.complete = 0;
         if (slot->body.active && D_0031AD9C && !hit && D_0031ADB8 < 4) {
-            func_00110060(slot->model, matrix);
+            node_copy_front_matrix(slot->model, matrix);
             cam_pos[3] = 1;
             ((int *)cam_pos)[0] = *(int *)(slot->body.object + 0x40);
             ((int *)cam_pos)[1] = *(int *)(slot->body.object + 0x44);
@@ -204,9 +204,9 @@ void func_000D35B0(float *a, float *b)
 
 void func_000D36B0(void) {
  extern int *D_0031ACB0; extern int D_00313B60;
- int func_0012F120(...),func_00110060(...),func_0012F7A0(...),func_00011E30(...),func_001105E0(...);
+ int func_0012F120(...),node_copy_front_matrix(...),func_0012F7A0(...),func_00011E30(...),func_001105E0(...);
  __declspec(align(16)) float a[16]; __declspec(align(16)) float b[16]; float t[3]; float v[4];
- func_0012F120(a); func_00110060(D_0031ACB0,b);
+ func_0012F120(a); node_copy_front_matrix(D_0031ACB0,b);
  v[0]=((float *)D_0031ACB0)[0];v[1]=((float *)D_0031ACB0)[1];v[2]=((float *)D_0031ACB0)[2];v[1]=350.0f;
  func_0012F7A0(v,b);
  b[12]=v[0];b[13]=v[1];b[14]=v[2];
@@ -215,18 +215,18 @@ void func_000D36B0(void) {
  func_00011E30(b,a,t);func_001105E0(D_00313B60,a,1);
 }
 
-void func_000D3780(undefined4 p){int func_00110060(...);int func_001105E0(...);int func_00110000(...);extern int D_0031ACB0;extern float D_001D3418;__declspec(align(16)) float b[16];__declspec(align(16)) float a[16];func_00110060(D_0031ACB0,a);func_00110060(p,b);b[12]=a[12];b[13]=a[13]-D_001D3418;b[14]=a[14];func_001105E0(p,b,0);func_00110000(p);}
+void func_000D3780(undefined4 p){int node_copy_front_matrix(...);int func_001105E0(...);int func_00110000(...);extern int D_0031ACB0;extern float D_001D3418;__declspec(align(16)) float b[16];__declspec(align(16)) float a[16];node_copy_front_matrix(D_0031ACB0,a);node_copy_front_matrix(p,b);b[12]=a[12];b[13]=a[13]-D_001D3418;b[14]=a[14];func_001105E0(p,b,0);func_00110000(p);}
 
 unsigned char func_000D37F0(void){int func_00110330(...);int func_0012FE20(void*,float,float,int);int part_update_transform(...);extern int D_0031AE80,D_0031AD10,D_0031AD00;extern unsigned char D_0031AD9C;extern float D_0031ADDC,D_0031ADD8;unsigned char result=0;D_0031AD9C=result;func_00110330(D_0031AE80,0);D_0031ADDC+=0.02f;D_0031ADD8+=D_0031ADDC;if(D_0031ADD8>1.5707964f){D_0031ADD8=1.5707964f;result=1;}func_0012FE20(&D_0031AD10,D_0031ADD8+3.1415927f,3.1415927f,0);part_update_transform(&D_0031AD10,D_0031AD00);return result;}
 
 unsigned char func_000D3880(void) {
  extern int D_0031ACB0; extern int D_0031B7E8; extern float D_0031B830,D_0031B834,D_0031B838;
- int func_00110060(...),func_001105E0(...);
+ int node_copy_front_matrix(...),func_001105E0(...);
  __declspec(align(16)) float a[16]; __declspec(align(16)) float b[16];
- func_00110060(D_0031ACB0,a);
+ node_copy_front_matrix(D_0031ACB0,a);
  a[13]-=500.0f;
  D_0031B830*=0.85f; D_0031B834-=3.0f; D_0031B838*=0.85f;
- func_00110060(*(int*)(D_0031B7E8+0x2c),b);
+ node_copy_front_matrix(*(int*)(D_0031B7E8+0x2c),b);
  b[12]+=D_0031B830; b[13]+=D_0031B834; b[14]+=D_0031B838;
  func_001105E0(*(int*)(D_0031B7E8+0x2c),b,0);
  if(b[13]<a[13]) return 1;
@@ -252,7 +252,7 @@ void func_000D3A20(void)
   func_00102E80(uVar1);
   return;
 }
-extern void __cdecl _func_00110060(void* arg1, undefined* arg2);
+extern void __cdecl node_copy_front_matrix(void* arg1, undefined* arg2);
 extern void __cdecl _func_001105E0(void* arg1, undefined* arg2, int arg3);
 
 // Global float values used in calculations (assuming they are floats based on fld/fsub/fmul)

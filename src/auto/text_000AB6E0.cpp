@@ -10,7 +10,7 @@ void func_000AB6E0() {
  extern int D_003135A0[],g_spin_angle[]; extern char g_spin_base_matrix[];
  static char D_003137D0;
  extern float float_0_0;
- int func_00100540(...),func_00110300(...),find_object_by_name(...),object_activate(...),func_000F9280(...),func_00110060(...),func_000F93A0(...),func_000AC150(...);
+ int func_00100540(...),func_00110300(...),find_object_by_name(...),object_activate(...),func_000F9280(...),node_copy_front_matrix(...),func_000F93A0(...),func_000AC150(...);
  unsigned char func_0009F820(...); float *func_0009C7A0(...);
  float *value; char *p; int i,j; char *m;
  D_003137C8=func_00100540(&D_001D82D0);
@@ -46,7 +46,7 @@ D_003137E8=func_00110300(*(int*)(D_00308158+44),&D_001D8160,0);
 D_003137EC=func_00110300(*(int*)(D_00308158+44),&D_001D8158,0);
 D_003137F0=func_00110300(*(int*)(D_00308158+44),&D_001D8150,0);
  m=g_spin_base_matrix;i=0;j=4;
- do {func_00110060(*(int*)((char*)&g_spin_obj+i),m);*(int*)((char*)g_spin_angle+i)=0;m+=64;i+=4;}while(--j);
+ do {node_copy_front_matrix(*(int*)((char*)&g_spin_obj+i),m);*(int*)((char*)g_spin_angle+i)=0;m+=64;i+=4;}while(--j);
  D_003137CC=find_object_by_name(&D_001D8138);D_0031349C=find_object_by_name(&D_001D8120);D_003137C0=find_object_by_name(&D_001D8108);
  object_activate(find_object_by_name(&D_001D80F8));
 func_000F93A0(&D_001D80E8,&D_001D80F0);
@@ -201,7 +201,7 @@ char __cdecl _func_000ABE30(int param_1)
   extern unsigned char _D_003137C4[];
   extern char _D_003135C0[];
   extern int **_D_003135A0[];
-  extern void __cdecl _func_00110060(int *, void *);
+  extern void __cdecl node_copy_front_matrix(int *, void *);
   extern int __cdecl _func_0012F730(void *, int *, void *);
   float values[4];
   unsigned int i;
@@ -214,7 +214,7 @@ char __cdecl _func_000ABE30(int param_1)
   _D_003137D0 = (signed char) param_1;
   for (i = 0, out = _D_003137C4; i < 8; i++)
   {
-    _func_00110060(*_D_003135A0[i], _D_003135C0 + i * 0x40);
+    node_copy_front_matrix(*_D_003135A0[i], _D_003135C0 + i * 0x40);
     _func_0012F730(values, *_D_003135A0[i], _D_003135C0 + i * 0x40);
     if (values[_D_003137D0] > ((float *) (((char *) (*_D_003135A0[i])) + 0xc0))[_D_003137D0])
     {
@@ -304,7 +304,7 @@ void __cdecl _func_000AC0A0(void)
   _func_000ABEF0();
 }
 
-void __cdecl _func_000AC0D0(unsigned char a, unsigned char b, unsigned char c, unsigned char d, unsigned char e) { extern int _D_003135A0, _D_003135C0, _D_003137C0; extern unsigned char _D_003137D0, _D_003137F8; extern int _D_003137C4, _D_003137C5, _D_003137C6, _D_003137C7; extern void __cdecl _func_00110060(int,void*); extern void __cdecl _func_000ABC40(void); int **src=(int **)&_D_003135A0; char *dst=(char *)&_D_003135C0; do { _func_00110060(**src,dst); dst+=0x40; ++src; } while ((int)dst<(int)&_D_003137C0); _D_003137D0=a; *(unsigned char *)&_D_003137C4=b; *(unsigned char *)&_D_003137C5=c; *(unsigned char *)&_D_003137C6=d; *(unsigned char *)&_D_003137C7=e; _D_003137F8=1; _func_000ABC40(); _D_003137F8=0; }
+void __cdecl _func_000AC0D0(unsigned char a, unsigned char b, unsigned char c, unsigned char d, unsigned char e) { extern int _D_003135A0, _D_003135C0, _D_003137C0; extern unsigned char _D_003137D0, _D_003137F8; extern int _D_003137C4, _D_003137C5, _D_003137C6, _D_003137C7; extern void __cdecl node_copy_front_matrix(int,void*); extern void __cdecl _func_000ABC40(void); int **src=(int **)&_D_003135A0; char *dst=(char *)&_D_003135C0; do { node_copy_front_matrix(**src,dst); dst+=0x40; ++src; } while ((int)dst<(int)&_D_003137C0); _D_003137D0=a; *(unsigned char *)&_D_003137C4=b; *(unsigned char *)&_D_003137C5=c; *(unsigned char *)&_D_003137C6=d; *(unsigned char *)&_D_003137C7=e; _D_003137F8=1; _func_000ABC40(); _D_003137F8=0; }
 
 void func_000AC150(void)
 {

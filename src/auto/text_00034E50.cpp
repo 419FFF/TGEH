@@ -29,7 +29,7 @@ struct Trigger34E50 { short s0; unsigned short type; Entity34E50 *object; char p
 #pragma optimize("p", off)
 static __declspec(noinline) void func_00034A60(Entity34E50 *entity, Query34E50 *query, State34E50 *state)
 {
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void vec3_rotate(float *, const float *);
   float func_0012EA60(float *);
   float func_00131240(float);
@@ -39,7 +39,7 @@ static __declspec(noinline) void func_00034A60(Entity34E50 *entity, Query34E50 *
   float forward[4];
   float normal[4];
   __declspec(align(16)) float matrix[16];
-  func_00110060(entity->h2c, matrix);
+  node_copy_front_matrix(entity->h2c, matrix);
   forward[0] = 0.0f;
   forward[1] = 0.0f;
   forward[2] = 1.0f;
@@ -93,7 +93,7 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
   void func_001100A0(int, char **);
   float func_0012E7B0(char *, char *);
   void func_00107BF0(Trigger34E50 *, int);
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   int func_0002E300(...);
   void func_0006D7A0(Entity34E50 *, float *, Query34E50 *);
   void func_0002E000(State34E50 *, Vec34E50 *, Vec34E50 *, float, int);
@@ -203,10 +203,10 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
       }
     }
     query.extra = 0;
-    func_00110060(self->h2c, matrix);
+    node_copy_front_matrix(self->h2c, matrix);
     if (p->i324 == 1) {
       __declspec(align(16)) float base[16];
-      func_00110060(p->h1b0->h2c, base);
+      node_copy_front_matrix(p->h1b0->h2c, base);
       matrix[13] = p->f334;
     }
     height = matrix[13];

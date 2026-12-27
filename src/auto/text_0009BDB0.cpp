@@ -16,7 +16,7 @@ struct BoundsObj {
     BoundsVec size; BoundsVec center; float radius;
 };
 void func_0012F7A0(BoundsVec &, const BoxMat &);
-void func_00110060(int, BoxMat &);
+void node_copy_front_matrix(int, BoxMat &);
 void vec3_add(BoundsVec &, const BoundsVec &, const BoundsVec &);
 void vec3_sub(BoundsVec &, const BoundsVec &, const BoundsVec &);
 void func_0012ECA0(BoundsVec &, float);
@@ -38,7 +38,7 @@ extern "C" void *memset(void *, int, unsigned int);
 void func_0009BDB0(int param_1, float *param_2, float *param_3, undefined4 param_4)
 {
   extern undefined D_00325320;
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F560(...);
   int func_0012F7A0(...);
   struct __declspec(align(16)) Vec { float x, y, z; };
@@ -61,7 +61,7 @@ void func_0009BDB0(int param_1, float *param_2, float *param_3, undefined4 param
   bounds = *(BoundsFunc *)(&D_00325320 + *(unsigned char *)(param_1 + 0x22) * 0x1c);
   if (bounds != 0) {
     bounds(param_1, &lo, &hi);
-    func_00110060(param_1, &matrix);
+    node_copy_front_matrix(param_1, &matrix);
     func_0012F560(&matrix, param_4);
     for (i = 0; i < 8; i++) {
       if (i & 1)
@@ -112,7 +112,7 @@ void _func_0009BF40(BoundsObj *obj)
     unsigned int i, k;
 
     func_00110170(obj->node);
-    func_00110060(obj->node, matrix);
+    node_copy_front_matrix(obj->node, matrix);
     lo.x = 3.402823466e+38f;
     lo.y = 3.402823466e+38f;
     lo.z = 3.402823466e+38f;

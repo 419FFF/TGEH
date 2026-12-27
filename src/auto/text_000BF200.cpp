@@ -184,13 +184,13 @@ void _func_000BF730(int *p)
   extern float D_00314E50;
   extern float D_001D322C;
   extern float D_00314E5C;
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   __declspec(align(16)) float a[16];
   __declspec(align(16)) float b[16];
   int s;
   if (p[0x3f] < 6) {
-    func_00110060(*(int *)(D_00314D90 + 0x2c), a);
-    func_00110060(*(int *)(g_player + 0x2c), b);
+    node_copy_front_matrix(*(int *)(D_00314D90 + 0x2c), a);
+    node_copy_front_matrix(*(int *)(g_player + 0x2c), b);
     s = *p;
     if (s != 0xc && s != 0xb && s != 0x17 && s != 0 && s != 1 && s != 0xe && s != 0x13 &&
         s != 0xd && s != 0x11 && (s != 0x12 || !(D_00314E50 < 1.0f))) {

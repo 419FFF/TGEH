@@ -21,7 +21,7 @@ void func_00057E80(int param_1)
 
 void func_00057EB0(int p) {
  extern int D_00307D04,D_00307D10; extern char D_001D51C4,D_001D51BC,D_001D2AF8;
- int func_00116800(...),func_00116A90(...),func_001060A0(...),func_0013E531(...),asset_list_load(...),func_00048720(...),func_00110060(...),object_get_property(...),func_00116820(...);
+ int func_00116800(...),func_00116A90(...),func_001060A0(...),func_0013E531(...),asset_list_load(...),func_00048720(...),node_copy_front_matrix(...),object_get_property(...),func_00116820(...);
  int *f=(int*)(p+0x110);
  func_00116800(D_00307D04);
  int s=func_00116A90(0x2b0,1,1);
@@ -32,7 +32,7 @@ void func_00057EB0(int p) {
  asset_list_load(p,s);
  int h=func_00048720(D_00307D10,0x32,b,p);
  *(int*)(s+0x68)=h; *(int*)(s+0x254)=0;
- func_00110060(*(int*)(p+0x2c),s+0x260);
+ node_copy_front_matrix(*(int*)(p+0x2c),s+0x260);
  int x=object_get_property(p,&D_001D2AF8,0);
  *(int*)(s+0x2a0)=x; func_00116820();
 }
@@ -96,7 +96,7 @@ void _func_00058200(int actor)
     int func_00047960(...);
     int func_000A1F50(...);
     int func_000A22B0(int, int, int, int, int, float);
-    int func_00110060(...);
+    int node_copy_front_matrix(...);
     int func_000124E0(int, float *, int, float);
     int func_000A2370(...);
     float func_00011D40(...);
@@ -144,7 +144,7 @@ void _func_00058200(int actor)
     case 10:
     {
         __declspec(align(16)) float matrix[16];
-        func_00110060(*(int *)(actor + 0x2c), matrix);
+        node_copy_front_matrix(*(int *)(actor + 0x2c), matrix);
         func_000124E0(actor, matrix, *(int *)state[6], 15.0f);
         if (!func_000A2370(actor + 0x64))
             state[0] = (func_00047960(actor, state + 8, 0, 0, 1, 0) & 2) ? 9 : 4;

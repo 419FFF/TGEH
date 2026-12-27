@@ -142,7 +142,7 @@ void _func_00027C80(int param_1)
 
 void __cdecl _func_00027CE0(int a)
 {
-  int _func_00110060(...);
+  int node_copy_front_matrix(...);
   int _func_001105E0(...);
   int _func_00110000(...);
   bool _func_0011B020(...);
@@ -152,7 +152,7 @@ void __cdecl _func_00027CE0(int a)
   bool found;
   unsigned int i;
 
-  _func_00110060(*(int *)(a + 0x2c), m);
+  node_copy_front_matrix(*(int *)(a + 0x2c), m);
   hi.x = m[12];
   hi.y = m[13] + 50.0f;
   hi.z = m[14];

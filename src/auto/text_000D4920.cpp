@@ -16,13 +16,13 @@ struct TalkingHead {
     Vec_D54E0 pos;       /* 0x94 */
     int state;           /* 0xa0 */
 };
-void func_00110060(int obj, void *data);
+void node_copy_front_matrix(int obj, void *data);
 void func_0012F730(float *out, int input1, void *data);
 void func_000D51E0(int param1, int param2);
 static __forceinline void AttachHead(TalkingHead *head, SceneObject *object)
 {
     float v[4];
-    func_00110060(object->root, head->matrix);
+    node_copy_front_matrix(object->root, head->matrix);
     func_0012F730(v, (int)object->pos, head->matrix);
     float *origin = (float *)&head->origin;
     float *pos = (float *)&head->pos;
@@ -85,7 +85,7 @@ void pulley_update(int mode)
     float offset[3];
 
     D_0031ADBC = mode;
-    func_00110060(D_0031ACB0, anchor_mtx);
+    node_copy_front_matrix(D_0031ACB0, anchor_mtx);
     float limits[4];
     float &minY = limits[0], &minX = limits[1], &maxX = limits[2], &maxY = limits[3];
     minX = anchor_mtx[12] - 380.0f;
@@ -164,15 +164,15 @@ void pulley_update(int mode)
     func_000D35B0(D_0031AD10, D_0031AE00, view);
     func_000D5170(D_0031AD10, D_0031AD00);
     func_000D5170(D_0031AE00, D_0031ADF0);
-    func_00110060(D_0031AD00, world);
-    func_00110060(D_0031AE80, view);
+    node_copy_front_matrix(D_0031AD00, world);
+    node_copy_front_matrix(D_0031AE80, view);
     func_0012E6D0(offset, &world[12], &D_0031AD80);
     func_0012E5F0(&view[12], offset, &D_0031AF00);
     func_001105E0(D_0031AE80, view, 0);
     func_000D5250(D_0031AE80, D_0031AE90);
     if (mode != 1)
         func_000D31E0(view, midY);
-    func_00110060(D_0031B7E8->root, world);
+    node_copy_front_matrix(D_0031B7E8->root, world);
     func_0012E5F0(&world[12], &D_0031B820, offset);
     func_001105E0(D_0031B7E8->root, world, 0);
 }
@@ -200,7 +200,7 @@ void func_000D4D90(void)
 void func_000D4DC0(void) {
     void func_000D4D90();
     char func_000D5120();
-    void func_00110060(int, char *);
+    void node_copy_front_matrix(int, char *);
     int func_000D56C0(...), func_0012E750(...), pulley_update(...), func_000D2FF0(...),
         func_000D37F0(...), func_000B6C80(...), func_000B6BE0(...), func_000D2BC0(...),
         Piece_UpdateAll(...), func_000D3300(...), func_000D36B0(...);
@@ -237,7 +237,7 @@ void func_000D4DC0(void) {
     case 11: {
         pulley_update(2);
         func_000D2FF0();
-        func_00110060(D_0031ACB0, matrix);
+        node_copy_front_matrix(D_0031ACB0, matrix);
         float target = *(float *)(matrix + 0x30) - D_001DADB0;
         if (fabs_f(D_0031AD40 - target) < D_001D35F8) {
             D_0031B9B0 = 14;
@@ -372,8 +372,8 @@ void func_000D51E0(int param1, int param2)
 #pragma optimize("", on)
 void func_000D5250(int param_1,int param_2)
 {
- int func_00110060(...); int func_0012F730(...); int temp[4];
- func_00110060(param_1,param_2); func_0012F730(temp,param_1,param_2);
+ int node_copy_front_matrix(...); int func_0012F730(...); int temp[4];
+ node_copy_front_matrix(param_1,param_2); func_0012F730(temp,param_1,param_2);
  *(int *)(param_2+0x30)=temp[0]; *(int *)(param_2+0x34)=temp[1]; *(int *)(param_2+0x38)=temp[2];
 }
 
@@ -389,7 +389,7 @@ void func_000D5290(int param_1)
 
 void func_000D52C0(int *param_1,unsigned int param_2,char *out)
 {
- int func_00110300(...); int func_00110060(...); int func_0012F730(...); int MatrixStore(...); int func_0013E469(...); extern char D_001DAE24;
+ int func_00110300(...); int node_copy_front_matrix(...); int func_0012F730(...); int MatrixStore(...); int func_0013E469(...); extern char D_001DAE24;
  __declspec(align(16)) int local[16];
  float v[4];
  char error[256];
@@ -397,9 +397,9 @@ void func_000D52C0(int *param_1,unsigned int param_2,char *out)
  if(obj!=0) {
   char *m;
   *(int *)(out+4)=obj;
-  func_00110060(obj,local);
+  node_copy_front_matrix(obj,local);
   m=out+0x10;
-  func_00110060(obj,m);
+  node_copy_front_matrix(obj,m);
   func_0012F730(v,obj,m);
   *(float *)(m+0x30)=v[0]; *(float *)(m+0x34)=v[1]; *(float *)(m+0x38)=v[2];
   MatrixStore(out+0x50,m);
@@ -411,12 +411,12 @@ void func_000D52C0(int *param_1,unsigned int param_2,char *out)
 void func_000D5360(int *param_1,unsigned int param_2,char *out)
 {
  struct M16 { int m[16]; };
- int func_00110300(...); int func_00110060(...); int MatrixStore(...); int func_0013E469(...); extern char D_001DAE24;
+ int func_00110300(...); int node_copy_front_matrix(...); int MatrixStore(...); int func_0013E469(...); extern char D_001DAE24;
  __declspec(align(16)) M16 local;
  char error[256];
  int obj=func_00110300(*(int *)(*param_1+0x2c),param_2,0);
  if(obj!=0) {
-  *(int *)(out+4)=obj; func_00110060(obj,&local);
+  *(int *)(out+4)=obj; node_copy_front_matrix(obj,&local);
   *(M16 *)(out+0x10)=local;
   MatrixStore(out+0x50,out+0x10);
   return;
@@ -427,11 +427,11 @@ void func_000D5360(int *param_1,unsigned int param_2,char *out)
 bool func_000D53E0(int *param_1,unsigned int param_2,char *out)
 {
  struct M16 { int m[16]; };
- int func_00110300(...); int func_00110060(...); int MatrixStore(...);
+ int func_00110300(...); int node_copy_front_matrix(...); int MatrixStore(...);
  __declspec(align(16)) M16 local;
  int obj=func_00110300(*(int *)(*param_1+0x2c),param_2,0);
  if(obj!=0) {
-  *(int *)(out+4)=obj; func_00110060(obj,&local);
+  *(int *)(out+4)=obj; node_copy_front_matrix(obj,&local);
   *(M16 *)(out+0x10)=local;
   MatrixStore(out+0x50,out+0x10);
   return true;
@@ -442,7 +442,7 @@ bool func_000D53E0(int *param_1,unsigned int param_2,char *out)
 void func_000D5450(int param_1, float *param_2)
 {
   extern int D_00313B60;
-  extern void func_00110060(int, char *);
+  extern void node_copy_front_matrix(int, char *);
   extern void func_0012F310(char *, char *);
   extern void func_0012F730(float *, int, char *);
   float v[4];
@@ -450,7 +450,7 @@ void func_000D5450(int param_1, float *param_2)
   __declspec(align(16)) char m1[64];
   __declspec(align(16)) char m2[64];
   int camera = D_00313B60;
-  func_00110060(camera, m1);
+  node_copy_front_matrix(camera, m1);
   func_0012F310(m2, m1);
   sx = *(float *)(camera + 0xe4);
   sy = *(float *)(camera + 0xe8);

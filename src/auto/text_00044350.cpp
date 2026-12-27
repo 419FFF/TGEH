@@ -484,7 +484,7 @@ void __cdecl func_00044C90(int p, float *v)
   int func_000F8F40(...);
   int func_00110420(...);
   int func_00110480(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F5B0(...);
   int func_0012E590(...);
   int func_001105E0(...);
@@ -509,7 +509,7 @@ void __cdecl func_00044C90(int p, float *v)
   func_00110480(*(int *)(x + 0xe0), *(int *)(D_00307DF8 + 0x2c), 8);
   func_00110420(D_00313B60, **(int **)(D_00313B60 + 0x2c));
   func_00110480(*(int *)(x + 0xe0), D_00313B60, 8);
-  func_00110060(*(int *)(p + 0x2c), matrix);
+  node_copy_front_matrix(*(int *)(p + 0x2c), matrix);
   func_0012F5B0(pos, v, matrix);
   func_0012E590(&matrix[12], pos);
   func_001105E0(*(int *)(D_00307DF8 + 0x2c), matrix, 0);

@@ -174,7 +174,7 @@ void _func_000EB340(void)
   extern int D_00324504;
   extern List_000EB340 *D_0032417C;
   int find_object_by_name(...);
-  void func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   void func_0012F120(void *);
   void func_001105E0(int, void *, int);
   int func_00115100(int, void *);
@@ -191,14 +191,14 @@ void _func_000EB340(void)
   unsigned int i;
 
   int witch = find_object_by_name(&D_001DC750);
-  func_00110060(*(int *)(witch + 0x2c), &witch_mat);
+  node_copy_front_matrix(*(int *)(witch + 0x2c), &witch_mat);
   func_0012F120(&hand_mat);
   hand_mat.pos = witch_mat.pos;
   func_001105E0(*(int *)(witch + 0x2c), &hand_mat, 1);
   D_003244CC = func_00115100(*(int *)(witch + 0x98), &D_001D31B8);
   D_003244C8 = func_00115100(*(int *)(witch + 0x98), &D_001D3448);
   D_00323F20 = 1;
-  func_00110060(*(int *)(witch + 0x2c), &witch_mat);
+  node_copy_front_matrix(*(int *)(witch + 0x2c), &witch_mat);
   func_000696A0(&witch_mat.pos, 5000.0f, ray_buf, witch);
   for (i = 0; i != ((List *)D_0032417C)->count; i++) {
     __declspec(align(16)) Vec top = ((List *)D_0032417C)->data[i].pos;
@@ -216,7 +216,7 @@ void _func_000EB340(void)
   func_0009D280(D_00307DF8);
   g_witch_state = 0;
   *func_0009C7A0(witch, &D_001D2AF8, 0) = 1.0f;
-  func_00110060(*(int *)(witch + 0x2c), &D_003244D0);
+  node_copy_front_matrix(*(int *)(witch + 0x2c), &D_003244D0);
   D_00324564 = D_00324504;
 }
 

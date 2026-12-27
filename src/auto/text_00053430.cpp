@@ -40,7 +40,7 @@ char func_00045E00(int, void *, void *, int, float, int, unsigned int, int);
 float func_000A2310(int);
 void func_000A2350(int, float);
 float angle_to_player(int);
-void func_00110060(int, void *);
+void node_copy_front_matrix(int, void *);
 void func_000124E0(int, void *, float, float);
 int func_00131310(void);
 void vec3_scale(void *, int, float);
@@ -407,7 +407,7 @@ void _func_00053430(int a, char *s)
             SI(0x98) = 0x32;
             break;
         }
-        func_00110060(*(int *)(a + 0x2c), mtx2);
+        node_copy_front_matrix(*(int *)(a + 0x2c), mtx2);
         func_000124E0(a, mtx2, *SP(0x2c), 15.0f);
         break;
     }

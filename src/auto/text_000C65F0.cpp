@@ -117,7 +117,7 @@ void func_000C6810(void)
   extern int D_0031501C[];
   extern Ent6810 D_003159B0[];
   extern char D_00315C80[], D_00314F80[], D_00315D00[];
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   void func_001031A0(int, float);
   float func_0012E7B0(...);
   int vec3_add(...);
@@ -136,10 +136,10 @@ void func_000C6810(void)
     Ent6810 *ent = &D_003159B0[i];
     int *obj_slot = &D_0031501C[i];
     if (ent->h != 0) {
-      func_00110060(*(int *)(ent->h + 0x2c), ent->g);
+      node_copy_front_matrix(*(int *)(ent->h + 0x2c), ent->g);
     }
     if (ent->e0 != 0) {
-      func_00110060(*obj_slot, &pos);
+      node_copy_front_matrix(*obj_slot, &pos);
       falloff = (float_1_0 - func_0012E7B0(&pos.x, D_00315C80) * D_001D715C);
       if (falloff < float_0_0) falloff = float_0_0;
       else if (falloff > float_1_0) falloff = float_1_0;

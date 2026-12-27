@@ -59,7 +59,7 @@ void func_000E5460(int param_1)
 // positions the actor on the rig's last link.
 void func_000E5610(int rig)
 {
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void func_0012F120(float *);
   void func_0012FE20(float *, float, int, int);
   void func_0012E760(float *);
@@ -79,7 +79,7 @@ void func_000E5610(int rig)
   Matrix parent;
 
   *(float *)(rig + 0xbbc) += *(float *)(rig + 0xb80) * 0.0003f;
-  func_00110060(*(int *)(*(int *)(rig + 0xba4) + 0x2c), &parent.m[0][0]);
+  node_copy_front_matrix(*(int *)(*(int *)(rig + 0xba4) + 0x2c), &parent.m[0][0]);
   func_0012F120(&matrix.m[0][0]);
   func_0012FE20(&matrix.m[0][0], -*(float *)(rig + 0xbbc), 0, 0);
   func_0012E760(&q.x);
@@ -106,7 +106,7 @@ void func_000E5610(int rig)
   vec3_rotate(&offset.x, &matrix.m[0][0]);
   offset.y += 14.06f;
   vec3_rotate(&offset.x, &parent.m[0][0]);
-  func_00110060(*(int *)(*(int *)(rig + 0xba4) + 0x2c), &matrix.m[0][0]);
+  node_copy_front_matrix(*(int *)(*(int *)(rig + 0xba4) + 0x2c), &matrix.m[0][0]);
   vec3_add_to(matrix.m[3], (int)&offset);
   func_001105E0(*(int *)(rig + 0xbb4), &matrix.m[0][0], 0);
   func_0012F120(&matrix.m[0][0]);
@@ -153,7 +153,7 @@ void func_000E59B0(void)
     extern char D_001D7BE0[], D_001DC158[];
     char* func_0009CBE0(char*);
     void func_0013E469(char*, char*, int);
-    void func_00110060(int, float*);
+    void node_copy_front_matrix(int, float*);
     void func_001105E0(int, float*, int);
     __declspec(align(16)) float m[16];
     char buf[64];
@@ -169,7 +169,7 @@ void func_000E59B0(void)
         }
         func_0013E469(buf, D_001DC158, D_003234D0);
         q = func_0009CBE0(buf);
-        func_00110060(*(int*)(*(int*)(p + D_003234CC * 0x74 + 0x2f0) + 0x2c), m);
+        node_copy_front_matrix(*(int*)(*(int*)(p + D_003234CC * 0x74 + 0x2f0) + 0x2c), m);
         m[13] = D_003234C8 + m[13] + 325.0f;
         m[14] = m[14] + 450.0f;
         func_001105E0(*(int*)(q + 0x2c), m, 0);

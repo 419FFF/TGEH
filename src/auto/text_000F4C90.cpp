@@ -153,8 +153,8 @@ void anim_play(int *, int, int, int, int, int);
 int stricmp_ci(char *, char *);
 S_000F4C90_Geom *_func_0011BDD0(S_000F4C90_Anim *, int);
 void _func_00110330(S_000F4C90_Frame *, int);
-void _func_00110060(int, S_000F4C90_Mtx *);
-void _func_00110060(S_000F4C90_Frame *, S_000F4C90_Mtx *);
+void node_copy_front_matrix(int, S_000F4C90_Mtx *);
+void node_copy_front_matrix(S_000F4C90_Frame *, S_000F4C90_Mtx *);
 void _func_00110140(S_000F4C90_Frame *, S_000F4C90_Vec3 *);
 void _func_0010FF70(S_000F4C90_Frame *, S_000F4C90_Mtx *);
 void _func_001105E0(int, S_000F4C90_Mtx *, int);
@@ -297,10 +297,10 @@ void _func_000F4C90(void)
             _func_00110330(_D_003248A0, 0);
         }
 
-        _func_00110060((S_000F4C90_Frame *)_D_00313B60, &m1);
+        node_copy_front_matrix((S_000F4C90_Frame *)_D_00313B60, &m1);
         _D_003248A8 = m1.pos;
         _func_00130F00(_D_00324860, &m1);
-        _func_00110060(_D_00324840->unk_0x2C, &m1);
+        node_copy_front_matrix(_D_00324840->unk_0x2C, &m1);
         _func_0012F5B0(&_D_003248B8, &_D_00324840->unk_0x40, &m1);
         _D_003248B8.x = m1.m[8] * 200.0f + _D_003248B8.x + m1.pos.x;
         _D_003248B8.y = m1.m[9] * 200.0f + _D_003248B8.y + m1.pos.y;

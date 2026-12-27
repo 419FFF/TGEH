@@ -41,7 +41,7 @@ extern "C++" void func_0009D780(int);
 extern "C++" void func_0009D8D0(int);
 extern "C++" void func_0009D9E0(int);
 extern "C++" void func_000D3550(void);
-extern "C++" void func_00110060(int, void *);
+extern "C++" void node_copy_front_matrix(int, void *);
 extern "C++" void func_001105E0(int, void *, int);
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -60,8 +60,8 @@ static __forceinline void place_model_000D3A60(int model)
 {
   __declspec(align(16)) float world[16];
   __declspec(align(16)) float root[16];
-  func_00110060(*(volatile int *)&D_0031ACB0, root);
-  func_00110060(model, world);
+  node_copy_front_matrix(*(volatile int *)&D_0031ACB0, root);
+  node_copy_front_matrix(model, world);
   world[12] = root[12];
   world[13] = root[13] - D_001D3418;
   world[14] = root[14];
@@ -75,8 +75,8 @@ inline __declspec(noinline) void func_000D3780(int model)
 {
   __declspec(align(16)) float world[16];
   __declspec(align(16)) float root[16];
-  func_00110060(D_0031ACB0, root);
-  func_00110060(model, world);
+  node_copy_front_matrix(D_0031ACB0, root);
+  node_copy_front_matrix(model, world);
   world[12] = root[12];
   world[13] = root[13] - D_001D3418;
   world[14] = root[14];
@@ -151,7 +151,7 @@ void func_000D3A60(void)
 
   D_0031ACB4 = find_object_by_name("magnetroom");
   D_0031ACB0 = func_00110300(*(int *)(D_0031ACB4 + 0x2c), "magnetroom", 0x18);
-  func_00110060(D_0031ACB0, spawn);
+  node_copy_front_matrix(D_0031ACB0, spawn);
   func_000D5250(D_0031ACB0, D_0031ACC0);
 
   int magnet = func_0009CBE0("magnetroom.magnet");
@@ -178,9 +178,9 @@ void func_000D3A60(void)
   D_0031B7D0 = *func_0009C7A0(magnet, "OnWobbleBase", 0);
   D_0031B7D4 = *func_0009C7A0(magnet, "OnWobbleRange", 0);
   func_00110330(D_0031AE80, 0);
-  func_00110060(D_0031AD00, D_0031AD50);
-  func_00110060(D_0031ADF0, D_0031AE40);
-  func_00110060(D_0031AE80, D_0031AED0);
+  node_copy_front_matrix(D_0031AD00, D_0031AD50);
+  node_copy_front_matrix(D_0031ADF0, D_0031AE40);
+  node_copy_front_matrix(D_0031AE80, D_0031AED0);
 
   D_0031B7C0 = func_00110300(*(int *)(D_0031ACB4 + 0x2c), "town", 0x18);
   func_000D5250(*(int *)(D_0031ACB4 + 0x2c), D_0031ACC0);
@@ -195,7 +195,7 @@ void func_000D3A60(void)
     func_0013E469(name, "peg%d", i + 1);
     int peg = func_00110300(*(int *)(D_0031ACB4 + 0x2c), name, 0x18);
     D_0031AF10[i].handle = peg;
-    func_00110060(peg, matrix);
+    node_copy_front_matrix(peg, matrix);
     func_0012F730(&D_0031AF10[i].pos, (void *)peg, matrix);
     func_0013E469(name, "magnetroom.horseshoe%d", i + 1);
     int actor = func_0009CBE0(name);
@@ -219,7 +219,7 @@ void func_000D3A60(void)
   }
 
   D_0031B7E8 = find_object_by_name("magnetroom.edgar");
-  func_00110060(*(int *)(D_0031B7E8 + 0x2c), D_0031B7F0);
+  node_copy_front_matrix(*(int *)(D_0031B7E8 + 0x2c), D_0031B7F0);
   D_0031ACA4 = *func_0009C7A0(D_0031ACB4, "GameDurationSecs", 0);
   D_0031ACA8 = g_game_time;
   D_0031B7CC = *func_0009C7A0(D_0031ACB4, "HorseshoeAccel", 0);

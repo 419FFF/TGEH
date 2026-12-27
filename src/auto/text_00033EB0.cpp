@@ -45,7 +45,7 @@ int func_00033EB0(char *entity, char *state)
     signed char func_0009F820(void);
     int func_0002F380(char *, char *, int, float);
     float *object_get_property(char *, const char *, int);
-    void func_00110060(int, float *);
+    void node_copy_front_matrix(int, float *);
     void vec3_rotate(float *, const float *);
     void func_0012F670(float *, const float *, const float *);
     float func_0012EA60(float *);
@@ -103,7 +103,7 @@ int func_00033EB0(char *entity, char *state)
     if (*(int *)(D_00307D08 + 4) == 3) {
         if ((*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6] < 0.0f)
             velocity[2] = -velocity[2];
-        func_00110060(*(int *)(entity + 0x2c), objMatrix);
+        node_copy_front_matrix(*(int *)(entity + 0x2c), objMatrix);
         func_0012FCF0(objMatrix, (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6] * 0.1f);
         func_001105E0(*(int *)(entity + 0x2c), objMatrix, 0);
         MatrixStore(state + 0x10, objMatrix);
@@ -118,8 +118,8 @@ int func_00033EB0(char *entity, char *state)
         return moveMode;
     }
 
-    func_00110060(*(int *)(entity + 0x2c), objMatrix);
-    func_00110060(D_00313B60, cameraMatrix);
+    node_copy_front_matrix(*(int *)(entity + 0x2c), objMatrix);
+    node_copy_front_matrix(D_00313B60, cameraMatrix);
     moveDir[0] = stick[0];
     moveDir[1] = 0.0f;
     moveDir[2] = stick[1];
@@ -189,7 +189,7 @@ void Actor_UpdateAnim(Obj34360 *actor, Ctl34360 *ctl)
   float _func_000A2310(char *);
   void anim_play(char *, int, unsigned, unsigned, unsigned, float);
   void _func_000A2350(char *, float);
-  void _func_00110060(...);
+  void node_copy_front_matrix(...);
   unsigned _func_00131310();
   void _func_0008F380(...);
   float pos[4];
@@ -254,7 +254,7 @@ void Actor_UpdateAnim(Obj34360 *actor, Ctl34360 *ctl)
     ctl->s0 = 0x16;
   }
   if (ctl->c324 == 1) {
-    _func_00110060(actor->h2c, tmp);
+    node_copy_front_matrix(actor->h2c, tmp);
     pos[0] = tmp[12];
     pos[1] = tmp[13];
     pos[2] = tmp[14];
@@ -276,7 +276,7 @@ void func_00034730(Entity34730 *entity, State34730 *state)
   extern float g_game_time;
   extern Vec34730 D_002EEA88;
   extern char D_001D41EC, D_001D41D8, D_001D3BBC, D_001D3BE4, D_001D3BCC, D_001D41B8, D_001D41A0;
-  int func_0013F2E9(...), func_00110060(...), func_00110300(...), func_00089320(...), func_0013E469(...), func_00103210(...), func_00102E80(...), func_00103960(...), func_00110330(...);
+  int func_0013F2E9(...), node_copy_front_matrix(...), func_00110300(...), func_00089320(...), func_0013E469(...), func_00103210(...), func_00102E80(...), func_00103960(...), func_00110330(...);
   Entity34730 *func_0009CBE0(const char *);
   int func_001031A0(int, float);
   signed char func_0009F820();
@@ -286,7 +286,7 @@ void func_00034730(Entity34730 *entity, State34730 *state)
     state->c340 = 1;
     ((Vec34730 *)&state->f344)->set(Vec34730(0.0f, 0.0f, 1.0f));
     state->f350 = 0.0f;
-    func_00110060(func_0009CBE0(&D_001D41D8)->h2c, state->m360);
+    node_copy_front_matrix(func_0009CBE0(&D_001D41D8)->h2c, state->m360);
     state->f3a0 = 0.0f;
     state->f3a4 = 3.0f;
   } else
@@ -339,7 +339,7 @@ void func_00034730(Entity34730 *entity, State34730 *state)
 #pragma optimize("p", off)
 static __declspec(noinline) void func_00034A60(Entity34730 *entity, char *query, char *state)
 {
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void vec3_rotate(float *, const float *);
   float func_0012EA60(float *);
   float func_00131240(float);
@@ -349,7 +349,7 @@ static __declspec(noinline) void func_00034A60(Entity34730 *entity, char *query,
   float forward[4];
   float normal[4];
   __declspec(align(16)) float matrix[16];
-  func_00110060(entity->h2c, matrix);
+  node_copy_front_matrix(entity->h2c, matrix);
   forward[0] = 0.0f;
   forward[1] = 0.0f;
   forward[2] = 1.0f;

@@ -52,7 +52,7 @@ void _func_00096F70(MeshModel *model)
   void func_00131990(void *);
   int func_0011BF40(char *, int);
   int func_0011BDD0(int, int);
-  void func_00110060(MeshRender *, MeshMatrix *);
+  void node_copy_front_matrix(MeshRender *, MeshMatrix *);
   extern char g_texture_lock;
   extern char D_001D6BFC;
   extern char D_001D29C7;
@@ -105,6 +105,6 @@ void _func_00096F70(MeshModel *model)
   render->texture = func_0011BDD0(render->image, 0);
   func_00131990(&D_001D29C7);
   __imp__RtlLeaveCriticalSection(&g_texture_lock);
-  func_00110060(model->render, &matrix);
+  node_copy_front_matrix(model->render, &matrix);
   render->height = matrix.m[3][1];
 }

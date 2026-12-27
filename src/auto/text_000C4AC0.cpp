@@ -21,7 +21,7 @@ float func_00131610(float, float);
 void func_001100D0(int, float *);
 void func_00022780(float *, void *, float *, float);
 void func_0010FF70(int, float *);
-void func_00110060(int, float *);
+void node_copy_front_matrix(int, float *);
 float func_0012E7B0(float *, void *);
 void func_001031A0(int, float);
 void func_00103160(int, float);
@@ -105,7 +105,7 @@ draw:
   func_0010FF70(D_00316040, mat);
   func_00022780(mat, (char *)D_0031603C + 0xc0, axis, D_00314FF0 * -0.660000026f);
   func_0010FF70(D_00316044, mat);
-  func_00110060(D_00316030, mat);
+  node_copy_front_matrix(D_00316030, mat);
   a = 1.0f - func_0012E7B0(&mat[12], &D_00315C80) * D_001D9CDC;
   if (a < 0.0f) a = 0.0f;
   else if (a > 1.0f) a = 1.0f;

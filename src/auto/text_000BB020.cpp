@@ -11,7 +11,7 @@ static __declspec(noinline) void func_000BB020(int index)
     extern char D_00314374[], D_0031436C[], D_00314398[], D_00314414[], D_00314420[], D_003143AC[], D_00314438[], D_00314418[];
     extern char D_0031443C[], D_00314440[];
     int func_000475E0(float *, float *, void *, float, void *);
-    int func_001105E0(...), func_00110060(...), func_0012F120(...), func_0012FCF0(float *, float);
+    int func_001105E0(...), node_copy_front_matrix(...), func_0012F120(...), func_0012FCF0(float *, float);
     int vec3_rotate(float *, float *);
     int vec3_add_to(float *, float *);
     int vec3_cross(float *, float *, float *);
@@ -32,7 +32,7 @@ static __declspec(noinline) void func_000BB020(int index)
     v[1] = 0.0f;
     v[2] = 0.0f;
     *(float *)(D_003143AC + off) += (*(float *)(D_0031436C + off) - *(float *)(D_003143AC + off)) * 0.15f;
-    func_00110060(*(int *)(*(int *)(D_00314420 + off) + 0x2c), parent);
+    node_copy_front_matrix(*(int *)(*(int *)(D_00314420 + off) + 0x2c), parent);
     v[0] = *(float *)(D_00314438 + off);
     v[1] = *(float *)(D_0031443C + off);
     v[2] = *(float *)(D_00314440 + off);
@@ -130,7 +130,7 @@ void func_000BB480(int slot)
   extern undefined D_0031444C;
   int func_0012E6D0(...);
   extern char D_00314370[];
-  int func_00110060(...),func_0012F120(...),func_0012FE20(float *, float, float, float);
+  int node_copy_front_matrix(...),func_0012F120(...),func_0012FE20(float *, float, float, float);
   int func_000473B0(...);
   int func_00110140(...);
   extern undefined D_00314448;
@@ -146,7 +146,7 @@ void func_000BB480(int slot)
   float vec[4];
   __declspec(align(16)) float rot[16];
   slot = slot * 0x1f0;
-  func_00110060(*(undefined4 *)(*(int *)(((undefined *)&D_0031444C) + slot) + 0x2c), xform);
+  node_copy_front_matrix(*(undefined4 *)(*(int *)(((undefined *)&D_0031444C) + slot) + 0x2c), xform);
   func_0012E6D0(vec, xform + 12, D_00314370 + 0xe0 + slot);
   dst = (int *)(D_00314370 + 0xe0 + slot);
   dst[0] = ((int *)xform)[12];
@@ -171,7 +171,7 @@ void func_000BB480(int slot)
   xform[13] = xform[13] + pivot[1];
   xform[14] = xform[14] + pivot[2];
   func_0010FF70(*(undefined4 *)(((undefined *)&D_00314448) + slot), xform);
-  func_00110060(*(undefined4 *)(*(int *)(((undefined *)&D_00314464) + slot) + 0x2c), xform);
+  node_copy_front_matrix(*(undefined4 *)(*(int *)(((undefined *)&D_00314464) + slot) + 0x2c), xform);
   func_0012E6D0(vec, &xform[12], D_00314370 + 0xf8 + slot);
   dst = (int *)(D_00314370 + 0xf8 + slot);
   dst[0] = ((int *)xform)[12];
@@ -206,7 +206,7 @@ void func_000BB480(int slot)
 // those, the animation is played at a lower speed.
 void _func_000BB700(int index)
 {
-    int func_00110060(...), func_001105E0(...);
+    int node_copy_front_matrix(...), func_001105E0(...);
     int func_0012FE20(float *, float, float, float);
     int func_0012F5B0(float *, void *, float *);
     int vec3_add(float *, float *, float *);
@@ -225,9 +225,9 @@ void _func_000BB700(int index)
     __declspec(align(16)) float parent[16];
     int o = index * 0x1f0;
 
-    func_00110060(*(int *)(*(int *)(D_0031441C + o) + 0x2c), m);
+    node_copy_front_matrix(*(int *)(*(int *)(D_0031441C + o) + 0x2c), m);
     func_0012FE20(m, 0.0f, *(float *)(D_003143AC + o), 0.0f);
-    func_00110060(*(int *)(*(int *)(D_00314424 + o) + 0x2c), parent);
+    node_copy_front_matrix(*(int *)(*(int *)(D_00314424 + o) + 0x2c), parent);
     func_0012F5B0(offset, D_00314504 + o, parent);
     vec3_add(&m[12], offset, &parent[12]);
     func_001105E0(*(int *)(*(int *)(D_0031441C + o) + 0x2c), m, 0);
@@ -275,12 +275,12 @@ void func_000BBAD0(void)
     extern float D_00314B5C, D_0031436C;
     extern char *D_00314414;
     extern int D_00313B60;
-    int func_00110060(...), func_0012F0F0(...), func_0012FCF0(float *, float), func_0012F120(...), func_0012FC50(...), func_0012F250(...), func_001105E0(...);
+    int node_copy_front_matrix(...), func_0012F0F0(...), func_0012FCF0(float *, float), func_0012F120(...), func_0012FC50(...), func_0012F250(...), func_001105E0(...);
     __declspec(align(16)) float m[16];
     __declspec(align(16)) float a[16];
     __declspec(align(16)) float out[16];
     D_00314B5C = (D_0031436C - D_00314B5C) * 0.2f + D_00314B5C;
-    func_00110060(*(int *)(D_00314414 + 0x2c), a);
+    node_copy_front_matrix(*(int *)(D_00314414 + 0x2c), a);
     func_0012F0F0(a);
     func_0012FCF0(a, D_00314B5C);
     func_0012F120(m);

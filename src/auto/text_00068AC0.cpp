@@ -229,7 +229,7 @@ void func_00068F90(float *body, float *vel, bool *grounded)
   }
 }
 
-void func_00110060(int, float *);
+void node_copy_front_matrix(int, float *);
 void func_0011AFD0(int, int, int, float *);
 void func_000691E0(int param_1, int param_2, int param_3)
 {
@@ -242,7 +242,7 @@ void func_000691E0(int param_1, int param_2, int param_3)
         p = (int *)(param_3 + 4);
         do {
             if (*p != 0 && p[-1] == 10) {
-                func_00110060(*p, local);
+                node_copy_front_matrix(*p, local);
                 func_0011AFD0(*p, param_1, param_2, local);
             }
             i++;
@@ -305,13 +305,13 @@ int func_000692C0(int a, float *b, int *out, int max, float *data, unsigned int 
 
 void _func_00069340(int p1,int p2,int *obj,int *param4,int *param5)
 {
- int _func_00110060(...); int _func_0011AFD0(...); extern int _D_0032F714;
+ int node_copy_front_matrix(...); int _func_0011AFD0(...); extern int _D_0032F714;
  int index=0; __declspec(align(16)) char buffer[64];
  if(*(int *)((char *)obj+0x96c)!=0) {
   int *item=(int *)((char *)obj+4);
   do {
    if(*item) {
-    _func_00110060(*item,buffer);
+    node_copy_front_matrix(*item,buffer);
     int old=_D_0032F714;
     _func_0011AFD0(*item,p1,p2,buffer);
     int end=_D_0032F714;
@@ -487,7 +487,7 @@ void _func_000696A0(float *pos, float radius, int *hits, int skip_obj)
 
 int func_00069990(int *a, int *b, int c, float *out)
 {
-  int func_00110060(...), vec3_world_to_local(...), func_0011B020(...), func_0012F7A0(...);
+  int node_copy_front_matrix(...), vec3_world_to_local(...), func_0011B020(...), func_0012F7A0(...);
   extern int D_00307D60;
   __declspec(align(16)) float v[4];
   float t[4];
@@ -499,7 +499,7 @@ int func_00069990(int *a, int *b, int c, float *out)
     p = (int *)(c + 8);
     do {
       if (p[0] && p[-1] && *(char *)(p[0] + 0x13) == 12) {
-        func_00110060(p[-1], m3);
+        node_copy_front_matrix(p[-1], m3);
         vec3_world_to_local(m1, a, m3);
         vec3_world_to_local(m2, v, m3);
         if ((char)func_0011B020(p[-1], m1, m2, t, 0, 0)) {

@@ -44,7 +44,7 @@ float _func_00066480(unsigned int *tbl, int ctx, unsigned int scale)
 // and stores the resulting matrix in D_002EEC60.
 void func_00066590(void)
 {
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_00115100(...);
   int func_00115170(...);
   int func_0012F250(...);
@@ -68,7 +68,7 @@ void func_00066590(void)
   float bonePose[16];
   float boneMatrix[16];
 
-  func_00110060(*(int *)(D_00307DF8 + 0x2c), cam);
+  node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), cam);
   bone = func_00115100(*(int *)(D_00307DF8 + 0x98), &D_001D5450);
   func_00115170(*(int *)(D_00307DF8 + 0x98), bone, bonePose);
   func_0012F250(boneMatrix, bonePose, cam);

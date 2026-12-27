@@ -70,7 +70,7 @@ void func_0004FE30(char *, char *);
 void func_0004FEC0(char *, char *);
 void func_0004FF10(char *, char *);
 float func_00131760(void);
-void func_00110060(int, void *);
+void node_copy_front_matrix(int, void *);
 char func_00011D20(int);
 float func_00011D40(char *);
 float func_00012070(float, float);

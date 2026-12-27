@@ -7,7 +7,7 @@ extern Mat64 D_0031AA80[];
 
 void func_000CAA90(float *param_1)
 {
- int func_00110300(...),func_00110060(...),func_0012F890(...);
+ int func_00110300(...),node_copy_front_matrix(...),func_0012F890(...);
  extern int D_00318D10,D_00313B60,D_001DA9F0;
  extern float float_1_0,D_001DA9EC,D_001D2800,D_0031AA10,D_0031AA0C;
  float v[4];
@@ -16,7 +16,7 @@ void func_000CAA90(float *param_1)
  func_00110300(*(int *)(D_00318D10+0x2c),&D_001DA9F0,0x18);
  {
   int p=D_00313B60;
-  func_00110060(p,local_50);
+  node_copy_front_matrix(p,local_50);
   fVar1=*(float *)(p+0xe4); fVar2=*(float *)(p+0xe8);
  }
  v[0]=param_1[0]; v[1]=param_1[1]; v[2]=param_1[2];
@@ -61,7 +61,7 @@ void func_000CAC40(void)
   int func_0013E469(...);
   int func_00110300(...);
   int func_00110330(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   extern char D_001DAA04;
   extern int D_00318D10;
   extern int D_0031A96C[7];
@@ -81,7 +81,7 @@ void func_000CAC40(void)
     ((Blocks *)D_0031A96C)->visible[k] = true;
   }
   for (i = 0; i < 7; i++)
-    func_00110060(D_0031A96C[i], &D_0031AA80[i]);
+    node_copy_front_matrix(D_0031A96C[i], &D_0031AA80[i]);
   D_0031A9B0 = 0;
   D_0031A9B4 = 0;
   D_0031A9C4 = 0;
@@ -284,7 +284,7 @@ void func_000CB3E0(int a, int b)
     extern int D_00318E40[];
     extern int D_00318E4C[];
     S *t = (S *)D_00318E40;
-    int func_00110060(...);
+    int node_copy_front_matrix(...);
     int func_0012F7A0(...);
     int func_0012E6D0(...);
     int func_0012E590(...);
@@ -301,8 +301,8 @@ void func_000CB3E0(int a, int b)
     int v1[4];
     int v2[4];
     int diff[3];
-    func_00110060(pa, m1);
-    func_00110060(pb, m2);
+    node_copy_front_matrix(pa, m1);
+    node_copy_front_matrix(pb, m2);
     v1[0] = pa[0];
     v1[1] = pa[1];
     v1[2] = pa[2];
@@ -338,7 +338,7 @@ void func_000CB500(void)
 #pragma optimize("y", on)
 void func_000CB540(void) {
  extern char D_00318E78,D_0031A978;extern unsigned D_001E4A30,D_001E4A34,D_001E4A38;extern volatile int D_00318D10;
- void func_00110060(int,void *);void func_0012F5B0(void *,void *,void *);void func_0012F7A0(void *,void *);void vec3_add(void *,void *,void *);void func_0012ECA0(void *,float);void func_00068DA0(void *,void *,void *);void func_001105E0(int,void *,int);
+ void node_copy_front_matrix(int,void *);void func_0012F5B0(void *,void *,void *);void func_0012F7A0(void *,void *);void vec3_add(void *,void *,void *);void func_0012ECA0(void *,float);void func_00068DA0(void *,void *,void *);void func_001105E0(int,void *,int);
  __declspec(align(16)) unsigned tmp[16],axis[4],v1[4],v2[4],mid[4],mat[16];
  /* Walks the table of paired entries at D_00318E78 (48 dwords per step), up to D_0031A978.
     For each pair it copies both entries' blocks, turns the two anchor points into a midpoint,
@@ -346,10 +346,10 @@ void func_000CB540(void) {
     same table). Then it writes both results back through func_001105E0. */
  unsigned *rec=(unsigned *)&D_00318E78;
  do {
-   unsigned *blockA=rec-2;func_00110060(rec[-14],blockA);
-   unsigned *blockB=rec+14;func_00110060(rec[-11],blockB);
+   unsigned *blockA=rec-2;node_copy_front_matrix(rec[-14],blockA);
+   unsigned *blockB=rec+14;node_copy_front_matrix(rec[-11],blockB);
    unsigned az=D_001E4A38,ay=D_001E4A34,ax=D_001E4A30;((volatile unsigned *)rec)[30]=0x40490fdb;((volatile unsigned *)rec)[-9]=ax;((volatile unsigned *)rec)[-8]=ay;((volatile unsigned *)rec)[-7]=az;
-   func_00110060(*(int *)(D_00318D10+0x2c),mat);func_0012F5B0(axis,rec-9,mat);
+   node_copy_front_matrix(*(int *)(D_00318D10+0x2c),mat);func_0012F5B0(axis,rec-9,mat);
    unsigned *s=(unsigned *)rec[-14];v1[0]=s[0];v1[1]=s[1];v1[2]=s[2];
    s=(unsigned *)rec[-11];v2[0]=s[0];v2[1]=s[1];v2[2]=s[2];
    func_0012F7A0(v1,blockA);func_0012F7A0(v2,blockB);vec3_add(mid,v1,v2);func_0012ECA0(mid,0.5f);

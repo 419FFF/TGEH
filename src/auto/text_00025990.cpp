@@ -181,7 +181,7 @@ void func_00025C00(int param_1)
     int func_0011DED0(...);
     int func_0004ECA0(...);
     char func_00011D20(...);
-    int func_00110060(...);
+    int node_copy_front_matrix(...);
     char func_0002EC40(float *, float, float, Obj25C00 *, int);
     int func_0012F730(...);
     int *func_0009C7A0(...);
@@ -301,7 +301,7 @@ void func_00025C00(int param_1)
         s->timer = D_001E461C + s->timer;
         if (!func_00011D20(D_00307DF8)) {
             Mtx25C00 m;
-            func_00110060(s->unk26C->frame, &m);
+            node_copy_front_matrix(s->unk26C->frame, &m);
             if (func_0002EC40(m.pos, (s->timer >= 1.0f ? 1.0f : s->timer) * 200.0f + 50.0f, 50.0f, D_00307DF8, 0)) {
                 memset(&D_00307DF8->msg, 0, sizeof(Msg25C00));
                 D_00307DF8->msg.pending = 1;
@@ -313,7 +313,7 @@ void func_00025C00(int param_1)
                 v.y = D_00307DF8->pos.y;
                 v.z = D_00307DF8->pos.z;
                 Mtx25C00 pm;
-                func_00110060(D_00307DF8->frame, &pm);
+                node_copy_front_matrix(D_00307DF8->frame, &pm);
                 func_0012F730(&D_00307DF8->msg, &v, &pm);
                 int *p = func_0009C7A0(obj, D_001D2878, 0);
                 if (p)
@@ -329,7 +329,7 @@ void func_00025C00(int param_1)
         func_00045D00(s->path, s->unk13C);
         func_00045C20(s->path, 1, 0);
         Mtx25C00 m;
-        func_00110060(D_00307DF8->frame, &m);
+        node_copy_front_matrix(D_00307DF8->frame, &m);
         if (!func_00045F80(s->path, m.pos)) {
             func_00046F90(s->path, *s->unk58, D_001E461C, s->unk8C, 10.0f, 0);
             s->mode = 8;
@@ -373,7 +373,7 @@ void func_00025C00(int param_1)
             func_00045D00(s->path, s->unk13C);
             func_00045C20(s->path, 1, 0);
             Mtx25C00 m;
-            func_00110060(D_00307DF8->frame, &m);
+            node_copy_front_matrix(D_00307DF8->frame, &m);
             if (!func_00045F80(s->path, m.pos)) {
                 func_00046F90(s->path, *s->unk58, D_001E461C, s->unk8C, 10.0f, 0);
                 break;

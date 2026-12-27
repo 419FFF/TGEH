@@ -17,13 +17,13 @@ struct TalkingHead {
     Vec_D54E0 pos;       /* 0x94 */
     int state;           /* 0xa0 */
 };
-void func_00110060(int obj, void *data);
+void node_copy_front_matrix(int obj, void *data);
 void func_0012F730(float *out, int input1, void *data);
 void func_000D51E0(int param1, int param2);
 static __forceinline void AttachHead(TalkingHead *head, SceneObject *object)
 {
     float v[4];
-    func_00110060(object->root, head->matrix);
+    node_copy_front_matrix(object->root, head->matrix);
     func_0012F730(v, (int)object->pos, head->matrix);
     float *origin = (float *)&head->origin;
     float *pos = (float *)&head->pos;
@@ -515,9 +515,9 @@ void func_000D6490(int a,int b,int c) {
  extern int D_0031B9D4;
  extern int D_0031B870;
  extern int D_0031BB30;
- int func_00110060(...),func_0012FE20(...),func_0012F5B0(...),vec3_add(...);
+ int node_copy_front_matrix(...),func_0012FE20(...),func_0012F5B0(...),vec3_add(...);
  __declspec(align(16)) char local[0x40]; char small[12];
- func_00110060(D_0031B9D4,local);
+ node_copy_front_matrix(D_0031B9D4,local);
  func_0012FE20(&D_0031B870,0,c,0);
  func_0012F5B0(small,b,&D_0031B870);
  vec3_add(a,&D_0031BB30,small);

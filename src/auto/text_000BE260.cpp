@@ -224,7 +224,7 @@ extern void __cdecl _func_0009D280(int);
 extern int __cdecl _func_00115100(int, void *);
 extern void __cdecl _func_001151F0(int, int, void *);
 extern void __cdecl _func_0012F7A0(void *, void *);
-extern void __cdecl _func_00110060(int, void *);
+extern void __cdecl node_copy_front_matrix(int, void *);
 extern void __cdecl _func_0012F910(void *, float);
 extern void __cdecl _func_001105E0(int, void *, int);
 extern void __cdecl _func_00110000(int);
@@ -251,7 +251,7 @@ void __cdecl _func_000BECD0(void)
       r = _func_00115100(*(int *)(g_player + 0x98), D_001D29E4);
       _func_001151F0(*(int *)(g_player + 0x98), r, m);
       _func_0012F7A0(v, m);
-      _func_00110060(*(int *)(g_player + 0x2c), m);
+      node_copy_front_matrix(*(int *)(g_player + 0x2c), m);
       _func_0012F7A0(v, m);
       m[12] = v[0];
       m[13] = v[1];
@@ -320,7 +320,7 @@ void __cdecl _func_000BEE40(char slot, float base_yaw)
         float c = slot;
         float ang = (c * 6.0f - 45.0f) * 0.0174532942f + base_yaw;
         _func_0009D280((int)list->objs[i]);
-        _func_00110060(((ShotOwner *)D_00314D90)->node, &aim);
+        node_copy_front_matrix(((ShotOwner *)D_00314D90)->node, &aim);
         origin.x = ((ShotOwner *)D_00314D90)->pos.x;
         origin.y = ((ShotOwner *)D_00314D90)->pos.y;
         origin.z = ((ShotOwner *)D_00314D90)->pos.z;
@@ -333,7 +333,7 @@ void __cdecl _func_000BEE40(char slot, float base_yaw)
         vec3_rotate(&beam, &aim);
         _func_0012E650(&aim.pos, &beam);
         _ReadWriteBarrier();_ReadWriteBarrier();_ReadWriteBarrier();_ReadWriteBarrier();
-        _func_00110060(((ShotOwner *)g_player)->node, &player_matrix);
+        node_copy_front_matrix(((ShotOwner *)g_player)->node, &player_matrix);
         aim.pos.y -= 30.0f;
         player_matrix.pos.y = aim.pos.y;
         vec3_sub(&dir, &player_matrix.pos, &aim.pos);

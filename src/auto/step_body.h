@@ -6,7 +6,7 @@
   float func_0012E940(...);
   int func_0006C850(...);
   int func_0012ED20(void *, void *, float);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F7A0(...);
   float fabs_f(float);
   int func_0012F310(...);
@@ -136,7 +136,7 @@
       __declspec(align(16)) int mtx[16];
       int i;
       *(int *)&step = *(int *)(param_1 + 0xf8);
-      func_00110060(*(int *)(param_1 + 0x2c), mtx);
+      node_copy_front_matrix(*(int *)(param_1 + 0x2c), mtx);
       *(int *)&work.pt.x = *(int *)(param_1 + 0xe8);
       work.pt.y = *(float *)(param_1 + 0xec);
       *(int *)&work.pt.z = *(int *)(param_1 + 0xf0);
@@ -163,7 +163,7 @@
           opos[0] = *(int *)(obj + 0x30);
           opos[1] = *(int *)(obj + 0x34);
           opos[2] = *(int *)(obj + 0x38);
-          func_00110060(*(int *)(obj + 0x2c), omtx);
+          node_copy_front_matrix(*(int *)(obj + 0x2c), omtx);
           src = (int *)(e->obj + 0x40);
 #ifdef OPT_STRUCT
           *(V *)opt = *(V *)(e->obj + 0x40);

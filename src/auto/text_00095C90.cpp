@@ -227,7 +227,7 @@ int *func_00096230(int *obj)
   void func_00117100(void);
   void func_00117130(void);
   void func_0012F120(void *);
-  void func_00110060(Ent *, void *);
+  void node_copy_front_matrix(Ent *, void *);
   void func_0011A5E0(Ent *, int);
   void func_0011AFD0(Ent *, void *, void *, void *);
   void func_0011A5A0(Ent *);
@@ -268,7 +268,7 @@ int *func_00096230(int *obj)
   extent[2] = 100000.0f;
   for (node = *(Node **)((char *)obj + 0x28); node != 0; node = node->next) {
     if (node->ent->kind == D_003268B0) {
-      func_00110060(node->ent, &local);
+      node_copy_front_matrix(node->ent, &local);
       if (node->ent->flags & 0x4000) {
         func_0011A5E0(node->ent, 0);
         func_0011AFD0(node->ent, &world, extent, &local);

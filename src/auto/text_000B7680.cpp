@@ -12,7 +12,7 @@ void func_000B7680(void)
   int func_0009CC90(...);
   extern int D_00308158;
   extern char D_001D8F34;
-  void func_00110060(...);
+  void node_copy_front_matrix(...);
   extern int g_player;
   extern float D_001D27FC;
   int vec3_sub_out(...);
@@ -37,7 +37,7 @@ void func_000B7680(void)
 
   if (D_003142F8 == 0) {
     obj = func_0009CC90(D_00308158, &D_001D8F34);
-    func_00110060(*(int *)(g_player + 0x2c), m);
+    node_copy_front_matrix(*(int *)(g_player + 0x2c), m);
     m[13] = m[13] - D_001D27FC;
     vec3_sub_out(a, &m[12], obj + 0x48);
     vec3_world_to_local(v, a, obj);

@@ -64,7 +64,7 @@ void func_000C1E50(void)
 {
     int find_object_by_name(void *);
     extern int D_001D9AAC;
-    void func_00110060(int, void *);
+    void node_copy_front_matrix(int, void *);
     char func_000B5650(int);
     void func_000A68F0(float);
     void func_001105E0(int, void *, int);
@@ -116,7 +116,7 @@ void func_000C1E50(void)
 
     obj = find_object_by_name(&D_001D9AAC);
     s = *(int **)(obj + 0x110);
-    func_00110060(OI(0x2c), m);
+    node_copy_front_matrix(OI(0x2c), m);
     if (func_000B5650(4))
         func_000A68F0((float)s[1]);
     D_00314EF4 = s[0];
@@ -213,7 +213,7 @@ void func_000C1E50(void)
         }
         func_001105E0(OI(0x2c), m, 0);
         func_000480E0(obj, 0);
-        func_00110060(OI(0x2c), m);
+        node_copy_front_matrix(OI(0x2c), m);
         func_001105E0(*(int *)(g_player + 0x2c), m, 0);
         break;
     }
@@ -307,7 +307,7 @@ void func_000C1E50(void)
         if (!done)
             break;
         D_00314EDC = 0;
-        func_00110060(OI(0x2c), m2);
+        node_copy_front_matrix(OI(0x2c), m2);
         if (SB(0x2d4)) {
             func_00115170(OI(0x98), 0, m3);
             g = object_get_property(obj, D_001D2968, 0);
@@ -315,7 +315,7 @@ void func_000C1E50(void)
             func_000A1D10(s[0xb1], 1, g[0], g[0], 0, 0);
             func_00115170(OI(0x98), 0, m4);
             vec3_sub(v, m4 + 12, m3 + 12);
-            func_00110060(OI(0x2c), m2);
+            node_copy_front_matrix(OI(0x2c), m2);
             vec3_rotate(v, m2);
             func_0012E650(m2 + 12, v);
             func_001105E0(OI(0x2c), m2, 0);
@@ -381,7 +381,7 @@ void func_000C1E50(void)
         g = object_get_property(obj, D_001D9B18, 0);
         if (func_000A2310(obj + 0x64) > (float)(unsigned int)(g[0] + 3)) {
             func_000A1E60(s[0xb1]);
-            func_00110060(*(int *)(g_player + 0x2c), m);
+            node_copy_front_matrix(*(int *)(g_player + 0x2c), m);
             m[13] += 50.0f;
             func_001105E0(*(int *)(g_player + 0x2c), m, 0);
         }
@@ -397,7 +397,7 @@ void func_000C1E50(void)
         s[0] = 0xf;
         D_00314ED4 = 1;
         x = func_0009CBF0(D_00308158, D_001D9AD4);
-        func_00110060(*(int *)(g_player + 0x2c), m);
+        node_copy_front_matrix(*(int *)(g_player + 0x2c), m);
         func_0012F0F0(m);
         func_0012FCF0(m, -1.5707964f);
         src = *(int **)(x + 8);

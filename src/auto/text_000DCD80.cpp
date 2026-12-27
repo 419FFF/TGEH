@@ -114,11 +114,11 @@ void func_000DD050(void)
   extern char D_0031FC1C, D_0031F850, D_0031E6C0;
   extern int D_0031F844;
   extern float g_game_time, D_0031E6C4;
-  int func_00110060(...), func_0012FCF0(...), func_001105E0(...), func_000D5250(...);
+  int node_copy_front_matrix(...), func_0012FCF0(...), func_001105E0(...), func_000D5250(...);
   __declspec(align(16)) char local[0x40];
 
   if (D_0031FC1C == 5) {
-    func_00110060(D_0031F844, local);
+    node_copy_front_matrix(D_0031F844, local);
     func_0012FCF0(local, 0x3d4ccccd);
     func_001105E0(D_0031F844, local, 0);
     func_000D5250(D_0031F844, &D_0031F850);
@@ -330,7 +330,7 @@ void func_000DD560(int *self)
     extern int D_0031E760, D_0031EA8C, D_0031EA6C;
     extern char D_001D70F8;
     extern float D_001D9B68, D_001D31C8, D_001D35F8;
-    void func_00110060(int, void *);
+    void node_copy_front_matrix(int, void *);
     void func_0012E590(void *, void *);
     void func_000DCB30(void);
     char func_000DC740(int, void *, void *, int, void *);
@@ -354,7 +354,7 @@ void func_000DD560(int *self)
     Obj *obj = (Obj *)self;
     int sub;
 
-    func_00110060(self[1], &matA);
+    node_copy_front_matrix(self[1], &matA);
     func_0012E590(matA.m[3], &obj->vel);
     func_000DCB30();
     sub = 0;
@@ -362,7 +362,7 @@ void func_000DD560(int *self)
         sub = *(int *)self[0xcb];
     if (func_000DC740(*self, &matA, &v, sub, &hit)) {
         func_0012ED20(&hit, &obj->vel, -1.0f);
-        func_00110060(self[0x75], &matB);
+        node_copy_front_matrix(self[0x75], &matB);
         matB.m[3][1] -= D_001D9B68;
         func_00091F00(&matB);
         if (func_0012E940(&obj->vel) > D_001D31C8)
@@ -919,7 +919,7 @@ void func_000DE4F0(int *self)
   int func_00103210(char *);
   void sound_play(int, int);
   void func_001031A0(int, float);
-  void func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   void func_000DCA80(void *, int *);
   void func_001105E0(int, void *, int);
   void func_000D5250(int, void *);
@@ -962,14 +962,14 @@ void func_000DE4F0(int *self)
     if (fabs_f(prev_swing) < D_001D2B64 && fabs_f(*(float *)&self[0xbd]) >= D_001D2B64)
       sound_play(func_00103210(&D_001DB864), 0);
   }
-  func_00110060(self[1], xform);
+  node_copy_front_matrix(self[1], xform);
   func_000DCA80(xform, self);
   func_001105E0(self[1], xform, 0);
   func_000D5250(self[1], self + 4);
   if (D_0031EA8C != 0) {
     func_000DD770(&D_0031E760, self);
     func_000DCB30();
-    func_00110060(self[1], xform);
+    node_copy_front_matrix(self[1], xform);
   }
   vel = (float *)(self + 0x9b);
   vec3_add_to(&xform[12], vel);

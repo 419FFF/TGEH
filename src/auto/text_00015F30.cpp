@@ -44,7 +44,7 @@ void func_00015F30(char *a)
   extern char *g_player;
   extern float D_001E461C;
   extern char D_001D2968[], D_001D2A8C[];
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void func_0012F7A0(float *, float *);
   float *object_get_property(char *, char *, int);
   void anim_play(char *, int, float, float, float, float);
@@ -92,7 +92,7 @@ void func_00015F30(char *a)
   float target;
   char manual;
 
-  func_00110060(*(int *)(g_player + 0x2c), camMtx);
+  node_copy_front_matrix(*(int *)(g_player + 0x2c), camMtx);
   cam[0] = *(float *)(g_player + 0xe8);
   cam[1] = *(float *)(g_player + 0xec);
   cam[2] = *(float *)(g_player + 0xf0);
@@ -109,7 +109,7 @@ void func_00015F30(char *a)
     anim = object_get_property(a, D_001D2968, 0);
     anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
     s->state = 1;
-    func_00110060(*(int *)(a + 0x2c), m);
+    node_copy_front_matrix(*(int *)(a + 0x2c), m);
     v[0] = *(float *)(a + 0xe8);
     v[2] = *(float *)(a + 0xf0);
     v[1] = 0.0f;
@@ -140,7 +140,7 @@ void func_00015F30(char *a)
     __declspec(align(16)) float m[16];
     if (anim_is_playing(a + 0x64))
       break;
-    func_00110060(*(int *)(a + 0x2c), m);
+    node_copy_front_matrix(*(int *)(a + 0x2c), m);
     func_0012F5B0(&w.x, s->dir, m);
     vec3_add_to(&m[12], &w.x);
     anim = s->anim0;
@@ -192,8 +192,8 @@ void func_00015F30(char *a)
     }
     if (func_000471B0(s->path, s->pos, 0)) {
       if (!func_00011D20(g_player)) {
-        func_00110060(*(int *)(a + 0x2c), m2);
-        func_00110060(*(int *)(g_player + 0x2c), m);
+        node_copy_front_matrix(*(int *)(a + 0x2c), m2);
+        node_copy_front_matrix(*(int *)(g_player + 0x2c), m);
         vec3_sub(&v.x, &m2[12], &m[12]);
         float dist = vec3_length_sq(&v.x);
         float radius = s->radius;
@@ -210,7 +210,7 @@ void func_00015F30(char *a)
     unsigned int i;
     int best;
     float bestDot;
-    func_00110060(*(int *)(a + 0x2c), m);
+    node_copy_front_matrix(*(int *)(a + 0x2c), m);
     best = -1;
     bestDot = -2.0f;
     for (i = 0; i < s->list[0]; i++) {
@@ -331,7 +331,7 @@ void _func_000169D0(int param_1)
   int _func_0006B5A0(int, char *);
   int _func_00110420(int, int);
   int _func_00110480(int, int, int);
-  int _func_00110060(int, void *);
+  int node_copy_front_matrix(int, void *);
   int _func_00088A50(int, int, int);
   int _func_0012F7A0(void *, void *);
   int _func_000F8F40(int);
@@ -349,7 +349,7 @@ void _func_000169D0(int param_1)
   D_002EB030 = param_1;
   _func_00110420(*(int *)(param_1 + 0x2c), **(int **)(*(int *)(param_1 + 0x2c) + 0x2c));
   _func_00110480(*(int *)(g_scene + 0xe0), *(int *)(param_1 + 0x2c), 8);
-  _func_00110060(*(int *)(param_1 + 0x2c), m1);
+  node_copy_front_matrix(*(int *)(param_1 + 0x2c), m1);
   *(unsigned short *)(param_1 + 0x10) |= 0x80;
   _func_00088A50(*(int *)(param_1 + 0x2c), 0x3f800000, 1);
   v[0] = *(int *)(param_1 + 0xe8);
@@ -362,7 +362,7 @@ void _func_000169D0(int param_1)
   if (D_002EB06C) {
     D_002EB03C = *_func_0009C7A0(D_00307DF8, &D_001D2B40, 0);
     D_002EB040 = *_func_0009C7A0(D_00307DF8, &D_001D2B30, 0);
-    _func_00110060(*(int *)(D_00307DF8 + 0x2c), m2);
+    node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), m2);
     _func_0012F610(&D_002EB038, m2);
   } else {
     D_002EB03C = 0x41a00000;

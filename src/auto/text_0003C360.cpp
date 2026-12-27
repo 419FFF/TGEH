@@ -21,7 +21,7 @@ void func_0003C360(void)
     extern char D_001D2B40[], D_001D2B30[];
     void func_00133F30(void *);
     void func_00138440(int);
-    void func_00110060(int, void *);
+    void node_copy_front_matrix(int, void *);
     void func_00136480(int, void *);
     void camera_set_viewport(float, float, float, float);
     float *func_0009C7A0(void *, char *, int);
@@ -66,10 +66,10 @@ void func_0003C360(void)
         func_00133F30(&msg);
         func_00138440(0);
         D_003292E4 = D_00313B60;
-        func_00110060(D_00313B60, &matrix);
+        node_copy_front_matrix(D_00313B60, &matrix);
         func_00136480(D_00313B60, &matrix);
         camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
-        func_00110060(*(int *)(D_00307DF8 + 0x2c), &matrix);
+        node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &matrix);
         size[0] = *(float *)(D_00307DF8 + 0x34);
         size[1] = D_002EE8C0 * *func_0009C7A0(D_00307DF8, D_001D2B40, 0);
         dist = D_002EE8C0 * *func_0009C7A0(D_00307DF8, D_001D2B30, 0);

@@ -260,7 +260,7 @@ void door_update_all()
     void func_0012F730(void *, void *, void *);
     void MatrixStore(void *, void *);
     void func_000696A0(void *, float, void *, int);
-    void func_00110060(void *, void *);
+    void node_copy_front_matrix(void *, void *);
     void func_0012F7A0(void *, void *);
     void func_0012F310(void *, void *);
     void func_0012F250(void *, void *, void *);
@@ -316,7 +316,7 @@ void door_update_all()
                             float half_size[3];
                             void *actor_node;
 
-                            func_00110060(actor->node, &actor_world);
+                            node_copy_front_matrix(actor->node, &actor_world);
                             copy_vec(&actor_pos.x, actor->pos);
                             func_0012F7A0(&actor_pos, &actor_world);
                             copy_vec(actor_world.m[3], &actor_pos.x);

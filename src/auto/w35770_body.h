@@ -153,7 +153,7 @@
         float E[4];
         float t;
         unsigned int *q;
-        func_00110060(*(int *)(a + 0x2c), M);
+        node_copy_front_matrix(*(int *)(a + 0x2c), M);
         X[0] = 1.0f;
         X[1] = 0.0f;
         X[2] = 0.0f;
@@ -229,7 +229,7 @@
         float X[4];
         float Y[4];
         float E[4];
-        func_00110060(*(int *)(a + 0x2c), M2);
+        node_copy_front_matrix(*(int *)(a + 0x2c), M2);
         X[0] = 1.0f;
         X[1] = 0.0f;
         X[2] = 0.0f;

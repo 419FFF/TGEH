@@ -11,7 +11,7 @@ struct IV3BD10 { int x, y, z; };
 
 bool func_0003C260(int param_1, int param_2, int param_3)
 {
-  int MatrixStore(...), func_0012F7A0(...), func_0012ECA0(...), func_00110060(...);
+  int MatrixStore(...), func_0012F7A0(...), func_0012ECA0(...), node_copy_front_matrix(...);
   char func_0011AFD0(...);
   extern int D_002EE7C0, D_002EE7C4, D_002EE7C8;
   extern int D_002EE754;
@@ -40,7 +40,7 @@ bool func_0003C260(int param_1, int param_2, int param_3)
     e = D_002EDDEC;
     do {
       if (e[0] != 0 && e[1] != g_player && e[1] != param_3) {
-        func_00110060(e[0], m2);
+        node_copy_front_matrix(e[0], m2);
         if (func_0011AFD0(e[0], m, s, m2))
           return false;
       }

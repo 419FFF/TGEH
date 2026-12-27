@@ -28,7 +28,7 @@ struct Trigger34E50 { short s0; unsigned short type; Entity34E50 *object; char p
    in one source file, where it is static and takes its arguments in registers. */
 static __declspec(noinline) void func_00034A60(Entity34E50 *entity, Query34E50 *query, State34E50 *state)
 {
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void vec3_rotate(float *, const float *);
   float func_0012EA60(float *);
   float func_00131240(float);
@@ -38,7 +38,7 @@ static __declspec(noinline) void func_00034A60(Entity34E50 *entity, Query34E50 *
   float forward[4];
   float normal[4];
   __declspec(align(16)) float matrix[16];
-  func_00110060(entity->h2c, matrix);
+  node_copy_front_matrix(entity->h2c, matrix);
   forward[0] = 0.0f;
   forward[1] = 0.0f;
   forward[2] = 1.0f;

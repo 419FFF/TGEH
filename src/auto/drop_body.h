@@ -95,7 +95,7 @@
   extern char *g_player;
   extern void (*D_002EAF80)(int *);
   extern char D_001D5054[], D_001D34CC[];
-  int func_00110060(...), func_0012F7A0(...), func_001031C0(...), func_00103990(...), func_000F8F40(...);
+  int node_copy_front_matrix(...), func_0012F7A0(...), func_001031C0(...), func_00103990(...), func_000F8F40(...);
   int func_00069540(DropVec4 *, float, DropTris *, int);
   int MatrixStore(...), func_0012F120(...);
   int func_0012F610(...), vec3_sub(...), vec3_cross(...), func_0012E650(...), func_000473B0(...);
@@ -161,8 +161,8 @@
 #else
     DropMatrix playerMatrix;
 #endif
-    func_00110060(*(int *)(p + 0x2c), &m);
-    func_00110060(*(int *)(g_player + 0x2c), &playerMatrix);
+    node_copy_front_matrix(*(int *)(p + 0x2c), &m);
+    node_copy_front_matrix(*(int *)(g_player + 0x2c), &playerMatrix);
     COPY_VEC3(&a, p + 0xe8);
     COPY_VEC3(&b, g_player + 0xe8);
     func_0012F7A0(&a, &m);
@@ -190,7 +190,7 @@
 #ifdef RAYDECL
     RAYDECL
 #endif
-    func_00110060(*(int *)(p + 0x2c), &m);
+    node_copy_front_matrix(*(int *)(p + 0x2c), &m);
     tris.count = func_00069540(&m.row[3], 500.0f, &tris, func_000F8F40(**(int **)(*(int *)(p + 0x2c) + 0x2c)));
     COPY_VEC3(&v, p + 0xe8);
     func_0012F7A0(&v, &m);
@@ -402,7 +402,7 @@
         }
         *(int *)q = 3;
         *(float *)(q + 0x2b0) = 0.0f;
-        func_00110060(*(int *)(p + 0x2c), &m);
+        node_copy_front_matrix(*(int *)(p + 0x2c), &m);
         tris.count = func_00069540(&m.row[3], 500.0f, &tris, func_000F8F40(**(int **)(*(int *)(p + 0x2c) + 0x2c)));
 #ifdef RAYCODE
         RAYCODE
@@ -502,7 +502,7 @@
 #ifdef CASE3DECL
     CASE3DECL
 #endif
-    func_00110060(*(int *)(p + 0x2c), &m);
+    node_copy_front_matrix(*(int *)(p + 0x2c), &m);
     *(float *)(q + 0x2b0) -= D_001E461C * 3000.0f;
     m.row[3].y += *(float *)(q + 0x2b0) * D_001E461C;
     float floor = *(float *)(q + 0x2b4);
@@ -520,7 +520,7 @@
 #ifdef CASE4DECL
     CASE4DECL
 #endif
-    func_00110060(*(int *)(p + 0x2c), &m);
+    node_copy_front_matrix(*(int *)(p + 0x2c), &m);
 #ifdef ROWCODE
     ROWCODE
 #elif ROW == 1

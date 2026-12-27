@@ -151,7 +151,7 @@ void func_000BBB90(void)
   int func_00116800(int);
   int find_object_by_name(void *);
   int func_0009C6A0(int, void *);
-  int func_00110060(int, void *);
+  int node_copy_front_matrix(int, void *);
   int func_001100D0(int, void *);
   int func_00110300(...);
   int func_00110330(int, int);
@@ -188,7 +188,7 @@ void func_000BBB90(void)
     SLOT(D_00314418, i) = func_0009C6A0(SLOT(D_00314410, i), &D_001D9350);
     SLOT(D_00314420, i) = func_0009C6A0(SLOT(D_00314414, i), &D_001D9348);
     SLOT(D_00314424, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9348);
-    func_00110060(*((int *) (SLOT(D_00314414, i) + 0x2c)), (&D_003143D0) + (i * 0x1f0));
+    node_copy_front_matrix(*((int *) (SLOT(D_00314414, i) + 0x2c)), (&D_003143D0) + (i * 0x1f0));
     *((char *) (SLOT(D_0031441C, i) + 0x14)) = 0;
     func_001100D0(*((int *) (SLOT(D_00314420, i) + 0x2c)), m1);
     SLOT(D_00314428, i) = *((int *) (&m1[12]));
@@ -205,8 +205,8 @@ void func_000BBB90(void)
     SLOT(D_00314460, i) = func_00110300(*((int *) (SLOT(D_00314418, i) + 0x2c)), &D_001D9328, 0x18);
     SLOT(D_0031444C, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9318);
     SLOT(D_00314464, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9304);
-    func_00110060(*((int *) (SLOT(D_00314424, i) + 0x2c)), m2);
-    func_00110060(*((int *) (SLOT(D_0031441C, i) + 0x2c)), m3);
+    node_copy_front_matrix(*((int *) (SLOT(D_00314424, i) + 0x2c)), m2);
+    node_copy_front_matrix(*((int *) (SLOT(D_0031441C, i) + 0x2c)), m3);
     vec3_sub(v, &m3[12], &m2[12]);
     *((float *) (((char *) (&D_00314504)) + (i * 0x1f0))) = 0.0f;
     SLOT(D_00314508, i) = *((int *) (&v[1]));

@@ -57,7 +57,7 @@ void func_000E7460(char* actor, char track)
     extern int D_00307D04;
     extern char* g_player;
     extern float D_00323E38, D_00323E3C, float_0_0, D_001E461C, D_001D27EC, D_001DC4A4, D_001DC4A0;
-    void func_00110060(int, void*);
+    void node_copy_front_matrix(int, void*);
     void func_0012F120(void*);
     int func_00115100(int, const char*);
     void func_00116800(int);
@@ -76,14 +76,14 @@ void func_000E7460(char* actor, char track)
     JointTrackingFrame frame;
 
     D_00323E40 = 1;
-    func_00110060(*(int*)(actor + 0x2c), frame.actorMatrix);
+    node_copy_front_matrix(*(int*)(actor + 0x2c), frame.actorMatrix);
     func_0012F120(frame.rotation);
     int joint = func_00115100(*(int*)(actor + 0x98), &D_001DC4A8);
     func_00116800(D_00307D04);
     func_001155F0(*(int*)(actor + 0x98), joint, frame.rotation);
     func_00116820();
     func_00115170(*(int*)(actor + 0x98), joint, frame.jointMatrix);
-    func_00110060(*(int*)(g_player + 0x2c), frame.playerMatrix);
+    node_copy_front_matrix(*(int*)(g_player + 0x2c), frame.playerMatrix);
     char* player = g_player;
     frame.playerPos[0] = *(int*)(player + 0xe8);
     frame.playerPos[1] = *(int*)(player + 0xec);
@@ -172,7 +172,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
   int vec3_rotate(...);
   int func_00068DA0(...);
   int find_object_by_name(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F120(...);
   int vec3_sub(...);
   float func_0012EA60(...);
@@ -216,8 +216,8 @@ void slot_update_state(int actor, int param_2, int slot_index)
     if (D_003234E0 == 6) {
       v0 = D_00323E4C;
     } else {
-      func_00110060(*(int *)(find_object_by_name(D_001DC4C8) + 0x2c), &m2);
-      func_00110060(*(int *)(find_object_by_name(D_001DC4BC) + 0x2c), &m3);
+      node_copy_front_matrix(*(int *)(find_object_by_name(D_001DC4C8) + 0x2c), &m2);
+      node_copy_front_matrix(*(int *)(find_object_by_name(D_001DC4BC) + 0x2c), &m3);
       v0.x = (m3.row[3].x - m2.row[3].x) * s->f + m2.row[3].x;
       v0.y = (m3.row[3].y - m2.row[3].y) * s->f + m2.row[3].y;
       v0.z = (m3.row[3].z - m2.row[3].z) * s->f + m2.row[3].z;
@@ -245,7 +245,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
   }
   case 2:
     s->t = D_001E461C + s->t;
-    func_00110060(*(int *)(s->obj + 0x2c), &m2);
+    node_copy_front_matrix(*(int *)(s->obj + 0x2c), &m2);
     vec3_scale(&a, &m2.row[2], D_001E461C * 600.0f);
     vec3_add_to(&m2.row[3], &a);
     func_001105E0(*(int *)(s->obj + 0x2c), &m2, 0);
@@ -253,13 +253,13 @@ void slot_update_state(int actor, int param_2, int slot_index)
       v0.x = 15.0f;
       v0.y = 15.0f;
       v0.z = 15.0f;
-      func_00110060(*(int *)(g_player + 0x2c), &m3);
+      node_copy_front_matrix(*(int *)(g_player + 0x2c), &m3);
       func_0012F420(&m3);
       func_0012F250(&rot, &m2, &m3);
       if (obb_overlap_test(&v0, &rot, g_player + 0xf4)) s->state = 3;
       HitTarget *r = D_00323500;
       do {
-        func_00110060(*(int *)(r->obj + 0x2c), &m);
+        node_copy_front_matrix(*(int *)(r->obj + 0x2c), &m);
         if ((float)fabs(m2.row[3].x - m.row[3].x) < 100.0f && (float)fabs(m2.row[3].z - m.row[3].z) < 100.0f && r->state == 3) {
           r->state = 8;
           func_0001B520(r->obj, 0xff, 1);
@@ -271,7 +271,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
     if (s->t > 5.0f) s->state = 4;
     break;
   case 3: {
-    func_00110060(*(int *)(s->obj + 0x2c), &m3);
+    node_copy_front_matrix(*(int *)(s->obj + 0x2c), &m3);
     PlayerThrow *p = (PlayerThrow *)(g_player + 0x150);
     if (!func_00011D20(g_player)) {
       p->active = 1;

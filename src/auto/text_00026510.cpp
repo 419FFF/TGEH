@@ -17,7 +17,7 @@ void _func_00026510(int param_1)
   int func_00110480(...);
   int func_0011DF00(...);
   int object_get_property(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   float func_00131760(void);
   int func_0012F560(...);
   int func_0012ECA0(...);
@@ -49,9 +49,9 @@ void _func_00026510(int param_1)
   pfVar3 = (float *)object_get_property(param_1, D_001D3614, 0);
   pfVar4 = (float *)object_get_property(param_1, D_001D3608, 0);
   if (pfVar3 && pfVar4) {
-    func_00110060(*model, local_50);
+    node_copy_front_matrix(*model, local_50);
     *(float *)&piVar1[5] = (*pfVar4 - *pfVar3) * func_00131760() + *pfVar3;
-    func_00110060(*(int *)(*piVar1 + 0x2c), local_90);
+    node_copy_front_matrix(*(int *)(*piVar1 + 0x2c), local_90);
     func_0012F560(local_90, local_50);
     func_0012ECA0(local_90 + 0x30, piVar1[5]);
     MatrixMultiplyInPlace(local_90, local_50);

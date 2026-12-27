@@ -57,7 +57,7 @@ void func_000E7E40(Obj_E7E40 *o)
   extern float D_003234E8;
   int sound_find(...);
   int func_00103160(int, float);
-  void func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   int func_0012F730(...);
   int func_00102E80(...);
   int sound_play(...);
@@ -83,7 +83,7 @@ void func_000E7E40(Obj_E7E40 *o)
     if (o->maxHeight - D_001D27FC < o->height) {
       draw_mat = o->mat;
       draw_mat.m[13] = draw_mat.m[13] - o->height;
-      func_00110060(*(int *)(g_player + 0x2c), player_mtx);
+      node_copy_front_matrix(*(int *)(g_player + 0x2c), player_mtx);
       if ((float)fabs(draw_mat.m[12] - player_mtx[12]) < D_001D27FC && (float)fabs(draw_mat.m[14] - player_mtx[14]) < D_001D27FC) {
         memset((void *)(g_player + 0x150), 0, 0xb * 4);
         *(char *)(g_player + 0x174) = 1;
@@ -92,7 +92,7 @@ void func_000E7E40(Obj_E7E40 *o)
         pos[0] = *(float *)(g_player + 0xe8);
         pos[1] = *(float *)(g_player + 0xec);
         pos[2] = *(float *)(g_player + 0xf0);
-        func_00110060(*(int *)(g_player + 0x2c), target_mtx);
+        node_copy_front_matrix(*(int *)(g_player + 0x2c), target_mtx);
         func_0012F730(g_player + 0x150, pos, target_mtx);
         *(float *)(g_player + 0x16c) = 1.0f;
       }
@@ -201,21 +201,21 @@ undefined4 func_000E8390(void)
    target object at a distance that follows the joint, swings its heading toward the aim object,
    and stores the resulting view matrix in the global camera matrix. */
 void func_000E83C0(void) {
- void func_00110060(int,void *); int func_00115100(int,void *);void func_00115170(int,int,void *);
+ void node_copy_front_matrix(int,void *); int func_00115100(int,void *);void func_00115170(int,int,void *);
  void func_0012F250(void *,void *,void *);int find_object_by_name(void *);
  float func_00131610(float,float);float sqrt_f(float);float Sin(float);float Cos(float);
  void func_00130620(void *,void *,void *,int);
  float dx,dz,angle,dist,sine;
  float eye[4],at[4];
  Mat16 cam, target, player_joint, aim, joint_local;
- func_00110060(*(int *)(g_player+0x2c),&cam);
+ node_copy_front_matrix(*(int *)(g_player+0x2c),&cam);
  int id=func_00115100(*(int *)(g_player+0x98),&D_001D5450);
  func_00115170(*(int *)(g_player+0x98),id,&joint_local);
  func_0012F250(&player_joint,&joint_local,&cam);
  int h=find_object_by_name(&D_001D5448);
- func_00110060(*(int *)(h+0x2c),&target);
+ node_copy_front_matrix(*(int *)(h+0x2c),&target);
  h=find_object_by_name(&D_001DC53C);
- func_00110060(*(int *)(h+0x2c),&aim);
+ node_copy_front_matrix(*(int *)(h+0x2c),&aim);
  dx=(float)((float *)player_joint.a)[12]-((float *)target.a)[12];
  dz=(float)((float *)player_joint.a)[14]-((float *)target.a)[14];
  ((int *)eye)[0]=player_joint.a[12];((int *)eye)[1]=player_joint.a[13];((int *)eye)[2]=player_joint.a[14];eye[3]=1.0f;
@@ -326,7 +326,7 @@ void func_000E87E0(void)
     extern int D_00323B68[];
     extern char D_00323E48, D_00323E49, D_00323E41;
     int find_object_by_name(...), func_00131990(...), func_000A1BB0(...), func_0013E469(...), func_0009CBE0(...);
-    int func_001105E0(...), func_00110060(...), object_activate(...), func_00103210(...), func_00110330(...);
+    int func_001105E0(...), node_copy_front_matrix(...), object_activate(...), func_00103210(...), func_00110330(...);
     int func_00110420(...), func_00110480(...), func_0009D280(...), func_000687C0(...), func_000A0690(...);
     int func_0005CCC0(...), func_000E83C0(...);
     __declspec(align(16)) float m[16];
@@ -351,7 +351,7 @@ void func_000E87E0(void)
         func_001105E0(*(int *)(obj + 0x2c), game->targets[i].m, 0);
         func_0013E469(buf, &D_001DC484, i + 1);
         obj = func_0009CBE0(buf);
-        func_00110060(*(int *)(obj + 0x2c), m);
+        node_copy_front_matrix(*(int *)(obj + 0x2c), m);
         game->targets[i].height = game->targets[i].m[13] - m[13];
         object_activate(obj);
         func_00110330(*(int *)(obj + 0x2c), 0);
@@ -362,7 +362,7 @@ void func_000E87E0(void)
     *(float *)&D_00323AF0 = 0.0f;
     *(float *)&D_00323AF4 = -200.0f;
     obj = func_0009CBE0(&D_001DC460);
-    func_00110060(*(int *)(obj + 0x2c), m);
+    node_copy_front_matrix(*(int *)(obj + 0x2c), m);
     D_00323B04 = find_object_by_name(&D_001DC450);
     func_001105E0(*(int *)(D_00323B04 + 0x2c), &D_00323B10, 0);
     D_003234E0 = 0;
@@ -405,12 +405,12 @@ void func_000E87E0(void)
 #pragma optimize("y", on)
 void _func_000E8A70(int param_1)
 {
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int slot_update_state(...);
   Mat16 mat;
   int i;
 
-  func_00110060(*(undefined4 *)(param_1 + 0x2c), &mat);
+  node_copy_front_matrix(*(undefined4 *)(param_1 + 0x2c), &mat);
   for (i = 0; i != 30; i++) {
     slot_update_state(param_1, &mat, i);
   }

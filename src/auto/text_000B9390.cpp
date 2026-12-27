@@ -77,7 +77,7 @@ extern void func_000D52C0(int *, char *, int *);
 extern int *object_get_property(int, char *, int);
 extern void func_001100A0(int, int *);
 extern void func_0012F7A0(float *, int);
-extern int func_00110060(...);
+extern int node_copy_front_matrix(...);
 extern void func_0012FE20(float *, float, float, float);
 extern void func_00110000(int);
 extern int find_object_by_name(...);
@@ -164,7 +164,7 @@ void lid_update(void)
     step = lid->speed;
     lid->angle = step + lid->angle;
     lid->speed = lid->speed < 0.0f ? -lid->speed : lid->speed * -0.8f;
-    func_00110060(lid->model, lid_turn);
+    node_copy_front_matrix(lid->model, lid_turn);
     func_0012FE20(&lid_turn[0][0], 0.0f, 0.0f, lid->angle);
     func_001105E0(lid->model, lid_turn, 0);
     if (fabs_f(lid->speed) < 0.01f) {
@@ -321,7 +321,7 @@ void func_000B9690(void)
   room->mallet.angle = -1.5707964f;
   room->mallet.state = 5;
   D_00313F80 = -1.0f;
-  func_00110060(room->mallet.body.model, &malletMatrix);
+  node_copy_front_matrix(room->mallet.body.model, &malletMatrix);
   malletMatrix.x = position.local.x;
   malletMatrix.y = position.local.y;
   malletMatrix.z = position.local.z;
@@ -337,14 +337,14 @@ void func_000B9690(void)
     row[0].unk4 = 0;
     row[0].unk8 = 0;
     row[0].height = 0;
-    func_00110060(*(int *)(object + 0x2c), &pillarMatrix);
+    node_copy_front_matrix(*(int *)(object + 0x2c), &pillarMatrix);
     func_0013E469(name, D_001D9014, i + 1);
     object = func_0009CBE0(name);
     row[1].object = object;
     row[1].unk4 = 0;
     row[1].unk8 = 0;
     row[1].height = *(int *)&pillarMatrix.y;
-    func_00110060(*(int *)(object + 0x2c), &pillarMatrix);
+    node_copy_front_matrix(*(int *)(object + 0x2c), &pillarMatrix);
     func_0013E469(name, D_001D9004, i + 1);
     object = func_0009CBE0(name);
     row[2].object = object;
@@ -457,7 +457,7 @@ void func_000B9EE0(int kart)
   struct __declspec(align(16)) Vec { float x, y, z, w; };
   struct __declspec(align(16)) Matrix { Vec row[3]; Vec pos; };
   int find_object_by_name(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int vec3_sub_out(...);
   int vec3_world_to_local(...);
   int func_001313C0(float);
@@ -475,8 +475,8 @@ void func_000B9EE0(int kart)
   int lap, checkpoint, whole, i;
 
   int track = find_object_by_name(&D_001D918C);
-  func_00110060(*(int *)(track + 0x2c), &track_xf);
-  func_00110060(*(int *)(*(int *)(D_00314414 + kart * 0x1f0) + 0x2c), &kart_xf);
+  node_copy_front_matrix(*(int *)(track + 0x2c), &track_xf);
+  node_copy_front_matrix(*(int *)(*(int *)(D_00314414 + kart * 0x1f0) + 0x2c), &kart_xf);
   vec3_sub_out(&kart_from_track, &kart_xf.pos, &track_xf.pos);
   whole = func_001313C0(D_00314338[kart]);
   checkpoint = whole % 10;

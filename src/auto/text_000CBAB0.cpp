@@ -24,7 +24,7 @@ void func_000CBAB0(void)
   extern char D_00318E78, D_0031A978;
   extern unsigned D_001E4A30, D_001E4A34, D_001E4A38;
   extern volatile int D_00318D10;
-  void func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   void func_0012F5B0(void *, void *, void *);
   void func_0012F7A0(void *, void *);
   void vec3_add(void *, void *, void *);
@@ -67,15 +67,15 @@ void func_000CBAB0(void)
   p = (unsigned *)&D_00318E78;
   do {
     unsigned *a = p - 2;
-    func_00110060(p[-14], a);
+    node_copy_front_matrix(p[-14], a);
     unsigned *b = p + 14;
-    func_00110060(p[-11], b);
+    node_copy_front_matrix(p[-11], b);
     unsigned z = D_001E4A38, y = D_001E4A34, x = D_001E4A30;
     ((volatile unsigned *)p)[30] = *(unsigned *)&delta;
     ((volatile unsigned *)p)[-9] = x;
     ((volatile unsigned *)p)[-8] = y;
     ((volatile unsigned *)p)[-7] = z;
-    func_00110060(*(int *)(D_00318D10 + 0x2c), mat);
+    node_copy_front_matrix(*(int *)(D_00318D10 + 0x2c), mat);
     func_0012F5B0(axis, p - 9, mat);
     unsigned *s = (unsigned *)p[-14];
     v1[0] = s[0];
@@ -142,7 +142,7 @@ int func_000CBEB0(void) {
  extern float D_0031AC68,float_0_0,D_001E461C,float_0_1,D_0031AC6C,float_1_0,D_001D2D4C;
  extern char D_001DAA4C,D_001E4A40;
  extern float D_00317654,D_00317648,D_0031764C,D_00317650,D_00317260,D_00317274,D_00318570,D_00318574,D_00318578,D_0031857C;
- void func_00110060(int,void *); float fabs_f(float); int sound_find(...);void sound_play(int,int);
+ void node_copy_front_matrix(int,void *); float fabs_f(float); int sound_find(...);void sound_play(int,int);
  void vec3_rotate(float *,void *);int func_000CBE10(...);void func_0012F670(void *,void *,void *);
  float input;float axis[3],v[3],copy[3];MtxCC5F0 m,base;
 
@@ -150,7 +150,7 @@ int func_000CBEB0(void) {
     pad's left/right buttons) into an input value, decays the cooldown,
     and when the input passes the threshold starts a rotation about the
     chosen axis and plays its sound. */
- func_00110060(*(int *)(D_00318D10+0x2c),&base);
+ node_copy_front_matrix(*(int *)(D_00318D10+0x2c),&base);
  input=*(float *)(*(int *)(D_00307D08+0x10)+D_00313A90*24);
  if(*(short *)(*(int *)(D_00307D08+0x10)+0x130)) input=-1.0f;
  if(*(short *)(*(int *)(D_00307D08+0x10)+0x148)) input=1.0f;
@@ -164,7 +164,7 @@ int func_000CBEB0(void) {
  v[0]=0;v[1]=input;v[2]=0;
  if((double)float_1_0==(double)input){axis[0]=-1;axis[1]=0;axis[2]=0;}
  if((double)D_001D2D4C==(double)input){axis[0]=1;axis[1]=0;axis[2]=0;}
- func_00110060(D_00313B60,&m);vec3_rotate(v,&m);
+ node_copy_front_matrix(D_00313B60,&m);vec3_rotate(v,&m);
  ((unsigned*)copy)[0]=((unsigned*)v)[0];((unsigned*)copy)[1]=((unsigned*)v)[1];((unsigned*)copy)[2]=((unsigned*)v)[2];
  func_000CBE10(copy,&D_001E4A40,6);
  D_00317654=D_0031AC6C;D_00317648=0;D_0031764C=1.0f;D_00317650=0;D_00317260=1.57079649f;D_00317274=input;D_00318D18=2;
@@ -180,7 +180,7 @@ void func_000CC130(void)
   extern int D_00318D44[];
   extern int D_00318DF4;
   extern char D_0031AC4A;
-  void func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   void func_001105E0(int, void *, int);
   __declspec(align(16)) unsigned local[16];
   int *p;
@@ -188,7 +188,7 @@ void func_000CC130(void)
   p = D_00318D20;
   do
   {
-    func_00110060(*p, local);
+    node_copy_front_matrix(*p, local);
     func_001105E0(*p, local, 1);
     p++;
   }
@@ -205,7 +205,7 @@ void _func_000CC190(void)
     extern int D_00318D10, D_00318D20[], D_00318D40[], D_00318DE0;
     extern char D_00318D1C;
     extern int func_00110300(int, char *, int);
-    extern void func_00110060(int, void *);
+    extern void node_copy_front_matrix(int, void *);
     extern void func_0012ECA0(float *, float);
     extern void vec3_rotate(float *, void *);
     extern void vec3_add_to(void *, float *);
@@ -231,7 +231,7 @@ void _func_000CC190(void)
         strcat(local.name.c, suf.c);
         int h = func_00110300(*(int *)(D_00318D10 + 0x2c), local.name.c, 0x18);
         D_00318D20[i] = h;
-        func_00110060(h, local.mat);
+        node_copy_front_matrix(h, local.mat);
         D_00318D40[i * 5] = h;
         if (i == 7) {
             float radius = *(float *)(h + 0x10);
@@ -295,7 +295,7 @@ void func_000CC300(int param_1)
     int start[3];
     int end[3];
   };
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   extern undefined4 D_00318D10;
   int func_0012F420(...);
   int func_0012F250(...);
@@ -313,8 +313,8 @@ void func_000CC300(int param_1)
 
   int from = BOARD->cells[param_1].from;
   int object = BOARD->cells[param_1].occupied;
-  func_00110060(*(undefined4 *)(D_00318D10 + 0x2c), inverse);
-  func_00110060(object, world);
+  node_copy_front_matrix(*(undefined4 *)(D_00318D10 + 0x2c), inverse);
+  node_copy_front_matrix(object, world);
   func_0012F420(inverse);
   func_0012F250(local, world, inverse);
   BOARD->start[0] = local[12];
@@ -389,7 +389,7 @@ bool func_000CC4F0(int param_1)
 {
   extern int D_00313B60;
   extern float D_0031AA0C, D_0031AA10;
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F7A0(...);
   int func_0012F890(...);
   char func_0011B020(...);
@@ -400,7 +400,7 @@ bool func_000CC4F0(int param_1)
   __declspec(align(16)) char m2[64];
   __declspec(align(16)) char out[64];
   int cam = D_00313B60;
-  func_00110060(cam, m1);
+  node_copy_front_matrix(cam, m1);
   float x = (D_0031AA0C * 0.003125f - 1.0f) / *(float *)(cam + 0xe4);
   float y = (1.0f - D_0031AA10 * 0.004166667f) / *(float *)(cam + 0xe8);
   *(int *)&a[2] = 0x3f800000;
@@ -411,7 +411,7 @@ bool func_000CC4F0(int param_1)
   b[1] = y * 10000.0f;
   func_0012F7A0(a, m1);
   func_0012F7A0(b, m1);
-  func_00110060(param_1, m2);
+  node_copy_front_matrix(param_1, m2);
   func_0012F890(a, m2);
   func_0012F890(b, m2);
   return (bool)func_0011B020(param_1, a, b, hit, 0, out);
@@ -428,7 +428,7 @@ char _func_000CC5F0(float *hit_point)
     extern char D_001DA9F8;
     extern float D_0031AA0C, D_0031AA10;
     extern int _func_00110300(int, void *, int);
-    extern int _func_00110060(int, void *);
+    extern int node_copy_front_matrix(int, void *);
     extern int _func_0012F7A0(void *, void *);
     extern int _func_0012F890(void *, void *);
     extern char _func_0011B020(int, void *, void *, void *, int, void *);
@@ -438,7 +438,7 @@ char _func_000CC5F0(float *hit_point)
     float near_pt[4], far_pt[4];
     float hit[3];
     int lo, hi, i, j;
-    _func_00110060(cam, &view);
+    node_copy_front_matrix(cam, &view);
     for (lo = 0, hi = 1; hi < 10; lo -= 3, hi += 3) {
         for (i = lo; i < hi; i += 3) {
             for (j = lo; j < hi; j += 3) {
@@ -452,7 +452,7 @@ char _func_000CC5F0(float *hit_point)
                 far_pt[1] = y * 10000.0f;
                 _func_0012F7A0(near_pt, &view);
                 _func_0012F7A0(far_pt, &view);
-                _func_00110060(*(int *)(D_00318D10 + 0x2c), &target_mtx);
+                node_copy_front_matrix(*(int *)(D_00318D10 + 0x2c), &target_mtx);
                 _func_0012F890(near_pt, &target_mtx);
                 _func_0012F890(far_pt, &target_mtx);
                 if (_func_0011B020(obj, near_pt, far_pt, hit, 0, &scratch)) {

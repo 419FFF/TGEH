@@ -68,7 +68,7 @@ void func_0009DF20(ObjDesc*, unsigned int);
 void func_0009DFB0(ObjDesc*, unsigned int);
 void func_000F7AC0(int, ObjDesc*);
 void func_00110000(int);
-void func_00110060(int, float*);
+void node_copy_front_matrix(int, float*);
 void func_001105E0(int, float*, int);
 void func_00110550(int, int, int);
 void func_0010FB70(int, int, int);
@@ -266,7 +266,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
     v = (int*)object_get_property(obj, D_001D2BD8, 0);
   }
   if (v) {
-    func_00110060(*(int*)(obj + 0x2c), m);
+    node_copy_front_matrix(*(int*)(obj + 0x2c), m);
     ((int*)m)[12] = v[0];
     ((int*)m)[13] = v[1];
     ((int*)m)[14] = v[2];
@@ -275,7 +275,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
   }
   p = (float*)object_get_property(obj, D_001D2BC4, 0);
   if (p) {
-    func_00110060(*(int*)(obj + 0x2c), m);
+    node_copy_front_matrix(*(int*)(obj + 0x2c), m);
     func_0012FE20(m, p[0] * 0.0174532938f, p[1] * 0.0174532938f, p[2] * 0.0174532938f);
     func_001105E0(*(int*)(obj + 0x2c), m, 0);
     func_00110000(*(int*)(obj + 0x2c));

@@ -98,14 +98,14 @@ void func_001064C0(int mapPtr, int obj, unsigned char clearBits, unsigned char s
     unsigned char *GridFlags(int index) { return *(unsigned char **)(*(volatile int *)&grid + 0xc4) + index; }
     unsigned char *CellFlags(int index) { return *(unsigned char **)(*(volatile int *)&cells + 4) + index * 4 + 2; }
   };
-  int func_00110060(...), MatrixStore(...);
+  int node_copy_front_matrix(...), MatrixStore(...);
   __declspec(align(16)) float matrix[16];
   Vec corners[4];
   Vec4 position;
   Map *map = (Map *)mapPtr;
 
   if (!transform)
-    func_00110060(*(int *)(obj + 0x2c), matrix);
+    node_copy_front_matrix(*(int *)(obj + 0x2c), matrix);
   else
     MatrixStore(matrix, transform);
   {
@@ -223,7 +223,7 @@ void func_001068B0(int self, int *pos, int param_3, int param_4, char fade)
   struct Cells { int unk0; Cell *data; };
   struct Map { int unk0; Grid *grid; int size; int x; int y; int x0; int y0; int x1; int y1; Cells *cells; };
   struct __declspec(align(16)) Matrix { float m[4][4]; };
-  int func_00110060(int, Matrix *);
+  int node_copy_front_matrix(int, Matrix *);
   float sqrt_f(float);
   void func_00106730(int *);
   extern int D_00307DF8;
@@ -233,7 +233,7 @@ void func_001068B0(int self, int *pos, int param_3, int param_4, char fade)
   int center[2];
 
   if (fade) {
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), &matrix);
+    node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &matrix);
     func_00106410((int)map->grid, matrix.m[3], center);
   }
   map->x = pos[0];

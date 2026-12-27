@@ -27,7 +27,7 @@ void func_00057760(void *self)
   int func_000A2370(int);
   void func_000A1E60(int);
   void func_0004F290(int);
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void func_000124E0(int, float *, int, float);
   void func_000120B0(int, float, int, int);
   void func_0007A4D0(int, int);
@@ -129,7 +129,7 @@ void func_00057760(void *self)
     break;
   case 7: {
     __declspec(align(16)) float matrix[16];
-    func_00110060(*(int *)(p + 0x2c), matrix);
+    node_copy_front_matrix(*(int *)(p + 0x2c), matrix);
     func_000124E0(p, matrix, *(int *)s[7], 15.0f);
     func_00057610(p, s);
     *(float *)&s[0x21] -= D_001E461C;

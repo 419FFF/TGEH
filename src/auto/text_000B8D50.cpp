@@ -85,7 +85,7 @@ extern int D_003142E4;
 extern char D_001D8EB8, D_001D8FA4, D_001D9034;
 extern "C" {
 void func_001100A0(int, int *);
-void func_00110060(int, SlideMtx *);
+void node_copy_front_matrix(int, SlideMtx *);
 void func_001105E0(int, SlideMtx *, int);
 void func_0012F4C0(SlideMtx *, int, int);
 void func_0012F250(SlideMtx *, SlideMtx *, int);
@@ -154,7 +154,7 @@ void slide_menu_update(void)
           { float t_ = D_001E461C; D_00314298 = t_ + D_00314298; }
           if (D_00314298 > 2.0f) {
             SlideMtx target;
-            func_00110060(*(int *)(find_object_by_name(&D_001D8EB8) + 0x2c), &target);
+            node_copy_front_matrix(*(int *)(find_object_by_name(&D_001D8EB8) + 0x2c), &target);
             D_003142E4 = 8;
             func_0005F310(0);
             func_0005CCC0(1);
@@ -171,8 +171,8 @@ void slide_menu_update(void)
               if (menu->unk1b22 && menu->unk1b24 > 0.2f && !func_00011D20(D_00307DF8)) {
                 SlideMtx a, b;
                 obj = find_object_by_name(&D_001D8FB8);
-                func_00110060(*(int *)(obj + 0x2c), &a);
-                func_00110060(*(int *)(D_00307DF8 + 0x2c), &b);
+                node_copy_front_matrix(*(int *)(obj + 0x2c), &a);
+                node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &b);
                 if (a.y - b.y > 20.0f && !D_00307DF8[0x175]) {
                   obj = find_object_by_name(&D_001D8FB8);
                   func_000F9C00(obj, &D_001D8F58);
@@ -253,7 +253,7 @@ void slide_menu_update(void)
         }
         break;
       }
-      func_00110060(slot->node, &menu->unk27c0);
+      node_copy_front_matrix(slot->node, &menu->unk27c0);
       break;
     case 4:
       slot->y = 0;
@@ -261,7 +261,7 @@ void slide_menu_update(void)
       break;
     case 5:
       slot->y += 2.0f;
-      func_00110060(slot->node, &slot_mtx);
+      node_copy_front_matrix(slot->node, &slot_mtx);
       slot_mtx.y += slot->y;
       if (slot_mtx.y > slot->limit) {
         slot_mtx.y = slot->limit;
@@ -281,7 +281,7 @@ void slide_menu_update(void)
       break;
     }
 
-    func_00110060(slot->node, &slot_mtx);
+    node_copy_front_matrix(slot->node, &slot_mtx);
     func_0012FE20(&slot_mtx, 0, slot->angle, 0);
     func_001105E0(slot->node, &slot_mtx, 0);
     func_000D5250(slot->node, slot->body);

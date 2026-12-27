@@ -91,11 +91,11 @@ void _func_0007AF50(int s, int arg)
 }
 
 void func_0007B080(int param_1) {
- int func_00110060(...); extern int D_002FA6D0;
+ int node_copy_front_matrix(...); extern int D_002FA6D0;
  float func_00131760(void); extern float D_001D27EC,D_001D3E00,D_001D65B4;
  int iVar1=*(int*)(*(int*)(param_1+0x50)+0x2c);
  __declspec(align(16)) struct { float first; char pad[4]; float second; char rest[48]; } local;
- func_00110060(*(int*)(D_002FA6D0+0x2c),&local.first);
+ node_copy_front_matrix(*(int*)(D_002FA6D0+0x2c),&local.first);
  int i=0; do {
  float v=func_00131760();
  *(float*)(*(int*)(iVar1+0xc)+i)=((v-D_001D27EC)*D_001D3E00+local.first)*D_001D65B4;
@@ -210,7 +210,7 @@ void func_0007B3A0(void)
 
 void func_0007B3E0(int param_1)
 {
-  int func_00110060(...); int func_0012F120(...); int func_00110420(...);
+  int node_copy_front_matrix(...); int func_0012F120(...); int func_00110420(...);
   int func_001105E0(...); int func_00110000(...); int func_000F8F40(...);
   int func_00110480(...); int func_0011E3A0(...); int func_0011DED0(...);
   extern int D_002FA6D8, D_002FA6DC, D_002FA6E0, D_002FA6C8, D_002FA6CC, D_002FA6D0;
@@ -224,7 +224,7 @@ void func_0007B3E0(int param_1)
   } else {
     D_002FA6D4 = 0;
   }
-  func_00110060(*(int *)(param_1 + 0x2c), &A);
+  node_copy_front_matrix(*(int *)(param_1 + 0x2c), &A);
   func_0012F120(&B);
   B.x = A.x; B.y = A.y; B.z = A.z;
   if (*(int **)(D_002FA6D8 + 0x2c) != 0) func_00110420(D_002FA6D8, **(int **)(D_002FA6D8 + 0x2c));

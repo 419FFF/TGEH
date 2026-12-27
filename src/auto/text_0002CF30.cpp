@@ -165,7 +165,7 @@ char func_0002D170(int ent, int rig)
   void func_0012F610(void *, void *);
   void func_0012E590(void *, void *);
   char func_00069E60(void *, void *, void *, void *, int);
-  void func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   void func_0012F6D0(void *, void *);
   float func_0012EA60(float *);
   unsigned func_0009F820(void);
@@ -195,7 +195,7 @@ char func_0002D170(int ent, int rig)
     dir.z = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AD0 * 0x18);
     dir.y = 0.0f;
     if (dir.x != 0.0f || dir.z != 0.0f) {
-      func_00110060(D_00313B60, mat);
+      node_copy_front_matrix(D_00313B60, mat);
       func_0012F610(&dir, mat);
       func_0012F6D0(&dir, (void *)(rig + 0x10));
       dir.y = 0.0f;

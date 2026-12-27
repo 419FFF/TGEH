@@ -71,7 +71,7 @@
     float func_000A2310(char *);
     void func_000A2350(char *, float);
     bool func_00011D20(JumpObject *);
-    void func_00110060(int, JumpMatrix *);
+    void node_copy_front_matrix(int, JumpMatrix *);
     bool func_0002D170(JumpObject *, JumpState *);
     int func_0009CBF0(int, char *);
     void MatrixStore(void *, JumpMatrix *);
@@ -573,8 +573,8 @@
             JumpMatrix from, to;
 #endif
             self->state = 0x1c;
-            func_00110060(D_00313B60, &to);
-            func_00110060(object->node, &from);
+            node_copy_front_matrix(D_00313B60, &to);
+            node_copy_front_matrix(object->node, &from);
             self->canGrab = 0;
             return;
         }

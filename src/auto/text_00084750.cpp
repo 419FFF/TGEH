@@ -308,7 +308,7 @@ void func_000854E0(int param_1, int result)
   extern char D_002FDD64[], D_002FDD70[];
   extern unsigned int D_002FDD80, D_002FDD90, D_002FDD94, D_003080F4;
   extern char D_002FDD74, D_002FDD84;
-  int func_00110060(...), func_00110420(...), func_001105E0(...), func_00110000(...), func_000F8F40(...), func_00110480(...), func_0011E3A0(...), func_0011DED0(...);
+  int node_copy_front_matrix(...), func_00110420(...), func_001105E0(...), func_00110000(...), func_000F8F40(...), func_00110480(...), func_0011E3A0(...), func_0011DED0(...);
   float func_00131760(void);
   extern float float_0_1, D_001D29D8, D_001D2C00, D_001D27EC, D_001D28C0, float_1_0;
   unsigned int best = 999999999;
@@ -327,7 +327,7 @@ void func_000854E0(int param_1, int result)
   }
   if (D_002FDD90 < best)
     slot = (int *)&D_002FDD84;
-  func_00110060(*(int *)(param_1 + 0x2c), xform);
+  node_copy_front_matrix(*(int *)(param_1 + 0x2c), xform);
   prev_node = *(int **)(*slot + 0x2c);
   if (prev_node)
     func_00110420(*slot, *prev_node);

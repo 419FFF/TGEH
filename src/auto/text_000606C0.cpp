@@ -10,7 +10,7 @@ extern int D_002EED64;
 extern float D_001D5420;
 extern int g_cameraPosition;
 extern unsigned char D_002EEEA4;
-int func_00110060(int,void *);
+int node_copy_front_matrix(int,void *);
 unsigned char func_000604D0(void *,void *);
 void func_0005F310(int);
 #define U(x) (*(unsigned int *)&(x))
@@ -26,7 +26,7 @@ void func_000606C0(float *out)
 {
     __declspec(align(16)) float m[16];
     double x, y;
-    func_00110060(*(unsigned int *)(D_002EED64 + 0x2c), m);
+    node_copy_front_matrix(*(unsigned int *)(D_002EED64 + 0x2c), m);
     x = m[12];
     y = m[13];
     out[0] = x;
@@ -38,7 +38,7 @@ unsigned char func_00060700(void)
     __declspec(align(16)) float m[16];
     float v[4];
     double y;
-    func_00110060(*(unsigned int *)(D_002EED64 + 0x2c), m);
+    node_copy_front_matrix(*(unsigned int *)(D_002EED64 + 0x2c), m);
     y = m[13];
     ((int *)v)[0] = ((int *)m)[12];
     v[1] = y + D_001D5420;

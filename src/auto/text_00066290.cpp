@@ -17,7 +17,7 @@ void func_00066290(int name)
 {
   struct Vec { float x, y, z; };
   int func_0013F294(...);
-  void func_00110060(...);
+  void node_copy_front_matrix(...);
   char func_0011B020(...);
   void func_00088A50(int, float, int);
   extern char D_001D55E4[];
@@ -29,11 +29,11 @@ void func_00066290(int name)
   int i;
 
   if (func_0013F294(name, D_001D55E4, 14) == 0) {
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), m);
+    node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), m);
     player_pos.x = m[12];
     player_pos.y = m[13];
     player_pos.z = m[14];
-    func_00110060(D_00313B60, m);
+    node_copy_front_matrix(D_00313B60, m);
     camera_pos.x = m[12];
     camera_pos.y = m[13];
     camera_pos.z = m[14];

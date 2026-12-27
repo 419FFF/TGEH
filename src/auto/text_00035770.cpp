@@ -32,7 +32,7 @@ void func_00110000(int);
 float func_00131550(float);
 void vec3_rotate_axis(float *, float *, float *, float);
 float func_0012E8C0(float *, float *);
-void func_00110060(int, float *);
+void node_copy_front_matrix(int, float *);
 void func_0012F0F0(float *);
 void func_00068DA0(float *, float *, int);
 struct Axis35770 { float value; char p4[0xc]; short pressed; char p12[6]; };
@@ -183,7 +183,7 @@ void func_00035770(char *a, char *p)
         float E[4];
         float t;
         unsigned int *q;
-        func_00110060(*(int *)(a + 0x2c), M);
+        node_copy_front_matrix(*(int *)(a + 0x2c), M);
         X[0] = 1.0f;
         X[1] = 0.0f;
         X[2] = 0.0f;
@@ -255,7 +255,7 @@ void func_00035770(char *a, char *p)
         float X[4];
         float Y[4];
         float E[4];
-        func_00110060(*(int *)(a + 0x2c), M2);
+        node_copy_front_matrix(*(int *)(a + 0x2c), M2);
         X[0] = 1.0f;
         X[1] = 0.0f;
         X[2] = 0.0f;

@@ -19,7 +19,7 @@ extern float D_001D37D0;
 
 extern int enemy_sense_player(int, int, int, int, int, int);
 extern void func_001100A0(int, int *);
-extern void func_00110060(int, void *);
+extern void node_copy_front_matrix(int, void *);
 extern void func_0012F7A0(void *, int);
 extern float func_00131760(void);
 extern int func_00131310(void);
@@ -268,7 +268,7 @@ void _func_00051E50(int object, int q) {
             QF(0x158) = QF(0x158) - float_0_1;
         else
             QF(0x158) = t;
-        func_00110060(*(int *)(object + 0x2c), m2);
+        node_copy_front_matrix(*(int *)(object + 0x2c), m2);
         if (anim_is_playing(object + 0x64) == 0) {
             if (flags & 4) {
                 QI(0x98) = 0x18;
@@ -369,7 +369,7 @@ void _func_00051E50(int object, int q) {
 #pragma optimize("y", on)
 void func_00052C10(int p, int q)
 {
-  extern void func_00110060(int, void *);
+  extern void node_copy_front_matrix(int, void *);
   extern void func_0012F7A0(void *, void *);
   extern void func_00048820(int, void *);
   extern void func_00045CC0(int, void *);
@@ -385,7 +385,7 @@ void func_00052C10(int p, int q)
   v.pos.x = src->x;
   v.pos.z = src->z;
   v.pos.y = 0.0f;
-  func_00110060(*(int *) (p + 0x2c), m);
+  node_copy_front_matrix(*(int *) (p + 0x2c), m);
   func_0012F7A0(&v.pos, m);
   func_00048820(*(int *) (o->unk68 + 8), &v.pos);
   o->unk138.Set(v.pos);

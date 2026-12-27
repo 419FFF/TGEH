@@ -98,7 +98,7 @@
         break;
     }
     case 9:
-        func_00110060(I32(a, 0x2c), matC);
+        node_copy_front_matrix(I32(a, 0x2c), matC);
         if (!func_00011D20(g_player) && b->headBone) {
             void *mp;
             Vec4 vp;
@@ -185,7 +185,7 @@
             b->headReset = 1;
             func_001156D0(I32(a, 0x98));
         } else {
-            func_00110060(I32(a, 0x2c), matC);
+            node_copy_front_matrix(I32(a, 0x2c), matC);
             v = func_00012070(b->angle, 0.0f);
             if (v > b->turnSpeed)
                 F32(b, 0x178) += F32(b, 0x184);

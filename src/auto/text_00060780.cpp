@@ -10,7 +10,7 @@ extern int D_002EED64;
 extern float D_001D5420;
 extern int g_cameraPosition;
 extern unsigned char D_002EEEA4;
-int func_00110060(int,void *);
+int node_copy_front_matrix(int,void *);
 unsigned char func_000604D0(void *,void *);
 void func_0005F310(int);
 #define U(x) (*(unsigned int *)&(x))
@@ -26,7 +26,7 @@ void func_00060780(int param_2, int param_3, float param_4)
   extern int D_003268B0;
   extern int D_002EEF78;
   extern int D_002EEF74;
-  void func_00110060(void *, float *);
+  void node_copy_front_matrix(void *, float *);
   void func_0012F730(float *, void *, float *);
   float func_0012E870(float *, int);
   void func_00117100(void);
@@ -37,7 +37,7 @@ void func_00060780(int param_2, int param_3, float param_4)
   unsigned int *p;
   if (!(*(unsigned char *)(param_2 + 0x20) & 1) && *(unsigned char *)(param_2 + 0x22) == D_003268B0)
   {
-    func_00110060((void *)param_2, m);
+    node_copy_front_matrix((void *)param_2, m);
     func_0012F730(v, (void *)param_2, m);
     float radius = param_4 + *(float *)(param_2 + 0xd8);
     if (func_0012E870(v, param_3) <= radius * radius)

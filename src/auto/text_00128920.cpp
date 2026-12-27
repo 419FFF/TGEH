@@ -91,7 +91,7 @@ void func_00128A80(int param_1, char param_2)
   int func_0011BDD0(...);
   int func_0013A0A0(...);
   int func_0013A020(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0013ABE0(...);
   int func_0013AC60(int, unsigned char);
   int func_0013AC50(...);
@@ -117,7 +117,7 @@ void func_00128A80(int param_1, char param_2)
       ((short *)*(int *)(param_1 + 0xec))[0x15]--;
     }
     if ((*(unsigned char *)(param_1 + 0x108) & 2) == 0) {
-      func_00110060(param_1, local_50);
+      node_copy_front_matrix(param_1, local_50);
       func_0013ABE0(*(int *)(param_1 + 0xf0), *(int *)(param_1 + 0xf8), *(int *)(param_1 + 0xfc));
       func_0013AC60(*(int *)(param_1 + 0xf0), *(unsigned char *)(param_1 + 0x108) & 1);
       func_0013AC50(*(int *)(param_1 + 0xf0), *(int *)(param_1 + 0x10c));

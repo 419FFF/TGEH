@@ -70,7 +70,7 @@ void func_000E30F0(void)
   extern int g_player;
   extern int D_0032280C;
   int func_0009D280(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_001105E0(...);
   int object_activate(...);
   __declspec(align(16)) float b[16];
@@ -80,8 +80,8 @@ void func_000E30F0(void)
   if (s[0x25] == 0) {
     s[0x24] = 1;
     func_0009D280(D_0032280C);
-    func_00110060(*(int *)(g_player + 0x2c), a);
-    func_00110060(*(int *)(D_0032280C + 0x2c), b);
+    node_copy_front_matrix(*(int *)(g_player + 0x2c), a);
+    node_copy_front_matrix(*(int *)(D_0032280C + 0x2c), b);
     b[12] = a[12];
     b[13] = a[13];
     b[14] = a[14] + 100.0f;
@@ -95,7 +95,7 @@ void func_000E30F0(void)
 
 void func_000E31C0(int param_1)
 {
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   extern int g_player;
   int func_0012F7A0(...);
   int func_0012F420(...);
@@ -110,8 +110,8 @@ void func_000E31C0(int param_1)
   struct Handle { int node; };
   int obj = *(int *)(param_1 + 0x110);
   if ((*(unsigned char *)((*(Handle *)(*(int *)(obj + 0xba8) + 0x2c)).node + 0x20) & 1) == 0) {
-    func_00110060(*(Handle *)(*(int *)(obj + 0xba8) + 0x2c), m1);
-    func_00110060(*(Handle *)(g_player + 0x2c), m2);
+    node_copy_front_matrix(*(Handle *)(*(int *)(obj + 0xba8) + 0x2c), m1);
+    node_copy_front_matrix(*(Handle *)(g_player + 0x2c), m2);
     float *pos = (float *)(*(int *)(obj + 0xba8) + 0xe8);
     a[0] = pos[0];
     a[1] = pos[1];
@@ -147,7 +147,7 @@ void func_000E3340(void)
 {
     extern int D_00322820, g_player, D_0032280C;
     extern float D_001D35F8;
-    int func_00110060(...);
+    int node_copy_front_matrix(...);
     int object_activate(...);
     int p = *(int *)(D_00322820 + 0x110);
     int o = *(int *)(p + 0xcf4);
@@ -156,8 +156,8 @@ void func_000E3340(void)
         if (t == 8 || t == 9 || t == 10) {
             __declspec(align(16)) float a[16];
             __declspec(align(16)) float b[16];
-            func_00110060(*(int *)(*(int *)(p + 0xbc0) + 0x2c), a);
-            func_00110060(*(int *)(g_player + 0x2c), b);
+            node_copy_front_matrix(*(int *)(*(int *)(p + 0xbc0) + 0x2c), a);
+            node_copy_front_matrix(*(int *)(g_player + 0x2c), b);
             if (*(char *)(p + 0xee4) != 0 && (float)fabs(a[13] - b[13]) < D_001D35F8 &&
                 (float)fabs(a[14] - b[14]) < D_001D35F8) {
                 int s = g_player + 0x150;
@@ -274,7 +274,7 @@ void func_000E3690(int param_1, int param_2, float param_3)
   int func_000E35C0(...);
   int func_0012F120(...);
   int func_0009C6A0(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012E650(...);
   int func_001105E0(...);
   int func_00110000(...);
@@ -290,7 +290,7 @@ void func_000E3690(int param_1, int param_2, float param_3)
   func_000E35C0(param_1, param_2);
   func_0012F120(ma);
   iVar2 = func_0009C6A0(*(int *)(param_2 + 0x10), &D_001DC034);
-  func_00110060(*(int *)(iVar2 + 0x2c), mb);
+  node_copy_front_matrix(*(int *)(iVar2 + 0x2c), mb);
   in[0] = *(int *)(D_00307DF8 + 0xe8);
   in[1] = *(int *)(D_00307DF8 + 0xec);
   in[2] = *(int *)(D_00307DF8 + 0xf0);
@@ -352,7 +352,7 @@ void func_000E3880(int param_1, char *owner, int **item, int mode)
 {
     extern int D_001E5840;
     int func_00110330(int, int);
-    int func_00110060(int, void *);
+    int node_copy_front_matrix(int, void *);
     int func_001105E0(int, void *, int);
     int func_00110000(int);
     int func_000E37C0(int *);
@@ -371,7 +371,7 @@ void func_000E3880(int param_1, char *owner, int **item, int mode)
     func_00110330((*item)[0x2c / 4], 1);
     *(char *)(item + 2) = 1;
     *(int **)(owner + 0xb84) = item[1];
-    func_00110060((*(int ***)(owner + 0x2bc + D_001E5840 * 4))[0][0x2c / 4], m);
+    node_copy_front_matrix((*(int ***)(owner + 0x2bc + D_001E5840 * 4))[0][0x2c / 4], m);
     m[14] = (float)((double)((float *)*item)[0x38 / 4] * 2.0 + m[14]);
     func_001105E0((*item)[0x2c / 4], m, 0);
     func_00110000((*item)[0x2c / 4]);
@@ -398,7 +398,7 @@ void func_000E39C0(void)
   extern char D_001D7BE0, D_001E5848[];
   extern int D_00307DF8, D_001E5840;
   int func_0009CBE0(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012E590(...);
   int func_0012E6D0(...);
   float fabs_f(float);
@@ -407,7 +407,7 @@ void func_000E39C0(void)
   float v[3];
   int obj = func_0009CBE0(&D_001D7BE0);
   char *owner = *(char **)(obj + 0x110);
-  func_00110060(*(int *)(D_00307DF8 + 0x2c), m);
+  node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), m);
   float limit = *(float *)(D_00307DF8 + 0xf8);
   limit += limit;
   for (int i = 0; i < D_001E5840; i++) {
@@ -416,7 +416,7 @@ void func_000E39C0(void)
     int bit = 1;
     for (int k = 0; k < 14; k++) {
       if (mask & bit) {
-        func_00110060(*(int *)((char *)*((int ***)(owner + 0x2c4))[i] + 0x2c), m2);
+        node_copy_front_matrix(*(int *)((char *)*((int ***)(owner + 0x2c4))[i] + 0x2c), m2);
         func_0012E590(&m2[12], &D_001E5848[k * 12]);
         func_0012E6D0(v, &m2[12], &m[12]);
         if (fabs_f(v[2]) < 100.0f && v[1] > 0.0f && v[1] < limit)
@@ -487,7 +487,7 @@ void _func_000E3C00(int arg, char *p)
   int func_001100A0(...);
   int func_0012F890(...);
   int func_0012F7A0(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_001105E0(...);
   int func_000E34A0(...);
   int func_000E3430(...);
@@ -583,7 +583,7 @@ void _func_000E3C00(int arg, char *p)
     int *m;
     func_001100A0(*(int *)(target + 0x2c), &m);
     func_0012F7A0(&vec, m);
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), &mat);
+    node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &mat);
     mat.m[12] = vec.x;
     mat.m[13] = vec.y;
     mat.m[14] = vec.z;

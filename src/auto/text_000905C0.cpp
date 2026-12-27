@@ -11,7 +11,7 @@ void func_000905C0(int emitter, int source)
 {
   extern float float_0_1, D_001D28C0, D_001D29D8, D_001D2C00, D_001D27EC, float_1_0;
   extern int D_003080F4, D_0030809C, D_00304154;
-  int func_000F8F40(...); int func_00110420(...); int func_00110480(...); int func_00110060(...);
+  int func_000F8F40(...); int func_00110420(...); int func_00110480(...); int node_copy_front_matrix(...);
   float func_00131760(void);
   __declspec(align(16)) float local[16];
   if (*(int *)(emitter + 0x4c) == 0) {
@@ -28,7 +28,7 @@ void func_000905C0(int emitter, int source)
       return;
     }
   }
-  func_00110060(*(int *)(D_00304154 + 0x2c), local);
+  node_copy_front_matrix(*(int *)(D_00304154 + 0x2c), local);
   (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 4))[0] = local[12];
   (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 4))[1] = local[13] + 10.0f;
   (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 4))[2] = local[14];
@@ -289,7 +289,7 @@ void func_00091110(int param_1, undefined4 param_2, float param_3)
   extern int D_003041B4;
   extern undefined D_003041A8;
   int func_00115170(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F250(...);
   int func_00110420(...), func_001105E0(...), func_00110000(...), func_000F8F40(...), func_00110480(...), func_0011CFC0(...), func_0011DED0(...);
   extern int D_003041DC;
@@ -324,7 +324,7 @@ void func_00091110(int param_1, undefined4 param_2, float param_3)
     slot = (int *)&D_003041A8;
   }
   func_00115170(*(int *)(param_1 + 0x98), param_2, &bone);
-  func_00110060(*(int *)(param_1 + 0x2c), &parent);
+  node_copy_front_matrix(*(int *)(param_1 + 0x2c), &parent);
   func_0012F250(&world, &bone, &parent);
   world.m[3][1] += param_3;
   world.m[0][0] = 1.0f;

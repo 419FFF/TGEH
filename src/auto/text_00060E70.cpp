@@ -40,7 +40,7 @@ void func_00060ED0(void)
   int func_00110420(...);
   int func_0009DAC0(...);
   int func_00110480(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_001105E0(...);
   int func_00110000(...);
   __declspec(align(16)) float mat[16];
@@ -50,7 +50,7 @@ void func_00060ED0(void)
     func_00110420(parent, D_00313B60);
   int node = func_0009DAC0(D_002EF008);
   func_00110480(node, D_00313B60, 0);
-  func_00110060(*(int *)(D_002EF008 + 0x2c), mat);
+  node_copy_front_matrix(*(int *)(D_002EF008 + 0x2c), mat);
   func_001105E0(D_00313B60, mat, 0);
   func_00110000(D_00313B60);
   *(float *)&D_002EF010 = *(float *)&g_game_time;

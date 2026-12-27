@@ -28,7 +28,7 @@ int func_00092240(int);
 int func_0012F7A0(void*, void*);
 char func_00037190(void*);
 int func_0013F2E9(void*, void*);
-int func_00110060(int, void*);
+int node_copy_front_matrix(int, void*);
 float func_0012E870(void*, void*);
 float angle_from_xz(int, int);
 int vec3_sub(void*, void*, void*);
@@ -52,7 +52,7 @@ inline float node_distance(Point* from, int node, void* point)
 {
     Matrix world;
     Point position;
-    func_00110060(node, &world);
+    node_copy_front_matrix(node, &world);
     copy_point(&position, point);
     func_0012F7A0(&position, &world);
     return func_0012E870(from, &position);
@@ -120,7 +120,7 @@ void func_00037220(int actor, int* data)
                     *(char*)(e->actor + 0x13) == 0x4f) {
                     int o = e->actor;
                     Point d1;
-                    func_00110060(*(int*)(o + 0x2c), &m1);
+                    node_copy_front_matrix(*(int*)(o + 0x2c), &m1);
                     d1.x = *(int*)(o + 0xe8);
                     d1.y = *(int*)(o + 0xec);
                     d1.z = *(int*)(o + 0xf0);
@@ -135,7 +135,7 @@ void func_00037220(int actor, int* data)
                 if (e->type == 1) {
                     int o = e->actor;
                     if (o != 0 && (*(char*)(o + 0x13) == 0x19 || *(char*)(o + 0x13) == 0x17)) {
-                        func_00110060(*(int*)(o + 0x2c), &m2);
+                        node_copy_front_matrix(*(int*)(o + 0x2c), &m2);
                         d2.x = *(int*)(o + 0xe8);
                         d2.y = *(int*)(o + 0xec);
                         d2.z = *(int*)(o + 0xf0);
@@ -151,7 +151,7 @@ void func_00037220(int actor, int* data)
                 Vec4i* q = e->item;
                 if (q != 0) {
                     int o = e->actor;
-                    func_00110060((int)q, &m4);
+                    node_copy_front_matrix((int)q, &m4);
                     d3.x = q->x;
                     d3.y = q->y;
                     d3.z = q->z;
@@ -167,12 +167,12 @@ void func_00037220(int actor, int* data)
         }
         *(float*)(data + 199) = angle_from_xz(data[0xc], data[0xe]);
         if (hit.vec != 0) {
-            func_00110060((int)hit.vec, &m3);
+            node_copy_front_matrix((int)hit.vec, &m3);
             c.x = hit.vec[0];
             c.y = hit.vec[1];
             c.z = hit.vec[2];
         } else if (hit.obj != 0) {
-            func_00110060(*(int*)(hit.obj + 0x2c), &m3);
+            node_copy_front_matrix(*(int*)(hit.obj + 0x2c), &m3);
             c.x = *(int*)(hit.obj + 0xe8);
             c.y = *(int*)(hit.obj + 0xec);
             c.z = *(int*)(hit.obj + 0xf0);

@@ -51,7 +51,7 @@ char func_0005DE30(void)
   extern unsigned int D_002EEF78;
   extern int D_00313B1C;
   extern float D_002EEE68, D_001D314C;
-  int func_0012F120(...); int func_00110060(...); int func_0012F4C0(...); int func_0011AF80(int, void *, float, void *);
+  int func_0012F120(...); int node_copy_front_matrix(...); int func_0012F4C0(...); int func_0011AF80(int, void *, float, void *);
   int func_0012E6D0(...); int vec3_cross(...); float func_0012EA60(...); float func_0012E8C0(...);
   int func_0005D780(...); int func_0012E590(...);
   char moved;
@@ -76,7 +76,7 @@ char func_0005DE30(void)
     for (i = 0; i < D_002EEF78; i++) {
       if ((*(unsigned char *)(D_002EEF74[i] + 0xd0) & 2) == 0) {
         *(V4i*)&m120.f[12] = *(V4i*)&g_cameraPosition;
-        func_00110060(D_002EEF74[i], m90);
+        node_copy_front_matrix(D_002EEF74[i], m90);
         func_0012F4C0(m50, &m120, m90);
         func_0011AF80(D_002EEF74[i], m50, D_002EEE68, m90);
       }

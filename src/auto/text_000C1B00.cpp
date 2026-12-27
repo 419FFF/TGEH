@@ -16,7 +16,7 @@ void func_000C1B00(void)
   extern float D_00314EE0[];
   extern char D_001D9AAC;
   int find_object_by_name(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_00115170(...);
   int MatrixMultiplyInPlace(...);
   int vec3_scale(...);
@@ -26,7 +26,7 @@ void func_000C1B00(void)
   __declspec(align(16)) float b[16];
   D_00314E74 = find_object_by_name(&D_001D9AAC);
   new_var = &(*((int *) (D_00314E74 + 0x2c)));
-  func_00110060(*new_var, a);
+  node_copy_front_matrix(*new_var, a);
   func_00115170(*((int *) (D_00314E74 + 0x98)), 0, b);
   MatrixMultiplyInPlace(b, a);
   D_00314EC4 = *((int *) (&b[12]));
@@ -49,7 +49,7 @@ void func_000C1BD0(void)
   extern Vec3_C1BD0 D_00314EE0;
   extern char D_001D9AD4, D_001D9AAC, D_00314EC4;
   int func_0009CBF0(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F120(...);
   int func_00130620(...);
   int func_001105E0(...);
@@ -73,7 +73,7 @@ void func_000C1BD0(void)
 
   if (D_00314ED4 != 0) {
     anchor = func_0009CBF0(D_00308158, &D_001D9AD4);
-    func_00110060(*(int *)(g_player + 0x2c), &player_xf);
+    node_copy_front_matrix(*(int *)(g_player + 0x2c), &player_xf);
     player_xf.pos.y += 100.0f;
     func_0012F120(&cam);
     Vec3_C1BD0 *pos = *(Vec3_C1BD0 **)(anchor + 8);
@@ -89,7 +89,7 @@ void func_000C1BD0(void)
     return;
   }
   D_00314E74 = find_object_by_name(&D_001D9AAC);
-  func_00110060(*(int *)(D_00314E74 + 0x2c), &cam);
+  node_copy_front_matrix(*(int *)(D_00314E74 + 0x2c), &cam);
   func_00115170(*(int *)(D_00314E74 + 0x98), 0, &player_xf);
   MatrixMultiplyInPlace(&player_xf, &cam);
   func_0012ECA0(&D_00314EC4, 0x40800000);

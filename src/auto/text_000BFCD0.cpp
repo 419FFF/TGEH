@@ -70,7 +70,7 @@ void _func_000BFCD0(void)
   void func_000A2350(int, float);
   void func_000BEE40(int, float);
   void func_000A1D10(int, int, int, char *, float, float);
-  void func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   void func_001100A0(int, void *);
   void func_0012F7A0(void *, void *);
   void func_001105E0(int, void *, int);
@@ -212,8 +212,8 @@ void _func_000BFCD0(void)
     up[1] = 1.0f;
     up[2] = 0.0f;
     up[3] = 1.0f;
-    func_00110060(boss[11], &m);
-    func_00110060(NODE(g_player), &pm);
+    node_copy_front_matrix(boss[11], &m);
+    node_copy_front_matrix(NODE(g_player), &pm);
     if (D_00314E60 > 0.0f)
     {
       if (!D_00314E48)
@@ -435,7 +435,7 @@ void _func_000BFCD0(void)
           float now = func_000A2310(object + 0x64);
           if (other)
             func_000A2350(other + 0x64, now);
-          func_00110060(from, &pm);
+          node_copy_front_matrix(from, &pm);
           func_001105E0(to, &pm, 0);
           func_00110000(to);
           func_000BEB80(from);
@@ -515,8 +515,8 @@ void _func_000BFCD0(void)
   case 0x17:
   {
     func_000BF580(s, 0.5f);
-    func_00110060(NODE(D_00314D90), &m2);
-    func_00110060(NODE(g_player), &pm2);
+    node_copy_front_matrix(NODE(D_00314D90), &m2);
+    node_copy_front_matrix(NODE(g_player), &pm2);
     D_00314E5C += D_001E461C;
     if (D_00314E5C < 3.0f)
     {

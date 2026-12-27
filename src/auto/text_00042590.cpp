@@ -3,7 +3,7 @@
 #include <string.h>
 
 float *func_0009CC90(int, void *);
-void func_00110060(int, void *);
+void node_copy_front_matrix(int, void *);
 void MatrixStore(void *, void *);
 void func_000696A0(void *, float, void *, int);
 char func_0008F2E0(void);
@@ -104,7 +104,7 @@ void _func_00042590(int a)
     s[0x2c] = 0;
     s[0x2d] = 0;
     s[0x2e] = 0;
-    func_00110060(*(int *)(a + 0x2c), s + 4);
+    node_copy_front_matrix(*(int *)(a + 0x2c), s + 4);
     MatrixStore(s + 0x14, s + 4);
     if (s[0x77] != (int)0xbf800000) {
         ((float *)s)[0x77] = D_001E461C + ((float *)s)[0x77];

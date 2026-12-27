@@ -66,7 +66,7 @@ int func_000A2370(void *);
 void func_00103990(int, int);
 int func_001031C0(ObjE5 *, char *);
 void func_001100A0(void *, float **);
-void func_00110060(int, MtxE5 *);
+void node_copy_front_matrix(int, MtxE5 *);
 void func_001105E0(int, MtxE5 *, int);
 void func_00110000(int);
 void func_00110330(int, int);
@@ -274,8 +274,8 @@ void func_000E45C0(int unused, ShowE5 *show)
       if (show->event->state >= 5 && show->event->state <= 12) {
         bool hit = false;
         if (func_00040110()) {
-          func_00110060(show->hand->frame, &handMatrix);
-          func_00110060(D_00307DF8->frame, &playerMatrix);
+          node_copy_front_matrix(show->hand->frame, &handMatrix);
+          node_copy_front_matrix(D_00307DF8->frame, &playerMatrix);
           if ((float)fabs(handMatrix.m[14] - (playerMatrix.m[10] * 100.0f + playerMatrix.m[14])) < 100.0f)
             hit = true;
         }
@@ -286,7 +286,7 @@ void func_000E45C0(int unused, ShowE5 *show)
           show->event->state = 13;
           anim = func_0009C7A0(show->hand, D_001DC118, 0);
           func_000A22B0(show->hand->anim, 4, anim->start, anim->end, anim->speed * 2.0f, 0);
-          func_00110060(show->hand->frame, &handMatrix);
+          node_copy_front_matrix(show->hand->frame, &handMatrix);
           func_0007E330(&handMatrix.m[12]);
           D_003227EC++;
           func_00103990(func_001031C0(show->hand, D_001DC108), 0);

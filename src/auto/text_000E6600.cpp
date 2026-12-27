@@ -84,7 +84,7 @@ void func_000E69A0(int param_1)
 {
   extern int * volatile g_player;
   extern float D_001D31C8;
-  int func_00110060(int,void*);
+  int node_copy_front_matrix(int,void*);
   int func_001105E0(int,void*,int);
   int func_00110000(int);
   int sound_play(int,int);
@@ -92,7 +92,7 @@ void func_000E69A0(int param_1)
   __declspec(align(16)) char local[0x40];
   float f;
 
-  func_00110060(g_player[0x2c/4],local);
+  node_copy_front_matrix(g_player[0x2c/4],local);
   func_001105E0(*(int *)(*(int *)(param_1 + 0xe1c) + 0x2c),local,0);
   func_00110000(*(int *)(*(int *)(param_1 + 0xe1c) + 0x2c));
   sound_play(*(int *)(param_1 + 0xe1c),1);
@@ -111,7 +111,7 @@ void func_000E6A20(void)
   extern float D_003227BC, D_003227C0;
   extern char D_001D7BE0, D_001D3A20, D_001DC130, D_001DC3C0;
   int func_0009CBE0(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_00012040(...);
   int func_0009D280(...);
   int func_0009D780(...);
@@ -147,7 +147,7 @@ void func_000E6A20(void)
   obj = func_0009CBE0(&D_001D7BE0);
   state = *(int *)(obj + 0x110);
   *(int *)(state + 0xd90) = **(int **)(*(int *)(obj + 0x2c) + 0x2c);
-  func_00110060(*(int *)(obj + 0x2c), state + 0xd50);
+  node_copy_front_matrix(*(int *)(obj + 0x2c), state + 0xd50);
   D_003227F4 = 0;
   D_00322498 = 0;
   func_00012040(g_player, **(int **)(*(int *)(obj + 0x2c) + 0x2c));
@@ -242,7 +242,7 @@ void func_000E6C30(void)
   return;
 }
 
-void func_000E6CD0(void) { extern int * volatile D_00307DF8; extern int D_00313B34, D_00307D08; extern float float_0_0; int func_00110060(int,void*); int func_0012FE20(void*,int,int,int); int func_001105E0(int,void*,int); __declspec(align(16)) char buf[64]; func_00110060(D_00307DF8[0x2c/4],buf); if(*(float*)(*(int*)(D_00307D08+0x10)+D_00313B34*0x18)>float_0_0)func_0012FE20(buf,0,0,0); if(*(float*)(*(int*)(D_00307D08+0x10)+D_00313B34*0x18)<float_0_0)func_0012FE20(buf,0,0x40490fdb,0); func_001105E0(D_00307DF8[0x2c/4],buf,0); }
+void func_000E6CD0(void) { extern int * volatile D_00307DF8; extern int D_00313B34, D_00307D08; extern float float_0_0; int node_copy_front_matrix(int,void*); int func_0012FE20(void*,int,int,int); int func_001105E0(int,void*,int); __declspec(align(16)) char buf[64]; node_copy_front_matrix(D_00307DF8[0x2c/4],buf); if(*(float*)(*(int*)(D_00307D08+0x10)+D_00313B34*0x18)>float_0_0)func_0012FE20(buf,0,0,0); if(*(float*)(*(int*)(D_00307D08+0x10)+D_00313B34*0x18)<float_0_0)func_0012FE20(buf,0,0x40490fdb,0); func_001105E0(D_00307DF8[0x2c/4],buf,0); }
 
 // Per-frame update of the camera's stage tracking: records which of the 19 object
 // slots the player is in, advances the stage timers, and returns value clamped to

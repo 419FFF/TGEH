@@ -18,7 +18,7 @@ void func_000BFB40(char param_1)
 {
   int find_object_by_name(...);
   extern char D_001D9794;
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int vec3_sub(...);
   double func_0012EA60(...);
   int vec3_cross(...);
@@ -39,8 +39,8 @@ void func_000BFB40(char param_1)
 
   find_object_by_name(&D_001D9794);
   puVar1 = *(unsigned int **)(D_00314D90 + 0x110);
-  func_00110060(*(int *)(D_00314D90 + 0x2c), m1);
-  func_00110060(*(int *)(g_player + 0x2c), m2);
+  node_copy_front_matrix(*(int *)(D_00314D90 + 0x2c), m1);
+  node_copy_front_matrix(*(int *)(g_player + 0x2c), m2);
   if (param_1 != 0) {
     vec3_sub(a, &m2[12], &m1[12]);
     a[1] = 0;

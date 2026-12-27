@@ -141,10 +141,10 @@ void __cdecl _func_0009F890(float x,float y,float *out)
 {
  extern char *_D_00313B60;
  extern float _D_001D68EC,float_1_0,_D_001D6014;
- extern void __cdecl _func_00110060(void *,void *);
+ extern void __cdecl node_copy_front_matrix(void *,void *);
  __declspec(align(16)) unsigned char local[64];
  double a,b;
- _func_00110060(_D_00313B60,local);
+ node_copy_front_matrix(_D_00313B60,local);
  a=(x*0.00312500005f-float_1_0)/(*(float *)(_D_00313B60+0xe4));
  b=(float_1_0-y*0.00416666688f)/(*(float *)(_D_00313B60+0xe8));
  *(unsigned int *)(out+2)=0x3f800000;
@@ -558,7 +558,7 @@ void _func_000A0780(void)
     extern int D_00313B4C;
     extern unsigned char func_0009F820();
     extern void func_0009F990();
-    extern int func_00083200(int), func_00110060(int, void *), MatrixStore(void *, void *), func_00063090(void *);
+    extern int func_00083200(int), node_copy_front_matrix(int, void *), MatrixStore(void *, void *), func_00063090(void *);
     extern int func_0009F890(float, float, void *), func_0012ECA0(void *, float), func_0012F7A0(void *, void *), func_000A05D0(bool);
     __declspec(align(16)) float view_matrix[16];
     __declspec(align(16)) float basis[16];
@@ -591,7 +591,7 @@ void _func_000A0780(void)
         func_0009F990();
         return;
     }
-    func_00110060(D_00313B60, view_matrix);
+    node_copy_front_matrix(D_00313B60, view_matrix);
     MatrixStore(basis, view_matrix);
     origin[3] = 1.0f;
     basis[12] += basis[0] * D_003115DC;
@@ -678,7 +678,7 @@ void func_000A0BA0(void)
     extern float D_003115E8, D_003115E4, D_003115E0, D_001E4650, D_001E464C, D_001E4648, D_001E4644, D_001E4640, D_001E463C;
     extern float D_003115B0, D_003115C4, D_003115D4, g_time;
     extern unsigned char func_0009F820();
-    extern int func_00083200(int), func_00083210(int, void *), func_00110060(int, void *), func_001100A0(int, float *);
+    extern int func_00083200(int), func_00083210(int, void *), node_copy_front_matrix(int, void *), func_001100A0(int, float *);
     extern int func_0011FED0(int, void *), func_00136480(int, void *), camera_set_viewport(float, float, float, float);
     extern int func_00063090(void *), func_0009F890(float, float, void *);
     extern int func_0012F250(void *, void *, void *), func_0012F7A0(void *, void *), func_0012F6D0(void *, float);
@@ -717,7 +717,7 @@ void func_000A0BA0(void)
     func_0009F890(mouse[0], mouse[1], dir);
     mouse[0] -= 320.0f;
     mouse[1] -= 240.0f;
-    func_00110060(D_00313B60, view);
+    node_copy_front_matrix(D_00313B60, view);
     view[12] += view[0] * D_003115E8;
     view[13] += view[1] * D_003115E8;
     view[14] += view[2] * D_003115E8;
@@ -741,7 +741,7 @@ void func_000A0BA0(void)
         point[1] = -mouse[1];
         point[2] = D_001E4644;
         point[3] = 1.0f;
-        func_00110060(D_00313B60, world);
+        node_copy_front_matrix(D_00313B60, world);
         func_0012F7A0(point, world);
         D_002EF4B0.x = point[0];
         D_002EF4B0.y = point[1];
@@ -796,7 +796,7 @@ void func_000A0BA0(void)
         point[1] = -mouse[1];
         point[2] = D_001E4640;
         point[3] = 1.0f;
-        func_00110060(D_00313B60, world);
+        node_copy_front_matrix(D_00313B60, world);
         func_0012F7A0(point, world);
         D_002EF4B0.x = point[0];
         D_002EF4B0.y = point[1];

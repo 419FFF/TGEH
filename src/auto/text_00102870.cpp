@@ -11,7 +11,7 @@ struct G_00102F50 { unsigned char a:4, b:1, c:1; };
    transformed by its object. The result is copied to the emitter's x, y, z. */
 void sound_emitter_update_position(int emitter_addr)
 {
-    int func_00110060(...); int func_001100A0(...); float func_0011F7C0(...); int spline_eval(int, float, void *, int); int func_0012F730(...);
+    int node_copy_front_matrix(...); int func_001100A0(...); float func_0011F7C0(...); int spline_eval(int, float, void *, int); int func_0012F730(...);
     extern int D_00324BD4, D_00324D38, D_00308158;
     struct __declspec(align(16)) Mtx { int m[12]; int x, y, z, w; };
     struct Source { char pad0[0x1c]; V3_00102870 pos; char pad28[0xa]; unsigned short flags; };
@@ -24,16 +24,16 @@ void sound_emitter_update_position(int emitter_addr)
     unsigned char attached = (unsigned char)(emitter->source->flags >> 3) & 1;
 
     if (attached) {
-        func_00110060(D_00324BD4, &mtx);
+        node_copy_front_matrix(D_00324BD4, &mtx);
         V3_00102870 *dst = &emitter->source->pos;
         dst->x = mtx.x; dst->y = mtx.y; dst->z = mtx.z;
         emitter->x = mtx.x; emitter->y = mtx.y; emitter->z = mtx.z;
     } else if (emitter->parent) {
-        func_00110060(*(int *)(emitter->parent + 0x2c), &mtx);
+        node_copy_front_matrix(*(int *)(emitter->parent + 0x2c), &mtx);
         emitter->x = mtx.x; emitter->y = mtx.y; emitter->z = mtx.z;
     } else if (emitter->path) {
         func_001100A0(*(int *)(D_00324D38 + 0x2c), &frame);
-        func_00110060(emitter->sound, &mtx);
+        node_copy_front_matrix(emitter->sound, &mtx);
         distance = func_0011F7C0(emitter->path + 4, frame + 12, 10);
         spline_eval(emitter->path + 4, distance, &mtx.x, 0);
         emitter->x = mtx.x; emitter->y = mtx.y; emitter->z = mtx.z;
@@ -41,13 +41,13 @@ void sound_emitter_update_position(int emitter_addr)
         V3_00102870 *src = &emitter->source->pos;
         emitter->x = src->x; emitter->y = src->y; emitter->z = src->z;
     } else {
-        func_00110060(*(int *)(emitter->object + 0x2c), &mtx);
+        node_copy_front_matrix(*(int *)(emitter->object + 0x2c), &mtx);
         func_0012F730(&pos, &emitter->source->pos, &mtx);
         emitter->x = pos.x; emitter->y = pos.y; emitter->z = pos.z;
     }
 }
 
-void _func_00102A20(int p) { int func_00110060(int,void*); int func_001105E0(int,void*,int); __declspec(align(16)) int a[16]; if(*(int*)(p+0xb8)){func_00110060(*(int*)(p+0xb8),a); a[12]=*(int*)(p+0xe4); a[13]=*(int*)(p+0xe8); a[14]=*(int*)(p+0xec); func_001105E0(*(int*)(p+0xb8),a,0);} }
+void _func_00102A20(int p) { int node_copy_front_matrix(int,void*); int func_001105E0(int,void*,int); __declspec(align(16)) int a[16]; if(*(int*)(p+0xb8)){node_copy_front_matrix(*(int*)(p+0xb8),a); a[12]=*(int*)(p+0xe4); a[13]=*(int*)(p+0xe8); a[14]=*(int*)(p+0xec); func_001105E0(*(int*)(p+0xb8),a,0);} }
 
 /* Per-frame update of a sound emitter: once the sounds it holds are released, it
    clears the release flag and caches each sound's range on its source, the first

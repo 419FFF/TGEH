@@ -132,7 +132,7 @@ void func_000AA380(void)
   int *object_get_property(...);
   extern char D_001D2968;
   int anim_play(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   extern int D_00313094;
   int func_00130620(...);
   int func_001105E0(...);
@@ -145,7 +145,7 @@ void func_000AA380(void)
   func_0002D7B0(g_player,0);
   p = object_get_property(g_player,&D_001D2968,0);
   anim_play(g_player + 100,2,p[0],p[1],p[2],0x3e4ccccd);
-  func_00110060(*(int *)(D_00313094 + 0x2c),m);
+  node_copy_front_matrix(*(int *)(D_00313094 + 0x2c),m);
   v[0] = m[12];
   v[1] = m[13] + 200.0f;
   v[2] = m[14];

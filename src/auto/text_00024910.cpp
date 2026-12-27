@@ -77,7 +77,7 @@ void _func_00024910(char *o)
   void func_000473B0(float *);
   int func_000A1F50(int);
   float func_000A1EE0(int);
-  void func_00110060(int, Matrix_24910 *);
+  void node_copy_front_matrix(int, Matrix_24910 *);
   int func_00045F80(int, void *);
   void func_0012E6D0(Vec3_24910 *, Vec3_24910 *, Vec3_24910 *);
   void func_0012ECA0(Vec3_24910 *, float);
@@ -330,7 +330,7 @@ void _func_00024910(char *o)
     func_00045CC0(s->mover, &s->pos);
     func_00045D00(s->mover, &s->pos);
     func_00045C20(s->mover, 1, 1);
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), &m);
+    node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &m);
     p = *(Vec3_24910 *)m.m[3];
     int r = func_00045F80(s->mover, &p);
     while (r == 1) {
@@ -365,7 +365,7 @@ void _func_00024910(char *o)
       func_00045CC0(s->mover, &s->pos);
       func_00045D00(s->mover, &s->pos);
       func_00045C20(s->mover, 1, 1);
-      func_00110060(*(int *)(D_00307DF8 + 0x2c), &m);
+      node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &m);
       if (!func_00045F80(s->mover, m.m[3])) {
         func_00046F90(s->mover, *s->runSpeed, D_001E461C, s->step, 0.5f, 0);
         s->nextState = 8;

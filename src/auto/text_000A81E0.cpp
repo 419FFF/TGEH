@@ -161,7 +161,7 @@ void func_000A87A0(void)
   void func_0009D280(...);
   void object_activate(...);
   int func_0013E469(char *, char *, ...);
-  void func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   void func_0012F120(void *);
   void func_0012FE20(void *, int, int, int);
   void func_0012E760(void *);
@@ -197,7 +197,7 @@ void func_000A87A0(void)
     }
   }
   D_00312DB0 = 0.5f + (float)(long double)D_00312DB0;
-  func_00110060(D_00312DA4, other);
+  node_copy_front_matrix(D_00312DA4, other);
   p = (int)&D_00312D90;
   do {
     func_0012F120(matrix);

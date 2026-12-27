@@ -144,7 +144,7 @@ void func_000BC4A0(void)
   int func_00103990(...);
   int func_001031A0(...);
   int func_0012E750(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   float func_00131610(float, float);
   int func_000BB8E0(...);
   int func_000A1D10(...);
@@ -201,7 +201,7 @@ void func_000BC4A0(void)
     ((Player *)&D_00314360)[i].f10 = 0;
     *(int *)&((Player *)&D_00314360)[i].yaw = 0;
     func_0012E750(&((Player *)&D_00314360)[i].f50);
-    func_00110060(*(int *)(((Player *)&D_00314360)[i].obj + 0x2c), m);
+    node_copy_front_matrix(*(int *)(((Player *)&D_00314360)[i].obj + 0x2c), m);
     Set::Vec(&((Player *)&D_00314360)[i].pos, m[3][0], m[3][1], m[3][2], m[3][3]);
     ((Player *)&D_00314360)[i].angle = ((Player *)&D_00314360)[i].yaw = func_00131610(m[2][0], m[2][2]);
     ((Player *)&D_00314360)[i].f38 = 0.0f;
@@ -289,11 +289,11 @@ void func_000BC800(void)
 
 void func_000BC990(int a, int b) {
  int find_object_by_name(int);
- void func_00110060(int, __m128 *);
+ void node_copy_front_matrix(int, __m128 *);
  void func_001105E0(int, __m128 *, int);
  __m128 local[4];
  int q=*(int *)(find_object_by_name(b)+0x2c);
- func_00110060(q, local);
+ node_copy_front_matrix(q, local);
  int r=*(int *)(a+0x2c);
  func_001105E0(r, local, 1);
 }

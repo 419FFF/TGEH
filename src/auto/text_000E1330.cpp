@@ -17,7 +17,7 @@ extern "C" double __cdecl fabs(double);
 void stargate_update(void)
 {
   float *func_0009C7A0(int, char *, int);
-  int func_00110060(int, float *);
+  int node_copy_front_matrix(int, float *);
   int find_object_by_name(char *);
   void func_000E1280(int, float, float);
   int func_00103960(int, int, int);
@@ -56,14 +56,14 @@ void stargate_update(void)
   if (!(*func_0009C7A0(D_00308158, D_001DBBE0, 0) == 0.0f))
     return;
   D_0031FEBC = D_0031FEBC + 0.0399999991f;
-  func_00110060(*(int *)(D_00307DF8 + 0x2c), view_mat);
-  func_00110060(*(int *)(find_object_by_name(D_001DBBD0) + 0x2c), node_mat);
+  node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), view_mat);
+  node_copy_front_matrix(*(int *)(find_object_by_name(D_001DBBD0) + 0x2c), node_mat);
   if ((float)fabs(view_mat[12] - node_mat[12]) < D_001D35F8 && (float)fabs(view_mat[13] - node_mat[13]) < D_001D35F8 && (float)fabs(view_mat[14] - node_mat[14]) < D_001D35F8)
     button = 1;
-  func_00110060(*(int *)(find_object_by_name(D_001DBBC0) + 0x2c), node_mat);
+  node_copy_front_matrix(*(int *)(find_object_by_name(D_001DBBC0) + 0x2c), node_mat);
   if ((float)fabs(view_mat[12] - node_mat[12]) < D_001D35F8 && (float)fabs(view_mat[13] - node_mat[13]) < D_001D35F8 && (float)fabs(view_mat[14] - node_mat[14]) < D_001D35F8)
     button = 2;
-  func_00110060(*(int *)(find_object_by_name(D_001DBBB0) + 0x2c), node_mat);
+  node_copy_front_matrix(*(int *)(find_object_by_name(D_001DBBB0) + 0x2c), node_mat);
   if ((float)fabs(view_mat[12] - node_mat[12]) < D_001D35F8 && (float)fabs(view_mat[13] - node_mat[13]) < D_001D35F8 && (float)fabs(view_mat[14] - node_mat[14]) < D_001D35F8)
     button = 3;
   switch (D_0031FE8C) {

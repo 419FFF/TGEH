@@ -42,7 +42,7 @@ extern "C++" void func_0009D780(int);
 extern "C++" void func_0009D8D0(int);
 extern "C++" void func_0009D9E0(int);
 extern "C++" void func_000D3550(void);
-extern "C++" void func_00110060(int, void *);
+extern "C++" void node_copy_front_matrix(int, void *);
 extern "C++" void func_001105E0(int, void *, int);
 extern "C++" void func_00110000(int);
 
@@ -51,8 +51,8 @@ static __forceinline void place_model_000D3A60(int model)
 {
   __declspec(align(16)) float world[16];
   __declspec(align(16)) float root[16];
-  func_00110060(D_0031ACB0, root);
-  func_00110060(model, world);
+  node_copy_front_matrix(D_0031ACB0, root);
+  node_copy_front_matrix(model, world);
   world[12] = root[12];
   world[13] = root[13] - D_001D3418;
   world[14] = root[14];
@@ -80,7 +80,7 @@ void func_000D4130(int slot_index)
     };
     typedef union { __m128 r[4]; float f[4][4]; } Mtx;
     typedef struct { char flag; float value; } Slot;
-    void func_00110060(int, void *);
+    void node_copy_front_matrix(int, void *);
     char func_000D2AF0(void *);
     float func_0009A8A0(void);
     unsigned int func_0009A880(void);
@@ -105,8 +105,8 @@ void func_000D4130(int slot_index)
     char *slot = D_0031B090 + slot_index * 0x110;
     V4 &pos = *(V4 *)m.matrix.f[3];
 
-    func_00110060(D_0031ACB0, &m.world);
-    func_00110060(*(int *)slot, &m.matrix);
+    node_copy_front_matrix(D_0031ACB0, &m.world);
+    node_copy_front_matrix(*(int *)slot, &m.matrix);
     if (!func_000D2AF0(slot))
         return;
     float side = func_0009A8A0();
@@ -209,12 +209,12 @@ void Piece_UpdateAll(void)
   int i;
 
   D_0031B7C8 = 0;
-  func_00110060(D_0031ACB0, camera);
+  node_copy_front_matrix(D_0031ACB0, camera);
   floorY = camera[13] - 200.0f;
   for (i = 0; i < 16; i++) {
     Piece_000D44A0 *p = &D_0031B3C0[i];
     Vec3_000D44A0 &vel = p->vel;
-    func_00110060(p->handle, world);
+    node_copy_front_matrix(p->handle, world);
     vec3_add(&target, &D_0031AD40, &p->pos);
     switch (p->state) {
     case 0:

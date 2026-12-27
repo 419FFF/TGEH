@@ -101,7 +101,7 @@ void func_0001F520(int p)
 
 static __declspec(noinline) float func_0001F630(int param_1)
 {
-  int func_00110060(...), func_0012F7A0(...), vec3_sub(...);
+  int node_copy_front_matrix(...), func_0012F7A0(...), vec3_sub(...);
   float func_0012EA60(...), func_0012E8C0(...);
   extern int g_player;
   float v[3];
@@ -109,8 +109,8 @@ static __declspec(noinline) float func_0001F630(int param_1)
   __declspec(align(16)) float m[2][16];
   float *a = p[0], *b = p[1];
 
-  func_00110060(*(int *)(param_1 + 0x2c), m[1]);
-  func_00110060(*(int *)(g_player + 0x2c), m[0]);
+  node_copy_front_matrix(*(int *)(param_1 + 0x2c), m[1]);
+  node_copy_front_matrix(*(int *)(g_player + 0x2c), m[0]);
   a[0] = *(float *)(param_1 + 0xe8);
   a[1] = *(float *)(param_1 + 0xec);
   a[2] = *(float *)(param_1 + 0xf0);
@@ -142,7 +142,7 @@ void func_0001F710(EnemyObject *obj)
   extern char D_00307D6C;
   extern float D_001E461C;
   void func_001100A0(int, EnemyMatrix **);
-  void func_00110060(int, EnemyMatrix *);
+  void node_copy_front_matrix(int, EnemyMatrix *);
   void func_0012F7A0(EnemyVec *, EnemyMatrix *);
   void func_00045D00(EnemyPath *, EnemyVec *);
   void func_00045C20(EnemyPath *, int, bool);
@@ -290,7 +290,7 @@ void func_0001F710(EnemyObject *obj)
         s->state = 0x66;
       }
     } else {
-      func_00110060(obj->model, &matrix);
+      node_copy_front_matrix(obj->model, &matrix);
       func_000124E0(obj, &matrix, *s->reach, 15.0f);
     }
     break;

@@ -145,11 +145,11 @@ void _func_0007AC20(int param_1, int param_2, int param_3)
 }
 #pragma optimize("", on)
 void func_0007AD30(int param_1) {
- int func_00110060(...); extern int D_002FA6E0;
+ int node_copy_front_matrix(...); extern int D_002FA6E0;
  float func_00131760(void); extern float D_001D27EC,D_001D3E00;
  int iVar1=*(int*)(*(int*)(param_1+0x50)+0x2c);
  __declspec(align(16)) struct { char pad0[32]; float first; char pad[4]; float second; char rest[12]; } local;
- func_00110060(*(int*)(D_002FA6E0+0x2c),&local);
+ node_copy_front_matrix(*(int*)(D_002FA6E0+0x2c),&local);
  int i=0; do {
   float v=func_00131760();
   float r=(v-D_001D27EC)*D_001D3E00+local.first;

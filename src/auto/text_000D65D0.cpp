@@ -51,7 +51,7 @@ void func_000D65D0(void)
   extern int D_0031B8A0, D_0031B864, g_game_time, g_player, D_002EECA0, D_0031BB30;
   extern char D_0031B870;
   int func_00136450(...), func_0010F8A0(...), func_0011BE30(...), find_object_by_name(...), func_0009D280(...);
-  void func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   char func_000D5A30();
   int func_000D51E0(...), func_000A2E30(...);
   int func_0013B380(...), func_00131370(...), func_000F86E0(...), func_000688D0(...);
@@ -128,7 +128,7 @@ void func_000D65D0(void)
     func_0013E469(name, &D_001DAEB8, i + 1);
     node = func_00110300(*(int *)(D_0031BA60 + 0x2c), name, 0x18);
     D_0031D980[i].node = node;
-    func_00110060(node, &matrix);
+    node_copy_front_matrix(node, &matrix);
     func_000D5250(node, &D_0031D980[i].world);
     matrix_copy(D_0031D980[i].home.m, D_0031D980[i].world.m);
     func_00110330(D_0031D980[i].node, 1);
@@ -149,7 +149,7 @@ void func_000D65D0(void)
   pos.x = -270.0f;
   pos.y = 0.0f;
   pos.z = -50.0f;
-  func_00110060(D_0031BAF0.node, &matrix);
+  node_copy_front_matrix(D_0031BAF0.node, &matrix);
   vec3_rotate(&pos, &matrix);
   vec3_add(&D_0031B8A0, &D_0031BB30, &pos);
   func_000D51E0(&D_0031B870, D_0031B864);
@@ -380,7 +380,7 @@ void func_000D6E80()
     char func_000D5A30(), func_000D5120(), func_000D5C80(), func_000D5C00(char);
     int func_001031C0(int, char *);
     void func_00103990(int, int);
-    void func_000ECB20(int, float, float), func_00110060(int, void *), func_00091F00(void *);
+    void func_000ECB20(int, float, float), node_copy_front_matrix(int, void *), func_00091F00(void *);
     void func_0001B520(int, int, int), effect_start(char *, int, void *, int, int);
     void func_00090180(void *, float *, float, float, unsigned int, int);
 
@@ -457,7 +457,7 @@ void func_000D6E80()
             if (!D_0031E500) {
                 __declspec(align(16)) float matrix[16];
                 struct __declspec(align(16)) Vector4 { float x, y, z, w; } rect;
-                func_00110060(*(int *)(D_0031B864 + 0x2c), matrix);
+                node_copy_front_matrix(*(int *)(D_0031B864 + 0x2c), matrix);
                 func_00091F00(matrix);
                 matrix[12] += 250.0f;
                 matrix[13] += 400.0f;

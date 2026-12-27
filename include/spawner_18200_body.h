@@ -12,7 +12,7 @@
   void func_0012FCF0(float *, float);
   void func_001155F0(int, int, float *);
   void func_000A1D10(int, int, int, int, float, float);
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   float func_000A1EE0(int);
   void func_00115170(int, int, float *);
   void MatrixMultiplyInPlace(float *, float *);
@@ -87,7 +87,7 @@
     break;
   case 2: {
     __declspec(align(16)) float world[16];
-    func_00110060(MODEL, world);
+    node_copy_front_matrix(MODEL, world);
     if (!s->spawned) {
       if (func_000A1EE0(*(int *)(param_1 + 0x84)) >= 119.0f) {
         int shots[5];
@@ -125,7 +125,7 @@
           int object = func_000F8F40(MODEL);
           func_00110480(*(int *)(object + 0xe0), *(int *)(shot + 0x2c), 8);
 #endif
-          func_00110060(MODEL, unused);
+          node_copy_front_matrix(MODEL, unused);
           func_001105E0(*(int *)(shot + 0x2c), matrix, 0);
           func_00110000(*(int *)(shot + 0x2c));
           func_00110330(*(int *)(shot + 0x2c), 1);

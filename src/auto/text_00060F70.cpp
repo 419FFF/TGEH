@@ -108,7 +108,7 @@ void func_00061130(void)
   int func_001100A0(...);
   int func_0012F7A0(...);
   int func_0012E590(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_00130620(...);
   int func_001105E0(...);
   int func_00110000(...);
@@ -168,7 +168,7 @@ void func_00061130(void)
     blend = (g_game_time - D_002EF000) / D_002EF004 * (float) (unsigned int) (*((int *) (D_002EEFF8[0].a + 4)) - 1);
   spline_eval(D_002EEFF8[0].a + 4, blend, &cam_pos, 0);
   cam_pos.w = 1.0f;
-  func_00110060(*((int *) (D_002EEFFC + 0x2c)), view);
+  node_copy_front_matrix(*((int *) (D_002EEFFC + 0x2c)), view);
   func_0012F7A0(&cam_pos, view);
   func_00130620(view, &cam_pos, &eye, 0);
   view[12] = cam_pos.x;

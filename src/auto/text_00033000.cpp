@@ -53,7 +53,7 @@ void _func_00033000(void *a, char *s)
   int func_001105E0(...);
   void func_0002E300(void);
   int func_0006D7A0(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int vec3_add(...);
   int func_0012F7A0(...);
   char func_0011AFD0(...);
@@ -158,7 +158,7 @@ void _func_00033000(void *a, char *s)
     pos[0] = ILD(a, 0xf4);
     pos[1] = ILD(a, 0xf8);
     pos[2] = ILD(a, 0xfc);
-    func_00110060(ILD(a, 0x2c), m);
+    node_copy_front_matrix(ILD(a, 0x2c), m);
     vec3_add(v, (char *)a + 0xe8, s + 0xe0);
     v[1] = v[1] + 15.0f;
     func_0012F7A0(v, m);
@@ -173,7 +173,7 @@ void _func_00033000(void *a, char *s)
       {
         if (*e)
         {
-          func_00110060(*e, m2);
+          node_copy_front_matrix(*e, m2);
           if (func_0011AFD0(*e, m, pos, m2))
             goto side;
         }

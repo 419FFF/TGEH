@@ -9,7 +9,7 @@ unsigned char func_000B8850(void) { extern int D_00314240,D_00313F28; extern uns
 #pragma optimize("y", on)
 void func_000B88B0(void)
 {
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int find_object_by_name(...);
   extern char D_001D8FF4;
   extern char D_001D7064;
@@ -36,19 +36,19 @@ void func_000B88B0(void)
     menu->slot = order[menu->slot + 1];
     for (char i = menu->slot; i < 3; i++) {
       menu->slots[i].state = 4;
-      func_00110060(menu->slots[i - 1].node, &mtx);
+      node_copy_front_matrix(menu->slots[i - 1].node, &mtx);
       menu->slots[i].y = mtx.y;
       menu->rows[0].saved = menu->rows[0].current;
       menu->rows[1].saved = menu->rows[1].current;
       menu->rows[2].saved = menu->rows[2].current;
     }
   }
-  func_00110060(*(int *)(find_object_by_name(&D_001D8FF4) + 0x2c), &start);
+  node_copy_front_matrix(*(int *)(find_object_by_name(&D_001D8FF4) + 0x2c), &start);
   start.y += 100.0f;
   start.x -= 100.0f;
   func_00091F00(&start);
   effect_start(&D_001D7064, menu->target, &start, 0, 0);
-  func_00110060(slot->node, &mtx);
+  node_copy_front_matrix(slot->node, &mtx);
   mtx.y -= 5000.0f;
   func_001105E0(slot->node, &mtx, 0);
   func_00110000(slot->node);
@@ -61,7 +61,7 @@ void func_000B88B0(void)
 bool _func_000B8A40(void)
 {
   extern char *_D_00314240;
-  void _func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   void _func_0012FE20(void *, int, int, float);
   void _func_001105E0(int, void *, int);
   struct Slide { int a; int handle; char pad[0x88]; float value, limit, speed, velocity; };
@@ -78,7 +78,7 @@ bool _func_000B8A40(void)
     if (s->value < s->limit)
       s->value = s->limit;
   }
-  _func_00110060(s->handle, m);
+  node_copy_front_matrix(s->handle, m);
   _func_0012FE20(m, 0, 0, s->value);
   _func_001105E0(s->handle, m, 0);
   return false;
@@ -88,7 +88,7 @@ void func_000B8B30(void)
 {
   int func_0009CBE0(...);
   extern int D_001D904C;
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   extern int D_003142A0;
   extern int D_001D9040;
   extern int D_00313F30;
@@ -108,24 +108,24 @@ void func_000B8B30(void)
   undefined1 local_100 [256];
   
   iVar1 = func_0009CBE0(((undefined *)&D_001D904C));
-  func_00110060(*(undefined4 *)(iVar1 + 0x2c),((undefined *)&D_003142A0));
+  node_copy_front_matrix(*(undefined4 *)(iVar1 + 0x2c),((undefined *)&D_003142A0));
   iVar1 = func_0009CBE0(((undefined *)&D_001D9040));
-  func_00110060(*(undefined4 *)(iVar1 + 0x2c),((undefined *)&D_00313F30));
+  node_copy_front_matrix(*(undefined4 *)(iVar1 + 0x2c),((undefined *)&D_00313F30));
   iVar1 = func_0009CBE0(((undefined *)&D_001D9034));
-  func_00110060(*(undefined4 *)(iVar1 + 0x2c),((undefined *)&D_00314130));
+  node_copy_front_matrix(*(undefined4 *)(iVar1 + 0x2c),((undefined *)&D_00314130));
   iVar3 = 1;
   iVar4 = 0;
   iVar1 = 3;
   do {
     func_0013E469(local_100,((undefined *)&D_001D9024),iVar3);
     iVar2 = func_0009CBE0(local_100);
-    func_00110060(*(undefined4 *)(iVar2 + 0x2c),((undefined *)&D_00314060) + iVar4);
+    node_copy_front_matrix(*(undefined4 *)(iVar2 + 0x2c),((undefined *)&D_00314060) + iVar4);
     func_0013E469(local_100,((undefined *)&D_001D9014),iVar3);
     iVar2 = func_0009CBE0(local_100);
-    func_00110060(*(undefined4 *)(iVar2 + 0x2c),((undefined *)&D_00313F90) + iVar4);
+    node_copy_front_matrix(*(undefined4 *)(iVar2 + 0x2c),((undefined *)&D_00313F90) + iVar4);
     func_0013E469(local_100,((undefined *)&D_001D9004),iVar3);
     iVar2 = func_0009CBE0(local_100);
-    func_00110060(*(undefined4 *)(iVar2 + 0x2c),((undefined *)&D_00314180) + iVar4);
+    node_copy_front_matrix(*(undefined4 *)(iVar2 + 0x2c),((undefined *)&D_00314180) + iVar4);
     iVar3 = iVar3 + 1;
     iVar4 = iVar4 + 0x40;
     iVar1 = iVar1 + -1;

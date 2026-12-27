@@ -32,7 +32,7 @@ void func_0003BED0(int owner, int state)
   float func_0012EA60(...);
   int func_0012ECA0(void *, float);
   int func_0012E590(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012E5F0(...);
   int func_001105E0(...);
   int func_0012F7A0(...);
@@ -100,7 +100,7 @@ void func_0003BED0(int owner, int state)
     func_0012EA60(&dir);
     func_0012ECA0(&dir, dist);
     func_0012E590(&dir, *(int *)(*(int *)(state + 0x310) + 4));
-    func_00110060(**(int **)(state + 0x324), &mtx);
+    node_copy_front_matrix(**(int **)(state + 0x324), &mtx);
     func_0012E5F0((char *)&mtx + 0x30, &dir, state + 0x370);
     func_001105E0(**(int **)(state + 0x324), &mtx, 0);
     func_00110420(**(int **)(state + 0x324), **(int **)(**(int **)(state + 0x324) + 0x2c));

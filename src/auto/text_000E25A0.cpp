@@ -70,7 +70,7 @@ void func_000E25A0(void)
   int func_0013E469(char *, const char *, ...);
   int func_0009CBE0(char *);
   int func_00110300(int, char *, int);
-  void func_00110060(int, Mat *);
+  void node_copy_front_matrix(int, Mat *);
   float *func_0009C7A0(int, char *, int);
   void func_000E1F20(Record *);
   Mat mat;
@@ -85,7 +85,7 @@ void func_000E25A0(void)
     if (!obj)
       break;
     ++game->found;
-    func_00110060(func_00110300(*(int *)(obj + 0x2c), &D_001D5814, 24), &mat);
+    node_copy_front_matrix(func_00110300(*(int *)(obj + 0x2c), &D_001D5814, 24), &mat);
     Vec *pos = &game->pos[n];
     pos->x = mat.m[12];
     pos->y = mat.m[13];
@@ -151,7 +151,7 @@ void func_000E2870()
   };
   extern int path_map, D_00308158;
   extern char D_001DBD20, D_001DBD10, D_001DBCFC, D_001DBCEC, D_001DBCE0, D_001D5814, D_001DBCD8, D_001DBCD4, D_001DBCCC, D_001DBCC4, D_001DBCBC, D_001DBCB4, D_001DBCAC, D_001DBCA0, D_001DBC94;
-  int func_0013E469(...), func_0009CBE0(...), func_000D5360(...), func_00110300(...), func_00110060(...), func_00110330(...);
+  int func_0013E469(...), func_0009CBE0(...), func_000D5360(...), func_00110300(...), node_copy_front_matrix(...), func_00110330(...);
   void func_000E25A0();
   char func_000D53E0(...);
   __declspec(align(16)) float matrix[4][4];
@@ -177,22 +177,22 @@ void func_000E2870()
     }
   }
   object = func_0009CBE0(&D_001DBCE0);
-  func_00110060(func_00110300(*(int *)(object + 0x2c), &D_001D5814, 0x18), matrix);
+  node_copy_front_matrix(func_00110300(*(int *)(object + 0x2c), &D_001D5814, 0x18), matrix);
   Set::quad((Quad *)(s + 0x20bc), matrix[3]);
   object = func_0009CBE0(&D_001DBCD8);
-  func_00110060(func_00110300(*(int *)(object + 0x2c), &D_001D5814, 0x18), matrix);
+  node_copy_front_matrix(func_00110300(*(int *)(object + 0x2c), &D_001D5814, 0x18), matrix);
   Set::color(&lights[0].color, 1.0f, 0.0f, 0.0f, 1.0f);
   Set::vec(&lights[0].pos, matrix[3]);
   lights[0].type = 27;
   func_0013E469(lights[0].name, &D_001DBCD4);
   object = func_0009CBE0(&D_001DBCCC);
-  func_00110060(func_00110300(*(int *)(object + 0x2c), &D_001D5814, 0x18), matrix);
+  node_copy_front_matrix(func_00110300(*(int *)(object + 0x2c), &D_001D5814, 0x18), matrix);
   Set::color(&lights[1].color, 0.0f, 1.0f, 0.0f, 1.0f);
   Set::vec(&lights[1].pos, matrix[3]);
   lights[1].type = 28;
   func_0013E469(lights[1].name, &D_001DBCC4);
   object = func_0009CBE0(&D_001DBCBC);
-  func_00110060(func_00110300(*(int *)(object + 0x2c), &D_001D5814, 0x18), matrix);
+  node_copy_front_matrix(func_00110300(*(int *)(object + 0x2c), &D_001D5814, 0x18), matrix);
   Set::color(&lights[2].color, 0.0f, 0.0f, 1.0f, 1.0f);
   Set::vec(&lights[2].pos, matrix[3]);
   lights[2].type = 29;
@@ -304,7 +304,7 @@ void func_000E2D70(void){char *p=path_map;D_0032247C+=0.00100000005f;D_00322480+
 extern int D_00307D08, D_00313AA8, g_player, D_00308158;
 extern float D_001D27FC;
 extern char D_001DBC18;
-int func_00110060(...);
+int node_copy_front_matrix(...);
 int vec3_rotate(...);
 char func_000E1EA0(int);
 int vec3_sub(...);
@@ -324,7 +324,7 @@ void func_000E2E10(void)
   float v[3];
   if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313AA8 * 0x18) != 0) {
     int i;
-    func_00110060(*(int *)(g_player + 0x2c), mat);
+    node_copy_front_matrix(*(int *)(g_player + 0x2c), mat);
     v[0] = 0; v[1] = 0; v[2] = 1.0f;
     vec3_rotate(v, mat);
     best = (char *)bi;

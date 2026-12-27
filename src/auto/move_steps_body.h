@@ -6,7 +6,7 @@
   float func_0012E940(...);
   int func_0006C850(...);
   int func_0012ED20(void *, void *, float);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F7A0(...);
   float fabs_f(float);
   int func_0012F310(...);
@@ -97,7 +97,7 @@
 #endif
 
       step = *(float *)(param_1 + 0xf8);
-      func_00110060(*(int *)(param_1 + 0x2c), &mtx);
+      node_copy_front_matrix(*(int *)(param_1 + 0x2c), &mtx);
       pt.x = *(float *)(param_1 + 0xe8);
       pt.y = *(float *)(param_1 + 0xec);
       pt.z = *(float *)(param_1 + 0xf0);
@@ -119,7 +119,7 @@
           opos.x = *(float *)(list->e[i].obj + 0x30);
           opos.y = *(float *)(list->e[i].obj + 0x34);
           opos.z = *(float *)(list->e[i].obj + 0x38);
-          func_00110060(*(int *)(list->e[i].obj + 0x2c), &omtx);
+          node_copy_front_matrix(*(int *)(list->e[i].obj + 0x2c), &omtx);
 #if OPT == 0
           float *src = (float *)(list->e[i].obj + 0x40);
           opt.x = src[0];

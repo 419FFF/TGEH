@@ -45,7 +45,7 @@ struct Vec39D30 { int x,y,z; };
 extern char func_000A21A0(int);
 extern void func_000A1D10(int, int, int, int, int, int);
 extern float *object_get_property(int, void *, int);
-extern void func_00110060(int, void *);
+extern void node_copy_front_matrix(int, void *);
 extern void func_00090A90(int, void *);
 extern int sound_find(int, void *);
 extern void sound_play(int, int);
@@ -89,7 +89,7 @@ void func_00039C70(int p, int q)
   v = *object_get_property(p, &D_001D3314, 0);
   *((float *) (q + 0x310)) = v;
   *((float *) (q + 0x314)) = -(v / (*((float *) (q + 0x31c))));
-  func_00110060(*((int *) (p + 0x2c)), m);
+  node_copy_front_matrix(*((int *) (p + 0x2c)), m);
   *((int *) (q + 0x320)) = m[12];
   *((int *) (q + 0x324)) = m[13];
   *((int *) (q + 0x328)) = m[14];
@@ -151,7 +151,7 @@ void func_00039F90(int a, int *p)
   f = *object_get_property(a, &D_001D3314, 0);
   ((float *) p)[0xc5] = f;
   ((float *) p)[0xc6] = -(f / ((float *) p)[0xc8]);
-  func_00110060(*((int *) (a + 0x2c)), &m);
+  node_copy_front_matrix(*((int *) (a + 0x2c)), &m);
   p[0xc9] = *((int *) (&m.m[12]));
   p[0xca] = *((int *) (&m.m[13]));
   p[0xcb] = *((int *) (&m.m[14]));

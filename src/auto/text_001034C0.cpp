@@ -220,7 +220,7 @@ void func_001039C0(void)
   int func_00128C00(int);
   float Sin(float);
   extern float D_001DE730;
-  int func_00110060(int, float *);
+  int node_copy_front_matrix(int, float *);
   int func_001105E0(int, float *, int);
   extern float D_00324D0C;
   extern float D_00324D08;
@@ -339,7 +339,7 @@ void func_001039C0(void)
       }
       if (*(int *)(obj + 0xb8) != 0) {
         __declspec(align(16)) float mtx[16];
-        func_00110060(*(int *)(obj + 0xb8), mtx);
+        node_copy_front_matrix(*(int *)(obj + 0xb8), mtx);
         mtx[12] = *(float *)(obj + 0xe4);
         mtx[13] = *(float *)(obj + 0xe8);
         mtx[14] = *(float *)(obj + 0xec);

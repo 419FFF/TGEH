@@ -42,7 +42,7 @@ void trail_update_and_draw(void)
   int func_00115100(int, char *);
   int func_00110300(int, char *, int);
   void func_00115170(int, int, void *);
-  void func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   void MatrixMultiplyInPlace(void *, void *);
   void func_001383B0(void);
   void func_0012F120(void *);
@@ -83,7 +83,7 @@ void trail_update_and_draw(void)
     return;
   func_00115170(*(int *)(g_player + 0x98), trail_node_a, node_mtx[0]);
   func_00115170(*(int *)(g_player + 0x98), trail_node_b, node_mtx[1]);
-  func_00110060(*(int *)(g_player + 0x2c), owner_mtx);
+  node_copy_front_matrix(*(int *)(g_player + 0x2c), owner_mtx);
   MatrixMultiplyInPlace(node_mtx[0], owner_mtx);
   MatrixMultiplyInPlace(node_mtx[1], owner_mtx);
   // Spawn a segment from the free pool while the owner isn't flagged (bit 0 of +0x20).

@@ -354,7 +354,7 @@ void _func_000F49D0(int char_name, char activate)
   void func_00012D60(F4Object *, int);
   void func_000F8FA0(F4Object *);
   void func_0009D640(F4Object *);
-  void func_00110060(F4Frame *, float *);
+  void node_copy_front_matrix(F4Frame *, float *);
   void object_activate(F4Object *);
   void func_00110420(int, F4Frame *);
   int stricmp_ci(int, char *);
@@ -383,11 +383,11 @@ void _func_000F49D0(int char_name, char activate)
     func_00012D60(g_player, 0);
     func_000F8FA0(g_player);
     func_0009D640(g_player);
-    func_00110060(g_player->frame, matrix);
+    node_copy_front_matrix(g_player->frame, matrix);
     root = *g_player->frame->parent;
   } else {
     root = *D_003080B0->frame->parent;
-    func_00110060(D_003080B0->frame, matrix);
+    node_copy_front_matrix(D_003080B0->frame, matrix);
   }
   object_activate(D_003080B0);
   object_activate(D_00307D00);

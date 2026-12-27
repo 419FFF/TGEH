@@ -72,7 +72,7 @@ bool func_0006AC50(Motion6AC50 *motion)
     extern Obstacle6AC50 *D_00307DC0;
     extern unsigned D_00307DC4;
     void func_00112FA0(float *, float);
-    void func_00110060(float *, float *);
+    void node_copy_front_matrix(float *, float *);
     void func_000660C0(float *, float *, float *, float *, int);
     void func_0012F7A0(float *, float *);
     bool func_001127A0(float *, float *, float *);
@@ -128,7 +128,7 @@ bool func_0006AC50(Motion6AC50 *motion)
                 if (item && (item[0x13] == 12 || item[0x13] == 66 || item[0x14] == 3))
                     continue;
                 __declspec(align(16)) float model[16];
-                func_00110060(*(float *volatile *)&entry->model, model);
+                node_copy_front_matrix(*(float *volatile *)&entry->model, model);
                 func_000660C0(p->list->entries[i].model, p->matrix, p->extent, model, 256);
                 if (D_0032F714) {
                     float *contact = (float *)D_0032F710;
@@ -160,7 +160,7 @@ bool func_0006AC50(Motion6AC50 *motion)
                     if (*(int *)(entry->item + 0xe4) == 3) {
                         __declspec(align(16)) float matrix[16], pose[24];
                         float center[4];
-                        func_00110060(*(float **)(*(unsigned char *volatile *)&entry->item + 0x2c), matrix);
+                        node_copy_front_matrix(*(float **)(*(unsigned char *volatile *)&entry->item + 0x2c), matrix);
                         float *offset = (float *)(p->list->entries[i].item + 0xe8);
                         center[0] = offset[0];
                         center[1] = offset[1];
@@ -220,7 +220,7 @@ bool func_0006AC50(Motion6AC50 *motion)
                         center[0] = offset[0];
                         center[1] = offset[1];
                         center[2] = offset[2];
-                        func_00110060(*(float **)(p->list->entries[i].item + 0x2c), matrix);
+                        node_copy_front_matrix(*(float **)(p->list->entries[i].item + 0x2c), matrix);
                         func_0012F7A0(center, matrix);
                         dir[0] = center[0] - position[0];
                         dir[1] = center[2] - position[2];

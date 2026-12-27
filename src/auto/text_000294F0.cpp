@@ -22,7 +22,7 @@ void func_000294F0(int param_1)
   int func_000A1F50(int);
   void func_000A22B0(int, int, int, int, int, float);
   int func_000A2370(int);
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void func_000124E0(int, float *, int, float);
   void func_000120B0(int, float, int, int);
   void func_0007A4D0(int, int);
@@ -117,7 +117,7 @@ void func_000294F0(int param_1)
   case 7: {
     __declspec(align(16)) float matrix[16];
     _func_000293B0(p, (int)s);
-    func_00110060(*(int *)(p + 0x2c), matrix);
+    node_copy_front_matrix(*(int *)(p + 0x2c), matrix);
     func_000124E0(p, matrix, *(int *)s[6], *(float *)&s[0x1a] * 0.33333334f);
     if (!func_000A2370(p + 0x64))
     {

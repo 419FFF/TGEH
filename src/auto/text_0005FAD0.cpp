@@ -10,7 +10,7 @@ extern int D_002EED64;
 extern float D_001D5420;
 extern int g_cameraPosition;
 extern unsigned char D_002EEEA4;
-int func_00110060(int,void *);
+int node_copy_front_matrix(int,void *);
 unsigned char func_000604D0(void *,void *);
 void func_0005F310(int);
 #define U(x) (*(unsigned int *)&(x))

@@ -27,7 +27,7 @@ void func_0002C020(int *param)
     extern int find_object_by_name(int);
     extern int func_00110300(int, int, int);
     extern int heap_free(int);
-    extern void func_00110060(int, int);
+    extern void node_copy_front_matrix(int, int);
     extern void func_001100A0(int, int **);
     extern int D_00308158;
     extern char D_001D3A84, D_001D3A78, D_001D3A70, D_001D3A68, D_001D3A60, D_001D3A58, D_001D3A4C, D_001D3A40;
@@ -61,7 +61,7 @@ void func_0002C020(int *param)
         s[0x1d] = *v;
     else
         s[0x1d] = 0;
-    func_00110060(s[1], (int)(s + 4));
+    node_copy_front_matrix(s[1], (int)(s + 4));
     func_001100A0(obj[0xb], &param);
     int *m = param;
     s[0x14] = m[0];
@@ -93,7 +93,7 @@ void func_0002C170(int object)
   void func_001105E0(int, const int *, int);
   void vec3_sub(int *, const int *, const int *);
   void func_0012F7A0(int *, const int *);
-  void func_00110060(int, int *);
+  void node_copy_front_matrix(int, int *);
   void func_0012F420(int *);
   void func_0012F250(int *, const int *, const int *);
   char obb_overlap_test(int, const int *, int);
@@ -168,7 +168,7 @@ void func_0002C170(int object)
       playerPoint[0] = *((int *) (g_player + 0xe8));
       playerPoint[1] = *((int *) (g_player + 0xec));
       playerPoint[2] = *((int *) (g_player + 0xf0));
-      func_00110060(*((int *) (g_player + 0x2c)), inverse);
+      node_copy_front_matrix(*((int *) (g_player + 0x2c)), inverse);
       func_0012F7A0(playerPoint, inverse);
       inverse[12] = playerPoint[0];
       inverse[13] = playerPoint[1];
@@ -179,7 +179,7 @@ void func_0002C170(int object)
       {
         return;
       }
-      func_00110060(*((int *) (g_player + 0x2c)), playerPose);
+      node_copy_front_matrix(*((int *) (g_player + 0x2c)), playerPose);
       vec3_add_to(playerPose + 12, movement);
       func_001105E0(*((int *) (g_player + 0x2c)), playerPose, 0);
       if ((*((char *) (state + 0x1e))) || (D_0031151C <= 0))
@@ -255,7 +255,7 @@ void func_0002C640(int param_1)
 {
   int func_00116A90(int, int, int);
   int *object_get_property(int, void *, int);
-  void func_00110060(int, int);
+  void node_copy_front_matrix(int, int);
   extern char D_001D3AD4, D_001D3ACC, D_001D3A70, D_001D3A68, D_001D3AC4, D_001D3A60, D_001D3A58, D_001D3ABC, D_001D3AB4, D_001D3A40;
   extern float float_0_0;
   int *slot = (int *)param_1 + 0x44;
@@ -276,7 +276,7 @@ void func_0002C640(int param_1)
   } else {
     *(int *)(state + 0x74) = 0;
   }
-  func_00110060(*(int *)(param_1 + 0x2c), state + 0x10);
+  node_copy_front_matrix(*(int *)(param_1 + 0x2c), state + 0x10);
 }
 #pragma optimize("", on)
 void func_0002C770(int object)
@@ -315,7 +315,7 @@ void func_0002C770(int object)
   void func_001105E0(int, const int *, int);
   void vec3_sub(int *, const int *, const int *);
   void func_0012F7A0(int *, const int *);
-  void func_00110060(int, int *);
+  void node_copy_front_matrix(int, int *);
   void func_0012F420(int *);
   void func_0012F250(int *, const int *, const int *);
   char obb_overlap_test(int, const int *, int);
@@ -456,7 +456,7 @@ void func_0002C770(int object)
       playerPoint[0] = *((int *) (g_player + 0xe8));
       playerPoint[1] = *((int *) (g_player + 0xec));
       playerPoint[2] = *((int *) (g_player + 0xf0));
-      func_00110060(*((int *) (g_player + 0x2c)), inverse);
+      node_copy_front_matrix(*((int *) (g_player + 0x2c)), inverse);
       func_0012F7A0(playerPoint, inverse);
       inverse[12] = playerPoint[0];
       inverse[13] = playerPoint[1];
@@ -467,7 +467,7 @@ void func_0002C770(int object)
       {
         return;
       }
-      func_00110060(*((int *) (g_player + 0x2c)), playerPose);
+      node_copy_front_matrix(*((int *) (g_player + 0x2c)), playerPose);
       vec3_add_to(playerPose + 12, offset);
       func_001105E0(*((int *) (g_player + 0x2c)), playerPose, 0);
       if (D_0031151C <= 0)

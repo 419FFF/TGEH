@@ -48,7 +48,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     float func_0012E870(int, int);
     void func_00028AE0(char *);
     void func_0001B7F0(char *, int, int);
-    void func_00110060(int, float *);
+    void node_copy_front_matrix(int, float *);
     void vec3_rotate(float *, float *);
     void vec3_add_to(float *, float *);
     void vec3_sub(float *, float *, float *);
@@ -150,7 +150,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                         st = *(int **)(obj + 0x110);
                         if (st[1] == 0) {
                             float *src;
-                            func_00110060(*(int *)(obj + 0x2c), m);
+                            node_copy_front_matrix(*(int *)(obj + 0x2c), m);
                             src = (float *)st[0x9d];
                             v[0] = src[0];
                             v[1] = src[1];
@@ -335,7 +335,7 @@ void camera_aim_update()
     extern int g_player, D_002EF478, D_00311548;
     int func_00104600(...);
     int func_00101270(...);
-    int func_00110060(...);
+    int node_copy_front_matrix(...);
     int func_001100A0(...);
     void func_0012ECA0(float*, float);
     int func_0012F7A0(...);
@@ -367,7 +367,7 @@ void camera_aim_update()
         }
     }
     int camera = D_00313B60;
-    func_00110060(D_002EF494, camera_matrix);
+    node_copy_front_matrix(D_002EF494, camera_matrix);
     func_001100A0(D_00313B60, &camera_transform);
     origin[0] = camera_transform[12];
     origin[1] = camera_transform[13];
@@ -419,7 +419,7 @@ void camera_aim_update()
     }
 
     if (!(char)func_000B5650(8)) {
-        func_00110060(D_00313B60, camera_matrix);
+        node_copy_front_matrix(D_00313B60, camera_matrix);
         func_0012F120(yaw_matrix);
         func_0012F120(pitch_matrix);
         func_0012FCF0(yaw_matrix, *(int*)&D_002EF4BC);

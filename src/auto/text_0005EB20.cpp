@@ -229,7 +229,7 @@ void func_0005F110(void)
   extern float D_002EECA8;
   int func_00110420(...);
   int func_00110480(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_001105E0(...);
   int func_00110000(...);
   void func_0012ED50(void *, void *, float);
@@ -240,9 +240,9 @@ void func_0005F110(void)
   Matrix follow;
   func_00110420(D_00313B60, **(int **)(D_00313B60 + 0x2c));
   func_00110480(**(int **)(*(int *)(D_002EED64 + 0x2c) + 0x2c), D_00313B60, 8);
-  func_00110060(*(int *)(D_002EED64 + 0x2c), &follow);
+  node_copy_front_matrix(*(int *)(D_002EED64 + 0x2c), &follow);
   follow.pos.y += 150.0f;
-  func_00110060(D_00313B60, &view);
+  node_copy_front_matrix(D_00313B60, &view);
   if (D_002EEC00 != 1 && D_002EECA0 != 1) {
     func_0012ED50(&g_cameraPosition, &follow.at, -D_002EEF00);
     func_0012E5C0(&g_cameraPosition, &follow.pos);

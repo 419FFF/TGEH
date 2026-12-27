@@ -120,10 +120,10 @@ static __declspec(noinline) void _func_00063690(int *self)
   extern int D_002EF4F8;
   extern int D_002EF4FC;
   extern int D_002EF500;
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   float func_00068CF0(...);
   __declspec(align(16)) int m[16];
-  func_00110060(D_00313B60, m);
+  node_copy_front_matrix(D_00313B60, m);
   D_002EF4F4 = m[12];
   D_002EF4F8 = m[13];
   D_002EF4FC = m[14];
@@ -236,7 +236,7 @@ void func_000639A0(void)
   char func_000679D0(...);
   int func_0005D410(...);
   int func_0005CCC0(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   float func_00068CF0(...);
   int func_00063530(int);
   int func_0005F310(...);
@@ -293,7 +293,7 @@ found:
       func_0005D410(D_001E3B30, D_002EF4E4, D_002EF4F4);
     func_0005CCC0(0x17);
     obj = *(int **)(D_002EF508 + found * 0x1f8);
-    func_00110060(D_00313B60, xform);
+    node_copy_front_matrix(D_00313B60, xform);
     *(int *)D_002EF4F4 = xform[12];
     D_002EF4F8 = xform[13];
     D_002EF4FC = xform[14];
@@ -346,7 +346,7 @@ void _func_00063C70(void)
   extern int D_002EEE88, D_00307C04, g_scene, D_00313B60;
   extern int D_002F731C;
   extern int *D_00307C08;
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_000F8F40(...);
   int func_0012E680(...);
   char func_0011B020(...);
@@ -362,7 +362,7 @@ void _func_00063C70(void)
   D_002F7320 = 0;
   for (x = -10.0f; x < 10.0f; x += 20.0f) {
     for (z = -10.0f; z < 10.0f; z += 20.0f) {
-      func_00110060(D_00313B60, &camera);
+      node_copy_front_matrix(D_00313B60, &camera);
       camera.pos.x += camera.at.x * 0.0f;
       camera.pos.y += camera.at.y * 0.0f;
       camera.pos.z += camera.at.z * 0.0f;
@@ -372,7 +372,7 @@ void _func_00063C70(void)
         int *parent = *(int **)(D_00307C08[i] + 0x2c);
         if (parent == 0 || (*(unsigned char *)(*parent + 0x20) & 1) == 0) {
           if (func_000F8F40(D_00307C08[i]) == g_scene) {
-            func_00110060(D_00307C08[i], &object);
+            node_copy_front_matrix(D_00307C08[i], &object);
             Vector start = camera.pos;
             Vector top = {camera.pos.x, camera.pos.y + 500.0f, camera.pos.z, camera.pos.w};
             Vector bottom = {camera.pos.x, camera.pos.y - 500.0f, camera.pos.z, camera.pos.w};

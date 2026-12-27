@@ -8,7 +8,7 @@
 /* One step of the object's state machine (state 0: turn toward the player and wait until within range; 1: pick the approach point and start the animation; 2: move along the approach until it's done; 3: mark the nearby cell and show the prompt). The state is kept in the first word of the state block at self->0x110. */
 void _func_000498E0(int self)
 {
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F7A0(...);
   int func_0012F120(...);
   int func_001105E0(...);
@@ -52,7 +52,7 @@ void _func_000498E0(int self)
   state = *(int **)(self + 0x110);
   switch (*state) {
   case 0:
-    func_00110060(*(int *)state[0x96], m1);
+    node_copy_front_matrix(*(int *)state[0x96], m1);
     {
       int **src = (int **)state[0x96];
       puVar4 = *src;
@@ -69,8 +69,8 @@ void _func_000498E0(int self)
     func_001105E0(*(int *)(self + 0x2c), m1, 0);
     func_00110000(*(int *)(self + 0x2c));
     *(char *)((char *)state + 0x264) = 0;
-    func_00110060(*(int *)(self + 0x2c), m3);
-    func_00110060(*(int *)(g_player + 0x2c), m2);
+    node_copy_front_matrix(*(int *)(self + 0x2c), m3);
+    node_copy_front_matrix(*(int *)(g_player + 0x2c), m2);
     local_104[0] = *(int *)(self + 0xe8);
     local_104[1] = *(int *)(self + 0xec);
     local_104[2] = *(int *)(self + 0xf0);
@@ -85,8 +85,8 @@ void _func_000498E0(int self)
     }
     break;
   case 1:
-    func_00110060(*(int *)(self + 0x2c), m1);
-    func_00110060(*(int *)(g_player + 0x2c), m2);
+    node_copy_front_matrix(*(int *)(self + 0x2c), m1);
+    node_copy_front_matrix(*(int *)(g_player + 0x2c), m2);
     local_11c[0] = *(int *)(self + 0xe8);
     local_11c[2] = *(int *)(self + 0xf0);
     *(float *)&local_11c[1] = 0.0f;
@@ -126,7 +126,7 @@ void _func_000498E0(int self)
     if (ft > D_001D4EC0) {
       *state = 3;
     }
-    func_00110060(*(int *)(self + 0x2c), m1);
+    node_copy_front_matrix(*(int *)(self + 0x2c), m1);
     vec3_scale(local_12c, m1 + 8, D_001E461C * *(float *)&state[0x98]);
     vec3_add_to(m1 + 12, local_12c);
     func_001105E0(*(int *)(self + 0x2c), m1, 0);
@@ -336,7 +336,7 @@ extern unsigned int D_001E4618;
 extern char D_00307D6C;
 extern void (*D_002EAF80)(void *);
 void func_001100A0(int, void *);
-void func_00110060(int, void *);
+void node_copy_front_matrix(int, void *);
 void vec3_sub(float *, void *, void *);
 float func_0012E8C0(float *, void *);
 float vec3_length_sq(float *);
@@ -781,7 +781,7 @@ void _func_0004A580(int a)
                 }
             } else {
                 __declspec(align(16)) float m[16];
-                func_00110060(IN(a, 0x2c), m);
+                node_copy_front_matrix(IN(a, 0x2c), m);
                 func_000124E0(a, m, *(int *)s->unk28[1], 15.0f);
             }
         }
@@ -866,7 +866,7 @@ done:
         v[1] = 0.0f;
         func_000475E0(m, v, s->pos, s->angle, 0);
         if (s->state != 4) {
-            func_00110060(IN(a, 0x2c), m2);
+            node_copy_front_matrix(IN(a, 0x2c), m2);
             vec3_sub(d, m + 12, m2 + 12);
             if (vec3_length_sq(d) > 1e-6f && !(CH(a, 0x10) & 0x20))
                 object_snap_to_ground(a, m, s->pos, 0, 0, 0, 0);

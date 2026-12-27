@@ -70,12 +70,12 @@
         D_00324944 = *(char *)(obj->node + 0x20) & 1;
 #endif
         func_000F6210(D_003248E8[0]);
-        func_00110060(D_00313B60, mtx);
+        node_copy_front_matrix(D_00313B60, mtx);
         D_003248C8 = mtx[12];
         D_003248CC = mtx[13];
         D_003248D0 = mtx[14];
         func_00130F00(&D_00324904, mtx);
-        func_00110060(D_003248E8[0]->node, mtx);
+        node_copy_front_matrix(D_003248E8[0]->node, mtx);
         func_0012F5B0(&D_003248D4, D_003248E8[0]->pos, mtx);
         D_003248D4 = mtx[8] * 200.0f + D_003248D4 + mtx[12];
         D_003248D8 = mtx[9] * 200.0f + D_003248D8 + mtx[13];
@@ -204,7 +204,7 @@
             D_003248E0 = 8;
             D_00324918 = 0.0f;
             D_003248E4 = 50.0f;
-            func_00110060(D_003248E8[0]->node, m2);
+            node_copy_front_matrix(D_003248E8[0]->node, m2);
             t[0] = 0.0f;
             t[1] = 0.0f;
             t[2] = 100.0f;
@@ -221,7 +221,7 @@
         func_00110480(*(int *)(k + 0xe0), g_player->node, 8);
         func_00110420(D_00313B60, **(int **)(D_00313B60 + 0x2c));
         func_00110480(*(int *)(k + 0xe0), D_00313B60, 8);
-        func_00110060(D_003248E8[sel]->node, m2);
+        node_copy_front_matrix(D_003248E8[sel]->node, m2);
         t[0] = 0.0f;
         t[1] = 0.0f;
         t[2] = 100.0f;

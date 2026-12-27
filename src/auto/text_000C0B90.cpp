@@ -6,7 +6,7 @@
 
 extern int g_player, D_00314D90;
 extern float g_game_time, float_1_0, float_0_0, D_001D27F8, D_001D35F8, D_001E461C, D_001D2B64, D_001D35FC, D_001D4EB0, D_001D2C00, D_001D27EC, D_001D9A24, D_001D5D00;
-int func_00110060(...);
+int node_copy_front_matrix(...);
 int vec3_add_to(...);
 int func_0012EA60(...);
 int vec3_scale(...);
@@ -64,7 +64,7 @@ struct GhostPlayer {
     char *info;                 /* 0x110 */
 };
 extern GhostPlayer *D_00307DF8;
-void func_00110060(int, GhostMtx *);
+void node_copy_front_matrix(int, GhostMtx *);
 void func_001105E0(int, GhostMtx *, int);
 void func_0012E590(GhostVec3 *, const GhostVec3 *);
 void func_0012ED20(GhostVec3 *, const GhostVec3 *, float);
@@ -93,9 +93,9 @@ void func_000C0B90(Ghost *ghost)
     GhostVec3 step;
     GhostVec3 push;
     GhostVec4 accel;
-    func_00110060(ghost->model, &m);
-    func_00110060(D_00307DF8->model, &playerMtx);
-    func_00110060(((GhostPlayer *)D_00314D90)->model, &targetMtx);
+    node_copy_front_matrix(ghost->model, &m);
+    node_copy_front_matrix(D_00307DF8->model, &playerMtx);
+    node_copy_front_matrix(((GhostPlayer *)D_00314D90)->model, &targetMtx);
     switch (ghost->state) {
     case 13:
         func_0012E590(&m.pos, &ghost->drift);
@@ -138,7 +138,7 @@ void func_000C0B90(Ghost *ghost)
         }
         GhostColor up = { 0.0f, 1.0f, 0.0f, 0.1f };
         func_00068DA0(&m, &up, 0);
-        func_00110060(D_00307DF8->model, &root);
+        node_copy_front_matrix(D_00307DF8->model, &root);
         GhostVec4 center;
         center.x = D_00307DF8->center.x;
         center.y = D_00307DF8->center.y;
@@ -164,7 +164,7 @@ void func_000C0B90(Ghost *ghost)
     case 6: {
         GhostColor up = { 0.0f, 1.0f, 0.0f, 0.3f };
         func_00068DA0(&m, &up, 0);
-        func_00110060(((GhostPlayer *)D_00314D90)->model, &root);
+        node_copy_front_matrix(((GhostPlayer *)D_00314D90)->model, &root);
         GhostVec4 center;
         center.x = ((GhostPlayer *)D_00314D90)->center.x;
         center.y = ((GhostPlayer *)D_00314D90)->center.y;
@@ -215,7 +215,7 @@ void func_000C0B90(Ghost *ghost)
             object_activate(ghost);
             ghost->state = 0;
         } else {
-            func_00110060(ghost->model, &m);
+            node_copy_front_matrix(ghost->model, &m);
             func_0012E590(&m.pos, &ghost->velocity);
             Vec3Normalize(&push, &ghost->velocity);
             func_0012ECA0(&push, (float)*(int *)(info + 0x310));
@@ -227,7 +227,7 @@ void func_000C0B90(Ghost *ghost)
     func_001105E0(ghost->model, &m, 0);
     if (ghost->state != 0 && ghost->state != 9 && ghost->state != 10 && ghost->state != 11 && ghost->state != 12) {
         char query[0x970];
-        func_00110060(ghost->model, &root);
+        node_copy_front_matrix(ghost->model, &root);
         dir.x = ghost->center.x;
         dir.y = ghost->center.y;
         dir.z = ghost->center.z;
@@ -272,7 +272,7 @@ void func_000C1390(void)
     if (D_00314D94 != 0)
         return;
     func_0005CCC0(0xc);
-    func_00110060(*(int *)(find_object_by_name((undefined *)&D_001D9A48) + 0x2c), m);
+    node_copy_front_matrix(*(int *)(find_object_by_name((undefined *)&D_001D9A48) + 0x2c), m);
     D_00314DE8 = *(undefined4 *)&m[12];
     D_00314DEC = *(undefined4 *)&m[13];
     D_00314DF0 = *(undefined4 *)&m[14];
@@ -281,7 +281,7 @@ void func_000C1390(void)
     func_00107C40(D_00325194, obj, obj);
     object_activate(obj);
     obj = find_object_by_name((undefined *)&D_001D9A30);
-    func_00110060(*(int *)(obj + 0x2c), m);
+    node_copy_front_matrix(*(int *)(obj + 0x2c), m);
     func_001105E0(*(int *)(g_player + 0x2c), m, 0);
     func_00110000(*(int *)(g_player + 0x2c));
     p = *(int *)(g_player + 0x2c);
@@ -397,7 +397,7 @@ void func_000C1730(void)
   return;
 }
 
-void func_000C1740(void) { extern char D_001D9794,D_001D9904; int find_object_by_name(...),func_00103210(...),func_00102E80(...); __m128 a[4]; __m128 b[4]; int *s; find_object_by_name(&D_001D9794); s=*(int**)(D_00314D90+0x110); func_00110060(*(int*)(D_00314D90+0x2c),a); func_00110060(*(int*)(g_player+0x2c),b); func_00102E80(func_00103210(&D_001D9904)); *s=0x11; find_object_by_name(&D_001D9794); **(int**)(D_00314D90+0x110)=0x11; }
+void func_000C1740(void) { extern char D_001D9794,D_001D9904; int find_object_by_name(...),func_00103210(...),func_00102E80(...); __m128 a[4]; __m128 b[4]; int *s; find_object_by_name(&D_001D9794); s=*(int**)(D_00314D90+0x110); node_copy_front_matrix(*(int*)(D_00314D90+0x2c),a); node_copy_front_matrix(*(int*)(g_player+0x2c),b); func_00102E80(func_00103210(&D_001D9904)); *s=0x11; find_object_by_name(&D_001D9794); **(int**)(D_00314D90+0x110)=0x11; }
 
 void func_000C17C0(void) { extern int D_00313B60,D_00308158; extern char D_001D7E9C,D_001D9A6C,D_001D9A5C,D_001D7D08; int func_000F91D0(...),func_00110420(...),func_00110480(...),func_00110000(...),func_00110300(...),func_00110330(...); void func_000C1570(...); int p=func_000F91D0(&D_001D7E9C); func_00110420(D_00313B60,**(int**)(D_00313B60+0x2c)); func_00110480(*(int*)(p+0xe0),D_00313B60,8); func_000C1570(); func_00110000(D_00313B60); func_00110330(func_00110300(*(int*)(D_00308158+0x2c),&D_001D9A6C,0x18),0); func_00110330(func_00110300(*(int*)(D_00308158+0x2c),&D_001D9A5C,0x18),0); int c=func_00110300(*(int*)(D_00308158+0x2c),&D_001D7D08,0x18); func_00110330(c,1); }
 
@@ -526,7 +526,7 @@ void func_000C1A70(void)
   extern undefined4 D_00307D04;
   int func_00116A90(...);
   int func_00116820(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   extern undefined D_00314E80;
   int func_0009CBF0(...);
   extern undefined4 D_00308158;
@@ -544,7 +544,7 @@ void func_000C1A70(void)
   func_00116820();
   puVar1 = *(undefined4 **)(iVar2 + 0x110);
   *puVar1 = 0;
-  func_00110060(*(undefined4 *)(iVar2 + 0x2c),((undefined *)&D_00314E80));
+  node_copy_front_matrix(*(undefined4 *)(iVar2 + 0x2c),((undefined *)&D_00314E80));
   iVar2 = func_0009CBF0(D_00308158,((undefined *)&D_001D9AC4));
   puVar1[0xb3] = iVar2 + 4;
   iVar2 = func_0009CBF0(D_00308158,((undefined *)&D_001D9AB4));

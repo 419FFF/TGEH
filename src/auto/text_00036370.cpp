@@ -94,7 +94,7 @@ int object_get_property(...);
 void func_00036370(int object, int* state)
 {
     void func_00035770(...);
-    void func_00110060(...);
+    void node_copy_front_matrix(...);
     void MatrixStore(...);
     void func_0012F7A0(...);
     float func_0012EA60(void*);
@@ -122,7 +122,7 @@ void func_00036370(int object, int* state)
     saved.pitch = *(float*)(state + 0xd6);
     func_00035770(object, state);
     if (state[199] != 1 && !*(char*)(state + 0xe2)) {
-    func_00110060(*(int*)(object + 0x2c), work.current);
+    node_copy_front_matrix(*(int*)(object + 0x2c), work.current);
     MatrixStore(work.previous, work.current);
     work.point[0] = *(int*)(object + 0xe8);
     work.point[1] = *(int*)(object + 0xec);

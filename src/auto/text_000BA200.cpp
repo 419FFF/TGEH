@@ -21,14 +21,14 @@ void func_000BA200(int param_1)
   extern unsigned char D_001D918C, D_00314B9C, D_00314374, D_00314B7C, D_003143A4, D_0031436C;
   extern unsigned int D_00314B20, D_00314B8C, D_00307D08, D_00313B34, D_00314360, D_00314364, D_00313AF8, D_00314368, D_00313AA8, D_00314B94;
   extern float D_00314B78, D_00314B74, D_001D8FB4, D_001D2868, D_00314B70, D_001E461C, float_1_0, D_001D2D4C;
-  int find_object_by_name(...), func_00110060(...), vec3_sub_out(...), spline_eval(unsigned int, float, void *, void *), func_00131460(float);
+  int find_object_by_name(...), node_copy_front_matrix(...), vec3_sub_out(...), spline_eval(unsigned int, float, void *, void *), func_00131460(float);
   float func_00131610(unsigned int, unsigned int), func_0011F7C0(...);
   __m128 aligned = _mm_setzero_ps();
   float matrix[16];
   int iVar2, iVar3;
   float fVar1, lVar4;
   iVar2=find_object_by_name(&D_001D918C);
-  func_00110060(*(unsigned int*)((char*)iVar2+0x2c), matrix);
+  node_copy_front_matrix(*(unsigned int*)((char*)iVar2+0x2c), matrix);
   iVar2=param_1*0x1f0;
   vec3_sub_out(&D_00314B9C,(char*)&D_00314374+iVar2,matrix + 12);
   lVar4=func_0011F7C0(D_00314B20,&D_00314B9C,100);
@@ -229,7 +229,7 @@ void kart_physics_update(int index)
 void func_000BA7E0(int slot)
 {
   extern unsigned char D_0031453C, D_0031453E, D_0031453D, D_00314540;
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   extern unsigned char D_0031444C, D_00314464, D_00314480, D_003144C0, D_00314378, D_00314414, D_00314418;
   int func_0012F120(...);
   int func_0012FCF0(...);
@@ -257,13 +257,13 @@ void func_000BA7E0(int slot)
   was_near_b = (&D_0031453E)[slot];
   (&D_0031453C)[slot] = 0;
   (&D_0031453E)[slot] = 0;
-  func_00110060(*(int *)(*(int *)(&D_0031444C + slot) + 0x2c), m1);
-  func_00110060(*(int *)(*(int *)(&D_00314464 + slot) + 0x2c), m2);
-  func_00110060(*(int *)(*(int *)(&D_0031444C + slot) + 0x2c), base);
+  node_copy_front_matrix(*(int *)(*(int *)(&D_0031444C + slot) + 0x2c), m1);
+  node_copy_front_matrix(*(int *)(*(int *)(&D_00314464 + slot) + 0x2c), m2);
+  node_copy_front_matrix(*(int *)(*(int *)(&D_0031444C + slot) + 0x2c), base);
   func_0012F120(rot);
   func_0012FCF0(rot, 0xbfc90fdb);
   func_0012F250(&D_00314480 + slot, rot, base);
-  func_00110060(*(int *)(*(int *)(&D_00314464 + slot) + 0x2c), base);
+  node_copy_front_matrix(*(int *)(*(int *)(&D_00314464 + slot) + 0x2c), base);
   func_0012F120(rot);
   func_0012FCF0(rot, 0x3fc90fdb);
   func_0012F250(&D_003144C0 + slot, rot, base);
@@ -272,14 +272,14 @@ void func_000BA7E0(int slot)
   mid[2] = (m1[14] + m2[14]) * D_001D27EC;
   for (i = 0; i < 3; i++) {
     if (D_00314B48[i - 3] != 0) {
-      func_00110060(*(int *)(D_00314B48[i - 3] + 0x2c), target);
+      node_copy_front_matrix(*(int *)(D_00314B48[i - 3] + 0x2c), target);
       target[13] = *(float *)(&D_00314378 + slot);
       if (func_0012E7B0(&target[12], mid) < D_001D35FC) {
         (&D_0031453C)[slot] = 1;
       }
     }
     if (D_00314B48[i] != 0) {
-      func_00110060(*(int *)(D_00314B48[i] + 0x2c), target);
+      node_copy_front_matrix(*(int *)(D_00314B48[i] + 0x2c), target);
       target[13] = *(float *)(&D_00314378 + slot);
       if (func_0012E7B0(&target[12], mid) < D_001D35FC) {
         (&D_0031453E)[slot] = 1;

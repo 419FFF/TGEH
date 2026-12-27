@@ -98,7 +98,7 @@ void func_0004CDF0(int p) { extern float func_00131760(void); float *f=(float*)(
 void func_0004CE20(int p)
 {
     extern float func_00131760(void);
-    extern void func_00110060(int, void *);
+    extern void node_copy_front_matrix(int, void *);
     extern void func_001105E0(int, void *, int);
     extern void func_00110000(int);
     __declspec(align(16)) float local[16];
@@ -109,7 +109,7 @@ void func_0004CE20(int p)
         if (*(float *)(p + 0x110) > 1.0f) {
             *(int *)(p + 0x114) = 1;
             *f = func_00131760() * 0.9f + 0.1f;
-            func_00110060(*(int *)(p + 0x2c), local);
+            node_copy_front_matrix(*(int *)(p + 0x2c), local);
             local[13] = *(float *)(p + 0x118);
             func_001105E0(*(int *)(p + 0x2c), local, 0);
             func_00110000(*(int *)(p + 0x2c));
@@ -123,12 +123,12 @@ void func_0004CE20(int p)
         }
         break;
     case 2:
-        func_00110060(*(int *)(p + 0x2c), local);
+        node_copy_front_matrix(*(int *)(p + 0x2c), local);
         *(float *)(p + 0x118) = local[13];
         *(int *)(p + 0x114) = 1;
         break;
     }
-    func_00110060(*(int *)(p + 0x2c), local);
+    node_copy_front_matrix(*(int *)(p + 0x2c), local);
     local[13] = *(float *)(p + 0x118);
     if (*(int *)(p + 0x114) == 0)
         local[13] -= *(float *)(p + 0x110) * 1000.0f;
@@ -149,7 +149,7 @@ void func_0004D050(int obj)
   int object_get_property(...);
   extern char D_001D4FFC, D_001D2ACC, D_001D2AC0, D_001D4FF0, D_001D4FD8, D_001D4FC0, D_001D4FA8, D_001D4F90, D_001D2940, D_001D3830;
   int func_0009CC90(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F7A0(...);
   float func_0012EA60(...);
   float angle_from_xz(float, float);
@@ -185,7 +185,7 @@ void func_0004D050(int obj)
     ((float *)state)[0xe] = anchor[2];
   }
   state[9] = object_get_property(obj, &D_001D3830, 0);
-  func_00110060(*(int *)(obj + 0x2c), &place.matrix);
+  node_copy_front_matrix(*(int *)(obj + 0x2c), &place.matrix);
   place.pos.x = pos->x;
   place.pos.z = pos->z;
   place.pos.y = 0.0f;
@@ -493,7 +493,7 @@ void func_0004D990(int obj)
   extern char D_001D503C, D_001D5030, D_001D28FC, D_001D2C10, D_001D5024, D_001D29C7;
   int func_00103210(...);
   int object_get_property(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   float angle_from_xz(float, float);
   int func_00045A60(...);
   int func_000A1BB0(...);
@@ -546,7 +546,7 @@ void func_0004D990(int obj)
   t[8] = 0x3f800000;
   t[9] = 0x3f800000;
   p[0x97] = object_get_property(obj, &D_001D28FC, 2);
-  func_00110060(*(int *)(obj + 0x2c), &matrix);
+  node_copy_front_matrix(*(int *)(obj + 0x2c), &matrix);
   ((float *)p)[0xc6] = ((float *)p)[0xc5] = angle_from_xz(matrix.m[2][0], matrix.m[2][2]);
   func_00045A60(obj);
   p[0x98] = func_000A1BB0(obj, &D_001D2C10);

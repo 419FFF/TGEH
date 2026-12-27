@@ -78,7 +78,7 @@ void func_000E3FF0(int owner, int target_obj)
   int func_00115100(...);
   extern char D_001DC0FC;
   int func_00115170(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int MatrixMultiplyInPlace(...);
   float sqrt_f(float);
   int vec3_cross(...);
@@ -109,8 +109,8 @@ void func_000E3FF0(int owner, int target_obj)
                 *(int *)(owner + 0xec4), (Mtx *)(owner + 0xe40));
   from = *(Mtx *)(owner + 0xe40);
   to = *(Mtx *)(owner + 0xe80);
-  func_00110060(*(int *)(*(int *)(owner + 0xba8) + 0x2c), &world);
-  func_00110060(*(int *)(target_obj + 0x2c), &target);
+  node_copy_front_matrix(*(int *)(*(int *)(owner + 0xba8) + 0x2c), &world);
+  node_copy_front_matrix(*(int *)(target_obj + 0x2c), &target);
   MatrixMultiplyInPlace(&from, &world);
   MatrixMultiplyInPlace(&to, &world);
   delta.x = target.m[3][0] - world.m[3][0];
@@ -150,7 +150,7 @@ void func_000E3FF0(int owner, int target_obj)
 #pragma optimize("y", on)
 void func_000E4340(int param_1)
 {
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F120(...);
   int func_0012FE20(...);
   int MatrixStore(...);
@@ -160,7 +160,7 @@ void func_000E4340(int param_1)
   int func_00110000(...);
   struct L { float d0[16]; float a90[16]; float b50[16]; };
   __declspec(align(16)) L l;
-  func_00110060(*(int *)(*(int *)(param_1 + 0xba8) + 0x2c),l.a90);
+  node_copy_front_matrix(*(int *)(*(int *)(param_1 + 0xba8) + 0x2c),l.a90);
   *(float *)(param_1 + 0xed0) = *(float *)(param_1 + 0xed0) + 0.25f;
   func_0012F120(l.b50);
   func_0012FE20(l.b50,0,*(int *)(param_1 + 0xed0),0);

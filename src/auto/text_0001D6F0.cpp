@@ -46,7 +46,7 @@ void func_0001D6F0(int p)
   void func_00045CC0(int, int *);
   void func_00045D00(int, int *);
   void func_00045C20(int, int, int);
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   int func_00045F80(int, float *);
   void func_00046F90(int, int, float, int, float, int);
   void func_0004ECA0(int, int *);
@@ -155,7 +155,7 @@ void func_0001D6F0(int p)
     func_00045CC0(s[0x1b], &s[0x4f]);
     func_00045D00(s[0x1b], &s[0x4f]);
     func_00045C20(s[0x1b], 1, 0);
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), m);
+    node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), m);
     if (func_00045F80(s[0x1b], &m[12]) == 0) {
       v = (int *)s[0x15];
       func_000A22B0(p + 0x64, 2, v[0], v[1], v[2], 0.2f);
@@ -189,7 +189,7 @@ void func_0001D6F0(int p)
       func_00045CC0(s[0x1b], goal);
       func_00045D00(s[0x1b], goal);
       func_00045C20(s[0x1b], 1, 0);
-      func_00110060(*(int *)(D_00307DF8 + 0x2c), m);
+      node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), m);
       if (func_00045F80(s[0x1b], &m[12]) == 0) {
         func_00046F90(s[0x1b], *(int *)s[0x16], D_001E461C, s[0x23], 10.0f, 0);
         break;

@@ -42,7 +42,7 @@ bool func_0006A4A0(int owner, float *matrix, float *extent, ContactList6A4A0 *li
     extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
     extern unsigned char D_0032F720, D_0032F728, D_0032F730;
     void func_00112FA0(float *, float);
-    void func_00110060(float *, float *);
+    void node_copy_front_matrix(float *, float *);
     void func_000660C0(float *, float *, float *, float *, int);
     void func_0012F7A0(float *, float *);
     bool func_001127A0(float *, float *, float *);
@@ -93,7 +93,7 @@ bool func_0006A4A0(int owner, float *matrix, float *extent, ContactList6A4A0 *li
                 if (item && (item[0x13] == 12 || item[0x13] == 66 || item[0x14] == 3))
                     continue;
                 __declspec(align(16)) float model[16];
-                func_00110060(list->entries[i].model, model);
+                node_copy_front_matrix(list->entries[i].model, model);
                 func_000660C0(list->entries[i].model, matrix, extent, model, 256);
                 if (D_0032F714) {
                     float *contact = (float *)D_0032F710;
@@ -124,7 +124,7 @@ bool func_0006A4A0(int owner, float *matrix, float *extent, ContactList6A4A0 *li
                     if (*(int *)(list->entries[i].item + 0xe4) == 3) {
                         __declspec(align(16)) float world[16], pose[24];
                         float center[4];
-                        func_00110060(*(float **)(list->entries[i].item + 0x2c), world);
+                        node_copy_front_matrix(*(float **)(list->entries[i].item + 0x2c), world);
                         float *offset = (float *)(list->entries[i].item + 0xe8);
                         center[0] = offset[0];
                         center[1] = offset[1];
@@ -184,7 +184,7 @@ bool func_0006A4A0(int owner, float *matrix, float *extent, ContactList6A4A0 *li
                         center[0] = offset[0];
                         center[1] = offset[1];
                         center[2] = offset[2];
-                        func_00110060(*(float **)(body + 0x2c), world);
+                        node_copy_front_matrix(*(float **)(body + 0x2c), world);
                         func_0012F7A0(center, world);
                         dir[0] = center[0] - position[0];
                         dir[1] = center[2] - position[2];

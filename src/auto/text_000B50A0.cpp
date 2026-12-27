@@ -188,7 +188,7 @@ void func_000B56D0(int param_1, int param_2, int param_3, int param_4)
     extern int D_002EED00;
     int func_0009CBF0(int, int);
     int find_object_by_name(int);
-    void func_00110060(int, int);
+    void node_copy_front_matrix(int, int);
     void func_0012F120(int);
     void vec3_sub(int, int, int);
     float func_0012EA60(int);
@@ -207,7 +207,7 @@ void func_000B56D0(int param_1, int param_2, int param_3, int param_4)
     a[2] = p[2];
     a[3] = p[3];
     r2 = find_object_by_name(param_3);
-    func_00110060(*(int *)(r2 + 0x2c), (int)m);
+    node_copy_front_matrix(*(int *)(r2 + 0x2c), (int)m);
     b[0] = m[12];
     b[1] = m[13];
     b[2] = m[14];

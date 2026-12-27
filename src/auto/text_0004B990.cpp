@@ -78,7 +78,7 @@ float func_00048A60(void *, void *, float);
 float angle_to_player(int);
 float func_00012070(float, float);
 int anim_is_playing(int);
-void func_00110060(int, float *);
+void node_copy_front_matrix(int, float *);
 void func_000124E0(int, float *, float, float);
 int func_00115100(int, char *);
 void func_00115170(int, int, float *);
@@ -351,7 +351,7 @@ void _func_0004BAA0(int o)
             STATE = 0xf;
             break;
         }
-        func_00110060(*(int *)(o + 0x2c), mtx);
+        node_copy_front_matrix(*(int *)(o + 0x2c), mtx);
         func_000124E0(o, mtx, *SP(0x1c), 15.0f);
         break;
     }
@@ -432,7 +432,7 @@ void _func_0004BAA0(int o)
             SI(0x68) = *(int *)&mtx[13];
             SI(0x6c) = *(int *)&mtx[14];
         } else {
-            func_00110060(*(int *)(o + 0x2c), attack);
+            node_copy_front_matrix(*(int *)(o + 0x2c), attack);
             func_000124E0(o, attack, *SP(0x1c), 15.0f);
             hit->fired = 0;
         }
@@ -533,7 +533,7 @@ update:
     pos[2] = *(float *)(o + 0xf0);
     pos[1] = 0.0f;
     func_000475E0(world, pos, s + 0x58, SI(0x94), 0);
-    func_00110060(*(int *)(o + 0x2c), old);
+    node_copy_front_matrix(*(int *)(o + 0x2c), old);
     vec3_sub(&moved, &world[12], &old[12]);
     if (vec3_length_sq(&moved) > 0.000001f && !(*(unsigned char *)(o + 0x10) & 0x20))
         object_snap_to_ground(o, world, s + 0x58, 0, 0, 0, 0);

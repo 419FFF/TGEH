@@ -43,11 +43,11 @@ static __declspec(noinline) void func_00024580(char *object)
 static __forceinline void func_0001BFD0_slide(char *o, char *s, int up)
 {
   extern float D_001E461C;
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void func_001105E0(int, float *, int);
   __declspec(align(16)) float m[16];
 
-  func_00110060(*(int *)(o + 0x2c), m);
+  node_copy_front_matrix(*(int *)(o + 0x2c), m);
   if (up)
     m[13] += *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
   else
@@ -94,7 +94,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void func_00102E80(int);
   void sound_play(int, int);
   void func_0007C3F0(float, int, char *, int);
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void func_001105E0(int, float *, int);
   void func_0007C4C0(char *);
   float func_00011D40(char *);
@@ -348,7 +348,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       m[12] = center[0];
       m[13] = center[1];
       m[14] = center[2];
-      func_00110060(*(int *)(g_player + 0x2c), playerMatrix);
+      node_copy_front_matrix(*(int *)(g_player + 0x2c), playerMatrix);
       v[0] = *(float *)(g_player + 0xe8);
       v[1] = *(float *)(g_player + 0xec);
       v[2] = *(float *)(g_player + 0xf0);
@@ -393,7 +393,7 @@ void _func_0001BFD0(char *o)
   void func_00102E80(int);
   void sound_play(int, int);
   void func_0007C3F0(float, int, char *, int);
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void func_001105E0(int, float *, int);
   void func_0007C4C0(char *);
   float func_00011D40(char *);
@@ -647,7 +647,7 @@ void _func_0001BFD0(char *o)
       m[12] = center[0];
       m[13] = center[1];
       m[14] = center[2];
-      func_00110060(*(int *)(g_player + 0x2c), playerMatrix);
+      node_copy_front_matrix(*(int *)(g_player + 0x2c), playerMatrix);
       v[0] = *(float *)(g_player + 0xe8);
       v[1] = *(float *)(g_player + 0xec);
       v[2] = *(float *)(g_player + 0xf0);
@@ -723,11 +723,11 @@ static __declspec(noinline) void func_00024580(char *object)
 static __forceinline void func_0001BFD0_slide(char *o, char *s, int up)
 {
   extern float D_001E461C;
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void func_001105E0(int, float *, int);
   __declspec(align(16)) float m[16];
 
-  func_00110060(*(int *)(o + 0x2c), m);
+  node_copy_front_matrix(*(int *)(o + 0x2c), m);
   if (up)
     m[13] += *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
   else
@@ -774,7 +774,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void func_00102E80(int);
   void sound_play(int, int);
   void func_0007C3F0(float, int, char *, int);
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void func_001105E0(int, float *, int);
   void func_0007C4C0(char *);
   float func_00011D40(char *);
@@ -840,7 +840,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     }
     else
     {
-      func_00110060(*(int *)(o + 0x2c), m);
+      node_copy_front_matrix(*(int *)(o + 0x2c), m);
       m[13] -= *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
       func_001105E0(*(int *)(o + 0x2c), m, 1);
     }
@@ -905,7 +905,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     }
     else
     {
-      func_00110060(*(int *)(o + 0x2c), m);
+      node_copy_front_matrix(*(int *)(o + 0x2c), m);
       m[13] += *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
       func_001105E0(*(int *)(o + 0x2c), m, 1);
     }
@@ -1035,7 +1035,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       m[12] = center[0];
       m[13] = center[1];
       m[14] = center[2];
-      func_00110060(*(int *)(g_player + 0x2c), playerMatrix);
+      node_copy_front_matrix(*(int *)(g_player + 0x2c), playerMatrix);
       v[0] = *(float *)(g_player + 0xe8);
       v[1] = *(float *)(g_player + 0xec);
       v[2] = *(float *)(g_player + 0xf0);

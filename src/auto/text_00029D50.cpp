@@ -13,7 +13,7 @@ struct L29F00 { int a, b, c; int *p; char flag, z; short pad; };
 // the largest score when all are taken), sets up its node and plays its idle animation.
 void func_00029D50(int actor)
 {
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_00110330(...);
   extern unsigned int D_003268B0;
   float func_000A2310(...);
@@ -36,7 +36,7 @@ void func_00029D50(int actor)
   state = *(int *)(actor + 0x110);
   list = *(int *)(state + 200);
   parent = **(int **)(*(int *)(actor + 0x2c) + 0x2c);
-  func_00110060(*(int *)(actor + 0x2c), &xform);
+  node_copy_front_matrix(*(int *)(actor + 0x2c), &xform);
   func_00110330(*(int *)(actor + 0x2c), 0);
   obj = *(int *)(actor + 0x2c);
   if (*(unsigned char *)(obj + 0x22) == D_003268B0) {

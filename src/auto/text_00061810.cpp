@@ -19,7 +19,7 @@ void _func_00061810(void)
   extern int D_00313AC4, D_00313A90, D_00313B34, D_00313AD0, D_00313A6C;
   extern float D_002EF408, D_002EF40C, D_002EF410, D_002EF414, D_002EF418;
   void func_00060980(void), func_00060AA0(void);
-  void func_00110060(int, void *), func_0012F120(void *), func_0012FE20(void *, float, float, float);
+  void node_copy_front_matrix(int, void *), func_0012F120(void *), func_0012FE20(void *, float, float, float);
   void func_0012F610(Vec3 *, void *), vec3_rotate_axis(void *, void *, Vec3 *, float);
   void func_001105E0(void *, void *, int), func_0012F0F0(void *);
   void func_00110420(void *, int), func_00110480(int, void *, int), func_00110000(void *), func_000F8FA0(int);
@@ -40,7 +40,7 @@ void _func_00061810(void)
   if (walk > -0.15f && walk < 0.15f) walk = 0.0f;
   strafe *= 25.0f;
   walk *= 25.0f;
-  func_00110060(D_00313B60, camMatrix);
+  node_copy_front_matrix(D_00313B60, camMatrix);
   D_002EF408 += yawIn;
   D_002EF40C += pitchIn;
   float px = camMatrix[0][0] * strafe + D_002EF410;
@@ -120,7 +120,7 @@ void func_00061CA0(float *rot, float *pivot, float *prev_rot, float *target, flo
   extern float D_002EEF08[4], D_002EEE70[4], D_002EEE94[4];
   extern int D_00313B60, D_002EED64;
   extern int g_game_time, D_002EF4D8;
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_00130F00(...);
   __declspec(align(16)) float m[16];
   rot[0] = D_002EEF08[0];
@@ -132,10 +132,10 @@ void func_00061CA0(float *rot, float *pivot, float *prev_rot, float *target, flo
   pivot[2] = D_002EEE70[2];
   pivot[3] = D_002EEE70[3];
   if (prev_rot != 0 && new_rot != 0) {
-    func_00110060(D_00313B60, m);
+    node_copy_front_matrix(D_00313B60, m);
     func_00130F00(prev_rot, m);
   }
-  func_00110060(*(int *)(D_002EED64 + 0x2c), m);
+  node_copy_front_matrix(*(int *)(D_002EED64 + 0x2c), m);
   target[0] = D_002EEE94[0];
   target[1] = D_002EEE94[1];
   target[2] = D_002EEE94[2];
@@ -182,7 +182,7 @@ void _func_00061EF0(void)
 {
   extern int g_player, D_00313B60;
   extern char D_001D5450, D_001D5448;
-  int _func_00110060(...), _func_00115100(...), _func_00115170(...), _func_0012F250(...), find_object_by_name(...);
+  int node_copy_front_matrix(...), _func_00115100(...), _func_00115170(...), _func_0012F250(...), find_object_by_name(...);
   int _func_00130620(...), _func_001105E0(...), _func_0005CCC0(...);
   int uVar1, iVar2;
   int a[4], b[4];
@@ -190,12 +190,12 @@ void _func_00061EF0(void)
   int m2[16];
   int m1[16];
   int m3[16];
-  _func_00110060(*(int *)(g_player + 0x2c), m0);
+  node_copy_front_matrix(*(int *)(g_player + 0x2c), m0);
   uVar1 = _func_00115100(*(int *)(g_player + 0x98), &D_001D5450);
   _func_00115170(*(int *)(g_player + 0x98), uVar1, m3);
   _func_0012F250(m1, m3, m0);
   iVar2 = find_object_by_name(&D_001D5448);
-  _func_00110060(*(int *)(iVar2 + 0x2c), m2);
+  node_copy_front_matrix(*(int *)(iVar2 + 0x2c), m2);
   a[0] = m1[12]; a[1] = m1[13]; a[2] = m1[14]; a[3] = 0x3f800000;
   b[0] = m2[12]; b[1] = m2[13]; b[2] = m2[14]; b[3] = 0x3f800000;
   _func_00130620(m0, a, b, 0);
@@ -247,14 +247,14 @@ void _func_00062110(void)
   extern int D_002EED64, D_002EF494, D_00313B60, D_002EF478;
   extern float D_002EF4BC, g_game_time, D_001D2A14, D_002EF4C4, D_002EF4CC;
   extern unsigned char D_002EF4C0;
-  int _func_00110330(...), _func_0012F120(...), _func_001105E0(...), _func_00110060(...), _func_00110000(...);
+  int _func_00110330(...), _func_0012F120(...), _func_001105E0(...), node_copy_front_matrix(...), _func_00110000(...);
   float _func_00131610(float, float);
   char _func_000B5650(...);
   __declspec(align(16)) float m[16];
   _func_00110330(*(int *)(D_002EED64 + 0x2c), 1);
   _func_0012F120(m);
   _func_001105E0(D_002EF494, m, 0);
-  _func_00110060(D_00313B60, m);
+  node_copy_front_matrix(D_00313B60, m);
   _func_00110000(D_00313B60);
   D_002EF4BC = _func_00131610(m[8], m[10]);
   D_002EF474 = 0;

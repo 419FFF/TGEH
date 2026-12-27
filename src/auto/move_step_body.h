@@ -10,7 +10,7 @@
   float func_0012E940(...);
   int func_0006C850(...);
   int func_0012ED20(void *, void *, float);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F7A0(...);
   float fabs_f(float);
   int func_0012F310(...);
@@ -126,7 +126,7 @@
 #else
       step = *(float *)(param_1 + 0xf8);
 #endif
-      func_00110060(*(int *)(param_1 + 0x2c), mtx);
+      node_copy_front_matrix(*(int *)(param_1 + 0x2c), mtx);
 #if B(11)
       *(int *)&pt.x = *(int *)(param_1 + 0xe8);
       pt.y = *(float *)(param_1 + 0xec);
@@ -155,7 +155,7 @@
         int obj = e->obj;
         if (obj != 0) {
           COPYD(opos, *(V3 *)(obj + 0x30));
-          func_00110060(*(int *)(obj + 0x2c), omtx);
+          node_copy_front_matrix(*(int *)(obj + 0x2c), omtx);
           V3 *src = (V3 *)(e->obj + 0x40);
           COPYD(*(V3 *)&opt, *src);
           func_0012F7A0(&opt, omtx);

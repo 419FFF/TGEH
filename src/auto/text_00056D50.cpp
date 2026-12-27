@@ -36,14 +36,14 @@ static inline unsigned int *AllocRef_56D50(unsigned int *&slot)
    record, clears obj's flag at 0x174, then runs the handler for the state's kind (state[0]). */
 void state_enter(int obj, int *state)
 {
-    int _func_00110060(...), _func_0012F7A0(...);
+    int node_copy_front_matrix(...), _func_0012F7A0(...);
     float angle_from_xz(int, int);
     void _func_000500D0(...), _func_00051170(...), _func_00051C80(...), _func_00052C10(...), _func_00053350(...), _func_00054550(...), _func_00054620(...), _func_00054CE0(...), _func_00055E30(...);
     __declspec(align(16)) struct { int v[4]; int m[12]; int pad[4]; } xf;
 
     int *pos;
 
-    _func_00110060(*(int *)(obj + 0x2c), xf.m);
+    node_copy_front_matrix(*(int *)(obj + 0x2c), xf.m);
     state[0x51] = 0;
     state[0x52] = 0x3f800000;
     state[0x53] = 0;
@@ -233,7 +233,7 @@ void func_00057480(int param_1)
   int func_000A1BB0(...);
   int func_00131990(...);
   int func_0009CD40(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   float angle_from_xz(...);
   int *t = (int *)(param_1 + 0x17c);
   int *p = (int *)func_00116A90(0xa0, 1, 1);
@@ -279,7 +279,7 @@ void func_00057480(int param_1)
   t[9] = 0;
   p[0x24] = -1;
   p[0x25] = -1;
-  func_00110060(*(int *)(param_1 + 0x2c), p + 0xc);
+  node_copy_front_matrix(*(int *)(param_1 + 0x2c), p + 0xc);
   *(float *)(p + 0x23) = angle_from_xz(p[0x14], p[0x16]);
 }
 

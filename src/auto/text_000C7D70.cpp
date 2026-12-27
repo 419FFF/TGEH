@@ -46,7 +46,7 @@ void func_000C7D90(void)
   extern int D_003159A4, D_00315004;
   extern float D_001E4928[], D_001E493C[], D_00314F70, D_00314F74, D_00314F78;
   int func_00133F30(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int draw_arc_strip(...);
   int func_000C32F0(...);
   if (D_003159A4 != -1) {
@@ -66,7 +66,7 @@ void func_000C7D90(void)
     func_00133F30(a);
     float t0 = D_001E4928[D_003159A4];
     float t1 = D_001E493C[D_003159A4];
-    func_00110060(*(int *)(D_00315004 + 0x2c), m);
+    node_copy_front_matrix(*(int *)(D_00315004 + 0x2c), m);
     float b[4] = {0.0f, 1.0f, 0.0f, 1.0f};
     c0[0] = m[12] * (1.0f - t0) + D_00314F70 * t0;
     c0[1] = m[13] * (1.0f - t0) + D_00314F74 * t0;
@@ -200,7 +200,7 @@ void _func_000C8180(int param_1)
   extern char D_001D8D40[], D_001DA848[], D_001DA83C[], D_001DA828[], D_001DA814[], D_001DA800[];
   extern char D_001DA7E8[], D_001DA7D0[], D_001DA7B8[], D_001DA7A4[], D_001DA794[], D_001DA774[], D_001DA768[];
   GtObj *find_object_by_name(char *);
-  int func_00110060(void *, void *);
+  int node_copy_front_matrix(void *, void *);
   GtPath *func_0009CBF0(GtObj *, char *);
   int object_activate(...);
   int func_0005CCC0(...);
@@ -225,7 +225,7 @@ void _func_000C8180(int param_1)
 
   D_00316930 = param_1;
   D_003161CC = find_object_by_name(D_001D8D40);
-  func_00110060(D_003161CC->unk2C, D_003161D0);
+  node_copy_front_matrix(D_003161CC->unk2C, D_003161D0);
   D_00316210 = func_0009CBF0(D_003161CC, D_001DA848);
   D_00316214 = D_00316210->count;
   object_activate(D_00307DF8);

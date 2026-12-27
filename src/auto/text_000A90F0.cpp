@@ -159,7 +159,7 @@ void func_000A9660(void)
   void func_00110330(...);
   void func_001100A0(...);
   int func_0009CC90(...);
-  void func_00110060(...);
+  void node_copy_front_matrix(...);
   void func_0011A600(...);
   int *func_000F9280(...);
   extern char *D_00308158, *D_00313158;
@@ -283,7 +283,7 @@ void func_000A9660(void)
   D_00313150 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7D24, 0);
   D_00313154 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7D14, 0);
   for (i = 0; i < 10; i++) {
-    func_00110060((&D_00313130)[i], D_00313180 + i * 0x40);
+    node_copy_front_matrix((&D_00313130)[i], D_00313180 + i * 0x40);
     D_003130FC[i] = 0;
     D_00313400[i] = 0;
     D_00313060[i] = 0;
@@ -309,4 +309,4 @@ void func_000A9D70(void)
 
 #include <xmmintrin.h>
 #pragma optimize("y", on)
-void _func_000A9D90(void) { extern int D_00313158,D_00313B60; int _func_00110060(int,void *); int _func_001100A0(int,void *); int _func_0012E650(void *,int); int _func_001105E0(int,void *,int); __m128 dummy = _mm_setzero_ps(); int a[16]; int *object; _func_00110060(D_00313158,a); _func_001100A0(D_00313B60,&object); a[12]=object[12]; a[13]=object[13]; a[14]=object[14]; _func_0012E650(a+12,D_00313158+0xc0); _func_001105E0(D_00313158,a,0); }
+void _func_000A9D90(void) { extern int D_00313158,D_00313B60; int node_copy_front_matrix(int,void *); int _func_001100A0(int,void *); int _func_0012E650(void *,int); int _func_001105E0(int,void *,int); __m128 dummy = _mm_setzero_ps(); int a[16]; int *object; node_copy_front_matrix(D_00313158,a); _func_001100A0(D_00313B60,&object); a[12]=object[12]; a[13]=object[13]; a[14]=object[14]; _func_0012E650(a+12,D_00313158+0xc0); _func_001105E0(D_00313158,a,0); }

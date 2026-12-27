@@ -49,7 +49,7 @@ void func_00013B60(int enemy)
   float func_0012EA60(float *);
   void func_0012ECA0(float *, float);
   int anim_is_playing(int);
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   float *object_get_property(int, char *, int);
   char func_00012120(int, float *, float *, float *, int);
   void func_0003F820(int, int *);
@@ -113,7 +113,7 @@ void func_00013B60(int enemy)
       s[10] = s[11];
       break;
     }
-    func_00110060(*(int *)(enemy + 0x2c), m);
+    node_copy_front_matrix(*(int *)(enemy + 0x2c), m);
     float *v = object_get_property(enemy, D_001D2878, 0);
     if (func_00012120(enemy, (float *)(s[3] + 0x48), (float *)(s[3] + 0x54), m, v ? (unsigned char)*v : 1)) {
       int *q = *(int **)(g_player + 0x110);
@@ -225,7 +225,7 @@ void func_00013FB0(int param_1)
   void func_00045CC0(char *, Vec13B60 *);
   void func_00045D00(char *, Vec13B60 *);
   void func_00045C20(char *, int, int);
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   int func_00045F80(char *, float *);
   void func_00046F90(char *, float, float, int, float, int);
   void func_0004ECA0(int, int *);
@@ -468,7 +468,7 @@ void func_00013FB0(int param_1)
       func_00045CC0(s->path, &s->target);
       func_00045D00(s->path, &s->target);
       func_00045C20(s->path, 1, 0);
-      func_00110060(*((int *) (g_player + 0x2c)), matrix);
+      node_copy_front_matrix(*((int *) (g_player + 0x2c)), matrix);
       if (func_00045F80(s->path, &matrix[12]) == 0)
     {
       func_00046F90(s->path, *s->unk58, D_001E461C, s->unk8C, 10.0f, 0);
@@ -511,7 +511,7 @@ void func_00013FB0(int param_1)
         func_00045CC0(s->path, &s->target);
         func_00045D00(s->path, new_var);
         func_00045C20(s->path, 1, 0);
-        func_00110060(*((int *) (g_player + 0x2c)), matrix);
+        node_copy_front_matrix(*((int *) (g_player + 0x2c)), matrix);
         if (func_00045F80(s->path, &matrix[12]) == 0)
       {
         func_00046F90(s->path, *s->unk58, D_001E461C, s->unk8C, 10.0f, 0);

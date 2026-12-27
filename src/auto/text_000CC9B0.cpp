@@ -84,7 +84,7 @@ void func_000CCCE0(void) {
     D_0031A9E4 = 0;
 }
 
-void _func_000CCCF0(int object) { extern int func_00110060(int, float*); extern float func_0012EA60(float*); extern void func_0012F7A0(float*, float*); extern void func_00068DA0(float*, float*, float*); extern void func_001105E0(int, float*, int); extern char D_0031A9E4; extern void func_00012D60(int, int); __declspec(align(16)) float buffer[16]; __declspec(align(16)) float pos[4]; __declspec(align(16)) float m[4]; func_00110060(*(int*)(object+0x2c),buffer); m[0]=1.0f; m[1]=1.0f; m[2]=0.0f; m[3]=0.15f; func_0012EA60(m); pos[0]=*(float*)(object+0x40); pos[1]=*(float*)(object+0x44); pos[2]=*(float*)(object+0x48); func_0012F7A0(pos,buffer); func_00068DA0(buffer,m,pos); func_001105E0(*(int*)(object+0x2c),buffer,0); if (D_0031A9E4) func_00012D60(object,0); }
+void _func_000CCCF0(int object) { extern int node_copy_front_matrix(int, float*); extern float func_0012EA60(float*); extern void func_0012F7A0(float*, float*); extern void func_00068DA0(float*, float*, float*); extern void func_001105E0(int, float*, int); extern char D_0031A9E4; extern void func_00012D60(int, int); __declspec(align(16)) float buffer[16]; __declspec(align(16)) float pos[4]; __declspec(align(16)) float m[4]; node_copy_front_matrix(*(int*)(object+0x2c),buffer); m[0]=1.0f; m[1]=1.0f; m[2]=0.0f; m[3]=0.15f; func_0012EA60(m); pos[0]=*(float*)(object+0x40); pos[1]=*(float*)(object+0x44); pos[2]=*(float*)(object+0x48); func_0012F7A0(pos,buffer); func_00068DA0(buffer,m,pos); func_001105E0(*(int*)(object+0x2c),buffer,0); if (D_0031A9E4) func_00012D60(object,0); }
 
 void func_000CCDA0(void) {
     int func_000B6510(...);

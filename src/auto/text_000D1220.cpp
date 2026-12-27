@@ -11,7 +11,7 @@ void _func_000D1220(void)
   extern int D_00318D10, D_00318D14, D_0031A9DC, D_0031A9D0, D_0031AA70, D_0031AA74, D_0031AA78;
   extern float D_0031A9D8;
   extern char D_001DAB1C, D_00317268;
-  int func_00110060(int, void *);
+  int node_copy_front_matrix(int, void *);
   int func_0012F7A0(void *, void *);
   int func_000CAA90(void *);
   char func_000CC5F0(void *);
@@ -25,7 +25,7 @@ void _func_000D1220(void)
   func_000CABE0();
   D_0031A954 = 1;
   if (!D_0031A9E0) {
-    func_00110060(*(int *)(D_00318D10 + 0x2c), matrix);
+    node_copy_front_matrix(*(int *)(D_00318D10 + 0x2c), matrix);
     switch (D_0031A9DC) {
     case 1:
       if (func_000CC5F0(target)) {
@@ -92,7 +92,7 @@ void _func_000D13B0(void)
   bool func_000CC4F0(int);
   int func_001031C0(int, char *);
   void func_00103990(int, int);
-  void func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   void func_0012F250(void *, void *, void *);
   void func_001105E0(int, void *, int);
   __declspec(align(16)) Mtx_D13B0 m;
@@ -209,7 +209,7 @@ void _func_000D13B0(void)
     }
     break;
   }
-  func_00110060(*(int *)(D_00318D10 + 0x2c), &view);
+  node_copy_front_matrix(*(int *)(D_00318D10 + 0x2c), &view);
   for (i = 0; i < 7; i++) {
     func_0012F250(&out, &D_0031AA80[i], &view);
     func_001105E0(D_0031A96C[i], &out, 1);
@@ -292,7 +292,7 @@ void func_000D1AF0(void)
   void func_000CBA10(int);
   int func_001031C0(int, void *);
   void func_00103990(int, int);
-  int func_00110060(int, void *);
+  int node_copy_front_matrix(int, void *);
   int func_0012F7A0(void *, void *);
   void func_0012F5B0(void *, void *, void *);
   void func_0012E5F0(void *, void *, void *);
@@ -401,7 +401,7 @@ void func_000D1AF0(void)
         }
         break;
       }
-      func_00110060(*(int *)(D_00318D10 + 0x2c), mat);
+      node_copy_front_matrix(*(int *)(D_00318D10 + 0x2c), mat);
       func_0012F5B0(axis, link->vec, mat);
       src = (unsigned *)link->obj; v1[0] = src[0]; v1[1] = src[1]; v1[2] = src[2];
       src = (unsigned *)link->obj2; v2[0] = src[0]; v2[1] = src[1]; v2[2] = src[2];

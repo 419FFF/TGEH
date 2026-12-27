@@ -61,7 +61,7 @@
     void func_000A4010(int);
     bool func_00069E60(WalkVec *, WalkVec *, char *, WalkTrace *, int);
     void func_0002D670(WalkObject *);
-    void func_00110060(int, WalkMatrix *);
+    void node_copy_front_matrix(int, WalkMatrix *);
     void func_0012F610(WalkVec *, WalkMatrix *);
     void func_0012F6D0(WalkVec *, WalkMatrix *);
     float func_0012EA60(WalkVec *);
@@ -550,7 +550,7 @@
         stick.y = 0;
         if (stick.x != 0.0f || stick.z != 0.0f) {
             WalkMatrix camera;
-            func_00110060(D_00313B60, &camera);
+            node_copy_front_matrix(D_00313B60, &camera);
             func_0012F610(&stick, &camera);
             func_0012F6D0(&stick, &self->mtx);
             stick.y = 0;

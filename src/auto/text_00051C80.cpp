@@ -70,7 +70,7 @@ void func_0004FE30(char *, char *);
 void func_0004FEC0(char *, char *);
 void func_0004FF10(char *, char *);
 float func_00131760(void);
-void func_00110060(int, void *);
+void node_copy_front_matrix(int, void *);
 char func_00011D20(int);
 float func_00011D40(char *);
 float func_00012070(float, float);
@@ -100,7 +100,7 @@ static inline void set_bone_matrix(int skeleton, int bone, void *matrix)
    speed, whichever is larger, and records the object's index in the group that owns it. */
 void _func_00051C80(int object, int shot)
 {
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F7A0(...);
   int func_00045CC0(...);
   int func_00045D00(...);
@@ -121,7 +121,7 @@ void _func_00051C80(int object, int shot)
   int i;
 
   *(int *)(shot + 0x98) = 0x11;
-  func_00110060(*(int *)(object + 0x2c), &place.matrix);
+  node_copy_front_matrix(*(int *)(object + 0x2c), &place.matrix);
   place.pos.x = *(float *)(object + 0xe8);
   place.pos.z = *(float *)(object + 0xf0);
   place.pos.y = 0.0f;

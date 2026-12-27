@@ -30,7 +30,7 @@ void func_00032DB0(int obj, int s)
   extern void func_000A1F10(int, float);
   extern void anim_play(int, int, int, int, int, int);
   void MatrixStore(int *, int *);
-  extern void func_00110060(int, void *);
+  extern void node_copy_front_matrix(int, void *);
   extern int D_00307D0C;
   int *p;
 
@@ -60,5 +60,5 @@ void func_00032DB0(int obj, int s)
   MatrixStore((int *)(s + 0x10), (int *)(s + 0x410));
   *(int *)(s + 0x350) = 0;
   *(int *)(s + 0x354) = 0;
-  func_00110060(D_00307D0C, (void *)(s + 0x3c0));
+  node_copy_front_matrix(D_00307D0C, (void *)(s + 0x3c0));
 }

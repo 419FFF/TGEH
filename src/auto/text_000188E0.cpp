@@ -56,7 +56,7 @@ void _func_00018A40(int enemy, int data, int idx)
   typedef struct { __declspec(align(16)) float m[4][4]; } Mtx;
   typedef struct { int obj; int state; float speed; float vy; float timer; } Item;
   int func_00110330(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_00115100(...);
   int func_00115170(...);
   int MatrixMultiplyInPlace(...);
@@ -84,7 +84,7 @@ void _func_00018A40(int enemy, int data, int idx)
     int node;
     func_00110330(*(int *)(part->obj + 0x2c), 1);
     part->state = 2;
-    func_00110060(*(int *)(enemy + 0x2c), &part_mtx);
+    node_copy_front_matrix(*(int *)(enemy + 0x2c), &part_mtx);
     node = func_00115100(*(int *)(enemy + 0x98), &D_001D2CA0);
     func_00115170(*(int *)(enemy + 0x98), node, &bone_mtx);
     MatrixMultiplyInPlace(&bone_mtx, &part_mtx);
@@ -106,7 +106,7 @@ void _func_00018A40(int enemy, int data, int idx)
       func_00110330(*(int *)(part->obj + 0x2c), 0);
       part->state = 0;
     }
-    func_00110060(*(int *)(part->obj + 0x2c), &part_mtx);
+    node_copy_front_matrix(*(int *)(part->obj + 0x2c), &part_mtx);
     part->speed *= 0.8f;
     part->vy += D_001E461C * 14.0f;
     func_0012ED20(&step, part_mtx.m[2], D_001E461C * part->speed);
@@ -117,7 +117,7 @@ void _func_00018A40(int enemy, int data, int idx)
     pos.y = ((Vec3 *)(D_00307DF8 + 0xe8))->y;
     pos.z = ((Vec3 *)(D_00307DF8 + 0xe8))->z;
     pos.z += *(float *)(D_00307DF8 + 0xfc) * 2.0f;
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), &bone_mtx);
+    node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &bone_mtx);
     func_0012F7A0(&pos, &bone_mtx);
     *(Vec3 *)bone_mtx.m[3] = *(Vec3 *)&pos;
     ext.x = 40.0f;
@@ -141,7 +141,7 @@ void _func_00018A40(int enemy, int data, int idx)
       func_00110330(*(int *)(part->obj + 0x2c), 0);
       part->state = 0;
     }
-    func_00110060(*(int *)(part->obj + 0x2c), &bone_mtx);
+    node_copy_front_matrix(*(int *)(part->obj + 0x2c), &bone_mtx);
     part->vy += D_001E461C * 14.0f;
     fall.x = 0.0f;
     fall.y = D_001E461C * part->vy;
@@ -155,7 +155,7 @@ void _func_00018A40(int enemy, int data, int idx)
 
 float func_00018D90(int param_1)
 {
-  int func_00110060(...), func_0012F7A0(...), vec3_sub(...), func_0012F6D0(...);
+  int node_copy_front_matrix(...), func_0012F7A0(...), vec3_sub(...), func_0012F6D0(...);
   float func_0012EA60(...);
   float func_00131550(float);
   extern int g_player;
@@ -166,8 +166,8 @@ float func_00018D90(int param_1)
   __declspec(align(16)) char m2[56];
   float r;
 
-  func_00110060(*(int *)(param_1 + 0x2c), m1);
-  func_00110060(*(int *)(g_player + 0x2c), m2);
+  node_copy_front_matrix(*(int *)(param_1 + 0x2c), m1);
+  node_copy_front_matrix(*(int *)(g_player + 0x2c), m2);
   a[0] = *(int *)(param_1 + 0xe8);
   a[1] = *(int *)(param_1 + 0xec);
   a[2] = *(int *)(param_1 + 0xf0);
@@ -253,7 +253,7 @@ void enemy_watch_update(int enemy)
   int func_001155F0(...);
   int func_00116820(...);
   int func_00018A40(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int *func_0009C7A0(...);
   char func_00011D20(...);
   float func_00018D90(...);
@@ -321,7 +321,7 @@ void enemy_watch_update(int enemy)
     }
     if ((*(float *)&state[199] += D_001E461C) > 0.5f) {
       *state = 1;
-      func_00110060(*(int *)(D_00307DF8 + 0x2c), rot_mat);
+      node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), rot_mat);
       func_00045D00(state[0x3a], state + 0x6e);
       func_00045C20(state[0x3a], 1, 0);
       if (path_update_target(state[0x3a], rot_mat + 0x30, state[0x3d]) == 0) {

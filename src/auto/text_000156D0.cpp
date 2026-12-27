@@ -21,7 +21,7 @@ void object_update_state(char* object)
     int anim_is_playing(...);
     void func_00115170(...);
     void func_0012E6D0(...);
-    void func_00110060(...);
+    void node_copy_front_matrix(...);
     void func_0012F610(...);
     void func_0012E590(...);
     void func_001105E0(...);
@@ -81,7 +81,7 @@ void object_update_state(char* object)
             anim_play(object + 0x64, 1, clip[1], clip[1], clip[2], 0);
             func_00115170(*(int*)(object + 0x98), 0, end_pose);
             func_0012E6D0(direction, end_pose + 12, start_pose + 12);
-            func_00110060(*(int*)(object + 0x2c), matrix);
+            node_copy_front_matrix(*(int*)(object + 0x2c), matrix);
             func_0012F610(direction, matrix);
             func_0012E590(position, direction);
             func_001105E0(*(int*)(object + 0x2c), matrix, 0);

@@ -248,7 +248,7 @@ unsigned _func_00047960(int actor_addr, float *range, float lim_param, float eye
   struct Actor { char pad0[0x2c]; int node; char pad30[0xe8 - 0x30]; Vec3 pos; int padF4; float radius; char padFC[0x110 - 0xfc]; int *state; };
   extern char D_00307D6C, D_002EDCD0, D_00307CF8;
   extern int D_00307DF8;
-  void func_00110060(int, Mat *);
+  void node_copy_front_matrix(int, Mat *);
   void func_0012F7A0(Vec3 *, Mat *);
   float fabs_f(float);
   void func_0012E6D0(Vec3 *, Vec3 *, Vec3 *);
@@ -277,8 +277,8 @@ unsigned _func_00047960(int actor_addr, float *range, float lim_param, float eye
   if (lim_param == 0.0f)
     facing_range = near_range + near_range;
   result = 0;
-  func_00110060(self->node, &self_mtx);
-  func_00110060(((Actor *)D_00307DF8)->node, &player_mtx);
+  node_copy_front_matrix(self->node, &self_mtx);
+  node_copy_front_matrix(((Actor *)D_00307DF8)->node, &player_mtx);
   self_pos.x = self->pos.x;
   self_pos.y = self->pos.y;
   self_pos.z = self->pos.z;
@@ -330,7 +330,7 @@ unsigned _func_00047960(int actor_addr, float *range, float lim_param, float eye
 }
 float __cdecl _func_00047C90(int a, float f, int *out)
 {
-    int _func_00110060(...), _func_0012F7A0(...), _func_0012E6D0(...);
+    int node_copy_front_matrix(...), _func_0012F7A0(...), _func_0012E6D0(...);
     void _func_0012ED20(int *, float *, float);
     float _func_0012E940(...);
     extern int _D_00307DF8;
@@ -341,8 +341,8 @@ float __cdecl _func_00047C90(int a, float f, int *out)
     float v[3];
     __declspec(align(16)) float m1[16];
     __declspec(align(16)) float m2[16];
-    _func_00110060(*(int *)(a+0x2c), m1);
-    _func_00110060(*(int *)(_D_00307DF8+0x2c), m2);
+    node_copy_front_matrix(*(int *)(a+0x2c), m1);
+    node_copy_front_matrix(*(int *)(_D_00307DF8+0x2c), m2);
     p[0]=*(float *)(a+0xe8);p[1]=*(float *)(a+0xec);p[2]=*(float *)(a+0xf0);
     q[0]=*(float *)(_D_00307DF8+0xe8);q[1]=*(float *)(_D_00307DF8+0xec);q[2]=*(float *)(_D_00307DF8+0xf0);
     p[1]=0.0f;q[1]=0.0f;

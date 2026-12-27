@@ -4,7 +4,7 @@
 
 void func_000480E0(int param_1, float param_2)
 {
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F7A0(...);
   int func_0012E590(...);
   int func_000F8F40(...);
@@ -23,7 +23,7 @@ void func_000480E0(int param_1, float param_2)
   Hit hit;
   Tris tris;
 
-  func_00110060(*(int *)(param_1 + 0x2c), mtx);
+  node_copy_front_matrix(*(int *)(param_1 + 0x2c), mtx);
   pos.x = *(float *)(param_1 + 0xe8);
   pos.y = *(float *)(param_1 + 0xec) + 100.0f;
   pos.z = *(float *)(param_1 + 0xf0);

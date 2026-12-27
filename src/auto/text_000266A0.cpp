@@ -12,7 +12,7 @@ struct S_00026510 {
    the timer runs out it lets go of the player and plays the release animation. */
 void func_000266A0(int obj)
 {
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F910(...);
   int func_001105E0(...);
   int func_00110000(...);
@@ -45,7 +45,7 @@ void func_000266A0(int obj)
     if (!(*(unsigned char *)(obj + 0x11) & 2)) {
       return;
     }
-    func_00110060(*(int *)(obj + 0x2c), mtx);
+    node_copy_front_matrix(*(int *)(obj + 0x2c), mtx);
     func_0012F910(mtx, latch[5]);
     func_001105E0(*(int *)(obj + 0x2c), mtx, 0);
     func_00110000(*(int *)(obj + 0x2c));
@@ -77,7 +77,7 @@ void func_000266A0(int obj)
       return;
     }
     if (func_00011D20(g_player) == '\0') {
-      func_00110060(*(int *)(*latch + 0x2c), mtx);
+      node_copy_front_matrix(*(int *)(*latch + 0x2c), mtx);
       if (func_0002EC40(hit_info, (*(float *)&latch[4] >= float_1_0 ? float_1_0 : *(float *)&latch[4]) * D_001D35FC + D_001D35F8, 50.0f, g_player, 0) != '\0') {
         memset((void *)(g_player + 0x150), 0, 0x2c);
         *(char *)(g_player + 0x174) = 1;
@@ -86,7 +86,7 @@ void func_000266A0(int obj)
         player_pos[0] = *(int *)(g_player + 0xe8);
         player_pos[1] = *(int *)(g_player + 0xec);
         player_pos[2] = *(int *)(g_player + 0xf0);
-        func_00110060(*(int *)(g_player + 0x2c), player_mtx);
+        node_copy_front_matrix(*(int *)(g_player + 0x2c), player_mtx);
         func_0012F730(g_player + 0x150, player_pos, player_mtx);
         prop = object_get_property(obj, ((undefined *)&D_001D2878), 0);
         if (prop != 0) {

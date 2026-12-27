@@ -133,7 +133,7 @@ static __declspec(noinline) bool func_00040150(int gait, SlideState *self, char 
     float func_0012E870(float *, float *);
     char **func_0009C7A0(char *, char *, int);
     char *find_object_by_name(char *);
-    void func_00110060(int, void *);
+    void node_copy_front_matrix(int, void *);
     int func_00110300(int, char *, int);
     void func_00100270(int, int, Offset *, float, int);
     void func_00110330(int, int);
@@ -151,7 +151,7 @@ static __declspec(noinline) bool func_00040150(int gait, SlideState *self, char 
                         Offset offset;
                         *(char **)((char *)self + 0x450) = target;
                         char *marker = find_object_by_name(*func_0009C7A0(target, &D_001D37C0, 0));
-                        func_00110060(*(int *)(marker + 0x2c), &self->arg);
+                        node_copy_front_matrix(*(int *)(marker + 0x2c), &self->arg);
                         *(int *)((char *)self + 0x454) = **(int **)(*(int *)(object + 0x2c) + 0x2c);
                         if (marker[0x13] != 4)
                             *(int *)((char *)self + 0x458) = **(int **)(*(int *)(marker + 0x2c) + 0x2c);

@@ -18,7 +18,7 @@ extern float D_002F7334;
 extern void* D_00313B60;
 static int keyframe_target;
 static int keyframe_node;
-void func_00110060(void*,void*);
+void node_copy_front_matrix(void*,void*);
 void func_001105E0(void*,void*,int);
 #pragma optimize("y", on)
 void _func_00064090(void)
@@ -33,7 +33,7 @@ void _func_00064090(void)
     new_var = 2;
     f = (1.0f - (D_002F7340 / D_002F733C)) * D_002F7338;
     D_002F7344 = D_002F7344 * (-1.0f);
-    func_00110060(D_00313B60, m);
+    node_copy_front_matrix(D_00313B60, m);
     v[0] = (((D_002F732C + f) * D_001E3B3C) * D_002F7344) + m[12];
     v[1] = (((D_002F7330 + f) * D_001E3B3C) * D_002F7344) + m[13];
     v[new_var] = (((D_002F7334 + f) * D_001E3B3C) * D_002F7344) + m[14];
@@ -64,7 +64,7 @@ void func_00064210(int path_name)
 {
   struct Vec { float x, y, z; };
   int func_0013F294(...);
-  void func_00110060(...);
+  void node_copy_front_matrix(...);
   char func_0011B020(...);
   void func_00088A50(int, float, int);
   extern char D_001D5510[];
@@ -76,11 +76,11 @@ void func_00064210(int path_name)
   int i;
 
   if (func_0013F294(path_name, D_001D5510, 20) == 0) {
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), m);
+    node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), m);
     player.x = m[12];
     player.y = m[13];
     player.z = m[14];
-    func_00110060(D_00313B60, m);
+    node_copy_front_matrix(D_00313B60, m);
     camera.x = m[12];
     camera.y = m[13];
     camera.z = m[14];

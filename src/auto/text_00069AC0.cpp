@@ -9,7 +9,7 @@ extern float D_001D28E4;
 
 char func_00069AC0(int *a, int *b, int c, float *out)
 {
-  int func_00110060(...), vec3_world_to_local(...), func_0011B020(...), func_0012F7A0(...);
+  int node_copy_front_matrix(...), vec3_world_to_local(...), func_0011B020(...), func_0012F7A0(...);
   __declspec(align(16)) float v[4];
   float t[4];
   float m1[4], m2[4], m3[16];
@@ -23,7 +23,7 @@ char func_00069AC0(int *a, int *b, int c, float *out)
     p = (int *)(c + 4);
     do {
       if (p[1] && p[0] && (*(char *)(p[1] + 0x13) == 0x21 || *(char *)(p[1] + 0x13) == 0xd)) {
-        func_00110060(p[0], m3);
+        node_copy_front_matrix(p[0], m3);
         vec3_world_to_local(m1, a, m3);
         vec3_world_to_local(m2, v, m3);
         if ((char)func_0011B020(p[0], m1, m2, t, 0, 0)) {
@@ -44,7 +44,7 @@ char func_00069AC0(int *a, int *b, int c, float *out)
 #pragma intrinsic(memcpy)
 char _func_00069C00(int *a, int *b, int c, float *out)
 {
-  int func_00110060(...), vec3_world_to_local(...), func_0011B020(...), func_0012F7A0(...);
+  int node_copy_front_matrix(...), vec3_world_to_local(...), func_0011B020(...), func_0012F7A0(...);
   __declspec(align(16)) float v[4];
   float t[4];
   float m1[4], m2[4], m3[16];
@@ -58,7 +58,7 @@ char _func_00069C00(int *a, int *b, int c, float *out)
     p = (int *)(c + 4);
     do {
       if (p[1] && p[0] && *(char *)(p[1] + 0x13) == 0x24) {
-        func_00110060(p[0], m3);
+        node_copy_front_matrix(p[0], m3);
         vec3_world_to_local(m1, a, m3);
         vec3_world_to_local(m2, v, m3);
         if ((char)func_0011B020(p[0], m1, m2, t, 0, 0)) {
@@ -77,7 +77,7 @@ char _func_00069C00(int *a, int *b, int c, float *out)
 #pragma optimize("", on)
 char func_00069D30(int *a, int *b, int c, float *out)
 {
-  int func_00110060(...), vec3_world_to_local(...), func_0011B020(...), func_0012F7A0(...);
+  int node_copy_front_matrix(...), vec3_world_to_local(...), func_0011B020(...), func_0012F7A0(...);
   __declspec(align(16)) float v[4];
   float t[4];
   float m1[4], m2[4], m3[16];
@@ -91,7 +91,7 @@ char func_00069D30(int *a, int *b, int c, float *out)
     p = (int *)(c + 4);
     do {
       if (p[1] && p[0] && *(char *)(p[1] + 0x13) == 0x42) {
-        func_00110060(p[0], m3);
+        node_copy_front_matrix(p[0], m3);
         vec3_world_to_local(m1, a, m3);
         vec3_world_to_local(m2, v, m3);
         if ((char)func_0011B020(p[0], m1, m2, t, 0, 0)) {
@@ -119,7 +119,7 @@ char _func_00069E60(int start_pos, int *end_pos, int level, int *hit_info, char 
   typedef union { __m128 r[4]; float m[4][4]; } Mtx;
   typedef struct { V4 v[4]; } Tri;
   typedef struct { int obj; int actor; int unk8; } Entry;
-  int func_00110060(int, Mtx *);
+  int node_copy_front_matrix(int, Mtx *);
   int vec3_world_to_local(V4 *, int, Mtx *);
   char func_0011B020(int, V4 *, V4 *, V4 *, int, Tri *);
   int func_0012F7A0(V4 *, Mtx *);
@@ -146,7 +146,7 @@ char _func_00069E60(int start_pos, int *end_pos, int level, int *hit_info, char 
           V4 hit;
           Tri tri;
 
-          func_00110060(p->obj, &mtx);
+          node_copy_front_matrix(p->obj, &mtx);
           vec3_world_to_local(&start, start_pos, &mtx);
           vec3_world_to_local(&end, (int)&cur, &mtx);
           if (func_0011B020(p->obj, &start, &end, &hit, 0, &tri)) {
@@ -178,7 +178,7 @@ char _func_00069E60(int start_pos, int *end_pos, int level, int *hit_info, char 
         V4 hit2;
         int shape;
 
-        func_00110060(*(int *)(actor + 0x2c), &mtx2);
+        node_copy_front_matrix(*(int *)(actor + 0x2c), &mtx2);
         V4u *src = (V4u *)(p->actor + 0xe8);
         center.x = src->x;
         center.y = src->y;
@@ -243,7 +243,7 @@ char _func_0006A1C0(int owner, int ball, float *point, int data, void (*on_hit)(
       d->z = s->z;
     }
   };
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   char func_0011AFD0(...);
   int func_0012F7A0(...);
   int MatrixStore(...);
@@ -269,7 +269,7 @@ char _func_0006A1C0(int owner, int ball, float *point, int data, void (*on_hit)(
   for (i = 0; i != group->count; i++) {
     if (!found && group->entries[i].item != 0) {
       if (group->entries[i].item->type == 3) {
-        func_00110060(group->entries[i].node, &mesh);
+        node_copy_front_matrix(group->entries[i].node, &mesh);
         if (func_0011AFD0(group->entries[i].node, ball, point, &mesh)) {
           if (on_hit) {
             Calc::report(on_hit, &meshHit, owner, &group->entries[i]);
@@ -279,7 +279,7 @@ char _func_0006A1C0(int owner, int ball, float *point, int data, void (*on_hit)(
       }
       if (group->entries[i].item->type == 4) {
         if (group->entries[i].item->shape == 3) {
-          func_00110060(group->entries[i].item->node, &boxMtx);
+          node_copy_front_matrix(group->entries[i].item->node, &boxMtx);
           Calc::copy(&center, &group->entries[i].item->center);
           func_0012F7A0(&center, &boxMtx);
           boxMtx.m[3][0] = center.x;
@@ -299,7 +299,7 @@ char _func_0006A1C0(int owner, int ball, float *point, int data, void (*on_hit)(
           pos.y = ((Ball *)ball)->pos.y;
           pos.z = ((Ball *)ball)->pos.z;
           Calc::copy(&q, &group->entries[i].item->center);
-          func_00110060(group->entries[i].item->node, &cylMtx);
+          node_copy_front_matrix(group->entries[i].item->node, &cylMtx);
           func_0012F7A0(&q, &cylMtx);
           diff.x = q.x - pos.x;
           diff.z = q.z - pos.z;

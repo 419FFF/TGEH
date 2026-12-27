@@ -17,7 +17,7 @@ void func_000CBA10(int param_1)
   extern int D_0031A944, D_0031A948, D_001E4A38;
   extern volatile int D_001E4A30, D_001E4A34;
   extern char D_00318E54, D_00318E5C, D_00318E58, D_00318E70, D_00318EF0, D_00318EF8, D_00318E40, D_00318E4C, D_00318EB0;
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int off = param_1 * 0xc0;
   if (*(&D_00318E44 + off))
     return;
@@ -35,8 +35,8 @@ void func_000CBA10(int param_1)
   *(volatile int *)(&D_00318E58 + off) = y;
   *(int *)(&D_00318EF0 + off) = 0;
   *(&D_00318EF8 + off) = 0;
-  func_00110060(*(int *)(&D_00318E40 + off), &D_00318E70 + off);
-  func_00110060(*(int *)(&D_00318E4C + off), &D_00318EB0 + off);
+  node_copy_front_matrix(*(int *)(&D_00318E40 + off), &D_00318E70 + off);
+  node_copy_front_matrix(*(int *)(&D_00318E4C + off), &D_00318EB0 + off);
 }
 
 #pragma optimize("y", on)

@@ -14,7 +14,7 @@ void func_000E5E60(void *a, char *b) { extern int D_001E57F0,D_001E583C; extern 
 // fixed (stationary, large).
 void func_000E5EB0(int unused, void *param)
 {
- int func_0009CBE0(...); void func_00110060(...),func_000A2350(...),func_000A22D0(...),func_0012F120(...),func_0009D9E0(...),func_00110330(...),func_0012E650(...),func_001105E0(...),func_00110000(...);
+ int func_0009CBE0(...); void node_copy_front_matrix(...),func_000A2350(...),func_000A22D0(...),func_0012F120(...),func_0009D9E0(...),func_00110330(...),func_0012E650(...),func_001105E0(...),func_00110000(...);
  float func_00131760(void);
  extern char D_001DC1A4; extern float D_001DC1A0,D_001DBF48;
  struct Vec { float x, y, z; };
@@ -28,7 +28,7 @@ void func_000E5EB0(int unused, void *param)
  float pos[4];
  int i, node;
  node = func_0009CBE0(&D_001DC1A4);
- func_00110060(*(int *)(node + 0x2c), &start);
+ node_copy_front_matrix(*(int *)(node + 0x2c), &start);
  pos[0] = start.x; pos[1] = start.y; pos[2] = start.z;
  for (i = 0; i != 19; i++) {
   if (scene->items[i].node->playing) {
@@ -71,7 +71,7 @@ void func_000E60A0(undefined4 param_1, int param_2)
   extern undefined D_001DC1C4;
   int func_00012040(...);
   extern undefined4 g_player;
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_000E3690(...);
   int func_001100A0(...);
   int func_0012F7A0(...);
@@ -86,7 +86,7 @@ void func_000E60A0(undefined4 param_1, int param_2)
   undefined4 local_10[4];
   iVar1 = func_000F91D0(((undefined *)&D_001DC1C4));
   func_00012040(g_player,*(undefined4 *)(iVar1 + 0xe0));
-  func_00110060(*(undefined4 *)(g_player + 0x2c),param_2 + 0xd10);
+  node_copy_front_matrix(*(undefined4 *)(g_player + 0x2c),param_2 + 0xd10);
   func_000E3690(param_2,param_2 + 0x2e0,0);
   func_001100A0(*(undefined4 *)(g_player + 0x2c),&local_14);
   local_10[0] = *(undefined4 *)(g_player + 0xe8);

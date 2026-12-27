@@ -910,7 +910,7 @@ void func_0008F200(int obj, int arg)
   extern float _D_001D27AC;
   extern float _D_001D2B98;
   extern float _D_001D42A0;
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   float func_00131760(void);
   float Sin(float);
   float Cos(float);
@@ -923,7 +923,7 @@ void func_0008F200(int obj, int arg)
   float to[3];
   if (_D_00302A14)
   {
-    func_00110060(*((int *) (obj + 0x2c)), m);
+    node_copy_front_matrix(*((int *) (obj + 0x2c)), m);
     float ang = func_00131760() * _D_001D27AC;
     float s = Sin(ang);
     from[0] = ((func_00131760() * _D_001D2B98) * s) + m[12];

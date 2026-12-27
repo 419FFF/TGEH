@@ -53,7 +53,7 @@ void func_0005CFA0(void)
   extern FadeObj *D_00313B60;
   static FadeObj **D_002EEF74;
   extern unsigned int D_002EEF78;
-  void func_00110060(FadeObj *, FadeMat *);
+  void node_copy_front_matrix(FadeObj *, FadeMat *);
   void func_001100A0(FadeObj *, FadeMat **);
   void vec3_world_to_local(FadeVec *, FadeVec *, FadeMat *);
   void func_0012E650(FadeVec *, FadeObj *);
@@ -72,9 +72,9 @@ void func_0005CFA0(void)
   if (D_002EEE54) {
     if (D_002EED64 && D_002EEC00 == 1) {
       FadeVec cam, target;
-      func_00110060(D_00313B60, &m);
+      node_copy_front_matrix(D_00313B60, &m);
       cam = m.pos;
-      func_00110060(*(FadeObj **)(D_002EED64 + 0x2c), &m);
+      node_copy_front_matrix(*(FadeObj **)(D_002EED64 + 0x2c), &m);
       target.x = m.pos.x;
       target.y = m.pos.y + 130.0f;
       target.z = m.pos.z;

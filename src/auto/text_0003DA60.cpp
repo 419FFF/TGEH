@@ -342,7 +342,7 @@ void _func_0003E540(int obj, int *actor)
     int func_00089320(...);
     int sound_find(...);
     int sound_play(...);
-    int func_00110060(...);
+    int node_copy_front_matrix(...);
     int func_001100A0(...);
     int func_0012F560(...);
     int func_00115170(...);
@@ -386,7 +386,7 @@ void _func_0003E540(int obj, int *actor)
             if (handle != 0) sound_play(handle, 0);
             handle = sound_find(g_player, &D_001D3BE4);
             if (handle != 0) sound_play(handle, 1);
-            func_00110060(*(int *)(actor[0x6d] + 0x2c), pose_a);
+            node_copy_front_matrix(*(int *)(actor[0x6d] + 0x2c), pose_a);
             func_001100A0(*(int *)(obj + 0x2c), &node);
             func_0012F560(pose_a, node);
             func_00115170(*(int *)(*(int *)(actor[0x8f] + 0x18) + 0x34), actor[0x76], pose_b);

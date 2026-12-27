@@ -18,7 +18,7 @@ extern float D_002F7334;
 extern void* D_00313B60;
 static int keyframe_target;
 static int keyframe_node;
-void func_00110060(void*,void*);
+void node_copy_front_matrix(void*,void*);
 void func_001105E0(void*,void*,int);
 #pragma optimize("y", on)
 
@@ -58,7 +58,7 @@ void func_00064EB0(int param_1)
 {
   int func_00110300(...);
   extern char D_001D5590;
-  void func_00110060(...);
+  void node_copy_front_matrix(...);
   extern char D_002F76B0;
   int func_00110480(...);
   extern int D_002F7718;
@@ -69,7 +69,7 @@ void func_00064EB0(int param_1)
   if (param_1 != 0) {
     keyframe_target = param_1;
     keyframe_node = func_00110300(*(int *)(param_1 + 0x2c), &D_001D5590, 0x18);
-    func_00110060(*(int *)(param_1 + 0x2c), &D_002F76B0);
+    node_copy_front_matrix(*(int *)(param_1 + 0x2c), &D_002F76B0);
     Local::reparent(*(int *)(keyframe_target + 0x2c));
     func_00110480(D_002F7718, *(int *)(keyframe_target + 0x2c), 8);
     func_00110330(*(int *)(keyframe_target + 0x2c), 0);

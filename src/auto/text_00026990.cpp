@@ -294,7 +294,7 @@ void func_00027160(int obj)
   extern float float_0_0;
   extern int D_00307DF8;
   extern void (*D_002EAF80)(int *);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F7A0(...);
   int func_0012F420(...);
   int func_0012F250(...);
@@ -309,7 +309,7 @@ void func_00027160(int obj)
   __declspec(align(16)) int rel_xform[16];
   if ((float_0_0 != ((long double) (*(*((float **) (obj + 0x114)))))) && ((*((int *) ((*((int *) (obj + 0x110))) + 0x44))) == 3))
   {
-    func_00110060(*((int *) (D_00307DF8 + 0x2c)), player_xform);
+    node_copy_front_matrix(*((int *) (D_00307DF8 + 0x2c)), player_xform);
     ((int *) pos)[0] = *((int *) (D_00307DF8 + 0xf4));
     ((int *) pos)[1] = *((int *) (D_00307DF8 + 0xf8));
     ((int *) pos)[2] = *((int *) (D_00307DF8 + 0xfc));
@@ -318,7 +318,7 @@ void func_00027160(int obj)
     player_xform[12] = ((int *) pos)[0];
     player_xform[13] = ((int *) pos)[1];
     player_xform[14] = ((int *) pos)[2];
-    func_00110060(*((int *) (obj + 0x2c)), obj_xform);
+    node_copy_front_matrix(*((int *) (obj + 0x2c)), obj_xform);
     {
       int *q = (int *) ((*((int *) (obj + 0x110))) + 0x48);
       ((int *) pos)[0] = q[0];
@@ -366,7 +366,7 @@ void func_00027390(char *p) { struct T { int x, y, z; }; struct U { struct T v; 
 
 void spline_track_update(int param_1, int *param_2)
 {
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int spline_eval(...);
   float func_0012EA60(...);
   int func_0006B640(...);
@@ -377,7 +377,7 @@ void spline_track_update(int param_1, int *param_2)
   switch (param_2[3]) {
   case 0: {
     float dir[4];
-    func_00110060(*(int *)(param_1 + 0x2c), mtx);
+    node_copy_front_matrix(*(int *)(param_1 + 0x2c), mtx);
     *(float *)(param_2 + 4) = 0.0f;
     spline_eval(*param_2, 0, mtx[3], dir);
     if (*((char *)param_2 + 8) != 0) {
@@ -393,7 +393,7 @@ void spline_track_update(int param_1, int *param_2)
   case 1: {
     float dir[3];
     float pos[4];
-    func_00110060(*(int *)(param_1 + 0x2c), mtx);
+    node_copy_front_matrix(*(int *)(param_1 + 0x2c), mtx);
     func_00048430(*param_2, (float *)(param_2 + 4), pos, dir, param_2[1], 3);
     bool done = false;
     if ((float)(*(unsigned int *)*param_2 - 1) <= *(float *)(param_2 + 4)) done = true;

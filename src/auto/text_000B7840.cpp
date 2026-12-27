@@ -33,7 +33,7 @@ unsigned char func_000B7950(char *param)
 {
   extern char *D_00307DF8;
   extern char *D_00314240;
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012E6D0(...);
   float func_00131610(float, float);
   float fabs_f(float);
@@ -46,8 +46,8 @@ unsigned char func_000B7950(char *param)
   unsigned char result = 0;
 
   step = *(float *)(param + 0x120) * 0.0625f;
-  func_00110060(*(int *)(param + 4), mat1);
-  func_00110060(*(int *)(D_00307DF8 + 0x2c), mat2);
+  node_copy_front_matrix(*(int *)(param + 4), mat1);
+  node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), mat2);
   func_0012E6D0(diff, &mat2[12], &mat1[12]);
   t = func_000B7840(*(float *)(param + 0x134), func_00131610(diff[0], diff[2]));
   if (t > 0.0f) {
@@ -79,7 +79,7 @@ void func_000B7AE0(char *param)
   void func_0012E590(void *, void *);
   void func_000D5170(void *, int);
   int find_object_by_name(char *);
-  void func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   void func_001105E0(int, void *, int);
   void func_00110000(int);
   void func_00012D60(int *, int);
@@ -112,7 +112,7 @@ void func_000B7AE0(char *param)
   pos->y = vec.y;
   pos->z = vec.z;
   func_000D5170(&g->mat, g->unk1950[0xb]);
-  func_00110060(*(int *)(find_object_by_name(&D_001D8F4C) + 0x2c), &mat);
+  node_copy_front_matrix(*(int *)(find_object_by_name(&D_001D8F4C) + 0x2c), &mat);
   mat.pos.x += mat.at.x * 200.0f;
   mat.pos.y += 150.0f;
   mat.pos.z += mat.at.z * 200.0f;
@@ -152,7 +152,7 @@ void func_000B7C50(int arg)
   int find_object_by_name(...);
   void func_00110330(...);
   void func_00103990(...);
-  void func_00110060(...);
+  void node_copy_front_matrix(...);
   void func_001105E0(...);
   void func_00110000(int);
   void func_000B7AB0(void);
@@ -208,7 +208,7 @@ void func_000B7C50(int arg)
       D_0031405C = 0.0f;
     }
   }
-  func_00110060(*((int *) (D_00307DF8 + 0x2c)), mat1);
+  node_copy_front_matrix(*((int *) (D_00307DF8 + 0x2c)), mat1);
   prev_y = mat1[13];
   mat1[13] = vec[1];
   dist = func_0012E7B0(&mat1[12], vec);
@@ -268,7 +268,7 @@ extern void func_0009D280(...);
 extern void func_000B7C50(int);
 extern void func_00110330(...);
 extern void sound_play(...);
-extern void func_00110060(...);
+extern void node_copy_front_matrix(...);
 extern void func_000400C0(...);
 extern void func_001105E0(...);
 extern int D_00314240;
@@ -299,7 +299,7 @@ void func_000B8080(void)
       case 2: {
         __declspec(align(16)) float m[16];
         d->speed += 2.0f;
-        func_00110060(*(int *)(d->object + 0x2c), m);
+        node_copy_front_matrix(*(int *)(d->object + 0x2c), m);
         m[13] -= d->speed;
         if (m[13] <= d->floor) {
           *(volatile float *)&m[13] = d->floor;

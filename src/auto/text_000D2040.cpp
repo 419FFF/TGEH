@@ -52,7 +52,7 @@ void _func_000D2040(void)
   unsigned _func_0009A880(void);
   void fabs_f(float);
   int _func_0013E3F4(void);
-  void _func_00110060(unsigned, float *);
+  void node_copy_front_matrix(unsigned, float *);
   void _func_0012F310(float *, float *);
   void _func_0012F250(float *, float *, float *);
   void _func_0012E6D0(float *, float *, float *);
@@ -154,8 +154,8 @@ void _func_000D2040(void)
     case 1:
       target = D_00318DFC;
       D_0031A954 = 0;
-      _func_00110060(target, view);
-      _func_00110060(*((unsigned *) (D_00318D10 + 0x2c)), proj);
+      node_copy_front_matrix(target, view);
+      node_copy_front_matrix(*((unsigned *) (D_00318D10 + 0x2c)), proj);
       _func_0012F310(mdl, proj);
       _func_0012F250(blend, view, mdl);
       D_00318E04 = ((float_1_0 / ((float) D_001E4618)) / D_00318E20) + D_00318E04;
@@ -196,7 +196,7 @@ void RotatingPlatform_Update(void)
     void func_000D1AF0(void);
     void func_000D13B0(void);
     void func_000D1220(void);
-    void func_00110060(unsigned, float *);
+    void node_copy_front_matrix(unsigned, float *);
     void func_0012F120(float *);
     void func_0012FCF0(float *, float);
     void func_001105E0(unsigned, float *, int);
@@ -228,7 +228,7 @@ void RotatingPlatform_Update(void)
         switch (D_00318D18) {
         case 2:
             D_0031A954 = false;
-            func_00110060(*(unsigned *)(D_00318D10 + 0x2c), mtx_b);
+            node_copy_front_matrix(*(unsigned *)(D_00318D10 + 0x2c), mtx_b);
             if (D_00317260 > D_0031AC6C) {
                 D_00317260 -= D_0031AC6C;
                 D_0031AA08 += D_00317274 * D_0031AC6C;
@@ -297,7 +297,7 @@ void RotatingPlatform_Update(void)
         }
         func_0012F120(mtx_a);
         func_0012FCF0(mtx_a, D_001D2A10 * D_001E4A2C + D_0031AA08);
-        func_00110060(*(unsigned *)(D_00318D14 + 0x2c), mtx_c);
+        node_copy_front_matrix(*(unsigned *)(D_00318D14 + 0x2c), mtx_c);
         mtx_a[12] = mtx_c[12];
         mtx_a[13] = mtx_c[13];
         mtx_a[14] = mtx_c[14];
@@ -331,7 +331,7 @@ void _func_000D2750(void)
 {
     extern unsigned D_00308158, g_player;
     int func_00103210(...); int func_00102E80(...); int func_00110420(...); int func_00110480(...);
-    int func_00110330(...); int func_00110060(...); int func_001105E0(...); int func_00110000(...);
+    int func_00110330(...); int node_copy_front_matrix(...); int func_001105E0(...); int func_00110000(...);
     int func_000CC130(...); int func_000CD0A0(...); int object_get_property(...); int func_000CC7C0(...);
     int func_0005CCC0(...); int func_0002D7B0(...); int object_activate(...); int func_001033A0(...);
     int func_000CCB10(...); int func_00100C30(...);
@@ -348,7 +348,7 @@ void _func_000D2750(void)
     func_00110480(**(unsigned **)(*(unsigned *)(D_00318D14+0x2c)+0x2c),D_00313B60,0);
     func_00110330(*(unsigned *)(D_00318D14+0x2c),0);
     func_00110330(*(unsigned *)(D_00318D10+0x2c),1);
-    func_00110060(*(unsigned *)(D_00318D10+0x2c),child_mtx);
+    node_copy_front_matrix(*(unsigned *)(D_00318D10+0x2c),child_mtx);
     child_mtx[12]=0;child_mtx[13]=0;child_mtx[14]=0;
     func_001105E0(*(unsigned *)(D_00318D10+0x2c),child_mtx,1);
     func_00110000(*(unsigned *)(D_00318D10+0x2c));
@@ -366,8 +366,8 @@ void _func_000D2750(void)
         D_00318D1C=flags&1;D_00318E30=(flags>>1)&1;D_0031A9B4=(flags>>2)&1;D_0031A9E0=(flags>>3)&1;
     }
     if(D_0031A9E0) D_0031A9D8=0x3f7d70a4;
-    func_00110060(*(unsigned *)(D_00318D14+0x2c),parent_mtx);
-    func_00110060(*(unsigned *)(D_00318D10+0x2c),cam_mtx);
+    node_copy_front_matrix(*(unsigned *)(D_00318D14+0x2c),parent_mtx);
+    node_copy_front_matrix(*(unsigned *)(D_00318D10+0x2c),cam_mtx);
     cam_mtx[12]=parent_mtx[12];cam_mtx[13]=parent_mtx[13];cam_mtx[14]=parent_mtx[14];
     func_001105E0(*(unsigned *)(D_00318D10+0x2c),cam_mtx,1);
     func_00110000(*(unsigned *)(D_00318D10+0x2c));
@@ -444,14 +444,14 @@ void func_000D2A00(void)
 }
 
 #pragma optimize("y", on)
-char func_000D2AF0(void* o) { extern float _D_001DABA0,_D_001DAB9C; float _func_0009A8A0(); void _func_00110060(int, float*); float fabs_f(float);
+char func_000D2AF0(void* o) { extern float _D_001DABA0,_D_001DAB9C; float _func_0009A8A0(); void node_copy_front_matrix(int, float*); float fabs_f(float);
  char done=0; int count=10; float f; char found;
  do {
   if(count-- <= 0) goto out;
   f=_D_001DAB9C-_func_0009A8A0()*_D_001DABA0; found=0;
   for(int i=0;i<3;i++) {
    Mover_D2BC0 *m = &D_0031B090[i];
-   if(m->active) { __declspec(align(16)) float v[16]; _func_00110060(m->obj, v);
+   if(m->active) { __declspec(align(16)) float v[16]; node_copy_front_matrix(m->obj, v);
     float x=*(float*)(*(char**)((char*)m+4)+0x30);
     if(fabs_f(*(float*)((char*)m+0xdc)-f) < x*4.0f) found=1; }
   }
@@ -469,7 +469,7 @@ void func_000D2BC0(void)
   char func_000D4FB0(Mover_D2BC0 *, char *, float, float, int, float);
   void vec3_sub_out(float *, float *, V3_D2DF0 *);
   float func_0012E970(float *);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_001105E0(...);
   char hit = 0;
   float speed;
@@ -493,7 +493,7 @@ void func_000D2BC0(void)
           speed = m->speed * 0.5f;
         else
           speed = m->speed;
-        func_00110060(m->obj, mat);
+        node_copy_front_matrix(m->obj, mat);
         func_0012ED50(step, &m->dir, speed);
         func_0012E5C0(&mat[12], step);
         func_001105E0(m->obj, mat, 0);
@@ -561,7 +561,7 @@ char _func_000D2DF0(int *pos, int *dst)
     struct V { float x, y, z; void set(float a, float b, float c) { x = a; y = b; z = c; } };
     struct W { int key; char active; char pad5[3]; V pos; V vel; V angles; V spin; char pad38[8]; };
     extern S_0031B3C0 D_0031B7C0[];
-    void _func_00110060(unsigned, float *);
+    void node_copy_front_matrix(unsigned, float *);
     float _func_0009A8A0(void);
     void _func_0012FE20(float *, float, float, float);
     void _func_001105E0(unsigned, float *, int);
@@ -570,7 +570,7 @@ char _func_000D2DF0(int *pos, int *dst)
     W *e = (W *)D_0031B3C0;
     do {
         if (!e->active) {
-            _func_00110060(e->key, m);
+            node_copy_front_matrix(e->key, m);
             ((int *)m)[12] = pos[0]; ((int *)m)[13] = pos[1]; ((int *)m)[14] = pos[2];
             e->spin.set(0.0f, 0.0f, _func_0009A8A0() * 6.2831855f - 3.1415927f);
             e->angles.set(1.5707964f, 0.0f, _func_0009A8A0() * 6.2831855f - 3.1415927f);
@@ -608,13 +608,13 @@ void func_000D2ED0(void* obj,void* out) {
 
 #pragma optimize("y", on)
 void func_000D2F90(void* param_1) {
- int func_00110060(...); extern int D_0031ACB0;
+ int node_copy_front_matrix(...); extern int D_0031ACB0;
  int vec3_rotate(...); extern char D_0031B870;
  int vec3_add(...); extern char D_0031AE30;
  __m128 dummy = _mm_setzero_ps();
  unsigned int v[3];
  int a[16];
- func_00110060(D_0031ACB0,a);
+ node_copy_front_matrix(D_0031ACB0,a);
  v[0]=0; v[1]=0xc38c0000; v[2]=0xc2f00000;
  vec3_rotate(v,&D_0031B870);
  vec3_add(param_1,&D_0031AE30,v);

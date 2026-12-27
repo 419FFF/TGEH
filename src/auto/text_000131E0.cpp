@@ -48,12 +48,12 @@ void func_00013220(int param_1)
 {
   int func_00110300(...);
   extern undefined D_001D28B0;
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   undefined4 uVar1;
   
   uVar1 = func_00110300(*(undefined4 *)(param_1 + 0x2c),((undefined *)&D_001D28B0),0x18);
   *(undefined4 *)(param_1 + 0x110) = uVar1;
-  func_00110060(uVar1,param_1 + 0x120);
+  node_copy_front_matrix(uVar1,param_1 + 0x120);
   return;
 }
 
@@ -105,7 +105,7 @@ void func_00013350(int arg)
   float func_00131760(void);
   float new_var2;
   unsigned int func_00131310(void);
-  int func_00110060(int, int);
+  int node_copy_front_matrix(int, int);
   int func_0013E469(char *, char *, ...);
   unsigned int new_var3;
   int *new_var;
@@ -135,7 +135,7 @@ void func_00013350(int arg)
     *((float *) (s + 0x48)) = new_var2;
   }
   *((int *) (s + 0x44)) = 0;
-  func_00110060(*((int *) (s + 0x40)), s);
+  node_copy_front_matrix(*((int *) (s + 0x40)), s);
   func_0013E469(buf, &D_001D28D0, *((int *) new_var3));
   *((int *) (s + 0x4c)) = func_00103210(buf);
   func_0013E469(buf, &D_001D28C4, *new_var);

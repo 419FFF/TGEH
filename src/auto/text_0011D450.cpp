@@ -130,7 +130,7 @@ extern float float_1_0;
 #pragma optimize("y", on)
 undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, undefined4 arg5)
 {
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F5B0(...);
   int vec3_add_to(...);
   float func_0012EA60(float *);
@@ -179,7 +179,7 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
 
     if (desc->hasFloor)
     {
-      func_00110060(arg5, m);
+      node_copy_front_matrix(arg5, m);
       floorY = m[13];
     }
     for (i = count - 1; i >= 0; i--, p++)
@@ -261,7 +261,7 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
             float distSq;
             if (((f->type == 6) || (f->type == 7)) || (!f->placed))
             {
-              func_00110060(arg5, m);
+              node_copy_front_matrix(arg5, m);
               func_0012F5B0(&f->worldPos, &f->localPos, m);
               vec3_add_to(&f->worldPos, &m[12]);
               f->placed = 1;

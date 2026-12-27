@@ -72,7 +72,7 @@ void func_000C9AE0(void)
   extern char D_001DA9B0;
   extern char D_001DA99C;
   int object_activate(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   void func_000C9A80(Mat16 *, float);
   int func_001105E0(...);
   int func_00110330(...);
@@ -105,7 +105,7 @@ void func_000C9AE0(void)
     if (g.timer > 3.0f)
     {
       g.state = 2;
-      func_00110060(NODE(g.cups[g.selected]), &g.saved);
+      node_copy_front_matrix(NODE(g.cups[g.selected]), &g.saved);
       g.timer = 0.0f;
     }
     break;
@@ -198,7 +198,7 @@ void func_000C9AE0(void)
       }
       if (g.selected == g.swapA)
       {
-        func_00110060(NODE(g.marker), &m);
+        node_copy_front_matrix(NODE(g.marker), &m);
         m.m[12] += g.matB.m[12] - g.matA.m[12];
         m.m[14] += g.matB.m[14] - g.matA.m[14];
         func_001105E0(NODE(g.marker), &m, 0);
@@ -206,7 +206,7 @@ void func_000C9AE0(void)
       }
       else if (g.selected == g.swapB)
       {
-        func_00110060(NODE(g.marker), &m);
+        node_copy_front_matrix(NODE(g.marker), &m);
         m.m[12] += g.matA.m[12] - g.matB.m[12];
         m.m[14] += g.matA.m[14] - g.matB.m[14];
         func_001105E0(NODE(g.marker), &m, 0);
@@ -216,7 +216,7 @@ void func_000C9AE0(void)
       {
         if (g.selected == g.swapC)
         {
-          func_00110060(NODE(g.marker), &m);
+          node_copy_front_matrix(NODE(g.marker), &m);
           m.m[12] += g.matD.m[12] - g.matC.m[12];
           m.m[14] += g.matD.m[14] - g.matC.m[14];
           func_001105E0(NODE(g.marker), &m, 0);
@@ -224,7 +224,7 @@ void func_000C9AE0(void)
         }
         else if (g.selected == g.swapD)
         {
-          func_00110060(NODE(g.marker), &m);
+          node_copy_front_matrix(NODE(g.marker), &m);
           m.m[12] += g.matC.m[12] - g.matD.m[12];
           m.m[14] += g.matC.m[14] - g.matD.m[14];
           func_001105E0(NODE(g.marker), &m, 0);
@@ -273,7 +273,7 @@ void func_000C9AE0(void)
       func_00110330(func_00110300(NODE(g.cups[g.cursor]), &D_001DA920, 0), 0);
       func_00110330(NODE(g.marker), 1);
       g.state = 9;
-      func_00110060(NODE(g.cups[g.cursor]), &g.saved);
+      node_copy_front_matrix(NODE(g.cups[g.cursor]), &g.saved);
       g.timer = 0.0f;
     }
     break;
@@ -292,7 +292,7 @@ void func_000C9AE0(void)
       else
       {
         g.state = 11;
-        func_00110060(NODE(g.cups[g.selected]), &g.saved);
+        node_copy_front_matrix(NODE(g.cups[g.selected]), &g.saved);
       }
     }
     break;
@@ -415,9 +415,9 @@ void func_000CA970(void) {
 #pragma optimize("y", on)
 void func_000CA9E0(void) {
  extern undefined4 D_00318D10,D_00318D14,D_00313B60,D_001D9B70,D_001E4A2C,D_001D2A10;
- int func_00110060(...),func_0012F0F0(...),func_0012F7A0(...),func_00011E30(...),func_001105E0(...);
+ int node_copy_front_matrix(...),func_0012F0F0(...),func_0012F7A0(...),func_00011E30(...),func_001105E0(...);
  __declspec(align(16)) char a[64]; __declspec(align(16)) char tail[64]; __declspec(align(16)) unsigned int v[4]; float t[3];
- func_00110060(*(int*)((char*)D_00318D10+0x2c),a);func_0012F0F0(a);
+ node_copy_front_matrix(*(int*)((char*)D_00318D10+0x2c),a);func_0012F0F0(a);
  v[0]=*(unsigned int*)((char*)D_00318D14+0x40);v[1]=*(unsigned int*)((char*)D_00318D14+0x44);v[2]=*(unsigned int*)((char*)D_00318D14+0x48);
  func_0012F7A0(v,a);
  t[2]=(*(float*)&D_001D9B70-*(float*)&D_001E4A2C)*(*(float*)&D_001D2A10);

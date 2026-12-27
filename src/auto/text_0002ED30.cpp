@@ -280,7 +280,7 @@ int func_0002F450(int entity, char *state)
   int *object_get_property(int, char *, int);
   void func_0012FCF0(float *, float);
   void vec3_rotate(float *, const float *);
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void func_0012F670(float *, const float *, const float *);
   float func_0012EA60(float *);
   void func_0012F120(float *);
@@ -364,7 +364,7 @@ int func_0002F450(int entity, char *state)
   } else if (speed.f != 0.0f) {
     // Move relative to the camera: rotate the stick direction by the camera's matrix, then
     // project it onto the ground plane.
-    func_00110060(D_00313B60, cam_mtx);
+    node_copy_front_matrix(D_00313B60, cam_mtx);
     dir[0] = stick[0];
     dir[1] = 0.0f;
     dir[2] = stick[1];
@@ -537,7 +537,7 @@ void func_0002FAB0(char *obj)
   int func_00088A50(...);
   int func_0009C1F0(...);
   int func_0006EC00(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int MatrixStore(...);
   float Cos(float);
   char name[64];
@@ -616,7 +616,7 @@ void func_0002FAB0(char *obj)
   func_00088A50(*(int *)(obj + 0x2c), 0x3f800000, 1);
   func_0009C1F0(*(int *)(obj + 0x2c), 0);
   func_0006EC00(0x40000000);
-  func_00110060(*(int *)(obj + 0x2c), data + 0x10);
+  node_copy_front_matrix(*(int *)(obj + 0x2c), data + 0x10);
   MatrixStore(data + 0x50, data + 0x10);
 }
 
@@ -760,7 +760,7 @@ bool func_000302F0(char *a, char *b)
     extern char * D_003080FC;
 
     extern float D_001D35F8;
-    void func_00110060(int, float *);
+    void node_copy_front_matrix(int, float *);
     void func_0012F7A0(float *, float *);
     char func_00069E60(float *, float *, int *, unsigned char *, int);
     float func_0012E7B0(float *, char *);
@@ -774,7 +774,7 @@ bool func_000302F0(char *a, char *b)
         if (t == 5 || t == 4 || t == 0x4f || t == 0x39)
             return false;
     }
-    func_00110060(*(int *)(a + 0x2c), m);
+    node_copy_front_matrix(*(int *)(a + 0x2c), m);
     *(int *)&v1[0] = *(int *)(a + 0xe8);
     *(int *)&v1[1] = *(int *)(a + 0xec);
     v1[2] = *(float *)(a + 0xfc) + *(float *)(a + 0xf0);

@@ -231,7 +231,7 @@ int *_func_0007A4D0(int param_1, int param_2)
     int func_00103210(...);
     void func_00103480(...);
     void func_00103960(...);
-    void func_00110060(...);
+    void node_copy_front_matrix(...);
     void func_00110420(...);
     void func_001105E0(...);
     void func_00110000(...);
@@ -250,7 +250,7 @@ int *_func_0007A4D0(int param_1, int param_2)
     int *piVar = D_002FA690;
     do {
         if (*piVar == 0) {
-            func_00110060(*(int *)(param_1 + 0x2c), local);
+            node_copy_front_matrix(*(int *)(param_1 + 0x2c), local);
             int off = i * 0x10;
             int *p = (int *)((char *)D_002FA688 + off);
             func_00110420(D_0030809C, *(int *)((char *)D_002FA688 + off));

@@ -23,7 +23,7 @@ void func_000EA520(char *p)
   void func_001105E0(int, void *, int);
   void func_00110000(int);
   void object_activate(char *);
-  void func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   void func_0012ED20(Vec3 *, void *, float);
   void func_0012E590(void *, Vec3 *);
   void func_0012FCF0(void *, float);
@@ -79,14 +79,14 @@ void func_000EA520(char *p)
     Matrix c;
     Matrix d;
     Matrix e;
-    func_00110060(*(int *)(s + 0x2c), &a);
+    node_copy_front_matrix(*(int *)(s + 0x2c), &a);
     func_0012ED20(&v, a.m[2], 1200.0f * D_001E461C);
     func_0012E590(a.m[3], &v);
     func_001105E0(*(int *)(s + 0x2c), &a, 0);
-    func_00110060(*(int *)(s + 0x2c), &b);
-    func_00110060(*(int *)(D_00324560 + 0x2c), &c);
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), &d);
-    func_00110060(*(int *)(p + 0x2c), &e);
+    node_copy_front_matrix(*(int *)(s + 0x2c), &b);
+    node_copy_front_matrix(*(int *)(D_00324560 + 0x2c), &c);
+    node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &d);
+    node_copy_front_matrix(*(int *)(p + 0x2c), &e);
     if ((float)fabs(c.m[3][0] - b.m[3][0]) < D_001D5444 && (float)fabs(c.m[3][2] - b.m[3][2]) < D_001D5444 && !D_003241E0) {
       func_0012FCF0(&a, 3.1415927f);
       func_001105E0(*(int *)(s + 0x2c), &a, 0);
@@ -102,7 +102,7 @@ void func_000EA520(char *p)
     break;
   }
   case 5: {
-    func_00110060(*(int *)(D_00324194 + 0x2c), &f);
+    node_copy_front_matrix(*(int *)(D_00324194 + 0x2c), &f);
     memset(&q, 0, sizeof(q));
     float speed = *(float *)(p + 0xf8);
     q.t = speed * 0.25f;
@@ -123,7 +123,7 @@ void func_000EA520(char *p)
       w.z = *(float *)(*(char **)(D_00307D08 + 0x10) + D_00313AD0 * 0x18);
       if (w.x != float_0_0 || w.z != float_0_0) {
         Matrix g;
-        func_00110060(D_00313B60, &g);
+        node_copy_front_matrix(D_00313B60, &g);
         w.y = 0.0f;
         func_0012F610(&w, &g);
         w.y = 0.0f;
@@ -135,7 +135,7 @@ void func_000EA520(char *p)
     } else {
       Matrix b;
       Matrix g;
-      func_00110060(*(int *)(D_00324194 + 0x2c), &b);
+      node_copy_front_matrix(*(int *)(D_00324194 + 0x2c), &b);
       MatrixStore(&g, &b);
       if (!func_000A2370(D_00324194 + 0x64))
         D_003241E8 = 0;
@@ -167,7 +167,7 @@ void func_000EA520(char *p)
     g_witch_state = 7;
     asset_list_load(D_00324194, &D_00324204);
     Matrix h;
-    func_00110060(*(int *)(p + 0x2c), &h);
+    node_copy_front_matrix(*(int *)(p + 0x2c), &h);
     struct Obj { char pad[0xe8]; Vec3 pos; };
     v.x = ((Obj *)D_00324194)->pos.x;
     v.y = ((Obj *)D_00324194)->pos.y;
@@ -207,7 +207,7 @@ void __cdecl _func_000EAD80(void)
 {
   extern int _D_00323F20[], _D_00323F24, _D_00323F28, _D_0032417C, _D_00324194, _D_00324198, g_witch_state, _D_00324560, _D_00324510, _D_003241FC, _D_00324200, _D_00324514, _D_00308158;
   extern char _D_001DC750[], _D_001DC73C[], _D_001DC72C[], _D_001DC720[], _D_001DC718[], _D_001DC70C[], _D_003244D0[], _D_001D2A30[], _D_001D5108[];
-  int find_object_by_name(...), _func_001060A0(...), _func_0009CBF0(...), asset_list_load(...), state_enter(...), _func_0009CBE0(...), object_activate(...), _func_00110060(...), object_get_property(...);
+  int find_object_by_name(...), _func_001060A0(...), _func_0009CBF0(...), asset_list_load(...), state_enter(...), _func_0009CBE0(...), object_activate(...), node_copy_front_matrix(...), object_get_property(...);
   int s, i;
   s = find_object_by_name(_D_001DC750);
   for (i = 0; i < 0x180; i++) _D_00323F20[i] = 0;
@@ -224,7 +224,7 @@ void __cdecl _func_000EAD80(void)
   _D_00324560 = _func_0009CBE0(_D_001DC70C);
   object_activate(_D_00324194);
   object_activate(_D_00324198);
-  _func_00110060(*(int *)(s + 0x2c), _D_003244D0);
+  node_copy_front_matrix(*(int *)(s + 0x2c), _D_003244D0);
   _D_00324510 = 0;
   _D_003241FC = *(int *)object_get_property(_D_00324194, _D_001D2A30, 0);
   _D_00324200 = object_get_property(_D_00324194, _D_001D5108, 0);
@@ -247,7 +247,7 @@ void witch_update(void)
   extern float D_003241D0, D_003241D4, D_003241D8;
   extern char D_003244C0, D_003241E0;
   char *func_0009C590(void *);
-  void func_00110060(int, void *);
+  void node_copy_front_matrix(int, void *);
   void func_00115170(int, int, void *);
   void func_0012F7A0(void *, void *);
   float func_00131610(float, float);
@@ -271,11 +271,11 @@ void witch_update(void)
   int *anim;
 
   witch = func_0009C590(&D_001DC750);
-  func_00110060(*(int *)(D_00307DF8 + 0x2c), &D_00323EE0);
-  func_00110060(*(int *)(witch + 0x2c), &D_00324520);
+  node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &D_00323EE0);
+  node_copy_front_matrix(*(int *)(witch + 0x2c), &D_00324520);
   func_00115170(*(int *)(witch + 0x98), D_003244CC, &bone);
   pos = bone.row[3];
-  func_00110060(*(int *)(witch + 0x2c), &world);
+  node_copy_front_matrix(*(int *)(witch + 0x2c), &world);
   func_0012F7A0(&pos, &world);
   D_0032456C = func_00131610(D_00324540, D_00324548);
   D_00324570 = func_00131610(D_00323F10 - pos.x, D_00323F18 - pos.z);
@@ -327,7 +327,7 @@ void witch_update(void)
       Vec4 *head_pos = &head.row[3];
       func_0012E5F0(&mid, head_pos, head_pos);
       func_0012ECA0(&mid, 0.5f);
-      func_00110060(*(int *)(witch + 0x2c), &m);
+      node_copy_front_matrix(*(int *)(witch + 0x2c), &m);
       MatrixStore(&D_003241A0, &m);
       func_0012F7A0(&mid, &m);
       D_003241D0 = mid.x;

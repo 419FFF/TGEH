@@ -9,7 +9,7 @@ int _func_00056C00(int,int*);
 extern int _D_001D2ACC,_D_001D3518,_D_001D3314,_D_001D2C3C,_D_001D2940;
 extern float _D_001E461C,float_0_0,float_1_0;
 extern int _D_001D2950,_D_001D34FC,_D_001D34E0,_D_001D3448,_D_0000FFFF,_D_0030809C;
-int _func_00099EB0(...),_func_00022BD0(...),_func_000A1D10(...),_func_00110420(...),_func_000F8F40(...),_func_00110480(...),_func_000A1F50(...),anim_play(...),_func_00115100(...),_func_00115170(...),_func_00110060(...),MatrixMultiplyInPlace(...),_func_00130590(...),_func_001105E0(...),_func_00110330(...),_func_00110000(...),_func_000F8FA0(...),_func_00014DB0(...);
+int _func_00099EB0(...),_func_00022BD0(...),_func_000A1D10(...),_func_00110420(...),_func_000F8F40(...),_func_00110480(...),_func_000A1F50(...),anim_play(...),_func_00115100(...),_func_00115170(...),node_copy_front_matrix(...),MatrixMultiplyInPlace(...),_func_00130590(...),_func_001105E0(...),_func_00110330(...),_func_00110000(...),_func_000F8FA0(...),_func_00014DB0(...);
 float _func_000A1EE0(...);
 int _func_000120B0(...),_func_0004F290(...),_func_00014D90(...),enemy_sense_player(...),_func_0004F1D0(...),anim_is_playing(...),_func_000473B0(...),_func_0012F120(...),_func_00068DA0(...),_func_0013E469(...),_func_00103210(...),sound_play(...),_func_0012F5B0(...),vec3_add_to(...),_func_00069540(...),_func_0012F7A0(...),_func_00069E60(...),vec3_sub(...),vec3_rotate(...),_func_0012E650(...);
 float _func_00011D40(...),_func_00022C10(...),_func_000A2310(...),_func_00012070(...),fabs_f(...);
@@ -121,7 +121,7 @@ void func_00022D70(int a, int *p)
         _func_00022C10(a, p);
         s = _func_00115100(*(int *)(a + 0x98), &_D_001D3448);
         _func_00115170(*(int *)(a + 0x98), s, m1);
-        _func_00110060(*(int *)(a + 0x2c), m2);
+        node_copy_front_matrix(*(int *)(a + 0x2c), m2);
         MatrixMultiplyInPlace(m1, m2);
         _func_00130590(m1);
         _func_001105E0(*(int *)(p[0xaf] + 0x2c), m1, 0);
@@ -196,7 +196,7 @@ void func_00022D70(int a, int *p)
         struct { int unk0; int found; char unk8[0x44]; float y; char unk50[0x30]; } hit;
         struct { char unk0[0x96c]; int count; } list;
         *(float *)&p[0xba] = *(float *)&p[0xba] - _D_001E461C * 3000.0f;
-        _func_00110060(*(int *)(a + 0x2c), m1);
+        node_copy_front_matrix(*(int *)(a + 0x2c), m1);
         m1[13] += _D_001E461C * *(float *)&p[0xba];
         _func_001105E0(*(int *)(a + 0x2c), m1, 0);
         _func_0012F5B0(move, p + 0xa8, m1);
@@ -232,7 +232,7 @@ void func_00022D70(int a, int *p)
         p[0] = 13;
         p[2] = object_get_property(a, &D_001D2C4C, 1);
         p[3] = 0;
-        _func_00110060(*(int *)(a + 0x2c), m1);
+        node_copy_front_matrix(*(int *)(a + 0x2c), m1);
         _func_00115170(*(int *)(a + 0x98), 0, m2);
         v = (int *)p[2];
         anim_play(a + 0x64, 2, v[0], v[1], v[2], 0);
@@ -315,7 +315,7 @@ void func_00023720(int ent, int *ai)
             anim_t[1] = *(float *)object_get_property(ent, &_D_001D34E0, 1);
             idx = _func_00115100(*(int *)(ent + 0x98), &_D_001D3448);
             _func_00115170(*(int *)(ent + 0x98), idx, hand_mtx);
-            _func_00110060(*(int *)(ent + 0x2c), ent_mtx);
+            node_copy_front_matrix(*(int *)(ent + 0x2c), ent_mtx);
             MatrixMultiplyInPlace(hand_mtx, ent_mtx);
             _func_00130590(hand_mtx);
             _func_001105E0(*(int *)(ai[0xaf] + 0x2c), hand_mtx, 0);

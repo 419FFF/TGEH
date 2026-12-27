@@ -7,7 +7,7 @@
 /* 11 functions from 0x00016B70 to 0x00017A18, found by Ghidra. */
 
 extern int D_00313B60;
-extern void func_00110060(void*,void*);
+extern void node_copy_front_matrix(void*,void*);
 extern int vec3_sub(void*,void*,void*);
 struct Vec3_16B70 { float x, y, z; };
 struct Vec4_16B70 { float x, y, z, w; };
@@ -96,8 +96,8 @@ void func_00016B70(void *param_1)
   float swing[2];
   Vec4_16B70 local;
 
-  func_00110060((void *)p->actor->node, &matrix);
-  func_00110060((void *)D_00313B60, &camera);
+  node_copy_front_matrix((void *)p->actor->node, &matrix);
+  node_copy_front_matrix((void *)D_00313B60, &camera);
   vec3_sub(&dir, &camera.m[12], &matrix.m[12]);
   dir.y = 0.0f;
   func_0012EA60(&dir);
@@ -253,7 +253,7 @@ int func_000172A0(int *p)
 #pragma optimize("y", on)
 void func_000172B0(int param_1) { int func_0005C5E0(...); int func_0012F120(...); int object_get_property(...); int func_0012FE20(void*,float,float,float); int func_00110330(...); int func_001105E0(...); int func_00110000(...); int func_00110550(...); int func_0010FBA0(...); int object_activate(...); extern int _D_002EB038; extern int _D_001D2BD8; extern int _D_001D2BC4; extern float _D_001D2BC0; extern int _D_002EB058; extern int _D_002EB060; extern int _D_002EB05C; extern int _D_002EB064; extern int _D_003080B0; __declspec(align(16)) float local[16]; func_0005C5E0(&_D_002EB038); func_0012F120(local); int *p=(int*)object_get_property(param_1,&_D_001D2BD8,0); ((int*)local) [12]=p[0]; ((int*)local) [13]=p[1]; ((int*)local) [14]=p[2]; float *q=(float*)object_get_property(param_1,&_D_001D2BC4,0); func_0012FE20(local,q[0] * 0.0174532942f,q[1] * 0.0174532942f,q[2] * 0.0174532942f); if (_D_002EB058) func_00110330(_D_002EB058,1); if (_D_002EB060) func_00110330(_D_002EB060,1); if (_D_002EB05C) func_00110330(_D_002EB05C,0); if (_D_002EB064) func_00110330(_D_002EB064,0); func_001105E0(*(int*)(param_1+0x2c),local,0); func_00110000(*(int*)(param_1+0x2c)); func_00110550(*(int*)(_D_003080B0+0x2c),*(int*)(param_1+0x2c),8); func_0010FBA0(*(int*)(param_1+0x2c),**(int**)(param_1+0x58)); object_activate(param_1); }
 #pragma optimize("y", on)
-void func_000173D0(int param_1) { int func_0006B5A0(int,int*); int func_00110060(int,float*); int func_00110000(int); int func_0012F7A0(int*,float*); int func_000F8F40(int); int func_0005C500(int*,int,int*,float); int func_0012F610(...); int func_001031C0(int,int*); int func_00103990(...); int func_001031A0(...); int func_00016970(...); extern int _D_001D2B50; extern int _D_00314240; extern int _D_002EB070; extern int _D_002EB078; extern int _D_002EB07C; extern int _D_002EB080; extern float g_game_time; extern float _D_001D2808; extern int _D_001D2B28; extern float _D_002EB074; extern int _D_002EB0A8; extern char _D_002EB094; extern char _D_002EB0AD; __declspec(align(16)) float m[16]; int v[4]; func_0006B5A0(param_1,&_D_001D2B50); *(char*)(_D_00314240+0x19e0)=1; _D_002EB070=param_1; func_00110060(*(int*)(param_1+0x2c),m); func_00110000(*(int*)(param_1+0x2c)); v[0]=*(int*)(param_1+0xe8); v[1]=*(int*)(param_1+0xec); v[2]=*(int*)(param_1+0xf0); func_0012F7A0(v,m); func_0005C500(&_D_002EB078,func_000F8F40(*(int*)(param_1+0x2c)),v,10000.0f); _D_002EB078=0; _D_002EB07C=0x41f00000; _D_002EB080=0x41900000; func_0012F610(&_D_002EB078,_D_00314240+0x27c0); _D_002EB074=_D_001D2808+g_game_time; _D_002EB0A8=func_001031C0(param_1,&_D_001D2B28); func_00103990(_D_002EB0A8,1); func_001031A0(_D_002EB0A8,0); _D_002EB094=0; _D_002EB0AD=1; func_00016970(&_D_002EB070); }
+void func_000173D0(int param_1) { int func_0006B5A0(int,int*); int node_copy_front_matrix(int,float*); int func_00110000(int); int func_0012F7A0(int*,float*); int func_000F8F40(int); int func_0005C500(int*,int,int*,float); int func_0012F610(...); int func_001031C0(int,int*); int func_00103990(...); int func_001031A0(...); int func_00016970(...); extern int _D_001D2B50; extern int _D_00314240; extern int _D_002EB070; extern int _D_002EB078; extern int _D_002EB07C; extern int _D_002EB080; extern float g_game_time; extern float _D_001D2808; extern int _D_001D2B28; extern float _D_002EB074; extern int _D_002EB0A8; extern char _D_002EB094; extern char _D_002EB0AD; __declspec(align(16)) float m[16]; int v[4]; func_0006B5A0(param_1,&_D_001D2B50); *(char*)(_D_00314240+0x19e0)=1; _D_002EB070=param_1; node_copy_front_matrix(*(int*)(param_1+0x2c),m); func_00110000(*(int*)(param_1+0x2c)); v[0]=*(int*)(param_1+0xe8); v[1]=*(int*)(param_1+0xec); v[2]=*(int*)(param_1+0xf0); func_0012F7A0(v,m); func_0005C500(&_D_002EB078,func_000F8F40(*(int*)(param_1+0x2c)),v,10000.0f); _D_002EB078=0; _D_002EB07C=0x41f00000; _D_002EB080=0x41900000; func_0012F610(&_D_002EB078,_D_00314240+0x27c0); _D_002EB074=_D_001D2808+g_game_time; _D_002EB0A8=func_001031C0(param_1,&_D_001D2B28); func_00103990(_D_002EB0A8,1); func_001031A0(_D_002EB0A8,0); _D_002EB094=0; _D_002EB0AD=1; func_00016970(&_D_002EB070); }
 #pragma optimize("", on)
 extern int D_002EB070;
 int func_00016B70(int *);
@@ -272,7 +272,7 @@ void func_000175B0(int param_1)
   extern char D_001D2B50, D_001D2B28;
   extern int D_00314240;
   extern char D_002EB0B0[], D_002EB0B8[], D_002EB0BC[], D_002EB0C0[], D_002EB0B4[], D_002EB0E8[], D_002EB0D4[], D_002EB0ED[];
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0012F7A0(...);
   int func_000F8F40(...);
   int func_0005C500(...);
@@ -308,7 +308,7 @@ found:
   i = i * 0x40;
   entry = (int *)(D_002EB0B0 + i);
   *entry = param_1;
-  func_00110060(*(int *)(param_1 + 0x2c), m);
+  node_copy_front_matrix(*(int *)(param_1 + 0x2c), m);
   v[0] = *(int *)(param_1 + 0xe8);
   v[1] = *(int *)(param_1 + 0xec);
   v[2] = *(int *)(param_1 + 0xf0);
@@ -500,7 +500,7 @@ void enemy_ai_update(int enemy)
   float angle_to_player(...);
   float func_00012070(...);
   int anim_is_playing(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_000124E0(...);
   int func_0007C3F0(...);
   int func_0012F120(...);
@@ -588,7 +588,7 @@ void enemy_ai_update(int enemy)
         *ai = 1;
       }
     } else {
-      func_00110060(*(int *)(enemy + 0x2c), aim_mat);
+      node_copy_front_matrix(*(int *)(enemy + 0x2c), aim_mat);
       func_000124E0(enemy, aim_mat, *(int *)ai[0xc], 0x41700000);
     }
     break;
@@ -662,7 +662,7 @@ void object_setup_combat_state(int object)
   int func_00131990(...);
   int strnicmp_ci(...);
   int heap_realloc(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   float angle_from_xz(float, float);
   extern char D_001D2C4C, D_001D2C3C, D_001D2940, D_001D2878, D_001D2C2C, D_001D2C1C, D_001D2C10, D_001D29C7, D_001D2C08, D_001D28FC;
   extern undefined4 D_002EB5B0;
@@ -701,7 +701,7 @@ void object_setup_combat_state(int object)
   else
     *(char *)(state + 0x48) = 1;
   *(int *)(state + 0x28) = 0;
-  func_00110060(*(int *)(object + 0x2c), matrix);
+  node_copy_front_matrix(*(int *)(object + 0x2c), matrix);
   *(float *)(state + 0x2c) = angle_from_xz(matrix[8], matrix[10]);
   func_00045A60(object);
   *(int *)(state + 8) = func_000A1BB0(object, &D_001D2C2C);

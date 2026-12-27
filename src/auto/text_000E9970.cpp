@@ -9,11 +9,11 @@ struct Mover { int obj; int state; float timer; float vx; float vy; int anim; };
 static __forceinline void copy_transform(int obj, char *name)
 {
   int find_object_by_name(char *);
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void func_001105E0(int, float *, int);
   __declspec(align(16)) float m[16];
   int source = *(int *)(find_object_by_name(name) + 0x2c);
-  func_00110060(source, m);
+  node_copy_front_matrix(source, m);
   func_001105E0(*(int *)(obj + 0x2c), m, 1);
 }
 
@@ -29,14 +29,14 @@ static __forceinline bool launch_when_close(void)
 {
   extern float D_00323E94, D_00323E98;
   extern int D_00323E8C, D_00323E88, D_00323EAC;
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   float Cos(float);
   float Sin(float);
   __declspec(align(16)) float m[16];
   float n[16];
   float d, speed;
-  func_00110060(*(int *)(D_00323E88 + 0x2c), m);
-  func_00110060(*(int *)(D_00323EAC + 0x2c), n);
+  node_copy_front_matrix(*(int *)(D_00323E88 + 0x2c), m);
+  node_copy_front_matrix(*(int *)(D_00323EAC + 0x2c), n);
   d = m[13] - n[13] - 50.0f;
   if (d > 0.0f && d < 100.0f) {
     D_00323E8C = 4;
@@ -56,7 +56,7 @@ static __declspec(noinline) void func_000E9970(Mover *s)
 {
   extern float D_001E461C, D_00323E94, D_00323E98;
   extern int D_00323E8C, D_00323E88, D_00323EAC;
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   float Cos(float);
   float Sin(float);
   __declspec(align(16)) float m[16];
@@ -69,8 +69,8 @@ static __declspec(noinline) void func_000E9970(Mover *s)
     return;
   case 3:
     if (s->timer > 0.1f && D_00323E8C != 4) {
-      func_00110060(*(int *)(D_00323E88 + 0x2c), m);
-      func_00110060(*(int *)(D_00323EAC + 0x2c), n);
+      node_copy_front_matrix(*(int *)(D_00323E88 + 0x2c), m);
+      node_copy_front_matrix(*(int *)(D_00323EAC + 0x2c), n);
       d = m[13] - n[13] - 50.0f;
       if (d > 0.0f && d < 100.0f) {
         D_00323E8C = 4;
@@ -96,7 +96,7 @@ static __declspec(noinline) void func_000E9AE0(int *mover)
 {
   extern float D_001E461C, D_00323ED4, D_00323E68, D_00323ECC, D_00323ED0, D_00323E6C, D_00323E74, D_00323ED8, D_00323EDC;
   extern int D_00323EAC;
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void func_001105E0(int, float *, int);
   Mover *p = (Mover *)mover;
   __declspec(align(16)) float self[16];
@@ -113,8 +113,8 @@ static __declspec(noinline) void func_000E9AE0(int *mover)
   case 2:
     p->vx += D_001E461C * 400.0f;
     p->vy -= D_001E461C * 300.0f;
-    func_00110060(*(int *)(p->obj + 0x2c), self);
-    func_00110060(*(int *)(D_00323EAC + 0x2c), target);
+    node_copy_front_matrix(*(int *)(p->obj + 0x2c), self);
+    node_copy_front_matrix(*(int *)(D_00323EAC + 0x2c), target);
     self[12] += D_00323ED4 * p->vx * D_001E461C;
     self[13] += D_001E461C * p->vy;
     self[14] += D_00323E68 * p->vx * D_001E461C;
@@ -126,8 +126,8 @@ static __declspec(noinline) void func_000E9AE0(int *mover)
     return;
   case 3:
     p->vy -= D_001E461C * 400.0f;
-    func_00110060(*(int *)(p->obj + 0x2c), self);
-    func_00110060(*(int *)(D_00323EAC + 0x2c), target);
+    node_copy_front_matrix(*(int *)(p->obj + 0x2c), self);
+    node_copy_front_matrix(*(int *)(D_00323EAC + 0x2c), target);
     self[13] += D_001E461C * p->vy;
     if (self[13] < target[13]) {
       self[13] = target[13];
@@ -138,8 +138,8 @@ static __declspec(noinline) void func_000E9AE0(int *mover)
     return;
   case 4:
     p->vy -= D_001E461C * 1000.0f;
-    func_00110060(*(int *)(p->obj + 0x2c), self);
-    func_00110060(*(int *)(D_00323EAC + 0x2c), target);
+    node_copy_front_matrix(*(int *)(p->obj + 0x2c), self);
+    node_copy_front_matrix(*(int *)(D_00323EAC + 0x2c), target);
     self[12] += D_00323ECC * p->vx * D_001E461C;
     self[13] += D_001E461C * p->vy;
     self[14] += D_00323ED0 * p->vx * D_001E461C;
@@ -169,7 +169,7 @@ void func_000E9D90(void)
   extern int D_00313AF8, D_00307D08;
   extern char D_0000FFFF, D_001DC6BC, D_001DC6C8, D_001DC6D4, D_002EEE00;
   int find_object_by_name(char *);
-  void func_00110060(int, float *);
+  void node_copy_front_matrix(int, float *);
   void func_000A1D10(int, int, int, int, float, int);
   float func_000A1EE0(int);
   void func_000A1F10(int, float);
@@ -209,7 +209,7 @@ void func_000E9D90(void)
       D_00323EB0 = 0;
       func_000BC990(D_00323E88, &D_001DC6C8);
       func_000BC990(D_00323EAC, &D_001DC6BC);
-      func_00110060(*(int *)(find_object_by_name(&D_001DC6D4) + 0x2c), pos_mtx);
+      node_copy_front_matrix(*(int *)(find_object_by_name(&D_001DC6D4) + 0x2c), pos_mtx);
       D_00323E6C = pos_mtx[12];
       D_00323E70 = pos_mtx[13];
       D_00323E74 = pos_mtx[14];
@@ -222,7 +222,7 @@ void func_000E9D90(void)
     D_00323EB0 = 0;
     copy_transform(D_00323E88, &D_001DC6C8);
     copy_transform(D_00323EAC, &D_001DC6BC);
-    func_00110060(*(int *)(find_object_by_name(&D_001DC6D4) + 0x2c), pos_mtx);
+    node_copy_front_matrix(*(int *)(find_object_by_name(&D_001DC6D4) + 0x2c), pos_mtx);
     D_00323E6C = pos_mtx[12];
     D_00323E70 = pos_mtx[13];
     D_00323E74 = pos_mtx[14];
@@ -252,7 +252,7 @@ void func_000EA0D0(int param_1)
   int func_00110300(...);
   extern char D_001DC6F4;
   int func_000120B0(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_001105E0(...);
   int func_00110000(...);
   extern int g_witch_state;
@@ -270,7 +270,7 @@ void func_000EA0D0(int param_1)
   object_activate(D_00324198);
   func_00110330(func_00110300(*(int *)(D_00324194 + 0x2c), &D_001DC6F4, 0x18), 1);
   func_000120B0(param_1 + 0x150, 0xbf800000, 0, 1);
-  func_00110060(*(int *)(param_1 + 0x2c), m);
+  node_copy_front_matrix(*(int *)(param_1 + 0x2c), m);
   func_001105E0(*(int *)(D_00324194 + 0x2c), m, 0);
   func_00110000(*(int *)(D_00324194 + 0x2c));
   g_witch_state = 6;
@@ -284,7 +284,7 @@ void func_000EA1C0(int param_1)
   extern int g_player, D_00324194, D_00324198, g_witch_state, D_003241F8;
   extern char D_001DC6F4, D_001DC6E8, D_003241E8;
   int func_0003F820(...), object_activate(...), func_0009D280(...), func_00110300(...), func_00110330(...);
-  int func_00110060(...), func_0012F7A0(...), func_001105E0(...), func_00110000(...), sound_find(...), sound_play(...);
+  int node_copy_front_matrix(...), func_0012F7A0(...), func_001105E0(...), func_00110000(...), sound_find(...), sound_play(...);
   int *state;
   int sound;
   __declspec(align(16)) float m[16];
@@ -299,7 +299,7 @@ void func_000EA1C0(int param_1)
   func_00110330(*(int *)(g_player + 0x2c), 0);
   func_00110330(*(int *)(D_00324194 + 0x2c), 1);
   func_00110330(*(int *)(D_00324198 + 0x2c), 0);
-  func_00110060(*(int *)(g_player + 0x2c), m);
+  node_copy_front_matrix(*(int *)(g_player + 0x2c), m);
   v[0] = *(float *)(g_player + 0xe8);
   v[1] = *(float *)(g_player + 0xec);
   v[2] = *(float *)(g_player + 0xf0);
@@ -321,13 +321,13 @@ void func_000EA330(int param_1)
 {
   extern int g_player,D_00324194,D_00324514,D_00323F20,g_witch_state;
   extern char D_001D2AF8,D_003244D0;
-  int func_00110330(...),object_activate(...),func_0009D280(...),func_00012040(...),object_get_property(...),func_00110060(...);
+  int func_00110330(...),object_activate(...),func_0009D280(...),func_00012040(...),object_get_property(...),node_copy_front_matrix(...);
   **(int **)(g_player+0x110)=2;
   func_00110330(*(int*)(D_00324194+0x2c),0); func_00110330(*(int*)(g_player+0x2c),1);
   object_activate(D_00324194); func_0009D280(g_player);
   D_00323F20=1; func_00012040(param_1,D_00324514); func_00012040(D_00324194,D_00324514);
   g_witch_state=0; int *p=(int*)object_get_property(param_1,&D_001D2AF8,0); *p=0x3f800000;
-  func_00110060(*(int*)(param_1+0x2c),&D_003244D0);
+  node_copy_front_matrix(*(int*)(param_1+0x2c),&D_003244D0);
 }
 
 extern float D_00324570, D_0032456C, D_001D8FB4, D_001D2868, float_0_0, D_001D2BB4, D_001DADAC, D_001D715C, D_001E461C, D_00324568;

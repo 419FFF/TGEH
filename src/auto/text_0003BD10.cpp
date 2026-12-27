@@ -16,7 +16,7 @@ void func_0003BD10(int actor, int self)
   float func_0012E940(...);
   float func_0012EA60(...);
   int func_001100D0(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   int func_0006B640(...);
   int *func_0009C7A0(...);
   extern char D_001D4650;
@@ -46,7 +46,7 @@ void func_0003BD10(int actor, int self)
   dir[1] = 0.0f;
   func_0012EA60(dir);
   func_001100D0(**(int **)(self + 0x324), self + 0x330);
-  func_00110060(**(int **)(self + 0x324), &mtx);
+  node_copy_front_matrix(**(int **)(self + 0x324), &mtx);
   func_0012E6D0(self + 0x370, (char *)&mtx + 0x30, *(int *)(path + 4));
   func_0006B640(self + 0x10, dir);
   *(float *)(self + 0x314) = 0.0f;

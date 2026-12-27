@@ -125,7 +125,7 @@ void func_0003CB30(int param_1, int *param_2)
   int func_0006D7A0(...), find_object_by_name(...), func_00012D60(...);
   float func_000A1EE0(...);
   int *func_0009C7A0(...);
-  int func_00110060(...), func_0012F610(...);
+  int node_copy_front_matrix(...), func_0012F610(...);
   void func_0002E300(void);
   __declspec(align(16)) int d[0x58];
   __declspec(align(16)) char buf[64];
@@ -147,7 +147,7 @@ void func_0003CB30(int param_1, int *param_2)
     D_002EB03C = D_002EE8C0 * *(float *)v;
     v = func_0009C7A0(D_00307DF8, &D_001D2B30, 0);
     D_002EB040 = D_002EE8C0 * *(float *)v;
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), buf);
+    node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), buf);
     func_0012F610(&D_002EB038, buf);
     *param_2 = 0x3e;
   }

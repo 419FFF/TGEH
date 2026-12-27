@@ -8,7 +8,7 @@
     extern CamTrack_000A0780 *D_00307D08;
     extern int D_00313B4C;
     extern unsigned char func_0009F820();
-    extern int func_00083200(int), func_0009F990(), func_00110060(int, void *), MatrixStore(void *, void *), func_00063090(void *);
+    extern int func_00083200(int), func_0009F990(), node_copy_front_matrix(int, void *), MatrixStore(void *, void *), func_00063090(void *);
     extern int func_0009F890(float, float, void *), func_0012ECA0(void *, float), func_0012F7A0(void *, void *), func_000A05D0(bool);
 #if FRAME == 0
     __declspec(align(16)) float m[16];
@@ -154,7 +154,7 @@
         func_0009F990();
         return;
     }
-    func_00110060(D_00313B60, m);
+    node_copy_front_matrix(D_00313B60, m);
     MatrixStore(basis, m);
 #if MOVE != 5
     origin[3] = 1.0f;

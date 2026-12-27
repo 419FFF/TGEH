@@ -2,7 +2,7 @@
 #include "common.h"
 
 extern unsigned int D_003268B0;
-extern void _func_00110060(void *, void *);
+extern void node_copy_front_matrix(void *, void *);
 extern void _func_0012F730(void *, void *, void *);
 extern float _func_0012E870(void *, int);
 extern void _func_00117100(void);
@@ -323,7 +323,7 @@ void _func_0005BEF0(int param_1, int param_2, int param_3, float param_4)
     float m[16];
     unsigned int *p;
     if (*(unsigned char *)(param_2 + 0x22) == D_003268B0 && !(*(unsigned char *)(param_2 + 0x20) & 1)) {
-        _func_00110060((void *)param_2, m);
+        node_copy_front_matrix((void *)param_2, m);
         _func_0012F730(v, (void *)param_2, m);
         float radius = param_4 + *(float *)(param_2 + 0xd8);
         if (_func_0012E870(v, param_3) <= radius * radius) {

@@ -124,7 +124,7 @@ __forceinline void spin_set(SpinVec *to, float x, float y, float z) { to->x = x;
 
 void func_00037780(SpinObject *hero, SpinState *state)
 {
-    void func_00110060(int, SpinMatrix *);
+    void node_copy_front_matrix(int, SpinMatrix *);
     void func_0012F7A0(void *, SpinMatrix *);
     void func_0002ED30(char *, void *, void *, float, float, int);
     void func_0002F450(SpinObject *, SpinState *);
@@ -168,7 +168,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
     SpinPoint origin, points[2];
     SpinPoint &b = points[0], &a = points[1];
 
-    func_00110060(hero->frame, &world);
+    node_copy_front_matrix(hero->frame, &world);
     switch (state->step) {
     case 6: {
         if (!state->dizzy && !state->stopping) {
@@ -406,7 +406,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
         if (state->time < 0.2f) {
             if (state->targetPos) {
                 SpinMatrix m;
-                func_00110060((int)state->targetPos, &m);
+                node_copy_front_matrix((int)state->targetPos, &m);
                 spin_point(&b, state->targetPos);
                 func_0012F7A0(&b, &m);
                 spin_point(&a, &hero->center);
@@ -428,7 +428,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
                 }
             } else if (state->target) {
                 SpinMatrix m;
-                func_00110060(state->target->frame, &m);
+                node_copy_front_matrix(state->target->frame, &m);
                 spin_point(&a, &state->target->center);
                 func_0012F7A0(&a, &m);
                 spin_point(&b, &hero->center);

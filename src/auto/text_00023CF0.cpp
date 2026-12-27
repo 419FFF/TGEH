@@ -81,7 +81,7 @@ extern "C" void _ReadWriteBarrier();
 #pragma optimize("y", on)
 void func_00023F00(int param_1)
 {
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   float func_0012E870(...);
   float func_0012EA60(...);
   float func_0012E7B0(...);
@@ -153,15 +153,15 @@ void func_00023F00(int param_1)
   Matrix playerMatrix;
   Matrix mat;
 
-  func_00110060(*(int *)(D_00307DF8 + 0x2c), &playerMatrix);
+  node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &playerMatrix);
   for (i = 0; i < 4; i++) {
     if (state->objs[i]) {
       Matrix other;
-      func_00110060(*(int *)(state->objs[i] + 0x2c), &other);
+      node_copy_front_matrix(*(int *)(state->objs[i] + 0x2c), &other);
       func_0012E870(playerMatrix.m[3], other.m[3]);
     }
   }
-  func_00110060(self->node, &mat);
+  node_copy_front_matrix(self->node, &mat);
 
   {
   Vec4 vecs[2];
@@ -261,7 +261,7 @@ void func_00023F00(int param_1)
     if (!func_000A1F50(state->anim)) {
       state->state = 0;
       state->reverse = !state->reverse;
-      func_00110060(self->node, &mat);
+      node_copy_front_matrix(self->node, &mat);
       func_0012ECA0(mat.m[0], -1.0f);
       func_0012ECA0(mat.m[2], -1.0f);
       func_001105E0(self->node, &mat, 1);
@@ -281,8 +281,8 @@ void func_00023F00(int param_1)
       Vec4 vecs[2];
       Vec4 &dir = vecs[0];
       Vec4 &offset = vecs[1];
-      func_00110060(self->node, &mine);
-      func_00110060(obj->node, &theirs);
+      node_copy_front_matrix(self->node, &mine);
+      node_copy_front_matrix(obj->node, &theirs);
       offset.x = self->position.x;
       offset.y = self->position.y;
       offset.z = self->position.z;
@@ -455,7 +455,7 @@ void _func_00024620(int param_1)
   int func_00045A60(...);
   int func_000A1BB0(...);
   int func_00131990(...);
-  int func_00110060(...);
+  int node_copy_front_matrix(...);
   float angle_from_xz(float, float);
   int func_0012F7A0(...);
   float func_0012E870(...);
@@ -513,7 +513,7 @@ void _func_00024620(int param_1)
   {
     state->unk270 = 3.0f;
   }
-  func_00110060(obj->node, &node_matrix);
+  node_copy_front_matrix(obj->node, &node_matrix);
   state->up.x = 0.0f;
   state->up.y = 1.0f;
   state->up.z = 0.0f;
