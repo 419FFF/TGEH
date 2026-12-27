@@ -244,7 +244,7 @@ void func_0001B4F0(int p, int flag)
     }
 }
 
-void _func_0001B520(int param_1, int param_2, int param_3)
+void _func_0001B520(int actor, int kind, int state)
 {
     extern undefined D_001D2E68;
     extern int g_objects[];
@@ -267,23 +267,25 @@ void _func_0001B520(int param_1, int param_2, int param_3)
     float b[4];
     __declspec(align(16)) float mtx[4][4];
 
-    if ((!(*(unsigned char *)(param_1 + 0x112) & 1) || param_3 == 4 || param_3 == 5) &&
-        *(short *)(param_1 + 0x110) == 0) {
-        if (param_2 == 1) {
-            float *value = func_0009C7A0(param_1, &D_001D2E68, 0);
+    /* Starts an alert on actor: wakes the actor's linked objects, marks the player
+       as hit when the actor is close enough, and runs the actor's extra update. */
+    if ((!(*(unsigned char *)(actor + 0x112) & 1) || state == 4 || state == 5) &&
+        *(short *)(actor + 0x110) == 0) {
+        if (kind == 1) {
+            float *value = func_0009C7A0(actor, &D_001D2E68, 0);
             if (value != 0 && *value > 1.0f)
                 return;
         }
         func_000ECB20(0, 60.0f, 0.2f);
-        *(short *)(param_1 + 0x110) = 1;
-        *(char *)(param_1 + 0x14) = 0;
-        for (i = 0; i < *(unsigned int *)(param_1 + 0x128); i++) {
-            if (((short *)(param_1 + 0x12c))[i] != -1)
-                func_00028AE0(g_objects[((short *)(param_1 + 0x12c))[i]]);
+        *(short *)(actor + 0x110) = 1;
+        *(char *)(actor + 0x14) = 0;
+        for (i = 0; i < *(unsigned int *)(actor + 0x128); i++) {
+            if (((short *)(actor + 0x12c))[i] != -1)
+                func_00028AE0(g_objects[((short *)(actor + 0x12c))[i]]);
         }
-        for (i = 0; i < *(unsigned int *)(param_1 + 0x140); i++) {
-            if (((short *)(param_1 + 0x144))[i] != -1) {
-                int obj = g_objects[((short *)(param_1 + 0x144))[i]];
+        for (i = 0; i < *(unsigned int *)(actor + 0x140); i++) {
+            if (((short *)(actor + 0x144))[i] != -1) {
+                int obj = g_objects[((short *)(actor + 0x144))[i]];
                 func_0009D280(obj);
                 func_000120B0(obj + 0x150, 0.5f, 0, 0);
                 *(char *)(obj + 0x14) = 0;
@@ -305,20 +307,20 @@ void _func_0001B520(int param_1, int param_2, int param_3)
                 if (func_0012E870(a, b) <= radius * radius) {
                     memset((void *)(D_00307DF8 + 0x150), 0, 44);
                     *(char *)(D_00307DF8 + 0x174) = 1;
-                    *(int *)(D_00307DF8 + 0x160) = param_1;
+                    *(int *)(D_00307DF8 + 0x160) = actor;
                     *(int *)(D_00307DF8 + 0x178) = 1;
                 }
             }
         }
-        char *name = *(char **)(param_1 + 0xc);
+        char *name = *(char **)(actor + 0xc);
         if (name != 0 && name[0] == 'h' && name[1] == 'y' && name[2] == 'd' &&
             name[3] == 'r' && name[4] == 'a') {
-            func_00110060(*(int *)(param_1 + 0x2c), mtx);
+            func_00110060(*(int *)(actor + 0x2c), mtx);
             func_0008F900(mtx[3]);
         }
-        func_0001AF40(param_1);
+        func_0001AF40(actor);
         if (func_000B5650(0xe)) {
-            func_000B8120(param_1);
+            func_000B8120(actor);
         }
     }
 }
