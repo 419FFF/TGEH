@@ -16,7 +16,7 @@ void func_000C6D70(void)
   extern float D_00315C94, D_00314FE4, D_00314F04, D_00314F0C, D_00314F10, D_0031601C;
   extern float D_00314FCC, D_00314FD0, D_00314FD4, D_00314FD8, D_00314FDC, D_00314FE0, D_00314FB8;
   extern float D_00314F80, D_00314F84, D_00314F88, D_00314F60, D_00314F64, D_00314F68;
-  extern StageModel *D_00316058[16];
+  extern StageModel *plasma_objs[16];
   extern StageShot D_00315710[10];
   extern int D_00314F00, D_00314F08, D_00315998, D_00315F88, D_00315F90, D_00315F80, D_00313AA8;
   extern StageAnimSet *D_00307D08;
@@ -62,7 +62,7 @@ void func_000C6D70(void)
     D_00315C94 = 1.0f;
   D_00314FE4 -= 75.0f;
   for (i = 0; i < 16; i++) {
-    StageFrame *f = D_00316058[i]->frames;
+    StageFrame *f = plasma_objs[i]->frames;
     for (j = 0; j < 12; j++) {
       if (!(j & 1))
         f[j].frame += 2;

@@ -16,7 +16,7 @@ void plasma_init(void)
   extern char plasma_inited;
   extern char D_001D9C38[];
   extern char D_001D9C28;
-  extern int D_00316058[];
+  extern int plasma_objs[];
   extern PlasmaSource D_00315190[];
   int func_0011E840(...);
   int func_00110480(...);
@@ -31,14 +31,14 @@ void plasma_init(void)
     desc[0x39] = 12;
     memcpy(desc, D_001D9C38, 25);
     for (j = 0; j < 16; j++) {
-      D_00316058[j] = func_0011E840(&D_001D9C28, desc);
-      *(int *)(D_00316058[j] + 0xf4) = 2;
-      *(int *)(D_00316058[j] + 0xf8) = 2;
-      *(int *)(D_00316058[j] + 0x11c) = 1;
-      *(int *)(D_00316058[j] + 0x120) = 1;
-      *(int *)(D_00316058[j] + 0x10c) = 3;
-      func_00110480(D_00315190[j].obj[11], D_00316058[j], 8);
-      v = *(PlasmaVertex **)(D_00316058[j] + 0x14c);
+      plasma_objs[j] = func_0011E840(&D_001D9C28, desc);
+      *(int *)(plasma_objs[j] + 0xf4) = 2;
+      *(int *)(plasma_objs[j] + 0xf8) = 2;
+      *(int *)(plasma_objs[j] + 0x11c) = 1;
+      *(int *)(plasma_objs[j] + 0x120) = 1;
+      *(int *)(plasma_objs[j] + 0x10c) = 3;
+      func_00110480(D_00315190[j].obj[11], plasma_objs[j], 8);
+      v = *(PlasmaVertex **)(plasma_objs[j] + 0x14c);
       for (i = 0; i < 12; i++, v++) {
         float k;
         v->x = 0.0f;
@@ -63,11 +63,11 @@ void plasma_init(void)
 
 void func_000C3760(char param_1)
 {
-  extern int D_00316058[];
+  extern int plasma_objs[];
   int j;
   for (j = 0; j < 16; j++) {
     int i;
-    PlasmaVertex *v = *(PlasmaVertex **)(D_00316058[j] + 0x14c);
+    PlasmaVertex *v = *(PlasmaVertex **)(plasma_objs[j] + 0x14c);
     for (i = 0; i < 12; i++, v++) {
       float k = i * 0.0833333358f;
       if (param_1) {
@@ -90,13 +90,13 @@ void func_000C3760(char param_1)
 void func_000C3830(void)
 {
   extern char plasma_inited;
-  extern int *D_00316058[];
+  extern int *plasma_objs[];
   int func_00110420(...);
   int func_00110760(...);
   int **pp;
 
   if (plasma_inited) {
-    pp = D_00316058;
+    pp = plasma_objs;
     do {
       if (((int *volatile *)*pp)[11] != 0) {
         func_00110420(*pp, *((int *volatile *)*pp)[11]);
