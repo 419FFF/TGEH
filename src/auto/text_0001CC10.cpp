@@ -13,6 +13,8 @@ struct Config1CE80 { union { double align; char bytes[244]; }; };
 
 extern "C" void* __cdecl memset(void*,int,unsigned);
 #pragma optimize("y", on)
+/* Reads an object's emitter settings from its property table (time, scale, two vectors, the
+   colour and the lifetime fields) into a Params block and starts it on the object's emitter. */
 void func_0001CC10(char *obj)
 {
   struct Vec { float x, y, z; };
