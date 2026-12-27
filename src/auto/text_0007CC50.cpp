@@ -192,6 +192,8 @@ static void func_0007CFE0(const void *obj, int flag, float scale, float color)
   }
 }
 
+/* Draws the player's ground marker effect: a centre quad and two expanding coloured rings
+   (a yellow pair after the first pulse). Timers are kept in the D_002FAC8x globals. */
 void _func_0007D1F0(void)
 {
   extern int g_player;
@@ -200,9 +202,9 @@ void _func_0007D1F0(void)
   struct __declspec(align(16)) Matrix { float m[4][4]; };
   struct __declspec(align(16)) Color { float r, g, b, a; };
   struct Light { unsigned int z[22]; };
-  Color c;
-  Matrix m;
-  Light l;
+  Color color;
+  Matrix xform;
+  Light light;
 
   if (D_002FAC8C != 0) {
     if (D_002FAC88 < 0.0f) {
@@ -216,37 +218,37 @@ void _func_0007D1F0(void)
       D_002FAC90 = 1;
       D_002FAC84 = 0.0f;
     }
-    func_00110060(*(int *)(g_player + 0x2c), &m);
-    m.m[3][0] += *(float *)(g_player + 0x40);
-    m.m[3][1] += D_001E3F64 + *(float *)(g_player + 0x44);
-    m.m[3][2] += *(float *)(g_player + 0x48);
-    m.m[3][0] += D_001E3F60 * m.m[2][0];
-    m.m[3][1] += D_001E3F60 * m.m[2][1];
-    m.m[3][2] += D_001E3F60 * m.m[2][2];
-    l.z[0] = 0; l.z[1] = 0; l.z[2] = 0; l.z[6] = 0; l.z[10] = 4; l.z[11] = 5; l.z[12] = 0; l.z[18] = 0; l.z[17] = 1; l.z[19] = 1;
-    func_00133F30(&l);
-    func_001364D0(&m);
+    func_00110060(*(int *)(g_player + 0x2c), &xform);
+    xform.m[3][0] += *(float *)(g_player + 0x40);
+    xform.m[3][1] += D_001E3F64 + *(float *)(g_player + 0x44);
+    xform.m[3][2] += *(float *)(g_player + 0x48);
+    xform.m[3][0] += D_001E3F60 * xform.m[2][0];
+    xform.m[3][1] += D_001E3F60 * xform.m[2][1];
+    xform.m[3][2] += D_001E3F60 * xform.m[2][2];
+    light.z[0] = 0; light.z[1] = 0; light.z[2] = 0; light.z[6] = 0; light.z[10] = 4; light.z[11] = 5; light.z[12] = 0; light.z[18] = 0; light.z[17] = 1; light.z[19] = 1;
+    func_00133F30(&light);
+    func_001364D0(&xform);
     func_001383B0();
-    c.r = 1.0f; c.g = 1.0f; c.b = 1.0f; c.a = 1.0f;
+    color.r = 1.0f; color.g = 1.0f; color.b = 1.0f; color.a = 1.0f;
     func_001378E0(3, 3);
-    func_0007CFE0((int *)&c, 0, D_001E3F5C * D_001D2804, 0.0f);
+    func_0007CFE0((int *)&color, 0, D_001E3F5C * D_001D2804, 0.0f);
     end_vertex_batch();
-    c.r = 1.0f; c.g = 0.0f; c.b = 0.0f; c.a = 1.0f;
+    color.r = 1.0f; color.g = 0.0f; color.b = 0.0f; color.a = 1.0f;
     func_001378E0(3, 3);
-    func_0007CFE0((int *)&c, 1, D_001E3F5C * D_002FAC80 * D_001D35F8, 4.0f);
+    func_0007CFE0((int *)&color, 1, D_001E3F5C * D_002FAC80 * D_001D35F8, 4.0f);
     end_vertex_batch();
     func_001378E0(3, 3);
-    func_0007CFE0((int *)&c, 1, D_001E3F5C * D_002FAC80 * D_001D35F8, -4.0f);
+    func_0007CFE0((int *)&color, 1, D_001E3F5C * D_002FAC80 * D_001D35F8, -4.0f);
     end_vertex_batch();
     if (D_002FAC90 != 0) {
       D_002FAC84 = D_002FAC84 + 1.0f / 60.0f;
       if (D_002FAC84 > 2.5f) D_002FAC84 = 2.5f;
-      c.r = 1.0f; c.g = 1.0f; c.b = 0.0f; c.a = 1.0f;
+      color.r = 1.0f; color.g = 1.0f; color.b = 0.0f; color.a = 1.0f;
       func_001378E0(3, 3);
-      func_0007CFE0((int *)&c, 1, D_001E3F5C * D_002FAC84 * D_001D35F8, 8.0f);
+      func_0007CFE0((int *)&color, 1, D_001E3F5C * D_002FAC84 * D_001D35F8, 8.0f);
       end_vertex_batch();
       func_001378E0(3, 3);
-      func_0007CFE0((int *)&c, 1, D_001E3F5C * D_002FAC84 * D_001D35F8, -8.0f);
+      func_0007CFE0((int *)&color, 1, D_001E3F5C * D_002FAC84 * D_001D35F8, -8.0f);
       end_vertex_batch();
     }
   }
