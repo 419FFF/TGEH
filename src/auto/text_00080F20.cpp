@@ -128,7 +128,10 @@ char func_00081290(void) {
     return D_002FBAFD;
 }
 
-void build_small_random_mesh(int *param_1, int param_2)
+/* Allocates a mesh into *mesh_out, the smaller sibling of build_random_mesh: fills its vertex
+   buffers with random positions (a 10-vertex and a 25-vertex strip), sets the corner and
+   colour blocks, then sets up the render state of render_state. */
+void build_small_random_mesh(int *mesh_out, int render_state)
 {
   int mesh_alloc(...);
   float func_00131760(void);
@@ -146,54 +149,54 @@ void build_small_random_mesh(int *param_1, int param_2)
   int func_0011CF30(...);
   int func_0011CFC0(...);
   int func_0011CF90(...);
-  int *puVar1;
-  int iVar2;
-  unsigned int uVar3;
-  double lVar4;
+  int *src;
+  int handle;
+  unsigned int off;
+  double rnd;
 
-  iVar2 = mesh_alloc(10,0x19,1,4,1);
-  *param_1 = iVar2;
-  uVar3 = 0;
+  handle = mesh_alloc(10, 0x19, 1, 4, 1);
+  *mesh_out = handle;
+  off = 0;
   do {
-    *(int *)(uVar3 + *(int *)(*param_1 + 4)) = 0;
-    lVar4 = func_00131760();
-    *(float *)(*(int *)(*param_1 + 4) + 4 + uVar3) = (float)(lVar4 * D_001D411C);
-    *(int *)(*(int *)(*param_1 + 4) + 8 + uVar3) = 0;
-    uVar3 = uVar3 + 0xc;
-  } while (uVar3 < 0x78);
-  uVar3 = 0;
+    *(int *)(off + *(int *)(*mesh_out + 4)) = 0;
+    rnd = func_00131760();
+    *(float *)(*(int *)(*mesh_out + 4) + 4 + off) = (float)(rnd * D_001D411C);
+    *(int *)(*(int *)(*mesh_out + 4) + 8 + off) = 0;
+    off = off + 0xc;
+  } while (off < 0x78);
+  off = 0;
   do {
-    lVar4 = func_00131760();
-    *(float *)(uVar3 + *(int *)(*param_1 + 0xc)) = (float)(lVar4 * D_001D3E00 - D_001D2C00);
-    *(int *)(*(int *)(*param_1 + 0xc) + 4 + uVar3) = 0x3f800000;
-    lVar4 = func_00131760();
-    uVar3 = uVar3 + 0xc;
-    *(float *)(*(int *)(*param_1 + 0xc) + -4 + uVar3) = (float)(lVar4 * D_001D3E00 - D_001D2C00);
-  } while (uVar3 < 300);
-  **(float **)(*param_1 + 0x14) = float_1_0 - func_00131760() * D_001D28C0;
-  *(float *)(*(int *)(*param_1 + 0x14) + 4) = float_1_0 - func_00131760() * D_001D2C00;
-  *(int *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3f000000;
-  uVar3 = 0;
+    rnd = func_00131760();
+    *(float *)(off + *(int *)(*mesh_out + 0xc)) = (float)(rnd * D_001D3E00 - D_001D2C00);
+    *(int *)(*(int *)(*mesh_out + 0xc) + 4 + off) = 0x3f800000;
+    rnd = func_00131760();
+    off = off + 0xc;
+    *(float *)(*(int *)(*mesh_out + 0xc) + -4 + off) = (float)(rnd * D_001D3E00 - D_001D2C00);
+  } while (off < 300);
+  **(float **)(*mesh_out + 0x14) = float_1_0 - func_00131760() * D_001D28C0;
+  *(float *)(*(int *)(*mesh_out + 0x14) + 4) = float_1_0 - func_00131760() * D_001D2C00;
+  *(int *)(*(int *)(*mesh_out + 0x14) + 8) = 0x3f800000;
+  *(int *)(*(int *)(*mesh_out + 0x14) + 0xc) = 0x3f000000;
+  off = 0;
   do {
-    *(float *)(uVar3 + *(int *)(*param_1 + 0x1c)) = (func_00131760() + float_1_0) * D_001D2A14;
-    puVar1 = (int *)(*(int *)(*param_1 + 0x1c) + uVar3);
-    iVar2 = *(int *)(*param_1 + 0x1c) + uVar3;
-    uVar3 = uVar3 + 8;
-    *(int *)(iVar2 + 4) = *puVar1;
-  } while (uVar3 < 0x20);
-  **(int **)(*param_1 + 0x24) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(param_2);
-  func_0011CE10(param_2,0);
-  func_0011CE20(param_2,0);
-  func_0011CE30(param_2,0x43e10000,0x43fa0000);
-  func_0011CE50(param_2,0,0,0,0xbeb33333);
-  func_0011CF30(param_2,0x42480000,0x42480000);
-  func_0011CFC0(param_2,0x42700000);
-  func_0011CF90(param_2,0,0,0xc4bb8000,0);
+    *(float *)(off + *(int *)(*mesh_out + 0x1c)) = (func_00131760() + float_1_0) * D_001D2A14;
+    src = (int *)(*(int *)(*mesh_out + 0x1c) + off);
+    handle = *(int *)(*mesh_out + 0x1c) + off;
+    off = off + 8;
+    *(int *)(handle + 4) = *src;
+  } while (off < 0x20);
+  **(int **)(*mesh_out + 0x24) = 0;
+  *(int *)(*(int *)(*mesh_out + 0x24) + 4) = 0;
+  *(int *)(*(int *)(*mesh_out + 0x24) + 8) = 0x3f800000;
+  *(int *)(*(int *)(*mesh_out + 0x24) + 0xc) = 0x3f800000;
+  func_0011CDF0(render_state);
+  func_0011CE10(render_state, 0);
+  func_0011CE20(render_state, 0);
+  func_0011CE30(render_state, 0x43e10000, 0x43fa0000);
+  func_0011CE50(render_state, 0, 0, 0, 0xbeb33333);
+  func_0011CF30(render_state, 0x42480000, 0x42480000);
+  func_0011CFC0(render_state, 0x42700000);
+  func_0011CF90(render_state, 0, 0, 0xc4bb8000, 0);
 }
 
 void func_00081460(undefined4 param_1, int param_2)
