@@ -42,7 +42,7 @@ static __forceinline int attach_model_child(char* obj, CfgChild* c)
   return *(int*)(obj + 0x2c);
 }
 CfgFile* func_0011BDD0(unsigned int, int);
-int func_001053E0(int, char*);
+int string_pool_add(int, char*);
 int func_0013F2E9(char*, void*);
 int func_00116A90(int, int, int);
 int stricmp_ci(char*, char*);
@@ -94,7 +94,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
   desc.key = b;
   desc.file = f;
   desc.parent = (CfgChild*)d;
-  desc.name = func_001053E0(D_00307D18, path);
+  desc.name = string_pool_add(D_00307D18, path);
   desc.f15 = 0;
   desc.type = (char)(int)*(float*)object_get_property(&desc, &D_001D74D4, 0);
   char special = 0;
@@ -138,7 +138,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
             }
             if (k < ((CfgChild*)d)->n) break;
           }
-          ((CfgVal*)desc.rest[0])[out].v[0] = func_001053E0(D_00307D18, (char*)f->e[j].v[0]);
+          ((CfgVal*)desc.rest[0])[out].v[0] = string_pool_add(D_00307D18, (char*)f->e[j].v[0]);
           break;
         case 2:
           ((CfgVal*)desc.rest[0])[out].v[0] = f->e[j].v[0];

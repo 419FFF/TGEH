@@ -44,7 +44,7 @@ void func_000EC3C0(int param_1,int *param_2)
 extern "C" unsigned int strlen(const char *);
 void func_000EC400(int *out, char **in)
 {
-  int func_001053E0(...);
+  int string_pool_add(...);
   extern int D_00324588;
   int i;
   char *name = *in;
@@ -53,7 +53,7 @@ void func_000EC400(int *out, char **in)
     if ((*in)[i] == ':' || (*in)[i] == '/' || (*in)[i] == '\\')
       name = &(*in)[i + 1];
   }
-  *out = func_001053E0(D_00324588, name);
+  *out = string_pool_add(D_00324588, name);
 }
 
 void func_000EC470(int param_1,int *param_2)
@@ -129,11 +129,11 @@ char *func_000EC600(int param_1)
 
 void func_000EC640(undefined4 *param_1, undefined4 *param_2)
 {
-  int func_001053E0(...);
+  int string_pool_add(...);
   extern undefined4 D_00324588;
   undefined4 uVar1;
   
-  uVar1 = func_001053E0(D_00324588,*param_2);
+  uVar1 = string_pool_add(D_00324588,*param_2);
   *param_1 = uVar1;
   return;
 }
@@ -189,7 +189,7 @@ void func_000EC7F0(int param)
   int func_0012EE00(...);
   char buf[16];
   char *func_0013E600(char *, const char *);
-  int func_001053E0(...);
+  int string_pool_add(...);
   char buf2[16];
   char all[192];
   char *part3 = all;
@@ -216,8 +216,8 @@ void func_000EC7F0(int param)
   if (p) {
     *p = 0;
   }
-  *(int *)(param + 0x54) = func_001053E0(D_00324588, part2);
-  *(int *)(param + 0x5c) = func_001053E0(D_00324588, part3);
+  *(int *)(param + 0x54) = string_pool_add(D_00324588, part2);
+  *(int *)(param + 0x5c) = string_pool_add(D_00324588, part3);
 }
 
 void func_000EC970(void)

@@ -22,7 +22,7 @@ int _func_0011BF40(const char*,int);
 int _func_0011BDD0(int,int);
 int _func_00116A90(int,int,int);
 int _func_0013E600(char*,const char*);
-int _func_001053E0(int,char*);
+int string_pool_add(int,char*);
 int _func_0010F750(const char*,int,int);
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
@@ -376,7 +376,7 @@ void __cdecl _func_000EBB10(char *name, Loaded_000EBB10 *out)
     if (dot)
         *dot = 0;
     if (out->set)
-        out->set->unkC = _func_001053E0(_D_00307D18, base);
+        out->set->unkC = string_pool_add(_D_00307D18, base);
     if (!out->root) {
         if (scene->count > 1)
             out->root = (Node_000EBB10 *)_func_0010F750("root", _D_00326110, 0xe0);
@@ -534,21 +534,21 @@ undefined4* func_000EC230(int* p) {
 }
 void func_000EC260(int param_1, undefined4 *param_2)
 {
-  int func_001053E0(...);
+  int string_pool_add(...);
   extern undefined4 D_00324588;
   undefined4 uVar1;
   
-  uVar1 = func_001053E0(D_00324588,*param_2);
+  uVar1 = string_pool_add(D_00324588,*param_2);
   *(undefined4 *)(param_1 + 4) = uVar1;
   return;
 }
 
 void func_000EC280(int param_1, undefined4 *param_2)
 {
-  int func_001053E0(...);
+  int string_pool_add(...);
   extern undefined4 D_00324588;
-  *(undefined4 *)(param_1 + 8) = func_001053E0(D_00324588, *param_2);
+  *(undefined4 *)(param_1 + 8) = string_pool_add(D_00324588, *param_2);
 }
 
-void func_000EC2A0(int *p, int *q) { extern int D_00324588; int func_001053E0(int,int); p[4]=func_001053E0(D_00324588,*q); }
+void func_000EC2A0(int *p, int *q) { extern int D_00324588; int string_pool_add(int,int); p[4]=string_pool_add(D_00324588,*q); }
 struct BitsEC230 { unsigned char flag : 1; };

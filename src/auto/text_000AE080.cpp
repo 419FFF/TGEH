@@ -166,7 +166,7 @@ void parse_script_line(int param_1, char **param_2)
   int func_00117100(...);
   int func_00116A90(...);
   int func_00117130(...);
-  int func_001053E0(...);
+  int string_pool_add(...);
   int len;
   char buf[0x80];
   char tab[16][0x80];
@@ -264,7 +264,7 @@ void parse_script_line(int param_1, char **param_2)
   *(int *)(e + 2) = func_00116A90((unsigned short)e[1] << 2, 1, 1);
   func_00117130();
   for (sv = 0; sv < (unsigned short)e[1]; sv++) {
-    *(int *)(*(int *)(e + 2) + sv * 4) = func_001053E0(D_00307D18, tab[sv]);
+    *(int *)(*(int *)(e + 2) + sv * 4) = string_pool_add(D_00307D18, tab[sv]);
   }
   *(unsigned *)(param_1 + 0x2c) += (unsigned short)e[1];
 }
@@ -272,11 +272,11 @@ int func_000AE8D0(int *p) { int x = ++p[5]; return x * 0x34 + p[6] - 0x34; }
 
 void func_000AE8F0(int param_1, undefined4 *param_2)
 {
-  int func_001053E0(...);
+  int string_pool_add(...);
   extern undefined4 D_00307D18;
   undefined4 uVar1;
   
-  uVar1 = func_001053E0(D_00307D18,*param_2);
+  uVar1 = string_pool_add(D_00307D18,*param_2);
   *(undefined4 *)(param_1 + 8) = uVar1;
   return;
 }
@@ -284,9 +284,9 @@ void func_000AE8F0(int param_1, undefined4 *param_2)
 #pragma optimize("y", on)
 void func_000AE910(undefined4 *state, undefined4 *args)
 {
-    int func_001053E0(...);
+    int string_pool_add(...);
     extern undefined4 D_00307D18;
-    state[3] = func_001053E0(D_00307D18, *args);
+    state[3] = string_pool_add(D_00307D18, *args);
 }
 
 void func_000AE930(int param_1, undefined4 *param_2)
@@ -304,7 +304,7 @@ void func_000AE950(int p, int *args)
     int func_0013E9DB(...);
     int func_00107700(...);
     extern double func_0013E9E0(int);
-    int func_001053E0(...);
+    int string_pool_add(...);
     extern undefined4 D_00307D18;
     int i = func_0013E9DB(args[0]) - 1;
     switch (func_00107700(*(int *)(p + 4), i)) {
@@ -312,7 +312,7 @@ void func_000AE950(int p, int *args)
         *(float *)(p + i * 16 + 0x14) = (float)func_0013E9E0(args[1]);
         break;
     case 1:
-        *(int *)(p + i * 16 + 0x14) = func_001053E0(D_00307D18, args[1]);
+        *(int *)(p + i * 16 + 0x14) = string_pool_add(D_00307D18, args[1]);
         break;
     }
 }
@@ -325,11 +325,11 @@ int func_000AE9B0(int *p)
 
 void func_000AE9D0(undefined4 *param_1, undefined4 *param_2)
 {
-  int func_001053E0(...);
+  int string_pool_add(...);
   extern undefined4 D_00307D18;
   undefined4 uVar1;
   
-  uVar1 = func_001053E0(D_00307D18,*param_2);
+  uVar1 = string_pool_add(D_00307D18,*param_2);
   *param_1 = uVar1;
   return;
 }
@@ -363,9 +363,9 @@ int func_000AEA90(int *p)
 #pragma optimize("y", on)
 void func_000AEAC0(undefined4 *state, undefined4 *args)
 {
-    int func_001053E0(...);
+    int string_pool_add(...);
     extern undefined4 D_00307D18;
-    state[16] = func_001053E0(D_00307D18, *args);
+    state[16] = string_pool_add(D_00307D18, *args);
 }
 
 void func_000AEAE0(int param_1, undefined4 *param_2)
@@ -436,10 +436,10 @@ void func_000AEC50(int p, char **args)
 }
 void func_000AECB0(int *state, undefined4 *args)
 {
-    int func_001053E0(...);
+    int string_pool_add(...);
     extern undefined4 D_00307D18;
     int *entry = (int *)(state[12] + state[11] * 0x14);
-    entry[1] = func_001053E0(D_00307D18, *args);
+    entry[1] = string_pool_add(D_00307D18, *args);
 }
 
 void func_000AECE0(int *state, undefined4 *args)
@@ -457,7 +457,7 @@ void func_000AECE0(int *state, undefined4 *args)
 void _func_000AED30(int param_1, int *param_2)
 {
     extern int D_003104B0;
-    int func_0011BDD0(...), func_00117100(...), func_00117130(...), func_001053E0(...), stricmp_ci(...), func_0013E9DB(...);
+    int func_0011BDD0(...), func_00117100(...), func_00117130(...), string_pool_add(...), stricmp_ci(...), func_0013E9DB(...);
     float func_0013E9E0(...);
     int *piVar1;
     int *puVar2;
@@ -473,7 +473,7 @@ void _func_000AED30(int param_1, int *param_2)
     iVar4 = func_0011BDD0(*piVar1, 1);
     if (*(short *)(iVar4 + 4) != 0) {
         func_00117100();
-        *puVar2 = func_001053E0(D_003104B0, *param_2);
+        *puVar2 = string_pool_add(D_003104B0, *param_2);
         func_00117130();
         uVar7 = 0;
         if (uVar7 < *(unsigned short *)(iVar4 + 4)) {
@@ -492,7 +492,7 @@ void _func_000AED30(int param_1, int *param_2)
             break;
         case 1:
             func_00117100();
-            puVar2[2] = func_001053E0(D_003104B0, param_2[1]);
+            puVar2[2] = string_pool_add(D_003104B0, param_2[1]);
             func_00117130();
             break;
         case 2:
@@ -518,7 +518,7 @@ void _func_000AED30(int param_1, int *param_2)
 void func_000AEF00(int p, char **args)
 {
     char *func_0013E600(...);
-    int func_001053E0(...);
+    int string_pool_add(...);
     extern char D_001D73E4[];
     extern int D_00307D18;
     int *e = (int *)(*(int *)(p + 0x30) + *(int *)(p + 0x2c) * 0x14);
@@ -528,17 +528,17 @@ void func_000AEF00(int p, char **args)
     s = func_0013E600(buf, D_001D73E4);
     if (s)
         *s = 0;
-    e[2] = func_001053E0(D_00307D18, buf);
+    e[2] = string_pool_add(D_00307D18, buf);
 }
 
 undefined4 *func_000AEF70(undefined4 arg)
 {
     int func_00125E80(...);
-    int func_001053E0(...);
+    int string_pool_add(...);
     extern undefined4 D_00307D18;
     undefined4 *entry;
     func_00125E80(arg, &entry);
-    *entry = func_001053E0(D_00307D18, arg);
+    *entry = string_pool_add(D_00307D18, arg);
     return entry;
 }
 

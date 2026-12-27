@@ -14,7 +14,7 @@ void func_0009C8B0(int p, int q, float a, float b, float c, float d)
     struct Param { int name; short kind; unsigned short type; int value[4]; };
     struct Params { int unk0; unsigned short count; Param *list; };
     int func_0009C510(...), func_0009C590(...), stricmp_ci(...);
-    int func_001053E0(int, float);
+    int string_pool_add(int, float);
     extern int D_00307D18;
     char object[256], name[256];
 
@@ -33,7 +33,7 @@ void func_0009C8B0(int p, int q, float a, float b, float c, float d)
                 (*(ParamValue **)(p + 0x24))[n].x = a;
                 return;
             case 1:
-                *(int *)&(*(ParamValue **)(p + 0x24))[n].x = func_001053E0(D_00307D18, a);
+                *(int *)&(*(ParamValue **)(p + 0x24))[n].x = string_pool_add(D_00307D18, a);
                 return;
             case 2:
                 (*(ParamValue **)(p + 0x24))[n].x = a;

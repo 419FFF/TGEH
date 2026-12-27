@@ -40,7 +40,7 @@ void func_001053A0(int param_1)
 extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
 extern "C" unsigned int __cdecl strlen(const char *);
 #pragma intrinsic(memcpy, strlen)
-char *func_001053E0(unsigned int *pool, const char *s)
+char *string_pool_add(unsigned int *pool, const char *s)
 {
   int func_00116A90(...);
   int func_0011C3B0(...);
