@@ -92,7 +92,7 @@ extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 void func_00130F00(float *out, float *m)
 {
-  float func_00131220(float);
+  float sqrt_f(float);
   int n[3] = {1, 2, 0};
   float q[3];
   int i, j, k;
@@ -100,7 +100,7 @@ void func_00130F00(float *out, float *m)
 
   s = m[5] + m[0] + m[10];
   if (s > 0.0f) {
-    s = func_00131220(s + 1.0f);
+    s = sqrt_f(s + 1.0f);
     out[3] = s * 0.5f;
     s = 0.5f / s;
     out[0] = (m[9] - m[6]) * s;
@@ -113,7 +113,7 @@ void func_00130F00(float *out, float *m)
   if (m[10] > m[i * 5]) i = 2;
   j = n[i];
   k = n[j];
-  s = func_00131220(m[i * 5] - (m[k * 5] + m[j * 5]) + 1.0f);
+  s = sqrt_f(m[i * 5] - (m[k * 5] + m[j * 5]) + 1.0f);
   q[i] = s * 0.5f;
   if (s != 0.0f) s = 0.5f / s;
   out[3] = (m[j + k * 4] - m[k + j * 4]) * s;

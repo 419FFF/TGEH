@@ -7,7 +7,7 @@
   extern D3DLight D_00332748[8];
   void func_00137E30(void);
   int func_00131460(float);
-  float func_00131220(float);
+  float sqrt_f(float);
   void __stdcall func_0014B9D0(int, int);
   void __stdcall func_0014B710(int, D3DLight *);
 #ifdef V_ONE
@@ -159,7 +159,7 @@
         {
           case 0:
             d.attenuation0 = ONE / light->intensity;
-            d.range = func_00131220(3.4028235e+38f);
+            d.range = sqrt_f(3.4028235e+38f);
             break;
           case 1:
             d.attenuation1 = ONE / light->intensity;
@@ -167,7 +167,7 @@
             break;
           case 2:
             d.attenuation2 = ONE / light->intensity;
-            d.range = func_00131220(light->intensity * 256.0f);
+            d.range = sqrt_f(light->intensity * 256.0f);
             break;
         }
         break;
@@ -185,7 +185,7 @@
         {
           case 0:
             d.attenuation0 = ONE / light->intensity;
-            d.range = func_00131220(3.4028235e+38f);
+            d.range = sqrt_f(3.4028235e+38f);
             break;
           case 1:
             d.attenuation1 = ONE / light->intensity;
@@ -193,7 +193,7 @@
             break;
           case 2:
             d.attenuation2 = ONE / light->intensity;
-            d.range = func_00131220(light->intensity * 256.0f);
+            d.range = sqrt_f(light->intensity * 256.0f);
             break;
         }
         break;

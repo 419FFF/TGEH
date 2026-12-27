@@ -154,7 +154,7 @@ unsigned char path_flood_fill(PathGrid *grid, unsigned char x, unsigned char y)
 
 unsigned char func_00026D90(unsigned char *m, int a, int b)
 {
-  float func_00131220(float);
+  float sqrt_f(float);
   PathVec2 p, d;
   double px = a % *m;
   p.x = (float)px;
@@ -166,7 +166,7 @@ unsigned char func_00026D90(unsigned char *m, int a, int b)
   d.x = e.x - p.x;
   d.y = e.y - p.y;
   float t = 0;
-  int n = (int)(func_00131220(d.y * d.y + d.x * d.x) * 5.0f);
+  int n = (int)(sqrt_f(d.y * d.y + d.x * d.x) * 5.0f);
   float step = 1.0f / (float)n;
   for (int i = 0; i != n; i++)
   {

@@ -251,7 +251,7 @@ void witch_update(void)
   void func_00115170(int, int, void *);
   void func_0012F7A0(void *, void *);
   float func_00131610(float, float);
-  float func_00131220(float);
+  float sqrt_f(float);
   void func_00056C00(char *, void *);
   int *func_0009C7A0(char *, void *, int);
   void func_000A22B0(char *, int, int, int, int, float);
@@ -281,7 +281,7 @@ void witch_update(void)
   D_00324570 = func_00131610(D_00323F10 - pos.x, D_00323F18 - pos.z);
   dz = D_00323F18 - D_00324558;
   dx = D_00323F10 - D_00324550;
-  D_00324574 = func_00131220(dx * dx + dz * dz);
+  D_00324574 = sqrt_f(dx * dx + dz * dz);
   switch (D_00323F20) {
   case 0:
     func_00056C00(witch, &D_00323F28);

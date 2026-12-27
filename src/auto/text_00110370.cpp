@@ -345,7 +345,7 @@ char _func_00110CD0(int param_1, int param_2, int param_3, float param_4, int pa
 {
   float func_0012E7B0(...);
   float func_0012E8C0(...);
-  float func_00131220(float);
+  float sqrt_f(float);
   int func_0012E6D0(...);
   int func_0012ED20(int, float *, float);
   int func_0012E590(...);
@@ -376,7 +376,7 @@ char _func_00110CD0(int param_1, int param_2, int param_3, float param_4, int pa
     {
       disc = square - (((c - (param_4 * param_4)) * a) * 4.0f);
       b2 = b2 * (-1.0f);
-      t = (b2 - func_00131220(disc)) / (a + a);
+      t = (b2 - sqrt_f(disc)) / (a + a);
       if ((t > float_0_0) && (t < float_1_0))
       {
         if (param_5 != 0)

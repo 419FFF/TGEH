@@ -319,7 +319,7 @@ void func_00013790(Actor13790 *actor)
   }
 }
 
-void func_000139C0(float*p,undefined4 q){float func_00131220(float);int sincos_f(...);extern float float_1_0;float u[2];float c,s;float w[2];float d=p[0]*p[0]+p[1]*p[1];float len=func_00131220(d);float inv=float_1_0/len;p[0]*=inv;p[1]*=inv;w[0]=p[0];w[1]=p[1];u[0]=-p[1];u[1]=p[0];sincos_f(q,&c,&s);p[0]=(c*u[0]+s*w[0])*len;p[1]=(c*u[1]+s*w[1])*len;}
+void func_000139C0(float*p,undefined4 q){float sqrt_f(float);int sincos_f(...);extern float float_1_0;float u[2];float c,s;float w[2];float d=p[0]*p[0]+p[1]*p[1];float len=sqrt_f(d);float inv=float_1_0/len;p[0]*=inv;p[1]*=inv;w[0]=p[0];w[1]=p[1];u[0]=-p[1];u[1]=p[0];sincos_f(q,&c,&s);p[0]=(c*u[0]+s*w[0])*len;p[1]=(c*u[1]+s*w[1])*len;}
 
 void _func_00013A70(int param_1)
 {

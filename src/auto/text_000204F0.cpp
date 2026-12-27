@@ -451,7 +451,7 @@ void func_00021140(int obj)
   int func_001105E0(...); int func_00110000(...);
   int *func_0009C7A0(...);
   int func_0012F610(...);
-  float func_00131220(float);
+  float sqrt_f(float);
   void func_0012ECA0(float *, float);
   int func_0012E6D0(...);
   float func_00131760(...);
@@ -495,7 +495,7 @@ void func_00021140(int obj)
     v[2] = 1.0f;
     func_0012F610(v, st + 4);
   }
-  radius = func_00131220(radius * stf[0x2d] * 2.0f) / stf[0x15];
+  radius = sqrt_f(radius * stf[0x2d] * 2.0f) / stf[0x15];
   func_0012ECA0(stf + 0x14, radius);
   prop = func_0009C7A0(owner, &D_001D3294, 0);
   if (prop)

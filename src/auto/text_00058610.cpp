@@ -396,7 +396,7 @@ int _func_00058C80(int param_1, float *p)
 
 void func_00059260(char *a, int *b)
 {
-  float func_00131220(float);
+  float sqrt_f(float);
   float func_000587D0(float *a, float *b);
   float func_00012070(float, float);
   float dx, dy, d, r;
@@ -412,7 +412,7 @@ void func_00059260(char *a, int *b)
   *(float *)(a + 8) = dy;
   d = dx * dx + dy * dy;
   *(float *)(a + 0x40) = d;
-  func_00131220(d);
+  sqrt_f(d);
   *(float *)(a + 0x40) = 100.0f;
   *(float *)(a + 4) = 1.0f;
   *(float *)(a + 8) = 0.0f;

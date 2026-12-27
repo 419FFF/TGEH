@@ -29,7 +29,7 @@ void _func_0002A510(char *o)
   float func_0012EA60(float *);
   void func_00048640(int *, char *, char *, float *, int, int);
   float angle_from_xz(float, float);
-  float func_00131220(float);
+  float sqrt_f(float);
   int sound_find(char *, void *);
   void func_00131990(char *);
   void model_load_file(char *, ModelInfo *);
@@ -136,7 +136,7 @@ void _func_0002A510(char *o)
   {
     f = (float *)object_get_property(o, &D_001D39B8, 0);
     if (f)
-      *(float *)(s + 0x68) = func_00131220(*f * 4000.0f);
+      *(float *)(s + 0x68) = sqrt_f(*f * 4000.0f);
     ip = (int *)object_get_property(o, &D_001D39A8, 0);
     if (ip)
       *(int *)(s + 0x6c) = *ip;

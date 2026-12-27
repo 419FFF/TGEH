@@ -80,7 +80,7 @@ void func_000E3FF0(int owner, int target_obj)
   int func_00115170(...);
   int func_00110060(...);
   int MatrixMultiplyInPlace(...);
-  float func_00131220(float);
+  float sqrt_f(float);
   int vec3_cross(...);
   float Sin(float);
   extern int D_003234C0;
@@ -117,7 +117,7 @@ void func_000E3FF0(int owner, int target_obj)
   D_003234C0 = 0x29;
   delta.y = target.m[3][1] - world.m[3][1];
   delta.z = target.m[3][2] - world.m[3][2];
-  len = func_00131220(delta.x * delta.x + delta.z * delta.z);
+  len = sqrt_f(delta.x * delta.x + delta.z * delta.z);
   if (len < D_001D4EB0) {
     len = D_001D4EB0 / len;
     delta.x *= len;

@@ -71,7 +71,7 @@ void __cdecl _func_0002E070(int entity, int path)
     int func_0012E6D0(...);
     int func_0012ECA0(V3_2E070 *, float);
     int func_0012E5F0(...);
-    float func_00131220(int);
+    float sqrt_f(int);
     int func_0006D7A0(...);
     float func_0012E7B0(...);
     __declspec(align(16)) int S[0x58];
@@ -111,7 +111,7 @@ void __cdecl _func_0002E070(int entity, int path)
             float z = *(volatile float *)(entity + 0xfc);
             float x = *(volatile float *)(entity + 0xf4);
             ratio = x * x + z * z;
-            len = func_00131220(*(int *)&ratio);
+            len = sqrt_f(*(int *)&ratio);
         }
         m = *(float *)(entity + 0xf4);
         i = 1;

@@ -232,10 +232,10 @@ char _func_0006A1C0(int owner, int ball, float *point, int data, void (*on_hit)(
       cb((int *)info);
     }
     static __forceinline float length(float x, float z) {
-      float func_00131220(...);
+      float sqrt_f(...);
       float sq = x * x;
       sq += z * z;
-      return func_00131220(*(int *)&sq);
+      return sqrt_f(*(int *)&sq);
     }
     static __forceinline void copy(V4 *d, const V3 *s) {
       d->x = s->x;

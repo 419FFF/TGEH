@@ -41,7 +41,7 @@ static __inline void vec4_set(float *dst, float x, float y, float z, float w)
   dst[2] = z;
   dst[3] = w;
 }
-static __inline float vec_length_xz(const float *v) { float func_00131220(float); return func_00131220(v[0] * v[0] + v[2] * v[2]); }
+static __inline float vec_length_xz(const float *v) { float sqrt_f(float); return sqrt_f(v[0] * v[0] + v[2] * v[2]); }
 
 /* one of the four racers func_000BBB90 sets up */
 struct RacerObject { char pad00[0x14]; char unk14; char pad15[0x17]; int node; };
@@ -156,7 +156,7 @@ void func_000BBB90(void)
   int func_00110300(...);
   int func_00110330(int, int);
   int vec3_sub(void *, void *, void *);
-  float func_00131220(float);
+  float sqrt_f(float);
   int func_00131990(...);
   int func_000A1BB0(int, void *);
   int object_activate(int);
@@ -210,7 +210,7 @@ void func_000BBB90(void)
     vec3_sub(v, &m3[12], &m2[12]);
     *((float *) (((char *) (&D_00314504)) + (i * 0x1f0))) = 0.0f;
     SLOT(D_00314508, i) = *((int *) (&v[1]));
-    *((float *) (((char *) (&D_0031450C)) + (i * 0x1f0))) = -func_00131220((v[0] * v[0]) + (v[2] * v[2]));
+    *((float *) (((char *) (&D_0031450C)) + (i * 0x1f0))) = -sqrt_f((v[0] * v[0]) + (v[2] * v[2]));
     if (i == 0)
     {
       func_00131990(&D_001D92F0);

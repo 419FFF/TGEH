@@ -73,7 +73,7 @@ void func_00137EF0(Light *light, LightMatrix *matrix, bool on)
   extern D3DLight D_00332748[8];
   void func_00137E30(void);
   int func_00131460(float);
-  float func_00131220(float);
+  float sqrt_f(float);
   void __stdcall func_0014B9D0(int, int);
   void __stdcall func_0014B710(int, D3DLight *);
   D3DLight d3d_light;
@@ -181,7 +181,7 @@ void func_00137EF0(Light *light, LightMatrix *matrix, bool on)
         {
           case 0:
             d3d_light.attenuation0 = 1.0f / light->intensity;
-            d3d_light.range = func_00131220(3.4028235e+38f);
+            d3d_light.range = sqrt_f(3.4028235e+38f);
             break;
           case 1:
             d3d_light.attenuation1 = 1.0f / light->intensity;
@@ -189,7 +189,7 @@ void func_00137EF0(Light *light, LightMatrix *matrix, bool on)
             break;
           case 2:
             d3d_light.attenuation2 = 1.0f / light->intensity;
-            d3d_light.range = func_00131220(light->intensity * 256.0f);
+            d3d_light.range = sqrt_f(light->intensity * 256.0f);
             break;
         }
         break;
@@ -210,7 +210,7 @@ void func_00137EF0(Light *light, LightMatrix *matrix, bool on)
         {
           case 0:
             d3d_light.attenuation0 = 1.0f / light->intensity;
-            d3d_light.range = func_00131220(3.4028235e+38f);
+            d3d_light.range = sqrt_f(3.4028235e+38f);
             break;
           case 1:
             d3d_light.attenuation1 = 1.0f / light->intensity;
@@ -218,7 +218,7 @@ void func_00137EF0(Light *light, LightMatrix *matrix, bool on)
             break;
           case 2:
             d3d_light.attenuation2 = 1.0f / light->intensity;
-            d3d_light.range = func_00131220(light->intensity * 256.0f);
+            d3d_light.range = sqrt_f(light->intensity * 256.0f);
             break;
         }
         break;

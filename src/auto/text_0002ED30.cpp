@@ -271,7 +271,7 @@ int func_0002F450(int entity, char *state)
   extern char D_001D2968, D_001D3C70, D_001D2A30, D_001D3314;
   char func_000B5650(int);
   float fabs_f(float);
-  float func_00131220(float);
+  float sqrt_f(float);
   float Cos(float);
   float Sin(float);
   float func_00131610(float, float);
@@ -314,7 +314,7 @@ int func_0002F450(int entity, char *state)
         stick[0] = 0.0f;
         stick[1] = 0.0f;
       } else {
-        float length = func_00131220(stick[0] * stick[0] + stick[1] * stick[1]);
+        float length = sqrt_f(stick[0] * stick[0] + stick[1] * stick[1]);
         if (stick[0] < 0.0f) {
           stick[0] = -(Cos(0.34906587f) * length);
           stick[1] = -(Sin(0.34906587f) * length);
@@ -943,11 +943,11 @@ void func_000307D0(int player, int *state)
 
 void func_000309B0(int a, char *b, float c)
 {
-  float func_00131220(float);
+  float sqrt_f(float);
   float func_000A2310(int);
   char *s = b;
   float &t = *(float *)&b;
-  t = func_00131220(c * 8000.0f);
+  t = sqrt_f(c * 8000.0f);
   c = t * 0.00025f;
   *((float *) (s + 0x334)) = (*((float *) (s + 0x33c)) - **((unsigned int **) (s + 0x318))) / c;
   if (*((float *) (s + 0x358)) != 0.0f)
@@ -977,11 +977,11 @@ extern int func_000A1F50(int);
 extern int func_000120B0(int *, unsigned int, int, int);
 extern int vec3_scale(int *, int *, float);
 
-float func_00131220(float);
+float sqrt_f(float);
 void _func_00030A80(int a, char *b, float c)
 {
   char *anim = b + 0x310;
-  float t = func_00131220(c * 8000.0f);
+  float t = sqrt_f(c * 8000.0f);
   *(float *)(anim + 0x24) = (*(float *)(anim + 0x2c) - (float)**(unsigned int **)(anim + 0xc)) / (t * 0.00025f);
   *(float *)(b + 0x9c) = t;
 }
@@ -989,7 +989,7 @@ void _func_00030A80(int a, char *b, float c)
 void _func_00030AD0(int a, char *b, float c)
 {
   char *anim = b + 0x310;
-  float t = func_00131220(c * 8000.0f);
+  float t = sqrt_f(c * 8000.0f);
   *(float *)(anim + 0x24) = (*(float *)(anim + 0x2c) - (float)**(unsigned int **)(anim + 0x1c)) / (t * 0.00025f);
   *(float *)(b + 0x9c) = t;
 }
@@ -1101,7 +1101,7 @@ extern int func_000A1F50(int);
 extern int func_000120B0(int *, unsigned int, int, int);
 extern int vec3_scale(int *, int *, float);
 
-float func_00131220(float);
+float sqrt_f(float);
 
 void func_00030DD0(int object, int self, int *jump, float t)
 {
@@ -1128,7 +1128,7 @@ void func_00030DD0(int object, int self, int *jump, float t)
     memset(hits, 0, 40);
     float z = *(float *)(D_00307DF8 + 0xfc);
     float x = *(float *)(D_00307DF8 + 0xf4);
-    float radius = func_00131220(z * z + x * x);
+    float radius = sqrt_f(z * z + x * x);
     for (int i = 0; i != D_002EE754; i++) {
       func_0002ED30(D_002EDDE8 + i * 0xc, hits, self + 0x40, radius, 200.0f, 4);
       func_0002ED30(D_002EDDE8 + i * 0xc, hits, self + 0x40, 400.0f, 80.0f, 5);

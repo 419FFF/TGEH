@@ -224,7 +224,7 @@ void func_001068B0(int self, int *pos, int param_3, int param_4, char fade)
   struct Map { int unk0; Grid *grid; int size; int x; int y; int x0; int y0; int x1; int y1; Cells *cells; };
   struct __declspec(align(16)) Matrix { float m[4][4]; };
   int func_00110060(int, Matrix *);
-  float func_00131220(float);
+  float sqrt_f(float);
   void func_00106730(int *);
   extern int D_00307DF8;
   extern float D_001D3330, float_0_1, D_001D54E4;
@@ -255,7 +255,7 @@ void func_001068B0(int self, int *pos, int param_3, int param_4, char fade)
         if (fade) {
           int dx = center[0] - x;
           int dy = center[1] - y;
-          float dist = func_00131220((float)(dy * dy + dx * dx)) * D_001D3330;
+          float dist = sqrt_f((float)(dy * dy + dx * dx)) * D_001D3330;
           if (dist < float_0_1)
             dist = float_0_1;
           level = (int)(D_001D54E4 / dist);

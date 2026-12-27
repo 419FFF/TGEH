@@ -304,7 +304,7 @@ void func_00120750(char* camera, int* viewport)
     extern float D_003292C0, D_003292C4, D_003292C8, D_003292CC;
     extern float D_003292D0, D_003292D4, D_003292D8, D_003292DC;
     extern int D_003292F0, D_00329330, D_00329380, D_003291C0;
-    float func_00131220(float);
+    float sqrt_f(float);
     float func_0012EA60(float*);
     void func_0010FC10();
     void func_00136480(char*, void*);
@@ -355,7 +355,7 @@ void func_00120750(char* camera, int* viewport)
         func_0012EA60(&D_003292D0);
     } else {
         float ratio = *(volatile float*)&float_1_0 / *(volatile float*)(camera + 0xe4);
-        float normal = float_1_0 / func_00131220(ratio * ratio + float_1_0);
+        float normal = float_1_0 / sqrt_f(ratio * ratio + float_1_0);
         D_00329284 = 0.0f;
         D_0032928C = 0.0f;
         D_00329294 = 0.0f;
@@ -365,7 +365,7 @@ void func_00120750(char* camera, int* viewport)
         D_00329290 = normal;
         D_00329298 = -(ratio * normal);
         ratio = *(volatile float*)&float_1_0 / *(volatile float*)(D_003292E4 + 0xe8);
-        normal = float_1_0 / func_00131220(ratio * ratio + float_1_0);
+        normal = float_1_0 / sqrt_f(ratio * ratio + float_1_0);
         D_003292A0 = 0.0f;
         D_003292AC = 0.0f;
         D_003292B0 = 0.0f;

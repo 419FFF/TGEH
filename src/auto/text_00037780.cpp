@@ -113,12 +113,12 @@ struct SpinMove {
 
 __forceinline void spin_copy(SpinVec *to, const SpinVec *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
 __forceinline void spin_point(SpinPoint *to, const SpinVec *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
-float func_00131220(float);
+float sqrt_f(float);
 __forceinline float spin_length(float x, float z)
 {
-    float func_00131220(int);       /* the float is passed as its bits */
+    float sqrt_f(int);       /* the float is passed as its bits */
     float squared = x * x + z * z;
-    return func_00131220(*(int *)&squared);
+    return sqrt_f(*(int *)&squared);
 }
 __forceinline void spin_set(SpinVec *to, float x, float y, float z) { to->x = x; to->y = y; to->z = z; }
 
@@ -174,11 +174,11 @@ void func_00037780(SpinObject *hero, SpinState *state)
         if (!state->dizzy && !state->stopping) {
             spin_point(&origin, &hero->center);
             func_0012F7A0(&origin, &state->matrix);
-            float func_00131220(int);
+            float sqrt_f(int);
             float z = hero->size.z;
             float x = hero->size.x;
             float squared = z * z + x * x;
-            float radius = func_00131220(*(int *)&squared) * 1.5f;
+            float radius = sqrt_f(*(int *)&squared) * 1.5f;
             for (int i = 0; i != D_002EE754; i++)
                 func_0002ED30(D_002EDDE8 + i * 12, state->trail, &origin, radius, hero->reach * 1.5f, state->sounding ? 7 : 6);
         }
@@ -630,7 +630,7 @@ inline void set_vec3h(Vec3H *to, float x, float y, float z) { to->x = x; to->y =
 
 extern float D_001E461C;
 extern float D_001E3A8C;
-float func_00131220(float);
+float sqrt_f(float);
 float func_0012EA00(Vec2H *);
 
 /* steer by the stick, apply drag, and ease the fall speed towards -300 */
@@ -638,7 +638,7 @@ __forceinline void steer_velocity(HeroStateH *state)
 {
   Vec2H dir;
   float lengthSq = state->input.x * state->input.x + state->input.z * state->input.z;
-  float accel = func_00131220(lengthSq) * 3.0f;
+  float accel = sqrt_f(lengthSq) * 3.0f;
   dir.x = state->input.x;
   dir.y = state->input.z;
   state->speed += D_001E461C * accel;
@@ -703,7 +703,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
     if (state->bounced)
       func_0002F450(hero, state);
     float lengthSq = state->input.x * state->input.x + state->input.z * state->input.z;
-    float accel = func_00131220(lengthSq) * 3.0f;
+    float accel = sqrt_f(lengthSq) * 3.0f;
     dir.x = state->input.x;
     dir.y = state->input.z;
     state->speed += D_001E461C * accel;

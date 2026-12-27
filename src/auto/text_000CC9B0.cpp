@@ -152,5 +152,5 @@ void func_000CD000(void) {
     D_0031A9EC = 0;
 }
 
-float _func_000CD020(int unused, float x, float y) { extern int _D_00317264; extern float _D_00317668; extern float _D_00316D60[]; extern float _func_00131220(float); int best=-1, i=0; float closest=1.0e7f; if (_D_00317264 > 0) { float* p=&_D_00317668; do { float dx=p[-1]-x; float dy=*p-y; float dist=_func_00131220(dx*dx+dy*dy); if(dist<closest){closest=dist;best=i;} ++i;p+=3;}while(i<_D_00317264); } return _D_00316D60[best]; }
+float _func_000CD020(int unused, float x, float y) { extern int _D_00317264; extern float _D_00317668; extern float _D_00316D60[]; extern float sqrt_f(float); int best=-1, i=0; float closest=1.0e7f; if (_D_00317264 > 0) { float* p=&_D_00317668; do { float dx=p[-1]-x; float dy=*p-y; float dist=sqrt_f(dx*dx+dy*dy); if(dist<closest){closest=dist;best=i;} ++i;p+=3;}while(i<_D_00317264); } return _D_00316D60[best]; }
 

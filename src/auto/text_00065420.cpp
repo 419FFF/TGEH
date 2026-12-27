@@ -191,7 +191,7 @@ void func_000658A0(Grid_658A0 *grid)
 {
   int heap_free(...);
   Spring_658A0 *func_00116A90(...);
-  float func_00131220(float);
+  float sqrt_f(float);
   unsigned cols, rows, x, y, n, i;
   float dx, dy;
 
@@ -236,7 +236,7 @@ void func_000658A0(Grid_658A0 *grid)
             grid->springs[n].i1 = (y - 1) * cols + x - 1;
             grid->springs[n].k8 = grid->a1c;
             grid->springs[n].kc = grid->a20;
-            grid->springs[n].len = func_00131220(dy * dy + dx * dx);
+            grid->springs[n].len = sqrt_f(dy * dy + dx * dx);
             n++;
           }
           if (y < rows - 1) {
@@ -244,7 +244,7 @@ void func_000658A0(Grid_658A0 *grid)
             grid->springs[n].i1 = (y + 1) * cols + x - 1;
             grid->springs[n].k8 = grid->a1c;
             grid->springs[n].kc = grid->a20;
-            grid->springs[n].len = func_00131220(dy * dy + dx * dx);
+            grid->springs[n].len = sqrt_f(dy * dy + dx * dx);
             n++;
           }
         }

@@ -28,7 +28,7 @@ void func_00014DD0(char *obj)
   void func_0012E590(void *, void *);
   void func_0012E6D0(void *, void *, void *);
   float func_0012E940(void *);
-  float func_00131220(float);
+  float sqrt_f(float);
   int func_001313C0(float);
   void MatrixStore(void *, void *);
   void func_0012F120(void *);
@@ -138,7 +138,7 @@ void func_00014DD0(char *obj)
       func_00110060(*(int *)(D_00307DF8 + 0x2c), &m2);
       m2.m[3][1] += 140.0f;
       func_0012E6D0(&step, m2.m[3], m.m[3]);
-      float d = func_00131220(step.x * step.x + step.z * step.z) * -0.25f;
+      float d = sqrt_f(step.x * step.x + step.z * step.z) * -0.25f;
       if (step.y < d) step.y = d;
       float len = func_0012E940(&step);
       func_0012ED20(&s->vel, &step, 2000.0f / len);

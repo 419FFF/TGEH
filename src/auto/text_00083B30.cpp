@@ -7,7 +7,7 @@ extern "C" void * __cdecl memset(void *, int, unsigned int);
 void Mesh_UpdateUvsAndColors(int *self)
 {
     extern int g_player;
-    float _func_00131220(...);
+    float sqrt_f(...);
     int _func_001100A0(...), _func_00083820(...);
     struct Uv { float u, v; };
     struct Color { float r, g, b, a; };
@@ -19,7 +19,7 @@ void Mesh_UpdateUvsAndColors(int *self)
     float f;
 
     /* Scale factor from the square root of self[2]: clamped to 1.5, and skipped when below 0.1. */
-    float scale = _func_00131220(self[2]) * 0.0004f;
+    float scale = sqrt_f(self[2]) * 0.0004f;
     if (scale > 1.5f) {
         scale = 1.5f;
     } else if (scale < 0.1f) {

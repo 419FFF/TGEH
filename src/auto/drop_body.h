@@ -107,7 +107,7 @@
   bool func_00069E60(DropVec4 *, DropVec4 *, DropTris *, DropHit *, int);
   float *func_0009C7A0(char *, void *, int);
   float func_0012E870(...), func_0012EA60(...);
-  float func_00131220(float), Sin(float), Cos(float);
+  float sqrt_f(float), Sin(float), Cos(float);
   char *q = *(char **)(p + 0x110);
   struct Inline
   {
@@ -235,7 +235,7 @@
       *(float *)(q + 0x2fc) = *(float *)(q + 0x2f8);
     *(float *)(q + 0x300) = *(float *)(q + 0x2fc) * 0.002f;
     r = 6.28318596f / *(float *)(q + 0x300);
-    r = func_00131220(r);
+    r = sqrt_f(r);
     {
       float before = -Sin((*(float *)(q + 0x2f4) - 0.5f) * r);
       *(float *)(q + 0x2f4) += D_001E461C;

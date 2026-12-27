@@ -177,7 +177,7 @@ void func_0003A090(int owner, int *state, int *msg)
     void vec3_scale(void *, void *, float);
     void func_0012F7A0(void *, void *);
     void vec3_add_to(void *, void *);
-    float func_00131220(int);
+    float sqrt_f(int);
     void func_0002ED30(void *, void *, void *, float, int, int);
     int func_0006D7A0(int, int *, int *);
     unsigned func_00131310(void);
@@ -215,7 +215,7 @@ void func_0003A090(int owner, int *state, int *msg)
         z = *(float *)(owner + 0x38);
         x = *(float *)(owner + 0x30);
         len = x * x + z * z;
-        len = func_00131220(*(int *)&len);
+        len = sqrt_f(*(int *)&len);
         for (i = 0; i != D_002EE754; i++)
             func_0002ED30(&D_002EDDE8 + i * 12, state + 0xcb, pos, len, *(int *)(owner + 0xf8), 3);
     }

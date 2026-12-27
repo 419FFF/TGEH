@@ -203,7 +203,7 @@ undefined4 func_000E8390(void)
 void func_000E83C0(void) {
  void func_00110060(int,void *); int func_00115100(int,void *);void func_00115170(int,int,void *);
  void func_0012F250(void *,void *,void *);int find_object_by_name(void *);
- float func_00131610(float,float);float func_00131220(float);float Sin(float);float Cos(float);
+ float func_00131610(float,float);float sqrt_f(float);float Sin(float);float Cos(float);
  void func_00130620(void *,void *,void *,int);
  float dx,dz,angle,dist,sine;
  float eye[4],at[4];
@@ -221,7 +221,7 @@ void func_000E83C0(void) {
  ((int *)eye)[0]=player_joint.a[12];((int *)eye)[1]=player_joint.a[13];((int *)eye)[2]=player_joint.a[14];eye[3]=1.0f;
  ((int *)at)[0]=target.a[12];((int *)at)[1]=target.a[13];((int *)at)[2]=target.a[14];at[3]=1.0f;
  angle=func_00131610(dx,dz);
- dist=func_00131220((float)dx*dx+(float)dz*dz);
+ dist=sqrt_f((float)dx*dx+(float)dz*dz);
  if((float)dist>D_001D2888) dist=10000.0f;
  dx=(float)((float *)aim.a)[12]-at[0];
  dz=(float)((float *)aim.a)[14]-at[2];

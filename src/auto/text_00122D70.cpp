@@ -32,11 +32,11 @@ __declspec(noinline) float func_00122AF0(float a, float b)
 static __forceinline void limit_stick(Anim122 *p, int x, int y)
 {
   extern float float_0_0;
-  float func_00131220(float);
+  float sqrt_f(float);
   float len = p->chans[x].value * p->chans[x].value + p->chans[y].value * p->chans[y].value;
   if (len > float_0_0)
   {
-    float r = func_00131220(len);
+    float r = sqrt_f(len);
     float s = func_00122AF0(r, *(float *)&p->chans[x].target) / r;
     p->chans[x].value = s * p->chans[x].value;
     p->chans[y].value = s * p->chans[y].value;
@@ -53,7 +53,7 @@ void func_00122D70(Anim122 *anim)
   extern float g_time;
   extern float g_hit_hold_time;
   void func_0013CDE0(Anim122 *);
-  float func_00131220(float);
+  float sqrt_f(float);
   float func_00122AF0(float, float);
   char *heap_realloc(char *, unsigned int, int, int);
   void func_0013D070(Anim122 *, unsigned int);
@@ -99,7 +99,7 @@ void func_00122D70(Anim122 *anim)
       mag_sq = (anim->chans[0].value * anim->chans[0].value) + (anim->chans[1].value * anim->chans[1].value);
       if (mag_sq > 0.0f)
       {
-        mag = func_00131220(mag_sq);
+        mag = sqrt_f(mag_sq);
         scale = func_00122AF0(mag, *(float *)&anim->chans[0].target) / mag;
         anim->chans[0].value = scale * anim->chans[0].value;
         anim->chans[1].value = scale * anim->chans[1].value;
@@ -107,7 +107,7 @@ void func_00122D70(Anim122 *anim)
       mag_sq = (anim->chans[2].value * anim->chans[2].value) + (anim->chans[3].value * anim->chans[3].value);
       if (mag_sq > 0.0f)
       {
-        mag = func_00131220(mag_sq);
+        mag = sqrt_f(mag_sq);
         scale = func_00122AF0(mag, *((float *) (&anim->chans[2].target))) / mag;
         anim->chans[2].value = scale * anim->chans[2].value;
         anim->chans[3].value = scale * anim->chans[3].value;

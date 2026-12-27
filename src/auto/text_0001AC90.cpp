@@ -16,7 +16,7 @@ void _func_0001ACC0(int effect)
 {
   int _func_00131310(...);
   float _func_00131760(...);
-  float _func_00131220(float);
+  float sqrt_f(float);
   int _func_001100A0(...);
   int _func_0012F890(...);
   extern float D_002EB5BC;
@@ -47,7 +47,7 @@ void _func_0001ACC0(int effect)
       float dy2 = Square_0001ACC0(d.y);
       float v = d.x - 0.5f;
       volatile float dx = v;
-      _func_00131220(v * v + dy2);
+      sqrt_f(v * v + dy2);
       grid->verts[off].n.x = dx * amp * 30.0f;
       grid->verts[off].n.y = 0.0f;
       grid->verts[off].n.z = (1.0f - dy2 * 4.0f) * amp * -60.0f;

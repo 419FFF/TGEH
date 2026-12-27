@@ -562334,6 +562334,7 @@
   "func_00130DD0": "vec3_rotate_axis",
   "func_00131060": "axis_angle_from_vectors",
   "func_00131210": "fabs_f",
+  "func_00131220": "sqrt_f",
   "func_00131230": "Sin",
   "func_00131250": "Cos",
   "func_00131260": "acos_f",

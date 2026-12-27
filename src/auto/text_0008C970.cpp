@@ -128,7 +128,7 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
   void func_001378E0(int, int);
   void end_vertex_batch(void);
   void func_0012F7A0(Vec4 *, float *);
-  float func_00131220(float);
+  float sqrt_f(float);
   void func_0012F610(TrailVec *, float *);
   void func_0012ECA0(TrailVec *, float);
   Emitter *self = (Emitter *)unaff_EBX;
@@ -175,7 +175,7 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
       v.y = a.x - b.x;
       v.z = 0.0f;
       {
-        float s = float_1_0 / func_00131220(v.y * v.y + v.x * v.x);
+        float s = float_1_0 / sqrt_f(v.y * v.y + v.x * v.x);
         v.x *= s;
         v.y *= s;
       }

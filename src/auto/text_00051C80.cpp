@@ -106,7 +106,7 @@ void _func_00051C80(int object, int shot)
   int func_00045D00(...);
   int func_00045C20(...);
   float func_0012EA60(...);
-  float func_00131220(float);
+  float sqrt_f(float);
   float angle_from_xz(float, float);
   struct Vec { float x, y, z; void set(const Vec &o) { x = o.x; y = o.y; z = o.z; } };
   __declspec(align(16)) struct Matrix { float m[4][4]; };
@@ -139,7 +139,7 @@ void _func_00051C80(int object, int shot)
   *(float *)(shot + 0x184) = dir.z;
   z = *(float *)(object + 0xfc);
   x = *(float *)(object + 0xf4);
-  speed = func_00131220(x * x + z * z);
+  speed = sqrt_f(x * x + z * z);
   minimum = *(float *)(shot + 0x74);
   if (speed > minimum)
     *(float *)(shot + 0x188) = speed;

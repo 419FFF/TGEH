@@ -41,7 +41,7 @@ static __inline void vec4_set(float *dst, float x, float y, float z, float w)
   dst[2] = z;
   dst[3] = w;
 }
-static __inline float vec_length_xz(const float *v) { float func_00131220(float); return func_00131220(v[0] * v[0] + v[2] * v[2]); }
+static __inline float vec_length_xz(const float *v) { float sqrt_f(float); return sqrt_f(v[0] * v[0] + v[2] * v[2]); }
 
 /* one of the four racers func_000BBB90 sets up */
 struct RacerObject { char pad00[0x14]; char unk14; char pad15[0x17]; int node; };

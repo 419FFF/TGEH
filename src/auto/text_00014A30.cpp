@@ -8,7 +8,7 @@
 // velocity to output and returns the flight time.
 float _func_00014A30(float *origin, float *basis, float *direction, float angle, float *output, float gravity)
 {
-  float fabs_f(float); float func_00131220(float); float func_00131610(float, float); float func_00131300(float);
+  float fabs_f(float); float sqrt_f(float); float func_00131610(float, float); float func_00131300(float);
   void func_0012ED20(float *, float *, float); void func_0012E590(float *, float *); void func_0012E6D0(float *, float *, float *);
   float flight_time, dist_xz, prev_time = 0.0f, tangent, dy;
   float target_pos[3], to_target[3];
@@ -19,9 +19,9 @@ float _func_00014A30(float *origin, float *basis, float *direction, float angle,
     func_0012ED20(target_pos, direction, prev_time);
     func_0012E590(target_pos, basis);
     func_0012E6D0(to_target, target_pos, origin);
-    dist_xz = func_00131220(to_target[0] * to_target[0] + to_target[2] * to_target[2]);
+    dist_xz = sqrt_f(to_target[0] * to_target[0] + to_target[2] * to_target[2]);
     if (dist_xz == 0.0f) {
-      flight_time = func_00131220(2.0f / gravity);
+      flight_time = sqrt_f(2.0f / gravity);
       speed = 0.0f;
       tangent = 0.0f;
       break;
@@ -33,7 +33,7 @@ float _func_00014A30(float *origin, float *basis, float *direction, float angle,
     else if (flight_time < -1.39626348f) flight_time = -1.39626348f;
     tangent = func_00131300(flight_time);
     flight_time = gravity / ((dy - tangent * dist_xz) * 2.0f);
-    if (flight_time > 0.0f) speed = func_00131220(flight_time) * dist_xz;
+    if (flight_time > 0.0f) speed = sqrt_f(flight_time) * dist_xz;
     else speed = dist_xz;
     flight_time = dist_xz / speed;
     if (stationary || flight_time - prev_time <= 0.1f) break;

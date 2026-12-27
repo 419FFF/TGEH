@@ -81,7 +81,7 @@ bool func_0006AC50(Motion6AC50 *motion)
     void func_0012F610(float *, float *);
     void func_0012E650(float *, float *);
     float fabs_f(float);
-    float func_00131220(float);
+    float sqrt_f(float);
     float func_0012E910(float *);
     float func_0012EA00(float *);
     void func_0012EC80(float *, float);
@@ -227,7 +227,7 @@ bool func_0006AC50(Motion6AC50 *motion)
                         float dy = center[1] - position[1];
                         float vertical = fabs_f(center[1] - position[1]);
                         square = p->extent[0] * p->extent[0] + p->extent[2] * p->extent[2];
-                        float radius = func_00131220(square);
+                        float radius = sqrt_f(square);
                         float other = *(float *)(p->list->entries[i].item + 0xf4);
                         float horizontal = func_0012E910(dir) - radius - other;
                         vertical = vertical - p->extent[1] - *(float *)(p->list->entries[i].item + 0xf8);
@@ -275,7 +275,7 @@ bool func_0006AC50(Motion6AC50 *motion)
         D_0032F734 = 0.0f;
         D_0032F740 = 0.0f;
         square = p->extent[0] * p->extent[0] + p->extent[2] * p->extent[2];
-        float radius = func_00131220(square);
+        float radius = sqrt_f(square);
         for (unsigned j = 0; j != D_00307DC4; ++j) {
             if (D_00307DC0[j].height > D_001D57A0) {
                 unsigned char *obj = D_00307DC0[j].object;

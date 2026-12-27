@@ -51,7 +51,7 @@ bool func_0006A4A0(int owner, float *matrix, float *extent, ContactList6A4A0 *li
     void func_0012F610(float *, float *);
     void func_0012E650(float *, float *);
     float fabs_f(float);
-    float func_00131220(float);
+    float sqrt_f(float);
     float func_0012E910(float *);
     float func_0012EA00(float *);
     void func_0012EC80(float *, float);
@@ -191,7 +191,7 @@ bool func_0006A4A0(int owner, float *matrix, float *extent, ContactList6A4A0 *li
                         float dy = center[1] - position[1];
                         float vertical = fabs_f(center[1] - position[1]);
                         float square = extent[0] * extent[0] + extent[2] * extent[2];
-                        float radius = func_00131220(square);
+                        float radius = sqrt_f(square);
                         float other = *(float *)(list->entries[i].item + 0xf4);
                         float horizontal = func_0012E910(dir) - radius - other;
                         vertical = vertical - extent[1] - *(float *)(list->entries[i].item + 0xf8);
