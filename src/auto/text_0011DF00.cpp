@@ -244,7 +244,7 @@ void func_0011E480(int a0, int a1) {
 
 void func_0011E4A0(float x0, float y0, float x1, float y1, int *uv0, int *uv1, int *color, float z)
 {
-  int func_00137870(int, int, int, int);
+  int pack_argb(int, int, int, int);
   void func_001378E0(int, int);
   void func_00137A20(void);
   extern float D_00332738, D_0033273C, D_00332740;
@@ -255,7 +255,7 @@ void func_0011E4A0(float x0, float y0, float x1, float y1, int *uv0, int *uv1, i
   int flags;
 
   if (color)
-    handle = func_00137870(color[0], color[1], color[2], color[3]);
+    handle = pack_argb(color[0], color[1], color[2], color[3]);
   flags = 1;
   if (uv0)
     flags = 5;

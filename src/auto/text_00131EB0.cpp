@@ -217,13 +217,13 @@ static __declspec(noinline) void func_00132280(float *src, unsigned int count, V
   }
 }
 
-int func_00137870(int a, int b, int c, int d);
+int pack_argb(int a, int b, int c, int d);
 static __declspec(noinline) void func_00132300(int *src, unsigned int count, VertexStream *stream)
 {
   unsigned int i;
   int *out = (int *)func_0014E420(stream, 0);
   for (i = 0; i < count; i++) {
-    out[i] = func_00137870(src[i * 4], src[i * 4 + 1], src[i * 4 + 2], src[i * 4 + 3]);
+    out[i] = pack_argb(src[i * 4], src[i * 4 + 1], src[i * 4 + 2], src[i * 4 + 3]);
   }
 }
 

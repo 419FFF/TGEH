@@ -16,7 +16,7 @@ extern "C" void _ReadWriteBarrier(void);
 
 bool func_0008C740(unsigned char *param_1)
 {
-  int func_00137870(float, float, float, float);
+  int pack_argb(float, float, float, float);
   struct Particle
   {
     unsigned char active;
@@ -128,7 +128,7 @@ bool func_0008C740(unsigned char *param_1)
             scale = 1.0f;
           }
         }
-        p->color = func_00137870((e->r * scale) * (1.0f / 255.0f), (e->g * scale) * (1.0f / 255.0f), (e->b * scale) * (1.0f / 255.0f), scale);
+        p->color = pack_argb((e->r * scale) * (1.0f / 255.0f), (e->g * scale) * (1.0f / 255.0f), (e->b * scale) * (1.0f / 255.0f), scale);
         if (p == p->next)
         {
           p->next = 0;

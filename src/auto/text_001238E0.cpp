@@ -78,7 +78,7 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
   int func_0012F2E0(...);
   int func_0013BB50(...);
   int func_0013BB90(...);
-  int func_00137870(int, int, int, float);
+  int pack_argb(int, int, int, float);
   int func_00133F30(...);
   int func_001378E0(...);
   float *func_00116A90(...);
@@ -129,7 +129,7 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
   green = green - k * green;
   float blue = 1.0f - D_001E7D58;
   blue = blue - k * blue;
-  int color = func_00137870(*(int *)&red, *(int *)&green, *(int *)&blue, 1.0f);
+  int color = pack_argb(*(int *)&red, *(int *)&green, *(int *)&blue, 1.0f);
   func_00133F30(&D_00331180);
   if (!s->unk_0x6D) func_001378E0(3, 3);
   if (c) {

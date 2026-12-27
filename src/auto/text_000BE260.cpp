@@ -26,7 +26,7 @@ extern float D_00329234;
 extern float D_00332738, D_0033273C, D_00332740;
 extern void func_001364D0(void*);
 extern void func_001378E0(int, int);
-extern unsigned int func_00137870(float, float, float, float);
+extern unsigned int pack_argb(float, float, float, float);
 extern void func_00137A20(void);
 extern void func_00137A60(unsigned int);
 extern void func_00137A90(float, float);
@@ -75,7 +75,7 @@ void func_000BE260(void) {
             Beam *beams = D_00314E58;
             do {
                 float c = 1.0f - (D_00329234 * beams[i].bright + (1.0f - D_00329234) * beams[i].prevBright);
-                unsigned int color = func_00137870(c, c, c, 1.0f);
+                unsigned int color = pack_argb(c, c, c, 1.0f);
                 BeamVec side;
                 BeamVec pos;
                 BeamVec taper;
@@ -153,7 +153,7 @@ void func_000BE260(void) {
         float alpha = D_00329234 * D_00314E54->alpha + (1.0f - D_00329234) * D_00314E54->prevAlpha;
         float b = ((1.0f - D_00329234) * D_00314E54->prevBright[0] + D_00329234 * D_00314E54->bright[0]) * 0.9f + 0.1f;
         float fade = (1.0f - t) * alpha;
-        unsigned int color = func_00137870(fade * b, fade * b, fade * b, 1.0f);
+        unsigned int color = pack_argb(fade * b, fade * b, fade * b, 1.0f);
         for (i = 0; i < 20; i++) {
             float u = i * 0.05f;
             us[i] = u;
@@ -174,7 +174,7 @@ void func_000BE260(void) {
             ring = ((BeamTunnel *)ring)->rings[j];
             BeamVec *point = points;
             float fade = (1.0f - t) * alpha;
-            unsigned int color = func_00137870(fade * b, fade * b, fade * b, 1.0f);
+            unsigned int color = pack_argb(fade * b, fade * b, fade * b, 1.0f);
             for (i = 0; i < 20; i++) {
                 beamVertex((func_00131760() - 0.5f) * 40.0f + point->x,
                            (func_00131760() - 0.5f) * 40.0f + point->y,

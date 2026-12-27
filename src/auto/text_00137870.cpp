@@ -22,7 +22,7 @@ static __forceinline int ColorChannel(float f)
     return i;
 }
 
-unsigned int func_00137870(float r, float g, float b, float a)
+unsigned int pack_argb(float r, float g, float b, float a)
 {
   volatile int argb[4];
   int new_var;

@@ -73,14 +73,14 @@ void func_00070190(void) { int a[21]; memset(a,0,sizeof(a)); a[0]=0;a[1]=0;a[2]=
 
 void func_00070200(float *param_1, float *param_2)
 {
-  int func_00137870(int, int, int, int);
+  int pack_argb(int, int, int, int);
   void func_00137A20(void);
   void func_00137A60(int);
   extern float D_00332740, D_00332738, D_0033273C;
   int h;
   float a, b;
 
-  h = func_00137870(((int *)param_1)[0], ((int *)param_1)[1], ((int *)param_1)[2], ((int *)param_1)[3]);
+  h = pack_argb(((int *)param_1)[0], ((int *)param_1)[1], ((int *)param_1)[2], ((int *)param_1)[3]);
   b = param_2[1]; a = param_2[0];
   func_00137A20();
   D_00332738 = a; D_0033273C = b; D_00332740 = 1.0f;

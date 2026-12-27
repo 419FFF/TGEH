@@ -799,7 +799,7 @@ static __declspec(noinline) void func_0008EDF0(float *p)
   extern float D_00329234;
   extern float D_00302A04;
   extern float D_003029A0;
-  int func_00137870(float, float, float, float);
+  int pack_argb(float, float, float, float);
   struct Emit {
     static __forceinline void Vertex(float x, float y, float z, int color, float u, float v)
     {
@@ -820,7 +820,7 @@ static __declspec(noinline) void func_0008EDF0(float *p)
   float a, b, c;
 
   b = 1.0f - ((1.0f - D_00329234) * p[1] + D_00329234 * p[0]) / p[2];
-  int color = func_00137870(0.49019608f, 0.83529413f, 0.74901962f, b);
+  int color = pack_argb(0.49019608f, 0.83529413f, 0.74901962f, b);
   float t = 1.0f - b;
   b = t * p[3];
   float size = (t * t) * p[3];

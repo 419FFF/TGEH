@@ -207,7 +207,7 @@ void func_000669E0(void)
 
 void func_00066A50(float *color, float *rect, int *uv0, int *uv1)
 {
-  int func_00137870(int, int, int, int);
+  int pack_argb(int, int, int, int);
   void func_00137A20(void);
   void func_00137A60(int);
   void func_00137A90(int, int);
@@ -215,7 +215,7 @@ void func_00066A50(float *color, float *rect, int *uv0, int *uv1)
   int h;
   float a, b;
 
-  h = func_00137870(((int *)color)[0], ((int *)color)[1], ((int *)color)[2], ((int *)color)[3]);
+  h = pack_argb(((int *)color)[0], ((int *)color)[1], ((int *)color)[2], ((int *)color)[3]);
   b = rect[1]; a = rect[0];
   func_00137A20();
   D_00332738 = a; D_0033273C = b; D_00332740 = 1.0f;

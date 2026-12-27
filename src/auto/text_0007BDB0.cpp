@@ -106,7 +106,7 @@ void func_0007BE40(void)
   int func_00133F30(...);
   int func_001378E0(...);
   float func_00131210(float);
-  int func_00137870(float, float, float, int);
+  int pack_argb(float, float, float, int);
   int func_00115170(...);
   int func_0011FED0(...);
   int func_0012F250(...);
@@ -135,7 +135,7 @@ void func_0007BE40(void)
     float wave = func_00131210((seg[i].t - 0.5f) + (seg[i].t - 0.5f));
     wave = wave * wave * wave;
     float fade = 1.0f - wave;
-    int color = func_00137870(fade * seg[i].r, fade * seg[i].g, fade * seg[i].b, 0x3f800000);
+    int color = pack_argb(fade * seg[i].r, fade * seg[i].g, fade * seg[i].b, 0x3f800000);
     func_00115170(*(int *)(seg[i].o + 0x98), seg[i].a, obj_mtx);
     func_0011FED0(*(int *)(seg[i].o + 0x2c), parent_mtx);
     func_0012F250(world, obj_mtx, parent_mtx);

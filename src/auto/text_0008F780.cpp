@@ -146,7 +146,7 @@ void draw_marks(void)
   int func_00138440(...);
   int func_00133F30(...);
   int func_001378E0(...);
-  int func_00137870(float, float, float, float);
+  int pack_argb(float, float, float, float);
   int func_0012F610(...);
   int func_00137A60(...);
   int func_00137A90(float, float);
@@ -178,7 +178,7 @@ void draw_marks(void)
       }
       a = marks[n].life * marks[n].life;
       b = marks[n].size - a * marks[n].size;
-      colour = func_00137870(a * marks[n].r, a * marks[n].g, a * marks[n].b, 1.0f);
+      colour = pack_argb(a * marks[n].r, a * marks[n].g, a * marks[n].b, 1.0f);
       q0.x = -b; q0.y = b; q0.z = 0.0f;
       q1.x = b; q1.y = b; q1.z = 0.0f;
       q2.x = -b; q2.y = -b; q2.z = 0.0f;

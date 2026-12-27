@@ -419,14 +419,14 @@ static __forceinline void DrawGlyph(unsigned char &mode, float *a, float *b, int
   extern unsigned char D_002FA5BB;
   extern unsigned int D_0032B70C;
   extern float D_002FA520;
-  int func_00137870(float, float, float, float);
+  int pack_argb(float, float, float, float);
   int func_0006F4D0(int);
   if (D_002FA524 == 0 && D_002FA5BB != mode) {
     func_00073450(a, b, color, (int *)u, (int *)v);
     return;
   }
   if (D_002FA5BB == mode)
-    color = func_00137870(1.0f, (D_002FA520 * 127.0f + 128.0f) * 0.00392156886f,
+    color = pack_argb(1.0f, (D_002FA520 * 127.0f + 128.0f) * 0.00392156886f,
                           (D_002FA520 * 51.0f + 102.0f) * 0.00392156886f, 0.698039234f);
   func_0006F4D0(1);
   ((void (*)(unsigned char, float *, float *, int, float *, float *))D_0032B70C)(mode, a, b, color, u, v);

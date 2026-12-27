@@ -35,8 +35,8 @@ void func_00120E50(int a0, int a1) {
 void func_00120E70(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4)
 {
   extern undefined4 D_003293DC;
-  int func_00137870(...);
-  D_003293DC = func_00137870(param_1,param_2,param_3,param_4);
+  int pack_argb(...);
+  D_003293DC = pack_argb(param_1,param_2,param_3,param_4);
   return;
 }
 
