@@ -169,7 +169,7 @@ void func_000AB130(void) {
 }
 
 #pragma optimize("y", on)
-void func_000AB140(void)
+void stargate_draw_overlay(void)
 {
   extern int D_00324AFC, D_0031344C, D_00313448, D_002EEC00, D_00307DF8, D_00313B60, D_00313444, D_00329330;
   extern float *D_00313450;
