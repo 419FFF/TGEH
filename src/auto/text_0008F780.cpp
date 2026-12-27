@@ -214,7 +214,9 @@ void draw_marks(void)
   }
 }
 #pragma optimize("y", on)
-void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6)
+/* Adds a surface marker (decal) to the fixed pool of 32 marks: its colour, size, texture and an
+   orientation frame built from the surface normal. Does nothing when the pool is full. */
+void func_00090180(int *pos, int *normal_in, int texture, float size, unsigned int col, char flag)
 {
   extern int mark_count;
   extern char marks[];
@@ -227,59 +229,59 @@ void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6
   float func_0012EA60(float *);
   void vec3_cross(float *, float *, float *);
   struct V { float x, y, z; };
-  float a[3];
-  V b;
-  float c[3];
-  float ang, t1;
-  int *q;
+  float side[3];
+  V normal;
+  float up[3];
+  float angle, cos_a;
+  int *mark;
   if (mark_count < 0x20) {
-    q = (int *)(marks + mark_count * 0x70);
-    ((float *)q)[0] = (float)((col >> 16) & 0xff) * D_001D6008;
-    ((float *)q)[1] = (float)((col >> 8) & 0xff) * D_001D6008;
-    ((float *)q)[2] = (float)(col & 0xff) * D_001D6008;
-    q[4] = p3;
-    ((float *)q)[5] = 1.0f;
-    ((float *)q)[3] = float_1_0 / ((float)D_001E4618 * p4);
-    if (func_00131210(p1[1]) > D_001D3200) {
-      ang = func_00131760() * D_001D27AC;
-      b.x = ((V *)p1)->x;
-      b.y = ((V *)p1)->y;
-      b.z = ((V *)p1)->z;
-      if (*(int *)&b.y == 0x3f800000) {
-        t1 = Cos(ang);
-        a[0] = Sin(ang);
-        a[2] = t1;
+    mark = (int *)(marks + mark_count * 0x70);
+    ((float *)mark)[0] = (float)((col >> 16) & 0xff) * D_001D6008;
+    ((float *)mark)[1] = (float)((col >> 8) & 0xff) * D_001D6008;
+    ((float *)mark)[2] = (float)(col & 0xff) * D_001D6008;
+    mark[4] = texture;
+    ((float *)mark)[5] = 1.0f;
+    ((float *)mark)[3] = float_1_0 / ((float)D_001E4618 * size);
+    if (func_00131210(pos[1]) > D_001D3200) {
+      angle = func_00131760() * D_001D27AC;
+      normal.x = ((V *)pos)->x;
+      normal.y = ((V *)pos)->y;
+      normal.z = ((V *)pos)->z;
+      if (*(int *)&normal.y == 0x3f800000) {
+        cos_a = Cos(angle);
+        side[0] = Sin(angle);
+        side[2] = cos_a;
       } else {
-        a[0] = 1.0f;
-        a[2] = 0.0f;
+        side[0] = 1.0f;
+        side[2] = 0.0f;
       }
-      a[1] = 0.0f;
-      vec3_cross(c, (float *)&b, a);
-      func_0012EA60(c);
-      vec3_cross(a, c, (float *)&b);
-      func_0012EA60(a);
+      side[1] = 0.0f;
+      vec3_cross(up, (float *)&normal, side);
+      func_0012EA60(up);
+      vec3_cross(side, up, (float *)&normal);
+      func_0012EA60(side);
     } else {
-      b = *(V *)p1;
-      c[0] = 0.0f; c[1] = 1.0f; c[2] = 0.0f;
-      vec3_cross(a, (float *)&b, c);
-      func_0012EA60(a);
-      vec3_cross(c, a, (float *)&b);
-      func_0012EA60(c);
+      normal = *(V *)pos;
+      up[0] = 0.0f; up[1] = 1.0f; up[2] = 0.0f;
+      vec3_cross(side, (float *)&normal, up);
+      func_0012EA60(side);
+      vec3_cross(up, side, (float *)&normal);
+      func_0012EA60(up);
     }
-    q[8] = ((int *)a)[0];
-    q[9] = ((int *)a)[1];
-    q[10] = ((int *)a)[2];
-    q[12] = ((int *)c)[0];
-    q[13] = ((int *)c)[1];
-    q[14] = ((int *)c)[2];
-    q[16] = ((int *)&b)[0];
-    q[17] = ((int *)&b)[1];
-    q[18] = ((int *)&b)[2];
-    q[20] = p2[0];
-    q[21] = p2[1];
-    q[22] = p2[2];
-    ((char *)q)[0x60] = p6;
-    ((float *)q)[23] = 1.0f;
+    mark[8] = ((int *)side)[0];
+    mark[9] = ((int *)side)[1];
+    mark[10] = ((int *)side)[2];
+    mark[12] = ((int *)up)[0];
+    mark[13] = ((int *)up)[1];
+    mark[14] = ((int *)up)[2];
+    mark[16] = ((int *)&normal)[0];
+    mark[17] = ((int *)&normal)[1];
+    mark[18] = ((int *)&normal)[2];
+    mark[20] = normal_in[0];
+    mark[21] = normal_in[1];
+    mark[22] = normal_in[2];
+    ((char *)mark)[0x60] = flag;
+    ((float *)mark)[23] = 1.0f;
     mark_count++;
   }
 }
