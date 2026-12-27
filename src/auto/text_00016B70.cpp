@@ -648,10 +648,10 @@ void enemy_ai_update(int enemy)
 
 void func_00017FB0(int param_1) { int func_000487A0(...),func_000A1C00(...),heap_free(...); extern undefined4 D_00307D10; int p=*(int*)(param_1+0x110); func_000487A0(D_00307D10,*(undefined4*)(p+0x6c));func_000A1C00(*(undefined4*)(p+0x25c));func_000A1C00(*(undefined4*)(p+0x258));heap_free(p); }
 
-/* Sets up an object's combat state: a 0x4c-byte block at object+0x110 that holds the
-   spawn position (the target's, or the object's own), the attack damage and the
-   animation and hit-back ids. Also records the spike objects in the global list the
-   first time any object sets up combat. */
+/* Sets up an object's combat state: a 0x4c-byte block at object+0x110 holding its
+   position (the target's, else the SeenHeardAttack property, else a default), the
+   AttackDamage property, the animation and hit-back ids, and CurrentHealth. Also
+   records the spike objects in a global list the first time any object sets up combat. */
 void object_setup_combat_state(int object)
 {
   int func_00116A90(...);
