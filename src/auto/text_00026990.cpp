@@ -369,7 +369,7 @@ void spline_track_update(int param_1, int *param_2)
   int node_copy_front_matrix(...);
   int spline_eval(...);
   float func_0012EA60(...);
-  int func_0006B640(...);
+  int mat_set_from_direction(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_00048430(...);
@@ -383,7 +383,7 @@ void spline_track_update(int param_1, int *param_2)
     if (*((char *)param_2 + 8) != 0) {
       dir[1] = 0.0f;
       func_0012EA60(dir);
-      func_0006B640(mtx, dir);
+      mat_set_from_direction(mtx, dir);
     }
     node_set_matrix(*(int *)(param_1 + 0x2c), mtx, 0);
     node_commit_matrix(*(int *)(param_1 + 0x2c));
@@ -400,7 +400,7 @@ void spline_track_update(int param_1, int *param_2)
     if (*((char *)param_2 + 8) != 0) {
       dir[1] = 0.0f;
       func_0012EA60(dir);
-      func_0006B640(mtx, dir);
+      mat_set_from_direction(mtx, dir);
     }
     mtx[3][0] = pos[0];
     mtx[3][1] = pos[1];

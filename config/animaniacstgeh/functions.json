@@ -562227,6 +562227,7 @@
   "func_00064F40": "keyframe_path_update",
   "func_00066A50": "draw_quad_uv",
   "func_00067500": "text_scroll_draw",
+  "func_0006B640": "mat_set_from_direction",
   "func_000708D0": "mode_frame_update",
   "func_00072430": "Menu_DrawRects",
   "func_000749F0": "save_menu_update",

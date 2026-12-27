@@ -339,7 +339,7 @@ void func_0006B5A0(int p, int b)
     }
 }
 #pragma optimize("", on)
-void _func_0006B640(int *self, int *src)
+void mat_set_from_direction(int *self, int *src)
 {
     extern void vec3_cross(void*, void*, void*);
     extern float _func_0012EA60(void*);

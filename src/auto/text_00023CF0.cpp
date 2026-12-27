@@ -21,7 +21,7 @@ void _func_00023CF0(int self)
   int spline_eval(...);
   float func_0012EA60(...);
   int func_0012F120(...);
-  int func_0006B640(...);
+  int mat_set_from_direction(...);
   int node_set_matrix(...);
   int *func_0009C7A0(...);
   int node_commit_matrix(...);
@@ -65,7 +65,7 @@ void _func_00023CF0(int self)
   vec.y = 0;
   func_0012EA60(&vec);
   func_0012F120(&mat);
-  func_0006B640(&mat, &vec);
+  mat_set_from_direction(&mat, &vec);
   *(Vec3 *)mat.m[3] = *(Vec3 *)&pos;
   node_set_matrix(*(int *)(self + 0x2c), &mat, 1);
   node_commit_matrix(*(int *)(self + 0x2c));
@@ -94,7 +94,7 @@ void func_00023F00(int param_1)
   int func_000480E0(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
-  int func_0006B640(...);
+  int mat_set_from_direction(...);
   int *func_0009C7A0(...);
   int func_000A1F50(...);
   void func_0012ECA0(void *, float);
@@ -215,7 +215,7 @@ void func_00023F00(int param_1)
     mat.m[3][1] = target.y;
     mat.m[3][2] = target.z;
     mat.m[3][3] = 1.0f;
-    func_0006B640(&mat, &dir);
+    mat_set_from_direction(&mat, &dir);
     node_set_matrix(self->node, &mat, 1);
     break;
   }
