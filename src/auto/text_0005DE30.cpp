@@ -230,6 +230,9 @@ char func_0005E4B0()
     return 1;
 }
 
+/* Per-frame camera update: follows the player's position, pushes the camera
+   out of walls and above the floor, keeps it clear of obstacles, and runs the
+   camera's special mode (state 0x47 just eases toward the player). */
 void func_0005E650()
 {
     extern int g_player, D_00307D08, D_00313A98, D_00313AFC;
@@ -265,12 +268,12 @@ void func_0005E650()
 
     CameraScratch5E650 work;
     V3* correction = (V3*)&D_002EEECC;
-    register int* mode = *(int**)(g_player + 0x110);
+    register int* player_state = *(int**)(g_player + 0x110);
     D_002EEEBC = D_002EEE94;
     D_002EEEC8 = D_002EEEA0;
     func_0005CCF0(&D_002EEE94);
     func_00060980();
-    if (*mode != 0x47 && !func_0005E4B0())
+    if (*player_state != 0x47 && !func_0005E4B0())
         return;
 
     func_0005DB00();
@@ -282,7 +285,7 @@ void func_0005E650()
     func_0012ECA0(correction, 0.7f);
     func_0012E750(&D_002EEE58);
 
-    if (*mode == 0x13) {
+    if (*player_state == 0x13) {
         func_001100A0(*(int*)(g_player + 0x2c), &work.transform);
         work.probe.x = 0.0f;
         work.probe.y = 0.0f;
@@ -295,7 +298,7 @@ void func_0005E650()
             vec3_add_to(&D_002EEE58, &work.probe);
         }
     }
-    if (*mode == 0x47) {
+    if (*player_state == 0x47) {
         g_cameraPosition.x = (g_cameraPosition.x * D_001D2B64 + D_002EEE94.x) * D_001D32C4;
         g_cameraPosition.z = (g_cameraPosition.z * D_001D2B64 + D_002EEE94.z) * D_001D32C4;
         return;
@@ -308,7 +311,7 @@ void func_0005E650()
     if (!D_002EEE84) {
         if (D_002EEF29 == 0) {
             func_0005DD10();
-            unsigned long state = *mode;
+            unsigned long state = *player_state;
             if (state == 0x12 || state == 0x13)
                 D_002EEED0 += (D_002EEE94.y - g_cameraPosition.y) * D_001D4F8C;
             else
