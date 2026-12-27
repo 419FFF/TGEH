@@ -227,44 +227,45 @@ static __declspec(noinline) void func_00132300(int *src, unsigned int count, Ver
   }
 }
 
-/* fills the vertex streams the mesh's format has */
+/* Fills one vertex stream for each vertex attribute the mesh's format has, in format bit
+   order, then finishes the buffers. Each stream index follows the one before it. */
 static __declspec(noinline) void func_00132350(MeshBuffers *buffers, MeshData *mesh)
 {
   void func_00136440(void);
-  int n;
+  int stream;
   unsigned int flags = buffers->flags;
   if (flags & 0x40000) {
-    n = 4;
+    stream = 4;
   } else {
     FillBuffer(&buffers->streams[0], mesh->positions, buffers->vertexCount, buffers->streams[0].stride);
-    n = 1;
+    stream = 1;
   }
   if ((flags & 1) && mesh->f1c) {
-    FillBuffer(&buffers->streams[n], mesh->f1c, buffers->vertexCount, buffers->streams[n].stride);
-    n++;
+    FillBuffer(&buffers->streams[stream], mesh->f1c, buffers->vertexCount, buffers->streams[stream].stride);
+    stream++;
   }
   if ((flags & 2) && mesh->f20) {
-    FillBuffer(&buffers->streams[n], mesh->f20, buffers->vertexCount, buffers->streams[n].stride);
-    n++;
+    FillBuffer(&buffers->streams[stream], mesh->f20, buffers->vertexCount, buffers->streams[stream].stride);
+    stream++;
   }
   if ((flags & 4) && mesh->f24) {
-    FillBuffer(&buffers->streams[n], mesh->f24, buffers->vertexCount, buffers->streams[n].stride);
-    n++;
+    FillBuffer(&buffers->streams[stream], mesh->f24, buffers->vertexCount, buffers->streams[stream].stride);
+    stream++;
   }
   if ((flags & 8) && mesh->f28) {
-    FillBuffer(&buffers->streams[n], mesh->f28, buffers->vertexCount, buffers->streams[n].stride);
-    n++;
+    FillBuffer(&buffers->streams[stream], mesh->f28, buffers->vertexCount, buffers->streams[stream].stride);
+    stream++;
   }
   if ((flags & 0x10) && mesh->normals) {
-    func_00132280(mesh->normals, buffers->vertexCount, &buffers->streams[n]);
-    n++;
+    func_00132280(mesh->normals, buffers->vertexCount, &buffers->streams[stream]);
+    stream++;
   }
   if ((flags & 0x100000) && mesh->tangents) {
-    func_00132300(mesh->tangents, buffers->vertexCount, &buffers->streams[n]);
-    n++;
+    func_00132300(mesh->tangents, buffers->vertexCount, &buffers->streams[stream]);
+    stream++;
   }
   if ((flags & 0x20000) && mesh->weights) {
-    FillBuffer(&buffers->streams[n], mesh->weights, buffers->vertexCount, buffers->streams[n].stride);
+    FillBuffer(&buffers->streams[stream], mesh->weights, buffers->vertexCount, buffers->streams[stream].stride);
   }
   func_00136440();
 }
