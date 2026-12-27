@@ -356,9 +356,11 @@ extern int g_game_time;
 
 #pragma optimize("y", on)
 
+// Per-frame update of the stage-clear sequence: runs the step in D_0031B9B0,
+// shows the result panels and the Edgar pieces, then lets the player go on.
 void func_000D6E80()
 {
-    struct Level { char pad0[0x10]; short unk10; char pad12[6]; };
+    struct StageRow { char pad0[0x10]; short unk10; char pad12[6]; };
     extern int D_0031E504, D_0031B9D0, D_0031BA60;
     extern char D_0031B9C0, D_0031E4E0, D_0031E500;
     extern char D_001DB028, D_0031BCA0, D_001DAF88, D_001DADE8, D_001DB01C, D_0031B910, D_001DABE8;
@@ -376,8 +378,8 @@ void func_000D6E80()
     void func_0001B520(int, int, int), effect_start(char *, int, void *, int, int);
     void func_00090180(void *, float *, float, float, unsigned int, int);
 
-    signed char count = 0;
-    char done = 0;
+    signed char timer = 0;
+    char finished = 0;
     switch (D_0031B9B0) {
     case 0x11:
         D_0031B9B0 = 0x12;
@@ -385,12 +387,12 @@ void func_000D6E80()
         break;
     case 0x12: {
         signed char elapsed = (signed char)(D_0031E504 * 0.05f);
-        count = 3 - elapsed;
-        if (count < 1)
-            count = 1;
+        timer = 3 - elapsed;
+        if (timer < 1)
+            timer = 1;
         func_000D56C0(&D_001DB028, 0x13);
         func_000D50D0(&D_0031B860, &D_001D2968, 2);
-        func_000D58C0(&D_0031BCA0, count, 1);
+        func_000D58C0(&D_0031BCA0, timer, 1);
         func_000D5A30();
         if (!(++D_0031E504 & 1))
             func_00103990(func_001031C0(D_0031B9D0, &D_001DAF88), 0);
@@ -414,23 +416,23 @@ void func_000D6E80()
         func_000D6B70();
         func_000D5810();
         func_000D6C00();
-        done = func_000D5C80();
-        if ((*(Level **)(D_00307D08 + 0x10))[D_00313A88].unk10 != 0 && D_0031E4E0 == 3) {
-            count = 1;
-            char selection = func_000D5A30();
-            if (selection == 0)
+        finished = func_000D5C80();
+        if ((*(StageRow **)(D_00307D08 + 0x10))[D_00313A88].unk10 != 0 && D_0031E4E0 == 3) {
+            timer = 1;
+            char choice = func_000D5A30();
+            if (choice == 0)
                 func_00103990(func_001031C0(D_0031B9D0, &D_001DB00C), 0);
-            else if (selection == 3)
+            else if (choice == 3)
                 func_00103990(func_001031C0(D_0031B9D0, &D_001DAFFC), 0);
             else
                 func_00103990(func_001031C0(D_0031B9D0, &D_001DAFE0), 0);
-            if (selection == 3) {
+            if (choice == 3) {
                 D_0031B9B0 = 0x16;
                 D_0031B900 = 0x1c;
                 D_0031E4EC = g_game_time;
             }
         }
-        if (func_000D5C00(count)) {
+        if (func_000D5C00(timer)) {
             D_0031B9B0 = 0x18;
             D_0031E4F0 = g_game_time;
             func_000ECB20(0, 50.0f, 5.0f);
@@ -475,7 +477,7 @@ void func_000D6E80()
             func_000B6C80();
         return;
     }
-    if (done)
+    if (finished)
         func_000D5AD0(0);
     else
         func_000D5AD0(&D_0031BCA0);
