@@ -527,6 +527,9 @@ struct Vec3_000A0780 {
 
 #pragma optimize("", on)
 #pragma optimize("y", on)
+// Per-frame camera update: while the camera is in its follow mode, aims it
+// from the current view basis at the target, and steps the camera's shake and
+// pan timers; otherwise it eases the shake back to zero and calls off the pan.
 void _func_000A0780(void)
 {
     extern int D_00311548;
@@ -557,7 +560,7 @@ void _func_000A0780(void)
     extern void func_0009F990();
     extern int func_00083200(int), func_00110060(int, void *), func_00011CB0(void *, void *), func_00063090(void *);
     extern int func_0009F890(float, float, void *), func_0012ECA0(void *, float), func_0012F7A0(void *, void *), func_000A05D0(bool);
-    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float view_matrix[16];
     __declspec(align(16)) float basis[16];
     __declspec(align(16)) float origin[4];
     __declspec(align(16)) float direction[4];
@@ -588,8 +591,8 @@ void _func_000A0780(void)
         func_0009F990();
         return;
     }
-    func_00110060(D_00313B60, m);
-    func_00011CB0(basis, m);
+    func_00110060(D_00313B60, view_matrix);
+    func_00011CB0(basis, view_matrix);
     origin[3] = 1.0f;
     basis[12] += basis[0] * D_003115DC;
     basis[13] += basis[1] * D_003115DC;
@@ -613,7 +616,7 @@ void _func_000A0780(void)
         func_00063090(angles);
         func_0009F890(angles[0] + 320.0f, angles[1] + 240.0f, direction);
         func_0012ECA0(direction, 5000.0f);
-        func_0012F7A0(direction, m);
+        func_0012F7A0(direction, view_matrix);
     }
     func_000A05D0(D_00307D08->keys[D_00313B4C].weight != 0.0f && D_001E4630);
     if (D_00307D08->keys[D_00313B4C].weight != 0.0f && D_001E4630) {
