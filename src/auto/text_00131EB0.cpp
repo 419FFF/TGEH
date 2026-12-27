@@ -287,48 +287,51 @@ static __declspec(noinline) void func_001325C0(MeshData *mesh)
   heap_free(mesh);
 }
 
-static __declspec(noinline) MeshData *func_00132660(MeshData *mesh)
+// Deep-copies a mesh: the MeshData struct and each array it holds (positions,
+// normals, tangents, weights, indices and the other vertex arrays) into fresh
+// heap blocks sized by its vertex, weight and index counts. Returns the copy.
+static __declspec(noinline) MeshData *func_00132660(MeshData *src)
 {
   MeshData *copy = (MeshData *)func_00116A90(sizeof(MeshData), 1, 0);
   memset(copy, 0, sizeof(MeshData));
-  copy->indexCount = mesh->indexCount;
-  copy->vertexCount = mesh->vertexCount;
-  copy->weightCount = mesh->weightCount;
-  if (mesh->positions) {
-    copy->positions = func_00116A90(mesh->vertexCount * 12, 1, 1);
-    memcpy(copy->positions, mesh->positions, mesh->vertexCount * 12);
+  copy->indexCount = src->indexCount;
+  copy->vertexCount = src->vertexCount;
+  copy->weightCount = src->weightCount;
+  if (src->positions) {
+    copy->positions = func_00116A90(src->vertexCount * 12, 1, 1);
+    memcpy(copy->positions, src->positions, src->vertexCount * 12);
   }
-  if (mesh->normals) {
-    copy->normals = (float *)func_00116A90(mesh->vertexCount * 12, 1, 1);
-    memcpy(copy->normals, mesh->normals, mesh->vertexCount * 12);
+  if (src->normals) {
+    copy->normals = (float *)func_00116A90(src->vertexCount * 12, 1, 1);
+    memcpy(copy->normals, src->normals, src->vertexCount * 12);
   }
-  if (mesh->f1c) {
-    copy->f1c = func_00116A90(mesh->vertexCount * 8, 1, 1);
-    memcpy(copy->f1c, mesh->f1c, mesh->vertexCount * 8);
+  if (src->f1c) {
+    copy->f1c = func_00116A90(src->vertexCount * 8, 1, 1);
+    memcpy(copy->f1c, src->f1c, src->vertexCount * 8);
   }
-  if (mesh->f20) {
-    copy->f20 = func_00116A90(mesh->vertexCount * 8, 1, 1);
-    memcpy(copy->f20, mesh->f20, mesh->vertexCount * 8);
+  if (src->f20) {
+    copy->f20 = func_00116A90(src->vertexCount * 8, 1, 1);
+    memcpy(copy->f20, src->f20, src->vertexCount * 8);
   }
-  if (mesh->f24) {
-    copy->f24 = func_00116A90(mesh->vertexCount * 8, 1, 1);
-    memcpy(copy->f24, mesh->f24, mesh->vertexCount * 8);
+  if (src->f24) {
+    copy->f24 = func_00116A90(src->vertexCount * 8, 1, 1);
+    memcpy(copy->f24, src->f24, src->vertexCount * 8);
   }
-  if (mesh->f28) {
-    copy->f28 = func_00116A90(mesh->vertexCount * 8, 1, 1);
-    memcpy(copy->f28, mesh->f28, mesh->vertexCount * 8);
+  if (src->f28) {
+    copy->f28 = func_00116A90(src->vertexCount * 8, 1, 1);
+    memcpy(copy->f28, src->f28, src->vertexCount * 8);
   }
-  if (mesh->tangents) {
-    copy->tangents = (int *)func_00116A90(mesh->vertexCount * 16, 1, 1);
-    memcpy(copy->tangents, mesh->tangents, mesh->vertexCount * 16);
+  if (src->tangents) {
+    copy->tangents = (int *)func_00116A90(src->vertexCount * 16, 1, 1);
+    memcpy(copy->tangents, src->tangents, src->vertexCount * 16);
   }
-  if (mesh->weights) {
-    copy->weights = func_00116A90(mesh->vertexCount * mesh->weightCount * 4, 1, 1);
-    memcpy(copy->weights, mesh->weights, mesh->vertexCount * mesh->weightCount * 4);
+  if (src->weights) {
+    copy->weights = func_00116A90(src->vertexCount * src->weightCount * 4, 1, 1);
+    memcpy(copy->weights, src->weights, src->vertexCount * src->weightCount * 4);
   }
-  if (mesh->indices) {
-    copy->indices = func_00116A90(mesh->indexCount * 2, 1, 1);
-    memcpy(copy->indices, mesh->indices, mesh->indexCount * 2);
+  if (src->indices) {
+    copy->indices = func_00116A90(src->indexCount * 2, 1, 1);
+    memcpy(copy->indices, src->indices, src->indexCount * 2);
   }
   return copy;
 }
