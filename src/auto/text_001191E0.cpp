@@ -183,7 +183,7 @@ void _func_00119A80(int a, int *b)
 
 void _func_00119B00(int a, int *b) { if (*(int *)(a+0xb0)) { unsigned int i=0; float *p=(float *)(a+0x8c); do { if (!b[i*2]) return; p[-1]=_func_0013E9E0(b[i*2]); p[0]=_func_0013E9E0(b[i*2+1]); ++i; p+=2; } while(i<4); } }
 
-void func_00119B50(int self, int *args)
+void set_blend_factors(int self, int *args)
 {
   int stricmp_ci(...);
   int func_0013E9DB(...);

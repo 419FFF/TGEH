@@ -27,7 +27,7 @@ void ui_tree_init(int capacity)
     extern char D_001DF524, D_001DF518, D_001D88C0;
     void func_0011A300(), func_0011A330(), func_0011A350(), func_000688D0(), texture_table_add_names();
     void func_001191E0(), material_parse_keywords(), func_00119750(), func_00119A80(), func_00119B00();
-    void func_00119B50(), func_00119CF0(), func_00119D10(), func_00119D30(), func_00119D70();
+    void set_blend_factors(), func_00119CF0(), func_00119D10(), func_00119D30(), func_00119D70();
     void func_00119DA0(), func_001191B0(), func_00119E40(), func_00119ED0(), func_00119F80();
     void func_0011A040(), func_0011A0B0(), func_0011A120(), func_0011A190(), func_0011A200();
     void func_00118240(), func_00118A80(), func_00118B70(), func_00118BA0(), func_00118CB0();
@@ -69,7 +69,7 @@ void ui_tree_init(int capacity)
         func_00125D20(group, &D_001DF5C4, func_00119750);
         func_00125D20(group, &D_001DF5BC, func_00119A80);
         func_00125D20(group, &D_001DF5B4, func_00119B00);
-        func_00125D20(group, &D_001DF5A8, func_00119B50);
+        func_00125D20(group, &D_001DF5A8, set_blend_factors);
         func_00125D20(group, &D_001DF618, func_00119CF0);
         func_00125D20(group, &D_001DF59C, func_00119D10);
         func_00125D20(group, &D_001DF590, func_00119D30);
