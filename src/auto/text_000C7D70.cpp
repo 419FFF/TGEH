@@ -182,6 +182,9 @@ float func_000C8100(float x)
   return new_var;
 }
 
+// Starts a level: finds its path and measures its length (stored per segment in D_0031625C),
+// then sets up the 25 pickup objects with their types, point values and values, clears the eight
+// slot flags, and starts the level's HUD and timer objects.
 void _func_000C8180(int param_1)
 {
   extern int D_00316930, D_00316214, D_00316258, D_003161C0, D_00316218;
