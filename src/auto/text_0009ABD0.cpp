@@ -25,7 +25,7 @@ extern char *D_00324AFC; extern char *D_00308098; extern int D_003080AC; extern 
 extern int D_00313B60; extern int D_00307D20[]; extern float D_00307DF4; extern float D_00307D50; extern float D_00307D54; extern float D_00307D58;
 extern int D_00313B54; extern char *D_003248A0; extern char *D_00324850; extern char *D_00324924; extern char *D_003248C4;
 extern int D_00332380; extern char D_00332720; extern int D_00307DCC; extern float D_00307DFC; extern char D_00308151;
-extern unsigned int D_00307DD0; extern char *D_00307F08[]; extern unsigned int D_00307D14; extern int D_00313B00;
+extern unsigned int g_visible_count; extern char *D_00307F08[]; extern unsigned int D_00307D14; extern int D_00313B00;
 extern unsigned int D_00307D64; extern unsigned int D_001E4620; extern unsigned int D_001E4618; extern unsigned int D_001E46B4;
 extern char *D_00307D08; extern int D_00313B34; extern int D_00313B28; extern int D_00313AD0; extern int D_00313A84;
 extern int D_00313A90; extern int D_00313B50; extern int D_00313AC4; extern int D_00313B08; extern float D_00307E00; extern int D_002EEC00;
@@ -220,7 +220,7 @@ void func_0009ABD0(void)
         int cam;
         _func_001100A0(D_00313B60, &cam);
     }
-    for (k = 0; k < D_00307DD0; k++)
+    for (k = 0; k < g_visible_count; k++)
         _func_00110330(*(int *)(D_00307F08[k] + 0x2c), 1);
     _func_00067E00();
     if (door_settle_time > g_game_time)

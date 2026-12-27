@@ -562146,6 +562146,7 @@
   "D_00307D18": "g_string_pool",
   "D_00307DB0": "door_settle_time",
   "D_00307DB4": "g_game_time",
+  "D_00307DD0": "g_visible_count",
   "D_00307DF8": "g_player",
   "D_0030C630": "g_objects",
   "D_00313804": "door_objects",

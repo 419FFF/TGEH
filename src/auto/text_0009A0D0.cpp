@@ -81,7 +81,7 @@ void func_0009A1E0(void)
 
 void Scene_CollectVisibleObjects(void)
 {
-  extern int D_00307DD0, D_00313B60, D_00324AFC, D_00307F08;
+  extern int g_visible_count, D_00313B60, D_00324AFC, D_00307F08;
   int func_001100A0(...);
   int vec3_sub(...);
   float Vec3Normalize(...);
@@ -99,7 +99,7 @@ void Scene_CollectVisibleObjects(void)
   int obj;
   float dist;
 
-  D_00307DD0 = 0;
+  g_visible_count = 0;
   func_001100A0(D_00313B60, &camera);
   for (i = 0; i < *(unsigned int *)(D_00324AFC + 0xe4); i++) {
     for (node = *(int **)(*(int *)(D_00324AFC + 0xe8 + i * 8) + 0x294); node != 0; node = (int *)*node) {
@@ -126,7 +126,7 @@ void Scene_CollectVisibleObjects(void)
           continue;
       }
       func_00110330(*(int *)(obj + 0x2c), 0);
-      *(&D_00307F08 + D_00307DD0++) = obj;
+      *(&D_00307F08 + g_visible_count++) = obj;
       *(unsigned short *)(obj + 0x10) |= 0x10;
     }
   }
