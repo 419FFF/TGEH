@@ -26,45 +26,75 @@ void func_0007DD50(void) { extern int D_002FADF4; extern int D_002FADF0; extern 
 
 void func_0007DD80(int param_1, float param_2) { double value=param_2; *(float*)(param_1+0xe8)=(float)value; }
 
-void func_0007DD90(int *p, undefined4 q){int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CF90(...); float func_00131760(...); float func_0012EA60(...); extern float float_1_0,D_001D2B60,D_001D31C8,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC; unsigned int i; *p=mesh_alloc(0x32,0x32,4,4,1);
-for(i=0;i<600;){
-*(float *)(*(int *)(*p+4)+i)=func_00131760()*2-float_1_0;
-*(int *)(*(int *)(*p+4)+i+4)=0;
-*(float *)(*(int *)(*p+4)+i+8)=func_00131760()*2-float_1_0;
-func_0012EA60((void *)(*(int *)(*p+4)+i));
-*(int *)(*(int *)(*p+12)+i)=*(int *)(*(int *)(*p+4)+i);
-*(int *)(*(int *)(*p+12)+i+4)=0x3e99999a;
-*(int *)(*(int *)(*p+12)+i+8)=*(int *)(*(int *)(*p+4)+i+8);
-*(float *)(*(int *)(*p+4)+i)=func_00131760()**(float *)(*(int *)(*p+4)+i)*D_001D2B60;
-*(float *)(*(int *)(*p+4)+i+4)=(float)((long double)*(float *)(*(int *)(*p+4)+i+4)-D_001D31C8);
-*(float *)(*(int *)(*p+4)+i+8)=func_00131760()**(float *)(*(int *)(*p+4)+i+8)*D_001D2B60;
-*(float *)(*(int *)(*p+12)+i)=(float)((long double)*(float *)(*(int *)(*p+12)+i)*D_001D28C0);
-float *a=(float *)(*(int *)(*p+12)+8+i);
-float *b=(float *)(*(int *)(*p+12)+8+i);
-i+=12;
-*b=(float)((long double)*a*D_001D28C0);
+/* Allocates the particle mesh at *mesh_ref (50 particles) and fills it: random
+   positions, normals and colours, fixed corner and uv tables, then sets up the
+   emitter state through the helpers below. */
+void func_0007DD90(ParticleMesh **mesh_ref, undefined4 emitter)
+{
+    ParticleMesh *mesh_alloc(...);
+    int func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CF90(...);
+    float func_00131760(...);
+    float func_0012EA60(...);
+    extern float float_1_0, D_001D2B60, D_001D31C8, D_001D28C0, D_001D2C00, D_001D29D8, float_0_1, D_001D37AC;
+    unsigned int i;
+    float *a, *b, f;
+
+    *mesh_ref = mesh_alloc(0x32, 0x32, 4, 4, 1);
+
+    /* Particles: position in [-1, 1), normal (x, 0.3, z) and scaled colour. */
+    for (i = 0; i < 600;) {
+        *(float *)((*mesh_ref)->positions + i) = func_00131760() * 2 - float_1_0;
+        *(int *)((*mesh_ref)->positions + i + 4) = 0;
+        *(float *)((*mesh_ref)->positions + i + 8) = func_00131760() * 2 - float_1_0;
+        func_0012EA60((void *)((*mesh_ref)->positions + i));
+        *(int *)((*mesh_ref)->normals + i) = *(int *)((*mesh_ref)->positions + i);
+        *(int *)((*mesh_ref)->normals + i + 4) = 0x3e99999a; /* 0.3f */
+        *(int *)((*mesh_ref)->normals + i + 8) = *(int *)((*mesh_ref)->positions + i + 8);
+        *(float *)((*mesh_ref)->positions + i) = func_00131760() * *(float *)((*mesh_ref)->positions + i) * D_001D2B60;
+        *(float *)((*mesh_ref)->positions + i + 4) = (float)((long double)*(float *)((*mesh_ref)->positions + i + 4) - D_001D31C8);
+        *(float *)((*mesh_ref)->positions + i + 8) = func_00131760() * *(float *)((*mesh_ref)->positions + i + 8) * D_001D2B60;
+        *(float *)((*mesh_ref)->normals + i) = (float)((long double)*(float *)((*mesh_ref)->normals + i) * D_001D28C0);
+        a = (float *)((*mesh_ref)->normals + 8 + i);
+        b = (float *)((*mesh_ref)->normals + 8 + i);
+        i += 12;
+        *b = (float)((long double)*a * D_001D28C0);
+    }
+
+    /* Colours: 4 entries of 16 bytes, rgb random and a = 1. */
+    i = 0;
+    do {
+        *(float *)((*mesh_ref)->colors + i) = func_00131760() * D_001D2C00 + D_001D29D8;
+        *(float *)((*mesh_ref)->colors + i + 4) = func_00131760() * D_001D2C00 + D_001D29D8;
+        f = func_00131760() * float_0_1 + D_001D37AC;
+        i += 16;
+        *(float *)((*mesh_ref)->colors + i - 8) = f;
+        *(int *)((*mesh_ref)->colors + i - 4) = 0x3f800000; /* 1.0f */
+    } while (i < 0x40);
+
+    /* Corner table: eight constant floats. */
+    *(int *)((*mesh_ref)->corners) = 0x41b40000;
+    *(int *)((*mesh_ref)->corners + 4) = 0x41b40000;
+    *(int *)((*mesh_ref)->corners + 8) = 0x42160000;
+    *(int *)((*mesh_ref)->corners + 12) = 0x42160000;
+    *(int *)((*mesh_ref)->corners + 16) = 0x42520000;
+    *(int *)((*mesh_ref)->corners + 20) = 0x42520000;
+    *(int *)((*mesh_ref)->corners + 24) = 0x42870000;
+    *(int *)((*mesh_ref)->corners + 28) = 0x42870000;
+
+    /* UV rectangle: (0, 0) to (1, 1). */
+    *(int *)((*mesh_ref)->uvs) = 0;
+    *(int *)((*mesh_ref)->uvs + 4) = 0;
+    *(int *)((*mesh_ref)->uvs + 8) = 0x3f800000;
+    *(int *)((*mesh_ref)->uvs + 12) = 0x3f800000;
+
+    func_0011CDF0(emitter);
+    func_0011CE20(emitter, 0);
+    func_0011CE10(emitter, 0);
+    func_0011CE30(emitter, 0x442f0000, 0x44a28000);
+    func_0011CE50(emitter, 0, 0, 0, 0);
+    func_0011CF30(emitter, 0xc25c0000, 0xc25c0000);
+    func_0011CF90(emitter, 0, 0, 0xc3fa0000, 0);
 }
-i=0; do{
-*(float *)(*(int *)(*p+20)+i)=func_00131760()*D_001D2C00+D_001D29D8;
-*(float *)(*(int *)(*p+20)+i+4)=func_00131760()*D_001D2C00+D_001D29D8;
-float f=func_00131760()*float_0_1+D_001D37AC;
-i+=16;
-*(float *)(*(int *)(*p+20)+i-8)=f;
-*(int *)(*(int *)(*p+20)+i-4)=0x3f800000;
-}while(i<0x40);
-*(int *)(*(int *)(*p+28))=0x41b40000;
-*(int *)(*(int *)(*p+28)+4)=0x41b40000;
-*(int *)(*(int *)(*p+28)+8)=0x42160000;
-*(int *)(*(int *)(*p+28)+12)=0x42160000;
-*(int *)(*(int *)(*p+28)+16)=0x42520000;
-*(int *)(*(int *)(*p+28)+20)=0x42520000;
-*(int *)(*(int *)(*p+28)+24)=0x42870000;
-*(int *)(*(int *)(*p+28)+28)=0x42870000;
-*(int *)(*(int *)(*p+36))=0;
-*(int *)(*(int *)(*p+36)+4)=0;
-*(int *)(*(int *)(*p+36)+8)=0x3f800000;
-*(int *)(*(int *)(*p+36)+12)=0x3f800000;
-func_0011CDF0(q);func_0011CE20(q,0);func_0011CE10(q,0);func_0011CE30(q,0x442f0000,0x44a28000);func_0011CE50(q,0,0,0,0);func_0011CF30(q,0xc25c0000,0xc25c0000);func_0011CF90(q,0,0,0xc3fa0000,0);}
 
 void func_0007DFF0(void) {
     extern int D_001D66B0;
