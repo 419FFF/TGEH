@@ -35,7 +35,7 @@ void _func_00064DF0(void)
   extern int D_002F7718;
   extern int keyframe_flag, D_002F771C;
   extern char D_001D5580;
-  extern int _func_001229B0(...);
+  extern int camera_create(...);
   extern int _func_00063F30(...);
   keyframe_flag = 0;
   D_002F771C = 0;
@@ -44,7 +44,7 @@ void _func_00064DF0(void)
   D_002F76F0 = D_001E3B60;
   keyframe_time = 0.0f;
   keyframe_state = 5;
-  D_002F7718 = _func_001229B0(&D_001D5580);
+  D_002F7718 = camera_create(&D_001D5580);
   _func_00063F30(D_002F7718, 0x4019999a, 0x404ccccd);
 }
 

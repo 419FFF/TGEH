@@ -177,7 +177,7 @@ void func_000844E0(void)
   int func_00110370(void *);
   void func_00083FF0(int);
   void func_00122A70();
-  char *func_001229B0(char *);
+  char *camera_create(char *);
   void func_0012F120(float *);
   struct { int a; int b; int c; void *d; void *e; int f; int g; } s;
   unsigned int i;
@@ -193,7 +193,7 @@ void func_000844E0(void)
       *(int *)((char *)D_002FBBDC + i) = 0;
     }
     func_00122A70();
-    D_002FBBD0 = func_001229B0(D_001D68F4);
+    D_002FBBD0 = camera_create(D_001D68F4);
     *(int *)(D_002FBBD0 + 0xe0) = 0;
     *(float *)(D_002FBBD0 + 0xec) = 10.0f;
     *(float *)(D_002FBBD0 + 0xf0) = 1000000.0f;
@@ -272,7 +272,7 @@ void func_00084740(void) {
 // Prototypes
 void func_00110370(undefined1 local_1c[4]);
 void func_00122A70();
-void func_001229B0(undefined *ptr);
+void camera_create(undefined *ptr);
 void func_0012F120(undefined *ptr);
 
 // Globals

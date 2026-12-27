@@ -63,7 +63,7 @@ void func_000F5F70(void)
   struct Params { int kind; float color[3]; int flags[2]; float scale; int tail[2]; };
   extern char D_001D5580, D_001D68E4, D_001DCEFC, D_001DCEEC, D_001DCEDC, D_001D29C7;
   extern int D_00324928, D_0032491C, D_00324920, D_00324930, D_00324934, D_00324938, D_003248C4, D_00324924;
-  int func_001229B0(char *);
+  int camera_create(char *);
   void func_00063F30(int, float, float);
   int func_0011F890(char *, Params *);
   void func_0012F120(float *);
@@ -75,7 +75,7 @@ void func_000F5F70(void)
   void func_00110420(int, F5Frame *);
   __declspec(align(16)) float m[16];
 
-  D_00324928 = func_001229B0(&D_001D5580);
+  D_00324928 = camera_create(&D_001D5580);
   func_00063F30(D_00324928, 1.2f, 1.6f);
   {
     Params a;

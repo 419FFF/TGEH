@@ -19,7 +19,7 @@ void func_00077F50(void)
   int func_0011BF40(...);
   int func_00120BF0(...);
   int func_0006F3F0(...);
-  int func_001229B0(...);
+  int camera_create(...);
   int func_00063F30(...);
   int func_00105380(...);
   int func_0009EEA0(...);
@@ -109,7 +109,7 @@ void func_00077F50(void)
   D_002FA550 = 0;
   D_002FA574 = 0;
   D_002FA52C = 0;
-  D_002FA55C = func_001229B0(D_001D63C4);
+  D_002FA55C = camera_create(D_001D63C4);
   func_00063F30(D_002FA55C, 0x3ff8e475, 0x4025e304);
   g_string_pool = func_00105380(0x800);
   func_0009EEA0(D_001D63B0);

@@ -387,7 +387,7 @@ void func_00124330(int param_1, int param_2)
   extern int D_003311A8, D_003311C8, D_003311CC, D_00331184, D_00331198, D_003311AC;
   extern float D_003311D0;
   extern char D_0033151C, D_001DF694, D_001DF67C;
-  int func_001229B0(...);
+  int camera_create(...);
   int func_0013BB30(...);
   int func_00116A90(...);
   void func_00040000(void);
@@ -411,8 +411,8 @@ void func_00124330(int param_1, int param_2)
   D_00331148 = 0;
   D_00331160 = 6;
   D_00331164 = 0;
-  D_00331368 = (ShadowCamera *)func_001229B0(&D_001DF694);
-  b = (ShadowCamera *)func_001229B0(&D_001DF67C);
+  D_00331368 = (ShadowCamera *)camera_create(&D_001DF694);
+  b = (ShadowCamera *)camera_create(&D_001DF67C);
   a = D_00331368;
   a->type = 1;
   a->nearDist = 10.0f;

@@ -33,7 +33,7 @@ void func_0006F540(void)
   extern undefined4 D_002FA054, D_002FA07C, D_002FA06C, D_002FA070, D_002FA074;
   extern undefined4 D_002FA068, D_002FA078, D_002FA064, D_00326110;
   int find_object_by_name(...);
-  int func_001229B0(...);
+  int camera_create(...);
   int func_00063F30(...);
   int func_0010F750(...);
   int func_00110480(...);
@@ -42,7 +42,7 @@ void func_0006F540(void)
   int iVar3, iVar4;
   D_002FA058 = find_object_by_name(&D_001D582C);
   if (D_002FA058 != 0) {
-    D_002FA07C = func_001229B0(&D_001D581C);
+    D_002FA07C = camera_create(&D_001D581C);
     func_00063F30(D_002FA07C, 0x3f99999a, 0x3fcccccd);
     D_002FA06C = 0;
     D_002FA070 = 0;

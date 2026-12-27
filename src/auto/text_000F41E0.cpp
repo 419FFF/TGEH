@@ -263,7 +263,7 @@ void func_000F4760(void)
   extern int D_00324844, D_0032487C, D_00324880;
   extern F4Object *D_00324884, *D_0032485C, *D_00324888;
   extern int D_00324848, D_00324850, D_003248A0;
-  int func_001229B0(char *);
+  int camera_create(char *);
   void func_00063F30(int, float, float);
   int func_0011F890(char *, Params *);
   void func_0012F120(float *);
@@ -277,7 +277,7 @@ void func_000F4760(void)
   void func_00110330(int, int);
   __declspec(align(16)) float m[16];
 
-  D_00324844 = func_001229B0(&D_001D5580);
+  D_00324844 = camera_create(&D_001D5580);
   func_00063F30(D_00324844, 1.2f, 1.6f);
   {
     Params a;

@@ -588,7 +588,7 @@ void scene_init(void)
   extern char D_001D5694, D_001DCB08, D_001DCAF0;
   int find_object_by_name(void *);
   void object_activate(int);
-  int func_001229B0(void *);
+  int camera_create(void *);
   void func_00063F30(int, float, float);
   int func_0010F750(void *, int, int);
   void func_00110480(int, int, int);
@@ -616,7 +616,7 @@ void scene_init(void)
   D_0032463C = find_object_by_name(&D_001DCB80);
   for (i = 0; i < 8; i++)
     object_activate(slots[i]);
-  D_003246F0 = func_001229B0(&D_001D581C);
+  D_003246F0 = camera_create(&D_001D581C);
   func_00063F30(D_003246F0, 1.2f, 1.6f);
   D_003246C0[0] = 0.0f;
   D_003246C0[1] = 230.0f;

@@ -734,7 +734,7 @@ void func_00122940(void)
   D_0032F758 = i;
   func_00122780(i);
 }
-void func_001229B0(int a)
+void camera_create(int a)
 {
   extern int D_0032F908;
   extern unsigned int D_003291CC, D_003291D0;

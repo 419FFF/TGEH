@@ -411,7 +411,7 @@ void func_000B0730(int param_1)
   extern char D_001D8B2C;
   int func_00120F80(...);
   extern int D_00313B60;
-  int func_001229B0(...);
+  int camera_create(...);
   extern char D_001D8B1C;
   extern int D_002EEC50;
   extern int D_002EECA8;
@@ -480,7 +480,7 @@ void func_000B0730(int param_1)
   func_00131990(&D_001D29C7);
   func_000688D0();
   func_00120F80(0x40000000, 0x40000000);
-  D_00313B60 = func_001229B0(&D_001D8B1C);
+  D_00313B60 = camera_create(&D_001D8B1C);
   D_002EEC50 = 0x4019999a;
   D_002EECA8 = 0x404ccccd;
   func_00063F30(D_00313B60, 0x4019999a, 0x404ccccd);

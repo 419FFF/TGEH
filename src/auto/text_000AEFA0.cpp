@@ -311,7 +311,7 @@ int func_00116FB0(...); int func_0013B280(...); int func_0013B380(...); void fun
   extern undefined D_001D8970;
   int func_0009EEA0(...);
   extern undefined D_001D895C;
-  int func_001229B0(...);
+  int camera_create(...);
   extern undefined D_001D894C;
   int func_00063F30(...);
   int func_00110480(...);
@@ -357,7 +357,7 @@ int func_00116FB0(...); int func_0013B280(...); int func_0013B380(...); void fun
   func_0013E469(local_50,((undefined *)&D_001D8970),D_001E5998);
   func_0009EEA0(((undefined *)&D_001D895C));
   D_001E5998 = 0xffffffff;
-  D_0031394C = func_001229B0(((undefined *)&D_001D894C));
+  D_0031394C = camera_create(((undefined *)&D_001D894C));
   func_00063F30(D_0031394C,0x3ff8e475,0x4025e304);
   func_00110480(*(undefined4 *)(D_0030C630 + 0x2c),D_0031394C,8);
   D_0031392C = *(undefined4 *)(D_0030C634 + 0x2c);
