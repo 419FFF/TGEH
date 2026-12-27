@@ -383,7 +383,13 @@ void func_00088A50(int p, float f, char c)
   for (l = n->links; l && c; l = l->next) func_00088A50(l->child, f, c);
 }
 
-void ring_effect_setup(int *param_1, int param_2)
+/*
+ * Builds the vertex and colour data of the ring effect: 20 points on a circle
+ * of radius 25 in the XZ plane, two rings of 20 jittered points each, four
+ * random UV pairs, the colour and the fade values. Then sets up the effect
+ * object's timing and fade parameters.
+ */
+void ring_effect_setup(int *effect, int emitter)
 {
   struct Vec3 { float x, y, z; };
   struct Uv { float u, v; };
@@ -395,54 +401,54 @@ void ring_effect_setup(int *param_1, int param_2)
   unsigned int i;
   
 
-  *param_1 = mesh_alloc(0x14, 0x3c, 1, 4, 1);
+  *effect = mesh_alloc(0x14, 0x3c, 1, 4, 1);
   for (i = 0; i < 20; i++) {
     float s, c;
     func_00131270((float)i * 0.314159274f, &s, &c);
-    (*(Mesh **)param_1)->a[i].x = s * 25.0f;
-    (*(Mesh **)param_1)->a[i].y = 0.0f;
-    (*(Mesh **)param_1)->a[i].z = c * 25.0f;
+    (*(Mesh **)effect)->a[i].x = s * 25.0f;
+    (*(Mesh **)effect)->a[i].y = 0.0f;
+    (*(Mesh **)effect)->a[i].z = c * 25.0f;
   }
   for (i = 0; i < 20; i++) {
     float s, c;
     func_00131270((float)i * 0.314159274f, &s, &c);
-    (*(Mesh **)param_1)->b[i].x = s;
-    (*(Mesh **)param_1)->b[i].y = func_00131760() * 0.04f - 0.02f;
-    (*(Mesh **)param_1)->b[i].z = c;
+    (*(Mesh **)effect)->b[i].x = s;
+    (*(Mesh **)effect)->b[i].y = func_00131760() * 0.04f - 0.02f;
+    (*(Mesh **)effect)->b[i].z = c;
   }
   for (i = 0; i < 20; i++) {
     float s, c;
     func_00131270((float)(((float)i + 0.5f) * 0.05f) * 6.2831855f, &s, &c);
-    (*(Mesh **)param_1)->b[i + 20].x = s;
-    (*(Mesh **)param_1)->b[i + 20].y = func_00131760() * 0.04f - 0.02f;
-    (*(Mesh **)param_1)->b[i + 20].z = c;
+    (*(Mesh **)effect)->b[i + 20].x = s;
+    (*(Mesh **)effect)->b[i + 20].y = func_00131760() * 0.04f - 0.02f;
+    (*(Mesh **)effect)->b[i + 20].z = c;
   }
   for (i = 0; i < 20; i++) {
     float s, c;
     func_00131270((float)(((float)i - 0.5f) * 0.05f) * 6.2831855f, &s, &c);
-    (*(Mesh **)param_1)->b[i + 40].x = s;
-    (*(Mesh **)param_1)->b[i + 40].y = func_00131760() * 0.04f - 0.02f;
-    (*(Mesh **)param_1)->b[i + 40].z = c;
+    (*(Mesh **)effect)->b[i + 40].x = s;
+    (*(Mesh **)effect)->b[i + 40].y = func_00131760() * 0.04f - 0.02f;
+    (*(Mesh **)effect)->b[i + 40].z = c;
   }
-  (*(Mesh **)param_1)->c[0] = 0.8f;
-  (*(Mesh **)param_1)->c[1] = 0.0f;
-  (*(Mesh **)param_1)->c[2] = 0.0f;
-  (*(Mesh **)param_1)->c[3] = 0.75f;
+  (*(Mesh **)effect)->c[0] = 0.8f;
+  (*(Mesh **)effect)->c[1] = 0.0f;
+  (*(Mesh **)effect)->c[2] = 0.0f;
+  (*(Mesh **)effect)->c[3] = 0.75f;
   for (i = 0; i < 4; i++) {
-    (*(Mesh **)param_1)->d[i].u = func_00131760() * 20.0f + 15.0f;
-    (*(Mesh **)param_1)->d[i].v = func_00131760() * 20.0f + 15.0f;
+    (*(Mesh **)effect)->d[i].u = func_00131760() * 20.0f + 15.0f;
+    (*(Mesh **)effect)->d[i].v = func_00131760() * 20.0f + 15.0f;
   }
-  (*(Mesh **)param_1)->e[0] = 0.0f;
-  (*(Mesh **)param_1)->e[1] = 0.0f;
-  (*(Mesh **)param_1)->e[2] = 1.0f;
-  (*(Mesh **)param_1)->e[3] = 1.0f;
-  func_0011CDF0(param_2);
-  func_0011CE10(param_2, 1.0f);
-  func_0011CE20(param_2, 0.0f);
-  func_0011CE30(param_2, 250.0f, 300.0f);
-  func_0011CE50(param_2, 0.0f, 0.0f, 0.0f, -(*(Mesh **)param_1)->c[3]);
-  func_0011CF30(param_2, 2.0f, 10.0f);
-  func_0011CFC0(param_2, 120.0f);
+  (*(Mesh **)effect)->e[0] = 0.0f;
+  (*(Mesh **)effect)->e[1] = 0.0f;
+  (*(Mesh **)effect)->e[2] = 1.0f;
+  (*(Mesh **)effect)->e[3] = 1.0f;
+  func_0011CDF0(emitter);
+  func_0011CE10(emitter, 1.0f);
+  func_0011CE20(emitter, 0.0f);
+  func_0011CE30(emitter, 250.0f, 300.0f);
+  func_0011CE50(emitter, 0.0f, 0.0f, 0.0f, -(*(Mesh **)effect)->c[3]);
+  func_0011CF30(emitter, 2.0f, 10.0f);
+  func_0011CFC0(emitter, 120.0f);
 }
 
 void _func_00088EC0(void)
