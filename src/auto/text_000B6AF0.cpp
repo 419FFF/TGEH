@@ -56,7 +56,7 @@ void func_000B6D10(void) {
   int func_0012F120(void*);
   int func_001364D0(void*);
   int func_000B58C0(int, int);
-  int func_000E0C10(void);
+  int draw_state_message(void);
   int func_000E1070(void);
 
   __declspec(align(16)) char local[0x40];
@@ -67,7 +67,7 @@ void func_000B6D10(void) {
   func_0012F120(local);
   func_001364D0(local);
   func_000B58C0(D_00313ED8, 3);
-  func_000E0C10();
+  draw_state_message();
   func_000E1070();
 }
 

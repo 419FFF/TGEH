@@ -1,7 +1,7 @@
 /* 9 functions from 0x000E08C0 to 0x000E132D, found by Ghidra. */
 #include "common.h"
 
-void func_000E0C10(void)
+void draw_state_message(void)
 {
   extern undefined4 D_00313AB8, D_00313EF4;
   extern float D_00313EF8, D_00313EFC;

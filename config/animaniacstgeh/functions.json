@@ -562179,6 +562179,7 @@
   "func_000D5170": "part_update_transform",
   "func_000DBE00": "squisher_grinder_update",
   "func_000DED90": "water_puzzle_init",
+  "func_000E0C10": "draw_state_message",
   "func_000E1330": "stargate_update",
   "func_000E2080": "path_build_route",
   "func_000E78A0": "slot_update_state",
