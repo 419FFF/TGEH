@@ -36,7 +36,10 @@ struct S_00013FB0 {
 };
 
 #pragma optimize("t", on)
-void func_00013B60(int p)
+/* Enemy attack state machine, run once per frame. State 0 starts the wind-up animation, 1 waits
+   and watches for the player (falling through to 2 once it sees them), 2 aims at the player and
+   plays the strike animation, and 3 waits for it to finish, then hits the player if it lands. */
+void func_00013B60(int enemy)
 {
   int func_0007E470(int);
   void anim_play(int, int, float, float, float, float);
@@ -53,19 +56,19 @@ void func_00013B60(int p)
   extern float float_0_0, D_001E461C;
   extern int g_player;
   extern char D_001D2878[];
-  int *s = *(int **)(p + 0x110);
+  int *s = *(int **)(enemy + 0x110);
 
-  if (!*(int *)(p + 0x60))
-    func_0007E470(p);
+  if (!*(int *)(enemy + 0x60))
+    func_0007E470(enemy);
   switch (*s) {
   case 0: {
     float *v = (float *)s[2];
-    anim_play(p + 0x64, 2, v[0], v[1], v[2], 0.2f);
+    anim_play(enemy + 0x64, 2, v[0], v[1], v[2], 0.2f);
     *s = 1;
   }
   case 1:
     if (*(float *)(s + 10) <= float_0_0) {
-      if (enemy_sense_player(p, s + 4, 0, 0, 25, 0) & 1)
+      if (enemy_sense_player(enemy, s + 4, 0, 0, 25, 0) & 1)
         *s = 2;
       else
         *(char *)(s + 12) = 1;
@@ -76,48 +79,48 @@ void func_00013B60(int p)
   case 2: {
     if (*(char *)(s + 12)) {
       int a, b;
-      __declspec(align(16)) float x[3];
-      __declspec(align(16)) float y[3];
+      __declspec(align(16)) float target[3];
+      __declspec(align(16)) float origin[3];
       float *v;
       *(char *)(s + 12) = 0;
-      func_001100A0(*(int *)(p + 0x2c), &a);
+      func_001100A0(*(int *)(enemy + 0x2c), &a);
       v = (float *)(s[3] + 0x48);
-      y[0] = v[0];
-      y[1] = v[1];
-      y[2] = v[2];
-      func_0012F7A0(y, a);
+      origin[0] = v[0];
+      origin[1] = v[1];
+      origin[2] = v[2];
+      func_0012F7A0(origin, a);
       v = (float *)(g_player + 0xe8);
-      x[0] = v[0];
-      x[1] = v[1];
-      x[2] = v[2];
+      target[0] = v[0];
+      target[1] = v[1];
+      target[2] = v[2];
       func_001100A0(*(int *)(g_player + 0x2c), &b);
-      func_0012F7A0(x, b);
-      *(float *)(s + 7) = x[0] - y[0];
+      func_0012F7A0(target, b);
+      *(float *)(s + 7) = target[0] - origin[0];
       *(float *)(s + 8) = 0.0f;
-      *(float *)(s + 9) = x[2] - y[2];
+      *(float *)(s + 9) = target[2] - origin[2];
       func_0012EA60((float *)(s + 7));
       func_0012ECA0((float *)(s + 7), 500.0f);
     }
     float *v = (float *)s[1];
-    anim_play(p + 0x64, 1, v[0], v[1], v[2], 0.2f);
+    anim_play(enemy + 0x64, 1, v[0], v[1], v[2], 0.2f);
     *s = 3;
     break;
   }
   case 3: {
     __declspec(align(16)) float m[16];
-    if (!anim_is_playing(p + 0x64)) {
+    if (!anim_is_playing(enemy + 0x64)) {
       *s = 0;
       s[10] = s[11];
       break;
     }
-    func_00110060(*(int *)(p + 0x2c), m);
-    float *v = object_get_property(p, D_001D2878, 0);
-    if (func_00012120(p, (float *)(s[3] + 0x48), (float *)(s[3] + 0x54), m, v ? (unsigned char)*v : 1)) {
+    func_00110060(*(int *)(enemy + 0x2c), m);
+    float *v = object_get_property(enemy, D_001D2878, 0);
+    if (func_00012120(enemy, (float *)(s[3] + 0x48), (float *)(s[3] + 0x54), m, v ? (unsigned char)*v : 1)) {
       int *q = *(int **)(g_player + 0x110);
-      float *dir = (float *)(q + 0x53);
-      dir[0] = *(float *)(s + 7);
-      dir[1] = *(float *)(s + 8);
-      dir[2] = *(float *)(s + 9);
+      float *hit_dir = (float *)(q + 0x53);
+      hit_dir[0] = *(float *)(s + 7);
+      hit_dir[1] = *(float *)(s + 8);
+      hit_dir[2] = *(float *)(s + 9);
       switch (*q) {
       case 5:
         if (q[0xc4] < 5)
@@ -139,7 +142,7 @@ void func_00013B60(int p)
     break;
   }
   }
-  *(char *)(p + 0x174) = 0;
+  *(char *)(enemy + 0x174) = 0;
 }
 #pragma optimize("", on)
 int _func_00013E30(void *arg)
