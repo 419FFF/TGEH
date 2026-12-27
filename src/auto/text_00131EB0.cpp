@@ -495,14 +495,14 @@ void func_00132C60(MeshBuffers *buffers)
 void func_00132D50(int vertexShader, int pixelShader)
 {
   extern int D_00331C84, D_00331C88, D_00331B84, D_00331B80;
-  extern float D_00331D60, D_0032923C;
+  extern float D_00331D60, g_time;
   extern unsigned char D_00331BB2, D_003268B0;
   extern int D_00331B90, D_00331CE0;
   char func_00115E70(int, void *, int);
   D_00331C84 = 0;
   D_00331C88 = 0;
   if (vertexShader) {
-    if (vertexShader == D_00331B84 && D_00331D60 == D_0032923C) {
+    if (vertexShader == D_00331B84 && D_00331D60 == g_time) {
       D_00331C84 = D_00331B80;
       if (D_00331B80) goto pixel;
     }
@@ -512,7 +512,7 @@ void func_00132D50(int vertexShader, int pixelShader)
       D_00331C84 = 0;
     } else {
       D_00331B84 = vertexShader;
-      D_00331D60 = D_0032923C;
+      D_00331D60 = g_time;
     }
   }
 pixel:

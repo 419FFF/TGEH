@@ -31,7 +31,7 @@ void func_00028F60(int param_1)
         float timer;
     };
     struct Node { Node *next; int unk4; Object *object; };
-    extern float D_0032923C, D_001D27AC, D_001D2888, float_0_0;
+    extern float g_time, D_001D27AC, D_001D2888, float_0_0;
     extern float D_00329320, D_00329310;
     extern char D_0000FFFF;
     extern char D_00325314[];
@@ -57,11 +57,11 @@ void func_00028F60(int param_1)
     for (node = *(Node **)(param_1 + 0x2a0); node != 0; node = node->next) {
         object = node->object;
         if ((double)float_0_0 == (double)object->lastTime) {
-            object->lastTime = D_0032923C;
+            object->lastTime = g_time;
             dt = 0.0f;
         } else {
-            dt = D_0032923C - object->lastTime;
-            object->lastTime = D_0032923C;
+            dt = g_time - object->lastTime;
+            object->lastTime = g_time;
         }
         if (object->type != (int)&D_0000FFFF) {
             func_0011FED0(object->model, &matrix);

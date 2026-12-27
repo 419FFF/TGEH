@@ -47,7 +47,7 @@ void func_00122D70(Anim122 *p)
 {
   extern Chan122 D_0032F910[];
   extern float float_0_0;
-  extern float D_0032923C;
+  extern float g_time;
   extern float D_001E7D4C;
   void func_0013CDE0(Anim122 *);
   float func_00131220(float);
@@ -154,27 +154,27 @@ void func_00122D70(Anim122 *p)
     if ((p->chans[i].value > p->chans[i].limit) && (D_0032F910[i].value <= p->chans[i].limit))
     {
       p->chans[i].over = 1;
-      if (p->chans[i].timer > D_0032923C)
+      if (p->chans[i].timer > g_time)
       {
         p->chans[i].hit = 1;
       }
-      p->chans[i].timer = D_001E7D4C + D_0032923C;
+      p->chans[i].timer = D_001E7D4C + g_time;
     }
     float neg = -p->chans[i].limit;
     if ((neg > p->chans[i].value) && (neg <= D_0032F910[i].value))
     {
       p->chans[i].over = -1;
-      if (p->chans[i].timer > D_0032923C)
+      if (p->chans[i].timer > g_time)
       {
         p->chans[i].hit = 1;
       }
-      p->chans[i].timer = D_001E7D4C + D_0032923C;
+      p->chans[i].timer = D_001E7D4C + g_time;
     }
   }
 
   for (i = 0; i < p->ntrig; i++)
   {
-    if ((((p->trigs[i].weight > 0.0f) && (!p->trigs[i].done)) && ((p->trigs[i].length + p->trigs[i].start) < D_0032923C)) && (i < p->ntrig))
+    if ((((p->trigs[i].weight > 0.0f) && (!p->trigs[i].done)) && ((p->trigs[i].length + p->trigs[i].start) < g_time)) && (i < p->ntrig))
     {
       func_0013D070(p, i);
       p->trigs[i].weight = 0.0f;

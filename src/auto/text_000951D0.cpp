@@ -47,17 +47,17 @@ void func_00095650(int a0, int a1) {
 #pragma optimize("y", on)
 float* _func_00095670(void)
 {
-  extern float D_00307BF4, float_0_0, D_0032923C, D_001D28E4, D_00307BEC, D_001D27B0, D_00307BF8, D_001D4270, D_001D2BF4, D_001D2868, float_0_1, D_00307BFC, D_00307C00;
+  extern float D_00307BF4, float_0_0, g_time, D_001D28E4, D_00307BEC, D_001D27B0, D_00307BF8, D_001D4270, D_001D2BF4, D_001D2868, float_0_1, D_00307BFC, D_00307C00;
   extern int D_00307BF0;
   float func_00131230(float);
   float func_00131250(float);
   float fVar1, local_4;
   if (D_00307BF4 >= float_0_0) {
-    fVar1 = D_0032923C - D_00307BF4;
-    D_00307BF4 = D_0032923C;
+    fVar1 = g_time - D_00307BF4;
+    D_00307BF4 = g_time;
   } else {
     fVar1 = float_0_0;
-    D_00307BF4 = D_0032923C;
+    D_00307BF4 = g_time;
   }
   D_00307BEC = fVar1 * D_001D28E4 + D_00307BEC;
   while (D_00307BEC > D_001D27B0) {

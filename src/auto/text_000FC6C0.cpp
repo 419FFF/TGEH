@@ -252,19 +252,19 @@ unsigned char func_000FCFA0(int unused, int *msg)
   void func_00110060(int, void *);
   unsigned int func_001313C0(int);
   void func_00115E70(int, int, void *);
-  extern float D_0032923C;
+  extern float g_time;
   __m128 dummy = _mm_setzero_ps();
   __m128 matrix[4];
   int obj = *(int *)(*msg + 0x2c);
   int state = *(int *)(obj + 0x158);
   func_00110060(obj, matrix);
-  float saved = D_0032923C;
+  float saved = g_time;
   for (unsigned int i = 0; i < func_001313C0(*(int *)msg[3]); ++i) {
     func_00115E70(state, obj, matrix);
-    D_0032923C += 1.0f / 60.0f;
+    g_time += 1.0f / 60.0f;
   }
   *(float *)(*(int *)(obj + 0x158) + 0x168) = -1.0f;
-  D_0032923C = saved;
+  g_time = saved;
   return 1;
 }
 #pragma optimize("", on)

@@ -26,7 +26,7 @@ void func_0007D780(int obj, int param_2, char draw)
   void func_00137A20(void);
   void func_00137A90(float, float);
   void func_00137AB0(void);
-  extern float float_0_0, D_0032923C, D_001D4F8C, D_001D2868;
+  extern float float_0_0, g_time, D_001D4F8C, D_001D2868;
   extern int D_002FADF0, D_00313B60;
   extern V3 D_00332738;
   Spin *spin = (Spin *)obj;
@@ -43,14 +43,14 @@ void func_0007D780(int obj, int param_2, char draw)
     return;
   }
   if (spin->time < float_0_0) {
-    spin->time = D_0032923C;
+    spin->time = g_time;
     return;
   }
-  step = D_0032923C - spin->time;
+  step = g_time - spin->time;
   step = step + step;
   if (step > D_001D4F8C) step = D_001D4F8C;
   spin->angle += step;
-  spin->time = D_0032923C;
+  spin->time = g_time;
   if (spin->angle > D_001D2868) spin->angle -= D_001D2868;
   func_001383B0();
   memset(render_state, 0, sizeof(render_state));

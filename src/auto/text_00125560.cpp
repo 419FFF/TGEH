@@ -17,7 +17,7 @@ bool func_00125560(char *a, char *b)
   char *func_0011BDD0(...);
   int func_00116490(...);
   int func_0012B140(...);
-  extern float D_0032923C;
+  extern float g_time;
   int func_00110330(...);
   int func_0012F120(...);
   int func_0012F250(...);
@@ -44,7 +44,7 @@ bool func_00125560(char *a, char *b)
       } else {
         float f;
         if (*(float *)(clip + 0x2c) == 0.0f || (char *)*entry == a + 0x10 ||
-            (f = (D_0032923C - *(float *)(clip + 0x28)) / *(float *)(clip + 0x2c)) > 1.0f)
+            (f = (g_time - *(float *)(clip + 0x28)) / *(float *)(clip + 0x2c)) > 1.0f)
           f = 1.0f;
         w = remaining * f;
         remaining *= 1.0f - f;

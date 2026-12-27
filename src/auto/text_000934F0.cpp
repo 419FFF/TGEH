@@ -219,19 +219,19 @@ void func_00093CA0(int p)
 
 void _func_00093D80(void)
 {
-    extern float D_001E45FC, D_0032923C, D_00306E74;
+    extern float D_001E45FC, g_time, D_00306E74;
     extern int D_00306E78;
     int func_001313C0(float);
 
     if (D_001E45FC >= 0.0f) {
-        float dt = D_0032923C - D_001E45FC;
-        D_001E45FC = D_0032923C;
+        float dt = g_time - D_001E45FC;
+        D_001E45FC = g_time;
         D_00306E74 += dt * 6.0f;
         if (D_00306E74 >= 256.0f) {
             D_00306E74 -= 256.0f;
         }
     } else {
-        D_001E45FC = D_0032923C;
+        D_001E45FC = g_time;
     }
     D_00306E78 = func_001313C0(D_00306E74);
 }

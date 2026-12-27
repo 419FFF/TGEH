@@ -27,9 +27,9 @@ struct Ent { unsigned key; Ent *next; int obj; int pad; char m[0x40]; int unk50;
 void func_0011FE30(unsigned int value)
 {
     extern unsigned int D_00329238;
-    extern float D_00329234, D_001E7D28, D_0032923C;
+    extern float D_00329234, D_001E7D28, g_time;
     D_00329238 = value;
-    D_0032923C = ((float)value + D_00329234) / D_001E7D28;
+    g_time = ((float)value + D_00329234) / D_001E7D28;
 }
 
 void func_0011FE60(float param_1)
@@ -37,7 +37,7 @@ void func_0011FE60(float param_1)
   extern unsigned int D_00329238;
   extern float D_00329234;
   extern undefined4 D_001D290C;
-  extern float D_0032923C;
+  extern float g_time;
   extern float D_001E7D28;
   float fVar1;
   
@@ -46,7 +46,7 @@ void func_0011FE60(float param_1)
   if (D_00329238 < 0) {
     fVar1 = fVar1 + D_001D290C;
   }
-  D_0032923C = (fVar1 + param_1) / D_001E7D28;
+  g_time = (fVar1 + param_1) / D_001E7D28;
   return;
 }
 

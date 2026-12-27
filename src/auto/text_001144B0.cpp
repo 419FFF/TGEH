@@ -7,7 +7,7 @@ float _func_00131210(int); float _func_00131290(float, float, float); int *_func
 void _func_00116490(int, int, float *); void _func_0013AF50(int); void _func_0013AF70(int);
 void _func_0011C3E0(int); void _func_0011C3B0(int, int, int);
 void anim_blend_skin_matrices(int, int, int, float *, float *, int, int, float *, int);
-static int D_00329238; static float D_00329234; static float D_0032923C; static int D_0032615C; static int D_00326164; static int D_00326178[3];
+static int D_00329238; static float D_00329234; static float g_time; static int D_0032615C; static int D_00326164; static int D_00326178[3];
 struct Pose;
 struct PoseLink { PoseLink *next; PoseLink *prev; Pose *obj; };
 struct PoseList { PoseLink *first; PoseLink *last; int count; };
@@ -76,7 +76,7 @@ static __forceinline Pose *FindAnimPose(Anim *anim, int frame)
 {
     for (PoseLink *link = anim->poses.first; link; link = link->next) {
         Pose *pose = link->obj;
-        if (pose->frame == frame && pose->time == D_0032923C)
+        if (pose->frame == frame && pose->time == g_time)
             return pose;
     }
     return 0;
@@ -122,9 +122,9 @@ static __forceinline int GetPose(Skeleton *skel, Anim *anim, AnimClip *clip, con
         pose = FindAnimPose(anim, frame);
     if (!pose) {
         if (!data[0] && !data[1] && !flags)
-            pose = NewClipPose(clip, frame, D_0032923C);
+            pose = NewClipPose(clip, frame, g_time);
         else
-            pose = NewAnimPose(anim, frame, D_0032923C);
+            pose = NewAnimPose(anim, frame, g_time);
         _func_0013AF70(D_0032615C);
         anim_blend_skin_matrices(skel, clip->data, frame, data, layers, blend, flags, mats, pose->buffer);
         _func_0013AF50(D_0032615C);
@@ -144,9 +144,9 @@ static __forceinline Pose *UsePose(Skeleton *skel, Anim *anim, AnimClip *clip, c
         pose = FindAnimPose(anim, frame);
     if (!pose) {
         if (!data[0] && !data[1] && !flags)
-            pose = NewClipPose(clip, frame, D_0032923C);
+            pose = NewClipPose(clip, frame, g_time);
         else
-            pose = NewAnimPose(anim, frame, D_0032923C);
+            pose = NewAnimPose(anim, frame, g_time);
         _func_0013AF70(D_0032615C);
         anim_blend_skin_matrices(skel, clip->data, frame, data, layers, blend, flags, mats, pose->buffer);
         _func_0013AF50(D_0032615C);
@@ -174,9 +174,9 @@ found:
     if (!pose) {
         if (!data[0] && !data[1] && !flags)
         create:
-            pose = NewClipPose(clip, frame, D_0032923C);
+            pose = NewClipPose(clip, frame, g_time);
         else
-            pose = NewAnimPose(anim, frame, D_0032923C);
+            pose = NewAnimPose(anim, frame, g_time);
         _func_0013AF70(D_0032615C);
         anim_blend_skin_matrices(skel, clip->data, frame, (int *)data, layers, blend, flags, mats, pose->buffer);
         _func_0013AF50(D_0032615C);
@@ -200,7 +200,7 @@ static __forceinline int GetPose(Skeleton *skel, Anim *anim, AnimClip *clip, con
         }
     } else {
         for (PoseLink *link = anim->poses.first; link; link = link->next) {
-            if (link->obj->frame == frame && link->obj->time == D_0032923C) {
+            if (link->obj->frame == frame && link->obj->time == g_time) {
                 pose = link->obj;
                 break;
             }
@@ -208,9 +208,9 @@ static __forceinline int GetPose(Skeleton *skel, Anim *anim, AnimClip *clip, con
     }
     if (!pose) {
         if (!data[0] && !data[1] && !flags)
-            pose = NewClipPose(clip, frame, D_0032923C);
+            pose = NewClipPose(clip, frame, g_time);
         else
-            pose = NewAnimPose(anim, frame, D_0032923C);
+            pose = NewAnimPose(anim, frame, g_time);
         _func_0013AF70(D_0032615C);
         anim_blend_skin_matrices(skel, clip->data, pair.frame[which], data, layers, blend, flags, mats, pose->buffer);
         _func_0013AF50(D_0032615C);
@@ -265,7 +265,7 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
         for (k = 0; k < 2; k++) {
             anim = self->layers[k];
             if (anim) {
-                fadeIn[k] = D_0032923C - anim->fadeStart;
+                fadeIn[k] = g_time - anim->fadeStart;
                 if (fadeIn[k] < 0.0f) {
                     fadeIn[k] = 0.0f;
                 } else {
@@ -273,7 +273,7 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
                     fadeIn[k] = _func_00131290(fadeIn[k], 0.0f, 1.0f);
                 }
                 if (anim->mode != 2 && anim->mode != 5) {
-                    fadeOut[k] = (float)(anim->end - anim->start) * (1.0f / anim->rate) + anim->startTime - D_0032923C;
+                    fadeOut[k] = (float)(anim->end - anim->start) * (1.0f / anim->rate) + anim->startTime - g_time;
                     if (fadeOut[k] < 0.0f) {
                         fadeOut[k] = 0.0f;
                     } else {
@@ -284,7 +284,7 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
                     fadeOut[k] = 1.0f;
                 }
                 if (self->layers[0] && self->layers[1]) {
-                    blend = D_0032923C - self->fadeStart;
+                    blend = g_time - self->fadeStart;
                     if (blend > 0.0f) {
                         blend /= _func_00131210(anim->fadeLength);
                         blend = _func_00131290(blend, 0.0f, 1.0f);
@@ -347,7 +347,7 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
             n += 2;
             remain -= f;
         } else {
-            float f = D_0032923C - anim->fadeStart;
+            float f = g_time - anim->fadeStart;
             if (f >= anim->fadeLength) {
                 n += 2;
                 out->w[n - 2] *= remain;

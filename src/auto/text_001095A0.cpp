@@ -132,7 +132,7 @@ void _func_00109730(void)
 #pragma optimize("y", on)
 void _func_00109830(void)
 {
-  extern float D_0032923C, D_003252C4;
+  extern float g_time, D_003252C4;
   extern int D_003252BC;
   extern float D_001D27B0;
   int func_000688D0(...);
@@ -143,8 +143,8 @@ void _func_00109830(void)
   float color[4];
   int s[21];
   float &last = *(float *)&D_003252C8;
-  D_003252C4 = D_003252C4 - (D_0032923C - last) / *(float *)&D_003252B4 * *(float *)&D_003252B8;
-  last = D_0032923C;
+  D_003252C4 = D_003252C4 - (g_time - last) / *(float *)&D_003252B4 * *(float *)&D_003252B8;
+  last = g_time;
   if (D_003252C4 < 0.0f) {
     D_003252C4 = 0.0f;
     return;

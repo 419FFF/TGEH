@@ -676,7 +676,7 @@ void func_000A0BA0(void)
     extern unsigned char D_002EF4AC;
     extern Vec3 D_002EF4B0;
     extern float D_003115E8, D_003115E4, D_003115E0, D_001E4650, D_001E464C, D_001E4648, D_001E4644, D_001E4640, D_001E463C;
-    extern float D_003115B0, D_003115C4, D_003115D4, D_0032923C;
+    extern float D_003115B0, D_003115C4, D_003115D4, g_time;
     extern unsigned char func_0009F820();
     extern int func_00083200(int), func_00083210(int, void *), func_00110060(int, void *), func_001100A0(int, float *);
     extern int func_0011FED0(int, void *), func_00136480(int, void *), camera_set_viewport(float, float, float, float);
@@ -827,7 +827,7 @@ void func_000A0BA0(void)
 
     if (D_00311548) {
         if (D_003115D4 < 0.0f) {
-            D_003115D4 = D_0032923C;
+            D_003115D4 = g_time;
             return;
         }
         from[3] = 1.0f;

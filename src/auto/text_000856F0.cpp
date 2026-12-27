@@ -340,7 +340,7 @@ void func_00086280(int a,int p) { extern int D_002FDDB8; int object_create(...);
 
 void func_000862D0(void)
 {
-  extern float D_001E3F94, D_0032923C, D_002FDDC4, D_002FDDC8, D_002FDDD0, D_002FDDD4;
+  extern float D_001E3F94, g_time, D_002FDDC4, D_002FDDC8, D_002FDDD0, D_002FDDD4;
   extern int D_002FDDCC;
   int func_001313C0(float);
   float func_00131230(float);
@@ -348,15 +348,15 @@ void func_000862D0(void)
   float dt;
   float a;
   if (D_001E3F94 >= 0.0f) {
-    dt = D_0032923C - D_001E3F94;
-    D_001E3F94 = D_0032923C;
+    dt = g_time - D_001E3F94;
+    D_001E3F94 = g_time;
     D_002FDDC4 += dt * 0.5f;
     if (D_002FDDC4 >= 6.2831855f) {
       D_002FDDC4 -= 6.2831855f;
     }
   } else {
     dt = 0.0f;
-    D_001E3F94 = D_0032923C;
+    D_001E3F94 = g_time;
   }
   D_002FDDCC = func_001313C0(D_002FDDC4);
   D_002FDDC8 += dt * 0.1f;

@@ -82,7 +82,7 @@ void func_001156D0(int param_1)
 
 char func_001156F0(unsigned char *param_1, unsigned char *param_2)
 {
-  extern float _D_0032923C;
+  extern float g_time;
   extern int D_00329238;
   int func_0012F0B0(...);
   int func_0011BDD0(...);
@@ -119,7 +119,7 @@ char func_001156F0(unsigned char *param_1, unsigned char *param_2)
         float s;
         func_00116490(data, *(unsigned short *)(anim + 2), key);
         func_0012B140(*(int *)(anim + 4), key, tmp);
-        f = _D_0032923C - *(float *)(data + 0x28);
+        f = g_time - *(float *)(data + 0x28);
         if (!(f >= *(float *)(data + 0x2c)) && (int *)*node != (int *)(param_1 + 0x10) && count + 2 < 8)
           t = f / *(float *)(data + 0x2c);
         else
@@ -334,7 +334,7 @@ void func_00115EB0(int param_1, undefined4 param_2, undefined *param_3, undefine
 {
   extern undefined D_0000FFFF;
   extern undefined D_00326194;
-  extern undefined4 D_0032923C;
+  extern undefined4 g_time;
   int func_0011C3E0(...);
   int func_0011C3B0(...);
   undefined2 uVar1;
@@ -353,9 +353,9 @@ void func_00115EB0(int param_1, undefined4 param_2, undefined *param_3, undefine
     *(undefined2 *)(param_1 + 0x1a) = uVar1;
   }
   *(undefined4 *)(param_1 + 0x1c) = param_5;
-  *(undefined4 *)(param_1 + 0x20) = D_0032923C;
+  *(undefined4 *)(param_1 + 0x20) = g_time;
   *(undefined4 *)(param_1 + 0x24) = 0;
-  *(undefined4 *)(param_1 + 0x28) = D_0032923C;
+  *(undefined4 *)(param_1 + 0x28) = g_time;
   *(undefined4 *)(param_1 + 0x2c) = param_6;
   func_0011C3E0(param_1);
   func_0011C3B0(*(int *)(param_1 + 0xc) + 4,param_1,param_1);
@@ -364,20 +364,20 @@ void func_00115EB0(int param_1, undefined4 param_2, undefined *param_3, undefine
 
 void func_00115F60(char *timer, char on)
 {
-  extern float D_0032923C;
+  extern float g_time;
 
   if (on) {
     if (*(float *)(timer + 0x24) == 0.0f && *(int *)(timer + 0x10) != 0)
-      *(float *)(timer + 0x24) = D_0032923C;
+      *(float *)(timer + 0x24) = g_time;
   } else if (*(float *)(timer + 0x24) > 0.0f && *(int *)(timer + 0x10) != 0) {
-    *(float *)(timer + 0x20) += D_0032923C - *(float *)(timer + 0x24);
+    *(float *)(timer + 0x20) += g_time - *(float *)(timer + 0x24);
     *(float *)(timer + 0x24) = 0.0f;
   }
 }
 
 void func_00115FC0(int param_1, float param_2)
 {
-  extern float D_0032923C;
+  extern float g_time;
   float base;
   float len;
   int start;
@@ -386,7 +386,7 @@ void func_00115FC0(int param_1, float param_2)
     *(int *)(param_1 + 0x20) = *(int *)&param_2;
     return;
   }
-  base = *(float *)(param_1 + 0x24) > 0.0f ? *(float *)(param_1 + 0x24) : D_0032923C;
+  base = *(float *)(param_1 + 0x24) > 0.0f ? *(float *)(param_1 + 0x24) : g_time;
   switch (*(int *)(param_1 + 0x10)) {
   case 1:
   case 2:
@@ -417,7 +417,7 @@ extern void* _D_0032619C[];
 extern void* _D_00326198[];
 extern float float_0_0;
 extern float _D_001D27B0;
-extern float _D_0032923C;
+extern float g_time;
 extern void* _D_0032619C[]; void _func_001160B0(unsigned short* p) { void (*f)(void*)=(void(*)(void*))_D_0032619C[p[0]*6]; if(f) f(p); func_00116FB0(p); }
 
 void func_001160E0(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5)
@@ -465,7 +465,7 @@ struct AnimEntry_00326194 {
 
 float _func_001161D0(int timer, int delta)
 {
-    extern float D_0032923C;
+    extern float g_time;
     extern unsigned char D_00326194;
     extern int D_0000FFFF;
     int func_001313C0(float);
@@ -477,7 +477,7 @@ float _func_001161D0(int timer, int delta)
     if (p->mode == 0)
         return p->startTime;
 
-    t = ((p->time > 0.0f ? p->time : D_0032923C) - p->startTime) * p->speed + delta;
+    t = ((p->time > 0.0f ? p->time : g_time) - p->startTime) * p->speed + delta;
     end = p->end;
     if (end == (unsigned int)&D_0000FFFF) {
         if (((AnimEntry_00326194 *)&D_00326194)[*p->anim].getEnd)
@@ -565,7 +565,7 @@ void func_00116480(int a0) {
 extern int D_0032615C;
 extern int D_00326198;
 extern float float_0_0;
-extern float D_0032923C;
+extern float g_time;
 extern int D_0000FFFF;
 
 /* 25 functions from 0x00116490 to 0x0011745B, found by Ghidra. */

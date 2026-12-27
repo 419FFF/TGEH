@@ -206,8 +206,8 @@ void _func_0007D1F0(void)
 
   if (D_002FAC8C != 0) {
     if (D_002FAC88 < 0.0f) {
-      extern float D_0032923C;
-      D_002FAC88 = D_0032923C;
+      extern float g_time;
+      D_002FAC88 = g_time;
       return;
     }
     D_002FAC80 = D_002FAC80 + 1.0f / 60.0f;

@@ -128,7 +128,7 @@ bool particle_emitter_update(void* instance, void* model, float* pose)
 {
     extern int D_00329330;
     extern char D_003281E8;
-    extern float D_0032923C;
+    extern float g_time;
     void func_0011D450(void*, unsigned, float, float*, void*);
     int func_001313C0(float);
     void func_0011D310(float*, int, float*);
@@ -143,7 +143,7 @@ bool particle_emitter_update(void* instance, void* model, float* pose)
     float remaining = 0.0f;
     if (D_00329330 != 0) return true;
     if (*(float*)(emitter + 0x168) < 0.0f) {
-        *(float*)(emitter + 0x168) = D_0032923C;
+        *(float*)(emitter + 0x168) = g_time;
         if (*(int*)(emitter + 0x4c) == 2) *(int*)(emitter + 0x4c) = 1;
         *(float*)(emitter + 0x16c) = pose[12];
         *(float*)(emitter + 0x170) = pose[13];
@@ -154,8 +154,8 @@ bool particle_emitter_update(void* instance, void* model, float* pose)
         UpdateCallback callback = *(UpdateCallback*)(*(char**)(emitter + 0x50) + 0x140);
         if (callback) callback(emitter, render, pose);
     }
-    float delta = D_0032923C - *(float*)(emitter + 0x168);
-    *(float*)(emitter + 0x168) = D_0032923C;
+    float delta = g_time - *(float*)(emitter + 0x168);
+    *(float*)(emitter + 0x168) = g_time;
     if (delta > 0.04f) *(int*)&delta = 0x3d23d70a;
     if (!D_003281E8) {
         func_0011D450(*(void**)(emitter + 0x160), *(unsigned*)(emitter + 0x15c), delta, (float*)(emitter + 0x54), render);
@@ -516,7 +516,7 @@ bool _func_0011EE40(Emitter0011EE40 *self, Mesh0011EE40 *mesh, Matrix0011EE40 *m
     float _func_0012EA60(float *);
     void _func_0012ECA0(float *, float);
     void vec3_rotate(void *, const void *);
-    extern float _D_0032923C;
+    extern float g_time;
     char *anim = *(char **)(self->owner + 8);
     if (_func_001163C0(anim) == 0) {
         if (self->paused) {
@@ -528,7 +528,7 @@ bool _func_0011EE40(Emitter0011EE40 *self, Mesh0011EE40 *mesh, Matrix0011EE40 *m
     }
     float t, u;
     if (*(float *)(anim + 0x1c) == 0.0f) {
-        t = _D_0032923C;
+        t = g_time;
         u = 0.0f;
     } else {
         t = _func_00116480(anim);

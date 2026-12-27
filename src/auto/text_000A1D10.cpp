@@ -25,7 +25,7 @@ struct AnimTrack {
   AnimChannel *channel;
   AnimState *anim;
 };
-extern float D_0032923C;
+extern float g_time;
 void func_00115EB0(AnimChannel *channel, int flags, int start, int end, float speed, float length);
 struct AnimPlayback_2070 {
   char pad_00[0x20];
@@ -56,7 +56,7 @@ void func_000A1D10(AnimTrack *track, int flags, int start, int end, float speed,
     for (AnimNode *node = queue->first; node != &queue->end && n < 4; node = node->next)
     {
       AnimChannel *channel = (AnimChannel *)node->data;
-      if (D_0032923C - channel->start >= channel->length)
+      if (g_time - channel->start >= channel->length)
       {
         if ((track->channel == channel || n == 3) && last)
         {

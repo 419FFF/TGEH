@@ -167,23 +167,23 @@ void *_func_0006EB60(unsigned int n){unsigned int *p=(unsigned int*)_func_00116A
 void func_0006EBB0(void) { extern int D_002FA024,D_002FA014,D_002FA018,D_002FA01C; extern const char D_001D57EC,D_001D57E0; int find_object_by_name(const char*); int object_get_property(int,const char*,int); int p; p=find_object_by_name(&D_001D57EC); D_002FA024=p; if(p) { D_002FA014=0; D_002FA018=0x3f800000; D_002FA01C=*(int*)object_get_property(p,&D_001D57E0,1); } }
 
 void func_0006EC00(int a0) {
-    extern int D_0032923C;
+    extern int g_time;
     extern int D_002FA020;
     extern int D_002FA014;
-    D_002FA020 = D_0032923C;
+    D_002FA020 = g_time;
     D_002FA014 = a0;
 }
 
-void func_0006EC20(float x) { extern float D_002FA014; extern int D_002FA020,D_0032923C; double d = -(double)x; int t = D_0032923C; D_002FA020 = t; D_002FA014 = (float)d; }
+void func_0006EC20(float x) { extern float D_002FA014; extern int D_002FA020,g_time; double d = -(double)x; int t = g_time; D_002FA020 = t; D_002FA014 = (float)d; }
 
 void func_0006EC40(void)
 {
-    extern float D_002FA014, D_002FA018, D_002FA01C, D_002FA020, D_0032923C;
+    extern float D_002FA014, D_002FA018, D_002FA01C, D_002FA020, g_time;
     extern int D_002FA024;
     struct S9 { float f[9]; };
     int func_0011F8D0(...);
     if (D_002FA014 != 0.0f) {
-        D_002FA018 += (D_0032923C - D_002FA020) / D_002FA014;
+        D_002FA018 += (g_time - D_002FA020) / D_002FA014;
         if (D_002FA018 < 0.0f) {
             D_002FA018 = 0.0f;
             if (D_002FA014 < 0.0f)
@@ -193,7 +193,7 @@ void func_0006EC40(void)
             if (D_002FA014 > 0.0f)
                 D_002FA014 = 0.0f;
         }
-        D_002FA020 = D_0032923C;
+        D_002FA020 = g_time;
         int obj = *(int *)(D_002FA024 + 0x2c);
         S9 local = *(S9 *)(obj + 0xe4);
         local.f[6] = D_002FA01C * D_002FA018;
@@ -356,7 +356,7 @@ void _func_0006F3F0(void){extern volatile int _D_001E3CD0,_D_002FA048,_D_002FA04
 void func_0006F410(void)
 {
   extern int D_001E3CD0;
-  extern float D_0032923C;
+  extern float g_time;
   extern float D_002FA048;
   extern float D_002FA04C;
   extern float D_002FA028[8];
@@ -368,14 +368,14 @@ void func_0006F410(void)
   }
   else
   {
-    float f = (D_0032923C - D_002FA048) * 10.0f;
+    float f = (g_time - D_002FA048) * 10.0f;
     if (f > 1.0f)
     {
       f = 1.0f;
     }
     D_002FA04C += f;
   }
-  D_002FA048 = D_0032923C;
+  D_002FA048 = g_time;
   if (D_002FA04C > 6.28318548f)
   {
     D_002FA04C -= 6.28318548f;
