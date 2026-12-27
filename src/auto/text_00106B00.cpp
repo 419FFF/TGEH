@@ -200,7 +200,7 @@ void func_001073F0(char *param_1, undefined4 *param_2)
   return;
 }
 
-void _func_00107410(int p,int *q){int stricmp_ci(...);int _func_0013E9DB(...);extern char D_001D8750,D_001D8748,D_001D8734,D_001D8720;int n=_func_0013E9DB(*q)-1;if((unsigned int)*(unsigned int*)(p+0x20)<=(unsigned int)n)*(int*)(p+0x20)=n+1;int *out=(int*)(p+0x24+n*4);if(!stricmp_ci(q[1],&D_001D8750)){*out=0;return;}if(!stricmp_ci(q[1],&D_001D8748)){*out=1;return;}if(!stricmp_ci(q[1],&D_001D8734)){*out=2;return;}if(!stricmp_ci(q[1],&D_001D8720))*out=3;}
+void _func_00107410(int p,int *q){int stricmp_ci(...);int str_to_int(...);extern char D_001D8750,D_001D8748,D_001D8734,D_001D8720;int n=str_to_int(*q)-1;if((unsigned int)*(unsigned int*)(p+0x20)<=(unsigned int)n)*(int*)(p+0x20)=n+1;int *out=(int*)(p+0x24+n*4);if(!stricmp_ci(q[1],&D_001D8750)){*out=0;return;}if(!stricmp_ci(q[1],&D_001D8748)){*out=1;return;}if(!stricmp_ci(q[1],&D_001D8734)){*out=2;return;}if(!stricmp_ci(q[1],&D_001D8720))*out=3;}
 
 // Returns 1 if the probe node's origin lies inside the trigger volume of node.
 // The volume is described by the shape at node+0x14 (type at +0x44, centre offset at +0x48,

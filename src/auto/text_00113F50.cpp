@@ -87,7 +87,7 @@ static __forceinline bool CheckStripTriangles(int *p)
     return i >= (unsigned int)p[1];
 }
 
-int func_0013E9DB(int);
+int str_to_int(int);
 double func_0013E9E0(int);
 int func_00116A90(int,int,int);
 void func_00117100(void);

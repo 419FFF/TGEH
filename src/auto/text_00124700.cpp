@@ -202,15 +202,15 @@ void func_00124DC0(undefined4 *param_1)
 
 void func_00124DE0(undefined4 *param_1, undefined4 *param_2)
 {
-  int func_0013E9DB(...);
+  int str_to_int(...);
   undefined4 uVar1;
   
-  uVar1 = func_0013E9DB(*param_2);
+  uVar1 = str_to_int(*param_2);
   *param_1 = uVar1;
   return;
 }
 
-void func_00124E00(int p, unsigned int *v) { int func_0013E9DB(...); int func_00116A90(...); int n=func_0013E9DB(*v); int q=func_00116A90(n*4,1,1); *(int *)(p+8)=q; *(int *)(p+4)=0; }
+void func_00124E00(int p, unsigned int *v) { int str_to_int(...); int func_00116A90(...); int n=str_to_int(*v); int q=func_00116A90(n*4,1,1); *(int *)(p+8)=q; *(int *)(p+4)=0; }
 
 void func_00124E30(unsigned int *p, unsigned int *v) { int func_00116A90(...); float func_0013E9E0(...); int q=func_00116A90(*p<<2,1,1); *(int *)(p[2]+p[1]*4)=q; for(unsigned int i=0;i<*p;i++) { float x=func_0013E9E0(v[i]); *(float *)(*(int *)(p[2]+p[1]*4)+i*4)=x; } p[1]++; }
 
@@ -272,11 +272,11 @@ void func_00125160(int *param_1)
   heap_free(param_1);
 }
 
-void _func_00125250(int *p,undefined4 *q){int func_0013E9DB(...);int func_00116A90(...);int func_00117100(...);int func_00117130(...);p[1]=func_0013E9DB(q[0]);func_00117100();p[2]=func_00116A90(p[1]<<6,1,1);func_00117130();*(short*)(*p+2)=(short)p[1];*(int*)(*p+8)=func_00116A90(p[1],1,1);}
+void _func_00125250(int *p,undefined4 *q){int str_to_int(...);int func_00116A90(...);int func_00117100(...);int func_00117130(...);p[1]=str_to_int(q[0]);func_00117100();p[2]=func_00116A90(p[1]<<6,1,1);func_00117130();*(short*)(*p+2)=(short)p[1];*(int*)(*p+8)=func_00116A90(p[1],1,1);}
 
-void _func_001252B0(int p,undefined4 *q){int func_0013E9DB(...);longdouble func_0013E9E0(...);struct Mat{float m[4][4];};int pp=p;int n=func_0013E9DB(q[0]);for(int i=0;i<4;i++)for(int j=0;j<4;j++)(*(Mat**)(pp+8))[n].m[i][j]=(float)func_0013E9E0(q[1+i*4+j]);}
+void _func_001252B0(int p,undefined4 *q){int str_to_int(...);longdouble func_0013E9E0(...);struct Mat{float m[4][4];};int pp=p;int n=str_to_int(q[0]);for(int i=0;i<4;i++)for(int j=0;j<4;j++)(*(Mat**)(pp+8))[n].m[i][j]=(float)func_0013E9E0(q[1+i*4+j]);}
 
-void _func_00125310(int *p,undefined4 *q){int func_0013E9DB(...);int a=func_0013E9DB(q[0]);int b=func_0013E9DB(q[1]);if(b)*(unsigned char*)(a+*(int*)(*p+8))=0;else *(unsigned char*)(a+*(int*)(*p+8))=1;}
+void _func_00125310(int *p,undefined4 *q){int str_to_int(...);int a=str_to_int(q[0]);int b=str_to_int(q[1]);if(b)*(unsigned char*)(a+*(int*)(*p+8))=0;else *(unsigned char*)(a+*(int*)(*p+8))=1;}
 
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);

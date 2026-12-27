@@ -29,18 +29,18 @@ void func_0011A290(int *param_1)
 
 void func_0011A2A0(int *param_1, undefined4 *param_2)
 {
-  int func_0013E9DB(int);
+  int str_to_int(int);
   int iVar1;
   undefined2 uVar2;
   
   iVar1 = *param_1;
-  uVar2 = func_0013E9DB((int)(*param_2));
+  uVar2 = str_to_int((int)(*param_2));
   *(undefined2 *)(*(int *)(iVar1 + 0x38) + *(int *)(iVar1 + 0x34) * 2) = uVar2;
   iVar1 = *param_1;
-  uVar2 = func_0013E9DB((int)(param_2[1]));
+  uVar2 = str_to_int((int)(param_2[1]));
   *(undefined2 *)(*(int *)(iVar1 + 0x38) + 2 + *(int *)(iVar1 + 0x34) * 2) = uVar2;
   iVar1 = *param_1;
-  uVar2 = func_0013E9DB((int)(param_2[2]));
+  uVar2 = str_to_int((int)(param_2[2]));
   *(undefined2 *)(*(int *)(iVar1 + 0x38) + 4 + *(int *)(iVar1 + 0x34) * 2) = uVar2;
   *(int *)(*param_1 + 0x34) = *(int *)(*param_1 + 0x34) + 3;
   return;
@@ -61,27 +61,27 @@ void func_0011A300(undefined4 param_1, undefined4 *param_2)
 
 void func_0011A330(int param_1, undefined4 *param_2)
 {
-  int func_0013E9DB(...);
+  int str_to_int(...);
   int iVar1;
   
-  iVar1 = func_0013E9DB(*param_2);
+  iVar1 = str_to_int(*param_2);
   if (iVar1 != 0) {
     *(uint *)(param_1 + 0x14) = *(uint *)(param_1 + 0x14) | 1;
   }
   return;
 }
 
-int func_0013E9DB(int);
+int str_to_int(int);
 float func_0013E9E0(int);
 int object_create(int, int, int);
 int func_0011B820(int);
 int func_0011BF40(int, int);
 extern int D_003268B0;
-void func_0011A350(int a, int *b) { if (func_0013E9DB(*b)) *(unsigned int *)(a + 0x14) |= 4; }
+void func_0011A350(int a, int *b) { if (str_to_int(*b)) *(unsigned int *)(a + 0x14) |= 4; }
 
 void func_0011A370(uint *param_1, float *param_2)
 {
-  uint func_0013E9DB(float);
+  uint str_to_int(float);
   int func_00117100(...);
   int func_00116A90(...);
   int func_00117130(...);
@@ -92,7 +92,7 @@ void func_0011A370(uint *param_1, float *param_2)
   uint j;
   uint i;
 
-  n = func_0013E9DB(*param_2);
+  n = str_to_int(*param_2);
   for (i = 0; i < s->count; i++) {
     s->e[i].obj[0x11] = n;
     func_00117100();
@@ -119,7 +119,7 @@ undefined4 func_0011A470(int param_1)
   return (*(int **)(*(int *)(*(int *)(param_1 + 0x10) + (n - 1) * 0xb8) + 0x48))[*(int *)(param_1 + 8) - 1];
 }
 
-void func_0011A4A0(int a, int *b) { int n=func_0013E9DB(*b); float *p=(float *)(a+n*12); p[0]=func_0013E9E0(b[1]); p[1]=func_0013E9E0(b[2]); p[2]=func_0013E9E0(b[3]); }
+void func_0011A4A0(int a, int *b) { int n=str_to_int(*b); float *p=(float *)(a+n*12); p[0]=func_0013E9E0(b[1]); p[1]=func_0013E9E0(b[2]); p[2]=func_0013E9E0(b[3]); }
 
 int func_0011A4F0(int a, int b, int c) { int p=object_create(a,D_003268B0,0x140); switch(c) { case 3: *(int *)(p+0xe0)=func_0011B820(b); *(unsigned short *)(p+0x20)|=0x4000; break; case 2: *(int *)(p+0xe0)=func_0011BF40(b,1); break; case 1: *(int *)(p+0xe0)=func_0011BF40(b,0); } return p; }
 

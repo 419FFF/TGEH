@@ -4,7 +4,7 @@
 
 struct FlagByteAt21 { unsigned char pad[0x21]; unsigned char low:6; unsigned char bit6:1; unsigned char high:1; };
 
-int func_0013E9DB(int);
+int str_to_int(int);
 float func_0013E9E0(int);
 int object_create(int, int, int);
 int func_0011B820(int);

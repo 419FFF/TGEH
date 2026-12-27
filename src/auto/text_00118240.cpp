@@ -251,7 +251,7 @@ void _func_00118BA0(unsigned int *p)
   }
 }
 
-extern unsigned int __cdecl _func_0013E9DB(unsigned int);
+extern unsigned int __cdecl str_to_int(unsigned int);
 extern void __cdecl _func_00117100(void);
 extern void __cdecl _func_00117130(void);
 extern int __cdecl _func_00116A90(int, int, int);
@@ -272,7 +272,7 @@ void __cdecl _func_00118CB0(int *param_1, unsigned int *param_2)
     Elem *elems;
   };
   Obj *obj = (Obj *)param_1;
-  unsigned int n = _func_0013E9DB(*param_2);
+  unsigned int n = str_to_int(*param_2);
   unsigned int i;
   obj->unk6 = 0;
   obj->count = n;
@@ -287,7 +287,7 @@ void __cdecl _func_00118CB0(int *param_1, unsigned int *param_2)
 
 void func_00118D20(uint *param_1, undefined4 *param_2)
 {
-  int func_0013E9DB(...);
+  int str_to_int(...);
   struct Entry {
     char *obj;
     uint flags;
@@ -303,7 +303,7 @@ void func_00118D20(uint *param_1, undefined4 *param_2)
   uint iVar2;
   uint i;
 
-  iVar2 = func_0013E9DB(*param_2);
+  iVar2 = str_to_int(*param_2);
   if (iVar2 > 0) {
     for (i = 0; i < list->count; i++) {
       list->items[i].flags |= 0x20000;

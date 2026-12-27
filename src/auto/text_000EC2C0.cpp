@@ -58,8 +58,8 @@ void func_000EC400(int *out, char **in)
 
 void func_000EC470(int param_1,int *param_2)
 {
- int func_0013E9DB(...); unsigned int i=0;
- for(;i<0x100;i++) { int v=param_2[i]; if(!v) break; *(unsigned char *)(param_1+0x89+i)=func_0013E9DB(v); }
+ int str_to_int(...); unsigned int i=0;
+ for(;i<0x100;i++) { int v=param_2[i]; if(!v) break; *(unsigned char *)(param_1+0x89+i)=str_to_int(v); }
  *(unsigned char *)(param_1+0x88)=i;
  int p=*(int *)(param_1+0xa0); ++*(int *)(p+0x10);
 }
@@ -106,12 +106,12 @@ void func_000EC5B0(int p)
 
 void func_000EC5C0(undefined4 param_1, undefined4 *param_2)
 {
-  int func_0013E9DB(...);
-  func_0013E9DB(*param_2);
+  int str_to_int(...);
+  str_to_int(*param_2);
   return;
 }
 
-void func_000EC5D0(int p,unsigned int*a){int func_0013E9DB(...);if(*a){if(func_0013E9DB(*a)==1)*(unsigned short*)(p+0x9e)|=2;else *(unsigned short*)(p+0x9e)&=~2;}}
+void func_000EC5D0(int p,unsigned int*a){int str_to_int(...);if(*a){if(str_to_int(*a)==1)*(unsigned short*)(p+0x9e)|=2;else *(unsigned short*)(p+0x9e)&=~2;}}
 
 char *func_000EC600(int param_1)
 {
@@ -164,7 +164,7 @@ void func_000EC660(char *p, int *src)
         func_0012FF00(m);
 }
 
-void func_000EC760(int p, unsigned int *a){int func_0013E9DB(...);int func_00116A90(...);int n=func_0013E9DB(*a);int*q=(int*)func_00116A90(n<<4,1,1);*(int*)(p+0x78)=(int)q;*(int*)(p+0x64)=0;}
+void func_000EC760(int p, unsigned int *a){int str_to_int(...);int func_00116A90(...);int n=str_to_int(*a);int*q=(int*)func_00116A90(n<<4,1,1);*(int*)(p+0x78)=(int)q;*(int*)(p+0x64)=0;}
 
 void _func_000EC790(int p, char **v)
 {

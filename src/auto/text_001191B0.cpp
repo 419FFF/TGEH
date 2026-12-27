@@ -47,7 +47,7 @@ extern void *func_00126180(int);
 
 #pragma optimize("y", on)
 
-extern unsigned int __cdecl _func_0013E9DB(unsigned int);
+extern unsigned int __cdecl str_to_int(unsigned int);
 extern void __cdecl _func_00117100(void);
 extern void __cdecl _func_00117130(void);
 extern int __cdecl _func_00116A90(int, int, int);

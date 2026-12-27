@@ -276,47 +276,47 @@ void func_000ADD30(undefined4 *param_1)
 
 void func_000ADD50(int param_1, undefined4 *param_2)
 {
-  int func_0013E9DB(...);
+  int str_to_int(...);
   int func_00116A90(...);
-  *(undefined4 *)(param_1+8)=func_00116A90(func_0013E9DB(*param_2)*0x18,1,1);
+  *(undefined4 *)(param_1+8)=func_00116A90(str_to_int(*param_2)*0x18,1,1);
 }
 
 void func_000ADD80(int param_1, undefined4 *param_2)
 {
-  int func_0013E9DB(...);
+  int str_to_int(...);
   int func_00116A90(...);
-  *(undefined4 *)(param_1+0x20)=func_00116A90(func_0013E9DB(*param_2)<<4,1,1);
+  *(undefined4 *)(param_1+0x20)=func_00116A90(str_to_int(*param_2)<<4,1,1);
 }
 
 void func_000ADDB0(int *param_1, int **param_2)
 {
-  int func_0013E9DB(...);
+  int str_to_int(...);
   int func_00116A90(...);
-  param_1[4] = func_00116A90(func_0013E9DB(*param_2) * 0x34, 1, 1);
+  param_1[4] = func_00116A90(str_to_int(*param_2) * 0x34, 1, 1);
 }
 
-int __stdcall func_0013E9DB(int a, int b, int c);
+int __stdcall str_to_int(int a, int b, int c);
 void func_000ADDE0(undefined4 *param_1, undefined4 *param_2)
 {
-  int func_0013E9DB(...);
+  int str_to_int(...);
   int func_00116A90(...);
-  *(undefined4 *)((char *)param_1 + 0x18) = func_00116A90(func_0013E9DB(*param_2) * 0x34, 1, 1);
+  *(undefined4 *)((char *)param_1 + 0x18) = func_00116A90(str_to_int(*param_2) * 0x34, 1, 1);
 }
 
-int __stdcall func_0013E9DB(int, int, int);
+int __stdcall str_to_int(int, int, int);
 int func_00116A90(int);
 void func_000ADE10(undefined4 *param_1, undefined4 *param_2)
 {
-  int func_0013E9DB(...);
+  int str_to_int(...);
   int func_00116A90(...);
-  *(undefined4 *)((char *)param_1 + 0x28) = func_00116A90(func_0013E9DB(*param_2) * 0x70, 1, 1);
+  *(undefined4 *)((char *)param_1 + 0x28) = func_00116A90(str_to_int(*param_2) * 0x70, 1, 1);
 }
 
 void func_000ADE40(int param_1, undefined4 *param_2)
 {
-  int func_0013E9DB(...);
+  int str_to_int(...);
   int func_00116A90(...);
-  *(undefined4 *)(param_1+0x30)=func_00116A90(func_0013E9DB(*param_2)*0x14,1,1);
+  *(undefined4 *)(param_1+0x30)=func_00116A90(str_to_int(*param_2)*0x14,1,1);
 }
 
 // Appends one parsed config line to the table. fields[0] is the item's name, fields[1] its
@@ -330,7 +330,7 @@ void func_000ADE70(ConfigItemList *table, char **fields)
   int string_pool_add(...);
   int stricmp_ci(...);
   int func_0013F2E9(...);
-  int func_0013E9DB(...);
+  int str_to_int(...);
   float func_0013E9E0(...);
   ConfigItem *item;
 
@@ -360,8 +360,8 @@ parse_kind:
       if (stricmp_ci(fields[2], &D_001D8720) != 0)
         return;
       item->kind = 3;
-      item->v[0].i = func_0013E9DB(fields[3]);
-      item->v[1].i = func_0013E9DB(fields[4]);
+      item->v[0].i = str_to_int(fields[3]);
+      item->v[1].i = str_to_int(fields[4]);
       item->v[2].f = func_0013E9E0(fields[5]);
       return;
     }

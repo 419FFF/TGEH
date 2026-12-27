@@ -191,7 +191,7 @@ int func_0010FC60(int);
 void MatrixStore(void *,void *);
 int func_0010F970(...);
 int func_0010F930(int);
-int func_0013E9DB(int);
+int str_to_int(int);
 static __declspec(noinline) void func_001107C0(float *min,float *max,float initial,float a,float b)
 {
     *min=initial; *max=initial;

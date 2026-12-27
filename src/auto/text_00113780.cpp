@@ -27,7 +27,7 @@ static inline void copyRow3(float *dst, float *src)
     ((int *)dst)[2] = ((int *)src)[2];
 }
 
-void func_00113780(int *out,int *in) { int func_0013E9DB(...),func_00117100(...),func_00116A90(...),func_00117130(...); int x=func_0013E9DB(*in); func_00117100(); out[1]=func_00116A90(x*0x110,1,1); func_00117130(); out[0]=0; }
+void func_00113780(int *out,int *in) { int str_to_int(...),func_00117100(...),func_00116A90(...),func_00117130(...); int x=str_to_int(*in); func_00117100(); out[1]=func_00116A90(x*0x110,1,1); func_00117130(); out[0]=0; }
 
 int func_001137C0(int *p) { int x=++p[0]; return x*0x110 + p[1] - 0x110; }
 
@@ -132,8 +132,8 @@ void func_001139E0(unsigned int *p)
 
 void func_00113AB0(int *p, int *q)
 {
-    int func_0013E9DB(...); int func_00116A90(...); int func_00117100(...); int func_00117130(...);
-    p[1] = func_0013E9DB(*q);
+    int str_to_int(...); int func_00116A90(...); int func_00117100(...); int func_00117130(...);
+    p[1] = str_to_int(*q);
     p[2] = (unsigned int)(p[1] + 0xff) >> 8;
     *(unsigned char *)(p + 3) = 0;
     func_00117100();
@@ -233,14 +233,14 @@ done:
     }
 }
 
-int func_0013E9DB(int);
+int str_to_int(int);
 double func_0013E9E0(int);
 int func_00116A90(int,int,int);
 void func_00117100(void);
 void func_00117130(void);
 void func_00113C70(int out, int *in)
 {
-    switch (func_0013E9DB(*in)) {
+    switch (str_to_int(*in)) {
     case 0: *(unsigned char *)(out+0xc)=0; break;
     case 1: *(unsigned char *)(out+0xc)=1; break;
     }
@@ -259,7 +259,7 @@ int func_00113CB0(int a0) {
 void func_00113CC0(int out, int *in)
 {
     struct Mat { float m[4][4]; };
-    int n = func_0013E9DB(in[0]);
+    int n = str_to_int(in[0]);
     int k = 1;
     for (int i = 0; i < 4; i++)
         for (int j = 0; j < 4; j++, k++)

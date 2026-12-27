@@ -47,13 +47,13 @@ int func_000F9760(void)
 
 void func_000F97A0(int param_1, int *param_2)
 {
-  int func_0013E9DB(...);
+  int str_to_int(...);
   int stricmp_ci(...);
   extern char D_001D8750, D_001D8748, D_001D8734, D_001D8720, D_001D3A28, D_001D87A0, D_001D6B04, D_001D88F0, D_001D8798, D_001D8794;
   int iVar1;
   unsigned int uVar2;
 
-  uVar2 = func_0013E9DB(*param_2);
+  uVar2 = str_to_int(*param_2);
   uVar2--;
   if (*(unsigned int *)(param_1 + 0x24) <= uVar2) {
     *(unsigned int *)(param_1 + 0x24) = uVar2 + 1;

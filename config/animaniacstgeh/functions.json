@@ -562391,6 +562391,7 @@
   "func_0013D590": "remap_mesh_bones",
   "func_0013E3F4": "_ftol2",
   "func_0013E4F0": "__chkstk",
+  "func_0013E9DB": "str_to_int",
   "func_001480BA": "RtlUnwind",
   "func_00148220": "archive_open",
   "func_00148800": "stream_read"

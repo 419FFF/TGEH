@@ -906,7 +906,7 @@ extern float D_00324640;
 extern const char D_001DCCCC[];
 extern const char D_001DA8BC[];
 char *get_localized_string(char *);
-unsigned int func_0013E9DB(char *);
+unsigned int str_to_int(char *);
 void func_000EDAE0(float x1, float y1, float x2, float y2, float scale, const char *fmt, ...);
 void func_00120E70(float, float, float, float);
 }
@@ -967,7 +967,7 @@ static __declspec(noinline) void func_000EDBC0(float x1, float y1, float x2, flo
 
 void func_000F03A0(unsigned char slot, char *name)
 {
-    unsigned int len = func_0013E9DB(get_localized_string(name));
+    unsigned int len = str_to_int(get_localized_string(name));
     SaveSlot *save = &D_00310774[slot];
     unsigned int count = (save->unk_0x8 >> 8) & 0x1ff;
     int i;
@@ -1115,7 +1115,7 @@ char *get_localized_string(const char *id);
 void func_000EDAE0(float x0, float y0, float x1, float y1, float scale, const char *fmt, ...);
 void func_000EDBC0(float x0, float y0, float x1, float y1, int on);
 void func_000EDD30(float x0, float y0, float x1, float y1);
-unsigned int func_0013E9DB(const char *s);
+unsigned int str_to_int(const char *s);
 unsigned int func_0009F820(void);
 void func_000ED920(void);
 void func_000F03A0(int n, void *name);
@@ -1211,7 +1211,7 @@ void func_000F0C60(void)
     DRAW_TITLE(1.0f, D_001DCD94);
     id = 14;
     DRAW_ICON(D_001E5CA8, D_001E5CAA, D_001E5CAC, D_001E5CAE);
-    len = func_0013E9DB(get_localized_string(D_001DCD84));
+    len = str_to_int(get_localized_string(D_001DCD84));
     lvl = (D_0031077C >> 8) & 0x1ff;
     if (lvl < len)
       func_000EDAE0(RECT(D_001E5CB0, D_001E5CB2, D_001E5CB4, D_001E5CB6), 0.7f, D_001DCCCC, get_localized_string(D_001DCD74));

@@ -65,7 +65,7 @@ extern char D_001DCE98[], D_001DCE88[], D_001D2968[], D_001D28E8[], D_001D47D8[]
 extern "C" int atoi(const char *);
 extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strlen)
-int func_0013E9DB(const char *);
+int str_to_int(const char *);
 float *object_get_property(void *, const char *, int);
 void func_0009D280(void *);
 int stricmp_ci(const char *, const char *);
@@ -151,7 +151,7 @@ void _func_000F63F0(void)
         D_00324964 = 0;
         for (unsigned int i = 0; i < 3; i++) {
             char *name = D_003248E8[i]->name;
-            int n = func_0013E9DB(name + strlen(name) - 2);
+            int n = str_to_int(name + strlen(name) - 2);
             D_00324958[i] = ((Obj_000F63F0 **)&D_0032492C)[n]->node;
             switch (n - 1) {
             case 0:

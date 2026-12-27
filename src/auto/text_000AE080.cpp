@@ -6,7 +6,7 @@ struct E_000AED30 { int a[1]; unsigned short b; unsigned short t; int c[4]; };
 struct Ent_AE0F0 { unsigned short a; unsigned short n; unsigned int *p; };
 struct Obj_AE0F0 { char pad0[6]; unsigned short count; char pad8[0x20]; Ent_AE0F0 *ents; int total; unsigned int *out; };
 int stricmp_ci(...);
-int func_0013E9DB(...);
+int str_to_int(...);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" unsigned int strlen(const char *);
 extern "C" char *strcpy(char *, const char *);
@@ -60,14 +60,14 @@ void func_000AE0F0(Obj_AE0F0 *o)
 
 void func_000AE180(int param_1, undefined4 *param_2)
 {
-  int func_0013E9DB(...);
+  int str_to_int(...);
   int func_00116A90(...);
-  *(undefined4 *)(param_1 + 0x28) = func_00116A90(func_0013E9DB(*param_2) << 3, 1, 1);
+  *(undefined4 *)(param_1 + 0x28) = func_00116A90(str_to_int(*param_2) << 3, 1, 1);
 }
 
 void _func_000AE1B0(int param_1, int *param_2)
 {
-  int func_0013E9DB(...);
+  int str_to_int(...);
   int stricmp_ci(...);
   extern char D_001D8750, D_001D8748, D_001D8734, D_001D8720, D_001D6B04, D_001D87A0, D_001D3A28, D_001D8798, D_001D8794;
   char *s = (char *)param_2[1];
@@ -83,7 +83,7 @@ void _func_000AE1B0(int param_1, int *param_2)
   } while (c != 0);
   len = s - e;
   if (len != 0) {
-    idx = func_0013E9DB(*param_2) - 1;
+    idx = str_to_int(*param_2) - 1;
     if (*(unsigned short *)(param_1 + 4) <= idx) {
       *(short *)(param_1 + 4) = idx + 1;
     }
@@ -304,12 +304,12 @@ void func_000AE930(int param_1, undefined4 *param_2)
 
 void func_000AE950(int p, int *args)
 {
-    int func_0013E9DB(...);
+    int str_to_int(...);
     int func_00107700(...);
     extern double func_0013E9E0(int);
     int string_pool_add(...);
     extern undefined4 g_string_pool;
-    int i = func_0013E9DB(args[0]) - 1;
+    int i = str_to_int(args[0]) - 1;
     switch (func_00107700(*(int *)(p + 4), i)) {
     case 0:
         *(float *)(p + i * 16 + 0x14) = (float)func_0013E9E0(args[1]);
@@ -341,9 +341,9 @@ void _func_000AE9F0(int p) { *(unsigned char *)(p+0xc)=1; }
 
 void func_000AEA00(int param_1, undefined4 *param_2)
 {
-  int func_0013E9DB(...);
+  int str_to_int(...);
   int func_00116A90(...);
-  *(undefined4 *)(param_1 + 8) = func_00116A90(func_0013E9DB(*param_2) << 4, 1, 1);
+  *(undefined4 *)(param_1 + 8) = func_00116A90(str_to_int(*param_2) << 4, 1, 1);
 }
 
 void func_000AEA30(int p, int *v)
@@ -373,10 +373,10 @@ void func_000AEAC0(undefined4 *state, undefined4 *args)
 
 void func_000AEAE0(int param_1, undefined4 *param_2)
 {
-  int func_0013E9DB(...);
+  int str_to_int(...);
   undefined4 uVar1;
   
-  uVar1 = func_0013E9DB(*param_2);
+  uVar1 = str_to_int(*param_2);
   *(undefined4 *)(param_1 + 0x44) = uVar1;
   *(undefined1 *)(param_1 + 0x60) = 1;
   return;
@@ -448,12 +448,12 @@ void func_000AECB0(int *state, undefined4 *args)
 void func_000AECE0(int *state, undefined4 *args)
 {
     int func_00117100(...);
-    int func_0013E9DB(...);
+    int str_to_int(...);
     int func_00116A90(...);
     int func_00117130(...);
     int *entry = (int *)(state[12] + state[11] * 0x14);
     func_00117100();
-    entry[4] = func_00116A90(func_0013E9DB(*args) * 0x18, 1, 1);
+    entry[4] = func_00116A90(str_to_int(*args) * 0x18, 1, 1);
     func_00117130();
 }
 
@@ -463,7 +463,7 @@ void func_000AECE0(int *state, undefined4 *args)
 void _func_000AED30(int owner, int *args)
 {
     extern int D_003104B0;
-    int func_0011BDD0(...), func_00117100(...), func_00117130(...), string_pool_add(...), stricmp_ci(...), func_0013E9DB(...);
+    int func_0011BDD0(...), func_00117100(...), func_00117130(...), string_pool_add(...), stricmp_ci(...), str_to_int(...);
     float func_0013E9E0(...);
     int *slot;
     int *prop;
@@ -513,8 +513,8 @@ void _func_000AED30(int owner, int *args)
             }
             break;
         case 3:
-            prop[2] = func_0013E9DB(args[1]);
-            prop[3] = func_0013E9DB(args[2]);
+            prop[2] = str_to_int(args[1]);
+            prop[3] = str_to_int(args[2]);
             *(float *)(prop + 4) = func_0013E9E0(args[3]);
             break;
         }

@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 
-int _func_0013E9DB(int);
+int str_to_int(int);
 float _func_0013E9E0(int);
 void _func_001191E0(int a, int *b) { if (*(int *)(a + 0xb0)) { *(float *)(*(int *)(a + 0xb0)+0x34) = _func_0013E9E0(b[0]); *(float *)(*(int *)(a + 0xb0)+0x38) = _func_0013E9E0(b[1]); *(float *)(*(int *)(a + 0xb0)+0x3c) = _func_0013E9E0(b[2]); *(float *)(*(int *)(a + 0xb0)+0x40) = _func_0013E9E0(b[3]); } }
 
@@ -165,12 +165,12 @@ void _func_00119A80(int a, int *b)
       {
         return;
       }
-      if (!_func_0013E9DB(b[0]))
+      if (!str_to_int(b[0]))
       {
         *((unsigned int *) ((*((int *) (a + 0xb0))) + i)) |= 1;
       }
       new_var = a + 0xb0;
-      if (!_func_0013E9DB(b[1]))
+      if (!str_to_int(b[1]))
       {
         *((unsigned int *) ((*((int *) new_var)) + i)) |= 2;
       }
@@ -186,7 +186,7 @@ void _func_00119B00(int a, int *b) { if (*(int *)(a+0xb0)) { unsigned int i=0; f
 void set_blend_factors(int self, int *args)
 {
   int stricmp_ci(...);
-  int func_0013E9DB(...);
+  int str_to_int(...);
   extern undefined D_001DF508, D_001DF504, D_001DF4F8, D_001DF4E8, D_001DF4DC, D_001DF4D0, D_001DF4C4, D_001DF4B4;
   int mode;
   uint i;
@@ -214,7 +214,7 @@ void set_blend_factors(int self, int *args)
       }
     }
     if (args[2] != 0) {
-      int value = func_0013E9DB(args[2]);
+      int value = str_to_int(args[2]);
       if (value == 0) {
         *(int *)(*(int *)(self + 0xb0) + 0x30) = value;
         return;
@@ -224,25 +224,25 @@ void set_blend_factors(int self, int *args)
   }
 }
 
-void _func_00119CF0(int a, int *b) { if (_func_0013E9DB(*b)) *(unsigned char *)(a + 0xb6) |= 1; }
+void _func_00119CF0(int a, int *b) { if (str_to_int(*b)) *(unsigned char *)(a + 0xb6) |= 1; }
 
 void func_00119D10(int param_1, undefined4 *param_2)
 {
-  int func_0013E9DB(...);
+  int str_to_int(...);
   undefined2 uVar1;
   
-  uVar1 = func_0013E9DB(*param_2);
+  uVar1 = str_to_int(*param_2);
   *(undefined2 *)(param_1 + 0xb4) = uVar1;
   return;
 }
 
 void _func_00119D30(int *param_1, int *param_2)
 {
-  int func_0013E9DB(...);
+  int str_to_int(...);
   void func_00117100(void);
   int func_00116A90(...);
   void func_00117130(void);
-  int value = func_0013E9DB(*param_2);
+  int value = str_to_int(*param_2);
   func_00117100();
   int result = func_00116A90(value * 6, 1, 1);
   int *obj = (int *)*param_1;
@@ -258,7 +258,7 @@ int _func_00116A90(int, int, int);
 void _func_0012EA60(float *);
 void _func_00119D70(int param_1, int *param_2)
 {
-    int value = _func_0013E9DB(*param_2);
+    int value = str_to_int(*param_2);
     _func_00117100();
     *(int *)(*(int *)param_1 + 0xc) = value;
     _func_00117130();
