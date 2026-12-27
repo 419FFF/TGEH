@@ -109,7 +109,10 @@ void func_00125D90(int param_1)
 
 extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strlen)
-void func_00125E80(char *path, int root)
+// Loads a text script file and builds its node tree under root: a line ending in
+// '{' opens a node, '}' closes it, "name(args)" calls the node's handler with the
+// parsed argument list, and any other line adds a child node.
+void _func_00125E80(char *filename, int root)
 {
     extern int D_0033153C;
     int file_open(...), file_at_end(...), file_read(...), file_close(...);
@@ -122,7 +125,7 @@ void func_00125E80(char *path, int root)
     char *p, *q;
     char c;
 
-    file = file_open(path, 0);
+    file = file_open(filename, 0);
     node = D_0033153C;
     s.stack[0] = root;
     if ((char)file_at_end(file) == 0) {
