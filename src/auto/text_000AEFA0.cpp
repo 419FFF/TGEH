@@ -296,9 +296,14 @@ extern undefined4 D_00313934,D_003291E0,D_00313944,D_0031394C,D_0031392C,D_00313
 #pragma optimize("t", on)
 #pragma optimize("b", on)
 #pragma optimize("y", on)
+/* Starts a level's systems: string pool, camera, the first-level actor and
+   HUD and state setup, the default camera matrix and the frame timer. */
 void func_000AF7D0(void)
 {
-int heap_free(...); int func_0013B280(...); int func_0013B380(...); void func_000AF5D0();
+  int heap_free(...);
+  int func_0013B280(...);
+  int func_0013B380(...);
+  void func_000AF5D0();
   int func_00116780(...);
   int func_00117100(...);
   int func_00117000(...);
@@ -338,13 +343,12 @@ int heap_free(...); int func_0013B280(...); int func_0013B380(...); void func_00
   int func_00117130(...);
   int func_001167C0(...);
   __m128 dummy = _mm_setzero_ps();
-  float fVar1;
-  undefined4 uVar2;
-  int iVar3;
-  uint uVar4;
+  undefined4 handle;
+  int frame_count;
+  uint idx;
   unsigned int matrix[16];
-  char local_50[64];
-  
+  char name_buf[64];
+
   func_00116780(2);
   func_00117100();
   func_00117000(1);
@@ -354,33 +358,33 @@ int heap_free(...); int func_0013B280(...); int func_0013B380(...); void func_00
   D_00313944 = func_00105380(0x800);
   g_string_pool = D_00313944;
   D_001E5998 = D_00313B54 + -3;
-  func_0013E469(local_50,((undefined *)&D_001D8970),D_001E5998);
+  func_0013E469(name_buf, ((undefined *)&D_001D8970), D_001E5998);
   func_0009EEA0(((undefined *)&D_001D895C));
   D_001E5998 = 0xffffffff;
   D_0031394C = camera_create(((undefined *)&D_001D894C));
-  func_00063F30(D_0031394C,0x3ff8e475,0x4025e304);
-  func_00110480(*(undefined4 *)(g_objects + 0x2c),D_0031394C,8);
+  func_00063F30(D_0031394C, 0x3ff8e475, 0x4025e304);
+  func_00110480(*(undefined4 *)(g_objects + 0x2c), D_0031394C, 8);
   D_0031392C = *(undefined4 *)(D_0030C634 + 0x2c);
-  D_00313950 = func_00110300(*(undefined4 *)(g_objects + 0x2c),((undefined *)&D_001D8940),0x18);
+  D_00313950 = func_00110300(*(undefined4 *)(g_objects + 0x2c), ((undefined *)&D_001D8940), 0x18);
   if (D_00313B54 != 9) {
-    func_0011AF70(func_00110300(*(undefined4 *)(g_objects + 0x2c),((undefined *)&D_001D8934),0x18),1);
-    func_0011AF70(func_00110300(*(undefined4 *)(g_objects + 0x2c),((undefined *)&D_001D8924),0x18),1);
-    func_0011AF70(func_00110300(*(undefined4 *)(g_objects + 0x2c),((undefined *)&D_001D8918),0x18),1);
-    func_0011AF70(func_00110300(*(undefined4 *)(g_objects + 0x2c),((undefined *)&D_001D8908),0x18),1);
-    uVar2 = func_00110300(*(undefined4 *)(g_objects + 0x2c),local_50,0x18);
-    func_0011AF70(uVar2,2);
+    func_0011AF70(func_00110300(*(undefined4 *)(g_objects + 0x2c), ((undefined *)&D_001D8934), 0x18), 1);
+    func_0011AF70(func_00110300(*(undefined4 *)(g_objects + 0x2c), ((undefined *)&D_001D8924), 0x18), 1);
+    func_0011AF70(func_00110300(*(undefined4 *)(g_objects + 0x2c), ((undefined *)&D_001D8918), 0x18), 1);
+    func_0011AF70(func_00110300(*(undefined4 *)(g_objects + 0x2c), ((undefined *)&D_001D8908), 0x18), 1);
+    handle = func_00110300(*(undefined4 *)(g_objects + 0x2c), name_buf, 0x18);
+    func_0011AF70(handle, 2);
   }
   D_00313930 = g_objects;
-  uVar4 = 0;
+  idx = 0;
   D_00313928 = D_0030C634;
   D_00313938 = D_0030C638;
   D_003104B4 = 0;
   D_00308158 = 0;
   if (D_0030C498 > 0) {
     do {
-      heap_free(*(undefined4 *)(((undefined *)&D_0030BFE8) + uVar4 * 4));
-      uVar4 = uVar4 + 1;
-    } while (uVar4 < D_0030C498);
+      heap_free(*(undefined4 *)(((undefined *)&D_0030BFE8) + idx * 4));
+      idx = idx + 1;
+    } while (idx < D_0030C498);
   }
   D_0030C498 = 0;
   matrix[0] = 0xbf75d5d4;
@@ -399,16 +403,16 @@ int heap_free(...); int func_0013B280(...); int func_0013B380(...); void func_00
   matrix[13] = 0x42f82bf4;
   matrix[14] = 0x449f675a;
   matrix[15] = 0x3f800000;
-  func_00122A50(D_0031394C,0x3ff8e38a,0x4025e269);
-  func_001105E0(D_0031394C,&matrix[0],0);
+  func_00122A50(D_0031394C, 0x3ff8e38a, 0x4025e269);
+  func_001105E0(D_0031394C, &matrix[0], 0);
   func_00110000(D_0031394C);
   D_00313940 = 0;
   D_00313924 = func_0013B250();
-  func_0013B280(D_00313924,0);
-  iVar3 = func_0013B380(D_00313B00);
-  D_0031393C = (float)(unsigned int)iVar3 / (float)D_001E46B4;
+  func_0013B280(D_00313924, 0);
+  frame_count = func_0013B380(D_00313B00);
+  D_0031393C = (float)(unsigned int)frame_count / (float)D_001E46B4;
   D_00313948 = 0;
-  D_00313954 = func_0013AFB0(&func_000AF5D0,0,0x2800);
+  D_00313954 = func_0013AFB0(&func_000AF5D0, 0, 0x2800);
   func_000F7CE0();
   func_00117130();
   func_001167C0();
