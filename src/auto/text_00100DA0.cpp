@@ -178,7 +178,7 @@ void func_00101250(void) {
 
 void _func_00101270(unsigned char *a, unsigned char *b, unsigned char *c) { extern int g_player, D_003080B0, D_00307D00, D_00307CFC; extern Str7_101270 D_001DE494, D_001DE48C; extern Str5_101270 D_001DE484; extern char D_001DB2E0[]; unsigned char _func_0009A8D0(int, int); int _func_0013E469(char *, char *, ...); void _func_00104380(int, char *); char name[64]; char buf[64]; unsigned char *p = 0; unsigned char k; if (g_player == D_003080B0) { *(Str7_101270 *)name = D_001DE494; p = a; } if (g_player == D_00307D00) { *(Str7_101270 *)name = D_001DE48C; p = b; } if (g_player == D_00307CFC) { *(Str5_101270 *)name = D_001DE484; p = c; } if (p) { k = _func_0009A8D0(p[8], p[0]); p[0] = k; _func_0013E469(buf, D_001DB2E0, *(int *)(p + 4), p[k + 9], name); _func_00104380(g_player, buf); } }
 
-void _func_00101360(void) { extern int D_00307CFC,D_00324D78,D_00324D74,ambient_tick; extern char D_001DE4E4,D_001DE4D8,D_001DE4CC,D_001DE4C0,D_001DE4B4,D_001DE4A8,D_001DE49C; int sound_find(int,const char*); void _func_00102E80(int); D_00324D78=0; D_00324D74=0; if(D_00307CFC){ _func_00102E80(sound_find(D_00307CFC,&D_001DE4E4)); _func_00102E80(sound_find(D_00307CFC,&D_001DE4D8)); _func_00102E80(sound_find(D_00307CFC,&D_001DE4CC)); _func_00102E80(sound_find(D_00307CFC,&D_001DE4C0)); _func_00102E80(sound_find(D_00307CFC,&D_001DE4B4)); _func_00102E80(sound_find(D_00307CFC,&D_001DE4A8)); _func_00102E80(sound_find(D_00307CFC,&D_001DE49C)); } ambient_tick=0; }
+void _func_00101360(void) { extern int D_00307CFC,D_00324D78,ambient_state,ambient_tick; extern char D_001DE4E4,D_001DE4D8,D_001DE4CC,D_001DE4C0,D_001DE4B4,D_001DE4A8,D_001DE49C; int sound_find(int,const char*); void _func_00102E80(int); D_00324D78=0; ambient_state=0; if(D_00307CFC){ _func_00102E80(sound_find(D_00307CFC,&D_001DE4E4)); _func_00102E80(sound_find(D_00307CFC,&D_001DE4D8)); _func_00102E80(sound_find(D_00307CFC,&D_001DE4CC)); _func_00102E80(sound_find(D_00307CFC,&D_001DE4C0)); _func_00102E80(sound_find(D_00307CFC,&D_001DE4B4)); _func_00102E80(sound_find(D_00307CFC,&D_001DE4A8)); _func_00102E80(sound_find(D_00307CFC,&D_001DE49C)); } ambient_tick=0; }
 
 void func_001015F0(undefined4 param_1)
 {
@@ -340,7 +340,7 @@ void func_001019D0(int param_1)
 
 void _func_00101430(void)
 {
-    extern int D_003080AC, ambient_tick, D_00324D74, D_00324D80, D_00324D78, D_00307CFC;
+    extern int D_003080AC, ambient_tick, ambient_state, D_00324D80, D_00324D78, D_00307CFC;
     extern char D_001DE4E4, D_001DE4D8, D_001DE4CC, D_001DE4C0, D_001DE4B4, D_001DE4A8, D_001DE49C;
     float _func_00131760(void); int sound_play(int, int); void _func_00101360(void); int sound_find(int, char *);
     float f;
@@ -351,15 +351,15 @@ void _func_00101430(void)
         return;
     }
     ambient_tick++;
-    if (D_00324D74 == 0
-        || (D_00324D74 == 1 && ambient_tick >= D_00324D80)
-        || (D_00324D74 == 2 && ambient_tick >= D_00324D80)
-        || (D_00324D74 == 3 && ambient_tick >= D_00324D80)
-        || (D_00324D74 == 4 && ambient_tick >= D_00324D80)) {
-        D_00324D74 = D_00324D78;
-        if (D_00324D74 == 4) D_00324D78 = 0;
+    if (ambient_state == 0
+        || (ambient_state == 1 && ambient_tick >= D_00324D80)
+        || (ambient_state == 2 && ambient_tick >= D_00324D80)
+        || (ambient_state == 3 && ambient_tick >= D_00324D80)
+        || (ambient_state == 4 && ambient_tick >= D_00324D80)) {
+        ambient_state = D_00324D78;
+        if (ambient_state == 4) D_00324D78 = 0;
         f = _func_00131760();
-        if (D_00324D74 == 1) {
+        if (ambient_state == 1) {
             if (f < 0.3f) {
                 sound_play(sound_find(D_00307CFC, &D_001DE4E4), 0);
             } else if (f < 0.7f) {
@@ -369,7 +369,7 @@ void _func_00101430(void)
             }
             D_00324D80 = ambient_tick + 0x1a;
         }
-        if (D_00324D74 == 2) {
+        if (ambient_state == 2) {
             if (f < 0.5f) {
                 sound_play(sound_find(D_00307CFC, &D_001DE4C0), 0);
             } else {
@@ -377,11 +377,11 @@ void _func_00101430(void)
             }
             D_00324D80 = ambient_tick + 0x1b;
         }
-        if (D_00324D74 == 3) {
+        if (ambient_state == 3) {
             sound_play(sound_find(D_00307CFC, &D_001DE4A8), 0);
             D_00324D80 = ambient_tick + 0x1c;
         }
-        if (D_00324D74 == 4) {
+        if (ambient_state == 4) {
             sound_play(sound_find(D_00307CFC, &D_001DE49C), 0);
             D_00324D80 = ambient_tick + 0x18;
         }
