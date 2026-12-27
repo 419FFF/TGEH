@@ -136,7 +136,7 @@ static __forceinline void Vertex_8FC60(float x, float y, float z)
   D_00332740 = z;
 }
 
-void func_0008FC60(void)
+void draw_marks(void)
 {
   extern int D_00304144;
   extern char D_00303C28;
