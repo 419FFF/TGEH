@@ -240,23 +240,27 @@ uint func_00148710(undefined4 param_1, undefined4 param_2)
 
 void* _func_00148740(unsigned int* p, void* q) { _func_0013AF50(p[0x20b]); int* d=(int*)_func_00148590(p,q); if(d){ int* r=(int*)_func_00116A90(20,1,1); r[0]=(int)d;r[1]=(int)p;r[3]=0; int n=d[3]; if(n&0x80000000){ n&=0x7fffffff; if(n<=0x20000)r[2]=(int)_func_00116A90(n,1,1);else r[2]=(int)_func_00116A90(0x20000,1,1);} _func_00131EB0(p[0],d[2],0);r[4]=d[2];_func_0013AF70(p[0x20b]);return r;} _func_00148590(p,q);_func_0013AF70(p[0x20b]);return 0;}
 
-unsigned int stream_read(int *obj, char *buffer, unsigned int amount)
+// Reads `amount` bytes of a stream into `buffer` and returns how many were read. A stream
+// whose file is stored whole is read straight from the file, clamped to its size. Otherwise
+// the stream works in 128 KB blocks: each block is loaded from the file (a 4-byte size, then
+// the data, decoded by func_001480C0) when the read position starts one.
+unsigned int stream_read(int *stream, char *buffer, unsigned int amount)
 {
     int file_read(int, void *, int);
     void func_00117100(void);
     void func_00117130(void);
     void func_001480C0(void *, int);
 
-    if (!(*(unsigned int *)(*obj + 0xc) & 0x80000000)) {
+    if (!(*(unsigned int *)(*stream + 0xc) & 0x80000000)) {
         unsigned int count = amount;
-        unsigned int left = (*(unsigned int *)(*obj + 0xc) & 0x7fffffff) - obj[3];
+        unsigned int left = (*(unsigned int *)(*stream + 0xc) & 0x7fffffff) - stream[3];
         if (count > left)
             count = left;
-        _func_0013AF50(*(unsigned int *)(obj[1] + 0x82c));
-        _func_00131EB0(*(int *)obj[1], *(int *)(*obj + 8) + obj[3], 0);
-        file_read(*(int *)obj[1], buffer, count);
-        _func_0013AF70(*(unsigned int *)(obj[1] + 0x82c));
-        obj[3] += count;
+        _func_0013AF50(*(unsigned int *)(stream[1] + 0x82c));
+        _func_00131EB0(*(int *)stream[1], *(int *)(*stream + 8) + stream[3], 0);
+        file_read(*(int *)stream[1], buffer, count);
+        _func_0013AF70(*(unsigned int *)(stream[1] + 0x82c));
+        stream[3] += count;
         return count;
     }
 
@@ -264,28 +268,28 @@ unsigned int stream_read(int *obj, char *buffer, unsigned int amount)
     char *dest = buffer;
     while (remaining > 0) {
         unsigned int size;
-        unsigned int pos = (unsigned int)obj[3] & 0x1ffff;
+        unsigned int pos = (unsigned int)stream[3] & 0x1ffff;
         if (pos == 0) {
             void *buf;
-            _func_0013AF50(*(unsigned int *)(obj[1] + 0x82c));
-            _func_00131EB0(*(int *)obj[1], obj[4], 0);
-            file_read(*(int *)obj[1], &size, 4);
+            _func_0013AF50(*(unsigned int *)(stream[1] + 0x82c));
+            _func_00131EB0(*(int *)stream[1], stream[4], 0);
+            file_read(*(int *)stream[1], &size, 4);
             func_00117100();
             buf = _func_00116A90(size, 1, 1);
             func_00117130();
-            file_read(*(int *)obj[1], buf, size);
-            obj[4] += size + 4;
-            _func_0013AF70(*(unsigned int *)(obj[1] + 0x82c));
-            func_001480C0(buf, obj[2]);
+            file_read(*(int *)stream[1], buf, size);
+            stream[4] += size + 4;
+            _func_0013AF70(*(unsigned int *)(stream[1] + 0x82c));
+            func_001480C0(buf, stream[2]);
             heap_free(buf);
         }
         size = 0x20000 - pos;
         if (size > remaining)
             size = remaining;
-        memcpy(dest, (char *)obj[2] + pos, size);
+        memcpy(dest, (char *)stream[2] + pos, size);
         dest += size;
         remaining -= size;
-        obj[3] += size;
+        stream[3] += size;
     }
     return amount;
 }
