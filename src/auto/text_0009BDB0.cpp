@@ -97,7 +97,10 @@ void func_0009BDB0(int param_1, float *param_2, float *param_3, undefined4 param
   }
 }
 
-void func_0009BF40(BoundsObj *o)
+/* Recomputes an object's bounding box from its node's boxes (for type 2 and 4
+   models, the boxes are transformed into the node's space), then sets its
+   center, half-size and radius. */
+void _func_0009BF40(BoundsObj *obj)
 {
     int func_00110170(...);
     int func_0006B5A0(...);
@@ -108,19 +111,19 @@ void func_0009BF40(BoundsObj *o)
     BoxMat matrix;
     unsigned int i, k;
 
-    func_00110170(o->node);
-    func_00110060(o->node, matrix);
+    func_00110170(obj->node);
+    func_00110060(obj->node, matrix);
     lo.x = 3.402823466e+38f;
     lo.y = 3.402823466e+38f;
     lo.z = 3.402823466e+38f;
     hi.x = -3.402823466e+38f;
     hi.y = -3.402823466e+38f;
     hi.z = -3.402823466e+38f;
-    func_0009BDB0(o->node, (float *)&lo, (float *)&hi, (undefined4)&matrix);
-    switch (o->type) {
+    func_0009BDB0(obj->node, (float *)&lo, (float *)&hi, (undefined4)&matrix);
+    switch (obj->type) {
     case 2:
     case 4: {
-        BoxModel *model = o->model;
+        BoxModel *model = obj->model;
         /* the added and removed address only tells the compiler this pointer can't alias the locals */
         BoxModel *shared = (BoxModel *)((int)model + (int)&D_001D3CC4 - (int)&D_001D3CC4);
         for (i = 0; i < model->count; i++) {
@@ -153,13 +156,13 @@ void func_0009BF40(BoundsObj *o)
     if (lo.x > hi.x) { lo.x = 0.0f; hi.x = 0.0f; }
     if (lo.y > hi.y) { lo.y = 0.0f; hi.y = 0.0f; }
     if (lo.z > hi.z) { lo.z = 0.0f; hi.z = 0.0f; }
-    vec3_add(o->center, lo, hi);
-    func_0012ECA0(o->center, 0.5f);
-    vec3_sub(o->size, hi, lo);
-    func_0012ECA0(o->size, 0.5f);
-    if (*(char *)&o->type != 0)
-        func_0006B5A0(o, &D_001D3CC4);
-    o->radius = vec3_length(o->size);
+    vec3_add(obj->center, lo, hi);
+    func_0012ECA0(obj->center, 0.5f);
+    vec3_sub(obj->size, hi, lo);
+    func_0012ECA0(obj->size, 0.5f);
+    if (*(char *)&obj->type != 0)
+        func_0006B5A0(obj, &D_001D3CC4);
+    obj->radius = vec3_length(obj->size);
 }
 
 void func_0009C1F0(int param_1, undefined4 param_2)
