@@ -143,7 +143,7 @@ float func_0005FE10(float *p, int n)
   return (lo + hi) * -0.5f;
 }
 
-float func_0005FFD0(float *p1, float *p2, float *p3, int p4)
+float span_visible_fraction(float *p1, float *p2, float *p3, int p4)
 {
     extern SpanList D_0032F710;
     extern SpanEntry *D_00313B1C;
@@ -269,7 +269,7 @@ char func_000604D0(float *p1, float *p2)
     void func_0012ECA0(float *, float);
     void vec3_add(float *, float *, float *);
     void vec3_add_to(void *, float *);
-    float func_0005FFD0(float *, float *, float *, int);
+    float span_visible_fraction(float *, float *, float *, int);
     float a[4], b[4], c[4];
     float r1, r2;
     if (D_002EEC00 == 1 || D_002EECA0 == 1) {
@@ -280,7 +280,7 @@ char func_000604D0(float *p1, float *p2)
         func_0012ECA0(a, 100.0f);
         vec3_add(c, a, p1);
         D_002EEF70 = 0;
-        r1 = func_0005FFD0(p2, p1, c, 0);
+        r1 = span_visible_fraction(p2, p1, c, 0);
         if (D_002EEF70) D_002EEF28 = 1;
         if (r1 != float_0_0 && r1 != D_001D4C9C) {
             func_0012ECA0(a, r1);
@@ -290,7 +290,7 @@ char func_000604D0(float *p1, float *p2)
         vec3_add(b, p1, a);
         a[0] = 0; a[1] = 75.0f; a[2] = 0;
         vec3_add(c, b, a);
-        r2 = func_0005FFD0(p2, b, c, 1);
+        r2 = span_visible_fraction(p2, b, c, 1);
         if (r2 != float_0_0 && r2 != D_001D4C9C) {
             func_0012ECA0(a, -r2);
             vec3_add_to(&D_002EEE58, a);

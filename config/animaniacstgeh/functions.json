@@ -562128,6 +562128,7 @@
   "func_0004EF90": "angle_to_player",
   "func_00052D00": "npc_patrol_update",
   "func_0005EB20": "camera_update",
+  "func_0005FFD0": "span_visible_fraction",
   "func_0008FC60": "draw_marks",
   "func_00091510": "effect_start",
   "func_00094CB0": "trail_update_and_draw",
