@@ -13,7 +13,7 @@ extern "C" void _ReadBarrier(void);
 
 extern "C" void *memset(void *,int,unsigned int);
 
-void _func_00094C20(void) { extern int D_00307BC4,D_00307BE4,D_00307BE8,D_00307B58; extern unsigned int D_00307B60[25]; extern char D_001D29C7,D_001D71DC; void _func_000688D0(void); int _func_00131990(const char *); int _func_0011BF40(const char *,int); int _func_0011BDD0(int,int); D_00307BC4=0; D_00307BE4=-1; memset(D_00307B60,0,100); _func_000688D0(); _func_00131990(&D_001D29C7); D_00307BE8=_func_0011BF40(&D_001D71DC,0); _func_00131990(&D_001D29C7); D_00307B58=_func_0011BDD0(D_00307BE8,0); _func_000688D0(); }
+void _func_00094C20(void) { extern int D_00307BC4,trail_head,D_00307BE8,D_00307B58; extern unsigned int D_00307B60[25]; extern char D_001D29C7,D_001D71DC; void _func_000688D0(void); int _func_00131990(const char *); int _func_0011BF40(const char *,int); int _func_0011BDD0(int,int); D_00307BC4=0; trail_head=-1; memset(D_00307B60,0,100); _func_000688D0(); _func_00131990(&D_001D29C7); D_00307BE8=_func_0011BF40(&D_001D71DC,0); _func_00131990(&D_001D29C7); D_00307B58=_func_0011BDD0(D_00307BE8,0); _func_000688D0(); }
 void func_00094C90(void)
 {
   extern undefined4 D_00307BE8;
@@ -26,10 +26,10 @@ void func_00094C90(void)
   return;
 }
 
-void func_00094CB0(void)
+void trail_update_and_draw(void)
 {
   extern int g_player, D_00307BC4, D_003080B0, D_00307D00, D_00307CFC;
-  extern int D_00307B50, D_00307B54, D_00307B5C, D_00307B58, D_00307BE4;
+  extern int D_00307B50, D_00307B54, D_00307B5C, D_00307B58, trail_head;
   extern char D_001D7138, D_001D71F0, D_001D3BC4;
   extern char D_00307B60[100];
   extern Part D_00306ED0[100];
@@ -93,16 +93,16 @@ void func_00094CB0(void)
           D_00306ED0[i].b[0] = mm[1][12];
           D_00306ED0[i].b[1] = mm[1][13];
           D_00306ED0[i].b[2] = mm[1][14];
-          D_00306ED0[i].next = D_00307BE4;
+          D_00306ED0[i].next = trail_head;
           D_00306ED0[i].life = 1.0f;
-          D_00307BE4 = i;
+          trail_head = i;
           D_00307B60[i] = 1;
         }
         break;
       }
     }
   }
-  j = D_00307BE4;
+  j = trail_head;
   for (i = j; i != -1; i = D_00306ED0[i].next)
     D_00306ED0[i].life -= D_001D29E0;
   prev = &D_00307BC8;
@@ -132,8 +132,8 @@ void func_00094CB0(void)
   C[6] = 0.2f; C[2] = 0.2f;
   func_001378E0(3, 7);
   prev = &D_00307BC8;
-  if (D_00307BE4 != -1) {
-    pn = &D_00307BE4;
+  if (trail_head != -1) {
+    pn = &trail_head;
     do {
       q = &D_00306ED0[*pn];
       if (prev != &D_00307BC8) {
