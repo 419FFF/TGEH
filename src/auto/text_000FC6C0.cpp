@@ -124,7 +124,12 @@ unsigned char func_000FCBD0(unsigned int a, int *p){int func_001060A0(...);int f
 
 unsigned char func_000FCC00(unsigned int a,int* p){extern int func_001060A0(...);extern int func_00012D60(...);int* out=(int*)(*p+0x130);out[0]=func_001060A0(*(int*)(p[3]+0x40));out[1]=*(int*)p[7];out[2]=p[5]+4;func_00012D60(*p,0x23);return 1;}
 
-char _func_000FCC40(void)
+/*
+ * Sets up the three marker objects (D_00324884, D_0032485C, D_00324888) once all three have their models
+ * loaded: each model is shown, reset to an identity matrix, and hidden again if its saved flag bit 0 was
+ * set. Returns 1 when they were set up, 0 while a model is still loading.
+ */
+char func_000FCC40(void)
 {
   char _func_000F8580(int);
   int _func_00110330(int, int);
@@ -135,36 +140,36 @@ char _func_000FCC40(void)
   int _func_0009D9E0(int);
   int _func_000F8FA0(int);
   extern int D_00324884, D_0032485C, D_00324888;
-  unsigned int uVar1, uVar2, uVar3;
-  __declspec(align(16)) char local_50[64];
+  unsigned int flagsB, flagsA, flagsC;
+  __declspec(align(16)) char matrix[64];
 
   if (_func_000F8580(*(int *)(D_00324884 + 0x2c)) &&
       _func_000F8580(*(int *)(D_0032485C + 0x2c)) &&
       _func_000F8580(*(int *)(D_00324888 + 0x2c))) {
-    uVar2 = *(unsigned short *)(*(int *)(D_00324884 + 0x2c) + 0x20);
-    uVar1 = *(unsigned short *)(*(int *)(D_0032485C + 0x2c) + 0x20);
-    uVar3 = *(unsigned short *)(*(int *)(D_00324888 + 0x2c) + 0x20);
+    flagsA = *(unsigned short *)(*(int *)(D_00324884 + 0x2c) + 0x20);
+    flagsB = *(unsigned short *)(*(int *)(D_0032485C + 0x2c) + 0x20);
+    flagsC = *(unsigned short *)(*(int *)(D_00324888 + 0x2c) + 0x20);
     _func_00110330(*(int *)(D_00324884 + 0x2c), 1);
     _func_00110330(*(int *)(D_0032485C + 0x2c), 1);
     _func_00110330(*(int *)(D_00324888 + 0x2c), 1);
     _func_0002D030(D_00324884);
     _func_0002D030(D_0032485C);
     _func_0002D030(D_00324888);
-    _func_0012F120(local_50);
-    _func_001105E0(*(int *)(D_00324884 + 0x2c), local_50, 0);
+    _func_0012F120(matrix);
+    _func_001105E0(*(int *)(D_00324884 + 0x2c), matrix, 0);
     _func_00110000(*(int *)(D_00324884 + 0x2c));
-    _func_001105E0(*(int *)(D_0032485C + 0x2c), local_50, 0);
+    _func_001105E0(*(int *)(D_0032485C + 0x2c), matrix, 0);
     _func_00110000(*(int *)(D_0032485C + 0x2c));
-    _func_001105E0(*(int *)(D_00324888 + 0x2c), local_50, 0);
+    _func_001105E0(*(int *)(D_00324888 + 0x2c), matrix, 0);
     _func_00110000(*(int *)(D_00324888 + 0x2c));
     _func_0009D9E0(D_00324884);
     _func_0009D9E0(D_0032485C);
     _func_0009D9E0(D_00324888);
-    if (uVar2 & 1)
+    if (flagsA & 1)
       _func_00110330(*(int *)(D_00324884 + 0x2c), 0);
-    if (uVar1 & 1)
+    if (flagsB & 1)
       _func_00110330(*(int *)(D_0032485C + 0x2c), 0);
-    if (uVar3 & 1)
+    if (flagsC & 1)
       _func_00110330(*(int *)(D_00324888 + 0x2c), 0);
     _func_000F8FA0(D_00324884);
     _func_000F8FA0(D_0032485C);
