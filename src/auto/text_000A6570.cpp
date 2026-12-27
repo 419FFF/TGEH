@@ -629,6 +629,9 @@ void menu_frame_update(void)
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma optimize("p", off)
+/* Loads the level: opens its scripts and the level file, reads the per-level values
+ * from the data tables (one set per character, with a different set for case 1 of
+ * D_00313B6C), then resets the level's running state and its timer. */
 void func_000A75D0(void)
 {
   extern unsigned int D_00312B10, D_00312B20, D_00312B24, D_00312B28, D_00312B2C, D_00312B40, D_00312B44, D_00312B48, D_00312B4C, D_00312B70, D_00312B74, D_00312B78, D_00312B7C, D_00312D74, D_00312C30, D_00312C38, D_00312C3C, D_001E46B4;
