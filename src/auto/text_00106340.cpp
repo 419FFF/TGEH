@@ -213,6 +213,9 @@ void func_00106880(void) {
     D_0032512C = -1;
 }
 
+/* Recentres a map window on pos and rebuilds its cells from the grid: a cell is visible
+   when its grid flags allow it, and with fade set its light level falls off with the
+   distance from the camera. */
 void func_001068B0(int self, int *pos, int param_3, int param_4, char fade)
 {
   struct Grid { char unk0[0x68]; int width; int height; char unk70[0x54]; unsigned char *flags; };
