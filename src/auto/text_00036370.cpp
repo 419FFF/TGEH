@@ -47,6 +47,32 @@ struct MovementScratch36370 {
     int boneMatrix[16];
 };
 
+/* The state block of a character that is landing (the int* state of func_00036370), by byte offset. */
+struct LandingState36DC0 {
+    int phase;              /* 0x00: which state the character is in */
+    int unk04[3];
+    float pos[3];           /* 0x10: the character's position */
+    char unk1c[0x28];
+    float height;           /* 0x44 */
+    char unk48[0x54];
+    float fall_speed;       /* 0x9c: vertical speed, pulled down each frame */
+    char unka0[0x100];
+    char landing_flag;      /* 0x1a0 */
+    char unk1a1[0x16f];
+    int land_phase;         /* 0x310: 0 while the landing runs, 1 once its animation plays */
+    int anim_params;        /* 0x314: pointer to the landing animation's clip values */
+    int end_frame;          /* 0x318: frame the landing animation ends on */
+    float start_pos[3];     /* 0x31c: position where the landing started */
+    float land_pos[3];      /* 0x328: position it lands on */
+    int saved_pos[3];       /* 0x334: position copied to the object when the landing ends */
+    float land_time;        /* 0x340: animation time the landing started at */
+    char unk344[4];
+    float ground_y;         /* 0x348 */
+    char unk34c[0xc4];
+    int anim_prop;          /* 0x410: object property read when the landing ends */
+    int hit_result;         /* 0x414: flags of the movement query */
+};
+
 static inline void scale_by(float &value, const float &factor) { value *= factor; }
 
 struct S10 { char c[10]; };
