@@ -130,6 +130,9 @@ void func_000E25A0(void)
     }
   }
 }
+// Sets up the level's 26 poles (each one's object and type, from its name strings) and the three
+// colored lights (color, position from the object's matrix, type and glow), then resets the level's
+// per-light state.
 void func_000E2870()
 {
   struct Color { float r, g, b, a; };
