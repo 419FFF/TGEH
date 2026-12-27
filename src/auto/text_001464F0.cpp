@@ -528,11 +528,14 @@ int _func_00146D23(int ch, int *str) {
     return value & 0xffff;
 }
 #pragma optimize("", on)
+/* CRT _read: reads up to cnt bytes from handle fh into buf. In text mode (flag 0x80) CR LF
+   pairs are returned as LF and a Ctrl+Z ends the data. Returns the bytes stored, 0 at end of
+   file, or -1 with errno set. */
 int _func_00146E4B(int fh, char *buf, unsigned int cnt)
 {
     int bytes_read = 0;
     char *buffer = buf;
-    char *p, *q;
+    char *src, *dst;
     unsigned int num_read;
     char peekchr;
     int err;
@@ -562,43 +565,43 @@ int _func_00146E4B(int fh, char *buf, unsigned int cnt)
                 OSFILE_00146E4B(fh) |= 4;
             else
                 OSFILE_00146E4B(fh) &= ~4;
-            p = q = buf;
-            while (p < buf + bytes_read) {
-                if (*p == 0x1a) {
+            src = dst = buf;
+            while (src < buf + bytes_read) {
+                if (*src == 0x1a) {
                     if (!(OSFILE_00146E4B(fh) & 0x40)) OSFILE_00146E4B(fh) |= 2;
                     break;
                 }
-                if (*p != '\r') {
-                    *q++ = *p++;
-                } else if (p < buf + bytes_read - 1) {
-                    if (p[1] == '\n') {
-                        p += 2;
-                        *q++ = '\n';
+                if (*src != '\r') {
+                    *dst++ = *src++;
+                } else if (src < buf + bytes_read - 1) {
+                    if (src[1] == '\n') {
+                        src += 2;
+                        *dst++ = '\n';
                     } else {
-                        *q++ = *p++;
+                        *dst++ = *src++;
                     }
                 } else {
-                    p++;
+                    src++;
                     if ((func_0010BAA0(HANDLE_00146E4B(fh), &peekchr, 1, &num_read, 0) || func_0010AA7B() == 0) && num_read != 0) {
                         if (OSFILE_00146E4B(fh) & 0x48) {
                             if (peekchr == '\n') {
-                                *q++ = '\n';
+                                *dst++ = '\n';
                             } else {
-                                *q++ = '\r';
+                                *dst++ = '\r';
                                 PIPECH_00146E4B(fh) = peekchr;
                             }
-                        } else if (q == buf && peekchr == '\n') {
-                            *q++ = '\n';
+                        } else if (dst == buf && peekchr == '\n') {
+                            *dst++ = '\n';
                         } else {
                             func_001450B3(fh, -1, 1);
-                            if (peekchr != '\n') *q++ = '\r';
+                            if (peekchr != '\n') *dst++ = '\r';
                         }
                     } else {
-                        *q++ = '\r';
+                        *dst++ = '\r';
                     }
                 }
             }
-            bytes_read = (int)(q - buf);
+            bytes_read = (int)(dst - buf);
         }
         return bytes_read;
     }
