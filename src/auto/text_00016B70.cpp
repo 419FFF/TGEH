@@ -652,7 +652,7 @@ void func_00017FB0(int param_1) { int func_000487A0(...),func_000A1C00(...),heap
    spawn position (the target's, or the object's own), the attack damage and the
    animation and hit-back ids. Also records the spike objects in the global list the
    first time any object sets up combat. */
-void _func_00017FF0(int object)
+void object_setup_combat_state(int object)
 {
   int func_00116A90(...);
   int object_get_property(...);
