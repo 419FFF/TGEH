@@ -322,6 +322,9 @@ void func_000DD510(void)
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
+/* Moves a physics body for one frame: when it hits a surface it bounces (the velocity
+   is reflected and damped, and a spark effect is started on a hard hit), then its
+   speed is capped. */
 void func_000DD560(int *self)
 {
     extern int D_0031E760, D_0031EA8C, D_0031EA6C;
