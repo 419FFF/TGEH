@@ -129,6 +129,10 @@ void func_000875E0(void) {
  return;
 }
 
+/* Updates the sparkle effect: while it is active, aims its frame at the target
+   (origin looks at target) and advances the twelve sparkles, each cycling through its
+   animation frames and fading between two colour sets; a sparkle that runs past its life
+   is respawned. When the effect has just switched off, the sparkles are drawn once more. */
 void sparkle_effect_update(const float *origin, const float *target)
 {
     struct Particle { float time; signed char frame; signed char step; char pad[2]; };
@@ -191,6 +195,7 @@ void sparkle_effect_update(const float *origin, const float *target)
             ((Particle *)D_002FDE68)[i].time += 70.0f;
             if (((Particle *)D_002FDE68)[i].time > 0.0f) {
                 if (limit > ((Particle *)D_002FDE68)[i].time) {
+                    /* Colour blend: t picks between the two colour sets, u between the two halves. */
                     float t = func_00131760();
                     float u = func_000A05A0();
 
@@ -213,6 +218,7 @@ void sparkle_effect_update(const float *origin, const float *target)
                                   i);
                 }
                 if (((Particle *)D_002FDE68)[i].time > 1000.0f) {
+                    /* Life over: restart the sparkle at a random frame and direction. */
                     ((Particle *)D_002FDE68)[i].time = -(D_001E3F98 * 70.0f);
                     ((Particle *)D_002FDE68)[i].frame = func_00131760() * 31.0f;
                     ((Particle *)D_002FDE68)[i].step = func_00131760() < 0.5f ? 1 : -1;
