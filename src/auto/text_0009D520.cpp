@@ -185,6 +185,9 @@ undefined4 func_0009DAC0(int param_1)
   return *(undefined4 *)(*(int *)(param_1 + 0x110) + 0xe0);
 }
 
+/* Loads the model named by this object's model property from models/<name>/<name>.mdl
+   and stores its mesh and animation in the object; its scale property sets the mesh's
+   scale, and unless it is kept the mesh is released again after that. */
 void _func_0009DAF0(int param_1)
 {
   struct LoadParams { int mesh; char type; int anim; char *skin; char shared; char keep; };
