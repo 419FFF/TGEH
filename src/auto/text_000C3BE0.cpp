@@ -341,6 +341,8 @@ void func_000C44A0(float a, float b, int n)
   }
 }
 
+// Spawns a ring of eight shots around the boss, one per 45 degrees, each aimed
+// at the ship: every shot takes the first free slot in the shot table.
 void boss_spawn_radial_shots(void)
 {
   struct Vec { float x, y, z; };
@@ -350,33 +352,33 @@ void boss_spawn_radial_shots(void)
   extern int D_00315CCC;
   float Sin(float), Cos(float), func_00131760(void);
   int func_0012F120(void *), func_0012FE20(void *, int, int, int), node_set_matrix(int, void *, int), func_00110330(int, int), node_commit_matrix(int), func_00103990(int, int);
-  __declspec(align(16)) struct { char pad[0x30]; Vec pos; } buf;
-  int n, i;
+  __declspec(align(16)) struct { char pad[0x30]; Vec pos; } xform;
+  int ring, slot;
 
-  for (n = 0; n < 8; n++) {
-    for (i = 0; i < 16; i++) {
-      if (!((Game *)D_00314F08)->shots[i].active) {
-        float angle = n * 0.785398185f;
-        ((Game *)D_00314F08)->shots[i].pos.x = ((Game *)D_00314F08)->boss.x;
-        ((Game *)D_00314F08)->shots[i].pos.y = ((Game *)D_00314F08)->boss.y;
-        ((Game *)D_00314F08)->shots[i].pos.z = ((Game *)D_00314F08)->boss.z;
+  for (ring = 0; ring < 8; ring++) {
+    for (slot = 0; slot < 16; slot++) {
+      if (!((Game *)D_00314F08)->shots[slot].active) {
+        float angle = ring * 0.785398185f;
+        ((Game *)D_00314F08)->shots[slot].pos.x = ((Game *)D_00314F08)->boss.x;
+        ((Game *)D_00314F08)->shots[slot].pos.y = ((Game *)D_00314F08)->boss.y;
+        ((Game *)D_00314F08)->shots[slot].pos.z = ((Game *)D_00314F08)->boss.z;
         float dx = Sin(angle) * 500.0f + ((Game *)D_00314F08)->ship.x - ((Game *)D_00314F08)->boss.x;
         float dy = Cos(angle) * 500.0f + ((Game *)D_00314F08)->ship.y - ((Game *)D_00314F08)->boss.y;
         float inv = 1.0f / (((Game *)D_00314F08)->ship.z - ((Game *)D_00314F08)->boss.z);
-        ((Game *)D_00314F08)->shots[i].vz = -2000.0f;
-        ((Game *)D_00314F08)->shots[i].active = 1;
-        ((Game *)D_00314F08)->shots[i].spin = 0.0f;
-        ((Game *)D_00314F08)->shots[i].vx = dx * inv * -2000.0f;
-        ((Game *)D_00314F08)->shots[i].vy = dy * inv * -2000.0f;
-        ((Game *)D_00314F08)->shots[i].w = func_00131760() * 1000.0f - 500.0f;
-        func_0012F120(&buf);
-        func_0012FE20(&buf, 0, 0, 0);
-        buf.pos.x = ((Game *)D_00314F08)->shots[i].pos.x;
-        buf.pos.y = ((Game *)D_00314F08)->shots[i].pos.y;
-        buf.pos.z = ((Game *)D_00314F08)->shots[i].pos.z;
-        node_set_matrix(*(int *)(((Game *)D_00314F08)->shots[i].obj + 0x2c), &buf, 0);
-        func_00110330(*(int *)(((Game *)D_00314F08)->shots[i].obj + 0x2c), 1);
-        node_commit_matrix(*(int *)(((Game *)D_00314F08)->shots[i].obj + 0x2c));
+        ((Game *)D_00314F08)->shots[slot].vz = -2000.0f;
+        ((Game *)D_00314F08)->shots[slot].active = 1;
+        ((Game *)D_00314F08)->shots[slot].spin = 0.0f;
+        ((Game *)D_00314F08)->shots[slot].vx = dx * inv * -2000.0f;
+        ((Game *)D_00314F08)->shots[slot].vy = dy * inv * -2000.0f;
+        ((Game *)D_00314F08)->shots[slot].w = func_00131760() * 1000.0f - 500.0f;
+        func_0012F120(&xform);
+        func_0012FE20(&xform, 0, 0, 0);
+        xform.pos.x = ((Game *)D_00314F08)->shots[slot].pos.x;
+        xform.pos.y = ((Game *)D_00314F08)->shots[slot].pos.y;
+        xform.pos.z = ((Game *)D_00314F08)->shots[slot].pos.z;
+        node_set_matrix(*(int *)(((Game *)D_00314F08)->shots[slot].obj + 0x2c), &xform, 0);
+        func_00110330(*(int *)(((Game *)D_00314F08)->shots[slot].obj + 0x2c), 1);
+        node_commit_matrix(*(int *)(((Game *)D_00314F08)->shots[slot].obj + 0x2c));
         func_00103990(D_00315CCC, 0);
         break;
       }
