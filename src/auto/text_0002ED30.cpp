@@ -1326,9 +1326,9 @@ static __declspec(noinline) void jump_known_copy(int *volatile to, int *volatile
 static __forceinline void jump_stop_fall(JumpState *self, float moved)
 {
     extern float D_001E461C;
-    extern unsigned int D_001E4618;
+    extern unsigned int frame_rate;
     if (D_001E461C * -40000.0f > self->vel.y && D_001E461C * self->vel.y < moved)
-        self->vel.y = D_001E4618 * moved;
+        self->vel.y = frame_rate * moved;
 }
 
 /* The normal of a triangle (the function in text_000452F0.cpp: a static, its arguments go in registers). */

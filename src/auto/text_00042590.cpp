@@ -69,7 +69,7 @@ extern float D_001E461C, D_001D27EC, float_0_0, float_1_0, D_001D2B64, g_game_ti
 extern char D_002EE758, D_00307CF8, D_002EEAAC, D_002EDDA0;
 extern unsigned char D_0031151C, D_00311512;
 extern void (*D_002EAF80)(void *);
-extern unsigned int D_001E4618;
+extern unsigned int frame_rate;
 extern int D_002EDCB0, D_002EDCB4, D_002EDCB8;
 extern float D_002EDCA0, D_002EDCA4, D_002EDCA8;
 #pragma optimize("gty", on)
@@ -467,7 +467,7 @@ void _func_00042590(int a)
         ((float *)s)[0x12] = func_000E6D80(((float *)s)[0x12]);
     }
     vec3_sub(s + 0x29, s + 0x10, s + 0x20);
-    func_0012ECA0(s + 0x29, (float)D_001E4618);
+    func_0012ECA0(s + 0x29, (float)frame_rate);
     node_set_matrix(*(int *)(a + 0x2c), s + 4, 1);
     s[0x4a] = 0;
     s[0x4b] = 0;

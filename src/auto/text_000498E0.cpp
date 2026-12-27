@@ -332,7 +332,7 @@ void func_0004A460(int param_1, int param_2, char param_3)
 
 extern int g_player;
 extern float float_0_0, D_001D4788, D_001D4F2C, D_001E461C, D_001D27EC, D_001D2F24, D_001D2C00, D_001D29D8, D_001D39B4, D_001D290C, D_001D31C8, D_001D27F4, D_001D313C, D_001D2CE0, D_001D3F8C, D_001D2B64, float_0_1, D_001D37AC, D_001D4F28, D_001D4F24, D_001D4F20, D_001D29DC, D_001D288C, D_001D280C, D_001D314C;
-extern unsigned int D_001E4618;
+extern unsigned int frame_rate;
 extern char D_00307D6C;
 extern void (*D_002EAF80)(void *);
 void func_001100A0(int, void *);
@@ -629,7 +629,7 @@ void _func_0004A580(int a)
                 func_000A1F10(s->animJump, 6.0f);
                 func_000A1F80(s->animJump, 12.0f);
             }
-            f = D_001E4618 * func_0004A210(s, OUT_POINT(target));
+            f = frame_rate * func_0004A210(s, OUT_POINT(target));
             if (f > s->unk9C)
                 f = s->unk9C;
             if (f > 10.0f) {

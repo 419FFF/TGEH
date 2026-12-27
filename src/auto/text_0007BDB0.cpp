@@ -191,7 +191,7 @@ void func_0007C3F0(float scale, unsigned int color, int a, int b) {
  extern unsigned char D_002FA900;
  extern float D_001D290C;
  extern float D_001D6008;
- extern unsigned int D_001E4618;
+ extern unsigned int frame_rate;
  extern float float_1_0;
  if (D_002FA71C < 0x20) {
   char *entry = (char *)&D_002FA900 + D_002FA71C * 0x1c;
@@ -199,14 +199,14 @@ void func_0007C3F0(float scale, unsigned int color, int a, int b) {
   *(float *)(entry+0x4) = (float)((color >> 8) & 0xff) * D_001D6008;
   *(float *)(entry+0x8) = (float)(color & 0xff) * D_001D6008;
   *(int *)(entry+0x10) = 0x3f800000;
-  *(float *)(entry+0xc) = float_1_0 / ((float)D_001E4618 * scale);
+  *(float *)(entry+0xc) = float_1_0 / ((float)frame_rate * scale);
   *(int *)(entry+0x18) = a;
   *(int *)(entry+0x14) = b;
   D_002FA71C++;
  }
 }
 
-void func_0007C4C0(int p) { extern int D_002FA71C; extern char D_002FA900; extern int D_002FA918; extern unsigned int D_001E4618; int i=0; char *q=&D_002FA900; while(i<D_002FA71C) { if(D_002FA918==p) { float f=1.0f/(float)D_001E4618; *(float*)(q+0xc)=f+f; return; } ++i; q+=0x1c; } }
+void func_0007C4C0(int p) { extern int D_002FA71C; extern char D_002FA900; extern int D_002FA918; extern unsigned int frame_rate; int i=0; char *q=&D_002FA900; while(i<D_002FA71C) { if(D_002FA918==p) { float f=1.0f/(float)frame_rate; *(float*)(q+0xc)=f+f; return; } ++i; q+=0x1c; } }
 
 // Builds a 10x10 mesh into *mesh: random jittered vertex positions, the
 // matching normals and a constant colour and texture set, then configures

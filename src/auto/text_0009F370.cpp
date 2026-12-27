@@ -540,7 +540,7 @@ void _func_000A0780(void)
     extern int D_002EF478;
     extern int D_00313B60;
     extern int D_00311530;
-    extern unsigned int D_001E4618;
+    extern unsigned int frame_rate;
     extern unsigned char D_002EB02D;
     extern unsigned char D_002EF4AC;
     extern float D_002EF4B0[];
@@ -624,7 +624,7 @@ void _func_000A0780(void)
 
         D_003115AC = D_00311534;
         D_003115D0 = D_00311544;
-        step = 1.0f / D_001E4618;
+        step = 1.0f / frame_rate;
         twice = step + step;
         D_00311534 -= twice;
         D_00311544 -= step;

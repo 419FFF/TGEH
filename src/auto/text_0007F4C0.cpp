@@ -71,7 +71,7 @@ int mesh_alloc(...),_func_0011CDF0(...),_func_0011CE10(...),_func_0011CE20(...),
 // burst is set to fade over one second.
 void Burst_Spawn(float size, float *pos)
 {
-  extern unsigned int D_001E4618;
+  extern unsigned int frame_rate;
   extern char *D_00307DF8;
   float Cos(float);
   float Sin(float);
@@ -124,7 +124,7 @@ void Burst_Spawn(float size, float *pos)
     func_00110480(scene, burst->obj[0], 8);
     if (burst->obj[1]->anim) func_00110420(burst->obj[1], *burst->obj[1]->anim);
     func_00110480(scene, burst->obj[1], 8);
-    burst->rate = (float)(1.0f / (float)D_001E4618) * 1.6f;
+    burst->rate = (float)(1.0f / (float)frame_rate) * 1.6f;
     burst->time = 1.0f;
     float rot[4] = {0.0f, 1.0f, 0.0f, 1.0f};
     float at[3];

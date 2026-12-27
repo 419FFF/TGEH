@@ -48,7 +48,7 @@ extern "C" void object_snap_to_ground(int, void *, void *, int, void *, int, int
 extern "C" void func_00048240(int, void *, void *, int, int);
 extern "C" int g_player;
 extern "C" int D_001E461C;
-extern "C" unsigned int D_001E4618;
+extern "C" unsigned int frame_rate;
 extern "C" float D_001D2BF8;
 extern "C" float float_1_0;
 extern "C" float D_001D3330;
@@ -206,7 +206,7 @@ void func_00022020(int actor)
       *walk = 8;
 
     case 8:
-      *(float *)(walk + 0x1b) += 2.5f / D_001E4618;
+      *(float *)(walk + 0x1b) += 2.5f / frame_rate;
       if (*(float *)(walk + 0x1b) > 1.0f)
       {
         *walk = 9;
@@ -252,7 +252,7 @@ void func_00022020(int actor)
     }
 
     case 10:
-      *(float *)(walk + 0x1b) += 2.5f / D_001E4618;
+      *(float *)(walk + 0x1b) += 2.5f / frame_rate;
       if (*(float *)(walk + 0x1b) > 0.6f)
       {
         func_0008A270(*(int *)(actor + 0x2c), actor);

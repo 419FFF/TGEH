@@ -766,14 +766,14 @@ void func_0008ED40(void)
 {
   extern int _D_00302A08;
   extern int _D_00302A0C;
-  extern int _D_001E4618;
+  extern int frame_rate;
   extern float _D_003029A8;
   extern unsigned char _D_00302A14;
   struct E { float time; float prev; float end; float v[4]; };
   if (_D_00302A08)
   {
-    float dt = 1.0f / *(unsigned int *)&_D_001E4618;
-    _D_003029A8 += 1.0f / *(unsigned int *)&_D_001E4618;
+    float dt = 1.0f / *(unsigned int *)&frame_rate;
+    _D_003029A8 += 1.0f / *(unsigned int *)&frame_rate;
     E *p = (E *) _D_00302A08;
     int i = 0;
     int count = _D_00302A0C;

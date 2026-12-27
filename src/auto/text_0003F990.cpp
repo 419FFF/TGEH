@@ -570,9 +570,9 @@ static __forceinline void walk_copy(WalkVec *to, const WalkVec *from) { to->x = 
 static __forceinline void walk_stop_fall(WalkState *self, float moved)
 {
     extern float D_001E461C;
-    extern unsigned int D_001E4618;
+    extern unsigned int frame_rate;
     if (D_001E461C * -40000.0f > self->vel.y && D_001E461C * self->vel.y < moved)
-        self->vel.y = D_001E4618 * moved;
+        self->vel.y = frame_rate * moved;
 }
 
 /* The function in text_0002CF30.cpp: a static, its argument goes in a register. */

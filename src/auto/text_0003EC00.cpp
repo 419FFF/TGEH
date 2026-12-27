@@ -39,7 +39,7 @@ extern float D_002EEE80;
 extern int D_003080FC;
 extern int D_002EDDE8;
 extern char D_001D3FC4;
-extern unsigned int D_001E4618;
+extern unsigned int frame_rate;
 extern float D_001E461C, float_0_0, float_1_0, D_001D27EC, D_001D31D0, D_001D39B4, D_001D3B18, D_001D3E00, D_002EE848, D_002EE850, D_001D2B64, D_001D3F90, D_001D3FA8;
 extern float D_001D4854, D_001D4850, D_001D484C, D_001D4848, D_001D4844, D_001D4840, D_001D483C, D_001D4838;
 extern Vec3_3EC00 D_002EF4B0, D_003115B4, D_003115A0;
@@ -260,7 +260,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
     }
     rise = PF(0x44) - start;
     if (D_001E461C * -40000.0f > PF(0x9c) && rise > D_001E461C * PF(0x9c))
-        PF(0x9c) = (float)D_001E4618 * rise;
+        PF(0x9c) = (float)frame_rate * rise;
     if (rise < -10.0f)
         *(int *)p = 2;
     if ((move[0x10] & 0x480) && (D_00313B54 != 5 || !func_00011D20(a))) {

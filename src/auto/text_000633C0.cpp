@@ -42,7 +42,7 @@ static __declspec(noinline) void _func_000633C0(float param_1, int *self)
 
 static __declspec(noinline) void _func_00063490(float *self, float *a)
 {
-  extern unsigned int D_001E4618;
+  extern unsigned int frame_rate;
   extern float float_1_0;
   extern void vec3_sub(float *, float *, float *);
   extern float vec3_length(float *);
@@ -60,7 +60,7 @@ static __declspec(noinline) void _func_00063490(float *self, float *a)
   t = (vec3_length(d) - self[0xb]) * self[0xc];
   Vec3Normalize(w, d);
   r = _func_0012E8C0(w, (float *)v) * t;
-  _func_000633C0(float_1_0 / (float)D_001E4618 * r, (int *)self);
+  _func_000633C0(float_1_0 / (float)frame_rate * r, (int *)self);
 }
 
 #pragma optimize("p", off)

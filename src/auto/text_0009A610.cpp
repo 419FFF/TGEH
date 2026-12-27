@@ -212,7 +212,7 @@ void func_0009A9C0(void)
   extern char D_001E4624, D_001E4625;
   extern bool D_00308150, D_00308151, D_00308152;
   extern char D_001D3758, D_001D37EC, D_001D72D8;
-  extern unsigned int D_00307DC8, D_001E4618;
+  extern unsigned int D_00307DC8, frame_rate;
   extern float float_1_0, D_001D290C, g_game_time;
   int Level_Load(...);
   int func_000679B0(...);
@@ -298,7 +298,7 @@ void func_0009A9C0(void)
     func_000A3F30();
     func_0008D340();
     D_00307DC8 = D_00307DC8 + 1;
-    g_game_time = (float)D_00307DC8 / (float)D_001E4618;
+    g_game_time = (float)D_00307DC8 / (float)frame_rate;
     D_00307CC0 = **(int **)(*(int *)(g_player + 0x2c) + 0x2c);
   }
   if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313B40 * 0x18) != 0) {

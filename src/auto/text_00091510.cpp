@@ -238,7 +238,7 @@ struct S91B50 {
 };
 void particle_trail_update(S91B50 *s)
 {
-    extern unsigned int D_001E4618;
+    extern unsigned int frame_rate;
     extern float D_001E461C;
     extern S91B50_Kind D_001E40B4[];
     int vec3_sub(...);
@@ -264,7 +264,7 @@ void particle_trail_update(S91B50 *s)
     }
     sum = 0.0f;
     for (i = 0; i < s->obj->count; i++) {
-        float dt = 1.0f / (float)D_001E4618;
+        float dt = 1.0f / (float)frame_rate;
         s->obj->entries[i].life -= dt * D_001E40B4[s->kind].rate * 980.0f;
         if (s->follow)
             vec3_add_to(&s->obj->entries[i], &delta);

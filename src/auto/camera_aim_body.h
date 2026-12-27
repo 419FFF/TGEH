@@ -1,7 +1,7 @@
     /* Not used any more (can be deleted): the variants of _func_000A0780 that led to the match in text_000A0780.cpp
        (FRAME 21, MOVE 28, STEP 0). */
     extern int D_00311548, D_003115C0, D_00307DF8, D_00311554, D_002EEC00, D_002EF478, D_00313B60, D_00311530;
-    extern unsigned int D_001E4618;
+    extern unsigned int frame_rate;
     extern unsigned char D_002EB02D, D_001E4630, D_002EF4AC;
     extern float D_002EF4B0[3], D_003115AC, D_00311534, D_003115D0, D_00311544;
     extern float D_003115DC, D_001E4638, D_001E4634, D_003115CC, D_0031154C, g_game_time;
@@ -410,10 +410,10 @@
 
         D_003115AC = D_00311534;
         D_003115D0 = D_00311544;
-        step = 1.0f / D_001E4618;
+        step = 1.0f / frame_rate;
         twice = step + step;
 #elif STEP == 1
-        float step = 1.0f / D_001E4618;
+        float step = 1.0f / frame_rate;
         float twice = step * 2.0f;
 
         D_003115AC = D_00311534;
@@ -423,7 +423,7 @@
 
         D_003115AC = D_00311534;
         D_003115D0 = D_00311544;
-        step = 1.0f / D_001E4618;
+        step = 1.0f / frame_rate;
         twice = step * 2.0f;
 #endif
         D_00311534 -= twice;

@@ -37,7 +37,7 @@ void _func_0009D280(void*);
 void object_activate(void*);
 void _func_0009F840(int);
 void _func_000F33B0(int);
-extern int _D_001E4618;
+extern int frame_rate;
 struct Vec3 {
     float x, y, z;
     void set(float nx, float ny, float nz) { x = nx; y = ny; z = nz; }
@@ -185,7 +185,7 @@ void _func_00027E00(void* arg)
         }
         *(int*)(p + 0x114) = 1;
     case 1:
-        *(float*)(p + 0x11c) += 2.5f / (float)(unsigned int)_D_001E4618;
+        *(float*)(p + 0x11c) += 2.5f / (float)(unsigned int)frame_rate;
         if (*(float*)(p + 0x11c) > 1.0f) {
             *(int*)(p + 0x114) = 2;
             *(float*)(p + 0x11c) = 1.0f;
@@ -217,7 +217,7 @@ void _func_00027E00(void* arg)
         *(float*)(p + 0x11c) = 0.0f;
         return;
     case 3:
-        *(float*)(p + 0x11c) += 2.5f / (float)(unsigned int)_D_001E4618;
+        *(float*)(p + 0x11c) += 2.5f / (float)(unsigned int)frame_rate;
         if (*(float*)(p + 0x11c) > 0.6f) {
             _func_0008A270(*(void**)(p + 0x2c), p);
             if (p[0x13] == 0x34) {

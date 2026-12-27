@@ -120,7 +120,7 @@ void build_random_mesh(int *mesh_out, unsigned render_state)
 
 void func_0008A4F0(char *p)
 {
-  extern unsigned int D_001E4618;
+  extern unsigned int frame_rate;
   char **new_var;
   extern float float_1_0;
   extern float D_001D6E18;
@@ -129,7 +129,7 @@ void func_0008A4F0(char *p)
   for (i = 0; i < (*((int *) (p + 0x15c))); i++)
   {
     float *f = (float *) (((*new_var) + (i * 0x58)) + 0x34);
-    *f -= (float_1_0 / ((float) D_001E4618)) * D_001D6E18;
+    *f -= (float_1_0 / ((float) frame_rate)) * D_001D6E18;
   }
 
 }
@@ -246,7 +246,7 @@ void _func_0008AA00(int *out, undefined4 effect)
 
 void func_0008AC00(char *p)
 {
-  extern unsigned int D_001E4618;
+  extern unsigned int frame_rate;
   char **new_var;
   extern float float_1_0;
   extern float D_001D65B0;
@@ -255,7 +255,7 @@ void func_0008AC00(char *p)
   for (i = 0; i < (*((int *) (p + 0x15c))); i++)
   {
     float *f = (float *) (((*new_var) + (i * 0x58)) + 0x34);
-    *f -= (float_1_0 / ((float) D_001E4618)) * D_001D65B0;
+    *f -= (float_1_0 / ((float) frame_rate)) * D_001D65B0;
   }
 
 }

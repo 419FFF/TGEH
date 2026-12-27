@@ -292,7 +292,7 @@ void mode_frame_update()
   extern int D_00313AC0;
   extern unsigned int D_001E4620;
   extern unsigned int D_00307D64;
-  extern unsigned int D_001E4618;
+  extern unsigned int frame_rate;
   extern unsigned int D_001E46B4;
   extern float D_002FA2E8;
   extern float D_002FA2FC;
@@ -342,21 +342,21 @@ void mode_frame_update()
   func_0009A1E0();
   func_00120BA0();
   unsigned int now_ticks = func_0013B380(D_00313B00);
-  unsigned int elapsed = D_001E4618 * now_ticks;
+  unsigned int elapsed = frame_rate * now_ticks;
   unsigned int max_ticks = (D_00307D64 + D_001E4620) * D_001E46B4;
   if (elapsed > max_ticks)
   {
-    now_ticks = (max_ticks / D_001E4618) - 1;
+    now_ticks = (max_ticks / frame_rate) - 1;
     func_0013B3F0(D_00313B00, now_ticks);
   }
-  for (; D_00307D64 * D_001E46B4 <= now_ticks * D_001E4618; ++D_00307D64)
+  for (; D_00307D64 * D_001E46B4 <= now_ticks * frame_rate; ++D_00307D64)
   {
     func_0011FE30(D_00307D64);
     func_0011FE60(0.0f);
     D_002FA310 = func_000B06B0();
     if (func_000707B0(0xff) == 0)
     {
-      D_002FA308 += float_1_0 / D_001E4618;
+      D_002FA308 += float_1_0 / frame_rate;
       if (D_002FA308 > D_001D313C)
       {
         float amount = D_002FA2FC + 0.00999999978f;
@@ -428,7 +428,7 @@ void mode_frame_update()
       }
     }
   }
-  unsigned int fraction = (D_001E4618 * now_ticks) % D_001E46B4;
+  unsigned int fraction = (frame_rate * now_ticks) % D_001E46B4;
   func_0011FE60(((float) fraction) / ((float) D_001E46B4));
   func_00100DA0();
 }

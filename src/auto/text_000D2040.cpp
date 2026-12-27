@@ -38,7 +38,7 @@ void _func_000D2040(void)
   extern int D_0031AC88;
   extern unsigned D_00318DFC;
   extern unsigned D_00307D08;
-  extern unsigned D_001E4618;
+  extern unsigned frame_rate;
   extern float D_00318E20;
   extern float D_00318E04;
   extern float D_00318E08[3];
@@ -158,7 +158,7 @@ void _func_000D2040(void)
       node_copy_front_matrix(*((unsigned *) (D_00318D10 + 0x2c)), proj);
       _func_0012F310(mdl, proj);
       _func_0012F250(blend, view, mdl);
-      D_00318E04 = ((float_1_0 / ((float) D_001E4618)) / D_00318E20) + D_00318E04;
+      D_00318E04 = ((float_1_0 / ((float) frame_rate)) / D_00318E20) + D_00318E04;
       if (D_00318E04 >= float_1_0)
     {
       D_00318E04 = 1.0f;

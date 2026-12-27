@@ -101,7 +101,7 @@ void _func_00024910(char *o)
   void func_000120B0(char *, float, int, int);
   extern char D_001D28FC[], D_0000FFFF;
   extern float D_001E461C;
-  extern unsigned int D_001E4618;
+  extern unsigned int frame_rate;
   extern char *D_00307DF8;
   extern void (*D_002EAF80)(void *);
   Guard_24910 *s = *(Guard_24910 **)(o + 0x110);
@@ -288,7 +288,7 @@ void _func_00024910(char *o)
     float turn = func_00012070(s->angle, func_0004F060(o, &where));
     s->turnAngle = turn;
     if (fabs_f(turn) >= 1.0471976f) {
-      func_000A1D10(s->turnAnim, 1, 0, &D_0000FFFF, (float)D_001E4618, 0.0f);
+      func_000A1D10(s->turnAnim, 1, 0, &D_0000FFFF, (float)frame_rate, 0.0f);
       s->turnStep = s->turnAngle * 0.33333334f;
       s->turnAngle = s->angle + s->turnAngle;
       func_000473B0(&s->turnAngle);

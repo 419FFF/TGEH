@@ -66,7 +66,7 @@ void _func_0007AF50(int s, int arg)
 {
   struct Elem { char pad_0[0x20]; float unk_0x20; char pad_24[0x10]; float unk_0x34; char pad_38[0x20]; };
   struct Obj { char pad_0[0x4c]; int unk_0x4c; char pad_50[0x10c]; unsigned int count; Elem *items; };
-  extern unsigned int D_001E4618;
+  extern unsigned int frame_rate;
   extern char D_002FA6D4;
   extern int D_002FA6C8, D_0030809C;
   int func_000F8F40(...); int func_00110420(...); int func_00110480(...);
@@ -76,7 +76,7 @@ void _func_0007AF50(int s, int arg)
   if (o->unk_0x4c == 0) {
     for (i = 0; i < o->count; i++) {
       if (o->items[i].unk_0x20 != 0.0f) b = true;
-      o->items[i].unk_0x34 -= (1.0f / D_001E4618) * 980.0f;
+      o->items[i].unk_0x34 -= (1.0f / frame_rate) * 980.0f;
     }
     if (!b) {
       int r = func_000F8F40(arg);
@@ -86,7 +86,7 @@ void _func_0007AF50(int s, int arg)
     }
   } else {
     for (i = 0; i < o->count; i++)
-      o->items[i].unk_0x34 -= (1.0f / D_001E4618) * 980.0f;
+      o->items[i].unk_0x34 -= (1.0f / frame_rate) * 980.0f;
   }
 }
 

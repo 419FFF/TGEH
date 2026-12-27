@@ -33,7 +33,7 @@ void func_0009B5C0(int param_1)
   extern int D_003080A0, D_003080A8, D_00307D68, D_00307D00, D_00308158;
   static int D_00307D10, D_00307D14, D_003080B0;
   extern int D_00307CFC;
-  extern unsigned int D_001E4618, D_00307D64, D_001E46B4, D_003104B4;
+  extern unsigned int frame_rate, D_00307D64, D_001E46B4, D_003104B4;
   extern float door_settle_time, D_00307DF4, g_game_time, D_00307DBC, D_00307E00;
   static float D_00307DFC;
   extern char D_002ED358[], D_00307CF8, D_00307CC8, D_00313B75;
@@ -168,7 +168,7 @@ void func_0009B5C0(int param_1)
   D_00307D10 = func_000486B0();
   D_0030809C = object_create(D_001D73C0, D_00326110, 0xe0);
   D_003080AC = 0;
-  D_00307D64 = D_001E4618;
+  D_00307D64 = frame_rate;
   func_0011FDF0((float)D_00307D64);
   func_0011FE30(D_00307D64);
   func_0011FE60(0);
@@ -348,7 +348,7 @@ void func_0009B5C0(int param_1)
   D_00307DF4 = 0.0f;
   if (D_00307CC8)
     Level_Load(&D_00307CC8);
-  func_0013B3F0(D_00313B00, D_001E46B4 * D_00307D64 / D_001E4618 + 1);
+  func_0013B3F0(D_00313B00, D_001E46B4 * D_00307D64 / frame_rate + 1);
   D_00307DFC = 1.0f;
   func_000688D0(((Timer *)D_00326880)->offset + ((Timer *)D_00326880)->base - 0x186a0, 0x7fffffff, D_001D72A0, 0x4e1);
   Camera_UpdateRooms(1, 0);

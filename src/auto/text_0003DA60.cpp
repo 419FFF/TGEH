@@ -92,7 +92,7 @@ void _func_0003DA60(char *a, char *b)
 {
     extern float _D_001E461C; extern unsigned char _D_002EDCD0, _D_00307CF8, _D_002EDC00;
     extern int _D_00313B34; extern PadState *_D_00307D08; extern char _D_001D3314[]; extern int _D_0000FFFF; extern int _D_002EEC00, _D_002EECA0;
-    extern int _D_001E3A90, _D_002EDDE8, _D_003080FC, _D_00307DD8, _D_00313B54; extern unsigned int _D_001E4618;
+    extern int _D_001E3A90, _D_002EDDE8, _D_003080FC, _D_00307DD8, _D_00313B54; extern unsigned int frame_rate;
     extern SurfaceMtx _D_00307D70, _D_003080B8;
     extern char _D_001D2B50[], _D_001D3F54[], _D_001D3F60[], _D_001D3D90[], _D_001D3D84[];
     extern const float float_0_0;
@@ -215,7 +215,7 @@ void _func_0003DA60(char *a, char *b)
     }
     float moved = *(float*)(b + 0x44) - oldY;
     if (_D_001E461C * -40000.0f > *(float*)(b + 0x9c) && _D_001E461C * *(float*)(b + 0x9c) < moved)
-        *(float*)(b + 0x9c) = _D_001E4618 * moved;
+        *(float*)(b + 0x9c) = frame_rate * moved;
     _D_003080FC = st.unkEC;
     if (st.ground != 0) {
         _D_003080B8 = st.surface;

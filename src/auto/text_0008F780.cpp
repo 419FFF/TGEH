@@ -221,7 +221,7 @@ void func_00090180(int *pos, int *normal_in, int texture, float size, unsigned i
   extern int mark_count;
   extern char marks[];
   extern float D_001D290C, D_001D6008, float_1_0, D_001D3200, D_001D27AC;
-  extern unsigned int D_001E4618;
+  extern unsigned int frame_rate;
   float fabs_f(int);
   float func_00131760(void);
   float Cos(float);
@@ -241,7 +241,7 @@ void func_00090180(int *pos, int *normal_in, int texture, float size, unsigned i
     ((float *)mark)[2] = (float)(col & 0xff) * D_001D6008;
     mark[4] = texture;
     ((float *)mark)[5] = 1.0f;
-    ((float *)mark)[3] = float_1_0 / ((float)D_001E4618 * size);
+    ((float *)mark)[3] = float_1_0 / ((float)frame_rate * size);
     if (fabs_f(pos[1]) > D_001D3200) {
       angle = func_00131760() * D_001D27AC;
       normal.x = ((V *)pos)->x;

@@ -26,7 +26,7 @@ extern int D_00313B60; extern int D_00307D20[]; extern float D_00307DF4; extern 
 extern int D_00313B54; extern char *D_003248A0; extern char *D_00324850; extern char *D_00324924; extern char *D_003248C4;
 extern int D_00332380; extern char D_00332720; extern int D_00307DCC; extern float D_00307DFC; extern char D_00308151;
 extern unsigned int g_visible_count; extern char *g_visible_objects[]; extern unsigned int D_00307D14; extern int D_00313B00;
-extern unsigned int D_00307D64; extern unsigned int D_001E4620; extern unsigned int D_001E4618; extern unsigned int D_001E46B4;
+extern unsigned int D_00307D64; extern unsigned int D_001E4620; extern unsigned int frame_rate; extern unsigned int D_001E46B4;
 extern char *D_00307D08; extern int D_00313B34; extern int D_00313B28; extern int D_00313AD0; extern int D_00313A84;
 extern int D_00313A90; extern int D_00313B50; extern int D_00313AC4; extern int D_00313B08; extern float D_00307E00; extern int D_002EEC00;
 
@@ -228,12 +228,12 @@ void func_0009ABD0(void)
     D_00307D14++;
     _func_0005C780();
     frames = _func_0013B380(D_00313B00);
-    if (D_001E4618 * frames > (D_00307D64 + D_001E4620) * D_001E46B4) {
-        frames = (D_00307D64 + D_001E4620) * D_001E46B4 / D_001E4618 - 1;
+    if (frame_rate * frames > (D_00307D64 + D_001E4620) * D_001E46B4) {
+        frames = (D_00307D64 + D_001E4620) * D_001E46B4 / frame_rate - 1;
         _func_0013B3F0(D_00313B00, frames);
     }
     _func_00100DA0();
-    while (D_001E46B4 * D_00307D64 <= D_001E4618 * frames) {
+    while (D_001E46B4 * D_00307D64 <= frame_rate * frames) {
         _func_0011FE30(D_00307D64);
         _func_0011FE60(0);
         D_00307D08 = _func_000B06B0();
@@ -286,7 +286,7 @@ void func_0009ABD0(void)
         _func_001018B0();
         _func_001008C0();
         D_00307D64++;
-        if (D_00307D64 % D_001E4618 == 0) {
+        if (D_00307D64 % frame_rate == 0) {
             D_00307E00 = (float)D_00307D14;
             D_00307D14 = 0;
         }
@@ -296,6 +296,6 @@ void func_0009ABD0(void)
     else
         Camera_UpdateRooms(0, 0);
     _func_0010F8A0();
-    _func_0011FE60((float)(D_001E4618 * frames % D_001E46B4) / (float)D_001E46B4);
+    _func_0011FE60((float)(frame_rate * frames % D_001E46B4) / (float)D_001E46B4);
     _func_00122830();
 }

@@ -5,7 +5,7 @@
 #include <string.h>
 #include "movement_tilt.h"
 extern int _D_00313A68,_D_00307D08,_D_001E3A90,_D_003080FC,_D_00313B54;
-extern unsigned int _D_001E4618;
+extern unsigned int frame_rate;
 extern float float_0_0,_D_001E461C,_D_001D39B4,_D_001D3B18,_D_002EE848,_D_001D3E00,_D_001D2B64,_D_002EE850,_D_001D3F90,_D_001D290C,_D_001D3B2C;
 extern char _D_002EDDE8,_D_001D3FC4;
 float _func_000A2310(...);
@@ -452,7 +452,7 @@ void func_00036DC0(int object, int* state)
         {
             float delta = landing->height - prev_height;
             if (landing->fall_speed < _D_001E461C * -40000.0f && delta > _D_001E461C * landing->fall_speed)
-                landing->fall_speed = _D_001E4618 * delta;
+                landing->fall_speed = frame_rate * delta;
             if (delta < _D_001E461C * -200.0f) {
                 landing->phase = 2;
                 _ReadWriteBarrier();

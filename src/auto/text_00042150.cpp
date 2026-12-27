@@ -193,7 +193,7 @@ static __declspec(noinline) bool func_00040150(int gait, SlideState *self, char 
 void slide_state_update(SlideObject *object, SlideState *self)
 {
     extern int D_00313AF8, D_00313A88, D_00313A68, D_00313B54, D_003080FC;
-    extern unsigned int D_001E4618;
+    extern unsigned int frame_rate;
     extern float D_001E461C, D_002EE848, D_002EE850;
     extern char D_001D2968, D_002EDDE8;
     bool func_000A21A0(int);
@@ -310,6 +310,6 @@ void slide_state_update(SlideObject *object, SlideState *self)
     }
     moved = self->mtx.m[13] - moved;
     if (D_001E461C * -40000.0f > self->vel.y && D_001E461C * self->vel.y < moved)
-        self->vel.y = D_001E4618 * moved;
+        self->vel.y = frame_rate * moved;
 }
 #pragma optimize("", on)

@@ -51,7 +51,7 @@ void func_00077F50(void)
   extern int D_002FA558, D_002FA570, D_002FA544, D_002FA550, D_002FA574, D_002FA52C, D_002FA55C, g_string_pool, g_objects;
   extern int D_002FA5A8, D_002FA5B0, D_002FA58C, D_002FA584;
   static int D_002FA528;
-  extern unsigned int D_001E4618;
+  extern unsigned int frame_rate;
   extern float D_002FA518, D_002FA538, D_002FA5AC, D_002FA560;
   extern int D_002FA3C8, D_002FA564, D_002FA534, D_002FA500, D_002FA530, D_002FA568, D_002FA580, D_002FA3CC, D_002FA598, D_002FA540, D_002FA548, D_002FA59C;
   int i;
@@ -138,7 +138,7 @@ void func_00077F50(void)
   func_0011AF60(node, D_002FA584);
   D_002FA518 = 0.0f;
   D_002FA538 = 0.0f;
-  D_002FA4F8 = (float_1_0 / (float)D_001E4618) * D_001D2A2C;
+  D_002FA4F8 = (float_1_0 / (float)frame_rate) * D_001D2A2C;
   D_002FA3C8 = find_object_by_name(D_001D6394);
   D_002FA564 = find_object_by_name(D_001D638C);
   D_002FA534 = find_object_by_name(D_001D6378);
