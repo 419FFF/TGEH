@@ -35,7 +35,7 @@ static unsigned int D_002EEF80;
 
 void func_00061570(float a, float b,float c){extern float g_game_time,D_002EF01C,D_002EF018,D_002EF020,D_002EF024;extern float D_002EF050;D_002EF018=a;D_002EF01C=b;D_002EF020=g_game_time;D_002EF024=c;for(unsigned i=1;i<D_002EEF80;i++){(&D_002EF050)[i*13-14]=b;(&D_002EF050)[i*13-13]=b;}}
 
-void func_000615C0(void) { extern int g_player,D_002EEC50,D_002EECA8; extern unsigned char D_002EEFEC,D_002EEFD0; void func_0002DF20(...); void func_000A7BE0(...); func_0002DF20(g_player); D_002EEF80=0; D_002EEC50=0x4019999a; D_002EECA8=0x404ccccd; D_002EEFEC=0; D_002EEFD0=0; func_000A7BE0(); }
+void func_000615C0(void) { extern int g_player,D_002EEC50,D_002EECA8; extern unsigned char camera_ground_hit,D_002EEFD0; void func_0002DF20(...); void func_000A7BE0(...); func_0002DF20(g_player); D_002EEF80=0; D_002EEC50=0x4019999a; D_002EECA8=0x404ccccd; camera_ground_hit=0; D_002EEFD0=0; func_000A7BE0(); }
 
 void func_00061600(void) {
     D_002EEF80 = 0;

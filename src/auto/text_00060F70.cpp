@@ -35,7 +35,7 @@ void func_00060F70(void)
   unsigned char func_00060B60(Point60 *, Point60 *, Point60 *);
   extern int D_00313B60;
   extern Point60 D_002EEFD8;
-  extern unsigned char camera_ground_dirty, D_002EEFD0, D_002EEFEC;
+  extern unsigned char camera_ground_dirty, D_002EEFD0, camera_ground_hit;
   extern float D_002EEFD4;
   Pos60 *camera;
   Point60 ray[2];
@@ -47,19 +47,19 @@ void func_00060F70(void)
     ray[0].set(camera[4]);
     ray[1].set(camera[4]);
     ray[0].y += 10000.0f;
-    D_002EEFEC = func_00060B60(&ray[0], &ray[1], 0);
-    if (D_002EEFD0 && !D_002EEFEC) {
-      D_002EEFEC = 1;
+    camera_ground_hit = func_00060B60(&ray[0], &ray[1], 0);
+    if (D_002EEFD0 && !camera_ground_hit) {
+      camera_ground_hit = 1;
       D_002EEFD4 = 10000.0f;
     }
     camera_ground_dirty = 0;
   } else if (func_00060B60(&D_002EEFD8, (Point60 *)&camera[4], 0)) {
     if (D_002EEFD8.y > camera[4].y)
-      D_002EEFEC = 1;
+      camera_ground_hit = 1;
     else
-      D_002EEFEC = 0;
+      camera_ground_hit = 0;
   }
-  if (D_002EEFEC) {
+  if (camera_ground_hit) {
     ray[0].set(camera[4]);
     ray[1].set(camera[4]);
     ray[0].y += 10000.0f;

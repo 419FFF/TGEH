@@ -12,7 +12,7 @@ void func_0007ED60(void)
 {
   extern int D_002FB3DC;
   char func_00061610(...);
-  extern char D_002F7318, D_002EEFEC;
+  extern char D_002F7318, camera_ground_hit;
   extern float D_002F731C, D_002EEFD4, D_001E3F68, D_001E3F6C, D_001E3F70;
   void func_00095650(int, float);
   extern unsigned int D_002FB3D8;
@@ -22,7 +22,7 @@ void func_0007ED60(void)
 
   D_002FB3DC = 0;
   if (func_00061610()) {
-    if (D_002EEFEC) {
+    if (camera_ground_hit) {
       D_002FB3DC = 1;
       value = D_002EEFD4;
     }
