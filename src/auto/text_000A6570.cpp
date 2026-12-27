@@ -551,7 +551,7 @@ extern int D_00312CB0[];
 #define D_00312CB0 (*(undefined4 *)&D_00312CB0)
 /* 13 functions from 0x000A7270 to 0x000A81DF, found by Ghidra. */
 
-void _func_000A7270(void)
+void menu_frame_update(void)
 {
  extern int D_00312C40, D_00313A64, D_00313A80, D_00313A6C, D_00313A94, D_00313B6C, D_00313A9C;
  extern char D_001D29C7, D_001D76BC, D_001D76C4;

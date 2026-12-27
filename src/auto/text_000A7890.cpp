@@ -94,7 +94,7 @@ void func_000A7A30(void)
     int func_0011FE60(float);
     int func_0011FE30(...);
     int func_000B06B0(...);
-    int func_000A7270(...);
+    int menu_frame_update(...);
     int func_000A7030(...);
     int func_000716B0(...);
     func_000716B0(0);
@@ -104,7 +104,7 @@ void func_000A7A30(void)
     while (D_00312C3C * D_001E46B4 <= D_00312B0C * D_00312D70) {
         func_0011FE30(D_00312C3C);
         D_00312D78 = func_000B06B0();
-        if (D_00308153 == 0) func_000A7270();
+        if (D_00308153 == 0) menu_frame_update();
         D_00312C3C++;
         D_00312C38++;
         D_00312C48 = (float)(D_00312C38 / D_00312B0C);
