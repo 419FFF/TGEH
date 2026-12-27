@@ -78,7 +78,7 @@ void func_0011C3B0(unsigned, char*, char*);
 void func_00088520(char*);
 void func_0012E750(char*);
 void func_0009BF40(char*);
-extern int D_00307D18, D_00328200;
+extern int g_string_pool, D_00328200;
 extern CfgVal D_0030C178[];
 extern int D_0030C4A0[], D_0030BFE8[];
 extern char D_001D7474[], D_001D32A0[], D_001D74C4[], D_001D74B4[], D_001D2BD8[], D_001D2BC4[], D_001D74A4[];
@@ -94,7 +94,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
   desc.key = b;
   desc.file = f;
   desc.parent = (CfgChild*)d;
-  desc.name = string_pool_add(D_00307D18, path);
+  desc.name = string_pool_add(g_string_pool, path);
   desc.f15 = 0;
   desc.type = (char)(int)*(float*)object_get_property(&desc, &D_001D74D4, 0);
   char special = 0;
@@ -138,7 +138,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
             }
             if (k < ((CfgChild*)d)->n) break;
           }
-          ((CfgVal*)desc.rest[0])[out].v[0] = string_pool_add(D_00307D18, (char*)f->e[j].v[0]);
+          ((CfgVal*)desc.rest[0])[out].v[0] = string_pool_add(g_string_pool, (char*)f->e[j].v[0]);
           break;
         case 2:
           ((CfgVal*)desc.rest[0])[out].v[0] = f->e[j].v[0];

@@ -314,7 +314,7 @@ void func_000ADE40(int param_1, undefined4 *param_2)
 
 void func_000ADE70(Table18 *param_1, int *param_2)
 {
-  extern int D_00307D18;
+  extern int g_string_pool;
   extern char D_001D878C, D_001D8784, D_001D8774, D_001D73F8, D_001D28F0, D_001D8764, D_001D8758;
   extern char D_001D8750, D_001D8748, D_001D873C, D_001D8734, D_001D8728, D_001D8720;
   int string_pool_add(...);
@@ -325,7 +325,7 @@ void func_000ADE70(Table18 *param_1, int *param_2)
   Item18 *p;
 
   p = param_1->items + param_1->count++;
-  p->name = string_pool_add(D_00307D18, *param_2);
+  p->name = string_pool_add(g_string_pool, *param_2);
   if (stricmp_ci(param_2[1], &D_001D878C) != 0) {
     if (stricmp_ci(param_2[1], &D_001D8784) != 0) goto L2;
     if (func_0013F2E9(p->name, &D_001D8774) != 0 &&
@@ -365,6 +365,6 @@ L2:
     return;
   }
   p->kind = 1;
-  p->v[0].i = string_pool_add(D_00307D18, param_2[3]);
+  p->v[0].i = string_pool_add(g_string_pool, param_2[3]);
 }
 

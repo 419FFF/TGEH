@@ -28,7 +28,7 @@ void func_0009C300(void)
   extern unsigned int D_003104B4;
   extern SoundObj *D_0030C630[];
   extern SoundItem *D_0030BFE0;
-  extern int D_00307D18;
+  extern int g_string_pool;
   extern char D_001D73E4;
   int func_0013E600(...);
   int func_00116A90(...);
@@ -66,9 +66,9 @@ void func_0009C300(void)
             e->items = &D_0030BFE0[n];
             for (i = 0; i < e->count; i++) {
               D_0030BFE0[n] = old[i];
-              D_0030BFE0[n].unk0 = string_pool_add(D_00307D18, old[i].unk0);
+              D_0030BFE0[n].unk0 = string_pool_add(g_string_pool, old[i].unk0);
               if (old[i].unk6 == 1) {
-                D_0030BFE0[n].unk8 = string_pool_add(D_00307D18, old[i].unk8);
+                D_0030BFE0[n].unk8 = string_pool_add(g_string_pool, old[i].unk8);
               }
               n++;
             }

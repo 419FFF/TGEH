@@ -159,7 +159,7 @@ void parse_script_line(int param_1, char **param_2)
   extern char D_001D87B0[];
   extern char D_001D87AC[];
   extern char D_001D87A8[];
-  extern int D_00307D18;
+  extern int g_string_pool;
   char *read_token(...);
   char *skip_blanks(...);
   short find_keyword(...);
@@ -264,7 +264,7 @@ void parse_script_line(int param_1, char **param_2)
   *(int *)(e + 2) = func_00116A90((unsigned short)e[1] << 2, 1, 1);
   func_00117130();
   for (sv = 0; sv < (unsigned short)e[1]; sv++) {
-    *(int *)(*(int *)(e + 2) + sv * 4) = string_pool_add(D_00307D18, tab[sv]);
+    *(int *)(*(int *)(e + 2) + sv * 4) = string_pool_add(g_string_pool, tab[sv]);
   }
   *(unsigned *)(param_1 + 0x2c) += (unsigned short)e[1];
 }
@@ -273,10 +273,10 @@ int func_000AE8D0(int *p) { int x = ++p[5]; return x * 0x34 + p[6] - 0x34; }
 void func_000AE8F0(int param_1, undefined4 *param_2)
 {
   int string_pool_add(...);
-  extern undefined4 D_00307D18;
+  extern undefined4 g_string_pool;
   undefined4 uVar1;
   
-  uVar1 = string_pool_add(D_00307D18,*param_2);
+  uVar1 = string_pool_add(g_string_pool,*param_2);
   *(undefined4 *)(param_1 + 8) = uVar1;
   return;
 }
@@ -285,8 +285,8 @@ void func_000AE8F0(int param_1, undefined4 *param_2)
 void func_000AE910(undefined4 *state, undefined4 *args)
 {
     int string_pool_add(...);
-    extern undefined4 D_00307D18;
-    state[3] = string_pool_add(D_00307D18, *args);
+    extern undefined4 g_string_pool;
+    state[3] = string_pool_add(g_string_pool, *args);
 }
 
 void func_000AE930(int param_1, undefined4 *param_2)
@@ -305,14 +305,14 @@ void func_000AE950(int p, int *args)
     int func_00107700(...);
     extern double func_0013E9E0(int);
     int string_pool_add(...);
-    extern undefined4 D_00307D18;
+    extern undefined4 g_string_pool;
     int i = func_0013E9DB(args[0]) - 1;
     switch (func_00107700(*(int *)(p + 4), i)) {
     case 0:
         *(float *)(p + i * 16 + 0x14) = (float)func_0013E9E0(args[1]);
         break;
     case 1:
-        *(int *)(p + i * 16 + 0x14) = string_pool_add(D_00307D18, args[1]);
+        *(int *)(p + i * 16 + 0x14) = string_pool_add(g_string_pool, args[1]);
         break;
     }
 }
@@ -326,10 +326,10 @@ int func_000AE9B0(int *p)
 void func_000AE9D0(undefined4 *param_1, undefined4 *param_2)
 {
   int string_pool_add(...);
-  extern undefined4 D_00307D18;
+  extern undefined4 g_string_pool;
   undefined4 uVar1;
   
-  uVar1 = string_pool_add(D_00307D18,*param_2);
+  uVar1 = string_pool_add(g_string_pool,*param_2);
   *param_1 = uVar1;
   return;
 }
@@ -364,8 +364,8 @@ int func_000AEA90(int *p)
 void func_000AEAC0(undefined4 *state, undefined4 *args)
 {
     int string_pool_add(...);
-    extern undefined4 D_00307D18;
-    state[16] = string_pool_add(D_00307D18, *args);
+    extern undefined4 g_string_pool;
+    state[16] = string_pool_add(g_string_pool, *args);
 }
 
 void func_000AEAE0(int param_1, undefined4 *param_2)
@@ -437,9 +437,9 @@ void func_000AEC50(int p, char **args)
 void func_000AECB0(int *state, undefined4 *args)
 {
     int string_pool_add(...);
-    extern undefined4 D_00307D18;
+    extern undefined4 g_string_pool;
     int *entry = (int *)(state[12] + state[11] * 0x14);
-    entry[1] = string_pool_add(D_00307D18, *args);
+    entry[1] = string_pool_add(g_string_pool, *args);
 }
 
 void func_000AECE0(int *state, undefined4 *args)
@@ -520,7 +520,7 @@ void func_000AEF00(int p, char **args)
     char *func_0013E600(...);
     int string_pool_add(...);
     extern char D_001D73E4[];
-    extern int D_00307D18;
+    extern int g_string_pool;
     int *e = (int *)(*(int *)(p + 0x30) + *(int *)(p + 0x2c) * 0x14);
     char buf[128];
     char *s;
@@ -528,17 +528,17 @@ void func_000AEF00(int p, char **args)
     s = func_0013E600(buf, D_001D73E4);
     if (s)
         *s = 0;
-    e[2] = string_pool_add(D_00307D18, buf);
+    e[2] = string_pool_add(g_string_pool, buf);
 }
 
 undefined4 *func_000AEF70(undefined4 arg)
 {
     int func_00125E80(...);
     int string_pool_add(...);
-    extern undefined4 D_00307D18;
+    extern undefined4 g_string_pool;
     undefined4 *entry;
     func_00125E80(arg, &entry);
-    *entry = string_pool_add(D_00307D18, arg);
+    *entry = string_pool_add(g_string_pool, arg);
     return entry;
 }
 

@@ -63,7 +63,7 @@ void func_0009A610(void)
   int func_0008F610(...);
   int func_0011E450(...);
   int func_001053A0(...);
-  extern undefined4 D_00307D18;
+  extern undefined4 g_string_pool;
   int func_001052C0(...);
   int func_00110760(...);
   extern undefined4 D_0030809C;
@@ -155,7 +155,7 @@ void func_0009A610(void)
   func_001244D0();
   func_0008F610();
   func_0011E450();
-  func_001053A0(D_00307D18);
+  func_001053A0(g_string_pool);
   func_001052C0();
   func_00110760(D_0030809C);
   D_0030809C = 0;

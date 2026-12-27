@@ -534,7 +534,7 @@ void func_00073A20(void)
   int func_00120DD0(...);
   extern undefined4 D_002FA56C;
   int func_001053A0(...);
-  extern undefined4 D_00307D18;
+  extern undefined4 g_string_pool;
   extern undefined4 D_003291E0;
   extern undefined4 D_002FA53C;
   int func_00104080(...);
@@ -564,7 +564,7 @@ void func_00073A20(void)
   }
   D_00312D74 = 0;
   func_00120DD0(D_002FA56C);
-  func_001053A0(D_00307D18);
+  func_001053A0(g_string_pool);
   D_003291E0 = D_002FA53C;
   func_00104080();
   func_001040C0();

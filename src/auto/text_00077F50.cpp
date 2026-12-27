@@ -48,7 +48,7 @@ void func_00077F50(void)
   extern int D_00312D74;
   extern int D_002FA380;
   extern char D_002FA3D8[];
-  extern int D_002FA558, D_002FA570, D_002FA544, D_002FA550, D_002FA574, D_002FA52C, D_002FA55C, D_00307D18, D_0030C630;
+  extern int D_002FA558, D_002FA570, D_002FA544, D_002FA550, D_002FA574, D_002FA52C, D_002FA55C, g_string_pool, D_0030C630;
   extern int D_002FA5A8, D_002FA5B0, D_002FA58C, D_002FA584;
   static int D_002FA528;
   extern unsigned int D_001E4618;
@@ -111,7 +111,7 @@ void func_00077F50(void)
   D_002FA52C = 0;
   D_002FA55C = func_001229B0(D_001D63C4);
   func_00063F30(D_002FA55C, 0x3ff8e475, 0x4025e304);
-  D_00307D18 = func_00105380(0x800);
+  g_string_pool = func_00105380(0x800);
   func_0009EEA0(D_001D63B0);
   func_00110480(*(int *)(D_0030C630 + 0x2c), D_002FA55C, 8);
   func_0012F120(m);

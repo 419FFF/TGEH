@@ -306,7 +306,7 @@ int func_00116FB0(...); int func_0013B280(...); int func_0013B380(...); void fun
   int func_00105380(...);
   extern undefined4 D_001E5998;
   extern undefined4 D_00313B54;
-  extern undefined4 D_00307D18;
+  extern undefined4 g_string_pool;
   int func_0013E469(...);
   extern undefined D_001D8970;
   int func_0009EEA0(...);
@@ -352,7 +352,7 @@ int func_00116FB0(...); int func_0013B280(...); int func_0013B380(...); void fun
   D_00313934 = D_003291E0;
   D_003291E0 = 1;
   D_00313944 = func_00105380(0x800);
-  D_00307D18 = D_00313944;
+  g_string_pool = D_00313944;
   D_001E5998 = D_00313B54 + -3;
   func_0013E469(local_50,((undefined *)&D_001D8970),D_001E5998);
   func_0009EEA0(((undefined *)&D_001D895C));

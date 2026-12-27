@@ -11,7 +11,7 @@ int _func_0011B610(...);
 int _func_001053A0(...);
 int _func_00116FB0(...);
 extern char _D_001D73E4[];
-extern int _D_00307D18;
+extern int g_string_pool;
 extern int _D_00326110;
 extern char _D_001D748C[];
 extern int _D_001D753C;
@@ -376,7 +376,7 @@ void __cdecl _func_000EBB10(char *name, Loaded_000EBB10 *out)
     if (dot)
         *dot = 0;
     if (out->set)
-        out->set->unkC = string_pool_add(_D_00307D18, base);
+        out->set->unkC = string_pool_add(g_string_pool, base);
     if (!out->root) {
         if (scene->count > 1)
             out->root = (Node_000EBB10 *)_func_0010F750("root", _D_00326110, 0xe0);

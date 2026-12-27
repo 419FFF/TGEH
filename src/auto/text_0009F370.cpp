@@ -876,7 +876,7 @@ void _func_000A1480(int param_1, int param_2)
 char *_func_000A14A0(char *self, char *name, int index, int type, int arg)
 {
   extern char D_001D73E4[];
-  extern char * D_00307D18;
+  extern char * g_string_pool;
   extern char *func_0013E600(char *, char *);
   extern char *string_pool_add(char *, char *);
   extern int func_00115380(char *, int), func_00125470(void), func_00124F00(void), func_00115100(int, int), func_00117100(void), func_00115410(int, int), func_00117130(void), func_00115AB0(int, int), func_001153F0(int);
@@ -890,7 +890,7 @@ char *_func_000A14A0(char *self, char *name, int index, int type, int arg)
   strcpy(buf, name + strlen(*(char **)(self + 0xc)));
   p = func_0013E600(buf, D_001D73E4);
   if (p) *p = 0;
-  copy = string_pool_add(D_00307D18, buf);
+  copy = string_pool_add(g_string_pool, buf);
   *(char **)(entry + 0xc) = copy;
   *(int *)(entry + 0x14) = type;
   switch (type) {
