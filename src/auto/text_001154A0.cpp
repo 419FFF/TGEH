@@ -1172,7 +1172,9 @@ void _func_00117130(void) { _func_0013AF50(_D_00326814); int p=_func_0013B1E0();
 
 extern "C" void * __cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-unsigned int *func_00117160(int bytes, unsigned int align, unsigned int nodes)
+/* Creates a heap of about size bytes aligned to alignment, with room for node_count
+   free-list nodes, and records it in the first free slot of the heap table. */
+unsigned int *func_00117160(int size, unsigned int alignment, unsigned int node_count)
 {
  extern int D_00326880;
  extern int D_00326790[];
@@ -1181,44 +1183,44 @@ unsigned int *func_00117160(int bytes, unsigned int align, unsigned int nodes)
  unsigned int mask, arrayBytes, usable;
  int start;
  unsigned int total;
- unsigned int *h;
- char *p;
- HNode *n;
- if(D_00326880 && align<*(unsigned int*)(D_00326880+4)) align=*(unsigned int*)(D_00326880+4);
- mask=~(align-1);
- arrayBytes=nodes*sizeof(HNode);
- total=((bytes+align-1)&mask)+arrayBytes+0x4f0;
- if(!D_00326880) p=(char*)func_00136AF0(&total);
- else p=(char*)func_00116A90(total,1,1);
- h=(unsigned int*)p;
- p+=0xec;
- h[0x19]=(unsigned int)p;
- memset(p,0,arrayBytes);
- start=(((unsigned int)&((HNode*)p)[nodes]+0x403)&~1023)-4;
- h[4]=start;
- usable=((unsigned int)h-h[4]+total)&mask;
- h[2]=nodes;h[0x37]=nodes;h[5]=nodes;
- h[0]=usable;
- h[0x30]=0;h[0x31]=0;h[0x2e]=0;h[0x2f]=0;
- h[0x33]=0;h[0x32]=0;h[0x35]=0;h[0x34]=0;
- h[0x36]=usable;h[0x38]=0;h[0x39]=0;h[3]=1;
- for(total=0;total<nodes-1;total++)
-  ((HNode*)h[0x19])[total].next=&((HNode*)h[0x19])[total+1];
- ((HNode*)h[0x19])[total].next=0;
- h[0x2d]=h[0x19];
- n=(HNode*)h[0x2d];
- h[0x2d]=(unsigned int)n->next;
- memset(n,0,sizeof(HNode));
- h[0x37]--;
- n->addr=0;n->size=usable;n->prev=(HNode*)h[0x2f];n->next=0;
- if(h[0x2f]) ((HNode*)h[0x2f])->next=n;
- else h[0x2e]=(unsigned int)n;
- h[0x2f]=(unsigned int)n;
- h[1]=align;
+ unsigned int *heap;
+ char *mem;
+ HNode *node;
+ if(D_00326880 && alignment<*(unsigned int*)(D_00326880+4)) alignment=*(unsigned int*)(D_00326880+4);
+ mask=~(alignment-1);
+ arrayBytes=node_count*sizeof(HNode);
+ total=((size+alignment-1)&mask)+arrayBytes+0x4f0;
+ if(!D_00326880) mem=(char*)func_00136AF0(&total);
+ else mem=(char*)func_00116A90(total,1,1);
+ heap=(unsigned int*)mem;
+ mem+=0xec;
+ heap[0x19]=(unsigned int)mem;
+ memset(mem,0,arrayBytes);
+ start=(((unsigned int)&((HNode*)mem)[node_count]+0x403)&~1023)-4;
+ heap[4]=start;
+ usable=((unsigned int)heap-heap[4]+total)&mask;
+ heap[2]=node_count;heap[0x37]=node_count;heap[5]=node_count;
+ heap[0]=usable;
+ heap[0x30]=0;heap[0x31]=0;heap[0x2e]=0;heap[0x2f]=0;
+ heap[0x33]=0;heap[0x32]=0;heap[0x35]=0;heap[0x34]=0;
+ heap[0x36]=usable;heap[0x38]=0;heap[0x39]=0;heap[3]=1;
+ for(total=0;total<node_count-1;total++)
+  ((HNode*)heap[0x19])[total].next=&((HNode*)heap[0x19])[total+1];
+ ((HNode*)heap[0x19])[total].next=0;
+ heap[0x2d]=heap[0x19];
+ node=(HNode*)heap[0x2d];
+ heap[0x2d]=(unsigned int)node->next;
+ memset(node,0,sizeof(HNode));
+ heap[0x37]--;
+ node->addr=0;node->size=usable;node->prev=(HNode*)heap[0x2f];node->next=0;
+ if(heap[0x2f]) ((HNode*)heap[0x2f])->next=node;
+ else heap[0x2e]=(unsigned int)node;
+ heap[0x2f]=(unsigned int)node;
+ heap[1]=alignment;
  for(total=0;total<32;total++){
-  if(!D_00326790[total]) {h[0x3a]=total;D_00326790[total]=(int)h;break;}
+  if(!D_00326790[total]) {heap[0x3a]=total;D_00326790[total]=(int)heap;break;}
  }
- return h;
+ return heap;
 }
 void func_00117340(int p){extern int D_00326880; extern int D_00326790[]; void heap_free(int); void func_00136B20(int); D_00326790[*(int*)(p+0xe8)]=0; if(p!=D_00326880){heap_free(p);return;} func_00136B20(p);}
 
