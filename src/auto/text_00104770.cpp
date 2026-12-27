@@ -223,6 +223,9 @@ void *func_00104B70(void *src)
 
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
+// Per-frame voice mixing: refreshes each playing voice's fade and distance attenuation from
+// its position relative to the listener, adds its gain into the mixer bins it is routed to,
+// then applies the master level to the bins.
 void mixer_update_voices()
 {
     struct Bin { char pad[0xc4]; float gain; };
@@ -249,15 +252,15 @@ void mixer_update_voices()
 #define HAS_BIN(n) (voice->bin[n] > 0 && voice->bin[n] <= MIXER->numBins)
 #define BIN_GAIN(n) MIXER->bins[*(volatile signed char*)&voice->bin[n] - 1].gain
 
-    unsigned int i;
+    unsigned int binIndex;
     if (!MIXER)
         return;
     MIXER->level = D_00324D20 * D_00324D10;
     if (D_00324D45)
         MIXER->level = 0.0f;
 
-    for (i = 0; i < (unsigned int)MIXER->numBins; i++)
-        MIXER->bins[i].gain = 0.0f;
+    for (binIndex = 0; binIndex < (unsigned int)MIXER->numBins; binIndex++)
+        MIXER->bins[binIndex].gain = 0.0f;
 
     for (Node* node = (Node*)D_00324F78; node; node = node->next) {
         Voice* voice = node->voice;
@@ -332,14 +335,14 @@ void mixer_update_voices()
 
     if (!MIXER)
         return;
-    for (i = 0; i < (unsigned int)MIXER->numBins; i++) {
-        if (i == (unsigned int)(signed char)D_001E6231 ||
-            i == (unsigned int)(signed char)D_001E6232 ||
-            i == (unsigned int)(signed char)D_001E6233 ||
-            i == (unsigned int)(signed char)D_001E6234)
-            MIXER->bins[i].gain = (D_001D27B0 - D_00324D30) * D_001D29D8 + D_001D314C;
+    for (binIndex = 0; binIndex < (unsigned int)MIXER->numBins; binIndex++) {
+        if (binIndex == (unsigned int)(signed char)D_001E6231 ||
+            binIndex == (unsigned int)(signed char)D_001E6232 ||
+            binIndex == (unsigned int)(signed char)D_001E6233 ||
+            binIndex == (unsigned int)(signed char)D_001E6234)
+            MIXER->bins[binIndex].gain = (D_001D27B0 - D_00324D30) * D_001D29D8 + D_001D314C;
         else
-            MIXER->bins[i].gain *= D_00324D30;
+            MIXER->bins[binIndex].gain *= D_00324D30;
     }
 #undef BIN_GAIN
 #undef HAS_BIN
