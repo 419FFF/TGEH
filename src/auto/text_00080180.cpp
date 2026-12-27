@@ -108,7 +108,10 @@ int flies_create(int parent, int *pos, int *range)
 
 void func_00080540(void *p){void func_00110760(...); void heap_free(...); func_00110760(*(int*)((char*)p+0x100)); heap_free(*(int*)((char*)p+0xfc));}
 
-void __cdecl _func_00080570(unsigned int param_1)
+// Updates a particle emitter: jitters the shared wobble table every few frames,
+// respawns particles whose life has run out, and writes each particle's position
+// (plus its wobble offset) into the emitter's output buffer.
+void __cdecl func_00080570(unsigned int param_1)
 {
   extern unsigned int D_002FBA88, D_002FBA84;
   extern Vec80570 D_002FB988[];
@@ -133,24 +136,24 @@ void __cdecl _func_00080570(unsigned int param_1)
     D_002FBA88 = 0;
   }
   for (j = 0; j < self->count; j++) {
-    Particle80570 *p = &((Particle80570 *)self->items)[j];
+    Particle80570 *particle = &((Particle80570 *)self->items)[j];
     Vec80570 *out = (Vec80570 *)(self->obj[0x14c / 4] + j * 0x30);
-    p->t += 0.004f;
-    if (p->t >= 1.0f) {
-      p->pos[0] -= p->prev[0];
-      p->pos[1] -= p->prev[1];
-      p->pos[2] -= p->prev[2];
-      p->vel[0] = func_00131760() * self->ec * 2.0f + (self->e0 - self->ec);
-      p->vel[1] = func_00131760() * self->f0 * 2.0f + (self->e4 - self->f0);
-      p->vel[2] = func_00131760() * self->f4 * 2.0f + (self->e8 - self->f4);
-      p->t = 0.0f;
-      p->prev[0] = p->pos[0] - p->vel[0];
-      p->prev[1] = p->pos[1] - p->vel[1];
-      p->prev[2] = p->pos[2] - p->vel[2];
+    particle->t += 0.004f;
+    if (particle->t >= 1.0f) {
+      particle->pos[0] -= particle->prev[0];
+      particle->pos[1] -= particle->prev[1];
+      particle->pos[2] -= particle->prev[2];
+      particle->vel[0] = func_00131760() * self->ec * 2.0f + (self->e0 - self->ec);
+      particle->vel[1] = func_00131760() * self->f0 * 2.0f + (self->e4 - self->f0);
+      particle->vel[2] = func_00131760() * self->f4 * 2.0f + (self->e8 - self->f4);
+      particle->t = 0.0f;
+      particle->prev[0] = particle->pos[0] - particle->vel[0];
+      particle->prev[1] = particle->pos[1] - particle->vel[1];
+      particle->prev[2] = particle->pos[2] - particle->vel[2];
     }
-    out->x = p->pos[0] - p->prev[0] * p->t + D_002FB988[i % 10].x;
-    out->y = p->pos[1] - p->prev[1] * p->t + D_002FB988[i % 10].y;
-    out->z = p->pos[2] - p->prev[2] * p->t + D_002FB988[i % 10].z;
+    out->x = particle->pos[0] - particle->prev[0] * particle->t + D_002FB988[i % 10].x;
+    out->y = particle->pos[1] - particle->prev[1] * particle->t + D_002FB988[i % 10].y;
+    out->z = particle->pos[2] - particle->prev[2] * particle->t + D_002FB988[i % 10].z;
   }
   func_0011E690(self->obj, 0, 1);
 }
