@@ -96,7 +96,7 @@ int _func_0001B0D0(char *name, unsigned short count)
   extern char D_001D29C7;
   int func_00116A90(...);
   int func_00131990(...);
-  int func_000EBB10(...);
+  int model_load_file(...);
   int func_00110170(...);
   int func_00110330(...);
   int list_push_front(...);
@@ -130,7 +130,7 @@ int _func_0001B0D0(char *name, unsigned short count)
     params.keep = 0;
     params.shared = 1;
     params.skin = part->skin;
-    func_000EBB10(path, &params);
+    model_load_file(path, &params);
     part->mesh = params.mesh;
     func_00110170(params.mesh);
     func_00110330(part->mesh, 0);
