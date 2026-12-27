@@ -274,43 +274,49 @@ void func_000D6C00(void)
   extern undefined D_0031B920;
   extern undefined4 D_0031B914;
   float distance;
-  unsigned int vec[3];
-  unsigned int tmp[3];
+  unsigned int pos[3];
+  unsigned int offset[3];
 
-  vec[0] = D_0031B8A0;
-  vec[1] = D_0031B8A4;
-  vec[2] = D_0031B8A8;
-  distance = func_0012E780(&vec[0],((undefined *)&D_0031B8F4));
+  /* Per-frame update of the talking heads (pinky at D_0031B860, brain at
+     D_0031B910). Pinky's state machine steers its origin toward its target
+     point (D_0031B8F4) and moves on as its animation ends; both heads are
+     then reattached to their scene objects. */
+
+  pos[0] = D_0031B8A0;
+  pos[1] = D_0031B8A4;
+  pos[2] = D_0031B8A8;
+  distance = func_0012E780(&pos[0], ((undefined *)&D_0031B8F4));
   if (distance < D_001D2808) {
     distance = 0.0;
   }
-  switch(D_0031B900) {
+  switch (D_0031B900) {
   case 0x1a:
-    func_000D50D0(((undefined *)&D_0031B860),((undefined *)&D_001D2968),2);
+    func_000D50D0(((undefined *)&D_0031B860), ((undefined *)&D_001D2968), 2);
     break;
   case 0x1b:
-    func_000D50D0(((undefined *)&D_0031B860),((undefined *)&D_001DAFB8),2);
+    func_000D50D0(((undefined *)&D_0031B860), ((undefined *)&D_001DAFB8), 2);
     break;
   case 0x1c:
-    func_000D50D0(((undefined *)&D_0031B860),((undefined *)&D_001DAF9C),1);
+    func_000D50D0(((undefined *)&D_0031B860), ((undefined *)&D_001DAF9C), 1);
     D_0031B900 = 0x1d;
     break;
   case 0x1d: {
+    /* Wait for the head's animation to reach its last frame, then hand over. */
     float frame = func_000A2310(D_0031B864 + 100);
     float end = (float)*(unsigned int *)(D_0031B8F0 + 4);
     if (frame >= end) {
-      func_000D4FB0(((undefined *)&D_0031B860),((undefined *)&D_001DAC04),0.1f,6.0f,1,0.0f);
-      func_0012FE20(((undefined *)&D_0031B870),0,0x3fc90fdb,0);
-      tmp[0] = 0;
-      tmp[1] = 0;
-      tmp[2] = 0xc32a0000;
-      func_000D6490(((undefined *)&D_0031B8A0),&tmp[0],0x3fc90fdb);
-      func_000D51E0(((undefined *)&D_0031B870),D_0031B864);
+      func_000D4FB0(((undefined *)&D_0031B860), ((undefined *)&D_001DAC04), 0.1f, 6.0f, 1, 0.0f);
+      func_0012FE20(((undefined *)&D_0031B870), 0, 0x3fc90fdb, 0);
+      offset[0] = 0;
+      offset[1] = 0;
+      offset[2] = 0xc32a0000; /* (0, 0, -42.5): drop below the origin */
+      func_000D6490(((undefined *)&D_0031B8A0), &offset[0], 0x3fc90fdb);
+      func_000D51E0(((undefined *)&D_0031B870), D_0031B864);
       func_00110000(D_0031B860);
       D_0031B900 = 0x1f;
-      vec[0] = D_0031B8A0;
-      vec[1] = D_0031B8A4;
-      vec[2] = D_0031B8A8;
+      pos[0] = D_0031B8A0;
+      pos[1] = D_0031B8A4;
+      pos[2] = D_0031B8A8;
     }
     break;
   }
@@ -319,21 +325,21 @@ void func_000D6C00(void)
       D_0031B900 = 0x20;
       D_0031B9B0 = 0x17;
     }
-    tmp[0] = 0;
-    tmp[1] = 0;
-    tmp[2] = 0xc32a0000;
-    func_000D6490(&vec[0],&tmp[0],0x3fc90fdb);
-    if (func_000D4FB0(((undefined *)&D_0031B860),((undefined *)&D_001DAC04),distance,6.0f,1,0.2f)) {
-      D_0031B8F4 = vec[0];
-      D_0031B8F8 = vec[1];
-      D_0031B8FC = vec[2];
+    offset[0] = 0;
+    offset[1] = 0;
+    offset[2] = 0xc32a0000; /* (0, 0, -42.5) */
+    func_000D6490(&pos[0], &offset[0], 0x3fc90fdb);
+    if (func_000D4FB0(((undefined *)&D_0031B860), ((undefined *)&D_001DAC04), distance, 6.0f, 1, 0.2f)) {
+      D_0031B8F4 = pos[0];
+      D_0031B8F8 = pos[1];
+      D_0031B8FC = pos[2];
     }
   }
-  D_0031B8A0 = vec[0];
-  D_0031B8A4 = vec[1];
-  D_0031B8A8 = vec[2];
-  func_000D51E0(((undefined *)&D_0031B870),D_0031B864);
-  func_000D51E0(((undefined *)&D_0031B920),D_0031B914);
+  D_0031B8A0 = pos[0];
+  D_0031B8A4 = pos[1];
+  D_0031B8A8 = pos[2];
+  func_000D51E0(((undefined *)&D_0031B870), D_0031B864);
+  func_000D51E0(((undefined *)&D_0031B920), D_0031B914);
 }
 
 #pragma optimize("y", on)
