@@ -32,51 +32,56 @@ int _func_00059610(void *arg)
     return _func_00059390(arg);
 }
 
-void func_00059630(char *p, float t, float *o)
+/*
+ * Evaluates one path segment at time t: writes the position to out[6..7] and the facing to out[3..4], and
+ * out[0..1] get that facing turned by 90 degrees. A kind-0 path has three phases: an arc that sweeps around
+ * its centre until arc_end, a straight run from one point to the other until line_end, and an eased turn
+ * after that. Any other kind is handled by func_00059320.
+ */
+void func_00059630(struct Path *path, float time, float *out)
 {
     int func_00059320(char *, float, float *);
-    extern float float_1_0;
     extern float float_0_0;
     float __cdecl Sin(float);
     float __cdecl Cos(float);
-    float s, c, a, k;
+    float sinA, cosA, angle, frac;
 
-    if (*p == 0) {
-        if (t < *(float *)(p + 0x44)) {
-            a = *(float *)(p + 0x70) / *(float *)(p + 0x44) * t;
-            s = Sin(a);
-            c = Cos(a);
-            o[6] = (c * *(float *)(p + 0x50) + s * *(float *)(p + 0x58)) * *(float *)(p + 0x24) + *(float *)(p + 0x14);
-            o[7] = (c * *(float *)(p + 0x54) + s * *(float *)(p + 0x5c)) * *(float *)(p + 0x24) + *(float *)(p + 0x18);
-            o[3] = c * *(float *)(p + 0x58) - s * *(float *)(p + 0x50);
-            o[4] = c * *(float *)(p + 0x5c) - s * *(float *)(p + 0x54);
-        } else if (t < *(float *)(p + 0x48)) {
-            k = (t - *(float *)(p + 0x44)) / (*(float *)(p + 0x48) - *(float *)(p + 0x44));
-            o[6] = (*(float *)(p + 0x30) - *(float *)(p + 0x28)) * k + *(float *)(p + 0x28);
-            o[7] = (*(float *)(p + 0x34) - *(float *)(p + 0x2c)) * k + *(float *)(p + 0x2c);
-            o[3] = *(float *)(p + 0x38);
-            o[4] = *(float *)(p + 0x3c);
+    if (path->kind == 0) {
+        if (time < path->arc_end) {
+            angle = path->sweep1 / path->arc_end * time;
+            sinA = Sin(angle);
+            cosA = Cos(angle);
+            out[6] = (cosA * path->axis1[0] + sinA * path->axis2[0]) * path->scale + path->center[0];
+            out[7] = (cosA * path->axis1[1] + sinA * path->axis2[1]) * path->scale + path->center[1];
+            out[3] = cosA * path->axis2[0] - sinA * path->axis1[0];
+            out[4] = cosA * path->axis2[1] - sinA * path->axis1[1];
+        } else if (time < path->line_end) {
+            frac = (time - path->arc_end) / (path->line_end - path->arc_end);
+            out[6] = (path->to[0] - path->from[0]) * frac + path->from[0];
+            out[7] = (path->to[1] - path->from[1]) * frac + path->from[1];
+            out[3] = path->dir[0];
+            out[4] = path->dir[1];
         } else {
-            if (t > 1.0f)
-                t = 1.0f;
-            k = 1.0f - *(float *)(p + 0x48);
-            if (k == float_0_0)
-                k = 1.0f;
+            if (time > 1.0f)
+                time = 1.0f;
+            frac = 1.0f - path->line_end;
+            if (frac == float_0_0)
+                frac = 1.0f;
             else
-                k = 1.0f - (1.0f - t) / k;
-            a = k * *(float *)(p + 0x74);
-            s = Sin(a);
-            c = Cos(a);
-            o[6] = (c * *(float *)(p + 0x60) + s * *(float *)(p + 0x68)) * *(float *)(p + 0x24) + *(float *)(p + 0x1c);
-            o[7] = (c * *(float *)(p + 0x64) + s * *(float *)(p + 0x6c)) * *(float *)(p + 0x24) + *(float *)(p + 0x20);
-            o[3] = c * *(float *)(p + 0x68) - s * *(float *)(p + 0x60);
-            o[4] = c * *(float *)(p + 0x6c) - s * *(float *)(p + 0x64);
+                frac = 1.0f - (1.0f - time) / frac;
+            angle = frac * path->sweep2;
+            sinA = Sin(angle);
+            cosA = Cos(angle);
+            out[6] = (cosA * path->axis3[0] + sinA * path->axis4[0]) * path->scale + path->center2[0];
+            out[7] = (cosA * path->axis3[1] + sinA * path->axis4[1]) * path->scale + path->center2[1];
+            out[3] = cosA * path->axis4[0] - sinA * path->axis3[0];
+            out[4] = cosA * path->axis4[1] - sinA * path->axis3[1];
         }
     } else {
-        func_00059320(p, t, o);
+        func_00059320((char *)path, time, out);
     }
-    o[0] = o[4];
-    o[1] = -o[3];
+    out[0] = out[4];
+    out[1] = -out[3];
 }
 
 void func_00059820(void)
