@@ -802,6 +802,9 @@ void func_0008ED40(void)
   }
 }
 
+// Draws a soft, fading quad under the object at p (center p[4..6], p[3] the size and p[0..2]
+// the fade): its colour fades with the distance from the start, and it is emitted as six
+// vertices with texture coordinates 0..1.
 static __declspec(noinline) void func_0008EDF0(float *p)
 {
   extern float D_00329234;
@@ -825,28 +828,28 @@ static __declspec(noinline) void func_0008EDF0(float *p)
       func_00137A90(u, v);
     }
   };
-  float a, b, c;
+  float dz, dy, dx;
 
-  b = 1.0f - ((1.0f - D_00329234) * p[1] + D_00329234 * p[0]) / p[2];
-  int color = pack_argb(0.49019608f, 0.83529413f, 0.74901962f, b);
-  float t = 1.0f - b;
-  b = t * p[3];
-  float size = (t * t) * p[3];
-  c = D_00302A04 * size;
-  a = D_003029A0 * size;
-  Emit::Vertex(p[4] + c, p[5] + b, p[6] + a, color, 1.0f, 0.0f);
-  Emit::Vertex(p[4] - c, p[5] + b, p[6] - a, color, 0.0f, 0.0f);
+  dy = 1.0f - ((1.0f - D_00329234) * p[1] + D_00329234 * p[0]) / p[2];
+  int tint = pack_argb(0.49019608f, 0.83529413f, 0.74901962f, dy);
+  float fade = 1.0f - dy;
+  dy = fade * p[3];
+  float extent = (fade * fade) * p[3];
+  dx = D_00302A04 * extent;
+  dz = D_003029A0 * extent;
+  Emit::Vertex(p[4] + dx, p[5] + dy, p[6] + dz, tint, 1.0f, 0.0f);
+  Emit::Vertex(p[4] - dx, p[5] + dy, p[6] - dz, tint, 0.0f, 0.0f);
   {
-    float z = p[6] - a;
+    float z = p[6] - dz;
     goto next;
   next:
     float y = p[5];
-    float x = p[4] - c;
-    Emit::Vertex(x, y, z, color, 0.0f, 1.0f);
+    float x = p[4] - dx;
+    Emit::Vertex(x, y, z, tint, 0.0f, 1.0f);
   }
-  Emit::Vertex(p[4] - c, p[5], p[6] - a, color, 0.0f, 1.0f);
-  Emit::Vertex(p[4] + c, p[5], p[6] + a, color, 1.0f, 1.0f);
-  Emit::Vertex(p[4] + c, p[5] + b, p[6] + a, color, 1.0f, 0.0f);
+  Emit::Vertex(p[4] - dx, p[5], p[6] - dz, tint, 0.0f, 1.0f);
+  Emit::Vertex(p[4] + dx, p[5], p[6] + dz, tint, 1.0f, 1.0f);
+  Emit::Vertex(p[4] + dx, p[5] + dy, p[6] + dz, tint, 1.0f, 0.0f);
 }
 #pragma optimize("y", on)
 void func_0008F070(void)
