@@ -246,7 +246,12 @@ void func_0011E480(int a0, int a1) {
     func_0011DD60(a0, a1, 0, 0);
 }
 
-void func_0011E4A0(float x0, float y0, float x1, float y1, int *uv0, int *uv1, int *color, float z)
+// Draws one quad as four vertices (a triangle strip or fan, as set up by
+// func_001378E0). Corners are (left, top) to (right, bottom) at depth z. color
+// (ARGB, packed once) and uv_top_left / uv_bottom_right (texture coordinates) are
+// optional: pass NULL to skip them.
+void func_0011E4A0(float left, float top, float right, float bottom, int *uv_top_left,
+                   int *uv_bottom_right, int *color, float z)
 {
   int pack_argb(int, int, int, int);
   void func_001378E0(int, int);
@@ -255,71 +260,71 @@ void func_0011E4A0(float x0, float y0, float x1, float y1, int *uv0, int *uv1, i
   void func_00137A60(int);
   void func_00137A90(int, int);
   void end_vertex_batch(void);
-  int handle;
+  int argb;
   int flags;
 
   if (color)
-    handle = pack_argb(color[0], color[1], color[2], color[3]);
+    argb = pack_argb(color[0], color[1], color[2], color[3]);
   flags = 1;
-  if (uv0)
+  if (uv_top_left)
     flags = 5;
   if (color)
     flags |= 2;
   func_001378E0(8, flags);
 
   flush_vertex();
-  g_vertex_x = x0;
-  g_vertex_y = y0;
+  g_vertex_x = left;
+  g_vertex_y = top;
   g_vertex_z = z;
   if (color)
-    func_00137A60(handle);
-  if (uv0)
-    func_00137A90(uv0[0], uv0[1]);
+    func_00137A60(argb);
+  if (uv_top_left)
+    func_00137A90(uv_top_left[0], uv_top_left[1]);
 
   flush_vertex();
-  g_vertex_x = x1;
-  g_vertex_y = y0;
+  g_vertex_x = right;
+  g_vertex_y = top;
   g_vertex_z = z;
   if (color)
-    func_00137A60(handle);
-  if (uv0)
-    func_00137A90(uv1[0], uv0[1]);
+    func_00137A60(argb);
+  if (uv_top_left)
+    func_00137A90(uv_bottom_right[0], uv_top_left[1]);
 
   flush_vertex();
-  g_vertex_x = x1;
-  g_vertex_y = y1;
+  g_vertex_x = right;
+  g_vertex_y = bottom;
   g_vertex_z = z;
   if (color)
-    func_00137A60(handle);
-  if (uv0)
-    func_00137A90(uv1[0], uv1[1]);
+    func_00137A60(argb);
+  if (uv_top_left)
+    func_00137A90(uv_bottom_right[0], uv_bottom_right[1]);
 
   flush_vertex();
-  g_vertex_x = x1;
-  g_vertex_y = y1;
+  g_vertex_x = right;
+  g_vertex_y = bottom;
   g_vertex_z = z;
   if (color)
-    func_00137A60(handle);
-  if (uv0)
-    func_00137A90(uv1[0], uv1[1]);
+    func_00137A60(argb);
+  if (uv_top_left)
+    func_00137A90(uv_bottom_right[0], uv_bottom_right[1]);
 
   flush_vertex();
-  g_vertex_x = x0;
-  g_vertex_y = y1;
+  g_vertex_x = left;
+  g_vertex_y = bottom;
   g_vertex_z = z;
   if (color)
-    func_00137A60(handle);
-  if (uv0)
-    func_00137A90(uv0[0], uv1[1]);
+    func_00137A60(argb);
+  if (uv_top_left)
+    func_00137A90(uv_top_left[0], uv_bottom_right[1]);
 
   flush_vertex();
-  g_vertex_x = x0;
-  g_vertex_y = y0;
+  g_vertex_x = left;
+  g_vertex_y = top;
   g_vertex_z = z;
   if (color)
-    func_00137A60(handle);
-  if (uv0)
-    func_00137A90(uv0[0], uv0[1]);
+    func_00137A60(argb);
+  if (uv_top_left)
+    func_00137A90(uv_top_left[0], uv_top_left[1]);
   end_vertex_batch();
 }
 
