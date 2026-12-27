@@ -413,7 +413,7 @@ static __forceinline void BodyMtxCopy(float *dst, const float *src) {
   dst[12] = src[12]; dst[13] = src[13]; dst[14] = src[14]; dst[15] = src[15];
 }
 
-void func_000D5FF0(void)
+void body_save_prev_matrices(void)
 {
   int func_00011CB0(...);
   extern char D_0031B8B0;

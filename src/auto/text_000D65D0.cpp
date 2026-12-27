@@ -58,7 +58,7 @@ void func_000D65D0(void)
   int func_0009D780(...), func_0011BED0(...), func_0009D9E0(...), func_000D52C0(...), func_0013E469(...);
   int func_0009CBF0(...), func_00110300(...), func_000D5250(...), func_00110330(...);
   int func_00131310(...);
-  int func_000D54E0(...), vec3_rotate(...), vec3_add(...), func_000D5FF0(...), object_get_property(...);
+  int func_000D54E0(...), vec3_rotate(...), vec3_add(...), body_save_prev_matrices(...), object_get_property(...);
   int func_0002D7B0(...), func_00110420(...), func_00110480(...), func_000B5520(...), func_000687C0(...);
   extern undefined4 D_00313B00, D_00324AFC, D_0031E4D0, D_0031E4C0, D_0031E4C4, D_0031E4E4, D_00313B60;
   extern float D_0031E4CC, D_0031E4C8, D_0031E4F4;
@@ -153,7 +153,7 @@ void func_000D65D0(void)
   vec3_rotate(&pos, &matrix);
   vec3_add(&D_0031B8A0, &D_0031BB30, &pos);
   func_000D51E0(&D_0031B870, D_0031B864);
-  func_000D5FF0();
+  body_save_prev_matrices();
   D_0031E4C0 = *(int *)object_get_property(D_0031BA60, &D_001DAEA0, 0);
   D_0031E4C4 = *(int *)object_get_property(D_0031BA60, &D_001DAE8C, 0);
   D_0031E4E4 = g_game_time;
