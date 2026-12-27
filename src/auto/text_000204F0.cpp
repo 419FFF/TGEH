@@ -441,7 +441,9 @@ void _func_000210D0(char *a)
 
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-void func_00021140(int o)
+/* Allocates an object's 0xd0-byte state block (stored at obj + 0x110) and fills it in from the
+   object's named properties: radius, scale, direction, offsets and flags. */
+void func_00021140(int obj)
 {
   extern void *D_00307D04;
   extern char D_001D32BC, D_001D32B4, D_001D32A0, D_001D3294, D_001D3288, D_001D327C, D_001D3270, D_001D3264, D_001D3258, D_001D3248, D_001D323C, D_001D2E3C;
@@ -454,82 +456,82 @@ void func_00021140(int o)
   int func_0012E6D0(...);
   float func_00131760(...);
   int func_00020F20(...);
-  int obj = o;
-  int **slot = (int **)(o + 0x110);
-  int *s;
-  float *f;
-  float r;
-  int *q;
-  float *g;
+  int owner = obj;
+  int **state_slot = (int **)(obj + 0x110);
+  int *st;
+  float *stf;
+  float radius;
+  int *prop;
+  float *fprop;
 
   func_00116800(D_00307D04);
-  *slot = (int *)func_00116A90(0xd0, 1, 1);
+  *state_slot = (int *)func_00116A90(0xd0, 1, 1);
   func_00116820();
-  s = *slot;
-  f = (float *)s;
-  memset(s, 0, 0xd0);
-  func_0009D110(obj, s + 4);
-  func_001105E0(*(int *)(obj + 0x2c), s + 4, 0);
-  func_00110000(*(int *)(obj + 0x2c));
-  q = func_0009C7A0(obj, &D_001D32BC, 0);
-  r = 200.0f;
-  if (q)
-    r = *(float *)q;
-  g = (float *)func_0009C7A0(obj, &D_001D32B4, 0);
-  if (g)
-    f[0x2d] = *g * 1000.0f;
+  st = *state_slot;
+  stf = (float *)st;
+  memset(st, 0, 0xd0);
+  func_0009D110(owner, st + 4);
+  func_001105E0(*(int *)(owner + 0x2c), st + 4, 0);
+  func_00110000(*(int *)(owner + 0x2c));
+  prop = func_0009C7A0(owner, &D_001D32BC, 0);
+  radius = 200.0f;
+  if (prop)
+    radius = *(float *)prop;
+  fprop = (float *)func_0009C7A0(owner, &D_001D32B4, 0);
+  if (fprop)
+    stf[0x2d] = *fprop * 1000.0f;
   else
-    f[0x2d] = 1000.0f;
-  g = (float *)func_0009C7A0(obj, &D_001D32A0, 0);
-  if (g && g[0] == 0.0f && g[1] == 0.0f && g[2] == 0.0f) {
-    float *v = f + 0x14;
+    stf[0x2d] = 1000.0f;
+  fprop = (float *)func_0009C7A0(owner, &D_001D32A0, 0);
+  if (fprop && fprop[0] == 0.0f && fprop[1] == 0.0f && fprop[2] == 0.0f) {
+    float *v = stf + 0x14;
     v[0] = 0.0f;
     v[1] = 1.0f;
     v[2] = 0.0f;
   } else {
-    float *v = f + 0x14;
+    float *v = stf + 0x14;
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 1.0f;
-    func_0012F610(v, s + 4);
+    func_0012F610(v, st + 4);
   }
-  r = func_00131220(r * f[0x2d] * 2.0f) / f[0x15];
-  func_0012ECA0(f + 0x14, r);
-  q = func_0009C7A0(obj, &D_001D3294, 0);
-  if (q)
-    s[0x29] = *q;
-  g = (float *)func_0009C7A0(obj, &D_001D3288, 0);
-  if (g)
-    f[0x2a] = *g - f[0x29];
-  q = func_0009C7A0(obj, &D_001D327C, 0);
-  if (q) {
-    s[0x20] = q[0];
-    s[0x21] = q[1];
-    s[0x22] = q[2];
+  radius = func_00131220(radius * stf[0x2d] * 2.0f) / stf[0x15];
+  func_0012ECA0(stf + 0x14, radius);
+  prop = func_0009C7A0(owner, &D_001D3294, 0);
+  if (prop)
+    st[0x29] = *prop;
+  fprop = (float *)func_0009C7A0(owner, &D_001D3288, 0);
+  if (fprop)
+    stf[0x2a] = *fprop - stf[0x29];
+  prop = func_0009C7A0(owner, &D_001D327C, 0);
+  if (prop) {
+    st[0x20] = prop[0];
+    st[0x21] = prop[1];
+    st[0x22] = prop[2];
   }
-  q = func_0009C7A0(obj, &D_001D3270, 0);
-  if (q)
-    func_0012E6D0(s + 0x23, q, s + 0x20);
-  g = (float *)func_0009C7A0(obj, &D_001D3264, 0);
-  if (g)
-    f[0x2c] = f[0x11] + *g;
+  prop = func_0009C7A0(owner, &D_001D3270, 0);
+  if (prop)
+    func_0012E6D0(st + 0x23, prop, st + 0x20);
+  fprop = (float *)func_0009C7A0(owner, &D_001D3264, 0);
+  if (fprop)
+    stf[0x2c] = stf[0x11] + *fprop;
   else
-    s[0x2c] = s[0x11];
-  g = (float *)func_0009C7A0(obj, &D_001D3258, 0);
-  if (g && *g != 0.0f)
-    *(char *)(s + 0x2f) = 1;
-  s[0x2e] = (int)func_0009C7A0(obj, &D_001D3248, 0);
-  s[0] = 1;
-  g = (float *)func_0009C7A0(obj, &D_001D323C, 0);
-  if (g) {
-    f[0x2b] = func_00131760() * *g;
-    s[0] = 0;
+    st[0x2c] = st[0x11];
+  fprop = (float *)func_0009C7A0(owner, &D_001D3258, 0);
+  if (fprop && *fprop != 0.0f)
+    *(char *)(st + 0x2f) = 1;
+  st[0x2e] = (int)func_0009C7A0(owner, &D_001D3248, 0);
+  st[0] = 1;
+  fprop = (float *)func_0009C7A0(owner, &D_001D323C, 0);
+  if (fprop) {
+    stf[0x2b] = func_00131760() * *fprop;
+    st[0] = 0;
   }
-  s[1] = 0;
-  q = func_0009C7A0(obj, &D_001D2E3C, 0);
-  if (q)
-    s[0x30] = func_00020F20(*q);
-  s[0x31] = 0xff;
+  st[1] = 0;
+  prop = func_0009C7A0(owner, &D_001D2E3C, 0);
+  if (prop)
+    st[0x30] = func_00020F20(*prop);
+  st[0x31] = 0xff;
 }
 void func_00021410(int param_1)
 {
