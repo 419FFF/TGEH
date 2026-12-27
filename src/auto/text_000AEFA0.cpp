@@ -440,7 +440,7 @@ void func_000AFB80(void)
 }
 
 extern "C" char *strcat(char *, const char *);
-extern "C" int func_00126330(char *);
+extern "C" int load_key_value_file(char *);
 extern S14 D_001D89B0;
 extern char D_001D89A8[], D_001D89A0[], D_001D8998[], D_001D8990[], D_001D8988[], D_001D8980[];
 extern "C" char *strcpy(char *, const char *);
@@ -458,7 +458,7 @@ void func_000AFB90(char *p)
   case 4: strcat(buf, "efgh"); break;
   }
   strcat(buf, "fghi");
-  func_00126330(buf);
+  load_key_value_file(buf);
 }
 void func_000AFD00(void) {
     int func_001266B0(...);

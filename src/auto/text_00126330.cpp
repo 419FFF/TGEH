@@ -10,7 +10,7 @@ extern "C" unsigned int __cdecl strlen(const char *);
 extern "C" char *__cdecl strcpy(char *, const char *);
 extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(strlen, strcpy, memcpy)
-int func_00126330(int name)
+int load_key_value_file(int name)
 {
     extern int D_00331540;
     typedef struct { int pad[3]; unsigned int count; char **keys; char **vals; char *keyData; char *valData; } Table;
