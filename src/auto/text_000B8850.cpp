@@ -151,8 +151,8 @@ void func_000B8C50(void)
 }
 
 #pragma optimize("y", on)
-void func_000B8C70(int p) { extern int D_00307DB4,D_00313F28; *(int *)(p+0x140)=0; *(int *)(p+0x130)=0; *(int *)(p+0x12c)=0; *(int *)(p+0x128)=0; *(int *)(p+0x144)=0; *(int *)(p+0x150)=D_00307DB4; *(int *)(p+0x148)=D_00307DB4; D_00313F28=0xbf800000; }
-extern int D_00307DB4, D_00313F28;
+void func_000B8C70(int p) { extern int g_game_time,D_00313F28; *(int *)(p+0x140)=0; *(int *)(p+0x130)=0; *(int *)(p+0x12c)=0; *(int *)(p+0x128)=0; *(int *)(p+0x144)=0; *(int *)(p+0x150)=g_game_time; *(int *)(p+0x148)=g_game_time; D_00313F28=0xbf800000; }
+extern int g_game_time, D_00313F28;
 extern int D_001D8F64,D_001D8F58,D_001D8FB8,D_001D8FD4,D_00314240,D_003142E0;
 extern int func_0009C590(...),func_000F9C00(...),func_00110330(...),func_00102E80(...),func_000400C0(...),func_000687F0(...),func_00116FB0(...),func_001007B0(...);
 void func_000B8CC0(void) {

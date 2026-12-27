@@ -10,7 +10,7 @@
 #define COPY(d, s) ((d).x = (s).x, (d).y = (s).y, (d).z = (s).z)
     extern int D_002EEC00, D_002EECA0, D_00307DF8, D_002EEA94, D_001E3A90, D_00307DD8, D_00313B54, D_00313B60;
     extern int D_00313AF8, D_00313AD0, D_00313B34, D_00313A88, D_00313A68;
-    extern float D_001E461C, D_00307DB4;
+    extern float D_001E461C, g_game_time;
 #ifndef D_00307D08
     extern WalkPad *D_00307D08;
 #endif
@@ -511,9 +511,9 @@
         }
         for (unsigned int i = 0; i < D_00307D08->count; i++) {
             if (VALUE(i) != 0.0f)
-                self->idleTime = D_00307DB4;
+                self->idleTime = g_game_time;
         }
-        if (self->idleTime + 5.0f < D_00307DB4 && (query.flags & 2) && !self->carrying)
+        if (self->idleTime + 5.0f < g_game_time && (query.flags & 2) && !self->carrying)
             self->state = 0x14;
         Input input;
         if (PRESSED(D_00313A68) && (query.flags & 0x102) && !(query.flags & 0x10) && !(query.flags & 0x200)) {

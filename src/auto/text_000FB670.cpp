@@ -19,7 +19,7 @@ static inline void set_float_pair(float first, float second)
 unsigned char func_000FB670(unsigned int a, int **p)
 {
   extern int *D_00307DF8;
-  extern float D_00307DB4;
+  extern float g_game_time;
   extern float D_001E3A48;
   int func_0009DAC0(...);
   int *func_000F8F40(...);
@@ -34,7 +34,7 @@ unsigned char func_000FB670(unsigned int a, int **p)
   int child = p[2][11];
   if (p[0] == D_00307DF8)
   {
-    D_001E3A48 = D_00307DB4;
+    D_001E3A48 = g_game_time;
   }
   int *r = func_000F8F40(func_0009DAC0(p[2]));
   func_00110060(child, local);

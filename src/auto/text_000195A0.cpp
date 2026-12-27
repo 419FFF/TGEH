@@ -5,7 +5,7 @@
 void _func_000195A0(int param_1)
 {
     extern int D_003080FC, D_00307DF8, D_00307DD8;
-    extern float D_00307DB4, D_001E461C, float_0_0;
+    extern float g_game_time, D_001E461C, float_0_0;
     void func_001100A0(int, float **);
     void func_00110060(int, float *);
     void func_0010FF70(int, float *);
@@ -69,7 +69,7 @@ void _func_000195A0(int param_1)
         }
     }
 
-    float t = (D_00307DB4 - s->start) / s->duration;
+    float t = (g_game_time - s->start) / s->duration;
     if (t > 1.0f)
         t = 1.0f;
     float sway = 0.0f;
@@ -94,81 +94,81 @@ void _func_000195A0(int param_1)
     switch (s->state) {
     case 0:
         s->duration = s->swayTime;
-        s->start = D_00307DB4;
+        s->start = g_game_time;
         s->state = 1;
         break;
     case 1:
-        if (s->duration + s->start < D_00307DB4) {
+        if (s->duration + s->start < g_game_time) {
             s->duration = s->swayTime * 2.0f;
-            s->start = D_00307DB4;
+            s->start = g_game_time;
             s->state = 2;
         }
         sway = (1.0f - func_00131250(t * 3.14159265f)) * 0.5f;
         break;
     case 2:
-        if (s->duration + s->start < D_00307DB4) {
+        if (s->duration + s->start < g_game_time) {
             if (s->twistTime == float_0_0) {
                 s->state = 4;
                 s->duration = s->swayTime;
-                s->start = D_00307DB4;
+                s->start = g_game_time;
             } else {
                 s->state = 3;
                 s->duration = s->swayTime * 2.0f;
-                s->start = D_00307DB4;
+                s->start = g_game_time;
             }
         }
         sway = func_00131250(t * 3.14159265f);
         break;
     case 3:
-        if (s->duration + s->start < D_00307DB4) {
+        if (s->duration + s->start < g_game_time) {
             s->duration = s->twistTime;
-            s->start = D_00307DB4;
+            s->start = g_game_time;
             s->state = 5;
         }
         sway = (func_00131250(t * 3.14159265f) + 1.0f) * -0.5f;
         break;
     case 4:
-        if (s->duration + s->start < D_00307DB4) {
+        if (s->duration + s->start < g_game_time) {
             s->state = 2;
             s->duration = s->swayTime;
-            s->start = D_00307DB4;
+            s->start = g_game_time;
         }
         sway = -func_00131250(t * 3.14159265f);
         break;
     case 5:
-        if (s->duration + s->start < D_00307DB4) {
+        if (s->duration + s->start < g_game_time) {
             s->duration = s->twistTime * 2.0f;
-            s->start = D_00307DB4;
+            s->start = g_game_time;
             s->state = 6;
         }
         twist = (1.0f - func_00131250(t * 3.14159265f)) * 0.5f;
         break;
     case 6:
-        if (s->duration + s->start < D_00307DB4) {
+        if (s->duration + s->start < g_game_time) {
             if (s->swayTime == float_0_0) {
                 s->duration = s->twistTime * 2.0f;
-                s->start = D_00307DB4;
+                s->start = g_game_time;
                 s->state = 8;
             } else {
                 s->duration = s->twistTime;
-                s->start = D_00307DB4;
+                s->start = g_game_time;
                 s->state = 7;
             }
         }
         twist = func_00131250(t * 3.14159265f);
         break;
     case 7:
-        if (s->duration + s->start < D_00307DB4) {
+        if (s->duration + s->start < g_game_time) {
             s->duration = s->swayTime;
-            s->start = D_00307DB4;
+            s->start = g_game_time;
             s->state = 1;
         }
         twist = (func_00131250(t * 3.14159265f) + 1.0f) * -0.5f;
         break;
     case 8:
-        if (s->duration + s->start < D_00307DB4) {
+        if (s->duration + s->start < g_game_time) {
             s->duration = s->twistTime * 2.0f;
-            s->start = D_00307DB4;
+            s->start = g_game_time;
             s->state = 6;
         }
         twist = -func_00131250(t * 3.14159265f);

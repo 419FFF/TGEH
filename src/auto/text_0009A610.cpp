@@ -207,7 +207,7 @@ void func_0009A9C0(void)
   extern bool D_00308150, D_00308151, D_00308152;
   extern char D_001D3758, D_001D37EC, D_001D72D8;
   extern unsigned int D_00307DC8, D_001E4618;
-  extern float D_001D27B0, D_001D290C, D_00307DB4;
+  extern float D_001D27B0, D_001D290C, g_game_time;
   int func_000ECF20(...);
   int func_000679B0(...);
   bool func_00061610(...);
@@ -292,7 +292,7 @@ void func_0009A9C0(void)
     func_000A3F30();
     func_0008D340();
     D_00307DC8 = D_00307DC8 + 1;
-    D_00307DB4 = (float)D_00307DC8 / (float)D_001E4618;
+    g_game_time = (float)D_00307DC8 / (float)D_001E4618;
     D_00307CC0 = **(int **)(*(int *)(g_player + 0x2c) + 0x2c);
   }
   if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313B40 * 0x18) != 0) {

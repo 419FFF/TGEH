@@ -4,7 +4,7 @@
 void func_000C2C20(void)
 {
     extern int D_00314EDC, D_00314EC0;
-    extern float D_00314EF0, D_00307DB4, D_001D54D8, D_001D54D4, D_001D2800;
+    extern float D_00314EF0, g_game_time, D_001D54D8, D_001D54D4, D_001D2800;
     int func_001383B0(...);
     int func_00133F30(...);
     int func_0011E4A0(float, float, float, float, float *, float *, int, float);
@@ -13,7 +13,7 @@ void func_000C2C20(void)
     float a, b;
 
     if (D_00314EDC == 0) return;
-    if (D_00314EF0 < D_00307DB4) return;
+    if (D_00314EF0 < g_game_time) return;
     switch (D_00314EDC) {
     case 1:
         B[0] = 0.0f; A[0] = 0.5f; A[1] = 0.5f;

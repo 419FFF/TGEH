@@ -62,7 +62,7 @@ extern float D_003142A0[], D_00313F30[], D_00314130[];
 extern float D_00314060[][16], D_00313F90[][16], D_00314180[][16];
 extern int D_003142F0, D_003142F8, D_0031428C, D_00314290, D_00314294;
 extern char D_003142E8;
-extern float D_00313F70[3], D_00313F80, D_00313F28, D_00307DB4;
+extern float D_00313F70[3], D_00313F80, D_00313F28, g_game_time;
 extern int D_003142E0, D_00314050, D_00313F24, D_0031429C, D_00313F20, D_00314174;
 extern int g_player;
 extern float D_00314054, D_00314170, D_00314058, D_00314298, D_002EEE40;
@@ -379,8 +379,8 @@ void func_000B9690(void)
     totem->unk12c = 0;
     totem->unk128 = 0;
     totem->state = 0;
-    totem->stateTime = D_00307DB4;
-    totem->startTime = D_00307DB4;
+    totem->stateTime = g_game_time;
+    totem->startTime = g_game_time;
     D_00313F28 = -1.0f;
   }
   room->totems[0].state = 8;
@@ -391,7 +391,7 @@ void func_000B9690(void)
   room->unk2801 = 0;
   room->unk2800 = 0;
   room->current = 0;
-  room->unk27b4 = D_00307DB4;
+  room->unk27b4 = g_game_time;
   room->paused = 0;
 
   D_00314050 = func_00103210(D_001D90B0);

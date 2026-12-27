@@ -63,7 +63,7 @@ void func_00109670(undefined4 param_1, undefined4 param_2)
   extern undefined4 D_003252B8;
   extern undefined4 D_003252B4;
   extern undefined4 D_001E3A48;
-  extern undefined4 D_00307DB4;
+  extern undefined4 g_game_time;
   int iVar1;
   
   iVar1 = func_0013F2E9(param_1,((undefined *)&D_001D4D38));
@@ -72,7 +72,7 @@ void func_00109670(undefined4 param_1, undefined4 param_2)
   }
   D_003252B8 = 0x3f800000;
   D_003252B4 = param_2;
-  D_001E3A48 = D_00307DB4;
+  D_001E3A48 = g_game_time;
   return;
 }
 
@@ -85,7 +85,7 @@ void func_001096B0(undefined4 param_1, undefined4 param_2)
   extern undefined4 D_003252B8;
   extern undefined4 D_003252B4;
   extern undefined4 D_001E3A48;
-  extern undefined4 D_00307DB4;
+  extern undefined4 g_game_time;
   int iVar1;
   
   iVar1 = func_0013F2E9(param_1,((undefined *)&D_001D4D38));
@@ -94,7 +94,7 @@ void func_001096B0(undefined4 param_1, undefined4 param_2)
   }
   D_003252B8 = 0xbf800000;
   D_003252B4 = param_2;
-  D_001E3A48 = D_00307DB4;
+  D_001E3A48 = g_game_time;
   return;
 }
 #pragma optimize("", on)

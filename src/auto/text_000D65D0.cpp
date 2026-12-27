@@ -48,7 +48,7 @@ void func_000D65D0(void)
   extern Piece D_0031BCC0[3][2][7], D_0031D460[3][3], D_0031D980[20];
   extern char D_0031D96F[4];
   extern unsigned char D_0031BCB0[3];
-  extern int D_0031B8A0, D_0031B864, D_00307DB4, g_player, D_002EECA0, D_0031BB30;
+  extern int D_0031B8A0, D_0031B864, g_game_time, g_player, D_002EECA0, D_0031BB30;
   extern char D_0031B870;
   int func_00136450(...), func_0010F8A0(...), func_0011BE30(...), func_0009C590(...), func_0009D280(...);
   void func_00110060(int, void *);
@@ -152,7 +152,7 @@ void func_000D65D0(void)
   func_000D5FF0();
   D_0031E4C0 = *(int *)object_get_property(D_0031BA60, &D_001DAEA0, 0);
   D_0031E4C4 = *(int *)object_get_property(D_0031BA60, &D_001DAE8C, 0);
-  D_0031E4E4 = D_00307DB4;
+  D_0031E4E4 = g_game_time;
   D_0031E4C8 = 0.0f;
   func_0002D7B0(g_player, 1);
   D_002EECA0 = 0x12;
@@ -339,12 +339,12 @@ extern undefined4 D_0031B9B0;
 extern undefined4 D_0031B900;
 extern undefined D_001D2968;
 extern undefined4 D_0031B860;
-extern int D_00307DB4;
+extern int g_game_time;
 #define D_0031B9B0 (*(int *)&D_0031B9B0)
 #define D_0031B900 (*(int *)&D_0031B900)
 #define D_001D2968 (*(char *)&D_001D2968)
 #define D_0031B860 (*(char *)&D_0031B860)
-#define D_00307DB4 (*(float *)&D_00307DB4)
+#define g_game_time (*(float *)&g_game_time)
 
 #pragma optimize("y", on)
 
@@ -400,7 +400,7 @@ void func_000D6E80()
         func_000B6BE0();
         return;
     case 0x14:
-        D_0031E4E8 = D_00307DB4;
+        D_0031E4E8 = g_game_time;
         D_0031B9B0 = 0x15;
         func_00103990(func_001031C0(D_0031B9D0, &D_001DB01C), 1);
         break;
@@ -423,25 +423,25 @@ void func_000D6E80()
             if (selection == 3) {
                 D_0031B9B0 = 0x16;
                 D_0031B900 = 0x1c;
-                D_0031E4EC = D_00307DB4;
+                D_0031E4EC = g_game_time;
             }
         }
         if (func_000D5C00(count)) {
             D_0031B9B0 = 0x18;
-            D_0031E4F0 = D_00307DB4;
+            D_0031E4F0 = g_game_time;
             func_000ECB20(0, 50.0f, 5.0f);
             func_00103990(func_001031C0(D_0031B9D0, &D_001DAFEC), 0);
         }
         break;
     case 0x16:
         func_000D6C00();
-        if (D_00307DB4 - D_0031E4EC >= 0.5f) {
+        if (g_game_time - D_0031E4EC >= 0.5f) {
             func_00103990(func_001031C0(D_0031B9D0, &D_001DAFD0), 0);
-            D_0031E4EC = D_00307DB4;
+            D_0031E4EC = g_game_time;
         }
         break;
     case 0x18:
-        if (D_00307DB4 - D_0031E4F0 < 5.0f) {
+        if (g_game_time - D_0031E4F0 < 5.0f) {
             if (!D_0031E500) {
                 __declspec(align(16)) float matrix[16];
                 struct __declspec(align(16)) Vector4 { float x, y, z, w; } rect;
@@ -579,4 +579,4 @@ char func_000D7500(int param_1)
 #undef D_0031B900
 #undef D_001D2968
 #undef D_0031B860
-#undef D_00307DB4
+#undef g_game_time

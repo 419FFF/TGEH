@@ -562112,6 +562112,7 @@
   "D_00307BC8": "trail_sentinel",
   "D_00307BE4": "trail_head",
   "D_00307D18": "g_string_pool",
+  "D_00307DB4": "g_game_time",
   "D_00307DF8": "g_player",
   "D_00313918": "g_exitPromptKind",
   "D_0031FCB8": "g_waterPipes",

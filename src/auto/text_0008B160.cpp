@@ -137,16 +137,16 @@ void func_0008B450(undefined4 param_1)
 {
   int func_0011DED0(...);
   extern undefined4 D_002FE010;
-  extern undefined4 D_00307DB4;
+  extern undefined4 g_game_time;
   func_0011DED0(param_1);
-  D_002FE010 = D_00307DB4;
+  D_002FE010 = g_game_time;
   return;
 }
 
 #pragma optimize("y", on)
 void func_0008B470(int param_1, int param_2)
 {
-  extern float D_002FE010, D_00307DB4;
+  extern float D_002FE010, g_game_time;
   extern int g_player;
   int func_0011DED0(...);
   int func_00115100(...);
@@ -156,9 +156,9 @@ void func_0008B470(int param_1, int param_2)
   int func_0010FF70(...);
   __declspec(align(16)) float mat[16];
 
-  if (D_002FE010 + 3.5f <= D_00307DB4) {
+  if (D_002FE010 + 3.5f <= g_game_time) {
     func_0011DED0(param_1);
-    D_002FE010 = D_00307DB4;
+    D_002FE010 = g_game_time;
   }
   func_00115170(*(int *)(g_player + 0x98), func_00115100(*(int *)(g_player + 0x98), D_001D29E4), mat);
   switch (**(int **)(g_player + 0x110)) {

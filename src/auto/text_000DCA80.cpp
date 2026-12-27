@@ -32,7 +32,7 @@ void func_000DCA80(unsigned int *dst, unsigned int *src)
 
 void func_000DCAE0(void)
 {
-  extern int D_0031EA8C,D_00307DB4,D_0031EA94,D_0031E9D0;
+  extern int D_0031EA8C,g_game_time,D_0031EA94,D_0031E9D0;
   extern unsigned char D_0031EA90;
   extern char D_001DB5F4;
   void func_000ECB60(void);
@@ -41,7 +41,7 @@ void func_000DCAE0(void)
   void func_00110330(int, unsigned char);
   if(D_0031EA8C){
     D_0031EA90=0;
-    D_0031EA94=D_00307DB4;
+    D_0031EA94=g_game_time;
     func_000ECB60();
     sound_play(func_00103210(&D_001DB5F4), 0);
   }

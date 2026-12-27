@@ -14,7 +14,7 @@ extern "C" unsigned int __cdecl _rotl(unsigned int, int);
 
 void _func_000452F0(void)
 {
-    extern int g_player; extern float D_00307DB4;
+    extern int g_player; extern float g_game_time;
     int func_00102E80(...); int func_00044E50(...); int func_001100A0(...); float func_0012E870(...);
     int vec3_sub(...); char func_00112BF0(...); int func_001096F0(...); int func_00044C90(...);
     int func_000400C0(...); int func_00109670(...);
@@ -26,7 +26,7 @@ void _func_000452F0(void)
     unsigned int i;
     int mtx;
     if (*s == 0x47) {
-        if (*(float*)((char*)s + 0x334) < D_00307DB4) {
+        if (*(float*)((char*)s + 0x334) < g_game_time) {
             func_00102E80(*(int*)((char*)s + 0x320));
             func_00044E50();
             return;

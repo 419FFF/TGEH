@@ -34,7 +34,7 @@ void func_0009B5C0(int param_1)
   static int D_00307D10, D_00307D14, D_003080B0;
   extern int D_00307CFC;
   extern unsigned int D_001E4618, D_00307D64, D_001E46B4, D_003104B4;
-  extern float D_00307DB0, D_00307DF4, D_00307DB4, D_00307DBC, D_00307E00;
+  extern float D_00307DB0, D_00307DF4, g_game_time, D_00307DBC, D_00307E00;
   static float D_00307DFC;
   extern char D_002ED358[], D_00307CF8, D_00307CC8, D_00313B75;
   extern unsigned char D_00311513;
@@ -172,7 +172,7 @@ void func_0009B5C0(int param_1)
   func_0011FDF0((float)D_00307D64);
   func_0011FE30(D_00307D64);
   func_0011FE60(0);
-  D_00307DB4 = 0;
+  g_game_time = 0;
   D_00307DC8 = 0;
   D_00307DBC = 0;
   D_00307CF8 = 0;

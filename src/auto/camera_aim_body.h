@@ -4,7 +4,7 @@
     extern unsigned int D_001E4618;
     extern unsigned char D_002EB02D, D_001E4630, D_002EF4AC;
     extern float D_002EF4B0[3], D_003115AC, D_00311534, D_003115D0, D_00311544;
-    extern float D_003115DC, D_001E4638, D_001E4634, D_003115CC, D_0031154C, D_00307DB4;
+    extern float D_003115DC, D_001E4638, D_001E4634, D_003115CC, D_0031154C, g_game_time;
     extern CamTrack_000A0780 *D_00307D08;
     extern int D_00313B4C;
     extern unsigned char func_0009F820();
@@ -466,7 +466,7 @@
         D_00311530 = 0;
         func_0009F990();
     }
-    if (D_0031154C < D_00307DB4)
+    if (D_0031154C < g_game_time)
         D_00311548 = 0;
 #undef origin
 #undef direction

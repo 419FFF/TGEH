@@ -100,7 +100,7 @@ void func_000D3A60(void)
   extern int D_0031B7DC, D_0031B7D8, D_0031B7C4, D_0031ADDC, D_0031ADD8, D_0031ADE4, D_0031ADE0;
   extern char D_0031ADB8, D_0031AD9C, D_0031ACA0;
   extern unsigned char D_0031151E;
-  extern int D_0031B864, D_00307DB4, D_00307DF8, D_002EECA0, D_0031B844, D_0031B900;
+  extern int D_0031B864, g_game_time, D_00307DF8, D_002EECA0, D_0031B844, D_0031B900;
   extern float D_001E52E4, D_001E52E8;
   extern Peg_000D3A60 D_0031AF10[16];
   extern Shoe_000D3A60 D_0031B3C0[16];
@@ -221,7 +221,7 @@ void func_000D3A60(void)
   D_0031B7E8 = func_0009C590("magnetroom.edgar");
   func_00110060(*(int *)(D_0031B7E8 + 0x2c), D_0031B7F0);
   D_0031ACA4 = *func_0009C7A0(D_0031ACB4, "GameDurationSecs", 0);
-  D_0031ACA8 = D_00307DB4;
+  D_0031ACA8 = g_game_time;
   D_0031B7CC = *func_0009C7A0(D_0031ACB4, "HorseshoeAccel", 0);
   func_000A29C0(1);
   func_000A2810();

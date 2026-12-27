@@ -108,7 +108,7 @@ extern "C" int func_00103210(void *);
 extern int D_00307CFC;
 extern char D_001D44E0;
 extern char D_001D44D4;
-extern float D_00307DB4;
+extern float g_game_time;
 extern float D_001D31C8;
 void func_000399F0(int param_1, int param_2)
 {
@@ -122,7 +122,7 @@ void func_000399F0(int param_1, int param_2)
     anim_play(param_1 + 100, 2, p[0], p[1], p[2], 0x3e4ccccd);
   }
   *(int *)(param_2 + 0x310) = 0;
-  *(float *)(param_2 + 0x31c) = D_00307DB4 + D_001D31C8;
+  *(float *)(param_2 + 0x31c) = g_game_time + D_001D31C8;
   sound_play(func_00103210(&D_001D44D4), 0);
 }
 
@@ -132,7 +132,7 @@ void _func_00039AA0(int a, int *p)
     struct Mat { int m[16]; };
     extern int *D_00307D08;
     extern int D_00313B34, D_00313AD0, D_00313AF8, D_00313A88;
-    extern float D_00307DB4, D_002EE848, D_002EE850;
+    extern float g_game_time, D_002EE848, D_002EE850;
     extern int D_003080B8[16], D_003080FC, D_00307DD8;
     extern int _func_000BECD0(void);
     extern float _func_0012E910(float *);
@@ -154,7 +154,7 @@ void _func_00039AA0(int a, int *p)
         *(Vec2 *)(p + 0xc5) = v;
         p[0xc4]++;
     }
-    if (((float *)p)[199] < D_00307DB4 || p[0xc4] > 10) {
+    if (((float *)p)[199] < g_game_time || p[0xc4] > 10) {
         p[0] = 2;
         p[0x27] = 0;
         *((char *)p + 0x1a1) = 0;

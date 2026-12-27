@@ -1,5 +1,5 @@
 /* The body of func_0002AE60 while it is worked on. */
-    extern float D_001E461C, D_00307DB4, D_002ED3F8, D_002ED3FC, D_002ED400, D_002ED404;
+    extern float D_001E461C, g_game_time, D_002ED3F8, D_002ED3FC, D_002ED400, D_002ED404;
     extern int D_00313B54, D_003251B8, D_00325200, D_00325150;
 #define PLAYER (*(SwingObject **)&g_player)
 #define HIT (*(SwingObject **)&D_003080FC)
@@ -207,10 +207,10 @@
         func_0009D3E0(object);
         return;
     case 2:
-        if (self->dieTime < D_00307DB4) {
+        if (self->dieTime < g_game_time) {
             func_00029CB0(object);
         } else {
-            float alpha = (self->dieTime - D_00307DB4) * 4.0f;
+            float alpha = (self->dieTime - g_game_time) * 4.0f;
             if (alpha < 1.0f)
                 func_00088A50(self->anims[self->anim].node, alpha, 1);
         }
@@ -221,7 +221,7 @@
                 func_00029CB0(object);
             } else {
                 self->dying = 2;
-                self->dieTime = D_00307DB4 + 1.0f;
+                self->dieTime = g_game_time + 1.0f;
             }
         } else if (self->fade) {
             float alpha = (24.0f - func_000A2310(self->anims[self->anim].anim)) * 0.16666667f;

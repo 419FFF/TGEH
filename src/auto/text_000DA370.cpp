@@ -24,7 +24,7 @@ void func_000DA370(void)
 {
   extern int D_00307D08, D_00313B34, D_00313AD0;
   extern char *D_0031E514;
-  extern float D_00307DB4, float_0_0, D_001D6744, D_001D2BB4, D_001D28C0;
+  extern float g_game_time, float_0_0, D_001D6744, D_001D2BB4, D_001D28C0;
   float func_00131610(float, float);
   float func_000DA320(float, float);
   S_000DA370 *p = (S_000DA370 *)(D_0031E514 + 0x910);
@@ -38,7 +38,7 @@ void func_000DA370(void)
   int i;
   values.a = func_00131610(p->x10, p->x14);
   float c = func_000DA320(values.a, func_00131610(values.u1, values.u2));
-  float dt = D_00307DB4 - p->t18;
+  float dt = g_game_time - p->t18;
   if (dt > float_0_0) {
     values.r = c / dt;
   }
@@ -54,7 +54,7 @@ void func_000DA370(void)
   values.s = values.s * D_001D6744;
   p->x10 = values.u1;
   p->x14 = values.u2;
-  int now = *(int *)&D_00307DB4;
+  int now = *(int *)&g_game_time;
   p->f4 = values.s;
   float scaled = values.s * D_001D2BB4;
   *(int *)&p->t18 = now;
@@ -152,7 +152,7 @@ selected:
 void func_000DA6A0(void)
 {
   extern char *D_0031E514;
-  extern float D_00307DB4, D_001D27FC, float_0_0, D_001D4DFC;
+  extern float g_game_time, D_001D27FC, float_0_0, D_001D4DFC;
   extern char D_001DB3D0, D_0031E530;
   int func_000A27E0(float); int func_000B55C0(float); int func_001031C0(...); int func_00103990(...);
   int func_0012F120(...); int func_0012FE20(void *, int, int, float); int func_0012F5B0(...);
@@ -165,7 +165,7 @@ void func_000DA6A0(void)
   __declspec(align(16)) float r[4][4];
 
   if (!(*(float *)(p + 0xbf0) >= *(float *)(p + 8))) {
-    f = *(float *)(p + 0xc) - (D_00307DB4 - *(float *)(p + 0xbf8));
+    f = *(float *)(p + 0xc) - (g_game_time - *(float *)(p + 0xbf8));
     func_000A27E0(D_001D27FC - (f / *(float *)(p + 0xc)) * D_001D27FC);
     func_000B55C0(f);
     if (f < float_0_0) {

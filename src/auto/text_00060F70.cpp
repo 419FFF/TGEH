@@ -79,7 +79,7 @@ void func_00061130(void)
 {
   extern float D_002EF000;
   extern float D_002EF004;
-  extern float D_00307DB4;
+  extern float g_game_time;
   extern float D_002EF010;
   extern float D_002EF014;
   extern float D_002EF018;
@@ -116,7 +116,7 @@ void func_00061130(void)
   Vec60 b;
   Vec60 c;
   __declspec(align(16)) float m[16];
-  if (D_002EF004 + D_002EF000 < D_00307DB4 && D_002EEF80 > 1)
+  if (D_002EF004 + D_002EF000 < g_game_time && D_002EEF80 > 1)
   {
     unsigned int i;
     D_002EEF80--;
@@ -145,7 +145,7 @@ void func_00061130(void)
     b.y += *((float *) (D_002EF00C + 0x34)) * 0.5f;
     b.w = 1.0f;
     func_0012F7A0(&b, p);
-    float f = (D_00307DB4 - D_002EF010) / D_002EF014;
+    float f = (g_game_time - D_002EF010) / D_002EF014;
     if (f > 1.0f)
       f = 1.0f;
     float s = func_00131230(f * 1.5707964f - 1.5707964f);
@@ -155,11 +155,11 @@ void func_00061130(void)
     func_0012E590(&a, &b);
   }
   if (func_000B56A0())
-    D_002EF000 = D_00307DB4 - D_002EF004 - 0.04f;
+    D_002EF000 = g_game_time - D_002EF004 - 0.04f;
   if (D_002EF004 == 0.0f)
     t = 0.0f;
   else
-    t = (D_00307DB4 - D_002EF000) / D_002EF004 * (float) (unsigned int) (*((int *) (D_002EEFF8[0].a + 4)) - 1);
+    t = (g_game_time - D_002EF000) / D_002EF004 * (float) (unsigned int) (*((int *) (D_002EEFF8[0].a + 4)) - 1);
   func_0011F270(D_002EEFF8[0].a + 4, t, &c, 0);
   c.w = 1.0f;
   func_00110060(*((int *) (D_002EEFFC + 0x2c)), m);
@@ -180,7 +180,7 @@ void func_00061130(void)
   }
   else
   {
-    t = (D_00307DB4 - D_002EF020) / D_002EF024;
+    t = (g_game_time - D_002EF020) / D_002EF024;
     if (t < 0.0f)
       t = 0.0f;
     else if (t > 1.0f)

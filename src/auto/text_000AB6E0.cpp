@@ -123,7 +123,7 @@ void func_000ABC40(void)
   int func_0012E650(...);
   int func_0012E590(...);
   int func_001105E0(...);
-  extern float D_00313498, D_00307DB4;
+  extern float D_00313498, g_game_time;
   extern char D_003137D0, D_003137F8;
   extern unsigned char D_003137C4[4];
   extern int *D_003135A0[];
@@ -137,7 +137,7 @@ void func_000ABC40(void)
 
   if (D_003137D0 == -1) return;
   func_0012F120(rot);
-  t = 1.0f - (D_00313498 - D_00307DB4);
+  t = 1.0f - (D_00313498 - g_game_time);
   if (t > 1.0f) t = 1.0f;
   if (D_003137F8) t = 1.0f;
   t *= 1.57079637f;
@@ -180,13 +180,13 @@ void func_000ABC40(void)
     func_001105E0(obj, m, 0);
     func_0012F730(&D_003135A0[D_003137C4[i]][2], obj, m);
   }
-  if (D_00307DB4 > D_00313498) D_003137D0 = -1;
+  if (g_game_time > D_00313498) D_003137D0 = -1;
 }
 #pragma optimize("", on)
 char __cdecl _func_000ABE30(int param_1)
 {
   extern signed char _D_003137D0;
-  extern float _D_00307DB4;
+  extern float g_game_time;
   extern float _D_001D27B0;
   extern float _D_00313498;
   extern unsigned char _D_003137C4[];
@@ -201,7 +201,7 @@ char __cdecl _func_000ABE30(int param_1)
   {
     return 0;
   }
-  _D_00313498 = _D_001D27B0 + _D_00307DB4;
+  _D_00313498 = _D_001D27B0 + g_game_time;
   _D_003137D0 = (signed char) param_1;
   for (i = 0, out = _D_003137C4; i < 8; i++)
   {

@@ -466,7 +466,7 @@ extern float D_001D2B64;
 extern float float_0_0;
 extern float D_001D27B0;
 extern float D_001D290C;
-extern int D_00307DB4;
+extern int g_game_time;
 /* The path a state follows (its +0x134). The original works on it through a pointer of its own: stores through
    it aren't reordered with the state's. */
 struct Path_2FAB0 {
@@ -483,7 +483,7 @@ static inline void set_mode_2FAB0(Path_2FAB0 *path, int mode) {
  path->unk3C=0;
  path->mode=mode;
  path->lastMode=mode;
- path->time=D_00307DB4;
+ path->time=g_game_time;
 }
 /* The frames an animation plays, at which speed. */
 struct AnimRange_2FAB0 { unsigned int start, end; int speed; };

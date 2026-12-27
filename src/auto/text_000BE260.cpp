@@ -217,7 +217,7 @@ void func_000BEB80(int param_1)
 #pragma optimize("y", on)
 void __cdecl _func_000BEC50(void) { extern char *_D_00314D98[]; extern float _D_00314DC0[]; extern void __cdecl _func_00088A50(char *,float,int); int i; for (i = 0; i < 8; i++) { char *p = _D_00314D98[i]; if (p) { double d = _D_00314DC0[i] - 0.08f; float f = (float)d; _D_00314DC0[i] = (float)d; if (f > 0.0f) { _func_00088A50(p, f, 1); } else { _func_00088A50(p, 1.0f, 1); *(unsigned short *)(_D_00314D98[i] + 0x20) |= 1; _D_00314D98[i] = 0; } } } }
 
-extern float D_00307DB4, D_00314DE4, D_001D28E0, D_001D28C0;
+extern float g_game_time, D_00314DE4, D_001D28E0, D_001D28C0;
 extern int g_player, D_00314D90;
 extern char D_001D29E4[];
 extern void __cdecl _func_0009D280(int);
@@ -238,7 +238,7 @@ void __cdecl _func_000BECD0(void)
   int i;
   int *s;
   int r;
-  if (D_00307DB4 < D_00314DE4)
+  if (g_game_time < D_00314DE4)
     return;
   for (i = 0; i < 14; i++) {
     s = (int *)(list[i + 1] + 0x110);
@@ -260,7 +260,7 @@ void __cdecl _func_000BECD0(void)
       _func_001105E0(*(int *)(list[i + 1] + 0x2c), m, 0);
       _func_00110000(*(int *)(list[i + 1] + 0x2c));
       *s = 0xb;
-      D_00314DE4 = _func_00131760() * D_001D28C0 + D_00307DB4;
+      D_00314DE4 = _func_00131760() * D_001D28C0 + g_game_time;
       return;
     }
   }

@@ -50,7 +50,7 @@ void _func_00027E00(void* arg)
 {
     struct Vec3 { float x, y, z; };
     struct Vec4 { float x, y, z, w; };
-    extern char *g_player; extern float _D_001E461C, _D_00307DB4;
+    extern char *g_player; extern float _D_001E461C, g_game_time;
     extern float *_D_002ED388; extern int _D_001D37EC; extern Slot _D_002ED358[7];
     extern float *_D_002ED37C[]; extern char *_D_00324AFC; extern int _D_00325164; extern int _D_00313B54; extern float _D_002ED3E0[];
     void _func_001100A0(void*, void*); float _func_0012E870(void*, void*); float _func_0012EE40(void*, void*, void*);
@@ -151,7 +151,7 @@ void _func_00027E00(void* arg)
             return;
         }
         if (p[0x13] != 0x34) return;
-        if (!(_D_00307DB4 > *(float*)(p + 0x138))) return;
+        if (!(g_game_time > *(float*)(p + 0x138))) return;
         if (*(char**)(p + 0x15c) == 0) {
             int n;
             for (n = 0; n != 7; n++) {
@@ -164,7 +164,7 @@ void _func_00027E00(void* arg)
             if (*(char**)(p + 0x15c)) _func_00099E70(*(char**)(p + 0x15c), 1, 1);
             return;
         }
-        if (*(float*)(p + 0x138) + 1.0f < _D_00307DB4) {
+        if (*(float*)(p + 0x138) + 1.0f < g_game_time) {
             int n;
             for (n = 0; n != 7; n++)
                 if (*(Slot**)(p + 0x15c) == &_D_002ED358[n]) _D_002ED358[n].used = 0;
@@ -363,7 +363,7 @@ void func_00028B40(int param_1)
   extern unsigned char _D_0031151C, D_0031151D;
   extern int D_003104B4;
   extern int D_0030C630[];
-  extern float D_00307DB4;
+  extern float g_game_time;
   float _func_00131760(void);
   void _func_0005C5E0(void *);
   void _func_00110060(void *, void *);
@@ -380,7 +380,7 @@ void func_00028B40(int param_1)
   if (_func_00131760() >= limit)
     return;
   n = D_003104B4;
-  best = D_00307DB4 + 100.0f;
+  best = g_game_time + 100.0f;
   found = 0;
   for (i = 0; i < n; i++) {
     e = (Ent *)D_0030C630[i];
@@ -402,7 +402,7 @@ void func_00028B40(int param_1)
   }
   _func_0009D280(e);
   e->state = 7;
-  e->time = D_00307DB4 + 10.0f;
+  e->time = g_game_time + 10.0f;
   _func_00110060(*(char **)(param_1 + 0x2c), m);
   m[13] += 100.0f;
   e->f110 = _func_000F8F40(**(void ***)(*(char **)(param_1 + 0x2c) + 0x2c));

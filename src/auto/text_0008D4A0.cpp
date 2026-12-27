@@ -38,7 +38,7 @@ void func_0008D4F0(void)
 void func_0008D540(void)
 {
   extern char D_002FE120[];
-  extern float D_00307DB4, D_001D5444, D_001D6138;
+  extern float g_game_time, D_001D5444, D_001D6138;
   extern int D_002EED14;
   int func_00131310(void);
   unsigned int off;
@@ -46,7 +46,7 @@ void func_0008D540(void)
   for (off = 0; off < 0x4800; off += 0x600) {
     S_002FE120 *e = (S_002FE120 *)(D_002FE120 + off);
     if (e->active) {
-      unsigned int v = (unsigned int)((D_00307DB4 - e->t) * D_001D5444);
+      unsigned int v = (unsigned int)((g_game_time - e->t) * D_001D5444);
       e->t = (float)v * D_001D6138 + e->t;
       if (D_002EED14) v = 1;
       for (j = 0; j < 100; j++) {
@@ -67,7 +67,7 @@ int _func_0008D630(int a, int *v, float lo, float hi)
 {
     extern char _D_002FE110[], _D_002FE114[], _D_002FE118[], _D_002FE11C[], _D_002FE120[];
     extern char _D_002FE124[], _D_002FE128[], _D_002FE12C[], _D_002FE130[], _D_002FE134[], _D_002FE542[];
-    extern int _D_00307DB4;
+    extern int g_game_time;
     extern float _D_001D6F50;
     extern float _func_00131290(int, int, float);
     extern unsigned int _func_00131310(void);
@@ -85,7 +85,7 @@ int _func_0008D630(int a, int *v, float lo, float hi)
                 *(float*)(_D_002FE118 + o) = _func_00131290(v[2], 0, 1.0f);
                 *(float*)(_D_002FE11C + o) = _func_00131290(v[3], 0, 1.0f);
             }
-            *(int*)(_D_002FE124 + o) = _D_00307DB4;
+            *(int*)(_D_002FE124 + o) = g_game_time;
             *(int*)(_D_002FE128 + o) = a;
             *(int*)(_D_002FE134 + o) = 0;
             *(float*)(_D_002FE130 + o) = (hi - lo) * _D_001D6F50;

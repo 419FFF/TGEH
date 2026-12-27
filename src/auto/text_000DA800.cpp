@@ -34,7 +34,7 @@ void func_000DA800(void)
   extern char *D_0031E514;
   extern int D_0031E510, D_0031B864, D_00313B60, D_00307DF8, D_002EECA0;
   extern int *D_0031B8F0;
-  extern float D_00307DB4, D_0031E518, D_0031E51C, D_0031E520;
+  extern float g_game_time, D_0031E518, D_0031E51C, D_0031E520;
   extern float D_0031E530[16];
   extern M_000DA570 D_0031B870;
   static char D_0031E6B0, D_0031E6B1, D_0031E6B2;
@@ -206,7 +206,7 @@ void func_000DA800(void)
   func_0009D280(*(int *)(game + 0x5f0));
   func_00110330(*(int *)(game + 0x5f4), 1);
   _func_000DA570();
-  *(float *)(game + 0xbf8) = D_00307DB4;
+  *(float *)(game + 0xbf8) = g_game_time;
   func_000A29C0(1);
   func_000A2810();
   D_0031E6B2 = 0;

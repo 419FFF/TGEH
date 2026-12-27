@@ -262,13 +262,13 @@ int func_000D5C00(char a) {
  extern float D_0031E4C4;
  extern float D_0031E4C8;
  extern float D_0031E4C0;
- extern float D_00307DB4;
+ extern float g_game_time;
  extern float D_0031E4E8;
  extern float D_001D27F8;
  extern float D_0031E4CC;
  float t;
  D_0031E4C8+=a?D_0031E4C4:float_0_0;
- t=((D_0031E4C0-((D_00307DB4-D_0031E4E8)+D_0031E4C8))/D_0031E4C0)*D_001D27F8;
+ t=((D_0031E4C0-((g_game_time-D_0031E4E8)+D_0031E4C8))/D_0031E4C0)*D_001D27F8;
  if(!(t>float_0_0)) t=float_0_0;
  D_0031E4CC=t;
  return *(volatile float*)&float_0_0==(double)*(volatile float*)&D_0031E4CC;
@@ -276,7 +276,7 @@ int func_000D5C00(char a) {
 
 char _func_000D5C80(void)
 {
-  extern float D_00307DB4;
+  extern float g_game_time;
   extern float D_0031E4E8;
   extern float D_0031E4C8;
   extern float D_0031E4C0;
@@ -303,7 +303,7 @@ char _func_000D5C80(void)
   float f1, f2, t;
   char *p;
   unsigned int n, i;
-  f1 = D_00307DB4 - D_0031E4E8 + D_0031E4C8;
+  f1 = g_game_time - D_0031E4E8 + D_0031E4C8;
   p = &D_0031D980;
   t = (float)*(unsigned int *)(D_0031E4D0 + 4);
   t = t / D_0031E4C0 * f1 - D_001D27EC;

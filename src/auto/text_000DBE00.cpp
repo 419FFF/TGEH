@@ -193,7 +193,7 @@ void func_000DC430(void) { extern int D_0031E514,g_player,D_002EECA0,D_00308158,
 void _func_000DC4E0(void)
 {
   extern char D_0031E6B2;
-  extern int D_00313EF4, D_00307DB4;
+  extern int D_00313EF4, g_game_time;
   extern char *D_0031E514;
   extern float D_001E461C, float_0_0, D_0031E510, D_001D28E0;
   extern char D_001DB5E0;
@@ -203,7 +203,7 @@ void _func_000DC4E0(void)
   char func_000D5120(...); int func_000B6BE0(...); int func_000B6C80(...);
   char *s = D_0031E514;
   if (D_0031E6B2 == 0 && D_00313EF4 == 4) {
-    *(int *)(D_0031E514 + 0xbf8) = D_00307DB4;
+    *(int *)(D_0031E514 + 0xbf8) = g_game_time;
     D_0031E6B2 = 1;
   }
   if (s[3] != 0) {

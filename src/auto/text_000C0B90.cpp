@@ -5,7 +5,7 @@
 #include <string.h>
 
 extern int g_player, D_00314D90;
-extern float D_00307DB4, D_001D27B0, float_0_0, D_001D27F8, D_001D35F8, D_001E461C, D_001D2B64, D_001D35FC, D_001D4EB0, D_001D2C00, D_001D27EC, D_001D9A24, D_001D5D00;
+extern float g_game_time, D_001D27B0, float_0_0, D_001D27F8, D_001D35F8, D_001E461C, D_001D2B64, D_001D35FC, D_001D4EB0, D_001D2C00, D_001D27EC, D_001D9A24, D_001D5D00;
 int func_00110060(...);
 int vec3_add_to(...);
 int func_0012EA60(...);
@@ -99,22 +99,22 @@ void func_000C0B90(Ghost *ghost)
     switch (ghost->state) {
     case 13:
         func_0012E590(&m.pos, &ghost->drift);
-        m.pos.y = func_00131230(D_00307DB4 * 12.5f + ghost->bobPhase) * 70.0f + ghost->bobHeight + 50.0f;
+        m.pos.y = func_00131230(g_game_time * 12.5f + ghost->bobPhase) * 70.0f + ghost->bobHeight + 50.0f;
         func_001105E0(ghost->model, &m, 0);
         break;
     case 1:
         func_0009D280(ghost);
         ghost->state = 2;
-        ghost->timer = D_00307DB4 + 1.0f;
+        ghost->timer = g_game_time + 1.0f;
         ghost->velocity.set(m.m[2][0], m.m[2][1], m.m[2][2]);
         func_0012EA60(&ghost->velocity);
         memset(ghost->anim, 0, sizeof(ghost->anim));
         break;
     case 2: {
-        func_0012ED20(&dir, &ghost->velocity, (ghost->timer - D_00307DB4) * D_001D27F8 + 50.0f);
+        func_0012ED20(&dir, &ghost->velocity, (ghost->timer - g_game_time) * D_001D27F8 + 50.0f);
         func_0012ED20(&step, &dir, D_001E461C);
         func_0012E590(&m.pos, &step);
-        if (ghost->timer < D_00307DB4)
+        if (ghost->timer < g_game_time)
             ghost->state = 3;
         accel.x = 0.0f;
         accel.y = 1.0f;
@@ -125,7 +125,7 @@ void func_000C0B90(Ghost *ghost)
     }
     case 3:
         ghost->state = 4;
-        ghost->timer = D_00307DB4 + 5.0f;
+        ghost->timer = g_game_time + 5.0f;
         func_0012EA60(&ghost->velocity);
         func_0012ECA0(&ghost->velocity, 50.0f);
         break;
@@ -153,7 +153,7 @@ void func_000C0B90(Ghost *ghost)
             func_0012ECA0(&ghost->velocity, 200.0f / speed);
         func_0012ED20(&step, &ghost->velocity, D_001E461C);
         func_0012E590(&m.pos, &step);
-        if (ghost->timer < D_00307DB4)
+        if (ghost->timer < g_game_time)
             ghost->state = 7;
         break;
     }
@@ -179,20 +179,20 @@ void func_000C0B90(Ghost *ghost)
             func_0012ECA0(&ghost->velocity, 400.0f / speed);
         func_0012ED20(&step, &ghost->velocity, D_001E461C);
         func_0012E590(&m.pos, &step);
-        if (ghost->timer < D_00307DB4)
+        if (ghost->timer < g_game_time)
             ghost->state = 7;
         break;
     }
     case 7:
-        ghost->timer = D_00307DB4 + 5.0f;
+        ghost->timer = g_game_time + 5.0f;
         ghost->state = 8;
         ghost->speed = func_0012E940(&ghost->velocity);
         func_0012EA60(&ghost->velocity);
         break;
     case 8:
-        func_0012ED20(&step, &ghost->velocity, (ghost->timer - D_00307DB4) * ghost->speed * 0.2f * D_001E461C);
+        func_0012ED20(&step, &ghost->velocity, (ghost->timer - g_game_time) * ghost->speed * 0.2f * D_001E461C);
         func_0012E590(&m.pos, &step);
-        if (ghost->timer < D_00307DB4)
+        if (ghost->timer < g_game_time)
             ghost->state = 10;
         break;
     case 9:
@@ -206,12 +206,12 @@ void func_000C0B90(Ghost *ghost)
         float func_00131760();
         func_0009D280(ghost);
         ghost->velocity.set(func_00131760() - 0.5f, 1.0f, func_00131760() - 0.5f);
-        ghost->timer = D_00307DB4 + 1.0f;
+        ghost->timer = g_game_time + 1.0f;
         ghost->state = 12;
         break;
     }
     case 12:
-        if (ghost->timer < D_00307DB4) {
+        if (ghost->timer < g_game_time) {
             func_0009D3E0(ghost);
             ghost->state = 0;
         } else {

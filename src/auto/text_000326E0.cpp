@@ -58,7 +58,7 @@ void func_000327D0(int p, int q)
   extern unsigned int D_002EE848;
   extern unsigned int D_002EE84C;
   extern unsigned int D_002EE850;
-  extern unsigned int D_00307DB4;
+  extern unsigned int g_game_time;
   extern unsigned int D_001E3A48;
   int new_var2;
   unsigned int *new_var;
@@ -84,6 +84,6 @@ void func_000327D0(int p, int q)
   *((unsigned char *) new_var2) = (unsigned char) zero;
   new_var = (unsigned int *) (q + 0x320);
   *new_var = zero;
-  D_001E3A48 = D_00307DB4;
+  D_001E3A48 = g_game_time;
 }
 #pragma optimize("", on)

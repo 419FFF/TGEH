@@ -62,7 +62,7 @@ void func_000DCE40(void)
   struct Obj { char *info; int anim; char pad8[8]; char sub[0x30]; Vec unk40; char pad4c[0x214]; Vec pos; char pad26c[0x88]; int unk2f4; };
   extern char *D_0031FB50; extern char D_0031EA90; static char D_0031FC1C; extern int D_0031EA8C;
   extern int D_0031FC84, D_0031FC78;
-  static int D_0031FC10[3]; extern float D_001D35F8, D_00307DB4, D_0031E6C4;
+  static int D_0031FC10[3]; extern float D_001D35F8, g_game_time, D_0031E6C4;
   extern char D_001DB5F4;
   float func_0012E7B0(...); int func_000DCA80(...), func_0012E6D0(...), func_0012E5F0(...), func_000D5170(...), func_00103210(...), func_00103990(...);
   Obj *p = (Obj *)D_0031FB50;
@@ -87,7 +87,7 @@ void func_000DCE40(void)
       D_0031EA8C = 0;
       D_0031FC1C += 1;
       func_00103990(func_00103210(&D_001DB5F4), 0);
-      if (D_0031FC1C == 5) D_0031E6C4 = D_00307DB4;
+      if (D_0031FC1C == 5) D_0031E6C4 = g_game_time;
     }
   }
 }
@@ -113,7 +113,7 @@ void func_000DD050(void)
 {
   extern char D_0031FC1C, D_0031F850, D_0031E6C0;
   extern int D_0031F844;
-  extern float D_00307DB4, D_0031E6C4;
+  extern float g_game_time, D_0031E6C4;
   int func_00110060(...), func_0012FCF0(...), func_001105E0(...), func_000D5250(...);
   __declspec(align(16)) char local[0x40];
 
@@ -122,17 +122,17 @@ void func_000DD050(void)
     func_0012FCF0(local, 0x3d4ccccd);
     func_001105E0(D_0031F844, local, 0);
     func_000D5250(D_0031F844, &D_0031F850);
-    if (D_00307DB4 - D_0031E6C4 >= 0.5f)
+    if (g_game_time - D_0031E6C4 >= 0.5f)
       D_0031E6C0 = 1;
   }
 }
 #pragma optimize("", on)
 bool func_000DD0D0(void)
 {
-  extern float D_00307DB4, D_0031E6CC, D_0031E6C8;
+  extern float g_game_time, D_0031E6CC, D_0031E6C8;
   void func_000A27E0(float);
   bool r = false;
-  float v = (D_00307DB4 - D_0031E6CC) / D_0031E6C8 * 100.0f;
+  float v = (g_game_time - D_0031E6CC) / D_0031E6C8 * 100.0f;
   if (v > 100.0f) {
     v = 100.0f;
     r = true;
@@ -396,7 +396,7 @@ void func_000DD800(void)
 {
     extern int D_00307D08, D_00313AF8, D_0031E9D0;
     extern char D_0031EA90, D_001DB640;
-    extern float D_001D27EC, float_0_0, D_0031E9C0, D_0031E9C4, D_0031E9C8, D_0031E9CC, D_00307DB4, D_0031EA94;
+    extern float D_001D27EC, float_0_0, D_0031E9C0, D_0031E9C4, D_0031E9C8, D_0031E9CC, g_game_time, D_0031EA94;
     extern char *D_0031FB50;
     int func_00103210(char *);
     int func_001031A0(int, float);
@@ -406,7 +406,7 @@ void func_000DD800(void)
     func_001031A0(func_00103210(&D_001DB640), local);
     if (pos && D_0031E9C0 > float_0_0) {
         if (D_0031EA90 == 0) {
-            if (D_00307DB4 - D_0031EA94 > D_001D27EC) {
+            if (g_game_time - D_0031EA94 > D_001D27EC) {
                 D_0031EA90 = 1;
             }
         } else {
@@ -417,7 +417,7 @@ void func_000DD800(void)
             D_0031E9C0 = t;
         }
     } else {
-        D_0031EA94 = D_00307DB4;
+        D_0031EA94 = g_game_time;
         func_000DD120(D_0031FB50);
         D_0031EA90 = 0;
         if (!pos) {
@@ -486,7 +486,7 @@ extern float D_0031EA64;
 extern undefined D_0031E930;
 extern undefined D_0031E7F0;
 extern undefined D_0031E890;
-extern float D_00307DB4;
+extern float g_game_time;
 extern undefined D_0031E760;
 extern char D_0031EC00;
 extern float D_0031EA68;
@@ -522,7 +522,7 @@ extern undefined4 D_0033116C;
 #define D_0031E930 (*(int *)&D_0031E930)
 #define D_0031E7F0 (*(int *)&D_0031E7F0)
 #define D_0031E890 (*(int *)&D_0031E890)
-#define D_00307DB4 (*(int *)&D_00307DB4)
+#define g_game_time (*(int *)&g_game_time)
 #define D_0031E760 (*(undefined4 *)&D_0031E760)
 #define D_0031EC00 (*(undefined4 *)&D_0031EC00)
 #define D_0031EA68 (*(undefined4 *)&D_0031EA68)
@@ -741,7 +741,7 @@ void _func_000DDB30(void) {
         func_0013E469(buf, D_001DB6D0, i);
         func_000D52C0(p, buf, p + 0x90);
         func_0012E750(p + 0x26c);
-        *(int *)(p + 0x120) = D_00307DB4;
+        *(int *)(p + 0x120) = g_game_time;
         func_000D5130(*(int *)p, p + 0x2f8);
         func_000DD120(p);
         i++;
@@ -755,11 +755,11 @@ void _func_000DDB30(void) {
     D_0031FC14 = D_0031FBC4;
     D_0031FC18 = D_0031FBC8;
     D_0031E6C8 = *object_get_property(D_0031E6D0, D_001DAC74, 0);
-    D_0031E6CC = D_00307DB4;
+    D_0031E6CC = g_game_time;
     func_000A29C0(1);
     func_000A2810();
     *(float *)&D_0031EBD8 = 0.0f;
-    D_0031EBDC = D_00307DB4;
+    D_0031EBDC = g_game_time;
     D_0031E920 = 30.0f;
     D_0031E880 = 30.0f;
     func_0012E750(&D_0031EA68);
@@ -1053,7 +1053,7 @@ done:
 #undef D_0031E930
 #undef D_0031E7F0
 #undef D_0031E890
-#undef D_00307DB4
+#undef g_game_time
 #undef D_0031E760
 #undef D_0031EC00
 #undef D_0031EA68
@@ -1098,7 +1098,7 @@ void func_000DEA20(void)
 
   extern undefined D_0031ED20;
   extern char D_0031FC1C;
-  extern float D_00307DB4;
+  extern float g_game_time;
   extern float D_001D28E0;
   extern float D_001D2A28;
   int func_0012ECA0(...);
@@ -1130,9 +1130,9 @@ void func_000DEA20(void)
   do {
     if (i == D_0031FC1C && p == 0) {
       flag = 1;
-      if (D_00307DB4 - *pf > D_001D28E0) {
+      if (g_game_time - *pf > D_001D28E0) {
         flag = 0;
-        if (D_00307DB4 - *pf > D_001D2A28) *pf = D_00307DB4;
+        if (g_game_time - *pf > D_001D2A28) *pf = g_game_time;
       }
     } else {
       flag = 0;

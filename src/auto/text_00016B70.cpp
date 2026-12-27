@@ -55,7 +55,7 @@ struct Dropper_16B70 {
 };
 void func_00016B70(void *param_1)
 {
-  extern float D_00307DB4;
+  extern float g_game_time;
   extern int D_00324AFC, D_003251B8, D_00308158, D_00313B54, g_player;
   float func_0012EA60(void *);
   void func_0012EE00(void *, void *, void *);
@@ -134,7 +134,7 @@ void func_00016B70(void *param_1)
   func_0012F5B0(&moved, &p->actor->pos, &matrix);
   func_0012E650(&local, &moved);
   *(Vec3_16B70 *)&matrix.m[12] = *(Vec3_16B70 *)&local;
-  if (p->dropTime < D_00307DB4) {
+  if (p->dropTime < g_game_time) {
     char *model;
     char *other;
     func_00102E80(p->sound);
@@ -212,7 +212,7 @@ void func_00016B70(void *param_1)
     func_00012D60(p->actor, 0);
   } else {
     extern float D_001D27B4, D_001D2B64, D_001D2B60;
-    float left = p->dropTime - D_00307DB4;
+    float left = p->dropTime - g_game_time;
     float fade = left * D_001D27B4;
     int ticks = func_001313C0(left * D_001D2B64 * D_001D2B60);
     int period = 1;
@@ -253,7 +253,7 @@ int func_000172A0(int *p)
 #pragma optimize("y", on)
 void func_000172B0(int param_1) { int func_0005C5E0(...); int func_0012F120(...); int object_get_property(...); int func_0012FE20(void*,float,float,float); int func_00110330(...); int func_001105E0(...); int func_00110000(...); int func_00110550(...); int func_0010FBA0(...); int func_0009D3E0(...); extern int _D_002EB038; extern int _D_001D2BD8; extern int _D_001D2BC4; extern float _D_001D2BC0; extern int _D_002EB058; extern int _D_002EB060; extern int _D_002EB05C; extern int _D_002EB064; extern int _D_003080B0; __declspec(align(16)) float local[16]; func_0005C5E0(&_D_002EB038); func_0012F120(local); int *p=(int*)object_get_property(param_1,&_D_001D2BD8,0); ((int*)local) [12]=p[0]; ((int*)local) [13]=p[1]; ((int*)local) [14]=p[2]; float *q=(float*)object_get_property(param_1,&_D_001D2BC4,0); func_0012FE20(local,q[0] * 0.0174532942f,q[1] * 0.0174532942f,q[2] * 0.0174532942f); if (_D_002EB058) func_00110330(_D_002EB058,1); if (_D_002EB060) func_00110330(_D_002EB060,1); if (_D_002EB05C) func_00110330(_D_002EB05C,0); if (_D_002EB064) func_00110330(_D_002EB064,0); func_001105E0(*(int*)(param_1+0x2c),local,0); func_00110000(*(int*)(param_1+0x2c)); func_00110550(*(int*)(_D_003080B0+0x2c),*(int*)(param_1+0x2c),8); func_0010FBA0(*(int*)(param_1+0x2c),**(int**)(param_1+0x58)); func_0009D3E0(param_1); }
 #pragma optimize("y", on)
-void func_000173D0(int param_1) { int func_0006B5A0(int,int*); int func_00110060(int,float*); int func_00110000(int); int func_0012F7A0(int*,float*); int func_000F8F40(int); int func_0005C500(int*,int,int*,float); int func_0012F610(...); int func_001031C0(int,int*); int func_00103990(...); int func_001031A0(...); int func_00016970(...); extern int _D_001D2B50; extern int _D_00314240; extern int _D_002EB070; extern int _D_002EB078; extern int _D_002EB07C; extern int _D_002EB080; extern float _D_00307DB4; extern float _D_001D2808; extern int _D_001D2B28; extern float _D_002EB074; extern int _D_002EB0A8; extern char _D_002EB094; extern char _D_002EB0AD; __declspec(align(16)) float m[16]; int v[4]; func_0006B5A0(param_1,&_D_001D2B50); *(char*)(_D_00314240+0x19e0)=1; _D_002EB070=param_1; func_00110060(*(int*)(param_1+0x2c),m); func_00110000(*(int*)(param_1+0x2c)); v[0]=*(int*)(param_1+0xe8); v[1]=*(int*)(param_1+0xec); v[2]=*(int*)(param_1+0xf0); func_0012F7A0(v,m); func_0005C500(&_D_002EB078,func_000F8F40(*(int*)(param_1+0x2c)),v,10000.0f); _D_002EB078=0; _D_002EB07C=0x41f00000; _D_002EB080=0x41900000; func_0012F610(&_D_002EB078,_D_00314240+0x27c0); _D_002EB074=_D_001D2808+_D_00307DB4; _D_002EB0A8=func_001031C0(param_1,&_D_001D2B28); func_00103990(_D_002EB0A8,1); func_001031A0(_D_002EB0A8,0); _D_002EB094=0; _D_002EB0AD=1; func_00016970(&_D_002EB070); }
+void func_000173D0(int param_1) { int func_0006B5A0(int,int*); int func_00110060(int,float*); int func_00110000(int); int func_0012F7A0(int*,float*); int func_000F8F40(int); int func_0005C500(int*,int,int*,float); int func_0012F610(...); int func_001031C0(int,int*); int func_00103990(...); int func_001031A0(...); int func_00016970(...); extern int _D_001D2B50; extern int _D_00314240; extern int _D_002EB070; extern int _D_002EB078; extern int _D_002EB07C; extern int _D_002EB080; extern float g_game_time; extern float _D_001D2808; extern int _D_001D2B28; extern float _D_002EB074; extern int _D_002EB0A8; extern char _D_002EB094; extern char _D_002EB0AD; __declspec(align(16)) float m[16]; int v[4]; func_0006B5A0(param_1,&_D_001D2B50); *(char*)(_D_00314240+0x19e0)=1; _D_002EB070=param_1; func_00110060(*(int*)(param_1+0x2c),m); func_00110000(*(int*)(param_1+0x2c)); v[0]=*(int*)(param_1+0xe8); v[1]=*(int*)(param_1+0xec); v[2]=*(int*)(param_1+0xf0); func_0012F7A0(v,m); func_0005C500(&_D_002EB078,func_000F8F40(*(int*)(param_1+0x2c)),v,10000.0f); _D_002EB078=0; _D_002EB07C=0x41f00000; _D_002EB080=0x41900000; func_0012F610(&_D_002EB078,_D_00314240+0x27c0); _D_002EB074=_D_001D2808+g_game_time; _D_002EB0A8=func_001031C0(param_1,&_D_001D2B28); func_00103990(_D_002EB0A8,1); func_001031A0(_D_002EB0A8,0); _D_002EB094=0; _D_002EB0AD=1; func_00016970(&_D_002EB070); }
 #pragma optimize("", on)
 extern int D_002EB070;
 int func_00016B70(int *);
@@ -277,7 +277,7 @@ void func_000175B0(int param_1)
   int func_000F8F40(...);
   int func_0005C500(...);
   float func_00131760(void);
-  extern float D_00307DB4;
+  extern float g_game_time;
   int sound_find(...);
   int sound_play(...);
   int func_001031A0(...);
@@ -317,7 +317,7 @@ found:
   *(int *)(D_002EB0B8 + i) = 0;
   *(int *)(D_002EB0BC + i) = 0;
   *(int *)(D_002EB0C0 + i) = 0;
-  *(float *)(D_002EB0B4 + i) = func_00131760() * 2.0f + D_00307DB4 + 3.0f;
+  *(float *)(D_002EB0B4 + i) = func_00131760() * 2.0f + g_game_time + 3.0f;
   *(int *)(D_002EB0E8 + i) = sound_find(param_1, &D_001D2B28);
   sound_play(*(int *)(D_002EB0E8 + i), 1);
   func_001031A0(*(int *)(D_002EB0E8 + i), 0);

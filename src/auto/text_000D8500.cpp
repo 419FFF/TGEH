@@ -133,7 +133,7 @@ void _func_000D85F0(char *param_1, char param_2)
 void func_000D87B0(char *param_1)
 {
   extern int D_0031E508;
-  extern int D_00307DB4;
+  extern int g_game_time;
   extern char D_0031E50C;
   extern undefined D_001DB248;
   extern undefined D_001DB23C;
@@ -157,7 +157,7 @@ void func_000D87B0(char *param_1)
       puVar1 = (char *)(iVar2 + 0xeecc + cVar5 * 0xc);
       if (puVar1 != 0) {
         *puVar1 = 1;
-        *(int *)(puVar1 + 8) = D_00307DB4;
+        *(int *)(puVar1 + 8) = g_game_time;
         *(int *)(puVar1 + 1) = *(int *)param_1;
         uVar4 = *(int *)(iVar2 + 0xd804);
         cVar5 = -1;
@@ -191,14 +191,14 @@ void func_000D87B0(char *param_1)
 void func_000D88D0(int param_1)
 {
   extern int D_0031E508;
-  extern int D_00307DB4;
+  extern int g_game_time;
   int func_000D87B0(...);
   int sound_find(...);
   int sound_play(...);
   int base = D_0031E508;
   char *p;
   *(char *)(base + 0xda98) = 0;
-  *(int *)(base + 0xda9c) = D_00307DB4;
+  *(int *)(base + 0xda9c) = g_game_time;
   p = (char *)(base + 0xd804);
   *(int *)(D_0031E508 + 4 + ((((p[0] * 6 + p[1]) * 16 + p[2]) * 12 + p[3]) * 12)) = 0;
   func_000D87B0(p);
@@ -446,7 +446,7 @@ void func_000D8EC0(void)
   };
   struct Pad { float x; char pad4[0xc]; short held; char pad12[6]; };
   struct PadSys { char pad0[0x10]; Pad *pads; };
-  extern int D_0031E508, D_00313B34, D_00313AD0, D_00307D08, D_00307DB4;
+  extern int D_0031E508, D_00313B34, D_00313AD0, D_00307D08, g_game_time;
   extern float float_0_0;
   extern char D_001DB278[];
   int func_001031C0(...);
@@ -550,7 +550,7 @@ void func_000D8EC0(void)
         }
         break;
       case 0:
-        w->unkDA8C = D_00307DB4;
+        w->unkDA8C = g_game_time;
         w->unkDA90 = dir;
         if (!func_000D79D0(&w->cur, &cur, 3))
           func_000D85F0(&cur, 1);
@@ -560,7 +560,7 @@ void func_000D8EC0(void)
   }
 }
 
-void func_000D9230(void){extern int D_0031E508;extern float D_00307DB4;int func_000D8960(...);int func_000D85F0(...);char*base=(char*)D_0031E508;int i;for(i=0;i<0x96;i++){*(char*)(base+0xdcf4+i*20)=0;*(int*)(base+0xdcf0+i*20)=0;}for(i=0;i<0x32;i++){*(char*)(base+0xe964+i*28)=0;*(int*)(base+0xe95c+i*28)=0;*(int*)(base+0xe960+i*28)=3;*(int*)(base+0xe96c+i*28)=0;}func_000D8960();*(float*)(base+0xda8c)=D_00307DB4+160.0f;*(char*)(base+0xd804)=*(char*)(base+0xd808);*(char*)(base+0xd805)=*(char*)(base+0xd809);*(int*)(base+0xda94)=0;*(char*)(base+0xda98)=1;*(char*)(base+0xd806)=*(char*)(base+0xd80a);*(char*)(base+0xd807)=*(char*)(base+0xd80b);func_000D85F0(base+0xd804,1);}
+void func_000D9230(void){extern int D_0031E508;extern float g_game_time;int func_000D8960(...);int func_000D85F0(...);char*base=(char*)D_0031E508;int i;for(i=0;i<0x96;i++){*(char*)(base+0xdcf4+i*20)=0;*(int*)(base+0xdcf0+i*20)=0;}for(i=0;i<0x32;i++){*(char*)(base+0xe964+i*28)=0;*(int*)(base+0xe95c+i*28)=0;*(int*)(base+0xe960+i*28)=3;*(int*)(base+0xe96c+i*28)=0;}func_000D8960();*(float*)(base+0xda8c)=g_game_time+160.0f;*(char*)(base+0xd804)=*(char*)(base+0xd808);*(char*)(base+0xd805)=*(char*)(base+0xd809);*(int*)(base+0xda94)=0;*(char*)(base+0xda98)=1;*(char*)(base+0xd806)=*(char*)(base+0xd80a);*(char*)(base+0xd807)=*(char*)(base+0xd80b);func_000D85F0(base+0xd804,1);}
 
 void func_000D92E0(void)
 {

@@ -50,7 +50,7 @@ void _func_000BFCD0(void)
   extern int *D_00314D40;
   extern BossVec3 D_00314DE8;
   static float D_00314E50, D_00314E60;
-  extern float D_001E461C, D_00314E5C, D_00307DB4;
+  extern float D_001E461C, D_00314E5C, g_game_time;
   int func_0009C590(char *);
   void func_00088A50(int, float, int);
   void func_000BEC50(void);
@@ -171,7 +171,7 @@ void _func_000BFCD0(void)
     BLD(object, 0x174) = 0;
     ILD(object, 0x160) = 0;
     BLD(s, 0x481) = D_001E4824[BLD(s, 0x480)];
-    FLD(s, 0xf8) = D_00307DB4;
+    FLD(s, 0xf8) = g_game_time;
     anim = object_get_property(object, &D_001D9A04, 0);
     anim_play(object + 0x64, 1, anim[0], anim[1], anim[2], 0.2f);
     FLD(s, 0xf8) = 0.0f;
@@ -264,11 +264,11 @@ void _func_000BFCD0(void)
     BLD(object, 0x174) = 0;
     ILD(object, 0x160) = 0;
     BLD(s, 0x481) = D_001E4824[BLD(s, 0x480)];
-    FLD(s, 0xf8) = D_00307DB4;
+    FLD(s, 0xf8) = g_game_time;
     anim = object_get_property(object, &D_001D9A04, 0);
     anim_play(object + 0x64, 1, anim[0], anim[1], anim[2], 0.2f);
     FLD(s, 0xf8) = 0.0f;
-    FLD(s, 0x47c) = D_00307DB4 + 0.2f;
+    FLD(s, 0x47c) = g_game_time + 0.2f;
     func_000BF130();
     *s = 10;
     break;

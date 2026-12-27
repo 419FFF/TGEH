@@ -165,7 +165,7 @@ void func_000D9430(void)
 
 void __cdecl _func_000D9B60(void) {
   extern int _D_0031E508;
-  extern float _D_00307DB4, _D_001D2808;
+  extern float g_game_time, _D_001D2808;
   extern void __cdecl _func_000D8EC0(void);
   extern void __cdecl _func_000D8C60(void);
   extern void __cdecl _func_000D92E0(void);
@@ -179,7 +179,7 @@ void __cdecl _func_000D9B60(void) {
   _func_000D8C60();
   _func_000D92E0();
   _func_000D76B0();
-  if (!p[0xda98] && _D_00307DB4 - *(float *)(p + 0xda9c) > _D_001D2808) {
+  if (!p[0xda98] && g_game_time - *(float *)(p + 0xda9c) > _D_001D2808) {
     --*(int *)(p + 0xdaa0);
     _func_000D9230();
   }

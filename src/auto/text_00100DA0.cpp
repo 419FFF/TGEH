@@ -168,9 +168,9 @@ void func_00101240(void) {
 }
 
 void func_00101250(void) {
-    extern int D_00307DB4;
+    extern int g_game_time;
     int func_00105D40(...);
-    func_00105D40(D_00307DB4, 0);
+    func_00105D40(g_game_time, 0);
 }
 
 void _func_00101270(unsigned char *a, unsigned char *b, unsigned char *c) { extern int g_player, D_003080B0, D_00307D00, D_00307CFC; extern Str7_101270 D_001DE494, D_001DE48C; extern Str5_101270 D_001DE484; extern char D_001DB2E0[]; unsigned char _func_0009A8D0(int, int); int _func_0013E469(char *, char *, ...); void _func_00104380(int, char *); char name[64]; char buf[64]; unsigned char *p = 0; unsigned char k; if (g_player == D_003080B0) { *(Str7_101270 *)name = D_001DE494; p = a; } if (g_player == D_00307D00) { *(Str7_101270 *)name = D_001DE48C; p = b; } if (g_player == D_00307CFC) { *(Str5_101270 *)name = D_001DE484; p = c; } if (p) { k = _func_0009A8D0(p[8], p[0]); p[0] = k; _func_0013E469(buf, D_001DB2E0, *(int *)(p + 4), p[k + 9], name); _func_00104380(g_player, buf); } }

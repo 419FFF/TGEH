@@ -15,7 +15,7 @@ void func_000A9E10(void)
   extern int D_00313428, D_003130C8;
   extern char D_00313160, D_001D7F8C, D_001D7F7C, D_003130D8, D_00313430;
   static float next_time;
-  extern float D_00307DB4, D_001D27F4, D_001D29F4, D_001D27EC, D_001D27B0, D_003130AC, D_001D7F9C;
+  extern float g_game_time, D_001D27F4, D_001D29F4, D_001D27EC, D_001D27B0, D_003130AC, D_001D7F9C;
   int func_001100A0(...); int func_00107C40(...); int func_0009D3E0(...); int func_0005CCC0(...);
   int func_00110420(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...);
   int func_00110480(...); int func_0005F7D0(...); int func_000F8FA0(...); int func_0002D7B0(...);
@@ -63,15 +63,15 @@ void func_000A9E10(void)
     func_00107C40(D_00325194, D_003130A0, D_003130A0);
     func_0009D3E0(D_003130F4);
     func_0009D3E0(D_003130A0);
-    next_time = D_00307DB4 + 1.5f;
+    next_time = g_game_time + 1.5f;
     state = 2;
     func_0005CCC0(0xd);
     break;
   case 2:
-    if (D_00307DB4 > next_time) {
+    if (g_game_time > next_time) {
       int p = *(int *)(g_player + 0x2c);
       __declspec(align(16)) float pos_a[4], pos_b[4], offset[4];
-      next_time = D_00307DB4 + 2.0f;
+      next_time = g_game_time + 2.0f;
       state = 3;
       func_00110420(p, **(int **)(p + 0x2c));
       func_001100A0(*(int *)(D_0031342C + 0xe0), &bounds);
@@ -88,11 +88,11 @@ void func_000A9E10(void)
     }
     break;
   case 3:
-    speed = (next_time - D_00307DB4) * D_001D27EC;
+    speed = (next_time - g_game_time) * D_001D27EC;
     if (speed > D_001D27B0) speed = D_001D27B0;
     if (D_00313094 == D_003130F4) speed = D_001D27B0 - speed;
     D_003130AC = (speed - D_001D27EC) * D_001D7F9C;
-    if (D_00307DB4 > next_time) {
+    if (g_game_time > next_time) {
       sound_play(func_00103210(&D_001D7F8C), 0);
       sound_play(func_00103210(&D_001D7F7C), 0);
       state = 4;
@@ -102,12 +102,12 @@ void func_000A9E10(void)
     func_0009D280(D_003130F4);
     func_0009D280(D_003130A0);
     func_00107C40(D_0032518C, D_00313124, D_00313124);
-    next_time = D_00307DB4 + 1.5f;
+    next_time = g_game_time + 1.5f;
     state = 5;
     func_0002DF20(g_player);
     break;
   case 5:
-    if (D_00307DB4 > next_time) {
+    if (g_game_time > next_time) {
       func_0005CCC0(1);
       state = 0;
     }

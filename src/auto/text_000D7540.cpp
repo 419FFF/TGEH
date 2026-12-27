@@ -143,11 +143,11 @@ void func_000D7870(signed char *p){if(p){int i=(((p[1]+p[0]*6)*0x10+p[2])*0xc+p[
 void func_000D78C0(void)
 {
   extern int D_0031E508;
-  extern float D_00307DB4;
+  extern float g_game_time;
   int func_000688D0(...);
   void func_000D7540(int param_1, float *param_2, float *param_3, int param_4, int param_5, char param_6);
   int base = D_0031E508;
-  int frame = (int)((D_00307DB4 - *(float *)(base + 0xda8c)) * 40.0f) & 7;
+  int frame = (int)((g_game_time - *(float *)(base + 0xda8c)) * 40.0f) & 7;
   float size[2];
   float pos[2];
   int x, y;
@@ -190,7 +190,7 @@ char func_000D79D0(signed char *a, signed char *b, int value)
 void func_000D7A80(void)
 {
   extern int D_0031E508;
-  extern float D_00307DB4;
+  extern float g_game_time;
   int func_000688D0(...);
   void func_000D7540(int param_1, float *param_2, float *param_3, int param_4, int param_5, char param_6);
   int base = D_0031E508;
@@ -199,7 +199,7 @@ void func_000D7A80(void)
   int x, y;
   unsigned int f;
   if (*(char *)(base + 0xda98) == 0) return;
-  f = (unsigned int)((D_00307DB4 - *(float *)(base + 0xda8c)) * 20.0f);
+  f = (unsigned int)((g_game_time - *(float *)(base + 0xda8c)) * 20.0f);
   if (f >= 8) f = 0;
   x = *(char *)(base + 0xd806);
   y = *(char *)(base + 0xd807);
@@ -329,7 +329,7 @@ void func_000D7EE0(void)
 {
   extern int D_0031E508;
   int func_000688D0(...);
-  extern float D_00307DB4;
+  extern float g_game_time;
   extern float D_001D411C;
   void func_000D7540(int param_1, float *param_2, float *param_3, int param_4, int param_5, char param_6);
   int base = D_0031E508;
@@ -348,7 +348,7 @@ void func_000D7EE0(void)
       size[1] = 160.0f;
       pos[0] = ((float)x + 0.5f) * *(float *)(base + 0xefe4) * 40.0f;
       pos[1] = ((float)y + 0.5f) * *(float *)(base + 0xefe8) * 40.0f;
-      n = (short)((D_00307DB4 - *(float *)(e + 6)) * D_001D411C);
+      n = (short)((g_game_time - *(float *)(e + 6)) * D_001D411C);
       if (n < 8)
         func_000D7540(base + 0xef44 + n * 0x14, pos, size, 4, 5, 0);
       else

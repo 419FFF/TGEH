@@ -5,7 +5,7 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(memset, _ReadWriteBarrier)
 static __forceinline float lerp(float from, float to, float t) { return (to - from) * t + from; }
 
-extern float D_00307DB4;
+extern float g_game_time;
 extern float D_001D29F4;
 extern float D_001D31D0;
 extern float D_001D9788;
@@ -137,27 +137,27 @@ void func_000C1E50(void)
         break;
     case 2:
         s[0] = 3;
-        SF(0x2c8) = D_00307DB4 + 2.0f;
+        SF(0x2c8) = g_game_time + 2.0f;
         SI(0x2e0) = 0;
         break;
     case 3:
-        if (SF(0x2c8) < D_00307DB4)
+        if (SF(0x2c8) < g_game_time)
             s[0] = 0x11;
         break;
     case 0x11:
-        SF(0x2e8) = D_00307DB4 + 2.0f;
+        SF(0x2e8) = g_game_time + 2.0f;
         s[0] = 0x12;
         break;
     case 0x12:
-        if (SF(0x2e8) < D_00307DB4)
+        if (SF(0x2e8) < g_game_time)
             s[0] = 4;
         break;
     case 0x13:
-        SF(0x2e8) = D_00307DB4 + 2.0f;
+        SF(0x2e8) = g_game_time + 2.0f;
         s[0] = 0x14;
         break;
     case 0x14:
-        if (SF(0x2e8) < D_00307DB4)
+        if (SF(0x2e8) < g_game_time)
             s[0] = 0x11;
         break;
     case 4: {
@@ -165,9 +165,9 @@ void func_000C1E50(void)
         s[0] = 5;
         k = ((float)s[1] + 7.0f) * D_001D9788 * 0.2f + 0.7f;
         if (D_00314ED8 == 0)
-            SF(0x2c8) = func_00131760() + D_00307DB4 + 1.0f;
+            SF(0x2c8) = func_00131760() + g_game_time + 1.0f;
         else
-            SF(0x2c8) = func_00131760() + D_00307DB4 + 2.0f;
+            SF(0x2c8) = func_00131760() + g_game_time + 2.0f;
         g = object_get_property(obj, D_001D2ACC, 0);
         anim_play(obj + 0x64, 2, g[0], g[1], k * ((float *)g)[2], 0.2f);
         func_000A1D10(s[0xb1], 2, g[0], g[1], k * ((float *)g)[2], 0.2f);
@@ -191,7 +191,7 @@ void func_000C1E50(void)
     case 5: {
         float k = ((float)s[1] + 7.0f) * D_001D9788 * 0.2f + 0.7f;
         if (func_00047840(s + 0x97, m)) {
-            if (SF(0x2c8) < D_00307DB4) {
+            if (SF(0x2c8) < g_game_time) {
                 s[0] = (func_00131310() & 1) ? 6 : 8;
             } else {
                 float dist;
@@ -237,7 +237,7 @@ void func_000C1E50(void)
         SI(0x2d8) = func_000C1E00(s);
         s[0] = 9;
         SI(0x2e4)++;
-        SF(0x2c8) = D_00307DB4 + D_001E48C0[D_00314ED8];
+        SF(0x2c8) = g_game_time + D_001E48C0[D_00314ED8];
         switch (SI(0x2d8)) {
         case 0:
             g = object_get_property(obj, D_001D9B50, 0);
@@ -264,7 +264,7 @@ void func_000C1E50(void)
         func_000A1D10(s[0xb1], 1, g[0], g[1], D_001E48B4 * ((float *)g)[2], 0.2f);
         break;
     case 9:
-        if (SF(0x2c8) >= D_00307DB4) {
+        if (SF(0x2c8) >= g_game_time) {
             if (!SB(0x2dc)) {
                 base = *(int *)(D_00307D08 + 0x10);
                 e = (float *)(base + D_00313B34 * 24);
@@ -298,7 +298,7 @@ void func_000C1E50(void)
         done = 0;
         if (anim_is_playing(obj + 0x64) == 0)
             done = 1;
-        if (!(SF(0x2c8) < D_00307DB4) && !SB(0x2dc))
+        if (!(SF(0x2c8) < g_game_time) && !SB(0x2dc))
             break;
         if (SB(0x2dc) && !SB(0x2dd) && !SB(0x2de)) {
             s[1]--;
@@ -375,7 +375,7 @@ void func_000C1E50(void)
         g = object_get_property(obj, D_001D9B18, 0);
         anim_play(obj + 0x64, 1, g[0], g[1], ((float *)g)[2], 0.2f);
         func_000A1D10(s[0xb1], 1, g[0], g[1], ((float *)g)[2], 0.2f);
-        SF(0x2c8) = D_00307DB4;
+        SF(0x2c8) = g_game_time;
         s[0] = 0xd;
     case 0xd:
         g = object_get_property(obj, D_001D9B18, 0);
@@ -385,7 +385,7 @@ void func_000C1E50(void)
             m[13] += 50.0f;
             func_001105E0(*(int *)(g_player + 0x2c), m, 0);
         }
-        if (!(SF(0x2c8) + 1.0f < D_00307DB4))
+        if (!(SF(0x2c8) + 1.0f < g_game_time))
             break;
         s[0] = 0xe;
         if (D_00314E70)
@@ -393,7 +393,7 @@ void func_000C1E50(void)
         break;
     case 0xe:
         o = *(int **)(g_player + 0x110);
-        SF(0x2c8) = D_00307DB4;
+        SF(0x2c8) = g_game_time;
         s[0] = 0xf;
         D_00314ED4 = 1;
         x = func_0009CBF0(D_00308158, D_001D9AD4);
@@ -423,10 +423,10 @@ void func_000C1E50(void)
         if (o[0] == 0xb) {
             *(float *)((char *)o + 0x9c) -= D_001E461C * 1000.0f;
             o[0xc6] = 0;
-            float elapsed = D_00307DB4 - SF(0x2c8);
+            float elapsed = g_game_time - SF(0x2c8);
             *(float *)((char *)o + 0x98) = 2500.0f - elapsed * 1244.4445f;
         }
-        if (SF(0x2c8) + 5.0f < D_00307DB4)
+        if (SF(0x2c8) + 5.0f < g_game_time)
             func_000B6600(4);
         break;
     case 0x10:

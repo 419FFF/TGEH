@@ -28,7 +28,7 @@
     extern char D_002EEAA1, D_001E3A88, D_002EDC00;
     extern JumpPad *D_00307D08;
     extern int D_00313AF8, D_00313A68, D_00313B34, D_00313AD0, D_00313AA8, D_00313A88;
-    extern int D_00307DF8, D_00307CFC, D_001E3A48, D_00307DB4, D_001E3A94, D_00307DD8, D_00313B54, D_00313B60;
+    extern int D_00307DF8, D_00307CFC, D_001E3A48, g_game_time, D_001E3A94, D_00307DD8, D_00313B54, D_00313B60;
     extern JumpHit *D_003080FC;
     extern int *D_002EAF84, *D_002EAF88;
     extern int D_00308158, D_00307D0C, D_003080F8;
@@ -244,7 +244,7 @@
             func_00030AD0(object, self, offset ? *offset : 200.0f);
 #endif
             jump->state = 8;
-            D_001E3A48 = D_00307DB4;
+            D_001E3A48 = g_game_time;
         }
         break;
     case 8:

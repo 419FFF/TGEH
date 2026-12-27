@@ -151,7 +151,7 @@ void __cdecl _func_0009F890(float x,float y,float *out)
 static __declspec(noinline) void func_0009F8F0(bool smooth, float *position, float *target)
 {
     extern float D_003115B4[3], D_003115A0[3];
-    extern float D_00307DB4, D_0031154C;
+    extern float g_game_time, D_0031154C;
     extern int D_00311548;
     extern void func_0012E6D0(float *, float *, float *), func_0012ECA0(float *, float), func_0012E5F0(float *, float *, float *);
     extern float func_0012EA60(float *);
@@ -168,7 +168,7 @@ static __declspec(noinline) void func_0009F8F0(bool smooth, float *position, flo
         D_003115B4[2] = position[2];
     }
     D_00311548 = 1;
-    D_0031154C = D_00307DB4 + 0.1f;
+    D_0031154C = g_game_time + 0.1f;
     D_003115A0[0] = target[0];
     D_003115A0[1] = target[1];
     D_003115A0[2] = target[2];
@@ -547,7 +547,7 @@ void _func_000A0780(void)
     extern float D_001E4634;
     extern float D_003115CC;
     extern float D_0031154C;
-    extern float D_00307DB4;
+    extern float g_game_time;
     extern CamTrack_000A0780 * D_00307D08;
     extern int D_00313B4C;
     extern unsigned char func_0009F820();
@@ -660,7 +660,7 @@ void _func_000A0780(void)
         D_00311530 = 0;
         func_0009F990();
     }
-    if (D_0031154C < D_00307DB4)
+    if (D_0031154C < g_game_time)
         D_00311548 = 0;
 }
 

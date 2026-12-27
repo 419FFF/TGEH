@@ -176,7 +176,7 @@ void _func_00034360(Obj34360 *o, Ctl34360 *c)
   extern Input34360 *D_00307D08;
   extern char D_001D3CD4, D_001D4188, D_001D4174, D_001D415C, D_0000FFFF;
   extern unsigned char D_00307CF8, D_002EDC00;
-  extern float D_00307DB4;
+  extern float g_game_time;
   int _func_00033EB0(...);
   unsigned *object_get_property(...);
   void _func_000A1D10(int, int, int, char *, float, int);
@@ -241,9 +241,9 @@ void _func_00034360(Obj34360 *o, Ctl34360 *c)
   }
   for (k = 0; k < D_00307D08->count; k++) {
     if (D_00307D08->axes[k].value != 0.0f)
-      c->f31c = D_00307DB4;
+      c->f31c = g_game_time;
   }
-  if (c->f31c + 5.0f < D_00307DB4) {
+  if (c->f31c + 5.0f < g_game_time) {
     if (c->c324 != 1) return;
     c->s0 = 0x16;
   }
@@ -264,7 +264,7 @@ void _func_00034360(Obj34360 *o, Ctl34360 *c)
 void func_00034730(Entity34730 *a, State34730 *b)
 {
   extern int D_00307D60, g_player;
-  extern float D_00307DB4;
+  extern float g_game_time;
   extern Vec34730 D_002EEA88;
   extern char D_001D41EC, D_001D41D8, D_001D3BBC, D_001D3BE4, D_001D3BCC, D_001D41B8, D_001D41A0;
   int func_0013F2E9(...), func_00110060(...), func_00110300(...), func_00089320(...), func_0013E469(...), func_00103210(...), func_00102E80(...), func_00103960(...), func_00110330(...);
@@ -291,7 +291,7 @@ void func_00034730(Entity34730 *a, State34730 *b)
   b->i324 = 0;
   b->i3b0 = 0;
   b->i310 = -1;
-  b->f31c = D_00307DB4;
+  b->f31c = g_game_time;
   ((Timer34730 *)&b->i328)->set(0.0f, 0.5f);
   if (func_0009F820() & 0x80) {
     Vec34730 pos(a->posF4.x, a->posF4.y, a->posF4.z);

@@ -35,7 +35,7 @@ void func_00060EC0(void) {
 
 void func_00060ED0(void)
 {
-  extern int D_00313B60, D_002EF008, D_00307DB4, D_002EF010, D_002EF000;
+  extern int D_00313B60, D_002EF008, g_game_time, D_002EF010, D_002EF000;
   extern char D_002EEFED;
   int func_00110420(...);
   int func_0009DAC0(...);
@@ -53,8 +53,8 @@ void func_00060ED0(void)
   func_00110060(*(int *)(D_002EF008 + 0x2c), mat);
   func_001105E0(D_00313B60, mat, 0);
   func_00110000(D_00313B60);
-  *(float *)&D_002EF010 = *(float *)&D_00307DB4;
-  *(float *)&D_002EF000 = *(float *)&D_00307DB4;
+  *(float *)&D_002EF010 = *(float *)&g_game_time;
+  *(float *)&D_002EF000 = *(float *)&g_game_time;
   D_002EEFED = 1;
 }
 

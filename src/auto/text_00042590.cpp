@@ -65,7 +65,7 @@ extern float D_002EE848, D_002EE84C, D_002EEA88, D_002EEA8C, D_002EEA90;
 extern int D_002EE850;
 extern int D_003080B8[16];
 extern int g_player, D_003227D0, D_003080FC;
-extern float D_001E461C, D_001D27EC, float_0_0, D_001D27B0, D_001D2B64, D_00307DB4, D_002EEA9C, D_001D3B18, D_001E3A48, D_001D2808, D_001D29F4, D_001D290C;
+extern float D_001E461C, D_001D27EC, float_0_0, D_001D27B0, D_001D2B64, g_game_time, D_002EEA9C, D_001D3B18, D_001E3A48, D_001D2808, D_001D29F4, D_001D290C;
 extern char D_002EE758, D_00307CF8, D_002EEAAC, D_002EDDA0;
 extern unsigned char D_0031151C, D_00311512;
 extern void (*D_002EAF80)(void *);
@@ -488,12 +488,12 @@ void _func_00042590(int a)
     D_002EDDA0 = 1;
     if (s[0] != 5 && s[0] != 4 && s[0] != 0x1d && s[0] != 0x1c && s[0] != 0xb && s[0] != 0xa)
         *((char *)s + 0x1aa) = 1;
-    if (D_002EEA9C + 1.0f <= D_00307DB4 && ((float *)s)[0x27] <= D_001D3B18) {
-        if ((s[0] == 0xb && D_001E3A48 + D_001D2808 < D_00307DB4) ||
-            (s[0] == 5 && s[0xc4] == 8 && D_001E3A48 + D_001D29F4 < D_00307DB4)) {
+    if (D_002EEA9C + 1.0f <= g_game_time && ((float *)s)[0x27] <= D_001D3B18) {
+        if ((s[0] == 0xb && D_001E3A48 + D_001D2808 < g_game_time) ||
+            (s[0] == 5 && s[0xc4] == 8 && D_001E3A48 + D_001D29F4 < g_game_time)) {
             if (!func_000B5650(4) || !func_000C2BF0())
                 func_00044E50();
-            D_002EEA9C = D_00307DB4;
+            D_002EEA9C = g_game_time;
         }
     }
     ((float *)s)[0x7d] = ((float *)s)[0x7d] - D_001E461C;

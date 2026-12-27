@@ -210,10 +210,10 @@ char func_000FAB60(int param_1, undefined4 *param_2)
 unsigned char _func_000FAC80(undefined4 a, unsigned int *p) { int func_000FA5B0(...); func_000FA5B0(a,p[0],p[1]); return 1; }
 
 extern char D_00307E08[];
-extern float D_00307DB4;
+extern float g_game_time;
 extern float D_001D27B0;
 extern float D_00307DBC;
-unsigned char _func_000FACA0(undefined4 a, int p) { char *src=*(char**)*(int**)(p+4); char *dst=D_00307E08; char c; do { c=*src++; *dst++=c; } while(c); D_00307DBC=D_00307DB4+D_001D27B0; return 1; }
+unsigned char _func_000FACA0(undefined4 a, int p) { char *src=*(char**)*(int**)(p+4); char *dst=D_00307E08; char c; do { c=*src++; *dst++=c; } while(c); D_00307DBC=g_game_time+D_001D27B0; return 1; }
 
 unsigned char _func_000FACD0(undefined4 param_1, undefined4 *param_2) { unsigned char func_00063C20(...); void func_00104380(...); if (!func_00063C20(param_1)) func_00104380(*param_2, *(undefined4 *)param_2[3]); return 1; }
 
@@ -521,17 +521,17 @@ unsigned char _func_000FB380(int a,int*p){int func_001313C0(unsigned int);int fu
 bool func_000FB3D0(int p, int q)
 {
   extern float float_0_0;
-  extern float D_00307DB4;
+  extern float g_game_time;
   extern float D_001D4F8C;
   bool func_000B56A0();
   bool func_00063C20(int);
   if (*(float *)(p + 0x4dc) == float_0_0)
-    *(float *)(p + 0x4dc) = D_00307DB4 + **(float **)(q + 4);
+    *(float *)(p + 0x4dc) = g_game_time + **(float **)(q + 4);
   if (func_000B56A0())
-    *(float *)(p + 0x4dc) = D_00307DB4 - D_001D4F8C;
+    *(float *)(p + 0x4dc) = g_game_time - D_001D4F8C;
   if (func_00063C20(p))
     return true;
-  if (D_00307DB4 > *(float *)(p + 0x4dc))
+  if (g_game_time > *(float *)(p + 0x4dc))
     return true;
   return false;
 }
@@ -607,7 +607,7 @@ struct D_00324B68_struct {
   void* next;   // [0x1C = 28]
 };
 extern char D_00307E08[];
-extern float D_00307DB4;
+extern float g_game_time;
 extern float D_001D27B0;
 extern float D_00307DBC;
 extern u16 D_0000FFFF;
@@ -665,7 +665,7 @@ extern u16 _D_001D2E38;
 extern u16 _D_001D2E30;
 extern u16 _D_001D29C7;
 extern float float_0_0;
-extern float _D_00307DB4;
+extern float g_game_time;
 extern float _D_001D4F8C;
 extern u16 _D_001D28F0;
 extern u16 _D_001D2E34;
@@ -673,7 +673,7 @@ extern u16 _D_001D2E38;
 extern u16 _D_001D2E30;
 extern u16 _D_001D29C7;
 extern float float_0_0;
-extern float _D_00307DB4;
+extern float g_game_time;
 extern float _D_001D4F8C;
 extern u16 _D_001D28F0;
 extern u16 _D_001D2E34;
