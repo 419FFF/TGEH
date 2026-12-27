@@ -172,7 +172,7 @@
             FLAGS
         }
     }
-    func_000C35B0();
+    plasma_init();
     for (i = 0; i < 16; i++) {
         D_00315190[i].flag = 0;
         func_00110330(D_00315190[i].obj->model, 0);

@@ -11,7 +11,7 @@ extern "C" void *memcpy(void *, const void *, unsigned);
 
 extern "C" void *memset(void*,int,unsigned);
 
-void func_000C35B0(void)
+void plasma_init(void)
 {
   extern char D_00316098;
   extern char D_001D9C38[];

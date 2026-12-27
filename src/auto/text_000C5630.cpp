@@ -147,7 +147,7 @@ void func_00088A50(int a, float b, int c);
 void func_001100D0(int a, void *out);
 void func_000C48B0(void);
 unsigned int *func_0011BDD0(int *list, int a);
-void func_000C35B0(void);
+void plasma_init(void);
 void func_00110330(Model *model, int a);
 Obj *func_0009C6A0(Obj *obj, const char *name);
 int func_0013F2E9(const char *a, const char *b);
