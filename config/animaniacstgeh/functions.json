@@ -562275,6 +562275,7 @@
   "func_000BB2C0": "update_slot_anim",
   "func_000BCDB0": "goat_game_init",
   "func_000C35B0": "plasma_init",
+  "func_000C4600": "boss_spawn_radial_shots",
   "func_000C4AC0": "stargate_animate",
   "func_000C65F0": "particle_spawn",
   "func_000C7790": "draw_arc_strip",

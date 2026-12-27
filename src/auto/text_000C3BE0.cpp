@@ -341,7 +341,7 @@ void func_000C44A0(float a, float b, int n)
   }
 }
 
-void func_000C4600(void)
+void boss_spawn_radial_shots(void)
 {
   struct Vec { float x, y, z; };
   struct Slot { int obj; char active; Vec pos; float vx, vy, vz; int pad; float spin, w; };
