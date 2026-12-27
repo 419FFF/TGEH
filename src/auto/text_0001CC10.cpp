@@ -155,6 +155,8 @@ Obj1D160 *func_0001D160(Obj1D160 *param_1)
   func_000688D0(obj->f2c);
   return obj;
 }
+// Loads an object's emitter properties ("emittime", "windmill", ...) into the
+// emitter block at +0x54 of its state, then the per-slot settings for four slots.
 void func_0001D2D0(int object)
 {
   float *func_0009C7A0(...);
@@ -169,7 +171,7 @@ void func_0001D2D0(int object)
   void func_0011CFC0(void *, float);
   extern char D_001D30A4, D_001D3098, D_001D308C, D_001D3080, D_001D307C, D_001D3078, D_001D3074, D_001D3070;
   extern char D_001D306C, D_001D3068, D_001D3064, D_001D305C, D_001D3054, D_001D304C, D_001D3044, D_001D303C;
-  struct Prop {
+  struct PropReader {
     static __forceinline bool Get(int object, const char *name, float *out)
     {
       float *func_0009C7A0(...);
@@ -181,53 +183,53 @@ void func_0001D2D0(int object)
       return false;
     }
   };
-  char *data = *(char **)(object + 0x110);
+  char *emitter = *(char **)(object + 0x110);
   float a, b, c, d;
   char name[32];
   unsigned i;
 
-  if (Prop::Get(object, &D_001D30A4, &a))
-    func_0011CE20(data + 0x54, a);
-  if (Prop::Get(object, &D_001D3098, &a))
-    func_0011CE10(data + 0x54, a);
-  a = *(float *)(data + 0x60);
-  b = *(float *)(data + 0x64) + *(float *)(data + 0x60);
-  Prop::Get(object, &D_001D308C, &a);
-  Prop::Get(object, &D_001D3080, &b);
-  func_0011CE30(data + 0x54, a, b);
-  a = *(float *)(data + 0x6c);
-  b = *(float *)(data + 0x70);
-  c = *(float *)(data + 0x74);
-  d = *(float *)(data + 0x78);
-  Prop::Get(object, &D_001D307C, &a);
-  Prop::Get(object, &D_001D3078, &b);
-  Prop::Get(object, &D_001D3074, &c);
-  Prop::Get(object, &D_001D3070, &d);
-  func_0011CE50(data + 0x54, a, b, c, d);
-  a = *(float *)(data + 0x7c);
-  b = *(float *)(data + 0x80);
-  Prop::Get(object, &D_001D306C, &a);
-  Prop::Get(object, &D_001D3068, &b);
-  func_0011CF30(data + 0x54, a, b);
-  if (Prop::Get(object, &D_001D3064, &a))
-    func_0011CF80(data + 0x54, a);
+  if (PropReader::Get(object, &D_001D30A4, &a))
+    func_0011CE20(emitter + 0x54, a);
+  if (PropReader::Get(object, &D_001D3098, &a))
+    func_0011CE10(emitter + 0x54, a);
+  a = *(float *)(emitter + 0x60);
+  b = *(float *)(emitter + 0x64) + *(float *)(emitter + 0x60);
+  PropReader::Get(object, &D_001D308C, &a);
+  PropReader::Get(object, &D_001D3080, &b);
+  func_0011CE30(emitter + 0x54, a, b);
+  a = *(float *)(emitter + 0x6c);
+  b = *(float *)(emitter + 0x70);
+  c = *(float *)(emitter + 0x74);
+  d = *(float *)(emitter + 0x78);
+  PropReader::Get(object, &D_001D307C, &a);
+  PropReader::Get(object, &D_001D3078, &b);
+  PropReader::Get(object, &D_001D3074, &c);
+  PropReader::Get(object, &D_001D3070, &d);
+  func_0011CE50(emitter + 0x54, a, b, c, d);
+  a = *(float *)(emitter + 0x7c);
+  b = *(float *)(emitter + 0x80);
+  PropReader::Get(object, &D_001D306C, &a);
+  PropReader::Get(object, &D_001D3068, &b);
+  func_0011CF30(emitter + 0x54, a, b);
+  if (PropReader::Get(object, &D_001D3064, &a))
+    func_0011CF80(emitter + 0x54, a);
   for (i = 0; i < 4; i++) {
     func_0013E469(name, &D_001D305C, i);
     if (func_0009C7A0(object, name, 0)) {
-      a = *(float *)(data + 0x8c + i * 0x30);
-      b = *(float *)(data + 0x90 + i * 0x30);
-      c = *(float *)(data + 0x94 + i * 0x30);
+      a = *(float *)(emitter + 0x8c + i * 0x30);
+      b = *(float *)(emitter + 0x90 + i * 0x30);
+      c = *(float *)(emitter + 0x94 + i * 0x30);
       func_0013E469(name, &D_001D3054, i);
-      Prop::Get(object, name, &a);
+      PropReader::Get(object, name, &a);
       func_0013E469(name, &D_001D304C, i);
-      Prop::Get(object, name, &b);
+      PropReader::Get(object, name, &b);
       func_0013E469(name, &D_001D3044, i);
-      Prop::Get(object, name, &c);
-      func_0011CF90(data + 0x54, i, a, b, c);
+      PropReader::Get(object, name, &c);
+      func_0011CF90(emitter + 0x54, i, a, b, c);
     }
   }
-  if (Prop::Get(object, &D_001D303C, &a))
-    func_0011CFC0(data + 0x54, a);
+  if (PropReader::Get(object, &D_001D303C, &a))
+    func_0011CFC0(emitter + 0x54, a);
 }
 #pragma optimize("", on)
 
