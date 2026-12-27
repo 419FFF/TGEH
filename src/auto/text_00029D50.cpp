@@ -88,7 +88,7 @@ void func_00029D50(int param_1)
   }
 }
 
-extern int *D_002ED3EC;
+extern int *model_cache_head;
 int stricmp_ci(...);
 extern int D_001D2E38;
 extern int D_001D2E34;
@@ -104,7 +104,7 @@ extern "C" void *memset(void *, int, unsigned int);
 int func_00029F00(char *name, unsigned short count)
 {
   struct LoadParams { int mesh; char type; int anim; int *skin; char shared; char keep; };
-  extern int *D_002ED3EC;
+  extern int *model_cache_head;
   extern char D_001D29C7;
   int func_00116A90(...);
   int func_00131990(...);
@@ -119,7 +119,7 @@ int func_00029F00(char *name, unsigned short count)
   LoadParams params;
   unsigned int i;
 
-  for (node = D_002ED3EC; node != 0; node = (int *)*node) {
+  for (node = model_cache_head; node != 0; node = (int *)*node) {
     obj = node[2];
     if (stricmp_ci(name, obj + 0xc) == 0) {
       *(short *)(obj + 0x2c) = *(short *)(obj + 0x2c) + 1;
@@ -148,7 +148,7 @@ int func_00029F00(char *name, unsigned short count)
     func_00110330(*slot, 0);
   }
   func_00131990(&D_001D29C7);
-  list_push_front(&D_002ED3EC, obj, obj);
+  list_push_front(&model_cache_head, obj, obj);
   return obj;
 }
 void func_0002A0C0(int param_1)

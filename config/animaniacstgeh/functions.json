@@ -562113,6 +562113,7 @@
   "D_001E3F00": "mode_table",
   "D_001E4068": "effect_defs",
   "D_001E7D4C": "g_hit_hold_time",
+  "D_002ED3EC": "model_cache_head",
   "D_002EEE70": "g_cameraLookAt",
   "D_002EEEB8": "g_cameraLedgeBlend",
   "D_002EEF08": "g_cameraPosition",
