@@ -51,10 +51,10 @@ struct EffectSlot {
 static __forceinline int find_effect_slot(int def)
 {
     extern char effect_defs[], effect_slots[];
-    extern int D_00305E20;
+    extern int effect_slot_count;
     float best = 100000.0f;
     int slot = -1;
-    for (int i = 0; i < D_00305E20; i++) {
+    for (int i = 0; i < effect_slot_count; i++) {
         if (((EffectSlot *)effect_slots)[i].type == ((EffectDef *)effect_defs)[def].type && ((EffectSlot *)effect_slots)[i].time < best) {
             slot = i;
             best = ((EffectSlot *)effect_slots)[i].time;
@@ -69,7 +69,7 @@ void __cdecl effect_start(char *name, int b, int *c, unsigned char d, unsigned c
     extern char D_001E4088[], D_001E408C[], D_001E408D[], D_001E4090[], D_001E4094[], D_001E4095[];
     extern char D_001E4098[], D_001E409C[], D_001E409D[], D_001E40A0[], D_001E40A4[], D_001E40A5[];
     extern char D_001E40A8[], D_001E40AC[], D_001E40B0[], D_001E40B8[];
-    extern int D_00305E20;
+    extern int effect_slot_count;
     extern char effect_slots[], D_00304260[];
     extern float D_001D7134, D_001D6008, D_001D286C, D_001D2868;
     float func_00131760(...);
@@ -114,7 +114,7 @@ void __cdecl effect_start(char *name, int b, int *c, unsigned char d, unsigned c
     if (idx == -1) return;
     min = D_001D7134;
     best = -1;
-    for (i = 0; i < D_00305E20; i++) {
+    for (i = 0; i < effect_slot_count; i++) {
         if (*(int *)(D_00304260 + i * 0x90 + 0x10) == *(int *)(D_001E40B8 + idx * 0x54) && *(float *)(D_00304260 + i * 0x90) < min) {
             best = i;
             min = *(float *)(D_00304260 + i * 0x90);
@@ -289,7 +289,7 @@ void _func_00091B50(S91B50 *s)
 void _func_00091CF0(void)
 {
     extern int D_001E3FE0[], D_001E4064[], D_001E40B8[], D_001E464C[], D_001E3FE4[], effect_defs[];
-    extern int D_00305E20;
+    extern int effect_slot_count;
     extern char effect_slots[];
     int func_0011D000(int, void *);
     int func_0011D270(int, void *);
@@ -323,13 +323,13 @@ void _func_00091CF0(void)
         }
         p += 0x15;
     } while ((int)p < (int)D_001E464C);
-    D_00305E20 = 0;
+    effect_slot_count = 0;
     r = D_001E3FE4;
     do {
         int i = 0;
         if (*r > 0) {
             do {
-                func_000913A0(effect_slots + D_00305E20++ * 0x90, r - 1);
+                func_000913A0(effect_slots + effect_slot_count++ * 0x90, r - 1);
                 i++;
             } while (i < *r);
         }
@@ -337,15 +337,15 @@ void _func_00091CF0(void)
     } while ((int)r < (int)effect_defs);
 }
 
-void func_00091DE0(void){ extern int D_00305E20; extern S91DE0_R D_00304204[]; int func_0011CFC0(int,int); int i; for(i=0;i<D_00305E20;i++) { S91DE0_R *p=&D_00304204[i]; p->f68=0; func_0011CFC0((int)p->o+0x54,0x3727c5ac); for(int j=0;j<p->o->n;j++){ p->o->e[j].a=0; p->o->e[j].b=0; } } }
+void func_00091DE0(void){ extern int effect_slot_count; extern S91DE0_R D_00304204[]; int func_0011CFC0(int,int); int i; for(i=0;i<effect_slot_count;i++) { S91DE0_R *p=&D_00304204[i]; p->f68=0; func_0011CFC0((int)p->o+0x54,0x3727c5ac); for(int j=0;j<p->o->n;j++){ p->o->e[j].a=0; p->o->e[j].b=0; } } }
 
 void func_00091E60(void)
 {
-  extern int D_00305E20;
+  extern int effect_slot_count;
   extern char effect_slots[];
   int func_00091B50(...);
   int i = 0;
-  if (D_00305E20 > 0) {
+  if (effect_slot_count > 0) {
     char *p = effect_slots;
     do {
       if (p[0x6c] != 0) {
@@ -353,20 +353,20 @@ void func_00091E60(void)
       }
       i++;
       p += 0x90;
-    } while (i < D_00305E20);
+    } while (i < effect_slot_count);
   }
 }
 
 void func_00091EA0(void)
 {
-  extern int D_00305E20;
+  extern int effect_slot_count;
   extern int D_00304208[];
   extern int D_001E3FE0[];
   int func_001160B0(int);
   int func_00110760(int);
   int func_0011D0E0(int);
   int i;
-  for (i = 0; i < D_00305E20; i++) {
+  for (i = 0; i < effect_slot_count; i++) {
     func_001160B0(D_00304208[i * 36 + 2]);
     func_00110760(D_00304208[i * 36]);
     func_00110760(D_00304208[i * 36 + 1]);
