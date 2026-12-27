@@ -250,6 +250,9 @@ void object_activate(int);
 void func_00029D50(int);
 void func_0002A280(int p){int *q=*(int**)(p+0x110);if(*(unsigned char*)(p+0x10)&8){object_activate(p);return;}q[5]=1;q[0]=0;q[1]=0;q[2]=0;q[4]=0;*(char*)(p+0x14)=0;func_00029D50(p);}
 
+/* Initialises an object's runtime state block (obj+0x110): reads its position and rotation properties
+   (rotation in degrees, converted to radians), clears the timers and flags, and then places the
+   object's transform in its node. */
 void func_0002A2C0(int obj)
 {
     int object_get_property(...);
@@ -271,76 +274,76 @@ void func_0002A2C0(int obj)
     void func_00110420(int, int);
     void func_00110480(int, int, int);
     void func_000F8FA0(int);
-    int *s = *(int **)(obj + 0x110);
-    float *sf = (float *)s;
-    int *p, *q;
-    float v[3];
-    float mat2[16];
-    __declspec(align(16)) float mat[16];
+    int *state = *(int **)(obj + 0x110);
+    float *state_f = (float *)state;
+    int *pos_prop, *rot_prop;
+    float dir[3];
+    float world_mat[16];
+    __declspec(align(16)) float local_mat[16];
 
-    p = (int *)object_get_property(obj, &D_001D2BD8, 0);
-    if (p != 0) {
-        s[8] = p[0];
-        s[9] = p[1];
-        s[10] = p[2];
+    pos_prop = (int *)object_get_property(obj, &D_001D2BD8, 0);
+    if (pos_prop != 0) {
+        state[8] = pos_prop[0];
+        state[9] = pos_prop[1];
+        state[10] = pos_prop[2];
     }
-    q = (int *)object_get_property(obj, &D_001D2BC4, 0);
-    if (q != 0) {
-        float *qf = (float *)q;
-        func_0012FE20(mat, qf[0] * 0.0174532942f, qf[1] * 0.0174532942f, qf[2] * 0.0174532942f);
+    rot_prop = (int *)object_get_property(obj, &D_001D2BC4, 0);
+    if (rot_prop != 0) {
+        float *rot_f = (float *)rot_prop;
+        func_0012FE20(local_mat, rot_f[0] * 0.0174532942f, rot_f[1] * 0.0174532942f, rot_f[2] * 0.0174532942f);
     } else {
-        func_0012F0F0(mat);
+        func_0012F0F0(local_mat);
     }
-    s[0xe] = 0;
-    s[0x10] = 0;
-    s[0xf] = 0;
-    s[0x11] = 0;
-    if (s[0x15] != 0) {
-        *(char *)((int)s + 0x59) = 0;
-        sf[0x14] = (float)(unsigned int)func_000482B0(s[0x15], s + 8);
-        v[0] = mat[8];
-        v[1] = 0.0f;
-        v[2] = mat[10];
-        func_0012EA60(v);
-        func_00048640(s + 0x15, s + 0x14, s + 8, v, 0, 3);
-        if (s[7] & 1)
-            s[0] = 1;
+    state[0xe] = 0;
+    state[0x10] = 0;
+    state[0xf] = 0;
+    state[0x11] = 0;
+    if (state[0x15] != 0) {
+        *(char *)((int)state + 0x59) = 0;
+        state_f[0x14] = (float)(unsigned int)func_000482B0(state[0x15], state + 8);
+        dir[0] = local_mat[8];
+        dir[1] = 0.0f;
+        dir[2] = local_mat[10];
+        func_0012EA60(dir);
+        func_00048640(state + 0x15, state + 0x14, state + 8, dir, 0, 3);
+        if (state[7] & 1)
+            state[0] = 1;
     }
-    sf[0xb] = func_00047510(mat[8], mat[10]);
-    if (s[7] & 2)
-        s[1] = 1;
-    s[0x1d] = 0;
-    s[0x1c] = 0;
-    s[0x1e] = 0;
-    s[0x19] = 0;
-    if (s[7] & 4)
-        s[2] = 1;
-    s[0x20] = 0;
-    s[0x1f] = 0;
-    *(char *)(s + 0x21) = 0;
-    if (s[0x27] != 0)
-        func_00110330(s[0x27], 0);
-    s[0x30] = 0;
-    s[0x2f] = 0;
-    if (s[7] & 0x20) {
+    state_f[0xb] = func_00047510(local_mat[8], local_mat[10]);
+    if (state[7] & 2)
+        state[1] = 1;
+    state[0x1d] = 0;
+    state[0x1c] = 0;
+    state[0x1e] = 0;
+    state[0x19] = 0;
+    if (state[7] & 4)
+        state[2] = 1;
+    state[0x20] = 0;
+    state[0x1f] = 0;
+    *(char *)(state + 0x21) = 0;
+    if (state[0x27] != 0)
+        func_00110330(state[0x27], 0);
+    state[0x30] = 0;
+    state[0x2f] = 0;
+    if (state[7] & 0x20) {
         func_00029CB0(obj);
-        *(char *)(obj + 0x14) = *(char *)((int)s + 0xdd);
+        *(char *)(obj + 0x14) = *(char *)((int)state + 0xdd);
     }
-    s[5] = 0;
-    s[6] = 1;
-    s[0x38] = 0;
+    state[5] = 0;
+    state[6] = 1;
+    state[0x38] = 0;
     func_0009D280(obj);
     func_00110330(*(int *)(obj + 0x2c), 1);
-    func_0012F120(mat2);
-    *(int *)&mat2[12] = s[8];
-    *(int *)&mat2[13] = s[9];
-    *(int *)&mat2[14] = s[10];
-    func_0012FCF0(mat2, -sf[0xb]);
-    func_00130590(mat2);
-    func_001105E0(*(int *)(obj + 0x2c), mat2, 0);
+    func_0012F120(world_mat);
+    *(int *)&world_mat[12] = state[8];
+    *(int *)&world_mat[13] = state[9];
+    *(int *)&world_mat[14] = state[10];
+    func_0012FCF0(world_mat, -state_f[0xb]);
+    func_00130590(world_mat);
+    func_001105E0(*(int *)(obj + 0x2c), world_mat, 0);
     func_00110000(*(int *)(obj + 0x2c));
     func_00110420(**(int **)(*(int *)(obj + 0x2c) + 0x2c), *(int *)(obj + 0x2c));
-    func_00110480(*(int *)(s[0x13] + 0xe0), *(int *)(obj + 0x2c), 8);
+    func_00110480(*(int *)(state[0x13] + 0xe0), *(int *)(obj + 0x2c), 8);
     func_000F8FA0(obj);
 }
 
