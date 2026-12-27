@@ -285,7 +285,7 @@ void func_00090180(int *pos, int *normal_in, int texture, float size, unsigned i
     mark_count++;
   }
 }
-void func_000903F0(int *param_1, undefined4 param_2)
+void emitter_setup(int *param_1, undefined4 param_2)
 {
   int mesh_alloc(...);
   float func_00131760(void);

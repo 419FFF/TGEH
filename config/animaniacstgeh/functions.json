@@ -562205,6 +562205,7 @@
   "func_00088BB0": "ring_effect_setup",
   "func_0008A5B0": "particle_emitter_init",
   "func_0008FC60": "draw_marks",
+  "func_000903F0": "emitter_setup",
   "func_00091510": "effect_start",
   "func_000935A0": "sparkle_emitter_init",
   "func_00094CB0": "trail_update_and_draw",
