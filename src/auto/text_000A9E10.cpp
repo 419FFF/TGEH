@@ -157,6 +157,9 @@ void func_000AA380(void)
   func_00110000(D_00313B60);
 }
 
+/* Animates the clock's two hands while the clock is running (D_003130F8 set and
+   the game in state 1): advances the clock time by its speed, works out the
+   minute and hour angles from it, and places each hand's model along its angle. */
 void func_000AA470(void)
 {
   extern char D_003130F8;
