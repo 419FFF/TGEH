@@ -33,68 +33,71 @@ static __forceinline void ProjectBox(float (*verts)[3], const void* axis, float&
     } while (--remaining);
 }
 
-char segment_clip_aabb(float *a, float *b, float *h, float *out)
+// Clips the segment from start to end against an axis-aligned box centred on the
+// origin with half-extents half. Returns 1 if the segment touches the box; when
+// out is given, writes the entry point (or the start, if it is inside).
+char segment_clip_aabb(float *start, float *end, float *half, float *out)
 {
     void func_0012E6D0(float *, float *, float *);
-    float d[3];
-    float p[3];
+    float dir[3];
+    float edge[3];
     float tmin = 1.0f;
     int i, j, k;
 
-    if (a[0] > -h[0] && a[0] < h[0] && -h[1] < a[1] && a[1] < h[1] && -h[2] < a[2] && a[2] < h[2]) {
+    if (start[0] > -half[0] && start[0] < half[0] && -half[1] < start[1] && start[1] < half[1] && -half[2] < start[2] && start[2] < half[2]) {
         if (out) {
-            out[0] = a[0];
-            out[1] = a[1];
-            out[2] = a[2];
+            out[0] = start[0];
+            out[1] = start[1];
+            out[2] = start[2];
         }
         return 1;
     }
-    if (a[0] < -h[0] && b[0] < -h[0]) return 0;
-    if (-h[1] > a[1] && -h[1] > b[1]) return 0;
-    if (-h[2] > a[2] && -h[2] > b[2]) return 0;
-    if (a[0] > h[0] && b[0] > h[0]) return 0;
-    if (a[1] > h[1] && b[1] > h[1]) return 0;
-    if (a[2] > h[2] && b[2] > h[2]) return 0;
+    if (start[0] < -half[0] && end[0] < -half[0]) return 0;
+    if (-half[1] > start[1] && -half[1] > end[1]) return 0;
+    if (-half[2] > start[2] && -half[2] > end[2]) return 0;
+    if (start[0] > half[0] && end[0] > half[0]) return 0;
+    if (start[1] > half[1] && end[1] > half[1]) return 0;
+    if (start[2] > half[2] && end[2] > half[2]) return 0;
 
-    func_0012E6D0(d, b, a);
+    func_0012E6D0(dir, end, start);
     for (i = 0; i < 3; i++) {
-        float neg = -h[i];
+        float neg = -half[i];
         float t;
-        if (a[i] < neg) {
-            t = (neg - a[i]) / d[i];
+        if (start[i] < neg) {
+            t = (neg - start[i]) / dir[i];
             if (t < tmin) {
                 j = i + 1;
                 if (j > 2) j -= 3;
                 k = i + 2;
                 if (k > 2) k -= 3;
-                p[j] = t * d[j] + a[j];
-                if (p[j] >= -h[j] && p[j] <= h[j]) {
-                    p[k] = t * d[k] + a[k];
-                    if (p[k] >= -h[k] && p[k] <= h[k]) {
+                edge[j] = t * dir[j] + start[j];
+                if (edge[j] >= -half[j] && edge[j] <= half[j]) {
+                    edge[k] = t * dir[k] + start[k];
+                    if (edge[k] >= -half[k] && edge[k] <= half[k]) {
                         if (!out) return 1;
                         tmin = t;
                         out[i] = neg;
-                        out[j] = p[j];
-                        out[k] = p[k];
+                        out[j] = edge[j];
+                        out[k] = edge[k];
                     }
                 }
             }
-        } else if (a[i] > h[i]) {
-            t = (h[i] - a[i]) / d[i];
+        } else if (start[i] > half[i]) {
+            t = (half[i] - start[i]) / dir[i];
             if (t < tmin) {
                 j = i + 1;
                 if (j > 2) j -= 3;
                 k = i + 2;
                 if (k > 2) k -= 3;
-                p[j] = t * d[j] + a[j];
-                if (p[j] >= -h[j] && p[j] <= h[j]) {
-                    p[k] = t * d[k] + a[k];
-                    if (p[k] >= -h[k] && p[k] <= h[k]) {
+                edge[j] = t * dir[j] + start[j];
+                if (edge[j] >= -half[j] && edge[j] <= half[j]) {
+                    edge[k] = t * dir[k] + start[k];
+                    if (edge[k] >= -half[k] && edge[k] <= half[k]) {
                         if (!out) return 1;
                         tmin = t;
-                        out[i] = h[i];
-                        out[j] = p[j];
-                        out[k] = p[k];
+                        out[i] = half[i];
+                        out[j] = edge[j];
+                        out[k] = edge[k];
                     }
                 }
             }
