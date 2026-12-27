@@ -13,7 +13,11 @@ struct V3_80570 { float x, y, z; };
 struct C80A70 { float x, y, z, w; };
 struct S80A70 { int p[3]; char r, g, b, a; int u[2]; int v[2]; int t[2]; int pad[2]; };
 
-int flies_create(int param_1, int *pos, int *range)
+// Creates a swarm of flies around a centre point: an object with a 1000-byte
+// particle table (40-byte entries, each a random start and end point within the
+// range box), a 25-sprite "flies\sprites\alpha.tga" effect, and registers it in
+// the global object list. Returns the new object.
+int flies_create(int parent, int *pos, int *range)
 {
   extern int D_002FBA80;
   extern int D_001D6770, D_001D6774, D_001D6778, D_001D677C;
@@ -30,7 +34,7 @@ int flies_create(int param_1, int *pos, int *range)
   unsigned char *e;
   int s[0x3d];
 
-  self = object_create(param_1, D_002FBA80, 0x110);
+  self = object_create(parent, D_002FBA80, 0x110);
   *(int *)(self + 0xfc) = func_00116A90(1000, 1, 0);
   *(int *)(self + 0xf8) = 0x19;
   *(int *)(self + 0xe0) = pos[0];
