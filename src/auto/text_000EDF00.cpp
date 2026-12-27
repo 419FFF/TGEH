@@ -478,6 +478,10 @@ static inline int PickButton(int a, int b, int c, int def)
   return def;
 }
 
+/* Fills the 0x324670.. table of per-action codes. Each of the eight input
+   slots is dropped (-1) when its bit is not set in the pad state from
+   func_0009F820, and each table entry takes the first slot still present
+   from its priority list, or a default. */
 void func_000EEFD0(void)
 {
   int func_0009F820(void);
