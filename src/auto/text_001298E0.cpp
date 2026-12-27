@@ -15,7 +15,9 @@ void func_00116FB0(int);
 
 int _func_00129680(...);
 
-int func_001298E0(int param_1, int param_2, unsigned int param_3, unsigned int param_4, int param_5)
+/* Builds a BSP-style tree from a vertex list and a list of quads, then turns the
+   tree back into a flat vertex output. Returns the new output object. */
+int func_001298E0(int src_data, int quad_data, unsigned int vert_count, unsigned int quad_count, int flags)
 {
     struct Vert { int x; float y, z; };
     struct Src { int x; float y, z; int w; };
@@ -49,17 +51,17 @@ int func_001298E0(int param_1, int param_2, unsigned int param_3, unsigned int p
 
     int *tree = (int *)func_00116A90(0xc, 1, 0);
     memset(tree, 0, 12);
-    tree[2] = func_00116A90(param_3 * 0x68, 1, 0);
+    tree[2] = func_00116A90(vert_count * 0x68, 1, 0);
     tree[1] = 0;
-    Src *src = (Src *)param_1;
+    Src *src = (Src *)src_data;
     unsigned int i;
-    for (i = 0; i < param_3; i++)
+    for (i = 0; i < vert_count; i++)
         func_00129000(tree, src[i].x, *(int *)&src[i].y, *(int *)&src[i].z);
 
     List lists[2];
     int cur = 0;
-    short *quad = (short *)param_2;
-    for (i = 0; i < param_4; i++, quad += 4) {
+    short *quad = (short *)quad_data;
+    for (i = 0; i < quad_count; i++, quad += 4) {
         char *node = (char *)func_00116A90(0x70, 1, 1);
         short *idx = (short *)func_00116A90(8, 1, 1);
         idx[0] = quad[0];
@@ -100,10 +102,10 @@ int func_001298E0(int param_1, int param_2, unsigned int param_3, unsigned int p
     }
     func_00116FB0(tree[2]);
     func_00116FB0(tree);
-    out->verts = (Vert *)func_00116A90(param_3 * 0xc, 1, 0);
+    out->verts = (Vert *)func_00116A90(vert_count * 0xc, 1, 0);
     out->count = 0;
-    for (i = 0; i < param_3; i++)
+    for (i = 0; i < vert_count; i++)
         out->Add(src[i].x, src[i].y, src[i].z);
-    func_001293C0(out->f4, param_5, param_2, param_4);
+    func_001293C0(out->f4, flags, quad_data, quad_count);
     return (int)out;
 }
