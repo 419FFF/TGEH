@@ -4,7 +4,7 @@
 extern "C" void * __cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 
-void _func_00083B30(int *self)
+void Mesh_UpdateUvsAndColors(int *self)
 {
     extern int g_player;
     float _func_00131220(...);
@@ -53,7 +53,7 @@ void func_00083CE0(void) {
     extern void (*D_002EAF80)(float);
     extern void (*D_001E4774)(int *);
     D_002EAF80 = func_00083930;
-    D_001E4774 = _func_00083B30;
+    D_001E4774 = Mesh_UpdateUvsAndColors;
 }
 #pragma optimize("", on)
 void func_00083D00(int param_1, int param_2)
