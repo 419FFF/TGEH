@@ -316,42 +316,65 @@ void func_000E8AB0(void)
 }
 #pragma optimize("", on)
 
+// Sets up the two scene objects this stage uses: looks up each object and its node, places their transforms, loads
+// their animation and sound data, records the start poses and rotation constants, and activates the player.
 void func_000E9740(void)
 {
- int func_0005CCC0(...); int find_object_by_name(...); void func_00110060(int, float *); void func_001105E0(int, const float *, int); void func_00131990(...); int func_000A1BB0(...); void object_activate(...);
- float Cos(float); float Sin(float);
- extern char D_001DC6D4,D_001D95B0,D_001D958C,D_001DC6C8,D_001DC6BC,D_001D9508,D_001D9480,D_001D29C7,D_001D94E4,D_001DC6B0;
- extern int D_00323E88,D_00323EAC,D_00323E9C,D_00323EA0,D_00323EA4,D_00323EA8,D_00323EB8,D_00323EBC,D_00323EC0,D_00323EC4,g_player;
- extern int D_00323E6C,D_00323E70,D_00323E74;
- extern float D_00323E8C,D_00323EB0,D_00323EB4,D_00323E84,D_00323E80,D_00323ECC,D_00323ED0,D_00323ED4,D_00323E68;
- __declspec(align(16)) float a[16],b[16];
- int obj;
- func_0005CCC0(17);
- func_00110060(*(int*)(find_object_by_name(&D_001DC6D4)+44),a);
- D_00323E6C=*(int*)&a[12];D_00323E70=*(int*)&a[13];D_00323E74=*(int*)&a[14];
- D_00323E88=find_object_by_name(&D_001D95B0);D_00323E8C=0;
- D_00323EAC=find_object_by_name(&D_001D958C);D_00323EB0=0;D_00323EB4=0;
- obj=D_00323E88;
- func_00110060(find_node(&D_001DC6C8),b);
- func_001105E0(object_node(obj),b,1);
- obj=D_00323EAC;
- func_00110060(find_node(&D_001DC6BC),b);
- func_001105E0(object_node(obj),b,1);
- func_00131990(&D_001D9508);
- D_00323E9C=func_000A1BB0(D_00323E88,&D_001D9480);
- D_00323EA0=func_000A1BB0(D_00323E88,&D_001D9480);
- D_00323EA4=func_000A1BB0(D_00323E88,&D_001D9480);
- D_00323EA8=func_000A1BB0(D_00323E88,&D_001D9480);
- func_00131990(&D_001D29C7);
- func_00131990(&D_001D94E4);
- D_00323EB8=func_000A1BB0(D_00323EAC,&D_001D9480);
- D_00323EBC=func_000A1BB0(D_00323EAC,&D_001DC6B0);
- D_00323EC0=func_000A1BB0(D_00323EAC,&D_001DC6B0);
- D_00323EC4=func_000A1BB0(D_00323EAC,&D_001D9480);
- func_00131990(&D_001D29C7);
- D_00323E84=0;D_00323E80=0;
- D_00323ECC=Cos(1.22173047f);D_00323ED0=Sin(1.22173047f);
- D_00323ED4=Cos(0.52359879f);D_00323E68=Sin(0.52359879f);
- object_activate(g_player);
+  int func_0005CCC0(...);
+  int find_object_by_name(...);
+  void func_00110060(int, float *);
+  void func_001105E0(int, const float *, int);
+  void func_00131990(...);
+  int func_000A1BB0(...);
+  void object_activate(...);
+  float Cos(float);
+  float Sin(float);
+  extern char D_001DC6D4, D_001D95B0, D_001D958C, D_001DC6C8, D_001DC6BC, D_001D9508, D_001D9480, D_001D29C7, D_001D94E4, D_001DC6B0;
+  extern int D_00323E88, D_00323EAC, D_00323E9C, D_00323EA0, D_00323EA4, D_00323EA8, D_00323EB8, D_00323EBC, D_00323EC0, D_00323EC4, g_player;
+  extern int D_00323E6C, D_00323E70, D_00323E74;
+  extern float D_00323E8C, D_00323EB0, D_00323EB4, D_00323E84, D_00323E80, D_00323ECC, D_00323ED0, D_00323ED4, D_00323E68;
+  __declspec(align(16)) float camera_xform[16], object_xform[16];
+  int obj;
+
+  func_0005CCC0(17);
+  func_00110060(*(int *)(find_object_by_name(&D_001DC6D4) + 44), camera_xform);
+  D_00323E6C = *(int *)&camera_xform[12];
+  D_00323E70 = *(int *)&camera_xform[13];
+  D_00323E74 = *(int *)&camera_xform[14];
+
+  D_00323E88 = find_object_by_name(&D_001D95B0);
+  D_00323E8C = 0;
+  D_00323EAC = find_object_by_name(&D_001D958C);
+  D_00323EB0 = 0;
+  D_00323EB4 = 0;
+
+  obj = D_00323E88;
+  func_00110060(find_node(&D_001DC6C8), object_xform);
+  func_001105E0(object_node(obj), object_xform, 1);
+  obj = D_00323EAC;
+  func_00110060(find_node(&D_001DC6BC), object_xform);
+  func_001105E0(object_node(obj), object_xform, 1);
+
+  func_00131990(&D_001D9508);
+  D_00323E9C = func_000A1BB0(D_00323E88, &D_001D9480);
+  D_00323EA0 = func_000A1BB0(D_00323E88, &D_001D9480);
+  D_00323EA4 = func_000A1BB0(D_00323E88, &D_001D9480);
+  D_00323EA8 = func_000A1BB0(D_00323E88, &D_001D9480);
+  func_00131990(&D_001D29C7);
+  func_00131990(&D_001D94E4);
+  D_00323EB8 = func_000A1BB0(D_00323EAC, &D_001D9480);
+  D_00323EBC = func_000A1BB0(D_00323EAC, &D_001DC6B0);
+  D_00323EC0 = func_000A1BB0(D_00323EAC, &D_001DC6B0);
+  D_00323EC4 = func_000A1BB0(D_00323EAC, &D_001D9480);
+  func_00131990(&D_001D29C7);
+
+  D_00323E84 = 0;
+  D_00323E80 = 0;
+  D_00323ECC = Cos(1.22173047f);
+  D_00323ED0 = Sin(1.22173047f);
+  D_00323ED4 = Cos(0.52359879f);
+  D_00323E68 = Sin(0.52359879f);
+
+  object_activate(g_player);
 }
 #pragma optimize("", on)
