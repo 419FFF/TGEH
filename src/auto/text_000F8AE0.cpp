@@ -276,7 +276,10 @@ void func_000F93A0(int a,int b) {
  }
 }
 
-void object_group_build(int param_1)
+/* Builds the draw groups for an object and its children. Collects every object that has the
+   0x08 flag set (the object itself when it has no children), gives each group its sorted pairs
+   with the group's root first, and allocates the group's buffer, sized for its objects. */
+void object_group_build(int object)
 {
   struct Node { int object; char pad4[2]; unsigned char flags; char pad7[5]; Node *next; };
   extern unsigned int D_00324AF8;
@@ -290,14 +293,14 @@ void object_group_build(int param_1)
   Node *node;
 
   D_00324AF8 = 0;
-  node = *(Node **)(param_1 + 0x28);
+  node = *(Node **)(object + 0x28);
   if (node) {
     for (; node; node = node->next) {
       if (*(unsigned char *)(node->object + 0x20) & 8)
         func_000F9330(node->object);
     }
   } else {
-    func_000F9330(param_1);
+    func_000F9330(object);
   }
   for (unsigned int g = 0; g < D_00324AF8; g++)
     func_000F7DE0(D_00324968[g]);
