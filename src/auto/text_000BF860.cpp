@@ -23,7 +23,10 @@ extern "C" double fabs(double);
 #pragma optimize("y", on)
 
 
-void _func_000BF860(int *param_1)
+/* Per-frame update for the Edgar hunt minigame: a timer (D_00314E68) runs while the
+ * game is in mode 0xc, the hunt starts and cues its sounds at fixed times, and once
+ * the cue is playing the camera and the target are placed and the object is drawn. */
+void _func_000BF860(int *mode)
 {
   extern float D_001E461C;
   int func_00110060(...);
@@ -45,24 +48,24 @@ void _func_000BF860(int *param_1)
   extern int D_00314D90;
   struct Vec3 { float x, y, z; };
   struct Vec4 { float x, y, z, w; };
-  struct { Mtx m; Vec4 b; __declspec(align(16)) float mtx[16]; } s;
+  struct { Mtx m; Vec4 b; __declspec(align(16)) float mtx[16]; } cam;
 
-  if (*param_1 != 0xc) {
+  if (*mode != 0xc) {
     D_00314E68 = 0.0f;
     D_00314E64 = 0;
     D_00314E65 = 0;
   } else {
     D_00314E68 = D_00314E68 + D_001E461C;
     if (D_00314E64 == 0 && D_00314E68 > 0.5f) {
-      float v[4];
+      float dir[4];
       func_00110060(*(int *)(D_00307DF8 + 0x2c), &D_00314E00);
-      v[0] = D_00314D30 - D_00314D80;
-      v[1] = 0.0f;
-      v[3] = 0.0f;
-      v[2] = D_00314D38 - D_00314D88;
-      func_0012EA60(v);
-      D_00314E30 = func_00131760() * 200.0f - 100.0f + v[0] * 200.0f + D_00314E30;
-      D_00314E38 = func_00131760() * 200.0f - 100.0f + v[2] * 200.0f + D_00314E38;
+      dir[0] = D_00314D30 - D_00314D80;
+      dir[1] = 0.0f;
+      dir[3] = 0.0f;
+      dir[2] = D_00314D38 - D_00314D88;
+      func_0012EA60(dir);
+      D_00314E30 = func_00131760() * 200.0f - 100.0f + dir[0] * 200.0f + D_00314E30;
+      D_00314E38 = func_00131760() * 200.0f - 100.0f + dir[2] * 200.0f + D_00314E38;
       D_00314E64 = 1;
     }
     if (D_00314E68 > 0.6f && D_00314E65 == 0) {
@@ -73,8 +76,8 @@ void _func_000BF860(int *param_1)
     if (D_00314E68 > 1.2f) {
       if (D_00314E65 != 0) {
         func_00103990(func_00103210(&D_001D98C8), 0);
-        func_00110060(*(int *)(D_00307DF8 + 0x2c), s.mtx);
-        if ((float)fabs(s.mtx[12] - D_00314E30) < 50.0f && (float)fabs(s.mtx[14] - D_00314E38) < 50.0f) {
+        func_00110060(*(int *)(D_00307DF8 + 0x2c), cam.mtx);
+        if ((float)fabs(cam.mtx[12] - D_00314E30) < 50.0f && (float)fabs(cam.mtx[14] - D_00314E38) < 50.0f) {
           char *p = D_00307DF8 + 0x150;
           if (p[0x25] == 0) {
             *(int *)(p + 0x10) = D_00314D90;
@@ -97,16 +100,16 @@ void _func_000BF860(int *param_1)
     func_00110060(*(int *)(obj + 0x2c), &D_00314D00);
     func_00110060(*(int *)(D_00307DF8 + 0x2c), &D_00314D50);
     f = func_00131760() * 6.2831855f;
-    func_0012FE20(&s.m, 0, f, 0);
+    func_0012FE20(&cam.m, 0, f, 0);
     BARRIER32 BARRIER16 BARRIER8 BARRIER1
-    func_0012F910(&s.m, 0.6f);
-    s.b.x = D_00314E30;
-    s.b.y = D_00314D34 + 972.0f;
-    s.b.z = D_00314E38;
-    s.b.w = 1.0f;
+    func_0012F910(&cam.m, 0.6f);
+    cam.b.x = D_00314E30;
+    cam.b.y = D_00314D34 + 972.0f;
+    cam.b.z = D_00314E38;
+    cam.b.w = 1.0f;
     a.x = D_00314E30;
     a.y = D_00314D34;
     a.z = D_00314E38;
-    func_000BDF50(&s.b, &a);
+    func_000BDF50(&cam.b, &a);
   }
 }
