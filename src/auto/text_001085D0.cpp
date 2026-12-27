@@ -274,7 +274,10 @@ found_E878:
   D_00325208 = i;
 }
 
-void func_001090B0(Buf1090B0 **param_1, int param_2)
+// Builds a 100-particle trail along the path points D_003252AC: allocates the
+// particle buffer, scatters each particle along the path segments, then sets the
+// buffer's random initial offsets, colours and sizes and the emitter's defaults.
+void func_001090B0(Buf1090B0 **particles, int emitter)
 {
     Buf1090B0 *mesh_alloc(...);
     float func_00131760(void);
@@ -289,58 +292,58 @@ void func_001090B0(Buf1090B0 **param_1, int param_2)
     int func_0011CF30(...);
     int func_0011CFC0(...);
     int func_0011CF90(...);
-    unsigned int cnt;
+    unsigned int count;
     unsigned int i, n, j, k;
-    float *a, *b;
-    *param_1 = mesh_alloc(100, 10, 10, 10, 1);
-    cnt = 0;
+    float *from, *to;
+    *particles = mesh_alloc(100, 10, 10, 10, 1);
+    count = 0;
     for (i = 0; i < D_003252AC->cnt - 1; i++) {
-        a = D_003252AC->pts + i * 4;
-        b = D_003252AC->pts + (i + 1) * 4;
-        n = (unsigned int)((double)func_0012E7F0(a, b) / D_003252B0 * D_001D27FC);
+        from = D_003252AC->pts + i * 4;
+        to = D_003252AC->pts + (i + 1) * 4;
+        n = (unsigned int)((double)func_0012E7F0(from, to) / D_003252B0 * D_001D27FC);
         for (; n > 0; n--) {
-            if (cnt < 99) {
-                (*param_1)->f4[cnt * 3] = (b[0] - a[0]) * (double)func_00131760() + a[0];
-                (*param_1)->f4[cnt * 3 + 1] = (b[1] - a[1]) * (double)func_00131760() + a[1];
-                (*param_1)->f4[cnt * 3 + 2] = (b[2] - a[2]) * (double)func_00131760() + a[2];
-                cnt++;
+            if (count < 99) {
+                (*particles)->f4[count * 3] = (to[0] - from[0]) * (double)func_00131760() + from[0];
+                (*particles)->f4[count * 3 + 1] = (to[1] - from[1]) * (double)func_00131760() + from[1];
+                (*particles)->f4[count * 3 + 2] = (to[2] - from[2]) * (double)func_00131760() + from[2];
+                count++;
             }
         }
     }
-    i = 100 - cnt;
+    i = 100 - count;
     if (i) do {
-        (*param_1)->f4[cnt * 3] = (b[0] - a[0]) * (double)func_00131760() + a[0];
-        (*param_1)->f4[cnt * 3 + 1] = (b[1] - a[1]) * (double)func_00131760() + a[1];
-        (*param_1)->f4[cnt * 3 + 2] = (b[2] - a[2]) * (double)func_00131760() + a[2];
-        cnt++;
+        (*particles)->f4[count * 3] = (to[0] - from[0]) * (double)func_00131760() + from[0];
+        (*particles)->f4[count * 3 + 1] = (to[1] - from[1]) * (double)func_00131760() + from[1];
+        (*particles)->f4[count * 3 + 2] = (to[2] - from[2]) * (double)func_00131760() + from[2];
+        count++;
     } while (--i);
     for (k = 0; k < 0x78; k += 12) {
-        *(float *)((char *)(*param_1)->fc + k) = (double)func_00131760() * D_001D2C00 + D_001D29D8;
-        *(int *)((char *)(*param_1)->fc + k + 4) = 0;
-        *(int *)((char *)(*param_1)->fc + k + 8) = 0;
+        *(float *)((char *)(*particles)->fc + k) = (double)func_00131760() * D_001D2C00 + D_001D29D8;
+        *(int *)((char *)(*particles)->fc + k + 4) = 0;
+        *(int *)((char *)(*particles)->fc + k + 8) = 0;
     }
     for (k = 0; k < 0xa0; k += 16) {
-        *(float *)((char *)(*param_1)->f14 + k) = (float)((double)func_00131760() + float_1_0) * 0.5f;
-        *(int *)((char *)(*param_1)->f14 + k + 4) = *(int *)((char *)(*param_1)->f14 + k);
-        *(int *)((char *)(*param_1)->f14 + k + 8) = *(int *)((char *)(*param_1)->f14 + k);
-        *(float *)((char *)(*param_1)->f14 + k + 12) = (float)((double)func_00131760() + float_1_0) * 0.3f;
+        *(float *)((char *)(*particles)->f14 + k) = (float)((double)func_00131760() + float_1_0) * 0.5f;
+        *(int *)((char *)(*particles)->f14 + k + 4) = *(int *)((char *)(*particles)->f14 + k);
+        *(int *)((char *)(*particles)->f14 + k + 8) = *(int *)((char *)(*particles)->f14 + k);
+        *(float *)((char *)(*particles)->f14 + k + 12) = (float)((double)func_00131760() + float_1_0) * 0.3f;
     }
     for (k = 0; k < 0x50; k += 8) {
-        *(float *)((char *)(*param_1)->f1c + k) = (float)((double)func_00131760() + float_1_0) * 60.0f;
-        *(float *)((char *)(*param_1)->f1c + k + 4) = (float)((double)func_00131760() + float_1_0) * 60.0f;
+        *(float *)((char *)(*particles)->f1c + k) = (float)((double)func_00131760() + float_1_0) * 60.0f;
+        *(float *)((char *)(*particles)->f1c + k + 4) = (float)((double)func_00131760() + float_1_0) * 60.0f;
     }
-    *(int *)&(*param_1)->f24[0] = 0;
-    *(int *)&(*param_1)->f24[1] = 0;
-    *(int *)&(*param_1)->f24[2] = 0x3f800000;
-    *(int *)&(*param_1)->f24[3] = 0x3f800000;
-    func_0011CDF0(param_2);
-    func_0011CE20(param_2, 0);
-    func_0011CE10(param_2, 0x40e80000);
-    func_0011CE30(param_2, 0x41c80000, 0x420c0000);
-    func_0011CE50(param_2, 0, 0, 0, 0);
-    func_0011CF30(param_2, 0, 0x41700000);
-    func_0011CFC0(param_2, 0x40800000);
-    func_0011CF90(param_2, 0, 0, 0xc2c80000, 0);
+    *(int *)&(*particles)->f24[0] = 0;
+    *(int *)&(*particles)->f24[1] = 0;
+    *(int *)&(*particles)->f24[2] = 0x3f800000;
+    *(int *)&(*particles)->f24[3] = 0x3f800000;
+    func_0011CDF0(emitter);
+    func_0011CE20(emitter, 0);
+    func_0011CE10(emitter, 0x40e80000);
+    func_0011CE30(emitter, 0x41c80000, 0x420c0000);
+    func_0011CE50(emitter, 0, 0, 0, 0);
+    func_0011CF30(emitter, 0, 0x41700000);
+    func_0011CFC0(emitter, 0x40800000);
+    func_0011CF90(emitter, 0, 0, 0xc2c80000, 0);
 }
 
 void func_001093A0(int param_1, int *param_2)
