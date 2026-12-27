@@ -116,7 +116,7 @@ void _func_00105D40(float param_1, char param_2)
   int func_00120ED0(...);
   int func_00121990(...);
   int func_00105990(...);
-  int func_00105510(...);
+  int text_draw_char(...);
   __declspec(align(16)) float matrix[16];
   float scroll;
   float limit;
@@ -152,7 +152,7 @@ void _func_00105D40(float param_1, char param_2)
     D_00325090 = 0;
     D_003250F8 = 0;
     D_003250E4 = 0;
-    D_0032B70C = (int)&func_00105510;
+    D_0032B70C = (int)&text_draw_char;
     func_00121990(&D_001D4E88, &D_00324F90);
     D_0032B70C = 0;
     if (D_003250F8 != 0)

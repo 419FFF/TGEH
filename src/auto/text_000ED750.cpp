@@ -37,7 +37,7 @@ void _func_000ED830(int a, int b, int c, int d, int e, int g)
   float func_001219C0(char *);
   float func_00131210(float);
   int pack_argb(float, float, float, float);
-  int func_00105510(int, int, int, int, int, int);
+  int text_draw_char(int, int, int, int, int, int);
   char buf[0x400];
   float end;
   float v;
@@ -55,7 +55,7 @@ void _func_000ED830(int a, int b, int c, int d, int e, int g)
     v = 0.0f;
   v = 1.0f - v;
   color = pack_argb(1.0f, 1.0f, 1.0f, 1.0f - v * v);
-  func_00105510(a, b, c, color, e, g);
+  text_draw_char(a, b, c, color, e, g);
 }
 
 void __cdecl _func_000ED920(void)

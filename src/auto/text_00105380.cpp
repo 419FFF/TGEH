@@ -95,7 +95,7 @@ static float D_003250A8[1];
   *(unsigned int *)((char *)&D_003250AC + offset) = param_4;
 }
 
-void func_00105510(char c, float *a, float *b, int color, float *e, float *g)
+void text_draw_char(char c, float *a, float *b, int color, float *e, float *g)
 {
   extern int D_003250E4, D_003250F8;
   static bool D_00325090;
