@@ -95,7 +95,11 @@ static float D_003250A8[1];
   *(unsigned int *)((char *)&D_003250AC + offset) = param_4;
 }
 
-void text_draw_char(char c, float *a, float *b, int color, float *e, float *g)
+// Draws one character of a text string as a textured quad. A '>' starts a
+// marked run (remembering its corners and UVs), '<' closes it, and the run's
+// box is emitted when a visible character follows; blank-looking characters
+// draw nothing.
+void text_draw_char(char c, float *top_left, float *bottom_right, int color, float *u, float *v)
 {
   extern int D_003250E4, D_003250F8;
   static bool D_00325090;
@@ -106,21 +110,21 @@ void text_draw_char(char c, float *a, float *b, int color, float *e, float *g)
   void func_00137A60(int);
   void func_00137A90(float, float);
   void func_00105480(float, float, float);
-  float x, y;
+  float pen_x, pen_y;
 
   D_003250E4--;
   if (c == '>') {
-    D_00325098[D_003250F8].x0 = a[0];
-    D_00325098[D_003250F8].y0 = a[1];
-    D_00325098[D_003250F8].x1 = b[0];
-    D_00325098[D_003250F8].y1 = b[1];
+    D_00325098[D_003250F8].x0 = top_left[0];
+    D_00325098[D_003250F8].y0 = top_left[1];
+    D_00325098[D_003250F8].x1 = bottom_right[0];
+    D_00325098[D_003250F8].y1 = bottom_right[1];
     D_00325098[D_003250F8].c = 0;
     D_00325098[D_003250F8].color = color;
-    D_00325100[0] = e[0];
-    D_00325100[1] = e[1];
-    D_00325108[0] = g[0];
+    D_00325100[0] = u[0];
+    D_00325100[1] = u[1];
+    D_00325108[0] = v[0];
     D_00325090 = true;
-    D_00325108[1] = g[1];
+    D_00325108[1] = v[1];
     return;
   }
   if (D_00325090) {
@@ -128,8 +132,8 @@ void text_draw_char(char c, float *a, float *b, int color, float *e, float *g)
       D_00325090 = false;
       if (D_003250E4 > 0)
         return;
-      D_00325098[D_003250F8].x0 = a[0];
-      D_00325098[D_003250F8].y0 = a[1];
+      D_00325098[D_003250F8].x0 = top_left[0];
+      D_00325098[D_003250F8].y0 = top_left[1];
       D_003250F8++;
       return;
     }
@@ -160,30 +164,30 @@ void text_draw_char(char c, float *a, float *b, int color, float *e, float *g)
     func_00137A60(color);
     func_00137A90(D_00325100[0], D_00325108[0]);
   }
-  y = a[1]; x = a[0];
-  func_00137A20(); D_00332738 = x; D_0033273C = y; D_00332740 = 0;
+  pen_y = top_left[1]; pen_x = top_left[0];
+  func_00137A20(); D_00332738 = pen_x; D_0033273C = pen_y; D_00332740 = 0;
   func_00137A60(color);
-  func_00137A90(e[0], g[0]);
-  y = a[1]; x = b[0];
-  func_00137A20(); D_00332738 = x; D_0033273C = y; D_00332740 = 0;
+  func_00137A90(u[0], v[0]);
+  pen_y = top_left[1]; pen_x = bottom_right[0];
+  func_00137A20(); D_00332738 = pen_x; D_0033273C = pen_y; D_00332740 = 0;
   func_00137A60(color);
-  func_00137A90(e[1], g[0]);
-  y = b[1]; x = b[0];
-  func_00137A20(); D_00332738 = x; D_0033273C = y; D_00332740 = 0;
+  func_00137A90(u[1], v[0]);
+  pen_y = bottom_right[1]; pen_x = bottom_right[0];
+  func_00137A20(); D_00332738 = pen_x; D_0033273C = pen_y; D_00332740 = 0;
   func_00137A60(color);
-  func_00137A90(e[1], g[1]);
-  y = b[1]; x = b[0];
-  func_00137A20(); D_00332738 = x; D_0033273C = y; D_00332740 = 0;
+  func_00137A90(u[1], v[1]);
+  pen_y = bottom_right[1]; pen_x = bottom_right[0];
+  func_00137A20(); D_00332738 = pen_x; D_0033273C = pen_y; D_00332740 = 0;
   func_00137A60(color);
-  func_00137A90(e[1], g[1]);
-  y = b[1]; x = a[0];
-  func_00137A20(); D_00332738 = x; D_0033273C = y; D_00332740 = 0;
+  func_00137A90(u[1], v[1]);
+  pen_y = bottom_right[1]; pen_x = top_left[0];
+  func_00137A20(); D_00332738 = pen_x; D_0033273C = pen_y; D_00332740 = 0;
   func_00137A60(color);
-  func_00137A90(e[0], g[1]);
-  y = a[1]; x = a[0];
-  func_00137A20(); D_00332738 = x; D_0033273C = y; D_00332740 = 0;
+  func_00137A90(u[0], v[1]);
+  pen_y = top_left[1]; pen_x = top_left[0];
+  func_00137A20(); D_00332738 = pen_x; D_0033273C = pen_y; D_00332740 = 0;
   func_00137A60(color);
-  func_00137A90(e[0], g[0]);
+  func_00137A90(u[0], v[0]);
 }
 
 extern "C" void *memset(void *, int, unsigned int);
