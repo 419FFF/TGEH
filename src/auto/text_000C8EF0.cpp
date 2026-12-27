@@ -208,7 +208,9 @@ void func_000C9340(int param_1)
 }
 
 #pragma optimize("y", on)
-void func_000C93F0(int param_1)
+/* Loads the setup for stage `level`: picks its tuning values, places the camera-rig
+   objects by name, and records the start and end points of the level's path. */
+void func_000C93F0(int level)
 {
   extern int D_00316D58;
   extern int D_00316D54;
@@ -262,13 +264,13 @@ void func_000C93F0(int param_1)
   int i;
   int k;
   float fVar1;
-  char name[64];
-  float m1[16];
-  float m2[16];
+  char object_name[64];
+  float transform[16];
+  float object_matrix[16];
   float pt[3];
   char *p;
   __m128 dummy = _mm_setzero_ps();
-  D_00316D58 = param_1;
+  D_00316D58 = level;
   a = (int) (*object_get_property(D_00308158, &D_001DA980, 0));
   b = (int) (*object_get_property(D_00308158, &D_001DA970, 0));
   c = (int) (*object_get_property(D_00308158, &D_001DA960, 0));
@@ -288,25 +290,25 @@ void func_000C93F0(int param_1)
   fVar1 = D_001E49F0[D_00316D58];
   D_00316B98 = D_00316B94;
   func_0005CCC0(0xe);
-  func_0013E469(name, &D_001DA948, D_00316D58);
-  func_00110060(*((int *) (find_object_by_name(name) + 0x2c)), m2);
-  func_0012F120(m1);
+  func_0013E469(object_name, &D_001DA948, D_00316D58);
+  func_00110060(*((int *) (find_object_by_name(object_name) + 0x2c)), object_matrix);
+  func_0012F120(transform);
   fVar1 = (float) (fVar1 * 0.0174532942f);
-  m1[12] = m2[12];
-  m1[13] = m2[13];
-  m1[14] = m2[14];
+  transform[12] = object_matrix[12];
+  transform[13] = object_matrix[13];
+  transform[14] = object_matrix[14];
   pt[0] = 300.0f;
   *((int *) (&pt[1])) = 0x3f91361e;
   pt[2] = fVar1;
-  func_00011E30(m1, &D_002EECC0, pt);
+  func_00011E30(transform, &D_002EECC0, pt);
   D_00316D4C = 0;
   i = 0;
   p = D_00316990;
   do
   {
     k = i + 1;
-    func_0013E469(name, &D_001DA93C, D_00316D58, k);
-    D_00316968[i] = find_object_by_name(name);
+    func_0013E469(object_name, &D_001DA93C, D_00316D58, k);
+    D_00316968[i] = find_object_by_name(object_name);
     func_00110330(*((int *) (D_00316968[i] + 0x2c)), 0);
     func_00110330(func_00110300(*((int *) (D_00316968[i] + 0x2c)), &D_001DA92C, 0), 1);
     func_00110330(func_00110300(*((int *) (D_00316968[i] + 0x2c)), &D_001DA920, 0), 0);
@@ -320,15 +322,15 @@ void func_000C93F0(int param_1)
   {
     do
     {
-      func_0013E469(name, &D_001DA93C, D_00316D58, (a + 1) + i);
-      D_00316948[i] = find_object_by_name(name);
+      func_0013E469(object_name, &D_001DA93C, D_00316D58, (a + 1) + i);
+      D_00316948[i] = find_object_by_name(object_name);
       func_00110330(*((int *) (D_00316948[i] + 0x2c)), 1);
       i++;
     }
     while (i < D_00316B90);
   }
-  func_0013E469(name, &D_001DA914, D_00316D58);
-  D_00316964 = find_object_by_name(name);
+  func_0013E469(object_name, &D_001DA914, D_00316D58);
+  D_00316964 = find_object_by_name(object_name);
   func_00110060(*((int *) (D_00316964 + 0x2c)), D_00316B50);
   D_00316940 = 0;
   func_00110060(*((int *) (D_00316948[0] + 0x2c)), &D_00316BF0);
