@@ -63,7 +63,11 @@ static __forceinline int find_effect_slot(int def)
     return slot;
 }
 
-void __cdecl effect_start(char *name, int b, int *c, unsigned char d, unsigned char e)
+// Starts one effect instance: finds the effect definition called `name`, takes the free
+// slot of its type with the smallest time, and sets up its particle geometry, colors and
+// motion from the definition's ranges. `matrix` is copied into the slot; `has_parent` and
+// `unk_flag` are stored as the slot's flags.
+void __cdecl effect_start(char *name, int owner, int *matrix, unsigned char has_parent, unsigned char unk_flag)
 {
     extern char D_001E4070[], D_001E4074[], D_001E4078[], D_001E407C[], D_001E4080[], D_001E4084[];
     extern char D_001E4088[], D_001E408C[], D_001E408D[], D_001E4090[], D_001E4094[], D_001E4095[];
@@ -72,7 +76,7 @@ void __cdecl effect_start(char *name, int b, int *c, unsigned char d, unsigned c
     extern int effect_slot_count;
     extern char effect_slots[], D_00304260[];
     extern float D_001D7134, D_001D6008, D_001D286C, D_001D2868;
-    float func_00131760(...);
+    float _func_00131760(...);
     int func_0011CDF0(...);
     int func_0011CE20(...);
     int func_0011CE10(...);
@@ -89,137 +93,137 @@ void __cdecl effect_start(char *name, int b, int *c, unsigned char d, unsigned c
     int func_000F8F40(...);
     int func_00110480(...);
     int func_0011DED0(...);
-    int idx;
-    int best;
+    int def_index;
+    int slot_index;
     int i;
-    float min;
-    char *o;
-    int off;
-    float lo, range;
-    float c0, c1, c2, c3, d0, d1, d2, d3;
-    float ang, rot;
-    float vec[3];
-    __declspec(align(16)) float mat[16];
+    float best_time;
+    char *slot;
+    int def_off;
+    float size_min, size_range;
+    float col_lo0, col_lo1, col_lo2, col_lo3, col_span0, col_span1, col_span2, col_span3;
+    float angle, tilt;
+    float dir[3];
+    __declspec(align(16)) float rot_mtx[16];
 
     {
-        extern char effect_defs[];
-        idx = -1;
+        extern char D_001E4068[];
+        def_index = -1;
         for (i = 0; i < 17; i++) {
-            if (func_0013F2E9(*(char **)(effect_defs + i * 0x54), name) == 0) {
-                idx = i;
+            if (func_0013F2E9(*(char **)(D_001E4068 + i * 0x54), name) == 0) {
+                def_index = i;
                 break;
             }
         }
     }
-    if (idx == -1) return;
-    min = D_001D7134;
-    best = -1;
+    if (def_index == -1) return;
+    best_time = D_001D7134;
+    slot_index = -1;
     for (i = 0; i < effect_slot_count; i++) {
-        if (*(int *)(D_00304260 + i * 0x90 + 0x10) == *(int *)(D_001E40B8 + idx * 0x54) && *(float *)(D_00304260 + i * 0x90) < min) {
-            best = i;
-            min = *(float *)(D_00304260 + i * 0x90);
+        if (*(int *)(D_00304260 + i * 0x90 + 0x10) == *(int *)(D_001E40B8 + def_index * 0x54) && *(float *)(D_00304260 + i * 0x90) < best_time) {
+            slot_index = i;
+            best_time = *(float *)(D_00304260 + i * 0x90);
         }
     }
-    o = effect_slots + best * 0x90;
-    *(int *)(o + 0x64) = idx;
-    *(int *)(o + 0x60) = *(int *)(D_001E4070 + idx * 0x54);
-    off = idx * 0x54;
-    lo = *(float *)(D_001E4080 + off);
-    range = *(float *)(D_001E4084 + off) - lo;
+    slot = effect_slots + slot_index * 0x90;
+    *(int *)(slot + 0x64) = def_index;
+    *(int *)(slot + 0x60) = *(int *)(D_001E4070 + def_index * 0x54);
+    def_off = def_index * 0x54;
+    size_min = *(float *)(D_001E4080 + def_off);
+    size_range = *(float *)(D_001E4084 + def_off) - size_min;
     for (i = 0; i < 0x50; i += 8) {
-        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x1c) + i) = func_00131760() * range + lo;
+        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 0x1c) + i) = _func_00131760() * size_range + size_min;
         {
-            EffectSlot *s = (EffectSlot *)o;
+            EffectSlot *s = (EffectSlot *)slot;
             *(float *)((char *)s->model->body->geo->sizes + i + 4) = *(float *)((char *)s->model->body->geo->sizes + i);
         }
     }
-    *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 4)) = 0;
-    *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 4) + 4) = 0;
-    *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 4) + 8) = 0;
-    c0 = (float)*(unsigned char *)(D_001E408C + off);
-    c1 = (float)*(unsigned char *)(D_001E4094 + off);
-    c2 = (float)*(unsigned char *)(D_001E409C + off);
-    c3 = (float)*(unsigned char *)(D_001E40A4 + off);
+    *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 4)) = 0;
+    *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 4) + 4) = 0;
+    *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 4) + 8) = 0;
+    col_lo0 = (float)*(unsigned char *)(D_001E408C + def_off);
+    col_lo1 = (float)*(unsigned char *)(D_001E4094 + def_off);
+    col_lo2 = (float)*(unsigned char *)(D_001E409C + def_off);
+    col_lo3 = (float)*(unsigned char *)(D_001E40A4 + def_off);
     {
-        float h0, h1, h2, h3;
-        h0 = (float)*(unsigned char *)(D_001E408D + off);
-        h1 = (float)*(unsigned char *)(D_001E4095 + off);
-        h2 = (float)*(unsigned char *)(D_001E409D + off);
-        h3 = (float)*(unsigned char *)(D_001E40A5 + off);
+        float col_hi0, col_hi1, col_hi2, col_hi3;
+        col_hi0 = (float)*(unsigned char *)(D_001E408D + def_off);
+        col_hi1 = (float)*(unsigned char *)(D_001E4095 + def_off);
+        col_hi2 = (float)*(unsigned char *)(D_001E409D + def_off);
+        col_hi3 = (float)*(unsigned char *)(D_001E40A5 + def_off);
         _ReadWriteBarrier();
-        d0 = h0 - c0;
-        d1 = h1 - c1;
-        d2 = h2 - c2;
-        d3 = h3 - c3;
+        col_span0 = col_hi0 - col_lo0;
+        col_span1 = col_hi1 - col_lo1;
+        col_span2 = col_hi2 - col_lo2;
+        col_span3 = col_hi3 - col_lo3;
     for (i = 0; i < 0xa0; i += 0x10) {
-        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i) = (func_00131760() * d0 + c0) * D_001D6008;
-        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i + 4) = (func_00131760() * d1 + c1) * D_001D6008;
-        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i + 8) = (func_00131760() * d2 + c2) * D_001D6008;
-        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i + 0xc) = (func_00131760() * d3 + c3) * D_001D6008;
+        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 0x14) + i) = (_func_00131760() * col_span0 + col_lo0) * D_001D6008;
+        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 0x14) + i + 4) = (_func_00131760() * col_span1 + col_lo1) * D_001D6008;
+        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 0x14) + i + 8) = (_func_00131760() * col_span2 + col_lo2) * D_001D6008;
+        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 0x14) + i + 0xc) = (_func_00131760() * col_span3 + col_lo3) * D_001D6008;
     }
     }
-    *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x24)) = 0.0f;
-    *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x24) + 4) = 0.0f;
-    *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x24) + 8) = 1.0f;
-    *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x24) + 0xc) = 1.0f;
-    func_0011CDF0(*(int *)(*(int *)(o + 4) + 0x50) + 0x30);
-    func_0011CE20(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, 0);
-    func_0011CE10(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, 0x40a00000);
-    func_0011CE30(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, *(int *)(D_001E40AC + off), *(int *)(D_001E40B0 + off));
-    func_0011CE50(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, *(int *)(D_001E4090 + off), *(int *)(D_001E4098 + off), *(int *)(D_001E40A0 + off), *(int *)(D_001E40A8 + off));
-    func_0011CF30(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, *(float *)(D_001E4088 + off), *(float *)(D_001E4088 + off));
-    func_0011CFC0(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, *(int *)(D_001E4074 + off));
+    *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 0x24)) = 0.0f;
+    *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 0x24) + 4) = 0.0f;
+    *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 0x24) + 8) = 1.0f;
+    *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 0x24) + 0xc) = 1.0f;
+    func_0011CDF0(*(int *)(*(int *)(slot + 4) + 0x50) + 0x30);
+    func_0011CE20(*(int *)(*(int *)(slot + 4) + 0x50) + 0x30, 0);
+    func_0011CE10(*(int *)(*(int *)(slot + 4) + 0x50) + 0x30, 0x40a00000);
+    func_0011CE30(*(int *)(*(int *)(slot + 4) + 0x50) + 0x30, *(int *)(D_001E40AC + def_off), *(int *)(D_001E40B0 + def_off));
+    func_0011CE50(*(int *)(*(int *)(slot + 4) + 0x50) + 0x30, *(int *)(D_001E4090 + def_off), *(int *)(D_001E4098 + def_off), *(int *)(D_001E40A0 + def_off), *(int *)(D_001E40A8 + def_off));
+    func_0011CF30(*(int *)(*(int *)(slot + 4) + 0x50) + 0x30, *(float *)(D_001E4088 + def_off), *(float *)(D_001E4088 + def_off));
+    func_0011CFC0(*(int *)(*(int *)(slot + 4) + 0x50) + 0x30, *(int *)(D_001E4074 + def_off));
     {
         struct S108 { int v[0x42]; };
         int *dst;
-        *(S108 *)(*(int *)(o + 4) + 0x54) = *(S108 *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x30);
-        dst = (int *)(o + 0x20);
-        dst[0] = c[0]; dst[1] = c[1]; dst[2] = c[2]; dst[3] = c[3];
-        dst[4] = c[4]; dst[5] = c[5]; dst[6] = c[6]; dst[7] = c[7];
-        dst[8] = c[8]; dst[9] = c[9]; dst[10] = c[10]; dst[11] = c[11];
-        dst[12] = c[12]; dst[13] = c[13]; dst[14] = c[14]; dst[15] = c[15];
+        *(S108 *)(*(int *)(slot + 4) + 0x54) = *(S108 *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x30);
+        dst = (int *)(slot + 0x20);
+        dst[0] = matrix[0]; dst[1] = matrix[1]; dst[2] = matrix[2]; dst[3] = matrix[3];
+        dst[4] = matrix[4]; dst[5] = matrix[5]; dst[6] = matrix[6]; dst[7] = matrix[7];
+        dst[8] = matrix[8]; dst[9] = matrix[9]; dst[10] = matrix[10]; dst[11] = matrix[11];
+        dst[12] = matrix[12]; dst[13] = matrix[13]; dst[14] = matrix[14]; dst[15] = matrix[15];
     }
-    *(unsigned char *)(o + 0x6d) = d;
-    *(unsigned char *)(o + 0x6e) = d & e;
-    if (d) {
-        *(int **)(o + 0x68) = c;
+    *(unsigned char *)(slot + 0x6d) = has_parent;
+    *(unsigned char *)(slot + 0x6e) = has_parent & unk_flag;
+    if (has_parent) {
+        *(int **)(slot + 0x68) = matrix;
     } else {
-        *(char **)(o + 0x68) = o + 0x20;
+        *(char **)(slot + 0x68) = slot + 0x20;
     }
-    float lo2 = *(float *)(D_001E4078 + off);
-    float range2 = *(float *)(D_001E407C + off) - lo2;
+    float ang_min = *(float *)(D_001E4078 + def_off);
+    float ang_range = *(float *)(D_001E407C + def_off) - ang_min;
     for (i = 0; i < 0x258; i += 0xc) {
-        ang = (func_00131760() * range2 + lo2) * D_001D286C;
-        rot = func_00131760() * D_001D2868;
-        vec[0] = 0.0f;
-        vec[1] = 0.0f;
-        vec[2] = 1.0f;
-        func_0012F0F0(mat);
-        func_0012FC50(mat, *(int *)&ang);
-        vec3_rotate(vec, mat);
-        func_0012F0F0(mat);
-        func_0012FD80(mat, *(int *)&rot);
-        vec3_rotate(vec, mat);
-        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0xc) + i) = vec[0];
-        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0xc) + i + 4) = vec[1];
-        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0xc) + i + 8) = vec[2];
+        angle = (_func_00131760() * ang_range + ang_min) * D_001D286C;
+        tilt = _func_00131760() * D_001D2868;
+        dir[0] = 0.0f;
+        dir[1] = 0.0f;
+        dir[2] = 1.0f;
+        func_0012F0F0(rot_mtx);
+        func_0012FC50(rot_mtx, *(int *)&angle);
+        vec3_rotate(dir, rot_mtx);
+        func_0012F0F0(rot_mtx);
+        func_0012FD80(rot_mtx, *(int *)&tilt);
+        vec3_rotate(dir, rot_mtx);
+        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 0xc) + i) = dir[0];
+        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 0xc) + i + 4) = dir[1];
+        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 0xc) + i + 8) = dir[2];
     }
     {
-        int ten = *(int *)(o + 0x10);
-        int oc;
+        int ten = *(int *)(slot + 0x10);
+        int attach;
         int r;
-        func_0012F120(mat);
-        oc = *(int *)(o + 0xc);
-        if (*(int **)(oc + 0x2c) != 0) {
-            func_00110420(oc, **(int **)(oc + 0x2c));
+        func_0012F120(rot_mtx);
+        attach = *(int *)(slot + 0xc);
+        if (*(int **)(attach + 0x2c) != 0) {
+            func_00110420(attach, **(int **)(attach + 0x2c));
         }
-        r = func_000F8F40(*(int *)(b + 0x2c));
-        *(int *)(o + 0x14) = r;
-        func_00110480(*(int *)(r + 0xe0), *(int *)(o + 0xc), 8);
-        func_0011CFC0(ten + 0x54, *(int *)(D_001E4074 + *(int *)(o + 0x64) * 0x54));
-        *(int *)(o + 0x18) = 1;
-        func_0011DED0(*(int *)(o + 0x10));
-        *(unsigned char *)(o + 0x6c) = 1;
+        r = func_000F8F40(*(int *)(owner + 0x2c));
+        *(int *)(slot + 0x14) = r;
+        func_00110480(*(int *)(r + 0xe0), *(int *)(slot + 0xc), 8);
+        func_0011CFC0(ten + 0x54, *(int *)(D_001E4074 + *(int *)(slot + 0x64) * 0x54));
+        *(int *)(slot + 0x18) = 1;
+        func_0011DED0(*(int *)(slot + 0x10));
+        *(unsigned char *)(slot + 0x6c) = 1;
     }
 }
 
