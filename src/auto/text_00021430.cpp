@@ -209,7 +209,10 @@ void func_00021900(int obj)
  n->flags &= 0xfffb;
 }
 
-void func_00021BD0(int param_1)
+/* Places an on-screen object (HUD marker or sprite) for the current camera: picks its scale from
+   the object's type, takes its two anchor points for that type from the game's table, and converts
+   the first anchor from screen coordinates to the object's position. */
+void func_00021BD0(int actor)
 {
   extern char *D_00313B60;
   extern int D_00313B54;
@@ -219,40 +222,40 @@ void func_00021BD0(int param_1)
   int func_000A2BA0(...), func_000A2BC0(...), func_000A2AE0(...), func_000A2B00(...);
   int func_000A2AA0(...), func_000A2AC0(...), func_000A2A00(...), func_000A2A50(...);
   char *cam = D_00313B60;
-  char *obj = *(char **)(param_1 + 0x110);
+  char *obj = *(char **)(actor + 0x110);
   int screen, pos;
-  float a[2], b[2];
+  float anchor[2], anchor_alt[2];
   int index;
 
   func_001100A0(D_00313B60, &screen);
-  func_001100A0(*(int *)(param_1 + 0x2c), &pos);
+  func_001100A0(*(int *)(actor + 0x2c), &pos);
   if (*(int *)(obj + 0x68) >= 4 && *(int *)(obj + 0x68) <= 7)
     *(float *)(obj + 0x88) = 2000.0f;
   else
     *(float *)(obj + 0x88) = 1000.0f;
   switch (*(int *)(obj + 0x68)) {
   case 1:
-    func_000A2B20(a);
-    func_000A2B40(b);
+    func_000A2B20(anchor);
+    func_000A2B40(anchor_alt);
     break;
   case 2:
-    func_000A2B60(a);
-    func_000A2B80(b);
+    func_000A2B60(anchor);
+    func_000A2B80(anchor_alt);
     break;
   case 3:
-    func_000A2BA0(a);
-    func_000A2BC0(b);
+    func_000A2BA0(anchor);
+    func_000A2BC0(anchor_alt);
     break;
   case 4:
   case 5:
   case 6:
   case 7:
-    func_000A2AE0(*(int *)(obj + 0x68) - 4, a);
-    func_000A2B00(*(int *)(obj + 0x68) - 4, b);
+    func_000A2AE0(*(int *)(obj + 0x68) - 4, anchor);
+    func_000A2B00(*(int *)(obj + 0x68) - 4, anchor_alt);
     break;
   case 14:
-    func_000A2A00(a);
-    func_000A2A50(b);
+    func_000A2A00(anchor);
+    func_000A2A50(anchor_alt);
     break;
   case 8:
   case 9:
@@ -290,13 +293,13 @@ void func_00021BD0(int param_1)
       if (*(int *)(obj + 0x68) == 22) index = 5;
       break;
     }
-    func_000A2AA0(index, a);
-    func_000A2AC0(index, b);
+    func_000A2AA0(index, anchor);
+    func_000A2AC0(index, anchor_alt);
     break;
   }
-  *(float *)(obj + 0x7c) = ((a[0] + a[0]) * (1.0f / 640.0f) - 1.0f) / *(float *)(cam + 0xe4) * *(float *)(obj + 0x88);
+  *(float *)(obj + 0x7c) = ((anchor[0] + anchor[0]) * (1.0f / 640.0f) - 1.0f) / *(float *)(cam + 0xe4) * *(float *)(obj + 0x88);
   float scale = *(float *)(obj + 0x88);
-  *(float *)(obj + 0x80) = (*(volatile float *)&a[1] * D_001D3320 * D_001D3324 + 1.0f) / *(float *)(cam + 0xe8) * *(float *)(obj + 0x88);
+  *(float *)(obj + 0x80) = (*(volatile float *)&anchor[1] * D_001D3320 * D_001D3324 + 1.0f) / *(float *)(cam + 0xe8) * *(float *)(obj + 0x88);
   *(float *)(obj + 0x84) = scale;
 }
 
