@@ -162,31 +162,34 @@ char _func_0008DD60(int o, int q, float r)
   return 0;
 }
 #pragma optimize("y", on)
-static __declspec(noinline) void func_0008DEC0(char *self, float *out, int center)
+/* Works out three ground-contact points of a body (x, 0, z each, four floats
+   apart in contacts) from its extents at self+0x54/0x5c, its position at
+   self+0x48/0x50 and the target point; contacts may be NULL to skip the output. */
+static __declspec(noinline) void func_0008DEC0(char *self, float *contacts, int target)
 {
   int func_0012E700(...);
   int func_0012F810(...);
   int func_00131460(float);
   int func_0012F610(...);
-  float delta[4];
+  float offset[4];
   float local[4];
-  float x;
-  float z;
+  float half_x;
+  float half_z;
 
-  func_0012E700(delta, center, self + 0x48);
-  func_0012F810(local, delta, self);
-  x = func_00131460(*(float *)(self + 0x54) * 0.005f) * 200.0f;
-  z = func_00131460(*(float *)(self + 0x5c) * 0.005f) * 200.0f;
-  if (out) {
-    out[0] = 0.0f;
-    out[1] = 0.0f;
-    out[2] = 0.0f;
-    out[4] = 0.0f;
-    out[5] = 0.0f;
-    out[6] = 0.0f;
-    out[8] = 0.0f;
-    out[9] = 0.0f;
-    out[10] = 0.0f;
+  func_0012E700(offset, target, self + 0x48);
+  func_0012F810(local, offset, self);
+  half_x = func_00131460(*(float *)(self + 0x54) * 0.005f) * 200.0f;
+  half_z = func_00131460(*(float *)(self + 0x5c) * 0.005f) * 200.0f;
+  if (contacts) {
+    contacts[0] = 0.0f;
+    contacts[1] = 0.0f;
+    contacts[2] = 0.0f;
+    contacts[4] = 0.0f;
+    contacts[5] = 0.0f;
+    contacts[6] = 0.0f;
+    contacts[8] = 0.0f;
+    contacts[9] = 0.0f;
+    contacts[10] = 0.0f;
   }
   switch (*(int *)(self + 0x44)) {
   case 1:
@@ -194,94 +197,94 @@ static __declspec(noinline) void func_0008DEC0(char *self, float *out, int cente
     if (local[0] > 0.0f) {
       if (local[0] >= *(float *)(self + 0x54)) {
         if (local[2] >= *(float *)(self + 0x5c)) {
-          out[0] = x;
-          out[2] = -z;
-          out[4] = x;
-          out[6] = z;
-          out[8] = -x;
-          out[10] = z;
+          contacts[0] = half_x;
+          contacts[2] = -half_z;
+          contacts[4] = half_x;
+          contacts[6] = half_z;
+          contacts[8] = -half_x;
+          contacts[10] = half_z;
         } else if (local[2] <= -*(float *)(self + 0x5c)) {
-          out[0] = -x;
-          out[2] = -z;
-          out[4] = x;
-          out[6] = -z;
-          out[8] = x;
-          out[10] = z;
+          contacts[0] = -half_x;
+          contacts[2] = -half_z;
+          contacts[4] = half_x;
+          contacts[6] = -half_z;
+          contacts[8] = half_x;
+          contacts[10] = half_z;
         } else {
-          out[0] = x;
-          out[2] = -z;
-          out[4] = x;
-          out[6] = z;
-          out[8] = x;
-          out[10] = z;
+          contacts[0] = half_x;
+          contacts[2] = -half_z;
+          contacts[4] = half_x;
+          contacts[6] = half_z;
+          contacts[8] = half_x;
+          contacts[10] = half_z;
         }
       } else if (local[2] >= 0.0f) {
-        out[0] = x;
-        out[2] = z;
-        out[4] = -x;
-        out[6] = z;
-        out[8] = -x;
-        out[10] = z;
+        contacts[0] = half_x;
+        contacts[2] = half_z;
+        contacts[4] = -half_x;
+        contacts[6] = half_z;
+        contacts[8] = -half_x;
+        contacts[10] = half_z;
       } else {
-        out[0] = -x;
-        out[2] = -z;
-        out[4] = x;
-        out[6] = -z;
-        out[8] = x;
-        out[10] = -z;
+        contacts[0] = -half_x;
+        contacts[2] = -half_z;
+        contacts[4] = half_x;
+        contacts[6] = -half_z;
+        contacts[8] = half_x;
+        contacts[10] = -half_z;
       }
     } else {
       if (local[0] <= -*(float *)(self + 0x54)) {
         if (local[2] >= *(float *)(self + 0x5c)) {
-          out[0] = x;
-          out[2] = z;
-          out[4] = -x;
-          out[6] = z;
-          out[8] = -x;
-          out[10] = -z;
+          contacts[0] = half_x;
+          contacts[2] = half_z;
+          contacts[4] = -half_x;
+          contacts[6] = half_z;
+          contacts[8] = -half_x;
+          contacts[10] = -half_z;
         } else if (local[2] <= -*(float *)(self + 0x5c)) {
-          out[0] = -x;
-          out[2] = z;
-          out[4] = -x;
-          out[6] = -z;
-          out[8] = x;
-          out[10] = -z;
+          contacts[0] = -half_x;
+          contacts[2] = half_z;
+          contacts[4] = -half_x;
+          contacts[6] = -half_z;
+          contacts[8] = half_x;
+          contacts[10] = -half_z;
         } else {
-          out[0] = -x;
-          out[2] = z;
-          out[4] = -x;
-          out[6] = -z;
-          out[8] = -x;
-          out[10] = -z;
+          contacts[0] = -half_x;
+          contacts[2] = half_z;
+          contacts[4] = -half_x;
+          contacts[6] = -half_z;
+          contacts[8] = -half_x;
+          contacts[10] = -half_z;
         }
       } else if (local[2] >= 0.0f) {
-        out[0] = x;
-        out[2] = z;
-        out[4] = -x;
-        out[6] = z;
-        out[8] = -x;
-        out[10] = z;
+        contacts[0] = half_x;
+        contacts[2] = half_z;
+        contacts[4] = -half_x;
+        contacts[6] = half_z;
+        contacts[8] = -half_x;
+        contacts[10] = half_z;
       } else {
-        out[0] = -x;
-        out[2] = -z;
-        out[4] = x;
-        out[6] = -z;
-        out[8] = x;
-        out[10] = -z;
+        contacts[0] = -half_x;
+        contacts[2] = -half_z;
+        contacts[4] = half_x;
+        contacts[6] = -half_z;
+        contacts[8] = half_x;
+        contacts[10] = -half_z;
       }
     }
     break;
   }
-  if (out) {
-    func_0012F610(out, self);
-    func_0012F610(out + 4, self);
-    func_0012F610(out + 8, self);
-    out[0] += *(float *)(self + 0x48);
-    out[2] += *(float *)(self + 0x50);
-    out[4] += *(float *)(self + 0x48);
-    out[6] += *(float *)(self + 0x50);
-    out[8] += *(float *)(self + 0x48);
-    out[10] += *(float *)(self + 0x50);
+  if (contacts) {
+    func_0012F610(contacts, self);
+    func_0012F610(contacts + 4, self);
+    func_0012F610(contacts + 8, self);
+    contacts[0] += *(float *)(self + 0x48);
+    contacts[2] += *(float *)(self + 0x50);
+    contacts[4] += *(float *)(self + 0x48);
+    contacts[6] += *(float *)(self + 0x50);
+    contacts[8] += *(float *)(self + 0x48);
+    contacts[10] += *(float *)(self + 0x50);
   }
 }
 #pragma optimize("y", on)
