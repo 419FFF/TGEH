@@ -601,66 +601,70 @@ static __declspec(noinline) void func_00139690(int self)
   func_00139460(self, *(int *)(self + 0xbc));
 }
 
-static __declspec(noinline) void func_001396C0(int obj, int k)
+// Fills streaming buffer `slot` with the next 0x12000 bytes of the file, wrapping to the
+// start of the file's loop when it runs out (or zero-filling if the file doesn't loop), then
+// hands the buffer to the sink. On the last slot of a stopping or ending stream it moves the
+// state on (to the loop-end handler, or to 2 or 4).
+static __declspec(noinline) void func_001396C0(int reader, int slot)
 {
     extern int D_00332AD8;
     extern char * D_00332AD4;
     int func_0013AF70(...), func_0013AF50(...), func_0012E460(...), func_00131EB0(...), file_read(...);
     struct Packet { int data; unsigned int size; int done; int *status; int event; int stamp; };
-    unsigned int rem, cnt;
-    int off;
+    unsigned int remaining, count;
+    int offset;
     char *buf;
 
-    if (*(int *)(obj + 0x90) == 1 && k == 0) {
+    if (*(int *)(reader + 0x90) == 1 && slot == 0) {
         func_0013AF70(D_00332AD8);
-        *(int *)(obj + 0xc) = func_0012E460(*(int *)(obj + 0x94));
-        func_00131EB0(*(int *)(obj + 0x94), *(int *)(*(int *)(obj + 0xc) + 0x1c), 0);
-        *(int *)(obj + 0x98) = 0;
-        ::func_00139200((char *)obj);
+        *(int *)(reader + 0xc) = func_0012E460(*(int *)(reader + 0x94));
+        func_00131EB0(*(int *)(reader + 0x94), *(int *)(*(int *)(reader + 0xc) + 0x1c), 0);
+        *(int *)(reader + 0x98) = 0;
+        ::func_00139200((char *)reader);
         func_0013AF50(D_00332AD8);
     }
     buf = D_00332AD4;
-    rem = 0x12000;
-    off = 0;
+    remaining = 0x12000;
+    offset = 0;
     func_0013AF70(D_00332AD8);
-    while (rem > 0) {
-        cnt = *(int *)(*(int *)(obj + 0xc) + 0x20) - *(int *)(obj + 0x98);
-        if (cnt >= rem) {
-            file_read(*(int *)(obj + 0x94), buf + off, rem);
-            *(int *)(obj + 0x98) += rem;
+    while (remaining > 0) {
+        count = *(int *)(*(int *)(reader + 0xc) + 0x20) - *(int *)(reader + 0x98);
+        if (count >= remaining) {
+            file_read(*(int *)(reader + 0x94), buf + offset, remaining);
+            *(int *)(reader + 0x98) += remaining;
             break;
         }
-        file_read(*(int *)(obj + 0x94), buf + off, cnt);
-        *(int *)(obj + 0x98) += cnt;
-        off += cnt;
-        rem -= cnt;
-        if ((*(unsigned char *)(obj + 0xb8) & 2) == 0) {
-            memset(buf + off, 0, rem);
-            *(char *)(obj + 0xba) = 1;
+        file_read(*(int *)(reader + 0x94), buf + offset, count);
+        *(int *)(reader + 0x98) += count;
+        offset += count;
+        remaining -= count;
+        if ((*(unsigned char *)(reader + 0xb8) & 2) == 0) {
+            memset(buf + offset, 0, remaining);
+            *(char *)(reader + 0xba) = 1;
             break;
         }
-        func_00131EB0(*(int *)(obj + 0x94), *(int *)(*(int *)(obj + 0xc) + 0x1c), 0);
-        *(int *)(obj + 0x98) = 0;
+        func_00131EB0(*(int *)(reader + 0x94), *(int *)(*(int *)(reader + 0xc) + 0x1c), 0);
+        *(int *)(reader + 0x98) = 0;
     }
     func_0013AF50(D_00332AD8);
-    memcpy(((void **)(obj + 0xa0))[k], buf, 0x12000);
-    ((int *)(obj + 0xac))[k] = 0x8000000a;
+    memcpy(((void **)(reader + 0xa0))[slot], buf, 0x12000);
+    ((int *)(reader + 0xac))[slot] = 0x8000000a;
     Packet packet;
     memset(&packet, 0, sizeof(packet));
-    packet.data = ((int *)(obj + 0xa0))[k];
+    packet.data = ((int *)(reader + 0xa0))[slot];
     packet.size = 0x12000;
-    packet.status = &((int *)(obj + 0xac))[k];
-    int *stream = *(int **)(obj + 0x9c);
+    packet.status = &((int *)(reader + 0xac))[slot];
+    int *stream = *(int **)(reader + 0x9c);
     (*(void (__stdcall ***)(int *, void *, int))stream)[4](stream, &packet, 0);
-    int state = *(int *)(obj + 0x90);
-    if ((state == 3 || state == 1) && k == 2) {
+    int state = *(int *)(reader + 0x90);
+    if ((state == 3 || state == 1) && slot == 2) {
         if (state == 1) {
-            if (*(unsigned char *)(obj + 0xb8) & 4)
-                func_00139690(obj);
+            if (*(unsigned char *)(reader + 0xb8) & 4)
+                func_00139690(reader);
             else
-                *(int *)(obj + 0x90) = 2;
+                *(int *)(reader + 0x90) = 2;
         } else {
-            *(int *)(obj + 0x90) = 4;
+            *(int *)(reader + 0x90) = 4;
         }
     }
 }
