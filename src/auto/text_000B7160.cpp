@@ -124,7 +124,7 @@ void func_000B7340(void)
 
 void func_000B7480(void)
 {
-    extern float D_001E461C, D_00314054, D_00314170, float_0_0;
+    extern float frame_time, D_00314054, D_00314170, float_0_0;
     extern int D_003142E4, D_00314240;
     void func_000B54A0(int);
     void func_000B54B0(int);
@@ -132,7 +132,7 @@ void func_000B7480(void)
     char *p;
 
     p = (char *)D_00314240;
-    if ((D_00314054 += D_001E461C) > 0.0f) {
+    if ((D_00314054 += frame_time) > 0.0f) {
         switch (D_003142E4) {
         case 0:
             func_000B54A0(0);
@@ -165,7 +165,7 @@ void func_000B7480(void)
         }
     }
     if ((double)float_0_0 != (double)D_00314170) {
-        if ((D_00314170 -= D_001E461C) < 0.0f) {
+        if ((D_00314170 -= frame_time) < 0.0f) {
             D_00314170 = 0.0f;
             func_000B7340();
         }

@@ -194,7 +194,7 @@ void slide_state_update(SlideObject *object, SlideState *self)
 {
     extern int D_00313AF8, D_00313A88, D_00313A68, D_00313B54, D_003080FC;
     extern unsigned int frame_rate;
-    extern float D_001E461C, D_002EE848, D_002EE850;
+    extern float frame_time, D_002EE848, D_002EE850;
     extern char D_001D2968, D_002EDDE8;
     bool func_000A21A0(int);
     float func_000A2310(char *);
@@ -283,14 +283,14 @@ void slide_state_update(SlideObject *object, SlideState *self)
         }
     }
 
-    self->vel.y -= D_001E461C * 4000.0f;
+    self->vel.y -= frame_time * 4000.0f;
     if (self->vel.y < -3000.0f)
         self->vel.y = -3000.0f;
     float moved = self->mtx.m[13];
     SlideQuery query;
     memset(&query, 0, sizeof(query));
     query.type = 0x59;
-    query.move.y = D_001E461C * self->vel.y;
+    query.move.y = frame_time * self->vel.y;
     query.callback = func_0002E300;
     query.context = &D_002EDDE8;
     query.radius = 30.0f;
@@ -309,7 +309,7 @@ void slide_state_update(SlideObject *object, SlideState *self)
         self->carrying = 0;
     }
     moved = self->mtx.m[13] - moved;
-    if (D_001E461C * -40000.0f > self->vel.y && D_001E461C * self->vel.y < moved)
+    if (frame_time * -40000.0f > self->vel.y && frame_time * self->vel.y < moved)
         self->vel.y = frame_rate * moved;
 }
 #pragma optimize("", on)

@@ -100,7 +100,7 @@ void _func_00024910(char *o)
   void func_00028B40(char *);
   void func_000120B0(char *, float, int, int);
   extern char D_001D28FC[], D_0000FFFF;
-  extern float D_001E461C;
+  extern float frame_time;
   extern unsigned int frame_rate;
   extern char *D_00307DF8;
   extern void (*D_002EAF80)(void *);
@@ -132,13 +132,13 @@ void _func_00024910(char *o)
   playerPos.z = *(float *)(D_00307DF8 + 0xf0);
   func_0012F7A0((Vec3_24910 *)&playerPos, playerMat);
   if (s->cooldown > 0.0f)
-    s->cooldown -= D_001E461C;
+    s->cooldown -= frame_time;
   char *sense = s->sense;
   int flags = func_00047960(o, sense, s->senseFar, s->senseNear, 0x19, 0);
   volatile int seen;
   if ((seen = flags & 3) || s->state == 8) {
     if (s->state != 10 && s->state != 12 && s->state != 13 && s->state != 14 && s->state != 11) {
-      s->lookTime += D_001E461C;
+      s->lookTime += frame_time;
       if (s->lookTime >= s->lookDelay && func_000471B0(s->mover, &s->pos, 0))
         s->state = 9;
     }
@@ -158,7 +158,7 @@ void _func_00024910(char *o)
       s->state = 7;
       s->timer = 0.0f;
     }
-    s->timer += D_001E461C;
+    s->timer += frame_time;
     if (s->timer > s->duration && func_0004F9B0(o, s->patrol, flags))
       s->state = 2;
     s->nodeTo = s->nodeFrom;
@@ -193,7 +193,7 @@ void _func_00024910(char *o)
       func_0012EA60(&dir);
       heading.x = dir.x;
       heading.y = dir.z;
-      func_00046F90(s->mover, *s->speed, D_001E461C, s->step, 3.4028235e+38f, &heading);
+      func_00046F90(s->mover, *s->speed, frame_time, s->step, 3.4028235e+38f, &heading);
       s->nextState = 4;
       s->state = 5;
     } else if (r == 3) {
@@ -232,11 +232,11 @@ void _func_00024910(char *o)
         func_0012EA60(&dir);
         heading.x = dir.x;
         heading.y = dir.z;
-        func_00046F90(s->mover, *s->speed, D_001E461C, s->step, 3.4028235e+38f, &heading);
+        func_00046F90(s->mover, *s->speed, frame_time, s->step, 3.4028235e+38f, &heading);
         s->nextState = 15;
         s->state = 5;
       } else if (!path_find_to_target(s->mover, &s->pos)) {
-        func_00046F90(s->mover, *s->speed, D_001E461C, s->step, 3.4028235e+38f, 0);
+        func_00046F90(s->mover, *s->speed, frame_time, s->step, 3.4028235e+38f, 0);
         s->nextState = 15;
         s->state = 5;
       } else {
@@ -247,7 +247,7 @@ void _func_00024910(char *o)
     break;
   }
   case 4:
-    s->timer += D_001E461C;
+    s->timer += frame_time;
     if (s->timer >= s->duration && seen) {
       s->state = 7;
       break;
@@ -340,7 +340,7 @@ void _func_00024910(char *o)
       r = func_00045F80(s->mover, &p);
     }
     if (r == 0) {
-      func_00046F90(s->mover, *s->runSpeed, D_001E461C, s->step, 0.5f, 0);
+      func_00046F90(s->mover, *s->runSpeed, frame_time, s->step, 0.5f, 0);
       s->nextState = 8;
       s->state = 5;
       s->duration = 1.0f;
@@ -351,7 +351,7 @@ void _func_00024910(char *o)
     break;
   }
   case 8:
-    s->timer += D_001E461C;
+    s->timer += frame_time;
     if (s->timer > s->duration && !(func_00047960(o, sense, s->senseFar, s->senseNear, 0x19, 0) & 3)) {
       s->duration = 0.5f;
       func_0004ECA0(o, s->patrol);
@@ -367,7 +367,7 @@ void _func_00024910(char *o)
       func_00045C20(s->mover, 1, 1);
       node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &m);
       if (!func_00045F80(s->mover, m.m[3])) {
-        func_00046F90(s->mover, *s->runSpeed, D_001E461C, s->step, 0.5f, 0);
+        func_00046F90(s->mover, *s->runSpeed, frame_time, s->step, 0.5f, 0);
         s->nextState = 8;
         s->state = 5;
       } else {
@@ -432,7 +432,7 @@ void _func_00024910(char *o)
     *(unsigned short *)(o + 0x10) &= ~0x100;
     break;
   case 15:
-    s->timer += D_001E461C;
+    s->timer += frame_time;
     if (s->timer >= s->duration && func_000471B0(s->mover, &s->pos, 0) && seen) {
       s->state = 7;
       break;

@@ -37,7 +37,7 @@ static __inline char hit21500(int o, float *m, float radius) { return func_00012
 void func_00021500(int obj)
 {
   extern float float_0_0;
-  extern float D_001E461C;
+  extern float frame_time;
   extern float D_001D32C8;
   extern float D_001D32C4;
   extern float float_1_0;
@@ -66,7 +66,7 @@ void func_00021500(int obj)
     switch (s->state)
     {
       case 0:
-        if (!((s->timer -= D_001E461C) <= float_0_0))
+        if (!((s->timer -= frame_time) <= float_0_0))
           break;
         if (s->loud)
           func_00110330(*(int *) (obj + 0x2c), 1);
@@ -80,9 +80,9 @@ void func_00021500(int obj)
         s->state = 2;
       }
       case 2:
-        func_0012ED20(step, &s->speed, D_001E461C);
+        func_0012ED20(step, &s->speed, frame_time);
         func_0012E590(&s->position, step);
-        *(float *) &s->speed.y -= D_001E461C * s->gravity;
+        *(float *) &s->speed.y -= frame_time * s->gravity;
         func_0012F120(mtx);
         func_0012E590(&s->rotation, s->spin);
         func_0012FE20(mtx, s->rotation.x, s->rotation.y, s->rotation.z);
@@ -110,7 +110,7 @@ void func_00021500(int obj)
       s->state = 1;
       return;
     case 2:
-      if ((s->timer -= D_001E461C) <= float_0_0)
+      if ((s->timer -= frame_time) <= float_0_0)
         func_00020D20(obj);
       return;
     case 1:

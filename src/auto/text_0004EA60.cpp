@@ -436,7 +436,7 @@ fail:
 unsigned char func_0004F7D0(int a, int b, int *c) {
  int func_000476A0(...);
  float func_000A2310(...);
- extern float D_001E461C, D_001D28E4;
+ extern float frame_time, D_001D28E4;
  unsigned char z;
  if (*(int *)(b+0x58)) {
   float x = func_000A2310(a+100);
@@ -449,7 +449,7 @@ unsigned char func_0004F7D0(int a, int b, int *c) {
   int i = c[0x14];
   if (i == *(int *)c[0]) i = 0;
   float t = *(float *)(*(int *)(c[0]+4) + i*0x10 + 4);
-  float d = D_001D28E4 * *(float *)(c+0x18) * D_001E461C;
+  float d = D_001D28E4 * *(float *)(c+0x18) * frame_time;
   if (*(float *)(b+0x13c) > t) {
    d = *(float *)(b+0x13c) - d;
    if (d > t) *(float *)(b+0x13c) = d; else *(float *)(b+0x13c) = t;

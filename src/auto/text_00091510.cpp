@@ -239,7 +239,7 @@ struct S91B50 {
 void particle_trail_update(S91B50 *s)
 {
     extern unsigned int frame_rate;
-    extern float D_001E461C;
+    extern float frame_time;
     extern S91B50_Kind D_001E40B4[];
     int vec3_sub(...);
     int vec3_add_to(...);
@@ -279,7 +279,7 @@ void particle_trail_update(S91B50 *s)
         node_commit_matrix(s->node);
     }
     if (s->timer > 0.0f) {
-        s->timer -= D_001E461C;
+        s->timer -= frame_time;
         if (s->timer <= 0.0f) {
             s->timer = 0.0f;
             s->state = 2;

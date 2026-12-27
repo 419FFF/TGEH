@@ -8,7 +8,7 @@ int find_object_by_name(...);
 extern char D_002EDDE8, D_001D42A4, D_001D3CD4, D_001D3CB8, D_002EE940, D_002EE9A0, D_00307CF8;
 extern float D_002EE970, D_002EE974, D_002EE978, D_002EE980, D_002EE984, D_002EE988;
 extern float D_002EE9D0, D_002EE9D4, D_002EE9D8, D_002EE9E0, D_002EE9E4, D_002EE9E8;
-extern float D_001D314C, float_1_0, D_001D2A28, D_001D3334, float_0_1, D_001D4208, D_001D4204, float_0_0, D_001E461C, D_001D35F8, D_001D2B64, D_001D42A0, D_001D31C8, D_001D2804, D_001D2B98, D_001D429C, D_001D2BF4, D_001D4298;
+extern float D_001D314C, float_1_0, D_001D2A28, D_001D3334, float_0_1, D_001D4208, D_001D4204, float_0_0, frame_time, D_001D35F8, D_001D2B64, D_001D42A0, D_001D31C8, D_001D2804, D_001D2B98, D_001D429C, D_001D2BF4, D_001D4298;
 extern int D_00307D08, D_00313B34, D_00313AD0, D_00313B2C, D_00313B3C;
 void func_0012F7A0(float *, float *);
 char func_00069E60(float *, float *, void *, float *, int);
@@ -209,10 +209,10 @@ void func_00035770(char *a, char *p)
         vec3_rotate(X, M);
         func_00068DA0(M, X, 0);
         if (INPUT_35770->axes[D_00313B2C].value == 0.0f && INPUT_35770->axes[D_00313B3C].value == 0.0f)
-            M[13] -= D_001E461C * 50.0f;
+            M[13] -= frame_time * 50.0f;
         node_set_matrix(*(int *)(a + 0x2c), M, 1);
         MatrixStore((float *)(p + 0x10), M);
-        *(float *)(p + 0x318) += D_001E461C;
+        *(float *)(p + 0x318) += frame_time;
         t = func_000A2310(a + 0x64);
         if (t > (*(unsigned int **)(p + 0x350))[1])
             x = t - **(unsigned int **)(p + 0x354);

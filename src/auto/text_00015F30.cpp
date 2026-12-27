@@ -42,7 +42,7 @@ struct Mover {
 void func_00015F30(char *a)
 {
   extern char *g_player;
-  extern float D_001E461C;
+  extern float frame_time;
   extern char D_001D2968[], D_001D2A8C[];
   void node_copy_front_matrix(int, float *);
   void func_0012F7A0(float *, float *);
@@ -166,7 +166,7 @@ void func_00015F30(char *a)
       if (*s->path) {
         ((MoverVec *)s->saved)->Copy(*(MoverVec *)pos);
         if (path_update_target(s->path, cam, s->radius) == 0) {
-          func_00046F90(s->path, *s->speedA, D_001E461C, s->speed, 0.5f, 0);
+          func_00046F90(s->path, *s->speedA, frame_time, s->speed, 0.5f, 0);
           anim = s->anim1;
           anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
           s->state = 6;
@@ -186,7 +186,7 @@ void func_00015F30(char *a)
       func_00045D00(s->path, s->pos);
       func_00045C20(s->path, 1, 0);
       if (path_update_target(s->path, cam, s->radius) == 0)
-        func_00046F90(s->path, *s->speedA, D_001E461C, s->speed, 0.5f, 0);
+        func_00046F90(s->path, *s->speedA, frame_time, s->speed, 0.5f, 0);
       else
         s->state = 7;
     }
@@ -231,7 +231,7 @@ void func_00015F30(char *a)
     func_00045C20(s->path, 1, 0);
     if (func_000461D0(s->path, s->path + 0xf0) == 0) {
       s->state = 8;
-      func_00046F90(s->path, *s->speedB, D_001E461C, s->speed, 3.4028235e38f, 0);
+      func_00046F90(s->path, *s->speedB, frame_time, s->speed, 3.4028235e38f, 0);
       anim = s->anim0;
       anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
       func_000492F0(s->path, s->pos, &s->dist);
@@ -268,7 +268,7 @@ void func_00015F30(char *a)
   case 11:
     manual = 1;
     if (s->timer > 0.0f) {
-      s->timer -= D_001E461C;
+      s->timer -= frame_time;
       if (s->timer <= 0.0f) {
         func_0007A5C0(*(int *)(a + 0x2c), a);
         s->timer = -1.0f;
@@ -284,7 +284,7 @@ void func_00015F30(char *a)
       if (path_update_target(s->path, cam, s->radius) == 0) {
         anim = s->anim1;
         anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.1f);
-        func_00046F90(s->path, *s->speedA, D_001E461C, s->speed, 0.5f, 0);
+        func_00046F90(s->path, *s->speedA, frame_time, s->speed, 0.5f, 0);
         s->state = 6;
       } else {
         s->state = 7;
@@ -296,7 +296,7 @@ void func_00015F30(char *a)
   here.z = *(float *)(a + 0xf0);
   here.y = 0.0f;
   func_000475E0(out, &here.x, s->pos, s->dist, 0);
-  step = D_001E461C * step;
+  step = frame_time * step;
   if (manual) {
     object_snap_to_ground(a, out, s->pos, *s->unk10, 0, step, 0);
   } else {

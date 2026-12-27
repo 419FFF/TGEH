@@ -31,7 +31,7 @@ extern void node_set_matrix(int, float *, int);
 void totem_update_steam(void)
 {
   extern float D_001D8FB4, float_0_1, D_001D2BB4, float_0_0, D_001D8FB0, D_001D4F8C;
-  extern float D_001D8FAC, D_001D286C, D_001E461C, D_001D27EC;
+  extern float D_001D8FAC, D_001D286C, frame_time, D_001D27EC;
   extern float D_001E4758[], D_001E4764[];
   extern char D_001D8F64, D_001D8FA4, D_001D8F58;
   extern int D_0031429C, D_00314174;
@@ -101,7 +101,7 @@ void totem_update_steam(void)
           if ((double)float_0_0 == (double)D_0031405C)
             func_000F9C00(obj, &D_001D8FA4);
           reset = 0;
-          D_0031405C = D_001E461C + D_0031405C;
+          D_0031405C = frame_time + D_0031405C;
           if (D_0031405C > D_001D2808) {
             *(int *)(p - 6) = 1;
             *(int *)(p - 1) = 1;

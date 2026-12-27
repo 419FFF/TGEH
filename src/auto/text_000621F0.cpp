@@ -25,7 +25,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     extern char D_002EF4C8, D_002EF4DD, D_002EF4DC;
     extern undefined D_002EF4AC;
     extern undefined4 D_00308158;
-    extern int g_player, D_001E461C, D_00325160, D_00325174;
+    extern int g_player, frame_time, D_00325160, D_00325174;
     extern int *D_00325218;
     extern char D_001D5468[], D_001D5458[], D_001D2B9C[];
     extern char D_001E3AB8[], D_001E3ACC[], D_001E3AE0[];
@@ -213,7 +213,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                                 *(int *)q = hit[18];
                                 *(int *)(q + 4) = hit[19];
                                 *(int *)(q + 8) = hit[20];
-                                *(int *)(q + 0x18) = D_001E461C;
+                                *(int *)(q + 0x18) = frame_time;
                                 *(int *)(q + 0x28) = 9;
                                 func_000ECB20(0, 60.0f, 0.2f);
                             }

@@ -53,7 +53,7 @@ struct CupGame {
 void func_000C9AE0(void)
 {
   extern CupGame D_00316940;
-  extern float D_001E461C;
+  extern float frame_time;
   extern int D_00307DF8;
   extern int D_00307D08;
   extern int D_00313B34;
@@ -92,7 +92,7 @@ void func_000C9AE0(void)
   float a;
   float f;
 
-  g.timer += D_001E461C;
+  g.timer += frame_time;
   g.frame++;
   switch (g.state)
   {

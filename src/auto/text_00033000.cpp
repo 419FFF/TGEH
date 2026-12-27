@@ -17,7 +17,7 @@ extern "C" void _ReadWriteBarrier(void);
 void _func_00033000(void *a, char *s)
 {
   extern float D_001D3340;
-  extern float D_001E461C;
+  extern float frame_time;
   extern float D_001D28E4;
   extern int D_002EDDE8;
   extern int D_00307D08;
@@ -110,7 +110,7 @@ void _func_00033000(void *a, char *s)
   }
   if (ILD(s, 0x350) != 0xbf800000)
   {
-    FLD(s, 0x350) = D_001E461C + FLD(s, 0x350);
+    FLD(s, 0x350) = frame_time + FLD(s, 0x350);
     if (FLD(s, 0x350) > D_001D28E4)
       ILD(s, 0x350) = 0xbf800000;
   }

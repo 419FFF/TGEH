@@ -31,7 +31,7 @@ int __ftol2(...);
  * cues, and then updates each active slot and the sequence's display. */
 void func_000BD9D0(void)
 {
-    extern float D_001E461C, D_001D29F4, float_1_0, D_001D27EC;
+    extern float frame_time, D_001D29F4, float_1_0, D_001D27EC;
     extern float D_00314BB0;
     extern unsigned int D_00314BB4;
     extern Slot_BD9D0 D_00314BB8[];

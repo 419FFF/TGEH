@@ -502,7 +502,7 @@ void func_0002D9B0(int param_1, int param_2)
 // straight to the next path node. Then it places the object's matrix at the walker's target.
 void func_0002DA10(int obj, PathWalker *walker)
 {
-  extern float D_001E461C;
+  extern float frame_time;
   float func_0012E910(WalkVec2 *);
   void func_00048430(WalkPath *, float *, WalkVec3 *, WalkVec3 *, float, int);
   float func_0012EA60(WalkVec3 *);
@@ -603,7 +603,7 @@ void func_0002DA10(int obj, PathWalker *walker)
   case 2: {
     float rest;
     float done = 0;
-    float t = D_001E461C * walker->speed;
+    float t = frame_time * walker->speed;
     t /= walker->curveLength;
     t += walker->blend += t;
     if (t >= 1.0f) {

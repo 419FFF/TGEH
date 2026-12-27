@@ -65,7 +65,7 @@ void _func_000C8EF0(void)
 /* One frame of the screen's state machine (state D_003161C0). State 1 winds D_003161C8 down, accelerating D_00316254, and moves on to state 2 when it reaches 0; state 2 zeroes the speed, runs the end-of-bar calls once the timer D_00316258 reaches 500 (the variant chosen by D_00316930), and moves to state 3. The sub-screens are updated every frame; the sound in D_00316928 plays when a random roll falls under 0.01. */
 void _func_000C9000(void)
 {
-    extern float D_003161C4, D_001E461C, D_001D5420, D_003161C8, D_001D429C, D_001D27FC;
+    extern float D_003161C4, frame_time, D_001D5420, D_003161C8, D_001D429C, D_001D27FC;
     extern int D_003161C0;
     extern float D_00316254, D_001D3418, D_0031621C;
     extern int D_00316258, D_00316930, D_00308158, D_003251C0, D_0032517C, D_00316928;
@@ -94,12 +94,12 @@ void _func_000C9000(void)
         D_003161C0 = 1;
         break;
     case 1:
-        D_003161C8 -= D_001E461C;
-        D_00316254 += D_001E461C * 500.0f;
+        D_003161C8 -= frame_time;
+        D_00316254 += frame_time * 500.0f;
         if (D_00316254 > 1000.0f) {
             D_00316254 = 1000.0f;
         }
-        D_0031621C += D_00316254 * D_001E461C;
+        D_0031621C += D_00316254 * frame_time;
         if (D_003161C8 < 0.0f) {
             D_003161C8 = 0.0f;
             D_003161C0 = 2;

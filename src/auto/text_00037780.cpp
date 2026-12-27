@@ -161,7 +161,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
     extern SpinObject *D_003080FC, *D_00307D00, *D_00307CFC;
     extern SpinSurface D_003080B8;
     extern SpinPad *D_00307D08;
-    extern float D_001E461C, D_002EE7CC;
+    extern float frame_time, D_002EE7CC;
     SpinMatrix world;
     SpinMove move;
     SpinVec delta, up, position;
@@ -186,8 +186,8 @@ void func_00037780(SpinObject *hero, SpinState *state)
         move.flags = 0x15b;
         if (state->bounced)
             func_0002F450(hero, state);
-        func_0012ED20(&move.delta, &state->input, D_001E461C);
-        move.delta.y += D_001E461C * state->velocity.y;
+        func_0012ED20(&move.delta, &state->input, frame_time);
+        move.delta.y += frame_time * state->velocity.y;
         if (!state->sounding) {
             char blocked = 0;
             func_00068F90(&state->surface, &move.delta, &blocked);
@@ -302,8 +302,8 @@ void func_00037780(SpinObject *hero, SpinState *state)
         func_00110330(state->prop, 1);
         if (D_00307D08->buttons[D_00313A88].pressed)
             state->idleTime = 0;
-        state->idleTime += D_001E461C;
-        state->spinTime += D_001E461C;
+        state->idleTime += frame_time;
+        state->spinTime += frame_time;
         SpinClip *clip = func_0009C7A0(hero, D_001D4380, 0);
         char *anim = hero->anim;
         float frame = func_000A2310(anim);
@@ -392,7 +392,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
                 state->sounding = 0;
             }
         }
-        state->velocity.y -= D_001E461C * 4000.0f;
+        state->velocity.y -= frame_time * 4000.0f;
         if (state->velocity.y < -3000.0f)
             state->velocity.y = -3000.0f;
         if (state->velocity.y < -2500.0f) {
@@ -402,7 +402,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
         break;
     }
     case 2: {
-        state->time += D_001E461C;
+        state->time += frame_time;
         if (state->time < 0.2f) {
             if (state->targetPos) {
                 SpinMatrix m;
@@ -628,7 +628,7 @@ inline void copy_vec3h(Vec3H *to, const Vec3H *from) { to->x = from->x; to->y = 
 
 inline void set_vec3h(Vec3H *to, float x, float y, float z) { to->x = x; to->y = y; to->z = z; }
 
-extern float D_001E461C;
+extern float frame_time;
 extern float D_001E3A8C;
 float sqrt_f(float);
 float func_0012EA00(Vec2H *);
@@ -641,7 +641,7 @@ __forceinline void steer_velocity(HeroStateH *state)
   float accel = sqrt_f(lengthSq) * 3.0f;
   dir.x = state->input.x;
   dir.y = state->input.z;
-  state->speed += D_001E461C * accel;
+  state->speed += frame_time * accel;
   if (dir.x == 0.0f && dir.y == 0.0f) {
     dir.x = state->matrix.m[8];
     dir.y = state->matrix.m[10];
@@ -652,10 +652,10 @@ __forceinline void steer_velocity(HeroStateH *state)
   state->velocity.z = dir.y * state->speed;
   float speed = state->speed;
   float speedSq = speed * speed;
-  state->speed = speed - speedSq * D_001E461C * 0.01f;
+  state->speed = speed - speedSq * frame_time * 0.01f;
   if (state->speed < 0.0f)
     state->speed = 0.0f;
-  float gravity = D_001E3A8C * D_001E461C;
+  float gravity = D_001E3A8C * frame_time;
   if (state->velocity.y + gravity > -300.0f)
     state->velocity.y = state->velocity.y + gravity;
   else if (state->velocity.y - gravity < -300.0f)
@@ -706,7 +706,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
     float accel = sqrt_f(lengthSq) * 3.0f;
     dir.x = state->input.x;
     dir.y = state->input.z;
-    state->speed += D_001E461C * accel;
+    state->speed += frame_time * accel;
     if (dir.x == 0.0f && dir.y == 0.0f) {
       dir.x = state->matrix.m[8];
       dir.y = state->matrix.m[10];
@@ -717,10 +717,10 @@ void func_00038900(HeroH *hero, HeroStateH *state)
     state->velocity.z = dir.y * state->speed;
     float speed = state->speed;
     float speedSq = speed * speed;
-    state->speed = speed - speedSq * D_001E461C * 0.01f;
+    state->speed = speed - speedSq * frame_time * 0.01f;
     if (state->speed < 0.0f)
       state->speed = 0.0f;
-    float gravity = D_001E3A8C * D_001E461C;
+    float gravity = D_001E3A8C * frame_time;
     if (state->velocity.y + gravity > -300.0f)
       state->velocity.y = state->velocity.y + gravity;
     else if (state->velocity.y - gravity < -300.0f)
@@ -729,9 +729,9 @@ void func_00038900(HeroH *hero, HeroStateH *state)
       state->velocity.y = -300.0f;
   }
   memset(&move, 0, sizeof(move));
-  move.delta.x = D_001E461C * state->velocity.x;
-  move.delta.y = D_001E461C * state->velocity.y;
-  move.delta.z = D_001E461C * state->velocity.z;
+  move.delta.x = frame_time * state->velocity.x;
+  move.delta.y = frame_time * state->velocity.y;
+  move.delta.z = frame_time * state->velocity.z;
   move.flags = 0x15f;
   if (func_000B5650(5))
     move.flags &= ~4;
@@ -1052,22 +1052,22 @@ void func_00039550(HeroH *hero, HeroStateH *state)
   char func_00011D20(HeroH *);
   int func_00103210(char *);
   void func_00103960(int, HeroH *, int);
-  extern float D_001E461C;
+  extern float frame_time;
   extern int D_00313B54;
   extern char D_001D3F60[];
   MoveH move;
 
   if (state->velocity.y > 0.0f)
-    state->velocity.y -= D_001E461C * 4000.0f;
+    state->velocity.y -= frame_time * 4000.0f;
   else
-    state->velocity.y -= D_001E461C * 4000.0f;
+    state->velocity.y -= frame_time * 4000.0f;
   if (state->velocity.y < -3000.0f)
     state->velocity.y = -3000.0f;
   func_0002F450(hero, state);
   memset(&move, 0, sizeof(move));
-  move.delta.x = D_001E461C * state->velocity.x;
-  move.delta.z = D_001E461C * state->velocity.z;
-  move.delta.y = D_001E461C * state->velocity.y;
+  move.delta.x = frame_time * state->velocity.x;
+  move.delta.z = frame_time * state->velocity.z;
+  move.delta.y = frame_time * state->velocity.y;
   move.flags = 0x15b;
   move.list = &D_002EDDE8;
   func_0006D7A0(hero, &state->matrix, &move);

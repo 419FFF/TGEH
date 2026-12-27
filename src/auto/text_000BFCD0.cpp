@@ -50,7 +50,7 @@ void _func_000BFCD0(void)
   extern int *D_00314D40;
   extern BossVec3 D_00314DE8;
   static float D_00314E50, D_00314E60;
-  extern float D_001E461C, D_00314E5C, g_game_time;
+  extern float frame_time, D_00314E5C, g_game_time;
   int find_object_by_name(char *);
   void func_00088A50(int, float, int);
   void func_000BEC50(void);
@@ -143,7 +143,7 @@ void _func_000BFCD0(void)
     speed[0] = FLD(s, 0x170);
     speed[1] = FLD(s, 0x174);
     speed[2] = FLD(s, 0x178);
-    D_00314E50 += D_001E461C;
+    D_00314E50 += frame_time;
     FLD(s, 0x170) = 0.0f;
     FLD(s, 0x174) = 0.0f;
     FLD(s, 0x178) = 0.0f;
@@ -162,7 +162,7 @@ void _func_000BFCD0(void)
   }
 
   case 2:
-    FLD(s, 0xf4) += D_001E461C;
+    FLD(s, 0xf4) += frame_time;
     if (FLD(s, 0xf4) > 1.0f && func_000BF580(s, 0.05f))
       *s = 3;
     break;
@@ -207,7 +207,7 @@ void _func_000BFCD0(void)
   case 7:
   {
     int *boss = (int *)(D_00314D90 + (int)&D_00314DE0 - (int)&D_00314DE0 + (int)&D_00314E40 - (int)&D_00314E40);
-    D_00314E60 += D_001E461C;
+    D_00314E60 += frame_time;
     up[0] = 0.0f;
     up[1] = 1.0f;
     up[2] = 0.0f;
@@ -295,7 +295,7 @@ void _func_000BFCD0(void)
   }
 
   case 12:
-    FLD(s, 0xf4) += D_001E461C;
+    FLD(s, 0xf4) += frame_time;
     if (FLD(s, 0xf4) > 0.0f)
     {
       func_000BF130();
@@ -348,7 +348,7 @@ void _func_000BFCD0(void)
     else
     {
       int *player = (int *)ILD(g_player, 0x110);
-      FLD(s, 0xf4) += D_001E461C;
+      FLD(s, 0xf4) += frame_time;
       if (FLD(s, 0xf4) > 4.0f && *player != 0x28 && *player != 0x27)
       {
         *s = 0x11;
@@ -457,7 +457,7 @@ void _func_000BFCD0(void)
     break;
 
   case 15:
-    FLD(s, 0xf4) += D_001E461C;
+    FLD(s, 0xf4) += frame_time;
     if (FLD(s, 0xf4) > 1.0f)
     {
       anim_play(object + 0x64, 1, D_00314D40[0], D_00314D40[1], D_00314D40[2], 0.2f);
@@ -517,7 +517,7 @@ void _func_000BFCD0(void)
     func_000BF580(s, 0.5f);
     node_copy_front_matrix(NODE(D_00314D90), &m2);
     node_copy_front_matrix(NODE(g_player), &pm2);
-    D_00314E5C += D_001E461C;
+    D_00314E5C += frame_time;
     if (D_00314E5C < 3.0f)
     {
       func_000BFB40(1);

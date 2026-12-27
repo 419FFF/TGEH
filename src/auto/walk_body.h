@@ -10,7 +10,7 @@
 #define COPY(d, s) ((d).x = (s).x, (d).y = (s).y, (d).z = (s).z)
     extern int D_002EEC00, D_002EECA0, D_00307DF8, D_002EEA94, D_001E3A90, D_00307DD8, D_00313B54, D_00313B60;
     extern int D_00313AF8, D_00313AD0, D_00313B34, D_00313A88, D_00313A68;
-    extern float D_001E461C, g_game_time;
+    extern float frame_time, g_game_time;
 #ifndef D_00307D08
     extern WalkPad *D_00307D08;
 #endif
@@ -72,7 +72,7 @@
     void func_0012F670(WalkVec *, WalkVec *, WalkMatrix *);
 
     if (self->timer > -1.0f) {
-        self->timer += D_001E461C;
+        self->timer += frame_time;
         if (self->timer > 0.2f)
             self->timer = -1.0f;
     }
@@ -213,7 +213,7 @@
             func_0012ECA0(&self->move, 0.35f);
             self->speed = func_0012E940(&self->move);
         }
-        float accel = D_001E461C * 1500.0f;
+        float accel = frame_time * 1500.0f;
         if (self->unk1C4 > -1) {
             self->unk1C4++;
             if (self->unk1C4 == 1)
@@ -246,7 +246,7 @@
         }
         vel.y = 0;
         func_00068F90(&self->floor, &vel, &self->sliding);
-        func_0012ED20(&query.move, &vel, D_001E461C);
+        func_0012ED20(&query.move, &vel, frame_time);
         float oldY = self->mtx.m[13];
         query.radius = 30.0f;
         query.callback = func_0002E300;
@@ -254,12 +254,12 @@
         query.minX = self->minX;
         query.minZ = self->minZ;
         if (self->inWater)
-            self->vel.y = D_001E461C * -1000.0f;
+            self->vel.y = frame_time * -1000.0f;
         else
-            self->vel.y -= D_001E461C * 4000.0f;
+            self->vel.y -= frame_time * 4000.0f;
         if (self->vel.y < -3000.0f)
             self->vel.y = -3000.0f;
-        query.move.y += D_001E461C * self->vel.y;
+        query.move.y += frame_time * self->vel.y;
         func_0006D7A0(object, &self->mtx, &query);
         if (query.carrier.m[0] != 0.0f)
             D_00307D70 = query.carrier;
@@ -486,7 +486,7 @@
                 return;
             }
         }
-        self->airTime += D_001E461C;
+        self->airTime += frame_time;
         if (self->vel.y >= 0.0f) {
             self->airTime = 0;
         } else if (self->vel.y < -2500.0f) {

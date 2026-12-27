@@ -13,7 +13,7 @@ void func_000EA520(char *p)
   extern int g_witch_state, D_00324514, D_0032417C, D_00313B34, D_00313AD0, D_00313B60, D_00308158;
   extern char *D_00324198, *D_00324194, *D_00324560, *D_00307DF8, *D_00307D08;
   extern char D_003241A0, D_003241E0, D_003241E8, D_003241EC, D_001D2A60, D_001D2AB4, D_00324204, D_00324458, D_001DC6FC;
-  extern float D_003241E4, D_001E461C, D_001D27F4, D_001D2808, D_001D41D4, D_001D5444, D_001D4524, D_001D5700;
+  extern float D_003241E4, frame_time, D_001D27F4, D_001D2808, D_001D41D4, D_001D5444, D_001D4524, D_001D5700;
   extern float D_001D28E4, D_003241F8, D_001D2B64, D_003241FC, D_0032435C, D_00324180, D_001D288C, D_001D29F4, float_0_0;
   extern float D_0032433C;
   extern unsigned int *D_00324200;
@@ -80,7 +80,7 @@ void func_000EA520(char *p)
     Matrix d;
     Matrix e;
     node_copy_front_matrix(*(int *)(s + 0x2c), &a);
-    func_0012ED20(&v, a.m[2], 1200.0f * D_001E461C);
+    func_0012ED20(&v, a.m[2], 1200.0f * frame_time);
     func_0012E590(a.m[3], &v);
     node_set_matrix(*(int *)(s + 0x2c), &a, 0);
     node_copy_front_matrix(*(int *)(s + 0x2c), &b);
@@ -113,7 +113,7 @@ void func_000EA520(char *p)
     func_0006D7A0(D_00324194, &f, &q);
     node_set_matrix(*(int *)(D_00324194 + 0x2c), &f, 1);
     node_set_matrix(*(int *)(D_00307DF8 + 0x2c), &f, 1);
-    D_003241F8 += D_001E461C;
+    D_003241F8 += frame_time;
     if (D_003241F8 > D_001D2B64) {
       func_000EA330(p);
       return;
@@ -143,7 +143,7 @@ void func_000EA520(char *p)
         func_00048950(&b, &D_003241EC, 0.5f);
       float frame = func_000A2310(D_00324194 + 0x64);
       if (frame >= D_00324200[0] && frame <= D_00324200[1]) {
-        func_0012ED20(&v, b.m[2], D_003241FC * D_001E461C);
+        func_0012ED20(&v, b.m[2], D_003241FC * frame_time);
         memset(&r, 0, sizeof(r));
         float speed2 = *(float *)(p + 0xf8);
         r.t = speed2 * 0.25f;
@@ -182,7 +182,7 @@ void func_000EA520(char *p)
   }
   case 7: {
     if (D_00324180 > D_001D288C) {
-      D_00324180 += D_001E461C;
+      D_00324180 += frame_time;
       if (D_00324180 > D_001D29F4) {
         D_00324180 = -1.0f;
         int sound = func_0009CB40(D_00308158, &D_001DC6FC);
@@ -243,7 +243,7 @@ void witch_update(void)
   extern int D_003244CC, D_003244C8, D_00323F20, g_witch_state;
   extern float D_00324540, D_00324548, D_0032456C, D_00323F10, D_00323F18, D_00324570;
   extern float D_00324550, D_00324558, D_00324574, D_00324568, D_00324180, D_003244C4;
-  extern float D_001E461C;
+  extern float frame_time;
   extern float D_003241D0, D_003241D4, D_003241D8;
   extern char D_003244C0, D_003241E0;
   char *func_0009C590(void *);

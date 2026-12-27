@@ -16,7 +16,7 @@ void func_000A8AC0()
 {
   extern int D_003080AC, D_00312E18, D_00312DE4, D_00312DE0, D_00308158, D_00313B60;
   extern unsigned char D_00313040;
-  extern float D_00313044, D_001E461C, D_001D27F4, float_0_0, float_1_0, D_001D4508;
+  extern float D_00313044, frame_time, D_001D27F4, float_0_0, float_1_0, D_001D4508;
   extern unsigned int *D_00313048;
   extern char D_001D7B64;
   int func_00110330(...), sound_play(...), func_00048430(...), func_0012F120(...), func_0012ECA0(...), vec3_cross(...), node_commit_matrix(...), node_copy_front_matrix(...), node_set_matrix(...), func_00102E80(...), func_0009CB40(...), func_001100A0(...);
@@ -30,7 +30,7 @@ void func_000A8AC0()
   case 0:
     return;
   case 1:
-    D_00313044 = D_001E461C + D_00313044;
+    D_00313044 = frame_time + D_00313044;
     if (D_00313044 > D_001D27F4) {
       D_00313044 = 0;
       D_00313040 = 2;
@@ -76,7 +76,7 @@ void func_000A8AC0()
     break;
   case 3:
   ending:
-    D_00313044 += D_001E461C;
+    D_00313044 += frame_time;
     if (D_00313044 > D_001D27F4) {
       func_00102E80(D_00312DE0);
       *(short *)func_0009CB40(D_00308158, &D_001D7B64) = 1;

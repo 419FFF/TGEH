@@ -117,7 +117,7 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
 {
   extern int D_00313B60, D_00313A68, D_00313AD0, D_00313AE4, D_00307D0C, D_003080F8;
   extern char *D_00307D08;
-  extern float D_001E461C;
+  extern float frame_time;
   extern char D_001D45C8[], D_001D45B0[], D_001D3448[], D_001D31B8[], D_001D4598[], D_001D3F2C[], D_001D3F40[], D_001D3EE0[], D_001D2B50[], D_001D2C4C[];
   extern char D_002EDDE8[];
 
@@ -268,7 +268,7 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
     return;
   case 4: {
     LadderVec vel;
-    vec3_scale(&vel, &p->dir, D_001E461C * -150.0f);
+    vec3_scale(&vel, &p->dir, frame_time * -150.0f);
     p->vel = vel;
     vec3_add_to(&p->pos, &vel);
     if (anim_is_playing(obj) == 0) {
@@ -299,7 +299,7 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
   }
   case 5: {
     LadderVec vel;
-    vec3_scale(&vel, &p->dir, D_001E461C * -25.0f);
+    vec3_scale(&vel, &p->dir, frame_time * -25.0f);
     vec3_add_to(&p->pos, &vel);
     if (anim_is_playing(obj) == 0) {
       LadderVec size;
@@ -348,7 +348,7 @@ static void ladder_update_old(int a, char *p)
   void func_0002E000(char *, float *, float *, float, int);
   extern int D_00313B60, D_00313A68, D_00313AD0, D_00313AE4, D_00307D0C, D_003080F8;
   extern char *D_00307D08;
-  extern float D_001D2808, D_001D288C, D_001E461C, D_001D4594, D_001D4590, D_001D27F4;
+  extern float D_001D2808, D_001D288C, frame_time, D_001D4594, D_001D4590, D_001D27F4;
   extern char D_001D45C8[], D_001D45B0[], D_001D3448[], D_001D31B8[], D_001D4598[], D_001D3F2C[], D_001D3F40[], D_001D3EE0[], D_001D2B50[], D_001D2C4C[];
   extern char D_002EDDE8[];
 
@@ -535,7 +535,7 @@ static void ladder_update_old(int a, char *p)
     float m1[16], m2[16];
     float diff[3];
     float *anim2;
-    vec3_scale(vel, p + 0x30, D_001E461C * D_001D4594);
+    vec3_scale(vel, p + 0x30, frame_time * D_001D4594);
     *(float *)(p + 0x98) = vel[0];
     *(float *)(p + 0x9c) = vel[1];
     *(float *)(p + 0xa0) = vel[2];
@@ -568,7 +568,7 @@ static void ladder_update_old(int a, char *p)
     float vel[3];
     float size[3], pos[3];
     float *r;
-    vec3_scale(vel, p + 0x30, D_001E461C * D_001D4590);
+    vec3_scale(vel, p + 0x30, frame_time * D_001D4590);
     vec3_add_to(p + 0x40, vel);
     if (anim_is_playing(obj) != 0)
       return;
@@ -617,13 +617,13 @@ void func_0003B990(int object, char *state)
   void func_0007BB70(int, int);
   void object_activate(int);
   void func_0007B3E0(int);
-  extern float D_001E461C;
+  extern float frame_time;
   extern char D_001D45F0[], D_001D37C0[], D_001D460C[], D_001D45E0[];
 
   switch (*(int *)(state + 0x310)) {
   case 0:
     /* Count the animation down; past 3 seconds, start the next one. */
-    *(float *)(state + 0x36c) += D_001E461C;
+    *(float *)(state + 0x36c) += frame_time;
     if (*(float *)(state + 0x36c) > 3.0f) {
       float frame = func_000A2310(object + 0x64);
       int *anim = func_0009C7A0(object, D_001D45F0, 0);

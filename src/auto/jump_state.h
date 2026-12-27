@@ -13,16 +13,16 @@
 #define GETSIZE() jump_copy(&end, SIZE())
 #endif
 #if K & 1024
-#define STOP_FALL() { float moved = newY - oldY; if (D_001E461C * -40000.0f > self->vel.y && D_001E461C * self->vel.y < moved) self->vel.y = *(unsigned int *)&frame_rate * moved; }
+#define STOP_FALL() { float moved = newY - oldY; if (frame_time * -40000.0f > self->vel.y && frame_time * self->vel.y < moved) self->vel.y = *(unsigned int *)&frame_rate * moved; }
 #else
 #define STOP_FALL() jump_stop_fall(self, newY - oldY)
 #endif
 #if K & 0x400000
-#define FALL(limit) if (self->vel.y > 0.0f || t > limit) self->vel.y -= D_001E461C * 4000.0f; else self->vel.y -= D_001E461C * D_001E461C * 4000.0f
+#define FALL(limit) if (self->vel.y > 0.0f || t > limit) self->vel.y -= frame_time * 4000.0f; else self->vel.y -= frame_time * frame_time * 4000.0f
 #elif K & 8192
-#define FALL(limit) { float step; if (self->vel.y > 0.0f) step = D_001E461C; else { step = D_001E461C; if (!(t > limit)) step *= D_001E461C; } self->vel.y -= step * 4000.0f; }
+#define FALL(limit) { float step; if (self->vel.y > 0.0f) step = frame_time; else { step = frame_time; if (!(t > limit)) step *= frame_time; } self->vel.y -= step * 4000.0f; }
 #else
-#define FALL(limit) self->vel.y -= (self->vel.y > 0.0f ? D_001E461C : t > limit ? D_001E461C : D_001E461C * D_001E461C) * 4000.0f
+#define FALL(limit) self->vel.y -= (self->vel.y > 0.0f ? frame_time : t > limit ? frame_time : frame_time * frame_time) * 4000.0f
 #endif
 #if K & 1
 #define VECS
@@ -63,7 +63,7 @@
     extern int D_00307DF8, D_00307CFC, g_game_time, D_00307DD8, D_00313B54, D_00313B60;
     extern int *D_002EAF84, *D_002EAF88;
     extern int D_00308158, D_00307D0C, D_003080F8;
-    extern float D_001E461C, D_002EE7CC;
+    extern float frame_time, D_002EE7CC;
     extern unsigned int frame_rate;
     extern char D_001D3FE4[], D_001D3FD8[], D_001D3FC4[], D_001D2B50[], D_001D3FAC[], D_001D3F94[], D_001D3F60[], D_001D3F54[];
     extern char D_001D3F40[], D_001D3F70[], D_001D3F7C[];
@@ -340,8 +340,8 @@
         self->vel.z = 0;
     }
     JumpVec *vel = &self->vel;
-    func_0012ED20(&query.move, vel, D_001E461C);
-    func_0012ECA0(&self->move, D_001E461C);
+    func_0012ED20(&query.move, vel, frame_time);
+    func_0012ECA0(&self->move, frame_time);
     func_0012E590(&query.move, &self->move);
     func_0012E590(&query.move, &self->push);
     jump_copy(&query.unk1C, &self->unkBC);
@@ -411,7 +411,7 @@
     case 2:
     case 7:
         STOP_FALL();
-        self->vel.y -= (self->vel.y > 0.0f ? D_001E461C : D_001E461C) * 4000.0f;
+        self->vel.y -= (self->vel.y > 0.0f ? frame_time : frame_time) * 4000.0f;
         break;
     case 3:
         STOP_FALL();
@@ -427,7 +427,7 @@
         t = func_000A1EE0(self->anims[4]);
         if (t <= self->poundDelay) {
             STOP_FALL();
-            self->vel.y -= D_001E461C * 4000.0f;
+            self->vel.y -= frame_time * 4000.0f;
         } else if (self->landed) {
             self->vel.y = 0;
         } else {
@@ -438,7 +438,7 @@
         STOP_FALL();
         if (query.flags & 2)
             self->vel.y = 0;
-        self->vel.y -= D_001E461C * 4000.0f;
+        self->vel.y -= frame_time * 4000.0f;
         break;
     }
     if (self->vel.y < -3000.0f && self->jump.state != 8)
@@ -668,7 +668,7 @@
         self->state = 0x4c;
         jump_zero(vel);
     }
-    self->airTime += D_001E461C;
+    self->airTime += frame_time;
     if (self->vel.y >= 0.0f) {
         self->airTime = 0;
     } else if (self->jump.state == 2 || self->jump.state == 3 || self->jump.state == 4) {
@@ -718,8 +718,8 @@
             self->arg.i = 5;
         }
     }
-    self->unk36C += D_001E461C;
-    self->totalTime += D_001E461C;
+    self->unk36C += frame_time;
+    self->totalTime += frame_time;
     if (!self->thrown && func_0002D170(object, self)) {
         self->state = 0x30;
         self->unk1A6 = 1;

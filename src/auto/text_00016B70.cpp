@@ -482,7 +482,7 @@ void enemy_ai_update(int enemy)
   int func_00115100(...);
   extern char D_001D29E4[];
   int enemy_sense_player(...);
-  extern float D_001D2BF8, D_001D27D4, D_001D2C04, D_001D2C00, D_001D2BFC, D_001E461C, D_001D29F4, D_001D2868;
+  extern float D_001D2BF8, D_001D27D4, D_001D2C04, D_001D2C00, D_001D2BFC, frame_time, D_001D29F4, D_001D2868;
   int func_000A1D10(int, int, unsigned int, ...);
   int func_00056C00(...);
   float func_00047C90(...);
@@ -600,7 +600,7 @@ void enemy_ai_update(int enemy)
     *ai = 7;
     break;
   case 7:
-    timer = D_001E461C + *(float *)&ai[0x99];
+    timer = frame_time + *(float *)&ai[0x99];
     *(float *)&ai[0x99] = timer;
     if (timer >= D_001D29F4) {
       func_000A1D10(ai[0x97], 1, 0, 7, 0x41c00000, 0x3dcccccd);

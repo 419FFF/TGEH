@@ -180,12 +180,12 @@ void func_000D3550(void) { extern char D_0031B130,D_0031AF24,D_0031B3C4,D_0031B4
 
 void func_000D35B0(float *a, float *b)
 {
-  extern int D_0031ACB4; extern char D_001DAC3C[]; extern float D_0031ACAC, float_0_0, D_001E461C, D_0031B7D8;
+  extern int D_0031ACB4; extern char D_001DAC3C[]; extern float D_0031ACAC, float_0_0, frame_time, D_0031B7D8;
   extern char D_0031AD9C; extern int D_0031ADC0, D_0031ADC4, D_0031ADC8;
   int func_0009C6A0(int, char *); void func_000ECB20(int, int, int); void func_000ECB60(); void func_001031A0(int, float);
   int h = func_0009C6A0(D_0031ACB4, D_001DAC3C);
   if (D_0031ACAC > float_0_0)
-    D_0031ACAC = D_0031ACAC - D_001E461C;
+    D_0031ACAC = D_0031ACAC - frame_time;
   if (D_0031AD9C == 1) {
     if (D_0031ACAC <= float_0_0)
       func_000ECB20(D_0031ADC0, D_0031ADC4, D_0031ADC8);
@@ -274,7 +274,7 @@ extern undefined4 _D_0031ACB4;
 extern undefined4 _D_001DAC3C;
 extern undefined4 _D_0031ACAC;
 extern undefined4 float_0_0;
-extern undefined4 _D_001E461C;
+extern undefined4 frame_time;
 extern undefined4 _D_0031AD9C; // Used as a byte comparison, maybe char or u8? Let's stick to undefined4 for now.
 extern undefined4 _D_0031ADC8;
 extern undefined4 _D_0031ADC4;

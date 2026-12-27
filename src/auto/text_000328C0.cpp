@@ -86,7 +86,7 @@ static inline void fall_move(FallState *self, FallVec *start, FallVec *end, floa
 #define BIT(k) ((N >> (k)) & 1)
 template <int N> static __forceinline void fall_update(FallObject *object, FallState *self)
 {
-    extern float D_001E461C;
+    extern float frame_time;
     extern char D_002EDDE8[], D_001D3F60[], D_001D4008[];
     extern int D_00313AA8, D_00313B54;
     void func_0012ED20(FallVec *, FallVec *, float);
@@ -106,16 +106,16 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
     FallQuery query;
 
     if (self->push > 0.0f) {
-        self->push -= D_001E461C * 2000.0f;
+        self->push -= frame_time * 2000.0f;
         if (self->push < 0.0f) self->push = 0.0f;
         self->vel.x = self->pushX * self->push;
         self->vel.z = self->pushZ * self->push;
     }
     memset(&query, 0, sizeof(query));
     query.type = 0x15b;
-    self->vel.y -= D_001E461C * 4000.0f;
+    self->vel.y -= frame_time * 4000.0f;
     if (self->vel.y < -3000.0f) self->vel.y = -3000.0f;
-    func_0012ED20(&query.vel, &self->vel, D_001E461C);
+    func_0012ED20(&query.vel, &self->vel, frame_time);
     if (BIT(8)) {
         query.radius = 30.0f;
         query.minX = _D_002EE848.x * 0.4f + 5.0f;
@@ -325,7 +325,7 @@ void fall_update_airborne(FallObject *volatile object, FallState *self)
             if (loop) self->looping = 1;
         }
     };
-    extern float D_001E461C;
+    extern float frame_time;
     extern char D_002EDDE8[], D_001D3F60[], D_001D4008[];
     extern int D_00313AA8, D_00313B54;
     void func_0012ED20(FallVec *, FallVec *, float);
@@ -345,16 +345,16 @@ void fall_update_airborne(FallObject *volatile object, FallState *self)
     FallQuery query;
 
     if (self->push > 0.0f) {
-        self->push -= D_001E461C * 2000.0f;
+        self->push -= frame_time * 2000.0f;
         if (self->push < 0.0f) self->push = 0.0f;
         self->vel.x = self->pushX * self->push;
         self->vel.z = self->pushZ * self->push;
     }
     memset(&query, 0, sizeof(query));
     query.type = 0x15b;
-    self->vel.y -= D_001E461C * 4000.0f;
+    self->vel.y -= frame_time * 4000.0f;
     if (self->vel.y < -3000.0f) self->vel.y = -3000.0f;
-    func_0012ED20(&query.vel, &self->vel, D_001E461C);
+    func_0012ED20(&query.vel, &self->vel, frame_time);
     query.context = D_002EDDE8;
     query.callback = func_0002E300;
     query.minX = _D_002EE848.x * 0.4f + 5.0f;

@@ -44,7 +44,7 @@
         b->state = 4;
     }
     case 4:
-        b->timer += D_001E461C;
+        b->timer += frame_time;
         if ((flags & 4) && func_0004F1D0(a)) {
             b->state = 8;
             break;

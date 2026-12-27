@@ -25,7 +25,7 @@ void _func_000498E0(int self)
   int *object_get_property(...);
   extern char D_001D2DB4[], D_001D4C84[], D_001D4EB4[];
   int anim_play(int, int, int, int, int, int);
-  extern float D_001E461C, D_001D4EC0;
+  extern float frame_time, D_001D4EC0;
   int vec3_scale(int *, int *, float);
   int vec3_add_to(...);
   int func_000480E0(...);
@@ -121,13 +121,13 @@ void _func_000498E0(int self)
     puVar4 = object_get_property(self, D_001D4C84, 0);
     anim_play(self + 100, 2, puVar4[0], puVar4[1], puVar4[2], 0x3e4ccccd);
   case 2:
-    ft = D_001E461C * *(float *)&state[0x98] + *(float *)&state[0x97];
+    ft = frame_time * *(float *)&state[0x98] + *(float *)&state[0x97];
     *(float *)&state[0x97] = ft;
     if (ft > D_001D4EC0) {
       *state = 3;
     }
     node_copy_front_matrix(*(int *)(self + 0x2c), m1);
-    vec3_scale(local_12c, m1 + 8, D_001E461C * *(float *)&state[0x98]);
+    vec3_scale(local_12c, m1 + 8, frame_time * *(float *)&state[0x98]);
     vec3_add_to(m1 + 12, local_12c);
     node_set_matrix(*(int *)(self + 0x2c), m1, 0);
     func_000480E0(self, 0);
@@ -175,20 +175,20 @@ longdouble func_00049E40(int a,undefined4 b){int vec3_sub(...);float fabs_f(floa
 void func_00049ED0(int a,float *b,int c,float d)
 {
   int vec3_scale(int,int,float); int vec3_add_to(int,int);
-  extern float D_001E461C; extern float float_1_0;
+  extern float frame_time; extern float float_1_0;
   vec3_scale(c,a+0xc,*b**(float *)(a+0x20));
   vec3_add_to(c,a);
-  *b=(D_001E461C/ *(float *)(a+0x20))*d+*b;
+  *b=(frame_time/ *(float *)(a+0x20))*d+*b;
   if(*b>float_1_0) *b=1.0f;
 }
 
 void func_00049F30(int a,float *b,int c,float d)
 {
   int vec3_scale(int,int,float); int vec3_add_to(int,int);
-  extern float D_001E461C; extern float float_0_0;
+  extern float frame_time; extern float float_0_0;
   vec3_scale(c,a+0xc,*b**(float *)(a+0x20));
   vec3_add_to(c,a);
-  *b=*b-(D_001E461C/ *(float *)(a+0x20))*d;
+  *b=*b-(frame_time/ *(float *)(a+0x20))*d;
   if(*b<float_0_0) *b=0.0f;
 }
 
@@ -294,7 +294,7 @@ void func_0004A460(int param_1, int param_2, char param_3)
   struct Point { int x, y, z, w; };
   struct Hit { char unused[0x4c]; float y; int pad; };
   struct List { char data[0x96c]; int count; };
-  extern float D_001E461C;
+  extern float frame_time;
   int func_000F8F40(...);
   int func_00069540(...);
   char func_00069E60(...);
@@ -303,10 +303,10 @@ void func_0004A460(int param_1, int param_2, char param_3)
   Hit hit;
   List list;
   if (param_3 && *(float *)(param_2 + 0x90) < 0.0f)
-    *(float *)(param_2 + 0x90) -= D_001E461C * D_001E461C * 4000.0f;
+    *(float *)(param_2 + 0x90) -= frame_time * frame_time * 4000.0f;
   else
-    *(float *)(param_2 + 0x90) -= D_001E461C * 4000.0f;
-  *(float *)(param_2 + 0x6c) += D_001E461C * *(float *)(param_2 + 0x90);
+    *(float *)(param_2 + 0x90) -= frame_time * 4000.0f;
+  *(float *)(param_2 + 0x6c) += frame_time * *(float *)(param_2 + 0x90);
   _ReadWriteBarrier();
   *(float *)&start.x = *(float *)(param_2 + 0x68);
   *(float *)&start.z = *(float *)(param_2 + 0x70);
@@ -331,7 +331,7 @@ void func_0004A460(int param_1, int param_2, char param_3)
 #pragma optimize("gty", on)
 
 extern int g_player;
-extern float float_0_0, D_001D4788, D_001D4F2C, D_001E461C, D_001D27EC, D_001D2F24, D_001D2C00, D_001D29D8, D_001D39B4, D_001D290C, D_001D31C8, D_001D27F4, D_001D313C, D_001D2CE0, D_001D3F8C, D_001D2B64, float_0_1, D_001D37AC, D_001D4F28, D_001D4F24, D_001D4F20, D_001D29DC, D_001D288C, D_001D280C, D_001D314C;
+extern float float_0_0, D_001D4788, D_001D4F2C, frame_time, D_001D27EC, D_001D2F24, D_001D2C00, D_001D29D8, D_001D39B4, D_001D290C, D_001D31C8, D_001D27F4, D_001D313C, D_001D2CE0, D_001D3F8C, D_001D2B64, float_0_1, D_001D37AC, D_001D4F28, D_001D4F24, D_001D4F20, D_001D29DC, D_001D288C, D_001D280C, D_001D314C;
 extern unsigned int frame_rate;
 extern char D_00307D6C;
 extern void (*D_002EAF80)(void *);
@@ -544,7 +544,7 @@ void _func_0004A580(int a)
     }
     if (!q[0x24]) {
         if (*s->health > 0.0f && *s->health < s->lastHealth) {
-            *s->health += D_001E461C * s->lastHealth * 0.5f;
+            *s->health += frame_time * s->lastHealth * 0.5f;
             if (*s->health > s->lastHealth)
                 *s->health = s->lastHealth;
         }
@@ -625,7 +625,7 @@ void _func_0004A580(int a)
             int *player = *(int **)(g_player + 0x110);
             if (*player == 5 && player[0xc4] < 5 && player[0xc4] - 2 > s->jumps) {
                 s->jumps++;
-                s->fallSpeed = FL(player, 0x9c) + D_001E461C * 4000.0f;
+                s->fallSpeed = FL(player, 0x9c) + frame_time * 4000.0f;
                 func_000A1F10(s->animJump, 6.0f);
                 func_000A1F80(s->animJump, 12.0f);
             }
@@ -805,7 +805,7 @@ void _func_0004A580(int a)
                 break;
             }
         }
-        s->timer -= D_001E461C;
+        s->timer -= frame_time;
         if (s->timer <= 0.0f) {
             s->state = 5;
             func_000A22D0(a + 0x64);
@@ -839,7 +839,7 @@ void _func_0004A580(int a)
         break;
     case 18:
         if (IN(s, 0x78) != 0xbf800000) {
-            s->timer = D_001E461C + s->timer;
+            s->timer = frame_time + s->timer;
             if (s->timer > s->duration) {
                 int r;
                 func_0007A5C0(IN(a, 0x2c), a);

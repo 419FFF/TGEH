@@ -32,7 +32,7 @@ void object_update_state(char* object)
     void func_000475E0(...);
     float func_00011D40(char*);
     extern char D_001D2A74, D_001D2A60, D_001D2A54, D_001D2A3C;
-    extern float D_001D27F4, D_001E461C, D_001D28E4, float_0_0, D_001D290C;
+    extern float D_001D27F4, frame_time, D_001D28E4, float_0_0, D_001D290C;
     extern void (*D_002EAF80)(void*);
 
     __m128 aligned = _mm_setzero_ps();
@@ -113,7 +113,7 @@ void object_update_state(char* object)
             key_index = 0;
         float target_height = *(float*)(*(int*)(state[0x97] + 4) + key_index * 16 + 4);
         float* height = (float*)(state + 0xb5);
-        float step = D_001D28E4 * *(float*)(state + 0xb2) * D_001E461C;
+        float step = D_001D28E4 * *(float*)(state + 0xb2) * frame_time;
         if (*height > target_height) {
             float lowered = *height - step;
             if (lowered > target_height)

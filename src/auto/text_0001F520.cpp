@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 extern void (*_D_002EAF80)(void*);
 extern int _D_00313B54;
-extern float _D_001D2808,_D_001D322C,_D_001E461C;
+extern float _D_001D2808,_D_001D322C,frame_time;
 extern char _D_00307CF8,_D_001D2940;
 char _func_0007D5B0(...),_func_000471B0(...),_func_0004F7D0(...);
 unsigned int _func_00131310(...);
@@ -140,7 +140,7 @@ void func_0001F710(EnemyObject *obj)
 {
   extern EnemyObject *D_00307DF8;
   extern char D_00307D6C;
-  extern float D_001E461C;
+  extern float frame_time;
   void func_001100A0(int, EnemyMatrix **);
   void node_copy_front_matrix(int, EnemyMatrix *);
   void func_0012F7A0(EnemyVec *, EnemyMatrix *);
@@ -205,7 +205,7 @@ void func_0001F710(EnemyObject *obj)
     if (!path_update_target(s->path, &target, s->radius)) {
       anim = s->runAnim;
       func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
-      func_00046EB0(s->path, *s->runSpeed, D_001E461C, s->turnRate, 0.5f, &target);
+      func_00046EB0(s->path, *s->runSpeed, frame_time, s->turnRate, 0.5f, &target);
       s->state = 0x66;
     } else {
       func_0004F290(obj);
@@ -247,7 +247,7 @@ void func_0001F710(EnemyObject *obj)
       func_00045D00(s->path, &s->goal);
       func_00045C20(s->path, 1, !behind);
       if (!path_update_target(s->path, &target, s->radius)) {
-        func_00046EB0(s->path, *s->runSpeed, D_001E461C, s->turnRate, 0.5f, &target);
+        func_00046EB0(s->path, *s->runSpeed, frame_time, s->turnRate, 0.5f, &target);
       } else {
         func_0004F290(obj);
         s->state = 0x63;
@@ -305,7 +305,7 @@ void func_0001F710(EnemyObject *obj)
         if (!path_update_target(s->path, &target, s->radius)) {
           anim = s->runAnim;
           func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
-          func_00046F90(s->path, *s->runSpeed, D_001E461C, s->turnRate, 0.0f, 0);
+          func_00046F90(s->path, *s->runSpeed, frame_time, s->turnRate, 0.0f, 0);
           s->state = 0x66;
           break;
         }
@@ -504,7 +504,7 @@ void enemy_brain_update(int self)
         brain->state = 1;
     case 1: {
         if (*(int *)((char *)brain + 0x270) != (int)0xbf800000) {
-            if ((*(float *)((char *)brain + 0x270) = _D_001E461C + *(float *)((char *)brain + 0x270)) > _D_001D2808) {
+            if ((*(float *)((char *)brain + 0x270) = frame_time + *(float *)((char *)brain + 0x270)) > _D_001D2808) {
                 *(int *)((char *)brain + 0x270) = 0xbf800000;
                 *(int *)((char *)brain + 0x260) = 0x3f800000;
                 if (_D_00313B54 != 8) {

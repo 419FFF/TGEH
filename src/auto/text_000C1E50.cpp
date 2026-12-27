@@ -20,7 +20,7 @@ extern float D_001E48B0;
 extern float D_001E48AC;
 extern float D_001D27EC;
 extern float D_001D288C;
-extern float D_001E461C;
+extern float frame_time;
 extern float D_001D2B64;
 extern float D_001D35F8;
 extern float D_001D341C;
@@ -358,7 +358,7 @@ void func_000C1E50(void)
         s[0] = 0xb;
     case 0xb:
         if (D_00314ED8 >= 2) {
-            SF(0x2c8) += D_001E461C;
+            SF(0x2c8) += frame_time;
             if (SF(0x2c8) > 5.0f) {
                 func_000B6600(4);
                 func_00107C40(D_003251E0, D_00308158, D_00308158);
@@ -421,7 +421,7 @@ void func_000C1E50(void)
     case 0xf:
         o = *(int **)(g_player + 0x110);
         if (o[0] == 0xb) {
-            *(float *)((char *)o + 0x9c) -= D_001E461C * 1000.0f;
+            *(float *)((char *)o + 0x9c) -= frame_time * 1000.0f;
             o[0xc6] = 0;
             float elapsed = g_game_time - SF(0x2c8);
             *(float *)((char *)o + 0x98) = 2500.0f - elapsed * 1244.4445f;

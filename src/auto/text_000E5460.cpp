@@ -8,7 +8,7 @@
 void func_000E5460(int param_1)
 {
   extern int D_00313B60;
-  extern float D_001E461C;
+  extern float frame_time;
   extern char D_001DC130[];
   char func_00103130(int);
   int func_001100A0(int, void *);
@@ -27,7 +27,7 @@ void func_000E5460(int param_1)
     sound_play(*(int *)(param_1 + 0xe20), 0);
     *(int *)(param_1 + 0xe28) = *(int *)(param_1 + 0xe28) - 1;
   }
-  *(float *)(param_1 + 0xe24) -= D_001E461C;
+  *(float *)(param_1 + 0xe24) -= frame_time;
   if (*(float *)(param_1 + 0xe24) < 0.0f) {
     *(float *)(param_1 + 0xe24) = (func_00131760() + 1.0f) * 10.0f;
     *(int *)(param_1 + 0xe28) = func_00131310() % 3 + 1;
@@ -148,7 +148,7 @@ void func_000E5960(undefined4 param_1, undefined4 param_2)
 void func_000E59B0(void)
 {
     extern char D_003234D4;
-    extern float D_001E461C, D_001D65B0, D_003234C4, D_003234C8, float_0_0, D_001D5CFC;
+    extern float frame_time, D_001D65B0, D_003234C4, D_003234C8, float_0_0, D_001D5CFC;
     extern int D_003234D0, D_003234CC;
     extern char D_001D7BE0[], D_001DC158[];
     char* func_0009CBE0(char*);
@@ -161,8 +161,8 @@ void func_000E59B0(void)
         char** pp = (char**)(func_0009CBE0(D_001D7BE0) + 0x110);
         char* p = *pp;
         char* q;
-        D_003234C4 = D_003234C4 - D_001D65B0 * D_001E461C;
-        D_003234C8 = D_001E461C * D_003234C4 + D_003234C8;
+        D_003234C4 = D_003234C4 - D_001D65B0 * frame_time;
+        D_003234C8 = frame_time * D_003234C4 + D_003234C8;
         if (D_003234C8 < float_0_0) {
             D_003234C8 = 0.0f;
             D_003234C4 = -0.300000012f * D_003234C4;

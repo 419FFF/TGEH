@@ -51,7 +51,7 @@ struct Obj_E7E40 {
 void func_000E7E40(Obj_E7E40 *o)
 {
   extern char D_001DC518, D_001DC50C, D_001D7074, D_001DC4F4, D_001D5010, D_001DC4D8;
-  extern float float_1_0, D_001D2A18, D_001E461C, D_001D27F8, D_001D27FC, D_001D504C;
+  extern float float_1_0, D_001D2A18, frame_time, D_001D27F8, D_001D27FC, D_001D504C;
   extern float D_001D2B64, float_0_0, D_001D9B6C, D_001D27EC, D_00323E44, D_001D31C8;
   extern int D_003234E4, D_003234E0;
   extern float D_003234E8;
@@ -78,8 +78,8 @@ void func_000E7E40(Obj_E7E40 *o)
   switch (o->state) {
   case 2:
     func_00103160(sound_find(o->ent, &D_001DC518), float_1_0 / (o->height * 0.0005f + float_1_0));
-    o->height = D_001E461C * o->vel + o->height;
-    o->vel = D_001E461C * 1000.0f + o->vel;
+    o->height = frame_time * o->vel + o->height;
+    o->vel = frame_time * 1000.0f + o->vel;
     if (o->maxHeight - D_001D27FC < o->height) {
       draw_mat = o->mat;
       draw_mat.m[13] = draw_mat.m[13] - o->height;
@@ -110,13 +110,13 @@ void func_000E7E40(Obj_E7E40 *o)
     }
     break;
   case 4:
-    if ((o->height = 5.0f * D_001E461C + o->height) > float_0_0)
+    if ((o->height = 5.0f * frame_time + o->height) > float_0_0)
       o->height = 0.0f;
     break;
   case 6:
     func_00103160(sound_find(o->ent, &D_001DC518), float_1_0 / (o->height * 0.0005f + float_1_0));
-    o->height = D_001E461C * o->vel + o->height;
-    o->vel = D_001E461C * 1000.0f + o->vel;
+    o->height = frame_time * o->vel + o->height;
+    o->vel = frame_time * 1000.0f + o->vel;
     if (o->height > D_001D9B6C && D_003234E0 == 8) {
       sound_play(func_00103210(&D_001DC4F4), 0);
       D_003234E0 = 9;

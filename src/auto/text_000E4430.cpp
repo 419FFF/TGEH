@@ -26,7 +26,7 @@ void func_000E4430(void *param)
   int object_activate(...);
   int func_0009D280(...);
   int func_00088A50(int, float, int);
-  extern float D_001E461C;
+  extern float frame_time;
   extern float D_001DBF48;
   Trail *trail = (Trail *)param;
   TrailMtx local;
@@ -43,7 +43,7 @@ void func_000E4430(void *param)
   for (i = 0; i < 3; i++) {
     int k = 3 - i;
     trail->mats[k] = trail->mats[k - 1];
-    trail->mats[k].m[14] += trail->speed * D_001E461C;
+    trail->mats[k].m[14] += trail->speed * frame_time;
     trail->visible[k] = trail->visible[k - 1];
     node_set_matrix(trail->nodes[k]->frame, &trail->mats[k], 0);
     if (trail->visible[k])

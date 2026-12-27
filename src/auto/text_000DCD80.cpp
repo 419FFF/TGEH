@@ -891,7 +891,7 @@ void func_000DE4F0(int *self)
   extern float D_0031FC64;
   extern float D_001D4C68;
   extern float D_001D29D8;
-  extern float D_001E461C;
+  extern float frame_time;
   extern float D_001D38B8;
   extern float D_001D411C;
   extern float D_001DADD0;

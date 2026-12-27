@@ -16,7 +16,7 @@ void func_00018200(int param_1)
 {
   extern char D_001D2C90[], D_001D2C88[], D_001D2C80[], D_001D2C78[], D_001D2C70[], D_0000FFFF[];
   extern int D_0030809C;
-  extern float D_001E461C;
+  extern float frame_time;
   void anim_play(int, int, float, float, float, float);
   int func_00115100(int, char *);
   void func_0007E470(int);
@@ -157,7 +157,7 @@ void func_00018200(int param_1)
     break;
   }
   case 3:
-    s->timer -= D_001E461C;
+    s->timer -= frame_time;
     if (s->timer <= 0.0f && func_000A1EE0(s->close) > 25.5f) {
       func_000A1D10(s->open, 1, 0x80, (int)D_0000FFFF, 24.0f, 0.1f);
       s->state = 4;
@@ -177,7 +177,7 @@ void func_00018200(int param_1)
         s->timer = 2.0f;
       }
     } else {
-      s->timer -= D_001E461C;
+      s->timer -= frame_time;
       if (s->timer <= 0.0f) {
         func_0007A5C0(MODEL, param_1);
         *(char *)(param_1 + 0x175) = 0;

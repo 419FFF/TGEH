@@ -5,7 +5,7 @@
 #include <string.h>
 
 extern int g_player, D_00314D90;
-extern float g_game_time, float_1_0, float_0_0, D_001D27F8, D_001D35F8, D_001E461C, D_001D2B64, D_001D35FC, D_001D4EB0, D_001D2C00, D_001D27EC, D_001D9A24, D_001D5D00;
+extern float g_game_time, float_1_0, float_0_0, D_001D27F8, D_001D35F8, frame_time, D_001D2B64, D_001D35FC, D_001D4EB0, D_001D2C00, D_001D27EC, D_001D9A24, D_001D5D00;
 int node_copy_front_matrix(...);
 int vec3_add_to(...);
 int func_0012EA60(...);
@@ -112,7 +112,7 @@ void func_000C0B90(Ghost *ghost)
         break;
     case 2: {
         func_0012ED20(&dir, &ghost->velocity, (ghost->timer - g_game_time) * D_001D27F8 + 50.0f);
-        func_0012ED20(&step, &dir, D_001E461C);
+        func_0012ED20(&step, &dir, frame_time);
         func_0012E590(&m.pos, &step);
         if (ghost->timer < g_game_time)
             ghost->state = 3;
@@ -151,7 +151,7 @@ void func_000C0B90(Ghost *ghost)
         float speed = func_0012E940(&ghost->velocity);
         if (speed > 200.0f)
             func_0012ECA0(&ghost->velocity, 200.0f / speed);
-        func_0012ED20(&step, &ghost->velocity, D_001E461C);
+        func_0012ED20(&step, &ghost->velocity, frame_time);
         func_0012E590(&m.pos, &step);
         if (ghost->timer < g_game_time)
             ghost->state = 7;
@@ -177,7 +177,7 @@ void func_000C0B90(Ghost *ghost)
         float speed = func_0012E940(&ghost->velocity);
         if (speed > 400.0f)
             func_0012ECA0(&ghost->velocity, 400.0f / speed);
-        func_0012ED20(&step, &ghost->velocity, D_001E461C);
+        func_0012ED20(&step, &ghost->velocity, frame_time);
         func_0012E590(&m.pos, &step);
         if (ghost->timer < g_game_time)
             ghost->state = 7;

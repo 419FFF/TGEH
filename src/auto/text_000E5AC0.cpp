@@ -7,7 +7,7 @@
    update the camera and the player's follow logic. */
 void _func_000E5AC0(void)
 {
-    extern float D_001D5420, D_001E461C, D_001D27FC, float_0_0, float_1_0, D_001DC16C, D_003227CC;
+    extern float D_001D5420, frame_time, D_001D27FC, float_0_0, float_1_0, D_001DC16C, D_003227CC;
     extern int D_0032515C, D_00308158, D_00307DF8;
     extern char D_001D7BE0[], D_001DC170[];
     int func_0009CBE0(char *);
@@ -40,7 +40,7 @@ void _func_000E5AC0(void)
     case 2:
         *(int *)(level + 0x40) = 3;
     case 3:
-        fVar6 = *(float *)(level + 0xb80) - D_001D27FC * D_001E461C;
+        fVar6 = *(float *)(level + 0xb80) - D_001D27FC * frame_time;
         *(float *)(level + 0xb80) = fVar6;
         if (fVar6 < float_0_0) {
             *(int *)(level + 0xb80) = 0;
@@ -55,11 +55,11 @@ void _func_000E5AC0(void)
         goto L_end;
     }
     if (*(float *)(level + 0xb80) < *(float *)(level + 0xb7c))
-        *(float *)(level + 0xb80) = D_001E461C * 75.0f + *(float *)(level + 0xb80);
+        *(float *)(level + 0xb80) = frame_time * 75.0f + *(float *)(level + 0xb80);
     p = *(char **)(level + 0xba4) + 0x150;
     if (p[0x25] != 0) {
         p[0x24] = 0;
-        fVar6 = D_001E461C + *(float *)(level + 0xba0);
+        fVar6 = frame_time + *(float *)(level + 0xba0);
         *(float *)(level + 0xba0) = fVar6;
         if (fVar6 > float_1_0)
             p[0x25] = 0;

@@ -79,7 +79,7 @@ void func_0003CCC0(undefined4 param_1, undefined4 *param_2) { if(g_player==D_003
 
 void func_0003CDA0(char *obj, LimboState *s)
 {
-  extern float D_002EE848, D_002EE850, D_001E461C;
+  extern float D_002EE848, D_002EE850, frame_time;
   static float D_002EEAD0, D_002EEAD4, D_002EEAD8;
   static int D_002EE840;
   extern int D_00313B34, D_00313AF4;
@@ -119,11 +119,11 @@ void func_0003CDA0(char *obj, LimboState *s)
     }
     break;
   case 1:
-    func_0012ED20(&velocity, &s->forward, D_001E461C * D_002EEAD8 * 7.5f);
+    func_0012ED20(&velocity, &s->forward, frame_time * D_002EEAD8 * 7.5f);
     memset(&query, 0, sizeof(query));
     query.type = 0x19;
     query.move.x = velocity.x;
-    query.move.y = velocity.y - D_001E461C * 200.0f;
+    query.move.y = velocity.y - frame_time * 200.0f;
     query.move.z = velocity.z;
     query.radius = 30.0f;
     query.ignored = &D_002EDDE8;
@@ -150,14 +150,14 @@ void func_0003CDA0(char *obj, LimboState *s)
     float time = func_000A1EE0(s->anim);
     for (int i = 0; i != 7; i++) {
       if (time >= 0.0f && D_002EEAD0 - 4.0f >= time) {
-        func_0012ED20(&velocity, &s->forward, D_002EEAD4 * D_001E461C * 7.5f);
+        func_0012ED20(&velocity, &s->forward, D_002EEAD4 * frame_time * 7.5f);
         break;
       }
     }
     memset(&query, 0, sizeof(query));
     query.type = 0x19;
     query.move.x = velocity.x;
-    query.move.y = velocity.y - D_001E461C * 200.0f;
+    query.move.y = velocity.y - frame_time * 200.0f;
     query.move.z = velocity.z;
     query.radius = 30.0f;
     query.ignored = &D_002EDDE8;
@@ -181,9 +181,9 @@ void func_0003CDA0(char *obj, LimboState *s)
       }
       float lean;
       if (fabs_f(D_00307D08->axes[D_00313B34].value) >= 0.6f)
-        lean = -(D_001E461C * D_00307D08->axes[D_00313B34].value);
+        lean = -(frame_time * D_00307D08->axes[D_00313B34].value);
       else
-        lean = D_001E461C;
+        lean = frame_time;
       s->balance += lean * 0.25f;
       func_000A2BE0(*(int *)&s->balance);
       if (s->balance >= 1.0f) {
@@ -324,7 +324,7 @@ void _func_0003D4F0(char *owner, char *state)
    and on the first hit marks it done and plays the impact sound and effect. */
 void _func_0003D6C0(int owner, char *proj)
 {
-  extern float float_0_0, D_001E461C, D_001D2A1C, D_001D39B4, D_001D3B18, D_001D3E00, D_001D2B64;
+  extern float float_0_0, frame_time, D_001D2A1C, D_001D39B4, D_001D3B18, D_001D3E00, D_001D2B64;
   extern float D_002EE848, D_002EE850, g_game_time, float_1_0;
   extern char D_002EDDE8, D_001D4008, D_001D47FC;
   int func_0012ED20(...);
@@ -341,7 +341,7 @@ void _func_0003D6C0(int owner, char *proj)
   int snd;
   if (*(char *)(proj + 0x31c) == 0) {
     if (*(float *)(proj + 0x318) > float_0_0) {
-      *(float *)(proj + 0x318) -= D_001D2A1C * D_001E461C;
+      *(float *)(proj + 0x318) -= D_001D2A1C * frame_time;
       if (*(float *)(proj + 0x318) < float_0_0) {
         *(float *)(proj + 0x318) = 0.0f;
       }
@@ -350,11 +350,11 @@ void _func_0003D6C0(int owner, char *proj)
     }
     memset(msg, 0, sizeof(msg));
     msg[0] = 0x15b;
-    *(float *)(proj + 0x9c) -= 4000.0f * D_001E461C;
+    *(float *)(proj + 0x9c) -= 4000.0f * frame_time;
     if (*(float *)(proj + 0x9c) < D_001D3B18) {
       *(float *)(proj + 0x9c) = -3000.0f;
     }
-    func_0012ED20(&msg[1], proj + 0x98, *(int *)&D_001E461C);
+    func_0012ED20(&msg[1], proj + 0x98, *(int *)&frame_time);
     ((float *)msg)[5] = D_001D3E00 * D_002EE848 + D_001D2B64;
     msg[83] = (unsigned int)&D_002EDDE8;
     msg[82] = (unsigned int)&func_0002E300;

@@ -17,7 +17,7 @@ char _func_000AD0E0(void)
 {
   extern int D_00307D08, D_00313B38, D_00313B10, D_00313AC0, D_00313910, D_00313ABC, D_00313A94, D_00313B58, g_exitPromptKind, D_00313A70;
   extern unsigned int D_00313914;
-  extern float D_0031391C, D_001E461C;
+  extern float D_0031391C, frame_time;
   extern char D_001D52B0, D_001D5280, D_001D5298;
   int func_00103210(...);
   int sound_play(...);
@@ -89,7 +89,7 @@ char _func_000AD0E0(void)
     *(int *)&D_0031391C = 0;
     return 0;
   case 4:
-    D_0031391C = (float)((double)D_001E461C + (double)D_0031391C);
+    D_0031391C = (float)((double)frame_time + (double)D_0031391C);
     keyframe_path_update();
     if (func_00064F30() != 0) {
       D_00313A70 = g_exitPromptKind;

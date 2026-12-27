@@ -72,7 +72,7 @@ void _func_000D13B0(void)
 {
   extern char D_0031A9B4, D_0031A954, D_0031A9F4, D_0031A9F5, D_0031AC49;
   extern char D_0031A9A4[];
-  extern float D_0031A9B0, D_001E461C, D_001D2808, D_001D99CC, D_001D28E4, D_0031A9FC, D_0031AA00;
+  extern float D_0031A9B0, frame_time, D_001D2808, D_001D99CC, D_001D28E4, D_0031A9FC, D_0031AA00;
   extern float D_0031AC70, D_0031AC74, D_001D27EC, D_001D288C;
   extern float D_001E4AC0[], D_001E4ADC[];
   extern int D_0031A9B8, D_0031A9AC, D_0031A9F8, D_0031AA04;
@@ -284,7 +284,7 @@ void func_000D1AF0(void)
   };
   extern char D_00318E30, D_0031AC48, D_0031A954, D_0031A9F5, D_00318E44;
   extern int D_00318E40, D_00318E4C, D_0031A940, D_0031A944[], D_0031A948, D_00313AF8, D_00307D08, D_00318D10, D_00318D14;
-  extern float D_0031A94C, D_001D4C68, D_001D3334, float_0_0, D_001E461C;
+  extern float D_0031A94C, D_001D4C68, D_001D3334, float_0_0, frame_time;
   extern char D_001DAA3C, D_001DAB78, D_001DAB68;
   void func_000CBAB0(void);
   char func_000CC4F0(int);
@@ -379,7 +379,7 @@ void func_000D1AF0(void)
         break;
       case 2:
         if (k == 1) {
-          D_0031A94C -= D_001E461C;
+          D_0031A94C -= frame_time;
           if (D_0031A94C <= float_0_0) {
             ((struct Pair *)&D_00318E40)[D_0031A944[0]].state = 3;
             _ReadWriteBarrier();

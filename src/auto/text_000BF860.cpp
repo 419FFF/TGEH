@@ -28,7 +28,7 @@ extern "C" double fabs(double);
  * the cue is playing the camera and the target are placed and the object is drawn. */
 void _func_000BF860(int *mode)
 {
-  extern float D_001E461C;
+  extern float frame_time;
   int node_copy_front_matrix(...);
   float func_0012EA60(...);
   float func_00131760(void);
@@ -55,7 +55,7 @@ void _func_000BF860(int *mode)
     D_00314E64 = 0;
     D_00314E65 = 0;
   } else {
-    D_00314E68 = D_00314E68 + D_001E461C;
+    D_00314E68 = D_00314E68 + frame_time;
     if (D_00314E64 == 0 && D_00314E68 > 0.5f) {
       float dir[4];
       node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &D_00314E00);

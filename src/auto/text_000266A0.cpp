@@ -20,7 +20,7 @@ void func_000266A0(int obj)
   int func_0011DED0(...);
   int func_000A1D10(...);
   extern undefined D_0000FFFF;
-  extern float D_001E461C;
+  extern float frame_time;
   extern float D_001D2A2C;
   int func_0011DEF0(...);
   int anim_play(...);
@@ -67,7 +67,7 @@ void func_000266A0(int obj)
     *(char *)((int)latch + 0x19) = 0;
   }
   if (*(char *)(latch + 6)) {
-    *(float *)&latch[4] = D_001E461C + *(float *)&latch[4];
+    *(float *)&latch[4] = frame_time + *(float *)&latch[4];
     if (*(float *)&latch[4] > D_001D2A2C) {
       func_0011DEF0(latch[1]);
       *(char *)(latch + 6) = 0;

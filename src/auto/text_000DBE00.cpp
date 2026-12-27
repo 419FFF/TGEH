@@ -195,7 +195,7 @@ void _func_000DC4E0(void)
   extern char D_0031E6B2;
   extern int D_00313EF4, g_game_time;
   extern char *D_0031E514;
-  extern float D_001E461C, float_0_0, D_0031E510, D_001D28E0;
+  extern float frame_time, float_0_0, D_0031E510, D_001D28E0;
   extern char D_001DB5E0;
   int func_000DA370(...); int func_000DA480(...); int squisher_grinder_update(...); int func_000DB0D0(...);
   int func_000DBCB0(...); int func_000DA100(...); int func_000DA6A0(...); int func_000D9FB0(...);
@@ -214,7 +214,7 @@ void _func_000DC4E0(void)
     squisher_grinder_update();
     func_000DB0D0(s + 0x6c0);
     func_000DB0D0(s + 0x5f0);
-    *(float *)(s + 0x69c) = D_001E461C + *(float *)(s + 0x69c);
+    *(float *)(s + 0x69c) = frame_time + *(float *)(s + 0x69c);
     func_000DBCB0();
     func_000DA100();
     func_000DA6A0();
@@ -224,7 +224,7 @@ void _func_000DC4E0(void)
     if ((long double)float_0_0 == (long double)D_0031E510) {
       sound_play(sound_find(*(int *)(D_0031E514 + 0x10), &D_001DB5E0), 0);
     }
-    D_0031E510 = D_0031E510 + D_001E461C;
+    D_0031E510 = D_0031E510 + frame_time;
     if (D_0031E510 > D_001D28E0) *s = 1;
   }
   if (func_000D5120() != 0) {

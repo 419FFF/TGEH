@@ -136,7 +136,7 @@ void func_00044350(FollowEntity *entity)
   int func_000475E0(float *, FollowVec3 *, FollowVec3 *, float, FollowVec3 *);
   float func_00012070(float, float);
   int node_set_matrix(int, float *, int);
-  extern float D_001E461C;
+  extern float frame_time;
   int vec3_add_to(FollowVec3 *, FollowVec3 *);
   int vec3_rotate(FollowVec3 *, float *);
   int func_0012ECA0(FollowVec3 *, float);
@@ -156,7 +156,7 @@ void func_00044350(FollowEntity *entity)
   state = entity->state;
   func_00043A40(&radius, state, &target);
   if (state->maxDistance > state->range) {
-    state->maxDistance -= D_001E461C * state->range * 0.5f;
+    state->maxDistance -= frame_time * state->range * 0.5f;
   }
   switch (state->mode) {
   case 0:
@@ -178,7 +178,7 @@ void func_00044350(FollowEntity *entity)
     } else {
       state->path->unk_600 = 0;
       if ((entity->flags & 0x20) == 0) {
-        state->waitTime += D_001E461C;
+        state->waitTime += frame_time;
       }
       if (state->waitTime > state->waitLimit && (func_00131310() & 1) == 0 && func_0004F9B0(entity, &state->unk_4, 0)) {
         state->mode = 2;
@@ -216,12 +216,12 @@ void func_00044350(FollowEntity *entity)
       FollowVec3 next;
       FollowVec3 step;
       FollowVec3 hit;
-      vec3_scale(&step, &state->jumpDirection, D_001E461C * *state->speed);
+      vec3_scale(&step, &state->jumpDirection, frame_time * *state->speed);
       vec3_add(&next, position, &step);
       if (!func_00047260(entity, state->path->grid, &next, &hit)) {
         *position = next;
       } else {
-        state->jumpTravelled += D_001E461C * *state->speed;
+        state->jumpTravelled += frame_time * *state->speed;
         if (state->jumpTravelled > state->jumpLength) {
           FollowGrid *grid = state->path->grid;
           int count = grid->neighbourCount;
@@ -262,7 +262,7 @@ void func_00044350(FollowEntity *entity)
       state->mode = 7;
     } else if (path_update_follow(entity, state->path, &target, &radius) == 0) {
       state->mode = 4;
-      func_00046F90(state->path, *state->speed, D_001E461C, state->unk_8C, 0.5f, 0);
+      func_00046F90(state->path, *state->speed, frame_time, state->unk_8C, 0.5f, 0);
       anim_play(&entity->anim, 2, state->walkAnim->unk_0, state->walkAnim->unk_4, state->walkAnim->unk_8, 0.2f);
     } else {
       state->mode = 0;
@@ -288,7 +288,7 @@ void func_00044350(FollowEntity *entity)
       func_00045CC0(state->path, position);
       func_00045C20(state->path, 1, 0);
       if (path_update_follow(entity, state->path, &target, &radius) == 0) {
-        func_00046F90(state->path, *state->speed, D_001E461C, state->unk_8C, 0.5f, 0);
+        func_00046F90(state->path, *state->speed, frame_time, state->unk_8C, 0.5f, 0);
       } else {
         state->mode = 0;
       }
@@ -327,7 +327,7 @@ void func_00044350(FollowEntity *entity)
         func_0012F0F0(rotation);
         func_0012FCF0(rotation, state->angle);
         vec3_rotate(&u.forward, rotation);
-        func_0012ECA0(&u.forward, D_001E461C * *state->speed);
+        func_0012ECA0(&u.forward, frame_time * *state->speed);
         vec3_add_to(position, &u.forward);
         if (!func_000471B0(state->path, position, 0)) {
           func_0012E650(position, &u.forward);

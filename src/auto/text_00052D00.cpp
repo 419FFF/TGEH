@@ -33,7 +33,7 @@ void npc_patrol_update(int actor, int patrol)
   int func_00045C20(...);
   int func_0004F660(...);
   int func_00046F90(...);
-  extern undefined4 D_001E461C; // frame time in seconds (0.04)
+  extern undefined4 frame_time; // frame time in seconds (0.04)
   char func_0004F9B0(...);
   int anim_is_playing(...);
   int func_0004F910(...);
@@ -75,11 +75,11 @@ void npc_patrol_update(int actor, int patrol)
         animData = *(undefined4 **)(patrol + 0x50);
         anim_play(actor + 100,2,*animData,animData[1],animData[2],0x3e4ccccd);
         func_00046F90(*(undefined4 *)(patrol + 0x68),**(undefined4 **)(patrol + 0x54),
-                       D_001E461C,*(undefined4 *)(patrol + 0x88),0,0);
+                       frame_time,*(undefined4 *)(patrol + 0x88),0,0);
         *(undefined4 *)(patrol + 0x98) = PATROL_APPROACH;
       }
     }
-    if (((*(float *)(patrol + 0x150) = *(float *)&D_001E461C + *(float *)(patrol + 0x150)) > *(float *)(patrol + 0x154)) &&
+    if (((*(float *)(patrol + 0x150) = *(float *)&frame_time + *(float *)(patrol + 0x150)) > *(float *)(patrol + 0x154)) &&
        (func_0004F9B0(actor,patrol,senseFlags) != '\0')) {
       *(undefined4 *)(patrol + 0x98) = PATROL_WAIT_CHATTER;
     }
@@ -98,7 +98,7 @@ void npc_patrol_update(int actor, int patrol)
         animData = *(undefined4 **)(patrol + 0x50);
         anim_play(actor + 100,2,*animData,animData[1],animData[2],0x3e4ccccd);
         func_00046F90(*(undefined4 *)(patrol + 0x68),**(undefined4 **)(patrol + 0x54),
-                       D_001E461C,*(undefined4 *)(patrol + 0x88),0,0);
+                       frame_time,*(undefined4 *)(patrol + 0x88),0,0);
         *(undefined4 *)(patrol + 0x98) = PATROL_APPROACH;
       }
     }
@@ -112,7 +112,7 @@ void npc_patrol_update(int actor, int patrol)
       animData = *(undefined4 **)(patrol + 0x50);
       anim_play(actor + 100,2,*animData,animData[1],animData[2],0x3e4ccccd);
       func_00046F90(*(undefined4 *)(patrol + 0x68),**(undefined4 **)(patrol + 0x54),
-                     D_001E461C,*(undefined4 *)(patrol + 0x88),0,0);
+                     frame_time,*(undefined4 *)(patrol + 0x88),0,0);
       *(undefined4 *)(patrol + 0x98) = PATROL_APPROACH;
     }
     else {
@@ -127,7 +127,7 @@ void npc_patrol_update(int actor, int patrol)
     func_00045C20(*(undefined4 *)(patrol + 0x68),1,0);
     result = func_0004F660(actor,patrol,patrol + 0x138,playerTransform.position);
     if (result == 0) {
-      func_00046F90(*(undefined4 *)(patrol + 0x68),**(undefined4 **)(patrol + 0x54),D_001E461C,
+      func_00046F90(*(undefined4 *)(patrol + 0x68),**(undefined4 **)(patrol + 0x54),frame_time,
                      *(undefined4 *)(patrol + 0x88),result,result);
       break;
     }
@@ -137,7 +137,7 @@ void npc_patrol_update(int actor, int patrol)
     func_00045C20(*(undefined4 *)(patrol + 0x68),1,0);
     result = func_00046300(*(undefined4 *)(patrol + 0x68),patrol + 0x174);
     if (result == 0) {
-      func_00046F90(*(undefined4 *)(patrol + 0x68),**(undefined4 **)(patrol + 0x4c),D_001E461C,
+      func_00046F90(*(undefined4 *)(patrol + 0x68),**(undefined4 **)(patrol + 0x4c),frame_time,
                      *(undefined4 *)(patrol + 0x88),0x7f7fffff,patrol + 0x180);
       func_00045AF0(actor,*(undefined4 *)(patrol + 0x48),1);
       *(undefined4 *)(patrol + 0x98) = PATROL_RETURN;
@@ -166,7 +166,7 @@ void npc_patrol_update(int actor, int patrol)
     result = func_0004F660(actor,patrol,patrol + 0x138,playerTransform.position);
     if (result == 0) {
       func_00045AF0(actor,*(undefined4 *)(patrol + 0x50),1);
-      func_00046F90(*(undefined4 *)(patrol + 0x68),**(undefined4 **)(patrol + 0x54),D_001E461C,
+      func_00046F90(*(undefined4 *)(patrol + 0x68),**(undefined4 **)(patrol + 0x54),frame_time,
                      *(undefined4 *)(patrol + 0x88),0,0);
       *(undefined4 *)(patrol + 0x98) = PATROL_APPROACH;
       break;

@@ -69,7 +69,7 @@ void func_000546E0(char *actor, char *state)
   int func_00045CC0(...);
   int func_00045C20(...);
   int func_0004F660(...);
-  extern float D_001E461C;
+  extern float frame_time;
   char func_0004F9B0(...);
   int func_000A2370(...);
   int func_00046F90(...);
@@ -119,7 +119,7 @@ void func_000546E0(char *actor, char *state)
         }
       }
     }
-    f = D_001E461C + *(float *)(state + 0x150);
+    f = frame_time + *(float *)(state + 0x150);
     *(float *)(state + 0x150) = f;
     if (f > *(float *)(state + 0x154)) {
       if (func_0004F9B0(actor, state, flags)) {
@@ -154,7 +154,7 @@ void func_000546E0(char *actor, char *state)
       v = *(int **)(state + 0x50);
       func_000A22B0(actor + 100, 2, v[0], v[1], v[2], 0.2f);
       *(int *)(state + 0x98) = 0x5b;
-      func_00046F90(*(int *)(state + 0x68), **(int **)(state + 0x54), *(int *)&D_001E461C, *(int *)(state + 0x88), 0x3f000000, 0);
+      func_00046F90(*(int *)(state + 0x68), **(int **)(state + 0x54), *(int *)&frame_time, *(int *)(state + 0x88), 0x3f000000, 0);
     } else {
       *(int *)(state + 0x98) = 0x57;
     }
@@ -169,7 +169,7 @@ void func_000546E0(char *actor, char *state)
       func_00045C20(*(int *)(state + 0x68), 1, 0);
       int r = func_0004F660(actor, state, p, &cam[12]);
       if (r == 0) {
-        func_00046F90(*(int *)(state + 0x68), **(int **)(state + 0x54), *(int *)&D_001E461C, *(int *)(state + 0x88), 0x3f000000, r);
+        func_00046F90(*(int *)(state + 0x68), **(int **)(state + 0x54), *(int *)&frame_time, *(int *)(state + 0x88), 0x3f000000, r);
       } else {
         *(int *)(state + 0x98) = 0x57;
       }

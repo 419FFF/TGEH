@@ -12,7 +12,7 @@ struct StageModel { char pad0[0x14c]; StageFrame *frames; };
 
 void func_000C6D70(void)
 {
-  extern float D_001E461C, float_0_0;
+  extern float frame_time, float_0_0;
   extern float D_00315C94, D_00314FE4, D_00314F04, D_00314F0C, D_00314F10, D_0031601C;
   extern float D_00314FCC, D_00314FD0, D_00314FD4, D_00314FD8, D_00314FDC, D_00314FE0, D_00314FB8;
   extern float D_00314F80, D_00314F84, D_00314F88, D_00314F60, D_00314F64, D_00314F68;
@@ -57,7 +57,7 @@ void func_000C6D70(void)
   int i, j;
   __declspec(align(16)) float m[16];
 
-  D_00315C94 += D_001E461C * 0.5f;
+  D_00315C94 += frame_time * 0.5f;
   if (D_00315C94 > 1.0f)
     D_00315C94 = 1.0f;
   D_00314FE4 -= 75.0f;
@@ -71,7 +71,7 @@ void func_000C6D70(void)
       f[j].frame &= 0x1f;
     }
   }
-  D_00314F04 += D_001E461C;
+  D_00314F04 += frame_time;
   D_00314F08++;
   func_000B54C0(1);
 
@@ -83,7 +83,7 @@ void func_000C6D70(void)
     }
     break;
   case 1:
-    D_00314FD0 += D_001E461C * 1.5f;
+    D_00314FD0 += frame_time * 1.5f;
     if (D_00314FD0 >= 0.0f) {
       D_00314F00 = 2;
       D_00314F04 = 0.0f;
@@ -94,13 +94,13 @@ void func_000C6D70(void)
   case 2:
     if (D_00314F08 % 3 == 0)
       func_000C4370(func_00131760() * 2.0f - 1.0f, func_00131760() * 2.0f - 1.0f, func_00131760() * 0.5f + 1.0f);
-    if (D_00314F08 == (int)(D_00315F90 / D_001E461C)) {
+    if (D_00314F08 == (int)(D_00315F90 / frame_time)) {
       D_00314F00 = 3;
       D_00314F04 = 0.0f;
     }
     break;
   case 3:
-    D_00314FD8 -= D_001E461C;
+    D_00314FD8 -= frame_time;
     if (D_00314FD8 <= 0.0f) {
       D_00314FD8 = 0.0f;
       D_00314F00 = 4;
@@ -108,7 +108,7 @@ void func_000C6D70(void)
     }
     break;
   case 4:
-    D_00314FD4 += D_001E461C * 2000.0f;
+    D_00314FD4 += frame_time * 2000.0f;
     if (D_00314FD4 > 13000.0f) {
       D_00314FD4 = 13000.0f;
       D_00314F00 = 5;
@@ -144,10 +144,10 @@ void func_000C6D70(void)
     }
     break;
   case 7: {
-    D_00314FD4 -= D_001E461C * 2000.0f;
+    D_00314FD4 -= frame_time * 2000.0f;
     if (D_00314FD4 < 4000.0f)
       D_00314FD4 = 4000.0f;
-    D_0031601C -= D_001E461C / D_00315F80;
+    D_0031601C -= frame_time / D_00315F80;
     if (D_0031601C < 0.0f) {
       D_0031601C = 0.0f;
       D_00314F00 = 8;
@@ -163,10 +163,10 @@ void func_000C6D70(void)
     break;
   }
   case 8: {
-    float step = D_001E461C * 0.5f;
+    float step = frame_time * 0.5f;
     func_000C67C0(&D_00314FCC, 0, step);
     func_000C67C0(&D_00314FD0, 0, step);
-    D_00314FD4 += D_001E461C * 2000.0f;
+    D_00314FD4 += frame_time * 2000.0f;
     if (D_00314FD4 > 7000.0f) {
       D_00314FD4 = 7000.0f;
       D_00314F00 = 9;
@@ -176,7 +176,7 @@ void func_000C6D70(void)
     break;
   }
   case 9:
-    D_00314FD8 += D_001E461C;
+    D_00314FD8 += frame_time;
     if (D_00314FD8 > 3.14159274f) {
       D_00314FD8 = 3.14159274f;
       D_00314F00 = 2;
@@ -187,8 +187,8 @@ void func_000C6D70(void)
     }
     break;
   case 10:
-    D_00314FD0 += D_00314F10 * D_001E461C;
-    D_00314F10 -= D_001E461C * 0.2f;
+    D_00314FD0 += D_00314F10 * frame_time;
+    D_00314F10 -= frame_time * 0.2f;
     D_00314FDC += D_00314F10 * 0.02f;
     if (func_00131760() < 0.2f) {
       StageVec pos;
@@ -222,8 +222,8 @@ void func_000C6D70(void)
     }
     break;
   case 11:
-    D_00314FB8 += D_00314F10 * D_001E461C;
-    D_00314F10 -= D_001E461C * 0.2f;
+    D_00314FB8 += D_00314F10 * frame_time;
+    D_00314F10 -= frame_time * 0.2f;
     D_00314FE0 += D_00314F10 * 0.02f;
     if (func_00131760() < 0.2f) {
       StageVec pos;

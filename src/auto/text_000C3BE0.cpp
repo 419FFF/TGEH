@@ -201,16 +201,16 @@ void func_000C40A0(void) {
 void func_000C4160(void)
 {
   extern float D_003151A8, D_00315468;
-  extern float D_001E461C, D_00314F68, D_001D27F8;
+  extern float frame_time, D_00314F68, D_001D27F8;
   int func_0012F120(...), func_0012FE20(...), func_0012F910(...), node_set_matrix(...), func_00110330(...);
   __declspec(align(16)) float m[16];
   float *v = &D_003151A8;
   do {
     S_000C4240 *p = (S_000C4240 *)(v - 6);
     if (p->on) {
-      p->x = D_001E461C * p->vx + p->x;
-      p->y = D_001E461C * p->vy + p->y;
-      p->z = D_001E461C * p->vz + p->z;
+      p->x = frame_time * p->vx + p->x;
+      p->y = frame_time * p->vy + p->y;
+      p->z = frame_time * p->vz + p->z;
       if (p->z < D_00314F68 - D_001D27F8) {
         p->on = 0;
         func_00110330(*(int *)(p->obj + 0x2c), 0);
@@ -232,7 +232,7 @@ void func_000C4240(void)
 {
   extern char D_00315460;
   extern char D_00315720;
-  extern float D_001E461C, D_00314F68, D_00314F60, D_00314F64, D_001D4EB0;
+  extern float frame_time, D_00314F68, D_00314F60, D_00314F64, D_001D4EB0;
   extern int D_00315CBC;
   int func_0012F120(...), func_0012FE20(...), func_0012F910(...), node_set_matrix(...), sound_play(...), Burst_Spawn(...), func_00110330(...);
   __declspec(align(16)) float m[16];
@@ -240,9 +240,9 @@ void func_000C4240(void)
   do {
     S_000C4240 *p = (S_000C4240 *)(position - 0x10);
     if (p->on) {
-      p->x = D_001E461C * p->vx + p->x;
-      p->y = D_001E461C * p->vy + p->y;
-      p->z = D_001E461C * p->vz + p->z;
+      p->x = frame_time * p->vx + p->x;
+      p->y = frame_time * p->vy + p->y;
+      p->z = frame_time * p->vz + p->z;
       func_0012F120(m);
       func_0012FE20(m, 0, 0x40490fdb, 0);
       func_0012F910(m, 0x3fc00000);
@@ -387,15 +387,15 @@ void func_000C4600(void)
 void func_000C47A0(void)
 {
     extern unsigned char D_00315C90;
-    extern float D_00316020, D_00314FA8, D_00316024, D_00314FAC, D_001E461C, D_001D2808, float_1_0, D_001D2D4C;
+    extern float D_00316020, D_00314FA8, D_00316024, D_00314FAC, frame_time, D_001D2808, float_1_0, D_001D2D4C;
     
     extern int D_00313B34, D_00313AD0;
     extern char* D_00307D08;
     if (D_00315C90) {
         D_00316020 = D_00314FA8;
         D_00316024 = D_00314FAC;
-        D_00314FA8 += D_001D2808 * *(float*)(*(char**)(D_00307D08 + 0x10) + D_00313B34 * 0x18) * D_001E461C;
-        D_00314FAC += D_001D2808 * *(float*)(*(char**)(D_00307D08 + 0x10) + D_00313AD0 * 0x18) * D_001E461C;
+        D_00314FA8 += D_001D2808 * *(float*)(*(char**)(D_00307D08 + 0x10) + D_00313B34 * 0x18) * frame_time;
+        D_00314FAC += D_001D2808 * *(float*)(*(char**)(D_00307D08 + 0x10) + D_00313AD0 * 0x18) * frame_time;
         D_00314FA8 *= 0.965f;
         D_00314FAC *= 0.965f;
         if (D_00314FA8 > float_1_0)
@@ -438,7 +438,7 @@ void func_000C49A0(void)
 {
   extern P_000C48B0 D_00315CE8[34];
   extern char *D_002FBA90;
-  extern float float_1_0, D_001D5050, D_00315C80, D_001D2A1C, D_00315C84, D_001D9CD8, D_00315C88, D_001D341C, D_001D27F8, D_001D2C00, D_001E461C;
+  extern float float_1_0, D_001D5050, D_00315C80, D_001D2A1C, D_00315C84, D_001D9CD8, D_00315C88, D_001D341C, D_001D27F8, D_001D2C00, frame_time;
   float func_00131760(void);
   int i;
   float f;
@@ -455,7 +455,7 @@ void func_000C49A0(void)
       char *q = D_002FBA90 + i * 0x30;
       *(float *)(q + 0x24) = *(float *)(q + 0x20) * ((func_00131760() + float_1_0) * D_001D2C00);
     } else {
-      p->z = p->z - D_001E461C * p[1].w;
+      p->z = p->z - frame_time * p[1].w;
       *(float *)(D_002FBA90 + i * 0x30) = p->x;
       *(float *)(D_002FBA90 + i * 0x30 + 8) = p->z;
       *(float *)(D_002FBA90 + i * 0x30 + 4) = p->y;

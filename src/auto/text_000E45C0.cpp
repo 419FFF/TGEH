@@ -54,7 +54,7 @@ struct PointE5 : Vec3E5 { float w; };
 inline void copy_vec3(Vec3E5 *to, const Vec3E5 *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
-extern float D_001E461C;
+extern float frame_time;
 extern int D_00322490, D_003227EC, D_00322808;
 extern char D_003227C8;
 extern ObjE5 *D_00307DF8;
@@ -111,17 +111,17 @@ void func_000E45C0(int unused, ShowE5 *show)
       func_000A22B0(show->actor->anim, 1, anim->start, anim->end, anim->speed, 0);
       func_00103990(show->sound, 0);
       show->idle = 0;
-      show->timer += D_001E461C;
+      show->timer += frame_time;
       break;
     case 2:
-      show->timer += D_001E461C;
+      show->timer += frame_time;
       if (!func_000A2370(show->actor->anim) || show->timer > 0.5f) {
         show->timer = 0;
         show->event->state = 3;
       }
       break;
     case 3:
-      show->timer += D_001E461C;
+      show->timer += frame_time;
       if (show->timer > 0.4f) {
         show->event->state = 4;
         anim = show->event->anim1;
@@ -237,7 +237,7 @@ void func_000E45C0(int unused, ShowE5 *show)
       func_000A2350(show->actor->anim, 1.0f);
       break;
     case 15:
-      show->event->timer += D_001E461C;
+      show->event->timer += frame_time;
       if (show->event->timer > 2.0f) {
         show->visible = 0;
         show->event->state = 1;

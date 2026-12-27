@@ -65,7 +65,7 @@ static __declspec(noinline) void func_00034A60(Entity34E50 *entity, Query34E50 *
 #pragma optimize("y", on)
 void func_00034E50(Entity34E50 *self, State34E50 *p)
 {
-  extern float D_001E461C;
+  extern float frame_time;
   extern int D_002EEC00, D_00307D60, g_player, D_00313AA8, D_00313AF8, D_00313B68, D_00325160, D_003251A0, D_002EE754;
   extern Input34E50 *D_00307D08;
   extern Trigger34E50 **D_00325218;
@@ -114,10 +114,10 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
   int i;
 
   if (p->c340) {
-    p->f350 += D_001E461C * 1000.0f;
+    p->f350 += frame_time * 1000.0f;
     if (p->f350 > 1000.0f) p->f350 = 1000.0f;
-    vec3_scale(&p->v354, &p->v344, D_001E461C * p->f350);
-    p->f3a0 += D_001E461C;
+    vec3_scale(&p->v354, &p->v344, frame_time * p->f350);
+    p->f3a0 += frame_time;
     if (p->f3a0 > p->f3a4) {
       p->s0 = 2;
       MatrixStore(p->m10, p->m360);
@@ -137,10 +137,10 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
   }
 
   if (D_002EEC00 != 4 && D_002EEC00 != 2 && D_002EEC00 != 3) {
-    p->f328 += D_001E461C;
+    p->f328 += frame_time;
     switch (p->i324) {
     case 0:
-      p->f3b0 += D_001E461C;
+      p->f3b0 += frame_time;
       if (p->f3b0 > 5.0f && (func_0009F820() & 0x80)) {
         __declspec(align(16)) char name[64];
         float axis[3];
@@ -185,9 +185,9 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
       query.type = 0x3b;
       query.f10 = 30.0f;
     }
-    query.displacement.x = D_001E461C * p->fB0;
-    query.displacement.z = D_001E461C * p->fB8;
-    query.displacement.y += D_001E461C * p->f9c;
+    query.displacement.x = frame_time * p->fB0;
+    query.displacement.z = frame_time * p->fB8;
+    query.displacement.y += frame_time * p->f9c;
     if (p->c340) vec3_add_to(&query.displacement, &p->v354);
     if (p->i324 == 1 && D_00307D08->axes[D_00313AA8].pressed != 0) {
       for (i = 0; i != D_00325160; i++) {

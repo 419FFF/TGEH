@@ -2,7 +2,7 @@
 #include "common.h"
 #include <xmmintrin.h>
 
-extern float D_00314F0C, D_001E461C, D_001D29F4, float_1_0, D_001D27EC, D_001D2D4C, D_00314FCC, float_0_0, D_00314FD0, D_00315990, D_00315994, D_00315F98, D_00314FD4, D_001D39B4;
+extern float D_00314F0C, frame_time, D_001D29F4, float_1_0, D_001D27EC, D_001D2D4C, D_00314FCC, float_0_0, D_00314FD0, D_00315990, D_00315994, D_00315F98, D_00314FD4, D_001D39B4;
 extern int D_00314F08;
 extern float func_00131760(void);
 void func_000C4600(void);
@@ -134,7 +134,7 @@ void func_000C5040(void)
     }
     D_00314FCC = D_00315990 * 0.0399999991f + D_00314FCC;
     D_00314FD0 = D_00315994 * 0.0399999991f + D_00314FD0;
-    if (D_00314F08 % (int)(D_00315F98 / D_001E461C) == 0 && D_00314FD4 == 4000.0f)
+    if (D_00314F08 % (int)(D_00315F98 / frame_time) == 0 && D_00314FD4 == 4000.0f)
         func_000C4600();
 }
 

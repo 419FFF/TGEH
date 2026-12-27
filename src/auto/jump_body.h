@@ -32,7 +32,7 @@
     extern JumpHit *D_003080FC;
     extern int *D_002EAF84, *D_002EAF88;
     extern int D_00308158, D_00307D0C, D_003080F8;
-    extern float D_001E461C, D_002EE7CC;
+    extern float frame_time, D_002EE7CC;
     extern JumpVec D_002EE848;
     extern char D_001D3FE4[], D_001D3FD8[], D_001D3FC4[], D_001D2B50[], D_001D3FAC[], D_001D3F94[], D_001D3F60[], D_001D3F54[];
     extern char D_001D3F40[], D_001D3F70[], D_001D3F7C[], D_002EDDE8[];
@@ -271,8 +271,8 @@
         self->vel.z = 0;
     }
     JumpVec *vel = &self->vel;
-    func_0012ED20(&query.move, vel, D_001E461C);
-    func_0012ECA0(&self->move, D_001E461C);
+    func_0012ED20(&query.move, vel, frame_time);
+    func_0012ECA0(&self->move, frame_time);
     func_0012E590(&query.move, &self->move);
     func_0012E590(&query.move, &self->push);
     COPY(query.unk1C, self->unkBC);
@@ -355,31 +355,31 @@
     case 7:
         jump_stop_fall(self, newY - oldY);
         if (self->vel.y > 0.0f)
-            self->vel.y -= D_001E461C * 4000.0f;
+            self->vel.y -= frame_time * 4000.0f;
         else
-            self->vel.y -= D_001E461C * 4000.0f;
+            self->vel.y -= frame_time * 4000.0f;
         break;
     case 3:
         jump_stop_fall(self, newY - oldY);
         t = func_000A1EE0(self->anims[1]);
         if (self->vel.y > 0.0f || t > 12.0f)
-            self->vel.y -= D_001E461C * 4000.0f;
+            self->vel.y -= frame_time * 4000.0f;
         else
-            self->vel.y -= D_001E461C * D_001E461C * 4000.0f;
+            self->vel.y -= frame_time * frame_time * 4000.0f;
         break;
     case 4:
         jump_stop_fall(self, newY - oldY);
         t = func_000A1EE0(self->anims[2]);
         if (self->vel.y > 0.0f || t > 18.0f)
-            self->vel.y -= D_001E461C * 4000.0f;
+            self->vel.y -= frame_time * 4000.0f;
         else
-            self->vel.y -= D_001E461C * D_001E461C * 4000.0f;
+            self->vel.y -= frame_time * frame_time * 4000.0f;
         break;
     case 8:
         t = func_000A1EE0(self->anims[4]);
         if (t <= self->poundDelay) {
             jump_stop_fall(self, newY - oldY);
-            self->vel.y -= D_001E461C * 4000.0f;
+            self->vel.y -= frame_time * 4000.0f;
         } else if (self->landed) {
             self->vel.y = 0;
         } else {
@@ -390,7 +390,7 @@
         jump_stop_fall(self, newY - oldY);
         if (query.flags & 2)
             self->vel.y = 0;
-        self->vel.y -= D_001E461C * 4000.0f;
+        self->vel.y -= frame_time * 4000.0f;
         break;
     }
     if (self->vel.y < -3000.0f && self->jump.state != 8)
@@ -560,7 +560,7 @@
         self->state = 0x4c;
         jump_zero(vel);
     }
-    self->airTime += D_001E461C;
+    self->airTime += frame_time;
     if (self->vel.y >= 0.0f) {
         self->airTime = 0;
     } else if (self->jump.state == 2 || self->jump.state == 3 || self->jump.state == 4) {
@@ -590,8 +590,8 @@
             self->arg.i = 5;
         }
     }
-    self->unk36C += D_001E461C;
-    self->totalTime += D_001E461C;
+    self->unk36C += frame_time;
+    self->totalTime += frame_time;
     if (!self->thrown && func_0002D170(object, self)) {
         self->state = 0x30;
         self->unk1A6 = 1;

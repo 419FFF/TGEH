@@ -295,15 +295,15 @@ void _func_000C8180(int param_1)
 
 void func_000C84C0(void)
 {
-  extern float D_001E461C;
+  extern float frame_time;
   extern Board_C84C0 D_00316258;
   int i;
 
   for (i = 0; i < 8; i++) {
     if (D_00316258.popups[i].active) {
-      D_00316258.popups[i].timer -= D_001E461C;
-      D_00316258.popups[i].x += D_001E461C * D_00316258.popups[i].vx;
-      D_00316258.popups[i].y += D_001E461C * D_00316258.popups[i].vy;
+      D_00316258.popups[i].timer -= frame_time;
+      D_00316258.popups[i].x += frame_time * D_00316258.popups[i].vx;
+      D_00316258.popups[i].y += frame_time * D_00316258.popups[i].vy;
       if (D_00316258.popups[i].timer < 0.0f) {
         D_00316258.popups[i].active = 0;
         D_00316258.total += D_00316258.popups[i].score;
@@ -364,7 +364,7 @@ void func_000C8530(unsigned int x, unsigned int y)
 // rest, and every half second respawns a random inactive one.
 void func_000C85E0(void)
 {
-  extern float D_001E461C, D_0031621C, D_003163EC;
+  extern float frame_time, D_0031621C, D_003163EC;
   extern int D_00316210;
   extern char D_001D9444[];
   extern float D_003161D0[16];
@@ -390,9 +390,9 @@ void func_000C85E0(void)
   int i;
 
   for (i = 0; i < 25; i++) {
-    D_003163F0[i].f8 -= D_001E461C * D_003163F0[i].fC;
-    D_003163F0[i].f10 += D_001E461C * D_003163F0[i].f18;
-    D_003163F0[i].f14 += D_001E461C * D_003163F0[i].f1C;
+    D_003163F0[i].f8 -= frame_time * D_003163F0[i].fC;
+    D_003163F0[i].f10 += frame_time * D_003163F0[i].f18;
+    D_003163F0[i].f14 += frame_time * D_003163F0[i].f1C;
     if (D_003163F0[i].f14 < 150.0f) {
       D_003163F0[i].f14 = 150.0f;
       D_003163F0[i].f1C = (float)fabs(D_003163F0[i].f1C);
@@ -455,7 +455,7 @@ void func_000C85E0(void)
       func_00088A50(*(int *)(D_003163F0[i].obj + 0x2c), alpha, 1);
     }
   }
-  D_003163EC += D_001E461C;
+  D_003163EC += frame_time;
   if (D_003163EC > 0.5f) {
     i = (func_00131310() & 0x7fff) % 25;
     if (!D_003163F0[i].active) {

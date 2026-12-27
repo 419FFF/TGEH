@@ -14,7 +14,7 @@ void func_000B6640(void)
   extern int D_00313EE8, D_00313EF4, D_00313ED8, D_00313EE0, D_00313EEC, D_00313AD0, D_00313AF8;
   extern bool D_00313F0D;
   extern volatile bool D_001E4740, D_00308150, D_00313F0C, D_00313F14;
-  extern float D_00313EF8, D_001E461C, D_00313F08;
+  extern float D_00313EF8, frame_time, D_00313F08;
   extern InputState *D_00307D08;
   void func_000B5430(void);
   void func_000B58C0(int, int);
@@ -36,7 +36,7 @@ void func_000B6640(void)
     func_000B5430();
     D_001E4740 = false;
   }
-  D_00313EF8 += D_001E461C;
+  D_00313EF8 += frame_time;
   switch (D_00313EF4) {
   case 0:
   case 5:

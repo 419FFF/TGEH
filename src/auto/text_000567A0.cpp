@@ -148,7 +148,7 @@ extern "C" void* memcpy(void*, const void*, unsigned);
 /* Per-frame update of an actor that moves along a path: state 14 waits for the current animation to finish and then starts the next one; state 13 advances along the path while the animation runs, and state 11 picks the nearest path point to the actor's transform and starts from there. Then it builds the actor's matrix from its position and direction and sets it on the actor's transform. */
 void func_000567A0(char* actor)
 {
-    extern float D_001E461C, D_001D5164, D_001D5160, D_001D515C, D_001D4F88, D_001D27EC;
+    extern float frame_time, D_001D5164, D_001D5160, D_001D515C, D_001D4F88, D_001D27EC;
     int anim_is_playing(void*);
     void anim_play(void*, int, unsigned, unsigned, unsigned, float);
     float func_000A2310(void*);
@@ -165,7 +165,7 @@ void func_000567A0(char* actor)
     void node_set_matrix(int, void*, int);
     void func_0004F310(char*, char*);
     __m128 alignment = _mm_setzero_ps();
-    char* state = (char*)(*(int*)(actor + 0x110) + (int)&D_001E461C - (int)&D_001E461C);
+    char* state = (char*)(*(int*)(actor + 0x110) + (int)&frame_time - (int)&frame_time);
     float position[3], direction[3], up[3], matrix[16];
     switch (*(int*)(state + 0x98)) {
     case 14:
@@ -179,7 +179,7 @@ void func_000567A0(char* actor)
         break;
     case 13: {
         float frame = func_000A2310(actor + 0x64);
-        float elapsed = D_001E461C + *(float*)(state + 0x150);
+        float elapsed = frame_time + *(float*)(state + 0x150);
         *(float*)(state + 0x150) = elapsed;
         if ((float)(**(unsigned**)(state + 0x48) + 1) > frame && elapsed > *(float*)(state + 0x154)) {
             if (func_0004F9B0(actor, state, 0)) {

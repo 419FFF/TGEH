@@ -75,7 +75,7 @@ void func_0002C020(int *param)
 void func_0002C170(int object)
 {
   extern float float_0_0;
-  extern float D_001E461C;
+  extern float frame_time;
   extern float float_1_0;
   extern char D_001D3AA8;
   extern char D_001D3A9C;
@@ -104,7 +104,7 @@ void func_0002C170(int object)
   float *timers = (float *) state;
   if (timers[0x1d] > float_0_0)
   {
-    timers[0x1d] = timers[0x1d] - D_001E461C;
+    timers[0x1d] = timers[0x1d] - frame_time;
     return;
   }
   int item = state[1];
@@ -112,7 +112,7 @@ void func_0002C170(int object)
   {
     return;
   }
-  float elapsed = (timers[0x1c] = D_001E461C + timers[0x1c]);
+  float elapsed = (timers[0x1c] = frame_time + timers[0x1c]);
   switch (state[0])
   {
     case 0:
@@ -283,7 +283,7 @@ void func_0002C770(int object)
 {
   extern float D_00307DB4;
   extern float float_0_0;
-  extern float D_001E461C;
+  extern float frame_time;
   extern float float_1_0;
   extern float D_001D27F8;
   extern float D_001D3AE4;
@@ -326,10 +326,10 @@ void func_0002C770(int object)
   float *time = (float *) state;
   if (time[0x1d] > float_0_0)
   {
-    time[0x1d] = time[0x1d] - D_001E461C;
+    time[0x1d] = time[0x1d] - frame_time;
     return;
   }
-  time[0x1c] = D_001E461C + time[0x1c];
+  time[0x1c] = frame_time + time[0x1c];
   if (!func_0013F2E9(*(int *) (object + 0xc), &D_001D3AE8))
   {
     D_003128A4 = state[0];

@@ -11,7 +11,7 @@ void func_00057760(void *self)
   typedef void (*Handler)(Event *);
   extern Handler D_002EAF80;
   extern char D_001D387C[], D_001D2CA0[], D_001D28FC[];
-  extern float D_001E461C, D_001D3F8C, float_0_0, D_001D288C, D_001D280C, D_001D314C, D_001D27EC;
+  extern float frame_time, D_001D3F8C, float_0_0, D_001D288C, D_001D280C, D_001D314C, D_001D27EC;
   int *func_0009C7A0(int, void *, int);
   int func_00115100(int, int);
   void func_00091110(int, int, int);
@@ -89,7 +89,7 @@ void func_00057760(void *self)
     } else if (events & 3) {
       *(float *)&s[0x21] = 4.0f;
     } else {
-      *(float *)&s[0x21] -= D_001E461C;
+      *(float *)&s[0x21] -= frame_time;
       if (*(float *)&s[0x21] <= float_0_0) {
         func_000A1D10(s[5], 4, 0xc, 0xffff, 24.0f, 0.0f);
         s[0] = 1;
@@ -132,7 +132,7 @@ void func_00057760(void *self)
     node_copy_front_matrix(*(int *)(p + 0x2c), matrix);
     func_000124E0(p, matrix, *(int *)s[7], 15.0f);
     func_00057610(p, s);
-    *(float *)&s[0x21] -= D_001E461C;
+    *(float *)&s[0x21] -= frame_time;
     if (*(float *)&s[0x21] <= float_0_0)
       s[0] = 4;
     if (!func_000A1F50(s[6]))
@@ -167,7 +167,7 @@ void func_00057760(void *self)
     break;
   case 11:
     if (s[0x22] != 0xbf800000) {
-      *(float *)&s[0x21] += D_001E461C;
+      *(float *)&s[0x21] += frame_time;
       if (*(float *)&s[0x21] > *(float *)&s[0x22]) {
         func_0007A5C0(*(int *)(p + 0x2c), p);
         s[0x22] = 0xbf800000;

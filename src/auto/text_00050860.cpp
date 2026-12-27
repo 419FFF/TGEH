@@ -69,7 +69,7 @@ struct PathWalker_50860 {
 
 void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
 {
-  extern float D_001E461C;
+  extern float frame_time;
   extern int D_001D2B50, g_player;
   extern Actor_50860 *D_003080FC;
   void func_0009D9E0(Actor_50860 *);
@@ -201,7 +201,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
     CurvePoint_50860 point;
     float done = 0.0f;
     float excess;
-    float step = walker->pathRate * walker->curveRate * D_001E461C;
+    float step = walker->pathRate * walker->curveRate * frame_time;
     step /= walker->curveTime;
     walker->curvePos += step;
     step = walker->curvePos + step;
@@ -237,7 +237,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
   case 0xd: {
     Vec4_50860 pos;
     Vec4_50860 dir;
-    walker->timer += D_001E461C;
+    walker->timer += frame_time;
     if (walker->timer > walker->wait) {
       if (func_0004F9B0(actor, walker, 0)) {
         walker->state = 0xe;
@@ -311,7 +311,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
 void _func_00051170(int arg0, int *s)
 {
   extern int D_001D514C;
-  extern volatile float D_001E461C;
+  extern volatile float frame_time;
   extern int _func_0009C7A0(...);
   extern float Cos(float);
   float angle;
@@ -331,5 +331,5 @@ void _func_00051170(int arg0, int *s)
   f = ((float) (p[1] - p[0])) / ((float *) p)[2];
   *((char *) (((char *) s) + 0x171)) = 1;
   *((volatile float *) (((char *) s) + 0x184)) = angle / (f * 0.5f);
-  *((volatile float *) (((char *) s) + 0x184)) = D_001E461C * *((volatile float *) (((char *) s) + 0x184));
+  *((volatile float *) (((char *) s) + 0x184)) = frame_time * *((volatile float *) (((char *) s) + 0x184));
 }

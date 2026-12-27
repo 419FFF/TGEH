@@ -256,7 +256,7 @@ void _func_000D9FB0(void)
 {
   extern D9FB0_Obj *D_0031E514;
   extern D9FB0_Ent D_0031E570[10];
-  extern float D_001E461C, D_001D3AE4, D_001D2808;
+  extern float frame_time, D_001D3AE4, D_001D2808;
   extern void func_0012F120(D9FB0_Mat *);
   extern void func_0012FE20(D9FB0_Mat *, int, int, int);
   extern void MatrixMultiplyInPlace(D9FB0_Mat *, D9FB0_Obj *);
@@ -264,12 +264,12 @@ void _func_000D9FB0(void)
   D9FB0_Mat m;
   D9FB0_Obj *g = D_0031E514;
   D9FB0_Ent *e;
-  g->f4 = D_001E461C + g->f4;
+  g->f4 = frame_time + g->f4;
   for (e = D_0031E570; (int)&e->obj < (int)&D_0031E570[10].obj; e++) {
-    e->vy = e->vy - D_001E461C * 1500.0f;
-    e->obj->f30 = D_001E461C * e->vx + e->obj->f30;
-    e->obj->f34 = D_001E461C * e->vy + e->obj->f34;
-    e->obj->f38 = D_001E461C * e->vz + e->obj->f38;
+    e->vy = e->vy - frame_time * 1500.0f;
+    e->obj->f30 = frame_time * e->vx + e->obj->f30;
+    e->obj->f34 = frame_time * e->vy + e->obj->f34;
+    e->obj->f38 = frame_time * e->vz + e->obj->f38;
     func_0012F120(&m);
     func_0012FE20(&m, e->a, e->b, e->c);
     MatrixMultiplyInPlace(&m, e->obj);

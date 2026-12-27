@@ -10,7 +10,7 @@ static float D_002EEB70;
 
 void __cdecl _func_00044FA0(char *p)
 {
-    extern float D_001E461C;
+    extern float frame_time;
     extern int g_scene;
     extern char *g_player;
     extern char D_001D4D20[];
@@ -34,7 +34,7 @@ void __cdecl _func_00044FA0(char *p)
         }
         break;
     case 1: {
-        float f = *(float *)(p + 0x118) - D_001E461C;
+        float f = *(float *)(p + 0x118) - frame_time;
         *(float *)(p + 0x118) = f;
         if (f <= 0.0f) {
             *(int *)(p + 0x110) = 0;

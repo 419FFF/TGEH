@@ -122,7 +122,7 @@ char func_0005E1C0()
     extern char D_002EEE84, D_002EEF29, D_002EEF28;
     extern int D_00307D08, D_00313A90, D_00313AC4, D_00307DF8, D_002EED64;
     extern V3 D_002EEEBC;
-    extern float float_1_0, D_002EEE8C, D_001E461C, D_001D31C8, D_001D27EC;
+    extern float float_1_0, D_002EEE8C, frame_time, D_001D31C8, D_001D27EC;
     extern float D_001D3FA8, D_001D3324, D_001D29F4, D_002EEEE0;
     extern float D_002EEE90;
     float func_0012E870(V3*, V3*);
@@ -163,7 +163,7 @@ char func_0005E1C0()
         D_002EEF29 = 0;
     }
     if (Cmp::differs(D_002EEE8C, -1.0f)) {
-        D_002EEE8C += D_001E461C;
+        D_002EEE8C += frame_time;
     }
     float threshold = D_001D31C8;
     if (**(int**)(D_00307DF8 + 0x110) == 0x58)

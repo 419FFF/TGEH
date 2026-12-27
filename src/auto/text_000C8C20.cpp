@@ -37,7 +37,7 @@ extern int D_00316180;
 // the timer with a sound.
 void _func_000C8C20(void)
 {
-    extern float g_anim_timer, D_001E461C;
+    extern float g_anim_timer, frame_time;
     extern int g_anim_obj;
     extern char D_00316924;
     extern char D_001DA85C;
@@ -60,7 +60,7 @@ void _func_000C8C20(void)
     float t;
 
     if (g_anim_timer) {
-        t = g_anim_timer + D_001E461C;
+        t = g_anim_timer + frame_time;
         g_anim_timer = t;
         mat = *(M *)&D_00316180;
         t = (t - 1.5f) * 0.6666667f;

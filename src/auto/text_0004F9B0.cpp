@@ -254,9 +254,9 @@ void func_0004FEC0(int param_1, int param_2)
 }
 
 void func_0004FF10(int p,int q) {
- extern float D_001E461C; int func_0007A5C0(...),func_000F91D0(...),func_00110420(...),func_00110480(...),object_activate(...);
+ extern float frame_time; int func_0007A5C0(...),func_000F91D0(...),func_00110420(...),func_00110480(...),object_activate(...);
  if(*(int*)(q+0x154)==0xbf800000)return;
- float t=D_001E461C+*(float*)(q+0x150); *(float*)(q+0x150)=t;
+ float t=frame_time+*(float*)(q+0x150); *(float*)(q+0x150)=t;
  if(!(t>*(float*)(q+0x154)))return;
  func_0007A5C0(*(int*)(p+0x2c),p); *(int*)(q+0x154)=0xbf800000;
  int r=func_000F91D0(*(int*)(*(int*)(p+0x20)+8)); int x=*(int*)(p+0x2c);
@@ -274,7 +274,7 @@ void func_0004FFB0(int param_1, int param_2)
   float func_00131760(...);
   int anim_play(...);
   int anim_is_playing(...);
-  extern float D_001E461C;
+  extern float frame_time;
   char func_0004F9B0(...);
   int func_0004F310(...);
   int *puVar1;
@@ -306,7 +306,7 @@ void func_0004FFB0(int param_1, int param_2)
     anim_play(param_1 + 100, 2, *puVar1, puVar1[1], puVar1[2], 0x3e4ccccd);
     *(int *)(param_2 + 0x98) = 1;
   case 1:
-    fVar2 = D_001E461C + *(float *)(param_2 + 0x150);
+    fVar2 = frame_time + *(float *)(param_2 + 0x150);
     *(float *)(param_2 + 0x150) = fVar2;
     if (*(float *)(param_2 + 0x154) < fVar2) {
       cVar3 = func_0004F9B0(param_1, param_2, 0);
@@ -350,7 +350,7 @@ void func_000500D0(int param_1, int param_2)
 
 void func_00050130(GuardObject *obj, GuardState *s)
 {
-  extern float D_001E461C;
+  extern float frame_time;
   float func_00131760(void);
   unsigned int func_00131310(void);
   void func_000A22B0(char *, int, int, int, float, float);
@@ -401,7 +401,7 @@ void func_00050130(GuardObject *obj, GuardState *s)
     break;
   case 0x7a:
     if (!(obj->flags & 0x20))
-      s->timer = D_001E461C + s->timer;
+      s->timer = frame_time + s->timer;
     if (s->timer >= s->wait) {
       if (!(func_00131310() & 1) && func_0004F9B0(obj, s, 0)) {
         s->state = 0x7b;
@@ -438,9 +438,9 @@ void func_00050130(GuardObject *obj, GuardState *s)
     s->wait = func_00131760() * s->waitRange + s->waitMin;
     anim = s->walkAnim;
     func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
-    func_00046F90(s->path, *s->speed, D_001E461C, s->turnRate, 10.0f, 0);
+    func_00046F90(s->path, *s->speed, frame_time, s->turnRate, 10.0f, 0);
   case 0x7d:
-    s->timer = D_001E461C + s->timer;
+    s->timer = frame_time + s->timer;
     if (s->timer >= s->wait && func_000471B0(s->path, &s->goal, 0) && func_0004F9B0(obj, s, 0)) {
       s->state = 0x7b;
       return;
@@ -464,7 +464,7 @@ void func_00050130(GuardObject *obj, GuardState *s)
       func_00045D00(s->path, &s->goal);
       func_00045C20(s->path, 1, 0);
       if (!path_find_to_target(s->path, &s->goal))
-        func_00046F90(s->path, *s->speed, D_001E461C, s->turnRate * 0.5f, 10.0f, 0);
+        func_00046F90(s->path, *s->speed, frame_time, s->turnRate * 0.5f, 10.0f, 0);
       else
         s->state = 0x79;
       break;
@@ -497,7 +497,7 @@ void func_00050130(GuardObject *obj, GuardState *s)
         s->path->step = 0;
         s->timer = 0;
         s->wait = func_00131760() * s->waitRange + s->waitMin;
-        func_00046F90(s->path, *s->speed, D_001E461C, s->turnRate * 0.5f, 10.0f, 0);
+        func_00046F90(s->path, *s->speed, frame_time, s->turnRate * 0.5f, 10.0f, 0);
         anim = s->walkAnim;
         func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
         s->state = 0x7d;

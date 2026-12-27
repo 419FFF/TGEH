@@ -53,7 +53,7 @@ void func_00013B60(int enemy)
   float *object_get_property(int, char *, int);
   char func_00012120(int, float *, float *, float *, int);
   void func_0003F820(int, int *);
-  extern float float_0_0, D_001E461C;
+  extern float float_0_0, frame_time;
   extern int g_player;
   extern char D_001D2878[];
   int *s = *(int **)(enemy + 0x110);
@@ -73,7 +73,7 @@ void func_00013B60(int enemy)
       else
         *(char *)(s + 12) = 1;
     } else {
-      *(float *)(s + 10) -= D_001E461C;
+      *(float *)(s + 10) -= frame_time;
     }
     break;
   case 2: {
@@ -200,7 +200,7 @@ void func_00013FB0(int param_1)
   extern char D_001D29E4[];
   extern char D_0000FFFF[];
   extern float D_001D280C;
-  extern float D_001E461C;
+  extern float frame_time;
   extern int g_player;
   int func_00115100(int, char *);
   int enemy_sense_player(int, int *, int, int, int, int);
@@ -404,7 +404,7 @@ void func_00013FB0(int param_1)
       func_001100A0(MODEL, &position);
       func_000124E0(param_1, position, *s->unk30, 15.0f);
       func_001100A0(MODEL, &node);
-      vec3_scale(&step, node + 0x20, D_001E461C * s->speed);
+      vec3_scale(&step, node + 0x20, frame_time * s->speed);
       new_var2 = &step;
       vec3_add(&point, &s->target, new_var2);
       if ((!func_00047260(param_1, *((int *) (s->path + 8)), &point, &normal)) && func_000471B0(s->path, &point, 0))
@@ -435,7 +435,7 @@ void func_00013FB0(int param_1)
       s->state = 9;
 
     case 9:
-      s->unk26C -= D_001E461C;
+      s->unk26C -= frame_time;
       if (!(s->unk26C <= 0.0f))
     {
       break;
@@ -471,7 +471,7 @@ void func_00013FB0(int param_1)
       node_copy_front_matrix(*((int *) (g_player + 0x2c)), matrix);
       if (func_00045F80(s->path, &matrix[12]) == 0)
     {
-      func_00046F90(s->path, *s->unk58, D_001E461C, s->unk8C, 10.0f, 0);
+      func_00046F90(s->path, *s->unk58, frame_time, s->unk8C, 10.0f, 0);
       s->state = 7;
     }
     else
@@ -484,7 +484,7 @@ void func_00013FB0(int param_1)
     }
 
     case 7:
-      s->timer += D_001E461C;
+      s->timer += frame_time;
       if (s->timer >= s->timeout)
     {
       func_0004ECA0(param_1, s->unk4);
@@ -514,7 +514,7 @@ void func_00013FB0(int param_1)
         node_copy_front_matrix(*((int *) (g_player + 0x2c)), matrix);
         if (func_00045F80(s->path, &matrix[12]) == 0)
       {
-        func_00046F90(s->path, *s->unk58, D_001E461C, s->unk8C, 10.0f, 0);
+        func_00046F90(s->path, *s->unk58, frame_time, s->unk8C, 10.0f, 0);
       }
       else
       {

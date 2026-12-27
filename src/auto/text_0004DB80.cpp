@@ -67,7 +67,7 @@ extern "C" float _func_00011D40(char *);
 extern "C" void _func_00028B40(char *);
 extern "C" void _func_000120B0(char *, float, int, int);
 extern char D_001D2CA0[];
-extern float D_001E461C;
+extern float frame_time;
 extern float D_001D341C;
 extern float float_0_0;
 extern float D_001D288C;

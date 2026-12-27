@@ -40,7 +40,7 @@ extern int D_003080FC;
 extern int D_002EDDE8;
 extern char D_001D3FC4;
 extern unsigned int frame_rate;
-extern float D_001E461C, float_0_0, float_1_0, D_001D27EC, D_001D31D0, D_001D39B4, D_001D3B18, D_001D3E00, D_002EE848, D_002EE850, D_001D2B64, D_001D3F90, D_001D3FA8;
+extern float frame_time, float_0_0, float_1_0, D_001D27EC, D_001D31D0, D_001D39B4, D_001D3B18, D_001D3E00, D_002EE848, D_002EE850, D_001D2B64, D_001D3F90, D_001D3FA8;
 extern float D_001D4854, D_001D4850, D_001D484C, D_001D4848, D_001D4844, D_001D4840, D_001D483C, D_001D4838;
 extern Vec3_3EC00 D_002EF4B0, D_003115B4, D_003115A0;
 extern void __cdecl func_000A1D10(int, int, int, void *, float, float);
@@ -113,8 +113,8 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
         if (INPUT->keys[D_00313B4C].value != 0.0f) {
             float turn = INPUT->keys[D_00313B34].value;
             float tilt = INPUT->keys[D_00313AD0].value;
-            turn = fabs_f(turn) * D_001E461C * turn;
-            tilt = fabs_f(tilt) * D_001E461C * tilt;
+            turn = fabs_f(turn) * frame_time * turn;
+            tilt = fabs_f(tilt) * frame_time * tilt;
             PF(0x314) += turn;
             if (PF(0x314) > 0.61086524f)
                 PF(0x314) = 0.61086524f;
@@ -205,7 +205,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
             if (input->keys[key].value != 0.0f) {
                 _ReadWriteBarrier();
                 float turn = input->keys[key].value;
-                turn = turn * (D_001E461C * fabs_f(turn)) * 2.0f;
+                turn = turn * (frame_time * fabs_f(turn)) * 2.0f;
                 func_0012F120(m1);
                 func_0012FCF0(m1, turn);
                 func_0012F270(&PF(0x10), m1);
@@ -224,12 +224,12 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
         break;
     }
 
-    PF(0x9c) -= D_001E461C * 4000.0f;
+    PF(0x9c) -= frame_time * 4000.0f;
     if (PF(0x9c) < -3000.0f)
         PF(0x9c) = -3000.0f;
     start = PF(0x44);
     memset(move, 0, sizeof(move));
-    *(float *)&move[2] = D_001E461C * PF(0x9c);
+    *(float *)&move[2] = frame_time * PF(0x9c);
     *(float *)&move[5] = D_002EE848 * 0.4f + 5.0f;
     move[0] = 0x59;
     move[0x52] = (int)func_0002E300;
@@ -259,7 +259,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
         }
     }
     rise = PF(0x44) - start;
-    if (D_001E461C * -40000.0f > PF(0x9c) && rise > D_001E461C * PF(0x9c))
+    if (frame_time * -40000.0f > PF(0x9c) && rise > frame_time * PF(0x9c))
         PF(0x9c) = (float)frame_rate * rise;
     if (rise < -10.0f)
         *(int *)p = 2;

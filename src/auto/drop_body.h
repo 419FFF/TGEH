@@ -230,7 +230,7 @@
     UPTYPE up;
 #endif
     float r;
-    *(float *)(q + 0x2fc) += D_001E461C * 250.0f;
+    *(float *)(q + 0x2fc) += frame_time * 250.0f;
     if (*(float *)(q + 0x2fc) > *(float *)(q + 0x2f8))
       *(float *)(q + 0x2fc) = *(float *)(q + 0x2f8);
     *(float *)(q + 0x300) = *(float *)(q + 0x2fc) * 0.002f;
@@ -238,8 +238,8 @@
     r = sqrt_f(r);
     {
       float before = -Sin((*(float *)(q + 0x2f4) - 0.5f) * r);
-      *(float *)(q + 0x2f4) += D_001E461C;
-      float after = -Sin((*(float *)(q + 0x2f4) - 0.5f + D_001E461C) * r);
+      *(float *)(q + 0x2f4) += frame_time;
+      float after = -Sin((*(float *)(q + 0x2f4) - 0.5f + frame_time) * r);
       if (after * before < 0.0f)
       {
         if (*(char *)(q + 0x328))
@@ -503,8 +503,8 @@
     CASE3DECL
 #endif
     node_copy_front_matrix(*(int *)(p + 0x2c), &m);
-    *(float *)(q + 0x2b0) -= D_001E461C * 3000.0f;
-    m.row[3].y += *(float *)(q + 0x2b0) * D_001E461C;
+    *(float *)(q + 0x2b0) -= frame_time * 3000.0f;
+    m.row[3].y += *(float *)(q + 0x2b0) * frame_time;
     float floor = *(float *)(q + 0x2b4);
     if (m.row[3].y < floor)
     {
@@ -603,7 +603,7 @@
 #else
     char *damage = p + 0x150;
 #endif
-    *(float *)(q + 0x2b0) -= D_001E461C;
+    *(float *)(q + 0x2b0) -= frame_time;
     if (!(*(float *)(q + 0x2b0) <= 0.0f) && !damage[0x24])
       break;
     if (damage[0x24])

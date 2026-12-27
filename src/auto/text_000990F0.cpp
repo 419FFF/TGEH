@@ -154,8 +154,8 @@ void func_00099410(void)
 
 #pragma float_control(precise, on)
 int _func_00099470(void){
- extern int D_00307CB0; extern float D_001E461C, D_001D27B4;
- float step = D_001D27B4 * D_001E461C;
+ extern int D_00307CB0; extern float frame_time, D_001D27B4;
+ float step = D_001D27B4 * frame_time;
  int changed = 0;
  float *p = (float *)(D_00307CB0 + 4);
  for (int i = 0; i < 4; i++, p += 4) {

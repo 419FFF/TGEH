@@ -80,7 +80,7 @@ struct SlideAnim { int state; char pad4[0x40c]; float unk410; int unk414; };
 
 extern int D_003080FC;
 extern char *D_00307DF8;
-extern float D_00314298, D_001E461C, D_003142EC;
+extern float D_00314298, frame_time, D_003142EC;
 extern int D_003142E4;
 extern char D_001D8EB8, D_001D8FA4, D_001D9034;
 extern "C" {
@@ -151,7 +151,7 @@ void slide_menu_update(void)
             all_done = false;
         }
         if (all_done) {
-          { float t_ = D_001E461C; D_00314298 = t_ + D_00314298; }
+          { float t_ = frame_time; D_00314298 = t_ + D_00314298; }
           if (D_00314298 > 2.0f) {
             SlideMtx target;
             node_copy_front_matrix(*(int *)(find_object_by_name(&D_001D8EB8) + 0x2c), &target);
@@ -186,7 +186,7 @@ void slide_menu_update(void)
                 }
               }
             }
-            menu->unk1b24 += D_001E461C;
+            menu->unk1b24 += frame_time;
             if (menu->unk1b22) {
               if (menu->unk1b24 > 2.0f) {
                 obj = find_object_by_name(&D_001D8FB8);
@@ -223,7 +223,7 @@ void slide_menu_update(void)
             all_done = false;
         }
         if (all_done) {
-          D_00314298 += D_001E461C;
+          D_00314298 += frame_time;
           if (D_00314298 > 2.0f) {
             menu->unk1940 = 0;
             slot->state = 9;
@@ -233,13 +233,13 @@ void slide_menu_update(void)
         break;
       case 0:
         if (!menu->unk19e0 && menu->unk19e4 >= 0.0f)
-          menu->unk19e4 -= D_001E461C;
+          menu->unk19e4 -= frame_time;
         for (j = 0; j < 3; j++) {
           if (menu->rows[j].first != 1)
             all_done = false;
         }
         if (all_done) {
-          D_00314298 += D_001E461C;
+          D_00314298 += frame_time;
           if (D_00314298 > 2.0f) {
             menu->unk1940 = 0;
             slot->state = 9;

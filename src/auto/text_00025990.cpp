@@ -163,7 +163,7 @@ void func_00025A70(int p)
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-extern float D_001E461C;
+extern float frame_time;
 extern Obj25C00 *D_00307DF8;
 extern char D_001D3600[];
 extern char D_001D2878[];
@@ -266,7 +266,7 @@ void func_00025C00(int param_1)
         func_0007C3F0(s->timer, 0xff00ff00, obj, s->unk278);
         break;
     case 4:
-        s->timer -= D_001E461C;
+        s->timer -= frame_time;
         if (s->timer <= 0.0f) {
             func_000A1D10(s->unk264, 1, 0, D_0000FFFF, 24.0f, 0.2f);
             s->mode = 5;
@@ -298,7 +298,7 @@ void func_00025C00(int param_1)
             s->mode = 7;
             break;
         }
-        s->timer = D_001E461C + s->timer;
+        s->timer = frame_time + s->timer;
         if (!func_00011D20(D_00307DF8)) {
             Mtx25C00 m;
             node_copy_front_matrix(s->unk26C->frame, &m);
@@ -331,7 +331,7 @@ void func_00025C00(int param_1)
         Mtx25C00 m;
         node_copy_front_matrix(D_00307DF8->frame, &m);
         if (!func_00045F80(s->path, m.pos)) {
-            func_00046F90(s->path, *s->unk58, D_001E461C, s->unk8C, 10.0f, 0);
+            func_00046F90(s->path, *s->unk58, frame_time, s->unk8C, 10.0f, 0);
             s->mode = 8;
         } else {
             func_0004ECA0(obj, s->unk4);
@@ -342,7 +342,7 @@ void func_00025C00(int param_1)
         }
     }
     case 8:
-        s->unk154 = D_001E461C + s->unk154;
+        s->unk154 = frame_time + s->unk154;
         if (s->unk154 >= s->unk158) {
             if (func_0004F1D0(obj)) {
                 func_0004ECA0(obj, s->unk4);
@@ -375,7 +375,7 @@ void func_00025C00(int param_1)
             Mtx25C00 m;
             node_copy_front_matrix(D_00307DF8->frame, &m);
             if (!func_00045F80(s->path, m.pos)) {
-                func_00046F90(s->path, *s->unk58, D_001E461C, s->unk8C, 10.0f, 0);
+                func_00046F90(s->path, *s->unk58, frame_time, s->unk8C, 10.0f, 0);
                 break;
             }
             func_0004F290(obj);
@@ -403,7 +403,7 @@ void func_00025C00(int param_1)
         break;
     case 11:
         if (*(int *)&s->timer != 0xbf800000) {
-            s->timer -= D_001E461C;
+            s->timer -= frame_time;
             if (s->timer <= 0.0f) {
                 func_0007A5C0(obj->frame, obj);
                 s->timer = -1.0f;

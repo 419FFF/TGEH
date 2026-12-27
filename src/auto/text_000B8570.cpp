@@ -65,7 +65,7 @@ static __forceinline char *CurEnt_B8570(char *base)
 // counter and marker are reset.
 void func_000B8570(void)
 {
-  extern float D_001E461C;
+  extern float frame_time;
   extern float D_001D27EC;
   extern float D_001D8FAC;
   extern float D_001D4C98;
@@ -117,7 +117,7 @@ void func_000B8570(void)
     {
       if (t > D_001E4758[i] && t < D_001E4764[i] && *gate != 1)
       {
-        D_003142EC = (float) (D_001E461C + D_003142EC);
+        D_003142EC = (float) (frame_time + D_003142EC);
         no_hit = 0;
         if (!D_003142E8 && D_003142EC > D_001D27EC)
         {

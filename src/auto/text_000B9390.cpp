@@ -114,7 +114,7 @@ void lid_update(void)
   float fabs_f(float);
   int func_000B7320(...);
   extern char D_002EECC0[];
-  extern float D_001E461C;
+  extern float frame_time;
   LidVec view;
   __declspec(align(16)) float view_mat[4][4];
   __declspec(align(16)) float lid_turn[4][4];
@@ -157,7 +157,7 @@ void lid_update(void)
         func_000B88B0();
       }
     } else {
-      D_00313F80 += D_001E461C;
+      D_00313F80 += frame_time;
     }
     break;
   case 2:
@@ -191,7 +191,7 @@ void lid_update(void)
       D_00313F80 = -1.0f;
       func_000B7320();
     } else if (D_00313F80 > -0.5f) {
-      D_00313F80 += D_001E461C;
+      D_00313F80 += frame_time;
     }
     break;
   }

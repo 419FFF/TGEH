@@ -181,7 +181,7 @@ extern "C" void __cdecl _func_000D2360_unused(void);
 void RotatingPlatform_Update(void)
 {
     extern unsigned D_00307DF8, D_00307D08;
-    extern float D_0031AC58, D_001E461C, float_0_0, D_00317260, D_0031AC6C, D_00317274, D_0031AA08;
+    extern float D_0031AC58, frame_time, float_0_0, D_00317260, D_0031AC6C, D_00317274, D_0031AA08;
     extern float D_00318D00, D_0031857C, D_0031A9DC, D_001E4A2C, D_001D2A10;
     extern int D_00318D18, D_001E4A3C, D_0031A950, D_00313AF4;
     extern bool D_0031A9E6;
@@ -208,11 +208,11 @@ void RotatingPlatform_Update(void)
 
     object_activate(D_00307DF8);
     func_00110330(*(unsigned *)(D_00307DF8 + 0x2c), 0);
-    D_0031AC58 -= D_001E461C;
+    D_0031AC58 -= frame_time;
     if (D_0031AC58 < float_0_0)
         D_0031AC58 = 0.0f;
     if (D_0031A9F6) {
-        *(float *)&D_0031A9E8 -= D_001E461C;
+        *(float *)&D_0031A9E8 -= frame_time;
         if (*(float *)&D_0031A9E8 < float_0_0) {
             D_0031A9E6 = true;
             *(float *)&D_0031A9E8 = 0.0f;

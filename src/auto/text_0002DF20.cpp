@@ -66,7 +66,7 @@ void func_0002E000(int p, int *a, int *b, int q, char flag) { *(int *)(p+0x1e4)=
 // (+0x1ad) takes the next state (+0x1ae).
 void __cdecl _func_0002E070(int entity, int path)
 {
-    extern float D_001D2D4C, D_001E461C;
+    extern float D_001D2D4C, frame_time;
     extern char D_002EDDE8;
     int func_0012E6D0(...);
     int func_0012ECA0(V3_2E070 *, float);
@@ -86,7 +86,7 @@ void __cdecl _func_0002E070(int entity, int path)
         oldp.x = *(float *)(entity + 0xf4);
         oldp.y = *(float *)(entity + 0xf8);
         oldp.z = *(float *)(entity + 0xfc);
-        *(float *)(path + 0x1e0) += D_001E461C;
+        *(float *)(path + 0x1e0) += frame_time;
         if (*(float *)(path + 0x1e0) > *(float *)(path + 0x1e4)) {
             *(float *)(path + 0x1e0) = -1.0f;
             ratio = 1.0f;

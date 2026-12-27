@@ -896,7 +896,7 @@ void func_000307D0(int player, int *state)
     extern int g_player;
     extern undefined D_001D3E34;
     extern undefined D_001D3E28;
-    extern float D_001E461C;
+    extern float frame_time;
     extern int D_00307DD8;
     extern char * D_003080FC;
     extern undefined D_003080B8;
@@ -911,7 +911,7 @@ void func_000307D0(int player, int *state)
         func_000F9C00(g_player, &D_001D3E34);
     stick.x = (*(Pad **)&D_00307D08)->buttons[D_00313B34].value;
     stick.z = (*(Pad **)&D_00307D08)->buttons[D_00313AD0].value;
-    *(float *)&state[0xc4] += D_001E461C;
+    *(float *)&state[0xc4] += frame_time;
     if (*(float *)&state[0xc4] > 0.2f) {
         if (!anim_is_playing(player + 0x64) || stick.x != 0.0f || stick.z != 0.0f) {
             state[0] = 2;
@@ -1325,9 +1325,9 @@ static __declspec(noinline) void jump_known_copy(int *volatile to, int *volatile
 /* Turns the distance really moved back into a fall speed when something stopped the fall. */
 static __forceinline void jump_stop_fall(JumpState *self, float moved)
 {
-    extern float D_001E461C;
+    extern float frame_time;
     extern unsigned int frame_rate;
-    if (D_001E461C * -40000.0f > self->vel.y && D_001E461C * self->vel.y < moved)
+    if (frame_time * -40000.0f > self->vel.y && frame_time * self->vel.y < moved)
         self->vel.y = frame_rate * moved;
 }
 

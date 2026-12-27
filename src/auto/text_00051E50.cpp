@@ -4,7 +4,7 @@
 struct Vec3_51E50 { float x, y, z; };
 extern int g_player;
 extern float float_0_0;
-extern float D_001E461C;
+extern float frame_time;
 extern float D_001D505C;
 extern float D_001D27EC;
 extern float D_001D35A0;
@@ -86,7 +86,7 @@ void _func_00051E50(int object, int q) {
     }
     saved = *(char *)(g_player + 0x175);
     if (QF(0x164) > float_0_0)
-        QF(0x164) = QF(0x164) - D_001E461C;
+        QF(0x164) = QF(0x164) - frame_time;
     flag2 = 0;
     switch (QI(0x98)) {
     case 0x11:
@@ -108,7 +108,7 @@ void _func_00051E50(int object, int q) {
             func_0004F290(object);
         }
         p = (float *)(q + 0x150);
-        *p = D_001E461C + *p;
+        *p = frame_time + *p;
         if (*p > p[1] && func_0004F9B0(object, q, flags))
             QI(0x98) = 0x13;
         break;
@@ -137,7 +137,7 @@ void _func_00051E50(int object, int q) {
     case 0x16:
         p = *(float **)(q + 0x50);
         anim_play(object + 0x64, 2, p[0], p[1], p[2], 0.2f);
-        func_00046EB0(Q68, **(float **)(q + 0x54), D_001E461C, QI(0x88), 0.5f, &v);
+        func_00046EB0(Q68, **(float **)(q + 0x54), frame_time, QI(0x88), 0.5f, &v);
         QI(0x98) = 0x17;
     case 0x17:
         flags = enemy_sense_player(object, q + 0x6c, QI(0x90), QI(0x84), 1, 0);
@@ -170,7 +170,7 @@ void _func_00051E50(int object, int q) {
             func_00045D00(Q68, (void *)(q + 0x138));
             func_00045C20(Q68, 1, 0);
             if (path_update_target(Q68, &v, QI(0x188)) == 0) {
-                func_00046EB0(Q68, **(float **)(q + 0x54), D_001E461C, QI(0x88), 0.5f, &v);
+                func_00046EB0(Q68, **(float **)(q + 0x54), frame_time, QI(0x88), 0.5f, &v);
             } else {
                 func_0004F290(object);
                 QI(0x98) = 0x1a;
@@ -203,7 +203,7 @@ void _func_00051E50(int object, int q) {
         func_00045D00(Q68, (void *)(q + 0x138));
         func_00045C20(Q68, 0, 0);
         if (func_00046300(Q68, (void *)(q + 0x174)) == 0) {
-            func_00046F90(Q68, **(float **)(q + 0x4c), D_001E461C, QI(0x88), 3.4028235e38f, (void *)(q + 0x180));
+            func_00046F90(Q68, **(float **)(q + 0x4c), frame_time, QI(0x88), 3.4028235e38f, (void *)(q + 0x180));
             func_0004ECA0(object, q);
             QI(0x98) = 0x1b;
         } else {
@@ -228,7 +228,7 @@ void _func_00051E50(int object, int q) {
                 func_00045C20(Q68, 1, 0);
                 if (path_update_target(Q68, &v, QI(0x188)) == 0) {
                     func_0004ECA0(object, q);
-                    func_00046F90(Q68, **(float **)(q + 0x54), D_001E461C, QI(0x88), 0.0f, 0);
+                    func_00046F90(Q68, **(float **)(q + 0x54), frame_time, QI(0x88), 0.0f, 0);
                     QI(0x98) = 0x17;
                     break;
                 }
@@ -298,7 +298,7 @@ void _func_00051E50(int object, int q) {
         int mat;
         func_001100A0(*(int *)(object + 0x2c), &mat);
         p = (float *)(q + 0x15c);
-        vec3_scale(&a, mat + 0x20, D_001E461C * *p);
+        vec3_scale(&a, mat + 0x20, frame_time * *p);
         vec3_add(&w, &a, (void *)(q + 0x138));
         if (!func_00047260(*(int *)(Q68 + 4), *(int *)(Q68 + 8), &w, &b) && func_000471B0(Q68, &w, 0))
             *(Vec3_51E50 *)(q + 0x138) = w;
@@ -318,7 +318,7 @@ void _func_00051E50(int object, int q) {
             func_00045C20(Q68, 1, 0);
             if (path_update_target(Q68, &v, QI(0x188)) == 0) {
                 func_00045AF0(object, QI(0x50), 1);
-                func_00046F90(Q68, **(float **)(q + 0x54), D_001E461C, QI(0x88), 0.0f, 0);
+                func_00046F90(Q68, **(float **)(q + 0x54), frame_time, QI(0x88), 0.0f, 0);
                 QI(0x98) = 0x17;
                 break;
             }

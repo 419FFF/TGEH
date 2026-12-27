@@ -179,10 +179,10 @@
         vec3_rotate(X, M);
         func_00068DA0(M, X, 0);
         if (INPUT_35770->axes[D_00313B2C].value == 0.0f && INPUT_35770->axes[D_00313B3C].value == 0.0f)
-            M[13] -= D_001E461C * 50.0f;
+            M[13] -= frame_time * 50.0f;
         node_set_matrix(*(int *)(a + 0x2c), M, 1);
         MatrixStore((float *)(p + 0x10), M);
-        *(float *)(p + 0x318) += D_001E461C;
+        *(float *)(p + 0x318) += frame_time;
         t = func_000A2310(a + 0x64);
         if (t > (*(unsigned int **)(p + 0x350))[1])
             x = t - **(unsigned int **)(p + 0x354);

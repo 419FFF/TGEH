@@ -101,7 +101,7 @@ void _func_00058200(int actor)
     int func_000A2370(...);
     float func_00011D40(...);
     void func_000120B0(int, float, int, int);
-    extern float D_001E461C, float_0_0, D_001D280C;
+    extern float frame_time, float_0_0, D_001D280C;
     struct Event { int msg; int obj; int pos[3]; float vel[3]; };
     typedef void (*Handler)(Event *);
     extern Handler D_002EAF80;
@@ -161,7 +161,7 @@ void _func_00058200(int actor)
         }
         break;
     case 7:
-        *(float *)(state + 0xb) -= D_001E461C;
+        *(float *)(state + 0xb) -= frame_time;
         if (*(float *)(state + 0xb) <= float_0_0) {
             func_000A1D10(state[5], 1, 2, (int)&D_0000FFFF, 24.0f, 0.0f);
             state[0] = 8;

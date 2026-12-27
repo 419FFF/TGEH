@@ -105,7 +105,7 @@ void func_00023F00(int param_1)
   void func_00048430(void *, float *, void *, void *, float, int);
   extern int D_00307DF8;
   extern int g_scene;
-  extern float D_001E461C;
+  extern float frame_time;
   extern char D_001D2ACC[];
   extern char D_001D3550[];
   extern char D_001D2968[];
@@ -180,8 +180,8 @@ void func_00023F00(int param_1)
     state->duration = state->length / state->speed;
   }
   case 1: {
-    state->time += D_001E461C;
-    if (state->duration - state->time < D_001E461C) {
+    state->time += frame_time;
+    if (state->duration - state->time < frame_time) {
       state->state = 2;
     } else {
       float k = 1.0f - state->time / state->duration;
@@ -196,14 +196,14 @@ void func_00023F00(int param_1)
     Vec3 target;
     if (state->reverse) {
       func_000484A0(state->path, &state->pos, &target, &dir, state->speed, 3);
-      if (func_0012E7B0(state->path->points, &target) < state->speed * D_001E461C) {
+      if (func_0012E7B0(state->path->points, &target) < state->speed * frame_time) {
         state->state = 3;
         Vec3 *end = state->path->points;
         target = *end;
       }
     } else {
       func_00048430(state->path, &state->pos, &target, &dir, state->speed, 3);
-      if (func_0012E7B0(&state->path->points[state->path->count - 1], &target) < state->speed * D_001E461C) {
+      if (func_0012E7B0(&state->path->points[state->path->count - 1], &target) < state->speed * frame_time) {
         state->state = 3;
         Vec3 *end = &state->path->points[state->path->count - 1];
         target = *end;
@@ -235,7 +235,7 @@ void func_00023F00(int param_1)
     func_0012E5F0(&state->end, &offset, start);
   }
   case 4: {
-    state->time += D_001E461C;
+    state->time += frame_time;
     Vec3 *start = &state->start;
     Vec3 *end = &state->end;
     float k = (state->time * state->accel * 0.5f + state->speed) * state->time;
@@ -247,7 +247,7 @@ void func_00023F00(int param_1)
     func_0012EA60(&dir);
     func_0012ECA0(&dir, k);
     func_0012E5F0(mat.m[3], &from, &dir);
-    if (state->duration - state->time < D_001E461C) {
+    if (state->duration - state->time < frame_time) {
       *(Vec3 *)mat.m[3] = *end;
       state->state = 5;
     }

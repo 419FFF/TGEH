@@ -1,5 +1,5 @@
 /* The body of func_0002AE60 while it is worked on. */
-    extern float D_001E461C, g_game_time, D_002ED3F8, D_002ED3FC, D_002ED400, D_002ED404;
+    extern float frame_time, g_game_time, D_002ED3F8, D_002ED3FC, D_002ED400, D_002ED404;
     extern int D_00313B54, D_003251B8, D_00325200, D_00325150;
 #define PLAYER (*(SwingObject **)&g_player)
 #define HIT (*(SwingObject **)&D_003080FC)
@@ -83,18 +83,18 @@
                 self->roll -= angle;
             func_000473B0(&self->roll);
             if (self->hopTimer == 0.0f) {
-                self->hopVel -= D_001E461C * 2000.0f;
-                self->hop += self->hopVel * D_001E461C;
+                self->hopVel -= frame_time * 2000.0f;
+                self->hop += self->hopVel * frame_time;
                 if (self->hop <= 0.0f) {
                     self->hop = 0.0f;
                     self->hopTimer = func_00131760() * self->hopWait;
                 }
             } else {
-                self->hopTimer -= D_001E461C;
+                self->hopTimer -= frame_time;
                 if (self->hopTimer <= 0.0f) {
                     self->hopVel = self->hopSpeed;
                     self->hopTimer = 0.0f;
-                    self->hop += self->hopVel * D_001E461C;
+                    self->hop += self->hopVel * frame_time;
                 }
             }
             if (D_00313B54 != 5 && fabs_f(move.y) < 0.95f)
@@ -104,7 +104,7 @@
         }
     }
     if (self->turning == 1) {
-        spin = D_001E461C * *self->turnSpeed * 6.2831855f;
+        spin = frame_time * *self->turnSpeed * 6.2831855f;
         self->yaw += spin;
         func_000473B0(&self->yaw);
     }
@@ -124,7 +124,7 @@
     }
     int state = self->sinkState;
     if (state != 0) {
-        self->sinkTime += D_001E461C;
+        self->sinkTime += frame_time;
         self->sinkChanged = 0;
         switch (state) {
         case 1:
@@ -139,8 +139,8 @@
             if (self->sinkSound)
                 sound_play(self->sinkSound, 0);
         case 3:
-            self->sink -= D_001E461C * self->sinkSpeed;
-            dir.y -= D_001E461C * self->sinkSpeed;
+            self->sink -= frame_time * self->sinkSpeed;
+            dir.y -= frame_time * self->sinkSpeed;
             if (!(-self->sinkDepth >= self->sink))
                 break;
             self->sinkState = 4;
@@ -179,8 +179,8 @@
                 func_00110330(self->otherNode, 0);
             }
         case 5:
-            self->sink += D_001E461C * self->riseSpeed;
-            dir.y += D_001E461C * self->riseSpeed;
+            self->sink += frame_time * self->riseSpeed;
+            dir.y += frame_time * self->riseSpeed;
             if (self->riseSound && func_00103130(self->riseSound) && -(self->sink / self->riseSpeed) < 1.0f)
                 sound_play(self->riseSound, 0);
             if (!(self->sink >= 0.0f))
@@ -198,7 +198,7 @@
             self->sinkChanged = 1;
     }
     if (self->bobbing == 1) {
-        self->bobTime += D_001E461C;
+        self->bobTime += frame_time;
         float phase = self->bobTime / self->bobPeriod;
         self->bob = Cos((float)fmod(phase, 1.0) * 6.2831855f) * self->bobSize;
     }
@@ -276,26 +276,26 @@
     if (self->turning != 1 && (self->flags & 0x80)) {
         switch (self->wobbleState) {
         case 1:
-            self->wobble -= D_001E461C * D_001E461C;
+            self->wobble -= frame_time * frame_time;
             if (self->wobble <= 0.0f)
                 self->wobble = 0.0f;
             if (self->wobbleSide) {
-                D_002ED404 += D_001E461C;
+                D_002ED404 += frame_time;
                 func_0012FE20(&world, Sin(sqrt_f(self->wobbleRate * object->size.y) * D_002ED404) * self->wobble + self->wobbleX, 0.0f, 0.0f);
             } else {
-                D_002ED400 += D_001E461C;
+                D_002ED400 += frame_time;
                 func_0012FE20(&world, 0.0f, -self->yaw, Sin(sqrt_f(self->wobbleRate * object->size.y) * D_002ED400) * self->wobble + self->wobbleZ);
             }
             break;
         case 0:
-            self->wobble += D_001E461C;
+            self->wobble += frame_time;
             if (self->wobble >= self->wobbleMax)
                 self->wobble = self->wobbleMax;
             if (self->wobbleSide) {
-                D_002ED3FC += D_001E461C;
+                D_002ED3FC += frame_time;
                 func_0012FE20(&world, Sin(sqrt_f(self->wobbleRate * object->size.y) * D_002ED3FC) * self->wobble + self->wobbleX, 0.0f, 0.0f);
             } else {
-                D_002ED3F8 += D_001E461C;
+                D_002ED3F8 += frame_time;
                 func_0012FE20(&world, 0.0f, 0.0f, Sin(sqrt_f(self->wobbleRate * object->size.y) * D_002ED3F8) * self->wobble + self->wobbleZ);
             }
             break;

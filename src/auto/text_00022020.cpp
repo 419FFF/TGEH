@@ -47,7 +47,7 @@ extern "C" float vec3_length_sq(void *);
 extern "C" void object_snap_to_ground(int, void *, void *, int, void *, int, int);
 extern "C" void func_00048240(int, void *, void *, int, int);
 extern "C" int g_player;
-extern "C" int D_001E461C;
+extern "C" int frame_time;
 extern "C" unsigned int frame_rate;
 extern "C" float D_001D2BF8;
 extern "C" float float_1_0;
@@ -114,7 +114,7 @@ void func_00022020(int actor)
       func_00045C20(walk[3], 1, 1);
       if (func_00045F80(walk[3], &old.pos) == 0)
       {
-        func_00046F90(walk[3], *(int *)walk[0x18], D_001E461C, *(float *)(walk + 0x12), 0.5f, 0);
+        func_00046F90(walk[3], *(int *)walk[0x18], frame_time, *(float *)(walk + 0x12), 0.5f, 0);
         *walk = 3;
       }
       else
@@ -132,7 +132,7 @@ void func_00022020(int actor)
         func_00045C20(walk[3], 1, 1);
         if (func_00045F80(walk[3], &old.pos) == 0)
         {
-          func_00046F90(walk[3], *(int *)walk[0x18], D_001E461C, *(float *)(walk + 0x12), 0.5f, 0);
+          func_00046F90(walk[3], *(int *)walk[0x18], frame_time, *(float *)(walk + 0x12), 0.5f, 0);
         }
         else
         {
@@ -147,7 +147,7 @@ void func_00022020(int actor)
       func_00045C20(walk[3], 1, 0);
       if (func_00046300(walk[3], walk + 6) == 0)
       {
-        func_00046F90(walk[3], *(int *)walk[0x19], D_001E461C, *(float *)(walk + 0x12), 3.402823466e+38f, walk + 4);
+        func_00046F90(walk[3], *(int *)walk[0x19], frame_time, *(float *)(walk + 0x12), 3.402823466e+38f, walk + 4);
         *walk = 5;
       }
       func_00021E40(actor, D_00307DF8);

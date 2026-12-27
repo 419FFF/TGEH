@@ -7,7 +7,7 @@ static inline long double U2F(int v) { long double r = (long double)v; if (v < 0
 void func_0001A000(int p)
 {
   struct Vec3i { int x, y, z; void Copy(const Vec3i *from) { x = from->x; y = from->y; z = from->z; } };
-  extern float D_001E461C;
+  extern float frame_time;
   extern int g_player;
   extern char D_001D2AF8, D_001D2910, D_001D2AE0;
   int enemy_sense_player(int, int *, int, int, int, int);
@@ -90,7 +90,7 @@ void func_0001A000(int p)
   case 2:
     if (anim_is_playing(p + 100) == 0)
     {
-      func_00046F90(s[3], *(int *)s[6], D_001E461C, s[0x28], 1.0f, 0);
+      func_00046F90(s[3], *(int *)s[6], frame_time, s[0x28], 1.0f, 0);
       v = (float *)s[4];
       anim_play(p + 100, 2, v[0], v[1], v[2], 0.2f);
       *s = 3;
@@ -109,7 +109,7 @@ void func_0001A000(int p)
       func_00045D00(s[3], s + 0x29);
       func_00045C20(s[3], 1, 0);
       if (path_update_target(s[3], pos, s[0xc]) == 0)
-        func_00046F90(s[3], *(int *)s[6], D_001E461C, s[0x28], 0.5f, 0);
+        func_00046F90(s[3], *(int *)s[6], frame_time, s[0x28], 0.5f, 0);
       else
         *s = 4;
     }
@@ -123,7 +123,7 @@ void func_0001A000(int p)
     if (func_000461D0(s[3], s[3] + 0xf0) == 0)
     {
       *s = 5;
-      func_00046F90(s[3], *(int *)s[5], D_001E461C, s[0x28], 3.40282347e+38f, 0);
+      func_00046F90(s[3], *(int *)s[5], frame_time, s[0x28], 3.40282347e+38f, 0);
     }
     else
     {
@@ -149,7 +149,7 @@ void func_0001A000(int p)
       func_00045C20(s[3], 1, 0);
       if (path_update_target(s[3], pos, s[0xc]) == 0)
       {
-        func_00046F90(s[3], *(int *)s[6], D_001E461C, s[0x28], 1.0f, 0);
+        func_00046F90(s[3], *(int *)s[6], frame_time, s[0x28], 1.0f, 0);
         *s = 3;
         *(int *)(s[3] + 0x604) = 2;
       }
@@ -196,7 +196,7 @@ void func_0001A000(int p)
       func_00045C20(s[3], 1, 0);
       if (path_update_target(s[3], pos, s[0xc]) == 0)
       {
-        func_00046F90(s[3], *(int *)s[6], D_001E461C, s[0x28], 1.0f, 0);
+        func_00046F90(s[3], *(int *)s[6], frame_time, s[0x28], 1.0f, 0);
         v = (float *)s[4];
         anim_play(p + 100, 2, v[0], v[1], v[2], 0.2f);
         *(int *)(s[3] + 0x600) = 0;
@@ -218,7 +218,7 @@ void func_0001A000(int p)
   case 10:
     if (((float *)s)[0x54] > 0.0f)
     {
-      ((float *)s)[0x54] -= D_001E461C;
+      ((float *)s)[0x54] -= frame_time;
       if (((float *)s)[0x54] <= 0.0f)
       {
         func_0007A5C0(*(int *)(p + 0x2c), p);
@@ -243,7 +243,7 @@ void func_0001A000(int p)
     }
     break;
   }
-  rate = D_001E461C * rate;
+  rate = frame_time * rate;
   lim = rate + ((float *)s)[0x2a];
   if (lim < target)
     ((float *)s)[0x2a] = lim;

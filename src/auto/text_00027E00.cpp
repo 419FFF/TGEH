@@ -50,7 +50,7 @@ void _func_00027E00(void* arg)
 {
     struct Vec3 { float x, y, z; };
     struct Vec4 { float x, y, z, w; };
-    extern char *g_player; extern float _D_001E461C, g_game_time;
+    extern char *g_player; extern float frame_time, g_game_time;
     extern float *_D_002ED388; extern int _D_001D37EC; extern Slot _D_002ED358[7];
     extern float *_D_002ED37C[]; extern char *g_scene; extern int _D_00325164; extern int _D_00313B54; extern float _D_002ED3E0[];
     void _func_001100A0(void*, void*); float _func_0012E870(void*, void*); float _func_0012EE40(void*, void*, void*);
@@ -269,7 +269,7 @@ void _func_00027E00(void* arg)
         o[0] = -5.0f; o[1] = 30.0f;
         _func_0005C520(p + 0x140, o, &m[12], 0, 0, 0);
         if (_func_0012E7B0(&pos, &m[12]) <= 5.0f) keep = 0;
-        *(float*)(p + 0x11c) += _D_001E461C;
+        *(float*)(p + 0x11c) += frame_time;
         if (*(float*)(p + 0x11c) > 3.0f) keep = 0;
         if (m[13] < *(float*)(p + 0x13c)) {
             m[13] = *(float*)(p + 0x13c);

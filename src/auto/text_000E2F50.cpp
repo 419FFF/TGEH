@@ -8,7 +8,7 @@ struct M4 { __m128 b[3]; };
 
 void func_000E2F50(void)
 {
-  extern float D_00322484, D_001E461C, D_001E5594;
+  extern float D_00322484, frame_time, D_001E5594;
   extern char *path_map;
   extern char D_002EED20, D_001DBD3C, D_001DBD4C, D_001DBD74;
   extern int D_003251BC, D_00308158;
@@ -22,7 +22,7 @@ void func_000E2F50(void)
   int func_00107C40(...);
   char *s;
 
-  D_00322484 += D_001E461C;
+  D_00322484 += frame_time;
   D_001E5594 = Sin(D_00322484 * 8.0f) * 3.0f + 8.0f;
   s = path_map;
   if (s[1] == 0) {
@@ -177,12 +177,12 @@ void func_000E3430(void)
 {
     extern int D_00322498;
     extern float D_003224A0[];
-    extern float D_001D288C, D_001E461C, float_0_0;
+    extern float D_001D288C, frame_time, float_0_0;
     extern int D_0032249C[];
     int i;
     for (i = 0; i != D_00322498; ++i) {
         if (D_003224A0[i * 2] > D_001D288C) {
-            if ((D_003224A0[i * 2] -= D_001E461C) < float_0_0) {
+            if ((D_003224A0[i * 2] -= frame_time) < float_0_0) {
                 D_003224A0[i * 2] = -1.0f;
                 *(unsigned char *)(D_0032249C[i * 2] + 0x14) = 1;
             }
@@ -195,7 +195,7 @@ void _func_000E34A0(int param_1, float *param_2)
 {
   int func_0012F120(...);
   int func_0012ECD0(...);
-  extern float D_001E461C, D_001DC030, float_0_0;
+  extern float frame_time, D_001DC030, float_0_0;
   double Sin(float);
   int func_0012F7A0(...);
   int func_00068DA0(...);
@@ -212,7 +212,7 @@ void _func_000E34A0(int param_1, float *param_2)
   ((int *)mat)[14] = ((int *)param_2)[7];
   func_0012ECD0(&mat[8], 0xbf800000);
   func_0012ECD0(&mat[0], 0xbf800000);
-  *param_2 = D_001E461C + *param_2;
+  *param_2 = frame_time + *param_2;
   t = (float)(Sin((*param_2 / param_2[2]) * D_001DC030) * param_2[1]);
   t = param_2[0xb] / *(float *)(param_1 + 0xb7c) * t;
   obj = *(float **)&param_2[4];
@@ -496,7 +496,7 @@ void _func_000E3C00(int arg, char *p)
   extern int D_003080FC;
   extern int D_003227F8;
   extern char *D_00307DF8;
-  extern float D_001E461C;
+  extern float frame_time;
   struct __declspec(align(16)) V3 { int x, y, z; };
   struct __declspec(align(16)) Mat { int m[16]; };
   struct Node { char unk0[0x38]; float y; };
@@ -538,7 +538,7 @@ void _func_000E3C00(int arg, char *p)
   }
   float speed = c->speed;
   c->seg[18].vel = speed;
-  c->seg[18].pos = D_001E461C * speed + c->seg[18].pos;
+  c->seg[18].pos = frame_time * speed + c->seg[18].pos;
   float sum = 0;
   func_000E34A0(p, &c->seg[18]);
   for (i = 17; i >= 0; i--) {
@@ -555,23 +555,23 @@ void _func_000E3C00(int arg, char *p)
       c->seg[i].state = 3;
       c->seg[i].timer = 0;
     case 3:
-      c->seg[i].timer = D_001E461C + c->seg[i].timer;
+      c->seg[i].timer = frame_time + c->seg[i].timer;
       c->seg[i].pos = c->seg[18].pos - sum;
       if (c->seg[i].timer > 7.0f) {
         c->seg[i].state = 4;
       }
       break;
     case 4:
-      c->seg[i].pos = D_001E461C * c->seg[i].vel + c->seg[i].pos;
-      c->seg[i].vel -= (c->seg[i].vel * 0.25f + 50.0f) * D_001E461C;
+      c->seg[i].pos = frame_time * c->seg[i].vel + c->seg[i].pos;
+      c->seg[i].vel -= (c->seg[i].vel * 0.25f + 50.0f) * frame_time;
       if (c->seg[i].vel < 0.0f) {
         c->seg[i].state = 5;
         c->seg[i].vel = 0;
       }
       break;
     case 5:
-      c->seg[i].pos = D_001E461C * c->seg[i].vel + c->seg[i].pos;
-      c->seg[i].vel -= (c->seg[i].vel * 0.25f + 50.0f) * D_001E461C;
+      c->seg[i].pos = frame_time * c->seg[i].vel + c->seg[i].pos;
+      c->seg[i].vel -= (c->seg[i].vel * 0.25f + 50.0f) * frame_time;
       if (c->seg[i].vel < 0.0f) {
         c->seg[i].vel = 0;
       }

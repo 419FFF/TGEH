@@ -20,7 +20,7 @@ void func_000BA200(int param_1)
 {
   extern unsigned char D_001D918C, D_00314B9C, D_00314374, D_00314B7C, D_003143A4, D_0031436C;
   extern unsigned int D_00314B20, D_00314B8C, D_00307D08, D_00313B34, D_00314360, D_00314364, D_00313AF8, D_00314368, D_00313AA8, D_00314B94;
-  extern float D_00314B78, D_00314B74, D_001D8FB4, D_001D2868, D_00314B70, D_001E461C, float_1_0, D_001D2D4C;
+  extern float D_00314B78, D_00314B74, D_001D8FB4, D_001D2868, D_00314B70, frame_time, float_1_0, D_001D2D4C;
   int find_object_by_name(...), node_copy_front_matrix(...), vec3_sub_out(...), spline_eval(unsigned int, float, void *, void *), func_00131460(float);
   float func_00131610(unsigned int, unsigned int), func_0011F7C0(...);
   __m128 aligned = _mm_setzero_ps();
@@ -47,7 +47,7 @@ void func_000BA200(int param_1)
   fVar1=D_00314B74*0.159154937f;
   iVar3=func_00131460(fVar1);
   D_00314B74=(fVar1-iVar3)*D_001D2868;
-  D_00314B70=D_00314B74/(D_001E461C+D_001E461C);
+  D_00314B70=D_00314B74/(frame_time+frame_time);
   if(D_00314B70>float_1_0) D_00314B70=1.0f;
   else if(D_00314B70<D_001D2D4C) D_00314B70=-1.0f;
   *(float*)((char*)&D_00314360+iVar2)=D_00314B70;
@@ -110,7 +110,7 @@ struct RaceBA3A0 {
 void kart_physics_update(int index)
 {
     extern RaceBA3A0 D_00314338, D_00314330;
-    extern float D_001E461C;
+    extern float frame_time;
     int func_00103210(const char*);
     void func_00103990(int, int);
     void effect_start(const char*, void*, void*, int, int);
@@ -164,24 +164,24 @@ void kart_physics_update(int index)
     local_vel.x *= drag;
     local_vel.z *= drag;
     if (local_vel.x > 0.0f) {
-        local_vel.x -= D_001E461C * 10000.0f;
+        local_vel.x -= frame_time * 10000.0f;
         if (local_vel.x < 0.0f) {
             local_vel.x = 0.0f;
         }
     } else if (local_vel.x < 0.0f) {
-        local_vel.x += D_001E461C * 10000.0f;
+        local_vel.x += frame_time * 10000.0f;
         if (local_vel.x > 0.0f) {
             local_vel.x = 0.0f;
         }
     }
-    local_vel.z += D_00314330.karts[index].throttle * D_00314330.karts[index].maxSpeed * D_001E461C;
+    local_vel.z += D_00314330.karts[index].throttle * D_00314330.karts[index].maxSpeed * frame_time;
     if (local_vel.z > 0.0f) {
-        local_vel.z -= D_001E461C * 50.0f;
+        local_vel.z -= frame_time * 50.0f;
         if (local_vel.z < 0.0f) {
             local_vel.z = 0.0f;
         }
     } else if (local_vel.z < 0.0f) {
-        local_vel.z += D_001E461C * 50.0f;
+        local_vel.z += frame_time * 50.0f;
         if (local_vel.z > 0.0f) {
             local_vel.z = 0.0f;
         }
@@ -207,7 +207,7 @@ void kart_physics_update(int index)
     forward.x = Sin(D_00314330.karts[index].heading);
     forward.z = Cos(D_00314330.karts[index].heading);
     func_0012E8C0(&forward, &D_00314330.karts[index].vel);
-    D_00314330.karts[index].heading += D_00314330.karts[index].turn * D_001E461C * 2.0f;
+    D_00314330.karts[index].heading += D_00314330.karts[index].turn * frame_time * 2.0f;
     forward.x = Sin(D_00314330.karts[index].heading);
     forward.z = Cos(D_00314330.karts[index].heading);
     dir.x = D_00314330.karts[index].vel.x;

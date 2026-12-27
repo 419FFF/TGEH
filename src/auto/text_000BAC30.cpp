@@ -185,7 +185,7 @@ void func_000BAD30(int index)
     struct __declspec(align(16)) Options { int count, flags, value; char data[0x960]; int one; };
     struct Hit { char pad0[8]; Vec4 a, b, c; char pad38[0x4c - 0x38]; float height; char pad50[8]; };
     extern int D_00314B2C, D_00314B30, D_00314B54;
-    extern float D_001E461C;
+    extern float frame_time;
     extern ShotBAD30 D_0031436C[];
     void func_000BAC30(int);
     void func_0012ED20(void *, void *, float);
@@ -224,7 +224,7 @@ void func_000BAD30(int index)
     sweep.kind = 0x39;
     sweep.callback = func_000BAC30;
     sweep.scale = 1.3962636f;
-    func_0012ED20(sweep.matrix, D_0031436C[index].matrix, D_001E461C);
+    func_0012ED20(sweep.matrix, D_0031436C[index].matrix, frame_time);
     dir = &D_0031436C[index].dir;
     func_000475E0(&xform, &origin, pos, -D_0031436C[index].angle, dir);
     translated = *(Vec3 *)&xform.pos;

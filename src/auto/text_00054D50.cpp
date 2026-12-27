@@ -178,7 +178,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
     void func_0004ED30(GuardObject *, GuardState *, char);
     void func_0004F310(GuardObject *, GuardState *);
     extern GuardObject *D_00307DF8;
-    extern float D_001E461C;
+    extern float frame_time;
     int flags;
     char running;
     int nodes[2];
@@ -196,9 +196,9 @@ void _func_00054D50(GuardObject *self, GuardState *st)
     player.y = 0;
     func_0012F7A0(&player, playerNode);
     flags = func_00047960(self, &st->eye, st->angle, st->range, 0, 0);
-    st->noticeTime += D_001E461C;
+    st->noticeTime += frame_time;
     if (st->throwDelay > 0.0f)
-        st->throwDelay -= D_001E461C;
+        st->throwDelay -= frame_time;
     running = 0;
     do {
     switch (st->state) {
@@ -236,7 +236,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
             func_0004F290(self);
         }
         if (!(self->flags & 0x20))
-            st->idleTime += D_001E461C;
+            st->idleTime += frame_time;
         if (st->idleTime >= st->idleLimit) {
             if (!(func_00131310() & 1) && func_0004F9B0(self, st, flags)) {
                 st->state = 0x60;
@@ -286,7 +286,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
         func_00045D00(st->path, &st->position);
         func_00045C20(st->path, 1, 0);
         if (path_find_to_target(st->path, &st->position) == 0) {
-            func_00046F90(st->path, *st->walkSpeed, D_001E461C, st->turnRate * 0.5f, 10.0f, 0);
+            func_00046F90(st->path, *st->walkSpeed, frame_time, st->turnRate * 0.5f, 10.0f, 0);
             st->state = 0x64;
         } else {
             st->state = 0x81;
@@ -315,7 +315,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
             st->state = 0x5e;
             break;
         }
-        st->idleTime += D_001E461C;
+        st->idleTime += frame_time;
         if (st->idleTime >= st->idleLimit && func_000471B0(st->path, &st->position, 0) && func_0004F9B0(self, st, flags)) {
             st->state = 0x60;
             return;
@@ -335,7 +335,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
             func_00045D00(st->path, &st->position);
             func_00045C20(st->path, 1, 0);
             if (path_find_to_target(st->path, &st->position) == 0)
-                func_00046F90(st->path, *st->walkSpeed, D_001E461C, st->turnRate * 0.5f, 10.0f, 0);
+                func_00046F90(st->path, *st->walkSpeed, frame_time, st->turnRate * 0.5f, 10.0f, 0);
             else
                 st->state = 0x5e;
             break;
@@ -357,7 +357,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
         func_00045C20(st->path, 1, 0);
         if (path_update_target(st->path, &player, st->eye.z) == 0) {
             st->state = 0x66;
-            func_00046EB0(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, &player);
+            func_00046EB0(st->path, *st->runSpeed, frame_time, st->turnRate, 0.5f, &player);
         } else {
             func_0004F290(self);
             st->state = 0x63;
@@ -403,7 +403,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
                     func_00045C20(st->path, 1, 0);
                     if (path_update_target(st->path, &player, st->eye.z) == 0) {
                         st->state = 0x66;
-                        func_00046EB0(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, &player);
+                        func_00046EB0(st->path, *st->runSpeed, frame_time, st->turnRate, 0.5f, &player);
                     } else {
                         func_0004F290(self);
                         func_0004ECA0(self, st);
@@ -469,7 +469,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
         GuardVec step;
         GuardVec next;
         func_001100A0(self->frame, &lungeNode);
-        func_0012ED20(&step, (void *)(lungeNode + 0x20), D_001E461C * st->lungeSpeed);
+        func_0012ED20(&step, (void *)(lungeNode + 0x20), frame_time * st->lungeSpeed);
         func_0012E5F0(&next, &step, &st->position);
         if (func_000471B0(st->path, &next, 0) && !func_00047260(self, st->path->grid, &next, &hit)) {
             guard_copy(&st->position, &next);
@@ -493,7 +493,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
             if (path_update_target(st->path, &player, st->eye.z) == 0) {
                 clip = st->runClip;
                 func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
-                func_00046EB0(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, &player);
+                func_00046EB0(st->path, *st->runSpeed, frame_time, st->turnRate, 0.5f, &player);
                 st->state = 0x66;
                 break;
             }
@@ -503,7 +503,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
             st->path->travelled = 0;
             st->idleTime = 0;
             st->idleLimit = func_00131760() * st->idleScale + st->idleBase;
-            func_00046F90(st->path, *st->walkSpeed, D_001E461C, st->turnRate * 0.5f, 10.0f, 0);
+            func_00046F90(st->path, *st->walkSpeed, frame_time, st->turnRate * 0.5f, 10.0f, 0);
             clip = st->walkClip;
             func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
             st->state = 0x64;
@@ -613,7 +613,7 @@ void _func_00055E90(GuardObject *self, GuardState *st)
     void func_0004FDE0(GuardPoint *);
     int func_0004F660(GuardObject *, GuardState *, GuardVec *, GuardPoint *);
     int func_000492F0(GuardPath *, GuardVec *, float *);
-    extern float D_001E461C;
+    extern float frame_time;
     GuardPoint target;
     GuardVec center;
     GuardMatrix matrix;
@@ -643,7 +643,7 @@ void _func_00055E90(GuardObject *self, GuardState *st)
             func_00045C20(st->path, 1, 0);
             if (func_0004F660(self, st, &st->position, &target) == 0) {
                 st->state = 0x73;
-                func_00046F90(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, 0);
+                func_00046F90(st->path, *st->runSpeed, frame_time, st->turnRate, 0.5f, 0);
                 clip = st->runClip;
                 func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
                 break;
@@ -651,7 +651,7 @@ void _func_00055E90(GuardObject *self, GuardState *st)
         }
         st->path->travelled = 0;
         if (!(self->flags & 0x20))
-            st->idleTime += D_001E461C;
+            st->idleTime += frame_time;
         if (st->idleTime > st->idleLimit) {
             if (!(func_00131310() & 1) && func_0004F9B0(self, st, flags)) {
                 st->state = 0x71;
@@ -670,7 +670,7 @@ void _func_00055E90(GuardObject *self, GuardState *st)
             func_00045C20(st->path, 1, 0);
             if (func_0004F660(self, st, &st->position, &target) == 0) {
                 st->state = 0x73;
-                func_00046F90(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, 0);
+                func_00046F90(st->path, *st->runSpeed, frame_time, st->turnRate, 0.5f, 0);
                 clip = st->runClip;
                 func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
                 break;
@@ -693,9 +693,9 @@ void _func_00055E90(GuardObject *self, GuardState *st)
         st->idleLimit = func_00131760() * st->idleScale + st->idleBase;
         clip = st->walkClip;
         func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
-        func_00046F90(st->path, *st->walkSpeed, D_001E461C, st->turnRate, 10.0f, 0);
+        func_00046F90(st->path, *st->walkSpeed, frame_time, st->turnRate, 10.0f, 0);
     case 0x75:
-        st->idleTime += D_001E461C;
+        st->idleTime += frame_time;
         if (st->idleTime > st->idleLimit) {
             if (func_0004F9B0(self, st, flags)) {
                 st->state = 0x71;
@@ -711,7 +711,7 @@ void _func_00055E90(GuardObject *self, GuardState *st)
             func_00045C20(st->path, 1, 0);
             if (func_0004F660(self, st, &st->position, &target) == 0) {
                 st->state = 0x73;
-                func_00046F90(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, 0);
+                func_00046F90(st->path, *st->runSpeed, frame_time, st->turnRate, 0.5f, 0);
                 clip = st->runClip;
                 func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
                 break;
@@ -736,7 +736,7 @@ void _func_00055E90(GuardObject *self, GuardState *st)
                     func_00045D00(st->path, &st->position);
                     func_00045C20(st->path, 1, 0);
                     if (path_find_to_target(st->path, &st->position) == 0)
-                        func_00046F90(st->path, *st->walkSpeed, D_001E461C, st->turnRate, 10.0f, 0);
+                        func_00046F90(st->path, *st->walkSpeed, frame_time, st->turnRate, 10.0f, 0);
                     else if (st->idleClip)
                         st->state = 0x6f;
                 }
@@ -760,14 +760,14 @@ void _func_00055E90(GuardObject *self, GuardState *st)
                 func_00045C20(st->path, 1, 1);
                 func_0004FDE0(&target);
                 if (func_0004F660(self, st, &st->position, &target) == 0) {
-                    func_00046F90(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, 0);
+                    func_00046F90(st->path, *st->runSpeed, frame_time, st->turnRate, 0.5f, 0);
                 } else if (path_find_to_target(st->path, &st->position) == 0) {
                     st->state = 0x75;
                     st->idleTime = 0;
                     st->idleLimit = func_00131760() * st->idleScale + st->idleBase;
                     clip = st->walkClip;
                     func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
-                    func_00046F90(st->path, *st->walkSpeed, D_001E461C, st->turnRate, 10.0f, 0);
+                    func_00046F90(st->path, *st->walkSpeed, frame_time, st->turnRate, 10.0f, 0);
                 }
             }
         }
@@ -810,7 +810,7 @@ void _func_00055E90(GuardObject *self, GuardState *st)
         func_00045C20(st->path, 1, 1);
         func_0004FDE0(&target);
         if (func_0004F660(self, st, &st->position, &target) == 0) {
-            func_00046F90(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, 0);
+            func_00046F90(st->path, *st->runSpeed, frame_time, st->turnRate, 0.5f, 0);
             st->state = 0x73;
             clip = st->runClip;
             func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);

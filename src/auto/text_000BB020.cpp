@@ -94,7 +94,7 @@ void update_slot_anim(int slot)
     void func_000A23B0(int, float);
     int func_001313C0(float);
     extern char D_00314414[], D_00314370[], D_00314394[], D_00314544[], D_001D2968[], D_001D2ACC[];
-    extern float D_001E461C;
+    extern float frame_time;
     struct Range { unsigned int start, end; int speed; } *range;
     int slot_off = slot * 0x1f0;
     float frame = func_000A2310(*(int *)(D_00314414 + slot_off) + 0x64);
@@ -112,7 +112,7 @@ void update_slot_anim(int slot)
     float speed = *(float *)(D_00314370 + slot_off);
     if (speed > 2000.0f)
         speed = 2000.0f;
-    *(float *)(D_00314394 + slot_off) += speed * D_001E461C;
+    *(float *)(D_00314394 + slot_off) += speed * frame_time;
     if (*(float *)(D_00314394 + slot_off) > 1000.0f)
         *(float *)(D_00314394 + slot_off) -= 1000.0f;
     int step = func_001313C0(*(float *)(D_00314394 + slot_off) * 0.004f);
@@ -219,7 +219,7 @@ void _func_000BB700(int index)
     extern char D_0031441C[], D_003143AC[], D_00314424[], D_00314504[], D_0031451C[], D_00314518[], D_00314514[], D_00314414[];
     extern char D_0000FFFF[], D_001D9204[];
     extern int D_00314B28;
-    extern float D_001E461C;
+    extern float frame_time;
     float offset[4];
     __declspec(align(16)) float m[16];
     __declspec(align(16)) float parent[16];
@@ -244,7 +244,7 @@ void _func_000BB700(int index)
                 }
             }
         } else {
-            *(float *)(D_0031451C + o) -= D_001E461C;
+            *(float *)(D_0031451C + o) -= frame_time;
             if (*(float *)(D_0031451C + o) < 0.0f) {
                 func_000A1D10(*(int *)(D_00314518 + o), 1, 0, D_0000FFFF, 24.0f, 0.0f);
                 *(float *)(D_0031451C + o) = -1.0f - (float)(func_00131310() & 1);
@@ -267,7 +267,7 @@ void func_000BB9B0(void)
   } while ((int)p < (int)&D_00314BDC);
 }
 
-void func_000BBA00(void) { extern float D_00314358,D_001E461C,D_00314B58,float_0_0; extern int D_00314B28,D_00314B24; extern float D_00314500[]; extern char D_00314CC0; int func_000BA200(int),kart_physics_update(int),func_000BA7E0(int),func_000BAD30(int),func_000BA0F0(void),func_000B6BE0(void),func_000B6C80(void); D_00314358=0.0399999991f+D_00314358; D_00314B58=D_00314B58-D_001E461C; if(D_00314B58<float_0_0)D_00314B58=0; switch(D_00314B28){ case 1: { int i=0; float *p=D_00314500; do{ float f=*p-D_001E461C; *p=f; if(f<float_0_0)*p=0; func_000BA200(i);kart_physics_update(i);func_000BA7E0(i);func_000BAD30(i);func_000BB8E0(i); p+=0x7c; i++; }while((int)p<(int)&D_00314CC0); D_00314B24=func_000BA0F0(); if(D_00314B24>-1){ if(D_00314B24==0){func_000BB9B0();func_000B6BE0();return;} func_000BB9B0(); func_000B6C80(); return; } } } }
+void func_000BBA00(void) { extern float D_00314358,frame_time,D_00314B58,float_0_0; extern int D_00314B28,D_00314B24; extern float D_00314500[]; extern char D_00314CC0; int func_000BA200(int),kart_physics_update(int),func_000BA7E0(int),func_000BAD30(int),func_000BA0F0(void),func_000B6BE0(void),func_000B6C80(void); D_00314358=0.0399999991f+D_00314358; D_00314B58=D_00314B58-frame_time; if(D_00314B58<float_0_0)D_00314B58=0; switch(D_00314B28){ case 1: { int i=0; float *p=D_00314500; do{ float f=*p-frame_time; *p=f; if(f<float_0_0)*p=0; func_000BA200(i);kart_physics_update(i);func_000BA7E0(i);func_000BAD30(i);func_000BB8E0(i); p+=0x7c; i++; }while((int)p<(int)&D_00314CC0); D_00314B24=func_000BA0F0(); if(D_00314B24>-1){ if(D_00314B24==0){func_000BB9B0();func_000B6BE0();return;} func_000BB9B0(); func_000B6C80(); return; } } } }
 
 #pragma optimize("y", on)
 void func_000BBAD0(void)

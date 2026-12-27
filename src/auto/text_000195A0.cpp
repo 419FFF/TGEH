@@ -5,7 +5,7 @@
 void _func_000195A0(int param_1)
 {
     extern int D_003080FC, D_00307DF8, D_00307DD8;
-    extern float g_game_time, D_001E461C, float_0_0;
+    extern float g_game_time, frame_time, float_0_0;
     void func_001100A0(int, float **);
     void node_copy_front_matrix(int, float *);
     void func_0010FF70(int, float *);
@@ -83,7 +83,7 @@ void _func_000195A0(int param_1)
         s->lastState = s->state;
     }
     if (s->soundTimer > -1.0f) {
-        s->soundTimer += D_001E461C;
+        s->soundTimer += frame_time;
         if (s->soundTimer > 0.5f) {
             unsigned int which = func_00131310() % 3;
             func_00103990(s->sounds[which], 0);

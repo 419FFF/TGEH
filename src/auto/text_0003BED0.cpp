@@ -27,7 +27,7 @@ void func_0003BED0(int owner, int state)
   int func_0012E750(...);
   int func_00110420(...);
   int func_00110480(...);
-  extern float float_1_0, D_001D2BB4, D_001E461C, D_001D2E24, D_001D4270;
+  extern float float_1_0, D_001D2BB4, frame_time, D_001D2E24, D_001D4270;
   extern int D_00307DF8;
   float func_0012EA60(...);
   int func_0012ECA0(void *, float);
@@ -94,7 +94,7 @@ void func_0003BED0(int owner, int state)
         *(float *)(state + 0x384) = 1.0f;
       func_001031A0(*(int *)(state + 0x380), *(int *)(state + 0x384));
     }
-    t = *(float *)(state + 0x314) += D_001E461C;
+    t = *(float *)(state + 0x314) += frame_time;
     dist = t * *(float *)(state + 0x31c) * t;
     func_0012E6D0(&dir, *(int *)(*(int *)(state + 0x310) + 4) + 0x10, *(int *)(*(int *)(state + 0x310) + 4));
     func_0012EA60(&dir);

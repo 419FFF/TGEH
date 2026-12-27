@@ -96,10 +96,10 @@ void func_000120B0(int param_1, undefined4 param_2, undefined4 param_3, undefine
 void func_000120E0(int param_1)
 {
   int func_00099EB0(...);
-  extern float D_001E461C;
+  extern float frame_time;
   extern float float_0_0;
   if (*(int *)(param_1 + 0x14) != -0x40800000) {
-    if ((*(float *)(param_1 + 0x14) -= D_001E461C) < float_0_0) {
+    if ((*(float *)(param_1 + 0x14) -= frame_time) < float_0_0) {
       *(char *)(param_1 + 0x25) = 0;
       func_00099EB0(param_1 + 0x20);
     }
@@ -341,7 +341,7 @@ void _func_00012890(int param_1)
 
 extern unsigned int _D_002EAF90[10];
 extern float _D_001D286C, _D_001D2868, _D_001D2874;
-extern float _D_001E461C, float_0_0;
+extern float frame_time, float_0_0;
 int func_00099EB0(int);
 void _func_000128D0(int param_1)
 {
@@ -392,11 +392,11 @@ void _func_000129B0(void)
     _D_002EAF8C = 0;
     func_000127A0();
   }
-  _D_002EB020 += _D_001E461C;
+  _D_002EB020 += frame_time;
   func_001060F0();
   for (int j = 0; j != _D_00307DC4; j++) {
     if (*(float *)(_D_00307DC0 + j * 8 + 4) > _D_001D288C) {
-      *(float *)(_D_00307DC0 + j * 8 + 4) -= _D_001E461C;
+      *(float *)(_D_00307DC0 + j * 8 + 4) -= frame_time;
       if (*(float *)(_D_00307DC0 + j * 8 + 4) < float_0_0)
         *(unsigned int *)(_D_00307DC0 + j * 8 + 4) = 0xc0000000;
     }

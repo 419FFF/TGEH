@@ -33,7 +33,7 @@ void func_000E8AB0(void)
  int func_0001B520(...); int node_commit_matrix(...); int func_000A0690(...); int func_00107C40(...);
  int func_000B6600(...); int func_000E72A0(...); int find_object_by_name(...); int func_000E8A70(...);
  int func_000E7E40(...); int func_000E7460(...);
- extern float D_003234E8, D_001E461C;
+ extern float D_003234E8, frame_time;
  extern float float_0_0, D_00323B00, D_00323B54, D_00323B58;
  extern float D_00323AA8, D_00323E44, D_00323AF0, D_00323AF4;
  extern int D_003234F0, D_003234E0, D_003234EC, D_003234E4, D_00323B50, D_00323B60, D_00323E34;
@@ -121,7 +121,7 @@ void func_000E8AB0(void)
   if (t >= D_00323B54) {
    if (D_00323B00 == float_0_0)
     sound_play(func_00103210(&D_001DC55C), 1);
-   D_00323B00 += D_001E461C * 125.0f;
+   D_00323B00 += frame_time * 125.0f;
    if (D_00323B00 > 250.0f) {
     D_00323B00 = 250.0f;
     D_003234E0 = 5;
@@ -207,7 +207,7 @@ void func_000E8AB0(void)
    D_003234E8 = 0.0f;
   } else if (D_00323E48.on) {
    if (D_00323AA4 != 6) {
-    D_00323E44 += D_001E461C;
+    D_00323E44 += frame_time;
     if (D_00323E44 > 3.0f) {
      func_0005CCC0(0x16);
      D_00323E48.on = 0;
@@ -228,7 +228,7 @@ void func_000E8AB0(void)
   func_000A05D0(0);
   D_00323E48.on = 0;
   func_00103F20(sound_find(D_003234E4, &D_001DC5C8), 0);
-  D_00323B00 -= D_001E461C * 125.0f;
+  D_00323B00 -= frame_time * 125.0f;
   if (func_000A2310(D_003234E4 + 100) >= 375.0f && D_00323AA4 != 4) {
    func_0001B520(D_00323AA0.obj, 0xff, 1);
    D_00323AA4 = 4;
@@ -271,7 +271,7 @@ void func_000E8AB0(void)
   func_000A05D0(0);
   D_00323E48.on = 0;
   func_00103F20(sound_find(D_003234E4, &D_001DC5C8), 0);
-  D_00323B00 -= D_001E461C * 125.0f;
+  D_00323B00 -= frame_time * 125.0f;
   if (D_00323B00 < 0.0f) {
    D_00323B00 = 0.0f;
    D_003234E8 = 0.0f;

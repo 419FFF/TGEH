@@ -180,7 +180,7 @@ void _func_0005D410(int a, int *b, int *c)
 
 void _func_0005D480(int param_1, int *param_2, int *param_3)
 {
-    extern float D_002EEE44, D_001E461C, D_002EEE48;
+    extern float D_002EEE44, frame_time, D_002EEE48;
     extern char D_002EED04, D_002EEDB0;
     extern void func_0012ED80(int *, char *, int *, float);
     extern void func_0012F120(int);
@@ -192,7 +192,7 @@ void _func_0005D480(int param_1, int *param_2, int *param_3)
     float up[4];
     float f;
 
-    D_002EEE44 = D_001E461C + D_002EEE44;
+    D_002EEE44 = frame_time + D_002EEE44;
     if (D_002EEE48 != 0.0f && (f = D_002EEE44 / D_002EEE48) < 1.0f) {
         func_0012ED80(a, &D_002EED04, param_3, f);
         func_0012ED80(b, &D_002EEDB0, param_2, f);

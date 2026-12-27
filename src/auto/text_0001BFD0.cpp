@@ -42,16 +42,16 @@ static __declspec(noinline) void func_00024580(char *object)
 /* Move the object up or down by the distance its rise animation covers this frame. */
 static __forceinline void func_0001BFD0_slide(char *o, char *s, int up)
 {
-  extern float D_001E461C;
+  extern float frame_time;
   void node_copy_front_matrix(int, float *);
   void node_set_matrix(int, float *, int);
   __declspec(align(16)) float m[16];
 
   node_copy_front_matrix(*(int *)(o + 0x2c), m);
   if (up)
-    m[13] += *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
+    m[13] += *(float *)(s + 0x88) * (frame_time / *(float *)(s + 0x26c));
   else
-    m[13] -= *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
+    m[13] -= *(float *)(s + 0x88) * (frame_time / *(float *)(s + 0x26c));
   node_set_matrix(*(int *)(o + 0x2c), m, 1);
 }
 
@@ -82,7 +82,7 @@ static __forceinline float *func_0001BFD0_world(int node)
 static __forceinline void func_0001BFD0_update(char *o)
 {
   extern char D_001D2CA0, D_0000FFFF, D_001D2F14, D_001D28FC, D_001D2F04, D_001D2878;
-  extern float D_001D2F24, D_001E461C, float_0_0, float_0_1, D_001D27EC;
+  extern float D_001D2F24, frame_time, float_0_0, float_0_1, D_001D27EC;
   extern char *g_player;
   int func_00115100(int, void *);
   void func_0004F290(char *);
@@ -165,7 +165,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     }
     break;
   case 3:
-    *(float *)(s + 0x258) -= D_001E461C;
+    *(float *)(s + 0x258) -= frame_time;
     if (*(float *)(s + 0x258) <= 0.0f)
     {
       func_000A1D10(*(int *)(s + 0x278), 1, 0, &D_0000FFFF, 24.0f, 0.2f);
@@ -210,7 +210,7 @@ static __forceinline void func_0001BFD0_update(char *o)
           {
             p = *(float **)(s + 0x54);
             anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
-            func_00046F90(*(int *)(s + 0x6c), **(int **)(s + 0x58), D_001E461C, *(int *)(s + 0x8c), 0, 0);
+            func_00046F90(*(int *)(s + 0x6c), **(int **)(s + 0x58), frame_time, *(int *)(s + 0x8c), 0, 0);
             *(int *)(s + 0x9c) = 0x32;
             return;
           }
@@ -242,7 +242,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   case 7:
     if (*(int *)(s + 0x158) != 0xbf800000)
     {
-      *(float *)(s + 0x154) = D_001E461C + *(float *)(s + 0x154);
+      *(float *)(s + 0x154) = frame_time + *(float *)(s + 0x154);
       if (*(float *)(s + 0x154) > *(float *)(s + 0x158))
       {
         func_0007A5C0(*(int *)(o + 0x2c), o);
@@ -282,7 +282,7 @@ static __forceinline void func_0001BFD0_update(char *o)
           func_00045D00(*(int *)(s + 0x6c), s + 0x13c);
           func_00045C20(*(int *)(s + 0x6c), 1, 0);
           if (path_update_target(*(int *)(s + 0x6c), v, *(float *)(s + 0x78) * 0.5f) == 0)
-            func_00046EB0(*(int *)(s + 0x6c), **(int **)(s + 0x58), D_001E461C, *(int *)(s + 0x8c), 0.5f, v);
+            func_00046EB0(*(int *)(s + 0x6c), **(int **)(s + 0x58), frame_time, *(int *)(s + 0x8c), 0.5f, v);
           else
           {
             func_0004F290(o);
@@ -381,7 +381,7 @@ static __forceinline void func_0001BFD0_update(char *o)
 void _func_0001BFD0(char *o)
 {
   extern char D_001D2CA0, D_0000FFFF, D_001D2F14, D_001D28FC, D_001D2F04, D_001D2878;
-  extern float D_001D2F24, D_001E461C, float_0_0, float_0_1, D_001D27EC;
+  extern float D_001D2F24, frame_time, float_0_0, float_0_1, D_001D27EC;
   extern char *g_player;
   int func_00115100(int, void *);
   void func_0004F290(char *);
@@ -464,7 +464,7 @@ void _func_0001BFD0(char *o)
     }
     break;
   case 3:
-    *(float *)(s + 0x258) -= D_001E461C;
+    *(float *)(s + 0x258) -= frame_time;
     if (*(float *)(s + 0x258) <= 0.0f)
     {
       func_000A1D10(*(int *)(s + 0x278), 1, 0, &D_0000FFFF, 24.0f, 0.2f);
@@ -509,7 +509,7 @@ void _func_0001BFD0(char *o)
         {
           p = *(float **)(s + 0x54);
           anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
-          func_00046F90(*(int *)(s + 0x6c), **(int **)(s + 0x58), D_001E461C, *(int *)(s + 0x8c), 0, 0);
+          func_00046F90(*(int *)(s + 0x6c), **(int **)(s + 0x58), frame_time, *(int *)(s + 0x8c), 0, 0);
           *(int *)(s + 0x9c) = 0x32;
           return;
         }
@@ -541,7 +541,7 @@ void _func_0001BFD0(char *o)
   case 7:
     if (*(int *)(s + 0x158) != 0xbf800000)
     {
-      *(float *)(s + 0x154) = D_001E461C + *(float *)(s + 0x154);
+      *(float *)(s + 0x154) = frame_time + *(float *)(s + 0x154);
       if (*(float *)(s + 0x154) > *(float *)(s + 0x158))
       {
         func_0007A5C0(*(int *)(o + 0x2c), o);
@@ -581,7 +581,7 @@ void _func_0001BFD0(char *o)
           func_00045D00(*(int *)(s + 0x6c), s + 0x13c);
           func_00045C20(*(int *)(s + 0x6c), 1, 0);
           if (path_update_target(*(int *)(s + 0x6c), v, *(float *)(s + 0x78) * 0.5f) == 0)
-            func_00046EB0(*(int *)(s + 0x6c), **(int **)(s + 0x58), D_001E461C, *(int *)(s + 0x8c), 0.5f, v);
+            func_00046EB0(*(int *)(s + 0x6c), **(int **)(s + 0x58), frame_time, *(int *)(s + 0x8c), 0.5f, v);
           else
           {
             func_0004F290(o);
@@ -722,16 +722,16 @@ static __declspec(noinline) void func_00024580(char *object)
 /* Move the object up or down by the distance its rise animation covers this frame. */
 static __forceinline void func_0001BFD0_slide(char *o, char *s, int up)
 {
-  extern float D_001E461C;
+  extern float frame_time;
   void node_copy_front_matrix(int, float *);
   void node_set_matrix(int, float *, int);
   __declspec(align(16)) float m[16];
 
   node_copy_front_matrix(*(int *)(o + 0x2c), m);
   if (up)
-    m[13] += *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
+    m[13] += *(float *)(s + 0x88) * (frame_time / *(float *)(s + 0x26c));
   else
-    m[13] -= *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
+    m[13] -= *(float *)(s + 0x88) * (frame_time / *(float *)(s + 0x26c));
   node_set_matrix(*(int *)(o + 0x2c), m, 1);
 }
 
@@ -762,7 +762,7 @@ static __forceinline float *func_0001BFD0_world(int node)
 static __forceinline void func_0001BFD0_update(char *o)
 {
   extern char D_001D2CA0, D_0000FFFF, D_001D2F14, D_001D28FC, D_001D2F04, D_001D2878;
-  extern float D_001D2F24, D_001E461C, float_0_0, float_0_1, D_001D27EC;
+  extern float D_001D2F24, frame_time, float_0_0, float_0_1, D_001D27EC;
   extern char *g_player;
   int func_00115100(int, void *);
   void func_0004F290(char *);
@@ -841,12 +841,12 @@ static __forceinline void func_0001BFD0_update(char *o)
     else
     {
       node_copy_front_matrix(*(int *)(o + 0x2c), m);
-      m[13] -= *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
+      m[13] -= *(float *)(s + 0x88) * (frame_time / *(float *)(s + 0x26c));
       node_set_matrix(*(int *)(o + 0x2c), m, 1);
     }
     break;
   case 3:
-    *(float *)(s + 0x258) = *(float *)(s + 0x258) - D_001E461C;
+    *(float *)(s + 0x258) = *(float *)(s + 0x258) - frame_time;
     if (*(float *)(s + 0x258) <= float_0_0)
     {
       func_000A1D10(*(int *)(s + 0x278), 1, 0, &D_0000FFFF, 24.0f, 0.2f);
@@ -891,7 +891,7 @@ static __forceinline void func_0001BFD0_update(char *o)
         {
           p = *(float **)(s + 0x54);
           anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
-          func_00046F90(*(int *)(s + 0x6c), **(int **)(s + 0x58), D_001E461C, *(int *)(s + 0x8c), 0, 0);
+          func_00046F90(*(int *)(s + 0x6c), **(int **)(s + 0x58), frame_time, *(int *)(s + 0x8c), 0, 0);
         }
         *(int *)(s + 0x9c) = 0x32;
       }
@@ -906,7 +906,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     else
     {
       node_copy_front_matrix(*(int *)(o + 0x2c), m);
-      m[13] += *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
+      m[13] += *(float *)(s + 0x88) * (frame_time / *(float *)(s + 0x26c));
       node_set_matrix(*(int *)(o + 0x2c), m, 1);
     }
     break;
@@ -929,7 +929,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   case 7:
     if (*(int *)(s + 0x158) != 0xbf800000)
     {
-      *(float *)(s + 0x154) = D_001E461C + *(float *)(s + 0x154);
+      *(float *)(s + 0x154) = frame_time + *(float *)(s + 0x154);
       if (*(float *)(s + 0x154) > *(float *)(s + 0x158))
       {
         func_0007A5C0(*(int *)(o + 0x2c), o);
@@ -969,7 +969,7 @@ static __forceinline void func_0001BFD0_update(char *o)
           func_00045D00(*(int *)(s + 0x6c), s + 0x13c);
           func_00045C20(*(int *)(s + 0x6c), 1, 0);
           if (path_update_target(*(int *)(s + 0x6c), v, *(float *)(s + 0x78) * 0.5f) == 0)
-            func_00046EB0(*(int *)(s + 0x6c), **(int **)(s + 0x58), D_001E461C, *(int *)(s + 0x8c), 0.5f, v);
+            func_00046EB0(*(int *)(s + 0x6c), **(int **)(s + 0x58), frame_time, *(int *)(s + 0x8c), 0.5f, v);
           else
           {
             func_0004F290(o);

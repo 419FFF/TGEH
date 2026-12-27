@@ -145,7 +145,7 @@ void __cdecl _func_000475E0(int a, int b, int c, float d, int *e)
 
 unsigned char func_000476A0(PathWalker_000476A0 *p, float *pos, float *ang)
 {
-  extern float D_001E461C;
+  extern float frame_time;
   void vec3_rotate_axis(float *, float *, float *, float);
   void func_00058890(void *, float *);
   void func_00058B80(void *, float, float *);
@@ -176,7 +176,7 @@ unsigned char func_000476A0(PathWalker_000476A0 *p, float *pos, float *ang)
     p->t = 0.0f;
     p->idx++;
   }
-  p->t += p->rate / p->f20 * D_001E461C;
+  p->t += p->rate / p->f20 * frame_time;
   func_00058B80(p->sub, p->t, &rec.x0);
   pos[0] = rec.dz;
   pos[2] = rec.x;
@@ -194,7 +194,7 @@ unsigned char func_000476A0(PathWalker_000476A0 *p, float *pos, float *ang)
 
 bool func_00047840(int *param_1, float *m)
 {
-  extern float D_001E461C;
+  extern float frame_time;
   void func_00058890(void *, float *);
   void func_00058B80(void *, float, float *);
   struct Path { float x0, z0, x1, z1, speed, dx, dz, x, z; } rec;
@@ -216,7 +216,7 @@ bool func_00047840(int *param_1, float *m)
     p->t = 0.0f;
     p->idx++;
   }
-  p->t += p->rate / p->f20 * D_001E461C;
+  p->t += p->rate / p->f20 * frame_time;
   func_00058B80(p->sub, p->t, &rec.x0);
   m[12] = rec.dz;
   m[14] = rec.x;

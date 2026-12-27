@@ -54,7 +54,7 @@ static __forceinline bool launch_when_close(void)
 #pragma optimize("y", on)
 static __declspec(noinline) void func_000E9970(Mover *s)
 {
-  extern float D_001E461C, D_00323E94, D_00323E98;
+  extern float frame_time, D_00323E94, D_00323E98;
   extern int D_00323E8C, D_00323E88, D_00323EAC;
   void node_copy_front_matrix(int, float *);
   float Cos(float);
@@ -62,7 +62,7 @@ static __declspec(noinline) void func_000E9970(Mover *s)
   __declspec(align(16)) float m[16];
   float n[16];
   float d, speed;
-  s->timer = D_001E461C + s->timer;
+  s->timer = frame_time + s->timer;
   switch (s->state) {
   case 1:
     if (s->timer > 0.1f) s->state = 2;
@@ -94,14 +94,14 @@ static __declspec(noinline) void func_000E9970(Mover *s)
 // second object (its matrix in `target`). Moves the first object's matrix each frame.
 static __declspec(noinline) void func_000E9AE0(int *mover)
 {
-  extern float D_001E461C, D_00323ED4, D_00323E68, D_00323ECC, D_00323ED0, D_00323E6C, D_00323E74, D_00323ED8, D_00323EDC;
+  extern float frame_time, D_00323ED4, D_00323E68, D_00323ECC, D_00323ED0, D_00323E6C, D_00323E74, D_00323ED8, D_00323EDC;
   extern int D_00323EAC;
   void node_copy_front_matrix(int, float *);
   void node_set_matrix(int, float *, int);
   Mover *p = (Mover *)mover;
   __declspec(align(16)) float self[16];
   __declspec(align(16)) float target[16];
-  p->timer = D_001E461C + p->timer;
+  p->timer = frame_time + p->timer;
   switch (p->state) {
   case 1:
     p->state = 2;
@@ -111,13 +111,13 @@ static __declspec(noinline) void func_000E9AE0(int *mover)
     D_00323ED8 = 0.0f;
     return;
   case 2:
-    p->vx += D_001E461C * 400.0f;
-    p->vy -= D_001E461C * 300.0f;
+    p->vx += frame_time * 400.0f;
+    p->vy -= frame_time * 300.0f;
     node_copy_front_matrix(*(int *)(p->obj + 0x2c), self);
     node_copy_front_matrix(*(int *)(D_00323EAC + 0x2c), target);
-    self[12] += D_00323ED4 * p->vx * D_001E461C;
-    self[13] += D_001E461C * p->vy;
-    self[14] += D_00323E68 * p->vx * D_001E461C;
+    self[12] += D_00323ED4 * p->vx * frame_time;
+    self[13] += frame_time * p->vy;
+    self[14] += D_00323E68 * p->vx * frame_time;
     node_set_matrix(*(int *)(p->obj + 0x2c), self, 1);
     if (p->timer > 1.0f) {
       p->state = 3;
@@ -125,10 +125,10 @@ static __declspec(noinline) void func_000E9AE0(int *mover)
     }
     return;
   case 3:
-    p->vy -= D_001E461C * 400.0f;
+    p->vy -= frame_time * 400.0f;
     node_copy_front_matrix(*(int *)(p->obj + 0x2c), self);
     node_copy_front_matrix(*(int *)(D_00323EAC + 0x2c), target);
-    self[13] += D_001E461C * p->vy;
+    self[13] += frame_time * p->vy;
     if (self[13] < target[13]) {
       self[13] = target[13];
       p->state = 5;
@@ -137,15 +137,15 @@ static __declspec(noinline) void func_000E9AE0(int *mover)
     node_set_matrix(*(int *)(p->obj + 0x2c), self, 1);
     return;
   case 4:
-    p->vy -= D_001E461C * 1000.0f;
+    p->vy -= frame_time * 1000.0f;
     node_copy_front_matrix(*(int *)(p->obj + 0x2c), self);
     node_copy_front_matrix(*(int *)(D_00323EAC + 0x2c), target);
-    self[12] += D_00323ECC * p->vx * D_001E461C;
-    self[13] += D_001E461C * p->vy;
-    self[14] += D_00323ED0 * p->vx * D_001E461C;
-    D_00323E6C += D_00323ECC * p->vx * D_001E461C;
-    D_00323E74 += D_00323ED0 * p->vx * D_001E461C;
-    D_00323ED8 += D_001E461C * p->vx;
+    self[12] += D_00323ECC * p->vx * frame_time;
+    self[13] += frame_time * p->vy;
+    self[14] += D_00323ED0 * p->vx * frame_time;
+    D_00323E6C += D_00323ECC * p->vx * frame_time;
+    D_00323E74 += D_00323ED0 * p->vx * frame_time;
+    D_00323ED8 += frame_time * p->vx;
     if (D_00323ED8 > D_00323EDC) D_00323EDC = D_00323ED8;
     if (self[13] < target[13]) {
       self[13] = target[13];
@@ -164,7 +164,7 @@ static __declspec(noinline) void func_000E9AE0(int *mover)
 // Then it updates both movers and draws the view with the given parameters.
 void func_000E9D90(void)
 {
-  extern float D_00323E80, D_001E461C, D_00323E90, D_00323EB4, D_00323EC8, D_00323E6C, D_00323E70, D_00323E74;
+  extern float D_00323E80, frame_time, D_00323E90, D_00323EB4, D_00323EC8, D_00323E6C, D_00323E70, D_00323E74;
   extern int D_00323E84, D_00323E88, D_00323E8C, D_00323E9C, D_00323EAC, D_00323EB0, D_00323EBC, D_00323EC0;
   extern int D_00313AF8, D_00307D08;
   extern char D_0000FFFF, D_001DC6BC, D_001DC6C8, D_001DC6D4, D_002EEE00;
@@ -330,7 +330,7 @@ void func_000EA330(int param_1)
   node_copy_front_matrix(*(int*)(param_1+0x2c),&D_003244D0);
 }
 
-extern float D_00324570, D_0032456C, D_001D8FB4, D_001D2868, float_0_0, D_001D2BB4, D_001DADAC, D_001D715C, D_001E461C, D_00324568;
+extern float D_00324570, D_0032456C, D_001D8FB4, D_001D2868, float_0_0, D_001D2BB4, D_001DADAC, D_001D715C, frame_time, D_00324568;
 extern int D_00324550, D_00324554, D_00324558;
 int func_00131460(float);
 void func_0012F120(void *);

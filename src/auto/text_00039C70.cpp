@@ -35,7 +35,7 @@ __forceinline void set_box_xyz(int state, const BoxVec *from, const BoxVec *to, 
 }
 #include <string.h>
 extern unsigned int D_0000FFFF;
-extern float D_001E461C;
+extern float frame_time;
 extern float float_0_0;
 extern float D_001D37AC;
 struct __declspec(align(16)) Mtx39F90 { float m[16]; };
@@ -110,15 +110,15 @@ void func_00039D30(int a,int *state) {
    state[0]=4;state[0x104]=0x3f800000;((char*)state)[0x346]=0;((char*)state)[0x347]=0;
  }
  if(*(short*)(D_00307D08[4]+D_00313A68*24+16)!=0)state[0]=24;
- ((float*)state)[0x27]-=D_001D39B4*D_001E461C;
+ ((float*)state)[0x27]-=D_001D39B4*frame_time;
  if(((float*)state)[0x27]<D_001D3B18)state[0x27]=0xc53b8000;
  vel[0]=0.0f;vel[1]=0.0f;vel[2]=0.0f;
- ((float*)state)[0xc6]+=D_001E461C;
+ ((float*)state)[0xc6]+=frame_time;
  if(((float*)state)[0xc6]<((float*)state)[0xc7]){
-   func_0012ED20(vel,state+12,(float)((((float*)state)[0xc6]*((float*)state)[0xc5]+((float*)state)[0xc4])*D_001E461C));
+   func_0012ED20(vel,state+12,(float)((((float*)state)[0xc6]*((float*)state)[0xc5]+((float*)state)[0xc4])*frame_time));
  } else if(*(float*)(D_00307D08[4]+D_00313B34*24)!=float_0_0 || *(float*)(D_00307D08[4]+D_00313AD0*24)!=float_0_0){state[0x27]=0;goto stopped;}
  if(func_000A2370(a+100)){
-   float target_y=D_001E461C*((float*)state)[0x27]+vel[1];
+   float target_y=frame_time*((float*)state)[0x27]+vel[1];
    for(int i=0;i<0x58;++i)msg[i]=0;
    ((float*)msg)[2]=target_y;msg[1]=((int*)vel)[0];msg[0]=25;msg[3]=((int*)vel)[2];msg[4]=0x41f00000;msg[83]=(int)&D_002EDDE8;
    func_0006D7A0(a,state+4,msg);
@@ -199,12 +199,12 @@ void func_0003A090(int owner, int *state, int *msg)
     char name[256];
     int i, handle;
 
-    ((float *)state)[0x27] -= D_001D39B4 * D_001E461C;
+    ((float *)state)[0x27] -= D_001D39B4 * frame_time;
     if (((float *)state)[0x27] < D_001D3B18) state[0x27] = 0xc53b8000;
     vel[0] = 0.0f;
     vel[1] = 0.0f;
     vel[2] = 0.0f;
-    vec3_scale(vel, state + 12, (((float *)state)[0xc5] + ((float *)state)[0xc5] + ((float *)state)[0xc7] * ((float *)state)[0xc6]) * D_001E461C);
+    vec3_scale(vel, state + 12, (((float *)state)[0xc5] + ((float *)state)[0xc5] + ((float *)state)[0xc7] * ((float *)state)[0xc6]) * frame_time);
     if (*((char *)state + 0x310)) {
         float z, x;
         pos[0] = *(int *)(owner + 0xe8);
@@ -223,7 +223,7 @@ void func_0003A090(int owner, int *state, int *msg)
     msg[0] = 0x15b;
     ((MsgPos *)(msg + 1))->set(vel);
     msg[4] = 0x41f00000;
-    ((float *)msg)[2] += D_001E461C * ((float *)state)[0x27];
+    ((float *)msg)[2] += frame_time * ((float *)state)[0x27];
     msg[0x53] = (int)&D_002EDDE8;
     func_0006D7A0(owner, state + 4, msg);
     D_003080FC = msg[0x3b];
@@ -291,7 +291,7 @@ void func_0003A470(int a, int *p)
     *((char *)p + 0x310) = 1;
   }
   if (((float *)p)[199] < ((float *)p)[200]) {
-    ((float *)p)[199] += D_001E461C;
+    ((float *)p)[199] += frame_time;
     func_0003A090(a, p, s);
     if ((((unsigned char *)s)[0x40] & 0x40) != 0 && (long double)float_0_0 != (long double)((float *)s)[0x28]) {
       func_0012EA60(&s[0x27]);

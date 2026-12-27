@@ -245,7 +245,7 @@ void _func_000787B0(int *mesh, int q)
   int func_0011CE50(int, float, float, float, float);
   int func_0011CFC0(int, float);
   float func_00131760(...);
-  extern float D_001D54E4, D_001D2A14, D_001D3F8C, float_1_0, D_001D2808, float_0_1, D_001D27EC, D_001D2B64, D_001E461C, D_001D64CC, D_001D2B60;
+  extern float D_001D54E4, D_001D2A14, D_001D3F8C, float_1_0, D_001D2808, float_0_1, D_001D27EC, D_001D2B64, frame_time, D_001D64CC, D_001D2B60;
   unsigned int i;
   float *c;
   *mesh = mesh_alloc(0x19, 0x19, 1, 5, 1);
@@ -280,13 +280,13 @@ void _func_000787B0(int *mesh, int q)
   *(int *)(*(int *)(*mesh + 36) + 8) = 0x3f800000;
   *(int *)(*(int *)(*mesh + 36) + 12) = 0x3f800000;
   func_0011CDF0(q);
-  func_0011CE20(q, *(int *)&D_001E461C);
+  func_0011CE20(q, *(int *)&frame_time);
   func_0011CE10(q, 0x3e99999a);
   func_0011CE30(q, 0x42200000, 0x42f00000);
   c = *(float **)(*mesh + 20);
   func_0011CE50(q, (float)((long double)c[0] * D_001D64CC), (float)((long double)c[1] * D_001D64CC), (float)((long double)c[2] * D_001D64CC), 0);
   func_0011CF30(q, 0x40000000, 0x40000000);
-  func_0011CFC0(q, (float)((long double)D_001D2B60 / D_001E461C));
+  func_0011CFC0(q, (float)((long double)D_001D2B60 / frame_time));
 }
 
 void _func_000789C0(void)

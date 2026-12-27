@@ -134,7 +134,7 @@ void func_000B7C50(int arg)
   extern int D_00314240;
   extern int D_003142E0;
   extern float D_0031405C;
-  extern float D_001E461C;
+  extern float frame_time;
   extern char D_001D8F64;
   extern char D_001D8F58;
   void func_0012E6D0(float *, char *, char *);
@@ -198,7 +198,7 @@ void func_000B7C50(int arg)
   func_0012F160(mtx, ma, mb);
   if ((*((char *) (state + 0x1a81))) == 0)
   {
-    *((float *) (state + 0x1a84)) -= D_001E461C;
+    *((float *) (state + 0x1a84)) -= frame_time;
     if (*((float *) (state + 0x1a84)) < 0.0f)
     {
       int p = D_00314240;

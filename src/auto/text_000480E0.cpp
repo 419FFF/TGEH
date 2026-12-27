@@ -66,7 +66,7 @@ void func_00048350(int *param_1, float *param_2, float *param_3, int param_4, fl
   extern float float_0_0;
   extern float D_001D2D4C;
   int vec3_scale(int, float*, float);
-  extern float D_001E461C;
+  extern float frame_time;
   extern float D_001D290C;
   float len;
   float lim;
@@ -84,7 +84,7 @@ void func_00048350(int *param_1, float *param_2, float *param_3, int param_4, fl
   param_3[0] = v[0];
   ((int *)param_3)[1] = ((int *)v)[1];
   ((int *)param_3)[2] = ((int *)v)[2];
-  param_5 = D_001E461C / len * param_5 + *param_2;
+  param_5 = frame_time / len * param_5 + *param_2;
   *param_2 = param_5;
   if ((char)param_1[2] != 0) {
     lim = (float)(unsigned int)*param_1;
@@ -109,7 +109,7 @@ void func_000484A0(undefined4 a, undefined4 b, undefined4 c, undefined4 d, float
 
 void func_00048510(int *p, float *q, float *out, int n, float v)
 {
-  extern float float_1_0, D_001E461C, float_0_0, D_001D290C;
+  extern float float_1_0, frame_time, float_0_0, D_001D290C;
   int spline_eval(...);
   float vec3_length(...);
   int vec3_scale(int, float*, float);
@@ -121,7 +121,7 @@ void func_00048510(int *p, float *q, float *out, int n, float v)
   len = (float)(longdouble)vec3_length(dir);
   if (n) vec3_scale(n, dir, (float)((longdouble)float_1_0 / len));
   out[0] = (float)(longdouble)tmp[0]; ((int*)out)[1] = ((int*)tmp)[1]; ((int*)out)[2] = ((int*)tmp)[2];
-  v = (float)((longdouble)D_001E461C / len * v + *q);
+  v = (float)((longdouble)frame_time / len * v + *q);
   *q = v;
   if (((char*)p)[4]) {
     int *s = (int*)*p;
@@ -260,7 +260,7 @@ float func_00048A60(float *p,undefined4 *q,float v){float angle_from_xz(int,int)
 
 unsigned char func_00048AE0(char* a, float* b, float* c)
 {
-    extern float float_1_0, float_0_1, D_001D28E4, D_001D2868, D_001E461C;
+    extern float float_1_0, float_0_1, D_001D28E4, D_001D2868, frame_time;
     void func_00058B80(char*, float, float*);
     float angle_from_xz(float, float);
     float f[9];
@@ -295,5 +295,5 @@ unsigned char func_00048AE0(char* a, float* b, float* c)
 extern float float_0_0;
 extern float D_001D2D4C;
 extern float float_1_0;
-extern float D_001E461C;
+extern float frame_time;
 extern float D_001D290C;

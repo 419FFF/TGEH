@@ -89,7 +89,7 @@ void func_0004ED30(int, char *, char);
 void func_0004F310(int, char *);
 extern int g_player;
 extern char D_00307D6C;
-extern float float_0_0, D_001E461C, D_001D27EC, D_001D35A0, D_001D359C, D_001D29D8, D_001D290C, float_0_1, D_001D29DC;
+extern float float_0_0, frame_time, D_001D27EC, D_001D35A0, D_001D359C, D_001D29D8, D_001D290C, float_0_1, D_001D29DC;
 
 void _func_00053430(int a, char *s)
 {
@@ -111,7 +111,7 @@ void _func_00053430(int a, char *s)
     busy = *(char *)(g_player + 0x175);
     sent = 0;
     if (SF(0x164) > 0.0f)
-        SF(0x164) = SF(0x164) - D_001E461C;
+        SF(0x164) = SF(0x164) - frame_time;
     switch (SI(0x98)) {
     case 0x2c:
         p = SP(0x48);
@@ -135,7 +135,7 @@ void _func_00053430(int a, char *s)
             }
             func_0004F290(a);
         }
-        ENEMY->timer = D_001E461C + ENEMY->timer;
+        ENEMY->timer = frame_time + ENEMY->timer;
         if (ENEMY->timer > ENEMY->limit && func_0004F9B0(a, s, flags))
             SI(0x98) = 0x2e;
         SI(0x188) = SI(0x184);
@@ -186,7 +186,7 @@ void _func_00053430(int a, char *s)
         if (path_update_target(S68, v, SI(0x74)) == 0) {
             p = SP(0x50);
             anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
-            func_00046EB0(S68, *SP(0x54), D_001E461C, SI(0x88), 0.5f, v);
+            func_00046EB0(S68, *SP(0x54), frame_time, SI(0x88), 0.5f, v);
             SI(0x98) = 0x32;
             break;
         }
@@ -254,7 +254,7 @@ void _func_00053430(int a, char *s)
             func_00045D00(S68, s + 0x138);
             func_00045C20(S68, 1, 0);
             if (path_update_target(S68, v, SI(0x74)) == 0) {
-                func_00046EB0(S68, *SP(0x54), D_001E461C, SI(0x88), 0.5f, v);
+                func_00046EB0(S68, *SP(0x54), frame_time, SI(0x88), 0.5f, v);
             } else {
                 func_0004F290(a);
                 SI(0x98) = 0x33;
@@ -276,7 +276,7 @@ void _func_00053430(int a, char *s)
             func_0012EA60(dir);
             C[0] = dir[0];
             C[1] = dir[2];
-            func_00046F90(S68, *SP(0x4c), D_001E461C, SI(0x88), 3.4028235e38f, C);
+            func_00046F90(S68, *SP(0x4c), frame_time, SI(0x88), 3.4028235e38f, C);
             func_0004ECA0(a, s);
             SI(0x98) = 0x34;
         } else {
@@ -338,7 +338,7 @@ void _func_00053430(int a, char *s)
                         p = SP(0x50);
                         anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
                     }
-                    func_00046F90(S68, *SP(0x54), D_001E461C, SI(0x88), 0.0f, 0);
+                    func_00046F90(S68, *SP(0x54), frame_time, SI(0x88), 0.0f, 0);
                     SI(0x98) = 0x32;
                     break;
                 }
@@ -437,7 +437,7 @@ void _func_00053430(int a, char *s)
         }
         func_001100A0(*(int *)(a + 0x2c), &mat);
         p = (float *)(s + 0x15c);
-        vec3_scale(step, mat + 0x20, D_001E461C * *p);
+        vec3_scale(step, mat + 0x20, frame_time * *p);
         vec3_add(W, s + 0x138, step);
         if (!func_00047260(a, *(int *)(S68 + 8), W, hit) && func_000471B0(S68, W, 0)) {
             p = (float *)(s + 0x138);
@@ -467,7 +467,7 @@ void _func_00053430(int a, char *s)
         if (func_0004F1D0(a)) {
             if (path_update_target(S68, v, SI(0x74)) == 0) {
                 func_00045AF0(a, SP(0x50), 1);
-                func_00046F90(S68, *SP(0x54), D_001E461C, SI(0x88), 0.0f, 0);
+                func_00046F90(S68, *SP(0x54), frame_time, SI(0x88), 0.0f, 0);
                 SI(0x98) = 0x32;
                 break;
             }

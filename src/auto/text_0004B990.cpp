@@ -50,7 +50,7 @@ struct Event_4BAA0 {
     float unk_0x1C;
 };
 
-extern float D_001E461C;
+extern float frame_time;
 extern int g_player;
 extern char D_00307D6C;
 extern char D_001D4F74[];
@@ -200,7 +200,7 @@ void _func_0004BAA0(int o)
     if (!hit->fired) {
         p = SP(0x2c);
         if (*p > 0.0f && *p < SF(0x8c)) {
-            *p = D_001E461C * SF(0x8c) * 0.5f + *p;
+            *p = frame_time * SF(0x8c) * 0.5f + *p;
             p = SP(0x2c);
             if (*p > SF(0x8c))
                 *p = SF(0x8c);
@@ -481,7 +481,7 @@ void _func_0004BAA0(int o)
                 break;
             }
         }
-        SF(0x7c) = SF(0x7c) - D_001E461C;
+        SF(0x7c) = SF(0x7c) - frame_time;
         if (SF(0x7c) <= 0.0f) {
             STATE = 5;
             func_000A22D0(o + 0x64);
@@ -511,7 +511,7 @@ void _func_0004BAA0(int o)
         break;
     case 0x17:
         if (SF(0x80) != -1.0f) {
-            SF(0x7c) = D_001E461C + SF(0x7c);
+            SF(0x7c) = frame_time + SF(0x7c);
             if (SF(0x7c) > SF(0x80)) {
                 int fragment;
                 func_0007A5C0(*(int *)(o + 0x2c), o);

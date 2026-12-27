@@ -98,7 +98,7 @@ void func_00013350(int arg)
   extern float D_001D28DC;
   double new_var4;
   extern float D_001D2868;
-  extern float D_001E461C;
+  extern float frame_time;
   int func_00116A90(int, int, int);
   char **object_get_property(int, char *, int);
   int func_00110300(int, char *, int);
@@ -124,12 +124,12 @@ void func_00013350(int arg)
   f = (((long double) func_00131760()) * D_001D28E4) + D_001D28E0;
   if (func_00131310() & 1)
   {
-    p = ((long double) D_001E461C) * f;
+    p = ((long double) frame_time) * f;
     *((float *) (s + 0x48)) = (float) (p * D_001D2868);
   }
   else
   {
-    p = ((long double) D_001E461C) * f;
+    p = ((long double) frame_time) * f;
     new_var4 = p * D_001D28DC;
     new_var2 = (float) new_var4;
     *((float *) (s + 0x48)) = new_var2;
@@ -208,7 +208,7 @@ void func_000135A0(char *a)
 
 void _func_00013650(int param_1)
 {
-  extern float D_001E461C;
+  extern float frame_time;
   extern int D_00307DF8;
   extern char D_001E3628;
   extern void (*D_001E3698)(int);
@@ -235,7 +235,7 @@ void _func_00013650(int param_1)
     break;
   case 1:
     if (*(int *)(param_1 + 0x114) != 0xbf800000) {
-      *(float *)(param_1 + 0x118) += D_001E461C;
+      *(float *)(param_1 + 0x118) += frame_time;
       if (*(float *)(param_1 + 0x118) > *(float *)(param_1 + 0x114)) {
         func_0007A5C0(*(int *)(param_1 + 0x2c), param_1);
         *(int *)(param_1 + 0x114) = 0xbf800000;

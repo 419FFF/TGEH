@@ -409,7 +409,7 @@ extern char D_001D46D8;
 #define D_001D46D8 ((char *)&D_001D46D8)
 /* 1 function from 0x00040990 to 0x00042148, found by Ghidra. */
 extern float _D_001D2D4C;
-extern float _D_001E461C;
+extern float frame_time;
 extern float _D_001D2C00;
 extern int _D_002EEC00;
 extern int _D_002EECA0;
@@ -569,9 +569,9 @@ static __forceinline void walk_copy(WalkVec *to, const WalkVec *from) { to->x = 
 /* Turns the distance really moved back into a fall speed when something stopped the fall. */
 static __forceinline void walk_stop_fall(WalkState *self, float moved)
 {
-    extern float D_001E461C;
+    extern float frame_time;
     extern unsigned int frame_rate;
-    if (D_001E461C * -40000.0f > self->vel.y && D_001E461C * self->vel.y < moved)
+    if (frame_time * -40000.0f > self->vel.y && frame_time * self->vel.y < moved)
         self->vel.y = frame_rate * moved;
 }
 

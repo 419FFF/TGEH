@@ -5,7 +5,7 @@
 struct V3_00064DF0 { float x, y, z; };
 struct Ent_00064210 { int obj; float f; char flag; char pad[3]; };
 extern float D_002F7340;
-extern float D_001E461C;
+extern float frame_time;
 extern float D_002F733C;
 extern float float_1_0;
 extern float D_002F7338;

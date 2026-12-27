@@ -4,7 +4,7 @@
 
 void _func_00063530(float value);
 
-extern float D_001D54E4, D_001D54E0, D_001D54DC, D_002F7324, float_0_0, D_001E461C, D_002EECA4, D_002EECAC, D_002F7328, float_1_0;
+extern float D_001D54E4, D_001D54E0, D_001D54DC, D_002F7324, float_0_0, frame_time, D_002EECA4, D_002EECAC, D_002F7328, float_1_0;
 float Cos(float);
 float Sin(float);
 void func_000885F0(void);
@@ -12,13 +12,13 @@ void func_000885F0(void);
 void func_00063FD0(void)
 {
   if (D_002F7324 > 0.0f) {
-    D_002F7324 -= D_001E461C;
+    D_002F7324 -= frame_time;
     if (D_002F7324 <= 0.0f) {
       D_002EECA4 = 1.0f;
       D_002EECAC = 1.0f;
       return;
     }
-    D_002F7328 += D_001E461C * 16.0f;
+    D_002F7328 += frame_time * 16.0f;
     D_002EECA4 = Cos(D_002F7328) * D_002F7324 * (1.0f / 7.0f) + 1.0f;
     D_002EECAC = Sin(D_002F7328) * D_002F7324 * 0.125f + 1.0f;
     return;

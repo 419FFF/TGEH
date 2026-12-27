@@ -35,7 +35,7 @@ struct TraceHit {
    sliding down steep slopes, and updates its state. */
 void Air_Update(SweepObject *owner, AirState *air)
 {
-  extern float D_001E461C, D_002EE848, D_002EE850;
+  extern float frame_time, D_002EE848, D_002EE850;
   extern int D_00313B54, D_002EE754;
   extern SweepEntry D_002EDDE8[];
   extern char D_001D3F60;
@@ -58,7 +58,7 @@ void Air_Update(SweepObject *owner, AirState *air)
   query.flags = 0x15b;
   query.mask = *(int *)&air->slope;
   query.delta.x = air->velocity.x;
-  query.delta.y = D_001E461C * air->velocity.y;
+  query.delta.y = frame_time * air->velocity.y;
   query.delta.z = air->velocity.z;
   query.unk14 = D_002EE848 * 0.4f + 5.0f;
   query.unk18 = D_002EE850 * 0.4f + 5.0f;
@@ -95,7 +95,7 @@ void Air_Update(SweepObject *owner, AirState *air)
   }
   if (fabs_f(startHeight - air->mtx.pos.y) < 1.0f && fabs_f(query.delta.y) > 1.0f)
     air->speed.y *= 0.5f;
-  air->slope -= D_001E461C * 120.0f;
+  air->slope -= frame_time * 120.0f;
   if (air->slope < 30.0f) air->slope = 30.0f;
   if ((query.result & 2) || (query.result & 0x100)) {
     air->state = 2;
@@ -103,7 +103,7 @@ void Air_Update(SweepObject *owner, AirState *air)
   }
   air->velocity.x *= 0.9f;
   air->velocity.z *= 0.9f;
-  air->velocity.y -= D_001E461C * 4000.0f;
+  air->velocity.y -= frame_time * 4000.0f;
   if (air->velocity.y < -2500.0f) air->velocity.y = -2500.0f;
 
   SweepVec4 from;
@@ -141,7 +141,7 @@ void Air_Update(SweepObject *owner, AirState *air)
     vec3_cross(slide, normal, side);
     slide[1] = 0.0f;
     func_0012EA60(slide);
-    func_0012ECA0(slide, D_001E461C * 50.0f);
+    func_0012ECA0(slide, frame_time * 50.0f);
     air->velocity.x += slide[0];
     air->velocity.z += slide[2];
   }

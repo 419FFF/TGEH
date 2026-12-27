@@ -24,7 +24,7 @@ void func_0001D6F0(int p)
 {
   struct Vec { float x, y, z; };
   extern char D_001D2CA0[];
-  extern float D_001E461C;
+  extern float frame_time;
   extern int D_00307DF8;
   extern char D_0000FFFF;
   int func_00115100(int, void *);
@@ -121,7 +121,7 @@ void func_0001D6F0(int p)
     func_001100A0(*(int *)(p + 0x2c), &node);
     func_000124E0(p, node, *(int *)s[0xc], 15.0f);
     func_001100A0(*(int *)(p + 0x2c), &target);
-    func_0012ED20(&step, target + 0x20, D_001E461C * *(float *)&s[0x58]);
+    func_0012ED20(&step, target + 0x20, frame_time * *(float *)&s[0x58]);
     func_0012E5F0(&pos, (Vec *)&s[0x4f], &step);
     if (!func_00047260(p, *(int *)(s[0x1b] + 8), &pos, &hit) && func_000471B0(s[0x1b], &pos, 0))
       *(Vec *)&s[0x4f] = pos;
@@ -142,7 +142,7 @@ void func_0001D6F0(int p)
     func_0007C3F0(2.0f, 0xff00ff00, p, s[0x98]);
     s[0] = 8;
   case 8:
-    *(float *)&s[0x99] -= D_001E461C;
+    *(float *)&s[0x99] -= frame_time;
     if (*(float *)&s[0x99] <= 0.0f) {
       func_0001E500(p);
       s[0] = 5;
@@ -159,7 +159,7 @@ void func_0001D6F0(int p)
     if (func_00045F80(s[0x1b], &m[12]) == 0) {
       v = (int *)s[0x15];
       func_000A22B0(p + 0x64, 2, v[0], v[1], v[2], 0.2f);
-      func_00046F90(s[0x1b], *(int *)s[0x16], D_001E461C, s[0x23], 10.0f, 0);
+      func_00046F90(s[0x1b], *(int *)s[0x16], frame_time, s[0x23], 10.0f, 0);
       s[0] = 6;
     } else {
       func_0004ECA0(p, s + 1);
@@ -169,7 +169,7 @@ void func_0001D6F0(int p)
       break;
     }
   case 6:
-    *(float *)&s[0x55] += D_001E461C;
+    *(float *)&s[0x55] += frame_time;
     if (*(float *)&s[0x55] >= *(float *)&s[0x56]) {
       func_0004ECA0(p, s + 1);
       s[0x27] = func_0004F1D0(p) ? 0x65 : 0x63;
@@ -191,7 +191,7 @@ void func_0001D6F0(int p)
       func_00045C20(s[0x1b], 1, 0);
       node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), m);
       if (func_00045F80(s[0x1b], &m[12]) == 0) {
-        func_00046F90(s[0x1b], *(int *)s[0x16], D_001E461C, s[0x23], 10.0f, 0);
+        func_00046F90(s[0x1b], *(int *)s[0x16], frame_time, s[0x23], 10.0f, 0);
         break;
       }
       func_0004F290(p);
@@ -273,7 +273,7 @@ void func_0001DE40(int p)
 // player when the player is within range and the enemy is free to attack.
 void func_0001DFA0(int obj)
 {
-  extern float float_0_0, D_001E461C, D_001D27EC, D_001D288C, D_001D280C, D_001D314C, D_001D27FC, D_001D313C;
+  extern float float_0_0, frame_time, D_001D27EC, D_001D288C, D_001D280C, D_001D314C, D_001D27FC, D_001D313C;
   extern char D_00307D6C, D_002EDCD0, D_0000FFFF, D_001D3140;
   extern int g_player;
   float func_00011D40(...);
@@ -313,7 +313,7 @@ void func_0001DFA0(int obj)
   if (*(char *)(obj + 0x174) == 0) {
     energy = *(float **)(self + 0x25c);
     if (*energy > float_0_0 && *energy < *(float *)(self + 0x260)) {
-      *energy = D_001D27EC * *(float *)(self + 0x260) * D_001E461C + *energy;
+      *energy = D_001D27EC * *(float *)(self + 0x260) * frame_time + *energy;
       energy = *(float **)(self + 0x25c);
       if (*energy > *(float *)(self + 0x260))
         *(int *)energy = *(int *)(self + 0x260);

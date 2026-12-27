@@ -69,7 +69,7 @@ void _func_00018A40(int enemy, int data, int idx)
   int func_0012F250(...);
   char obb_overlap_test(...);
   char func_00011D20(...);
-  extern float D_001E461C;
+  extern float frame_time;
   extern char D_001D2CA0;
   extern int D_00307DF8;
   Item *part = (Item *)(data + 0x2e0 + idx * 0x14);
@@ -101,16 +101,16 @@ void _func_00018A40(int enemy, int data, int idx)
     Vec3 ext;
     Mtx world;
 
-    part->timer += D_001E461C;
+    part->timer += frame_time;
     if (part->timer > 5.0f) {
       func_00110330(*(int *)(part->obj + 0x2c), 0);
       part->state = 0;
     }
     node_copy_front_matrix(*(int *)(part->obj + 0x2c), &part_mtx);
     part->speed *= 0.8f;
-    part->vy += D_001E461C * 14.0f;
-    func_0012ED20(&step, part_mtx.m[2], D_001E461C * part->speed);
-    step.y += D_001E461C * part->vy;
+    part->vy += frame_time * 14.0f;
+    func_0012ED20(&step, part_mtx.m[2], frame_time * part->speed);
+    step.y += frame_time * part->vy;
     func_0012E590(part_mtx.m[3], &step);
     node_set_matrix(*(int *)(part->obj + 0x2c), &part_mtx, 0);
     pos.x = ((Vec3 *)(D_00307DF8 + 0xe8))->x;
@@ -136,15 +136,15 @@ void _func_00018A40(int enemy, int data, int idx)
   case 3: {
     Vec3 fall;
 
-    part->timer += D_001E461C;
+    part->timer += frame_time;
     if (part->timer > 5.0f) {
       func_00110330(*(int *)(part->obj + 0x2c), 0);
       part->state = 0;
     }
     node_copy_front_matrix(*(int *)(part->obj + 0x2c), &bone_mtx);
-    part->vy += D_001E461C * 14.0f;
+    part->vy += frame_time * 14.0f;
     fall.x = 0.0f;
-    fall.y = D_001E461C * part->vy;
+    fall.y = frame_time * part->vy;
     fall.z = 0.0f;
     func_0012E590(bone_mtx.m[3], &fall);
     node_set_matrix(*(int *)(part->obj + 0x2c), &bone_mtx, 0);
@@ -235,7 +235,7 @@ void enemy_watch_update(int enemy)
   };
   int state_enter(...);
   int func_00056C00(...);
-  extern float D_001E461C;
+  extern float frame_time;
   extern char D_001D2CC4[];
   extern int D_00307DF8;
   extern int D_00307D04;
@@ -319,7 +319,7 @@ void enemy_watch_update(int enemy)
       func_000A22D0(enemy + 100);
       *state = 1;
     }
-    if ((*(float *)&state[199] += D_001E461C) > 0.5f) {
+    if ((*(float *)&state[199] += frame_time) > 0.5f) {
       *state = 1;
       node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), rot_mat);
       func_00045D00(state[0x3a], state + 0x6e);
@@ -327,7 +327,7 @@ void enemy_watch_update(int enemy)
       if (path_update_target(state[0x3a], rot_mat + 0x30, state[0x3d]) == 0) {
         anim = (int *)state[0x34];
         func_000A22B0(enemy + 100, 2, anim[0], anim[1], anim[2], 0x3e4ccccd);
-        func_00046F90(state[0x3a], *(int *)state[0x35], *(int *)&D_001E461C, state[0x42], 0, 0);
+        func_00046F90(state[0x3a], *(int *)state[0x35], *(int *)&frame_time, state[0x42], 0, 0);
         state[0x46] = 0x17;
       } else {
         state[0x46] = 0x11;

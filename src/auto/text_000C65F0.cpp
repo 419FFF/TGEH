@@ -113,7 +113,7 @@ void func_000C67C0(float *p, float target, float step)
    and counts down its timer until it switches off. */
 void func_000C6810(void)
 {
-  extern float D_00314F90, D_001E461C, D_001D715C, float_1_0, float_0_0, D_00315C94, D_001D515C, D_001D341C, D_00314F68;
+  extern float D_00314F90, frame_time, D_001D715C, float_1_0, float_0_0, D_00315C94, D_001D515C, D_001D341C, D_00314F68;
   extern int D_0031501C[];
   extern Ent6810 D_003159B0[];
   extern char D_00315C80[], D_00314F80[], D_00315D00[];
@@ -154,8 +154,8 @@ void func_000C6810(void)
       } else {
         func_001100D0(*obj_slot, &pos);
         func_00022780(&pos, *obj_slot + 0xc0, up, ent->a);
-        pos.z = pos.z - D_001D341C * D_001E461C;
-        ent->c = ent->c - D_001E461C * D_001D341C;
+        pos.z = pos.z - D_001D341C * frame_time;
+        ent->c = ent->c - frame_time * D_001D341C;
         func_0010FF70(*obj_slot, &pos);
         func_0010FF70(obj_slot[5], &pos);
         if (ent->c < D_00314F68) ent->e0 = 0;
@@ -201,7 +201,7 @@ extern char D_00314F08[];
    (spawned) at random while it is still high up. */
 void _func_000C6A00(void)
 {
-    extern float D_001E461C;
+    extern float frame_time;
     float func_001312C0(float, float), Sin(float), Cos(float);
     double func_00131760(void);
     int func_0012F120(void *), func_0012FE20(void *, float, float, float), node_set_matrix(int, void *, int), func_0012F910(void *, float), func_00088A50(int, float, int), func_000C44A0(int, int, int);
@@ -216,13 +216,13 @@ void _func_000C6A00(void)
             if (((PieceGame *)D_00314F08)->pieces[i].spiral) {
                 ((PieceGame *)D_00314F08)->pieces[i].x = Sin(((PieceGame *)D_00314F08)->pieces[i].speed * ((PieceGame *)D_00314F08)->pieces[i].phase) * radius;
                 ((PieceGame *)D_00314F08)->pieces[i].y = Cos(((PieceGame *)D_00314F08)->pieces[i].speed * ((PieceGame *)D_00314F08)->pieces[i].phase) * radius + 5000.0f;
-                ((PieceGame *)D_00314F08)->pieces[i].z -= D_001E461C * 2000.0f;
+                ((PieceGame *)D_00314F08)->pieces[i].z -= frame_time * 2000.0f;
             } else {
                 ((PieceGame *)D_00314F08)->pieces[i].x += (((PieceGame *)D_00314F08)->x - ((PieceGame *)D_00314F08)->pieces[i].x) * 0.07f;
                 ((PieceGame *)D_00314F08)->pieces[i].y += (((PieceGame *)D_00314F08)->y - ((PieceGame *)D_00314F08)->pieces[i].y) * 0.07f;
-                ((PieceGame *)D_00314F08)->pieces[i].z -= D_001E461C * 6000.0f;
+                ((PieceGame *)D_00314F08)->pieces[i].z -= frame_time * 6000.0f;
             }
-            ((PieceGame *)D_00314F08)->pieces[i].phase += D_001E461C;
+            ((PieceGame *)D_00314F08)->pieces[i].phase += frame_time;
             if (((PieceGame *)D_00314F08)->pieces[i].z < ((PieceGame *)D_00314F08)->z - 1000.0f) {
                 ((PieceGame *)D_00314F08)->pieces[i].active = 0;
                 func_00110330(((PieceGame *)D_00314F08)->pieces[i].model->node, 0);
@@ -246,8 +246,8 @@ void _func_000C6A00(void)
                     func_0012F910(&mtx, 3.0f);
                     node_set_matrix(((PieceGame *)D_00314F08)->pieces[i].body->node, &mtx, 0);
                     func_0012F910(&mtx, 0.33333334f);
-                    ((PieceGame *)D_00314F08)->pieces[i].drop += D_001E461C * ((PieceGame *)D_00314F08)->pieces[i].dropSpeed;
-                    ((PieceGame *)D_00314F08)->pieces[i].dropSpeed += D_001E461C * 1500.0f;
+                    ((PieceGame *)D_00314F08)->pieces[i].drop += frame_time * ((PieceGame *)D_00314F08)->pieces[i].dropSpeed;
+                    ((PieceGame *)D_00314F08)->pieces[i].dropSpeed += frame_time * 1500.0f;
                     fade = 1.0f - ((PieceGame *)D_00314F08)->pieces[i].drop * 0.0005f;
                     if (fade < 0.0f)
                         fade = 0.0f;

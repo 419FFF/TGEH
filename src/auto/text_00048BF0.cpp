@@ -40,7 +40,7 @@ struct Walker_48BF0 {
 
 int func_00048BF0(Walker_48BF0 *w, float *pos, float *ang)
 {
-    extern float D_001E461C;
+    extern float frame_time;
     void vec3_rotate_axis(float *, float *, float *, float);
     void func_00059610(void *, float *);
     void func_00058890(void *, float *);
@@ -64,7 +64,7 @@ int func_00048BF0(Walker_48BF0 *w, float *pos, float *ang)
         return w->state;
     expired = false;
     if (w->delay != 0.0f) {
-        w->timer += D_001E461C;
+        w->timer += frame_time;
         if (w->timer > w->delay)
             expired = true;
     }
@@ -170,7 +170,7 @@ found:
         }
         if (target < 0.25f)
             w->cur = w->last.len / w->speed * 6.2831855f;
-        w->t += w->speed / w->last.total * w->cur * D_001E461C;
+        w->t += w->speed / w->last.total * w->cur * frame_time;
         if (w->t > 1.0f) {
             w->t = 1.0f;
             w->index = -1;
@@ -198,7 +198,7 @@ found:
             w->cur = target;
         if (target < 0.25f)
             w->cur = w->path.len / w->speed * 6.2831855f;
-        w->t += w->speed / w->path.total * w->cur * D_001E461C;
+        w->t += w->speed / w->path.total * w->cur * frame_time;
         func_00058B80(&w->path, w->t, rec);
         if (w->t > 1.0f) {
             float p[3];

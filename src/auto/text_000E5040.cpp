@@ -32,7 +32,7 @@ static __inline void copyVecE5(float *dst, const Vec3E5 *src)
    back to state 0. The owner's own timer re-arms when it runs out and the trigger check passes. */
 void func_000E5040(int trigger, int obj)
 {
-    extern float D_001E461C;
+    extern float frame_time;
     char _func_000E4FD0(int, int);
     float func_00131760(void);
     void func_00048430(int, float *, void *, void *, float, int);
@@ -50,7 +50,7 @@ void func_000E5040(int trigger, int obj)
     OwnerE5 *owner = (OwnerE5 *)obj;
     int i;
 
-    owner->timer -= D_001E461C;
+    owner->timer -= frame_time;
     if (owner->timer < 0.0f && _func_000E4FD0(trigger, obj))
         owner->timer = func_00131760() + 0.25f;
 
@@ -81,8 +81,8 @@ void func_000E5040(int trigger, int obj)
             MtxE5 mtx;
             Vec3E5 vel;
             int parent2;
-            item->speed += D_001E461C * 200.0f;
-            item->scale += D_001E461C * 0.1f;
+            item->speed += frame_time * 200.0f;
+            item->scale += frame_time * 0.1f;
             if (item->scale > 0.1f)
                 item->scale = 0.1f;
             node_copy_front_matrix(*(int *)(item->obj + 0x2c), &mtx);
@@ -104,7 +104,7 @@ void func_000E5040(int trigger, int obj)
                 item->state = 3;
                 item->speed += owner->unkB80;
             }
-            item->timer -= D_001E461C;
+            item->timer -= frame_time;
             if (item->timer < 0.0f) {
                 item->state = 0;
                 func_00110330(*(int *)(item->obj + 0x2c), 0);
@@ -115,13 +115,13 @@ void func_000E5040(int trigger, int obj)
             MtxE5 m;
             Vec3E5 tmp;
             item->speed *= 0.98f;
-            item->timer -= D_001E461C;
+            item->timer -= frame_time;
             if (item->timer < 0.0f) {
                 item->state = 0;
                 func_00110330(*(int *)(item->obj + 0x2c), 0);
             }
             node_copy_front_matrix(*(int *)(item->obj + 0x2c), &m);
-            func_0012ED20(&tmp, &item->v, D_001E461C * item->speed);
+            func_0012ED20(&tmp, &item->v, frame_time * item->speed);
             tmp.y += 0.25f;
             func_0012E590(&m.m[12], &tmp);
             node_set_matrix(*(int *)(item->obj + 0x2c), &m, 0);

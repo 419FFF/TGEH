@@ -24,7 +24,7 @@ void func_00029BA0(int param_1)
 
 void __cdecl _func_00029BF0(int *object)
 {
-  extern float _D_001E461C;
+  extern float frame_time;
   extern int _D_003080FC;
   extern unsigned char _D_00307CF8;
   extern void __cdecl _func_00110330(int, int);
@@ -39,7 +39,7 @@ void __cdecl _func_00029BF0(int *object)
     }
     break;
   case 1: {
-    float time = _D_001E461C + *(float *)((char *)object + 0x118);
+    float time = frame_time + *(float *)((char *)object + 0x118);
     *(float *)((char *)object + 0x118) = time;
     if (time > **(float **)((char *)object + 0x114)) {
       _func_000120B0((char *)object + 0x150, 0x3f000000, 1, 1);

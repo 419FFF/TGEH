@@ -116,7 +116,7 @@ void func_00049660(int param_1, int param_2)
   int vec3_scale(void *, void *, float);
   int func_00103210(...);
   int func_00103960(...);
-  extern float D_001D286C, D_001D2868, D_001E461C, D_001D4EB0, D_001D41D4;
+  extern float D_001D286C, D_001D2868, frame_time, D_001D4EB0, D_001D41D4;
   extern char D_001D4EA4;
   int *p;
   int mp;
@@ -148,7 +148,7 @@ void func_00049660(int param_1, int param_2)
   up[2] = 0.0f;
   vec3_cross(param_2 + 0x18, up, c);
   func_0012EA60(param_2 + 0x18);
-  *(float *)(param_2 + 0x24) = (func_00131760() * D_001D286C + D_001D2868) * D_001E461C;
+  *(float *)(param_2 + 0x24) = (func_00131760() * D_001D286C + D_001D2868) * frame_time;
   vec3_scale((void *)(param_2 + 0xc), c, func_00131760() * D_001D4EB0 + D_001D41D4);
   r = func_00103210(&D_001D4EA4);
   func_00103960(r, param_1, 0);
@@ -158,7 +158,7 @@ void func_000497B0(int param_1)
 {
   int node_copy_front_matrix(...);
   int vec3_scale(void *, void *, float);
-  extern float D_001E461C, D_001D341C, D_001D27F4, float_1_0;
+  extern float frame_time, D_001D341C, D_001D27F4, float_1_0;
   int vec3_add_to(...);
   int func_0012F7A0(...);
   int func_00068DA0(...);
@@ -172,8 +172,8 @@ void func_000497B0(int param_1)
   __declspec(align(16)) float m[16];
 
   node_copy_front_matrix(*(int *)(param_1 + 4), m);
-  vec3_scale(a, (void *)(param_1 + 0xc), D_001E461C);
-  *(float *)(param_1 + 0x10) -= 3000.0f * D_001E461C;
+  vec3_scale(a, (void *)(param_1 + 0xc), frame_time);
+  *(float *)(param_1 + 0x10) -= 3000.0f * frame_time;
   vec3_add_to(&m[12], a);
   p = *(int **)(param_1 + 4);
   v[0] = p[0];
@@ -191,6 +191,6 @@ void func_000497B0(int param_1)
     if (f < float_1_0)
       func_00088A50(*(int *)(param_1 + 4), f, 1);
   }
-  *(float *)(param_1 + 0x28) += D_001E461C;
+  *(float *)(param_1 + 0x28) += frame_time;
 }
 

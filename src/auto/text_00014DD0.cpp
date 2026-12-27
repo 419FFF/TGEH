@@ -11,7 +11,7 @@ void func_00014DD0(char *obj)
 {
   extern char *D_00307DF8;
   extern int D_0030809C;
-  extern float D_001E461C;
+  extern float frame_time;
   void node_copy_front_matrix(int, void *);
   void node_set_matrix(int, void *, int);
   void node_commit_matrix(int);
@@ -40,7 +40,7 @@ void func_00014DD0(char *obj)
   float Vec3Normalize(void *, void *);
   float func_00014C40(int, int, bool);
   float func_00014A30(int, int, float *, int, float *, int);
-  Thrown *s = (Thrown *)(*(int *)(obj + 0x110) + (int)&D_00307DF8 - (int)&D_00307DF8 + (int)&D_001E461C - (int)&D_001E461C);
+  Thrown *s = (Thrown *)(*(int *)(obj + 0x110) + (int)&D_00307DF8 - (int)&D_00307DF8 + (int)&frame_time - (int)&frame_time);
   Mat44 m;
   Mat44 m2;
   Mat44 m4;
@@ -61,7 +61,7 @@ void func_00014DD0(char *obj)
       s->life = t * 2;
       s->scale = 1.0f;
     }
-    s->scaleStep = (s->maxScale - 1.0f) * D_001E461C * 4.0f;
+    s->scaleStep = (s->maxScale - 1.0f) * frame_time * 4.0f;
     func_00130590(&m);
     node_set_matrix(*(int *)(obj + 0x2c), &m, 0);
     node_commit_matrix(*(int *)(obj + 0x2c));
@@ -71,10 +71,10 @@ void func_00014DD0(char *obj)
     func_0012E750(&s->rot);
     s->spin.Set(func_00131760() - 0.5f, func_00131760() - 0.5f, func_00131760() - 0.5f);
   case 3:
-    s->vel.y += D_001E461C * s->gravity;
+    s->vel.y += frame_time * s->gravity;
     node_copy_front_matrix(*(int *)(obj + 0x2c), &m);
-    func_0012ED20(&step, &s->vel, D_001E461C);
-    s->life -= D_001E461C;
+    func_0012ED20(&step, &s->vel, frame_time);
+    s->life -= frame_time;
     if (s->life <= 0.0f) {
       func_00110420(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
       func_00110480(D_0030809C, *(int *)(obj + 0x2c), 8);
@@ -83,7 +83,7 @@ void func_00014DD0(char *obj)
       s->state = 0;
       return;
     }
-    s->timer -= D_001E461C;
+    s->timer -= frame_time;
     if (s->timer <= 0.0f) {
       int n = func_001313C0(func_0012E940(&step) / *(float *)(obj + 0xf8) * 0.95f) + 1;
       MatrixStore(&m3, &m);
@@ -147,7 +147,7 @@ void func_00014DD0(char *obj)
       s->life = len * 2;
     }
     s->scale = 1.0f;
-    s->scaleStep = (s->maxScale - 1.0f) * D_001E461C * 8.0f;
+    s->scaleStep = (s->maxScale - 1.0f) * frame_time * 8.0f;
     {
       float yaw = func_00131760() * 0.017453292f - 0.0087266462f;
       float pitch = func_00131760() * 0.017453292f - 0.0087266462f;
@@ -178,8 +178,8 @@ void func_00014DD0(char *obj)
     node_commit_matrix(*(int *)(obj + 0x2c));
   case 5:
     node_copy_front_matrix(*(int *)(obj + 0x2c), &m);
-    func_0012ED20(&step, &s->vel, D_001E461C);
-    s->life -= D_001E461C;
+    func_0012ED20(&step, &s->vel, frame_time);
+    s->life -= frame_time;
     if (s->life <= 0.0f) {
       func_00110420(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
       func_00110480(D_0030809C, *(int *)(obj + 0x2c), 8);
@@ -188,7 +188,7 @@ void func_00014DD0(char *obj)
       s->state = 0;
       return;
     }
-    s->timer -= D_001E461C;
+    s->timer -= frame_time;
     if (s->timer <= 0.0f) {
       int n = func_001313C0(func_0012E940(&step) / *(float *)(obj + 0xfc) * 0.95f) + 1;
       MatrixStore(&m4, &m);

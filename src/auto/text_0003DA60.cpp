@@ -90,7 +90,7 @@ static __declspec(noinline) void func_0002E000(char *volatile p, Vec3f *volatile
 
 void _func_0003DA60(char *a, char *b)
 {
-    extern float _D_001E461C; extern unsigned char _D_002EDCD0, _D_00307CF8, _D_002EDC00;
+    extern float frame_time; extern unsigned char _D_002EDCD0, _D_00307CF8, _D_002EDC00;
     extern int _D_00313B34; extern PadState *_D_00307D08; extern char _D_001D3314[]; extern int _D_0000FFFF; extern int _D_002EEC00, _D_002EECA0;
     extern int _D_001E3A90, _D_002EDDE8, _D_003080FC, _D_00307DD8, _D_00313B54; extern unsigned int frame_rate;
     extern SurfaceMtx _D_00307D70, _D_003080B8;
@@ -112,7 +112,7 @@ void _func_0003DA60(char *a, char *b)
     MoveQuery st;
     float v[3], v2[2], v3[3];
 
-    *(float*)(b + 0x370) -= _D_001E461C;
+    *(float*)(b + 0x370) -= frame_time;
     if (*(float*)(b + 0x370) <= 0.0f) {
         _D_002EDCD0 = 0;
         _func_0002E990(a, 0);
@@ -121,7 +121,7 @@ void _func_0003DA60(char *a, char *b)
     }
     if (pad_value(_D_00307D08, _D_00313B34) != 0.0f) {
         float c, s;
-        sincos_f(-(pad_value(_D_00307D08, _D_00313B34) * *(float*)(b + 0x1f0) * _D_001E461C), &s, &c);
+        sincos_f(-(pad_value(_D_00307D08, _D_00313B34) * *(float*)(b + 0x1f0) * frame_time), &s, &c);
         float nx = c * *(float*)(b + 0x368) - s * *(float*)(b + 0x36c);
         _ReadWriteBarrier();
         float nz = s * *(float*)(b + 0x368) + c * *(float*)(b + 0x36c);
@@ -174,7 +174,7 @@ void _func_0003DA60(char *a, char *b)
         *(float*)(b + 0x1e8) = _func_0012E940((float*)(b + 0xb0));
     }
     {
-        float y = _D_001E461C * 1500.0f;
+        float y = frame_time * 1500.0f;
         if (*(int*)(b + 0x1c4) > -1) {
             if (++*(int*)(b + 0x1c4) == 1) *(int*)(b + 0x1c4) = -1;
             y = 0.0f;
@@ -196,7 +196,7 @@ void _func_0003DA60(char *a, char *b)
         }
         v3[1] = 0.0f;
         _func_00068F90(b + 0x314, v3, b + 0x354);
-        _func_0012ED20(st.move, v3, _D_001E461C);
+        _func_0012ED20(st.move, v3, frame_time);
     }
     st.height = 30.0f;
     st.callback = _func_0002E300;
@@ -204,9 +204,9 @@ void _func_0003DA60(char *a, char *b)
     float oldY = *(float*)(b + 0x44);
     st.unk14 = *(float*)(b + 0x90);
     st.unk18 = *(float*)(b + 0x94);
-    *(float*)(b + 0x9c) -= _D_001E461C * 4000.0f;
+    *(float*)(b + 0x9c) -= frame_time * 4000.0f;
     if (*(float*)(b + 0x9c) < -3000.0f) *(float*)(b + 0x9c) = -3000.0f;
-    st.move[1] += _D_001E461C * *(float*)(b + 0x9c);
+    st.move[1] += frame_time * *(float*)(b + 0x9c);
     _func_0006D7A0(a, b + 0x10, &st);
     if (st.platform.m[0] != 0.0f) _D_00307D70 = st.platform;
     if (st.hit & 0x20) {
@@ -214,7 +214,7 @@ void _func_0003DA60(char *a, char *b)
         *(float*)(b + 0x9c) = 0.0f;
     }
     float moved = *(float*)(b + 0x44) - oldY;
-    if (_D_001E461C * -40000.0f > *(float*)(b + 0x9c) && _D_001E461C * *(float*)(b + 0x9c) < moved)
+    if (frame_time * -40000.0f > *(float*)(b + 0x9c) && frame_time * *(float*)(b + 0x9c) < moved)
         *(float*)(b + 0x9c) = frame_rate * moved;
     _D_003080FC = st.unkEC;
     if (st.ground != 0) {
@@ -297,7 +297,7 @@ void _func_0003DA60(char *a, char *b)
         *(float*)(b + 0x414) = st.surfaceY;
         *(int*)b = 0x4c;
     }
-    *(float*)(b + 0x364) += _D_001E461C;
+    *(float*)(b + 0x364) += frame_time;
     if (*(float*)(b + 0x9c) >= 0.0f) *(float*)(b + 0x364) = 0.0f;
     else if (*(float*)(b + 0x9c) < -2500.0f) *(int*)b = 0xa;
     if (st.hit & 0x20) {

@@ -33,15 +33,15 @@ struct S7300 { int h; int one; int z; float m[16]; int pad0; int z2; int z3; flo
 
 #pragma optimize("y", on)
 
-extern "C" float D_001E461C, D_001D27EC;
+extern "C" float frame_time, D_001D27EC;
 static __forceinline void approachAngle(float& angle, float desired, char& done)
 {
     if (angle < desired) {
-        angle += D_001E461C * D_001D27EC;
+        angle += frame_time * D_001D27EC;
         if (angle > desired) angle = desired;
     }
     if (angle > desired) {
-        angle -= D_001E461C * D_001D27EC;
+        angle -= frame_time * D_001D27EC;
         if (angle < desired) angle = desired;
     }
     if (desired != angle) done = 0;
@@ -56,7 +56,7 @@ void func_000E7460(char* actor, char track)
     extern char D_00323E40, D_001DC4A8;
     extern int D_00307D04;
     extern char* g_player;
-    extern float D_00323E38, D_00323E3C, float_0_0, D_001E461C, D_001D27EC, D_001DC4A4, D_001DC4A0;
+    extern float D_00323E38, D_00323E3C, float_0_0, frame_time, D_001D27EC, D_001DC4A4, D_001DC4A0;
     void node_copy_front_matrix(int, void*);
     void func_0012F120(void*);
     int func_00115100(int, const char*);
@@ -102,11 +102,11 @@ void func_000E7460(char* actor, char track)
     float desired = func_00131550(-(frame.direction[0] / frame.direction[2]));
     if (!track) desired = float_0_0;
     if (D_00323E38 < desired) {
-        D_00323E38 += D_001D27EC * D_001E461C;
+        D_00323E38 += D_001D27EC * frame_time;
         if (D_00323E38 > desired) D_00323E38 = desired;
     }
     if (D_00323E38 > desired) {
-        D_00323E38 -= D_001D27EC * D_001E461C;
+        D_00323E38 -= D_001D27EC * frame_time;
         if (D_00323E38 < desired) D_00323E38 = desired;
     }
     if (D_00323E38 != desired) D_00323E40 = 0;
@@ -130,11 +130,11 @@ void func_000E7460(char* actor, char track)
     float desired = func_00131550(frame.direction[1] / frame.direction[2]);
     if (!track) desired = float_0_0;
     if (D_00323E3C < desired) {
-        D_00323E3C += D_001D27EC * D_001E461C;
+        D_00323E3C += D_001D27EC * frame_time;
         if (D_00323E3C > desired) D_00323E3C = desired;
     }
     if (D_00323E3C > desired) {
-        D_00323E3C -= D_001D27EC * D_001E461C;
+        D_00323E3C -= D_001D27EC * frame_time;
         if (D_00323E3C < desired) D_00323E3C = desired;
     }
     if (D_00323E3C != desired) D_00323E40 = 0;
@@ -163,7 +163,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
   extern HitTarget D_00323500[], D_00323AA0[];
   extern int g_player, D_003234E0;
   extern Vec16 D_00323E4C;
-  extern float D_001E461C;
+  extern float frame_time;
   extern char D_001D29E4[], D_001DC4C8[], D_001DC4BC[], D_001DC4B0[];
   int func_00115100(...);
   float func_00131760(...);
@@ -244,9 +244,9 @@ void slot_update_state(int actor, int param_2, int slot_index)
     s->state = 2;
   }
   case 2:
-    s->t = D_001E461C + s->t;
+    s->t = frame_time + s->t;
     node_copy_front_matrix(*(int *)(s->obj + 0x2c), &m2);
-    vec3_scale(&a, &m2.row[2], D_001E461C * 600.0f);
+    vec3_scale(&a, &m2.row[2], frame_time * 600.0f);
     vec3_add_to(&m2.row[3], &a);
     node_set_matrix(*(int *)(s->obj + 0x2c), &m2, 0);
     if (s->a == 0) {

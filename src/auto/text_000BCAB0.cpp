@@ -480,7 +480,7 @@ void _func_000BD440(int *seq)
 
 }
 
-extern const float D_001E461C;
+extern const float frame_time;
 extern float D_001E47FC[];
 extern int D_001E47E4[];
 extern const float D_001D2B64;
@@ -508,7 +508,7 @@ void _func_000BD6E0(S_BD6E0 *seq)
       break;
 
     case 2:
-      seq->f0c = D_001E461C + seq->f0c;
+      seq->f0c = frame_time + seq->f0c;
       if (seq->f0c > float_1_0)
     {
       seq->state = 3;
@@ -519,7 +519,7 @@ void _func_000BD6E0(S_BD6E0 *seq)
       break;
 
     case 3:
-      seq->f0c = D_001E461C + seq->f0c;
+      seq->f0c = frame_time + seq->f0c;
       if (seq->f0c > D_001E47FC[D_00314C74])
     {
       seq->state = 4;
@@ -539,7 +539,7 @@ void _func_000BD6E0(S_BD6E0 *seq)
     {
       func_000BC9D0(1.0f);
     }
-      seq->f10 = (D_001E461C * seq->f14) + seq->f10;
+      seq->f10 = (frame_time * seq->f14) + seq->f10;
       if (seq->f10 > D_001D31C8)
     {
       seq->state = 7;
@@ -556,12 +556,12 @@ void _func_000BD6E0(S_BD6E0 *seq)
       break;
 
     case 7:
-      seq->f14 = seq->f14 - (D_001E461C + D_001E461C);
+      seq->f14 = seq->f14 - (frame_time + frame_time);
       if (seq->f14 < float_1_0)
     {
       seq->f14 = 1.0f;
     }
-      seq->f10 = (D_001E461C * seq->f14) + seq->f10;
+      seq->f10 = (frame_time * seq->f14) + seq->f10;
       if (seq->f10 > D_001D31CC)
     {
       node_copy_front_matrix(D_00314BB8[D_00314C74 * 12][0x2c / 4], m);

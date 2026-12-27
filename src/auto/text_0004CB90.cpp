@@ -301,7 +301,7 @@ void chase_enemy_update(int object)
   int node_set_matrix(...);
   float *object_get_property(...);
   int func_000120B0(...);
-  extern undefined4 D_001E461C;
+  extern undefined4 frame_time;
   extern float float_1_0, D_001D4270, float_0_0, float_0_1, D_001D29DC;
   extern void (*D_002EAF80)(int *);
   extern int D_001D2AF8, D_001D5010, D_001D2910;
@@ -329,7 +329,7 @@ void chase_enemy_update(int object)
       anim_play(object + 100, 1, frames[0], frames[1], frames[2], 0x3e4ccccd);
       *enemy = CHASE_START_RUN;
     }
-    if ((*(float *)&enemy[CHASE_TIMER] = *(float *)&D_001E461C + *(float *)&enemy[CHASE_TIMER]) >= *(float *)&enemy[CHASE_IDLE_DELAY]) {
+    if ((*(float *)&enemy[CHASE_TIMER] = *(float *)&frame_time + *(float *)&enemy[CHASE_TIMER]) >= *(float *)&enemy[CHASE_IDLE_DELAY]) {
       frames = (uint *)enemy[CHASE_IDLE_FRAMES];
       anim_play(object + 100, 1, frames[0], frames[1], frames[2], 0x3e4ccccd);
       *enemy = CHASE_FIDGET;
@@ -343,7 +343,7 @@ void chase_enemy_update(int object)
   case CHASE_START_RUN:
     frames = (uint *)enemy[CHASE_RUN_FRAMES];
     anim_play(object + 100, 2, frames[0], frames[1], frames[2], 0x3e4ccccd);
-    func_00046F90(enemy[CHASE_MOVER], *(int *)enemy[CHASE_RUN_SPEED], D_001E461C, 0x44480000, 0x7f7fffff, 0);
+    func_00046F90(enemy[CHASE_MOVER], *(int *)enemy[CHASE_RUN_SPEED], frame_time, 0x44480000, 0x7f7fffff, 0);
     *enemy = CHASE_RUNNING;
     break;
   case CHASE_RUNNING:
@@ -353,7 +353,7 @@ void chase_enemy_update(int object)
     }
     if (func_000492F0(enemy[CHASE_MOVER], enemy + CHASE_POSITION, enemy + CHASE_HEADING) == 0) break;
     if (chase_enemy_can_reach_player(object, enemy) != 0) {
-      func_00046F90(enemy[CHASE_MOVER], *(int *)enemy[CHASE_RUN_SPEED], D_001E461C, 0x44480000, 0x3f000000, 0);
+      func_00046F90(enemy[CHASE_MOVER], *(int *)enemy[CHASE_RUN_SPEED], frame_time, 0x44480000, 0x3f000000, 0);
       frame = (uint)func_000A2310(object + 100);
       frames = (uint *)enemy[CHASE_RUN_FRAMES];
       if (frame < frames[0] || frame > frames[1]) {
@@ -368,7 +368,7 @@ void chase_enemy_update(int object)
     }
     break;
   case CHASE_START_WAIT:
-    func_00046F90(enemy[CHASE_MOVER], *(int *)enemy[CHASE_RUN_SPEED], D_001E461C, 0x44480000, 0x7f7fffff, 0);
+    func_00046F90(enemy[CHASE_MOVER], *(int *)enemy[CHASE_RUN_SPEED], frame_time, 0x44480000, 0x7f7fffff, 0);
     frame = (uint)func_000A2310(object + 100);
     frames = (uint *)enemy[CHASE_RUN_FRAMES];
     if (frame < frames[0] || frame > frames[1]) {
@@ -401,7 +401,7 @@ void chase_enemy_update(int object)
     break;
   case CHASE_VANISHING:
     if (*(float *)&enemy[CHASE_TIMER] > float_0_0) {
-      if ((*(float *)&enemy[CHASE_TIMER] = *(float *)&enemy[CHASE_TIMER] - *(float *)&D_001E461C) <= float_0_0) {
+      if ((*(float *)&enemy[CHASE_TIMER] = *(float *)&enemy[CHASE_TIMER] - *(float *)&frame_time) <= float_0_0) {
         func_0007A5C0(*(int *)(object + 0x2c), object);
         *(float *)&enemy[CHASE_TIMER] = -1.0f;
         object_activate(object);

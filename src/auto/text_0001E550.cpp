@@ -135,7 +135,7 @@ void _func_0012F120(float *); void _func_000475E0(float *, int *, int *, int, in
 /* The end frame 0xFFFF (play to the last frame); the target's analysis read the constant as an address. */
 extern char D_0000FFFF[];
 #define LAST_FRAME ((int)D_0000FFFF)
-extern char D_001D2CA0[]; extern int g_player; extern int D_0030809C; extern float D_001E461C;
+extern char D_001D2CA0[]; extern int g_player; extern int D_0030809C; extern float frame_time;
 float *_func_0009C7A0(int, void *, int); float _func_00011D40(int); void _func_00028B40(int); void _func_000120B0(int, float, int, int);
 extern void (*D_002EAF80)(void *); extern char D_001D28FC[]; extern float D_001D280C;
 struct Vec3_1E930 { float x, y, z; };
@@ -274,7 +274,7 @@ void func_0001EAC0(int p)
         _func_0007C3F0(4.0f, 0xff00ff00, p, s[0xa1]);
         break;
     case 5:
-        *(float *)&s[0xa0] += D_001E461C;
+        *(float *)&s[0xa0] += frame_time;
         if (*(float *)&s[0xa0] >= 4.0f) {
             s[0] = 6;
             goto draw;

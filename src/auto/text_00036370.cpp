@@ -6,7 +6,7 @@
 #include "movement_tilt.h"
 extern int _D_00313A68,_D_00307D08,_D_001E3A90,_D_003080FC,_D_00313B54;
 extern unsigned int frame_rate;
-extern float float_0_0,_D_001E461C,_D_001D39B4,_D_001D3B18,_D_002EE848,_D_001D3E00,_D_001D2B64,_D_002EE850,_D_001D3F90,_D_001D290C,_D_001D3B2C;
+extern float float_0_0,frame_time,_D_001D39B4,_D_001D3B18,_D_002EE848,_D_001D3E00,_D_001D2B64,_D_002EE850,_D_001D3F90,_D_001D290C,_D_001D3B2C;
 extern char _D_002EDDE8,_D_001D3FC4;
 float _func_000A2310(...);
 int vec3_sub(...),_func_0012ECA0(int*,float),vec3_add_to(...),anim_is_playing(...),anim_play(...),_func_0002E300(...),_func_0006D7A0(...);
@@ -133,7 +133,7 @@ void func_00036370(int object, int* state)
     memset(&work.query, 0, sizeof(work.query));
     work.query.extra = 0;
     work.query.type = 0x3a;
-    vec3_scale(work.query.displacement, state + 0x26, _D_001E461C);
+    vec3_scale(work.query.displacement, state + 0x26, frame_time);
     vec3_add_to(work.query.displacement, state + 0xe3);
     work.query.callback = _func_0002E300;
     _func_0006D7A0(object, work.current, &work.query);
@@ -189,7 +189,7 @@ void func_00036370(int object, int* state)
     MatrixStore(state + 4, work.current);
     if (work.query.flags & 0x20) {
         if (state[199] == 2)
-            *(float*)&work.previous[13] += _D_001E461C * 50.0f;
+            *(float*)&work.previous[13] += frame_time * 50.0f;
         MatrixStore(state + 4, work.previous);
         *(float*)(state + 0xd6) = saved.pitch;
         *(float*)(state + 0xd7) = saved.yaw;
@@ -411,13 +411,13 @@ void func_00036DC0(int object, int* state)
             int* params = (int*)landing->anim_params;
             anim_play(object + 100, 1, landing->end_frame, params[1], params[2], 0);
         }
-        landing->fall_speed -= _D_001D39B4 * _D_001E461C;
+        landing->fall_speed -= _D_001D39B4 * frame_time;
         if (landing->fall_speed < _D_001D3B18)
             *(int*)&landing->fall_speed = 0xc53b8000;
         prev_height = landing->height;
         memset(query, 0, sizeof(query));
         query[0] = 0x79;
-        *(float*)(query + 2) = _D_001E461C * landing->fall_speed;
+        *(float*)(query + 2) = frame_time * landing->fall_speed;
         *(float*)(query + 5) = _D_001D3E00 * _D_002EE848 + _D_001D2B64;
         *(float*)(query + 6) = _D_002EE850 * _D_001D3E00 + _D_001D2B64;
         query[80] = _D_001E3A90;
@@ -451,9 +451,9 @@ void func_00036DC0(int object, int* state)
         }
         {
             float delta = landing->height - prev_height;
-            if (landing->fall_speed < _D_001E461C * -40000.0f && delta > _D_001E461C * landing->fall_speed)
+            if (landing->fall_speed < frame_time * -40000.0f && delta > frame_time * landing->fall_speed)
                 landing->fall_speed = frame_rate * delta;
-            if (delta < _D_001E461C * -200.0f) {
+            if (delta < frame_time * -200.0f) {
                 landing->phase = 2;
                 _ReadWriteBarrier();
                 *(int*)(object + 0xf4) = landing->saved_pos[0];

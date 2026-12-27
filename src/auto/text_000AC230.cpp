@@ -243,7 +243,7 @@ void func_000AC9B0(void) {
 // caught and records them as hit.
 void door_update_all()
 {
-    extern float door_open_progress[4], door_check_timer, D_001E461C, g_game_time, door_settle_time, D_00307DF4;
+    extern float door_open_progress[4], door_check_timer, frame_time, g_game_time, door_settle_time, D_00307DF4;
     extern DoorObject *door_objects[4];
     extern int *D_003138B8[4], *D_003138D0[4];
     extern char door_sfx_played[4];
@@ -272,7 +272,7 @@ void door_update_all()
             DoorMatrix door_mtx, spin;
 
             door_open_progress[i] += 0.04f;
-            door_check_timer += D_001E461C;
+            door_check_timer += frame_time;
             if (door_open_progress[i] > 1.0f) {
                 door_settle_time = g_game_time + 1.0f;
                 door_open_progress[i] = 1.0f;
