@@ -319,7 +319,10 @@ int _func_00146A77(void) {
 }
 #pragma optimize("", on)
 extern "C" char D_0000FFFF;
-void func_00146A8B(unsigned short *px, const unsigned short *py)
+/* Software multiply of two 80-bit extended-precision (x87) reals: *a = *a * *b,
+   with the 64-bit mantissa rounded. A product too big for the format becomes
+   a signed infinity. */
+void _func_00146A8B(unsigned short *a, const unsigned short *b)
 {
   int func_00146348(unsigned int, unsigned int, unsigned int *);
   void func_001463C7(void *);
@@ -327,101 +330,101 @@ void func_00146A8B(unsigned short *px, const unsigned short *py)
   extern int _D_0000FFFF;
   int i;
   int j;
-  int poffs, qoffs, roffs;
+  int apart, bpart, mpart;
   int sticky = 0;
-  unsigned char man[12];
-  unsigned short xe, ye, sign, s;
+  unsigned char mant[12];
+  unsigned short xe, ye, sign, exp;
 
-  *(unsigned int *)&man[0] = 0;
-  *(unsigned int *)&man[4] = 0;
-  *(unsigned int *)&man[8] = 0;
-  sign = (py[5] ^ px[5]) & 0x8000;
-  xe = px[5] & 0x7fff;
-  ye = py[5] & 0x7fff;
-  s = ye + xe;
-  if (xe >= 0x7fff || ye >= 0x7fff || s > 0xbffd) goto overflow;
-  if (s <= 0x3fbf) {
-    ((unsigned int *)px)[2] = 0;
-    ((unsigned int *)px)[1] = 0;
-    ((unsigned int *)px)[0] = 0;
+  *(unsigned int *)&mant[0] = 0;
+  *(unsigned int *)&mant[4] = 0;
+  *(unsigned int *)&mant[8] = 0;
+  sign = (b[5] ^ a[5]) & 0x8000;
+  xe = a[5] & 0x7fff;
+  ye = b[5] & 0x7fff;
+  exp = ye + xe;
+  if (xe >= 0x7fff || ye >= 0x7fff || exp > 0xbffd) goto overflow;
+  if (exp <= 0x3fbf) {
+    ((unsigned int *)a)[2] = 0;
+    ((unsigned int *)a)[1] = 0;
+    ((unsigned int *)a)[0] = 0;
     return;
   }
   if (xe == 0) {
-    s++;
-    if ((((unsigned int *)px)[2] & 0x7fffffff) == 0 && ((unsigned int *)px)[1] == 0 && ((unsigned int *)px)[0] == 0) {
-      px[5] = 0;
+    exp++;
+    if ((((unsigned int *)a)[2] & 0x7fffffff) == 0 && ((unsigned int *)a)[1] == 0 && ((unsigned int *)a)[0] == 0) {
+      a[5] = 0;
       return;
     }
   }
   if (ye == 0) {
-    s++;
-    if ((((const unsigned int *)py)[2] & 0x7fffffff) == 0 && ((const unsigned int *)py)[1] == 0 && ((const unsigned int *)py)[0] == 0) {
-      ((unsigned int *)px)[2] = 0;
-      ((unsigned int *)px)[1] = 0;
-      ((unsigned int *)px)[0] = 0;
+    exp++;
+    if ((((const unsigned int *)b)[2] & 0x7fffffff) == 0 && ((const unsigned int *)b)[1] == 0 && ((const unsigned int *)b)[0] == 0) {
+      ((unsigned int *)a)[2] = 0;
+      ((unsigned int *)a)[1] = 0;
+      ((unsigned int *)a)[0] = 0;
       return;
     }
   }
-  roffs = 0;
+  mpart = 0;
   for (i = 0; i < 5; i++) {
-    poffs = i << 1;
-    qoffs = 8;
+    apart = i << 1;
+    bpart = 8;
     for (j = 5 - i; j > 0; j--) {
       unsigned int prod;
-      prod = *(const unsigned short *)((const char *)py + qoffs);
-      prod *= *(unsigned short *)((char *)px + poffs);
-      if (func_00146348(*(unsigned int *)&man[roffs], prod, (unsigned int *)&man[roffs]))
-        (*(unsigned short *)&man[roffs + 4])++;
-      poffs += 2;
-      qoffs -= 2;
+      prod = *(const unsigned short *)((const char *)b + bpart);
+      prod *= *(unsigned short *)((char *)a + apart);
+      if (func_00146348(*(unsigned int *)&mant[mpart], prod, (unsigned int *)&mant[mpart]))
+        (*(unsigned short *)&mant[mpart + 4])++;
+      apart += 2;
+      bpart -= 2;
     }
-    roffs += 2;
+    mpart += 2;
   }
-  s += 0xc002;
-  while ((short)s > 0 && !(man[11] & 0x80)) {
-    func_001463C7(man);
-    *(int *)&s += (int)&D_0000FFFF;
+  exp += 0xc002;
+  while ((short)exp > 0 && !(mant[11] & 0x80)) {
+    func_001463C7(mant);
+    *(int *)&exp += (int)&D_0000FFFF;
   }
-  if ((short)s <= 0) {
-    *(int *)&s += (int)&_D_0000FFFF;
-    if ((short)s < 0) {
-      int n = (unsigned short)-(short)s;
-      s += n;
+  if ((short)exp <= 0) {
+    *(int *)&exp += (int)&_D_0000FFFF;
+    if ((short)exp < 0) {
+      int n = (unsigned short)-(short)exp;
+      exp += n;
       do {
-        if (man[0] & 1) sticky++;
-        func_001463F5(man);
+        if (mant[0] & 1) sticky++;
+        func_001463F5(mant);
       } while (--n);
-      if (sticky) man[0] |= 1;
+      if (sticky) mant[0] |= 1;
     }
   }
-  if (*(unsigned short *)man > 0x8000 || (*(unsigned int *)man & 0x1ffff) == 0x18000) {
-    if (*(unsigned int *)&man[2] == 0xffffffff) {
-      *(unsigned int *)&man[2] = 0;
-      if (*(unsigned int *)&man[6] == 0xffffffff) {
-        *(unsigned int *)&man[6] = 0;
-        if (*(unsigned short *)&man[10] == 0xffff) {
-          *(unsigned short *)&man[10] = 0x8000;
-          s++;
+  if (*(unsigned short *)mant > 0x8000 || (*(unsigned int *)mant & 0x1ffff) == 0x18000) {
+    if (*(unsigned int *)&mant[2] == 0xffffffff) {
+      *(unsigned int *)&mant[2] = 0;
+      if (*(unsigned int *)&mant[6] == 0xffffffff) {
+        *(unsigned int *)&mant[6] = 0;
+        if (*(unsigned short *)&mant[10] == 0xffff) {
+          *(unsigned short *)&mant[10] = 0x8000;
+          exp++;
         } else {
-          (*(unsigned short *)&man[10])++;
+          (*(unsigned short *)&mant[10])++;
         }
       } else {
-        (*(unsigned int *)&man[6])++;
+        (*(unsigned int *)&mant[6])++;
       }
     } else {
-      (*(unsigned int *)&man[2])++;
+      (*(unsigned int *)&mant[2])++;
     }
   }
-  if (s >= 0x7fff) goto overflow;
-  px[0] = *(unsigned short *)&man[2];
-  *(unsigned int *)&px[1] = *(unsigned int *)&man[4];
-  *(unsigned int *)&px[3] = *(unsigned int *)&man[8];
-  px[5] = s | sign;
+  if (exp >= 0x7fff) goto overflow;
+  a[0] = *(unsigned short *)&mant[2];
+  *(unsigned int *)&a[1] = *(unsigned int *)&mant[4];
+  *(unsigned int *)&a[3] = *(unsigned int *)&mant[8];
+  a[5] = exp | sign;
   return;
 overflow:
-  ((unsigned int *)px)[2] = sign ? 0xffff8000 : 0x7fff8000;
-  ((unsigned int *)px)[1] = 0;
-  ((unsigned int *)px)[0] = 0;
+  ((unsigned int *)a)[2] = sign ? 0xffff8000 : 0x7fff8000;
+  ((unsigned int *)a)[1] = 0;
+  ((unsigned int *)a)[0] = 0;
 }
 
 extern void func_00146A8B(unsigned short *, const unsigned short *);
