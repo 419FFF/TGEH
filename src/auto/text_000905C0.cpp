@@ -4,53 +4,56 @@
 #include <string.h>
 static int D_0030414C;
 
-void func_000905C0(int param_1, int param_2)
+// Places an effect emitter's spawn point above the source object and sets the particle
+// start colours and velocities for its current mode. When all of the emitter's slots
+// are idle, the source's sound/effect entry is stopped instead.
+void func_000905C0(int emitter, int source)
 {
   extern float float_0_1, D_001D28C0, D_001D29D8, D_001D2C00, D_001D27EC, float_1_0;
   extern int D_003080F4, D_0030809C, D_00304154;
   int func_000F8F40(...); int func_00110420(...); int func_00110480(...); int func_00110060(...);
   float func_00131760(void);
   __declspec(align(16)) float local[16];
-  if (*(int *)(param_1 + 0x4c) == 0) {
-    unsigned int n = *(unsigned int *)(param_1 + 0x15c);
+  if (*(int *)(emitter + 0x4c) == 0) {
+    unsigned int n = *(unsigned int *)(emitter + 0x15c);
     unsigned int i;
     for (i = 0; i < n; i++) {
-      if (*(float *)(*(int *)(param_1 + 0x160) + i * 0x58 + 0x20) != 0.0f)
+      if (*(float *)(*(int *)(emitter + 0x160) + i * 0x58 + 0x20) != 0.0f)
         break;
     }
     if (i == n) {
-      int r = func_000F8F40(param_2);
+      int r = func_000F8F40(source);
       func_00110420(*(int *)(r + 0xe0), D_0030414C);
       func_00110480(D_0030809C, D_0030414C, 8);
       return;
     }
   }
   func_00110060(*(int *)(D_00304154 + 0x2c), local);
-  (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 4))[0] = local[12];
-  (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 4))[1] = local[13] + 10.0f;
-  (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 4))[2] = local[14];
+  (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 4))[0] = local[12];
+  (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 4))[1] = local[13] + 10.0f;
+  (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 4))[2] = local[14];
   switch (D_003080F4) {
   case 1: {
     double v = func_00131760() * float_0_1;
-    float *dest = *(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 0x14);
+    float *dest = *(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14);
     *dest = (float)(v + D_001D2C00);
-    (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 0x14))[1] = 1.0f;
-    (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 0x14))[2] = func_00131760() * float_0_1 + D_001D28C0;
-    (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 0x14))[3] = (func_00131760() + float_1_0) * float_0_1;
+    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[1] = 1.0f;
+    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[2] = func_00131760() * float_0_1 + D_001D28C0;
+    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[3] = (func_00131760() + float_1_0) * float_0_1;
     break;
   }
   case 2:
   case 10:
-    (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 0x14))[0] = 1.0f;
-    (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 0x14))[1] = func_00131760() * float_0_1 + D_001D29D8;
-    (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 0x14))[2] = func_00131760() * float_0_1 + D_001D27EC;
-    (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 0x14))[3] = func_00131760() * D_001D2C00 + float_0_1;
+    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[0] = 1.0f;
+    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[1] = func_00131760() * float_0_1 + D_001D29D8;
+    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[2] = func_00131760() * float_0_1 + D_001D27EC;
+    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[3] = func_00131760() * D_001D2C00 + float_0_1;
     break;
   default:
-    (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 0x14))[0] = func_00131760() * D_001D2C00 + D_001D27EC;
-    (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 0x14))[1] = func_00131760() * D_001D2C00 + D_001D27EC;
-    (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 0x14))[2] = func_00131760() * D_001D2C00 + D_001D27EC;
-    (*(float **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 0x14))[3] = func_00131760() * D_001D2C00 + float_0_1;
+    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[0] = func_00131760() * D_001D2C00 + D_001D27EC;
+    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[1] = func_00131760() * D_001D2C00 + D_001D27EC;
+    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[2] = func_00131760() * D_001D2C00 + D_001D27EC;
+    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[3] = func_00131760() * D_001D2C00 + float_0_1;
     break;
   }
 }
