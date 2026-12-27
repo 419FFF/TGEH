@@ -410,11 +410,11 @@
             if (!(step * (5.0f / 3.0f) >= D_00311674)) color[3] = 0.5f;
             hud_vertex(0, 0, D_001E4654, color);
             float angle = step * 6.0f * D_001D2A10;
-            float x = func_00131230(angle);
+            float x = Sin(angle);
             float y = func_00131250(angle);
             hud_vertex(x * 20.0f, y * 20.0f, D_001E4654, color);
             angle = (float)(i+1) * 6.0f * D_001D2A10;
-            x = func_00131230(angle);
+            x = Sin(angle);
             y = func_00131250(angle);
             hud_vertex(x * 20.0f, y * 20.0f, D_001E4654, color);
         }

@@ -418,7 +418,7 @@ void _func_0012B750(char *o)
 {
   extern float _D_001DF724;
   extern float _D_001D557C;
-  extern float _func_00131230(float);
+  extern float Sin(float);
   extern float _func_00131210(float);
   int v;
   double x;
@@ -427,7 +427,7 @@ void _func_0012B750(char *o)
   {
     case 0:
       x = *((signed char *) (o + 0x81));
-      v = (int) ((double) _func_00131210((float) (((double) _func_00131230((float) (x * _D_001DF724))) * _D_001D557C)));
+      v = (int) ((double) _func_00131210((float) (((double) Sin((float) (x * _D_001DF724))) * _D_001D557C)));
       break;
     case 1:
       r <<= 3;
@@ -453,11 +453,11 @@ void _func_0012B750(char *o)
 void func_0012B800(int param_1, int param_2)
 {
   extern float D_001DF728, D_001D54D4;
-  float func_00131230(float);
+  float Sin(float);
   int v;
   switch (*(unsigned char *)(param_2 + 0x12a)) {
   case 0:
-    v = (int)((double)func_00131230((float)((double)*(int *)(param_1 + 0x58) * D_001DF728)) * D_001D54D4);
+    v = (int)((double)Sin((float)((double)*(int *)(param_1 + 0x58) * D_001DF728)) * D_001D54D4);
     break;
   case 1:
     v = *(int *)(param_1 + 0x58) < 0x80 ? 0x40 : -0x40;
@@ -486,7 +486,7 @@ void _func_0012B930(char *o)
 {
   extern float _D_001DF724;
   extern float _D_001D557C;
-  extern float _func_00131230(float);
+  extern float Sin(float);
   extern float _func_00131210(float);
   unsigned char r;
   double x;
@@ -522,7 +522,7 @@ void _func_0012B930(char *o)
     case 3:
       x = *((signed char *) (o + 0x81));
       sine:
-    *((int *) (o + 0x14)) = (int) ((double) _func_00131210((float) (((double) _func_00131230((float) (x * _D_001DF724))) * _D_001D557C)));
+    *((int *) (o + 0x14)) = (int) ((double) _func_00131210((float) (((double) Sin((float) (x * _D_001DF724))) * _D_001D557C)));
 
       break;
 
@@ -674,6 +674,6 @@ void func_0012BCF0(int param_1)
 }
 extern float _D_001DF724;
 extern float _D_001D557C;
-float _func_00131230(float);
+float Sin(float);
 float _func_00131210(float);
 int __ftol2(void);

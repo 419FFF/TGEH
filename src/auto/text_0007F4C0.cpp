@@ -74,7 +74,7 @@ void Burst_Spawn(float size, float *pos)
   extern unsigned int D_001E4618;
   extern char *D_00307DF8;
   float func_00131250(float);
-  float func_00131230(float);
+  float Sin(float);
   float func_00131760(void);
   void func_00110420(BurstObject *, int);
   void func_00110480(int, BurstObject *, int);
@@ -105,9 +105,9 @@ void Burst_Spawn(float size, float *pos)
       float t = (float)i * 0.0625f;
       float theta = t * 6.2831802f;
       float phi = t * 3.1415901f;
-      float x = func_00131250(phi) * func_00131230(theta) * radius;
+      float x = func_00131250(phi) * Sin(theta) * radius;
       float z = func_00131250(phi) * func_00131250(theta) * radius;
-      float y = func_00131230(phi) * radius;
+      float y = Sin(phi) * radius;
       sprite_a->x = pos[0];
       sprite_a->y = pos[1];
       sprite_a->z = pos[2];

@@ -17,7 +17,7 @@ void func_00082930(int *p, int *q)
   extern float float_0_1, D_001D27AC, D_001D29D8, D_001D2C00, D_001D2A2C;
   extern float float_1_0, D_001D2A14, D_001D31C8, D_001D3F88;
   float func_00131760(...);
-  float func_00131230(float);
+  float Sin(float);
   float func_00131250(float);
   int func_0011CF30(...);
   struct Point { float x, y, z; };
@@ -39,7 +39,7 @@ void func_00082930(int *p, int *q)
       angle = (float)k * D_001D27AC * float_0_1;
       speed = (func_00131760() * D_001D29D8 + D_001D2C00) * D_001D31C8;
       Point *&points = particles->points;
-      points[i].x = func_00131230(angle) * speed;
+      points[i].x = Sin(angle) * speed;
       points[i].y = (func_00131760() + float_1_0) * 2.0f;
       points[i].z = func_00131250(angle) * speed;
       k++;
@@ -57,7 +57,7 @@ void func_00082930(int *p, int *q)
   for (i = 0; i < 20; i++) {
     angle = (float)k * D_001D27AC * float_0_1;
     speed = (func_00131760() * D_001D29D8 + D_001D2C00) * D_001D2A2C;
-    points[i].x = func_00131230(angle) * speed;
+    points[i].x = Sin(angle) * speed;
     points[i].y = func_00131760() + float_1_0;
     points[i].z = func_00131250(angle) * speed;
     k++;

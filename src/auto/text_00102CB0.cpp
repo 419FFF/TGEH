@@ -6,7 +6,7 @@ struct V3_00102870 { int x, y, z; };
 struct F_00102A80 { unsigned short a:4, b:1, c:1; };
 struct G_00102F50 { unsigned char a:4, b:1, c:1; };
 
-float func_00131230(float);
+float Sin(float);
 
 /* Bit 5 of an object's flags at +0x32. */
 static inline bool is_flag5_set(char *p)

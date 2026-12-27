@@ -343,7 +343,7 @@ void func_000862D0(void)
   extern float D_001E3F94, g_time, D_002FDDC4, D_002FDDC8, D_002FDDD0, D_002FDDD4;
   extern int D_002FDDCC;
   int func_001313C0(float);
-  float func_00131230(float);
+  float Sin(float);
   float func_00131250(float);
   float dt;
   float a;
@@ -364,7 +364,7 @@ void func_000862D0(void)
     D_002FDDC8 -= 1.0f;
   }
   a = D_002FDDC8;
-  D_002FDDD0 = func_00131230(D_002FDDC8 * 6.2831855f) * 0.5f;
+  D_002FDDD0 = Sin(D_002FDDC8 * 6.2831855f) * 0.5f;
   D_002FDDD4 = func_00131250(a * 6.2831855f) * 0.5f;
 }
 

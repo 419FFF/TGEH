@@ -429,12 +429,12 @@ void func_00027600(int a0)
 }
 
 extern float float_1_0,D_001D37B4,D_001D2A28,D_001D37B0,D_001D37AC,D_001D2B64;
-extern float func_00131230(int);
+extern float Sin(int);
 void func_00027620(int a, float *p)
 {
   if (*(char *)(a + 0x124))
   {
-    float t = func_00131230(*(int *)(a + 0x11c));
+    float t = Sin(*(int *)(a + 0x11c));
     struct Vec3 { float x; volatile float y, z; Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
     Vec3 s((1.0f - t) * 0.1f + 0.9f, t * 0.1f + 1.0f, (1.0f - t) * 0.1f + 0.9f);
     p[0] *= s.x;

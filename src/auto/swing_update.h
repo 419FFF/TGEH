@@ -41,7 +41,7 @@
     void func_00068DA0(SwingMtx *, SwingVec4 *, SwingVec *);
     void func_0012F250(SwingMtx *, SwingMtx *, SwingMtx *);
     float func_00131220(float);
-    float func_00131230(float);
+    float Sin(float);
     bool func_00011D20(SwingObject *);
     bool func_00012360(SwingObject *, SwingVec *, int, SwingMtx *, int);
     bool func_00012120(SwingObject *, SwingVec *, SwingVec *, SwingMtx *, int);
@@ -281,10 +281,10 @@
                 self->wobble = 0.0f;
             if (self->wobbleSide) {
                 D_002ED404 += D_001E461C;
-                func_0012FE20(&world, func_00131230(func_00131220(self->wobbleRate * object->size.y) * D_002ED404) * self->wobble + self->wobbleX, 0.0f, 0.0f);
+                func_0012FE20(&world, Sin(func_00131220(self->wobbleRate * object->size.y) * D_002ED404) * self->wobble + self->wobbleX, 0.0f, 0.0f);
             } else {
                 D_002ED400 += D_001E461C;
-                func_0012FE20(&world, 0.0f, -self->yaw, func_00131230(func_00131220(self->wobbleRate * object->size.y) * D_002ED400) * self->wobble + self->wobbleZ);
+                func_0012FE20(&world, 0.0f, -self->yaw, Sin(func_00131220(self->wobbleRate * object->size.y) * D_002ED400) * self->wobble + self->wobbleZ);
             }
             break;
         case 0:
@@ -293,10 +293,10 @@
                 self->wobble = self->wobbleMax;
             if (self->wobbleSide) {
                 D_002ED3FC += D_001E461C;
-                func_0012FE20(&world, func_00131230(func_00131220(self->wobbleRate * object->size.y) * D_002ED3FC) * self->wobble + self->wobbleX, 0.0f, 0.0f);
+                func_0012FE20(&world, Sin(func_00131220(self->wobbleRate * object->size.y) * D_002ED3FC) * self->wobble + self->wobbleX, 0.0f, 0.0f);
             } else {
                 D_002ED3F8 += D_001E461C;
-                func_0012FE20(&world, 0.0f, 0.0f, func_00131230(func_00131220(self->wobbleRate * object->size.y) * D_002ED3F8) * self->wobble + self->wobbleZ);
+                func_0012FE20(&world, 0.0f, 0.0f, Sin(func_00131220(self->wobbleRate * object->size.y) * D_002ED3F8) * self->wobble + self->wobbleZ);
             }
             break;
         }

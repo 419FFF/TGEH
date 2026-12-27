@@ -112,7 +112,7 @@ void func_00061130(void)
   int func_00110000(...);
   int func_0012ECA0(void *, float);
   int spline_eval(int, float, void *, int);
-  float func_00131230(float);
+  float Sin(float);
   char func_000B56A0(void);
   int obj_mtx;
   float blend;
@@ -152,7 +152,7 @@ void func_00061130(void)
     float frac = (g_game_time - D_002EF010) / D_002EF014;
     if (frac > 1.0f)
       frac = 1.0f;
-    float ease = func_00131230(frac * 1.5707964f - 1.5707964f);
+    float ease = Sin(frac * 1.5707964f - 1.5707964f);
     blend = 1.0f - ease * ease;
     func_0012ECA0(&eye, 1.0f - blend);
     func_0012ECA0(&look_at, blend);

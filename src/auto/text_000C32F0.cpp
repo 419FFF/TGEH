@@ -10,7 +10,7 @@ void func_000C32F0(void) {
     extern char D_00316178;
     extern float D_003160B0, D_003160AC, D_003160A8, D_00316118[], D_003160B8[];
     extern int D_0031609C;
-    float func_00131230(float);
+    float Sin(float);
     float func_00131250(float);
     float func_00131760(void);
     int func_0011BDD0(int, int);
@@ -36,7 +36,7 @@ void func_000C32F0(void) {
         float angle = 0.0f;
         for (i = 0; i < 24; i++) {
             angle += 0.261799388f;
-            D_00316118[i] = func_00131230(angle) * 170.0f;
+            D_00316118[i] = Sin(angle) * 170.0f;
             D_003160B8[i] = func_00131250(angle) * 170.0f;
         }
         D_00316178 = 1;

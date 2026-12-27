@@ -150,7 +150,7 @@ void func_0007CF70(void) { extern int g_player; extern float D_001D2888; extern 
 static void func_0007CFE0(const void *obj, int flag, float scale, float color)
 {
   extern float g_vertex_x, g_vertex_y, g_vertex_z;
-  float func_00131230(float);
+  float Sin(float);
   float func_00131250(float);
   int flush_vertex(void);
   int draw_quad(const void *);
@@ -161,9 +161,9 @@ static void func_0007CFE0(const void *obj, int flag, float scale, float color)
   for (i = 0; i < 20; i++) {
     a = (float)i * 0.314159006f;
     b = i == 19 ? 0.0f : (float)(i + 1) * 0.314159006f;
-    p0.x = func_00131230(a) * scale;
+    p0.x = Sin(a) * scale;
     p0.y = func_00131250(a) * scale;
-    p1.x = func_00131230(b) * scale;
+    p1.x = Sin(b) * scale;
     p1.y = func_00131250(b) * scale;
     flush_vertex();
     g_vertex_x = 0.0f; g_vertex_y = 0.0f; g_vertex_z = color;

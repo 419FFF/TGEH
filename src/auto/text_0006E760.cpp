@@ -360,7 +360,7 @@ void func_0006F410(void)
   extern float D_002FA048;
   extern float D_002FA04C;
   extern float D_002FA028[8];
-  float func_00131230(float);
+  float Sin(float);
   unsigned int i;
   if (D_001E3CD0)
   {
@@ -382,7 +382,7 @@ void func_0006F410(void)
   }
   for (i = 0; i < 8; i++)
   {
-    D_002FA028[i] = func_00131230(i * 0.785398185f + D_002FA04C) * 0.2f;
+    D_002FA028[i] = Sin(i * 0.785398185f + D_002FA04C) * 0.2f;
   }
 }
 

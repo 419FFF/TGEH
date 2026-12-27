@@ -16,7 +16,7 @@ extern unsigned char D_0031151C, D_00315C90;
 extern int D_003159A0, D_00314FBC, D_00307D08, D_00313B34, D_00313AD0, D_00316030, D_00316034, D_00316038, D_0031603C, D_00316040, D_00316044, D_00314FE8;
 extern char D_00315C80;
 float func_00131250(float);
-float func_00131230(float);
+float Sin(float);
 float func_00131610(float, float);
 void func_001100D0(int, float *);
 void func_00022780(float *, void *, float *, float);
@@ -59,11 +59,11 @@ void stargate_animate(void)
     u = t * 6.2831855f;
     D_00314FEC = (func_00131250(u) + D_001D31D0) * 0.125f;
     D_00314FF0 = (func_00131250(u) + D_001D31D0) * 0.125f;
-    D_00314FB4 = func_00131230(t * 25.132742f) * (1.0f - t) * D_001D2BB4 + D_00314FC4;
+    D_00314FB4 = Sin(t * 25.132742f) * (1.0f - t) * D_001D2BB4 + D_00314FC4;
     D_00314FB8 = D_00314FC8 - (1.0f - func_00131250(u)) * float_0_1;
-    D_00314F9C = func_00131230(u) * D_00315FA4 * D_001D28C0;
+    D_00314F9C = Sin(u) * D_00315FA4 * D_001D28C0;
     D_00314FA0 = D_00315FA4 * t * 6.2831855f;
-    D_00314FA4 = func_00131230(u) * D_00315FA4 * D_001D28C0;
+    D_00314FA4 = Sin(u) * D_00315FA4 * D_001D28C0;
     goto draw;
   }
   D_00314FEC = 1.0f;

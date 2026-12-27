@@ -130,7 +130,7 @@ void func_0004CE20(int p)
 
 void _func_0004CF70(int p) { extern float _func_00131760(void); float v=_func_00131760(); *(float*)(p+0x110)=v; int q=*(int*)(p+0x2c); *(unsigned char*)(q+0x20)&=0xfb; }
 
-void _func_0004CF90(int p) { extern void _func_001100A0(int,void*); extern void _func_0012F120(void*); extern float _func_00131230(float); extern void _func_001105E0(int,void*,int); int *obj; __declspec(align(16)) float m[16]; float x=*(float*)(p+0x110)+0.001f; *(float*)(p+0x110)=x; if(x>1.0f) *(float*)(p+0x110)=x-1.0f; _func_001100A0(*(int*)(p+0x2c),&obj); _func_0012F120(m); m[0]=1.0f; m[5]=_func_00131230(*(float*)(p+0x110)*6.28318024f)*0.5f+1.0f; m[10]=1.0f; m[12]=*(float*)((char*)obj+0x30); m[13]=*(float*)((char*)obj+0x34); m[14]=*(float*)((char*)obj+0x38); _func_001105E0(*(int*)(p+0x2c),m,0); }
+void _func_0004CF90(int p) { extern void _func_001100A0(int,void*); extern void _func_0012F120(void*); extern float Sin(float); extern void _func_001105E0(int,void*,int); int *obj; __declspec(align(16)) float m[16]; float x=*(float*)(p+0x110)+0.001f; *(float*)(p+0x110)=x; if(x>1.0f) *(float*)(p+0x110)=x-1.0f; _func_001100A0(*(int*)(p+0x2c),&obj); _func_0012F120(m); m[0]=1.0f; m[5]=Sin(*(float*)(p+0x110)*6.28318024f)*0.5f+1.0f; m[10]=1.0f; m[12]=*(float*)((char*)obj+0x30); m[13]=*(float*)((char*)obj+0x34); m[14]=*(float*)((char*)obj+0x38); _func_001105E0(*(int*)(p+0x2c),m,0); }
 
 void func_0004D050(int param_1)
 {

@@ -24,7 +24,7 @@ void func_000B7190(void)
   int func_00110060(...);
   int find_object_by_name(...);
   float func_00131610(float, float);
-  float func_00131230(float);
+  float Sin(float);
   float func_00131250(float);
   int func_00130620(...);
   CameraMatrix player;
@@ -49,7 +49,7 @@ void func_000B7190(void)
   dx = target.m[12] - player.m[12];
   dz = target.m[14] - player.m[14];
   D_00314120 = func_00131610(dx, dz);
-  c = func_00131230(D_00314120);
+  c = Sin(D_00314120);
   s = func_00131250(D_00314120);
   eye.x += D_001E4754 * c;
   eye.z += D_001E4754 * s;
@@ -86,7 +86,7 @@ void func_000B7340(void)
   int func_0013E469(...);
   int func_0009CBE0(...);
   float func_00131760(void);
-  float func_00131230(float);
+  float Sin(float);
   float func_00131250(float);
   int func_001105E0(...);
   int func_00110000(...);
@@ -110,7 +110,7 @@ void func_000B7340(void)
     fVar1 = func_00131760() * D_001D27FC + D_001D3418;
     ang = func_00131760() * D_001D2868;
     h = func_00131760() * D_001D42A0 + D_001D27F8;
-    m1[12] = func_00131230(ang) * fVar1 + m2[12];
+    m1[12] = Sin(ang) * fVar1 + m2[12];
     m1[14] = func_00131250(ang) * fVar1 + m2[14];
     m1[13] = m2[13] + h;
     func_001105E0(*puVar5, m1, 0);

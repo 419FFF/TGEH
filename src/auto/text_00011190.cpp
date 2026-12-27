@@ -43,6 +43,6 @@ template<int N> static __forceinline float Slide(float v) { Barriers<N>::Put(); 
 int func_00011190(float dt, float drawTime)
 {
 #define SLIDE_WINDOW Barriers<10>::Put(); Barriers<10>::Put();
-#define MOVE_ICONS D_002EAF64->y = D_002EAE6C; D_002EAF68->y = D_002EAE6C; D_002EAF6C->y = D_002EAE6C; D_002EAF70->y = D_002EAE6C; Barriers<14>::Put(); Barriers<12>::Put(); D_002EAE8C = func_00131230(D_002EAE9C + 3.4906557f) * (1.0f - D_002EAEA8) * 100.0f + 1000.0f;
+#define MOVE_ICONS D_002EAF64->y = D_002EAE6C; D_002EAF68->y = D_002EAE6C; D_002EAF6C->y = D_002EAE6C; D_002EAF70->y = D_002EAE6C; Barriers<14>::Put(); Barriers<12>::Put(); D_002EAE8C = Sin(D_002EAE9C + 3.4906557f) * (1.0f - D_002EAEA8) * 100.0f + 1000.0f;
 #include "icons_body.h"
 }

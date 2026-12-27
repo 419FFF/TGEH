@@ -31,7 +31,7 @@ static __forceinline bool launch_when_close(void)
   extern int D_00323E8C, D_00323E88, D_00323EAC;
   void func_00110060(int, float *);
   float func_00131250(float);
-  float func_00131230(float);
+  float Sin(float);
   __declspec(align(16)) float m[16];
   float n[16];
   float d, speed;
@@ -45,7 +45,7 @@ static __forceinline bool launch_when_close(void)
     speed = random_from(5000.0f, 2500.0f);
     D_00323E94 = func_00131250(d) * speed;
     speed = random_from(2000.0f, 1000.0f);
-    D_00323E98 = func_00131230(d) * speed;
+    D_00323E98 = Sin(d) * speed;
     return true;
   }
   return false;
@@ -58,7 +58,7 @@ static __declspec(noinline) void func_000E9970(Mover *s)
   extern int D_00323E8C, D_00323E88, D_00323EAC;
   void func_00110060(int, float *);
   float func_00131250(float);
-  float func_00131230(float);
+  float Sin(float);
   __declspec(align(16)) float m[16];
   float n[16];
   float d, speed;
@@ -79,7 +79,7 @@ static __declspec(noinline) void func_000E9970(Mover *s)
         speed = random_from(5000.0f, 2500.0f);
         D_00323E94 = func_00131250(d) * speed;
         speed = random_from(2000.0f, 1000.0f);
-        D_00323E98 = func_00131230(d) * speed;
+        D_00323E98 = Sin(d) * speed;
       }
       s->state = 4;
     }

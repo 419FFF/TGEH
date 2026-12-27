@@ -55,8 +55,8 @@ void _func_00095B30(int p) {
 }
 #pragma optimize("", on)
 void func_00095C80(void) {
-    int func_00131230(...);
-    func_00131230();
+    int Sin(...);
+    Sin();
 }
 
 static int *D_00307C0C;

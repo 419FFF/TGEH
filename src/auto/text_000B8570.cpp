@@ -11,7 +11,7 @@ static __forceinline void PlaceAtEntity_B8570(int obj, char *ent)
   void vec3_sub(float *, char *, char *);
   void vec3_rotate(float *, char *);
   void vec3_add_to(float *, char *);
-  float func_00131230(float);
+  float Sin(float);
   float func_00131250(float);
   void func_0012F120(float *);
   void func_0012FCF0(float *, float);
@@ -27,7 +27,7 @@ static __forceinline void PlaceAtEntity_B8570(int obj, char *ent)
   *(int *)&pos[0] = *(int *)&vec[0];
   *(int *)&pos[1] = *(int *)&vec[1];
   *(int *)&pos[2] = *(int *)&vec[2];
-  pos[0] += func_00131230(*(float *)(ent + 0x134)) * D_001D8FAC;
+  pos[0] += Sin(*(float *)(ent + 0x134)) * D_001D8FAC;
   pos[2] += func_00131250(*(float *)(ent + 0x134)) * D_001D8FAC;
   func_0012F120(mat);
   ang = *(float *)(ent + 0x134);
@@ -80,7 +80,7 @@ void func_000B8570(void)
   void vec3_sub(float *, char *, char *);
   void vec3_rotate(float *, char *);
   void vec3_add_to(float *, char *);
-  float func_00131230(float);
+  float Sin(float);
   float func_00131250(float);
   void func_0012F120(float *);
   void func_0012FCF0(float *, float);
@@ -125,7 +125,7 @@ void func_000B8570(void)
           pos[0] = vec[0];
           pos[1] = vec[1];
           pos[2] = vec[2];
-          pos[0] += func_00131230(*(float *)(ent + 0x134)) * D_001D8FAC;
+          pos[0] += Sin(*(float *)(ent + 0x134)) * D_001D8FAC;
           pos[2] += func_00131250(*(float *)(ent + 0x134)) * D_001D8FAC;
           func_0012F120(mat);
           ang = *(float *)(ent + 0x134);

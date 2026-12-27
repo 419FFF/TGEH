@@ -12,7 +12,7 @@ void func_000E2F50(void)
   extern char *path_map;
   extern char D_002EED20, D_001DBD3C, D_001DBD4C, D_001DBD74;
   extern int D_003251BC, D_00308158;
-  float func_00131230(float);
+  float Sin(float);
   int func_0005CCC0(...);
   int func_000B56D0(...);
   int func_00103990(...);
@@ -23,7 +23,7 @@ void func_000E2F50(void)
   char *s;
 
   D_00322484 += D_001E461C;
-  D_001E5594 = func_00131230(D_00322484 * 8.0f) * 3.0f + 8.0f;
+  D_001E5594 = Sin(D_00322484 * 8.0f) * 3.0f + 8.0f;
   s = path_map;
   if (s[1] == 0) {
     func_0005CCC0(0x13);
@@ -196,7 +196,7 @@ void _func_000E34A0(int param_1, float *param_2)
   int func_0012F120(...);
   int func_0012ECD0(...);
   extern float D_001E461C, D_001DC030, float_0_0;
-  double func_00131230(float);
+  double Sin(float);
   int func_0012F7A0(...);
   int func_00068DA0(...);
   int func_001105E0(...);
@@ -213,7 +213,7 @@ void _func_000E34A0(int param_1, float *param_2)
   func_0012ECD0(&mat[8], 0xbf800000);
   func_0012ECD0(&mat[0], 0xbf800000);
   *param_2 = D_001E461C + *param_2;
-  t = (float)(func_00131230((*param_2 / param_2[2]) * D_001DC030) * param_2[1]);
+  t = (float)(Sin((*param_2 / param_2[2]) * D_001DC030) * param_2[1]);
   t = param_2[0xb] / *(float *)(param_1 + 0xb7c) * t;
   obj = *(float **)&param_2[4];
   rot[0] = 0;

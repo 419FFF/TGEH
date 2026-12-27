@@ -33,7 +33,7 @@ void func_000C6D70(void)
   void func_00103990(int, int);
   void func_000C5040(void);
   void func_000C67C0(float *, int, float);
-  float func_00131230(float);
+  float Sin(float);
   float func_00131250(float);
   void func_001031A0(int, float);
   void func_00102E80(int);
@@ -194,7 +194,7 @@ void func_000C6D70(void)
       StageVec pos;
       float radius = func_00131760() * 200.0f;
       float angle = func_00131760() * 6.28318548f;
-      pos.x = func_00131230(angle) * radius + D_00314F80;
+      pos.x = Sin(angle) * radius + D_00314F80;
       pos.y = func_00131250(angle) * radius + D_00314F84;
       pos.z = D_00314F88 + 800.0f;
       float size = (func_00131760() + 1.0f) * 500.0f;
@@ -229,7 +229,7 @@ void func_000C6D70(void)
       StageVec pos;
       float radius = func_00131760() * 200.0f;
       float angle = func_00131760() * 6.28318548f;
-      pos.x = func_00131230(angle) * radius + D_00314F60;
+      pos.x = Sin(angle) * radius + D_00314F60;
       pos.y = func_00131250(angle) * radius + D_00314F64;
       pos.z = func_00131760() * 400.0f + D_00314F68 - 200.0f;
       float size = (func_00131760() + 1.0f) * 500.0f;
@@ -325,7 +325,7 @@ void draw_arc_strip(float *from, float *to, float r_from, float r_to, int segmen
   void vec3_cross(StageVec *, StageVec *, StageVec *);
   float func_0012EA60(StageVec *);
   void func_001378E0(int, int);
-  float func_00131230(float);
+  float Sin(float);
   float func_00131250(float);
   void flush_vertex(void);
   void draw_quad(undefined4);
@@ -367,9 +367,9 @@ void draw_arc_strip(float *from, float *to, float r_from, float r_to, int segmen
       a[1] = (float)(i + 1) * (angle_end - angle_start) / (float)segments + angle_start;
       float cs[2], sn[2];
       float &c0 = cs[0], &c1 = cs[1], &s0 = sn[0], &s1 = sn[1];
-      s0 = func_00131230(a[0]);
+      s0 = Sin(a[0]);
       c0 = func_00131250(a[0]);
-      s1 = func_00131230(a[1]);
+      s1 = Sin(a[1]);
       c1 = func_00131250(a[1]);
       StageVec quad[4];
       n0.x = dir.x * c0 + side.x * s0;

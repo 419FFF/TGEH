@@ -53,7 +53,7 @@ void _func_00064F40(void)
   extern char D_001E3B48[], D_001E3C00[], D_001D5598[], D_002F76B0[];
   int func_001313C0(int);
   float func_00131250(float);
-  float func_00131230(float);
+  float Sin(float);
   int func_00110330(...);
   int func_0012F120(...);
   int func_0012E650(...);
@@ -123,7 +123,7 @@ void _func_00064F40(void)
     if (blend <= float_0_0) {
       blend = 0.0f;
     } else {
-      blend = func_00131230(blend * 1.57079506f + D_001D55B0) + float_1_0;
+      blend = Sin(blend * 1.57079506f + D_001D55B0) + float_1_0;
     }
   }
   pos[0] = *(float *)(keyframe_node + 0xc0);

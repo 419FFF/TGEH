@@ -2,7 +2,7 @@
     extern float D_002EAF00[];
     extern char D_001D27BC[];
     float func_00131250(float);
-    float func_00131230(float);
+    float Sin(float);
     int func_00103210(void *);
     void sound_play(int, int);
     int done = 0;
@@ -40,10 +40,10 @@
             D_002EAE98 = 240.0f;
             D_002EAE7C = 240.0f;
             D_002EAED4 = 240.0f;
-            D_002EAE70 = func_00131230(3.4906557f) * 100.0f + 1000.0f;
-            D_002EAF58 = func_00131230(1.9198606f) * 100.0f + 1000.0f;
-            D_002EAEAC = func_00131230(5.061451f) * 100.0f + 1000.0f;
-            D_002EAE60 = func_00131230(0.34906557f) * 100.0f + 1000.0f;
+            D_002EAE70 = Sin(3.4906557f) * 100.0f + 1000.0f;
+            D_002EAF58 = Sin(1.9198606f) * 100.0f + 1000.0f;
+            D_002EAEAC = Sin(5.061451f) * 100.0f + 1000.0f;
+            D_002EAE60 = Sin(0.34906557f) * 100.0f + 1000.0f;
             D_002EAEA8 = 0.0f;
             D_002EAEC8 = 2;
         }
@@ -96,10 +96,10 @@
         D_002EAF68->y = 240.0f;
         D_002EAF6C->y = 240.0f;
         D_002EAF70->y = 240.0f;
-        D_002EAE8C = func_00131230(D_002EAE9C + 3.4906557f) * 100.0f + 1000.0f;
-        D_002EAED0 = func_00131230(D_002EAE9C + 1.9198606f) * 100.0f + 1000.0f;
-        D_002EAE94 = func_00131230(D_002EAE9C + 5.061451f) * 100.0f + 1000.0f;
-        D_002EAEB4 = func_00131230(D_002EAE9C + 0.34906557f) * 100.0f + 1000.0f;
+        D_002EAE8C = Sin(D_002EAE9C + 3.4906557f) * 100.0f + 1000.0f;
+        D_002EAED0 = Sin(D_002EAE9C + 1.9198606f) * 100.0f + 1000.0f;
+        D_002EAE94 = Sin(D_002EAE9C + 5.061451f) * 100.0f + 1000.0f;
+        D_002EAEB4 = Sin(D_002EAE9C + 0.34906557f) * 100.0f + 1000.0f;
         if (D_002EAEA8 == 1.0f) {
             _D_002EAEE0.w = 1.0f;
             _D_002EAEE0.h = 1.0f;
@@ -135,9 +135,9 @@
 #endif
         D_002EAF70->x = func_00131250(D_002EAE9C + 0.34906557f) * (1.0f - D_002EAEA8) * 80.0f + D_002EAEC0;
         MOVE_ICONS
-        D_002EAED0 = func_00131230(D_002EAE9C + 1.9198606f) * (1.0f - D_002EAEA8) * 100.0f + 1000.0f;
-        D_002EAE94 = func_00131230(D_002EAE9C + 5.061451f) * (1.0f - D_002EAEA8) * 100.0f + 1000.0f;
-        D_002EAEB4 = func_00131230(D_002EAE9C + 0.34906557f) * (1.0f - D_002EAEA8) * 100.0f + 1000.0f;
+        D_002EAED0 = Sin(D_002EAE9C + 1.9198606f) * (1.0f - D_002EAEA8) * 100.0f + 1000.0f;
+        D_002EAE94 = Sin(D_002EAE9C + 5.061451f) * (1.0f - D_002EAEA8) * 100.0f + 1000.0f;
+        D_002EAEB4 = Sin(D_002EAE9C + 0.34906557f) * (1.0f - D_002EAEA8) * 100.0f + 1000.0f;
         size = (1.0f - D_002EAEA8) * D_002EAE78;
         D_002EAF64->w = size;
         D_002EAF64->h = size;

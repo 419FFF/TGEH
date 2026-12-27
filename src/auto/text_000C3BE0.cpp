@@ -346,7 +346,7 @@ void func_000C4600(void)
   struct Game { char unk0[0x58]; Vec ship; char unk64[0x14]; Vec boss; char unk84[0x4C4]; Slot shots[16]; };
   extern char D_00314F08[];
   extern int D_00315CCC;
-  float func_00131230(float), func_00131250(float), func_00131760(void);
+  float Sin(float), func_00131250(float), func_00131760(void);
   int func_0012F120(void *), func_0012FE20(void *, int, int, int), func_001105E0(int, void *, int), func_00110330(int, int), func_00110000(int), func_00103990(int, int);
   __declspec(align(16)) struct { char pad[0x30]; Vec pos; } buf;
   int n, i;
@@ -358,7 +358,7 @@ void func_000C4600(void)
         ((Game *)D_00314F08)->shots[i].pos.x = ((Game *)D_00314F08)->boss.x;
         ((Game *)D_00314F08)->shots[i].pos.y = ((Game *)D_00314F08)->boss.y;
         ((Game *)D_00314F08)->shots[i].pos.z = ((Game *)D_00314F08)->boss.z;
-        float dx = func_00131230(angle) * 500.0f + ((Game *)D_00314F08)->ship.x - ((Game *)D_00314F08)->boss.x;
+        float dx = Sin(angle) * 500.0f + ((Game *)D_00314F08)->ship.x - ((Game *)D_00314F08)->boss.x;
         float dy = func_00131250(angle) * 500.0f + ((Game *)D_00314F08)->ship.y - ((Game *)D_00314F08)->boss.y;
         float inv = 1.0f / (((Game *)D_00314F08)->ship.z - ((Game *)D_00314F08)->boss.z);
         ((Game *)D_00314F08)->shots[i].vz = -2000.0f;

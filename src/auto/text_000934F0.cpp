@@ -127,7 +127,7 @@ void func_00093980(void) {
 void func_00093990(void)
 {
   static S_00306E68 *D_00306E68;
-  float func_00131230(float);
+  float Sin(float);
   float func_00131210(int);
   int func_00131370(int);
   float func_00131760(void);
@@ -135,7 +135,7 @@ void func_00093990(void)
   unsigned int i;
   *(int *)&D_00306E68->scale = 0x3e19999a;
   for (i = 0; i < 256; i++) {
-    D_00306E68->tbl[i] = func_00131230((float)i * 0.024543693f);
+    D_00306E68->tbl[i] = Sin((float)i * 0.024543693f);
     D_00306E68->tbl[i] *= D_00306E68->scale;
   }
   D_00306E68->out1 = (short *)func_00116A90(D_00306E68->in->count * 2, 1, 0);
@@ -256,7 +256,7 @@ void func_00093E00(int param_1)
   extern undefined4 D_00313B60;
   int func_001378E0(...);
   int func_00136F80(...);
-  float func_00131230(float);
+  float Sin(float);
   extern float D_001D2BF4;
   float func_00131250(float);
   extern float D_001D2A2C;
@@ -303,7 +303,7 @@ void func_00093E00(int param_1)
       if(x>256.0f) x-=256.0f;
       float y=ys[a]+phase;
       if(y>256.0f) y-=256.0f;
-      x=func_00131230(x*0.024543693f)*D_001D2BF4;
+      x=Sin(x*0.024543693f)*D_001D2BF4;
       y=func_00131250(y*0.024543693f)*D_001D2BF4;
       float ua=(x+uv[a*2])*D_001D2A2C;
       float va=(y+uv[a*2+1])*D_001D2A2C;
@@ -312,7 +312,7 @@ void func_00093E00(int param_1)
       if(x>256.0f) x-=256.0f;
       y=ys[b]+phase;
       if(y>256.0f) y-=256.0f;
-      x=func_00131230(x*0.024543693f)*D_001D2BF4;
+      x=Sin(x*0.024543693f)*D_001D2BF4;
       y=func_00131250(y*0.024543693f)*D_001D2BF4;
       float ub=(x+uv[b*2])*D_001D2A2C;
       float vb=(y+uv[b*2+1])*D_001D2A2C;
@@ -321,7 +321,7 @@ void func_00093E00(int param_1)
       if(x>256.0f) x-=256.0f;
       y=ys[c]+phase;
       if(y>256.0f) y-=256.0f;
-      x=func_00131230(x*0.024543693f)*D_001D2BF4;
+      x=Sin(x*0.024543693f)*D_001D2BF4;
       y=func_00131250(y*0.024543693f)*D_001D2BF4;
       float uc=(x+uv[c*2])*D_001D2A2C;
       float vc=(y+uv[c*2+1])*D_001D2A2C;

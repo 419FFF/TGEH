@@ -6,7 +6,7 @@ struct V3_00102870 { int x, y, z; };
 struct F_00102A80 { unsigned short a:4, b:1, c:1; };
 struct G_00102F50 { unsigned char a:4, b:1, c:1; };
 
-float func_00131230(float);
+float Sin(float);
 
 void _func_00102EE0(void *p) {
 char __cdecl _func_00102810(void*);

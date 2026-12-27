@@ -65,7 +65,7 @@
     void vec3_cross(float *, float *, float *);
     float func_0012EA60(float *);
     void func_001378E0(int, int);
-    float func_00131230(float);
+    float Sin(float);
     float func_00131250(float);
     void flush_vertex(void);
     void draw_quad(int);
@@ -126,9 +126,9 @@
 #endif
         A0 = i * (t1 - t0) / n + t0;
         A1 = (i + 1) * (t1 - t0) / n + t0;
-        S0 = func_00131230(A0);
+        S0 = Sin(A0);
         C0 = func_00131250(A0);
-        S1 = func_00131230(A1);
+        S1 = Sin(A1);
         C1 = func_00131250(A1);
         P0[0] = side[0] * S0 + C0 * up[0];
         P0[1] = side[1] * S0 + C0 * up[1];

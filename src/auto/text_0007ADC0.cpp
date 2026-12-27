@@ -508,7 +508,7 @@ void func_0007BC40(void)
   extern int D_002FA8D0, D_002FA8D4, D_002FA8A8, D_002FA8AC, D_002FA8D8, D_002FA8F0, D_002FA8EC, D_002FA8F4, D_002FA8C0;
   extern float D_002FA8F8;
   extern int D_002FA8B0;
-  float func_00131230(float);
+  float Sin(float);
   float func_00131250(float);
   int far_out;
   float next;
@@ -544,17 +544,17 @@ void func_0007BC40(void)
       radius = 40.0f;
     }
     far_out ^= 1;
-    D_002FA718.verts[i].x = func_00131230(angle) * radius;
+    D_002FA718.verts[i].x = Sin(angle) * radius;
     D_002FA718.verts[i].y = 20.0f;
     D_002FA718.verts[i].z = func_00131250(angle) * radius;
-    D_002FA718.verts[i + 2].x = func_00131230(angle) * radius;
+    D_002FA718.verts[i + 2].x = Sin(angle) * radius;
     D_002FA718.verts[i + 2].y = 0.0f;
     D_002FA718.verts[i + 2].z = func_00131250(angle) * radius;
     next = angle + 0.76968962f;
-    D_002FA718.verts[i + 1].x = func_00131230(next) * radius;
+    D_002FA718.verts[i + 1].x = Sin(next) * radius;
     D_002FA718.verts[i + 1].y = 20.0f;
     D_002FA718.verts[i + 1].z = func_00131250(next) * radius;
-    D_002FA718.verts[i + 3].x = func_00131230(next) * radius;
+    D_002FA718.verts[i + 3].x = Sin(next) * radius;
     D_002FA718.verts[i + 3].y = 0.0f;
     D_002FA718.verts[i + 3].z = func_00131250(next) * radius;
     angle += 0.7853975f;

@@ -15,14 +15,14 @@ void func_00059630(char *p, float t, float *o)
     int func_00059320(char *, float, float *);
     extern float float_1_0;
     extern float float_0_0;
-    float __cdecl func_00131230(float);
+    float __cdecl Sin(float);
     float __cdecl func_00131250(float);
     float s, c, a, k;
 
     if (*p == 0) {
         if (t < *(float *)(p + 0x44)) {
             a = *(float *)(p + 0x70) / *(float *)(p + 0x44) * t;
-            s = func_00131230(a);
+            s = Sin(a);
             c = func_00131250(a);
             o[6] = (c * *(float *)(p + 0x50) + s * *(float *)(p + 0x58)) * *(float *)(p + 0x24) + *(float *)(p + 0x14);
             o[7] = (c * *(float *)(p + 0x54) + s * *(float *)(p + 0x5c)) * *(float *)(p + 0x24) + *(float *)(p + 0x18);
@@ -43,7 +43,7 @@ void func_00059630(char *p, float t, float *o)
             else
                 k = 1.0f - (1.0f - t) / k;
             a = k * *(float *)(p + 0x74);
-            s = func_00131230(a);
+            s = Sin(a);
             c = func_00131250(a);
             o[6] = (c * *(float *)(p + 0x60) + s * *(float *)(p + 0x68)) * *(float *)(p + 0x24) + *(float *)(p + 0x1c);
             o[7] = (c * *(float *)(p + 0x64) + s * *(float *)(p + 0x6c)) * *(float *)(p + 0x24) + *(float *)(p + 0x20);

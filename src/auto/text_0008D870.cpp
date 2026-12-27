@@ -903,7 +903,7 @@ void func_0008F200(int obj, int arg)
   extern float _D_001D42A0;
   int func_00110060(...);
   float func_00131760(void);
-  float func_00131230(float);
+  float Sin(float);
   float func_00131250(float);
   int new_var;
   char func_00069E60(...);
@@ -916,7 +916,7 @@ void func_0008F200(int obj, int arg)
   {
     func_00110060(*((int *) (obj + 0x2c)), m);
     float ang = func_00131760() * _D_001D27AC;
-    float s = func_00131230(ang);
+    float s = Sin(ang);
     from[0] = ((func_00131760() * _D_001D2B98) * s) + m[12];
     from[1] = m[13] + 300.0f;
     new_var = 2;

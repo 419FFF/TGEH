@@ -113,7 +113,7 @@ void func_00058890(float *out,float *in)
  float func_0012E840(float*,float*);
  float func_0012EA00(float*);
  float func_0012E910(float*);
- float func_00131260(float),func_00131230(float),func_00131250(float),func_00131210(float);
+ float func_00131260(float),Sin(float),func_00131250(float),func_00131210(float);
  struct V { float x,y; __forceinline void add(const V &a) { x+=a.x; y+=a.y; } };
  struct { CurveVec2 delta,radial,gap; } v;
  float distance=func_0012E840(in,in+2);
@@ -165,7 +165,7 @@ void func_00058890(float *out,float *in)
   func_0012EA00(&v.radial.x);
   out[8]=func_000587D0(&v.radial.x,dir);
  }
- float sine=func_00131230(out[9]);
+ float sine=Sin(out[9]);
  float cosine=func_00131250(out[9]);
  CurveVec2 p;
  p.x=sine*out[5];p.x=(p.x+cosine*dir[0])*out[2];
@@ -237,7 +237,7 @@ int _func_00058C80(int param_1, float *p)
   float func_00131210(float);
   float func_00131260(float);
   float func_00131250(float);
-  float func_00131230(float);
+  float Sin(float);
   extern float float_0_0, D_001D286C, D_001D5234, D_001D27EC, float_1_0;
   S *s = (S *)param_1;
   CurveVec2 v[3];
@@ -317,7 +317,7 @@ int _func_00058C80(int param_1, float *p)
       return 2;
     float a = func_00131260(s->r / h);
     float c = func_00131250(a);
-    float sn = func_00131230(a);
+    float sn = Sin(a);
     v3.x = c * s->d.x - sn * n->x;
     v3.y = c * s->d.y - sn * s->n.y;
     float f = func_000587D0(&v1.x, &v3.x);
@@ -348,7 +348,7 @@ int _func_00058C80(int param_1, float *p)
       return 2;
     float a = func_00131260(s->r / h);
     float c = func_00131250(a);
-    float sn = func_00131230(a);
+    float sn = Sin(a);
     v3.x = c * s->d.x + n->x * sn;
     v3.y = sn * s->n.y + c * s->d.y;
     float f = func_000587D0(&v3.x, &v1.x);

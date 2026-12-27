@@ -20,7 +20,7 @@ int func_00131760(...);
 int Vec3Normalize(...);
 int func_001105E0(...);
 int object_activate(...);
-float func_00131230(...);
+float Sin(...);
 
 struct GhostVec3 {
     float x, y, z;
@@ -28,7 +28,7 @@ struct GhostVec3 {
     GhostVec3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
     void set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
 };
-float func_00131230(float);
+float Sin(float);
 struct GhostVec4 : GhostVec3 { float w; };
 struct GhostColor { float r, g, b, a; };
 struct __declspec(align(16)) GhostMtx {
@@ -99,7 +99,7 @@ void func_000C0B90(Ghost *ghost)
     switch (ghost->state) {
     case 13:
         func_0012E590(&m.pos, &ghost->drift);
-        m.pos.y = func_00131230(g_game_time * 12.5f + ghost->bobPhase) * 70.0f + ghost->bobHeight + 50.0f;
+        m.pos.y = Sin(g_game_time * 12.5f + ghost->bobPhase) * 70.0f + ghost->bobHeight + 50.0f;
         func_001105E0(ghost->model, &m, 0);
         break;
     case 1:

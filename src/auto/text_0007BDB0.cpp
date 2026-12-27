@@ -113,7 +113,7 @@ void func_0007BE40(void)
   int func_0012FCF0(void *, float);
   int func_0012F5B0(...);
   int func_0012E590(...);
-  float func_00131230(float);
+  float Sin(float);
   int end_vertex_batch(...);
   __declspec(align(16)) float world[16];
   __declspec(align(16)) float spin_a[16];
@@ -169,7 +169,7 @@ void func_0007BE40(void)
       func_0012E590(&q1, &world[12]);
       func_0012E590(&q2, &world[12]);
       func_0012E590(&q3, &world[12]);
-      float lift = func_00131230(sub_phase * 12.5663605f) * 5.0f;
+      float lift = Sin(sub_phase * 12.5663605f) * 5.0f;
       q0.y += lift;
       q1.y += lift;
       q2.y += lift;

@@ -1220,7 +1220,7 @@ void func_001307B0(float *out, float *a, float *b, float t)
 {
   extern float float_0_0, D_001DF754;
   float func_00131260(float);
-  double func_00131230(float);
+  double Sin(float);
   float sign = 1.0f;
   float d = a[0] * b[0] + a[2] * b[2] + a[1] * b[1] + b[3] * a[3];
   float s0, ang, inv;
@@ -1231,10 +1231,10 @@ void func_001307B0(float *out, float *a, float *b, float t)
   }
   if (d <= D_001DF754) {
     ang = func_00131260(d);
-    double sn = func_00131230(ang);
+    double sn = Sin(ang);
     inv = float_1_0 / sn;
-    s0 = func_00131230((float_1_0 - t) * ang) * inv;
-    s1 = func_00131230(ang * t) * inv * sign;
+    s0 = Sin((float_1_0 - t) * ang) * inv;
+    s1 = Sin(ang * t) * inv * sign;
   } else {
     s0 = float_1_0 - t;
     s1 = sign * t;
@@ -1298,13 +1298,13 @@ void _func_001309B0(float *m, float *a, float *b)
 void func_00130AC0(float *m, float *axis, float *pivot, float angle)
 {
   float func_00131250(float);
-  float func_00131230(float);
+  float Sin(float);
   float Vec3Normalize(float *, float *);
   void func_00011CB0(float *, float *);
   void MatrixScale(float *, float);
   void __stdcall func_0010F29B(float *, float *, float *);
   float c = func_00131250(angle);
-  float s = func_00131230(angle);
+  float s = Sin(angle);
   float n[3];
   __declspec(align(16)) float t[4][4];
   __declspec(align(16)) float u[4][4];

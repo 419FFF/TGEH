@@ -376,7 +376,7 @@ void func_000C85E0(void)
   float func_000C8100(float);
   int spline_eval(int, float, void *, int);
   float func_00131610(float, float);
-  float func_00131230(float);
+  float Sin(float);
   float func_00131760(void);
   int func_00131310(void);
   int func_0012F120(...);
@@ -441,7 +441,7 @@ void func_000C85E0(void)
         func_0012FCF0(&m5, 1.57079633f);
       func_0012F250(&m6, &m5, &m4);
       func_0012F120(&m5);
-      func_0012FC50(&m5, func_00131230(D_003163F0[i].f8 * 0.004f) * 0.39269908f);
+      func_0012FC50(&m5, Sin(D_003163F0[i].f8 * 0.004f) * 0.39269908f);
       func_0012F250(&m7, &m5, &m6);
       m7.m[12] = m3.m[12];
       m7.m[13] = m3.m[13];

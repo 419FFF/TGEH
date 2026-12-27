@@ -218,7 +218,7 @@ void func_001039C0(void)
   int func_00128870(int, unsigned int);
   int func_00128A80(int, int, int);
   int func_00128C00(int);
-  float func_00131230(float);
+  float Sin(float);
   extern float D_001DE730;
   int func_00110060(int, float *);
   int func_001105E0(int, float *, int);
@@ -333,7 +333,7 @@ void func_001039C0(void)
       func_00102CB0(obj);
       {
         int elapsed = *(volatile int *)&D_00324D2C - *(int *)(obj + 0xe0);
-        float scale = func_00131230((float)elapsed * *(float *)(*(int *)(obj + 0x78) + 0x7c) * D_001DE730);
+        float scale = Sin((float)elapsed * *(float *)(*(int *)(obj + 0x78) + 0x7c) * D_001DE730);
         *(float *)(obj + 0xac) = scale * *(float *)(*(int *)(obj + 0x78) + 0x84) + float_1_0;
         *(float *)(obj + 0x9c) = scale * *(float *)(*(int *)(obj + 0x78) + 0x80) + float_1_0;
       }

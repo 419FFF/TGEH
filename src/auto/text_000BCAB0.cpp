@@ -165,7 +165,7 @@ extern float D_00314CA0[];
 extern float D_00314CB8[];
 extern void func_00110060(int, float *);
 extern void _func_000BCAB0(float *, float *, float *, float);
-extern float func_00131230(float);
+extern float Sin(float);
 extern void func_00011E30(float *, float *, float *);
 extern float D_00314C80[][3];
 extern float D_00314C84[][3];
@@ -199,7 +199,7 @@ void func_000BCBB0(void)
     }
     f = D_00314CD8;
     func_0012F120((unsigned *)m);
-    s = (func_00131230((f - D_001D27EC) * D_001D286C) + float_1_0) * D_001D27EC;
+    s = (Sin((f - D_001D27EC) * D_001D286C) + float_1_0) * D_001D27EC;
     from = D_00314CF0;
     to = D_00314CF4;
     v[2] = 4.88692191f;

@@ -223,7 +223,7 @@ void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6
   float func_00131210(int);
   float func_00131760(void);
   float func_00131250(float);
-  float func_00131230(float);
+  float Sin(float);
   float func_0012EA60(float *);
   void vec3_cross(float *, float *, float *);
   struct V { float x, y, z; };
@@ -247,7 +247,7 @@ void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6
       b.z = ((V *)p1)->z;
       if (*(int *)&b.y == 0x3f800000) {
         t1 = func_00131250(ang);
-        a[0] = func_00131230(ang);
+        a[0] = Sin(ang);
         a[2] = t1;
       } else {
         a[0] = 1.0f;

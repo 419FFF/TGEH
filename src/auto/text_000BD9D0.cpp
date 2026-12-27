@@ -157,7 +157,7 @@ void func_000BDE10(void)
   extern float D_001D2BF4;
   extern float D_001D2868;
   int func_00116A90(...);
-  float func_00131230(float);
+  float Sin(float);
   float func_00131250(float);
   int func_0012F120(...);
   if (D_00314E58 == 0)
@@ -170,13 +170,13 @@ void func_000BDE10(void)
     do
     {
       float a = ((((float) i) * D_001D9788) * D_001D286C) * D_001D27EC;
-      float s = func_00131230(a);
+      float s = Sin(a);
       float c = func_00131250(a) * 120.0f;
       int j = 0;
       do
       {
         float b = (((float) j) * D_001D2BF4) * D_001D2868;
-        float x = (func_00131230(b) * s) * 120.0f;
+        float x = (Sin(b) * s) * 120.0f;
         ((V *) D_00314E54)[i * 20 + j - 10].x = x;
         V *p = &((V *) D_00314E54)[i * 20 + j];
         extern float D_001D5700;

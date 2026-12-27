@@ -170,7 +170,7 @@ void MatrixScale(S_000F4C90_Mtx *, float);
 void _func_001307B0(float *, float *, float *, float);
 void _func_001308D0(float *, S_000F4C90_Mtx *);
 void _func_000B5860(void);
-float _func_00131230(float);
+float Sin(float);
 float _func_00131250(float);
 float _func_00131210(float);
 int sound_find(S_000F4C90_Obj *, char *);
@@ -328,7 +328,7 @@ void _func_000F4C90(void)
         if (_D_003248A4 > 1.0f) {
             _D_003248A4 = 1.0f;
         }
-        _D_00324858 = (_func_00131230(_D_003248A4 * 3.14159f - 1.5707951f) + 1.0f) * 0.5f;
+        _D_00324858 = (Sin(_D_003248A4 * 3.14159f - 1.5707951f) + 1.0f) * 0.5f;
         pos.x = (_D_003248B8.x - _D_003248A8.x) * _D_00324858 + _D_003248A8.x;
         pos.y = (_D_003248B8.y - _D_003248A8.y) * _D_00324858 + _D_003248A8.y;
         pos.z = (_D_003248B8.z - _D_003248A8.z) * _D_00324858 + _D_003248A8.z;
@@ -590,7 +590,7 @@ void _func_000F4C90(void)
             _func_0012FCF0(&m4, 3.1415927f);
             MatrixScale(&m4, _D_00324858);
             angle = i * 6.2831853f;
-            m4.pos.x = _func_00131230((angle + _D_0032484C) * (1.0f / 3.0f)) * _D_00324858 * 200.0f;
+            m4.pos.x = Sin((angle + _D_0032484C) * (1.0f / 3.0f)) * _D_00324858 * 200.0f;
             m4.pos.y = _D_00324858 * -80.0f;
             m4.pos.z = 400.0f - _func_00131250((angle + _D_0032484C) * (1.0f / 3.0f)) * _D_00324858 * 200.0f;
             _func_001105E0(obj->unk_0x2C, &m4, 0);

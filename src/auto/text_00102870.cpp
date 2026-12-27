@@ -86,5 +86,5 @@ void _func_00102A80(int p)
     }
 }
 
-float func_00131230(float);
-void _func_00102C50(int p) { extern int D_00324D2C; extern float D_001DE730,float_1_0; float t=func_00131230((float)(D_00324D2C-*(int*)(p+0xe0)) * *(float*)(*(int*)(p+0x78)+0x7c) * D_001DE730); int e=*(int*)(p+0x78); *(float*)(p+0xac)=t* *(float*)(e+0x84)+float_1_0; *(float*)(p+0x9c)=t* *(float*)(e+0x80)+float_1_0; }
+float Sin(float);
+void _func_00102C50(int p) { extern int D_00324D2C; extern float D_001DE730,float_1_0; float t=Sin((float)(D_00324D2C-*(int*)(p+0xe0)) * *(float*)(*(int*)(p+0x78)+0x7c) * D_001DE730); int e=*(int*)(p+0x78); *(float*)(p+0xac)=t* *(float*)(e+0x84)+float_1_0; *(float*)(p+0x9c)=t* *(float*)(e+0x80)+float_1_0; }

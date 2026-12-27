@@ -107,7 +107,7 @@
   bool func_00069E60(DropVec4 *, DropVec4 *, DropTris *, DropHit *, int);
   float *func_0009C7A0(char *, void *, int);
   float func_0012E870(...), func_0012EA60(...);
-  float func_00131220(float), func_00131230(float), func_00131250(float);
+  float func_00131220(float), Sin(float), func_00131250(float);
   char *q = *(char **)(p + 0x110);
   struct Inline
   {
@@ -237,9 +237,9 @@
     r = 6.2831855f / *(float *)(q + 0x300);
     r = func_00131220(r);
     {
-      float before = -func_00131230((*(float *)(q + 0x2f4) - 0.5f) * r);
+      float before = -Sin((*(float *)(q + 0x2f4) - 0.5f) * r);
       *(float *)(q + 0x2f4) += D_001E461C;
-      float after = -func_00131230((*(float *)(q + 0x2f4) - 0.5f + D_001E461C) * r);
+      float after = -Sin((*(float *)(q + 0x2f4) - 0.5f + D_001E461C) * r);
       if (after * before < 0.0f)
       {
         if (*(char *)(q + 0x328))
@@ -257,7 +257,7 @@
     *(float *)(q + 0x2f0) = func_00131250(r * *(float *)(q + 0x2f4)) * 0.43633232f;
     func_0012F120(&swing);
     {
-      float z = -(func_00131230(*(float *)(q + 0x2f0)) * *(float *)(q + 0x2fc));
+      float z = -(Sin(*(float *)(q + 0x2f0)) * *(float *)(q + 0x2fc));
       float y = func_00131250(*(float *)(q + 0x2f0)) * *(float *)(q + 0x2fc);
       swing.row[3].x = 0.0f;
       swing.row[3].y = -y;

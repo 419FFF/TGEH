@@ -265,7 +265,7 @@ int func_0002F450(int entity, char *state)
   float func_00131210(float);
   float func_00131220(float);
   float func_00131250(float);
-  float func_00131230(float);
+  float Sin(float);
   float func_00131610(float, float);
   float func_0012E910(const float *);
   int func_0002F380(int, int, int, float);
@@ -309,10 +309,10 @@ int func_0002F450(int entity, char *state)
         float length = func_00131220(stick[0] * stick[0] + stick[1] * stick[1]);
         if (stick[0] < 0.0f) {
           stick[0] = -(func_00131250(0.34906587f) * length);
-          stick[1] = -(func_00131230(0.34906587f) * length);
+          stick[1] = -(Sin(0.34906587f) * length);
         } else {
           stick[0] = func_00131250(0.34906587f) * length;
-          stick[1] = func_00131230(0.34906587f) * length;
+          stick[1] = Sin(0.34906587f) * length;
         }
       }
     }
