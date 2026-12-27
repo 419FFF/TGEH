@@ -246,7 +246,9 @@ void func_0007B3E0(int param_1)
   D_002FA6D4 = 1;
 }
 
-void func_0007B560(int *param_1, int param_2)
+/* Builds an effect object like func_00080D20: a 10x25 particle mesh, then the
+   parameter sets at mesh offsets 12, 20, 28 and 36; param_2 is the effect handle. */
+void func_0007B560(int *mesh_out, int handle)
 {
   int mesh_alloc(...);
   float func_00131760(void);
@@ -260,37 +262,37 @@ void func_0007B560(int *param_1, int param_2)
   int func_0011CF90(...);
   unsigned int i;
 
-  *param_1 = mesh_alloc(10,0x19,1,10,1);
+  *mesh_out = mesh_alloc(10,0x19,1,10,1);
   for (i = 0; i < 0x78; i += 0xc) {
-    *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * 0.4f - 0.2f;
-    *(float *)(*(int *)(*param_1 + 4) + i + 4) = 0.0f;
-    *(float *)(*(int *)(*param_1 + 4) + i + 8) = func_00131760() * 0.4f - 0.2f;
+    *(float *)(*(int *)(*mesh_out + 4) + i) = func_00131760() * 0.4f - 0.2f;
+    *(float *)(*(int *)(*mesh_out + 4) + i + 4) = 0.0f;
+    *(float *)(*(int *)(*mesh_out + 4) + i + 8) = func_00131760() * 0.4f - 0.2f;
   }
   for (i = 0; i < 300; i += 0xc) {
-    *(float *)(*(int *)(*param_1 + 0xc) + i) = func_00131760() * 0.4f - 0.2f;
-    *(float *)(*(int *)(*param_1 + 0xc) + i + 4) = 0.1f;
-    *(float *)(*(int *)(*param_1 + 0xc) + i + 8) = func_00131760() * 0.4f - 0.2f;
+    *(float *)(*(int *)(*mesh_out + 0xc) + i) = func_00131760() * 0.4f - 0.2f;
+    *(float *)(*(int *)(*mesh_out + 0xc) + i + 4) = 0.1f;
+    *(float *)(*(int *)(*mesh_out + 0xc) + i + 8) = func_00131760() * 0.4f - 0.2f;
   }
-  (*(float **)(*param_1 + 0x14))[0] = 1.0f;
-  (*(float **)(*param_1 + 0x14))[1] = 1.0f;
-  (*(float **)(*param_1 + 0x14))[2] = 1.0f;
-  (*(float **)(*param_1 + 0x14))[3] = 0.8f;
+  (*(float **)(*mesh_out + 0x14))[0] = 1.0f;
+  (*(float **)(*mesh_out + 0x14))[1] = 1.0f;
+  (*(float **)(*mesh_out + 0x14))[2] = 1.0f;
+  (*(float **)(*mesh_out + 0x14))[3] = 0.8f;
   for (i = 0; i < 0x50; i += 8) {
-    *(float *)(*(int *)(*param_1 + 0x1c) + i) = (func_00131760() + 1.0f) * 7.0f;
-    *(float *)(*(int *)(*param_1 + 0x1c) + i + 4) = *(float *)(*(int *)(*param_1 + 0x1c) + i);
+    *(float *)(*(int *)(*mesh_out + 0x1c) + i) = (func_00131760() + 1.0f) * 7.0f;
+    *(float *)(*(int *)(*mesh_out + 0x1c) + i + 4) = *(float *)(*(int *)(*mesh_out + 0x1c) + i);
   }
-  (*(float **)(*param_1 + 0x24))[0] = 0.0f;
-  (*(float **)(*param_1 + 0x24))[1] = 0.0f;
-  (*(float **)(*param_1 + 0x24))[2] = 1.0f;
-  (*(float **)(*param_1 + 0x24))[3] = 1.0f;
-  func_0011CDF0(param_2);
-  func_0011CE10(param_2,0);
-  func_0011CE20(param_2,0);
-  func_0011CE30(param_2,0x42f00000,0x42f00000);
-  func_0011CE50(param_2,0xbdcccccd,0xbdcccccd,0xbe4ccccd,0xbeb33333);
-  func_0011CF30(param_2,0x41700000,0x41700000);
-  func_0011CFC0(param_2,0x42200000);
-  func_0011CF90(param_2,0,0,0,0);
+  (*(float **)(*mesh_out + 0x24))[0] = 0.0f;
+  (*(float **)(*mesh_out + 0x24))[1] = 0.0f;
+  (*(float **)(*mesh_out + 0x24))[2] = 1.0f;
+  (*(float **)(*mesh_out + 0x24))[3] = 1.0f;
+  func_0011CDF0(handle);
+  func_0011CE10(handle,0);
+  func_0011CE20(handle,0);
+  func_0011CE30(handle,0x42f00000,0x42f00000);
+  func_0011CE50(handle,0xbdcccccd,0xbdcccccd,0xbe4ccccd,0xbeb33333);
+  func_0011CF30(handle,0x41700000,0x41700000);
+  func_0011CFC0(handle,0x42200000);
+  func_0011CF90(handle,0,0,0,0);
 }
 
 void _func_0007B710(void)
