@@ -216,13 +216,16 @@ void func_000EE570(void)
   extern char D_00310FA8;
   extern char D_00310CF4;
   extern int D_003246D0;
-  unsigned c;
-  __declspec(align(16)) char local_50 [64];
+  unsigned cur;
+  __declspec(align(16)) char matrix[64];
 
-  c = D_003246CC;
-  D_003246F4 = (c > 0) ? c - 1 : 5;
-  if (c < 5) {
-    D_003246E8 = c + 1;
+  /* Advances the three-slot ring of visible items (prev, cur, next), each
+   * wrapping through 0..5 and skipping slots whose flags are clear, then
+   * draws the three items and updates their matrices. */
+  cur = D_003246CC;
+  D_003246F4 = (cur > 0) ? cur - 1 : 5;
+  if (cur < 5) {
+    D_003246E8 = cur + 1;
   }
   else {
     D_003246E8 = 0;
@@ -261,7 +264,7 @@ LAB_000026f7:
     D_003246E8 = 0;
   }
 LAB_00002725:
-  if (c == D_003246E8) {
+  if (cur == D_003246E8) {
     D_003246E8 = 0;
   }
   func_0009D280(D_00324620[D_003246F4]);
@@ -270,12 +273,12 @@ LAB_00002725:
   func_00110480(D_003246D0,*(int *)(D_00324620[D_003246F4] + 0x2c),8);
   func_00110480(D_003246D0,*(int *)(D_00324620[D_003246CC] + 0x2c),8);
   func_00110480(D_003246D0,*(int *)(D_00324620[D_003246E8] + 0x2c),8);
-  func_0012F120(local_50);
-  func_001105E0(*(int *)(D_00324620[D_003246CC] + 0x2c),local_50,0);
-  func_0012FE20(local_50,0,0x40060a8b,0);
-  func_001105E0(*(int *)(D_00324620[D_003246F4] + 0x2c),local_50,0);
-  func_0012FE20(local_50,0,0xc0060a8b,0);
-  func_001105E0(*(int *)(D_00324620[D_003246E8] + 0x2c),local_50,0);
+  func_0012F120(matrix);
+  func_001105E0(*(int *)(D_00324620[D_003246CC] + 0x2c),matrix,0);
+  func_0012FE20(matrix,0,0x40060a8b,0);
+  func_001105E0(*(int *)(D_00324620[D_003246F4] + 0x2c),matrix,0);
+  func_0012FE20(matrix,0,0xc0060a8b,0);
+  func_001105E0(*(int *)(D_00324620[D_003246E8] + 0x2c),matrix,0);
   func_00110000(*(int *)(D_00324620[D_003246F4] + 0x2c));
   func_00110000(*(int *)(D_00324620[D_003246CC] + 0x2c));
   func_00110000(*(int *)(D_00324620[D_003246E8] + 0x2c));
