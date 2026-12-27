@@ -86,7 +86,9 @@ void material_parse_keywords(char *mat, char **list)
         } while (s != 0);
     }
 }
-void func_00119750(int p,char **q) {
+/* Parses the keyword list in *text (comma or space separated) into the object's state:
+   the first keyword sets the value at obj+0xb0 -> +0, later ones the value at +4. */
+void _func_00119750(int obj, char **text) {
 int stricmp_ci(...); char *func_0013E600(...);
 extern char D_001DF36C[],D_001DF4B0[]; extern char D_001DF4AC[];
 extern char D_001DF4A4[];
@@ -110,44 +112,44 @@ extern char D_001DF38C[];
 extern char D_001DF37C[];
 extern char D_001DF370[];
 int value; char buffer[128];
-if(*(int*)(p+0xb0)){
-char *src=*q; int offset=(int)buffer-(int)src; char c;
+if(*(int*)(obj+0xb0)){
+char *src=*text; int offset=(int)buffer-(int)src; char c;
 do { c=*src; *(char*)((int)src+offset)=c; ++src;}while(c);
-char *s=buffer; int i=0;
+char *token=buffer; int index=0;
 do {
-while(*s==' ')++s;
-char *end=func_0013E600(s,D_001DF36C);
+while(*token==' ')++token;
+char *end=func_0013E600(token,D_001DF36C);
 if(end){while(*end==' '||*end==',')--end; ++end; *end=0;}
-if(!stricmp_ci(s,D_001DF4B0)){
+if(!stricmp_ci(token,D_001DF4B0)){
 value=0;
-if(!i){*(int*)(*(int*)(p+0xb0)+4)=0; goto first;}
+if(!index){*(int*)(*(int*)(obj+0xb0)+4)=0; goto first;}
 else goto second;
 } else {
-if(!stricmp_ci(s,D_001DF4AC))value=1;
-else if(!stricmp_ci(s,D_001DF4A4))value=4;
-else if(!stricmp_ci(s,D_001DF49C))value=11;
-else if(!stricmp_ci(s,D_001DF494))value=2;
-else if(!stricmp_ci(s,D_001DF484))value=5;
-else if(!stricmp_ci(s,D_001DF474))value=6;
-else if(!stricmp_ci(s,D_001DF464))value=7;
-else if(!stricmp_ci(s,D_001DF458))value=8;
-else if(!stricmp_ci(s,D_001DF44C))value=9;
-else if(!stricmp_ci(s,D_001DF438))value=10;
-else if(!stricmp_ci(s,D_001DF42C))value=12;
-else if(!stricmp_ci(s,D_001DF418))value=23;
-else if(!stricmp_ci(s,D_001DF40C))value=14;
-else if(!stricmp_ci(s,D_001DF3FC))value=15;
-else if(!stricmp_ci(s,D_001DF3E8))value=16;
-else if(!stricmp_ci(s,D_001DF3D4))value=18;
-else if(!stricmp_ci(s,D_001DF3BC))value=19;
-else if(!stricmp_ci(s,D_001DF3A8))value=20;
-else if(!stricmp_ci(s,D_001DF38C))value=22;
-else if(!stricmp_ci(s,D_001DF37C))value=24;
-else if(!stricmp_ci(s,D_001DF370))value=25;
-if(!i){first: **(int**)(p+0xb0)=value;}else { second: *(int*)(*(int*)(p+0xb0)+4)=value; }
+if(!stricmp_ci(token,D_001DF4AC))value=1;
+else if(!stricmp_ci(token,D_001DF4A4))value=4;
+else if(!stricmp_ci(token,D_001DF49C))value=11;
+else if(!stricmp_ci(token,D_001DF494))value=2;
+else if(!stricmp_ci(token,D_001DF484))value=5;
+else if(!stricmp_ci(token,D_001DF474))value=6;
+else if(!stricmp_ci(token,D_001DF464))value=7;
+else if(!stricmp_ci(token,D_001DF458))value=8;
+else if(!stricmp_ci(token,D_001DF44C))value=9;
+else if(!stricmp_ci(token,D_001DF438))value=10;
+else if(!stricmp_ci(token,D_001DF42C))value=12;
+else if(!stricmp_ci(token,D_001DF418))value=23;
+else if(!stricmp_ci(token,D_001DF40C))value=14;
+else if(!stricmp_ci(token,D_001DF3FC))value=15;
+else if(!stricmp_ci(token,D_001DF3E8))value=16;
+else if(!stricmp_ci(token,D_001DF3D4))value=18;
+else if(!stricmp_ci(token,D_001DF3BC))value=19;
+else if(!stricmp_ci(token,D_001DF3A8))value=20;
+else if(!stricmp_ci(token,D_001DF38C))value=22;
+else if(!stricmp_ci(token,D_001DF37C))value=24;
+else if(!stricmp_ci(token,D_001DF370))value=25;
+if(!index){first: **(int**)(obj+0xb0)=value;}else { second: *(int*)(*(int*)(obj+0xb0)+4)=value; }
 }
-s=end;if(end)s=end+1;++i;
-}while(s);
+token=end;if(end)token=end+1;++index;
+}while(token);
 }
 }
 
