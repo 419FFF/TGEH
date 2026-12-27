@@ -191,52 +191,55 @@ unsigned int _func_00127CA0(unsigned int *p)
 }
 
 #pragma optimize("", on)
-void func_00127D60(unsigned *p, PixelFormat127D60 format)
+// Repacks the pixels of a surface into `format` when its format differs: each pixel is
+// read at the old depth, its channels are moved to the new layout, and it is written at
+// the new depth into a freshly allocated buffer. The old buffer is freed.
+void func_00127D60(unsigned *surface, PixelFormat127D60 format)
 {
-  unsigned func_00127C50(unsigned *);
-  void *func_00116A90(unsigned, int, int);
+  unsigned get_pixel_count(unsigned *);
+  void *alloc_zeroed(unsigned, int, int);
   void heap_free(void *);
-  if (p[7] == format.a && p[1] == format.r && p[3] == format.g && p[5] == format.b && p[0] == format.flags)
+  if (surface[7] == format.a && surface[1] == format.r && surface[3] == format.g && surface[5] == format.b && surface[0] == format.flags)
     return;
   PixelFormat127D60 old;
-  memcpy(&old, p, 36);
-  unsigned char *oldData = (unsigned char *)p[12];
-  unsigned count = func_00127C50(p);
-  unsigned size = format.Bytes();
-  unsigned oldSize = old.Bytes();
-  p[12] = (unsigned)func_00116A90(size * count, 1, 1);
-  unsigned char *dst = (unsigned char *)p[12];
-  unsigned char *src = oldData;
+  memcpy(&old, surface, 36);
+  unsigned char *old_pixels = (unsigned char *)surface[12];
+  unsigned pixel_count = get_pixel_count(surface);
+  unsigned new_bytes = format.Bytes();
+  unsigned old_bytes = old.Bytes();
+  surface[12] = (unsigned)alloc_zeroed(new_bytes * pixel_count, 1, 1);
+  unsigned char *dst = (unsigned char *)surface[12];
+  unsigned char *src = old_pixels;
   unsigned pixel;
   if (0) pixel = old.r | old.g | old.b | old.a;
-  for (unsigned i = 0; i < count; i++)
+  for (unsigned i = 0; i < pixel_count; i++)
   {
-    if (oldSize == 1)
+    if (old_bytes == 1)
       pixel = src[0];
-    else if (oldSize == 2)
+    else if (old_bytes == 2)
       pixel = src[0] | ((unsigned)src[1] << 8);
-    else if (oldSize == 4)
+    else if (old_bytes == 4)
       pixel = (((unsigned)src[3] << 8 | src[2]) << 8 | src[1]) << 8 | src[0];
     pixel = CHANNEL127D60(r, rs) | CHANNEL127D60(b, bs) | CHANNEL127D60(g, gs) | CHANNEL127D60(a, as);
-    if (size == 1)
+    if (new_bytes == 1)
       dst[0] = (unsigned char)pixel;
-    else if (size == 2)
+    else if (new_bytes == 2)
     {
       dst[1] = (unsigned char)(pixel >> 8);
       dst[0] = (unsigned char)pixel;
     }
-    else if (size == 4)
+    else if (new_bytes == 4)
     {
       dst[1] = (unsigned char)(pixel >> 8);
       dst[2] = (unsigned char)(pixel >> 16);
       dst[3] = (unsigned char)(pixel >> 24);
       dst[0] = (unsigned char)pixel;
     }
-    src += oldSize;
-    dst += size;
+    src += old_bytes;
+    dst += new_bytes;
   }
-  *(PixelFormat127D60 *)p = format;
-  heap_free(oldData);
+  *(PixelFormat127D60 *)surface = format;
+  heap_free(old_pixels);
 }
 extern unsigned short D_0000FFFF;
 void _func_00127FF0(unsigned short *p)
