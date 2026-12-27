@@ -808,6 +808,10 @@ void * __stdcall func_0010D24A(Heap *heap, unsigned long size)
 
 #pragma optimize("y", off)
 #pragma optimize("s", on)
+/* Frees a heap block. If the block covers whole pages that can go back to the
+   system, those pages are decommitted (the free space around them is merged
+   into the neighbouring free entries); otherwise the block goes to the normal
+   free path, func_0010CBE9. */
 void __stdcall func_0010D3D1(Heap *heap, HeapFreeEntry *block, unsigned long freeSize)
 {
   if (*((int *) (((char *) heap) + 0x584)))
@@ -831,11 +835,11 @@ void __stdcall func_0010D3D1(Heap *heap, HeapFreeEntry *block, unsigned long fre
   }
   HeapFreeEntry *after = 0;
   HeapFreeEntry *tail = block + freeSize;
-  unsigned long bytes = ((unsigned long) tail) & 0xfffff000;
-  unsigned long trailing = (((char *) tail) - ((char *) bytes)) >> 4;
+  unsigned long size = ((unsigned long) tail) & 0xfffff000;
+  unsigned long trailing = (((char *) tail) - ((char *) size)) >> 4;
   if (((unsigned short) trailing) == 1)
   {
-    bytes -= 0x1000;
+    size -= 0x1000;
     trailing = 0x101;
   }
   else
@@ -845,25 +849,25 @@ void __stdcall func_0010D3D1(Heap *heap, HeapFreeEntry *block, unsigned long fre
   }
   unsigned long tailSize = (unsigned short) trailing;
   tail -= tailSize;
-  if (bytes > ((unsigned long) base))
+  if (size > ((unsigned long) base))
   {
-    bytes -= (unsigned long) base;
+    size -= (unsigned long) base;
   }
   else
   {
-    bytes = 0;
+    size = 0;
   }
-  if (bytes)
+  if (size)
   {
     void *range = func_0010C5E5(seg);
     if (range)
     {
-      long status = NtFreeVirtualMemory(&base, &bytes, 0x4000);
+      long status = NtFreeVirtualMemory(&base, &size, 0x4000);
       func_0010C705(seg, range);
       if (status >= 0)
       {
-        func_0010C726(seg, (unsigned long) base, bytes);
-        seg->UnCommittedPages += bytes >> 12;
+        func_0010C726(seg, (unsigned long) base, size);
+        seg->UnCommittedPages += size >> 12;
         if ((unsigned short) leading)
         {
           block->Flags = 0x10;
@@ -879,7 +883,7 @@ void __stdcall func_0010D3D1(Heap *heap, HeapFreeEntry *block, unsigned long fre
           seg->LastEntry = before;
         }
         else
-          if ((((char *) seg->LastEntry) >= base) && (((char *) seg->LastEntry) < (base + bytes)))
+          if ((((char *) seg->LastEntry) >= base) && (((char *) seg->LastEntry) < (base + size)))
         {
           seg->LastEntry = *((HeapFreeEntry **) (((char *) seg) + 0x28));
         }
