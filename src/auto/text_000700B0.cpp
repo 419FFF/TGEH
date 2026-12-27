@@ -74,7 +74,7 @@ void func_00070190(void) { int a[21]; memset(a,0,sizeof(a)); a[0]=0;a[1]=0;a[2]=
 void func_00070200(float *param_1, float *param_2)
 {
   int pack_argb(int, int, int, int);
-  void func_00137A20(void);
+  void flush_vertex(void);
   void func_00137A60(int);
   extern float g_vertex_z, g_vertex_x, g_vertex_y;
   int h;
@@ -82,27 +82,27 @@ void func_00070200(float *param_1, float *param_2)
 
   h = pack_argb(((int *)param_1)[0], ((int *)param_1)[1], ((int *)param_1)[2], ((int *)param_1)[3]);
   b = param_2[1]; a = param_2[0];
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = a; g_vertex_y = b; g_vertex_z = 1.0f;
   func_00137A60(h);
   b = param_2[1]; a = param_2[2];
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = a; g_vertex_y = b; g_vertex_z = 1.0f;
   func_00137A60(h);
   b = param_2[3]; a = param_2[2];
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = a; g_vertex_y = b; g_vertex_z = 1.0f;
   func_00137A60(h);
   b = param_2[3]; a = param_2[2];
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = a; g_vertex_y = b; g_vertex_z = 1.0f;
   func_00137A60(h);
   b = param_2[3]; a = param_2[0];
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = a; g_vertex_y = b; g_vertex_z = 1.0f;
   func_00137A60(h);
   b = param_2[1]; a = param_2[0];
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = a; g_vertex_y = b; g_vertex_z = 1.0f;
   func_00137A60(h);
 }
@@ -449,7 +449,7 @@ void func_00070D70(char c, float *p2, float *p3, int p4, int *p5, int *p6)
   extern int D_002FA320;
   extern char D_002FA31C;
   extern float g_vertex_z, g_vertex_x, g_vertex_y;
-  int func_00137A20(void);
+  int flush_vertex(void);
   int func_00137A60(int);
   int func_00137A90(int, int);
   extern EdgeSeg D_002FA328[];
@@ -477,32 +477,32 @@ void func_00070D70(char c, float *p2, float *p3, int p4, int *p5, int *p6)
   {
     float x, y;
     y = p2[1]; x = p2[0];
-    func_00137A20();
+    flush_vertex();
     g_vertex_x = x; g_vertex_y = y; g_vertex_z = 0;
     func_00137A60(p4);
     func_00137A90(p5[0], p6[0]);
     y = p2[1]; x = p3[0];
-    func_00137A20();
+    flush_vertex();
     g_vertex_x = x; g_vertex_y = y; g_vertex_z = 0;
     func_00137A60(p4);
     func_00137A90(p5[1], p6[0]);
     y = p3[1]; x = p3[0];
-    func_00137A20();
+    flush_vertex();
     g_vertex_x = x; g_vertex_y = y; g_vertex_z = 0;
     func_00137A60(p4);
     func_00137A90(p5[1], p6[1]);
     y = p3[1]; x = p3[0];
-    func_00137A20();
+    flush_vertex();
     g_vertex_x = x; g_vertex_y = y; g_vertex_z = 0;
     func_00137A60(p4);
     func_00137A90(p5[1], p6[1]);
     y = p3[1]; x = p2[0];
-    func_00137A20();
+    flush_vertex();
     g_vertex_x = x; g_vertex_y = y; g_vertex_z = 0;
     func_00137A60(p4);
     func_00137A90(p5[0], p6[1]);
     y = p2[1]; x = p2[0];
-    func_00137A20();
+    flush_vertex();
     g_vertex_x = x; g_vertex_y = y; g_vertex_z = 0;
     func_00137A60(p4);
     func_00137A90(p5[0], p6[0]);

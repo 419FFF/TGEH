@@ -43,12 +43,12 @@ struct ShadowSlot {
 extern float g_vertex_x, g_vertex_y, g_vertex_z;
 extern "C" void *memset(void *, int, unsigned int);
 extern "C" void *memcpy(void *, const void *, unsigned int);
-void func_00137A20(void);
+void flush_vertex(void);
 void func_00137A60(int);
 struct ShadowTri { float v[4][4]; };
 inline void EmitVertexAt(const float *v, int color)
 {
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = v[0];
   g_vertex_y = v[1];
   g_vertex_z = v[2];
@@ -56,7 +56,7 @@ inline void EmitVertexAt(const float *v, int color)
 }
 inline void EmitVertex(float x, float y, float z, int color)
 {
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = x;
   g_vertex_y = y;
   g_vertex_z = z;

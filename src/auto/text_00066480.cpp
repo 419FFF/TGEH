@@ -208,7 +208,7 @@ void func_000669E0(void)
 void func_00066A50(float *color, float *rect, int *uv0, int *uv1)
 {
   int pack_argb(int, int, int, int);
-  void func_00137A20(void);
+  void flush_vertex(void);
   void func_00137A60(int);
   void func_00137A90(int, int);
   extern float g_vertex_z, g_vertex_x, g_vertex_y;
@@ -217,32 +217,32 @@ void func_00066A50(float *color, float *rect, int *uv0, int *uv1)
 
   h = pack_argb(((int *)color)[0], ((int *)color)[1], ((int *)color)[2], ((int *)color)[3]);
   b = rect[1]; a = rect[0];
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = a; g_vertex_y = b; g_vertex_z = 1.0f;
   func_00137A60(h);
   func_00137A90(uv0[0], uv0[1]);
   b = rect[1]; a = rect[2];
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = a; g_vertex_y = b; g_vertex_z = 1.0f;
   func_00137A60(h);
   func_00137A90(uv1[0], uv0[1]);
   b = rect[3]; a = rect[2];
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = a; g_vertex_y = b; g_vertex_z = 1.0f;
   func_00137A60(h);
   func_00137A90(uv1[0], uv1[1]);
   b = rect[3]; a = rect[2];
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = a; g_vertex_y = b; g_vertex_z = 1.0f;
   func_00137A60(h);
   func_00137A90(uv1[0], uv1[1]);
   b = rect[3]; a = rect[0];
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = a; g_vertex_y = b; g_vertex_z = 1.0f;
   func_00137A60(h);
   func_00137A90(uv0[0], uv1[1]);
   b = rect[1]; a = rect[0];
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = a; g_vertex_y = b; g_vertex_z = 1.0f;
   func_00137A60(h);
   func_00137A90(uv0[0], uv0[1]);

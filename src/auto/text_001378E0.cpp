@@ -67,7 +67,7 @@ void func_001378E0(int a, unsigned int b)
     }
     func_0014DD40(t);
 }
-void func_00137A20(void){extern unsigned char D_00332734;extern int g_vertex_z,g_vertex_y,g_vertex_x;void __stdcall func_0014DC90(int,int,int,int,int);if(!D_00332734)func_0014DC90(-1,g_vertex_x,g_vertex_y,g_vertex_z,0x3f800000);else D_00332734=0;}
+void flush_vertex(void){extern unsigned char D_00332734;extern int g_vertex_z,g_vertex_y,g_vertex_x;void __stdcall func_0014DC90(int,int,int,int,int);if(!D_00332734)func_0014DC90(-1,g_vertex_x,g_vertex_y,g_vertex_z,0x3f800000);else D_00332734=0;}
 
 #pragma optimize("", on)
 void func_00137A60(int a0) {

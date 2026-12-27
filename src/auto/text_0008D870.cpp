@@ -808,13 +808,13 @@ static __declspec(noinline) void func_0008EDF0(float *p)
   struct Emit {
     static __forceinline void Vertex(float x, float y, float z, int color, float u, float v)
     {
-      void func_00137A20();
+      void flush_vertex();
       void func_00137A60(int);
       void func_00137A90(float, float);
       extern float g_vertex_x;
       extern float g_vertex_y;
       extern float g_vertex_z;
-      func_00137A20();
+      flush_vertex();
       g_vertex_x = x;
       g_vertex_y = y;
       g_vertex_z = z;

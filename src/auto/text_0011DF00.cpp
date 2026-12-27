@@ -250,7 +250,7 @@ void func_0011E4A0(float x0, float y0, float x1, float y1, int *uv0, int *uv1, i
 {
   int pack_argb(int, int, int, int);
   void func_001378E0(int, int);
-  void func_00137A20(void);
+  void flush_vertex(void);
   extern float g_vertex_x, g_vertex_y, g_vertex_z;
   void func_00137A60(int);
   void func_00137A90(int, int);
@@ -267,7 +267,7 @@ void func_0011E4A0(float x0, float y0, float x1, float y1, int *uv0, int *uv1, i
     flags |= 2;
   func_001378E0(8, flags);
 
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = x0;
   g_vertex_y = y0;
   g_vertex_z = z;
@@ -276,7 +276,7 @@ void func_0011E4A0(float x0, float y0, float x1, float y1, int *uv0, int *uv1, i
   if (uv0)
     func_00137A90(uv0[0], uv0[1]);
 
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = x1;
   g_vertex_y = y0;
   g_vertex_z = z;
@@ -285,7 +285,7 @@ void func_0011E4A0(float x0, float y0, float x1, float y1, int *uv0, int *uv1, i
   if (uv0)
     func_00137A90(uv1[0], uv0[1]);
 
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = x1;
   g_vertex_y = y1;
   g_vertex_z = z;
@@ -294,7 +294,7 @@ void func_0011E4A0(float x0, float y0, float x1, float y1, int *uv0, int *uv1, i
   if (uv0)
     func_00137A90(uv1[0], uv1[1]);
 
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = x1;
   g_vertex_y = y1;
   g_vertex_z = z;
@@ -303,7 +303,7 @@ void func_0011E4A0(float x0, float y0, float x1, float y1, int *uv0, int *uv1, i
   if (uv0)
     func_00137A90(uv1[0], uv1[1]);
 
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = x0;
   g_vertex_y = y1;
   g_vertex_z = z;
@@ -312,7 +312,7 @@ void func_0011E4A0(float x0, float y0, float x1, float y1, int *uv0, int *uv1, i
   if (uv0)
     func_00137A90(uv0[0], uv1[1]);
 
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = x0;
   g_vertex_y = y0;
   g_vertex_z = z;

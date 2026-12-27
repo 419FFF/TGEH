@@ -6,12 +6,12 @@ struct S_002FE120 { int active; float t; float limit; float k0; float k1; char p
 extern float float_1_0, _D_00329234, float_0_0, _D_001D6F38;
 extern float g_vertex_x, g_vertex_y, g_vertex_z;
 float _func_0012EA60(float *);
-void _func_00137A20(void);
+void flush_vertex(void);
 void _func_00137A60(int);
 void _func_00137A90(float, float);
 #define TRAIL_EMIT(px, py, pz, u, v) \
   p.z = (pz); p.y = (py); p.x = (px); \
-  _func_00137A20(); \
+  flush_vertex(); \
   *(TrailVec *)&g_vertex_x = p; \
   _func_00137A60(n->color); \
   _func_00137A90(u, v);

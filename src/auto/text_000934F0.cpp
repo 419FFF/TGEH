@@ -20,12 +20,12 @@ struct S_00306E68 {
 
 struct Vec2_000934F0 { float u, v; };
 extern S_00306E68_row g_vertex_x;
-int func_00137A20(...);
+int flush_vertex(...);
 int func_00137A90(float, float);
 
 static __forceinline void vert_000934F0(const S_00306E68_row &pos, float u, float v)
 {
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = pos;
   func_00137A90(u, v);
 }
@@ -258,7 +258,7 @@ void func_00093E00(int param_1)
   float func_00131250(float);
   extern float D_001D2A2C;
   int func_001313C0(float);
-  int func_00137A20(...);
+  int flush_vertex(...);
   extern S_00306E68_row g_vertex_x;
   int func_00137A90(float,float);
   int func_00137AB0(...);
@@ -326,19 +326,19 @@ void func_00093E00(int param_1)
       uc-=originU; vc-=originV;
       {
         S_00306E68_row *p=&points[a];
-        func_00137A20();
+        flush_vertex();
         g_vertex_x=*p;
         func_00137A90(ua-originU,va-originV);
       }
       {
         S_00306E68_row *p=&points[b];
-        func_00137A20();
+        flush_vertex();
         g_vertex_x=*p;
         func_00137A90(ub-originU,vb-originV);
       }
       {
         S_00306E68_row *p=&points[c];
-        func_00137A20();
+        flush_vertex();
         g_vertex_x=*p;
         func_00137A90(uc,vc);
       }

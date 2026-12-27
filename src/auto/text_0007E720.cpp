@@ -48,7 +48,7 @@ void func_0007E720(void)
   void *func_00116A90(int, int, int);
   int vec3_cross(float *, float *, float *);
   float func_0012EA60(float *);
-  int func_00137A20(void);
+  int flush_vertex(void);
   int func_00137A90(float, float);
   int func_00137AB0(void);
   int func_00137030(void);
@@ -172,21 +172,21 @@ void func_0007E720(void)
     *(int *)&obj->pz = *(int *)&obj->z;
     for (j = 0; j < obj->count; j++) {
       v = obj->pts[j].a;
-      func_00137A20();
+      flush_vertex();
       g_vertex_x = v[0];
       g_vertex_y = v[1];
       g_vertex_z = v[2];
       t = obj->uvs[j].a;
       func_00137A90(t[0], t[1]);
       v = obj->pts[j].b;
-      func_00137A20();
+      flush_vertex();
       g_vertex_x = v[0];
       g_vertex_y = v[1];
       g_vertex_z = v[2];
       t = obj->uvs[j].b;
       func_00137A90(t[0], t[1]);
       v = obj->pts[j].c;
-      func_00137A20();
+      flush_vertex();
       g_vertex_x = v[0];
       g_vertex_y = v[1];
       g_vertex_z = v[2];

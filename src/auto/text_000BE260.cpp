@@ -27,7 +27,7 @@ extern float g_vertex_x, g_vertex_y, g_vertex_z;
 extern void func_001364D0(void*);
 extern void func_001378E0(int, int);
 extern unsigned int pack_argb(float, float, float, float);
-extern void func_00137A20(void);
+extern void flush_vertex(void);
 extern void func_00137A60(unsigned int);
 extern void func_00137A90(float, float);
 extern void func_00137AB0(void);
@@ -37,7 +37,7 @@ extern float func_00131760(void);
     points[i + n].y = D_00314E54->rings[0][i + n].y; \
     points[i + n].z = D_00314E54->rings[0][i + n].z
 static __forceinline void beamVertex(float x, float y, float z) {
-    func_00137A20();
+    flush_vertex();
     g_vertex_x = x;
     g_vertex_y = y;
     g_vertex_z = z;

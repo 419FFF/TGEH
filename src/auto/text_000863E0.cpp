@@ -22,14 +22,14 @@ void _func_00133F30(int *);
 void _func_001378E0(int, int);
 int _func_00136F80(char *, int);
 int _func_001313C0(float);
-void _func_00137A20(void);
+void flush_vertex(void);
 void _func_00137A60(int);
 void _func_00137A90(float, float);
 void _func_00137AB0(void);
 
 static __forceinline void vertex_000863E0(const Vec3_000863E0 *pos, int color, float u, float v)
 {
-    _func_00137A20();
+    flush_vertex();
     g_vertex_x = *pos;
     _func_00137A60(color);
     _func_00137A90(u, v);
@@ -38,7 +38,7 @@ static __forceinline void vertex_000863E0(const Vec3_000863E0 *pos, int color, f
 extern float g_vertex_y, g_vertex_z;
 static __forceinline void vert_000863E0(const Vec3_000863E0 &pos, int color, float u, float v)
 {
-    _func_00137A20();
+    flush_vertex();
     *(float *)&g_vertex_x = pos.x;
     g_vertex_y = pos.y;
     g_vertex_z = pos.z;

@@ -77,8 +77,8 @@ char *_func_00120FA0(char *s, char *out, float *width)
 static __forceinline void glyph_vertex(float x, float y, float z)
 {
     extern float g_vertex_x, g_vertex_y, g_vertex_z;
-    void func_00137A20(void);
-    func_00137A20();
+    void flush_vertex(void);
+    flush_vertex();
     g_vertex_x = x;
     g_vertex_y = y;
     g_vertex_z = z;

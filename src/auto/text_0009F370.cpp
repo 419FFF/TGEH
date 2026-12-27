@@ -268,7 +268,7 @@ void func_001383B0(void);
 void func_001378E0(int, int);
 float func_00131760(void);
 int func_001313C0(float);
-void func_00137A20(void);
+void flush_vertex(void);
 void func_00137A70(Color4 *);
 void func_00137A90(float, float);
 void func_00137AB0(void);
@@ -281,7 +281,7 @@ static inline void beam_position(float x, float y, float z)
     g_vertex_x.z = z;
 }
 #define BEAM_VERTEX(pos, col, u, v) \
-    func_00137A20(); \
+    flush_vertex(); \
     beam_position((pos).x, (pos).y, (pos).z); \
     func_00137A70(&(col)); \
     func_00137A90(u, v);

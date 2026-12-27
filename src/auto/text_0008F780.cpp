@@ -129,8 +129,8 @@ struct Mark { float r, g, b, fade, size, life; int pad[2]; float m[12]; V3 pos; 
 static __forceinline void Vertex_8FC60(float x, float y, float z)
 {
   extern float g_vertex_x, g_vertex_y, g_vertex_z;
-  int func_00137A20(...);
-  func_00137A20();
+  int flush_vertex(...);
+  flush_vertex();
   g_vertex_x = x;
   g_vertex_y = y;
   g_vertex_z = z;

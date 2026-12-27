@@ -10,7 +10,7 @@ extern "C" void _WriteBarrier(void);
 extern float float_1_0, _D_00329234, float_0_0, _D_001D6F38;
 extern float g_vertex_x, g_vertex_y, g_vertex_z;
 float _func_0012EA60(float *);
-void _func_00137A20(void);
+void flush_vertex(void);
 void _func_00137A60(int);
 void _func_00137A90(float, float);
 struct TrailVec { float x, y, z; };
@@ -19,7 +19,7 @@ struct TrailHead { char unk0[8]; TrailVec pos; char unk14[8]; TrailNode *node; }
 
 static __forceinline void trail_vertex(TrailNode *n, float x, float y, float z, float u, float v)
 {
-  _func_00137A20();
+  flush_vertex();
   g_vertex_x = x;
   g_vertex_y = y;
   g_vertex_z = z;

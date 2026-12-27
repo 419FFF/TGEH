@@ -378,9 +378,9 @@ static unsigned char D_002FA5BB;
 /* Starts the next vertex of a screen quad at x, y. */
 static __forceinline void BeginVertex(float x, float y)
 {
-  void func_00137A20(void);
+  void flush_vertex(void);
   extern float g_vertex_x, g_vertex_y, g_vertex_z;
-  func_00137A20();
+  flush_vertex();
   g_vertex_x = x;
   g_vertex_y = y;
   g_vertex_z = 0.0f;

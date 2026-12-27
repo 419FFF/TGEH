@@ -95,18 +95,18 @@ void func_000C2F80(float *param_1, float *param_2)
     static __forceinline void xyz(float x, float y, float z)
     {
       extern float g_vertex_x, g_vertex_y, g_vertex_z;
-      void func_00137A20(void);
+      void flush_vertex(void);
       void func_00137A60(int);
-      func_00137A20();
+      flush_vertex();
       g_vertex_x = x; g_vertex_y = y; g_vertex_z = z;
       func_00137A60(-1);
     }
     static __forceinline void pos(const C2FVec *v)
     {
       extern float g_vertex_x, g_vertex_y, g_vertex_z;
-      void func_00137A20(void);
+      void flush_vertex(void);
       void func_00137A60(int);
-      func_00137A20();
+      flush_vertex();
       g_vertex_x = v->x; g_vertex_y = v->y; g_vertex_z = v->z;
       func_00137A60(-1);
     }

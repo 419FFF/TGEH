@@ -23,7 +23,7 @@ void func_0007D780(int obj, int param_2, char draw)
   void func_001364D0(float *);
   void func_00131270(float, float *, float *);
   void func_001378E0(int, int);
-  void func_00137A20(void);
+  void flush_vertex(void);
   void func_00137A90(float, float);
   void func_00137AB0(void);
   extern float float_0_0, g_time, D_001D4F8C, D_001D2868;
@@ -81,12 +81,12 @@ void func_0007D780(int obj, int param_2, char draw)
   corners[4] = cos_sz + sin_sz; corners[5] = sin_a - cos_a;
   corners[6] = sin_sz - cos_sz; corners[7] = -sin_a - cos_a;
   func_001378E0(3, 5);
-  func_00137A20(); g_vertex_x.x = corners[0]; g_vertex_y = corners[1]; g_vertex_z = 0.0f; func_00137A90(0.0f, 0.0f);
-  func_00137A20(); g_vertex_x.x = corners[2]; g_vertex_y = corners[3]; g_vertex_z = 0.0f; func_00137A90(0.0f, 1.0f);
-  func_00137A20(); g_vertex_x.x = corners[4]; g_vertex_y = corners[5]; g_vertex_z = 0.0f; func_00137A90(1.0f, 1.0f);
-  func_00137A20(); g_vertex_x.x = corners[4]; g_vertex_y = corners[5]; g_vertex_z = 0.0f; func_00137A90(1.0f, 1.0f);
-  func_00137A20(); g_vertex_x.x = corners[6]; g_vertex_y = corners[7]; g_vertex_z = 0.0f; func_00137A90(1.0f, 0.0f);
-  func_00137A20(); g_vertex_x.x = corners[0]; g_vertex_y = corners[1]; g_vertex_z = 0.0f; func_00137A90(0.0f, 0.0f);
+  flush_vertex(); g_vertex_x.x = corners[0]; g_vertex_y = corners[1]; g_vertex_z = 0.0f; func_00137A90(0.0f, 0.0f);
+  flush_vertex(); g_vertex_x.x = corners[2]; g_vertex_y = corners[3]; g_vertex_z = 0.0f; func_00137A90(0.0f, 1.0f);
+  flush_vertex(); g_vertex_x.x = corners[4]; g_vertex_y = corners[5]; g_vertex_z = 0.0f; func_00137A90(1.0f, 1.0f);
+  flush_vertex(); g_vertex_x.x = corners[4]; g_vertex_y = corners[5]; g_vertex_z = 0.0f; func_00137A90(1.0f, 1.0f);
+  flush_vertex(); g_vertex_x.x = corners[6]; g_vertex_y = corners[7]; g_vertex_z = 0.0f; func_00137A90(1.0f, 0.0f);
+  flush_vertex(); g_vertex_x.x = corners[0]; g_vertex_y = corners[1]; g_vertex_z = 0.0f; func_00137A90(0.0f, 0.0f);
   func_00137AB0();
 
   func_00131270(D_001D2868 - spin->angle, &sin_a, &cos_a);
@@ -99,12 +99,12 @@ void func_0007D780(int obj, int param_2, char draw)
   corners[4] = cos_sz + sin_sz; corners[5] = sin_a - cos_a;
   corners[6] = sin_sz - cos_sz; corners[7] = -sin_a - cos_a;
   func_001378E0(3, 5);
-  func_00137A20(); g_vertex_x.x = corners[0]; g_vertex_y = corners[1]; g_vertex_z = 0.0f; func_00137A90(0.0f, 0.0f);
-  func_00137A20(); g_vertex_x.x = corners[2]; g_vertex_y = corners[3]; g_vertex_z = 0.0f; func_00137A90(0.0f, 1.0f);
-  func_00137A20(); g_vertex_x.x = corners[4]; g_vertex_y = corners[5]; g_vertex_z = 0.0f; func_00137A90(1.0f, 1.0f);
-  func_00137A20(); g_vertex_x.x = corners[4]; g_vertex_y = corners[5]; g_vertex_z = 0.0f; func_00137A90(1.0f, 1.0f);
-  func_00137A20(); g_vertex_x.x = corners[6]; g_vertex_y = corners[7]; g_vertex_z = 0.0f; func_00137A90(1.0f, 0.0f);
-  func_00137A20(); g_vertex_x.x = corners[0]; g_vertex_y = corners[1]; g_vertex_z = 0.0f; func_00137A90(0.0f, 0.0f);
+  flush_vertex(); g_vertex_x.x = corners[0]; g_vertex_y = corners[1]; g_vertex_z = 0.0f; func_00137A90(0.0f, 0.0f);
+  flush_vertex(); g_vertex_x.x = corners[2]; g_vertex_y = corners[3]; g_vertex_z = 0.0f; func_00137A90(0.0f, 1.0f);
+  flush_vertex(); g_vertex_x.x = corners[4]; g_vertex_y = corners[5]; g_vertex_z = 0.0f; func_00137A90(1.0f, 1.0f);
+  flush_vertex(); g_vertex_x.x = corners[4]; g_vertex_y = corners[5]; g_vertex_z = 0.0f; func_00137A90(1.0f, 1.0f);
+  flush_vertex(); g_vertex_x.x = corners[6]; g_vertex_y = corners[7]; g_vertex_z = 0.0f; func_00137A90(1.0f, 0.0f);
+  flush_vertex(); g_vertex_x.x = corners[0]; g_vertex_y = corners[1]; g_vertex_z = 0.0f; func_00137A90(0.0f, 0.0f);
   func_00137AB0();
   (*(short *)(D_002FADF0 + 0x2a))--;
 }

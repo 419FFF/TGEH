@@ -14,7 +14,7 @@ extern void __cdecl _func_0011CE50(int, int, int, int, int);
 extern void __cdecl _func_0011CF30(int, int, int);
 
 struct V3_7BE40 { float x, y, z; };
-extern void __cdecl _func_00137A20(void);
+extern void __cdecl flush_vertex(void);
 extern void __cdecl _func_00137A60(int);
 extern void __cdecl _func_00137A90(int, int);
 static inline void vtx_7BE40(struct V3_7BE40 v, int col, int u, int w)
@@ -22,7 +22,7 @@ static inline void vtx_7BE40(struct V3_7BE40 v, int col, int u, int w)
   extern undefined4 g_vertex_x;
   extern undefined4 g_vertex_y;
   extern undefined4 g_vertex_z;
-  _func_00137A20();
+  flush_vertex();
   *(struct V3_7BE40 *)&g_vertex_x = v;
   _func_00137A60(col);
   _func_00137A90(u, w);
@@ -33,7 +33,7 @@ static inline void vtx3_7BE40(float x, float y, float z, int col, int u, int w)
   extern float g_vertex_x;
   extern float g_vertex_y;
   extern float g_vertex_z;
-  _func_00137A20();
+  flush_vertex();
   g_vertex_x = x;
   g_vertex_y = y;
   g_vertex_z = z;

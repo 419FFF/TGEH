@@ -59,7 +59,7 @@ void _func_001378E0(int,int);
 void _func_00133F30(void*);
 void _func_0011E4A0(int,int,float,float,int,int,float*,float);
 void _func_0014E4A0_24(int,int,int,int,float,int);
-void func_00137A20();
+void flush_vertex();
 void func_00137A70(float *);
 extern float g_vertex_x, g_vertex_y, g_vertex_z;
 
@@ -316,13 +316,13 @@ static inline void spin_floats(float *p) {
 #define COUNTER counters.items[i]
 /* One vertex of an immediate-mode primitive. */
 static __forceinline void draw_vertex(float x, float y, float z, float *color) {
-    func_00137A20();
+    flush_vertex();
     g_vertex_x = x;
     g_vertex_y = y;
     g_vertex_z = z;
     func_00137A70(color);
 }
-#define WEDGE_VERTEX(vx, vy) { float z = D_001E4654; func_00137A20(); g_vertex_x = vx; g_vertex_y = vy; g_vertex_z = z; func_00137A70(color); }
+#define WEDGE_VERTEX(vx, vy) { float z = D_001E4654; flush_vertex(); g_vertex_x = vx; g_vertex_y = vy; g_vertex_z = z; func_00137A70(color); }
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
