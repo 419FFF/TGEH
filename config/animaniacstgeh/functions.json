@@ -562178,6 +562178,7 @@
   "D_00324D80": "ambient_next_tick",
   "D_003252D4": "_tls_index",
   "D_0032923C": "g_time",
+  "D_0032B710": "g_hit_strips",
   "D_0032F750": "g_hit_strip_count",
   "D_0032F910": "g_prev_chans",
   "D_00331540": "g_key_value_list",
