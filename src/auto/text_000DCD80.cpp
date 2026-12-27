@@ -436,6 +436,9 @@ void func_000DD800(void)
 }
 
 #pragma optimize("a", off)
+// Per-frame update of the player's swing/trail effect: advances the swing
+// angle from the current target, records the tip position in the attached
+// object's history ring, clamps the swing angle, and draws it.
 void func_000DD930(void)
 {
  extern int D_0031EA8C,D_00307D08,D_00313B34,D_00313AD0,D_0031FC28,D_0031E764;
@@ -450,8 +453,8 @@ void func_000DD930(void)
  func_000DD800();
  if(!D_0031EA90) D_0031EA8C=0;
  else if(D_0031EA8C){
- amount=1.0f-**(float**)(D_0031EA8C+0x250);
- func_000ECB20(old[0xbe],old[0xbf],old[0xc0]);
+  amount=1.0f-**(float**)(D_0031EA8C+0x250);
+  func_000ECB20(old[0xbe],old[0xbf],old[0xc0]);
  }
  D_0031EA80=-*(float*)(*(int*)(D_00307D08+16)+D_00313B34*24);
  D_0031EA84=*(float*)(*(int*)(D_00307D08+16)+D_00313AD0*24);
@@ -462,8 +465,8 @@ void func_000DD930(void)
  D_0031EA6C+=D_0031FC2C;
  char *p=(char*)D_0031EA8C;
  if(p){
- ((float*)(p+0x27c))[((signed char*)p)[0x278]]=D_0031EA68;
- p[0x278]=(((signed char*)p)[0x278]+1)%30;
+  ((float*)(p+0x27c))[((signed char*)p)[0x278]]=D_0031EA68;
+  p[0x278]=(((signed char*)p)[0x278]+1)%30;
  }
  D_0031EA88=(D_0031EA80*0.100000001f+D_0031EA88)*D_001D29D8;
  if(D_0031EA88>0.69813174f) D_0031EA88=0.69813174f;
@@ -472,7 +475,7 @@ void func_000DD930(void)
  func_0012FE20(&D_0031E770,0,*(int*)&D_0031EA88,0);
  part_update_transform(&D_0031E770,D_0031E764);
  if(!old){
- func_000DD560(&D_0031E760);func_000DCD80();return;
+  func_000DD560(&D_0031E760);func_000DCD80();return;
  }
  *(char*)(*old+20)=0;
  func_000DD560(&D_0031E760);
