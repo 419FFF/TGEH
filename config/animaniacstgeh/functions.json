@@ -562249,6 +562249,7 @@
   "func_000D4920": "pulley_update",
   "func_000D5170": "part_update_transform",
   "func_000D5FF0": "body_save_prev_matrices",
+  "func_000D85F0": "dig_update_neighbours",
   "func_000DBE00": "squisher_grinder_update",
   "func_000DED90": "water_puzzle_init",
   "func_000E0C10": "draw_state_message",

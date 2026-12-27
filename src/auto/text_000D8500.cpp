@@ -77,7 +77,7 @@ static __forceinline bool dig_open_at(DigRoom *room, char x, char y)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
-void _func_000D85F0(char *param_1, char param_2)
+void dig_update_neighbours(char *param_1, char param_2)
 {
     extern int D_0031E508;
     DigPos *pos = (DigPos *)param_1;
@@ -138,7 +138,7 @@ void func_000D87B0(char *param_1)
   extern undefined D_001DB248;
   extern undefined D_001DB23C;
   char *func_000D72B0(char *a, char *b, char c, char d);
-  int func_000D85F0(char *a, int b);
+  int dig_update_neighbours(char *a, int b);
   int func_000D88D0(void *a);
   int sound_find(int a, void *b);
   int sound_play(int a, int b);
@@ -168,7 +168,7 @@ void func_000D87B0(char *param_1)
               piVar3 = (int *)func_000D72B0(param_1,local_4,cVar6,cVar5);
               if ((piVar3[1] == 0x14) && (D_0031E50C == 0)) {
                 piVar3[1] = 0;
-                func_000D85F0(local_4,1);
+                dig_update_neighbours(local_4,1);
                 *(int *)(iVar2 + 0xd804) = uVar4;
               }
               else if (*piVar3 == 3) {
@@ -217,7 +217,7 @@ void _func_000D8960(void)
   int func_000D73E0(...);
   int func_000D7450(...);
   int func_00127C30(...);
-  int func_000D85F0(DigPos *, int);
+  int dig_update_neighbours(DigPos *, int);
   struct Pixel { static __forceinline int Rgb(const unsigned char *p) { return (p[0] << 16) | (p[1] << 8) | p[2]; } };
   DigWorld *world = (DigWorld *)D_0031E508;
   int map = func_00126EC0(D_001DB254);
@@ -309,7 +309,7 @@ void _func_000D8960(void)
             break;
           }
           pos.x = x;
-          func_000D85F0(&pos, 0);
+          dig_update_neighbours(&pos, 0);
         }
       }
     }
@@ -463,7 +463,7 @@ void func_000D8EC0(void)
   char func_000D74D0(Item *);
   char func_000D8410(Cursor *, char);
   char func_000D79D0(Cursor *, Cursor *, int);
-  void func_000D85F0(Cursor *, int);
+  void dig_update_neighbours(Cursor *, int);
   char dir = -1;
   Work *menu = (Work *)D_0031E508;
   Cursor cur;
@@ -554,21 +554,21 @@ void func_000D8EC0(void)
       case 1:
         if (func_000D8410(&cur, dir)) {
           func_000D79D0(&menu->cur, &cur, 3);
-          func_000D85F0(&cur, 1);
+          dig_update_neighbours(&cur, 1);
         }
         break;
       case 0:
         menu->unkDA8C = g_game_time;
         menu->unkDA90 = dir;
         if (!func_000D79D0(&menu->cur, &cur, 3))
-          func_000D85F0(&cur, 1);
+          dig_update_neighbours(&cur, 1);
         break;
       }
     }
   }
 }
 
-void func_000D9230(void){extern int D_0031E508;extern float g_game_time;int func_000D8960(...);int func_000D85F0(...);char*base=(char*)D_0031E508;int i;for(i=0;i<0x96;i++){*(char*)(base+0xdcf4+i*20)=0;*(int*)(base+0xdcf0+i*20)=0;}for(i=0;i<0x32;i++){*(char*)(base+0xe964+i*28)=0;*(int*)(base+0xe95c+i*28)=0;*(int*)(base+0xe960+i*28)=3;*(int*)(base+0xe96c+i*28)=0;}func_000D8960();*(float*)(base+0xda8c)=g_game_time+160.0f;*(char*)(base+0xd804)=*(char*)(base+0xd808);*(char*)(base+0xd805)=*(char*)(base+0xd809);*(int*)(base+0xda94)=0;*(char*)(base+0xda98)=1;*(char*)(base+0xd806)=*(char*)(base+0xd80a);*(char*)(base+0xd807)=*(char*)(base+0xd80b);func_000D85F0(base+0xd804,1);}
+void func_000D9230(void){extern int D_0031E508;extern float g_game_time;int func_000D8960(...);int dig_update_neighbours(...);char*base=(char*)D_0031E508;int i;for(i=0;i<0x96;i++){*(char*)(base+0xdcf4+i*20)=0;*(int*)(base+0xdcf0+i*20)=0;}for(i=0;i<0x32;i++){*(char*)(base+0xe964+i*28)=0;*(int*)(base+0xe95c+i*28)=0;*(int*)(base+0xe960+i*28)=3;*(int*)(base+0xe96c+i*28)=0;}func_000D8960();*(float*)(base+0xda8c)=g_game_time+160.0f;*(char*)(base+0xd804)=*(char*)(base+0xd808);*(char*)(base+0xd805)=*(char*)(base+0xd809);*(int*)(base+0xda94)=0;*(char*)(base+0xda98)=1;*(char*)(base+0xd806)=*(char*)(base+0xd80a);*(char*)(base+0xd807)=*(char*)(base+0xd80b);dig_update_neighbours(base+0xd804,1);}
 
 void func_000D92E0(void)
 {
