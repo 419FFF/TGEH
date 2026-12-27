@@ -346,7 +346,10 @@ void func_001090B0(Buf1090B0 **particles, int emitter)
     func_0011CF90(emitter, 0, 0, 0xc2c80000, 0);
 }
 
-void func_001093A0(int param_1, int *param_2)
+// Sets up a new path-following effect for `owner` along `path`: records the path's total length
+// in the shared path globals, builds its name and attribute table, creates its two handles in the
+// next free slot and attaches them to `owner`.
+void func_001093A0(int owner, int *path_in)
 {
   struct Point { float x, y, z, w; };
   struct Path { int count; Point *points; };
@@ -368,13 +371,13 @@ void func_001093A0(int param_1, int *param_2)
   int func_0011E830(...);
   int func_00110550(...);
   extern int D_003252A8;
-  int a[61];
-  char buf[32];
+  int attrs[61];
+  char name[32];
   unsigned int i;
   float sum;
-  Path *path = (Path *)param_2;
+  Path *path = (Path *)path_in;
 
-  if (param_1 != 0 && path != 0) {
+  if (owner != 0 && path != 0) {
     i = 0;
     *(int *)&sum = 0;
     for (; i < path->count - 1U; i++) {
@@ -383,35 +386,35 @@ void func_001093A0(int param_1, int *param_2)
     }
     D_003252AC = (int)path;
     D_003252B0 = *(int *)&sum;
-    func_0013E469(buf, &D_001DEB98, path);
-    func_0011D000(buf, func_001090B0);
-    for (int k = 0; k < 61; k++) a[k] = 0;
-    a[36] = 2;
-    a[37] = 2;
-    a[0] = D_001DEB8C;
-    a[1] = D_001DEB90;
-    a[42] = 3;
-    a[43] = 3;
-    a[44] = 3;
-    a[45] = 3;
-    a[46] = 4;
-    a[47] = 5;
-    a[32] = 0;
-    a[33] = 0;
-    a[34] = 0;
-    a[35] = 0;
-    a[48] = 0;
-    a[54] = 0;
-    a[53] = 0;
-    a[55] = 0;
-    a[60] = 8;
-    a[57] = 300;
-    *(short *)&a[2] = D_001DEB94;
-    D_00325268[D_003252A8] = func_0011E840((s32)buf, a);
-    D_00325228[D_003252A8] = func_0011E480(buf, 300);
+    func_0013E469(name, &D_001DEB98, path);
+    func_0011D000(name, func_001090B0);
+    for (int k = 0; k < 61; k++) attrs[k] = 0;
+    attrs[36] = 2;
+    attrs[37] = 2;
+    attrs[0] = D_001DEB8C;
+    attrs[1] = D_001DEB90;
+    attrs[42] = 3;
+    attrs[43] = 3;
+    attrs[44] = 3;
+    attrs[45] = 3;
+    attrs[46] = 4;
+    attrs[47] = 5;
+    attrs[32] = 0;
+    attrs[33] = 0;
+    attrs[34] = 0;
+    attrs[35] = 0;
+    attrs[48] = 0;
+    attrs[54] = 0;
+    attrs[53] = 0;
+    attrs[55] = 0;
+    attrs[60] = 8;
+    attrs[57] = 300;
+    *(short *)&attrs[2] = D_001DEB94;
+    D_00325268[D_003252A8] = func_0011E840((s32)name, attrs);
+    D_00325228[D_003252A8] = func_0011E480(name, 300);
     func_0011DED0(D_00325228[D_003252A8]);
     func_0011E830(D_00325268[D_003252A8], D_00325228[D_003252A8]);
-    func_00110550(param_1, D_00325268[D_003252A8], 8);
+    func_00110550(owner, D_00325268[D_003252A8], 8);
     D_003252A8 = D_003252A8 + 1;
   }
 }
