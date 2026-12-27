@@ -136,6 +136,10 @@ static __forceinline void Vertex_8FC60(float x, float y, float z)
   D_00332740 = z;
 }
 
+// Draws every live mark as a textured, tinted quad. Each mark is a square
+// of half-size `half_size` rotated by its matrix and moved to its position.
+// Its colour and alpha fade with its remaining life; its type picks the
+// quarter of the atlas it samples.
 void draw_marks(void)
 {
   extern int mark_count;
@@ -152,42 +156,42 @@ void draw_marks(void)
   int func_00137A90(float, float);
   int func_00137AB0(...);
   __declspec(align(16)) float mtx[16];
-  float a, b;
-  int colour, n;
-  unsigned char last;
+  float alpha, half_size;
+  int colour, i;
+  unsigned char last_type;
   float u0, v0, u1, v1;
   V4 q0, q1, q2, q3;
   float ox, oy, oz;
 
-  last = 8;
+  last_type = 8;
   if (mark_count != 0) {
     func_0012F120(mtx);
     func_001364D0(mtx);
     func_00138440(0);
     func_00133F30(&D_00303C28);
     func_001378E0(3, 7);
-    for (n = 0; n < mark_count; n++) {
-      if (last != marks[n].type) {
-        switch (marks[n].type) {
+    for (i = 0; i < mark_count; i++) {
+      if (last_type != marks[i].type) {
+        switch (marks[i].type) {
         case 0: u0 = 0.0f; v0 = 0.0f; u1 = 0.5f; v1 = 0.5f; break;
         case 1: u0 = 0.5f; v0 = 0.0f; u1 = 1.0f; v1 = 0.5f; break;
         case 2: u0 = 0.0f; v0 = 0.5f; u1 = 0.5f; v1 = 1.0f; break;
         case 3: u0 = 0.5f; v0 = 0.5f; u1 = 1.0f; v1 = 1.0f; break;
         }
-        last = marks[n].type;
+        last_type = marks[i].type;
       }
-      a = marks[n].life * marks[n].life;
-      b = marks[n].size - a * marks[n].size;
-      colour = pack_argb(a * marks[n].r, a * marks[n].g, a * marks[n].b, 1.0f);
-      q0.x = -b; q0.y = b; q0.z = 0.0f;
-      q1.x = b; q1.y = b; q1.z = 0.0f;
-      q2.x = -b; q2.y = -b; q2.z = 0.0f;
-      q3.x = b; q3.y = -b; q3.z = 0.0f;
-      func_0012F610(&q0, marks[n].m);
-      func_0012F610(&q1, marks[n].m);
-      func_0012F610(&q2, marks[n].m);
-      func_0012F610(&q3, marks[n].m);
-      ox = marks[n].pos.x; oy = marks[n].pos.y; oz = marks[n].pos.z;
+      alpha = marks[i].life * marks[i].life;
+      half_size = marks[i].size - alpha * marks[i].size;
+      colour = pack_argb(alpha * marks[i].r, alpha * marks[i].g, alpha * marks[i].b, 1.0f);
+      q0.x = -half_size; q0.y = half_size; q0.z = 0.0f;
+      q1.x = half_size; q1.y = half_size; q1.z = 0.0f;
+      q2.x = -half_size; q2.y = -half_size; q2.z = 0.0f;
+      q3.x = half_size; q3.y = -half_size; q3.z = 0.0f;
+      func_0012F610(&q0, marks[i].m);
+      func_0012F610(&q1, marks[i].m);
+      func_0012F610(&q2, marks[i].m);
+      func_0012F610(&q3, marks[i].m);
+      ox = marks[i].pos.x; oy = marks[i].pos.y; oz = marks[i].pos.z;
       q0.x = *(volatile float *)&q0.x + ox; q0.y += oy; q0.z = *(volatile float *)&q0.z + oz;
       q1.x = *(volatile float *)&q1.x + ox; q1.y += oy; q1.z = *(volatile float *)&q1.z + oz;
       q2.x = *(volatile float *)&q2.x + ox; q2.y += oy; q2.z = *(volatile float *)&q2.z + oz;
