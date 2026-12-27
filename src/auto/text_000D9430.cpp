@@ -200,6 +200,8 @@ void __cdecl _func_000D9B60(void) {
 void __cdecl _func_000D9BF0(int p) { extern int _D_0031E514; extern char _D_001DB33C; extern int __cdecl sound_find(int,void*); extern void __cdecl sound_play(int,int); extern void __cdecl _func_00110060(int,void*); extern void __cdecl Burst_Spawn(int,void*); extern void __cdecl _func_00063F60(int,int,int); __declspec(align(16)) float m[16]; sound_play(sound_find(*(int *)(_D_0031E514+0x10),&_D_001DB33C),0); _func_00110060(p,m); Burst_Spawn(0x43960000,&m[12]); _func_00063F60(0,0x40a00000,0x3f800000); }
 
 #pragma optimize("", on)
+// Resets the camera shake: fills the ten shake parts (the node each one moves, the position it
+// moves from, and its move and turn amounts), then clears the shake's flag and time.
 void __cdecl _func_000D9C50(void)
 {
   extern char *D_0031E514;
