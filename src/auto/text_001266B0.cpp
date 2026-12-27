@@ -385,7 +385,7 @@ char* func_00127200(char* name)
     void func_00126300(int);
     int file_open(char*, int);
     int func_0012D240(int);
-    void func_00131D10(int);
+    void file_close(int);
     int func_00116A90(int, int, int);
     extern int D_001DF6E8;
     char buf[256];
@@ -406,7 +406,7 @@ char* func_00127200(char* name)
         if (h == 0)
             return 0;
         r = (char*)func_0012D240(h);
-        func_00131D10(h);
+        file_close(h);
     }
     if (r == 0)
         return 0;

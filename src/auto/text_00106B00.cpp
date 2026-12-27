@@ -50,7 +50,7 @@ void _func_00106B00(char *s)
 {
   int file_open(char *, int);
   void file_read(int, void *, int);
-  void _func_00131D10(int);
+  void file_close(int);
   void *_func_00116A90(int, int, int);
   void _func_0006F6C0(char *);
   extern unsigned int D_0032511C;
@@ -165,7 +165,7 @@ void _func_00106B00(char *s)
       p->links = 0;
     }
   }
-  _func_00131D10(file);
+  file_close(file);
   for (i = 0; i != hdr.count; i++) {
     p = (Tex *)D_00325120[i];
     for (j = 0; j < p->numLinks; j++) {

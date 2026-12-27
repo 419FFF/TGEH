@@ -124,7 +124,7 @@ void _func_0012E280(unsigned int *out, unsigned char *in)
 
 int _func_0012E2E0(int param_1)
 {
-  int file_open(...), _func_00116A90(...), _func_00131EB0(...), file_read(...), _func_0012E280(...), _func_00131D10(...);
+  int file_open(...), _func_00116A90(...), _func_00131EB0(...), file_read(...), _func_0012E280(...), file_close(...);
   char file_at_end(...);
   int fp, obj;
   U_0012E2E0 tag, size;
@@ -139,7 +139,7 @@ int _func_0012E2E0(int param_1)
   c = file_at_end(fp);
   for (;;) {
     if (c || !file_read(fp, &tag, 4) || !file_read(fp, &size, 4)) {
-      _func_00131D10(fp);
+      file_close(fp);
       return obj;
     }
     size.u = ((((size.b[3] << 8) | size.b[2]) << 8 | size.b[1]) << 8) | size.b[0];

@@ -19,7 +19,7 @@ int load_key_value_file(int name)
     int file_open(...);
     char file_at_end(...);
     int file_read(...);
-    int func_00131D10(...);
+    int file_close(...);
     int func_00117130(...);
     int heap_realloc(...);
     int heap_free(...);
@@ -75,7 +75,7 @@ int load_key_value_file(int name)
             }
         }
     }
-    func_00131D10(f);
+    file_close(f);
     func_00117130();
     res->keys = (char **)func_00116A90(res->count * 4, 1, 1);
     res->vals = (char **)func_00116A90(res->count * 4, 0x20, 1);

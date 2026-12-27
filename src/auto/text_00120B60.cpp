@@ -75,7 +75,7 @@ void *func_00120BF0(int name)
     short func_00135260(...);
     short func_00135270(...);
     int file_read(...);
-    int func_00131D10(...);
+    int file_close(...);
     char path[256];
     char *obj;
     int a, h, f;
@@ -97,7 +97,7 @@ void *func_00120BF0(int name)
     *(short *)(obj + 0x258a) = func_00135260(h);
     *(short *)(obj + 0x258c) = func_00135270(h);
     file_read(f, obj, 0x2582);
-    func_00131D10(f);
+    file_close(f);
     p = (unsigned char *)(obj + 2);
     for (i = 0; i < 0xf0; i++) {
         unsigned short *q = (unsigned short *)p;

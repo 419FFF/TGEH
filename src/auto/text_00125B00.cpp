@@ -112,7 +112,7 @@ extern "C" unsigned int strlen(const char *);
 void func_00125E80(char *path, int root)
 {
     extern int D_0033153C;
-    int file_open(...), file_at_end(...), file_read(...), func_00131D10(...);
+    int file_open(...), file_at_end(...), file_read(...), file_close(...);
     int func_00125CA0(...), func_00125CE0(...);
     volatile int len;
     int *cur, node, file;
@@ -218,7 +218,7 @@ done:
             }
         } while ((char)file_at_end(file) == 0);
     }
-    func_00131D10(file);
+    file_close(file);
 }
 undefined4 * func_00126120(undefined4 param_1)
 {
@@ -274,9 +274,9 @@ int func_00126240(int *p, int param_2) {
 
 void func_00126300(undefined4 *param_1)
 {
-  int func_00131D10(...);
-  func_00131D10(*param_1);
-  func_00131D10(param_1);
+  int file_close(...);
+  file_close(*param_1);
+  file_close(param_1);
   return;
 }
 

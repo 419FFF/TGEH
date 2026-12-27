@@ -33,7 +33,7 @@ struct Pack {
 };
 
 void _func_0013AF30(void *);
-void _func_00131D10(void *);
+void file_close(void *);
 void heap_free(void *);
 int *_func_00148220(int arg)
 {
@@ -41,7 +41,7 @@ int *_func_00148220(int arg)
   void *_func_00116A90(...);
   void heap_free(void *);
   int new_var;
-  void _func_00131D10(void *);
+  void file_close(void *);
   int _func_00131EB0(...);
   int file_open(...);
   int file_read(...);
@@ -87,7 +87,7 @@ int *_func_00148220(int arg)
   _func_00117130();
   if (ent == 0)
   {
-    _func_00131D10((void *) obj[0]);
+    file_close((void *) obj[0]);
     heap_free(obj);
     return 0;
   }
@@ -163,7 +163,7 @@ void _func_00148540(char *obj)
 {
     if (obj != 0) {
         _func_0013AF30(*(void **)(obj + 0x82C));
-        _func_00131D10(*(void **)obj);
+        file_close(*(void **)obj);
         heap_free(*(void **)(obj + 0x824));
         heap_free(*(void **)(obj + 0x8));
         heap_free(*(void **)(obj + 0x4));

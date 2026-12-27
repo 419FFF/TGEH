@@ -118,7 +118,7 @@ void func_000667E0(void)
   int file_open(char *, int);
   void file_read(int, char *, int);
   char file_at_end(int);
-  void func_00131D10(int);
+  void file_close(int);
   void *func_00116A90(int, int, int);
   extern int D_002F77A0, D_002F7798, D_002F77AC, D_002F7784, D_00313B6C;
   extern int D_002F779C;
@@ -157,7 +157,7 @@ void func_000667E0(void)
     }
     i++;
   }
-  func_00131D10(file);
+  file_close(file);
   src = text;
   dst = line;
   i = 0;

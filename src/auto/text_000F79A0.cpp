@@ -101,12 +101,12 @@ void func_000F7BE0(int param_1)
 undefined4 func_000F7C10(undefined4 param_1)
 {
   int file_open(...);
-  int func_00131D10(...);
+  int file_close(...);
   int iVar1;
   
   iVar1 = file_open(param_1,0);
   if (iVar1 != 0) {
-    func_00131D10(iVar1);
+    file_close(iVar1);
   }
   return 1;
 }
