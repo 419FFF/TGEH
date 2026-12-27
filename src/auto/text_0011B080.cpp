@@ -133,7 +133,7 @@ int _func_0011B4F0(char *a, char *b)
   return c1 - c2;
 }
 
-int _func_0011B530(char *a, char *b, int n)
+int strnicmp_ci(char *a, char *b, int n)
 {
   char c1;
   char c2;

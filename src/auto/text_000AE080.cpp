@@ -148,7 +148,7 @@ char *skip_blanks(char *p) { while (*p == ' ' || *p == '\t') p++; return p; }
 #pragma intrinsic(strlen, strcpy, strcat, memcpy)
 void parse_script_line(int param_1, char **param_2)
 {
-  int func_0011B530(...);
+  int strnicmp_ci(...);
   int func_0011B4F0(...);
   extern char D_001D87D4[];
   extern char D_001D87D0[];
@@ -178,7 +178,7 @@ void parse_script_line(int param_1, char **param_2)
 
   p = *param_2;
   while (*p == ' ' || *p == '\t') p++;
-  if (func_0011B530(p, D_001D87D4, 2) == 0) return;
+  if (strnicmp_ci(p, D_001D87D4, 2) == 0) return;
   len = strlen(p);
   if (len == 0) return;
   for (i = 0; i < 16; i++) tab[i][0] = 0;

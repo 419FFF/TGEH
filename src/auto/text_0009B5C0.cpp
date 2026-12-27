@@ -115,7 +115,7 @@ void func_0009B5C0(int param_1)
   int func_001100A0(...);
   int func_0011A600(...);
   int func_000F8FA0(...);
-  int func_0011B530(...);
+  int strnicmp_ci(...);
   int func_0009D3E0(...);
   int func_000B06B0(...);
   int func_0006DF80(...);
@@ -308,7 +308,7 @@ void func_0009B5C0(int param_1)
   D_00324AFC = 0;
   for (i = 1; i < D_003104B4; i++) {
     func_000F8FA0(D_0030C630[i]);
-    if (!func_0011B530(((Actor *)D_0030C630[i])->name, D_001D72E8, 5) && ((Actor *)D_0030C630[i])->type != 0x29)
+    if (!strnicmp_ci(((Actor *)D_0030C630[i])->name, D_001D72E8, 5) && ((Actor *)D_0030C630[i])->type != 0x29)
       func_0009D3E0(D_0030C630[i]);
   }
   D_00307E00 = 0;

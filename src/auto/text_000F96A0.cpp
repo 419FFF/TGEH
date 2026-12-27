@@ -194,10 +194,10 @@ unsigned short find_keyword(int a){extern int D_00324B84,D_00324B80;int func_001
 
 char func_000F9D50(int a, void *name, void *out)
 {
-    int _func_0011B530(...);
+    int strnicmp_ci(...);
     extern char D_001DD160;
     char *s = (char *)name;
-    if (_func_0011B530(s, &D_001DD160, 3) == 0) {
+    if (strnicmp_ci(s, &D_001DD160, 3) == 0) {
         int i = s[3] - '1';
         if (i >= 0 && i <= 7 && *(int *)(*(int *)(a + 0x10) + i * 4 + 8) == 8) {
             strcpy((char *)out, *(char **)(*(int *)(a + 0x1c + i * 8) + 0xc));
@@ -361,13 +361,13 @@ void func_000FA2E0(int param_1, undefined4 param_2, undefined4 *param_3)
 extern char D_001DD160;
 void _func_000FA350(int a, char *s, int mode, int *out)
 {
-  int _func_0011B530(...); double _func_0013E9E0(...);
+  int strnicmp_ci(...); double _func_0013E9E0(...);
   char buf[128];
   int len;
   int i;
 
   strcpy(buf, s);
-  if (_func_0011B530(buf, &D_001DD160, 3) == 0) {
+  if (strnicmp_ci(buf, &D_001DD160, 3) == 0) {
     i = buf[3] - '1';
     if (i >= 0 && i <= 7 && *(int *)(*(int *)(a + 0x10) + 8 + i * 4) != 8) {
       out[0] = *(int *)(a + 0x1c + i * 8);

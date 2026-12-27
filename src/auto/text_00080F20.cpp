@@ -430,7 +430,7 @@ void func_00081A40(void) { int func_0013C020(...); int func_0011B990(...); int f
 void func_00081A90(int obj, int key, int ent, float *pos)
 {
  extern int D_002FBB00;
- int func_0011B530(...);
+ int strnicmp_ci(...);
  int func_000F8F40(...);
  extern char D_001D67E4, D_001D67D8;
  PEMgr *m = (PEMgr *)D_002FBB00;
@@ -444,9 +444,9 @@ void func_00081A90(int obj, int key, int ent, float *pos)
   m->c[i][1] = pos[1];
   m->c[i][2] = pos[2];
   *(int *)&m->d[i] = 0x43160000;
-  if (func_0011B530(*(int *)(obj + 0xc), &D_001D67E4, 5) == 0)
+  if (strnicmp_ci(*(int *)(obj + 0xc), &D_001D67E4, 5) == 0)
    *(int *)&((PEMgr *)D_002FBB00)->d[i] = 0x42a00000;
-  r = func_0011B530(*(int *)(obj + 0xc), &D_001D67D8, 0xb);
+  r = strnicmp_ci(*(int *)(obj + 0xc), &D_001D67D8, 0xb);
   m = (PEMgr *)D_002FBB00;
   if (r == 0)
    *(int *)&m->d[i] = 0x43020000;

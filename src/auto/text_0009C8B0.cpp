@@ -114,14 +114,14 @@ void func_0009CDE0(int self)
 
 bool func_0009CE20(char *str, int obj)
 {
-  int func_0011B530(...);
+  int strnicmp_ci(...);
   int func_0013E600(...);
   extern char D_001D73E4;
   int n = strlen(str);
   bool r;
   if (obj == 0)
     r = false;
-  else if (func_0011B530(*((int *) (obj + 0xc)), str, n))
+  else if (strnicmp_ci(*((int *) (obj + 0xc)), str, n))
     r = false;
   else
     r = !func_0013E600((*((int *) (obj + 0xc))) + n, &D_001D73E4);
@@ -133,7 +133,7 @@ void func_0009CE80(int p)
  extern unsigned D_003104B4;
  extern int D_0030C630[];
  extern char D_001D73E4;
- int func_0011B530(...),func_0013E600(...);
+ int strnicmp_ci(...),func_0013E600(...);
  void _func_000688D0(int);
  void func_0001AC90(int),func_000688D0(int),func_0001CBF0(int),func_00027600(int),func_00105360(int),func_001027B0(int),func_0001B3E0(int);
  void func_0007E570(int),func_00116FB0(int),func_00124B70(int),func_00088940(int,int),func_0009CDE0(int),func_0011C3E0(int),func_0009C240(int);
@@ -147,8 +147,8 @@ void func_0009CE80(int p)
  q=(char*)D_0030C630[i];
  if(q){
  n=strlen(buf);
- if(!func_0011B530(*(char**)(q+12),buf,n)&&!func_0013E600(*(char**)(q+12)+n,&D_001D73E4))func_0009CE80(D_0030C630[i]);
- else if(func_0011B530(*(char**)(D_0030C630[i]+12),buf,strlen(buf)))break;
+ if(!strnicmp_ci(*(char**)(q+12),buf,n)&&!func_0013E600(*(char**)(q+12)+n,&D_001D73E4))func_0009CE80(D_0030C630[i]);
+ else if(strnicmp_ci(*(char**)(D_0030C630[i]+12),buf,strlen(buf)))break;
  }
  }
  switch(*(unsigned char*)(p+18)){
@@ -176,7 +176,7 @@ unsigned char func_0009D110(int a,int p){extern int func_0012F120(...),object_ge
 
 extern int _D_003104B4;
 extern int _D_0030C630[];
-int _func_0011B530(char *, char *, int);
+int strnicmp_ci(char *, char *, int);
 char _func_0009CE20(char *, int);
 void _func_00110330(int, int);
 void _func_000F8FA0(int);
@@ -193,7 +193,7 @@ void _func_0009D1A0(int p)
             if (_D_0030C630[i] != 0) {
                 if (_func_0009CE20(buf, _D_0030C630[i])) {
                     _func_0009D1A0(_D_0030C630[i]);
-                } else if (_func_0011B530(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
+                } else if (strnicmp_ci(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
                     break;
                 }
             }
@@ -209,7 +209,7 @@ void func_0009D2B0(int p)
 {
   extern unsigned int D_003104B4;
   extern int D_0030C630[];
-  int func_0011B530(...), func_0013E600(...), func_00110330(...), func_000F8FA0(...);
+  int strnicmp_ci(...), func_0013E600(...), func_00110330(...), func_000F8FA0(...);
   char buf[256];
   unsigned int i;
   strcpy(buf, *(char **)(p + 0xc));
@@ -218,10 +218,10 @@ void func_0009D2B0(int p)
     int e = D_0030C630[i];
     if (e) {
       int n = strlen(buf);
-      if (!func_0011B530(*(int *)(e + 0xc), buf, n) && !func_0013E600(*(int *)(e + 0xc) + n, ".")) {
+      if (!strnicmp_ci(*(int *)(e + 0xc), buf, n) && !func_0013E600(*(int *)(e + 0xc) + n, ".")) {
         func_0009D2B0(D_0030C630[i]);
         *(unsigned short *)(D_0030C630[i] + 0x10) |= 4;
-      } else if (func_0011B530(*(int *)(D_0030C630[i] + 0xc), buf, strlen(buf))) {
+      } else if (strnicmp_ci(*(int *)(D_0030C630[i] + 0xc), buf, strlen(buf))) {
         break;
       }
     }
@@ -248,7 +248,7 @@ void func_0009D400(int p)
 {
   extern unsigned int D_003104B4;
   extern int D_0030C630[];
-  int func_0011B530(...), func_0013E600(...);
+  int strnicmp_ci(...), func_0013E600(...);
   char buf[256];
   unsigned int i;
   strcpy(buf, *(char **)(p + 0xc));
@@ -257,10 +257,10 @@ void func_0009D400(int p)
     int e = D_0030C630[i];
     if (e) {
       int n = strlen(buf);
-      if (!func_0011B530(*(int *)(e + 0xc), buf, n) && !func_0013E600(*(int *)(e + 0xc) + n, ".")) {
+      if (!strnicmp_ci(*(int *)(e + 0xc), buf, n) && !func_0013E600(*(int *)(e + 0xc) + n, ".")) {
         func_0009D400(D_0030C630[i]);
         *(unsigned short *)(D_0030C630[i] + 0x10) |= 0x40;
-      } else if (func_0011B530(*(int *)(D_0030C630[i] + 0xc), buf, strlen(buf))) {
+      } else if (strnicmp_ci(*(int *)(D_0030C630[i] + 0xc), buf, strlen(buf))) {
         return;
       }
     }

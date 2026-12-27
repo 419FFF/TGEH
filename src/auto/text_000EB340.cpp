@@ -243,7 +243,7 @@ Set_000EB6A0 *func_000EB6A0(char *param_1)
     int func_00125E80(char *, Set_000EB6A0 *);
     char func_000EB560(char *, char *);
     int func_0011B4F0(const char *, const char *);
-    int func_0011B530(const char *, const char *, int);
+    int strnicmp_ci(const char *, const char *, int);
     void func_0013EB10(void *, void *, int);
     Set_000EB6A0 *set;
     unsigned int i;
@@ -266,7 +266,7 @@ Set_000EB6A0 *func_000EB6A0(char *param_1)
                 func_0011B4F0(set->entries[i].str, D_001DC7A0) == 0) {
                 goto remove;
             }
-            if (func_0011B530(set->entries[i].str, D_001DC794, 10) == 0) {
+            if (strnicmp_ci(set->entries[i].str, D_001DC794, 10) == 0) {
                 e = &set->entries[i];
                 s = e->str;
                 if (strlen(s) == 11 && s[10] != D_001E5998 + '0') {

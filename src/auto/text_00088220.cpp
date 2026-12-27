@@ -103,7 +103,7 @@ void _func_00088430(void)
 {
   extern int D_00308158;
   extern char D_001D6CD4, D_001D6768;
-  int func_0011B530(...);
+  int strnicmp_ci(...);
   int func_00080180(...);
   int func_000959D0(...);
   int func_00110550(...);
@@ -123,7 +123,7 @@ void _func_00088430(void)
   if (uVar7 < *(unsigned int *)(iVar2 + 0x24)) {
     iVar8 = 0;
     do {
-      iVar2 = func_0011B530(*(int *)(*(int *)(iVar2 + 0x28) + 0x40 + iVar8), &D_001D6CD4, 6);
+      iVar2 = strnicmp_ci(*(int *)(*(int *)(iVar2 + 0x28) + 0x40 + iVar8), &D_001D6CD4, 6);
       if (iVar2 == 0) {
         pcVar3 = (char *)(*(int *)(*(int *)(*(int *)(D_00308158 + 0x1c) + 0x28) + 0x40 + iVar8) + 6);
         pcVar6 = local_20;

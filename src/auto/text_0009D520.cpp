@@ -9,7 +9,7 @@ struct Flag10 { char pad[0x10]; unsigned short lo:9; unsigned short b9:1; };
 extern int _D_003104B4;
 extern int _D_0030C630[];
 struct Flags9D520 { char pad[0x10]; unsigned int lo : 6; unsigned int dirty : 1; unsigned int hi : 25; };
-int _func_0011B530(char *, char *, int);
+int strnicmp_ci(char *, char *, int);
 int _func_0013E600(char *, const char *);
 
 void _func_0009D520(int);
@@ -25,11 +25,11 @@ void _func_0009D520(int p)
         q = (char *)_D_0030C630[i];
         if (q != 0) {
             n = strlen(buf);
-            if (_func_0011B530(*(char **)(q + 0xc), buf, n) == 0 &&
+            if (strnicmp_ci(*(char **)(q + 0xc), buf, n) == 0 &&
                 _func_0013E600(*(char **)(q + 0xc) + n, ".") == 0) {
                 _func_0009D520(_D_0030C630[i]);
                 *(unsigned short *)(_D_0030C630[i] + 0x10) &= ~0x40;
-            } else if (_func_0011B530(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
+            } else if (strnicmp_ci(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
                 return;
             }
         }
@@ -61,10 +61,10 @@ void _func_0009D640(int p)
         q = (char *)_D_0030C630[i];
         if (q != 0) {
             n = strlen(buf);
-            if (_func_0011B530(*(char **)(q + 0xc), buf, n) == 0 &&
+            if (strnicmp_ci(*(char **)(q + 0xc), buf, n) == 0 &&
                 _func_0013E600(*(char **)(q + 0xc) + n, ".") == 0) {
                 _func_0009D640(_D_0030C630[i]);
-            } else if (_func_0011B530(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
+            } else if (strnicmp_ci(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
                 break;
             }
         }
@@ -99,10 +99,10 @@ void _func_0009D780(int p)
         q = (char *)_D_0030C630[i];
         if (q != 0) {
             n = strlen(buf);
-            if (_func_0011B530(*(char **)(q + 0xc), buf, n) == 0 &&
+            if (strnicmp_ci(*(char **)(q + 0xc), buf, n) == 0 &&
                 _func_0013E600(*(char **)(q + 0xc) + n, ".") == 0) {
                 _func_0009D780(_D_0030C630[i]);
-            } else if (_func_0011B530(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
+            } else if (strnicmp_ci(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
                 break;
             }
         }
@@ -135,10 +135,10 @@ void _func_0009D8D0(int p)
         q = (char *)_D_0030C630[i];
         if (q != 0) {
             n = strlen(buf);
-            if (_func_0011B530(*(char **)(q + 0xc), buf, n) == 0 &&
+            if (strnicmp_ci(*(char **)(q + 0xc), buf, n) == 0 &&
                 _func_0013E600(*(char **)(q + 0xc) + n, ".") == 0) {
                 _func_0009D8D0(_D_0030C630[i]);
-            } else if (_func_0011B530(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
+            } else if (strnicmp_ci(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
                 break;
             }
         }
@@ -160,7 +160,7 @@ void _func_0009D9E0(int p)
         if (_D_0030C630[i] != 0) {
             if (_func_0009CE20(buf, _D_0030C630[i])) {
                 _func_0009D9E0(_D_0030C630[i]);
-            } else if (_func_0011B530(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
+            } else if (strnicmp_ci(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
                 break;
             }
         }

@@ -112,7 +112,7 @@ void _func_000451F0(void)
     extern int D_002EEB5C, D_002EEB60, D_002EEB64, D_002EEB68;
     extern char *D_002EEAF0;
     extern char D_001D4D58, D_001D4D40, D_002EEAF4, D_002EEAFC;
-    int func_0011B530(int, void *, int);
+    int strnicmp_ci(int, void *, int);
     int *object_get_property(int, void *, int);
     char *func_0009C590(int);
     int func_001100A0(int, int *);
@@ -125,7 +125,7 @@ void _func_000451F0(void)
     if (0 < *(unsigned int *)(iVar + 0x24)) {
         int off = 0;
         do {
-            if (func_0011B530(*(int *)(*(int *)(iVar + 0x28) + 0x40 + off), &D_001D4D58, 9) == 0) {
+            if (strnicmp_ci(*(int *)(*(int *)(iVar + 0x28) + 0x40 + off), &D_001D4D58, 9) == 0) {
                 D_002EEB08[D_002EEAF8] = *(int *)(*(int *)(D_00308158 + 0x1c) + 0x28) + off;
                 D_002EEAF8++;
             }

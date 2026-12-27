@@ -173,7 +173,7 @@ extern unsigned short D_001D73E4;
 extern unsigned D_003104B4;
 extern int D_0030C630[], D_00308158;
 char func_0009CE20(...);
-int func_0011B530(...);
+int strnicmp_ci(...);
 int func_00103320(...);
 int func_000291F0(...);
 int func_000F8F40(...);
@@ -187,7 +187,7 @@ strcat(name,".");
 for(unsigned i=*(unsigned short*)(p+0x54)+1; i<D_003104B4; ++i) {
  if(D_0030C630[i]) {
   if(func_0009CE20(name,D_0030C630[i])) _func_000F8FA0(D_0030C630[i]);
-  else { if(func_0011B530(*(int*)(D_0030C630[i]+12),name,strlen(name))) break; }
+  else { if(strnicmp_ci(*(int*)(D_0030C630[i]+12),name,strlen(name))) break; }
  }
 }
 int owner;

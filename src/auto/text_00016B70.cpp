@@ -656,7 +656,7 @@ void func_00017FF0(int param_1)
   int func_00045A60(...);
   int func_000A1BB0(...);
   int func_00131990(...);
-  int func_0011B530(...);
+  int strnicmp_ci(...);
   int func_00116E50(...);
   int func_00110060(...);
   float func_00047510(float, float);
@@ -707,7 +707,7 @@ void func_00017FF0(int param_1)
   if (D_002EB5B0 == 0) {
     for (unsigned int i = 0; i < D_003104B4; i++) {
       int entry = D_0030C630[i];
-      if (entry && *(char *)(entry + 0x13) == 'L' && func_0011B530(*(int *)(entry + 0xc), &D_001D2C08, 5) == 0) {
+      if (entry && *(char *)(entry + 0x13) == 'L' && strnicmp_ci(*(int *)(entry + 0xc), &D_001D2C08, 5) == 0) {
         D_002EB5B0 = func_00116E50(D_002EB5B0, D_002EB5B4 * 4 + 4, 1, 1);
         ((int *)D_002EB5B0)[D_002EB5B4] = D_0030C630[i];
         D_002EB5B4++;

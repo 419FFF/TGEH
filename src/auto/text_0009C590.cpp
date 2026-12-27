@@ -10,14 +10,14 @@ int _func_0009C590(char *name)
   extern unsigned int D_003104B4;
   extern int D_00308160[];
   extern char D_001D73F0[], D_001D73E8[];
-  int func_0011B4F0(...), func_0011B530(...), func_0013F2E9(...);
+  int func_0011B4F0(...), strnicmp_ci(...), func_0013F2E9(...);
   char buf[256];
   char *key = name;
   int n;
   unsigned int idx;
   int r;
   if (func_0011B4F0(name, D_001D73F0) == 0) return g_player;
-  if (func_0011B530(name, D_001D73E8, 7) == 0) {
+  if (strnicmp_ci(name, D_001D73E8, 7) == 0) {
     strcpy(buf, *(char **)(g_player + 0xc));
     strcat(buf, name + 6);
     key = buf;
@@ -41,7 +41,7 @@ int func_0009C6A0(int p, char *name)
 {
     extern unsigned int D_003104B4;
     extern int D_0030C630[];
-    int func_0011B4F0(...), func_0011B530(...);
+    int func_0011B4F0(...), strnicmp_ci(...);
     char buf[256];
     unsigned int i;
     int n = strlen(name);
@@ -54,7 +54,7 @@ int func_0009C6A0(int p, char *name)
     n = strlen(buf);
     for (i = *(unsigned short *)(p + 0x54) + 1; i < D_003104B4; i++) {
         if (D_0030C630[i] != 0) {
-            if (func_0011B530(*(char **)(D_0030C630[i] + 0xc), buf, n) != 0)
+            if (strnicmp_ci(*(char **)(D_0030C630[i] + 0xc), buf, n) != 0)
                 break;
             if (func_0011B4F0(*(char **)(D_0030C630[i] + 0xc) + n, name) == 0)
                 return D_0030C630[i];
