@@ -20,6 +20,10 @@ static __declspec(noinline) void func_00043A00(int a, int b)
   func_00047040(*(int *)(follower + 0x6c));
 }
 
+// Tries to move an actor onto the grid cell that the target point falls in. If the
+// target cell is not walkable, it looks for a linked grid that holds the target and
+// steps across to the neighbouring cell toward it, then turns the actor to face the
+// target and moves it there. Returns 1 when the actor was moved, 0 otherwise.
 unsigned char _func_00044020(int owner, int actorAddr, float *target)
 {
   struct Vec3
@@ -99,94 +103,94 @@ unsigned char _func_00044020(int owner, int actorAddr, float *target)
       func_0012E6D0(this, &a, &b);
     }
   };
-  Vec3 step;
+  Vec3 axis_step;
   Cell cell;
   Grid *grid;
-  int index;
-  int offset;
-  int i;
-  bool tried;
-  float length;
+  int cell_index;
+  int cell_step;
+  int link_i;
+  bool tried_other_axis;
+  float dir_len;
   if (func_000471B0(actor->level, &actor->pos, 0))
   {
     grid = actor->level->grid;
     if (grid->flags[func_00106070(grid->width, &actor->level->cell)] & 0x40)
     {
       func_00106410(grid, target, &cell);
-      index = func_00106070(grid->width, &cell);
-      if (((index < 0) || (index >= (grid->width * grid->height))) || ((grid->flags[index] & 3) != 3))
+      cell_index = func_00106070(grid->width, &cell);
+      if (((cell_index < 0) || (cell_index >= (grid->width * grid->height))) || ((grid->flags[cell_index] & 3) != 3))
       {
-        for (i = 0; i < grid->numLinks; i++)
+        for (link_i = 0; link_i < grid->numLinks; link_i++)
         {
-          func_00106410(grid->links[i], target, &cell);
-          if ((((cell.x >= 0) && (cell.x < grid->links[i]->width)) && (cell.y >= 0)) && (cell.y < grid->links[i]->height))
+          func_00106410(grid->links[link_i], target, &cell);
+          if ((((cell.x >= 0) && (cell.x < grid->links[link_i]->width)) && (cell.y >= 0)) && (cell.y < grid->links[link_i]->height))
           {
-            grid = grid->links[i];
+            grid = grid->links[link_i];
             break;
           }
         }
 
         if (actor->level->grid != grid)
         {
-          Delta diff(grid->origin, actor->level->grid->origin);
-          tried = false;
+          Delta origin_diff(grid->origin, actor->level->grid->origin);
+          tried_other_axis = false;
           while (1)
           {
-            if (func_00131210(diff.x) > func_00131210(diff.z))
+            if (func_00131210(origin_diff.x) > func_00131210(origin_diff.z))
             {
-              if (diff.x > 0.0f)
+              if (origin_diff.x > 0.0f)
               {
-                step.x = 1.0f;
-                step.y = 0.0f;
-                step.z = 0.0f;
-                offset = 1;
+                axis_step.x = 1.0f;
+                axis_step.y = 0.0f;
+                axis_step.z = 0.0f;
+                cell_step = 1;
               }
               else
               {
-                step.x = -1.0f;
-                step.y = 0.0f;
-                step.z = 0.0f;
-                offset = -1;
+                axis_step.x = -1.0f;
+                axis_step.y = 0.0f;
+                axis_step.z = 0.0f;
+                cell_step = -1;
               }
             }
             else
             {
-              offset = grid->width;
-              if (diff.z > 0.0f)
+              cell_step = grid->width;
+              if (origin_diff.z > 0.0f)
               {
-                step.x = 0.0f;
-                step.y = 0.0f;
-                step.z = 1.0f;
+                axis_step.x = 0.0f;
+                axis_step.y = 0.0f;
+                axis_step.z = 1.0f;
               }
               else
               {
-                step.x = 0.0f;
-                step.y = 0.0f;
-                step.z = -1.0f;
-                offset = -offset;
+                axis_step.x = 0.0f;
+                axis_step.y = 0.0f;
+                axis_step.z = -1.0f;
+                cell_step = -cell_step;
               }
             }
-            target[0] = step.x;
-            target[1] = step.y;
-            target[2] = step.z;
+            target[0] = axis_step.x;
+            target[1] = axis_step.y;
+            target[2] = axis_step.z;
             func_0012ECA0(target, actor->level->grid->cellSize);
             func_0012E590(target, &actor->pos);
             func_00106410(grid, target, &cell);
-            index = func_00106070(grid->width, &cell);
-            if (((index < 0) || (index >= (grid->width * grid->height))) || (!(grid->flags[index] & 0x40)))
+            cell_index = func_00106070(grid->width, &cell);
+            if (((cell_index < 0) || (cell_index >= (grid->width * grid->height))) || (!(grid->flags[cell_index] & 0x40)))
             {
-              index += offset;
+              cell_index += cell_step;
             }
-            if (((index >= 0) && (index < (grid->width * grid->height))) && (grid->flags[index] & 0x40))
+            if (((cell_index >= 0) && (cell_index < (grid->width * grid->height))) && (grid->flags[cell_index] & 0x40))
             {
-              func_00106080(grid->width, index, &cell);
+              func_00106080(grid->width, cell_index, &cell);
               func_00106340(grid, &cell, target);
               func_0012E6D0(&actor->dir, target, &actor->pos);
               actor->dir.y = 0.0f;
-              length = func_0012E940(&actor->dir);
-              actor->dir.w = length;
+              dir_len = func_0012E940(&actor->dir);
+              actor->dir.w = dir_len;
               actor->unk72C = 0;
-              func_0012ECA0(&actor->dir, 1.0f / length);
+              func_0012ECA0(&actor->dir, 1.0f / dir_len);
               if (actor->anim != (-1))
               {
                 actor->prevGrid = actor->level->grid;
@@ -201,18 +205,18 @@ unsigned char _func_00044020(int owner, int actorAddr, float *target)
               actor->level->grid = grid;
               return 1;
             }
-            if (tried)
+            if (tried_other_axis)
             {
               break;
             }
-            tried = true;
-            if (step.x != 0.0f)
+            tried_other_axis = true;
+            if (axis_step.x != 0.0f)
             {
-              diff.x = 0.0f;
+              origin_diff.x = 0.0f;
             }
             else
             {
-              diff.z = 0.0f;
+              origin_diff.z = 0.0f;
             }
           }
 
