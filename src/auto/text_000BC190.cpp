@@ -63,6 +63,8 @@ struct Racer {
 
 #pragma optimize("y", on)
 
+// Draws the HUD text: the current level number and the four collected counts,
+// when the game mode is 8 and the player is not in the paused state.
 void func_000BC190(void)
 {
   extern int D_00314B2C, D_00313B54, D_003080AC, D_00314B34, D_00314348, D_0031434C, D_00314350, D_00314354;
@@ -74,6 +76,7 @@ void func_000BC190(void)
   int func_00120E50(...), func_00120EA0(...), func_00121990(...), func_000A2E40(...);
   int level;
   char buf[256];
+
   if (D_00314B2C != 0 && D_00313B54 == 8 && D_003080AC != 2) {
     func_000A2560(0x3f99999a);
     level = func_001313C0((float)((double)float_0_1 * D_00314338)) + 1;
