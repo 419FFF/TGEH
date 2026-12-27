@@ -971,6 +971,10 @@ void func_00039330(int param_1, undefined4 *param_2)
   return;
 }
 
+/* Per-frame update of an actor's chase state: while the state holds a target,
+   aims the actor's steering at it (the direction between the two, flattened to
+   the ground plane); copies the state's fields into the actor when it is not
+   in the special mode (func_00011D20), and refreshes its sound/effect cue. */
 void func_00039380(char *obj, char *state)
 {
   int func_001100A0(...), func_0012F7A0(...), func_0012ED20(...), func_00107C40(...), func_000A22B0(...), func_0002D030(...), func_0008BDC0(...);
