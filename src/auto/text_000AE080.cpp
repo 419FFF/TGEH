@@ -125,7 +125,7 @@ void _func_000AE1B0(int param_1, int *param_2)
   }
 }
 
-char *func_000AE320(char *s, char *out)
+char *read_token(char *s, char *out)
 {
     char c;
     for (;;) {
@@ -160,7 +160,7 @@ void parse_script_line(int param_1, char **param_2)
   extern char D_001D87AC[];
   extern char D_001D87A8[];
   extern int D_00307D18;
-  char *func_000AE320(...);
+  char *read_token(...);
   char *func_000AE390(...);
   short func_000F9D00(...);
   int func_00117100(...);
@@ -187,7 +187,7 @@ void parse_script_line(int param_1, char **param_2)
     e = (short *)(*(int *)(param_1 + 0x28) + *cnt * 8);
     (*cnt)++;
   }
-  p = func_000AE320(p, buf);
+  p = read_token(p, buf);
   sv = func_000F9D00(buf);
   if (sv >= 0) {
     q = p;
@@ -213,24 +213,24 @@ void parse_script_line(int param_1, char **param_2)
   } else if (func_0011B4F0(buf, D_001D87D0) == 0) {
     *e = func_000F9D00(D_001D87CC);
     while (*p == ' ' || *p == '\t') p++;
-    q = func_000AE320(p, buf);
+    q = read_token(p, buf);
     strcpy(tab[(unsigned short)e[1]], buf);
     e[1]++;
     r = q;
     while (*r == ' ' || *r == '\t') r++;
-    r = func_000AE320(r, buf);
+    r = read_token(r, buf);
     strcpy(tab[(unsigned short)e[1]], "\"");
     strcat(tab[(unsigned short)e[1]], buf);
     strcat(tab[(unsigned short)e[1]], "\"");
     e[1]++;
     s = r;
     while (*s == ' ' || *s == '\t') s++;
-    s = func_000AE320(s, buf);
+    s = read_token(s, buf);
     strcpy(tab[(unsigned short)e[1]], buf);
     e[1]++;
     q = s;
     while (*q == ' ' || *q == '\t') q++;
-    s = func_000AE320(q, buf);
+    s = read_token(q, buf);
     while (*s == ' ' || *s == '\t') s++;
   } else if (func_0011B4F0(buf, D_001D87C0) == 0) {
     *e = func_000F9D00(D_001D87BC);
@@ -242,20 +242,20 @@ void parse_script_line(int param_1, char **param_2)
     strcpy(tab[(unsigned short)e[1]], buf);
     e[1]++;
     q = func_000AE390(p);
-    q = func_000AE320(q, buf);
+    q = read_token(q, buf);
     q = func_000AE390(q);
-    q = func_000AE320(q, buf);
+    q = read_token(q, buf);
     strcpy(tab[(unsigned short)e[1]], buf);
     e[1]++;
     s = func_000AE390(q);
     if (*s) {
       *e = func_000F9D00(D_001D87A8);
-      r = func_000AE320(s, buf);
+      r = read_token(s, buf);
       strcpy(tab[(unsigned short)e[1]], "\"");
       strcat(tab[(unsigned short)e[1]], buf);
       strcat(tab[(unsigned short)e[1]], "\"");
       e[1]++;
-      func_000AE320(func_000AE390(r), buf);
+      read_token(func_000AE390(r), buf);
       strcpy(tab[(unsigned short)e[1]], buf);
       e[1]++;
     }

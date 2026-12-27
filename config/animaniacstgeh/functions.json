@@ -562138,6 +562138,7 @@
   "func_000AB140": "stargate_draw_overlay",
   "func_000AD2F0": "prompt_draw_text",
   "func_000AD760": "exit_prompt_draw",
+  "func_000AE320": "read_token",
   "func_000AE3B0": "parse_script_line",
   "func_000AFD10": "get_localized_string",
   "func_000B8D50": "slide_menu_update",
