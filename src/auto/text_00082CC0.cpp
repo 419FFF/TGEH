@@ -40,6 +40,9 @@ static __forceinline void tintPlain82CC0(Tint82CC0 &t)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
+/* Places the glow effect on the object at param_1: it sits at the object's
+ * position, its colour is set, and the effect's particle parameters are set
+ * by the current state (D_003080F4). */
 void func_00082CC0(int param_1)
 {
   int func_00110060(...);
@@ -57,33 +60,33 @@ void func_00082CC0(int param_1)
   int func_001105E0(...);
   int func_00110480(...);
   int func_0011DED0(...);
-  int local_70;
+  int hit_index;
   float pos[3];
-  int color[4];
-  __declspec(align(16)) float local_50[16];
-  int iVar2;
+  int colour[4];
+  __declspec(align(16)) float mtx[16];
+  int owner;
   volatile int *x;
 
-  local_70 = 0;
-  func_00110060(*(int *)(param_1 + 0x2c), local_50);
+  hit_index = 0;
+  func_00110060(*(int *)(param_1 + 0x2c), mtx);
   if (*(int **)(D_002FBB18 + 0x2c) != 0) {
     func_00110420(D_002FBB18, **(int **)(D_002FBB18 + 0x2c));
   }
-  func_001105E0(D_002FBB18, local_50, 0);
+  func_001105E0(D_002FBB18, mtx, 0);
   func_00110000(D_002FBB18);
-  iVar2 = func_000F8F40(*(int *)(param_1 + 0x2c));
-  func_00110480(*(int *)(iVar2 + 0xe0), D_002FBB18, 8);
-  func_0011E3A0(D_002FBB1C, &local_70);
+  owner = func_000F8F40(*(int *)(param_1 + 0x2c));
+  func_00110480(*(int *)(owner + 0xe0), D_002FBB18, 8);
+  func_0011E3A0(D_002FBB1C, &hit_index);
   func_0011DED0(D_002FBB1C);
-  double height = local_50[13];
+  double height = mtx[13];
   pos[1] = height + D_001D31C8;
-  *(int *)&pos[0] = *(int *)&local_50[12];
-  color[0] = 0;
-  color[1] = 0x3f800000;
-  color[2] = 0;
-  color[3] = 0x3f800000;
-  *(int *)&pos[2] = *(int *)&local_50[14];
-  func_00090180(color, pos, 0x43c80000, 0x3f19999a, 0xffaae7ee, 1);
+  *(int *)&pos[0] = *(int *)&mtx[12];
+  colour[0] = 0;
+  colour[1] = 0x3f800000;
+  colour[2] = 0;
+  colour[3] = 0x3f800000;
+  *(int *)&pos[2] = *(int *)&mtx[14];
+  func_00090180(colour, pos, 0x43c80000, 0x3f19999a, 0xffaae7ee, 1);
   int state = D_003080F4;
   volatile int *effect = (volatile int *)*(volatile int *)&D_002FBB1C;
   switch (state) {
