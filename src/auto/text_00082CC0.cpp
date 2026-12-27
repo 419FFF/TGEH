@@ -115,61 +115,75 @@ void func_00082CC0(int param_1)
   }
 }
 
-void func_00082F00(int param_1) {
-extern int D_002FBB14, D_002FBB18, D_002FBB1C, D_003080F4;
-int func_00110060(...),func_00110420(...),func_001105E0(...),func_00110000(...),func_000F8F40(...),func_00110480(...),func_0011E3A0(...),func_0011DED0(...),func_00090180(...);
-float func_00131760(void);
-extern float float_0_1,D_001D29D8,D_001D2C00,D_001D27EC,D_001D28C0,float_1_0;
-__declspec(align(16)) float m[16];
-float v[3];
-int w[4];
-int one=1;
-int *pp;
-if(D_002FBB14==0){
-func_00110060(*(int*)(param_1+0x2c),m);
-m[12]+=m[8]*130.0f;
-m[13]+=m[9]*130.0f;
-m[14]+=m[10]*130.0f;
-{int *q=*(int**)(D_002FBB18+0x2c);
-if(q)func_00110420(D_002FBB18,*q);}
-func_001105E0(D_002FBB18,m,0);
-func_00110000(D_002FBB18);
-{int r=func_000F8F40(*(int*)(param_1+0x2c));
-func_00110480(*(int*)(r+0xe0),D_002FBB18,8);}
-func_0011E3A0(D_002FBB1C,&one);
-func_0011DED0(D_002FBB1C);
-v[0]=m[12];
-v[1]=m[13]+10.0f;
-w[0]=0;w[1]=0x3f800000;w[2]=0;w[3]=0x3f800000;
-v[2]=m[14];
-func_00090180(w,v,0x42a00000,0x3f19999a,0xffaae7ee,1);
-char *x=(char*)D_002FBB1C;
-D_002FBB14=1;
-switch(D_003080F4) { case 1: {
- pp=(int*)(x+0x50);
- if(pp)_ReadWriteBarrier();else _ReadWriteBarrier();
- double a=func_00131760()*float_0_1;
- float *dest=*(float**)(*(int*)(*pp+0x2c)+0x14);
- *dest=(float)(a+D_001D2C00);
- (*(float**)(*(int*)(*pp+0x2c)+0x14))[1]=1.0f;
- (*(float**)(*(int*)(*pp+0x2c)+0x14))[2]=func_00131760()*float_0_1+D_001D28C0;
- (*(float**)(*(int*)(*pp+0x2c)+0x14))[3]=(func_00131760()+float_1_0)*float_0_1;
- } break; case 2: case 10:
- pp=(int*)(x+0x50);
- if(pp)_ReadWriteBarrier();else _ReadWriteBarrier();
- (*(float**)(*(int*)(*pp+0x2c)+0x14))[0]=1.0f;
- (*(float**)(*(int*)(*pp+0x2c)+0x14))[1]=func_00131760()*float_0_1+D_001D29D8;
- (*(float**)(*(int*)(*pp+0x2c)+0x14))[2]=func_00131760()*float_0_1+D_001D27EC;
- (*(float**)(*(int*)(*pp+0x2c)+0x14))[3]=func_00131760()*D_001D2C00+float_0_1;
- break; default:
- pp=(int*)(x+0x50);
- if(pp)_ReadWriteBarrier();else _ReadWriteBarrier();
- (*(float**)(*(int*)(*pp+0x2c)+0x14))[0]=func_00131760()*D_001D2C00+D_001D27EC;
- (*(float**)(*(int*)(*pp+0x2c)+0x14))[1]=func_00131760()*D_001D2C00+D_001D27EC;
- (*(float**)(*(int*)(*pp+0x2c)+0x14))[2]=func_00131760()*D_001D2C00+D_001D27EC;
- (*(float**)(*(int*)(*pp+0x2c)+0x14))[3]=func_00131760()*D_001D2C00+float_0_1;
- break; }
-}
+/* Sets up the scene's camera-facing marker object on first use (D_002FBB14 guards it): places it
+   in front of obj, links it to the scene, and then sets its texture coordinates by the current
+   display mode (D_003080F4). */
+void func_00082F00(int obj)
+{
+  extern int D_002FBB14, D_002FBB18, D_002FBB1C, D_003080F4;
+  int func_00110060(...), func_00110420(...), func_001105E0(...), func_00110000(...), func_000F8F40(...), func_00110480(...), func_0011E3A0(...), func_0011DED0(...), func_00090180(...);
+  float func_00131760(void);
+  extern float float_0_1, D_001D29D8, D_001D2C00, D_001D27EC, D_001D28C0, float_1_0;
+  __declspec(align(16)) float m[16];
+  float v[3];
+  int w[4];
+  int one = 1;
+  int *part;
+
+  if (D_002FBB14 == 0) {
+    func_00110060(*(int *)(obj + 0x2c), m);
+    m[12] += m[8] * 130.0f;
+    m[13] += m[9] * 130.0f;
+    m[14] += m[10] * 130.0f;
+    {
+      int *cur = *(int **)(D_002FBB18 + 0x2c);
+      if (cur) func_00110420(D_002FBB18, *cur);
+    }
+    func_001105E0(D_002FBB18, m, 0);
+    func_00110000(D_002FBB18);
+    {
+      int root = func_000F8F40(*(int *)(obj + 0x2c));
+      func_00110480(*(int *)(root + 0xe0), D_002FBB18, 8);
+    }
+    func_0011E3A0(D_002FBB1C, &one);
+    func_0011DED0(D_002FBB1C);
+    v[0] = m[12];
+    v[1] = m[13] + 10.0f;
+    w[0] = 0; w[1] = 0x3f800000; w[2] = 0; w[3] = 0x3f800000;
+    v[2] = m[14];
+    func_00090180(w, v, 0x42a00000, 0x3f19999a, 0xffaae7ee, 1);
+    char *state = (char *)D_002FBB1C;
+    D_002FBB14 = 1;
+    switch (D_003080F4) {
+    case 1: {
+      part = (int *)(state + 0x50);
+      if (part) _ReadWriteBarrier(); else _ReadWriteBarrier();
+      double a = func_00131760() * float_0_1;
+      float *dest = *(float **)(*(int *)(*part + 0x2c) + 0x14);
+      *dest = (float)(a + D_001D2C00);
+      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[1] = 1.0f;
+      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[2] = func_00131760() * float_0_1 + D_001D28C0;
+      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[3] = (func_00131760() + float_1_0) * float_0_1;
+    } break;
+    case 2:
+    case 10:
+      part = (int *)(state + 0x50);
+      if (part) _ReadWriteBarrier(); else _ReadWriteBarrier();
+      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[0] = 1.0f;
+      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[1] = func_00131760() * float_0_1 + D_001D29D8;
+      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[2] = func_00131760() * float_0_1 + D_001D27EC;
+      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[3] = func_00131760() * D_001D2C00 + float_0_1;
+      break;
+    default:
+      part = (int *)(state + 0x50);
+      if (part) _ReadWriteBarrier(); else _ReadWriteBarrier();
+      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[0] = func_00131760() * D_001D2C00 + D_001D27EC;
+      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[1] = func_00131760() * D_001D2C00 + D_001D27EC;
+      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[2] = func_00131760() * D_001D2C00 + D_001D27EC;
+      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[3] = func_00131760() * D_001D2C00 + float_0_1;
+      break;
+    }
+  }
 }
 
 int func_00083190(void *a, void *b) { extern int D_002FBB28,D_002FBB30,D_002FBB34; int object_create(...); int func_000832D0(...); int *p=(int*)object_create(a,D_002FBB28,0xf0); p[0xe0/4]=func_000832D0(*(int*)((char*)b+0xc)); if(p[0xe0/4]!=-1){((int*)&D_002FBB30)[p[0xe0/4]*2]= (int)p; ((int*)&D_002FBB34)[p[0xe0/4]*2]++;} return (int)p; }
