@@ -49,6 +49,7 @@ struct Property {
   Quad_00107720 unk_0x30;
 };
 
+/* Builds the table of every property in the loaded property groups: allocates each group's values, fills D_00325218 with one entry per property (its full "group.property" name, type and value), resolves the names and values the type calls for, and allocates the 0xE10-byte block D_0032519C. */
 void func_00107720(void)
 {
   extern unsigned int D_003104B4, D_003251CC, D_00325160;
