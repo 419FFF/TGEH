@@ -316,7 +316,7 @@ static __declspec(noinline) void func_001336F0(int *s)
 
 void func_00133860(S33860 *p)
 {
-  extern char D_003326AC;
+  extern char g_texture_lock;
   extern int D_001E82E0, D_001E82A8;
   extern unsigned int D_00329240, D_00329244;
   void func_0013BB90(int, int *);
@@ -332,7 +332,7 @@ void func_00133860(S33860 *p)
   int r;
 
   if (p == 0) return;
-  RtlEnterCriticalSection(&D_003326AC);
+  RtlEnterCriticalSection(&g_texture_lock);
   func_0013BB90(p->f1c[1], p->f1c + 2);
   func_001334F0(p);
   func_00132E10(p);
@@ -383,7 +383,7 @@ void func_00133860(S33860 *p)
   D_00329240 += p->f10 / 3;
   D_00329244 += p->f48;
   func_0013BF80();
-  RtlLeaveCriticalSection(&D_003326AC);
+  RtlLeaveCriticalSection(&g_texture_lock);
 }
 
 /* Sets a texture stage state through the game's cache of them. */
@@ -478,7 +478,7 @@ static __declspec(noinline) void func_00133AD0(unsigned char idx, unsigned char 
         SetDeferredTextureState(idx, 1, 1);
 }
 
-void _func_00133BB0(void *p) { extern int _D_00331DB4; extern int _D_00332380,_D_00332384,_D_00332388,_D_0033238C; extern void *_D_003326AC; extern void __stdcall _func_0014BCE0(int,int); extern void __stdcall _func_0014BB30(int,int); extern void __stdcall _func_0014E090(void*); extern void __stdcall _func_0014DF80(int); extern void _func_00116FB0(void*); _D_00331DB4--; RtlEnterCriticalSection(&_D_003326AC); _D_00332380=0; _func_0014BCE0(0,0); _func_0014BB30(0,0); _D_00332384=0; _func_0014BCE0(1,0); _func_0014BB30(1,0); _D_00332388=0; _func_0014BCE0(2,0); _func_0014BB30(2,0); _D_0033238C=0; _func_0014BCE0(3,0); _func_0014BB30(3,0); _func_0014E090((char*)p+0x48); _func_0014E090((char*)p+0x20); if(*(int*)((char*)p+0x54))_func_0014DF80(*(int*)((char*)p+0x54)); RtlLeaveCriticalSection(&_D_003326AC); _func_00116FB0(p); }
+void _func_00133BB0(void *p) { extern int _D_00331DB4; extern int _D_00332380,_D_00332384,_D_00332388,_D_0033238C; extern void *g_texture_lock; extern void __stdcall _func_0014BCE0(int,int); extern void __stdcall _func_0014BB30(int,int); extern void __stdcall _func_0014E090(void*); extern void __stdcall _func_0014DF80(int); extern void _func_00116FB0(void*); _D_00331DB4--; RtlEnterCriticalSection(&g_texture_lock); _D_00332380=0; _func_0014BCE0(0,0); _func_0014BB30(0,0); _D_00332384=0; _func_0014BCE0(1,0); _func_0014BB30(1,0); _D_00332388=0; _func_0014BCE0(2,0); _func_0014BB30(2,0); _D_0033238C=0; _func_0014BCE0(3,0); _func_0014BB30(3,0); _func_0014E090((char*)p+0x48); _func_0014E090((char*)p+0x20); if(*(int*)((char*)p+0x54))_func_0014DF80(*(int*)((char*)p+0x54)); RtlLeaveCriticalSection(&g_texture_lock); _func_00116FB0(p); }
 
 unsigned char _func_00133C60(float *out,int i) {
  extern unsigned char _D_00331D84[],_D_00331D88[],_D_00331D8C[];

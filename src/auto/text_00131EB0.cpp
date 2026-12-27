@@ -363,7 +363,7 @@ __declspec(noinline) static MeshBuffers *func_00132950(MeshData *mesh)
 
 int func_001329E0(int *arg)
 {
-  extern char D_003326AC;
+  extern char g_texture_lock;
   extern int D_00331D64;
   char func_0013E270(unsigned int *);
   void func_0013D0F0(VertexStream *, unsigned int);
@@ -371,7 +371,7 @@ int func_001329E0(int *arg)
   void func_00136440(void);
   MeshData *mesh = *(MeshData **)arg;
   if (!mesh->indexCount || !mesh->vertexCount) return 0;
-  RtlEnterCriticalSection(&D_003326AC);
+  RtlEnterCriticalSection(&g_texture_lock);
   char *mem = (char *)func_00132950(mesh);
   MeshBuffers *buffers = (MeshBuffers *)mem;
   memset(mem, 0, sizeof(MeshBuffers));
@@ -405,7 +405,7 @@ int func_001329E0(int *arg)
     func_00132350(buffers, mesh);
   }
   func_00136440();
-  RtlLeaveCriticalSection(&D_003326AC);
+  RtlLeaveCriticalSection(&g_texture_lock);
   ++D_00331D64;
   return (int)buffers;
 }
@@ -456,7 +456,7 @@ undefined4 func_00132B80(undefined4 param_1, undefined4 param_2)
 
 void func_00132C60(MeshBuffers *buffers)
 {
-  extern char D_003326AC[];
+  extern char g_texture_lock[];
   extern int D_00332248[16];
   extern int D_00332200[16];
   extern int D_00331D64;
@@ -466,7 +466,7 @@ void func_00132C60(MeshBuffers *buffers)
   void func_0013E310(void);
   unsigned int i;
   if (!buffers) return;
-  RtlEnterCriticalSection(D_003326AC);
+  RtlEnterCriticalSection(g_texture_lock);
   for (i = 0; i < 16; i++) {
     if (D_00332248[i] || D_00332200[i]) {
       D_00332248[i] = 0;
@@ -474,7 +474,7 @@ void func_00132C60(MeshBuffers *buffers)
       func_0014CD60(i, 0, 0);
     }
   }
-  RtlLeaveCriticalSection(D_003326AC);
+  RtlLeaveCriticalSection(g_texture_lock);
   if (buffers->morphs) {
     for (i = 0; i < buffers->morphCount; i++) {
       func_0014E090(&buffers->morphs[i]);

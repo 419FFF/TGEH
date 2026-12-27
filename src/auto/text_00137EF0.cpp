@@ -68,7 +68,7 @@ void func_00137EF0(Light *light, LightMatrix *matrix, bool on)
 {
   extern float D_00332AAC, D_00332AB0, D_00332AB4, D_00332AB8;
   extern unsigned char D_00332AA8;
-  extern int D_003326AC;
+  extern int g_texture_lock;
   extern int D_00332A88[8];
   extern D3DLight D_00332748[8];
   void func_00137E30(void);
@@ -92,18 +92,18 @@ void func_00137EF0(Light *light, LightMatrix *matrix, bool on)
     }
     else if (light->slot != -1)
     {
-      __imp__RtlEnterCriticalSection(&D_003326AC);
+      __imp__RtlEnterCriticalSection(&g_texture_lock);
       func_0014B9D0(light->slot, 0);
       D_00332A88[light->slot] = 0;
       light->slot = -1;
-      __imp__RtlLeaveCriticalSection(&D_003326AC);
+      __imp__RtlLeaveCriticalSection(&g_texture_lock);
     }
     return;
   }
   int type = light->type;
   if (type == 4)
   {
-    __imp__RtlEnterCriticalSection(&D_003326AC);
+    __imp__RtlEnterCriticalSection(&g_texture_lock);
     func_00088F10(0x8a, ((((func_00131460(light->color.r * 255.0f) & 0xff) | (0xff << 8)) << 8
       | (func_00131460(light->color.g * 255.0f) & 0xff)) << 8)
       | (func_00131460(light->color.b * 255.0f) & 0xff));
@@ -129,7 +129,7 @@ void func_00137EF0(Light *light, LightMatrix *matrix, bool on)
         func_00088F10(0x5c, 0);
         break;
     }
-    __imp__RtlLeaveCriticalSection(&D_003326AC);
+    __imp__RtlLeaveCriticalSection(&g_texture_lock);
   }
   else
   {
@@ -152,10 +152,10 @@ void func_00137EF0(Light *light, LightMatrix *matrix, bool on)
         D_00332AB0 += scale * light->color.g;
         D_00332AB4 += scale * light->color.b;
         D_00332AB8 += scale * light->color.a;
-        __imp__RtlEnterCriticalSection(&D_003326AC);
+        __imp__RtlEnterCriticalSection(&g_texture_lock);
         func_00137E30();
         func_00088F10(0x66, 1);
-        __imp__RtlLeaveCriticalSection(&D_003326AC);
+        __imp__RtlLeaveCriticalSection(&g_texture_lock);
         return;
       }
       case 1:
@@ -233,11 +233,11 @@ void func_00137EF0(Light *light, LightMatrix *matrix, bool on)
       D_00332A88[i] = (int)light;
       light->slot = i;
       D_00332748[i] = d3d_light;
-      __imp__RtlEnterCriticalSection(&D_003326AC);
+      __imp__RtlEnterCriticalSection(&g_texture_lock);
       func_0014B710(i, &d3d_light);
       func_0014B9D0(i, 1);
       func_00088F10(0x66, 1);
-      __imp__RtlLeaveCriticalSection(&D_003326AC);
+      __imp__RtlLeaveCriticalSection(&g_texture_lock);
     }
   }
 }

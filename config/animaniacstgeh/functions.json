@@ -562141,6 +562141,7 @@
   "D_00322478": "path_map",
   "D_00324190": "g_witch_state",
   "D_003252D4": "_tls_index",
+  "D_003326AC": "g_texture_lock",
   "func_000156D0": "object_update_state",
   "func_00017A20": "enemy_ai_update",
   "func_00018EB0": "enemy_watch_update",

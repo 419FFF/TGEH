@@ -71,7 +71,7 @@ struct S_00133F30 {
 
 extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
-extern int _D_003326AC;
+extern int g_texture_lock;
 extern int _D_00329330;
 extern int _D_00159EE8;
 extern int _D_00159F20[][32];
@@ -110,7 +110,7 @@ void _func_00088F10(int idx, int value);
   unsigned int stages;
   unsigned int alphaStages;
 
-  RtlEnterCriticalSection(&_D_003326AC);
+  RtlEnterCriticalSection(&g_texture_lock);
   switch (p->unk_0x00)
   {
           case 16:
@@ -561,7 +561,7 @@ void _func_00088F10(int idx, int value);
         break;
       }
   }
-  RtlLeaveCriticalSection(&_D_003326AC);
+  RtlLeaveCriticalSection(&g_texture_lock);
 }
 
 
@@ -573,7 +573,7 @@ void _func_00133F30(S_00133F30 *p)
   unsigned int stages;
   unsigned int alphaStages;
 
-  RtlEnterCriticalSection(&_D_003326AC);
+  RtlEnterCriticalSection(&g_texture_lock);
   switch (p->unk_0x00)
   {
     case 16:
@@ -998,6 +998,6 @@ void _func_00133F30(S_00133F30 *p)
       break;
     }
   }
-  RtlLeaveCriticalSection(&_D_003326AC);
+  RtlLeaveCriticalSection(&g_texture_lock);
 }
 #pragma optimize("", on)

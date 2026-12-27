@@ -33,7 +33,7 @@ undefined4 func_00135270(int param_1)
 int *texture_load_desc(unsigned *desc)
 {
   extern int D_00331DB4;
-  extern int D_003326AC;
+  extern int g_texture_lock;
   int func_00127CA0(unsigned *);
   unsigned func_00127B10(TextureFormatHeader);
   int *func_00116A90(unsigned, int, int);
@@ -119,7 +119,7 @@ int *texture_load_desc(unsigned *desc)
       }
     }
   }
-  RtlEnterCriticalSection(&D_003326AC);
+  RtlEnterCriticalSection(&g_texture_lock);
   unsigned char mipCount;
   if (convert || compressed)
     mipCount = (unsigned char) desc[11];
@@ -196,7 +196,7 @@ int *texture_load_desc(unsigned *desc)
   {
     func_00116FB0(scratch);
   }
-  RtlLeaveCriticalSection(&D_003326AC);
+  RtlLeaveCriticalSection(&g_texture_lock);
   texture[1] = desc[10];
   unsigned originalWidth = desc[9];
   texture[0] = originalWidth;
@@ -210,7 +210,7 @@ int *texture_load_desc(unsigned *desc)
 int* func_001356B0(int a)
 {
     extern int D_00331DB4;
-    extern int D_003326AC;
+    extern int g_texture_lock;
     int* func_00126240(int, int);
     int __stdcall func_0010C49A(int, int, int, int);
     void __stdcall func_00164A0A(int, int*, int);
@@ -229,7 +229,7 @@ int* func_001356B0(int a)
         if (id) _ReadWriteBarrier(); else _ReadWriteBarrier();
         x = (int)func_00126240(a, 0x80);
         y = (int)func_00126240(a, 0x80);
-        RtlEnterCriticalSection(&D_003326AC);
+        RtlEnterCriticalSection(&g_texture_lock);
         q = p + 18;
         if (x == 0) {
             x = func_0010C49A(0x400, -1, 0x1000, 0x404);
@@ -242,14 +242,14 @@ int* func_001356B0(int a)
         if (x > 2) _ReadWriteBarrier(); else _ReadWriteBarrier();
         func_00133CF0(p[0], p[1], p[2], p[3], p, y);
         func_00136440();
-        RtlLeaveCriticalSection(&D_003326AC);
+        RtlLeaveCriticalSection(&g_texture_lock);
         return p;
     }
     x = (int)func_00126240(a, 0x80);
-    RtlEnterCriticalSection(&D_003326AC);
+    RtlEnterCriticalSection(&g_texture_lock);
     func_00133CF0(p[0], p[1], p[2], p[3], p, x);
     func_00136440();
-    RtlLeaveCriticalSection(&D_003326AC);
+    RtlLeaveCriticalSection(&g_texture_lock);
     return p;
 }
 

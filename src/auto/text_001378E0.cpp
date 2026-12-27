@@ -205,7 +205,7 @@ void func_00137D40(float *param_1)
   }
 }
 
-extern int D_00332AAC, D_00332AB0, D_00332AB4, D_00332AB8, D_003326AC;
+extern int D_00332AAC, D_00332AB0, D_00332AB4, D_00332AB8, g_texture_lock;
 extern int func_00131460(...);
 extern void func_00088F10(int);
 extern void __stdcall RtlEnterCriticalSection(int *);
@@ -216,8 +216,8 @@ void func_00137E30(void) {
  c=func_00131460(D_00332AB4); d=func_00131460(D_00332AB8);
  if(a>255)a=255; if(b>255)b=255;
  if(c>255)c=255; if(d>255)d=255;
- __imp__RtlEnterCriticalSection(&D_003326AC);
+ __imp__RtlEnterCriticalSection(&g_texture_lock);
  func_00088F10(0x73, ((((a&255)|(d<<8))<<8|(b&255))<<8)|(c&255));
- __imp__RtlLeaveCriticalSection(&D_003326AC);
+ __imp__RtlLeaveCriticalSection(&g_texture_lock);
 }
 void render_state_reset(void) { }

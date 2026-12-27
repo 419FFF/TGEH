@@ -62,7 +62,7 @@ inline void MatrixInverse(float *out, float *in) { int determinant; func_0010F39
 
 extern int D_00307C74, D_00332458, D_00159EF0, D_0033245C, D_00159EF4, D_00332490, D_00159F28, D_00332494, D_00159F2C;
 extern int D_00332488, D_00159F20, D_003324A0, D_00159F38, D_003324A4, D_00159F3C, D_00332498, D_00159F30, D_00332508;
-extern int D_00159FA0, D_00332518, D_00159FB0, D_003324C8, D_003324AC, D_00159F44, D_00307C7C, D_003326AC, D_00332468;
+extern int D_00159FA0, D_00332518, D_00159FB0, D_003324C8, D_003324AC, D_00159F44, D_00307C7C, g_texture_lock, D_00332468;
 extern int D_00159F00, D_00332464, D_00159EFC, D_0033246C, D_00159F04, D_00159EE4;
 static int D_00307C80, D_00307C88, D_00307C70;
 extern int D_0033252C, D_00159FC4, D_00332548, D_003325C8;
@@ -106,9 +106,9 @@ void func_00097260(int *, int, int);
 
 /* the quad both halves of func_00097900 draw is a D3DVIEWPORT8 sized render target away from the screen */
 inline void SetViewport(int *viewport) {
-  RtlEnterCriticalSection(&D_003326AC);
+  RtlEnterCriticalSection(&g_texture_lock);
   func_0014B4E0(viewport);
-  RtlLeaveCriticalSection(&D_003326AC);
+  RtlLeaveCriticalSection(&g_texture_lock);
 }
 
 struct Vector2 { float x, y; };
@@ -118,9 +118,9 @@ void __stdcall func_0014B060(float *, float *);
 void __stdcall func_0014C250(float, float);
 void __stdcall func_0014B4E0(Viewport *);
 inline void SetViewport(Viewport *viewport) {
-  RtlEnterCriticalSection(&D_003326AC);
+  RtlEnterCriticalSection(&g_texture_lock);
   func_0014B4E0(viewport);
-  RtlLeaveCriticalSection(&D_003326AC);
+  RtlLeaveCriticalSection(&g_texture_lock);
 }
 
 /* Direct3D 8 style wrappers: the surface comes back through a pointer */

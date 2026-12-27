@@ -66,7 +66,7 @@ static inline void SetPadMatrix(unsigned int i, float *m)
 
 void _func_0013BB90(unsigned int count, char **objs)
 {
- extern int _D_003326AC, _D_003324C8, _D_003324AC, _D_00159EE8, _D_00159F44, _D_00332340;
+ extern int g_texture_lock, _D_003324C8, _D_003324AC, _D_00159EE8, _D_00159F44, _D_00332340;
  extern unsigned char _D_00334F50;
  extern int _D_00334E40[4];
  extern int _D_001E8988[], _D_001E8968[];
@@ -79,7 +79,7 @@ void _func_0013BB90(unsigned int count, char **objs)
  unsigned int i, j;
  unsigned char ok;
  float *src;
- RtlEnterCriticalSection(&_D_003326AC);
+ RtlEnterCriticalSection(&g_texture_lock);
  for (i = 0; i < count; i++) {
   if (objs[i]) {
    int v;
@@ -147,10 +147,10 @@ void _func_0013BB90(unsigned int count, char **objs)
    i++; j++;
   } while (i < 4);
   }
- RtlLeaveCriticalSection(&_D_003326AC);
+ RtlLeaveCriticalSection(&g_texture_lock);
 }
 
-void _func_0013BF80(void) { extern unsigned char _D_00334F50; extern int _D_003326AC,_D_003324C8,_D_003324AC,_D_00159EE8,_D_00159F44; extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*); extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*); extern void __stdcall _func_00149F20(int,int); int index; unsigned int offset; if(!_D_00334F50)return; __imp__RtlEnterCriticalSection(&_D_003326AC); for(index=0,offset=0;offset<0x200;index++,offset+=0x80){int *p=(int*)((char*)&_D_003324C8+offset);if(*p!=index){_func_00149F20(index,index);*p=index;} if(*(int*)((char*)&_D_003324AC+offset)){_D_00159EE8|=0x400;*(int*)((char*)&_D_00159F44+offset)=0;*(int*)((char*)&_D_003324AC+offset)=0;}} __imp__RtlLeaveCriticalSection(&_D_003326AC);_D_00334F50=0;}
+void _func_0013BF80(void) { extern unsigned char _D_00334F50; extern int g_texture_lock,_D_003324C8,_D_003324AC,_D_00159EE8,_D_00159F44; extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*); extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*); extern void __stdcall _func_00149F20(int,int); int index; unsigned int offset; if(!_D_00334F50)return; __imp__RtlEnterCriticalSection(&g_texture_lock); for(index=0,offset=0;offset<0x200;index++,offset+=0x80){int *p=(int*)((char*)&_D_003324C8+offset);if(*p!=index){_func_00149F20(index,index);*p=index;} if(*(int*)((char*)&_D_003324AC+offset)){_D_00159EE8|=0x400;*(int*)((char*)&_D_00159F44+offset)=0;*(int*)((char*)&_D_003324AC+offset)=0;}} __imp__RtlLeaveCriticalSection(&g_texture_lock);_D_00334F50=0;}
 
 void func_0013C000(undefined4 param_1)
 {
@@ -177,7 +177,7 @@ void func_0013C020(int param_1)
 #pragma optimize("y", on)
 void _func_0013C050(void)
 {
-    extern int _D_003326AC, _D_001E82E0;
+    extern int g_texture_lock, _D_001E82E0;
     extern void (__stdcall * _imp__RtlEnterCriticalSection)(void*);
     extern void _func_0012F120(void*);
     extern void __stdcall _func_0014ADB0(int,int);
@@ -185,7 +185,7 @@ void _func_0013C050(void)
     extern void _func_00138490(int);
     extern void __stdcall _func_0014D160(int);
     __declspec(align(16)) int x[16];
-    _imp__RtlEnterCriticalSection(&_D_003326AC);
+    _imp__RtlEnterCriticalSection(&g_texture_lock);
     _func_0012F120(x);
     _func_0014ADB0(6,(int)x);
     _func_0014ADB0(0,(int)x);
@@ -198,18 +198,18 @@ void _func_0013C0C0(void)
 {
     extern int _D_003326D0;
     extern int _D_003323A0;
-    extern int _D_003326AC;
+    extern int g_texture_lock;
     extern void __stdcall _func_0014ADB0(int,int);
     extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);
     _func_0014ADB0(6, (int)&_D_003326D0);
     _func_0014ADB0(0, (int)&_D_003323A0);
-    __imp__RtlLeaveCriticalSection(&_D_003326AC);
+    __imp__RtlLeaveCriticalSection(&g_texture_lock);
 }
 
 void func_0013C0F0(int *self, char *verts, int flags, int stride)
 {
     extern unsigned char _D_00334F50;
-    extern int _D_003326AC, D_00329240, D_00329244;
+    extern int g_texture_lock, D_00329240, D_00329244;
     extern float D_003323A0[16], D_003326D0[16], D_001D2888;
     extern float D_001E89A8[][2];
     int func_0012F250(...);
@@ -271,7 +271,7 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
     }
     nolock = flags & 4;
     if (!nolock) _func_0013C050();
-    RtlEnterCriticalSection(&_D_003326AC);
+    RtlEnterCriticalSection(&g_texture_lock);
     _func_0014DD40(8);
     for (i = n - 1; i >= 0; i--) {
         if (sorted) {
@@ -330,9 +330,9 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
     if (!nolock) {
         _func_0014ADB0(6, D_003326D0);
         _func_0014ADB0(0, D_003323A0);
-        RtlLeaveCriticalSection(&_D_003326AC);
+        RtlLeaveCriticalSection(&g_texture_lock);
     }
-    RtlLeaveCriticalSection(&_D_003326AC);
+    RtlLeaveCriticalSection(&g_texture_lock);
 }
 
 void func_0013C980(int a0, int a1, int a2) {

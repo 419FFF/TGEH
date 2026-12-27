@@ -4,7 +4,7 @@
 #include "render_state.h"
 
 extern int D_00332738, D_0033273C, D_00332740;
-extern int D_003326AC, D_003323A0, D_0033244C, D_00332340, D_003326D0;
+extern int g_texture_lock, D_003323A0, D_0033244C, D_00332340, D_003326D0;
 extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(int *);
 extern void __stdcall __imp__RtlEnterCriticalSection(int *);
 extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(int *);
@@ -60,7 +60,7 @@ void func_00136360(void) {
   func_0014DF80(D_00332454);
   D_00332454=0;
   if(D_003326A8){func_0014DF80(D_003326A8);D_003326A8=0;}
-  RtlLeaveCriticalSection(&D_003326AC);
+  RtlLeaveCriticalSection(&g_texture_lock);
  }else{
   func_00136320();
   if(D_00332720)func_0014F2F0(4); else func_0014F2F0(0);
@@ -69,7 +69,7 @@ void func_00136360(void) {
   if(D_001E832C!=-1)func_0014AF40(D_001E832C);
   D_001E832C=h;
   func_000688D0();func_000688D0();func_000688D0();
-  RtlLeaveCriticalSection(&D_003326AC);
+  RtlLeaveCriticalSection(&g_texture_lock);
   func_0013CDD0();
  }
  D_00332711=0;D_00332714=0;D_0033244C=0;
@@ -77,26 +77,26 @@ void func_00136360(void) {
 int _func_00136440(void){return 0;}
 
 void func_00136450(void) {
-  RtlEnterCriticalSection(&D_003326AC);
+  RtlEnterCriticalSection(&g_texture_lock);
   int value = func_0014B050();
   func_0014AF40(value);
-  RtlLeaveCriticalSection(&D_003326AC);
+  RtlLeaveCriticalSection(&g_texture_lock);
 }
 
 void func_00136480(int a, int b) {
-  RtlEnterCriticalSection(&D_003326AC);
+  RtlEnterCriticalSection(&g_texture_lock);
   D_0033244C = a;
   func_0012F310(&D_003323A0, b);
   func_0014ADB0(0, &D_003323A0);
   func_00011CB0(&D_00332340, b);
-  RtlLeaveCriticalSection(&D_003326AC);
+  RtlLeaveCriticalSection(&g_texture_lock);
 }
 
 void func_001364D0(int a) {
-  RtlEnterCriticalSection(&D_003326AC);
+  RtlEnterCriticalSection(&g_texture_lock);
   func_0014ADB0(6, (int *)a);
   func_00011CB0(&D_003326D0, a);
-  RtlLeaveCriticalSection(&D_003326AC);
+  RtlLeaveCriticalSection(&g_texture_lock);
 }
 
 extern "C" void *memset(void *, int, unsigned int);
@@ -201,13 +201,13 @@ void camera_set_viewport(float x0, float x1, float y1, float y0)
     if ((unsigned int)D_00332440 <= 0) D_00332440 = 1;
     func_0012F120(m);
   }
-  RtlEnterCriticalSection(&D_003326AC);
+  RtlEnterCriticalSection(&g_texture_lock);
   func_0014ADB0(1, (int *)m);
   func_00011CB0(&D_003321C0, m);
-  RtlLeaveCriticalSection(&D_003326AC);
-  RtlEnterCriticalSection(&D_003326AC);
+  RtlLeaveCriticalSection(&g_texture_lock);
+  RtlEnterCriticalSection(&g_texture_lock);
   func_0014B4E0(&D_00332434);
-  RtlLeaveCriticalSection(&D_003326AC);
+  RtlLeaveCriticalSection(&g_texture_lock);
 }
 
 void func_00136AE0(void) {
@@ -313,16 +313,16 @@ void func_00136F90(short x, short y) {
 
 void func_00136FF0(unsigned int n)
 {
-  RtlEnterCriticalSection(&D_003326AC);
+  RtlEnterCriticalSection(&g_texture_lock);
   func_00088F10(0x95, n / 100);
-  RtlLeaveCriticalSection(&D_003326AC);
+  RtlLeaveCriticalSection(&g_texture_lock);
 }
 
 void func_00137030(void)
 {
-  RtlEnterCriticalSection(&D_003326AC);
+  RtlEnterCriticalSection(&g_texture_lock);
   func_00088F10(0x95, 0);
-  RtlLeaveCriticalSection(&D_003326AC);
+  RtlLeaveCriticalSection(&g_texture_lock);
 }
 
 void func_00137060(undefined4 *param_1, undefined4 *param_2, undefined4 *param_3, undefined4 *param_4)

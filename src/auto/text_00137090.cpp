@@ -13,7 +13,7 @@ void func_00137090(unsigned int x, unsigned int y, int w, int h)
 {
   extern unsigned int D_0033232C, D_0033228C, D_003326C8, D_003326A4, D_00332430, D_003323E0;
   extern float D_001D27D0, D_001D2A28, D_001D3320;
-  extern int D_003326AC;
+  extern int g_texture_lock;
   void __stdcall func_0014BF50(int, int, int *);
   int r[4];
   if (y > 0x1e0) y = 0x1e0;
@@ -28,9 +28,9 @@ void func_00137090(unsigned int x, unsigned int y, int w, int h)
   r[2] = D_0033232C * (x + w) / 640;
   r[1] = (int)((((float)y - D_001D27D0) * D_001D2A28 + D_001D27D0) * (float)D_0033228C * D_001D3320);
   r[3] = (int)((((float)(y + h) - D_001D27D0) * D_001D2A28 + D_001D27D0) * (float)D_0033228C * D_001D3320);
-  __imp__RtlEnterCriticalSection(&D_003326AC);
+  __imp__RtlEnterCriticalSection(&g_texture_lock);
   func_0014BF50(1, 0, r);
-  __imp__RtlLeaveCriticalSection(&D_003326AC);
+  __imp__RtlLeaveCriticalSection(&g_texture_lock);
 }
 
 unsigned int func_001371E0(void)
@@ -107,7 +107,7 @@ void * func_001373A0(void)
 }
 void func_00137400(void)
 {
- extern unsigned char D_00332711; extern int D_00332714; extern int D_003326AC;
+ extern unsigned char D_00332711; extern int D_00332714; extern int g_texture_lock;
  extern float D_001E82E4[], D_001E8308[];
  extern char (*D_00332730)(void);
  extern int D_00332380, D_00332384, D_00332388, D_0033238C, D_00332458, D_00332490, D_00332488, D_00332508, D_003324A0, D_00332498, D_00332518;
@@ -119,7 +119,7 @@ void func_00137400(void)
  if (D_00332711) {
   if (D_00332714 == func_0010BA93()) func_00136360();
  }
- __imp__RtlEnterCriticalSection(&D_003326AC);
+ __imp__RtlEnterCriticalSection(&g_texture_lock);
  i = func_001371E0();
  uv0[0] = 0;
  uv0[1] = D_001E82E4[i] * 0.001953125f;
@@ -163,13 +163,13 @@ unsigned char func_00137690(int* s) {
  int __stdcall func_0014E4A0(int,int,int,int,float,int), __stdcall func_0014F2F0(int), __stdcall func_0014AF50(int), __stdcall func_0014B100(void*);
  int func_00147245(void),func_00135A10(...),render_state_reset(void),func_00137C50(void),func_001314C0(void),func_000688D0(void),func_0014B4A0(void),func_0014B4C0(void),camera_set_viewport(...);
 
- extern int D_003326AC,D_0033231C,D_00332288,D_00332290,D_003323E8,D_003323F4,D_00332334,D_00332240,D_003326A0,D_00332328;
+ extern int g_texture_lock,D_0033231C,D_00332288,D_00332290,D_003323E8,D_003323F4,D_00332334,D_00332240,D_003326A0,D_00332328;
  extern unsigned char D_00332710; extern unsigned short D_00332320,D_00332318;
  extern int D_00332658[10];
  void func_00135990(void);
  int mode[5]; char caps[212]; unsigned int i;
  D_0033231C=func_00116A90((int)&func_00040000,0x80,1);
- ((void (__stdcall *)(void*))__imp__RtlInitializeCriticalSection)(&D_003326AC);
+ ((void (__stdcall *)(void*))__imp__RtlInitializeCriticalSection)(&g_texture_lock);
  D_00332288=func_00157D30(0);
  if(!D_00332288)return 0;
  s[12]=3;s[26]=8;

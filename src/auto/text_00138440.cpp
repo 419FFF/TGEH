@@ -11,16 +11,16 @@ extern "C" void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);
 void _func_00138440(unsigned char a)
 {
   extern unsigned char _D_00332AA9;
-  extern int _D_003326AC;
+  extern int g_texture_lock;
   extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);
   extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);
   _D_00332AA9 = a;
-  __imp__RtlEnterCriticalSection(&_D_003326AC);
+  __imp__RtlEnterCriticalSection(&g_texture_lock);
   if (!a)
     func_00088F10(0x66, 0);
   else
     func_00088F10(0x66, 1);
-  __imp__RtlLeaveCriticalSection(&_D_003326AC);
+  __imp__RtlLeaveCriticalSection(&g_texture_lock);
 }
 
 bool func_00138480(void)
@@ -32,15 +32,15 @@ bool func_00138480(void)
 void _func_00138490(unsigned char a)
 {
   extern unsigned char _D_00332AA8;
-  extern int _D_003326AC;
+  extern int g_texture_lock;
   extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);
   extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);
-  __imp__RtlEnterCriticalSection(&_D_003326AC);
+  __imp__RtlEnterCriticalSection(&g_texture_lock);
   func_00088F10(0x5c, !_D_00332AA8 && a);
-  __imp__RtlLeaveCriticalSection(&_D_003326AC);
+  __imp__RtlLeaveCriticalSection(&g_texture_lock);
 }
 
-void func_001384D0(int p){extern int D_003326AC;extern void __stdcall RtlEnterCriticalSection(void*);extern void __stdcall RtlLeaveCriticalSection(void*);void func_00137EF0(...);int func_00116FB0(...);extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);__imp__RtlEnterCriticalSection(&D_003326AC);func_00137EF0(p,0,0);__imp__RtlLeaveCriticalSection(&D_003326AC);func_00116FB0(p);}
+void func_001384D0(int p){extern int g_texture_lock;extern void __stdcall RtlEnterCriticalSection(void*);extern void __stdcall RtlLeaveCriticalSection(void*);void func_00137EF0(...);int func_00116FB0(...);extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);__imp__RtlEnterCriticalSection(&g_texture_lock);func_00137EF0(p,0,0);__imp__RtlLeaveCriticalSection(&g_texture_lock);func_00116FB0(p);}
 
 int func_00138510(int a,int b,int c){int __stdcall func_0010EF64(int);int __stdcall func_0010EF78(int,int,int);int __stdcall func_0010EFC6(int,int);register int result=1;int s=func_0010EF64(0);if(s==-1)return 0;if(func_0010EF78(s,a,b))result=0;int r=result;if(func_0010EFC6(s,c))r=0;return r;}
 

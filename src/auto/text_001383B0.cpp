@@ -63,7 +63,7 @@ void func_001383B0(void)
 {
   extern unsigned char D_00332AA8;
   extern int D_00332A88[8];
-  extern int D_003326AC;
+  extern int g_texture_lock;
   extern float D_00332AAC, D_00332AB0, D_00332AB4, D_00332AB8;
   int i;
 
@@ -77,9 +77,9 @@ void func_001383B0(void)
   D_00332AB0 = 0.0f;
   D_00332AB4 = 0.0f;
   D_00332AB8 = 0.0f;
-  __imp__RtlEnterCriticalSection(&D_003326AC);
+  __imp__RtlEnterCriticalSection(&g_texture_lock);
   func_00088F10(0x73, 0);
   func_00088F10(0x66, 0);
   func_00088F10(0x5c, 0);
-  __imp__RtlLeaveCriticalSection(&D_003326AC);
+  __imp__RtlLeaveCriticalSection(&g_texture_lock);
 }

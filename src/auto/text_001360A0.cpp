@@ -4,7 +4,7 @@
 #include "render_state.h"
 
 extern int D_00332738, D_0033273C, D_00332740;
-extern int D_003326AC, D_003323A0, D_0033244C, D_00332340, D_003326D0;
+extern int g_texture_lock, D_003323A0, D_0033244C, D_00332340, D_003326D0;
 extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(int *);
 extern void __stdcall __imp__RtlEnterCriticalSection(int *);
 extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(int *);
@@ -50,7 +50,7 @@ void func_001360A0(float *color, int *surface)
   struct C { static __forceinline unsigned int Pack(float *col) {
     return (((((func_00131460(col[3] * 255.0f) << 8) | (func_00131460(col[0] * 255.0f) & 255)) << 8)
       | (func_00131460(col[1] * 255.0f) & 255)) << 8) | (func_00131460(col[2] * 255.0f) & 255); } };
-  RtlEnterCriticalSection(&D_003326AC);
+  RtlEnterCriticalSection(&g_texture_lock);
   if (surface) {
     D_00332454 = func_0014E340(surface + 8, 0);
     int tex = surface[4] ? func_0014E340(surface + 13, 0) : 0;

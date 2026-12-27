@@ -51,7 +51,7 @@ void _func_00096F70(MeshModel *model)
   int func_0011BF40(char *, int);
   int func_0011BDD0(int, int);
   void func_00110060(MeshRender *, MeshMatrix *);
-  extern char D_003326AC;
+  extern char g_texture_lock;
   extern char D_001D6BFC;
   extern char D_001D29C7;
   MeshRender *s = model->render;
@@ -64,7 +64,7 @@ void _func_00096F70(MeshModel *model)
 
   s->mesh = func_00096230(s);
   func_00096E40(model);
-  __imp__RtlEnterCriticalSection(&D_003326AC);
+  __imp__RtlEnterCriticalSection(&g_texture_lock);
   CreateVertexBuffer(s->mesh->vertCount * 16, 0, 0, 0, &s->vbuf);
   s->vbuf->Lock(0, 0, (unsigned char **)&v, 0);
   for (i = 0; i < s->mesh->vertCount; i++)
@@ -102,7 +102,7 @@ void _func_00096F70(MeshModel *model)
   s->image = func_0011BF40(*name, 0);
   s->texture = func_0011BDD0(s->image, 0);
   func_00131990(&D_001D29C7);
-  __imp__RtlLeaveCriticalSection(&D_003326AC);
+  __imp__RtlLeaveCriticalSection(&g_texture_lock);
   func_00110060(model->render, &matrix);
   s->height = matrix.m[3][1];
 }
