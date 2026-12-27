@@ -91,6 +91,9 @@ static __declspec(noinline) void _func_00095CF0(float *tris, unsigned int tri_co
   ((Mesh *)D_00307C0C)->parts = shrunk;
   ((Mesh *)D_00307C0C)->part_max = ((Mesh *)D_00307C0C)->part_count;
 }
+/* Computes the mesh's bounding box, and for each part its centre (the mean of its vertices)
+   and radius (the farthest vertex from that centre). Note: the original stores x into the
+   max/min y and z bounds as well; that is what the compiled code does, so it stays. */
 void func_00095EF0(void)
 {
   struct Vec { float x, y, z; };
