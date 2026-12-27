@@ -279,14 +279,16 @@ void __cdecl _func_000AFE90(void)
 }
 
 #pragma optimize("t", on)
+// Picks the active input device for this frame from the four device slots, keeping
+// the last one used, and plays the feedback sound for the menu modes.
 int func_000B04F0(void)
 {
   struct Slot { int pad[4]; short pressed; short pad2; int pad3; };
   extern char D_00308153;
   extern int D_001E4718, D_001E4714, D_001E46C4, D_00313B54, D_00313AD4, D_002EEC00, D_002EECA0, D_003080AC;
   int func_0009A0D0(int);
-  int *p;
-  unsigned int i, j;
+  int *dev;
+  unsigned int device, button;
 
   if (!D_00308153)
     D_00308153 = (D_001E4718 != 1);
@@ -295,40 +297,40 @@ int func_000B04F0(void)
   else
     D_001E46C4 = D_001E4714;
   if (D_001E46C4 != -1) {
-    p = ((int **)&D_00313AD4)[D_001E46C4];
-    if (*(unsigned char *)p & 1) {
+    dev = ((int **)&D_00313AD4)[D_001E46C4];
+    if (*(unsigned char *)dev & 1) {
       if (!D_00308153)
-        return (int)p;
-      if (((Slot *)p[4])[D_00313B40].pressed != 0) {
-        ((Slot *)p[4])[D_00313B40].pressed = 0;
+        return (int)dev;
+      if (((Slot *)dev[4])[D_00313B40].pressed != 0) {
+        ((Slot *)dev[4])[D_00313B40].pressed = 0;
         D_00308153 = 0;
         D_001E4718 = 1;
-        return (int)p;
+        return (int)dev;
       }
     } else {
       D_00308153 = 1;
       D_001E4718 = 0;
     }
   } else {
-    for (i = 0; i < 4; i++) {
-      p = ((int **)&D_00313AD4)[i];
-      if (*(unsigned char *)p & 1) {
+    for (device = 0; device < 4; device++) {
+      dev = ((int **)&D_00313AD4)[device];
+      if (*(unsigned char *)dev & 1) {
         if (!D_00308153) {
-          for (j = 0; j < (unsigned int)p[3]; j++) {
-            if (((Slot *)p[4])[j].pressed != 0) {
-              D_001E46C4 = i;
-              D_001E4714 = i;
-              return (int)p;
+          for (button = 0; button < (unsigned int)dev[3]; button++) {
+            if (((Slot *)dev[4])[button].pressed != 0) {
+              D_001E46C4 = device;
+              D_001E4714 = device;
+              return (int)dev;
             }
           }
         }
-        if (((Slot *)p[4])[D_00313B40].pressed != 0) {
-          ((Slot *)p[4])[D_00313B40].pressed = 0;
-          D_001E46C4 = i;
-          D_001E4714 = i;
+        if (((Slot *)dev[4])[D_00313B40].pressed != 0) {
+          ((Slot *)dev[4])[D_00313B40].pressed = 0;
+          D_001E46C4 = device;
+          D_001E4714 = device;
           D_001E4718 = 1;
           D_00308153 = 0;
-          return (int)p;
+          return (int)dev;
         }
       }
     }
