@@ -1,7 +1,7 @@
 /* 5 functions from 0x000B9390 to 0x000BA1F7, found by Ghidra. */
 #include "common.h"
 
-/* A digit's face on a combination wheel: its transform, then the box the player has to be in. */
+/* A race checkpoint: its transform, then the box a kart has to be in to pass it. */
 struct WheelDigit { char matrix[0x48]; float center[3]; float size[3]; };
 
 extern int D_00314240;
