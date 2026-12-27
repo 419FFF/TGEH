@@ -72,6 +72,9 @@ void func_000A8340(void)
   func_000F7EF0(func_000F91D0(&D_001D7A10),func_000F91D0(&D_001D7958));
 }
 
+// Links the hierarchy of this model's parts: each link pairs two part slots with func_000F7EF0
+// after looking up each slot's record with func_000F91D0. The part names are the strings in
+// the .rdata tables read by the lookup (CtoEpic, CtoSpookA, Reception, ...).
 void func_000A84D0(void) {
 int func_000F93A0(...); int func_000F91D0(...); int func_000F7EF0(...);
 extern char D_001D7928;
