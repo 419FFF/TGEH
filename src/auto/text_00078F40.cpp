@@ -427,7 +427,48 @@ void func_00079B50(void) {
     func_0011D0E0((int)&D_001D6528);
 }
 
-void func_00079B60(int *p, undefined4 q){int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...); float func_00131760(...); float func_0012EA60(...); extern float float_1_0,_D_001D2B64; unsigned int i; *p=mesh_alloc(4,4,1,1,1); for(i=0;i<48;i+=12){*(float *)(*(int *)(*p+4)+i)=func_00131760()*2-float_1_0;*(int *)(*(int *)(*p+4)+i+4)=0;*(float *)(*(int *)(*p+4)+i+8)=func_00131760()*2-float_1_0;func_0012EA60((void *)(*(int *)(*p+4)+i));*(float *)(*(int *)(*p+4)+i)=(func_00131760()*(*(float *)(*(int *)(*p+4)+i)))*_D_001D2B64;*(float *)(*(int *)(*p+4)+i+8)=(func_00131760()*(*(float *)(*(int *)(*p+4)+i+8)))*_D_001D2B64;} for(i=0;i<48;i+=12){*(float *)(*(int *)(*p+12)+i)=func_00131760();*(float *)(*(int *)(*p+12)+i+4)=func_00131760();*(float *)(*(int *)(*p+12)+i+8)=func_00131760();} *(unsigned int *)(*(int *)(*p+20))=0x3f333333;*(unsigned int *)(*(int *)(*p+20)+4)=0x3f19999a;*(unsigned int *)(*(int *)(*p+20)+8)=0x3ecccccd;*(unsigned int *)(*(int *)(*p+20)+12)=0x3ecccccd;*(unsigned int *)(*(int *)(*p+28))=0x41c00000;*(unsigned int *)(*(int *)(*p+28)+4)=0x41c00000;*(unsigned int *)(*(int *)(*p+36))=0;*(unsigned int *)(*(int *)(*p+36)+4)=0;*(unsigned int *)(*(int *)(*p+36)+8)=0x3f800000;*(unsigned int *)(*(int *)(*p+36)+12)=0x3f800000;func_0011CDF0(q);func_0011CE10(q,0);func_0011CE20(q,0);func_0011CE30(q,0x40400000,0x40800000);func_0011CE50(q,0,0,0,0xbf000000);func_0011CF30(q,0x42000000,0x42000000);func_0011CFC0(q,0x41f00000);}
+// Allocates a mesh into *handle and fills its arrays with random offsets, scales and
+// colours, then sets the object's default parameters.
+void func_00079B60(int *handle, int obj)
+{
+  int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+  float func_00131760(...);
+  float func_0012EA60(...);
+  extern float float_1_0, _D_001D2B64;
+  unsigned int i;
+
+  *handle = mesh_alloc(4, 4, 1, 1, 1);
+  for (i = 0; i < 48; i += 12) {
+    *(float *)(*(int *)(*handle + 4) + i) = func_00131760() * 2 - float_1_0;
+    *(int *)(*(int *)(*handle + 4) + i + 4) = 0;
+    *(float *)(*(int *)(*handle + 4) + i + 8) = func_00131760() * 2 - float_1_0;
+    func_0012EA60((void *)(*(int *)(*handle + 4) + i));
+    *(float *)(*(int *)(*handle + 4) + i) = (func_00131760() * (*(float *)(*(int *)(*handle + 4) + i))) * _D_001D2B64;
+    *(float *)(*(int *)(*handle + 4) + i + 8) = (func_00131760() * (*(float *)(*(int *)(*handle + 4) + i + 8))) * _D_001D2B64;
+  }
+  for (i = 0; i < 48; i += 12) {
+    *(float *)(*(int *)(*handle + 12) + i) = func_00131760();
+    *(float *)(*(int *)(*handle + 12) + i + 4) = func_00131760();
+    *(float *)(*(int *)(*handle + 12) + i + 8) = func_00131760();
+  }
+  *(unsigned int *)(*(int *)(*handle + 20)) = 0x3f333333;
+  *(unsigned int *)(*(int *)(*handle + 20) + 4) = 0x3f19999a;
+  *(unsigned int *)(*(int *)(*handle + 20) + 8) = 0x3ecccccd;
+  *(unsigned int *)(*(int *)(*handle + 20) + 12) = 0x3ecccccd;
+  *(unsigned int *)(*(int *)(*handle + 28)) = 0x41c00000;
+  *(unsigned int *)(*(int *)(*handle + 28) + 4) = 0x41c00000;
+  *(unsigned int *)(*(int *)(*handle + 36)) = 0;
+  *(unsigned int *)(*(int *)(*handle + 36) + 4) = 0;
+  *(unsigned int *)(*(int *)(*handle + 36) + 8) = 0x3f800000;
+  *(unsigned int *)(*(int *)(*handle + 36) + 12) = 0x3f800000;
+  func_0011CDF0(obj);
+  func_0011CE10(obj, 0);
+  func_0011CE20(obj, 0);
+  func_0011CE30(obj, 0x40400000, 0x40800000);
+  func_0011CE50(obj, 0, 0, 0, 0xbf000000);
+  func_0011CF30(obj, 0x42000000, 0x42000000);
+  func_0011CFC0(obj, 0x41f00000);
+}
 
 extern void func_0011DEF0(int);
 extern undefined4 D_002FA680;
