@@ -197,6 +197,9 @@ undefined4 func_000E8390(void)
   return 0;
 }
 
+/* Camera update: finds the player's joint in the world, places the camera on a ring around the
+   target object at a distance that follows the joint, swings its heading toward the aim object,
+   and stores the resulting view matrix in the global camera matrix. */
 void func_000E83C0(void) {
  void func_00110060(int,void *); int func_00115100(int,void *);void func_00115170(int,int,void *);
  void func_0012F250(void *,void *,void *);int find_object_by_name(void *);
@@ -204,24 +207,24 @@ void func_000E83C0(void) {
  void func_00130620(void *,void *,void *,int);
  float dx,dz,angle,dist,sine;
  float eye[4],at[4];
- Mat16 out, first, joint, second, bone;
- func_00110060(*(int *)(g_player+0x2c),&out);
+ Mat16 cam, target, player_joint, aim, joint_local;
+ func_00110060(*(int *)(g_player+0x2c),&cam);
  int id=func_00115100(*(int *)(g_player+0x98),&D_001D5450);
- func_00115170(*(int *)(g_player+0x98),id,&bone);
- func_0012F250(&joint,&bone,&out);
+ func_00115170(*(int *)(g_player+0x98),id,&joint_local);
+ func_0012F250(&player_joint,&joint_local,&cam);
  int h=find_object_by_name(&D_001D5448);
- func_00110060(*(int *)(h+0x2c),&first);
+ func_00110060(*(int *)(h+0x2c),&target);
  h=find_object_by_name(&D_001DC53C);
- func_00110060(*(int *)(h+0x2c),&second);
- dx=(float)((float *)joint.a)[12]-((float *)first.a)[12];
- dz=(float)((float *)joint.a)[14]-((float *)first.a)[14];
- ((int *)eye)[0]=joint.a[12];((int *)eye)[1]=joint.a[13];((int *)eye)[2]=joint.a[14];eye[3]=1.0f;
- ((int *)at)[0]=first.a[12];((int *)at)[1]=first.a[13];((int *)at)[2]=first.a[14];at[3]=1.0f;
+ func_00110060(*(int *)(h+0x2c),&aim);
+ dx=(float)((float *)player_joint.a)[12]-((float *)target.a)[12];
+ dz=(float)((float *)player_joint.a)[14]-((float *)target.a)[14];
+ ((int *)eye)[0]=player_joint.a[12];((int *)eye)[1]=player_joint.a[13];((int *)eye)[2]=player_joint.a[14];eye[3]=1.0f;
+ ((int *)at)[0]=target.a[12];((int *)at)[1]=target.a[13];((int *)at)[2]=target.a[14];at[3]=1.0f;
  angle=func_00131610(dx,dz);
  dist=func_00131220((float)dx*dx+(float)dz*dz);
  if((float)dist>D_001D2888) dist=10000.0f;
- dx=(float)((float *)second.a)[12]-at[0];
- dz=(float)((float *)second.a)[14]-at[2];
+ dx=(float)((float *)aim.a)[12]-at[0];
+ dz=(float)((float *)aim.a)[14]-at[2];
  angle=((float)func_00131610(dx,dz)-angle)*D_001D28C0+angle;
  sine=Sin(angle);
  float cosine=Cos(angle);
@@ -229,10 +232,10 @@ void func_000E83C0(void) {
  eye[0]=(float)sine*radius+at[0];eye[2]=radius*cosine+at[2];
  at[1]=(float)at[1]-D_001D2B98;
  eye[1]=(float)eye[1]+D_001D74E8;
- func_00130620(&out,eye,at,0);
- out.a[12]=((int *)eye)[0];out.a[13]=((int *)eye)[1];out.a[14]=((int *)eye)[2];
- ((float *)out.a)[3]=0.0f;((float *)out.a)[7]=0.0f;((float *)out.a)[11]=0.0f;((float *)out.a)[15]=1.0f;
- D_002EED70=out;
+ func_00130620(&cam,eye,at,0);
+ cam.a[12]=((int *)eye)[0];cam.a[13]=((int *)eye)[1];cam.a[14]=((int *)eye)[2];
+ ((float *)cam.a)[3]=0.0f;((float *)cam.a)[7]=0.0f;((float *)cam.a)[11]=0.0f;((float *)cam.a)[15]=1.0f;
+ D_002EED70=cam;
 }
 
 void func_000E8630(void)
