@@ -217,7 +217,7 @@ void _func_000AA6E0(int value)
     _D_0031309C = value;
 }
 
-void func_000AA700(void)
+void _func_000AA700(void)
 {
     extern float D_00313060[10];
     extern float D_003130FC[10];
@@ -231,13 +231,17 @@ void func_000AA700(void)
     int func_0012E590(...);
     int func_001105E0(...);
     unsigned int i;
-    int obj;
-    int *src;
-    __declspec(align(16)) int m[4][4];
+    int object;
+    int *base;
+    __declspec(align(16)) int mtx[4][4];
     char rot[64];
 
     extern float D_00313404, D_00313068, D_0031306C, D_0031310C, D_00313110;
     extern float D_00313078, D_0031307C, D_0031311C, D_00313084;
+
+    /* Advances the ten spinning props one frame: steps their angle values,
+       wraps each angle into [-pi, pi], and rebuilds each prop's transform
+       from its base matrix and angles. */
     D_00313060[0] += 0.04f;
     D_00313404 += 0.04f;
     D_00313068 += 0.04f;
@@ -249,7 +253,7 @@ void func_000AA700(void)
     D_0031311C -= 0.08f;
     D_00313084 += 0.04f;
     for (i = 0; i < 10; i++) {
-        obj = D_00313130[i];
+        object = D_00313130[i];
         if (D_003130FC[i] > 3.14159274f) D_003130FC[i] -= 6.28318548f;
         if (D_003130FC[i] < -3.14159274f) D_003130FC[i] += 6.28318548f;
         if (D_00313400[i] > 3.14159274f) D_00313400[i] -= 6.28318548f;
@@ -258,27 +262,27 @@ void func_000AA700(void)
         if (D_00313060[i] < -3.14159274f) D_00313060[i] += 6.28318548f;
         func_0012F120(rot);
         func_0012FE20(rot, D_003130FC[i], D_00313400[i], D_00313060[i]);
-        src = D_00313180[i][0];
-        m[0][0] = src[0];
-        m[0][1] = src[1];
-        m[0][2] = src[2];
-        m[0][3] = src[3];
-        m[1][0] = src[4];
-        m[1][1] = src[5];
-        m[1][2] = src[6];
-        m[1][3] = src[7];
-        m[2][0] = src[8];
-        m[2][1] = src[9];
-        m[2][2] = src[10];
-        m[2][3] = src[11];
-        m[3][0] = src[12];
-        m[3][1] = src[13];
-        m[3][2] = src[14];
-        m[3][3] = src[15];
-        func_0012E650(m[3], obj + 0xc0);
-        MatrixMultiplyInPlace(m, rot);
-        func_0012E590(m[3], obj + 0xc0);
-        func_001105E0(obj, m, 0);
+        base = D_00313180[i][0];
+        mtx[0][0] = base[0];
+        mtx[0][1] = base[1];
+        mtx[0][2] = base[2];
+        mtx[0][3] = base[3];
+        mtx[1][0] = base[4];
+        mtx[1][1] = base[5];
+        mtx[1][2] = base[6];
+        mtx[1][3] = base[7];
+        mtx[2][0] = base[8];
+        mtx[2][1] = base[9];
+        mtx[2][2] = base[10];
+        mtx[2][3] = base[11];
+        mtx[3][0] = base[12];
+        mtx[3][1] = base[13];
+        mtx[3][2] = base[14];
+        mtx[3][3] = base[15];
+        func_0012E650(mtx[3], object + 0xc0);
+        MatrixMultiplyInPlace(mtx, rot);
+        func_0012E590(mtx[3], object + 0xc0);
+        func_001105E0(object, mtx, 0);
     }
 }
 
