@@ -139,7 +139,9 @@ void _func_0004CF70(int p) { extern float _func_00131760(void); float v=_func_00
 
 void _func_0004CF90(int p) { extern void _func_001100A0(int,void*); extern void _func_0012F120(void*); extern float Sin(float); extern void _func_001105E0(int,void*,int); int *obj; __declspec(align(16)) float m[16]; float x=*(float*)(p+0x110)+0.001f; *(float*)(p+0x110)=x; if(x>1.0f) *(float*)(p+0x110)=x-1.0f; _func_001100A0(*(int*)(p+0x2c),&obj); _func_0012F120(m); m[0]=1.0f; m[5]=Sin(*(float*)(p+0x110)*6.28318024f)*0.5f+1.0f; m[10]=1.0f; m[12]=*(float*)((char*)obj+0x30); m[13]=*(float*)((char*)obj+0x34); m[14]=*(float*)((char*)obj+0x38); _func_001105E0(*(int*)(p+0x2c),m,0); }
 
-void func_0004D050(int param_1)
+// Allocates the 0x5c-byte state block for an object (stored at object+0x110) and fills it from
+// the object's properties, its world placement (position and facing angle) and its anchor offset.
+void func_0004D050(int obj)
 {
   int func_00116A90(...);
   int func_00048720(...);
@@ -156,49 +158,49 @@ void func_0004D050(int param_1)
   struct Placement { Vec pos; Matrix matrix; };
   Placement place;
   Vec facing;
-  int *params = (int *)(param_1 + 0x130);
-  Vec *pos = (Vec *)(param_1 + 0xe8);
-  int *p;
-  float *q;
+  int *props = (int *)(obj + 0x130);
+  Vec *pos = (Vec *)(obj + 0xe8);
+  int *state;
+  float *anchor;
 
-  p = (int *)func_00116A90(0x5c, 1, 1);
-  *(int **)(param_1 + 0x110) = p;
-  p[0xf] = func_00048720(D_00307D10, 0x1f, params[1], param_1);
-  p[2] = object_get_property(param_1, &D_001D4FFC, 0);
-  p[1] = object_get_property(param_1, &D_001D2ACC, 0);
-  p[3] = object_get_property(param_1, &D_001D2AC0, 0);
-  p[4] = object_get_property(param_1, &D_001D4FF0, 0);
-  p[6] = object_get_property(param_1, &D_001D4FD8, 0);
-  p[7] = object_get_property(param_1, &D_001D4FC0, 0);
-  p[5] = object_get_property(param_1, &D_001D4FA8, 0);
-  p[8] = object_get_property(param_1, &D_001D4F90, 0);
-  q = (float *)(func_0009CC90(param_1, &D_001D2940) + 0x54);
-  ((float *)p)[0xc] = q[0];
-  ((float *)p)[0xd] = q[1];
-  ((float *)p)[0xe] = q[2];
-  q = (float *)object_get_property(param_1, &D_001D2940, 0);
-  if (q != 0) {
-    ((float *)p)[0xc] = q[0];
-    ((float *)p)[0xd] = q[1];
-    ((float *)p)[0xe] = q[2];
+  state = (int *)func_00116A90(0x5c, 1, 1);
+  *(int **)(obj + 0x110) = state;
+  state[0xf] = func_00048720(D_00307D10, 0x1f, props[1], obj);
+  state[2] = object_get_property(obj, &D_001D4FFC, 0);
+  state[1] = object_get_property(obj, &D_001D2ACC, 0);
+  state[3] = object_get_property(obj, &D_001D2AC0, 0);
+  state[4] = object_get_property(obj, &D_001D4FF0, 0);
+  state[6] = object_get_property(obj, &D_001D4FD8, 0);
+  state[7] = object_get_property(obj, &D_001D4FC0, 0);
+  state[5] = object_get_property(obj, &D_001D4FA8, 0);
+  state[8] = object_get_property(obj, &D_001D4F90, 0);
+  anchor = (float *)(func_0009CC90(obj, &D_001D2940) + 0x54);
+  ((float *)state)[0xc] = anchor[0];
+  ((float *)state)[0xd] = anchor[1];
+  ((float *)state)[0xe] = anchor[2];
+  anchor = (float *)object_get_property(obj, &D_001D2940, 0);
+  if (anchor != 0) {
+    ((float *)state)[0xc] = anchor[0];
+    ((float *)state)[0xd] = anchor[1];
+    ((float *)state)[0xe] = anchor[2];
   }
-  p[9] = object_get_property(param_1, &D_001D3830, 0);
-  func_00110060(*(int *)(param_1 + 0x2c), &place.matrix);
+  state[9] = object_get_property(obj, &D_001D3830, 0);
+  func_00110060(*(int *)(obj + 0x2c), &place.matrix);
   place.pos.x = pos->x;
   place.pos.z = pos->z;
   place.pos.y = 0.0f;
   func_0012F7A0(&place.pos, &place.matrix);
-  ((float *)p)[0x10] = place.pos.x;
-  ((float *)p)[0x11] = place.pos.y;
-  ((float *)p)[0x12] = place.pos.z;
+  ((float *)state)[0x10] = place.pos.x;
+  ((float *)state)[0x11] = place.pos.y;
+  ((float *)state)[0x12] = place.pos.z;
   facing.x = place.matrix.m[2][0];
   facing.z = place.matrix.m[2][2];
   facing.y = 0.0f;
   func_0012EA60(&facing);
-  ((float *)p)[0x13] = angle_from_xz(facing.x, facing.z);
-  ((float *)p)[0x14] = 0.0f;
-  ((float *)p)[0x15] = 1.0f;
-  ((float *)p)[0x16] = 0.0f;
+  ((float *)state)[0x13] = angle_from_xz(facing.x, facing.z);
+  ((float *)state)[0x14] = 0.0f;
+  ((float *)state)[0x15] = 1.0f;
+  ((float *)state)[0x16] = 0.0f;
 }
 
 extern int _func_00045CC0(int, int);
