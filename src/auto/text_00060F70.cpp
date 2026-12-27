@@ -36,7 +36,7 @@ void func_00060F70(void)
   extern int D_00313B60;
   extern Point60 D_002EEFD8;
   extern unsigned char camera_ground_dirty, D_002EEFD0, camera_ground_hit;
-  extern float D_002EEFD4;
+  extern float camera_ground_dist;
   Pos60 *camera;
   Point60 ray[2];
 
@@ -50,7 +50,7 @@ void func_00060F70(void)
     camera_ground_hit = func_00060B60(&ray[0], &ray[1], 0);
     if (D_002EEFD0 && !camera_ground_hit) {
       camera_ground_hit = 1;
-      D_002EEFD4 = 10000.0f;
+      camera_ground_dist = 10000.0f;
     }
     camera_ground_dirty = 0;
   } else if (func_00060B60(&D_002EEFD8, (Point60 *)&camera[4], 0)) {
@@ -65,12 +65,12 @@ void func_00060F70(void)
     ray[0].y += 10000.0f;
     if (func_00060B60(&ray[0], &ray[1], &ray[1])) {
       if (ray[1].y > camera[4].y)
-        D_002EEFD4 = ray[1].y - camera[4].y;
+        camera_ground_dist = ray[1].y - camera[4].y;
     } else {
-      D_002EEFD4 = 10000.0f;
+      camera_ground_dist = 10000.0f;
     }
   } else {
-    D_002EEFD4 = 0.0f;
+    camera_ground_dist = 0.0f;
   }
 }
 extern "C" void *memcpy(void *, const void *, unsigned int);

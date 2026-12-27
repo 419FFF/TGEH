@@ -13,7 +13,7 @@ void func_0007ED60(void)
   extern int D_002FB3DC;
   char func_00061610(...);
   extern char D_002F7318, camera_ground_hit;
-  extern float D_002F731C, D_002EEFD4, D_001E3F68, D_001E3F6C, D_001E3F70;
+  extern float D_002F731C, camera_ground_dist, D_001E3F68, D_001E3F6C, D_001E3F70;
   void func_00095650(int, float);
   extern unsigned int D_002FB3D8;
   extern V3_7ED60 D_002FB318[];
@@ -24,7 +24,7 @@ void func_0007ED60(void)
   if (func_00061610()) {
     if (camera_ground_hit) {
       D_002FB3DC = 1;
-      value = D_002EEFD4;
+      value = camera_ground_dist;
     }
   } else if (D_002F7318) {
     D_002FB3DC = 1;
