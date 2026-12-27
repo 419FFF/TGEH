@@ -31,7 +31,10 @@ char func_00012360(int, int, int, float *, unsigned int);
 bool func_00012360(int, Vector21500 *, int, float *, unsigned char);
 static __inline char hit21500(int o, float *m, float radius) { return func_00012360(o, o + 0xe8, *(int *) (o + 0xf4), m, (unsigned int) radius); }
 
-void func_00021500(int o)
+/* Runs one object's per-frame state machine: while it has velocity it flies
+   under gravity, tests for a hit and for the floor, and plays its sound; then
+   handles its mode (idle, playing a sound, or fading out). */
+void func_00021500(int obj)
 {
   extern float float_0_0;
   extern float D_001E461C;
@@ -54,46 +57,46 @@ void func_00021500(int o)
   int func_000A2370(...);
   int func_00088A50(int, float, int);
   float func_000A2310(...);
-  State21500 *s = *(State21500 **) (o + 0x110);
+  State21500 *s = *(State21500 **) (obj + 0x110);
   if (s->mode == 0 && ((long double) float_0_0 != (long double) *(float *) &s->velocity.x || (long double) float_0_0 != (long double) *(float *) &s->velocity.y || (long double) float_0_0 != (long double) *(float *) &s->velocity.z))
   {
-    int v[3];
-    int w[3];
-    __declspec(align(16)) float m[16];
+    int step[3];
+    int aim[3];
+    __declspec(align(16)) float mtx[16];
     switch (s->state)
     {
       case 0:
         if (!((s->timer -= D_001E461C) <= float_0_0))
           break;
         if (s->loud)
-          func_00110330(*(int *) (o + 0x2c), 1);
+          func_00110330(*(int *) (obj + 0x2c), 1);
         s->state = 1;
       case 1:
       {
         copy21500(&s->position, &s->initial);
         copy21500(&s->speed, &s->velocity);
-        copy21500(&s->rotation, (Vector21500 *) func_0009C7A0(o, &D_001D32A0, 0));
+        copy21500(&s->rotation, (Vector21500 *) func_0009C7A0(obj, &D_001D32A0, 0));
         set21500(s->spin, func_00131760() * s->range[0] + s->base[0], func_00131760() * s->range[1] + s->base[1], func_00131760() * s->range[2] + s->base[2]);
         s->state = 2;
       }
       case 2:
-        func_0012ED20(v, &s->speed, D_001E461C);
-        func_0012E590(&s->position, v);
+        func_0012ED20(step, &s->speed, D_001E461C);
+        func_0012E590(&s->position, step);
         *(float *) &s->speed.y -= D_001E461C * s->gravity;
-        func_0012F120(m);
+        func_0012F120(mtx);
         func_0012E590(&s->rotation, s->spin);
-        func_0012FE20(m, s->rotation.x, s->rotation.y, s->rotation.z);
-        *(Vector21500 *) (m + 12) = s->position;
-        func_001105E0(*(int *) (o + 0x2c), m, 1);
-        func_0012ED20(w, (void *) (o + 0x30), 1.05f);
-        if (func_00012360(o, (Vector21500 *) (o + 0xe8), *(int *) (o + 0xf4), m, (unsigned char) *s->radius))
+        func_0012FE20(mtx, s->rotation.x, s->rotation.y, s->rotation.z);
+        *(Vector21500 *) (mtx + 12) = s->position;
+        func_001105E0(*(int *) (obj + 0x2c), mtx, 1);
+        func_0012ED20(aim, (void *) (obj + 0x30), 1.05f);
+        if (func_00012360(obj, (Vector21500 *) (obj + 0xe8), *(int *) (obj + 0xf4), mtx, (unsigned char) *s->radius))
         {
           *(int *) (D_00307DF8 + 0x178) = 1;
           if (s->bank)
-            func_00021410(o);
+            func_00021410(obj);
         }
         if (*(float *) &s->position.y <= s->floorY)
-          func_00021430(o, 0);
+          func_00021430(obj, 0);
         break;
     }
   }
@@ -101,27 +104,27 @@ void func_00021500(int o)
   {
     case 3:
       s->mode = 0;
-      func_00110330(*(int *) (o + 0x2c), 1);
-      func_001105E0(*(int *) (o + 0x2c), s->mtx, 1);
-      func_00110000(*(int *) (o + 0x2c));
+      func_00110330(*(int *) (obj + 0x2c), 1);
+      func_001105E0(*(int *) (obj + 0x2c), s->mtx, 1);
+      func_00110000(*(int *) (obj + 0x2c));
       s->state = 1;
       return;
     case 2:
       if ((s->timer -= D_001E461C) <= float_0_0)
-        func_00020D20(o);
+        func_00020D20(obj);
       return;
     case 1:
       if (!func_000A2370(s->bank->voices[s->voice].sound + 0))
       {
         s->mode = 2;
-        func_00021430(o, 1);
+        func_00021430(obj, 1);
         if (s->state == 1)
         {
-          func_00020D20(o);
+          func_00020D20(obj);
           s->mode = 0;
-          func_00110330(*(int *) (o + 0x2c), 1);
-          func_001105E0(*(int *) (o + 0x2c), s->mtx, 1);
-          func_00110000(*(int *) (o + 0x2c));
+          func_00110330(*(int *) (obj + 0x2c), 1);
+          func_001105E0(*(int *) (obj + 0x2c), s->mtx, 1);
+          func_00110000(*(int *) (obj + 0x2c));
         }
       }
       else if (s->loud)
