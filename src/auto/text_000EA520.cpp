@@ -10,7 +10,7 @@ void func_000EA520(char *p)
   struct __declspec(align(16)) Matrix { float m[4][4]; };
   struct Vec3 { float x, y, z; };
   struct Params { int type; float x, y, z; float t; char rest[0x14c]; };
-  extern int D_00324190, D_00324514, D_0032417C, D_00313B34, D_00313AD0, D_00313B60, D_00308158;
+  extern int g_witch_state, D_00324514, D_0032417C, D_00313B34, D_00313AD0, D_00313B60, D_00308158;
   extern char *D_00324198, *D_00324194, *D_00324560, *D_00307DF8, *D_00307D08;
   extern char D_003241A0, D_003241E0, D_003241E8, D_003241EC, D_001D2A60, D_001D2AB4, D_00324204, D_00324458, D_001DC6FC;
   extern float D_003241E4, D_001E461C, D_001D27F4, D_001D2808, D_001D41D4, D_001D5444, D_001D4524, D_001D5700;
@@ -55,13 +55,13 @@ void func_000EA520(char *p)
   struct Work { Vec3 w, v; float t; } work;
   Vec3 &w = work.w, &v = work.v;
 
-  switch (D_00324190) {
+  switch (g_witch_state) {
   case 1:
     func_00110330(*(int *)(s + 0x2c), 1);
     func_0009D280(s);
     func_001105E0(*(int *)(s + 0x2c), &D_003241A0, 0);
     func_00110000(*(int *)(s + 0x2c));
-    D_00324190 = 2;
+    g_witch_state = 2;
     D_003241E4 = 0.0f;
     break;
   case 2: {
@@ -71,7 +71,7 @@ void func_000EA520(char *p)
       limit = D_001D2808;
     if (D_003241E4 > limit) {
       object_activate(s);
-      D_00324190 = 0;
+      g_witch_state = 0;
       return;
     }
     Matrix a;
@@ -164,7 +164,7 @@ void func_000EA520(char *p)
   }
   case 6: {
     int *x = func_0009C7A0(D_00324194, &D_001D2AB4, 0);
-    D_00324190 = 7;
+    g_witch_state = 7;
     func_0004FA80(D_00324194, &D_00324204);
     Matrix h;
     func_00110060(*(int *)(p + 0x2c), &h);
@@ -205,7 +205,7 @@ void func_000EA520(char *p)
 #pragma optimize("", on)
 void __cdecl _func_000EAD80(void)
 {
-  extern int _D_00323F20[], _D_00323F24, _D_00323F28, _D_0032417C, _D_00324194, _D_00324198, _D_00324190, _D_00324560, _D_00324510, _D_003241FC, _D_00324200, _D_00324514, _D_00308158;
+  extern int _D_00323F20[], _D_00323F24, _D_00323F28, _D_0032417C, _D_00324194, _D_00324198, g_witch_state, _D_00324560, _D_00324510, _D_003241FC, _D_00324200, _D_00324514, _D_00308158;
   extern char _D_001DC750[], _D_001DC73C[], _D_001DC72C[], _D_001DC720[], _D_001DC718[], _D_001DC70C[], _D_003244D0[], _D_001D2A30[], _D_001D5108[];
   int find_object_by_name(...), _func_001060A0(...), _func_0009CBF0(...), _func_0004FA80(...), _func_00056D50(...), _func_0009CBE0(...), object_activate(...), _func_00110060(...), object_get_property(...);
   int s, i;
@@ -220,7 +220,7 @@ void __cdecl _func_000EAD80(void)
   _func_00056D50(s, &_D_00323F28);
   _D_00324194 = _func_0009CBE0(_D_001DC720);
   _D_00324198 = _func_0009CBE0(_D_001DC718);
-  _D_00324190 = 0;
+  g_witch_state = 0;
   _D_00324560 = _func_0009CBE0(_D_001DC70C);
   object_activate(_D_00324194);
   object_activate(_D_00324198);
@@ -238,7 +238,7 @@ void witch_update(void)
   struct __declspec(align(16)) Matrix { Vec4 row[4]; };
   extern char D_001DC750, D_00323EE0, D_00324520, D_00323F28, D_001D2968, D_001DC76C, D_001DC760, D_001DC758, D_003241A0;
   extern char *D_00307DF8;
-  extern int D_003244CC, D_003244C8, D_00323F20, D_00324190;
+  extern int D_003244CC, D_003244C8, D_00323F20, g_witch_state;
   extern float D_00324540, D_00324548, D_0032456C, D_00323F10, D_00323F18, D_00324570;
   extern float D_00324550, D_00324558, D_00324574, D_00324568, D_00324180, D_003244C4;
   extern float D_001E461C;
@@ -292,10 +292,10 @@ void witch_update(void)
     D_00324180 = 0.0f;
     return;
   case 2:
-    if (D_00324190 == 0)
+    if (g_witch_state == 0)
       func_000EA3E0(s);
     D_00324180 += D_001E461C;
-    if (D_00324180 > 0.0f && D_00324190 == 0 &&
+    if (D_00324180 > 0.0f && g_witch_state == 0 &&
         D_00324574 > 200.0f && D_00324574 < 1500.0f &&
         D_00324570 > -1.0f && D_00324570 < 1.0f &&
         D_00324568 > 3.0f) {
@@ -318,7 +318,7 @@ void witch_update(void)
       Matrix head;
       Matrix m;
       Vec4 mid;
-      D_00324190 = 1;
+      g_witch_state = 1;
       D_003241E0 = 0;
       func_00115170(*(int *)(s + 0x98), D_003244C8, &hand);
       func_00115170(*(int *)(s + 0x98), D_003244CC, &head);

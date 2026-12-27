@@ -166,7 +166,7 @@ void func_000EB340(void)
   extern int D_00324514;
   extern int D_00324194;
   extern int D_00307DF8;
-  extern int D_00324190;
+  extern int g_witch_state;
   extern int D_00324564;
   extern int D_00324504;
   extern List_000EB340 *D_0032417C;
@@ -211,7 +211,7 @@ void func_000EB340(void)
   func_00012040(D_00324194, D_00324514);
   object_activate(D_00324194);
   func_0009D280(D_00307DF8);
-  D_00324190 = 0;
+  g_witch_state = 0;
   *func_0009C7A0(obj, &D_001D2AF8, 0) = 1.0f;
   func_00110060(*(int *)(obj + 0x2c), &D_003244D0);
   D_00324564 = D_00324504;
