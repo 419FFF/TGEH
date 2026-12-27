@@ -939,7 +939,7 @@ extern "C" void *memset(void *, int, unsigned int);
 void _func_0008F2F0(void)
 {
   struct Material { int texture; float r, g, b, a; int pipeline; float ambient, specular, diffuse; };
-  int _func_0011F890(...);
+  int light_create(...);
   extern int D_001D6F74;
   extern int D_00302DA4;
   extern int D_00302DA8;
@@ -951,7 +951,7 @@ void _func_0008F2F0(void)
   m.b = 1.0f;
   m.a = 1.0f;
   m.ambient = 1.0f;
-  D_00302DA4 = _func_0011F890(&D_001D6F74, &m);
+  D_00302DA4 = light_create(&D_001D6F74, &m);
   D_00302DA8 = 0;
 }
 void func_0008F370(void) {

@@ -270,7 +270,7 @@ B9E *func_0009DD90(B9E *src)
   int func_00116A90(...);
   int *func_0009C7A0(...);
   int func_0012ED20(...);
-  int func_0011F890(...);
+  int light_create(...);
   int func_0011FD30(...);
   B9E *obj;
   int *p;
@@ -297,7 +297,7 @@ B9E *func_0009DD90(B9E *src)
   if (p != 0) s[8] = *p;
   p = func_0009C7A0(obj, &D_001D7424, 0);
   if (p != 0) func_0012ED20(&s[1], p, 0x3b808081);
-  obj->v[11] = func_0011F890(&D_001D68E4, s);
+  obj->v[11] = light_create(&D_001D68E4, s);
   p = func_0009C7A0(obj, &D_001D7418, 0);
   if (p != 0) func_0011FD30(obj->v[11], (int)*(float *)p);
   return obj;

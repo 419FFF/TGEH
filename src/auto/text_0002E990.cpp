@@ -74,7 +74,7 @@ void func_0002E990(int param_1, char param_2)
   extern char D_001D3C00;
   extern int g_player;
   extern unsigned int D_003268B0;
-  int func_0011F890(...), func_0011FD30(...), func_00088840(...), func_0010FB70(...);
+  int light_create(...), func_0011FD30(...), func_00088840(...), func_0010FB70(...);
   int func_0009C1F0(...), func_00088900(...), func_00110420(...);
   int *piVar1;
   int iVar2;
@@ -90,7 +90,7 @@ void func_0002E990(int param_1, char param_2)
       loc.d = 1.0f;
       loc.e = 1.0f;
       loc.g = 0.4f;
-      D_002EEAB8 = func_0011F890(&D_001D3C00, &loc);
+      D_002EEAB8 = light_create(&D_001D3C00, &loc);
       func_0011FD30(D_002EEAB8, 8);
     }
     if (param_2 != 0) {

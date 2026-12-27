@@ -92,7 +92,7 @@ float func_0011F7C0(int *p, void *target, unsigned int steps)
 }
 
 #pragma intrinsic(memcpy)
-int __cdecl _func_0011F890(int a, unsigned int *b)
+int __cdecl light_create(int a, unsigned int *b)
 {
     extern int _D_00328200;
     int object_create(...), _func_00137CF0(...);

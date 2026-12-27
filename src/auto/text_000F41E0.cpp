@@ -265,7 +265,7 @@ void func_000F4760(void)
   extern int D_00324848, D_00324850, D_003248A0;
   int camera_create(char *);
   void func_00063F30(int, float, float);
-  int func_0011F890(char *, Params *);
+  int light_create(char *, Params *);
   void func_0012F120(float *);
   void func_0012FE20(float *, float, float, float);
   void func_001105E0(int, float *, int);
@@ -290,7 +290,7 @@ void func_000F4760(void)
     a.color[0] = 1.0f;
     a.color[1] = 1.0f;
     a.color[2] = 1.0f;
-    D_0032487C = func_0011F890(&D_001D68E4, &a);
+    D_0032487C = light_create(&D_001D68E4, &a);
   }
   func_0012F120(m);
   func_0012FE20(m, -2.74889125f, 2.3561925f, 0.0f);
@@ -303,7 +303,7 @@ void func_000F4760(void)
     a.color[0] = 0.3f;
     a.color[1] = 0.3f;
     a.color[2] = 0.4f;
-    D_00324880 = func_0011F890(&D_001D68E4, &a);
+    D_00324880 = light_create(&D_001D68E4, &a);
   }
   func_0010FB70(D_00324844, D_0032487C, 3);
   func_0010FB70(D_00324844, D_00324880, 3);

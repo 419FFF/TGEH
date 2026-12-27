@@ -562215,6 +562215,7 @@
   "func_0011B4F0": "stricmp_ci",
   "func_0011B530": "strnicmp_ci",
   "func_0011DF50": "particle_emitter_update",
+  "func_0011F890": "light_create",
   "func_001229B0": "camera_create",
   "func_0012E590": "vec3_add_to",
   "func_0012E5F0": "vec3_add",

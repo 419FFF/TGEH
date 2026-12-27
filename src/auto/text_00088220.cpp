@@ -612,7 +612,7 @@ void func_00089220(void)
   extern int D_002FDF60;
   int func_000688D0(...);
   int func_0011BF40(...);
-  int func_0011F890(...);
+  int light_create(...);
   int __stdcall func_00164770(char *, char *, int, int, int, int *, int, int, int, int, int);
   int __stdcall func_0015CBDC(int);
   int __stdcall func_0014D2D0(int, int *);
@@ -636,7 +636,7 @@ void func_00089220(void)
   s[3] = 1.0f;
   s[4] = 0.0f;
   s[6] = 0.4f;
-  D_002FDF68 = func_0011F890(D_001D6D30, s);
+  D_002FDF68 = light_create(D_001D6D30, s);
   D_002FDF64 = 0;
   D_002FDF5C = g_game_time - D_001D28C0;
 }

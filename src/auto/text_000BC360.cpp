@@ -55,7 +55,7 @@ extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 void func_000BC360(void)
 {
-  int func_0011F890(...);
+  int light_create(...);
   int func_0012F120(...);
   int func_0012FE20(...);
   int func_001105E0(...);
@@ -77,7 +77,7 @@ void func_000BC360(void)
   a.color[0] = 1.0f;
   a.color[1] = 1.0f;
   a.color[2] = 1.0f;
-  D_00314B38 = func_0011F890(&D_001D68E4, &a);
+  D_00314B38 = light_create(&D_001D68E4, &a);
   func_0012F120(m);
   func_0012FE20(m, 0x3fc90fd0, 0, 0);
   func_001105E0(D_00314B38, m, 0);

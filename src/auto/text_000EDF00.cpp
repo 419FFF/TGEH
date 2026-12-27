@@ -592,7 +592,7 @@ void scene_init(void)
   void func_00063F30(int, float, float);
   int object_create(void *, int, int);
   void func_00110480(int, int, int);
-  int func_0011F890(void *, void *);
+  int light_create(void *, void *);
   void func_0010FB70(int, int, int);
   int func_00110300(int, void *, int);
   void func_00110330(int, bool);
@@ -633,7 +633,7 @@ void scene_init(void)
   light.g = 1.0f;
   light.b = 1.0f;
   light.unk10 = 0.0f;
-  D_00324600[0] = func_0011F890(&D_001D68E4, &light);
+  D_00324600[0] = light_create(&D_001D68E4, &light);
   memset(&light, 0, sizeof(light));
   light.type = 0;
   light.unk18 = 1.0f;
@@ -641,7 +641,7 @@ void scene_init(void)
   light.g = 0.3f;
   light.b = 0.3f;
   light.unk10 = 1.0f;
-  D_00324600[1] = func_0011F890(&D_001D68E4, &light);
+  D_00324600[1] = light_create(&D_001D68E4, &light);
   func_0010FB70(D_003246D0, D_00324600[0], 3);
   func_0010FB70(D_003246D0, D_00324600[1], 3);
   D_003246BC = -0.3f;
