@@ -220,15 +220,18 @@ static __forceinline void InsertHeapFreeBlockBit(Heap *heap,HeapFreeEntry *entry
 
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-void * __stdcall func_0010C944(Heap *heap, void *block, unsigned long *size, char flags)
+// Coalesces a freed heap block with the free neighbours before and after it (up to the
+// 0xFF00-byte block limit). *size is the block's size in bytes and is updated to the merged
+// size; returns the start of the merged block.
+void * __stdcall func_0010C944(Heap *heap, void *block, unsigned long *size, char in_free_list)
 {
  HeapFreeEntry *entry=(HeapFreeEntry*)block;
  HeapFreeEntry *adj=entry-entry->PreviousSize;
  if(adj!=entry && !(adj->Flags&1) && adj->Size+*size<=(unsigned long)&D_0000FF00){
-  if(flags){
+  if(in_free_list){
    RemoveHeapFreeEntry(heap,entry);
    heap->TotalFreeSize-=entry->Size;
-   flags=0;
+   in_free_list=0;
   }
   RemoveHeapFreeEntry(heap,adj);
   adj->Flags=entry->Flags&0x10;
@@ -244,7 +247,7 @@ void * __stdcall func_0010C944(Heap *heap, void *block, unsigned long *size, cha
  if(!(entry->Flags&0x10)){
   adj=entry+*size;
   if(!(adj->Flags&1) && adj->Size+*size<=(unsigned long)&D_0000FF00){
-   if(flags){
+   if(in_free_list){
     RemoveHeapFreeEntry(heap,entry);
     heap->TotalFreeSize-=entry->Size;
    }
