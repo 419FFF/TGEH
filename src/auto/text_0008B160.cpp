@@ -468,6 +468,9 @@ void func_0008BD80(void)
 }
 
 #pragma optimize("y", on)
+// Sets up the player's attached effect for the given mode, once per set-up. Modes 0 and 1 place
+// it above the player at `height` (mode 0 turns it on, mode 1 off); mode 2 attaches it to the
+// player's bone, raised by a per-character amount.
 void func_0008BDC0(int mode, float height)
 {
   int func_00110420(...);
@@ -481,16 +484,16 @@ void func_0008BDC0(int mode, float height)
   extern char D_002FE020, D_002FE02C, D_001D6EFC;
   extern unsigned int D_002FE018, D_002FE024;
   extern int D_002FE01C, D_002FE028, D_0030809C, g_player, D_003080B0, D_00307D00, D_00307CFC;
-  __declspec(align(16)) float m[4][4];
+  __declspec(align(16)) float transform[4][4];
 
   switch (mode) {
   case 0:
     if (!D_002FE020) {
       func_00110420(D_0030809C, D_002FE018);
       func_00110480(*(int *)(g_player + 0x2c), D_002FE018, 8);
-      func_0012F120(m);
-      m[3][1] = height;
-      func_0010FF70(D_002FE018, m);
+      func_0012F120(transform);
+      transform[3][1] = height;
+      func_0010FF70(D_002FE018, transform);
       func_0011E3A0(D_002FE01C, 1);
       func_0011DED0(D_002FE01C);
       D_002FE020 = 1;
@@ -500,9 +503,9 @@ void func_0008BDC0(int mode, float height)
     if (!D_002FE020) {
       func_00110420(D_0030809C, D_002FE018);
       func_00110480(*(int *)(g_player + 0x2c), D_002FE018, 8);
-      func_0012F120(m);
-      m[3][1] = height;
-      func_0010FF70(D_002FE018, m);
+      func_0012F120(transform);
+      transform[3][1] = height;
+      func_0010FF70(D_002FE018, transform);
       func_0011E3A0(D_002FE01C, 0);
       func_0011DED0(D_002FE01C);
       D_002FE020 = 1;
@@ -513,14 +516,14 @@ void func_0008BDC0(int mode, float height)
       int bone;
       func_00110480(*(int *)(g_player + 0x2c), D_002FE024, 8);
       bone = func_00115100(*(int *)(g_player + 0x98), &D_001D6EFC);
-      func_00115170(*(int *)(g_player + 0x98), bone, m);
+      func_00115170(*(int *)(g_player + 0x98), bone, transform);
       if (g_player == D_003080B0)
-        m[3][1] += 50.0f;
+        transform[3][1] += 50.0f;
       else if (g_player == D_00307D00)
-        m[3][1] += 35.0f;
+        transform[3][1] += 35.0f;
       else if (g_player == D_00307CFC)
-        m[3][1] += 15.0f;
-      func_0010FF70(D_002FE024, m);
+        transform[3][1] += 15.0f;
+      func_0010FF70(D_002FE024, transform);
       func_0011DED0(D_002FE028);
       D_002FE02C = 1;
     }
