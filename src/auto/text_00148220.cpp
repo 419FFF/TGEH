@@ -35,12 +35,18 @@ struct Pack {
 void _func_0013AF30(void *);
 void file_close(void *);
 void heap_free(void *);
-int *archive_open(int arg)
+/*
+ * Opens an archive by file path and loads its directory: a 0x18-byte header
+ * checked against the magic at D_001E2B2C, the entry table, and the name and
+ * path string blocks. Entries are then bucketed by the hash of their full name
+ * so that lookups only scan one bucket. Returns the archive, or 0 on failure.
+ */
+int *archive_open(int path)
 {
   extern char D_001E2B2C;
   void *_func_00116A90(...);
   void heap_free(void *);
-  int new_var;
+  int count_idx;
   void file_close(void *);
   int _func_00131EB0(...);
   int file_open(...);
@@ -50,113 +56,113 @@ int *archive_open(int arg)
   void _func_00117130(void);
   unsigned int elf_hash(...);
   int _func_0013AF00(...);
-  int *obj;
-  int *ent;
-  int *dst;
-  int *p;
-  int *q;
+  int *archive;
+  int *entries;
+  int *out_entry;
+  int *entry;
+  int *bucket;
   int i;
-  int n;
+  int table_size;
   unsigned int hash;
   short idx;
-  char buf[256];
-  obj = (int *) _func_00116A90(0x830, 1, 1);
-  new_var = 5;
-  if (obj == 0)
+  char name_buf[256];
+  archive = (int *) _func_00116A90(0x830, 1, 1);
+  count_idx = 5;
+  if (archive == 0)
   {
     return 0;
   }
-  obj[0] = file_open(arg, 0);
-  if (obj[0] == 0)
+  archive[0] = file_open(path, 0);
+  if (archive[0] == 0)
   {
-    heap_free(obj);
+    heap_free(archive);
     return 0;
   }
-  file_read(obj[0], obj + 3, 0x18);
-  obj[0x209] = (int) _func_00116A90(obj[new_var] << 4, 1, 1);
-  obj[2] = (int) _func_00116A90(obj[8], 1, 1);
-  obj[1] = (int) _func_00116A90(obj[7], 1, 1);
-  if (_func_0013E5C0(obj + 3, &D_001E2B2C, 4) != 0)
+  file_read(archive[0], archive + 3, 0x18);
+  archive[0x209] = (int) _func_00116A90(archive[count_idx] << 4, 1, 1);
+  archive[2] = (int) _func_00116A90(archive[8], 1, 1);
+  archive[1] = (int) _func_00116A90(archive[7], 1, 1);
+  if (_func_0013E5C0(archive + 3, &D_001E2B2C, 4) != 0)
   {
-    heap_free(obj);
+    heap_free(archive);
     return 0;
   }
-  n = (obj[new_var] ^ 0) * 0x18;
+  table_size = (archive[count_idx] ^ 0) * 0x18;
   _func_00117100();
-  ent = (int *) _func_00116A90(n, 1, 1);
+  entries = (int *) _func_00116A90(table_size, 1, 1);
   _func_00117130();
-  if (ent == 0)
+  if (entries == 0)
   {
-    file_close((void *) obj[0]);
-    heap_free(obj);
+    file_close((void *) archive[0]);
+    heap_free(archive);
     return 0;
   }
-  file_read(obj[0], ent, n);
-  _func_00131EB0(obj[0], obj[6], 0);
-  file_read(obj[0], obj[2], obj[8]);
-  file_read(obj[0], obj[1], obj[7]);
+  file_read(archive[0], entries, table_size);
+  _func_00131EB0(archive[0], archive[6], 0);
+  file_read(archive[0], archive[2], archive[8]);
+  file_read(archive[0], archive[1], archive[7]);
   idx = 0;
-  if (0 < obj[new_var])
+  if (0 < archive[count_idx])
   {
     i = 0;
     do
     {
-      p = ent + (i * 6);
-      strcpy(buf, (char *) (p[new_var] + obj[2]));
-      strcat(buf, (char *) (p[4] + obj[1]));
-      hash = elf_hash(buf);
+      entry = entries + (i * 6);
+      strcpy(name_buf, (char *) (entry[count_idx] + archive[2]));
+      strcat(name_buf, (char *) (entry[4] + archive[1]));
+      hash = elf_hash(name_buf);
       hash = ((((hash >> 8) + (hash >> 16)) + hash) + (hash >> 24)) & 0xff;
-      obj[hash + 9]++;
+      archive[hash + 9]++;
       idx++;
       i = idx;
     }
-    while (i < obj[new_var]);
+    while (i < archive[count_idx]);
   }
-  q = obj + 0x109;
-  *q = obj[0x209];
+  bucket = archive + 0x109;
+  *bucket = archive[0x209];
   i = 0xff;
   do
   {
-    q[1] = (q[-0x100] * 16) + (*q);
-    q++;
+    bucket[1] = (bucket[-0x100] * 16) + (*bucket);
+    bucket++;
     i--;
   }
   while (i != 0);
   for (i = 0; i < 0x100; i++)
   {
-    obj[9 + i] = 0;
+    archive[9 + i] = 0;
   }
 
   idx = 0;
-  if (0 < obj[new_var])
+  if (0 < archive[count_idx])
   {
     i = 0;
     do
     {
-      p = ent + (i * 6);
-      strcpy(buf, (char *) (obj[2] + p[new_var]));
-      strcat(buf, (char *) (p[4] + obj[1]));
-      hash = elf_hash(buf);
+      entry = entries + (i * 6);
+      strcpy(name_buf, (char *) (archive[2] + entry[count_idx]));
+      strcat(name_buf, (char *) (entry[4] + archive[1]));
+      hash = elf_hash(name_buf);
       hash = ((((hash >> 8) + (hash >> 16)) + hash) + (hash >> 24)) & 0xff;
-      dst = (int *) ((obj[hash + 9] * 16) + obj[hash + 0x109]);
-      obj[hash + 9]++;
-      dst[0] = p[4] + obj[1];
-      dst[1] = obj[2] + p[new_var];
-      dst[2] = p[0];
-      dst[3] = p[2];
-      if (p[1] != 0)
+      out_entry = (int *) ((archive[hash + 9] * 16) + archive[hash + 0x109]);
+      archive[hash + 9]++;
+      out_entry[0] = entry[4] + archive[1];
+      out_entry[1] = archive[2] + entry[count_idx];
+      out_entry[2] = entry[0];
+      out_entry[3] = entry[2];
+      if (entry[1] != 0)
       {
-        dst[3] |= 0x80000000;
+        out_entry[3] |= 0x80000000;
       }
       idx++;
       i = idx;
     }
-    while (i < obj[new_var]);
+    while (i < archive[count_idx]);
   }
-  heap_free(ent);
-  obj[0x20a] = -1;
-  obj[0x20b] = _func_0013AF00();
-  return obj;
+  heap_free(entries);
+  archive[0x20a] = -1;
+  archive[0x20b] = _func_0013AF00();
+  return archive;
 }
 
 void _func_00148540(char *obj)
