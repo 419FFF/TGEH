@@ -105,6 +105,9 @@ void func_000C67C0(float *p, float target, float step)
   }
 }
 
+/* Runs one frame for every entity in the table: refreshes the object's saved
+   state, steers the ambient sound by the listener's distance, moves the entity
+   and counts down its timer until it switches off. */
 void func_000C6810(void)
 {
   extern float D_00314F90, D_001E461C, D_001D715C, float_1_0, float_0_0, D_00315C94, D_001D515C, D_001D341C, D_00314F68;
@@ -118,44 +121,44 @@ void func_000C6810(void)
   int func_001100D0(...);
   int func_00022780(...);
   int func_0010FF70(...);
-  float vec[3];
-  __declspec(align(16)) struct { char pad[0x30]; float a, b, c; } buf;
+  float up[3];
+  __declspec(align(16)) struct { char pad[0x30]; float x, y, z; } pos;
   int i;
-  float f, g;
+  float falloff, volume;
 
   D_00314F90 = 0.0399999991f + D_00314F90;
-  vec[0] = 0; vec[1] = 0; vec[2] = 1.0f;
+  up[0] = 0; up[1] = 0; up[2] = 1.0f;
   i = 0;
   do {
-    Ent6810 *p = &D_003159B0[i];
-    int *piVar3 = &D_0031501C[i];
-    if (p->h != 0) {
-      func_00110060(*(int *)(p->h + 0x2c), p->g);
+    Ent6810 *ent = &D_003159B0[i];
+    int *obj_slot = &D_0031501C[i];
+    if (ent->h != 0) {
+      func_00110060(*(int *)(ent->h + 0x2c), ent->g);
     }
-    if (p->e0 != 0) {
-      func_00110060(*piVar3, &buf);
-      f = (float_1_0 - func_0012E7B0(&buf.a, D_00315C80) * D_001D715C);
-      if (f < float_0_0) f = float_0_0;
-      else if (f > float_1_0) f = float_1_0;
-      g = D_00315C94 * f;
-      func_001031A0(piVar3[0x32f], g * D_001D515C);
-      if (p->e1 == 0) {
-        vec3_add(p->b, p->d, D_00314F80);
-        func_001100D0(*piVar3, &buf);
-        func_00022780(&buf, *piVar3 + 0xc0, vec, p->a);
-        func_0010FF70(*piVar3, &buf);
-        func_0010FF70(piVar3[5], &buf);
+    if (ent->e0 != 0) {
+      func_00110060(*obj_slot, &pos);
+      falloff = (float_1_0 - func_0012E7B0(&pos.x, D_00315C80) * D_001D715C);
+      if (falloff < float_0_0) falloff = float_0_0;
+      else if (falloff > float_1_0) falloff = float_1_0;
+      volume = D_00315C94 * falloff;
+      func_001031A0(obj_slot[0x32f], volume * D_001D515C);
+      if (ent->e1 == 0) {
+        vec3_add(ent->b, ent->d, D_00314F80);
+        func_001100D0(*obj_slot, &pos);
+        func_00022780(&pos, *obj_slot + 0xc0, up, ent->a);
+        func_0010FF70(*obj_slot, &pos);
+        func_0010FF70(obj_slot[5], &pos);
       } else {
-        func_001100D0(*piVar3, &buf);
-        func_00022780(&buf, *piVar3 + 0xc0, vec, p->a);
-        buf.c = buf.c - D_001D341C * D_001E461C;
-        p->c = p->c - D_001E461C * D_001D341C;
-        func_0010FF70(*piVar3, &buf);
-        func_0010FF70(piVar3[5], &buf);
-        if (p->c < D_00314F68) p->e0 = 0;
+        func_001100D0(*obj_slot, &pos);
+        func_00022780(&pos, *obj_slot + 0xc0, up, ent->a);
+        pos.z = pos.z - D_001D341C * D_001E461C;
+        ent->c = ent->c - D_001E461C * D_001D341C;
+        func_0010FF70(*obj_slot, &pos);
+        func_0010FF70(obj_slot[5], &pos);
+        if (ent->c < D_00314F68) ent->e0 = 0;
       }
     } else {
-      func_001031A0(piVar3[0x32f], 0);
+      func_001031A0(obj_slot[0x32f], 0);
     }
     i++;
   } while ((int)&D_003159B0[i].h < (int)D_00315D00);
