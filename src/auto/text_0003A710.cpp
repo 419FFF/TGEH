@@ -31,7 +31,7 @@ struct TraceHit {
 };
 
 #pragma optimize("y", on)
-void func_0003A710(SweepObject *owner, AirState *p)
+void Air_Update(SweepObject *owner, AirState *p)
 {
   extern float D_001E461C, D_002EE848, D_002EE850;
   extern int D_00313B54, D_002EE754;
