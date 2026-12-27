@@ -90,9 +90,12 @@ void func_0007BDD0(void)
 }
 
 #pragma optimize("y", on)
+// Draws the ribbon of glowing segments: for each active segment it builds the
+// segment's transform, computes a fade-out colour from its phase, and emits
+// the quad strip for the segment's 8 points, alternating two spin matrices.
 void func_0007BE40(void)
 {
-  struct E { float r, g, b, x, t; int a; char *o; };
+  struct Seg { float r, g, b, x, t; int a; char *o; };
   extern int D_002FA71C;
   extern char D_002FA900;
   extern char D_002FA8A8;
@@ -112,72 +115,72 @@ void func_0007BE40(void)
   int func_0012E590(...);
   float func_00131230(float);
   int func_00137AB0(...);
-  __declspec(align(16)) float mA[16];
-  __declspec(align(16)) float mB[16];
-  __declspec(align(16)) float mC[16];
-  __declspec(align(16)) float m1[16];
-  __declspec(align(16)) float m2[16];
+  __declspec(align(16)) float world[16];
+  __declspec(align(16)) float spin_a[16];
+  __declspec(align(16)) float spin_b[16];
+  __declspec(align(16)) float obj_mtx[16];
+  __declspec(align(16)) float parent_mtx[16];
 
   if (D_002FA71C == 0) return;
-  func_0012F120(mA);
-  func_0012F120(mB);
-  func_0012F120(mC);
-  func_001364D0(mA);
+  func_0012F120(world);
+  func_0012F120(spin_a);
+  func_0012F120(spin_b);
+  func_001364D0(world);
   func_00138440(0);
   func_00133F30(&D_002FA8A8);
   func_001378E0(3, 7);
   for (int i = 0; i < D_002FA71C; i++) {
-    struct E *e = (struct E *)&D_002FA900;
-    float t = e[i].t;
-    float c = func_00131210((e[i].t - 0.5f) + (e[i].t - 0.5f));
-    c = c * c * c;
-    float k = 1.0f - c;
-    int col = func_00137870(k * e[i].r, k * e[i].g, k * e[i].b, 0x3f800000);
-    func_00115170(*(int *)(e[i].o + 0x98), e[i].a, m1);
-    func_0011FED0(*(int *)(e[i].o + 0x2c), m2);
-    func_0012F250(mA, m1, m2);
-    func_0012FCF0(mB, t * 12.5663605f);
-    func_0012FCF0(mC, (1.0f - t) * 12.5663605f);
-    float t2 = t;
-    int flag = 0;
+    struct Seg *seg = (struct Seg *)&D_002FA900;
+    float phase = seg[i].t;
+    float wave = func_00131210((seg[i].t - 0.5f) + (seg[i].t - 0.5f));
+    wave = wave * wave * wave;
+    float fade = 1.0f - wave;
+    int color = func_00137870(fade * seg[i].r, fade * seg[i].g, fade * seg[i].b, 0x3f800000);
+    func_00115170(*(int *)(seg[i].o + 0x98), seg[i].a, obj_mtx);
+    func_0011FED0(*(int *)(seg[i].o + 0x2c), parent_mtx);
+    func_0012F250(world, obj_mtx, parent_mtx);
+    func_0012FCF0(spin_a, phase * 12.5663605f);
+    func_0012FCF0(spin_b, (1.0f - phase) * 12.5663605f);
+    float sub_phase = phase;
+    int use_a = 0;
     for (int j = 0; j < 96; j += 12) {
-      struct V3_7BE40 v0, v1, v2, v3;
-      if (flag) {
-        func_0012F5B0(&v0, D_002FA734 + j - 3, mB);
-        func_0012F5B0(&v1, D_002FA734 + j, mB);
-        func_0012F5B0(&v2, D_002FA734 + j + 3, mB);
-        func_0012F5B0(&v3, D_002FA734 + j + 6, mB);
+      struct V3_7BE40 q0, q1, q2, q3;
+      if (use_a) {
+        func_0012F5B0(&q0, D_002FA734 + j - 3, spin_a);
+        func_0012F5B0(&q1, D_002FA734 + j, spin_a);
+        func_0012F5B0(&q2, D_002FA734 + j + 3, spin_a);
+        func_0012F5B0(&q3, D_002FA734 + j + 6, spin_a);
       } else {
-        func_0012F5B0(&v0, D_002FA734 + j - 3, mC);
-        func_0012F5B0(&v1, D_002FA734 + j, mC);
-        func_0012F5B0(&v2, D_002FA734 + j + 3, mC);
-        func_0012F5B0(&v3, D_002FA734 + j + 6, mC);
+        func_0012F5B0(&q0, D_002FA734 + j - 3, spin_b);
+        func_0012F5B0(&q1, D_002FA734 + j, spin_b);
+        func_0012F5B0(&q2, D_002FA734 + j + 3, spin_b);
+        func_0012F5B0(&q3, D_002FA734 + j + 6, spin_b);
       }
-      flag ^= 1;
-      v0.x *= c + c + 1.0f;
-      v0.z *= c + c + 1.0f;
-      v1.x *= c + c + 1.0f;
-      v1.z *= c + c + 1.0f;
-      v2.x *= c + c + 1.0f;
-      v2.z *= c + c + 1.0f;
-      v3.x *= c + c + 1.0f;
-      v3.z *= c + c + 1.0f;
-      func_0012E590(&v0, &mA[12]);
-      func_0012E590(&v1, &mA[12]);
-      func_0012E590(&v2, &mA[12]);
-      func_0012E590(&v3, &mA[12]);
-      float h = func_00131230(t2 * 12.5663605f) * 5.0f;
-      v0.y += h;
-      v1.y += h;
-      v2.y += h;
-      v3.y += h;
-      t2 += 0.25f;
-      vtx3_7BE40(v0.x, v0.y, v0.z, col, 0, 0);
-      vtx3_7BE40(v1.x, v1.y, v1.z, col, 0x3f800000, 0);
-      vtx3_7BE40(v2.x, v2.y, v2.z, col, 0, 0x3f800000);
-      vtx3_7BE40(v2.x, v2.y, v2.z, col, 0, 0x3f800000);
-      vtx3_7BE40(v1.x, v1.y, v1.z, col, 0x3f800000, 0);
-      vtx3_7BE40(v3.x, v3.y, v3.z, col, 0x3f800000, 0x3f800000);
+      use_a ^= 1;
+      q0.x *= wave + wave + 1.0f;
+      q0.z *= wave + wave + 1.0f;
+      q1.x *= wave + wave + 1.0f;
+      q1.z *= wave + wave + 1.0f;
+      q2.x *= wave + wave + 1.0f;
+      q2.z *= wave + wave + 1.0f;
+      q3.x *= wave + wave + 1.0f;
+      q3.z *= wave + wave + 1.0f;
+      func_0012E590(&q0, &world[12]);
+      func_0012E590(&q1, &world[12]);
+      func_0012E590(&q2, &world[12]);
+      func_0012E590(&q3, &world[12]);
+      float lift = func_00131230(sub_phase * 12.5663605f) * 5.0f;
+      q0.y += lift;
+      q1.y += lift;
+      q2.y += lift;
+      q3.y += lift;
+      sub_phase += 0.25f;
+      vtx3_7BE40(q0.x, q0.y, q0.z, color, 0, 0);
+      vtx3_7BE40(q1.x, q1.y, q1.z, color, 0x3f800000, 0);
+      vtx3_7BE40(q2.x, q2.y, q2.z, color, 0, 0x3f800000);
+      vtx3_7BE40(q2.x, q2.y, q2.z, color, 0, 0x3f800000);
+      vtx3_7BE40(q1.x, q1.y, q1.z, color, 0x3f800000, 0);
+      vtx3_7BE40(q3.x, q3.y, q3.z, color, 0x3f800000, 0x3f800000);
     }
   }
   func_00137AB0();
