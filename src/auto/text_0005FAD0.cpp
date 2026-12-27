@@ -143,7 +143,12 @@ float func_0005FE10(float *p, int n)
   return (lo + hi) * -0.5f;
 }
 
-float span_visible_fraction(float *p1, float *p2, float *p3, int p4)
+// Works out how much of the line from the eye (p2) toward p3 is visible through
+// the occluding objects around the path from p1 to p2. Each object that blocks
+// the view adds an angular span; the spans are merged and the covered part is
+// returned as a fraction of the full range. `axis` is the index (0 or 1) of
+// the coordinate that holds the distance.
+float span_visible_fraction(float *p1, float *p2, float *p3, int axis)
 {
     extern SpanList D_0032F710;
     extern SpanEntry *D_00313B1C;
@@ -186,7 +191,7 @@ float span_visible_fraction(float *p1, float *p2, float *p3, int p4)
     func_0012ECA0(&mtx.pos, 0.5f);
     ext[0] = 0.0f;
     ext[1] = 0.0f;
-    ext[p4] = dist;
+    ext[axis] = dist;
     ext[2] = depth * 0.5f;
     for (i = 0; i < D_002EEF78; i++) {
         if (!(D_002EEF74[i]->flags & 2)) {
@@ -218,7 +223,7 @@ float span_visible_fraction(float *p1, float *p2, float *p3, int p4)
         if (n >= 50)
             break;
         if (entries[i].type != 0x11
-            && func_0005F8E0(&entries[i], &mtx, &seg, p4)
+            && func_0005F8E0(&entries[i], &mtx, &seg, axis)
             && func_0005FAD0(&seg.a.x, &p0.x, &n0.x)
             && func_0005FAD0(&seg.a.x, &p1v.x, &n1.x)
             && func_0005FAD0(&seg.a.x, &p1v.x, &n2.x)) {
