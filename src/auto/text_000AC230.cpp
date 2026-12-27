@@ -238,7 +238,7 @@ void func_000AC9B0(void) {
 }
 
 #pragma optimize("y", on)
-void func_000AC9C0()
+void door_update_all()
 {
     extern float door_open_progress[4], door_check_timer, D_001E461C, g_game_time, door_settle_time, D_00307DF4;
     extern DoorObject *door_objects[4];
@@ -370,10 +370,10 @@ void func_000ACE50(float *pos) {
 
 #pragma optimize("a", on)
 void func_000ACF20(void) {
- int func_001006C0(...); void func_000AC9C0(void); int func_00110330(...);
+ int func_001006C0(...); void door_update_all(void); int func_00110330(...);
  extern int D_003138FC,D_00313880,D_00313818,D_00313800,D_003138B4,D_003138E8,D_00324AFC;
  extern struct { char pad[0x20]; unsigned short flags; } *D_00313900;
- func_001006C0(D_003138FC); func_000AC9C0();
+ func_001006C0(D_003138FC); door_update_all();
  if (--D_00313880 == 0) { D_00313818 = (D_00313818 == 0); D_00313880=0x78;
    if (!D_00313818) { func_00110330(D_00313800,D_00313818); func_00110330(D_003138B4,1); }
    else { func_00110330(D_00313800,1); func_00110330(D_003138B4,0); }
