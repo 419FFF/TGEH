@@ -3,7 +3,10 @@
 #include "ghidra.h"
 #include "string.h"
 
-void func_00104380(int a, char *name)
+// Plays a speech clip: builds the language-specific sound path for `clip_name` (the
+// language comes from D_00313B6C), stops the current speech when `interrupt` is set,
+// and loads the clip's wave data into D_00324EB8 (0 if neither file exists).
+void func_00104380(int interrupt, char *clip_name)
 {
  extern int D_00324F70,D_00313B6C,D_00324EB8;
  extern char D_001DE74C,D_001DE754,D_001DE75C,D_00324F30,D_00324EC0;
@@ -19,19 +22,19 @@ void func_00104380(int a, char *name)
  case 2: language=&D_001DE754;break;
  default: language=&D_001DE75C;break;
  }
- strcpy(&D_00324F30,name);
+ strcpy(&D_00324F30,clip_name);
  func_0011B810(1);
- if(a)func_00104200(a);
+ if(interrupt)func_00104200(interrupt);
  prefix[0]=language[0];prefix[1]=language[1];prefix[2]=language[2];prefix[3]=0;
  strcpy(&D_00324EC0,"speech/");
  strcat(&D_00324EC0,language);
  strcat(&D_00324EC0,prefix);
- strcat(&D_00324EC0,name);
+ strcat(&D_00324EC0,clip_name);
  strcat(&D_00324EC0,".wav");
  strcpy(path,"speech/");
  strcat(path,language);
  strcat(path,prefix);
- strcat(path,name);
+ strcat(path,clip_name);
  strcat(path,".bwav");
  if(!func_00131A10(path) && !func_00131A10(&D_00324EC0))D_00324EB8=0;
  else D_00324EB8=func_0011BF40(&D_00324EC0,1);
