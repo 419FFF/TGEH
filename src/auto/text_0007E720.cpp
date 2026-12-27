@@ -5,6 +5,10 @@
 struct V3_7ED60 { float x, y, z; };
 
 #pragma optimize("y", on)
+// Rebuilds the shadow geometry of each moving object in D_002FAE58: when an
+// object has moved since last frame, its shadow triangles are collected from
+// the scene (up-facing ones only) into the object's buffers and the shadow is
+// drawn. Then the object's last position is updated.
 void func_0007E720(void)
 {
   struct V9 {
