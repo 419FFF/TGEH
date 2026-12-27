@@ -220,45 +220,48 @@ done:
   return k;
 }
 extern unsigned char D_0000FFFF;
+// Walks back from start to the grid's start cell along cells whose cost matches the
+// cell's own cost minus its weight, writing the cells found in reverse order.
+// Returns the number of cells written to out (0 when no such walk exists or out is too short).
 int func_00026F50(PathGrid *grid, int start, unsigned int *out, unsigned short limit)
 {
-  unsigned int path[500];
-  unsigned int n = 0;
-  unsigned short pos = start;
-  unsigned char x = start % grid->width;
-  unsigned char y = start / grid->width;
+  unsigned int steps[500];
+  unsigned int count = 0;
+  unsigned short cell = start;
+  unsigned char cx = start % grid->width;
+  unsigned char cy = start / grid->width;
 
-  while (n != limit) {
-    unsigned short cost;
-    if (pos == grid->start) {
-      if (n == 0 || (n == 1 && out[0] == grid->start)) {
+  while (count != limit) {
+    unsigned short cell_cost;
+    if (cell == grid->start) {
+      if (count == 0 || (count == 1 && out[0] == grid->start)) {
         out[0] = grid->start;
         out[1] = start;
         return 2;
       } else {
         unsigned int i;
-        for (i = 0; n != 0; i++, n--)
-          out[i] = path[n - 1];
+        for (i = 0; count != 0; i++, count--)
+          out[i] = steps[count - 1];
         return i;
       }
     }
-    cost = grid->cells[pos].cost - grid->cells[pos].weight;
-    if (x != 0 && grid->cells[pos - 1].cost == cost) {
-      pos--;
-      x--;
-      path[n++] = y * grid->width + x;
-    } else if (x != grid->width - 1 && grid->cells[pos + 1].cost == cost) {
-      pos++;
-      x++;
-      path[n++] = y * grid->width + x;
-    } else if (y != 0 && grid->cells[pos - grid->width].cost == cost) {
-      pos -= grid->width;
-      y--;
-      path[n++] = y * grid->width + x;
-    } else if (y != grid->width - 1 && grid->cells[pos + grid->width].cost == cost) {
-      pos += grid->width;
-      y++;
-      path[n++] = y * grid->width + x;
+    cell_cost = grid->cells[cell].cost - grid->cells[cell].weight;
+    if (cx != 0 && grid->cells[cell - 1].cost == cell_cost) {
+      cell--;
+      cx--;
+      steps[count++] = cy * grid->width + cx;
+    } else if (cx != grid->width - 1 && grid->cells[cell + 1].cost == cell_cost) {
+      cell++;
+      cx++;
+      steps[count++] = cy * grid->width + cx;
+    } else if (cy != 0 && grid->cells[cell - grid->width].cost == cell_cost) {
+      cell -= grid->width;
+      cy--;
+      steps[count++] = cy * grid->width + cx;
+    } else if (cy != grid->width - 1 && grid->cells[cell + grid->width].cost == cell_cost) {
+      cell += grid->width;
+      cy++;
+      steps[count++] = cy * grid->width + cx;
     } else {
       return 0;
     }
