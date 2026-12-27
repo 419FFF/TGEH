@@ -35,7 +35,7 @@ struct Pack {
 void _func_0013AF30(void *);
 void file_close(void *);
 void heap_free(void *);
-int *_func_00148220(int arg)
+int *archive_open(int arg)
 {
   extern char D_001E2B2C;
   void *_func_00116A90(...);

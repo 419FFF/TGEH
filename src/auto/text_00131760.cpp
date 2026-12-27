@@ -47,8 +47,8 @@ extern "C" double __cdecl fmod(double, double);
 float func_00131760(void) { extern unsigned int func_00131310(void); extern float float_1_0; unsigned int u=func_00131310(); u=(u&0x7fffff)|0x3f800000; return *(float*)&u-float_1_0; }
 
 void func_00131780(int arg0, char *arg1) {
-    extern int func_00148220(int); extern int func_00116A90(int,int,int); extern int list_push_front(int,int,int); extern char D_00331B64;
-    int value = func_00148220(arg0);
+    extern int archive_open(int); extern int func_00116A90(int,int,int); extern int list_push_front(int,int,int); extern char D_00331B64;
+    int value = archive_open(arg0);
     int obj = func_00116A90(0x90, 1, 1);
     char *s = arg1;
     char *d = (char *)(obj + 0xc);
