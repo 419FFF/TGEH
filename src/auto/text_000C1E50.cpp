@@ -70,7 +70,7 @@ void func_000C1E50(void)
     void func_001105E0(int, void *, int);
     void func_00110000(int);
     int *object_get_property(int, void *, int);
-    void func_00056D50(int, int *);
+    void state_enter(int, int *);
     void func_00056C00(int, int *);
     float func_00131760(void);
     unsigned int func_00131310(void);
@@ -128,7 +128,7 @@ void func_000C1E50(void)
         s[3] = (int)object_get_property(obj, D_001D2968, 0);
         s[4] = (int)object_get_property(obj, D_001D4DDC, 0);
         s[2] = 0;
-        func_00056D50(obj, s + 2);
+        state_enter(obj, s + 2);
         s[0] = 1;
         s[1] = 0;
         break;
@@ -371,7 +371,7 @@ void func_000C1E50(void)
         }
         break;
     case 0xc:
-        func_00056D50(obj, s + 2);
+        state_enter(obj, s + 2);
         g = object_get_property(obj, D_001D9B18, 0);
         anim_play(obj + 0x64, 1, g[0], g[1], ((float *)g)[2], 0.2f);
         func_000A1D10(s[0xb1], 1, g[0], g[1], ((float *)g)[2], 0.2f);

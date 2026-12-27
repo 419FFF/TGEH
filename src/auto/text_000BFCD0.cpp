@@ -54,7 +54,7 @@ void _func_000BFCD0(void)
   int find_object_by_name(char *);
   void func_00088A50(int, float, int);
   void func_000BEC50(void);
-  void func_00056D50(int, int *);
+  void state_enter(int, int *);
   void func_00056C00(int, int *);
   void func_00045CC0(int, BossVec3 *);
   void func_00045D00(int, int);
@@ -126,7 +126,7 @@ void _func_000BFCD0(void)
     ILD(object, 0x160) = 0;
     BLD(s, 0x100) = 0;
     ILD(s, 0x104) = 2;
-    func_00056D50(object, &ILD(s, 0x104));
+    state_enter(object, &ILD(s, 0x104));
     ILD(s, 0x19c) = 0x1a;
     *s = 0x12;
     ILD(s, 0x278) = ILD(&D_00314DE8, 0);
@@ -318,7 +318,7 @@ void _func_000BFCD0(void)
     ILD(object, 0x160) = 0;
     func_00047040(ILD(s, 0x16c));
     ILD(s, 0x104) = 2;
-    func_00056D50(object, &ILD(s, 0x104));
+    state_enter(object, &ILD(s, 0x104));
     ILD(pos, 0) = ILD(g_player, 0xe8);
     ILD(pos, 4) = ILD(g_player, 0xec);
     ILD(pos, 8) = ILD(g_player, 0xf0);

@@ -9,7 +9,7 @@ extern char _D_00307CF8,_D_001D2940;
 char _func_0007D5B0(...),_func_000471B0(...),_func_0004F7D0(...);
 unsigned int _func_00131310(...);
 float _func_0012E840(...);
-int sound_play(...),_func_000120B0(...),anim_play(...),_func_00056D50(...),_func_00056C00(...),anim_is_playing(...),_func_0009CC90(...),_func_00047DA0(...),_func_0012F120(...),_func_000475E0(...),_func_0004F0F0(...),_func_001105E0(...);
+int sound_play(...),_func_000120B0(...),anim_play(...),state_enter(...),_func_00056C00(...),anim_is_playing(...),_func_0009CC90(...),_func_00047DA0(...),_func_0012F120(...),_func_000475E0(...),_func_0004F0F0(...),_func_001105E0(...);
 
 
 struct V4_1FF10 { unsigned int a, b, c, d; };
@@ -74,7 +74,7 @@ struct EnemyObject {
 
 void func_0001F520(int p)
 {
-    int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int func_00056D50(...);
+    int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
     int func_00045A60(...); int func_000A1BB0(...); int func_00131990(...);
     extern int D_00307D10;
     extern char D_001D31E4, D_001D31DC, D_001D31D4, D_001D29C7;
@@ -91,7 +91,7 @@ void func_0001F520(int p)
     n = (int)((double)*(float *)(p + 0x138) / (double)*(float *)(x[0x19] + 0x74)) << 1;
     x[0x20] = n;
     x[0x1a] = func_00048720(D_00307D10, n, x[0x19], p);
-    func_00056D50(p, x);
+    state_enter(p, x);
     func_00045A60(p);
     x[0x96] = func_000A1BB0(p, &D_001D31E4);
     x[0x97] = func_000A1BB0(p, &D_001D31DC);
@@ -484,7 +484,7 @@ void enemy_brain_update(int self)
             *(int *)((char *)brain + 0x260) = 0;
             *(int *)((char *)brain + 0x270) = 0;
             brain->move = 8;
-            _func_00056D50(self, &brain->move);
+            state_enter(self, &brain->move);
             brain->unk58 = (float *)((char *)brain + 0x274);
             brain->unk5C = (float *)((char *)brain + 0x284);
             brain->state = 1;
@@ -493,7 +493,7 @@ void enemy_brain_update(int self)
         break;
     case 0:
         brain->move = 8;
-        _func_00056D50(self, &brain->move);
+        state_enter(self, &brain->move);
         if (_D_00313B54 == 8) {
             brain->unk58 = (float *)((char *)brain + 0x274);
             brain->unk5C = (float *)((char *)brain + 0x284);
@@ -541,7 +541,7 @@ void enemy_brain_update(int self)
         if (_func_0004F7D0(self, &brain->move, (char *)brain + 0x2b4)) {
             brain->state = 5;
             brain->move = 0;
-            _func_00056D50(self, &brain->move);
+            state_enter(self, &brain->move);
             *((char *)brain + 0x320) = 1;
         }
         __declspec(align(16)) float m[16];

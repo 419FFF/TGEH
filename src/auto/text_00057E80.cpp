@@ -38,12 +38,12 @@ void func_00057EB0(int p) {
 }
 
 int func_0012E750(...);
-int func_00056D50(...);
+int state_enter(...);
 int func_0009CC90(...);
 float func_0012E7B0(...);
 int anim_is_playing(...);
 int func_00056C00(...);
-void _func_00057F50(int p){extern char D_001D2C3C;int s=*(int*)(p+0x110);switch(*(int*)(s+0x254)){case 0:*(int*)s=2;func_0012E750(s+0x6c);func_00056D50(p,s);*(int*)(s+0x254)=1;case 1:if(*(char*)(p+0x174)){*(int*)(s+0x254)=2;*(char*)(p+0x174)=0;}break;case 2:{*(int*)(s+0x254)=3;int a=func_0009CC90(p,&D_001D2C3C)+0x54;*(int*)(s+0x6c)=*(int*)a;*(int*)(s+0x70)=*(int*)(a+4);*(int*)(s+0x74)=*(int*)(a+8);}case 3:(void)func_0012E7B0(s+0x138,s+0x290);break;case 4:{int a=anim_is_playing(p+0x64);if(!a)*(int*)*(int*)(s+0x2a0)=0;}}if(*(int*)(s+0x254)!=4)func_00056C00(p,s);}
+void _func_00057F50(int p){extern char D_001D2C3C;int s=*(int*)(p+0x110);switch(*(int*)(s+0x254)){case 0:*(int*)s=2;func_0012E750(s+0x6c);state_enter(p,s);*(int*)(s+0x254)=1;case 1:if(*(char*)(p+0x174)){*(int*)(s+0x254)=2;*(char*)(p+0x174)=0;}break;case 2:{*(int*)(s+0x254)=3;int a=func_0009CC90(p,&D_001D2C3C)+0x54;*(int*)(s+0x6c)=*(int*)a;*(int*)(s+0x70)=*(int*)(a+4);*(int*)(s+0x74)=*(int*)(a+8);}case 3:(void)func_0012E7B0(s+0x138,s+0x290);break;case 4:{int a=anim_is_playing(p+0x64);if(!a)*(int*)*(int*)(s+0x2a0)=0;}}if(*(int*)(s+0x254)!=4)func_00056C00(p,s);}
 
 void func_00058040(int p) {
  extern int D_00307D10; int func_000487A0(...); int heap_free(...);
@@ -209,7 +209,7 @@ void func_000584D0(int p) {
 
 void func_00058510(int p)
 {
-    int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int func_00056D50(...);
+    int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
     int func_00045A60(...); int func_000A1BB0(...); int func_00131990(...);
     extern int D_00307D10;
     extern char D_001D5210, D_001D29C7;
@@ -227,7 +227,7 @@ void func_00058510(int p)
     x[0x21] = n;
     x[0x1b] = func_00048720(D_00307D10, n, x[0x1a], p);
     x[1] = 10;
-    func_00056D50(p, x + 1);
+    state_enter(p, x + 1);
     func_00045A60(p);
     x[0x96] = func_000A1BB0(p, &D_001D5210);
     func_00131990(&D_001D29C7);

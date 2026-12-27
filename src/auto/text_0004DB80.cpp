@@ -55,7 +55,7 @@ extern "C" void _func_001100A0(int, float *);
 extern "C" void _func_0012F7A0(float *, float *);
 extern "C" void _func_0012F4C0(float *, float *, int);
 extern "C" float angle_from_xz(float, float);
-extern "C" void _func_00056D50(char *, int *);
+extern "C" void state_enter(char *, int *);
 extern "C" void _func_00056C00(char *, int *);
 extern "C" void _func_00106410(char *, float *, int *);
 extern "C" void _func_0004F290(char *);

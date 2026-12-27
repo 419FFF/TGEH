@@ -418,7 +418,7 @@ found:
 #pragma optimize("y", on)
 void func_00017840(int p)
 {
-    int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int func_00056D50(...);
+    int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
     int func_00045A60(...); int func_000A1BB0(...); int func_00131990(...);
     extern int D_00307D10;
     extern char D_001D2BEC, D_001D29C8, D_001D29C7;
@@ -436,7 +436,7 @@ void func_00017840(int p)
     x[0x1b] = func_00048720(D_00307D10, n, x[0x1a], p);
     x[0x19] = *(unsigned int *)(p + 0x130);
     x[1] = 5;
-    func_00056D50(p, x + 1);
+    state_enter(p, x + 1);
     w[0] = 0;
     w[1] = 0x3f800000; w[2] = 0x3f800000; w[3] = 0x3f800000; w[4] = 0x3f800000;
     w[5] = 0x3f800000; w[6] = 0x3f800000; w[7] = 0x3f800000; w[8] = 0x3f800000;

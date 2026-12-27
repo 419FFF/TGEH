@@ -555,7 +555,7 @@
 #ifndef LANDSTATE
     *(int *)(q + 4) = 2;
 #endif
-    _func_00056D50(p, (int *)(q + 4));
+    state_enter(p, (int *)(q + 4));
     _func_00106410(*(char **)(q + 0x258), &v.x, cell);
     char *g = *(char **)(q + 0x258);
 #ifdef CELLCODE

@@ -153,7 +153,7 @@ int _func_00013E30(void *arg)
 
 void func_00013E50(int p)
 {
-  int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int func_00056D50(...);
+  int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
   int func_00045A60(...); int func_000A1BB0(...); int func_00131990(...); int object_get_property(...);
   extern int D_00307D10;
   extern char D_001D29D0, D_001D29C8, D_001D29C7, D_001D29B0, D_001D2998, D_001D2980;
@@ -175,7 +175,7 @@ void func_00013E50(int p)
   x[0x1b] = func_00048720(D_00307D10, n, x[0x1a], p);
   x[0x19] = *(unsigned int*)(p + 0x130);
   x[1] = 5;
-  func_00056D50(p, y);
+  state_enter(p, y);
   x[0x9c] = 0;
   func_00045A60(p);
   x[0x99] = func_000A1BB0(p, &D_001D29D0);

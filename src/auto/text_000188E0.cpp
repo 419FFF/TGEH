@@ -233,7 +233,7 @@ void enemy_watch_update(int enemy)
       func_00068DA0(mat, &v, 0);
     }
   };
-  int func_00056D50(...);
+  int state_enter(...);
   int func_00056C00(...);
   extern float D_001E461C;
   extern char D_001D2CC4[];
@@ -269,7 +269,7 @@ void enemy_watch_update(int enemy)
   switch (*state) {
   case 0:
     state[0x20] = 2;
-    func_00056D50(enemy, state + 0x20);
+    state_enter(enemy, state + 0x20);
     *state = 1;
     break;
   case 1:

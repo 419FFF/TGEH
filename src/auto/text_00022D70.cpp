@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 int object_get_property(int,void*,int);
 int _func_0009CC90(int,void*);
-int _func_00056D50(int,int*);
+int state_enter(int,int*);
 int _func_00056C00(int,int*);
 extern int _D_001D2ACC,_D_001D3518,_D_001D3314,_D_001D2C3C,_D_001D2940;
 extern float _D_001E461C,float_0_0,float_1_0;
@@ -50,7 +50,7 @@ void func_00022D70(int a, int *p)
         p[3] = object_get_property(a, &D_001D34B4, 1);
         p[1] = 0;
         *(int *)p[0xac] = 0x40400000;
-        _func_00056D50(a, &p[1]);
+        state_enter(a, &p[1]);
         p[0] = 1;
     case 1:
         _func_00056C00(a, &p[1]);
@@ -280,7 +280,7 @@ void func_00023720(int ent, int *ai)
             ai[29] = pt[1];
             ai[30] = pt[2];
         }
-        _func_00056D50(ent, &ai[1]);
+        state_enter(ent, &ai[1]);
         *((char *)ai + 0x2f4) = 0;
         *(char *)(ent + 0x175) = 0;
         *(char *)(ent + 0x174) = 0;
@@ -359,7 +359,7 @@ void func_00023720(int ent, int *ai)
 }
 #pragma optimize("", on)
 
-int object_get_property(int,void*,int); int _func_0009CC90(int,void*); int _func_00056D50(int,int*); int _func_00056C00(int,int*); extern int _D_001D2ACC,_D_001D3518,_D_001D3314,_D_001D2C3C,_D_001D2940; void _func_00023B00(int a,int* p){switch(*p){case 15:{p[0]=16;p[19]=object_get_property(a,&_D_001D2ACC,1);p[15]=object_get_property(a,&_D_001D3518,1);p[20]=object_get_property(a,&_D_001D3314,1);p[5]=0;p[4]=0;p[3]=0;*((char*)p+0x99)=0;p[2]=0;p[1]=11;*(int*)p[0xac]=0x3f800000;int* v=(int*)_func_0009CC90(a,&_D_001D2C3C)+21;p[28]=v[0];p[29]=v[1];p[30]=v[2];int* q=(int*)object_get_property(a,&_D_001D2940,0);if(q){p[28]=q[0];p[29]=q[1];p[30]=q[2];}_func_00056D50(a,p+1);break;}case 16:_func_00056C00(a,p+1);break;}}
+int object_get_property(int,void*,int); int _func_0009CC90(int,void*); int state_enter(int,int*); int _func_00056C00(int,int*); extern int _D_001D2ACC,_D_001D3518,_D_001D3314,_D_001D2C3C,_D_001D2940; void _func_00023B00(int a,int* p){switch(*p){case 15:{p[0]=16;p[19]=object_get_property(a,&_D_001D2ACC,1);p[15]=object_get_property(a,&_D_001D3518,1);p[20]=object_get_property(a,&_D_001D3314,1);p[5]=0;p[4]=0;p[3]=0;*((char*)p+0x99)=0;p[2]=0;p[1]=11;*(int*)p[0xac]=0x3f800000;int* v=(int*)_func_0009CC90(a,&_D_001D2C3C)+21;p[28]=v[0];p[29]=v[1];p[30]=v[2];int* q=(int*)object_get_property(a,&_D_001D2940,0);if(q){p[28]=q[0];p[29]=q[1];p[30]=q[2];}state_enter(a,p+1);break;}case 16:_func_00056C00(a,p+1);break;}}
 
 extern float _D_001E461C,float_0_0,float_1_0,_D_001D31C8; extern void _func_00022D70(void*,void*); extern void _func_00023720(void*,void*); extern void _func_00023B00(void*,void*); extern unsigned int _func_0009A880(void); extern void sound_play(int,int); extern float _func_0009A8A0(void); void func_00023BE0(int arg) { int *p=*(int**)(arg+0x110); int state=*p; if(state<13) _func_00022D70((void*)arg,p); else if(state<15) _func_00023720((void*)arg,p); else _func_00023B00((void*)arg,p); if(*p!=8 && *p!=7) { float *t=(float*)((char*)p+0x2f0); *t-=_D_001E461C; if(*t<=float_0_0) { unsigned int r=_func_0009A880(); int v=p[(r%3)+0xb0]; if(v) sound_play(v,0); *t=(_func_0009A8A0()+float_1_0)*_D_001D31C8; } } }
 

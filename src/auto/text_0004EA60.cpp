@@ -7,7 +7,7 @@ int _func_00116A90(...);
 int asset_list_load(...);
 int __ftol2(...);
 int _func_00048720(...);
-int _func_00056D50(...);
+int state_enter(...);
 int _func_000A2310(...);
 int _func_000A23B0(...);
 int _func_001100A0(...);
@@ -94,7 +94,7 @@ void func_0004EBF0(int p)
   asset_list_load(p, o);
   o[0x1a] = _func_00048720(_D_00307D10, (int)(*(float *)(p + 0x138) / *(float *)(*(int *)(p + 0x130) + 0x74)) * 2, *(int *)(p + 0x130), p);
   *o = 5;
-  _func_00056D50(p, o);
+  state_enter(p, o);
   int *f = (int *)(p + 0x17c);
   f[0] = 0;
   f[1] = 0x3f800000;

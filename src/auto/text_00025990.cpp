@@ -122,7 +122,7 @@ static __declspec(noinline) void func_00025A20(int a)
 
 void func_00025A70(int p)
 {
-  int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int func_00056D50(...);
+  int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
   int func_0009C6A0(...); int func_0011DF00(...);
   int func_00045A60(...); int func_000A1BB0(...); int func_00131990(...);
   extern undefined4 D_00307D10;
@@ -143,7 +143,7 @@ void func_00025A70(int p)
   x[0x1b] = func_00048720(D_00307D10, n, x[0x1a], p);
   x[0x19] = *(unsigned int *)(p + 0x130);
   x[1] = 5;
-  func_00056D50(p, x + 1);
+  state_enter(p, x + 1);
   x[0x9b] = func_0009C6A0(p, &D_001D35EC);
   if (x[0x9b] != 0) {
     x[0x9c] = *(unsigned int *)(*(int *)(x[0x9b] + 0x2c) + 0x158);

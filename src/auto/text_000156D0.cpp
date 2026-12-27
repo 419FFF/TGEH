@@ -12,7 +12,7 @@
 void object_update_state(char* object)
 {
     void asset_list_load(...);
-    void func_00056D50(...);
+    void state_enter(...);
     void func_00056C00(...);
     void func_00047960(...);
     void func_000120B0(void*, float, int, int);
@@ -42,7 +42,7 @@ void object_update_state(char* object)
         state[0] = 1;
         asset_list_load(object, state + 2);
         state[2] = 0;
-        func_00056D50(object, state + 2);
+        state_enter(object, state + 2);
     case 1: {
         func_00056C00(object, state + 2);
         func_00047960(object, state + 0x1d, state[0x26], 0, 0, 0);

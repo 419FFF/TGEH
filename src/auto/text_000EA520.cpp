@@ -207,7 +207,7 @@ void __cdecl _func_000EAD80(void)
 {
   extern int _D_00323F20[], _D_00323F24, _D_00323F28, _D_0032417C, _D_00324194, _D_00324198, g_witch_state, _D_00324560, _D_00324510, _D_003241FC, _D_00324200, _D_00324514, _D_00308158;
   extern char _D_001DC750[], _D_001DC73C[], _D_001DC72C[], _D_001DC720[], _D_001DC718[], _D_001DC70C[], _D_003244D0[], _D_001D2A30[], _D_001D5108[];
-  int find_object_by_name(...), _func_001060A0(...), _func_0009CBF0(...), asset_list_load(...), _func_00056D50(...), _func_0009CBE0(...), object_activate(...), _func_00110060(...), object_get_property(...);
+  int find_object_by_name(...), _func_001060A0(...), _func_0009CBF0(...), asset_list_load(...), state_enter(...), _func_0009CBE0(...), object_activate(...), _func_00110060(...), object_get_property(...);
   int s, i;
   s = find_object_by_name(_D_001DC750);
   for (i = 0; i < 0x180; i++) _D_00323F20[i] = 0;
@@ -217,7 +217,7 @@ void __cdecl _func_000EAD80(void)
   _D_00323F20[0] = 0;
   asset_list_load(s, &_D_00323F28);
   _D_00323F28 = 0;
-  _func_00056D50(s, &_D_00323F28);
+  state_enter(s, &_D_00323F28);
   _D_00324194 = _func_0009CBE0(_D_001DC720);
   _D_00324198 = _func_0009CBE0(_D_001DC718);
   g_witch_state = 0;
