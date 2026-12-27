@@ -273,14 +273,14 @@ void file_close(char*p){int func_00148B10(int);int heap_free(void*);void __stdca
 int file_read(char *p, char *dst, int n)
 {
   extern char D_00010000;
-  int func_00148800(int, char *, int);
+  int stream_read(int, char *, int);
   int __stdcall func_0010BCE7(int, int, int, int);
   int __stdcall func_0010BAA0(int, int, int, int *, int);
 #define busy D_00331B70
   int got;
   while (busy != 0) {}
   if (*p != 0) return 0;
-  if (*(int *)(p + 8) != 0) return func_00148800(*(int *)(p + 8), dst, n);
+  if (*(int *)(p + 8) != 0) return stream_read(*(int *)(p + 8), dst, n);
   char *d = dst;
   int total = 0;
   while (n > 0) {
