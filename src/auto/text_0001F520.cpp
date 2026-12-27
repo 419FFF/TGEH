@@ -369,7 +369,7 @@ void func_0001FEC0(int param_1)
   return;
 }
 
-void func_0001FF10(int p)
+void init_actor_state(int p)
 {
     int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int func_0012E750(...);
     int object_get_property(...); int func_00103210(...); int func_0013E469(...);
