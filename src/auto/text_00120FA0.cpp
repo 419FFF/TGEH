@@ -440,7 +440,11 @@ unsigned char func_00121E60(short*out,float*a,float*b,float scale){extern float 
 
 void func_00121F20(short *p,int list){extern int D_0032B710[],D_0032F750;unsigned int n,count,j,k;D_0032B710[0]=list;n=0;count=1;for(j=0;j<count;j++){short *d=(short*)D_0032B710[j];for(k=0;k<0x1a;k+=2){if(p[k]>d[k])break;if(p[k+1]>d[k+1]){k++;break;}}if(k==0x1a){if(*(char*)((char*)d+0x34))D_0032B710[n++]=(int)d;else{D_0032B710[count++]=*(int*)((char*)d+0x38);D_0032B710[count++]=*(int*)((char*)d+0x38)+0x40;}}}D_0032F750=n;}
 
-unsigned char collide_segment_tree(int param_1, int param_2, int param_3, float *param_4, int param_5, int param_6, int param_7)
+// Sweeps the segment from_pos -> to_pos through a collision tree: walks the tree's nodes
+// that the segment's box touches and tests each strip's triangles. Stops at the first hit when
+// hit_pos is null, otherwise keeps the closest hit point in hit_pos and returns whether anything
+// was hit.
+unsigned char collide_segment_tree(int from_pos, int to_pos, int tree, float *hit_pos, int radius, int hit_tri, int ctx)
 {
     struct Vec {
         float x, y, z;
@@ -458,17 +462,17 @@ unsigned char collide_segment_tree(int param_1, int param_2, int param_3, float 
     short bounds[26];
     unsigned short unpacked[128];
 
-    _func_0012F810(&start, param_1, param_7);
-    _func_0012F810(&end, param_2, param_7);
+    _func_0012F810(&start, from_pos, ctx);
+    _func_0012F810(&end, to_pos, ctx);
     D_0032F750 = 0;
-    if (_func_00121E60(bounds, &start, &end, *(int *)(param_3 + 0x10))) {
-        _func_00121F20(bounds, *(int *)(param_3 + 4));
+    if (_func_00121E60(bounds, &start, &end, *(int *)(tree + 0x10))) {
+        _func_00121F20(bounds, *(int *)(tree + 4));
     }
     if (D_0032F750 != 0) {
-        Vec *verts = *(Vec **)(param_3 + 0xc);
-        param_4[0] = end.x;
-        param_4[1] = end.y;
-        param_4[2] = end.z;
+        Vec *verts = *(Vec **)(tree + 0xc);
+        hit_pos[0] = end.x;
+        hit_pos[1] = end.y;
+        hit_pos[2] = end.z;
         for (unsigned int i = 0; i < D_0032F750; i++) {
             Node *node = (Node *)D_0032B710[i];
             Strip *strip = node->strip;
@@ -491,15 +495,15 @@ unsigned char collide_segment_tree(int param_1, int param_2, int param_3, float 
                         return 1;
                     }
                     if (_func_00110A80(&start, &end, &verts[s0], &verts[s1], &verts[s2], 0, 0)) {
-                        add_hit_triangle((int)&verts[s0], (int)&verts[s1], (int)&verts[s2], flag, param_7);
+                        add_hit_triangle((int)&verts[s0], (int)&verts[s1], (int)&verts[s2], flag, ctx);
                         hit = 1;
                     }
                 } else {
-                    limit.x = param_4[0];
-                    limit.y = param_4[1];
-                    limit.z = param_4[2];
-                    if (_func_00110A80(&start, &limit, &verts[s0], &verts[s1], &verts[s2], param_4, param_5)) {
-                        Triangle *triangle = (Triangle *)param_6;
+                    limit.x = hit_pos[0];
+                    limit.y = hit_pos[1];
+                    limit.z = hit_pos[2];
+                    if (_func_00110A80(&start, &limit, &verts[s0], &verts[s1], &verts[s2], hit_pos, radius)) {
+                        Triangle *triangle = (Triangle *)hit_tri;
                         if (triangle != 0) {
                             ((Vec *)triangle->corners[0])->set(verts[s0]);
                             triangle->corners[0][3] = 1.0f;
