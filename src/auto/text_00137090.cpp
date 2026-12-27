@@ -161,7 +161,7 @@ unsigned char func_00137690(int* s) {
  int func_00116A90(...); void func_00040000(void);
  int __stdcall func_00157D30(int), __stdcall func_00157D40(int,int,void*), __stdcall func_00157DF0(int,int), __stdcall func_00157E10(int,int,int,int,void*,void*);
  int __stdcall func_0014E4A0(int,int,int,int,float,int), __stdcall func_0014F2F0(int), __stdcall func_0014AF50(int), __stdcall func_0014B100(void*);
- int func_00147245(void),func_00135A10(...),func_00135BA0(void),func_00137C50(void),func_001314C0(void),func_000688D0(void),func_0014B4A0(void),func_0014B4C0(void),camera_set_viewport(...);
+ int func_00147245(void),func_00135A10(...),render_state_reset(void),func_00137C50(void),func_001314C0(void),func_000688D0(void),func_0014B4A0(void),func_0014B4C0(void),camera_set_viewport(...);
 
  extern int D_003326AC,D_0033231C,D_00332288,D_00332290,D_003323E8,D_003323F4,D_00332334,D_00332240,D_003326A0,D_00332328;
  extern unsigned char D_00332710; extern unsigned short D_00332320,D_00332318;
@@ -178,7 +178,7 @@ unsigned char func_00137690(int* s) {
  if(s[15])func_00157DF0(s[15],0x20000);
  func_00157E10(0,1,0,0x40,&D_003323E8,&D_00332290);
  for(i=0;i<=D_003323F4+1;i++){func_0014E4A0(0,0,0xf3,0,1.0f,0);func_0014F2F0(0);}
- func_00135BA0();func_00137C50();func_001314C0();func_000688D0();func_000688D0();
+ render_state_reset();func_00137C50();func_001314C0();func_000688D0();func_000688D0();
  D_00332334=func_0014B4A0();D_00332240=func_0014B4C0();
  D_00332710=1;D_00332320=0;D_00332318=0;
  func_0014B100(mode); D_003326A0=mode[0];D_00332328=mode[1];

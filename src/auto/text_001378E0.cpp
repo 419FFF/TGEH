@@ -220,4 +220,4 @@ void func_00137E30(void) {
  func_00088F10(0x73, ((((a&255)|(d<<8))<<8|(b&255))<<8)|(c&255));
  __imp__RtlLeaveCriticalSection(&D_003326AC);
 }
-void _func_00135BA0(void) { }
+void render_state_reset(void) { }

@@ -473,7 +473,7 @@ void _func_00135A10(P_00135A10 *param_1)
   D_003323E0 = 0x1e0;
 }
 
-void func_00135BA0(void)
+void render_state_reset(void)
 {
     extern unsigned int D_00331DC0[0x100], D_00332458;
     extern unsigned int D_00332380[8];
