@@ -233,39 +233,58 @@ void func_000787A0(void) {
     func_0011D0E0((int)&D_001D64BC);
 }
 
-void func_000787B0(int *p, int q){int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CF30(...); int func_0011CE50(int,float,float,float,float); int func_0011CFC0(int,float); float func_00131760(...); extern float D_001D54E4,D_001D2A14,D_001D3F8C,float_1_0,D_001D2808,float_0_1,D_001D27EC,D_001D2B64,D_001E461C,D_001D64CC,D_001D2B60; unsigned int i; float *c;
-*p=mesh_alloc(0x19,0x19,1,5,1);
-i=0; do{
-*(float *)(*(int *)(*p+4)+i)=func_00131760()*D_001D54E4-D_001D2A14;
-*(float *)(*(int *)(*p+4)+i+4)=func_00131760()*D_001D3F8C;
-float f=func_00131760()*D_001D54E4-D_001D2A14;
-i+=12;
-*(float *)(*(int *)(*p+4)+i-4)=f;
-}while(i<300);
-i=0; do{
-*(float *)(*(int *)(*p+12)+i)=func_00131760()*2-float_1_0;
-*(float *)(*(int *)(*p+12)+i+4)=func_00131760()*D_001D2808;
-float f=func_00131760()*2-float_1_0;
-i+=12;
-*(float *)(*(int *)(*p+12)+i-4)=f;
-}while(i<300);
-*(int *)(*(int *)(*p+20))=0x3f19999a;
-*(float *)(*(int *)(*p+20)+4)=func_00131760()*float_0_1+D_001D27EC;
-*(float *)(*(int *)(*p+20)+8)=(func_00131760()+float_1_0)*float_0_1;
-*(int *)(*(int *)(*p+20)+12)=0x3f800000;
-i=0; do{
-*(float *)(*(int *)(*p+28)+4+i)=(func_00131760()+float_1_0)*D_001D2B64;
-*(int *)(*(int *)(*p+28)+i)=*(int *)(*(int *)(*p+28)+4+i);
-i+=8;
-}while(i<0x28);
-*(int *)(*(int *)(*p+36))=0;
-*(int *)(*(int *)(*p+36)+4)=0;
-*(int *)(*(int *)(*p+36)+8)=0x3f800000;
-*(int *)(*(int *)(*p+36)+12)=0x3f800000;
-func_0011CDF0(q);func_0011CE20(q,*(int *)&D_001E461C);func_0011CE10(q,0x3e99999a);func_0011CE30(q,0x42200000,0x42f00000);
-c=*(float **)(*p+20);
-func_0011CE50(q,(float)((long double)c[0]*D_001D64CC),(float)((long double)c[1]*D_001D64CC),(float)((long double)c[2]*D_001D64CC),0);
-func_0011CF30(q,0x40000000,0x40000000);func_0011CFC0(q,(float)((long double)D_001D2B60/D_001E461C));}
+// Builds the randomised particle mesh for a spark effect in *mesh: fills its two vertex
+// arrays (positions and colours, 25 vertices of 12 bytes each, with a random offset per
+// vertex), sets the emitter settings and the render state of q.
+void _func_000787B0(int *mesh, int q)
+{
+  int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CF30(...);
+  int func_0011CE50(int, float, float, float, float);
+  int func_0011CFC0(int, float);
+  float func_00131760(...);
+  extern float D_001D54E4, D_001D2A14, D_001D3F8C, float_1_0, D_001D2808, float_0_1, D_001D27EC, D_001D2B64, D_001E461C, D_001D64CC, D_001D2B60;
+  unsigned int i;
+  float *c;
+  *mesh = mesh_alloc(0x19, 0x19, 1, 5, 1);
+  i = 0;
+  do {
+    *(float *)(*(int *)(*mesh + 4) + i) = func_00131760() * D_001D54E4 - D_001D2A14;
+    *(float *)(*(int *)(*mesh + 4) + i + 4) = func_00131760() * D_001D3F8C;
+    float f = func_00131760() * D_001D54E4 - D_001D2A14;
+    i += 12;
+    *(float *)(*(int *)(*mesh + 4) + i - 4) = f;
+  } while (i < 300);
+  i = 0;
+  do {
+    *(float *)(*(int *)(*mesh + 12) + i) = func_00131760() * 2 - float_1_0;
+    *(float *)(*(int *)(*mesh + 12) + i + 4) = func_00131760() * D_001D2808;
+    float f = func_00131760() * 2 - float_1_0;
+    i += 12;
+    *(float *)(*(int *)(*mesh + 12) + i - 4) = f;
+  } while (i < 300);
+  *(int *)(*(int *)(*mesh + 20)) = 0x3f19999a;
+  *(float *)(*(int *)(*mesh + 20) + 4) = func_00131760() * float_0_1 + D_001D27EC;
+  *(float *)(*(int *)(*mesh + 20) + 8) = (func_00131760() + float_1_0) * float_0_1;
+  *(int *)(*(int *)(*mesh + 20) + 12) = 0x3f800000;
+  i = 0;
+  do {
+    *(float *)(*(int *)(*mesh + 28) + 4 + i) = (func_00131760() + float_1_0) * D_001D2B64;
+    *(int *)(*(int *)(*mesh + 28) + i) = *(int *)(*(int *)(*mesh + 28) + 4 + i);
+    i += 8;
+  } while (i < 0x28);
+  *(int *)(*(int *)(*mesh + 36)) = 0;
+  *(int *)(*(int *)(*mesh + 36) + 4) = 0;
+  *(int *)(*(int *)(*mesh + 36) + 8) = 0x3f800000;
+  *(int *)(*(int *)(*mesh + 36) + 12) = 0x3f800000;
+  func_0011CDF0(q);
+  func_0011CE20(q, *(int *)&D_001E461C);
+  func_0011CE10(q, 0x3e99999a);
+  func_0011CE30(q, 0x42200000, 0x42f00000);
+  c = *(float **)(*mesh + 20);
+  func_0011CE50(q, (float)((long double)c[0] * D_001D64CC), (float)((long double)c[1] * D_001D64CC), (float)((long double)c[2] * D_001D64CC), 0);
+  func_0011CF30(q, 0x40000000, 0x40000000);
+  func_0011CFC0(q, (float)((long double)D_001D2B60 / D_001E461C));
+}
 
 void _func_000789C0(void)
 {
