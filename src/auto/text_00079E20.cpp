@@ -5,63 +5,64 @@
 struct E5C0 { int a; unsigned char *b; int c; int d; };
 extern E5C0 _D_002FA688[4];
 
-void func_00079E20(int *param_1, undefined4 param_2)
+/* Creates a 10x10 vertex mesh for a sprite effect: each vertex gets a randomly
+   jittered position, its normal is normalized, the mesh's second stream gets
+   random offsets and scales, and the colour and parameter blocks are set. The
+   effect's render state is then initialized through the state helpers. */
+void func_00079E20(int *out_mesh, unsigned int state)
 {
-  int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
-  float func_00131760(...),func_0012EA60(...);
-  extern float D_001D27EC,D_001D411C,float_1_0,D_001D2B64;
+  int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+  float func_00131760(...), func_0012EA60(...);
+  extern float D_001D27EC, D_001D411C, float_1_0, D_001D2B64;
   extern float D_001D313C;
   extern float D_001D4270;
   extern float D_001D2C00;
-  float *pfVar1;
-  float *pfVar2;
-  int iVar3;
-  uint uVar4;
-  longdouble lVar5;
-  
-  iVar3 = mesh_alloc(10,10,1,4,1);
-  *param_1 = iVar3;
- for(uVar4=0;uVar4<120;uVar4+=12) {
- *(float *)(*(int *)(*param_1+4)+uVar4)=func_00131760()-D_001D27EC;
- *(float *)(*(int *)(*param_1+4)+uVar4+4)=func_00131760()-D_001D27EC;
- *(float *)(*(int *)(*param_1+4)+uVar4+8)=func_00131760()-D_001D27EC;
- func_0012EA60((void *)(*(int *)(*param_1+4)+uVar4));
- *(float *)(*(int *)(*param_1+4)+uVar4)=func_00131760()**(float *)(*(int *)(*param_1+4)+uVar4)*D_001D313C;
- *(float *)(*(int *)(*param_1+4)+uVar4+4)=func_00131760()**(float *)(*(int *)(*param_1+4)+uVar4+4)*D_001D4270;
- *(float *)(*(int *)(*param_1+4)+uVar4+8)=func_00131760()**(float *)(*(int *)(*param_1+4)+uVar4+8)*D_001D313C;
- *(float *)(*(int *)(*param_1+4)+uVar4+4)=(float)((double)*(float *)(*(int *)(*param_1+4)+uVar4+4)+D_001D411C);
- }
- uVar4=0;
- do {
- *(float *)(*(int *)(*param_1+12)+uVar4)=(func_00131760()-D_001D27EC)*D_001D2C00;
- *(int *)(*(int *)(*param_1+12)+uVar4+4)=0x3f800000;
- float f=(func_00131760()-D_001D27EC)*D_001D2C00;
- uVar4+=12;
- *(float *)(*(int *)(*param_1+12)+uVar4-4)=f;
- }while(uVar4<120);
-  **(undefined4 **)(*param_1 + 0x14) = 0x3f800000;
-  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 4) = 0x3f800000;
-  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f800000;
-  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3e99999a;
- uVar4=0;
- do {
- *(float *)(*(int *)(*param_1+28)+uVar4)=(func_00131760()+float_1_0)*D_001D2B64;
- float f=(func_00131760()+float_1_0)*D_001D2B64;
- uVar4+=8;
- *(float *)(*(int *)(*param_1+28)+uVar4-4)=f;
- }while(uVar4<32);
-  **(undefined4 **)(*param_1 + 0x24) = 0;
-  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 4) = 0;
-  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
-  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(param_2);
-  func_0011CE10(param_2,0);
-  func_0011CE20(param_2,0);
-  func_0011CE30(param_2,0x42200000,0x42700000);
-  func_0011CE50(param_2,0,0,0,0xbdb851ec);
-  func_0011CF30(param_2,0x40a00000,0x40a00000);
-  func_0011CFC0(param_2,0x41c80000);
-  return;
+  int mesh;
+  unsigned int offset;
+  float f;
+
+  mesh = mesh_alloc(10, 10, 1, 4, 1);
+  *out_mesh = mesh;
+  for (offset = 0; offset < 120; offset += 12) {
+    *(float *)(*(int *)(*out_mesh + 4) + offset) = func_00131760() - D_001D27EC;
+    *(float *)(*(int *)(*out_mesh + 4) + offset + 4) = func_00131760() - D_001D27EC;
+    *(float *)(*(int *)(*out_mesh + 4) + offset + 8) = func_00131760() - D_001D27EC;
+    func_0012EA60((void *)(*(int *)(*out_mesh + 4) + offset));
+    *(float *)(*(int *)(*out_mesh + 4) + offset) = func_00131760() * *(float *)(*(int *)(*out_mesh + 4) + offset) * D_001D313C;
+    *(float *)(*(int *)(*out_mesh + 4) + offset + 4) = func_00131760() * *(float *)(*(int *)(*out_mesh + 4) + offset + 4) * D_001D4270;
+    *(float *)(*(int *)(*out_mesh + 4) + offset + 8) = func_00131760() * *(float *)(*(int *)(*out_mesh + 4) + offset + 8) * D_001D313C;
+    *(float *)(*(int *)(*out_mesh + 4) + offset + 4) = (float)((double)*(float *)(*(int *)(*out_mesh + 4) + offset + 4) + D_001D411C);
+  }
+  offset = 0;
+  do {
+    *(float *)(*(int *)(*out_mesh + 12) + offset) = (func_00131760() - D_001D27EC) * D_001D2C00;
+    *(int *)(*(int *)(*out_mesh + 12) + offset + 4) = 0x3f800000;
+    f = (func_00131760() - D_001D27EC) * D_001D2C00;
+    offset += 12;
+    *(float *)(*(int *)(*out_mesh + 12) + offset - 4) = f;
+  } while (offset < 120);
+  **(unsigned int **)(*out_mesh + 0x14) = 0x3f800000;
+  *(unsigned int *)(*(int *)(*out_mesh + 0x14) + 4) = 0x3f800000;
+  *(unsigned int *)(*(int *)(*out_mesh + 0x14) + 8) = 0x3f800000;
+  *(unsigned int *)(*(int *)(*out_mesh + 0x14) + 0xc) = 0x3e99999a;
+  offset = 0;
+  do {
+    *(float *)(*(int *)(*out_mesh + 28) + offset) = (func_00131760() + float_1_0) * D_001D2B64;
+    f = (func_00131760() + float_1_0) * D_001D2B64;
+    offset += 8;
+    *(float *)(*(int *)(*out_mesh + 28) + offset - 4) = f;
+  } while (offset < 32);
+  **(unsigned int **)(*out_mesh + 0x24) = 0;
+  *(unsigned int *)(*(int *)(*out_mesh + 0x24) + 4) = 0;
+  *(unsigned int *)(*(int *)(*out_mesh + 0x24) + 8) = 0x3f800000;
+  *(unsigned int *)(*(int *)(*out_mesh + 0x24) + 0xc) = 0x3f800000;
+  func_0011CDF0(state);
+  func_0011CE10(state, 0);
+  func_0011CE20(state, 0);
+  func_0011CE30(state, 0x42200000, 0x42700000);
+  func_0011CE50(state, 0, 0, 0, 0xbdb851ec);
+  func_0011CF30(state, 0x40a00000, 0x40a00000);
+  func_0011CFC0(state, 0x41c80000);
 }
 
 void _func_0007A040(void)
