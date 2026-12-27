@@ -874,9 +874,11 @@ void _func_000DDB30(void) {
     func_000A2E30(1);
 }
 #pragma optimize("", on)
-void func_000DE4F0(int *param_1)
+// Per-frame update of a swinging object: advances its swing, sweeps it against
+// the level, bounces it off what it hits (with a creak sound on the way back),
+// and clamps its speed.
+void func_000DE4F0(int *self)
 {
-
   extern float D_0031FC68;
   extern float D_0031EA74;
   extern float D_0031FC64;
@@ -889,7 +891,7 @@ void func_000DE4F0(int *param_1)
   extern float D_001D2B64;
   extern float D_001D31C8;
   extern float D_001D27EC;
-  extern float float_0_0;
+  extern float D_001D27B8;
   extern float D_0031FC98;
   extern float D_0031FCA0;
   extern float D_0031FC9C;
@@ -928,94 +930,94 @@ void func_000DE4F0(int *param_1)
   void vec3_scale(void *, void *, float);
   void func_000DC9E0(void);
 #define D_0031EA68 ((float *)&::D_0031EA68)
-  __declspec(align(16)) float mat[16];
-  float hit[3];
-  float pos[3];
-  float tmp[3];
-  float buf[16];
+  __declspec(align(16)) float xform[16];
+  float contact[3];
+  float contact_pos[3];
+  float scaled[3];
+  float fx_mat[16];
   float *vel;
-  float old;
-  float v;
-  float k;
-  float len;
-  int obj;
+  float prev_swing;
+  float swing;
+  float bounce;
+  float speed;
+  int target;
 
   if (D_0031EA8C != 0) {
-    old = *(float *)&param_1[0xbd];
+    prev_swing = *(float *)&self[0xbd];
     D_0031FC68 = ((D_0031EA74 - D_0031FC64) * D_001D4C68 + D_0031FC68) * D_001D29D8;
     D_0031FC64 = D_0031FC68 * 0.04f + D_0031FC64;
-    v = func_00131610(D_0031FC64 - D_0031EA74, 1200.0f) * D_001D38B8;
-    *(float *)&param_1[0xbd] = v;
-    if (v > 15.0f)
-      *(float *)&param_1[0xbd] = 15.0f;
-    else if (v < -15.0f)
-      *(float *)&param_1[0xbd] = -15.0f;
-    if (func_00131210(old) < D_001D2B64 && func_00131210(*(float *)&param_1[0xbd]) >= D_001D2B64)
+    swing = func_00131610(D_0031FC64 - D_0031EA74, 1200.0f) * D_001D38B8;
+    *(float *)&self[0xbd] = swing;
+    if (swing > 15.0f)
+      *(float *)&self[0xbd] = 15.0f;
+    else if (swing < -15.0f)
+      *(float *)&self[0xbd] = -15.0f;
+    if (func_00131210(prev_swing) < D_001D2B64 && func_00131210(*(float *)&self[0xbd]) >= D_001D2B64)
       sound_play(func_00103210(&D_001DB864), 0);
   }
-  func_00110060(param_1[1], mat);
-  func_000DCA80(mat, param_1);
-  func_001105E0(param_1[1], mat, 0);
-  func_000D5250(param_1[1], param_1 + 4);
+  func_00110060(self[1], xform);
+  func_000DCA80(xform, self);
+  func_001105E0(self[1], xform, 0);
+  func_000D5250(self[1], self + 4);
   if (D_0031EA8C != 0) {
-    func_000DD770(&D_0031E760, param_1);
+    func_000DD770(&D_0031E760, self);
     func_000DCB30();
-    func_00110060(param_1[1], mat);
+    func_00110060(self[1], xform);
   }
-  vel = (float *)(param_1 + 0x9b);
-  vec3_add_to(&mat[12], vel);
-  if (func_000DC740(*param_1, mat, hit, 0, pos)) {
+  vel = (float *)(self + 0x9b);
+  vec3_add_to(&xform[12], vel);
+  if (func_000DC740(*self, xform, contact, 0, contact_pos)) {
     func_000DCAE0();
-    buf[12] = pos[0];
-    buf[13] = pos[1];
-    buf[14] = pos[2];
-    func_00091F00(buf);
+    fx_mat[12] = contact_pos[0];
+    fx_mat[13] = contact_pos[1];
+    fx_mat[14] = contact_pos[2];
+    func_00091F00(fx_mat);
     if (vec3_length(vel) > D_001D31C8)
-      effect_start(&D_001D70F8, D_0031E760, buf, 0, 0);
-    func_0012EA60(hit);
-    func_0012ECA0(hit, 5.0f);
-    mat[12] = hit[0] + mat[12];
-    mat[14] = hit[2] + mat[14];
-    func_0012EA60(hit);
-    func_0012ECA0(hit, 5.0f);
+      effect_start(&D_001D70F8, D_0031E760, fx_mat, 0, 0);
+    func_0012EA60(contact);
+    func_0012ECA0(contact, 5.0f);
+    xform[12] = contact[0] + xform[12];
+    xform[14] = contact[2] + xform[14];
+    func_0012EA60(contact);
+    func_0012ECA0(contact, 5.0f);
     vel[0] = vel[0] * 0.5f;
-    ((float *)param_1)[0x9c] = ((float *)param_1)[0x9c] * 0.0f;
-    ((float *)param_1)[0x9d] = ((float *)param_1)[0x9d] * 0.5f;
-    vec3_add_to(vel, hit);
+    ((float *)self)[0x9c] = ((float *)self)[0x9c] * 0.0f;
+    ((float *)self)[0x9d] = ((float *)self)[0x9d] * 0.5f;
+    vec3_add_to(vel, contact);
   }
-  func_000DC610(param_1, mat);
+  func_000DC610(self, xform);
   if (D_0031FCA8 != 0) {
-    if (-((float *)param_1)[0x9c] > D_001D31C8) {
-      D_0031FC98 = *(float *)&param_1[0x10];
-      D_0031FC9C = *(float *)&param_1[0x11];
-      D_0031FCA0 = *(float *)&param_1[0x12];
-      D_0031FC9C = D_0031FC9C - *(float *)(*param_1 + 0xf8);
-      vec3_scale(pos, vel, -1.0f);
-      obj = *param_1;
-      k = 0.0f;
-      if (obj == D_0031EC00) k = 300.0f;
-      if (obj == D_0031EF10) k = 250.0f;
-      if (obj == D_0031F220) k = 200.0f;
-      if (obj == D_0031F530) k = 150.0f;
-      D_0031FC98 = D_0031FC98 - k;
-      D_0031FCA0 = D_0031FCA0 - k;
+    if (-((float *)self)[0x9c] > D_001D31C8) {
+      D_0031FC98 = *(float *)&self[0x10];
+      D_0031FC9C = *(float *)&self[0x11];
+      D_0031FCA0 = *(float *)&self[0x12];
+      D_0031FC9C = D_0031FC9C - *(float *)(*self + 0xf8);
+      vec3_scale(contact_pos, vel, -1.0f);
+      target = *self;
+      bounce = 0.0f;
+      if (target == D_0031EC00) bounce = 300.0f;
+      if (target == D_0031EF10) bounce = 250.0f;
+      if (target == D_0031F220) bounce = 200.0f;
+      if (target == D_0031F530) bounce = 150.0f;
+      D_0031FC98 = D_0031FC98 - bounce;
+      D_0031FCA0 = D_0031FCA0 - bounce;
       func_000DC9E0();
-      if (k != 0.0f) {
-        D_0031FC98 += k * 2.0f;
+      if (bounce != 0.0f) {
+        D_0031FC98 += bounce * 2.0f;
         func_000DC9E0();
-        D_0031FCA0 += k * 2.0f;
+        D_0031FCA0 += bounce * 2.0f;
         func_000DC9E0();
-        D_0031FC98 -= k * 2.0f;
+        D_0031FC98 -= bounce * 2.0f;
         func_000DC9E0();
       }
     }
-    v = -((float *)param_1)[0x9c];
-    ((float *)param_1)[0x9c] = 0.0f;
+    speed = -((float *)self)[0x9c];
+    ((float *)self)[0x9c] = 0.0f;
     D_0031FCB4 = 1;
-    if (v > D_001D31C8) {
-      k = (v - D_001D31C8) * D_001D2BF4;
-      if (k > D_001D27B0) k = 1.0f;
-      func_001031A0(func_00103210(&D_001DB840), k);
+    if (speed > D_001D31C8) {
+      bounce = (speed - D_001D31C8) * D_001D2BF4;
+      if (bounce > D_001D27B0) bounce = 1.0f;
+      func_001031A0(func_00103210(&D_001DB840), bounce);
       sound_play(func_00103210(&D_001DB840), 0);
       D_0031FCB4 = 0;
       goto done;
@@ -1023,21 +1025,21 @@ void func_000DE4F0(int *param_1)
   }
   D_0031FCB4 = 1;
 done:
-  func_001105E0(param_1[1], mat, 0);
-  func_000D5250(param_1[1], param_1 + 4);
-  len = vec3_length(vel);
-  if (len > D_001D35F8) {
-    vec3_scale(tmp, vel, D_001D35F8 / len);
-    vel[0] = tmp[0];
-    vel[1] = tmp[1];
-    vel[2] = tmp[2];
+  func_001105E0(self[1], xform, 0);
+  func_000D5250(self[1], self + 4);
+  speed = vec3_length(vel);
+  if (speed > D_001D35F8) {
+    vec3_scale(scaled, vel, D_001D35F8 / speed);
+    vel[0] = scaled[0];
+    vel[1] = scaled[1];
+    vel[2] = scaled[2];
   }
-  len = vec3_length(D_0031EA68);
-  if (len > D_001D35F8) {
-    vec3_scale(tmp, D_0031EA68, D_001D35F8 / len);
-    D_0031EA68[0] = tmp[0];
-    D_0031EA68[1] = tmp[1];
-    D_0031EA68[2] = tmp[2];
+  speed = vec3_length(D_0031EA68);
+  if (speed > D_001D35F8) {
+    vec3_scale(scaled, D_0031EA68, D_001D35F8 / speed);
+    D_0031EA68[0] = scaled[0];
+    D_0031EA68[1] = scaled[1];
+    D_0031EA68[2] = scaled[2];
   }
 }
 #pragma optimize("", on)
