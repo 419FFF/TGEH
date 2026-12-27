@@ -816,34 +816,37 @@ void __cdecl _func_000303F0(int param_1, int *param_2)
   *param_2 = 3;
 }
 
-void func_00030540(int p,int *s)
+// Resets object obj's path-following state (state) and starts its animation: the state's float fields
+// get their start values, the path runs from the object's position to the target, and the object's
+// animation plays from the range's start to its end.
+void func_00030540(int obj, int *state)
 {
  int func_0009CC90(...),func_0002D030(...),object_get_property(...),anim_play(...);
  float func_000A2310(int); void func_000A2350(int,float);
- float *f=(float *)s;
- f[0x24]=D_002EE848*0.4f+5.0f;
- f[0x25]=D_002EE850*0.4f+5.0f;
- float *v=(float *)(func_0009CC90(p,&D_001D3CC4)+0x54);
- set_path_2FAB0((char *)s,*(Vec3_2FAB0 *)(p+0xf4),*(Vec3_2FAB0 *)v,0.1f);
- *((char *)s+0x314)=1;s[0xc6]=0;
- set_mode_2FAB0((Path_2FAB0 *)(s+0x4d),3);
- *((char *)s+0x35c)=1;s[0xd8]=0;f[0xd9]=1.0f;f[0xda]=-1.0f;
- s[0xdc]=0;*((char *)s+0x378)=0;s[0xdd]=0;
- *((char *)s+0x1a3)=0;*((char *)s+0x1a4)=0;s[0x70]=0;
- func_0002D030(p);
- *s=3;
- AnimRange_2FAB0 *range=(AnimRange_2FAB0 *)object_get_property(p,&D_001D2ACC,0);
+ float *fstate = (float *)state;
+ fstate[0x24] = D_002EE848*0.4f+5.0f;
+ fstate[0x25] = D_002EE850*0.4f+5.0f;
+ float *target_vec = (float *)(func_0009CC90(obj,&D_001D3CC4)+0x54);
+ set_path_2FAB0((char *)state,*(Vec3_2FAB0 *)(obj+0xf4),*(Vec3_2FAB0 *)target_vec,0.1f);
+ *((char *)state+0x314)=1;state[0xc6]=0;
+ set_mode_2FAB0((Path_2FAB0 *)(state+0x4d),3);
+ *((char *)state+0x35c)=1;state[0xd8]=0;fstate[0xd9]=1.0f;fstate[0xda]=-1.0f;
+ state[0xdc]=0;*((char *)state+0x378)=0;state[0xdd]=0;
+ *((char *)state+0x1a3)=0;*((char *)state+0x1a4)=0;state[0x70]=0;
+ func_0002D030(obj);
+ *state=3;
+ AnimRange_2FAB0 *range=(AnimRange_2FAB0 *)object_get_property(obj,&D_001D2ACC,0);
  D_00307CF8=1;
- *(float *)object_get_property(p,&D_001D3E04,0)=1.0f;
+ *(float *)object_get_property(obj,&D_001D3E04,0)=1.0f;
  float t;
  if(range->start==range->end)
   t=0.0f;
  else
-  t=range_position_2FAB0(range,func_000A2310(p+100));
+  t=range_position_2FAB0(range,func_000A2310(obj+100));
  float frame=range_frame_2FAB0(range,t);
- anim_play(p+100,2,range->start,range->end,range->speed,0);
- func_000A2350(p+100,frame);
- s[0x5c]=0;s[0x5d]=3;D_002EEA94=3;s[0x80]=0;
+ anim_play(obj+100,2,range->start,range->end,range->speed,0);
+ func_000A2350(obj+100,frame);
+ state[0x5c]=0;state[0x5d]=3;D_002EEA94=3;state[0x80]=0;
 }
 
 void func_00030790(int param_1, int param_2)
