@@ -258,6 +258,7 @@ void _func_0007A5C0(int p1, int p2)
     }
 }
 
+/* Builds a 64-particle emitter mesh in *param_1: random positions in a box and random values in its second stream, then the fixed colour and size table, and the emitter's render settings on param_2. */
 void func_0007A690(int *param_1, int param_2)
 {
   int mesh_alloc(...);
