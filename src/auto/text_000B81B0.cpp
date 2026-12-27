@@ -16,7 +16,7 @@ static __inline void Tick_B81B0(float *p, float d)
   if ((*p = *p - d) < float_0_0)
     *p = 0.0f;
 }
-extern int func_0009C590(char *);
+extern int find_object_by_name(char *);
 extern void func_00110330(int, int);
 extern void sound_play(int, int);
 extern void func_000400C0(int);
@@ -79,7 +79,7 @@ void func_000B81B0(void)
           *p = (D_001D8FB0 - *p) * D_001D4F8C + *p;
           if (*p > D_001D27B0)
             *p = 1.0f;
-          obj = func_0009C590(&D_001D8F64);
+          obj = find_object_by_name(&D_001D8F64);
           vec3_sub(vec, ent + 0xd0, ent + 0x80);
           vec3_rotate(vec, ent + 0x10);
           vec3_add_to(vec, ent + 0x40);
@@ -113,7 +113,7 @@ void func_000B81B0(void)
             func_00110330(*(int *)(state + 0x19f4), 0);
             func_00102E80(D_003142E0);
             D_0031405C = 0.0f;
-            obj = func_0009C590(&D_001D8F64);
+            obj = find_object_by_name(&D_001D8F64);
             func_000F9C00(obj, &D_001D8F58);
             *(float *)(saved + 0x1a84) = 3.0f;
           }
@@ -122,7 +122,7 @@ void func_000B81B0(void)
     }
   }
   if (reset && (double)float_0_0 != (double)D_0031405C) {
-    obj = func_0009C590(&D_001D8F64);
+    obj = find_object_by_name(&D_001D8F64);
     func_000F9C00(obj, &D_001D8F58);
     D_0031405C = 0.0f;
   }

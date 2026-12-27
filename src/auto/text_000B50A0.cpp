@@ -187,7 +187,7 @@ void func_000B56D0(int param_1, int param_2, int param_3, int param_4)
     extern int D_00308158;
     extern int D_002EED00;
     int func_0009CBF0(int, int);
-    int func_0009C590(int);
+    int find_object_by_name(int);
     void func_00110060(int, int);
     void func_0012F120(int);
     void vec3_sub(int, int, int);
@@ -206,7 +206,7 @@ void func_000B56D0(int param_1, int param_2, int param_3, int param_4)
     a[1] = p[1];
     a[2] = p[2];
     a[3] = p[3];
-    r2 = func_0009C590(param_3);
+    r2 = find_object_by_name(param_3);
     func_00110060(*(int *)(r2 + 0x2c), (int)m);
     b[0] = m[12];
     b[1] = m[13];

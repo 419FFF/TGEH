@@ -127,7 +127,7 @@ extern char D_00315FC8[], D_00315FF0[];
 extern float D_00316018, D_0031601C, D_00316028, D_0031602C;
 extern int D_00316030, D_00316034, D_00316038, D_0031603C, D_00316040, D_00316044;
 
-Obj *func_0009C590(const char *name);
+Obj *find_object_by_name(const char *name);
 void func_0009D280(Obj *obj);
 void func_00044C90(Obj *obj, Vec3 *pos);
 void func_000A4010(int a);
@@ -166,15 +166,15 @@ void func_000B5520(int a);
 void func_000C5630(void)
 {
 #define START \
-    func_0009D280(func_0009C590(D_001D7918)); \
+    func_0009D280(find_object_by_name(D_001D7918)); \
     Vec3 pos; \
     pos.x = 0.0f; \
     pos.y = 0.0f; \
     pos.z = 100.0f; \
-    Obj *scene = func_0009C590(D_001DA674); \
+    Obj *scene = find_object_by_name(D_001DA674); \
     func_00044C90(scene, &pos);
 #define ENDING \
-    Obj *sky = func_0009C590(D_001D57EC); \
+    Obj *sky = find_object_by_name(D_001D57EC); \
     Model *model = sky->model; \
     Block9 block = model->block; \
     D_00316018 = block.f[6]; \

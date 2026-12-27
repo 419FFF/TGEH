@@ -66,7 +66,7 @@ void _func_000A92B0(void)
   int func_000F93A0(const char *, const char *);
   int func_00100540(const char *);
   int func_0009CBE0(const char *);
-  int func_0009C590(const char *);
+  int find_object_by_name(const char *);
   int func_0009D3E0(int);
   float *func_0009C7A0(int, const char *, int);
   int func_000A8930(void);
@@ -113,26 +113,26 @@ void _func_000A92B0(void)
   *(int *)(func_000F91D0(D_001D7BF4) + 0x290) = 1;
   D_00312E08 = func_00100540(D_001D7BEC);
   if (func_0009CBE0(D_001D7BE0) != 0) {
-    func_0009D3E0(func_0009C590(D_001D7BE0));
+    func_0009D3E0(find_object_by_name(D_001D7BE0));
   }
   iVar2 = func_0009CBE0(D_001D7BD4);
   if (iVar2 != 0) {
     func_0009D3E0(iVar2);
     ld = *func_0009C7A0(D_00308158, D_001D7AB8, 0);
     if (ld == float_0_0) {
-      func_0009D3E0(func_0009C590(D_001D697C));
+      func_0009D3E0(find_object_by_name(D_001D697C));
     } else {
-      func_0009D3E0(func_0009C590(D_001D7AAC));
+      func_0009D3E0(find_object_by_name(D_001D7AAC));
     }
   }
   func_000A8930();
   D_0031304C = 0;
   D_00313050 = func_000F91D0(D_001D7BC4);
-  D_00313054 = func_0009C590(D_001D7BBC);
+  D_00313054 = find_object_by_name(D_001D7BBC);
   D_00313058 = 1;
-  func_001100A0(*(int *)(func_0009C590(D_001D7304) + 0x2c), &local_4);
+  func_001100A0(*(int *)(find_object_by_name(D_001D7304) + 0x2c), &local_4);
   func_0011A600(local_4);
-  D_00312E18 = func_0009C590(D_001D7BAC);
+  D_00312E18 = find_object_by_name(D_001D7BAC);
   D_00313048 = func_0009CBF0(D_00308158, D_001D7B9C) + 4;
   func_00110330(*(int *)(D_00312E18 + 0x2c), 0);
   D_00312DE0 = func_00103210(D_001D7B8C);
@@ -148,7 +148,7 @@ void func_000A9660(void)
   char *func_000F91D0(...);
   void func_00110480(...);
   void func_0009C1F0(...);
-  char *func_0009C590(...);
+  char *find_object_by_name(...);
   void func_0010FB70(...);
   void func_0009D3E0(...);
   void func_000F93A0(...);
@@ -194,8 +194,8 @@ void func_000A9660(void)
   func_00110480(*(int *)(func_000F91D0(D_001D7F70) + 0xe0), D_00313158, 8);
   func_00110480(*(int *)(func_000F91D0(D_001D289C) + 0xe0), D_00313158, 8);
   func_0009C1F0(D_00313158, -5);
-  char *obj = func_0009C590(D_001D7F58);
-  int tex = *(int *)(func_0009C590(D_001D7F58) + 0x2c);
+  char *obj = find_object_by_name(D_001D7F58);
+  int tex = *(int *)(find_object_by_name(D_001D7F58) + 0x2c);
   func_0010FB70(D_00313158, tex, 3);
   func_0009D3E0(obj);
   for (i = 0; i < D_00324AF8; i++)
@@ -232,10 +232,10 @@ void func_000A9660(void)
   func_000F7EF0(func_000F91D0(D_001D7E70), func_000F91D0(D_001D7E7C));
   func_000F7EF0(func_000F91D0(D_001D7EA0), func_000F91D0(D_001D7E7C));
   func_000F7EF0(func_000F91D0(D_001D7E50), func_000F91D0(D_001D7E5C));
-  char *snd = func_0009C590(D_001D7E44);
+  char *snd = find_object_by_name(D_001D7E44);
   func_00110330(*(int *)(snd + 0x2c), 0);
-  D_003130A4 = func_00110300(*(int *)(func_0009C590(D_001D7E2C) + 0x2c), D_001D7E38, 0x18);
-  D_00313164 = func_00110300(*(int *)(func_0009C590(D_001D7E14) + 0x2c), D_001D7E20, 0x18);
+  D_003130A4 = func_00110300(*(int *)(find_object_by_name(D_001D7E2C) + 0x2c), D_001D7E38, 0x18);
+  D_00313164 = func_00110300(*(int *)(find_object_by_name(D_001D7E14) + 0x2c), D_001D7E20, 0x18);
   func_001100A0(D_003130A4, &m);
   D_00313168 = *(int *)(m + 0x30);
   D_0031316C = *(int *)(m + 0x34);
@@ -253,8 +253,8 @@ void func_000A9660(void)
   D_0031308C = func_000F91D0(D_001D7E04);
   D_003130D4 = func_0009CC90(D_00308158, D_001D7DF8);
   D_003130D0 = func_0009CC90(D_00308158, D_001D7DEC);
-  D_003130F4 = func_0009C590(D_001D7DE0);
-  D_003130A0 = func_0009C590(D_001D7DD4);
+  D_003130F4 = find_object_by_name(D_001D7DE0);
+  D_003130A0 = find_object_by_name(D_001D7DD4);
   D_00313428 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7DC4, 0);
   D_003130C8 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7DB4, 0);
   func_001100A0(D_00313428, &m);
@@ -285,7 +285,7 @@ void func_000A9660(void)
     D_00313400[i] = 0;
     D_00313060[i] = 0;
   }
-  func_001100A0(*(int *)(func_0009C590(D_001D7318) + 0x2c), &world);
+  func_001100A0(*(int *)(find_object_by_name(D_001D7318) + 0x2c), &world);
   func_0011A600(world);
   int h = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7D08, 0);
   func_00110330(h, 0);

@@ -129,7 +129,7 @@ void func_000AAFC0(void)
     extern char D_001D80B8, D_001D80A8, D_001D8098, D_001D8088, D_001D8080, D_001D8074, D_001D806C, D_001D805C, D_001D8054, D_001D8044, D_001D8038, D_001D8028, D_001D8018, D_001D8008, D_001D7FFC, D_001D7FF4, D_001D7FE0, D_001D7FD8, D_001D7FD0, D_001D7FC4, D_001D7FB8, D_001D7FB0;
     int func_00100540(...);
     int func_000F91D0(...);
-    int func_0009C590(...);
+    int find_object_by_name(...);
     int func_0009D3E0(...);
     int* func_000F9280(...);
     int func_000F93A0(...);
@@ -145,7 +145,7 @@ void func_000AAFC0(void)
     *(int*)(func_000F91D0(&D_001D8044) + 0x290) = 1;
     *(int*)(func_000F91D0(&D_001D8038) + 0x290) = 1;
     *(int*)(func_000F91D0(&D_001D8028) + 0x290) = 1;
-    func_0009D3E0(func_0009C590(&D_001D8018));
+    func_0009D3E0(find_object_by_name(&D_001D8018));
     D_00313450 = *func_000F9280(&D_001D8008);
     D_0031344C = func_000F91D0(&D_001D7FFC);
     D_00313448 = func_000F91D0(&D_001D7FF4);
@@ -153,7 +153,7 @@ void func_000AAFC0(void)
     func_000F93A0(&D_001D7FD0, &D_001D7FD8);
     func_000F93A0(&D_001D7FD0, &D_001D7FC4);
     func_000F93A0(&D_001D7FD0, &D_001D7FB8);
-    D_00313454 = func_0009C590(&D_001D7FB0);
+    D_00313454 = find_object_by_name(&D_001D7FB0);
 }
 
 void func_000AB120(void) {

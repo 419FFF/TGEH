@@ -13,8 +13,8 @@ static __forceinline int object_node(int obj)
 }
 static __forceinline int find_node(const void *name)
 {
- int func_0009C590(...);
- return *(int *)(func_0009C590(name) + 0x2c);
+ int find_object_by_name(...);
+ return *(int *)(find_object_by_name(name) + 0x2c);
 }
 
 
@@ -31,7 +31,7 @@ void func_000E8AB0(void)
  int anim_play(int,int,int,int,int,float); float func_000A2310(int); int func_00102E80(...); int func_000E7E00(int,int,float);
  int anim_is_playing(...); int func_0005CCC0(...); int func_00103F20(...); int func_000A05D0(...);
  int func_0001B520(...); int func_00110000(...); int func_000A0690(...); int func_00107C40(...);
- int func_000B6600(...); int func_000E72A0(...); int func_0009C590(...); int func_000E8A70(...);
+ int func_000B6600(...); int func_000E72A0(...); int find_object_by_name(...); int func_000E8A70(...);
  int func_000E7E40(...); int func_000E7460(...);
  extern float D_003234E8, D_001E461C;
  extern float float_0_0, D_00323B00, D_00323B54, D_00323B58;
@@ -305,7 +305,7 @@ void func_000E8AB0(void)
   break;
  }
  func_000E72A0();
- func_000E8A70(func_0009C590(&D_001D5448));
+ func_000E8A70(find_object_by_name(&D_001D5448));
  for (i = 0; i < 15; i++)
   func_000E7E40(&D_00323500[i]);
  func_000E7E40(&D_00323AA0);
@@ -318,7 +318,7 @@ void func_000E8AB0(void)
 
 void func_000E9740(void)
 {
- int func_0005CCC0(...); int func_0009C590(...); void func_00110060(int, float *); void func_001105E0(int, const float *, int); void func_00131990(...); int func_000A1BB0(...); void func_0009D3E0(...);
+ int func_0005CCC0(...); int find_object_by_name(...); void func_00110060(int, float *); void func_001105E0(int, const float *, int); void func_00131990(...); int func_000A1BB0(...); void func_0009D3E0(...);
  float func_00131250(float); float func_00131230(float);
  extern char D_001DC6D4,D_001D95B0,D_001D958C,D_001DC6C8,D_001DC6BC,D_001D9508,D_001D9480,D_001D29C7,D_001D94E4,D_001DC6B0;
  extern int D_00323E88,D_00323EAC,D_00323E9C,D_00323EA0,D_00323EA4,D_00323EA8,D_00323EB8,D_00323EBC,D_00323EC0,D_00323EC4,g_player;
@@ -327,10 +327,10 @@ void func_000E9740(void)
  __declspec(align(16)) float a[16],b[16];
  int obj;
  func_0005CCC0(17);
- func_00110060(*(int*)(func_0009C590(&D_001DC6D4)+44),a);
+ func_00110060(*(int*)(find_object_by_name(&D_001DC6D4)+44),a);
  D_00323E6C=*(int*)&a[12];D_00323E70=*(int*)&a[13];D_00323E74=*(int*)&a[14];
- D_00323E88=func_0009C590(&D_001D95B0);D_00323E8C=0;
- D_00323EAC=func_0009C590(&D_001D958C);D_00323EB0=0;D_00323EB4=0;
+ D_00323E88=find_object_by_name(&D_001D95B0);D_00323E8C=0;
+ D_00323EAC=find_object_by_name(&D_001D958C);D_00323EB0=0;D_00323EB4=0;
  obj=D_00323E88;
  func_00110060(find_node(&D_001DC6C8),b);
  func_001105E0(object_node(obj),b,1);

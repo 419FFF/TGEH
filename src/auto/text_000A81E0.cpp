@@ -109,7 +109,7 @@ void _func_000A86D0(void)
 {
   extern char D_001D7918, D_001D7AC8, D_001D7AB8, D_001D7AAC, D_001D7AA4, D_001D7318;
   extern int D_00312DA8, D_00312DAC, D_00308158, D_00312D8C;
-  int func_0009C590(char *);
+  int find_object_by_name(char *);
   float *func_0009C7A0(int, char *, int);
   void func_0009D3E0(int);
   int func_00100540(char *);
@@ -123,11 +123,11 @@ void _func_000A86D0(void)
   void func_0011A600(int);
   int local_4;
 
-  func_0009C590(&D_001D7918);
+  find_object_by_name(&D_001D7918);
   D_00312DA8 = -1;
   D_00312DAC = (int)func_0009C7A0(D_00308158, &D_001D7AC8, 0);
   if (*func_0009C7A0(D_00308158, &D_001D7AB8, 0) != 0.0f) {
-    func_0009D3E0(func_0009C590(&D_001D7AAC));
+    func_0009D3E0(find_object_by_name(&D_001D7AAC));
   }
   D_00312D8C = func_00100540(&D_001D7AA4);
   func_000A7D80();
@@ -136,7 +136,7 @@ void _func_000A86D0(void)
   func_000A81E0();
   func_000A8340();
   func_000A84D0();
-  func_001100A0(*(int *)(func_0009C590(&D_001D7318) + 0x2c), &local_4);
+  func_001100A0(*(int *)(find_object_by_name(&D_001D7318) + 0x2c), &local_4);
   func_0011A600(local_4);
 }
 

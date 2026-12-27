@@ -24,7 +24,7 @@ void func_0002C020(int *param)
 {
     extern int func_00116A90(int, int, int);
     extern int *object_get_property(int *, void *, int);
-    extern int func_0009C590(int);
+    extern int find_object_by_name(int);
     extern int func_00110300(int, int, int);
     extern int func_00116FB0(int);
     extern void func_00110060(int, int);
@@ -37,7 +37,7 @@ void func_0002C020(int *param)
     int *s = (int *)func_00116A90(0x80, 1, 1);
     obj[0x44] = (int)s;
     int *name = object_get_property(obj, &D_001D3A84, 0);
-    if (func_0009C590(*name))
+    if (find_object_by_name(*name))
         s[1] = obj[0xb];
     else
         s[1] = func_00110300(*(int *)(D_00308158 + 0x2c), *name, 0);

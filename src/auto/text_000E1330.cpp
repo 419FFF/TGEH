@@ -18,7 +18,7 @@ void stargate_update(void)
 {
   float *func_0009C7A0(int, char *, int);
   int func_00110060(int, float *);
-  int func_0009C590(char *);
+  int find_object_by_name(char *);
   void func_000E1280(int, float, float);
   int func_00103960(int, int, int);
   int func_000F9C00(int, char *);
@@ -57,13 +57,13 @@ void stargate_update(void)
     return;
   D_0031FEBC = D_001E461C + D_0031FEBC;
   func_00110060(*(int *)(D_00307DF8 + 0x2c), view_mat);
-  func_00110060(*(int *)(func_0009C590(D_001DBBD0) + 0x2c), node_mat);
+  func_00110060(*(int *)(find_object_by_name(D_001DBBD0) + 0x2c), node_mat);
   if ((float)fabs(view_mat[12] - node_mat[12]) < D_001D35F8 && (float)fabs(view_mat[13] - node_mat[13]) < D_001D35F8 && (float)fabs(view_mat[14] - node_mat[14]) < D_001D35F8)
     button = 1;
-  func_00110060(*(int *)(func_0009C590(D_001DBBC0) + 0x2c), node_mat);
+  func_00110060(*(int *)(find_object_by_name(D_001DBBC0) + 0x2c), node_mat);
   if ((float)fabs(view_mat[12] - node_mat[12]) < D_001D35F8 && (float)fabs(view_mat[13] - node_mat[13]) < D_001D35F8 && (float)fabs(view_mat[14] - node_mat[14]) < D_001D35F8)
     button = 2;
-  func_00110060(*(int *)(func_0009C590(D_001DBBB0) + 0x2c), node_mat);
+  func_00110060(*(int *)(find_object_by_name(D_001DBBB0) + 0x2c), node_mat);
   if ((float)fabs(view_mat[12] - node_mat[12]) < D_001D35F8 && (float)fabs(view_mat[13] - node_mat[13]) < D_001D35F8 && (float)fabs(view_mat[14] - node_mat[14]) < D_001D35F8)
     button = 3;
   switch (D_0031FE8C) {

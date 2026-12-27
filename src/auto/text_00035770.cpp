@@ -2,7 +2,7 @@
 #include "common.h"
 #include <string.h>
 int func_0013E469(...);
-int func_0009C590(...);
+int find_object_by_name(...);
 
 #pragma optimize("y", on)
 extern char D_002EDDE8, D_001D42A4, D_001D3CD4, D_001D3CB8, D_002EE940, D_002EE9A0, D_00307CF8;
@@ -102,7 +102,7 @@ void func_00035770(char *a, char *p)
             *(float *)(p + 0x9c) = -200.0f;
             *(int *)(p + 0x1b0) = S[0x26];
             func_0013E469(str, &D_001D3CB8, *(int *)(a + 0xc));
-            func_0009D3E0(func_0009C590(str));
+            func_0009D3E0(find_object_by_name(str));
             return;
         }
         E[0] = *(float *)(a + 0xe8);
@@ -295,4 +295,4 @@ void func_00035770(char *a, char *p)
     }
 }
 
-void func_00036300(int param_1, int param_2) { extern int func_00035710(...), func_0013E469(...), func_0009C590(...), func_0009D280(...); extern char D_001D3CB8; int result; char local_40[64]; unsigned char *flag=(unsigned char *)(param_2+0x388); func_00035710(param_1,param_2); *(int *)(param_2+0xa0)=0; *(int *)(param_2+0x9c)=0; *(int *)(param_2+0x98)=0; result=func_0013E469(local_40,&D_001D3CB8,*(int *)(param_1+0xc)); result=func_0009C590(local_40); func_0009D280(result); *flag=1; *(unsigned int *)(param_2+0x38c)=0; *(unsigned int *)(param_2+0x390)=0; *(unsigned int *)(param_2+0x394)=0; }
+void func_00036300(int param_1, int param_2) { extern int func_00035710(...), func_0013E469(...), find_object_by_name(...), func_0009D280(...); extern char D_001D3CB8; int result; char local_40[64]; unsigned char *flag=(unsigned char *)(param_2+0x388); func_00035710(param_1,param_2); *(int *)(param_2+0xa0)=0; *(int *)(param_2+0x9c)=0; *(int *)(param_2+0x98)=0; result=func_0013E469(local_40,&D_001D3CB8,*(int *)(param_1+0xc)); result=find_object_by_name(local_40); func_0009D280(result); *flag=1; *(unsigned int *)(param_2+0x38c)=0; *(unsigned int *)(param_2+0x390)=0; *(unsigned int *)(param_2+0x394)=0; }

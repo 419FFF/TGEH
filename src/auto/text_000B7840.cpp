@@ -78,7 +78,7 @@ void func_000B7AE0(char *param)
   void func_0012F610(void *, void *);
   void func_0012E590(void *, void *);
   void func_000D5170(void *, int);
-  int func_0009C590(char *);
+  int find_object_by_name(char *);
   void func_00110060(int, void *);
   void func_001105E0(int, void *, int);
   void func_00110000(int);
@@ -112,7 +112,7 @@ void func_000B7AE0(char *param)
   pos->y = vec.y;
   pos->z = vec.z;
   func_000D5170(&g->mat, g->unk1950[0xb]);
-  func_00110060(*(int *)(func_0009C590(&D_001D8F4C) + 0x2c), &mat);
+  func_00110060(*(int *)(find_object_by_name(&D_001D8F4C) + 0x2c), &mat);
   mat.pos.x += mat.at.x * 200.0f;
   mat.pos.y += 150.0f;
   mat.pos.z += mat.at.z * 200.0f;
@@ -146,7 +146,7 @@ void func_000B7C50(int arg)
   void func_0012ECA0(float *, float);
   char func_000400F0(void);
   void func_000F9C00(int, char *);
-  int func_0009C590(...);
+  int find_object_by_name(...);
   void func_00110330(...);
   void func_00103990(...);
   void func_00110060(...);
@@ -233,7 +233,7 @@ void func_000B7C50(int arg)
       func_000B7AB0();
       if (D_0031405C != 0.0f)
       {
-        int r = func_0009C590(&D_001D8F64);
+        int r = find_object_by_name(&D_001D8F64);
         func_000F9C00(r, &D_001D8F58);
         D_0031405C = 0.0f;
       }
@@ -259,7 +259,7 @@ void func_000B7C50(int arg)
 extern int D_00314240,D_003142E0,D_0031405C;
 extern float D_001D29F4,D_00314058,D_001D27B0,D_001D2808;
 extern int D_00314170;
-extern int func_0009C590(...);
+extern int find_object_by_name(...);
 extern void func_0011F8D0(...);
 extern void func_0009D280(...);
 extern void func_000B7C50(int);

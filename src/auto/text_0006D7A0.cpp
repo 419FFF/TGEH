@@ -345,11 +345,11 @@ void func_0006E0C0(void)
 void func_0006E100(int index, char *name, char *key)
 {
   int func_00116A90(int, int, int);
-  int func_0009C590(char *);
+  int find_object_by_name(char *);
   int *entry = (int *) func_00116A90(0x14, 1, 1);
   entry[0] = index;
   entry[1] = func_0006DF20(key);
-  entry[2] = func_0009C590(name);
+  entry[2] = find_object_by_name(name);
   entry[4] = D_002F9C04;
   entry[3] = D_002F9C00;
   D_002F9C04 = (int) entry;

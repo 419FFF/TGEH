@@ -84,7 +84,7 @@ void func_000D4130(int index)
     unsigned int func_0009A880(void);
     void func_0012F7A0(void *, void *);
     void func_0012E590(void *, void *);
-    int func_0009C590(char *);
+    int find_object_by_name(char *);
     int func_00110300(int, char *, int);
     void func_001100A0(int, void **);
     void func_0012F890(void *, void *);
@@ -133,7 +133,7 @@ void func_000D4130(int index)
     m.dir.y = -6000.0f;
     m.dir.z = 0.0f;
     func_0012E590(&m.dir, &m.start);
-    int handle = func_00110300(*(int *)(func_0009C590(D_001D7BD4) + 0x2c), D_001D7CDC, 0x18);
+    int handle = func_00110300(*(int *)(find_object_by_name(D_001D7BD4) + 0x2c), D_001D7CDC, 0x18);
     func_001100A0(handle, &inverse);
     func_0012F890(&m.start, inverse);
     func_0012F890(&m.dir, inverse);

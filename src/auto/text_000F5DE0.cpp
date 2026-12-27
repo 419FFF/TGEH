@@ -71,7 +71,7 @@ void func_000F5F70(void)
   void func_001105E0(int, float *, int);
   void func_0010FB70(int, int, int);
   void func_00131990(char *);
-  int func_0009C590(char *);
+  int find_object_by_name(char *);
   void func_00110420(int, F5Frame *);
   __declspec(align(16)) float m[16];
 
@@ -105,13 +105,13 @@ void func_000F5F70(void)
   }
   func_0010FB70(D_00324928, D_0032491C, 3);
   func_0010FB70(D_00324928, D_00324920, 3);
-  D_00324930 = func_0009C590(&D_001DCEFC);
+  D_00324930 = find_object_by_name(&D_001DCEFC);
   if (D_00324930 != 0 && ((F5Object *)D_00324930)->frame->parent != 0)
     func_00110420(*((F5Object *)D_00324930)->frame->parent, ((F5Object *)D_00324930)->frame);
-  D_00324934 = func_0009C590(&D_001DCEEC);
+  D_00324934 = find_object_by_name(&D_001DCEEC);
   if (D_00324934 != 0 && ((F5Object *)D_00324934)->frame->parent != 0)
     func_00110420(*((F5Object *)D_00324934)->frame->parent, ((F5Object *)D_00324934)->frame);
-  D_00324938 = func_0009C590(&D_001DCEDC);
+  D_00324938 = find_object_by_name(&D_001DCEDC);
   if (D_00324938 != 0 && ((F5Object *)D_00324938)->frame->parent != 0)
     func_00110420(*((F5Object *)D_00324938)->frame->parent, ((F5Object *)D_00324938)->frame);
   func_00131990(&D_001D29C7);

@@ -28,7 +28,7 @@ void func_000B6640(void)
   void func_000B65E0(int);
   void func_000B6510(int, int);
   void func_000E70F0(void);
-  int func_0009C590(int);
+  int find_object_by_name(int);
   void func_00044C90(int, LevelVec *);
 
   D_00313EE8++;
@@ -149,7 +149,7 @@ void func_000B6640(void)
     break;
   }
   if (D_00313EEC != 0 && D_00313EE8 > 25) {
-    int obj = func_0009C590(D_00313EEC);
+    int obj = find_object_by_name(D_00313EEC);
     LevelVec pos;
     pos.x = 0.0f;
     pos.y = 0.0f;

@@ -80,7 +80,7 @@ extern void func_0012F7A0(float *, int);
 extern int func_00110060(...);
 extern void func_0012FE20(float *, float, float, float);
 extern void func_00110000(int);
-extern int func_0009C590(...);
+extern int find_object_by_name(...);
 extern void func_000F9C00(int, char *);
 extern void func_00110330(int, int);
 extern void func_00102E80(int);
@@ -358,11 +358,11 @@ void func_000B9690(void)
   func_000D52C0(&room->laser.object, D_001D90C0, &room->laser.object);
   room->unk1a80 = 0;
 
-  object = func_0009C590(D_001D8F64);
+  object = find_object_by_name(D_001D8F64);
   func_000F9C00(object, D_001D8F58);
-  object = func_0009C590(D_001D8FB8);
+  object = find_object_by_name(D_001D8FB8);
   func_000F9C00(object, D_001D8F58);
-  object = func_0009C590(D_001D8FD4);
+  object = find_object_by_name(D_001D8FD4);
   func_000F9C00(object, D_001D8F58);
   Room *current = (Room *)D_00314240;
   current->unk1a81 = 0;
@@ -406,7 +406,7 @@ void func_000B9690(void)
   spot.x = 0.0f;
   spot.y = 0.0f;
   spot.z = 100.0f;
-  object = func_0009C590(D_001D8F20);
+  object = find_object_by_name(D_001D8F20);
   func_00044C90(object, &spot.x);
   **(int **)(g_player + 0x110) = 2;
   D_003142E4 = 0;
@@ -417,7 +417,7 @@ void func_000B9690(void)
   func_0005CCC0(0xf);
   func_000B7190();
   D_002EEE40 = 60.0f;
-  object = func_0009C590(D_001D8FF4);
+  object = find_object_by_name(D_001D8FF4);
   func_001007B0(*(int *)(object + 0x2c));
   func_000B5520(1);
   func_000B54A0(1);
@@ -444,7 +444,7 @@ void func_000B9EE0(int param_1)
 {
   struct __declspec(align(16)) Vec { float x, y, z, w; };
   struct __declspec(align(16)) Matrix { Vec row[3]; Vec pos; };
-  int func_0009C590(...);
+  int find_object_by_name(...);
   int func_00110060(...);
   int func_0012E700(...);
   int func_0012F810(...);
@@ -462,7 +462,7 @@ void func_000B9EE0(int param_1)
   float frac;
   int tens, ones, value, i;
 
-  int object = func_0009C590(&D_001D918C);
+  int object = find_object_by_name(&D_001D918C);
   func_00110060(*(int *)(object + 0x2c), &actor);
   func_00110060(*(int *)(*(int *)(D_00314414 + param_1 * 0x1f0) + 0x2c), &wheel);
   func_0012E700(&delta, &wheel.pos, &actor.pos);

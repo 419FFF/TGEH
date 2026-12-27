@@ -515,7 +515,7 @@ void func_0002FAB0(char *obj)
   int func_00012D60(...);
   int func_0006B5A0(...);
   int func_0013E469(...);
-  int func_0009C590(...);
+  int find_object_by_name(...);
   int func_0009D3E0(...);
   int func_0002D030(...);
   int func_0009C7A0(...);
@@ -583,7 +583,7 @@ void func_0002FAB0(char *obj)
   func_0006B5A0(obj, &D_001D3CC4);
   *(int *)(data + 0x1bc) = 0;
   func_0013E469(name, &D_001D3CB8, *(int *)(obj + 0xc));
-  func_0009D3E0(func_0009C590(name));
+  func_0009D3E0(find_object_by_name(name));
   func_0002D030(obj);
   data[0x1a7] = 0;
   D_00307D0C = 0;

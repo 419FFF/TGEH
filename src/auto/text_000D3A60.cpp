@@ -105,7 +105,7 @@ void func_000D3A60(void)
   extern Peg_000D3A60 D_0031AF10[16];
   extern Shoe_000D3A60 D_0031B3C0[16];
   extern Horse_000D3A60 D_0031B090[3];
-  int func_0009C590(const char *);
+  int find_object_by_name(const char *);
   int func_0009CBE0(const char *);
   int *func_0009C7A0(int, const char *, int);
   int func_00110300(int, const char *, int);
@@ -143,13 +143,13 @@ void func_000D3A60(void)
   int i;
   int sound;
 
-  func_0009D280(func_0009C590("magnetroom"));
-  func_0009D780(func_0009C590("magnetroom"));
-  func_0009D8D0(func_0009C590("magnetroom"));
-  func_0009D9E0(func_0009C590("magnetroom"));
+  func_0009D280(find_object_by_name("magnetroom"));
+  func_0009D780(find_object_by_name("magnetroom"));
+  func_0009D8D0(find_object_by_name("magnetroom"));
+  func_0009D9E0(find_object_by_name("magnetroom"));
   func_000D3550();
 
-  D_0031ACB4 = func_0009C590("magnetroom");
+  D_0031ACB4 = find_object_by_name("magnetroom");
   D_0031ACB0 = func_00110300(*(int *)(D_0031ACB4 + 0x2c), "magnetroom", 0x18);
   func_00110060(D_0031ACB0, spawn);
   func_000D5250(D_0031ACB0, D_0031ACC0);
@@ -218,7 +218,7 @@ void func_000D3A60(void)
     place_model_000D3A60(model);
   }
 
-  D_0031B7E8 = func_0009C590("magnetroom.edgar");
+  D_0031B7E8 = find_object_by_name("magnetroom.edgar");
   func_00110060(*(int *)(D_0031B7E8 + 0x2c), D_0031B7F0);
   D_0031ACA4 = *func_0009C7A0(D_0031ACB4, "GameDurationSecs", 0);
   D_0031ACA8 = g_game_time;

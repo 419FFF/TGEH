@@ -562162,6 +562162,7 @@
   "func_0008FC60": "draw_marks",
   "func_00091510": "effect_start",
   "func_00094CB0": "trail_update_and_draw",
+  "func_0009C590": "find_object_by_name",
   "func_0009C7A0": "object_get_property",
   "func_000A22B0": "anim_play",
   "func_000A2370": "anim_is_playing",

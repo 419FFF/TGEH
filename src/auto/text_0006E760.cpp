@@ -164,7 +164,7 @@ int _func_00116A90(...);
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 void *_func_0006EB60(unsigned int n){unsigned int *p=(unsigned int*)_func_00116A90(8,1,1);p[1]=(n+31)>>3;void*d=(void*)_func_00116A90(p[1],1,1);p[0]=(unsigned int)d;memset(d,0,p[1]);return p;}
-void func_0006EBB0(void) { extern int D_002FA024,D_002FA014,D_002FA018,D_002FA01C; extern const char D_001D57EC,D_001D57E0; int func_0009C590(const char*); int object_get_property(int,const char*,int); int p; p=func_0009C590(&D_001D57EC); D_002FA024=p; if(p) { D_002FA014=0; D_002FA018=0x3f800000; D_002FA01C=*(int*)object_get_property(p,&D_001D57E0,1); } }
+void func_0006EBB0(void) { extern int D_002FA024,D_002FA014,D_002FA018,D_002FA01C; extern const char D_001D57EC,D_001D57E0; int find_object_by_name(const char*); int object_get_property(int,const char*,int); int p; p=find_object_by_name(&D_001D57EC); D_002FA024=p; if(p) { D_002FA014=0; D_002FA018=0x3f800000; D_002FA01C=*(int*)object_get_property(p,&D_001D57E0,1); } }
 
 void func_0006EC00(int a0) {
     extern int D_0032923C;

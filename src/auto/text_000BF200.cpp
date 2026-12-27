@@ -22,7 +22,7 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma optimize("y", on)
 void _func_000BF2B0(void)
 {
-  int _func_0009C590(...);
+  int find_object_by_name(...);
   extern int D_00314D90, D_00307D04, D_00307D10, D_00314D94, D_00314E40, D_00314DE0, D_00314DBC;
   extern char D_001D9794, D_001D98B8, D_001D98AC, D_001D98A0, D_001D9894, D_001D9888, D_001D69C8;
   extern char D_001D9874, D_001D9860, D_001D984C, D_001D9830, D_001D9814, D_001D97F8, D_001D97E0;
@@ -49,7 +49,7 @@ void _func_000BF2B0(void)
   int mask;
   char buf[104];
 
-  obj = _func_0009C590(&D_001D9794);
+  obj = find_object_by_name(&D_001D9794);
   D_00314D90 = obj;
   _func_00116800(D_00307D04);
   data = (Data *)_func_00116A90(0x484, 1, 1);

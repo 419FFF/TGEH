@@ -100,7 +100,7 @@ void func_000AC230(void)
     int func_00100540(char *);
     int func_00110300(int, char *, int);
     float func_00131760(void);
-    int func_0009C590(char *);
+    int find_object_by_name(char *);
     void func_0009D3E0(int);
     float *func_0009C7A0(int, char *, int);
     unsigned char func_0009F820(void);
@@ -119,15 +119,15 @@ void func_000AC230(void)
     D_003138CC = 0;
     D_003138AC = func_00131760();
     D_003138B0 = func_00131760();
-    int actor = func_0009C590(D_001D8018);
+    int actor = find_object_by_name(D_001D8018);
     if (actor) {
         func_0009D3E0(actor);
         if (*func_0009C7A0(D_00308158, D_001D7AB8, 0) == 0.0f)
-            func_0009D3E0(func_0009C590(D_001D8594));
+            func_0009D3E0(find_object_by_name(D_001D8594));
         else
-            func_0009D3E0(func_0009C590(D_001D7AAC));
+            func_0009D3E0(find_object_by_name(D_001D7AAC));
         if (func_0009F820() & 8)
-            func_0009D3E0(func_0009C590(D_001D8594));
+            func_0009D3E0(find_object_by_name(D_001D8594));
     }
     door_objects[0] = func_000F9280(D_001D8588);
     door_objects[1] = func_000F9280(D_001D857C);
@@ -405,7 +405,7 @@ void func_000ACFB0(int param_1, int param_2)
 }
 
 extern void _func_000B6600(int);
-extern int _func_0009C590(const void *);
+extern int find_object_by_name(const void *);
 extern void _func_00044C90(int, void *);
 extern void _func_000B5800(void);
 extern void _func_0009A160(void);
@@ -421,15 +421,15 @@ void _func_000AD000(int param_1)
     local[0] = 0;
     local[1] = 0x43480000;
     local[2] = 0;
-    if (param_1 == 1) result = _func_0009C590(&_D_001D86A0);
-    else if (param_1 == 2) result = _func_0009C590(&_D_001D8684);
-    else if (param_1 == 3) result = _func_0009C590(&_D_001D8668);
-    else if (param_1 == 4) result = _func_0009C590(&_D_001D864C);
-    else if (param_1 == 5) result = _func_0009C590(&_D_001D8634);
-    else if (param_1 == 6) result = _func_0009C590(&_D_001D8618);
-    else if (param_1 == 10) result = _func_0009C590(&_D_001D85FC);
-    else if (param_1 == 13) result = _func_0009C590(&_D_001D85E0);
-    else if (param_1 == 16) result = _func_0009C590(&_D_001D85C4);
+    if (param_1 == 1) result = find_object_by_name(&_D_001D86A0);
+    else if (param_1 == 2) result = find_object_by_name(&_D_001D8684);
+    else if (param_1 == 3) result = find_object_by_name(&_D_001D8668);
+    else if (param_1 == 4) result = find_object_by_name(&_D_001D864C);
+    else if (param_1 == 5) result = find_object_by_name(&_D_001D8634);
+    else if (param_1 == 6) result = find_object_by_name(&_D_001D8618);
+    else if (param_1 == 10) result = find_object_by_name(&_D_001D85FC);
+    else if (param_1 == 13) result = find_object_by_name(&_D_001D85E0);
+    else if (param_1 == 16) result = find_object_by_name(&_D_001D85C4);
     else result = 0;
     if (result)
         _func_00044C90(result, local);

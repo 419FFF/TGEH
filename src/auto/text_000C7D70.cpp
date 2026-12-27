@@ -196,7 +196,7 @@ void _func_000C8180(int param_1)
   extern int D_00307DF8;
   extern char D_001D8D40[], D_001DA848[], D_001DA83C[], D_001DA828[], D_001DA814[], D_001DA800[];
   extern char D_001DA7E8[], D_001DA7D0[], D_001DA7B8[], D_001DA7A4[], D_001DA794[], D_001DA774[], D_001DA768[];
-  GtObj *func_0009C590(char *);
+  GtObj *find_object_by_name(char *);
   int func_00110060(void *, void *);
   GtPath *func_0009CBF0(GtObj *, char *);
   int func_0009D3E0(...);
@@ -221,7 +221,7 @@ void _func_000C8180(int param_1)
   int i;
 
   D_00316930 = param_1;
-  D_003161CC = func_0009C590(D_001D8D40);
+  D_003161CC = find_object_by_name(D_001D8D40);
   func_00110060(D_003161CC->unk2C, D_003161D0);
   D_00316210 = func_0009CBF0(D_003161CC, D_001DA848);
   D_00316214 = D_00316210->count;
@@ -272,13 +272,13 @@ void _func_000C8180(int param_1)
   }
   for (i = 0; i < 8; i++)
     ((SlotFlag *)D_00316854)[i].set = 0;
-  D_0031691C = func_0009C590(D_001DA7A4);
+  D_0031691C = find_object_by_name(D_001DA7A4);
   func_0009D3E0(D_0031691C);
   D_00316920 = 0.0f;
   D_00316924 = 0;
-  D_00316928 = func_0009C590(D_001DA794);
+  D_00316928 = find_object_by_name(D_001DA794);
   D_00316928->unk14 = 0;
-  D_0031692C = func_0009C590(D_001DA774);
+  D_0031692C = find_object_by_name(D_001DA774);
   D_0031692C->unk14 = 0;
   func_00088990(D_0031692C->unk2C, 0, 0, 1);
   func_0009D3E0(D_0031692C);

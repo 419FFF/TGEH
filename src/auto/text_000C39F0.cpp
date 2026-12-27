@@ -13,7 +13,7 @@ void *memcpy(void *, const void *, unsigned int);
 
 void func_000C39F0(void)
 {
-  int func_000687F0(...), func_00136450(...), func_00088A50(...), func_0010FF70(...), func_00102E80(...), func_0009C590(...), func_0011F8D0(...), func_000A2780(...), func_000A2EE0(...), func_0009D280(...), func_0005F310(...), func_0005CCC0(...), func_00044C90(...), func_0009D3E0(...), func_0009D640(...), func_0010F8A0(...), func_0011BE30(...), func_000F8B60(...), func_000F9700(...);
+  int func_000687F0(...), func_00136450(...), func_00088A50(...), func_0010FF70(...), func_00102E80(...), find_object_by_name(...), func_0011F8D0(...), func_000A2780(...), func_000A2EE0(...), func_0009D280(...), func_0005F310(...), func_0005CCC0(...), func_00044C90(...), func_0009D3E0(...), func_0009D640(...), func_0010F8A0(...), func_0011BE30(...), func_000F8B60(...), func_000F9700(...);
   extern int D_00316034, D_00316038, D_00316040, D_00316044, D_0031501C, D_00315020, D_00315024, D_00315028, D_0031502C, D_00314FE8, D_00315CD8, D_00315CDC, D_00315CE0, D_00315CE4, D_00315CE8, D_00316018, g_player, D_00314F14;
   extern char D_00315050[], D_00315090[], D_003150D0[], D_00315110[], D_00315150[], D_001D57EC[], D_001D9CA0[], D_00315FC8[], D_00315FF0[];
   struct Params { int f[9]; };
@@ -39,7 +39,7 @@ void func_000C39F0(void)
   func_00102E80(D_00315CE0);
   func_00102E80(D_00315CE4);
   func_00102E80(D_00315CE8);
-  obj = func_0009C590(D_001D57EC);
+  obj = find_object_by_name(D_001D57EC);
   frame = *(int *)(obj + 0x2c);
   params = *(Params *)(frame + 0xe4);
   params.f[6] = D_00316018;
@@ -53,7 +53,7 @@ void func_000C39F0(void)
   pos[0] = 0.0f;
   pos[1] = 0.0f;
   pos[2] = 100.0f;
-  obj = func_0009C590(D_001D9CA0);
+  obj = find_object_by_name(D_001D9CA0);
   func_00044C90(obj, pos);
   func_0009D3E0(D_00314F14);
   func_0009D640(D_00314F14);

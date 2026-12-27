@@ -271,7 +271,7 @@ void func_000F4760(void)
   void func_001105E0(int, float *, int);
   void func_0010FB70(int, int, int);
   void func_00131990(char *);
-  Object *func_0009C590(char *);
+  Object *find_object_by_name(char *);
   int func_00110300(Frame *, char *, int);
   void func_00110420(int, Frame *);
   void func_00110330(int, int);
@@ -308,9 +308,9 @@ void func_000F4760(void)
   func_0010FB70(D_00324844, D_0032487C, 3);
   func_0010FB70(D_00324844, D_00324880, 3);
   func_00131990(&D_001D29C7);
-  D_00324884 = func_0009C590(&D_001DCE38);
-  D_0032485C = func_0009C590(&D_001DCE2C);
-  D_00324888 = func_0009C590(&D_001DCE24);
+  D_00324884 = find_object_by_name(&D_001DCE38);
+  D_0032485C = find_object_by_name(&D_001DCE2C);
+  D_00324888 = find_object_by_name(&D_001DCE24);
   if (D_0032485C != 0)
     func_00110330(func_00110300(D_0032485C->frame, &D_001DCE18, 0x18), 0);
   if (D_00324884 != 0 && D_00324884->frame->parent != 0)
@@ -342,7 +342,7 @@ void func_000F49D0(int name, char activate)
   extern unsigned int D_00325160, D_003251C8, D_00325214, D_00325220, D_00325200, D_003251C4, D_00325150, D_003251AC;
   extern F4Event **D_00325218;
   extern char D_001D46D8, D_001D734C, D_001D42F0, D_001DCE44;
-  F4Object *func_0009C590(char *);
+  F4Object *find_object_by_name(char *);
   void func_00012D60(F4Object *, int);
   void func_000F8FA0(F4Object *);
   void func_0009D640(F4Object *);
@@ -365,7 +365,7 @@ void func_000F49D0(int name, char activate)
 
   if (g_player) {
     if (g_player == D_003080B0) {
-      F4Object *o = func_0009C590(&D_001D46D8);
+      F4Object *o = find_object_by_name(&D_001D46D8);
       if (o->state == 0x1d)
         func_00012D60(o, 0);
     }

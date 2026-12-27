@@ -18,7 +18,7 @@
 
 extern int g_game_time, D_00313F28;
 extern int D_001D8F64,D_001D8F58,D_001D8FB8,D_001D8FD4,D_00314240,D_003142E0;
-extern int func_0009C590(...),func_000F9C00(...),func_00110330(...),func_00102E80(...),func_000400C0(...),func_000687F0(...),func_00116FB0(...),func_001007B0(...);
+extern int find_object_by_name(...),func_000F9C00(...),func_00110330(...),func_00102E80(...),func_000400C0(...),func_000687F0(...),func_00116FB0(...),func_001007B0(...);
 
 #pragma optimize("ty", on)
 
@@ -154,7 +154,7 @@ void slide_menu_update(void)
           D_00314298 += D_001E461C;
           if (D_00314298 > 2.0f) {
             SlideMtx target;
-            func_00110060(*(int *)(func_0009C590(&D_001D8EB8) + 0x2c), &target);
+            func_00110060(*(int *)(find_object_by_name(&D_001D8EB8) + 0x2c), &target);
             D_003142E4 = 8;
             func_0005F310(0);
             func_0005CCC0(1);
@@ -163,23 +163,23 @@ void slide_menu_update(void)
           if (menu->unk1b20) {
             if (menu->unk1b21 && func_000B7950(slot)) {
               if (!menu->unk1b22) {
-                obj = func_0009C590(&D_001D8FB8);
+                obj = find_object_by_name(&D_001D8FB8);
                 func_000F9C00(obj, &D_001D8FA4);
                 menu->unk1b22 = 1;
                 menu->unk1b24 = 0;
               }
               if (menu->unk1b22 && menu->unk1b24 > 0.2f && !func_00011D20(D_00307DF8)) {
                 SlideMtx a, b;
-                obj = func_0009C590(&D_001D8FB8);
+                obj = find_object_by_name(&D_001D8FB8);
                 func_00110060(*(int *)(obj + 0x2c), &a);
                 func_00110060(*(int *)(D_00307DF8 + 0x2c), &b);
                 if (a.y - b.y > 20.0f && !D_00307DF8[0x175]) {
-                  obj = func_0009C590(&D_001D8FB8);
+                  obj = find_object_by_name(&D_001D8FB8);
                   func_000F9C00(obj, &D_001D8F58);
                   D_003142EC = 0;
-                  obj = func_0009C590(&D_001D8FD4);
+                  obj = find_object_by_name(&D_001D8FD4);
                   func_000F9C00(obj, &D_001D8F58);
-                  slide_anim_set(D_00307DF8, func_0009C590(&D_001D9034));
+                  slide_anim_set(D_00307DF8, find_object_by_name(&D_001D9034));
                   menu->unk1b24 = 0;
                   menu->unk1b22 = 0;
                   menu->unk1b21 = 0;
@@ -189,10 +189,10 @@ void slide_menu_update(void)
             menu->unk1b24 += D_001E461C;
             if (menu->unk1b22) {
               if (menu->unk1b24 > 2.0f) {
-                obj = func_0009C590(&D_001D8FB8);
+                obj = find_object_by_name(&D_001D8FB8);
                 func_000F9C00(obj, &D_001D8F58);
                 D_003142EC = 0;
-                obj = func_0009C590(&D_001D8FD4);
+                obj = find_object_by_name(&D_001D8FD4);
                 func_000F9C00(obj, &D_001D8F58);
               }
               if (menu->unk1b24 > 2.2f) {

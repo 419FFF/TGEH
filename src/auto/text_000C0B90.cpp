@@ -257,7 +257,7 @@ void func_000C1390(void)
     extern undefined4 D_00314D98, D_00314D9C, D_00314DA0, D_00314DA4, D_00314DA8, D_00314DAC, D_00314DB0, D_00314DB4;
     extern undefined D_001D9A48, D_001D9A40, D_001D9A30, D_001D9A28;
     int func_0005CCC0(...);
-    int func_0009C590(...);
+    int find_object_by_name(...);
     int func_00107C40(...);
     int func_00110000(...);
     int func_00110420(...);
@@ -272,15 +272,15 @@ void func_000C1390(void)
     if (D_00314D94 != 0)
         return;
     func_0005CCC0(0xc);
-    func_00110060(*(int *)(func_0009C590((undefined *)&D_001D9A48) + 0x2c), m);
+    func_00110060(*(int *)(find_object_by_name((undefined *)&D_001D9A48) + 0x2c), m);
     D_00314DE8 = *(undefined4 *)&m[12];
     D_00314DEC = *(undefined4 *)&m[13];
     D_00314DF0 = *(undefined4 *)&m[14];
     D_00314DF4 = *(undefined4 *)&m[15];
-    obj = func_0009C590((undefined *)&D_001D9A40);
+    obj = find_object_by_name((undefined *)&D_001D9A40);
     func_00107C40(D_00325194, obj, obj);
     func_0009D3E0(obj);
-    obj = func_0009C590((undefined *)&D_001D9A30);
+    obj = find_object_by_name((undefined *)&D_001D9A30);
     func_00110060(*(int *)(obj + 0x2c), m);
     func_001105E0(*(int *)(g_player + 0x2c), m, 0);
     func_00110000(*(int *)(g_player + 0x2c));
@@ -306,7 +306,7 @@ void func_000C14F0(void)
   int func_000A2780(...);
   extern undefined4 D_00314D94;
   int func_000687F0(...);
-  int func_0009C590(...);
+  int find_object_by_name(...);
   extern undefined D_001D9A40;
   int func_0009D280(...);
   int func_0005CCC0(...);
@@ -319,7 +319,7 @@ void func_000C14F0(void)
   func_000A2780(0x33,0,0);
   if (D_00314D94 == 1) {
     func_000687F0();
-    uVar1 = func_0009C590(((undefined *)&D_001D9A40));
+    uVar1 = find_object_by_name(((undefined *)&D_001D9A40));
     func_0009D280(uVar1);
     func_0005CCC0(1);
     func_0005F310(0);
@@ -397,7 +397,7 @@ void func_000C1730(void)
   return;
 }
 
-void func_000C1740(void) { extern char D_001D9794,D_001D9904; int func_0009C590(...),func_00103210(...),func_00102E80(...); __m128 a[4]; __m128 b[4]; int *s; func_0009C590(&D_001D9794); s=*(int**)(D_00314D90+0x110); func_00110060(*(int*)(D_00314D90+0x2c),a); func_00110060(*(int*)(g_player+0x2c),b); func_00102E80(func_00103210(&D_001D9904)); *s=0x11; func_0009C590(&D_001D9794); **(int**)(D_00314D90+0x110)=0x11; }
+void func_000C1740(void) { extern char D_001D9794,D_001D9904; int find_object_by_name(...),func_00103210(...),func_00102E80(...); __m128 a[4]; __m128 b[4]; int *s; find_object_by_name(&D_001D9794); s=*(int**)(D_00314D90+0x110); func_00110060(*(int*)(D_00314D90+0x2c),a); func_00110060(*(int*)(g_player+0x2c),b); func_00102E80(func_00103210(&D_001D9904)); *s=0x11; find_object_by_name(&D_001D9794); **(int**)(D_00314D90+0x110)=0x11; }
 
 void func_000C17C0(void) { extern int D_00313B60,D_00308158; extern char D_001D7E9C,D_001D9A6C,D_001D9A5C,D_001D7D08; int func_000F91D0(...),func_00110420(...),func_00110480(...),func_00110000(...),func_00110300(...),func_00110330(...); void func_000C1570(...); int p=func_000F91D0(&D_001D7E9C); func_00110420(D_00313B60,**(int**)(D_00313B60+0x2c)); func_00110480(*(int*)(p+0xe0),D_00313B60,8); func_000C1570(); func_00110000(D_00313B60); func_00110330(func_00110300(*(int*)(D_00308158+0x2c),&D_001D9A6C,0x18),0); func_00110330(func_00110300(*(int*)(D_00308158+0x2c),&D_001D9A5C,0x18),0); int c=func_00110300(*(int*)(D_00308158+0x2c),&D_001D7D08,0x18); func_00110330(c,1); }
 
@@ -430,7 +430,7 @@ void func_000C1870(void)
   int func_000A6680(...);
   extern unsigned short D_0031151E;
   extern undefined4 D_00314E70;
-  int func_0009C590(...);
+  int find_object_by_name(...);
   int func_001105E0(...);
   int func_00110000(...);
   int func_0005CCC0(...);
@@ -441,7 +441,7 @@ void func_000C1870(void)
   int n;
   int *p;
 
-  iVar2 = func_0009C590(((undefined *)&D_001D9AAC));
+  iVar2 = find_object_by_name(((undefined *)&D_001D9AAC));
   D_00311524 = D_00311524 | 1;
   puVar1 = *(undefined4 **)(iVar2 + 0x110);
   func_001105E0(*(undefined4 *)(g_player + 0x2c), ((undefined *)&D_00314E80), 0);
@@ -479,7 +479,7 @@ void func_000C1870(void)
 
 void func_000C19D0(void)
 {
-  int func_0009C590(...);
+  int find_object_by_name(...);
   extern undefined D_001D9AAC;
   extern undefined4 D_00314E70;
   int func_001105E0(...);
@@ -496,7 +496,7 @@ void func_000C19D0(void)
   undefined4 *puVar1;
   int iVar2;
   
-  iVar2 = func_0009C590(((undefined *)&D_001D9AAC));
+  iVar2 = find_object_by_name(((undefined *)&D_001D9AAC));
   puVar1 = *(undefined4 **)(iVar2 + 0x110);
   if (D_00314E70 != 0) {
     D_00314E70 = 0;
@@ -519,7 +519,7 @@ void func_000C19D0(void)
 
 void func_000C1A70(void)
 {
-  int func_0009C590(...);
+  int find_object_by_name(...);
   extern undefined D_001D9AAC;
   extern undefined4 D_00314E7C;
   int func_00116800(...);
@@ -536,7 +536,7 @@ void func_000C1A70(void)
   int iVar2;
   undefined4 uVar3;
   
-  iVar2 = func_0009C590(((undefined *)&D_001D9AAC));
+  iVar2 = find_object_by_name(((undefined *)&D_001D9AAC));
   D_00314E7C = iVar2;
   func_00116800(D_00307D04);
   uVar3 = func_00116A90(0x2f8,1,1);

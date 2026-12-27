@@ -588,7 +588,7 @@ static void ladder_update_old(int a, char *p)
   }
 }
 
-void _func_0003B8D0(int a, undefined4 *p) { int object_get_property(...); int anim_play(...); int _func_00011CB0(...); int _func_0007BAC0(...); int _func_0009C590(...); int _func_0009D280(...); char _func_00104600(...); int _func_00101270(...); extern undefined D_001D45F0,D_001D45E0,D_001E3A60; int *q=(int*)object_get_property(a,&D_001D45F0,0); anim_play(a+100,2,q[0],q[1],q[2],0x3e4ccccd); p[0x36c/4]=0;p[0x310/4]=0;_func_00011CB0((char*)p+0x320,(char*)p+0x410);int x=p[0x450/4];p[0x360/4]=x;p[0x364/4]=p[0x454/4];p[0x368/4]=p[0x458/4];_func_0007BAC0(*(int*)(x+0x2c),x);_func_0009D280(_func_0009C590(&D_001D45E0));if(!_func_00104600())_func_00101270(0,&D_001E3A60,0);}
+void _func_0003B8D0(int a, undefined4 *p) { int object_get_property(...); int anim_play(...); int _func_00011CB0(...); int _func_0007BAC0(...); int find_object_by_name(...); int _func_0009D280(...); char _func_00104600(...); int _func_00101270(...); extern undefined D_001D45F0,D_001D45E0,D_001E3A60; int *q=(int*)object_get_property(a,&D_001D45F0,0); anim_play(a+100,2,q[0],q[1],q[2],0x3e4ccccd); p[0x36c/4]=0;p[0x310/4]=0;_func_00011CB0((char*)p+0x320,(char*)p+0x410);int x=p[0x450/4];p[0x360/4]=x;p[0x364/4]=p[0x454/4];p[0x368/4]=p[0x458/4];_func_0007BAC0(*(int*)(x+0x2c),x);_func_0009D280(find_object_by_name(&D_001D45E0));if(!_func_00104600())_func_00101270(0,&D_001E3A60,0);}
 
 void func_0003B990(int a, char *p)
 {
@@ -597,7 +597,7 @@ void func_0003B990(int a, char *p)
   void func_000A22B0(int, int, int, int, int, float);
   void func_000A2350(int, float);
   int *func_0009C7A0(int, void *, int);
-  int func_0009C590(...);
+  int find_object_by_name(...);
   int func_00110300(int, void *, int);
   void func_00110330(int, int);
   void func_00110060(int, float *);
@@ -633,7 +633,7 @@ void func_0003B990(int a, char *p)
     }
   case 1:
     if (!func_000A2370(a + 0x64)) {
-      char *s = (char *)func_0009C590(*func_0009C7A0(*(int *)(p + 0x360), D_001D37C0, 0));
+      char *s = (char *)find_object_by_name(*func_0009C7A0(*(int *)(p + 0x360), D_001D37C0, 0));
       if (s[0x13] == 4) {
         __declspec(align(16)) float m[16];
         func_00110330(func_00110300(*(int *)(*(int *)(p + 0x360) + 0x2c), D_001D460C, 0x18), 0);
@@ -662,7 +662,7 @@ void func_0003B990(int a, char *p)
       {
         int obj = *(int *)(p + 0x360);
         func_0007BB70(*(int *)(obj + 0x2c), obj);
-        func_0009D3E0(func_0009C590(D_001D45E0));
+        func_0009D3E0(find_object_by_name(D_001D45E0));
       }
     }
     break;
@@ -686,12 +686,12 @@ void _func_0003BBE0(int a, undefined4 *p)
   _func_00131990(D_001D29C7);
   *p = 0x35;
 }
-void _func_0003BC70(int a, undefined4 *p) { char _func_000A21A0(...); int object_get_property(...); int _func_000A1D10(...); int _func_0009C590(...); int _func_0009D280(...); extern undefined D_001D462C,D_001D45E0; char c=_func_000A21A0(p[0xa6]); if(c) { int *q=(int*)object_get_property(a,&D_001D462C,0); _func_000A1D10(p[0xa6],1,q[0],q[1],0x41a00000,0); *p=0x36; _func_0009D280(_func_0009C590(&D_001D45E0)); } }
+void _func_0003BC70(int a, undefined4 *p) { char _func_000A21A0(...); int object_get_property(...); int _func_000A1D10(...); int find_object_by_name(...); int _func_0009D280(...); extern undefined D_001D462C,D_001D45E0; char c=_func_000A21A0(p[0xa6]); if(c) { int *q=(int*)object_get_property(a,&D_001D462C,0); _func_000A1D10(p[0xa6],1,q[0],q[1],0x41a00000,0); *p=0x36; _func_0009D280(find_object_by_name(&D_001D45E0)); } }
 
 void func_0003BCD0(undefined4 param_1, undefined4 *param_2)
 {
   int func_000A1F50(...);
-  int func_0009C590(...);
+  int find_object_by_name(...);
   extern undefined D_001D45E0;
   int func_0009D3E0(...);
   int iVar1;
@@ -699,7 +699,7 @@ void func_0003BCD0(undefined4 param_1, undefined4 *param_2)
   
   iVar1 = func_000A1F50(param_2[0xa6]);
   if (iVar1 == 0) {
-    uVar2 = func_0009C590(((undefined *)&D_001D45E0));
+    uVar2 = find_object_by_name(((undefined *)&D_001D45E0));
     func_0009D3E0(uVar2);
     *param_2 = 2;
   }

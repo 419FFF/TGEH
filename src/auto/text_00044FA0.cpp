@@ -114,7 +114,7 @@ void _func_000451F0(void)
     extern char D_001D4D58, D_001D4D40, D_002EEAF4, D_002EEAFC;
     int strnicmp_ci(int, void *, int);
     int *object_get_property(int, void *, int);
-    char *func_0009C590(int);
+    char *find_object_by_name(int);
     int func_001100A0(int, int *);
     int *local;
     unsigned int i = 0;
@@ -137,7 +137,7 @@ void _func_000451F0(void)
     D_002EEAF4 = 0;
     int *r = object_get_property(D_00308158, &D_001D4D40, 0);
     if (D_00313B54 != 9)
-        D_002EEAF0 = func_0009C590(*r);
+        D_002EEAF0 = find_object_by_name(*r);
     func_001100A0(*(int *)(g_player + 0x2c), (int *)&local);
     int *p = local;
     D_002EEB5C = p[0x30 / 4];

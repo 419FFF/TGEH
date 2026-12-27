@@ -136,7 +136,7 @@ void _func_000C9000(void)
     }
 }
 
-void func_000C91C0(void){int sound_find(...);extern int D_00316928;extern char D_001DA8A4;int func_00102E80(...);int func_000A29C0(...);int func_000A2840(...);int func_0009D280(...);extern int g_player;int func_0005CCE0(...);int func_0005F310(...);int func_0005CCC0(...);extern int D_00316930;int func_0009C590(...);extern char D_001DA894,D_001DA880;int func_00044C90(...);int v[3];int x=sound_find(D_00316928,&D_001DA8A4);func_00102E80(x);func_000A29C0(0);func_000A2840();func_0009D280(g_player);func_0005CCE0(0);func_0005F310(0);func_0005CCC0(1);v[2]=0x42c80000;v[1]=0;v[0]=0;if(D_00316930==0){x=func_0009C590(&D_001DA894);func_00044C90(x,v);return;}x=func_0009C590(&D_001DA880);func_00044C90(x,v);}
+void func_000C91C0(void){int sound_find(...);extern int D_00316928;extern char D_001DA8A4;int func_00102E80(...);int func_000A29C0(...);int func_000A2840(...);int func_0009D280(...);extern int g_player;int func_0005CCE0(...);int func_0005F310(...);int func_0005CCC0(...);extern int D_00316930;int find_object_by_name(...);extern char D_001DA894,D_001DA880;int func_00044C90(...);int v[3];int x=sound_find(D_00316928,&D_001DA8A4);func_00102E80(x);func_000A29C0(0);func_000A2840();func_0009D280(g_player);func_0005CCE0(0);func_0005F310(0);func_0005CCC0(1);v[2]=0x42c80000;v[1]=0;v[0]=0;if(D_00316930==0){x=find_object_by_name(&D_001DA894);func_00044C90(x,v);return;}x=find_object_by_name(&D_001DA880);func_00044C90(x,v);}
 
 void func_000C9270(void)
 {
@@ -246,7 +246,7 @@ void func_000C93F0(int param_1)
   extern const float D_001D2BC0;
   void func_0005CCC0(int);
   void func_0013E469(char *, char *, ...);
-  int func_0009C590(char *);
+  int find_object_by_name(char *);
   void func_00110060(...);
   void func_0012F120(void *);
   void func_00011E30(void *, void *, void *);
@@ -289,7 +289,7 @@ void func_000C93F0(int param_1)
   D_00316B98 = D_00316B94;
   func_0005CCC0(0xe);
   func_0013E469(name, &D_001DA948, D_00316D58);
-  func_00110060(*((int *) (func_0009C590(name) + 0x2c)), m2);
+  func_00110060(*((int *) (find_object_by_name(name) + 0x2c)), m2);
   func_0012F120(m1);
   fVar1 = (float) (fVar1 * 0.0174532942f);
   m1[12] = m2[12];
@@ -306,7 +306,7 @@ void func_000C93F0(int param_1)
   {
     k = i + 1;
     func_0013E469(name, &D_001DA93C, D_00316D58, k);
-    D_00316968[i] = func_0009C590(name);
+    D_00316968[i] = find_object_by_name(name);
     func_00110330(*((int *) (D_00316968[i] + 0x2c)), 0);
     func_00110330(func_00110300(*((int *) (D_00316968[i] + 0x2c)), &D_001DA92C, 0), 1);
     func_00110330(func_00110300(*((int *) (D_00316968[i] + 0x2c)), &D_001DA920, 0), 0);
@@ -321,14 +321,14 @@ void func_000C93F0(int param_1)
     do
     {
       func_0013E469(name, &D_001DA93C, D_00316D58, (a + 1) + i);
-      D_00316948[i] = func_0009C590(name);
+      D_00316948[i] = find_object_by_name(name);
       func_00110330(*((int *) (D_00316948[i] + 0x2c)), 1);
       i++;
     }
     while (i < D_00316B90);
   }
   func_0013E469(name, &D_001DA914, D_00316D58);
-  D_00316964 = func_0009C590(name);
+  D_00316964 = find_object_by_name(name);
   func_00110060(*((int *) (D_00316964 + 0x2c)), D_00316B50);
   D_00316940 = 0;
   func_00110060(*((int *) (D_00316948[0] + 0x2c)), &D_00316BF0);

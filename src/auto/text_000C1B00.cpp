@@ -15,7 +15,7 @@ void func_000C1B00(void)
   extern float D_00314EC8;
   extern float D_00314EE0[];
   extern char D_001D9AAC;
-  int func_0009C590(...);
+  int find_object_by_name(...);
   int func_00110060(...);
   int func_00115170(...);
   int func_0012F2E0(...);
@@ -24,7 +24,7 @@ void func_000C1B00(void)
   int vec3_add_to(...);
   __declspec(align(16)) float a[16];
   __declspec(align(16)) float b[16];
-  D_00314E74 = func_0009C590(&D_001D9AAC);
+  D_00314E74 = find_object_by_name(&D_001D9AAC);
   new_var = &(*((int *) (D_00314E74 + 0x2c)));
   func_00110060(*new_var, a);
   func_00115170(*((int *) (D_00314E74 + 0x98)), 0, b);
@@ -51,7 +51,7 @@ void func_000C1BD0(void)
   int func_00130620(...);
   int func_001105E0(...);
   int func_00110000(...);
-  int func_0009C590(...);
+  int find_object_by_name(...);
   int func_00115170(...);
   int func_0012F2E0(...);
   int func_0012ECA0(...);
@@ -85,7 +85,7 @@ void func_000C1BD0(void)
     D_00314ED4 = 2;
     return;
   }
-  D_00314E74 = func_0009C590(&D_001D9AAC);
+  D_00314E74 = find_object_by_name(&D_001D9AAC);
   func_00110060(*(int *)(D_00314E74 + 0x2c), &camera);
   func_00115170(*(int *)(D_00314E74 + 0x98), 0, &bone);
   func_0012F2E0(&bone, &camera);

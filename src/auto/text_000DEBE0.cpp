@@ -73,7 +73,7 @@ void water_puzzle_init(void)
   int func_0011AF60(...);
   void func_00110330(int, int);
   int func_0009C7A0(...);
-  int func_0009C590(...);
+  int find_object_by_name(...);
   extern int D_00308158;
   extern int g_waterPipes[], g_waterMeshes[], D_0031FD4C[], g_waterPipeSounds[];
   extern unsigned char g_waterMeshVisible[];
@@ -185,7 +185,7 @@ void water_puzzle_init(void)
   D_0031FE1C[3] = (float)(D_0031FD00[3] == 0 ? (double)D_001DB888 : (double)D_001DB884);
   D_0031FE1C[4] = (float)(D_0031FD00[4] == 0 ? (double)D_001DB888 : (double)D_001DB884);
   D_0031FE1C[5] = (float)(D_0031FD00[5] == 0 ? (double)D_001DB888 : (double)D_001DB884);
-  D_0031FD64 = func_0009C590(&D_001DB87C); // "waterbr"
+  D_0031FD64 = find_object_by_name(&D_001DB87C); // "waterbr"
 }
 
 void func_000DF3D0(void)

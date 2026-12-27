@@ -62,7 +62,7 @@ extern char D_001D9AF4[];
 #pragma optimize("y", on)
 void func_000C1E50(void)
 {
-    int func_0009C590(void *);
+    int find_object_by_name(void *);
     extern int D_001D9AAC;
     void func_00110060(int, void *);
     char func_000B5650(int);
@@ -114,7 +114,7 @@ void func_000C1E50(void)
     __declspec(align(16)) float m3[16];
     __declspec(align(16)) float m4[16];
 
-    obj = func_0009C590(&D_001D9AAC);
+    obj = find_object_by_name(&D_001D9AAC);
     s = *(int **)(obj + 0x110);
     func_00110060(OI(0x2c), m);
     if (func_000B5650(4))
@@ -415,7 +415,7 @@ void func_000C1E50(void)
         *(float *)((char *)o + 0x98) = 2500.0f;
         *(float *)((char *)o + 0x9c) = 5000.0f;
         o[0x28] = 0;
-        x = func_0009C590(D_001D9AF4);
+        x = find_object_by_name(D_001D9AF4);
         if (x)
             func_0009D280(x);
     case 0xf:
@@ -439,8 +439,8 @@ void func_000C1E50(void)
 
 bool func_000C2BF0(void)
 {
- int func_0009C590(...);
+ int find_object_by_name(...);
  extern int D_001D9AAC;
- int *p = (int *)(func_0009C590(&D_001D9AAC) + 0x110);
+ int *p = (int *)(find_object_by_name(&D_001D9AAC) + 0x110);
  return *(int *)*p == 0xf;
 }

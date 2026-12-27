@@ -196,7 +196,7 @@ void func_000BE260(void) {
     }
 }
 
-void __cdecl _func_000BEB30(void) { extern char _D_001D9794[]; extern int _D_003080AC; extern int _D_00314D90; extern float _D_001D32C4; extern void __cdecl _func_0009C590(void*); extern void __cdecl _func_000A2780(int,int,float); _func_0009C590(_D_001D9794); if (_D_003080AC != 2) { char *q = *(char **)(_D_00314D90 + 0x110); double v = *(int *)(q + 0xfc) * (double)_D_001D32C4; _func_000A2780(0x33, 1, 1.0f - (float)v); } }
+void __cdecl _func_000BEB30(void) { extern char _D_001D9794[]; extern int _D_003080AC; extern int _D_00314D90; extern float _D_001D32C4; extern void __cdecl find_object_by_name(void*); extern void __cdecl _func_000A2780(int,int,float); find_object_by_name(_D_001D9794); if (_D_003080AC != 2) { char *q = *(char **)(_D_00314D90 + 0x110); double v = *(int *)(q + 0xfc) * (double)_D_001D32C4; _func_000A2780(0x33, 1, 1.0f - (float)v); } }
 
 #pragma optimize("y", on)
 void func_000BEB80(int param_1)

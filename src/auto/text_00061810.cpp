@@ -178,7 +178,7 @@ void _func_00061EF0(void)
 {
   extern int g_player, D_00313B60;
   extern char D_001D5450, D_001D5448;
-  int _func_00110060(...), _func_00115100(...), _func_00115170(...), _func_0012F250(...), _func_0009C590(...);
+  int _func_00110060(...), _func_00115100(...), _func_00115170(...), _func_0012F250(...), find_object_by_name(...);
   int _func_00130620(...), _func_001105E0(...), _func_0005CCC0(...);
   int uVar1, iVar2;
   int a[4], b[4];
@@ -190,7 +190,7 @@ void _func_00061EF0(void)
   uVar1 = _func_00115100(*(int *)(g_player + 0x98), &D_001D5450);
   _func_00115170(*(int *)(g_player + 0x98), uVar1, m3);
   _func_0012F250(m1, m3, m0);
-  iVar2 = _func_0009C590(&D_001D5448);
+  iVar2 = find_object_by_name(&D_001D5448);
   _func_00110060(*(int *)(iVar2 + 0x2c), m2);
   a[0] = m1[12]; a[1] = m1[13]; a[2] = m1[14]; a[3] = 0x3f800000;
   b[0] = m2[12]; b[1] = m2[13]; b[2] = m2[14]; b[3] = 0x3f800000;

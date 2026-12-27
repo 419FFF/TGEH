@@ -8,11 +8,11 @@ struct Mover { int obj; int state; float timer; float vx; float vy; int anim; };
 /* The inlined body of func_000BC990: put obj where the named object is. */
 static __forceinline void copy_transform(int obj, char *name)
 {
-  int func_0009C590(char *);
+  int find_object_by_name(char *);
   void func_00110060(int, float *);
   void func_001105E0(int, float *, int);
   __declspec(align(16)) float m[16];
-  int source = *(int *)(func_0009C590(name) + 0x2c);
+  int source = *(int *)(find_object_by_name(name) + 0x2c);
   func_00110060(source, m);
   func_001105E0(*(int *)(obj + 0x2c), m, 1);
 }

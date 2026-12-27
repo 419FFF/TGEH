@@ -149,7 +149,7 @@ void func_000BBB90(void)
   extern char D_001D922C;
   extern char D_001D9220;
   int func_00116800(int);
-  int func_0009C590(void *);
+  int find_object_by_name(void *);
   int func_0009C6A0(int, void *);
   int func_00110060(int, void *);
   int func_001100D0(int, void *);
@@ -175,12 +175,12 @@ void func_000BBB90(void)
   float m3[16];
   char buf[256];
   func_00116800(D_00307D04);
-  root = func_0009C590(&D_001D918C);
+  root = find_object_by_name(&D_001D918C);
   D_00314B2C = root;
-  D_00314410 = func_0009C590(&D_001D93B0);
-  D_00314600 = func_0009C590(&D_001D9398);
-  D_003147F0 = func_0009C590(&D_001D9380);
-  D_003149E0 = func_0009C590(&D_001D9368);
+  D_00314410 = find_object_by_name(&D_001D93B0);
+  D_00314600 = find_object_by_name(&D_001D9398);
+  D_003147F0 = find_object_by_name(&D_001D9380);
+  D_003149E0 = find_object_by_name(&D_001D9368);
   for (i = 0; i < 4; i++)
   {
     SLOT(D_0031441C, i) = func_0009C6A0(SLOT(D_00314410, i), &D_001D9360);

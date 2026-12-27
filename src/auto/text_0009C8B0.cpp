@@ -13,13 +13,13 @@ void func_0009C8B0(int p, int q, float a, float b, float c, float d)
 {
     struct Param { int name; short kind; unsigned short type; int value[4]; };
     struct Params { int unk0; unsigned short count; Param *list; };
-    int func_0009C510(...), func_0009C590(...), stricmp_ci(...);
+    int func_0009C510(...), find_object_by_name(...), stricmp_ci(...);
     int string_pool_add(int, float);
     extern int g_string_pool;
     char object[256], name[256];
 
     func_0009C510(q, object, name);
-    if (!p) p = func_0009C590(object);
+    if (!p) p = find_object_by_name(object);
     Params *params = *(Params **)(p + 0x1c);
     int n = 0;
     for (unsigned int i = 0; i < params->count; i++) {
@@ -53,25 +53,25 @@ void func_0009C8B0(int p, int q, float a, float b, float c, float d)
     }
 }
 #pragma optimize("", on)
-int func_0009CAA0(int p,int q) { int func_0009C510(...),func_0009C590(...),stricmp_ci(...); char x[512]; int *s; int i; func_0009C510(q,x,x+256); if(!p)p=func_0009C590(x); s=*(int **)(p+28); i=0; if((unsigned)s[3]>0) { do { if(!stricmp_ci(*(int *)((char *)s[4]+i*52),x+256)) return (int)((char *)s[4]+i*52); ++i; } while((unsigned)i<(unsigned)s[3]); } return 0; }
+int func_0009CAA0(int p,int q) { int func_0009C510(...),find_object_by_name(...),stricmp_ci(...); char x[512]; int *s; int i; func_0009C510(q,x,x+256); if(!p)p=find_object_by_name(x); s=*(int **)(p+28); i=0; if((unsigned)s[3]>0) { do { if(!stricmp_ci(*(int *)((char *)s[4]+i*52),x+256)) return (int)((char *)s[4]+i*52); ++i; } while((unsigned)i<(unsigned)s[3]); } return 0; }
 
-int func_0009CB40(int p,int q) { int func_0009C510(...),func_0009C590(...),stricmp_ci(...); char x[512]; int *s; int i; func_0009C510(q,x,x+256); if(!p)p=func_0009C590(x); s=*(int **)(p+28); i=0; if((unsigned)s[5]>0) { do {if(!stricmp_ci(*(int *)((char *)s[6]+i*52),x+256))return *(int *)(p+40)+i*64; ++i;}while((unsigned)i<(unsigned)s[5]); } return 0; }
+int func_0009CB40(int p,int q) { int func_0009C510(...),find_object_by_name(...),stricmp_ci(...); char x[512]; int *s; int i; func_0009C510(q,x,x+256); if(!p)p=find_object_by_name(x); s=*(int **)(p+28); i=0; if((unsigned)s[5]>0) { do {if(!stricmp_ci(*(int *)((char *)s[6]+i*52),x+256))return *(int *)(p+40)+i*64; ++i;}while((unsigned)i<(unsigned)s[5]); } return 0; }
 
 void func_0009CBE0(void) {
-    int func_0009C590(...);
-    func_0009C590();
+    int find_object_by_name(...);
+    find_object_by_name();
 }
 
-int func_0009CBF0(int p,int q) { int func_0009C510(...),func_0009C590(...),stricmp_ci(...); char x[512]; int *s; int i; func_0009C510(q,x,x+256); if(!p)p=func_0009C590(x); s=*(int **)(p+28); i=0; if((unsigned)s[7]>0) { do {if(!stricmp_ci(*(int *)((char *)s[8]+i*16),x+256))return (int)((char *)s[8]+i*16); ++i;}while((unsigned)i<(unsigned)s[7]); } return 0; }
+int func_0009CBF0(int p,int q) { int func_0009C510(...),find_object_by_name(...),stricmp_ci(...); char x[512]; int *s; int i; func_0009C510(q,x,x+256); if(!p)p=find_object_by_name(x); s=*(int **)(p+28); i=0; if((unsigned)s[7]>0) { do {if(!stricmp_ci(*(int *)((char *)s[8]+i*16),x+256))return (int)((char *)s[8]+i*16); ++i;}while((unsigned)i<(unsigned)s[7]); } return 0; }
 
 int func_0009CC90(int param1, int param2)
 {
   extern int D_00308158;
-  int func_0009C510(...), func_0009C590(...), stricmp_ci(...);
+  int func_0009C510(...), find_object_by_name(...), stricmp_ci(...);
   char local[0x100], local2[0x100];
   func_0009C510(param2, local, local2);
   if (param1 == 0 || (param1 == D_00308158 && local[0] != 0))
-    param1 = func_0009C590(local);
+    param1 = find_object_by_name(local);
   int object = *(int *)(param1 + 0x1c);
   unsigned int count = *(unsigned int *)(object + 0x24);
   unsigned int offset;
@@ -90,7 +90,7 @@ int func_0009CC90(int param1, int param2)
   return 0;
 }
 
-int func_0009CD40(int p,int q) { int func_0009C510(...),func_0009C590(...),stricmp_ci(...); char x[512]; int *s; int i; func_0009C510(q,x,x+256); if(!p)p=func_0009C590(x); s=*(int **)(p+28); i=0; if((unsigned)s[9]>0) { do { if(!stricmp_ci(*(int *)((char *)s[10]+i*112+64),x+256)) return (int)((char *)s[10]+i*112); ++i; } while((unsigned)i<(unsigned)s[9]); } return 0; }
+int func_0009CD40(int p,int q) { int func_0009C510(...),find_object_by_name(...),stricmp_ci(...); char x[512]; int *s; int i; func_0009C510(q,x,x+256); if(!p)p=find_object_by_name(x); s=*(int **)(p+28); i=0; if((unsigned)s[9]>0) { do { if(!stricmp_ci(*(int *)((char *)s[10]+i*112+64),x+256)) return (int)((char *)s[10]+i*112); ++i; } while((unsigned)i<(unsigned)s[9]); } return 0; }
 
 void func_0009CDE0(int self)
 {

@@ -67,7 +67,7 @@ unsigned char func_000FD900(int param_1, int *param_2)
 
 char func_000FD940(void) { int func_00044E50(...); func_00044E50(); return 1; }
 
-unsigned char _func_000FD950(int *p, int *q) { extern int D_003248E8, D_003248EC, D_003248F0; int func_0009C590(...); int func_0009A0D0(...); D_003248E8=p[3]; D_003248EC=func_0009C590(**(int **)(q+1)); D_003248F0=func_0009C590(**(int **)(q+3)); func_0009A0D0(4); return 1; }
+unsigned char _func_000FD950(int *p, int *q) { extern int D_003248E8, D_003248EC, D_003248F0; int find_object_by_name(...); int func_0009A0D0(...); D_003248E8=p[3]; D_003248EC=find_object_by_name(**(int **)(q+1)); D_003248F0=find_object_by_name(**(int **)(q+3)); func_0009A0D0(4); return 1; }
 
 char func_000FD990(int param_1, int param_2)
 {
@@ -271,9 +271,9 @@ unsigned char _func_000FDE20(void *u, float **args)
     return 1;
 }
 
-unsigned char _func_000FDE40(void){extern char D_001DD1B8;int _func_0009C590(...);int _func_00044C90(...);int _func_000B6510(...);int local[3]={0,0,0x42c80000};int v=_func_0009C590(&D_001DD1B8);_func_00044C90(v,local);_func_000B6510(8,0);return 1;}
+unsigned char _func_000FDE40(void){extern char D_001DD1B8;int find_object_by_name(...);int _func_00044C90(...);int _func_000B6510(...);int local[3]={0,0,0x42c80000};int v=find_object_by_name(&D_001DD1B8);_func_00044C90(v,local);_func_000B6510(8,0);return 1;}
 
-unsigned char _func_000FDE80(void){extern char D_001DD1B8;int _func_0009C590(...);int _func_00044C90(...);int _func_000B6510(...);int local[3];int v;*(float*)&local[0]=0.0f;*(float*)&local[1]=0.0f;*(float*)&local[2]=100.0f;v=_func_0009C590(&D_001DD1B8);_func_00044C90(v,local);_func_000B6510(8,true);return 1;}
+unsigned char _func_000FDE80(void){extern char D_001DD1B8;int find_object_by_name(...);int _func_00044C90(...);int _func_000B6510(...);int local[3];int v;*(float*)&local[0]=0.0f;*(float*)&local[1]=0.0f;*(float*)&local[2]=100.0f;v=find_object_by_name(&D_001DD1B8);_func_00044C90(v,local);_func_000B6510(8,true);return 1;}
 
 char func_000FDEC0(void) {
     int func_000B6510(...);
@@ -314,7 +314,7 @@ char func_000FDF30(void) {
     return 1;
 }
 
-unsigned char _func_000FDF40(void){extern char _D_001D7248;int _func_0009C590(void*);int _func_000688D0(int);int p=_func_0009C590(&_D_001D7248);_func_000688D0(*(int*)(p+0x2c));return 1;}
+unsigned char _func_000FDF40(void){extern char _D_001D7248;int find_object_by_name(void*);int _func_000688D0(int);int p=find_object_by_name(&_D_001D7248);_func_000688D0(*(int*)(p+0x2c));return 1;}
 
 unsigned char _func_000FDF60(void* self,int* p){extern int* func_0009CBE0(...);extern int func_00110060(...);extern int func_000B6510(...);extern int _D_001D7BE0;int** slot=(int**)(func_0009CBE0(&_D_001D7BE0)+0x110/4);int* c=(int*)*p;int value=*(int*)(*(int*)(c[0x2c/4]+0x2c));char* base=(char*)*slot;*(int*)(base+0xd90)=value;func_00110060(c[0x2c/4],base+0xd50);func_000B6510(5,0);return 1;}
 

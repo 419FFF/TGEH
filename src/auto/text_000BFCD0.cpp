@@ -51,7 +51,7 @@ void _func_000BFCD0(void)
   extern BossVec3 D_00314DE8;
   static float D_00314E50, D_00314E60;
   extern float D_001E461C, D_00314E5C, g_game_time;
-  int func_0009C590(char *);
+  int find_object_by_name(char *);
   void func_00088A50(int, float, int);
   void func_000BEC50(void);
   void func_00056D50(int, int *);
@@ -100,7 +100,7 @@ void _func_000BFCD0(void)
   __declspec(align(16)) BossMtx m2;
   __declspec(align(16)) BossMtx pm2;
 
-  object = func_0009C590(&D_001D9794);
+  object = find_object_by_name(&D_001D9794);
   s = (int *)ILD(D_00314D90, 0x110);
   if (BLD(object, 0x175))
   {
@@ -537,7 +537,7 @@ void _func_000BFCD0(void)
 
 void func_000C0A50(void)
 {
-  int func_0009C590(...);
+  int find_object_by_name(...);
   extern undefined D_001D9794;
   extern undefined4 D_00314D90;
   int func_000487A0(...);
@@ -547,7 +547,7 @@ void func_000C0A50(void)
   extern undefined4 D_00314DBC;
   int iVar1;
   
-  func_0009C590(((undefined *)&D_001D9794));
+  find_object_by_name(((undefined *)&D_001D9794));
   iVar1 = *(int *)(D_00314D90 + 0x110);
   func_000487A0(D_00307D10,*(undefined4 *)(iVar1 + 0x16c));
   func_00116FB0(iVar1);

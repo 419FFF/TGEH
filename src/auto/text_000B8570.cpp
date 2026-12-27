@@ -76,7 +76,7 @@ void func_000B8570(void)
   extern int D_0031429C;
   extern char *D_00314240;
   int func_001313C0(float);
-  int func_0009C590(char *);
+  int find_object_by_name(char *);
   void vec3_sub(float *, char *, char *);
   void vec3_rotate(float *, char *);
   void vec3_add_to(float *, char *);
@@ -118,7 +118,7 @@ void func_000B8570(void)
         if (!D_003142E8 && D_003142EC > D_001D27EC)
         {
           D_003142E8 = 1;
-          obj = func_0009C590(&D_001D8FD4);
+          obj = find_object_by_name(&D_001D8FD4);
           vec3_sub(vec, ent + 0xd0, ent + 0x80);
           vec3_rotate(vec, ent + 0x10);
           vec3_add_to(vec, ent + 0x40);
@@ -142,9 +142,9 @@ void func_000B8570(void)
           p[-10] = 1;
           p[-5] = 1;
           p[0] = 1;
-          obj = func_0009C590(&D_001D8FB8);
+          obj = find_object_by_name(&D_001D8FB8);
           func_000F9C00(obj, &D_001D8F58);
-          obj = func_0009C590(&D_001D8FD4);
+          obj = find_object_by_name(&D_001D8FD4);
           func_000F9C00(obj, &D_001D8F58);
           D_003142E8 = 0;
           func_0001B520(p[-1], 0xff, 1);
@@ -161,7 +161,7 @@ void func_000B8570(void)
   if (reset)
   {
     D_003142EC = 0.0f;
-    obj = func_0009C590(&D_001D8FD4);
+    obj = find_object_by_name(&D_001D8FD4);
     func_000F9C00(obj, &D_001D8F58);
     D_003142E8 = 0;
   }

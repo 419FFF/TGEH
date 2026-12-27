@@ -24,7 +24,7 @@ void func_000E12E0(void)
 {
   extern unsigned char D_0031151C;
   extern char D_001DBB60;
-  int func_0009C590(...);
+  int find_object_by_name(...);
   int func_00044C90(...);
   int func_000A4010(...);
   int func_0005F310(...);
@@ -35,7 +35,7 @@ void func_000E12E0(void)
   local[0] = 0;
   local[1] = 0;
   local[2] = 0x42c80000;
-  v = func_0009C590(&D_001DBB60);
+  v = find_object_by_name(&D_001DBB60);
   func_00044C90(v, local);
   func_000A4010(b);
   func_0005F310(0);

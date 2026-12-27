@@ -94,7 +94,7 @@ void func_000CCDA0(void) {
 #pragma optimize("y", on)
 void func_000CCDB0()
 {
- int func_0009C590(...),func_0012F120(...),func_001105E0(...),func_00110000(...),func_000CB7B0(...),func_000CC190(...),func_000CAC40(...),func_000CAB50(...),func_000CB540(...);
+ int find_object_by_name(...),func_0012F120(...),func_001105E0(...),func_00110000(...),func_000CB7B0(...),func_000CC190(...),func_000CAC40(...),func_000CAB50(...),func_000CB540(...);
  float* object_get_property(int,void*,int);
  void func_00116130(int,float);
  extern char D_001DAB0C,D_001DAAF8;extern unsigned char D_001DAA94;
@@ -104,7 +104,7 @@ void func_000CCDB0()
  extern int D_001E4AC0,D_001E4ADC,D_001E4AC4,D_001E4AE0,D_001E4AC8,D_001E4AE4,D_001E4ACC,D_001E4AE8,D_001E4AD0,D_001E4AEC,D_001E4AD4,D_001E4AF0,D_001E4AD8,D_001E4AF4,D_001E4A88,D_001E4AA4,D_001E4A8C,D_001E4AA8,D_001E4A90,D_001E4AAC,D_001E4A94,D_001E4AB0,D_001E4A98,D_001E4AB4,D_001E4A9C,D_001E4AB8,D_001E4AA0,D_001E4ABC;
  __declspec(align(16)) int matrix[16];
  memset(&D_00318D10,0,0x1d60);
- D_00318D10=func_0009C590(&D_001DAB0C);D_00318D14=func_0009C590(&D_001DAAF8);
+ D_00318D10=find_object_by_name(&D_001DAB0C);D_00318D14=find_object_by_name(&D_001DAAF8);
  D_0031AA08=0;D_0031AC68=1.0f;D_001E4A3C=4;D_0031AC58=1.0f;D_0031A950=1;
  D_0031765C=0;D_00317644=0;
  func_0012F120(matrix);func_001105E0(*(int*)(D_00318D10+44),matrix,1);func_00110000(*(int*)(D_00318D10+44));

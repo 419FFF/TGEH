@@ -137,7 +137,7 @@ unsigned char func_000FBAB0(int a, int *p, int c)
 {
   extern unsigned short D_001D73E4;
   extern int D_00308158;
-  int func_0013E600(...), func_0009C590(...), func_00110300(...), func_00100270(...);
+  int func_0013E600(...), find_object_by_name(...), func_00110300(...), func_00100270(...);
   int* func_000F9280(...);
   char buf[128];
   int vals[3];
@@ -163,7 +163,7 @@ unsigned char func_000FBAB0(int a, int *p, int c)
   } while (cur != 0);
   if (q != buf) {
     q[-1] = 0;
-    r = func_0009C590(buf);
+    r = find_object_by_name(buf);
   } else {
     r = D_00308158;
   }

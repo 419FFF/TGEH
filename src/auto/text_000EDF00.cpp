@@ -586,7 +586,7 @@ void scene_init(void)
   extern char D_001D581C, D_001D5814, D_001D68E4;
   extern char D_001DCB78, D_001DCB70, D_001DCB68, D_001DCB60, D_001DCB58, D_001DCB50, D_001DCB40, D_001DCB30, D_001DCB20;
   extern char D_001D5694, D_001DCB08, D_001DCAF0;
-  int func_0009C590(void *);
+  int find_object_by_name(void *);
   void func_0009D3E0(int);
   int func_001229B0(void *);
   void func_00063F30(int, float, float);
@@ -606,14 +606,14 @@ void scene_init(void)
   D_003246E0 = 0.0f;
   D_00324610 = -0.1f;
   D_00324650 = 0;
-  D_00324638 = func_0009C590(&D_001DCBD4);
-  slots[0] = func_0009C590(&D_001DCBC8);
-  D_00324624 = func_0009C590(&D_001DCBBC);
-  D_00324628 = func_0009C590(&D_001DCBB0);
-  D_0032462C = func_0009C590(&D_001DCBA4);
-  D_00324630 = func_0009C590(&D_001DCB98);
-  D_00324634 = func_0009C590(&D_001DCB8C);
-  D_0032463C = func_0009C590(&D_001DCB80);
+  D_00324638 = find_object_by_name(&D_001DCBD4);
+  slots[0] = find_object_by_name(&D_001DCBC8);
+  D_00324624 = find_object_by_name(&D_001DCBBC);
+  D_00324628 = find_object_by_name(&D_001DCBB0);
+  D_0032462C = find_object_by_name(&D_001DCBA4);
+  D_00324630 = find_object_by_name(&D_001DCB98);
+  D_00324634 = find_object_by_name(&D_001DCB8C);
+  D_0032463C = find_object_by_name(&D_001DCB80);
   for (i = 0; i < 8; i++)
     func_0009D3E0(slots[i]);
   D_003246F0 = func_001229B0(&D_001D581C);

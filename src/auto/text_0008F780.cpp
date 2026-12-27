@@ -10,14 +10,14 @@ struct Burst { V3 pos[25]; V3 vel[25]; int life; int handle; };
 
 void func_0008F780(void)
 {
-  int func_0009C590(...);
+  int find_object_by_name(...);
   extern undefined D_00302DB0;
   int func_00124BE0(...);
   extern undefined4 D_001E3FBC;
   int func_00124700(...);
   int iVar1;
   
-  iVar1 = func_0009C590(((undefined *)&D_00302DB0));
+  iVar1 = find_object_by_name(((undefined *)&D_00302DB0));
   if ((iVar1 != 0) && (*(int *)(iVar1 + 0x60) != 0)) {
     func_00124BE0(*(int *)(iVar1 + 0x60),D_001E3FBC);
   }

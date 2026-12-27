@@ -22,7 +22,7 @@ void func_000B7190(void)
   extern float D_00314120;
   extern CameraMatrix D_002EEDC0;
   int func_00110060(...);
-  int func_0009C590(...);
+  int find_object_by_name(...);
   float func_00131610(float, float);
   float func_00131230(float);
   float func_00131250(float);
@@ -36,7 +36,7 @@ void func_000B7190(void)
   int object;
 
   func_00110060(*(int *)(g_player + 0x2c), &player);
-  object = func_0009C590(&D_001D8EB8);
+  object = find_object_by_name(&D_001D8EB8);
   func_00110060(*(int *)(object + 0x2c), &target);
   eye.x = target.m[12];
   eye.y = D_001E4750 + target.m[13];
@@ -81,7 +81,7 @@ void func_000B7340(void)
   extern char D_001D8EB8, D_001D8EC8;
   extern float D_001D27FC, D_001D3418, D_001D2868, D_001D42A0, D_001D27F8;
   int func_0012F120(...);
-  int func_0009C590(...);
+  int find_object_by_name(...);
   int func_00110060(...);
   int func_0013E469(...);
   int func_0009CBE0(...);
@@ -99,7 +99,7 @@ void func_000B7340(void)
   float fVar1, ang, h;
   iVar4 = D_00314240;
   func_0012F120(m1);
-  func_00110060(*(int *)(func_0009C590(&D_001D8EB8) + 0x2c), m2);
+  func_00110060(*(int *)(find_object_by_name(&D_001D8EB8) + 0x2c), m2);
   i = 0;
   puVar5 = (int *)(iVar4 + 0x1b34);
   do {

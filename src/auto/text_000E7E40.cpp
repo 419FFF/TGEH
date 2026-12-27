@@ -161,14 +161,14 @@ void func_000E8320(void)
 {
   int func_000687F0(...);
   int func_000A2780(...);
-  int func_0009C590(...);
+  int find_object_by_name(...);
   extern undefined D_001DC524;
   int func_0009D3E0(...);
   undefined4 uVar1;
   
   func_000687F0();
   func_000A2780(0x34,0,0);
-  uVar1 = func_0009C590(((undefined *)&D_001DC524));
+  uVar1 = find_object_by_name(((undefined *)&D_001DC524));
   func_0009D3E0(uVar1);
   return;
 }
@@ -199,7 +199,7 @@ undefined4 func_000E8390(void)
 
 void func_000E83C0(void) {
  void func_00110060(int,void *); int func_00115100(int,void *);void func_00115170(int,int,void *);
- void func_0012F250(void *,void *,void *);int func_0009C590(void *);
+ void func_0012F250(void *,void *,void *);int find_object_by_name(void *);
  float func_00131610(float,float);float func_00131220(float);float func_00131230(float);float func_00131250(float);
  void func_00130620(void *,void *,void *,int);
  float dx,dz,angle,dist,sine;
@@ -209,9 +209,9 @@ void func_000E83C0(void) {
  int id=func_00115100(*(int *)(g_player+0x98),&D_001D5450);
  func_00115170(*(int *)(g_player+0x98),id,&bone);
  func_0012F250(&joint,&bone,&out);
- int h=func_0009C590(&D_001D5448);
+ int h=find_object_by_name(&D_001D5448);
  func_00110060(*(int *)(h+0x2c),&first);
- h=func_0009C590(&D_001DC53C);
+ h=find_object_by_name(&D_001DC53C);
  func_00110060(*(int *)(h+0x2c),&second);
  dx=(float)((float *)joint.a)[12]-((float *)first.a)[12];
  dz=(float)((float *)joint.a)[14]-((float *)first.a)[14];
@@ -291,7 +291,7 @@ void func_000E8780(void)
   int func_00102E80(...);
   extern unsigned char D_0031151C;
   extern char D_001DC55C, D_001DC548;
-  int func_0009C590(...);
+  int find_object_by_name(...);
   int func_00044C90(...);
   int func_000E8630(...);
   int func_000A4010(...);
@@ -303,7 +303,7 @@ void func_000E8780(void)
   local[0] = 0.0f;
   local[1] = 0.0f;
   local[2] = 100.0f;
-  v = func_0009C590(&D_001DC548);
+  v = find_object_by_name(&D_001DC548);
   func_00044C90(v, local);
   func_000E8630();
   func_000A4010(b);
@@ -320,7 +320,7 @@ void func_000E87E0(void)
     extern struct Mat16 D_00323B10;
     extern int D_00323B68[];
     extern char D_00323E48, D_00323E49, D_00323E41;
-    int func_0009C590(...), func_00131990(...), func_000A1BB0(...), func_0013E469(...), func_0009CBE0(...);
+    int find_object_by_name(...), func_00131990(...), func_000A1BB0(...), func_0013E469(...), func_0009CBE0(...);
     int func_001105E0(...), func_00110060(...), func_0009D3E0(...), func_00103210(...), func_00110330(...);
     int func_00110420(...), func_00110480(...), func_0009D280(...), func_000687C0(...), func_000A0690(...);
     int func_0005CCC0(...), func_000E83C0(...);
@@ -331,7 +331,7 @@ void func_000E87E0(void)
     Game *game = (Game *)&D_003234E0;
     Slot *slots;
 
-    D_003234E4 = func_0009C590(&D_001D5448);
+    D_003234E4 = find_object_by_name(&D_001D5448);
     func_00131990(&D_001DC5A4);
     D_003234EC = func_000A1BB0(D_003234E4, &D_001DC59C);
     func_00131990(&D_001D29C7);
@@ -358,7 +358,7 @@ void func_000E87E0(void)
     *(float *)&D_00323AF4 = -200.0f;
     obj = func_0009CBE0(&D_001DC460);
     func_00110060(*(int *)(obj + 0x2c), m);
-    D_00323B04 = func_0009C590(&D_001DC450);
+    D_00323B04 = find_object_by_name(&D_001DC450);
     func_001105E0(*(int *)(D_00323B04 + 0x2c), &D_00323B10, 0);
     D_003234E0 = 0;
     D_003234E8 = 0;
@@ -387,12 +387,12 @@ void func_000E87E0(void)
     } while (--n);
     if (**(int **)(D_00313B60 + 0x2c) != 0)
         func_00110420(**(int **)(D_00313B60 + 0x2c), D_00313B60);
-    int node = **(int **)(*(int *)(func_0009C590(&D_001D5448) + 0x2c) + 0x2c);
+    int node = **(int **)(*(int *)(find_object_by_name(&D_001D5448) + 0x2c) + 0x2c);
     func_00110480(node, D_00313B60, 8);
     func_0005CCC0(0x14);
     func_000E83C0();
     D_00323E49 = 0;
-    func_0009D280(func_0009C590(&D_001DC524));
+    func_0009D280(find_object_by_name(&D_001DC524));
     func_000687C0(&D_001D9CF8);
     func_000A0690(1);
 }

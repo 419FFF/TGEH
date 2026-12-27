@@ -23,7 +23,7 @@ struct Samples_000DA370 { float samples[16]; char idx; };
 extern void _func_000DA570(void);
 extern int _D_001D8018;
 extern int _D_0031E510;
-extern int func_0009C590(int);
+extern int find_object_by_name(int);
 extern void func_0009D280(int);
 extern void func_0009D780(int);
 extern void func_0009D8D0(int);
@@ -39,7 +39,7 @@ void func_000DA800(void)
   extern M_000DA570 D_0031B870;
   static char D_0031E6B0, D_0031E6B1, D_0031E6B2;
   extern unsigned short D_0031151E;
-  int func_0009C590(const char *);
+  int find_object_by_name(const char *);
   int func_0009CBE0(const char *);
   void func_0009D280(int);
   void func_0009D780(int);
@@ -71,19 +71,19 @@ void func_000DA800(void)
   void _func_000DA570(void);
 
   D_0031E510 = 0;
-  func_0009D280(func_0009C590("patbglassroom"));
-  func_0009D780(func_0009C590("patbglassroom"));
-  func_0009D8D0(func_0009C590("patbglassroom"));
-  func_0009D9E0(func_0009C590("patbglassroom"));
+  func_0009D280(find_object_by_name("patbglassroom"));
+  func_0009D780(find_object_by_name("patbglassroom"));
+  func_0009D8D0(find_object_by_name("patbglassroom"));
+  func_0009D9E0(find_object_by_name("patbglassroom"));
 
   char *game = func_00116A90(0xc70, 1, 1);
   D_0031E514 = game;
   char *scene = game + 0x10;
-  *(int *)scene = func_0009C590("PatBGlassRoom");
+  *(int *)scene = find_object_by_name("PatBGlassRoom");
   func_000D52C0(scene, "lev3miniscene", scene);
 
   char *wheel = game + 0xa0;
-  *(int *)wheel = func_0009C590("PatBGlassRoom.mousewheel");
+  *(int *)wheel = find_object_by_name("PatBGlassRoom.mousewheel");
   func_000D52C0(wheel, "lev3miniwheel", wheel);
   for (unsigned int i = 0; i < 5; i++) {
     char name[256];
@@ -92,23 +92,23 @@ void func_000DA800(void)
   }
 
   char *grinders = game + 0x400;
-  *(int *)grinders = func_0009C590("PatBGlassRoom.grinders");
+  *(int *)grinders = find_object_by_name("PatBGlassRoom.grinders");
   func_000D52C0(grinders, "lev3minigrind01", grinders);
   func_000D52C0(grinders, "lev3minigrind02", game + 0x540);
   func_000D52C0(grinders, "lev3minigrindpost", game + 0x4b0);
   *(int *)(game + 0x4a0) = 0;
 
   char *marble = game + 0x6c0;
-  *(int *)marble = func_0009C590("PatBGlassRoom.marble");
+  *(int *)marble = find_object_by_name("PatBGlassRoom.marble");
   func_000D52C0(marble, "lev3minimarble", marble);
   *(game + 0x774) = 0;
 
   char *lens = game + 0x790;
-  *(int *)lens = func_0009C590("PatBGlassRoom.lens");
+  *(int *)lens = find_object_by_name("PatBGlassRoom.lens");
   func_000D52C0(lens, "lev3minilens", lens);
 
   char *bomb = game + 0x5f0;
-  *(int *)bomb = func_0009C590("PatBGlassRoom.bomb");
+  *(int *)bomb = find_object_by_name("PatBGlassRoom.bomb");
   func_000D52C0(bomb, "bomb", bomb);
   *(int *)(game + 0x5f4) = *(int *)(*(int *)(game + 0x5f0) + 0x2c);
   *(game + 0x6a4) = 1;
@@ -118,7 +118,7 @@ void func_000DA800(void)
   *(int *)(game + 0xc20) = func_00110300(*(int *)(*(int *)(game + 0x5f0) + 0x2c), "glowred", 0x18);
 
   char *sun = game + 0x840;
-  *(int *)sun = func_0009C590("PatBGlassRoom.suneclipse");
+  *(int *)sun = find_object_by_name("PatBGlassRoom.suneclipse");
   func_000D52C0(sun, "lev3minisun", sun);
   if (!D_0031E6B1) {
     float *matrix = (float *)(game + 0x850);

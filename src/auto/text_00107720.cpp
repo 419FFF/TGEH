@@ -60,7 +60,7 @@ void func_00107720(void)
   extern int D_00325150, D_00325184, D_00325188, D_003251AC, D_003251D4, D_00325200;
   extern char D_001D28FC[], D_001D734C[];
   int func_00116A90(...);
-  int func_0009C590(...);
+  int find_object_by_name(...);
   int func_0009CAA0(...);
   int func_0009CC90(...);
   int object_get_property(...);
@@ -91,7 +91,7 @@ void func_00107720(void)
           strcat(name, def->name);
         }
         D_00325218[D_00325160]->unk_0x00 = 1;
-        D_00325218[D_00325160]->name = func_0009C590(name);
+        D_00325218[D_00325160]->name = find_object_by_name(name);
         D_00325218[D_00325160]->group = D_0030C630[i];
         D_00325218[D_00325160]->unk_0x10 = func_0009CAA0(D_0030C630[i], def->unk_0x0C);
         D_00325218[D_00325160]->type = def->type;
@@ -104,7 +104,7 @@ void func_00107720(void)
             D_00325218[D_00325160]->type == D_00325150 || D_00325218[D_00325160]->type == D_00325184 ||
             D_00325218[D_00325160]->type == D_00325188 || D_00325218[D_00325160]->type == D_003251AC) {
           if (*def->name)
-            D_00325218[D_00325160]->name = func_0009C590(def->name);
+            D_00325218[D_00325160]->name = find_object_by_name(def->name);
           if (*def->valueName) {
             D_00325218[D_00325160]->value = func_0009CC90(D_0030C630[i], def->valueName);
             D_00325218[D_00325160]->unk_0x18 = func_001074C0(D_00325218[D_00325160]->name, D_00325218[D_00325160]);
@@ -115,9 +115,9 @@ void func_00107720(void)
           D_00325218[D_00325160]->value = object_get_property(D_00325218[D_00325160]->name, D_001D28FC, 0);
         }
         if (D_00325218[D_00325160]->type == D_00325200 || D_00325218[D_00325160]->type == D_00325150) {
-          D_00325218[D_00325160]->name = func_0009C590(D_001D734C);
+          D_00325218[D_00325160]->name = find_object_by_name(D_001D734C);
           if (*def->name)
-            D_00325218[D_00325160]->target = func_0009C590(def->name);
+            D_00325218[D_00325160]->target = find_object_by_name(def->name);
           else
             D_00325218[D_00325160]->target = 0;
           if (D_00325218[D_00325160]->target == D_00325218[D_00325160]->name)

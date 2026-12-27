@@ -88,7 +88,7 @@ extern "C" int D_00324BCC;
 extern "C" int D_00308158;
 extern "C" int func_00128C50(int);
 extern "C" int func_0013F2E9(int, int);
-extern "C" int func_0009C590(const char *);
+extern "C" int find_object_by_name(const char *);
 extern "C" int sound_find(int, int);
 int sound_find(int key, int value)
 {
@@ -117,7 +117,7 @@ int func_00103210(char *path)
     for (i = strlen(path) - 1; i > 0; i--) {
         if (path[i] == '.') {
             local[i] = 0;
-            found = func_0009C590(local);
+            found = find_object_by_name(local);
             if (!found)
                 return 0;
             return sound_find(found, (int)(path + i + 1));
@@ -140,7 +140,7 @@ extern int D_00324BCC;
 int _func_000F8F40(...);
 int _func_00128C50(int);
 int _func_0013F2E9(int, int);
-int _func_0009C590(char *);
+int find_object_by_name(char *);
 int _func_000F8F40(int);
 int _func_00103320(int p) { int x=*(int*)((char*)p+0x7c); if(x==D_00308158)return *(int*)((char*)p+0x84); return _func_000F8F40(*(int*)(x+0x2c)); }
 

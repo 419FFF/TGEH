@@ -190,7 +190,7 @@ void func_000DA6A0(void)
 
 extern int _D_001D8018;
 extern int _D_0031E510;
-extern int func_0009C590(int);
+extern int find_object_by_name(int);
 extern void func_0009D280(int);
 extern void func_0009D780(int);
 extern void func_0009D8D0(int);

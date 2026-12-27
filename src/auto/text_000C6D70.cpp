@@ -428,7 +428,7 @@ void draw_arc_strip(float *from, float *to, float r_from, float r_to, int segmen
 
 void func_000C7D20(void)
 {
-  int func_0009C590(...);
+  int find_object_by_name(...);
   extern undefined D_001D7918;
   int func_00110330(...);
   extern undefined4 D_00316050;
@@ -438,7 +438,7 @@ void func_000C7D20(void)
   extern undefined D_001D97BC;
   extern undefined D_00316098;
 
-  func_00110330(*(undefined4 *)(func_0009C590(&D_001D7918) + 0x2c), 0);
+  func_00110330(*(undefined4 *)(find_object_by_name(&D_001D7918) + 0x2c), 0);
   D_00316050 = func_0011BF40(((undefined *)&D_001D9C38),0);
   D_0031609C = func_0011BF40(((undefined *)&D_001D97BC),0);
   D_00316098 = 0;

@@ -171,7 +171,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
   int func_0012F2E0(...);
   int vec3_rotate(...);
   int func_00068DA0(...);
-  int func_0009C590(...);
+  int find_object_by_name(...);
   int func_00110060(...);
   int func_0012F120(...);
   int vec3_sub(...);
@@ -216,8 +216,8 @@ void slot_update_state(int actor, int param_2, int slot_index)
     if (D_003234E0 == 6) {
       v0 = D_00323E4C;
     } else {
-      func_00110060(*(int *)(func_0009C590(D_001DC4C8) + 0x2c), &m2);
-      func_00110060(*(int *)(func_0009C590(D_001DC4BC) + 0x2c), &m3);
+      func_00110060(*(int *)(find_object_by_name(D_001DC4C8) + 0x2c), &m2);
+      func_00110060(*(int *)(find_object_by_name(D_001DC4BC) + 0x2c), &m3);
       v0.x = (m3.row[3].x - m2.row[3].x) * s->f + m2.row[3].x;
       v0.y = (m3.row[3].y - m2.row[3].y) * s->f + m2.row[3].y;
       v0.z = (m3.row[3].z - m2.row[3].z) * s->f + m2.row[3].z;

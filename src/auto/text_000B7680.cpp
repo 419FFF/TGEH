@@ -20,7 +20,7 @@ void func_000B7680(void)
   float func_00131210(...);
   void func_000400C0(...);
   extern unsigned char D_0031151C;
-  int func_0009C590(...);
+  int find_object_by_name(...);
   extern char D_001D8F20;
   int func_00044C90(...);
   int func_000A4010(...);
@@ -58,7 +58,7 @@ void func_000B7680(void)
       v[0] = 0.0f;
       v[1] = 0.0f;
       v[2] = 0.0f;
-      r = func_0009C590(&D_001D8F20);
+      r = find_object_by_name(&D_001D8F20);
       func_00044C90(r, v);
       func_000A4010(n - 1);
       if (D_003142E4 == 1 || D_003142E4 == 4 || D_003142E4 == 7) {

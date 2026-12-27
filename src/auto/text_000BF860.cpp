@@ -31,7 +31,7 @@ void _func_000BF860(int *param_1)
   int func_00103210(char *);
   void func_00103990(int, int);
   void func_000BE0C0(void);
-  int func_0009C590(...);
+  int find_object_by_name(...);
   void func_0012FE20(void *, int, float, int);
   void func_0012F910(void *, float);
   void func_000BDF50(void *, void *);
@@ -92,7 +92,7 @@ void _func_000BF860(int *param_1)
   if (D_00314E65 != 0) {
     Vec3 a;
     float f;
-    int obj = func_0009C590(&D_001D9794);
+    int obj = find_object_by_name(&D_001D9794);
     func_00110060(*(int *)(obj + 0x2c), &D_00314D00);
     func_00110060(*(int *)(D_00307DF8 + 0x2c), &D_00314D50);
     f = func_00131760() * 6.2831855f;

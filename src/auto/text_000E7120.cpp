@@ -29,7 +29,7 @@ void func_000E7120(void)
   extern unsigned int D_00323AF4;
   extern float D_00323AE4, D_00323AF8;
   int func_0013E469(...); int func_0009CBE0(...); int func_00110060(...);
-  int func_0009D3E0(...); int func_00110330(...); int func_0009C590(...); int func_000E7E40(...);
+  int func_0009D3E0(...); int func_00110330(...); int find_object_by_name(...); int func_000E7E40(...);
   __declspec(align(16)) float m[16];
   char buf[256];
   int obj, i;
@@ -61,7 +61,7 @@ void func_000E7120(void)
   func_00110060(*(int *)(obj + 0x2c), m);
   D_00323AF8 = D_00323AE4 - m[13];
   func_00110330(*(int *)(obj + 0x2c), 0);
-  D_00323B04 = func_0009C590(&D_001DC450);
+  D_00323B04 = find_object_by_name(&D_001DC450);
   func_00110060(*(int *)(D_00323B04 + 0x2c), &D_00323B10);
   target = game->targets;
   do {
@@ -90,7 +90,7 @@ void func_000E7300(void)
   extern int D_00323AA0, D_00323AA4, D_00323AA8, D_00323AF0, D_00323B04, D_003234E0, D_003234E8, D_00323B50, D_003234F0, D_00323E44;
   extern unsigned int D_00323AF4;
   int func_0013E469(...); int func_0009CBE0(...); int func_001105E0(...); int func_00110060(...);
-  int func_0009D3E0(...); int func_00110330(...); int func_0009C590(...);
+  int func_0009D3E0(...); int func_00110330(...); int find_object_by_name(...);
   __declspec(align(16)) float m[16];
   char buf[256];
   int obj, i, cnt;
@@ -118,7 +118,7 @@ void func_000E7300(void)
   *(float *)&D_00323AF4 = -200.0f;
   obj = func_0009CBE0(&D_001DC460);
   func_00110060(*(int *)(obj + 0x2c), m);
-  D_00323B04 = func_0009C590(&D_001DC450);
+  D_00323B04 = find_object_by_name(&D_001DC450);
   func_001105E0(*(int *)(D_00323B04 + 0x2c), &D_00323B10, 0);
   D_003234E0 = 0;
   D_003234E8 = 0;

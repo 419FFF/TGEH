@@ -359,7 +359,7 @@ void func_000C9AE0(void)
 void func_000CA850(void)
 {
   int func_0013E469(char *, char *, ...);
-  int func_0009C590(char *);
+  int find_object_by_name(char *);
   int func_00110330(int, int);
   int func_00110300(int, char *, int);
   float *object_get_property(int, char *, int);
@@ -380,7 +380,7 @@ void func_000CA850(void)
     {
       int p;
       func_0013E469(buf, &D_001DA93C, i, j + 1);
-      p = func_0009C590(buf);
+      p = find_object_by_name(buf);
       func_00110330(*((int *) (p + 0x2c)), 0);
       func_00110330(func_00110300(*((int *) (p + 0x2c)), &D_001DA92C, 0), 1);
       func_00110330(func_00110300(*((int *) (p + 0x2c)), &D_001DA920, 0), 0);
@@ -393,7 +393,7 @@ void func_000CA850(void)
     {
       int q;
       func_0013E469(buf, &D_001DA93C, i, s + 1);
-      q = func_0009C590(buf);
+      q = find_object_by_name(buf);
       func_00110330(*((int *) (q + 0x2c)), 1);
     }
     i++;

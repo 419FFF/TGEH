@@ -170,7 +170,7 @@ void func_000EB340(void)
   extern int D_00324564;
   extern int D_00324504;
   extern List_000EB340 *D_0032417C;
-  int func_0009C590(...);
+  int find_object_by_name(...);
   void func_00110060(int, void *);
   void func_0012F120(void *);
   void func_001105E0(int, void *, int);
@@ -187,7 +187,7 @@ void func_000EB340(void)
   __declspec(align(16)) char buf[0x970];
   unsigned int i;
 
-  int obj = func_0009C590(&D_001DC750);
+  int obj = find_object_by_name(&D_001DC750);
   func_00110060(*(int *)(obj + 0x2c), &matA);
   func_0012F120(&matB);
   matB.pos = matA.pos;

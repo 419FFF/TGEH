@@ -4,7 +4,7 @@
 struct S_9D1A0_flags { unsigned char b0 : 1, b1 : 1, b2 : 1; };
 
 extern char D_0030C178[];
-int _func_0009C590(char *name)
+int find_object_by_name(char *name)
 {
   extern int g_player;
   extern unsigned int D_003104B4;
@@ -65,14 +65,14 @@ int func_0009C6A0(int p, char *name)
 
 char *object_get_property(int p, int q)
 {
-  int func_0009C510(...), func_0009C590(...), stricmp_ci(...);
+  int func_0009C510(...), find_object_by_name(...), stricmp_ci(...);
   char x[512];
   int *s;
   int n;
   unsigned int i;
   int off;
   func_0009C510(q, x, x + 256);
-  if (!p) p = func_0009C590(x);
+  if (!p) p = find_object_by_name(x);
   s = *(int **)(p + 0x1c);
   n = 0;
   i = 0;

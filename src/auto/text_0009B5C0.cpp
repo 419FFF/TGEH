@@ -76,7 +76,7 @@ void func_0009B5C0(int param_1)
   int func_0009EEA0(...);
   int func_00101810(...);
   int func_00080BE0(...);
-  int func_0009C590(...);
+  int find_object_by_name(...);
   int func_00064EB0(...);
   int func_000F4760(...);
   int func_000F5F70(...);
@@ -226,16 +226,16 @@ void func_0009B5C0(int param_1)
   func_00101810();
   func_000AF470(D_001D7364);
   func_00080BE0();
-  func_00064EB0(func_0009C590(D_001D7354));
+  func_00064EB0(find_object_by_name(D_001D7354));
   D_00307CC4 = 0;
   func_000F4760();
   func_000F5F70();
   scene_init();
   func_00107720();
   D_00307DF8 = 0;
-  D_003080B0 = func_0009C590(D_001D734C);
-  D_00307D00 = func_0009C590(D_001D42F0);
-  D_00307CFC = func_0009C590(D_001D7348);
+  D_003080B0 = find_object_by_name(D_001D734C);
+  D_00307D00 = find_object_by_name(D_001D42F0);
+  D_00307CFC = find_object_by_name(D_001D7348);
   func_00110060(((Node *)D_003080B0)->node, &matrix);
   func_001105E0(((Node *)D_00307D00)->node, &matrix, 0);
   func_00110000(((Node *)D_00307D00)->node);
@@ -276,31 +276,31 @@ void func_0009B5C0(int param_1)
   func_0009F1C0();
   switch (D_00313B54) {
   case 3:
-    D_00308098 = func_0009C590(D_001D7318);
+    D_00308098 = find_object_by_name(D_001D7318);
     func_000A86D0();
     break;
   case 4:
-    D_00308098 = func_0009C590(D_001D7304);
+    D_00308098 = find_object_by_name(D_001D7304);
     func_000A92B0();
     break;
   case 5:
-    D_00308098 = func_0009C590(D_001D7318);
+    D_00308098 = find_object_by_name(D_001D7318);
     func_000A9660();
     break;
   case 6:
-    D_00308098 = func_0009C590(D_001D72F0);
+    D_00308098 = find_object_by_name(D_001D72F0);
     func_000AAFC0();
     break;
   case 7:
-    D_00308098 = func_0009C590(D_001D72F0);
+    D_00308098 = find_object_by_name(D_001D72F0);
     func_000AB6E0();
     break;
   case 8:
-    D_00308098 = func_0009C590(D_001D72F0);
+    D_00308098 = find_object_by_name(D_001D72F0);
     func_000AC230();
     break;
   case 9:
-    D_00308098 = func_0009C590(D_001D72F0);
+    D_00308098 = find_object_by_name(D_001D72F0);
     break;
   }
   func_001100A0(((Node *)D_00308098)->node, &value);

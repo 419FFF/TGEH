@@ -16,7 +16,7 @@ extern "C" double fabs(double);
 
 void func_000BFB40(char param_1)
 {
-  int func_0009C590(...);
+  int find_object_by_name(...);
   extern char D_001D9794;
   int func_00110060(...);
   int vec3_sub(...);
@@ -37,7 +37,7 @@ void func_000BFB40(char param_1)
   unsigned int b[3];
   double d, e;
 
-  func_0009C590(&D_001D9794);
+  find_object_by_name(&D_001D9794);
   puVar1 = *(unsigned int **)(D_00314D90 + 0x110);
   func_00110060(*(int *)(D_00314D90 + 0x2c), m1);
   func_00110060(*(int *)(g_player + 0x2c), m2);

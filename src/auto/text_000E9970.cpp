@@ -8,11 +8,11 @@ struct Mover { int obj; int state; float timer; float vx; float vy; int anim; };
 /* The inlined body of func_000BC990: put obj where the named object is. */
 static __forceinline void copy_transform(int obj, char *name)
 {
-  int func_0009C590(char *);
+  int find_object_by_name(char *);
   void func_00110060(int, float *);
   void func_001105E0(int, float *, int);
   __declspec(align(16)) float m[16];
-  int source = *(int *)(func_0009C590(name) + 0x2c);
+  int source = *(int *)(find_object_by_name(name) + 0x2c);
   func_00110060(source, m);
   func_001105E0(*(int *)(obj + 0x2c), m, 1);
 }
@@ -161,7 +161,7 @@ void func_000E9D90(void)
   extern int D_00323E84, D_00323E88, D_00323E8C, D_00323E9C, D_00323EAC, D_00323EB0, D_00323EBC, D_00323EC0;
   extern int D_00313AF8, D_00307D08;
   extern char D_0000FFFF, D_001DC6BC, D_001DC6C8, D_001DC6D4, D_002EEE00;
-  int func_0009C590(char *);
+  int find_object_by_name(char *);
   void func_00110060(int, float *);
   void func_000A1D10(int, int, int, int, float, int);
   float func_000A1EE0(int);
@@ -202,7 +202,7 @@ void func_000E9D90(void)
       D_00323EB0 = 0;
       func_000BC990(D_00323E88, &D_001DC6C8);
       func_000BC990(D_00323EAC, &D_001DC6BC);
-      func_00110060(*(int *)(func_0009C590(&D_001DC6D4) + 0x2c), m);
+      func_00110060(*(int *)(find_object_by_name(&D_001DC6D4) + 0x2c), m);
       D_00323E6C = m[12];
       D_00323E70 = m[13];
       D_00323E74 = m[14];
@@ -215,7 +215,7 @@ void func_000E9D90(void)
     D_00323EB0 = 0;
     copy_transform(D_00323E88, &D_001DC6C8);
     copy_transform(D_00323EAC, &D_001DC6BC);
-    func_00110060(*(int *)(func_0009C590(&D_001DC6D4) + 0x2c), m);
+    func_00110060(*(int *)(find_object_by_name(&D_001DC6D4) + 0x2c), m);
     D_00323E6C = m[12];
     D_00323E70 = m[13];
     D_00323E74 = m[14];

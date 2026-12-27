@@ -63,16 +63,16 @@
 #endif
 #ifndef START
 #define START \
-    func_0009D280(func_0009C590(D_001D7918)); \
+    func_0009D280(find_object_by_name(D_001D7918)); \
     Vec3 pos; \
     pos.x = 0.0f; \
     pos.y = 0.0f; \
     pos.z = 100.0f; \
-    func_00044C90(func_0009C590(D_001DA674), &pos);
+    func_00044C90(find_object_by_name(D_001DA674), &pos);
 #endif
 #ifndef ENDING
 #define ENDING \
-    Obj *sky = func_0009C590(D_001D57EC); \
+    Obj *sky = find_object_by_name(D_001D57EC); \
     Block9 block = sky->model->block; \
     D_00316018 = block.f[6]; \
     block.f[6] *= 0.1f; \
@@ -86,7 +86,7 @@
     START
     func_000A4010(D_0031151C);
     func_00091DE0();
-    D_00314F14 = func_0009C590(D_001D7918);
+    D_00314F14 = find_object_by_name(D_001D7918);
     func_00136450();
     for (unsigned int n = 0; n < D_00324AFC->count; n++) {
         if (D_00324AFC->pairs[n].count > 1)
@@ -107,8 +107,8 @@
     func_00110060(D_00314F14->model, D_00314F20);
     func_0009D3E0(D_00307DF8);
 #if !(CUT & 8)
-    D_00314FF8 = func_0009C590(D_001DA658);
-    D_00315004 = func_0009C590(D_001DA630);
+    D_00314FF8 = find_object_by_name(D_001DA658);
+    D_00315004 = find_object_by_name(D_001DA630);
     D_00316030 = func_00110300(D_00314FF8->model, D_001DA61C, 0x18);
     D_00316034 = func_00110300(D_00314FF8->model, D_001DA608, 0x18);
     D_00316038 = func_00110300(D_00314FF8->model, D_001DA5F4, 0x18);
@@ -119,11 +119,11 @@
     func_00088A50(D_00316038, 0.25f, 1);
     func_00088A50(D_00316040, 0.5f, 1);
     func_00088A50(D_00316044, 0.25f, 1);
-    D_00314FF4 = func_0009C590(D_001DA59C);
-    D_00314FFC = func_0009C590(D_001DA584);
-    D_00315000 = func_0009C590(D_001DA56C);
-    D_00315008 = func_0009C590(D_001DA554);
-    D_0031500C = func_0009C590(D_001DA53C);
+    D_00314FF4 = find_object_by_name(D_001DA59C);
+    D_00314FFC = find_object_by_name(D_001DA584);
+    D_00315000 = find_object_by_name(D_001DA56C);
+    D_00315008 = find_object_by_name(D_001DA554);
+    D_0031500C = find_object_by_name(D_001DA53C);
     D_00315010 = func_00110300(D_00314FF4->model, D_001DA528, 0);
     D_00315014 = func_00110300(D_00314FF4->model, D_001DA518, 0);
     D_00314FE4 = 0.0f;
@@ -147,22 +147,22 @@
     for (i = 0; i < 32; i++)
         D_00315D00[i].used = 0;
     func_000C48B0();
-    D_00315190[0].obj = func_0009C590(D_001DA4A0);
-    D_00315190[1].obj = func_0009C590(D_001DA484);
-    D_00315190[2].obj = func_0009C590(D_001DA468);
-    D_00315190[3].obj = func_0009C590(D_001DA44C);
-    D_00315190[4].obj = func_0009C590(D_001DA430);
-    D_00315190[5].obj = func_0009C590(D_001DA414);
-    D_00315190[6].obj = func_0009C590(D_001DA3F8);
-    D_00315190[7].obj = func_0009C590(D_001DA3DC);
-    D_00315190[8].obj = func_0009C590(D_001DA3C0);
-    D_00315190[9].obj = func_0009C590(D_001DA3A4);
-    D_00315190[10].obj = func_0009C590(D_001DA388);
-    D_00315190[11].obj = func_0009C590(D_001DA36C);
-    D_00315190[12].obj = func_0009C590(D_001DA350);
-    D_00315190[13].obj = func_0009C590(D_001DA334);
-    D_00315190[14].obj = func_0009C590(D_001DA318);
-    D_00315190[15].obj = func_0009C590(D_001DA2FC);
+    D_00315190[0].obj = find_object_by_name(D_001DA4A0);
+    D_00315190[1].obj = find_object_by_name(D_001DA484);
+    D_00315190[2].obj = find_object_by_name(D_001DA468);
+    D_00315190[3].obj = find_object_by_name(D_001DA44C);
+    D_00315190[4].obj = find_object_by_name(D_001DA430);
+    D_00315190[5].obj = find_object_by_name(D_001DA414);
+    D_00315190[6].obj = find_object_by_name(D_001DA3F8);
+    D_00315190[7].obj = find_object_by_name(D_001DA3DC);
+    D_00315190[8].obj = find_object_by_name(D_001DA3C0);
+    D_00315190[9].obj = find_object_by_name(D_001DA3A4);
+    D_00315190[10].obj = find_object_by_name(D_001DA388);
+    D_00315190[11].obj = find_object_by_name(D_001DA36C);
+    D_00315190[12].obj = find_object_by_name(D_001DA350);
+    D_00315190[13].obj = find_object_by_name(D_001DA334);
+    D_00315190[14].obj = find_object_by_name(D_001DA318);
+    D_00315190[15].obj = find_object_by_name(D_001DA2FC);
     D_00314F9C = 0.0f;
     D_00314FA0 = 0.0f;
     D_00314FA4 = 0.0f;
@@ -177,37 +177,37 @@
         D_00315190[i].flag = 0;
         func_00110330(D_00315190[i].obj->model, 0);
     }
-    D_00315450[0].obj = func_0009C590(D_001DA2E4);
-    D_00315450[1].obj = func_0009C590(D_001DA2CC);
-    D_00315450[2].obj = func_0009C590(D_001DA2B4);
-    D_00315450[3].obj = func_0009C590(D_001DA29C);
-    D_00315450[4].obj = func_0009C590(D_001DA284);
-    D_00315450[5].obj = func_0009C590(D_001DA26C);
-    D_00315450[6].obj = func_0009C590(D_001DA254);
-    D_00315450[7].obj = func_0009C590(D_001DA23C);
-    D_00315450[8].obj = func_0009C590(D_001DA224);
-    D_00315450[9].obj = func_0009C590(D_001DA20C);
-    D_00315450[10].obj = func_0009C590(D_001DA1F4);
-    D_00315450[11].obj = func_0009C590(D_001DA1DC);
-    D_00315450[12].obj = func_0009C590(D_001DA1C4);
-    D_00315450[13].obj = func_0009C590(D_001DA1AC);
-    D_00315450[14].obj = func_0009C590(D_001DA194);
-    D_00315450[15].obj = func_0009C590(D_001DA17C);
+    D_00315450[0].obj = find_object_by_name(D_001DA2E4);
+    D_00315450[1].obj = find_object_by_name(D_001DA2CC);
+    D_00315450[2].obj = find_object_by_name(D_001DA2B4);
+    D_00315450[3].obj = find_object_by_name(D_001DA29C);
+    D_00315450[4].obj = find_object_by_name(D_001DA284);
+    D_00315450[5].obj = find_object_by_name(D_001DA26C);
+    D_00315450[6].obj = find_object_by_name(D_001DA254);
+    D_00315450[7].obj = find_object_by_name(D_001DA23C);
+    D_00315450[8].obj = find_object_by_name(D_001DA224);
+    D_00315450[9].obj = find_object_by_name(D_001DA20C);
+    D_00315450[10].obj = find_object_by_name(D_001DA1F4);
+    D_00315450[11].obj = find_object_by_name(D_001DA1DC);
+    D_00315450[12].obj = find_object_by_name(D_001DA1C4);
+    D_00315450[13].obj = find_object_by_name(D_001DA1AC);
+    D_00315450[14].obj = find_object_by_name(D_001DA194);
+    D_00315450[15].obj = find_object_by_name(D_001DA17C);
     for (i = 0; i < 16; i++) {
         D_00315450[i].flag = 0;
         func_00110330(D_00315450[i].obj->model, 0);
     }
 #if !(CUT & 2)
-    D_00315710[0].obj = func_0009C590(D_001DA164);
-    D_00315710[1].obj = func_0009C590(D_001DA14C);
-    D_00315710[2].obj = func_0009C590(D_001DA134);
-    D_00315710[3].obj = func_0009C590(D_001DA11C);
-    D_00315710[4].obj = func_0009C590(D_001DA104);
-    D_00315710[5].obj = func_0009C590(D_001DA0EC);
-    D_00315710[6].obj = func_0009C590(D_001DA0D4);
-    D_00315710[7].obj = func_0009C590(D_001DA0BC);
-    D_00315710[8].obj = func_0009C590(D_001DA0A4);
-    D_00315710[9].obj = func_0009C590(D_001DA08C);
+    D_00315710[0].obj = find_object_by_name(D_001DA164);
+    D_00315710[1].obj = find_object_by_name(D_001DA14C);
+    D_00315710[2].obj = find_object_by_name(D_001DA134);
+    D_00315710[3].obj = find_object_by_name(D_001DA11C);
+    D_00315710[4].obj = find_object_by_name(D_001DA104);
+    D_00315710[5].obj = find_object_by_name(D_001DA0EC);
+    D_00315710[6].obj = find_object_by_name(D_001DA0D4);
+    D_00315710[7].obj = find_object_by_name(D_001DA0BC);
+    D_00315710[8].obj = find_object_by_name(D_001DA0A4);
+    D_00315710[9].obj = find_object_by_name(D_001DA08C);
     for (i = 0; i < 10; i++) {
         D_00315710[i].part = func_0009C6A0(D_00315710[i].obj, D_001DA080);
         if (func_0013F2E9(*D_00315710[i].part->names, D_001DA068) == 0) {

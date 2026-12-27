@@ -40,7 +40,7 @@ extern "C" void func_0010F8A0(...);
 extern "C" void func_0011BE30(...);
 extern "C" char *func_00116A90(...);
 extern "C" void func_0013E469(...);
-extern "C" int func_0009C590(...);
+extern "C" int find_object_by_name(...);
 extern "C" void func_0009D280(...);
 extern "C" void func_0009D780(...);
 extern "C" void func_0009D8D0(...);
@@ -122,7 +122,7 @@ void func_000D9430(void)
     }
   }
   func_000688D0();
-  *(int *)(g + 0xefec) = func_0009C590(&D_001DB1D0);
+  *(int *)(g + 0xefec) = find_object_by_name(&D_001DB1D0);
   func_0009D280(*(int *)(g + 0xefec));
   func_0009D780(*(int *)(g + 0xefec));
   func_0009D8D0(*(int *)(g + 0xefec));

@@ -47,7 +47,7 @@ void func_0005CCC0(int);
 void func_000B56D0(void*,void*,void*,float);
 void func_0005C800(void);
 void func_00110420(int,int);
-int func_0009C590(void*);
+int find_object_by_name(void*);
 void func_00110480(int,int,int);
 extern int D_00313B60;
 extern char D_002EED20,D_001DBD3C,D_001DBD4C,D_001DBD28;

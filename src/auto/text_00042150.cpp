@@ -132,7 +132,7 @@ static __declspec(noinline) bool func_00040150(int gait, SlideState *self, char 
     void func_001100A0(int, SlideMatrix **);
     float func_0012E870(float *, float *);
     char **func_0009C7A0(char *, char *, int);
-    char *func_0009C590(char *);
+    char *find_object_by_name(char *);
     void func_00110060(int, void *);
     int func_00110300(int, char *, int);
     void func_00100270(int, int, Offset *, float, int);
@@ -150,7 +150,7 @@ static __declspec(noinline) bool func_00040150(int gait, SlideState *self, char 
                     if (func_0012E870(&other->m[12], &mine->m[12]) < 150.0f) {
                         Offset offset;
                         *(char **)((char *)self + 0x450) = target;
-                        char *marker = func_0009C590(*func_0009C7A0(target, &D_001D37C0, 0));
+                        char *marker = find_object_by_name(*func_0009C7A0(target, &D_001D37C0, 0));
                         func_00110060(*(int *)(marker + 0x2c), &self->arg);
                         *(int *)((char *)self + 0x454) = **(int **)(*(int *)(object + 0x2c) + 0x2c);
                         if (marker[0x13] != 4)
@@ -170,7 +170,7 @@ static __declspec(noinline) bool func_00040150(int gait, SlideState *self, char 
             }
         }
         if (object == D_003080B0 && (func_0009F820() & 1)) {
-            char *target = func_0009C590(&D_001D46D8);
+            char *target = find_object_by_name(&D_001D46D8);
             if ((*(char *)(*(int *)(target + 0x2c) + 0x20) & 1) && func_0003C260(object, self, target)) {
                 self->state = 0x39;
                 func_00110330(self->shadow, 0);

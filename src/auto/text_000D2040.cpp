@@ -390,7 +390,7 @@ void func_000D2A00(void)
   extern undefined4 D_0031B7E8;
   extern undefined D_0031B7F0;
   int func_00110000(...);
-  int func_0009C590(...);
+  int find_object_by_name(...);
   extern undefined D_001D7BD4;
   int func_0009D3E0(...);
   int func_0009D640(...);
@@ -419,9 +419,9 @@ void func_000D2A00(void)
   func_001105E0(*(undefined4 *)(D_0031B7E8 + 0x2c),((undefined *)&D_0031B7F0),0);
   func_00110000(D_0031AD00);
   func_00110000(D_0031ADF0);
-  uVar1 = func_0009C590(((undefined *)&D_001D7BD4));
+  uVar1 = find_object_by_name(((undefined *)&D_001D7BD4));
   func_0009D3E0(uVar1);
-  uVar1 = func_0009C590(((undefined *)&D_001D7BD4));
+  uVar1 = find_object_by_name(((undefined *)&D_001D7BD4));
   func_0009D640(uVar1);
   if (D_0031ACA0 != '\0') {
     func_00107C40(D_003251DC,D_00308158,D_00308158);

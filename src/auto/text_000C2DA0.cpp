@@ -56,7 +56,7 @@ void func_000C2DA0(void)
 
 void func_000C2F00(void)
 {
-  int func_0009C590(...);
+  int find_object_by_name(...);
   extern undefined D_001D9AAC;
   int func_000B5650(...);
   int func_000B6600(...);
@@ -64,7 +64,7 @@ void func_000C2F00(void)
   char cVar1;
   int iVar2;
   
-  iVar2 = func_0009C590(((undefined *)&D_001D9AAC));
+  iVar2 = find_object_by_name(((undefined *)&D_001D9AAC));
   cVar1 = func_000B5650(4);
   if (cVar1 != '\0') {
     func_000B6600(4);
