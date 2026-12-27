@@ -562098,6 +562098,7 @@
   "D_00304200": "effect_slots",
   "D_00305E20": "effect_slot_count",
   "D_00306ED0": "trail_parts",
+  "D_00307B60": "trail_used",
   "D_00307BC8": "trail_sentinel",
   "D_00307BE4": "trail_head",
   "D_00307DF8": "g_player",

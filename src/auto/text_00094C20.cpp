@@ -13,7 +13,7 @@ extern "C" void _ReadBarrier(void);
 
 extern "C" void *memset(void *,int,unsigned int);
 
-void _func_00094C20(void) { extern int D_00307BC4,trail_head,D_00307BE8,D_00307B58; extern unsigned int D_00307B60[25]; extern char D_001D29C7,D_001D71DC; void _func_000688D0(void); int _func_00131990(const char *); int _func_0011BF40(const char *,int); int _func_0011BDD0(int,int); D_00307BC4=0; trail_head=-1; memset(D_00307B60,0,100); _func_000688D0(); _func_00131990(&D_001D29C7); D_00307BE8=_func_0011BF40(&D_001D71DC,0); _func_00131990(&D_001D29C7); D_00307B58=_func_0011BDD0(D_00307BE8,0); _func_000688D0(); }
+void _func_00094C20(void) { extern int D_00307BC4,trail_head,D_00307BE8,D_00307B58; extern unsigned int trail_used[25]; extern char D_001D29C7,D_001D71DC; void _func_000688D0(void); int _func_00131990(const char *); int _func_0011BF40(const char *,int); int _func_0011BDD0(int,int); D_00307BC4=0; trail_head=-1; memset(trail_used,0,100); _func_000688D0(); _func_00131990(&D_001D29C7); D_00307BE8=_func_0011BF40(&D_001D71DC,0); _func_00131990(&D_001D29C7); D_00307B58=_func_0011BDD0(D_00307BE8,0); _func_000688D0(); }
 void func_00094C90(void)
 {
   extern undefined4 D_00307BE8;
@@ -31,7 +31,7 @@ void trail_update_and_draw(void)
   extern int g_player, D_00307BC4, D_003080B0, D_00307D00, D_00307CFC;
   extern int D_00307B50, D_00307B54, D_00307B5C, D_00307B58, trail_head;
   extern char D_001D7138, D_001D71F0, D_001D3BC4;
-  extern char D_00307B60[100];
+  extern char trail_used[100];
   extern Part trail_parts[100];
   extern Part trail_sentinel;
   extern float D_001D29E0, D_001D27B8;
@@ -85,7 +85,7 @@ void trail_update_and_draw(void)
   func_0012F2E0(mm[1], m3);
   if (!(*(unsigned char *)(D_00307B5C + 0x20) & 1)) {
     for (i = 0; i < 100; i++) {
-      if (D_00307B60[i] == 0) {
+      if (trail_used[i] == 0) {
         if (i != -1) {
           trail_parts[i].a[0] = mm[0][12];
           trail_parts[i].a[1] = mm[0][13];
@@ -96,7 +96,7 @@ void trail_update_and_draw(void)
           trail_parts[i].next = trail_head;
           trail_parts[i].life = 1.0f;
           trail_head = i;
-          D_00307B60[i] = 1;
+          trail_used[i] = 1;
         }
         break;
       }
@@ -112,7 +112,7 @@ void trail_update_and_draw(void)
       i = prev->next;
       q = &trail_parts[i];
       if (pool[i].life < D_001D27B8) {
-        D_00307B60[i] = 0;
+        trail_used[i] = 0;
         prev->next = q->next;
       } else
         prev = q;
