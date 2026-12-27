@@ -95,9 +95,9 @@ float func_0011F7C0(int *p, void *target, unsigned int steps)
 int __cdecl _func_0011F890(int a, unsigned int *b)
 {
     extern int _D_00328200;
-    int _func_0010F750(...), _func_00137CF0(...);
+    int object_create(...), _func_00137CF0(...);
     struct S9 { int v[9]; };
-    char *p = (char *)_func_0010F750(a, _D_00328200, 0x110);
+    char *p = (char *)object_create(a, _D_00328200, 0x110);
     *(int *)(p + 0xe0) = _func_00137CF0(b);
     *(S9 *)(p + 0xe4) = *(S9 *)b;
     return (int)p;

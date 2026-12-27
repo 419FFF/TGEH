@@ -342,12 +342,12 @@ void func_0001B7F0(void)
 
 void *func_0001B820(void *p)
 {
- void *func_00116A90(int,int,int); void *func_0010F750(void*,int,int); int func_00012D60(void*,int);
+ void *func_00116A90(int,int,int); void *object_create(void*,int,int); int func_00012D60(void*,int);
  extern int D_00326110; extern char D_001D2E74;
  void *b = func_00116A90(0x130,1,1);
  *(Block1B820 *)b = *(Block1B820 *)p;
  *((unsigned char *)b + 0x12) = 3;
- *(void **)((char *)b + 0x2c) = func_0010F750(&D_001D2E74, D_00326110, 0xe0);
+ *(void **)((char *)b + 0x2c) = object_create(&D_001D2E74, D_00326110, 0xe0);
  func_00012D60(b, 0x14);
  return b;
 }

@@ -231,11 +231,11 @@ void func_0011C3E0(int *param_1)
 void func_0011C410(unsigned int *param_1, unsigned int *param_2, unsigned int param_3) { unsigned int old = *param_1; *param_2 = old; param_2[1] = param_3; *param_1 = (unsigned int)param_2; }
 
 extern void* D_003281D0;
-void* func_0010F750(int, void*, int);
+void* object_create(int, void*, int);
 void* func_00116A90(unsigned, int, int);
 char *_func_0011C430(unsigned n, int **src, int arg)
 {
-  char *obj = (char *) func_0010F750(arg, D_003281D0, 0xf0);
+  char *obj = (char *) object_create(arg, D_003281D0, 0xf0);
   *((unsigned *) (obj + 0xe0)) = n;
   *((char **) (obj + 0xe4)) = (char *) func_00116A90((4 * n) * 6, 1, 1);
   if (n > 0)

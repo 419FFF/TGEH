@@ -36,12 +36,12 @@ __declspec(noinline) void func_000F7BE0(int param_1);
 int func_000F7FB0(int param_1)
 {
   struct Obj { int pad[0xb7]; int zero[10]; };
-  int func_0010F750(...);
+  int object_create(...);
   int func_00110480(...);
   extern int D_00324B00, D_00324AF8;
   extern char *D_00324968[], *D_00324964[];
   int iVar1;
-  iVar1 = func_0010F750(*(int *)(param_1 + 0x38), D_00324B00, 0x330);
+  iVar1 = object_create(*(int *)(param_1 + 0x38), D_00324B00, 0x330);
   D_00324968[D_00324AF8] = (char *)iVar1;
   *(int *)(iVar1 + 0xe0) = param_1;
   *(int *)(D_00324968[D_00324AF8] + 0xe4) = 0;

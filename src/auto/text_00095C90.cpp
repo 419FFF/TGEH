@@ -633,11 +633,11 @@ void func_00096EB0(int param_1)
 
 void func_00096F20(undefined4 param_1, int param_2, undefined4 param_3)
 {
-  int func_0010F750(...);
+  int object_create(...);
   extern undefined4 D_00307C58;
   int iVar1;
   
-  iVar1 = func_0010F750(*(undefined4 *)(param_2 + 0xc),D_00307C58,0x120);
+  iVar1 = object_create(*(undefined4 *)(param_2 + 0xc),D_00307C58,0x120);
   *(undefined4 *)(iVar1 + 0xe0) = param_3;
   *(undefined4 *)(iVar1 + 0xe4) = 0;
   *(undefined4 *)(iVar1 + 0xe8) = 0;

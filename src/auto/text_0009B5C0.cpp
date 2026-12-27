@@ -50,7 +50,7 @@ void func_0009B5C0(int param_1)
   int func_00116780(...);
   int func_00106880(...);
   int func_000486B0(...);
-  int func_0010F750(...);
+  int object_create(...);
   void func_0011FDF0(float);
   int func_0011FE30(...);
   int func_0011FE60(...);
@@ -166,7 +166,7 @@ void func_0009B5C0(int param_1)
   func_00116780(1);
   func_00106880();
   D_00307D10 = func_000486B0();
-  D_0030809C = func_0010F750(D_001D73C0, D_00326110, 0xe0);
+  D_0030809C = object_create(D_001D73C0, D_00326110, 0xe0);
   D_003080AC = 0;
   D_00307D64 = D_001E4618;
   func_0011FDF0((float)D_00307D64);

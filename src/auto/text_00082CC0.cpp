@@ -172,7 +172,7 @@ switch(D_003080F4) { case 1: {
 }
 }
 
-int func_00083190(void *a, void *b) { extern int D_002FBB28,D_002FBB30,D_002FBB34; int func_0010F750(...); int func_000832D0(...); int *p=(int*)func_0010F750(a,D_002FBB28,0xf0); p[0xe0/4]=func_000832D0(*(int*)((char*)b+0xc)); if(p[0xe0/4]!=-1){((int*)&D_002FBB30)[p[0xe0/4]*2]= (int)p; ((int*)&D_002FBB34)[p[0xe0/4]*2]++;} return (int)p; }
+int func_00083190(void *a, void *b) { extern int D_002FBB28,D_002FBB30,D_002FBB34; int object_create(...); int func_000832D0(...); int *p=(int*)object_create(a,D_002FBB28,0xf0); p[0xe0/4]=func_000832D0(*(int*)((char*)b+0xc)); if(p[0xe0/4]!=-1){((int*)&D_002FBB30)[p[0xe0/4]*2]= (int)p; ((int*)&D_002FBB34)[p[0xe0/4]*2]++;} return (int)p; }
 
 void func_000831E0(int param_1)
 {

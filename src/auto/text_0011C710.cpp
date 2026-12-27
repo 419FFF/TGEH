@@ -14,7 +14,7 @@ struct MeshDst { unsigned count; int pos[3]; int pad; int* verts; };
 #pragma optimize("", on)
 
 extern void* D_003281D0;
-void* func_0010F750(int, void*, int);
+void* object_create(int, void*, int);
 void* func_00116A90(unsigned, int, int);
 
 extern "C" void *memcpy(void *, const void *, unsigned int);

@@ -388,7 +388,7 @@ void func_001007F0(void)
     extern int D_001D5814;
     int func_001051F0(...);
     int func_001032A0(...);
-    int func_0010F750(...);
+    int object_create(...);
     if (D_001E5EC8) {
         D_00324D2C = 0;
         D_00324D46 = 0;
@@ -399,8 +399,8 @@ void func_001007F0(void)
         D_00324D20 = 1.0f;
         func_001051F0();
         func_001032A0();
-        D_00324BD4 = func_0010F750(&D_001D5814, D_00326110, 0xe0);
-        D_00324D00 = func_0010F750(&D_001D5814, D_00326110, 0xe0);
+        D_00324BD4 = object_create(&D_001D5814, D_00326110, 0xe0);
+        D_00324D00 = object_create(&D_001D5814, D_00326110, 0xe0);
     }
 }
 

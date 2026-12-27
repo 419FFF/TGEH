@@ -562205,6 +562205,7 @@
   "func_0010F738": "XcSHAInit",
   "func_0010F73E": "XcHMAC",
   "func_0010F744": "DbgPrint",
+  "func_0010F750": "object_create",
   "func_00110E00": "triangle_intersects_box",
   "func_00112250": "obb_overlap_test",
   "func_00113F50": "anim_blend_skin_matrices",

@@ -245,7 +245,7 @@ void _func_0009DAF0(int param_1)
 
 int _func_00116A90(...);
 void _func_0009DAF0(int);
-int _func_0010F750(...);
+int object_create(...);
 int _func_000F9440(...);
 int object_get_property(...);
 void _func_0006E2C0(int);
@@ -258,7 +258,7 @@ int *_func_0009DD00(int *p)
     *(struct S *)q = *(struct S *)p;
     *(char *)((char *)q+0x12)=0;
     _func_0009DAF0((int)q);
-    if (!q->v[0xb]) q->v[0xb]=_func_0010F750(&_D_001D5814,_D_00326110,0xe0);
+    if (!q->v[0xb]) q->v[0xb]=object_create(&_D_001D5814,_D_00326110,0xe0);
     if (!_D_003104B4) _func_000F9440(q->v[0xb]);
     if (object_get_property((int)q,&_D_001D740C,0)) _func_0006E2C0((int)q);
     return (int *)q;
@@ -361,7 +361,7 @@ B9E *func_0009E0D0(B9E *p)
   int func_00088220(...);
   int object_get_property(...);
   void func_0009DAF0(...);
-  int func_0010F750(...);
+  int object_create(...);
   void func_00012D60(...);
   extern char D_001D28F0, D_001D748C;
   extern int D_00326110;
@@ -371,7 +371,7 @@ B9E *func_0009E0D0(B9E *p)
   *(int *)((char *)b + 0x2c) = func_00088220(b);
   if (object_get_property(b, &D_001D28F0, 0)) func_0009DAF0(b);
   if (*(int *)((char *)b + 0x2c) == 0)
-    *(int *)((char *)b + 0x2c) = func_0010F750(&D_001D748C, D_00326110, 0xe0);
+    *(int *)((char *)b + 0x2c) = object_create(&D_001D748C, D_00326110, 0xe0);
   switch (*((unsigned char *)b + 0x13)) {
   case 0xe: func_00012D60(b, 5); break;
   case 0x10: func_00012D60(b, 6); break;
@@ -386,7 +386,7 @@ B9E *func_0009E190(B9E *p)
   int func_00088220(...);
   int object_get_property(...);
   void func_0009DAF0(...);
-  int func_0010F750(...);
+  int object_create(...);
   void func_00012D60(...);
   extern char D_001D28F0, D_001D748C;
   extern int D_00326110;
@@ -396,7 +396,7 @@ B9E *func_0009E190(B9E *p)
   *(int *)((char *)b + 0x2c) = func_00088220(b);
   if (object_get_property(b, &D_001D28F0, 0)) func_0009DAF0(b);
   if (*(int *)((char *)b + 0x2c) == 0)
-    *(int *)((char *)b + 0x2c) = func_0010F750(&D_001D748C, D_00326110, 0xe0);
+    *(int *)((char *)b + 0x2c) = object_create(&D_001D748C, D_00326110, 0xe0);
   switch (*((unsigned char *)b + 0x13)) {
   case 0xe: func_00012D60(b, 5); break;
   case 0x10: func_00012D60(b, 6); break;
@@ -409,7 +409,7 @@ int *_func_00116A90(int, int, int);
 int _func_00088220(int *);
 int object_get_property(int *, void *, int);
 void _func_0009DAF0(int *);
-int _func_0010F750(void *, int, int);
+int object_create(void *, int, int);
 void _func_00012D60(int *, int);
 extern char _D_001D28F0;
 extern int _D_00326110;
@@ -424,7 +424,7 @@ int *_func_0009E250(int *src)
     if (object_get_property(obj, &_D_001D28F0, 0))
         _func_0009DAF0(obj);
     if (obj[0xb] == 0)
-        obj[0xb] = _func_0010F750(&_D_001D748C, _D_00326110, 0xe0);
+        obj[0xb] = object_create(&_D_001D748C, _D_00326110, 0xe0);
     switch (*((unsigned char *)obj + 0x13)) {
     case 0xe:
         _func_00012D60(obj, 5);

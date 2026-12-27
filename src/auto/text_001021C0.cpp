@@ -52,7 +52,7 @@ Obj21C0 *__cdecl _func_001021C0(char *param_1, Obj21C0 *param_2, unsigned int pa
   int func_000F91D0(...);
   Obj21C0 *func_00116A90(...);
   void func_0011C410(...);
-  int func_0010F750(...);
+  int object_create(...);
   float *func_0009C7A0(...);
   void func_001020A0(...);
   int local_4;
@@ -88,7 +88,7 @@ Obj21C0 *__cdecl _func_001021C0(char *param_1, Obj21C0 *param_2, unsigned int pa
   p->f80 = 0;
   if (D_001E5EC9 == 0)
   {
-    int r = func_0010F750(D_001D5814, D_00326110, 0xe0);
+    int r = object_create(D_001D5814, D_00326110, 0xe0);
     p->fb8 = 0;
     p->f2c = r;
     return p;
@@ -158,7 +158,7 @@ Obj21C0 *__cdecl _func_001021C0(char *param_1, Obj21C0 *param_2, unsigned int pa
     while (i < 4);
     return p;
   }
-  p->fb8 = func_0010F750(D_001D5814, D_00326110, 0xe0);
+  p->fb8 = object_create(D_001D5814, D_00326110, 0xe0);
   p->f2c = D_00324D00;
   return p;
 }

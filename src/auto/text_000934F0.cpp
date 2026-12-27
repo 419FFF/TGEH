@@ -165,11 +165,11 @@ void _func_00093BC0(void) { extern int _D_00306E68; int _func_00116A90(...); int
 
 void func_00093C50(undefined4 param_1, int param_2)
 {
-  int func_0010F750(...);
+  int object_create(...);
   extern undefined4 D_00306E6C;
   int iVar1;
   
-  iVar1 = func_0010F750(*(undefined4 *)(param_2 + 0xc),D_00306E6C,0x530);
+  iVar1 = object_create(*(undefined4 *)(param_2 + 0xc),D_00306E6C,0x530);
   *(undefined4 *)(iVar1 + 0xe0) = 1;
   *(undefined4 *)(iVar1 + 0xe4) = 1;
   *(int *)(iVar1 + 0xf4) = param_2;

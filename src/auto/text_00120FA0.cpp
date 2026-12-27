@@ -738,8 +738,8 @@ void camera_create(int a)
 {
   extern int D_0032F908;
   extern unsigned int D_003291CC, D_003291D0;
-  int func_0010F750(int, int, int);
-  char *p = (char *)func_0010F750(a, D_0032F908, 0x110);
+  int object_create(int, int, int);
+  char *p = (char *)object_create(a, D_0032F908, 0x110);
   *(float *)(p + 0xe4) = 1.2f;
   *(float *)(p + 0xe8) = (float)D_003291CC * 1.2f / (float)D_003291D0;
   *(float *)(p + 0xec) = 10.0f;

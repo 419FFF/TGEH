@@ -590,7 +590,7 @@ void scene_init(void)
   void object_activate(int);
   int camera_create(void *);
   void func_00063F30(int, float, float);
-  int func_0010F750(void *, int, int);
+  int object_create(void *, int, int);
   void func_00110480(int, int, int);
   int func_0011F890(void *, void *);
   void func_0010FB70(int, int, int);
@@ -621,7 +621,7 @@ void scene_init(void)
   D_003246C0[0] = 0.0f;
   D_003246C0[1] = 230.0f;
   D_003246C0[2] = 650.0f;
-  D_003246D0 = func_0010F750(&D_001D5814, D_00326110, 0xe0);
+  D_003246D0 = object_create(&D_001D5814, D_00326110, 0xe0);
   func_00110480(D_003246D0, D_003246F0, 8);
   memset(&light, 0, sizeof(light));
   light.type = 1;

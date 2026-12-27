@@ -402,7 +402,7 @@ void func_0011E830(int param_1, undefined4 param_2)
 int func_0011E840(int param_1, char *param_2)
 {
     extern int D_003281F0;
-    int func_0010F750(...);
+    int object_create(...);
     int func_0011BF40(...);
     int func_0013C000(...);
     int func_00116A90(...);
@@ -410,7 +410,7 @@ int func_0011E840(int param_1, char *param_2)
     int size;
     unsigned int i;
 
-    obj = func_0010F750(param_1, D_003281F0, 0x160);
+    obj = object_create(param_1, D_003281F0, 0x160);
     *(Blk100 *)(obj + 0xe4) = *(Blk100 *)(param_2 + 0x80);
     if (*param_2 != 0) {
         *(int *)(obj + 0xe4) = func_0011BF40(param_2, 0);

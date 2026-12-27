@@ -197,13 +197,13 @@ void func_00104B30(void)
 
 void *func_00104B70(void *src)
 {
- int func_00116A90(...),func_0010F750(...); float *object_get_property(...); void func_0011C410(...);
+ int func_00116A90(...),object_create(...); float *object_get_property(...); void func_0011C410(...);
  extern int D_00326110,D_00324F80; extern char D_001DE834,D_001DE828,D_001DE81C,D_001DE810,D_001DE804,D_001DE7F8,D_001DE7EC,D_001DE7E0,D_001DE7D4,D_001DE600,D_001DE5F0,D_001DCFF4,D_001DE5BC,D_00324F78;
  char *p=(char*)func_00116A90(0x150,1,1);
  int *d=(int*)p,*q=(int*)src;
  memcpy(p,src,0x110);
  p[0x12]=9; p[0x138]=0; p[0x139]=0;
- *(int*)(p+0x2c)=func_0010F750(&D_001DE834,D_00326110,0xe0);
+ *(int*)(p+0x2c)=object_create(&D_001DE834,D_00326110,0xe0);
  p[0x130]=(unsigned char)(long double)*object_get_property(p,&D_001DE828,0);
  p[0x131]=(unsigned char)(long double)*object_get_property(p,&D_001DE81C,0);
  p[0x132]=(unsigned char)(long double)*object_get_property(p,&D_001DE810,0);

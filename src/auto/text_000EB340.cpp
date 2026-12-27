@@ -23,7 +23,7 @@ int _func_0011BDD0(int,int);
 int _func_00116A90(int,int,int);
 int _func_0013E600(char*,const char*);
 int string_pool_add(int,char*);
-int _func_0010F750(const char*,int,int);
+int object_create(const char*,int,int);
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
 extern char _D_001DC788[];
@@ -379,9 +379,9 @@ void __cdecl _func_000EBB10(char *name, Loaded_000EBB10 *out)
         out->set->unkC = string_pool_add(g_string_pool, base);
     if (!out->root) {
         if (scene->count > 1)
-            out->root = (Node_000EBB10 *)_func_0010F750("root", _D_00326110, 0xe0);
+            out->root = (Node_000EBB10 *)object_create("root", _D_00326110, 0xe0);
         else if (scene->nodes->flagA4)
-            out->root = (Node_000EBB10 *)_func_0010F750(name, _D_00326110, 0xe0);
+            out->root = (Node_000EBB10 *)object_create(name, _D_00326110, 0xe0);
     }
 
     if (out->set) {

@@ -14,7 +14,7 @@ extern "C" size_t __cdecl strlen(const char *);
 extern "C" char *__cdecl strcpy(char *, const char *);
 #pragma intrinsic(strlen, strcpy)
 
-unsigned int *func_0010F750(char *param_1, unsigned char param_2, int param_3)
+unsigned int *object_create(char *param_1, unsigned char param_2, int param_3)
 {
   int new_var4;
   int func_00116A90(...);

@@ -469,7 +469,7 @@ void camera_aim_update()
 void func_00063000(void)
 {
   extern undefined4 D_002EF494;
-  int func_0010F750(...);
+  int object_create(...);
   extern undefined D_001D54CC;
   extern undefined4 D_00326110;
   extern undefined D_002EF4AC;
@@ -485,7 +485,7 @@ void func_00063000(void)
   int func_0011BDD0(...);
   extern undefined4 D_002EF41C;
   extern undefined D_001D29C7;
-  D_002EF494 = func_0010F750(((undefined *)&D_001D54CC),D_00326110,0xe0);
+  D_002EF494 = object_create(((undefined *)&D_001D54CC),D_00326110,0xe0);
   D_002EF4AC = 0;
   func_000688D0();
   func_00131990(((undefined *)&D_001D54B8));

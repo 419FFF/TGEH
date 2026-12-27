@@ -25,7 +25,7 @@ struct Entry61 { int a, b; float t0; int d, c0, c1; float t1; int z0, s0, s1; fl
 static inline bool FEq61(const float &a, const float &b) { return a == b; }
 static inline float Lerp61(const float &a, const float &b, const float &t) { return (1.0f - t) * a + b * t; }
 
-void func_00060E70(void) { extern int D_00326110,D_002EEF80,D_002EEFF0; extern float D_002EEFD8,D_002EEFDC,D_002EEFE0,D_002EEFE4; extern char D_001D5424; int func_0010F750(...); D_002EEF80=0; D_002EEFF0=func_0010F750(&D_001D5424,D_00326110,0xe0); D_002EEFD8=0.0f; D_002EEFDC=0.0f; D_002EEFE0=0.0f; D_002EEFE4=1.0f; }
+void func_00060E70(void) { extern int D_00326110,D_002EEF80,D_002EEFF0; extern float D_002EEFD8,D_002EEFDC,D_002EEFE0,D_002EEFE4; extern char D_001D5424; int object_create(...); D_002EEF80=0; D_002EEFF0=object_create(&D_001D5424,D_00326110,0xe0); D_002EEFD8=0.0f; D_002EEFDC=0.0f; D_002EEFE0=0.0f; D_002EEFE4=1.0f; }
 
 void func_00060EC0(void) {
     extern int D_002EEFF0;

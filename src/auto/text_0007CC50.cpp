@@ -343,11 +343,11 @@ void __cdecl _func_0007D5E0(void)
 
 void func_0007D750(undefined4 param_1)
 {
-  int func_0010F750(...);
+  int object_create(...);
   extern undefined4 D_002FADEC;
   int iVar1;
   
-  iVar1 = func_0010F750(param_1,D_002FADEC,0xf0);
+  iVar1 = object_create(param_1,D_002FADEC,0xf0);
   *(undefined4 *)(iVar1 + 0xe0) = 0;
   *(undefined4 *)(iVar1 + 0xe4) = 0xbf800000;
   return;

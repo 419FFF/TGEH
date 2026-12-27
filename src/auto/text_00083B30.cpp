@@ -113,7 +113,7 @@ int func_00083DE0(int param_1, int param_2)
   extern int D_002FC150;
   extern int D_002FBBD8[];
   extern char D_001D68E4;
-  int func_0010F750(...);
+  int object_create(...);
   int func_00084750(...);
   int func_0011F890(...);
   int func_0012F120(...);
@@ -124,7 +124,7 @@ int func_00083DE0(int param_1, int param_2)
   Material mat;
   __declspec(align(16)) float m[16];
 
-  obj = func_0010F750(param_1, D_002FC150, 0xf0);
+  obj = object_create(param_1, D_002FC150, 0xf0);
   id = func_00084750(*(int *)(param_2 + 0xc));
   *(int *)(obj + 0xe0) = id;
   if (id != -1) {

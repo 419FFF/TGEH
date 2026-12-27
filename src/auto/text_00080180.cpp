@@ -20,7 +20,7 @@ int func_00080180(int param_1, int *pos, int *range)
   extern short D_001D6780;
   extern char D_001D6768;
   extern int D_002FBA00;
-  int func_0010F750(...);
+  int object_create(...);
   int func_00116A90(...);
   int func_0011E840(...);
   float func_00131760(void);
@@ -30,7 +30,7 @@ int func_00080180(int param_1, int *pos, int *range)
   unsigned char *e;
   int s[0x3d];
 
-  self = func_0010F750(param_1, D_002FBA80, 0x110);
+  self = object_create(param_1, D_002FBA80, 0x110);
   *(int *)(self + 0xfc) = func_00116A90(1000, 1, 0);
   *(int *)(self + 0xf8) = 0x19;
   *(int *)(self + 0xe0) = pos[0];

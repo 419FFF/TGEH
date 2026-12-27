@@ -360,6 +360,6 @@ void func_000912F0(void)
 
 void func_00091310(int a0) {
     extern int D_003041EC;
-    int func_0010F750(...);
-    func_0010F750(a0, D_003041EC, 224);
+    int object_create(...);
+    object_create(a0, D_003041EC, 224);
 }
