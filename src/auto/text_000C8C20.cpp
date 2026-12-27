@@ -31,6 +31,10 @@ extern float D_001DA86C;
 extern int D_00316238;
 extern int D_0031623C;
 extern int D_00316180;
+// Plays one swing of g_anim_obj: while g_anim_timer runs it moves the object along an arc
+// (a rotation about the Y axis of the base matrix plus a position), and when the timer passes
+// 3.0 it resets and reactivates the object. Idle, it waits until the trigger distance and starts
+// the timer with a sound.
 void _func_000C8C20(void)
 {
     extern float g_anim_timer, D_001E461C;
