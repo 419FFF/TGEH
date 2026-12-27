@@ -204,45 +204,56 @@ void func_00092BA0(void) {
     func_0011D0E0((int)&D_001D2F38);
 }
 
-void func_00092BB0(int *p, undefined4 q){int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...),func_0011CF90(...); float func_00131760(...); float func_0012EA60(...); extern float float_1_0,D_001D2B60,D_001D31C8,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC; extern char D_00306E51; unsigned int i; *p=mesh_alloc(0x32,0x32,4,4,1);
+// Builds the particle effect behind `handle`: a 50x50 mesh whose vertices get random
+// start positions and velocities, plus its colour, size and texture-coordinate arrays,
+// then sets up the emitter `emitter` with its fixed parameters.
+void func_00092BB0(int *handle, undefined4 emitter){
+  int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...),func_0011CF90(...);
+  float func_00131760(...);
+  float func_0012EA60(...);
+  extern float float_1_0,D_001D2B60,D_001D31C8,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC;
+  extern char D_00306E51;
+  unsigned int i;
+  *handle=mesh_alloc(0x32,0x32,4,4,1);
 for(i=0;i<600;){
-*(float *)(*(int *)(*p+4)+i)=func_00131760()*2-float_1_0;
-*(int *)(*(int *)(*p+4)+i+4)=0;
-*(float *)(*(int *)(*p+4)+i+8)=func_00131760()*2-float_1_0;
-func_0012EA60((void *)(*(int *)(*p+4)+i));
-*(int *)(*(int *)(*p+12)+i)=*(int *)(*(int *)(*p+4)+i);
-*(int *)(*(int *)(*p+12)+i+4)=0x3f800000;
-*(int *)(*(int *)(*p+12)+i+8)=*(int *)(*(int *)(*p+4)+i+8);
-*(float *)(*(int *)(*p+4)+i)=func_00131760()**(float *)(*(int *)(*p+4)+i)*D_001D2B60;
-*(float *)(*(int *)(*p+4)+i+4)=(float)((long double)*(float *)(*(int *)(*p+4)+i+4)-D_001D31C8);
-*(float *)(*(int *)(*p+4)+i+8)=func_00131760()**(float *)(*(int *)(*p+4)+i+8)*D_001D2B60;
-*(float *)(*(int *)(*p+12)+i)=(float)((long double)*(float *)(*(int *)(*p+12)+i)*D_001D28C0);
-float *a=(float *)(*(int *)(*p+12)+8+i);
-float *b=(float *)(*(int *)(*p+12)+8+i);
+*(float *)(*(int *)(*handle+4)+i)=func_00131760()*2-float_1_0;
+*(int *)(*(int *)(*handle+4)+i+4)=0;
+*(float *)(*(int *)(*handle+4)+i+8)=func_00131760()*2-float_1_0;
+func_0012EA60((void *)(*(int *)(*handle+4)+i));
+*(int *)(*(int *)(*handle+12)+i)=*(int *)(*(int *)(*handle+4)+i);
+*(int *)(*(int *)(*handle+12)+i+4)=0x3f800000;
+*(int *)(*(int *)(*handle+12)+i+8)=*(int *)(*(int *)(*handle+4)+i+8);
+*(float *)(*(int *)(*handle+4)+i)=func_00131760()**(float *)(*(int *)(*handle+4)+i)*D_001D2B60;
+*(float *)(*(int *)(*handle+4)+i+4)=(float)((long double)*(float *)(*(int *)(*handle+4)+i+4)-D_001D31C8);
+*(float *)(*(int *)(*handle+4)+i+8)=func_00131760()**(float *)(*(int *)(*handle+4)+i+8)*D_001D2B60;
+*(float *)(*(int *)(*handle+12)+i)=(float)((long double)*(float *)(*(int *)(*handle+12)+i)*D_001D28C0);
+float *a=(float *)(*(int *)(*handle+12)+8+i);
+float *b=(float *)(*(int *)(*handle+12)+8+i);
 i+=12;
 *b=(float)((long double)*a*D_001D28C0);
 }
 i=0; do{
-*(float *)(*(int *)(*p+20)+i)=func_00131760()*D_001D2C00+D_001D29D8;
-*(float *)(*(int *)(*p+20)+i+4)=func_00131760()*D_001D2C00+D_001D29D8;
+*(float *)(*(int *)(*handle+20)+i)=func_00131760()*D_001D2C00+D_001D29D8;
+*(float *)(*(int *)(*handle+20)+i+4)=func_00131760()*D_001D2C00+D_001D29D8;
 float f=func_00131760()*float_0_1+D_001D37AC;
 i+=16;
-*(float *)(*(int *)(*p+20)+i-8)=f;
-*(int *)(*(int *)(*p+20)+i-4)=0x3f800000;
+*(float *)(*(int *)(*handle+20)+i-8)=f;
+*(int *)(*(int *)(*handle+20)+i-4)=0x3f800000;
 }while(i<0x40);
-*(int *)(*(int *)(*p+28))=0x40200000;
-*(int *)(*(int *)(*p+28)+4)=0x40200000;
-*(int *)(*(int *)(*p+28)+8)=0x40a00000;
-*(int *)(*(int *)(*p+28)+12)=0x40a00000;
-*(int *)(*(int *)(*p+28)+16)=0x40f00000;
-*(int *)(*(int *)(*p+28)+20)=0x40f00000;
-*(int *)(*(int *)(*p+28)+24)=0x41200000;
-*(int *)(*(int *)(*p+28)+28)=0x41200000;
-*(int *)(*(int *)(*p+36))=0;
-*(int *)(*(int *)(*p+36)+4)=0;
-*(int *)(*(int *)(*p+36)+8)=0x3f800000;
-*(int *)(*(int *)(*p+36)+12)=0x3f800000;
-func_0011CDF0(q);func_0011CE20(q,0);func_0011CE10(q,0);func_0011CE30(q,0x43fa0000,0x447a0000);func_0011CE50(q,0,0,0,0);func_0011CF30(q,0xc1c80000,0xc1c80000);func_0011CFC0(q,0x461c4000);func_0011CF90(q,0,0,0xc4bb8000,0);D_00306E51=0;}
+*(int *)(*(int *)(*handle+28))=0x40200000;
+*(int *)(*(int *)(*handle+28)+4)=0x40200000;
+*(int *)(*(int *)(*handle+28)+8)=0x40a00000;
+*(int *)(*(int *)(*handle+28)+12)=0x40a00000;
+*(int *)(*(int *)(*handle+28)+16)=0x40f00000;
+*(int *)(*(int *)(*handle+28)+20)=0x40f00000;
+*(int *)(*(int *)(*handle+28)+24)=0x41200000;
+*(int *)(*(int *)(*handle+28)+28)=0x41200000;
+*(int *)(*(int *)(*handle+36))=0;
+*(int *)(*(int *)(*handle+36)+4)=0;
+*(int *)(*(int *)(*handle+36)+8)=0x3f800000;
+*(int *)(*(int *)(*handle+36)+12)=0x3f800000;
+func_0011CDF0(emitter);func_0011CE20(emitter,0);func_0011CE10(emitter,0);func_0011CE30(emitter,0x43fa0000,0x447a0000);func_0011CE50(emitter,0,0,0,0);func_0011CF30(emitter,0xc1c80000,0xc1c80000);func_0011CFC0(emitter,0x461c4000);func_0011CF90(emitter,0,0,0xc4bb8000,0);D_00306E51=0;
+}
 
 void _func_00092E20(int p){int _func_0011CFC0(...),_func_0011DED0(...),_func_00116A90(...);int v;_func_0011CFC0(p+0x54,0);_func_0011DED0(p);v=_func_00116A90(0x10,1,0);*(int*)(p+0x17c)=v;*(int*)(v+4)=0;*(int*)(v+8)=0;}
 
