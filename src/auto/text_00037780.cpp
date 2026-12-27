@@ -1037,6 +1037,8 @@ void func_00039380(char *obj, char *state)
   func_0008BDC0(2, 0);
 }
 
+/* Airborne (falling) update for the hero: applies gravity with a terminal velocity, moves the hero
+   through the level, and switches state on landing, hitting a ceiling or wall, or grabbing a ledge. */
 void func_00039550(HeroH *hero, HeroStateH *state)
 {
   void func_0002F450(HeroH *, HeroStateH *);
