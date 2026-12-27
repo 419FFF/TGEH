@@ -13,7 +13,7 @@ extern "C" void _ReadBarrier(void);
 
 extern "C" void *memset(void *,int,unsigned int);
 
-void _func_00094C20(void) { extern int D_00307BC4,trail_head,D_00307BE8,D_00307B58; extern unsigned int trail_used[25]; extern char D_001D29C7,D_001D71DC; void _func_000688D0(void); int _func_00131990(const char *); int _func_0011BF40(const char *,int); int _func_0011BDD0(int,int); D_00307BC4=0; trail_head=-1; memset(trail_used,0,100); _func_000688D0(); _func_00131990(&D_001D29C7); D_00307BE8=_func_0011BF40(&D_001D71DC,0); _func_00131990(&D_001D29C7); D_00307B58=_func_0011BDD0(D_00307BE8,0); _func_000688D0(); }
+void _func_00094C20(void) { extern int trail_last_player,trail_head,D_00307BE8,D_00307B58; extern unsigned int trail_used[25]; extern char D_001D29C7,D_001D71DC; void _func_000688D0(void); int _func_00131990(const char *); int _func_0011BF40(const char *,int); int _func_0011BDD0(int,int); trail_last_player=0; trail_head=-1; memset(trail_used,0,100); _func_000688D0(); _func_00131990(&D_001D29C7); D_00307BE8=_func_0011BF40(&D_001D71DC,0); _func_00131990(&D_001D29C7); D_00307B58=_func_0011BDD0(D_00307BE8,0); _func_000688D0(); }
 void func_00094C90(void)
 {
   extern undefined4 D_00307BE8;
@@ -28,7 +28,7 @@ void func_00094C90(void)
 
 void trail_update_and_draw(void)
 {
-  extern int g_player, D_00307BC4, D_003080B0, D_00307D00, D_00307CFC;
+  extern int g_player, trail_last_player, D_003080B0, D_00307D00, D_00307CFC;
   extern int D_00307B50, D_00307B54, D_00307B5C, D_00307B58, trail_head;
   extern char D_001D7138, D_001D71F0, D_001D3BC4;
   extern char trail_used[100];
@@ -60,7 +60,7 @@ void trail_update_and_draw(void)
   Part *p, *q, *prev;
   int *pn;
 
-  if (D_00307BC4 != g_player) {
+  if (trail_last_player != g_player) {
     if (g_player == D_003080B0) {
       D_00307B50 = func_00115100(*(int *)(g_player + 0x98), &D_001D7138);
       D_00307B54 = func_00115100(*(int *)(g_player + 0x98), &D_001D71F0);
@@ -75,7 +75,7 @@ void trail_update_and_draw(void)
     }
     D_00307B5C = func_00110300(*(int *)(g_player + 0x2c), &D_001D3BC4, 0);
   }
-  D_00307BC4 = g_player;
+  trail_last_player = g_player;
   if (D_00307B50 == -1 || D_00307B54 == -1)
     return;
   func_00115170(*(int *)(g_player + 0x98), D_00307B50, mm[0]);
