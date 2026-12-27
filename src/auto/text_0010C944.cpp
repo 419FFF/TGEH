@@ -410,6 +410,10 @@ static __forceinline void InsertHeapFreeSplit(Heap *heap, HeapFreeEntry *entry, 
 }
 #pragma optimize("y", off)
 #pragma optimize("s", on)
+/* Grows the busy heap block `busy` to hold `size` bytes (index is its new size in 16-byte units)
+   by taking the free block after it, or the uncommitted pages after it, and splitting off any
+   remainder as a free block. Returns 1 on success, 0 if the block can't grow in place.
+   With HEAP_ZERO_MEMORY (flag 8) the new tail is zeroed. */
 unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeEntry *busy, unsigned long size, unsigned long index)
 {
   unsigned long freeSize;
