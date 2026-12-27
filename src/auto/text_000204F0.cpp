@@ -364,7 +364,7 @@ extern "C" void *memset(void *, int, unsigned int);
 int func_00020F20(char *name)
 {
   struct LoadParams { int mesh; char type; int anim; int *skin; char shared; char keep; };
-  extern int *D_002EB5CC;
+  extern int *g_model_cache;
   extern char D_001D29C7;
   int func_00116A90(...);
   int func_00131990(...);
@@ -379,7 +379,7 @@ int func_00020F20(char *name)
   LoadParams params;
   unsigned int i;
 
-  for (node = D_002EB5CC; node != 0; node = (int *)*node) {
+  for (node = g_model_cache; node != 0; node = (int *)*node) {
     obj = node[2];
     if (stricmp_ci(name, obj + 0xc) == 0) {
       ++*(int *)(obj + 0x2c);
@@ -407,7 +407,7 @@ int func_00020F20(char *name)
     func_00110330(*slot, 0);
   }
   func_00131990(&D_001D29C7);
-  list_push_front(&D_002EB5CC, obj, obj);
+  list_push_front(&g_model_cache, obj, obj);
   return obj;
 }
 void _func_00020D20(void *);
