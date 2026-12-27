@@ -51,7 +51,10 @@ void func_000E5460(int param_1)
   func_001031A0(func_00103210(D_001DC130), volume);
 }
 
-void func_000E5610(int param_1)
+// Moves the swinging rig: advances its swing angle by its speed, then places its two hanging
+// links and the lower end from the parent's matrix, rotating each one by the swing angle, and
+// positions the actor on the rig's last link.
+void func_000E5610(int rig)
 {
   void func_00110060(int, float *);
   void func_0012F120(float *);
@@ -72,48 +75,48 @@ void func_000E5610(int param_1)
   Matrix matrix;
   Matrix parent;
 
-  *(float *)(param_1 + 0xbbc) += *(float *)(param_1 + 0xb80) * 0.0003f;
-  func_00110060(*(int *)(*(int *)(param_1 + 0xba4) + 0x2c), &parent.m[0][0]);
+  *(float *)(rig + 0xbbc) += *(float *)(rig + 0xb80) * 0.0003f;
+  func_00110060(*(int *)(*(int *)(rig + 0xba4) + 0x2c), &parent.m[0][0]);
   func_0012F120(&matrix.m[0][0]);
-  func_0012FE20(&matrix.m[0][0], -*(float *)(param_1 + 0xbbc), 0, 0);
+  func_0012FE20(&matrix.m[0][0], -*(float *)(rig + 0xbbc), 0, 0);
   func_0012E760(&q.x);
-  func_0012E680(&q.x, *(int *)(param_1 + 0xbac) + 0xc0);
+  func_0012E680(&q.x, *(int *)(rig + 0xbac) + 0xc0);
   func_0012F7A0(&q.x, &matrix.m[0][0]);
   *(Vec3 *)matrix.m[3] = *(Vec3 *)&q;
-  vec3_add_to(matrix.m[3], *(int *)(param_1 + 0xbac) + 0xc0);
+  vec3_add_to(matrix.m[3], *(int *)(rig + 0xbac) + 0xc0);
   func_0012F2E0(&matrix.m[0][0], &parent.m[0][0]);
-  func_001105E0(*(int *)(param_1 + 0xbac), &matrix.m[0][0], 0);
+  func_001105E0(*(int *)(rig + 0xbac), &matrix.m[0][0], 0);
   func_0012F120(&matrix.m[0][0]);
-  func_0012FE20(&matrix.m[0][0], -*(float *)(param_1 + 0xbbc), 0, 0);
+  func_0012FE20(&matrix.m[0][0], -*(float *)(rig + 0xbbc), 0, 0);
   func_0012E760(&q.x);
-  func_0012E680(&q.x, *(int *)(param_1 + 0xbb0) + 0xc0);
+  func_0012E680(&q.x, *(int *)(rig + 0xbb0) + 0xc0);
   func_0012F7A0(&q.x, &matrix.m[0][0]);
   *(Vec3 *)matrix.m[3] = *(Vec3 *)&q;
-  vec3_add_to(matrix.m[3], *(int *)(param_1 + 0xbb0) + 0xc0);
+  vec3_add_to(matrix.m[3], *(int *)(rig + 0xbb0) + 0xc0);
   func_0012F2E0(&matrix.m[0][0], &parent.m[0][0]);
-  func_001105E0(*(int *)(param_1 + 0xbb0), &matrix.m[0][0], 0);
+  func_001105E0(*(int *)(rig + 0xbb0), &matrix.m[0][0], 0);
   offset.x = 0.0f;
   offset.y = 14.06f;
   offset.z = 0.0f;
   func_0012F120(&matrix.m[0][0]);
-  func_0012FE20(&matrix.m[0][0], -*(float *)(param_1 + 0xbbc), 0, 0);
+  func_0012FE20(&matrix.m[0][0], -*(float *)(rig + 0xbbc), 0, 0);
   vec3_rotate(&offset.x, &matrix.m[0][0]);
   offset.y += 14.06f;
   vec3_rotate(&offset.x, &parent.m[0][0]);
-  func_00110060(*(int *)(*(int *)(param_1 + 0xba4) + 0x2c), &matrix.m[0][0]);
+  func_00110060(*(int *)(*(int *)(rig + 0xba4) + 0x2c), &matrix.m[0][0]);
   vec3_add_to(matrix.m[3], (int)&offset);
-  func_001105E0(*(int *)(param_1 + 0xbb4), &matrix.m[0][0], 0);
+  func_001105E0(*(int *)(rig + 0xbb4), &matrix.m[0][0], 0);
   func_0012F120(&matrix.m[0][0]);
   float angle = func_00131610(-offset.y, 80.0f);
   func_0012FE20(&matrix.m[0][0], angle, 0, 0);
   func_0012E760(&q.x);
-  func_0012E680(&q.x, *(int *)(param_1 + 0xbb8) + 0xc0);
+  func_0012E680(&q.x, *(int *)(rig + 0xbb8) + 0xc0);
   func_0012F7A0(&q.x, &matrix.m[0][0]);
   *(Vec3 *)matrix.m[3] = *(Vec3 *)&q;
-  vec3_add_to(matrix.m[3], *(int *)(param_1 + 0xbb8) + 0xc0);
+  vec3_add_to(matrix.m[3], *(int *)(rig + 0xbb8) + 0xc0);
   func_0012F2E0(&matrix.m[0][0], &parent.m[0][0]);
   vec3_add_to(matrix.m[3], (int)&offset);
-  func_001105E0(*(int *)(param_1 + 0xbb8), &matrix.m[0][0], 0);
+  func_001105E0(*(int *)(rig + 0xbb8), &matrix.m[0][0], 0);
 }
 
 void func_000E5960(undefined4 param_1, undefined4 param_2)
