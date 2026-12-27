@@ -104,7 +104,7 @@ void _func_00088430(void)
   extern int D_00308158;
   extern char D_001D6CD4, D_001D6768;
   int strnicmp_ci(...);
-  int func_00080180(...);
+  int flies_create(...);
   int func_000959D0(...);
   int func_00110550(...);
   void __stdcall func_0006F540(void);
@@ -143,7 +143,7 @@ void _func_00088430(void)
           uVar4 = uVar4 + 1;
         } while (uVar4 < 0x20);
         iVar2 = *(int *)(*(int *)(D_00308158 + 0x1c) + 0x28) + iVar8;
-        uVar5 = func_00080180(&D_001D6768, iVar2 + 0x48, iVar2 + 0x54);
+        uVar5 = flies_create(&D_001D6768, iVar2 + 0x48, iVar2 + 0x54);
         iVar2 = func_000959D0(*(int *)(D_00308158 + 0x2c), local_20);
         if (iVar2 != 0) {
           func_00110550(iVar2, uVar5, 8);

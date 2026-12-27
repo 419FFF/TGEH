@@ -13,7 +13,7 @@ struct V3_80570 { float x, y, z; };
 struct C80A70 { float x, y, z, w; };
 struct S80A70 { int p[3]; char r, g, b, a; int u[2]; int v[2]; int t[2]; int pad[2]; };
 
-int func_00080180(int param_1, int *pos, int *range)
+int flies_create(int param_1, int *pos, int *range)
 {
   extern int D_002FBA80;
   extern int D_001D6770, D_001D6774, D_001D6778, D_001D677C;
