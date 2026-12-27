@@ -64,6 +64,10 @@ static inline void SetPadMatrix(unsigned int i, float *m)
     _func_0014ADB0(i + 2, m);
 }
 
+/* Sets the matrix of each of the first `count` pads (controllers) from its object: an object
+   that is set (objs[i] non-NULL) gets a matrix from its own transform, and an empty slot is
+   reset to its default. Pads 0 to 3 that have no object get a matrix from the camera-ish
+   default, in a critical section. */
 void update_pad_matrices(unsigned int count, char **objs)
 {
  extern int g_texture_lock, _D_003324C8, _D_003324AC, _D_00159EE8, _D_00159F44, _D_00332340;
@@ -129,7 +133,7 @@ void update_pad_matrices(unsigned int count, char **objs)
    if ((&_D_003324AC)[i * 32] != 0) { _D_00159EE8 |= 0x400; (&_D_00159F44)[i * 32] = 0; (&_D_003324AC)[i * 32] = 0; }
   }
  }
-  if (i < 4) {
+ if (i < 4) {
   j = i + 2;
   do {
    if (_func_00133C60(m60, i)) {
@@ -146,7 +150,7 @@ void update_pad_matrices(unsigned int count, char **objs)
    }
    i++; j++;
   } while (i < 4);
-  }
+ }
  RtlLeaveCriticalSection(&g_texture_lock);
 }
 
