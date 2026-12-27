@@ -128,7 +128,9 @@ bool func_0009CE20(char *str, int obj)
   return r;
 }
 
-void func_0009CE80(int p)
+/* Destroys object obj: first the child objects whose names start with obj's name and a '.',
+   then its type-specific data, its linked resource and the object itself. Clears obj's slot in g_objects. */
+void func_0009CE80(int obj)
 {
  extern unsigned D_003104B4;
  extern int g_objects[];
@@ -137,37 +139,37 @@ void func_0009CE80(int p)
  void _func_000688D0(int);
  void func_0001AC90(int),func_000688D0(int),func_0001CBF0(int),func_00027600(int),func_00105360(int),func_001027B0(int),func_0001B3E0(int);
  void func_0007E570(int),heap_free(int),func_00124B70(int),func_00088940(int,int),func_0009CDE0(int),func_0011C3E0(int),func_0009C240(int);
- char buf[256];
- unsigned i;
- char *q;
- int n;
- strcpy(buf,*(char**)(p+12));
- strcat(buf,".");
- for(i=*(unsigned short*)(p+84)+1;i<D_003104B4;i++){
- q=(char*)g_objects[i];
- if(q){
- n=strlen(buf);
- if(!strnicmp_ci(*(char**)(q+12),buf,n)&&!func_0013E600(*(char**)(q+12)+n,&D_001D73E4))func_0009CE80(g_objects[i]);
- else if(strnicmp_ci(*(char**)(g_objects[i]+12),buf,strlen(buf)))break;
+ char prefix[256];
+ unsigned idx;
+ char *child;
+ int prefix_len;
+ strcpy(prefix,*(char**)(obj+12));
+ strcat(prefix,".");
+ for(idx=*(unsigned short*)(obj+84)+1;idx<D_003104B4;idx++){
+  child=(char*)g_objects[idx];
+  if(child){
+   prefix_len=strlen(prefix);
+   if(!strnicmp_ci(*(char**)(child+12),prefix,prefix_len)&&!func_0013E600(*(char**)(child+12)+prefix_len,&D_001D73E4))func_0009CE80(g_objects[idx]);
+   else if(strnicmp_ci(*(char**)(g_objects[idx]+12),prefix,strlen(prefix)))break;
+  }
  }
+ switch(*(unsigned char*)(obj+18)){
+ case 9:if(*(char*)(obj+19)==55)func_00105360(obj);else func_001027B0(obj);break;
+ case 13:_func_000688D0(obj);break;
+ case 2:func_0001AC90(obj);break;
+ case 3:func_000688D0(obj);break;
+ case 4:func_0001CBF0(obj);break;
+ case 5:func_00027600(obj);break;
+ case 11:func_0001B3E0(obj);break;
  }
- switch(*(unsigned char*)(p+18)){
- case 9:if(*(char*)(p+19)==55)func_00105360(p);else func_001027B0(p);break;
- case 13:_func_000688D0(p);break;
- case 2:func_0001AC90(p);break;
- case 3:func_000688D0(p);break;
- case 4:func_0001CBF0(p);break;
- case 5:func_00027600(p);break;
- case 11:func_0001B3E0(p);break;
+ if(*(int*)(obj+96)){
+  if(*(unsigned char*)(obj+17)&32){func_0007E570(*(int*)(obj+96));heap_free(*(int*)(obj+96));}
+  else func_00124B70(*(int*)(obj+96));
  }
- if(*(int*)(p+96)){
- if(*(unsigned char*)(p+17)&32){func_0007E570(*(int*)(p+96));heap_free(*(int*)(p+96));}
- else func_00124B70(*(int*)(p+96));
- }
- if(*(int*)(p+44)&&*(char*)(p+18)!=9){func_00088940(*(int*)(p+44),1);func_0009CDE0(*(int*)(p+44));}
- func_0011C3E0(p);func_0009C240(p);heap_free(p);
+ if(*(int*)(obj+44)&&*(char*)(obj+18)!=9){func_00088940(*(int*)(obj+44),1);func_0009CDE0(*(int*)(obj+44));}
+ func_0011C3E0(obj);func_0009C240(obj);heap_free(obj);
  unsigned count=D_003104B4;
- for(i=0;i<count;++i)if(g_objects[i]==p)g_objects[i]=0;
+ for(idx=0;idx<count;++idx)if(g_objects[idx]==obj)g_objects[idx]=0;
 }
 
 void func_0009D080(void){extern int D_00308158,D_003104B4,D_0030BFE0,D_0030C498;extern int g_objects[],D_0030BFE8[];extern int func_0009CE80(...),func_0011B990(...),heap_free(...);int i;int base=D_00308158;int obj=*(int*)(base+0x18);i=D_003104B4;--i;if(i<0)goto done1;do{int x=g_objects[i];if(x)func_0009CE80(x);}while(--i>=0);done1:func_0011B990(obj);if(D_0030BFE0){heap_free(D_0030BFE0);D_0030BFE0=0;}unsigned i2=0;if((unsigned)D_0030C498>0)do{heap_free(D_0030BFE8[i2]);}while(++i2<(unsigned)D_0030C498);D_0030C498=0;D_003104B4=0;}
