@@ -79,7 +79,10 @@ void func_0009A1E0(void)
   }
 }
 
-void Scene_CollectVisibleObjects(void)
+// Fills g_visible_objects with the scene objects the camera can see and sets g_visible_count.
+// Each object is kept if it is in front of the camera and close enough, or far enough off
+// to be drawn small; flag 0x20 marks objects culled by distance and 0x10 marks visible ones.
+void _func_0009A460(void)
 {
   extern int g_visible_count, D_00313B60, g_scene, g_visible_objects;
   int func_001100A0(...);
@@ -90,39 +93,39 @@ void Scene_CollectVisibleObjects(void)
   float vec3_length_sq(...);
   int func_00110330(...);
   int camera;
-  unsigned int i;
-  int matrix;
-  float size;
-  float delta[3];
+  unsigned int layer;
+  int obj_xform;
+  float screen_size;
+  float offset[3];
   float dir[3];
-  int *node;
+  int *link;
   int obj;
-  float dist;
+  float dist_sq;
 
   g_visible_count = 0;
   func_001100A0(D_00313B60, &camera);
-  for (i = 0; i < *(unsigned int *)(g_scene + 0xe4); i++) {
-    for (node = *(int **)(*(int *)(g_scene + 0xe8 + i * 8) + 0x294); node != 0; node = (int *)*node) {
-      obj = node[2];
+  for (layer = 0; layer < *(unsigned int *)(g_scene + 0xe4); layer++) {
+    for (link = *(int **)(*(int *)(g_scene + 0xe8 + layer * 8) + 0x294); link != 0; link = (int *)*link) {
+      obj = link[2];
       if (*(int *)(obj + 0x98) == 0)
         continue;
       *(unsigned short *)(obj + 0x10) &= ~0x30;
       if ((*(unsigned char *)(*(int *)(obj + 0x2c) + 0x20) & 1) || (*(unsigned short *)(obj + 0x10) & 0x1080))
         continue;
-      func_001100A0(*(int *)(obj + 0x2c), &matrix);
-      vec3_sub(delta, matrix + 0x30, camera + 0x30);
-      Vec3Normalize(dir, delta);
-      if (func_0012E8C0(delta, camera + 0x20) > 0.5f) {
-        size = *(float *)(obj + 0x34) / vec3_length(delta);
-        if (vec3_length_sq(delta) >= 9000000.0f)
+      func_001100A0(*(int *)(obj + 0x2c), &obj_xform);
+      vec3_sub(offset, obj_xform + 0x30, camera + 0x30);
+      Vec3Normalize(dir, offset);
+      if (func_0012E8C0(offset, camera + 0x20) > 0.5f) {
+        screen_size = *(float *)(obj + 0x34) / vec3_length(offset);
+        if (vec3_length_sq(offset) >= 9000000.0f)
           *(unsigned short *)(obj + 0x10) |= 0x20;
-        if (size * 480.0f > 5.0f)
+        if (screen_size * 480.0f > 5.0f)
           continue;
       } else {
-        dist = vec3_length_sq(delta);
-        if (dist >= 250000.0f)
+        dist_sq = vec3_length_sq(offset);
+        if (dist_sq >= 250000.0f)
           *(unsigned short *)(obj + 0x10) |= 0x20;
-        if (dist < 2250000.0f)
+        if (dist_sq < 2250000.0f)
           continue;
       }
       func_00110330(*(int *)(obj + 0x2c), 0);
