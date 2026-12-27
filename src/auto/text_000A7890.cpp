@@ -9,6 +9,9 @@ extern "C" void _ReadWriteBarrier(void);
 
 #pragma optimize("", on)
 
+/* Shutdown step for the sprite and object cache: runs four cleanup calls, then for each cached
+   object drops one reference (the count at +0x2a) and releases it, releases the pending
+   object D_00312D74, and finally runs the last cleanup calls and the module teardown. */
 void func_000A7890(void)
 {
   int func_000A7030(...);
