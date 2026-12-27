@@ -78,7 +78,9 @@ int func_0012F7A0(...);
 void func_00106410(int p, float *in, int *out);
 
 #pragma optimize("y", on)
-void func_001064C0(int self, int object, unsigned char clear, unsigned char set, unsigned char mapClear, unsigned char mapSet, float scale, int transform)
+/* Stamps one object's footprint onto the map: the grid cells and map cells under its
+   rotated bounding box get their flags cleared (clear/mapClear) and set (set/mapSet). */
+void func_001064C0(int mapPtr, int obj, unsigned char clearBits, unsigned char setBits, unsigned char gridClearBits, unsigned char gridSetBits, float scale, int transform)
 {
   struct Vec {
     float x, y, z;
@@ -100,21 +102,21 @@ void func_001064C0(int self, int object, unsigned char clear, unsigned char set,
   __declspec(align(16)) float matrix[16];
   Vec corners[4];
   Vec4 position;
-  Map *map = (Map *)self;
+  Map *map = (Map *)mapPtr;
 
   if (!transform)
-    func_00110060(*(int *)(object + 0x2c), matrix);
+    func_00110060(*(int *)(obj + 0x2c), matrix);
   else
     MatrixStore(matrix, transform);
   {
     Vec half;
-    half.x = *(float *)(object + 0xf4);
-    half.y = *(float *)(object + 0xf8);
-    half.z = *(float *)(object + 0xfc);
+    half.x = *(float *)(obj + 0xf4);
+    half.y = *(float *)(obj + 0xf8);
+    half.z = *(float *)(obj + 0xfc);
     half *= scale;
-    position.x = *(float *)(object + 0xe8);
-    position.y = *(float *)(object + 0xec);
-    position.z = *(float *)(object + 0xf0);
+    position.x = *(float *)(obj + 0xe8);
+    position.y = *(float *)(obj + 0xec);
+    position.z = *(float *)(obj + 0xf0);
     func_0012F7A0(&position, matrix);
     corners[0].x = position.x - half.x;
     corners[0].y = 0;
@@ -143,14 +145,14 @@ void func_001064C0(int self, int object, unsigned char clear, unsigned char set,
   }
   for (int x = minx; x != maxx + 1; x++) {
     for (int y = miny; y != maxy + 1; y++) {
-      if (mapSet && map->GridContains(x, y)) {
-        unsigned char bits = mapClear;
+      if (gridSetBits && map->GridContains(x, y)) {
+        unsigned char bits = gridClearBits;
         Map *shared = (Map *)((int)map + (int)&matrix - (int)&matrix);
         Grid *grid = shared->grid;
         int index = grid->width * y + x;
         if ((grid->flags[index] & bits) == bits) {
-          *map->GridFlags(index) -= mapClear;
-          *map->GridFlags(index) |= mapSet;
+          *map->GridFlags(index) -= gridClearBits;
+          *map->GridFlags(index) |= gridSetBits;
         }
       }
       int cell[2];
@@ -160,9 +162,9 @@ void func_001064C0(int self, int object, unsigned char clear, unsigned char set,
         if (row == 0) row = cell[1];
         int index = map->size * row + cell[0];
         Cells *cells = map->cells;
-        if ((cells->data[index].flags & clear) == clear) {
-          *map->CellFlags(index) -= clear;
-          *map->CellFlags(index) |= set;
+        if ((cells->data[index].flags & clearBits) == clearBits) {
+          *map->CellFlags(index) -= clearBits;
+          *map->CellFlags(index) |= setBits;
         }
       }
     }
