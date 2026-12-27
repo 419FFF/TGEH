@@ -475,6 +475,8 @@ void func_00044BC0(int obj)
   }
 }
 
+// Places the camera at object p's position plus offset v, updates the room state for the
+// player and the camera, and refreshes the two HUD entries.
 void __cdecl func_00044C90(int p, float *v)
 {
   extern int D_00307DF8, D_00313B60, D_00313B54, D_002EEC00;
