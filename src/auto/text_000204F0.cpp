@@ -368,7 +368,7 @@ int func_00020F20(char *name)
   extern char D_001D29C7;
   int func_00116A90(...);
   int func_00131990(...);
-  int func_000EBB10(...);
+  int model_load_file(...);
   int func_00110170(...);
   int func_00110330(...);
   int list_push_front(...);
@@ -401,7 +401,7 @@ int func_00020F20(char *name)
     params.keep = 0;
     params.shared = 1;
     params.skin = slot + 1;
-    func_000EBB10(path, &params);
+    model_load_file(path, &params);
     *slot = params.mesh;
     func_00110170(params.mesh);
     func_00110330(*slot, 0);

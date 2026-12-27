@@ -361,7 +361,7 @@ void func_000EBAE0(void) {
   heap_free(_D_00324578);
 }
 
-void __cdecl _func_000EBB10(char *name, Loaded_000EBB10 *out)
+void __cdecl model_load_file(char *name, Loaded_000EBB10 *out)
 {
     unsigned int i;
 

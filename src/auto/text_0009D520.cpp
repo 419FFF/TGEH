@@ -195,7 +195,7 @@ void _func_0009DAF0(int param_1)
   int *func_0009C7A0(...);
   int func_001319B0(...);
   int func_00131990(...);
-  int func_000EBB10(...);
+  int model_load_file(...);
   int func_00110170(...);
   int func_0009C1F0(...);
   char **name;
@@ -225,7 +225,7 @@ void _func_0009DAF0(int param_1)
       params.skin = obj + 0x64;
       params.skin[0x30] = obj[0x13] == 0x3d;
     }
-    func_000EBB10(path, &params);
+    model_load_file(path, &params);
     *(int *)(obj + 0x5c) = params.anim;
     obj[0x57] = params.type;
     *(int *)(obj + 0x2c) = params.mesh;

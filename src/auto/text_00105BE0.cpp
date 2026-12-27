@@ -20,7 +20,7 @@ void _func_00105BE0(void)
   int func_000844E0(...);
   int func_000EBA80(...);
   int func_00131990(...);
-  int func_000EBB10(...);
+  int model_load_file(...);
   int func_000EBAE0(...);
   int func_00083DE0(...);
   int func_00110480(...);
@@ -37,7 +37,7 @@ void _func_00105BE0(void)
     func_000844E0();
     func_000EBA80(0x32);
     func_00131990(&D_001DE84C);
-    func_000EBB10(&D_001DE840, s.a);
+    model_load_file(&D_001DE840, s.a);
     func_00131990(&D_001D29C7);
     func_000EBAE0();
     D_003250FC = func_00083DE0(&D_001D6C80, c);

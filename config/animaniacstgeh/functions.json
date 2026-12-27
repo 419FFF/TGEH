@@ -562272,6 +562272,7 @@
   "func_000E2080": "path_build_route",
   "func_000E78A0": "slot_update_state",
   "func_000EAE90": "witch_update",
+  "func_000EBB10": "model_load_file",
   "func_000ECF20": "Level_Load",
   "func_000EF5D0": "scene_init",
   "func_000F8B60": "Camera_UpdateRooms",

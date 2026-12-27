@@ -22,7 +22,7 @@
   float func_00131220(float);
   int sound_find(char *, void *);
   void func_00131990(char *);
-  void func_000EBB10(char *, ModelInfo *);
+  void model_load_file(char *, ModelInfo *);
   void func_00110170(int);
   void func_00110330(int, int);
   int func_00131460(int);
@@ -217,7 +217,7 @@
       strcat(path, ".mdl");
       memset(&info, 0, sizeof(info));
       info.unk_11 = 0;
-      func_000EBB10(path, &info);
+      model_load_file(path, &info);
       *(int *)(s + 0x9c) = info.mesh;
       func_00110170(info.mesh);
       func_00110330(*(int *)(s + 0x9c), 0);
