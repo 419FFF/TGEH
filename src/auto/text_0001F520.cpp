@@ -409,6 +409,11 @@ void func_0001FF10(int p)
 }
 
 #pragma optimize("y", on)
+/* Runs one frame of an enemy's brain. The brain (at self+0x110) is a small state machine:
+   0 starts a walk, 1 walks along the path (switching to 3 once it is near the next point),
+   2 waits for the hit animation to finish and then picks the next path, 3 starts the
+   run-along animation, 4 steers toward the path and draws the actor, 5 is idle.
+   A hit plays a sound and, if there is a hit animation, fires the hit event. */
 void enemy_brain_update(int self)
 {
     struct Vec3 { float x, y, z; };
