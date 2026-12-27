@@ -15,40 +15,44 @@ if(_func_00102810(p)){*f+=25.0f;if(*f>1.0f)*f=1.0f;}
 else{*f-=25.0f;if(*f<0.0f)*f=0.0f;}
 }
 
+// Hands the held object to this node. Among the nodes in this node's list that
+// hold something (and are not flagged 0x10 or 0x20), the one farthest from the
+// camera gives up its held object (+0xb8) to self, and self and that node swap
+// their 0x10 and 0x20 flag bits.
 void func_00102F50(int self)
 {
     int func_001100A0(...); int vec3_sub(...); float vec3_length(...); int func_00102A80(...); int func_0011C3E0(...); int func_00128C00(...);
     extern int D_00324BD4; extern char D_001E5EC9;
-    int loc; float v[4];
+    int camera_mtx; float v[4];
     float maxDist;
     int best;
-    int *n;
-    func_001100A0(D_00324BD4, &loc);
-    vec3_sub(v, self + 0xe4, loc + 0x30);
+    int *node;
+    func_001100A0(D_00324BD4, &camera_mtx);
+    vec3_sub(v, self + 0xe4, camera_mtx + 0x30);
     maxDist = vec3_length(v);
     best = 0;
-    for (n = *(int**)(*(int*)(self + 0x78) + 8); n; n = (int*)*n) {
-        int o = n[1];
-        func_00102A80(o);
-        if (*(int*)(o + 0xb8)) {
-            unsigned short fl = *(unsigned short*)(o + 0xb6);
-            unsigned char b5 = (unsigned char)(fl >> 5) & 1;
-            if (!b5) {
-                unsigned char b4 = (unsigned char)(fl >> 4) & 1;
-                if (!b4) {
-                    func_001100A0(D_00324BD4, &loc);
-                    vec3_sub(v, o + 0xe4, loc + 0x30);
+    for (node = *(int**)(*(int*)(self + 0x78) + 8); node; node = (int*)*node) {
+        int other = node[1];
+        func_00102A80(other);
+        if (*(int*)(other + 0xb8)) {
+            unsigned short flags = *(unsigned short*)(other + 0xb6);
+            unsigned char bit5 = (unsigned char)(flags >> 5) & 1;
+            if (!bit5) {
+                unsigned char bit4 = (unsigned char)(flags >> 4) & 1;
+                if (!bit4) {
+                    func_001100A0(D_00324BD4, &camera_mtx);
+                    vec3_sub(v, other + 0xe4, camera_mtx + 0x30);
                     float d = vec3_length(v);
-                    if (d > maxDist) { maxDist = d; best = o; }
+                    if (d > maxDist) { maxDist = d; best = other; }
                 }
             }
         }
     }
     if (best) {
-        int h;
+        int held;
         unsigned char mine, theirs;
         *(unsigned short*)(best + 0xb6) &= ~2;
-        h = *(int*)(best + 0xb8);
+        held = *(int*)(best + 0xb8);
         if (D_001E5EC9) {
             if (*(int*)(best + 0x88) || *(int*)(best + 0x8c)) func_0011C3E0(best + 0x88);
             *(int*)(best + 0x88) = 0;
@@ -56,7 +60,7 @@ void func_00102F50(int self)
             if (*(int*)(best + 0xb8)) func_00128C00(*(int*)(best + 0xb8));
         }
         *(int*)(best + 0xb8) = 0;
-        *(int*)(self + 0xb8) = h;
+        *(int*)(self + 0xb8) = held;
         mine = (unsigned char)(*(unsigned short*)(self + 0xb6) >> 4) & 1;
         theirs = (unsigned char)(*(unsigned short*)(best + 0xb6) >> 4) & 1;
         if (theirs) *(unsigned short*)(self + 0xb6) |= 0x10; else *(unsigned short*)(self + 0xb6) &= ~0x10;
