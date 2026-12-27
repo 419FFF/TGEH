@@ -439,7 +439,9 @@ void func_00059320(float *p, float t, float *q)
     func_000139C0(r, *(int *)&t);
 }
 #pragma optimize("", on)
-void func_00059390(char *param_1, float *param_2)
+/* Splits a quad into the two edge pairs nearest each other and stores them in out (at +0x14
+   and +0x1c); recurses with a smaller scale until the split passes the checks. */
+void func_00059390(char *out, float *pts)
 {
   extern float func_0012E780(float *, float *);
   void func_00059260(char *, float *);
@@ -454,31 +456,31 @@ void func_00059390(char *param_1, float *param_2)
   int i, j;
   Vec2 t, u;
 
-  if (func_0012E780(param_2, param_2 + 2) < 5.0f) {
-    func_00059260(param_1, param_2);
+  if (func_0012E780(pts, pts + 2) < 5.0f) {
+    func_00059260(out, pts);
     return;
   }
-  *param_1 = 0;
-  float f = param_2[8];
-  *(float *)(param_1 + 0x24) = f;
-  t.x = param_2[5];
-  t.y = -param_2[4];
-  a.scale(*(float *)(param_1 + 0x24), *(float *)(param_1 + 0x24), t);
+  *out = 0;
+  float f = pts[8];
+  *(float *)(out + 0x24) = f;
+  t.x = pts[5];
+  t.y = -pts[4];
+  a.scale(*(float *)(out + 0x24), *(float *)(out + 0x24), t);
   b.x = -a.x;
   b.y = -a.y;
-  u.x = param_2[7];
-  u.y = -param_2[6];
-  c.scale(*(float *)(param_1 + 0x24), *(float *)(param_1 + 0x24), u);
+  u.x = pts[7];
+  u.y = -pts[6];
+  c.scale(*(float *)(out + 0x24), *(float *)(out + 0x24), u);
   e.x = -c.x;
   e.y = -c.y;
-  a.x += param_2[0];
-  a.y += param_2[1];
-  b.x += param_2[0];
-  b.y += param_2[1];
-  c.x += param_2[2];
-  c.y += param_2[3];
-  e.x += param_2[2];
-  e.y += param_2[3];
+  a.x += pts[0];
+  a.y += pts[1];
+  b.x += pts[0];
+  b.y += pts[1];
+  c.x += pts[2];
+  c.y += pts[3];
+  e.x += pts[2];
+  e.y += pts[3];
   dist[0] = func_0012E780(&a.x, &c.x);
   dist[1] = func_0012E780(&a.x, &e.x);
   dist[2] = func_0012E780(&b.x, &c.x);
@@ -496,41 +498,41 @@ void func_00059390(char *param_1, float *param_2)
   for (i = 0; i != 4; i++) {
     switch (order[i]) {
     case 0:
-      *(float *)(param_1 + 0x14) = a.x;
-      *(float *)(param_1 + 0x18) = a.y;
-      *(float *)(param_1 + 0x1c) = c.x;
-      *(float *)(param_1 + 0x20) = c.y;
+      *(float *)(out + 0x14) = a.x;
+      *(float *)(out + 0x18) = a.y;
+      *(float *)(out + 0x1c) = c.x;
+      *(float *)(out + 0x20) = c.y;
       break;
     case 1:
-      *(float *)(param_1 + 0x14) = a.x;
-      *(float *)(param_1 + 0x18) = a.y;
-      *(float *)(param_1 + 0x1c) = e.x;
-      *(float *)(param_1 + 0x20) = e.y;
+      *(float *)(out + 0x14) = a.x;
+      *(float *)(out + 0x18) = a.y;
+      *(float *)(out + 0x1c) = e.x;
+      *(float *)(out + 0x20) = e.y;
       break;
     case 2:
-      *(float *)(param_1 + 0x14) = b.x;
-      *(float *)(param_1 + 0x18) = b.y;
-      *(float *)(param_1 + 0x1c) = c.x;
-      *(float *)(param_1 + 0x20) = c.y;
+      *(float *)(out + 0x14) = b.x;
+      *(float *)(out + 0x18) = b.y;
+      *(float *)(out + 0x1c) = c.x;
+      *(float *)(out + 0x20) = c.y;
       break;
     case 3:
-      *(float *)(param_1 + 0x14) = b.x;
-      *(float *)(param_1 + 0x18) = b.y;
-      *(float *)(param_1 + 0x1c) = e.x;
-      *(float *)(param_1 + 0x20) = e.y;
+      *(float *)(out + 0x14) = b.x;
+      *(float *)(out + 0x18) = b.y;
+      *(float *)(out + 0x1c) = e.x;
+      *(float *)(out + 0x20) = e.y;
       break;
     }
-    switch (func_00058C80(param_1, param_2)) {
+    switch (func_00058C80(out, pts)) {
     case 0:
       return;
     case 2:
-      param_2[8] *= 0.75f;
-      func_00059390(param_1, param_2);
+      pts[8] *= 0.75f;
+      func_00059390(out, pts);
       return;
     }
   }
-  param_1[0x4c] = 1;
-  func_00059390(param_1, param_2);
+  out[0x4c] = 1;
+  func_00059390(out, pts);
 }
 
 extern float float_1_0;
