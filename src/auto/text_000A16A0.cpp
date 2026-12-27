@@ -92,7 +92,10 @@ void anim_item_load(int param_1, int *param_2, int param_3)
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-AnimSet *anim_set_build(AnimArchive *arc, char *suffix, int type)
+// Builds the AnimSet for an archive: every entry whose data file (prefix + name + suffix, with
+// the extension for its type) exists becomes an item. Links the set into the archive's list and,
+// unless load_type is 3, loads each item.
+AnimSet *anim_set_build(AnimArchive *archive, char *suffix, int load_type)
 {
     extern char *func_00116A90(int, int, int);
     extern bool func_00131A10(char *);
@@ -106,9 +109,9 @@ AnimSet *anim_set_build(AnimArchive *arc, char *suffix, int type)
     char path[128];
     char file[128];
     unsigned int num = 0;
-    for (unsigned int i = 0; i < arc->count; i++) {
-        AnimEntry *entry = &arc->entries[i];
-        strcpy(path, arc->prefix);
+    for (unsigned int i = 0; i < archive->count; i++) {
+        AnimEntry *entry = &archive->entries[i];
+        strcpy(path, archive->prefix);
         strcat(path, entry->name);
         strcat(path, suffix);
         valid[i] = 1;
@@ -142,25 +145,25 @@ AnimSet *anim_set_build(AnimArchive *arc, char *suffix, int type)
     AnimSet *set = (AnimSet *)func_00116A90(num * 8 + 0x3c, 1, 1);
     set->items = (AnimItem *)((char *)set + 0x3c);
     strcpy(set->suffix, suffix);
-    set->arc = arc;
-    list_push_front(arc, set, set);
-    if ((char *)arc == D_003080B0 + 0x64 || (char *)arc == D_00307D00 + 0x64 || (char *)arc == D_00307CFC + 0x64)
+    set->arc = archive;
+    list_push_front(archive, set, set);
+    if ((char *)archive == D_003080B0 + 0x64 || (char *)archive == D_00307D00 + 0x64 || (char *)archive == D_00307CFC + 0x64)
         func_00116800(D_00307CF4);
     if (num > 0) {
         func_0011B810(1);
         set->num = 0;
-        for (unsigned int j = 0; j < arc->count; j++) {
+        for (unsigned int j = 0; j < archive->count; j++) {
             if (valid[j]) {
                 AnimItem *item = &set->items[set->num];
-                item->entry = &arc->entries[j];
-                if (type != 3)
-                    anim_item_load((int)set, (int *)item, type);
+                item->entry = &archive->entries[j];
+                if (load_type != 3)
+                    anim_item_load((int)set, (int *)item, load_type);
                 set->num++;
             }
         }
         func_0011B810(0);
     }
-    if ((char *)arc == D_003080B0 + 0x64 || (char *)arc == D_00307D00 + 0x64 || (char *)arc == D_00307CFC + 0x64)
+    if ((char *)archive == D_003080B0 + 0x64 || (char *)archive == D_00307D00 + 0x64 || (char *)archive == D_00307CFC + 0x64)
         func_00116820();
     return set;
 }
