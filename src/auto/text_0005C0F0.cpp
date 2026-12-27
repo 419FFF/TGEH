@@ -313,6 +313,7 @@ void _func_0005C6C0(void)
 
 void __cdecl _func_0005C780(void) { extern unsigned char _D_002EECB0; extern int _D_002EED60; extern int _D_00313B60; extern int _D_002EECA0; extern int _D_002EED18; extern int _D_002EEC00; extern void __cdecl _func_00122780(int); extern int __cdecl _func_000F8F40(int); extern void __cdecl _func_000639A0(void); extern void __cdecl _func_00060F70(void); extern void __cdecl _func_0005E650(void); extern void __cdecl _func_000638D0(void); extern void __cdecl _func_001227E0(int); if(!_D_002EECB0){ _func_00122780(_D_002EED60); _D_002EED18=_func_000F8F40(**(int **)(_D_00313B60+0x2c)); if(_D_002EEC00==_D_002EECA0){ switch(_D_002EEC00){ case 1: _func_0005E650(); _func_000638D0(); break; case 6: _func_00060F70(); break; case 23: _func_000639A0(); break; } } _func_001227E0(_D_002EED60); _D_002EECB0=1; } }
 
+/* Per-frame camera update: sets the camera's distance and speed for the current mode, switches the camera to the next mode when one was requested (running the leave and enter handlers), then runs the handler for the current mode and remembers the frame's pause state. */
 void func_0005C800()
 {
     extern int D_002EED14, D_002EEC00, D_002EECA0, D_002EEC04, D_00313B60, D_002EED60, g_player;
