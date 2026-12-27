@@ -562097,6 +562097,7 @@
   "D_002EEF30": "g_cameraMatrix",
   "D_00304200": "effect_slots",
   "D_00305E20": "effect_slot_count",
+  "D_00306ED0": "trail_parts",
   "D_00307BE4": "trail_head",
   "D_00307DF8": "g_player",
   "D_00313918": "g_exitPromptKind",

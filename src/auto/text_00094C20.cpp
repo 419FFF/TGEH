@@ -32,7 +32,7 @@ void trail_update_and_draw(void)
   extern int D_00307B50, D_00307B54, D_00307B5C, D_00307B58, trail_head;
   extern char D_001D7138, D_001D71F0, D_001D3BC4;
   extern char D_00307B60[100];
-  extern Part D_00306ED0[100];
+  extern Part trail_parts[100];
   extern Part D_00307BC8;
   extern float D_001D29E0, D_001D27B8;
   extern int D_00332738, D_0033273C, D_00332740;
@@ -87,14 +87,14 @@ void trail_update_and_draw(void)
     for (i = 0; i < 100; i++) {
       if (D_00307B60[i] == 0) {
         if (i != -1) {
-          D_00306ED0[i].a[0] = mm[0][12];
-          D_00306ED0[i].a[1] = mm[0][13];
-          D_00306ED0[i].a[2] = mm[0][14];
-          D_00306ED0[i].b[0] = mm[1][12];
-          D_00306ED0[i].b[1] = mm[1][13];
-          D_00306ED0[i].b[2] = mm[1][14];
-          D_00306ED0[i].next = trail_head;
-          D_00306ED0[i].life = 1.0f;
+          trail_parts[i].a[0] = mm[0][12];
+          trail_parts[i].a[1] = mm[0][13];
+          trail_parts[i].a[2] = mm[0][14];
+          trail_parts[i].b[0] = mm[1][12];
+          trail_parts[i].b[1] = mm[1][13];
+          trail_parts[i].b[2] = mm[1][14];
+          trail_parts[i].next = trail_head;
+          trail_parts[i].life = 1.0f;
           trail_head = i;
           D_00307B60[i] = 1;
         }
@@ -103,14 +103,14 @@ void trail_update_and_draw(void)
     }
   }
   j = trail_head;
-  for (i = j; i != -1; i = D_00306ED0[i].next)
-    D_00306ED0[i].life -= D_001D29E0;
+  for (i = j; i != -1; i = trail_parts[i].next)
+    trail_parts[i].life -= D_001D29E0;
   prev = &D_00307BC8;
-  Part (&pool)[100] = D_00306ED0;
+  Part (&pool)[100] = trail_parts;
   if (j != -1) {
     do {
       i = prev->next;
-      q = &D_00306ED0[i];
+      q = &trail_parts[i];
       if (pool[i].life < D_001D27B8) {
         D_00307B60[i] = 0;
         prev->next = q->next;
@@ -135,7 +135,7 @@ void trail_update_and_draw(void)
   if (trail_head != -1) {
     pn = &trail_head;
     do {
-      q = &D_00306ED0[*pn];
+      q = &trail_parts[*pn];
       if (prev != &D_00307BC8) {
         C[3] = prev->life;
         C[7] = q->life;
@@ -164,7 +164,7 @@ void trail_update_and_draw(void)
         func_00137A70(&C[4]);
         func_00137A90(1.0f, 1.0f);
       }
-      prev = &D_00306ED0[*pn];
+      prev = &trail_parts[*pn];
       pn = &prev->next;
     } while (prev->next != -1);
   }
