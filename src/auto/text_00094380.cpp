@@ -110,6 +110,8 @@ void func_000947D0(void) {
     func_0011D0E0((int)&D_001D71C0);
 }
 
+// Sets up an effect object's vertex buffer, a mirrored copy, colours, scale and
+// the object's five attribute blocks. Random values come from _func_00131760 (0..1).
 void _func_000947E0(Buf **out, int obj)
 {
   extern float D_001D27B0, D_001D2BF4, D_001D411C;
@@ -123,21 +125,22 @@ void _func_000947E0(Buf **out, int obj)
   void _func_0011CE50(...);
   void _func_0011CF30(...);
   void _func_0011CFC0(...);
-  unsigned int i;
-  float f;
+  unsigned int off;
+  float r;
   *out = _func_0011CD40(10,10,1,4,1);
-  for (i = 0; i < 0x78; i += 0xc) {
-    f = _func_00131760();
-    *(float *)(i + (char *)(*out)->a) = f + f - D_001D27B0;
-    f = _func_00131760();
-    *(float *)((char *)(*out)->a + 4 + i) = f + f - D_001D27B0;
-    f = _func_00131760();
-    *(float *)((char *)(*out)->a + 8 + i) = f + f - D_001D27B0;
-    _func_0012EA60((float *)((char *)(*out)->a + i));
-    *(float *)((char *)(*out)->a + i) = _func_00131760() * *(float *)((char *)(*out)->a + i) * 5.0f;
-    *(float *)((char *)(*out)->a + 4 + i) = _func_00131760() * *(float *)((char *)(*out)->a + 4 + i) * 5.0f;
-    *(float *)((char *)(*out)->a + 8 + i) = _func_00131760() * *(float *)((char *)(*out)->a + 8 + i) * 5.0f;
+  for (off = 0; off < 0x78; off += 0xc) {
+    r = _func_00131760();
+    *(float *)(off + (char *)(*out)->a) = r + r - D_001D27B0;
+    r = _func_00131760();
+    *(float *)((char *)(*out)->a + 4 + off) = r + r - D_001D27B0;
+    r = _func_00131760();
+    *(float *)((char *)(*out)->a + 8 + off) = r + r - D_001D27B0;
+    _func_0012EA60((float *)((char *)(*out)->a + off));
+    *(float *)((char *)(*out)->a + off) = _func_00131760() * *(float *)((char *)(*out)->a + off) * 5.0f;
+    *(float *)((char *)(*out)->a + 4 + off) = _func_00131760() * *(float *)((char *)(*out)->a + 4 + off) * 5.0f;
+    *(float *)((char *)(*out)->a + 8 + off) = _func_00131760() * *(float *)((char *)(*out)->a + 8 + off) * 5.0f;
   }
+  /* b: mirrored copy of a with the negated x and y/z components, w = 1 */
 #define NEG(o) *(float *)((char *)(*out)->b + (o)) = (float)-((double)*(float *)((char *)(*out)->a + (o)) * D_001D2BF4)
 #define ONE(o) *(int *)((char *)(*out)->b + (o)) = 0x3f800000
   NEG(0); ONE(4); NEG(8);
@@ -152,11 +155,14 @@ void _func_000947E0(Buf **out, int obj)
   NEG(0x6c); ONE(0x70); NEG(0x74);
 #undef NEG
 #undef ONE
+  /* c: four colour components, 0.5 0.5 0.5 1.0 */
   ((int *)(*out)->c)[0] = 0x3f000000; ((int *)(*out)->c)[1] = 0x3f000000; ((int *)(*out)->c)[2] = 0x3f000000; ((int *)(*out)->c)[3] = 0x3f800000;
-  for (i = 0; i < 0x20; i += 8) {
-    *(float *)(i + (char *)(*out)->d) = (_func_00131760() + D_001D27B0) * D_001D411C;
-    *(float *)((char *)(*out)->d + 4 + i) = (_func_00131760() + D_001D27B0) * D_001D411C;
+  /* d: eight random values in -1..1 scaled by D_001D411C */
+  for (off = 0; off < 0x20; off += 8) {
+    *(float *)(off + (char *)(*out)->d) = (_func_00131760() + D_001D27B0) * D_001D411C;
+    *(float *)((char *)(*out)->d + 4 + off) = (_func_00131760() + D_001D27B0) * D_001D411C;
   }
+  /* e: zero vector followed by (1, 1) */
   ((int *)(*out)->e)[0] = 0; ((int *)(*out)->e)[1] = 0; ((int *)(*out)->e)[2] = 0x3f800000; ((int *)(*out)->e)[3] = 0x3f800000;
   _func_0011CDF0(obj);
   _func_0011CE10(obj, 0);
