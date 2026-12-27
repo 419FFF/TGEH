@@ -105,6 +105,8 @@ void * func_001373A0(void)
   func_00133CF0(0x200,0x200,1,1,((undefined *)&D_00332298),D_0033231C);
   return ((undefined *)&D_00332298);
 }
+/* Runs the screen's render loop: locks the texture cache, works out the UV rectangle for the
+   current frame, then each pass draws the layer and syncs its render state registers. */
 void func_00137400(void)
 {
  extern unsigned char D_00332711; extern int D_00332714; extern int g_texture_lock;
