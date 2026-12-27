@@ -143,7 +143,10 @@ void func_0007B1B0(void)
  func_0011D0E0(&D_001D65B8);
 }
 
-void func_0007B1D0(void)
+/* Creates the two white-cloud puff emitters (the sprite "sprites/whitecloud.tga") and adds
+   them to the effect list; the first puff emitter's settings are reused for the second
+   with its own spawn count and lifetime. */
+void _func_0007B1D0(void)
 {
   extern undefined D_001D65D4;
   extern undefined D_001D65C8;
@@ -153,36 +156,36 @@ void func_0007B1D0(void)
   extern char D_002FA6D4;
   int func_0011E840(...); int func_0011DD60(...); int func_0011E830(...); int func_0011DEF0(...); int func_00110480(...);
   union { double align; int s[0x3d]; } u;
-  int *s = u.s;
-  memset(s, 0, 0xf4);
-  s[0x3c] = 10;
-  s[0x39] = 10;
-  s[0x2e] = 4;
-  s[0x2f] = 5;
-  s[0x24] = 2;
-  s[0x25] = 2;
-  s[0x2a] = 3;
-  s[0x36] = 0;
-  s[0x37] = 0;
-  strcpy((char *)s, "sprites/whitecloud.tga");
-  s[0x3b] = 0x58;
-  D_002FA6D8 = func_0011E840(&D_001D65D4, s);
+  int *settings = u.s;
+  memset(settings, 0, 0xf4);
+  settings[0x3c] = 10;
+  settings[0x39] = 10;
+  settings[0x2e] = 4;
+  settings[0x2f] = 5;
+  settings[0x24] = 2;
+  settings[0x25] = 2;
+  settings[0x2a] = 3;
+  settings[0x36] = 0;
+  settings[0x37] = 0;
+  strcpy((char *)settings, "sprites/whitecloud.tga");
+  settings[0x3b] = 0x58;
+  D_002FA6D8 = func_0011E840(&D_001D65D4, settings);
   D_002FA6DC = func_0011DD60(&D_001D65C0, 10, D_002FA6D8, *(int *)(D_002FA6D8 + 0x14c));
   func_0011E830(D_002FA6D8, D_002FA6DC);
   func_0011DEF0(D_002FA6DC);
   func_00110480(D_0030809C, D_002FA6D8, 8);
-  s[0x2e] = 4;
-  s[0x2f] = 5;
-  s[0x24] = 2;
-  s[0x25] = 2;
-  s[0x2a] = 3;
-  s[0x36] = 0;
-  s[0x37] = 0;
-  s[0x3c] = 10;
-  s[0x39] = 0x1e;
-  strcpy((char *)s, "sprites/whitecloud.tga");
-  s[0x3b] = 0x58;
-  D_002FA6C8 = func_0011E840(&D_001D65C8, s);
+  settings[0x2e] = 4;
+  settings[0x2f] = 5;
+  settings[0x24] = 2;
+  settings[0x25] = 2;
+  settings[0x2a] = 3;
+  settings[0x36] = 0;
+  settings[0x37] = 0;
+  settings[0x3c] = 10;
+  settings[0x39] = 0x1e;
+  strcpy((char *)settings, "sprites/whitecloud.tga");
+  settings[0x3b] = 0x58;
+  D_002FA6C8 = func_0011E840(&D_001D65C8, settings);
   D_002FA6CC = func_0011DD60(&D_001D65B8, 0x1e, D_002FA6C8, *(int *)(D_002FA6C8 + 0x14c));
   func_0011E830(D_002FA6C8, D_002FA6CC);
   func_0011DEF0(D_002FA6CC);
