@@ -565,6 +565,8 @@ void func_00087DB0(void)
 }
 
 #pragma inline_depth(0)
+/* Shutdown of the level/game subsystems: calls each module's teardown in order,
+ * then frees the buffer D_00307C08 and clears its pointer. */
 void func_00087FE0(void)
 {
   extern int D_00307C08;
