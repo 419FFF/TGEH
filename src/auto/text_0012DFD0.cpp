@@ -125,7 +125,7 @@ void _func_0012E280(unsigned int *out, unsigned char *in)
 int _func_0012E2E0(int param_1)
 {
   int file_open(...), _func_00116A90(...), _func_00131EB0(...), _func_00131D60(...), _func_0012E280(...), _func_00131D10(...);
-  char _func_00131FD0(...);
+  char file_at_end(...);
   int fp, obj;
   U_0012E2E0 tag, size;
   unsigned char fmt[16];
@@ -136,7 +136,7 @@ int _func_0012E2E0(int param_1)
   fp = file_open(param_1, 0);
   obj = _func_00116A90(0x28, 1, 1);
   _func_00131EB0(fp, 0xc, 0);
-  c = _func_00131FD0(fp);
+  c = file_at_end(fp);
   for (;;) {
     if (c || !_func_00131D60(fp, &tag, 4) || !_func_00131D60(fp, &size, 4)) {
       _func_00131D10(fp);
@@ -169,13 +169,13 @@ int _func_0012E2E0(int param_1)
         }
       }
     }
-    c = _func_00131FD0(fp);
+    c = file_at_end(fp);
   }
 }
 
 extern int func_00131D60(void *, void *, int);
 extern int func_00116A90(int, int, int);
-extern char func_00131FD0(void *);
+extern char file_at_end(void *);
 extern void func_0012E280(int, void *);
 extern void func_00131EB0(void *, unsigned int, int);
 extern unsigned int func_00131FB0(void *);
@@ -189,7 +189,7 @@ int func_0012E460(void *f)
 
     func_00131D60(f, riff, 12);
     obj = (unsigned int *)func_00116A90(0x28, 1, 1);
-    while (!func_00131FD0(f)) {
+    while (!file_at_end(f)) {
         if (!func_00131D60(f, tag, 4)) break;
         if (!func_00131D60(f, &size, 4)) break;
         size.v = (((size.b[3] << 8 | size.b[2]) << 8 | size.b[1]) << 8) | size.b[0];

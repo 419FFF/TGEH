@@ -562263,6 +562263,7 @@
   "func_0012F610": "vec3_rotate",
   "func_0012FF40": "mat4_invert",
   "func_00131C80": "file_open",
+  "func_00131FD0": "file_at_end",
   "func_00135280": "texture_load_desc",
   "func_00135BA0": "render_state_reset",
   "func_00136510": "camera_set_viewport",

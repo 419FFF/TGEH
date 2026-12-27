@@ -93,7 +93,7 @@ int func_00131FB0(int p)
  return *(int *)(p+0x14);
 }
 
-bool func_00131FD0(int p)
+bool file_at_end(int p)
 {
  extern volatile int D_00331B70; bool func_00148AF0(...); int __stdcall func_0010BF0E(int,int);
  while(D_00331B70) ;

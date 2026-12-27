@@ -117,7 +117,7 @@ void func_000667E0(void)
   int func_0011BF40(char *, int);
   int file_open(char *, int);
   void func_00131D60(int, char *, int);
-  char func_00131FD0(int);
+  char file_at_end(int);
   void func_00131D10(int);
   void *func_00116A90(int, int, int);
   extern int D_002F77A0, D_002F7798, D_002F77AC, D_002F7784, D_00313B6C;
@@ -147,7 +147,7 @@ void func_000667E0(void)
     case 4: file = file_open(D_001D55F4, 0); break;
   }
   i = 0;
-  while (!func_00131FD0(file))
+  while (!file_at_end(file))
   {
     func_00131D60(file, &text[i], 1);
     if (text[i] == '\n')

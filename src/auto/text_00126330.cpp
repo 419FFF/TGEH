@@ -17,7 +17,7 @@ int load_key_value_file(int name)
     int func_00116A90(...);
     int func_00117100(...);
     int file_open(...);
-    char func_00131FD0(...);
+    char file_at_end(...);
     int func_00131D60(...);
     int func_00131D10(...);
     int func_00117130(...);
@@ -36,9 +36,9 @@ int load_key_value_file(int name)
     int f;
     func_00117100();
     f = file_open(name, 0);
-    while (!func_00131FD0(f)) {
+    while (!file_at_end(f)) {
         int i = 0;
-        while (!func_00131FD0(f)) {
+        while (!file_at_end(f)) {
             func_00131D60(f, &line[i], 1);
             if (line[i] == '\r') {
                 line[i] = 0;
