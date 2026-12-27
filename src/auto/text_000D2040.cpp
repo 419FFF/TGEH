@@ -174,7 +174,7 @@ void _func_000D2040(void)
 }
 
 extern "C" void __cdecl _func_000D2360_unused(void);
-void _func_000D2360(void)
+void RotatingPlatform_Update(void)
 {
     extern unsigned D_00307DF8, D_00307D08;
     extern float D_0031AC58, D_001E461C, float_0_0, D_00317260, D_0031AC6C, D_00317274, D_0031AA08;

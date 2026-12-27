@@ -25,7 +25,7 @@ int func_000C1870(...); int func_000C1A70(...);
 int func_000E7050(...); int func_000E5DA0(...); int func_000E70D0(...); int func_000E6C30(...);
 int func_000E6FC0(...); int func_000E6A20(...); int func_000E3EC0(...);
 int func_000D83B0(...); int func_000D8090(...); int func_000D9B60(...); int func_000D9430(...);
-int func_000CD000(...); int func_000D19D0(...); int func_000CC9B0(...); int func_000D2360(...);
+int func_000CD000(...); int func_000D19D0(...); int func_000CC9B0(...); int RotatingPlatform_Update(...);
 int func_000D2750(...); int func_000CCDB0(...);
 int func_000C9270(...); int func_000C91C0(...); int func_000C9000(...); int func_000C8180(...);
 int func_000C0A50(...); int func_000C1730(...); int func_000C1720(...); int func_000C14F0(...);
@@ -110,7 +110,7 @@ void func_000B58C0(int param_1, int param_2)
     else if (b0) func_000CCDB0();
     else if (b6) func_000CD000();
     else if (b1) func_000D2750();
-    else if (b2) func_000D2360();
+    else if (b2) RotatingPlatform_Update();
     else if (b5) func_000CC9B0();
     else if (b3) func_000D19D0();
     break;
