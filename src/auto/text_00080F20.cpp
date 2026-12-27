@@ -14,7 +14,10 @@ static inline PENode *PENode_Root(PENode *n) { PENode *r = n; PENode **p = n->pa
 struct Emitter { int u0; float *pos; int u8; float *vel; int u10; float *col; int u18; float *size; int u20; float *tex; };
 
 #pragma optimize("a", off)
-void glow_effect_update(int p,int object,int frame)
+// Per-frame update of a glow effect: points its emitter at the target, sets the particle and
+// colour settings for the current mode (D_003080F4), and once no spark has been alive for 20
+// frames in a row, ends the effect through func_00110330.
+void glow_effect_update(int p, int object, int frame)
 {
  struct Vec { float x,y,z; };
  struct Color { float r,g,b,a; };
