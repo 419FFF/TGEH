@@ -317,6 +317,9 @@ void _func_000D8960(void)
   func_00127C30(map);
 }
 
+// Per-frame update of the falling blocks: every 2 frames each faller either
+// checks whether it can fall (state 2), lands and settles (state 3), or slides
+// off to one side (states 4 and 5).
 void _func_000D8C60(void)
 {
     extern int D_0031E508;
@@ -332,65 +335,65 @@ void _func_000D8C60(void)
     void func_000D79D0(...);
     struct Faller { int pos; int next; int state; int uC; int count; };
     struct World { char pad[0xdce8]; Faller fallers[150]; };
-    World *g = (World *)D_0031E508;
+    World *world = (World *)D_0031E508;
 
     for (int i = 0; i < 150; i++) {
-        Faller *f = &g->fallers[i];
-        if (++f->count >= 2) {
-            f->count = 0;
-            switch (f->state) {
+        Faller *faller = &world->fallers[i];
+        if (++faller->count >= 2) {
+            faller->count = 0;
+            switch (faller->state) {
             case 2: {
-                int *below = func_000D72B0(&f->pos, &f->next, 0, 1);
+                int *below = func_000D72B0(&faller->pos, &faller->next, 0, 1);
                 if (func_000D7FE0(below)) {
-                    f->state = 3;
+                    faller->state = 3;
                 } else if (*below == 1) {
-                    int *left = func_000D72B0(&f->pos, &f->next, -1, 0);
-                    int *leftBelow = func_000D72B0(&f->pos, &f->next, -1, 1);
-                    int *right = func_000D72B0(&f->pos, &f->next, 1, 0);
-                    int *rightBelow = func_000D72B0(&f->pos, &f->next, 1, 1);
+                    int *left = func_000D72B0(&faller->pos, &faller->next, -1, 0);
+                    int *leftBelow = func_000D72B0(&faller->pos, &faller->next, -1, 1);
+                    int *right = func_000D72B0(&faller->pos, &faller->next, 1, 0);
+                    int *rightBelow = func_000D72B0(&faller->pos, &faller->next, 1, 1);
                     if (func_000D7FE0(left) && func_000D7FE0(leftBelow))
-                        f->state = 4;
+                        faller->state = 4;
                     else if (func_000D7FE0(right) && func_000D7FE0(rightBelow))
-                        f->state = 5;
+                        faller->state = 5;
                 }
                 break;
             }
             case 3: {
-                int *below = func_000D72B0(&f->pos, &f->next, 0, 1);
+                int *below = func_000D72B0(&faller->pos, &faller->next, 0, 1);
                 bool landed = false;
                 if (below[1] == 0x14 || func_000D74D0(below)) {
-                    func_000D87B0(&f->pos);
-                    func_000D7870(f);
+                    func_000D87B0(&faller->pos);
+                    func_000D7870(faller);
                     landed = true;
                 } else {
                     switch (*below) {
                     case 1:
-                        func_000D87B0(&f->pos);
-                        func_000D7870(f);
+                        func_000D87B0(&faller->pos);
+                        func_000D7870(faller);
                         landed = true;
                         break;
                     case 2:
-                        func_000D8020(&f->next);
-                        func_000D87B0(&f->next);
-                        func_000D7870(f);
+                        func_000D8020(&faller->next);
+                        func_000D87B0(&faller->next);
+                        func_000D7870(faller);
                         landed = true;
                         break;
                     case 3:
                         func_000D88D0(&D_001DB248);
-                        func_000D7870(f);
+                        func_000D7870(faller);
                         landed = true;
                         break;
                     }
                 }
                 if (!landed) {
-                    func_000D79D0(&f->pos, &f->next, 1);
-                    f->pos = f->next;
+                    func_000D79D0(&faller->pos, &faller->next, 1);
+                    faller->pos = faller->next;
                 }
                 break;
             }
             case 4:
             case 5:
-                func_000D83C0(f);
+                func_000D83C0(faller);
                 break;
             }
         }
