@@ -12,7 +12,7 @@ extern "C" void _ReadBarrier(void);
 extern "C" unsigned int __cdecl _rotl(unsigned int, int);
 #pragma intrinsic(_WriteBarrier, _ReadBarrier, _rotl)
 
-void _func_000452F0(void)
+void player_check_move_hits(void)
 {
     extern int g_player; extern float g_game_time;
     int func_00102E80(...); int func_00044E50(...); int func_001100A0(...); float func_0012E870(...);

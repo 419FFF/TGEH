@@ -235,7 +235,7 @@ void func_0009A9C0(void)
   int func_000FA8A0(...);
   int func_0005C800(...);
   int keyframe_path_update(...);
-  int func_000452F0(...);
+  int player_check_move_hits(...);
   int func_0008FBF0(...);
   int func_0007BDD0(...);
   int func_0008ED40(...);
@@ -289,7 +289,7 @@ void func_0009A9C0(void)
     func_000FA8A0();
     func_0005C800();
     keyframe_path_update();
-    func_000452F0();
+    player_check_move_hits();
     func_0008FBF0();
     func_0007BDD0();
     func_0008ED40();
