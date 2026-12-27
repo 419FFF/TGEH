@@ -67,7 +67,7 @@ void _func_00022680(float *out, float *src, float *axis, float angle)
 void func_00022780(int a,int b,int c,int d){int func_00022680(...);int vec3_cross(...);float func_0012EA60(...);int vec3_sub(...);int vec3_add(...);char tmp[12];func_00022680(a,a,c,d);func_00022680(a+16,a+16,c,d);vec3_cross(a+32,a,a+16);(void)func_0012EA60(a+32);vec3_sub(tmp,a+48,b);func_00022680(tmp,tmp,c,d);vec3_add(a+48,tmp,b);}
 
 #pragma optimize("y", on)
-void func_00022800(int a)
+void Monkey_InitState(int a)
 {
   __m128 dummy = _mm_setzero_ps();
   char m1[64];
