@@ -40,7 +40,7 @@ int find_object_by_name(char *name)
 int func_0009C6A0(int p, char *name)
 {
     extern unsigned int D_003104B4;
-    extern int D_0030C630[];
+    extern int g_objects[];
     int stricmp_ci(...), strnicmp_ci(...);
     char buf[256];
     unsigned int i;
@@ -53,11 +53,11 @@ int func_0009C6A0(int p, char *name)
         strcat(buf, ".");
     n = strlen(buf);
     for (i = *(unsigned short *)(p + 0x54) + 1; i < D_003104B4; i++) {
-        if (D_0030C630[i] != 0) {
-            if (strnicmp_ci(*(char **)(D_0030C630[i] + 0xc), buf, n) != 0)
+        if (g_objects[i] != 0) {
+            if (strnicmp_ci(*(char **)(g_objects[i] + 0xc), buf, n) != 0)
                 break;
-            if (stricmp_ci(*(char **)(D_0030C630[i] + 0xc) + n, name) == 0)
-                return D_0030C630[i];
+            if (stricmp_ci(*(char **)(g_objects[i] + 0xc) + n, name) == 0)
+                return g_objects[i];
         }
     }
     return 0;

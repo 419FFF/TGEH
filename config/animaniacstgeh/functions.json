@@ -562129,6 +562129,7 @@
   "D_00307DB0": "door_settle_time",
   "D_00307DB4": "g_game_time",
   "D_00307DF8": "g_player",
+  "D_0030C630": "g_objects",
   "D_00313804": "door_objects",
   "D_00313814": "door_check_timer",
   "D_00313884": "door_hit_actors",

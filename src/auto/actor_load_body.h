@@ -255,7 +255,7 @@ created:
   #undef obj
     char* obj = (char*)made;
   #endif
-    D_0030C630[D_003104B4] = (SortEnt*)obj;
+    g_objects[D_003104B4] = (SortEnt*)obj;
   D_003104B4++;
     #ifdef PLACE_BODY
     int* v;

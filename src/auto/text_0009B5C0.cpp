@@ -38,7 +38,7 @@ void func_0009B5C0(int param_1)
   static float D_00307DFC;
   extern char D_002ED358[], D_00307CF8, D_00307CC8, D_00313B75;
   extern unsigned char D_00311513;
-  extern int D_0030C630[];
+  extern int g_objects[];
   extern char D_001D73CC[], D_001D29C7[], D_001D73C0[], D_001D73B8[], D_001D73B0[], D_001D73A8[], D_001D73A0[];
   extern char D_001D7398[], D_001D7390[], D_001D737C[], D_001D7370[], D_001D7364[], D_001D7354[], D_001D734C[];
   extern char D_001D42F0[], D_001D7348[], D_001D733C[], D_001D732C[], D_001D7318[], D_001D7304[], D_001D72F0[];
@@ -307,9 +307,9 @@ void func_0009B5C0(int param_1)
   func_0011A600(value);
   D_00324AFC = 0;
   for (i = 1; i < D_003104B4; i++) {
-    func_000F8FA0(D_0030C630[i]);
-    if (!strnicmp_ci(((Actor *)D_0030C630[i])->name, D_001D72E8, 5) && ((Actor *)D_0030C630[i])->type != 0x29)
-      object_activate(D_0030C630[i]);
+    func_000F8FA0(g_objects[i]);
+    if (!strnicmp_ci(((Actor *)g_objects[i])->name, D_001D72E8, 5) && ((Actor *)g_objects[i])->type != 0x29)
+      object_activate(g_objects[i]);
   }
   D_00307E00 = 0;
   D_00307D08 = func_000B06B0();

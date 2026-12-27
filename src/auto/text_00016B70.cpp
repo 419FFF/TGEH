@@ -665,7 +665,7 @@ void func_00017FF0(int param_1)
   extern undefined4 D_002EB5B4;
   extern undefined4 D_002EB5B8;
   extern unsigned int D_003104B4;
-  extern int D_0030C630[];
+  extern int g_objects[];
   int state;
   int target;
   int *position;
@@ -706,10 +706,10 @@ void func_00017FF0(int param_1)
   func_00131990(&D_001D29C7);
   if (D_002EB5B0 == 0) {
     for (unsigned int i = 0; i < D_003104B4; i++) {
-      int entry = D_0030C630[i];
+      int entry = g_objects[i];
       if (entry && *(char *)(entry + 0x13) == 'L' && strnicmp_ci(*(int *)(entry + 0xc), &D_001D2C08, 5) == 0) {
         D_002EB5B0 = func_00116E50(D_002EB5B0, D_002EB5B4 * 4 + 4, 1, 1);
-        ((int *)D_002EB5B0)[D_002EB5B4] = D_0030C630[i];
+        ((int *)D_002EB5B0)[D_002EB5B4] = g_objects[i];
         D_002EB5B4++;
       }
     }

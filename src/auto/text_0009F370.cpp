@@ -18,7 +18,7 @@ void func_0009F370()
 {
     extern int D_00308158, D_00313B54, g_player, D_003080B0, D_00307D00;
     extern unsigned int D_003104B4;
-    extern int D_0030C630[];
+    extern int g_objects[];
     extern unsigned char D_003104D8[], D_00311513;
     extern char D_001D74D4;
     extern char D_001D36F0, D_001D36D8, D_001D36C0, D_001D36A8, D_001D3690, D_001D3678;
@@ -52,9 +52,9 @@ void func_0009F370()
     unsigned int bit = 0;
     unsigned int i = 0;
     if (i < D_003104B4) do {
-        int entry = D_0030C630[i];
+        int entry = g_objects[i];
         if (entry && *(int*)object_get_property(entry, &D_001D74D4, 0) == 0x40800000) {
-            int current = *(int volatile*)&D_0030C630[i];
+            int current = *(int volatile*)&g_objects[i];
             int status = *(int*)(current + 0x114);
             if (status == 4 || status == 3)
                 record[0x25c + (bit >> 3)] |= (unsigned char)(1 << (bit & 7));

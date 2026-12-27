@@ -39,7 +39,7 @@ void init_actor_states(void)
   extern char D_002EB02C;
   extern char D_002EAF8C;
   extern char D_001D28A0;
-  extern Actor *D_0030C630[];
+  extern Actor *g_objects[];
   int func_000688D0(...);
   float *func_0009C7A0(Actor *, char *, int);
   void func_00011DA0(void);
@@ -51,42 +51,42 @@ void init_actor_states(void)
   D_002EB028 = (int) func_000688D0;
   for (i = 0; i != D_003104B4; i++)
   {
-    if (D_0030C630[i])
+    if (g_objects[i])
     {
-      switch ((int) *func_0009C7A0(D_0030C630[i], &D_001D28A0, 0))
+      switch ((int) *func_0009C7A0(g_objects[i], &D_001D28A0, 0))
       {
         case 34:
-          set_actor_state(D_0030C630[i], 8);
+          set_actor_state(g_objects[i], 8);
           break;
         case 35:
-          set_actor_state(D_0030C630[i], 9);
+          set_actor_state(g_objects[i], 9);
           break;
         case 39:
-          set_actor_state(D_0030C630[i], 73);
+          set_actor_state(g_objects[i], 73);
           break;
         case 26:
-          set_actor_state(D_0030C630[i], 23);
+          set_actor_state(g_objects[i], 23);
           break;
         case 57:
-          set_actor_state(D_0030C630[i], 32);
+          set_actor_state(g_objects[i], 32);
           break;
         case 63:
-          set_actor_state(D_0030C630[i], 38);
+          set_actor_state(g_objects[i], 38);
           break;
         case 32:
-          set_actor_state(D_0030C630[i], 42);
+          set_actor_state(g_objects[i], 42);
           break;
         case 73:
-          set_actor_state(D_0030C630[i], 4);
+          set_actor_state(g_objects[i], 4);
           break;
         case 84:
-          set_actor_state(D_0030C630[i], 45);
+          set_actor_state(g_objects[i], 45);
           break;
         case 92:
-          set_actor_state(D_0030C630[i], 49);
+          set_actor_state(g_objects[i], 49);
           break;
         case 76:
-          set_actor_state(D_0030C630[i], 52);
+          set_actor_state(g_objects[i], 52);
           break;
       }
     }

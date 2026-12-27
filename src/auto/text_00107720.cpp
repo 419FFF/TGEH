@@ -55,7 +55,7 @@ void func_00107720(void)
   extern unsigned int D_003104B4, D_003251CC, D_00325160;
   extern int D_0032519C;
   extern Property **D_00325218;
-  extern PropertyGroup *D_0030C630[];
+  extern PropertyGroup *g_objects[];
   extern int D_003251C8, D_00325214, D_00325220, D_00325174, D_00325140, D_003251C4;
   extern int D_00325150, D_00325184, D_00325188, D_003251AC, D_003251D4, D_00325200;
   extern char D_001D28FC[], D_001D734C[];
@@ -73,27 +73,27 @@ void func_00107720(void)
   D_00325218 = 0;
   D_0032519C = 0;
   for (i = 0; i < D_003104B4; i++) {
-    if (D_0030C630[i] && D_0030C630[i]->def->count) {
-      D_0030C630[i]->properties = (Property *)func_00116A90(D_0030C630[i]->def->count * sizeof(Property), 1, 1);
-      D_00325160 += D_0030C630[i]->def->count;
+    if (g_objects[i] && g_objects[i]->def->count) {
+      g_objects[i]->properties = (Property *)func_00116A90(g_objects[i]->def->count * sizeof(Property), 1, 1);
+      D_00325160 += g_objects[i]->def->count;
     }
   }
   D_00325218 = (Property **)func_00116A90(D_00325160 * sizeof(Property *), 1, 1);
   D_00325160 = 0;
   for (i = 0; i < D_003104B4; i++) {
-    if (D_0030C630[i] && D_0030C630[i]->def->count) {
-      for (j = 0; j < D_0030C630[i]->def->count; j++) {
-        PropertyDef *def = &D_0030C630[i]->def->properties[j];
-        D_00325218[D_00325160] = &D_0030C630[i]->properties[j];
-        strcpy(name, D_0030C630[i]->name);
+    if (g_objects[i] && g_objects[i]->def->count) {
+      for (j = 0; j < g_objects[i]->def->count; j++) {
+        PropertyDef *def = &g_objects[i]->def->properties[j];
+        D_00325218[D_00325160] = &g_objects[i]->properties[j];
+        strcpy(name, g_objects[i]->name);
         if (*def->name) {
           if (name[0]) strcat(name, ".");
           strcat(name, def->name);
         }
         D_00325218[D_00325160]->unk_0x00 = 1;
         D_00325218[D_00325160]->name = find_object_by_name(name);
-        D_00325218[D_00325160]->group = D_0030C630[i];
-        D_00325218[D_00325160]->unk_0x10 = func_0009CAA0(D_0030C630[i], def->unk_0x0C);
+        D_00325218[D_00325160]->group = g_objects[i];
+        D_00325218[D_00325160]->unk_0x10 = func_0009CAA0(g_objects[i], def->unk_0x0C);
         D_00325218[D_00325160]->type = def->type;
         D_00325218[D_00325160]->time = -1.0f;
         D_00325218[D_00325160]->unk_0x20 = def->value;
@@ -106,7 +106,7 @@ void func_00107720(void)
           if (*def->name)
             D_00325218[D_00325160]->name = find_object_by_name(def->name);
           if (*def->valueName) {
-            D_00325218[D_00325160]->value = func_0009CC90(D_0030C630[i], def->valueName);
+            D_00325218[D_00325160]->value = func_0009CC90(g_objects[i], def->valueName);
             D_00325218[D_00325160]->unk_0x18 = func_001074C0(D_00325218[D_00325160]->name, D_00325218[D_00325160]);
           } else {
             D_00325218[D_00325160]->value = 0;

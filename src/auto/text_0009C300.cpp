@@ -26,7 +26,7 @@ static inline int CompareEntryNames(NamedEntry *x, NamedEntry *y)
 void func_0009C300(void)
 {
   extern unsigned int D_003104B4;
-  extern SoundObj *D_0030C630[];
+  extern SoundObj *g_objects[];
   extern SoundItem *D_0030BFE0;
   extern int g_string_pool;
   extern char D_001D73E4;
@@ -39,10 +39,10 @@ void func_0009C300(void)
 
   total = 0;
   for (i = 1; i < D_003104B4; i++) {
-    SoundState *s = D_0030C630[i]->state;
+    SoundState *s = g_objects[i]->state;
     if (s->state == 0) {
       s->state = 1;
-      if (D_0030C630[i]->type == 1 && func_0013E600(D_0030C630[i]->name, &D_001D73E4) == 0) {
+      if (g_objects[i]->type == 1 && func_0013E600(g_objects[i]->name, &D_001D73E4) == 0) {
         s->state = 2;
         total += s->count;
       }
@@ -54,7 +54,7 @@ void func_0009C300(void)
   }
   n = 0;
   for (j = 0; j < D_003104B4; j++) {
-    SoundModel *m = D_0030C630[j]->model;
+    SoundModel *m = g_objects[j]->model;
     for (k = 0; k < m->entryCount; k++) {
       SoundEntry *e = &m->entries[k];
       short type = e->type;

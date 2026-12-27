@@ -7,7 +7,7 @@ struct B9E { unsigned int v[68]; };
 struct Flag11 { char pad[0x11]; unsigned char b0:1; unsigned char b1:1; };
 struct Flag10 { char pad[0x10]; unsigned short lo:9; unsigned short b9:1; };
 extern int _D_003104B4;
-extern int _D_0030C630[];
+extern int g_objects[];
 struct Flags9D520 { char pad[0x10]; unsigned int lo : 6; unsigned int dirty : 1; unsigned int hi : 25; };
 int strnicmp_ci(char *, char *, int);
 int _func_0013E600(char *, const char *);
@@ -22,14 +22,14 @@ void _func_0009D520(int p)
     strcpy(buf, *(char **)(p + 0xc));
     strcat(buf, ".");
     for (i = *(unsigned short *)(p + 0x54) + 1; i < (unsigned int)_D_003104B4; i++) {
-        q = (char *)_D_0030C630[i];
+        q = (char *)g_objects[i];
         if (q != 0) {
             n = strlen(buf);
             if (strnicmp_ci(*(char **)(q + 0xc), buf, n) == 0 &&
                 _func_0013E600(*(char **)(q + 0xc) + n, ".") == 0) {
-                _func_0009D520(_D_0030C630[i]);
-                *(unsigned short *)(_D_0030C630[i] + 0x10) &= ~0x40;
-            } else if (strnicmp_ci(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
+                _func_0009D520(g_objects[i]);
+                *(unsigned short *)(g_objects[i] + 0x10) &= ~0x40;
+            } else if (strnicmp_ci(*(char **)(g_objects[i] + 0xc), buf, strlen(buf)) != 0) {
                 return;
             }
         }
@@ -58,13 +58,13 @@ void _func_0009D640(int p)
     strcpy(buf, *(char **)(p + 0xc));
     strcat(buf, ".");
     for (i = *(unsigned short *)(p + 0x54) + 1; i < (unsigned int)_D_003104B4; i++) {
-        q = (char *)_D_0030C630[i];
+        q = (char *)g_objects[i];
         if (q != 0) {
             n = strlen(buf);
             if (strnicmp_ci(*(char **)(q + 0xc), buf, n) == 0 &&
                 _func_0013E600(*(char **)(q + 0xc) + n, ".") == 0) {
-                _func_0009D640(_D_0030C630[i]);
-            } else if (strnicmp_ci(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
+                _func_0009D640(g_objects[i]);
+            } else if (strnicmp_ci(*(char **)(g_objects[i] + 0xc), buf, strlen(buf)) != 0) {
                 break;
             }
         }
@@ -96,13 +96,13 @@ void _func_0009D780(int p)
     strcpy(buf, *(char **)(p + 0xc));
     strcat(buf, ".");
     for (i = *(unsigned short *)(p + 0x54) + 1; i < (unsigned int)_D_003104B4; i++) {
-        q = (char *)_D_0030C630[i];
+        q = (char *)g_objects[i];
         if (q != 0) {
             n = strlen(buf);
             if (strnicmp_ci(*(char **)(q + 0xc), buf, n) == 0 &&
                 _func_0013E600(*(char **)(q + 0xc) + n, ".") == 0) {
-                _func_0009D780(_D_0030C630[i]);
-            } else if (strnicmp_ci(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
+                _func_0009D780(g_objects[i]);
+            } else if (strnicmp_ci(*(char **)(g_objects[i] + 0xc), buf, strlen(buf)) != 0) {
                 break;
             }
         }
@@ -132,13 +132,13 @@ void _func_0009D8D0(int p)
     strcpy(buf, *(char **)(p + 0xc));
     strcat(buf, ".");
     for (i = *(unsigned short *)(p + 0x54) + 1; i < (unsigned int)_D_003104B4; i++) {
-        q = (char *)_D_0030C630[i];
+        q = (char *)g_objects[i];
         if (q != 0) {
             n = strlen(buf);
             if (strnicmp_ci(*(char **)(q + 0xc), buf, n) == 0 &&
                 _func_0013E600(*(char **)(q + 0xc) + n, ".") == 0) {
-                _func_0009D8D0(_D_0030C630[i]);
-            } else if (strnicmp_ci(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
+                _func_0009D8D0(g_objects[i]);
+            } else if (strnicmp_ci(*(char **)(g_objects[i] + 0xc), buf, strlen(buf)) != 0) {
                 break;
             }
         }
@@ -157,10 +157,10 @@ void _func_0009D9E0(int p)
     strcpy(buf, *(char **)(p + 0xc));
     strcat(buf, ".");
     for (i = *(unsigned short *)(p + 0x54) + 1; i < (unsigned int)_D_003104B4; i++) {
-        if (_D_0030C630[i] != 0) {
-            if (_func_0009CE20(buf, _D_0030C630[i])) {
-                _func_0009D9E0(_D_0030C630[i]);
-            } else if (strnicmp_ci(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
+        if (g_objects[i] != 0) {
+            if (_func_0009CE20(buf, g_objects[i])) {
+                _func_0009D9E0(g_objects[i]);
+            } else if (strnicmp_ci(*(char **)(g_objects[i] + 0xc), buf, strlen(buf)) != 0) {
                 break;
             }
         }

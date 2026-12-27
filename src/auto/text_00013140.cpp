@@ -8,7 +8,7 @@ void func_00013140(void)
 {
   extern int D_002EAF90[10];
   extern int D_003104B4;
-  extern int D_0030C630[];
+  extern int g_objects[];
   extern int D_001E3628[];
   extern int D_001E3620;
   int func_000F8FA0(...);
@@ -17,7 +17,7 @@ void func_00013140(void)
   int i;
   memset(D_002EAF90, 0, sizeof(D_002EAF90));
   for (i = 1; i != D_003104B4; i++) {
-    int p = D_0030C630[i];
+    int p = g_objects[i];
     if (p) {
       int destroy = D_001E3628[*(unsigned char *)(p + 0x15) * 3];
       if (destroy)

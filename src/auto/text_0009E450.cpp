@@ -18,7 +18,7 @@ struct CfgFile
 };
 struct ObjDesc { int f0, f4, f8; int name; unsigned char flags; char p11, p12; char type; char f14; char f15; short p16; int key; CfgFile* file; CfgChild* parent; int rest[0x3b]; };
 extern unsigned D_003104B4, D_00308158, D_0030C498;
-extern SortEnt* D_0030C630[];
+extern SortEnt* g_objects[];
 extern int D_00313B54; extern int D_001D74D4; extern float float_0_0;
 int* object_get_property(...); void func_00110330(int, int);
 int func_000F91D0(char*);
@@ -255,7 +255,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
     obj = func_0009E250(&desc);
     break;
   }
-  D_0030C630[D_003104B4] = (SortEnt*)obj;
+  g_objects[D_003104B4] = (SortEnt*)obj;
   D_003104B4++;
   int* v;
   if (D_003104B4 == 1) {
@@ -318,7 +318,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
 extern unsigned D_003104B4, D_00308158, D_0030C498, D_00324AF8;
 extern void* D_003104B0;
 extern char D_001D74E0, D_001D29C7;
-extern SortEnt* D_0030C630[];
+extern SortEnt* g_objects[];
 extern SortEnt* D_00308160[];
 extern ActorObj* D_00324968[];
 extern "C" void* memcpy(void*, const void*, unsigned);
@@ -360,12 +360,12 @@ void _func_0009EEA0(int a)
   func_000EBAE0();
   unsigned n = 0, i;
   for (i = 0; i < D_003104B4; i++) {
-    D_0030C630[n] = D_0030C630[i];
-    D_0030C630[n]->idx = (short)n;
-    if (D_0030C630[n] != 0) n++;
+    g_objects[n] = g_objects[i];
+    g_objects[n]->idx = (short)n;
+    if (g_objects[n] != 0) n++;
   }
   D_003104B4 = n;
-  memcpy(D_00308160, D_0030C630, n * 4);
+  memcpy(D_00308160, g_objects, n * 4);
   func_0013E700(D_00308160, n, 4, func_0009C2E0);
   if (D_00324AF8 > 1) {
     for (i = 0; i < D_00324AF8; i++) {
@@ -467,10 +467,10 @@ void func_0009F1C0(void)
   }
   unsigned n = 0, j;
   for (j = 0; j < D_003104B4; j++) {
-    if (D_0030C630[j] != 0) {
-      if (*object_get_property(D_0030C630[j], &D_001D74D4, 0) == 0x40800000) {
-        if (*object_get_property(D_0030C630[j], &D_001D32D8, 0) != 0x41600000 && (p[(n >> 3) + 0x25c] & (1 << (n & 7))))
-          func_00027C80(D_0030C630[j]);
+    if (g_objects[j] != 0) {
+      if (*object_get_property(g_objects[j], &D_001D74D4, 0) == 0x40800000) {
+        if (*object_get_property(g_objects[j], &D_001D32D8, 0) != 0x41600000 && (p[(n >> 3) + 0x25c] & (1 << (n & 7))))
+          func_00027C80(g_objects[j]);
         n++;
       }
     }

@@ -6,7 +6,7 @@
 extern int _D_00307D10;
 static int _D_002EB5D8,_D_002EB5DC,_D_002EB5E0;
 extern unsigned int _D_003104B4;
-extern int _D_0030C630[];
+extern int g_objects[];
 extern char _D_001D33EC,_D_001D33E4,_D_001D33D0,_D_001D33BC,_D_001D33A4,_D_001D338C,_D_001D337C,_D_001D2878,_D_001D3370,_D_001D28FC,_D_001D3358,_D_001D3350,_D_001D29C7,_D_001D3344;
 extern int _D_001D3364,_D_001D3368;
 extern short _D_001D336C;
@@ -98,11 +98,11 @@ void Monkey_InitState(int a)
   {
     for (unsigned int n = 0; n < _D_003104B4; ++n)
     {
-      int v = _D_0030C630[n];
+      int v = g_objects[n];
       if ((v && ((*((char *) (v + 0x13))) == 'L')) && (!strnicmp_ci(*((int *) (v + 0xc)), &_D_001D33E4, 7)))
       {
         int *q = (int *) _func_00116E50(_D_002EB5D8, (_D_002EB5DC * 4) + 4, 1, 1);
-        q[_D_002EB5DC] = _D_0030C630[n];
+        q[_D_002EB5DC] = g_objects[n];
         _D_002EB5D8 = (int) q;
         ++_D_002EB5DC;
       }

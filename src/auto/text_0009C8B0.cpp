@@ -131,7 +131,7 @@ bool func_0009CE20(char *str, int obj)
 void func_0009CE80(int p)
 {
  extern unsigned D_003104B4;
- extern int D_0030C630[];
+ extern int g_objects[];
  extern char D_001D73E4;
  int strnicmp_ci(...),func_0013E600(...);
  void _func_000688D0(int);
@@ -144,11 +144,11 @@ void func_0009CE80(int p)
  strcpy(buf,*(char**)(p+12));
  strcat(buf,".");
  for(i=*(unsigned short*)(p+84)+1;i<D_003104B4;i++){
- q=(char*)D_0030C630[i];
+ q=(char*)g_objects[i];
  if(q){
  n=strlen(buf);
- if(!strnicmp_ci(*(char**)(q+12),buf,n)&&!func_0013E600(*(char**)(q+12)+n,&D_001D73E4))func_0009CE80(D_0030C630[i]);
- else if(strnicmp_ci(*(char**)(D_0030C630[i]+12),buf,strlen(buf)))break;
+ if(!strnicmp_ci(*(char**)(q+12),buf,n)&&!func_0013E600(*(char**)(q+12)+n,&D_001D73E4))func_0009CE80(g_objects[i]);
+ else if(strnicmp_ci(*(char**)(g_objects[i]+12),buf,strlen(buf)))break;
  }
  }
  switch(*(unsigned char*)(p+18)){
@@ -167,15 +167,15 @@ void func_0009CE80(int p)
  if(*(int*)(p+44)&&*(char*)(p+18)!=9){func_00088940(*(int*)(p+44),1);func_0009CDE0(*(int*)(p+44));}
  func_0011C3E0(p);func_0009C240(p);func_00116FB0(p);
  unsigned count=D_003104B4;
- for(i=0;i<count;++i)if(D_0030C630[i]==p)D_0030C630[i]=0;
+ for(i=0;i<count;++i)if(g_objects[i]==p)g_objects[i]=0;
 }
 
-void func_0009D080(void){extern int D_00308158,D_003104B4,D_0030BFE0,D_0030C498;extern int D_0030C630[],D_0030BFE8[];extern int func_0009CE80(...),func_0011B990(...),func_00116FB0(...);int i;int base=D_00308158;int obj=*(int*)(base+0x18);i=D_003104B4;--i;if(i<0)goto done1;do{int x=D_0030C630[i];if(x)func_0009CE80(x);}while(--i>=0);done1:func_0011B990(obj);if(D_0030BFE0){func_00116FB0(D_0030BFE0);D_0030BFE0=0;}unsigned i2=0;if((unsigned)D_0030C498>0)do{func_00116FB0(D_0030BFE8[i2]);}while(++i2<(unsigned)D_0030C498);D_0030C498=0;D_003104B4=0;}
+void func_0009D080(void){extern int D_00308158,D_003104B4,D_0030BFE0,D_0030C498;extern int g_objects[],D_0030BFE8[];extern int func_0009CE80(...),func_0011B990(...),func_00116FB0(...);int i;int base=D_00308158;int obj=*(int*)(base+0x18);i=D_003104B4;--i;if(i<0)goto done1;do{int x=g_objects[i];if(x)func_0009CE80(x);}while(--i>=0);done1:func_0011B990(obj);if(D_0030BFE0){func_00116FB0(D_0030BFE0);D_0030BFE0=0;}unsigned i2=0;if((unsigned)D_0030C498>0)do{func_00116FB0(D_0030BFE8[i2]);}while(++i2<(unsigned)D_0030C498);D_0030C498=0;D_003104B4=0;}
 
 unsigned char func_0009D110(int a,int p){extern int func_0012F120(...),object_get_property(...);extern void func_0012FE20(int,float,float,float);extern float D_001D2BC0;extern char D_001D2BC4,D_001D2BD8;func_0012F120(p);float*v=(float*)object_get_property(a,&D_001D2BC4,0);if(!v)return 0;float z=(float)((long double)v[2]*(long double)D_001D2BC0);float y=(float)((long double)v[1]*(long double)D_001D2BC0);float x=(float)((long double)v[0]*(long double)D_001D2BC0);func_0012FE20(p,x,y,z);int*w=(int*)object_get_property(a,&D_001D2BD8,0);if(!w)return 0;*(int*)(p+0x30)=w[0];*(int*)(p+0x34)=w[1];*(int*)(p+0x38)=w[2];return 1;}
 
 extern int _D_003104B4;
-extern int _D_0030C630[];
+extern int g_objects[];
 int strnicmp_ci(char *, char *, int);
 char _func_0009CE20(char *, int);
 void _func_00110330(int, int);
@@ -190,10 +190,10 @@ void _func_0009D1A0(int p)
         strcpy(buf, *(char **)(p + 0xc));
         strcat(buf, ".");
         for (i = *(unsigned short *)(p + 0x54) + 1; i < (unsigned int)_D_003104B4; i++) {
-            if (_D_0030C630[i] != 0) {
-                if (_func_0009CE20(buf, _D_0030C630[i])) {
-                    _func_0009D1A0(_D_0030C630[i]);
-                } else if (strnicmp_ci(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
+            if (g_objects[i] != 0) {
+                if (_func_0009CE20(buf, g_objects[i])) {
+                    _func_0009D1A0(g_objects[i]);
+                } else if (strnicmp_ci(*(char **)(g_objects[i] + 0xc), buf, strlen(buf)) != 0) {
                     break;
                 }
             }
@@ -208,20 +208,20 @@ void func_0009D280(unsigned char *p){extern void func_0009D1A0(...); unsigned sh
 void func_0009D2B0(int p)
 {
   extern unsigned int D_003104B4;
-  extern int D_0030C630[];
+  extern int g_objects[];
   int strnicmp_ci(...), func_0013E600(...), func_00110330(...), func_000F8FA0(...);
   char buf[256];
   unsigned int i;
   strcpy(buf, *(char **)(p + 0xc));
   strcat(buf, ".");
   for (i = *(unsigned short *)(p + 0x54) + 1; i < D_003104B4; i++) {
-    int e = D_0030C630[i];
+    int e = g_objects[i];
     if (e) {
       int n = strlen(buf);
       if (!strnicmp_ci(*(int *)(e + 0xc), buf, n) && !func_0013E600(*(int *)(e + 0xc) + n, ".")) {
-        func_0009D2B0(D_0030C630[i]);
-        *(unsigned short *)(D_0030C630[i] + 0x10) |= 4;
-      } else if (strnicmp_ci(*(int *)(D_0030C630[i] + 0xc), buf, strlen(buf))) {
+        func_0009D2B0(g_objects[i]);
+        *(unsigned short *)(g_objects[i] + 0x10) |= 4;
+      } else if (strnicmp_ci(*(int *)(g_objects[i] + 0xc), buf, strlen(buf))) {
         break;
       }
     }
@@ -247,20 +247,20 @@ extern "C" unsigned int strlen(const char *);
 void func_0009D400(int p)
 {
   extern unsigned int D_003104B4;
-  extern int D_0030C630[];
+  extern int g_objects[];
   int strnicmp_ci(...), func_0013E600(...);
   char buf[256];
   unsigned int i;
   strcpy(buf, *(char **)(p + 0xc));
   strcat(buf, ".");
   for (i = *(unsigned short *)(p + 0x54) + 1; i < D_003104B4; i++) {
-    int e = D_0030C630[i];
+    int e = g_objects[i];
     if (e) {
       int n = strlen(buf);
       if (!strnicmp_ci(*(int *)(e + 0xc), buf, n) && !func_0013E600(*(int *)(e + 0xc) + n, ".")) {
-        func_0009D400(D_0030C630[i]);
-        *(unsigned short *)(D_0030C630[i] + 0x10) |= 0x40;
-      } else if (strnicmp_ci(*(int *)(D_0030C630[i] + 0xc), buf, strlen(buf))) {
+        func_0009D400(g_objects[i]);
+        *(unsigned short *)(g_objects[i] + 0x10) |= 0x40;
+      } else if (strnicmp_ci(*(int *)(g_objects[i] + 0xc), buf, strlen(buf))) {
         return;
       }
     }

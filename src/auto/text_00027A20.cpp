@@ -51,7 +51,7 @@ void func_00027A70(int a)
  int func_001100A0(...),object_get_property(...),func_001313C0(...),func_00110550(...),object_activate(...),find_object_by_name(...),func_0011C3E0(...),func_0011C3B0(...),func_00110300(...),func_0011BDD0(...);
  float func_00131760(); float func_0012E870(...);
  extern char D_001D32D8,D_001D37C0,D_001D37B8;
- extern int D_00313B54;extern unsigned int D_003104B4;extern int D_0030C630[];extern float D_001D2888;
+ extern int D_00313B54;extern unsigned int D_003104B4;extern int g_objects[];extern float D_001D2888;
  int m,p,q,n;int object=a;unsigned int i;
  func_001100A0(*(int*)(object+44),&m);
  *(float*)(object+0x114)=0.0f;
@@ -67,17 +67,17 @@ void func_00027A70(int a)
    if(p==23){*(int*)(object+0x118)=13;return;}
  }
  for(i=0;i<D_003104B4;++i){
-  p=D_0030C630[i];
+  p=g_objects[i];
   if(p){
    if(*(char*)(p+19)==0x2d){
     q=find_object_by_name(*(int*)object_get_property(p,&D_001D37C0,0));
     if(object==q){*(int*)(object+0x114)=6;object_activate(object);break;}
    }
-   if(*(char*)(D_0030C630[i]+19)==0x30){
-    func_001100A0(*(int*)(D_0030C630[i]+44),&n);
+   if(*(char*)(g_objects[i]+19)==0x30){
+    func_001100A0(*(int*)(g_objects[i]+44),&n);
     if(func_0012E870(m+48,n+48)<D_001D2888){
      *(int*)(object+0x114)=6;object_activate(object);
-     p=D_0030C630[i];
+     p=g_objects[i];
      *(short*)(p+0x12c+*(int*)(p+0x128)*2)=*(short*)(object+0x54);
      ++*(int*)(p+0x128);break;
     }

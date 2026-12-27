@@ -287,7 +287,7 @@ unsigned char func_000124E0(int param_1, undefined4 param_2, undefined4 param_3,
 void func_000127A0(void)
 {
   extern unsigned int D_003104B4;
-  extern int *D_0030C630[];
+  extern int *g_objects[];
   extern float D_001D2888;
   int func_001100A0(int, int *);
   float func_0012E870(int, int);
@@ -295,15 +295,15 @@ void func_000127A0(void)
   unsigned int i, j;
   int a, b;
   for (i = 0; i < D_003104B4; i++) {
-    if (*((char *)D_0030C630[i] + 0x13) == 0x19) {
-      func_001100A0(*(int *)((char *)D_0030C630[i] + 0x2c), &a);
+    if (*((char *)g_objects[i] + 0x13) == 0x19) {
+      func_001100A0(*(int *)((char *)g_objects[i] + 0x2c), &a);
       for (j = 0; j < D_003104B4; j++) {
-        char *o = (char *)D_0030C630[j];
+        char *o = (char *)g_objects[j];
         if (o && o[0x13] == 0x30) {
           func_001100A0(*(int *)(o + 0x2c), &b);
           if (func_0012E870(a + 0x30, b + 0x30) < D_001D2888) {
-            object_activate(D_0030C630[i]);
-            o = (char *)D_0030C630[j];
+            object_activate(g_objects[i]);
+            o = (char *)g_objects[j];
             *(short *)(o + 0x144 + *(int *)(o + 0x140) * 2) = (short)i;
             *(int *)(o + 0x140) = *(int *)(o + 0x140) + 1;
             break;

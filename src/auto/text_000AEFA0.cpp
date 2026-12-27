@@ -315,7 +315,7 @@ int func_00116FB0(...); int func_0013B280(...); int func_0013B380(...); void fun
   extern undefined D_001D894C;
   int func_00063F30(...);
   int func_00110480(...);
-  extern undefined4 D_0030C630;
+  extern undefined4 g_objects;
   extern undefined4 D_0030C634;
   int func_00110300(...);
   extern undefined D_001D8940;
@@ -359,18 +359,18 @@ int func_00116FB0(...); int func_0013B280(...); int func_0013B380(...); void fun
   D_001E5998 = 0xffffffff;
   D_0031394C = camera_create(((undefined *)&D_001D894C));
   func_00063F30(D_0031394C,0x3ff8e475,0x4025e304);
-  func_00110480(*(undefined4 *)(D_0030C630 + 0x2c),D_0031394C,8);
+  func_00110480(*(undefined4 *)(g_objects + 0x2c),D_0031394C,8);
   D_0031392C = *(undefined4 *)(D_0030C634 + 0x2c);
-  D_00313950 = func_00110300(*(undefined4 *)(D_0030C630 + 0x2c),((undefined *)&D_001D8940),0x18);
+  D_00313950 = func_00110300(*(undefined4 *)(g_objects + 0x2c),((undefined *)&D_001D8940),0x18);
   if (D_00313B54 != 9) {
-    func_0011AF70(func_00110300(*(undefined4 *)(D_0030C630 + 0x2c),((undefined *)&D_001D8934),0x18),1);
-    func_0011AF70(func_00110300(*(undefined4 *)(D_0030C630 + 0x2c),((undefined *)&D_001D8924),0x18),1);
-    func_0011AF70(func_00110300(*(undefined4 *)(D_0030C630 + 0x2c),((undefined *)&D_001D8918),0x18),1);
-    func_0011AF70(func_00110300(*(undefined4 *)(D_0030C630 + 0x2c),((undefined *)&D_001D8908),0x18),1);
-    uVar2 = func_00110300(*(undefined4 *)(D_0030C630 + 0x2c),local_50,0x18);
+    func_0011AF70(func_00110300(*(undefined4 *)(g_objects + 0x2c),((undefined *)&D_001D8934),0x18),1);
+    func_0011AF70(func_00110300(*(undefined4 *)(g_objects + 0x2c),((undefined *)&D_001D8924),0x18),1);
+    func_0011AF70(func_00110300(*(undefined4 *)(g_objects + 0x2c),((undefined *)&D_001D8918),0x18),1);
+    func_0011AF70(func_00110300(*(undefined4 *)(g_objects + 0x2c),((undefined *)&D_001D8908),0x18),1);
+    uVar2 = func_00110300(*(undefined4 *)(g_objects + 0x2c),local_50,0x18);
     func_0011AF70(uVar2,2);
   }
-  D_00313930 = D_0030C630;
+  D_00313930 = g_objects;
   uVar4 = 0;
   D_00313928 = D_0030C634;
   D_00313938 = D_0030C638;

@@ -98,10 +98,10 @@ void func_000FA8A0()
 }
 
 void _func_000FA8D0(void) {
- int func_00063C40(...); extern int D_003104B4; extern int D_0030C630[]; extern int D_001DD164; int func_000F9C00(...); int func_000FA750(...);
+ int func_00063C40(...); extern int D_003104B4; extern int g_objects[]; extern int D_001DD164; int func_000F9C00(...); int func_000FA750(...);
  func_00063C40();
  int i = D_003104B4;
- while ((i -= 1) >= 0) { int v = D_0030C630[i]; if (v) { int x=func_000F9C00(v,&D_001DD164); if(x)func_000FA750(x); } }
+ while ((i -= 1) >= 0) { int v = g_objects[i]; if (v) { int x=func_000F9C00(v,&D_001DD164); if(x)func_000FA750(x); } }
 }
 
 unsigned char func_000FA910(int a, int *p)

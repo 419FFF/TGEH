@@ -175,7 +175,7 @@ void _func_000F8FA0(int p)
 {
 extern unsigned short D_001D73E4;
 extern unsigned D_003104B4;
-extern int D_0030C630[], D_00308158;
+extern int g_objects[], D_00308158;
 char func_0009CE20(...);
 int strnicmp_ci(...);
 int func_00103320(...);
@@ -189,9 +189,9 @@ char name[256];
 strcpy(name,*(char**)(p+12));
 strcat(name,".");
 for(unsigned i=*(unsigned short*)(p+0x54)+1; i<D_003104B4; ++i) {
- if(D_0030C630[i]) {
-  if(func_0009CE20(name,D_0030C630[i])) _func_000F8FA0(D_0030C630[i]);
-  else { if(strnicmp_ci(*(int*)(D_0030C630[i]+12),name,strlen(name))) break; }
+ if(g_objects[i]) {
+  if(func_0009CE20(name,g_objects[i])) _func_000F8FA0(g_objects[i]);
+  else { if(strnicmp_ci(*(int*)(g_objects[i]+12),name,strlen(name))) break; }
  }
 }
 int owner;

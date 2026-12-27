@@ -201,7 +201,7 @@ void _func_0001B400(int param_1)
 {
   int _func_000A2370(...);
   extern float g_game_time;
-  extern int _D_0030C630[];
+  extern int g_objects[];
   void _func_00088A50(int, float, ...);
   int _func_0001AED0(...);
   int object_activate(...);
@@ -227,7 +227,7 @@ void _func_0001B400(int param_1)
       for (i = 0; i < *(unsigned int *)(param_1 + 0x140); i++) {
         short id = ((short *)(param_1 + 0x144))[i];
         if (id != -1) {
-          iVar2 = _D_0030C630[id];
+          iVar2 = g_objects[id];
           if (*(char *)(iVar2 + 0x175) == 0) *(char *)(iVar2 + 0x14) = 2;
         }
       }
@@ -247,7 +247,7 @@ void func_0001B4F0(int p, int flag)
 void _func_0001B520(int param_1, int param_2, int param_3)
 {
     extern undefined D_001D2E68;
-    extern int D_0030C630[];
+    extern int g_objects[];
     extern int D_00307DF8;
     float *func_0009C7A0(...);
     int func_000ECB20(int, float, float);
@@ -279,11 +279,11 @@ void _func_0001B520(int param_1, int param_2, int param_3)
         *(char *)(param_1 + 0x14) = 0;
         for (i = 0; i < *(unsigned int *)(param_1 + 0x128); i++) {
             if (((short *)(param_1 + 0x12c))[i] != -1)
-                func_00028AE0(D_0030C630[((short *)(param_1 + 0x12c))[i]]);
+                func_00028AE0(g_objects[((short *)(param_1 + 0x12c))[i]]);
         }
         for (i = 0; i < *(unsigned int *)(param_1 + 0x140); i++) {
             if (((short *)(param_1 + 0x144))[i] != -1) {
-                int obj = D_0030C630[((short *)(param_1 + 0x144))[i]];
+                int obj = g_objects[((short *)(param_1 + 0x144))[i]];
                 func_0009D280(obj);
                 func_000120B0(obj + 0x150, 0.5f, 0, 0);
                 *(char *)(obj + 0x14) = 0;

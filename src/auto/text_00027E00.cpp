@@ -362,7 +362,7 @@ void func_00028B40(int param_1)
   struct Ent { char pad0[0x13]; char type; char pad14[0x18]; char *obj; char pad30[0xe0]; char *f110; int state; char pad118[0x20]; float time; char pad13c[4]; char f140[4]; };
   extern unsigned char _D_0031151C, D_0031151D;
   extern int D_003104B4;
-  extern int D_0030C630[];
+  extern int g_objects[];
   extern float g_game_time;
   float _func_00131760(void);
   void _func_0005C5E0(void *);
@@ -383,7 +383,7 @@ void func_00028B40(int param_1)
   best = g_game_time + 100.0f;
   found = 0;
   for (i = 0; i < n; i++) {
-    e = (Ent *)D_0030C630[i];
+    e = (Ent *)g_objects[i];
     if (e && e->type == '4') {
       if (e->state == 6)
         break;
