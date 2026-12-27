@@ -156,6 +156,9 @@ void func_00095EF0(void)
 struct PV3 { float x, y, z; };
 struct PObj { int u0; PV3 *a; int u8; PV3 *b; int u10; float (*c)[4]; int u18; float (*d)[2]; int u20; float *e; };
 
+// For each part of the mesh, builds a palette of its distinct vertex indices: the
+// indices are radix-sorted by their float bit keys, then each distinct value is
+// stored once in the palette.
 void func_00096090(void)
 {
   struct Part { char pad0[0x20]; unsigned short *indices[1]; unsigned int count[1]; unsigned short *palette[1]; unsigned int paletteCount[1]; };
@@ -166,45 +169,45 @@ void func_00096090(void)
   int func_00117130(...);
   int rnode_radix_sort(...);
   int heap_free(...);
-  unsigned int g;
+  unsigned int part;
   unsigned int i;
-  int s;
-  unsigned short last;
+  int set;
+  unsigned short prev;
 
-  for (g = 0; g < ((Mesh *)D_00307C0C)->part_count; g++) {
-    for (s = 0; s < 1; s++) {
+  for (part = 0; part < ((Mesh *)D_00307C0C)->part_count; part++) {
+    for (set = 0; set < 1; set++) {
       func_00117100();
-      SortNode *nodes = (SortNode *)func_00116A90(((Mesh *)D_00307C0C)->parts[g].count[s] * sizeof(SortNode), 1, 0);
+      SortNode *nodes = (SortNode *)func_00116A90(((Mesh *)D_00307C0C)->parts[part].count[set] * sizeof(SortNode), 1, 0);
       func_00117130();
-      for (i = 0; i < ((Mesh *)D_00307C0C)->parts[g].count[s]; i++) {
-        float value = (float)((Mesh *)D_00307C0C)->parts[g].indices[s][i];
-        int bits = *(int *)&value;
-        if (bits & 0x80000000)
-          bits = ~bits;
+      for (i = 0; i < ((Mesh *)D_00307C0C)->parts[part].count[set]; i++) {
+        float index_f = (float)((Mesh *)D_00307C0C)->parts[part].indices[set][i];
+        int key_bits = *(int *)&index_f;
+        if (key_bits & 0x80000000)
+          key_bits = ~key_bits;
         else
-          bits ^= 0x80000000;
-        nodes[i].key = bits;
+          key_bits ^= 0x80000000;
+        nodes[i].key = key_bits;
         nodes[i].next = &nodes[i + 1];
-        nodes[i].value = ((Mesh *)D_00307C0C)->parts[g].indices[s][i];
+        nodes[i].value = ((Mesh *)D_00307C0C)->parts[part].indices[set][i];
       }
       nodes[i - 1].next = 0;
       SortNode *sorted = (SortNode *)rnode_radix_sort(nodes);
       SortNode *node = sorted;
       int unique = 0;
-      for (i = 0; i < ((Mesh *)D_00307C0C)->parts[g].count[s] && node; i++) {
-        if (i == 0 || node->value != last)
+      for (i = 0; i < ((Mesh *)D_00307C0C)->parts[part].count[set] && node; i++) {
+        if (i == 0 || node->value != prev)
           unique++;
-        last = node->value;
+        prev = node->value;
         node = node->next;
       }
-      ((Mesh *)D_00307C0C)->parts[g].palette[s] = (unsigned short *)func_00116A90(unique * 2, 1, 0);
-      ((Mesh *)D_00307C0C)->parts[g].paletteCount[s] = 0;
-      for (i = 0; i < ((Mesh *)D_00307C0C)->parts[g].count[s] && sorted; i++) {
-        if (i == 0 || sorted->value != last) {
-          ((Mesh *)D_00307C0C)->parts[g].palette[s][((Mesh *)D_00307C0C)->parts[g].paletteCount[s]] = sorted->value;
-          ((Mesh *)D_00307C0C)->parts[g].paletteCount[s]++;
+      ((Mesh *)D_00307C0C)->parts[part].palette[set] = (unsigned short *)func_00116A90(unique * 2, 1, 0);
+      ((Mesh *)D_00307C0C)->parts[part].paletteCount[set] = 0;
+      for (i = 0; i < ((Mesh *)D_00307C0C)->parts[part].count[set] && sorted; i++) {
+        if (i == 0 || sorted->value != prev) {
+          ((Mesh *)D_00307C0C)->parts[part].palette[set][((Mesh *)D_00307C0C)->parts[part].paletteCount[set]] = sorted->value;
+          ((Mesh *)D_00307C0C)->parts[part].paletteCount[set]++;
         }
-        last = sorted->value;
+        prev = sorted->value;
         sorted = sorted->next;
       }
       heap_free(nodes);
