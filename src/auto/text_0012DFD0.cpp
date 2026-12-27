@@ -43,26 +43,28 @@ S9_0012DFD0 func_00128050(unsigned int, unsigned int, unsigned int, unsigned int
 int func_00127B70(int, int, S9_0012DFD0);
 int heap_free(...);
 extern char D_0000FF00;
+// Loads a BMP file (24- or 32-bit) from the archive path into a new texture, flipping
+// it top to bottom into BGRA rows. Returns the texture, or 0 on failure.
 int _func_0012DFD0(int path)
 {
-    int buf;
+    int file_data;
     unsigned char *src;
     unsigned int x, y;
-    Tex_0012DFD0 *tex;
+    Tex_0012DFD0 *texture;
     bool is32;
-    BmpFile_0012DFD0 file;
+    BmpFile_0012DFD0 header;
     BmpInfo_0012DFD0 info;
     func_00117100();
-    buf = func_00132140(path, 0);
+    file_data = func_00132140(path, 0);
     func_00117130();
-    if (buf == 0) return 0;
-    D_00331B24 = buf;
-    file.bfType[0] = func_0012DF90(1);
-    file.bfType[1] = func_0012DF90(1);
-    file.bfSize = func_0012DF90(4);
-    file.bfReserved1 = func_0012DF90(2);
-    file.bfReserved2 = func_0012DF90(2);
-    file.bfOffBits = func_0012DF90(4);
+    if (file_data == 0) return 0;
+    D_00331B24 = file_data;
+    header.bfType[0] = func_0012DF90(1);
+    header.bfType[1] = func_0012DF90(1);
+    header.bfSize = func_0012DF90(4);
+    header.bfReserved1 = func_0012DF90(2);
+    header.bfReserved2 = func_0012DF90(2);
+    header.bfOffBits = func_0012DF90(4);
     info.biSize = func_0012DF90(4);
     info.biWidth = func_0012DF90(4);
     info.biHeight = func_0012DF90(4);
@@ -77,28 +79,28 @@ int _func_0012DFD0(int path)
     if (info.biBitCount == 0x18) is32 = false;
     else if (info.biBitCount == 0x20) is32 = true;
     else return 0;
-    tex = (Tex_0012DFD0 *)func_00127B70(info.biWidth, info.biHeight, func_00128050(0xff000000, 0xff0000, (unsigned int)&D_0000FF00, 0xff, 0));
-    src = (unsigned char *)(buf + file.bfOffBits);
+    texture = (Tex_0012DFD0 *)func_00127B70(info.biWidth, info.biHeight, func_00128050(0xff000000, 0xff0000, (unsigned int)&D_0000FF00, 0xff, 0));
+    src = (unsigned char *)(file_data + header.bfOffBits);
     if (!is32) {
-        for (y = 0; y < tex->h; y++) {
-            for (x = 0; x < tex->w; x++) {
-                tex->data[(tex->w * y + x) * 4] = src[((tex->h - y - 1) * tex->w + x) * 3];
-                tex->data[(tex->w * y + x) * 4 + 1] = src[((tex->h - y - 1) * tex->w + x) * 3 + 1];
-                tex->data[(tex->w * y + x) * 4 + 2] = src[((tex->h - y - 1) * tex->w + x) * 3 + 2];
+        for (y = 0; y < texture->h; y++) {
+            for (x = 0; x < texture->w; x++) {
+                texture->data[(texture->w * y + x) * 4] = src[((texture->h - y - 1) * texture->w + x) * 3];
+                texture->data[(texture->w * y + x) * 4 + 1] = src[((texture->h - y - 1) * texture->w + x) * 3 + 1];
+                texture->data[(texture->w * y + x) * 4 + 2] = src[((texture->h - y - 1) * texture->w + x) * 3 + 2];
             }
         }
     } else {
-        for (y = 0; y < tex->h; y++) {
-            for (x = 0; x < tex->w; x++) {
-                tex->data[(tex->w * y + x) * 4] = src[((tex->h - y - 1) * tex->w + x) * 4];
-                tex->data[(tex->w * y + x) * 4 + 1] = src[((tex->h - y - 1) * tex->w + x) * 4 + 1];
-                tex->data[(tex->w * y + x) * 4 + 2] = src[((tex->h - y - 1) * tex->w + x) * 4 + 2];
-                tex->data[(tex->w * y + x) * 4 + 3] = src[((tex->h - y - 1) * tex->w + x) * 4 + 3];
+        for (y = 0; y < texture->h; y++) {
+            for (x = 0; x < texture->w; x++) {
+                texture->data[(texture->w * y + x) * 4] = src[((texture->h - y - 1) * texture->w + x) * 4];
+                texture->data[(texture->w * y + x) * 4 + 1] = src[((texture->h - y - 1) * texture->w + x) * 4 + 1];
+                texture->data[(texture->w * y + x) * 4 + 2] = src[((texture->h - y - 1) * texture->w + x) * 4 + 2];
+                texture->data[(texture->w * y + x) * 4 + 3] = src[((texture->h - y - 1) * texture->w + x) * 4 + 3];
             }
         }
     }
-    heap_free(buf);
-    return (int)tex;
+    heap_free(file_data);
+    return (int)texture;
 }
 
 void _func_0012E280(unsigned int *out, unsigned char *in)
