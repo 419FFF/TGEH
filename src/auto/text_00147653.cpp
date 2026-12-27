@@ -25,10 +25,13 @@ int __stdcall func_0010B7F8(int);
 int __stdcall func_0010AA7B(void);
 #pragma optimize("s", on)
 
-unsigned int __stdcall func_00147653(char *name, int arg2, int mode, unsigned int flags, char *outbuf, unsigned int outlen)
+// Creates (or validates) the save directory for save_id under dir_path and returns 0 or the error code.
+// Mode 3 always rewrites the metadata; other modes only create it when it's missing.
+// When out_path is given, the save directory path (with a trailing backslash) is copied there.
+unsigned int __stdcall func_00147653(char *dir_path, int save_id, int mode, unsigned int flags, char *out_path, unsigned int out_len)
 {
   struct SaveGame {
-    static __forceinline unsigned int create(char *&name, int &arg2, int &mode, unsigned int &flags, char *&outbuf, unsigned int &outlen)
+    static __forceinline unsigned int create(char *&dir_path, int &save_id, int &mode, unsigned int &flags, char *&out_path, unsigned int &out_len)
     {
       extern char D_001E282C[], D_001DEEFC[], D_001E280C[], D_001E2804[], D_001E27B4[], D_001E274C[];
       int __stdcall func_00147577(int, int);
@@ -40,89 +43,91 @@ unsigned int __stdcall func_00147653(char *name, int arg2, int mode, unsigned in
       int func_0013F47C(...);
       int __stdcall func_0010BB8D(char *, void *, int, int *, int);
       int __stdcall func_0010AA16(char *, char *, unsigned int);
-      char wbuf[0x130];
-      char buf[0x104];
-      struct { unsigned short len, max; char *p; } ansi;
-      int iosb[2];
-      struct { int root; void *obj; int attr; } oa;
-      struct { int lo, hi; } alloc;
-      char *s, *d;
-      char c;
-      unsigned int len;
-      int status, n, result;
+      char wide_buf[0x130];
+      char path_buf[0x104];
+      struct { unsigned short len, max; char *p; } ansi_path;
+      int io_status[2];
+      struct { int root; void *obj; int attr; } obj_attr;
+      struct { int lo, hi; } alloc_size;
+      char *src, *dst;
+      char ch;
+      unsigned int path_len;
+      int nt_status, wide_bytes, ret;
+      int header_status, file_exists, last_error;
 
-      s = name;
-      do { c = *s; s[buf - name] = c; s++; } while (c);
-      len = strlen(buf);
-      func_0014731A(arg2, buf + len, 0xf7 - len);
-      len = strlen(buf);
+      // Build the path: root dir, then the hashed save name, then the metadata file name.
+      src = dir_path;
+      do { ch = *src; src[path_buf - dir_path] = ch; src++; } while (ch);
+      path_len = strlen(path_buf);
+      func_0014731A(save_id, path_buf + path_len, 0xf7 - path_len);
+      path_len = strlen(path_buf);
 again:
       if (mode == 3) {
-        d = buf + len;
-        s = D_001E274C;
-        do { c = *s; s[d - D_001E274C] = c; s++; } while (c);
-        int r = func_00147577((int)buf, arg2);
-        *d = 0;
-        if (r != 0) { result = r; if ((int)&ansi - (int)&ansi) goto again; goto leave; }
+        dst = path_buf + path_len;
+        src = D_001E274C;
+        do { ch = *src; src[dst - D_001E274C] = ch; src++; } while (ch);
+        header_status = func_00147577((int)path_buf, save_id);
+        *dst = 0;
+        if (header_status != 0) { ret = header_status; if ((int)&ansi_path - (int)&ansi_path) goto again; goto leave; }
       } else {
-        if (func_00147D18(buf, 0) == 0) {
-          int err = func_0010AA7B();
-          int exists = 0x491;
-          if (err == 0xb7) {
-            d = buf + len;
-            s = D_001E274C;
-            do { c = *s; s[d - D_001E274C] = c; s++; } while (c);
-            exists = func_00147577((int)buf, arg2);
-            *d = 0;
-            if (exists == 0)
-              func_001475F7((int)buf);
+        if (func_00147D18(path_buf, 0) == 0) {
+          last_error = func_0010AA7B();
+          file_exists = 0x491;
+          if (last_error == 0xb7) {
+            dst = path_buf + path_len;
+            src = D_001E274C;
+            do { ch = *src; src[dst - D_001E274C] = ch; src++; } while (ch);
+            file_exists = func_00147577((int)path_buf, save_id);
+            *dst = 0;
+            if (file_exists == 0)
+              func_001475F7((int)path_buf);
             else
-            { result = 0x52; if ((int)&ansi - (int)&ansi) goto again; goto leave; }
+            { ret = 0x52; if ((int)&ansi_path - (int)&ansi_path) goto again; goto leave; }
           }
-          if (mode == 1 || exists != 0) { result = err; leave: return result; }
+          if (mode == 1 || file_exists != 0) { ret = last_error; leave: return ret; }
         } else {
-          d = buf + len;
-          s = D_001E274C;
-          do { c = *s; s[d - D_001E274C] = c; s++; } while (c);
-          __imp__RtlInitAnsiString(&ansi, buf);
-          alloc.hi = 0;
-          oa.obj = &ansi;
-          oa.root = -3;
-          oa.attr = 0x40;
-          alloc.lo = 1;
-          status = __imp__NtCreateFile(&name, 0xc0100000, &oa, iosb, &alloc, 4, 0, 3, (void *)0x22);
-          *d = 0;
-          if (status < 0) {
-            flags = __imp__RtlNtStatusToDosError(status);
+          dst = path_buf + path_len;
+          src = D_001E274C;
+          do { ch = *src; src[dst - D_001E274C] = ch; src++; } while (ch);
+          __imp__RtlInitAnsiString(&ansi_path, path_buf);
+          alloc_size.hi = 0;
+          obj_attr.obj = &ansi_path;
+          obj_attr.root = -3;
+          obj_attr.attr = 0x40;
+          alloc_size.lo = 1;
+          nt_status = __imp__NtCreateFile(&dir_path, 0xc0100000, &obj_attr, io_status, &alloc_size, 4, 0, 3, (void *)0x22);
+          *dst = 0;
+          if (nt_status < 0) {
+            flags = __imp__RtlNtStatusToDosError(nt_status);
             goto undo;
           }
-          func_0013F32C(wbuf, 0x98, (flags & 1) ? D_001E282C : D_001DEEFC, 0xfeff, D_001E27B4, 0x3d, arg2, D_001E2804, D_001E280C);
-          n = func_0013F47C(wbuf) * 2;
-          if (n != 0) {
+          func_0013F32C(wide_buf, 0x98, (flags & 1) ? D_001E282C : D_001DEEFC, 0xfeff, D_001E27B4, 0x3d, save_id, D_001E2804, D_001E280C);
+          wide_bytes = func_0013F47C(wide_buf) * 2;
+          if (wide_bytes != 0) {
             do {
-              if (func_0010BB8D(name, wbuf, n, &arg2, 0) == 0) {
+              if (func_0010BB8D(dir_path, wide_buf, wide_bytes, &save_id, 0) == 0) {
                 flags = func_0010AA7B();
-                func_0010B7F8((int)name);
+                func_0010B7F8((int)dir_path);
 undo:
-                func_00147D84(buf);
-                result = flags; if ((int)&ansi - (int)&ansi) goto again; goto leave;
+                func_00147D84(path_buf);
+                ret = flags; if ((int)&ansi_path - (int)&ansi_path) goto again; goto leave;
               }
-              n -= arg2;
-            } while (n != 0);
+              wide_bytes -= save_id;
+            } while (wide_bytes != 0);
           }
-          func_0010B7F8((int)name);
+          func_0010B7F8((int)dir_path);
         }
       }
-      if (outbuf) {
-        func_0010AA16(outbuf, buf, outlen);
-        if (len < outlen - 1) {
-          outbuf[len] = '\\';
-          outbuf[len + 1] = 0;
+      if (out_path) {
+        func_0010AA16(out_path, path_buf, out_len);
+        if (path_len < out_len - 1) {
+          out_path[path_len] = '\\';
+          out_path[path_len + 1] = 0;
         }
       }
-      result = 0; if ((int)&ansi - (int)&ansi) goto again; goto leave;
+      ret = 0; if ((int)&ansi_path - (int)&ansi_path) goto again; goto leave;
     }
   };
-  return SaveGame::create(name, arg2, mode, flags, outbuf, outlen);
+  return SaveGame::create(dir_path, save_id, mode, flags, out_path, out_len);
 }
 #pragma optimize("", on)
