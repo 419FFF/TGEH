@@ -16,7 +16,10 @@ extern "C" void *memcpy(void *, const void *, unsigned int);
 
 extern unsigned char D_0000FFFF;
 
-void func_000276E0(int *p)
+// Recomputes the camera's zoom (the field at +0x134: 2000 for modes 4 to 7, otherwise 1000)
+// and its two scale factors (+0x128, +0x12c) from the screen size and the camera's
+// current mode, which picks the pair of table entries v and w.
+void func_000276E0(int *cam)
 {
   extern char *D_00313B60;
   extern int D_00313B54;
@@ -37,16 +40,16 @@ void func_000276E0(int *p)
   int a, b;
   float v[2];
   float w[2];
-  char *s;
+  char *screen;
   int e;
-  s = D_00313B60;
+  screen = D_00313B60;
   func_001100A0(D_00313B60, &a);
-  func_001100A0((char *)p[0xb], &b);
-  if (p[0x118 / 4] >= 4 && p[0x118 / 4] <= 7)
-    ((float *)p)[0x134 / 4] = 2000.0f;
+  func_001100A0((char *)cam[0xb], &b);
+  if (cam[0x118 / 4] >= 4 && cam[0x118 / 4] <= 7)
+    ((float *)cam)[0x134 / 4] = 2000.0f;
   else
-    ((float *)p)[0x134 / 4] = 1000.0f;
-  switch (p[0x118 / 4]) {
+    ((float *)cam)[0x134 / 4] = 1000.0f;
+  switch (cam[0x118 / 4]) {
   case 1:
     func_000A2B20(v);
     func_000A2B40(w);
@@ -60,8 +63,8 @@ void func_000276E0(int *p)
     func_000A2BC0(w);
     break;
   case 4: case 5: case 6: case 7:
-    func_000A2AE0(p[0x118 / 4] - 4, v);
-    func_000A2B00(p[0x118 / 4] - 4, w);
+    func_000A2AE0(cam[0x118 / 4] - 4, v);
+    func_000A2B00(cam[0x118 / 4] - 4, w);
     break;
   case 14:
     func_000A2A00(v);
@@ -75,35 +78,35 @@ void func_000276E0(int *p)
       e = 0;
       break;
     case 5:
-      e = p[0x118 / 4] - 8;
+      e = cam[0x118 / 4] - 8;
       break;
     case 6:
-      if (p[0x118 / 4] == 8) e = 1;
-      if (p[0x118 / 4] == 9) e = 0;
-      if (p[0x118 / 4] == 10) e = 2;
+      if (cam[0x118 / 4] == 8) e = 1;
+      if (cam[0x118 / 4] == 9) e = 0;
+      if (cam[0x118 / 4] == 10) e = 2;
       break;
     case 7:
-      if (p[0x118 / 4] == 8) e = 0;
-      if (p[0x118 / 4] == 9) e = 1;
-      if (p[0x118 / 4] == 10) e = 2;
+      if (cam[0x118 / 4] == 8) e = 0;
+      if (cam[0x118 / 4] == 9) e = 1;
+      if (cam[0x118 / 4] == 10) e = 2;
       break;
     case 8:
-      if (p[0x118 / 4] == 8) e = 0;
-      if (p[0x118 / 4] == 9) e = 0;
-      if (p[0x118 / 4] == 10) e = 1;
-      if (p[0x118 / 4] == 11) e = 2;
-      if (p[0x118 / 4] == 12) e = 3;
-      if (p[0x118 / 4] == 13) e = 4;
-      if (p[0x118 / 4] == 0x16) e = 5;
+      if (cam[0x118 / 4] == 8) e = 0;
+      if (cam[0x118 / 4] == 9) e = 0;
+      if (cam[0x118 / 4] == 10) e = 1;
+      if (cam[0x118 / 4] == 11) e = 2;
+      if (cam[0x118 / 4] == 12) e = 3;
+      if (cam[0x118 / 4] == 13) e = 4;
+      if (cam[0x118 / 4] == 0x16) e = 5;
       break;
     }
     func_000A2AA0(e, v);
     func_000A2AC0(e, w);
     break;
   }
-  ((float *)p)[0x128 / 4] = ((v[0] + v[0]) * D_001D3328 - float_1_0) / *(float *)(s + 0xe4) * ((float *)p)[0x134 / 4];
-  float scale = ((float *)p)[0x134 / 4];
-  ((float *)p)[0x12c / 4] = (*(volatile float *)&v[1] * D_001D3320 * D_001D3324 + float_1_0) / *(float *)(s + 0xe8) * ((float *)p)[0x134 / 4];
-  ((float *)p)[0x130 / 4] = scale;
+  ((float *)cam)[0x128 / 4] = ((v[0] + v[0]) * D_001D3328 - float_1_0) / *(float *)(screen + 0xe4) * ((float *)cam)[0x134 / 4];
+  float scale = ((float *)cam)[0x134 / 4];
+  ((float *)cam)[0x12c / 4] = (*(volatile float *)&v[1] * D_001D3320 * D_001D3324 + float_1_0) / *(float *)(screen + 0xe8) * ((float *)cam)[0x134 / 4];
+  ((float *)cam)[0x130 / 4] = scale;
 }
 
