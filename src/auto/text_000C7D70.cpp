@@ -356,6 +356,9 @@ void func_000C8530(unsigned int x, unsigned int y)
   while (p < ((int) D_00316934));
 }
 
+// Updates the pool of 25 falling/drifting bubble objects: moves each one, bounces it off
+// its height and sideways limits, retires the ones that sank past the cutoff and fades the
+// rest, and every half second respawns a random inactive one.
 void func_000C85E0(void)
 {
   extern float D_001E461C, D_0031621C, D_003163EC;
@@ -408,24 +411,24 @@ void func_000C85E0(void)
       D_003163F0[i].active = 0;
       func_0009D3E0(D_003163F0[i].obj);
     } else {
-      float p[4];
-      float a[4];
-      float b[4];
+      float pos[4];
+      float origin[4];
+      float dir[4];
       __declspec(align(16)) Mtx_C85E0 m5, m1, m7, m3, m2, m4, m6;
-      float r = func_000C8100(D_003163F0[i].f8);
-      func_0011F270(D_00316210 + 4, r, a, (int)b);
-      float ang = func_00131610(b[0], b[2]);
+      float radius = func_000C8100(D_003163F0[i].f8);
+      func_0011F270(D_00316210 + 4, radius, origin, (int)dir);
+      float angle = func_00131610(dir[0], dir[2]);
       func_0012F120(&m1);
-      func_0012FCF0(&m1, ang + 1.57079633f);
-      p[0] = D_003163F0[i].f10;
-      p[1] = D_003163F0[i].f28 + D_003163F0[i].f14;
-      p[2] = 0.0f;
+      func_0012FCF0(&m1, angle + 1.57079633f);
+      pos[0] = D_003163F0[i].f10;
+      pos[1] = D_003163F0[i].f28 + D_003163F0[i].f14;
+      pos[2] = 0.0f;
       func_0012F120(&m2);
-      func_0012FCF0(&m2, ang);
-      func_0012F7A0(p, &m2);
-      m1.m[12] = a[0] + p[0];
-      m1.m[13] = a[1] + p[1];
-      m1.m[14] = a[2] + p[2];
+      func_0012FCF0(&m2, angle);
+      func_0012F7A0(pos, &m2);
+      m1.m[12] = origin[0] + pos[0];
+      m1.m[13] = origin[1] + pos[1];
+      m1.m[14] = origin[2] + pos[2];
       func_0012F250(&m3, &m1, D_003161D0);
       m4 = D_00316180;
       func_0012F120(&m5);
