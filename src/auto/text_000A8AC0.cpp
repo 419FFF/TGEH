@@ -7,50 +7,88 @@ union A8AC0Work {
 };
 #include "ghidra.h"
 
-void func_000A8AC0(){
- extern int D_003080AC,D_00312E18,D_00312DE4,D_00312DE0,D_00308158,D_00313B60;
- extern unsigned char D_00313040;extern float D_00313044,D_001E461C,D_001D27F4,float_0_0,float_1_0,D_001D4508;extern unsigned int *D_00313048;
- extern char D_001D7B64;
- int func_00110330(...),sound_play(...),func_00048430(...),func_0012F120(...),func_0012ECA0(...),vec3_cross(...),func_00110000(...),func_00110060(...),func_001105E0(...),func_00102E80(...),func_0009CB40(...),func_001100A0(...);
- float func_0012EA60(...);int func_001031A0(int,float);
- A8AC0Work work;
- __declspec(align(16)) float matrix[16];
- if(D_003080AC==2)return;
- switch(D_00313040){
- case 0:return;
- case 1:
-  D_00313044=D_001E461C+D_00313044;
-  if(D_00313044>D_001D27F4){
-   D_00313044=0;D_00313040=2;
-   func_00110330(*(int*)(D_00312E18+0x2c),1);sound_play(D_00312DE4,0);
-   work.basis.time=0;func_00048430(D_00313048,&work.basis.time,work.basis.position,work.basis.tangent,0,1);func_0012F120(matrix);
-   *(int*)&matrix[8]=*(int*)&work.basis.tangent[0];*(int*)&matrix[9]=*(int*)&work.basis.tangent[1];*(int*)&matrix[10]=*(int*)&work.basis.tangent[2];
-   func_0012ECA0(&matrix[8],0xbf800000);
-   *(int*)&work.basis.up[0]=0;*(int*)&work.basis.up[1]=0x3f800000;*(int*)&work.basis.up[2]=0;
-   vec3_cross(work.basis.cross,work.basis.up,&matrix[8]);func_0012EA60(work.basis.cross);
-   vec3_cross(&matrix[4],&matrix[8],work.basis.cross);func_0012EA60(&matrix[4]);
-   vec3_cross(matrix,&matrix[4],&matrix[8]);func_0012EA60(matrix);
-   *(int*)&matrix[12]=*(int*)&work.basis.position[0];*(int*)&matrix[13]=*(int*)&work.basis.position[1];*(int*)&matrix[14]=*(int*)&work.basis.position[2];
-   func_001105E0(*(int*)(D_00312E18+0x2c),matrix,0);func_00110000(*(int*)(D_00312E18+0x2c));func_001031A0(D_00312DE0,1.0f);
-   goto moving;
+// Drives a moving platform along its rail path (D_00313048). State 1 waits for the
+// trigger timer, then starts the ride: it builds the frame at the start of the path
+// and attaches both objects to it. State 2 moves along the path until the end; state 3
+// winds down, stopping the platform and enabling the switch once the timer passes.
+// Afterwards, while the ride is active, both objects follow the platform's frame.
+void func_000A8AC0()
+{
+  extern int D_003080AC, D_00312E18, D_00312DE4, D_00312DE0, D_00308158, D_00313B60;
+  extern unsigned char D_00313040;
+  extern float D_00313044, D_001E461C, D_001D27F4, float_0_0, float_1_0, D_001D4508;
+  extern unsigned int *D_00313048;
+  extern char D_001D7B64;
+  int func_00110330(...), sound_play(...), func_00048430(...), func_0012F120(...), func_0012ECA0(...), vec3_cross(...), func_00110000(...), func_00110060(...), func_001105E0(...), func_00102E80(...), func_0009CB40(...), func_001100A0(...);
+  float func_0012EA60(...);
+  int func_001031A0(int, float);
+  A8AC0Work work;
+  __declspec(align(16)) float frame[16];
+
+  if (D_003080AC == 2) return;
+  switch (D_00313040) {
+  case 0:
+    return;
+  case 1:
+    D_00313044 = D_001E461C + D_00313044;
+    if (D_00313044 > D_001D27F4) {
+      D_00313044 = 0;
+      D_00313040 = 2;
+      func_00110330(*(int *)(D_00312E18 + 0x2c), 1);
+      sound_play(D_00312DE4, 0);
+      work.basis.time = 0;
+      func_00048430(D_00313048, &work.basis.time, work.basis.position, work.basis.tangent, 0, 1);
+      func_0012F120(frame);
+      *(int *)&frame[8] = *(int *)&work.basis.tangent[0];
+      *(int *)&frame[9] = *(int *)&work.basis.tangent[1];
+      *(int *)&frame[10] = *(int *)&work.basis.tangent[2];
+      func_0012ECA0(&frame[8], 0xbf800000);
+      *(int *)&work.basis.up[0] = 0;
+      *(int *)&work.basis.up[1] = 0x3f800000;
+      *(int *)&work.basis.up[2] = 0;
+      vec3_cross(work.basis.cross, work.basis.up, &frame[8]);
+      func_0012EA60(work.basis.cross);
+      vec3_cross(&frame[4], &frame[8], work.basis.cross);
+      func_0012EA60(&frame[4]);
+      vec3_cross(frame, &frame[4], &frame[8]);
+      func_0012EA60(frame);
+      *(int *)&frame[12] = *(int *)&work.basis.position[0];
+      *(int *)&frame[13] = *(int *)&work.basis.position[1];
+      *(int *)&frame[14] = *(int *)&work.basis.position[2];
+      func_001105E0(*(int *)(D_00312E18 + 0x2c), frame, 0);
+      func_00110000(*(int *)(D_00312E18 + 0x2c));
+      func_001031A0(D_00312DE0, 1.0f);
+      goto moving;
+    }
+    func_001031A0(D_00312DE0, float_1_0 - (D_001D27F4 - D_00313044) * D_001D4508);
+    break;
+  case 2:
+  moving:
+    if ((float)*D_00313048 < D_00313044) {
+      func_00110330(*(int *)(D_00312E18 + 0x2c), 0);
+      D_00313040 = 3;
+      D_00313044 = float_0_0;
+      goto ending;
+    }
+    func_00110060(*(int *)(D_00312E18 + 0x2c), frame);
+    func_00048430(D_00313048, &D_00313044, &frame[12], 0, 0x44960000, 1);
+    func_001105E0(*(int *)(D_00312E18 + 0x2c), frame, 0);
+    break;
+  case 3:
+  ending:
+    D_00313044 += D_001E461C;
+    if (D_00313044 > D_001D27F4) {
+      func_00102E80(D_00312DE0);
+      *(short *)func_0009CB40(D_00308158, &D_001D7B64) = 1;
+    } else {
+      func_001031A0(D_00312DE0, (D_001D27F4 - D_00313044) * D_001D4508);
+    }
   }
-  func_001031A0(D_00312DE0,float_1_0-(D_001D27F4-D_00313044)*D_001D4508);break;
- case 2:
-moving:
-  if((float)*D_00313048<D_00313044){
-   func_00110330(*(int*)(D_00312E18+0x2c),0);D_00313040=3;D_00313044=float_0_0;goto ending;
+  if (D_00313040 > 0) {
+    func_001100A0(D_00313B60, &work.pointer);
+    func_001105E0(*(int *)(D_00312DE0 + 0x2c), work.pointer, 0);
+    func_001105E0(*(int *)(D_00312DE4 + 0x2c), work.pointer, 0);
   }
-  func_00110060(*(int*)(D_00312E18+0x2c),matrix);
-  func_00048430(D_00313048,&D_00313044,&matrix[12],0,0x44960000,1);
-  func_001105E0(*(int*)(D_00312E18+0x2c),matrix,0);break;
- case 3:
-ending:
-  D_00313044+=D_001E461C;
-  if(D_00313044>D_001D27F4){
-   func_00102E80(D_00312DE0);*(short*)func_0009CB40(D_00308158,&D_001D7B64)=1;
-  }else func_001031A0(D_00312DE0,(D_001D27F4-D_00313044)*D_001D4508);
- }
- if(D_00313040>0){func_001100A0(D_00313B60,&work.pointer);func_001105E0(*(int*)(D_00312DE0+0x2c),work.pointer,0);func_001105E0(*(int*)(D_00312DE4+0x2c),work.pointer,0);}
 }
 
 void __cdecl _func_000A8E00(void)
