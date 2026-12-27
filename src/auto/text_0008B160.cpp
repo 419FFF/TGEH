@@ -208,7 +208,10 @@ void func_0008B630(void) {
     func_0011D0E0((int)&D_001D3C7C);
 }
 
-void func_0008B640(int *param_1, int param_2)
+// Builds a 50-point particle mesh at *mesh_out (positions, velocities and
+// per-point colours), sets its start colour (a different one on the level
+// with id 5), and sets the emitter's parameters on ctx.
+void func_0008B640(int *mesh_out, int ctx)
 {
   int mesh_alloc(...);
   float func_00131760(void);
@@ -218,43 +221,43 @@ void func_0008B640(int *param_1, int param_2)
   extern int D_00313B54;
   unsigned int i;
 
-  *param_1 = mesh_alloc(0x32, 0x32, 1, 4, 1);
+  *mesh_out = mesh_alloc(0x32, 0x32, 1, 4, 1);
   for (i = 0; i < 0x258; i += 12) {
-    *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * D_001D2804 - D_001D313C;
-    *(float *)(*(int *)(*param_1 + 4) + i + 4) = func_00131760() * D_001D35F8;
-    *(float *)(*(int *)(*param_1 + 4) + i + 8) = func_00131760() * D_001D2804 - D_001D313C;
+    *(float *)(*(int *)(*mesh_out + 4) + i) = func_00131760() * D_001D2804 - D_001D313C;
+    *(float *)(*(int *)(*mesh_out + 4) + i + 4) = func_00131760() * D_001D35F8;
+    *(float *)(*(int *)(*mesh_out + 4) + i + 8) = func_00131760() * D_001D2804 - D_001D313C;
   }
   for (i = 0; i < 0x258; i += 12) {
-    *(float *)(*(int *)(*param_1 + 0xc) + i) = func_00131760() * D_001D2A2C - D_001D29F4;
-    *(float *)(*(int *)(*param_1 + 0xc) + i + 4) = func_00131760() * 2.0f;
-    *(float *)(*(int *)(*param_1 + 0xc) + i + 8) = func_00131760() * D_001D2A2C - D_001D29F4;
+    *(float *)(*(int *)(*mesh_out + 0xc) + i) = func_00131760() * D_001D2A2C - D_001D29F4;
+    *(float *)(*(int *)(*mesh_out + 0xc) + i + 4) = func_00131760() * 2.0f;
+    *(float *)(*(int *)(*mesh_out + 0xc) + i + 8) = func_00131760() * D_001D2A2C - D_001D29F4;
   }
   for (i = 0; i < 0x20; i += 8) {
-    *(float *)(*(int *)(*param_1 + 0x1c) + i + 4) = (func_00131760() + float_1_0) * D_001D2B60;
-    *(int *)(*(int *)(*param_1 + 0x1c) + i) = *(int *)(*(int *)(*param_1 + 0x1c) + i + 4);
+    *(float *)(*(int *)(*mesh_out + 0x1c) + i + 4) = (func_00131760() + float_1_0) * D_001D2B60;
+    *(int *)(*(int *)(*mesh_out + 0x1c) + i) = *(int *)(*(int *)(*mesh_out + 0x1c) + i + 4);
   }
-  *(int *)(*(int *)(*param_1 + 0x24)) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 12) = 0x3f800000;
+  *(int *)(*(int *)(*mesh_out + 0x24)) = 0;
+  *(int *)(*(int *)(*mesh_out + 0x24) + 4) = 0;
+  *(int *)(*(int *)(*mesh_out + 0x24) + 8) = 0x3f800000;
+  *(int *)(*(int *)(*mesh_out + 0x24) + 12) = 0x3f800000;
   if (D_00313B54 == 5) {
-    *(int *)(*(int *)(*param_1 + 0x14)) = 0x3e99999a;
-    *(int *)(*(int *)(*param_1 + 0x14) + 4) = 0x3f800000;
-    *(int *)(*(int *)(*param_1 + 0x14) + 8) = 0;
-    *(int *)(*(int *)(*param_1 + 0x14) + 12) = 0x3f800000;
+    *(int *)(*(int *)(*mesh_out + 0x14)) = 0x3e99999a;
+    *(int *)(*(int *)(*mesh_out + 0x14) + 4) = 0x3f800000;
+    *(int *)(*(int *)(*mesh_out + 0x14) + 8) = 0;
+    *(int *)(*(int *)(*mesh_out + 0x14) + 12) = 0x3f800000;
   } else {
-    *(int *)(*(int *)(*param_1 + 0x14)) = 0x3f800000;
-    *(int *)(*(int *)(*param_1 + 0x14) + 4) = 0x3f800000;
-    *(int *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f800000;
-    *(int *)(*(int *)(*param_1 + 0x14) + 12) = 0x3f800000;
+    *(int *)(*(int *)(*mesh_out + 0x14)) = 0x3f800000;
+    *(int *)(*(int *)(*mesh_out + 0x14) + 4) = 0x3f800000;
+    *(int *)(*(int *)(*mesh_out + 0x14) + 8) = 0x3f800000;
+    *(int *)(*(int *)(*mesh_out + 0x14) + 12) = 0x3f800000;
   }
-  func_0011CDF0(param_2);
-  func_0011CE20(param_2, 0x3f800000);
-  func_0011CE10(param_2, 0x3f800000);
-  func_0011CE30(param_2, 0x41200000, 0x42c80000);
-  func_0011CE50(param_2, 0, 0, 0, 0);
-  func_0011CF30(param_2, 0xc2480000, 0xc2480000);
-  func_0011CFC0(param_2, 0x42a00000);
+  func_0011CDF0(ctx);
+  func_0011CE20(ctx, 0x3f800000);
+  func_0011CE10(ctx, 0x3f800000);
+  func_0011CE30(ctx, 0x41200000, 0x42c80000);
+  func_0011CE50(ctx, 0, 0, 0, 0);
+  func_0011CF30(ctx, 0xc2480000, 0xc2480000);
+  func_0011CFC0(ctx, 0x42a00000);
 }
 
 void func_0008B810(int p, int flag)
