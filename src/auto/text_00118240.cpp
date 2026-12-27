@@ -63,7 +63,7 @@ Model *func_00118240(char *name)
   void func_00125E80(char *, MeshModel **);
   void func_001177F0(MeshModel *);
   int weld_model_build(MeshModel *);
-  int func_001329E0(MeshPart *);
+  int mesh_buffers_create(MeshPart *);
   void func_00117460(MeshModel *);
   MeshModel *mesh;
   Model *model;
@@ -175,7 +175,7 @@ Model *func_00118240(char *name)
         copyVec2((&model->ents[i].x8)[k], (&mesh->parts[i].x88)[k]);
     }
     for (i = 0; i < model->count; i++)
-      model->ents[i].x2c = func_001329E0(&mesh->parts[i]);
+      model->ents[i].x2c = mesh_buffers_create(&mesh->parts[i]);
   }
   func_00117460(mesh);
   return model;

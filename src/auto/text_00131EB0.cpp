@@ -365,7 +365,7 @@ __declspec(noinline) static MeshBuffers *func_00132950(MeshData *mesh)
   return (MeshBuffers *) func_00116A90(size, 1, 0);
 }
 
-int func_001329E0(int *arg)
+int mesh_buffers_create(int *arg)
 {
   extern char g_texture_lock;
   extern int D_00331D64;
@@ -419,7 +419,7 @@ undefined4 func_00132B80(undefined4 param_1, undefined4 param_2)
   int func_00117100(...);
   int func_00126180(...);
   int func_00117130(...);
-  int func_001329E0(...);
+  int mesh_buffers_create(...);
   int heap_free(...);
   int iVar1;
   undefined4 uVar2;
@@ -453,7 +453,7 @@ undefined4 func_00132B80(undefined4 param_1, undefined4 param_2)
     piVar5 = piVar5 + (uint)bVar6 * -2 + 1;
   }
   local_c0.a[0] = iVar1;
-  uVar2 = func_001329E0(&local_c0);
+  uVar2 = mesh_buffers_create(&local_c0);
   heap_free(iVar1);
   return uVar2;
 }
