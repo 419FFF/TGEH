@@ -18,10 +18,11 @@ void Mesh_UpdateUvsAndColors(int *self)
     unsigned int i;
     float f;
 
-    float k = _func_00131220(self[2]) * 0.0004f;
-    if (k > 1.5f) {
-        k = 1.5f;
-    } else if (k < 0.1f) {
+    /* Scale factor from the square root of self[2]: clamped to 1.5, and skipped when below 0.1. */
+    float scale = _func_00131220(self[2]) * 0.0004f;
+    if (scale > 1.5f) {
+        scale = 1.5f;
+    } else if (scale < 0.1f) {
         return;
     }
     _func_001100A0(*(int *)(self[1] + 0x2c), &node);
@@ -30,7 +31,7 @@ void Mesh_UpdateUvsAndColors(int *self)
 #define MESH (*(Mesh **)(*(int *)(obj + 0x50) + 0x2c))
     for (i = 0; i < MESH->uvCount; i++) {
         f = ((float)i + 1.5f) * 3.0f;
-        f *= k;
+        f *= scale;
         f *= 8.0f;
         MESH->uvs[i].u = f;
         MESH->uvs[i].u = f;
