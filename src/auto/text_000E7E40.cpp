@@ -309,6 +309,8 @@ void func_000E8780(void)
   func_000A4010(b);
 }
 
+/* Sets up the scene's 15 target objects and the 30 slot objects after them (each with its
+   texture), links the scene to the root object, and starts its update routines. */
 void func_000E87E0(void)
 {
     struct Target { int obj; int state; int timer; int pad; float m[16]; int z2; int z3; float height; int pad2; };
