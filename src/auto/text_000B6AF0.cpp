@@ -52,7 +52,7 @@ void func_000B6D10(void) {
   extern unsigned int D_00313B60, D_00313ED8;
   int func_0011FED0(int, void*);
   int func_00136480(int, void*);
-  int func_00136510(float, float, float, float);
+  int camera_set_viewport(float, float, float, float);
   int func_0012F120(void*);
   int func_001364D0(void*);
   int func_000B58C0(int, int);
@@ -63,7 +63,7 @@ void func_000B6D10(void) {
 
   func_0011FED0(D_00313B60, local);
   func_00136480(D_00313B60, local);
-  func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+  camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
   func_0012F120(local);
   func_001364D0(local);
   func_000B58C0(D_00313ED8, 3);
@@ -75,14 +75,14 @@ void func_000B6D90(void) {
   extern unsigned int D_00313B60, D_00313ED8;
   int func_0011FED0(int, void*);
   int func_00136480(int, void*);
-  int func_00136510(float, float, float, float);
+  int camera_set_viewport(float, float, float, float);
   int func_0012F120(void*);
   int func_001364D0(void*);
   int func_000B58C0(int, int);
   __declspec(align(16)) char local[0x40];
   func_0011FED0(D_00313B60, local);
   func_00136480(D_00313B60, local);
-  func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+  camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
   func_0012F120(local);
   func_001364D0(local);
   func_000B58C0(D_00313ED8, 4);

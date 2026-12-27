@@ -105,7 +105,7 @@ unsigned int _func_001096F0(void) { extern float D_003252C4,D_001D27B8,D_001D27B
 void _func_00109730(void)
 {
   extern char *D_003252C0;
-  void func_00136510(float, float, float, float);
+  void camera_set_viewport(float, float, float, float);
   float b[2] = {0.0f, 0.0f};
   int func_0011BDD0(void *, int);
   void func_00133F30(int *);
@@ -113,7 +113,7 @@ void _func_00109730(void)
   float a[2] = {1.0f, 1.0f};
   float c[4] = {1.0f, 1.0f, 1.0f, 1.0f};
   int s[21];
-  func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+  camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
   s[0] = 1;
   s[1] = 0;
   s[2] = func_0011BDD0(D_003252C0, 0);

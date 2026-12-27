@@ -302,7 +302,7 @@ void func_00120750(char* camera, int* viewport)
     float func_0012EA60(float*);
     void func_0010FC10();
     void func_00136480(char*, void*);
-    void func_00136510(int, int, int, int);
+    void camera_set_viewport(int, int, int, int);
 
     unsigned int planeCount;
     volatile float bounds[4];
@@ -383,8 +383,8 @@ void func_00120750(char* camera, int* viewport)
     func_0011FED0((int)camera, (int)&D_003292F0);
     func_00136480(D_003292E4, &D_003292F0);
     D_00329330 = saved;
-    if (viewport) func_00136510(viewport[0], viewport[1], viewport[2], viewport[3]);
-    else func_00136510(0xbf800000, 0x3f800000, 0xbf800000, 0x3f800000);
+    if (viewport) camera_set_viewport(viewport[0], viewport[1], viewport[2], viewport[3]);
+    else camera_set_viewport(0xbf800000, 0x3f800000, 0xbf800000, 0x3f800000);
 
     char** parent = *(char***)(camera + 0x2c);
     while (parent && !(*(unsigned char*)(camera + 0x20) & 8)) {

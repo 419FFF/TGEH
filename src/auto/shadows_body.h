@@ -221,7 +221,7 @@
   func_0014DF80(target);
   func_0014DF80(saved);
   CUT(11)
-  func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+  camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
   func_00133AD0(0, 0, D_00307C70);
   func_00133DD0(1, lastMesh[65], 0);
   func_00133DD0(2, lastMesh[65], 0);
@@ -408,7 +408,7 @@
   func_001339F0(1, 16, 1);
   func_00133DD0(1, 0, 0);
   func_00133DD0(2, 0, 0);
-  func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+  camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
   }
   _D_00307C78 = 0;
 #else
@@ -728,7 +728,7 @@
   func_0014DF80(saved);
   func_0014DF80(target);
 #endif
-  func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+  camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
   func_00133AD0(0, 0, D_00307C70);
   func_00133DD0(1, lastMesh[65], 0);
   func_00133DD0(2, lastMesh[65], 0);
@@ -990,7 +990,7 @@
   func_001339F0(1, 16, 1);
   func_00133DD0(1, 0, 0);
   func_00133DD0(2, 0, 0);
-  func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+  camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
   }
   _D_00307C78 = 0;
 #endif

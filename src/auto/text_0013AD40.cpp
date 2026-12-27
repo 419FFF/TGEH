@@ -363,7 +363,7 @@ static __declspec(noinline) void _func_0013B4B0(int dev, unsigned int index, int
 extern int _D_00332380, _D_00332458, _D_0033245C, _D_00332490, _D_00332494, _D_00332488, _D_00332508, _D_003324A0, _D_003324A4, _D_00332498, _D_00332518;
 extern int _D_00159EE8, _D_00159EF0, _D_00159EF4, _D_00159F28, _D_00159F2C, _D_00159F20, _D_00159FA0, _D_00159F38, _D_00159F3C, _D_00159F30, _D_00159FB0;
 void _func_001360A0(float*, int);
-void _func_00136510(unsigned, unsigned, unsigned, unsigned);
+void camera_set_viewport(unsigned, unsigned, unsigned, unsigned);
 void _func_001383B0(void);
 int _func_00157EC0(void);
 void _func_0014AF70(void);
@@ -381,7 +381,7 @@ static __declspec(noinline) char _func_0013B570(int s, int surface, unsigned int
     uv1[0] = (float)w;
     uv1[1] = (float)h;
     _func_001360A0(rect, 0);
-    _func_00136510(0xbf800000, 0x3f800000, 0xbf800000, 0x3f800000);
+    camera_set_viewport(0xbf800000, 0x3f800000, 0xbf800000, 0x3f800000);
     _func_001383B0();
     if (_func_00157EC0() == 0) _func_0014AF70();
     if (_D_00332380 != s) { _func_0014BB30(0, s); _D_00332380 = s; }
@@ -483,7 +483,7 @@ void __cdecl _func_0013B7E0(int a, int unused, unsigned int track, int (*cb)(voi
   cur = 0;
   frames = 0;
   status = 0;
-  _func_00136510(0xbf800000, 0x3f800000, 0xbf800000, 0x3f800000);
+  camera_set_viewport(0xbf800000, 0x3f800000, 0xbf800000, 0x3f800000);
   while (status != 2 && status != 3) {
     _func_001AFA38();
     if (_func_0017E7D8(movie, surf[cur], &status, 0) < 0) {

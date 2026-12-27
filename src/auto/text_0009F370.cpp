@@ -673,7 +673,7 @@ void func_000A0BA0(void)
     extern float D_003115B0, D_003115C4, D_003115D4, D_0032923C;
     extern unsigned char func_0009F820();
     extern int func_00083200(int), func_00083210(int, void *), func_00110060(int, void *), func_001100A0(int, float *);
-    extern int func_0011FED0(int, void *), func_00136480(int, void *), func_00136510(float, float, float, float);
+    extern int func_0011FED0(int, void *), func_00136480(int, void *), camera_set_viewport(float, float, float, float);
     extern int func_00063090(void *), func_0009F890(float, float, void *);
     extern int func_0012F250(void *, void *, void *), func_0012F7A0(void *, void *), func_0012F6D0(void *, float);
     extern int func_0012FE20(void *, float, float, float), func_0012E6D0(void *, void *, void *), func_0012ECA0(void *, float);
@@ -723,7 +723,7 @@ void func_000A0BA0(void)
     view[14] += view[10] * D_001E464C;
     func_0011FED0(D_00313B60, camera);
     func_00136480(D_00313B60, camera);
-    func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+    camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
     func_0012F120(turn);
     turn[0] = D_001E4648;
     turn[5] = D_001E4648;
@@ -778,7 +778,7 @@ void func_000A0BA0(void)
     view[14] += view[10] * D_001E464C;
     func_0011FED0(D_00313B60, camera);
     func_00136480(D_00313B60, camera);
-    func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+    camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
     func_0012F120(turn);
     turn[0] = D_001E4648;
     turn[5] = D_001E4648;

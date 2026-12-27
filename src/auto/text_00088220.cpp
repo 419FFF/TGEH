@@ -707,7 +707,7 @@ void func_00089440(void)
   void __stdcall func_0014DC90(int, float, float, float, float);
   void func_0014DD80(void);
   void __stdcall func_0014DF80(int);
-  void func_00136510(float, float, float, float);
+  void camera_set_viewport(float, float, float, float);
   void func_00133F30(ScreenState *);
   void func_0011E4A0(int, int, float, float, ScreenVec2 *, ScreenVec2 *, ScreenColor *, float);
   ScreenVec2 uv0, uv1;
@@ -843,7 +843,7 @@ void func_00089440(void)
     func_00133DD0(2, 0, 0);
     func_00133DD0(3, 0, 0);
     func_0014DF80(target);
-    func_00136510(-1.0f, -1.0f, -1.0f, -1.0f);
+    camera_set_viewport(-1.0f, -1.0f, -1.0f, -1.0f);
   } else if (D_002FDF6C == 1) {
     int tex = func_0011BDD0(D_002FDF54, 0);
     state.v00 = 2;

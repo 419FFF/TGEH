@@ -419,7 +419,7 @@ void func_0008E780(void)
   int func_0012F120(...);
   int func_0011FED0(...);
   int func_00136480(...);
-  int func_00136510(float, float, float, float);
+  int camera_set_viewport(float, float, float, float);
   int func_0008F1F0(...);
   int func_0008D800(...);
   int func_00101650(float);
@@ -444,7 +444,7 @@ void func_0008E780(void)
     func_0012F120(&identity);
     func_0011FED0(D_00313B60, &camera);
     func_00136480(D_00313B60, &camera);
-    func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+    camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
     func_0008F1F0(0);
     selected = 0;
     hits = 0;
@@ -522,7 +522,7 @@ void func_0008E780(void)
   int func_0012F120(float *);
   int func_0011FED0(int, float *);
   int func_00136480(int, float *);
-  int func_00136510(float, float, float, float);
+  int camera_set_viewport(float, float, float, float);
   int func_0008F1F0(int);
   int func_0008D800(int);
   char func_0008DD60(int, float *, float);
@@ -555,7 +555,7 @@ void func_0008E780(void)
     func_0012F120(proj);
     func_0011FED0(D_00313B60, view);
     func_00136480(D_00313B60, view);
-    func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+    camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
     func_0008F1F0(0);
     found = 0;
     n = 0;

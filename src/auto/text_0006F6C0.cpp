@@ -91,7 +91,7 @@ void func_0006F990(void)
     extern char D_002FA05C, D_0000FFFF;
     int func_000688D0(...), func_00110330(...), func_0012F120(...), func_0012FE20(float *, float, float, float);
     int func_001105E0(...), func_00110000(...), func_00120B60(...), func_0011FED0(...), func_00136480(...);
-    int func_00136510(float, float, float, float), func_001364D0(...), func_001383B0(...), func_00136FF0(...);
+    int camera_set_viewport(float, float, float, float), func_001364D0(...), func_001383B0(...), func_00136FF0(...);
     int func_0011BDD0(...), func_00133F30(...), func_00133860(...), func_00137030(...);
     __declspec(align(16)) float mtx[16];
     __declspec(align(16)) float view[16];
@@ -122,7 +122,7 @@ void func_0006F990(void)
         func_000688D0();
         func_0011FED0(D_00313B60, view);
         func_00136480(D_00313B60, view);
-        func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+        camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
         func_0012F120(view);
         func_001364D0(view);
         func_001383B0();

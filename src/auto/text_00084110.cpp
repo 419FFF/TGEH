@@ -17,7 +17,7 @@ void func_00084110(float a, float b, int c, float d, float e, float f, float g)
   extern char *D_002FBBD0;
   extern float D_002FBB90;
   extern float D_001D27B0, D_001D2B60, D_002FBBC8, D_001D6014, D_001D68EC;
-  int func_00136510(float,float,float,float);
+  int camera_set_viewport(float,float,float,float);
   float t;
   a = a * 0.5f;
   *(float *)(D_002FBBD0 + 0xe8) = a;
@@ -27,7 +27,7 @@ void func_00084110(float a, float b, int c, float d, float e, float f, float g)
   func_00136480(D_002FBBD0, &D_002FBB90);
   t = b * g * 0.5f;
   float u = f * 0.5f;
-  func_00136510((d - u) * D_001D68EC - D_001D27B0,
+  camera_set_viewport((d - u) * D_001D68EC - D_001D27B0,
                 (d + u) * D_001D68EC - D_001D27B0,
                 -((e + t) * D_001D6014 - D_001D27B0),
                 -((e - t) * D_001D6014 - D_001D27B0));
@@ -123,13 +123,13 @@ void func_000842B0(int param_1, int param_2)
 }
 
 void func_00084390(void) {
-    int func_00136510(...);
-    func_00136510(-1082130432, 1065353216, -1082130432, 1065353216);
+    int camera_set_viewport(...);
+    camera_set_viewport(-1082130432, 1065353216, -1082130432, 1065353216);
 }
 
 void func_000843B0(int id, char* p, float a,float b,float c,float d,float e,float f,float g) {
  extern int D_002FBBD8[]; void func_00084110(float,float,float,float,float,float,float); void func_000841F0(int,char*); void func_000842B0(int,char*);
- if(D_002FBBD8[id*5]) { func_00084110(a,b,c,d,e,f,g);func_000841F0(id,p);func_000842B0(id,p);int func_00136510(float,float,float,float);func_00136510(-1,1,-1,1); }
+ if(D_002FBBD8[id*5]) { func_00084110(a,b,c,d,e,f,g);func_000841F0(id,p);func_000842B0(id,p);int camera_set_viewport(float,float,float,float);camera_set_viewport(-1,1,-1,1); }
 }
 
 bool func_00084420(int param_1, float *param_2, float *param_3)

@@ -20,7 +20,7 @@ void func_0003C360(void)
     void func_00138440(int);
     void func_00110060(int, void *);
     void func_00136480(int, void *);
-    void func_00136510(float, float, float, float);
+    void camera_set_viewport(float, float, float, float);
     float *func_0009C7A0(void *, char *, int);
     float func_00131210(float);
     void vec3_rotate(void *, void *);
@@ -65,7 +65,7 @@ void func_0003C360(void)
         D_003292E4 = D_00313B60;
         func_00110060(D_00313B60, &matrix);
         func_00136480(D_00313B60, &matrix);
-        func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+        camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
         func_00110060(*(int *)(D_00307DF8 + 0x2c), &matrix);
         size[0] = *(float *)(D_00307DF8 + 0x34);
         size[1] = D_002EE8C0 * *func_0009C7A0(D_00307DF8, D_001D2B40, 0);

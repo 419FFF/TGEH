@@ -100,7 +100,7 @@ void __stdcall func_0014D880(int, int, void *, int);
 void __stdcall func_0014D320(int);
 void __stdcall func_0014D520(int, void *, int);
 void func_00133DD0(int, int, int);
-void func_00136510(float, float, float, float);
+void camera_set_viewport(float, float, float, float);
 int func_0011B4F0(int, char *);
 void func_00097260(int *, int, int);
 
@@ -344,7 +344,7 @@ static __forceinline void DrawShadows() {
   func_0014DF80(target);
   if (!V(6)) func_0014DF80(saved);
   CUT(11)
-  func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+  camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
   func_00133AD0(0, 0, D_00307C70);
   func_00133DD0(1, lastMesh[65], 0);
   func_00133DD0(2, lastMesh[65], 0);
@@ -511,7 +511,7 @@ static __forceinline void DrawShadows() {
   func_001339F0(1, 16, 1);
   func_00133DD0(1, 0, 0);
   func_00133DD0(2, 0, 0);
-  func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+  camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
   CLOSE
   _D_00307C78 = 0;
 }
@@ -719,7 +719,7 @@ void _func_00097900(void) {
     func_0014B1D0(target, saved);
     func_0014DF80(target);
     func_0014DF80(saved);
-    func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+    camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
     func_00133AD0(0, 0, D_00307C70);
     func_00133DD0(1, lastMesh[65], 0);
     func_00133DD0(2, lastMesh[65], 0);
@@ -863,7 +863,7 @@ void _func_00097900(void) {
     func_001339F0(1, 16, 1);
     func_00133DD0(1, 0, 0);
     func_00133DD0(2, 0, 0);
-    func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+    camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
   }
   _D_00307C78 = 0;
 }

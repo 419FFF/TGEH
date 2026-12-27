@@ -100,7 +100,7 @@ void func_001364D0(int a) {
 }
 
 extern "C" void *memset(void *, int, unsigned int);
-void _func_00136510(float p1, float p2, float p3, float p4)
+void camera_set_viewport(float p1, float p2, float p3, float p4)
 {
   float m[16];
   if (D_00332454 == 0) {
