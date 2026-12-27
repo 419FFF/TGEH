@@ -562152,6 +562152,7 @@
   "func_000E1330": "stargate_update",
   "func_000E2080": "path_build_route",
   "func_000E78A0": "slot_update_state",
+  "func_000F9D00": "find_keyword",
   "func_001031C0": "sound_find",
   "func_00103990": "sound_play",
   "func_0010C50A": "MmFreeContiguousMemory",

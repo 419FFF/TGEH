@@ -162,7 +162,7 @@ void parse_script_line(int param_1, char **param_2)
   extern int D_00307D18;
   char *read_token(...);
   char *skip_blanks(...);
-  short func_000F9D00(...);
+  short find_keyword(...);
   int func_00117100(...);
   int func_00116A90(...);
   int func_00117130(...);
@@ -188,7 +188,7 @@ void parse_script_line(int param_1, char **param_2)
     (*cnt)++;
   }
   p = read_token(p, buf);
-  sv = func_000F9D00(buf);
+  sv = find_keyword(buf);
   if (sv >= 0) {
     q = p;
     while (*q == ' ' || *q == '\t') q++;
@@ -211,7 +211,7 @@ void parse_script_line(int param_1, char **param_2)
       p = q;
     }
   } else if (func_0011B4F0(buf, D_001D87D0) == 0) {
-    *e = func_000F9D00(D_001D87CC);
+    *e = find_keyword(D_001D87CC);
     while (*p == ' ' || *p == '\t') p++;
     q = read_token(p, buf);
     strcpy(tab[(unsigned short)e[1]], buf);
@@ -233,12 +233,12 @@ void parse_script_line(int param_1, char **param_2)
     s = read_token(q, buf);
     while (*s == ' ' || *s == '\t') s++;
   } else if (func_0011B4F0(buf, D_001D87C0) == 0) {
-    *e = func_000F9D00(D_001D87BC);
+    *e = find_keyword(D_001D87BC);
     while (*p == ' ' || *p == '\t') p++;
   } else if (func_0011B4F0(buf, D_001D87B4) == 0) {
-    *e = func_000F9D00(D_001D87B0);
+    *e = find_keyword(D_001D87B0);
   } else {
-    *e = func_000F9D00(D_001D87AC);
+    *e = find_keyword(D_001D87AC);
     strcpy(tab[(unsigned short)e[1]], buf);
     e[1]++;
     q = skip_blanks(p);
@@ -249,7 +249,7 @@ void parse_script_line(int param_1, char **param_2)
     e[1]++;
     s = skip_blanks(q);
     if (*s) {
-      *e = func_000F9D00(D_001D87A8);
+      *e = find_keyword(D_001D87A8);
       r = read_token(s, buf);
       strcpy(tab[(unsigned short)e[1]], "\"");
       strcat(tab[(unsigned short)e[1]], buf);

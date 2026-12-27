@@ -190,7 +190,7 @@ int func_000F9C00(int a,int b){extern int D_00324B74,D_00324B68;int func_0009C51
 
 unsigned int func_000F9CA0(int a,int value){extern int D_00324B84,D_00324B80;int func_0011B4F0(...);unsigned int i=0;for(;i<(unsigned int)D_00324B84;i++){if(!func_0011B4F0(D_00324B80+i*0x48,a)){*(int *)(D_00324B80+0x20+i*0x48)=value;return i;}}return 0xffffffff;}
 
-unsigned short func_000F9D00(int a){extern int D_00324B84,D_00324B80;int func_0011B4F0(...);unsigned int i=0;for(;i<(unsigned int)D_00324B84;i++){if(!func_0011B4F0(D_00324B80+i*0x48,a))return (unsigned short)i;}return 0xffff;}
+unsigned short find_keyword(int a){extern int D_00324B84,D_00324B80;int func_0011B4F0(...);unsigned int i=0;for(;i<(unsigned int)D_00324B84;i++){if(!func_0011B4F0(D_00324B80+i*0x48,a))return (unsigned short)i;}return 0xffff;}
 
 char func_000F9D50(int a, void *name, void *out)
 {
