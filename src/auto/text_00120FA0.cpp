@@ -11,7 +11,7 @@ extern int D_001E7D2C;
 static unsigned char *D_0032B6F4;
 static float D_0032B6EC;
 extern char D_0032B700;
-extern char D_001E7D40;
+extern char text_wrap_enabled;
 extern int text_wrap_width;
 int func_0013FF19(...);
 struct Pair_120F40 { int a; int b; };
@@ -41,7 +41,7 @@ char *text_wrap_line(char *s, char *out, float *width)
             c = func_0013FF19(c);
             ch = c;
         }
-        if (D_001E7D40) {
+        if (text_wrap_enabled) {
             if ((float)*(unsigned short *)(D_0032B6F4 + ch * 8 + 2) + cur > *(float *)&text_wrap_width) {
                 if (lastSpace >= 0) {
                     out[lastSpace] = 0;

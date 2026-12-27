@@ -562116,6 +562116,7 @@
   "D_001E4618": "frame_rate",
   "D_001E461C": "frame_time",
   "D_001E7D38": "text_wrap_width",
+  "D_001E7D40": "text_wrap_enabled",
   "D_001E7D4C": "g_hit_hold_time",
   "D_002EB5C0": "g_model_list",
   "D_002EB5CC": "g_model_cache",

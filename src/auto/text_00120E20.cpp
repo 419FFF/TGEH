@@ -7,7 +7,7 @@ struct Pair120F40 { int x; };
 extern int D_001E7D2C;
 extern unsigned char *D_0032B6F4;
 extern char D_0032B700;
-extern char D_001E7D40;
+extern char text_wrap_enabled;
 extern int text_wrap_width;
 int func_0013FF19(...);
 struct Pair_120F40 { int a; int b; };
@@ -43,11 +43,11 @@ void func_00120E70(undefined4 param_1, undefined4 param_2, undefined4 param_3, u
 void func_00120EA0(int a0, int a1, char a2, char a3) {
     extern int D_0032B6F8;
     extern int D_0032B6FC;
-    extern char D_001E7D40;
+    extern char text_wrap_enabled;
     extern char D_0032B700;
     D_0032B6F8 = a0;
     D_0032B6FC = a1;
-    D_001E7D40 = a2;
+    text_wrap_enabled = a2;
     D_0032B700 = a3;
 }
 
