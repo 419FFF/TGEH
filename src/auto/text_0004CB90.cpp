@@ -475,7 +475,10 @@ void chase_enemy_update(int object)
 
 void func_0004D960(int arg) { extern int D_00307D10; extern void func_000487A0(int, int); extern void heap_free(int); func_000487A0(D_00307D10, *(int*)(*(int*)(arg + 0x110) + 0x3c)); heap_free(*(int*)(arg + 0x110)); }
 
-void func_0004D990(int param_1)
+// Sets up a new animated object: allocates its 0x330-byte state, loads its
+// asset list and frame data, registers it in the active-object table, and
+// initialises its transform and default properties.
+void func_0004D990(int obj)
 {
   int func_00116A90(...);
   int asset_list_load(...);
@@ -497,39 +500,39 @@ void func_0004D990(int param_1)
   struct Params { float *kind; float duration; };
   Matrix matrix;
   char name[256];
-  Params *params = (Params *)(param_1 + 0x130);
-  int *t = (int *)(param_1 + 0x17c);
+  Params *params = (Params *)(obj + 0x130);
+  int *t = (int *)(obj + 0x17c);
   int *p;
   int i;
   float frames;
 
   p = (int *)func_00116A90(0x330, 1, 1);
-  *(int **)(param_1 + 0x110) = p;
+  *(int **)(obj + 0x110) = p;
   p[0x96] = (int)params->kind;
-  asset_list_load(param_1, p + 1);
+  asset_list_load(obj, p + 1);
   frames = params->duration / params->kind[0x1d];
-  p[0x1b] = func_00048720(D_00307D10, (unsigned int)frames * 2, p[0x96], param_1);
+  p[0x1b] = func_00048720(D_00307D10, (unsigned int)frames * 2, p[0x96], obj);
   p[0] = 0;
   if (D_002EEB88 == D_002EEB80) {
     D_002EEB84 = (int *)heap_realloc(D_002EEB84, D_002EEB80 * 4 + 4, 1, 1);
-    D_002EEB84[D_002EEB80] = param_1;
+    D_002EEB84[D_002EEB80] = obj;
     D_002EEB80++;
     D_002EEB88++;
   } else {
     for (i = 0; i < D_002EEB80; i++) {
       if (D_002EEB84[i] == 0) {
-        D_002EEB84[i] = param_1;
+        D_002EEB84[i] = obj;
         D_002EEB88++;
         break;
       }
     }
   }
-  func_0013E469(name, &D_001D503C, *(int *)(param_1 + 0xc));
+  func_0013E469(name, &D_001D503C, *(int *)(obj + 0xc));
   p[0xc8] = func_00103210(name);
-  func_0013E469(name, &D_001D5030, *(int *)(param_1 + 0xc));
+  func_0013E469(name, &D_001D5030, *(int *)(obj + 0xc));
   p[0xc9] = func_00103210(name);
   *(char *)(p + 0xca) = 0;
-  *(unsigned short *)(param_1 + 0x10) |= 0x80;
+  *(unsigned short *)(obj + 0x10) |= 0x80;
   t[0] = 0;
   t[1] = 0x3f800000;
   t[2] = 0x3f800000;
@@ -540,12 +543,12 @@ void func_0004D990(int param_1)
   t[7] = 0x3f800000;
   t[8] = 0x3f800000;
   t[9] = 0x3f800000;
-  p[0x97] = object_get_property(param_1, &D_001D28FC, 2);
-  func_00110060(*(int *)(param_1 + 0x2c), &matrix);
+  p[0x97] = object_get_property(obj, &D_001D28FC, 2);
+  func_00110060(*(int *)(obj + 0x2c), &matrix);
   ((float *)p)[0xc6] = ((float *)p)[0xc5] = func_00047510(matrix.m[2][0], matrix.m[2][2]);
-  func_00045A60(param_1);
-  p[0x98] = func_000A1BB0(param_1, &D_001D2C10);
-  p[0x99] = func_000A1BB0(param_1, &D_001D5024);
+  func_00045A60(obj);
+  p[0x98] = func_000A1BB0(obj, &D_001D2C10);
+  p[0x99] = func_000A1BB0(obj, &D_001D5024);
   func_00131990(&D_001D29C7);
   p[0x9a] = -1;
 }
