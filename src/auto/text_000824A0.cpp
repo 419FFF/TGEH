@@ -40,20 +40,23 @@ void func_000824C0(int p)
   }
 }
 
-void func_00082570(int *p,unsigned q) {
+/* Builds a procedural mesh into *mesh: two rings of 10-segment vertices (x,z
+   positions with a fixed y, then normals), a colour block, a UV block, and a
+   fixed index table; then applies the render state to obj. */
+void func_00082570(int *mesh, unsigned obj) {
  int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
  float func_00131760(void); float Sin(float);float Cos(float);
  extern float float_0_1,D_001D4270,float_1_0,D_001D3F88,D_001D2A14;
- *p=mesh_alloc(20,20,1,10,4);
+ *mesh=mesh_alloc(20,20,1,10,4);
  float angle; volatile float row=0; int i=0;unsigned offset=0;
  do {
  angle=i*D_001D27AC*float_0_1;
  float radius=row*D_001D4270;
  float trig=Sin(angle);
- *(float*)(*(int*)(*p+4)+offset)=func_00131760()*trig*radius;
- *(unsigned*)(*(int*)(*p+4)+offset+4)=0x40a00000;
+ *(float*)(*(int*)(*mesh+4)+offset)=func_00131760()*trig*radius;
+ *(unsigned*)(*(int*)(*mesh+4)+offset+4)=0x40a00000;
  trig=Cos(angle);
- *(float*)(*(int*)(*p+4)+offset+8)=func_00131760()*trig*radius;
+ *(float*)(*(int*)(*mesh+4)+offset+8)=func_00131760()*trig*radius;
  if(++i==10){row+=float_1_0;i=0;}
  offset+=12;
  }while(offset<240);
@@ -62,39 +65,39 @@ void func_00082570(int *p,unsigned q) {
  float radius;
  angle=i*D_001D27AC*float_0_1;
  radius=(func_00131760()*D_001D29D8+D_001D2C00)*D_001D31C8;
- *(float*)(*(int*)(*p+12)+offset)=Sin(angle)*radius;
- *(unsigned*)(*(int*)(*p+12)+offset+4)=0x3f800000;
- *(float*)(*(int*)(*p+12)+offset+8)=Cos(angle)*radius;
+ *(float*)(*(int*)(*mesh+12)+offset)=Sin(angle)*radius;
+ *(unsigned*)(*(int*)(*mesh+12)+offset+4)=0x3f800000;
+ *(float*)(*(int*)(*mesh+12)+offset+8)=Cos(angle)*radius;
  if(++i==10)i=0;
  offset+=12;
  }while(offset<240);
- *(unsigned*)(*(int*)(*p+20))=0x3f800000;
- *(unsigned*)(*(int*)(*p+20)+4)=0;
- *(unsigned*)(*(int*)(*p+20)+8)=0;
- *(unsigned*)(*(int*)(*p+20)+12)=0x3e99999a;
+ *(unsigned*)(*(int*)(*mesh+20))=0x3f800000;
+ *(unsigned*)(*(int*)(*mesh+20)+4)=0;
+ *(unsigned*)(*(int*)(*mesh+20)+8)=0;
+ *(unsigned*)(*(int*)(*mesh+20)+12)=0x3e99999a;
  offset=0;
  do {
- *(float*)(*(int*)(*p+28)+offset+4)=func_00131760()*D_001D3F88+D_001D2A14;
- *(unsigned*)(*(int*)(*p+28)+offset)=*(unsigned*)(*(int*)(*p+28)+offset+4);
+ *(float*)(*(int*)(*mesh+28)+offset+4)=func_00131760()*D_001D3F88+D_001D2A14;
+ *(unsigned*)(*(int*)(*mesh+28)+offset)=*(unsigned*)(*(int*)(*mesh+28)+offset+4);
  offset+=8;
  }while(offset<80);
- *(unsigned*)(*(int*)(*p+36)+0)=0x0;
- *(unsigned*)(*(int*)(*p+36)+4)=0x0;
- *(unsigned*)(*(int*)(*p+36)+8)=0x3f000000;
- *(unsigned*)(*(int*)(*p+36)+12)=0x3f000000;
- *(unsigned*)(*(int*)(*p+36)+16)=0x3f000000;
- *(unsigned*)(*(int*)(*p+36)+20)=0x0;
- *(unsigned*)(*(int*)(*p+36)+24)=0x3f800000;
- *(unsigned*)(*(int*)(*p+36)+28)=0x3f000000;
- *(unsigned*)(*(int*)(*p+36)+32)=0x0;
- *(unsigned*)(*(int*)(*p+36)+36)=0x3f000000;
- *(unsigned*)(*(int*)(*p+36)+40)=0x3f000000;
- *(unsigned*)(*(int*)(*p+36)+44)=0x3f800000;
- *(unsigned*)(*(int*)(*p+36)+48)=0x3f000000;
- *(unsigned*)(*(int*)(*p+36)+52)=0x3f000000;
- *(unsigned*)(*(int*)(*p+36)+56)=0x3f800000;
- *(unsigned*)(*(int*)(*p+36)+60)=0x3f800000;
- func_0011CDF0(q);func_0011CE20(q,0x3f000000);func_0011CE10(q,0);func_0011CE30(q,0x41f00000,0x41f00000);func_0011CE50(q,0,0,0,0xbecccccd);func_0011CF30(q,0x42200000,0x42200000);func_0011CFC0(q,0x447a0000);
+ *(unsigned*)(*(int*)(*mesh+36)+0)=0x0;
+ *(unsigned*)(*(int*)(*mesh+36)+4)=0x0;
+ *(unsigned*)(*(int*)(*mesh+36)+8)=0x3f000000;
+ *(unsigned*)(*(int*)(*mesh+36)+12)=0x3f000000;
+ *(unsigned*)(*(int*)(*mesh+36)+16)=0x3f000000;
+ *(unsigned*)(*(int*)(*mesh+36)+20)=0x0;
+ *(unsigned*)(*(int*)(*mesh+36)+24)=0x3f800000;
+ *(unsigned*)(*(int*)(*mesh+36)+28)=0x3f000000;
+ *(unsigned*)(*(int*)(*mesh+36)+32)=0x0;
+ *(unsigned*)(*(int*)(*mesh+36)+36)=0x3f000000;
+ *(unsigned*)(*(int*)(*mesh+36)+40)=0x3f000000;
+ *(unsigned*)(*(int*)(*mesh+36)+44)=0x3f800000;
+ *(unsigned*)(*(int*)(*mesh+36)+48)=0x3f000000;
+ *(unsigned*)(*(int*)(*mesh+36)+52)=0x3f000000;
+ *(unsigned*)(*(int*)(*mesh+36)+56)=0x3f800000;
+ *(unsigned*)(*(int*)(*mesh+36)+60)=0x3f800000;
+ func_0011CDF0(obj);func_0011CE20(obj,0x3f000000);func_0011CE10(obj,0);func_0011CE30(obj,0x41f00000,0x41f00000);func_0011CE50(obj,0,0,0,0xbecccccd);func_0011CF30(obj,0x42200000,0x42200000);func_0011CFC0(obj,0x447a0000);
 }
 
 #pragma optimize("p", on)
