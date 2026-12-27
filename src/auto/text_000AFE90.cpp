@@ -374,7 +374,7 @@ int func_000B06B0()
     return D_00313AE8;
 }
 
-void func_000B0730(int param_1)
+void func_000B0730(int config)
 {
   int func_0011FD80(...); int func_000688D0(...); int func_001103D0(...); int func_00116150(...);
   int func_00122A70(...); int ui_tree_init(...); int func_0011CD00(...); int func_00128E60(...);
@@ -402,7 +402,7 @@ void func_000B0730(int param_1)
   int func_00116A90(...);
   extern char D_0000FA00;
   int func_00131990(...);
-  unsigned int new_var;
+  unsigned int zero;
   extern char D_001D788C;
   extern int D_00313A74;
   extern volatile int D_00313AB8;
@@ -429,12 +429,12 @@ void func_000B0730(int param_1)
   extern unsigned char D_00311516;
   extern int D_00313B54;
   int func_001317D0(...);
-  func_0011FD80(param_1);
+  func_0011FD80(config);
   func_000688D0();
   func_001103D0();
   func_00116150();
   func_00122A70();
-  ui_tree_init(new_var = 0);
+  ui_tree_init(zero = 0);
   func_0011CD00();
   func_00128E60();
   func_00122AD0();
