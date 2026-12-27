@@ -1621,6 +1621,9 @@ void func_000F33C0(void)
  D_001E59A4=-1;
 }
 
+// Per-frame menu selection update: when the current entry is 1 it plays the cue and resets the
+// selection state, then steps the selection through its transition table based on the neighbouring
+// entries' flags, and applies the new option when the selection changed.
 void _func_000F3460(void)
 {
     extern int D_003246F8;
@@ -1637,11 +1640,11 @@ void _func_000F3460(void)
     extern char D_00324614;
     extern char D_001D52B0;
     int func_000EEFD0(...); int func_00103210(char *); int sound_play(...); int func_000F33C0(...); int func_000EDF00(...);
-    int old;
-    int base;
-    short sv;
+    int prev_sel;
+    int menu_base;
+    short flag;
 
-    old = D_003246F8;
+    prev_sel = D_003246F8;
     func_000EEFD0();
     if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313AC4 * 0x18) == 1) {
         sound_play(func_00103210(&D_001D52B0), 0);
@@ -1653,11 +1656,11 @@ void _func_000F3460(void)
         func_000EDF00();
     }
     if (D_003246F8 > -1) {
-        base = *(int *)(D_00307D08 + 0x10);
-        if (*(short *)(base + 0x10 + D_00313A6C * 0x18) == 0 && (sv = *(short *)(base + 0x10 + D_00313A64 * 0x18)) != 1) {
-            if (*(short *)(base + 0x10 + D_00313A80 * 0x18) == 0 && sv != -1) {
-                if (*(short *)(base + 0x10 + D_00313B38 * 0x18) == 0 && (sv = *(short *)(base + 0x10 + D_00313B10 * 0x18)) != -1) {
-                    if (*(short *)(base + 0x10 + D_00313AC0 * 0x18) != 0 || sv == 1)
+        menu_base = *(int *)(D_00307D08 + 0x10);
+        if (*(short *)(menu_base + 0x10 + D_00313A6C * 0x18) == 0 && (flag = *(short *)(menu_base + 0x10 + D_00313A64 * 0x18)) != 1) {
+            if (*(short *)(menu_base + 0x10 + D_00313A80 * 0x18) == 0 && flag != -1) {
+                if (*(short *)(menu_base + 0x10 + D_00313B38 * 0x18) == 0 && (flag = *(short *)(menu_base + 0x10 + D_00313B10 * 0x18)) != -1) {
+                    if (*(short *)(menu_base + 0x10 + D_00313AC0 * 0x18) != 0 || flag == 1)
                         D_003246F8 = D_0032466F[D_003246F8 * 5];
                 } else {
                     D_003246F8 = D_0032466E[D_003246F8 * 5];
@@ -1668,7 +1671,7 @@ void _func_000F3460(void)
         } else {
             D_003246F8 = D_0032466C[D_003246F8 * 5];
         }
-        if (old != D_003246F8) {
+        if (prev_sel != D_003246F8) {
             switch (D_003246F8) {
             case 0: func_000ED750(4); break;
             case 1: func_000ED750(0x100); break;
