@@ -232,14 +232,14 @@ int _func_0011B690(char *s)
 
 int func_0011B700(int param_1, undefined4 param_2)
 {
-  int func_0012B1A0(...);
+  int elf_hash(...);
   int stricmp_ci(...);
   undefined4 *puVar1;
   int iVar2;
   uint uVar3;
   int iVar4;
   
-  uVar3 = func_0012B1A0(param_2);
+  uVar3 = elf_hash(param_2);
   puVar1 = *(undefined4 **)
             (param_1 + 0x1c +
             ((uVar3 >> 8) + (uVar3 >> 0x10) + uVar3 + (uVar3 >> 0x18) & 0xff) * 0xc);
@@ -289,7 +289,7 @@ extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strlen)
 int func_0011B820(char *param_1)
 {
-  int func_0011B690(...), func_0011B700(...), func_0011C3E0(...), func_00116A90(...), list_push_front(...), func_0012B1A0(...), func_0013B280(...);
+  int func_0011B690(...), func_0011B700(...), func_0011C3E0(...), func_00116A90(...), list_push_front(...), elf_hash(...), func_0013B280(...);
   char *func_0013B1E0(...);
   void func_0013AF50(int);
   void func_0013AF70(int);
@@ -331,7 +331,7 @@ int func_0011B820(char *param_1)
     } else {
       *(int *)(p + 0x30) = 0;
     }
-    h = func_0012B1A0(param_1);
+    h = elf_hash(param_1);
     list_push_front(iVar3 + 0x1c + ((h >> 8) + (h >> 0x10) + h + (h >> 0x18) & 0xff) * 0xc, p, p);
     *(int *)(p + 0x24) = 0;
     p[0x18] = 3;

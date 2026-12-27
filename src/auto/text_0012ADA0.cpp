@@ -180,7 +180,7 @@ void _func_0012B140(int param_1, int *param_2, int param_3)
     _func_0012FA20(param_3, local_110, param_2[2], local_d0, param_2[3]);
 }
 #pragma optimize("", on)
-unsigned int _func_0012B1A0(char *p) {
+unsigned int elf_hash(char *p) {
  unsigned int h=0; char c=*p;
  while(c) {
    if(c >= 'A' && c <= 'Z') c += 0x20;

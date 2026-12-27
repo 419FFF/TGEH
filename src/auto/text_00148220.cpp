@@ -48,7 +48,7 @@ int *archive_open(int arg)
   int _func_0013E5C0(...);
   void _func_00117100(void);
   void _func_00117130(void);
-  unsigned int _func_0012B1A0(...);
+  unsigned int elf_hash(...);
   int _func_0013AF00(...);
   int *obj;
   int *ent;
@@ -104,7 +104,7 @@ int *archive_open(int arg)
       p = ent + (i * 6);
       strcpy(buf, (char *) (p[new_var] + obj[2]));
       strcat(buf, (char *) (p[4] + obj[1]));
-      hash = _func_0012B1A0(buf);
+      hash = elf_hash(buf);
       hash = ((((hash >> 8) + (hash >> 16)) + hash) + (hash >> 24)) & 0xff;
       obj[hash + 9]++;
       idx++;
@@ -136,7 +136,7 @@ int *archive_open(int arg)
       p = ent + (i * 6);
       strcpy(buf, (char *) (obj[2] + p[new_var]));
       strcat(buf, (char *) (p[4] + obj[1]));
-      hash = _func_0012B1A0(buf);
+      hash = elf_hash(buf);
       hash = ((((hash >> 8) + (hash >> 16)) + hash) + (hash >> 24)) & 0xff;
       dst = (int *) ((obj[hash + 9] * 16) + obj[hash + 0x109]);
       obj[hash + 9]++;
@@ -176,7 +176,7 @@ PackEntry *func_00148590(Pack *pack, char *path)
     int strnicmp_ci(const char *, const char *, int);
     int stricmp_ci(const char *, const char *);
     int func_00131FB0(int);
-    unsigned int func_0012B1A0(const char *);
+    unsigned int elf_hash(const char *);
     PackEntry *e;
     PackEntry *best;
     int bestDist;
@@ -195,7 +195,7 @@ PackEntry *func_00148590(Pack *pack, char *path)
     best = 0;
     bestDist = 0x7f000000;
     pos = func_00131FB0(pack->file);
-    hash = func_0012B1A0(path);
+    hash = elf_hash(path);
     hash = ((hash >> 8) + (hash >> 16) + hash + (hash >> 24)) & 0xff;
     for (i = 0; i < pack->bucketCount[hash]; i++) {
         e = &pack->buckets[hash][i];

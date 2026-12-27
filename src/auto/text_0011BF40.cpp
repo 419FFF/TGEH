@@ -27,7 +27,7 @@ int func_0011BF40(char *param_1, int param_2)
     int func_0011B760(...);
     void func_0013B280(undefined4 *, char);
     int func_0013EB10(...);
-    unsigned int func_0012B1A0(...);
+    unsigned int elf_hash(...);
     int func_0011BCA0(...);
     int list_push_front(...);
     char cVar1;
@@ -106,7 +106,7 @@ int func_0011BF40(char *param_1, int param_2)
             func_0013B280(event, 1);
             F8(iVar3, 0x18) = 1;
         }
-        uVar10 = func_0012B1A0(param_1);
+        uVar10 = elf_hash(param_1);
         list_push_front(iVar2 + 0x1c + ((uVar10 >> 8) + (uVar10 >> 0x10) + uVar10 + (uVar10 >> 0x18) & 0xff) * 0xc, iVar3, iVar3);
     }
     func_0013AF70(D_003278A8);
