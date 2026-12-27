@@ -350,7 +350,7 @@ static __declspec(noinline) char *func_00132890(MeshBuffers *buffers, MeshData *
   return mem;
 }
 
-__declspec(noinline) static MeshBuffers *func_00132950(MeshData *mesh)
+__declspec(noinline) static MeshBuffers *mesh_buffers_alloc(MeshData *mesh)
 {
   int func_0013D090(void);
   int func_0013D0A0(unsigned int);
@@ -376,7 +376,7 @@ int mesh_buffers_create(int *arg)
   MeshData *mesh = *(MeshData **)arg;
   if (!mesh->indexCount || !mesh->vertexCount) return 0;
   RtlEnterCriticalSection(&g_texture_lock);
-  char *mem = (char *)func_00132950(mesh);
+  char *mem = (char *)mesh_buffers_alloc(mesh);
   MeshBuffers *buffers = (MeshBuffers *)mem;
   memset(mem, 0, sizeof(MeshBuffers));
   mem += sizeof(MeshBuffers);
