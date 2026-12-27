@@ -27,7 +27,10 @@ int _func_00116070(...);
 int _func_00116A90(...);
 extern int _D_00331AD0;
 
-void _func_001275D0(char *p)
+// Per-frame update of a sound source: advances its timing, refreshes the volume,
+// pan and loop flags of each playing voice, and fades out and frees the finished
+// channels in its handle table.
+void _func_001275D0(char *source)
 {
   int func_0013B380(...);
   extern int D_00331960;
@@ -44,78 +47,78 @@ void _func_001275D0(char *p)
   extern float float_0_0;
   int now;
   unsigned int i;
-  int *q;
+  int *slot;
   int n;
 
   now = func_0013B380(D_00331960);
-  if (*(int *)(p + 0x264) == -1) {
-    *(int *)(p + 0x264) = now;
+  if (*(int *)(source + 0x264) == -1) {
+    *(int *)(source + 0x264) = now;
   }
-  while (*(int *)(p + 0x264) < now) {
-    if (now - *(int *)(p + 0x264) > 1000) {
-      *(int *)(p + 0x264) = now - 1000;
+  while (*(int *)(source + 0x264) < now) {
+    if (now - *(int *)(source + 0x264) > 1000) {
+      *(int *)(source + 0x264) = now - 1000;
     }
-    if (*(int *)(p + 0x140) == 0) break;
-    *(int *)(p + 0x264) += 0x9c4 / *(int *)(p + 0x140);
-    func_0012D120(p);
+    if (*(int *)(source + 0x140) == 0) break;
+    *(int *)(source + 0x264) += 0x9c4 / *(int *)(source + 0x140);
+    func_0012D120(source);
   }
-  for (i = 0; i < (unsigned int)*(short *)(p + 0x18); i++) {
-    char *e = *(char **)(p + 8) + i * 200;
-    if (e[0xb8] & 1) {
-      func_00127500(p, e);
+  for (i = 0; i < (unsigned int)*(short *)(source + 0x18); i++) {
+    char *voice = *(char **)(source + 8) + i * 200;
+    if (voice[0xb8] & 1) {
+      func_00127500(source, voice);
     }
-    if ((e[0xb8] & 2) && (*(float *)(e + 0xc4) > 0.0f) && (*(float *)(p + 0x15c) > 0.0f)) {
-      int obj = *(int *)(e + 4);
-      if (obj != 0 && *(int *)(obj + 0x18) != 0) {
-        *(int *)(e + 0xbc) = func_0013A020(*(int *)(obj + 0x18), 0);
+    if ((voice[0xb8] & 2) && (*(float *)(voice + 0xc4) > 0.0f) && (*(float *)(source + 0x15c) > 0.0f)) {
+      int owner = *(int *)(voice + 4);
+      if (owner != 0 && *(int *)(owner + 0x18) != 0) {
+        *(int *)(voice + 0xbc) = func_0013A020(*(int *)(owner + 0x18), 0);
       } else {
-        *(int *)(e + 0xbc) = 0;
+        *(int *)(voice + 0xbc) = 0;
       }
     }
-    int h = *(int *)(e + 0xbc);
-    if (h != 0) {
-      if (*(float *)(e + 0xc4) == 0.0f || *(float *)(p + 0x15c) == 0.0f) {
-        func_00127500(p, e);
+    int handle = *(int *)(voice + 0xbc);
+    if (handle != 0) {
+      if (*(float *)(voice + 0xc4) == 0.0f || *(float *)(source + 0x15c) == 0.0f) {
+        func_00127500(source, voice);
       } else {
-        float v = (float)*(int *)(e + 0xac) * *(float *)(p + 0x15c) * *(float *)(e + 0xc4) * (1.0f / 255.0f);
-        *(float *)(e + 0xc0) = v;
-        func_0013AC00(h, v);
-        func_0013AC20(h, *(int *)(e + 0xa8));
-        func_0013AC30(h, (float)(*(short *)(e + 0xb0) - 0x80) * (1.0f / 128.0f));
-        if (e[0xb8] & 2) {
-          func_0013AC00(h, *(float *)(e + 0xc0) * 0.5f);
-          if (*(char *)(*(int *)(e + 4) + 0x2f) == 2) {
-            func_0013AA30(h, 1);
+        float volume = (float)*(int *)(voice + 0xac) * *(float *)(source + 0x15c) * *(float *)(voice + 0xc4) * (1.0f / 255.0f);
+        *(float *)(voice + 0xc0) = volume;
+        func_0013AC00(handle, volume);
+        func_0013AC20(handle, *(int *)(voice + 0xa8));
+        func_0013AC30(handle, (float)(*(short *)(voice + 0xb0) - 0x80) * (1.0f / 128.0f));
+        if (voice[0xb8] & 2) {
+          func_0013AC00(handle, *(float *)(voice + 0xc0) * 0.5f);
+          if (*(char *)(*(int *)(voice + 4) + 0x2f) == 2) {
+            func_0013AA30(handle, 1);
           } else {
-            func_0013AA30(h, 0);
+            func_0013AA30(handle, 0);
           }
-          if (*(char *)(*(int *)(e + 4) + 0x30) != 0) {
-            func_0013AC60(h, 1);
+          if (*(char *)(*(int *)(voice + 4) + 0x30) != 0) {
+            func_0013AC60(handle, 1);
           } else {
-            func_0013AC60(h, 0);
+            func_0013AC60(handle, 0);
           }
         }
       }
     }
-    e[0xb8] = 0;
+    voice[0xb8] = 0;
   }
-  q = (int *)(p + 0x164);
-  for (n = 0; n < 0x20; n++, q++) {
-    if (*q != 0) {
-      if (func_0013ACA0(*q) == 0) {
-        func_0013ADF0(*q);
-        *q = 0;
-      } else if (*(float *)(q + 0x20) < 0.004f) {
-        func_0013ADF0(*q);
-        *q = 0;
+  slot = (int *)(source + 0x164);
+  for (n = 0; n < 0x20; n++, slot++) {
+    if (*slot != 0) {
+      if (func_0013ACA0(*slot) == 0) {
+        func_0013ADF0(*slot);
+        *slot = 0;
+      } else if (*(float *)(slot + 0x20) < 0.004f) {
+        func_0013ADF0(*slot);
+        *slot = 0;
       } else {
-        double d = *(float *)(q + 0x20) * 0.5f;
-        float v = (float)d;
-        *(float *)(q + 0x20) = (float)d;
-        if (v < float_0_0) {
-          func_0013AC00(*q, 0.0f);
+        double fade = *(float *)(slot + 0x20) * 0.5f;
+        float volume = (float)fade;
+        *(float *)(slot + 0x20) = (float)fade;
+        if (volume < float_0_0) {
+          func_0013AC00(*slot, 0.0f);
         } else {
-          func_0013AC00(*q, v);
+          func_0013AC00(*slot, volume);
         }
       }
     }
