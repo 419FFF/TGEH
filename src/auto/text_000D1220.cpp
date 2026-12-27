@@ -64,6 +64,10 @@ void _func_000D1220(void)
   }
 }
 
+// Per-frame update of the seven pieces: their transforms (D_0031AA80) and
+// visibility flags (D_0031A9A4). A state machine on D_0031A9AC moves the pieces
+// in and out, the player's inputs pick which piece moves, and each piece's
+// matrix is then pushed to its object.
 void _func_000D13B0(void)
 {
   extern char D_0031A9B4, D_0031A954, D_0031A9F4, D_0031A9F5, D_0031AC49;
