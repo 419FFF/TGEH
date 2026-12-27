@@ -213,12 +213,15 @@ void func_0006FE60(void)
     void func_0013AC00(int, float);
     void func_0013AC60(int, int);
     void func_0013AA30(int, int);
-    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float listener_mtx[16];
     __declspec(align(16)) float vel[4];
     float volume;
     unsigned int state;
     int obj;
 
+    /* Per-frame update of the looping ambient sound that follows the player:
+     * picks the sound for the current state, restarts it when the state changes,
+     * and places it at the listener's position with volume set by the player's level. */
     if (func_00100D90()) {
         obj = *(int *)(g_player + 0x110);
         if (!func_00081290()) {
@@ -251,7 +254,7 @@ void func_0006FE60(void)
             D_002FA2C4 = func_0013A0A0(sound, 1.0f);
             func_00116820();
             --*(short *)(D_002FA0AC[state * 5 + D_002FA2C8] + 0x2a);
-            func_00110060(*(int *)(g_player + 0x2c), m);
+            func_00110060(*(int *)(g_player + 0x2c), listener_mtx);
             vel[0] = 0.0f;
             vel[1] = 0.0f;
             vel[2] = 0.0f;
@@ -262,9 +265,9 @@ void func_0006FE60(void)
                 volume = 0.75f;
             else
                 volume = 1.0f;
-            func_0013ABA0(D_002FA2C4, &m[12]);
+            func_0013ABA0(D_002FA2C4, &listener_mtx[12]);
             func_0013ABC0(D_002FA2C4, vel);
-            func_0013AB80(D_002FA2C4, &m[8]);
+            func_0013AB80(D_002FA2C4, &listener_mtx[8]);
             func_0013ABE0(D_002FA2C4, 1000.0f, 10000.0f);
             func_0013AC00(D_002FA2C4, volume);
             if (*(float *)(D_00324AFC + 0x320) != float_0_0)
