@@ -114,7 +114,11 @@ bool func_0011A930(char *obj, float *pos, unsigned int n, unsigned int *counts, 
     return true;
 }
 
-void func_0011AA30(int param_1, undefined4 param_2, char param_3)
+// Draws one object (obj, a sprite-like actor with its frames and entries):
+// updates the entries of each frame whose state changed, applies the
+// object's transform and texture, and draws its frames. second_pass selects
+// the half of the frame list that the caller draws in its second pass.
+void func_0011AA30(int param_1, undefined4 layer, char second_pass)
 {
   extern char D_003268D5;
   extern int D_0032924C;
@@ -129,7 +133,7 @@ void func_0011AA30(int param_1, undefined4 param_2, char param_3)
   void func_00115E70(int, char *, int);
   void func_0011FCC0(char *, int);
   int func_00136F80(void *, int, int);
-  Entry_11AA30 **new_var;
+  Entry_11AA30 **entries_ptr;
   void func_001151F0(int, int, float *);
   void func_0012F730(float *, char *, float *);
   void func_00132D50(int, int);
@@ -142,7 +146,7 @@ void func_0011AA30(int param_1, undefined4 param_2, char param_3)
   State_11AA30 *state;
   unsigned int i;
   unsigned int j;
-  Frame_11AA30 *new_var2;
+  Frame_11AA30 *frame_ptr;
   unsigned int end;
   int handle;
   if (D_003268D5)
@@ -158,10 +162,10 @@ void func_0011AA30(int param_1, undefined4 param_2, char param_3)
   {
     goto done;
   }
-  if (!param_3)
+  if (!second_pass)
   {
     D_0032924C++;
-    *((unsigned short *) (obj + 0xfe)) = func_0011F980(obj, param_2, *((int *) (obj + 0x124)), obj + 0x100);
+    *((unsigned short *) (obj + 0xfe)) = func_0011F980(obj, layer, *((int *) (obj + 0x124)), obj + 0x100);
     if (*((unsigned int *) (obj + 0x128)))
     {
       unsigned int n = 0;
@@ -176,7 +180,7 @@ void func_0011AA30(int param_1, undefined4 param_2, char param_3)
 
       if (n)
       {
-        func_0011FF70(obj, param_2);
+        func_0011FF70(obj, layer);
       }
       if (n != (*((unsigned int *) (obj + 0x128))))
       {
@@ -186,7 +190,7 @@ void func_0011AA30(int param_1, undefined4 param_2, char param_3)
     }
     if (state->first != state->last)
     {
-      func_0011FF70(obj, param_2);
+      func_0011FF70(obj, layer);
     }
     if (state->last == 0)
     {
@@ -195,15 +199,15 @@ void func_0011AA30(int param_1, undefined4 param_2, char param_3)
     }
   }
   draw:
-  func_001364D0(param_2);
+  func_001364D0(layer);
 
   *((unsigned short *) (obj + 0xfc)) = 0;
   if (*((int *) (obj + 0xec)))
   {
-    func_00115E70(*((int *) (obj + 0xec)), obj, param_2);
+    func_00115E70(*((int *) (obj + 0xec)), obj, layer);
   }
   func_0011FCC0(obj + 0x100, *((unsigned short *) (obj + 0xfe)));
-  if (!param_3)
+  if (!second_pass)
   {
     i = 0;
     end = state->last;
@@ -225,14 +229,14 @@ void func_0011AA30(int param_1, undefined4 param_2, char param_3)
     __declspec(align(16)) float v[4];
     func_001151F0(*((int *) (obj + 0xe4)), 0, m);
     func_0012F730(v, obj, m);
-    handle = func_00136F80(v, *((int *) (obj + 0xd8)), param_2);
+    handle = func_00136F80(v, *((int *) (obj + 0xd8)), layer);
   }
   else
   {
-    handle = func_00136F80(obj, *((int *) (obj + 0xd8)), param_2);
+    handle = func_00136F80(obj, *((int *) (obj + 0xd8)), layer);
   }
   func_00132D50(*((int *) (obj + 0xe4)), *((int *) (obj + 0xe8)));
-  new_var = (Entry_11AA30 **) (obj + 0x12c);
+  entries_ptr = (Entry_11AA30 **) (obj + 0x12c);
   for (; i < end; i++)
   {
     unsigned int count = *((unsigned int *) (obj + 0x128));
@@ -246,17 +250,17 @@ void func_0011AA30(int param_1, undefined4 param_2, char param_3)
       }
       else
       {
-        entry = &(*new_var)[count + -1];
+        entry = &(*entries_ptr)[count + -1];
       }
       if (!entry->active)
       {
-        if (param_3)
+        if (second_pass)
         {
           continue;
         }
       }
       else
-        if (!param_3)
+        if (!second_pass)
       {
         continue;
       }
@@ -265,14 +269,14 @@ void func_0011AA30(int param_1, undefined4 param_2, char param_3)
     if ((!entry) && frame->entries)
     {
       unsigned int f = *((unsigned short *) (obj + 0xfc));
-      new_var2 = frame;
-      if (f >= new_var2->count)
+      frame_ptr = frame;
+      if (f >= frame_ptr->count)
       {
-        entry = ((Entry_11AA30 *) new_var2->entries) + (new_var2->count - 1);
+        entry = ((Entry_11AA30 *) frame_ptr->entries) + (frame_ptr->count - 1);
       }
       else
       {
-        entry = ((Entry_11AA30 *) new_var2->entries) + f;
+        entry = ((Entry_11AA30 *) frame_ptr->entries) + f;
       }
     }
     if (entry)
@@ -310,7 +314,7 @@ void func_0011AA30(int param_1, undefined4 param_2, char param_3)
     else
     {
       D_00331B18 = i;
-      func_00115E70(*((int *) (obj + 0xf0)), obj, param_2);
+      func_00115E70(*((int *) (obj + 0xf0)), obj, layer);
     }
     if ((frame->info->tex[0] == D_00326890) || (frame->info->tex[1] == D_00326890))
     {
@@ -323,7 +327,7 @@ void func_0011AA30(int param_1, undefined4 param_2, char param_3)
 
     if (frame->info->tex[0] == D_00326890)
     {
-      func_0011A8B0(obj, param_2, frame, handle);
+      func_0011A8B0(obj, layer, frame, handle);
     }
   }
 
