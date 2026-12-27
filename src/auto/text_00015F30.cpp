@@ -321,7 +321,9 @@ void _func_00016940(int param_1) { extern int D_00307D10; int _func_000487A0(int
 #pragma optimize("y", on)
 void _func_00016970(int *param_1) { extern char D_001D2B20,D_001D2B18,D_001D2B10,D_001D2B08; int _func_00110300(int,const char *,int); int *self=param_1; int object=self[0]; self[10]=_func_00110300(*(int *)(object+0x2c),&D_001D2B20,0x18); self[11]=_func_00110300(*(int *)(object+0x2c),&D_001D2B18,0x18); self[12]=_func_00110300(*(int *)(object+0x2c),&D_001D2B10,0x18); self[13]=_func_00110300(*(int *)(object+0x2c),&D_001D2B08,0x18); }
 
-void _func_000169D0(int param_1)
+// Starts an object's timed state: takes its transform, flags it, sets the state
+// globals, and arms a three-second timer from the current game time.
+void _func_000169D0(int obj)
 {
   extern float D_00307DB4;
   extern char D_001D2B50, D_001D2B40, D_001D2B30, D_001D2B28;
@@ -345,18 +347,18 @@ void _func_000169D0(int param_1)
   __declspec(align(16)) float m1[16];
   __declspec(align(16)) float m2[16];
   __declspec(align(16)) int v[4];
-  _func_0006B5A0(param_1, &D_001D2B50);
-  D_002EB030 = param_1;
-  _func_00110420(*(int *)(param_1 + 0x2c), **(int **)(*(int *)(param_1 + 0x2c) + 0x2c));
-  _func_00110480(*(int *)(g_scene + 0xe0), *(int *)(param_1 + 0x2c), 8);
-  node_copy_front_matrix(*(int *)(param_1 + 0x2c), m1);
-  *(unsigned short *)(param_1 + 0x10) |= 0x80;
-  _func_00088A50(*(int *)(param_1 + 0x2c), 0x3f800000, 1);
-  v[0] = *(int *)(param_1 + 0xe8);
-  v[1] = *(int *)(param_1 + 0xec);
-  v[2] = *(int *)(param_1 + 0xf0);
+  _func_0006B5A0(obj, &D_001D2B50);
+  D_002EB030 = obj;
+  _func_00110420(*(int *)(obj + 0x2c), **(int **)(*(int *)(obj + 0x2c) + 0x2c));
+  _func_00110480(*(int *)(g_scene + 0xe0), *(int *)(obj + 0x2c), 8);
+  node_copy_front_matrix(*(int *)(obj + 0x2c), m1);
+  *(unsigned short *)(obj + 0x10) |= 0x80;
+  _func_00088A50(*(int *)(obj + 0x2c), 0x3f800000, 1);
+  v[0] = *(int *)(obj + 0xe8);
+  v[1] = *(int *)(obj + 0xec);
+  v[2] = *(int *)(obj + 0xf0);
   _func_0012F7A0(v, m1);
-  _func_0005C500(&D_002EB038, _func_000F8F40(*(int *)(param_1 + 0x2c)), v, 200.0f);
+  _func_0005C500(&D_002EB038, _func_000F8F40(*(int *)(obj + 0x2c)), v, 200.0f);
   D_002EB038 = 0;
   D_002EB054 = 1;
   if (D_002EB06C) {
@@ -369,7 +371,7 @@ void _func_000169D0(int param_1)
     D_002EB040 = 0;
   }
   D_002EB034 = g_game_time + 3.0f;
-  D_002EB068 = _func_001031C0(param_1, &D_001D2B28);
+  D_002EB068 = _func_001031C0(obj, &D_001D2B28);
   _func_00103990(D_002EB068, 1);
   _func_001031A0(D_002EB068, 0);
   D_002EB06D = 0;
