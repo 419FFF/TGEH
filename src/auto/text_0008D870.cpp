@@ -373,6 +373,9 @@ float func_0012E940(ShadowVec *);
 void func_0012E590(ShadowVec *, ShadowVec *);
 
 #pragma optimize("y", on)
+/* Stamps a shadow along the segment from..to: one blob every step, placed on the
+   ground under the object, and each blob is drawn twice, once either side of the
+   path. Blobs outside the entry's radius around center are skipped. */
 static __declspec(noinline) void func_0008E590(ShadowEntry *entry, ShadowVec *center, ShadowVec *from, ShadowVec *to, char skipFirst)
 {
   __declspec(align(16)) ShadowMatrix rotation;
