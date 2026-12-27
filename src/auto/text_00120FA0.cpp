@@ -7,7 +7,7 @@ extern "C" unsigned int strlen(const char *);
 struct RenderState215E0 { int fields[21]; };
 struct Pair120F40 { int x; };
 
-extern int D_001E7D2C;
+extern int text_scale_x;
 static unsigned char *D_0032B6F4;
 static float D_0032B6EC;
 extern char text_uppercase;
@@ -16,7 +16,7 @@ extern int text_wrap_width;
 int func_0013FF19(...);
 struct Pair_120F40 { int a; int b; };
 extern int D_001E7D30;
-static __forceinline void Store2_120F40(int a, int b) { D_001E7D2C = a; D_001E7D30 = b; }
+static __forceinline void Store2_120F40(int a, int b) { text_scale_x = a; D_001E7D30 = b; }
 
 void func_00120F60(int);
 void func_00120F70(int);
@@ -66,7 +66,7 @@ char *text_wrap_line(char *s, char *out, float *width)
             out[i] = c;
             out[i + 1] = 0;
         }
-        cur += (float)*(unsigned short *)(D_0032B6F4 + ch * 8 + 2) * *(float *)&D_001E7D2C;
+        cur += (float)*(unsigned short *)(D_0032B6F4 + ch * 8 + 2) * *(float *)&text_scale_x;
     }
     *width = cur;
     if (i < len) return s + i + 1;
@@ -119,7 +119,7 @@ void func_00121140(unsigned char *text)
   float v[2];
   int advance;
 
-  for (code = *cursor; code != 0; code = *(++cursor), _D_0032B6EC += (float)advance * *(float *)&D_001E7D2C) {
+  for (code = *cursor; code != 0; code = *(++cursor), _D_0032B6EC += (float)advance * *(float *)&text_scale_x) {
     if (code == 1) {
       unsigned char hi = *(++cursor);
       unsigned char lo = *(++cursor);
@@ -155,7 +155,7 @@ void func_00121140(unsigned char *text)
     float glyph_h = (float)_D_0032B6F4->glyphs[glyph].height;
     float tex_u = (float)_D_0032B6F4->glyphs[glyph].u;
     float tex_v = (float)_D_0032B6F4->glyphs[glyph].v;
-    float width = *(float *)&D_001E7D2C * glyph_w;
+    float width = *(float *)&text_scale_x * glyph_w;
     _D_0032B6EC -= width;
     min[0] = D_0032B6E4 + _D_0032B6EC;
     min[1] = D_0032B6E8 + D_0032B6F0;
@@ -393,7 +393,7 @@ char func_00121B50(short *coords, float *corners, int matrixSet, float scale)
   return 1;
 }
 
-extern int D_001E7D2C;
+extern int text_scale_x;
 extern int D_001E7D30;
 struct S120F40 { int x; };
 

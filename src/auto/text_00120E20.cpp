@@ -4,7 +4,7 @@
 struct RenderState215E0 { int fields[21]; };
 struct Pair120F40 { int x; };
 
-extern int D_001E7D2C;
+extern int text_scale_x;
 extern unsigned char *D_0032B6F4;
 extern char text_uppercase;
 extern char text_wrap_enabled;
@@ -12,7 +12,7 @@ extern int text_wrap_width;
 int func_0013FF19(...);
 struct Pair_120F40 { int a; int b; };
 extern int D_001E7D30;
-static __forceinline void Store2_120F40(int a, int b) { D_001E7D2C = a; D_001E7D30 = b; }
+static __forceinline void Store2_120F40(int a, int b) { text_scale_x = a; D_001E7D30 = b; }
 
 void func_00120E20(int a0, int a1, int a2, int a3) {
     extern int D_0032B6E4;
@@ -66,11 +66,11 @@ void _func_00120ED0(int a0,int a1) {
 
 void func_00120F60(int);
 void func_00120F70(int);
-void _func_00120F40(float a0) { *(float *)&D_001E7D2C = a0; *(float *)&D_001E7D30 = a0; }
+void _func_00120F40(float a0) { *(float *)&text_scale_x = a0; *(float *)&D_001E7D30 = a0; }
 
 void func_00120F60(int a0) {
-    extern int D_001E7D2C;
-    D_001E7D2C = a0;
+    extern int text_scale_x;
+    text_scale_x = a0;
 }
 
 void func_00120F70(int a0) {
