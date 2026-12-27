@@ -189,7 +189,11 @@ struct PieceGame {
 extern char D_00314F08[];
 
 #pragma optimize("a", off)
-void func_000C6A00(void)
+/* Moves every live falling piece of the piece game one frame: spiral pieces swirl
+   down around the centre, the others drift toward the game's x/y; pieces that fall
+   past the bottom are switched off, the rest are drawn, and a piece may be dropped
+   (spawned) at random while it is still high up. */
+void _func_000C6A00(void)
 {
     extern float D_001E461C;
     float func_001312C0(float, float), Sin(float), Cos(float);
