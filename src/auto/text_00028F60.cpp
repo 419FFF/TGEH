@@ -130,7 +130,7 @@ undefined4 func_000291F0(int param_1)
 void func_00029200(int o)
 {
  int func_00116A90(...),object_get_property(...),func_0009CD40(...),func_00045A60(...),func_000A1BB0(...),func_00131990(...);
- void func_00110060(...); float func_00047510(...);
+ void func_00110060(...); float angle_from_xz(...);
  extern char D_001D3854,D_001D383C,D_001D2950,D_001D3830,D_001D2940,D_001D381C,D_001D3808,D_001D3800,D_001D29C7;
  int *t=(int*)(o+0x17c);
  int *p=(int*)func_00116A90(0x90,1,1),*q;
@@ -147,7 +147,7 @@ void func_00029200(int o)
  if(q){p[0x18]=q[0];p[0x19]=q[1];p[0x1a]=q[2];}
  p[0x20]=-1;p[0x21]=-1;
  func_00110060(*(int*)(o+0x2c),p+8);
- *(float*)(p+0x1f)=func_00047510(p[0x10],p[0x12]);
+ *(float*)(p+0x1f)=angle_from_xz(p[0x10],p[0x12]);
  p[4]=object_get_property(o,&D_001D381C,0);
  p[5]=object_get_property(o,&D_001D3808,0);
  func_00045A60(o);

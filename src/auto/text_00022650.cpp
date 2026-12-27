@@ -12,7 +12,7 @@ extern int _D_001D3364,_D_001D3368;
 extern short _D_001D336C;
 extern float float_1_0,_D_001D31C8;
 int _func_00116A90(...),asset_list_load(...),_func_00048720(...),object_get_property(...),strnicmp_ci(...),heap_realloc(...),_func_00110060(...),anim_play(...),_func_00115170(...),vec3_sub(...),_func_0009CC90(...),sound_find(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
-float _func_00047510(...),_func_0009A8A0(...);
+float angle_from_xz(...),_func_0009A8A0(...);
 
 void func_00022650(int param_1)
 {
@@ -110,7 +110,7 @@ void Monkey_InitState(int a)
   }
   ++_D_002EB5E0;
   _func_00110060(*((int *) (a + 0x2c)), state + 0x98);
-  float f = _func_00047510(state[0xa0], state[0xa2]);
+  float f = angle_from_xz(state[0xa0], state[0xa2]);
   *((float *) (state + 0xb6)) = f;
   *((float *) (state + 0xb7)) = f;
   int *v = (int *) object_get_property(a, &_D_001D33D0, 1);

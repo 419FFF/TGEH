@@ -59,7 +59,7 @@ void func_0004B640(int actor)
   int func_001100A0(int, Mtx **);
   float func_0012E870(Vec3 *, float *);
   float func_0012EA60(Vec3 *);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   int func_00045A60(int);
   int func_000A1BB0(int, char *);
   int func_00131990(char *);
@@ -116,7 +116,7 @@ void func_0004B640(int actor)
   dir.Copy((Vec3 *)mtx->m[2]);
   dir.y = 0.0f;
   func_0012EA60(&dir);
-  data->angle = func_00047510(dir.x, dir.z);
+  data->angle = angle_from_xz(dir.x, dir.z);
   data->unk9c = -1;
   colors->Init(0.0f, 1.0f, 0.5f);
   data->state = 5;

@@ -20,7 +20,7 @@ void _func_000498E0(int self)
   int func_001100A0(...);
   int vec3_sub(...);
   float func_0012EA60(...);
-  float func_00047510(int, int);
+  float angle_from_xz(int, int);
   int func_000475E0(int, int *, int *, float, int);
   int *object_get_property(...);
   extern char D_001D2DB4[], D_001D4C84[], D_001D4EB4[];
@@ -109,7 +109,7 @@ void _func_000498E0(int self)
     vec3_sub(local_104, local_f0, local_11c);
     *(float *)&local_104[1] = 0.0f;
     func_0012EA60(local_104);
-    *(float *)&local_10c[0] = func_00047510(local_104[0], local_104[2]);
+    *(float *)&local_10c[0] = angle_from_xz(local_104[0], local_104[2]);
     local_12c[0] = *(int *)(self + 0xe8);
     local_12c[2] = *(int *)(self + 0xf0);
     *(float *)&local_12c[1] = 0.0f;
@@ -208,7 +208,7 @@ void func_00049F90(int *p)
   void func_00049DD0(int *, int, int);
   void func_0012ED20(int *, int *, float);
   void func_0012E590(int *, int *);
-  float func_00047510(int, int);
+  float angle_from_xz(int, int);
   void func_000473B0(float *);
   void func_0012F120(float *);
   void func_000475E0(float *, int *, int *, float, int);
@@ -255,7 +255,7 @@ void func_00049F90(int *p)
   func_0012ED20(state + 0x1a, base + 3, *(float *)&base[8] * 0.5f);
   func_0012E590(state + 0x1a, base);
   fp = (float *)(state + 0x25);
-  *fp = func_00047510(state[4], state[6]) - D_001D342C;
+  *fp = angle_from_xz(state[4], state[6]) - D_001D342C;
   func_000473B0(fp);
   state[0x26] = *(int *)fp;
   func_0012F120(m);

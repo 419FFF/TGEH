@@ -49,7 +49,7 @@ void func_00015F30(char *a)
   float *object_get_property(char *, char *, int);
   void anim_play(char *, int, float, float, float, float);
   float func_0012EA60(float *);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   unsigned int enemy_sense_player(char *, char *, int, int, int, int);
   int anim_is_playing(char *);
   void func_0012F5B0(float *, float *, float *);
@@ -118,7 +118,7 @@ void func_00015F30(char *a)
     w.Copy(*(MoverVec *)&m[8]);
     w.y = 0.0f;
     func_0012EA60(&w.x);
-    s->dist = func_00047510(w.x, w.z);
+    s->dist = angle_from_xz(w.x, w.z);
     target = s->pos[1];
   }
   case 1:

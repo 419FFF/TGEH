@@ -456,7 +456,7 @@ void _func_00024620(int param_1)
   int func_000A1BB0(...);
   int func_00131990(...);
   int func_00110060(...);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   int func_0012F7A0(...);
   float func_0012E870(...);
   extern char D_001D3584;
@@ -517,7 +517,7 @@ void _func_00024620(int param_1)
   state->up.x = 0.0f;
   state->up.y = 1.0f;
   state->up.z = 0.0f;
-  state->angle = func_00047510(node_matrix.m[2][0], node_matrix.m[2][2]);
+  state->angle = angle_from_xz(node_matrix.m[2][0], node_matrix.m[2][2]);
   start_pos.x = obj->start.x;
   start_pos.z = obj->start.z;
   start_pos.y = 0.0f;

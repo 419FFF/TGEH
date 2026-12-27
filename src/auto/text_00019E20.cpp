@@ -14,7 +14,7 @@ void _func_00019E20(int param_1)
   int func_00110060(...);
   int func_0012F7A0(...);
   float func_0012EA60(...);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   struct Vec { float x, y, z; };
   __declspec(align(16)) struct Matrix { float m[4][4]; };
   struct Placement { Vec pos; Matrix matrix; };
@@ -60,7 +60,7 @@ void _func_00019E20(int param_1)
   facing.z = place.matrix.m[2][2];
   facing.y = 0.0f;
   func_0012EA60(&facing);
-  ((float *)p)[0x2c] = func_00047510(facing.x, facing.z);
+  ((float *)p)[0x2c] = angle_from_xz(facing.x, facing.z);
   ((float *)p)[0x51] = place.pos.x;
   ((float *)p)[0x52] = place.pos.y;
   ((float *)p)[0x53] = place.pos.z;

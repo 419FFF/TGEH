@@ -223,7 +223,7 @@ void func_00048820(int param_1, float *param_2)
 
 void func_00048950(char *p, float *q, float v)
 {
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   float func_00012070(int, int);
   int func_00130DD0(...);
   float func_0012EA60(...);
@@ -232,8 +232,8 @@ void func_00048950(char *p, float *q, float v)
   float &s = *(float *)&q;
   float b;
   float l[6];
-  r = func_00047510(q[0], q[2]);
-  s = func_00047510(*(float *)(p + 0x20), *(float *)(p + 0x28));
+  r = angle_from_xz(q[0], q[2]);
+  s = angle_from_xz(*(float *)(p + 0x20), *(float *)(p + 0x28));
   b = func_00012070(*(int *)&s, *(int *)&r);
   if (b > v) {
     s = (float)(s + v);
@@ -256,13 +256,13 @@ void func_00048950(char *p, float *q, float v)
   func_0012EA60(p);
 }
 
-float func_00048A60(float *p,undefined4 *q,float v){float func_00047510(int,int);float func_00012070(float,float);float a=func_00047510(q[0],q[2]);float d=func_00012070(*p,a);if(d>v){*p+=v;return v;}if(d<-v){*p-=v;return -v;}*p=a;return d;}
+float func_00048A60(float *p,undefined4 *q,float v){float angle_from_xz(int,int);float func_00012070(float,float);float a=angle_from_xz(q[0],q[2]);float d=func_00012070(*p,a);if(d>v){*p+=v;return v;}if(d<-v){*p-=v;return -v;}*p=a;return d;}
 
 unsigned char func_00048AE0(char* a, float* b, float* c)
 {
     extern float float_1_0, float_0_1, D_001D28E4, D_001D2868, D_001E461C;
     void func_00058B80(char*, float, float*);
-    float func_00047510(float, float);
+    float angle_from_xz(float, float);
     float f[9];
     unsigned char r = 0;
     if (a[0x78] == 1) {
@@ -287,7 +287,7 @@ unsigned char func_00048AE0(char* a, float* b, float* c)
         func_00058B80(a, *(float*)(a + 0x7c), f);
         b[0] = f[6];
         b[2] = f[7];
-        *c = func_00047510(f[3], f[4]);
+        *c = angle_from_xz(f[3], f[4]);
     }
     return r;
 }

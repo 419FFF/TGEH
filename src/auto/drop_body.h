@@ -535,7 +535,7 @@
       *(int *)(q + 0x150) = z;
     }
 #endif
-    *(float *)(q + 0x15c) = _func_00047510(m.row[2].x, m.row[2].z);
+    *(float *)(q + 0x15c) = angle_from_xz(m.row[2].x, m.row[2].z);
     COPY_VEC3(&v, p + 0xe8);
     func_0012F7A0(&v, &m);
 #ifdef LANDCODE

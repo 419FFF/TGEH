@@ -28,7 +28,7 @@
   int func_000A1F50(int);
   void func_0007C3F0(float, unsigned int, int, int);
   float func_00047C90(int, int, Vec17A20 *);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   void func_0007A4D0(int, int);
   void func_0007A5C0(int, int);
   void object_activate(int);
@@ -147,7 +147,7 @@
     float step = (1.0f - func_00131210(s->angle) * 0.31830987f) * 0.2f + 0.05f;
     if (step < 0.05f)
       step = 0.05f;
-    float angle = func_00047510(toPlayer.x, toPlayer.z) - s->facing;
+    float angle = angle_from_xz(toPlayer.x, toPlayer.z) - s->facing;
     if (angle > 3.1415927f)
       angle -= 6.2831855f;
     else if (angle < -3.1415927f)

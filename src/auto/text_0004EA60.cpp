@@ -14,7 +14,7 @@ int _func_001100A0(...);
 int _func_0012F7A0(...);
 int vec3_sub(...);
 int _func_0012EA60(...);
-int _func_00047510(...);
+int angle_from_xz(...);
 extern int _D_00307D10;
 extern float _D_001D505C;
 extern float _D_001D290C;
@@ -137,7 +137,7 @@ void _func_0004ECC0(int a, int b)
 void func_0004ED30(int actor,int state,char active) {
  extern int D_00307DF8,D_00307D04;
  extern float D_001D286C,D_001D2868,float_0_0,D_001D2C00,D_001D4F28,D_001D4F24;
- void func_0012F120(void *);void func_001100A0(int,int *);void func_0012F7A0(float *,int);float func_0012EA60(float *);void func_0012F6D0(float *,int);float func_00047510(float,float);
+ void func_0012F120(void *);void func_001100A0(int,int *);void func_0012F7A0(float *,int);float func_0012EA60(float *);void func_0012F6D0(float *,int);float angle_from_xz(float,float);
  void func_001156D0(int);void func_00068DA0(void *,float *,int);void func_00116800(int);void func_001155F0(int,int,void *);void func_00116820();
  int slot;float slot_f;float to_target[3];__declspec(align(16)) float target_pos[3];__declspec(align(16)) float self_pos[4];__declspec(align(16)) char rot_mat[64];
  float turn_angle;
@@ -149,7 +149,7 @@ void func_0004ED30(int actor,int state,char active) {
  ((int*)target_pos)[0]=*(int *)(D_00307DF8+0xe8);((int*)target_pos)[1]=*(int *)(D_00307DF8+0xec);((int*)target_pos)[2]=*(int *)(D_00307DF8+0xf0);
  func_001100A0(*(int *)(D_00307DF8+0x2c),(int*)&slot_f);func_0012F7A0(target_pos,*(int*)&slot_f);
  to_target[0]=target_pos[0]-self_pos[0];to_target[1]=0;to_target[2]=target_pos[2]-self_pos[2];func_0012EA60(to_target);func_0012F6D0(to_target,slot);
- turn_angle=func_00047510(to_target[0],to_target[2]);if(turn_angle>D_001D286C)turn_angle-=D_001D2868;
+ turn_angle=angle_from_xz(to_target[0],to_target[2]);if(turn_angle>D_001D286C)turn_angle-=D_001D2868;
  }else if(!*(char *)(state+0x171)){
  if(float_0_0==(double)*(volatile float *)(state+0x160)){*(char *)(state+0x171)=1;func_001156D0(*(int *)(actor+0x98));}
  turn_angle=float_0_0;
@@ -168,7 +168,7 @@ void func_0004ED30(int actor,int state,char active) {
 void angle_to_player(int param_1)
 {
   int func_001100A0(...); extern int g_player; int func_0012F7A0(...); int vec3_sub(...);
-  float func_0012EA60(...); int func_00047510(...);
+  float func_0012EA60(...); int angle_from_xz(...);
   int s1, s2, r[3], v2[4], v1[4];
   func_001100A0(*(int*)(g_player + 0x2c), &s1);
   func_001100A0(*(int*)(param_1 + 0x2c), &s2);
@@ -183,10 +183,10 @@ void angle_to_player(int param_1)
   vec3_sub(r, v1, v2);
   r[1] = 0;
   func_0012EA60(r);
-  func_00047510(r[0], r[2]);
+  angle_from_xz(r[0], r[2]);
 }
 
-void _func_0004F060(int p,int q){ int t; int m[3]; int v[4]; _func_001100A0(*(int*)(p+0x2c),&t); v[0]=*(int*)(p+0xe8);v[1]=*(int*)(p+0xec);v[2]=*(int*)(p+0xf0); _func_0012F7A0(v,t); vec3_sub(m,q,v); m[1]=0; ((float(*)(int*))_func_0012EA60)(m); _func_00047510(m[0],m[2]); }
+void _func_0004F060(int p,int q){ int t; int m[3]; int v[4]; _func_001100A0(*(int*)(p+0x2c),&t); v[0]=*(int*)(p+0xe8);v[1]=*(int*)(p+0xec);v[2]=*(int*)(p+0xf0); _func_0012F7A0(v,t); vec3_sub(m,q,v); m[1]=0; ((float(*)(int*))_func_0012EA60)(m); angle_from_xz(m[0],m[2]); }
 
 void func_0004F0F0(int a, int b, int c)
 {
@@ -408,7 +408,7 @@ void func_0004F6A0(int a,int b,int c) {
  float _func_000A2310(int);
  int _func_00048430(...);
  float _func_0012EA60(int *);
- float _func_00047510(int, int);
+ float angle_from_xz(int, int);
  unsigned int *r; float x; int out[3];
  if(*(int *)(b+0x58)!=0) {
   x=_func_000A2310(a+100); r=*(unsigned int **)(b+0x58);
@@ -417,7 +417,7 @@ void func_0004F6A0(int a,int b,int c) {
  _func_00048430(*(int *)(b+0x60),c,b+0x138,out,**(int **)(b+0x4c),3);
  out[1]=0;
  _func_0012EA60(out);
- *(float *)(b+0x158)=_func_00047510(out[0],out[2]);
+ *(float *)(b+0x158)=angle_from_xz(out[0],out[2]);
 }
 
 bool func_0004F750(int a,int b) {

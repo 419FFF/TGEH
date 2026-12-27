@@ -51,7 +51,7 @@ int func_00048BF0(Walker_48BF0 *w, float *pos, float *ang)
     void func_00105F20(int, int, float *);
     void func_00059630(void *, float, float *);
     void func_00058B80(void *, float, float *);
-    float func_00047510(float, float);
+    float angle_from_xz(float, float);
     void func_00106AC0(int *, float *, int *);
     unsigned char func_000471B0(Walker_48BF0 *, float *, char);
     bool expired;
@@ -178,14 +178,14 @@ found:
             func_00059630(&w->last, w->t, rec);
             pos[0] = rec[6];
             pos[2] = rec[7];
-            *ang = func_00047510(rec[3], rec[4]);
+            *ang = angle_from_xz(rec[3], rec[4]);
             return 2;
         } else {
             float rec2[9];
             func_00059630(&w->last, w->t, rec2);
             pos[0] = rec2[6];
             pos[2] = rec2[7];
-            *ang = func_00047510(rec2[3], rec2[4]);
+            *ang = angle_from_xz(rec2[3], rec2[4]);
         }
     } else {
         if (w->t < w->path.slow)
@@ -210,7 +210,7 @@ found:
             if ((*(unsigned char *)(*(int *)(w->tiles + 4) + func_00106070(w->map, cell) * 4 + 2) & 0x50) == 0x50) {
                 pos[0] = rec[6];
                 pos[2] = rec[7];
-                *ang = func_00047510(rec[3], rec[4]);
+                *ang = angle_from_xz(rec[3], rec[4]);
             }
             w->t = -1.0f;
             if (w->index == w->count - 1) {
@@ -221,7 +221,7 @@ found:
         } else {
             pos[0] = rec[6];
             pos[2] = rec[7];
-            *ang = func_00047510(rec[3], rec[4]);
+            *ang = angle_from_xz(rec[3], rec[4]);
         }
     }
     if (expired && w->t > -1.0f && func_000471B0(w, pos, 0)) {

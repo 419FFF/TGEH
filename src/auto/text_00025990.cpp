@@ -195,7 +195,7 @@ void func_00025C00(int param_1)
     int func_000A2370(...);
     int func_000A22B0(char *, int, float, float, float, float);
     int func_0004F910(...);
-    float func_00047510(...);
+    float angle_from_xz(...);
     int func_0004ECC0(...);
     int func_000120B0(Msg25C00 *, float, int, int);
     int func_0007A4D0(...);
@@ -365,7 +365,7 @@ void func_00025C00(int param_1)
         case 3:
             s->action = 0x80;
             s->mode = 0;
-            s->unk134 = func_00047510(s->path->unk608, s->path->unk610);
+            s->unk134 = angle_from_xz(s->path->unk608, s->path->unk610);
             s->unk131 = 1;
             break;
         case 2: {

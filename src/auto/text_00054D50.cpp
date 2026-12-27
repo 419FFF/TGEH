@@ -16,9 +16,9 @@ static __forceinline void set_vector(int* out, int z, int y, int x)
 }
 static __forceinline float set_state_heading(int* state, float x, float z)
 {
-    float func_00047510(float, float);
+    float angle_from_xz(float, float);
     *state = 13;
-    return func_00047510(x, z);
+    return angle_from_xz(x, z);
 }
 static __forceinline void sample_path(char* path, float* saved, float time, float* position, float* direction)
 {
@@ -159,7 +159,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
     char func_000471B0(GuardPath *, void *, int);
     void func_00047040(GuardPath *);
     int func_0004F910(GuardObject *, GuardState *, GuardPath *);
-    float func_00047510(float, float);
+    float angle_from_xz(float, float);
     float func_00012070(float, float);
     char func_00011D20(GuardObject *);
     float func_0004EF90(GuardObject *);
@@ -327,7 +327,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
         switch (func_0004F910(self, st, st->path)) {
         case 3:
             st->state = 0x80;
-            st->targetFacing = func_00047510(st->path->direction.x, st->path->direction.z);
+            st->targetFacing = angle_from_xz(st->path->direction.x, st->path->direction.z);
             st->chasing = 0;
             break;
         case 2:
@@ -394,7 +394,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
                 if (moved > 2) {
                     if (moved == 3) {
                         st->state = 0x80;
-                        st->targetFacing = func_00047510(st->path->direction.x, st->path->direction.z);
+                        st->targetFacing = angle_from_xz(st->path->direction.x, st->path->direction.z);
                         st->chasing = 1;
                     }
                 } else {
@@ -600,7 +600,7 @@ void _func_00055E90(GuardObject *self, GuardState *st)
     int path_find_to_target(GuardPath *, GuardVec *);
     void func_00046F90(GuardPath *, float, float, float, float, int);
     void func_00047040(GuardPath *);
-    float func_00047510(float, float);
+    float angle_from_xz(float, float);
     float func_00012070(float, float);
     void func_0004FE30(GuardObject *, GuardState *);
     void func_0004FEC0(GuardObject *, GuardState *);
@@ -727,7 +727,7 @@ void _func_00055E90(GuardObject *self, GuardState *st)
             if (moved > 0) {
                 if (moved > 2) {
                     if (moved == 3) {
-                        st->targetFacing = func_00047510(st->path->direction.x, st->path->direction.z);
+                        st->targetFacing = angle_from_xz(st->path->direction.x, st->path->direction.z);
                         st->chasing = 0;
                         st->state = 0x80;
                     }
@@ -750,7 +750,7 @@ void _func_00055E90(GuardObject *self, GuardState *st)
         if (moved > 0) {
             if (moved > 2) {
                 if (moved == 3) {
-                    st->targetFacing = func_00047510(st->path->direction.x, st->path->direction.z);
+                    st->targetFacing = angle_from_xz(st->path->direction.x, st->path->direction.z);
                     st->chasing = 1;
                     st->state = 0x80;
                 }

@@ -149,7 +149,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
     void func_0007C3F0(float, int, SpinObject *, int);
     void func_00092300(void);
     void func_0012E6D0(void *, void *, void *);
-    float func_00047510(float, float);
+    float angle_from_xz(float, float);
     float func_00012070(float, float);
     void func_000475E0(SpinMatrix *, void *, void *, float, void *);
     char func_0002F2A0(SpinObject *, SpinMatrix *, int, char *);
@@ -413,7 +413,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
                 func_0012F7A0(&a, &state->matrix);
                 func_0012E6D0(&delta, &b, &a);
                 delta.y = 0;
-                float angle = func_00047510(delta.x, delta.z);
+                float angle = angle_from_xz(delta.x, delta.z);
                 float turn = func_00012070(angle, state->facing);
                 if (turn > 0.0f) {
                     if (turn > 0.2f)
@@ -435,7 +435,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
                 func_0012F7A0(&b, &state->matrix);
                 func_0012E6D0(&delta, &a, &b);
                 delta.y = 0;
-                float angle = func_00047510(delta.x, delta.z);
+                float angle = angle_from_xz(delta.x, delta.z);
                 float turn = func_00012070(angle, state->facing);
                 if (turn > 0.0f) {
                     if (turn > 0.2f)

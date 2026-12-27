@@ -5,7 +5,7 @@ float __cdecl _func_0004DB80(int a, int b)
 {
   int _func_001100A0(...), _func_0012F7A0(...), vec3_sub(...);
   float _func_0012EA60(...);
-  float _func_00047510(int, int);
+  float angle_from_xz(int, int);
   float _func_00012070(int, int);
   extern int g_player;
   extern float float_0_0, _D_001D2BF4;
@@ -26,7 +26,7 @@ float __cdecl _func_0004DB80(int a, int b)
   vec3_sub(v, p, q);
   v[1] = 0;
   _func_0012EA60(v);
-  ang = _func_00047510(v[0], v[2]);
+  ang = angle_from_xz(v[0], v[2]);
   d = _func_00012070(*(int *)&ang, *(int *)(b + 0x314));
   if (d > float_0_0) {
     d = d - _D_001D2BF4;
@@ -54,7 +54,7 @@ extern "C" void _func_001105E0(int, float *, int);
 extern "C" void _func_001100A0(int, float *);
 extern "C" void _func_0012F7A0(float *, float *);
 extern "C" void _func_0012F4C0(float *, float *, int);
-extern "C" float _func_00047510(float, float);
+extern "C" float angle_from_xz(float, float);
 extern "C" void _func_00056D50(char *, int *);
 extern "C" void _func_00056C00(char *, int *);
 extern "C" void _func_00106410(char *, float *, int *);

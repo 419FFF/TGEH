@@ -16,9 +16,9 @@ static __forceinline void set_vector(int* out, int z, int y, int x)
 }
 static __forceinline float set_state_heading(int* state, float x, float z)
 {
-    float func_00047510(float, float);
+    float angle_from_xz(float, float);
     *state = 13;
-    return func_00047510(x, z);
+    return angle_from_xz(x, z);
 }
 static __forceinline void sample_path(char* path, float* saved, float time, float* position, float* direction)
 {

@@ -74,7 +74,7 @@ void func_00110060(int, void *);
 char func_00011D20(int);
 float func_00011D40(char *);
 float func_00012070(float, float);
-float func_00047510(float, float);
+float angle_from_xz(float, float);
 int func_00115100(int, int);
 void func_0012F120(void *);
 void func_00068DA0(void *, AxisAngle *, Vec3 *);
@@ -104,7 +104,7 @@ void _func_00051C80(int param_1, int param_2)
   int func_00045C20(...);
   float func_0012EA60(...);
   float func_00131220(float);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   struct Vec { float x, y, z; void set(const Vec &o) { x = o.x; y = o.y; z = o.z; } };
   __declspec(align(16)) struct Matrix { float m[4][4]; };
   struct Placement { Vec pos; Matrix matrix; };
@@ -146,7 +146,7 @@ void _func_00051C80(int param_1, int param_2)
   facing.y = 0.0f;
   facing.z = place.matrix.m[2][2];
   func_0012EA60(&facing);
-  *(float *)(param_2 + 0x158) = func_00047510(facing.x, facing.z);
+  *(float *)(param_2 + 0x158) = angle_from_xz(facing.x, facing.z);
   *(char *)(param_2 + 0x12c) = 0xff;
   for (i = 0; i != *(int *)(*(int *)(*(int *)(param_2 + 0x68) + 8) + 0xd4); i++) {
     if (param_1 == *(int *)(*(int *)(*(int *)(*(int *)(param_2 + 0x68) + 8) + 0xd8) + i * 8)) {

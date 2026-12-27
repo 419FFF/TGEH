@@ -11,7 +11,7 @@
     void func_000473B0(float *);
     float func_00131760(void);
     float func_00131210(float);
-    float func_00047510(float, float);
+    float angle_from_xz(float, float);
     void func_001100A0(SwingNode *, SwingMtx **);
     void func_0012F810(SwingVec *, SwingVec *, SwingMtx *);
     void sound_play(int, int);
@@ -98,9 +98,9 @@
                 }
             }
             if (D_00313B54 != 5 && func_00131210(move.y) < 0.95f)
-                self->yaw = func_00047510(move.x, move.z);
+                self->yaw = angle_from_xz(move.x, move.z);
         } else if (self->turning == 2) {
-            self->yaw = func_00047510(move.x, move.z);
+            self->yaw = angle_from_xz(move.x, move.z);
         }
     }
     if (self->turning == 1) {

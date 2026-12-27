@@ -362,7 +362,7 @@ void func_00050130(GuardObject *obj, GuardState *s)
   void func_00046F90(GuardPath *, float, float, float, float, int);
   bool func_000471B0(GuardPath *, GuardVec *, int);
   void func_00047040(GuardPath *);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   float func_00012070(float, float);
   bool func_00045E00(GuardPath *, char *, GuardVec *, char *, float, int, float, int);
   bool func_0004F9B0(GuardObject *, GuardState *, int);
@@ -457,7 +457,7 @@ void func_00050130(GuardObject *obj, GuardState *s)
     switch (func_0004F910(obj, s, s->path)) {
     case 3:
       s->state = 0x80;
-      s->targetHeading = func_00047510(s->path->dir.x, s->path->dir.z);
+      s->targetHeading = angle_from_xz(s->path->dir.x, s->path->dir.z);
       break;
     case 2:
       func_00045CC0(s->path, &s->goal);

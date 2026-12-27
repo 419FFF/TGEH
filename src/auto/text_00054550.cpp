@@ -75,7 +75,7 @@ void func_000546E0(char *actor, char *state)
   int func_00046F90(...);
   int func_0004F910(...);
   int func_0004ECC0(...);
-  float func_00047510(...);
+  float angle_from_xz(...);
   float func_00012070(...);
   float func_00131210(float);
   int func_0004FE30(...);
@@ -177,7 +177,7 @@ void func_000546E0(char *actor, char *state)
     }
     case 3:
       *(int *)(state + 0x98) = 0x80;
-      *(float *)(state + 0x130) = func_00047510(*(int *)(*(char **)(state + 0x68) + 0x608), *(int *)(*(char **)(state + 0x68) + 0x610));
+      *(float *)(state + 0x130) = angle_from_xz(*(int *)(*(char **)(state + 0x68) + 0x608), *(int *)(*(char **)(state + 0x68) + 0x610));
       *(char *)(state + 0x12d) = 1;
       break;
     }

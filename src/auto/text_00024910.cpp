@@ -83,7 +83,7 @@ void _func_00024910(char *o)
   void func_0012ECA0(Vec3_24910 *, float);
   void func_0012E5F0(Vec3_24910 *, Vec3_24910 *, Vec3_24910 *);
   void func_0004ECA0(char *, void *);
-  float func_00047510(int, int);
+  float angle_from_xz(int, int);
   bool func_00048AE0(void *, Vec3_24910 *, float *);
   void func_0007C3F0(float, unsigned int, char *, int);
   void func_0004FE30(char *, void *);
@@ -266,7 +266,7 @@ void _func_00024910(char *o)
       break;
     }
     case 3:
-      s->wallAngle = func_00047510(*(int *)(s->mover + 0x608), *(int *)(s->mover + 0x610));
+      s->wallAngle = angle_from_xz(*(int *)(s->mover + 0x608), *(int *)(s->mover + 0x610));
       s->wallLeft = 0;
       s->state = 17;
       break;
@@ -379,7 +379,7 @@ void _func_00024910(char *o)
     }
     case 3:
       s->state = 17;
-      s->wallAngle = func_00047510(*(int *)(s->mover + 0x608), *(int *)(s->mover + 0x610));
+      s->wallAngle = angle_from_xz(*(int *)(s->mover + 0x608), *(int *)(s->mover + 0x610));
       s->wallLeft = 1;
       break;
     }
@@ -443,7 +443,7 @@ void _func_00024910(char *o)
       s->state = 3;
       break;
     case 3:
-      s->wallAngle = func_00047510(*(int *)(s->mover + 0x608), *(int *)(s->mover + 0x610));
+      s->wallAngle = angle_from_xz(*(int *)(s->mover + 0x608), *(int *)(s->mover + 0x610));
       s->wallLeft = 0;
       s->state = 17;
       break;

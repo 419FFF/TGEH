@@ -16,9 +16,9 @@ static __forceinline void set_vector(int* out, int z, int y, int x)
 }
 static __forceinline float set_state_heading(int* state, float x, float z)
 {
-    float func_00047510(float, float);
+    float angle_from_xz(float, float);
     *state = 13;
-    return func_00047510(x, z);
+    return angle_from_xz(x, z);
 }
 static __forceinline void sample_path(char* path, float* saved, float time, float* position, float* direction)
 {
@@ -157,7 +157,7 @@ void func_000567A0(char* actor)
     int func_00131410(float);
     void func_00048430(char*, float*, float*, float*, int, int);
     float func_0012EA60(float*);
-    float func_00047510(float, float);
+    float angle_from_xz(float, float);
     void func_001100A0(int, char**);
     float func_0012E7B0(char*, char*);
     void func_0012E750(void*);
@@ -202,7 +202,7 @@ void func_000567A0(char* actor)
             func_00048430(*(char**)(state + 0x60), (float*)(state + 0x1f4), position, direction, 0, 3);
             ((int*)direction)[1] = 0;
             func_0012EA60(direction);
-            *(float*)(state + 0x158) = func_00047510(direction[0], direction[2]);
+            *(float*)(state + 0x158) = angle_from_xz(direction[0], direction[2]);
             int px = ((int*)position)[0], py = ((int*)position)[1], pz = ((int*)position)[2];
             _ReadWriteBarrier();
             ((int*)(state + 0x138))[0] = px;
@@ -237,7 +237,7 @@ void func_000567A0(char* actor)
         *(float*)(state + 0x1f4) = pathTime;
         func_00048430(*(char**)(state + 0x60), &pathTime, position, direction, 0, 3);
         *(int*)(state + 0x98) = 13;
-        *(float*)(state + 0x158) = func_00047510(direction[0], direction[2]);
+        *(float*)(state + 0x158) = angle_from_xz(direction[0], direction[2]);
         guard_copy((GuardVec*)(state + 0x138), (GuardVec*)position);
         *(int*)(state + 0x150) = 0;
         *(float*)(state + 0x154) = func_00131760() * *(float*)(state + 0x78) + *(float*)(state + 0x7c);

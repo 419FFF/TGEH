@@ -129,7 +129,7 @@ void func_00044350(FollowEntity *entity)
   int path_update_follow(FollowEntity *, FollowPath *, FollowVec3 *, float *);
   int func_00046F90(FollowPath *, float, float, float, float, int);
   int func_000492F0(FollowPath *, FollowVec3 *, float *);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   char func_000471B0(FollowPath *, FollowVec3 *, int);
   int func_00047040(FollowPath *);
   char func_00047260(FollowEntity *, FollowGrid *, FollowVec3 *, FollowVec3 *);
@@ -278,7 +278,7 @@ void func_00044350(FollowEntity *entity)
     position = &state->position;
     switch (func_000492F0(state->path, position, &state->angle)) {
     case 3:
-      state->goalAngle = func_00047510(state->path->unk_608, state->path->unk_610);
+      state->goalAngle = angle_from_xz(state->path->unk_608, state->path->unk_610);
       state->turnToWalk = 1;
       state->mode = 8;
       break;

@@ -231,7 +231,7 @@ void func_00013FB0(int param_1)
   void func_0004ECA0(int, int *);
   void func_0004ECC0(int, int *);
   int func_0004F910(int, int *, char *);
-  float func_00047510(int, int);
+  float angle_from_xz(int, int);
   Vec13B60 *new_var;
   char func_0004F1D0(int);
   void func_0007C3F0(float, unsigned int, int, int);
@@ -502,7 +502,7 @@ void func_00013FB0(int param_1)
       case 3:
         s->behaviour = 0x80;
         s->state = 0;
-        s->unk134 = func_00047510(*((int *) (s->path + 0x608)), *((int *) (s->path + 0x610)));
+        s->unk134 = angle_from_xz(*((int *) (s->path + 0x608)), *((int *) (s->path + 0x610)));
         s->unk131 = 1;
         break;
 

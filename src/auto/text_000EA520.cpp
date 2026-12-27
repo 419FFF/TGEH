@@ -42,7 +42,7 @@ void func_000EA520(char *p)
   float func_000A2310(char *);
   void asset_list_load(char *, void *);
   void func_00047DA0(void *, int, float, int, int, Vec3 *);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   int func_0009CB40(int, void *);
   void func_00107BF0(int, int);
   void func_000475E0(void *, Vec3 *, Vec3 *, float, int);
@@ -175,7 +175,7 @@ void func_000EA520(char *p)
     func_0012F7A0(&v, &h);
     *(Vec3 *)&D_0032433C = v;
     func_00047DA0(&D_00324458, D_0032417C, 70.0f, -2, x[0], &v);
-    D_0032435C = func_00047510(h.m[2][0], h.m[2][2]);
+    D_0032435C = angle_from_xz(h.m[2][0], h.m[2][2]);
     func_000A22B0(D_00324194 + 0x64, 2, D_0032424C[0], D_0032424C[1], D_0032424C[2], 0.2f);
     D_00324180 = 0.0f;
     break;

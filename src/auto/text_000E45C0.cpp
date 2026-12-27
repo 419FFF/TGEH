@@ -88,7 +88,7 @@ void func_00115170(int, int, MtxE5 *);
 void func_000E3FF0(ShowE5 *, ObjE5 *);
 void func_000E4340(ShowE5 *);
 void func_000E4430(ShowE5 *);
-float func_00047510(float, float);
+float angle_from_xz(float, float);
 void func_000475E0(MtxE5 *, Vec3E5 *, Vec3E5 *, float, float);
 char func_00040110();
 void func_000120B0(SphereE5 *, float, int, int);
@@ -263,7 +263,7 @@ void func_000E45C0(int unused, ShowE5 *show)
       dir.y = 0;
       func_0012EA60(&dir);
       if (!show->thrown)
-        show->heading = func_00047510(dir.x, dir.z);
+        show->heading = angle_from_xz(dir.x, dir.z);
       dir.x = 0;
       dir.y = 0;
       dir.z = 0;

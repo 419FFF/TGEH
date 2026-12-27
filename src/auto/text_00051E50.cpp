@@ -38,7 +38,7 @@ extern void func_00046F90(int, float, float, int, float, void *);
 extern char func_000471B0(int, void *, int);
 extern char func_00047260(int, int, void *, void *);
 extern void func_00047040(int);
-extern float func_00047510(int, int);
+extern float angle_from_xz(int, int);
 extern void func_0004ECA0(int, int);
 extern void func_0004ECC0(int, int);
 extern int func_0004F910(int, int, int);
@@ -177,7 +177,7 @@ void _func_00051E50(int object, int q) {
             }
             break;
         case 3:
-            QF(0x130) = func_00047510(*(int *)(Q68 + 0x608), *(int *)(Q68 + 0x610));
+            QF(0x130) = angle_from_xz(*(int *)(Q68 + 0x608), *(int *)(Q68 + 0x610));
             *(char *)(q + 0x12d) = 1;
             QI(0x98) = 0x80;
             break;
@@ -240,7 +240,7 @@ void _func_00051E50(int object, int q) {
             QI(0x98) = 0x11;
             break;
         case 3:
-            QF(0x130) = func_00047510(*(int *)(Q68 + 0x608), *(int *)(Q68 + 0x610));
+            QF(0x130) = angle_from_xz(*(int *)(Q68 + 0x608), *(int *)(Q68 + 0x610));
             *(char *)(q + 0x12d) = 0;
             QI(0x98) = 0x80;
             break;

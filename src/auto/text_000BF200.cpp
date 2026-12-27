@@ -125,7 +125,7 @@ int func_000BF580(int param_1, float param_2)
   int func_001100A0(...);
   int func_0012F7A0(...);
   float func_0012EA60(...);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   float func_00012070(float, float);
   int func_000475E0(void *, void *, void *, float, void *);
   int func_001105E0(...);
@@ -147,7 +147,7 @@ int func_000BF580(int param_1, float param_2)
   d.y = 0.0f;
   d.z = target.pos.z - state->pos.z;
   func_0012EA60(&d);
-  r = func_00047510(d.x, d.z);
+  r = angle_from_xz(d.x, d.z);
   s = func_00012070(state->angle, r);
   Object *obj;
   if (s > param_2) {

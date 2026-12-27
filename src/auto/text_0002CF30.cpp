@@ -506,7 +506,7 @@ void func_0002DA10(int obj, PathWalker *walker)
   float func_0012E910(WalkVec2 *);
   void func_00048430(WalkPath *, float *, WalkVec3 *, WalkVec3 *, float, int);
   float func_0012EA60(WalkVec3 *);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   float func_0012E7B0(WalkVec4 *, WalkVec3 *);
   float func_0012E840(WalkVec2 *, WalkVec2 *);
   void func_000A22B0(int, int, float, float, float, float);
@@ -527,7 +527,7 @@ void func_0002DA10(int obj, PathWalker *walker)
     func_00048430(walker->path, &walker->node, &pos, &dir, walker->speed, 3);
     dir.y = 0;
     func_0012EA60(&dir);
-    walker->heading = func_00047510(dir.x, dir.z);
+    walker->heading = angle_from_xz(dir.x, dir.z);
     walker->target.x = pos.x;
     walker->target.y = pos.y;
     walker->target.z = pos.z;
@@ -577,7 +577,7 @@ void func_0002DA10(int obj, PathWalker *walker)
     // Already at the node: walk straight.
     if (func_0012E840(&frame.ends.from, &frame.ends.to) <= 25.0f) {
       walker->state = 3;
-      walker->heading = func_00047510(dir.x, dir.z);
+      walker->heading = angle_from_xz(dir.x, dir.z);
       walker->target.x = pos.x;
       walker->target.y = pos.y;
       walker->target.z = pos.z;
@@ -593,7 +593,7 @@ void func_0002DA10(int obj, PathWalker *walker)
     frame.ends.fromDir.x = dir.x;
     frame.ends.fromDir.y = dir.z;
     frame.ends.radius = walker->radius;
-    walker->heading = func_00047510(dir.x, dir.z);
+    walker->heading = angle_from_xz(dir.x, dir.z);
     func_00059610(walker->curve, &frame.ends);
     walker->blend = 0;
     walker->state = 2;
@@ -612,7 +612,7 @@ void func_0002DA10(int obj, PathWalker *walker)
       rest = (t - 1.0f) * walker->curveLength;
     }
     func_00059630(walker->curve, walker->blend, &frame.point);
-    walker->heading = func_00047510(frame.point.dir.x, frame.point.dir.y);
+    walker->heading = angle_from_xz(frame.point.dir.x, frame.point.dir.y);
     walker->target.x = frame.point.pos.x;
     walker->target.y = walker->position.y;
     walker->target.z = frame.point.pos.y;
@@ -626,7 +626,7 @@ void func_0002DA10(int obj, PathWalker *walker)
       func_00048430(walker->path, &walker->node, &pos, &dir, 0, 3);
       dir.y = 0;
       func_0012EA60(&dir);
-      walker->heading = func_00047510(dir.x, dir.z);
+      walker->heading = angle_from_xz(dir.x, dir.z);
       walker->target.x = pos.x;
       walker->target.y = pos.y;
       walker->target.z = pos.z;

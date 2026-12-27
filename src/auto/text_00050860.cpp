@@ -80,7 +80,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
   void func_00048430(Path_50860 *, float *, void *, void *, float, int);
   float func_0012EA60(void *);
   float func_0012E840(void *, void *);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   float func_00131760(void);
   void func_000A22B0(int *, int, int, int, float, float);
   void func_00059610(void *, void *);
@@ -162,7 +162,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
     curve.from.z = model[14];
     if (func_0012E840(&curve.from, &curve.to) <= 25.0f) {
       walker->state = 0xd;
-      walker->heading = func_00047510(dir.x, dir.z);
+      walker->heading = angle_from_xz(dir.x, dir.z);
       walker->pos.x = pos.x;
       walker->pos.y = pos.y;
       walker->pos.z = pos.z;
@@ -180,7 +180,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
     curve.fromDir.x = dir.x;
     curve.fromDir.z = dir.z;
     curve.speed = walker->turnSize;
-    walker->heading = func_00047510(dir.x, dir.z);
+    walker->heading = angle_from_xz(dir.x, dir.z);
     walker->pos.x = model[12];
     walker->pos.y = model[13];
     walker->pos.z = model[14];
@@ -212,7 +212,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
       excess = step * walker->curveTime;
     }
     func_00059630(walker->curve, walker->curvePos, &point);
-    walker->heading = func_00047510(point.dir.x, point.dir.z);
+    walker->heading = angle_from_xz(point.dir.x, point.dir.z);
     walker->pos.x = point.pos.x;
     walker->pos.z = point.pos.z;
     if (done != 0.0f) {
@@ -225,7 +225,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
       func_00048430(walker->path, &walker->pathPos, &pos, &dir, 0.0f, 3);
       dir.y = 0.0f;
       func_0012EA60(&dir);
-      walker->heading = func_00047510(dir.x, dir.z);
+      walker->heading = angle_from_xz(dir.x, dir.z);
       walker->pos.x = pos.x;
       walker->pos.y = pos.y;
       walker->pos.z = pos.z;
@@ -248,7 +248,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
     func_00048430(walker->path, &walker->pathPos, &pos, &dir, walker->pathRate, 3);
     dir.y = 0.0f;
     func_0012EA60(&dir);
-    walker->heading = func_00047510(dir.x, dir.z);
+    walker->heading = angle_from_xz(dir.x, dir.z);
     walker->pos.x = pos.x;
     walker->pos.y = pos.y;
     walker->pos.z = pos.z;

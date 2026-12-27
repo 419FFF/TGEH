@@ -120,7 +120,7 @@
             d.y = 0.0f;
             func_0012EA60(&d);
             func_0012F6D0(&d, matC);
-            ang = func_00047510(d.x, d.z);
+            ang = angle_from_xz(d.x, d.z);
             if (ang > 3.1415927f)
                 ang -= 6.2831855f;
             v = func_00012070(b->angle, ang);

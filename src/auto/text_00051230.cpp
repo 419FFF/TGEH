@@ -74,7 +74,7 @@ void func_00110060(int, void *);
 char func_00011D20(int);
 float func_00011D40(char *);
 float func_00012070(float, float);
-float func_00047510(float, float);
+float angle_from_xz(float, float);
 int func_00115100(int, int);
 void func_0012F120(void *);
 void func_00068DA0(void *, AxisAngle *, Vec3 *);

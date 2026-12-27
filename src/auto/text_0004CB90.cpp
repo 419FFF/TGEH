@@ -150,7 +150,7 @@ void func_0004D050(int param_1)
   int func_00110060(...);
   int func_0012F7A0(...);
   float func_0012EA60(...);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   struct Vec { float x, y, z; };
   __declspec(align(16)) struct Matrix { float m[4][4]; };
   struct Placement { Vec pos; Matrix matrix; };
@@ -195,7 +195,7 @@ void func_0004D050(int param_1)
   facing.z = place.matrix.m[2][2];
   facing.y = 0.0f;
   func_0012EA60(&facing);
-  ((float *)p)[0x13] = func_00047510(facing.x, facing.z);
+  ((float *)p)[0x13] = angle_from_xz(facing.x, facing.z);
   ((float *)p)[0x14] = 0.0f;
   ((float *)p)[0x15] = 1.0f;
   ((float *)p)[0x16] = 0.0f;
@@ -492,7 +492,7 @@ void func_0004D990(int obj)
   int func_00103210(...);
   int object_get_property(...);
   int func_00110060(...);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   int func_00045A60(...);
   int func_000A1BB0(...);
   int func_00131990(...);
@@ -545,7 +545,7 @@ void func_0004D990(int obj)
   t[9] = 0x3f800000;
   p[0x97] = object_get_property(obj, &D_001D28FC, 2);
   func_00110060(*(int *)(obj + 0x2c), &matrix);
-  ((float *)p)[0xc6] = ((float *)p)[0xc5] = func_00047510(matrix.m[2][0], matrix.m[2][2]);
+  ((float *)p)[0xc6] = ((float *)p)[0xc5] = angle_from_xz(matrix.m[2][0], matrix.m[2][2]);
   func_00045A60(obj);
   p[0x98] = func_000A1BB0(obj, &D_001D2C10);
   p[0x99] = func_000A1BB0(obj, &D_001D5024);

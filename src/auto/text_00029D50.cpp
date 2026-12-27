@@ -262,7 +262,7 @@ void func_0002A2C0(int obj)
     int func_000482B0(int, int *);
     float func_0012EA60(float *);
     void func_00048640(int *, int *, int *, float *, int, int);
-    float func_00047510(float, float);
+    float angle_from_xz(float, float);
     void func_00110330(int, int);
     void func_00029CB0(int);
     void func_0009D280(int);
@@ -309,7 +309,7 @@ void func_0002A2C0(int obj)
         if (state[7] & 1)
             state[0] = 1;
     }
-    state_f[0xb] = func_00047510(local_mat[8], local_mat[10]);
+    state_f[0xb] = angle_from_xz(local_mat[8], local_mat[10]);
     if (state[7] & 2)
         state[1] = 1;
     state[0x1d] = 0;

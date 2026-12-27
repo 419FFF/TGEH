@@ -12,7 +12,7 @@ extern int _D_001D3364,_D_001D3368;
 extern short _D_001D336C;
 extern float float_1_0,_D_001D31C8;
 int _func_00116A90(...),asset_list_load(...),_func_00048720(...),object_get_property(...),strnicmp_ci(...),heap_realloc(...),_func_00110060(...),anim_play(...),_func_00115170(...),vec3_sub(...),_func_0009CC90(...),sound_find(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
-float _func_00047510(...),_func_0009A8A0(...);
+float angle_from_xz(...),_func_0009A8A0(...);
 
 
 extern "C" float func_0012E910(void *);

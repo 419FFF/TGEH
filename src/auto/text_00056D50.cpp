@@ -35,7 +35,7 @@ static inline unsigned int *AllocRef_56D50(unsigned int *&slot)
 void _func_00056D50(int self, int *msg)
 {
     int _func_00110060(...), _func_0012F7A0(...);
-    float _func_00047510(int, int);
+    float angle_from_xz(int, int);
     void _func_000500D0(...), _func_00051170(...), _func_00051C80(...), _func_00052C10(...), _func_00053350(...), _func_00054550(...), _func_00054620(...), _func_00054CE0(...), _func_00055E30(...);
     __declspec(align(16)) struct { int v[4]; int m[12]; int pad[4]; } L;
 
@@ -45,7 +45,7 @@ void _func_00056D50(int self, int *msg)
     msg[0x51] = 0;
     msg[0x52] = 0x3f800000;
     msg[0x53] = 0;
-    *(float *)&msg[0x56] = _func_00047510(L.m[8], L.m[10]);
+    *(float *)&msg[0x56] = angle_from_xz(L.m[8], L.m[10]);
     L.v[0] = *(int *)(self + 0xe8);
     L.v[2] = *(int *)(self + 0xf0);
     L.v[1] = 0;
@@ -232,7 +232,7 @@ void func_00057480(int param_1)
   int func_00131990(...);
   int func_0009CD40(...);
   int func_00110060(...);
-  float func_00047510(...);
+  float angle_from_xz(...);
   int *t = (int *)(param_1 + 0x17c);
   int *p = (int *)func_00116A90(0xa0, 1, 1);
   int *q;
@@ -278,7 +278,7 @@ void func_00057480(int param_1)
   p[0x24] = -1;
   p[0x25] = -1;
   func_00110060(*(int *)(param_1 + 0x2c), p + 0xc);
-  *(float *)(p + 0x23) = func_00047510(p[0x14], p[0x16]);
+  *(float *)(p + 0x23) = angle_from_xz(p[0x14], p[0x16]);
 }
 
 float func_00057610(int a, int p)

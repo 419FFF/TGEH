@@ -659,7 +659,7 @@ void func_00017FF0(int param_1)
   int strnicmp_ci(...);
   int heap_realloc(...);
   int func_00110060(...);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   extern char D_001D2C4C, D_001D2C3C, D_001D2940, D_001D2878, D_001D2C2C, D_001D2C1C, D_001D2C10, D_001D29C7, D_001D2C08, D_001D28FC;
   extern undefined4 D_002EB5B0;
   extern undefined4 D_002EB5B4;
@@ -698,7 +698,7 @@ void func_00017FF0(int param_1)
     *(char *)(state + 0x48) = 1;
   *(int *)(state + 0x28) = 0;
   func_00110060(*(int *)(param_1 + 0x2c), matrix);
-  *(float *)(state + 0x2c) = func_00047510(matrix[8], matrix[10]);
+  *(float *)(state + 0x2c) = angle_from_xz(matrix[8], matrix[10]);
   func_00045A60(param_1);
   *(int *)(state + 8) = func_000A1BB0(param_1, &D_001D2C2C);
   *(int *)(state + 0x10) = func_000A1BB0(param_1, &D_001D2C1C);

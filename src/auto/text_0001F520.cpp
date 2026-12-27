@@ -151,7 +151,7 @@ void func_0001F710(EnemyObject *obj)
   void func_00046F90(EnemyPath *, float, float, float, float, int);
   bool func_000471B0(EnemyPath *, EnemyVec *, int);
   void func_00047040(EnemyPath *);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   unsigned int func_00047960(EnemyObject *, char *, float, float, int, int);
   void func_000A22B0(char *, int, int, int, float, float);
   int func_000A2370(char *);
@@ -238,7 +238,7 @@ void func_0001F710(EnemyObject *obj)
     }
     switch (func_0004F910(obj, s, s->path)) {
     case 3:
-      s->targetHeading = func_00047510(s->path->dir.x, s->path->dir.z);
+      s->targetHeading = angle_from_xz(s->path->dir.x, s->path->dir.z);
       s->fastTurn = 1;
       s->state = 0x80;
       break;

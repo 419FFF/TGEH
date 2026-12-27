@@ -114,7 +114,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void func_0007A5C0(int, char *);
   void object_activate(char *);
   int func_0004F910(char *, char *, int);
-  float func_00047510(int, int);
+  float angle_from_xz(int, int);
   void func_0004ECC0(char *, char *);
   void func_00056C00(char *, char *);
   int heap_realloc(int, int, int, int);
@@ -272,7 +272,7 @@ static __forceinline void func_0001BFD0_update(char *o)
           if (r == 3)
           {
             int *a = *(int **)(s + 0x6c);
-            *(float *)(s + 0x134) = func_00047510(a[0x182], a[0x184]);
+            *(float *)(s + 0x134) = angle_from_xz(a[0x182], a[0x184]);
             *(char *)(s + 0x131) = 1;
             *(int *)(s + 0x9c) = 0x80;
           }
@@ -413,7 +413,7 @@ void _func_0001BFD0(char *o)
   void func_0007A5C0(int, char *);
   void object_activate(char *);
   int func_0004F910(char *, char *, int);
-  float func_00047510(int, int);
+  float angle_from_xz(int, int);
   void func_0004ECC0(char *, char *);
   void func_00056C00(char *, char *);
   int heap_realloc(int, int, int, int);
@@ -571,7 +571,7 @@ void _func_0001BFD0(char *o)
           if (r == 3)
           {
             int *a = *(int **)(s + 0x6c);
-            *(float *)(s + 0x134) = func_00047510(a[0x182], a[0x184]);
+            *(float *)(s + 0x134) = angle_from_xz(a[0x182], a[0x184]);
             *(char *)(s + 0x131) = 1;
             *(int *)(s + 0x9c) = 0x80;
           }
@@ -794,7 +794,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void func_0007A5C0(int, char *);
   void object_activate(char *);
   int func_0004F910(char *, char *, int);
-  float func_00047510(int, int);
+  float angle_from_xz(int, int);
   void func_0004ECC0(char *, char *);
   void func_00056C00(char *, char *);
   int heap_realloc(int, int, int, int);
@@ -959,7 +959,7 @@ static __forceinline void func_0001BFD0_update(char *o)
           if (r == 3)
           {
             int *a = *(int **)(s + 0x6c);
-            *(float *)(s + 0x134) = func_00047510(a[0x182], a[0x184]);
+            *(float *)(s + 0x134) = angle_from_xz(a[0x182], a[0x184]);
             *(char *)(s + 0x131) = 1;
             *(int *)(s + 0x9c) = 0x80;
           }

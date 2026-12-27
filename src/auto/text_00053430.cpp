@@ -28,7 +28,7 @@ float func_00012070(float, float);
 void func_00047040(int);
 char func_000471B0(int, void *, int);
 int func_0004F910(int, char *, int);
-float func_00047510(int, int);
+float angle_from_xz(int, int);
 void func_0004ECC0(int, char *);
 int func_00046300(int, void *);
 void func_00048430(int, void *, void *, void *, int, int);
@@ -245,7 +245,7 @@ void _func_00053430(int a, char *s)
         }
         switch (func_0004F910(a, s, S68)) {
         case 3:
-            SF(0x130) = func_00047510(*(int *)(S68 + 0x608), *(int *)(S68 + 0x610));
+            SF(0x130) = angle_from_xz(*(int *)(S68 + 0x608), *(int *)(S68 + 0x610));
             SC(0x12d) = 1;
             SI(0x98) = 0x80;
             break;
@@ -361,7 +361,7 @@ void _func_00053430(int a, char *s)
             break;
         }
         case 3:
-            SF(0x130) = func_00047510(*(int *)(S68 + 0x608), *(int *)(S68 + 0x610));
+            SF(0x130) = angle_from_xz(*(int *)(S68 + 0x608), *(int *)(S68 + 0x610));
             SC(0x12d) = 0;
             SI(0x98) = 0x80;
             break;

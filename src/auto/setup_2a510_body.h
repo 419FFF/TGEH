@@ -18,7 +18,7 @@
   float func_0011F6C0(int, int);
   float func_0012EA60(float *);
   void func_00048640(int *, char *, char *, float *, int, int);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   float func_00131220(float);
   int sound_find(char *, void *);
   void func_00131990(char *);
@@ -157,7 +157,7 @@
     else
       *(int *)(s + 4) = 0;
   }
-  *(float *)(s + 0x2c) = func_00047510(m1[8], m1[10]);
+  *(float *)(s + 0x2c) = angle_from_xz(m1[8], m1[10]);
   f = (float *)object_get_property(o, &D_001D39C8, 0);
   if (f && *f)
   {

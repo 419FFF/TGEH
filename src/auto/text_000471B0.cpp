@@ -108,7 +108,7 @@ void _func_00047420(int *dst, int *src, int *p)
     }
 }
 
-float __cdecl _func_00047510(float x, float y)
+float __cdecl angle_from_xz(float x, float y)
 {
     float _func_00131550(float);
     float _func_0012EA60(float *);
@@ -149,7 +149,7 @@ unsigned char func_000476A0(PathWalker_000476A0 *p, float *pos, float *ang)
   void func_00130DD0(float *, float *, float *, float);
   void func_00058890(void *, float *);
   void func_00058B80(void *, float, float *);
-  float func_00047510(float, float);
+  float angle_from_xz(float, float);
   float fwd[3], up[3], out[3];
   struct Path { float x0, z0, x1, z1, speed, dx, dz, x, z; } rec;
   int ix, prev;
@@ -180,7 +180,7 @@ unsigned char func_000476A0(PathWalker_000476A0 *p, float *pos, float *ang)
   func_00058B80(p->sub, p->t, &rec.x0);
   pos[0] = rec.dz;
   pos[2] = rec.x;
-  *ang = func_00047510(rec.z1, rec.speed);
+  *ang = angle_from_xz(rec.z1, rec.speed);
   if (p->t > 1.0f) p->t = -1.0f;
   ix = p->idx;
   prev = ix - 1;

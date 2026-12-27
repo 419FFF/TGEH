@@ -30,7 +30,7 @@ char func_00037190(void*);
 int func_0013F2E9(void*, void*);
 int func_00110060(int, void*);
 float func_0012E870(void*, void*);
-float func_00047510(int, int);
+float angle_from_xz(int, int);
 int vec3_sub(void*, void*, void*);
 float func_00012070(int, int);
 float func_00131210(int);
@@ -165,7 +165,7 @@ void func_00037220(int actor, int* data)
                 }
             }
         }
-        *(float*)(data + 199) = func_00047510(data[0xc], data[0xe]);
+        *(float*)(data + 199) = angle_from_xz(data[0xc], data[0xe]);
         if (hit.vec != 0) {
             func_00110060((int)hit.vec, &m3);
             c.x = hit.vec[0];
@@ -186,7 +186,7 @@ void func_00037220(int actor, int* data)
             func_0012F7A0(&g, data + 4);
             vec3_sub(&r, &c, &g);
             *(float*)&r.y = 0.0f;
-            float angle = func_00047510(r.x, r.z);
+            float angle = angle_from_xz(r.x, r.z);
             float diff = func_00012070(angle, *(float*)(data + 199));
             if (func_00131210(diff) > 1.04719758f) {
                 hit.obj = 0;

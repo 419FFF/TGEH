@@ -53,7 +53,7 @@ void func_0001D6F0(int p)
   char func_0004F1D0(int);
   void func_00056C00(int, int *);
   int func_0004F910(int, int *, int);
-  float func_00047510(int, int);
+  float angle_from_xz(int, int);
   void func_0004ECC0(int, int *);
   void func_0012F120(float *);
   void func_000475E0(float *, Vec *, int *, int, int *);
@@ -181,7 +181,7 @@ void func_0001D6F0(int p)
     case 3:
       s[0x27] = 0x80;
       s[0] = 0;
-      *(float *)&s[0x4d] = func_00047510(*(int *)(s[0x1b] + 0x608), *(int *)(s[0x1b] + 0x610));
+      *(float *)&s[0x4d] = angle_from_xz(*(int *)(s[0x1b] + 0x608), *(int *)(s[0x1b] + 0x610));
       *((char *)s + 0x131) = 1;
       break;
     case 2: {
