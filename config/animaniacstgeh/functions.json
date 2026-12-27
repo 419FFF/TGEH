@@ -562123,6 +562123,7 @@
   "func_000AFD10": "get_localized_string",
   "func_000B8D50": "slide_menu_update",
   "func_000BCDB0": "goat_game_init",
+  "func_000C4AC0": "stargate_animate",
   "func_000C7790": "draw_arc_strip",
   "func_000D5170": "part_update_transform",
   "func_000DBE00": "squisher_grinder_update",

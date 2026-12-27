@@ -41,7 +41,7 @@ void func_000C6D70(void)
   void func_000B6C80(void);
   void func_00110060(int, float *);
   void func_000C47A0(void);
-  void func_000C4AC0(void);
+  void stargate_animate(void);
   void func_000C49A0(void);
   void func_000C3BE0(void);
   void func_000C3F00(void);
@@ -272,7 +272,7 @@ void func_000C6D70(void)
   D_00315C84 = *(int *)&m[13];
   D_00315C88 = *(int *)&m[14];
   func_000C47A0();
-  func_000C4AC0();
+  stargate_animate();
   func_000C49A0();
   func_000C3BE0();
   func_000C3F00();

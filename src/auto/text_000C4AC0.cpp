@@ -27,7 +27,7 @@ void func_001031A0(int, float);
 void func_00103160(int, float);
 #pragma intrinsic(fabs)
 #pragma optimize("gy", on)
-void func_000C4AC0(void)
+void stargate_animate(void)
 {
   __m128 dummy = _mm_setzero_ps();
   float t, u, a, b;
