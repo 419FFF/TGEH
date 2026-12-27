@@ -339,7 +339,7 @@ void func_001100A0(int, void *);
 void func_00110060(int, void *);
 void vec3_sub(float *, void *, void *);
 float func_0012E8C0(float *, void *);
-float func_0012E9D0(float *);
+float vec3_length_sq(float *);
 float func_000A1EE0(int);
 void func_000A1F10(int, float);
 void func_000A1F80(int, float);
@@ -828,7 +828,7 @@ done:
         if (s->state != 4) {
             func_00110060(IN(a, 0x2c), m2);
             vec3_sub(d, m + 12, m2 + 12);
-            if (func_0012E9D0(d) > 1e-6f && !(CH(a, 0x10) & 0x20))
+            if (vec3_length_sq(d) > 1e-6f && !(CH(a, 0x10) & 0x20))
                 object_snap_to_ground(a, m, s->pos, 0, 0, 0, 0);
         }
         func_001105E0(IN(a, 0x2c), m, 1);

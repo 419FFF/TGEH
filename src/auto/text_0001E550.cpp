@@ -125,7 +125,7 @@ static __declspec(noinline) void func_0001E890(int p, int arm)
   _func_00130590(a);
   _func_001105E0(*(int *)(arm + 0x2c), a, 0);
 }
-int _func_00115100(int, void *); void _func_001100A0(int, int *); void vec3_sub(float *, int, int); float _func_0012E9D0(float *);
+int _func_00115100(int, void *); void _func_001100A0(int, int *); void vec3_sub(float *, int, int); float vec3_length_sq(float *);
 void _func_0004F290(int); float _func_000A1EE0(int); int _ftol2(void); void _func_000A1D10(int, int, int, int, float, float); void _func_000A1F10(int, float);
 void _func_000204F0(int); void _func_0007C3F0(float, int, int, int); void _func_0001E500(int); int _func_000A1F50(int); void _func_00110330(int, int);
 char _func_0004F1D0(int); void anim_play(int, int, int, int, int, float); int anim_is_playing(int); void _func_00056C00(int, int *);
@@ -252,14 +252,14 @@ void func_0001EAC0(int p)
         if (s[0] == 1 || s[0] == 2) {
             f = _func_000A1EE0(s[0x97]);
             r = *(float *)&s[0x1f] * 7.0f;
-            if (_func_0012E9D0(d) > r * r) {
+            if (vec3_length_sq(d) > r * r) {
                 _func_000A1D10(s[0x97], 1, (int)f, LAST_FRAME, 24.0f, 0.0f);
                 _func_000A1F10(s[0x97], f);
                 s[0] = 3;
             }
         } else {
             r = *(float *)&s[0x1f] * 6.0f;
-            if (_func_0012E9D0(d) <= r * r) {
+            if (vec3_length_sq(d) <= r * r) {
                 _func_0004F290(p);
                 s[0] = 1;
             }
@@ -433,7 +433,7 @@ void func_0001EAC0(int p)
                     _func_001100A0(*(int *)(g_player + 0x2c), &b);
                     vec3_sub(d, a + 0x30, b + 0x30);
                     r = *(float *)&s[0x1f] * 6.0f;
-                    if (_func_0012E9D0(d) <= r * r) {
+                    if (vec3_length_sq(d) <= r * r) {
                         _func_0004F290(p);
                         s[0] = 1;
                         goto draw;

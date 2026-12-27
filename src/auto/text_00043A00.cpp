@@ -147,7 +147,7 @@ int path_update_follow(PathObject *object, Path *path, PathVec4 *pos, float *rad
   extern unsigned int D_002EEADC, D_00307DC8, D_002EEAE0;
   extern PathObject *D_002EEAE4[];
   int vec3_sub(...);
-  float func_0012E9D0(...);
+  float vec3_length_sq(...);
   void func_00106410(PathGrid *, PathVec4 *, PathCell *);
   int func_00106070(int, PathCell *);
   void func_00106080(int, int, PathCell *);
@@ -173,7 +173,7 @@ int path_update_follow(PathObject *object, Path *path, PathVec4 *pos, float *rad
         PathVec4 *p = &list[j]->actor->pos;
         if (i == 0) vec3_sub(&d, &target, p);
         else vec3_sub(&d, &actor->pos, p);
-        float dist = func_0012E9D0(&d);
+        float dist = vec3_length_sq(&d);
         if (dist < min) {
           min = dist;
           best = j;
@@ -192,7 +192,7 @@ int path_update_follow(PathObject *object, Path *path, PathVec4 *pos, float *rad
         if (actor->leader != q) {
           PathVec3 gap;
           vec3_sub(&gap, &actor->pos, &prev->pos);
-          if (func_0012E9D0(&gap) <= 250000.0f) {
+          if (vec3_length_sq(&gap) <= 250000.0f) {
             PathCell cell;
             if (actor->leader != 0) DetachFollower(actor->leader, o);
             else func_00047040(actor->level);
@@ -254,7 +254,7 @@ int path_update_follow(PathObject *object, Path *path, PathVec4 *pos, float *rad
     int ret = path_update_target(path, pos, *radius);
     while (ret == 2) {
       vec3_sub(&diff, pos, &self->pos);
-      if (func_0012E9D0(&diff) <= Square(*radius)) return ret;
+      if (vec3_length_sq(&diff) <= Square(*radius)) return ret;
       func_0012ECA0(&diff, 0.75f);
       vec3_add(pos, &self->pos, &diff);
       ret = path_update_target(path, pos, *radius);

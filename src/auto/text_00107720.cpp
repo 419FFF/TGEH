@@ -157,7 +157,7 @@ void func_00107C40(unsigned int param_1, int param_2, int param_3)
   extern int D_00325218;
   int func_001100A0(...);
   int vec3_sub(...);
-  float func_0012E9D0(...);
+  float vec3_length_sq(...);
   float func_00131210(float);
   void func_00107BF0(short *, int);
   unsigned int i;
@@ -185,7 +185,7 @@ void func_00107C40(unsigned int param_1, int param_2, int param_3)
       short *volatile *base = (short *volatile *)D_00325218;
       r = *(float *)(*(int *)(base[i] + 10) + 0x54);
       pp = (short **)&base[i];
-      if (func_0012E9D0(d) < r * r)
+      if (vec3_length_sq(d) < r * r)
         func_00107BF0(*pp, param_3);
     } else if (type == 3) {
       if (func_00131210(d[0]) < *(float *)(*(int *)(((short **)D_00325218)[i] + 10) + 0x54) &&

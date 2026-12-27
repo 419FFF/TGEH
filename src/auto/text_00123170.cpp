@@ -225,7 +225,7 @@ void _func_001235F0_callers_stand_in(int *s)
 
 int _func_0011FED0(...);
 int _func_0012F730(...);
-float _func_0012E9D0(...);
+float vec3_length_sq(...);
 float _func_0012EE40(...);
 int _func_00123760(unsigned char *p, int *out, unsigned int n, int a, int b, float r)
 {
@@ -235,7 +235,7 @@ int _func_00123760(unsigned char *p, int *out, unsigned int n, int a, int b, flo
     if (*(unsigned short *)(p + 0x20) & 0x100) {
         _func_0011FED0(p, m);
         _func_0012F730(v, p, m);
-        float d = _func_0012E9D0(p + 0x10);
+        float d = vec3_length_sq(p + 0x10);
         if (_func_0012EE40(a, b, v) < r * r + d && n < 0x100) {
             out[n] = (int)p;
             n++;

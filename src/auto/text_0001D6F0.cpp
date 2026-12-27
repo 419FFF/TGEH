@@ -289,7 +289,7 @@ void func_0001DFA0(int obj)
   int func_000A1D10(int, int, int, void *, float, float);
   int func_001100A0(...);
   int vec3_sub(...);
-  float func_0012E9D0(...);
+  float vec3_length_sq(...);
   int *object_get_property(...);
   float func_0012EA00(...);
   int func_00088A50(int, float, int);
@@ -384,7 +384,7 @@ void func_0001DFA0(int obj)
     func_001100A0(*(int *)(obj + 0x2c), &obj_mtx);
     vec3_sub(delta, player_mtx + 0x30, obj_mtx + 0x30);
     radius = *(float *)(self + 0x74);
-    if (func_0012E9D0(delta) < radius * radius) {
+    if (vec3_length_sq(delta) < radius * radius) {
       pstate = *(int **)(g_player + 0x110);
       if (*pstate != 0x4a && *pstate != 0x4b && *pstate != 0x33) {
         *pstate = 0x4a;

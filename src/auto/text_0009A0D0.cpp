@@ -87,7 +87,7 @@ void func_0009A460(void)
   float Vec3Normalize(...);
   float func_0012E8C0(...);
   float vec3_length(...);
-  float func_0012E9D0(...);
+  float vec3_length_sq(...);
   int func_00110330(...);
   int camera;
   unsigned int i;
@@ -114,12 +114,12 @@ void func_0009A460(void)
       Vec3Normalize(dir, delta);
       if (func_0012E8C0(delta, camera + 0x20) > 0.5f) {
         size = *(float *)(obj + 0x34) / vec3_length(delta);
-        if (func_0012E9D0(delta) >= 9000000.0f)
+        if (vec3_length_sq(delta) >= 9000000.0f)
           *(unsigned short *)(obj + 0x10) |= 0x20;
         if (size * 480.0f > 5.0f)
           continue;
       } else {
-        dist = func_0012E9D0(delta);
+        dist = vec3_length_sq(delta);
         if (dist >= 250000.0f)
           *(unsigned short *)(obj + 0x10) |= 0x20;
         if (dist < 2250000.0f)

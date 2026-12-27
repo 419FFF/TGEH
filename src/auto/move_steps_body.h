@@ -14,7 +14,7 @@
   char obb_overlap_test(...);
   int func_0012ECA0(void *, float);
   float Vec3Normalize(...);
-  float func_0012E9D0(...);
+  float vec3_length_sq(...);
   int func_0012E6D0(...);
 #define SIZEPOS p.size.x = *(float *)(param_1 + 0xf4); p.size.y = *(float *)(param_1 + 0xf8); p.size.z = *(float *)(param_1 + 0xfc); \
   p.pos.x = *(float *)(param_1 + 0xe8); p.pos.y = *(float *)(param_1 + 0xec); p.pos.z = *(float *)(param_1 + 0xf0);
@@ -181,7 +181,7 @@
 #else
         d = rem;
 #endif
-        if (func_0012E9D0(&rem) == 0.0f)
+        if (vec3_length_sq(&rem) == 0.0f)
           continue;
       }
       PARAMS
@@ -216,7 +216,7 @@
     param_3[0x10] -= 0x40;
   } else {
     func_0012E6D0(param_3 + 0x27, pos, &target);
-    if (func_0012E9D0(param_3 + 0x27) <= 0.01f)
+    if (vec3_length_sq(param_3 + 0x27) <= 0.01f)
       param_3[0x10] -= 0x40;
   }
   param_3[0] = 0;

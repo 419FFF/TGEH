@@ -20,7 +20,7 @@ extern float D_002EEECC, D_002EEEDC, float_0_0, D_001D2E24, float_0_1;
 void func_0012E760(V3*);
 char func_00060700();
 char func_0005E1C0();
-double func_0012E9D0(void*);
+double vec3_length_sq(void*);
 void vec3_add(V3*, V3*, V3*);
 char func_00060C20(V3*, V3*, V3*);
 void func_0012E650(V3*, V3*);
@@ -212,7 +212,7 @@ char func_0005E4B0()
         return 0;
     if (!func_0005E1C0())
         return 0;
-    if (func_0012E9D0(&D_002EEECC) == float_0_0 && func_0012E9D0(&D_002EEE58) == float_0_0)
+    if (vec3_length_sq(&D_002EEECC) == float_0_0 && vec3_length_sq(&D_002EEE58) == float_0_0)
         return 1;
     vec3_add(p, &g_cameraPosition, &D_002EEE58);
     if (func_00060C20(&g_cameraPosition, p, 0)) {
@@ -331,7 +331,7 @@ void func_0005E650()
         func_0012E750(correction);
     }
 
-    if ((float)func_0012E9D0(&D_002EEE58) > 0.0f) {
+    if ((float)vec3_length_sq(&D_002EEE58) > 0.0f) {
         Vec3Normalize(&work.temp, &D_002EEE58);
         func_0012ECA0(&work.temp, func_0012E8C0(&work.temp, correction));
         func_0012E650(correction, &work.temp);

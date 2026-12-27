@@ -42,7 +42,7 @@ void func_0007E720(void)
   int func_00136FF0(int);
   int func_001378E0(int, int);
   float func_00131210(float);
-  float func_0012E9D0(float *);
+  float vec3_length_sq(float *);
   int func_0007E630(int, float *, float *, float);
   int heap_free(void *);
   void *func_00116A90(int, int, int);
@@ -109,7 +109,7 @@ void func_0007E720(void)
       m[12] = obj->f20 + obj->x;
       m[13] = obj->y - obj->f30 + 25.0f;
       m[14] = obj->f24 + obj->z;
-      r = func_0012E9D0(half);
+      r = vec3_length_sq(half);
       func_0007E630(obj->handle, m, half, r);
       n = D_0032F714;
       p = (Tri *)D_0032F710;

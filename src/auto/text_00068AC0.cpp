@@ -428,7 +428,7 @@ void func_000695A0(float *pos, float radius, int *obj, int a4, int a5, int *out,
 void _func_000696A0(float *pos, float radius, int *hits, int skip_obj)
 {
     extern int D_00324AFC;
-    float func_0012E9D0(int *);
+    float vec3_length_sq(int *);
     void func_001100A0(int *, int *);
     void func_0012F7A0(int *, int);
     float func_0012E870(float *, int *);
@@ -448,7 +448,7 @@ void _func_000696A0(float *pos, float radius, int *hits, int skip_obj)
                     func_000695A0(pos, radius, (int *)obj[0xb], (int)obj, 1, hits, &count);
                 if (*((char *)obj + 0x14) == 2 || *((char *)obj + 0x14) == 4) {
                     int mat; V v;
-                    r2 = radius * radius + func_0012E9D0(obj + 0xc);
+                    r2 = radius * radius + vec3_length_sq(obj + 0xc);
                     func_001100A0((int *)obj[0xb], &mat);
                     float *s = (float *)(obj + 0x10); v.x = s[0]; v.y = s[1]; v.z = s[2];
                     func_0012F7A0((int *)&v, mat);
@@ -468,7 +468,7 @@ void _func_000696A0(float *pos, float radius, int *hits, int skip_obj)
                     func_000695A0(pos, radius, (int *)obj[0xb], (int)obj, 1, hits, &count);
                 if (*((char *)obj + 0x14) == 2 || *((char *)obj + 0x14) == 4) {
                     int mat2; V v2;
-                    r22 = radius * radius + func_0012E9D0(obj + 0xc);
+                    r22 = radius * radius + vec3_length_sq(obj + 0xc);
                     func_001100A0((int *)obj[0xb], &mat2);
                     float *s = (float *)(obj + 0x10); v2.x = s[0]; v2.y = s[1]; v2.z = s[2];
                     func_0012F7A0((int *)&v2, mat2);

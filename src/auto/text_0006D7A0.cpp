@@ -42,7 +42,7 @@ void func_0006D7A0(SweepObject *self, SweepMatrix *m, SweepQuery *query)
   bool obb_overlap_test(...);
   int func_0012ECA0(void *, float);
   float Vec3Normalize(...);
-  float func_0012E9D0(...);
+  float vec3_length_sq(...);
   int func_0012E6D0(...);
   SweepList local;
   SweepVec target;
@@ -135,7 +135,7 @@ void func_0006D7A0(SweepObject *self, SweepMatrix *m, SweepQuery *query)
         delta = dir;
       } else {
         delta = rem;
-        if (func_0012E9D0(&rem) == 0.0f)
+        if (vec3_length_sq(&rem) == 0.0f)
           continue;
       }
       p.size = *(SweepVec *)self->size;
@@ -176,7 +176,7 @@ void func_0006D7A0(SweepObject *self, SweepMatrix *m, SweepQuery *query)
     query->result -= 0x40;
   } else {
     func_0012E6D0(&query->moved, &m->pos, &target);
-    if (!(func_0012E9D0(&query->moved) > 0.01f))
+    if (!(vec3_length_sq(&query->moved) > 0.01f))
       query->result -= 0x40;
   }
   query->flags = 0;

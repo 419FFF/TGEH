@@ -310,7 +310,7 @@ longdouble func_0012E9B0(float *param_1)
          (longdouble)*param_1 * (longdouble)*param_1;
 }
 
-longdouble _func_0012E9D0(float *p){return (longdouble)p[2]*p[2]+(longdouble)p[1]*p[1]+(longdouble)p[0]*p[0];}
+longdouble vec3_length_sq(float *p){return (longdouble)p[2]*p[2]+(longdouble)p[1]*p[1]+(longdouble)p[0]*p[0];}
 
 float func_0012EA00(float *p)
 {

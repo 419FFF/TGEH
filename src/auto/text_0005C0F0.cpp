@@ -116,7 +116,7 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float radius)
   void func_0012ECA0(CameraPoint *, float);
   void func_0012E650(CameraPoint *, CameraPoint *);
   float func_00131210(float);
-  float func_0012E9D0(CameraPoint *);
+  float vec3_length_sq(CameraPoint *);
   extern unsigned char D_0032F720;
   extern unsigned char D_0032F728;
   extern unsigned char D_0032F730;
@@ -212,7 +212,7 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float radius)
           }
           func_0012ECA0(&normal, 2.0f * func_0012E8C0(&motion->velocity, &normal));
           func_0012E650(&motion->velocity, &normal);
-          if (func_0012E9D0(&motion->velocity) < 1.0f)
+          if (vec3_length_sq(&motion->velocity) < 1.0f)
           {
             point_set(&motion->velocity, 0.0f, 0.0f, 0.0f);
             motion->stopped = 1;

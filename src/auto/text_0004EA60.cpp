@@ -190,7 +190,7 @@ void _func_0004F060(int p,int q){ int t; int m[3]; int v[4]; _func_001100A0(*(in
 
 void func_0004F0F0(int a, int b, int c)
 {
-  int func_00110060(...); int vec3_sub(...); float func_0012E9D0(...);
+  int func_00110060(...); int vec3_sub(...); float vec3_length_sq(...);
   extern float D_001D280C; int object_snap_to_ground(...); int func_00048240(...);
   __declspec(align(16)) float m[16];
   float v[3];
@@ -198,7 +198,7 @@ void func_0004F0F0(int a, int b, int c)
   if (*(char *)(c + 0x173) != 0) return;
   func_00110060(*(int *)(a + 0x2c), m);
   vec3_sub(v, b + 0x30, &m[12]);
-  if (!(func_0012E9D0(v) > 9.99999997e-07f)) return;
+  if (!(vec3_length_sq(v) > 9.99999997e-07f)) return;
   if (*(unsigned char *)(a + 0x10) & 0x20) {
     if (*(int *)(c + 0x68) == 0) return;
     t = *(int *)(*(int *)(c + 0x68) + 8);

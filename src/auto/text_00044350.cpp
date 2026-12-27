@@ -118,7 +118,7 @@ void func_00044350(FollowEntity *entity)
   int vec3_sub(FollowVec3 *, FollowVec3 *, FollowVec3 *);
   int vec3_add(FollowVec3 *, FollowVec3 *, FollowVec3 *);
   int vec3_scale(FollowVec3 *, FollowVec3 *, float);
-  float func_0012E9D0(FollowVec3 *);
+  float vec3_length_sq(FollowVec3 *);
   int func_0012F120(float *);
   char func_0004F9B0(FollowEntity *, int *, int);
   int func_0004F0F0(FollowEntity *, float *, int *);
@@ -171,7 +171,7 @@ void func_00044350(FollowEntity *entity)
     float distance;
     float range;
     vec3_sub(&delta, &target, &state->position);
-    distance = func_0012E9D0(&delta);
+    distance = vec3_length_sq(&delta);
     range = state->range;
     if (distance <= range * range && distance > radius * radius) {
       state->mode = 3;
@@ -191,7 +191,7 @@ void func_00044350(FollowEntity *entity)
     float distance;
     float range;
     vec3_sub(&delta, &target, &state->position);
-    distance = func_0012E9D0(&delta);
+    distance = vec3_length_sq(&delta);
     range = state->range;
     if (distance <= range * range && distance > radius * radius) {
       state->mode = 3;
@@ -299,7 +299,7 @@ void func_00044350(FollowEntity *entity)
       float distance;
       float range;
       vec3_sub(&step, &target, position);
-      distance = func_0012E9D0(&step);
+      distance = vec3_length_sq(&step);
       range = state->range;
       if (distance > range * range || distance < radius * radius) {
         func_00047040(state->path);

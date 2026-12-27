@@ -208,7 +208,7 @@ void func_0013A470(SndObj *obj)
 static __declspec(noinline) void _func_0013A4F0(S960 *obj)
 {
   int vec3_sub(...);
-  float func_0012E9D0(...);
+  float vec3_length_sq(...);
   int func_0012F810(...);
   int func_0012F670(...);
   int func_0013FA6B(double);
@@ -228,7 +228,7 @@ static __declspec(noinline) void _func_0013A4F0(S960 *obj)
   float range;
 
   vec3_sub(diff, param_1 + 0x28, D_00332B60);
-  double len = func_0012E9D0(diff);
+  double len = vec3_length_sq(diff);
   range = *(float *)(param_1 + 0x5c);
   if (len >= range * range) {
     if (*(char *)(param_1 + 0x1d) != 0 && *(int *)(param_1 + 0x24) != 0) {

@@ -14,7 +14,7 @@
   char obb_overlap_test(...);
   int func_0012ECA0(void *, float);
   float Vec3Normalize(...);
-  float func_0012E9D0(...);
+  float vec3_length_sq(...);
   int func_0012E6D0(...);
 #ifdef OPASSIGN
   struct V {
@@ -217,7 +217,7 @@
         STEP_IF
       } else {
         STEP_ELSE
-        if (func_0012E9D0(&work.rem) == 0.0f) continue;
+        if (vec3_length_sq(&work.rem) == 0.0f) continue;
       }
       STEP_FILL
       func_0006C850(param_3, &p);
@@ -254,7 +254,7 @@ tail:
     param_3[0x10] -= 0x40;
   } else {
     func_0012E6D0(param_3 + 0x27, pos, target);
-    if (!(func_0012E9D0(param_3 + 0x27) > 0.01f))
+    if (!(vec3_length_sq(param_3 + 0x27) > 0.01f))
       param_3[0x10] -= 0x40;
   }
 #endif

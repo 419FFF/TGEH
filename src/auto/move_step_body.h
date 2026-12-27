@@ -18,7 +18,7 @@
   char obb_overlap_test(...);
   int func_0012ECA0(void *, float);
   float Vec3Normalize(...);
-  float func_0012E9D0(...);
+  float vec3_length_sq(...);
   int func_0012E6D0(...);
   struct V3 { float x, y, z; };
   struct V4 { float x, y, z, w; };
@@ -207,7 +207,7 @@
         COPYA(DV, dir);
       } else {
         COPYA(DV, rem);
-        if (func_0012E9D0(&rem) == 0.0f) continue;
+        if (vec3_length_sq(&rem) == 0.0f) continue;
       }
 #if B(12)
       p.mtx = param_2;
@@ -298,7 +298,7 @@ tail:
     param_3[0x10] -= 0x40;
   } else {
     func_0012E6D0(param_3 + 0x27, pos, &target);
-    if (!(func_0012E9D0(param_3 + 0x27) > 0.01f))
+    if (!(vec3_length_sq(param_3 + 0x27) > 0.01f))
       param_3[0x10] -= 0x40;
   }
   param_3[0] = 0;

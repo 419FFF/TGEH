@@ -51,10 +51,10 @@ void func_000480E0(int param_1, float param_2)
 void func_00048240(undefined4 a, int b, int c, int d, float e) { int func_00106410(...); int func_00106340(...); int xy[2]; double z; char q; float local[3]; func_00106410(d,c,xy); if(xy[0]>=0&&xy[0]<*(int*)(d+0x68)&&xy[1]>=0&&xy[1]<*(int*)(d+0x6c)){q=func_00106340(d,xy,local);if(q){z=(double)local[1]+(double)e;*(float*)(b+0x34)=(float)z;*(float*)(c+4)=(float)z;}} }
 
 int func_000482B0(unsigned int *p, void *ctx) {
-  void vec3_sub(...); float func_0012E9D0(...);
+  void vec3_sub(...); float vec3_length_sq(...);
   unsigned char local[12]; unsigned int best=0, i; float v, min;
-  vec3_sub(local,ctx,p[1]); min=func_0012E9D0(local);
-  for (i=1;i<p[0];++i) { vec3_sub(local,ctx,p[1]+i*16); v=func_0012E9D0(local); if(v<min){min=v;best=i;} }
+  vec3_sub(local,ctx,p[1]); min=vec3_length_sq(local);
+  for (i=1;i<p[0];++i) { vec3_sub(local,ctx,p[1]+i*16); v=vec3_length_sq(local); if(v<min){min=v;best=i;} }
   return best;
 }
 

@@ -70,7 +70,7 @@ void func_000A1D10(int, int, int, int, float, float);
 char func_0004F1D0(int);
 void func_0004F290(int);
 int func_000A1F50(int);
-float func_0012E9D0(Vec3_4BAA0 *);
+float vec3_length_sq(Vec3_4BAA0 *);
 void func_0012ECA0(Vec3_4BAA0 *, float);
 void func_000473B0(float *);
 void func_000A2350(int, float);
@@ -230,7 +230,7 @@ void _func_0004BAA0(int o)
                 else
                     vec3_sub(&step, &((Path_4BAA0 *)SI(4))->points[(int)(SF(0x90) + 0.99f)], s + 0x58);
                 reach = *SP(0x24) * 1.25f + 50.0f;
-                if (func_0012E9D0(&step) >= reach * reach) {
+                if (vec3_length_sq(&step) >= reach * reach) {
                     STATE = 0xb;
                     break;
                 }
@@ -389,7 +389,7 @@ void _func_0004BAA0(int o)
                 else
                     vec3_sub(&step, &((Path_4BAA0 *)SI(4))->points[(int)(SF(0x90) + 0.99f)], s + 0x58);
                 reach = *SP(0x24) * 1.25f + 50.0f;
-                if (func_0012E9D0(&step) >= reach * reach) {
+                if (vec3_length_sq(&step) >= reach * reach) {
                     STATE = 0xb;
                     break;
                 }
@@ -535,7 +535,7 @@ update:
     func_000475E0(world, pos, s + 0x58, SI(0x94), 0);
     func_00110060(*(int *)(o + 0x2c), old);
     vec3_sub(&moved, &world[12], &old[12]);
-    if (func_0012E9D0(&moved) > 0.000001f && !(*(unsigned char *)(o + 0x10) & 0x20))
+    if (vec3_length_sq(&moved) > 0.000001f && !(*(unsigned char *)(o + 0x10) & 0x20))
         object_snap_to_ground(o, world, s + 0x58, 0, 0, 0, 0);
     func_001105E0(*(int *)(o + 0x2c), world, 1);
     if (turned)

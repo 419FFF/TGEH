@@ -208,7 +208,7 @@ char _func_001074C0(int a, unsigned int b)
   void _func_0012E5F0(void *, unsigned int, int);
   void _func_0012E700(void *, unsigned int, void *);
   void _func_0012F810(void *, void *, int);
-  float _func_0012E9D0(void *);
+  float vec3_length_sq(void *);
   float _func_00131210(float);
   float x[4];
   float w[4];
@@ -224,7 +224,7 @@ char _func_001074C0(int a, unsigned int b)
     switch (*(int *)(s + 0x44)) {
     case 2: {
       float rad = *(float *)(s + 0x54);
-      if (_func_0012E9D0(v) < rad * rad) return 1;
+      if (vec3_length_sq(v) < rad * rad) return 1;
       break; }
     case 3:
       if (_func_00131210(v[0]) < *(float *)(s + 0x54) && _func_00131210(v[1]) < *(float *)(s + 0x58) && _func_00131210(v[2]) < *(float *)(s + 0x5c)) return 1;

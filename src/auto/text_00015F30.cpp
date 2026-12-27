@@ -65,7 +65,7 @@ void func_00015F30(char *a)
   char func_000471B0(char *, float *, int);
   char func_00011D20(char *);
   void vec3_sub(float *, float *, float *);
-  float func_0012E9D0(float *);
+  float vec3_length_sq(float *);
   float vec3_length(float *);
   void func_0012ECA0(float *, float);
   float func_0012E8C0(float *, float *);
@@ -195,7 +195,7 @@ void func_00015F30(char *a)
         func_00110060(*(int *)(a + 0x2c), m2);
         func_00110060(*(int *)(g_player + 0x2c), m);
         vec3_sub(&v.x, &m2[12], &m[12]);
-        float dist = func_0012E9D0(&v.x);
+        float dist = vec3_length_sq(&v.x);
         float radius = s->radius;
         if (!(dist < radius * radius))
           break;
