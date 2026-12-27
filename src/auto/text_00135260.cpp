@@ -30,7 +30,7 @@ undefined4 func_00135270(int param_1)
 }
 
 #pragma optimize("y", on)
-int *func_00135280(unsigned *desc)
+int *texture_load_desc(unsigned *desc)
 {
   extern int D_00331DB4;
   extern int D_003326AC;

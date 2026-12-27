@@ -102,7 +102,7 @@ int _func_00128450(char *param_1)
     int func_00126EC0(...);
     void func_00117130(...);
     void func_001280C0(...);
-    int func_00135280(...);
+    int texture_load_desc(...);
     void func_00116FB0(...);
     char buf[256];
     int iVar7, uVar5, uVar6;
@@ -123,7 +123,7 @@ int _func_00128450(char *param_1)
     }
     func_001280C0(iVar7, 1, 1, 0x20);
     func_00117130();
-    uVar5 = func_00135280(iVar7);
+    uVar5 = texture_load_desc(iVar7);
     func_00116FB0(*(int *)(iVar7 + 0x30));
     func_00116FB0(iVar7);
     return uVar5;
@@ -135,7 +135,7 @@ undefined4 func_00128540(undefined4 param_1)
   int func_0012DFD0(...);
   int func_001280C0(...);
   int func_00117130(...);
-  int func_00135280(...);
+  int texture_load_desc(...);
   int func_00116FB0(...);
   int iVar1;
   undefined4 uVar2;
@@ -147,7 +147,7 @@ undefined4 func_00128540(undefined4 param_1)
   }
   func_001280C0(iVar1,1,1,0x20);
   func_00117130();
-  uVar2 = func_00135280(iVar1);
+  uVar2 = texture_load_desc(iVar1);
   func_00116FB0(*(undefined4 *)(iVar1 + 0x30));
   func_00116FB0(iVar1);
   return uVar2;
