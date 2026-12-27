@@ -285,7 +285,10 @@ void func_00090180(int *pos, int *normal_in, int texture, float size, unsigned i
     mark_count++;
   }
 }
-void emitter_setup(int *param_1, undefined4 param_2)
+/* Sets up an emitter. Creates its mesh at *emitter and fills it with the position block (the
+   origin, and a random point, scaled) and its colours, texture coordinates and vertex
+   layout, then sets the emitter's render states on the given object. */
+void emitter_setup(int *emitter, undefined4 object)
 {
   int mesh_alloc(...);
   float func_00131760(void);
@@ -301,52 +304,52 @@ void emitter_setup(int *param_1, undefined4 param_2)
   unsigned int i;
   float f;
 
-  *param_1 = mesh_alloc(1,5,1,5,4);
-  *(int *)(*(int *)(*param_1 + 4) + 0) = 0;
-  *(int *)(*(int *)(*param_1 + 4) + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 4) + 8) = 0;
+  *emitter = mesh_alloc(1,5,1,5,4);
+  *(int *)(*(int *)(*emitter + 4) + 0) = 0;
+  *(int *)(*(int *)(*emitter + 4) + 4) = 0;
+  *(int *)(*(int *)(*emitter + 4) + 8) = 0;
   i = 0;
   do {
-    *(float *)(*(int *)(*param_1 + 12) + i) = (func_00131760() - 0.5f) * 5.0f;
-    *(float *)(*(int *)(*param_1 + 12) + i + 4) = (func_00131760() + float_1_0) * 2.0f;
+    *(float *)(*(int *)(*emitter + 12) + i) = (func_00131760() - 0.5f) * 5.0f;
+    *(float *)(*(int *)(*emitter + 12) + i + 4) = (func_00131760() + float_1_0) * 2.0f;
     f = func_00131760();
     i += 12;
-    *(float *)(*(int *)(*param_1 + 12) + i - 4) = (f - 0.5f) * 5.0f;
+    *(float *)(*(int *)(*emitter + 12) + i - 4) = (f - 0.5f) * 5.0f;
   } while (i < 60);
-  *(int *)(*(int *)(*param_1 + 20) + 0) = 0x3f4ccccd;
-  *(int *)(*(int *)(*param_1 + 20) + 4) = 0x3f4ccccd;
-  *(int *)(*(int *)(*param_1 + 20) + 8) = 0x3f4ccccd;
-  *(int *)(*(int *)(*param_1 + 20) + 12) = 0x3e800000;
+  *(int *)(*(int *)(*emitter + 20) + 0) = 0x3f4ccccd;
+  *(int *)(*(int *)(*emitter + 20) + 4) = 0x3f4ccccd;
+  *(int *)(*(int *)(*emitter + 20) + 8) = 0x3f4ccccd;
+  *(int *)(*(int *)(*emitter + 20) + 12) = 0x3e800000;
   i = 0;
   do {
-    *(float *)(*(int *)(*param_1 + 28) + i + 4) = (func_00131760() + float_1_0) * D_001D31C8;
-    int *q = (int *)(*(int *)(*param_1 + 28) + i + 4);
-    int *p = (int *)(*(int *)(*param_1 + 28) + i);
+    *(float *)(*(int *)(*emitter + 28) + i + 4) = (func_00131760() + float_1_0) * D_001D31C8;
+    int *q = (int *)(*(int *)(*emitter + 28) + i + 4);
+    int *p = (int *)(*(int *)(*emitter + 28) + i);
     i += 8;
     *p = *q;
   } while (i < 40);
-  *(int *)(*(int *)(*param_1 + 36) + 0) = 0;
-  *(int *)(*(int *)(*param_1 + 36) + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 36) + 8) = 0x3f000000;
-  *(int *)(*(int *)(*param_1 + 36) + 12) = 0x3f000000;
-  *(int *)(*(int *)(*param_1 + 36) + 16) = 0x3f000000;
-  *(int *)(*(int *)(*param_1 + 36) + 20) = 0;
-  *(int *)(*(int *)(*param_1 + 36) + 24) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 36) + 28) = 0x3f000000;
-  *(int *)(*(int *)(*param_1 + 36) + 32) = 0;
-  *(int *)(*(int *)(*param_1 + 36) + 36) = 0x3f000000;
-  *(int *)(*(int *)(*param_1 + 36) + 40) = 0x3f000000;
-  *(int *)(*(int *)(*param_1 + 36) + 44) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 36) + 48) = 0x3f000000;
-  *(int *)(*(int *)(*param_1 + 36) + 52) = 0x3f000000;
-  *(int *)(*(int *)(*param_1 + 36) + 56) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 36) + 60) = 0x3f800000;
-  func_0011CDF0(param_2);
-  func_0011CE20(param_2,0x3f19999a);
-  func_0011CE10(param_2,0);
-  func_0011CE30(param_2,0x42200000,0x42200000);
-  func_0011CE50(param_2,0,0,0,0xbecccccd);
-  func_0011CF30(param_2,0x42a00000,0x42a00000);
-  func_0011CFC0(param_2,0x447a0000);
+  *(int *)(*(int *)(*emitter + 36) + 0) = 0;
+  *(int *)(*(int *)(*emitter + 36) + 4) = 0;
+  *(int *)(*(int *)(*emitter + 36) + 8) = 0x3f000000;
+  *(int *)(*(int *)(*emitter + 36) + 12) = 0x3f000000;
+  *(int *)(*(int *)(*emitter + 36) + 16) = 0x3f000000;
+  *(int *)(*(int *)(*emitter + 36) + 20) = 0;
+  *(int *)(*(int *)(*emitter + 36) + 24) = 0x3f800000;
+  *(int *)(*(int *)(*emitter + 36) + 28) = 0x3f000000;
+  *(int *)(*(int *)(*emitter + 36) + 32) = 0;
+  *(int *)(*(int *)(*emitter + 36) + 36) = 0x3f000000;
+  *(int *)(*(int *)(*emitter + 36) + 40) = 0x3f000000;
+  *(int *)(*(int *)(*emitter + 36) + 44) = 0x3f800000;
+  *(int *)(*(int *)(*emitter + 36) + 48) = 0x3f000000;
+  *(int *)(*(int *)(*emitter + 36) + 52) = 0x3f000000;
+  *(int *)(*(int *)(*emitter + 36) + 56) = 0x3f800000;
+  *(int *)(*(int *)(*emitter + 36) + 60) = 0x3f800000;
+  func_0011CDF0(object);
+  func_0011CE20(object,0x3f19999a);
+  func_0011CE10(object,0);
+  func_0011CE30(object,0x42200000,0x42200000);
+  func_0011CE50(object,0,0,0,0xbecccccd);
+  func_0011CF30(object,0x42a00000,0x42a00000);
+  func_0011CFC0(object,0x447a0000);
 }
 struct S_00302E20 { int a[3]; float c; int d; float t; int r[22]; };
