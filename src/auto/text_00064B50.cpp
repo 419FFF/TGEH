@@ -26,53 +26,55 @@ void func_001105E0(void*,void*,int);
 
 #pragma optimize("p", off)
 
-void func_00064B50(int a, char b, char c)
+// Moves the menu cursor on the current menu page. left and right are the two
+// directions pressed this frame; each page has its own cycle of focus values.
+void func_00064B50(int a, char left, char right)
 {
  extern int D_002F769C; static int D_002F76A0;
  switch (D_002F769C) {
  case 4:
-  if (b || c) D_002F76A0 = D_002F76A0 == 3 ? 7 : 3;
+  if (left || right) D_002F76A0 = D_002F76A0 == 3 ? 7 : 3;
   break;
  case 1:
-  if (b || c) D_002F76A0 = D_002F76A0 == 1 ? 2 : 1;
+  if (left || right) D_002F76A0 = D_002F76A0 == 1 ? 2 : 1;
   break;
  case 2:
-  if (b) {
+  if (left) {
    switch (D_002F76A0) { case 1: D_002F76A0 = 7; break; case 2: D_002F76A0 = 1; break; case 7: D_002F76A0 = 2; break; }
-  } else if (c) {
+  } else if (right) {
    switch (D_002F76A0) { case 1: D_002F76A0 = 2; break; case 2: D_002F76A0 = 7; break; case 7: D_002F76A0 = 1; break; }
   }
   break;
  case 9:
-  if (b) {
+  if (left) {
    switch (D_002F76A0) { case 3: D_002F76A0 = 7; break; case 5: D_002F76A0 = 3; break; case 7: D_002F76A0 = 5; break; }
-  } else if (c) {
+  } else if (right) {
    switch (D_002F76A0) { case 3: D_002F76A0 = 5; break; case 5: D_002F76A0 = 7; break; case 7: D_002F76A0 = 3; break; }
   }
   break;
  case 3:
   break;
  case 5:
-  if (b || c) D_002F76A0 = D_002F76A0 == 4 ? 7 : 4;
+  if (left || right) D_002F76A0 = D_002F76A0 == 4 ? 7 : 4;
   break;
  case 6:
-  if (b) {
+  if (left) {
    switch (D_002F76A0) { case 4: D_002F76A0 = 8; break; case 7: D_002F76A0 = 4; break; case 8: D_002F76A0 = 7; break; }
-  } else if (c) {
+  } else if (right) {
    switch (D_002F76A0) { case 4: D_002F76A0 = 7; break; case 7: D_002F76A0 = 8; break; case 8: D_002F76A0 = 4; break; }
   }
   break;
  case 8:
-  if (b) {
+  if (left) {
    switch (D_002F76A0) { case 3: D_002F76A0 = 7; break; case 4: D_002F76A0 = 5; break; case 5: D_002F76A0 = 3; break; case 7: D_002F76A0 = 4; break; }
-  } else if (c) {
+  } else if (right) {
    switch (D_002F76A0) { case 5: D_002F76A0 = 4; break; case 4: D_002F76A0 = 7; break; case 3: D_002F76A0 = 5; break; case 7: D_002F76A0 = 3; break; }
   }
   break;
  case 7:
-  if (b) {
+  if (left) {
    switch (D_002F76A0) { case 5: D_002F76A0 = 7; break; case 4: D_002F76A0 = 5; break; case 3: D_002F76A0 = 4; break; case 7: D_002F76A0 = 3; break; }
-  } else if (c) {
+  } else if (right) {
    switch (D_002F76A0) { case 3: D_002F76A0 = 7; break; case 5: D_002F76A0 = 4; break; case 7: D_002F76A0 = 5; break; case 4: D_002F76A0 = 3; break; }
   }
   break;
