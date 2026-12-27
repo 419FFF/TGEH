@@ -250,7 +250,10 @@ int __stdcall func_00109D13(int path, unsigned long long *freeToCaller, unsigned
 }
 
 #pragma optimize("y", off)
-int __stdcall func_00109E07(int param_1, unsigned int *param_2, unsigned int *param_3)
+// Looks up (or assigns) the disk cache slot for the title id in the cache sector on the partition: writes
+// the sector back with the title's entry moved to the front or end. at_end picks which end the slot goes to.
+// Returns the NT status; *out_value is the slot value and *out_is_new is set to 1 when the title was not there.
+int __stdcall func_00109E07(int at_end, unsigned int *out_value, unsigned int *out_is_new)
 {
   extern int *D_00010118;
   extern char D_001DECF0[];
@@ -258,72 +261,72 @@ int __stdcall func_00109E07(int param_1, unsigned int *param_2, unsigned int *pa
   void func_0013EB10(...);
   struct CacheEntry { unsigned int titleId; unsigned int value; unsigned int flag; };
   struct CacheSector { unsigned int sig; unsigned int version; CacheEntry entries[41]; unsigned int pad; unsigned int sig2; unsigned int pad2; };
-  unsigned int id = D_00010118[2];
-  int h;
-  int offset[2];
-  int iosb[2];
-  int oa[3];
+  unsigned int title_id = D_00010118[2];
+  int handle;
+  int file_offset[2];
+  int io_status[2];
+  int obj_attr[3];
   CacheSector sec;
-  unsigned int index, count, last, value, i, n;
+  unsigned int cur_index, slot_count, last_slot, new_value, i, n;
   int status;
 
-  oa[0] = 0;
-  oa[2] = 0x40;
-  oa[1] = (int)D_001DECF0;
-  status = NtOpenFile(&h, 0xc0100000, oa, iosb, 3, 0x10);
+  obj_attr[0] = 0;
+  obj_attr[2] = 0x40;
+  obj_attr[1] = (int)D_001DECF0;
+  status = NtOpenFile(&handle, 0xc0100000, obj_attr, io_status, 3, 0x10);
   if (status >= 0) {
-    offset[0] = 0x800;
-    offset[1] = 0;
-    status = NtReadFile(h, 0, 0, 0, iosb, &sec, 0x200, offset);
+    file_offset[0] = 0x800;
+    file_offset[1] = 0;
+    status = NtReadFile(handle, 0, 0, 0, io_status, &sec, 0x200, file_offset);
     if (status >= 0) {
-      index = (unsigned int)HalDiskCachePartitionCount - 1;
+      cur_index = (unsigned int)HalDiskCachePartitionCount - 1;
       if (sec.sig != 0x97315286 || sec.sig2 != 0xaa550000 || sec.version != 2) {
         memset(&sec, 0, sizeof(sec));
         sec.sig = 0x97315286;
         sec.version = 2;
         sec.sig2 = 0xaa550000;
       }
-      *param_3 = 1;
-      count = (unsigned int)HalDiskCachePartitionCount;
-      if (count > 41) count = 41;
-      last = count - 1;
-      value = 0;
-      for (i = 0; i < count; i++) {
+      *out_is_new = 1;
+      slot_count = (unsigned int)HalDiskCachePartitionCount;
+      if (slot_count > 41) slot_count = 41;
+      last_slot = slot_count - 1;
+      new_value = 0;
+      for (i = 0; i < slot_count; i++) {
         unsigned int *entry = &sec.entries[i].titleId;
-        if (id == entry[0] && entry[2] != 0) {
-          value = sec.entries[i].value + 3;
-          index = i;
-          *param_3 = 0;
+        if (title_id == entry[0] && entry[2] != 0) {
+          new_value = sec.entries[i].value + 3;
+          cur_index = i;
+          *out_is_new = 0;
           break;
         }
       }
-      if (value == 0) {
-        for (n = 0; n < count; n++) {
-          for (i = 0; i < count; i++) {
+      if (new_value == 0) {
+        for (n = 0; n < slot_count; n++) {
+          for (i = 0; i < slot_count; i++) {
             if (sec.entries[i].flag != 0 && sec.entries[i].value == n) break;
           }
-          if (i == count) value = n + 3;
+          if (i == slot_count) new_value = n + 3;
         }
-        if (value == 0) value = sec.entries[last].value + 3;
+        if (new_value == 0) new_value = sec.entries[last_slot].value + 3;
       }
-      if (value >= count + 3) value = count + 2;
-      *param_2 = value;
-      unsigned int slot = param_1 ? last : 0;
+      if (new_value >= slot_count + 3) new_value = slot_count + 2;
+      *out_value = new_value;
+      unsigned int slot = at_end ? last_slot : 0;
       D_001E6258 = slot;
-      if (slot < index) {
-        func_0013EB10(&sec.entries[1], &sec.entries[0], index * sizeof(CacheEntry));
+      if (slot < cur_index) {
+        func_0013EB10(&sec.entries[1], &sec.entries[0], cur_index * sizeof(CacheEntry));
         slot = D_001E6258;
-      } else if (slot > index) {
-        CacheEntry *e = &sec.entries[index];
-        func_0013EB10(e, e + 1, (last - index) * sizeof(CacheEntry));
+      } else if (slot > cur_index) {
+        CacheEntry *e = &sec.entries[cur_index];
+        func_0013EB10(e, e + 1, (last_slot - cur_index) * sizeof(CacheEntry));
         slot = D_001E6258;
       }
-      sec.entries[slot].titleId = id;
-      sec.entries[*(volatile unsigned int *)&D_001E6258].value = value - 3;
-      sec.entries[*(volatile unsigned int *)&D_001E6258].flag = (param_1 == 0);
-      NtWriteFile(h, 0, 0, 0, iosb, &sec, 0x200, offset);
+      sec.entries[slot].titleId = title_id;
+      sec.entries[*(volatile unsigned int *)&D_001E6258].value = new_value - 3;
+      sec.entries[*(volatile unsigned int *)&D_001E6258].flag = (at_end == 0);
+      NtWriteFile(handle, 0, 0, 0, io_status, &sec, 0x200, file_offset);
     }
-    NtClose(h);
+    NtClose(handle);
   }
   return status;
 }
