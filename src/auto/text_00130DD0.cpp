@@ -129,30 +129,32 @@ extern float func_0012EA60(float *);
 extern float fabs_f(float);
 extern float acos_f(float);
 #pragma optimize("a", off)
-void axis_angle_from_vectors(float *p1, float *p2, float *out)
+/* Axis and angle that turn the direction from_dir onto to_dir: out[0..2] is the unit
+   axis and out[3] the angle in radians, negative when the turn goes the other way.
+   All zeros when the two directions are parallel or can't be compared. */
+void axis_angle_from_vectors(float *from_dir, float *to_dir, float *out)
 {
-    float func_0012EA60(float *); float fabs_f(float); float acos_f(float); void vec3_rotate_axis(float *, float *, float *, float);
-    float d[3], c[3];
-    float b[3], a[3];
-    float ang, dot;
-    ((int *)b)[0] = ((int *)p2)[0]; ((int *)b)[1] = ((int *)p2)[1]; ((int *)b)[2] = ((int *)p2)[2];
-    ((int *)a)[0] = ((int *)p1)[0]; ((int *)a)[1] = ((int *)p1)[1]; ((int *)a)[2] = ((int *)p1)[2];
-    func_0012EA60(b);
-    func_0012EA60(a);
-    cross_00131060(c, a, b);
-    if (c[0] == 0.0f && c[1] == 0.0f && c[2] == 0.0f) {
+    float rotated[3], axis[3];
+    float to_unit[3], from_unit[3];
+    float angle, cosine;
+    ((int *)to_unit)[0] = ((int *)to_dir)[0]; ((int *)to_unit)[1] = ((int *)to_dir)[1]; ((int *)to_unit)[2] = ((int *)to_dir)[2];
+    ((int *)from_unit)[0] = ((int *)from_dir)[0]; ((int *)from_unit)[1] = ((int *)from_dir)[1]; ((int *)from_unit)[2] = ((int *)from_dir)[2];
+    func_0012EA60(to_unit);
+    func_0012EA60(from_unit);
+    cross_00131060(axis, from_unit, to_unit);
+    if (axis[0] == 0.0f && axis[1] == 0.0f && axis[2] == 0.0f) {
         out[0] = 0; out[1] = 0; out[2] = 0; out[3] = 0;
         return;
     }
-    func_0012EA60(c);
-    dot = dot_00131060(a, b);
-    if (fabs_f(dot) > 1.0f) {
+    func_0012EA60(axis);
+    cosine = dot_00131060(from_unit, to_unit);
+    if (fabs_f(cosine) > 1.0f) {
         out[0] = 0; out[1] = 0; out[2] = 0; out[3] = 0;
         return;
     }
-    ang = acos_f(dot);
-    vec3_rotate_axis(d, b, c, ang);
-    if (dot_00131060(a, d) < 0.9995f)
-        ang = -ang;
-    out[0] = c[0]; out[1] = c[1]; out[2] = c[2]; out[3] = ang;
+    angle = acos_f(cosine);
+    vec3_rotate_axis(rotated, to_unit, axis, angle);
+    if (dot_00131060(from_unit, rotated) < 0.9995f)
+        angle = -angle;
+    out[0] = axis[0]; out[1] = axis[1]; out[2] = axis[2]; out[3] = angle;
 }
