@@ -22,7 +22,10 @@ void _func_00086B70(int param_1){
  func_00131990(&D_001D29C7);func_000688D0();D_002FDDD8=0;D_002FDDDC=0;
 }
 
-void func_00086C60(int *param_1, int param_2)
+// Builds the particle block that an effect spawns: allocates it into *block, fills its position,
+// velocity, colour and size tables with randomised values (func_00131760 gives 0..1), then
+// sets up the emitter's render state with the constants below.
+void func_00086C60(int *block, int param_2)
 {
   int mesh_alloc(...);
   float func_00131760(void);
@@ -43,62 +46,62 @@ void func_00086C60(int *param_1, int param_2)
   int func_0011CF30(...);
   int func_0011CFC0(...);
   int func_0011CF90(...);
-  int *puVar1;
-  int *puVar2;
-  int iVar3;
-  uint uVar4;
-  double lVar5;
-  iVar3 = mesh_alloc(0x23, 10, 5, 5, 1);
-  *param_1 = iVar3;
-  uVar4 = 0;
+  int *dst;
+  int *src;
+  int alloc;
+  uint off;
+  double t;
+  alloc = mesh_alloc(0x23, 10, 5, 5, 1);
+  *block = alloc;
+  off = 0;
   do
   {
-    *((float *) (uVar4 + (*((int *) ((*param_1) + 4))))) = (func_00131760() - D_001D27EC) * D_001D541C;
-    *((float *) (((*((int *) ((*param_1) + 4))) + 4) + uVar4)) = (func_00131760() - D_001D27EC) * D_001D27FC;
-    lVar5 = (double) func_00131760();
-    uVar4 = uVar4 + 0xc;
-    *((float *) (((*((int *) ((*param_1) + 4))) + (-4)) + uVar4)) = (float) ((lVar5 - ((double) D_001D27EC)) * ((double) D_001D541C));
+    *((float *) (off + (*((int *) ((*block) + 4))))) = (func_00131760() - D_001D27EC) * D_001D541C;
+    *((float *) (((*((int *) ((*block) + 4))) + 4) + off)) = (func_00131760() - D_001D27EC) * D_001D27FC;
+    t = (double) func_00131760();
+    off = off + 0xc;
+    *((float *) (((*((int *) ((*block) + 4))) + (-4)) + off)) = (float) ((t - ((double) D_001D27EC)) * ((double) D_001D541C));
   }
-  while (uVar4 < 0x1a4);
-  uVar4 = 0;
+  while (off < 0x1a4);
+  off = 0;
   do
   {
     func_00131760();
-    lVar5 = (double) func_00131760();
-    *((float *) (uVar4 + (*((int *) ((*param_1) + 0xc))))) = (float) ((lVar5 - ((double) D_001D27EC)) + (lVar5 - ((double) D_001D27EC)));
-    *((float *) (((*((int *) ((*param_1) + 0xc))) + 4) + uVar4)) = (func_00131760() + float_1_0) * D_001D27F4;
-    lVar5 = (double) func_00131760();
-    uVar4 = uVar4 + 0xc;
-    *((float *) (((*((int *) ((*param_1) + 0xc))) + (-4)) + uVar4)) = (float) ((lVar5 - ((double) D_001D27EC)) + (lVar5 - ((double) D_001D27EC)));
+    t = (double) func_00131760();
+    *((float *) (off + (*((int *) ((*block) + 0xc))))) = (float) ((t - ((double) D_001D27EC)) + (t - ((double) D_001D27EC)));
+    *((float *) (((*((int *) ((*block) + 0xc))) + 4) + off)) = (func_00131760() + float_1_0) * D_001D27F4;
+    t = (double) func_00131760();
+    off = off + 0xc;
+    *((float *) (((*((int *) ((*block) + 0xc))) + (-4)) + off)) = (float) ((t - ((double) D_001D27EC)) + (t - ((double) D_001D27EC)));
   }
-  while (uVar4 < 0x78);
-  uVar4 = 0;
+  while (off < 0x78);
+  off = 0;
   do
   {
-    lVar5 = (double) func_00131760();
-    *((float *) (uVar4 + (*((int *) ((*param_1) + 0x14))))) = (float) ((lVar5 * ((double) D_001D2C00)) + ((double) D_001D29D8));
-    *((int *) (((*((int *) ((*param_1) + 0x14))) + uVar4) + 4)) = *((int *) ((*((int *) ((*param_1) + 0x14))) + uVar4));
-    *((int *) (((*((int *) ((*param_1) + 0x14))) + uVar4) + 8)) = *((int *) ((*((int *) ((*param_1) + 0x14))) + uVar4));
-    lVar5 = (double) func_00131760();
-    uVar4 = uVar4 + 0x10;
-    *((float *) (((*((int *) ((*param_1) + 0x14))) + (-4)) + uVar4)) = (float) ((lVar5 * ((double) D_001D2C00)) + ((double) D_001D29D8));
+    t = (double) func_00131760();
+    *((float *) (off + (*((int *) ((*block) + 0x14))))) = (float) ((t * ((double) D_001D2C00)) + ((double) D_001D29D8));
+    *((int *) (((*((int *) ((*block) + 0x14))) + off) + 4)) = *((int *) ((*((int *) ((*block) + 0x14))) + off));
+    *((int *) (((*((int *) ((*block) + 0x14))) + off) + 8)) = *((int *) ((*((int *) ((*block) + 0x14))) + off));
+    t = (double) func_00131760();
+    off = off + 0x10;
+    *((float *) (((*((int *) ((*block) + 0x14))) + (-4)) + off)) = (float) ((t * ((double) D_001D2C00)) + ((double) D_001D29D8));
   }
-  while (uVar4 < 0x50);
-  uVar4 = 0;
+  while (off < 0x50);
+  off = 0;
   do
   {
-    lVar5 = (double) func_00131760();
-    *((float *) (((*((int *) ((*param_1) + 0x1c))) + 4) + uVar4)) = (float) ((lVar5 * ((double) D_001D2B60)) + ((double) D_001D4270));
-    puVar2 = (int *) (((*((int *) ((*param_1) + 0x1c))) + 4) + uVar4);
-    puVar1 = (int *) ((*((int *) ((*param_1) + 0x1c))) + uVar4);
-    uVar4 = uVar4 + 8;
-    *puVar1 = *puVar2;
+    t = (double) func_00131760();
+    *((float *) (((*((int *) ((*block) + 0x1c))) + 4) + off)) = (float) ((t * ((double) D_001D2B60)) + ((double) D_001D4270));
+    dst = (int *) (((*((int *) ((*block) + 0x1c))) + 4) + off);
+    src = (int *) ((*((int *) ((*block) + 0x1c))) + off);
+    off = off + 8;
+    *src = *dst;
   }
-  while (uVar4 < 0x28);
-  *(*((int **) ((*param_1) + 0x24))) = 0;
-  *((int *) ((*((int *) ((*param_1) + 0x24))) + 4)) = 0;
-  *((int *) ((*((int *) ((*param_1) + 0x24))) + 8)) = 0x3f800000;
-  *((int *) ((*((int *) ((*param_1) + 0x24))) + 0xc)) = 0x3f800000;
+  while (off < 0x28);
+  *(*((int **) ((*block) + 0x24))) = 0;
+  *((int *) ((*((int *) ((*block) + 0x24))) + 4)) = 0;
+  *((int *) ((*((int *) ((*block) + 0x24))) + 8)) = 0x3f800000;
+  *((int *) ((*((int *) ((*block) + 0x24))) + 0xc)) = 0x3f800000;
   func_0011CDF0(param_2);
   func_0011CE20(param_2, ((((((((0 & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu);
   func_0011CE10(param_2, 0);
