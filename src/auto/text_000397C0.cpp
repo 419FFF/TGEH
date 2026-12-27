@@ -23,7 +23,10 @@ extern char D_001D44F8;
 extern int g_player;
 extern int D_003080B0;
 #pragma optimize("y", on)
-void __cdecl player_land_in_liquid(int a, int *p)
+/* Player has landed in slime, lava or acid. Plays the splash sound for the liquid, then either
+   runs the landing animation and ripple (state 0x4d when done) or, while the player is on a
+   ledge or at the surface, waits in state 2. */
+void __cdecl player_land_in_liquid(int player, int *state)
 {
     extern int _D_00313B54;
     extern char _D_001D44C4, _D_001D44B4, _D_001D44A4, _D_001D4490;
@@ -36,39 +39,43 @@ void __cdecl player_land_in_liquid(int a, int *p)
     extern void __cdecl _func_000120B0(int, int, int, int);
     extern void __cdecl _func_0002D030(int);
     extern void __cdecl _func_0008BDC0(int, int);
-    int *q;
+    int *frames;
+
+    /* Splash sound: slime when the level is 5, acid when the state's flag at +0x410 is set,
+       lava otherwise. */
     if (_D_00313B54 == 5)
         sound_play(sound_find(g_player, &_D_001D44C4), 0);
-    else if (*((char *)p + 0x410))
+    else if (*((char *)state + 0x410))
         sound_play(sound_find(g_player, &_D_001D44B4), 0);
     else
         sound_play(sound_find(g_player, &_D_001D44A4), 0);
+
     if (_func_000B5650(0xc)) {
-        q = (int *)object_get_property(a, &_D_001D4490, 0);
-        anim_play(a + 100, 1, q[0], q[1], q[2], 0x3e4ccccd);
+        frames = (int *)object_get_property(player, &_D_001D4490, 0);
+        anim_play(player + 100, 1, frames[0], frames[1], frames[2], 0x3e4ccccd);
         _func_000A4010(_D_0031151C - 1);
-        p[0] = 0x4d;
+        state[0] = 0x4d;
         return;
     }
     if (_D_00313B54 == 5 && _D_0031151C > 3) {
-        if (!_func_00011D20(a)) {
+        if (!_func_00011D20(player)) {
             if ((_D_00311512 & 2) == 0)
                 _func_000A4010(_D_0031151C - 3);
             _func_000ECB20(0, 0x42700000, 0x3e4ccccd);
-            _func_000120B0(a + 0x150, 0x3f800000, 1, 1);
+            _func_000120B0(player + 0x150, 0x3f800000, 1, 1);
         }
-        p[0] = 2;
+        state[0] = 2;
     } else {
-        q = (int *)object_get_property(a, &_D_001D4490, 0);
-        anim_play(a + 100, 1, q[0], q[1], q[2], 0x3e4ccccd);
-        if (_D_00313B54 == 5 || *((char *)p + 0x410) != 0)
-            _func_0008BDC0(1, p[0x105]);
+        frames = (int *)object_get_property(player, &_D_001D4490, 0);
+        anim_play(player + 100, 1, frames[0], frames[1], frames[2], 0x3e4ccccd);
+        if (_D_00313B54 == 5 || *((char *)state + 0x410) != 0)
+            _func_0008BDC0(1, state[0x105]);
         else
-            _func_0008BDC0(0, p[0x105]);
+            _func_0008BDC0(0, state[0x105]);
         _func_000A4010(0);
-        p[0] = 0x4d;
+        state[0] = 0x4d;
     }
-    _func_0002D030(a);
+    _func_0002D030(player);
 }
 
 extern "C" char func_000B5650(int);
