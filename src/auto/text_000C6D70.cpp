@@ -316,7 +316,10 @@ void _func_000C76E0(void)
 }
 
 #pragma optimize("y", on)
-void draw_arc_strip(float *param_1, float *param_2, float param_3, float param_4, int param_5, float param_6, float param_7, undefined4 param_8)
+// Draws a curved band of quads between two points: `segments` slices swept from
+// angle_start to angle_end around the axis from->to, each slice's quad radius
+// r_from at `from` and r_to at `to`, all drawn with the given color.
+void draw_arc_strip(float *from, float *to, float r_from, float r_to, int segments, float angle_start, float angle_end, undefined4 color)
 {
   float func_0012E7B0(float *, float *);
   void func_0012EE00(StageVec *, StageVec *, StageVec *);
@@ -331,18 +334,19 @@ void draw_arc_strip(float *param_1, float *param_2, float param_3, float param_4
   extern float D_003160A0, D_003160A4;
   extern StageVec D_00332738;
   int i;
-  float len;
-  StageVec n[2];
-  StageVec &n0 = n[0], &n1 = n[1], &up = n[0];
+  float length;
+  StageVec normals[2];
+  StageVec &n0 = normals[0], &n1 = normals[1], &up = normals[0];
   StageVec dir;
-  StageVec sq[1];
-  StageVec &side = sq[0];
-  len = func_0012E7B0(param_1, param_2);
+  StageVec sides[1];
+  StageVec &side = sides[0];
+
+  length = func_0012E7B0(from, to);
   {
-  up.x = param_1[0] - param_2[0];
-  float dy = param_1[1] - param_2[1];
+  up.x = from[0] - to[0];
+  float dy = from[1] - to[1];
   up.y = dy;
-  up.z = param_1[2] - param_2[2];
+  up.z = from[2] - to[2];
   dir.x = up.x;
   dir.z = up.z;
   dir.y = dy;
@@ -357,10 +361,10 @@ void draw_arc_strip(float *param_1, float *param_2, float param_3, float param_4
   func_0012EA60(&side);
   func_001378E0(3, 7);
   {
-    for (i = 0; i < param_5; i++) {
+    for (i = 0; i < segments; i++) {
       float a[2];
-      a[0] = (float)i * (param_7 - param_6) / (float)param_5 + param_6;
-      a[1] = (float)(i + 1) * (param_7 - param_6) / (float)param_5 + param_6;
+      a[0] = (float)i * (angle_end - angle_start) / (float)segments + angle_start;
+      a[1] = (float)(i + 1) * (angle_end - angle_start) / (float)segments + angle_start;
       float cs[2], sn[2];
       float &c0 = cs[0], &c1 = cs[1], &s0 = sn[0], &s1 = sn[1];
       s0 = func_00131230(a[0]);
@@ -376,46 +380,46 @@ void draw_arc_strip(float *param_1, float *param_2, float param_3, float param_4
       n1.y = dir.y * c1 + side.y * s1;
       n1.z = dir.z * c1 + side.z * s1;
       func_0012EA60(&n1);
-      quad[0].x = n0.x * param_4 + param_2[0];
-      quad[0].y = n0.y * param_4 + param_2[1];
-      quad[0].z = n0.z * param_4 + param_2[2];
-      quad[1].x = n0.x * param_3 + param_1[0];
-      quad[1].y = n0.y * param_3 + param_1[1];
-      quad[1].z = n0.z * param_3 + param_1[2];
-      quad[2].x = n1.x * param_4 + param_2[0];
-      quad[2].y = n1.y * param_4 + param_2[1];
-      quad[2].z = n1.z * param_4 + param_2[2];
-      quad[3].x = n1.x * param_3 + param_1[0];
-      quad[3].y = n1.y * param_3 + param_1[1];
-      quad[3].z = n1.z * param_3 + param_1[2];
+      quad[0].x = n0.x * r_to + to[0];
+      quad[0].y = n0.y * r_to + to[1];
+      quad[0].z = n0.z * r_to + to[2];
+      quad[1].x = n0.x * r_from + from[0];
+      quad[1].y = n0.y * r_from + from[1];
+      quad[1].z = n0.z * r_from + from[2];
+      quad[2].x = n1.x * r_to + to[0];
+      quad[2].y = n1.y * r_to + to[1];
+      quad[2].z = n1.z * r_to + to[2];
+      quad[3].x = n1.x * r_from + from[0];
+      quad[3].y = n1.y * r_from + from[1];
+      quad[3].z = n1.z * r_from + from[2];
       float t[2];
-      t[0] = (float)i / (float)param_5;
-      t[1] = (float)(i + 1) / (float)param_5;
+      t[0] = (float)i / (float)segments;
+      t[1] = (float)(i + 1) / (float)segments;
       func_00137A20();
       D_00332738 = quad[0];
-      func_00137A70(param_8);
+      func_00137A70(color);
       float u0 = t[0] * 0.2f;
-      func_00137A90(u0 + D_003160A0, len * 0.004f + D_003160A4);
+      func_00137A90(u0 + D_003160A0, length * 0.004f + D_003160A4);
       func_00137A20();
       D_00332738 = quad[1];
-      func_00137A70(param_8);
+      func_00137A70(color);
       func_00137A90(u0 + D_003160A0, D_003160A4);
       func_00137A20();
       D_00332738 = quad[2];
-      func_00137A70(param_8);
+      func_00137A70(color);
       float u1 = t[1] * 0.2f;
-      func_00137A90(u1 + D_003160A0, len * 0.004f + D_003160A4);
+      func_00137A90(u1 + D_003160A0, length * 0.004f + D_003160A4);
       func_00137A20();
       D_00332738 = quad[2];
-      func_00137A70(param_8);
-      func_00137A90(u1 + D_003160A0, len * 0.004f + D_003160A4);
+      func_00137A70(color);
+      func_00137A90(u1 + D_003160A0, length * 0.004f + D_003160A4);
       func_00137A20();
       D_00332738 = quad[1];
-      func_00137A70(param_8);
+      func_00137A70(color);
       func_00137A90(u0 + D_003160A0, D_003160A4);
       func_00137A20();
       D_00332738 = quad[3];
-      func_00137A70(param_8);
+      func_00137A70(color);
       func_00137A90(u1 + D_003160A0, D_003160A4);
     }
   }
