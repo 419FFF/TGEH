@@ -371,20 +371,23 @@ void __stdcall _func_0014BB30(int, int);
 void _func_00088F10(int);
 void _func_0011E4A0(int, int, unsigned, unsigned, float*, float*, int, unsigned);
 void _func_00136360(void);
-static __declspec(noinline) char _func_0013B570(int s, int surface, unsigned int w, unsigned int h, int (*cb)(void))
+/* Sets up the 2D render state (texture, blend and stage states, viewport) and draws a
+   width x height textured quad, then runs the draw callback. Returns 1 if the callback
+   returns true, else 0. */
+static __declspec(noinline) char _func_0013B570(int texture, int surface, unsigned int width, unsigned int height, int (*drawCallback)(void))
 {
     float rect[4];
-    float uv0[2];
-    float uv1[2];
+    float uvMin[2];
+    float uvMax[2];
     rect[0] = 0; rect[1] = 0; rect[2] = 0; rect[3] = 0;
-    uv0[0] = 0; uv0[1] = 0;
-    uv1[0] = (float)w;
-    uv1[1] = (float)h;
+    uvMin[0] = 0; uvMin[1] = 0;
+    uvMax[0] = (float)width;
+    uvMax[1] = (float)height;
     _func_001360A0(rect, 0);
     camera_set_viewport(0xbf800000, 0x3f800000, 0xbf800000, 0x3f800000);
     _func_001383B0();
     if (_func_00157EC0() == 0) _func_0014AF70();
-    if (_D_00332380 != s) { _func_0014BB30(0, s); _D_00332380 = s; }
+    if (_D_00332380 != texture) { _func_0014BB30(0, texture); _D_00332380 = texture; }
     if (_D_00332458 != 3) { _D_00159EE8 |= 1; _D_00159EF0 = 3; _D_00332458 = 3; }
     if (_D_0033245C != 3) { _D_00159EE8 |= 1; _D_00159EF4 = 3; _D_0033245C = 3; }
     if (_D_00332490 != 2) { _D_00159EE8 |= 0x800; _D_00159F28 = 2; _D_00332490 = 2; }
@@ -403,9 +406,9 @@ static __declspec(noinline) char _func_0013B570(int s, int surface, unsigned int
     func_00088F10(0x3b, 0);
     func_00088F10(0x3c, 0);
     func_00088F10(0x93, 0);
-    _func_0011E4A0(0, 0, 0x44200000, 0x43f00000, uv0, uv1, 0, 0x3f800000);
+    _func_0011E4A0(0, 0, 0x44200000, 0x43f00000, uvMin, uvMax, 0, 0x3f800000);
     func_00088F10(0xa0, 0);
-    if (cb && ((bool (*)(void))cb)()) { _func_00136360(); return 1; }
+    if (drawCallback && ((bool (*)(void))drawCallback)()) { _func_00136360(); return 1; }
     _func_00136360();
     return 0;
 }
