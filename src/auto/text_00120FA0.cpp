@@ -441,7 +441,7 @@ unsigned char func_00121E60(short*out,float*a,float*b,float scale){extern float 
  }
  return 1;}
 
-void func_00121F20(short *p,int list){extern int D_0032B710[],D_0032F750;unsigned int n,count,j,k;D_0032B710[0]=list;n=0;count=1;for(j=0;j<count;j++){short *d=(short*)D_0032B710[j];for(k=0;k<0x1a;k+=2){if(p[k]>d[k])break;if(p[k+1]>d[k+1]){k++;break;}}if(k==0x1a){if(*(char*)((char*)d+0x34))D_0032B710[n++]=(int)d;else{D_0032B710[count++]=*(int*)((char*)d+0x38);D_0032B710[count++]=*(int*)((char*)d+0x38)+0x40;}}}D_0032F750=n;}
+void func_00121F20(short *p,int list){extern int D_0032B710[],g_hit_strip_count;unsigned int n,count,j,k;D_0032B710[0]=list;n=0;count=1;for(j=0;j<count;j++){short *d=(short*)D_0032B710[j];for(k=0;k<0x1a;k+=2){if(p[k]>d[k])break;if(p[k+1]>d[k+1]){k++;break;}}if(k==0x1a){if(*(char*)((char*)d+0x34))D_0032B710[n++]=(int)d;else{D_0032B710[count++]=*(int*)((char*)d+0x38);D_0032B710[count++]=*(int*)((char*)d+0x38)+0x40;}}}g_hit_strip_count=n;}
 
 // Sweeps the segment from_pos -> to_pos through a collision tree: visits the nodes the segment's
 // box touches and tests each strip's triangles against it. In one mode a hit is reported through
@@ -457,7 +457,7 @@ unsigned char collide_segment_tree(int from_pos, int to_pos, int tree, float *hi
     struct Triangle { float corners[3][4]; int unk30[3]; unsigned int flag; };
     struct Strip { unsigned char count, packed; unsigned short indices[1]; };
     struct Node { short bounds[26]; int leaf; Strip *strip; int extra; };
-    int vec3_world_to_local(...); extern unsigned int D_0032F750; char _func_00121E60(...); int _func_00121F20(...);
+    int vec3_world_to_local(...); extern unsigned int g_hit_strip_count; char _func_00121E60(...); int _func_00121F20(...);
     extern int D_0032B710[]; int _func_0012B1F0(...); extern char D_0032F720, D_0032F730; char _func_00110A80(...);
     extern int D_0032F74C;
     unsigned char hit = 0;
@@ -467,16 +467,16 @@ unsigned char collide_segment_tree(int from_pos, int to_pos, int tree, float *hi
 
     vec3_world_to_local(&start, from_pos, ctx);
     vec3_world_to_local(&end, to_pos, ctx);
-    D_0032F750 = 0;
+    g_hit_strip_count = 0;
     if (_func_00121E60(bounds, &start, &end, *(int *)(tree + 0x10))) {
         _func_00121F20(bounds, *(int *)(tree + 4));
     }
-    if (D_0032F750 != 0) {
+    if (g_hit_strip_count != 0) {
         Vec *verts = *(Vec **)(tree + 0xc);
         hit_pos[0] = end.x;
         hit_pos[1] = end.y;
         hit_pos[2] = end.z;
-        for (unsigned int i = 0; i < D_0032F750; i++) {
+        for (unsigned int i = 0; i < g_hit_strip_count; i++) {
             Node *node = (Node *)D_0032B710[i];
             Strip *strip = node->strip;
             unsigned short *indices;
@@ -531,7 +531,7 @@ unsigned char _func_001222C0(int param_1, int param_2, int param_3, int param_4)
     struct Vec { float x, y, z; };
     struct Strip { unsigned char count, packed; unsigned short indices[1]; };
     struct __declspec(align(16)) Matrix { float m[4][4]; };
-    int _func_0012F4C0(...); extern unsigned int D_0032F750; char _func_00121DB0(...); int _func_00121F20(...);
+    int _func_0012F4C0(...); extern unsigned int g_hit_strip_count; char _func_00121DB0(...); int _func_00121F20(...);
     extern int D_0032B710[]; int _func_0012B1F0(...); extern char D_0032F730; char triangle_intersects_box(...);
     unsigned char hit = 0;
     Matrix matrix;
@@ -539,13 +539,13 @@ unsigned char _func_001222C0(int param_1, int param_2, int param_3, int param_4)
     unsigned short unpacked[128];
 
     _func_0012F4C0(&matrix, param_1, param_4);
-    D_0032F750 = 0;
+    g_hit_strip_count = 0;
     if (_func_00121DB0(bounds, param_3, &matrix, *(int *)(param_2 + 0x10))) {
         _func_00121F20(bounds, *(int *)(param_2 + 4));
     }
-    if (D_0032F750 != 0) {
+    if (g_hit_strip_count != 0) {
         Vec *verts = *(Vec **)(param_2 + 0xc);
-        for (unsigned int i = 0; i < D_0032F750; i++) {
+        for (unsigned int i = 0; i < g_hit_strip_count; i++) {
             Strip *strip = *(Strip **)(D_0032B710[i] + 0x38);
             unsigned short *indices;
             unsigned int count = strip->count;
@@ -600,7 +600,7 @@ unsigned char _func_001224D0(int xform, float *box, int mesh, int other_xform)
     struct Vec { float x, y, z; };
     struct Strip { unsigned char count, packed; unsigned short indices[1]; };
     struct __declspec(align(16)) Matrix { float m[4][4]; };
-    int _func_0012F4C0(...); extern unsigned int D_0032F750; char _func_00121B50(...); int _func_00121F20(...);
+    int _func_0012F4C0(...); extern unsigned int g_hit_strip_count; char _func_00121B50(...); int _func_00121F20(...);
     extern int D_0032B710[]; int _func_0012B1F0(...); extern char D_0032F730; char _func_001118C0(...);
     unsigned char hit = 0;
     Matrix matrix;
@@ -613,13 +613,13 @@ unsigned char _func_001224D0(int xform, float *box, int mesh, int other_xform)
     _func_00122470((char *)&copy_b, (char *)other_xform);
     _func_00122470((char *)&copy_a, (char *)xform);
     _func_0012F4C0(&matrix, &copy_a, &copy_b);
-    D_0032F750 = 0;
+    g_hit_strip_count = 0;
     if (_func_00121B50(bounds, corners, &matrix, *(int *)(mesh + 0x10))) {
         _func_00121F20(bounds, *(int *)(mesh + 4));
     }
-    if (D_0032F750 != 0) {
+    if (g_hit_strip_count != 0) {
         Vec *verts = *(Vec **)(mesh + 0xc);
-        for (unsigned int i = 0; i < D_0032F750; i++) {
+        for (unsigned int i = 0; i < g_hit_strip_count; i++) {
             Strip *strip = *(Strip **)(D_0032B710[i] + 0x38);
             unsigned short *indices;
             unsigned int count = strip->count;
