@@ -52,7 +52,7 @@ static inline void copy_node_matrix(int *obj, char *name)
     func_001105E0(obj[0x2c / 4], t, 1);
 }
 
-/* the goat minigame's state, set up by func_000BCDB0 */
+/* the goat minigame's state, set up by goat_game_init */
 struct GoatVec3 { float x, y, z; };
 struct GoatObject { char pad00[0x2c]; int node; };
 struct Goat {
@@ -212,7 +212,7 @@ void func_000BCBB0(void)
 }
 
 #pragma optimize("y", on)
-void func_000BCDB0(void)
+void goat_game_init(void)
 {
     static GoatGame D_00314BB0;
     int saved;

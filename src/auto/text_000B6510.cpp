@@ -32,7 +32,7 @@ int func_000C0A50(...); int func_000C1730(...); int func_000C1720(...); int func
 int func_000BFCD0(...); int func_000C1390(...); int func_000BF2B0(...);
 int func_000DB0C0(...); int func_000DC430(...); int func_000DC4E0(...); int func_000DA800(...);
 int func_000DB0B0(...);
-int func_000BDCF0(...); int func_000BDCA0(...); int func_000BD9D0(...); int func_000BCDB0(...);
+int func_000BDCF0(...); int func_000BDCA0(...); int func_000BD9D0(...); int goat_game_init(...);
 int func_000BDD90(...);
 int func_000E8350(...); int func_000E8320(...); int func_000E8AB0(...); int func_000E87E0(...);
 int func_000E7120(...);
