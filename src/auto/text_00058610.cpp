@@ -211,6 +211,10 @@ static __forceinline void CurvePerpRight(CurveVec2 *out, CurveVec2 *in) { out->x
 static __forceinline void CurvePerpLeft(CurveVec2 *out, CurveVec2 *in) { out->x = -in->y; out->y = in->x; }
 static __forceinline void CurveNegate(CurveVec2 *out, CurveVec2 *in) { out->x = -in->x; out->y = -in->y; }
 
+/* Sets up one segment of a rounded curve (its ends at x0,y0 and x1,y1 with
+   radius r): picks the side and the tangent points from the two neighbouring
+   segments in p, stores them in the segment and works out its length terms.
+   Returns 0 on success, 1 or 2 when the segment can't be laid out. */
 int _func_00058C80(int param_1, float *p)
 {
   struct S {
