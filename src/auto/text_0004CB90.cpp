@@ -26,61 +26,68 @@ void func_0004CBF0(int param_1)
   *(int *)(param_1 + 0x110) = 2;
 }
 
-void func_0004CC00(int p)
+/*
+ * Bobs an object up and down on the spot around its home position (the spot it had when the bob was set
+ * up). state 2 records the home position and starts a new bob; 0 sinks the offset until it bottoms out and
+ * then starts rising; 1 raises the offset and moves the object's matrix by it, and when it peaks picks a
+ * new height and sinks again.
+ */
+void func_0004CC00(int object)
 {
     extern float _func_0009A8A0(void);
     extern void _func_001100A0(int, void *);
     extern void _func_0012F120(void *);
     extern void _func_001105E0(int, void *, int);
-    float *obj;
-    __declspec(align(16)) float m[16];
-    float *f = (float *)(p + 0x110);
+    struct Bob { int state; float offset; float home[3]; };
+    float *world;
+    __declspec(align(16)) float matrix[16];
+    struct Bob *bob = (struct Bob *)(object + 0x110);
 
-    if (*(int *)f == 2) {
-        *(int *)f = 0;
-        f[1] = _func_0009A8A0() * 2.0f;
-        _func_001100A0(*(int *)(p + 0x2c), &obj);
-        f[2] = obj[12];
-        f[3] = obj[13];
-        f[4] = obj[14];
-        _func_0012F120(m);
-        m[0] = 1.0f;
-        m[5] = 0.0f;
-        m[10] = 1.0f;
-        m[12] = f[2];
-        m[13] = f[3];
-        m[14] = f[4];
-        _func_001105E0(*(int *)(p + 0x2c), m, 0);
+    if (bob->state == 2) {
+        bob->state = 0;
+        bob->offset = _func_0009A8A0() * 2.0f;
+        _func_001100A0(*(int *)(object + 0x2c), &world);
+        bob->home[0] = world[12];
+        bob->home[1] = world[13];
+        bob->home[2] = world[14];
+        _func_0012F120(matrix);
+        matrix[0] = 1.0f;
+        matrix[5] = 0.0f;
+        matrix[10] = 1.0f;
+        matrix[12] = bob->home[0];
+        matrix[13] = bob->home[1];
+        matrix[14] = bob->home[2];
+        _func_001105E0(*(int *)(object + 0x2c), matrix, 0);
     }
-    switch (*(int *)f) {
+    switch (bob->state) {
     case 0:
-        f[1] -= 0.01f;
-        if (f[1] < 0.0f) {
-            *(int *)f = 1;
-            f[1] = 0.0f;
+        bob->offset -= 0.01f;
+        if (bob->offset < 0.0f) {
+            bob->state = 1;
+            bob->offset = 0.0f;
         }
         break;
     case 1:
-        f[1] += 0.01f;
-        _func_0012F120(m);
-        m[0] = 1.0f;
-        m[5] = f[1];
-        m[10] = 1.0f;
-        m[12] = f[2];
-        m[13] = f[3];
-        m[14] = f[4];
-        _func_001105E0(*(int *)(p + 0x2c), m, 0);
-        if (f[1] > 1.0f) {
-            *(int *)f = 0;
-            f[1] = _func_0009A8A0() + 1.0f;
-            _func_0012F120(m);
-            m[0] = 1.0f;
-            m[5] = 0.0f;
-            m[10] = 1.0f;
-            m[12] = f[2];
-            m[13] = f[3];
-            m[14] = f[4];
-            _func_001105E0(*(int *)(p + 0x2c), m, 0);
+        bob->offset += 0.01f;
+        _func_0012F120(matrix);
+        matrix[0] = 1.0f;
+        matrix[5] = bob->offset;
+        matrix[10] = 1.0f;
+        matrix[12] = bob->home[0];
+        matrix[13] = bob->home[1];
+        matrix[14] = bob->home[2];
+        _func_001105E0(*(int *)(object + 0x2c), matrix, 0);
+        if (bob->offset > 1.0f) {
+            bob->state = 0;
+            bob->offset = _func_0009A8A0() + 1.0f;
+            _func_0012F120(matrix);
+            matrix[0] = 1.0f;
+            matrix[5] = 0.0f;
+            matrix[10] = 1.0f;
+            matrix[12] = bob->home[0];
+            matrix[13] = bob->home[1];
+            matrix[14] = bob->home[2];
+            _func_001105E0(*(int *)(object + 0x2c), matrix, 0);
         }
         break;
     }
