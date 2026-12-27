@@ -43,7 +43,10 @@ static __forceinline void limit_stick(Anim122 *p, int x, int y)
   }
 }
 
-void func_00122D70(Anim122 *p)
+/* Updates an analog input block: copies the previous channel values, runs playback or live
+   input, applies the dead zone and the per-channel limits, records changed values while the
+   recorder flag is set, and fires any trigger whose time has run out. */
+void func_00122D70(Anim122 *anim)
 {
   extern Chan122 g_prev_chans[];
   extern float float_0_0;
@@ -54,34 +57,34 @@ void func_00122D70(Anim122 *p)
   float func_00122AF0(float, float);
   char *func_00116E50(char *, unsigned int, int, int);
   void func_0013D070(Anim122 *, unsigned int);
-  float len;
-  float r;
-  float s;
-  float tmp[32];
+  float mag_sq;
+  float mag;
+  float scale;
+  float changed[32];
   unsigned int i;
   unsigned int n;
-  unsigned int mask;
-  Trig122 *t;
-  memcpy(g_prev_chans, p->chans, p->count * (sizeof(Chan122)));
-  for (i = 0; i < p->count; i++)
+  unsigned int bits;
+  memcpy(g_prev_chans, anim->chans, anim->count * (sizeof(Chan122)));
+  for (i = 0; i < anim->count; i++)
   {
-    p->chans[i].value = 0.0f;
-    p->chans[i].over = 0;
-    p->chans[i].hit = 0;
+    anim->chans[i].value = 0.0f;
+    anim->chans[i].over = 0;
+    anim->chans[i].hit = 0;
   }
 
-  if (p->flags & 2)
+  if (anim->flags & 2)
   {
-    if (p->pos < p->cap)
+    /* Playback: read a bit mask, then the value of each channel whose bit is set. */
+    if (anim->pos < anim->cap)
     {
-      mask = *((unsigned int *) (p->buf + p->pos));
-      p->pos += 4;
-      for (i = 0; i < p->count; i++)
+      bits = *((unsigned int *) (anim->buf + anim->pos));
+      anim->pos += 4;
+      for (i = 0; i < anim->count; i++)
       {
-        if (mask & (1 << i))
+        if (bits & (1 << i))
         {
-          *((int *) (&p->chans[i].value)) = *((int *) (p->buf + p->pos));
-          p->pos += 4;
+          *((int *) (&anim->chans[i].value)) = *((int *) (anim->buf + anim->pos));
+          anim->pos += 4;
         }
       }
 
@@ -89,95 +92,99 @@ void func_00122D70(Anim122 *p)
   }
   else
   {
-    func_0013CDE0(p);
-    if (p->mode == 0)
+    func_0013CDE0(anim);
+    if (anim->mode == 0)
     {
-      len = (p->chans[0].value * p->chans[0].value) + (p->chans[1].value * p->chans[1].value);
-      if (len > 0.0f)
+      /* Both sticks: dead zone on each pair of axes, then the other channels one by one. */
+      mag_sq = (anim->chans[0].value * anim->chans[0].value) + (anim->chans[1].value * anim->chans[1].value);
+      if (mag_sq > 0.0f)
       {
-        r = func_00131220(len);
-        s = func_00122AF0(r, *(float *)&p->chans[0].target) / r;
-        p->chans[0].value = s * p->chans[0].value;
-        p->chans[1].value = s * p->chans[1].value;
+        mag = func_00131220(mag_sq);
+        scale = func_00122AF0(mag, *(float *)&anim->chans[0].target) / mag;
+        anim->chans[0].value = scale * anim->chans[0].value;
+        anim->chans[1].value = scale * anim->chans[1].value;
       }
-      len = (p->chans[2].value * p->chans[2].value) + (p->chans[3].value * p->chans[3].value);
-      if (len > 0.0f)
+      mag_sq = (anim->chans[2].value * anim->chans[2].value) + (anim->chans[3].value * anim->chans[3].value);
+      if (mag_sq > 0.0f)
       {
-        r = func_00131220(len);
-        s = func_00122AF0(r, *((float *) (&p->chans[2].target))) / r;
-        p->chans[2].value = s * p->chans[2].value;
-        p->chans[3].value = s * p->chans[3].value;
+        mag = func_00131220(mag_sq);
+        scale = func_00122AF0(mag, *((float *) (&anim->chans[2].target))) / mag;
+        anim->chans[2].value = scale * anim->chans[2].value;
+        anim->chans[3].value = scale * anim->chans[3].value;
       }
-      for (i = 0; i < p->count; i++)
+      for (i = 0; i < anim->count; i++)
       {
         if ((((i != 0) && (i != 1)) && (i != 2)) && (i != 3))
         {
-          p->chans[i].value = func_00122AF0(p->chans[i].value, *((float *) (&p->chans[i].target)));
+          anim->chans[i].value = func_00122AF0(anim->chans[i].value, *((float *) (&anim->chans[i].target)));
         }
       }
 
     }
     else
     {
-      for (i = 0; i < p->count; i++)
+      for (i = 0; i < anim->count; i++)
       {
-        p->chans[i].value = func_00122AF0(p->chans[i].value, *((float *) (&p->chans[i].target)));
+        anim->chans[i].value = func_00122AF0(anim->chans[i].value, *((float *) (&anim->chans[i].target)));
       }
 
     }
-    if (p->flags & 4)
+    if (anim->flags & 4)
     {
-      mask = 0;
+      /* Recording: store a mask of the non-zero channels, then their values. */
+      bits = 0;
       n = 0;
-      for (i = 0; i < p->count; i++)
+      for (i = 0; i < anim->count; i++)
       {
-        if (p->chans[i].value != 0.0f)
+        if (anim->chans[i].value != 0.0f)
         {
-          mask |= 1 << i;
-          tmp[n++] = p->chans[i].value;
+          bits |= 1 << i;
+          changed[n++] = anim->chans[i].value;
         }
       }
 
-      if (p->cap <= (p->pos + 0x100))
+      if (anim->cap <= (anim->pos + 0x100))
       {
-        p->buf = func_00116E50(p->buf, p->cap + 0x400, 1, 1);
-        p->cap += 0x400;
+        anim->buf = func_00116E50(anim->buf, anim->cap + 0x400, 1, 1);
+        anim->cap += 0x400;
       }
-      *((unsigned int *) (p->buf + p->pos)) = mask;
-      p->pos += 4;
-      memcpy(p->buf + p->pos, tmp, n * 4);
-      p->pos += n * 4;
+      *((unsigned int *) (anim->buf + anim->pos)) = bits;
+      anim->pos += 4;
+      memcpy(anim->buf + anim->pos, changed, n * 4);
+      anim->pos += n * 4;
     }
   }
-  for (i = 0; i < p->count; i++)
+  for (i = 0; i < anim->count; i++)
   {
-    if ((p->chans[i].value > p->chans[i].limit) && (g_prev_chans[i].value <= p->chans[i].limit))
+    /* A channel that moved past its limit this frame, or back past the negative limit,
+       counts as over; it is a hit if its hold timer had already run out. */
+    if ((anim->chans[i].value > anim->chans[i].limit) && (g_prev_chans[i].value <= anim->chans[i].limit))
     {
-      p->chans[i].over = 1;
-      if (p->chans[i].timer > g_time)
+      anim->chans[i].over = 1;
+      if (anim->chans[i].timer > g_time)
       {
-        p->chans[i].hit = 1;
+        anim->chans[i].hit = 1;
       }
-      p->chans[i].timer = g_hit_hold_time + g_time;
+      anim->chans[i].timer = g_hit_hold_time + g_time;
     }
-    float neg = -p->chans[i].limit;
-    if ((neg > p->chans[i].value) && (neg <= g_prev_chans[i].value))
+    float neg = -anim->chans[i].limit;
+    if ((neg > anim->chans[i].value) && (neg <= g_prev_chans[i].value))
     {
-      p->chans[i].over = -1;
-      if (p->chans[i].timer > g_time)
+      anim->chans[i].over = -1;
+      if (anim->chans[i].timer > g_time)
       {
-        p->chans[i].hit = 1;
+        anim->chans[i].hit = 1;
       }
-      p->chans[i].timer = g_hit_hold_time + g_time;
+      anim->chans[i].timer = g_hit_hold_time + g_time;
     }
   }
 
-  for (i = 0; i < p->ntrig; i++)
+  for (i = 0; i < anim->ntrig; i++)
   {
-    if ((((p->trigs[i].weight > 0.0f) && (!p->trigs[i].done)) && ((p->trigs[i].length + p->trigs[i].start) < g_time)) && (i < p->ntrig))
+    if ((((anim->trigs[i].weight > 0.0f) && (!anim->trigs[i].done)) && ((anim->trigs[i].length + anim->trigs[i].start) < g_time)) && (i < anim->ntrig))
     {
-      func_0013D070(p, i);
-      p->trigs[i].weight = 0.0f;
+      func_0013D070(anim, i);
+      anim->trigs[i].weight = 0.0f;
     }
   }
 
