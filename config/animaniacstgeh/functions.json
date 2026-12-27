@@ -562115,6 +562115,7 @@
   "D_0031FCEC": "g_waterMeshVisible",
   "D_0031FD68": "g_waterMeshes",
   "D_0031FDB4": "g_waterPipeSounds",
+  "D_0031FEF8": "path_points",
   "D_003252D4": "_tls_index",
   "func_00017A20": "enemy_ai_update",
   "func_00018EB0": "enemy_watch_update",
