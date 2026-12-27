@@ -101,6 +101,9 @@ static __forceinline bool AxisSeparatesOn(float x, float y, float z, float aMin,
 #define SEPARATES(T1, T2, T3, T4, a, b, c, d) \
     ((bool (*)(T1, T2, T3, T4))func_00110940)(*(T1*)&a, *(T2*)&b, *(T3*)&c, *(T4*)&d)
 
+// Separating-axis test between a fixed box (half extents, placed by box_pose) and a box
+// swept along its path. Returns false as soon as one axis separates them, true when they
+// overlap; on overlap it stores the contact result at box_pose + 20.
 bool func_001127A0(float* inverse, float* extents, float* pose)
 {
     extern float D_00326150, D_001D29F4;
