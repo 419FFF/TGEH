@@ -1597,7 +1597,10 @@ void func_000758F0(int param_1)
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-static __declspec(noinline) void func_00075A70(int limit = 0)
+// Draws the meter's ten coloured bars across the top of the screen (25 units
+// apart). Bars from index lit_bars on are drawn dimmer; the fade-in brightness
+// comes from the D_001D6114/D_001D37D0/D_001D386C constants.
+static __declspec(noinline) void func_00075A70(int lit_bars = 0)
 {
   void func_00070190(void);
   void func_00070200(float *, float *);
@@ -1607,56 +1610,56 @@ static __declspec(noinline) void func_00075A70(int limit = 0)
   extern float D_001D386C;
   extern float D_002FA404;
   extern float D_002FA508;
-  float s;
-  int y;
-  int i;
-  float r[4];
-  float c[4];
-  c[0] = 0.5f;
-  c[1] = 0.15f;
-  c[2] = 1.0f;
-  c[3] = 1.0f;
-  r[0] = 200.0f;
-  r[1] = 240.0f;
-  r[2] = 200.0f;
-  r[3] = 260.0f;
-  s = 1.0f;
+  float brightness;
+  int x;
+  int bar;
+  float rect[4];
+  float color[4];
+  color[0] = 0.5f;
+  color[1] = 0.15f;
+  color[2] = 1.0f;
+  color[3] = 1.0f;
+  rect[0] = 200.0f;
+  rect[1] = 240.0f;
+  rect[2] = 200.0f;
+  rect[3] = 260.0f;
+  brightness = 1.0f;
   func_00070190();
-  for (i = 0, y = 0; y < 250; i++, y += 25)
+  for (bar = 0, x = 0; x < 250; bar++, x += 25)
   {
-    if ((limit < 10) && (i >= limit))
+    if ((lit_bars < 10) && (bar >= lit_bars))
     {
-      c[3] = 0.8f;
-      s = 0.5f;
+      color[3] = 0.8f;
+      brightness = 0.5f;
     }
-    c[2] = s;
-    c[1] = (((((float) i) * D_001D6114) * D_001D37D0) + D_001D386C) * s;
-    r[0] = ((float) y) + D_002FA404;
-    r[2] = r[0] + 20.0f;
-    if (r[0] < D_002FA508)
-      r[0] = D_002FA508;
-    if (r[2] < D_002FA508)
-      r[2] = D_002FA508;
-    c[0] = s;
-    r[1] = 240.0f;
-    r[3] = 241.0f;
-    func_00070200(c, r);
-    c[0] = s * 0.8f;
-    r[1] = 242.0f;
-    r[3] = 244.0f;
-    func_00070200(c, r);
-    c[0] = s * 0.6f;
-    r[1] = 245.0f;
-    r[3] = 248.0f;
-    func_00070200(c, r);
-    c[0] = s * 0.4f;
-    r[1] = 249.0f;
-    r[3] = 253.0f;
-    func_00070200(c, r);
-    c[0] = s * 0.2f;
-    r[1] = 254.0f;
-    r[3] = 259.0f;
-    func_00070200(c, r);
+    color[2] = brightness;
+    color[1] = (((((float) bar) * D_001D6114) * D_001D37D0) + D_001D386C) * brightness;
+    rect[0] = ((float) x) + D_002FA404;
+    rect[2] = rect[0] + 20.0f;
+    if (rect[0] < D_002FA508)
+      rect[0] = D_002FA508;
+    if (rect[2] < D_002FA508)
+      rect[2] = D_002FA508;
+    color[0] = brightness;
+    rect[1] = 240.0f;
+    rect[3] = 241.0f;
+    func_00070200(color, rect);
+    color[0] = brightness * 0.8f;
+    rect[1] = 242.0f;
+    rect[3] = 244.0f;
+    func_00070200(color, rect);
+    color[0] = brightness * 0.6f;
+    rect[1] = 245.0f;
+    rect[3] = 248.0f;
+    func_00070200(color, rect);
+    color[0] = brightness * 0.4f;
+    rect[1] = 249.0f;
+    rect[3] = 253.0f;
+    func_00070200(color, rect);
+    color[0] = brightness * 0.2f;
+    rect[1] = 254.0f;
+    rect[3] = 259.0f;
+    func_00070200(color, rect);
   }
   func_00070370();
   _ReadWriteBarrier();
