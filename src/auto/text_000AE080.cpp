@@ -146,7 +146,7 @@ char *func_000AE320(char *s, char *out)
 char *_func_000AE390(char *p) { while (*p == ' ' || *p == '\t') p++; return p; }
 
 #pragma intrinsic(strlen, strcpy, strcat, memcpy)
-void func_000AE3B0(int param_1, char **param_2)
+void parse_script_line(int param_1, char **param_2)
 {
   int func_0011B530(...);
   int func_0011B4F0(...);
