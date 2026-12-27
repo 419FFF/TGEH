@@ -41,7 +41,7 @@ void func_00060ED0(void)
   int func_0009DAC0(...);
   int func_00110480(...);
   int node_copy_front_matrix(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   __declspec(align(16)) float mat[16];
 
@@ -51,7 +51,7 @@ void func_00060ED0(void)
   int node = func_0009DAC0(D_002EF008);
   func_00110480(node, D_00313B60, 0);
   node_copy_front_matrix(*(int *)(D_002EF008 + 0x2c), mat);
-  func_001105E0(D_00313B60, mat, 0);
+  node_set_matrix(D_00313B60, mat, 0);
   node_commit_matrix(D_00313B60);
   *(float *)&D_002EF010 = *(float *)&g_game_time;
   *(float *)&D_002EF000 = *(float *)&g_game_time;

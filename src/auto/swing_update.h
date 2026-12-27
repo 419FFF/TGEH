@@ -17,7 +17,7 @@
     void sound_play(int, int);
     void func_00110480(int, SwingNode *, int);
     void node_copy_front_matrix(SwingNode *, SwingMtx *);
-    void func_001105E0(SwingNode *, SwingMtx *, int);
+    void node_set_matrix(SwingNode *, SwingMtx *, int);
     void node_commit_matrix(SwingNode *);
     void func_00110330(SwingNode *, int);
     bool func_00103130(int);
@@ -151,7 +151,7 @@
                 if (!self->otherNode->unk2C)
                     func_00110480(*object->node->unk2C, self->otherNode, 8);
                 node_copy_front_matrix(object->node, &hitMtx);
-                func_001105E0(self->otherNode, &hitMtx, 0);
+                node_set_matrix(self->otherNode, &hitMtx, 0);
                 node_commit_matrix(self->otherNode);
                 SwingNode *node = object->node;
                 object->node = self->otherNode;
@@ -170,7 +170,7 @@
             self->sinkState = 5;
             if (self->otherNode) {
                 node_copy_front_matrix(object->node, &hitMtx);
-                func_001105E0(self->otherNode, &hitMtx, 0);
+                node_set_matrix(self->otherNode, &hitMtx, 0);
                 node_commit_matrix(self->otherNode);
                 SwingNode *node = object->node;
                 object->node = self->otherNode;
@@ -375,7 +375,7 @@
             }
         }
     }
-    func_001105E0(object->node, &world, 1);
+    node_set_matrix(object->node, &world, 1);
     if (HIT == object) {
         node_copy_front_matrix(PLAYER->node, &mtx);
         if (!self->damage) {
@@ -406,7 +406,7 @@
                 func_0012F7A0(&turn, &mtx);
                 func_00068DA0(&mtx, &axis, &turn);
             }
-            func_001105E0(PLAYER->node, &mtx, 1);
+            node_set_matrix(PLAYER->node, &mtx, 1);
         } else if (!func_00011D20(PLAYER)) {
             memset(&PLAYER->contact, 0, sizeof(SwingContact));
             PLAYER->contact.active = 1;

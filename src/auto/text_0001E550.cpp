@@ -92,7 +92,7 @@ static __declspec(noinline) void func_0001E7F0(int p, int arm)
   extern void __cdecl node_copy_front_matrix(int, void *);
   extern void __cdecl MatrixMultiplyInPlace(void *, void *);
   extern void __cdecl _func_00130590(void *);
-  extern void __cdecl _func_001105E0(int, void *, int);
+  extern void __cdecl node_set_matrix(int, void *, int);
   __declspec(align(16)) float a[16];
   __declspec(align(16)) float b[16];
   int *s = *(int **)(p + 0x110);
@@ -102,7 +102,7 @@ static __declspec(noinline) void func_0001E7F0(int p, int arm)
   node_copy_front_matrix(*(int *)(p + 0x2c), b);
   MatrixMultiplyInPlace(a, b);
   _func_00130590(a);
-  _func_001105E0(*(int *)(arm + 0x2c), a, 0);
+  node_set_matrix(*(int *)(arm + 0x2c), a, 0);
 }
 #pragma optimize("", on)
 static __declspec(noinline) void func_0001E890(int p, int arm)
@@ -113,7 +113,7 @@ static __declspec(noinline) void func_0001E890(int p, int arm)
   extern void __cdecl node_copy_front_matrix(int, void *);
   extern void __cdecl MatrixMultiplyInPlace(void *, void *);
   extern void __cdecl _func_00130590(void *);
-  extern void __cdecl _func_001105E0(int, void *, int);
+  extern void __cdecl node_set_matrix(int, void *, int);
   __declspec(align(16)) float a[16];
   __declspec(align(16)) float b[16];
   int *s = *(int **)(p + 0x110);
@@ -123,7 +123,7 @@ static __declspec(noinline) void func_0001E890(int p, int arm)
   node_copy_front_matrix(*(int *)(p + 0x2c), b);
   MatrixMultiplyInPlace(a, b);
   _func_00130590(a);
-  _func_001105E0(*(int *)(arm + 0x2c), a, 0);
+  node_set_matrix(*(int *)(arm + 0x2c), a, 0);
 }
 int _func_00115100(int, void *); void _func_001100A0(int, int *); void vec3_sub(float *, int, int); float vec3_length_sq(float *);
 void _func_0004F290(int); float _func_000A1EE0(int); int _ftol2(void); void _func_000A1D10(int, int, int, int, float, float); void _func_000A1F10(int, float);
@@ -131,7 +131,7 @@ void _func_000204F0(int); void _func_0007C3F0(float, int, int, int); void _func_
 char _func_0004F1D0(int); void anim_play(int, int, int, int, int, float); int anim_is_playing(int); void _func_00056C00(int, int *);
 float angle_to_player(int); float _func_00012070(float, float); void node_commit_matrix(int); void _func_000F8FA0(int); void _func_00014DB0(int);
 unsigned int enemy_sense_player(int, int *, int, int, int, int); int _func_000F8F40(int); void _func_00110420(int, int); void _func_00110480(int, int, int);
-void _func_0012F120(float *); void _func_000475E0(float *, int *, int *, int, int *); void _func_0004F0F0(int, float *, int *); void _func_001105E0(int, void *, int); void _func_0007C4C0(int);
+void _func_0012F120(float *); void _func_000475E0(float *, int *, int *, int, int *); void _func_0004F0F0(int, float *, int *); void node_set_matrix(int, void *, int); void _func_0007C4C0(int);
 /* The end frame 0xFFFF (play to the last frame); the target's analysis read the constant as an address. */
 extern char D_0000FFFF[];
 #define LAST_FRAME ((int)D_0000FFFF)
@@ -469,7 +469,7 @@ draw:
         _func_000475E0(m, (int *)pos, s + 0x50, s[0x58], s + 0x53);
     }
     _func_0004F0F0(p, m, s + 2);
-    _func_001105E0(*(int *)(p + 0x2c), m, 1);
+    node_set_matrix(*(int *)(p + 0x2c), m, 1);
     if (*(char *)(p + 0x174)) {
         func_0001E930(p, s);
         _func_0007C4C0(p);

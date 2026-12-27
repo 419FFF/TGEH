@@ -341,7 +341,7 @@ void camera_aim_update()
     int func_0012F7A0(...);
     int func_000A06A0(...);
     float fabs_f(float);
-    int func_001105E0(...);
+    int node_set_matrix(...);
     int func_000B5650(...);
     int func_0012F120(...);
     int func_0012FCF0(...);
@@ -408,7 +408,7 @@ void camera_aim_update()
                     *(unsigned int*)&D_002EF474 = 0x3f5f66f3;
             }
         }
-        func_001105E0(D_002EF494, camera_matrix, 0);
+        node_set_matrix(D_002EF494, camera_matrix, 0);
     } else {
         int axes = *(int*)(D_00307D08 + 0x10);
         D_002EF4BC = *(float*)(axes + D_00313B34 * 24) * 0.05f + D_002EF4BC;
@@ -425,9 +425,9 @@ void camera_aim_update()
         func_0012FCF0(yaw_matrix, *(int*)&D_002EF4BC);
         func_0012FC50(pitch_matrix, *(int*)&D_002EF474);
         func_0012F160(camera_matrix, pitch_matrix, yaw_matrix);
-        func_001105E0(D_00313B60, camera_matrix, 0);
+        node_set_matrix(D_00313B60, camera_matrix, 0);
     } else {
-        func_001105E0(D_00313B60, &D_00316180, 0);
+        node_set_matrix(D_00313B60, &D_00316180, 0);
     }
 
     switch (**(int**)(g_player + 0x110)) {

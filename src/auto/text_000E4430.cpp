@@ -22,7 +22,7 @@ struct Trail
 void func_000E4430(void *param)
 {
   int node_copy_front_matrix(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int object_activate(...);
   int func_0009D280(...);
   int func_00088A50(int, float, int);
@@ -45,7 +45,7 @@ void func_000E4430(void *param)
     trail->mats[k] = trail->mats[k - 1];
     trail->mats[k].m[14] += trail->speed * D_001E461C;
     trail->visible[k] = trail->visible[k - 1];
-    func_001105E0(trail->nodes[k]->frame, &trail->mats[k], 0);
+    node_set_matrix(trail->nodes[k]->frame, &trail->mats[k], 0);
     if (trail->visible[k])
       func_0009D280(trail->nodes[k]);
     else

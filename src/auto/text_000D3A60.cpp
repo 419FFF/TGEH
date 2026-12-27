@@ -42,7 +42,7 @@ extern "C++" void func_0009D8D0(int);
 extern "C++" void func_0009D9E0(int);
 extern "C++" void func_000D3550(void);
 extern "C++" void node_copy_front_matrix(int, void *);
-extern "C++" void func_001105E0(int, void *, int);
+extern "C++" void node_set_matrix(int, void *, int);
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 extern "C++" void node_commit_matrix(int);
@@ -65,8 +65,8 @@ static __forceinline void place_model_000D3A60(int model)
   world[12] = root[12];
   world[13] = root[13] - D_001D3418;
   world[14] = root[14];
-      extern void func_001105E0(int, void *, bool);
-    func_001105E0(model, world, false);
+      extern void node_set_matrix(int, void *, bool);
+    node_set_matrix(model, world, false);
     node_commit_matrix(model);
 }
 
@@ -80,7 +80,7 @@ inline __declspec(noinline) void func_000D3780(int model)
   world[12] = root[12];
   world[13] = root[13] - D_001D3418;
   world[14] = root[14];
-  func_001105E0(model, world, 0);
+  node_set_matrix(model, world, 0);
   node_commit_matrix(model);
 }
 
@@ -256,7 +256,7 @@ void func_000D3A60(void)
   func_0011FD30(D_0031B844, 0x10000000);
   func_0012F120(lightMatrix);
   func_0012FE20(lightMatrix, D_001E52E4, D_001E52E8, 0.0f);
-  func_001105E0(D_0031B844, lightMatrix, 0);
+  node_set_matrix(D_0031B844, lightMatrix, 0);
   D_0031B848 = D_0033116C;
   D_0033116C = func_000D39E0;
 

@@ -46,7 +46,7 @@ void particle_spawn(void)
   int func_00110330(int, int);
   int func_00088A50(int, float, int);
   int sound_play(int, int);
-  int func_001105E0(int, void *, int);
+  int node_set_matrix(int, void *, int);
   int node_commit_matrix(int);
   __declspec(align(16)) struct {
     char pad[0x30];
@@ -89,7 +89,7 @@ found:
   func_00110330(*(int *)((char *)&D_00315740 + slot_index), 1);
   func_00110330(*(int *)((char *)&D_00315744 + slot_index), 1);
   sound_play(D_00315CD0, 0);
-  func_001105E0(*(int *)(*(int *)((char *)&D_00315710 + slot_index) + 0x2c), &start_pos, 0);
+  node_set_matrix(*(int *)(*(int *)((char *)&D_00315710 + slot_index) + 0x2c), &start_pos, 0);
   node_commit_matrix(*(int *)(*(int *)((char *)&D_00315710 + slot_index) + 0x2c));
   node_commit_matrix(*(int *)(*(int *)((char *)&D_00315738 + slot_index) + 0x2c));
   node_commit_matrix(*(int *)(*(int *)((char *)&D_00315734 + slot_index) + 0x2c));
@@ -204,7 +204,7 @@ void _func_000C6A00(void)
     extern float D_001E461C;
     float func_001312C0(float, float), Sin(float), Cos(float);
     double func_00131760(void);
-    int func_0012F120(void *), func_0012FE20(void *, float, float, float), func_001105E0(int, void *, int), func_0012F910(void *, float), func_00088A50(int, float, int), func_000C44A0(int, int, int);
+    int func_0012F120(void *), func_0012FE20(void *, float, float, float), node_set_matrix(int, void *, int), func_0012F910(void *, float), func_00088A50(int, float, int), func_000C44A0(int, int, int);
     int i;
 
     for (i = 0; i < 10; i++) {
@@ -237,14 +237,14 @@ void _func_000C6A00(void)
                 mtx.x = ((PieceGame *)D_00314F08)->pieces[i].x;
                 mtx.y = ((PieceGame *)D_00314F08)->pieces[i].y;
                 mtx.z = ((PieceGame *)D_00314F08)->pieces[i].z;
-                func_001105E0(((PieceGame *)D_00314F08)->pieces[i].body->node, &mtx, 0);
+                node_set_matrix(((PieceGame *)D_00314F08)->pieces[i].body->node, &mtx, 0);
                 if (((PieceGame *)D_00314F08)->pieces[i].spiral) {
                     func_0012F910(&mtx, 4.0f);
-                    func_001105E0(((PieceGame *)D_00314F08)->pieces[i].shadow->node, &mtx, 0);
+                    node_set_matrix(((PieceGame *)D_00314F08)->pieces[i].shadow->node, &mtx, 0);
                 } else {
                     float fade;
                     func_0012F910(&mtx, 3.0f);
-                    func_001105E0(((PieceGame *)D_00314F08)->pieces[i].body->node, &mtx, 0);
+                    node_set_matrix(((PieceGame *)D_00314F08)->pieces[i].body->node, &mtx, 0);
                     func_0012F910(&mtx, 0.33333334f);
                     ((PieceGame *)D_00314F08)->pieces[i].drop += D_001E461C * ((PieceGame *)D_00314F08)->pieces[i].dropSpeed;
                     ((PieceGame *)D_00314F08)->pieces[i].dropSpeed += D_001E461C * 1500.0f;
@@ -254,7 +254,7 @@ void _func_000C6A00(void)
                     func_00088A50(((PieceGame *)D_00314F08)->pieces[i].shadow->node, fade, 1);
                     mtx.y -= ((PieceGame *)D_00314F08)->pieces[i].drop;
                     func_0012F910(&mtx, 4.0f);
-                    func_001105E0(((PieceGame *)D_00314F08)->pieces[i].shadow->node, &mtx, 0);
+                    node_set_matrix(((PieceGame *)D_00314F08)->pieces[i].shadow->node, &mtx, 0);
                 }
                 if (t * 16000.0f < 12000.0f && (float)func_00131760() < ((PieceGame *)D_00314F08)->chance)
                     func_000C44A0(0, 0, i);

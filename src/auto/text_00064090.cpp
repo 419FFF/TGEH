@@ -19,7 +19,7 @@ extern void* D_00313B60;
 static int keyframe_target;
 static int keyframe_node;
 void node_copy_front_matrix(void*,void*);
-void func_001105E0(void*,void*,int);
+void node_set_matrix(void*,void*,int);
 #pragma optimize("y", on)
 void _func_00064090(void)
 {
@@ -39,7 +39,7 @@ void _func_00064090(void)
     v[new_var] = (((D_002F7334 + f) * D_001E3B3C) * D_002F7344) + m[14];
     m[12] = v[0];
     m[13] = v[1];
- m[14] = v[2]; func_001105E0(D_00313B60, m, 1);
+ m[14] = v[2]; node_set_matrix(D_00313B60, m, 1);
   }
 }
 #pragma optimize("", on)

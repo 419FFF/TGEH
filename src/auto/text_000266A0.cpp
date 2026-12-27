@@ -14,7 +14,7 @@ void func_000266A0(int obj)
 {
   int node_copy_front_matrix(...);
   int func_0012F910(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_0012ECA0(...);
   int func_0011DED0(...);
@@ -47,7 +47,7 @@ void func_000266A0(int obj)
     }
     node_copy_front_matrix(*(int *)(obj + 0x2c), mtx);
     func_0012F910(mtx, latch[5]);
-    func_001105E0(*(int *)(obj + 0x2c), mtx, 0);
+    node_set_matrix(*(int *)(obj + 0x2c), mtx, 0);
     node_commit_matrix(*(int *)(obj + 0x2c));
     func_0012ECA0(obj + 0xf4, latch[5]);
     func_0012ECA0(obj + 0x30, latch[5]);

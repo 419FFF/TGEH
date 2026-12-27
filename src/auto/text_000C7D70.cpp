@@ -384,7 +384,7 @@ void func_000C85E0(void)
   void func_0012FC50(void *, float);
   int func_0012F250(...);
   int func_0012F7A0(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int func_001031C0(...);
   int func_00103990(...);
   int i;
@@ -446,7 +446,7 @@ void func_000C85E0(void)
       m7.m[12] = m3.m[12];
       m7.m[13] = m3.m[13];
       m7.m[14] = m3.m[14];
-      func_001105E0(*(int *)(D_003163F0[i].obj + 0x2c), &m7, 0);
+      node_set_matrix(*(int *)(D_003163F0[i].obj + 0x2c), &m7, 0);
       float alpha = 1.2f - (D_003163F0[i].f8 - D_0031621C) * 0.0005f;
       if (alpha < 0.01f)
         alpha = 0.01f;
@@ -490,7 +490,7 @@ void func_000C8AA0(void)
   int func_0012F120(...);
   void func_0012FCF0(void *, float);
   int func_0012F250(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   extern int D_00316928;
   __declspec(align(16)) Mtx_C85E0 m;
   __declspec(align(16)) float v[4];
@@ -507,7 +507,7 @@ void func_000C8AA0(void)
   *(float *)(out + 0x30) = v[0];
   *(float *)(out + 0x34) = v[1];
   *(float *)(out + 0x38) = v[2];
-  func_001105E0(*(int *)(D_00316928 + 0x2c), out, 0);
+  node_set_matrix(*(int *)(D_00316928 + 0x2c), out, 0);
 }
 #pragma optimize("", on)
 void func_000C8B60(void)
@@ -517,7 +517,7 @@ void func_000C8B60(void)
   int func_0012F120(...);
   void func_0012FCF0(void *, float);
   int func_0012F250(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   extern int D_0031692C;
   __declspec(align(16)) Mtx_C85E0 m;
   __declspec(align(16)) float v[4];
@@ -534,6 +534,6 @@ void func_000C8B60(void)
   *(float *)(out + 0x30) = v[0];
   *(float *)(out + 0x34) = v[1];
   *(float *)(out + 0x38) = v[2];
-  func_001105E0(*(int *)(D_0031692C + 0x2c), out, 0);
+  node_set_matrix(*(int *)(D_0031692C + 0x2c), out, 0);
 }
 #pragma optimize("y", off)

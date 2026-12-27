@@ -351,7 +351,7 @@ void _func_0003E540(int obj, int *actor)
     int func_00116160(...);
     int func_00115AB0(...);
     int func_0010FBA0(...);
-    int func_001105E0(...);
+    int node_set_matrix(...);
     int node_commit_matrix(...);
     extern int g_player;
     extern char D_001D4818, D_001D3BE4;
@@ -372,7 +372,7 @@ void _func_0003E540(int obj, int *actor)
             *(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4) = handle;
             func_0010FBA0(*(int *)(actor[0x6d] + 0x2c), *(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4));
             func_001100A0(*(int *)(obj + 0x2c), &node);
-            func_001105E0(*(int *)(actor[0x6d] + 0x2c), node, 0);
+            node_set_matrix(*(int *)(actor[0x6d] + 0x2c), node, 0);
             node_commit_matrix(*(int *)(actor[0x6d] + 0x2c));
             actor[0xc4] = 1;
         }
@@ -398,7 +398,7 @@ void _func_0003E540(int obj, int *actor)
             handle = func_00115AB0(*(int *)(*(int *)(actor[0x8f] + 0x18) + 0x34), actor[0x76]);
             *(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4) = handle;
             func_0010FBA0(*(int *)(actor[0x6d] + 0x2c), *(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4));
-            func_001105E0(*(int *)(actor[0x6d] + 0x2c), pose_a, 0);
+            node_set_matrix(*(int *)(actor[0x6d] + 0x2c), pose_a, 0);
             node_commit_matrix(*(int *)(actor[0x6d] + 0x2c));
             actor[0xc4] = 2;
         }
@@ -429,7 +429,7 @@ void func_0003E880(int param_1, int *param_2)
   int func_00115AB0(...);
   int func_0010FBA0(...);
   int func_001100A0(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_00089320(...);
   int func_0002D450(...);
@@ -473,7 +473,7 @@ void func_0003E880(int param_1, int *param_2)
       actor->body->parts[actor->part] = func_00115AB0(actor->skin->set->textures, actor->texture);
       func_0010FBA0(actor->body->frame, actor->body->parts[actor->part]);
       func_001100A0(*(int *)(param_1 + 0x2c), &matrix);
-      func_001105E0(actor->body->frame, matrix, 0);
+      node_set_matrix(actor->body->frame, matrix, 0);
       node_commit_matrix(actor->body->frame);
       func_00089320(0, 0);
       func_0002D450(&D_001D3BE4);

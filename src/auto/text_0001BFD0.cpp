@@ -44,7 +44,7 @@ static __forceinline void func_0001BFD0_slide(char *o, char *s, int up)
 {
   extern float D_001E461C;
   void node_copy_front_matrix(int, float *);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   __declspec(align(16)) float m[16];
 
   node_copy_front_matrix(*(int *)(o + 0x2c), m);
@@ -52,7 +52,7 @@ static __forceinline void func_0001BFD0_slide(char *o, char *s, int up)
     m[13] += *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
   else
     m[13] -= *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
-  func_001105E0(*(int *)(o + 0x2c), m, 1);
+  node_set_matrix(*(int *)(o + 0x2c), m, 1);
 }
 
 static __forceinline void func_0001BFD0_state(char *o, char *s, int state)
@@ -95,7 +95,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void sound_play(int, int);
   void func_0007C3F0(float, int, char *, int);
   void node_copy_front_matrix(int, float *);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   void func_0007C4C0(char *);
   float func_00011D40(char *);
   float *object_get_property(char *, void *, int);
@@ -394,7 +394,7 @@ void _func_0001BFD0(char *o)
   void sound_play(int, int);
   void func_0007C3F0(float, int, char *, int);
   void node_copy_front_matrix(int, float *);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   void func_0007C4C0(char *);
   float func_00011D40(char *);
   float *object_get_property(char *, void *, int);
@@ -724,7 +724,7 @@ static __forceinline void func_0001BFD0_slide(char *o, char *s, int up)
 {
   extern float D_001E461C;
   void node_copy_front_matrix(int, float *);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   __declspec(align(16)) float m[16];
 
   node_copy_front_matrix(*(int *)(o + 0x2c), m);
@@ -732,7 +732,7 @@ static __forceinline void func_0001BFD0_slide(char *o, char *s, int up)
     m[13] += *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
   else
     m[13] -= *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
-  func_001105E0(*(int *)(o + 0x2c), m, 1);
+  node_set_matrix(*(int *)(o + 0x2c), m, 1);
 }
 
 static __forceinline void func_0001BFD0_state(char *o, char *s, int state)
@@ -775,7 +775,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void sound_play(int, int);
   void func_0007C3F0(float, int, char *, int);
   void node_copy_front_matrix(int, float *);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   void func_0007C4C0(char *);
   float func_00011D40(char *);
   float *object_get_property(char *, void *, int);
@@ -842,7 +842,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     {
       node_copy_front_matrix(*(int *)(o + 0x2c), m);
       m[13] -= *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
-      func_001105E0(*(int *)(o + 0x2c), m, 1);
+      node_set_matrix(*(int *)(o + 0x2c), m, 1);
     }
     break;
   case 3:
@@ -907,7 +907,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     {
       node_copy_front_matrix(*(int *)(o + 0x2c), m);
       m[13] += *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
-      func_001105E0(*(int *)(o + 0x2c), m, 1);
+      node_set_matrix(*(int *)(o + 0x2c), m, 1);
     }
     break;
   case 5:

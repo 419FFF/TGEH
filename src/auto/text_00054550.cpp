@@ -84,7 +84,7 @@ void func_000546E0(char *actor, char *state)
   int func_0012F120(...);
   int func_000475E0(...);
   int func_0004F0F0(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int func_0004F310(...);
   __declspec(align(16)) float mat[16];
   __declspec(align(16)) float cam[16];
@@ -232,7 +232,7 @@ void func_000546E0(char *actor, char *state)
   vec[1] = 0;
   func_000475E0(mat, vec, state + 0x138, *(int *)(state + 0x158), state + 0x144);
   func_0004F0F0(actor, mat, state);
-  func_001105E0(*(int *)(actor + 0x2c), mat, 1);
+  node_set_matrix(*(int *)(actor + 0x2c), mat, 1);
   if (*(char *)(actor + 0x174)) {
     func_0004F310(actor, state);
   }

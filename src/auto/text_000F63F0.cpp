@@ -82,7 +82,7 @@ float Sin(float);
 float Cos(float);
 void func_001307B0(float *, float *, float *, float);
 void func_001308D0(float *, float *);
-void func_001105E0(int, float *, int);
+void node_set_matrix(int, float *, int);
 int sound_find(void *, const char *);
 void sound_play(int, int);
 void func_00110140(int, float *);
@@ -227,7 +227,7 @@ void _func_000F63F0(void)
         mtx[12] = pos[0];
         mtx[13] = pos[1];
         mtx[14] = pos[2];
-        func_001105E0(D_00313B60, mtx, 0);
+        node_set_matrix(D_00313B60, mtx, 0);
         if (D_00324918 == 1.0f) {
             D_00324918 = 0.0f;
             D_0032492C = 0.0f;
@@ -259,7 +259,7 @@ void _func_000F63F0(void)
         mtx[12] = D_00324918 * mtx[8] * 165.0f + D_003248D4;
         mtx[13] = D_00324918 * mtx[9] * 165.0f + D_003248D8;
         mtx[14] = D_00324918 * mtx[10] * 165.0f + D_003248DC;
-        func_001105E0(D_00313B60, mtx, 0);
+        node_set_matrix(D_00313B60, mtx, 0);
         if (func_000F8580(D_003248E8[0]->node) && func_000F8580(D_003248EC->node) &&
             func_000F8580(D_003248F0->node) && func_000F8580(D_00324958[0]) &&
             func_000F8580(D_0032495C) && func_000F8580(D_00324960) &&
@@ -330,7 +330,7 @@ void _func_000F63F0(void)
             t[2] = 100.0f;
             vec3_rotate(t, m2);
             vec3_add_to(&m2[12], t);
-            func_001105E0(g_player->node, m2, 0);
+            node_set_matrix(g_player->node, m2, 0);
             node_commit_matrix(g_player->node);
         }
         break;
@@ -347,7 +347,7 @@ void _func_000F63F0(void)
         t[2] = 100.0f;
         vec3_rotate(t, m2);
         vec3_add_to(&m2[12], t);
-        func_001105E0(g_player->node, m2, 0);
+        node_set_matrix(g_player->node, m2, 0);
         node_commit_matrix(g_player->node);
         func_0002D030(g_player);
         func_000F8FA0(g_player);
@@ -425,7 +425,7 @@ void _func_000F63F0(void)
         for (i = 0; i < 3; i++) {
             func_00110330(D_00324958[i], 0);
             MatrixScale(m2, 0.0f);
-            func_001105E0(D_00324958[i], m2, 0);
+            node_set_matrix(D_00324958[i], m2, 0);
             if (D_003248E0 == 1)
                 node_commit_matrix(D_00324958[i]);
         }
@@ -442,7 +442,7 @@ void _func_000F63F0(void)
             m2[12] = Sin((D_003248E4 - ang) / 3.0f) * D_0032492C * 200.0f;
             m2[13] = 32.0f - D_0032492C * 80.0f;
             m2[14] = 400.0f - Cos((D_003248E4 - ang) / 3.0f) * D_0032492C * 200.0f;
-            func_001105E0(D_00324958[i], m2, 0);
+            node_set_matrix(D_00324958[i], m2, 0);
             if (D_003248E0 == 1)
                 node_commit_matrix(D_00324958[i]);
         }
@@ -458,7 +458,7 @@ void _func_000F63F0(void)
         m2[12] = Sin((-D_003248E4) / 3.0f) * D_0032492C * 200.0f;
         m2[13] = 32.0f - Cos((-D_003248E4) / 3.0f) * D_0032492C * 200.0f;
         m2[14] = D_0032492C * 100.0f + 220.0f;
-        func_001105E0(D_00324948->node, m2, 0);
+        node_set_matrix(D_00324948->node, m2, 0);
         func_00088A50(D_00324948->node, D_0032492C, 1);
         if (D_0032492C >= 0.98f)
             node_commit_matrix(D_00324948->node);

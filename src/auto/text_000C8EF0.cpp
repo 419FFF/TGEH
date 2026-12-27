@@ -41,7 +41,7 @@ void _func_000C8EF0(void)
   void vec3_rotate(...);
   void func_0009D280(...);
   void node_copy_front_matrix(...);
-  void func_001105E0(...);
+  void node_set_matrix(...);
   void object_activate(...);
   __declspec(align(16)) int m[16];
   float f;
@@ -58,7 +58,7 @@ void _func_000C8EF0(void)
   m[12] = D_00316224;
   m[13] = D_00316228;
   m[14] = D_0031622C;
-  func_001105E0(*((int *) (g_player + 0x2c)), m, 0);
+  node_set_matrix(*((int *) (g_player + 0x2c)), m, 0);
   object_activate(g_player);
 }
 

@@ -324,7 +324,7 @@ void func_0005C800()
     extern char D_002EED20, D_002EEDC0, D_002EED70, D_002EEC60, D_002EEC10, D_002EEE00, D_002EECC0;
     extern unsigned char D_002EECB0;
     float func_00131300(float);
-    void func_001105E0(int, void *, int), node_commit_matrix(int), func_00122780(int), func_001227E0(int);
+    void node_set_matrix(int, void *, int), node_commit_matrix(int), func_00122780(int), func_001227E0(int);
     void func_000B7190(), func_000E83C0(), func_000C76E0(), func_00066590();
     void func_000615C0(), func_000621D0(), func_000C16B0(), func_000688D0(), func_00063340(), func_0005F2F0();
     void _func_000688D0();
@@ -338,7 +338,7 @@ void func_0005C800()
     if (!D_002EED14) {
         int mode = D_002EEC00;
         if (mode == 0x13) {
-            func_001105E0(D_00313B60, &D_002EED20, 0);
+            node_set_matrix(D_00313B60, &D_002EED20, 0);
             float scale = float_1_0 / func_00131300((double)D_001D2A0C * D_002EED00);
             D_002EEC50 = (float)scale;
             D_002EECA8 = (float)((double)D_001D5410 * scale);
@@ -347,23 +347,23 @@ void func_0005C800()
             float scale = float_1_0 / func_00131300((double)D_002EEE40 * D_001D2A0C);
             D_002EEC50 = (float)scale;
             D_002EECA8 = (float)((double)D_001D5410 * scale);
-            func_001105E0(D_00313B60, &D_002EEDC0, 0);
+            node_set_matrix(D_00313B60, &D_002EEDC0, 0);
         } else if (mode == 0x14) {
             func_000E83C0();
-            func_001105E0(D_00313B60, &D_002EED70, 0);
+            node_set_matrix(D_00313B60, &D_002EED70, 0);
             *(unsigned int *)&D_002EEC50 = 0x40066666;
             *(unsigned int *)&D_002EECA8 = 0x40333333;
         } else if (mode == 0xb) {
             func_000C76E0();
         } else if (mode == 0x18) {
             func_00066590();
-            func_001105E0(D_00313B60, &D_002EEC60, 1);
+            node_set_matrix(D_00313B60, &D_002EEC60, 1);
             *(unsigned int *)&D_002EEC50 = 0x4019999a;
             *(unsigned int *)&D_002EECA8 = 0x404ccccd;
         } else if (mode == 0x10) {
-            func_001105E0(D_00313B60, &D_002EEC10, 1);
+            node_set_matrix(D_00313B60, &D_002EEC10, 1);
         } else if (mode == 0x11) {
-            func_001105E0(D_00313B60, &D_002EEE00, 0);
+            node_set_matrix(D_00313B60, &D_002EEE00, 0);
         }
     }
 
@@ -392,15 +392,15 @@ void func_0005C800()
         D_002EEC00 = D_002EECA0;
         switch (D_002EECA0) {
         case 14:
-            func_001105E0(D_00313B60, &D_002EECC0, 0);
+            node_set_matrix(D_00313B60, &D_002EECC0, 0);
             node_commit_matrix(D_00313B60);
             break;
         case 19: {
-            func_001105E0(D_00313B60, &D_002EED20, 0);
+            node_set_matrix(D_00313B60, &D_002EED20, 0);
             float scale = float_1_0 / func_00131300((double)D_001D2A0C * D_002EED00);
             D_002EEC50 = (float)scale;
             D_002EECA8 = (float)((double)D_001D5410 * scale);
-            func_001105E0(D_00313B60, &D_002EECC0, 0);
+            node_set_matrix(D_00313B60, &D_002EECC0, 0);
             node_commit_matrix(D_00313B60);
             break;
         }

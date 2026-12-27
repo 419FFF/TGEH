@@ -101,7 +101,7 @@ static void func_0010F930(Node_0010F930 *node)
     }
 }
 
-void func_001105E0(S_1105E0 *obj, unsigned int *param_2, char param_3)
+void node_set_matrix(S_1105E0 *obj, unsigned int *param_2, char param_3)
 {
     extern int D_003291C0, D_00329238;
     int func_0010FC60(...); int func_0010FDA0(...); int func_00110420(...); int func_00110480(...);

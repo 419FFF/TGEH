@@ -135,7 +135,7 @@ void func_00044350(FollowEntity *entity)
   char func_00047260(FollowEntity *, FollowGrid *, FollowVec3 *, FollowVec3 *);
   int func_000475E0(float *, FollowVec3 *, FollowVec3 *, float, FollowVec3 *);
   float func_00012070(float, float);
-  int func_001105E0(int, float *, int);
+  int node_set_matrix(int, float *, int);
   extern float D_001E461C;
   int vec3_add_to(FollowVec3 *, FollowVec3 *);
   int vec3_rotate(FollowVec3 *, float *);
@@ -355,7 +355,7 @@ void func_00044350(FollowEntity *entity)
     func_000475E0(matrix, &look, &state->position, state->angle, 0);
   }
   func_0004F0F0(entity, matrix, &state->unk_4);
-  func_001105E0(entity->node, matrix, 1);
+  node_set_matrix(entity->node, matrix, 1);
   if (state->follower != 0) {
     int cell;
     func_00106410(state->path->grid, &state->position, u.coords);
@@ -487,7 +487,7 @@ void __cdecl func_00044C90(int p, float *v)
   int node_copy_front_matrix(...);
   int func_0012F5B0(...);
   int func_0012E590(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_0002FAB0(...);
   int func_000F8FA0(...);
@@ -512,7 +512,7 @@ void __cdecl func_00044C90(int p, float *v)
   node_copy_front_matrix(*(int *)(p + 0x2c), matrix);
   func_0012F5B0(pos, v, matrix);
   func_0012E590(&matrix[12], pos);
-  func_001105E0(*(int *)(D_00307DF8 + 0x2c), matrix, 0);
+  node_set_matrix(*(int *)(D_00307DF8 + 0x2c), matrix, 0);
   node_commit_matrix(*(int *)(D_00307DF8 + 0x2c));
   func_0002FAB0(D_00307DF8);
   func_000F8FA0(D_00307DF8);

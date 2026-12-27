@@ -25,7 +25,7 @@ void func_00077F50(void)
   int func_0009EEA0(...);
   int func_00110480(...);
   int func_0012F120(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   int find_object_by_name(...);
   int func_00100400(...);
@@ -116,7 +116,7 @@ void func_00077F50(void)
   func_00110480(*(int *)(g_objects + 0x2c), D_002FA55C, 8);
   func_0012F120(m);
   m[14] = -500.0f;
-  func_001105E0(D_002FA55C, m, 0);
+  node_set_matrix(D_002FA55C, m, 0);
   node_commit_matrix(D_002FA55C);
   off = find_object_by_name(D_001D63A8);
   node = *(int *)(off + 0x2c);
@@ -385,14 +385,14 @@ extern void* D_002FA624[];
 void node_copy_front_matrix(void*,void*);
 void _func_0012F0F0(void*);
 void _func_00110420(void*,void*);
-void _func_001105E0(void*,void*,int);
+void node_set_matrix(void*,void*,int);
 void node_commit_matrix(void*);
 void* _func_000F8F40(void*);
 void _func_00110480(void*,void*,int);
 void _func_0011DED0(void*);
 void _func_00078BC0(void* p) { __declspec(align(16)) float tmp[16]; int i=0; unsigned int off=0; do { if(*(float*)((char*)D_002FA628+off)+0.3f<g_game_time) goto found; off+=12; ++i; } while(off<0x60); return;
 found:
- node_copy_front_matrix(*(void**)((char*)p+0x2c),tmp); _func_0012F0F0(tmp); _func_00110420(**(void***)((char*)((void**)D_002FA620)[i*3]+0x2c),((void**)D_002FA620)[i*3]); _func_001105E0(((void**)D_002FA620)[i*3],tmp,0); node_commit_matrix(((void**)D_002FA620)[i*3]); void* q=_func_000F8F40(*(void**)((char*)p+0x2c)); _func_00110480(*(void**)((char*)q+0xe0),((void**)D_002FA620)[i*3],8); _func_0011DED0(((void**)D_002FA624)[i*3]); ((float*)D_002FA628)[i*3]=g_game_time; }
+ node_copy_front_matrix(*(void**)((char*)p+0x2c),tmp); _func_0012F0F0(tmp); _func_00110420(**(void***)((char*)((void**)D_002FA620)[i*3]+0x2c),((void**)D_002FA620)[i*3]); node_set_matrix(((void**)D_002FA620)[i*3],tmp,0); node_commit_matrix(((void**)D_002FA620)[i*3]); void* q=_func_000F8F40(*(void**)((char*)p+0x2c)); _func_00110480(*(void**)((char*)q+0xe0),((void**)D_002FA620)[i*3],8); _func_0011DED0(((void**)D_002FA624)[i*3]); ((float*)D_002FA628)[i*3]=g_game_time; }
 
 /* Sets up a particle emitter: allocates its block into *emitter, fills the
    120-byte velocity table (random directions and speeds) and the 48-byte position

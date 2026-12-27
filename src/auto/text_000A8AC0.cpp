@@ -19,7 +19,7 @@ void func_000A8AC0()
   extern float D_00313044, D_001E461C, D_001D27F4, float_0_0, float_1_0, D_001D4508;
   extern unsigned int *D_00313048;
   extern char D_001D7B64;
-  int func_00110330(...), sound_play(...), func_00048430(...), func_0012F120(...), func_0012ECA0(...), vec3_cross(...), node_commit_matrix(...), node_copy_front_matrix(...), func_001105E0(...), func_00102E80(...), func_0009CB40(...), func_001100A0(...);
+  int func_00110330(...), sound_play(...), func_00048430(...), func_0012F120(...), func_0012ECA0(...), vec3_cross(...), node_commit_matrix(...), node_copy_front_matrix(...), node_set_matrix(...), func_00102E80(...), func_0009CB40(...), func_001100A0(...);
   float func_0012EA60(...);
   int func_001031A0(int, float);
   A8AC0Work work;
@@ -55,7 +55,7 @@ void func_000A8AC0()
       *(int *)&frame[12] = *(int *)&work.basis.position[0];
       *(int *)&frame[13] = *(int *)&work.basis.position[1];
       *(int *)&frame[14] = *(int *)&work.basis.position[2];
-      func_001105E0(*(int *)(D_00312E18 + 0x2c), frame, 0);
+      node_set_matrix(*(int *)(D_00312E18 + 0x2c), frame, 0);
       node_commit_matrix(*(int *)(D_00312E18 + 0x2c));
       func_001031A0(D_00312DE0, 1.0f);
       goto moving;
@@ -72,7 +72,7 @@ void func_000A8AC0()
     }
     node_copy_front_matrix(*(int *)(D_00312E18 + 0x2c), frame);
     func_00048430(D_00313048, &D_00313044, &frame[12], 0, 0x44960000, 1);
-    func_001105E0(*(int *)(D_00312E18 + 0x2c), frame, 0);
+    node_set_matrix(*(int *)(D_00312E18 + 0x2c), frame, 0);
     break;
   case 3:
   ending:
@@ -86,8 +86,8 @@ void func_000A8AC0()
   }
   if (D_00313040 > 0) {
     func_001100A0(D_00313B60, &work.pointer);
-    func_001105E0(*(int *)(D_00312DE0 + 0x2c), work.pointer, 0);
-    func_001105E0(*(int *)(D_00312DE4 + 0x2c), work.pointer, 0);
+    node_set_matrix(*(int *)(D_00312DE0 + 0x2c), work.pointer, 0);
+    node_set_matrix(*(int *)(D_00312DE4 + 0x2c), work.pointer, 0);
   }
 }
 
@@ -117,7 +117,7 @@ void _func_000A8E40(void)
   int func_0012E650(...);
   int MatrixMultiplyInPlace(...);
   int func_0012E590(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   unsigned int i;
   int *src;
   volatile float angle;
@@ -161,7 +161,7 @@ void _func_000A8E40(void)
     func_0012E650(m[3], D_00312DE8[i]);
     MatrixMultiplyInPlace(m, rot);
     func_0012E590(m[3], D_00312DE8[i]);
-    func_001105E0(D_00312DE8[i], m, 0);
+    node_set_matrix(D_00312DE8[i], m, 0);
   }
 }
 

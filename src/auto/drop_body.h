@@ -99,7 +99,7 @@
   int func_00069540(DropVec4 *, float, DropTris *, int);
   int MatrixStore(...), func_0012F120(...);
   int func_0012F610(...), vec3_sub(...), vec3_cross(...), func_0012E650(...), func_000473B0(...);
-  int func_00068DA0(...), func_0012F5B0(...), func_001105E0(...), func_001100A0(...), func_0012F4C0(...);
+  int func_00068DA0(...), func_0012F5B0(...), node_set_matrix(...), func_001100A0(...), func_0012F4C0(...);
   void func_0012FCF0(DropMatrix *, float);
   void func_000A22B0(char *, int, float, float, float, float);
   void func_000A1D10(int, int, int, int, float, float);
@@ -339,7 +339,7 @@
     func_00068DA0(&swing, &axis, &a);
     func_0012F5B0(&a, pos, &swing);
     func_0012E650(&swing.row[3], &a);
-    func_001105E0(*(int *)(p + 0x2c), &swing, 0);
+    node_set_matrix(*(int *)(p + 0x2c), &swing, 0);
 #if DMG == 4
     char *damage = p + 0x150;
     if (damage[0x24])
@@ -511,7 +511,7 @@
       m.row[3].y = floor;
       *(int *)q = 4;
     }
-    func_001105E0(*(int *)(p + 0x2c), &m, 0);
+    node_set_matrix(*(int *)(p + 0x2c), &m, 0);
     break;
   }
   case 4:

@@ -67,7 +67,7 @@ void func_000C1E50(void)
     void node_copy_front_matrix(int, void *);
     char func_000B5650(int);
     void func_000A68F0(float);
-    void func_001105E0(int, void *, int);
+    void node_set_matrix(int, void *, int);
     void node_commit_matrix(int);
     int *object_get_property(int, void *, int);
     void state_enter(int, int *);
@@ -122,7 +122,7 @@ void func_000C1E50(void)
     D_00314EF4 = s[0];
     switch (s[0]) {
     case 0:
-        func_001105E0(OI(0x2c), D_00314E80, 0);
+        node_set_matrix(OI(0x2c), D_00314E80, 0);
         node_commit_matrix(OI(0x2c));
         memset(s + 2, 0, 0x95 * 4);
         s[3] = (int)object_get_property(obj, D_001D2968, 0);
@@ -211,10 +211,10 @@ void func_000C1E50(void)
                 func_00047840(s + 0x97, m);
             }
         }
-        func_001105E0(OI(0x2c), m, 0);
+        node_set_matrix(OI(0x2c), m, 0);
         func_000480E0(obj, 0);
         node_copy_front_matrix(OI(0x2c), m);
-        func_001105E0(*(int *)(g_player + 0x2c), m, 0);
+        node_set_matrix(*(int *)(g_player + 0x2c), m, 0);
         break;
     }
     case 6:
@@ -318,10 +318,10 @@ void func_000C1E50(void)
             node_copy_front_matrix(OI(0x2c), m2);
             vec3_rotate(v, m2);
             func_0012E650(m2 + 12, v);
-            func_001105E0(OI(0x2c), m2, 0);
+            node_set_matrix(OI(0x2c), m2, 0);
             node_commit_matrix(OI(0x2c));
         }
-        func_001105E0(*(int *)(g_player + 0x2c), m2, 0);
+        node_set_matrix(*(int *)(g_player + 0x2c), m2, 0);
         node_commit_matrix(*(int *)(g_player + 0x2c));
         if (SB(0x2dd)) {
             if (s[1] > D_001E48B8[D_00314ED8] / 2) {
@@ -383,7 +383,7 @@ void func_000C1E50(void)
             func_000A1E60(s[0xb1]);
             node_copy_front_matrix(*(int *)(g_player + 0x2c), m);
             m[13] += 50.0f;
-            func_001105E0(*(int *)(g_player + 0x2c), m, 0);
+            node_set_matrix(*(int *)(g_player + 0x2c), m, 0);
         }
         if (!(SF(0x2c8) + 1.0f < g_game_time))
             break;
@@ -405,7 +405,7 @@ void func_000C1E50(void)
         ((int *)m)[13] = src[1];
         ((int *)m)[14] = src[2];
         m[12] -= 3000.0f;
-        func_001105E0(*(int *)(g_player + 0x2c), m, 0);
+        node_set_matrix(*(int *)(g_player + 0x2c), m, 0);
         node_commit_matrix(*(int *)(g_player + 0x2c));
         if (s[0xb1])
             func_000A1C00(s[0xb1]);

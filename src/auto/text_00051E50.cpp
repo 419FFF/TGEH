@@ -56,7 +56,7 @@ extern char func_0004F750(int, int);
 extern void func_0012F120(void *);
 extern void func_000475E0(void *, void *, int, int, int);
 extern void func_0004F0F0(int, void *, int);
-extern void func_001105E0(int, void *, int);
+extern void node_set_matrix(int, void *, int);
 extern void func_0004ED30(int, int, char);
 extern void func_0004F310(int, int);
 void _func_00051E50(int object, int q) {
@@ -359,7 +359,7 @@ void _func_00051E50(int object, int q) {
     u.y = 0.0f;
     func_000475E0(M, &u, q + 0x138, QI(0x158), q + 0x144);
     func_0004F0F0(object, M, q);
-    func_001105E0(*(int *)(object + 0x2c), M, 1);
+    node_set_matrix(*(int *)(object + 0x2c), M, 1);
     if (QI(0x16c))
         func_0004ED30(object, q, flag2);
     if (*(char *)(object + 0x174))

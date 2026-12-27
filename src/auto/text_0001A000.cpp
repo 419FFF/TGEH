@@ -37,7 +37,7 @@ void func_0001A000(int p)
   float func_000A2310(int);
   void func_000A2350(int, float);
   void func_000475E0(void *, void *, int *, float, int);
-  void func_001105E0(int, void *, int);
+  void node_set_matrix(int, void *, int);
   void *object_get_property(int, char *, int);
   void func_000120B0(int, float, int, int);
   int *s = *(int **)(p + 0x110);
@@ -259,7 +259,7 @@ void func_0001A000(int p)
   wpos[2] = *(float *)(p + 0xf0);
   wpos[1] = 0;
   func_000475E0(mat, wpos, s + 0x29, ((float *)s)[0x2c], 0);
-  func_001105E0(*(int *)(p + 0x2c), mat, 1);
+  node_set_matrix(*(int *)(p + 0x2c), mat, 1);
   int actor = p + 0x150;
   if (*(char *)(actor + 0x24))
   {

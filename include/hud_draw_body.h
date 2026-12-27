@@ -263,7 +263,7 @@
         matrix.m[14] = first.m[14];
         matrix.m[15] = first.m[15];
         int obj = *(int *)(_D_00312744 + 0x2c);
-        func_001105E0(obj, matrix.m, 0);
+        node_set_matrix(obj, matrix.m, 0);
         node_commit_matrix(obj);
         float local[4], offset[4];
         local[0] = (D_00312740 - D_001D27EC) * D_001D27FC;
@@ -275,7 +275,7 @@
         matrix.m[12] += offset[0];
         matrix.m[13] += offset[1];
         matrix.m[14] += offset[2];
-        func_001105E0(part, matrix.m, 0);
+        node_set_matrix(part, matrix.m, 0);
         func_00095A30(obj);
     }
     switch (_D_00311664) {

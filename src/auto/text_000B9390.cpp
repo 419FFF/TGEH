@@ -68,7 +68,7 @@ extern int g_player;
 extern float D_00314054, D_00314170, D_00314058, D_00314298, D_002EEE40;
 
 extern int func_0009CBE0(...);
-extern int func_001105E0(...);
+extern int node_set_matrix(...);
 extern int func_0009D280(int);
 extern int func_0001B3F0(int);
 extern int func_0013E469(...);
@@ -166,7 +166,7 @@ void lid_update(void)
     lid->speed = lid->speed < 0.0f ? -lid->speed : lid->speed * -0.8f;
     node_copy_front_matrix(lid->model, lid_turn);
     func_0012FE20(&lid_turn[0][0], 0.0f, 0.0f, lid->angle);
-    func_001105E0(lid->model, lid_turn, 0);
+    node_set_matrix(lid->model, lid_turn, 0);
     if (fabs_f(lid->speed) < 0.01f) {
       lid->state = 3;
     }
@@ -248,27 +248,27 @@ void func_000B9690(void)
   int object;
 
   object = func_0009CBE0(D_001D904C);
-  func_001105E0(*(int *)(object + 0x2c), D_003142A0, 0);
+  node_set_matrix(*(int *)(object + 0x2c), D_003142A0, 0);
   object = func_0009CBE0(D_001D9040);
-  func_001105E0(*(int *)(object + 0x2c), D_00313F30, 0);
+  node_set_matrix(*(int *)(object + 0x2c), D_00313F30, 0);
   object = func_0009CBE0(D_001D9034);
-  func_001105E0(*(int *)(object + 0x2c), D_00314130, 0);
+  node_set_matrix(*(int *)(object + 0x2c), D_00314130, 0);
   for (i = 0; i < 3; i++) {
     func_0013E469(name, D_001D9024, i + 1);
     object = func_0009CBE0(name);
-    func_001105E0(*(int *)(object + 0x2c), D_00314060[i], 0);
+    node_set_matrix(*(int *)(object + 0x2c), D_00314060[i], 0);
     func_0009D280(object);
     func_0001B3F0(object);
     *(char *)(object + 0x14) = 2;
     func_0013E469(name, D_001D9014, i + 1);
     object = func_0009CBE0(name);
-    func_001105E0(*(int *)(object + 0x2c), D_00313F90[i], 0);
+    node_set_matrix(*(int *)(object + 0x2c), D_00313F90[i], 0);
     func_0009D280(object);
     func_0001B3F0(object);
     *(char *)(object + 0x14) = 2;
     func_0013E469(name, D_001D9004, i + 1);
     object = func_0009CBE0(name);
-    func_001105E0(*(int *)(object + 0x2c), D_00314180[i], 0);
+    node_set_matrix(*(int *)(object + 0x2c), D_00314180[i], 0);
     func_0009D280(object);
     func_0001B3F0(object);
     *(char *)(object + 0x14) = 2;
@@ -326,7 +326,7 @@ void func_000B9690(void)
   malletMatrix.y = position.local.y;
   malletMatrix.z = position.local.z;
   func_0012FE20((float *)&malletMatrix, 0.0f, 0.0f, room->mallet.angle);
-  func_001105E0(room->mallet.body.model, &malletMatrix, 0);
+  node_set_matrix(room->mallet.body.model, &malletMatrix, 0);
   node_commit_matrix(room->mallet.body.model);
 
   for (i = 0; i < 3; i++) {

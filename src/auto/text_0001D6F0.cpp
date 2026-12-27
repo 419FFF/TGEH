@@ -58,7 +58,7 @@ void func_0001D6F0(int p)
   void func_0012F120(float *);
   void func_000475E0(float *, Vec *, int *, int, int *);
   void func_0004F0F0(int, float *, int *);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   void func_0004F310(int, int *);
   void func_0007C4C0(int);
   void func_000120B0(int, float, int, int);
@@ -216,7 +216,7 @@ void func_0001D6F0(int p)
     pos.y = 0.0f;
     func_000475E0(m, &pos, &s[0x4f], s[0x57], *((char *)s + 0x98) ? &s[0x52] : 0);
     func_0004F0F0(p, m, s + 1);
-    func_001105E0(*(int *)(p + 0x2c), m, 1);
+    node_set_matrix(*(int *)(p + 0x2c), m, 1);
     if (*(char *)(p + 0x174)) {
       func_0004F310(p, s + 1);
       func_0001E500(p);

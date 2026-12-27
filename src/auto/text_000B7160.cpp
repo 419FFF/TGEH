@@ -88,7 +88,7 @@ void func_000B7340(void)
   float func_00131760(void);
   float Sin(float);
   float Cos(float);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_00012D60(...);
   __declspec(align(16)) float m1[16];
@@ -113,7 +113,7 @@ void func_000B7340(void)
     m1[12] = Sin(ang) * fVar1 + m2[12];
     m1[14] = Cos(ang) * fVar1 + m2[14];
     m1[13] = m2[13] + h;
-    func_001105E0(*puVar5, m1, 0);
+    node_set_matrix(*puVar5, m1, 0);
     node_commit_matrix(*puVar5);
     func_00012D60(puVar5[-1], 0x30);
     *(char *)(puVar5 + 0x23) = 1;

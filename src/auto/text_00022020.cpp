@@ -40,7 +40,7 @@ extern "C" void func_00107C40(int, int, int);
 extern "C" void func_0008A230(int, int);
 extern "C" void func_0008A270(int, int);
 extern "C" void func_0012F120(void *);
-extern "C" void func_001105E0(int, void *, int);
+extern "C" void node_set_matrix(int, void *, int);
 extern "C" void func_000475E0(void *, void *, void *, int, void *);
 extern "C" void vec3_sub(void *, void *, void *);
 extern "C" float vec3_length_sq(void *);
@@ -245,7 +245,7 @@ void func_00022020(int actor)
       mat.pos.x = 0.0f;
       mat.pos.y = -50000.0f;
       mat.pos.z = 0.0f;
-      func_001105E0(*(int *)(actor + 0x2c), &mat, 0);
+      node_set_matrix(*(int *)(actor + 0x2c), &mat, 0);
       *walk = 10;
       walk[0x1b] = 0;
       return;
@@ -288,6 +288,6 @@ void func_00022020(int actor)
         object_snap_to_ground(actor, &mat, walk + 9, walk[0x13], 0, 0, 0);
       }
     }
-    func_001105E0(*(int *)(actor + 0x2c), &mat, 1);
+    node_set_matrix(*(int *)(actor + 0x2c), &mat, 1);
   }
 }

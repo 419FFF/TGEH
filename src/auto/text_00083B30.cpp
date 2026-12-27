@@ -124,7 +124,7 @@ int func_00083DE0(int param_1, int param_2)
   int light_create(...);
   int func_0012F120(...);
   void func_0012FE20(float *, float, float, float);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int obj;
   int id;
   Material mat;
@@ -151,7 +151,7 @@ int func_00083DE0(int param_1, int param_2)
         D_002FBBD8[*(int *)(obj + 0xe0) * 5 + 2] = light_create(&D_001D68E4, &mat);
         func_0012F120(m);
         func_0012FE20(m, 2.7488914f, -0.7853975f, 0.0f);
-        func_001105E0(D_002FBBD8[*(int *)(obj + 0xe0) * 5 + 2], m, 0);
+        node_set_matrix(D_002FBBD8[*(int *)(obj + 0xe0) * 5 + 2], m, 0);
         memset(&mat, 0, sizeof(mat));
         mat.texture = 0;
         mat.ambient = 1.0f;

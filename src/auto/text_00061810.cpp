@@ -21,7 +21,7 @@ void _func_00061810(void)
   void func_00060980(void), func_00060AA0(void);
   void node_copy_front_matrix(int, void *), func_0012F120(void *), func_0012FE20(void *, float, float, float);
   void func_0012F610(Vec3 *, void *), vec3_rotate_axis(void *, void *, Vec3 *, float);
-  void func_001105E0(void *, void *, int), func_0012F0F0(void *);
+  void node_set_matrix(void *, void *, int), func_0012F0F0(void *);
   void func_00110420(void *, int), func_00110480(int, void *, int), node_commit_matrix(void *), func_000F8FA0(int);
   __declspec(align(16)) float camMatrix[4][4];
   Vec3 axis;
@@ -61,13 +61,13 @@ void _func_00061810(void)
   camMatrix[3][0] = D_002EF410;
   camMatrix[3][1] = D_002EF414;
   camMatrix[3][2] = D_002EF418;
-  func_001105E0((void *)D_00313B60, camMatrix, 1);
+  node_set_matrix((void *)D_00313B60, camMatrix, 1);
   if (((Pads *)D_00307D08)->inputs[D_00313A6C].pressed != 0) {
     func_0012F0F0(camMatrix);
     if (((Scene *)D_00307DF8)->model->next)
       func_00110420(((Scene *)D_00307DF8)->model, ((Scene *)D_00307DF8)->model->next->unk0);
     func_00110480(((Scene *)D_00313B60)->model->unk0, ((Scene *)D_00307DF8)->model, 8);
-    func_001105E0(((Scene *)D_00307DF8)->model, camMatrix, 1);
+    node_set_matrix(((Scene *)D_00307DF8)->model, camMatrix, 1);
     node_commit_matrix(((Scene *)D_00307DF8)->model);
     func_000F8FA0(D_00307DF8);
   }
@@ -81,7 +81,7 @@ char _func_00061B20(void)
   extern float D_002EF444, D_002EF424, D_002EF448, D_002EF428, D_002EF44C, D_002EF42C;
   extern int D_00313B60;
   extern char D_002EF454, D_002EF498;
-  int _func_0012F120(...), _func_001308D0(...), _func_0012F250(...), _func_001105E0(...);
+  int _func_0012F120(...), _func_001308D0(...), _func_0012F250(...), node_set_matrix(...);
   int _func_001307B0(void *, void *, void *, float);
   float _func_0012E7B0(...);
   float t, f;
@@ -110,7 +110,7 @@ char _func_00061B20(void)
   m1[14] = -_func_0012E7B0(v, v + 3);
   _func_0012F250(m0, m1, m0);
   m0[12] = v[0]; m0[13] = v[1]; m0[14] = v[2];
-  _func_001105E0(D_00313B60, m0, 1);
+  node_set_matrix(D_00313B60, m0, 1);
   return r;
 }
 #pragma optimize("a", off)
@@ -183,7 +183,7 @@ void _func_00061EF0(void)
   extern int g_player, D_00313B60;
   extern char D_001D5450, D_001D5448;
   int node_copy_front_matrix(...), _func_00115100(...), _func_00115170(...), _func_0012F250(...), find_object_by_name(...);
-  int _func_00130620(...), _func_001105E0(...), _func_0005CCC0(...);
+  int _func_00130620(...), node_set_matrix(...), _func_0005CCC0(...);
   int uVar1, iVar2;
   int a[4], b[4];
   __declspec(align(16)) int m0[16];
@@ -201,7 +201,7 @@ void _func_00061EF0(void)
   _func_00130620(m0, a, b, 0);
   m0[12] = a[0]; m0[13] = a[1]; m0[14] = a[2];
   m0[3] = 0; m0[7] = 0; m0[11] = 0; m0[15] = 0x3f800000;
-  _func_001105E0(D_00313B60, m0, 0);
+  node_set_matrix(D_00313B60, m0, 0);
   _func_0005CCC0(4);
 }
 #pragma optimize("y", on)
@@ -247,13 +247,13 @@ void _func_00062110(void)
   extern int D_002EED64, D_002EF494, D_00313B60, D_002EF478;
   extern float D_002EF4BC, g_game_time, D_001D2A14, D_002EF4C4, D_002EF4CC;
   extern unsigned char D_002EF4C0;
-  int _func_00110330(...), _func_0012F120(...), _func_001105E0(...), node_copy_front_matrix(...), node_commit_matrix(...);
+  int _func_00110330(...), _func_0012F120(...), node_set_matrix(...), node_copy_front_matrix(...), node_commit_matrix(...);
   float _func_00131610(float, float);
   char _func_000B5650(...);
   __declspec(align(16)) float m[16];
   _func_00110330(*(int *)(D_002EED64 + 0x2c), 1);
   _func_0012F120(m);
-  _func_001105E0(D_002EF494, m, 0);
+  node_set_matrix(D_002EF494, m, 0);
   node_copy_front_matrix(D_00313B60, m);
   node_commit_matrix(D_00313B60);
   D_002EF4BC = _func_00131610(m[8], m[10]);

@@ -15,7 +15,7 @@ static __forceinline void PlaceAtEntity_B8570(int obj, char *ent)
   float Cos(float);
   void func_0012F120(float *);
   void func_0012FCF0(float *, float);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   float vec[3];
   float pos[3];
   __m128 aligned = _mm_setzero_ps();
@@ -36,7 +36,7 @@ static __forceinline void PlaceAtEntity_B8570(int obj, char *ent)
   *(int *)&mat[12] = *(int *)&pos[0];
   *(int *)&mat[13] = *(int *)&pos[1];
   *(int *)&mat[14] = *(int *)&pos[2];
-  func_001105E0(*(int *)(obj + 0x2c), mat, 0);
+  node_set_matrix(*(int *)(obj + 0x2c), mat, 0);
 }
 
 static __forceinline void ResetFlags_B8570(char *base)
@@ -88,7 +88,7 @@ void func_000B8570(void)
   float Cos(float);
   void func_0012F120(float *);
   void func_0012FCF0(float *, float);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   void func_000F9C00(int, char *);
   void func_0001B520(int, int, int);
   void func_000B7160(void);
@@ -138,7 +138,7 @@ void func_000B8570(void)
           mat[12] = pos[0];
           mat[13] = pos[1];
           mat[14] = pos[2];
-          func_001105E0(*(int *)(marker + 0x2c), mat, 0);
+          node_set_matrix(*(int *)(marker + 0x2c), mat, 0);
           func_000F9C00(marker, &D_001D8FA4);
         }
         if (D_003142EC > D_001D4C98)

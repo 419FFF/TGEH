@@ -524,7 +524,7 @@ void func_000D6490(int a,int b,int c) {
 }
 
 void func_000D64F0(void) {
- int func_0012F120(...); int MatrixStore(...); int func_0012E760(...); int func_0012F7A0(...); int func_00011E30(...); int func_001105E0(...);
+ int func_0012F120(...); int MatrixStore(...); int func_0012E760(...); int func_0012F7A0(...); int func_00011E30(...); int node_set_matrix(...);
  extern int D_0031BAB0;
  extern int D_0031B9D4;
  extern int D_00313B60;
@@ -538,7 +538,7 @@ void func_000D64F0(void) {
  r[0]=*(float *)(D_0031B9D4+0x18)+200.0f;
  *(int *)&r[1]=0x3fa78d36; r[2]=1.5707964f;
  func_00011E30(q,m,r);
- func_001105E0(D_00313B60,m,1);
+ node_set_matrix(D_00313B60,m,1);
 }
 
 void func_000D65B0(void) {

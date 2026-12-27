@@ -37,7 +37,7 @@ void func_0004CC00(int object)
     extern float _func_0009A8A0(void);
     extern void _func_001100A0(int, void *);
     extern void _func_0012F120(void *);
-    extern void _func_001105E0(int, void *, int);
+    extern void node_set_matrix(int, void *, int);
     struct Bob { int state; float offset; float home[3]; };
     float *world;
     __declspec(align(16)) float matrix[16];
@@ -57,7 +57,7 @@ void func_0004CC00(int object)
         matrix[12] = bob->home[0];
         matrix[13] = bob->home[1];
         matrix[14] = bob->home[2];
-        _func_001105E0(*(int *)(object + 0x2c), matrix, 0);
+        node_set_matrix(*(int *)(object + 0x2c), matrix, 0);
     }
     switch (bob->state) {
     case 0:
@@ -76,7 +76,7 @@ void func_0004CC00(int object)
         matrix[12] = bob->home[0];
         matrix[13] = bob->home[1];
         matrix[14] = bob->home[2];
-        _func_001105E0(*(int *)(object + 0x2c), matrix, 0);
+        node_set_matrix(*(int *)(object + 0x2c), matrix, 0);
         if (bob->offset > 1.0f) {
             bob->state = 0;
             bob->offset = _func_0009A8A0() + 1.0f;
@@ -87,7 +87,7 @@ void func_0004CC00(int object)
             matrix[12] = bob->home[0];
             matrix[13] = bob->home[1];
             matrix[14] = bob->home[2];
-            _func_001105E0(*(int *)(object + 0x2c), matrix, 0);
+            node_set_matrix(*(int *)(object + 0x2c), matrix, 0);
         }
         break;
     }
@@ -99,7 +99,7 @@ void func_0004CE20(int p)
 {
     extern float func_00131760(void);
     extern void node_copy_front_matrix(int, void *);
-    extern void func_001105E0(int, void *, int);
+    extern void node_set_matrix(int, void *, int);
     extern void node_commit_matrix(int);
     __declspec(align(16)) float local[16];
     float *f = (float *)(p + 0x110);
@@ -111,7 +111,7 @@ void func_0004CE20(int p)
             *f = func_00131760() * 0.9f + 0.1f;
             node_copy_front_matrix(*(int *)(p + 0x2c), local);
             local[13] = *(float *)(p + 0x118);
-            func_001105E0(*(int *)(p + 0x2c), local, 0);
+            node_set_matrix(*(int *)(p + 0x2c), local, 0);
             node_commit_matrix(*(int *)(p + 0x2c));
         }
         break;
@@ -132,12 +132,12 @@ void func_0004CE20(int p)
     local[13] = *(float *)(p + 0x118);
     if (*(int *)(p + 0x114) == 0)
         local[13] -= *(float *)(p + 0x110) * 1000.0f;
-    func_001105E0(*(int *)(p + 0x2c), local, 0);
+    node_set_matrix(*(int *)(p + 0x2c), local, 0);
 }
 
 void _func_0004CF70(int p) { extern float _func_00131760(void); float v=_func_00131760(); *(float*)(p+0x110)=v; int q=*(int*)(p+0x2c); *(unsigned char*)(q+0x20)&=0xfb; }
 
-void _func_0004CF90(int p) { extern void _func_001100A0(int,void*); extern void _func_0012F120(void*); extern float Sin(float); extern void _func_001105E0(int,void*,int); int *obj; __declspec(align(16)) float m[16]; float x=*(float*)(p+0x110)+0.001f; *(float*)(p+0x110)=x; if(x>1.0f) *(float*)(p+0x110)=x-1.0f; _func_001100A0(*(int*)(p+0x2c),&obj); _func_0012F120(m); m[0]=1.0f; m[5]=Sin(*(float*)(p+0x110)*6.28318024f)*0.5f+1.0f; m[10]=1.0f; m[12]=*(float*)((char*)obj+0x30); m[13]=*(float*)((char*)obj+0x34); m[14]=*(float*)((char*)obj+0x38); _func_001105E0(*(int*)(p+0x2c),m,0); }
+void _func_0004CF90(int p) { extern void _func_001100A0(int,void*); extern void _func_0012F120(void*); extern float Sin(float); extern void node_set_matrix(int,void*,int); int *obj; __declspec(align(16)) float m[16]; float x=*(float*)(p+0x110)+0.001f; *(float*)(p+0x110)=x; if(x>1.0f) *(float*)(p+0x110)=x-1.0f; _func_001100A0(*(int*)(p+0x2c),&obj); _func_0012F120(m); m[0]=1.0f; m[5]=Sin(*(float*)(p+0x110)*6.28318024f)*0.5f+1.0f; m[10]=1.0f; m[12]=*(float*)((char*)obj+0x30); m[13]=*(float*)((char*)obj+0x34); m[14]=*(float*)((char*)obj+0x38); node_set_matrix(*(int*)(p+0x2c),m,0); }
 
 // Allocates the 0x5c-byte state block for an object (stored at object+0x110) and fills it from
 // the object's properties, its world placement (position and facing angle) and its anchor offset.
@@ -298,7 +298,7 @@ void chase_enemy_update(int object)
   int func_000124E0(...);
   int func_000475E0(...);
   int object_snap_to_ground(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   float *object_get_property(...);
   int func_000120B0(...);
   extern undefined4 D_001E461C;
@@ -441,7 +441,7 @@ void chase_enemy_update(int object)
   vec[2] = 0;
   func_000475E0(matrix, &vec[1], enemy + CHASE_POSITION, enemy[CHASE_HEADING], 0);
   object_snap_to_ground(object, matrix, enemy + CHASE_POSITION, 0, enemy + CHASE_VELOCITY, 0, 0x3ba3d70a);
-  func_001105E0(*(int *)(object + 0x2c), matrix, 1);
+  node_set_matrix(*(int *)(object + 0x2c), matrix, 1);
   hitbox = (int *)(object + 0x150);
   if (*(char *)(hitbox + 9) != 0) {
     if (func_000471B0(enemy[CHASE_MOVER], enemy + CHASE_POSITION, 1) != 0) {

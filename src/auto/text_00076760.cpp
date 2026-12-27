@@ -23,7 +23,7 @@ void func_00063F30(int, float, float);
 void func_0012F120(float *);
 void func_00116130(int, float);
 void func_000A2350(int, float);
-void func_001105E0(int, void *, int);
+void node_set_matrix(int, void *, int);
 void func_00120B60(int, int);
 void func_001383B0(void);
 void func_000737F0(char *, float, int, int);
@@ -104,7 +104,7 @@ void func_00076760(void) {
     ((unsigned int *)m)[4] = 0x3bdb8bac; ((unsigned int *)m)[5] = 0x3f7f7f9d; ((unsigned int *)m)[6] = 0x3d7ecdd1;
     ((unsigned int *)m)[8] = 0xbe8be187; ((unsigned int *)m)[9] = 0x3d7c98a2; ((unsigned int *)m)[10] = 0xbf75c10d;
     ((unsigned int *)m)[12] = 0x4436e4b4; ((unsigned int *)m)[13] = 0x4308fb56; ((unsigned int *)m)[14] = 0x4311f42c;
-    func_001105E0(D_002FA55C, m, 0);
+    node_set_matrix(D_002FA55C, m, 0);
     func_00120B60(D_002FA55C, 0);
     D_002FA520 = menu_lerp(D_002FA538, D_002FA518, D_00329234);
     func_001383B0();

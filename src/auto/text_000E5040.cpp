@@ -40,7 +40,7 @@ void func_000E5040(int trigger, int obj)
     void func_001100A0(int, int *);
     void func_0012F7A0(void *, int);
     void func_0012F610(void *, int);
-    void func_001105E0(int, void *, int);
+    void node_set_matrix(int, void *, int);
     void node_commit_matrix(int);
     void func_00110330(int, int);
     void node_copy_front_matrix(int, void *);
@@ -73,7 +73,7 @@ void func_000E5040(int trigger, int obj)
             func_001100A0(*(int *)(owner->unkBA4 + 0x2c), &parent);
             func_0012F7A0(&launch_pos, parent);
             copyVecE5(&launch_mtx.m[12], &launch_pos);
-            func_001105E0(*(int *)(item->obj + 0x2c), &launch_mtx, 0);
+            node_set_matrix(*(int *)(item->obj + 0x2c), &launch_mtx, 0);
             node_commit_matrix(*(int *)(item->obj + 0x2c));
             func_00110330(*(int *)(item->obj + 0x2c), 1);
         }
@@ -91,7 +91,7 @@ void func_000E5040(int trigger, int obj)
             func_001100A0(*(int *)(owner->unkBA4 + 0x2c), &parent2);
             func_0012F7A0(&mtx.m[12], parent2);
             func_0012F610(&vel, parent2);
-            func_001105E0(*(int *)(item->obj + 0x2c), &mtx, 0);
+            node_set_matrix(*(int *)(item->obj + 0x2c), &mtx, 0);
             if (item->f > 1.7f) {
                 Vec3E5 landing_dir;
                 int parent3;
@@ -124,7 +124,7 @@ void func_000E5040(int trigger, int obj)
             func_0012ED20(&tmp, &item->v, D_001E461C * item->speed);
             tmp.y += 0.25f;
             func_0012E590(&m.m[12], &tmp);
-            func_001105E0(*(int *)(item->obj + 0x2c), &m, 0);
+            node_set_matrix(*(int *)(item->obj + 0x2c), &m, 0);
             break;
         }
         }

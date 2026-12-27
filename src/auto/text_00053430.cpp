@@ -84,7 +84,7 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 void func_000475E0(void *, float *, void *, int, void *);
 void func_0004F0F0(int, void *, char *);
-void func_001105E0(int, void *, int);
+void node_set_matrix(int, void *, int);
 void func_0004ED30(int, char *, char);
 void func_0004F310(int, char *);
 extern int g_player;
@@ -506,7 +506,7 @@ void _func_00053430(int a, char *s)
     else
         func_000475E0(mtx, pos, s + 0x138, SI(0x158), 0);
     func_0004F0F0(a, mtx, s);
-    func_001105E0(*(int *)(a + 0x2c), mtx, 1);
+    node_set_matrix(*(int *)(a + 0x2c), mtx, 1);
     if (SI(0x16c) != 0)
         func_0004ED30(a, s, sent);
     if (*(char *)(a + 0x174))

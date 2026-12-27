@@ -43,7 +43,7 @@ extern "C++" void func_0009D8D0(int);
 extern "C++" void func_0009D9E0(int);
 extern "C++" void func_000D3550(void);
 extern "C++" void node_copy_front_matrix(int, void *);
-extern "C++" void func_001105E0(int, void *, int);
+extern "C++" void node_set_matrix(int, void *, int);
 extern "C++" void node_commit_matrix(int);
 
 /* Moves a model to the root's position, lowered to the floor (func_000D3780 inlined). */
@@ -56,7 +56,7 @@ static __forceinline void place_model_000D3A60(int model)
   world[12] = root[12];
   world[13] = root[13] - D_001D3418;
   world[14] = root[14];
-  func_001105E0(model, world, 0);
+  node_set_matrix(model, world, 0);
   node_commit_matrix(model);
 }
 
@@ -96,7 +96,7 @@ void func_000D4130(int slot_index)
     float func_00131610(float, float);
     void func_0012FE20(void *, float, float, float);
     void func_00130590(void *);
-    void func_001105E0(int, void *, int);
+    void node_set_matrix(int, void *, int);
     void node_commit_matrix(int);
 
     struct { Mtx matrix; V4 start, dir, hit, cross; Mtx world; } m;
@@ -151,7 +151,7 @@ void func_000D4130(int slot_index)
     t = func_00131610(m.cross.x, m.cross.z);
     func_0012FE20(&m.matrix, 0, t, 0);
     func_00130590(&m.matrix);
-    func_001105E0(*(int *)slot, &m.matrix, 0);
+    node_set_matrix(*(int *)slot, &m.matrix, 0);
     node_commit_matrix(*(int *)slot);
     t = D_0031B7E0;
     Slot *slots = (Slot *)(slot + 0xe4);
@@ -317,7 +317,7 @@ void Piece_UpdateAll(void)
     default:
       return;
     }
-    func_001105E0(p->handle, world, 0);
+    node_set_matrix(p->handle, world, 0);
     if (settled)
       node_commit_matrix(p->handle);
   }

@@ -243,7 +243,7 @@ void particle_trail_update(S91B50 *s)
     extern S91B50_Kind D_001E40B4[];
     int vec3_sub(...);
     int vec3_add_to(...);
-    int func_001105E0(...);
+    int node_set_matrix(...);
     int node_commit_matrix(...);
     int func_0011CFC0(...);
     S91B50_Vec delta;
@@ -275,7 +275,7 @@ void particle_trail_update(S91B50 *s)
         return;
     }
     if (s->target) {
-        func_001105E0(s->node, s->target, 0);
+        node_set_matrix(s->node, s->target, 0);
         node_commit_matrix(s->node);
     }
     if (s->timer > 0.0f) {
@@ -512,7 +512,7 @@ void func_00092220(void)
 }
 
 #pragma optimize("y", on)
-void func_00092240(int param){extern int D_00306E40,D_00306E3C,D_00306E44,D_00306E48,D_00306E38;int func_0012F120(void*),func_00110420(int,int),func_001105E0(int,void*,int),node_commit_matrix(int),func_000F8F40(int),func_00110480(int,int,int),func_0011E3A0(int,int),func_0011CFC0(int,int),func_0011DED0(int);__declspec(align(16)) float local[16];int a=D_00306E40;func_0012F120(local);if(*(int*)(D_00306E3C+0x2c))func_00110420(D_00306E3C,**(int**)(D_00306E3C+0x2c));func_001105E0(D_00306E3C,local,0);node_commit_matrix(D_00306E3C);int b=func_000F8F40(*(int*)(param+0x2c));func_00110480(*(int*)(b+0xe0),D_00306E3C,8);D_00306E44=param;D_00306E48=b;func_0011E3A0(D_00306E40,0);func_0011CFC0(a+0x54,0x42200000);D_00306E38=0;func_0011DED0(D_00306E40);}
+void func_00092240(int param){extern int D_00306E40,D_00306E3C,D_00306E44,D_00306E48,D_00306E38;int func_0012F120(void*),func_00110420(int,int),node_set_matrix(int,void*,int),node_commit_matrix(int),func_000F8F40(int),func_00110480(int,int,int),func_0011E3A0(int,int),func_0011CFC0(int,int),func_0011DED0(int);__declspec(align(16)) float local[16];int a=D_00306E40;func_0012F120(local);if(*(int*)(D_00306E3C+0x2c))func_00110420(D_00306E3C,**(int**)(D_00306E3C+0x2c));node_set_matrix(D_00306E3C,local,0);node_commit_matrix(D_00306E3C);int b=func_000F8F40(*(int*)(param+0x2c));func_00110480(*(int*)(b+0xe0),D_00306E3C,8);D_00306E44=param;D_00306E48=b;func_0011E3A0(D_00306E40,0);func_0011CFC0(a+0x54,0x42200000);D_00306E38=0;func_0011DED0(D_00306E40);}
 #pragma optimize("", on)
 void func_00092300(void)
 {

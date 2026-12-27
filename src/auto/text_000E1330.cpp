@@ -29,7 +29,7 @@ void stargate_update(void)
   void MatrixStore(float *, float *);
   int func_0012F7A0(float *, float *);
   int func_00068DA0(float *, float *, float *);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   int func_00102E80(int);
   int func_000E12E0(void);
   int func_00107C40(int, int, int);
@@ -128,7 +128,7 @@ void stargate_update(void)
     axis_angle[1] = 0.0f;
     axis_angle[2] = 1.0f;
     func_00068DA0(view_mat, axis_angle, pos);
-    func_001105E0((int)D_0031FE80, view_mat, 0);
+    node_set_matrix((int)D_0031FE80, view_mat, 0);
     if (!(D_0031FEBC >= D_0031FE90))
       return;
     func_00102E80(D_0031FEE4);
@@ -303,7 +303,7 @@ bool _func_000E1EA0(int value)
 extern unsigned char *path_map;
 void func_00130620(void *, void *, void *, int);
 void MatrixStore(void *, void *);
-void func_001105E0(int, void *, int);
+void node_set_matrix(int, void *, int);
 void func_000E1F20(char *p)
 {
     char *g = (char *)path_map;
@@ -329,7 +329,7 @@ void func_000E1F20(char *p)
     v.y = *(int *)(p + 0x44);
     func_00130620(p + 0xa0, p + 0x40, &v, 0);
     MatrixStore(buf, p + 0xa0);
-    func_001105E0(*(int *)(p + 0x94), buf, 0);
+    node_set_matrix(*(int *)(p + 0x94), buf, 0);
 }
 
 #pragma optimize("", on)

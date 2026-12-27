@@ -34,7 +34,7 @@ void func_0003BED0(int owner, int state)
   int func_0012E590(...);
   int node_copy_front_matrix(...);
   int func_0012E5F0(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int func_0012F7A0(...);
   int func_0012F5B0(...);
   int func_0012E650(...);
@@ -102,7 +102,7 @@ void func_0003BED0(int owner, int state)
     func_0012E590(&dir, *(int *)(*(int *)(state + 0x310) + 4));
     node_copy_front_matrix(**(int **)(state + 0x324), &mtx);
     func_0012E5F0((char *)&mtx + 0x30, &dir, state + 0x370);
-    func_001105E0(**(int **)(state + 0x324), &mtx, 0);
+    node_set_matrix(**(int **)(state + 0x324), &mtx, 0);
     func_00110420(**(int **)(state + 0x324), **(int **)(**(int **)(state + 0x324) + 0x2c));
     func_00110480(**(int **)(*(int *)(D_00307DF8 + 0x2c) + 0x2c), **(int **)(state + 0x324), 0);
     V3BD10 *src = **(V3BD10 ***)(state + 0x324);
@@ -123,7 +123,7 @@ void func_0003BED0(int owner, int state)
       func_000A22B0(owner + 0x64, 1, prop[0], prop[1], prop[2], 0x3e4ccccd);
     }
     func_001100A0(*(int *)(owner + 0x2c), &node);
-    func_001105E0(*(int *)(*(int *)(state + 0x380) + 0x2c), node, 0);
+    node_set_matrix(*(int *)(*(int *)(state + 0x380) + 0x2c), node, 0);
   }
   }
 }

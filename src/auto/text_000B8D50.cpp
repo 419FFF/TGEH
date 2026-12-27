@@ -86,7 +86,7 @@ extern char D_001D8EB8, D_001D8FA4, D_001D9034;
 extern "C" {
 void func_001100A0(int, int *);
 void node_copy_front_matrix(int, SlideMtx *);
-void func_001105E0(int, SlideMtx *, int);
+void node_set_matrix(int, SlideMtx *, int);
 void func_0012F4C0(SlideMtx *, int, int);
 void func_0012F250(SlideMtx *, SlideMtx *, int);
 void func_0012FE20(SlideMtx *, float, float, float);
@@ -267,7 +267,7 @@ void slide_menu_update(void)
         slot_mtx.y = slot->limit;
         slot->state = 6;
       }
-      func_001105E0(slot->node, &slot_mtx, 0);
+      node_set_matrix(slot->node, &slot_mtx, 0);
       break;
     case 6:
       if (menu->current == i) {
@@ -283,13 +283,13 @@ void slide_menu_update(void)
 
     node_copy_front_matrix(slot->node, &slot_mtx);
     func_0012FE20(&slot_mtx, 0, slot->angle, 0);
-    func_001105E0(slot->node, &slot_mtx, 0);
+    node_set_matrix(slot->node, &slot_mtx, 0);
     func_000D5250(slot->node, slot->body);
     if (D_003080FC == slot->object) {
       SlideMtx world;
       func_001100A0(*(int *)(slot->object + 0x2c), &root);
       func_0012F250(&world, &parent_rel, root);
-      func_001105E0(*(int *)(D_00307DF8 + 0x2c), &world, 0);
+      node_set_matrix(*(int *)(D_00307DF8 + 0x2c), &world, 0);
     }
   }
 }

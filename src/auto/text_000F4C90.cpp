@@ -157,8 +157,8 @@ void node_copy_front_matrix(int, S_000F4C90_Mtx *);
 void node_copy_front_matrix(S_000F4C90_Frame *, S_000F4C90_Mtx *);
 void _func_00110140(S_000F4C90_Frame *, S_000F4C90_Vec3 *);
 void _func_0010FF70(S_000F4C90_Frame *, S_000F4C90_Mtx *);
-void _func_001105E0(int, S_000F4C90_Mtx *, int);
-void _func_001105E0(S_000F4C90_Frame *, S_000F4C90_Mtx *, int);
+void node_set_matrix(int, S_000F4C90_Mtx *, int);
+void node_set_matrix(S_000F4C90_Frame *, S_000F4C90_Mtx *, int);
 void node_commit_matrix(S_000F4C90_Frame *);
 void _func_00130F00(float *, S_000F4C90_Mtx *);
 void _func_0012F5B0(S_000F4C90_Vec3 *, int *, S_000F4C90_Mtx *);
@@ -336,7 +336,7 @@ void _func_000F4C90(void)
         _func_0012F120(&m1);
         _func_001308D0(q, &m1);
         m1.pos = pos;
-        _func_001105E0((S_000F4C90_Frame *)_D_00313B60, &m1, 1);
+        node_set_matrix((S_000F4C90_Frame *)_D_00313B60, &m1, 1);
         if (_D_003248A4 == 1.0f) {
             _D_00324848 = 1;
             _D_003248A4 = 0.0f;
@@ -369,7 +369,7 @@ void _func_000F4C90(void)
         m1.pos.x = _D_003248A4 * m1.m[8] * 165.0f + _D_003248B8.x;
         m1.pos.y = _D_003248A4 * m1.m[9] * 165.0f + _D_003248B8.y;
         m1.pos.z = _D_003248A4 * m1.m[10] * 165.0f + _D_003248B8.z;
-        _func_001105E0((S_000F4C90_Frame *)_D_00313B60, &m1, 1);
+        node_set_matrix((S_000F4C90_Frame *)_D_00313B60, &m1, 1);
         if (_func_000F8580(_D_00324884->unk_0x2C) && _func_000F8580(_D_0032485C->unk_0x2C) && _func_000F8580(_D_00324888->unk_0x2C) && _D_003248A4 >= 1.0f) {
             _D_00324848 = 2;
             _D_003248A4 = 0.0f;
@@ -577,7 +577,7 @@ void _func_000F4C90(void)
             obj = objs[i];
             object_activate(obj);
             MatrixScale(&m4, 0.0f);
-            _func_001105E0(obj->unk_0x2C, &m4, 0);
+            node_set_matrix(obj->unk_0x2C, &m4, 0);
             if (_D_00324848 == 1) {
                 node_commit_matrix(obj->unk_0x2C);
             }
@@ -593,7 +593,7 @@ void _func_000F4C90(void)
             m4.pos.x = Sin((angle + _D_0032484C) * (1.0f / 3.0f)) * _D_00324858 * 200.0f;
             m4.pos.y = _D_00324858 * -80.0f;
             m4.pos.z = 400.0f - Cos((angle + _D_0032484C) * (1.0f / 3.0f)) * _D_00324858 * 200.0f;
-            _func_001105E0(obj->unk_0x2C, &m4, 0);
+            node_set_matrix(obj->unk_0x2C, &m4, 0);
             if (_D_00324848 == 1) {
                 node_commit_matrix(obj->unk_0x2C);
             }

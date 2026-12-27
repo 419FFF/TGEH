@@ -289,7 +289,7 @@ void func_000CB3E0(int a, int b)
     int func_0012E6D0(...);
     int func_0012E590(...);
     int func_0012E650(...);
-    int func_001105E0(...);
+    int node_set_matrix(...);
     int node_commit_matrix(...);
     int tmp = D_00318E4C[a * 48];
     int *pa = *(int **)((char *)D_00318E40 + a * 0xc0);
@@ -314,8 +314,8 @@ void func_000CB3E0(int a, int b)
     func_0012E6D0(diff, v1, v2);
     func_0012E590(m2 + 0x30, diff);
     func_0012E650(m1 + 0x30, diff);
-    func_001105E0(pa, m1, 0);
-    func_001105E0(pb, m2, 0);
+    node_set_matrix(pa, m1, 0);
+    node_set_matrix(pb, m2, 0);
     node_commit_matrix(pa);
     node_commit_matrix(pb);
 }
@@ -338,12 +338,12 @@ void func_000CB500(void)
 #pragma optimize("y", on)
 void func_000CB540(void) {
  extern char D_00318E78,D_0031A978;extern unsigned D_001E4A30,D_001E4A34,D_001E4A38;extern volatile int D_00318D10;
- void node_copy_front_matrix(int,void *);void func_0012F5B0(void *,void *,void *);void func_0012F7A0(void *,void *);void vec3_add(void *,void *,void *);void func_0012ECA0(void *,float);void func_00068DA0(void *,void *,void *);void func_001105E0(int,void *,int);
+ void node_copy_front_matrix(int,void *);void func_0012F5B0(void *,void *,void *);void func_0012F7A0(void *,void *);void vec3_add(void *,void *,void *);void func_0012ECA0(void *,float);void func_00068DA0(void *,void *,void *);void node_set_matrix(int,void *,int);
  __declspec(align(16)) unsigned tmp[16],axis[4],v1[4],v2[4],mid[4],mat[16];
  /* Walks the table of paired entries at D_00318E78 (48 dwords per step), up to D_0031A978.
     For each pair it copies both entries' blocks, turns the two anchor points into a midpoint,
     and rotates each entry's block by pi about the axis D_001E4A30..38 (the axis lives in the
-    same table). Then it writes both results back through func_001105E0. */
+    same table). Then it writes both results back through node_set_matrix. */
  unsigned *rec=(unsigned *)&D_00318E78;
  do {
    unsigned *blockA=rec-2;node_copy_front_matrix(rec[-14],blockA);
@@ -354,9 +354,9 @@ void func_000CB540(void) {
    s=(unsigned *)rec[-11];v2[0]=s[0];v2[1]=s[1];v2[2]=s[2];
    func_0012F7A0(v1,blockA);func_0012F7A0(v2,blockB);vec3_add(mid,v1,v2);func_0012ECA0(mid,0.5f);
    tmp[0]=blockA[0];tmp[1]=blockA[1];tmp[2]=blockA[2];tmp[3]=blockA[3];tmp[4]=blockA[4];tmp[5]=blockA[5];tmp[6]=blockA[6];tmp[7]=blockA[7];tmp[8]=blockA[8];tmp[9]=blockA[9];tmp[10]=blockA[10];tmp[11]=blockA[11];tmp[12]=blockA[12];tmp[13]=blockA[13];tmp[14]=blockA[14];tmp[15]=blockA[15];
-   axis[3]=rec[30];func_00068DA0(tmp,axis,mid);func_001105E0(rec[-14],tmp,0);
+   axis[3]=rec[30];func_00068DA0(tmp,axis,mid);node_set_matrix(rec[-14],tmp,0);
    tmp[0]=blockB[0];tmp[1]=blockB[1];tmp[2]=blockB[2];tmp[3]=blockB[3];tmp[4]=blockB[4];tmp[5]=blockB[5];tmp[6]=blockB[6];tmp[7]=blockB[7];tmp[8]=blockB[8];tmp[9]=blockB[9];tmp[10]=blockB[10];tmp[11]=blockB[11];tmp[12]=blockB[12];tmp[13]=blockB[13];tmp[14]=blockB[14];tmp[15]=blockB[15];
-   axis[3]=rec[30];func_00068DA0(tmp,axis,mid);func_001105E0(rec[-11],tmp,0);
+   axis[3]=rec[30];func_00068DA0(tmp,axis,mid);node_set_matrix(rec[-11],tmp,0);
    rec+=48;
  }while((int)rec<(int)&D_0031A978);
 }
@@ -380,7 +380,7 @@ void func_000CB7B0(void) {
   int func_0013E469(char *, const char *, ...);
   int func_00110300(int, char *, int);
   void func_0012F120(void *);
-  void func_001105E0(int, void *, int);
+  void node_set_matrix(int, void *, int);
   void func_000CB500();
   char number[4];
   int i;
@@ -400,12 +400,12 @@ void func_000CB7B0(void) {
     strcat(name, number);
     *(int *)entry = func_00110300(*(int *)(D_00318D10 + 0x2c), name, 0x18);
     func_0012F120(mat);
-    func_001105E0(*(int *)entry, mat, 1);
+    node_set_matrix(*(int *)entry, mat, 1);
     *(int *)(entry + 8) = (int)((double)(i - 1) * D_001D27EC);
     strcat(name, "b");
     int butt = func_00110300(*(int *)(D_00318D10 + 0x2c), name, 0x18);
     *(int *)(entry + 0xc) = butt;
-    func_001105E0(butt, mat, 1);
+    node_set_matrix(butt, mat, 1);
     strcpy(name, "face5butt");
     func_0013E469(number, "%d", i);
     if ((int)entry < (int)&D_00319500) { strcat(name, "0"); number[1] = 0; }

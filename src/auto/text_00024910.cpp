@@ -92,7 +92,7 @@ void _func_00024910(char *o)
   void func_0012F120(Matrix_24910 *);
   void func_000475E0(Matrix_24910 *, Vec3_24910 *, Vec3_24910 *, float, void *);
   void func_0004F0F0(char *, Matrix_24910 *, void *);
-  void func_001105E0(int, Matrix_24910 *, int);
+  void node_set_matrix(int, Matrix_24910 *, int);
   void func_0004ED30(char *, void *, int);
   void func_00047040(int);
   void func_0007C4C0(char *);
@@ -467,7 +467,7 @@ void _func_00024910(char *o)
     v.y = 0.0f;
     func_000475E0(&world, &v, &s->pos, s->angle, s->view);
     func_0004F0F0(o, &world, s->patrol);
-    func_001105E0(*(int *)(o + 0x2c), &world, 1);
+    node_set_matrix(*(int *)(o + 0x2c), &world, 1);
   }
   if (s->shadow)
     func_0004ED30(o, s->patrol, 0);

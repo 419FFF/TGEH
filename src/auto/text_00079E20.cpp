@@ -233,7 +233,7 @@ int *_func_0007A4D0(int param_1, int param_2)
     void func_00103960(...);
     void node_copy_front_matrix(...);
     void func_00110420(...);
-    void func_001105E0(...);
+    void node_set_matrix(...);
     void node_commit_matrix(...);
     int func_000F8F40(...);
     void func_00110480(...);
@@ -254,7 +254,7 @@ int *_func_0007A4D0(int param_1, int param_2)
             int off = i * 0x10;
             int *p = (int *)((char *)D_002FA688 + off);
             func_00110420(D_0030809C, *(int *)((char *)D_002FA688 + off));
-            func_001105E0(*p, local, 0);
+            node_set_matrix(*p, local, 0);
             node_commit_matrix(*p);
             iVar = func_000F8F40(*(int *)(param_1 + 0x2c));
             func_00110480(*(int *)(iVar + 0xe0), *p, 8);

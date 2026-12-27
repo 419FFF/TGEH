@@ -46,7 +46,7 @@ void npc_patrol_update(int actor, int patrol)
   int func_0012F120(...);
   int func_000475E0(...);
   int func_0004F0F0(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int func_0004F310(...);
   undefined4 *animData;
   uint senseFlags;
@@ -203,7 +203,7 @@ finishAlert:
                 );
   }
   func_0004F0F0(actor,worldMatrix,patrol);
-  func_001105E0(*(undefined4 *)(actor + 0x2c),worldMatrix,1);
+  node_set_matrix(*(undefined4 *)(actor + 0x2c),worldMatrix,1);
   if (*(char *)(actor + 0x174) != '\0') {
     func_0004F310(actor,patrol);
   }

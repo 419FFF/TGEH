@@ -13,7 +13,7 @@ int func_0009CBE0(char *);
 void func_0011CFC0(int, float);
 int func_00115100(int, char *);
 void func_00115170(int, int, float *);
-void func_001105E0(int, float *, int);
+void node_set_matrix(int, float *, int);
 float func_0012E7B0(float *, float *);
 #pragma optimize("p", on)
 void func_0008B160(int param_1, int param_2, int param_3) {
@@ -39,7 +39,7 @@ void func_0008B160(int param_1, int param_2, int param_3) {
             mat[13] += *(float *)(*(int *)((char *)pinky + 0x2c) + 0x74);
             mat[14] += *(float *)(*(int *)((char *)pinky + 0x2c) + 0x78);
             mat[15] += *(float *)(*(int *)((char *)pinky + 0x2c) + 0x7c);
-            func_001105E0(*(int *)((char *)sweat + 0x2c), mat, 1);
+            node_set_matrix(*(int *)((char *)sweat + 0x2c), mat, 1);
         }
         {
             float dist = func_0012E7B0((float *)(obj + 1), (float *)(param_3 + 0x30));

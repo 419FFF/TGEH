@@ -156,7 +156,7 @@ void func_000E4340(int param_1)
   int MatrixStore(...);
   extern int D_003234BC;
   extern float D_00322838[];
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   struct L { float d0[16]; float a90[16]; float b50[16]; };
   __declspec(align(16)) L l;
@@ -168,7 +168,7 @@ void func_000E4340(int param_1)
   l.d0[12] = l.a90[12] + D_00322838[D_003234BC*4];
   l.d0[13] = l.a90[13] + D_00322838[D_003234BC*4+1];
   l.d0[14] = l.a90[14] + D_00322838[D_003234BC*4+2];
-  func_001105E0(*(int *)(*(int *)(param_1 + 0xbc0) + 0x2c),l.d0,0);
+  node_set_matrix(*(int *)(*(int *)(param_1 + 0xbc0) + 0x2c),l.d0,0);
   if (D_003234BC <= 1) {
     node_commit_matrix(*(int *)(*(int *)(param_1 + 0xbc0) + 0x2c));
   }

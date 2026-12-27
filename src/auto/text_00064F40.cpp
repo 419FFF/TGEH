@@ -61,7 +61,7 @@ void _func_00064F40(void)
   int MatrixMultiplyInPlace(...);
   int vec3_add_to(...);
   int func_0010FF70(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_00103210(...);
   int sound_play(...);
@@ -146,7 +146,7 @@ void _func_00064F40(void)
   xf[13] = D_002F7704 - D_001D55AC;
   xf[12] = D_002F7700;
   xf[14] = D_002F7708 + 80.0f;
-  func_001105E0(*(int *)(keyframe_target + 0x2c), xf, 0);
+  node_set_matrix(*(int *)(keyframe_target + 0x2c), xf, 0);
   if (!((double)float_1_0 == (double)keyframe_time)) return;
   switch (keyframe_state) {
   case 0:
@@ -162,7 +162,7 @@ void _func_00064F40(void)
   case 2:
     keyframe_flag = 0;
     keyframe_time = 0.0f;
-    func_001105E0(*(int *)(keyframe_target + 0x2c), D_002F76B0, 0);
+    node_set_matrix(*(int *)(keyframe_target + 0x2c), D_002F76B0, 0);
     node_commit_matrix(*(int *)(keyframe_target + 0x2c));
     func_00110330(*(int *)(keyframe_target + 0x2c), 0);
     break;

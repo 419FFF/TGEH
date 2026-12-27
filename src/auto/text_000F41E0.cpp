@@ -276,7 +276,7 @@ void func_000F4760(void)
   int light_create(char *, Params *);
   void func_0012F120(float *);
   void func_0012FE20(float *, float, float, float);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   void func_0010FB70(int, int, int);
   void func_00131990(char *);
   Object *find_object_by_name(char *);
@@ -302,7 +302,7 @@ void func_000F4760(void)
   }
   func_0012F120(light_matrix);
   func_0012FE20(light_matrix, -2.74889125f, 2.3561925f, 0.0f);
-  func_001105E0(D_0032487C, light_matrix, 0);
+  node_set_matrix(D_0032487C, light_matrix, 0);
   {
     Params fill;
     memset(&fill, 0, sizeof(fill));
@@ -360,7 +360,7 @@ void _func_000F49D0(int char_name, char activate)
   int stricmp_ci(int, char *);
   void func_0009D280(F4Object *);
   void func_0009D780(F4Object *);
-  void func_001105E0(F4Frame *, float *, int);
+  void node_set_matrix(F4Frame *, float *, int);
   void node_commit_matrix(F4Frame *);
   void func_00110480(int, F4Frame *, int);
   void func_0011BED0(void);
@@ -407,7 +407,7 @@ void _func_000F49D0(int char_name, char activate)
   if (activate)
     func_0009D280(g_player);
   func_0009D780(g_player);
-  func_001105E0(g_player->frame, matrix, 0);
+  node_set_matrix(g_player->frame, matrix, 0);
   node_commit_matrix(g_player->frame);
   func_00110480(root, g_player->frame, 8);
   if (activate) {

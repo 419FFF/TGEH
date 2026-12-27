@@ -114,13 +114,13 @@ void func_000DD050(void)
   extern char D_0031FC1C, D_0031F850, D_0031E6C0;
   extern int D_0031F844;
   extern float g_game_time, D_0031E6C4;
-  int node_copy_front_matrix(...), func_0012FCF0(...), func_001105E0(...), func_000D5250(...);
+  int node_copy_front_matrix(...), func_0012FCF0(...), node_set_matrix(...), func_000D5250(...);
   __declspec(align(16)) char local[0x40];
 
   if (D_0031FC1C == 5) {
     node_copy_front_matrix(D_0031F844, local);
     func_0012FCF0(local, 0x3d4ccccd);
-    func_001105E0(D_0031F844, local, 0);
+    node_set_matrix(D_0031F844, local, 0);
     func_000D5250(D_0031F844, &D_0031F850);
     if (g_game_time - D_0031E6C4 >= 0.5f)
       D_0031E6C0 = 1;
@@ -269,7 +269,7 @@ extern void __cdecl MatrixStore(void *, void *);
 extern void __cdecl _func_0012E760(void *);
 extern void __cdecl _func_0012F7A0(void *, void *);
 extern void __cdecl _func_00011E30(void *, void *, void *);
-extern void __cdecl _func_001105E0(int, void *, int);
+extern void __cdecl node_set_matrix(int, void *, int);
 extern void __cdecl node_commit_matrix(int);
 void __cdecl _func_000DD390(void)
 {
@@ -297,7 +297,7 @@ void __cdecl _func_000DD390(void)
   locals.a[1] = 1.2217305f;
   locals.a[2] = 1.5707964f;
   _func_00011E30(locals.temporary.storage.matrix, locals.m70, locals.a);
-  _func_001105E0(D_00313B60, locals.m70, 1);
+  node_set_matrix(D_00313B60, locals.m70, 1);
   if (D_0031FC30) {
     node_commit_matrix(D_00313B60);
     D_0031FC30 = 0;
@@ -341,7 +341,7 @@ void func_000DD560(int *self)
     float func_0012EA60(void *);
     void func_0012ECA0(void *, float);
     char func_000DC610(int *, void *);
-    void func_001105E0(int, void *, int);
+    void node_set_matrix(int, void *, int);
     void func_000D5250(int, void *);
     struct Vec { float x, y, z; };
     struct Obj { char unk0[0x308]; Vec vel; };
@@ -383,7 +383,7 @@ void func_000DD560(int *self)
         if (D_0031EA8C != 0)
             *(int *)(D_0031EA8C + 0x270) = 0;
     }
-    func_001105E0(self[1], &matA, 0);
+    node_set_matrix(self[1], &matA, 0);
     func_000D5250(self[1], self + 4);
     float len = func_0012E940(&obj->vel);
     if (len > D_001D35F8) {
@@ -665,7 +665,7 @@ void _func_000DDB30(void) {
     int func_0011FD30(int, int);
     int func_0012F120(float *);
     int func_0012FE20(float *, int, int, float);
-    int func_001105E0(int, float *, int);
+    int node_set_matrix(int, float *, int);
     int func_0010FB70(int, int, int);
     char *func_0009CC90(int, char *);
     int func_001100A0(int, int *);
@@ -804,7 +804,7 @@ void _func_000DDB30(void) {
     }
     func_0012F120(m);
     func_0012FE20(m, D_001E555C, D_001E5560, 0);
-    func_001105E0(D_0031FC38, m, 0);
+    node_set_matrix(D_0031FC38, m, 0);
     {
     LightDesc s2;
     memset(&s2, 0, sizeof(s2));
@@ -832,7 +832,7 @@ void _func_000DDB30(void) {
     }
     func_0012F120(m);
     func_0012FE20(m, D_001E5554, D_001E5558, 0);
-    func_001105E0(D_0031FC40, m, 0);
+    node_set_matrix(D_0031FC40, m, 0);
     p = (char *)&D_0031EC00;
     for (int j = 0; j < 5; ++j) {
         obj = *(int *)(*(int *)p + 0x2c);
@@ -921,7 +921,7 @@ void func_000DE4F0(int *self)
   void func_001031A0(int, float);
   void node_copy_front_matrix(int, void *);
   void func_000DCA80(void *, int *);
-  void func_001105E0(int, void *, int);
+  void node_set_matrix(int, void *, int);
   void func_000D5250(int, void *);
   void func_000DD770(void *, int *);
   void func_000DCB30(void);
@@ -964,7 +964,7 @@ void func_000DE4F0(int *self)
   }
   node_copy_front_matrix(self[1], xform);
   func_000DCA80(xform, self);
-  func_001105E0(self[1], xform, 0);
+  node_set_matrix(self[1], xform, 0);
   func_000D5250(self[1], self + 4);
   if (D_0031EA8C != 0) {
     func_000DD770(&D_0031E760, self);
@@ -1032,7 +1032,7 @@ void func_000DE4F0(int *self)
   }
   D_0031FCB4 = 1;
 done:
-  func_001105E0(self[1], xform, 0);
+  node_set_matrix(self[1], xform, 0);
   func_000D5250(self[1], self + 4);
   speed = vec3_length(vel);
   if (speed > D_001D35F8) {

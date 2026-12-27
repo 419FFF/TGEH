@@ -10,11 +10,11 @@ static __forceinline void copy_transform(int obj, char *name)
 {
   int find_object_by_name(char *);
   void node_copy_front_matrix(int, float *);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   __declspec(align(16)) float m[16];
   int source = *(int *)(find_object_by_name(name) + 0x2c);
   node_copy_front_matrix(source, m);
-  func_001105E0(*(int *)(obj + 0x2c), m, 1);
+  node_set_matrix(*(int *)(obj + 0x2c), m, 1);
 }
 
 /* A random number from lo to lo + range. */
@@ -58,7 +58,7 @@ extern int D_00324550, D_00324554, D_00324558;
 int func_00131460(float);
 void func_0012F120(void *);
 void func_0012FCF0(void *, float);
-void func_001105E0(int, void *, int);
+void node_set_matrix(int, void *, int);
 void func_00110330(int, int);
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
@@ -86,7 +86,7 @@ void func_000EA3E0(int param_1)
   m[12] = D_00324550;
   m[13] = D_00324554;
   m[14] = D_00324558;
-  func_001105E0(*(int *)(param_1 + 0x2c), m, 0);
+  node_set_matrix(*(int *)(param_1 + 0x2c), m, 0);
   func_00110330(*(int *)(param_1 + 0x2c), 1);
 }
 

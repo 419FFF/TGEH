@@ -130,7 +130,7 @@ int func_000BF580(int param_1, float max_turn)
   float angle_from_xz(float, float);
   float func_00012070(float, float);
   int func_000475E0(void *, void *, void *, float, void *);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   float fabs_f(float);
   State *state = (State *)param_1;
   Placement target;
@@ -168,7 +168,7 @@ int func_000BF580(int param_1, float max_turn)
   p.set(((Object *)D_00314D90)->pos);
   p.y = 0.0f;
   func_000475E0(target.mat, &p, &state->pos, state->angle, &up);
-  func_001105E0(obj->model, target.mat, 0);
+  node_set_matrix(obj->model, target.mat, 0);
   if (fabs_f(s) < max_turn) {
     return 1;
   }

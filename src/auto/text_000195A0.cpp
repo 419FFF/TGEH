@@ -9,7 +9,7 @@ void _func_000195A0(int param_1)
     void func_001100A0(int, float **);
     void node_copy_front_matrix(int, float *);
     void func_0010FF70(int, float *);
-    void func_001105E0(int, float *, int);
+    void node_set_matrix(int, float *, int);
     int func_0013E469(char *, const char *, ...);
     int func_00103210(char *);
     void func_00103990(int, int);
@@ -223,7 +223,7 @@ void _func_000195A0(int param_1)
         float *pos;
         func_001100A0(s->base, &pos);
         func_0012F7A0(cameraMatrix.m[3], pos);
-        func_001105E0(*(int *)(D_00307DF8 + 0x2c), cameraMatrix.m[0], 1);
+        node_set_matrix(*(int *)(D_00307DF8 + 0x2c), cameraMatrix.m[0], 1);
     }
     if (D_003080FC == param_1) {
         float *head;
@@ -237,6 +237,6 @@ void _func_000195A0(int param_1)
         func_0012EA60(view.m[2]);
         vec3_cross(view.m[0], view.m[1], view.m[2]);
         func_0012EA60(view.m[0]);
-        func_001105E0(*(int *)(D_00307DF8 + 0x2c), view.m[0], 0);
+        node_set_matrix(*(int *)(D_00307DF8 + 0x2c), view.m[0], 0);
     }
 }

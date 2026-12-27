@@ -171,7 +171,7 @@ float __cdecl _func_000293B0(int p, int q)
 {
   float angle_to_player(int); float func_00012070(float, float);
   int func_0012F120(...); int func_00115170(...); int MatrixMultiplyInPlace(...);
-  int func_00068DA0(...); int func_001105E0(...);
+  int func_00068DA0(...); int node_set_matrix(...);
   float f = angle_to_player(p);
   float d = func_00012070(f, *(float*)(q + 0x7c));
   float r;
@@ -193,7 +193,7 @@ float __cdecl _func_000293B0(int p, int q)
   func_00115170(*(int*)(p + 0x98), *(int*)(q + 0x80), t);
   MatrixMultiplyInPlace(t, m);
   func_00068DA0(m, b, 0);
-  func_001105E0(*(int*)(p + 0x2c), m, 0);
+  node_set_matrix(*(int*)(p + 0x2c), m, 0);
   return r;
 }
 

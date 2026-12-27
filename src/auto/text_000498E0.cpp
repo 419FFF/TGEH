@@ -11,7 +11,7 @@ void _func_000498E0(int self)
   int node_copy_front_matrix(...);
   int func_0012F7A0(...);
   int func_0012F120(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   extern int g_player;
   float func_0012E7B0(...);
@@ -66,7 +66,7 @@ void _func_000498E0(int self)
     m1[12] = local_12c[0];
     m1[13] = local_12c[1];
     m1[14] = local_12c[2];
-    func_001105E0(*(int *)(self + 0x2c), m1, 0);
+    node_set_matrix(*(int *)(self + 0x2c), m1, 0);
     node_commit_matrix(*(int *)(self + 0x2c));
     *(char *)((char *)state + 0x264) = 0;
     node_copy_front_matrix(*(int *)(self + 0x2c), m3);
@@ -114,7 +114,7 @@ void _func_000498E0(int self)
     local_12c[2] = *(int *)(self + 0xf0);
     *(float *)&local_12c[1] = 0.0f;
     func_000475E0((int)m1, local_12c, local_11c, *(float *)&local_10c[0], 0);
-    func_001105E0(*(int *)(self + 0x2c), m1, 0);
+    node_set_matrix(*(int *)(self + 0x2c), m1, 0);
     *(float *)&state[0x97] = 0.0f;
     puVar4 = object_get_property(self, D_001D2DB4, 0);
     state[0x98] = *puVar4;
@@ -129,7 +129,7 @@ void _func_000498E0(int self)
     node_copy_front_matrix(*(int *)(self + 0x2c), m1);
     vec3_scale(local_12c, m1 + 8, D_001E461C * *(float *)&state[0x98]);
     vec3_add_to(m1 + 12, local_12c);
-    func_001105E0(*(int *)(self + 0x2c), m1, 0);
+    node_set_matrix(*(int *)(self + 0x2c), m1, 0);
     func_000480E0(self, 0);
     return;
   case 3:
@@ -212,7 +212,7 @@ void func_00049F90(int *p)
   void func_000473B0(float *);
   void func_0012F120(float *);
   void func_000475E0(float *, int *, int *, float, int);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   void node_commit_matrix(int);
   void func_00045A60(int *);
   int func_000A1BB0(int *, char *);
@@ -263,7 +263,7 @@ void func_00049F90(int *p)
   v[2] = p[0xf0 / 4];
   v[1] = 0;
   func_000475E0(m, v, state + 0x1a, *fp, 0);
-  func_001105E0(p[0x2c / 4], m, 1);
+  node_set_matrix(p[0x2c / 4], m, 1);
   node_commit_matrix(p[0x2c / 4]);
   cfg[0] = 0;
   cfg[1] = 0x3f800000;
@@ -377,7 +377,7 @@ void object_activate(int);
 void func_0012F120(void *);
 void func_000475E0(void *, void *, void *, float, int);
 void object_snap_to_ground(int, void *, void *, int, int, int, int);
-void func_001105E0(int, void *, int);
+void node_set_matrix(int, void *, int);
 extern char D_0000FFFF;
 
 /* A patrolling enemy's state (the actor's +0x110). */
@@ -871,7 +871,7 @@ done:
             if (vec3_length_sq(d) > 1e-6f && !(CH(a, 0x10) & 0x20))
                 object_snap_to_ground(a, m, s->pos, 0, 0, 0, 0);
         }
-        func_001105E0(IN(a, 0x2c), m, 1);
+        node_set_matrix(IN(a, 0x2c), m, 1);
     }
     q = (char *)(a + 0x150);
     if (q[0x24]) {

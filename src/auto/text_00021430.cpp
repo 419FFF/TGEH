@@ -9,10 +9,10 @@ static __inline void set21500(float *d, float x, float y, float z) { d[0] = x; d
 
 void func_00021430(int param_1, char param_2)
 {
- int func_001105E0(...),node_commit_matrix(...),func_00110330(...);
+ int node_set_matrix(...),node_commit_matrix(...),func_00110330(...);
  float func_00131760();
  float *p=*(float **)(param_1+0x110);
- if (!param_2) { func_001105E0(*(int*)(param_1+0x2c),(int)(p+4),1);node_commit_matrix(*(int*)(param_1+0x2c)); }
+ if (!param_2) { node_set_matrix(*(int*)(param_1+0x2c),(int)(p+4),1);node_commit_matrix(*(int*)(param_1+0x2c)); }
  if (p[0x2a]>0.0f) {
   if (*((char*)p+0xbc)) func_00110330(*(int*)(param_1+0x2c),0);
   p[0x2b]=func_00131760()*p[0x2a]+p[0x29]; *(int*)p=0; return;
@@ -50,7 +50,7 @@ void func_00021500(int obj)
   int func_0012E590(...);
   int func_0012F120(...);
   int func_0012FE20(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   void func_00021410(int);
   void func_00020D20(int);
   int node_commit_matrix(...);
@@ -87,7 +87,7 @@ void func_00021500(int obj)
         func_0012E590(&s->rotation, s->spin);
         func_0012FE20(mtx, s->rotation.x, s->rotation.y, s->rotation.z);
         *(Vector21500 *) (mtx + 12) = s->position;
-        func_001105E0(*(int *) (obj + 0x2c), mtx, 1);
+        node_set_matrix(*(int *) (obj + 0x2c), mtx, 1);
         func_0012ED20(aim, (void *) (obj + 0x30), 1.05f);
         if (func_00012360(obj, (Vector21500 *) (obj + 0xe8), *(int *) (obj + 0xf4), mtx, (unsigned char) *s->radius))
         {
@@ -105,7 +105,7 @@ void func_00021500(int obj)
     case 3:
       s->mode = 0;
       func_00110330(*(int *) (obj + 0x2c), 1);
-      func_001105E0(*(int *) (obj + 0x2c), s->mtx, 1);
+      node_set_matrix(*(int *) (obj + 0x2c), s->mtx, 1);
       node_commit_matrix(*(int *) (obj + 0x2c));
       s->state = 1;
       return;
@@ -123,7 +123,7 @@ void func_00021500(int obj)
           func_00020D20(obj);
           s->mode = 0;
           func_00110330(*(int *) (obj + 0x2c), 1);
-          func_001105E0(*(int *) (obj + 0x2c), s->mtx, 1);
+          node_set_matrix(*(int *) (obj + 0x2c), s->mtx, 1);
           node_commit_matrix(*(int *) (obj + 0x2c));
         }
       }
@@ -323,7 +323,7 @@ void func_00021F20(int param_1)
 {
   int func_001100A0(...);
   int node_copy_front_matrix(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   extern int D_00313B60;
   struct V3 { float x, y, z; };
   struct Part { char unk0[0x6c]; float scale; V3 base; V3 local; };
@@ -345,6 +345,6 @@ void func_00021F20(int param_1)
   out[12] = d.x * s->scale + s->base.x;
   out[13] = d.y * s->scale + s->base.y;
   out[14] = d.z * s->scale + s->base.z;
-  func_001105E0(*(int *)(param_1 + 0x2c), out, 0);
+  node_set_matrix(*(int *)(param_1 + 0x2c), out, 0);
 }
 

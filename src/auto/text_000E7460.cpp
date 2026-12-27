@@ -177,7 +177,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
   int vec3_sub(...);
   float func_0012EA60(...);
   int vec3_cross(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_00110330(...);
   void vec3_scale(Vec16 *, Vec16 *, float);
@@ -237,7 +237,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
     rot.row[3].y = v1.y;
     rot.row[3].z = v1.z;
     m = rot;
-    func_001105E0(*(int *)(s->obj + 0x2c), &m, 0);
+    node_set_matrix(*(int *)(s->obj + 0x2c), &m, 0);
     node_commit_matrix(*(int *)(s->obj + 0x2c));
     func_00110330(*(int *)(s->obj + 0x2c), 1);
     s->t = 0.0f;
@@ -248,7 +248,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
     node_copy_front_matrix(*(int *)(s->obj + 0x2c), &m2);
     vec3_scale(&a, &m2.row[2], D_001E461C * 600.0f);
     vec3_add_to(&m2.row[3], &a);
-    func_001105E0(*(int *)(s->obj + 0x2c), &m2, 0);
+    node_set_matrix(*(int *)(s->obj + 0x2c), &m2, 0);
     if (s->a == 0) {
       v0.x = 15.0f;
       v0.y = 15.0f;

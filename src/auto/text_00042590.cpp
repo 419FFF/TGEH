@@ -55,7 +55,7 @@ void vec3_scale(void *, void *, float);
 void func_0012ECA0(void *, float);
 float func_0012EA60(float *);
 void vec3_sub(void *, void *, void *);
-void func_001105E0(int, void *, int);
+void node_set_matrix(int, void *, int);
 void func_0002E070(int, int *);
 char func_000C2BF0(void);
 void func_00044E50(void);
@@ -468,7 +468,7 @@ void _func_00042590(int a)
     }
     vec3_sub(s + 0x29, s + 0x10, s + 0x20);
     func_0012ECA0(s + 0x29, (float)D_001E4618);
-    func_001105E0(*(int *)(a + 0x2c), s + 4, 1);
+    node_set_matrix(*(int *)(a + 0x2c), s + 4, 1);
     s[0x4a] = 0;
     s[0x4b] = 0;
     s[0x4c] = 0;

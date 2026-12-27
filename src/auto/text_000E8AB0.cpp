@@ -24,7 +24,7 @@ void func_000E8AB0(void)
 {
  typedef Ent_00323500 Ent;
  typedef Mat_00323AB0 Mat;
- int func_000A1D10(int,int,int,void*,float,int); int func_001105E0(...); int func_0009D280(...); int func_0001B3F0(...);
+ int func_000A1D10(int,int,int,void*,float,int); int node_set_matrix(...); int func_0009D280(...); int func_0001B3F0(...);
  float func_000A1EE0(int); int func_00103210(...); int sound_play(...); int node_copy_front_matrix(...);
  int func_00091F00(...); int effect_start(...); int func_00063F60(int,float,float); int sound_find(...);
  int func_001031A0(int,float); float func_00131760(void); int func_00110330(...); int *object_get_property(...);
@@ -66,7 +66,7 @@ void func_000E8AB0(void)
    D_003234E0 = 2;
    func_000A1D10(D_003234EC, 1, 0, &D_0000FFFF, 24.0f, 0);
    D_003234E8 = 0.0f;
-   func_001105E0(object_node(D_00323AA0.obj), &D_00323AB0, 0);
+   node_set_matrix(object_node(D_00323AA0.obj), &D_00323AB0, 0);
    func_0009D280(D_00323AA0.obj);
    func_0001B3F0(D_00323AA0.obj);
    *(char *)(D_00323AA0.obj + 0x14) = 1;
@@ -74,7 +74,7 @@ void func_000E8AB0(void)
    last = D_001E5944[D_00323B50];
    for (i = D_001E5938[D_00323B50]; i < last; i++) {
     D_00323500[i].state = 0;
-    func_001105E0(object_node(D_00323500[i].obj), D_00323500[i].m, 0);
+    node_set_matrix(object_node(D_00323500[i].obj), D_00323500[i].m, 0);
     func_0009D280(D_00323500[i].obj);
     func_0001B3F0(D_00323500[i].obj);
     *(char *)(D_00323500[i].obj + 0x14) = 1;
@@ -237,7 +237,7 @@ void func_000E8AB0(void)
    a[13] += 100.0f;
    b = D_00323AB0;
    b.m[13] -= D_00323AF4;
-   func_001105E0(object_node(D_00323AA0.obj), &b, 0);
+   node_set_matrix(object_node(D_00323AA0.obj), &b, 0);
    node_commit_matrix(object_node(D_00323AA0.obj));
   }
   if (D_00323B00 < 0.0f) {
@@ -323,7 +323,7 @@ void func_000E9740(void)
   int func_0005CCC0(...);
   int find_object_by_name(...);
   void node_copy_front_matrix(int, float *);
-  void func_001105E0(int, const float *, int);
+  void node_set_matrix(int, const float *, int);
   void func_00131990(...);
   int func_000A1BB0(...);
   void object_activate(...);
@@ -350,10 +350,10 @@ void func_000E9740(void)
 
   obj = D_00323E88;
   node_copy_front_matrix(find_node(&D_001DC6C8), object_xform);
-  func_001105E0(object_node(obj), object_xform, 1);
+  node_set_matrix(object_node(obj), object_xform, 1);
   obj = D_00323EAC;
   node_copy_front_matrix(find_node(&D_001DC6BC), object_xform);
-  func_001105E0(object_node(obj), object_xform, 1);
+  node_set_matrix(object_node(obj), object_xform, 1);
 
   func_00131990(&D_001D9508);
   D_00323E9C = func_000A1BB0(D_00323E88, &D_001D9480);

@@ -52,7 +52,7 @@ void func_000C1BD0(void)
   int node_copy_front_matrix(...);
   int func_0012F120(...);
   int func_00130620(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   int find_object_by_name(...);
   int func_00115170(...);
@@ -81,7 +81,7 @@ void func_000C1BD0(void)
     cam.pos.y += 150.0f;
     cam.pos.x += 200.0f;
     func_00130620(&cam, &cam.pos, &player_xf.pos, 0);
-    func_001105E0(D_00313B60, &cam, 0);
+    node_set_matrix(D_00313B60, &cam, 0);
     if (D_00314ED4 == 1) {
       node_commit_matrix(D_00313B60);
     }
@@ -105,7 +105,7 @@ void func_000C1BD0(void)
   func_0012F120(&cam);
   func_00130620(&cam, &D_00314EE0, &D_00314EC4, 0);
   cam.pos = D_00314EE0;
-  func_001105E0(D_00313B60, &cam, 0);
+  node_set_matrix(D_00313B60, &cam, 0);
 }
 
 void _func_000C1E00(int param_1) { extern int func_00131310(void); unsigned int v; unsigned int same; do { v = func_00131310() & 3; same = 0; if (*(unsigned int*)(param_1 + 0x2ec) == v) same = 1; if (*(unsigned int*)(param_1 + 0x2f0) == v) same++; } while (same >= 2U); *(unsigned int*)(param_1 + 0x2ec + *(int*)(param_1 + 0x2f4) * 4) = v; *(int*)(param_1 + 0x2f4) = (*(int*)(param_1 + 0x2f4) - 1) & 1; }

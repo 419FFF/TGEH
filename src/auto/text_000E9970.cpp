@@ -10,11 +10,11 @@ static __forceinline void copy_transform(int obj, char *name)
 {
   int find_object_by_name(char *);
   void node_copy_front_matrix(int, float *);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   __declspec(align(16)) float m[16];
   int source = *(int *)(find_object_by_name(name) + 0x2c);
   node_copy_front_matrix(source, m);
-  func_001105E0(*(int *)(obj + 0x2c), m, 1);
+  node_set_matrix(*(int *)(obj + 0x2c), m, 1);
 }
 
 /* A random number from lo to lo + range. */
@@ -97,7 +97,7 @@ static __declspec(noinline) void func_000E9AE0(int *mover)
   extern float D_001E461C, D_00323ED4, D_00323E68, D_00323ECC, D_00323ED0, D_00323E6C, D_00323E74, D_00323ED8, D_00323EDC;
   extern int D_00323EAC;
   void node_copy_front_matrix(int, float *);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   Mover *p = (Mover *)mover;
   __declspec(align(16)) float self[16];
   __declspec(align(16)) float target[16];
@@ -118,7 +118,7 @@ static __declspec(noinline) void func_000E9AE0(int *mover)
     self[12] += D_00323ED4 * p->vx * D_001E461C;
     self[13] += D_001E461C * p->vy;
     self[14] += D_00323E68 * p->vx * D_001E461C;
-    func_001105E0(*(int *)(p->obj + 0x2c), self, 1);
+    node_set_matrix(*(int *)(p->obj + 0x2c), self, 1);
     if (p->timer > 1.0f) {
       p->state = 3;
       p->timer = 0.0f;
@@ -134,7 +134,7 @@ static __declspec(noinline) void func_000E9AE0(int *mover)
       p->state = 5;
       p->timer = 0.0f;
     }
-    func_001105E0(*(int *)(p->obj + 0x2c), self, 1);
+    node_set_matrix(*(int *)(p->obj + 0x2c), self, 1);
     return;
   case 4:
     p->vy -= D_001E461C * 1000.0f;
@@ -152,7 +152,7 @@ static __declspec(noinline) void func_000E9AE0(int *mover)
       p->state = 5;
       p->timer = 0.0f;
     }
-    func_001105E0(*(int *)(p->obj + 0x2c), self, 1);
+    node_set_matrix(*(int *)(p->obj + 0x2c), self, 1);
     return;
   }
 }
@@ -253,7 +253,7 @@ void func_000EA0D0(int param_1)
   extern char D_001DC6F4;
   int func_000120B0(...);
   int node_copy_front_matrix(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   extern int g_witch_state;
   extern int D_00323F20;
@@ -271,7 +271,7 @@ void func_000EA0D0(int param_1)
   func_00110330(func_00110300(*(int *)(D_00324194 + 0x2c), &D_001DC6F4, 0x18), 1);
   func_000120B0(param_1 + 0x150, 0xbf800000, 0, 1);
   node_copy_front_matrix(*(int *)(param_1 + 0x2c), m);
-  func_001105E0(*(int *)(D_00324194 + 0x2c), m, 0);
+  node_set_matrix(*(int *)(D_00324194 + 0x2c), m, 0);
   node_commit_matrix(*(int *)(D_00324194 + 0x2c));
   g_witch_state = 6;
   D_00323F20 = 5;
@@ -284,7 +284,7 @@ void func_000EA1C0(int param_1)
   extern int g_player, D_00324194, D_00324198, g_witch_state, D_003241F8;
   extern char D_001DC6F4, D_001DC6E8, D_003241E8;
   int func_0003F820(...), object_activate(...), func_0009D280(...), func_00110300(...), func_00110330(...);
-  int node_copy_front_matrix(...), func_0012F7A0(...), func_001105E0(...), node_commit_matrix(...), sound_find(...), sound_play(...);
+  int node_copy_front_matrix(...), func_0012F7A0(...), node_set_matrix(...), node_commit_matrix(...), sound_find(...), sound_play(...);
   int *state;
   int sound;
   __declspec(align(16)) float m[16];
@@ -308,7 +308,7 @@ void func_000EA1C0(int param_1)
   m[12] = v[0];
   m[13] = v[1];
   m[14] = v[2];
-  func_001105E0(*(int *)(D_00324194 + 0x2c), m, 0);
+  node_set_matrix(*(int *)(D_00324194 + 0x2c), m, 0);
   node_commit_matrix(*(int *)(D_00324194 + 0x2c));
   g_witch_state = 5;
   D_003241E8 = 0;
@@ -335,7 +335,7 @@ extern int D_00324550, D_00324554, D_00324558;
 int func_00131460(float);
 void func_0012F120(void *);
 void func_0012FCF0(void *, float);
-void func_001105E0(int, void *, int);
+void node_set_matrix(int, void *, int);
 void func_00110330(int, int);
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)

@@ -67,7 +67,7 @@ void func_000E5610(int rig)
   void func_0012F7A0(float *, float *);
   void vec3_add_to(float *, int);
   void MatrixMultiplyInPlace(float *, float *);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   void vec3_rotate(float *, float *);
   float func_00131610(float, float);
   struct Vec3 { float x, y, z; };
@@ -88,7 +88,7 @@ void func_000E5610(int rig)
   *(Vec3 *)matrix.m[3] = *(Vec3 *)&q;
   vec3_add_to(matrix.m[3], *(int *)(rig + 0xbac) + 0xc0);
   MatrixMultiplyInPlace(&matrix.m[0][0], &parent.m[0][0]);
-  func_001105E0(*(int *)(rig + 0xbac), &matrix.m[0][0], 0);
+  node_set_matrix(*(int *)(rig + 0xbac), &matrix.m[0][0], 0);
   func_0012F120(&matrix.m[0][0]);
   func_0012FE20(&matrix.m[0][0], -*(float *)(rig + 0xbbc), 0, 0);
   func_0012E760(&q.x);
@@ -97,7 +97,7 @@ void func_000E5610(int rig)
   *(Vec3 *)matrix.m[3] = *(Vec3 *)&q;
   vec3_add_to(matrix.m[3], *(int *)(rig + 0xbb0) + 0xc0);
   MatrixMultiplyInPlace(&matrix.m[0][0], &parent.m[0][0]);
-  func_001105E0(*(int *)(rig + 0xbb0), &matrix.m[0][0], 0);
+  node_set_matrix(*(int *)(rig + 0xbb0), &matrix.m[0][0], 0);
   offset.x = 0.0f;
   offset.y = 14.06f;
   offset.z = 0.0f;
@@ -108,7 +108,7 @@ void func_000E5610(int rig)
   vec3_rotate(&offset.x, &parent.m[0][0]);
   node_copy_front_matrix(*(int *)(*(int *)(rig + 0xba4) + 0x2c), &matrix.m[0][0]);
   vec3_add_to(matrix.m[3], (int)&offset);
-  func_001105E0(*(int *)(rig + 0xbb4), &matrix.m[0][0], 0);
+  node_set_matrix(*(int *)(rig + 0xbb4), &matrix.m[0][0], 0);
   func_0012F120(&matrix.m[0][0]);
   float angle = func_00131610(-offset.y, 80.0f);
   func_0012FE20(&matrix.m[0][0], angle, 0, 0);
@@ -119,7 +119,7 @@ void func_000E5610(int rig)
   vec3_add_to(matrix.m[3], *(int *)(rig + 0xbb8) + 0xc0);
   MatrixMultiplyInPlace(&matrix.m[0][0], &parent.m[0][0]);
   vec3_add_to(matrix.m[3], (int)&offset);
-  func_001105E0(*(int *)(rig + 0xbb8), &matrix.m[0][0], 0);
+  node_set_matrix(*(int *)(rig + 0xbb8), &matrix.m[0][0], 0);
 }
 
 void func_000E5960(undefined4 param_1, undefined4 param_2)
@@ -154,7 +154,7 @@ void func_000E59B0(void)
     char* func_0009CBE0(char*);
     void func_0013E469(char*, char*, int);
     void node_copy_front_matrix(int, float*);
-    void func_001105E0(int, float*, int);
+    void node_set_matrix(int, float*, int);
     __declspec(align(16)) float m[16];
     char buf[64];
     if (D_003234D4) {
@@ -172,6 +172,6 @@ void func_000E59B0(void)
         node_copy_front_matrix(*(int*)(*(int*)(p + D_003234CC * 0x74 + 0x2f0) + 0x2c), m);
         m[13] = D_003234C8 + m[13] + 325.0f;
         m[14] = m[14] + 450.0f;
-        func_001105E0(*(int*)(q + 0x2c), m, 0);
+        node_set_matrix(*(int*)(q + 0x2c), m, 0);
     }
 }

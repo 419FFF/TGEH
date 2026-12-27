@@ -58,7 +58,7 @@ void func_000BC360(void)
   int light_create(...);
   int func_0012F120(...);
   int func_0012FE20(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int func_0009C1F0(...);
   extern char D_001D68E4;
   extern int D_00314B30;
@@ -80,7 +80,7 @@ void func_000BC360(void)
   D_00314B38 = light_create(&D_001D68E4, &a);
   func_0012F120(m);
   func_0012FE20(m, 0x3fc90fd0, 0, 0);
-  func_001105E0(D_00314B38, m, 0);
+  node_set_matrix(D_00314B38, m, 0);
   func_00124AD0();
   D_00314300 = D_0033116C;
   D_0033116C = (int)&func_000BC340;

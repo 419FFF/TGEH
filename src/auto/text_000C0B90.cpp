@@ -18,7 +18,7 @@ int vec3_sub(...);
 int vec3_length(...);
 int func_00131760(...);
 int Vec3Normalize(...);
-int func_001105E0(...);
+int node_set_matrix(...);
 int object_activate(...);
 float Sin(...);
 
@@ -65,7 +65,7 @@ struct GhostPlayer {
 };
 extern GhostPlayer *D_00307DF8;
 void node_copy_front_matrix(int, GhostMtx *);
-void func_001105E0(int, GhostMtx *, int);
+void node_set_matrix(int, GhostMtx *, int);
 void func_0012E590(GhostVec3 *, const GhostVec3 *);
 void func_0012ED20(GhostVec3 *, const GhostVec3 *, float);
 void func_0012E6D0(GhostVec3 *, const GhostVec3 *, const GhostVec3 *);
@@ -100,7 +100,7 @@ void func_000C0B90(Ghost *ghost)
     case 13:
         func_0012E590(&m.pos, &ghost->drift);
         m.pos.y = Sin(g_game_time * 12.5f + ghost->bobPhase) * 70.0f + ghost->bobHeight + 50.0f;
-        func_001105E0(ghost->model, &m, 0);
+        node_set_matrix(ghost->model, &m, 0);
         break;
     case 1:
         func_0009D280(ghost);
@@ -220,11 +220,11 @@ void func_000C0B90(Ghost *ghost)
             Vec3Normalize(&push, &ghost->velocity);
             func_0012ECA0(&push, (float)*(int *)(info + 0x310));
             func_0012E590(&m.pos, &push);
-            func_001105E0(ghost->model, &m, 0);
+            node_set_matrix(ghost->model, &m, 0);
         }
         break;
     }
-    func_001105E0(ghost->model, &m, 0);
+    node_set_matrix(ghost->model, &m, 0);
     if (ghost->state != 0 && ghost->state != 9 && ghost->state != 10 && ghost->state != 11 && ghost->state != 12) {
         char query[0x970];
         node_copy_front_matrix(ghost->model, &root);
@@ -282,7 +282,7 @@ void func_000C1390(void)
     object_activate(obj);
     obj = find_object_by_name((undefined *)&D_001D9A30);
     node_copy_front_matrix(*(int *)(obj + 0x2c), m);
-    func_001105E0(*(int *)(g_player + 0x2c), m, 0);
+    node_set_matrix(*(int *)(g_player + 0x2c), m, 0);
     node_commit_matrix(*(int *)(g_player + 0x2c));
     p = *(int *)(g_player + 0x2c);
     func_00110420(p, *(int *)*(int *)(p + 0x2c));
@@ -342,7 +342,7 @@ void func_000C1570(void)
   extern float D_001D9A58, D_00314DE8, D_001D9A54;
   int func_00130620(...);
   int func_00130590(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   float *pa, *pb;
   float t[4];
   float v[4];
@@ -363,7 +363,7 @@ void func_000C1570(void)
   m[14] = t[2];
   func_00130590(m);
   m[15] = 1.0f;
-  func_001105E0(D_00313B60, m, 1);
+  node_set_matrix(D_00313B60, m, 1);
 }
 #pragma optimize("", on)
 void func_000C16B0(void)
@@ -431,7 +431,7 @@ void func_000C1870(void)
   extern unsigned short D_0031151E;
   extern undefined4 D_00314E70;
   int find_object_by_name(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_0005CCC0(...);
   undefined4 *puVar1;
@@ -444,8 +444,8 @@ void func_000C1870(void)
   iVar2 = find_object_by_name(((undefined *)&D_001D9AAC));
   D_00311524 = D_00311524 | 1;
   puVar1 = *(undefined4 **)(iVar2 + 0x110);
-  func_001105E0(*(undefined4 *)(g_player + 0x2c), ((undefined *)&D_00314E80), 0);
-  func_001105E0(*(undefined4 *)(iVar2 + 0x2c), ((undefined *)&D_00314E80), 0);
+  node_set_matrix(*(undefined4 *)(g_player + 0x2c), ((undefined *)&D_00314E80), 0);
+  node_set_matrix(*(undefined4 *)(iVar2 + 0x2c), ((undefined *)&D_00314E80), 0);
   node_commit_matrix(*(undefined4 *)(g_player + 0x2c));
   node_commit_matrix(*(undefined4 *)(iVar2 + 0x2c));
   func_00131990(((undefined *)&D_001D9A9C));
@@ -482,7 +482,7 @@ void func_000C19D0(void)
   int find_object_by_name(...);
   extern undefined D_001D9AAC;
   extern undefined4 D_00314E70;
-  int func_001105E0(...);
+  int node_set_matrix(...);
   extern undefined D_00314E80;
   int node_commit_matrix(...);
   int func_000A1C00(...);
@@ -501,7 +501,7 @@ void func_000C19D0(void)
   if (D_00314E70 != 0) {
     D_00314E70 = 0;
   }
-  func_001105E0(*(undefined4 *)(iVar2 + 0x2c),((undefined *)&D_00314E80),0);
+  node_set_matrix(*(undefined4 *)(iVar2 + 0x2c),((undefined *)&D_00314E80),0);
   node_commit_matrix(*(undefined4 *)(iVar2 + 0x2c));
   iVar2 = puVar1[0xb1];
   if (iVar2 != 0) {

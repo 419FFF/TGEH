@@ -47,7 +47,7 @@ void sound_emitter_update_position(int emitter_addr)
     }
 }
 
-void _func_00102A20(int p) { int node_copy_front_matrix(int,void*); int func_001105E0(int,void*,int); __declspec(align(16)) int a[16]; if(*(int*)(p+0xb8)){node_copy_front_matrix(*(int*)(p+0xb8),a); a[12]=*(int*)(p+0xe4); a[13]=*(int*)(p+0xe8); a[14]=*(int*)(p+0xec); func_001105E0(*(int*)(p+0xb8),a,0);} }
+void _func_00102A20(int p) { int node_copy_front_matrix(int,void*); int node_set_matrix(int,void*,int); __declspec(align(16)) int a[16]; if(*(int*)(p+0xb8)){node_copy_front_matrix(*(int*)(p+0xb8),a); a[12]=*(int*)(p+0xe4); a[13]=*(int*)(p+0xe8); a[14]=*(int*)(p+0xec); node_set_matrix(*(int*)(p+0xb8),a,0);} }
 
 /* Per-frame update of a sound emitter: once the sounds it holds are released, it
    clears the release flag and caches each sound's range on its source, the first

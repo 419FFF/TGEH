@@ -17,7 +17,7 @@ void func_0001AF40(int param_1)
   float func_000A2310(...);
   int func_0001AED0(...);
   int func_0009C1F0(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_00110480(...);
   int anim_play(...);
@@ -77,7 +77,7 @@ void func_0001AF40(int param_1)
   *(unsigned int *)(param_1 + 0x118) = uVar4;
   func_0009C1F0(*(int *)(iVar5 + 0x30), local_60);
   func_00110330(*(int *)(iVar5 + 0x30), 1);
-  func_001105E0(*(int *)(iVar5 + 0x30), local_50, 0);
+  node_set_matrix(*(int *)(iVar5 + 0x30), local_50, 0);
   node_commit_matrix(*(int *)(iVar5 + 0x30));
   func_00110480(uVar1, *(int *)(iVar5 + 0x30), 8);
   anim_play(iVar5 + 0x34, 1, 1, &D_0000FFFF, 0x41c00000, 0);

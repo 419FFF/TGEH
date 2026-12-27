@@ -80,7 +80,7 @@ void func_000B7AE0(char *param)
   void func_000D5170(void *, int);
   int find_object_by_name(char *);
   void node_copy_front_matrix(int, void *);
-  void func_001105E0(int, void *, int);
+  void node_set_matrix(int, void *, int);
   void node_commit_matrix(int);
   void func_00012D60(int *, int);
   struct Vec { float x, y, z; };
@@ -118,7 +118,7 @@ void func_000B7AE0(char *param)
   mat.pos.z += mat.at.z * 200.0f;
   g->mat = mat;
   func_000D5170(&g->mat, g->unk1950[0xb]);
-  func_001105E0(g->unk1954, &mat, 0);
+  node_set_matrix(g->unk1954, &mat, 0);
   node_commit_matrix(g->unk1954);
   func_00012D60(g->unk1950, 0x2f);
   g->unk19e0 = 1;
@@ -153,7 +153,7 @@ void func_000B7C50(int arg)
   void func_00110330(...);
   void func_00103990(...);
   void node_copy_front_matrix(...);
-  void func_001105E0(...);
+  void node_set_matrix(...);
   void node_commit_matrix(int);
   void func_000B7AB0(void);
   char *param = (char *) arg;
@@ -255,7 +255,7 @@ void func_000B7C50(int arg)
     *((float *) (state + 0x1a34)) += sy * 200.0f;
     *((float *) (state + 0x1a38)) += sz * 200.0f;
   }
-  func_001105E0(*((int *) ((*((int *) (state + 0x19f0))) + 0x2c)), mtx, 0);
+  node_set_matrix(*((int *) ((*((int *) (state + 0x19f0))) + 0x2c)), mtx, 0);
   node_commit_matrix(*((int *) (state + 0x19f4)));
 }
 
@@ -270,7 +270,7 @@ extern void func_00110330(...);
 extern void sound_play(...);
 extern void node_copy_front_matrix(...);
 extern void func_000400C0(...);
-extern void func_001105E0(...);
+extern void node_set_matrix(...);
 extern int D_00314240;
 extern int D_003142E0;
 extern int D_0031405C;
@@ -306,7 +306,7 @@ void func_000B8080(void)
           *(volatile int *)&d->state = 0;
           func_000400C0(0);
         }
-        func_001105E0(*(int *)(d->object + 0x2c), m, 0);
+        node_set_matrix(*(int *)(d->object + 0x2c), m, 0);
         break;
       }
       }

@@ -103,7 +103,7 @@ void func_00020650(int p)
   void func_0012F120(float *);
   void func_000475E0(float *, Vec *, int *, int, int *);
   void func_0004F0F0(int, float *, int *);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   void func_0004F310(int, int *);
   void func_0007C4C0(int);
   int *s;
@@ -260,7 +260,7 @@ void func_00020650(int p)
     pos.y = 0.0f;
     func_000475E0(m, &pos, &s[0x4f], s[0x57], *((char *)s + 0x98) ? &s[0x52] : 0);
     func_0004F0F0(p, m, s + 1);
-    func_001105E0(*(int *)(p + 0x2c), m, 1);
+    node_set_matrix(*(int *)(p + 0x2c), m, 1);
     if (*(char *)(p + 0x174)) {
       func_0004F310(p, s + 1);
       func_0001E500(p);
@@ -321,7 +321,7 @@ void func_00020DC0(int p)
 {
   int func_00020D20(...); int node_copy_front_matrix(...); int func_00110330(...);
   float func_000A2310(...);
-  int func_001105E0(...); int node_commit_matrix(...); int func_00110480(...);
+  int node_set_matrix(...); int node_commit_matrix(...); int func_00110480(...);
   int func_000A22B0(int *, int, int, int, float, int);
   struct Slot { int model; int anim[14]; int owner; };
   struct SlotSet { char pad[0x30]; Slot slots[8]; };
@@ -350,7 +350,7 @@ void func_00020DC0(int p)
   set->slots[i].owner = p;
   *(unsigned int *)(ctx + 0xc4) = i;
   func_00110330(set->slots[i].model, 1);
-  func_001105E0(set->slots[i].model, mtx, 0);
+  node_set_matrix(set->slots[i].model, mtx, 0);
   node_commit_matrix(set->slots[i].model);
   func_00110480(parent, set->slots[i].model, 8);
   func_000A22B0(set->slots[i].anim, 1, 1, 0x18, 24.0f, 0);
@@ -451,7 +451,7 @@ void func_00021140(int obj)
   extern void *D_00307D04;
   extern char D_001D32BC, D_001D32B4, D_001D32A0, D_001D3294, D_001D3288, D_001D327C, D_001D3270, D_001D3264, D_001D3258, D_001D3248, D_001D323C, D_001D2E3C;
   int func_00116800(...); int func_00116A90(...); int func_00116820(...); int func_0009D110(...);
-  int func_001105E0(...); int node_commit_matrix(...);
+  int node_set_matrix(...); int node_commit_matrix(...);
   int *func_0009C7A0(...);
   int func_0012F610(...);
   float sqrt_f(float);
@@ -474,7 +474,7 @@ void func_00021140(int obj)
   stf = (float *)st;
   memset(st, 0, 0xd0);
   func_0009D110(owner, st + 4);
-  func_001105E0(*(int *)(owner + 0x2c), st + 4, 0);
+  node_set_matrix(*(int *)(owner + 0x2c), st + 4, 0);
   node_commit_matrix(*(int *)(owner + 0x2c));
   prop = func_0009C7A0(owner, &D_001D32BC, 0);
   radius = 200.0f;

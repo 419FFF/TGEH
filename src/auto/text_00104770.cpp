@@ -17,7 +17,7 @@ void _func_00104770(void)
     char func_00124F50(...);
     int func_001286C0(...);
     int func_0012F120(...);
-    int func_001105E0(...);
+    int node_set_matrix(...);
     int func_00128710(...);
     int func_00110550(...);
     void func_00128A80(int, int, float);
@@ -77,7 +77,7 @@ void _func_00104770(void)
         mat[12] = pos.x;
         mat[13] = pos.y;
         mat[14] = pos.z;
-        func_001105E0(_D_00324F1C, mat, 0);
+        node_set_matrix(_D_00324F1C, mat, 0);
         memset(&info, 0, sizeof(info));
         info.name = &_D_00324EC0;
         info.a = 1.0f;

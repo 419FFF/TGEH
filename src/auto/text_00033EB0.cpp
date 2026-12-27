@@ -51,7 +51,7 @@ int func_00033EB0(char *entity, char *state)
     float func_0012EA60(float *);
     void func_0012F120(float *);
     void func_0012FE20(float *, float, float, float);
-    void func_001105E0(int, const float *, int);
+    void node_set_matrix(int, const float *, int);
     void MatrixStore(char *, const float *);
     void func_0012FCF0(float *, float);
     float vec3_length(const float *);
@@ -105,7 +105,7 @@ int func_00033EB0(char *entity, char *state)
             velocity[2] = -velocity[2];
         node_copy_front_matrix(*(int *)(entity + 0x2c), objMatrix);
         func_0012FCF0(objMatrix, (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6] * 0.1f);
-        func_001105E0(*(int *)(entity + 0x2c), objMatrix, 0);
+        node_set_matrix(*(int *)(entity + 0x2c), objMatrix, 0);
         MatrixStore(state + 0x10, objMatrix);
         vec3_rotate(velocity, objMatrix);
         *(float *)(state + 0xb0) = velocity[0];
@@ -167,7 +167,7 @@ int func_00033EB0(char *entity, char *state)
     newMatrix[13] = objMatrix[13];
     newMatrix[14] = objMatrix[14];
     if (stickAngle != 0.0f) {
-        func_001105E0(*(int *)(entity + 0x2c), newMatrix, 0);
+        node_set_matrix(*(int *)(entity + 0x2c), newMatrix, 0);
         MatrixStore(state + 0x10, newMatrix);
     }
     return moveMode;
@@ -344,7 +344,7 @@ static __declspec(noinline) void func_00034A60(Entity34730 *entity, char *query,
   float func_0012EA60(float *);
   float func_00131240(float);
   void func_0012FCF0(float *, float);
-  void func_001105E0(int, const float *, int);
+  void node_set_matrix(int, const float *, int);
   void MatrixStore(char *, const float *);
   float forward[4];
   float normal[4];
@@ -372,7 +372,7 @@ static __declspec(noinline) void func_00034A60(Entity34730 *entity, char *query,
     else
       func_0012FCF0(matrix, 0.05f);
   }
-  func_001105E0(entity->h2c, matrix, 0);
+  node_set_matrix(entity->h2c, matrix, 0);
   MatrixStore(state + 0x10, matrix);
 }
 

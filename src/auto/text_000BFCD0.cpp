@@ -73,7 +73,7 @@ void _func_000BFCD0(void)
   void node_copy_front_matrix(int, void *);
   void func_001100A0(int, void *);
   void func_0012F7A0(void *, void *);
-  void func_001105E0(int, void *, int);
+  void node_set_matrix(int, void *, int);
   void node_commit_matrix(int);
   int func_00110300(int, char *, int);
   int func_00103210(char *);
@@ -436,7 +436,7 @@ void _func_000BFCD0(void)
           if (other)
             func_000A2350(other + 0x64, now);
           node_copy_front_matrix(from, &pm);
-          func_001105E0(to, &pm, 0);
+          node_set_matrix(to, &pm, 0);
           node_commit_matrix(to);
           func_000BEB80(from);
           D_00314D40 = clip;

@@ -19,7 +19,7 @@ extern void* D_00313B60;
 static int keyframe_target;
 static int keyframe_node;
 void node_copy_front_matrix(void*,void*);
-void func_001105E0(void*,void*,int);
+void node_set_matrix(void*,void*,int);
 #pragma optimize("y", on)
 
 #pragma optimize("", on)

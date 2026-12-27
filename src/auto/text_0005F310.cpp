@@ -45,7 +45,7 @@ void func_0005F310(char param_1)
   int vec3_add_to(...);
   int func_00130620(...);
   extern undefined g_cameraLookAt;
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int func_00110420(...);
   int func_00110480(...);
   int func_0012E760(...);
@@ -133,7 +133,7 @@ store_n:
     *(int *)&work.view.pos.y = *(int *)&D_002EEF0C;
     *(int *)&work.view.pos.z = *(int *)&D_002EEF10;
     *(int *)&work.view.pos.w = D_002EEF14;
-    func_001105E0(D_00313B60,&work.view,0);
+    node_set_matrix(D_00313B60,&work.view,0);
     if (**(int **)(D_00313B60 + 0x2c) != 0) {
       func_00110420(**(int **)(D_00313B60 + 0x2c),D_00313B60);
     }

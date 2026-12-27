@@ -95,7 +95,7 @@ void _func_000DAE60(void)
   return;
 }
 void func_000DAFF0(void) {
- int func_0012F120(...); int MatrixStore(...); int func_0012E760(...); int func_0012F7A0(...); int func_00011E30(...); int func_001105E0(...);
+ int func_0012F120(...); int MatrixStore(...); int func_0012E760(...); int func_0012F7A0(...); int func_00011E30(...); int node_set_matrix(...);
  extern int D_0031E514,D_00313B60;
  __declspec(align(16)) float m[16]; __declspec(align(16)) float q[16]; float r[3]; float v[4];
  int self=D_0031E514;
@@ -108,7 +108,7 @@ void func_000DAFF0(void) {
  r[0]=*(float *)(*(int *)(self+0x14)+0x18)+1500.0f;
  r[1]=1.5707964f; r[2]=1.5707964f;
  func_00011E30(q,m,r);
- func_001105E0(D_00313B60,m,1);
+ node_set_matrix(D_00313B60,m,1);
 }
 
 void func_000DB0B0(void) {

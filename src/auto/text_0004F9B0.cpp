@@ -376,7 +376,7 @@ void func_00050130(GuardObject *obj, GuardState *s)
   void func_0012F120(GuardMatrix *);
   void func_000475E0(GuardMatrix *, GuardVec *, GuardVec *, float, GuardVec *);
   void func_0004F0F0(GuardObject *, GuardMatrix *, GuardState *);
-  void func_001105E0(int, GuardMatrix *, int);
+  void node_set_matrix(int, GuardMatrix *, int);
   void func_0004F310(GuardObject *, GuardState *);
   __declspec(align(16)) GuardMatrix matrix;
   GuardAnim *anim;
@@ -540,7 +540,7 @@ void func_00050130(GuardObject *obj, GuardState *s)
   pos.y = 0.0f;
   func_000475E0(&matrix, &pos, &s->goal, s->heading, &s->offset);
   func_0004F0F0(obj, &matrix, s);
-  func_001105E0(obj->model, &matrix, 1);
+  node_set_matrix(obj->model, &matrix, 1);
   if (obj->shadow)
     func_0004F310(obj, s);
 }

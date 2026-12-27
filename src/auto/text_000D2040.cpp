@@ -59,7 +59,7 @@ void _func_000D2040(void)
   void _func_0012ECA0(float *, float);
   void _func_0012E5F0(float *, float *, float *);
   void MatrixMultiplyInPlace(float *, float *);
-  void _func_001105E0(unsigned, float *, int);
+  void node_set_matrix(unsigned, float *, int);
   unsigned target;
   int *entry;
   int index;
@@ -168,7 +168,7 @@ void _func_000D2040(void)
       _func_0012ECA0(offset, D_00318E04);
       _func_0012E5F0(blend + 12, D_00318E08, offset);
       MatrixMultiplyInPlace(blend, proj);
-      _func_001105E0(target, blend, 1);
+      node_set_matrix(target, blend, 1);
       return;
 
   }
@@ -199,7 +199,7 @@ void RotatingPlatform_Update(void)
     void node_copy_front_matrix(unsigned, float *);
     void func_0012F120(float *);
     void func_0012FCF0(float *, float);
-    void func_001105E0(unsigned, float *, int);
+    void node_set_matrix(unsigned, float *, int);
     int func_001031C0(unsigned, char *);
     void func_00103990(int, int);
     void func_000B6600(int);
@@ -301,7 +301,7 @@ void RotatingPlatform_Update(void)
         mtx_a[12] = mtx_c[12];
         mtx_a[13] = mtx_c[13];
         mtx_a[14] = mtx_c[14];
-        func_001105E0(*(unsigned *)(D_00318D10 + 0x2c), mtx_a, 1);
+        node_set_matrix(*(unsigned *)(D_00318D10 + 0x2c), mtx_a, 1);
         if (D_0031A954) {
             int activeCount = 0;
             if (D_00318D1C)
@@ -331,7 +331,7 @@ void _func_000D2750(void)
 {
     extern unsigned D_00308158, g_player;
     int func_00103210(...); int func_00102E80(...); int func_00110420(...); int func_00110480(...);
-    int func_00110330(...); int node_copy_front_matrix(...); int func_001105E0(...); int node_commit_matrix(...);
+    int func_00110330(...); int node_copy_front_matrix(...); int node_set_matrix(...); int node_commit_matrix(...);
     int func_000CC130(...); int func_000CD0A0(...); int object_get_property(...); int func_000CC7C0(...);
     int func_0005CCC0(...); int func_0002D7B0(...); int object_activate(...); int func_001033A0(...);
     int func_000CCB10(...); int func_00100C30(...);
@@ -350,7 +350,7 @@ void _func_000D2750(void)
     func_00110330(*(unsigned *)(D_00318D10+0x2c),1);
     node_copy_front_matrix(*(unsigned *)(D_00318D10+0x2c),child_mtx);
     child_mtx[12]=0;child_mtx[13]=0;child_mtx[14]=0;
-    func_001105E0(*(unsigned *)(D_00318D10+0x2c),child_mtx,1);
+    node_set_matrix(*(unsigned *)(D_00318D10+0x2c),child_mtx,1);
     node_commit_matrix(*(unsigned *)(D_00318D10+0x2c));
     unsigned parent=**(unsigned **)(*(unsigned *)(D_00318D10+0x2c)+0x2c);
     if(parent) func_00110420(parent,*(unsigned *)(D_00318D10+0x2c));
@@ -369,7 +369,7 @@ void _func_000D2750(void)
     node_copy_front_matrix(*(unsigned *)(D_00318D14+0x2c),parent_mtx);
     node_copy_front_matrix(*(unsigned *)(D_00318D10+0x2c),cam_mtx);
     cam_mtx[12]=parent_mtx[12];cam_mtx[13]=parent_mtx[13];cam_mtx[14]=parent_mtx[14];
-    func_001105E0(*(unsigned *)(D_00318D10+0x2c),cam_mtx,1);
+    node_set_matrix(*(unsigned *)(D_00318D10+0x2c),cam_mtx,1);
     node_commit_matrix(*(unsigned *)(D_00318D10+0x2c));
     func_000CC7C0();
     D_0031A954=1;D_0031A955=1;D_0031A9E4=0;
@@ -390,7 +390,7 @@ void func_000D2A00(void)
   int func_0005CCC0(...);
   int func_000A29C0(...);
   int func_000A2840(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   extern undefined4 D_0031AD00;
   extern undefined D_0031AD50;
   extern undefined4 D_0031ADF0;
@@ -422,9 +422,9 @@ void func_000D2A00(void)
   func_0005CCC0(1);
   func_000A29C0(0);
   func_000A2840();
-  func_001105E0(D_0031AD00,((undefined *)&D_0031AD50),0);
-  func_001105E0(D_0031ADF0,((undefined *)&D_0031AE40),0);
-  func_001105E0(*(undefined4 *)(D_0031B7E8 + 0x2c),((undefined *)&D_0031B7F0),0);
+  node_set_matrix(D_0031AD00,((undefined *)&D_0031AD50),0);
+  node_set_matrix(D_0031ADF0,((undefined *)&D_0031AE40),0);
+  node_set_matrix(*(undefined4 *)(D_0031B7E8 + 0x2c),((undefined *)&D_0031B7F0),0);
   node_commit_matrix(D_0031AD00);
   node_commit_matrix(D_0031ADF0);
   uVar1 = find_object_by_name(((undefined *)&D_001D7BD4));
@@ -470,7 +470,7 @@ void func_000D2BC0(void)
   void vec3_sub_out(float *, float *, V3_D2DF0 *);
   float func_0012E970(float *);
   int node_copy_front_matrix(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   char hit = 0;
   float speed;
   float dist;
@@ -496,7 +496,7 @@ void func_000D2BC0(void)
         node_copy_front_matrix(m->obj, mat);
         func_0012ED50(step, &m->dir, speed);
         func_0012E5C0(&mat[12], step);
-        func_001105E0(m->obj, mat, 0);
+        node_set_matrix(m->obj, mat, 0);
         dist = func_0012E780(&mat[12], &m->pos);
         switch (m->kind) {
         case 0:
@@ -564,7 +564,7 @@ char _func_000D2DF0(int *pos, int *dst)
     void node_copy_front_matrix(unsigned, float *);
     float _func_0009A8A0(void);
     void _func_0012FE20(float *, float, float, float);
-    void _func_001105E0(unsigned, float *, int);
+    void node_set_matrix(unsigned, float *, int);
     void node_commit_matrix(unsigned);
     __declspec(align(16)) float m[16];
     W *e = (W *)D_0031B3C0;
@@ -575,7 +575,7 @@ char _func_000D2DF0(int *pos, int *dst)
             e->spin.set(0.0f, 0.0f, _func_0009A8A0() * 6.2831855f - 3.1415927f);
             e->angles.set(1.5707964f, 0.0f, _func_0009A8A0() * 6.2831855f - 3.1415927f);
             _func_0012FE20(m, e->angles.x, e->angles.y, e->angles.z);
-            _func_001105E0(e->key, m, 0);
+            node_set_matrix(e->key, m, 0);
             node_commit_matrix(e->key);
             ((int *)&e->pos)[0] = dst[0]; ((int *)&e->pos)[1] = dst[1]; ((int *)&e->pos)[2] = dst[2];
             e->vel.set(0.0f, 0.0f, 0.0f);

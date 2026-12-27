@@ -97,7 +97,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
   void func_0012E750(void *);
   void func_000475E0(void *, void *, void *, float, void *);
   void func_0004F0F0(Actor_50860 *, void *, PathWalker_50860 *);
-  void func_001105E0(int, void *, int);
+  void node_set_matrix(int, void *, int);
   void func_0004F310(Actor_50860 *, PathWalker_50860 *);
   int object_get_property(Actor_50860 *, const char *, int);
   void func_0012F250(void *, void *, void *);
@@ -291,7 +291,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
   else
     func_000475E0(&matrix, &scale, &walker->pos, walker->heading, 0);
   func_0004F0F0(actor, &matrix, walker);
-  func_001105E0(actor->node, &matrix, 1);
+  node_set_matrix(actor->node, &matrix, 1);
   if (actor->hit)
     func_0004F310(actor, walker);
   if (D_003080FC == actor && object_get_property(actor, "playerstandon", 0)) {
@@ -304,7 +304,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
     func_0012EA60(&stand.m[8]);
     vec3_cross(&stand.m[0], &stand.m[4], &stand.m[8]);
     func_0012EA60(&stand.m[0]);
-    func_001105E0(*(int *)(g_player + 0x2c), &stand, 1);
+    node_set_matrix(*(int *)(g_player + 0x2c), &stand, 1);
   }
 }
 

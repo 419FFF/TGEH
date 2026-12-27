@@ -162,7 +162,7 @@ void func_000567A0(char* actor)
     float func_0012E7B0(char*, char*);
     void func_0012E750(void*);
     void func_000475E0(void*, void*, void*, float, void*);
-    void func_001105E0(int, void*, int);
+    void node_set_matrix(int, void*, int);
     void func_0004F310(char*, char*);
     __m128 alignment = _mm_setzero_ps();
     char* state = (char*)(*(int*)(actor + 0x110) + (int)&D_001E461C - (int)&D_001E461C);
@@ -252,7 +252,7 @@ void func_000567A0(char* actor)
     } else {
         func_000475E0(matrix, up, state + 0x138, *(float*)(state + 0x158), 0);
     }
-    func_001105E0(*(int*)(actor + 0x2c), matrix, 1);
+    node_set_matrix(*(int*)(actor + 0x2c), matrix, 1);
     if (actor[0x174]) func_0004F310(actor, state);
 }
 #pragma optimize("", on)

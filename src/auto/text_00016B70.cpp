@@ -88,7 +88,7 @@ void func_00016B70(void *param_1)
   void func_000B7810(void);
   int func_001313C0(float);
   void func_00110330(int, int);
-  void func_001105E0(int, void *, int);
+  void node_set_matrix(int, void *, int);
 
   Dropper_16B70 *p = (Dropper_16B70 *)param_1;
   Matrix_16B70 matrix, camera;
@@ -236,7 +236,7 @@ void func_00016B70(void *param_1)
     *(Vec3_16B70 *)&matrix.m[0] = right;
     *(Vec3_16B70 *)&matrix.m[4] = up;
     *(Vec3_16B70 *)&matrix.m[8] = dir;
-    func_001105E0(p->actor->node, &matrix, 1);
+    node_set_matrix(p->actor->node, &matrix, 1);
   }
 }
 
@@ -251,7 +251,7 @@ int func_000172A0(int *p)
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
-void func_000172B0(int param_1) { int func_0005C5E0(...); int func_0012F120(...); int object_get_property(...); int func_0012FE20(void*,float,float,float); int func_00110330(...); int func_001105E0(...); int node_commit_matrix(...); int func_00110550(...); int func_0010FBA0(...); int object_activate(...); extern int _D_002EB038; extern int _D_001D2BD8; extern int _D_001D2BC4; extern float _D_001D2BC0; extern int _D_002EB058; extern int _D_002EB060; extern int _D_002EB05C; extern int _D_002EB064; extern int _D_003080B0; __declspec(align(16)) float local[16]; func_0005C5E0(&_D_002EB038); func_0012F120(local); int *p=(int*)object_get_property(param_1,&_D_001D2BD8,0); ((int*)local) [12]=p[0]; ((int*)local) [13]=p[1]; ((int*)local) [14]=p[2]; float *q=(float*)object_get_property(param_1,&_D_001D2BC4,0); func_0012FE20(local,q[0] * 0.0174532942f,q[1] * 0.0174532942f,q[2] * 0.0174532942f); if (_D_002EB058) func_00110330(_D_002EB058,1); if (_D_002EB060) func_00110330(_D_002EB060,1); if (_D_002EB05C) func_00110330(_D_002EB05C,0); if (_D_002EB064) func_00110330(_D_002EB064,0); func_001105E0(*(int*)(param_1+0x2c),local,0); node_commit_matrix(*(int*)(param_1+0x2c)); func_00110550(*(int*)(_D_003080B0+0x2c),*(int*)(param_1+0x2c),8); func_0010FBA0(*(int*)(param_1+0x2c),**(int**)(param_1+0x58)); object_activate(param_1); }
+void func_000172B0(int param_1) { int func_0005C5E0(...); int func_0012F120(...); int object_get_property(...); int func_0012FE20(void*,float,float,float); int func_00110330(...); int node_set_matrix(...); int node_commit_matrix(...); int func_00110550(...); int func_0010FBA0(...); int object_activate(...); extern int _D_002EB038; extern int _D_001D2BD8; extern int _D_001D2BC4; extern float _D_001D2BC0; extern int _D_002EB058; extern int _D_002EB060; extern int _D_002EB05C; extern int _D_002EB064; extern int _D_003080B0; __declspec(align(16)) float local[16]; func_0005C5E0(&_D_002EB038); func_0012F120(local); int *p=(int*)object_get_property(param_1,&_D_001D2BD8,0); ((int*)local) [12]=p[0]; ((int*)local) [13]=p[1]; ((int*)local) [14]=p[2]; float *q=(float*)object_get_property(param_1,&_D_001D2BC4,0); func_0012FE20(local,q[0] * 0.0174532942f,q[1] * 0.0174532942f,q[2] * 0.0174532942f); if (_D_002EB058) func_00110330(_D_002EB058,1); if (_D_002EB060) func_00110330(_D_002EB060,1); if (_D_002EB05C) func_00110330(_D_002EB05C,0); if (_D_002EB064) func_00110330(_D_002EB064,0); node_set_matrix(*(int*)(param_1+0x2c),local,0); node_commit_matrix(*(int*)(param_1+0x2c)); func_00110550(*(int*)(_D_003080B0+0x2c),*(int*)(param_1+0x2c),8); func_0010FBA0(*(int*)(param_1+0x2c),**(int**)(param_1+0x58)); object_activate(param_1); }
 #pragma optimize("y", on)
 void func_000173D0(int param_1) { int func_0006B5A0(int,int*); int node_copy_front_matrix(int,float*); int node_commit_matrix(int); int func_0012F7A0(int*,float*); int func_000F8F40(int); int func_0005C500(int*,int,int*,float); int func_0012F610(...); int func_001031C0(int,int*); int func_00103990(...); int func_001031A0(...); int func_00016970(...); extern int _D_001D2B50; extern int _D_00314240; extern int _D_002EB070; extern int _D_002EB078; extern int _D_002EB07C; extern int _D_002EB080; extern float g_game_time; extern float _D_001D2808; extern int _D_001D2B28; extern float _D_002EB074; extern int _D_002EB0A8; extern char _D_002EB094; extern char _D_002EB0AD; __declspec(align(16)) float m[16]; int v[4]; func_0006B5A0(param_1,&_D_001D2B50); *(char*)(_D_00314240+0x19e0)=1; _D_002EB070=param_1; node_copy_front_matrix(*(int*)(param_1+0x2c),m); node_commit_matrix(*(int*)(param_1+0x2c)); v[0]=*(int*)(param_1+0xe8); v[1]=*(int*)(param_1+0xec); v[2]=*(int*)(param_1+0xf0); func_0012F7A0(v,m); func_0005C500(&_D_002EB078,func_000F8F40(*(int*)(param_1+0x2c)),v,10000.0f); _D_002EB078=0; _D_002EB07C=0x41f00000; _D_002EB080=0x41900000; func_0012F610(&_D_002EB078,_D_00314240+0x27c0); _D_002EB074=_D_001D2808+g_game_time; _D_002EB0A8=func_001031C0(param_1,&_D_001D2B28); func_00103990(_D_002EB0A8,1); func_001031A0(_D_002EB0A8,0); _D_002EB094=0; _D_002EB0AD=1; func_00016970(&_D_002EB070); }
 #pragma optimize("", on)
@@ -264,7 +264,7 @@ int func_000174F0(int *p)
 }
 
 #pragma optimize("y", on)
-void func_00017500(int param_1) { int func_0005C5E0(...); int func_0012F120(...); int object_get_property(...); int func_0012FE20(float*,float,float,float); int func_001105E0(...); int node_commit_matrix(...); extern int _D_002EB078; extern int _D_001D2BD8; extern int _D_001D2BC4; extern int _D_00314240; __declspec(align(16)) float local[16]; func_0005C5E0(&_D_002EB078); func_0012F120(local); int *p=(int*)object_get_property(param_1,&_D_001D2BD8,0); ((int*)local)[12]=p[0]; ((int*)local)[13]=p[1]; ((int*)local)[14]=p[2]; float *q=(float*)object_get_property(param_1,&_D_001D2BC4,0); func_0012FE20(local,q[0]*0.0174532942f,q[1]*0.0174532942f,q[2]*0.0174532942f); func_001105E0(*(int*)(param_1+0x2c),local,0); node_commit_matrix(*(int*)(param_1+0x2c)); *(char*)(_D_00314240+0x19e0)=0; }
+void func_00017500(int param_1) { int func_0005C5E0(...); int func_0012F120(...); int object_get_property(...); int func_0012FE20(float*,float,float,float); int node_set_matrix(...); int node_commit_matrix(...); extern int _D_002EB078; extern int _D_001D2BD8; extern int _D_001D2BC4; extern int _D_00314240; __declspec(align(16)) float local[16]; func_0005C5E0(&_D_002EB078); func_0012F120(local); int *p=(int*)object_get_property(param_1,&_D_001D2BD8,0); ((int*)local)[12]=p[0]; ((int*)local)[13]=p[1]; ((int*)local)[14]=p[2]; float *q=(float*)object_get_property(param_1,&_D_001D2BC4,0); func_0012FE20(local,q[0]*0.0174532942f,q[1]*0.0174532942f,q[2]*0.0174532942f); node_set_matrix(*(int*)(param_1+0x2c),local,0); node_commit_matrix(*(int*)(param_1+0x2c)); *(char*)(_D_00314240+0x19e0)=0; }
 #pragma optimize("y", on)
 void func_000175B0(int param_1)
 {
@@ -378,7 +378,7 @@ void func_00017760(int param_1)
     int func_0012F120(...);
     int object_get_property(...);
     int func_0012FE20(float*,float,float,float);
-    int func_001105E0(...);
+    int node_set_matrix(...);
     int node_commit_matrix(...);
     extern char _D_002EB0B8[];
     extern int _D_00314240;
@@ -409,7 +409,7 @@ found:
     ((int*)local)[12]=p[0]; ((int*)local)[13]=p[1]; ((int*)local)[14]=p[2];
     float *q=(float*)object_get_property(param_1,&_D_001D2BC4,0);
     func_0012FE20(local,q[0]*0.0174532942f,q[1]*0.0174532942f,q[2]*0.0174532942f);
-    func_001105E0(*(int*)(param_1+0x2c),local,0);
+    node_set_matrix(*(int*)(param_1+0x2c),local,0);
     node_commit_matrix(*(int*)(param_1+0x2c));
 }
 
@@ -505,7 +505,7 @@ void enemy_ai_update(int enemy)
   int func_0007C3F0(...);
   int func_0012F120(...);
   int func_000475E0(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int func_0004F310(...);
   int func_0007C4C0(...);
   int *ai;
@@ -638,7 +638,7 @@ void enemy_ai_update(int enemy)
   *(int *)&offset[2] = *(int *)(enemy + 0xf0);
   offset[1] = 0.0f;
   func_000475E0(mat, offset, ai + 0x4f, ai[0x57], 0);
-  func_001105E0(*(int *)(enemy + 0x2c), mat, 1);
+  node_set_matrix(*(int *)(enemy + 0x2c), mat, 1);
   if (*(char *)(enemy + 0x174) != 0) {
     func_0004F310(enemy, ai + 1);
     func_0007C4C0(enemy);

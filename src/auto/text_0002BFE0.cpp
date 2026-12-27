@@ -90,7 +90,7 @@ void func_0002C170(int object)
   void vec3_scale(int *, int *, float);
   void MatrixStore(int *, const int *);
   void vec3_add_to(int *, const int *);
-  void func_001105E0(int, const int *, int);
+  void node_set_matrix(int, const int *, int);
   void vec3_sub(int *, const int *, const int *);
   void func_0012F7A0(int *, const int *);
   void node_copy_front_matrix(int, int *);
@@ -152,7 +152,7 @@ void func_0002C170(int object)
       vec3_scale(offset, state + 0x14, fraction * timers[0x1b]);
       MatrixStore(pose, state + 4);
       vec3_add_to(pose + 12, offset);
-      func_001105E0(state[1], pose, 0);
+      node_set_matrix(state[1], pose, 0);
       newPosition[0] = pose[12];
       newPosition[1] = pose[13];
       newPosition[2] = pose[14];
@@ -181,7 +181,7 @@ void func_0002C170(int object)
       }
       node_copy_front_matrix(*((int *) (g_player + 0x2c)), playerPose);
       vec3_add_to(playerPose + 12, movement);
-      func_001105E0(*((int *) (g_player + 0x2c)), playerPose, 0);
+      node_set_matrix(*((int *) (g_player + 0x2c)), playerPose, 0);
       if ((*((char *) (state + 0x1e))) || (D_0031151C <= 0))
       {
         return;
@@ -241,7 +241,7 @@ void func_0002C170(int object)
       vec3_scale(returnMovement, state + 0x14, fraction * timers[0x1b]);
       MatrixStore(returnPose, state + 4);
       vec3_add_to(returnPose + 12, returnMovement);
-      func_001105E0(state[1], returnPose, 0);
+      node_set_matrix(state[1], returnPose, 0);
       return;
     }
 
@@ -312,7 +312,7 @@ void func_0002C770(int object)
   void vec3_scale(int *, int *, float);
   void MatrixStore(int *, const int *);
   void vec3_add_to(int *, const int *);
-  void func_001105E0(int, const int *, int);
+  void node_set_matrix(int, const int *, int);
   void vec3_sub(int *, const int *, const int *);
   void func_0012F7A0(int *, const int *);
   void node_copy_front_matrix(int, int *);
@@ -440,7 +440,7 @@ void func_0002C770(int object)
       }
       MatrixStore(pose, state + 4);
       vec3_add_to(pose + 12, movement);
-      func_001105E0(*(int *) (object + 0x2c), pose, 0);
+      node_set_matrix(*(int *) (object + 0x2c), pose, 0);
       newPosition[0] = pose[12];
       newPosition[1] = pose[13];
       newPosition[2] = pose[14];
@@ -469,7 +469,7 @@ void func_0002C770(int object)
       }
       node_copy_front_matrix(*((int *) (g_player + 0x2c)), playerPose);
       vec3_add_to(playerPose + 12, offset);
-      func_001105E0(*((int *) (g_player + 0x2c)), playerPose, 0);
+      node_set_matrix(*((int *) (g_player + 0x2c)), playerPose, 0);
       if (D_0031151C <= 0)
       {
         return;
@@ -541,7 +541,7 @@ void func_0002C770(int object)
         vec3_scale(returnMovement, state + 4, (time[0x1b] + time[0x1a]) * fraction);
       MatrixStore(playerPose, state + 4);
       vec3_add_to(playerPose + 12, returnMovement);
-      func_001105E0(*(int *) (object + 0x2c), playerPose, 0);
+      node_set_matrix(*(int *) (object + 0x2c), playerPose, 0);
       return;
     }
   }

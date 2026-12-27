@@ -50,7 +50,7 @@ void _func_00033000(void *a, char *s)
   extern char D_001D4024;
   void func_00032F90(void *, void *, void *);
   void MatrixStore(void *, void *);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   void func_0002E300(void);
   int func_0006D7A0(...);
   int node_copy_front_matrix(...);
@@ -105,7 +105,7 @@ void _func_00033000(void *a, char *s)
     func_00032F90(s + 0x310, s + 0x3c0, mp);
     func_00032F90(s + 0x360, s + 0x3c0, mp);
     MatrixStore(s + 0x3c0, mp);
-    func_001105E0(ILD(a, 0x2c), s + 0x10, 1);
+    node_set_matrix(ILD(a, 0x2c), s + 0x10, 1);
     FLD(s, 0x408) += FLD(s, 0x44) - old44;
   }
   if (ILD(s, 0x350) != 0xbf800000)
@@ -203,7 +203,7 @@ void _func_00033000(void *a, char *s)
     {
       func_0012F5B0(pos, s + 0xe0, s + 0x10);
       vec3_add_to(s + 0x40, pos);
-      func_001105E0(ILD(a, 0x2c), s + 0x10, 1);
+      node_set_matrix(ILD(a, 0x2c), s + 0x10, 1);
       node_commit_matrix(ILD(a, 0x2c));
       func_0005CCF0(&D_002EEE94);
       anim = object_get_property(a, &D_001D2968, 0);
@@ -366,7 +366,7 @@ void _func_00033000(void *a, char *s)
     {
       MatrixStore(s + 0x310, s + 0x360);
       MatrixStore(s + 0x10, s + 0x310);
-      func_001105E0(ILD(a, 0x2c), s + 0x10, 1);
+      node_set_matrix(ILD(a, 0x2c), s + 0x10, 1);
       node_commit_matrix(ILD(a, 0x2c));
       t = *(float *)((char *)ILD(D_00307D08, 0x10) + D_00313B34 * 0x18);
       if (BLD(s, 0x3a0) == 'l' ? !(t >= 0.0f) : !(t <= 0.0f))

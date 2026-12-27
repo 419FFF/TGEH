@@ -12,7 +12,7 @@ void func_000480E0(int param_1, float param_2)
   char func_00069E60(...);
   int func_0012F610(...);
   int func_0012E650(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   struct Vec { float x, y, z; };
   struct Vec4 { float x, y, z, w; };
   struct Hit { char pad[0x48]; Vec point; int unk54; };
@@ -44,7 +44,7 @@ void func_000480E0(int param_1, float param_2)
     func_0012F610(&p, mtx);
     func_0012E650(&p, &base);
     mtx[13] = p.y + param_2;
-    func_001105E0(*(int *)(param_1 + 0x2c), mtx, 1);
+    node_set_matrix(*(int *)(param_1 + 0x2c), mtx, 1);
   }
 }
 

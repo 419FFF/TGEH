@@ -239,7 +239,7 @@ void func_00013FB0(int param_1)
   void func_0012F120(float *);
   void func_000475E0(float *, Vec13B60 *, Vec13B60 *, float, Vec13B60 *);
   void func_0004F0F0(int, float *, int *);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   void func_0004F310(int, int *);
   void func_0007C4C0(int);
   S_00013FB0 *s = *((S_00013FB0 **) (param_1 + 0x110));
@@ -546,7 +546,7 @@ void func_00013FB0(int param_1)
     point.y = 0.0f;
     func_000475E0(matrix, &point, &s->target, s->angle, (s->unk98) ? (&s->unk148) : (0));
     func_0004F0F0(param_1, matrix, s->unk4);
-    func_001105E0(MODEL, matrix, 1);
+    node_set_matrix(MODEL, matrix, 1);
     if (HIT)
     {
       func_0004F310(param_1, s->unk4);

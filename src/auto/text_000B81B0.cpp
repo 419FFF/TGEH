@@ -20,7 +20,7 @@ extern int find_object_by_name(char *);
 extern void func_00110330(int, int);
 extern void sound_play(int, int);
 extern void func_000400C0(int);
-extern void func_001105E0(int, float *, int);
+extern void node_set_matrix(int, float *, int);
 #pragma optimize("y", on)
 
 #pragma optimize("y", on)
@@ -97,7 +97,7 @@ void totem_update_steam(void)
           mat[12] = pos[0];
           mat[13] = pos[1];
           mat[14] = pos[2];
-          func_001105E0(*(int *)(obj + 0x2c), mat, 0);
+          node_set_matrix(*(int *)(obj + 0x2c), mat, 0);
           if ((double)float_0_0 == (double)D_0031405C)
             func_000F9C00(obj, &D_001D8FA4);
           reset = 0;

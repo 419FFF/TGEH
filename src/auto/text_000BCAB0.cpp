@@ -14,7 +14,7 @@ extern int func_000A1BB0(int *, char *);
 extern void func_000B6600(int);
 extern void func_000B54A0(int);
 extern void func_000B54B0(int);
-extern void func_001105E0(int, float *, int);
+extern void node_set_matrix(int, float *, int);
 extern void node_copy_front_matrix(int, float *);
 extern void func_000BC9D0(float);
 extern void func_001007B0(int);
@@ -49,7 +49,7 @@ static inline void copy_node_matrix(int *obj, char *name)
     __declspec(align(16)) float t[16];
     int r = find_object_by_name(name);
     node_copy_front_matrix(*(int *)(r + 0x2c), t);
-    func_001105E0(obj[0x2c / 4], t, 1);
+    node_set_matrix(obj[0x2c / 4], t, 1);
 }
 
 /* the goat minigame's state, set up by goat_game_init */
@@ -87,7 +87,7 @@ static inline void place_goat_object(GoatObject *obj, char *name)
     int node = ((GoatObject *)find_object_by_name(name))->node;
     node_copy_front_matrix(node, m);
     node = obj->node;
-    func_001105E0(node, m, 1);
+    node_set_matrix(node, m, 1);
 }
 static inline void goat_vec3_set(GoatVec3 *v, float x, float y, float z)
 {
@@ -334,7 +334,7 @@ void goat_game_init(void)
 extern void spline_eval(int, int, float *, float *);
 extern float func_00131610(float, float);
 extern void func_0012FCF0(float *, float);
-extern void func_001105E0(int, float *, int);
+extern void node_set_matrix(int, float *, int);
 #pragma optimize("y", on)
 void func_000BD3B0(int param_1, int param_2, int param_3)
 {
@@ -350,7 +350,7 @@ void func_000BD3B0(int param_1, int param_2, int param_3)
     m[12] = pos[0];
     m[13] = pos[1];
     m[14] = pos[2];
-    func_001105E0(*(int *)(param_1 + 0x2c), m, 1);
+    node_set_matrix(*(int *)(param_1 + 0x2c), m, 1);
 }
 
 extern float D_00314CC4;
@@ -565,7 +565,7 @@ void _func_000BD6E0(S_BD6E0 *seq)
       if (seq->f10 > D_001D31CC)
     {
       node_copy_front_matrix(D_00314BB8[D_00314C74 * 12][0x2c / 4], m);
-      func_001105E0(D_00314BB8[D_00314C74 * 12][0x2c / 4], m, 1);
+      node_set_matrix(D_00314BB8[D_00314C74 * 12][0x2c / 4], m, 1);
       func_000F8FA0(seq->a0);
       seq->state = 8;
       func_000A1D10(seq->h18, 2, 0, &D_0000FFFF, 24.0f, 0);

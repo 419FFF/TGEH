@@ -7,7 +7,7 @@
   char* func_0009E0D0(ObjDesc*); char* func_0009E190(ObjDesc*); char* func_0001A980(ObjDesc*); char* func_0001D160(ObjDesc*); char* func_0001B820(ObjDesc*);
   char* func_0009E050(ObjDesc*, unsigned int); char* func_0009E3B0(ObjDesc*); char* func_0001B2F0(ObjDesc*); char* func_001010A0(ObjDesc*, unsigned int);
   void func_0009DFB0(ObjDesc*, unsigned int); char* func_00019480(ObjDesc*); void func_000F7AC0(int, ObjDesc*);
-  extern char D_001D2BD8[], D_001D2BC4[], D_001D74A4[]; void node_copy_front_matrix(int, float*); void func_001105E0(int, float*, int); void node_commit_matrix(int);
+  extern char D_001D2BD8[], D_001D2BC4[], D_001D74A4[]; void node_copy_front_matrix(int, float*); void node_set_matrix(int, float*, int); void node_commit_matrix(int);
   void func_0012FE20(float*, float, float, float);
   void func_0011C3E0(char*); void list_push_front(unsigned, char*, char*); void func_00110550(int, int, int); extern int D_00328200;
   void func_0010FB70(int, int, int); void func_00088520(char*); void func_0012E750(char*); void func_0009BF40(char*);
@@ -273,14 +273,14 @@ created:
     ((int*)m)[12] = v[0];
     ((int*)m)[13] = v[1];
     ((int*)m)[14] = v[2];
-    func_001105E0(*(int*)(obj + 0x2c), m, 0);
+    node_set_matrix(*(int*)(obj + 0x2c), m, 0);
     node_commit_matrix(*(int*)(obj + 0x2c));
   }
   p = (float*)object_get_property(obj, D_001D2BC4, 0);
   if (p) {
     node_copy_front_matrix(*(int*)(obj + 0x2c), m);
     func_0012FE20(m, p[0] * 0.0174532938f, p[1] * 0.0174532938f, p[2] * 0.0174532938f);
-    func_001105E0(*(int*)(obj + 0x2c), m, 0);
+    node_set_matrix(*(int*)(obj + 0x2c), m, 0);
     node_commit_matrix(*(int*)(obj + 0x2c));
   }
   p = (float*)object_get_property(obj, D_001D74A4, 0);

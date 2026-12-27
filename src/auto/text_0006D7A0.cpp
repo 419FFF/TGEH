@@ -464,7 +464,7 @@ void _func_0006E3F0(void)
     int func_0012F120(float *);
     int func_0012FE20(float *, float, float, float);
     int node_copy_front_matrix(...);
-    int func_001105E0(...);
+    int node_set_matrix(...);
     void func_0006E360(int);
     int func_00110140(...);
     int MatrixMultiplyInPlace(...);
@@ -508,7 +508,7 @@ void _func_0006E3F0(void)
                     pose[8] = rot[8];
                     pose[9] = rot[9];
                     pose[10] = rot[10];
-                    func_001105E0(obj, pose, 0);
+                    node_set_matrix(obj, pose, 0);
                 } else if (state[i] == 3 && (*(unsigned char *)(anim + 0x20) & 1) == 0) {
                     float yaw_delta;
 

@@ -26,7 +26,7 @@ void _func_000E61A0(void)
   int func_0012F7A0(Vec4 *, int);
   int func_0012F120(Mat *);
   int func_00011E30(Mat *, Mat *, float *);
-  int func_001105E0(int, Mat *, int);
+  int node_set_matrix(int, Mat *, int);
   int func_0009D280(int);
   int node_copy_front_matrix(int, Mat *);
   int object_activate(int);
@@ -82,7 +82,7 @@ void _func_000E61A0(void)
   proj_params[0] = 1090.0f;
   proj_params[1] = 1.3089969f;
   func_00011E30(&view_mat, &proj_mat, proj_params);
-  func_001105E0(D_00313B60, &proj_mat, 0);
+  node_set_matrix(D_00313B60, &proj_mat, 0);
   *(float *)(*view_obj + 0xe38) = -30.0f;
   func_0009D280(D_003227E4);
   node_copy_front_matrix(*(int *)(D_003227E4 + 0x2c), &marker_mat);
@@ -92,7 +92,7 @@ void _func_000E61A0(void)
   marker_mat.m[3][1] = target.y + 200.0f;
   marker_mat.m[2][2] = -0.4f;
   marker_mat.m[3][2] = target.z + 200.0f;
-  func_001105E0(*(int *)(D_003227E4 + 0x2c), &marker_mat, 0);
+  node_set_matrix(*(int *)(D_003227E4 + 0x2c), &marker_mat, 0);
   if (!D_003227C8)
     visible = false;
   if (!D_003227C8 || (D_003234A8++ & 8))
@@ -108,7 +108,7 @@ void func_000E6540(undefined4 a, int p)
   extern int D_001E5840;
   int func_0012F120(void *);
   int MatrixMultiplyInPlace(void *, int);
-  int func_001105E0(int, void *, int);
+  int node_set_matrix(int, void *, int);
   int node_commit_matrix(int);
   int func_00110330(int, int);
   struct Item
@@ -129,7 +129,7 @@ void func_000E6540(undefined4 a, int p)
     ((Item *) (p + 0x44))[i].flag = 1;
     ((Item **) (p + 0x2c4))[i] = &((Item *) (p + 0x44))[i];
     MatrixMultiplyInPlace(tmp, p);
-    func_001105E0(*((int *) (((char *) ((Item *) (p + 0x44))[i].obj) + 0x2c)), tmp, 0);
+    node_set_matrix(*((int *) (((char *) ((Item *) (p + 0x44))[i].obj) + 0x2c)), tmp, 0);
     node_commit_matrix(*((int *) (((char *) ((Item *) (p + 0x44))[i].obj) + 0x2c)));
     func_00110330(*((int *) (((char *) ((Item *) (p + 0x44))[i].obj) + 0x2c)), 1);
   }

@@ -123,7 +123,7 @@
 #else
         ((Vec35770 *)(p + 0x40))->set(*(Vec35770 *)(p + 0x37c));
 #endif
-        func_001105E0(*(int *)(a + 0x2c), (float *)(p + 0x10), 1);
+        node_set_matrix(*(int *)(a + 0x2c), (float *)(p + 0x10), 1);
         node_commit_matrix(*(int *)(a + 0x2c));
         *(int *)(p + 0x31c) = 2;
 #if V & 4
@@ -180,7 +180,7 @@
         func_00068DA0(M, X, 0);
         if (INPUT_35770->axes[D_00313B2C].value == 0.0f && INPUT_35770->axes[D_00313B3C].value == 0.0f)
             M[13] -= D_001E461C * 50.0f;
-        func_001105E0(*(int *)(a + 0x2c), M, 1);
+        node_set_matrix(*(int *)(a + 0x2c), M, 1);
         MatrixStore((float *)(p + 0x10), M);
         *(float *)(p + 0x318) += D_001E461C;
         t = func_000A2310(a + 0x64);
@@ -260,7 +260,7 @@
         func_00068DA0(M2, Y, 0);
         vec3_rotate(X, M2);
         func_00068DA0(M2, X, 0);
-        func_001105E0(*(int *)(a + 0x2c), M2, 1);
+        node_set_matrix(*(int *)(a + 0x2c), M2, 1);
         MatrixStore((float *)(p + 0x10), M2);
         if (!anim_is_playing(a + 0x64))
             *(int *)p = 0x21;

@@ -42,7 +42,7 @@ void _func_0002A510(char *o)
   void func_0012F120(float *);
   void func_0012FCF0(float *, float);
   void func_00130590(float *);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   void node_commit_matrix(int);
   char *s;
   float *f;
@@ -281,7 +281,7 @@ void _func_0002A510(char *o)
   m2[14] = *(float *)(s + 0x28);
   func_0012FCF0(m2, -*(float *)(s + 0x2c));
   func_00130590(m2);
-  func_001105E0(*(int *)(o + 0x2c), m2, 0);
+  node_set_matrix(*(int *)(o + 0x2c), m2, 0);
   node_commit_matrix(*(int *)(o + 0x2c));
   ip = (int *)object_get_property(o, &D_001D2BD8, 0);
   if (ip)

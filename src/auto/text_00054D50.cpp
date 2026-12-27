@@ -174,7 +174,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
     void func_0012F120(GuardMatrix *);
     void func_000475E0(GuardMatrix *, GuardVec *, GuardVec *, float, GuardVec *);
     void func_0004F0F0(GuardObject *, GuardMatrix *, GuardState *);
-    void func_001105E0(int, GuardMatrix *, int);
+    void node_set_matrix(int, GuardMatrix *, int);
     void func_0004ED30(GuardObject *, GuardState *, char);
     void func_0004F310(GuardObject *, GuardState *);
     extern GuardObject *D_00307DF8;
@@ -545,7 +545,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
     center.y = 0;
     func_000475E0(&matrix, &center, &st->position, st->facing, &st->up);
     func_0004F0F0(self, &matrix, st);
-    func_001105E0(self->frame, &matrix, 1);
+    node_set_matrix(self->frame, &matrix, 1);
     if (st->effect)
         func_0004ED30(self, st, running);
     if (self->hit)
@@ -608,7 +608,7 @@ void _func_00055E90(GuardObject *self, GuardState *st)
     void func_0012F120(GuardMatrix *);
     void func_000475E0(GuardMatrix *, GuardVec *, GuardVec *, float, GuardVec *);
     void func_0004F0F0(GuardObject *, GuardMatrix *, GuardState *);
-    void func_001105E0(int, GuardMatrix *, int);
+    void node_set_matrix(int, GuardMatrix *, int);
     void func_0004F310(GuardObject *, GuardState *);
     void func_0004FDE0(GuardPoint *);
     int func_0004F660(GuardObject *, GuardState *, GuardVec *, GuardPoint *);
@@ -826,7 +826,7 @@ void _func_00055E90(GuardObject *self, GuardState *st)
     center.y = 0;
     func_000475E0(&matrix, &center, &st->position, st->facing, &st->up);
     func_0004F0F0(self, &matrix, st);
-    func_001105E0(self->frame, &matrix, 1);
+    node_set_matrix(self->frame, &matrix, 1);
     if (self->hit)
         func_0004F310(self, st);
 }

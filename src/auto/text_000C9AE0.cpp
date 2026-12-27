@@ -74,7 +74,7 @@ void func_000C9AE0(void)
   int object_activate(...);
   int node_copy_front_matrix(...);
   void func_000C9A80(Mat16 *, float);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int func_00110330(...);
   int func_000C9770(...);
   float Sin(float);
@@ -113,7 +113,7 @@ void func_000C9AE0(void)
   case 2:
     m = g.saved;
     func_000C9A80(&m, g.timer * 2.5f);
-    func_001105E0(NODE(g.cups[g.selected]), &m, 0);
+    node_set_matrix(NODE(g.cups[g.selected]), &m, 0);
     if (g.timer > 0.4f)
     {
       g.state = 3;
@@ -133,7 +133,7 @@ void func_000C9AE0(void)
     a = g.timer * 2.5f;
     m = g.saved;
     func_000C9A80(&m, 1.0f - a);
-    func_001105E0(NODE(g.cups[g.selected]), &m, 0);
+    node_set_matrix(NODE(g.cups[g.selected]), &m, 0);
     if (g.timer > 0.4f)
     {
       g.state = 5;
@@ -158,13 +158,13 @@ void func_000C9AE0(void)
     rot.m[14] += Sin(a) * g.side[2] * 40.0f;
     rot.m[12] += g.deltaAB[0] * ((Cos(a) - 1.0f) * 0.5f);
     rot.m[14] += g.deltaAB[2] * ((Cos(a) - 1.0f) * 0.5f);
-    func_001105E0(NODE(g.cups[g.swapA]), &rot, 0);
+    node_set_matrix(NODE(g.cups[g.swapA]), &rot, 0);
     rot = g.matB;
     rot.m[12] -= Sin(a) * g.side[0] * 40.0f;
     rot.m[14] -= Sin(a) * g.side[2] * 40.0f;
     rot.m[12] -= g.deltaAB[0] * ((Cos(a) - 1.0f) * 0.5f);
     rot.m[14] -= g.deltaAB[2] * ((Cos(a) - 1.0f) * 0.5f);
-    func_001105E0(NODE(g.cups[g.swapB]), &rot, 0);
+    node_set_matrix(NODE(g.cups[g.swapB]), &rot, 0);
     if (g.doubleSwap)
     {
       rot = g.matC;
@@ -172,27 +172,27 @@ void func_000C9AE0(void)
       rot.m[14] += Sin(a) * g.side[2] * 40.0f;
       rot.m[12] += g.deltaCD[0] * ((Cos(a) - 1.0f) * 0.5f);
       rot.m[14] += g.deltaCD[2] * ((Cos(a) - 1.0f) * 0.5f);
-      func_001105E0(NODE(g.cups[g.swapC]), &rot, 0);
+      node_set_matrix(NODE(g.cups[g.swapC]), &rot, 0);
       rot = g.matD;
       rot.m[12] -= Sin(a) * g.side[0] * 40.0f;
       rot.m[14] -= Sin(a) * g.side[2] * 40.0f;
       rot.m[12] -= g.deltaCD[0] * ((Cos(a) - 1.0f) * 0.5f);
       rot.m[14] -= g.deltaCD[2] * ((Cos(a) - 1.0f) * 0.5f);
-      func_001105E0(NODE(g.cups[g.swapD]), &rot, 0);
+      node_set_matrix(NODE(g.cups[g.swapD]), &rot, 0);
     }
     if (g.timer > g.duration)
     {
       func_00102E80(func_001031C0(g.cups[g.selected], &D_001DA990));
       g.state = 6;
       g.timer = 0.0f;
-      func_001105E0(NODE(g.cups[g.swapA]), &g.matA, 0);
-      func_001105E0(NODE(g.cups[g.swapB]), &g.matB, 0);
+      node_set_matrix(NODE(g.cups[g.swapA]), &g.matA, 0);
+      node_set_matrix(NODE(g.cups[g.swapB]), &g.matB, 0);
       node_commit_matrix(NODE(g.cups[g.swapA]));
       node_commit_matrix(NODE(g.cups[g.swapB]));
       if (g.doubleSwap)
       {
-        func_001105E0(NODE(g.cups[g.swapC]), &g.matC, 0);
-        func_001105E0(NODE(g.cups[g.swapD]), &g.matD, 0);
+        node_set_matrix(NODE(g.cups[g.swapC]), &g.matC, 0);
+        node_set_matrix(NODE(g.cups[g.swapD]), &g.matD, 0);
         node_commit_matrix(NODE(g.cups[g.swapC]));
         node_commit_matrix(NODE(g.cups[g.swapD]));
       }
@@ -201,7 +201,7 @@ void func_000C9AE0(void)
         node_copy_front_matrix(NODE(g.marker), &m);
         m.m[12] += g.matB.m[12] - g.matA.m[12];
         m.m[14] += g.matB.m[14] - g.matA.m[14];
-        func_001105E0(NODE(g.marker), &m, 0);
+        node_set_matrix(NODE(g.marker), &m, 0);
         g.selected = g.swapB;
       }
       else if (g.selected == g.swapB)
@@ -209,7 +209,7 @@ void func_000C9AE0(void)
         node_copy_front_matrix(NODE(g.marker), &m);
         m.m[12] += g.matA.m[12] - g.matB.m[12];
         m.m[14] += g.matA.m[14] - g.matB.m[14];
-        func_001105E0(NODE(g.marker), &m, 0);
+        node_set_matrix(NODE(g.marker), &m, 0);
         g.selected = g.swapA;
       }
       if (g.doubleSwap)
@@ -219,7 +219,7 @@ void func_000C9AE0(void)
           node_copy_front_matrix(NODE(g.marker), &m);
           m.m[12] += g.matD.m[12] - g.matC.m[12];
           m.m[14] += g.matD.m[14] - g.matC.m[14];
-          func_001105E0(NODE(g.marker), &m, 0);
+          node_set_matrix(NODE(g.marker), &m, 0);
           g.selected = g.swapD;
         }
         else if (g.selected == g.swapD)
@@ -227,7 +227,7 @@ void func_000C9AE0(void)
           node_copy_front_matrix(NODE(g.marker), &m);
           m.m[12] += g.matC.m[12] - g.matD.m[12];
           m.m[14] += g.matC.m[14] - g.matD.m[14];
-          func_001105E0(NODE(g.marker), &m, 0);
+          node_set_matrix(NODE(g.marker), &m, 0);
           g.selected = g.swapC;
         }
       }
@@ -281,7 +281,7 @@ void func_000C9AE0(void)
   case 9:
     m = g.saved;
     func_000C9A80(&m, g.timer * 2.5f);
-    func_001105E0(NODE(g.cups[g.cursor]), &m, 0);
+    node_set_matrix(NODE(g.cups[g.cursor]), &m, 0);
     if (g.timer > 0.4f)
     {
       g.timer = 0.0f;
@@ -308,7 +308,7 @@ void func_000C9AE0(void)
   case 11:
     m = g.saved;
     func_000C9A80(&m, g.timer * 2.5f);
-    func_001105E0(NODE(g.cups[g.selected]), &m, 0);
+    node_set_matrix(NODE(g.cups[g.selected]), &m, 0);
     if (g.timer > 0.4f)
     {
       g.state = 13;
@@ -405,23 +405,23 @@ void func_000CA850(void)
 
 void func_000CA970(void) {
   extern undefined D_00316968,D_00316990,D_00316B50; extern undefined4 D_00316964;
-  int func_000CA850(...),func_001105E0(...),func_0005F310(...),func_0005CCC0(...),func_000B54A0(...),func_000B54B0(...);
+  int func_000CA850(...),node_set_matrix(...),func_0005F310(...),func_0005CCC0(...),func_000B54A0(...),func_000B54B0(...);
   func_000CA850(); int *p=(int*)&D_00316968; char *q=(char*)&D_00316990;
-  do {func_001105E0(*(int*)(*p+0x2c),q,0);++p;q+=0x40;} while((int)q<(int)&D_00316B50);
-  func_001105E0(*(int*)((char*)D_00316964+0x2c),&D_00316B50,0);
+  do {node_set_matrix(*(int*)(*p+0x2c),q,0);++p;q+=0x40;} while((int)q<(int)&D_00316B50);
+  node_set_matrix(*(int*)((char*)D_00316964+0x2c),&D_00316B50,0);
   func_0005F310(0);func_0005CCC0(1);func_000B54A0(0);func_000B54B0(0);
 }
 
 #pragma optimize("y", on)
 void func_000CA9E0(void) {
  extern undefined4 D_00318D10,D_00318D14,D_00313B60,D_001D9B70,D_001E4A2C,D_001D2A10;
- int node_copy_front_matrix(...),func_0012F0F0(...),func_0012F7A0(...),func_00011E30(...),func_001105E0(...);
+ int node_copy_front_matrix(...),func_0012F0F0(...),func_0012F7A0(...),func_00011E30(...),node_set_matrix(...);
  __declspec(align(16)) char a[64]; __declspec(align(16)) char tail[64]; __declspec(align(16)) unsigned int v[4]; float t[3];
  node_copy_front_matrix(*(int*)((char*)D_00318D10+0x2c),a);func_0012F0F0(a);
  v[0]=*(unsigned int*)((char*)D_00318D14+0x40);v[1]=*(unsigned int*)((char*)D_00318D14+0x44);v[2]=*(unsigned int*)((char*)D_00318D14+0x48);
  func_0012F7A0(v,a);
  t[2]=(*(float*)&D_001D9B70-*(float*)&D_001E4A2C)*(*(float*)&D_001D2A10);
  *(unsigned int*)&t[0]=0x42e60000;*(unsigned int*)&t[1]=0x3fc90fdb;
- func_00011E30(a,tail,t);func_001105E0(D_00313B60,tail,1);
+ func_00011E30(a,tail,t);node_set_matrix(D_00313B60,tail,1);
 }
 #pragma optimize("y", off)

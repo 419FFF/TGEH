@@ -106,7 +106,7 @@ void func_00036370(int object, int* state)
     void vec3_cross(...);
     void object_activate(...);
     int find_object_by_name(...);
-    void func_001105E0(...);
+    void node_set_matrix(...);
     void node_commit_matrix(...);
     void func_0006E280();
     float vec3_length(void*);
@@ -171,7 +171,7 @@ void func_00036370(int object, int* state)
                     *(int*)(object + 0xfc) = *(int*)&_D_002EE850;
                     int* anim_clip = (int*)object_get_property(object, &D_001D42B8, 0);
                     anim_play(object + 0x64, 2, anim_clip[0], anim_clip[1], anim_clip[2], 0);
-                    func_001105E0(*(int*)(object + 0x2c), state + 4, 1);
+                    node_set_matrix(*(int*)(object + 0x2c), state + 4, 1);
                     node_commit_matrix(*(int*)(object + 0x2c));
                     return;
                 }
@@ -185,7 +185,7 @@ void func_00036370(int object, int* state)
     }
 
     func_0006E280();
-    func_001105E0(*(int*)(object + 0x2c), work.current, 1);
+    node_set_matrix(*(int*)(object + 0x2c), work.current, 1);
     MatrixStore(state + 4, work.current);
     if (work.query.flags & 0x20) {
         if (state[199] == 2)

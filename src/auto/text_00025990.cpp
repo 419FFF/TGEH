@@ -208,7 +208,7 @@ void func_00025C00(int param_1)
     int func_0012F120(...);
     int func_000475E0(...);
     int func_0004F0F0(...);
-    int func_001105E0(...);
+    int node_set_matrix(...);
     int func_0004F310(...);
     int func_0007C4C0(...);
 
@@ -429,7 +429,7 @@ void func_00025C00(int param_1)
         v.z = obj->pos.z;
         func_000475E0(&m, &v, s->unk13C, s->unk15C, s->unk148);
         func_0004F0F0(obj, &m, s->unk4);
-        func_001105E0(obj->frame, &m, 1);
+        node_set_matrix(obj->frame, &m, 1);
         if (obj->msg.pending) {
             func_0004F310(obj, s->unk4);
             func_000259D0(param_1);

@@ -29,7 +29,7 @@ void func_0006F820(void)
   extern int D_001E3CD8, D_002FA068, D_002FA078;
   extern float D_002FA080, D_002FA060;
   extern char D_002FA05C;
-  int node_copy_front_matrix(...), func_001105E0(...);
+  int node_copy_front_matrix(...), node_set_matrix(...);
   __declspec(align(16)) float m[16];
   float t;
 
@@ -48,8 +48,8 @@ void func_0006F820(void)
       D_002FA05C = 0;
       D_001E3CD8 = 3;
     }
-    func_001105E0(D_002FA068, m, 0);
-    func_001105E0(D_002FA078, m, 0);
+    node_set_matrix(D_002FA068, m, 0);
+    node_set_matrix(D_002FA078, m, 0);
     break;
   case 1:
     node_copy_front_matrix(D_002FA068, m);
@@ -65,8 +65,8 @@ void func_0006F820(void)
       D_002FA05C = 1;
       D_001E3CD8 = 3;
     }
-    func_001105E0(D_002FA068, m, 0);
-    func_001105E0(D_002FA078, m, 0);
+    node_set_matrix(D_002FA068, m, 0);
+    node_set_matrix(D_002FA078, m, 0);
     break;
   }
 }
@@ -94,7 +94,7 @@ void _func_0006F990(void)
     extern float D_002FA080, D_002FA060, D_002FA06C, D_002FA070, D_002FA074;
     extern char D_002FA05C, D_0000FFFF;
     int func_000688D0(...), func_00110330(...), func_0012F120(...), func_0012FE20(float *, float, float, float);
-    int func_001105E0(...), node_commit_matrix(...), func_00120B60(...), func_0011FED0(...), func_00136480(...);
+    int node_set_matrix(...), node_commit_matrix(...), func_00120B60(...), func_0011FED0(...), func_00136480(...);
     int camera_set_viewport(float, float, float, float), func_001364D0(...), func_001383B0(...), func_00136FF0(...);
     int func_0011BDD0(...), func_00133F30(...), func_00133860(...), func_00137030(...);
     __declspec(align(16)) float mtx[16];
@@ -119,7 +119,7 @@ void _func_0006F990(void)
             mtx[12] = D_002FA06C;
             mtx[13] = D_002FA070;
             mtx[14] = D_002FA074;
-            func_001105E0(D_002FA07C, mtx, 0);
+            node_set_matrix(D_002FA07C, mtx, 0);
             node_commit_matrix(D_002FA07C);
             func_00120B60(D_002FA07C, 0);
         }
@@ -148,7 +148,7 @@ void _func_0006F990(void)
             func_00110330(D_002FA068, 1);
             func_00110330(D_002FA078, 1);
             func_00110330(D_002FA064, 0);
-            func_001105E0(D_002FA07C, mtx, 0);
+            node_set_matrix(D_002FA07C, mtx, 0);
             func_00120B60(D_002FA07C, 0);
         }
     }

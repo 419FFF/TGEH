@@ -20,7 +20,7 @@ void func_000EA520(char *p)
   extern int *D_0032424C;
   void func_00110330(int, int);
   void func_0009D280(char *);
-  void func_001105E0(int, void *, int);
+  void node_set_matrix(int, void *, int);
   void node_commit_matrix(int);
   void object_activate(char *);
   void node_copy_front_matrix(int, void *);
@@ -59,7 +59,7 @@ void func_000EA520(char *p)
   case 1:
     func_00110330(*(int *)(s + 0x2c), 1);
     func_0009D280(s);
-    func_001105E0(*(int *)(s + 0x2c), &D_003241A0, 0);
+    node_set_matrix(*(int *)(s + 0x2c), &D_003241A0, 0);
     node_commit_matrix(*(int *)(s + 0x2c));
     g_witch_state = 2;
     D_003241E4 = 0.0f;
@@ -82,14 +82,14 @@ void func_000EA520(char *p)
     node_copy_front_matrix(*(int *)(s + 0x2c), &a);
     func_0012ED20(&v, a.m[2], 1200.0f * D_001E461C);
     func_0012E590(a.m[3], &v);
-    func_001105E0(*(int *)(s + 0x2c), &a, 0);
+    node_set_matrix(*(int *)(s + 0x2c), &a, 0);
     node_copy_front_matrix(*(int *)(s + 0x2c), &b);
     node_copy_front_matrix(*(int *)(D_00324560 + 0x2c), &c);
     node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &d);
     node_copy_front_matrix(*(int *)(p + 0x2c), &e);
     if ((float)fabs(c.m[3][0] - b.m[3][0]) < D_001D5444 && (float)fabs(c.m[3][2] - b.m[3][2]) < D_001D5444 && !D_003241E0) {
       func_0012FCF0(&a, 3.1415927f);
-      func_001105E0(*(int *)(s + 0x2c), &a, 0);
+      node_set_matrix(*(int *)(s + 0x2c), &a, 0);
       D_003241E0 = 1;
     }
     float dx = d.m[3][0] - b.m[3][0];
@@ -111,8 +111,8 @@ void func_000EA520(char *p)
     q.type = 0x19;
     q.y = -10.0f;
     func_0006D7A0(D_00324194, &f, &q);
-    func_001105E0(*(int *)(D_00324194 + 0x2c), &f, 1);
-    func_001105E0(*(int *)(D_00307DF8 + 0x2c), &f, 1);
+    node_set_matrix(*(int *)(D_00324194 + 0x2c), &f, 1);
+    node_set_matrix(*(int *)(D_00307DF8 + 0x2c), &f, 1);
     D_003241F8 += D_001E461C;
     if (D_003241F8 > D_001D2B64) {
       func_000EA330(p);
@@ -152,11 +152,11 @@ void func_000EA520(char *p)
         r.type = 0x19;
         r.y = -10.0f;
         func_0006D7A0(D_00324194, &b, &r);
-        func_001105E0(*(int *)(D_00324194 + 0x2c), &b, 1);
-        func_001105E0(*(int *)(D_00307DF8 + 0x2c), &b, 1);
+        node_set_matrix(*(int *)(D_00324194 + 0x2c), &b, 1);
+        node_set_matrix(*(int *)(D_00307DF8 + 0x2c), &b, 1);
         if (**(int **)(*(int *)(D_00307DF8 + 0x2c) + 0x2c) != D_00324514) {
-          func_001105E0(*(int *)(D_00324194 + 0x2c), &g, 1);
-          func_001105E0(*(int *)(D_00307DF8 + 0x2c), &g, 1);
+          node_set_matrix(*(int *)(D_00324194 + 0x2c), &g, 1);
+          node_set_matrix(*(int *)(D_00307DF8 + 0x2c), &g, 1);
         }
       }
     }
@@ -197,7 +197,7 @@ void func_000EA520(char *p)
     Matrix g;
     func_000475E0(&g, &v, &w, D_0032435C, 0);
     object_snap_to_ground(D_00324194, &g, &w, 0, 0, 0, 0);
-    func_001105E0(*(int *)(D_00324194 + 0x2c), &g, 0);
+    node_set_matrix(*(int *)(D_00324194 + 0x2c), &g, 0);
     break;
   }
   }

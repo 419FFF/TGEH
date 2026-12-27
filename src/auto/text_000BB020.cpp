@@ -11,7 +11,7 @@ static __declspec(noinline) void func_000BB020(int index)
     extern char D_00314374[], D_0031436C[], D_00314398[], D_00314414[], D_00314420[], D_003143AC[], D_00314438[], D_00314418[];
     extern char D_0031443C[], D_00314440[];
     int func_000475E0(float *, float *, void *, float, void *);
-    int func_001105E0(...), node_copy_front_matrix(...), func_0012F120(...), func_0012FCF0(float *, float);
+    int node_set_matrix(...), node_copy_front_matrix(...), func_0012F120(...), func_0012FCF0(float *, float);
     int vec3_rotate(float *, float *);
     int vec3_add_to(float *, float *);
     int vec3_cross(float *, float *, float *);
@@ -27,7 +27,7 @@ static __declspec(noinline) void func_000BB020(int index)
     v[1] = 0.0f;
     v[2] = 0.0f;
     func_000475E0(m, v, D_00314374 + off, -*(float *)(D_0031436C + off), D_00314398 + off);
-    func_001105E0(*(int *)(*(int *)(D_00314414 + off) + 0x2c), m, 0);
+    node_set_matrix(*(int *)(*(int *)(D_00314414 + off) + 0x2c), m, 0);
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 0.0f;
@@ -60,7 +60,7 @@ static __declspec(noinline) void func_000BB020(int index)
     vec3_cross(&m[8], &m[0], &m[4]);
     func_0012EA60(&m[8]);
     func_00130590(m);
-    func_001105E0(*(int *)(*(int *)(D_00314418 + off) + 0x2c), m, 0);
+    node_set_matrix(*(int *)(*(int *)(D_00314418 + off) + 0x2c), m, 0);
 }
 void func_000BB220(int i)
 {
@@ -206,7 +206,7 @@ void func_000BB480(int slot)
 // those, the animation is played at a lower speed.
 void _func_000BB700(int index)
 {
-    int node_copy_front_matrix(...), func_001105E0(...);
+    int node_copy_front_matrix(...), node_set_matrix(...);
     int func_0012FE20(float *, float, float, float);
     int func_0012F5B0(float *, void *, float *);
     int vec3_add(float *, float *, float *);
@@ -230,7 +230,7 @@ void _func_000BB700(int index)
     node_copy_front_matrix(*(int *)(*(int *)(D_00314424 + o) + 0x2c), parent);
     func_0012F5B0(offset, D_00314504 + o, parent);
     vec3_add(&m[12], offset, &parent[12]);
-    func_001105E0(*(int *)(*(int *)(D_0031441C + o) + 0x2c), m, 0);
+    node_set_matrix(*(int *)(*(int *)(D_0031441C + o) + 0x2c), m, 0);
     if (D_00314B28 == 1) {
         if (*(float *)(D_0031451C + o) < 0.0f) {
             if (func_000A1F50(*(int *)(D_00314518 + o)) == 0) {
@@ -275,7 +275,7 @@ void func_000BBAD0(void)
     extern float D_00314B5C, D_0031436C;
     extern char *D_00314414;
     extern int D_00313B60;
-    int node_copy_front_matrix(...), func_0012F0F0(...), func_0012FCF0(float *, float), func_0012F120(...), func_0012FC50(...), func_0012F250(...), func_001105E0(...);
+    int node_copy_front_matrix(...), func_0012F0F0(...), func_0012FCF0(float *, float), func_0012F120(...), func_0012FC50(...), func_0012F250(...), node_set_matrix(...);
     __declspec(align(16)) float m[16];
     __declspec(align(16)) float a[16];
     __declspec(align(16)) float out[16];
@@ -288,7 +288,7 @@ void func_000BBAD0(void)
     m[14] = -1200.0f;
     func_0012FC50(m, 0x3e860a92);
     func_0012F250(out, m, a);
-    func_001105E0(D_00313B60, out, 0);
+    node_set_matrix(D_00313B60, out, 0);
 }
 #pragma optimize("", on)
 

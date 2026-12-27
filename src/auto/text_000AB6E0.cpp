@@ -71,7 +71,7 @@ void _func_000ABAD0(void)
   extern int _D_00313B60, _D_003137F4;
   extern float _D_001D286C;
   int _func_001100A0(...); float _func_00131610(...); void _func_0012F120(...); void _func_0012FE20(...);
-  void _func_0012E650(...); void MatrixMultiplyInPlace(...); void vec3_add_to(...); void _func_001105E0(...);
+  void _func_0012E650(...); void MatrixMultiplyInPlace(...); void vec3_add_to(...); void node_set_matrix(...);
   struct { char a[0x30]; char b[16]; } s;
   __declspec(align(16)) char c[0x40];
   int p;
@@ -84,7 +84,7 @@ void _func_000ABAD0(void)
   _func_0012E650(s.b, _D_003137F4);
   MatrixMultiplyInPlace(s.a, c);
   vec3_add_to(s.b, _D_003137F4);
-  _func_001105E0(_D_003137F4, s.a, 0);
+  node_set_matrix(_D_003137F4, s.a, 0);
 }
 #pragma optimize("", on)
 void func_000ABB80(void)
@@ -92,7 +92,7 @@ void func_000ABB80(void)
   extern int D_00313B60, D_00313460[];
   extern float D_001D286C;
   int func_001100A0(...); float func_00131610(...); void func_0012F120(...); void func_0012FE20(...);
-  void func_0012E650(...); void MatrixMultiplyInPlace(...); void vec3_add_to(...); void func_001105E0(...);
+  void func_0012E650(...); void MatrixMultiplyInPlace(...); void vec3_add_to(...); void node_set_matrix(...);
   struct { char a[0x30]; char b[16]; } s;
   __declspec(align(16)) char c[0x40];
   int p;
@@ -106,7 +106,7 @@ void func_000ABB80(void)
     func_0012E650(s.b, *(int*)((char*)D_00313460 + i));
     MatrixMultiplyInPlace(s.a, c);
     vec3_add_to(s.b, *(int*)((char*)D_00313460 + i));
-    func_001105E0(*(int*)((char*)D_00313460 + i), s.a, 0);
+    node_set_matrix(*(int*)((char*)D_00313460 + i), s.a, 0);
   }
 }
 
@@ -131,7 +131,7 @@ void func_000ABC40(void)
   int func_0012F730(...);
   int func_0012E650(...);
   int func_0012E590(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   extern float D_00313498, g_game_time;
   extern char D_003137D0, D_003137F8;
   extern unsigned char D_003137C4[4];
@@ -186,7 +186,7 @@ void func_000ABC40(void)
     func_00130590(m);
     func_0012F610(m[3], m);
     func_0012E590(m[3], obj + 0xc0);
-    func_001105E0(obj, m, 0);
+    node_set_matrix(obj, m, 0);
     func_0012F730(&D_003135A0[D_003137C4[part]][2], obj, m);
   }
   if (g_game_time > D_00313498) D_003137D0 = -1;
@@ -244,7 +244,7 @@ void func_000ABEF0(void)
   int func_0012E650(...);
   int MatrixMultiplyInPlace(...);
   int func_0012E590(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   unsigned int i;
   int obj;
   int *src;
@@ -285,7 +285,7 @@ void func_000ABEF0(void)
     func_0012E650(m[3], obj + 0xc0);
     MatrixMultiplyInPlace(m, rot);
     func_0012E590(m[3], obj + 0xc0);
-    func_001105E0(obj, m, 0);
+    node_set_matrix(obj, m, 0);
   }
 }
 

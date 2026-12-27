@@ -60,7 +60,7 @@ void _func_00018A40(int enemy, int data, int idx)
   int func_00115100(...);
   int func_00115170(...);
   int MatrixMultiplyInPlace(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_0012ED20(Vec3 *, float *, float);
   int func_0012E590(...);
@@ -88,7 +88,7 @@ void _func_00018A40(int enemy, int data, int idx)
     node = func_00115100(*(int *)(enemy + 0x98), &D_001D2CA0);
     func_00115170(*(int *)(enemy + 0x98), node, &bone_mtx);
     MatrixMultiplyInPlace(&bone_mtx, &part_mtx);
-    func_001105E0(*(int *)(part->obj + 0x2c), &bone_mtx, 0);
+    node_set_matrix(*(int *)(part->obj + 0x2c), &bone_mtx, 0);
     node_commit_matrix(*(int *)(part->obj + 0x2c));
     part->speed = 2000.0f;
     part->vy = -10.0f;
@@ -112,7 +112,7 @@ void _func_00018A40(int enemy, int data, int idx)
     func_0012ED20(&step, part_mtx.m[2], D_001E461C * part->speed);
     step.y += D_001E461C * part->vy;
     func_0012E590(part_mtx.m[3], &step);
-    func_001105E0(*(int *)(part->obj + 0x2c), &part_mtx, 0);
+    node_set_matrix(*(int *)(part->obj + 0x2c), &part_mtx, 0);
     pos.x = ((Vec3 *)(D_00307DF8 + 0xe8))->x;
     pos.y = ((Vec3 *)(D_00307DF8 + 0xe8))->y;
     pos.z = ((Vec3 *)(D_00307DF8 + 0xe8))->z;
@@ -147,7 +147,7 @@ void _func_00018A40(int enemy, int data, int idx)
     fall.y = D_001E461C * part->vy;
     fall.z = 0.0f;
     func_0012E590(bone_mtx.m[3], &fall);
-    func_001105E0(*(int *)(part->obj + 0x2c), &bone_mtx, 0);
+    node_set_matrix(*(int *)(part->obj + 0x2c), &bone_mtx, 0);
     break;
   }
   }

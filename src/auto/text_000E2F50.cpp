@@ -71,7 +71,7 @@ void func_000E30F0(void)
   extern int D_0032280C;
   int func_0009D280(...);
   int node_copy_front_matrix(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int object_activate(...);
   __declspec(align(16)) float b[16];
   __declspec(align(16)) float a[16];
@@ -85,7 +85,7 @@ void func_000E30F0(void)
     b[12] = a[12];
     b[13] = a[13];
     b[14] = a[14] + 100.0f;
-    func_001105E0(*(int *)(D_0032280C + 0x2c), b, 0);
+    node_set_matrix(*(int *)(D_0032280C + 0x2c), b, 0);
     *(int *)(s + 0x10) = D_0032280C;
     *(int *)(s + 0x28) = 0;
     *(float *)(s + 0x18) = 1.0f;
@@ -199,7 +199,7 @@ void _func_000E34A0(int param_1, float *param_2)
   double Sin(float);
   int func_0012F7A0(...);
   int func_00068DA0(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   __declspec(align(16)) float mat[16];
   __declspec(align(16)) float rot[4];
   __declspec(align(16)) float v1[3];
@@ -232,7 +232,7 @@ void _func_000E34A0(int param_1, float *param_2)
   rot[3] = t;
   func_0012F7A0(v1, mat);
   func_00068DA0(mat, rot, v1);
-  func_001105E0(*(int *)((char *)*(float **)&param_2[4] + 0x2c), mat, 0);
+  node_set_matrix(*(int *)((char *)*(float **)&param_2[4] + 0x2c), mat, 0);
 }
 void func_000E35C0(char *base, E35C0Node *target)
 {
@@ -276,7 +276,7 @@ void func_000E3690(int param_1, int param_2, float param_3)
   int func_0009C6A0(...);
   int node_copy_front_matrix(...);
   int func_0012E650(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_000120B0(int, float, int, int);
   int iVar2;
@@ -299,7 +299,7 @@ void func_000E3690(int param_1, int param_2, float param_3)
   ma[12] = mb[12 + 0];
   ma[13] = mb[12 + 1];
   ma[14] = mb[12 + 2];
-  func_001105E0(*(int *)(D_00307DF8 + 0x2c), ma, 0);
+  node_set_matrix(*(int *)(D_00307DF8 + 0x2c), ma, 0);
   node_commit_matrix(*(int *)(D_00307DF8 + 0x2c));
   float zero = float_0_0;
   **(int **)(D_00307DF8 + 0x110) = 2;
@@ -353,7 +353,7 @@ void func_000E3880(int param_1, char *owner, int **item, int mode)
     extern int D_001E5840;
     int func_00110330(int, int);
     int node_copy_front_matrix(int, void *);
-    int func_001105E0(int, void *, int);
+    int node_set_matrix(int, void *, int);
     int node_commit_matrix(int);
     int func_000E37C0(int *);
     __declspec(align(16)) float m[16];
@@ -373,7 +373,7 @@ void func_000E3880(int param_1, char *owner, int **item, int mode)
     *(int **)(owner + 0xb84) = item[1];
     node_copy_front_matrix((*(int ***)(owner + 0x2bc + D_001E5840 * 4))[0][0x2c / 4], m);
     m[14] = (float)((double)((float *)*item)[0x38 / 4] * 2.0 + m[14]);
-    func_001105E0((*item)[0x2c / 4], m, 0);
+    node_set_matrix((*item)[0x2c / 4], m, 0);
     node_commit_matrix((*item)[0x2c / 4]);
     v = func_000E37C0(*item);
     if (mode == 1)
@@ -488,7 +488,7 @@ void _func_000E3C00(int arg, char *p)
   int func_0012F890(...);
   int func_0012F7A0(...);
   int node_copy_front_matrix(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int func_000E34A0(...);
   int func_000E3430(...);
   int func_000E31C0(...);
@@ -587,7 +587,7 @@ void _func_000E3C00(int arg, char *p)
     mat.m[12] = vec.x;
     mat.m[13] = vec.y;
     mat.m[14] = vec.z;
-    func_001105E0(*(int *)(D_00307DF8 + 0x2c), &mat, 0);
+    node_set_matrix(*(int *)(D_00307DF8 + 0x2c), &mat, 0);
   }
   func_000E3430();
   func_000E31C0(arg);

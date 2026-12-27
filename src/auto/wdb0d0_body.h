@@ -413,7 +413,7 @@
     mtx[12] = tv[0];
     mtx[13] = tv[1];
     mtx[14] = tv[2];
-    func_001105E0(s->node, mtx, 0);
+    node_set_matrix(s->node, mtx, 0);
     if (s->c0) {
         node_commit_matrix(s->node);
         s->c0 = 0;

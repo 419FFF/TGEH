@@ -73,11 +73,11 @@ void func_000E7120(void)
 void func_000E72A0(void)
 {
  extern float D_00323B00; extern unsigned int D_00323B10; extern int D_00323B04;
- int func_001105E0(...); int func_00086AA0(...);
+ int node_set_matrix(...); int func_00086AA0(...);
  struct Blk { unsigned int v[16]; };
  __declspec(align(16)) Blk local = *(Blk *)&D_00323B10;
  *(float *)&local.v[13] = *(float *)&local.v[13] + D_00323B00;
- func_001105E0(*(int *)(D_00323B04+0x2c),local.v,0);
+ node_set_matrix(*(int *)(D_00323B04+0x2c),local.v,0);
  func_00086AA0(*(int *)&D_00323B00);
 }
 
@@ -89,7 +89,7 @@ void func_000E7300(void)
   extern char D_00323504, D_001DC494, D_001DC484, D_001DC474, D_001DC460, D_001DC450, D_00323B10, D_00323E41, D_00323E48;
   extern int D_00323AA0, D_00323AA4, D_00323AA8, D_00323AF0, D_00323B04, D_003234E0, D_003234E8, D_00323B50, D_003234F0, D_00323E44;
   extern unsigned int D_00323AF4;
-  int func_0013E469(...); int func_0009CBE0(...); int func_001105E0(...); int node_copy_front_matrix(...);
+  int func_0013E469(...); int func_0009CBE0(...); int node_set_matrix(...); int node_copy_front_matrix(...);
   int object_activate(...); int func_00110330(...); int find_object_by_name(...);
   __declspec(align(16)) float m[16];
   char buf[256];
@@ -103,7 +103,7 @@ void func_000E7300(void)
     game->targets[i].timer = 0;
     game->targets[i].z2 = 0;
     game->targets[i].z3 = 0;
-    func_001105E0(*(int *)(obj + 0x2c), game->targets[i].m, 0);
+    node_set_matrix(*(int *)(obj + 0x2c), game->targets[i].m, 0);
     func_0013E469(buf, &D_001DC484, i + 1);
     obj = func_0009CBE0(buf);
     node_copy_front_matrix(*(int *)(obj + 0x2c), m);
@@ -119,7 +119,7 @@ void func_000E7300(void)
   obj = func_0009CBE0(&D_001DC460);
   node_copy_front_matrix(*(int *)(obj + 0x2c), m);
   D_00323B04 = find_object_by_name(&D_001DC450);
-  func_001105E0(*(int *)(D_00323B04 + 0x2c), &D_00323B10, 0);
+  node_set_matrix(*(int *)(D_00323B04 + 0x2c), &D_00323B10, 0);
   D_003234E0 = 0;
   D_003234E8 = 0;
   D_00323B50 = 0;

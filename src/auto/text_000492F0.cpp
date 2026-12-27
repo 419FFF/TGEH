@@ -162,7 +162,7 @@ void func_000497B0(int param_1)
   int vec3_add_to(...);
   int func_0012F7A0(...);
   int func_00068DA0(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int func_00088A50(int, float, int);
   int func_00110330(...);
   int v[4];
@@ -181,7 +181,7 @@ void func_000497B0(int param_1)
   v[2] = p[2];
   func_0012F7A0(v, m);
   func_00068DA0(m, param_1 + 0x18, v);
-  func_001105E0(*(int *)(param_1 + 4), m, 0);
+  node_set_matrix(*(int *)(param_1 + 4), m, 0);
   if (*(float *)(param_1 + 0x28) > float_1_0) {
     *(int *)(param_1 + 8) = 2;
     func_00088A50(*(int *)(param_1 + 4), 1.0f, 1);

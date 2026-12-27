@@ -58,7 +58,7 @@ void _func_00027E00(void* arg)
     void _func_00027CE0(void*); void _func_00099E70(void*, int, int); int _func_001313C0(float); void _func_000A40E0(int); int _func_000A27D0(void);
     void _func_0006E160(int, int); void _func_000A4120(int); void _func_000A4010(int); void _func_0008A230(void*, void*); void _func_0008A270(void*, void*);
     void node_copy_front_matrix(void*, void*); void _func_0005C500(void*, int, void*, float); void _func_0012ECA0(void*, float); float _func_00131760(void);
-    float _func_0012EA60(void*); float _func_0012E8C0(void*, void*); void vec3_scale(void*, void*, float); void _func_001105E0(void*, void*, int);
+    float _func_0012EA60(void*); float _func_0012E8C0(void*, void*); void vec3_scale(void*, void*, float); void node_set_matrix(void*, void*, int);
     void _func_0005C520(void*, void*, void*, int, int, int); float _func_0012E7B0(void*, void*); void _func_0005C5E0(void*); void _func_0012F7A0(void*, void*);
     float vec3_length(void*); void _func_0011C3E0(void*); char *_func_000F8F40(void*); void list_push_front(void*, void*, void*);
     char *p = (char*)arg;
@@ -254,7 +254,7 @@ void _func_00027E00(void* arg)
                 _func_0012ECA0(p + 0x140, 7.0f);
             vec3_scale(_D_002ED3E0, p + 0x140, 0.14285715f);
             *(float*)(p + 0x144) = 40.0f;
-            _func_001105E0(*(void**)(p + 0x2c), m, 0);
+            node_set_matrix(*(void**)(p + 0x2c), m, 0);
         }
         *(int*)(p + 0x114) = 8;
         *(float*)(p + 0x11c) = 0.0f;
@@ -277,7 +277,7 @@ void _func_00027E00(void* arg)
         _func_0005C5E0(p + 0x140);
         *(int*)(p + 0x114) = *(int*)(p + 0x118) == 21 ? 9 : 0;
 done8:
-        _func_001105E0(*(void**)(p + 0x2c), m, 0);
+        node_set_matrix(*(void**)(p + 0x2c), m, 0);
         return;
     }
     case 9: {
@@ -371,7 +371,7 @@ void func_00028B40(int owner)
   void _func_0005C5E0(void *);
   void node_copy_front_matrix(void *, void *);
   char *_func_000F8F40(void *);
-  void _func_001105E0(void *, void *, int);
+  void node_set_matrix(void *, void *, int);
   void _func_000F8FA0(void *);
   __declspec(align(16)) float xform[16];
   Ent *found, *ent;
@@ -409,7 +409,7 @@ void func_00028B40(int owner)
   node_copy_front_matrix(*(char **)(owner + 0x2c), xform);
   xform[13] += 100.0f;
   ent->f110 = _func_000F8F40(**(void ***)(*(char **)(owner + 0x2c) + 0x2c));
-  _func_001105E0(ent->obj, xform, 0);
+  node_set_matrix(ent->obj, xform, 0);
   _func_000F8FA0(ent);
 }
 #pragma optimize("", on)

@@ -84,7 +84,7 @@ void func_000CCCE0(void) {
     D_0031A9E4 = 0;
 }
 
-void _func_000CCCF0(int object) { extern int node_copy_front_matrix(int, float*); extern float func_0012EA60(float*); extern void func_0012F7A0(float*, float*); extern void func_00068DA0(float*, float*, float*); extern void func_001105E0(int, float*, int); extern char D_0031A9E4; extern void func_00012D60(int, int); __declspec(align(16)) float buffer[16]; __declspec(align(16)) float pos[4]; __declspec(align(16)) float m[4]; node_copy_front_matrix(*(int*)(object+0x2c),buffer); m[0]=1.0f; m[1]=1.0f; m[2]=0.0f; m[3]=0.15f; func_0012EA60(m); pos[0]=*(float*)(object+0x40); pos[1]=*(float*)(object+0x44); pos[2]=*(float*)(object+0x48); func_0012F7A0(pos,buffer); func_00068DA0(buffer,m,pos); func_001105E0(*(int*)(object+0x2c),buffer,0); if (D_0031A9E4) func_00012D60(object,0); }
+void _func_000CCCF0(int object) { extern int node_copy_front_matrix(int, float*); extern float func_0012EA60(float*); extern void func_0012F7A0(float*, float*); extern void func_00068DA0(float*, float*, float*); extern void node_set_matrix(int, float*, int); extern char D_0031A9E4; extern void func_00012D60(int, int); __declspec(align(16)) float buffer[16]; __declspec(align(16)) float pos[4]; __declspec(align(16)) float m[4]; node_copy_front_matrix(*(int*)(object+0x2c),buffer); m[0]=1.0f; m[1]=1.0f; m[2]=0.0f; m[3]=0.15f; func_0012EA60(m); pos[0]=*(float*)(object+0x40); pos[1]=*(float*)(object+0x44); pos[2]=*(float*)(object+0x48); func_0012F7A0(pos,buffer); func_00068DA0(buffer,m,pos); node_set_matrix(*(int*)(object+0x2c),buffer,0); if (D_0031A9E4) func_00012D60(object,0); }
 
 void func_000CCDA0(void) {
     int func_000B6510(...);
@@ -97,7 +97,7 @@ void func_000CCDA0(void) {
    finally applies the scene's blend property (bits 1 and 3) to the output level. */
 void func_000CCDB0()
 {
- int find_object_by_name(...),func_0012F120(...),func_001105E0(...),node_commit_matrix(...),func_000CB7B0(...),func_000CC190(...),func_000CAC40(...),func_000CAB50(...),func_000CB540(...);
+ int find_object_by_name(...),func_0012F120(...),node_set_matrix(...),node_commit_matrix(...),func_000CB7B0(...),func_000CC190(...),func_000CAC40(...),func_000CAB50(...),func_000CB540(...);
  float* object_get_property(int,void*,int);
  void func_00116130(int,float);
  extern char D_001DAB0C,D_001DAAF8;extern unsigned char D_001DAA94;
@@ -110,7 +110,7 @@ void func_000CCDB0()
  D_00318D10=find_object_by_name(&D_001DAB0C);D_00318D14=find_object_by_name(&D_001DAAF8);
  D_0031AA08=0;D_0031AC68=1.0f;D_001E4A3C=4;D_0031AC58=1.0f;D_0031A950=1;
  D_0031765C=0;D_00317644=0;
- func_0012F120(matrix);func_001105E0(*(int*)(D_00318D10+44),matrix,1);node_commit_matrix(*(int*)(D_00318D10+44));
+ func_0012F120(matrix);node_set_matrix(*(int*)(D_00318D10+44),matrix,1);node_commit_matrix(*(int*)(D_00318D10+44));
  D_001E4AC0=D_001E4A88;
 D_001E4ADC=D_001E4AA4;
 D_001E4AC4=D_001E4A8C;

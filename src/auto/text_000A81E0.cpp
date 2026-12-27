@@ -169,7 +169,7 @@ void func_000A87A0(void)
   void func_0012F7A0(void *, void *);
   void vec3_add_to(void *, int);
   void MatrixMultiplyInPlace(void *, void *);
-  void func_001105E0(int, void *, int);
+  void node_set_matrix(int, void *, int);
   __declspec(align(16)) char other[0x40];
   __declspec(align(16)) char buf[0x40];
   __declspec(align(16)) char matrix[0x40];
@@ -210,7 +210,7 @@ void func_000A87A0(void)
     *(int *)(matrix + 0x38) = vec[2];
     vec3_add_to(matrix + 0x30, *(int *)p + 0xc0);
     MatrixMultiplyInPlace(matrix, other);
-    func_001105E0(*(int *)p, matrix, 0);
+    node_set_matrix(*(int *)p, matrix, 0);
     p = p + 4;
   } while (p < (int)&D_00312DA4);
 }
@@ -242,7 +242,7 @@ void func_000A89C0(void)
   extern int D_00313B60, D_00312DB4[];
   extern float D_001D286C;
   int func_001100A0(...); float func_00131610(...); void func_0012F120(...); void func_0012FE20(...);
-  void func_0012E650(...); void MatrixMultiplyInPlace(...); void vec3_add_to(...); void func_001105E0(...);
+  void func_0012E650(...); void MatrixMultiplyInPlace(...); void vec3_add_to(...); void node_set_matrix(...);
   struct { char a[0x30]; char b[16]; } s;
   __declspec(align(16)) char c[0x40];
   int p;
@@ -257,7 +257,7 @@ void func_000A89C0(void)
       func_0012E650(s.b, *(int*)((char*)D_00312DB4 + i));
       MatrixMultiplyInPlace(s.a, c);
       vec3_add_to(s.b, *(int*)((char*)D_00312DB4 + i));
-      func_001105E0(*(int*)((char*)D_00312DB4 + i), s.a, 0);
+      node_set_matrix(*(int*)((char*)D_00312DB4 + i), s.a, 0);
     }
   }
 }

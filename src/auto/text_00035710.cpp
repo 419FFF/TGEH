@@ -33,7 +33,7 @@ static __declspec(noinline) void func_00034A60(Entity34E50 *entity, Query34E50 *
   float func_0012EA60(float *);
   float func_00131240(float);
   void func_0012FCF0(float *, float);
-  void func_001105E0(int, const float *, int);
+  void node_set_matrix(int, const float *, int);
   void MatrixStore(float *, const float *);
   float forward[4];
   float normal[4];
@@ -57,7 +57,7 @@ static __declspec(noinline) void func_00034A60(Entity34E50 *entity, Query34E50 *
     else
       func_0012FCF0(matrix, 0.05f);
   }
-  func_001105E0(entity->h2c, matrix, 0);
+  node_set_matrix(entity->h2c, matrix, 0);
   MatrixStore(state->m10, matrix);
 }
 

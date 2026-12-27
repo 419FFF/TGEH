@@ -57,7 +57,7 @@ void func_00082CC0(int param_1)
   extern int D_003080F4;
   float func_00131760(void);
   extern float float_0_1, D_001D29D8, D_001D2C00, D_001D27EC, D_001D28C0, float_1_0;
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int func_00110480(...);
   int func_0011DED0(...);
   int hit_index;
@@ -72,7 +72,7 @@ void func_00082CC0(int param_1)
   if (*(int **)(D_002FBB18 + 0x2c) != 0) {
     func_00110420(D_002FBB18, **(int **)(D_002FBB18 + 0x2c));
   }
-  func_001105E0(D_002FBB18, mtx, 0);
+  node_set_matrix(D_002FBB18, mtx, 0);
   node_commit_matrix(D_002FBB18);
   owner = func_000F8F40(*(int *)(param_1 + 0x2c));
   func_00110480(*(int *)(owner + 0xe0), D_002FBB18, 8);
@@ -124,7 +124,7 @@ void func_00082CC0(int param_1)
 void func_00082F00(int obj)
 {
   extern int D_002FBB14, D_002FBB18, D_002FBB1C, D_003080F4;
-  int node_copy_front_matrix(...), func_00110420(...), func_001105E0(...), node_commit_matrix(...), func_000F8F40(...), func_00110480(...), func_0011E3A0(...), func_0011DED0(...), func_00090180(...);
+  int node_copy_front_matrix(...), func_00110420(...), node_set_matrix(...), node_commit_matrix(...), func_000F8F40(...), func_00110480(...), func_0011E3A0(...), func_0011DED0(...), func_00090180(...);
   float func_00131760(void);
   extern float float_0_1, D_001D29D8, D_001D2C00, D_001D27EC, D_001D28C0, float_1_0;
   __declspec(align(16)) float m[16];
@@ -142,7 +142,7 @@ void func_00082F00(int obj)
       int *cur = *(int **)(D_002FBB18 + 0x2c);
       if (cur) func_00110420(D_002FBB18, *cur);
     }
-    func_001105E0(D_002FBB18, m, 0);
+    node_set_matrix(D_002FBB18, m, 0);
     node_commit_matrix(D_002FBB18);
     {
       int root = func_000F8F40(*(int *)(obj + 0x2c));
@@ -205,7 +205,7 @@ undefined4 func_00083200(int param_1)
   return *(undefined4 *)(((undefined *)&D_002FBB30) + param_1 * 8);
 }
 
-void func_00083210(int a, int b) { extern int D_002FBB30,D_00308158; int func_0011FD20(...); int func_0011F920(...); int func_001105E0(...); int func_00095A30(...); int func_001206B0(...); int func_0011F960(...); int p=((int*)&D_002FBB30)[a*2]; if(p){func_0011FD20(); int q=func_0011F920(*(int*)(D_00308158+0x2c)); func_001105E0(p,b,0);func_00095A30(p);func_001206B0();func_0011F960(q);} }
+void func_00083210(int a, int b) { extern int D_002FBB30,D_00308158; int func_0011FD20(...); int func_0011F920(...); int node_set_matrix(...); int func_00095A30(...); int func_001206B0(...); int func_0011F960(...); int p=((int*)&D_002FBB30)[a*2]; if(p){func_0011FD20(); int q=func_0011F920(*(int*)(D_00308158+0x2c)); node_set_matrix(p,b,0);func_00095A30(p);func_001206B0();func_0011F960(q);} }
 
 void func_00083260(void) { extern int D_002FBB2C,D_002FBB28,D_002FBB30,D_002FBB34; int func_00110370(...); if(D_002FBB2C==0){int local[7];local[4]=0;local[3]=(int)func_000831E0;local[1]=0;local[2]=0;D_002FBB28=func_00110370(local);D_002FBB30=0;D_002FBB34=0;} D_002FBB2C++; }
 
@@ -407,7 +407,7 @@ void func_000837F0(void)
   return;
 }
 
-void *_func_00083820(int a,int *b){int _func_00110420(...);int _func_0012F120(...);int _func_001105E0(...);int node_commit_matrix(...);int _func_00110550(...);int _func_0011DED0(...);int _func_00083650(...);extern unsigned int _D_002FBB40[20],_D_002FBB88;extern int _D_002FBB38[20],_D_002FBB44[20],_D_002FBB3C[20],_D_002FBB50,_D_002FBB60,_D_002FBB70,_D_002FBB80;register unsigned int v=0xffffffffu,slot=0,t=_D_002FBB40[0];if(t<=v){v=t;slot=0;}t=_D_002FBB40[4];if(t<=v){v=t;slot=1;}t=_D_002FBB40[8];if(t<=v){v=t;slot=2;}t=_D_002FBB40[12];if(t<=v){v=t;slot=3;}t=_D_002FBB40[16];if(t<=(int)v)slot=4;int *p=&_D_002FBB38[slot*4];int *o=*(int**)(p[0]+0x2c);_func_00110420(*o,p[0]);_D_002FBB44[slot*4]=0;__declspec(align(16)) char local[64];_func_0012F120(local);*(int*)(local+48)=b[0];*(int*)(local+52)=b[1];*(int*)(local+56)=b[2];_func_001105E0(p[0],local,0);node_commit_matrix(p[0]);_func_00110550(a,p[0],8);_D_002FBB44[slot*4]=1;_func_0011DED0(_D_002FBB3C[slot*4]);_D_002FBB40[slot*4]=_D_002FBB88;++_D_002FBB88;_func_00083650(p[0]);return p;}
+void *_func_00083820(int a,int *b){int _func_00110420(...);int _func_0012F120(...);int node_set_matrix(...);int node_commit_matrix(...);int _func_00110550(...);int _func_0011DED0(...);int _func_00083650(...);extern unsigned int _D_002FBB40[20],_D_002FBB88;extern int _D_002FBB38[20],_D_002FBB44[20],_D_002FBB3C[20],_D_002FBB50,_D_002FBB60,_D_002FBB70,_D_002FBB80;register unsigned int v=0xffffffffu,slot=0,t=_D_002FBB40[0];if(t<=v){v=t;slot=0;}t=_D_002FBB40[4];if(t<=v){v=t;slot=1;}t=_D_002FBB40[8];if(t<=v){v=t;slot=2;}t=_D_002FBB40[12];if(t<=v){v=t;slot=3;}t=_D_002FBB40[16];if(t<=(int)v)slot=4;int *p=&_D_002FBB38[slot*4];int *o=*(int**)(p[0]+0x2c);_func_00110420(*o,p[0]);_D_002FBB44[slot*4]=0;__declspec(align(16)) char local[64];_func_0012F120(local);*(int*)(local+48)=b[0];*(int*)(local+52)=b[1];*(int*)(local+56)=b[2];node_set_matrix(p[0],local,0);node_commit_matrix(p[0]);_func_00110550(a,p[0],8);_D_002FBB44[slot*4]=1;_func_0011DED0(_D_002FBB3C[slot*4]);_D_002FBB40[slot*4]=_D_002FBB88;++_D_002FBB88;_func_00083650(p[0]);return p;}
 
 // Colours the mesh of the hit-attack effect self: the colour runs from the start colour to the
 // end colour across the mesh's colour entries. Each colour is read from the effect's object

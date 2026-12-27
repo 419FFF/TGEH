@@ -68,7 +68,7 @@ void func_000E7E40(Obj_E7E40 *o)
   int anim_play(...);
   int func_0001B520(...);
   float func_00131760(void);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   __declspec(align(16)) Mat16f draw_mat;
   float pos[4];
   float player_mtx[16];
@@ -150,7 +150,7 @@ void func_000E7E40(Obj_E7E40 *o)
     draw_mat.m[13] = (func_00131760() - D_001D27EC) * D_00323E44 * 10.0f + draw_mat.m[13];
     draw_mat.m[14] = (func_00131760() - D_001D27EC) * D_00323E44 * 10.0f + draw_mat.m[14];
   }
-  func_001105E0(*(int *)(o->ent + 0x2c), &draw_mat, 0);
+  node_set_matrix(*(int *)(o->ent + 0x2c), &draw_mat, 0);
 }
 
 void func_000E8310(char a0) {
@@ -241,7 +241,7 @@ void func_000E83C0(void) {
 void func_000E8630(void)
 {
   int func_0005CCC0(...); int func_000E83C0(...); int func_00110330(...);
-  int func_001105E0(...); int func_00086AA0(...); int object_get_property(...); int anim_play(...);
+  int node_set_matrix(...); int func_00086AA0(...); int object_get_property(...); int anim_play(...);
   extern int D_00323B6C[], D_00323E3C[];
   extern float D_003234E8, D_00323AA8, D_00323AF0, D_00323E44;
   extern float D_00323B00;
@@ -264,7 +264,7 @@ void func_000E8630(void)
   D_00323B00 = 0.0f;
   m = *(struct Mat16 *)((char *)&D_00323B00 + 0x10);
   *(volatile int *)&m.a[13] = m.a[13];
-  func_001105E0(*(int *)(D_00323B04 + 0x2c), &m, 0);
+  node_set_matrix(*(int *)(D_00323B04 + 0x2c), &m, 0);
   func_00086AA0(*(int *)&D_00323B00);
   p = D_00323504;
   do {
@@ -326,7 +326,7 @@ void func_000E87E0(void)
     extern int D_00323B68[];
     extern char D_00323E48, D_00323E49, D_00323E41;
     int find_object_by_name(...), func_00131990(...), func_000A1BB0(...), func_0013E469(...), func_0009CBE0(...);
-    int func_001105E0(...), node_copy_front_matrix(...), object_activate(...), func_00103210(...), func_00110330(...);
+    int node_set_matrix(...), node_copy_front_matrix(...), object_activate(...), func_00103210(...), func_00110330(...);
     int func_00110420(...), func_00110480(...), func_0009D280(...), func_000687C0(...), func_000A0690(...);
     int func_0005CCC0(...), func_000E83C0(...);
     __declspec(align(16)) float m[16];
@@ -348,7 +348,7 @@ void func_000E87E0(void)
         game->targets[i].timer = 0;
         game->targets[i].z2 = 0;
         game->targets[i].z3 = 0;
-        func_001105E0(*(int *)(obj + 0x2c), game->targets[i].m, 0);
+        node_set_matrix(*(int *)(obj + 0x2c), game->targets[i].m, 0);
         func_0013E469(buf, &D_001DC484, i + 1);
         obj = func_0009CBE0(buf);
         node_copy_front_matrix(*(int *)(obj + 0x2c), m);
@@ -364,7 +364,7 @@ void func_000E87E0(void)
     obj = func_0009CBE0(&D_001DC460);
     node_copy_front_matrix(*(int *)(obj + 0x2c), m);
     D_00323B04 = find_object_by_name(&D_001DC450);
-    func_001105E0(*(int *)(D_00323B04 + 0x2c), &D_00323B10, 0);
+    node_set_matrix(*(int *)(D_00323B04 + 0x2c), &D_00323B10, 0);
     D_003234E0 = 0;
     D_003234E8 = 0;
     D_00323B50 = 0;

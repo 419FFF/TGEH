@@ -15,7 +15,7 @@ void func_000B88B0(void)
   extern char D_001D7064;
   int func_00091F00(...);
   int effect_start(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   extern int D_00314058;
   struct __declspec(align(16)) Mtx { float m[12]; float x, y, z, w; };
@@ -50,7 +50,7 @@ void func_000B88B0(void)
   effect_start(&D_001D7064, menu->target, &start, 0, 0);
   node_copy_front_matrix(slot->node, &mtx);
   mtx.y -= 5000.0f;
-  func_001105E0(slot->node, &mtx, 0);
+  node_set_matrix(slot->node, &mtx, 0);
   node_commit_matrix(slot->node);
   slot->active = 0;
   D_00314058 = 0;
@@ -63,7 +63,7 @@ bool _func_000B8A40(void)
   extern char *_D_00314240;
   void node_copy_front_matrix(int, void *);
   void _func_0012FE20(void *, int, int, float);
-  void _func_001105E0(int, void *, int);
+  void node_set_matrix(int, void *, int);
   struct Slide { int a; int handle; char pad[0x88]; float value, limit, speed, velocity; };
   __declspec(align(16)) float m[16];
   Slide *s = (Slide *)(_D_00314240 + 0x18a0);
@@ -80,7 +80,7 @@ bool _func_000B8A40(void)
   }
   node_copy_front_matrix(s->handle, m);
   _func_0012FE20(m, 0, 0, s->value);
-  _func_001105E0(s->handle, m, 0);
+  node_set_matrix(s->handle, m, 0);
   return false;
 }
 #pragma optimize("y", on)

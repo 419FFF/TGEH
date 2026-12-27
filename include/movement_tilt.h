@@ -18,7 +18,7 @@ static __declspec(noinline) void func_00034B80(char *state, char *query, int obj
     void func_0012FCF0(float *, float);
     void func_0012FC50(float *, float);
     void func_0012F270(float *, const float *);
-    void func_001105E0(int, const float *, int);
+    void node_set_matrix(int, const float *, int);
     void MatrixStore(char *, const float *);
 
     int &obj = object;
@@ -73,7 +73,7 @@ static __declspec(noinline) void func_00034B80(char *state, char *query, int obj
     func_0012FCF0(m2, -*(float *)(state + 0x35c));
     func_0012FC50(m, -*(float *)(state + 0x358));
     func_0012F270(m, m2);
-    func_001105E0(*(int *)(obj + 0x2c), m, 0);
+    node_set_matrix(*(int *)(obj + 0x2c), m, 0);
     MatrixStore(state + 0x10, m);
 }
 

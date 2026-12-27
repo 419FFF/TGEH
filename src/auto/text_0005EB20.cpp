@@ -44,7 +44,7 @@ void camera_update(char smooth)
   int func_0005D480(...);
   int MatrixStore(...);
   extern char g_cameraMatrix[];
-  int func_001105E0(...);
+  int node_set_matrix(...);
   extern int D_00313B60;
   extern int D_00307D08;
   extern int D_00313B64;
@@ -170,7 +170,7 @@ void camera_update(char smooth)
     func_0005D480(cameraMatrix, &g_cameraLookAt, &g_cameraPosition);
     MatrixStore(g_cameraMatrix, cameraMatrix);
   }
-  func_001105E0(D_00313B60, cameraMatrix, 1);
+  node_set_matrix(D_00313B60, cameraMatrix, 1);
   if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313B64 * 0x18) == 0)
     return;
   if (!func_000B5850())
@@ -230,7 +230,7 @@ void func_0005F110(void)
   int func_00110420(...);
   int func_00110480(...);
   int node_copy_front_matrix(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   void func_0012ED50(void *, void *, float);
   int func_0012E5C0(...);
@@ -252,20 +252,20 @@ void func_0005F110(void)
     *(int *)&view.pos.y = *(int *)&D_002EEF0C;
     *(int *)&view.pos.z = D_002EEF10;
     *(int *)&view.pos.w = D_002EEF14;
-    func_001105E0(D_00313B60, &view, 0);
+    node_set_matrix(D_00313B60, &view, 0);
   } else {
     view.pos.x = follow.pos.x;
     view.pos.y = follow.pos.y;
     view.pos.z = follow.pos.z;
     view.pos.w = follow.pos.w;
-    func_001105E0(D_00313B60, &view, 0);
+    node_set_matrix(D_00313B60, &view, 0);
     node_commit_matrix(D_00313B60);
   }
   *(int *)&view.pos.x = g_cameraPosition;
   *(int *)&view.pos.y = *(int *)&D_002EEF0C;
   *(int *)&view.pos.z = D_002EEF10;
   *(int *)&view.pos.w = D_002EEF14;
-  func_001105E0(D_00313B60, &view, 1);
+  node_set_matrix(D_00313B60, &view, 1);
   node_commit_matrix(D_00313B60);
   D_002EEE68 = 30.0f;
   D_002EEC50 = 1.0f / func_00131300(0.61086524f); /* 35 degrees */

@@ -130,7 +130,7 @@ AnimItem_000EBB10 *_func_000A14A0(AnimSet_000EBB10 *, char *, int, int, int);
 void _func_000A1C50(AnimSet_000EBB10 *, int);
 Node_000EBB10 *_func_0011A4F0(char *, char *, int);
 void _func_001296A0(int);
-void _func_001105E0(Node_000EBB10 *, float *, int);
+void node_set_matrix(Node_000EBB10 *, float *, int);
 void node_commit_matrix(Node_000EBB10 *);
 void _func_0011AF30(Node_000EBB10 *, int);
 void _func_0011AF40(Node_000EBB10 *, int);
@@ -176,7 +176,7 @@ void _func_000EB340(void)
   int find_object_by_name(...);
   void node_copy_front_matrix(int, void *);
   void func_0012F120(void *);
-  void func_001105E0(int, void *, int);
+  void node_set_matrix(int, void *, int);
   int func_00115100(int, void *);
   void func_000696A0(void *, float, void *, int);
   char func_00069E60(void *, void *, void *, void *, int);
@@ -194,7 +194,7 @@ void _func_000EB340(void)
   node_copy_front_matrix(*(int *)(witch + 0x2c), &witch_mat);
   func_0012F120(&hand_mat);
   hand_mat.pos = witch_mat.pos;
-  func_001105E0(*(int *)(witch + 0x2c), &hand_mat, 1);
+  node_set_matrix(*(int *)(witch + 0x2c), &hand_mat, 1);
   D_003244CC = func_00115100(*(int *)(witch + 0x98), &D_001D31B8);
   D_003244C8 = func_00115100(*(int *)(witch + 0x98), &D_001D3448);
   D_00323F20 = 1;
@@ -433,7 +433,7 @@ void __cdecl model_load_file(char *name, Loaded_000EBB10 *out)
                 }
             }
         }
-        _func_001105E0(desc->node, desc->matrix, 0);
+        node_set_matrix(desc->node, desc->matrix, 0);
         node_commit_matrix(desc->node);
         desc->node->unkC0.v.set(desc->unk60);
         desc->node->unkC0.w = 1.0f;
@@ -498,7 +498,7 @@ void __cdecl model_load_file(char *name, Loaded_000EBB10 *out)
         link->node = _func_0011C430(n, list, link->unk0);
         _func_0010FB70(a, link->node, 2);
         _func_0010FB70(link->node, b, 2);
-        _func_001105E0(link->node, link->matrix, 0);
+        node_set_matrix(link->node, link->matrix, 0);
         node_commit_matrix(link->node);
         _func_00110480(a, link->node, 0);
         if (!(a->flags & 8))

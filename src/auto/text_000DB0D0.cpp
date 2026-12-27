@@ -40,7 +40,7 @@ void func_00110330(int, int);
 void MatrixStore(float *, float *);
 void vec3_scale(float *, int, float);
 void func_0012F7A0(float *, float *);
-void func_001105E0(int, float *, int);
+void node_set_matrix(int, float *, int);
 void node_commit_matrix(int);
 int sound_find(int, const void *);
 void sound_play(int, int);
@@ -313,7 +313,7 @@ void func_000DB0D0(Obj_DB0D0 *s)
     mtx[12] = tv[0];
     mtx[13] = tv[1];
     mtx[14] = tv[2];
-    func_001105E0(s->node, mtx, 0);
+    node_set_matrix(s->node, mtx, 0);
     if (s->c0) {
         node_commit_matrix(s->node);
         s->c0 = 0;

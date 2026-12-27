@@ -221,7 +221,7 @@ void func_001039C0(void)
   float Sin(float);
   extern float D_001DE730;
   int node_copy_front_matrix(int, float *);
-  int func_001105E0(int, float *, int);
+  int node_set_matrix(int, float *, int);
   extern float D_00324D0C;
   extern float D_00324D08;
   int func_00128840(int, float);
@@ -343,7 +343,7 @@ void func_001039C0(void)
         mtx[12] = *(float *)(obj + 0xe4);
         mtx[13] = *(float *)(obj + 0xe8);
         mtx[14] = *(float *)(obj + 0xec);
-        func_001105E0(*(int *)(obj + 0xb8), mtx, 0);
+        node_set_matrix(*(int *)(obj + 0xb8), mtx, 0);
       }
       if (*(int *)(obj + 0xb8) != 0) {
         unsigned short bits = *(unsigned short *)(*(int *)(obj + 0x78) + 0x32);

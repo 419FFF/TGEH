@@ -9,7 +9,7 @@ extern char _D_00307CF8,_D_001D2940;
 char _func_0007D5B0(...),_func_000471B0(...),_func_0004F7D0(...);
 unsigned int _func_00131310(...);
 float _func_0012E840(...);
-int sound_play(...),_func_000120B0(...),anim_play(...),state_enter(...),_func_00056C00(...),anim_is_playing(...),_func_0009CC90(...),_func_00047DA0(...),_func_0012F120(...),_func_000475E0(...),_func_0004F0F0(...),_func_001105E0(...);
+int sound_play(...),_func_000120B0(...),anim_play(...),state_enter(...),_func_00056C00(...),anim_is_playing(...),_func_0009CC90(...),_func_00047DA0(...),_func_0012F120(...),_func_000475E0(...),_func_0004F0F0(...),node_set_matrix(...);
 
 
 struct V4_1FF10 { unsigned int a, b, c, d; };
@@ -169,7 +169,7 @@ void func_0001F710(EnemyObject *obj)
   void func_0012F120(EnemyMatrix *);
   void func_000475E0(EnemyMatrix *, EnemyVec *, EnemyVec *, float, EnemyVec *);
   void func_0004F0F0(EnemyObject *, EnemyMatrix *, EnemyState *);
-  void func_001105E0(int, EnemyMatrix *, int);
+  void node_set_matrix(int, EnemyMatrix *, int);
   void func_0004ED30(EnemyObject *, EnemyState *, bool);
   float func_00011D40(EnemyObject *);
   void func_0004F310(EnemyObject *, EnemyState *);
@@ -335,7 +335,7 @@ void func_0001F710(EnemyObject *obj)
     pos.y = 0.0f;
     func_000475E0(&matrix, &pos, &s->goal, s->heading, &s->offset);
     func_0004F0F0(obj, &matrix, s);
-    func_001105E0(obj->model, &matrix, 1);
+    node_set_matrix(obj->model, &matrix, 1);
     if (s->weapon)
       func_0004ED30(obj, s, sensed);
     if (obj->shadow) {
@@ -552,7 +552,7 @@ void enemy_brain_update(int self)
         pos.y = 0.0f;
         _func_000475E0(m, &pos, (char *)brain + 0x140, *(int *)((char *)brain + 0x160), (char *)brain + 0x14c);
         _func_0004F0F0(self, m, &brain->move);
-        _func_001105E0(*(int *)(self + 0x2c), m, 1);
+        node_set_matrix(*(int *)(self + 0x2c), m, 1);
         return;
     }
     case 5:

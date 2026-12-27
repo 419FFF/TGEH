@@ -202,7 +202,7 @@ void func_000C4160(void)
 {
   extern float D_003151A8, D_00315468;
   extern float D_001E461C, D_00314F68, D_001D27F8;
-  int func_0012F120(...), func_0012FE20(...), func_0012F910(...), func_001105E0(...), func_00110330(...);
+  int func_0012F120(...), func_0012FE20(...), func_0012F910(...), node_set_matrix(...), func_00110330(...);
   __declspec(align(16)) float m[16];
   float *v = &D_003151A8;
   do {
@@ -221,7 +221,7 @@ void func_000C4160(void)
         m[13] = p->y;
         m[14] = p->z;
         func_0012F910(m, 0x3f000000);
-        func_001105E0(*(int *)(p->obj + 0x2c), m, 0);
+        node_set_matrix(*(int *)(p->obj + 0x2c), m, 0);
       }
     }
     v += 11;
@@ -234,7 +234,7 @@ void func_000C4240(void)
   extern char D_00315720;
   extern float D_001E461C, D_00314F68, D_00314F60, D_00314F64, D_001D4EB0;
   extern int D_00315CBC;
-  int func_0012F120(...), func_0012FE20(...), func_0012F910(...), func_001105E0(...), sound_play(...), Burst_Spawn(...), func_00110330(...);
+  int func_0012F120(...), func_0012FE20(...), func_0012F910(...), node_set_matrix(...), sound_play(...), Burst_Spawn(...), func_00110330(...);
   __declspec(align(16)) float m[16];
   char *position = &D_00315460;
   do {
@@ -249,7 +249,7 @@ void func_000C4240(void)
       m[12] = p->x;
       m[13] = p->y;
       m[14] = p->z;
-      func_001105E0(*(int *)(p->obj + 0x2c), m, 0);
+      node_set_matrix(*(int *)(p->obj + 0x2c), m, 0);
       if (p->z < D_00314F68 + p->lim) {
         sound_play(D_00315CBC, 0);
         Burst_Spawn(0x447a0000, &p->x);
@@ -272,7 +272,7 @@ void func_000C4370(float param_1, float param_2, float param_3)
   extern int D_00315C9C;
   int func_0012F120(...);
   int func_0012FE20(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int func_00110330(...);
   int node_commit_matrix(...);
   int sound_play(...);
@@ -297,7 +297,7 @@ void func_000C4370(float param_1, float param_2, float param_3)
       m[12] = *(float *)(&D_00315198 + i);
       m[13] = *(float *)(&D_0031519C + i);
       m[14] = *(float *)(&D_003151A0 + i);
-      func_001105E0(*(int *)(*(int *)(&D_00315190 + i) + 0x2c), m, 0);
+      node_set_matrix(*(int *)(*(int *)(&D_00315190 + i) + 0x2c), m, 0);
       func_00110330(*(int *)(*(int *)(&D_00315190 + i) + 0x2c), 1);
       node_commit_matrix(*(int *)(*(int *)(&D_00315190 + i) + 0x2c));
       sound_play(D_00315C9C, 0);
@@ -310,7 +310,7 @@ void func_000C4370(float param_1, float param_2, float param_3)
 #pragma optimize("", on)
 void func_000C44A0(float a, float b, int n)
 {
-  void func_0012F120(void *), func_0012FE20(void *, int, int, int), func_001105E0(int, void *, int), func_00110330(int, int), node_commit_matrix(int), func_00103990(int, int);
+  void func_0012F120(void *), func_0012FE20(void *, int, int, int), node_set_matrix(int, void *, int), func_00110330(int, int), node_commit_matrix(int), func_00103990(int, int);
   __declspec(align(16)) struct { char pad[0x30]; FlyVec pos; } buf;
   int i;
 
@@ -332,7 +332,7 @@ void func_000C44A0(float a, float b, int n)
       buf.pos.x = FLY->shots[i].pos.x;
       buf.pos.y = FLY->shots[i].pos.y;
       buf.pos.z = FLY->shots[i].pos.z;
-      func_001105E0(FLY->shots[i].obj[11], &buf, 0);
+      node_set_matrix(FLY->shots[i].obj[11], &buf, 0);
       func_00110330(FLY->shots[i].obj[11], 1);
       node_commit_matrix(FLY->shots[i].obj[11]);
       func_00103990(FLY->sfxDBC, 0);
@@ -349,7 +349,7 @@ void func_000C4600(void)
   extern char D_00314F08[];
   extern int D_00315CCC;
   float Sin(float), Cos(float), func_00131760(void);
-  int func_0012F120(void *), func_0012FE20(void *, int, int, int), func_001105E0(int, void *, int), func_00110330(int, int), node_commit_matrix(int), func_00103990(int, int);
+  int func_0012F120(void *), func_0012FE20(void *, int, int, int), node_set_matrix(int, void *, int), func_00110330(int, int), node_commit_matrix(int), func_00103990(int, int);
   __declspec(align(16)) struct { char pad[0x30]; Vec pos; } buf;
   int n, i;
 
@@ -374,7 +374,7 @@ void func_000C4600(void)
         buf.pos.x = ((Game *)D_00314F08)->shots[i].pos.x;
         buf.pos.y = ((Game *)D_00314F08)->shots[i].pos.y;
         buf.pos.z = ((Game *)D_00314F08)->shots[i].pos.z;
-        func_001105E0(*(int *)(((Game *)D_00314F08)->shots[i].obj + 0x2c), &buf, 0);
+        node_set_matrix(*(int *)(((Game *)D_00314F08)->shots[i].obj + 0x2c), &buf, 0);
         func_00110330(*(int *)(((Game *)D_00314F08)->shots[i].obj + 0x2c), 1);
         node_commit_matrix(*(int *)(((Game *)D_00314F08)->shots[i].obj + 0x2c));
         func_00103990(D_00315CCC, 0);

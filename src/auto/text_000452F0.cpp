@@ -115,7 +115,7 @@ void _func_000455A0(int owner)
   float func_0012EA60(...);
   int func_0012F120(...);
   int vec3_cross(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   float func_0012E7B0(...);
   int func_0013E469(...);
@@ -151,7 +151,7 @@ void _func_000455A0(int owner)
   func_0012EA60(&frame.m[0]);
   origin = *(Vec3 **)(*link + 4);
   *(Vec3 *)&frame.m[12] = *origin;
-  func_001105E0(*(int *)(owner + 0x2c), &frame, 0);
+  node_set_matrix(*(int *)(owner + 0x2c), &frame, 0);
   node_commit_matrix(*(int *)(owner + 0x2c));
   link[7] = **(int **)(*(int *)(owner + 0x2c) + 0x2c);
   link[3] = 0;
@@ -178,7 +178,7 @@ void func_00045790(int param_1)
   void node_copy_front_matrix(int, float *);
   void func_00110420(int, int);
   void func_00110480(int, int, int);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   void node_commit_matrix(int);
   int func_00131310(void);
   void func_00103990(int, int);
@@ -203,7 +203,7 @@ void func_00045790(int param_1)
     }
     func_00110480(mover->anim, *(int *)(param_1 + 0x2c), 8);
     *(Vec *)&m[12] = *(Vec *)mover->path[1];
-    func_001105E0(*(int *)(param_1 + 0x2c), m, 0);
+    node_set_matrix(*(int *)(param_1 + 0x2c), m, 0);
     node_commit_matrix(*(int *)(param_1 + 0x2c));
     mover->state = 1;
     mover->time = 0;
@@ -228,7 +228,7 @@ void func_00045790(int param_1)
     func_0012ECA0(&v, t);
     func_0012E590(&v, mover->path[1]);
     *(Vec *)&m[12] = v;
-    func_001105E0(*(int *)(param_1 + 0x2c), m, 1);
+    node_set_matrix(*(int *)(param_1 + 0x2c), m, 1);
     return;
   case 2:
     mover->wait = 0;

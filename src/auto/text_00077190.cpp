@@ -22,7 +22,7 @@ void func_00063F30(int, float, float);
 void func_0012F120(float *);
 void func_00116130(int, float);
 void func_000A2350(int, float);
-void func_001105E0(int, void *, int);
+void node_set_matrix(int, void *, int);
 void func_00120B60(int, int);
 void func_001383B0(void);
 void func_000737F0(char *, float, int, int);

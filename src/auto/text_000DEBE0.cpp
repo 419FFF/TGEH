@@ -413,7 +413,7 @@ extern int D_0031FD90, D_0031FD94, D_0031FD98, D_0031FD9C, D_0031FDA0, D_0031FDA
   void func_0012E650(void *, int);
   void MatrixMultiplyInPlace(void *, void *);
   void func_0012E590(void *, int);
-  void func_001105E0(int, void *, int);
+  void node_set_matrix(int, void *, int);
   void func_00110330(int, int);
   void func_000F9C00(int, char *);
   void func_00116130(int, float);
@@ -471,7 +471,7 @@ extern int D_0031FD90, D_0031FD94, D_0031FD98, D_0031FD9C, D_0031FDA0, D_0031FDA
     func_0012E650(&m[12], D_0031FD4C[i]);
     MatrixMultiplyInPlace(m, rot);
     func_0012E590(&m[12], D_0031FD4C[i]);
-    func_001105E0(D_0031FD4C[i], m, 0);
+    node_set_matrix(D_0031FD4C[i], m, 0);
   }
 
   func_0012F120(m);

@@ -30,7 +30,7 @@ void func_000CBAB0(void)
   void vec3_add(void *, void *, void *);
   void func_0012ECA0(void *, float);
   void func_00068DA0(void *, void *, void *);
-  void func_001105E0(int, void *, int);
+  void node_set_matrix(int, void *, int);
   __declspec(align(16)) unsigned tmp[16], axis[4], v1[4], v2[4], mid[4], mat[16];
   extern unsigned char D_0031AC50, D_0031AC51, D_0031AC48;
   extern int D_00318D14;
@@ -95,14 +95,14 @@ void func_000CBAB0(void)
     tmp[12] = a[12]; tmp[13] = a[13]; tmp[14] = a[14]; tmp[15] = a[15];
     axis[3] = p[30];
     func_00068DA0(tmp, axis, mid);
-    func_001105E0(p[-14], tmp, 0);
+    node_set_matrix(p[-14], tmp, 0);
     tmp[0] = b[0]; tmp[1] = b[1]; tmp[2] = b[2]; tmp[3] = b[3];
     tmp[4] = b[4]; tmp[5] = b[5]; tmp[6] = b[6]; tmp[7] = b[7];
     tmp[8] = b[8]; tmp[9] = b[9]; tmp[10] = b[10]; tmp[11] = b[11];
     tmp[12] = b[12]; tmp[13] = b[13]; tmp[14] = b[14]; tmp[15] = b[15];
     axis[3] = p[30];
     func_00068DA0(tmp, axis, mid);
-    func_001105E0(p[-11], tmp, 0);
+    node_set_matrix(p[-11], tmp, 0);
     p += 48;
   } while ((int)p < (int)&D_0031A978);
 }
@@ -181,7 +181,7 @@ void func_000CC130(void)
   extern int D_00318DF4;
   extern char D_0031AC4A;
   void node_copy_front_matrix(int, void *);
-  void func_001105E0(int, void *, int);
+  void node_set_matrix(int, void *, int);
   __declspec(align(16)) unsigned local[16];
   int *p;
   D_00318DF4 = D_0031AC4A ? 0 : 3;
@@ -189,7 +189,7 @@ void func_000CC130(void)
   do
   {
     node_copy_front_matrix(*p, local);
-    func_001105E0(*p, local, 1);
+    node_set_matrix(*p, local, 1);
     p++;
   }
   while ((int)p < (int)D_00318D44);

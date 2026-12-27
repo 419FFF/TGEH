@@ -120,7 +120,7 @@ void func_00120ED0(int,int);
 void func_00120EA0(int,int,int,int);
 unsigned char func_000B5650(int);
 void func_00130620(float *, float *, float *, int);
-void func_001105E0(int, float *, int);
+void node_set_matrix(int, float *, int);
 void node_commit_matrix(int);
 int func_00110300(int, char *, int);
 void func_0012F5B0(float *, float *, float *);
@@ -606,7 +606,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         matrix.m[14] = first.m[14];
         matrix.m[15] = first.m[15];
         int obj = *(int *)(actor_sign.actor + 0x2c);
-        func_001105E0(obj, matrix.m, 0);
+        node_set_matrix(obj, matrix.m, 0);
         node_commit_matrix(obj);
         float local[4], offset[4];
         local[0] = (actor_sign.height - 0.5f) * 100.0f;
@@ -618,7 +618,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         matrix.m[12] += offset[0];
         matrix.m[13] += offset[1];
         matrix.m[14] += offset[2];
-        func_001105E0(part, matrix.m, 0);
+        node_set_matrix(part, matrix.m, 0);
         func_00095A30(obj);
     }
     switch (hud_clock.state) {

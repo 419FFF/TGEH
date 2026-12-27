@@ -62,7 +62,7 @@ void func_00013250(int p)
   int MatrixStore(...);
   int func_0012F7A0(...);
   int func_00068DA0(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   __declspec(align(16)) float v[3];
   __declspec(align(16)) float dir[4];
   __declspec(align(16)) char mat[64];
@@ -82,7 +82,7 @@ void func_00013250(int p)
   ((unsigned int *)v)[2] = ((unsigned int *)src)[2];
   func_0012F7A0(v, mat);
   func_00068DA0(mat, dir, v);
-  func_001105E0(*(int *)(p + 0x110), mat, 0);
+  node_set_matrix(*(int *)(p + 0x110), mat, 0);
 }
 
 extern "C" char *strcpy(char *, const char *);
@@ -151,7 +151,7 @@ void func_00013470(int p)
     int func_00103990(...);
     int func_0012F7A0(...);
     int func_00068DA0(...);
-    int func_001105E0(...);
+    int node_set_matrix(...);
     __declspec(align(16)) int position[3];
     __declspec(align(16)) float direction[4];
     __declspec(align(16)) char matrix[64];
@@ -181,7 +181,7 @@ void func_00013470(int p)
         position[2] = src[2];
         func_0012F7A0(position, matrix);
         func_00068DA0(matrix, direction, position);
-        func_001105E0(*(int *)(state + 0x40), matrix, 0);
+        node_set_matrix(*(int *)(state + 0x40), matrix, 0);
     }
 }
 #pragma optimize("", on)
@@ -266,7 +266,7 @@ void func_00013790(Actor13790 *actor)
 {
   void func_0009C8B0(Actor13790 *, int, V4_13790);
   char func_0009D110(Actor13790 *, float *);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_00088A50(...);
   int func_0009D280(...);
@@ -305,7 +305,7 @@ void func_00013790(Actor13790 *actor)
     }
   }
   if (func_0009D110(actor, matrix)) {
-    func_001105E0(actor->model, matrix, 1);
+    node_set_matrix(actor->model, matrix, 1);
     node_commit_matrix(actor->model);
   }
   memset(actor->unk150, 0, sizeof(actor->unk150));

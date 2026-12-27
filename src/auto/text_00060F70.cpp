@@ -110,7 +110,7 @@ void func_00061130(void)
   int func_0012E590(...);
   int node_copy_front_matrix(...);
   int func_00130620(...);
-  int func_001105E0(...);
+  int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_0012ECA0(void *, float);
   int spline_eval(int, float, void *, int);
@@ -178,7 +178,7 @@ void func_00061130(void)
   view[7] = 0;
   view[11] = 0;
   view[15] = 1.0f;
-  func_001105E0(D_00313B60, view, 1);
+  node_set_matrix(D_00313B60, view, 1);
   float fade;
   if (D_002EF024 == 0.0f)
   {
@@ -194,7 +194,7 @@ void func_00061130(void)
     fade = (1.0f - blend) * D_002EF018 + D_002EF01C * blend;
   }
   view[0] = fade;
-  func_001105E0(D_002EEFF0, view, 0);
+  node_set_matrix(D_002EEFF0, view, 0);
   if (D_002EF028)
   {
     node_commit_matrix(D_00313B60);

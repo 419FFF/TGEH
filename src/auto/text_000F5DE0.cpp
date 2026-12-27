@@ -71,7 +71,7 @@ void func_000F5F70(void)
   int light_create(char *, LightParams *);
   void func_0012F120(float *);
   void func_0012FE20(float *, float, float, float);
-  void func_001105E0(int, float *, int);
+  void node_set_matrix(int, float *, int);
   void func_0010FB70(int, int, int);
   void func_00131990(char *);
   int find_object_by_name(char *);
@@ -95,7 +95,7 @@ void func_000F5F70(void)
   }
   func_0012F120(m);
   func_0012FE20(m, -2.74889125f, 2.3561925f, 0.0f);
-  func_001105E0(D_0032491C, m, 0);
+  node_set_matrix(D_0032491C, m, 0);
   {
     LightParams light;
     memset(&light, 0, sizeof(light));

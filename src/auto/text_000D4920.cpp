@@ -75,7 +75,7 @@ void pulley_update(int mode)
     void func_000D5170(float *, int);
     void func_0012E6D0(float *, float *, Vec3 *);
     void func_0012E5F0(float *, void *, void *);
-    void func_001105E0(int, float *, int);
+    void node_set_matrix(int, float *, int);
     void func_000D5250(int, float *);
     void func_000D31E0(float *, float);
 
@@ -168,13 +168,13 @@ void pulley_update(int mode)
     node_copy_front_matrix(D_0031AE80, view);
     func_0012E6D0(offset, &world[12], &D_0031AD80);
     func_0012E5F0(&view[12], offset, &D_0031AF00);
-    func_001105E0(D_0031AE80, view, 0);
+    node_set_matrix(D_0031AE80, view, 0);
     func_000D5250(D_0031AE80, D_0031AE90);
     if (mode != 1)
         func_000D31E0(view, midY);
     node_copy_front_matrix(D_0031B7E8->root, world);
     func_0012E5F0(&world[12], &D_0031B820, offset);
-    func_001105E0(D_0031B7E8->root, world, 0);
+    node_set_matrix(D_0031B7E8->root, world, 0);
 }
 
 void func_000D4D90(void)
@@ -348,26 +348,26 @@ void func_000D5130(undefined4 param_1, undefined4 *param_2)
 void __fastcall func_000D4130(int);
 void part_update_transform(int param1, int param2)
 {
-  int MatrixStore(...), vec3_scale(...), func_0012F7A0(...), func_001105E0(...);
+  int MatrixStore(...), vec3_scale(...), func_0012F7A0(...), node_set_matrix(...);
   __declspec(align(16)) char local[0x40];
   __declspec(align(16)) int v[4];
   MatrixStore(local, param1);
   vec3_scale(v, param2, 0xbf800000);
   func_0012F7A0(v, param1);
   *(int *)(local + 0x30) = v[0]; *(int *)(local + 0x34) = v[1]; *(int *)(local + 0x38) = v[2];
-  func_001105E0(param2, local, 0);
+  node_set_matrix(param2, local, 0);
 }
 
 void func_000D51E0(int param1, int param2)
 {
-  int MatrixStore(...), vec3_scale(...), func_0012F7A0(...), func_001105E0(...);
+  int MatrixStore(...), vec3_scale(...), func_0012F7A0(...), node_set_matrix(...);
   __declspec(align(16)) char local[0x40];
   __declspec(align(16)) int v[4];
   MatrixStore(local, param1);
   vec3_scale(v, param2 + 0x40, 0xbf800000);
   func_0012F7A0(v, param1);
   *(int *)(local + 0x30) = v[0]; *(int *)(local + 0x34) = v[1]; *(int *)(local + 0x38) = v[2];
-  func_001105E0(*(int *)(param2 + 0x2c), local, 0);
+  node_set_matrix(*(int *)(param2 + 0x2c), local, 0);
 }
 #pragma optimize("", on)
 void func_000D5250(int param_1,int param_2)

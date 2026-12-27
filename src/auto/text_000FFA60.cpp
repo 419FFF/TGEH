@@ -35,7 +35,7 @@ int func_0012F250(...);
 bool obb_overlap_test(...);
 int func_00069540(SweepVec *, float, SweepList *, int *);
 bool func_0011AFD0(...);
-int func_001105E0(...);
+int node_set_matrix(...);
 /* A model gliding towards its target position, rotation (degrees) and parent. */
 struct Glide {
     char unk0[0xc];
@@ -158,9 +158,9 @@ void func_000FFAE0(void)
                 }
             }
             if (blocked)
-                func_001105E0(g_player[11], old, 0);
+                node_set_matrix(g_player[11], old, 0);
             else
-                func_001105E0(g_player[11], &moved, 1);
+                node_set_matrix(g_player[11], &moved, 1);
         }
     }
 }
@@ -320,7 +320,7 @@ int __cdecl func_00100540(int arg)
 }
 
 #pragma optimize("y", on)
-void func_001006C0(int p){int node_copy_front_matrix(int,void*);int func_001100A0(int,void*);extern int D_00313B60;int func_0012E650(void*,int);int func_001105E0(int,void*,int);__m128 dummy = _mm_setzero_ps();int a[16];int* object;node_copy_front_matrix(p,a);func_001100A0(D_00313B60,&object);a[12]=object[12];a[13]=object[13];a[14]=object[14];func_0012E650(a+12,p+0xc0);func_001105E0(p,a,0);}
+void func_001006C0(int p){int node_copy_front_matrix(int,void*);int func_001100A0(int,void*);extern int D_00313B60;int func_0012E650(void*,int);int node_set_matrix(int,void*,int);__m128 dummy = _mm_setzero_ps();int a[16];int* object;node_copy_front_matrix(p,a);func_001100A0(D_00313B60,&object);a[12]=object[12];a[13]=object[13];a[14]=object[14];func_0012E650(a+12,p+0xc0);node_set_matrix(p,a,0);}
 #pragma optimize("", on)
 void func_00100730(undefined4 param_1)
 {
@@ -415,7 +415,7 @@ extern int _D_00324D40;
 extern char _D_001E5ECB;
 extern int _D_00324BE8;
 int node_copy_front_matrix(...);
-int _func_001105E0(...);
+int node_set_matrix(...);
 int _func_001039C0(...);
 int mixer_update_voices(...);
 int _func_001275D0(...);
@@ -431,7 +431,7 @@ void _func_001008C0(void)
                 node_copy_front_matrix(_D_00324D40, b);
                 a[12] = b[12]; a[13] = b[13]; a[14] = b[14]; a[15] = b[15];
             }
-            _func_001105E0(_D_00324BD4, a, 0);
+            node_set_matrix(_D_00324BD4, a, 0);
         }
         _func_001039C0();
         mixer_update_voices();

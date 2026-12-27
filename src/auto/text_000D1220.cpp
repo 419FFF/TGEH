@@ -94,7 +94,7 @@ void _func_000D13B0(void)
   void func_00103990(int, int);
   void node_copy_front_matrix(int, void *);
   void func_0012F250(void *, void *, void *);
-  void func_001105E0(int, void *, int);
+  void node_set_matrix(int, void *, int);
   __declspec(align(16)) Mtx_D13B0 m;
   __declspec(align(16)) Mtx_D13B0 m2;
   __declspec(align(16)) Mtx_D13B0 view;
@@ -212,7 +212,7 @@ void _func_000D13B0(void)
   node_copy_front_matrix(*(int *)(D_00318D10 + 0x2c), &view);
   for (i = 0; i < 7; i++) {
     func_0012F250(&out, &D_0031AA80[i], &view);
-    func_001105E0(D_0031A96C[i], &out, 1);
+    node_set_matrix(D_0031A96C[i], &out, 1);
     if (D_001E4AC0[i] < D_001D99CC || D_001E4AC0[i] > D_001D2808 ||
         D_001E4ADC[i] < D_001D99CC || D_001E4ADC[i] > D_001D2808)
       D_0031A9A4[i] = 0;
@@ -298,7 +298,7 @@ void func_000D1AF0(void)
   void func_0012E5F0(void *, void *, void *);
   void func_0012ECA0(void *, float);
   void func_00068DA0(void *, void *, void *);
-  void func_001105E0(int, void *, int);
+  void node_set_matrix(int, void *, int);
   __declspec(align(16)) unsigned tmp[16], axis[4], v1[4], v2[4], mid[4], mat[16];
   struct Pair *link, *end_a, *end_b;
   unsigned *src;
@@ -414,13 +414,13 @@ void func_000D1AF0(void)
       tmp[8] = src[8]; tmp[9] = src[9]; tmp[10] = src[10]; tmp[11] = src[11]; tmp[12] = src[12]; tmp[13] = src[13]; tmp[14] = src[14]; tmp[15] = src[15];
       axis[3] = *(unsigned *)&link->f;
       func_00068DA0(tmp, axis, mid);
-      func_001105E0(link->obj, tmp, 0);
+      node_set_matrix(link->obj, tmp, 0);
       src = link->m2;
       tmp[0] = src[0]; tmp[1] = src[1]; tmp[2] = src[2]; tmp[3] = src[3]; tmp[4] = src[4]; tmp[5] = src[5]; tmp[6] = src[6]; tmp[7] = src[7];
       tmp[8] = src[8]; tmp[9] = src[9]; tmp[10] = src[10]; tmp[11] = src[11]; tmp[12] = src[12]; tmp[13] = src[13]; tmp[14] = src[14]; tmp[15] = src[15];
       axis[3] = *(unsigned *)&link->f;
       func_00068DA0(tmp, axis, mid);
-      func_001105E0(link->obj2, tmp, 0);
+      node_set_matrix(link->obj2, tmp, 0);
     }
   }
   D_0031A954 = 1;
