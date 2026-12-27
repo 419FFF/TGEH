@@ -70,7 +70,7 @@ void func_0008A270(int param_1, int param_2)
   while (i < 10);
 }
 
-void _func_0008A330(int*p,unsigned q){int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);float func_00131760(...);extern float D_001D27EC,D_001D35FC,D_001D35F8,D_001D2B64,float_1_0,D_001D313C,D_001D411C;unsigned i;*p=mesh_alloc(20,20,1,8,1);i=0;do{*(float*)(*(int*)(*p+4)+i)=(func_00131760()-D_001D27EC)*D_001D35FC;float f=(func_00131760()-D_001D27EC)*D_001D35FC+D_001D35F8;i+=12;*(float*)(*(int*)(*p+4)+i-8)=f;*(unsigned*)(*(int*)(*p+4)+i-4)=0;}while(i<240);i=0;do{*(float*)(*(int*)(*p+12)+i)=(func_00131760()-D_001D27EC)*D_001D2B64;float f=((func_00131760()-D_001D27EC)+float_1_0)*D_001D2B64;i+=12;*(float*)(*(int*)(*p+12)+i-8)=f;*(unsigned*)(*(int*)(*p+12)+i-4)=0x40200000;}while(i<240);*(unsigned*)(*(int*)(*p+20))=0x3f800000;*(unsigned*)(*(int*)(*p+20)+4)=0x3f800000;*(unsigned*)(*(int*)(*p+20)+8)=0x3f800000;*(unsigned*)(*(int*)(*p+20)+12)=0x3f800000;for(i=0;i<64;i+=8){*(float*)(*(int*)(*p+28)+i)=func_00131760()*D_001D313C+D_001D411C;*(float*)(*(int*)(*p+28)+i+4)=func_00131760()*D_001D313C+D_001D411C;}*(unsigned*)(*(int*)(*p+36))=0;*(unsigned*)(*(int*)(*p+36)+4)=0;*(unsigned*)(*(int*)(*p+36)+8)=0x3f800000;*(unsigned*)(*(int*)(*p+36)+12)=0x3f800000;func_0011CDF0(q);func_0011CE10(q,0);func_0011CE20(q,0);func_0011CE30(q,0x42480000,0x42c80000);func_0011CE50(q,0,0xbe800000,0xbe800000,0xc0000000);func_0011CF30(q,0xc2480000,0xc2480000);func_0011CFC0(q,0x42480000);}
+void build_random_mesh(int*p,unsigned q){int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);float func_00131760(...);extern float D_001D27EC,D_001D35FC,D_001D35F8,D_001D2B64,float_1_0,D_001D313C,D_001D411C;unsigned i;*p=mesh_alloc(20,20,1,8,1);i=0;do{*(float*)(*(int*)(*p+4)+i)=(func_00131760()-D_001D27EC)*D_001D35FC;float f=(func_00131760()-D_001D27EC)*D_001D35FC+D_001D35F8;i+=12;*(float*)(*(int*)(*p+4)+i-8)=f;*(unsigned*)(*(int*)(*p+4)+i-4)=0;}while(i<240);i=0;do{*(float*)(*(int*)(*p+12)+i)=(func_00131760()-D_001D27EC)*D_001D2B64;float f=((func_00131760()-D_001D27EC)+float_1_0)*D_001D2B64;i+=12;*(float*)(*(int*)(*p+12)+i-8)=f;*(unsigned*)(*(int*)(*p+12)+i-4)=0x40200000;}while(i<240);*(unsigned*)(*(int*)(*p+20))=0x3f800000;*(unsigned*)(*(int*)(*p+20)+4)=0x3f800000;*(unsigned*)(*(int*)(*p+20)+8)=0x3f800000;*(unsigned*)(*(int*)(*p+20)+12)=0x3f800000;for(i=0;i<64;i+=8){*(float*)(*(int*)(*p+28)+i)=func_00131760()*D_001D313C+D_001D411C;*(float*)(*(int*)(*p+28)+i+4)=func_00131760()*D_001D313C+D_001D411C;}*(unsigned*)(*(int*)(*p+36))=0;*(unsigned*)(*(int*)(*p+36)+4)=0;*(unsigned*)(*(int*)(*p+36)+8)=0x3f800000;*(unsigned*)(*(int*)(*p+36)+12)=0x3f800000;func_0011CDF0(q);func_0011CE10(q,0);func_0011CE20(q,0);func_0011CE30(q,0x42480000,0x42c80000);func_0011CE50(q,0,0xbe800000,0xbe800000,0xc0000000);func_0011CF30(q,0xc2480000,0xc2480000);func_0011CFC0(q,0x42480000);}
 
 void func_0008A4F0(char *p)
 {
@@ -95,11 +95,11 @@ void _func_0008A560(void)
   int _func_0011D270(...);
   int _func_0011D290(...);
   int _func_0011D2B0(...);
-  int _func_0008A330(...);
+  int build_random_mesh(...);
   int _func_0007FC90(...);
   int _func_00085E20(...);
   int _func_0008A4F0(...);
-  _func_0011D000(&_D_001D6E1C, _func_0008A330);
+  _func_0011D000(&_D_001D6E1C, build_random_mesh);
   _func_0011D270(&_D_001D6E1C, _func_0007FC90);
   _func_0011D290(&_D_001D6E1C, _func_00085E20);
   _func_0011D2B0(&_D_001D6E1C, _func_0008A4F0);
