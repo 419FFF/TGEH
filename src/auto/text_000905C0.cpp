@@ -125,44 +125,47 @@ void func_00090A70(void)
 
 void func_00090A90(int param_1,int param_2) { extern int D_0030414C,D_00304150,D_00304154; int func_0012F120(...),func_00110420(...),func_001105E0(...),func_00110000(...),func_000F8F40(...),func_00110480(...),func_0011E3A0(...),func_0011DED0(...); __declspec(align(16)) char local[64]; func_0012F120(local); if (*(int **)(D_0030414C + 0x2c)) func_00110420(D_0030414C, **(int **)(D_0030414C + 0x2c)); func_001105E0(D_0030414C,local,0);func_00110000(D_0030414C); int r=func_000F8F40(*(int*)(param_1+0x2c));func_00110480(*(int*)(r+0xe0),D_0030414C,8);D_00304154=param_1;func_0011E3A0(D_00304150,param_2);func_0011DED0(D_00304150);}
 
-void func_00090B30(int *param_1, int param_2)
+/* Creates a particle effect: allocates its mesh (15 vertices of random position,
+   the colour table and the fade table), stores it in *out_effect, and applies the
+   effect's settings to object. */
+void _func_00090B30(int *out_effect, int object)
 {
  int mesh_alloc(...); float func_00131760(void);
  extern float D_001D27EC,D_001D2808,float_1_0,D_001D27D4,D_001D2A2C;
  extern int D_003041BC,D_003041C0,D_003041C4,D_003041C8,D_003041CC,D_003041D0,D_003041D4,D_003041D8;
  int func_0011CDF0(...);int func_0011CE20(...);int func_0011CE10(...);int func_0011CE30(...);int func_0011CE50(...);int func_0011CF30(...);int func_0011CFC0(...);
- int obj=mesh_alloc(1,15,1,5,1);
- *param_1=obj;
- **(int**)(obj+4)=0;
- *(int*)(*(int*)(*param_1+4)+4)=0x42200000;
- *(int*)(*(int*)(*param_1+4)+8)=0;
- unsigned int i;
- for(i=0;i<0xb4;i+=12){
- *(float*)(*(int*)(*param_1+12)+i)=(func_00131760()-D_001D27EC)*D_001D2808;
- *(float*)(*(int*)(*param_1+12)+i+4)=(func_00131760()+float_1_0)*2.0f;
- *(float*)(*(int*)(*param_1+12)+i+8)=(func_00131760()-D_001D27EC)*D_001D2808;
+ int mesh=mesh_alloc(1,15,1,5,1);
+ *out_effect=mesh;
+ **(int**)(mesh+4)=0;
+ *(int*)(*(int*)(*out_effect+4)+4)=0x42200000;
+ *(int*)(*(int*)(*out_effect+4)+8)=0;
+ unsigned int offset;
+ for(offset=0;offset<0xb4;offset+=12){
+ *(float*)(*(int*)(*out_effect+12)+offset)=(func_00131760()-D_001D27EC)*D_001D2808;
+ *(float*)(*(int*)(*out_effect+12)+offset+4)=(func_00131760()+float_1_0)*2.0f;
+ *(float*)(*(int*)(*out_effect+12)+offset+8)=(func_00131760()-D_001D27EC)*D_001D2808;
  }
- **(int**)(*param_1+20)=0x3f800000;
- *(int*)(*(int*)(*param_1+20)+4)=0x3f800000;
- *(int*)(*(int*)(*param_1+20)+8)=0x3f800000;
- *(int*)(*(int*)(*param_1+20)+12)=0x3f800000;
- i=0;do{
- *(float*)(*(int*)(*param_1+28)+i+4)=func_00131760()*D_001D27D4+D_001D2A2C;
- *(int*)(*(int*)(*param_1+28)+i)=*(int*)(*(int*)(*param_1+28)+i+4);
- i+=8;
- }while(i<40);
- **(int**)(*param_1+36)=0;
- *(int*)(*(int*)(*param_1+36)+4)=0;
- *(int*)(*(int*)(*param_1+36)+8)=0x3f800000;
- *(int*)(*(int*)(*param_1+36)+12)=0x3f800000;
+ **(int**)(*out_effect+20)=0x3f800000;
+ *(int*)(*(int*)(*out_effect+20)+4)=0x3f800000;
+ *(int*)(*(int*)(*out_effect+20)+8)=0x3f800000;
+ *(int*)(*(int*)(*out_effect+20)+12)=0x3f800000;
+ offset=0;do{
+ *(float*)(*(int*)(*out_effect+28)+offset+4)=func_00131760()*D_001D27D4+D_001D2A2C;
+ *(int*)(*(int*)(*out_effect+28)+offset)=*(int*)(*(int*)(*out_effect+28)+offset+4);
+ offset+=8;
+ }while(offset<40);
+ **(int**)(*out_effect+36)=0;
+ *(int*)(*(int*)(*out_effect+36)+4)=0;
+ *(int*)(*(int*)(*out_effect+36)+8)=0x3f800000;
+ *(int*)(*(int*)(*out_effect+36)+12)=0x3f800000;
  D_003041BC=0;D_003041C0=5;D_003041C4=10;D_003041C8=15;D_003041CC=20;D_003041D0=25;D_003041D4=30;D_003041D8=35;
- func_0011CDF0(param_2);
- func_0011CE20(param_2,0);
- func_0011CE10(param_2,0x40000000);
- func_0011CE30(param_2,0x42200000,0x42200000);
- func_0011CE50(param_2,0,0,0,0xbf800000);
- func_0011CF30(param_2,0x41f00000,0x41f00000);
- func_0011CFC0(param_2,0x3f800000);
+ func_0011CDF0(object);
+ func_0011CE20(object,0);
+ func_0011CE10(object,0x40000000);
+ func_0011CE30(object,0x42200000,0x42200000);
+ func_0011CE50(object,0,0,0,0xbf800000);
+ func_0011CF30(object,0x41f00000,0x41f00000);
+ func_0011CFC0(object,0x3f800000);
 }
 
 /* For object obj: when the slot that owns it is active and all of its targets are
