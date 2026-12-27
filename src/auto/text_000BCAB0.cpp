@@ -483,37 +483,40 @@ extern const float D_001D3F8C;
 extern void func_000BC9D0(float);
 extern void func_000F8FA0(int);
 #pragma optimize("y", on)
-void func_000BD6E0(S_BD6E0 *p)
+/* Runs one step of the timed sequence `seq`: state 0 starts it, 2 and 3 wait and
+   start the animations, 4 counts the progress and camera moves, 7 finishes it
+   (state 8), and each frame it moves the sequence's object unless the state is 5 or 6. */
+void _func_000BD6E0(S_BD6E0 *seq)
 {
-  double a, b;
+  double total, now;
   __declspec(align(16)) float m[16];
-  switch (p->state)
+  switch (seq->state)
   {
     case 0:
-      func_000A1D10(p->h20, 2, 0, &D_0000FFFF, 24.0f, 0);
-      p->state = 1;
+      func_000A1D10(seq->h20, 2, 0, &D_0000FFFF, 24.0f, 0);
+      seq->state = 1;
       func_000BC9D0(0.0f);
       break;
 
     case 2:
-      p->f0c = D_001E461C + p->f0c;
-      if (p->f0c > float_1_0)
+      seq->f0c = D_001E461C + seq->f0c;
+      if (seq->f0c > float_1_0)
     {
-      p->state = 3;
-      p->f0c = 0.0f;
-      p->f10 = 0.0f;
-      func_000A1D10(p->h1c, 2, 0, &D_0000FFFF, 24.0f, 0);
+      seq->state = 3;
+      seq->f0c = 0.0f;
+      seq->f10 = 0.0f;
+      func_000A1D10(seq->h1c, 2, 0, &D_0000FFFF, 24.0f, 0);
     }
       break;
 
     case 3:
-      p->f0c = D_001E461C + p->f0c;
-      if (p->f0c > D_001E47FC[D_00314C74])
+      seq->f0c = D_001E461C + seq->f0c;
+      if (seq->f0c > D_001E47FC[D_00314C74])
     {
-      p->state = 4;
-      p->f0c = 0.0f;
-      func_000A1D10(p->h24, 2, 0, &D_0000FFFF, 24.0f, 0);
-      D_00314CC8 = (D_001D2B64 / p->f14) * D_001D2B60;
+      seq->state = 4;
+      seq->f0c = 0.0f;
+      func_000A1D10(seq->h24, 2, 0, &D_0000FFFF, 24.0f, 0);
+      D_00314CC8 = (D_001D2B64 / seq->f14) * D_001D2B60;
       D_00314CCC = D_00314CC8 - ((float) D_001E47E4[D_00314C74]);
       D_00314CD0 = D_00314CCC - D_001D9608;
     }
@@ -521,16 +524,16 @@ void func_000BD6E0(S_BD6E0 *p)
 
     case 4:
       D_00314CC4 = D_00314CC4 + float_1_0;
-      a = D_001D2B64;
-      b = D_00314CC4;
-      if (a == b)
+      total = D_001D2B64;
+      now = D_00314CC4;
+      if (total == now)
     {
       func_000BC9D0(1.0f);
     }
-      p->f10 = (D_001E461C * p->f14) + p->f10;
-      if (p->f10 > D_001D31C8)
+      seq->f10 = (D_001E461C * seq->f14) + seq->f10;
+      if (seq->f10 > D_001D31C8)
     {
-      p->state = 7;
+      seq->state = 7;
     }
       if (((D_00314CC8 + float_1_0) < D_00314CC4) && (D_00314CF4 != 2))
     {
@@ -544,27 +547,27 @@ void func_000BD6E0(S_BD6E0 *p)
       break;
 
     case 7:
-      p->f14 = p->f14 - (D_001E461C + D_001E461C);
-      if (p->f14 < float_1_0)
+      seq->f14 = seq->f14 - (D_001E461C + D_001E461C);
+      if (seq->f14 < float_1_0)
     {
-      p->f14 = 1.0f;
+      seq->f14 = 1.0f;
     }
-      p->f10 = (D_001E461C * p->f14) + p->f10;
-      if (p->f10 > D_001D31CC)
+      seq->f10 = (D_001E461C * seq->f14) + seq->f10;
+      if (seq->f10 > D_001D31CC)
     {
       func_00110060(D_00314BB8[D_00314C74 * 12][0x2c / 4], m);
       func_001105E0(D_00314BB8[D_00314C74 * 12][0x2c / 4], m, 1);
-      func_000F8FA0(p->a0);
-      p->state = 8;
-      func_000A1D10(p->h18, 2, 0, &D_0000FFFF, 24.0f, 0);
+      func_000F8FA0(seq->a0);
+      seq->state = 8;
+      func_000A1D10(seq->h18, 2, 0, &D_0000FFFF, 24.0f, 0);
     }
       break;
 
   }
 
-  if ((p->state != 5) && (p->state != 6))
+  if ((seq->state != 5) && (seq->state != 6))
   {
-    func_000BD3B0(p->a0, p->a4, *((int *) (&p->f10)));
+    func_000BD3B0(seq->a0, seq->a4, *((int *) (&seq->f10)));
   }
 }
 #pragma optimize("", on)
