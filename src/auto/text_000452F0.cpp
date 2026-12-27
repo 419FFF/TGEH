@@ -12,6 +12,10 @@ extern "C" void _ReadBarrier(void);
 extern "C" unsigned int __cdecl _rotl(unsigned int, int);
 #pragma intrinsic(_WriteBarrier, _ReadBarrier, _rotl)
 
+/* Per-frame player check. In state 0x47 it ends the state once its timer runs out. Otherwise, while
+   the stored pose is active, it finishes that pose when it is done. Otherwise it sweeps the
+   player's last position to the current one against the collision boxes in D_002EEB08: a hit puts
+   the player in state 0x46, then the last position is saved for the next frame. */
 void player_check_move_hits(void)
 {
     extern int g_player; extern float g_game_time;
@@ -22,12 +26,12 @@ void player_check_move_hits(void)
     extern int D_001D4D38; extern unsigned int D_002EEAF8; extern int D_002EEB08[];
     extern int D_002EEB5C, D_002EEB60, D_002EEB64, D_002EEB68;
     struct Vec3 { float x, y, z; };
-    int *s = *(int**)(g_player + 0x110);
+    int *player_state = *(int**)(g_player + 0x110);
     unsigned int i;
-    int mtx;
-    if (*s == 0x47) {
-        if (*(float*)((char*)s + 0x334) < g_game_time) {
-            func_00102E80(*(int*)((char*)s + 0x320));
+    int player_mtx;
+    if (*player_state == 0x47) {
+        if (*(float*)((char*)player_state + 0x334) < g_game_time) {
+            func_00102E80(*(int*)((char*)player_state + 0x320));
             func_00044E50();
             return;
         }
@@ -54,29 +58,29 @@ void player_check_move_hits(void)
                 return;
             }
         } else {
-            func_001100A0(*(int*)(g_player + 0x2c), &mtx);
+            func_001100A0(*(int*)(g_player + 0x2c), &player_mtx);
             if (D_002EEAFC != 0) {
                 D_002EEAFC = 0;
             } else {
-                if (func_0012E870(&D_002EEB5C, mtx + 0x30) > 1.0f) {
+                if (func_0012E870(&D_002EEB5C, player_mtx + 0x30) > 1.0f) {
                     for (; i < D_002EEAF8; i++) {
                         Vec3 to, from, hit;
                         int e = D_002EEB08[i];
                         int q = e + 0x48;
                         vec3_sub(&from, &D_002EEB5C, q);
-                        vec3_sub(&to, mtx + 0x30, q);
+                        vec3_sub(&to, player_mtx + 0x30, q);
                         if (segment_clip_aabb(&from, &to, e + 0x54, &hit)) {
-                            *s = 0x46;
+                            *player_state = 0x46;
                             D_002EEAFC = 1;
                             break;
                         }
                     }
                 }
             }
-            D_002EEB5C = *(int*)(mtx + 0x30);
-            D_002EEB60 = *(int*)(mtx + 0x34);
-            D_002EEB64 = *(int*)(mtx + 0x38);
-            D_002EEB68 = *(int*)(mtx + 0x3c);
+            D_002EEB5C = *(int*)(player_mtx + 0x30);
+            D_002EEB60 = *(int*)(player_mtx + 0x34);
+            D_002EEB64 = *(int*)(player_mtx + 0x38);
+            D_002EEB68 = *(int*)(player_mtx + 0x3c);
         }
     }
 }
