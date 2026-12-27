@@ -131,7 +131,7 @@ got2:
 void func_000A2070(int param_1, char param_2)
 {
   int func_00131990(...);
-  int func_000A16A0(...);
+  int anim_item_load(...);
   int func_000A1D10(...);
   int func_00115FC0(int, float);
   extern S8_2070 _D_001D2E34;
@@ -148,11 +148,11 @@ void func_000A2070(int param_1, char param_2)
     int *item = (int *) ((*((int *) (param_1 + 0x10))) + (i * 8));
     if (param_2)
     {
-      func_000A16A0(param_1, item, 2);
+      anim_item_load(param_1, item, 2);
     }
     else
     {
-      func_000A16A0(param_1, item, 1);
+      anim_item_load(param_1, item, 1);
     }
   }
 

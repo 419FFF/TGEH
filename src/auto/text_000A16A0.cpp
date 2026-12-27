@@ -55,7 +55,7 @@ extern float float_0_0;
 extern float _func_00116480(int);
 
 extern "C" char *strcpy(char *, const char *);
-void func_000A16A0(int param_1, int *param_2, int param_3)
+void anim_item_load(int param_1, int *param_2, int param_3)
 {
     int func_001154A0(...);
     int func_00125490(...);
@@ -154,7 +154,7 @@ AnimSet *anim_set_build(AnimArchive *arc, char *suffix, int type)
                 AnimItem *item = &set->items[set->num];
                 item->entry = &arc->entries[j];
                 if (type != 3)
-                    func_000A16A0((int)set, (int *)item, type);
+                    anim_item_load((int)set, (int *)item, type);
                 set->num++;
             }
         }
