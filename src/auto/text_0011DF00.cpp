@@ -120,6 +120,10 @@ bool func_0011DF40(int param_1)
   return *(int *)(param_1 + 0x4c) != 0;
 }
 
+// Advances one particle emitter by the frame's time: runs its update callback,
+// moves and recycles particles (spawning new ones at the emitter's rate), and
+// copies the live particles' position, colour and size into the render buffer.
+// Returns true when the frame was handled.
 bool particle_emitter_update(void* instance, void* model, float* pose)
 {
     extern int D_00329330;
