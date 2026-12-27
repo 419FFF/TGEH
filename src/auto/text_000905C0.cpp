@@ -165,6 +165,9 @@ void func_00090B30(int *param_1, int param_2)
  func_0011CFC0(param_2,0x3f800000);
 }
 
+/* For object obj: when the slot that owns it is active and all of its targets are
+   dead, release the slot's object from the scene. Then copy the eight default
+   state values into obj's state block (obj+0x160) and set the init flag. */
 void func_00090D00(int obj, int arg)
 {
     struct Slot { int object; int owner; int unk8; int unkC; int active; };
