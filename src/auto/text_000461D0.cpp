@@ -398,6 +398,11 @@ int func_00046900(char *path_ptr, int *from_ptr, int *goal_ptr, float min_dist)
 
 #define path ((Path *)self)
 #pragma optimize("y", on)
+// Looks for a walkable spot near `to` that is reachable from `from`: probes 15 directions
+// (the centre and seven angles either side) out to five steps, and on the first free
+// cell with a path, stores the path's first step and target in the state block.
+// Returns 0 on success, 1 when `from` is off the grid, 2 when nothing was found, 3 when
+// there is no navigation data.
 int __cdecl func_00046C10(char *self, float *from, float *to)
 {
   struct Point { float x, y; };
