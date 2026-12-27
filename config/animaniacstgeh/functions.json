@@ -562112,6 +562112,7 @@
   "D_001D87D4": "str_comment",
   "D_001E3F00": "mode_table",
   "D_001E4068": "effect_defs",
+  "D_001E40B4": "particle_kinds",
   "D_001E4618": "frame_rate",
   "D_001E461C": "frame_time",
   "D_001E7D4C": "g_hit_hold_time",

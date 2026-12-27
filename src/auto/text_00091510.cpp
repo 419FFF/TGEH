@@ -240,7 +240,7 @@ void particle_trail_update(S91B50 *s)
 {
     extern unsigned int frame_rate;
     extern float frame_time;
-    extern S91B50_Kind D_001E40B4[];
+    extern S91B50_Kind particle_kinds[];
     int vec3_sub(...);
     int vec3_add_to(...);
     int node_set_matrix(...);
@@ -265,7 +265,7 @@ void particle_trail_update(S91B50 *s)
     sum = 0.0f;
     for (i = 0; i < s->obj->count; i++) {
         float dt = 1.0f / (float)frame_rate;
-        s->obj->entries[i].life -= dt * D_001E40B4[s->kind].rate * 980.0f;
+        s->obj->entries[i].life -= dt * particle_kinds[s->kind].rate * 980.0f;
         if (s->follow)
             vec3_add_to(&s->obj->entries[i], &delta);
         sum += s->obj->entries[i].alive;
