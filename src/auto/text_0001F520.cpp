@@ -369,43 +369,47 @@ void func_0001FEC0(int param_1)
   return;
 }
 
-void init_actor_state(int p)
+/* Allocates the 0x330-byte state block for an actor, stores it in actor+0x110, loads the actor's
+   asset list into it, copies its four base vectors, and fills in the default flags and the three
+   name-derived handles from the actor's property strings. */
+void init_actor_state(int actor)
 {
     int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int func_0012E750(...);
     int object_get_property(...); int func_00103210(...); int func_0013E469(...);
     extern int D_00307D10;
     extern char D_001D321C, D_001D3214, D_001D320C, D_001D3204;
-    char buf[256];
-    unsigned int *x;
+    char name_buf[256];
+    unsigned int *state;
     float *f;
-    int q = p;
-    unsigned int *w = (unsigned int *)(p + 0x130);
-    x = (unsigned int *)func_00116A90(0x330, 1, 1);
-    *(unsigned int **)(q + 0x110) = x;
-    asset_list_load(q, x + 2);
-    x[0] = w[1];
-    x[0x97] = w[0];
-    *(V4_1FF10 *)(x + 0x9d) = *(V4_1FF10 *)x[0x16];
-    *(V4_1FF10 *)(x + 0xa5) = *(V4_1FF10 *)x[0x14];
-    *(V4_1FF10 *)(x + 0xa1) = *(V4_1FF10 *)x[0x17];
-    *(V4_1FF10 *)(x + 0xa9) = *(V4_1FF10 *)x[0x15];
-    x[0x1c] = func_00048720(D_00307D10, 7, x[0], q);
-    x[1] = 0;
-    x[0x98] = 0x3f800000;
-    x[0x19] = (unsigned int)(x + 0x98);
-    x[0x9c] = 0xbf800000;
-    func_0012E750(x + 0x1d);
-    *((char *)x + 0x17a) = 1;
+    int q = actor;
+    unsigned int *w = (unsigned int *)(actor + 0x130);
+
+    state = (unsigned int *)func_00116A90(0x330, 1, 1);
+    *(unsigned int **)(q + 0x110) = state;
+    asset_list_load(q, state + 2);
+    state[0] = w[1];
+    state[0x97] = w[0];
+    *(V4_1FF10 *)(state + 0x9d) = *(V4_1FF10 *)state[0x16];
+    *(V4_1FF10 *)(state + 0xa5) = *(V4_1FF10 *)state[0x14];
+    *(V4_1FF10 *)(state + 0xa1) = *(V4_1FF10 *)state[0x17];
+    *(V4_1FF10 *)(state + 0xa9) = *(V4_1FF10 *)state[0x15];
+    state[0x1c] = func_00048720(D_00307D10, 7, state[0], q);
+    state[1] = 0;
+    state[0x98] = 0x3f800000;
+    state[0x19] = (unsigned int)(state + 0x98);
+    state[0x9c] = 0xbf800000;
+    func_0012E750(state + 0x1d);
+    *((char *)state + 0x17a) = 1;
     *(char *)(q + 0x13) = 0x4b;
     f = (float *)object_get_property(q, &D_001D321C, 0);
-    if (f) x[199] = (int)*f; else x[199] = 0;
-    *(char *)(x + 200) = 0;
-    func_0013E469(buf, &D_001D3214, *(int *)(q + 0xc));
-    x[0xc9] = func_00103210(buf);
-    func_0013E469(buf, &D_001D320C, *(int *)(q + 0xc));
-    x[0xca] = func_00103210(buf);
-    func_0013E469(buf, &D_001D3204, *(int *)(q + 0xc));
-    x[0xcb] = func_00103210(buf);
+    if (f) state[199] = (int)*f; else state[199] = 0;
+    *(char *)(state + 200) = 0;
+    func_0013E469(name_buf, &D_001D3214, *(int *)(q + 0xc));
+    state[0xc9] = func_00103210(name_buf);
+    func_0013E469(name_buf, &D_001D320C, *(int *)(q + 0xc));
+    state[0xca] = func_00103210(name_buf);
+    func_0013E469(name_buf, &D_001D3204, *(int *)(q + 0xc));
+    state[0xcb] = func_00103210(name_buf);
 }
 
 #pragma optimize("y", on)
