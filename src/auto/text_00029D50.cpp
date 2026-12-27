@@ -9,7 +9,9 @@ extern "C" unsigned int strlen(const char *);
 struct __declspec(align(16)) M50 { char b[64]; };
 struct L29F00 { int a, b, c; int *p; char flag, z; short pad; };
 
-void func_00029D50(int param_1)
+// Puts actor `actor` into the best free slot of its model's instance list (the slot with
+// the largest score when all are taken), sets up its node and plays its idle animation.
+void func_00029D50(int actor)
 {
   int func_00110060(...);
   int func_00110330(...);
@@ -21,69 +23,69 @@ void func_00029D50(int param_1)
   int func_00110000(...);
   int func_00110480(...);
   int anim_play(...);
-  int iVar2;
-  int iVar5;
-  unsigned int uVar6;
-  int iVar7;
-  int local_64;
-  int local_60;
-  float local_5c;
-  M50 local_50;
-  int uVar3;
+  int state;
+  int list;
+  unsigned int slot;
+  int obj;
+  int best;
+  int anim;
+  float best_score;
+  M50 xform;
+  int parent;
 
-  iVar2 = *(int *)(param_1 + 0x110);
-  iVar7 = *(int *)(iVar2 + 200);
-  uVar3 = **(int **)(*(int *)(param_1 + 0x2c) + 0x2c);
-  func_00110060(*(int *)(param_1 + 0x2c), &local_50);
-  func_00110330(*(int *)(param_1 + 0x2c), 0);
-  iVar5 = *(int *)(param_1 + 0x2c);
-  if (*(unsigned char *)(iVar5 + 0x22) == D_003268B0) {
-    local_60 = *(int *)(iVar5 + 0x124);
+  state = *(int *)(actor + 0x110);
+  list = *(int *)(state + 200);
+  parent = **(int **)(*(int *)(actor + 0x2c) + 0x2c);
+  func_00110060(*(int *)(actor + 0x2c), &xform);
+  func_00110330(*(int *)(actor + 0x2c), 0);
+  obj = *(int *)(actor + 0x2c);
+  if (*(unsigned char *)(obj + 0x22) == D_003268B0) {
+    anim = *(int *)(obj + 0x124);
   }
   else {
-    int p = *(int *)(iVar5 + 0x28);
-    local_60 = 0;
+    int p = *(int *)(obj + 0x28);
+    anim = 0;
     while (p != 0) {
       if (*(unsigned char *)(*(int *)p + 0x22) == D_003268B0) {
-        local_60 = *(int *)(*(int *)p + 0x124);
+        anim = *(int *)(*(int *)p + 0x124);
         break;
       }
       p = *(int *)(p + 12);
     }
   }
-  local_64 = 0xff;
-  local_5c = -1.0f;
-  uVar6 = 0;
-  if ((unsigned)uVar6 < *(unsigned short *)(iVar7 + 0x2e)) {
-    iVar5 = iVar7 + 0x34;
+  best = 0xff;
+  best_score = -1.0f;
+  slot = 0;
+  if ((unsigned)slot < *(unsigned short *)(list + 0x2e)) {
+    obj = list + 0x34;
     do {
-      if (*(int *)(iVar5 + 0x38) == 0) break;
-      float f = func_000A2310(iVar5);
-      if (f > local_5c) {
-        local_5c = f;
-        local_64 = uVar6;
+      if (*(int *)(obj + 0x38) == 0) break;
+      float f = func_000A2310(obj);
+      if (f > best_score) {
+        best_score = f;
+        best = slot;
       }
-      uVar6 = uVar6 + 1;
-      iVar5 = iVar5 + 0x40;
-    } while ((unsigned)uVar6 < *(unsigned short *)(iVar7 + 0x2e));
+      slot = slot + 1;
+      obj = obj + 0x40;
+    } while ((unsigned)slot < *(unsigned short *)(list + 0x2e));
   }
-  if ((unsigned)uVar6 >= *(unsigned short *)(iVar7 + 0x2e)) {
-    func_00029CB0(*(int *)(local_64 * 0x40 + 0x6c + iVar7));
-    uVar6 = local_64;
+  if ((unsigned)slot >= *(unsigned short *)(list + 0x2e)) {
+    func_00029CB0(*(int *)(best * 0x40 + 0x6c + list));
+    slot = best;
   }
-  iVar7 = iVar7 + uVar6 * 0x40;
-  *(int *)(iVar7 + 0x6c) = param_1;
-  *(unsigned int *)(iVar2 + 0xd0) = uVar6;
-  func_0009C1F0(*(int *)(iVar7 + 0x30), local_60);
-  func_00110330(*(int *)(iVar7 + 0x30), 1);
-  func_001105E0(*(int *)(iVar7 + 0x30), &local_50, 0);
-  func_00110000(*(int *)(iVar7 + 0x30));
-  func_00110480(uVar3, *(int *)(iVar7 + 0x30), 8);
-  anim_play(iVar7 + 0x34, 1, 1, 0x18, 0x41c00000, 0);
-  *(int *)(iVar2 + 0xd4) = *(int *)(param_1 + 0x2c);
-  *(int *)(param_1 + 0x2c) = *(int *)(iVar7 + 0x30);
-  if (*(int *)(param_1 + 0x60) != 0) {
-    unsigned char *pb = (unsigned char *)(*(int *)(param_1 + 0x60) + 0x38);
+  list = list + slot * 0x40;
+  *(int *)(list + 0x6c) = actor;
+  *(unsigned int *)(state + 0xd0) = slot;
+  func_0009C1F0(*(int *)(list + 0x30), anim);
+  func_00110330(*(int *)(list + 0x30), 1);
+  func_001105E0(*(int *)(list + 0x30), &xform, 0);
+  func_00110000(*(int *)(list + 0x30));
+  func_00110480(parent, *(int *)(list + 0x30), 8);
+  anim_play(list + 0x34, 1, 1, 0x18, 0x41c00000, 0);
+  *(int *)(state + 0xd4) = *(int *)(actor + 0x2c);
+  *(int *)(actor + 0x2c) = *(int *)(list + 0x30);
+  if (*(int *)(actor + 0x60) != 0) {
+    unsigned char *pb = (unsigned char *)(*(int *)(actor + 0x60) + 0x38);
     *pb = *pb | 1;
   }
 }
