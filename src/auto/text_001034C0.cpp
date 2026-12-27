@@ -23,7 +23,7 @@ void _func_001034C0(int* sound, int queued)
     void _func_00102870(int*);
     float _func_001019D0(int*);
     void _func_00102E80(int*);
-    void _func_00102A80(int*);
+    void sound_emitter_update(int*);
     char _func_00103130(int*);
     void _func_00102A20(int*);
     void _func_00128920(int, int);
@@ -95,7 +95,7 @@ void _func_001034C0(int* sound, int queued)
         while (node) {
             int* other = (int*)node[1];
             if (other[0x2e]) {
-                _func_00102A80(other);
+                sound_emitter_update(other);
                 unsigned short otherFlags = *(unsigned short*)((char*)other + 0xb6);
                 bool busy = otherFlags >> 5 & 1;
                 bool paused = otherFlags >> 4 & 1;
@@ -135,7 +135,7 @@ void _func_001034C0(int* sound, int queued)
     }
     sound[0x38] = D_00324D2C;
     _func_00103350(sound);
-    _func_00102A80(sound);
+    sound_emitter_update(sound);
     state = *(unsigned short*)flags;
     bool busy = state >> 5 & 1;
     bool paused = state >> 4 & 1;
@@ -195,7 +195,7 @@ void func_001039C0(void)
   struct Flags { unsigned short b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1, b8 : 1, b9 : 1; };
   struct Vec { float x, y, z; };
   struct Obj { char pad[0xe4]; Vec pos; };
-  int func_00102A80(int);
+  int sound_emitter_update(int);
   int func_00102870(int);
   int func_001100A0(int, int *);
   extern int D_00324BD4;
@@ -240,7 +240,7 @@ void func_001039C0(void)
     Flags *flags;
     obj = node[2];
     flags = (Flags *)(obj + 0xb6);
-    func_00102A80(obj);
+    sound_emitter_update(obj);
     flags->b2 = 0;
     if (*(int *)(obj + 0x7c) != 0) {
       unsigned char off = ~*(unsigned char *)(*(int *)(*(int *)(obj + 0x7c) + 0x2c) + 0x20);

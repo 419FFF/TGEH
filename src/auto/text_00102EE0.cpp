@@ -21,7 +21,7 @@ else{*f-=25.0f;if(*f<0.0f)*f=0.0f;}
 // their 0x10 and 0x20 flag bits.
 void func_00102F50(int self)
 {
-    int func_001100A0(...); int vec3_sub(...); float vec3_length(...); int func_00102A80(...); int func_0011C3E0(...); int func_00128C00(...);
+    int func_001100A0(...); int vec3_sub(...); float vec3_length(...); int sound_emitter_update(...); int func_0011C3E0(...); int func_00128C00(...);
     extern int D_00324BD4; extern char D_001E5EC9;
     int camera_mtx; float v[4];
     float maxDist;
@@ -33,7 +33,7 @@ void func_00102F50(int self)
     best = 0;
     for (node = *(int**)(*(int*)(self + 0x78) + 8); node; node = (int*)*node) {
         int other = node[1];
-        func_00102A80(other);
+        sound_emitter_update(other);
         if (*(int*)(other + 0xb8)) {
             unsigned short flags = *(unsigned short*)(other + 0xb6);
             unsigned char bit5 = (unsigned char)(flags >> 5) & 1;

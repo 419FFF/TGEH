@@ -49,7 +49,7 @@ void _func_00102A20(int p) { int func_00110060(int,void*); int func_001105E0(int
 /* Per-frame update of a sound emitter: once the sounds it holds are released, it
    clears the release flag and caches each sound's range on its source, the first
    time the source needs them. */
-void _func_00102A80(int emitter_addr)
+void sound_emitter_update(int emitter_addr)
 {
     int func_0011BDD0(...); unsigned int func_001288B0(...);
     struct Source { char pad0[0x2c]; float range; unsigned char count; char pad31[0x1f]; float ranges[1]; };
