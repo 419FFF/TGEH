@@ -3,14 +3,18 @@
 #include "ghidra.h"
 
 #pragma optimize("y", on)
+// Per-frame update of the level's moving-platform sequence. A state machine:
+// 0 waits for the player to stand on one of the two platforms, 1-5 play the
+// sequence (move the platforms, then carry the player along), and at the end
+// the camera matrix is rebuilt and drawn.
 void func_000A9E10(void)
 {
-  static int D_0031315C;
+  static int state;
   extern int g_player, D_003130D4, D_003130D0, D_00313090, D_0031308C, D_0031342C;
   extern int D_003130A8, D_00313094, D_003130A0, D_00313124, D_003130F4, D_00325194, D_0032518C;
   extern int D_00313428, D_003130C8;
   extern char D_00313160, D_001D7F8C, D_001D7F7C, D_003130D8, D_00313430;
-  static float D_003130B0;
+  static float next_time;
   extern float D_00307DB4, D_001D27F4, D_001D29F4, D_001D27EC, D_001D27B0, D_003130AC, D_001D7F9C;
   int func_001100A0(...); int func_00107C40(...); int func_0009D3E0(...); int func_0005CCC0(...);
   int func_00110420(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...);
@@ -18,29 +22,29 @@ void func_000A9E10(void)
   int func_00103210(...); int sound_play(...); int func_0009D280(...); int func_0002DF20(...);
   int func_0012F120(...); int func_0012FD80(void *, float); int func_0012E650(...); int func_0012F2E0(...);
   int func_001105E0(...);
-  float fVar1;
-  float *c4;
-  __declspec(align(16)) char local_b0[64];
-  __declspec(align(16)) char local_50[64];
+  float speed;
+  float *bounds;
+  __declspec(align(16)) char cam_mtx[64];
+  __declspec(align(16)) char rot_mtx[64];
 
-  switch (D_0031315C) {
+  switch (state) {
   case 0:
-    func_001100A0(*(int *)(g_player + 0x2c), &c4);
+    func_001100A0(*(int *)(g_player + 0x2c), &bounds);
     {
       float *a = (float *)D_003130D4;
       float *b;
-      if (a[0x12] - a[0x15] < c4[0xc] && a[0x15] + a[0x12] > c4[0xc] &&
-          a[0x13] - a[0x16] < c4[0xd] && a[0x16] + a[0x13] > c4[0xd] &&
-          a[0x14] - a[0x17] < c4[0xe] && (float)(1.0 * a[0x14]) + a[0x17] > c4[0xe]) {
+      if (a[0x12] - a[0x15] < bounds[0xc] && a[0x15] + a[0x12] > bounds[0xc] &&
+          a[0x13] - a[0x16] < bounds[0xd] && a[0x16] + a[0x13] > bounds[0xd] &&
+          a[0x14] - a[0x17] < bounds[0xe] && (float)(1.0 * a[0x14]) + a[0x17] > bounds[0xe]) {
         if (D_00313160 == 0) break;
         D_00313090 = D_003130A8;
         D_0031342C = D_0031308C;
         D_00313094 = D_003130F4;
         D_00313124 = D_003130A0;
       } else if (b = (float *)D_003130D0,
-                 b[0x12] - b[0x15] < c4[0xc] && (float)(1.0 * b[0x15]) + b[0x12] > c4[0xc] &&
-                 b[0x13] - b[0x16] < c4[0xd] && b[0x16] + b[0x13] > c4[0xd] &&
-                 b[0x14] - b[0x17] < c4[0xe] && (float)(1.0 * b[0x17]) + b[0x14] > c4[0xe]) {
+                 b[0x12] - b[0x15] < bounds[0xc] && (float)(1.0 * b[0x15]) + b[0x12] > bounds[0xc] &&
+                 b[0x13] - b[0x16] < bounds[0xd] && b[0x16] + b[0x13] > bounds[0xd] &&
+                 b[0x14] - b[0x17] < bounds[0xe] && (float)(1.0 * b[0x17]) + b[0x14] > bounds[0xe]) {
         if (D_00313160 == 0) break;
         D_00313090 = D_0031308C;
         D_0031342C = D_003130A8;
@@ -52,31 +56,31 @@ void func_000A9E10(void)
       }
     }
     D_00313160 = 0;
-    D_0031315C = 1;
+    state = 1;
     break;
   case 1:
     func_00107C40(D_00325194, D_003130F4, D_003130F4);
     func_00107C40(D_00325194, D_003130A0, D_003130A0);
     func_0009D3E0(D_003130F4);
     func_0009D3E0(D_003130A0);
-    D_003130B0 = D_00307DB4 + 1.5f;
-    D_0031315C = 2;
+    next_time = D_00307DB4 + 1.5f;
+    state = 2;
     func_0005CCC0(0xd);
     break;
   case 2:
-    if (D_00307DB4 > D_003130B0) {
+    if (D_00307DB4 > next_time) {
       int p = *(int *)(g_player + 0x2c);
-      __declspec(align(16)) float local_c0[4], local_70[4], local_60[4];
-      D_003130B0 = D_00307DB4 + 2.0f;
-      D_0031315C = 3;
+      __declspec(align(16)) float pos_a[4], pos_b[4], offset[4];
+      next_time = D_00307DB4 + 2.0f;
+      state = 3;
       func_00110420(p, **(int **)(p + 0x2c));
-      func_001100A0(*(int *)(D_0031342C + 0xe0), &c4);
-      vec3_add(local_60, *(int *)(D_0031342C + 0xe0), (int)c4 + 0x30);
-      func_001100A0(*(int *)(D_00313090 + 0xe0), &c4);
-      vec3_add(local_70, *(int *)(D_00313090 + 0xe0), (int)c4 + 0x30);
-      vec3_sub(local_c0, local_60, local_70);
-      vec3_add_to(*(int *)(g_player + 0x2c) + 0x70, local_c0);
-      vec3_add_to(*(int *)(g_player + 0x2c) + 0xb0, local_c0);
+      func_001100A0(*(int *)(D_0031342C + 0xe0), &bounds);
+      vec3_add(pos_a, *(int *)(D_0031342C + 0xe0), (int)bounds + 0x30);
+      func_001100A0(*(int *)(D_00313090 + 0xe0), &bounds);
+      vec3_add(pos_b, *(int *)(D_00313090 + 0xe0), (int)bounds + 0x30);
+      vec3_sub(offset, pos_a, pos_b);
+      vec3_add_to(*(int *)(g_player + 0x2c) + 0x70, offset);
+      vec3_add_to(*(int *)(g_player + 0x2c) + 0xb0, offset);
       func_00110480(*(int *)(D_0031342C + 0xe0), *(int *)(g_player + 0x2c), 8);
       func_0005F7D0(*(int *)(D_0031342C + 0xe0));
       func_000F8FA0(g_player);
@@ -84,41 +88,41 @@ void func_000A9E10(void)
     }
     break;
   case 3:
-    fVar1 = (D_003130B0 - D_00307DB4) * D_001D27EC;
-    if (fVar1 > D_001D27B0) fVar1 = D_001D27B0;
-    if (D_00313094 == D_003130F4) fVar1 = D_001D27B0 - fVar1;
-    D_003130AC = (fVar1 - D_001D27EC) * D_001D7F9C;
-    if (D_00307DB4 > D_003130B0) {
+    speed = (next_time - D_00307DB4) * D_001D27EC;
+    if (speed > D_001D27B0) speed = D_001D27B0;
+    if (D_00313094 == D_003130F4) speed = D_001D27B0 - speed;
+    D_003130AC = (speed - D_001D27EC) * D_001D7F9C;
+    if (D_00307DB4 > next_time) {
       sound_play(func_00103210(&D_001D7F8C), 0);
       sound_play(func_00103210(&D_001D7F7C), 0);
-      D_0031315C = 4;
+      state = 4;
     }
     break;
   case 4:
     func_0009D280(D_003130F4);
     func_0009D280(D_003130A0);
     func_00107C40(D_0032518C, D_00313124, D_00313124);
-    D_003130B0 = D_00307DB4 + 1.5f;
-    D_0031315C = 5;
+    next_time = D_00307DB4 + 1.5f;
+    state = 5;
     func_0002DF20(g_player);
     break;
   case 5:
-    if (D_00307DB4 > D_003130B0) {
+    if (D_00307DB4 > next_time) {
       func_0005CCC0(1);
-      D_0031315C = 0;
+      state = 0;
     }
   }
-  func_0012F120(local_50);
-  func_0012FD80(local_50, D_003130AC);
-  func_0012F120(local_b0);
-  func_0012E650(local_b0 + 48, D_00313428 + 0xc0);
-  func_0012F2E0(local_b0, local_50);
-  vec3_add_to(local_b0 + 48, D_00313428 + 0xc0);
-  vec3_add_to(local_b0 + 48, &D_003130D8);
-  func_001105E0(D_00313428, local_b0, 0);
-  vec3_add_to(local_b0 + 48, &D_00313430);
-  func_0012E650(local_b0 + 48, &D_003130D8);
-  func_001105E0(D_003130C8, local_b0, 0);
+  func_0012F120(rot_mtx);
+  func_0012FD80(rot_mtx, D_003130AC);
+  func_0012F120(cam_mtx);
+  func_0012E650(cam_mtx + 48, D_00313428 + 0xc0);
+  func_0012F2E0(cam_mtx, rot_mtx);
+  vec3_add_to(cam_mtx + 48, D_00313428 + 0xc0);
+  vec3_add_to(cam_mtx + 48, &D_003130D8);
+  func_001105E0(D_00313428, cam_mtx, 0);
+  vec3_add_to(cam_mtx + 48, &D_00313430);
+  func_0012E650(cam_mtx + 48, &D_003130D8);
+  func_001105E0(D_003130C8, cam_mtx, 0);
 }
 
 void func_000AA380(void)
