@@ -88,32 +88,47 @@ void func_0013CDD0(void) {
     func_0013CA40();
 }
 
-void func_0013CDE0(unsigned *p) {
-extern float D_001DFA24, D_001D6008;
-unsigned char *b=(unsigned char*)p[10];
-if(p[1]!=3 && p[1]!=4) {
-if(*(int*)(b+0x78)) *p|=1; else *p&=~1u;
-*(float*)(p[4]+0)=(double)*(short*)(b+10)*D_001DFA24;
-*(float*)(p[4]+24)=(double)*(short*)(b+12)*D_001DFA24;
-*(float*)(p[4]+48)=(double)*(short*)(b+14)*D_001DFA24;
-*(float*)(p[4]+72)=(double)*(short*)(b+16)*D_001DFA24;
-*(float*)(p[4]+240)=(*b&1) ? (double)float_1_0 : (double)float_0_0;
-*(float*)(p[4]+264)=(*b&2) ? (double)float_1_0 : (double)float_0_0;
-*(float*)(p[4]+288)=(*b&4) ? (double)float_1_0 : (double)float_0_0;
-*(float*)(p[4]+312)=(*b&8) ? (double)float_1_0 : (double)float_0_0;
-*(float*)(p[4]+96)=(*b&16) ? (double)float_1_0 : (double)float_0_0;
-*(float*)(p[4]+120)=(*b&32) ? (double)float_1_0 : (double)float_0_0;
-*(float*)(p[4]+336)=(double)b[2]*D_001D6008;
-*(float*)(p[4]+360)=(double)b[3]*D_001D6008;
-*(float*)(p[4]+384)=(double)b[5]*D_001D6008;
-*(float*)(p[4]+408)=(double)b[4]*D_001D6008;
-*(float*)(p[4]+432)=(*b&64)?(double)float_1_0:(double)float_0_0;
-*(float*)(p[4]+456)=(*b&128)?(double)float_1_0:(double)float_0_0;
-*(float*)(p[4]+144)=(double)b[7]*D_001D6008;
-*(float*)(p[4]+192)=(double)b[6]*D_001D6008;
-*(float*)(p[4]+168)=(double)b[8]*D_001D6008;
-*(float*)(p[4]+216)=(double)b[9]*D_001D6008;
-}
+/* Copies a source record (src, p[10]) into the object's render block (p[4]):
+   scaled short values, flag bits as 0/1 floats, and byte values scaled by
+   D_001D6008. Bit 0 of the object's flags follows the record's enable field.
+   Skipped for object types 3 and 4. */
+void func_0013CDE0(unsigned *obj)
+{
+    extern float D_001DFA24, D_001D6008;
+    unsigned char *src = (unsigned char *)obj[10];
+
+    if (obj[1] != 3 && obj[1] != 4) {
+        if (*(int *)(src + 0x78))
+            *obj |= 1;
+        else
+            *obj &= ~1u;
+
+        /* Four scaled shorts into the first column of each row. */
+        *(float *)(obj[4] + 0) = (double)*(short *)(src + 10) * D_001DFA24;
+        *(float *)(obj[4] + 24) = (double)*(short *)(src + 12) * D_001DFA24;
+        *(float *)(obj[4] + 48) = (double)*(short *)(src + 14) * D_001DFA24;
+        *(float *)(obj[4] + 72) = (double)*(short *)(src + 16) * D_001DFA24;
+
+        /* Flag bits of the first status byte, one float each (1.0 or 0.0). */
+        *(float *)(obj[4] + 240) = (*src & 1) ? (double)float_1_0 : (double)float_0_0;
+        *(float *)(obj[4] + 264) = (*src & 2) ? (double)float_1_0 : (double)float_0_0;
+        *(float *)(obj[4] + 288) = (*src & 4) ? (double)float_1_0 : (double)float_0_0;
+        *(float *)(obj[4] + 312) = (*src & 8) ? (double)float_1_0 : (double)float_0_0;
+        *(float *)(obj[4] + 96) = (*src & 16) ? (double)float_1_0 : (double)float_0_0;
+        *(float *)(obj[4] + 120) = (*src & 32) ? (double)float_1_0 : (double)float_0_0;
+
+        /* Byte values, scaled. */
+        *(float *)(obj[4] + 336) = (double)src[2] * D_001D6008;
+        *(float *)(obj[4] + 360) = (double)src[3] * D_001D6008;
+        *(float *)(obj[4] + 384) = (double)src[5] * D_001D6008;
+        *(float *)(obj[4] + 408) = (double)src[4] * D_001D6008;
+        *(float *)(obj[4] + 432) = (*src & 64) ? (double)float_1_0 : (double)float_0_0;
+        *(float *)(obj[4] + 456) = (*src & 128) ? (double)float_1_0 : (double)float_0_0;
+        *(float *)(obj[4] + 144) = (double)src[7] * D_001D6008;
+        *(float *)(obj[4] + 192) = (double)src[6] * D_001D6008;
+        *(float *)(obj[4] + 168) = (double)src[8] * D_001D6008;
+        *(float *)(obj[4] + 216) = (double)src[9] * D_001D6008;
+    }
 }
 
 void func_0013D030(int *p, int mode, float value)
