@@ -59,6 +59,8 @@ extern int* __imp__HalBootSMCVideoMode;
 
 #pragma optimize("s", on)
 
+/* Writes a texture from its D3D header to an XPR0 file named name. asTexture forces
+   the texture flag on a linear texture. Returns 0, or E_FAIL if the file can't be created. */
 int __stdcall func_00147E12(unsigned int *hdr, char *name, int asTexture)
 {
   extern char D_001E299C[];
@@ -70,7 +72,7 @@ int __stdcall func_00147E12(unsigned int *hdr, char *name, int asTexture)
   int size;
   unsigned int *format = &hdr[3];
   {
-    int w, h, d, levels;
+    int width, height, depth, levels;
     unsigned int fmt = *(volatile unsigned int *)format;
     unsigned int dim = (fmt & 0xf0) >> 4;
     unsigned char cube = ((unsigned char)fmt >> 2) & 1;
@@ -78,10 +80,10 @@ int __stdcall func_00147E12(unsigned int *hdr, char *name, int asTexture)
     switch (dim)
     {
     case 2:
-      d = 1;
+      depth = 1;
       break;
     case 3:
-      d = 2;
+      depth = 2;
       break;
     }
     if (dim == 3 && !cube)
@@ -92,20 +94,20 @@ int __stdcall func_00147E12(unsigned int *hdr, char *name, int asTexture)
     {
       fmt = *format;
       levels = (fmt & 0xf0000) >> 16;
-      w = 1 << ((fmt & 0xf00000) >> 20);
-      h = 1 << ((fmt & 0xf000000) >> 24);
-      d = 1 << ((*format & 0xf0000000) >> 28);
+      width = 1 << ((fmt & 0xf00000) >> 20);
+      height = 1 << ((fmt & 0xf000000) >> 24);
+      depth = 1 << ((*format & 0xf0000000) >> 28);
     }
     else
     {
       levels = 1;
-      w = (hdr[4] & 0xfff) + 1;
-      h = ((hdr[4] & 0xfff000) >> 12) + 1;
-      d = 1;
+      width = (hdr[4] & 0xfff) + 1;
+      height = ((hdr[4] & 0xfff000) >> 12) + 1;
+      depth = 1;
     }
     {
       unsigned int junk;
-      size = func_001647DD(w, h, d, levels, ((unsigned char *)format)[1], 0, cube, volume, &junk, &junk);
+      size = func_001647DD(width, height, depth, levels, ((unsigned char *)format)[1], 0, cube, volume, &junk, &junk);
     }
   }
   unsigned int written;
