@@ -39,6 +39,9 @@ void func_00100E70(void) {
     D_00324D64 = 1;
 }
 
+// Per-frame volume update for the stage's background channels: fades them
+// down by 0.1 while the stage is in a transition or the player is in state 3
+// (playing the timed clip sequence in D_001E5EDC), and fades them back up otherwise.
 void _func_00100E80(void)
 {
   extern int D_003080AC, D_002EEC00, g_player, D_00324D68, D_00307D04;
