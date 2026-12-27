@@ -125,7 +125,7 @@ static __declspec(noinline) bool func_00040150(int gait, SlideState *self, char 
 {
     struct Entry { Entry *next; int unk4; char *object; };
     struct Offset { float x, y, z, w; };
-    extern int D_00313AF4, D_00324AFC;
+    extern int D_00313AF4, g_scene;
     extern char *D_00307D00, *D_003080B0, *D_00307CFC;
     extern char D_001D37C0, D_001D460C, D_001D46D8;
     unsigned int func_0009F820(void);
@@ -143,7 +143,7 @@ static __declspec(noinline) bool func_00040150(int gait, SlideState *self, char 
         if (object == D_00307D00 && (func_0009F820() & 2)) {
             SlideMatrix *mine, *other;
             func_001100A0(*(int *)(object + 0x2c), &mine);
-            for (Entry *entry = *(Entry **)(D_00324AFC + 0x2ac); entry; entry = entry->next) {
+            for (Entry *entry = *(Entry **)(g_scene + 0x2ac); entry; entry = entry->next) {
                 char *target = entry->object;
                 if (target[0x13] == '-') {
                     func_001100A0(*(int *)(target + 0x2c), &other);

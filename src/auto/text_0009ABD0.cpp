@@ -21,7 +21,7 @@ void _func_0011FE30(unsigned int); void _func_0011FE60(float); char *_func_000B0
 void _func_0009A9C0(void); void _func_00067800(void); void _func_000F3890(void); int _func_000F3230(void); void _func_0009A160(void); void _func_000F4C90(void); void _func_000F63F0(void); char _func_000AD0E0(void); void _func_0005A790(void); void _func_0006E3F0(void);
 void _func_000A87A0(void); void _func_000A9280(void); void _func_000AA9B0(void); void _func_000AB130(void); void _func_000AC0A0(void); void _func_000ACF20(void);
 void _func_001018B0(void); void _func_001008C0(void); void Camera_UpdateRooms(int, int); void _func_0010F8A0(void); void _func_00122830(void);
-extern char *D_00324AFC; extern char *D_00308098; extern int D_003080AC; extern float door_settle_time; extern float g_game_time;
+extern char *g_scene; extern char *D_00308098; extern int D_003080AC; extern float door_settle_time; extern float g_game_time;
 extern int D_00313B60; extern int D_00307D20[]; extern float D_00307DF4; extern float D_00307D50; extern float D_00307D54; extern float D_00307D58;
 extern int D_00313B54; extern char *D_003248A0; extern char *D_00324850; extern char *D_00324924; extern char *D_003248C4;
 extern int D_00332380; extern char D_00332720; extern int D_00307DCC; extern float D_00307DFC; extern char D_00308151;
@@ -53,10 +53,10 @@ void func_0009ABD0(void)
     _func_0005A6F0();
     v[0] = 0.0f; v[1] = 0.0f; v[2] = 0.0f; v[3] = 0.0f;
     _func_0006EC40();
-    for (i = 0; i < *(unsigned int *)(D_00324AFC + 0xe4); i++) {
-        if (*(unsigned int *)(D_00324AFC + i * 8 + 0xec) > 1)
+    for (i = 0; i < *(unsigned int *)(g_scene + 0xe4); i++) {
+        if (*(unsigned int *)(g_scene + i * 8 + 0xec) > 1)
             break;
-        ent = *(char **)(D_00324AFC + i * 8 + 0xe8);
+        ent = *(char **)(g_scene + i * 8 + 0xe8);
         for (j = 0, list = ent + 0x294; j < 5; j++, list += 0xc) {
             if (j == 1 || j == 4)
                 continue;
@@ -82,10 +82,10 @@ void func_0009ABD0(void)
     _func_00064180();
     _func_00091E60();
     _func_0005CC80();
-    for (k = 0; k < *(unsigned int *)(D_00324AFC + 0xe4); k++) {
-        e = *(char **)(D_00324AFC + k * 8 + 0xe8);
+    for (k = 0; k < *(unsigned int *)(g_scene + 0xe4); k++) {
+        e = *(char **)(g_scene + k * 8 + 0xe8);
         e[0x28f] = e[0x28e];
-        (*(char **)(D_00324AFC + k * 8 + 0xe8))[0x28e] = 0;
+        (*(char **)(g_scene + k * 8 + 0xe8))[0x28e] = 0;
     }
     Scene_CollectVisibleObjects();
     _func_00099EC0();

@@ -563,7 +563,7 @@ extern void _func_00136450(void);
 extern void func_000F86E0(unsigned int);
 extern void func_0010F8A0(void);
 extern void func_0011BE30(void);
-extern char * D_00324AFC;
+extern char * g_scene;
 #pragma optimize("y", on)
 void _func_000DDB30(void) {
     extern char D_001DB830[];
@@ -688,8 +688,8 @@ void _func_000DDB30(void) {
     int obj;
 
     _func_00136450();
-    for (unsigned int k = 0; k < *(unsigned int *)(D_00324AFC + 0xe4); k++) {
-        if (*(unsigned int *)(D_00324AFC + 0xec + k * 8) > 1) func_000F86E0(*(unsigned int *)(D_00324AFC + 0xe8 + k * 8));
+    for (unsigned int k = 0; k < *(unsigned int *)(g_scene + 0xe4); k++) {
+        if (*(unsigned int *)(g_scene + 0xec + k * 8) > 1) func_000F86E0(*(unsigned int *)(g_scene + 0xe8 + k * 8));
     }
     func_0010F8A0(); func_0010F8A0(); func_0010F8A0();
     func_0011BE30(); func_0011BE30(); func_0011BE30();

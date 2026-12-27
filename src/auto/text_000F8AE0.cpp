@@ -56,7 +56,7 @@ void func_000F8AE0(int param_1)
 // sorted by draw order and updated.
 void Camera_UpdateRooms(char force_update, char keep_current)
 {
-  extern int D_00324AFC, D_00313B54, D_00308158;
+  extern int g_scene, D_00313B54, D_00308158;
   extern unsigned int D_00324AF8;
   extern int D_00324968[];
   extern int D_00324884, D_0032485C, D_00324888;
@@ -82,7 +82,7 @@ void Camera_UpdateRooms(char force_update, char keep_current)
 
   camera = GetCurrentCamera();
   prev_camera = 0;
-  if (D_00324AFC != 0) prev_camera = *(int *)(D_00324AFC + 0xe0);
+  if (g_scene != 0) prev_camera = *(int *)(g_scene + 0xe0);
   if (camera != prev_camera || force_update) {
     for (i = 0; i < D_00324AF8; i++) {
       if (*(int *)(D_00324968[i] + 0xe0) == camera) break;
@@ -95,8 +95,8 @@ void Camera_UpdateRooms(char force_update, char keep_current)
         *(unsigned int *)(*(int *)(D_00324968[i] + 0xe8 + j * 8) + 0x288) = j;
       }
     }
-    if (i < D_00324AF8) D_00324AFC = D_00324968[i];
-    else D_00324AFC = D_00324968[0];
+    if (i < D_00324AF8) g_scene = D_00324968[i];
+    else g_scene = D_00324968[0];
     if (D_00313B54 == 4 && prev_camera != 0) {
       if (func_0013F2E9(*(int *)(camera + 0x38), &D_001DD108) == 0) {
         func_000F9C00(D_00308158, &D_001DD0F0);
@@ -104,9 +104,9 @@ void Camera_UpdateRooms(char force_update, char keep_current)
         func_000F9C00(D_00308158, &D_001DD0D8);
       }
     }
-    if (*(int *)(D_00324AFC + 0x2dc) != 0) {
+    if (*(int *)(g_scene + 0x2dc) != 0) {
       memcpy(D_00324B30, D_00324B08, 40);
-      memcpy(D_00324B08, (void *)(D_00324AFC + 0x2dc), 40);
+      memcpy(D_00324B08, (void *)(g_scene + 0x2dc), 40);
     }
     func_0004F2E0();
   }
@@ -140,8 +140,8 @@ void Camera_UpdateRooms(char force_update, char keep_current)
       if (*(char *)(room + 0x28c) != 0 && *(char *)(room + 0x28d) == 0) func_000F8AE0(room);
     }
   }
-  if (D_00324AFC != 0 && !keep_current) {
-    if (*(char *)(D_00324AFC + 0x308) != 0) {
+  if (g_scene != 0 && !keep_current) {
+    if (*(char *)(g_scene + 0x308) != 0) {
       if (*(unsigned short *)(D_00324884 + 0x10) & 8) {
         if (!(*(unsigned short *)(D_00324884 + 0x10) & 0x40)) func_0009D780(D_00324884);
         if (!(*(unsigned short *)(D_0032485C + 0x10) & 0x40)) func_0009D780(D_0032485C);
@@ -255,7 +255,7 @@ int func_000F9220(int param_1, undefined4 param_2)
   return 0;
 }
 
-int _func_000F9280(int p){extern int _D_00324AFC,_D_00324AF8,_D_00324968[]; int _func_000F9220(...); char a[200]; memset(a,0,sizeof(a)); if(_D_00324AFC){unsigned i=0; if(i<(unsigned)*(int*)(_D_00324AFC+0xe4)) do{int v=_func_000F9220(*(int*)(_D_00324AFC+0xe8+i*8),p); if(v)return v; a[*(int*)(*(int*)(_D_00324AFC+0xe8+i*8)+0x30c)]=1; ++i;}while(i<(unsigned)*(int*)(_D_00324AFC+0xe4));} for(unsigned i=0;i<(unsigned)_D_00324AF8;i++)if(!a[i]){int v=_func_000F9220(_D_00324968[i],p);if(v)return v;} return 0;}
+int _func_000F9280(int p){extern int g_scene,_D_00324AF8,_D_00324968[]; int _func_000F9220(...); char a[200]; memset(a,0,sizeof(a)); if(g_scene){unsigned i=0; if(i<(unsigned)*(int*)(g_scene+0xe4)) do{int v=_func_000F9220(*(int*)(g_scene+0xe8+i*8),p); if(v)return v; a[*(int*)(*(int*)(g_scene+0xe8+i*8)+0x30c)]=1; ++i;}while(i<(unsigned)*(int*)(g_scene+0xe4));} for(unsigned i=0;i<(unsigned)_D_00324AF8;i++)if(!a[i]){int v=_func_000F9220(_D_00324968[i],p);if(v)return v;} return 0;}
 
 void _func_000F9330(int p){extern int _D_00324AF8,_D_00324968[]; int _func_000F7FB0(...),_func_0011CCD0(...); for(unsigned i=0;i<(unsigned)_D_00324AF8;i++)if(*(int*)(_D_00324968[i]+0xe0)==p)return; int x=_func_000F7FB0(p);*(char*)(x+0x284)=0;*(char*)(x+0x28c)=0; for(int* n=*(int**)(p+0x30);n;n=(int*)n[3])if(!(*(unsigned char*)(*n+0x20)&0x10))_func_000F9330(_func_0011CCD0(*n));}
 

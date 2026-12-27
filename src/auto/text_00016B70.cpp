@@ -56,7 +56,7 @@ struct Dropper_16B70 {
 void func_00016B70(void *param_1)
 {
   extern float g_game_time;
-  extern int D_00324AFC, D_003251B8, D_00308158, D_00313B54, g_player;
+  extern int g_scene, D_003251B8, D_00308158, D_00313B54, g_player;
   float func_0012EA60(void *);
   void vec3_cross(void *, void *, void *);
   void func_0012F0F0(void *);
@@ -142,8 +142,8 @@ void func_00016B70(void *param_1)
     sound_play(sound, 0);
     func_001100A0(p->actor->node, &model);
     Burst_Spawn(300.0f, model + 0x30);
-    for (unsigned int i = 0; i < *(unsigned int *)(D_00324AFC + 0xe4); i++) {
-      for (ActorLink_16B70 *link = *(ActorLink_16B70 **)(*(int *)(D_00324AFC + i * 8 + 0xe8) + 0x294); link; link = link->next) {
+    for (unsigned int i = 0; i < *(unsigned int *)(g_scene + 0xe4); i++) {
+      for (ActorLink_16B70 *link = *(ActorLink_16B70 **)(*(int *)(g_scene + i * 8 + 0xe8) + 0x294); link; link = link->next) {
         Actor_16B70 *actor = link->actor;
         if (actor->kind == 1) {
           if ((actor->unk_0x14 == 2 || actor->unk_0x14 == 1) && !func_00011D20(actor)) {

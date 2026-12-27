@@ -90,7 +90,7 @@ __forceinline void SetFade6F990(int state, float value, float time)
 // table has its animation state reset before the final pass.
 void _func_0006F990(void)
 {
-    extern int D_00307DF8, D_001E3CD8, D_002FA058, D_002FA068, D_002FA078, D_002FA064, D_002FA07C, D_00313B60, D_00324AFC;
+    extern int D_00307DF8, D_001E3CD8, D_002FA058, D_002FA068, D_002FA078, D_002FA064, D_002FA07C, D_00313B60, g_scene;
     extern float D_002FA080, D_002FA060, D_002FA06C, D_002FA070, D_002FA074;
     extern char D_002FA05C, D_0000FFFF;
     int func_000688D0(...), func_00110330(...), func_0012F120(...), func_0012FE20(float *, float, float, float);
@@ -131,8 +131,8 @@ void _func_0006F990(void)
         func_001364D0(view);
         func_001383B0();
         func_00136FF0(1);
-        for (i = 0; i < *(unsigned int *)(D_00324AFC + 0xe4); i++) {
-            int item = *(int *)(*(int *)(D_00324AFC + 0xe8 + i * 8) + 0x304);
+        for (i = 0; i < *(unsigned int *)(g_scene + 0xe4); i++) {
+            int item = *(int *)(*(int *)(g_scene + 0xe8 + i * 8) + 0x304);
             if (item != 0) {
                 int anim = *(int *)(item + 0x58);
                 if (anim != 0) {
@@ -192,7 +192,7 @@ bool func_0006FD80(void) { extern int g_player; extern int D_002FA2CC; extern in
 
 void func_0006FE60(void)
 {
-    extern int g_player, D_002FA2C4, D_002FA2C8, D_00307D04, D_00324AFC;
+    extern int g_player, D_002FA2C4, D_002FA2C8, D_00307D04, g_scene;
     extern unsigned int D_003080F4;
     extern int D_002FA0A8[], D_002FA0AC[];
     extern float float_0_0;
@@ -270,7 +270,7 @@ void func_0006FE60(void)
             func_0013AB80(D_002FA2C4, &listener_mtx[8]);
             func_0013ABE0(D_002FA2C4, 1000.0f, 10000.0f);
             func_0013AC00(D_002FA2C4, volume);
-            if (*(float *)(D_00324AFC + 0x320) != float_0_0)
+            if (*(float *)(g_scene + 0x320) != float_0_0)
                 func_0013AC60(D_002FA2C4, 1);
             else
                 func_0013AC60(D_002FA2C4, 0);
@@ -279,7 +279,7 @@ void func_0006FE60(void)
     }
 }
 
-void func_00070006(void) { extern int D_002FA2C4; extern float float_0_0; extern char *D_00324AFC; extern void _func_0013ABC0(void); extern void _func_0013AB80(int,void*); extern void _func_0013ABE0(int,float,float); extern void _func_0013AC00(int,int); extern void _func_0013AC60(int,int); extern void _func_0013AA30(int,int); int temp[20]; _func_0013ABC0(); _func_0013AB80(D_002FA2C4,&temp[0x50/4]); _func_0013ABE0(D_002FA2C4,1000.0f,10000.0f); _func_0013AC00(D_002FA2C4,temp[0]); if(float_0_0 != *(float *)(D_00324AFC+0x320)) _func_0013AC60(D_002FA2C4,1); else _func_0013AC60(D_002FA2C4,0); _func_0013AA30(D_002FA2C4,0); }
+void func_00070006(void) { extern int D_002FA2C4; extern float float_0_0; extern char *g_scene; extern void _func_0013ABC0(void); extern void _func_0013AB80(int,void*); extern void _func_0013ABE0(int,float,float); extern void _func_0013AC00(int,int); extern void _func_0013AC60(int,int); extern void _func_0013AA30(int,int); int temp[20]; _func_0013ABC0(); _func_0013AB80(D_002FA2C4,&temp[0x50/4]); _func_0013ABE0(D_002FA2C4,1000.0f,10000.0f); _func_0013AC00(D_002FA2C4,temp[0]); if(float_0_0 != *(float *)(g_scene+0x320)) _func_0013AC60(D_002FA2C4,1); else _func_0013AC60(D_002FA2C4,0); _func_0013AA30(D_002FA2C4,0); }
 
 void _func_00070091(unsigned char *a)
 {

@@ -1083,7 +1083,7 @@ void func_0008F610(void) {
 int func_0008F620(int param_1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9)
 {
     extern int D_00307DF8;
-    static int D_00324AFC;
+    static int g_scene;
     int func_00123830(...);
     int base;
     unsigned int off;
@@ -1095,7 +1095,7 @@ int func_0008F620(int param_1, int p2, int p3, int p4, int p5, int p6, int p7, i
         return p5;
     } else {
         cur = p5;
-        base = D_00324AFC;
+        base = g_scene;
         param_1 = 0;
         if (*(unsigned int *)(base + 0xe4) > 0) {
             do {
@@ -1116,7 +1116,7 @@ int func_0008F620(int param_1, int p2, int p3, int p4, int p5, int p6, int p7, i
                             node = (int *)*node;
                         }
                     }
-                    base = D_00324AFC;
+                    base = g_scene;
                 }
                 param_1 = param_1 + 1;
             } while ((unsigned int)param_1 < *(unsigned int *)(base + 0xe4));

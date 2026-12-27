@@ -104,7 +104,7 @@ void func_00023F00(int param_1)
   void func_000484A0(void *, float *, void *, void *, float, int);
   void func_00048430(void *, float *, void *, void *, float, int);
   extern int D_00307DF8;
-  extern int D_00324AFC;
+  extern int g_scene;
   extern float D_001E461C;
   extern char D_001D2ACC[];
   extern char D_001D3550[];
@@ -273,7 +273,7 @@ void func_00023F00(int param_1)
   }
   }
 
-  for (Node *node = *(Node **)(*(int *)(D_00324AFC + 0xe8) + 0x294); node; node = node->next) {
+  for (Node *node = *(Node **)(*(int *)(g_scene + 0xe8) + 0x294); node; node = node->next) {
     Obj *obj = node->obj;
     if (obj->type == 0x30) {
       Matrix mine;

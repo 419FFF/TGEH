@@ -88,9 +88,9 @@
     func_00091DE0();
     D_00314F14 = find_object_by_name(D_001D7918);
     func_00136450();
-    for (unsigned int n = 0; n < D_00324AFC->count; n++) {
-        if (D_00324AFC->pairs[n].count > 1)
-            func_000F86E0(D_00324AFC->pairs[n].ptr);
+    for (unsigned int n = 0; n < g_scene->count; n++) {
+        if (g_scene->pairs[n].count > 1)
+            func_000F86E0(g_scene->pairs[n].ptr);
     }
     func_0010F8A0();
     func_0010F8A0();

@@ -12,7 +12,7 @@ extern "C" void _ReadWriteBarrier(void);
 // player's camera, draws the quads, then restores the view.
 void _func_000AA9D0(void)
 {
-  extern int D_00324AFC, D_0031312C, D_003130E8, D_002EEC00, g_player, D_00313B60, D_00313098, D_00329330;
+  extern int g_scene, D_0031312C, D_003130E8, D_002EEC00, g_player, D_00313B60, D_00313098, D_00329330;
   extern float *D_003130EC;
   extern float float_1_0, D_001D7134, D_001D2D4C;
   extern char D_00329340[];
@@ -45,7 +45,7 @@ void _func_000AA9D0(void)
   int cfg[21];
   float a, z, left, right, bottom, top;
 
-  if (D_00324AFC == D_0031312C || D_00324AFC == D_003130E8) {
+  if (g_scene == D_0031312C || g_scene == D_003130E8) {
     if (D_002EEC00 == 4) func_00110330(*(int *)(g_player + 0x2c), 1);
     n[0] = 0; n[1] = 0; n[2] = 1.0f;
     func_0011FED0(D_003130EC, mat);
@@ -173,7 +173,7 @@ void func_000AB130(void) {
 // frame and its handle lines each frame, and sets the overlay object's visible flag.
 void stargate_draw_overlay(void)
 {
-  extern int D_00324AFC, D_0031344C, D_00313448, D_002EEC00, D_00307DF8, D_00313B60, D_00313444, D_00329330;
+  extern int g_scene, D_0031344C, D_00313448, D_002EEC00, D_00307DF8, D_00313B60, D_00313444, D_00329330;
   extern float *D_00313450;
   extern float float_1_0, D_001D27FC, D_001D7134, D_001D2D4C;
   extern char D_00329340[];
@@ -207,7 +207,7 @@ void stargate_draw_overlay(void)
   float color[4];
   __declspec(align(16)) float world_mat[16];
 
-  if (D_00324AFC == D_0031344C || D_00324AFC == D_00313448) {
+  if (g_scene == D_0031344C || g_scene == D_00313448) {
     if (D_002EEC00 == 4) func_00110330(*(int *)(D_00307DF8 + 0x2c), 1);
     normal.x = 0.0f; normal.y = 0.0f; normal.z = 1.0f;
     *(struct V *)&center = *(struct V *)D_00313450;
@@ -272,7 +272,7 @@ void stargate_draw_overlay(void)
     end_vertex_batch();
     func_000688D0();
     if (D_002EEC00 == 4) func_00110330(*(int *)(D_00307DF8 + 0x2c), 0);
-    if (D_00324AFC == D_00313448) {
+    if (g_scene == D_00313448) {
       ((Flags *)(D_00313444 + 0x20))->visible = 1;
       return;
     }

@@ -374,14 +374,14 @@ void func_000ACE50(float *pos) {
 #pragma optimize("a", on)
 void func_000ACF20(void) {
  int func_001006C0(...); void door_update_all(void); int func_00110330(...);
- extern int D_003138FC,D_00313880,D_00313818,D_00313800,D_003138B4,D_003138E8,D_00324AFC;
+ extern int D_003138FC,D_00313880,D_00313818,D_00313800,D_003138B4,D_003138E8,g_scene;
  extern struct { char pad[0x20]; unsigned short flags; } *D_00313900;
  func_001006C0(D_003138FC); door_update_all();
  if (--D_00313880 == 0) { D_00313818 = (D_00313818 == 0); D_00313880=0x78;
    if (!D_00313818) { func_00110330(D_00313800,D_00313818); func_00110330(D_003138B4,1); }
    else { func_00110330(D_00313800,1); func_00110330(D_003138B4,0); }
  }
- if (D_00324AFC == D_003138E8) { D_00313900->flags |= 1; return; }
+ if (g_scene == D_003138E8) { D_00313900->flags |= 1; return; }
  D_00313900->flags &= 0xfffe;
 }
 #pragma optimize("", on)

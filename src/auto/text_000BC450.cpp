@@ -13,7 +13,7 @@ extern int D_001D8484;
 extern int D_001D84D4;
 extern int D_00313B60;
 extern int D_00314300;
-extern int D_00324AFC;
+extern int g_scene;
 extern int D_0033116C;
 extern int D_00314B38;
 extern int g_player;
@@ -161,7 +161,7 @@ void func_000BC4A0(void)
   func_00110420(D_00313B60, **(int **)(D_00313B60 + 0x2c));
   func_00110480(handle, D_00313B60, 0);
   func_00012040(D_00307DF8, handle);
-  D_00324AFC = func_000F8F40(*(int *)(D_00314B2C + 0x2c));
+  g_scene = func_000F8F40(*(int *)(D_00314B2C + 0x2c));
   handle = func_000F91D0(&D_001D84D4);
   func_000F86E0(handle);
   func_0010F8A0();
@@ -258,7 +258,7 @@ void func_000BC800(void)
   ent = func_000F91D0((int)&D_001D84D4);
   func_00110420(D_00313B60, **(int ***)(D_00313B60 + 0x2c));
   func_00110480(*(int **)(ent + 0xe0), D_00313B60, 0);
-  D_00324AFC = ent;
+  g_scene = ent;
   D_0033116C = D_00314300;
   func_00124AD0();
   func_00110760(D_00314B38);
@@ -278,7 +278,7 @@ void func_000BC800(void)
   func_0011BE30();
   Camera_UpdateRooms(1, 0);
   func_000F9700();
-  if (*(char *)(D_00324AFC + 0x308)) {
+  if (*(char *)(g_scene + 0x308)) {
     func_000F9610(*(int **)(D_00324884 + 0x2c));
     func_000F9610(*(int **)(D_0032485C + 0x2c));
     func_000F9610(*(int **)(D_00324888 + 0x2c));

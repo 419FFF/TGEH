@@ -383,7 +383,7 @@ void func_00099EC0(void)
 {
   struct Entry { char *obj; int type; };
   struct Scene { char pad[0xe4]; int count; Entry entries[1]; };
-  extern int D_00324AFC;
+  extern int g_scene;
   int func_00088A50(...);
   unsigned char bVar1, bVar2, bVar4;
   unsigned char *pbVar6;
@@ -392,9 +392,9 @@ void func_00099EC0(void)
   int *node;
 
   local_4 = 0;
-  if (*(int *)(D_00324AFC + 0xe4) != 0) {
+  if (*(int *)(g_scene + 0xe4) != 0) {
     do {
-      for (node = *(int **)(((Scene *)D_00324AFC)->entries[local_4].obj + 0x294); node != 0; node = (int *)*node) {
+      for (node = *(int **)(((Scene *)g_scene)->entries[local_4].obj + 0x294); node != 0; node = (int *)*node) {
         iVar5 = node[2];
         pbVar6 = 0;
         if (*(char *)(iVar5 + 0x12) == 1) {
@@ -440,17 +440,17 @@ void func_00099EC0(void)
         }
       }
       local_4 = local_4 + 1;
-    } while (local_4 != *(int *)(D_00324AFC + 0xe4));
+    } while (local_4 != *(int *)(g_scene + 0xe4));
   }
 }
 
-extern int D_00324AFC;
+extern int g_scene;
 int func_00110330(int,int);
 void func_0009A030(void)
 {
     int i;
-    for (i = 0; i != *(int *)(D_00324AFC + 0xe4); i++) {
-        int *node = *(int **)(*(int *)(D_00324AFC + 0xe8 + i * 8) + 0x294);
+    for (i = 0; i != *(int *)(g_scene + 0xe4); i++) {
+        int *node = *(int **)(*(int *)(g_scene + 0xe8 + i * 8) + 0x294);
         while (node) {
             int obj = *(int *)(node + 2);
             char kind = *(char *)(obj + 0x12);

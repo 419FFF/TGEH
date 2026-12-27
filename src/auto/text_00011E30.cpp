@@ -365,7 +365,7 @@ static __declspec(noinline) unsigned char func_00012900(int esi){extern int D_00
 void _func_000129B0(void)
 {
   extern char _D_002EB02C, _D_002EB02D, _D_002EAF8C, _D_002EB02E;
-  extern int g_player, _D_00307CE8, _D_00307DB8, _D_00307DC0, _D_00307DC4, _D_00324AFC;
+  extern int g_player, _D_00307CE8, _D_00307DB8, _D_00307DC0, _D_00307DC4, g_scene;
   extern float _D_002EB020, _D_001D288C;
   extern void *_D_001E3624[];
   int func_001100A0(int, int *);
@@ -404,9 +404,9 @@ void _func_000129B0(void)
   _D_002EB02E = 0;
   unsigned char hitAny = 0;
   int root = func_000F8F40(*(int *)(g_player + 0x2c));
-  for (unsigned int i = 0; i < *(unsigned int *)(_D_00324AFC + 0xe4); i++) {
-    if (*(unsigned int *)(_D_00324AFC + i * 8 + 0xec) > 1) break;
-    int actor = *(int *)(_D_00324AFC + i * 8 + 0xe8);
+  for (unsigned int i = 0; i < *(unsigned int *)(g_scene + 0xe4); i++) {
+    if (*(unsigned int *)(g_scene + i * 8 + 0xec) > 1) break;
+    int actor = *(int *)(g_scene + i * 8 + 0xe8);
     if (func_000F8580(*(int *)(actor + 0xe0)) && *(unsigned char *)(actor + 0x28c)) {
       unsigned int count = 0;
       for (ObjNode *n = *(ObjNode **)(actor + 0x294); n; n = n->next) {
@@ -420,7 +420,7 @@ void _func_000129B0(void)
       while (entry) {
         ObjNode *next = entry->next;
         int other = entry->obj;
-        if (actor == _D_00324AFC && *(char *)(other + 0x13) == 4 && *(int *)(other + 0x118) == 1 &&
+        if (actor == g_scene && *(char *)(other + 0x13) == 4 && *(int *)(other + 0x118) == 1 &&
             (*(int *)(other + 0x114) == 0 || *(int *)(other + 0x114) == 6))
           _D_002EB02E = 1;
         void (*onTouch)(int) = (void (*)(int))_D_001E3624[*(unsigned char *)(other + 0x15) * 3];
@@ -430,7 +430,7 @@ void _func_000129B0(void)
     }
   }
   for (unsigned int l = 0; l < 2; l++) {
-    ObjNode *list = l == 0 ? *(ObjNode **)(_D_00324AFC + 0x2a0) : *(ObjNode **)(_D_00324AFC + 0x2d0);
+    ObjNode *list = l == 0 ? *(ObjNode **)(g_scene + 0x2a0) : *(ObjNode **)(g_scene + 0x2d0);
     while (list && !_D_002EB02E) {
       int other = list->obj;
       if (*(char *)(other + 0x13) == 4 && *(int *)(other + 0x118) == 1 &&

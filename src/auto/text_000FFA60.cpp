@@ -52,7 +52,7 @@ extern int* g_player;
 extern float float_0_0;
 extern int* D_00324BB0;
 extern int* D_00307DD8;
-extern int* D_00324AFC;
+extern int* g_scene;
 void func_000FFAE0(void)
 {
     SweepMatrix rot;
@@ -139,7 +139,7 @@ void func_000FFAE0(void)
             func_001100A0(glide->frame, &now);
             func_0012F250(&moved, &relative, now);
             list.count = 0;
-            list.count = func_00069540(&moved.pos, 250.0f, &list, D_00324AFC);
+            list.count = func_00069540(&moved.pos, 250.0f, &list, g_scene);
             bool blocked = false;
             for (int i = 0; i != list.count; i++) {
                 if (list.entries[i].b && list.entries[i].b != (int)glide->frame) {

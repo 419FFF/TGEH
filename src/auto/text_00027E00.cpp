@@ -52,7 +52,7 @@ void _func_00027E00(void* arg)
     struct Vec4 { float x, y, z, w; };
     extern char *g_player; extern float _D_001E461C, g_game_time;
     extern float *_D_002ED388; extern int _D_001D37EC; extern Slot _D_002ED358[7];
-    extern float *_D_002ED37C[]; extern char *_D_00324AFC; extern int _D_00325164; extern int _D_00313B54; extern float _D_002ED3E0[];
+    extern float *_D_002ED37C[]; extern char *g_scene; extern int _D_00325164; extern int _D_00313B54; extern float _D_002ED3E0[];
     void _func_001100A0(void*, void*); float _func_0012E870(void*, void*); float _func_0012EE40(void*, void*, void*);
     char *_func_000F9C00(void*, void*); void _func_000FA660(void*, int); void _func_0006E240(int); void _func_000A4260(int);
     void _func_00027CE0(void*); void _func_00099E70(void*, int, int); int _func_001313C0(float); void _func_000A40E0(int); int _func_000A27D0(void);
@@ -201,8 +201,8 @@ void _func_00027E00(void* arg)
                 switch (*(int*)(p + 0x118)) {
                 case 1:
                     _func_000A40E0(_func_001313C0(f));
-                    if (_func_000A27D0() == 300) _func_0006E160(1, *(int*)(_D_00324AFC + 0x38));
-                    else if (_func_000A27D0() == 125) _func_0006E160(0, *(int*)(_D_00324AFC + 0x38));
+                    if (_func_000A27D0() == 300) _func_0006E160(1, *(int*)(g_scene + 0x38));
+                    else if (_func_000A27D0() == 125) _func_0006E160(0, *(int*)(g_scene + 0x38));
                     break;
                 case 2: _func_000A4120(_func_001313C0(f)); break;
                 case 4: case 5: case 6: case 7: _func_000A40A0(*(int*)(p + 0x118) - 4, 2); break;

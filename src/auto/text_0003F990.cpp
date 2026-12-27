@@ -643,7 +643,7 @@ static __declspec(noinline) bool func_00040150(int gait, WalkState *self, char *
 {
     struct Entry { Entry *next; int unk4; char *object; };
     struct Offset { float x, y, z, w; };
-    extern int D_00313AF4, D_00324AFC;
+    extern int D_00313AF4, g_scene;
     unsigned int func_0009F820(void);
     void func_001100A0(int, WalkMatrix **);
     float func_0012E870(float *, float *);
@@ -659,7 +659,7 @@ static __declspec(noinline) bool func_00040150(int gait, WalkState *self, char *
         if (object == D_00307D00 && (func_0009F820() & 2)) {
             WalkMatrix *mine, *other;
             func_001100A0(*(int *)(object + 0x2c), &mine);
-            for (Entry *entry = *(Entry **)(D_00324AFC + 0x2ac); entry; entry = entry->next) {
+            for (Entry *entry = *(Entry **)(g_scene + 0x2ac); entry; entry = entry->next) {
                 char *target = entry->object;
                 if (target[0x13] == '-') {
                     func_001100A0(*(int *)(target + 0x2c), &other);

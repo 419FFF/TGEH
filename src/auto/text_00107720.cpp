@@ -225,14 +225,14 @@ void func_00107E20(void)
 {
   void func_00107DC0(int param_1);
   extern int D_00308158;
-  extern int D_00324AFC;
+  extern int g_scene;
   extern unsigned int D_003251CC;
   extern int D_0032519C;
   int *func_000F9BB0(int a, int b);
   unsigned int i, j;
   func_00107DC0(D_00308158);
-  for (i = 0; i < *(unsigned int *)(D_00324AFC + 0xe4); i++) {
-    int obj = *(int *)(D_00324AFC + 0xe8 + i * 8);
+  for (i = 0; i < *(unsigned int *)(g_scene + 0xe4); i++) {
+    int obj = *(int *)(g_scene + 0xe8 + i * 8);
     if (*(char *)(obj + 0x284) != 0) {
       int *list = (int *)(obj + 0x294);
       int n;
@@ -356,7 +356,7 @@ void _func_00108530(void *p) { extern int g_player; char _func_001074C0(int,void
 
 void func_00108570(short *p) { extern int D_00307DF0,D_003251CC; extern char *D_0032519C; int *slot; int obj=*(int*)((char*)p+4); if(D_00307DF0!=obj) return; if(*p && !(*(unsigned char*)(*(int*)(obj+0x2c)+0x20)&1)){slot=(int*)(D_0032519C+D_003251CC*36);++D_003251CC;slot[0]=(int)p;slot[1]=*(int*)((char*)p+4);slot[3]=0;} *p=0; D_00307DF0=0; }
 extern undefined4 D_00308158;
-extern undefined4 D_00324AFC;
+extern undefined4 g_scene;
 extern undefined4 D_003251CC;
 extern undefined4 D_0032519C;
 

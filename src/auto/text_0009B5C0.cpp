@@ -29,7 +29,7 @@ void func_0009B5C0(int param_1)
   extern unsigned char D_00308150, D_00308151, D_00308152;
   extern int D_00307DC4, D_00307DC0, D_00313B54, D_00326880, D_00307D04, D_00307CF4, D_00326110, D_0030809C;
   extern int D_003080AC, D_00307DC8, D_00307DD4, g_string_pool, D_003080A4, D_00313B1C;
-  extern int D_00331504, D_00307DCC, D_00307CC4, D_00307DF8, D_00313B00, D_00308098, D_00324AFC, D_00307D08;
+  extern int D_00331504, D_00307DCC, D_00307CC4, D_00307DF8, D_00313B00, D_00308098, g_scene, D_00307D08;
   extern int D_003080A0, D_003080A8, D_00307D68, D_00307D00, D_00308158;
   static int D_00307D10, D_00307D14, D_003080B0;
   extern int D_00307CFC;
@@ -305,7 +305,7 @@ void func_0009B5C0(int param_1)
   }
   func_001100A0(((Node *)D_00308098)->node, &value);
   func_0011A600(value);
-  D_00324AFC = 0;
+  g_scene = 0;
   for (i = 1; i < D_003104B4; i++) {
     func_000F8FA0(g_objects[i]);
     if (!strnicmp_ci(((Actor *)g_objects[i])->name, D_001D72E8, 5) && ((Actor *)g_objects[i])->type != 0x29)
@@ -319,10 +319,10 @@ void func_0009B5C0(int param_1)
   D_003080A0 = 5;
   D_003080A8 = 0xe;
   func_00101110(D_00313B54);
-  D_00324AFC = func_000F8F40(((Node *)D_00307DF8)->node);
-  for (i = 0; i < ((Group *)D_00324AFC)->count; i++) {
-    if (D_00313B54 != 3 || stricmp_ci(((Group *)D_00324AFC)->slots[i].item->sub->name, D_001D72DC))
-      func_000F8870(((Group *)D_00324AFC)->slots[i].item);
+  g_scene = func_000F8F40(((Node *)D_00307DF8)->node);
+  for (i = 0; i < ((Group *)g_scene)->count; i++) {
+    if (D_00313B54 != 3 || stricmp_ci(((Group *)g_scene)->slots[i].item->sub->name, D_001D72DC))
+      func_000F8870(((Group *)g_scene)->slots[i].item);
   }
   Camera_UpdateRooms(0, 0);
   func_0005F310(0);

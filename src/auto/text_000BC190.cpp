@@ -13,7 +13,7 @@ extern int D_001D8484;
 extern int D_001D84D4;
 extern int D_00313B60;
 extern int D_00314300;
-extern int D_00324AFC;
+extern int g_scene;
 extern int D_0033116C;
 extern int D_00314B38;
 extern int g_player;

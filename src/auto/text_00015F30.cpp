@@ -325,7 +325,7 @@ void _func_000169D0(int param_1)
 {
   extern float D_00307DB4;
   extern char D_001D2B50, D_001D2B40, D_001D2B30, D_001D2B28;
-  extern int D_002EB030, D_002EB038, D_002EB03C, D_002EB040, D_002EB068, D_00324AFC, D_00307DF8;
+  extern int D_002EB030, D_002EB038, D_002EB03C, D_002EB040, D_002EB068, g_scene, D_00307DF8;
   extern char D_002EB054, D_002EB06C, D_002EB06D;
   extern float D_002EB034, g_game_time, D_001D2808;
   int _func_0006B5A0(int, char *);
@@ -348,7 +348,7 @@ void _func_000169D0(int param_1)
   _func_0006B5A0(param_1, &D_001D2B50);
   D_002EB030 = param_1;
   _func_00110420(*(int *)(param_1 + 0x2c), **(int **)(*(int *)(param_1 + 0x2c) + 0x2c));
-  _func_00110480(*(int *)(D_00324AFC + 0xe0), *(int *)(param_1 + 0x2c), 8);
+  _func_00110480(*(int *)(g_scene + 0xe0), *(int *)(param_1 + 0x2c), 8);
   _func_00110060(*(int *)(param_1 + 0x2c), m1);
   *(unsigned short *)(param_1 + 0x10) |= 0x80;
   _func_00088A50(*(int *)(param_1 + 0x2c), 0x3f800000, 1);

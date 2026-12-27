@@ -427,7 +427,7 @@ void func_000695A0(float *pos, float radius, int *obj, int a4, int a5, int *out,
    two object lists of each active group; capped at 200 hits. */
 void _func_000696A0(float *pos, float radius, int *hits, int skip_obj)
 {
-    extern int D_00324AFC;
+    extern int g_scene;
     float vec3_length_sq(int *);
     void func_001100A0(int *, int *);
     void func_0012F7A0(int *, int);
@@ -437,10 +437,10 @@ void _func_000696A0(float *pos, float radius, int *hits, int skip_obj)
     float r2, r22;
 
     hits[0x25b] = 0;
-    count = _func_00069540((int)pos, *(int *)&radius, (int)hits, D_00324AFC);
-    for (i = 0; i != *(int *)(D_00324AFC + 0xe4); i++) {
-        if (*(unsigned int *)(D_00324AFC + i * 8 + 0xec) > 1) break;
-        list = *(int **)(D_00324AFC + i * 8 + 0xe8);
+    count = _func_00069540((int)pos, *(int *)&radius, (int)hits, g_scene);
+    for (i = 0; i != *(int *)(g_scene + 0xe4); i++) {
+        if (*(unsigned int *)(g_scene + i * 8 + 0xec) > 1) break;
+        list = *(int **)(g_scene + i * 8 + 0xe8);
         for (node = (int *)list[0xa5]; node != 0; node = (int *)node[0]) {
             obj = (int *)node[2];
             if (obj != (int *)skip_obj && !(*(unsigned char *)(obj[0xb] + 0x20) & 1) && (*((unsigned char *)obj + 0x11) & 2) && count != 200) {

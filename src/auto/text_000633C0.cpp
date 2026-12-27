@@ -343,7 +343,7 @@ void _func_00063C70(void)
   struct Vector { float x, y, z, w; };
   struct Matrix { Vector right, up, at, pos; };
   extern char D_002EEEB0, D_002F7318, D_002F7320;
-  extern int D_002EEE88, D_00307C04, D_00324AFC, D_00313B60;
+  extern int D_002EEE88, D_00307C04, g_scene, D_00313B60;
   extern int D_002F731C;
   extern int *D_00307C08;
   int func_00110060(...);
@@ -371,7 +371,7 @@ void _func_00063C70(void)
       for (i = 0; i < D_00307C04; i++) {
         int *parent = *(int **)(D_00307C08[i] + 0x2c);
         if (parent == 0 || (*(unsigned char *)(*parent + 0x20) & 1) == 0) {
-          if (func_000F8F40(D_00307C08[i]) == D_00324AFC) {
+          if (func_000F8F40(D_00307C08[i]) == g_scene) {
             func_00110060(D_00307C08[i], &object);
             Vector start = camera.pos;
             Vector top = {camera.pos.x, camera.pos.y + 500.0f, camera.pos.z, camera.pos.w};
