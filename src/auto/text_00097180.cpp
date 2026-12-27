@@ -62,7 +62,7 @@ extern "C" double __cdecl sin(double);
 #pragma intrinsic(sin)
 /* Builds the plasma texture for every mip level of a width x height texture (D_00307C74):
    each level gets a sine-wave pattern, faded by level, and is copied into the locked surface. */
-__declspec(noinline) static void func_000972F0(int width, int height)
+__declspec(noinline) static void make_plasma_texture(int width, int height)
 {
   struct LockedRect
   {
@@ -199,7 +199,7 @@ void func_00097740(void)
         D_00307C58 = func_00110370(&s);
         func_00096E30(0);
         D_00307C78 = 0;
-        func_000972F0(0x100, 0x100);
+        make_plasma_texture(0x100, 0x100);
         func_00097600();
         func_00097690();
         D_00307C7C = (int *)func_0014E270(0x100, 0x100, 1, 1, 1, 6, 3);
