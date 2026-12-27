@@ -60,7 +60,7 @@ void func_000E25A0(void)
   struct Vec { int x, y, z; };
   struct Game { char unk0[0x10]; Record records[26]; char unk1EF0[0xd8]; Vec pos[20]; signed char found; };
   struct __declspec(align(16)) Mat { int m[16]; };
-  extern char *D_00322478;
+  extern char *path_map;
   extern int D_00308158;
   extern char D_001DBC84, D_001D5814, D_001DBC78, D_001DBC50, D_001DBC30, D_001DBC18, D_001DBBF4, D_001DBBF0;
   extern int D_001E5600[];
@@ -73,7 +73,7 @@ void func_000E25A0(void)
   Mat mat;
   char buf[256];
   char suffix[256];
-  Game *game = (Game *)D_00322478;
+  Game *game = (Game *)path_map;
 
   game->found = 0;
   for (signed char n = 0; n < 20; n++) {
@@ -143,14 +143,14 @@ void func_000E2870()
     static __forceinline void vec(Vec *d, const float *s) { d->x = s[0]; d->y = s[1]; d->z = s[2]; }
     static __forceinline void quad(Quad *d, const float *s) { d->x = s[0]; d->y = s[1]; d->z = s[2]; d->w = s[3]; }
   };
-  extern int D_00322478, D_00308158;
+  extern int path_map, D_00308158;
   extern char D_001DBD20, D_001DBD10, D_001DBCFC, D_001DBCEC, D_001DBCE0, D_001D5814, D_001DBCD8, D_001DBCD4, D_001DBCCC, D_001DBCC4, D_001DBCBC, D_001DBCB4, D_001DBCAC, D_001DBCA0, D_001DBC94;
   int func_0013E469(...), func_0009CBE0(...), func_000D5360(...), func_00110300(...), func_00110060(...), func_00110330(...);
   void func_000E25A0();
   char func_000D53E0(...);
   __declspec(align(16)) float matrix[4][4];
   char name[256];
-  int s = D_00322478;
+  int s = path_map;
   Level *level = (Level *)s;
   Light *lights = (Light *)(s + 0x1ef0);
   int object;
@@ -192,7 +192,7 @@ void func_000E2870()
   lights[2].type = 29;
   func_0013E469(lights[2].name, &D_001DBCB4);
   func_000E25A0();
-  int current = D_00322478;
+  int current = path_map;
   *(char *)(current + 0x1f80) = 20;
   *(char *)(current + 0x1f38) = 12;
   *(char *)(current + 0x1ef0) = 5;
@@ -244,7 +244,7 @@ void _func_000E2C60(void)
   extern char D_001DBC18[];
   extern char D_001DBD60[];
   extern bool D_00322488;
-  extern char *D_00322478;
+  extern char *path_map;
   extern int D_0031FEF0;
   extern int *D_0032247C;
   extern float D_00322480;
@@ -258,7 +258,7 @@ void _func_000E2C60(void)
   }
   D_00322488 = false;
   char *p = (char *)func_00116A90(0x20d0, 1, 1);
-  D_00322478 = p;
+  path_map = p;
   func_000E2870();
   p[1] = 0;
   p[0] = 0;
@@ -274,9 +274,9 @@ void func_000E2D30(void)
   int func_0011B990(...);
   extern undefined4 D_0031FEF0;
   int func_00116FB0(...);
-  extern undefined4 D_00322478;
+  extern undefined4 path_map;
   func_0011B990(D_0031FEF0);
-  func_00116FB0(D_00322478);
+  func_00116FB0(path_map);
   return;
 }
 
@@ -291,9 +291,9 @@ void func_000E2D60(void) {
 }
 
 extern float D_0032247C,D_001D333C,D_00322480;
-extern char *D_00322478;
+extern char *path_map;
 void path_build_route(void*,int);
-void func_000E2D70(void){char *p=D_00322478;D_0032247C+=D_001D333C;D_00322480+=D_001D333C;path_build_route(p+0x1ef0,1);path_build_route(p+0x1f38,1);path_build_route(p+0x1f80,1);path_build_route(p+0x1ef0,0);path_build_route(p+0x1f38,0);path_build_route(p+0x1f80,0);if(p[0x1f11]&&p[0x1f59]&&p[0x1fa1])*p=1;}
+void func_000E2D70(void){char *p=path_map;D_0032247C+=D_001D333C;D_00322480+=D_001D333C;path_build_route(p+0x1ef0,1);path_build_route(p+0x1f38,1);path_build_route(p+0x1f80,1);path_build_route(p+0x1ef0,0);path_build_route(p+0x1f38,0);path_build_route(p+0x1f80,0);if(p[0x1f11]&&p[0x1f59]&&p[0x1fa1])*p=1;}
 
 extern int D_00307D08, D_00313AA8, g_player, D_00308158;
 extern float D_001D27FC;
@@ -308,7 +308,7 @@ int func_0013E469(...);
 float *object_get_property(...);
 void func_000E2E10(void)
 {
-  char *p = D_00322478;
+  char *p = path_map;
   char *best;
   int bi;
   float bd = 10000.0f;

@@ -274,9 +274,9 @@ void func_000E1910(float *p0, float *p1, float r0, float r1, int segments, float
 
 bool _func_000E1EA0(int value)
 {
-    extern unsigned char *D_00322478;
+    extern unsigned char *path_map;
     extern int D_001E55D4[11], D_001E5598[7], D_001E55B4[8];
-    unsigned char *g = D_00322478;
+    unsigned char *g = path_map;
     int i;
 
     if (g[0x1f11]) {
@@ -300,13 +300,13 @@ bool _func_000E1EA0(int value)
     return true;
 }
 
-extern unsigned char *D_00322478;
+extern unsigned char *path_map;
 void func_00130620(void *, void *, void *, int);
 void func_00011CB0(void *, void *);
 void func_001105E0(int, void *, int);
 void func_000E1F20(char *p)
 {
-    char *g = (char *)D_00322478;
+    char *g = (char *)path_map;
     V4_E1F20 v;
     char buf[64];
     char c;

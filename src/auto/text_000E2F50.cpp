@@ -9,7 +9,7 @@ struct M4 { __m128 b[3]; };
 void func_000E2F50(void)
 {
   extern float D_00322484, D_001E461C, D_001E5594;
-  extern char *D_00322478;
+  extern char *path_map;
   extern char D_002EED20, D_001DBD3C, D_001DBD4C, D_001DBD74;
   extern int D_003251BC, D_00308158;
   float func_00131230(float);
@@ -24,7 +24,7 @@ void func_000E2F50(void)
 
   D_00322484 += D_001E461C;
   D_001E5594 = func_00131230(D_00322484 * 8.0f) * 3.0f + 8.0f;
-  s = D_00322478;
+  s = path_map;
   if (s[1] == 0) {
     func_0005CCC0(0x13);
     func_000B56D0(&D_002EED20, &D_001DBD3C, &D_001DBD4C, 0x42aa0000);
@@ -46,7 +46,7 @@ void func_000E2F50(void)
   }
   func_000E2E10();
   if (*s != 0) {
-    s = D_00322478;
+    s = path_map;
     if (s[1] == 0) {
       func_00107C40(D_003251BC, D_00308158, D_00308158);
       s[1] = 1;

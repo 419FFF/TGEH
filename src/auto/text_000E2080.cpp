@@ -54,7 +54,7 @@ extern char D_002EED20,D_001DBD3C,D_001DBD4C,D_001DBD28;
 extern "C" char* __cdecl strcat(char*,const char*);
 void path_build_route(PathHub *hub, char flag)
 {
-  extern char *D_00322478;
+  extern char *path_map;
   extern int D_0031FEF0;
   extern PathPoint path_points[];
   extern float D_001E5594;
@@ -65,7 +65,7 @@ void path_build_route(PathHub *hub, char flag)
   int func_0011BDD0(int, int);
   void func_00133F30(void *);
   void func_000E1910(void *, void *, float, float, int, float, float, void *);
-  char *map = D_00322478;
+  char *map = path_map;
   bool done = false;
   E2080Vec4 clear = { 0.0f, 0.0f, 0.0f, 0.0f };
   PathState state;
