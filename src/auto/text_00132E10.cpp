@@ -39,7 +39,7 @@ signed char _func_00132F90(signed char index) { extern signed char _D_001E82AC[]
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-int _func_00132FA0(float *arg)
+int scene_lights_upload(float *arg)
 {
     extern float float_1_0, _D_00331CCC[], _D_00331CD0[];
     void _func_00137D40(float *);
@@ -147,7 +147,7 @@ void func_00133220(S33860 *p) {
  extern int D_003323A0,D_003326D0,D_003321C0;
  void func_0012F250(int *,int *,int *);
  void __fastcall func_0014CB90(int,int *); void __fastcall func_0014CB30(int,float *);
- int func_00132FA0(int *);
+ int scene_lights_upload(int *);
  void __stdcall func_0014DCF0(int,int);
  __declspec(align(16)) struct {int out[16],view[16],proj[16];} mtx;
  int i;
@@ -188,7 +188,7 @@ mtx.out[13]=mtx.view[7];
 mtx.out[14]=mtx.view[11];
 mtx.out[15]=mtx.view[15];
  func_0014CB90(0x64,mtx.out);
- func_00132FA0(&D_003326D0);
+ scene_lights_upload(&D_003326D0);
  func_00133150(p->f1c);
  func_0014CB30(0x87,p->weights);
  mtx.out[0]=0x3f800000;mtx.out[1]=0x40000000;mtx.out[2]=0x47800000;mtx.out[3]=0;

@@ -562356,6 +562356,7 @@
   "func_00131D10": "file_close",
   "func_00131D60": "file_read",
   "func_00131FD0": "file_at_end",
+  "func_00132FA0": "scene_lights_upload",
   "func_00135280": "texture_load_desc",
   "func_00135BA0": "render_state_reset",
   "func_00136510": "camera_set_viewport",
