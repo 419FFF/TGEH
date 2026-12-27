@@ -114,7 +114,7 @@ char _func_00061B20(void)
   return r;
 }
 #pragma optimize("a", off)
-/* Resets the camera: its default rotation and pivot, the target point (the player's position plus the camera's offset), and the eye point, which is lifted by 60 units and pushed forward along the player's heading. Flips the previous rotation to the shorter way round when it is opposite to the new one, then stamps the game time. */
+/* Resets the camera: its default rotation and pivot, the target point from the default position D_002EEE94, and the eye point, offset from the target along the matrix of the object at D_002EED64 (lifted by 60 units). Flips the previous rotation to the shorter way round when it is opposite to the new one, then stamps the game time. */
 void func_00061CA0(float *rot, float *pivot, float *prev_rot, float *target, float *eye, float *new_rot)
 {
   extern float D_002EEF08[4], D_002EEE70[4], D_002EEE94[4];
