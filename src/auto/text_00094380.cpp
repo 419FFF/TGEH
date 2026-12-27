@@ -9,7 +9,7 @@ struct Buf { int unk0; float *a; float *unk8; float *b; float *unk10; float *c; 
 
 void _func_00094380(Buf **out, int obj)
 {
-  extern float float_1_0, float_0_0, D_001D4210, D_001D71B0;
+  extern float float_1_0, float_0_0, D_001D4210, float_13_0;
   Buf *_func_0011CD40(int,int,int,int,int);
   float _func_00131760();
   float _func_0012EA60(...);
@@ -51,8 +51,8 @@ void _func_00094380(Buf **out, int obj)
 #undef ONE
   ((int *)(*out)->c)[0] = 0x3f000000; ((int *)(*out)->c)[1] = 0x3f000000; ((int *)(*out)->c)[2] = 0x3f000000; ((int *)(*out)->c)[3] = 0x3f800000;
   for (i = 0; i < 0x20; i += 8) {
-    *(float *)(i + (char *)(*out)->d) = (_func_00131760() + float_1_0) * D_001D71B0;
-    *(float *)((char *)(*out)->d + 4 + i) = (_func_00131760() + float_1_0) * D_001D71B0;
+    *(float *)(i + (char *)(*out)->d) = (_func_00131760() + float_1_0) * float_13_0;
+    *(float *)((char *)(*out)->d + 4 + i) = (_func_00131760() + float_1_0) * float_13_0;
   }
   ((int *)(*out)->e)[0] = 0; ((int *)(*out)->e)[1] = 0; ((int *)(*out)->e)[2] = 0x3f800000; ((int *)(*out)->e)[3] = 0x3f800000;
   _func_0011CDF0(obj);
