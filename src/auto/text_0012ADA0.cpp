@@ -272,17 +272,20 @@ int func_0012B340(ushort *param_1, ushort *param_2)
 }
 
 #pragma optimize("y", on)
+// Packs n vertices (x, y, z, w as unsigned shorts) into a new buffer. The coordinates are sorted
+// to find up to 16 ranges of 16 values; each coordinate is stored as a range index and an offset
+// in bit fields. A block with too many ranges is stored raw. Returns the buffer.
 unsigned char *_func_0012B360(unsigned short *param_1, unsigned param_2)
 {
   struct Quad { unsigned short x, y, z, w; };
   void *func_00116A90(...);
   void func_0013E700(void *, unsigned, unsigned, int (*)(const void *, const void *));
   int _func_0012B340(const void *, const void *);
-  unsigned short A[1024];
-  unsigned short B[1024];
-  unsigned short C[1024];
-  unsigned bits1[256];
-  unsigned bits2[256];
+  unsigned short coords[1024];
+  unsigned short sorted[1024];
+  unsigned short ranges[1024];
+  unsigned index_bits[256];
+  unsigned offset_bits[256];
   Quad *in = (Quad *) param_1;
   unsigned char *out, *p, *header;
   unsigned *bits;
@@ -298,7 +301,7 @@ unsigned char *_func_0012B360(unsigned short *param_1, unsigned param_2)
     if (in[i].w != first) break;
   }
   same = (i == param_2);
-  a = A;
+  a = coords;
   for (i = 0; i < param_2; i++) {
     *a++ = in[i].x;
     *a++ = in[i].y;
@@ -307,15 +310,15 @@ unsigned char *_func_0012B360(unsigned short *param_1, unsigned param_2)
       *a++ = in[i].w;
   }
   cnt = (same ? 3 : 4) * param_2;
-  memcpy(B, A, cnt * 2);
-  func_0013E700(B, cnt, 2, (int (*)(const void *, const void *))_func_0012B340);
+  memcpy(sorted, coords, cnt * 2);
+  func_0013E700(sorted, cnt, 2, (int (*)(const void *, const void *))_func_0012B340);
   /* the distinct ranges of 16 values the coordinates fall in */
-  C[0] = B[0];
+  ranges[0] = sorted[0];
   k = 1;
   for (i = 1; i < cnt; i++) {
-    unsigned short v = B[i];
-    if (C[k - 1] + 15 < v) {
-      C[k++] = v;
+    unsigned short v = sorted[i];
+    if (ranges[k - 1] + 15 < v) {
+      ranges[k++] = v;
     }
   }
   if (k <= 2) {
@@ -333,13 +336,14 @@ unsigned char *_func_0012B360(unsigned short *param_1, unsigned param_2)
     memcpy(p, param_1, rawSize);
     goto done;
   }
-  bits = bits1;
+  /* range index of each coordinate, bpi bits each */
+  bits = index_bits;
   pos = 0;
   acc = 0;
   for (i = 0; i < cnt; i++) {
-    unsigned short v = A[i];
+    unsigned short v = coords[i];
     for (j = 0; j < k; j++) {
-      if (v >= C[j] && v <= C[j] + 15) break;
+      if (v >= ranges[j] && v <= ranges[j] + 15) break;
     }
     acc |= j << pos;
     pos += bpi;
@@ -350,15 +354,16 @@ unsigned char *_func_0012B360(unsigned short *param_1, unsigned param_2)
     }
   }
   if (pos) *bits = acc;
-  bits = bits2;
+  /* offset of each coordinate inside its range, 4 bits each */
+  bits = offset_bits;
   pos = 0;
   acc = 0;
   for (i = 0; i < cnt; i++) {
-    unsigned short v = A[i];
+    unsigned short v = coords[i];
     for (j = 0; j < k; j++) {
-      if (v >= C[j] && v <= C[j] + 15) break;
+      if (v >= ranges[j] && v <= ranges[j] + 15) break;
     }
-    acc |= (v - C[j]) << pos;
+    acc |= (v - ranges[j]) << pos;
     pos += 4;
     if (pos == 32) {
       *bits++ = acc;
@@ -367,6 +372,7 @@ unsigned char *_func_0012B360(unsigned short *param_1, unsigned param_2)
     }
   }
   if (pos) *bits = acc;
+  /* header: vertex count, flags with the range count, first w if all w are equal, ranges */
   p = out;
   header = p;
   *header++ = (unsigned char)param_2;
@@ -376,14 +382,14 @@ unsigned char *_func_0012B360(unsigned short *param_1, unsigned param_2)
     *(unsigned short *)p = first;
     p += 2;
   }
-  memcpy(p, C, k * 2);
+  memcpy(p, ranges, k * 2);
   p += k * 2;
   if ((p - out) & 2) p += 2;
   size = (bpi * cnt + 31) / 32 * 4;
-  memcpy(p, bits1, size);
+  memcpy(p, index_bits, size);
   p += size;
   size = (cnt * 4 + 31) / 32 * 4;
-  memcpy(p, bits2, size);
+  memcpy(p, offset_bits, size);
 done:
   {
     volatile unsigned count = *header & 0x7f;
