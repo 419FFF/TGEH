@@ -377,20 +377,27 @@ void __cdecl _func_00142E65(FpRecord_00142E65 *prec, unsigned int *pcw, int flag
     *presult = prec->result.value;
 }
 #pragma optimize("", on)
-int _func_00143109(unsigned int flags, double *value, unsigned int control)
+/*
+ * Handles the x87 floating-point exceptions raised in `status` for the value being computed: under the masks
+ * in `control`, a masked exception gets its default result (overflow and invalid clamp the value to the largest
+ * magnitude, and the rounding mode picks the sign of the limit; underflow and inexact round the value to the
+ * nearest representable). Each exception it handles is cleared from `unhandled`. Returns 1 when no raised
+ * exception was left over.
+ */
+int _func_00143109(unsigned int status, double *value, unsigned int control)
 {
     extern double D_001DF1B0, D_002E8F20, D_002E8F10;
     double func_00142DB1(double, int *);
     int func_00143517(...);
-    unsigned int left = flags & 0x1f;
+    unsigned int unhandled = status & 0x1f;
 
-    if ((flags & 8) && (control & 1)) {
+    if ((status & 8) && (control & 1)) {
         func_00143517(1);
-        left &= ~8;
-    } else if ((flags & 4) && (control & 4)) {
+        unhandled &= ~8;
+    } else if ((status & 4) && (control & 4)) {
         func_00143517(4);
-        left &= ~4;
-    } else if ((flags & 1) && (control & 8)) {
+        unhandled &= ~4;
+    } else if ((status & 1) && (control & 8)) {
         func_00143517(8);
         switch (control & 0xc00) {
         case 0xc00:
@@ -406,10 +413,10 @@ int _func_00143109(unsigned int flags, double *value, unsigned int control)
             *value = *value > D_001DF1B0 ? D_002E8F10 : -D_002E8F10;
             break;
         }
-        left &= ~1;
-    } else if ((flags & 2) && (control & 0x10)) {
+        unhandled &= ~1;
+    } else if ((status & 2) && (control & 0x10)) {
         int inexact = 0;
-        if (flags & 0x10)
+        if (status & 0x10)
             inexact = 1;
         if (*value != D_001DF1B0) {
             int exponent;
@@ -440,13 +447,13 @@ int _func_00143109(unsigned int flags, double *value, unsigned int control)
         }
         if (inexact)
             func_00143517(0x10);
-        left &= ~2;
+        unhandled &= ~2;
     }
-    if ((flags & 0x10) && (control & 0x20)) {
+    if ((status & 0x10) && (control & 0x20)) {
         func_00143517(0x20);
-        left &= ~0x10;
+        unhandled &= ~0x10;
     }
-    return left == 0;
+    return unhandled == 0;
 }
 
 #pragma optimize("y", on)
