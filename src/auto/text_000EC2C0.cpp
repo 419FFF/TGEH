@@ -315,7 +315,11 @@ void func_000ECB70(unsigned int param_1)
  func_00122D00(D_00307D08,param_1);
 }
 
-bool func_000ECB90(void)
+/* Plays the timed voice line that covers the current time (the line table
+   D_0032459C, each line with its start and end), falling back to the "_XBOX"
+   version of the clip when the plain one is missing. Returns true while one of
+   the two voice slots is still playing. */
+bool _func_000ECB90(void)
 {
   unsigned int func_0013B380(...);
   extern int D_00313B00, D_00313A74;
@@ -335,48 +339,48 @@ bool func_000ECB90(void)
   int func_0009A1E0(...);
   Set_000ECB90 *func_000B06B0(...);
   extern int D_00313AF8, D_00313A94;
-  float t;
-  void *sound;
-  char name[32];
+  float now;
+  void *clip;
+  char clip_name[32];
   Set_000ECB90 *set;
-  unsigned int i;
+  unsigned int line;
 
-  t = (float)func_0013B380(D_00313B00) / (float)D_001E46B4;
+  now = (float)func_0013B380(D_00313B00) / (float)D_001E46B4;
   func_00120E50(16.0f, 16.0f);
   func_00120E00(D_00313A74);
   func_00120E70(1.0f, 1.0f, 1.0f, 1.0f);
   func_00120EA0(0, 0, 0, 0);
   func_00120ED0(4, 5);
   if (D_003245A0 < 0.0f)
-    D_003245A0 = t;
-  t -= D_003245A0;
-  i = D_00324594;
-  if (((Line_000ECB90 *)D_0032459C)[i + 1].start < t) {
+    D_003245A0 = now;
+  now -= D_003245A0;
+  line = D_00324594;
+  if (((Line_000ECB90 *)D_0032459C)[line + 1].start < now) {
     do {
-      if (i >= D_00324598)
+      if (line >= D_00324598)
         break;
-      i++;
-    } while (((Line_000ECB90 *)D_0032459C)[i + 1].start < t);
-    D_00324594 = i;
+      line++;
+    } while (((Line_000ECB90 *)D_0032459C)[line + 1].start < now);
+    D_00324594 = line;
   }
-  if (((Line_000ECB90 *)D_0032459C)[D_00324594].end > t && D_00324594 < D_00324598) {
-    sound = func_000AFD10(((Line_000ECB90 *)D_0032459C)[D_00324594].name);
-    if (sound == 0 || !func_000AFE70(((Line_000ECB90 *)D_0032459C)[D_00324594].name)) {
-      strcpy(name, ((Line_000ECB90 *)D_0032459C)[D_00324594].name);
-      strcat(name, "_XBOX");
-      sound = func_000AFD10(name);
-      if (sound == 0 || !func_000AFE70(name))
+  if (((Line_000ECB90 *)D_0032459C)[D_00324594].end > now && D_00324594 < D_00324598) {
+    clip = func_000AFD10(((Line_000ECB90 *)D_0032459C)[D_00324594].name);
+    if (clip == 0 || !func_000AFE70(((Line_000ECB90 *)D_0032459C)[D_00324594].name)) {
+      strcpy(clip_name, ((Line_000ECB90 *)D_0032459C)[D_00324594].name);
+      strcat(clip_name, "_XBOX");
+      clip = func_000AFD10(clip_name);
+      if (clip == 0 || !func_000AFE70(clip_name))
         goto silent;
     }
     if (D_001E599C != D_00324594) {
       D_001E599C = D_00324594;
-      func_00105D10(sound);
+      func_00105D10(clip);
     }
   } else {
   silent:
     func_00105D10("");
   }
-  func_00105D40(t, 1);
+  func_00105D40(now, 1);
   func_0009A1E0();
   set = func_000B06B0();
   if (set->slots[D_00313AF8].state == 0 && set->slots[D_00313A94].state == 0)
