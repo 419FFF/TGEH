@@ -335,6 +335,10 @@ char _func_000D5C80(void)
   return 0;
 }
 
+// Scrolls the level's moving pieces one step: advances the scroll offset (wrapping
+// at -3.0), moves the three scroll strips and every piece of the three grids and
+// the 20-piece strip along with it, and returns 1 once the piece at D_0031BB70
+// has gone past D_001DAE68.
 int func_000D5E00(void)
 {
     extern float D_0031E4F4;
@@ -355,48 +359,48 @@ int func_000D5E00(void)
     extern Piece D_0031D460[3][3], D_0031BCC0[3][2][7], D_0031D980[20];
     void func_000D5170(void *, int);
     float func_0012E7B0(void *, void *);
-    float s;
+    float scroll_step;
     int i, j;
-    Piece *p, *row;
+    Piece *piece, *row;
     D_0031E4F4 = D_0031E4F4 - D_001D2BF4;
     if (D_0031E4F4 > D_001D99CC)
         D_0031E4F4 = -3.0f;
-    s = -D_0031E4F4;
-    D_0031BAA0 += s;
+    scroll_step = -D_0031E4F4;
+    D_0031BAA0 += scroll_step;
     func_000D5170(&D_0031BA70, D_0031BA64);
-    D_0031BB30 += s;
+    D_0031BB30 += scroll_step;
     func_000D5170(&D_0031BB00, D_0031BAF4);
-    D_0031BBC0 += s;
+    D_0031BBC0 += scroll_step;
     func_000D5170(&D_0031BB90, D_0031BB84);
-    p = D_0031D460[0];
+    piece = D_0031D460[0];
     for (i = 0; i < 3; i++) {
-        p[0].matrix[12] += s;
-        func_000D5170(p[0].matrix, p[0].object);
-        p[3].matrix[12] += s;
-        func_000D5170(p[3].matrix, p[3].object);
-        p[6].matrix[12] += s;
-        func_000D5170(p[6].matrix, p[6].object);
-        p++;
+        piece[0].matrix[12] += scroll_step;
+        func_000D5170(piece[0].matrix, piece[0].object);
+        piece[3].matrix[12] += scroll_step;
+        func_000D5170(piece[3].matrix, piece[3].object);
+        piece[6].matrix[12] += scroll_step;
+        func_000D5170(piece[6].matrix, piece[6].object);
+        piece++;
     }
     row = D_0031BCC0[0][0];
     for (i = 0; i < 3; i++) {
-        p = row;
+        piece = row;
         for (j = 0; j < 7; j++) {
-            p[7].matrix[12] += s;
-            func_000D5170(p[7].matrix, p[7].object);
-            p[0].matrix[12] += s;
-            func_000D5170(p[0].matrix, p[0].object);
-            p++;
+            piece[7].matrix[12] += scroll_step;
+            func_000D5170(piece[7].matrix, piece[7].object);
+            piece[0].matrix[12] += scroll_step;
+            func_000D5170(piece[0].matrix, piece[0].object);
+            piece++;
         }
         row += 14;
     }
-    p = D_0031D980;
+    piece = D_0031D980;
     for (i = 0; i < 20; i++) {
-        p->matrix[12] += s;
-        func_000D5170(p->matrix, p->object);
-        p++;
+        piece->matrix[12] += scroll_step;
+        func_000D5170(piece->matrix, piece->object);
+        piece++;
     }
-    D_0031BC50 += s;
+    D_0031BC50 += scroll_step;
     func_000D5170(&D_0031BC20, D_0031BC14);
     if (func_0012E7B0(&D_0031BB30, &D_0031BB70) > D_001DAE68)
         return 1;
