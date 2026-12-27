@@ -287,6 +287,9 @@ void func_001206B0(void)
 }
 
 #pragma optimize("y", on)
+// Sets up a camera for drawing: builds its six frustum clip planes (from its
+// projection or its orthographic size), sets the viewport, then runs the
+// visibility pass on the camera's root node.
 void func_00120750(char* camera, int* viewport)
 {
     extern float D_001D2D4C, D_001D27B0;
