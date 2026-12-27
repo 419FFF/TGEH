@@ -231,6 +231,9 @@ void func_00117A10(unsigned int count, int vertices, unsigned short *indices, in
     }
 }
 
+// Welds the model's visible parts into one vertex/triangle mesh: skips parts that are hidden
+// (flag 1 unless flag 2 is also set), merges coincident vertices, and returns the welded
+// result (0 if the model has no triangles). Parts with shader 0xe also get per-vertex UVs.
 unsigned int weld_model_build(WeldModel *model)
 {
   void func_00117100(void);
