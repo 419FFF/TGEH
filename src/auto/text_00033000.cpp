@@ -70,7 +70,7 @@ void _func_00033000(void *a, char *s)
   int anim_is_playing(int);
   float func_000A2310(int);
   int func_0012F010(...);
-  void func_0012F970(void *, float);
+  void MatrixScale(void *, float);
   int func_0012EF70(...);
   void func_0012ECA0(void *, float);
   int func_0012E650(...);
@@ -353,7 +353,7 @@ void _func_00033000(void *a, char *s)
       t = (now - FLD(s, 0x3a4)) / (FLD(s, 0x3a8) - FLD(s, 0x3a4));
     func_00011CB0(m, s + 0x360);
     func_0012F010(m, s + 0x310);
-    func_0012F970(m, t);
+    MatrixScale(m, t);
     func_00011CB0(s + 0x10, s + 0x310);
     func_0012EF70(s + 0x10, m);
     pos[0] = ILD(s, 0x3ac);

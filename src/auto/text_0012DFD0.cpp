@@ -737,7 +737,7 @@ void _func_0012F910(float *m,float s){m[0]=s*m[0];m[1]=s*m[1];m[2]=s*m[2];m[4]=s
 
 #pragma optimize("", on)
 
-void func_0012F970(float *param_1, float param_2)
+void MatrixScale(float *param_1, float param_2)
 {
   *param_1 = param_2 * *param_1;
   param_1[1] = param_2 * param_1[1];
@@ -1301,7 +1301,7 @@ void func_00130AC0(float *m, float *axis, float *pivot, float angle)
   float func_00131230(float);
   float func_0012EB70(float *, float *);
   void func_00011CB0(float *, float *);
-  void func_0012F970(float *, float);
+  void MatrixScale(float *, float);
   void __stdcall func_0010F29B(float *, float *, float *);
   float c = func_00131250(angle);
   float s = func_00131230(angle);
@@ -1324,11 +1324,11 @@ void func_00130AC0(float *m, float *axis, float *pivot, float angle)
   u[3][2] = 0.0f; u[3][1] = 0.0f; u[3][0] = 0.0f; u[2][3] = 0.0f; u[2][1] = 0.0f; u[2][0] = 0.0f;
   u[1][3] = 0.0f; u[1][2] = 0.0f; u[1][0] = 0.0f; u[0][3] = 0.0f; u[0][2] = 0.0f; u[0][1] = 0.0f;
   u[3][3] = 1.0f; u[2][2] = 1.0f; u[1][1] = 1.0f; u[0][0] = 1.0f;
-  func_0012F970((float *)a, -1.0f);
+  MatrixScale((float *)a, -1.0f);
   _func_0012EF70((float *)u, (float *)a);
-  func_0012F970((float *)u, c);
+  MatrixScale((float *)u, c);
   _func_0012EF70((float *)t, (float *)u);
-  func_0012F970((float *)r, s);
+  MatrixScale((float *)r, s);
   _func_0012EF70((float *)t, (float *)r);
   }
   m[12] -= pivot[0]; m[13] -= pivot[1]; m[14] -= pivot[2];

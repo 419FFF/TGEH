@@ -166,7 +166,7 @@ void _func_0012F120(S_000F4C90_Mtx *);
 void _func_0012FE20(S_000F4C90_Mtx *, float, float, float);
 void _func_0012F2E0(S_000F4C90_Mtx *, S_000F4C90_Mtx *);
 void _func_0012FCF0(S_000F4C90_Mtx *, float);
-void _func_0012F970(S_000F4C90_Mtx *, float);
+void MatrixScale(S_000F4C90_Mtx *, float);
 void _func_001307B0(float *, float *, float *, float);
 void _func_001308D0(float *, S_000F4C90_Mtx *);
 void _func_000B5860(void);
@@ -576,7 +576,7 @@ void _func_000F4C90(void)
         for (i = 0; i < 3; i++) {
             obj = objs[i];
             object_activate(obj);
-            _func_0012F970(&m4, 0.0f);
+            MatrixScale(&m4, 0.0f);
             _func_001105E0(obj->unk_0x2C, &m4, 0);
             if (_D_00324848 == 1) {
                 _func_00110000(obj->unk_0x2C);
@@ -588,7 +588,7 @@ void _func_000F4C90(void)
             _func_0009D280(obj);
             _func_0012F120(&m4);
             _func_0012FCF0(&m4, 3.1415927f);
-            _func_0012F970(&m4, _D_00324858);
+            MatrixScale(&m4, _D_00324858);
             angle = i * 6.2831853f;
             m4.pos.x = _func_00131230((angle + _D_0032484C) * (1.0f / 3.0f)) * _D_00324858 * 200.0f;
             m4.pos.y = _D_00324858 * -80.0f;
