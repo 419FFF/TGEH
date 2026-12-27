@@ -25,6 +25,8 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
 #pragma optimize("y", on)
+/* One frame of the camera/intro state machine (state in D_00318DF4): picks the next target
+   from the table at D_00318D40 and blends the camera toward it over time. */
 void _func_000D2040(void)
 {
   extern int D_00318DF4;
@@ -58,16 +60,16 @@ void _func_000D2040(void)
   void _func_0012E5F0(float *, float *, float *);
   void _func_0012F2E0(float *, float *);
   void _func_001105E0(unsigned, float *, int);
-  unsigned obj;
-  int *p;
-  int i;
-  int k;
-  bool done;
-  float vec[3];
-  __declspec(align(16)) float m50[16];
-  __declspec(align(16)) float m90[16];
-  __declspec(align(16)) float md0[16];
-  __declspec(align(16)) float m110[16];
+  unsigned target;
+  int *entry;
+  int index;
+  int slot;
+  bool found;
+  float offset[3];
+  __declspec(align(16)) float view[16];
+  __declspec(align(16)) float proj[16];
+  __declspec(align(16)) float mdl[16];
+  __declspec(align(16)) float blend[16];
   if (D_00318D1C)
   {
     _ReadWriteBarrier();
@@ -85,34 +87,34 @@ void _func_000D2040(void)
     }
       _func_000CC440();
       D_0031A9F5 = 0;
-      p = &D_00318D40;
+      entry = &D_00318D40;
       do
     {
-      if (((*p) != 0) && _func_000CC4F0(*p))
+      if (((*entry) != 0) && _func_000CC4F0(*entry))
       {
         D_0031A9F5 = 1;
       }
-      p += 5;
+      entry += 5;
     }
-    while (p != (&D_00318DF4));
+    while (entry != (&D_00318DF4));
       if ((*((short *) (((*((int *) (D_00307D08 + 0x10))) + 0x10) + (D_00313AF8 * 0x18)))) != 0)
     {
-      done = false;
-      i = 0;
-      p = &D_00318D44;
+      found = false;
+      index = 0;
+      entry = &D_00318D44;
       do
       {
-        if ((((!done) && (0 != p[-1])) && _func_000CC4F0(p[-1])) && ((*p) != (-1)))
+        if ((((!found) && (0 != entry[-1])) && _func_000CC4F0(entry[-1])) && ((*entry) != (-1)))
         {
-          _func_000CC300(i);
+          _func_000CC300(index);
           D_00318E20 = 0.25f;
           D_0031AC90 = 0;
-          done = true;
+          found = true;
         }
-        p += 5;
-        i++;
+        entry += 5;
+        index++;
       }
-      while (p != (&D_00318DF8));
+      while (entry != (&D_00318DF8));
     }
       return;
 
@@ -132,11 +134,11 @@ void _func_000D2040(void)
       do
       {
         _func_00131210((float) _func_0009A880());
-        k = _func_0013E3F4() % 9;
-        if (((&D_00318D40)[(k * 5) + 1] != (-1)) && (D_0031AC88 != (&D_00318D40)[k * 5]))
+        slot = _func_0013E3F4() % 9;
+        if (((&D_00318D40)[(slot * 5) + 1] != (-1)) && (D_0031AC88 != (&D_00318D40)[slot * 5]))
         {
-          D_0031AC88 = (&D_00318D40)[k * 5];
-          _func_000CC300(k);
+          D_0031AC88 = (&D_00318D40)[slot * 5];
+          _func_000CC300(slot);
           D_00318E20 = 0.01f;
           D_0031AC90 = 2;
           D_0031AC8C = D_0031AC8C + 1;
@@ -150,23 +152,23 @@ void _func_000D2040(void)
       return;
 
     case 1:
-      obj = D_00318DFC;
+      target = D_00318DFC;
       D_0031A954 = 0;
-      _func_00110060(obj, m50);
-      _func_00110060(*((unsigned *) (D_00318D10 + 0x2c)), md0);
-      _func_0012F310(m90, md0);
-      _func_0012F250(m110, m50, m90);
+      _func_00110060(target, view);
+      _func_00110060(*((unsigned *) (D_00318D10 + 0x2c)), proj);
+      _func_0012F310(mdl, proj);
+      _func_0012F250(blend, view, mdl);
       D_00318E04 = ((float_1_0 / ((float) D_001E4618)) / D_00318E20) + D_00318E04;
       if (D_00318E04 >= float_1_0)
     {
       D_00318E04 = 1.0f;
       D_00318DF4 = D_0031AC90;
     }
-      _func_0012E6D0(vec, D_00318E14, D_00318E08);
-      _func_0012ECA0(vec, D_00318E04);
-      _func_0012E5F0(m110 + 12, D_00318E08, vec);
-      _func_0012F2E0(m110, md0);
-      _func_001105E0(obj, m110, 1);
+      _func_0012E6D0(offset, D_00318E14, D_00318E08);
+      _func_0012ECA0(offset, D_00318E04);
+      _func_0012E5F0(blend + 12, D_00318E08, offset);
+      _func_0012F2E0(blend, proj);
+      _func_001105E0(target, blend, 1);
       return;
 
   }
