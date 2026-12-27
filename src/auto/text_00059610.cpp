@@ -1,5 +1,27 @@
 /* 6 functions from 0x00059610 to 0x0005A03A, found by Ghidra. */
 #include "common.h"
+
+/* One path segment: its kind, the three phases of a kind-0 path (arc, straight run, eased turn) and their inputs. */
+struct Path {
+    char kind;
+    char pad01[0x13];
+    float center[2];
+    float center2[2];
+    float scale;
+    float from[2];
+    float to[2];
+    float dir[2];
+    char pad40[4];
+    float arc_end;
+    float line_end;
+    char pad4c[4];
+    float axis1[2];
+    float axis2[2];
+    float axis3[2];
+    float axis4[2];
+    float sweep1;
+    float sweep2;
+};
 #include "ghidra.h"
 #include <string.h>
 
