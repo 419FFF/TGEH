@@ -13,7 +13,10 @@ struct Obj34360 { char p[0x2c]; int h2c; char q[4]; float f34; char r[0x2c]; cha
 #pragma optimize("p", off)
 #pragma optimize("y", on)
 
-static __declspec(noinline) void func_00034B80(char *query, char *state, int object)
+/* Tilts a vehicle to the surface under it: the ground normal (ground + 0x9c) against the
+   vehicle's up axis sets its pitch (state + 0x358) and roll (state + 0x35c), which ease toward
+   level; the result goes to the vehicle's transform node and to state + 0x10. */
+static __declspec(noinline) void func_00034B80(char *ground, char *state, int object)
 {
     extern float float_0_0, D_001D421C, D_001D4218, D_001D4214, D_001D420C, D_001D4208, D_001D4204;
     float func_0012EA60(float *);
@@ -33,36 +36,36 @@ static __declspec(noinline) void func_00034B80(char *query, char *state, int obj
     void MatrixStore(char *, const float *);
 
     int &obj = object;
-    float v[4];
-    __declspec(align(16)) float a[4];
-    __declspec(align(16)) float b[4];
-    __declspec(align(16)) float cr[4];
-    __declspec(align(16)) float m[16];
-    __declspec(align(16)) float m2[16];
+    float normal[4];
+    __declspec(align(16)) float up[4];
+    __declspec(align(16)) float world_up[4];
+    __declspec(align(16)) float cross[4];
+    __declspec(align(16)) float rot[16];
+    __declspec(align(16)) float roll_mtx[16];
     if ((double)float_0_0 == (double)*(float *)(state + 0x98) && (double)float_0_0 == (double)*(float *)(state + 0x9c) &&
         (double)float_0_0 == (double)*(float *)(state + 0xa0))
         return;
-    ((int *)v)[0] = *(int *)(query + 0x9c);
-    ((int *)v)[1] = *(int *)(query + 0xa0);
-    ((int *)v)[2] = *(int *)(query + 0xa4);
-    ((int *)v)[3] = *(int *)(query + 0xa8);
-    func_0012EA60(v);
-    func_00110060(*(int *)(obj + 0x2c), m);
-    a[0] = 0.0f;
-    a[1] = 0.0f;
-    a[2] = 1.0f;
-    vec3_rotate(a, m);
-    func_0012EA60(a);
-    b[0] = 0.0f;
-    b[1] = 1.0f;
-    b[2] = 0.0f;
-    vec3_cross(cr, v, b);
-    float angle = func_00131610(vec3_length(cr), func_0012E8C0(v, b));
-    if (func_00131210(angle) > D_001D421C && func_00131210(angle) < D_001D4218) {
-        double turn = v[2];
-        turn *= a[0];
-        double back = a[2];
-        back *= v[0];
+    ((int *)normal)[0] = *(int *)(ground + 0x9c);
+    ((int *)normal)[1] = *(int *)(ground + 0xa0);
+    ((int *)normal)[2] = *(int *)(ground + 0xa4);
+    ((int *)normal)[3] = *(int *)(ground + 0xa8);
+    func_0012EA60(normal);
+    func_00110060(*(int *)(obj + 0x2c), rot);
+    up[0] = 0.0f;
+    up[1] = 0.0f;
+    up[2] = 1.0f;
+    vec3_rotate(up, rot);
+    func_0012EA60(up);
+    world_up[0] = 0.0f;
+    world_up[1] = 1.0f;
+    world_up[2] = 0.0f;
+    vec3_cross(cross, normal, world_up);
+    float tilt_angle = func_00131610(vec3_length(cross), func_0012E8C0(normal, world_up));
+    if (func_00131210(tilt_angle) > D_001D421C && func_00131210(tilt_angle) < D_001D4218) {
+        double turn = normal[2];
+        turn *= up[0];
+        double back = up[2];
+        back *= normal[0];
         float side = func_00131240(turn - back);
         if ((double)float_0_0 != (double)side) {
             if (side < float_0_0)
@@ -70,22 +73,22 @@ static __declspec(noinline) void func_00034B80(char *query, char *state, int obj
             else
                 *(float *)(state + 0x35c) = *(float *)(state + 0x35c) + 0.05f;
         }
-    } else if (func_00131210(angle) < D_001D4214) {
+    } else if (func_00131210(tilt_angle) < D_001D4214) {
         *(float *)(state + 0x358) += 0.025f;
-    } else if (func_00131210(angle) > D_001D420C) {
+    } else if (func_00131210(tilt_angle) > D_001D420C) {
         *(float *)(state + 0x358) -= 0.025f;
     }
     if (*(float *)(state + 0x358) < D_001D4208)
         *(int *)(state + 0x358) = 0xbfc6d3f3;
     else if (*(float *)(state + 0x358) > D_001D4204)
         *(int *)(state + 0x358) = 0x3fc6d3f3;
-    func_0012F0F0(m);
-    func_0012F0F0(m2);
-    func_0012FCF0(m2, -*(float *)(state + 0x35c));
-    func_0012FC50(m, -*(float *)(state + 0x358));
-    func_0012F270(m, m2);
-    func_001105E0(*(int *)(obj + 0x2c), m, 0);
-    MatrixStore(state + 0x10, m);
+    func_0012F0F0(rot);
+    func_0012F0F0(roll_mtx);
+    func_0012FCF0(roll_mtx, -*(float *)(state + 0x35c));
+    func_0012FC50(rot, -*(float *)(state + 0x358));
+    func_0012F270(rot, roll_mtx);
+    func_001105E0(*(int *)(obj + 0x2c), rot, 0);
+    MatrixStore(state + 0x10, rot);
 }
 #pragma optimize("", on)
 
