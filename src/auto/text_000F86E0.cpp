@@ -113,7 +113,11 @@ void func_000F8810(int param_1)
   }
 }
 
-void _func_000F8870(int param_1)
+/* Activates a group once it is idle: rebuilds its marker (named from the level, "%s.mrk")
+   when there is more than one group, clears the six object lists of the group, and sets the
+   group's active flags. Then it collects the type 0x19 objects that pass func_00012CF0 into a
+   heap array, calls func_00013790 on each of them, and frees the array. */
+void _func_000F8870(int group)
 {
     extern int D_00324AF8;
     extern char D_001DD0D0;
@@ -132,72 +136,73 @@ void _func_000F8870(int param_1)
     int heap_free(...);
     int func_000F8810(...);
     int func_00110330(...);
-    int **puVar1;
-    int iVar2;
-    int uVar4;
-    unsigned int uVar5;
-    int *puVar6;
-    unsigned int uVar7;
-    int iVar8;
-    int local_84;
-    char local_80[128];
+    int **node;
+    int item;
+    int new_marker;
+    unsigned int hit_count;
+    int *list;
+    unsigned int k;
+    int hits;
+    int candidate;
+    int pass;
+    char name[128];
 
-    if (*(char *)(param_1 + 0x284) == 0) {
+    if (*(char *)(group + 0x284) == 0) {
         if ((unsigned int)D_00324AF8 > 1) {
-            func_0013E469(local_80, &D_001DD0D0, *(int *)(*(int *)(param_1 + 0xe0) + 0x38));
-            if (*(int *)(param_1 + 0x278) != 0) {
-                func_0011B990(*(int *)(param_1 + 0x278));
-                *(int *)(param_1 + 0x278) = 0;
+            func_0013E469(name, &D_001DD0D0, *(int *)(*(int *)(group + 0xe0) + 0x38));
+            if (*(int *)(group + 0x278) != 0) {
+                func_0011B990(*(int *)(group + 0x278));
+                *(int *)(group + 0x278) = 0;
             }
             if (D_003080AC == 0) {
-                uVar4 = func_0011BF40(local_80, 0);
+                new_marker = func_0011BF40(name, 0);
             } else {
-                uVar4 = func_0011BF40(local_80, 1);
+                new_marker = func_0011BF40(name, 1);
             }
-            *(int *)(param_1 + 0x278) = uVar4;
+            *(int *)(group + 0x278) = new_marker;
         }
-        func_000F8810(*(int *)(param_1 + 0xe0));
-        func_00110330(*(int *)(param_1 + 0xe0), 1);
-        puVar6 = (int *)(param_1 + 0x294);
-        local_84 = 6;
+        func_000F8810(*(int *)(group + 0xe0));
+        func_00110330(*(int *)(group + 0xe0), 1);
+        list = (int *)(group + 0x294);
+        pass = 6;
         do {
-            for (puVar1 = *(int ***)puVar6; puVar1 != 0; puVar1 = (int **)*puVar1) {
-                iVar8 = (int)puVar1[2];
-                if ((*(unsigned short *)(iVar8 + 0x10) & 0x40) == 0 && (*(unsigned short *)(iVar8 + 0x10) & 1) != 0) {
-                    func_0009D780(iVar8);
-                    if (*(char *)(iVar8 + 0x13) == 6) {
-                        func_0001CA30(iVar8);
-                    } else if (*(char *)(iVar8 + 0x13) == 0x18) {
-                        func_0001CB60(iVar8);
+            for (node = *(int ***)list; node != 0; node = (int **)*node) {
+                item = (int)node[2];
+                if ((*(unsigned short *)(item + 0x10) & 0x40) == 0 && (*(unsigned short *)(item + 0x10) & 1) != 0) {
+                    func_0009D780(item);
+                    if (*(char *)(item + 0x13) == 6) {
+                        func_0001CA30(item);
+                    } else if (*(char *)(item + 0x13) == 0x18) {
+                        func_0001CB60(item);
                     }
                 }
             }
-            puVar6 = puVar6 + 3;
-            local_84--;
-        } while (local_84 != 0);
-        *(char *)(param_1 + 0x284) = 1;
-        *(char *)(param_1 + 0x285) = 1;
+            list = list + 3;
+            pass--;
+        } while (pass != 0);
+        *(char *)(group + 0x284) = 1;
+        *(char *)(group + 0x285) = 1;
         func_00117100();
-        iVar8 = 0;
-        uVar7 = 0;
-        for (puVar6 = *(int **)(param_1 + 0x2d0); puVar6 != 0; puVar6 = (int *)*puVar6) {
-            iVar2 = puVar6[2];
-            if (*(char *)(iVar2 + 0x13) == 0x19 && func_00012CF0(iVar2) != 0) {
-                iVar8 = heap_realloc(iVar8, uVar7 * 4 + 4, 1, 1);
-                *(int *)(iVar8 + uVar7 * 4) = iVar2;
-                uVar7 = uVar7 + 1;
+        hits = 0;
+        hit_count = 0;
+        for (list = *(int **)(group + 0x2d0); list != 0; list = (int *)*list) {
+            candidate = list[2];
+            if (*(char *)(candidate + 0x13) == 0x19 && func_00012CF0(candidate) != 0) {
+                hits = heap_realloc(hits, hit_count * 4 + 4, 1, 1);
+                *(int *)(hits + hit_count * 4) = candidate;
+                hit_count = hit_count + 1;
             }
         }
         func_00117130();
-        uVar5 = 0;
-        if (uVar7 > 0) {
+        k = 0;
+        if (hit_count > 0) {
             do {
-                func_00013790(*(int *)(iVar8 + uVar5 * 4));
-                uVar5 = uVar5 + 1;
-            } while (uVar5 < uVar7);
+                func_00013790(*(int *)(hits + k * 4));
+                k = k + 1;
+            } while (k < hit_count);
         }
-        if (iVar8 != 0) {
-            heap_free(iVar8);
+        if (hits != 0) {
+            heap_free(hits);
         }
     }
 }
