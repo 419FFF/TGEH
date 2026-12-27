@@ -29,7 +29,7 @@ void func_00094C90(void)
 void trail_update_and_draw(void)
 {
   extern int g_player, trail_last_player, D_003080B0, D_00307D00, D_00307CFC;
-  extern int D_00307B50, D_00307B54, trail_owner, D_00307B58, trail_head;
+  extern int trail_node_a, D_00307B54, trail_owner, D_00307B58, trail_head;
   extern char D_001D7138, D_001D71F0, D_001D3BC4;
   extern char trail_used[100];
   extern Part trail_parts[100];
@@ -62,23 +62,23 @@ void trail_update_and_draw(void)
 
   if (trail_last_player != g_player) {
     if (g_player == D_003080B0) {
-      D_00307B50 = func_00115100(*(int *)(g_player + 0x98), &D_001D7138);
+      trail_node_a = func_00115100(*(int *)(g_player + 0x98), &D_001D7138);
       D_00307B54 = func_00115100(*(int *)(g_player + 0x98), &D_001D71F0);
     }
     if (g_player == D_00307D00) {
-      D_00307B50 = func_00115100(*(int *)(g_player + 0x98), &D_001D7138);
+      trail_node_a = func_00115100(*(int *)(g_player + 0x98), &D_001D7138);
       D_00307B54 = func_00115100(*(int *)(g_player + 0x98), &D_001D71F0);
     }
     if (g_player == D_00307CFC) {
-      D_00307B50 = func_00115100(*(int *)(g_player + 0x98), &D_001D7138);
+      trail_node_a = func_00115100(*(int *)(g_player + 0x98), &D_001D7138);
       D_00307B54 = func_00115100(*(int *)(g_player + 0x98), &D_001D71F0);
     }
     trail_owner = func_00110300(*(int *)(g_player + 0x2c), &D_001D3BC4, 0);
   }
   trail_last_player = g_player;
-  if (D_00307B50 == -1 || D_00307B54 == -1)
+  if (trail_node_a == -1 || D_00307B54 == -1)
     return;
-  func_00115170(*(int *)(g_player + 0x98), D_00307B50, mm[0]);
+  func_00115170(*(int *)(g_player + 0x98), trail_node_a, mm[0]);
   func_00115170(*(int *)(g_player + 0x98), D_00307B54, mm[1]);
   func_00110060(*(int *)(g_player + 0x2c), m3);
   func_0012F2E0(mm[0], m3);
