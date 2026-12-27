@@ -37,7 +37,7 @@ struct Grid_658A0 {
 static int keyframe_state;
 static float keyframe_hold_timer;
 static float keyframe_time;
-static int D_002F7714;
+static int keyframe_flag;
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -49,9 +49,9 @@ void func_00065420(void)
   void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
   void func_00120750(int, int);
   void func_001206B0(void);
-  extern int D_002F7714, keyframe_state, D_002F7718;
+  extern int keyframe_flag, keyframe_state, D_002F7718;
 
-  if ((D_002F7714 != 0) && (keyframe_state != 3)) {
+  if ((keyframe_flag != 0) && (keyframe_state != 3)) {
     float b[2] = {0.0f, 0.0f};
     float a[2] = {1.0f, 1.0f};
     int s[21];
@@ -96,13 +96,13 @@ void func_00065420(void)
 }
 void func_00065550(void)
 {
-    extern int D_002F7714;
+    extern int keyframe_flag;
     extern int *D_002F7720;
     extern int D_002F7730;
     void keyframe_path_update(void);
     void func_00110000(int);
 
-    D_002F7714 = 1;
+    keyframe_flag = 1;
     keyframe_state = 3;
     keyframe_hold_timer = 1.0f;
     keyframe_path_update();

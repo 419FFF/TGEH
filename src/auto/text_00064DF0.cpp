@@ -33,11 +33,11 @@ void _func_00064DF0(void)
   extern float keyframe_time;
   extern int keyframe_state;
   extern int D_002F7718;
-  extern int D_002F7714, D_002F771C;
+  extern int keyframe_flag, D_002F771C;
   extern char D_001D5580;
   extern int _func_001229B0(...);
   extern int _func_00063F30(...);
-  D_002F7714 = 0;
+  keyframe_flag = 0;
   D_002F771C = 0;
   D_002F7700 = D_001E3B54;
   D_002F7724 = D_001E3B48;
@@ -78,7 +78,7 @@ void func_00064EB0(int param_1)
 
 bool func_00064F30(void)
 {
-  extern undefined4 D_002F7714;
-  return D_002F7714 == 0;
+  extern undefined4 keyframe_flag;
+  return keyframe_flag == 0;
 }
 

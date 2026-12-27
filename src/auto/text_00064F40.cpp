@@ -37,7 +37,7 @@ struct Grid_658A0 {
 static int keyframe_state;
 static float keyframe_hold_timer;
 static float keyframe_time;
-static int D_002F7714;
+static int keyframe_flag;
 
 void keyframe_path_update(void)
 {
@@ -156,7 +156,7 @@ void keyframe_path_update(void)
     keyframe_time = 0.0f;
     break;
   case 2:
-    D_002F7714 = 0;
+    keyframe_flag = 0;
     keyframe_time = 0.0f;
     func_001105E0(*(int *)(D_002F7720 + 0x2c), D_002F76B0, 0);
     func_00110000(*(int *)(D_002F7720 + 0x2c));
