@@ -34,7 +34,7 @@ void func_00060F70(void)
   void func_001100A0(int, Pos60 **);
   unsigned char func_00060B60(Point60 *, Point60 *, Point60 *);
   extern int D_00313B60;
-  extern Point60 D_002EEFD8;
+  extern Point60 camera_last_hit;
   extern unsigned char camera_ground_dirty, D_002EEFD0, camera_ground_hit;
   extern float camera_ground_dist;
   Pos60 *camera;
@@ -53,8 +53,8 @@ void func_00060F70(void)
       camera_ground_dist = 10000.0f;
     }
     camera_ground_dirty = 0;
-  } else if (func_00060B60(&D_002EEFD8, (Point60 *)&camera[4], 0)) {
-    if (D_002EEFD8.y > camera[4].y)
+  } else if (func_00060B60(&camera_last_hit, (Point60 *)&camera[4], 0)) {
+    if (camera_last_hit.y > camera[4].y)
       camera_ground_hit = 1;
     else
       camera_ground_hit = 0;
@@ -97,7 +97,7 @@ void func_00061130(void)
   extern int D_002EF028;
   extern int D_00313B60;
   extern int D_002EEFF0;
-  extern int D_002EEFD8;
+  extern int camera_last_hit;
   extern int D_002EEFDC;
   extern int D_002EEFE0;
   extern int D_002EEFE4;
@@ -129,7 +129,7 @@ void func_00061130(void)
     func_00060ED0();
   }
   func_001100A0(D_00313B60, &obj_mtx);
-  D_002EEFD8 = *((int *) (obj_mtx + 0x30));
+  camera_last_hit = *((int *) (obj_mtx + 0x30));
   D_002EEFDC = *((int *) (obj_mtx + 0x34));
   D_002EEFE0 = *((int *) (obj_mtx + 0x38));
   D_002EEFE4 = *((int *) (obj_mtx + 0x3c));
