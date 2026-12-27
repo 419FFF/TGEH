@@ -160,6 +160,9 @@ void _func_000455A0(int param_1)
   p[13] = func_00103210(name);
 }
 
+// Runs one step of a path-following mover (a moving platform). States: 0 = start, snap to the
+// first path point and play the start sound; 1 = move along the path by time / length; 2 = play
+// the end sound; 3 = wait `delay` seconds (unless paused or delay is -1), then back to 0.
 void func_00045790(int param_1)
 {
   struct Vec { int x, y, z; };
@@ -176,68 +179,68 @@ void func_00045790(int param_1)
   void func_0012ECA0(Vec *, float);
   void func_0012E590(Vec *, int);
   extern float D_001E461C;
-  S *s;
+  S *mover;
   int h;
   unsigned int u;
   float t;
   Vec v;
   __declspec(align(16)) float m[16];
 
-  s = *(S **)(param_1 + 0x110);
+  mover = *(S **)(param_1 + 0x110);
   func_00110060(*(int *)(param_1 + 0x2c), m);
-  switch (s->state) {
+  switch (mover->state) {
   case 0:
     h = **(int **)(*(int *)(param_1 + 0x2c) + 0x2c);
     if (h != 0) {
       func_00110420(h, *(int *)(param_1 + 0x2c));
     }
-    func_00110480(s->anim, *(int *)(param_1 + 0x2c), 8);
-    *(Vec *)&m[12] = *(Vec *)s->path[1];
+    func_00110480(mover->anim, *(int *)(param_1 + 0x2c), 8);
+    *(Vec *)&m[12] = *(Vec *)mover->path[1];
     func_001105E0(*(int *)(param_1 + 0x2c), m, 0);
     func_00110000(*(int *)(param_1 + 0x2c));
-    s->state = 1;
-    s->time = 0;
-    if (s->startSound[0] != 0) {
+    mover->state = 1;
+    mover->time = 0;
+    if (mover->startSound[0] != 0) {
       u = func_00131310() & 1;
-      while (s->startSound[u] == 0) {
+      while (mover->startSound[u] == 0) {
         u = (u - 1) & 1;
       }
-      func_00103990(s->startSound[u], 0);
+      func_00103990(mover->startSound[u], 0);
       return;
     }
     break;
   case 1:
-    s->time += D_001E461C * s->speed;
-    t = s->time / s->length;
+    mover->time += D_001E461C * mover->speed;
+    t = mover->time / mover->length;
     extern float float_1_0;
     if (t > float_1_0) {
       t = 1.0f;
-      s->state = 2;
+      mover->state = 2;
     }
-    func_0012E6D0(&v, s->path[1] + 0x10, s->path[1]);
+    func_0012E6D0(&v, mover->path[1] + 0x10, mover->path[1]);
     func_0012ECA0(&v, t);
-    func_0012E590(&v, s->path[1]);
+    func_0012E590(&v, mover->path[1]);
     *(Vec *)&m[12] = v;
     func_001105E0(*(int *)(param_1 + 0x2c), m, 1);
     return;
   case 2:
-    s->wait = 0;
-    s->waitEnd = s->delay;
-    s->state = 3;
-    if (s->endSound[0] != 0) {
+    mover->wait = 0;
+    mover->waitEnd = mover->delay;
+    mover->state = 3;
+    if (mover->endSound[0] != 0) {
       u = func_00131310() & 1;
-      while (s->endSound[u] == 0) {
+      while (mover->endSound[u] == 0) {
         u = (u - 1) & 1;
       }
-      func_00103990(s->endSound[u], 0);
+      func_00103990(mover->endSound[u], 0);
       return;
     }
     break;
   case 3:
-    if (*(int *)&s->delay != 0xbf800000 && !s->paused) {
-      s->wait += D_001E461C;
-      if (s->wait > s->waitEnd) {
-        s->state = 0;
+    if (*(int *)&mover->delay != 0xbf800000 && !mover->paused) {
+      mover->wait += D_001E461C;
+      if (mover->wait > mover->waitEnd) {
+        mover->state = 0;
       }
     }
   }
