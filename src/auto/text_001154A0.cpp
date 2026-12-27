@@ -473,65 +473,69 @@ struct AnimEntry_00326194 {
     int unk_0x04[5];
 };
 
-float _func_001161D0(int timer, int delta)
+// Returns the current position of an animation playback, advanced by dt and
+// wrapped or clamped over its frame range according to its play mode
+// (0 = held at start, 1 = clamp, 2 = loop, 3 = ping-pong, 4 = reverse clamp,
+// 5 = reverse loop).
+float _func_001161D0(int handle, int dt)
 {
     extern float g_time;
     extern unsigned char D_00326194;
     extern int D_0000FFFF;
     int func_001313C0(float);
-    AnimPlay_001161D0 *p = (AnimPlay_001161D0 *)timer;
-    float t;
+    AnimPlay_001161D0 *play = (AnimPlay_001161D0 *)handle;
+    float pos;
     float range;
     unsigned int end;
 
-    if (p->mode == 0)
-        return p->startTime;
+    if (play->mode == 0)
+        return play->startTime;
 
-    t = ((p->time > 0.0f ? p->time : g_time) - p->startTime) * p->speed + delta;
-    end = p->end;
+    pos = ((play->time > 0.0f ? play->time : g_time) - play->startTime) * play->speed + dt;
+    end = play->end;
     if (end == (unsigned int)&D_0000FFFF) {
-        if (((AnimEntry_00326194 *)&D_00326194)[*p->anim].getEnd)
-            end = ((AnimEntry_00326194 *)&D_00326194)[*p->anim].getEnd(p);
+        if (((AnimEntry_00326194 *)&D_00326194)[*play->anim].getEnd)
+            end = ((AnimEntry_00326194 *)&D_00326194)[*play->anim].getEnd(play);
         else
             end = (unsigned int)&D_0000FFFF;
     }
-    range = (float)(end - p->start);
-    if (p->mode == 2 || p->mode == 5)
+    range = (float)(end - play->start);
+    if (play->mode == 2 || play->mode == 5)
         range += 1.0f;
 
     if (range > 0.0f) {
-        switch (p->mode) {
+        switch (play->mode) {
         case 1:
-            if (t < 0.0f)
-                t = 0.0f;
-            if (t > range)
-                t = range;
+            if (pos < 0.0f)
+                pos = 0.0f;
+            if (pos > range)
+                pos = range;
             break;
         case 2:
-            t = t - func_001313C0(t / range) * range;
+            pos = pos - func_001313C0(pos / range) * range;
             break;
         case 3: {
             float twice = range + range;
-            t = t - func_001313C0(t / twice) * twice;
-            if (t > range)
-                t = twice - t;
+            pos = pos - func_001313C0(pos / twice) * twice;
+            if (pos > range)
+                pos = twice - pos;
             break;
         }
         case 4:
-            t = range - t;
-            if (t < 0.0f)
-                t = 0.0f;
-            if (t > range)
-                t = range;
+            pos = range - pos;
+            if (pos < 0.0f)
+                pos = 0.0f;
+            if (pos > range)
+                pos = range;
             break;
         case 5:
-            t = range - (t - func_001313C0(t / range) * range);
+            pos = range - (pos - func_001313C0(pos / range) * range);
             break;
         }
     } else {
-        t = 0.0f;
+        pos = 0.0f;
     }
-    return t + p->start;
+    return pos + play->start;
 }
 
 extern unsigned char _D_00326194;
