@@ -101,7 +101,10 @@ void func_00045550(undefined4 param_1, undefined4 *param_2)
   return;
 }
 
-void _func_000455A0(int param_1)
+// Sets up the camera link record for the owner: copies its spec, aims a frame from the
+// link's first point along its direction, places the owner's camera node on that frame,
+// and looks up the four per-link node names (D_001D4D9C, D_001D4D88, D_001D4D78, D_001D4D64).
+void _func_000455A0(int owner)
 {
   int func_00116A90(...);
   int vec3_sub(...);
@@ -117,47 +120,47 @@ void _func_000455A0(int param_1)
   struct Vec3 { float x, y, z; };
   struct __declspec(align(16)) Mtx { float m[16]; };
   struct Params { int node, a, b; };
-  Params *params;
-  int *p;
-  Vec3 *start;
+  Params *spec;
+  int *link;
+  Vec3 *origin;
   Vec3 dir;
   Vec3 up;
-  Mtx mtx;
-  char name[64];
+  Mtx frame;
+  char path[64];
 
-  p = (int *)func_00116A90(0x38, 1, 1);
-  params = (Params *)(param_1 + 0x130);
-  *(int **)(param_1 + 0x110) = p;
-  *(Params *)p = *params;
-  vec3_sub(&dir, *(int *)(*p + 4) + 0x10, *(int *)(*p + 4));
+  link = (int *)func_00116A90(0x38, 1, 1);
+  spec = (Params *)(owner + 0x130);
+  *(int **)(owner + 0x110) = link;
+  *(Params *)link = *spec;
+  vec3_sub(&dir, *(int *)(*link + 4) + 0x10, *(int *)(*link + 4));
   func_0012EA60(&dir);
   up.x = 0.0f;
   up.y = 1.0f;
   up.z = 0.0f;
-  func_0012F120(&mtx);
-  *(Vec3 *)&mtx.m[8] = dir;
-  vec3_cross(&mtx.m[0], &up, &dir);
-  func_0012EA60(&mtx.m[0]);
-  vec3_cross(&mtx.m[4], &mtx.m[8], &mtx.m[0]);
-  func_0012EA60(&mtx.m[4]);
-  vec3_cross(&mtx.m[0], &mtx.m[4], &mtx.m[8]);
-  func_0012EA60(&mtx.m[0]);
-  start = *(Vec3 **)(*p + 4);
-  *(Vec3 *)&mtx.m[12] = *start;
-  func_001105E0(*(int *)(param_1 + 0x2c), &mtx, 0);
-  func_00110000(*(int *)(param_1 + 0x2c));
-  p[7] = **(int **)(*(int *)(param_1 + 0x2c) + 0x2c);
-  p[3] = 0;
-  *(float *)(p + 9) = func_0012E7B0(*(int *)(*p + 4), *(int *)(*p + 4) + 0x10);
-  *(char *)(p + 6) = 0;
-  func_0013E469(name, &D_001D4D9C, *(int *)(param_1 + 0xc));
-  p[10] = func_00103210(name);
-  func_0013E469(name, &D_001D4D88, *(int *)(param_1 + 0xc));
-  p[12] = func_00103210(name);
-  func_0013E469(name, &D_001D4D78, *(int *)(param_1 + 0xc));
-  p[11] = func_00103210(name);
-  func_0013E469(name, &D_001D4D64, *(int *)(param_1 + 0xc));
-  p[13] = func_00103210(name);
+  func_0012F120(&frame);
+  *(Vec3 *)&frame.m[8] = dir;
+  vec3_cross(&frame.m[0], &up, &dir);
+  func_0012EA60(&frame.m[0]);
+  vec3_cross(&frame.m[4], &frame.m[8], &frame.m[0]);
+  func_0012EA60(&frame.m[4]);
+  vec3_cross(&frame.m[0], &frame.m[4], &frame.m[8]);
+  func_0012EA60(&frame.m[0]);
+  origin = *(Vec3 **)(*link + 4);
+  *(Vec3 *)&frame.m[12] = *origin;
+  func_001105E0(*(int *)(owner + 0x2c), &frame, 0);
+  func_00110000(*(int *)(owner + 0x2c));
+  link[7] = **(int **)(*(int *)(owner + 0x2c) + 0x2c);
+  link[3] = 0;
+  *(float *)(link + 9) = func_0012E7B0(*(int *)(*link + 4), *(int *)(*link + 4) + 0x10);
+  *(char *)(link + 6) = 0;
+  func_0013E469(path, &D_001D4D9C, *(int *)(owner + 0xc));
+  link[10] = func_00103210(path);
+  func_0013E469(path, &D_001D4D88, *(int *)(owner + 0xc));
+  link[12] = func_00103210(path);
+  func_0013E469(path, &D_001D4D78, *(int *)(owner + 0xc));
+  link[11] = func_00103210(path);
+  func_0013E469(path, &D_001D4D64, *(int *)(owner + 0xc));
+  link[13] = func_00103210(path);
 }
 
 // Runs one step of a path-following mover (a moving platform). States: 0 = start, snap to the
