@@ -9,7 +9,10 @@ extern "C" void *memset(void *, int, unsigned int);
 struct Vec3_23CF0 { float x, y, z; };
 
 #pragma optimize("y", on)
-void func_00023CF0(int param_1)
+// Sets up a track-path object for the object at self: loads the spline path named after the
+// object's model (base + "Path" + its last character), the four numbered spline sections,
+// and its start position and orientation, then runs the object's start helpers.
+void _func_00023CF0(int self)
 {
   int func_00116A90(...);
   int func_0009CBF0(...);
@@ -27,7 +30,7 @@ void func_00023CF0(int param_1)
   int func_00131990(...);
   extern int D_00308158;
   extern char D_001D3538[];
-  int *obj;
+  int *path;
   int i;
   char last[4];
   struct __declspec(align(16)) Vec4 { float x, y, z; };
@@ -37,40 +40,40 @@ void func_00023CF0(int param_1)
   Vec4 pos;
   Matrix mat;
   char base[104];
-  char path[104];
+  char path_name[104];
   char tmp[104];
 
-  obj = (int *)func_00116A90(0x54, 1, 1);
-  *(int **)(param_1 + 0x110) = obj;
-  obj[0] = 0;
-  strcpy(base, *(char **)(param_1 + 0xc));
+  path = (int *)func_00116A90(0x54, 1, 1);
+  *(int **)(self + 0x110) = path;
+  path[0] = 0;
+  strcpy(base, *(char **)(self + 0xc));
   int len = strlen(base);
   last[0] = base[len - 1];
   base[len - 1] = 0;
   last[1] = 0;
-  strcpy(path, base);
-  strcat(path, "Path");
-  strcat(path, last);
-  obj[1] = func_0009CBF0(D_00308158, path) + 4;
+  strcpy(path_name, base);
+  strcat(path_name, "Path");
+  strcat(path_name, last);
+  path[1] = func_0009CBF0(D_00308158, path_name) + 4;
   for (i = 0; i != 4; i++) {
-    obj[i + 2] = 0;
+    path[i + 2] = 0;
     func_0013E469(tmp, D_001D3538, base, last, i + 1);
-    obj[i + 2] = func_0009CBE0(tmp);
+    path[i + 2] = func_0009CBE0(tmp);
   }
-  obj[6] = **(int **)(*(int *)(param_1 + 0x2c) + 0x2c);
-  spline_eval(obj[1], 0, &pos, &vec);
+  path[6] = **(int **)(*(int *)(self + 0x2c) + 0x2c);
+  spline_eval(path[1], 0, &pos, &vec);
   vec.y = 0;
   func_0012EA60(&vec);
   func_0012F120(&mat);
   func_0006B640(&mat, &vec);
   *(Vec3 *)mat.m[3] = *(Vec3 *)&pos;
-  func_001105E0(*(int *)(param_1 + 0x2c), &mat, 1);
-  func_00110000(*(int *)(param_1 + 0x2c));
-  *(char *)(obj + 0x14) = 0;
-  obj[0xb] = *func_0009C7A0(param_1, "SpeedRun", 0);
-  obj[0xc] = 0;
-  func_00045A60(param_1);
-  obj[7] = func_000A1BB0(param_1, "turn180");
+  func_001105E0(*(int *)(self + 0x2c), &mat, 1);
+  func_00110000(*(int *)(self + 0x2c));
+  *(char *)(path + 0x14) = 0;
+  path[0xb] = *func_0009C7A0(self, "SpeedRun", 0);
+  path[0xc] = 0;
+  func_00045A60(self);
+  path[7] = func_000A1BB0(self, "turn180");
   func_00131990("");
 }
 extern "C" void _ReadWriteBarrier();
