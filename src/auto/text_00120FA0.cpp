@@ -10,7 +10,7 @@ struct Pair120F40 { int x; };
 extern int D_001E7D2C;
 static unsigned char *D_0032B6F4;
 static float D_0032B6EC;
-extern char D_0032B700;
+extern char text_uppercase;
 extern char text_wrap_enabled;
 extern int text_wrap_width;
 int func_0013FF19(...);
@@ -37,7 +37,7 @@ char *text_wrap_line(char *s, char *out, float *width)
         if (c == 1) {
             ch = (unsigned char)(s[i + 2] - 0x30) & 0x7f;
             ch += (unsigned char)(s[i + 1] - 0x30) << 7;
-        } else if (D_0032B700) {
+        } else if (text_uppercase) {
             c = func_0013FF19(c);
             ch = c;
         }
@@ -97,7 +97,7 @@ struct Font {
 
 /* Draws a string of text with the current font, one glyph quad per character,
    then leaves the pen position where it started. Byte 1 introduces a two-byte
-   character code; with D_0032B700 set, lowercase letters are drawn as
+   character code; with text_uppercase set, lowercase letters are drawn as
    uppercase. The pen is moved left as it goes, so the string is drawn from
    its end back to its start. */
 void func_00121140(unsigned char *text)
@@ -126,7 +126,7 @@ void func_00121140(unsigned char *text)
       hi -= 0x30;
       lo -= 0x30;
       code = (hi << 7) + (lo & 0x7f);
-    } else if (D_0032B700 && code > 0x60 && code < 0x7b) {
+    } else if (text_uppercase && code > 0x60 && code < 0x7b) {
       code -= 0x20;
     }
     advance = _D_0032B6F4->glyphs[code].width;
@@ -144,10 +144,10 @@ void func_00121140(unsigned char *text)
     if (cursor - 3 >= text && cursor[-3] == 1) {
       unsigned char hi = cursor[-2];
       unsigned int lo;
-      if (D_0032B700) { lo = cursor[-1]; hi -= 0x30; lo = (unsigned char)(lo - 0x30) & 0x7f; lo += hi << 7; glyph = lo; cursor -= 3; } else { lo = cursor[-1]; hi -= 0x30; lo = (unsigned char)(lo - 0x30) & 0x7f; lo += hi << 7; glyph = lo; cursor -= 3; }
+      if (text_uppercase) { lo = cursor[-1]; hi -= 0x30; lo = (unsigned char)(lo - 0x30) & 0x7f; lo += hi << 7; glyph = lo; cursor -= 3; } else { lo = cursor[-1]; hi -= 0x30; lo = (unsigned char)(lo - 0x30) & 0x7f; lo += hi << 7; glyph = lo; cursor -= 3; }
     } else {
       glyph = *(--cursor);
-      if (D_0032B700 && glyph > 0x60 && glyph < 0x7b) {
+      if (text_uppercase && glyph > 0x60 && glyph < 0x7b) {
         glyph -= 0x20;
       }
     }

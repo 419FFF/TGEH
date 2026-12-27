@@ -6,7 +6,7 @@ struct Pair120F40 { int x; };
 
 extern int D_001E7D2C;
 extern unsigned char *D_0032B6F4;
-extern char D_0032B700;
+extern char text_uppercase;
 extern char text_wrap_enabled;
 extern int text_wrap_width;
 int func_0013FF19(...);
@@ -44,11 +44,11 @@ void func_00120EA0(int a0, int a1, char a2, char a3) {
     extern int D_0032B6F8;
     extern int D_0032B6FC;
     extern char text_wrap_enabled;
-    extern char D_0032B700;
+    extern char text_uppercase;
     D_0032B6F8 = a0;
     D_0032B6FC = a1;
     text_wrap_enabled = a2;
-    D_0032B700 = a3;
+    text_uppercase = a3;
 }
 
 void _func_00120ED0(int a0,int a1) {
