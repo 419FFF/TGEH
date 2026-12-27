@@ -551,6 +551,8 @@ extern int D_00312CB0[];
 #define D_00312CB0 (*(undefined4 *)&D_00312CB0)
 /* 13 functions from 0x000A7270 to 0x000A81DF, found by Ghidra. */
 
+// Runs one frame of the menu state machine: reads the pad, moves between menu states
+// (D_00312C40 is the current state, D_00312C44 the requested one) and draws the menu.
 void menu_frame_update(void)
 {
  extern int D_00312C40, D_00313A64, D_00313A80, D_00313A6C, D_00313A94, D_00313B6C, D_00313A9C;
