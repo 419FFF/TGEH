@@ -161,7 +161,7 @@ void func_00096090(void)
   int func_00117100(...);
   int func_00116A90(...);
   int func_00117130(...);
-  int func_00124BF0(...);
+  int rnode_radix_sort(...);
   int heap_free(...);
   unsigned int g;
   unsigned int i;
@@ -185,7 +185,7 @@ void func_00096090(void)
         nodes[i].value = ((Mesh *)D_00307C0C)->parts[g].indices[s][i];
       }
       nodes[i - 1].next = 0;
-      SortNode *sorted = (SortNode *)func_00124BF0(nodes);
+      SortNode *sorted = (SortNode *)rnode_radix_sort(nodes);
       SortNode *node = sorted;
       int unique = 0;
       for (i = 0; i < ((Mesh *)D_00307C0C)->parts[g].count[s] && node; i++) {

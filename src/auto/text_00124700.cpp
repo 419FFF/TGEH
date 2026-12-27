@@ -117,7 +117,7 @@ void func_00124BE0(int param_1, float param_2)
   *(unsigned char *)(param_1 + 0x12) = 1;
 }
 
-RNode *func_00124BF0(RNode *list)
+RNode *rnode_radix_sort(RNode *list)
 {
   RNode *b[256];
   RNode *a[256];

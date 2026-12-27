@@ -218,7 +218,7 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
     extern float D_001E89A8[][2];
     int func_0012F250(...);
     int func_00116A90(...);
-    int func_00124BF0(...);
+    int rnode_radix_sort(...);
     extern void _func_0013C050(void);
     extern void update_pad_matrices(unsigned int, char **);
     extern void __stdcall _func_0014DD40(int);
@@ -270,7 +270,7 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
         }
         if (cnt == 0) return;
         *(int *)(self[1] + cnt * 12 - 8) = 0;
-        node = (int *)func_00124BF0(self[1]);
+        node = (int *)rnode_radix_sort(self[1]);
         n = cnt;
     }
     nolock = flags & 4;

@@ -562283,6 +562283,7 @@
   "func_0011F890": "light_create",
   "func_00121FC0": "collide_segment_tree",
   "func_001229B0": "camera_create",
+  "func_00124BF0": "rnode_radix_sort",
   "func_00126330": "load_key_value_file",
   "func_001280C0": "texture_build_mipmaps",
   "func_0012B1A0": "elf_hash",

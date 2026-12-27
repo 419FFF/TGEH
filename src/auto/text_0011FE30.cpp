@@ -269,14 +269,14 @@ void func_001206B0(void)
     extern char *D_00329338;
     extern char D_00325314[];
     int func_000688D0(...);
-    char *func_00124BF0(...);
+    char *rnode_radix_sort(...);
     char *p;
     int saved;
     func_000688D0();
     if (D_003292E0 != 0) {
         saved = D_00329330;
         *(int *)(D_00329338 + D_003292E0 * 0x60 - 0x5c) = 0;
-        for (p = func_00124BF0(D_00329338); p != 0; p = *(char **)(p + 4)) {
+        for (p = rnode_radix_sort(D_00329338); p != 0; p = *(char **)(p + 4)) {
             char *o = *(char **)(p + 8);
             if (*(int *)(D_00325314 + *(unsigned char *)(o + 0x22) * 0x1c) != 0) {
                 D_00329330 = *(int *)(p + 0x50);
