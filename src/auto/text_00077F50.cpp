@@ -3,6 +3,9 @@
 #include "ghidra.h"
 
 #pragma optimize("y", on)
+// Sets up the stage's HUD and objects: resets the globals, loads the stage's
+// sounds and animations, initializes the eight HUD slots (each with a sprite
+// and an optional callback), and places the stage's three attached objects.
 void func_00077F50(void)
 {
   struct Slot { float x, y, f8, z; int i10, i14, f18, i1c, i20; };
