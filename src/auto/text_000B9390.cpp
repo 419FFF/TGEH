@@ -13,7 +13,7 @@ extern int D_002EEAB0;
 extern int D_002EEAB4;
 extern void func_000B7480(void);
 extern void slide_menu_update(void);
-extern void func_000B9390(void);
+extern void lid_update(void);
 extern void func_000B8080(void);
 extern void totem_update_steam(void);
 extern void func_000B8570(void);
@@ -97,7 +97,7 @@ extern void func_000B54A0(int);
 extern void func_000B54B0(int);
 extern void func_000687C0(char *);
 
-void func_000B9390(void)
+void lid_update(void)
 {
   struct LidVec { float x, y, z; };
   struct Lid { int unk0; int model; char pad[0x88]; float angle; float unk94; float unk98; float speed; int state; };
@@ -428,7 +428,7 @@ void func_000B9690(void)
 void func_000B9E10(void) {
  int *p=(int*)D_00314240;
  func_000B7480();
- if(D_003142E4!=0 && D_003142E4!=3 && D_003142E4!=6) { slide_menu_update(); func_000B9390(); func_000B8080(); totem_update_steam(); func_000B8570(); }
+ if(D_003142E4!=0 && D_003142E4!=3 && D_003142E4!=6) { slide_menu_update(); lid_update(); func_000B8080(); totem_update_steam(); func_000B8570(); }
  func_000B75C0(); func_000B7680();
  int *q=(int*)D_00314240;
  if(func_000D5120() && !D_003142FC) D_003142FC=1;
@@ -547,7 +547,7 @@ extern int D_002EEAB0;
 extern int D_002EEAB4;
 extern void func_000B7480(void);
 extern void slide_menu_update(void);
-extern void func_000B9390(void);
+extern void lid_update(void);
 extern void func_000B8080(void);
 extern void totem_update_steam(void);
 extern void func_000B8570(void);
