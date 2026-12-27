@@ -452,13 +452,13 @@ unsigned char func_00115060(int param_1, int param_2)
 {
   int func_0011BDD0(int,int);
   int func_001144B0(...);
-  int func_00136B80(...);
+  int skin_blend_matrices(...);
   int buf[17];
   int obj = func_0011BDD0(*(int *)(param_1 + 0x1c), 0);
   if (obj) {
     func_001144B0(param_1, obj, buf);
     --*(short *)(*(int *)(param_1 + 0x1c) + 0x2a);
-    func_00136B80(*(int *)(param_2 + 0xf4), buf, *(int *)(obj + 4), buf + 8, buf[16]);
+    skin_blend_matrices(*(int *)(param_2 + 0xf4), buf, *(int *)(obj + 4), buf + 8, buf[16]);
     for (int *n = *(int **)(param_1 + 0x30); n; n = (int *)*n) {
       int *cb = (int *)n[2];
       if (!*(char *)(cb + 5))

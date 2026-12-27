@@ -244,7 +244,7 @@ int func_00136B70(void) {
     return (int)&D_00332340;
 }
 
-void func_00136B80(float *out, float **mats, unsigned int count, float *weights, unsigned int nw)
+void skin_blend_matrices(float *out, float **mats, unsigned int count, float *weights, unsigned int nw)
 {
   void func_0012F120(float *);
   unsigned int i;

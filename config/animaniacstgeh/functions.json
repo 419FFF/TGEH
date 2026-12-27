@@ -562237,6 +562237,7 @@
   "func_00135280": "texture_load_desc",
   "func_00135BA0": "render_state_reset",
   "func_00136510": "camera_set_viewport",
+  "func_00136B80": "skin_blend_matrices",
   "func_00137870": "pack_argb",
   "func_0013E3F4": "_ftol2",
   "func_0013E4F0": "__chkstk",
