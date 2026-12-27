@@ -121,7 +121,7 @@ static inline void slide_menu_start(void)
 
 /* Runs the slide menu's three figures each frame: the state machine that
    raises, sets and lowers each slot, and the row and camera follow-up. */
-void func_000B8D50(void)
+void slide_menu_update(void)
 {
   SlideMenu *menu = (SlideMenu *)D_00314240;
   bool all_done = true;

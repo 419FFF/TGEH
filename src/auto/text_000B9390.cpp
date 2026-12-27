@@ -12,7 +12,7 @@ extern int D_00325144;
 extern int D_002EEAB0;
 extern int D_002EEAB4;
 extern void func_000B7480(void);
-extern void func_000B8D50(void);
+extern void slide_menu_update(void);
 extern void func_000B9390(void);
 extern void func_000B8080(void);
 extern void func_000B81B0(void);
@@ -428,7 +428,7 @@ void func_000B9690(void)
 void func_000B9E10(void) {
  int *p=(int*)D_00314240;
  func_000B7480();
- if(D_003142E4!=0 && D_003142E4!=3 && D_003142E4!=6) { func_000B8D50(); func_000B9390(); func_000B8080(); func_000B81B0(); func_000B8570(); }
+ if(D_003142E4!=0 && D_003142E4!=3 && D_003142E4!=6) { slide_menu_update(); func_000B9390(); func_000B8080(); func_000B81B0(); func_000B8570(); }
  func_000B75C0(); func_000B7680();
  int *q=(int*)D_00314240;
  if(func_000D5120() && !D_003142FC) D_003142FC=1;
@@ -546,7 +546,7 @@ extern int D_00325144;
 extern int D_002EEAB0;
 extern int D_002EEAB4;
 extern void func_000B7480(void);
-extern void func_000B8D50(void);
+extern void slide_menu_update(void);
 extern void func_000B9390(void);
 extern void func_000B8080(void);
 extern void func_000B81B0(void);

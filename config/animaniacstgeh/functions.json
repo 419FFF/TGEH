@@ -562100,6 +562100,7 @@
   "D_0031FCEC": "g_waterMeshVisible",
   "D_0031FD68": "g_waterMeshes",
   "D_0031FDB4": "g_waterPipeSounds",
+  "D_003252D4": "_tls_index",
   "func_00047960": "enemy_sense_player",
   "func_0004D210": "chase_enemy_can_reach_player",
   "func_0004D320": "chase_enemy_update",
@@ -562112,6 +562113,7 @@
   "func_000AD2F0": "prompt_draw_text",
   "func_000AD760": "exit_prompt_draw",
   "func_000AFD10": "get_localized_string",
+  "func_000B8D50": "slide_menu_update",
   "func_000D5170": "part_update_transform",
   "func_000DBE00": "squisher_grinder_update",
   "func_000DED90": "water_puzzle_init",
@@ -562132,7 +562134,6 @@
   "func_0012F610": "vec3_rotate",
   "func_0013E3F4": "_ftol2",
   "func_0013E4F0": "__chkstk",
-  "func_001480BA": "RtlUnwind",
-  "D_003252D4": "_tls_index"
+  "func_001480BA": "RtlUnwind"
  }
 }
