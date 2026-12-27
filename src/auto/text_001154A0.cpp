@@ -194,7 +194,11 @@ static int D_0032678A;
 static int D_0032678B;
 unsigned int _func_00115AD0(int *p){extern int _func_0011BDD0(...);extern unsigned int D_0000FFFF;unsigned int r=(unsigned int)&D_0000FFFF;int x=_func_0011BDD0(*(int*)((char*)p+0x30),0);if(x){r=*(unsigned short*)((char*)x+2);r--;(*(unsigned short*)((char*)*(int*)((char*)p+0x30)+0x2a))--;}return r;}
 
-void func_00115B10(unsigned int param_1)
+/* Reference-counted setup of the object-tracking system: the first call registers
+   its callback tables and the event handlers, and allocates pool_count nodes of
+   0x38 bytes (each with a 0xc00-byte buffer slice) on the free list. Every call
+   bumps the reference count. */
+void func_00115B10(unsigned int pool_count)
 {
   int func_00113EA0(...);
   extern int D_00326184, D_00326158, D_0032616C, D_00326174, D_00326154, D_0032615C;
@@ -210,7 +214,7 @@ void func_00115B10(unsigned int param_1)
   int func_00113400(...), func_00113430(...), func_00113780(...), func_001137C0(...), func_001073F0(...), func_001137E0(...), func_00113800(...), func_00113850(...), func_00113D30(...);
   int func_001139B0(...), func_001139E0(...), func_00113AB0(...), func_00113B10(...), func_00113B20(...), func_00113C70(...), func_00113CA0(...), func_00113CB0(...), func_00113CC0(...);
   int func_00116A90(...), list_push_front(...), func_0013AF00(...);
-  int uVar1, iVar2;
+  int table, node;
   unsigned int i;
   int loc[6];
 
@@ -231,28 +235,30 @@ void func_00115B10(unsigned int param_1)
     func_0011B5C0(D_001DC7E8, &func_001138A0, &func_00113980);
     D_00326174 = func_00125BC0(0, D_001DC858, &func_00113400, &func_00113430);
     func_00125D20(D_00326174, D_001DF248, &func_00113780);
-    uVar1 = func_00125BC0(D_00326174, D_001DF240, &func_001137C0, 0);
-    func_00125D20(uVar1, D_001D88E8, &func_001073F0);
-    func_00125D20(uVar1, D_001DC8B8, &func_001137E0);
-    func_00125D20(uVar1, D_001DF234, &func_00113800);
-    func_00125D20(uVar1, D_001DF224, &func_00113850);
+    table = func_00125BC0(D_00326174, D_001DF240, &func_001137C0, 0);
+    func_00125D20(table, D_001D88E8, &func_001073F0);
+    func_00125D20(table, D_001DC8B8, &func_001137E0);
+    func_00125D20(table, D_001DF234, &func_00113800);
+    func_00125D20(table, D_001DF224, &func_00113850);
     func_0011B5C0(D_001DF220, &func_00113D30, (int)&func_00113EA0);
     D_00326154 = func_00125BC0(0, D_001DF210, &func_001139B0, &func_001139E0);
     func_00125D20(D_00326154, D_001DF208, &func_00113AB0);
-    uVar1 = func_00125BC0(D_00326154, D_001DF240, &func_00113B10, &func_00113B20);
-    func_00125D20(uVar1, D_001DF1FC, &func_00113C70);
-    func_00125D20(uVar1, D_001DF1F4, &func_00113CA0);
-    uVar1 = func_00125BC0(uVar1, D_001DF1E8, &func_00113CB0, 0);
-    func_00125D20(uVar1, D_001DC8A4, &func_00113CC0);
+    table = func_00125BC0(D_00326154, D_001DF240, &func_00113B10, &func_00113B20);
+    func_00125D20(table, D_001DF1FC, &func_00113C70);
+    func_00125D20(table, D_001DF1F4, &func_00113CA0);
+    table = func_00125BC0(table, D_001DF1E8, &func_00113CB0, 0);
+    func_00125D20(table, D_001DC8A4, &func_00113CC0);
+
+    /* Free list of nodes (sentinel is D_00326160). */
     D_00326178 = (int)&D_00326160;
     D_0032617C = 0;
     D_00326160 = 0;
     D_00326164 = (int)&D_00326178;
-    D_00326170 = func_00116A90(param_1 * 0xc00, 0x40, 1);
-    for (i = 0; i < param_1; i++) {
-        iVar2 = func_00116A90(0x38, 1, 1);
-        *(int *)(iVar2 + 0x2c) = i * 0xc00 + D_00326170;
-        list_push_front(&D_00326178, iVar2, iVar2);
+    D_00326170 = func_00116A90(pool_count * 0xc00, 0x40, 1);
+    for (i = 0; i < pool_count; i++) {
+        node = func_00116A90(0x38, 1, 1);
+        *(int *)(node + 0x2c) = i * 0xc00 + D_00326170;
+        list_push_front(&D_00326178, node, node);
     }
     D_0032615C = func_0013AF00();
   }
