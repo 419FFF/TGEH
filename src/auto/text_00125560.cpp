@@ -5,11 +5,14 @@ struct Mat16 { float f[16]; };
 
 #pragma optimize("b", on)
 #pragma optimize("y", on)
+// Blends the weighted poses of the active clips in list `a` into a 4x4 matrix
+// and writes the result into the output block `b`. Clips are consumed by their
+// weight budget (`remaining`); a clip with a negative weight is a fixed-weight clip.
 bool func_00125560(char *a, char *b)
 {
-#define C1(i) dst[i] = acc[i];
+#define C1(i) dst[i] = accum[i];
 #define C16 C1(0) C1(1) C1(2) C1(3) C1(4) C1(5) C1(6) C1(7) C1(8) C1(9) C1(10) C1(11) C1(12) C1(13) C1(14) C1(15)
-#define A1(i) acc[i] += w * m[i];
+#define A1(i) accum[i] += w * pose[i];
   int func_0012F0B0(...);
   char *func_0011BDD0(...);
   int func_00116490(...);
@@ -19,53 +22,53 @@ bool func_00125560(char *a, char *b)
   int func_0012F120(...);
   int func_0012F250(...);
   extern int D_00329238;
-  float rem = 1.0f;
-  __declspec(align(16)) float acc[16];
-  func_0012F0B0(acc);
-  acc[15] = 1.0f;
-  float total = 0.0f;
-  for (int **node = *(int ***)(a + 4); node != (int **)(a + 0x10); node = (int **)*node) {
-    char *o = (char *)node[2];
-    char *r = func_0011BDD0(*(int *)(o + 0x30), 0);
-    if (r != 0) {
-      __declspec(align(16)) volatile float m[16];
-      __declspec(align(16)) int tbl[4];
+  float remaining = 1.0f;
+  __declspec(align(16)) float accum[16];
+  func_0012F0B0(accum);
+  accum[15] = 1.0f;
+  float total_weight = 0.0f;
+  for (int **entry = *(int ***)(a + 4); entry != (int **)(a + 0x10); entry = (int **)*entry) {
+    char *clip = (char *)entry[2];
+    char *anim = func_0011BDD0(*(int *)(clip + 0x30), 0);
+    if (anim != 0) {
+      __declspec(align(16)) volatile float pose[16];
+      __declspec(align(16)) int bones[4];
       volatile float w;
-      func_00116490(o, *(unsigned short *)(r + 2), tbl);
-      func_0012B140(*(int *)(r + 4), tbl, m);
-      if (*(float *)(o + 0x2c) < 0.0f) {
-        float weight = -*(float *)(o + 0x2c);
-        if (weight > rem) weight = rem;
+      func_00116490(clip, *(unsigned short *)(anim + 2), bones);
+      func_0012B140(*(int *)(anim + 4), bones, pose);
+      if (*(float *)(clip + 0x2c) < 0.0f) {
+        float weight = -*(float *)(clip + 0x2c);
+        if (weight > remaining) weight = remaining;
         w = weight;
-        rem -= weight;
+        remaining -= weight;
       } else {
         float f;
-        if (*(float *)(o + 0x2c) == 0.0f || (char *)*node == a + 0x10 ||
-            (f = (D_0032923C - *(float *)(o + 0x28)) / *(float *)(o + 0x2c)) > 1.0f)
+        if (*(float *)(clip + 0x2c) == 0.0f || (char *)*entry == a + 0x10 ||
+            (f = (D_0032923C - *(float *)(clip + 0x28)) / *(float *)(clip + 0x2c)) > 1.0f)
           f = 1.0f;
-        w = rem * f;
-        rem *= 1.0f - f;
+        w = remaining * f;
+        remaining *= 1.0f - f;
       }
       A1(0) A1(1) A1(2) A1(4) A1(5) A1(6) A1(8) A1(9) A1(10) A1(12) A1(13) A1(14)
-      total += w;
-      if (!(*(unsigned char *)(a + 0x1c) & 2) && node == *(int ***)(a + 4)) {
-        if (*((char *)tbl[0] + *(int *)(r + 8)))
+      total_weight += w;
+      if (!(*(unsigned char *)(a + 0x1c) & 2) && entry == *(int ***)(a + 4)) {
+        if (*((char *)bones[0] + *(int *)(anim + 8)))
           func_00110330(b, 0);
         else
           func_00110330(b, 1);
       }
-      (*(short *)(*(char **)(o + 0x30) + 0x2a))--;
-      if (rem <= 0.0f) break;
+      (*(short *)(*(char **)(clip + 0x30) + 0x2a))--;
+      if (remaining <= 0.0f) break;
     }
   }
-  if (total == 0.0f) {
-    func_0012F120(acc);
+  if (total_weight == 0.0f) {
+    func_0012F120(accum);
   } else {
-    float w = 1.0f / total;
-    acc[0] *= w; acc[1] *= w; acc[2] *= w;
-    acc[4] *= w; acc[5] *= w; acc[6] *= w;
-    acc[8] *= w; acc[9] *= w; acc[10] *= w;
-    acc[12] *= w; acc[13] *= w; acc[14] = *(volatile float *)&acc[14] * w;
+    float inv = 1.0f / total_weight;
+    accum[0] *= inv; accum[1] *= inv; accum[2] *= inv;
+    accum[4] *= inv; accum[5] *= inv; accum[6] *= inv;
+    accum[8] *= inv; accum[9] *= inv; accum[10] *= inv;
+    accum[12] *= inv; accum[13] *= inv; accum[14] = *(volatile float *)&accum[14] * inv;
   }
   struct Obj { char *parent; char pad[2]; unsigned short dirty : 1; };
   char *s = *(char **)(b + 0x2c);
