@@ -83,7 +83,10 @@ void func_000BB220(int i)
 }
 #pragma optimize("", on)
 
-void update_slot_anim(int index)
+/* Updates one object slot per frame (each slot is 0x1f0 bytes into the slot tables): plays the
+   matching animation when the current frame is outside its range, advances the slot's phase by its
+   speed (capped at 2000, wrapped at 1000), and calls func_000BB220 when the phase step changes. */
+void update_slot_anim(int slot)
 {
     float func_000A2310(int);
     int object_get_property(...);
@@ -93,29 +96,29 @@ void update_slot_anim(int index)
     extern char D_00314414[], D_00314370[], D_00314394[], D_00314544[], D_001D2968[], D_001D2ACC[];
     extern float D_001E461C;
     struct Range { unsigned int start, end; int speed; } *range;
-    int o = index * 0x1f0;
-    float frame = func_000A2310(*(int *)(D_00314414 + o) + 0x64);
+    int slot_off = slot * 0x1f0;
+    float frame = func_000A2310(*(int *)(D_00314414 + slot_off) + 0x64);
 
-    if (*(float *)(D_00314370 + o) < 100.0f) {
-        range = (Range *)object_get_property(*(int *)(D_00314414 + o), D_001D2968, 0);
+    if (*(float *)(D_00314370 + slot_off) < 100.0f) {
+        range = (Range *)object_get_property(*(int *)(D_00314414 + slot_off), D_001D2968, 0);
         if ((float)range->start > frame || (float)range->end < frame)
-            anim_play(*(int *)(D_00314414 + o) + 0x64, 2, range->start, range->end, range->speed, 0.2f);
+            anim_play(*(int *)(D_00314414 + slot_off) + 0x64, 2, range->start, range->end, range->speed, 0.2f);
         return;
     }
-    range = (Range *)object_get_property(*(int *)(D_00314414 + o), D_001D2ACC, 0);
+    range = (Range *)object_get_property(*(int *)(D_00314414 + slot_off), D_001D2ACC, 0);
     if ((float)range->start > frame || (float)range->end < frame)
-        anim_play(*(int *)(D_00314414 + o) + 0x64, 2, range->start, range->end, range->speed, 0.2f);
-    func_000A23B0(*(int *)(D_00314414 + o) + 0x64, *(float *)(D_00314370 + o) * 0.01f);
-    float speed = *(float *)(D_00314370 + o);
+        anim_play(*(int *)(D_00314414 + slot_off) + 0x64, 2, range->start, range->end, range->speed, 0.2f);
+    func_000A23B0(*(int *)(D_00314414 + slot_off) + 0x64, *(float *)(D_00314370 + slot_off) * 0.01f);
+    float speed = *(float *)(D_00314370 + slot_off);
     if (speed > 2000.0f)
         speed = 2000.0f;
-    *(float *)(D_00314394 + o) += speed * D_001E461C;
-    if (*(float *)(D_00314394 + o) > 1000.0f)
-        *(float *)(D_00314394 + o) -= 1000.0f;
-    int step = func_001313C0(*(float *)(D_00314394 + o) * 0.004f);
-    if (step != *(int *)(D_00314544 + o)) {
-        *(int *)(D_00314544 + o) = step;
-        func_000BB220(index);
+    *(float *)(D_00314394 + slot_off) += speed * D_001E461C;
+    if (*(float *)(D_00314394 + slot_off) > 1000.0f)
+        *(float *)(D_00314394 + slot_off) -= 1000.0f;
+    int step = func_001313C0(*(float *)(D_00314394 + slot_off) * 0.004f);
+    if (step != *(int *)(D_00314544 + slot_off)) {
+        *(int *)(D_00314544 + slot_off) = step;
+        func_000BB220(slot);
     }
 }
 
