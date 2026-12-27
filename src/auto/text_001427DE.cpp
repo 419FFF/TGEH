@@ -308,33 +308,36 @@ double _func_00142DB1(double x, int *pexp) {
 }
 
 #pragma optimize("s", on)
+// x87 floating-point exception handler (the CRT's _fpmath-style hook): records the
+// pending exception in the FP record, calls the user handler with it, then writes the
+// rounding and precision it asked for back into the control word.
 void __cdecl _func_00142E65(FpRecord_00142E65 *prec, unsigned int *pcw, int flags, int opcode, double *parg1, double *presult)
 {
     int func_001434DC(void);
     int func_001434E7(...);
     void __stdcall func_0010B8A0(int, int, int, FpRecord_00142E65 **);
-    int code;
-    int sw;
+    int exception_code;
+    int status_word;
 
     *(int *)&prec->cause = 0;
     *(int *)&prec->enable = 0;
     *(int *)&prec->status = 0;
-    if (flags & 0x10) { prec->cause.f0 = 1; code = 0xc000008f; }
-    if (flags & 2) { prec->cause.f1 = 1; code = 0xc0000093; }
-    if (flags & 1) { prec->cause.f2 = 1; code = 0xc0000091; }
-    if (flags & 4) { prec->cause.f3 = 1; code = 0xc000008e; }
-    if (flags & 8) { prec->cause.f4 = 1; code = 0xc0000090; }
+    if (flags & 0x10) { prec->cause.f0 = 1; exception_code = 0xc000008f; }
+    if (flags & 2) { prec->cause.f1 = 1; exception_code = 0xc0000093; }
+    if (flags & 1) { prec->cause.f2 = 1; exception_code = 0xc0000091; }
+    if (flags & 4) { prec->cause.f3 = 1; exception_code = 0xc000008e; }
+    if (flags & 8) { prec->cause.f4 = 1; exception_code = 0xc0000090; }
     prec->enable.f4 = (*pcw & 1) ? 0 : 1;
     prec->enable.f3 = (*pcw & 4) ? 0 : 1;
     prec->enable.f2 = (*pcw & 8) ? 0 : 1;
     prec->enable.f1 = (*pcw & 0x10) ? 0 : 1;
     prec->enable.f0 = (*pcw & 0x20) ? 0 : 1;
-    sw = func_001434DC();
-    if (sw & 1) prec->status.f4 = 1;
-    if (sw & 4) prec->status.f3 = 1;
-    if (sw & 8) prec->status.f2 = 1;
-    if (sw & 0x10) prec->status.f1 = 1;
-    if (sw & 0x20) prec->status.f0 = 1;
+    status_word = func_001434DC();
+    if (status_word & 1) prec->status.f4 = 1;
+    if (status_word & 4) prec->status.f3 = 1;
+    if (status_word & 8) prec->status.f2 = 1;
+    if (status_word & 0x10) prec->status.f1 = 1;
+    if (status_word & 0x20) prec->status.f0 = 1;
     switch (*pcw & 0xc00) {
     case 0xc00: prec->rounding = 3; break;
     case 0x800: prec->rounding = 2; break;
@@ -354,7 +357,7 @@ void __cdecl _func_00142E65(FpRecord_00142E65 *prec, unsigned int *pcw, int flag
     prec->result.format = 1;
     prec->result.value = *presult;
     func_001434E7();
-    func_0010B8A0(code, 0, 1, &prec);
+    func_0010B8A0(exception_code, 0, 1, &prec);
     if (prec->enable.f4) *pcw &= ~1;
     if (prec->enable.f3) *pcw &= ~4;
     if (prec->enable.f2) *pcw &= ~8;
