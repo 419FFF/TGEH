@@ -90,7 +90,7 @@ void _func_00058080(ActorBase *o)
   t[8] = 0x3f800000; t[9] = 0x3f800000;
 }
 
-void _func_00058200(int p)
+void _func_00058200(int actor)
 {
     int func_000A1D10(int, int, int, int, float, float);
     int func_00047960(...);
@@ -106,91 +106,95 @@ void _func_00058200(int p)
     typedef void (*Handler)(Event *);
     extern Handler D_002EAF80;
     extern char D_0000FFFF;
-    int *s = *(int **)(p + 0x110);
+    /* state block: [0] current state id, [1] pending target, [2]/[3]/[4]/[5] anim
+       handles, [6] matrix source, [7] pointer to a Vec3, [8..] range data */
+    int *state = *(int **)(actor + 0x110);
 
-    switch (s[0]) {
+    switch (state[0]) {
     case 0:
-        func_000A1D10(s[2], 1, 0, 0, 24.0f, 0.0f);
-        *(unsigned short *)(p + 0x10) |= 0x800;
-        *(char *)(p + 0x14) = 0;
-        s[0] = 1;
+        func_000A1D10(state[2], 1, 0, 0, 24.0f, 0.0f);
+        *(unsigned short *)(actor + 0x10) |= 0x800;
+        *(char *)(actor + 0x14) = 0;
+        state[0] = 1;
         break;
     case 1:
-        func_000A1D10(s[2], 1, 0, (int)&D_0000FFFF, 24.0f, 0.0f);
-        *(char *)(p + 0x14) = 2;
-        s[0] = 2;
+        func_000A1D10(state[2], 1, 0, (int)&D_0000FFFF, 24.0f, 0.0f);
+        *(char *)(actor + 0x14) = 2;
+        state[0] = 2;
         break;
     case 2:
-        if (!func_000A1F50(s[2]))
-            s[0] = 9;
+        if (!func_000A1F50(state[2]))
+            state[0] = 9;
         break;
     case 4:
-        func_000A1D10(s[3], 2, 0, (int)&D_0000FFFF, 24.0f, 0.2f);
-        s[0] = 5;
+        func_000A1D10(state[3], 2, 0, (int)&D_0000FFFF, 24.0f, 0.2f);
+        state[0] = 5;
         break;
     case 5:
-        if (func_00047960(p, s + 8, 0, 0, 1, 0) & 2)
-            s[0] = 9;
+        if (func_00047960(actor, state + 8, 0, 0, 1, 0) & 2)
+            state[0] = 9;
         break;
     case 9:
     {
-        int *a = (int *)s[1];
-        func_000A22B0(p + 0x64, 1, a[0], a[1], a[2], 0.2f);
-        s[0] = 10;
+        int *pos = (int *)state[1];
+        func_000A22B0(actor + 0x64, 1, pos[0], pos[1], pos[2], 0.2f);
+        state[0] = 10;
         break;
     }
     case 10:
     {
         __declspec(align(16)) float matrix[16];
-        func_00110060(*(int *)(p + 0x2c), matrix);
-        func_000124E0(p, matrix, *(int *)s[6], 15.0f);
-        if (!func_000A2370(p + 0x64))
-            s[0] = (func_00047960(p, s + 8, 0, 0, 1, 0) & 2) ? 9 : 4;
+        func_00110060(*(int *)(actor + 0x2c), matrix);
+        func_000124E0(actor, matrix, *(int *)state[6], 15.0f);
+        if (!func_000A2370(actor + 0x64))
+            state[0] = (func_00047960(actor, state + 8, 0, 0, 1, 0) & 2) ? 9 : 4;
         break;
     }
     case 6:
-        if (!func_000A1F50(s[4])) {
-            *(char *)(p + 0x174) = 0;
-            *(int *)(p + 0x160) = 0;
-            *(char *)(p + 0x175) = 0;
-            s[0] = 7;
-            s[0xb] = *(int *)s[7];
-            *(char *)(p + 0x14) = 0;
+        if (!func_000A1F50(state[4])) {
+            *(char *)(actor + 0x174) = 0;
+            *(int *)(actor + 0x160) = 0;
+            *(char *)(actor + 0x175) = 0;
+            state[0] = 7;
+            state[0xb] = *(int *)state[7];
+            *(char *)(actor + 0x14) = 0;
         }
         break;
     case 7:
-        *(float *)(s + 0xb) -= D_001E461C;
-        if (*(float *)(s + 0xb) <= float_0_0) {
-            func_000A1D10(s[5], 1, 2, (int)&D_0000FFFF, 24.0f, 0.0f);
-            s[0] = 8;
-            *(char *)(p + 0x14) = 2;
+        *(float *)(state + 0xb) -= D_001E461C;
+        if (*(float *)(state + 0xb) <= float_0_0) {
+            func_000A1D10(state[5], 1, 2, (int)&D_0000FFFF, 24.0f, 0.0f);
+            state[0] = 8;
+            *(char *)(actor + 0x14) = 2;
         }
         break;
     case 8:
-        if (!func_000A1F50(s[5]))
-            s[0] = 9;
+        if (!func_000A1F50(state[5]))
+            state[0] = 9;
         break;
     }
 
-    if (*(char *)(p + 0x174)) {
-        *(char *)(p + 0x174) = 0;
-        *(int *)(p + 0x160) = 0;
-        if (func_00011D40(p) > D_001D280C) {
+    /* A pending hit (flag at +0x174) that is far enough away fires the
+       callback in D_002EAF80 and starts the return sequence (state 6). */
+    if (*(char *)(actor + 0x174)) {
+        *(char *)(actor + 0x174) = 0;
+        *(int *)(actor + 0x160) = 0;
+        if (func_00011D40(actor) > D_001D280C) {
             if (D_002EAF80) {
                 Event e;
-                e.pos[0] = *(int *)(p + 0x150);
-                e.pos[1] = *(int *)(p + 0x154);
-                e.pos[2] = *(int *)(p + 0x158);
+                e.pos[0] = *(int *)(actor + 0x150);
+                e.pos[1] = *(int *)(actor + 0x154);
+                e.pos[2] = *(int *)(actor + 0x158);
                 e.vel[2] = 0;
                 e.vel[1] = 0;
                 e.vel[0] = 0;
-                e.msg = *(int *)(p + 0x160);
-                e.obj = p;
+                e.msg = *(int *)(actor + 0x160);
+                e.obj = actor;
                 D_002EAF80(&e);
             }
-            func_000A1D10(s[4], 1, 0, 0x14, 24.0f, 0.2f);
-            s[0] = 6;
-            func_000120B0(p + 0x150, -1.0f, 0, 0);
+            func_000A1D10(state[4], 1, 0, 0x14, 24.0f, 0.2f);
+            state[0] = 6;
+            func_000120B0(actor + 0x150, -1.0f, 0, 0);
         }
     }
 }
