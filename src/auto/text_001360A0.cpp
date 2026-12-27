@@ -35,7 +35,9 @@ static inline unsigned int pack_color_001360A0(float *color) {
 
 #pragma optimize("p", off)
 #pragma optimize("a", on)
-void func_001360A0(float *color, int *surface)
+// Selects the render target: `target` is a surface to draw into (or NULL for the screen),
+// and `clear_color` (or NULL) clears it. Stores the target's size and current texture.
+void func_001360A0(float *clear_color, int *target)
 {
   extern int D_00332454, D_003326A8, D_0033232C, D_0033228C, D_003291CC, D_003291D0;
   extern int D_003326A0, D_00332328, D_00332434, D_00332714;
@@ -51,25 +53,25 @@ void func_001360A0(float *color, int *surface)
     return (((((func_00131460(col[3] * 255.0f) << 8) | (func_00131460(col[0] * 255.0f) & 255)) << 8)
       | (func_00131460(col[1] * 255.0f) & 255)) << 8) | (func_00131460(col[2] * 255.0f) & 255); } };
   RtlEnterCriticalSection(&g_texture_lock);
-  if (surface) {
-    D_00332454 = func_0014E340(surface + 8, 0);
-    int tex = surface[4] ? func_0014E340(surface + 13, 0) : 0;
+  if (target) {
+    D_00332454 = func_0014E340(target + 8, 0);
+    int tex = target[4] ? func_0014E340(target + 13, 0) : 0;
     D_003326A8 = tex;
     func_0014B1D0(D_00332454, tex);
-    D_0033232C = surface[0];
-    D_0033228C = surface[1];
+    D_0033232C = target[0];
+    D_0033228C = target[1];
   } else {
     D_00332454 = 0;
     D_0033232C = D_003291CC;
     D_0033228C = D_003291D0;
   }
-  if (color) {
-    if (surface) {
-      if (surface[4]) {
-        unsigned int c = C::Pack(color);
+  if (clear_color) {
+    if (target) {
+      if (target[4]) {
+        unsigned int c = C::Pack(clear_color);
         func_0014E4A0(0, 0, 0xf1, c, 1.0f, 0);
       } else {
-        unsigned int c = C::Pack(color);
+        unsigned int c = C::Pack(clear_color);
         func_0014E4A0(0, 0, 0xf0, c, 1.0f, 0);
       }
     } else {
@@ -81,11 +83,11 @@ void func_001360A0(float *color, int *surface)
       viewport.minz = 0.0f;
       viewport.maxz = 1.0f;
       func_0014B4E0(&viewport);
-      unsigned int c = C::Pack(color);
+      unsigned int c = C::Pack(clear_color);
       func_0014E4A0(0, 0, 0xf3, c, 1.0f, 0);
       func_0014B4E0(&D_00332434);
     }
-  } else if (!surface)
+  } else if (!target)
     func_0014E4A0(0, 0, 3, 0, 1.0f, 0);
   D_00332711 = 1;
   D_00332714 = func_0010BA93();
