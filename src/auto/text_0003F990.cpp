@@ -207,6 +207,9 @@ bool _func_000400F0(void) { extern undefined4 g_player; return **(int **)(g_play
 
 unsigned char _func_00040110(void) { extern undefined4 g_player; extern float D_001D28C0; extern float D_001D3E00; int p = *(int *)(g_player + 0x110); if (*(int *)(p + 0x320) == 2 && *(float *)(p + 0x324) > D_001D28C0 && *(float *)(p + 0x324) < D_001D3E00) return 1; return 0; }
 
+// Sets up a new actor object (param_1): clears its state block, allocates and
+// initializes the 0x460-byte state at actor+0x110, and reads the actor's
+// properties, animation, sounds and child objects from the level's object list.
 void func_00040390(int param_1)
 {
   extern char D_002EEAAC;
