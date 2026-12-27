@@ -234,7 +234,10 @@ char __cdecl _func_000EB560(char *a, char *b) {
 
 extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strlen)
-Set_000EB6A0 *func_000EB6A0(char *param_1)
+/* Builds the list of entries for a named set: copies its strings into the shared
+   table, drops entries that don't apply to the current setting, and links each
+   entry and link to the entries they refer to by name. */
+Set_000EB6A0 *func_000EB6A0(char *set_name)
 {
     extern Entry_000EB6A0 *D_00324578;
     extern int D_0032457C;
@@ -248,14 +251,14 @@ Set_000EB6A0 *func_000EB6A0(char *param_1)
     Set_000EB6A0 *set;
     unsigned int i;
     int j;
-    Entry_000EB6A0 *e;
-    Link_000EB6A0 *l;
-    char *s;
+    Entry_000EB6A0 *entry;
+    Link_000EB6A0 *link;
+    char *str;
 
     set = (Set_000EB6A0 *)_func_00116A90(0x18, 1, 1);
     set->entries = &D_00324578[D_0032457C];
-    func_00125E80(param_1, set);
-    if (func_000EB560(param_1, D_001DC7E8))
+    func_00125E80(set_name, set);
+    if (func_000EB560(set_name, D_001DC7E8))
         set->flag = 1;
     if (D_001E5998 != -1) {
         for (i = 0; i < set->count; i++) {
@@ -267,10 +270,10 @@ Set_000EB6A0 *func_000EB6A0(char *param_1)
                 goto remove;
             }
             if (strnicmp_ci(set->entries[i].str, D_001DC794, 10) == 0) {
-                e = &set->entries[i];
-                s = e->str;
-                if (strlen(s) == 11 && s[10] != D_001E5998 + '0') {
-                    func_0013EB10(e, e + 1, (set->count - i) * sizeof(Entry_000EB6A0));
+                entry = &set->entries[i];
+                str = entry->str;
+                if (strlen(str) == 11 && str[10] != D_001E5998 + '0') {
+                    func_0013EB10(entry, entry + 1, (set->count - i) * sizeof(Entry_000EB6A0));
                     set->count--;
                     i--;
                 }
@@ -283,40 +286,40 @@ Set_000EB6A0 *func_000EB6A0(char *param_1)
         }
     }
     for (i = 0; i < set->count; i++) {
-        e = &set->entries[i];
-        e->idx = -1;
+        entry = &set->entries[i];
+        entry->idx = -1;
         for (j = i - 1; j >= 0; j--) {
-            if (stricmp_ci(set->entries[j].str, e->ref) == 0) {
-                e->idx = j;
+            if (stricmp_ci(set->entries[j].str, entry->ref) == 0) {
+                entry->idx = j;
                 break;
             }
         }
-        if (e->idx == -1) {
+        if (entry->idx == -1) {
             for (j = i + 1; j < set->count; j++) {
-                if (stricmp_ci(set->entries[j].str, e->ref) == 0) {
-                    e->idx = j;
+                if (stricmp_ci(set->entries[j].str, entry->ref) == 0) {
+                    entry->idx = j;
                     break;
                 }
             }
         }
-        if (func_000EB560(e->name, D_001DC790))
-            e->flagA4 = 1;
-        if (func_000EB560(e->name, D_001DC78C))
-            e->flagA5 = 1;
+        if (func_000EB560(entry->name, D_001DC790))
+            entry->flagA4 = 1;
+        if (func_000EB560(entry->name, D_001DC78C))
+            entry->flagA5 = 1;
     }
     for (i = 0; i < set->linkCount; i++) {
-        l = &set->links[i];
-        l->idx1 = -1;
-        l->idx2 = -1;
+        link = &set->links[i];
+        link->idx1 = -1;
+        link->idx2 = -1;
         for (j = 0; j < set->count; j++) {
-            if (stricmp_ci(l->name1, set->entries[j].str) == 0) {
-                l->idx1 = j;
-                if (l->idx2 != -1)
+            if (stricmp_ci(link->name1, set->entries[j].str) == 0) {
+                link->idx1 = j;
+                if (link->idx2 != -1)
                     break;
             }
-            if (stricmp_ci(l->name2, set->entries[j].str) == 0) {
-                l->idx2 = j;
-                if (l->idx1 != -1)
+            if (stricmp_ci(link->name2, set->entries[j].str) == 0) {
+                link->idx2 = j;
+                if (link->idx1 != -1)
                     break;
             }
         }
