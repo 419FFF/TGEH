@@ -985,10 +985,14 @@ void _func_0008F380(unsigned int *param) {
  }
 }
 
+/* Ages the live particles and draws each one that is still alive: a particle
+   whose age passes its life is removed (the last one takes its slot), and the
+   others get a sprite object at their position, a fade-out light, and a
+   height snapped to the ground. */
 void func_0008F400(void)
 {
-  struct E { int type; float x, y, z, t, dt, life; };
-  struct L { int a; float col[4]; float b, c, d, e; };
+  struct Particle { int type; float x, y, z, t, dt, life; };
+  struct Light { int a; float col[4]; float b, c, d, e; };
   extern unsigned int D_00302DA8;
   extern int D_00302DA4;
   extern float D_001D27FC;
@@ -998,7 +1002,7 @@ void func_0008F400(void)
   void func_0012F120(float *);
   int func_00084080(int);
   void func_00095AA0(int);
-  void func_0011F8D0(int, L *);
+  void func_0011F8D0(int, Light *);
   void func_0010FB70(int, int, int);
   void func_0011FD20(void);
   int func_0011F920(int);
@@ -1011,14 +1015,14 @@ void func_0008F400(void)
   void func_0011F960(int);
   void func_00110420(int, int);
   unsigned int i;
-  E *p;
+  Particle *p;
   int obj;
   int h;
   int hit;
-  L light;
+  Light light;
   __declspec(align(16)) float m[16];
 
-  p = (E *)D_00302A18;
+  p = (Particle *)D_00302A18;
   if (D_00302DA8 != 0) {
     func_001383B0();
     func_00138440(1);
@@ -1026,7 +1030,7 @@ void func_0008F400(void)
     for (i = 0; i < D_00302DA8; i++, p++) {
       if ((p->t += p->dt) > p->life) {
         D_00302DA8--;
-        *p = ((E *)D_00302A18)[D_00302DA8];
+        *p = ((Particle *)D_00302A18)[D_00302DA8];
         i--;
         p--;
       } else {
