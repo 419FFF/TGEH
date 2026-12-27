@@ -344,6 +344,12 @@ void func_000C93F0(int level)
   func_000B54B0(0);
 }
 #pragma optimize("y", on)
+/*
+ * Sets up the race camera: picks two random track points (and, in the
+ * second mode, two more) out of D_00316B90, sorts them into order, and
+ * computes the camera's offset, right and up vectors from the chosen
+ * points. The FOV-style value goes to D_00316D3C.
+ */
 void _func_000C9770(void)
 {
     float func_00131760(...); int func_00131310(...);
@@ -351,7 +357,7 @@ void _func_000C9770(void)
     void vec3_cross(void *, float *, float *); float func_0012EA60(void *);
     float up[3];
     int i;
-    int t;
+    int tmp;
     if (func_00131760() < D_00316D04) D_00316D00 = 1; else D_00316D00 = 0;
     do {
         D_00316BE0 = (func_00131310() & 0x7fff) % D_00316B90;
@@ -363,20 +369,20 @@ void _func_000C9770(void)
         do { D_00316C74 = (func_00131310() & 0x7fff) % D_00316B90; }
         while (D_00316BE0 == D_00316C74 || D_00316BE4 == D_00316C74 || D_00316C70 == D_00316C74);
         for (i = 0; i < 4; i++) {
-            if(D_00316BE0>D_00316BE4){t=D_00316BE0;D_00316BE0=D_00316BE4;D_00316BE4=t;}
-            if(D_00316BE0>D_00316C70){t=D_00316BE0;D_00316BE0=D_00316C70;D_00316C70=t;}
-            if(D_00316BE0>D_00316C74){t=D_00316BE0;D_00316BE0=D_00316C74;D_00316C74=t;}
-            if(D_00316BE4>D_00316BE0){t=D_00316BE4;D_00316BE4=D_00316BE0;D_00316BE0=t;}
-            if(D_00316BE4>D_00316C70){t=D_00316BE4;D_00316BE4=D_00316C70;D_00316C70=t;}
-            if(D_00316BE4>D_00316C74){t=D_00316BE4;D_00316BE4=D_00316C74;D_00316C74=t;}
-            if(D_00316C70>D_00316BE0){t=D_00316C70;D_00316C70=D_00316BE0;D_00316BE0=t;}
-            if(D_00316C70>D_00316BE4){t=D_00316C70;D_00316C70=D_00316BE4;D_00316BE4=t;}
-            if(D_00316C70>D_00316C74){t=D_00316C70;D_00316C70=D_00316C74;D_00316C74=t;}
-            if(D_00316C74>D_00316BE0){t=D_00316C74;D_00316C74=D_00316BE0;D_00316BE0=t;}
-            if(D_00316C74>D_00316BE4){t=D_00316C74;D_00316C74=D_00316BE4;D_00316BE4=t;}
-            if(D_00316C74>D_00316C70){t=D_00316C74;D_00316C74=D_00316C70;D_00316C70=t;}
+            if(D_00316BE0>D_00316BE4){tmp=D_00316BE0;D_00316BE0=D_00316BE4;D_00316BE4=tmp;}
+            if(D_00316BE0>D_00316C70){tmp=D_00316BE0;D_00316BE0=D_00316C70;D_00316C70=tmp;}
+            if(D_00316BE0>D_00316C74){tmp=D_00316BE0;D_00316BE0=D_00316C74;D_00316C74=tmp;}
+            if(D_00316BE4>D_00316BE0){tmp=D_00316BE4;D_00316BE4=D_00316BE0;D_00316BE0=tmp;}
+            if(D_00316BE4>D_00316C70){tmp=D_00316BE4;D_00316BE4=D_00316C70;D_00316C70=tmp;}
+            if(D_00316BE4>D_00316C74){tmp=D_00316BE4;D_00316BE4=D_00316C74;D_00316C74=tmp;}
+            if(D_00316C70>D_00316BE0){tmp=D_00316C70;D_00316C70=D_00316BE0;D_00316BE0=tmp;}
+            if(D_00316C70>D_00316BE4){tmp=D_00316C70;D_00316C70=D_00316BE4;D_00316BE4=tmp;}
+            if(D_00316C70>D_00316C74){tmp=D_00316C70;D_00316C70=D_00316C74;D_00316C74=tmp;}
+            if(D_00316C74>D_00316BE0){tmp=D_00316C74;D_00316C74=D_00316BE0;D_00316BE0=tmp;}
+            if(D_00316C74>D_00316BE4){tmp=D_00316C74;D_00316C74=D_00316BE4;D_00316BE4=tmp;}
+            if(D_00316C74>D_00316C70){tmp=D_00316C74;D_00316C74=D_00316C70;D_00316C70=tmp;}
         }
-        if ((func_00131310() & 0x7fff) % 2) {t=D_00316BE4;D_00316BE4=D_00316C70;D_00316C70=t;}
+        if ((func_00131310() & 0x7fff) % 2) {tmp=D_00316BE4;D_00316BE4=D_00316C70;D_00316C70=tmp;}
     }
     func_00110060(*(int *)(D_00316948[D_00316BE0]+0x2c),&D_00316BF0);
     func_00110060(*(int *)(D_00316948[D_00316BE4]+0x2c),&D_00316C30);
