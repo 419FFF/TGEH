@@ -227,7 +227,7 @@ void func_000AF540(void)
 #pragma optimize("", on)
 // Runs the fade-out loop: each frame it draws the screen with a black overlay whose alpha
 // rises by 0.05, advances the animation and the timer, and holds frames to about 31 ms.
-// Ends when the overlay is opaque, then plays the closing sound.
+// Ends when the overlay is opaque, then signals D_00313924.
 void func_000AF5D0(void)
 {
   extern undefined4 D_00313B00, D_00313950, D_0031394C, D_00313924;
