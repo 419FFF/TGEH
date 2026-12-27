@@ -127,11 +127,11 @@ void func_00130F00(float *out, float *m)
 #pragma optimize("t", on)
 extern float func_0012EA60(float *);
 extern float fabs_f(float);
-extern float func_00131260(float);
+extern float acos_f(float);
 #pragma optimize("a", off)
 void axis_angle_from_vectors(float *p1, float *p2, float *out)
 {
-    float func_0012EA60(float *); float fabs_f(float); float func_00131260(float); void vec3_rotate_axis(float *, float *, float *, float);
+    float func_0012EA60(float *); float fabs_f(float); float acos_f(float); void vec3_rotate_axis(float *, float *, float *, float);
     float d[3], c[3];
     float b[3], a[3];
     float ang, dot;
@@ -150,7 +150,7 @@ void axis_angle_from_vectors(float *p1, float *p2, float *out)
         out[0] = 0; out[1] = 0; out[2] = 0; out[3] = 0;
         return;
     }
-    ang = func_00131260(dot);
+    ang = acos_f(dot);
     vec3_rotate_axis(d, b, c, ang);
     if (dot_00131060(a, d) < 0.9995f)
         ang = -ang;

@@ -1221,7 +1221,7 @@ void func_00130700(float *out, float *m) { extern float _func_00131220(float); e
 void func_001307B0(float *out, float *a, float *b, float t)
 {
   extern float float_0_0, D_001DF754;
-  float func_00131260(float);
+  float acos_f(float);
   double Sin(float);
   float sign = 1.0f;
   float d = a[0] * b[0] + a[2] * b[2] + a[1] * b[1] + b[3] * a[3];
@@ -1232,7 +1232,7 @@ void func_001307B0(float *out, float *a, float *b, float t)
     sign = -1.0f;
   }
   if (d <= D_001DF754) {
-    ang = func_00131260(d);
+    ang = acos_f(d);
     double sn = Sin(ang);
     inv = float_1_0 / sn;
     s0 = Sin((float_1_0 - t) * ang) * inv;

@@ -146,7 +146,7 @@ float func_00068EA0(float a, float b, int p)
   void vec3_sub(float *, int, int);
   void vec3_cross(float *, float *, float *);
   float func_0012EA60(float *);
-  float func_00131260(float);
+  float acos_f(float);
   float t;
   float v[3], u[3], w[3];
   volatile float f;
@@ -157,7 +157,7 @@ float func_00068EA0(float a, float b, int p)
   if (w[1] > float_1_0) w[1] = 1.0f;
   else if (w[1] < D_001D2D4C) w[1] = -1.0f;
   t = w[1];
-  f = func_00131260(w[1]);
+  f = acos_f(w[1]);
   if (!(t < float_0_0) && ((f < a) || (f >= a && f <= b)))
     return float_1_0;
   return float_0_0;

@@ -46,7 +46,7 @@ float Cos(volatile float x) {
     return x;
 }
 
-float func_00131260(float a0) {
+float acos_f(float a0) {
     float r = (float)acos(a0);
     return r;
 }

@@ -88,7 +88,7 @@ void func_00058790(int param_1)
 float func_000587D0(float *a, float *b)
 {
   extern float float_1_0, D_001D2D4C, D_001D5230, float_0_0, D_001D28AC;
-  float func_00131260(float);
+  float acos_f(float);
   void func_000139C0(float *, float);
   float v[2];
   float r;
@@ -97,7 +97,7 @@ float func_000587D0(float *a, float *b)
     d = 1.0f;
   else if (d < D_001D2D4C)
     d = -1.0f;
-  r = func_00131260(d);
+  r = acos_f(d);
   v[0] = b[0];
   v[1] = b[1];
   func_000139C0(v, r);
@@ -117,7 +117,7 @@ void func_00058890(float *out, float *in)
   float func_0012E840(float *, float *);
   float func_0012EA00(float *);
   float func_0012E910(float *);
-  float func_00131260(float), Sin(float), Cos(float), fabs_f(float);
+  float acos_f(float), Sin(float), Cos(float), fabs_f(float);
   struct V { float x, y; __forceinline void add(const V &a) { x += a.x; y += a.y; } };
   struct { CurveVec2 delta, radial, gap; } work;
   float distance = func_0012E840(in, in + 2);
@@ -153,7 +153,7 @@ void func_00058890(float *out, float *in)
     s = inv; dir[0] *= s; out[4] *= s;
     *(int *)(out + 5) = *(int *)(dir + 1);
     out[6] = -dir[0];
-    out[9] = func_00131260(inv * in[4]);
+    out[9] = acos_f(inv * in[4]);
     work.radial.x = in[0] - out[10]; work.radial.y = in[1] - out[11];
     func_0012EA00(&work.radial.x);
     out[8] = func_000587D0(dir, &work.radial.x);
@@ -169,7 +169,7 @@ void func_00058890(float *out, float *in)
     s = inv; dir[0] *= s; out[4] *= s;
     out[5] = -dir[1];
     *(int *)(out + 6) = *(int *)dir;
-    out[9] = func_00131260(inv * in[4]);
+    out[9] = acos_f(inv * in[4]);
     work.radial.x = in[0] - out[10]; work.radial.y = in[1] - out[11];
     func_0012EA00(&work.radial.x);
     out[8] = func_000587D0(&work.radial.x, dir);
@@ -244,7 +244,7 @@ int _func_00058C80(int param_1, float *p)
   float func_000587D0(float *, float *);
   float func_0012E780(float *, float *);
   float fabs_f(float);
-  float func_00131260(float);
+  float acos_f(float);
   float Cos(float);
   float Sin(float);
   extern float float_0_0, D_001D286C, D_001D5234, D_001D27EC, float_1_0;
@@ -324,7 +324,7 @@ int _func_00058C80(int param_1, float *p)
     float h = func_0012E780(&s->x0, &s->x1) * D_001D27EC;
     if (fabs_f(h) < s->r)
       return 2;
-    float a = func_00131260(s->r / h);
+    float a = acos_f(s->r / h);
     float c = Cos(a);
     float sn = Sin(a);
     v3.x = c * s->d.x - sn * n->x;
@@ -355,7 +355,7 @@ int _func_00058C80(int param_1, float *p)
     float h = func_0012E780(&s->x0, &s->x1) * D_001D27EC;
     if (fabs_f(h) < s->r)
       return 2;
-    float a = func_00131260(s->r / h);
+    float a = acos_f(s->r / h);
     float c = Cos(a);
     float sn = Sin(a);
     v3.x = c * s->d.x + n->x * sn;
