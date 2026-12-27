@@ -45,6 +45,7 @@ inline FadeNode *FadeCreate(FadeObj *obj)
   return node;
 }
 
+/* Fade pass for objects that stand between the camera and the player: while the level is in camera mode 1, objects that block the view fade toward transparent and are pushed onto the faded list; objects that are no longer blocking fade back in and are dropped from the list when fully opaque. */
 void func_0005CFA0(void)
 {
   extern char D_002EEE54;
