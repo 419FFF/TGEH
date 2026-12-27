@@ -52,7 +52,10 @@ void func_00093570(void)
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-void sparkle_emitter_init(Buf **out, int obj)
+// Sets up a sparkle emitter: allocates its particle buffer (10 x 3-float positions
+// and velocities, colours and sizes, with random values), then configures the
+// emitter object obj with its spawn and motion parameters.
+void sparkle_emitter_init(Buf **buf, int obj)
 {
   extern float float_1_0, D_001D411C, D_001D2BF4, D_001D2B60;
   Buf *_func_0011CD40(int,int,int,int,int);
@@ -66,30 +69,30 @@ void sparkle_emitter_init(Buf **out, int obj)
   void _func_0011CF30(...);
   void _func_0011CFC0(...);
   unsigned int i;
-  *out = _func_0011CD40(10,10,1,4,1);
+  *buf = _func_0011CD40(10,10,1,4,1);
   for (i = 0; i < 0x78; i += 0xc) {
-    *(float *)((char *)(*out)->a + i) = _func_00131760() * 2 - float_1_0;
-    *(float *)((char *)(*out)->a + i + 4) = _func_00131760() * 2 - float_1_0;
-    *(float *)((char *)(*out)->a + i + 8) = _func_00131760() * 2 - float_1_0;
-    _func_0012EA60((char *)(*out)->a + i);
-    *(float *)((char *)(*out)->a + i) = (float)(_func_00131760() * (double)*(float *)((char *)(*out)->a + i) * D_001D411C);
-    *(float *)((char *)(*out)->a + i + 4) = (float)(_func_00131760() * (double)*(float *)((char *)(*out)->a + i + 4) * D_001D411C);
-    *(float *)((char *)(*out)->a + i + 8) = (float)(_func_00131760() * (double)*(float *)((char *)(*out)->a + i + 8) * D_001D411C);
+    *(float *)((char *)(*buf)->a + i) = _func_00131760() * 2 - float_1_0;
+    *(float *)((char *)(*buf)->a + i + 4) = _func_00131760() * 2 - float_1_0;
+    *(float *)((char *)(*buf)->a + i + 8) = _func_00131760() * 2 - float_1_0;
+    _func_0012EA60((char *)(*buf)->a + i);
+    *(float *)((char *)(*buf)->a + i) = (float)(_func_00131760() * (double)*(float *)((char *)(*buf)->a + i) * D_001D411C);
+    *(float *)((char *)(*buf)->a + i + 4) = (float)(_func_00131760() * (double)*(float *)((char *)(*buf)->a + i + 4) * D_001D411C);
+    *(float *)((char *)(*buf)->a + i + 8) = (float)(_func_00131760() * (double)*(float *)((char *)(*buf)->a + i + 8) * D_001D411C);
   }
-#define NEG(n) (*out)->b[n] = (float)((double)(*out)->a[n] * D_001D2BF4);
-#define FF(n) { long double f = (*out)->a[n]; (*out)->b[n] = (float)(f * D_001D2BF4); }
-#define GG(n) { float f = (*out)->a[n]; (*out)->b[n] = (float)((long double)f * D_001D2BF4); }
-#define ONE(n) ((int *)(*out)->b)[n] = 0x3f800000;
+#define NEG(n) (*buf)->b[n] = (float)((double)(*buf)->a[n] * D_001D2BF4);
+#define FF(n) { long double f = (*buf)->a[n]; (*buf)->b[n] = (float)(f * D_001D2BF4); }
+#define GG(n) { float f = (*buf)->a[n]; (*buf)->b[n] = (float)((long double)f * D_001D2BF4); }
+#define ONE(n) ((int *)(*buf)->b)[n] = 0x3f800000;
   FF(0) ONE(1) NEG(2) NEG(3) ONE(4) FF(5) FF(6) ONE(7) FF(8) FF(9) ONE(10) GG(11)
   GG(12) ONE(13) NEG(14) NEG(15) ONE(16) NEG(17) NEG(18) ONE(19) FF(20) FF(21) ONE(22) FF(23)
   FF(24) ONE(25) GG(26) FF(27) ONE(28)
   _ReadWriteBarrier(); i = 0; GG(29)
-  ((int *)(*out)->c)[0] = 0x3f000000; ((int *)(*out)->c)[1] = 0x3f000000; ((int *)(*out)->c)[2] = 0x3f000000; ((int *)(*out)->c)[3] = 0x3f800000;
+  ((int *)(*buf)->c)[0] = 0x3f000000; ((int *)(*buf)->c)[1] = 0x3f000000; ((int *)(*buf)->c)[2] = 0x3f000000; ((int *)(*buf)->c)[3] = 0x3f800000;
   for (; i < 0x20; i += 8) {
-    *(float *)((char *)(*out)->d + i) = (_func_00131760() + float_1_0) * D_001D2B60;
-    *(float *)((char *)(*out)->d + i + 4) = (_func_00131760() + float_1_0) * D_001D2B60;
+    *(float *)((char *)(*buf)->d + i) = (_func_00131760() + float_1_0) * D_001D2B60;
+    *(float *)((char *)(*buf)->d + i + 4) = (_func_00131760() + float_1_0) * D_001D2B60;
   }
-  ((int *)(*out)->e)[0] = 0; ((int *)(*out)->e)[1] = 0; ((int *)(*out)->e)[2] = 0x3f800000; ((int *)(*out)->e)[3] = 0x3f800000;
+  ((int *)(*buf)->e)[0] = 0; ((int *)(*buf)->e)[1] = 0; ((int *)(*buf)->e)[2] = 0x3f800000; ((int *)(*buf)->e)[3] = 0x3f800000;
   _func_0011CDF0(obj);
   _func_0011CE10(obj, 0);
   _func_0011CE20(obj, 0);
