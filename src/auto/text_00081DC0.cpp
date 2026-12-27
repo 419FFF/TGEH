@@ -59,7 +59,7 @@ void func_00081FB0(int *effect, unsigned int emitter) {
  *(unsigned int *)(*(int *)(*effect+20)+8)=0x3edededf;
  *(unsigned int *)(*(int *)(*effect+20)+12)=0x3ecccccd;
  offset=0;
- /* ten random sizes, each copied to the key before it */
+ /* ten random values in a range, each stored at its slot and the one before it */
  do {
    *(float *)(*(int *)(*effect+28)+offset+4)=func_00131760()*D_001D31C8+D_001D2B64;
    *(unsigned int *)(*(int *)(*effect+28)+offset)=*(unsigned int *)(*(int *)(*effect+28)+offset+4);
