@@ -66,7 +66,10 @@ static __forceinline Burst *burst_find(void)
 int _func_0011CD40(...),_func_0011CDF0(...),_func_0011CE10(...),_func_0011CE20(...),_func_0011CE30(...),_func_0011CE50(...),_func_0011CF30(...),_func_0011CFC0(...);
 
 
-void Burst_Spawn(float scale, float *pos)
+// Spawns a particle burst at `pos` in the first free burst slot. Sixteen sprites on a
+// sphere of radius `size` fly outward with random speed, size and life, then the
+// burst is set to fade over one second.
+void Burst_Spawn(float size, float *pos)
 {
   extern unsigned int D_001E4618;
   extern char *D_00307DF8;
@@ -78,43 +81,43 @@ void Burst_Spawn(float scale, float *pos)
   void func_00090180(float *, float *, float, float, int, int);
 
   Burst *burst = 0;
-  for (int j = 0; j < 2; j++) {
-    if (_D_002FB3E8[j].time == 0.0f) {
-      burst = &_D_002FB3E8[j];
+  for (int slot = 0; slot < 2; slot++) {
+    if (_D_002FB3E8[slot].time == 0.0f) {
+      burst = &_D_002FB3E8[slot];
       break;
     }
   }
   if (burst) {
-    float radius = scale * 0.025f;
-    BurstSprite *p = burst->obj[0]->sprites;
-    BurstSprite *q = burst->obj[1]->sprites;
-    BurstMove *v = burst->move;
-    for (int i = 0; i < 16; i++, p++, v++, q++) {
-      q->b = 0;
-      q->g = 0;
-      q->r = 0;
-      q->a = 0;
-      burst_uv(q);
-      p->b = 0xff;
-      p->g = 0x9b;
-      p->r = 0x37;
-      p->a = 0xff;
+    float radius = size * 0.025f;
+    BurstSprite *sprite_a = burst->obj[0]->sprites;
+    BurstSprite *sprite_b = burst->obj[1]->sprites;
+    BurstMove *move = burst->move;
+    for (int i = 0; i < 16; i++, sprite_a++, move++, sprite_b++) {
+      sprite_b->b = 0;
+      sprite_b->g = 0;
+      sprite_b->r = 0;
+      sprite_b->a = 0;
+      burst_uv(sprite_b);
+      sprite_a->b = 0xff;
+      sprite_a->g = 0x9b;
+      sprite_a->r = 0x37;
+      sprite_a->a = 0xff;
       float t = (float)i * 0.0625f;
       float theta = t * 6.2831802f;
       float phi = t * 3.1415901f;
       float x = func_00131250(phi) * func_00131230(theta) * radius;
       float z = func_00131250(phi) * func_00131250(theta) * radius;
       float y = func_00131230(phi) * radius;
-      p->x = pos[0];
-      p->y = pos[1];
-      p->z = pos[2];
-      v->x = (float)(func_00131760() * x * 2.5f) + x;
-      v->y = (float)(func_00131760() * y) + y;
-      v->z = (float)(func_00131760() * z * 2.5f) + z;
-      p->frame = func_00131310() & 0x1f;
-      v->size = p->h = p->w = func_00131760() * radius + radius;
-      v->life = func_00131760() * (scale * 0.7f) + scale * 0.3f;
-      burst_uv(p);
+      sprite_a->x = pos[0];
+      sprite_a->y = pos[1];
+      sprite_a->z = pos[2];
+      move->x = (float)(func_00131760() * x * 2.5f) + x;
+      move->y = (float)(func_00131760() * y) + y;
+      move->z = (float)(func_00131760() * z * 2.5f) + z;
+      sprite_a->frame = func_00131310() & 0x1f;
+      move->size = sprite_a->h = sprite_a->w = func_00131760() * radius + radius;
+      move->life = func_00131760() * (size * 0.7f) + size * 0.3f;
+      burst_uv(sprite_a);
     }
     if (burst->obj[0]->anim) func_00110420(burst->obj[0], *burst->obj[0]->anim);
     int scene = **(int **)(*(int *)(D_00307DF8 + 0x2c) + 0x2c);
@@ -128,7 +131,7 @@ void Burst_Spawn(float scale, float *pos)
     at[0] = pos[0];
     at[1] = pos[1] + 10.0f;
     at[2] = pos[2];
-    func_00090180(rot, at, scale * 1.5f, 0.4f, -2155, 1);
+    func_00090180(rot, at, size * 1.5f, 0.4f, -2155, 1);
   }
 }
 
