@@ -335,7 +335,10 @@ extern "C" char *strcat(char *, const char *);
 extern "C" char *strcpy(char *, const char *);
 #pragma intrinsic(memset, memcpy, strcat, strcpy)
 
-int func_00138E80(int a0, char *name, int size, int *out, char **a4)
+/* Writes a save file: `size` bytes of save data are written after a header carrying
+   their checksum, in the save folder plus `file_name`. On success the new save
+   record is stored in *out and 0 is returned; otherwise an error code. */
+int _func_00138E80(int a0, char *file_name, int size, int *out, char **a4)
 {
   int func_00138DC0(...);
   int __stdcall func_00147ADC(int, int, char *, int, int *, int);
@@ -349,9 +352,9 @@ int func_00138E80(int a0, char *name, int size, int *out, char **a4)
   void func_00138650(int *, char *, char *);
   int __stdcall func_0010F1F7(char *, int, void *);
   void __stdcall func_00147B97(void *, void *);
-  int wname[0x83];
-  int path[0x80];
-  int full[0x80];
+  int wide_name[0x83];
+  int dir_path[0x80];
+  int full_path[0x80];
   FileAttr138E80 info;
   SaveHead138E80 hdr;
   SystemTime138E80 st;
@@ -360,60 +363,60 @@ int func_00138E80(int a0, char *name, int size, int *out, char **a4)
 
   if (func_00138DC0(a0, size, a4, 0) == 10)
     return 10;
-  func_00147ADC(0, 0, name, -1, wname, 0x104);
-  int err = func_00147653(D_001D89C0, wname, 4, 0, path, 0x200);
+  func_00147ADC(0, 0, file_name, -1, wide_name, 0x104);
+  int err = func_00147653(D_001D89C0, wide_name, 4, 0, dir_path, 0x200);
   if (err != 0)
     return err == 0x52 ? 0xc : 1;
-  strcpy((char *)full, (char *)path);
-  strcat((char *)full, name);
-  int h = func_0010BF49(full, 0xc0000000, 0, 0, 2, 0x80, 0);
-  if (h == -1)
-    return func_00138560((char *)path) ? 0xc : 9;
+  strcpy((char *)full_path, (char *)dir_path);
+  strcat((char *)full_path, file_name);
+  int handle = func_0010BF49(full_path, 0xc0000000, 0, 0, 2, 0x80, 0);
+  if (handle == -1)
+    return func_00138560((char *)dir_path) ? 0xc : 9;
   memset(&hdr, 0, sizeof(hdr));
-  if (func_0010BCE7(h, 0, 0, 0) == -1)
+  if (func_0010BCE7(handle, 0, 0, 0) == -1)
     return 1;
-  if (!func_0010BB8D(h, &hdr, sizeof(hdr), &written, 0))
+  if (!func_0010BB8D(handle, &hdr, sizeof(hdr), &written, 0))
     return 1;
-  char *mem = func_00116A90(size, 1, 1);
-  memset(mem, 0, size);
-  if (func_0010BCE7(h, sizeof(hdr), 0, 0) == -1) {
-    heap_free(mem);
-    return 1;
-  }
-  if (!func_0010BB8D(h, mem, size, &written, 0)) {
-    heap_free(mem);
+  char *data = func_00116A90(size, 1, 1);
+  memset(data, 0, size);
+  if (func_0010BCE7(handle, sizeof(hdr), 0, 0) == -1) {
+    heap_free(data);
     return 1;
   }
-  int ok = func_00138510(mem, size, hdr.sig);
+  if (!func_0010BB8D(handle, data, size, &written, 0)) {
+    heap_free(data);
+    return 1;
+  }
+  int checksum_ok = func_00138510(data, size, hdr.sig);
   hdr.size = total;
-  if (!ok) {
-    heap_free(mem);
+  if (!checksum_ok) {
+    heap_free(data);
     return 1;
   }
-  if (func_0010BCE7(h, 0, 0, 0) == -1) {
-    heap_free(mem);
+  if (func_0010BCE7(handle, 0, 0, 0) == -1) {
+    heap_free(data);
     return 1;
   }
-  if (!func_0010BB8D(h, &hdr, sizeof(hdr), &written, 0)) {
-    heap_free(mem);
+  if (!func_0010BB8D(handle, &hdr, sizeof(hdr), &written, 0)) {
+    heap_free(data);
     return 1;
   }
-  heap_free(mem);
+  heap_free(data);
   if (*a4)
-    func_00138650(path, *a4 + 0x20, *a4 + 0x48);
-  char *r = func_00116A90(0x204, 1, 1);
-  strcpy(r, (char *)full);
-  *(int *)(r + 0x1f4) = h;
-  if (!func_0010F1F7(r, 0, &info))
+    func_00138650(dir_path, *a4 + 0x20, *a4 + 0x48);
+  char *record = func_00116A90(0x204, 1, 1);
+  strcpy(record, (char *)full_path);
+  *(int *)(record + 0x1f4) = handle;
+  if (!func_0010F1F7(record, 0, &info))
     return 1;
   func_00147B97(info.written, &st);
-  *(unsigned short *)(r + 0x1fe) = st.day;
-  *(unsigned short *)(r + 0x200) = st.month;
-  *(unsigned short *)(r + 0x202) = st.year;
-  *(unsigned short *)(r + 0x1fc) = st.hour;
-  *(unsigned short *)(r + 0x1fa) = st.minute;
-  *(unsigned short *)(r + 0x1f8) = st.second;
-  *out = (int)r;
+  *(unsigned short *)(record + 0x1fe) = st.day;
+  *(unsigned short *)(record + 0x200) = st.month;
+  *(unsigned short *)(record + 0x202) = st.year;
+  *(unsigned short *)(record + 0x1fc) = st.hour;
+  *(unsigned short *)(record + 0x1fa) = st.minute;
+  *(unsigned short *)(record + 0x1f8) = st.second;
+  *out = (int)record;
   return 0;
 }
 
