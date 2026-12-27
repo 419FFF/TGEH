@@ -11,6 +11,9 @@ extern "C" void *memset(void*,int,unsigned);
 void *memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
 
+/* Sets up a level's world when it starts: the shared sound and object tables, the
+   objects found by name with their start position, the camera rooms, then the
+   first frame's setup. */
 void func_000C39F0(void)
 {
   int func_000687F0(...), func_00136450(...), func_00088A50(...), func_0010FF70(...), func_00102E80(...), find_object_by_name(...), func_0011F8D0(...), func_000A2780(...), func_000A2EE0(...), func_0009D280(...), func_0005F310(...), func_0005CCC0(...), func_00044C90(...), object_activate(...), func_0009D640(...), func_0010F8A0(...), func_0011BE30(...), Camera_UpdateRooms(...), func_000F9700(...);
