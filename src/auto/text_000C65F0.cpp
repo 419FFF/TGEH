@@ -26,6 +26,9 @@ struct Vec65F0 { int x, y; float z; };
 struct Buf65F0 { char pad[0x30]; int x; int y; float z; };
 
 #pragma optimize("y", on)
+/* Spawns one effect from the pool of 0x40-byte slots, the first one not in use. The slot takes
+   the position of the emitter, a random upward speed and a random sideways speed (negated
+   half the time), and a sound plays. Does nothing when every slot is in use. */
 void particle_spawn(void)
 {
   extern char D_00315714, D_00315994, D_00315716, D_00315715;
@@ -50,48 +53,48 @@ void particle_spawn(void)
     int x;
     int y;
     int z;
-  } buf;
-  int i = 0;
-  char *p = &D_00315714;
+  } start_pos;
+  int slot_index = 0;
+  char *slot = &D_00315714;
 
   do {
-    if (*p == 0) goto found;
-    p += 0x40;
-    ++i;
-  } while ((int)p < (int)&D_00315994);
+    if (*slot == 0) goto found;
+    slot += 0x40;
+    ++slot_index;
+  } while ((int)slot < (int)&D_00315994);
   return;
 found:
-  i *= 0x40;
-  ((volatile char *)&D_00315716)[i] = 1;
-  ((volatile char *)&D_00315714)[i] = 1;
-  ((volatile char *)&D_00315715)[i] = 1;
-  *(volatile int *)((char *)&D_00315718 + i) = D_00314F80;
-  *(volatile int *)((char *)&D_0031571C + i) = D_00314F84;
-  *(float *)((char *)&D_00315720 + i) = D_00314F88 + D_001D341C;
-  *(float *)((char *)&D_00315728 + i) = func_00131760() * D_001D2A2C;
-  *(float *)((char *)&D_00315724 + i) = (func_00131760() + float_1_0) * D_001D28E0;
+  slot_index *= 0x40;
+  ((volatile char *)&D_00315716)[slot_index] = 1;
+  ((volatile char *)&D_00315714)[slot_index] = 1;
+  ((volatile char *)&D_00315715)[slot_index] = 1;
+  *(volatile int *)((char *)&D_00315718 + slot_index) = D_00314F80;
+  *(volatile int *)((char *)&D_0031571C + slot_index) = D_00314F84;
+  *(float *)((char *)&D_00315720 + slot_index) = D_00314F88 + D_001D341C;
+  *(float *)((char *)&D_00315728 + slot_index) = func_00131760() * D_001D2A2C;
+  *(float *)((char *)&D_00315724 + slot_index) = (func_00131760() + float_1_0) * D_001D28E0;
   if ((float)func_00131760() > D_001D27EC) {
-    *(float *)((char *)&D_00315724 + i) *= -1.0f;
+    *(float *)((char *)&D_00315724 + slot_index) *= -1.0f;
   }
-  *(int *)((char *)&D_0031572C + i) = 0;
-  func_0012F120(&buf);
-  func_0012FE20(&buf, 0, 0, 0);
-  buf.x = *(int *)((char *)&D_00315718 + i);
-  buf.y = *(int *)((char *)&D_0031571C + i);
-  buf.z = *(int *)((char *)&D_00315720 + i);
-  func_00110330(*(int *)(*(int *)((char *)&D_00315710 + i) + 0x2c), 1);
-  func_00110330(*(int *)(*(int *)((char *)&D_00315734 + i) + 0x2c), 1);
-  func_00088A50(*(int *)(*(int *)((char *)&D_00315734 + i) + 0x2c), 1.0f, 1);
-  func_00110330(*(int *)(*(int *)((char *)&D_00315738 + i) + 0x2c), 0);
-  func_00110330(*(int *)((char *)&D_00315740 + i), 1);
-  func_00110330(*(int *)((char *)&D_00315744 + i), 1);
+  *(int *)((char *)&D_0031572C + slot_index) = 0;
+  func_0012F120(&start_pos);
+  func_0012FE20(&start_pos, 0, 0, 0);
+  start_pos.x = *(int *)((char *)&D_00315718 + slot_index);
+  start_pos.y = *(int *)((char *)&D_0031571C + slot_index);
+  start_pos.z = *(int *)((char *)&D_00315720 + slot_index);
+  func_00110330(*(int *)(*(int *)((char *)&D_00315710 + slot_index) + 0x2c), 1);
+  func_00110330(*(int *)(*(int *)((char *)&D_00315734 + slot_index) + 0x2c), 1);
+  func_00088A50(*(int *)(*(int *)((char *)&D_00315734 + slot_index) + 0x2c), 1.0f, 1);
+  func_00110330(*(int *)(*(int *)((char *)&D_00315738 + slot_index) + 0x2c), 0);
+  func_00110330(*(int *)((char *)&D_00315740 + slot_index), 1);
+  func_00110330(*(int *)((char *)&D_00315744 + slot_index), 1);
   sound_play(D_00315CD0, 0);
-  func_001105E0(*(int *)(*(int *)((char *)&D_00315710 + i) + 0x2c), &buf, 0);
-  func_00110000(*(int *)(*(int *)((char *)&D_00315710 + i) + 0x2c));
-  func_00110000(*(int *)(*(int *)((char *)&D_00315738 + i) + 0x2c));
-  func_00110000(*(int *)(*(int *)((char *)&D_00315734 + i) + 0x2c));
-  func_00110000(*(int *)((char *)&D_00315740 + i));
-  func_00110000(*(int *)((char *)&D_00315744 + i));
+  func_001105E0(*(int *)(*(int *)((char *)&D_00315710 + slot_index) + 0x2c), &start_pos, 0);
+  func_00110000(*(int *)(*(int *)((char *)&D_00315710 + slot_index) + 0x2c));
+  func_00110000(*(int *)(*(int *)((char *)&D_00315738 + slot_index) + 0x2c));
+  func_00110000(*(int *)(*(int *)((char *)&D_00315734 + slot_index) + 0x2c));
+  func_00110000(*(int *)((char *)&D_00315740 + slot_index));
+  func_00110000(*(int *)((char *)&D_00315744 + slot_index));
 }
 #pragma optimize("y", on)
 void func_000C67C0(float *p, float target, float step)
