@@ -77,7 +77,7 @@ void func_00036370(int object, int* state)
     void func_00115170(...);
     void func_0012F730(...);
     void func_0012F120(...);
-    void func_0012EE00(...);
+    void vec3_cross(...);
     void object_activate(...);
     int find_object_by_name(...);
     void func_001105E0(...);
@@ -128,7 +128,7 @@ void func_00036370(int object, int* state)
                     *(float*)&work.previous[4 + 0] = 0.0f;
                     work.previous[4 + 1] = 0x3f800000;
                     *(float*)&work.previous[4 + 2] = 0.0f;
-                    func_0012EE00(work.previous, work.previous + 4, work.previous + 8);
+                    vec3_cross(work.previous, work.previous + 4, work.previous + 8);
                     func_0012EA60(work.previous);
                     work.previous[12] = work.current[12];
                     work.previous[13] = work.current[13];

@@ -138,7 +138,7 @@ void sparkle_effect_update(const float *origin, const float *target)
     int func_000A05B0(void);
     float func_000A05C0(void), func_000A05A0(void), func_00131760(void);
     float func_0012EA60(float *);
-    void func_0012EE00(float *, const float *, const float *);
+    void vec3_cross(float *, const float *, const float *);
     void func_0012F7A0(float *, const void *);
     void func_0008C660(int, float *, float, int, float, float);
     void func_0008C710(int, unsigned char, unsigned char, unsigned char, int);
@@ -159,8 +159,8 @@ void sparkle_effect_update(const float *origin, const float *target)
         up[0] = 0.0f;
         up[1] = 1.0f;
         up[2] = 0.0f;
-        func_0012EE00(side, direction, up);
-        func_0012EE00(up, direction, side);
+        vec3_cross(side, direction, up);
+        vec3_cross(up, direction, side);
         matrix[0][0] = side[0];
         matrix[0][1] = side[1];
         matrix[0][2] = side[2];

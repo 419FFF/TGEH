@@ -8,7 +8,7 @@ static __declspec(noinline) void func_00034B80(char *state, char *query, int obj
     float func_0012EA60(float *);
     void func_00110060(int, float *);
     void vec3_rotate(float *, const float *);
-    void func_0012EE00(float *, const float *, const float *);
+    void vec3_cross(float *, const float *, const float *);
     float func_0012E8C0(const float *, const float *);
     float vec3_length(const float *);
     float func_00131610(float, float);
@@ -45,7 +45,7 @@ static __declspec(noinline) void func_00034B80(char *state, char *query, int obj
     b[0] = 0.0f;
     b[1] = 1.0f;
     b[2] = 0.0f;
-    func_0012EE00(cr, v, b);
+    vec3_cross(cr, v, b);
     float angle = func_00131610(vec3_length(cr), func_0012E8C0(v, b));
     if (func_00131210(angle) > D_001D421C && func_00131210(angle) < D_001D4218) {
         double turn = v[2];

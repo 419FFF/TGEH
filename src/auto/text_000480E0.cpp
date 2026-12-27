@@ -227,7 +227,7 @@ void func_00048950(char *p, float *q, float v)
   float func_00012070(int, int);
   int func_00130DD0(...);
   float func_0012EA60(...);
-  int func_0012EE00(...);
+  int vec3_cross(...);
   float r;
   float &s = *(float *)&q;
   float b;
@@ -252,7 +252,7 @@ void func_00048950(char *p, float *q, float v)
   *(float *)(p + 0x24) = 0.0f;
   func_0012EA60(p + 0x20);
   float * up = (float *)(p + 0x10);
-   func_0012EE00(p, (up[0] = 0.0f, up[1] = 1.0f, up[2] = 0.0f, up), p + 0x20);
+   vec3_cross(p, (up[0] = 0.0f, up[1] = 1.0f, up[2] = 0.0f, up), p + 0x20);
   func_0012EA60(p);
 }
 

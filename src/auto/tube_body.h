@@ -62,7 +62,7 @@
     float s[2]; float c[2]; float s0, c0, s1, c1;
 #endif
     float func_0012E7B0(float *, float *);
-    void func_0012EE00(float *, float *, float *);
+    void vec3_cross(float *, float *, float *);
     float func_0012EA60(float *);
     void func_001378E0(int, int);
     float func_00131230(float);
@@ -114,8 +114,8 @@
             dir[0] += 1.0f;
         else
             dir[2] += 1.0f;
-        func_0012EE00(side, up, dir);
-        func_0012EE00(up, dir, side);
+        vec3_cross(side, up, dir);
+        vec3_cross(up, dir, side);
     }
     func_0012EA60(up);
     func_0012EA60(side);

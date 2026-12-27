@@ -52,7 +52,7 @@ void _func_0012F7A0(float *, float *);
 void _func_00069340(float *, float *, List6B690 *, int *, int *);
 int _func_000692C0(float *, float *, int *, int, Tri6B690 *, unsigned int);
 void _func_0012E6D0(float *, float *, float *);
-void _func_0012EE00(float *, float *, float *);
+void vec3_cross(float *, float *, float *);
 float _func_0012EA60(float *);
 float _func_0012E870(float *, float *);
 bool _func_00065F50(float *, float *, float *, float *, float *);
@@ -74,7 +74,7 @@ void _func_0012F7A0(Vec6B690 &, float *);
 void _func_00069340(float *, Vec6B690 &, List6B690 *, int *, int *);
 int _func_000692C0(float *, Vec6B690 &, int *, int, Tri6B690 *, unsigned int);
 void _func_0012E6D0(Vec6B690 &, float *, float *);
-void _func_0012EE00(Vec6B690 &, float *, Vec6B690 &);
+void vec3_cross(Vec6B690 &, float *, Vec6B690 &);
 float _func_0012EA60(Vec6B690 &);
 void _func_0012F5B0(float *, Vec6B690 &, float *);
 void _func_0012E650(Vec6B690 &, float *);
@@ -188,7 +188,7 @@ __forceinline void Set3(Vec6B690 &v, float x, float y, float z)
     m[8] = s[8]; m[9] = s[9]; m[10] = s[10]; m[11] = s[11]; m[12] = s[12]; m[13] = s[13]; m[14] = s[14]; m[15] = s[15]
 #define F_NORMAL { Tri6B690 *const &corner = &tris[idx[i]]; \
     _func_0012E6D0(&tA.x, corner->v1, corner->v0); _func_0012E6D0(side, corner->v2, corner->v0); \
-    _func_0012EE00(normal, &tA.x, side); _func_0012EA60(normal); } \
+    vec3_cross(normal, &tA.x, side); _func_0012EA60(normal); } \
     if (normal.y < 0.97f) continue;
 #define F_EDGE(p, q) ea = edges[edgeCount].a; eb = edges[edgeCount].b; \
     ea[0] = tri->p[0]; ea[1] = tri->p[1]; ea[2] = tri->p[2]; \
@@ -222,7 +222,7 @@ __forceinline void TriNormal(Tri6B690 *tri, Vec6B690 &normal)
 
     _func_0012E6D0(a, tri->v1, tri->v0);
     _func_0012E6D0(b, tri->v2, tri->v0);
-    _func_0012EE00(normal, &a.x, b);
+    vec3_cross(normal, &a.x, b);
     _func_0012EA60(normal);
 }
 
@@ -232,7 +232,7 @@ __forceinline void TriNormal2(const Tri6B690 *const &tri, Vec6B690 &normal)
 
     _func_0012E6D0(a, (float *) tri->v1, (float *) tri->v0);
     _func_0012E6D0(b, (float *) tri->v2, (float *) tri->v0);
-    _func_0012EE00(normal, &a.x, b);
+    vec3_cross(normal, &a.x, b);
     _func_0012EA60(normal);
 }
 
@@ -375,7 +375,7 @@ bool _func_0006B690(float *a, float *b, List6B690 *c, float *d, float *e, float 
         F_UP(M2);
         M2[1] = 0.0f;
         _func_0012EA60(M2);
-        _func_0012EE00(M2 + 8, M2, M2 + 4);
+        vec3_cross(M2 + 8, M2, M2 + 4);
         _func_0012EA60(M2 + 8);
         F_SET3(normal, 0.0f, 0.0f, -4.0f);
         _func_0012F610(normal, M2);

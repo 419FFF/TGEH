@@ -186,7 +186,7 @@ void func_000EC7F0(int param)
   int func_0012E760(...);
   int func_0012E5C0(...);
   int vec3_sub(...);
-  int func_0012EE00(...);
+  int vec3_cross(...);
   char buf[16];
   char *func_0013E600(char *, const char *);
   int string_pool_add(...);
@@ -204,7 +204,7 @@ void func_000EC7F0(int param)
   func_0012ECD0(buf, D_001D27B0 / (float)*(unsigned int *)(param + 0x64));
   vec3_sub(buf, *(int *)(param + 0x78), *(int *)(param + 0x78) + 0x20);
   vec3_sub(buf2, *(int *)(param + 0x78) + 0x10, *(int *)(param + 0x78) + 0x20);
-  func_0012EE00(param + 0x68, buf, buf2);
+  vec3_cross(param + 0x68, buf, buf2);
   func_0012EA60(param + 0x68);
   strcpy(part1, *(char **)param);
   p = func_0013E600(part1, D_001DC7F4);

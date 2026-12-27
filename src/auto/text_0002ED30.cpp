@@ -1319,13 +1319,13 @@ static __forceinline void jump_stop_fall(JumpState *self, float moved)
 static __declspec(noinline) void func_000459C0(float (*tri)[4], float *normal)
 {
     void vec3_sub(float *, const float *, const float *);
-    void func_0012EE00(float *, const float *, const float *);
+    void vec3_cross(float *, const float *, const float *);
     float func_0012EA60(float *);
     float a[3], b[3];
 
     vec3_sub(a, tri[1], tri[0]);
     vec3_sub(b, tri[2], tri[0]);
-    func_0012EE00(normal, a, b);
+    vec3_cross(normal, a, b);
     func_0012EA60(normal);
 }
 #define func_000459C0(normal, tri) func_000459C0(tri, normal)

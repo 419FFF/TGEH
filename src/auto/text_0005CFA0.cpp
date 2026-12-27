@@ -186,7 +186,7 @@ void _func_0005D480(int param_1, int *param_2, int *param_3)
     extern void func_0012F120(int);
     extern void vec3_sub(int, int *, int *);
     extern float func_0012EA60(int);
-    extern void func_0012EE00(int, int *, int);
+    extern void vec3_cross(int, int *, int);
     int a[4];
     int b[4];
     float up[4];
@@ -212,9 +212,9 @@ void _func_0005D480(int param_1, int *param_2, int *param_3)
     func_0012F120(param_1);
     vec3_sub(param_1 + 0x20, b, a);
     func_0012EA60(param_1 + 0x20);
-    func_0012EE00(param_1, (int *)up, param_1 + 0x20);
+    vec3_cross(param_1, (int *)up, param_1 + 0x20);
     func_0012EA60(param_1);
-    func_0012EE00(param_1 + 0x10, (int *)(param_1 + 0x20), param_1);
+    vec3_cross(param_1 + 0x10, (int *)(param_1 + 0x20), param_1);
     func_0012EA60(param_1 + 0x10);
     *(int *)(param_1 + 0x30) = a[0];
     *(int *)(param_1 + 0x34) = a[1];
@@ -224,7 +224,7 @@ void _func_0005D480(int param_1, int *param_2, int *param_3)
 void func_0005D5D0(int *param_1)
 {
   void vec3_sub(void *out, int a, int b);
-  extern void func_0012EE00(int, int *, int);
+  extern void vec3_cross(int, int *, int);
   extern float func_0012EA60(int);
   int *piVar1;
   int iVar2;
@@ -236,14 +236,14 @@ void func_0005D5D0(int *param_1)
   piVar1 = param_1 + 1;
   vec3_sub((void *)(local_c), (int)(iVar2 + 0x10), (int)(iVar2));
   vec3_sub((void *)(local_18), (int)(iVar2 + 0x20), (int)(iVar2));
-  func_0012EE00((int)(piVar1), (int *)(local_c), (int)(local_18));
+  vec3_cross((int)(piVar1), (int *)(local_c), (int)(local_18));
   func_0012EA60((int)(piVar1));
   vec3_sub((void *)(local_24), (int)(*param_1), (int)(*param_1 + 0x10));
-  func_0012EE00((int)(param_1 + 5), (int *)(local_24), (int)(piVar1));
+  vec3_cross((int)(param_1 + 5), (int *)(local_24), (int)(piVar1));
   vec3_sub((void *)(local_24), (int)(*param_1 + 0x10), (int)(*param_1 + 0x20));
-  func_0012EE00((int)(param_1 + 9), (int *)(local_24), (int)(piVar1));
+  vec3_cross((int)(param_1 + 9), (int *)(local_24), (int)(piVar1));
   vec3_sub((void *)(local_24), (int)(*param_1 + 0x20), (int)(*param_1));
-  func_0012EE00((int)(param_1 + 0xd), (int *)(local_24), (int)(piVar1));
+  vec3_cross((int)(param_1 + 0xd), (int *)(local_24), (int)(piVar1));
   return;
 }
 

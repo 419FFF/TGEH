@@ -82,7 +82,7 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
   int func_00133F30(...);
   int func_001378E0(...);
   float *func_00116A90(...);
-  void func_0012EE00(float *, const float *, const float *);
+  void vec3_cross(float *, const float *, const float *);
   float func_0012EA60(...);
   float func_0012E8C0(const float *, const float *);
   void func_00137AB0(void);
@@ -168,7 +168,7 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
       e2[0] = x2 - x1;
       e2[1] = y2 - y1;
       e2[2] = z2 - z1;
-      func_0012EE00(normal, e1, e2);
+      vec3_cross(normal, e1, e2);
       func_0012EA60(normal);
       if (func_0012E8C0(b, normal) <= -0.1f) {
         if (!s->unk_0x6D) {

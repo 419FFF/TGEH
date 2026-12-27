@@ -95,7 +95,7 @@ unsigned int func_0011C8A0(int camera, MeshSrc *mesh, unsigned int planeCount,
     extern unsigned int D_003280B8;
     void func_0011FED0(int, void *), func_0012F5B0(float *, const void *, const void *);
     void func_0012F730(float *, const void *, const void *), func_0012E650(float *, float *);
-    void func_0012F890(float *, float *), func_0012EE00(float *, float *, float *);
+    void func_0012F890(float *, float *), vec3_cross(float *, float *, float *);
     float func_0012E8C0(float *, float *), func_0012E870(float *, float *), func_0012EA60(float *);
     char func_0011C7E0(unsigned int);
     void func_0011C5F0(unsigned int);
@@ -138,7 +138,7 @@ unsigned int func_0011C8A0(int camera, MeshSrc *mesh, unsigned int planeCount,
             func_0011C5F0(i);
             i--;
         } else {
-            func_0012EE00(edges[i], D_003278B8[i], D_003278B8[(i + 1) % D_003280B8]);
+            vec3_cross(edges[i], D_003278B8[i], D_003278B8[(i + 1) % D_003280B8]);
             func_0012EA60(edges[i]);
             edges[i][3] = 0.0f;
             float invZ = 1.0f / D_003278B8[i][2];

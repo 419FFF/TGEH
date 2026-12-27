@@ -389,7 +389,7 @@ void _func_0012EDC0(float *a, float *b)
   a[1] = new_var;
 }
 
-void _func_0012EE00(float *out, float *a, float *b)
+void vec3_cross(float *out, float *a, float *b)
 {
   float *new_var;
   out[0] = (b[2] * a[1]) - (b[1] * a[2]);

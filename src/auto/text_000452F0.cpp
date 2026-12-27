@@ -107,7 +107,7 @@ void _func_000455A0(int param_1)
   int vec3_sub(...);
   float func_0012EA60(...);
   int func_0012F120(...);
-  int func_0012EE00(...);
+  int vec3_cross(...);
   int func_001105E0(...);
   int func_00110000(...);
   float func_0012E7B0(...);
@@ -136,11 +136,11 @@ void _func_000455A0(int param_1)
   up.z = 0.0f;
   func_0012F120(&mtx);
   *(Vec3 *)&mtx.m[8] = dir;
-  func_0012EE00(&mtx.m[0], &up, &dir);
+  vec3_cross(&mtx.m[0], &up, &dir);
   func_0012EA60(&mtx.m[0]);
-  func_0012EE00(&mtx.m[4], &mtx.m[8], &mtx.m[0]);
+  vec3_cross(&mtx.m[4], &mtx.m[8], &mtx.m[0]);
   func_0012EA60(&mtx.m[4]);
-  func_0012EE00(&mtx.m[0], &mtx.m[4], &mtx.m[8]);
+  vec3_cross(&mtx.m[0], &mtx.m[4], &mtx.m[8]);
   func_0012EA60(&mtx.m[0]);
   start = *(Vec3 **)(*p + 4);
   *(Vec3 *)&mtx.m[12] = *start;
@@ -252,13 +252,13 @@ void func_000459A0(int param_1, undefined1 param_2)
 static __declspec(noinline) void func_000459C0(float *normal, float (*tri)[4])
 {
     void vec3_sub(float *, const float *, const float *);
-    void func_0012EE00(float *, const float *, const float *);
+    void vec3_cross(float *, const float *, const float *);
     float func_0012EA60(float *);
     float a[3], b[3];
 
     vec3_sub(a, tri[1], tri[0]);
     vec3_sub(b, tri[2], tri[0]);
-    func_0012EE00(normal, a, b);
+    vec3_cross(normal, a, b);
     func_0012EA60(normal);
 }
 

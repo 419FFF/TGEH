@@ -141,7 +141,7 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
   float _func_0012E8C0(Vec3 *, Vec3 *);
   void _func_0012E6D0(Vec3 *, Vec3 *, Vec3 *);
   void _func_0012ED20(void *, void *, float);
-  void _func_0012EE00(Vec3 *, Vec3 *, Vec3 *);
+  void vec3_cross(Vec3 *, Vec3 *, Vec3 *);
   void _func_0012F7A0(Vec4 *, float *);
   void _func_0012F890(Vec4 *, int);
   void _func_0012F610(float *, int);
@@ -178,7 +178,7 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
     _func_0012E6D0(&b, &v[tri[i][2]], p1);
     _func_0012EA60(&a);
     _func_0012EA60(&b);
-    _func_0012EE00(&axes[i * 3], &a, &b);
+    vec3_cross(&axes[i * 3], &a, &b);
     _func_0012ED20(&t, &a, _func_0012E8C0(p0, &a));
     _func_0012E6D0(&axes[i * 3 + 1], p0, &t);
     _func_0012ED20(&u, &b, _func_0012E8C0(p1, &b));

@@ -169,7 +169,7 @@ void stargate_update(void)
 void func_000E1910(float *p0, float *p1, float r0, float r1, int segments, float angle0, float angle1, undefined4 flags)
 {
   float func_0012E7B0(float *, float *);
-  void func_0012EE00(StageVec *, StageVec *, StageVec *);
+  void vec3_cross(StageVec *, StageVec *, StageVec *);
   float func_0012EA60(StageVec *);
   void func_001378E0(int, int);
   float func_00131230(float);
@@ -200,8 +200,8 @@ void func_000E1910(float *p0, float *p1, float r0, float r1, int segments, float
     up.x += 1.0f;
   else
     up.z += 1.0f;
-  func_0012EE00(&side, &dir, &up);
-  func_0012EE00(&dir, &up, &side);
+  vec3_cross(&side, &dir, &up);
+  vec3_cross(&dir, &up, &side);
   }
   func_0012EA60(&dir);
   func_0012EA60(&side);

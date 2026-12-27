@@ -144,7 +144,7 @@ float func_00068EA0(float a, float b, int p)
 {
   extern float D_001D27B0, D_001D2D4C, float_0_0;
   void vec3_sub(float *, int, int);
-  void func_0012EE00(float *, float *, float *);
+  void vec3_cross(float *, float *, float *);
   float func_0012EA60(float *);
   float func_00131260(float);
   float t;
@@ -152,7 +152,7 @@ float func_00068EA0(float a, float b, int p)
   volatile float f;
   vec3_sub(v, p + 0x10, p);
   vec3_sub(u, p + 0x20, p);
-  func_0012EE00(w, v, u);
+  vec3_cross(w, v, u);
   func_0012EA60(w);
   if (w[1] > D_001D27B0) w[1] = 1.0f;
   else if (w[1] < D_001D2D4C) w[1] = -1.0f;
@@ -167,7 +167,7 @@ struct V3_00068F90 { float x, y, z; };
 void func_00068F90(float *p, float *v, bool *hit)
 {
   void func_0012E6D0(float *, float *, float *);
-  void func_0012EE00(float *, float *, float *);
+  void vec3_cross(float *, float *, float *);
   double func_0012EA60(float *);
   void func_0012ECA0(float *, float);
   double func_00068EA0(float, float, float *);
@@ -189,11 +189,11 @@ void func_00068F90(float *p, float *v, bool *hit)
       func_0012E6D0(a, r1, p);
       r2 = p + 8;
       func_0012E6D0(b, r2, p);
-      func_0012EE00(c, a, b);
+      vec3_cross(c, a, b);
     }
     func_0012EA60(c);
-    func_0012EE00(t, up, c);
-    func_0012EE00(dir, t, c);
+    vec3_cross(t, up, c);
+    vec3_cross(dir, t, c);
     func_0012EA60(dir);
     if (dir[1] > 0.0f) func_0012ECA0(dir, -1.0f);
     m[0][0] = p[0]; m[0][1] = p[1]; m[0][2] = p[2];

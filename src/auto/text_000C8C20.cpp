@@ -94,7 +94,7 @@ void _func_000C8DD0(void)
     void func_0012F120(unsigned *);
     void vec3_sub(unsigned *, float *, float *);
     float func_0012EA60(unsigned *);
-    void func_0012EE00(unsigned *, unsigned *, unsigned *);
+    void vec3_cross(unsigned *, unsigned *, unsigned *);
     struct M { float m[16]; };
     float p[4];
     float up[4];
@@ -115,9 +115,9 @@ void _func_000C8DD0(void)
     func_0012F120((unsigned *)mat.m);
     vec3_sub((unsigned *)&mat.m[8], b, p);
     func_0012EA60((unsigned *)&mat.m[8]);
-    func_0012EE00((unsigned *)&mat.m[0], (unsigned *)up, (unsigned *)&mat.m[8]);
+    vec3_cross((unsigned *)&mat.m[0], (unsigned *)up, (unsigned *)&mat.m[8]);
     func_0012EA60((unsigned *)&mat.m[0]);
-    func_0012EE00((unsigned *)&mat.m[4], (unsigned *)&mat.m[8], (unsigned *)&mat.m[0]);
+    vec3_cross((unsigned *)&mat.m[4], (unsigned *)&mat.m[8], (unsigned *)&mat.m[0]);
     func_0012EA60((unsigned *)&mat.m[4]);
     mat.m[12] = p[0];
     mat.m[13] = p[1];

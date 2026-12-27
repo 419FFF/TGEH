@@ -13,7 +13,7 @@ bool func_000660C0(int a, int b, int c, int d, unsigned int mask)
   extern float D_0032F740;
   bool func_0011AFD0(int, int, int, int);
   void func_0012E6D0(float *, float *, float *);
-  void func_0012EE00(float *, float *, float *);
+  void vec3_cross(float *, float *, float *);
   float func_0012EA60(float *);
   float func_0012E8C0(float *, float *);
   E660C0 *arr = D_0032F710;
@@ -31,7 +31,7 @@ bool func_000660C0(int a, int b, int c, int d, unsigned int mask)
         float *p = (float *)&arr[i];
         func_0012E6D0(v1, p + 4, p);
         func_0012E6D0(v2, p + 8, p);
-        func_0012EE00(v3, v1, v2);
+        vec3_cross(v3, v1, v2);
         func_0012EA60(v3);
         if (func_0012E8C0(v3, D_0032F734) > D_0032F740)
           continue;

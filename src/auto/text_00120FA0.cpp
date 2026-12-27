@@ -566,7 +566,7 @@ unsigned char _func_001222C0(int param_1, int param_2, int param_3, int param_4)
 static __declspec(noinline) void _func_00122470(char *dst, char *src)
 {
   float func_0012EB70(void *, void *);
-  void func_0012EE00(void *, void *, void *);
+  void vec3_cross(void *, void *, void *);
   *(int *)(dst + 0xc) = 0;
   *(int *)(dst + 0x1c) = 0;
   *(int *)(dst + 0x2c) = 0;
@@ -575,9 +575,9 @@ static __declspec(noinline) void _func_00122470(char *dst, char *src)
   *(int *)(dst + 0x38) = *(int *)(src + 0x38);
   *(int *)(dst + 0x3c) = *(int *)(src + 0x3c);
   func_0012EB70(dst + 0x20, src + 0x20);
-  func_0012EE00(dst + 0x10, dst + 0x20, src);
+  vec3_cross(dst + 0x10, dst + 0x20, src);
   func_0012EB70(dst + 0x10, dst + 0x10);
-  func_0012EE00(dst, dst + 0x10, dst + 0x20);
+  vec3_cross(dst, dst + 0x10, dst + 0x20);
 }
 
 unsigned char _func_001224D0(int param_1, float *param_2, int param_3, int param_4)

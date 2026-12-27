@@ -124,7 +124,7 @@
 #define SUBS _func_0012E6D0(&tA.x, &tri->v1.x, &tri->v0.x); _func_0012E6D0(tB, &tri->v2.x, &tri->v0.x)
 #endif
         SUBS;
-        _func_0012EE00(tC, &tA.x, tB);
+        vec3_cross(tC, &tA.x, tB);
         _func_0012EA60(tC);
         if (tC.y < 0.97f)
             continue;
@@ -150,7 +150,7 @@
         TRI;
         _func_0012E6D0(&tA.x, tri->v1, tri->v0);
         _func_0012E6D0(tB, tri->v2, tri->v0);
-        _func_0012EE00(tC, &tA.x, tB);
+        vec3_cross(tC, &tA.x, tB);
         _func_0012EA60(tC);
         if (tC.y < 0.97f)
             continue;
@@ -215,7 +215,7 @@
         M2[6] = 0.0f;
         M2[1] = 0.0f;
         _func_0012EA60(M2);
-        _func_0012EE00(M2 + 8, M2, M2 + 4);
+        vec3_cross(M2 + 8, M2, M2 + 4);
         _func_0012EA60(M2 + 8);
         SET3(tC, 0.0f, 0.0f, -4.0f);
         _func_0012F610(tC, M2);
@@ -453,7 +453,7 @@
         UP(M2);
         M2[1] = 0.0f;
         _func_0012EA60(M2);
-        _func_0012EE00(M2 + 8, M2, M2 + 4);
+        vec3_cross(M2 + 8, M2, M2 + 4);
         _func_0012EA60(M2 + 8);
         SET3(normal, 0.0f, 0.0f, -4.0f);
         _func_0012F610(normal, M2);

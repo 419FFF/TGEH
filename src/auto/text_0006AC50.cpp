@@ -341,13 +341,13 @@ void func_0006B5A0(int p, int b)
 #pragma optimize("", on)
 void _func_0006B640(int *self, int *src)
 {
-    extern void _func_0012EE00(void*, void*, void*);
+    extern void vec3_cross(void*, void*, void*);
     extern float _func_0012EA60(void*);
     int *dst = self + 8;
     dst[0] = src[0]; dst[1] = src[1]; dst[2] = src[2];
     dst = self + 4;
     dst[0] = 0; dst[1] = 0x3f800000; dst[2] = 0;
-    _func_0012EE00(self, dst, self + 8);
+    vec3_cross(self, dst, self + 8);
     (void)_func_0012EA60(self);
 }
 #pragma optimize("", on)

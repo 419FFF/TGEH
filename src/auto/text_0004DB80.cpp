@@ -106,7 +106,7 @@ void _func_0004DCE0(char *p)
 #define ROWCODE *(int *)q = 5; COPY_FN(q + 0x148, &m.row[1]);
 #define LANDCODE COPY_FN(q + 0x13c, &v);
 #define COPYUP COPY_FN
-#define CROSSCODE _ReadWriteBarrier(); func_0012EE00(&swing.row[0], &swing.row[1], &swing.row[2]);
+#define CROSSCODE _ReadWriteBarrier(); vec3_cross(&swing.row[0], &swing.row[1], &swing.row[2]);
 #include "drop_body.h"
 }
 }

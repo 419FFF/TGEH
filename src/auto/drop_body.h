@@ -98,7 +98,7 @@
   int func_00110060(...), func_0012F7A0(...), func_001031C0(...), func_00103990(...), func_000F8F40(...);
   int func_00069540(DropVec4 *, float, DropTris *, int);
   int func_00011CB0(...), func_0012F120(...);
-  int func_0012F610(...), vec3_sub(...), func_0012EE00(...), func_0012E650(...), func_000473B0(...);
+  int func_0012F610(...), vec3_sub(...), vec3_cross(...), func_0012E650(...), func_000473B0(...);
   int func_00068DA0(...), func_0012F5B0(...), func_001105E0(...), func_001100A0(...), func_0012F4C0(...);
   void func_0012FCF0(DropMatrix *, float);
   void func_000A22B0(char *, int, float, float, float, float);
@@ -287,7 +287,7 @@
 #ifdef CROSSCODE
     CROSSCODE
 #else
-    func_0012EE00(&swing.row[0], &swing.row[1], &swing.row[2]);
+    vec3_cross(&swing.row[0], &swing.row[1], &swing.row[2]);
 #endif
     func_0012EA60(&swing.row[0]);
     func_0012E650(&swing.row[3], &v);

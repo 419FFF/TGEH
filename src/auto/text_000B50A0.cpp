@@ -192,7 +192,7 @@ void func_000B56D0(int param_1, int param_2, int param_3, int param_4)
     void func_0012F120(int);
     void vec3_sub(int, int, int);
     float func_0012EA60(int);
-    void func_0012EE00(int, int, int);
+    void vec3_cross(int, int, int);
     int r;
     int *p;
     int r2;
@@ -219,9 +219,9 @@ void func_000B56D0(int param_1, int param_2, int param_3, int param_4)
     func_0012F120(param_1);
     vec3_sub(param_1 + 0x20, (int)b, (int)a);
     func_0012EA60(param_1 + 0x20);
-    func_0012EE00(param_1, (int)c, param_1 + 0x20);
+    vec3_cross(param_1, (int)c, param_1 + 0x20);
     func_0012EA60(param_1);
-    func_0012EE00(param_1 + 0x10, param_1 + 0x20, param_1);
+    vec3_cross(param_1 + 0x10, param_1 + 0x20, param_1);
     func_0012EA60(param_1 + 0x10);
     *(int *)(param_1 + 0x30) = a[0];
     *(int *)(param_1 + 0x34) = a[1];

@@ -78,7 +78,7 @@ void func_000E3FF0(int param_1, int param_2)
   int func_00110060(...);
   int func_0012F2E0(...);
   float func_00131220(float);
-  int func_0012EE00(...);
+  int vec3_cross(...);
   float func_00131230(float);
   extern int D_003234C0;
   extern float D_001D4EB0;
@@ -127,7 +127,7 @@ void func_000E3FF0(int param_1, int param_2)
   up.y = 1.0f;
   up.z = 0.0f;
   end.y = (from.m[3][1] + to.m[3][1]) * D_001D27EC;
-  func_0012EE00(&side, &up, &delta);
+  vec3_cross(&side, &up, &delta);
   for (i = 0; i < D_003234C0; i++) {
     float a = func_00131230((float)i * D_001D286C / (float)D_003234C0);
     float b = func_00131230((float)i * D_001D2868 / (float)D_003234C0);

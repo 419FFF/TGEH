@@ -346,7 +346,7 @@ void _func_000C9770(void)
 {
     float func_00131760(...); int func_00131310(...);
     void func_00110060(...); int func_001031C0(...); int func_00103990(...);
-    void func_0012EE00(void *, float *, float *); float func_0012EA60(void *);
+    void vec3_cross(void *, float *, float *); float func_0012EA60(void *);
     float up[3];
     int i;
     int t;
@@ -389,7 +389,7 @@ void _func_000C9770(void)
         D_00316D2C = D_00316CB8 - D_00316CF8;
     }
     up[0] = 0.0f; up[1] = 1.0f; up[2] = 0.0f;
-    func_0012EE00(&D_00316D30, up, &D_00316D18);
+    vec3_cross(&D_00316D30, up, &D_00316D18);
     func_0012EA60(&D_00316D30);
     *(volatile float *)&D_00316D3C = (D_00316D40 - D_00316D44) * ((float)D_00316D4C / D_00316D48) + D_00316D44;
     func_00103990(func_001031C0(*(volatile int *)&D_00316948[D_00316B94], &D_001DA990), 1);

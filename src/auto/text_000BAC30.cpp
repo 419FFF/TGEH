@@ -190,7 +190,7 @@ void func_000BAD30(int index)
     void func_0012E6D0(void *, const void *, const void *);
     void func_0012E5F0(void *, const void *, const void *);
     unsigned char func_00069E60(const void *, const void *, void *, void *, int);
-    void func_0012EE00(void *, const void *, const void *);
+    void vec3_cross(void *, const void *, const void *);
     float func_0012EA60(void *);
     void func_00047E40(void *, void *, float);
     Options options;
@@ -242,7 +242,7 @@ void func_000BAD30(int index)
         D_0031436C[index].pos.y = hit.height;
         func_0012E6D0(&first, &hit.b, &hit.a);
         func_0012E6D0(&second, &hit.c, &hit.a);
-        func_0012EE00(&cross, &first, &second);
+        vec3_cross(&cross, &first, &second);
         func_0012EA60(&cross);
         func_00047E40(&cross, dir, 0.01f);
         *(volatile float *)&D_0031436C[index].savedPos.x = pos->x;

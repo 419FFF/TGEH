@@ -131,7 +131,7 @@ float __cdecl _func_00047510(float x, float y)
 
 void __cdecl _func_000475E0(int a, int b, int c, float d, int *e)
 {
-    int _func_0012F120(...), vec3_sub(...), vec3_add(...), _func_00047420(...), _func_0012EE00(...), _func_00130590(...);
+    int _func_0012F120(...), vec3_sub(...), vec3_add(...), _func_00047420(...), vec3_cross(...), _func_00130590(...);
     float _func_0012EA60(...);
     int aa[4]; float bb[4];
     _func_0012F120(a);vec3_sub(a+0x30,c,b);vec3_add(aa,c,b);
@@ -139,7 +139,7 @@ void __cdecl _func_000475E0(int a, int b, int c, float d, int *e)
     _func_00047420(a,bb,aa);
     if(e){int *p=(int *)(a+0x10),*q=(int *)(a+0x20);
       p[0]=e[0];p[1]=e[1];p[2]=e[2];
-      _func_0012EE00(a,e,q);_func_0012EA60(a);_func_0012EE00(q,a,p);_func_0012EA60(q);}
+      vec3_cross(a,e,q);_func_0012EA60(a);vec3_cross(q,a,p);_func_0012EA60(q);}
     _func_00130590(a);
 }
 

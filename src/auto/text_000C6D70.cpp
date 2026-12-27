@@ -322,7 +322,7 @@ void _func_000C76E0(void)
 void draw_arc_strip(float *from, float *to, float r_from, float r_to, int segments, float angle_start, float angle_end, undefined4 color)
 {
   float func_0012E7B0(float *, float *);
-  void func_0012EE00(StageVec *, StageVec *, StageVec *);
+  void vec3_cross(StageVec *, StageVec *, StageVec *);
   float func_0012EA60(StageVec *);
   void func_001378E0(int, int);
   float func_00131230(float);
@@ -354,8 +354,8 @@ void draw_arc_strip(float *from, float *to, float r_from, float r_to, int segmen
     up.x += 1.0f;
   else
     up.z += 1.0f;
-  func_0012EE00(&side, &dir, &up);
-  func_0012EE00(&dir, &up, &side);
+  vec3_cross(&side, &dir, &up);
+  vec3_cross(&dir, &up, &side);
   }
   func_0012EA60(&dir);
   func_0012EA60(&side);

@@ -110,7 +110,7 @@ void func_00049660(int param_1, int param_2)
   int func_00110060(...);
   int vec3_sub(...);
   float func_0012EA60(...);
-  int func_0012EE00(...);
+  int vec3_cross(...);
   float func_00131760(...);
   int vec3_scale(void *, void *, float);
   int func_00103210(...);
@@ -145,7 +145,7 @@ void func_00049660(int param_1, int param_2)
   up[0] = 0.0f;
   up[1] = 1.0f;
   up[2] = 0.0f;
-  func_0012EE00(param_2 + 0x18, up, c);
+  vec3_cross(param_2 + 0x18, up, c);
   func_0012EA60(param_2 + 0x18);
   *(float *)(param_2 + 0x24) = (func_00131760() * D_001D286C + D_001D2868) * D_001E461C;
   vec3_scale((void *)(param_2 + 0xc), c, func_00131760() * D_001D4EB0 + D_001D41D4);

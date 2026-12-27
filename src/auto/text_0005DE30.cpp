@@ -49,7 +49,7 @@ char func_0005DE30(void)
   extern int D_00313B1C;
   extern float D_002EEE68, D_001D314C;
   int func_0012F120(...); int func_00110060(...); int func_0012F4C0(...); int func_0011AF80(int, void *, float, void *);
-  int func_0012E6D0(...); int func_0012EE00(...); float func_0012EA60(...); float func_0012E8C0(...);
+  int func_0012E6D0(...); int vec3_cross(...); float func_0012EA60(...); float func_0012E8C0(...);
   int func_0005D780(...); int func_0012E590(...);
   char moved;
   unsigned int pass;
@@ -83,7 +83,7 @@ char func_0005DE30(void)
     for (n = 0; n < cnt; n++) {
       func_0012E6D0(&v12c, &tris[n].b, &tris[n]);
       func_0012E6D0(&v138, &tris[n].c, &tris[n]);
-      func_0012EE00(&v144, &v12c, &v138);
+      vec3_cross(&v144, &v12c, &v138);
       func_0012EA60(&v144);
       func_0012E6D0(&v154, &g_cameraPosition, &tris[n]);
       d = func_0012E8C0(&v154, &v144);

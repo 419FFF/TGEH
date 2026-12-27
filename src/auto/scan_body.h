@@ -9,7 +9,7 @@
     void _func_00069340(float *, float *, List6B690 *, int *, int *);
     int _func_000692C0(float *, float *, int *, int, Tri6B690 *, unsigned int);
     void _func_0012E6D0(float *, float *, float *);
-    void _func_0012EE00(float *, float *, float *);
+    void vec3_cross(float *, float *, float *);
     float _func_0012EA60(float *);
     float _func_0012E870(float *, float *);
     bool _func_00065F50(float *, float *, float *, float *, float *);
@@ -31,7 +31,7 @@
     void _func_00069340(float *, Vec6B690 &, List6B690 *, int *, int *);
     int _func_000692C0(float *, Vec6B690 &, int *, int, Tri6B690 *, unsigned int);
     void _func_0012E6D0(Vec6B690 &, float *, float *);
-    void _func_0012EE00(Vec6B690 &, float *, Vec6B690 &);
+    void vec3_cross(Vec6B690 &, float *, Vec6B690 &);
     float _func_0012EA60(Vec6B690 &);
     void _func_0012F5B0(float *, Vec6B690 &, float *);
     void _func_0012E650(Vec6B690 &, float *);
@@ -193,7 +193,7 @@
             Vec6B690 u, v;
             _func_0012E6D0(u, corner->v1, corner->v0);
             _func_0012E6D0(v, corner->v2, corner->v0);
-            _func_0012EE00(up, &u.x, v);
+            vec3_cross(up, &u.x, v);
             _func_0012EA60(up);
         }
         if (up.y < 0.97f)
@@ -203,7 +203,7 @@
             Tri6B690 *const &corner = &tris[idx[i]];
             _func_0012E6D0(P(tA), corner->v1, corner->v0);
             _func_0012E6D0(tB, corner->v2, corner->v0);
-            _func_0012EE00(tC, P(tA), tB);
+            vec3_cross(tC, P(tA), tB);
             _func_0012EA60(tC);
         }
         if (tC.y < 0.97f)
@@ -216,7 +216,7 @@
 #else
         _func_0012E6D0(P(tA), tri->v1, tri->v0);
         _func_0012E6D0(tB, tri->v2, tri->v0);
-        _func_0012EE00(tC, P(tA), tB);
+        vec3_cross(tC, P(tA), tB);
         _func_0012EA60(tC);
         if (tC.y < 0.97f)
             continue;
@@ -365,7 +365,7 @@
         M2[6] = 0.0f;
         M2[1] = 0.0f;
         _func_0012EA60(M2);
-        _func_0012EE00(M2 + 8, M2, M2 + 4);
+        vec3_cross(M2 + 8, M2, M2 + 4);
         _func_0012EA60(M2 + 8);
         tC.x = 0.0f;
         tC.y = 0.0f;

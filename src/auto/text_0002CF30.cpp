@@ -169,7 +169,7 @@ char func_0002D170(int param_1, int param_2)
   unsigned func_0009F820(void);
   void func_0012F120(void *);
   void func_0012ED20(void *, void *, float);
-  void func_0012EE00(float *, const float *, const float *);
+  void vec3_cross(float *, const float *, const float *);
   void func_0012F5B0(void *, void *, void *);
   extern char D_002EDDE8;
   extern int D_00307D08, D_00313B34, D_00313AD0, D_00313B60;
@@ -210,7 +210,7 @@ char func_0002D170(int param_1, int param_2)
           v.y = 0.0f;
           func_0012EA60(&v.x);
           func_0012ED20((void *)(param_2 + 0x430), &v, -1.0f);
-          func_0012EE00(mtx, (float *)(param_2 + 0x420), (float *)(param_2 + 0x430));
+          vec3_cross(mtx, (float *)(param_2 + 0x420), (float *)(param_2 + 0x430));
           func_0012EA60(mtx);
           float *pos = (float *)(param_2 + 0x440);
           pos[0] = hit.point.x;

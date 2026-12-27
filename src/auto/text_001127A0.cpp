@@ -115,7 +115,7 @@ bool func_001127A0(float* inverse, float* extents, float* pose)
     void func_0012F6D0(void*, const void*);
     float func_0012EA60(void*);
     bool func_00110940(float, float, float, float);
-    void func_0012EE00(void*, const void*, const void*);
+    void vec3_cross(void*, const void*, const void*);
     void func_0012ED20(void*, const void*, float);
     int tmp[4];
     float bounds[4];
@@ -161,7 +161,7 @@ bool func_001127A0(float* inverse, float* extents, float* pose)
         D_00326140 = ROW(axes)[2];
         if (SEPARATES(int, int, int, int, fixedMin, hi, lo, m)) return false;
         for (int j = 0; j != 3; ++j) {
-            func_0012EE00(&D_00326138, ROW(D_001E7CB0), axes[j]);
+            vec3_cross(&D_00326138, ROW(D_001E7CB0), axes[j]);
             func_0012EA60(&D_00326138);
             ProjectBox(fixed, &D_00326138, fixedMin, fixedMax);
             ProjectBox(swept, &D_00326138, sweptMin, sweptMax);

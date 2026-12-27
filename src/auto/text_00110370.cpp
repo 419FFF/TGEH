@@ -283,19 +283,19 @@ unsigned char func_00110A20(float a, float b, float c, float d, float *out)
 #pragma optimize("p", off)
 unsigned char func_00110A80(float *p,float *q,float *a,float *b,float *c,float *out,float *normal)
 {
- void vec3_sub(float *,float *,float *); void func_0012EE00(float *,float *,float *);
+ void vec3_sub(float *,float *,float *); void vec3_cross(float *,float *,float *);
  float x,y; float t[3],hit[3],n[3],d[3],e1[3],e2[3],v[3],e3[3];
  vec3_sub(e1,a,b); vec3_sub(e2,b,c); vec3_sub(e3,c,a);
- func_0012EE00(n,e1,e2); vec3_sub(d,q,p); vec3_sub(v,a,p);
+ vec3_cross(n,e1,e2); vec3_sub(d,q,p); vec3_sub(v,a,p);
  x=func_0012E8C0(n,v); y=func_0012E8C0(n,d);
  if(float_0_0==(double)y)return 0;
  if(x<float_0_0 && x<y)return 0;
  if(x>float_0_0 && x>y)return 0;
  x=x/y;
  hit[0]=d[0]*x+p[0];hit[1]=d[1]*x+p[1];hit[2]=d[2]*x+p[2];
- func_0012EE00(t,e1,n);x=func_0012E8C0(t,a);if(func_0012E8C0(t,hit)<x)return 0;
- func_0012EE00(t,e2,n);x=func_0012E8C0(t,b);if(func_0012E8C0(t,hit)<x)return 0;
- func_0012EE00(t,e3,n);x=func_0012E8C0(t,c);if(func_0012E8C0(t,hit)<x)return 0;
+ vec3_cross(t,e1,n);x=func_0012E8C0(t,a);if(func_0012E8C0(t,hit)<x)return 0;
+ vec3_cross(t,e2,n);x=func_0012E8C0(t,b);if(func_0012E8C0(t,hit)<x)return 0;
+ vec3_cross(t,e3,n);x=func_0012E8C0(t,c);if(func_0012E8C0(t,hit)<x)return 0;
  if(out){((unsigned int *)out)[0]=((unsigned int *)hit)[0];((unsigned int *)out)[1]=((unsigned int *)hit)[1];((unsigned int *)out)[2]=((unsigned int *)hit)[2];if(normal){((unsigned int *)normal)[0]=((unsigned int *)n)[0];((unsigned int *)normal)[1]=((unsigned int *)n)[1];((unsigned int *)normal)[2]=((unsigned int *)n)[2];}}
  return 1;
 }
@@ -376,7 +376,7 @@ bool triangle_intersects_box(float *center, float radius, float *v0, float *v1, 
 {
   void vec3_sub(float *, float *, float *);
   void vec3_add(float *, float *, float *);
-  void func_0012EE00(float *, float *, float *);
+  void vec3_cross(float *, float *, float *);
   float func_0012EA60(float *);
   float func_0012E8C0(float *, float *);
   unsigned char func_00110A20(float, float, float, float, float *);
@@ -392,7 +392,7 @@ bool triangle_intersects_box(float *center, float radius, float *v0, float *v1, 
   vec3_sub(c, v2, center);
   vec3_sub(edge1, b, a);
   vec3_sub(edge2, c, b);
-  func_0012EE00(normal, edge1, edge2);
+  vec3_cross(normal, edge1, edge2);
   func_0012EA60(normal);
   min = func_0012E8C0(normal, a);
   if (!func_00110A20(min, min, -radius, radius, &depth)) return false;
@@ -461,7 +461,7 @@ bool func_00111380(undefined4 transform, int param_2, undefined4 *param_3)
   extern float D_00326150;
   int func_0012F890(...);
   int vec3_sub(...);
-  int func_0012EE00(...);
+  int vec3_cross(...);
   float func_0012EA60(...);
   extern unsigned char D_001E7CB0;
   char func_00110940(float,float,float,float);
@@ -500,7 +500,7 @@ bool func_00111380(undefined4 transform, int param_2, undefined4 *param_3)
   vec3_sub(&edges[0], &b, &a);
   vec3_sub(&edges[1], &c, &b);
   vec3_sub(&edges[2], &a, &c);
-  func_0012EE00(&normal, &edges[1], &edges[0]);
+  vec3_cross(&normal, &edges[1], &edges[0]);
   func_0012EA60(&normal);
   for (i = 0; i != 3; i++) {
     float min1, max1, min2, max2;
@@ -522,7 +522,7 @@ bool func_00111380(undefined4 transform, int param_2, undefined4 *param_3)
   for (i = 0; i != 3; i++) {
     for (j = 0; j != 3; j++) {
       float min1, max1, min2, max2;
-      func_0012EE00(&axis, &edges[i], &boxAxes[j]);
+      vec3_cross(&axis, &edges[i], &boxAxes[j]);
       func_0012EA60(&axis);
       tri_project(8, box, &axis, &min1, &max1);
       tri_project(3, verts, &axis, &min2, &max2);
@@ -546,7 +546,7 @@ bool func_00111380(undefined4 transform, int param_2, undefined4 *param_3)
 
 /* 2 functions from 0x001118C0 to 0x00112798, found by Ghidra. */
 
-void _func_0012EE00(TriVec *, TriVec *, TriVec *);
+void vec3_cross(TriVec *, TriVec *, TriVec *);
 
 /* World point into the box's space: row vectors of the matrix, translation in row 3. */
 #define TRI_TO_BOX(out, m, p) \
@@ -635,7 +635,7 @@ bool _func_001118C0(float *matrix, float *half, int unused, float *p0, float *p1
   TRI_EXTENT(v0[1], v1[1], v2[1], half[1]);
   TRI_EXTENT(v0[2], v1[2], v2[2], half[2]);
 
-  _func_0012EE00((TriVec *)normal, (TriVec *)e0, (TriVec *)e1);
+  vec3_cross((TriVec *)normal, (TriVec *)e0, (TriVec *)e1);
   d = -_func_0012E8C0((TriVec *)normal, (TriVec *)v0);
   if (!func_00110820((TriVec *)normal, d, (TriVec *)half))
     return false;

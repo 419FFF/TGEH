@@ -101,7 +101,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
   void func_0004F310(Actor_50860 *, PathWalker_50860 *);
   int object_get_property(Actor_50860 *, const char *, int);
   void func_0012F250(void *, void *, void *);
-  void func_0012EE00(void *, void *, void *);
+  void vec3_cross(void *, void *, void *);
 
   Matrix_50860 playerMatrix, actorMatrix, playerLocal, matrix;
   Vec3_50860 scale;
@@ -302,7 +302,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
     stand.m[6] = 0.0f;
     stand.m[9] = 0.0f;
     func_0012EA60(&stand.m[8]);
-    func_0012EE00(&stand.m[0], &stand.m[4], &stand.m[8]);
+    vec3_cross(&stand.m[0], &stand.m[4], &stand.m[8]);
     func_0012EA60(&stand.m[0]);
     func_001105E0(*(int *)(g_player + 0x2c), &stand, 1);
   }

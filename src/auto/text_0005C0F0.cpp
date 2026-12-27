@@ -21,14 +21,14 @@ struct CameraTriangle {
 };
 
 void vec3_sub(CameraPoint *, const void *, const void *);
-void func_0012EE00(CameraPoint *, CameraPoint *, CameraPoint *);
+void vec3_cross(CameraPoint *, CameraPoint *, CameraPoint *);
 float func_0012EA60(CameraPoint *);
 static inline void triangle_normal(CameraPoint *normal, const CameraVec *a, const CameraVec *b, const CameraVec *c)
 {
     CameraPoint edgeA, edgeB;
     vec3_sub(&edgeA, b, a);
     vec3_sub(&edgeB, c, a);
-    func_0012EE00(normal, &edgeA, &edgeB);
+    vec3_cross(normal, &edgeA, &edgeB);
     func_0012EA60(normal);
 }
 static inline CameraPoint triangle_plane_normal(const CameraVec *a, const CameraVec *b, const CameraVec *c)
@@ -36,7 +36,7 @@ static inline CameraPoint triangle_plane_normal(const CameraVec *a, const Camera
     CameraPoint edgeA, edgeB, normal;
     vec3_sub(&edgeA, b, a);
     vec3_sub(&edgeB, c, a);
-    func_0012EE00(&normal, &edgeA, &edgeB);
+    vec3_cross(&normal, &edgeA, &edgeB);
     func_0012EA60(&normal);
     return normal;
 }
@@ -61,7 +61,7 @@ static __forceinline CameraHit find_nearest(CameraTriangle *triangles, unsigned 
         CameraVec *last = &triangles[j].vertices[2];
         vec3_sub(edgeA, last - 1, &triangles[j]);
         vec3_sub(edgeB, last, &triangles[j]);
-        func_0012EE00(normal, edgeA, edgeB);
+        vec3_cross(normal, edgeA, edgeB);
         func_0012EA60(normal);
         vec3_sub(delta, position, &triangles[j]);
         float distance = func_0012E8C0(delta, normal);
@@ -83,7 +83,7 @@ static __forceinline int find_nearest_index(CameraTriangle *triangles, unsigned 
         CameraVec *last = &triangles[j].vertices[2];
         vec3_sub(edgeA, last - 1, &triangles[j]);
         vec3_sub(edgeB, last, &triangles[j]);
-        func_0012EE00(normal, edgeA, edgeB);
+        vec3_cross(normal, edgeA, edgeB);
         func_0012EA60(normal);
         vec3_sub(delta, position, &triangles[j]);
         float distance = func_0012E8C0(delta, normal);

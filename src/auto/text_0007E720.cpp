@@ -46,7 +46,7 @@ void func_0007E720(void)
   int func_0007E630(int, float *, float *, float);
   int func_00116FB0(void *);
   void *func_00116A90(int, int, int);
-  int func_0012EE00(float *, float *, float *);
+  int vec3_cross(float *, float *, float *);
   float func_0012EA60(float *);
   int func_00137A20(void);
   int func_00137A90(float, float);
@@ -139,7 +139,7 @@ void func_0007E720(void)
         cz = q[10];
         float e1[3] = {bx - ax, by - ay, bz - az};
         float e2[3] = {cx - bx, cy - by, cz - bz};
-        func_0012EE00(nrm, e1, e2);
+        vec3_cross(nrm, e1, e2);
         func_0012EA60(nrm);
         if (func_00131210(nrm[1]) > D_001D2BF4) {
           obj->pts[j].a[0] = ax;

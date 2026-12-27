@@ -28,7 +28,7 @@ void _func_000195A0(int param_1)
     void func_0012F4C0(float *, float *, float *);
     void func_0012F250(float *, float *, float *);
     float func_0012EA60(float *);
-    void func_0012EE00(float *, float *, float *);
+    void vec3_cross(float *, float *, float *);
     __declspec(align(16)) struct Matrix { float m[4][4]; };
     struct Body { int unk0; float y; char unk8[0xc]; float height; };
     struct Twister {
@@ -235,7 +235,7 @@ void _func_000195A0(int param_1)
         view.m[1][2] = 0.0f;
         view.m[2][1] = 0.0f;
         func_0012EA60(view.m[2]);
-        func_0012EE00(view.m[0], view.m[1], view.m[2]);
+        vec3_cross(view.m[0], view.m[1], view.m[2]);
         func_0012EA60(view.m[0]);
         func_001105E0(*(int *)(D_00307DF8 + 0x2c), view.m[0], 0);
     }

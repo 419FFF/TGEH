@@ -104,7 +104,7 @@ void func_00110060(int, void *);
 void func_000660C0(int, void *, void *, void *, int);
 void func_0012F610(void *, void *);
 void func_0012E6D0(void *, void *, void *);
-void func_0012EE00(void *, void *, void *);
+void vec3_cross(void *, void *, void *);
 float func_0012EA60(void *);
 float func_00131210(float);
 float func_0012E8C0(void *, void *);
@@ -155,7 +155,7 @@ void func_0006C850(uint *param_1, int *param_2)
   void func_000660C0(int, void *, void *, void *, int);
   void func_0012F610(void *, void *);
   void func_0012E6D0(void *, void *, void *);
-  void func_0012EE00(void *, void *, void *);
+  void vec3_cross(void *, void *, void *);
   float func_0012EA60(void *);
   float func_00131210(float);
   float func_0012E8C0(void *, void *);
@@ -377,7 +377,7 @@ void func_0006C850(uint *param_1, int *param_2)
           V4 n;
           func_0012E6D0(&e1, ((char *) v) + 0x10, v);
           func_0012E6D0(&e2, ((char *) v) + 0x20, v);
-          func_0012EE00(&n, &e1, &e2);
+          vec3_cross(&n, &e1, &e2);
           func_0012EA60(&n);
           if (func_00131210(n.y) > 0.01f)
           {

@@ -11,7 +11,7 @@ static __declspec(noinline) void func_000BB020(int index)
     int func_001105E0(...), func_00110060(...), func_0012F120(...), func_0012FCF0(float *, float);
     int vec3_rotate(float *, float *);
     int vec3_add_to(float *, float *);
-    int func_0012EE00(float *, float *, float *);
+    int vec3_cross(float *, float *, float *);
     float func_0012EA60(float *);
     int func_00130590(float *);
     int o = index * 0x1f0;
@@ -52,9 +52,9 @@ static __declspec(noinline) void func_000BB020(int index)
     m[4] = up[0];
     m[5] = up[1];
     m[6] = up[2];
-    func_0012EE00(&m[0], up, &m[8]);
+    vec3_cross(&m[0], up, &m[8]);
     func_0012EA60(&m[0]);
-    func_0012EE00(&m[8], &m[0], &m[4]);
+    vec3_cross(&m[8], &m[0], &m[4]);
     func_0012EA60(&m[8]);
     func_00130590(m);
     func_001105E0(*(int *)(*(int *)(D_00314418 + o) + 0x2c), m, 0);

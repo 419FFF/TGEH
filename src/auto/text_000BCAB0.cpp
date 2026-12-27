@@ -114,7 +114,7 @@ struct S_BD6E0 {
 extern void func_0012F120(unsigned*);
 extern void vec3_sub(unsigned*, float*, float*);
 extern float func_0012EA60(unsigned*);
-extern void func_0012EE00(unsigned*, unsigned*, unsigned*);
+extern void vec3_cross(unsigned*, unsigned*, unsigned*);
 #pragma optimize("y", on)
 void _func_000BCAB0(float *out, float *a, float *b, float t)
 {
@@ -134,9 +134,9 @@ void _func_000BCAB0(float *out, float *a, float *b, float t)
     func_0012F120((unsigned *)m.m);
     vec3_sub((unsigned *)&m.m[8], b, p);
     func_0012EA60((unsigned *)&m.m[8]);
-    func_0012EE00((unsigned *)&m.m[0], (unsigned *)up, (unsigned *)&m.m[8]);
+    vec3_cross((unsigned *)&m.m[0], (unsigned *)up, (unsigned *)&m.m[8]);
     func_0012EA60((unsigned *)&m.m[0]);
-    func_0012EE00((unsigned *)&m.m[4], (unsigned *)&m.m[8], (unsigned *)&m.m[0]);
+    vec3_cross((unsigned *)&m.m[4], (unsigned *)&m.m[8], (unsigned *)&m.m[0]);
     func_0012EA60((unsigned *)&m.m[4]);
     m.m[12] = p[0];
     m.m[13] = p[1];

@@ -225,7 +225,7 @@ void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6
   float func_00131250(float);
   float func_00131230(float);
   float func_0012EA60(float *);
-  void func_0012EE00(float *, float *, float *);
+  void vec3_cross(float *, float *, float *);
   struct V { float x, y, z; };
   float a[3];
   V b;
@@ -254,16 +254,16 @@ void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6
         a[2] = 0.0f;
       }
       a[1] = 0.0f;
-      func_0012EE00(c, (float *)&b, a);
+      vec3_cross(c, (float *)&b, a);
       func_0012EA60(c);
-      func_0012EE00(a, c, (float *)&b);
+      vec3_cross(a, c, (float *)&b);
       func_0012EA60(a);
     } else {
       b = *(V *)p1;
       c[0] = 0.0f; c[1] = 1.0f; c[2] = 0.0f;
-      func_0012EE00(a, (float *)&b, c);
+      vec3_cross(a, (float *)&b, c);
       func_0012EA60(a);
-      func_0012EE00(c, a, (float *)&b);
+      vec3_cross(c, a, (float *)&b);
       func_0012EA60(c);
     }
     q[8] = ((int *)a)[0];

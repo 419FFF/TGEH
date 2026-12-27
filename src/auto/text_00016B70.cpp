@@ -58,7 +58,7 @@ void func_00016B70(void *param_1)
   extern float g_game_time;
   extern int D_00324AFC, D_003251B8, D_00308158, D_00313B54, g_player;
   float func_0012EA60(void *);
-  void func_0012EE00(void *, void *, void *);
+  void vec3_cross(void *, void *, void *);
   void func_0012F0F0(void *);
   void func_0012F7A0(void *, void *);
   int func_000F8F40(int);
@@ -104,9 +104,9 @@ void func_00016B70(void *param_1)
   up.x = 0.0f;
   up.y = 1.0f;
   up.z = 0.0f;
-  func_0012EE00(&right, &up, &dir);
+  vec3_cross(&right, &up, &dir);
   func_0012EA60(&right);
-  func_0012EE00(&up, &dir, &right);
+  vec3_cross(&up, &dir, &right);
   func_0012EA60(&up);
   func_0012F0F0(&matrix);
   memset(swing, 0, sizeof(swing));

@@ -36,7 +36,7 @@
     void func_0012F160(SwingMtx *, SwingMtx *, SwingMtx *);
     void func_00130590(SwingMtx *);
     float func_0012EA60(SwingVec *);
-    void func_0012EE00(SwingVec *, SwingVec *, SwingVec *);
+    void vec3_cross(SwingVec *, SwingVec *, SwingVec *);
     void vec3_rotate(SwingVec *, SwingMtx *);
     void func_00068DA0(SwingMtx *, SwingVec4 *, SwingVec *);
     void func_0012F250(SwingMtx *, SwingMtx *, SwingMtx *);
@@ -260,9 +260,9 @@
         move.y = dir.y;
         move.z = dir.z;
         func_0012EA60(&move);
-        func_0012EE00(&side, &move, (SwingVec *)&base);
+        vec3_cross(&side, &move, (SwingVec *)&base);
         func_0012EA60(&side);
-        func_0012EE00(&turn, &side, &move);
+        vec3_cross(&turn, &side, &move);
         if (D_00313B54 != 5) {
             func_0012F120(&mtx);
             func_0012FCF0(&mtx, self->yaw);

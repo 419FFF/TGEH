@@ -47,7 +47,7 @@ void Air_Update(SweepObject *owner, AirState *air)
   void func_0012F7A0(float *, SweepMatrix *);
   char func_00069E60(float *, float *, SweepList *, TraceHit *, int);
   void func_0012E6D0(float *, const float *, const float *);
-  void func_0012EE00(float *, const float *, const float *);
+  void vec3_cross(float *, const float *, const float *);
   float func_0012EA60(float *);
   void func_0012ECA0(float *, float);
 
@@ -134,11 +134,11 @@ void Air_Update(SweepObject *owner, AirState *air)
     up[2] = 0.0f;
     func_0012E6D0(edge1, &hit.b.x, &hit.a.x);
     func_0012E6D0(edge2, &hit.c.x, &hit.a.x);
-    func_0012EE00(normal, edge1, edge2);
+    vec3_cross(normal, edge1, edge2);
     func_0012EA60(normal);
-    func_0012EE00(side, normal, up);
+    vec3_cross(side, normal, up);
     func_0012EA60(side);
-    func_0012EE00(slide, normal, side);
+    vec3_cross(slide, normal, side);
     slide[1] = 0.0f;
     func_0012EA60(slide);
     func_0012ECA0(slide, D_001E461C * 50.0f);

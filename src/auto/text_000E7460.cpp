@@ -176,7 +176,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
   int func_0012F120(...);
   int vec3_sub(...);
   float func_0012EA60(...);
-  int func_0012EE00(...);
+  int vec3_cross(...);
   int func_001105E0(...);
   int func_00110000(...);
   int func_00110330(...);
@@ -229,9 +229,9 @@ void slot_update_state(int actor, int param_2, int slot_index)
     func_0012F120(&rot);
     vec3_sub(&rot.row[2], &v0, &v1);
     func_0012EA60(&rot.row[2]);
-    func_0012EE00(&rot.row[0], &up, &rot.row[2]);
+    vec3_cross(&rot.row[0], &up, &rot.row[2]);
     func_0012EA60(&rot.row[0]);
-    func_0012EE00(&rot.row[1], &rot.row[2], &rot.row[0]);
+    vec3_cross(&rot.row[1], &rot.row[2], &rot.row[0]);
     func_0012EA60(&rot.row[1]);
     rot.row[3].x = v1.x;
     rot.row[3].y = v1.y;

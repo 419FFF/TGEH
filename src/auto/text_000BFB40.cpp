@@ -21,7 +21,7 @@ void func_000BFB40(char param_1)
   int func_00110060(...);
   int vec3_sub(...);
   double func_0012EA60(...);
-  int func_0012EE00(...);
+  int vec3_cross(...);
   extern unsigned int *D_00314E54;
   extern int D_00314D90, g_player;
   extern float D_001D541C;
@@ -48,9 +48,9 @@ void func_000BFB40(char param_1)
     b[0] = 0;
     b[1] = 0x3f800000;
     b[2] = 0;
-    func_0012EE00(c, b, a);
+    vec3_cross(c, b, a);
     func_0012EA60(c);
-    func_0012EE00(b, a, c);
+    vec3_cross(b, a, c);
     func_0012EA60(b);
     puVar1 = D_00314E54;
     d = c[0];

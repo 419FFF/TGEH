@@ -32,7 +32,7 @@ void _func_00022680(float *out, float *src, float *axis, float angle)
   float _func_0012EA60(float *);
   void _func_00131270(float, float *, float *);
   float _func_0012E8C0(float *, float *);
-  void _func_0012EE00(float *, float *, float *);
+  void vec3_cross(float *, float *, float *);
   extern float float_0_0;
   float proj[3];
   float cross[3];
@@ -50,7 +50,7 @@ void _func_00022680(float *out, float *src, float *axis, float angle)
     rej[i] = src[i] - v;
     i++;
   } while (i != 3);
-  _func_0012EE00(cross, rej, axis);
+  vec3_cross(cross, rej, axis);
   if ((long double)float_0_0 == (long double)cross[0] && (long double)float_0_0 == (long double)cross[1] && (long double)float_0_0 == (long double)cross[2]) {
     out[0] = src[0];
     out[1] = src[1];
@@ -64,7 +64,7 @@ void _func_00022680(float *out, float *src, float *axis, float angle)
   } while (i != 3);
 }
 
-void func_00022780(int a,int b,int c,int d){int func_00022680(...);int func_0012EE00(...);float func_0012EA60(...);int vec3_sub(...);int vec3_add(...);char tmp[12];func_00022680(a,a,c,d);func_00022680(a+16,a+16,c,d);func_0012EE00(a+32,a,a+16);(void)func_0012EA60(a+32);vec3_sub(tmp,a+48,b);func_00022680(tmp,tmp,c,d);vec3_add(a+48,tmp,b);}
+void func_00022780(int a,int b,int c,int d){int func_00022680(...);int vec3_cross(...);float func_0012EA60(...);int vec3_sub(...);int vec3_add(...);char tmp[12];func_00022680(a,a,c,d);func_00022680(a+16,a+16,c,d);vec3_cross(a+32,a,a+16);(void)func_0012EA60(a+32);vec3_sub(tmp,a+48,b);func_00022680(tmp,tmp,c,d);vec3_add(a+48,tmp,b);}
 
 #pragma optimize("y", on)
 void func_00022800(int a)
