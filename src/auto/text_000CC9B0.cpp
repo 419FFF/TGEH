@@ -50,6 +50,8 @@ void _func_000CC9B0(void)
 
 char _func_000CCB10(int param) { extern int D_001DAAA0; extern int func_0013F2E9(int, int*); int p; if (param != 0 && (p=*(int*)(param+0x7c)) != 0 && func_0013F2E9(*(int*)(p+0xc),&D_001DAAA0) == 0) return 0; return 1; }
 
+// Plays a sound the first time each of four trigger flags is set, then copies the
+// four flags into the visibility of four child nodes of the scene object.
 void func_000CCB40(void)
 {
   extern unsigned char D_00318D1D, D_00318D1C, D_00318E31, D_00318E30, D_0031A9E1, D_0031A9E0, D_0031A9B5, D_0031A9B4;
