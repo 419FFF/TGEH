@@ -3,6 +3,8 @@
 #include "ghidra.h"
 #include <string.h>
 
+// Loads a level by name: records which level it is in the collected-flags word
+// (one bit per level), then loads the level's .sub script and starts it.
 void Level_Load(char *name)
 {
   extern int D_001E599C, D_00313B54, D_00311520, D_0032459C, D_00313B6C, D_00313A94, D_00307D08;
