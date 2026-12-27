@@ -222,9 +222,9 @@ found:
   D_002F7310 = i;
 }
 
-// Per-frame update for the current player's pick/target: if the player is in state 0x1c or 0x1d
-// it does nothing; otherwise it looks for a matching entry in the player's list and the
-// shared entry table. When one is found it runs the action on it; when none is, it resets the entry.
+// Per-frame update for the current player's target. In states other than 0x1c and 0x1d it looks
+// for a matching entry in the player's list and the shared entry table; if one is found it runs
+// the action on it, otherwise (and in states 0x1c and 0x1d) it resets the player's entry.
 void func_000639A0(void)
 {
   extern int g_player, D_002F730C, D_002F7308, D_001E3B30, D_00313B60, D_002F7310;
