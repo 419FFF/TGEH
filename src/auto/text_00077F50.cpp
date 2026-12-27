@@ -174,9 +174,9 @@ void func_00077F50(void)
 }
 #pragma optimize("", on)
 
-// Builds a particle mesh in *mesh (15 vertices of position, colour and
-// texture coordinates) and sets up its emitter q: 30 random points on a
-// sphere-like shell, 10 random colours and a fixed quad.
+// Builds a particle mesh in *mesh (15 random points on a ring, 10 vertices with
+// fixed colour, and a quad) and sets up its emitter: parameters sent to the
+// emitter by the func_0011CE* calls below.
 void func_00078540(int *mesh, int emitter)
 {
   int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
