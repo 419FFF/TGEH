@@ -35,7 +35,7 @@ void func_00060F70(void)
   unsigned char func_00060B60(Point60 *, Point60 *, Point60 *);
   extern int D_00313B60;
   extern Point60 D_002EEFD8;
-  extern unsigned char D_002EEFED, D_002EEFD0, D_002EEFEC;
+  extern unsigned char camera_ground_dirty, D_002EEFD0, D_002EEFEC;
   extern float D_002EEFD4;
   Pos60 *camera;
   Point60 ray[2];
@@ -43,7 +43,7 @@ void func_00060F70(void)
   func_00060980();
   ListSwap60 swap;
   func_001100A0(D_00313B60, &camera);
-  if (D_002EEFED) {
+  if (camera_ground_dirty) {
     ray[0].set(camera[4]);
     ray[1].set(camera[4]);
     ray[0].y += 10000.0f;
@@ -52,7 +52,7 @@ void func_00060F70(void)
       D_002EEFEC = 1;
       D_002EEFD4 = 10000.0f;
     }
-    D_002EEFED = 0;
+    camera_ground_dirty = 0;
   } else if (func_00060B60(&D_002EEFD8, (Point60 *)&camera[4], 0)) {
     if (D_002EEFD8.y > camera[4].y)
       D_002EEFEC = 1;

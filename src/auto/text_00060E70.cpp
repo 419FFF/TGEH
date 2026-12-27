@@ -36,7 +36,7 @@ void func_00060EC0(void) {
 void func_00060ED0(void)
 {
   extern int D_00313B60, D_002EF008, g_game_time, D_002EF010, D_002EF000;
-  extern char D_002EEFED;
+  extern char camera_ground_dirty;
   int func_00110420(...);
   int func_0009DAC0(...);
   int func_00110480(...);
@@ -55,7 +55,7 @@ void func_00060ED0(void)
   func_00110000(D_00313B60);
   *(float *)&D_002EF010 = *(float *)&g_game_time;
   *(float *)&D_002EF000 = *(float *)&g_game_time;
-  D_002EEFED = 1;
+  camera_ground_dirty = 1;
 }
 
 void func_00060F60(void)

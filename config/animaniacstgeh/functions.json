@@ -562117,6 +562117,7 @@
   "D_002EEEB8": "g_cameraLedgeBlend",
   "D_002EEF08": "g_cameraPosition",
   "D_002EEF30": "g_cameraMatrix",
+  "D_002EEFED": "camera_ground_dirty",
   "D_002F76FC": "keyframe_time",
   "D_002F770C": "keyframe_state",
   "D_002F7710": "keyframe_hold_timer",
