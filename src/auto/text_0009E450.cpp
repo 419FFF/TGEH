@@ -447,45 +447,47 @@ void func_0009F160(void)
 }
 
 extern unsigned char D_00311514, D_0031151C, D_0031151D;
+/* Applies the saved settings of the current slot (D_00313B54 - 3) to the config
+   tables, resets the object list, then refreshes the per-object flags and values. */
 void func_0009F1C0(void)
 {
-  unsigned char* p = (unsigned char*)D_003104D8 + (D_00313B54 - 3) * 0x2b4;
+  unsigned char* slot = (unsigned char*)D_003104D8 + (D_00313B54 - 3) * 0x2b4;
   D_00311514 = (char)D_00313B54;
   func_000A4260(0);
   func_000A4120(0);
-  if (*p == 0) return;
-  CfgFile* tbl = ((ObjDesc*)D_00308158)->file;
+  if (*slot == 0) return;
+  CfgFile* table = ((ObjDesc*)D_00308158)->file;
   unsigned k = 0, index = 0;
-  for (unsigned i = 0; i < tbl->n; i++) {
-    CfgEntry* e = &tbl->e[i];
-    if (e->type == 2) {
-      if (e->sub == 0) {
-        (*(CfgVal**)(D_00308158 + 0x24))[k].v[0] = ((int*)(p + 4))[index++];
+  for (unsigned i = 0; i < table->n; i++) {
+    CfgEntry* entry = &table->e[i];
+    if (entry->type == 2) {
+      if (entry->sub == 0) {
+        (*(CfgVal**)(D_00308158 + 0x24))[k].v[0] = ((int*)(slot + 4))[index++];
       }
       k++;
     }
   }
-  unsigned n = 0, j;
+  unsigned count = 0, j;
   for (j = 0; j < D_003104B4; j++) {
     if (g_objects[j] != 0) {
       if (*object_get_property(g_objects[j], &D_001D74D4, 0) == 0x40800000) {
-        if (*object_get_property(g_objects[j], &D_001D32D8, 0) != 0x41600000 && (p[(n >> 3) + 0x25c] & (1 << (n & 7))))
+        if (*object_get_property(g_objects[j], &D_001D32D8, 0) != 0x41600000 && (slot[(count >> 3) + 0x25c] & (1 << (count & 7))))
           func_00027C80(g_objects[j]);
-        n++;
+        count++;
       }
     }
   }
   unsigned m = 1;
-  int* nm = D_001E39B0;
+  int* name = D_001E39B0;
   int c = 0x16;
   do {
-    float* f = (float*)object_get_property(D_00308158, *nm, 0);
+    float* f = (float*)object_get_property(D_00308158, *name, 0);
     if (f) {
       if (m != 1) {
         if (m > 3 && m <= 7 && *f > float_0_0) func_000A40A0(m - 4, 2);
       } else func_000A40E0((int)*f);
     }
-    nm++; m++;
+    name++; m++;
   } while (--c);
   if (D_0031151C == 0) D_0031151C = D_0031151D;
   func_000A2D70();
