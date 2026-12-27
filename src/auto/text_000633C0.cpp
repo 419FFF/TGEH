@@ -222,6 +222,9 @@ found:
   D_002F7310 = i;
 }
 
+// Per-frame update for the current player's pick/target: if the player is in state 0x1c or 0x1d
+// it does nothing; otherwise it looks for a matching entry in the player's list and the
+// shared entry table. When one is found it runs the action on it; when none is, it resets the entry.
 void func_000639A0(void)
 {
   extern int g_player, D_002F730C, D_002F7308, D_001E3B30, D_00313B60, D_002F7310;
@@ -237,67 +240,67 @@ void func_000639A0(void)
   float func_00068CF0(...);
   int func_00063530(int);
   int func_0005F310(...);
-  int *piVar1;
-  int iVar4, iVar5, local_68;
-  int *piVar6, *piVar7;
-  int *puVar2;
-  float fRes;
+  int *curState;
+  int i, j, found;
+  int *entry, *ent;
+  int *obj;
+  float scale;
   char *slot;
-  __declspec(align(16)) int local_60[4];
-  __declspec(align(16)) int local_50[16];
+  __declspec(align(16)) int query[4];
+  __declspec(align(16)) int xform[16];
 
   func_00060980();
   func_00060AA0();
-  piVar1 = *(int **)(g_player + 0x110);
-  if (*piVar1 != 0x1c && *piVar1 != 0x1d) {
+  curState = *(int **)(g_player + 0x110);
+  if (*curState != 0x1c && *curState != 0x1d) {
     if (D_002EF600[D_002F730C * 0x1f8] == 0)
       return;
-    func_00063270(local_60);
-    iVar5 = 0;
+    func_00063270(query);
+    i = 0;
     if (0 < *(int *)(D_002EF5FC + D_002F730C * 0x1f8)) {
       do {
-        if (func_000679D0(*(int *)(D_002EF50C + (D_002F730C * 0x7e + iVar5) * 4), local_60) != 0)
+        if (func_000679D0(*(int *)(D_002EF50C + (D_002F730C * 0x7e + i) * 4), query) != 0)
           return;
-        iVar5++;
-      } while (iVar5 < *(int *)(D_002EF5FC + D_002F730C * 0x1f8));
+        i++;
+      } while (i < *(int *)(D_002EF5FC + D_002F730C * 0x1f8));
     }
-    local_68 = 0;
+    found = 0;
     if (0 < D_002F7308) {
-      piVar6 = (int *)D_002EF5FC;
+      entry = (int *)D_002EF5FC;
       do {
-        iVar4 = 0;
-        if (0 < *piVar6) {
-          piVar7 = piVar6 - 0x3c;
+        j = 0;
+        if (0 < *entry) {
+          ent = entry - 0x3c;
           do {
-            *(char *)(piVar6 + 1) = 0;
-            if (func_000679D0(*piVar7, local_60) != 0) {
-              *(char *)(piVar6 + 1) = 1;
+            *(char *)(entry + 1) = 0;
+            if (func_000679D0(*ent, query) != 0) {
+              *(char *)(entry + 1) = 1;
               goto found;
             }
-            if (*(char *)(piVar6 + 1) != 0) goto found;
-            iVar4++;
-            piVar7++;
-          } while (iVar4 < *piVar6);
+            if (*(char *)(entry + 1) != 0) goto found;
+            j++;
+            ent++;
+          } while (j < *entry);
         }
-        local_68++;
-        piVar6 += 0x7e;
-      } while (local_68 < D_002F7308);
+        found++;
+        entry += 0x7e;
+      } while (found < D_002F7308);
     }
     slot = D_002EF508 + D_002F730C * 0x1f8;
     goto fail2;
 found:
-    if (*piVar1 != 0xf || piVar1[0xd5] != 2)
+    if (*curState != 0xf || curState[0xd5] != 2)
       func_0005D410(D_001E3B30, D_002EF4E4, D_002EF4F4);
     func_0005CCC0(0x17);
-    puVar2 = *(int **)(D_002EF508 + local_68 * 0x1f8);
-    func_00110060(D_00313B60, local_50);
-    *(int *)D_002EF4F4 = local_50[12];
-    D_002EF4F8 = local_50[13];
-    D_002EF4FC = local_50[14];
-    D_002EF500 = local_50[15];
-    fRes = func_00068CF0(*puVar2, D_002EF4F4, 10);
-    _func_00063530(puVar2, fRes);
-    D_002F7310 = local_68;
+    obj = *(int **)(D_002EF508 + found * 0x1f8);
+    func_00110060(D_00313B60, xform);
+    *(int *)D_002EF4F4 = xform[12];
+    D_002EF4F8 = xform[13];
+    D_002EF4FC = xform[14];
+    D_002EF500 = xform[15];
+    scale = func_00068CF0(*obj, D_002EF4F4, 10);
+    _func_00063530(obj, scale);
+    D_002F7310 = found;
     return;
   }
   slot = D_002EF508 + D_002F730C * 0x1f8;
