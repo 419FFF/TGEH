@@ -152,7 +152,7 @@ void _func_00051C80(int object, int shot)
   *(float *)(shot + 0x158) = angle_from_xz(facing.x, facing.z);
   *(char *)(shot + 0x12c) = 0xff;
   for (i = 0; i != *(int *)(*(int *)(*(int *)(shot + 0x68) + 8) + 0xd4); i++) {
-    if (object == *(int *)(*(int *)(*(int *)(shot + 0x68) + 8) + 0xd8) + i * 8) {
+    if (object == *(int *)(*(int *)(*(int *)(*(int *)(shot + 0x68) + 8) + 0xd8) + i * 8)) {
       *(char *)(shot + 0x12c) = i;
       return;
     }
