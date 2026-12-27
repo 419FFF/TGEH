@@ -84,7 +84,11 @@ __forceinline void SetFade6F990(int state, float value, float time)
     }
 }
 
-void func_0006F990(void)
+// Draws the scene with the fade and the camera view for the current level. The fade
+// is started or ended when the camera target's visibility flag changes; while the
+// view is up, the overlay objects are drawn, and each animated item in the object
+// table has its animation state reset before the final pass.
+void _func_0006F990(void)
 {
     extern int D_00307DF8, D_001E3CD8, D_002FA058, D_002FA068, D_002FA078, D_002FA064, D_002FA07C, D_00313B60, D_00324AFC;
     extern float D_002FA080, D_002FA060, D_002FA06C, D_002FA070, D_002FA074;
