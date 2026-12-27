@@ -5,7 +5,10 @@
 
 struct SoundBits { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 
-void _func_001034C0(int* source, int queued)
+// Per-frame update of one sound emitter: a queued sound waits for its turn, a playing one is
+// checked against the listener's range and the sound-play limit, and when several voices of
+// the same bank compete one of them is taken over. Sets its volume, pitch and pan and plays it.
+void _func_001034C0(int* sound, int queued)
 {
     extern unsigned char D_001E5EC9;
     extern int D_00324D28, D_00324D2C, D_00324EA4;
@@ -34,7 +37,7 @@ void _func_001034C0(int* source, int queued)
     if (D_001E5EC9 == 0)
         return;
     int mode = D_00324D28;
-    char* info = (char*)source[0x1e];
+    char* info = (char*)sound[0x1e];
     int zero = 0;
     if (info) {
         unsigned char global = (unsigned char)(*(unsigned short*)(info + 0x32) >> 6) & 1;
@@ -43,51 +46,51 @@ void _func_001034C0(int* source, int queued)
     }
     if (mode == 2)
         return;
-    if (D_00324EA8 && D_00324EA8(source))
+    if (D_00324EA8 && D_00324EA8(sound))
         return;
     int one = 0x3f800000;
-    source[0x2b] = one;
-    source[0x27] = one;
-    source[0x2c] = zero;
-    unsigned char* flags = (unsigned char*)source + 0xb6;
+    sound[0x2b] = one;
+    sound[0x27] = one;
+    sound[0x2c] = zero;
+    unsigned char* flags = (unsigned char*)sound + 0xb6;
     if ((char)queued) {
-        if (source[0x23] || source[0x22])
+        if (sound[0x23] || sound[0x22])
             return;
         *flags &= ~2;
-        source[0x2a] = zero;
-        source[0x38] = D_00324D2C;
-        _func_0011C3B0(&D_00324BF4, source + 0x22, source);
+        sound[0x2a] = zero;
+        sound[0x38] = D_00324D2C;
+        _func_0011C3B0(&D_00324BF4, sound + 0x22, sound);
         D_00324EA4 += 1;
         return;
     }
-    register int parent = source[0x1f];
+    register int parent = sound[0x1f];
     *(unsigned short*)flags &= ~4;
     if (parent)
-        _func_00101990(source, 4, ~*(unsigned char*)(*(int*)(parent + 0x2c) + 0x20) & 1);
+        _func_00101990(sound, 4, ~*(unsigned char*)(*(int*)(parent + 0x2c) + 0x20) & 1);
     unsigned short state = *(unsigned short*)flags;
     bool playing = state >> 3 & 1;
     bool ready = state >> 2 & 1;
     if (!playing && !ready)
         return;
-    source[0x2a] = one;
-    if (_func_00131760() < *(float*)(source[0x1e] + 0x88))
+    sound[0x2a] = one;
+    if (_func_00131760() < *(float*)(sound[0x1e] + 0x88))
         return;
-    _func_00103350(source);
-    if (!_func_00102810(source))
+    _func_00103350(sound);
+    if (!_func_00102810(sound))
         return;
-    info = (char*)source[0x1e];
+    info = (char*)sound[0x1e];
     unsigned char streamed = (unsigned char)(*(unsigned short*)(info + 0x32) >> 1) & 1;
     if (!streamed && !((double)float_0_0 != D_00324D30))
         return;
     if (!((volatile SoundBits*)(info + 0x32))->b0 && !((double)D_001D27B0 != D_00324D30))
         return;
-    _func_00102870(source);
-    if (_func_001019D0(source) >= *(float*)(source[0x1e] + 0x38))
+    _func_00102870(sound);
+    if (_func_001019D0(sound) >= *(float*)(sound[0x1e] + 0x38))
         return;
-    _func_00102E80(source);
-    if (!source[0x2e]) {
-        float loudness = _func_001019D0(source);
-        int* node = *(int**)(source[0x1e] + 8);
+    _func_00102E80(sound);
+    if (!sound[0x2e]) {
+        float loudness = _func_001019D0(sound);
+        int* node = *(int**)(sound[0x1e] + 8);
         int* selected = 0;
         while (node) {
             int* other = (int*)node[1];
@@ -113,61 +116,61 @@ void _func_001034C0(int* source, int queued)
         if (!selected)
             return;
         _func_00102E80(selected);
-        source[0x2e] = selected[0x2e];
+        sound[0x2e] = selected[0x2e];
         selected[0x2e] = 0;
         int* previous = selected + 0x2f;
-        int offset = (char*)source - (char*)selected;
+        int offset = (char*)sound - (char*)selected;
         for (int n = 4; n; --n) {
             *(int*)((char*)previous + offset) = *previous;
             *previous++ = 0;
         }
         unsigned char* selectedFlags = (unsigned char*)selected + 0xb6;
         bool old = *flags >> 4 & 1;
-        _func_00101990(source, 0x10, *selectedFlags >> 4 & 1);
+        _func_00101990(sound, 0x10, *selectedFlags >> 4 & 1);
         _func_00101990(selected, 0x10, old);
         old = *flags >> 5 & 1;
-        _func_00101990(source, 0x20, *selectedFlags >> 5 & 1);
+        _func_00101990(sound, 0x20, *selectedFlags >> 5 & 1);
         _func_00101990(selected, 0x20, old);
         one = 0x3f800000;
     }
-    source[0x38] = D_00324D2C;
-    _func_00103350(source);
-    _func_00102A80(source);
+    sound[0x38] = D_00324D2C;
+    _func_00103350(sound);
+    _func_00102A80(sound);
     state = *(unsigned short*)flags;
     bool busy = state >> 5 & 1;
     bool paused = state >> 4 & 1;
     if (busy | paused)
         return;
-    _func_00102A20(source);
-    unsigned controller = source[0x21];
+    _func_00102A20(sound);
+    unsigned controller = sound[0x21];
     if (controller) {
         unsigned char tracked;
         if ((double)float_0_0 != *(float*)(controller + 0x320) &&
-            (tracked = (unsigned char)(*(unsigned short*)(source[0x1e] + 0x32) >> 2) & 1, tracked))
-            _func_00128920(source[0x2e], 1);
+            (tracked = (unsigned char)(*(unsigned short*)(sound[0x1e] + 0x32) >> 2) & 1, tracked))
+            _func_00128920(sound[0x2e], 1);
         else
-            _func_00128920(source[0x2e], 0);
+            _func_00128920(sound[0x2e], 0);
     }
-    _func_00128960(source[0x2e], 0);
-    if (!((double)float_0_0 != *(float*)(source + 0x33)))
+    _func_00128960(sound[0x2e], 0);
+    if (!((double)float_0_0 != *(float*)(sound + 0x33)))
         return;
-    if (*(unsigned char*)(source[0x1e] + 0x30) > 1) {
+    if (*(unsigned char*)(sound[0x1e] + 0x30) > 1) {
         int key = _func_00131310() & 0xfff;
-        int slot = key % (*(unsigned char*)(source[0x1e] + 0x30) - 1);
-        int handle = source[0x2f + slot];
-        source[0x2f + slot] = source[0x2e];
-        source[0x2e] = handle;
-        float gain = *(float*)(source + 0x34 + slot);
-        source[0x34 + slot] = source[0x33];
-        *(float*)(source + 0x33) = gain;
+        int slot = key % (*(unsigned char*)(sound[0x1e] + 0x30) - 1);
+        int handle = sound[0x2f + slot];
+        sound[0x2f + slot] = sound[0x2e];
+        sound[0x2e] = handle;
+        float gain = *(float*)(sound + 0x34 + slot);
+        sound[0x34 + slot] = sound[0x33];
+        *(float*)(sound + 0x33) = gain;
     }
-    info = (char*)source[0x1e];
-    *(float*)(source + 0x2c) = _func_001314B0(2.0f, (_func_00131760() * *(float*)(info + 0x68) + *(float*)(info + 0x64)) * D_001D6C2C) * *(float*)(source + 0x33);
-    source[0x29] = one;
-    _func_00102020(source, 1, source[0x25]);
-    _func_00102070(source, 1, *(float*)(source + 0x26) * *(float*)(source + 0x2c) * *(float*)(source + 0x27));
-    _func_00128A80(source[0x2e], 0, one);
-    _func_0011C3B0(&D_00324BDC, source + 0x22, source);
+    info = (char*)sound[0x1e];
+    *(float*)(sound + 0x2c) = _func_001314B0(2.0f, (_func_00131760() * *(float*)(info + 0x68) + *(float*)(info + 0x64)) * D_001D6C2C) * *(float*)(sound + 0x33);
+    sound[0x29] = one;
+    _func_00102020(sound, 1, sound[0x25]);
+    _func_00102070(sound, 1, *(float*)(sound + 0x26) * *(float*)(sound + 0x2c) * *(float*)(sound + 0x27));
+    _func_00128A80(sound[0x2e], 0, one);
+    _func_0011C3B0(&D_00324BDC, sound + 0x22, sound);
 }
 
 void func_00103960(int param_1, undefined4 param_2, undefined4 param_3)
