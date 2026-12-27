@@ -879,7 +879,11 @@ void _func_000A1480(int param_1, int param_2)
   *(int *)(param_1 + 0x14) = _func_00116A90(param_2 * 0x18, 1, 1);
 }
 
-char *_func_000A14A0(char *self, char *name, int index, int type, int arg)
+// Adds an entry to the table of object `set` (the file's base path at +0xc, entries at +0x14,
+// count at +0x10, skeleton handle at +0x34) for the resource called `name`, of the given kind:
+// 1 loads the .skl skeleton, 2 and 5 take a handle from their loaders, 3 and 4 take the
+// animation `index` (loading the skeleton first if needed). Returns the new entry.
+char *_func_000A14A0(char *set, char *name, int index, int kind, int arg)
 {
   extern char D_001D73E4[];
   extern char * g_string_pool;
@@ -892,19 +896,19 @@ char *_func_000A14A0(char *self, char *name, int index, int type, int arg)
   char *p;
   char *copy;
 
-  entry = *(char **)(self + 0x14) + (*(int *)(self + 0x10))++ * 0x18;
-  strcpy(buf, name + strlen(*(char **)(self + 0xc)));
+  entry = *(char **)(set + 0x14) + (*(int *)(set + 0x10))++ * 0x18;
+  strcpy(buf, name + strlen(*(char **)(set + 0xc)));
   p = func_0013E600(buf, D_001D73E4);
   if (p) *p = 0;
   copy = string_pool_add(g_string_pool, buf);
   *(char **)(entry + 0xc) = copy;
-  *(int *)(entry + 0x14) = type;
-  switch (type) {
+  *(int *)(entry + 0x14) = kind;
+  switch (kind) {
   case 1:
-    strcpy(path, *(char **)(self + 0xc));
+    strcpy(path, *(char **)(set + 0xc));
     strcat(path, copy);
     strcat(path, ".skl");
-    *(int *)(self + 0x34) = *(int *)(entry + 0x10) = func_00115380(path, arg);
+    *(int *)(set + 0x34) = *(int *)(entry + 0x10) = func_00115380(path, arg);
     break;
   case 2:
     *(int *)(entry + 0x10) = func_00125470();
@@ -912,18 +916,18 @@ char *_func_000A14A0(char *self, char *name, int index, int type, int arg)
     break;
   case 3:
   case 4:
-    if (*(int *)(self + 0x34) == 0)
+    if (*(int *)(set + 0x34) == 0)
       goto load;
-    if (func_00115100(*(int *)(self + 0x34), index) == -1) {
+    if (func_00115100(*(int *)(set + 0x34), index) == -1) {
 load:
       func_00117100();
-      func_00115410(*(int *)(self + 0x34), 0);
+      func_00115410(*(int *)(set + 0x34), 0);
       func_00117130();
-      func_00115100(*(int *)(self + 0x34), index);
-      *(int *)(entry + 0x10) = func_00115AB0(*(int *)(self + 0x34), func_00115100(*(int *)(self + 0x34), index));
-      func_001153F0(*(int *)(self + 0x34));
+      func_00115100(*(int *)(set + 0x34), index);
+      *(int *)(entry + 0x10) = func_00115AB0(*(int *)(set + 0x34), func_00115100(*(int *)(set + 0x34), index));
+      func_001153F0(*(int *)(set + 0x34));
     } else {
-      *(int *)(entry + 0x10) = func_00115AB0(*(int *)(self + 0x34), func_00115100(*(int *)(self + 0x34), index));
+      *(int *)(entry + 0x10) = func_00115AB0(*(int *)(set + 0x34), func_00115100(*(int *)(set + 0x34), index));
     }
     break;
   case 5:
