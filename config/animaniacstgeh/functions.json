@@ -562203,6 +562203,7 @@
   "func_0002FD50": "actor_update_ik_targets",
   "func_000328C0": "fall_update_airborne",
   "func_00034360": "Actor_UpdateAnim",
+  "func_000397C0": "player_land_in_liquid",
   "func_0003A710": "Air_Update",
   "func_00042150": "slide_state_update",
   "func_00043710": "update_player_guarded",

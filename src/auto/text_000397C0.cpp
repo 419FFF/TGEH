@@ -23,7 +23,7 @@ extern char D_001D44F8;
 extern int g_player;
 extern int D_003080B0;
 #pragma optimize("y", on)
-void __cdecl _func_000397C0(int a, int *p)
+void __cdecl player_land_in_liquid(int a, int *p)
 {
     extern int _D_00313B54;
     extern char _D_001D44C4, _D_001D44B4, _D_001D44A4, _D_001D4490;

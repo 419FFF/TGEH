@@ -16,7 +16,7 @@ void func_00036820(int, int *); void slide_state_update(int, int *); void func_0
 void func_00036CA0(int, int *); void func_00036DC0(int, int *); void func_00037220(int, int *); void func_00037780(int, int *);
 void func_00038830(int, int *); void func_00038900(int, int *); void func_00039100(int, int *); void func_00039140(int, int *);
 void func_0002DA10(int, int *); void func_00039190(int, int *); void func_000391B0(int, int *); void func_00039220(int, int *);
-void func_00039380(int, int *); void func_00039550(int, int *); void func_000397C0(int, int *); void func_00039960(int, int *);
+void func_00039380(int, int *); void func_00039550(int, int *); void player_land_in_liquid(int, int *); void func_00039960(int, int *);
 void func_000399F0(int, int *); void func_00039AA0(int, int *); void func_00039C70(int, int *); void func_00039D30(int, int *);
 void func_00039F90(int, int *); void func_0003A470(int, int *); void func_0003A570(int, int *); void func_0003A630(int, int *);
 void Air_Update(int, int *); void func_0003AD10(int, int *); void func_0003AEB0(int, int *); void func_0003B8D0(int, int *);
@@ -150,7 +150,7 @@ void _func_00042590(int a)
     case 36: func_00039220(a, s); break;
     case 37: func_00039380(a, s); s[0] = 0x26;
     case 38: func_00039550(a, s); break;
-    case 76: func_000397C0(a, s); if (s[0] != 0x4d) break;
+    case 76: player_land_in_liquid(a, s); if (s[0] != 0x4d) break;
     case 77: func_00039960(a, s); break;
     case 39: func_000399F0(a, s); s[0] = 0x28;
     case 40: func_00039AA0(a, s); break;
