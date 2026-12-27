@@ -562184,6 +562184,7 @@
   "func_00080180": "flies_create",
   "func_00086EC0": "Banner_InitMesh",
   "func_000876D0": "sparkle_effect_update",
+  "func_00088BB0": "ring_effect_setup",
   "func_0008A5B0": "particle_emitter_init",
   "func_0008FC60": "draw_marks",
   "func_00091510": "effect_start",

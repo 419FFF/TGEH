@@ -383,7 +383,7 @@ void func_00088A50(int p, float f, char c)
   for (l = n->links; l && c; l = l->next) func_00088A50(l->child, f, c);
 }
 
-void _func_00088BB0(int *param_1, int param_2)
+void ring_effect_setup(int *param_1, int param_2)
 {
   struct Vec3 { float x, y, z; };
   struct Uv { float u, v; };
@@ -452,11 +452,11 @@ void _func_00088EC0(void)
   int _func_0011D270(...);
   int _func_0011D290(...);
   int _func_0011D2B0(...);
-  int _func_00088BB0(...);
+  int ring_effect_setup(...);
   int _func_00081460(...);
   int _func_00085E20(...);
   int _func_000688D0(...);
-  _func_0011D000(&_D_001D6D24, _func_00088BB0);
+  _func_0011D000(&_D_001D6D24, ring_effect_setup);
   _func_0011D270(&_D_001D6D24, _func_00081460);
   _func_0011D290(&_D_001D6D24, _func_00085E20);
   _func_0011D2B0(&_D_001D6D24, _func_000688D0);
