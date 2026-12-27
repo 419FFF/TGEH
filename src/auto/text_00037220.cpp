@@ -188,7 +188,7 @@ void func_00037220(int actor, int* data)
             *(float*)&r.y = 0.0f;
             float angle = func_00047510(r.x, r.z);
             float diff = func_00012070(angle, *(float*)(data + 199));
-            if (func_00131210(diff) > 1.0472f) {
+            if (func_00131210(diff) > 1.04719758f) {
                 hit.obj = 0;
                 hit.vec = 0;
             }

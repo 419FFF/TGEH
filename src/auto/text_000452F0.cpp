@@ -83,7 +83,7 @@ void _func_000452F0(void)
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-void _func_000454B0(int p){extern int g_player,_D_0000FFFF,_D_002EDDE8;extern float _D_001E461C,_D_001D2BE8;int _func_000A1D10(...),_func_0006D7A0(...);int s=*(int*)(g_player+0x110);_func_000A1D10(*(int*)(s+0x2b0),1,0,(int)&_D_0000FFFF,0x41c00000,0x3dcccccd);*(int*)s=0x56;__declspec(align(16)) int a[0x58];memset(a,0,sizeof(a));*(float*)(a+2)=(float)((double)_D_001E461C*_D_001D2BE8);a[0]=9;a[4]=0x41f00000;a[0x53]=(int)&_D_002EDDE8;_func_0006D7A0(p,s+0x10,a);}
+void _func_000454B0(int p){extern int g_player,_D_0000FFFF,_D_002EDDE8;extern float _D_001E461C,_D_001D2BE8;int _func_000A1D10(...),_func_0006D7A0(...);int s=*(int*)(g_player+0x110);_func_000A1D10(*(int*)(s+0x2b0),1,0,(int)&_D_0000FFFF,0x41c00000,0x3dcccccd);*(int*)s=0x56;__declspec(align(16)) int a[0x58];memset(a,0,sizeof(a));*(float*)(a+2)=(float)((double)_D_001D2BE8*_D_001E461C);a[0]=9;a[4]=0x41f00000;a[0x53]=(int)&_D_002EDDE8;_func_0006D7A0(p,s+0x10,a);}
 void func_00045550(undefined4 param_1, undefined4 *param_2)
 {
   int func_000A1F50(...);

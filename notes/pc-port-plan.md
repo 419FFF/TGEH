@@ -15,7 +15,7 @@ Measured from the project (`config/animaniacstgeh/functions.json` and the progra
 | Part | Functions | Port treatment |
 |---|---|---|
 | Game code (`.text`), matched | 3,849 | Keep, then clean up |
-| Game code, still open | 335 | Decompile (matching is not required for the port) |
+| Game code, still open | 0 | Done (27 December 2026) |
 | Game code, set aside (mostly C runtime assembly) | 94 | Use the PC runtime; rewrite the few that are the game's |
 | Direct3D (`D3D`) | 275 | Replace |
 | Graphics helpers (`XGRPH`, `D3DX`) | 789 | Replace |
@@ -88,7 +88,7 @@ Done when: a level can be played start to finish.
 
 ### Phase 3: replace the original code
 - Swap in matched C++ file by file, checking behaviour after each.
-- Decompile the remaining open functions.
+- Done: every function of the game's own matches, its references included (`references.md`).
 - Turn the `D_XXXXXXXX` addresses into named, typed variables. This is the slowest part, and it is what makes the
   code moddable. The names and structures already worked out in local notes are the starting point.
 - Remove code that exists only to match, such as fixed addresses and forced register use.

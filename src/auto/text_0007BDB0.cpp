@@ -365,12 +365,12 @@ void func_0007C990(void) {
     extern void func_0011D2B0(...);
     extern void func_0011D2D0(...);
     extern void func_0011D2F0(...);
-    func_0011D000(func_0007C760, &D_001D6660);
-    func_0011D270(func_0007C8E0, &D_001D6660);
-    func_0011D290(func_00079D10, &D_001D6660);
-    func_0011D2B0(func_0007C940, &D_001D6660);
-    func_0011D2D0(func_00092810, &D_001D6660);
-    func_0011D2F0(func_00083D60, &D_001D6660);
+    func_0011D000(&D_001D6660, func_0007C760);
+    func_0011D270(&D_001D6660, func_0007C8E0);
+    func_0011D290(&D_001D6660, func_00079D10);
+    func_0011D2B0(&D_001D6660, func_0007C940);
+    func_0011D2D0(&D_001D6660, func_00092810);
+    func_0011D2F0(&D_001D6660, func_00083D60);
 }
 
 void func_0007C9F0(void) {

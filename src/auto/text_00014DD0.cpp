@@ -160,11 +160,11 @@ void func_00014DD0(char *obj)
         break;
       case 3:
         yaw += 0.026179939f;
-        pitch += 0.043633230f;
+        pitch += 0.0436332338f;
         break;
       case 4:
         yaw -= 0.026179939f;
-        pitch += 0.043633230f;
+        pitch += 0.0436332338f;
         break;
       }
       func_0012F120(&m4);

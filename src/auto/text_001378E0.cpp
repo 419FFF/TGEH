@@ -176,10 +176,10 @@ extern float float_0_0;
 void func_00137D40(float *param_1)
 {
   extern int D_00332AAC, D_00332AB0, D_00332AB4, D_00332AB8;
-  *param_1 = *(float *)&D_00332AAC * D_001D6008;
-  param_1[1] = *(float *)&D_00332AB0 * D_001D6008;
-  param_1[2] = *(float *)&D_00332AB4 * D_001D6008;
-  param_1[3] = *(float *)&D_00332AB8 * D_001D6008;
+  *param_1 = *(float *)&D_00332AAC * 0.00392156886f;
+  param_1[1] = *(float *)&D_00332AB0 * 0.00392156886f;
+  param_1[2] = *(float *)&D_00332AB4 * 0.00392156886f;
+  param_1[3] = *(float *)&D_00332AB8 * 0.00392156886f;
   if (*param_1 > float_1_0) {
     *param_1 = 1.0f;
   } else if (*param_1 < float_0_0) {

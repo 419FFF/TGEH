@@ -489,8 +489,8 @@ void _func_00042590(int a)
     if (s[0] != 5 && s[0] != 4 && s[0] != 0x1d && s[0] != 0x1c && s[0] != 0xb && s[0] != 0xa)
         *((char *)s + 0x1aa) = 1;
     if (D_002EEA9C + 1.0f <= g_game_time && ((float *)s)[0x27] <= D_001D3B18) {
-        if ((s[0] == 0xb && D_001E3A48 + D_001D2808 < g_game_time) ||
-            (s[0] == 5 && s[0xc4] == 8 && D_001E3A48 + D_001D29F4 < g_game_time)) {
+        if ((s[0] == 0xb && D_001E3A48 + 3.0f < g_game_time) ||
+            (s[0] == 5 && s[0xc4] == 8 && D_001E3A48 + 2.0f < g_game_time)) {
             if (!func_000B5650(4) || !func_000C2BF0())
                 func_00044E50();
             D_002EEA9C = g_game_time;

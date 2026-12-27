@@ -23,11 +23,11 @@ char *__cdecl _func_00100A80(char *s)
   int off = d - s;
   char c;
   do { c = *s; s[off] = c; s++; } while (c);
-  if (D_001E5ED0 == 1) strcat(D_00324C00, "abcd");
-  else if (D_001E5ED0 == 2) strcat(D_00324C00, "efgh");
-  else if (D_001E5ED0 == 3) strcat(D_00324C00, "ijkl");
-  else if (D_001E5ED0 == 4) strcat(D_00324C00, "mnop");
-  else if (D_001E5ED0 == 5) strcat(D_00324C00, "qrst");
+  if (D_001E5ED0 == 1) strcat(D_00324C00, "_eng");
+  else if (D_001E5ED0 == 2) strcat(D_00324C00, "_fre");
+  else if (D_001E5ED0 == 3) strcat(D_00324C00, "_ita");
+  else if (D_001E5ED0 == 4) strcat(D_00324C00, "_ger");
+  else if (D_001E5ED0 == 5) strcat(D_00324C00, "_spa");
   return D_00324C00;
 }
 #pragma intrinsic(strcat)
@@ -60,13 +60,14 @@ void _func_00100C30(float value)
 }
 
 float _func_00100C80(void) {
+  extern volatile float D_001D27B8;
     extern unsigned char D_001E5EC8;
     extern volatile float float_0_0;
     extern volatile float D_00324D14;
     if (D_001E5EC8 == 0) goto other;
-    return float_0_0;
+    return 0.0f;
 other:
-    return D_00324D14;
+    return D_001D27B8;
 }
 
 void func_00100CA0(float value)
@@ -84,13 +85,14 @@ void func_00100CA0(float value)
 }
 
 float _func_00100CF0(void) {
+  extern volatile float D_001D27B8;
     extern unsigned char D_001E5EC8;
     extern volatile float float_0_0;
     extern volatile float D_00324D18;
     if (D_001E5EC8 == 0) goto other;
-    return float_0_0;
+    return 0.0f;
 other:
-    return D_00324D18;
+    return D_001D27B8;
 }
 
 #pragma optimize("g", on)
@@ -109,13 +111,14 @@ void func_00100D10(float value)
 }
 #pragma optimize("", on)
 float _func_00100D60(void) {
+  extern volatile float D_001D27B8;
     extern unsigned char D_001E5EC8;
     extern volatile float float_0_0;
     extern volatile float D_00324D20;
     if (D_001E5EC8 == 0) goto other;
-    return float_0_0;
+    return 0.0f;
 other:
-    return D_00324D20;
+    return D_001D27B8;
 }
 
 char func_00100D80(void) {

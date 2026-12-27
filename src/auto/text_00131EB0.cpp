@@ -211,9 +211,9 @@ static __declspec(noinline) void func_00132280(float *src, unsigned int count, V
 {
   unsigned int *out = (unsigned int *)func_0014E420(stream, 0);
   for (unsigned int i = 0; i < count; i++) {
-    unsigned int v = (unsigned int)(src[i * 3 + 1] * 2047.0f) & 0x7ff;
-    v = (v | ((unsigned int)(src[i * 3 + 2] * 1023.0f) << 11)) << 11;
-    out[i] = v | ((unsigned int)(src[i * 3] * 2047.0f) & 0x7ff);
+    unsigned int v = (unsigned int)(src[i * 3 + 1] * 1023.0f) & 0x7ff;
+    v = (v | ((unsigned int)(src[i * 3 + 2] * 511.0f) << 11)) << 11;
+    out[i] = v | ((unsigned int)(src[i * 3] * 1023.0f) & 0x7ff);
   }
 }
 

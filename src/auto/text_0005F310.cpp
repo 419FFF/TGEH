@@ -100,7 +100,7 @@ void func_0005F310(char param_1)
   step = 0;
   do {
     func_000606C0(&D_002EEE94);
-    fVar6 = (double)D_002EEEDC * D_002EEEE0 * D_001D27EC * D_002EEE6C;
+    fVar6 = D_002EEEDC * D_002EEEE0 * 0.5f * D_002EEE6C;
     work.offset.x = (D_002EEEF8 - D_002EEEE8) * fVar6 + D_002EEEE8;
     work.offset.y = (D_002EEEFC - D_002EEEEC) * fVar6 + D_002EEEEC;
     float &zOffset = work.offset.z;

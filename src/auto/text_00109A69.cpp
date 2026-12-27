@@ -466,7 +466,7 @@ void func_0010A26A(void)
   unsigned int a = D_00010108 - (unsigned int)p + (unsigned int)&D_00010000;
   if (a < *p)
     *p = a;
-  int n = (((D_001DEF50 - D_001DEF40) + D_001DEF44 + 15) & 0xfffffff0) + 4;
+  int n = (((D_001DEF44 - D_001DEF40) + D_001DEF50 + 15) & 0xfffffff0) + 4;
   D_0037C07C = n;
   *D_001DEF48 = n / -4;
   int r = func_0010BA25(0, 0, func_0010A1F6, 0, 0, 0);

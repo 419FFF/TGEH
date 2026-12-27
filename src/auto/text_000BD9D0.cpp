@@ -48,8 +48,8 @@ void func_000BD9D0(void)
     int p;
     float t;
 #define IDX (*(volatile int *)&D_00314C74)
-    t = D_00314BB0;
-    t += D_001E461C;
+    t = 0.0399999991f;
+    t += D_00314BB0;
     D_00314BB0 = t;
     switch (D_00314BB4) {
     case 0:

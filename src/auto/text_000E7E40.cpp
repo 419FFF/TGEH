@@ -79,7 +79,7 @@ void func_000E7E40(Obj_E7E40 *o)
   case 2:
     func_00103160(sound_find(o->ent, &D_001DC518), float_1_0 / (o->height * 0.0005f + float_1_0));
     o->height = D_001E461C * o->vel + o->height;
-    o->vel = D_001E461C * D_001D27F8 + o->vel;
+    o->vel = D_001E461C * 1000.0f + o->vel;
     if (o->maxHeight - D_001D27FC < o->height) {
       draw_mat = o->mat;
       draw_mat.m[13] = draw_mat.m[13] - o->height;
@@ -110,13 +110,13 @@ void func_000E7E40(Obj_E7E40 *o)
     }
     break;
   case 4:
-    if ((o->height = D_001D2B64 * D_001E461C + o->height) > float_0_0)
+    if ((o->height = 5.0f * D_001E461C + o->height) > float_0_0)
       o->height = 0.0f;
     break;
   case 6:
     func_00103160(sound_find(o->ent, &D_001DC518), float_1_0 / (o->height * 0.0005f + float_1_0));
     o->height = D_001E461C * o->vel + o->height;
-    o->vel = D_001E461C * D_001D27F8 + o->vel;
+    o->vel = D_001E461C * 1000.0f + o->vel;
     if (o->height > D_001D9B6C && D_003234E0 == 8) {
       sound_play(func_00103210(&D_001DC4F4), 0);
       D_003234E0 = 9;
@@ -146,9 +146,9 @@ void func_000E7E40(Obj_E7E40 *o)
   draw_mat = o->mat;
   draw_mat.m[13] = draw_mat.m[13] - o->height;
   if (o->state == 4 && D_00323E44 > float_0_0) {
-    draw_mat.m[12] = (func_00131760() - D_001D27EC) * D_00323E44 * D_001D31C8 + draw_mat.m[12];
-    draw_mat.m[13] = (func_00131760() - D_001D27EC) * D_00323E44 * D_001D31C8 + draw_mat.m[13];
-    draw_mat.m[14] = (func_00131760() - D_001D27EC) * D_00323E44 * D_001D31C8 + draw_mat.m[14];
+    draw_mat.m[12] = (func_00131760() - D_001D27EC) * D_00323E44 * 10.0f + draw_mat.m[12];
+    draw_mat.m[13] = (func_00131760() - D_001D27EC) * D_00323E44 * 10.0f + draw_mat.m[13];
+    draw_mat.m[14] = (func_00131760() - D_001D27EC) * D_00323E44 * 10.0f + draw_mat.m[14];
   }
   func_001105E0(*(int *)(o->ent + 0x2c), &draw_mat, 0);
 }

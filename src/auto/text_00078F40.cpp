@@ -16,7 +16,7 @@ void func_00078F40(void)
  extern float _D_002FA680,_D_001D4F8C,_D_002FA684; extern char _D_001D64F8;
  int func_00103210(...),sound_play(...);
  int r;
- _D_002FA680 += _D_001D4F8C;
+ _D_002FA680 += 0.0399999991f;
  if (_D_002FA680 > _D_002FA684) {
   _D_002FA680 -= _D_002FA684;
   if (_D_002FA680 > _D_002FA684) _D_002FA680 = _D_002FA684;
@@ -205,12 +205,12 @@ void func_00079520(void) {
     extern void func_0011D2B0(...);
     extern void func_0011D2D0(...);
     extern void func_0011D2F0(...);
-    func_0011D000(func_000792C0, &D_001D6510);
-    func_0011D270(func_00079470, &D_001D6510);
-    func_0011D290(func_00079D10, &D_001D6510);
-    func_0011D2B0(func_000794C0, &D_001D6510);
-    func_0011D2D0(func_00092810, &D_001D6510);
-    func_0011D2F0(func_00083D60, &D_001D6510);
+    func_0011D000(&D_001D6510, func_000792C0);
+    func_0011D270(&D_001D6510, func_00079470);
+    func_0011D290(&D_001D6510, func_00079D10);
+    func_0011D2B0(&D_001D6510, func_000794C0);
+    func_0011D2D0(&D_001D6510, func_00092810);
+    func_0011D2F0(&D_001D6510, func_00083D60);
 }
 
 void func_00079580(void) {
@@ -420,12 +420,12 @@ void func_00079DB0(void) {
     extern void func_0011D2B0(...);
     extern void func_0011D2D0(...);
     extern void func_0011D2F0(...);
-    func_0011D000(func_00079B60, &D_001D6538);
-    func_0011D270(func_0008B120, &D_001D6538);
-    func_0011D290(func_00079D10, &D_001D6538);
-    func_0011D2B0(func_00079D30, &D_001D6538);
-    func_0011D2D0(func_00092810, &D_001D6538);
-    func_0011D2F0(func_00083D60, &D_001D6538);
+    func_0011D000(&D_001D6538, func_00079B60);
+    func_0011D270(&D_001D6538, func_0008B120);
+    func_0011D290(&D_001D6538, func_00079D10);
+    func_0011D2B0(&D_001D6538, func_00079D30);
+    func_0011D2D0(&D_001D6538, func_00092810);
+    func_0011D2F0(&D_001D6538, func_00083D60);
 }
 
 void func_00079E10(void) {

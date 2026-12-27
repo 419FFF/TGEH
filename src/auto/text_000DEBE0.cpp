@@ -203,8 +203,7 @@ void func_000DF3F0(void)
   extern unsigned char g_waterMeshVisible[];
   extern int D_0031FDE8[];
   extern float D_0031FD18[];
-  unsigned char on = g_waterMeshVisible[18] | g_waterMeshVisible[17] | g_waterMeshVisible[16] | g_waterMeshVisible[15] |
-                     g_waterMeshVisible[14] | g_waterMeshVisible[13];
+  unsigned char on = g_waterMeshVisible[13] | g_waterMeshVisible[14] | g_waterMeshVisible[15] | g_waterMeshVisible[16] | g_waterMeshVisible[17] | g_waterMeshVisible[18];
 
   func_000DEBE0(12, on);
 }

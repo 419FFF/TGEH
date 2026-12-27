@@ -658,7 +658,7 @@ static __declspec(noinline) bool func_00040150(int gait, WalkState *self, char *
                 char *target = entry->object;
                 if (target[0x13] == '-') {
                     func_001100A0(*(int *)(target + 0x2c), &other);
-                    if (func_0012E870(&other->m[12], &mine->m[12]) < 150.0f) {
+                    if (func_0012E870(&other->m[12], &mine->m[12]) < 4900.0f) {
                         Offset offset;
                         *(char **)((char *)self + 0x450) = target;
                         char *marker = find_object_by_name(*func_0009C7A0(target, D_001D37C0, 0));

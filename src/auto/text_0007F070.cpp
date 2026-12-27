@@ -92,14 +92,14 @@ void func_0007F220(void)
                     float inv = 1.0f - f;
                     a->r = (unsigned char)(55.0f * inv);
                     a->g = (unsigned char)(155.0f * inv + f * 100.0f);
-                    a->b = (unsigned char)(f * 255.0f + inv * 200.0f);
+                    a->b = (unsigned char)(f * 200.0f + inv * 255.0f);
                 } else {
                     v->x *= 0.9f;
                     v->y *= 0.9f;
                     v->z *= 0.9f;
                     if (w <= 1.0f) {
                         float f = w - 0.4f;
-                        float inv = 1.0f - 1.66667f * f;
+                        float inv = 1.0f - 1.66666663f * f;
                         a->r = 0;
                         a->g = (unsigned char)(100.0f * inv);
                         a->b = (unsigned char)(inv * 200.0f);

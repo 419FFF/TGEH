@@ -8,7 +8,7 @@ struct Bit20 { char pad[0x20]; unsigned short b0:1; };
 
 #pragma optimize("", on)
 
-void func_000E6FC0(void) { extern float D_001E461C,D_003227F4,D_001DBF44,D_001D6508,D_001D27FC;extern char D_001D7BE0;int *func_0009CBE0(void*);void func_000B6C80(void);void func_000A27E0(float);char func_000400D0(void);void func_000E5AC0(void);int **pp=(int**)(func_0009CBE0(&D_001D7BE0)+0x110/4);if((*pp)[0x40/4]==1)D_003227F4=(float)((double)D_001E461C+D_003227F4);if(D_003227F4>=150.0f){*(int*)&D_003227F4=0x43160000;func_000B6C80();}func_000A27E0((float)((double)D_003227F4*D_001D6508*D_001D27FC));if(func_000400D0())func_000B6C80();func_000E5AC0();}
+void func_000E6FC0(void) { extern float D_001E461C,D_003227F4,D_001DBF44,D_001D6508,D_001D27FC;extern char D_001D7BE0;int *func_0009CBE0(void*);void func_000B6C80(void);void func_000A27E0(float);char func_000400D0(void);void func_000E5AC0(void);int **pp=(int**)(func_0009CBE0(&D_001D7BE0)+0x110/4);if((*pp)[0x40/4]==1)D_003227F4=(float)((double)D_001E461C+D_003227F4);if(D_003227F4>=150.0f){*(int*)&D_003227F4=0x43160000;func_000B6C80();}func_000A27E0((float)(D_001D27FC**(volatile float *)&D_003227F4*D_001D6508));if(func_000400D0())func_000B6C80();func_000E5AC0();}
 
 void func_000E7050(void)
 {

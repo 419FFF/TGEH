@@ -44,7 +44,7 @@ void stargate_animate(void)
   *(int *)&D_00314FC0 = *(int *)&D_00314FB4;
   if (D_0031151C == 0) {
     D_00314FEC = ((long double)Cos(D_001D2A2C * (long double)D_00314F04) + float_1_0) * D_001D27EC;
-    D_00314FF0 = ((long double)Cos(D_001D27D4 * (long double)D_00314F04) + float_1_0) * D_001D27EC;
+    D_00314FF0 = ((long double)Cos(D_00314F04 * 6.0f) + float_1_0) * D_001D27EC;
     goto draw;
   }
   if (D_003159A0 > 0) D_003159A0--;
@@ -61,9 +61,9 @@ void stargate_animate(void)
     D_00314FF0 = (Cos(u) + D_001D31D0) * 0.125f;
     D_00314FB4 = Sin(t * 25.132742f) * (1.0f - t) * D_001D2BB4 + D_00314FC4;
     D_00314FB8 = D_00314FC8 - (1.0f - Cos(u)) * float_0_1;
-    D_00314F9C = Sin(u) * D_00315FA4 * D_001D28C0;
+    D_00314F9C = Sin(u) * D_00315FA4 * 0.300000012f;
     D_00314FA0 = D_00315FA4 * t * 6.2831855f;
-    D_00314FA4 = Sin(u) * D_00315FA4 * D_001D28C0;
+    D_00314FA4 = Sin(u) * D_00315FA4 * 0.300000012f;
     goto draw;
   }
   D_00314FEC = 1.0f;
@@ -78,8 +78,8 @@ void stargate_animate(void)
     D_00314FB4 += ((long double)D_00314FA8 - D_00314FB4) * D_001D55B8;
     D_00314FB8 += ((long double)D_00314FAC - D_00314FB8) * D_001D55B8;
   }
-  a = D_001D9CC0 * (long double)D_00314FA8;
-  b = D_001D9CBC * (long double)D_00314FAC;
+  a = D_00314FA8 * 4400.0f;
+  b = D_00314FAC * 3300.0f;
   D_00314F98 = func_00131610(a, 10000.0f);
   D_00314F94 = -func_00131610(b, 10000.0f);
   D_00314F9C = (D_00314F94 - D_00314F9C) * D_001D28C0 + D_00314F9C;
@@ -92,18 +92,18 @@ draw:
   func_001100D0(D_00316030, mat);
   func_00022780(mat, (char *)D_00316030 + 0xc0, axis, D_00314FEC);
   func_0010FF70(D_00316030, mat);
-  func_00022780(mat, (char *)D_00316030 + 0xc0, axis, D_001D9CE4 * (long double)D_00314FEC);
+  func_00022780(mat, (char *)D_00316030 + 0xc0, axis, D_00314FEC * -0.330000013f);
   func_0010FF70(D_00316034, mat);
-  func_00022780(mat, (char *)D_00316030 + 0xc0, axis, D_001D9CE0 * (long double)D_00314FEC);
+  func_00022780(mat, (char *)D_00316030 + 0xc0, axis, D_00314FEC * -0.660000026f);
   func_0010FF70(D_00316038, mat);
   axis[1] = 0.0f;
   axis[2] = 1.0f;
   func_001100D0(D_0031603C, mat);
   func_00022780(mat, (char *)D_0031603C + 0xc0, axis, D_00314FF0);
   func_0010FF70(D_0031603C, mat);
-  func_00022780(mat, (char *)D_0031603C + 0xc0, axis, D_001D9CE4 * (long double)D_00314FF0);
+  func_00022780(mat, (char *)D_0031603C + 0xc0, axis, D_00314FF0 * -0.330000013f);
   func_0010FF70(D_00316040, mat);
-  func_00022780(mat, (char *)D_0031603C + 0xc0, axis, D_001D9CE0 * (long double)D_00314FF0);
+  func_00022780(mat, (char *)D_0031603C + 0xc0, axis, D_00314FF0 * -0.660000026f);
   func_0010FF70(D_00316044, mat);
   func_00110060(D_00316030, mat);
   a = 1.0f - func_0012E7B0(&mat[12], &D_00315C80) * D_001D9CDC;
@@ -118,7 +118,7 @@ draw:
 void func_000C5040(void)
 {
     float a, b;
-    D_00314F0C = D_00314F0C + D_001E461C;
+    D_00314F0C += 0.0399999991f;
     if (D_00314F0C > D_001D29F4) {
         a = (func_00131760() + float_1_0) * D_001D27EC;
         b = (func_00131760() + float_1_0) * D_001D27EC;
@@ -132,9 +132,9 @@ void func_000C5040(void)
         D_00315990 = (a - D_00314FCC) * D_001D27EC;
         D_00315994 = (b - D_00314FD0) * D_001D27EC;
     }
-    D_00314FCC = D_00315990 * D_001E461C + D_00314FCC;
-    D_00314FD0 = D_00315994 * D_001E461C + D_00314FD0;
-    if (D_00314F08 % (int)(D_00315F98 / D_001E461C) == 0 && (long double)D_00314FD4 == (long double)D_001D39B4)
+    D_00314FCC = D_00315990 * 0.0399999991f + D_00314FCC;
+    D_00314FD0 = D_00315994 * 0.0399999991f + D_00314FD0;
+    if (D_00314F08 % (int)(D_00315F98 / D_001E461C) == 0 && D_00314FD4 == 4000.0f)
         func_000C4600();
 }
 
@@ -166,26 +166,26 @@ void func_000C51B0(void)
     m[14] = 85000.0f;
     func_001105E0(*(int *)(D_00314FF4 + 0x2c), m, 0);
     if (D_00314FE4 < float_0_0)
-        D_00314FE4 += D_001D9CF4;
+        D_00314FE4 += 84000.0f;
     m[14] += D_00314FE4 - D_001D9CF0;
     func_001105E0(D_00315010, m, 0);
     func_00110000(D_00315010);
     *(unsigned short *)(*(int *)(D_00314FF4 + 0x2c) + 0x20) &= 0xfffb;
     *(unsigned short *)(D_00315010 + 0x20) &= 0xfffb;
     *(unsigned short *)(D_00315014 + 0x20) &= 0xfffb;
-    D_00314F60 = D_00314FB4 * D_001D9CC8;
-    D_00314F64 = D_00314FB8 * D_001D41D4 + D_001D5050;
-    D_00314F68 = *(float *)&D_00314FBC + D_001D9CC4;
-    D_00314F80 = D_00314FCC * D_001D9CC8;
-    D_00314F84 = D_00314FD0 * D_001D41D4 + D_001D5050;
-    D_00314F88 = D_00314FD4 + D_001D9CC4;
+    D_00314F60 = D_00314FB4 * 1600.0f;
+    D_00314F64 = D_00314FB8 * 1200.0f + D_001D5050;
+    D_00314F68 = *(float *)&D_00314FBC + 50000.0f;
+    D_00314F80 = D_00314FCC * 1600.0f;
+    D_00314F84 = D_00314FD0 * 1200.0f + D_001D5050;
+    D_00314F88 = D_00314FD4 + 50000.0f;
     if (D_00314F00 != 0xb) {
         func_0012F120(m);
         func_0012FE20(m, D_00314F9C, D_00314FA0, D_00314FA4);
     } else {
         func_0012F120(m);
         func_0012F120(rot_a);
-        func_0012FE20(rot_a, 0.0f, D_00314FE0 * D_001D2A14, D_00314FE0);
+        func_0012FE20(rot_a, 0.0f, D_00314FE0 * 8.0f, D_00314FE0);
         func_0012F120(rot_b);
         func_0012FE20(rot_b, D_00314FE0, 0.0f, 0.0f);
         func_0012F250(m, rot_b, rot_a);
@@ -194,7 +194,7 @@ void func_000C51B0(void)
     func_001105E0(*(int *)(D_00314FF8 + 0x2c), m, 0);
     func_0012F120(m);
     func_0012F120(rot_a);
-    func_0012FE20(rot_a, 0.0f, 0.0f, D_00314FDC * D_001D27EC);
+    func_0012FE20(rot_a, 0.0f, 0.0f, D_00314FDC * 0.5f);
     func_0012F120(rot_b);
     func_0012FE20(rot_b, D_00314FDC, D_00314FD8, 0.0f);
     func_0012F250(m, rot_b, rot_a);

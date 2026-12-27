@@ -9,7 +9,7 @@ void func_000B7160(void)
 {
     extern float D_00314058, D_00314170;
     extern float float_1_0, D_001D2808;
-    if ((D_00314058 = float_1_0 + D_00314058) < D_001D2808)
+    if ((D_00314058 = 1.0f + D_00314058) < D_001D2808)
         D_00314170 = 1.0f;
 }
 

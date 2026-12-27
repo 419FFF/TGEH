@@ -213,7 +213,7 @@ extern char D_00307E08[];
 extern float g_game_time;
 extern float float_1_0;
 extern float D_00307DBC;
-unsigned char _func_000FACA0(undefined4 a, int p) { char *src=*(char**)*(int**)(p+4); char *dst=D_00307E08; char c; do { c=*src++; *dst++=c; } while(c); D_00307DBC=g_game_time+float_1_0; return 1; }
+unsigned char _func_000FACA0(undefined4 a, int p) { char *src=*(char**)*(int**)(p+4); char *dst=D_00307E08; char c; do { c=*src++; *dst++=c; } while(c); D_00307DBC=g_game_time+1.0f; return 1; }
 
 unsigned char _func_000FACD0(undefined4 param_1, undefined4 *param_2) { unsigned char func_00063C20(...); void func_00104380(...); if (!func_00063C20(param_1)) func_00104380(*param_2, *(undefined4 *)param_2[3]); return 1; }
 
@@ -301,9 +301,9 @@ unsigned char _func_000FAEE0(undefined4 param_1, int *param_2)
   int func_000A1BB0(...);
   char buf[0x40];
   char *name = *(char **)func_0009C7A0(*param_2, &D_001D28F0, 0);
-  strcpy(buf, "1234567");
+  strcpy(buf, "models/");
   strcat(buf, name);
-  strcat(buf, "x");
+  strcat(buf, "/");
   func_000A2230(*param_2 + 100, *(int *)param_2[3]);
   func_00131990(buf);
   short *r = (short *)func_000A1BB0(*param_2, *(int *)param_2[3]);

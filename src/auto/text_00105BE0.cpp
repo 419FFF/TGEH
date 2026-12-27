@@ -80,7 +80,7 @@ void func_00105D10(char *param_1)
     param_1[offset] = c;
     param_1++;
   } while (c != 0);
-  D_003250F4 = D_003250F0 + D_003250E0;
+  D_003250F4 = D_003250E0 + D_003250F0;
 }
 
 void _func_00105D40(float param_1, char param_2)

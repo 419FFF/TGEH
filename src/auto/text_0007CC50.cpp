@@ -97,12 +97,12 @@ void func_0007CE50(void) {
     extern void func_0011D2B0(...);
     extern void func_0011D2D0(...);
     extern void func_0011D2F0(...);
-    func_0011D000(func_0007CC50, &D_001D667C);
-    func_0011D270(func_00083D00, &D_001D667C);
-    func_0011D290(func_00079D10, &D_001D667C);
-    func_0011D2B0(func_0007CE20, &D_001D667C);
-    func_0011D2D0(func_00092810, &D_001D667C);
-    func_0011D2F0(func_00083D60, &D_001D667C);
+    func_0011D000(&D_001D667C, func_0007CC50);
+    func_0011D270(&D_001D667C, func_00083D00);
+    func_0011D290(&D_001D667C, func_00079D10);
+    func_0011D2B0(&D_001D667C, func_0007CE20);
+    func_0011D2D0(&D_001D667C, func_00092810);
+    func_0011D2F0(&D_001D667C, func_00083D60);
 }
 
 void func_0007CEB0(void) {
@@ -212,7 +212,7 @@ void _func_0007D1F0(void)
       D_002FAC88 = g_time;
       return;
     }
-    D_002FAC80 = D_002FAC80 + 1.0f / 60.0f;
+    D_002FAC80 = D_002FAC80 + 0.0500000007f;
     if (D_002FAC80 > 2.5f) D_002FAC80 = 2.5f;
     if (D_002FAC90 == 0 && D_002FAC80 > 1.0f) {
       D_002FAC90 = 1;
@@ -231,24 +231,24 @@ void _func_0007D1F0(void)
     func_001383B0();
     color.r = 1.0f; color.g = 1.0f; color.b = 1.0f; color.a = 1.0f;
     func_001378E0(3, 3);
-    func_0007CFE0((int *)&color, 0, D_001E3F5C * D_001D2804, 0.0f);
+    func_0007CFE0((int *)&color, 0, D_001E3F5C * 80.0f, 0.0f);
     end_vertex_batch();
     color.r = 1.0f; color.g = 0.0f; color.b = 0.0f; color.a = 1.0f;
     func_001378E0(3, 3);
-    func_0007CFE0((int *)&color, 1, D_001E3F5C * D_002FAC80 * D_001D35F8, 4.0f);
+    func_0007CFE0((int *)&color, 1, D_001E3F5C * D_002FAC80 * 50.0f, 4.0f);
     end_vertex_batch();
     func_001378E0(3, 3);
-    func_0007CFE0((int *)&color, 1, D_001E3F5C * D_002FAC80 * D_001D35F8, -4.0f);
+    func_0007CFE0((int *)&color, 1, D_001E3F5C * D_002FAC80 * 50.0f, -4.0f);
     end_vertex_batch();
     if (D_002FAC90 != 0) {
-      D_002FAC84 = D_002FAC84 + 1.0f / 60.0f;
+      D_002FAC84 = D_002FAC84 + 0.0500000007f;
       if (D_002FAC84 > 2.5f) D_002FAC84 = 2.5f;
       color.r = 1.0f; color.g = 1.0f; color.b = 0.0f; color.a = 1.0f;
       func_001378E0(3, 3);
-      func_0007CFE0((int *)&color, 1, D_001E3F5C * D_002FAC84 * D_001D35F8, 8.0f);
+      func_0007CFE0((int *)&color, 1, D_001E3F5C * D_002FAC84 * 50.0f, 8.0f);
       end_vertex_batch();
       func_001378E0(3, 3);
-      func_0007CFE0((int *)&color, 1, D_001E3F5C * D_002FAC84 * D_001D35F8, -8.0f);
+      func_0007CFE0((int *)&color, 1, D_001E3F5C * D_002FAC84 * 50.0f, -8.0f);
       end_vertex_batch();
     }
   }

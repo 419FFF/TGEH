@@ -883,7 +883,7 @@ void _func_0008F120(unsigned int *param) {
   item->a=0.0f;item->b=0.0f;
   item->c=(r+1.0f)*0.15f;
   _ReadWriteBarrier();
-  item->d=_func_00131760()*0.25f+0.5f;
+  item->d=_func_00131760()*30.0f+20.0f;
   *(unsigned int*)&item->pos[0]=param[0];
   item->pos[1]=((float*)param)[1]+5.0f;
   *(unsigned int*)&item->pos[2]=param[2];

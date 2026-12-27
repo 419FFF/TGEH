@@ -234,7 +234,7 @@
     if (*(float *)(q + 0x2fc) > *(float *)(q + 0x2f8))
       *(float *)(q + 0x2fc) = *(float *)(q + 0x2f8);
     *(float *)(q + 0x300) = *(float *)(q + 0x2fc) * 0.002f;
-    r = 6.2831855f / *(float *)(q + 0x300);
+    r = 6.28318596f / *(float *)(q + 0x300);
     r = func_00131220(r);
     {
       float before = -Sin((*(float *)(q + 0x2f4) - 0.5f) * r);
@@ -254,7 +254,7 @@
         }
       }
     }
-    *(float *)(q + 0x2f0) = Cos(r * *(float *)(q + 0x2f4)) * 0.43633232f;
+    *(float *)(q + 0x2f0) = Cos(r * *(float *)(q + 0x2f4)) * 0.436332345f;
     func_0012F120(&swing);
     {
       float z = -(Sin(*(float *)(q + 0x2f0)) * *(float *)(q + 0x2fc));

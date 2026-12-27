@@ -46,7 +46,7 @@ void func_000C3BE0(void)
   FLY->aiming = 0;
   FLY->aim.x = FLY->stick.x * 4400.0f + FLY->camera.x;
   FLY->aim.y = FLY->stick.y * 3300.0f + FLY->camera.y;
-  FLY->aim.z = FLY->stick.z + FLY->camera.z + 13000.0f;
+  FLY->aim.z = FLY->camera.z + FLY->stick.z + 13000.0f;
   for (i = 0; i < 10; i++) {
     if (FLY->rings[i].active && FLY->rings[i].whole) {
       float dz = FLY->rings[i].pos.z - FLY->camera.z;
@@ -315,7 +315,7 @@ void func_000C44A0(float a, float b, int n)
   for (i = 0; i < 16; i++) {
     if (!FLY->shots[i].active) {
       FLY->shots[i].pos.x = FLY->rings[n].pos.x;
-      FLY->shots[i].pos.y = FLY->rings[n].pos.y - 30.0f;
+      FLY->shots[i].pos.y = FLY->rings[n].pos.y - 200.0f;
       FLY->shots[i].pos.z = FLY->rings[n].pos.z;
       FLY->shots[i].pad20 = 0x3f000000;
       float dy = b * 1200.0f + FLY->ship.y - FLY->rings[n].pos.y;
@@ -392,8 +392,8 @@ void func_000C47A0(void)
     if (D_00315C90) {
         D_00316020 = D_00314FA8;
         D_00316024 = D_00314FAC;
-        D_00314FA8 += D_001E461C * *(float*)(*(char**)(D_00307D08 + 0x10) + D_00313B34 * 0x18) * D_001D2808;
-        D_00314FAC += D_001E461C * *(float*)(*(char**)(D_00307D08 + 0x10) + D_00313AD0 * 0x18) * D_001D2808;
+        D_00314FA8 += D_001D2808 * *(float*)(*(char**)(D_00307D08 + 0x10) + D_00313B34 * 0x18) * D_001E461C;
+        D_00314FAC += D_001D2808 * *(float*)(*(char**)(D_00307D08 + 0x10) + D_00313AD0 * 0x18) * D_001E461C;
         D_00314FA8 *= 0.965f;
         D_00314FAC *= 0.965f;
         if (D_00314FA8 > float_1_0)
@@ -409,13 +409,13 @@ void func_000C47A0(void)
 
 void func_000C48B0(void)
 {
-  extern P_000C48B0 D_00315CE8[34];
+  extern P_000C48B0 D_00315CD4[34];
   extern char *D_002FBA90;
   extern float float_1_0, D_001D5050, D_00315C80, D_001D2A1C, D_00315C84, D_001D9CD8, D_00315C88, D_001D341C, D_001D27F8, D_001D2C00;
   float func_00131760(void);
   int i;
   for (i = 0; i < 32; i++) {
-    P_000C48B0 *p = &D_00315CE8[i + 1];
+    P_000C48B0 *p = &D_00315CD4[i + 1];
     char *q;
     p->x = (func_00131760() * 2 - float_1_0) * D_001D5050 + D_00315C80;
     p->y = (func_00131760() * 2 - float_1_0) * D_001D2A1C + D_00315C84;

@@ -109,12 +109,12 @@ void func_00081220(void) {
     extern void func_0011D2B0(...);
     extern void func_0011D2D0(...);
     extern void func_0011D2F0(...);
-    func_0011D000(func_00080D20, &D_001D2F40);
-    func_0011D270(func_00080ED0, &D_001D2F40);
-    func_0011D290(func_00079D10, &D_001D2F40);
-    func_0011D2B0(glow_effect_update, &D_001D2F40);
-    func_0011D2D0(func_00092810, &D_001D2F40);
-    func_0011D2F0(func_00083D60, &D_001D2F40);
+    func_0011D000(&D_001D2F40, func_00080D20);
+    func_0011D270(&D_001D2F40, func_00080ED0);
+    func_0011D290(&D_001D2F40, func_00079D10);
+    func_0011D2B0(&D_001D2F40, glow_effect_update);
+    func_0011D2D0(&D_001D2F40, func_00092810);
+    func_0011D2F0(&D_001D2F40, func_00083D60);
 }
 
 void func_00081280(void) {

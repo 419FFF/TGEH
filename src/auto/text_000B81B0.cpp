@@ -130,6 +130,6 @@ void totem_update_steam(void)
     func_000F9C00(obj, &D_001D8F58);
     D_0031405C = 0.0f;
   }
-  func_001031A0(D_00314174, D_0031405C * D_001D27EC);
+  func_001031A0(D_00314174, 0.5f * D_0031405C);
 }
 #pragma optimize("", on)

@@ -195,7 +195,7 @@ void func_00022D70(int a, int *p)
         float to[4];
         struct { int unk0; int found; char unk8[0x44]; float y; char unk50[0x30]; } hit;
         struct { char unk0[0x96c]; int count; } list;
-        *(float *)&p[0xba] = *(float *)&p[0xba] - _D_001E461C * D_001D341C;
+        *(float *)&p[0xba] = *(float *)&p[0xba] - _D_001E461C * 3000.0f;
         _func_00110060(*(int *)(a + 0x2c), m1);
         m1[13] += _D_001E461C * *(float *)&p[0xba];
         _func_001105E0(*(int *)(a + 0x2c), m1, 0);

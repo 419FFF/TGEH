@@ -193,7 +193,7 @@ void func_000A87A0(void)
       } while (n != 4);
     }
   }
-  D_00312DB0 = D_00312DB0 + (float)(long double)D_001D27EC;
+  D_00312DB0 = 0.5f + (float)(long double)D_00312DB0;
   func_00110060(D_00312DA4, other);
   p = (int)&D_00312D90;
   do {

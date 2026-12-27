@@ -426,7 +426,7 @@ int __cdecl func_00046C10(char *self, float *from, float *to)
     func_0012EA00(dirs);
     for (int i = 0; i != 3; i++) {
       float angle = (float)(i + 1);
-      angle *= 0.5235988f;
+      angle *= 0.52359885f;
       dirs[i * 2 + 1] = dirs[0];
       *(int *)&dirs[i * 2 + 2].x = *(int *)&dirs[0].x;
       *(int *)&dirs[i * 2 + 2].y = *(int *)&dirs[0].y;

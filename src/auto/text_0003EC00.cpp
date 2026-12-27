@@ -138,7 +138,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
             to.x = 0.0f;
             to.y = 0.0f;
             to.z = 5000.0f;
-            func_0012FE20(m2, PF(0x318) - 0.08726646f, PF(0x314), 0);
+            func_0012FE20(m2, PF(0x318) - 0.0872664675f, PF(0x314), 0);
             vec3_rotate(&to.x, m2);
             vec3_add_to(&to.x, &from.x);
             to.w = 1.0f;

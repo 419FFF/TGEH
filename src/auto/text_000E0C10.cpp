@@ -61,7 +61,7 @@ void draw_state_message(void)
     if (D_00313EFC > start + 2.67f)
       alpha = (end - D_00313EFC) * length;
     else if (D_00313EFC > start + 0.33f)
-      alpha = (float)(func_001313C0((D_00313EFC - 0.33f) * 15.0f / 2.34f) & 1);
+      alpha = (float)(func_001313C0((D_00313EFC - 0.33f) * 6.41025591f) & 1);
     else if (D_00313EFC > start)
       alpha = (D_00313EFC - start) * length;
     if (alpha > 0.01f) {

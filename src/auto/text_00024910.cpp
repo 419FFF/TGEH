@@ -153,11 +153,11 @@ void _func_00024910(char *o)
     s->timer = 0.0f;
     s->duration = func_00131760() * s->pauseRange + s->pauseBase;
     if (sense) _ReadWriteBarrier(); else _ReadWriteBarrier();
+  case 1: {
     if (seen) {
       s->state = 7;
       s->timer = 0.0f;
     }
-  case 1: {
     s->timer += D_001E461C;
     if (s->timer > s->duration && func_0004F9B0(o, s->patrol, flags))
       s->state = 2;

@@ -4,6 +4,7 @@
 
 void func_000FE410(void)
 {
+  int func_000FD5D0(...);
   extern undefined4 D_00324BA0;
   int func_000F9CA0(...);
   extern undefined D_001D87CC;
@@ -692,7 +693,7 @@ void func_000FE410(void)
   func_000F9CA0(((undefined *)&D_001DD948),&func_000FBDF0,3,8,7,0);
   func_000F9CA0(((undefined *)&D_001DD93C),&func_000FD500,0);
   func_000F9CA0(((undefined *)&D_001DD934),&func_000FD510,1,1);
-  func_000F9CA0(((undefined *)&D_001DD920),0xfd5d0,1,0);
+  func_000F9CA0(((undefined *)&D_001DD920),(int)&func_000FD5D0,1,0);
   func_000F9CA0(((undefined *)&D_001DD90C),&func_000FD600,1,0);
   func_000F9CA0(((undefined *)&D_001DD8F8),&func_000FB760,2,8,0);
   func_000F9CA0(((undefined *)&D_001DD8E4),&func_000FC730,2,8,0);

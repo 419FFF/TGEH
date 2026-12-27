@@ -454,16 +454,16 @@ extern "C" char *strcpy(char *, const char *);
 void func_000AFB90(char *p)
 {
   char buf[0x80];
-  strcpy(buf, "abcdefghijklm");
+  strcpy(buf, "localisation/");
   strcat(buf, p);
   switch (D_00313B6C) {
-  case 0: strcat(buf, "abcd"); break;
-  case 1: strcat(buf, "bcde"); break;
-  case 2: strcat(buf, "cdef"); break;
-  case 3: strcat(buf, "defg"); break;
-  case 4: strcat(buf, "efgh"); break;
+  case 0: strcat(buf, "_eng"); break;
+  case 1: strcat(buf, "_fra"); break;
+  case 2: strcat(buf, "_ger"); break;
+  case 3: strcat(buf, "_spa"); break;
+  case 4: strcat(buf, "_ita"); break;
   }
-  strcat(buf, "fghi");
+  strcat(buf, ".loc");
   load_key_value_file(buf);
 }
 void func_000AFD00(void) {

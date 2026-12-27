@@ -195,7 +195,7 @@ void func_0004F0F0(int a, int b, int c)
   if (*(char *)(c + 0x173) != 0) return;
   func_00110060(*(int *)(a + 0x2c), m);
   vec3_sub(v, b + 0x30, &m[12]);
-  if (!(func_0012E9D0(v) > 2.0f)) return;
+  if (!(func_0012E9D0(v) > 9.99999997e-07f)) return;
   if (*(unsigned char *)(a + 0x10) & 0x20) {
     if (*(int *)(c + 0x68) == 0) return;
     t = *(int *)(*(int *)(c + 0x68) + 8);
@@ -446,7 +446,7 @@ unsigned char func_0004F7D0(int a, int b, int *c) {
   int i = c[0x14];
   if (i == *(int *)c[0]) i = 0;
   float t = *(float *)(*(int *)(c[0]+4) + i*0x10 + 4);
-  float d = D_001E461C * *(float *)(c+0x18) * D_001D28E4;
+  float d = D_001D28E4 * *(float *)(c+0x18) * D_001E461C;
   if (*(float *)(b+0x13c) > t) {
    d = *(float *)(b+0x13c) - d;
    if (d > t) *(float *)(b+0x13c) = d; else *(float *)(b+0x13c) = t;

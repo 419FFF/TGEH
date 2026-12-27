@@ -53,7 +53,7 @@ void func_000E8AB0(void)
  __declspec(align(16)) Mat b;
  __declspec(align(16)) float c[16];
 
- D_003234E8 += D_001E461C;
+ D_003234E8 += 0.0399999991f;
  D_003234F0++;
  switch (D_003234E0) {
  case 0:

@@ -569,7 +569,7 @@ void func_0002DA10(int obj, PathWalker *walker)
     frame.ends.from.x = walker->position.x;
     frame.ends.from.y = walker->position.z;
     // Already at the node: walk straight.
-    if (func_0012E840(&frame.ends.from, &frame.ends.to) <= 0.01f) {
+    if (func_0012E840(&frame.ends.from, &frame.ends.to) <= 25.0f) {
       walker->state = 3;
       walker->heading = func_00047510(dir.x, dir.z);
       walker->target.x = pos.x;

@@ -266,7 +266,7 @@ void _func_000D9FB0(void)
   D9FB0_Ent *e;
   g->f4 = D_001E461C + g->f4;
   for (e = D_0031E570; (int)&e->obj < (int)&D_0031E570[10].obj; e++) {
-    e->vy = e->vy - D_001E461C * D_001D3AE4;
+    e->vy = e->vy - D_001E461C * 1500.0f;
     e->obj->f30 = D_001E461C * e->vx + e->obj->f30;
     e->obj->f34 = D_001E461C * e->vy + e->obj->f34;
     e->obj->f38 = D_001E461C * e->vz + e->obj->f38;

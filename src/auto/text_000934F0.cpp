@@ -135,7 +135,7 @@ void func_00093990(void)
   unsigned int i;
   *(int *)&D_00306E68->scale = 0x3e19999a;
   for (i = 0; i < 256; i++) {
-    D_00306E68->tbl[i] = Sin((float)i * 0.024543693f);
+    D_00306E68->tbl[i] = Sin((float)i * 0.0245436728f);
     D_00306E68->tbl[i] *= D_00306E68->scale;
   }
   D_00306E68->out1 = (short *)func_00116A90(D_00306E68->in->count * 2, 1, 0);
@@ -300,29 +300,29 @@ void func_00093E00(int param_1)
     for(unsigned tri=0;tri<triCount;tri++){
       ushort a=*indices++, b=*indices++, c=*indices++;
       float x=xs[a]+phase;
-      if(x>256.0f) x-=256.0f;
+      if(x>255.0f) x-=255.0f;
       float y=ys[a]+phase;
-      if(y>256.0f) y-=256.0f;
-      x=Sin(x*0.024543693f)*D_001D2BF4;
-      y=Cos(y*0.024543693f)*D_001D2BF4;
+      if(y>255.0f) y-=255.0f;
+      x=Sin(x*0.0245436728f)*D_001D2BF4;
+      y=Cos(y*0.0245436728f)*D_001D2BF4;
       float ua=(x+uv[a*2])*D_001D2A2C;
       float va=(y+uv[a*2+1])*D_001D2A2C;
       float originU=(float)func_001313C0(ua), originV=(float)func_001313C0(va);
       x=xs[b]+phase;
-      if(x>256.0f) x-=256.0f;
+      if(x>255.0f) x-=255.0f;
       y=ys[b]+phase;
-      if(y>256.0f) y-=256.0f;
-      x=Sin(x*0.024543693f)*D_001D2BF4;
-      y=Cos(y*0.024543693f)*D_001D2BF4;
+      if(y>255.0f) y-=255.0f;
+      x=Sin(x*0.0245436728f)*D_001D2BF4;
+      y=Cos(y*0.0245436728f)*D_001D2BF4;
       float ub=(x+uv[b*2])*D_001D2A2C;
       float vb=(y+uv[b*2+1])*D_001D2A2C;
 
       x=xs[c]+phase;
-      if(x>256.0f) x-=256.0f;
+      if(x>255.0f) x-=255.0f;
       y=ys[c]+phase;
-      if(y>256.0f) y-=256.0f;
-      x=Sin(x*0.024543693f)*D_001D2BF4;
-      y=Cos(y*0.024543693f)*D_001D2BF4;
+      if(y>255.0f) y-=255.0f;
+      x=Sin(x*0.0245436728f)*D_001D2BF4;
+      y=Cos(y*0.0245436728f)*D_001D2BF4;
       float uc=(x+uv[c*2])*D_001D2A2C;
       float vc=(y+uv[c*2+1])*D_001D2A2C;
 

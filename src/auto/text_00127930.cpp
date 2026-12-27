@@ -87,7 +87,7 @@ void func_00127AC0(void)
     int local[6];
     local[1] = 0; local[3] = 0; local[4] = 0;
     local[2] = (int)func_00127A80;
-    local[3] = 0x127a70;
+    local[3] = (int)&func_00127A70;
     local[5] = (int)func_00127A60;
     D_00331AD0 = func_00115D60(local);
   }

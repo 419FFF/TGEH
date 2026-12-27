@@ -160,21 +160,23 @@ top:
 
 void _func_00129500(int a, int p)
 {
+  int _func_00129500(...);
     int _func_00126180(...);
     void _func_00129470(...);
     while (*(char*)(p+0x34)==0) {
         int v=_func_00126180(a);
         *(int*)(p+0x38)=v;
-        _func_00129470(a,v);
+        _func_00129500(a,v);
         p=*(int*)(p+0x38)+0x40;
     }
 }
 
 void _func_00129540(int a, int p)
 {
+  int _func_00129540(...);
     int _func_00126180(...);
     void _func_001294B0(...);
-    while(*(char*)(p+0x34)==0){ _func_001294B0(a,*(int*)(p+0x38)); p=*(int*)(p+0x38)+0x40; }
+    while(*(char*)(p+0x34)==0){ _func_00129540(a,*(int*)(p+0x38)); p=*(int*)(p+0x38)+0x40; }
     *(int*)(p+0x38)=_func_00126180(a);
 }
 
@@ -206,14 +208,16 @@ undefined1 * func_001295D0(undefined4 param_1)
 void heap_free(int);
 void _func_00129590(int);
 void _func_00129620(int p) {
- if (*(unsigned char *)(p+0x34)==0) { _func_00129590(*(int *)(p+0x38)); _func_00129590(*(int *)(p+0x38)+0x40); heap_free(*(int *)(p+0x38)); }
+  int _func_00129620(...);
+ if (*(unsigned char *)(p+0x34)==0) { _func_00129620(*(int *)(p+0x38)); _func_00129620(*(int *)(p+0x38)+0x40); heap_free(*(int *)(p+0x38)); }
 }
 
 void func_001295D0(int);
 void func_00126180(int);
 void func_00129620(int);
 void heap_free(int);
-void func_00129660(int p){while(*(char*)(p+0x34)==0){func_001295D0(*(int*)(p+0x38)); p=*(int*)(p+0x38)+0x40;} heap_free(*(int*)(p+0x38));}
+void func_00129660(int p){
+  int func_00129660(...);while(*(char*)(p+0x34)==0){func_00129660(*(int*)(p+0x38)); p=*(int*)(p+0x38)+0x40;} heap_free(*(int*)(p+0x38));}
 
 void func_001296A0(char *p){if(!p[0]){if(*(char**)(p+4)){func_00129660(*(int*)(p+4));char *a=*(char**)(p+4);if(!a[0x34]){func_00129620(*(int*)(a+0x38));func_00129620(*(int*)(a+0x38)+0x40);heap_free(*(int*)(a+0x38));}heap_free(*(int*)(p+4));}if(*(int*)(p+0xc))heap_free(*(int*)(p+0xc));}heap_free((int)p);}
 
@@ -228,7 +232,8 @@ void func_00129710(char *p)
 }
 
 void func_001296C0(int p);
-void func_00129750(int p){while(*(short*)(p+0x68)==0){func_001296C0(*(int*)(p+0x6c)); p=*(int*)(p+0x6c)+0x70;} heap_free(*(int*)(p+0x6c));}
+void func_00129750(int p){
+  int func_00129750(...);while(*(short*)(p+0x68)==0){func_00129750(*(int*)(p+0x6c)); p=*(int*)(p+0x6c)+0x70;} heap_free(*(int*)(p+0x6c));}
 
 void _func_00129790(int param_1, int param_2, float param_3)
 {

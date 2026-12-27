@@ -426,8 +426,8 @@ static __forceinline void DrawGlyph(unsigned char &mode, float *a, float *b, int
     return;
   }
   if (D_002FA5BB == mode)
-    color = pack_argb(1.0f, (D_002FA520 * 127.0f + 128.0f) * 0.00392156886f,
-                          (D_002FA520 * 51.0f + 102.0f) * 0.00392156886f, 0.698039234f);
+    color = pack_argb(1.0f, (D_002FA520 * 128.0f + 127.0f) * 0.00392156886f,
+                          (D_002FA520 * 102.0f + 51.0f) * 0.00392156886f, 0.698039234f);
   func_0006F4D0(1);
   ((void (*)(unsigned char, float *, float *, int, float *, float *))D_0032B70C)(mode, a, b, color, u, v);
   D_0032B70C = (unsigned int)&func_00073600;
@@ -682,11 +682,11 @@ void func_00073EC0(void) {
  char save[32]; int i=0;
  char a=D_0031151A,b=D_0031151B;
  do { save[i]=D_003104B8[i]; } while(save[i++] != 0);
- char c=D_00311516; char d=D_00311515; int e=*(int*)&D_00311518;
+ char c=D_00311515; char d=D_00311516; int e=*(int*)&D_00311518;
  func_00103430(D_002FA548); func_00103430(D_002FA59C); func_0009F010();
  i=0; do { D_003104B8[i]=save[i]; } while(save[i++] != 0);
  D_0031151A=a; D_0031151B=b;
- D_00311518=(short)e; D_00311515=d; D_00311516=c; D_00311514=3;
+ D_00311518=(short)e; D_00311516=d; D_00311515=c; D_00311514=3;
  D_00313A78=a; D_00313A7A=b;
 }
 
@@ -896,9 +896,9 @@ void _func_00074080(int input)
                 D_00313A70 = 3;
             } else if (result == 3 || result == 4) {
                 _func_00073B40(2);
-                D_002FA5C4 = 0;
-                D_002FA550 = 0xe;
                 D_002FA4FC = 0;
+                D_002FA550 = 0xe;
+                D_002FA5C4 = 0;
             }
         }
     } else if (input == -2) {
@@ -1223,15 +1223,15 @@ void save_menu_update(int input)
               func_000B0E80(D_002FA588,1);
               char cVar4 = D_0031151A;
               char cVar1 = D_0031151B;
-              char cVar2 = D_00311516;
-              char cVar3 = D_00311515;
+              char cVar2 = D_00311515;
+              char cVar3 = D_00311516;
               uVar7 = *(int *)&D_00311518;
               func_0009F0C0(D_002FA588 * 0x106c + (int)D_00313BAC);
               D_0031151A = cVar4;
               D_0031151B = cVar1;
               D_00311518 = (unsigned short)uVar7;
-              D_00311516 = cVar2;
-              D_00311515 = cVar3;
+              D_00311515 = cVar2;
+              D_00311516 = cVar3;
               D_002FA4FC = 0x12;
               D_00313A78 = (short)cVar4;
               D_00313A7A = (short)cVar1;

@@ -338,7 +338,7 @@ float _func_00121A30(int a0, ...)
     if (p == 0 && word[0] == 0) break;
     n++;
   } while (p != 0);
-  return (*(float*)&D_001E7D30**(float*)&D_001E7D34)*D_0032B6F4[1]*(float)n;
+  return (*(float*)&D_001E7D34**(float*)&D_001E7D30)*D_0032B6F4[1]*(float)n;
 }
 
 static __declspec(noinline) void _func_00121AD0(int a, int b, int c, unsigned int flag, int matrix)

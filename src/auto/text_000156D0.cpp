@@ -113,7 +113,7 @@ void object_update_state(char* object)
             key_index = 0;
         float target_height = *(float*)(*(int*)(state[0x97] + 4) + key_index * 16 + 4);
         float* height = (float*)(state + 0xb5);
-        float step = 0.04f * *(float*)(state + 0xb2) * D_001D28E4;
+        float step = D_001D28E4 * *(float*)(state + 0xb2) * D_001E461C;
         if (*height > target_height) {
             float lowered = *height - step;
             if (lowered > target_height)

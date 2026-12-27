@@ -151,7 +151,7 @@ void slide_menu_update(void)
             all_done = false;
         }
         if (all_done) {
-          D_00314298 += D_001E461C;
+          { float t_ = D_001E461C; D_00314298 = t_ + D_00314298; }
           if (D_00314298 > 2.0f) {
             SlideMtx target;
             func_00110060(*(int *)(find_object_by_name(&D_001D8EB8) + 0x2c), &target);

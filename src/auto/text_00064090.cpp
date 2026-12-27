@@ -167,18 +167,18 @@ void func_00064460(char *player, float y)
       func_00121990(text8);
       break;
     case 5:
-      func_00120E50(320.0f - func_001219C0(text4) * 0.666667f, y);
+      func_00120E50(320.0f - func_001219C0(text4) * 0.666666687f, y);
       if (D_002F76A0 == 4) func_0006F4D0(1); else func_0006F4D0(0);
       func_00121990(text4);
-      func_00120E50(func_001219C0(text8) * 0.666667f + 320.0f, y);
+      func_00120E50(func_001219C0(text8) * 0.666666687f + 320.0f, y);
       if (D_002F76A0 == 7) func_0006F4D0(1); else func_0006F4D0(0);
       func_00121990(text8);
       break;
     case 1:
-      func_00120E50(320.0f - func_001219C0(text2) * 0.666667f, y);
+      func_00120E50(320.0f - func_001219C0(text2) * 0.666666687f, y);
       if (D_002F76A0 == 1) func_0006F4D0(1); else func_0006F4D0(0);
       func_00121990(text2);
-      func_00120E50(func_001219C0(text3) * 0.666667f + 320.0f, y);
+      func_00120E50(func_001219C0(text3) * 0.666666687f + 320.0f, y);
       if (D_002F76A0 == 2) func_0006F4D0(1); else func_0006F4D0(0);
       func_00121990(text3);
       break;
@@ -205,13 +205,13 @@ void func_00064460(char *player, float y)
       func_00121990(text8);
       break;
     case 6:
-      func_00120E50(320.0f - func_001219C0(text6) * 0.666667f - func_001219C0(text4), y);
+      func_00120E50(320.0f - func_001219C0(text6) * 0.666666687f - func_001219C0(text4), y);
       if (D_002F76A0 == 8) func_0006F4D0(1); else func_0006F4D0(0);
       func_00121990(text6);
       func_00120E50(320.0f, y);
       if (D_002F76A0 == 4) func_0006F4D0(1); else func_0006F4D0(0);
       func_00121990(text4);
-      func_00120E50(func_001219C0(text4) + func_001219C0(text8) * 0.666667f + 320.0f, y);
+      func_00120E50(func_001219C0(text4) + func_001219C0(text8) * 0.666666687f + 320.0f, y);
       if (D_002F76A0 == 7) func_0006F4D0(1); else func_0006F4D0(0);
       func_00121990(text8);
       break;

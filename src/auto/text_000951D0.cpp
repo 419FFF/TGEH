@@ -73,7 +73,7 @@ float* _func_00095670(void)
       local_4 *= 0.05f;
     }
     D_00307BFC = (float_1_0 + float_0_1 * (Sin(D_00307BEC * 6.28318548f) * local_4));
-    D_00307C00 = (float_1_0 + float_0_1 * (Cos(D_00307BEC * D_001D2868) * local_4));
+    D_00307C00 = (float_1_0 + float_0_1 * (Cos(6.28318548f * D_00307BEC) * local_4));
     return &D_00307BFC;
   }
   D_00307BFC = 1.0f;

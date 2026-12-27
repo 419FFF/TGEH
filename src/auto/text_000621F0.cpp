@@ -21,6 +21,7 @@ static __declspec(noinline) void func_000459C0(float (*tri)[4], float *normal)
 #pragma optimize("y", on)
 char func_000621F0(char doit, int mode, float *origin, float *dir)
 {
+  extern float D_00307DB4;
     extern char D_002EF4C8, D_002EF4DD, D_002EF4DC;
     extern undefined D_002EF4AC;
     extern undefined4 D_00308158;
@@ -272,22 +273,22 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     if (!doit && !func_00104600()) {
         if (D_002EF4C8) {
             if (!D_002EF4DC) {
-                D_002EF4A8 = g_game_time + D_001D27EC;
+                D_002EF4A8 = g_game_time + 0.5f;
             }
             D_002EF4DC = 1;
             if (g_game_time > D_002EF4A8) {
                 func_00101270(D_001E3AB8, D_001E3ACC, D_001E3AE0);
                 D_002EF4A8 = (func_00131760() + float_1_0) * D_001D2B64 + g_game_time;
-                D_002EF4C4 = g_game_time + D_001D2A14;
+                D_002EF4C4 = g_game_time + 8.0f;
             }
         } else {
             if (D_002EF4DC) {
-                D_002EF4A8 = g_game_time + D_001D27EC;
+                D_002EF4A8 = g_game_time + 0.5f;
             }
             D_002EF4DC = 0;
             if (g_game_time > D_002EF4A8) {
                 D_002EF4A8 = (func_00131760() + float_1_0) * D_001D2B64 + g_game_time;
-                D_002EF4C4 = g_game_time + D_001D2A14;
+                D_002EF4C4 = g_game_time + 8.0f;
             }
         }
     }

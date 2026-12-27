@@ -214,7 +214,7 @@ void func_00016B70(void *param_1)
     extern float D_001D27B4, D_001D2B64, D_001D2B60;
     float left = p->dropTime - g_game_time;
     float fade = left * D_001D27B4;
-    int ticks = func_001313C0(left * D_001D2B64 * D_001D2B60);
+    int ticks = func_001313C0(left * D_001D2B60 * D_001D2B64);
     int period = 1;
     while (period < ticks)
       period += period;

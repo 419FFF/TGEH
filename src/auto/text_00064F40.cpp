@@ -79,7 +79,7 @@ void _func_00064F40(void)
     keyframe_hold_timer = keyframe_hold_timer - float_0_1;
   } else {
     if (keyframe_state == 0 || keyframe_state == 2) {
-      keyframe_time += D_001D55C0;
+      keyframe_time += 0.0299999993f;
       if (keyframe_time > float_1_0) keyframe_time = 1.0f;
       blend = keyframe_time * 4.0f;
       seg = func_001313C0(*(int *)&blend);
@@ -100,11 +100,11 @@ void _func_00064F40(void)
       D_002F76F4 = (hi[7] - lo[7]) * blend + lo[7];
       D_002F76F8 = (hi[8] - lo[8]) * blend + lo[8];
     } else {
-      keyframe_time += D_001D55C0;
+      keyframe_time += 0.0299999993f;
       if (keyframe_time > float_1_0) keyframe_time = 1.0f;
-      float t = (Cos((keyframe_time + float_1_0) * D_001D27F0) + float_1_0) * D_001D27EC;
+      float t = (Cos((keyframe_time + 1.0f) * D_001D27F0) + float_1_0) * D_001D27EC;
       D_002F7708 = (D_001E3CA4 - D_001E3BEC) * t + D_001E3BEC;
-      D_002F772C = (Cos(keyframe_time * 3.14159265f - D_001D55BC) + float_1_0) * D_001D27EC * D_001D55B8 + D_001E3BE0;
+      D_002F772C = (Cos(keyframe_time * 3.14159012f - D_001D55BC) + float_1_0) * D_001D27EC * 0.0700000003f + D_001E3BE0;
     }
   }
   if (keyframe_state == 3) {
@@ -141,7 +141,7 @@ void _func_00064F40(void)
   xf[5] = D_002F76F4;
   xf[10] = D_002F76F8;
   func_0012F120(rot);
-  func_0012FE20(rot, D_002F7724, D_002F7728 + 3.14159265f, D_002F772C);
+  func_0012FE20(rot, D_002F7724, D_002F7728 + 3.14159012f, D_002F772C);
   MatrixMultiplyInPlace(xf, rot);
   xf[13] = D_002F7704 - D_001D55AC;
   xf[12] = D_002F7700;

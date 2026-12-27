@@ -65,7 +65,7 @@ void func_000EA520(char *p)
     D_003241E4 = 0.0f;
     break;
   case 2: {
-    D_003241E4 += D_001E461C;
+    D_003241E4 += 0.0399999991f;
     float limit = D_001D27F4;
     if (D_003241E0)
       limit = D_001D2808;
@@ -80,7 +80,7 @@ void func_000EA520(char *p)
     Matrix d;
     Matrix e;
     func_00110060(*(int *)(s + 0x2c), &a);
-    func_0012ED20(&v, a.m[2], D_001D41D4 * D_001E461C);
+    func_0012ED20(&v, a.m[2], 1200.0f * D_001E461C);
     func_0012E590(a.m[3], &v);
     func_001105E0(*(int *)(s + 0x2c), &a, 0);
     func_00110060(*(int *)(s + 0x2c), &b);
@@ -296,11 +296,11 @@ void witch_update(void)
   case 2:
     if (g_witch_state == 0)
       func_000EA3E0(witch);
-    D_00324180 += D_001E461C;
+    D_00324180 += 0.0399999991f;
     if (D_00324180 > 0.0f && g_witch_state == 0 &&
         D_00324574 > 200.0f && D_00324574 < 1500.0f &&
-        D_00324570 > -1.0f && D_00324570 < 1.0f &&
-        D_00324568 > 3.0f) {
+        D_00324570 > -0.800000012f && D_00324570 < 2.0f &&
+        D_00324568 > 0.5f) {
       D_00323F20 = 3;
       D_00324568 = 0.0f;
     }

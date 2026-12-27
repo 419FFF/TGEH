@@ -304,7 +304,7 @@ unsigned _func_00047960(int actor_addr, float *range, float lim_param, float eye
   self_pos.y = 0;
   player_pos.y = 0;
   func_0012E6D0(&to_player, &player_pos, &self_pos);
-  if (vert_gap < self->radius || func_00131610(vert_gap, func_0012E940(&to_player)) <= 0.174533f)
+  if (vert_gap < self->radius || func_00131610(vert_gap, func_0012E940(&to_player)) <= 0.174532935f)
     result = 0x20;
   if ((flags & 8) || !func_00011D20(D_00307DF8)) {
     if (result & 0x20) {

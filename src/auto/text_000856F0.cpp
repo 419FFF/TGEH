@@ -350,9 +350,9 @@ void func_000862D0(void)
   if (D_001E3F94 >= 0.0f) {
     dt = g_time - D_001E3F94;
     D_001E3F94 = g_time;
-    D_002FDDC4 += dt * 0.5f;
-    if (D_002FDDC4 >= 6.2831855f) {
-      D_002FDDC4 -= 6.2831855f;
+    D_002FDDC4 += dt * 10.0f;
+    if (D_002FDDC4 >= 64.0f) {
+      D_002FDDC4 -= 64.0f;
     }
   } else {
     dt = 0.0f;
@@ -364,7 +364,7 @@ void func_000862D0(void)
     D_002FDDC8 -= 1.0f;
   }
   a = D_002FDDC8;
-  D_002FDDD0 = Sin(D_002FDDC8 * 6.2831855f) * 0.5f;
-  D_002FDDD4 = Cos(a * 6.2831855f) * 0.5f;
+  D_002FDDD0 = Sin(D_002FDDC8 * 6.28318548f) * 0.0199999996f;
+  D_002FDDD4 = Cos(a * 6.28318548f) * 0.0199999996f;
 }
 

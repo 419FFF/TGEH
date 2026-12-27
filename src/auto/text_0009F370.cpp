@@ -337,7 +337,7 @@ void func_0009FB60(void)
         colCur.b = tint.z;
         colCur.a = 1.0f;
         func_001378E0(3, 7);
-        base = (1.0f - D_00329234) * D_003115AC + D_00329234 * D_00311534;
+        base = (1.0f - D_00329234) * D_003115AC + *(volatile float *)&D_00329234 * D_00311534;
         p.x = D_003115B4.x;
         p.y = D_003115B4.y;
         p.z = D_003115B4.z;

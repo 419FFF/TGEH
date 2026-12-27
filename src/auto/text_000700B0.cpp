@@ -159,7 +159,7 @@ void func_00070430(void)
   c.x = 0;
   c.y = 0;
   c.z = 0;
-  float f = (float_1_0 - D_00329234) * D_002FA2D4 + D_002FA2E8 * D_00329234;
+  float f = (float_1_0 - D_00329234) * D_002FA2D4 + D_002FA2E8 * *(volatile float *)&D_00329234;
   if (D_002FA2FC > float_0_0) {
     c.w = D_002FA2FC * D_002FA2FC;
     if ((long double)float_0_0 != (long double)f)
@@ -359,7 +359,7 @@ void mode_frame_update()
       D_002FA308 += float_1_0 / D_001E4618;
       if (D_002FA308 > D_001D313C)
       {
-        float amount = D_002FA2FC + D_001D314C;
+        float amount = D_002FA2FC + 0.00999999978f;
         D_002FA2FC = amount;
         if (amount > D_001D5D04)
         {

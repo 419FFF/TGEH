@@ -25,6 +25,7 @@ extern "C" double fabs(double);
 
 void _func_000BF860(int *param_1)
 {
+  extern float D_001E461C;
   int func_00110060(...);
   float func_0012EA60(...);
   float func_00131760(void);
@@ -51,7 +52,7 @@ void _func_000BF860(int *param_1)
     D_00314E64 = 0;
     D_00314E65 = 0;
   } else {
-    D_00314E68 = 0.04f + D_00314E68;
+    D_00314E68 = D_00314E68 + D_001E461C;
     if (D_00314E64 == 0 && D_00314E68 > 0.5f) {
       float v[4];
       func_00110060(*(int *)(D_00307DF8 + 0x2c), &D_00314E00);

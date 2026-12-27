@@ -293,7 +293,7 @@ void func_00021BD0(int param_1)
   }
   *(float *)(obj + 0x7c) = ((a[0] + a[0]) * (1.0f / 640.0f) - 1.0f) / *(float *)(cam + 0xe4) * *(float *)(obj + 0x88);
   float scale = *(float *)(obj + 0x88);
-  *(float *)(obj + 0x80) = (*(volatile float *)&a[1] * D_001D3324 * D_001D3320 + 1.0f) / *(float *)(cam + 0xe8) * *(float *)(obj + 0x88);
+  *(float *)(obj + 0x80) = (*(volatile float *)&a[1] * D_001D3320 * D_001D3324 + 1.0f) / *(float *)(cam + 0xe8) * *(float *)(obj + 0x88);
   *(float *)(obj + 0x84) = scale;
 }
 

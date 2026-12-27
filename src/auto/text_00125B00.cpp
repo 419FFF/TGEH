@@ -275,8 +275,9 @@ int func_00126240(int *p, int param_2) {
 void func_00126300(undefined4 *param_1)
 {
   int file_close(...);
+  int heap_free(...);
   file_close(*param_1);
-  file_close(param_1);
+  heap_free(param_1);
   return;
 }
 

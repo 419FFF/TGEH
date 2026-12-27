@@ -277,6 +277,7 @@ void func_0003CDA0(char *obj, LimboState *s)
 
 void _func_0003D4F0(char *obj, char *s)
 {
+  extern float D_00307DB4;
   int object_get_property(...); void anim_play(...);
   float func_0012E910(...); void func_0012EC80(int*, float);
   extern char D_001D3FF0, D_001D47F0, D_001D47D8, D_001D47C0, D_001D47A8;
@@ -300,7 +301,7 @@ void _func_0003D4F0(char *obj, char *s)
   *(int*)(s+0x148)=D_002EE850;
   s[0x1ae]=0;
   *(int*)(s+0x320)=sound_find(g_player,&D_001D47F0);
-  *(float*)(s+0x334)=g_game_time+D_001D2808;
+  *(float*)(s+0x334)=g_game_time+3.0f;
   *(int*)(s+0x324)=func_00103210(&D_001D47D8);
   *(int*)(s+0x328)=func_00103210(&D_001D47C0);
   *(int*)(s+0x32c)=func_00103210(&D_001D47A8);
@@ -343,7 +344,7 @@ void func_0003D6C0(int param_1, char *s)
     }
     memset(buf, 0, sizeof(buf));
     buf[0] = 0x15b;
-    *(float *)(s + 0x9c) -= D_001D39B4 * D_001E461C;
+    *(float *)(s + 0x9c) -= 4000.0f * D_001E461C;
     if (*(float *)(s + 0x9c) < D_001D3B18) {
       *(float *)(s + 0x9c) = -3000.0f;
     }

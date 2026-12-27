@@ -65,12 +65,12 @@ void func_0008B280(void) {
     extern void func_0011D2B0(...);
     extern void func_0011D2D0(...);
     extern void func_0011D2F0(...);
-    func_0011D000(func_0008AF60, &D_001D6E88);
-    func_0011D270(func_0008B120, &D_001D6E88);
-    func_0011D290(func_00079D10, &D_001D6E88);
-    func_0011D2B0(func_0008B160, &D_001D6E88);
-    func_0011D2D0(func_00092810, &D_001D6E88);
-    func_0011D2F0(func_00083D60, &D_001D6E88);
+    func_0011D000(&D_001D6E88, func_0008AF60);
+    func_0011D270(&D_001D6E88, func_0008B120);
+    func_0011D290(&D_001D6E88, func_00079D10);
+    func_0011D2B0(&D_001D6E88, func_0008B160);
+    func_0011D2D0(&D_001D6E88, func_00092810);
+    func_0011D2F0(&D_001D6E88, func_00083D60);
 }
 
 void func_0008B2E0(void) {

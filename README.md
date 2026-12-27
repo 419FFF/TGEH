@@ -3,7 +3,7 @@
 Started from scratch with [decompdecomp](https://github.com/n-delic/decompdecomp): the game's functions, found by Ghidra, are cut out of your
 copy of its program and compared with what `src/` compiles to, function by function, with objdiff.
 
-## Progress (26 December 2026)
+## Progress (27 December 2026)
 
 | | Functions | Bytes of code |
 |---|---|---|
@@ -12,6 +12,10 @@ copy of its program and compared with what `src/` compiles to, function by funct
 
 The totals are the game's own code. 1,853 more functions (550,870 bytes), nearly all from Microsoft's XDK libraries, are set
 aside. More functions than bytes are done because the small ones tend to match first.
+
+Matched means the same instructions *and* the same references: every function called, variable, text and number is the
+one the game uses. Until 27 December 2026 references weren't compared, and about 170 functions counted as matched with a
+wrong one or with operands in another order; `notes/references.md` lists them.
 
 ![Decompilation progress map](progress/decompdecomp-progress.svg)
 

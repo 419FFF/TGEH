@@ -315,7 +315,7 @@ void __cdecl _func_000BEE40(char param_1, float param_2)
       ShotState *s = &list->objs[i]->shot;
       if (s != 0) {
         float c = param_1;
-        float ang = (c * 6.0f - 45.0f) * 0.017453292f + param_2;
+        float ang = (c * 6.0f - 45.0f) * 0.0174532942f + param_2;
         _func_0009D280((int)list->objs[i]);
         _func_00110060(((ShotOwner *)D_00314D90)->node, &m);
         a.x = ((ShotOwner *)D_00314D90)->pos.x;

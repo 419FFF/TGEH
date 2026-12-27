@@ -11,7 +11,7 @@ void func_000A2620(float *p)
     __declspec(align(16)) float m1[16];
     __declspec(align(16)) float m2[16];
     float s;
-    s = func_00095C80(p[24] * 6.2831855f);
+    s = func_00095C80(p[24] * 6.28318024f);
     func_0012F120(m1);
     m1[0] = s * 0.05f + 0.95f;
     m1[5] = p[8];
@@ -33,13 +33,13 @@ void func_000A26C0(float *p)
     __declspec(align(16)) float m1[16];
     __declspec(align(16)) float m2[16];
     float s;
-    s = func_00095C80(p[24] * 6.2831855f);
+    s = func_00095C80(p[24] * 6.28318024f);
     func_0012F120(m1);
     m1[0] = (s * 0.05f + 0.95f) * 1.5f;
     m1[5] = D_00311610;
     m1[10] = D_00311610;
     func_0012F120(m2);
-    func_0012FE20(m2, 0, 0, s * 0.25f + 3.1415927f);
+    func_0012FE20(m2, 0, 0, s * 0.25f + 3.14159012f);
     func_0012F250(p + 8, m2, m1);
 }
 

@@ -148,7 +148,7 @@ unsigned char func_000FBAB0(int a, int *p, int c)
   if (strlen(name) != 0) {
     s = name; d = buf;
     do { ch = *s++; *d++ = ch; } while (ch);
-    strcat(buf, "\\");
+    strcat(buf, ".");
     strcat(buf, **(char***)(p + 1));
   } else {
     s = **(char***)(p + 1); d = buf;

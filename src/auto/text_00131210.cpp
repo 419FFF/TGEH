@@ -33,8 +33,9 @@ float Sin(volatile float x) {
 }
 extern "C" double __cdecl atan(double);
 extern "C" double __cdecl acos(double);
+extern "C" double __cdecl asin(double);
 float func_00131240(float a0) {
-    float r = (float)acos(a0);
+    float r = (float)asin(a0);
     return r;
 }
 

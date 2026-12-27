@@ -308,6 +308,7 @@ void __cdecl _func_000DD390(void)
 int func_000DD4A0(int a,int b,int c,int *out){extern int D_0031FC34,D_003268B0,D_001DB670,D_001DB660;int stricmp_ci(...);int n=0;int node=*(int*)(*(int*)(D_0031FC34+0x2c)+0x28);while(node){if(((*(unsigned char*)(node+6)&0x18)==0)&&*(unsigned char*)(*(int*)node+0x22)==D_003268B0&&stricmp_ci(&D_001DB670,*(int*)(*(int*)node+0x38))&&stricmp_ci(&D_001DB660,*(int*)(*(int*)node+0x38)))out[n++]=*(int*)node;node=*(int*)(node+0xc);}return n;}
 void func_000DD510(void)
 {
+  extern float D_001D27B8;
   extern int D_003080AC;
   extern float D_0031E9C0;
   extern float float_0_0;
@@ -315,7 +316,7 @@ void func_000DD510(void)
   void func_000A2780(int, int, float);
   if (D_003080AC != 2)
   {
-    func_000A2780(0x39, 1, ((float_0_0 < D_0031E9C0) ? (D_0031E9C0) : (float_0_0)) / D_0031E9C4);
+    func_000A2780(0x39, 1, ((0.0f < D_001D27B8) ? (D_001D27B8) : (0.0f)) / D_0031E9C4);
   }
 }
 
@@ -461,7 +462,7 @@ void func_000DD930(void)
  ((float*)(p+0x27c))[((signed char*)p)[0x278]]=D_0031EA68;
  p[0x278]=(((signed char*)p)[0x278]+1)%30;
  }
- D_0031EA88=(D_0031EA80*float_0_1+D_0031EA88)*D_001D29D8;
+ D_0031EA88=(D_0031EA80*0.100000001f+D_0031EA88)*D_001D29D8;
  if(D_0031EA88>0.69813174f) D_0031EA88=0.69813174f;
  else if(D_0031EA88<-0.69813174f) D_0031EA88=-0.69813174f;
  func_0012F0F0(&D_0031E770);
@@ -1113,7 +1114,7 @@ void func_000DEA20(void)
   if (p == 0) {
     if (D_0031FB50 != 0) {
       func_0012ECA0(D_0031FB50 + 0x26c, 0x3f733333);
-      *(float *)(D_0031FB50 + 0x270) = D_0031FC2C * 0.5f + *(float *)(D_0031FB50 + 0x270);
+      *(float *)(D_0031FB50 + 0x270) = D_0031FC2C * 5.0f + *(float *)(D_0031FB50 + 0x270);
       *(float *)(D_0031FB50 + 0x2f4) = *(float *)(D_0031FB50 + 0x2f4) * 0.7f;
       func_000DCA80(D_0031FB50 + 0x10, D_0031FB50);
       func_000DE4F0(D_0031FB50);

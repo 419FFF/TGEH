@@ -313,7 +313,7 @@ void func_0001DFA0(int obj)
   if (*(char *)(obj + 0x174) == 0) {
     energy = *(float **)(self + 0x25c);
     if (*energy > float_0_0 && *energy < *(float *)(self + 0x260)) {
-      *energy = D_001E461C * *(float *)(self + 0x260) * D_001D27EC + *energy;
+      *energy = D_001D27EC * *(float *)(self + 0x260) * D_001E461C + *energy;
       energy = *(float **)(self + 0x25c);
       if (*energy > *(float *)(self + 0x260))
         *(int *)energy = *(int *)(self + 0x260);
@@ -338,7 +338,7 @@ void func_0001DFA0(int obj)
       }
       *(float *)(self + 0x264) = 0.4f;
     } else {
-      t = *(float *)(self + 0x264) - D_001E461C;
+      t = *(float *)(self + 0x264) - 0.0399999991f;
       *(float *)(self + 0x264) = t;
       if (t <= float_0_0) {
         anim = *(int **)(self + 0x48);

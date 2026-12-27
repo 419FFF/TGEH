@@ -7,6 +7,7 @@
 // Per-frame camera: picks the point to look at from the player's state, smooths it, sets the camera matrix and resets idle states.
 void camera_update(char smooth)
 {
+  extern float D_002EEEB8;
   extern int g_player;
   int func_0012F120(...);
   int func_00130620(...);
@@ -113,7 +114,7 @@ void camera_update(char smooth)
     D_002EEEE4 = target[1];
   case 0x1d:
     if (g_cameraLedgeBlend < float_1_0)
-      g_cameraLedgeBlend = g_cameraLedgeBlend + D_001D2BF4;
+      g_cameraLedgeBlend = g_cameraLedgeBlend + 0.0500000007f;
     else
       g_cameraLedgeBlend = 1.0f;
     target[1] = D_002EEEE4 - (D_002EEEE4 - (*(float *)(playerMatrix + 0x34) + 50.0f)) * g_cameraLedgeBlend;

@@ -44,8 +44,9 @@ extern "C" double __cdecl atan2(double, double);
 #pragma intrinsic(atan2)
 extern "C" double __cdecl fmod(double, double);
 
+extern "C" double __cdecl pow(double, double);
 float func_001314B0(float a, float b) {
-    float r = (float)fmod(a, b);
+    float r = (float)pow(a, b);
     return r;
 }
 void func_001314C0(void)

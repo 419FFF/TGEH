@@ -464,7 +464,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             if (trips.state != 1) trips.state = 2;
             else trips.time = 10;
             func_00011130(&pieces.items[0].x, &pieces.items[1].x, &pieces.items[2].x, &pieces.items[3].x, &trips.items[index].x);
-            pieces.states[0]=pieces.states[1]=pieces.states[2]=pieces.states[3]=0;
+            pieces.states[3]=pieces.states[2]=pieces.states[1]=pieces.states[0]=0;
             pieces.complete = 1;
         }
         break;
@@ -511,7 +511,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         timer.item.mtx[10] = timer.item.mtx[0];
         HUD_DRAW(timer.item, timer.item.x - timer.offset)
         HUD_FONT(1)
-        func_00120E50(timer.item.x+D_001D2E24-timer.offset-D_001D31C8,timer.item.y+D_001D313C);
+        func_00120E50(timer.item.x+30.0f-timer.offset-D_001D31C8,timer.item.y+40.0f);
         func_00121990(D_001D75F4,timer.value);
     }
     switch (lives.state) {
@@ -533,7 +533,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         func_000A2620(&lives.item.x);
         HUD_DRAW(lives.item, lives.item.x - lives.offset)
         HUD_FONT(0)
-        func_00120E50(lives.item.x + D_001D2E24 - lives.offset - D_001D31C8, lives.item.y + D_001D2E24);
+        func_00120E50(lives.item.x + 30.0f - lives.offset - D_001D31C8, lives.item.y + 30.0f);
         func_00121990(D_001D75F4, lives.value);
     }
     switch (coins.state) {
@@ -555,7 +555,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         func_000A2620(&coins.item.x);
         HUD_DRAW(coins.item, coins.item.x - coins.offset)
         HUD_FONT(0)
-        func_00120E50(coins.item.x + D_001D2E24 - coins.offset - D_001D31C8, coins.item.y + D_001D313C);
+        func_00120E50(*(volatile float *)&coins.item.x + D_001D2E24 - coins.offset - D_001D31C8, *(volatile float *)&coins.item.y + D_001D313C);
         func_00121990(D_001D75F4, coins.value);
     }
     switch (sign.state) {
@@ -663,7 +663,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             HUD_FONT(0)
             func_00120E50(price1.item.x - D_001D313C - D_001D2A14 + D_001D27D4, price1.item.y - D_001D2A14);
             func_00121990(D_001D2E30);
-            func_00120E50(price1.item.x - D_001D313C - D_001D2A14 + D_001D3F88, price1.item.y + D_001D2A2C);
+            func_00120E50(price1.item.x - D_001D313C - D_001D2A14 + D_001D3F88, price1.item.y + 4.0f);
             func_00121990(D_001D75F4, 1);
         }
         if (price3.shown) {
@@ -676,7 +676,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             HUD_FONT(0)
             func_00120E50(price3.item.x - _D_001D5444 - D_001D2A14 + D_001D27D4, price3.item.y - D_001D2A14);
             func_00121990(D_001D2E30);
-            func_00120E50(price3.item.x - _D_001D5444 - D_001D2A14 + D_001D3F88, price3.item.y + D_001D2A2C);
+            func_00120E50(price3.item.x - _D_001D5444 - D_001D2A14 + D_001D3F88, *(volatile float *)&price3.item.y + D_001D2A2C);
             func_00121990(D_001D75F4, 3);
         }
     }

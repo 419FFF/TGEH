@@ -123,7 +123,7 @@ void func_000C6810(void)
   int i;
   float f, g;
 
-  D_00314F90 = D_00314F90 + D_001E461C;
+  D_00314F90 = 0.0399999991f + D_00314F90;
   vec[0] = 0; vec[1] = 0; vec[2] = 1.0f;
   i = 0;
   do {
@@ -148,7 +148,7 @@ void func_000C6810(void)
       } else {
         func_001100D0(*piVar3, &buf);
         func_00022780(&buf, *piVar3 + 0xc0, vec, p->a);
-        buf.c = buf.c - D_001E461C * D_001D341C;
+        buf.c = buf.c - D_001D341C * D_001E461C;
         p->c = p->c - D_001E461C * D_001D341C;
         func_0010FF70(*piVar3, &buf);
         func_0010FF70(piVar3[5], &buf);

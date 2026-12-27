@@ -281,6 +281,7 @@ void func_0002C640(int param_1)
 #pragma optimize("", on)
 void func_0002C770(int object)
 {
+  extern float D_00307DB4;
   extern float float_0_0;
   extern float D_001E461C;
   extern float float_1_0;
@@ -424,11 +425,11 @@ void func_0002C770(int object)
           if (distance <= D_001D27F8)
           {
             D_00307DF4 = 0.01f;
-            door_settle_time = D_001D28C0 + g_game_time;
+            door_settle_time = 0.300000012f + g_game_time;
           }
           else if (distance < D_001D3AE4)
           {
-            door_settle_time = g_game_time + D_001D28C0;
+            door_settle_time = g_game_time + 0.300000012f;
             D_00307DF4 = (float_1_0 - (distance - D_001D27F8) * D_001D3AE0) * D_001D314C;
           }
         }

@@ -199,7 +199,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
     float r = func_00131760();
     r = r - 0.5f;
     a.x = 1.0f;
-    a.w = r * 0.349066f;
+    a.w = r * 0.3490659f;
     a.y = 0.0f;
     a.z = 0.0f;
     func_00115170(*(int *)(actor + 0x98), h, &m);
@@ -210,7 +210,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
     a.y = 1.0f;
     a.z = 0.0f;
     vec3_rotate(&a, &m);
-    a.w = (func_00131760() - 0.5f) * 0.349066f;
+    a.w = (func_00131760() - 0.5f) * 0.3490659f;
     func_00068DA0(&m, &a, 0);
     v1 = m.row[3];
     if (D_003234E0 == 6) {

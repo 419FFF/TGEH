@@ -264,12 +264,12 @@ void func_0006EF70(char param_1, float *param_2, float *param_3, int param_4, in
   float hx = dx * 1.3f;
   float hy = dy * 1.3f;
   float s, c;
-  func_00131270(D_002FA028[param_1 & 7] + 1.0f, &s, &c);
+  func_00131270(D_002FA028[param_1 & 7] + 3.14159274f, &s, &c);
   float a = s * hx;
   float b = c * hx;
   s *= hy;
   c *= hy;
-  cy += D_002FA028[(param_1 + 3) & 7] * 3.0f;
+  cy += D_002FA028[(param_1 + 3) & 7] * 7.5f;
   p[0][0] = cx - a - b;
   p[0][1] = cy - s + c;
   p[1][0] = cx - a + b;

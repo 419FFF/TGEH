@@ -76,7 +76,7 @@ void func_0005DC60(void)
     func_0012ECA0(&x, (D_001D27FC + v) / v);
     if (!func_00060B60(&D_002EEE94, &x, 0))
     {
-      D_002EEEDC = D_002EEEDC + D_001D2BB4;
+      D_002EEEDC = D_002EEEDC + 0.0199999996f;
       if (D_002EEEDC > float_1_0)
       {
         D_002EEEDC = 1.0f;
@@ -104,7 +104,7 @@ void func_0005DDA0(void) {
  int func_00060B60(V4 *, V4 *, V4 *); V4 a, b;
  b.x=g_cameraPosition; b.z=D_002EEF10; b.w=D_002EEF14;
  a.x=g_cameraPosition; a.z=D_002EEF10; a.w=D_002EEF14;
- b.y=D_002EEEA8+D_002EEE98+10.0f; a.y=D_002EEE98;
+ b.y=D_002EEE98+D_002EEEA8+10.0f; a.y=D_002EEE98;
  func_00060B60(&b,&a,&a);
  D_002EEED0+=(D_002EEEA8+a.y-D_002EEF0C)*0.01f;
 }

@@ -16,10 +16,10 @@ float func_00097180(void) {
 void _func_00097190(void)
 {
   extern float D_00307C98, D_001D7230, float_1_0, D_00307C9C, D_001D333C, float_0_0, D_00307CA0, D_00307CA4, g_time;
-  if ((D_00307C98 = (double)D_00307C98 + D_001D7230) > float_1_0) {
+  if ((D_00307C98 += 0.00249999994f) > float_1_0) {
     D_00307C98 = (double)D_00307C98 - float_1_0;
   }
-  if ((D_00307C9C = (double)D_00307C9C + D_001D333C) > float_1_0) {
+  if ((D_00307C9C += 0.00100000005f) > float_1_0) {
     D_00307C9C = (double)D_00307C9C - float_1_0;
   }
   if (D_00307CA0 >= float_0_0) {

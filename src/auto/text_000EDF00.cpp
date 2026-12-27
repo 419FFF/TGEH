@@ -288,7 +288,7 @@ void func_000EE7B0(void)
   extern int D_003246CC, D_003246F4, D_003246E8;
   extern int D_00324620[];
   __declspec(align(16)) char local[0x40];
-  float f = (float)((long double)D_003246DC * (long double)D_003246D4 * (long double)D_001DCA80);
+  float f = (float)((long double)D_001DCA80 * (long double)D_003246D4 * (long double)D_003246DC);
 
   func_0012F120(local);
   func_0012FE20(local, 0, f, 0);
@@ -323,7 +323,7 @@ void __cdecl _func_000EE890(void)
     if (r == 6) {
         _func_0012F120(ma);
         _func_0012E650(&ma[12], v);
-        f = D_003246D4 * D_001D55BC;
+        f = D_003246D4 * 1.57079506f;
         _func_0012F120(mb);
         _func_0012FE20(mb, f, 0, 0);
         _func_0012F250(mc, ma, mb);
@@ -335,13 +335,13 @@ void __cdecl _func_000EE890(void)
     if (r == 7) {
         _func_0012F120(ma);
         _func_0012E650(&ma[12], v);
-        f = D_003246D4 * D_001DCA84;
+        f = D_003246D4 * -1.57079506f;
         _func_0012F120(mb);
         _func_0012FE20(mb, f, 0, 0);
         _func_0012F250(mc, ma, mb);
         vec3_add_to(md, v);
         _func_001105E0(*(int *)(_D_00324620[D_003246CC] + 0x2c), mc, 0);
-        f = D_003246D4 * D_001DCA84;
+        f = D_003246D4 * -1.57079506f;
         _func_0012F120(mb);
         _func_0012FE20(mb, f, 0, 0);
         ma[13] = (float)-(double)ma[13];
@@ -353,7 +353,7 @@ void __cdecl _func_000EE890(void)
     if (D_003246CC == 6) {
         _func_0012F120(ma);
         _func_0012E650(&ma[12], v);
-        f = D_003246D4 * D_001D55BC;
+        f = D_003246D4 * 1.57079506f;
         _func_0012F120(mb);
         _func_0012FE20(mb, f, 0, 0);
         _func_0012F250(mc, ma, mb);
@@ -364,13 +364,13 @@ void __cdecl _func_000EE890(void)
     }
     _func_0012F120(ma);
     _func_0012E650(&ma[12], v);
-    f = D_003246D4 * D_001DCA84;
+    f = D_003246D4 * -1.57079506f;
     _func_0012F120(mb);
     _func_0012FE20(mb, f, 0, 0);
     _func_0012F250(mc, ma, mb);
     vec3_add_to(md, v);
     _func_001105E0(*(int *)(_D_00324620[r] + 0x2c), mc, 0);
-    f = D_003246D4 * D_001DCA84;
+    f = D_003246D4 * -1.57079506f;
     _func_0012F120(mb);
     _func_0012FE20(mb, f, 0, 0);
     ma[13] = (float)-(double)ma[13];
@@ -982,7 +982,7 @@ void func_000F03A0(unsigned char slot, char *name)
             if (D_00310774[slot].unk_0x0 & bit)
                 func_00120E70(D_00324608, D_00324644, D_00324618, D_00324640);
             else
-                func_00120E70(D_00324608, D_00324644, D_00324618, D_00324640 * D_001D28C0);
+                func_00120E70(D_00324608, D_00324644, D_00324618, D_00324640 * 0.300000012f);
             func_000EDAE0(RECT_ARGS(D_001E5BF8[i]), 0.7f, get_localized_string(name));
         }
     }
@@ -1560,7 +1560,7 @@ static __declspec(noinline) void func_000EFBE0(bool a)
           if (D_00313A78 > 0) {
             D_00313A78--;
             func_00100BC0(D_00313A78 * 0.1f);
-            func_001031A0(func_00103210(D_001DCBE0), D_00313A78 * 0.06f);
+            func_001031A0(func_00103210(D_001DCBE0), D_00313A78 * 0.0600000024f);
             func_00103990(func_00103210(D_001DCBE0), 0);
           }
           break;
@@ -1588,7 +1588,7 @@ static __declspec(noinline) void func_000EFBE0(bool a)
           if (D_00313A78 < 10) {
             D_00313A78++;
             func_00100BC0(D_00313A78 * 0.1f);
-            func_001031A0(func_00103210(D_001DCBE0), D_00313A78 * 0.06f);
+            func_001031A0(func_00103210(D_001DCBE0), D_00313A78 * 0.0600000024f);
             func_00103990(func_00103210(D_001DCBE0), 0);
           }
           break;
@@ -1827,7 +1827,7 @@ void _func_000F3890(void)
     func_000A3170(1, 0);
   else if (c == 3 || c == 4 || c == 5 || c == 6 || c == 7 || c == 8)
     func_000A3170(1, 1);
-  D_003246E0 = D_00324610 + D_003246E0;
+  D_003246E0 = D_003246E0 + D_00324610;
   if (D_003246E0 > 1.0f || D_003246E0 < 0.0f)
     D_00324610 = -D_00324610;
   D_0032481C = D_00324694;

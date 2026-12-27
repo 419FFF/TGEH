@@ -196,6 +196,7 @@ unsigned int _func_00115AD0(int *p){extern int _func_0011BDD0(...);extern unsign
 
 void func_00115B10(unsigned int param_1)
 {
+  int func_00113EA0(...);
   extern int D_00326184, D_00326158, D_0032616C, D_00326174, D_00326154, D_0032615C;
   extern int D_00326178, D_00326160, D_0032617C, D_00326164, D_00326170;
   extern char D_001DC7E8[], D_001DC858[], D_001DF248[], D_001DF240[], D_001D88E8[], D_001DC8B8[], D_001DF234[], D_001DF224[], D_001DF220[], D_001DF210[], D_001DF208[], D_001DF1FC[], D_001DF1F4[], D_001DF1E8[], D_001DC8A4[];
@@ -235,7 +236,7 @@ void func_00115B10(unsigned int param_1)
     func_00125D20(uVar1, D_001DC8B8, &func_001137E0);
     func_00125D20(uVar1, D_001DF234, &func_00113800);
     func_00125D20(uVar1, D_001DF224, &func_00113850);
-    func_0011B5C0(D_001DF220, &func_00113D30, 0x113ea0);
+    func_0011B5C0(D_001DF220, &func_00113D30, (int)&func_00113EA0);
     D_00326154 = func_00125BC0(0, D_001DF210, &func_001139B0, &func_001139E0);
     func_00125D20(D_00326154, D_001DF208, &func_00113AB0);
     uVar1 = func_00125BC0(D_00326154, D_001DF240, &func_00113B10, &func_00113B20);

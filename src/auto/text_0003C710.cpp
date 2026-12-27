@@ -105,7 +105,7 @@ void func_0003CA30(int param_1, int *param_2)
   d[4] = 0x41f00000;
   func_0006D7A0(param_1, param_2 + 4, d);
   if (func_000A1F50(param_2[0xaa]) == 0) {
-    D_002EE8C0 += D_001D2BF4;
+    D_002EE8C0 += 0.0500000007f;
     if ((long double)float_0_0 != (long double)*(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AF4 * 0x18)) {
     } else
       *((char *)param_2 + 0x315) = 0;

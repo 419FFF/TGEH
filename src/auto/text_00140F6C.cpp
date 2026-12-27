@@ -224,7 +224,7 @@ void func_001414A2(int i, int p)
         func_00143691(i + 0x10);
         return;
     }
-    RtlLeaveCriticalSection(p + 0x20);
+    RtlEnterCriticalSection(p + 0x20);
 }
 
 extern char _D_002E8C58[];

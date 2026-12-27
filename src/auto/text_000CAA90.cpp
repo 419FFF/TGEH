@@ -254,7 +254,7 @@ void func_000CB2F0(void)
   volatile int val;
 
   if (D_0031A950 == 3 && D_00318D18 != 2) {
-    *(float *)&D_0031A9C4 = *(float *)&D_0031A9C4 + D_001D2BF4;
+    *(float *)&D_0031A9C4 = *(float *)&D_0031A9C4 + 0.0500000007f;
     if (*(float *)&D_0031A9C4 > float_1_0)
       *(float *)&D_0031A9C4 = 1.0f;
   } else {

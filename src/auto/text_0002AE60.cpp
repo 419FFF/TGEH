@@ -241,7 +241,7 @@ void func_0002AE60(SwingObject *object)
         }
     }
     if (self->turning == 1) {
-        spin = D_001E461C * *self->turnSpeed * 6.2831855f;
+        spin = D_001E461C * *self->turnSpeed * 6.28299999f;
         self->yaw += spin;
         func_000473B0(&self->yaw);
     }
@@ -256,8 +256,8 @@ void func_0002AE60(SwingObject *object)
         }
         self->angleX += self->angleVelX * 0.1f;
         self->angleZ += self->angleVelZ * 0.1f;
-        self->angleVelX = (x - self->angleX) * 0.08f + self->angleVelX * 0.8f;
-        self->angleVelZ = (z - self->angleZ) * 0.08f + self->angleVelZ * 0.8f;
+        self->angleVelX = (x - self->angleX) * 0.0800000057f + self->angleVelX * 0.8f;
+        self->angleVelZ = (z - self->angleZ) * 0.0800000057f + self->angleVelZ * 0.8f;
     }
     int state = self->sinkState;
     if (state != 0) {
@@ -342,7 +342,7 @@ void func_0002AE60(SwingObject *object)
     if (self->bobbing == 1) {
         self->bobTime += D_001E461C;
         float phase = self->bobTime / self->bobPeriod;
-        self->bob = Cos((float)fmod((double)phase, 1.0) * 6.2831855f) * self->bobSize;
+        self->bob = Cos((float)fmod((double)phase, 1.0) * 6.28318548f) * self->bobSize;
     }
     switch (self->dying) {
     case 3:

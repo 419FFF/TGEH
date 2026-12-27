@@ -109,7 +109,7 @@ struct RaceBA3A0 {
 // the steering input, and works out the facing direction.
 void kart_physics_update(int index)
 {
-    extern RaceBA3A0 D_00314338;
+    extern RaceBA3A0 D_00314338, D_00314330;
     extern float D_001E461C;
     int func_00103210(const char*);
     void func_00103990(int, int);
@@ -127,40 +127,40 @@ void kart_physics_update(int index)
     Vec3BA3A0 forward;
     MtxBA3A0 mtx;
 
-    if (D_00314338.karts[index].boost && D_00314338.boosts) {
-        D_00314338.boosts--;
-        D_00314338.boostTimer = 2.5f;
+    if (D_00314330.karts[index].boost && D_00314330.boosts) {
+        D_00314330.boosts--;
+        D_00314330.boostTimer = 2.5f;
         func_00103990(func_00103210("Hippodrome.SFX_Boost"), 0);
-        effect_start("AxleSparks", D_00314338.karts[index].model, &D_00314338.karts[index].leftAxle, 1, 1);
-        effect_start("AxleSparks", D_00314338.karts[index].model, &D_00314338.karts[index].rightAxle, 1, 1);
+        effect_start("AxleSparks", D_00314330.karts[index].model, &D_00314330.karts[index].leftAxle, 1, 1);
+        effect_start("AxleSparks", D_00314330.karts[index].model, &D_00314330.karts[index].rightAxle, 1, 1);
     }
-    D_00314338.karts[index].maxSpeed = D_00314338.karts[index].baseSpeed;
+    D_00314330.karts[index].maxSpeed = D_00314330.karts[index].baseSpeed;
     if (index > 0) {
         float place = D_00314338.dist[0] / 70.0f;
-        D_00314338.karts[index].maxSpeed += (D_00314338.dist[0] - place * 4.0f + 3.0f
+        D_00314330.karts[index].maxSpeed += (D_00314338.dist[0] - place * 4.0f + 3.0f
             - D_00314338.dist[index]) * 50.0f;
-        if (D_00314338.karts[index].maxSpeed < 1000.0f) {
-            D_00314338.karts[index].maxSpeed = 1000.0f;
+        if (D_00314330.karts[index].maxSpeed < 1000.0f) {
+            D_00314330.karts[index].maxSpeed = 1000.0f;
         }
-    } else if (D_00314338.boostTimer > 0.0f) {
-        D_00314338.karts[index].maxSpeed += 500.0f;
+    } else if (D_00314330.boostTimer > 0.0f) {
+        D_00314330.karts[index].maxSpeed += 500.0f;
     }
     drag = 0.98f;
     if (index == 0) {
-        if (D_00314338.karts[0].slowed) {
+        if (D_00314330.karts[0].slowed) {
             drag *= 0.85f;
         }
-        if (D_00314338.karts[0].braking) {
+        if (D_00314330.karts[0].braking) {
             drag *= 0.9f;
         }
     }
-    if (D_00314338.karts[index].dragged) {
+    if (D_00314330.karts[index].dragged) {
         drag *= 0.999f;
     }
-    D_00314338.karts[D_00314338.current].dragged = 0;
+    D_00314330.karts[D_00314330.current].dragged = 0;
     func_0012F0F0(&mtx);
-    func_0012FCF0(&mtx, -D_00314338.karts[index].heading);
-    func_0012F5B0(&local_vel, &D_00314338.karts[index].vel, &mtx);
+    func_0012FCF0(&mtx, -D_00314330.karts[index].heading);
+    func_0012F5B0(&local_vel, &D_00314330.karts[index].vel, &mtx);
     local_vel.x *= drag;
     local_vel.z *= drag;
     if (local_vel.x > 0.0f) {
@@ -174,7 +174,7 @@ void kart_physics_update(int index)
             local_vel.x = 0.0f;
         }
     }
-    local_vel.z += D_00314338.karts[index].throttle * D_00314338.karts[index].maxSpeed * D_001E461C;
+    local_vel.z += D_00314330.karts[index].throttle * D_00314330.karts[index].maxSpeed * D_001E461C;
     if (local_vel.z > 0.0f) {
         local_vel.z -= D_001E461C * 50.0f;
         if (local_vel.z < 0.0f) {
@@ -186,32 +186,32 @@ void kart_physics_update(int index)
             local_vel.z = 0.0f;
         }
     }
-    D_00314338.karts[index].speed = local_vel.z;
+    D_00314330.karts[index].speed = local_vel.z;
     func_0012F0F0(&mtx);
-    func_0012FCF0(&mtx, D_00314338.karts[index].heading);
-    func_0012F5B0(&D_00314338.karts[index].vel, &local_vel, &mtx);
-    if (D_00314338.karts[index].vel.x > 3000.0f) {
-        D_00314338.karts[index].vel.x = 3000.0f;
+    func_0012FCF0(&mtx, D_00314330.karts[index].heading);
+    func_0012F5B0(&D_00314330.karts[index].vel, &local_vel, &mtx);
+    if (D_00314330.karts[index].vel.x > 3000.0f) {
+        D_00314330.karts[index].vel.x = 3000.0f;
     }
-    if (D_00314338.karts[index].vel.x < -3000.0f) {
-        D_00314338.karts[index].vel.x = -3000.0f;
+    if (D_00314330.karts[index].vel.x < -3000.0f) {
+        D_00314330.karts[index].vel.x = -3000.0f;
     }
-    if (D_00314338.karts[index].vel.z > 3000.0f) {
-        D_00314338.karts[index].vel.z = 3000.0f;
+    if (D_00314330.karts[index].vel.z > 3000.0f) {
+        D_00314330.karts[index].vel.z = 3000.0f;
     }
-    if (D_00314338.karts[index].vel.z < -3000.0f) {
-        D_00314338.karts[index].vel.z = -3000.0f;
+    if (D_00314330.karts[index].vel.z < -3000.0f) {
+        D_00314330.karts[index].vel.z = -3000.0f;
     }
-    D_00314338.karts[index].vel.y = 0.0f;
+    D_00314330.karts[index].vel.y = 0.0f;
     forward.y = 0.0f;
-    forward.x = Sin(D_00314338.karts[index].heading);
-    forward.z = Cos(D_00314338.karts[index].heading);
-    func_0012E8C0(&forward, &D_00314338.karts[index].vel);
-    D_00314338.karts[index].heading += D_00314338.karts[index].turn * D_001E461C * 2.0f;
-    forward.x = Sin(D_00314338.karts[index].heading);
-    forward.z = Cos(D_00314338.karts[index].heading);
-    dir.x = D_00314338.karts[index].vel.x;
-    dir.z = D_00314338.karts[index].vel.z;
+    forward.x = Sin(D_00314330.karts[index].heading);
+    forward.z = Cos(D_00314330.karts[index].heading);
+    func_0012E8C0(&forward, &D_00314330.karts[index].vel);
+    D_00314330.karts[index].heading += D_00314330.karts[index].turn * D_001E461C * 2.0f;
+    forward.x = Sin(D_00314330.karts[index].heading);
+    forward.z = Cos(D_00314330.karts[index].heading);
+    dir.x = D_00314330.karts[index].vel.x;
+    dir.z = D_00314330.karts[index].vel.z;
     dir.y = 0.0f;
     float len = func_0012E940(&dir);
     if (len != 0.0f) {
@@ -219,7 +219,7 @@ void kart_physics_update(int index)
         dir.x *= inv;
         dir.z *= inv;
     }
-    D_00314338.karts[index].facing = func_0012E8C0(&forward, &dir);
+    D_00314330.karts[index].facing = func_0012E8C0(&forward, &dir);
 }
 #pragma optimize("", on)
 

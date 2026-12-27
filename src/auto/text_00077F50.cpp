@@ -225,7 +225,7 @@ void func_00078730(undefined4 param_1, int param_2)
   return;
 }
 
-void _func_00078760(void){extern void _func_0011D000(...);extern void _func_0011D270(...);extern void _func_0011D290(...);extern int D_001D64BC;extern void _func_00078540(void);extern void _func_00078730(void);extern void _func_00085E20(void);_func_0011D000(_func_00078540,&D_001D64BC);_func_0011D270(_func_00078730,&D_001D64BC);_func_0011D290(_func_00085E20,&D_001D64BC);}
+void _func_00078760(void){extern void _func_0011D000(...);extern void _func_0011D270(...);extern void _func_0011D290(...);extern int D_001D64BC;extern void _func_00078540(void);extern void _func_00078730(void);extern void _func_00085E20(void);_func_0011D000(&D_001D64BC, _func_00078540);_func_0011D270(&D_001D64BC, _func_00078730);_func_0011D290(&D_001D64BC, _func_00085E20);}
 
 void func_000787A0(void) {
     extern int D_001D64BC;
@@ -429,12 +429,12 @@ void func_00078ED0(void) {
     extern void func_0011D2B0(...);
     extern void func_0011D2D0(...);
     extern void func_0011D2F0(...);
-    func_0011D000(func_00078C90, &D_001D64EC);
-    func_0011D270(func_00083D00, &D_001D64EC);
-    func_0011D290(func_00079D10, &D_001D64EC);
-    func_0011D2B0(func_00078E60, &D_001D64EC);
-    func_0011D2D0(func_00092810, &D_001D64EC);
-    func_0011D2F0(func_00083D60, &D_001D64EC);
+    func_0011D000(&D_001D64EC, func_00078C90);
+    func_0011D270(&D_001D64EC, func_00083D00);
+    func_0011D290(&D_001D64EC, func_00079D10);
+    func_0011D2B0(&D_001D64EC, func_00078E60);
+    func_0011D2D0(&D_001D64EC, func_00092810);
+    func_0011D2F0(&D_001D64EC, func_00083D60);
 }
 
 void func_00078F30(void) {

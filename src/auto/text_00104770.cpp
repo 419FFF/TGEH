@@ -255,7 +255,7 @@ void mixer_update_voices()
     unsigned int binIndex;
     if (!MIXER)
         return;
-    MIXER->level = D_00324D20 * D_00324D10;
+    MIXER->level = D_00324D10 * D_00324D20;
     if (D_00324D45)
         MIXER->level = 0.0f;
 
@@ -413,7 +413,7 @@ void _func_001052F0(int a) {
  int func_00128DB0(...),func_00131990(...),func_00127200(...);
  extern int D_001E46C0,D_00324BE8; extern float D_00324D20,D_00324D10; extern char D_001D29C7;
  func_00128DB0(1);func_00131990(D_001E46C0);D_00324BE8=func_00127200(a);
- *(float *)(D_00324BE8+0x15c)=(float)((double)D_00324D20*(double)D_00324D10);
+ *(float *)(D_00324BE8+0x15c)=(float)((double)D_00324D10*(double)D_00324D20);
  func_00131990(&D_001D29C7);func_00128DB0(0);
 }
 

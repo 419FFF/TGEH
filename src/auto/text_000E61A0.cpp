@@ -59,9 +59,9 @@ void _func_000E61A0(void)
     D_003227E8 = D_003227C4;
     D_003227C4 = *(float *)(D_003227F0 + 0x2fc);
     D_003227D4[2] += D_003227C4 - D_003227E8;
-    D_003227D4[0] = D_003227D4[0] * 0.95f + target.x * 0.05f;
-    D_003227D4[1] = D_003227D4[1] * 0.95f + target.y * 0.05f;
-    D_003227D4[2] = D_003227D4[2] * 0.95f + target.z * 0.05f;
+    D_003227D4[0] = D_003227D4[0] * 0.95f + target.x * 0.0500000119f;
+    D_003227D4[1] = D_003227D4[1] * 0.95f + target.y * 0.0500000119f;
+    D_003227D4[2] = D_003227D4[2] * 0.95f + target.z * 0.0500000119f;
   } else {
     D_003227D4[2] = target.z;
     D_003227D4[0] = target.x;
@@ -78,7 +78,7 @@ void _func_000E61A0(void)
   target.z -= 20.0f;
   func_0012F120(&view_mat);
   *(Vec3 *)view_mat.m[3] = *(Vec3 *)&target;
-  proj_params[2] = *(float *)(*view_obj + 0xe38) * 0.0174533f;
+  proj_params[2] = *(float *)(*view_obj + 0xe38) * 0.0174532942f;
   proj_params[0] = 1090.0f;
   proj_params[1] = 1.3089969f;
   func_00011E30(&view_mat, &proj_mat, proj_params);

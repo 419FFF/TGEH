@@ -276,9 +276,9 @@ void __cdecl _func_000369B0(int a, int *p)
   strcat(buf, "/");
   _func_00131990(buf);
   unsigned n = _func_00131310();
-  _func_0013E469(buf, "idle%d", (n & 3) + 1);
+  _func_0013E469(buf, "swimidle%d", (n & 3) + 1);
   q[0] = _func_000A1BB0(a, buf);
-  _func_0013E469(buf, "AnimationFramesIdle%d", (n & 3) + 1);
+  _func_0013E469(buf, "AnimationFramesSwimIdle%d", (n & 3) + 1);
   q[2] = object_get_property(a, buf, 0);
   _func_00131990(&D_001D29C7);
 }
@@ -451,9 +451,9 @@ void func_00036DC0(int object, int* state)
         }
         {
             float delta = landing->height - prev_height;
-            if (landing->fall_speed < _D_001E461C * _D_001D3F90 && delta > _D_001E461C * landing->fall_speed)
+            if (landing->fall_speed < _D_001E461C * -40000.0f && delta > _D_001E461C * landing->fall_speed)
                 landing->fall_speed = _D_001E4618 * delta;
-            if (delta < _D_001E461C * _D_001D3B2C) {
+            if (delta < _D_001E461C * -200.0f) {
                 landing->phase = 2;
                 _ReadWriteBarrier();
                 *(int*)(object + 0xf4) = landing->saved_pos[0];

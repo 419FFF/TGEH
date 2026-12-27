@@ -78,7 +78,7 @@ void text_scroll_draw(void) {
             func_00120F70(1.0f);
             func_00120F80(2.0f, 2.0f);
             line_height = func_00121A30("A") + 5.0f;
-            line_base = (1.0f - D_00329234) * D_002F77A4 + D_002F7780 * (double)D_00329234;
+            line_base = D_002F7780 * D_00329234 + (1.0f - D_00329234) * D_002F77A4;
             for (line = 0; line < D_002F77A0; line++) {
                 float line_y = line * line_height + line_base;
                 if (line_y > 0.0f) {

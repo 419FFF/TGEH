@@ -172,7 +172,7 @@ void func_000497B0(int param_1)
 
   func_00110060(*(int *)(param_1 + 4), m);
   vec3_scale(a, (void *)(param_1 + 0xc), D_001E461C);
-  *(float *)(param_1 + 0x10) -= D_001D341C * D_001E461C;
+  *(float *)(param_1 + 0x10) -= 3000.0f * D_001E461C;
   vec3_add_to(&m[12], a);
   p = *(int **)(param_1 + 4);
   v[0] = p[0];

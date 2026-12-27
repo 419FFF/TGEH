@@ -185,7 +185,7 @@ int _func_001285D0(char *name)
   int h, r;
   strcpy(buf, name);
   buf[strlen(buf) - 3] = 0;
-  strcat(buf, "banr");
+  strcat(buf, "bwav");
   if (_func_00131A10(buf)) {
     h = _func_00126120(buf);
     D_00331AF0 = name;

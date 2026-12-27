@@ -436,7 +436,7 @@ void func_00027620(int a, float *p)
   {
     float t = Sin(*(int *)(a + 0x11c));
     struct Vec3 { float x; volatile float y, z; Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
-    Vec3 s((1.0f - t) * 0.1f + 0.9f, t * 0.1f + 1.0f, (1.0f - t) * 0.1f + 0.9f);
+    Vec3 s((1.0f - t) * 0.0500000119f + 0.949999988f, t * 0.100000024f + 0.899999976f, (1.0f - t) * 0.0500000119f + 0.949999988f);
     p[0] *= s.x;
     p[1] *= s.y;
     p[2] *= s.z;

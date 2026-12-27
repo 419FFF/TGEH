@@ -267,16 +267,20 @@ void func_0013E3A5(void) {
 #pragma optimize("s", on)
 void func_0013E3A6(void)
 {
+  int func_001402D0(...);
+  extern int func_0014022D();
+  extern int func_001402EA();
+  extern int func_00140285();
   extern unsigned int D_002E8C10, D_002E8C14, D_002E8C18, D_002E8C1C, D_002E8C20, D_002E8C24;
   extern int func_001405D8();
   extern int func_00000000();
   extern int func_00000000(int);
   extern int func_00000000(int, int);
   D_002E8C10 = (unsigned int)func_001405D8;
-  D_002E8C14 = (unsigned int)(int (*)())func_00000000;
-  D_002E8C18 = (unsigned int)(int (*)(int))func_00000000;
-  D_002E8C1C = (unsigned int)(int (*)(int, int))func_00000000;
-  D_002E8C20 = 0x1402d0;
+  D_002E8C14 = (unsigned int)(int (*)())func_00140285;
+  D_002E8C18 = (unsigned int)(int (*)(int))func_001402EA;
+  D_002E8C1C = (unsigned int)(int (*)(int, int))func_0014022D;
+  D_002E8C20 = (int)&func_001402D0;
   D_002E8C24 = (unsigned int)func_001405D8;
 }
 #pragma optimize("", on)

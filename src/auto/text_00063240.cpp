@@ -31,7 +31,7 @@ void func_000632D0(void)
   int i;
 
   D_002F7308 = 0;
-  for (j = 0; j < 0x41; j++) {
+  for (j = 0; j < 0x40; j++) {
     D_002EF508[j][0] = 0;
     D_002EF508[j][0x3d] = 0;
     D_002EF508[j][0x7b] = 0;

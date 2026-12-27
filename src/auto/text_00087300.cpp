@@ -325,7 +325,7 @@ extern int D_001D6C5C;
 extern void func_00087AF0(void),func_00079D10(void),func_00087D00(void),func_00092810(void),func_00083D60(void);
 extern void func_0011D000(...),func_0011D270(...),func_0011D290(...),func_0011D2B0(...),func_0011D2D0(...),func_0011D2F0(...);
 func_0011D000(&D_001D6C5C,func_00087AF0);
-func_0011D270(&D_001D6C5C,0x87cc0);
+func_0011D270(&D_001D6C5C,(int)&func_00087CC0);
 func_0011D290(&D_001D6C5C,func_00079D10);
 func_0011D2B0(&D_001D6C5C,func_00087D00);
 func_0011D2D0(&D_001D6C5C,func_00092810);

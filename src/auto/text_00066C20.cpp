@@ -62,8 +62,9 @@ void func_00066C20(void)
   float mix, w, glow, fade;
   int i;
 
-  mix = (D_002F7790 * (1.0f - D_00329234) + D_002F7788 * D_00329234) * 0.025f;
-  t[0] = (D_002F77A4 * (1.0f - D_00329234) + D_00329234 * D_002F7780) * D_001D5724;
+  float x_ = D_002F7780;
+  mix = ((1.0f - D_00329234) * D_002F7790 + D_002F7788 * *(const float *)&D_00329234) * 0.025f;
+  t[0] = ((1.0f - D_00329234) * D_002F77A4 + *(const float *)&D_00329234 * x_) * D_001D5724;
   t[1] = t[0] - 0.1f;
   t[2] = t[1] - 0.1f;
   t[3] = t[2] - 0.1f;
@@ -162,7 +163,7 @@ void func_00066C20(void)
     func_00120E50(slide * 120.0f + 540.0f, y);
     func_00121990(name);
     func_0013E469(name, "LEVEL%d_NAME", i);
-    func_00120E50(120.0f, y - slide * 180.0f);
+    func_00120E50(120.0f, y - slide * 320.0f);
     func_00121990(func_000AFD10(name));
     total += count;
     count = 0;

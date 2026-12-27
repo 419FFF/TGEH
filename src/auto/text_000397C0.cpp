@@ -112,6 +112,7 @@ extern float g_game_time;
 extern float D_001D31C8;
 void func_000399F0(int param_1, int param_2)
 {
+  extern float D_00307DB4;
   if (g_player == D_00307CFC) {
     if (func_000A21A0(*(int *)(param_2 + 0x29c))) {
       func_000A1D10(*(int *)(param_2 + 0x29c), 1, 0, (int)&D_0000FFFF, 0x41c00000, 0);
@@ -122,7 +123,7 @@ void func_000399F0(int param_1, int param_2)
     anim_play(param_1 + 100, 2, p[0], p[1], p[2], 0x3e4ccccd);
   }
   *(int *)(param_2 + 0x310) = 0;
-  *(float *)(param_2 + 0x31c) = g_game_time + D_001D31C8;
+  *(float *)(param_2 + 0x31c) = g_game_time + 10.0f;
   sound_play(func_00103210(&D_001D44D4), 0);
 }
 

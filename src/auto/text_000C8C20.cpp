@@ -102,10 +102,10 @@ void _func_000C8DD0(void)
     __declspec(align(16)) M mat;
 
     p[0] = *(float *)&D_00316224;
-    p[1] = *(float *)&D_00316228 + D_001DA86C;
+    p[1] = *(float *)&D_00316228 + 167.0f;
     p[2] = *(float *)&D_0031622C;
     b[0] = *(float *)&D_00316234;
-    b[1] = *(float *)&D_00316238 + D_001DA86C;
+    b[1] = *(float *)&D_00316238 + 167.0f;
     b[2] = *(float *)&D_0031623C;
     up[0] = 0.0f;
     up[1] = 1.0f;

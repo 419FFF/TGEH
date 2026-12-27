@@ -534,7 +534,7 @@ bool func_00111380(undefined4 transform, int param_2, undefined4 *param_3)
         return false;
     }
   }
-  vec3_scale(&tri[3], &D_00326144, D_00326150 + D_001D27EC);
+  vec3_scale(&tri[3], &D_00326144, D_00326150 + 0.5f);
   return true;
 }
 #pragma optimize("", on)

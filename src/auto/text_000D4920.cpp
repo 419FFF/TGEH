@@ -126,7 +126,7 @@ void pulley_update(int mode)
     if ((float)fabs(D_0031ADA4) < 0.01f) D_0031ADA4 = 0.0f;
 
     D_0031AD40 -= D_0031ADA0;
-    D_0031AD44 += D_0031ADA4;
+    D_0031AD44 = *(volatile float *)&D_0031AD44 + D_0031ADA4;
     if (D_0031AD40 < minX) {
         D_0031AD40 = minX;
         D_0031ADA0 = 0.0f;

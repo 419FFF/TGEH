@@ -187,6 +187,8 @@ int func_0013E469(char *, const char *, ...);
 
 void _func_00077190(void)
 {
+  int func_000748C0(...);
+  int func_000755D0(...);
     char *s0 = get_localized_string(D_001D53C8);
     char *s1 = get_localized_string(D_001D5400);
     char *s2 = get_localized_string(D_001D5404);
@@ -301,7 +303,7 @@ void _func_00077190(void)
     sprintf(b0, D_001D5FF8, 0, get_localized_string(D_001D61E8));
     SET(a, 0, -1, 0);
     SET(b, 0, -1, 0);
-    SET(c, b0, 10, 0x755d0);
+    SET(c, b0, 10, (int)&func_000755D0);
     D_002FA39C = func_00073260(&a, &b, &c, 0, 0, 0, 0, 0, 0);
 
     sprintf(b0, D_001D5FF8, 0, get_localized_string(D_001D61DC));
@@ -338,7 +340,7 @@ void _func_00077190(void)
     SET(b, b1, -1, 0);
     SET(c, 0, -1, 0);
     SET(d, s6, 14, 0);
-    SET(e, s4, 0, 0x748c0);
+    SET(e, s4, 0, (int)&func_000748C0);
     D_002FA3A4 = func_00073260(&a, &b, &c, &d, &e, 0, 0, 0, 0);
 
     sprintf(b1, D_001D5FF8, 0, get_localized_string(D_001D6178));

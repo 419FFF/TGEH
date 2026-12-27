@@ -285,7 +285,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
   unsigned int& i = (j = 0, j);
   for (; i < f->nchild; i++) {
     strcpy(buf, path);
-    if (strlen(buf) != 0) strcat(buf, "/");
+    if (strlen(buf) != 0) strcat(buf, ".");
     strcat(buf, f->child[i].name);
     char* sub = (char*)func_0009E450((unsigned int)obj, f->child[i].key, buf, (int)&f->child[i], flags & ~1u);
     if (sub) {

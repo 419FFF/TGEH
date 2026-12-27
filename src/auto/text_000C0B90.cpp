@@ -190,7 +190,7 @@ void func_000C0B90(Ghost *ghost)
         func_0012EA60(&ghost->velocity);
         break;
     case 8:
-        func_0012ED20(&step, &ghost->velocity, (ghost->timer - g_game_time) * ghost->speed * 0.2f * D_001E461C);
+        func_0012ED20(&step, &ghost->velocity, (ghost->timer - g_game_time) * ghost->speed * 0.0399999991f * D_001D2C00);
         func_0012E590(&m.pos, &step);
         if (ghost->timer < g_game_time)
             ghost->state = 10;

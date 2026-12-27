@@ -130,6 +130,7 @@ void __cdecl _func_001429CB(int h)
 #pragma optimize("", on)
 int _func_00142A1D(void)
 {
+  int func_001460AC(...);
   int func_0014356D(...);
   int func_001435B6(...);
   extern int D_002E9360;
@@ -159,7 +160,7 @@ int _func_00142A1D(void)
   int id = func_0010BA93();
   p[1] = -1;
   p[0] = id;
-  D_0037BA1C = 0x1460ac;
+  D_0037BA1C = (int)&func_001460AC;
   func_0010B908(&D_0037BA14, 1);
   return 0;
 }

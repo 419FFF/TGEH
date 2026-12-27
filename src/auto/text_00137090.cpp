@@ -158,6 +158,7 @@ void func_00137400(void)
 }
 
 unsigned char func_00137690(int* s) {
+  int func_001359A0(...);
  int func_00116A90(...); void func_00040000(void);
  int __stdcall func_00157D30(int), __stdcall func_00157D40(int,int,void*), __stdcall func_00157DF0(int,int), __stdcall func_00157E10(int,int,int,int,void*,void*);
  int __stdcall func_0014E4A0(int,int,int,int,float,int), __stdcall func_0014F2F0(int), __stdcall func_0014AF50(int), __stdcall func_0014B100(void*);
@@ -184,7 +185,7 @@ unsigned char func_00137690(int* s) {
  func_0014B100(mode); D_003326A0=mode[0];D_00332328=mode[1];
  camera_set_viewport(0xbf800000,0x3f800000,0xbf800000,0x3f800000);
  memset(D_00332658,0,sizeof(D_00332658));
- func_0014AF50(0x1359a0);
+ func_0014AF50((int)&func_001359A0);
  for(i=0;i<10;i++){if(D_00332658[i]==0){D_00332658[i]=(int)&func_00135990;break;}}
  func_00137090(0,0,0x280,0x1e0);
  return 1;

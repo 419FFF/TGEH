@@ -171,7 +171,7 @@ void func_00035770(char *a, char *p)
         G[2] = 1.0f;
         func_00130DD0(R, G, F, r);
         if (func_0012E8C0(R, (float *)(p + 0x30)) < 0.0f)
-            r += 3.1415927f;
+            r += 3.14159298f;
         *(float *)(p + 0x358) = 0.0f;
         *(float *)(p + 0x35c) = r;
         return;

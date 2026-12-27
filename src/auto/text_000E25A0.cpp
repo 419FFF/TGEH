@@ -296,7 +296,7 @@ void func_000E2D60(void) {
 extern float D_0032247C,D_001D333C,D_00322480;
 extern char *path_map;
 void path_build_route(void*,int);
-void func_000E2D70(void){char *p=path_map;D_0032247C+=D_001D333C;D_00322480+=D_001D333C;path_build_route(p+0x1ef0,1);path_build_route(p+0x1f38,1);path_build_route(p+0x1f80,1);path_build_route(p+0x1ef0,0);path_build_route(p+0x1f38,0);path_build_route(p+0x1f80,0);if(p[0x1f11]&&p[0x1f59]&&p[0x1fa1])*p=1;}
+void func_000E2D70(void){char *p=path_map;D_0032247C+=0.00100000005f;D_00322480+=0.00100000005f;path_build_route(p+0x1ef0,1);path_build_route(p+0x1f38,1);path_build_route(p+0x1f80,1);path_build_route(p+0x1ef0,0);path_build_route(p+0x1f38,0);path_build_route(p+0x1f80,0);if(p[0x1f11]&&p[0x1f59]&&p[0x1fa1])*p=1;}
 
 extern int D_00307D08, D_00313AA8, g_player, D_00308158;
 extern float D_001D27FC;

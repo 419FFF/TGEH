@@ -133,33 +133,33 @@ struct EventBA3A0 { int type; struct { int a, b; int id; } *source; };
 
 void func_000BAC30(EventBA3A0 *event)
 {
-  extern RaceBA3A0 D_00314338;
+  extern RaceBA3A0 D_00314330;
   int func_000BAAF0(int, unsigned char), func_000BAB70(...);
   int hit, i;
-  if (event->source->id == D_00314338.player)
-    D_00314338.karts[D_00314338.current].dragged = 1;
-  func_000BAAF0(D_00314338.current, event->source->id != D_00314338.player);
+  if (event->source->id == D_00314330.player)
+    D_00314330.karts[D_00314330.current].dragged = 1;
+  func_000BAAF0(D_00314330.current, event->source->id != D_00314330.player);
   hit = -1;
   i = 0;
   int target = event->source->id;
-  int *id = &D_00314338.karts[0].id;
+  int *id = &D_00314330.karts[0].id;
   do {
     if (target == *id)
       hit = i;
     id += sizeof(KartBA3A0) / 4;
     i++;
-  } while ((int)id < (int)&D_00314338.karts[4].id);
+  } while ((int)id < (int)&D_00314330.karts[4].id);
   if (hit != -1)
-    func_000BAB70(D_00314338.current, hit);
+    func_000BAB70(D_00314330.current, hit);
   for (i = 0; i < 4; i++) {
-    KartBA3A0 *kart = &D_00314338.karts[i];
+    KartBA3A0 *kart = &D_00314330.karts[i];
     if (event->source->id == kart->id && !kart->hitTimer) {
       extern int D_001D91D4;
       int func_001031C0(...), func_00103990(...);
       kart->vel.x *= 0.9f;
       kart->hitTimer = 1.0f;
       kart->vel.z *= 0.9f;
-      func_00103990(func_001031C0(D_00314338.karts[D_00314338.current].id, &D_001D91D4), 0);
+      func_00103990(func_001031C0(D_00314330.karts[D_00314330.current].id, &D_001D91D4), 0);
     }
   }
 }
