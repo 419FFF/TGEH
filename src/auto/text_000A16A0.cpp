@@ -55,37 +55,40 @@ extern float float_0_0;
 extern float _func_00116480(int);
 
 extern "C" char *strcpy(char *, const char *);
-void anim_item_load(int param_1, int *param_2, int param_3)
+// Loads an animation for a playing item: builds the file name from the item's folder and
+// name plus the owner's prefix and extension for its type (.anb, .anr or .anm), then loads
+// it from the item's pack. Type 1 also stores the result in the owner.
+void anim_item_load(int owner, int *anim_out, int arg)
 {
     int func_001154A0(...);
     int func_00125490(...);
     int func_00124F20(...);
     extern int D_003080AC;
-    int item = param_2[1];
+    int item = anim_out[1];
     char name[128];
 
-    strcpy(name, *(char **)(*(int *)(param_1 + 0x18) + 0xc));
+    strcpy(name, *(char **)(*(int *)(owner + 0x18) + 0xc));
     strcat(name, *(char **)(item + 0xc));
-    strcat(name, (char *)(param_1 + 0x1c));
+    strcat(name, (char *)(owner + 0x1c));
     switch (*(int *)(item + 0x14)) {
     case 1:
         strcat(name, ".anb");
-        *(int *)(param_1 + 0x14) = *param_2 = func_001154A0(*(int *)(item + 0x10), name, param_3);
+        *(int *)(owner + 0x14) = *anim_out = func_001154A0(*(int *)(item + 0x10), name, arg);
         break;
     case 2:
         strcat(name, ".anr");
-        *param_2 = func_00125490(*(int *)(item + 0x10), name, param_3);
+        *anim_out = func_00125490(*(int *)(item + 0x10), name, arg);
         break;
     case 3:
         strcat(name, ".anr");
-        *param_2 = func_00125490(*(int *)(item + 0x10), name, param_3);
+        *anim_out = func_00125490(*(int *)(item + 0x10), name, arg);
         break;
     case 5:
         strcat(name, ".anm");
         if (D_003080AC == 0)
-            *param_2 = func_00124F20(*(int *)(item + 0x10), name, 0);
+            *anim_out = func_00124F20(*(int *)(item + 0x10), name, 0);
         else
-            *param_2 = func_00124F20(*(int *)(item + 0x10), name, 1);
+            *anim_out = func_00124F20(*(int *)(item + 0x10), name, 1);
         break;
     }
 }
