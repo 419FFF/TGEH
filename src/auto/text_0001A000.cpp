@@ -283,6 +283,8 @@ void func_0001A000(int p)
   }
 }
 
+// Creates a cloth object from its parameter block: a grid of points (pinned along
+// the top row) with its texture and draw descriptor. Returns the new object.
 unsigned int* func_0001A980(unsigned int *source)
 {
     struct Obj { unsigned int words[68]; };
@@ -301,44 +303,44 @@ unsigned int* func_0001A980(unsigned int *source)
     int func_00065EC0(const char *, Cloth *, Desc *);
     void func_00012D60(void *, int);
     extern char D_001D2E10, D_001D2E04, D_001D2DFC, D_001D2DF4, D_001D2DE8, D_001D2DDC, D_001D2DD4;
-    unsigned int w, h, x, y;
-    float xsize, ysize, crimp;
+    unsigned int cols, rows, x, y;
+    float width, height, crimp;
     Desc desc;
     Vec4 normal;
 
-    unsigned int *obj = (unsigned int *)func_00116A90(0x120, 1, 1);
-    *(Obj *)obj = *(Obj *)source;
-    ((char *)obj)[0x12] = 2;
-    w = (unsigned int)*(float *)func_0009C7A0(obj, &D_001D2E10, 0);
-    h = (unsigned int)*(float *)func_0009C7A0(obj, &D_001D2E04, 0);
-    xsize = *(float *)func_0009C7A0(obj, &D_001D2DFC, 0);
-    ysize = *(float *)func_0009C7A0(obj, &D_001D2DF4, 0);
-    crimp = *(float *)func_0009C7A0(obj, &D_001D2DE8, 0);
-    Cloth *cloth = func_000655D0(w, h, xsize, ysize);
+    unsigned int *object = (unsigned int *)func_00116A90(0x120, 1, 1);
+    *(Obj *)object = *(Obj *)source;
+    ((char *)object)[0x12] = 2;
+    cols = (unsigned int)*(float *)func_0009C7A0(object, &D_001D2E10, 0);
+    rows = (unsigned int)*(float *)func_0009C7A0(object, &D_001D2E04, 0);
+    width = *(float *)func_0009C7A0(object, &D_001D2DFC, 0);
+    height = *(float *)func_0009C7A0(object, &D_001D2DF4, 0);
+    crimp = *(float *)func_0009C7A0(object, &D_001D2DE8, 0);
+    Cloth *cloth = func_000655D0(cols, rows, width, height);
     func_00065C60(cloth, 1.0f);
     func_00065D10(cloth, 1000.0f, 1.0f);
     func_00065D30(cloth, 1000.0f, 1.0f);
     func_00065D50(cloth, 100.0f, 1.0f);
     func_00065D70(cloth, 0x29);
     func_00065D90(cloth, 0.0f, -980.0f, 0.0f);
-    for (y = 0; y < h; y++) {
-        for (x = 0; x < w; x++) {
-            cloth->points[y * w + x].x = (float)x * crimp / (float)(w - 1) - crimp * 0.5f;
-            int i = y * w + x;
-            cloth->points[i].y = (float)y * ysize / (float)(h - 1);
+    for (y = 0; y < rows; y++) {
+        for (x = 0; x < cols; x++) {
+            cloth->points[y * cols + x].x = (float)x * crimp / (float)(cols - 1) - crimp * 0.5f;
+            int i = y * cols + x;
+            cloth->points[i].y = (float)y * height / (float)(rows - 1);
             cloth->points[i].z = 0.0f;
             if (y == 0 && !(x & 3))
                 func_00065CC0(cloth, i, 0, 0.0f);
         }
     }
-    ((Cloth **)obj)[0x44] = cloth;
+    ((Cloth **)object)[0x44] = cloth;
     func_000688D0();
-    obj[0x45] = func_0011BF40(*(const char **)func_0009C7A0(obj, &D_001D2DDC, 0), 0);
+    object[0x45] = func_0011BF40(*(const char **)func_0009C7A0(object, &D_001D2DDC, 0), 0);
     func_000688D0();
     memset(&desc, 0, sizeof(desc));
     desc.unk0 = 1;
     desc.unk4 = 1;
-    desc.unk8 = func_0011BDD0(obj[0x45], 0);
+    desc.unk8 = func_0011BDD0(object[0x45], 0);
     desc.unk18 = 3;
     desc.unk28 = 4;
     desc.unk2C = 5;
@@ -352,7 +354,7 @@ unsigned int* func_0001A980(unsigned int *source)
     normal.w = 0.0f;
     func_00065E10(cloth, &normal, &cloth->points[0].x);
     func_00065DB0(cloth, 50.0f, &cloth->points[0].x);
-    obj[11] = func_00065EC0(&D_001D2DD4, cloth, &desc);
-    func_00012D60(obj, 7);
-    return obj;
+    object[11] = func_00065EC0(&D_001D2DD4, cloth, &desc);
+    func_00012D60(object, 7);
+    return object;
 }
