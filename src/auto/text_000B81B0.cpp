@@ -24,6 +24,10 @@ extern void func_001105E0(int, float *, int);
 #pragma optimize("y", on)
 
 #pragma optimize("y", on)
+// Per-frame update of the totem's three laser steam emitters. While the totem's
+// laser is on, each emitter that the beam sweeps over grows its steam, sprays
+// the steam effect, and when it fills up, resets the emitter and plays the steam
+// sound. Ends by setting the steam timer.
 void totem_update_steam(void)
 {
   extern float D_001D8FB4, float_0_1, D_001D2BB4, float_0_0, D_001D8FB0, D_001D4F8C;
@@ -108,9 +112,9 @@ void totem_update_steam(void)
             if (D_00314058 < D_001D2808)
               D_00314170 = 0x3f800000;
             sound_play(D_0031429C, 0);
-            char *state = (char *)D_00314240;
-            state[0x1a81] = 0;
-            func_00110330(*(int *)(state + 0x19f4), 0);
+            char *game = (char *)D_00314240;
+            game[0x1a81] = 0;
+            func_00110330(*(int *)(game + 0x19f4), 0);
             func_00102E80(D_003142E0);
             D_0031405C = 0.0f;
             obj = find_object_by_name(&D_001D8F64);
