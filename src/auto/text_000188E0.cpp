@@ -45,7 +45,11 @@ void func_000188E0(int param_1)
   d->prop = 0;
 }
 
-void _func_00018A40(int a, int b, int idx)
+// Updates one of the enemy's three watch parts (the state block's parts[idx]):
+// 0 idle, 1 start its animation and hook it to the enemy's node, 2 track the
+// player's head with a box test (moves to 3 on a hit), 3 fall back and drop.
+// After 5 seconds in states 2 and 3 it returns to idle.
+void _func_00018A40(int enemy, int data, int idx)
 {
   typedef struct { float x, y, z; } Vec3;
   typedef struct { float x, y, z, w; } Vec4;
@@ -68,27 +72,27 @@ void _func_00018A40(int a, int b, int idx)
   extern float D_001E461C;
   extern char D_001D2CA0;
   extern int D_00307DF8;
-  Item *item = (Item *)(b + 0x2e0 + idx * 0x14);
-  Mtx tmp;
-  Mtx mtx;
+  Item *part = (Item *)(data + 0x2e0 + idx * 0x14);
+  Mtx bone_mtx;
+  Mtx part_mtx;
 
-  switch (item->state) {
+  switch (part->state) {
   case 0:
-    func_00110330(*(int *)(item->obj + 0x2c), 0);
+    func_00110330(*(int *)(part->obj + 0x2c), 0);
     break;
   case 1: {
     int node;
-    func_00110330(*(int *)(item->obj + 0x2c), 1);
-    item->state = 2;
-    func_00110060(*(int *)(a + 0x2c), &mtx);
-    node = func_00115100(*(int *)(a + 0x98), &D_001D2CA0);
-    func_00115170(*(int *)(a + 0x98), node, &tmp);
-    func_0012F2E0(&tmp, &mtx);
-    func_001105E0(*(int *)(item->obj + 0x2c), &tmp, 0);
-    func_00110000(*(int *)(item->obj + 0x2c));
-    item->speed = 2000.0f;
-    item->vy = -10.0f;
-    item->timer = 0.0f;
+    func_00110330(*(int *)(part->obj + 0x2c), 1);
+    part->state = 2;
+    func_00110060(*(int *)(enemy + 0x2c), &part_mtx);
+    node = func_00115100(*(int *)(enemy + 0x98), &D_001D2CA0);
+    func_00115170(*(int *)(enemy + 0x98), node, &bone_mtx);
+    func_0012F2E0(&bone_mtx, &part_mtx);
+    func_001105E0(*(int *)(part->obj + 0x2c), &bone_mtx, 0);
+    func_00110000(*(int *)(part->obj + 0x2c));
+    part->speed = 2000.0f;
+    part->vy = -10.0f;
+    part->timer = 0.0f;
     break;
   }
   case 2: {
@@ -97,53 +101,53 @@ void _func_00018A40(int a, int b, int idx)
     Vec3 ext;
     Mtx world;
 
-    item->timer += D_001E461C;
-    if (item->timer > 5.0f) {
-      func_00110330(*(int *)(item->obj + 0x2c), 0);
-      item->state = 0;
+    part->timer += D_001E461C;
+    if (part->timer > 5.0f) {
+      func_00110330(*(int *)(part->obj + 0x2c), 0);
+      part->state = 0;
     }
-    func_00110060(*(int *)(item->obj + 0x2c), &mtx);
-    item->speed *= 0.8f;
-    item->vy += D_001E461C * 14.0f;
-    func_0012ED20(&step, mtx.m[2], D_001E461C * item->speed);
-    step.y += D_001E461C * item->vy;
-    func_0012E590(mtx.m[3], &step);
-    func_001105E0(*(int *)(item->obj + 0x2c), &mtx, 0);
+    func_00110060(*(int *)(part->obj + 0x2c), &part_mtx);
+    part->speed *= 0.8f;
+    part->vy += D_001E461C * 14.0f;
+    func_0012ED20(&step, part_mtx.m[2], D_001E461C * part->speed);
+    step.y += D_001E461C * part->vy;
+    func_0012E590(part_mtx.m[3], &step);
+    func_001105E0(*(int *)(part->obj + 0x2c), &part_mtx, 0);
     pos.x = ((Vec3 *)(D_00307DF8 + 0xe8))->x;
     pos.y = ((Vec3 *)(D_00307DF8 + 0xe8))->y;
     pos.z = ((Vec3 *)(D_00307DF8 + 0xe8))->z;
     pos.z += *(float *)(D_00307DF8 + 0xfc) * 2.0f;
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), &tmp);
-    func_0012F7A0(&pos, &tmp);
-    *(Vec3 *)tmp.m[3] = *(Vec3 *)&pos;
+    func_00110060(*(int *)(D_00307DF8 + 0x2c), &bone_mtx);
+    func_0012F7A0(&pos, &bone_mtx);
+    *(Vec3 *)bone_mtx.m[3] = *(Vec3 *)&pos;
     ext.x = 40.0f;
     ext.y = 40.0f;
     ext.z = 40.0f;
-    func_0012F420(&mtx);
-    func_0012F250(&world, &tmp, &mtx);
+    func_0012F420(&part_mtx);
+    func_0012F250(&world, &bone_mtx, &part_mtx);
     if (obb_overlap_test(&ext, &world, D_00307DF8 + 0xf4) && !func_00011D20(D_00307DF8)) {
       char *hit = (char *)(D_00307DF8 + 0x150);
       hit[0x24] = 1;
-      *(int *)(hit + 0x10) = item->obj;
-      item->state = 3;
+      *(int *)(hit + 0x10) = part->obj;
+      part->state = 3;
     }
     break;
   }
   case 3: {
     Vec3 fall;
 
-    item->timer += D_001E461C;
-    if (item->timer > 5.0f) {
-      func_00110330(*(int *)(item->obj + 0x2c), 0);
-      item->state = 0;
+    part->timer += D_001E461C;
+    if (part->timer > 5.0f) {
+      func_00110330(*(int *)(part->obj + 0x2c), 0);
+      part->state = 0;
     }
-    func_00110060(*(int *)(item->obj + 0x2c), &tmp);
-    item->vy += D_001E461C * 14.0f;
+    func_00110060(*(int *)(part->obj + 0x2c), &bone_mtx);
+    part->vy += D_001E461C * 14.0f;
     fall.x = 0.0f;
-    fall.y = D_001E461C * item->vy;
+    fall.y = D_001E461C * part->vy;
     fall.z = 0.0f;
-    func_0012E590(tmp.m[3], &fall);
-    func_001105E0(*(int *)(item->obj + 0x2c), &tmp, 0);
+    func_0012E590(bone_mtx.m[3], &fall);
+    func_001105E0(*(int *)(part->obj + 0x2c), &bone_mtx, 0);
     break;
   }
   }
