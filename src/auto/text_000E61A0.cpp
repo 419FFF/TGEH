@@ -5,6 +5,10 @@
 struct Bit20 { char pad[0x20]; unsigned short b0:1; };
 
 #pragma optimize("y", on)
+// Per-frame update of the tracked target and its on-screen marker: picks the target position (the
+// tracked object, or the player with a 300 lift when the camera is not on a tracked object), smooths
+// it into the marker's stored position, sets the view and projection for the marker, then activates
+// the marker object and plays its sound when it first appears.
 void _func_000E61A0(void)
 {
   struct Vec3 { float x, y, z; };
@@ -28,67 +32,67 @@ void _func_000E61A0(void)
   int object_activate(int);
   int func_00103210(char *);
   int func_00103990(int, int);
-  Vec4 v = {0.0f, 0.0f, 0.0f, 0.0f};
+  Vec4 target = {0.0f, 0.0f, 0.0f, 0.0f};
   int angle;
-  Mat view;
-  Mat projected;
-  Mat marker;
-  float prm[3];
+  Mat view_mat;
+  Mat proj_mat;
+  Mat marker_mat;
+  float proj_params[3];
 
   if ((D_003227F8 != 0 && (D_001E583C == 0 || D_001E583C == 6 || D_001E583C == 12) && D_003234B0 == D_003234B4) || func_000B5690()) {
     if (D_003227F8 != 0) {
       Vec3 *src = &(*(Obj **)(D_003227F8 + 0x10))->pos;
-      *(Vec3 *)&v = *src;
+      *(Vec3 *)&target = *src;
       func_001100A0(*(int *)(*(int *)(D_003227F8 + 0x10) + 0x2c), &angle);
-      func_0012F7A0(&v, angle);
+      func_0012F7A0(&target, angle);
     }
   } else {
-    v.x = *(float *)(D_00307DF8 + 0xe8);
-    v.y = *(float *)(D_00307DF8 + 0xec);
-    v.z = *(float *)(D_00307DF8 + 0xf0);
+    target.x = *(float *)(D_00307DF8 + 0xe8);
+    target.y = *(float *)(D_00307DF8 + 0xec);
+    target.z = *(float *)(D_00307DF8 + 0xf0);
     func_001100A0(*(int *)(D_00307DF8 + 0x2c), &angle);
-    func_0012F7A0(&v, angle);
-    v.z += 300.0f;
+    func_0012F7A0(&target, angle);
+    target.z += 300.0f;
   }
   bool visible = true;
   if (D_003227C9 && !func_000B5690()) {
     D_003227E8 = D_003227C4;
     D_003227C4 = *(float *)(D_003227F0 + 0x2fc);
     D_003227D4[2] += D_003227C4 - D_003227E8;
-    D_003227D4[0] = D_003227D4[0] * 0.95f + v.x * 0.05f;
-    D_003227D4[1] = D_003227D4[1] * 0.95f + v.y * 0.05f;
-    D_003227D4[2] = D_003227D4[2] * 0.95f + v.z * 0.05f;
+    D_003227D4[0] = D_003227D4[0] * 0.95f + target.x * 0.05f;
+    D_003227D4[1] = D_003227D4[1] * 0.95f + target.y * 0.05f;
+    D_003227D4[2] = D_003227D4[2] * 0.95f + target.z * 0.05f;
   } else {
-    D_003227D4[2] = v.z;
-    D_003227D4[0] = v.x;
-    D_003227D4[1] = v.y;
+    D_003227D4[2] = target.z;
+    D_003227D4[0] = target.x;
+    D_003227D4[1] = target.y;
     D_003227C9 = visible;
     D_003227C4 = D_003227E8 = *(float *)(D_003227F0 + 0x2fc);
   }
-  v.x = D_003227D4[0];
-  v.y = D_003227D4[1];
-  v.z = D_003227D4[2];
-  D_003227CC = *(int *)&v.z;
+  target.x = D_003227D4[0];
+  target.y = D_003227D4[1];
+  target.z = D_003227D4[2];
+  D_003227CC = *(int *)&target.z;
   int *view_obj = (int *)(D_003227D0 + 0x110);
-  v.y = *(float *)(*view_obj + 0xe30);
-  v.z -= 20.0f;
-  func_0012F120(&view);
-  *(Vec3 *)view.m[3] = *(Vec3 *)&v;
-  prm[2] = *(float *)(*view_obj + 0xe38) * 0.0174533f;
-  prm[0] = 1090.0f;
-  prm[1] = 1.3089969f;
-  func_00011E30(&view, &projected, prm);
-  func_001105E0(D_00313B60, &projected, 0);
+  target.y = *(float *)(*view_obj + 0xe30);
+  target.z -= 20.0f;
+  func_0012F120(&view_mat);
+  *(Vec3 *)view_mat.m[3] = *(Vec3 *)&target;
+  proj_params[2] = *(float *)(*view_obj + 0xe38) * 0.0174533f;
+  proj_params[0] = 1090.0f;
+  proj_params[1] = 1.3089969f;
+  func_00011E30(&view_mat, &proj_mat, proj_params);
+  func_001105E0(D_00313B60, &proj_mat, 0);
   *(float *)(*view_obj + 0xe38) = -30.0f;
   func_0009D280(D_003227E4);
-  func_00110060(*(int *)(D_003227E4 + 0x2c), &marker);
-  marker.m[3][0] = v.x - 200.0f;
-  marker.m[0][0] = -0.4f;
-  marker.m[1][1] = 0.4f;
-  marker.m[3][1] = v.y + 200.0f;
-  marker.m[2][2] = -0.4f;
-  marker.m[3][2] = v.z + 200.0f;
-  func_001105E0(*(int *)(D_003227E4 + 0x2c), &marker, 0);
+  func_00110060(*(int *)(D_003227E4 + 0x2c), &marker_mat);
+  marker_mat.m[3][0] = target.x - 200.0f;
+  marker_mat.m[0][0] = -0.4f;
+  marker_mat.m[1][1] = 0.4f;
+  marker_mat.m[3][1] = target.y + 200.0f;
+  marker_mat.m[2][2] = -0.4f;
+  marker_mat.m[3][2] = target.z + 200.0f;
+  func_001105E0(*(int *)(D_003227E4 + 0x2c), &marker_mat, 0);
   if (!D_003227C8)
     visible = false;
   if (!D_003227C8 || (D_003234A8++ & 8))
