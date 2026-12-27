@@ -179,6 +179,8 @@ void func_00068450(void)
 }
 
 #pragma optimize("y", off)
+// Advances the audio channel crossfade: when the wanted clip changes, the spare channel takes over the
+// new clip (the old one is stopped or faded out), and the channels swap roles. Called once per frame.
 void func_000684F0(void)
 {
   extern bool D_002F7F00, D_002F7F02, D_002F7F03, D_002F7EF8;
@@ -217,25 +219,25 @@ void func_000684F0(void)
     D_002F7B00->clip = clip;
     return;
   }
-  Channel *tmp = D_002F7B00;
-  Channel *cur = D_002F7B10;
-  int playing = tmp->buffers[0];
-  Channel *old = tmp;
-  D_002F7B00 = cur;
+  Channel *spare = D_002F7B00;
+  Channel *current = D_002F7B10;
+  int spare_busy = spare->buffers[0];
+  Channel *old = spare;
+  D_002F7B00 = current;
   D_002F7B10 = old;
-  tmp->clip = clip;
-  tmp->unk4 = 0;
-  if (playing) {
-    func_00067E60(tmp, 0);
+  spare->clip = clip;
+  spare->unk4 = 0;
+  if (spare_busy) {
+    func_00067E60(spare, 0);
     func_00067EF0(D_002F7B10, 0);
     old = D_002F7B10;
-    cur = D_002F7B00;
+    current = D_002F7B00;
   }
   if (D_002F7EF8 && old->buffers[1]) {
     func_00067E60(old, 1);
     func_00067EF0(D_002F7B10, 1);
     old = D_002F7B10;
-    cur = D_002F7B00;
+    current = D_002F7B00;
   }
   bool stereo = D_002F7EF8;
   old->state = 0;
@@ -243,21 +245,21 @@ void func_000684F0(void)
     int index = 0;
     if (D_00324D30 > D_001D27EC)
       index = 1;
-    if (cur->buffers[index]) {
-      func_00067E60(cur, index);
+    if (current->buffers[index]) {
+      func_00067E60(current, index);
       func_00067EF0(D_002F7B00, index);
       old = D_002F7B10;
-      cur = D_002F7B00;
+      current = D_002F7B00;
     }
   }
-  if (cur->state)
-    cur->state = 4;
-  Clip *o = old->clip;
-  old->name = o->name;
-  old->unk30 = o->unk314;
+  if (current->state)
+    current->state = 4;
+  Clip *src_clip = old->clip;
+  old->name = src_clip->name;
+  old->unk30 = src_clip->unk314;
   if (old->name) {
     old->state = 1;
-    old->unkC = o->unk31c;
+    old->unkC = src_clip->unk31c;
   }
 }
 #pragma optimize("", on)
