@@ -906,7 +906,9 @@ static __forceinline HNode *HCarve(HHeap *h, unsigned int size, unsigned int ali
     }
     return node;
 }
-unsigned int *func_00116A90(unsigned int param_1, unsigned int param_2, char param_3)
+// Allocates size bytes from the current thread's heap (or the process heap), rounded to the alignment, with a 4-byte
+// header that records the block. zero_fill clears the block. Returns the block's data, or 0 when the heap is full.
+unsigned int *func_00116A90(unsigned int size, unsigned int min_align, char zero_fill)
 {
   struct Tls { char unk0[0x80]; unsigned int low; int top; HHeap *stack[1]; };
   void _func_00116640(int);
@@ -928,27 +930,27 @@ unsigned int *func_00116A90(unsigned int param_1, unsigned int param_2, char par
     _func_00116640((int)h);
   func_0013AF50(D_00326814);
   a = *(unsigned int *)((char *)h + 4);
-  if (a < param_2)
-    a = param_2;
-  total = (param_1 + a + 3) & ~(a - 1);
-  if (param_2 < *(unsigned int *)((char *)h + 4))
-    param_2 = *(unsigned int *)((char *)h + 4);
+  if (a < min_align)
+    a = min_align;
+  total = (size + a + 3) & ~(a - 1);
+  if (min_align < *(unsigned int *)((char *)h + 4))
+    min_align = *(unsigned int *)((char *)h + 4);
   node = h->freeList;
   h->freeList = node->next;
   memset(node, 0, sizeof(HNode));
   h->freeCount--;
   node->size = total;
-  *(unsigned short *)&node->unk10 = total - param_1;
+  *(unsigned short *)&node->unk10 = total - size;
   *((unsigned char *)node + 0x12) = D_0032687C;
   *((unsigned char *)node + 0x13) = *((unsigned char *)h + 0xe8);
   if (tls->low > 0) {
-    found = _func_00116960(h, total, param_2, node);
+    found = _func_00116960(h, total, min_align, node);
     if (!found)
-      found = func_00116830(h, total, param_2, node);
+      found = func_00116830(h, total, min_align, node);
   } else {
-    found = func_00116830(h, total, param_2, node);
+    found = func_00116830(h, total, min_align, node);
     if (!found)
-      found = _func_00116960(h, total, param_2, node);
+      found = _func_00116960(h, total, min_align, node);
   }
   if (!found) {
     func_0013AF70(D_00326814);
@@ -963,12 +965,12 @@ unsigned int *func_00116A90(unsigned int param_1, unsigned int param_2, char par
   ptr = (char *)(node->addr + *(unsigned int *)((char *)h + 0x10));
   if (*(void **)((char *)h + 0xe0))
     func_0013EB10(ptr + 4, *(void **)((char *)h + 0xe0), *(unsigned int *)((char *)h + 0xe4));
-  if (param_3) {
+  if (zero_fill) {
     if (*(void **)((char *)h + 0xe0)) {
-      if (*(unsigned int *)((char *)h + 0xe4) < param_1)
-        memset(ptr + 4 + *(unsigned int *)((char *)h + 0xe4), 0, param_1 - *(unsigned int *)((char *)h + 0xe4));
+      if (*(unsigned int *)((char *)h + 0xe4) < size)
+        memset(ptr + 4 + *(unsigned int *)((char *)h + 0xe4), 0, size - *(unsigned int *)((char *)h + 0xe4));
     } else
-      memset(ptr + 4, 0, param_1);
+      memset(ptr + 4, 0, size);
   }
   *(HNode **)ptr = node;
   h->count++;
