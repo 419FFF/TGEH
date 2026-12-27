@@ -271,19 +271,18 @@ void func_000708B0(void) {
 }
 
 #pragma optimize("y", on)
+// Per-frame mode update. Clears the view and draws the current mode, then advances the
+// fixed-step mode logic once per elapsed step: fade and idle timers, the mode-change
+// transition (exit old mode, enter new one) and each step's update callback.
 void mode_frame_update()
 {
   extern ModeCallbacks mode_table[];
-  extern int D_00313B60;
   extern int mode_current;
+  extern int mode_next;
+  extern int D_00313B60;
+  extern int D_002FA2F0;
   extern int D_00313B00;
   extern int D_00313B54;
-  extern int D_002FA2F0;
-  extern int mode_next;
-  extern unsigned int D_001E4620;
-  extern unsigned int D_00307D64;
-  extern unsigned int D_001E4618;
-  extern unsigned int D_001E46B4;
   extern int D_00313ABC;
   extern int D_00313B58;
   extern int D_00313A6C;
@@ -291,6 +290,10 @@ void mode_frame_update()
   extern int D_00313A80;
   extern int D_00313B38;
   extern int D_00313AC0;
+  extern unsigned int D_001E4620;
+  extern unsigned int D_00307D64;
+  extern unsigned int D_001E4618;
+  extern unsigned int D_001E46B4;
   extern float D_002FA2E8;
   extern float D_002FA2FC;
   extern float D_002FA308;
@@ -327,10 +330,10 @@ void mode_frame_update()
   func_0012F120(matrix);
   func_00136480(D_00313B60, matrix);
   func_001364D0(matrix);
-  void (*draw)() = mode_table[mode_current].draw;
-  if (draw)
+  void (*draw_fn)() = mode_table[mode_current].draw;
+  if (draw_fn)
   {
-    draw();
+    draw_fn();
   }
   if ((D_002FA2E8 > float_0_0) || (D_002FA2FC > float_0_0))
   {
@@ -338,94 +341,94 @@ void mode_frame_update()
   }
   func_0009A1E0();
   func_00120BA0();
-  unsigned int lastTick = func_0013B380(D_00313B00);
-  unsigned int elapsed = D_001E4618 * lastTick;
-  unsigned int limit = (D_00307D64 + D_001E4620) * D_001E46B4;
-  if (elapsed > limit)
+  unsigned int now_ticks = func_0013B380(D_00313B00);
+  unsigned int elapsed = D_001E4618 * now_ticks;
+  unsigned int max_ticks = (D_00307D64 + D_001E4620) * D_001E46B4;
+  if (elapsed > max_ticks)
   {
-    lastTick = (limit / D_001E4618) - 1;
-    func_0013B3F0(D_00313B00, lastTick);
+    now_ticks = (max_ticks / D_001E4618) - 1;
+    func_0013B3F0(D_00313B00, now_ticks);
   }
-  for (; D_00307D64 * D_001E46B4 <= lastTick * D_001E4618; ++D_00307D64)
+  for (; D_00307D64 * D_001E46B4 <= now_ticks * D_001E4618; ++D_00307D64)
+  {
+    func_0011FE30(D_00307D64);
+    func_0011FE60(0.0f);
+    D_002FA310 = func_000B06B0();
+    if (func_000707B0(0xff) == 0)
     {
-      func_0011FE30(D_00307D64);
-      func_0011FE60(0.0f);
-      D_002FA310 = func_000B06B0();
-      if (func_000707B0(0xff) == 0)
+      D_002FA308 += D_001D27B0 / D_001E4618;
+      if (D_002FA308 > D_001D313C)
       {
-        D_002FA308 += D_001D27B0 / D_001E4618;
-        if (D_002FA308 > D_001D313C)
+        float amount = D_002FA2FC + D_001D314C;
+        D_002FA2FC = amount;
+        if (amount > D_001D5D04)
         {
-          float amount = D_002FA2FC + D_001D314C;
-          D_002FA2FC = amount;
-          if (amount > D_001D5D04)
-          {
-            D_002FA2FC = 0.94f;
-          }
-          if ((D_002FA2F0 && (D_002FA308 > D_001D5D00)) && (mode_current == 1))
-          {
-            mode_next = 2;
-            float step = D_001D27B0 / D_001E3EF8;
-            step += step;
-            D_002FA2E8 += (D_002FA304 = step);
-            D_002FA2D4 = D_002FA2E8;
-          }
+          D_002FA2FC = 0.94f;
         }
-      }
-      else
-      {
-        D_002FA2FC = 0.0f;
-        D_002FA308 = 0.0f;
-      }
-      if (mode_current != mode_next)
-      {
-        if (D_002FA2E8 >= D_001D27B0)
+        if ((D_002FA2F0 && (D_002FA308 > D_001D5D00)) && (mode_current == 1))
         {
-          void (*exit)() = mode_table[mode_current].exit;
-          if (exit)
-          {
-            exit();
-          }
-          void (*enter)() = mode_table[mode_next].enter;
-          if (enter)
-          {
-            enter();
-          }
-          if (mode_current == 3)
-          {
-            func_00109650();
-          }
-          mode_current = mode_next;
-          D_002FA2FC = 0.0f;
-          D_002FA308 = 0.0f;
-          float step = (D_001D27B0 / D_001E3EF8) * D_001D3324;
+          mode_next = 2;
+          float step = D_001D27B0 / D_001E3EF8;
+          step += step;
           D_002FA2E8 += (D_002FA304 = step);
           D_002FA2D4 = D_002FA2E8;
         }
       }
-      else
+    }
+    else
+    {
+      D_002FA2FC = 0.0f;
+      D_002FA308 = 0.0f;
+    }
+    if (mode_current != mode_next)
+    {
+      if (D_002FA2E8 >= D_001D27B0)
       {
-        void (*update)() = mode_table[mode_current].update;
-        if (update)
+        void (*exit_fn)() = mode_table[mode_current].exit;
+        if (exit_fn)
         {
-          update();
+          exit_fn();
         }
-      }
-      if (D_002FA2D4 > float_0_0)
-      {
+        void (*enter_fn)() = mode_table[mode_next].enter;
+        if (enter_fn)
+        {
+          enter_fn();
+        }
+        if (mode_current == 3)
+        {
+          func_00109650();
+        }
+        mode_current = mode_next;
+        D_002FA2FC = 0.0f;
+        D_002FA308 = 0.0f;
+        float step = (D_001D27B0 / D_001E3EF8) * D_001D3324;
+        D_002FA2E8 += (D_002FA304 = step);
         D_002FA2D4 = D_002FA2E8;
-        if ((D_002FA2E8 += D_002FA304) > D_001D27B0)
-        {
-          D_002FA2E8 = 1.0f;
-        }
-        else
-          if (D_002FA2E8 < float_0_0)
-        {
-          D_002FA2E8 = 0.0f;
-        }
       }
     }
-  unsigned int fraction = (D_001E4618 * lastTick) % D_001E46B4;
+    else
+    {
+      void (*update_fn)() = mode_table[mode_current].update;
+      if (update_fn)
+      {
+        update_fn();
+      }
+    }
+    if (D_002FA2D4 > float_0_0)
+    {
+      D_002FA2D4 = D_002FA2E8;
+      if ((D_002FA2E8 += D_002FA304) > D_001D27B0)
+      {
+        D_002FA2E8 = 1.0f;
+      }
+      else
+        if (D_002FA2E8 < float_0_0)
+      {
+        D_002FA2E8 = 0.0f;
+      }
+    }
+  }
+  unsigned int fraction = (D_001E4618 * now_ticks) % D_001E46B4;
   func_0011FE60(((float) fraction) / ((float) D_001E46B4));
   func_00100DA0();
 }
