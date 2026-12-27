@@ -6,6 +6,8 @@
 struct S_0001B0D0_node { S_0001B0D0_node *next; int unk4; char *data; };
 struct Block1B820 { unsigned int w[0x44]; };
 struct S_0001B0D0_st { int a, b, c; void *p; char flag; char z; };
+struct ModelPart_0001B0D0 { int mesh; int skin[15]; };
+struct Model_0001B0D0 { int unk0[3]; char name[32]; short refCount; unsigned short partCount; ModelPart_0001B0D0 parts[1]; };
 
 void func_0001AF40(int param_1)
 {
