@@ -133,7 +133,11 @@ void _func_00112FA0(unsigned int *p, float x)
  } else _D_0032F72C &= 0xfffffffd;
 }
 
-unsigned char _func_00113000(float *mat, float *p2, int obj)
+// Separating-axis test of a box (8 corners, transformed by xform) against the body's radius at +0x4c.
+// The axes are the normals and edge cross-products of the box's 6 faces plus the 8 corner
+// directions; if the box and the body's interval overlap on every axis, the body's result point at
+// +0x40 is set and 1 is returned, otherwise 0.
+unsigned char _func_00113000(float *xform, float *box, int body)
 {
   extern float D_00326150, D_001D29F4, D_001D2D4C;
   struct Vec3 { float x, y, z; };
@@ -157,8 +161,9 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
   int i, j;
 
   D_00326150 = 1000000.0f;
-  float zf = *(float *)(obj + 0x4c);
-  box_corners(p2, &v[0].x);
+  float radius = *(float *)(body + 0x4c);
+  box_corners(box, &v[0].x);
+  /* corners into world space */
   for (i = 0; i != 8; i++) {
     Vec4 pt;
     float *p = &v[i].x;
@@ -166,13 +171,14 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
     pt.y = p[1];
     pt.z = p[2];
     pt.w = 1.0f;
-    _func_0012F7A0(&pt, mat);
-    _func_0012F890(&pt, obj);
+    _func_0012F7A0(&pt, xform);
+    _func_0012F890(&pt, body);
     p[0] = pt.x;
     p[1] = pt.y;
     p[2] = pt.z;
   }
 
+  /* face normals and edge-cross axes for each of the 6 faces */
   for (i = 0; i != 6; i++) {
     Vec3 a, b, t, u;
     Vec3 *p0 = &v[tri[i][0]];
@@ -191,6 +197,7 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
     _func_0012EA60(&axes[i * 3 + 2]);
   }
 
+  /* the 8 corner directions, normalised */
   i = 0;
   for (int n = 8; n != 0; n--, i++) {
     axes[18 + i].x = v[i].x;
@@ -199,6 +206,7 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
     _func_0012EA60(&axes[18 + i]);
   }
 
+  /* project the box on each axis; any axis that misses the body's interval separates them */
   for (i = 0; i != 26; i++) {
     mx = mn = _func_0012E8C0(&v[0], &axes[i]);
     for (j = 1; j != 8; j++) {
@@ -211,13 +219,13 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
     D_00326138 = axes[i].x;
     D_0032613C = axes[i].y;
     D_00326140 = axes[i].z;
-    if (_func_00110940(-zf, zf, mn, mx))
+    if (_func_00110940(-radius, radius, mn, mx))
       return 0;
   }
 
-  _func_0012ED20((float *)(obj + 0x40), &D_00326144, (D_00326150 + 2.0f) * -1.0f);
-  _func_0012F610((float *)(obj + 0x40), obj);
-  _func_0012F6D0((float *)(obj + 0x40), mat);
+  _func_0012ED20((float *)(body + 0x40), &D_00326144, (D_00326150 + 2.0f) * -1.0f);
+  _func_0012F610((float *)(body + 0x40), body);
+  _func_0012F6D0((float *)(body + 0x40), xform);
   return 1;
 }
 
