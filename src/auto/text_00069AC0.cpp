@@ -119,7 +119,7 @@ char _func_00069E60(int a, int *b, int c, int *out, char flag)
   int func_0012F810(V4 *, int, Mtx *);
   char func_0011B020(int, V4 *, V4 *, V4 *, int, Tri *);
   int func_0012F7A0(V4 *, Mtx *);
-  char func_00112BF0(V4 *, V4 *, int, V4 *);
+  char segment_clip_aabb(V4 *, V4 *, int, V4 *);
   float func_0012E870(V4 *, V4 *);
   V4u cur;
   char found;
@@ -185,7 +185,7 @@ char _func_00069E60(int a, int *b, int c, int *out, char flag)
         func_0012F810(&end2, (int)&cur, &mtx2);
         shape = *(int *)(p->actor + 0xe4);
         if (shape >= 3 && shape <= 4) {
-          if (func_00112BF0(&start2, &end2, p->actor + 0xf4, &hit2)) {
+          if (segment_clip_aabb(&start2, &end2, p->actor + 0xf4, &hit2)) {
             if (!(func_0012E870(&start2, &end2) < D_001D28E4)) {
               func_0012F7A0(&hit2, &mtx2);
               cur.x = hit2.x;

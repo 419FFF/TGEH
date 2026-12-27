@@ -59,7 +59,7 @@ void func_0005CFA0(void)
   void func_0012E650(FadeVec *, FadeObj *);
   int func_0011BDD0(FadeModel *, int);
   bool func_0011B020(FadeObj *, FadeVec *, FadeVec *, FadeVec *, int, int);
-  bool func_00112BF0(FadeVec *, FadeVec *, float *, FadeVec *);
+  bool segment_clip_aabb(FadeVec *, FadeVec *, float *, FadeVec *);
   void func_00088840(FadeObj *);
   void func_00088900(FadeObj *);
   int func_00116FB0(...);
@@ -96,7 +96,7 @@ void func_0005CFA0(void)
             } else {
               func_0012E650(&from, D_002EEF74[i]);
               func_0012E650(&to, D_002EEF74[i]);
-              r = func_00112BF0(&from, &to, D_002EEF74[i]->box, &hit);
+              r = segment_clip_aabb(&from, &to, D_002EEF74[i]->box, &hit);
             }
             if (r) {
               for (node = D_002EEE50; node; node = node->next) {

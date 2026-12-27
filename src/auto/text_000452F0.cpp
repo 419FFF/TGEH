@@ -16,7 +16,7 @@ void _func_000452F0(void)
 {
     extern int g_player; extern float g_game_time;
     int func_00102E80(...); int func_00044E50(...); int func_001100A0(...); float func_0012E870(...);
-    int vec3_sub(...); char func_00112BF0(...); int func_001096F0(...); int func_00044C90(...);
+    int vec3_sub(...); char segment_clip_aabb(...); int func_001096F0(...); int func_00044C90(...);
     int func_000400C0(...); int func_00109670(...);
     extern char D_002EEB74, D_002EEAFC; extern int D_002EEAF0; extern void (*D_002EEB58)();
     extern int D_001D4D38; extern unsigned int D_002EEAF8; extern int D_002EEB08[];
@@ -65,7 +65,7 @@ void _func_000452F0(void)
                         int q = e + 0x48;
                         vec3_sub(&from, &D_002EEB5C, q);
                         vec3_sub(&to, mtx + 0x30, q);
-                        if (func_00112BF0(&from, &to, e + 0x54, &hit)) {
+                        if (segment_clip_aabb(&from, &to, e + 0x54, &hit)) {
                             *s = 0x46;
                             D_002EEAFC = 1;
                             break;

@@ -562233,6 +562233,7 @@
   "func_0010F750": "object_create",
   "func_00110E00": "triangle_intersects_box",
   "func_00112250": "obb_overlap_test",
+  "func_00112BF0": "segment_clip_aabb",
   "func_00113F50": "anim_blend_skin_matrices",
   "func_00117C70": "weld_model_build",
   "func_00118DC0": "texture_table_add_names",

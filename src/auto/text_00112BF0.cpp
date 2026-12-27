@@ -33,7 +33,7 @@ static __forceinline void ProjectBox(float (*verts)[3], const void* axis, float&
     } while (--remaining);
 }
 
-char func_00112BF0(float *a, float *b, float *h, float *out)
+char segment_clip_aabb(float *a, float *b, float *h, float *out)
 {
     void func_0012E6D0(float *, float *, float *);
     float d[3];
