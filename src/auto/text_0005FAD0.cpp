@@ -261,7 +261,13 @@ float span_visible_fraction(float *p1, float *p2, float *p3, int axis)
     return 0.0f;
 }
 
-char func_000604D0(float *p1, float *p2)
+/*
+ * Tests the segment from `from` to `to` against the surfaces beside it: two probes, one out to the side at
+ * the end of the segment and one 75 units up from its start, measure how much of each is visible (the
+ * visible part pushes D_002EEE58 away and sets flag_a / flag_b). Returns 0 when neither probe sees anything,
+ * otherwise 1. Does nothing (returns 1) unless one of the two enable flags is set.
+ */
+char func_000604D0(float *from, float *to)
 {
     extern int D_002EEC00, D_002EECA0;
     extern unsigned char D_002EEF70;
@@ -275,33 +281,33 @@ char func_000604D0(float *p1, float *p2)
     void vec3_add(float *, float *, float *);
     void vec3_add_to(void *, float *);
     float span_visible_fraction(float *, float *, float *, int);
-    float a[4], b[4], c[4];
-    float r1, r2;
+    float dir[4], axis[4], probe[4];
+    float frac_side, frac_up;
     if (D_002EEC00 == 1 || D_002EECA0 == 1) {
-        vec3_sub(a, p2, p1);
-        b[0] = 0; b[1] = 1.0f; b[2] = 0;
-        func_0012EDC0(a, b);
-        func_0012EA60(a);
-        func_0012ECA0(a, 100.0f);
-        vec3_add(c, a, p1);
+        vec3_sub(dir, to, from);
+        axis[0] = 0; axis[1] = 1.0f; axis[2] = 0;
+        func_0012EDC0(dir, axis);
+        func_0012EA60(dir);
+        func_0012ECA0(dir, 100.0f);
+        vec3_add(probe, dir, from);
         D_002EEF70 = 0;
-        r1 = span_visible_fraction(p2, p1, c, 0);
+        frac_side = span_visible_fraction(to, from, probe, 0);
         if (D_002EEF70) D_002EEF28 = 1;
-        if (r1 != float_0_0 && r1 != D_001D4C9C) {
-            func_0012ECA0(a, r1);
-            vec3_add_to(&D_002EEE58, a);
+        if (frac_side != float_0_0 && frac_side != D_001D4C9C) {
+            func_0012ECA0(dir, frac_side);
+            vec3_add_to(&D_002EEE58, dir);
         }
-        a[0] = 0; a[1] = 0; a[2] = 0;
-        vec3_add(b, p1, a);
-        a[0] = 0; a[1] = 75.0f; a[2] = 0;
-        vec3_add(c, b, a);
-        r2 = span_visible_fraction(p2, b, c, 1);
-        if (r2 != float_0_0 && r2 != D_001D4C9C) {
-            func_0012ECA0(a, -r2);
-            vec3_add_to(&D_002EEE58, a);
+        dir[0] = 0; dir[1] = 0; dir[2] = 0;
+        vec3_add(axis, from, dir);
+        dir[0] = 0; dir[1] = 75.0f; dir[2] = 0;
+        vec3_add(probe, axis, dir);
+        frac_up = span_visible_fraction(to, axis, probe, 1);
+        if (frac_up != float_0_0 && frac_up != D_001D4C9C) {
+            func_0012ECA0(dir, -frac_up);
+            vec3_add_to(&D_002EEE58, dir);
             D_002EEF29 = 1;
         }
-        if (r1 == D_001D4C9C && r2 == D_001D4C9C)
+        if (frac_side == D_001D4C9C && frac_up == D_001D4C9C)
             return 0;
     }
     return 1;
