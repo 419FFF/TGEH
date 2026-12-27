@@ -491,7 +491,10 @@ void func_0002D9B0(int param_1, int param_2)
   return;
 }
 
-void func_0002DA10(int a, PathWalker *s)
+// Walks an object along its path (a closed or open loop of nodes) with a state machine:
+// 1 picks the nearest path node and starts a turn, 2 blends along the turn's curve, 3 moves
+// straight to the next path node. Then it places the object's matrix at the walker's target.
+void func_0002DA10(int obj, PathWalker *walker)
 {
   extern float D_001E461C;
   float func_0012E910(WalkVec2 *);
@@ -510,20 +513,20 @@ void func_0002DA10(int a, PathWalker *s)
   void func_00047F00(int, char *, WalkVec3 *, int, int, int, int);
   WalkFrame frame;
 
-  if (s->state == 0)
+  if (walker->state == 0)
     return;
-  switch (s->state) {
+  switch (walker->state) {
   case 3: {
     WalkVec4 pos, dir;
-    func_00048430(s->path, &s->node, &pos, &dir, s->speed, 3);
+    func_00048430(walker->path, &walker->node, &pos, &dir, walker->speed, 3);
     dir.y = 0;
     func_0012EA60(&dir);
-    s->heading = func_00047510(dir.x, dir.z);
-    s->target.x = pos.x;
-    s->target.y = pos.y;
-    s->target.z = pos.z;
-    if ((float)s->path->count < s->node)
-      s->state = 0;
+    walker->heading = func_00047510(dir.x, dir.z);
+    walker->target.x = pos.x;
+    walker->target.y = pos.y;
+    walker->target.z = pos.z;
+    if ((float)walker->path->count < walker->node)
+      walker->state = 0;
     break;
   }
   case 1: {
@@ -531,19 +534,20 @@ void func_0002DA10(int a, PathWalker *s)
     WalkVec2 facing;
     float node;
     int nearest;
-    facing.x = *(float *)(a + 0xf4);
-    facing.y = *(float *)(a + 0xfc);
+    facing.x = *(float *)(obj + 0xf4);
+    facing.y = *(float *)(obj + 0xfc);
     float radius = func_0012E910(&facing);
-    s->radius = radius * 2.0f;
-    if (nearest = -1, !s->path->closed) {
+    walker->radius = radius * 2.0f;
+    // Pick the path node nearest the walker, ignoring ones closer than twice its radius.
+    if (nearest = -1, !walker->path->closed) {
       nearest = 0;
     } else {
       float best = 3.4028235e+38f;
       float scale = 2.0f;
       for (;;) {
-        for (int i = 0; i != s->path->count; i++) {
-          float dist = func_0012E7B0(&s->path->nodes[i], &s->position);
-          if (dist < best && dist > scale * s->radius) {
+        for (int i = 0; i != walker->path->count; i++) {
+          float dist = func_0012E7B0(&walker->path->nodes[i], &walker->position);
+          if (dist < best && dist > scale * walker->radius) {
             best = dist;
             nearest = i;
           }
@@ -554,75 +558,78 @@ void func_0002DA10(int a, PathWalker *s)
       }
     }
     double start = nearest;
-    s->node = node = (float)start;
-    func_00048430(s->path, &node, &pos, &dir, 0, 3);
+    walker->node = node = (float)start;
+    func_00048430(walker->path, &node, &pos, &dir, 0, 3);
     dir.y = 0;
     func_0012EA60(&dir);
     frame.ends.toDir.x = dir.x;
     frame.ends.toDir.y = dir.z;
     frame.ends.to.x = pos.x;
     frame.ends.to.y = pos.z;
-    frame.ends.from.x = s->position.x;
-    frame.ends.from.y = s->position.z;
+    frame.ends.from.x = walker->position.x;
+    frame.ends.from.y = walker->position.z;
+    // Already at the node: walk straight.
     if (func_0012E840(&frame.ends.from, &frame.ends.to) <= 0.01f) {
-      s->state = 3;
-      s->heading = func_00047510(dir.x, dir.z);
-      s->target.x = pos.x;
-      s->target.y = pos.y;
-      s->target.z = pos.z;
-      if (a + 100)
-        func_000A22B0(a + 100, 2, s->anim->start, s->anim->end, s->anim->rate, 0.1f);
+      walker->state = 3;
+      walker->heading = func_00047510(dir.x, dir.z);
+      walker->target.x = pos.x;
+      walker->target.y = pos.y;
+      walker->target.z = pos.z;
+      if (obj + 100)
+        func_000A22B0(obj + 100, 2, walker->anim->start, walker->anim->end, walker->anim->rate, 0.1f);
       break;
     }
-    dir.x = s->forward.x;
-    dir.z = s->forward.z;
+    // Otherwise turn onto the path with a curve from the walker to the node.
+    dir.x = walker->forward.x;
+    dir.z = walker->forward.z;
     dir.y = 0;
     func_0012EA60(&dir);
     frame.ends.fromDir.x = dir.x;
     frame.ends.fromDir.y = dir.z;
-    frame.ends.radius = s->radius;
-    s->heading = func_00047510(dir.x, dir.z);
-    func_00059610(s->curve, &frame.ends);
-    s->blend = 0;
-    s->state = 2;
-    if (a + 100)
-      func_000A22B0(a + 100, 2, s->anim->start, s->anim->end, s->anim->rate, 0.1f);
+    frame.ends.radius = walker->radius;
+    walker->heading = func_00047510(dir.x, dir.z);
+    func_00059610(walker->curve, &frame.ends);
+    walker->blend = 0;
+    walker->state = 2;
+    if (obj + 100)
+      func_000A22B0(obj + 100, 2, walker->anim->start, walker->anim->end, walker->anim->rate, 0.1f);
   }
   case 2: {
     float rest;
     float done = 0;
-    float t = D_001E461C * s->speed;
-    t /= s->curveLength;
-    t += s->blend += t;
+    float t = D_001E461C * walker->speed;
+    t /= walker->curveLength;
+    t += walker->blend += t;
     if (t >= 1.0f) {
       done = 1.0f;
-      s->blend = 1.0f;
-      rest = (t - 1.0f) * s->curveLength;
+      walker->blend = 1.0f;
+      rest = (t - 1.0f) * walker->curveLength;
     }
-    func_00059630(s->curve, s->blend, &frame.point);
-    s->heading = func_00047510(frame.point.dir.x, frame.point.dir.y);
-    s->target.x = frame.point.pos.x;
-    s->target.y = s->position.y;
-    s->target.z = frame.point.pos.y;
+    func_00059630(walker->curve, walker->blend, &frame.point);
+    walker->heading = func_00047510(frame.point.dir.x, frame.point.dir.y);
+    walker->target.x = frame.point.pos.x;
+    walker->target.y = walker->position.y;
+    walker->target.z = frame.point.pos.y;
+    // The curve is done: carry the overshoot onto the next path node.
     if (done != 0.0f) {
       WalkVec4 pos, dir;
-      s->state = 3;
-      func_0011F270(s->path, s->node, &pos, &dir);
-      int i = (int)s->node;
-      s->node += rest / func_0011F5B0(s->path, 5, i, i + 1);
-      func_00048430(s->path, &s->node, &pos, &dir, 0, 3);
+      walker->state = 3;
+      func_0011F270(walker->path, walker->node, &pos, &dir);
+      int i = (int)walker->node;
+      walker->node += rest / func_0011F5B0(walker->path, 5, i, i + 1);
+      func_00048430(walker->path, &walker->node, &pos, &dir, 0, 3);
       dir.y = 0;
       func_0012EA60(&dir);
-      s->heading = func_00047510(dir.x, dir.z);
-      s->target.x = pos.x;
-      s->target.y = pos.y;
-      s->target.z = pos.z;
+      walker->heading = func_00047510(dir.x, dir.z);
+      walker->target.x = pos.x;
+      walker->target.y = pos.y;
+      walker->target.z = pos.z;
     }
     break;
   }
   }
   func_0012E750(&frame.drift);
-  func_000475E0(s->matrix, &frame.drift, &s->target, s->heading, 0);
-  func_00047F00(a, s->matrix, &s->target, 0, 0, 0, 0);
+  func_000475E0(walker->matrix, &frame.drift, &walker->target, walker->heading, 0);
+  func_00047F00(obj, walker->matrix, &walker->target, 0, 0, 0, 0);
 }
 
