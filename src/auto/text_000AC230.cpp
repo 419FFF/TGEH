@@ -88,7 +88,7 @@ void func_000AC230(void)
     extern float D_003138AC, D_003138B0;
     extern int *door_objects[4], *D_003138B8[4], *D_003138D0[4];
     extern float door_open_progress[4];
-    extern char D_003138E4[4];
+    extern char door_sfx_played[4];
     extern char D_001D85B0[], D_001D85A8[], D_001D8018[], D_001D7AB8[], D_001D8594[], D_001D7AAC[], D_001D8588[], D_001D857C[];
     extern char D_001D8570[], D_001D8564[], D_001D8558[], D_001D854C[], D_001D8540[], D_001D8534[], D_001D8524[], D_001D8514[];
     extern char D_001D8504[], D_001D84F4[], D_001D84EC[], D_001D84D8[], D_001D84D4[], D_001D84CC[], D_001D84C4[], D_001D84B8[];
@@ -153,10 +153,10 @@ void func_000AC230(void)
     func_00110330(*D_003138D0[1], 0);
     func_00110330(*D_003138D0[2], 0);
     func_00110330(*D_003138D0[3], 0);
-    D_003138E4[0] = 0;
-    D_003138E4[1] = 0;
-    D_003138E4[2] = 0;
-    D_003138E4[3] = 0;
+    door_sfx_played[0] = 0;
+    door_sfx_played[1] = 0;
+    door_sfx_played[2] = 0;
+    door_sfx_played[3] = 0;
     D_003138E8 = func_000F91D0(D_001D84EC);
     D_00313900 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D84D8, 0);
     func_000F93A0(D_001D84CC, D_001D84D4);
@@ -243,7 +243,7 @@ void func_000AC9C0()
     extern float door_open_progress[4], door_check_timer, D_001E461C, g_game_time, door_settle_time, D_00307DF4;
     extern DoorObject *door_objects[4];
     extern int *D_003138B8[4], *D_003138D0[4];
-    extern char D_003138E4[4];
+    extern char door_sfx_played[4];
     extern DoorActor *D_00313884[], *D_00307DF8;
     extern int D_00313908, D_003138E0;
     int func_00110330(int, int);
@@ -275,10 +275,10 @@ void func_000AC9C0()
                 door_open_progress[i] = 1.0f;
                 D_00307DF4 = 0.01f;
                 if (D_00313908) func_00103990(D_00313908, 0);
-            } else if (D_003138E4[i] == 0 && door_open_progress[i] > 0.5f) {
+            } else if (door_sfx_played[i] == 0 && door_open_progress[i] > 0.5f) {
                 func_00110330(*D_003138B8[i], 0);
                 func_00110330(*D_003138D0[i], 1);
-                D_003138E4[i] = 1;
+                door_sfx_played[i] = 1;
             }
             func_0012F120(&mtx);
             func_0012E650(mtx.m[3], door_objects[i]->node->pos);

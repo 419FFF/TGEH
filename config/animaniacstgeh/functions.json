@@ -562125,6 +562125,7 @@
   "D_00307DF8": "g_player",
   "D_00313804": "door_objects",
   "D_00313814": "door_check_timer",
+  "D_003138E4": "door_sfx_played",
   "D_003138EC": "door_open_progress",
   "D_00313918": "g_exitPromptKind",
   "D_0031FCB8": "g_waterPipes",
