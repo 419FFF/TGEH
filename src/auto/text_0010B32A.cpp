@@ -348,3 +348,32 @@ int __stdcall _func_0010B951(int arg)
     return 0;
 }
 
+extern "C" void *memcpy(void *, const void *, unsigned int);
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memcpy, memset)
+extern "C" void * __cdecl _exception_info(void);
+
+extern "C" void __stdcall _func_0010B816(int);
+int __stdcall _func_0010B951(int);
+extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall PsTerminateSystemThread(int);
+extern "C" unsigned long __readfsdword(unsigned long);
+#pragma intrinsic(__readfsdword)
+/* A new thread's first code: sets up its thread-local data, then runs it. PsTerminateSystemThread never returns. */
+void __stdcall func_0010B98D(int (__stdcall *start)(int), int argument)
+{
+  extern char *D_001DEF40, *D_001DEF44; extern unsigned int D_001DEF50;
+  int code;
+  __try {
+    char *thread = (char *)__readfsdword(0x28);
+    char *tls = *(char **)(thread + 0x28) + 4;
+    ((char **)tls)[-1] = tls;
+    unsigned int size = D_001DEF44 - D_001DEF40;
+    memcpy(tls, D_001DEF40, size);
+    if (D_001DEF50) memset(tls + size, 0, D_001DEF50);
+    _func_0010B816(1);
+    code = start(argument);
+    _func_0010B816(0);
+  } __except (_func_0010B951((int)_exception_info())) {
+  }
+  PsTerminateSystemThread(code);
+}

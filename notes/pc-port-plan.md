@@ -61,7 +61,7 @@ library behaviour. Check its licence before reusing any code.
 ## Phases
 
 ### Phase 0: groundwork
-- Name the 175 library entry points. Signature tools such as XbSymbolDatabase identify XDK functions.
+- Done: 134 of the 175 library entry points are named in [library-calls.md](library-calls.md). The other 41 are left.
 - Record each one's arguments, and which game functions call it.
 - Make a separate port build. The matching build must stay as it is: `tools/rebuild.py` puts the original
   function back whenever the C++ differs, so it ignores mods.

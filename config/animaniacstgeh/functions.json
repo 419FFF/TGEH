@@ -426285,7 +426285,7 @@
     "name": "_func_0010B98D",
     "addr": 1096077,
     "offset": 1034637,
-    "size": 151,
+    "size": 152,
     "relocs": [
      [
       3,
@@ -426341,8 +426341,7 @@
       "__imp__PsTerminateSystemThread",
       0
      ]
-    ],
-    "generated": "not code (cut off _func_0010B951 by agents): The function ends with `ret 4` at +0x39 (both branches join at `xor eax,eax` before it). +0x3C starts another function: `push 0x18; push D_001DEF58; call __SEH_prolog` (thread startup, ends in PsTermi; The function ends at its `ret 0x4` (+0x39). What follows, `push 0x18; push _D_001DEF58; call __SEH_prolog`, is the start of another function with its own SEH frame and two stack arguments ([ebp+8], [e; First function ends with its only `ret 0x4`; what follows starts with an SEH prolog (push 0x18; push scopetable; call __SEH_prolog) and reads its own arguments [ebp+8]/[ebp+0xc]: the thread start rout"
+    ]
    }
   ],
   "text_0010BA25": [
