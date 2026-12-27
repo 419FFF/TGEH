@@ -52,7 +52,10 @@ void func_0007F070(void)
 
 void func_0007F1F0(void) { int func_00110760(...); extern int D_002FB3EC,D_002FB98C; int *p=&D_002FB3EC; do { func_00110760(p[-1]);func_00110760(p[0]);p+=0xb4; } while((int)p<(int)&D_002FB98C);}
 
-void func_0007F220(void)
+// Advances the two spark effects in D_002FB3E8: each spark moves with its velocity,
+// slows down, and fades and recolours over its life. Particles of both ends are
+// written each frame; when an effect finishes, both its entities are released.
+void _func_0007F220(void)
 {
     struct Particle { float x, y, z; unsigned char r, g, b, a; char pad10[0x10]; float width, height; char pad28[8]; };
     struct Spark { float x, y, z; float size0, size1; char pad14[0x18]; };
@@ -60,19 +63,19 @@ void func_0007F220(void)
     extern char D_002FB3E8[];
     extern int D_0030809C;
     int func_000F8F40(...), func_00110420(...), func_00110480(...);
-    Effect *e = (Effect *)D_002FB3E8;
+    Effect *fx = (Effect *)D_002FB3E8;
     int count = 2;
 
     do {
-        if (e->time != 0.0f) {
-            float t = e->time - 1.0f;
-            Particle *a = *(Particle *volatile *)(e->entA + 0x14c);
+        if (fx->time != 0.0f) {
+            float t = fx->time - 1.0f;
+            Particle *a = *(Particle *volatile *)(fx->entA + 0x14c);
             Spark *v;
             _ReadWriteBarrier();
-            Particle *b = *(Particle **)(e->entB + 0x14c);
+            Particle *b = *(Particle **)(fx->entB + 0x14c);
             float w;
             _ReadWriteBarrier();
-            v = e->spark;
+            v = fx->spark;
             if (t <= 1.0f) {
                 w = 1.0f - (1.0f - t) * (1.0f - t);
                 if (w > 1.0f) w = 1.0f;
@@ -121,19 +124,19 @@ void func_0007F220(void)
                 b->height = size;
             }
             if (t >= 2.0f) {
-                int ent = e->entA;
-                e->time = 0.0f;
+                int ent = fx->entA;
+                fx->time = 0.0f;
                 int owner = func_000F8F40(ent);
                 func_00110420(*(int *)(owner + 0xe0), ent);
                 func_00110480(D_0030809C, ent, 8);
-                ent = e->entB;
+                ent = fx->entB;
                 func_00110420(*(int *)(owner + 0xe0), ent);
                 func_00110480(D_0030809C, ent, 8);
             } else {
-                e->time += e->step;
+                fx->time += fx->step;
             }
         }
-        e = (Effect *)((char *)e + 0x2d0);
+        fx = (Effect *)((char *)fx + 0x2d0);
     } while (--count);
 }
 
