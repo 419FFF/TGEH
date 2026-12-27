@@ -324,6 +324,10 @@ int func_00118D90(int param_1) {
  return (int)entry;
 }
 
+/* Adds the texture file names in list (NULL-terminated, paths allowed) to the next entry of
+   the object's texture table, creating the table on first use. Each name is stored without
+   its directory. An entry with no names gets default texture settings; a name starting with
+   'a' or 'A' in the first slot makes it an alpha texture. Then the entry index advances. */
 void texture_table_add_names(char *self, char **list)
 {
   int func_00116A90(...);
