@@ -124,6 +124,9 @@ void func_000B7AE0(char *param)
   g->unk19e0 = 1;
 }
 
+// Per-frame update of the launched object: moves its position from the input
+// vector, aims its matrix, counts the frames it stays in the air low and in range,
+// and fires the hit event after a few of them.
 void func_000B7C50(int arg)
 {
   extern int D_00307DF8;
@@ -154,49 +157,49 @@ void func_000B7C50(int arg)
   void func_00110000(int);
   void func_000B7AB0(void);
   char *param = (char *) arg;
-  int g;
+  int state;
   char *src;
-  float *m;
-  float oldy;
+  float *mtx;
+  float prev_y;
   float dist;
-  float d;
+  float dist_to_target;
   float vec[3];
   float v2[3];
   __declspec(align(16)) float mat1[16];
   __declspec(align(16)) float rot[16];
   __declspec(align(16)) float mb[16];
   __declspec(align(16)) float ma[16];
-  g = D_00314240;
+  state = D_00314240;
   func_0012E6D0(vec, param + 0xd0, param + 0x80);
   src = param + 0x10;
   func_0012F610(vec, src);
   func_0012E590(vec, param + 0x40);
   vec[1] += 40.0f;
   {
-    int *pos = (int *) (g + 0x1a30);
+    int *pos = (int *) (state + 0x1a30);
     pos[0] = *((int *) (&vec[0]));
     pos[1] = *((int *) (&vec[1]));
     pos[2] = *((int *) (&vec[2]));
   }
-  m = (float *) (g + 0x1a00);
-  func_000D5170(m, *((int *) ((*((int *) (g + 0x19f0))) + 0x2c)));
-  ((int *) m)[0] = *((int *) src);
-  ((int *) m)[1] = *((int *) (src + 4));
-  ((int *) m)[2] = *((int *) (src + 8));
-  ((int *) m)[4] = *((int *) (src + 0x10));
-  ((int *) m)[5] = *((int *) (src + 0x14));
-  ((int *) m)[6] = *((int *) (src + 0x18));
-  ((int *) m)[8] = *((int *) (src + 0x20));
-  ((int *) m)[9] = *((int *) (src + 0x24));
-  ((int *) m)[10] = *((int *) (src + 0x28));
-  func_0012FE20(m, 0.0f, *((float *) (param + 0x134)) - 1.5707964f, 0.0f);
+  mtx = (float *) (state + 0x1a00);
+  func_000D5170(mtx, *((int *) ((*((int *) (state + 0x19f0))) + 0x2c)));
+  ((int *) mtx)[0] = *((int *) src);
+  ((int *) mtx)[1] = *((int *) (src + 4));
+  ((int *) mtx)[2] = *((int *) (src + 8));
+  ((int *) mtx)[4] = *((int *) (src + 0x10));
+  ((int *) mtx)[5] = *((int *) (src + 0x14));
+  ((int *) mtx)[6] = *((int *) (src + 0x18));
+  ((int *) mtx)[8] = *((int *) (src + 0x20));
+  ((int *) mtx)[9] = *((int *) (src + 0x24));
+  ((int *) mtx)[10] = *((int *) (src + 0x28));
+  func_0012FE20(mtx, 0.0f, *((float *) (param + 0x134)) - 1.5707964f, 0.0f);
   func_0012FE20(ma, 1.5707964f, 0.0f, 0.0f);
   func_0012FE20(mb, 0.0f, *((float *) (param + 0x134)) - 1.5707964f, 0.0f);
-  func_0012F160(m, ma, mb);
-  if ((*((char *) (g + 0x1a81))) == 0)
+  func_0012F160(mtx, ma, mb);
+  if ((*((char *) (state + 0x1a81))) == 0)
   {
-    *((float *) (g + 0x1a84)) -= D_001E461C;
-    if (*((float *) (g + 0x1a84)) < 0.0f)
+    *((float *) (state + 0x1a84)) -= D_001E461C;
+    if (*((float *) (state + 0x1a84)) < 0.0f)
     {
       int p = D_00314240;
       *((char *) (p + 0x1a81)) = 1;
@@ -206,7 +209,7 @@ void func_000B7C50(int arg)
     }
   }
   func_00110060(*((int *) (D_00307DF8 + 0x2c)), mat1);
-  oldy = mat1[13];
+  prev_y = mat1[13];
   mat1[13] = vec[1];
   dist = func_0012E7B0(&mat1[12], vec);
   func_0012F120(rot);
@@ -216,8 +219,8 @@ void func_000B7C50(int arg)
   v2[2] = rot[10];
   func_0012ECA0(v2, dist);
   func_0012E590(v2, vec);
-  d = func_0012E7B0(v2, &mat1[12]);
-  if (func_000400F0() == 0 && oldy < vec[1] && d < 50.0f && *((char *) (g + 0x1a81)) != 0)
+  dist_to_target = func_0012E7B0(v2, &mat1[12]);
+  if (func_000400F0() == 0 && prev_y < vec[1] && dist_to_target < 50.0f && *((char *) (state + 0x1a81)) != 0)
   {
     D_003142F0 = D_003142F0 + 1;
     if (D_003142F0 > 5)
@@ -225,7 +228,7 @@ void func_000B7C50(int arg)
       int *e = (int *) (D_00307DF8 + 0x150);
       *((char *) (e + 9)) = 1;
       e[6] = 0x3f800000;
-      e[4] = *((int *) (g + 0x170));
+      e[4] = *((int *) (state + 0x170));
       e[10] = 0;
       e[0] = *((int *) (&mat1[12]));
       e[1] = *((int *) (&mat1[13]));
@@ -237,7 +240,7 @@ void func_000B7C50(int arg)
         func_000F9C00(r, &D_001D8F58);
         D_0031405C = 0.0f;
       }
-      *((float *) (g + 0x1a84)) = 2.5f;
+      *((float *) (state + 0x1a84)) = 2.5f;
     }
   }
   else
@@ -245,15 +248,15 @@ void func_000B7C50(int arg)
     D_003142F0 = 0;
   }
   {
-    float sx = *((float *) (g + 0x1a00)) *= 2.5f;
-    float sy = *((float *) (g + 0x1a04)) *= 2.5f;
-    float sz = *((float *) (g + 0x1a08)) *= 2.5f;
-    *((float *) (g + 0x1a30)) += sx * 200.0f;
-    *((float *) (g + 0x1a34)) += sy * 200.0f;
-    *((float *) (g + 0x1a38)) += sz * 200.0f;
+    float sx = *((float *) (state + 0x1a00)) *= 2.5f;
+    float sy = *((float *) (state + 0x1a04)) *= 2.5f;
+    float sz = *((float *) (state + 0x1a08)) *= 2.5f;
+    *((float *) (state + 0x1a30)) += sx * 200.0f;
+    *((float *) (state + 0x1a34)) += sy * 200.0f;
+    *((float *) (state + 0x1a38)) += sz * 200.0f;
   }
-  func_001105E0(*((int *) ((*((int *) (g + 0x19f0))) + 0x2c)), m, 0);
-  func_00110000(*((int *) (g + 0x19f4)));
+  func_001105E0(*((int *) ((*((int *) (state + 0x19f0))) + 0x2c)), mtx, 0);
+  func_00110000(*((int *) (state + 0x19f4)));
 }
 
 extern int D_00314240,D_003142E0,D_0031405C;
