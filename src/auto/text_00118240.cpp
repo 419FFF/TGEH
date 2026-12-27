@@ -324,7 +324,7 @@ int func_00118D90(int param_1) {
  return (int)entry;
 }
 
-void func_00118DC0(char *self, char **list)
+void texture_table_add_names(char *self, char **list)
 {
   int func_00116A90(...);
   int func_00117130(...);

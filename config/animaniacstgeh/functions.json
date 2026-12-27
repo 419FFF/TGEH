@@ -562221,6 +562221,7 @@
   "func_00112250": "obb_overlap_test",
   "func_00113F50": "anim_blend_skin_matrices",
   "func_00117C70": "weld_model_build",
+  "func_00118DC0": "texture_table_add_names",
   "func_00119250": "material_parse_keywords",
   "func_0011B080": "ui_tree_init",
   "func_0011B4F0": "stricmp_ci",
