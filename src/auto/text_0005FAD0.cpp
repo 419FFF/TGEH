@@ -110,11 +110,12 @@ int _func_0005FCE0(float *a, unsigned int count)
     return n + 1;
 }
 
-float func_0005FE10(float *p, int n)
+/* Finds the widest gap between the blocked intervals in [-1, 1] (sorted, count of them) and returns the centre of that gap, negated; -1000 when the whole range is blocked. Sets D_002EEF70 when the gap is in the middle. */
+float func_0005FE10(float *blocked, int count)
 {
   extern unsigned char D_002EEF70;
   struct Range { float lo, hi; };
-  Range *r = (Range *)p;
+  Range *r = (Range *)blocked;
   float lo, hi, best, gap;
   unsigned int i;
 
@@ -123,7 +124,7 @@ float func_0005FE10(float *p, int n)
   lo = -1.0f;
   hi = r[0].lo;
   best = hi - lo;
-  for (i = 0; i < n - 1; i++) {
+  for (i = 0; i < count - 1; i++) {
     gap = r[i + 1].lo - r[i].hi;
     if (gap > best) {
       best = gap;
@@ -131,8 +132,8 @@ float func_0005FE10(float *p, int n)
       hi = r[i + 1].lo;
     }
   }
-  if (1.0f - r[n - 1].hi > best) {
-    lo = r[n - 1].hi;
+  if (1.0f - r[count - 1].hi > best) {
+    lo = r[count - 1].hi;
     hi = 1.0f;
   }
   if (lo == -1.0f)
