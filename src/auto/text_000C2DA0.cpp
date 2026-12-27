@@ -88,7 +88,9 @@ void func_000C2F40(void)
 }
 
 #pragma optimize("y", on)
-void func_000C2F80(float *param_1, float *param_2)
+/* Draws the ring-shaped glow quads for each active slot: a 24-segment strip between
+   the inner and outer rings, closed by a quad at each end. */
+void func_000C2F80(float *inner_ring, float *outer_ring)
 {
   struct Draw {
     static __forceinline void add(C2FVec *d, const float (*m)[4], const float *p) { d->x = m[3][0] + p[0]; d->y = m[3][1] + p[1]; d->z = m[3][2] + p[2]; }
@@ -115,17 +117,17 @@ void func_000C2F80(float *param_1, float *param_2)
   void func_0011FED0(int, float (*)[4]);
   void func_00137A90(float, float);
   extern float D_001D2F24, D_001D2A2C;
-  __declspec(align(16)) float matrix[4][4];
+  __declspec(align(16)) float transform[4][4];
   C2FVec corners[2];
-  char *e = &D_00315715;
+  char *slot = &D_00315715;
   int i;
   do {
-    if (e[-1] != 0 && e[0] == 0) {
-      func_0011FED0(*(int *)(*(int *)(e + 0x23) + 0x2c), matrix);
-      Draw::add(&corners[0], matrix, param_1);
+    if (slot[-1] != 0 && slot[0] == 0) {
+      func_0011FED0(*(int *)(*(int *)(slot + 0x23) + 0x2c), transform);
+      Draw::add(&corners[0], transform, inner_ring);
       Draw::pos(&corners[0]);
       func_00137A90(0.0f, 0.0f);
-      Draw::add(&corners[1], matrix, param_2);
+      Draw::add(&corners[1], transform, outer_ring);
       Draw::pos(&corners[0]);
       func_00137A90(0.0f, 1.0f);
       Draw::pos(&corners[0]);
@@ -134,12 +136,12 @@ void func_000C2F80(float *param_1, float *param_2)
       func_00137A90(0.0f, 1.0f);
       for (i = 0; i < 24; i++) {
         float u;
-        const C2FVec *inner = (C2FVec *)param_1 + (i + 1);
-        Draw::xyz(matrix[3][0] + inner->x, matrix[3][1] + inner->y, matrix[3][2] + inner->z);
+        const C2FVec *inner = (C2FVec *)inner_ring + (i + 1);
+        Draw::xyz(transform[3][0] + inner->x, transform[3][1] + inner->y, transform[3][2] + inner->z);
         u = (float)i * D_001D2A2C * D_001D2F24;
         func_00137A90(u, 0.0f);
-        const C2FVec *outer = (C2FVec *)param_2 + (i + 1);
-        Draw::xyz(matrix[3][0] + outer->x, matrix[3][1] + outer->y, matrix[3][2] + outer->z);
+        const C2FVec *outer = (C2FVec *)outer_ring + (i + 1);
+        Draw::xyz(transform[3][0] + outer->x, transform[3][1] + outer->y, transform[3][2] + outer->z);
         func_00137A90(u, 1.0f);
       }
       Draw::pos(&corners[0]);
@@ -151,7 +153,7 @@ void func_000C2F80(float *param_1, float *param_2)
       Draw::pos(&corners[0]);
       func_00137A90(0.0f, 1.0f);
     }
-    e += 0x40;
-  } while ((int)e < (int)&D_00315995);
+    slot += 0x40;
+  } while ((int)slot < (int)&D_00315995);
 }
 extern "C" void *memset(void*,int,unsigned);
