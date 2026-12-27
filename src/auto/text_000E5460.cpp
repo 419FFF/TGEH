@@ -2,6 +2,9 @@
 #include "common.h"
 #include "ghidra.h"
 
+// Per-frame update of a looping ambient sound object: counts down its next-cue timer and
+// re-arms it with a new random cue count, sets the channel volume from the object's intensity
+// (+0xb80), and fades in the bed sound only in state 3.
 void func_000E5460(int param_1)
 {
   extern int D_00313B60;
