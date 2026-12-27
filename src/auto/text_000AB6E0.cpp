@@ -7,7 +7,7 @@
 void func_000AB6E0() {
  extern char D_001D82D0,D_001D82C8,D_001D7AB8,D_001D2B20,D_001D7AAC,D_001D82C0,D_001D82B8,D_001D82B0,D_001D82A8,D_001D82A0,D_001D8298,D_001D8290,D_001D8288,D_001D8274,D_001D8260,D_001D824C,D_001D8238,D_001D8224,D_001D8210,D_001D81FC,D_001D81E8,D_001D81D4,D_001D81C0,D_001D81AC,D_001D8198,D_001D8184,D_001D8170,D_001D8168,D_001D8160,D_001D8158,D_001D8150,D_001D8138,D_001D8120,D_001D8108,D_001D80F8,D_001D80E8,D_001D80F0,D_001D80DC,D_001D80D4,D_001D80CC,D_001D80C0;
  extern int D_003137C8,D_003137F4,D_00308158,D_003135A4,D_003135A8,D_003135AC,D_003135B0,D_003135B4,D_003135B8,D_003135BC,D_00313460,D_00313464,D_00313468,D_0031346C,D_00313470,D_00313474,D_00313478,D_0031347C,D_00313480,D_00313484,D_00313488,D_0031348C,D_00313490,D_00313494,g_spin_obj,D_003137E8,D_003137EC,D_003137F0,D_003137CC,D_0031349C,D_003137C0;
- extern int D_003135A0[],g_spin_angle[]; extern char D_003134A0[];
+ extern int D_003135A0[],g_spin_angle[]; extern char g_spin_base_matrix[];
  static char D_003137D0;
  extern float float_0_0;
  int func_00100540(...),func_00110300(...),find_object_by_name(...),object_activate(...),func_000F9280(...),func_00110060(...),func_000F93A0(...),func_000AC150(...);
@@ -45,7 +45,7 @@ g_spin_obj=func_00110300(*(int*)(D_00308158+44),&D_001D8168,0);
 D_003137E8=func_00110300(*(int*)(D_00308158+44),&D_001D8160,0);
 D_003137EC=func_00110300(*(int*)(D_00308158+44),&D_001D8158,0);
 D_003137F0=func_00110300(*(int*)(D_00308158+44),&D_001D8150,0);
- m=D_003134A0;i=0;j=4;
+ m=g_spin_base_matrix;i=0;j=4;
  do {func_00110060(*(int*)((char*)&g_spin_obj+i),m);*(int*)((char*)g_spin_angle+i)=0;m+=64;i+=4;}while(--j);
  D_003137CC=find_object_by_name(&D_001D8138);D_0031349C=find_object_by_name(&D_001D8120);D_003137C0=find_object_by_name(&D_001D8108);
  object_activate(find_object_by_name(&D_001D80F8));
@@ -234,7 +234,7 @@ char __cdecl _func_000ABE30(int param_1)
 void func_000ABEF0(void)
 {
   extern float g_spin_angle[4];
-  extern int D_003134A0[4][4][4];
+  extern int g_spin_base_matrix[4][4][4];
   extern int g_spin_obj[4];
   int func_0012F120(...);
   int func_0012FD80(...);
@@ -262,7 +262,7 @@ void func_000ABEF0(void)
     }
     func_0012F120(rot);
     func_0012FD80(rot, *(int *)&g_spin_angle[i]);
-    src = D_003134A0[i][0];
+    src = g_spin_base_matrix[i][0];
     m[0][0] = src[0];
     m[0][1] = src[1];
     m[0][2] = src[2];
