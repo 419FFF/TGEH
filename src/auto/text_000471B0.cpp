@@ -235,7 +235,12 @@ bool func_00047840(int *param_1, float *m)
 }
 
 #pragma float_control(precise, on)
-unsigned _func_00047960(int p1, float *p2, float p3, float p4, unsigned char flags, float *out)
+// Checks the player against this actor's sight limits and returns a bit set describing
+// how the player stands relative to the actor: 0x20 in its view cone, 0x10 facing it
+// head-on, 0x08 dead ahead within facing_range, 0x04 within near_range, 0x40 within
+// range and close, 0x02 within the vertical range (the player is near the actor's
+// height), 0x01 in range in front. If out is given, it receives the distance to the player.
+unsigned _func_00047960(int actor_addr, float *range, float lim_param, float eye_offset, unsigned char flags, float *out)
 {
   struct Vec3 { float x, y, z; };
   struct Vec4 { float x, y, z, w; };
@@ -252,76 +257,76 @@ unsigned _func_00047960(int p1, float *p2, float p3, float p4, unsigned char fla
   float func_0012E8C0(float *, Vec3 *);
   float func_00131610(float, float);
   char func_00011D20(int);
-  float ex, ey, dist, dot, z3, lim, y2;
-  Vec4 a4, b4;
-  Vec3 &va = *(Vec3 *)&a4;
-  Vec3 &vb = *(Vec3 *)&b4;
-  Vec3 d;
-  Mat m1, m2;
-  unsigned r;
-  Actor *self = (Actor *)p1;
+  float range_xz, range_y, dist, dot, near_range, facing_range, vert_gap;
+  Vec4 self_pos4, player_pos4;
+  Vec3 &self_pos = *(Vec3 *)&self_pos4;
+  Vec3 &player_pos = *(Vec3 *)&player_pos4;
+  Vec3 to_player;
+  Mat self_mtx, player_mtx;
+  unsigned result;
+  Actor *self = (Actor *)actor_addr;
 
   if (D_00307D6C != 0)
     return 0;
   if (D_002EDCD0 == 1)
     return 0;
-  ex = p2[0];
-  ey = p2[1];
-  z3 = p2[2];
-  lim = p3;
-  if (p3 == 0.0f)
-    lim = z3 + z3;
-  r = 0;
-  func_00110060(self->node, &m1);
-  func_00110060(((Actor *)D_00307DF8)->node, &m2);
-  va.x = self->pos.x;
-  va.y = self->pos.y;
-  va.z = self->pos.z;
-  vb.x = ((Actor *)D_00307DF8)->pos.x;
-  vb.y = ((Actor *)D_00307DF8)->pos.y;
-  vb.z = ((Actor *)D_00307DF8)->pos.z;
-  va.y = 0;
-  vb.y = 0;
-  func_0012F7A0(&va, &m1);
-  func_0012F7A0(&vb, &m2);
-  va.y -= p4;
-  y2 = func_00131210(va.y - vb.y);
-  func_0012E6D0(&d, &vb, &va);
-  dist = func_0012E940(&d);
-  func_0012ECA0(&d, 1.0f / dist);
-  dot = func_0012E8C0(m1.m[2], &d);
+  range_xz = range[0];
+  range_y = range[1];
+  near_range = range[2];
+  facing_range = lim_param;
+  if (lim_param == 0.0f)
+    facing_range = near_range + near_range;
+  result = 0;
+  func_00110060(self->node, &self_mtx);
+  func_00110060(((Actor *)D_00307DF8)->node, &player_mtx);
+  self_pos.x = self->pos.x;
+  self_pos.y = self->pos.y;
+  self_pos.z = self->pos.z;
+  player_pos.x = ((Actor *)D_00307DF8)->pos.x;
+  player_pos.y = ((Actor *)D_00307DF8)->pos.y;
+  player_pos.z = ((Actor *)D_00307DF8)->pos.z;
+  self_pos.y = 0;
+  player_pos.y = 0;
+  func_0012F7A0(&self_pos, &self_mtx);
+  func_0012F7A0(&player_pos, &player_mtx);
+  self_pos.y -= eye_offset;
+  vert_gap = func_00131210(self_pos.y - player_pos.y);
+  func_0012E6D0(&to_player, &player_pos, &self_pos);
+  dist = func_0012E940(&to_player);
+  func_0012ECA0(&to_player, 1.0f / dist);
+  dot = func_0012E8C0(self_mtx.m[2], &to_player);
   if (*((Actor *)D_00307DF8)->state == 5 && (flags & 1))
-    y2 = 0;
-  if ((flags & 2) && va.y > vb.y)
-    y2 = 0;
-  if ((flags & 4) && va.y < vb.y)
-    y2 = 0;
-  va.y = 0;
-  vb.y = 0;
-  func_0012E6D0(&d, &vb, &va);
-  if (y2 < self->radius || func_00131610(y2, func_0012E940(&d)) <= 0.174533f)
-    r = 0x20;
+    vert_gap = 0;
+  if ((flags & 2) && self_pos.y > player_pos.y)
+    vert_gap = 0;
+  if ((flags & 4) && self_pos.y < player_pos.y)
+    vert_gap = 0;
+  self_pos.y = 0;
+  player_pos.y = 0;
+  func_0012E6D0(&to_player, &player_pos, &self_pos);
+  if (vert_gap < self->radius || func_00131610(vert_gap, func_0012E940(&to_player)) <= 0.174533f)
+    result = 0x20;
   if ((flags & 8) || !func_00011D20(D_00307DF8)) {
-    if (r & 0x20) {
+    if (result & 0x20) {
       if ((flags & 0x20) || dot > 0.707f) {
-        if (dist < z3)
-          r |= 4;
-        if (dist < ex && z3 * 6.0f < dist)
-          r |= 0x40;
+        if (dist < near_range)
+          result |= 4;
+        if (dist < range_xz && near_range * 6.0f < dist)
+          result |= 0x40;
         if (dot > 0.707f)
-          r |= 0x10;
+          result |= 0x10;
       }
-      if (dot > 0.924f && dist < lim)
-        r |= 8;
-      if (((flags & 0x10) || dot >= 0.0f) && dist < ex)
-        r |= 1;
+      if (dot > 0.924f && dist < facing_range)
+        result |= 8;
+      if (((flags & 0x10) || dot >= 0.0f) && dist < range_xz)
+        result |= 1;
     }
-    if (dist < ey && (D_00307CF8 || (flags & 0x40)))
-      r |= 2;
+    if (dist < range_y && (D_00307CF8 || (flags & 0x40)))
+      result |= 2;
   }
   if (out)
     *out = dist;
-  return r;
+  return result;
 }
 float __cdecl _func_00047C90(int a, float f, int *out)
 {
