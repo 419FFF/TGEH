@@ -242,7 +242,10 @@ void func_000E6C30(void)
 
 void func_000E6CD0(void) { extern int * volatile D_00307DF8; extern int D_00313B34, D_00307D08; extern float float_0_0; int func_00110060(int,void*); int func_0012FE20(void*,int,int,int); int func_001105E0(int,void*,int); __declspec(align(16)) char buf[64]; func_00110060(D_00307DF8[0x2c/4],buf); if(*(float*)(*(int*)(D_00307D08+0x10)+D_00313B34*0x18)>float_0_0)func_0012FE20(buf,0,0,0); if(*(float*)(*(int*)(D_00307D08+0x10)+D_00313B34*0x18)<float_0_0)func_0012FE20(buf,0,0x40490fdb,0); func_001105E0(D_00307DF8[0x2c/4],buf,0); }
 
-float func_000E6D80(float param_1)
+// Per-frame update of the camera's stage tracking: records which of the 19 object
+// slots the player is in, advances the stage timers, and returns value clamped to
+// the current stage's range.
+float func_000E6D80(float value)
 {
   extern int D_003080FC, D_003227F0, D_001E583C, D_003234B8, D_003234B4, D_003234B0;
   extern int D_00322490, D_003227EC, D_00322808;
@@ -282,7 +285,7 @@ float func_000E6D80(float param_1)
       D_003234B8 = 3;
     D_003234B4 = D_001E57DC[D_003234B8];
     D_003227C8 = 1;
-    D_00322824 = param_1;
+    D_00322824 = value;
     D_00322490 = 0;
     if (D_003234B8 == 1)
       *(float *)(D_003227F0 + 0xb7c) = 1000.0f;
@@ -294,11 +297,11 @@ float func_000E6D80(float param_1)
   }
   lo = *(float *)(D_003234B0 * 0x74 + D_003227F0 + 0x2fc) - D_001E5790[D_003234B0];
   hi = *(float *)(D_003234B4 * 0x74 + D_003227F0 + 0x2fc) + D_001E5740[D_003234B4];
-  if (param_1 > D_00322824)
-    D_00322824 = param_1;
+  if (value > D_00322824)
+    D_00322824 = value;
   if (D_003227C8)
     lo = D_00322824;
-  if (param_1 < lo)
-    param_1 = lo;
-  return param_1 > hi ? hi : param_1;
+  if (value < lo)
+    value = lo;
+  return value > hi ? hi : value;
 }
