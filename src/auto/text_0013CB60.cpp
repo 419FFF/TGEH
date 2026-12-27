@@ -343,7 +343,7 @@ static __declspec(noinline) void func_0013D500(unsigned int *order, unsigned sho
   memcpy(tris, sorted, size);
   heap_free(sorted);
 }
-static __declspec(noinline) void func_0013D590(int self, unsigned char *buf)
+static __declspec(noinline) void remap_mesh_bones(int self, unsigned char *buf)
 {
     struct BoneGroup { int faceCount; unsigned int boneCount; unsigned char bones[48]; };
     struct Mesh { char unk0[0x24]; BoneGroup *groups; char unk28[0x20]; unsigned short verts; } *mesh = (Mesh *)self;
@@ -503,7 +503,7 @@ void func_0013D7B0(int param_1, int param_2)
       func_0013D750((int) mesh, boneIdx);
       break;
     case 2:
-      func_0013D590((int) mesh, (unsigned char *) boneIdx);
+      remap_mesh_bones((int) mesh, (unsigned char *) boneIdx);
       break;
   }
   heap_free(skin->weights);
