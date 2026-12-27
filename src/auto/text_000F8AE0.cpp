@@ -50,7 +50,11 @@ void func_000F8AE0(int param_1)
   return;
 }
 
-void Camera_UpdateRooms(char force, char keep)
+// Runs each frame. When the camera moves into another room (or `force_update` is set),
+// makes that room the current one, marks the rooms next to it, and refreshes the
+// room objects: the ones the camera is not in are updated, and the visible ones are
+// sorted by draw order and updated.
+void Camera_UpdateRooms(char force_update, char keep_current)
 {
   extern int D_00324AFC, D_00313B54, D_00308158;
   extern unsigned int D_00324AF8;
@@ -69,21 +73,21 @@ void Camera_UpdateRooms(char force, char keep)
   int func_000F8AE0(...);
   int func_0009D640(...);
   int func_0009D780(...);
-  int list[100];
-  int cur;
-  int prev;
-  unsigned int i, j, k, n;
-  int e;
+  int sorted[100];
+  int camera;
+  int prev_camera;
+  unsigned int i, j, k, count;
+  int room;
   char a, b;
 
-  cur = GetCurrentCamera();
-  prev = 0;
-  if (D_00324AFC != 0) prev = *(int *)(D_00324AFC + 0xe0);
-  if (cur != prev || force) {
+  camera = GetCurrentCamera();
+  prev_camera = 0;
+  if (D_00324AFC != 0) prev_camera = *(int *)(D_00324AFC + 0xe0);
+  if (camera != prev_camera || force_update) {
     for (i = 0; i < D_00324AF8; i++) {
-      if (*(int *)(D_00324968[i] + 0xe0) == cur) break;
+      if (*(int *)(D_00324968[i] + 0xe0) == camera) break;
     }
-    if (!keep && i < D_00324AF8) {
+    if (!keep_current && i < D_00324AF8) {
       for (j = 0; j < D_00324AF8; j++) *(char *)(D_00324968[j] + 0x285) = 0;
       *(char *)(D_00324968[i] + 0x285) = 1;
       for (j = 0; j < *(unsigned int *)(D_00324968[i] + 0xe4); j++) {
@@ -93,10 +97,10 @@ void Camera_UpdateRooms(char force, char keep)
     }
     if (i < D_00324AF8) D_00324AFC = D_00324968[i];
     else D_00324AFC = D_00324968[0];
-    if (D_00313B54 == 4 && prev != 0) {
-      if (func_0013F2E9(*(int *)(cur + 0x38), &D_001DD108) == 0) {
+    if (D_00313B54 == 4 && prev_camera != 0) {
+      if (func_0013F2E9(*(int *)(camera + 0x38), &D_001DD108) == 0) {
         func_000F9C00(D_00308158, &D_001DD0F0);
-      } else if (func_0013F2E9(*(int *)(prev + 0x38), &D_001DD108) == 0) {
+      } else if (func_0013F2E9(*(int *)(prev_camera + 0x38), &D_001DD108) == 0) {
         func_000F9C00(D_00308158, &D_001DD0D8);
       }
     }
@@ -112,31 +116,31 @@ void Camera_UpdateRooms(char force, char keep)
   a = func_0011BE30();
   b = func_0010F8A0();
   if (a == 0 && b == 0) {
-    n = 0;
+    count = 0;
     for (j = 0; j < D_00324AF8; j++) {
-      e = D_00324968[j];
-      if (*(char *)(e + 0x285) != 0 && *(char *)(e + 0x284) == 0) {
-        for (k = 0; k < n; k++) {
-          if (*(unsigned int *)(e + 0x288) < *(unsigned int *)(list[k] + 0x288)) {
-            for (i = n; i > k; i--) list[i] = list[i - 1];
+      room = D_00324968[j];
+      if (*(char *)(room + 0x285) != 0 && *(char *)(room + 0x284) == 0) {
+        for (k = 0; k < count; k++) {
+          if (*(unsigned int *)(room + 0x288) < *(unsigned int *)(sorted[k] + 0x288)) {
+            for (i = count; i > k; i--) sorted[i] = sorted[i - 1];
             break;
           }
         }
-        list[k] = e;
-        n++;
+        sorted[k] = room;
+        count++;
       }
     }
-    for (j = 0; j < n; j++) func_000F8870(list[j]);
+    for (j = 0; j < count; j++) func_000F8870(sorted[j]);
   }
   for (i = 0; i < D_00324AF8; i++) {
-    e = D_00324968[i];
-    if (*(char *)(e + 0x284) != 0) {
-      if (*(char *)(e + 0x28c) == 0) func_000F8A10(e);
-      e = D_00324968[i];
-      if (*(char *)(e + 0x28c) != 0 && *(char *)(e + 0x28d) == 0) func_000F8AE0(e);
+    room = D_00324968[i];
+    if (*(char *)(room + 0x284) != 0) {
+      if (*(char *)(room + 0x28c) == 0) func_000F8A10(room);
+      room = D_00324968[i];
+      if (*(char *)(room + 0x28c) != 0 && *(char *)(room + 0x28d) == 0) func_000F8AE0(room);
     }
   }
-  if (D_00324AFC != 0 && !keep) {
+  if (D_00324AFC != 0 && !keep_current) {
     if (*(char *)(D_00324AFC + 0x308) != 0) {
       if (*(unsigned short *)(D_00324884 + 0x10) & 8) {
         if (!(*(unsigned short *)(D_00324884 + 0x10) & 0x40)) func_0009D780(D_00324884);
