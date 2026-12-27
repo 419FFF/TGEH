@@ -3,7 +3,10 @@
 #include "ghidra.h"
 #include "string.h"
 
-void func_00011E30(int param_1, int *param_2, int *param_3)
+// Builds the 4x3 transform for a node from its Euler angles (angles[0] = distance, [1] = pitch,
+// [2] = yaw) and the parent transform `parent`. Writes the three basis vectors (right, up, back)
+// into the matrix's rows and the rotated position into its translation row.
+void func_00011E30(int parent, int *matrix, int *angles_in)
 {
   int func_0012F120(...);
   float Sin(float);
@@ -17,41 +20,41 @@ void func_00011E30(int param_1, int *param_2, int *param_3)
     __forceinline void Set(float a, float b, float c) { x = a; y = b; z = c; }
   };
   struct Vec4 { float x, y, z, w; };
-  float *angles = (float *)param_3;
-  Vec3 e, c, d;
-  Vec4 a, b, t;
+  float *angles = (float *)angles_in;
+  Vec3 right, up, back;
+  Vec4 forward, pos, scaled;
 
-  func_0012F120(param_2);
-  a.x = Sin(angles[1]) * Cos(angles[2]);
-  a.y = Cos(angles[1]);
-  a.z = Sin(angles[1]) * Sin(angles[2]);
-  vec3_scale(&t, &a, angles[0]);
-  func_0012F730(&b, &t, param_1);
-  param_2[0xc] = *(int *)&b.x;
-  param_2[0xd] = *(int *)&b.y;
-  param_2[0xe] = *(int *)&b.z;
-  c.Set(-Cos(angles[1]) * Cos(angles[2]),
-        Sin(angles[1]),
-        -Cos(angles[1]) * Sin(angles[2]));
-  func_0012EA60(&c);
-  vec3_scale(&d, &a, -1.0f);
-  vec3_rotate(&d, param_1);
-  func_0012EA60(&d);
-  e.Set(-(Sin(angles[1]) * Sin(angles[2])),
-        0.0f,
-        Sin(angles[1]) * Cos(angles[2]));
-  func_0012EA60(&e);
-  vec3_rotate(&e, param_1);
-  vec3_rotate(&c, param_1);
-  param_2[0] = *(int *)&e.x;
-  param_2[1] = *(int *)&e.y;
-  param_2[2] = *(int *)&e.z;
-  param_2[4] = *(int *)&c.x;
-  param_2[5] = *(int *)&c.y;
-  param_2[6] = *(int *)&c.z;
-  param_2[8] = *(int *)&d.x;
-  param_2[9] = *(int *)&d.y;
-  param_2[10] = *(int *)&d.z;
+  func_0012F120(matrix);
+  forward.x = Sin(angles[1]) * Cos(angles[2]);
+  forward.y = Cos(angles[1]);
+  forward.z = Sin(angles[1]) * Sin(angles[2]);
+  vec3_scale(&scaled, &forward, angles[0]);
+  func_0012F730(&pos, &scaled, parent);
+  matrix[0xc] = *(int *)&pos.x;
+  matrix[0xd] = *(int *)&pos.y;
+  matrix[0xe] = *(int *)&pos.z;
+  up.Set(-Cos(angles[1]) * Cos(angles[2]),
+         Sin(angles[1]),
+         -Cos(angles[1]) * Sin(angles[2]));
+  func_0012EA60(&up);
+  vec3_scale(&back, &forward, -1.0f);
+  vec3_rotate(&back, parent);
+  func_0012EA60(&back);
+  right.Set(-(Sin(angles[1]) * Sin(angles[2])),
+            0.0f,
+            Sin(angles[1]) * Cos(angles[2]));
+  func_0012EA60(&right);
+  vec3_rotate(&right, parent);
+  vec3_rotate(&up, parent);
+  matrix[0] = *(int *)&right.x;
+  matrix[1] = *(int *)&right.y;
+  matrix[2] = *(int *)&right.z;
+  matrix[4] = *(int *)&up.x;
+  matrix[5] = *(int *)&up.y;
+  matrix[6] = *(int *)&up.z;
+  matrix[8] = *(int *)&back.x;
+  matrix[9] = *(int *)&back.y;
+  matrix[10] = *(int *)&back.z;
 }
 
 void func_00012040(int param_1, undefined4 param_2)
