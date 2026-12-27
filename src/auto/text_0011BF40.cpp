@@ -9,7 +9,10 @@ struct MeshDst { unsigned count; int pos[3]; int pad; int* verts; };
 #include "string.h"
 
 #pragma optimize("a", on)
-int func_0011BF40(char *param_1, int param_2)
+// Finds the cached resource named name in its hash bucket, or creates and loads its
+// entry when it isn't cached yet (a new entry is loaded at once, or queued when the
+// cache is full), then returns it.
+int func_0011BF40(char *name, int arg)
 {
     extern int D_003278A8, D_003268D8;
     extern undefined4 *D_003278A4, *D_003278A0;
@@ -45,9 +48,9 @@ int func_0011BF40(char *param_1, int param_2)
 #define F16(p, o) (*(unsigned short *)((p) + (o)))
 #define F32(p, o) (*(int *)((p) + (o)))
 
-    iVar2 = func_0011B690(param_1);
+    iVar2 = func_0011B690(name);
     func_0013AF50(D_003278A8);
-    iVar3 = (char *)func_0011B700(iVar2, param_1);
+    iVar3 = (char *)func_0011B700(iVar2, name);
     if (iVar3 != 0) {
         if (F8(iVar3, 0x18) == 0 && (unsigned int)iVar3 == D_00326900[0]) {
             F8(iVar3, 0x18) = 1;
@@ -55,20 +58,20 @@ int func_0011BF40(char *param_1, int param_2)
         F16(iVar3, 0x28) = F16(iVar3, 0x28) + 1;
         if (F8(iVar3, 0x18) == 3) {
             F16(iVar3, 0x2c) = F16(iVar3, 0x2c) + 1;
-            func_0011BCA0(iVar3, param_2);
+            func_0011BCA0(iVar3, arg);
         }
     } else {
         func_0013AF70(D_003278A8);
         pcVar4 = func_0013B1E0();
-        l1 = strlen(param_1);
+        l1 = strlen(name);
         l2 = strlen(pcVar4);
         iVar3 = (char *)func_00116A90(l2 + l1 + 0x3a, 1, 1);
         F16(iVar3, 0x2a) = 0;
         F16(iVar3, 0x2c) = 0;
         F16(iVar3, 0x28) = 1;
         F32(iVar3, 0x1c) = (int)(iVar3 + 0x38);
-        F32(iVar3, 0x20) = F32(iVar3, 0x1c) + strlen(param_1) + 1;
-        strcpy(*(char **)(iVar3+0x1c), param_1);
+        F32(iVar3, 0x20) = F32(iVar3, 0x1c) + strlen(name) + 1;
+        strcpy(*(char **)(iVar3+0x1c), name);
         strcpy(*(char **)(iVar3+0x20), pcVar4);
         unsigned char flag = 0u < *(unsigned int *)(pcVar4 + 0x80) ? 255u : 0u;
         *(volatile unsigned char *)(iVar3 + 0x1a) = flag;
@@ -79,7 +82,7 @@ int func_0011BF40(char *param_1, int param_2)
             F32(iVar3, 0x30) = 0;
         }
         iVar7 = func_0013B050();
-        if (iVar7 == D_003268D8 || (char)param_2 == 0) {
+        if (iVar7 == D_003268D8 || (char)arg == 0) {
             uVar9 = func_0011B760(iVar2, iVar3);
             F32(iVar3, 0x24) = uVar9;
             F8(iVar3, 0x18) = 2;
@@ -106,7 +109,7 @@ int func_0011BF40(char *param_1, int param_2)
             func_0013B280(event, 1);
             F8(iVar3, 0x18) = 1;
         }
-        uVar10 = elf_hash(param_1);
+        uVar10 = elf_hash(name);
         list_push_front(iVar2 + 0x1c + ((uVar10 >> 8) + (uVar10 >> 0x10) + uVar10 + (uVar10 >> 0x18) & 0xff) * 0xc, iVar3, iVar3);
     }
     func_0013AF70(D_003278A8);
