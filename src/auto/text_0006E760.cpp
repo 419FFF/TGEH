@@ -201,51 +201,53 @@ void func_0006EC40(void)
     }
 }
 
-void func_0006ED30(unsigned int param_1, float *param_2, float *param_3, int param_4, int *param_5, int *param_6)
+// Draws one textured quad around a centre point, rotated by the angle table entry for angle_index, as two triangles of
+// six vertices. Corners are offset by the global inset on the two bits of angle_index.
+void func_0006ED30(unsigned int angle_index, float *rect_min, float *rect_max, int texture_state, int *u_index, int *v_index)
 {
   extern float D_002FA050, D_001E3CD4, D_001D28E0, D_002FA028[];
   extern float g_vertex_x, g_vertex_y, g_vertex_z;
   int flush_vertex(...);
   int func_00137A60(...);
   int func_00137A90(...);
-  float p[4][2];
-  float cx, cy, k;
-  float dx = (param_3[0] - param_2[0]) * 0.5f;
-  float dy = (param_3[1] - param_2[1]) * 0.5f;
-  cx = dx + param_2[0];
-  k = D_001E3CD4 * dy;
-  k *= D_001D28E0;
-  cy = k * D_002FA028[(param_1 * 3) & 7] + (dy + param_2[1]);
-  cx += (!(param_1 & 1) ? 0.0f : 1.0f) * D_002FA050;
-  cy += (!(param_1 & 2) ? 0.0f : 1.0f) * D_002FA050;
-  p[0][0] = cx - dx; p[0][1] = cy - dy;
-  p[1][0] = cx - dx; p[1][1] = cy + dy;
-  p[2][0] = cx + dx; p[2][1] = cy + dy;
-  p[3][0] = cx + dx; p[3][1] = cy - dy;
+  float corners[4][2];
+  float cx, cy, rot;
+  float half_w = (rect_max[0] - rect_min[0]) * 0.5f;
+  float half_h = (rect_max[1] - rect_min[1]) * 0.5f;
+  cx = half_w + rect_min[0];
+  rot = D_001E3CD4 * half_h;
+  rot *= D_001D28E0;
+  cy = rot * D_002FA028[(angle_index * 3) & 7] + (half_h + rect_min[1]);
+  cx += (!(angle_index & 1) ? 0.0f : 1.0f) * D_002FA050;
+  cy += (!(angle_index & 2) ? 0.0f : 1.0f) * D_002FA050;
+  corners[0][0] = cx - half_w; corners[0][1] = cy - half_h;
+  corners[1][0] = cx - half_w; corners[1][1] = cy + half_h;
+  corners[2][0] = cx + half_w; corners[2][1] = cy + half_h;
+  corners[3][0] = cx + half_w; corners[3][1] = cy - half_h;
   flush_vertex();
-  g_vertex_x = p[0][0]; g_vertex_y = p[0][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[0], param_6[0]);
+  g_vertex_x = corners[0][0]; g_vertex_y = corners[0][1]; g_vertex_z = 0.0f;
+  func_00137A60(texture_state);
+  func_00137A90(u_index[0], v_index[0]);
   flush_vertex();
-  g_vertex_x = p[1][0]; g_vertex_y = p[1][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[0], param_6[1]);
+  g_vertex_x = corners[1][0]; g_vertex_y = corners[1][1]; g_vertex_z = 0.0f;
+  func_00137A60(texture_state);
+  func_00137A90(u_index[0], v_index[1]);
   flush_vertex();
-  g_vertex_x = p[2][0]; g_vertex_y = p[2][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[1], param_6[1]);
+  g_vertex_x = corners[2][0]; g_vertex_y = corners[2][1]; g_vertex_z = 0.0f;
+  func_00137A60(texture_state);
+  func_00137A90(u_index[1], v_index[1]);
   flush_vertex();
-  g_vertex_x = p[2][0]; g_vertex_y = p[2][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[1], param_6[1]);
+  g_vertex_x = corners[2][0]; g_vertex_y = corners[2][1]; g_vertex_z = 0.0f;
+  func_00137A60(texture_state);
+  func_00137A90(u_index[1], v_index[1]);
   flush_vertex();
-  g_vertex_x = p[3][0]; g_vertex_y = p[3][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[1], param_6[0]);
+  g_vertex_x = corners[3][0]; g_vertex_y = corners[3][1]; g_vertex_z = 0.0f;
+  func_00137A60(texture_state);
+  func_00137A90(u_index[1], v_index[0]);
   flush_vertex();
-  g_vertex_x = p[0][0]; g_vertex_y = p[0][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[0], param_6[0]);
+  g_vertex_x = corners[0][0]; g_vertex_y = corners[0][1]; g_vertex_z = 0.0f;
+  func_00137A60(texture_state);
+  func_00137A90(u_index[0], v_index[0]);
 }
 
 // Draws a quad around the segment from `start` to `end`, 30% wider than the segment and
