@@ -299,64 +299,67 @@ extern void __cdecl vec3_scale(void *, void *, int);
 extern int * __cdecl object_get_property(int, void *, int);
 #pragma optimize("y", on)
 extern void __cdecl _func_0012FE20(void *, int, float, int);
-void __cdecl _func_000BEE40(char param_1, float param_2)
+/* Fires one shot from the first free slot (index 15..59) of the owner's shot list: aims it
+   from the owner's gun position at the player, sets its velocity and damage (1 on the
+   higher levels), and marks it live (state 13). `slot` picks the spread angle, `base_yaw` offsets it. */
+void __cdecl _func_000BEE40(char slot, float base_yaw)
 {
-  __declspec(align(16)) ShotMatrix m;
-  __declspec(align(16)) ShotMatrix playerMatrix;
-  __declspec(align(16)) ShotMatrix rot;
-  ShotVec4 a;
-  BeamVec b;
+  __declspec(align(16)) ShotMatrix aim;
+  __declspec(align(16)) ShotMatrix player_matrix;
+  __declspec(align(16)) ShotMatrix spread;
+  ShotVec4 origin;
+  BeamVec beam;
   ShotVec dir;
   ShotList **owner = &((ShotOwner *)D_00314D90)->list;
   ShotList *list = *owner;
   int i;
   for (i = 15; i < 60; i++) {
     if (list->objs[i]->shot.state == 0) {
-      ShotState *s = &list->objs[i]->shot;
-      if (s != 0) {
-        float c = param_1;
-        float ang = (c * 6.0f - 45.0f) * 0.0174532942f + param_2;
+      ShotState *shot = &list->objs[i]->shot;
+      if (shot != 0) {
+        float c = slot;
+        float ang = (c * 6.0f - 45.0f) * 0.0174532942f + base_yaw;
         _func_0009D280((int)list->objs[i]);
-        _func_00110060(((ShotOwner *)D_00314D90)->node, &m);
-        a.x = ((ShotOwner *)D_00314D90)->pos.x;
-        a.y = ((ShotOwner *)D_00314D90)->pos.y;
-        a.z = ((ShotOwner *)D_00314D90)->pos.z;
-        a.z += ((ShotOwner *)D_00314D90)->radius * 2.0f;
-        _func_0012F7A0(&a, &m);
-        b = *(BeamVec *)&list->objs[i]->pos;
-        m.pos.x = a.x;
-        m.pos.y = a.y;
-        m.pos.z = a.z;
-        vec3_rotate(&b, &m);
-        _func_0012E650(&m.pos, &b);
+        _func_00110060(((ShotOwner *)D_00314D90)->node, &aim);
+        origin.x = ((ShotOwner *)D_00314D90)->pos.x;
+        origin.y = ((ShotOwner *)D_00314D90)->pos.y;
+        origin.z = ((ShotOwner *)D_00314D90)->pos.z;
+        origin.z += ((ShotOwner *)D_00314D90)->radius * 2.0f;
+        _func_0012F7A0(&origin, &aim);
+        beam = *(BeamVec *)&list->objs[i]->pos;
+        aim.pos.x = origin.x;
+        aim.pos.y = origin.y;
+        aim.pos.z = origin.z;
+        vec3_rotate(&beam, &aim);
+        _func_0012E650(&aim.pos, &beam);
         _ReadWriteBarrier();_ReadWriteBarrier();_ReadWriteBarrier();_ReadWriteBarrier();
-        _func_00110060(((ShotOwner *)g_player)->node, &playerMatrix);
-        m.pos.y -= 30.0f;
-        playerMatrix.pos.y = m.pos.y;
-        vec3_sub(&dir, &playerMatrix.pos, &m.pos);
+        _func_00110060(((ShotOwner *)g_player)->node, &player_matrix);
+        aim.pos.y -= 30.0f;
+        player_matrix.pos.y = aim.pos.y;
+        vec3_sub(&dir, &player_matrix.pos, &aim.pos);
         float zero = 0.0f;
         if (dir.z != zero)
-          _func_0012FE20(&m, zero, _func_00131610(dir.x, dir.z) + ang, zero);
+          _func_0012FE20(&aim, zero, _func_00131610(dir.x, dir.z) + ang, zero);
         else
-          _func_0012FE20(&m, zero, ang, zero);
-        _func_001105E0(list->objs[i]->node, &m, 0);
+          _func_0012FE20(&aim, zero, ang, zero);
+        _func_001105E0(list->objs[i]->node, &aim, 0);
         _func_00110000(list->objs[i]->node);
         if (vec3_length(&dir) > 50.0f)
           vec3_length(&dir);
-        _func_0012F0F0(&rot);
-        _func_0012FE20(&rot, 0.0f, ang, 0.0f);
-        vec3_rotate(&dir, &rot);
+        _func_0012F0F0(&spread);
+        _func_0012FE20(&spread, 0.0f, ang, 0.0f);
+        vec3_rotate(&dir, &spread);
         _func_0012EA60(&dir);
-        vec3_scale(&s->velocity, &dir, (*owner)->speeds[(*owner)->speed]);
-        s->y = m.pos.y;
-        s->state = 13;
-        s->time = c * 0.41887903f;
+        vec3_scale(&shot->velocity, &dir, (*owner)->speeds[(*owner)->speed]);
+        shot->y = aim.pos.y;
+        shot->state = 13;
+        shot->time = c * 0.41887903f;
         float *damage = (float *)object_get_property((int)list->objs[i], D_001D97A4, 0);
         if (list->level >= 3)
           *damage = 1.0f;
         else
           *damage = 0.0f;
-        s->index = param_1;
+        shot->index = slot;
       }
       return;
     }
