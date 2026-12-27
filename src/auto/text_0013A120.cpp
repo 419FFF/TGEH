@@ -47,6 +47,8 @@ static __declspec(noinline) void _func_0013A120(S960 *s, float p)
   }
 }
 
+// Starts a sound object playing: takes a DirectSound buffer (or a voice from the
+// hardware pool in 3D mode), sets its volume, pan and loop range, then plays it.
 void func_0013A1B0(SndObj *obj, int mode)
 {
   extern int D_00334C98, D_001E8878, D_00332B88[], D_00332B84, D_00334CA4, D_00332B18;
@@ -70,50 +72,51 @@ void func_0013A1B0(SndObj *obj, int mode)
   void __stdcall func_001AF9B9(int, int, int);
   void __stdcall func_001AF97D(int, int, int, int);
   struct Voice {
+    // Takes the next free hardware voice from the pool, or 0 when all 64 are in use.
     static __forceinline int get(void *fmt) {
       extern int D_00332B88[];
       extern unsigned int D_00334CA0;
       int __stdcall func_001B0A8E(int, void *);
       if (D_00334CA0 >= 0x40)
         return 0;
-      int h = D_00332B88[D_00334CA0++];
-      func_001B0A8E(h, fmt);
-      return h;
+      int voice = D_00332B88[D_00334CA0++];
+      func_001B0A8E(voice, fmt);
+      return voice;
     }
   };
-  DsDesc desc;
-  Wfx adp;
-  Wfx wfx;
+  DsDesc dsDesc;
+  Wfx adpcmFormat;
+  Wfx pcmFormat;
 
   if (!obj->b1d) {
     func_0013AF50(D_00334C98);
-    memset(&desc, 0, sizeof(desc));
-    desc.size = sizeof(desc);
+    memset(&dsDesc, 0, sizeof(dsDesc));
+    dsDesc.size = sizeof(dsDesc);
     if (D_001E8878 == 8)
-      desc.flags = obj->b1c ? 0x10 : 0;
+      dsDesc.flags = obj->b1c ? 0x10 : 0;
     else
-      desc.flags = 0;
-    desc.bytes = 0;
+      dsDesc.flags = 0;
+    dsDesc.bytes = 0;
     if (obj->f20->adpcm) {
-      memset(&adp, 0, 0x12);
-      func_001AEBB6(1, obj->f20->samples, &adp);
-      desc.wfx = &adp;
+      memset(&adpcmFormat, 0, 0x12);
+      func_001AEBB6(1, obj->f20->samples, &adpcmFormat);
+      dsDesc.wfx = &adpcmFormat;
     } else {
-      memset(&wfx, 0, 0x12);
-      wfx.tag = 1;
-      wfx.ch = 1;
-      wfx.rate = obj->f20->samples;
-      wfx.bits = 0x10;
-      wfx.align = 2;
-      wfx.avg = wfx.rate * 2;
-      desc.wfx = &wfx;
+      memset(&pcmFormat, 0, 0x12);
+      pcmFormat.tag = 1;
+      pcmFormat.ch = 1;
+      pcmFormat.rate = obj->f20->samples;
+      pcmFormat.bits = 0x10;
+      pcmFormat.align = 2;
+      pcmFormat.avg = pcmFormat.rate * 2;
+      dsDesc.wfx = &pcmFormat;
     }
     if (obj->b1c && D_001E8878 == 8) {
-      obj->f88 = Voice::get(desc.wfx);
+      obj->f88 = Voice::get(dsDesc.wfx);
       if (!obj->f88)
         return;
     } else {
-      if (func_001B12C7(D_00332B84, &desc, &obj->f88, 0) != 0)
+      if (func_001B12C7(D_00332B84, &dsDesc, &obj->f88, 0) != 0)
         return;
       D_00334CA4++;
     }
@@ -122,14 +125,14 @@ void func_0013A1B0(SndObj *obj, int mode)
     func_001AF961(obj->f88, -10000);
     if (D_001E8878 == 8) {
       if (obj->b1c) {
-        float v;
+        float vol;
         func_001B0430(obj->f88, D_00332B18, 1);
-        v = obj->f58;
-        if (v >= obj->f5c)
-          v = obj->f5c;
-        if (v < D_001D314C)
-          v = 0.01f;
-        func_001B03A2(obj->f88, v, 1);
+        vol = obj->f58;
+        if (vol >= obj->f5c)
+          vol = obj->f5c;
+        if (vol < D_001D314C)
+          vol = 0.01f;
+        func_001B03A2(obj->f88, vol, 1);
         func_001B037E(obj->f88, obj->f5c, 1);
         func_001B0478(obj->f88, D_001DF7E8, 1, 1);
         func_001B0454(obj->f88, 10.0f, 0);
