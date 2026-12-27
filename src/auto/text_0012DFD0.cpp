@@ -1085,6 +1085,8 @@ extern float D_001D27B0;
 extern double D_001DF1B0;
 void func_00011CB0(float *dst, void *src);
 #pragma intrinsic(fabs)
+// Inverts the 4x4 float matrix at src (row-major) with Gauss-Jordan elimination and partial
+// pivoting, writing the 16 floats to out. Returns false when the matrix is singular.
 bool mat4_invert(float *out, void *src)
 {
   __declspec(align(16)) float m[4][4];
