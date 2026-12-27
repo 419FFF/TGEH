@@ -143,52 +143,56 @@ void __cdecl _func_000475E0(int a, int b, int c, float d, int *e)
     _func_00130590(a);
 }
 
-unsigned char func_000476A0(PathWalker_000476A0 *p, float *pos, float *ang)
+/* Moves an object along a path table: each segment runs from one table point to the next at
+   the walker's rate. When a segment starts it aims along the current heading, hands the segment
+   to the path's sub-object and resets t; every frame it advances t, writes the new position and
+   angle, and sets p->out to the interpolated height. Returns 1 once the path is finished. */
+unsigned char func_000476A0(PathWalker_000476A0 *walker, float *position, float *angle)
 {
   extern float frame_time;
   void vec3_rotate_axis(float *, float *, float *, float);
   void func_00058890(void *, float *);
   void func_00058B80(void *, float, float *);
   float angle_from_xz(float, float);
-  float fwd[3], up[3], out[3];
-  struct Path { float x0, z0, x1, z1, speed, dx, dz, x, z; } rec;
-  int ix, prev;
-  float a, b;
-  if (*(int *)&p->t == 0xbf800000) {
-    if (p->idx == p->cnt + 1) {
-      p->idx = -1;
+  float fwd[3], up[3], dir[3];
+  struct Path { float x0, z0, x1, z1, speed, dx, dz, x, z; } seg;
+  int cur, prev;
+  float prev_y, cur_y;
+  if (*(int *)&walker->t == 0xbf800000) {
+    if (walker->idx == walker->cnt + 1) {
+      walker->idx = -1;
       return 1;
     }
-    if (p->idx == p->tbl->n) p->idx = 0;
+    if (walker->idx == walker->tbl->n) walker->idx = 0;
     up[0] = 0.0f; up[1] = 0.0f; up[2] = 1.0f;
     fwd[0] = 0.0f; fwd[1] = 1.0f; fwd[2] = 0.0f;
-    vec3_rotate_axis(out, up, fwd, *ang);
-    rec.x0 = pos[0];
-    rec.z0 = pos[2];
-    int i = p->idx;
-    PathTbl_000476A0 *tbl = p->tbl;
-    rec.x1 = tbl->pts[i][0];
-    rec.z1 = tbl->pts[i][2];
-    rec.dx = out[0];
-    rec.dz = out[2];
-    rec.speed = *(float *)&p->x58;
-    func_00058890(p->sub, &rec.x0);
-    p->t = 0.0f;
-    p->idx++;
+    vec3_rotate_axis(dir, up, fwd, *angle);
+    seg.x0 = position[0];
+    seg.z0 = position[2];
+    int i = walker->idx;
+    PathTbl_000476A0 *tbl = walker->tbl;
+    seg.x1 = tbl->pts[i][0];
+    seg.z1 = tbl->pts[i][2];
+    seg.dx = dir[0];
+    seg.dz = dir[2];
+    seg.speed = *(float *)&walker->x58;
+    func_00058890(walker->sub, &seg.x0);
+    walker->t = 0.0f;
+    walker->idx++;
   }
-  p->t += p->rate / p->f20 * frame_time;
-  func_00058B80(p->sub, p->t, &rec.x0);
-  pos[0] = rec.dz;
-  pos[2] = rec.x;
-  *ang = angle_from_xz(rec.z1, rec.speed);
-  if (p->t > 1.0f) p->t = -1.0f;
-  ix = p->idx;
-  prev = ix - 1;
-  if (ix == p->tbl->n) ix = 0;
-  a = p->tbl->pts[prev][1];
-  b = p->tbl->pts[ix][1];
-  if (!(p->t < 0.0f)) b = (b - a) * p->t + a;
-  p->out = b;
+  walker->t += walker->rate / walker->f20 * frame_time;
+  func_00058B80(walker->sub, walker->t, &seg.x0);
+  position[0] = seg.dz;
+  position[2] = seg.x;
+  *angle = angle_from_xz(seg.z1, seg.speed);
+  if (walker->t > 1.0f) walker->t = -1.0f;
+  cur = walker->idx;
+  prev = cur - 1;
+  if (cur == walker->tbl->n) cur = 0;
+  prev_y = walker->tbl->pts[prev][1];
+  cur_y = walker->tbl->pts[cur][1];
+  if (!(walker->t < 0.0f)) cur_y = (cur_y - prev_y) * walker->t + prev_y;
+  walker->out = cur_y;
   return 0;
 }
 
