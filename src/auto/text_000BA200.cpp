@@ -17,8 +17,8 @@ struct BA200_Ent {
 
 #pragma optimize("y", on)
 // Updates the sample record of one racer slot (0x1f0 bytes each) from the front matrix of the
-// object D_001D918C and the path spline. Slot 0 instead copies the path's current values into
-// the table; the other slots take the spline position, its angle and a blend weight.
+// object named by D_001D918C and the path spline. Slot 0 instead copies the path's current
+// values into the table; the other slots take the spline position, its angle and a blend weight.
 void func_000BA200(int slot)
 {
   extern unsigned char D_001D918C, D_00314B9C, D_00314374, D_00314B7C, D_003143A4, D_0031436C;
