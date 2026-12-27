@@ -562203,6 +562203,7 @@
   "func_00113F50": "anim_blend_skin_matrices",
   "func_00117C70": "weld_model_build",
   "func_00119250": "material_parse_keywords",
+  "func_0011B080": "ui_tree_init",
   "func_0011B4F0": "stricmp_ci",
   "func_0011B530": "strnicmp_ci",
   "func_0012E590": "vec3_add_to",

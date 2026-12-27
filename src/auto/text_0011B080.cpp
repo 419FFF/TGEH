@@ -6,7 +6,7 @@
 
 #pragma optimize("y", on)
 #pragma optimize("a", off)
-void func_0011B080(int capacity)
+void ui_tree_init(int capacity)
 {
     typedef void (*Callback)();
     extern int D_003268D0, D_003268B0, D_0032688C, D_003268AC, D_003268A8, D_003268BC;

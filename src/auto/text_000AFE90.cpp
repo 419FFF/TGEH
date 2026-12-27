@@ -377,7 +377,7 @@ int func_000B06B0()
 void func_000B0730(int param_1)
 {
   int func_0011FD80(...); int func_000688D0(...); int func_001103D0(...); int func_00116150(...);
-  int func_00122A70(...); int func_0011B080(...); int func_0011CD00(...); int func_00128E60(...);
+  int func_00122A70(...); int ui_tree_init(...); int func_0011CD00(...); int func_00128E60(...);
   int func_00122AD0(...); int func_00128590(...); int func_0011E990(...); int func_00115B10(...);
   int func_00125060(...); int func_00125B00(...); int func_0011F220(...); int func_00127AC0(...);
   int func_00122940(...); int func_00065F00(...); int func_000AFB80(...); int func_001271C0(...);
@@ -434,7 +434,7 @@ void func_000B0730(int param_1)
   func_001103D0();
   func_00116150();
   func_00122A70();
-  func_0011B080(new_var = 0);
+  ui_tree_init(new_var = 0);
   func_0011CD00();
   func_00128E60();
   func_00122AD0();
