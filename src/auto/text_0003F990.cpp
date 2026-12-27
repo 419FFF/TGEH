@@ -635,7 +635,10 @@ static __declspec(noinline) bool func_0002D4F0(WalkState *self)
     return false;
 }
 
-/* The function in text_0003F990.cpp: a static too. */
+/* Checks the walk/action input for the current object. When the press lands on
+ * a nearby target in range, it locks onto that target and sets the walk state;
+ * a press with the matching object also starts a carry, and a press with
+ * another flag sets the drop state. Returns true when it locked onto a target. */
 static __declspec(noinline) bool func_00040150(int gait, WalkState *self, char *object)
 {
     struct Entry { Entry *next; int unk4; char *object; };
