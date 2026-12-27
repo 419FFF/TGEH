@@ -61,6 +61,9 @@ static __forceinline char *FindSuffix(char *name)
       return &name[i + 1];
   return 0;
 }
+/* Attaches a sound to a user: finds the SoundDef already loaded for this
+   source's name and owner, or creates one from the source's properties
+   (wav files, volume/flag settings, per-channel values), then links the user to it. */
 void func_00101A10(SoundSource *source, SoundUser *user, SoundBank *bank)
 {
   extern SoundNode *D_00324BEC;
@@ -118,11 +121,11 @@ void func_00101A10(SoundSource *source, SoundUser *user, SoundBank *bank)
   user->sound->flag1 = 0;
   user->sound->flag8 = 0;
   user->sound->flag9 = 0;
-  char key[] = "wavfile1";
-  user->sound->wavFile = *(char **)func_0009C7A0(source, key, 0);
+  char wav_key[] = "wavfile1";
+  user->sound->wavFile = *(char **)func_0009C7A0(source, wav_key, 0);
   for (i = 0; i < 4; i++) {
-    key[7] = '2' + i;
-    user->sound->moreWavFiles[i] = *(char **)func_0009C7A0(source, key, 0);
+    wav_key[7] = '2' + i;
+    user->sound->moreWavFiles[i] = *(char **)func_0009C7A0(source, wav_key, 0);
   }
   user->sound->wavCount = 5;
   for (i = 4; i > 0; i--)
