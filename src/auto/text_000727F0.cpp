@@ -1442,7 +1442,9 @@ extern unsigned char * D_00313BAC;
 
 struct MenuEnt75 { int a; int b; void (__cdecl *cb)(int); };
 
-void func_00075620(char param_1)
+/* Draws the eight corner brackets of the screen frame when the frame is on, in a
+   colour that dims while the frame's flag changes, and stores the new on/off state. */
+void func_00075620(char visible)
 {
   extern char D_002FA5ED;
   extern int D_002FA544;
@@ -1450,7 +1452,7 @@ void func_00075620(char param_1)
   int func_00070380(...);
   float rect[4];
   float colour[4];
-  char next = *(volatile char *)&param_1;
+  char next = *(volatile char *)&visible;
 
   colour[0] = 1.0f;
   colour[1] = 1.0f;
