@@ -183,6 +183,10 @@ void func_00103960(int param_1, undefined4 param_2, undefined4 param_3)
 
 void sound_play(int *p) { extern char D_001E5EC9; extern void _func_001034C0(int*); if(D_001E5EC9 && p) { *(int*)((char*)p+0x80)=0; _func_001034C0(p); } }
 
+// Per-frame update of the sound emitters. The first list holds the emitters
+// that play while the listener is near (their volume follows the distance and
+// the emitter's state, and their voice starts or stops); the second holds the
+// moving emitters, whose volume, pitch and position are refreshed each frame.
 void func_001039C0(void)
 {
   struct Flags { unsigned short b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1, b8 : 1, b9 : 1; };
@@ -224,140 +228,140 @@ void func_001039C0(void)
   extern float D_00324D30, D_001D27B0, D_001D27B8, D_001D6C2C;
   extern char D_001E5EC9;
   int *node;
-  int o, d, t;
-  bool on;
-  float prod;
-  float diff[4];
+  int obj, data, target;
+  bool active;
+  float gain;
+  float offset[4];
 
   for (node = (int *)D_00324BF4; node != 0; node = (int *)*node) {
-    Flags *f;
-    o = node[2];
-    f = (Flags *)(o + 0xb6);
-    func_00102A80(o);
-    f->b2 = 0;
-    if (*(int *)(o + 0x7c) != 0) {
-      unsigned char off = ~*(unsigned char *)(*(int *)(*(int *)(o + 0x7c) + 0x2c) + 0x20);
+    Flags *flags;
+    obj = node[2];
+    flags = (Flags *)(obj + 0xb6);
+    func_00102A80(obj);
+    flags->b2 = 0;
+    if (*(int *)(obj + 0x7c) != 0) {
+      unsigned char off = ~*(unsigned char *)(*(int *)(*(int *)(obj + 0x7c) + 0x2c) + 0x20);
       if (off & 1)
-        f->b2 = 1;
+        flags->b2 = 1;
       else
-        f->b2 = 0;
+        flags->b2 = 0;
     }
     {
-      unsigned short state = *(unsigned short *)(o + 0xb6);
+      unsigned short state = *(unsigned short *)(obj + 0xb6);
       unsigned char paused = (unsigned char)(state >> 4) & 1;
       if (paused) continue;
       unsigned char busy = (unsigned char)(state >> 5) & 1;
       if (busy) continue;
     }
-    func_00102870(o);
-    f->b0 = 1;
-    int mp;
-    func_001100A0(D_00324BD4, &mp);
-    vec3_sub(diff, o + 0xe4, mp + 0x30);
-    if (vec3_length(diff) >= *(float *)(*(int *)(o + 0x78) + 0x38))
-      f->b0 = 0;
+    func_00102870(obj);
+    flags->b0 = 1;
+    int listener;
+    func_001100A0(D_00324BD4, &listener);
+    vec3_sub(offset, obj + 0xe4, listener + 0x30);
+    if (vec3_length(offset) >= *(float *)(*(int *)(obj + 0x78) + 0x38))
+      flags->b0 = 0;
     unsigned char ready, playing;
-    if (f->b0 && ((ready = (unsigned char)(*(unsigned short *)(o + 0xb6) >> 2) & 1, ready) ||
-                  (playing = (unsigned char)(*(unsigned short *)(o + 0xb6) >> 3) & 1, playing)))
-      on = true;
+    if (flags->b0 && ((ready = (unsigned char)(*(unsigned short *)(obj + 0xb6) >> 2) & 1, ready) ||
+                      (playing = (unsigned char)(*(unsigned short *)(obj + 0xb6) >> 3) & 1, playing)))
+      active = true;
     else
-      on = false;
-    if (*(int *)(o + 0xb8) == 0 && on) func_00102F50(o);
-    t = *(int *)(o + 0x7c);
-    if (t != D_00308158) {
-      if (t != D_00324BD8 && t != D_00324BC8)
-        *(int *)(o + 0x84) = func_000F8F40(*(int *)(t + 0x2c));
+      active = false;
+    if (*(int *)(obj + 0xb8) == 0 && active) func_00102F50(obj);
+    target = *(int *)(obj + 0x7c);
+    if (target != D_00308158) {
+      if (target != D_00324BD8 && target != D_00324BC8)
+        *(int *)(obj + 0x84) = func_000F8F40(*(int *)(target + 0x2c));
       else
-        *(int *)(o + 0x84) = D_00324D34;
+        *(int *)(obj + 0x84) = D_00324D34;
     }
-    func_00102EE0(o);
-    func_00102CB0(o);
-    func_00102C50(o);
+    func_00102EE0(obj);
+    func_00102CB0(obj);
+    func_00102C50(obj);
     {
-      struct Sound { char pad[0x32]; SoundBits bits; } *g = *(Sound **)(o + 0x78);
-      if (!g->bits.b1 && ((volatile Sound *)g)->bits.b0)
-        *(float *)(o + 0xa4) = D_00324D30;
-      else if (g->bits.b1 && !((volatile Sound *)g)->bits.b0)
-        *(float *)(o + 0xa4) = D_001D27B0 - D_00324D30;
+      struct Sound { char pad[0x32]; SoundBits bits; } *snd = *(Sound **)(obj + 0x78);
+      if (!snd->bits.b1 && ((volatile Sound *)snd)->bits.b0)
+        *(float *)(obj + 0xa4) = D_00324D30;
+      else if (snd->bits.b1 && !((volatile Sound *)snd)->bits.b0)
+        *(float *)(obj + 0xa4) = D_001D27B0 - D_00324D30;
       else
-        *(float *)(o + 0xa4) = 1.0f;
+        *(float *)(obj + 0xa4) = 1.0f;
     }
-    if (on) {
-      if (*(int *)(o + 0xb8) != 0) {
-        unsigned char started = (unsigned char)(*(unsigned short *)(o + 0xb6) >> 1) & 1;
+    if (active) {
+      if (*(int *)(obj + 0xb8) != 0) {
+        unsigned char started = (unsigned char)(*(unsigned short *)(obj + 0xb6) >> 1) & 1;
         if (started) {
-          func_00102A20(o);
-          func_00102020(o, 0, *(float *)(o + 0xac) * *(float *)(o + 0xa8) * *(float *)(o + 0xa0) * *(float *)(o + 0x94) * *(float *)(o + 0xa4) * D_00324D18);
-          func_00128870(*(int *)(o + 0xb8), (unsigned int)(*(float *)(o + 0xb0) * *(float *)(o + 0x9c) * *(float *)(o + 0x98)));
-        } else if (*(float *)(o + 0xcc) != D_001D27B8) {
-          func_00102A20(o);
-          d = *(int *)(o + 0x78);
-          *(float *)(o + 0xb0) = func_001314B0(2.0f, (func_00131760() * *(float *)(d + 0x68) + *(float *)(d + 0x64)) * D_001D6C2C) * *(float *)(o + 0xcc);
-          func_00102020(o, 1, *(float *)(o + 0xac) * *(float *)(o + 0xa8) * *(float *)(o + 0xa0) * *(float *)(o + 0x94) * *(float *)(o + 0xa4) * D_00324D18);
-          func_00128870(*(int *)(o + 0xb8), (unsigned int)(*(float *)(o + 0x9c) * *(float *)(o + 0x98) * *(float *)(o + 0xb0)));
-          func_00128A80(*(int *)(o + 0xb8), 1, 0);
-          f->b1 = 1;
+          func_00102A20(obj);
+          func_00102020(obj, 0, *(float *)(obj + 0xac) * *(float *)(obj + 0xa8) * *(float *)(obj + 0xa0) * *(float *)(obj + 0x94) * *(float *)(obj + 0xa4) * D_00324D18);
+          func_00128870(*(int *)(obj + 0xb8), (unsigned int)(*(float *)(obj + 0xb0) * *(float *)(obj + 0x9c) * *(float *)(obj + 0x98)));
+        } else if (*(float *)(obj + 0xcc) != D_001D27B8) {
+          func_00102A20(obj);
+          data = *(int *)(obj + 0x78);
+          *(float *)(obj + 0xb0) = func_001314B0(2.0f, (func_00131760() * *(float *)(data + 0x68) + *(float *)(data + 0x64)) * D_001D6C2C) * *(float *)(obj + 0xcc);
+          func_00102020(obj, 1, *(float *)(obj + 0xac) * *(float *)(obj + 0xa8) * *(float *)(obj + 0xa0) * *(float *)(obj + 0x94) * *(float *)(obj + 0xa4) * D_00324D18);
+          func_00128870(*(int *)(obj + 0xb8), (unsigned int)(*(float *)(obj + 0x9c) * *(float *)(obj + 0x98) * *(float *)(obj + 0xb0)));
+          func_00128A80(*(int *)(obj + 0xb8), 1, 0);
+          flags->b1 = 1;
         }
       }
     } else {
-      unsigned char started = (unsigned char)(*(unsigned short *)(o + 0xb6) >> 1) & 1;
-      if (started && *(int *)(o + 0xb8) != 0) {
-        func_00128C00(*(int *)(o + 0xb8));
-        f->b1 = 0;
+      unsigned char started = (unsigned char)(*(unsigned short *)(obj + 0xb6) >> 1) & 1;
+      if (started && *(int *)(obj + 0xb8) != 0) {
+        func_00128C00(*(int *)(obj + 0xb8));
+        flags->b1 = 0;
       }
     }
   }
   for (node = (int *)D_00324BDC; node != 0; node = (int *)*node) {
-    Flags *f;
-    o = node[2];
-    f = (Flags *)(o + 0xb6);
-    unsigned char fixed = (unsigned char)(*(unsigned short *)(*(int *)(o + 0x78) + 0x32) >> 9) & 1;
-    if (!fixed) func_00102870(o);
-    unsigned char paused = (unsigned char)(*(unsigned short *)(o + 0xb6) >> 4) & 1;
+    Flags *flags;
+    obj = node[2];
+    flags = (Flags *)(obj + 0xb6);
+    unsigned char fixed = (unsigned char)(*(unsigned short *)(*(int *)(obj + 0x78) + 0x32) >> 9) & 1;
+    if (!fixed) func_00102870(obj);
+    unsigned char paused = (unsigned char)(*(unsigned short *)(obj + 0xb6) >> 4) & 1;
     if (!paused) {
-      struct Sound { char pad[0x32]; SoundBits bits; } *g = *(Sound **)(o + 0x78);
-      *(float *)(o + 0xa0) = 1.0f;
-      if (!g->bits.b1 && ((volatile Sound *)g)->bits.b0)
-        *(float *)(o + 0xa4) = D_00324D30;
-      else if (g->bits.b1 && !((volatile Sound *)g)->bits.b0)
-        *(float *)(o + 0xa4) = D_001D27B0 - D_00324D30;
+      struct Sound { char pad[0x32]; SoundBits bits; } *snd = *(Sound **)(obj + 0x78);
+      *(float *)(obj + 0xa0) = 1.0f;
+      if (!snd->bits.b1 && ((volatile Sound *)snd)->bits.b0)
+        *(float *)(obj + 0xa4) = D_00324D30;
+      else if (snd->bits.b1 && !((volatile Sound *)snd)->bits.b0)
+        *(float *)(obj + 0xa4) = D_001D27B0 - D_00324D30;
       else
-        *(float *)(o + 0xa4) = 1.0f;
-      func_00102CB0(o);
+        *(float *)(obj + 0xa4) = 1.0f;
+      func_00102CB0(obj);
       {
-        int dt = *(volatile int *)&D_00324D2C - *(int *)(o + 0xe0);
-        float s = func_00131230((float)dt * *(float *)(*(int *)(o + 0x78) + 0x7c) * D_001DE730);
-        *(float *)(o + 0xac) = s * *(float *)(*(int *)(o + 0x78) + 0x84) + D_001D27B0;
-        *(float *)(o + 0x9c) = s * *(float *)(*(int *)(o + 0x78) + 0x80) + D_001D27B0;
+        int elapsed = *(volatile int *)&D_00324D2C - *(int *)(obj + 0xe0);
+        float scale = func_00131230((float)elapsed * *(float *)(*(int *)(obj + 0x78) + 0x7c) * D_001DE730);
+        *(float *)(obj + 0xac) = scale * *(float *)(*(int *)(obj + 0x78) + 0x84) + D_001D27B0;
+        *(float *)(obj + 0x9c) = scale * *(float *)(*(int *)(obj + 0x78) + 0x80) + D_001D27B0;
       }
-      if (*(int *)(o + 0xb8) != 0) {
+      if (*(int *)(obj + 0xb8) != 0) {
         __declspec(align(16)) float mtx[16];
-        func_00110060(*(int *)(o + 0xb8), mtx);
-        mtx[12] = *(float *)(o + 0xe4);
-        mtx[13] = *(float *)(o + 0xe8);
-        mtx[14] = *(float *)(o + 0xec);
-        func_001105E0(*(int *)(o + 0xb8), mtx, 0);
+        func_00110060(*(int *)(obj + 0xb8), mtx);
+        mtx[12] = *(float *)(obj + 0xe4);
+        mtx[13] = *(float *)(obj + 0xe8);
+        mtx[14] = *(float *)(obj + 0xec);
+        func_001105E0(*(int *)(obj + 0xb8), mtx, 0);
       }
-      if (*(int *)(o + 0xb8) != 0) {
-        unsigned short bits = *(unsigned short *)(*(int *)(o + 0x78) + 0x32);
+      if (*(int *)(obj + 0xb8) != 0) {
+        unsigned short bits = *(unsigned short *)(*(int *)(obj + 0x78) + 0x32);
         unsigned char flat = (unsigned char)(bits >> 7) & 1;
-        prod = *(float *)(o + 0x94) * *(float *)(o + 0xa0);
-        prod = prod * *(float *)(o + 0xac);
-        prod = prod * *(float *)(o + 0xa8);
-        prod = prod * *(float *)(o + 0xa8);
-        prod = prod * *(float *)(o + 0xa4);
+        gain = *(float *)(obj + 0x94) * *(float *)(obj + 0xa0);
+        gain = gain * *(float *)(obj + 0xac);
+        gain = gain * *(float *)(obj + 0xa8);
+        gain = gain * *(float *)(obj + 0xa8);
+        gain = gain * *(float *)(obj + 0xa4);
         if (!flat)
-          prod = ((bits >> 8 & 1) ? D_00324D08 : D_00324D0C) * prod;
-        func_00128840(*(int *)(o + 0xb8), prod);
-        func_00128870(*(int *)(o + 0xb8), (unsigned int)(*(float *)(o + 0xb0) * *(float *)(o + 0x98) * *(float *)(o + 0x9c)));
+          gain = ((bits >> 8 & 1) ? D_00324D08 : D_00324D0C) * gain;
+        func_00128840(*(int *)(obj + 0xb8), gain);
+        func_00128870(*(int *)(obj + 0xb8), (unsigned int)(*(float *)(obj + 0xb0) * *(float *)(obj + 0x98) * *(float *)(obj + 0x9c)));
       }
-      if (*(int *)(o + 0xb8) == 0 || func_00128C50(*(int *)(o + 0xb8)) == 2) continue;
+      if (*(int *)(obj + 0xb8) == 0 || func_00128C50(*(int *)(obj + 0xb8)) == 2) continue;
     }
     if (D_001E5EC9 != 0) {
-      if (*(int *)(o + 0x88) != 0 || *(int *)(o + 0x8c) != 0) func_0011C3E0(o + 0x88);
-      *(int *)(o + 0x8c) = 0;
-      *(int *)(o + 0x88) = 0;
-      if (*(int *)(o + 0xb8) != 0) func_00128C00(*(int *)(o + 0xb8));
+      if (*(int *)(obj + 0x88) != 0 || *(int *)(obj + 0x8c) != 0) func_0011C3E0(obj + 0x88);
+      *(int *)(obj + 0x8c) = 0;
+      *(int *)(obj + 0x88) = 0;
+      if (*(int *)(obj + 0xb8) != 0) func_00128C00(*(int *)(obj + 0xb8));
     }
   }
 }
