@@ -21,7 +21,7 @@ static __forceinline void Store2_120F40(int a, int b) { D_001E7D2C = a; D_001E7D
 void func_00120F60(int);
 void func_00120F70(int);
 
-char *_func_00120FA0(char *s, char *out, float *width)
+char *text_wrap_line(char *s, char *out, float *width)
 {
     unsigned int len = strlen(s);
     float cur = 0.0f;
@@ -233,7 +233,7 @@ void func_001215E0(unsigned int first, char *text)
     if (D_0032B6FC == 1 || D_0032B6FC == 2) {
         line_no = 0;
         for (cur = text; cur != 0; line_no++) {
-            cur = _func_00120FA0(cur, line, &line_width);
+            cur = text_wrap_line(cur, line, &line_width);
         }
         if (D_0032B6FC == 1) {
             D_0032B6F0 -= line_height() * (float)line_no * 0.5f;
@@ -254,7 +254,7 @@ void func_001215E0(unsigned int first, char *text)
         D_0032B6F0 = start_y + D_0032B708;
         cur = text;
         while (cur != 0) {
-            cur = _func_00120FA0(cur, line, &line_width);
+            cur = text_wrap_line(cur, line, &line_width);
             if (D_0032B6F8 == 1) {
                 D_0032B6EC = start_x - line_width * 0.5f;
             } else if (D_0032B6F8 == 2) {
@@ -278,7 +278,7 @@ void func_001215E0(unsigned int first, char *text)
     D_0032B6EC = start_x;
     D_0032B6F0 = start_y;
     while (cur != 0) {
-        cur = _func_00120FA0(cur, line, &line_width);
+        cur = text_wrap_line(cur, line, &line_width);
         if (D_0032B6F8 == 1) {
             D_0032B6EC = start_x - line_width * 0.5f;
         } else if (D_0032B6F8 == 2) {
@@ -315,7 +315,7 @@ float _func_001219C0(int a0, ...) {
  next=buffer;
  maximum=0.0f;
  do {
-   next=_func_00120FA0(next,word,&current);
+   next=text_wrap_line(next,word,&current);
    if(current>maximum) maximum=current;
  } while(next);
  return maximum;
@@ -334,7 +334,7 @@ float _func_00121A30(int a0, ...)
   p = buf;
   n = 0;
   do {
-    p = _func_00120FA0(p, word, &w);
+    p = text_wrap_line(p, word, &w);
     if (p == 0 && word[0] == 0) break;
     n++;
   } while (p != 0);

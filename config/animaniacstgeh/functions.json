@@ -562334,6 +562334,7 @@
   "func_0011DF50": "particle_emitter_update",
   "func_0011F270": "spline_eval",
   "func_0011F890": "light_create",
+  "func_00120FA0": "text_wrap_line",
   "func_00121FC0": "collide_segment_tree",
   "func_001229B0": "camera_create",
   "func_00124BF0": "rnode_radix_sort",
