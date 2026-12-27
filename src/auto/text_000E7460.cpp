@@ -149,7 +149,11 @@ void func_000E7460(char* actor, char track)
     if (!track && D_00323E40) func_001156D0(*(int*)(actor + 0x98));
 }
 
-void slot_update_state(int param_1, int param_2, int param_3)
+// Runs one frame of a Slot (an object that moves between set positions) state machine, indexed by
+// slot_index in D_00323B64. State 1 picks a random aim and rotation and starts the move, 2 moves the
+// slot's object toward its target and checks the nearby hit targets, 3 hands the object to the
+// player, and 4 ends the move.
+void slot_update_state(int actor, int param_2, int slot_index)
 {
   extern Slot D_00323B64[];
   extern HitTarget D_00323500[], D_00323AA0[];
@@ -180,21 +184,21 @@ void slot_update_state(int param_1, int param_2, int param_3)
   char func_00011D20(...);
   int *object_get_property(...);
   int func_0001B520(...);
-  Slot *s = &D_00323B64[param_3];
+  Slot *s = &D_00323B64[slot_index];
   Vec16 a, v0;
   Mat16 rot, m, m2, m3;
 
   switch (s->state) {
   case 1: {
     Vec16 v1, up;
-    int h = func_00115100(*(int *)(param_1 + 0x98), D_001D29E4);
+    int h = func_00115100(*(int *)(actor + 0x98), D_001D29E4);
     float r = func_00131760();
     r = r - 0.5f;
     a.x = 1.0f;
     a.w = r * 0.349066f;
     a.y = 0.0f;
     a.z = 0.0f;
-    func_00115170(*(int *)(param_1 + 0x98), h, &m);
+    func_00115170(*(int *)(actor + 0x98), h, &m);
     func_0012F2E0(&m, param_2);
     vec3_rotate(&a, &m);
     func_00068DA0(&m, &a, 0);
@@ -267,8 +271,8 @@ void slot_update_state(int param_1, int param_2, int param_3)
     PlayerThrow *p = (PlayerThrow *)(g_player + 0x150);
     if (!func_00011D20(g_player)) {
       p->active = 1;
-      p->actor = param_1;
-      p->property = *object_get_property(param_1, D_001DC4B0, 0);
+      p->actor = actor;
+      p->property = *object_get_property(actor, D_001DC4B0, 0);
       p->unk_0x28 = 1;
       p->x = m3.row[3].x;
       p->y = m3.row[3].y;
