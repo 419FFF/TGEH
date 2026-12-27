@@ -76,7 +76,10 @@ void func_00092810(int param_1, undefined4 param_2)
   return;
 }
 
-void func_00092830(int param_1, undefined4 param_2, int param_3)
+/* Per-frame update of a dust/splash emitter attached to a place: follows the ground under the
+   place, spawns particles while the player is in a qualifying state, and stops the emitter's
+   sound after it has been idle for a while. */
+void _func_00092830(int emitter_ptr, undefined4 sound_id, int place_ptr)
 {
   struct Vec3 { float x, y, z; };
   struct Particle { int unk_0x00[8]; float life; int unk_0x24[13]; };
@@ -94,59 +97,59 @@ void func_00092830(int param_1, undefined4 param_2, int param_3)
   extern char D_00306E50;
   int func_00110330(...);
   int func_0011CFC0(...);
-  Emitter *emitter = (Emitter *)param_1;
-  Place *place = (Place *)param_3;
+  Emitter *emitter = (Emitter *)emitter_ptr;
+  Place *place = (Place *)place_ptr;
   State *state = emitter->state;
   int hit;
-  int active;
-  Vec3 dir;
-  Vec3 pos;
+  int spawning;
+  Vec3 drift;
+  Vec3 spawn_pos;
   unsigned int i;
-  float height = func_000957F0(&place->pos, &hit, 0);
+  float ground_height = func_000957F0(&place->pos, &hit, 0);
   int *mode = *(int **)(g_player + 0x110);
   if (!mode)
-    active = 0;
+    spawning = 0;
   else {
     int t = *mode;
     if (t == 0x10 || t == 0x11 || t == 0x12 || t == 0x13 || t == 0x17 || t == 0x16)
-      active = 1;
+      spawning = 1;
     else
-      active = 0;
+      spawning = 0;
   }
   if (!hit)
-    active = state->active;
-  else if (active && func_00096940(hit))
-    active = 0;
-  dir.x = place->pos.x - state->last.x;
-  dir.y = 0.0f;
-  dir.z = place->pos.z - state->last.z;
-  if (dir.x > D_001D715C || dir.z > D_001D715C)
-    func_0012EA60(&dir);
-  pos.x = place->pos.x;
-  pos.y = height + place->pos.y;
-  pos.z = place->pos.z;
-  if (dir.x > D_001D715C || dir.z > D_001D715C) {
-    pos.x += dir.x * 150.0f;
-    pos.z += dir.z * 150.0f;
+    spawning = state->active;
+  else if (spawning && func_00096940(hit))
+    spawning = 0;
+  drift.x = place->pos.x - state->last.x;
+  drift.y = 0.0f;
+  drift.z = place->pos.z - state->last.z;
+  if (drift.x > D_001D715C || drift.z > D_001D715C)
+    func_0012EA60(&drift);
+  spawn_pos.x = place->pos.x;
+  spawn_pos.y = ground_height + place->pos.y;
+  spawn_pos.z = place->pos.z;
+  if (drift.x > D_001D715C || drift.z > D_001D715C) {
+    spawn_pos.x += drift.x * 150.0f;
+    spawn_pos.z += drift.z * 150.0f;
   }
-  if (dir.x > D_001D715C || dir.z > D_001D715C) {
-    pos.x -= dir.x * 50.0f;
-    pos.z -= dir.z * 50.0f;
+  if (drift.x > D_001D715C || drift.z > D_001D715C) {
+    spawn_pos.x -= drift.x * 50.0f;
+    spawn_pos.z -= drift.z * 50.0f;
   }
   if (state->timer > float_0_0) {
     state->timer -= D_001D4210;
     if (state->timer < float_0_0) {
-      func_0011CFC0(param_1 + 0x54, 0x47c35000);
+      func_0011CFC0(emitter_ptr + 0x54, 0x47c35000);
       state->timer = 0.0f;
     }
-  } else if (!state->active && active) {
-    func_0008F380(&pos);
+  } else if (!state->active && spawning) {
+    func_0008F380(&spawn_pos);
     state->timer = 0.06f;
-    state->height = height + place->pos.y;
+    state->height = ground_height + place->pos.y;
   } else {
-    func_0011CFC0(param_1 + 0x54, 0);
+    func_0011CFC0(emitter_ptr + 0x54, 0);
   }
-  state->active = active;
+  state->active = spawning;
   place->pos.y = state->height;
   state->last.x = place->pos.x;
   state->last.y = place->pos.y;
@@ -156,7 +159,7 @@ void func_00092830(int param_1, undefined4 param_2, int param_3)
     i++;
   if (i == emitter->count) {
     if (D_00306E50 >= 20) {
-      func_00110330(param_2, 0);
+      func_00110330(sound_id, 0);
       state->active = 0;
       D_00306E50 = 0;
     } else {
