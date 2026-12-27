@@ -47,7 +47,7 @@ void func_000C7D90(void)
   extern float D_001E4928[], D_001E493C[], D_00314F70, D_00314F74, D_00314F78;
   int func_00133F30(...);
   int func_00110060(...);
-  int func_000C7790(...);
+  int draw_arc_strip(...);
   int func_000C32F0(...);
   if (D_003159A4 != -1) {
     __declspec(align(16)) float m[16];
@@ -74,7 +74,7 @@ void func_000C7D90(void)
     c1[0] = m[12] * (1.0f - t1) + D_00314F70 * t1;
     c1[1] = m[13] * (1.0f - t1) + D_00314F74 * t1;
     c1[2] = m[14] * (1.0f - t1) + D_00314F78 * t1;
-    func_000C7790(c0, c1, 0x41200000, 0x42200000, 6, 0, 0x40c90fdb, b);
+    draw_arc_strip(c0, c1, 0x41200000, 0x42200000, 6, 0, 0x40c90fdb, b);
   }
   func_000C32F0();
 }

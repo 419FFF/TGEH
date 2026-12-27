@@ -316,7 +316,7 @@ void _func_000C76E0(void)
 }
 
 #pragma optimize("y", on)
-void func_000C7790(float *param_1, float *param_2, float param_3, float param_4, int param_5, float param_6, float param_7, undefined4 param_8)
+void draw_arc_strip(float *param_1, float *param_2, float param_3, float param_4, int param_5, float param_6, float param_7, undefined4 param_8)
 {
   float func_0012E7B0(float *, float *);
   void func_0012EE00(StageVec *, StageVec *, StageVec *);
