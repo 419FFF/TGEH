@@ -6,7 +6,7 @@ struct H43710 { int pad[3]; int count; E43710 *items; };
 
 extern "C" void * __cdecl memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
-void func_00043710(int param_1)
+void update_player_guarded(int param_1)
 {
   extern char D_002EEAA4, D_002EEAAC, D_002EEAA3, D_002EEAA2;
   extern H43710 *D_00307D08;
