@@ -145,6 +145,11 @@ int func_000CBEB0(void) {
  void func_00110060(int,void *); float func_00131210(float); int sound_find(...);void sound_play(int,int);
  void vec3_rotate(float *,void *);int func_000CBE10(...);void func_0012F670(void *,void *,void *);
  float input;float axis[3],v[3],copy[3];MtxCC5F0 m,base;
+
+ /* Per-frame update of the spinning object: reads the stick (or the
+    pad's left/right buttons) into an input value, decays the cooldown,
+    and when the input passes the threshold starts a rotation about the
+    chosen axis and plays its sound. */
  func_00110060(*(int *)(D_00318D10+0x2c),&base);
  input=*(float *)(*(int *)(D_00307D08+0x10)+D_00313A90*24);
  if(*(short *)(*(int *)(D_00307D08+0x10)+0x130)) input=-1.0f;
