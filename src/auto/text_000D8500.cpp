@@ -205,6 +205,10 @@ void func_000D88D0(int param_1)
   sound_play(sound_find(*(int *)(D_0031E508 + 0xefec), param_1), 0);
 }
 
+// Fills the dig minigame world from sprites/dig_map.map. The map is a 32-bit TGA
+// with one 16x12 cell block per room (6 columns, 4 rows of rooms); each pixel's
+// colour picks the cell's tile and kind, and the special colours also spawn an
+// entity (func_000D7450 / func_000D73E0). Then every cell is refreshed.
 void _func_000D8960(void)
 {
   extern int D_0031E508;
@@ -216,7 +220,7 @@ void _func_000D8960(void)
   int func_000D85F0(DigPos *, int);
   struct Pixel { static __forceinline int Rgb(const unsigned char *p) { return (p[0] << 16) | (p[1] << 8) | p[2]; } };
   DigWorld *world = (DigWorld *)D_0031E508;
-  int image = func_00126EC0(D_001DB254);
+  int map = func_00126EC0(D_001DB254);
   DigPos pos;
   int row, col, x, y;
 
@@ -225,7 +229,7 @@ void _func_000D8960(void)
       for (y = 0, pos.row = row; y < 12; y++) {
         for (x = 0, pos.y = y; x < 16; x++) {
           world->rooms[row][col].cells[x][y].variant = 0;
-          unsigned char *src = (unsigned char *)(*(int *)(image + 0x30) + col * 0xc00 + y * 0x100 + row * 0x40 + x * 4);
+          unsigned char *src = (unsigned char *)(*(int *)(map + 0x30) + col * 0xc00 + y * 0x100 + row * 0x40 + x * 4);
           DigCell *cell = &world->rooms[row][col].cells[x][y];
           switch (Pixel::Rgb(src)) {
           case 0xff:
@@ -310,7 +314,7 @@ void _func_000D8960(void)
       }
     }
   }
-  func_00127C30(image);
+  func_00127C30(map);
 }
 
 void _func_000D8C60(void)
