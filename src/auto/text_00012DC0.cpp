@@ -32,6 +32,8 @@ static inline void set_actor_state(Actor *actor, unsigned int state)
   func_000F8FA0(actor);
 }
 
+/* Sets every live object to the state its ObjectType property asks for,
+   then runs the two follow-up setup routines. */
 void init_actor_states(void)
 {
   extern int D_003104B4;
