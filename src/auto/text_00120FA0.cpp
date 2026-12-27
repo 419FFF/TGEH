@@ -516,7 +516,7 @@ unsigned char _func_001222C0(int param_1, int param_2, int param_3, int param_4)
     struct Strip { unsigned char count, packed; unsigned short indices[1]; };
     struct __declspec(align(16)) Matrix { float m[4][4]; };
     int _func_0012F4C0(...); extern unsigned int D_0032F750; char _func_00121DB0(...); int _func_00121F20(...);
-    extern int D_0032B710[]; int _func_0012B1F0(...); extern char D_0032F730; char _func_00110E00(...);
+    extern int D_0032B710[]; int _func_0012B1F0(...); extern char D_0032F730; char triangle_intersects_box(...);
     unsigned char hit = 0;
     Matrix matrix;
     short bounds[26];
@@ -548,7 +548,7 @@ unsigned char _func_001222C0(int param_1, int param_2, int param_3, int param_4)
                 unsigned short s1 = *next++;
                 unsigned short s2 = *next++;
                 unsigned short flag = *next++;
-                if (_func_00110E00(matrix.m[3], param_3, &verts[s0], &verts[s1], &verts[s2])) {
+                if (triangle_intersects_box(matrix.m[3], param_3, &verts[s0], &verts[s1], &verts[s2])) {
                     add_hit_triangle((int)&verts[s0], (int)&verts[s1], (int)&verts[s2], flag, param_4);
                     hit = 1;
                 }

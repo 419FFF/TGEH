@@ -369,7 +369,7 @@ unsigned char func_00110A20(float, float, float, float, float *);
 
 
 #pragma optimize("", on)
-bool func_00110E00(float *center, float radius, float *v0, float *v1, float *v2)
+bool triangle_intersects_box(float *center, float radius, float *v0, float *v1, float *v2)
 {
   void vec3_sub(float *, float *, float *);
   void vec3_add(float *, float *, float *);

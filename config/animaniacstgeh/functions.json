@@ -562137,6 +562137,7 @@
   "func_0010F738": "XcSHAInit",
   "func_0010F73E": "XcHMAC",
   "func_0010F744": "DbgPrint",
+  "func_00110E00": "triangle_intersects_box",
   "func_00117C70": "weld_model_build",
   "func_0012E590": "vec3_add_to",
   "func_0012E5F0": "vec3_add",
