@@ -26,9 +26,9 @@ void func_001266B0(int param_1)
 
 #pragma intrinsic(memset)
 int func_001266F0(int key) {
- extern int *D_00331540; int stricmp_ci(...);
+ extern int *g_key_value_list; int stricmp_ci(...);
  int *list;
- for(list=D_00331540;list!=0;list=(int *)list[0]) {
+ for(list=g_key_value_list;list!=0;list=(int *)list[0]) {
   int *block=(int *)list[2];
   unsigned int i;
   for(i=0;i<*(unsigned int *)((char *)block+0xc);i++) {

@@ -562146,6 +562146,7 @@
   "D_003252D4": "_tls_index",
   "D_0032923C": "g_time",
   "D_0032F910": "g_prev_chans",
+  "D_00331540": "g_key_value_list",
   "D_00331DB4": "g_texture_count",
   "D_003326AC": "g_texture_lock",
   "D_00332738": "g_vertex_x",

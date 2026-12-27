@@ -281,8 +281,8 @@ void func_00126300(undefined4 *param_1)
 }
 
 void func_00126320(void) {
-    extern int D_00331540;
+    extern int g_key_value_list;
     extern int D_00331544;
-    D_00331540 = 0;
+    g_key_value_list = 0;
     D_00331544 = 0;
 }

@@ -12,7 +12,7 @@ extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(strlen, strcpy, memcpy)
 int load_key_value_file(int name)
 {
-    extern int D_00331540;
+    extern int g_key_value_list;
     typedef struct { int pad[3]; unsigned int count; char **keys; char **vals; char *keyData; char *valData; } Table;
     int func_00116A90(...);
     int func_00117100(...);
@@ -93,6 +93,6 @@ int load_key_value_file(int name)
         res->vals[i] = res->valData + vo;
         vo += strlen(res->vals[i]) + 1;
     }
-    func_0011C3B0(&D_00331540, res, res);
+    func_0011C3B0(&g_key_value_list, res, res);
     return (int)res;
 }
