@@ -4,7 +4,45 @@
 extern float D_001D290C,D_001D2BF4,D_001D27AC,D_001D29D8,D_001D2C00,D_001D31C8,D_001D2B64;
 static int D_002FBB18;
 
-void func_00081DC0(int*p,unsigned q){int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);float func_00131760(...);extern float D_001D27EC,D_001D5D00,D_001D28C0,D_001D31D0,D_001D31C8;unsigned i;*p=mesh_alloc(32,10,1,4,1);for(i=0;i<384;i+=12){*(float*)(*(int*)(*p+4)+i)=(func_00131760()-D_001D27EC)*D_001D5D00;*(unsigned*)(*(int*)(*p+4)+i+4)=0;*(float*)(*(int*)(*p+4)+i+8)=(func_00131760()-D_001D27EC)*D_001D5D00;}for(i=0;i<120;i+=12){*(float*)(*(int*)(*p+12)+i)=(func_00131760()-D_001D27EC)*D_001D28C0;*(unsigned*)(*(int*)(*p+12)+i+4)=0x3f800000;*(float*)(*(int*)(*p+12)+i+8)=(func_00131760()-D_001D27EC)*D_001D28C0;}*(unsigned*)(*(int*)(*p+20))=0x3f4ccccd;*(unsigned*)(*(int*)(*p+20)+4)=0x3f4ccccd;*(unsigned*)(*(int*)(*p+20)+8)=0x3f4ccccd;*(unsigned*)(*(int*)(*p+20)+12)=0x3e99999a;for(i=0;i<32;i+=8){*(float*)(*(int*)(*p+28)+i)=func_00131760()*D_001D31D0+D_001D31C8;*(float*)(*(int*)(*p+28)+i+4)=func_00131760()*D_001D31D0+D_001D31C8;}*(unsigned*)(*(int*)(*p+36))=0;*(unsigned*)(*(int*)(*p+36)+4)=0;*(unsigned*)(*(int*)(*p+36)+8)=0x3f800000;*(unsigned*)(*(int*)(*p+36)+12)=0x3f800000;func_0011CDF0(q);func_0011CE10(q,0);func_0011CE20(q,0);func_0011CE30(q,0x41f00000,0x41b00000);func_0011CE50(q,0,0,0,0xbdcccccd);func_0011CF30(q,0,0);func_0011CFC0(q,0x41c80000);}
+/* Builds the mesh for one effect object: 32 randomly placed vertices, 10 more with fixed
+   colours, 4 random offsets, then the object's draw settings. Stores the mesh in *mesh. */
+void func_00081DC0(int *mesh, unsigned obj)
+{
+    int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+    float func_00131760(...);
+    extern float D_001D27EC, D_001D5D00, D_001D28C0, D_001D31D0, D_001D31C8;
+    unsigned idx;
+    *mesh = mesh_alloc(32, 10, 1, 4, 1);
+    for (idx = 0; idx < 384; idx += 12) {
+        *(float *)(*(int *)(*mesh + 4) + idx) = (func_00131760() - D_001D27EC) * D_001D5D00;
+        *(unsigned *)(*(int *)(*mesh + 4) + idx + 4) = 0;
+        *(float *)(*(int *)(*mesh + 4) + idx + 8) = (func_00131760() - D_001D27EC) * D_001D5D00;
+    }
+    for (idx = 0; idx < 120; idx += 12) {
+        *(float *)(*(int *)(*mesh + 12) + idx) = (func_00131760() - D_001D27EC) * D_001D28C0;
+        *(unsigned *)(*(int *)(*mesh + 12) + idx + 4) = 0x3f800000;
+        *(float *)(*(int *)(*mesh + 12) + idx + 8) = (func_00131760() - D_001D27EC) * D_001D28C0;
+    }
+    *(unsigned *)(*(int *)(*mesh + 20)) = 0x3f4ccccd;
+    *(unsigned *)(*(int *)(*mesh + 20) + 4) = 0x3f4ccccd;
+    *(unsigned *)(*(int *)(*mesh + 20) + 8) = 0x3f4ccccd;
+    *(unsigned *)(*(int *)(*mesh + 20) + 12) = 0x3e99999a;
+    for (idx = 0; idx < 32; idx += 8) {
+        *(float *)(*(int *)(*mesh + 28) + idx) = func_00131760() * D_001D31D0 + D_001D31C8;
+        *(float *)(*(int *)(*mesh + 28) + idx + 4) = func_00131760() * D_001D31D0 + D_001D31C8;
+    }
+    *(unsigned *)(*(int *)(*mesh + 36)) = 0;
+    *(unsigned *)(*(int *)(*mesh + 36) + 4) = 0;
+    *(unsigned *)(*(int *)(*mesh + 36) + 8) = 0x3f800000;
+    *(unsigned *)(*(int *)(*mesh + 36) + 12) = 0x3f800000;
+    func_0011CDF0(obj);
+    func_0011CE10(obj, 0);
+    func_0011CE20(obj, 0);
+    func_0011CE30(obj, 0x41f00000, 0x41b00000);
+    func_0011CE50(obj, 0, 0, 0, 0xbdcccccd);
+    func_0011CF30(obj, 0, 0);
+    func_0011CFC0(obj, 0x41c80000);
+}
 
 void _func_00081F60(void)
 {
