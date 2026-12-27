@@ -158,7 +158,7 @@ void func_0002A0C0(int param_1)
   int func_0009CDE0(...);
   int func_000A1CB0(...);
   int func_0011C3E0(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int iVar1;
   unsigned int uVar2;
   unsigned int *puVar3;
@@ -179,7 +179,7 @@ void func_0002A0C0(int param_1)
         } while (uVar2 < *(unsigned short *)(iVar1 + 0x2e));
       }
       func_0011C3E0(iVar1);
-      func_00116FB0(iVar1);
+      heap_free(iVar1);
     }
   }
 }

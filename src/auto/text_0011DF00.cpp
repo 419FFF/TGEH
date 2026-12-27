@@ -239,7 +239,7 @@ int func_0011E3D0(int self) { int f=*(int *)(*(int *)(self+0x50)+0x148); if(f)re
 
 void func_0011E3F0(void) { extern int D_003281EC,D_003281E4,D_003281D8,D_003281DC,D_003281E0; int particle_emitter_update(...),func_0011DE70(...),func_00115D60(...); if(D_003281EC==0){int local[6];local[2]=(int)particle_emitter_update;local[1]=0;local[3]=0;local[4]=0;local[5]=(int)func_0011DE70;D_003281E4=func_00115D60(local);D_003281D8=0;D_003281DC=0;D_003281E0=0;}D_003281EC++; }
 
-void func_0011E450(void){extern int D_003281EC,D_003281D8,D_003281E4;int func_00116FB0(...);int func_00115DD0(...);if(--D_003281EC==0){if(D_003281D8)func_00116FB0(D_003281D8);func_00115DD0(D_003281E4);}}
+void func_0011E450(void){extern int D_003281EC,D_003281D8,D_003281E4;int heap_free(...);int func_00115DD0(...);if(--D_003281EC==0){if(D_003281D8)heap_free(D_003281D8);func_00115DD0(D_003281E4);}}
 
 void func_0011E480(int a0, int a1) {
     int func_0011DD60(...);
@@ -377,8 +377,8 @@ void func_0011E690(int param_1, char *param_2, char param_3)
 
 void func_0011E7E0(int param_1)
 {
-  int func_00116FB0(...);
-  func_00116FB0(*(undefined4 *)(param_1 + 0x14c));
+  int heap_free(...);
+  heap_free(*(undefined4 *)(param_1 + 0x14c));
   *(undefined4 *)(param_1 + 0x14c) = 0;
   return;
 }
@@ -432,7 +432,7 @@ int func_0011E840(int param_1, char *param_2)
     return obj;
 }
 
-void func_0011E950(int p){int func_0011B990(...);int func_00116FB0(...);int func_0013C020(int);func_0011B990(*(int*)(p+0xe4));func_00116FB0(*(int*)(p+0x14c));*(int*)(p+0x14c)=0;func_0013C020(*(int*)(p+0xe0));}
+void func_0011E950(int p){int func_0011B990(...);int heap_free(...);int func_0013C020(int);func_0011B990(*(int*)(p+0xe4));heap_free(*(int*)(p+0x14c));*(int*)(p+0x14c)=0;func_0013C020(*(int*)(p+0xe0));}
 
 void func_0011E990(void){extern int D_003281F4,D_003281F0;int func_000688D0(...);int func_0011E950(...);int func_0011E690(...);int func_00110370(...);int local[7];if(!D_003281F4){func_000688D0();local[4]=0;local[3]=(int)func_0011E950;local[1]=(int)func_0011E690;local[2]=0;D_003281F0=func_00110370(local);}D_003281F4++;}
 
@@ -603,8 +603,8 @@ bool _func_0011EE40(Emitter0011EE40 *self, Mesh0011EE40 *mesh, Matrix0011EE40 *m
 #pragma optimize("", on)
 int func_0011F200(int *param_1)
 {
-  int func_00116FB0(...);
-  return func_00116FB0(param_1[0x3b]);
+  int heap_free(...);
+  return heap_free(param_1[0x3b]);
 }
 
 void __cdecl _func_0011F220(void)

@@ -78,9 +78,9 @@ void _func_000493C0(void){int func_0013E469(...);int func_0009CBE0(...);int func
 void func_00049480(void) {
     extern int D_002EEB78;
     extern int D_002EEB7C;
-    int func_00116FB0(...);
+    int heap_free(...);
     D_002EEB7C = 0;
-    func_00116FB0(D_002EEB78);
+    heap_free(D_002EEB78);
     D_002EEB78 = 0;
 }
 

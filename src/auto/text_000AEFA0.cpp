@@ -16,7 +16,7 @@ int func_0013EA50(unsigned char *,int);
 int func_000B06A0(void);
 void func_000AEFA0(int unused, int p)
 {
-  int func_00116FB0(...);
+  int heap_free(...);
   int func_0011B990(...);
   struct A { int a; int b; int data; int d; };
   struct B { char pad[0x28]; void *x; int y; void *z; };
@@ -29,27 +29,27 @@ void func_000AEFA0(int unused, int p)
   };
   S *s = (S *)p;
   unsigned int i;
-  if (s->unk8) func_00116FB0(s->unk8);
+  if (s->unk8) heap_free(s->unk8);
   if (s->a) {
     for (i = 0; i < s->countA; i++)
-      func_00116FB0(s->a[i].data);
-    func_00116FB0(s->a);
+      heap_free(s->a[i].data);
+    heap_free(s->a);
   }
   if (s->b) {
     for (i = 0; i < s->countB; i++) {
-      func_00116FB0(s->b[i].z);
-      func_00116FB0(s->b[i].x);
+      heap_free(s->b[i].z);
+      heap_free(s->b[i].x);
     }
-    func_00116FB0(s->b);
+    heap_free(s->b);
   }
-  if (s->unk18) func_00116FB0(s->unk18);
-  if (s->unk28) func_00116FB0(s->unk28);
+  if (s->unk18) heap_free(s->unk18);
+  if (s->unk28) heap_free(s->unk28);
   if (s->c) {
     for (i = 0; i < s->countC; i++)
       func_0011B990(s->c[i].tex);
-    func_00116FB0(s->c);
+    heap_free(s->c);
   }
-  func_00116FB0(s);
+  heap_free(s);
 }
 
 void func_000AF0B0(void)
@@ -298,7 +298,7 @@ extern undefined4 D_00313934,D_003291E0,D_00313944,D_0031394C,D_0031392C,D_00313
 #pragma optimize("y", on)
 void func_000AF7D0(void)
 {
-int func_00116FB0(...); int func_0013B280(...); int func_0013B380(...); void func_000AF5D0();
+int heap_free(...); int func_0013B280(...); int func_0013B380(...); void func_000AF5D0();
   int func_00116780(...);
   int func_00117100(...);
   int func_00117000(...);
@@ -378,7 +378,7 @@ int func_00116FB0(...); int func_0013B280(...); int func_0013B380(...); void fun
   D_00308158 = 0;
   if (D_0030C498 > 0) {
     do {
-      func_00116FB0(*(undefined4 *)(((undefined *)&D_0030BFE8) + uVar4 * 4));
+      heap_free(*(undefined4 *)(((undefined *)&D_0030BFE8) + uVar4 * 4));
       uVar4 = uVar4 + 1;
     } while (uVar4 < D_0030C498);
   }

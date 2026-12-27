@@ -6,7 +6,7 @@
 void func_0004CB90(int param_1)
 {
   int func_000A1C00(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int iVar1;
   
   iVar1 = *(int *)(param_1 + 0x110);
@@ -17,7 +17,7 @@ void func_0004CB90(int param_1)
   func_000A1C00(*(undefined4 *)(iVar1 + 0x40));
   func_000A1C00(*(undefined4 *)(iVar1 + 0x44));
   func_000A1C00(*(undefined4 *)(iVar1 + 0x48));
-  func_00116FB0(iVar1);
+  heap_free(iVar1);
   return;
 }
 
@@ -466,7 +466,7 @@ void chase_enemy_update(int object)
   }
 }
 
-void func_0004D960(int arg) { extern int D_00307D10; extern void func_000487A0(int, int); extern void func_00116FB0(int); func_000487A0(D_00307D10, *(int*)(*(int*)(arg + 0x110) + 0x3c)); func_00116FB0(*(int*)(arg + 0x110)); }
+void func_0004D960(int arg) { extern int D_00307D10; extern void func_000487A0(int, int); extern void heap_free(int); func_000487A0(D_00307D10, *(int*)(*(int*)(arg + 0x110) + 0x3c)); heap_free(*(int*)(arg + 0x110)); }
 
 void func_0004D990(int param_1)
 {

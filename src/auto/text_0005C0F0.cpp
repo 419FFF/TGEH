@@ -253,9 +253,9 @@ void _func_0005C520(int p1,float* p2,int p3,char p4,int p5,int p6){extern float 
 #pragma optimize("", on)
 void func_0005C5E0(int param_1)
 {
-  int func_00116FB0(...);
+  int heap_free(...);
   if (*(int *)(param_1 + 0x14) != 0) {
-    func_00116FB0(*(int *)(param_1 + 0x14));
+    heap_free(*(int *)(param_1 + 0x14));
     *(undefined4 *)(param_1 + 0x14) = 0;
     *(undefined4 *)(param_1 + 0x10) = 0;
   }
@@ -279,7 +279,7 @@ void _func_0005C6C0(void)
   int _func_00110420(...);
   int _func_00122710(...);
   int _func_0011C3E0(...);
-  int _func_00116FB0(...);
+  int heap_free(...);
   _func_00063700();
   _func_000688D0();
   _func_000688D0();
@@ -309,7 +309,7 @@ void _func_0005C6C0(void)
     D_002EEE50 = *head;
     _func_0011C3E0(link);
     _func_0011C3E0(node);
-    _func_00116FB0(node);
+    heap_free(node);
     head = (int *) D_002EEE50;
   }
 }

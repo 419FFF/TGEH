@@ -321,7 +321,7 @@ void __cdecl _func_00126300(char *s);
 void __cdecl _func_00117100();
 int _func_0012E2E0(char *param);
 char* _func_00139F00(int param);
-void __cdecl _func_00116FB0(void *arg);
+void __cdecl heap_free(void *arg);
 
 // Global data definitions
 extern undefined4 D_001DF6FC;

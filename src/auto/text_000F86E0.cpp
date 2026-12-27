@@ -129,7 +129,7 @@ void _func_000F8870(int param_1)
     int func_00116E50(...);
     int func_00117130(...);
     int func_00013790(...);
-    int func_00116FB0(...);
+    int heap_free(...);
     int func_000F8810(...);
     int func_00110330(...);
     int **puVar1;
@@ -197,7 +197,7 @@ void _func_000F8870(int param_1)
             } while (uVar5 < uVar7);
         }
         if (iVar8 != 0) {
-            func_00116FB0(iVar8);
+            heap_free(iVar8);
         }
     }
 }

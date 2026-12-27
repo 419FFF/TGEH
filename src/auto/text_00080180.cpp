@@ -106,7 +106,7 @@ int flies_create(int parent, int *pos, int *range)
   return self;
 }
 
-void func_00080540(void *p){void func_00110760(...); void func_00116FB0(...); func_00110760(*(int*)((char*)p+0x100)); func_00116FB0(*(int*)((char*)p+0xfc));}
+void func_00080540(void *p){void func_00110760(...); void heap_free(...); func_00110760(*(int*)((char*)p+0x100)); heap_free(*(int*)((char*)p+0xfc));}
 
 void __cdecl _func_00080570(unsigned int param_1)
 {

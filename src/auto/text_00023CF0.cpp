@@ -301,9 +301,9 @@ void func_00023F00(int param_1)
 void func_00024550(void *p)
 {
     void func_000A1C00(...);
-    void func_00116FB0(int);
+    void heap_free(int);
     func_000A1C00(*(int *)(*(char **)((char *)p + 0x110) + 0x1c));
-    func_00116FB0(*(int *)((char *)p + 0x110));
+    heap_free(*(int *)((char *)p + 0x110));
 }
 #pragma optimize("y", off)
 

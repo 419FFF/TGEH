@@ -19,7 +19,7 @@ struct PixelFormat127D60 {
 #define CHANNEL127D60(c, cs) (((((pixel & old.c) >> ((unsigned short *)&old.cs)[0]) << ((unsigned short *)&old.cs)[1]) >> ((unsigned short *)&format.cs)[1]) << ((unsigned short *)&format.cs)[0])
 struct E38 { char pad[0x18]; int f18; char pad2[0x1c]; };
 struct E130 { char pad[0x18]; int n; E38 *a; char pad2[0x110]; };
-int _func_00116FB0(...);
+int heap_free(...);
 int _func_0013AB30(...);
 int _func_0013ADF0(...);
 int stricmp_ci(...);
@@ -30,7 +30,7 @@ extern int _D_00331AD0;
 char func_00127310(S127310 *p)
 {
   int func_0013A000(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int i, j;
   int v;
 
@@ -45,24 +45,24 @@ char func_00127310(S127310 *p)
   if ((p->b26 & 2) == 0) {
     if (p->p4 != 0) {
       for (i = 0; i < p->s24; i++)
-        func_00116FB0(*(int *)(p->p4 + i * 0x130 + 0x1c));
-      func_00116FB0(p->p4);
+        heap_free(*(int *)(p->p4 + i * 0x130 + 0x1c));
+      heap_free(p->p4);
     }
     if (p->p0 != 0) {
       for (i = 0; i < p->n20; i++) {
         if (p->p0[i * 2 + 1] != 0) {
           for (j = 0; j < p->s18; j++) {
             v = *(int *)(p->p0[i * 2 + 1] + 4 + j * 8);
-            if (v != 0) func_00116FB0(v);
+            if (v != 0) heap_free(v);
           }
-          func_00116FB0(p->p0[i * 2 + 1]);
+          heap_free(p->p0[i * 2 + 1]);
         }
       }
-      if (p->p0 != 0) func_00116FB0(p->p0);
+      if (p->p0 != 0) heap_free(p->p0);
     }
   }
-  if (p->p8 != 0) func_00116FB0(p->p8);
-  func_00116FB0(p);
+  if (p->p8 != 0) heap_free(p->p8);
+  heap_free(p);
   return 1;
 }
 

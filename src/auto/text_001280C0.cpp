@@ -27,7 +27,7 @@ void texture_build_mipmaps(unsigned *img, unsigned min_w, unsigned min_h, unsign
   int func_00127D60(...);
   int func_00127C50(...);
   unsigned char *func_00116A90(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   unsigned width;
   unsigned height;
   unsigned mip_levels;
@@ -93,7 +93,7 @@ void texture_build_mipmaps(unsigned *img, unsigned min_w, unsigned min_h, unsign
       }
     }
   }
-  func_00116FB0(old_pixels);
+  heap_free(old_pixels);
 }
 
 int _func_00128450(char *param_1)
@@ -107,7 +107,7 @@ int _func_00128450(char *param_1)
     void func_00117130(...);
     void texture_build_mipmaps(...);
     int texture_load_desc(...);
-    void func_00116FB0(...);
+    void heap_free(...);
     char buf[256];
     int iVar7, uVar5, uVar6;
     strcpy(buf, param_1);
@@ -128,8 +128,8 @@ int _func_00128450(char *param_1)
     texture_build_mipmaps(iVar7, 1, 1, 0x20);
     func_00117130();
     uVar5 = texture_load_desc(iVar7);
-    func_00116FB0(*(int *)(iVar7 + 0x30));
-    func_00116FB0(iVar7);
+    heap_free(*(int *)(iVar7 + 0x30));
+    heap_free(iVar7);
     return uVar5;
 }
 
@@ -140,7 +140,7 @@ undefined4 func_00128540(undefined4 param_1)
   int texture_build_mipmaps(...);
   int func_00117130(...);
   int texture_load_desc(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int iVar1;
   undefined4 uVar2;
   
@@ -152,8 +152,8 @@ undefined4 func_00128540(undefined4 param_1)
   texture_build_mipmaps(iVar1,1,1,0x20);
   func_00117130();
   uVar2 = texture_load_desc(iVar1);
-  func_00116FB0(*(undefined4 *)(iVar1 + 0x30));
-  func_00116FB0(iVar1);
+  heap_free(*(undefined4 *)(iVar1 + 0x30));
+  heap_free(iVar1);
   return uVar2;
 }
 
@@ -180,7 +180,7 @@ int _func_001285D0(char *name)
 {
   extern char *D_00331AF0;
   unsigned char _func_00131A10(...); int _func_00126120(...); int _func_00139FC0(...); int _func_00126300(...);
-  void _func_00117100(); void _func_00117130(); int _func_0012E2E0(...); int _func_00139F00(...); int _func_00116FB0(...);
+  void _func_00117100(); void _func_00117130(); int _func_0012E2E0(...); int _func_00139F00(...); int heap_free(...);
   char buf[0x100];
   int h, r;
   strcpy(buf, name);
@@ -197,8 +197,8 @@ int _func_001285D0(char *name)
   h = _func_0012E2E0(name);
   _func_00117130();
   r = _func_00139F00(h);
-  _func_00116FB0(*(int *)(h + 0x24));
-  _func_00116FB0(h);
+  heap_free(*(int *)(h + 0x24));
+  heap_free(h);
   return r;
 }
 

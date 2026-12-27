@@ -21,7 +21,7 @@ void func_0003F990(int param_1)
   int func_00110760(...);
   int func_00036970(...);
   int func_00036B00(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int *piVar1;
   int iVar2;
   undefined1 local_100 [256];
@@ -92,7 +92,7 @@ void func_0003F990(int param_1)
   piVar1 = *(int **)(param_1 + 0x110);
   if (piVar1 != (int *)0x0) {
     switch(*piVar1) { case 0x15: func_00036970(param_1,piVar1);break; case 0x17:func_00036B00(param_1,piVar1);break; }
-    func_00116FB0(*(undefined4 *)(param_1 + 0x110));
+    heap_free(*(undefined4 *)(param_1 + 0x110));
     *(undefined4 *)(param_1 + 0x110) = 0;
   }
   return;

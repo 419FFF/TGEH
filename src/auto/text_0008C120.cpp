@@ -7,7 +7,7 @@ extern "C" void _ReadWriteBarrier(void);
 
 void func_0008C120(int param_1)
 {
-  int func_00116FB0(...);
+  int heap_free(...);
   struct E { char pad[0x18]; int p; char pad2[0xc]; };
   struct S { short a; short n; char pad[0x18]; E *e; };
   S *s = (S *)param_1;
@@ -17,14 +17,14 @@ void func_0008C120(int param_1)
   for (iVar2 = 0; iVar2 < s->n; iVar2++) {
     iVar1 = s->e[iVar2].p;
     if (iVar1 != 0) {
-      func_00116FB0(iVar1);
+      heap_free(iVar1);
     }
   }
   if (s->e != 0) {
-    func_00116FB0(s->e);
+    heap_free(s->e);
     s->e = 0;
   }
-  func_00116FB0(s);
+  heap_free(s);
 }
 
 extern "C" void *memset(void *, int, unsigned int);
@@ -89,19 +89,19 @@ static int D_002FE0C0;
 static int D_002FE0C4;
 void func_0008C290(void) {
  extern int D_002FE070;
- int func_0011B990(...),func_00116FB0(...),func_0008C120(...);
+ int func_0011B990(...),heap_free(...),func_0008C120(...);
  int i;
  for(i=0;i<D_002FE070;i++) {
   --*(short *)(*(int *)(D_002FE0C0+i*0x60+0x5c)+0x2a);
   func_0011B990(*(int *)(D_002FE0C0+i*0x60+0x5c));
  }
- func_00116FB0(D_002FE0C0);
+ heap_free(D_002FE0C0);
  int *node=(int *)(int)D_002FE0C4;
  while(node) {
   func_0008C120(*node);
   int *cur=node;
   node=(int *)node[1];
-  func_00116FB0(cur);
+  heap_free(cur);
  }
  D_002FE0C4=0;
 }

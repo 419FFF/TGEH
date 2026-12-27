@@ -16,12 +16,12 @@ undefined4 *func_000B5100(char *param_1,int param_2,int param_3) { int func_0011
 
 void func_000B5180(undefined4 *param_1)
 {
-  int func_00116FB0(...);
+  int heap_free(...);
   int func_0006EB40(...);
-  func_00116FB0(param_1[6]);
+  heap_free(param_1[6]);
   func_0006EB40(*param_1);
   func_0006EB40(param_1[1]);
-  func_00116FB0(param_1);
+  heap_free(param_1);
   return;
 }
 
@@ -62,7 +62,7 @@ int func_000B5240(unsigned int *p, unsigned int n) {
 
 void func_000B5350(unsigned int *p, unsigned int a)
 {
-    int func_00116FB0(...);
+    int heap_free(...);
     if (a >= p[6] && a < p[3] * p[2] + p[6]) {
         unsigned int i = (a - p[6]) / p[2];
         while ((*(unsigned int **)p[1])[i >> 5] & (1 << (i & 0x1f))) {
@@ -75,7 +75,7 @@ void func_000B5350(unsigned int *p, unsigned int a)
         p[4]--;
         return;
     }
-    func_00116FB0(a);
+    heap_free(a);
     p[4]--;
 }
 

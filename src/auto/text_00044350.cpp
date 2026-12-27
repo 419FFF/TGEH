@@ -386,7 +386,7 @@ static __forceinline void release_actor(int obj)
 {
   int func_00047040(...);
   int func_000487A0(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int func_000128D0(...);
   extern int D_00307D10;
   int state;
@@ -413,7 +413,7 @@ static __forceinline void release_actor(int obj)
     func_00047040(*(int *)(other + 0x6c));
   }
   func_000487A0(D_00307D10, *(int *)(state + 0x6c));
-  func_00116FB0(state);
+  heap_free(state);
   func_000128D0(obj);
   for (i = 0; i < 3; i++) {
     if (D_002EEAE4[i] == obj) {
@@ -438,7 +438,7 @@ void func_00044BC0(int obj)
 {
   int func_00047040(...);
   int func_000487A0(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int func_000128D0(...);
   extern int D_00307D10;
   int state;
@@ -465,7 +465,7 @@ void func_00044BC0(int obj)
     func_00047040(*(int *)(other + 0x6c));
   }
   func_000487A0(D_00307D10, *(int *)(state + 0x6c));
-  func_00116FB0(state);
+  heap_free(state);
   func_000128D0(obj);
   for (i = 0; i < 3; i++) {
     if (D_002EEAE4[i] == obj) {

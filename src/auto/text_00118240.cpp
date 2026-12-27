@@ -54,7 +54,7 @@ Model *func_00118240(char *name)
 {
   void func_00117130(void);
   void *func_00116A90(int, int, int);
-  void func_00116FB0(void *);
+  void heap_free(void *);
   int func_001295D0(int);
   int func_00117650(MeshPart *);
   int func_00132B80(int, int);
@@ -110,7 +110,7 @@ Model *func_00118240(char *name)
     func_00126300(file);
     for (i = 0; i < model->count; i++)
       func_00117710(&mesh->parts[i], &model->ents[i]);
-    func_00116FB0(data);
+    heap_free(data);
     return model;
   }
 
@@ -119,28 +119,28 @@ Model *func_00118240(char *name)
     if (mesh->parts[i].geom->indexCount == 0) {
       if (mesh->parts[i].shader->blend == 0)
         mesh->opaqueCount--;
-      func_00116FB0(mesh->parts[i].geom->indices);
-      if (mesh->parts[i].geom->vertices) func_00116FB0(mesh->parts[i].geom->vertices);
-      if (mesh->parts[i].geom->x14) func_00116FB0(mesh->parts[i].geom->x14);
-      if (mesh->parts[i].geom->x18) func_00116FB0(mesh->parts[i].geom->x18);
-      if (mesh->parts[i].geom->x1c) func_00116FB0(mesh->parts[i].geom->x1c);
-      if (mesh->parts[i].geom->x20) func_00116FB0(mesh->parts[i].geom->x20);
-      if (mesh->parts[i].geom->x24) func_00116FB0(mesh->parts[i].geom->x24);
-      if (mesh->parts[i].geom->x28) func_00116FB0(mesh->parts[i].geom->x28);
-      if (mesh->parts[i].geom->x30) func_00116FB0(mesh->parts[i].geom->x30);
+      heap_free(mesh->parts[i].geom->indices);
+      if (mesh->parts[i].geom->vertices) heap_free(mesh->parts[i].geom->vertices);
+      if (mesh->parts[i].geom->x14) heap_free(mesh->parts[i].geom->x14);
+      if (mesh->parts[i].geom->x18) heap_free(mesh->parts[i].geom->x18);
+      if (mesh->parts[i].geom->x1c) heap_free(mesh->parts[i].geom->x1c);
+      if (mesh->parts[i].geom->x20) heap_free(mesh->parts[i].geom->x20);
+      if (mesh->parts[i].geom->x24) heap_free(mesh->parts[i].geom->x24);
+      if (mesh->parts[i].geom->x28) heap_free(mesh->parts[i].geom->x28);
+      if (mesh->parts[i].geom->x30) heap_free(mesh->parts[i].geom->x30);
       for (j = 0; j < mesh->parts[i].layerCount; j++) {
         for (k = 0; k < 4; k++) {
           if (mesh->parts[i].shader->layers[j].tex[k])
-            func_00116FB0(mesh->parts[i].shader->layers[j].tex[k]);
+            heap_free(mesh->parts[i].shader->layers[j].tex[k]);
         }
       }
       if (mesh->parts[i].geom->strips) {
         for (j = 0; j < mesh->parts[i].geom->stripCount; j++)
-          func_00116FB0(mesh->parts[i].geom->strips[j]);
-        func_00116FB0(mesh->parts[i].geom->strips);
+          heap_free(mesh->parts[i].geom->strips[j]);
+        heap_free(mesh->parts[i].geom->strips);
       }
-      func_00116FB0(mesh->parts[i].geom);
-      func_00116FB0(mesh->parts[i].shader);
+      heap_free(mesh->parts[i].geom);
+      heap_free(mesh->parts[i].shader);
       for (j = i + 1; j < mesh->partCount; j++)
         mesh->parts[j - 1] = mesh->parts[j];
       mesh->partCount--;
@@ -184,7 +184,7 @@ Model *func_00118240(char *name)
 #pragma optimize("y", on)
 void _func_00118A80(int unused, unsigned char *p)
 {
-  int _func_00132C60(...); int _func_00129C90(...); int _func_0011B990(...); int _func_00116FB0(...); int _func_001296A0(...);
+  int _func_00132C60(...); int _func_00129C90(...); int _func_0011B990(...); int heap_free(...); int _func_001296A0(...);
   unsigned int i = 0;
   unsigned int j;
   int k;
@@ -203,13 +203,13 @@ void _func_00118A80(int unused, unsigned char *p)
           if (v) _func_0011B990(v);
         }
       }
-      if (EL[i].c) _func_00116FB0(EL[i].c);
+      if (EL[i].c) heap_free(EL[i].c);
       i++;
     } while (i < *(unsigned short*)(p + 4));
   }
-  _func_00116FB0(*(int*)(p + 8));
+  heap_free(*(int*)(p + 8));
   if (*(int*)(p + 0xc)) _func_001296A0(*(int*)(p + 0xc));
-  _func_00116FB0(p);
+  heap_free(p);
 }
 undefined4 func_00118B70(undefined4 *param_1)
 {
@@ -227,7 +227,7 @@ undefined4 func_00118B70(undefined4 *param_1)
 
 void _func_00118BA0(unsigned int *p)
 {
-  int func_00117100(...); int func_00116A90(...); int func_00117130(...); int func_00116FB0(...);
+  int func_00117100(...); int func_00116A90(...); int func_00117130(...); int heap_free(...);
   unsigned int i;
   unsigned int n = *p;
   *(unsigned short*)(p + 1) = 0;
@@ -247,7 +247,7 @@ void _func_00118BA0(unsigned int *p)
       if (*(int*)(buf[i].w[0x2c] + 0x2c) == 0) ((Blk118*)p[4])[a++] = buf[i];
       else ((Blk118*)p[4])[b++] = buf[i];
     }
-    func_00116FB0(buf);
+    heap_free(buf);
   }
 }
 

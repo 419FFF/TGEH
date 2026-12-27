@@ -154,9 +154,9 @@ bool func_0006EA30(Bitmap6EA30 *bm, unsigned int n, unsigned int *out)
 
 void func_0006EB40(undefined4 *param_1)
 {
-  int func_00116FB0(...);
-  func_00116FB0(*param_1);
-  func_00116FB0(param_1);
+  int heap_free(...);
+  heap_free(*param_1);
+  heap_free(param_1);
   return;
 }
 

@@ -86,11 +86,11 @@ char *func_001138A0(char *name)
 
 void func_00113980(undefined4 param_1, char *param_2)
 {
-  int func_00116FB0(...);
+  int heap_free(...);
   if (*param_2 == '\0') {
-    func_00116FB0(*(undefined4 *)(param_2 + 8));
+    heap_free(*(undefined4 *)(param_2 + 8));
   }
-  func_00116FB0(param_2);
+  heap_free(param_2);
   return;
 }
 
@@ -111,7 +111,7 @@ int func_001139B0(undefined4 param_1)
 void func_001139E0(unsigned int *p)
 {
   int func_00116A90(int, int, int);
-  void func_00116FB0(void *);
+  void heap_free(void *);
   unsigned int y, x;
   *(int *)p[6] = func_00116A90(0x1c, 1, 1);
   *(short *)(*(int *)p[6] + 2) = (short)p[0];
@@ -125,9 +125,9 @@ void func_001139E0(unsigned int *p)
         **(unsigned char **)p[6] |= 2;
     }
   }
-  func_00116FB0((void *)p[5]);
-  func_00116FB0((void *)p[4]);
-  func_00116FB0(p);
+  heap_free((void *)p[5]);
+  heap_free((void *)p[4]);
+  heap_free(p);
 }
 
 void func_00113AB0(int *p, int *q)
@@ -317,7 +317,7 @@ void func_00113EA0(int unused, unsigned char *map)
   int func_0011C3E0(...);
   int func_0013AF70(...);
   int func_00129C90(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   unsigned int i;
 
   func_0013AF50(D_0032615C);
@@ -336,9 +336,9 @@ void func_00113EA0(int unused, unsigned char *map)
       for (i = 0; i < (unsigned int)(*(unsigned short *)(map + 4) * *(unsigned short *)(map + 2)); i++) {
         func_00129C90((*(int **)(map + 0xc))[i]);
       }
-      func_00116FB0(*(int *)(map + 0xc));
+      heap_free(*(int *)(map + 0xc));
     }
-    func_00116FB0(map);
+    heap_free(map);
   }
 }
 

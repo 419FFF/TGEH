@@ -127,7 +127,7 @@ void _func_0011C1D0(void)
     extern void func_0011B990(unsigned int);
     extern void func_0011BB00(unsigned int);
     extern void func_0011C3E0(unsigned int);
-    extern void func_00116FB0(unsigned int);
+    extern void heap_free(unsigned int);
     extern void func_0013B280(int, int);
     struct E { char pad[0x18]; char state; char p2[3]; int a; int b; int c; short d; short e; short f; };
     #define CUR ((E *)D_00326900[0])
@@ -158,7 +158,7 @@ void _func_0011C1D0(void)
                 }
             } else if (st == 0) {
                 func_0011C3E0(D_00326900[0]);
-                func_00116FB0(D_00326900[0]);
+                heap_free(D_00326900[0]);
             } else if (st == 4) {
                 func_0011C3E0(D_00326900[0] + 0xc);
                 CUR->state = 2;
@@ -281,11 +281,11 @@ char *_func_0011C430(unsigned n, int **src, int arg)
 
 void func_0011C540(int p)
 {
-  int func_00116FB0(int);
+  int heap_free(int);
   unsigned int i;
   for (i = 0; i < *(unsigned int *)(p + 0xe0); ++i)
-    func_00116FB0(*(int *)(*(int *)(p + 0xe4) + i * 0x18 + 0x14));
-  func_00116FB0(*(int *)(p + 0xe4));
+    heap_free(*(int *)(*(int *)(p + 0xe4) + i * 0x18 + 0x14));
+  heap_free(*(int *)(p + 0xe4));
 }
 
 void func_0011C590(unsigned int x)

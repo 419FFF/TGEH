@@ -61,7 +61,7 @@ unsigned char func_000FB7C0(int param_1, int *param_2)
 {
   extern float D_001D57F0;
   int func_0007E570(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int func_00124B30(int, float, float, int);
   int stricmp_ci(...);
   int func_00124BB0(...);
@@ -74,7 +74,7 @@ unsigned char func_000FB7C0(int param_1, int *param_2)
 
   if (*(unsigned short *)(node + 0x10) & 0x2000) {
     func_0007E570(*(int *)(node + 0x60));
-    func_00116FB0(*(int *)(node + 0x60));
+    heap_free(*(int *)(node + 0x60));
     *(unsigned short *)(node + 0x10) &= ~0x2000;
   } else if (*(int *)(node + 0x60) != 0) {
     goto done;

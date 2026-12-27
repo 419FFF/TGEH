@@ -10,10 +10,10 @@ extern "C" char *strcpy(char *, const char *);
    whose body it has seen, so files that call it include it here. */
 static __declspec(noinline) void func_00073410(char **dst, const char *src)
 {
-    void func_00116FB0(char *);
+    void heap_free(char *);
     char *func_00116A90(int, int, int);
     if (*dst)
-        func_00116FB0(*dst);
+        heap_free(*dst);
     *dst = func_00116A90(strlen(src) + 1, 1, 1);
     strcpy(*dst, src);
 }

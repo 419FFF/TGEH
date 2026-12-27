@@ -5,13 +5,13 @@
 
 void _func_00129090(float *, int);
 
-void _func_00116FB0(int);
+void heap_free(int);
 void _func_00129590(int);
 
 void func_001295D0(int);
 void func_00126180(int);
 void func_00129620(int);
-void func_00116FB0(int);
+void heap_free(int);
 
 int _func_00129680(...);
 
@@ -35,6 +35,6 @@ void func_00129C70(int param_1, uint param_2, undefined4 param_3)
 }
 
 void func_00129C90(void) {
-    int func_00116FB0(...);
-    func_00116FB0();
+    int heap_free(...);
+    heap_free();
 }

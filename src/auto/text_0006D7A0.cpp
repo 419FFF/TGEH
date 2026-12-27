@@ -326,7 +326,7 @@ void func_0006E060(void)
 void func_0006E0C0(void)
 {
   extern int D_002F9C04;
-  int func_00116FB0(...);
+  int heap_free(...);
   extern undefined4 D_002F9C10;
   int iVar1;
   int iVar2;
@@ -334,7 +334,7 @@ void func_0006E0C0(void)
   iVar2 = D_002F9C04;
   while (iVar2 != 0) {
     iVar1 = *(int *)(iVar2 + 0x10);
-    func_00116FB0(iVar2);
+    heap_free(iVar2);
     iVar2 = iVar1;
   }
   D_002F9C04 = 0;

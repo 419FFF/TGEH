@@ -269,7 +269,7 @@ void func_00113430(SkelSrc_00113430 *p)
   void *func_00116A90(int, int, int);
   int stricmp_ci(char *, char *);
   int func_0012F2E0(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   Skel_00113430 *s = (Skel_00113430 *)func_00116A90(0x4c, 1, 1);
   unsigned int i, j, k, n;
 
@@ -314,6 +314,6 @@ void func_00113430(SkelSrc_00113430 *p)
     if (parent != -1)
       func_0012F2E0(&s->nodes[idx].mb0, &s->nodes[parent].m70);
   }
-  func_00116FB0(p->nodes);
-  func_00116FB0(p);
+  heap_free(p->nodes);
+  heap_free(p);
 }

@@ -13,7 +13,7 @@ void Level_Load(char *name)
   extern char D_001DC90C[], D_001DC904[], D_001DC8FC[], D_001DC8F4[], D_001DC8EC[], D_001DC8DC[], D_001D29C7[];
   int func_00101610(...), func_0009A0D0(...), func_00104190(...), func_00068800(...), stricmp_ci(...);
   int func_00131990(...), func_00116A90(...), func_000ECE40(...), func_0013B7E0(...), func_00105D10(...);
-  int func_00116FB0(...), func_0009A160(...);
+  int heap_free(...), func_0009A160(...);
   int func_000ECB90(...);
   char buf[128];
   int mode;
@@ -59,7 +59,7 @@ void Level_Load(char *name)
   func_00131990(D_001D29C7);
   func_00131990(D_001D29C7);
   func_00105D10(D_001D29C7);
-  func_00116FB0(D_0032459C);
+  heap_free(D_0032459C);
   if (D_00313B54 != 2 && D_00313B54 != 1) {
     *(short *)(*(int *)(D_00307D08 + 0x10) + D_00313A94 * 0x18 + 0x10) = 0;
     func_0009A160();

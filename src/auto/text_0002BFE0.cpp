@@ -9,7 +9,7 @@ int __cdecl func_0002BFE0(int param_1)
 {
   extern int __cdecl func_0009CDE0(int);
   extern int __cdecl func_0002A0C0(int);
-  extern int __cdecl func_00116FB0(int);
+  extern int __cdecl heap_free(int);
   int p = *((int *) (param_1 + 0x110));
   int q = *((int *) (p + 0x9c));
   if (*((int *) (p + 0x9c)))
@@ -17,7 +17,7 @@ int __cdecl func_0002BFE0(int param_1)
     func_0009CDE0(q);
   }
   func_0002A0C0(param_1);
-  return func_00116FB0(*((int *) (param_1 + 0x110)));
+  return heap_free(*((int *) (param_1 + 0x110)));
 }
 
 void func_0002C020(int *param)
@@ -26,7 +26,7 @@ void func_0002C020(int *param)
     extern int *object_get_property(int *, void *, int);
     extern int find_object_by_name(int);
     extern int func_00110300(int, int, int);
-    extern int func_00116FB0(int);
+    extern int heap_free(int);
     extern void func_00110060(int, int);
     extern void func_001100A0(int, int **);
     extern int D_00308158;
@@ -42,7 +42,7 @@ void func_0002C020(int *param)
     else
         s[1] = func_00110300(*(int *)(D_00308158 + 0x2c), *name, 0);
     if (s[1] == 0) {
-        func_00116FB0(obj[0x44]);
+        heap_free(obj[0x44]);
         return;
     }
     s[0x1b] = *object_get_property(obj, &D_001D3A78, 0);

@@ -130,7 +130,7 @@ void func_000F7CE0(void)
   extern int D_00324B00;
   int func_0011B990(...);
   int func_0006F7B0(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int func_00110760(...);
   int func_0011B610(...);
   int func_001103C0(...);
@@ -142,7 +142,7 @@ void func_000F7CE0(void)
         *(int *)(D_00324968[i] + 0x278) = 0;
       }
       func_0006F7B0(D_00324968[i]);
-      func_00116FB0(*(int *)(D_00324968[i] + 0x280));
+      heap_free(*(int *)(D_00324968[i] + 0x280));
       func_00110760(D_00324968[i]);
       i++;
     } while (i < D_00324AF8);

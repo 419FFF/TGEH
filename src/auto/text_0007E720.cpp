@@ -44,7 +44,7 @@ void func_0007E720(void)
   float func_00131210(float);
   float func_0012E9D0(float *);
   int func_0007E630(int, float *, float *, float);
-  int func_00116FB0(void *);
+  int heap_free(void *);
   void *func_00116A90(int, int, int);
   int vec3_cross(float *, float *, float *);
   float func_0012EA60(float *);
@@ -115,9 +115,9 @@ void func_0007E720(void)
       p = (Tri *)D_0032F710;
       if (n > obj->cap) {
         if (obj->pts != 0) {
-          func_00116FB0(obj->pts);
+          heap_free(obj->pts);
           obj->pts = 0;
-          func_00116FB0(obj->uvs);
+          heap_free(obj->uvs);
           obj->uvs = 0;
         }
         obj->cap = (unsigned short)n;

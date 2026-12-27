@@ -5,13 +5,13 @@
 
 void _func_00129090(float *, int);
 
-void _func_00116FB0(int);
+void heap_free(int);
 void _func_00129590(int);
 
 void func_001295D0(int);
 void func_00126180(int);
 void func_00129620(int);
-void func_00116FB0(int);
+void heap_free(int);
 
 int _func_00129680(...);
 
@@ -38,7 +38,7 @@ int func_001298E0(int src_data, int quad_data, unsigned int vert_count, unsigned
         __forceinline List() : a(0), b(0), c(0) {}
     };
     int func_00116A90(...);
-    int func_00116FB0(...);
+    int heap_free(...);
     int list_push_front(...);
     int func_0011C3E0(...);
     int func_001292B0(...);
@@ -82,7 +82,7 @@ int func_001298E0(int src_data, int quad_data, unsigned int vert_count, unsigned
     int item = lists[cur].a;
     tree[0] = *(int *)(item + 8);
     func_0011C3E0(item);
-    func_00116FB0(item);
+    heap_free(item);
     Out *out = (Out *)func_00129820(tree);
     char *root = (char *)tree[0];
     if (root) {
@@ -90,18 +90,18 @@ int func_001298E0(int src_data, int quad_data, unsigned int vert_count, unsigned
             func_00129750(*(void **)(root + 0x6c));
             func_00129750(*(char **)(root + 0x6c) + 0x70);
         } else {
-            func_00116FB0(*(void **)(root + 0x6c));
+            heap_free(*(void **)(root + 0x6c));
         }
         root = (char *)tree[0];
         if (*(short *)(root + 0x68) == 0) {
             func_00129710(*(void **)(root + 0x6c));
             func_00129710(*(char **)(root + 0x6c) + 0x70);
-            func_00116FB0(*(void **)(root + 0x6c));
+            heap_free(*(void **)(root + 0x6c));
         }
-        func_00116FB0(tree[0]);
+        heap_free(tree[0]);
     }
-    func_00116FB0(tree[2]);
-    func_00116FB0(tree);
+    heap_free(tree[2]);
+    heap_free(tree);
     out->verts = (Vert *)func_00116A90(vert_count * 0xc, 1, 0);
     out->count = 0;
     for (i = 0; i < vert_count; i++)

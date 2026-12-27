@@ -45,7 +45,7 @@ static __declspec(noinline) void _func_00095CF0(float *tris, unsigned int n)
   int func_00116A90(int, int, int);
   int func_00117130(void);
   int func_00116E50(void *, int, int, int);
-  int func_00116FB0(void *);
+  int heap_free(void *);
   Part *parts;
   unsigned int i;
 
@@ -85,7 +85,7 @@ static __declspec(noinline) void _func_00095CF0(float *tris, unsigned int n)
       parts[i].count[s] = 0;
     }
   }
-  func_00116FB0(((Mesh *)D_00307C0C)->parts);
+  heap_free(((Mesh *)D_00307C0C)->parts);
   ((Mesh *)D_00307C0C)->parts = parts;
   ((Mesh *)D_00307C0C)->part_max = ((Mesh *)D_00307C0C)->part_count;
 }
@@ -160,7 +160,7 @@ void func_00096090(void)
   int func_00116A90(...);
   int func_00117130(...);
   int func_00124BF0(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   unsigned int g;
   unsigned int i;
   int s;
@@ -202,7 +202,7 @@ void func_00096090(void)
         last = sorted->value;
         sorted = sorted->next;
       }
-      func_00116FB0(nodes);
+      heap_free(nodes);
     }
   }
 }
@@ -229,7 +229,7 @@ int *func_00096230(int *obj)
   void func_0011A5E0(Ent *, int);
   void func_0011AFD0(Ent *, void *, void *, void *);
   void func_0011A5A0(Ent *);
-  void func_00116FB0(void *);
+  void heap_free(void *);
   float func_00131210(float);
   void func_00095EF0(void);
   void func_00096090(void);
@@ -350,7 +350,7 @@ int *func_00096230(int *obj)
   D_0032F738 = 0;
   D_0032F734 = 0;
   D_0032F740 = 0;
-  func_00116FB0(tris);
+  heap_free(tris);
   func_00095EF0();
   for (i = 0; i < ((Mesh *)D_00307C0C)->used; i++) {
     for (j = i + 1; j < ((Mesh *)D_00307C0C)->used; j++) {
@@ -382,22 +382,22 @@ int *func_00096230(int *obj)
 
 int func_00110760(int);
 int func_00110330(int, int);
-extern int func_00116FB0(int);
+extern int heap_free(int);
 void func_000968D0(int *p) {
     struct Entry { char pad0[0x20]; int unk20[1]; int unk24; int unk28[1]; int unk2C; };
     unsigned int i;
     int j;
-    func_00116FB0(p[5]);
+    heap_free(p[5]);
     if ((unsigned)p[1] > 0) {
         for (i = 0; i < (unsigned)p[2]; ++i) {
             for (j = 0; j < 1; j++) {
-                func_00116FB0(((Entry *)*p)[i].unk28[j]);
-                func_00116FB0(((Entry *)*p)[i].unk20[j]);
+                heap_free(((Entry *)*p)[i].unk28[j]);
+                heap_free(((Entry *)*p)[i].unk20[j]);
             }
         }
-        func_00116FB0(*p);
+        heap_free(*p);
     }
-    func_00116FB0((int)p);
+    heap_free((int)p);
 }
 
 undefined4 func_00096940(int param_1)
@@ -613,7 +613,7 @@ void func_00096EB0(int param_1)
 {
   int func_0011B990(...);
   int __stdcall func_0014DF80(int);
-  int func_00116FB0(...);
+  int heap_free(...);
   int func_000968D0(...);
   short *psVar1;
   
@@ -626,7 +626,7 @@ void func_00096EB0(int param_1)
   *(undefined4 *)(param_1 + 0xf8) = 0;
   func_0014DF80((int)(*(undefined4 *)(param_1 + 0xfc)));
   *(undefined4 *)(param_1 + 0xfc) = 0;
-  func_00116FB0(0);
+  heap_free(0);
   func_000968D0(*(undefined4 *)(param_1 + 0xf4));
   return;
 }

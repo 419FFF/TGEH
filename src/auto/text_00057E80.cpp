@@ -9,13 +9,13 @@ extern void func_0007E470(void*);
 void func_00057E80(int param_1)
 {
   int func_000A1C00(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int iVar1;
   
   iVar1 = *(int *)(param_1 + 0x110);
   func_000A1C00(*(undefined4 *)(iVar1 + 0x18));
   func_000A1C00(*(undefined4 *)(iVar1 + 0x14));
-  func_00116FB0(iVar1);
+  heap_free(iVar1);
   return;
 }
 
@@ -46,8 +46,8 @@ int func_00056C00(...);
 void _func_00057F50(int p){extern char D_001D2C3C;int s=*(int*)(p+0x110);switch(*(int*)(s+0x254)){case 0:*(int*)s=2;func_0012E750(s+0x6c);func_00056D50(p,s);*(int*)(s+0x254)=1;case 1:if(*(char*)(p+0x174)){*(int*)(s+0x254)=2;*(char*)(p+0x174)=0;}break;case 2:{*(int*)(s+0x254)=3;int a=func_0009CC90(p,&D_001D2C3C)+0x54;*(int*)(s+0x6c)=*(int*)a;*(int*)(s+0x70)=*(int*)(a+4);*(int*)(s+0x74)=*(int*)(a+8);}case 3:(void)func_0012E7B0(s+0x138,s+0x290);break;case 4:{int a=anim_is_playing(p+0x64);if(!a)*(int*)*(int*)(s+0x2a0)=0;}}if(*(int*)(s+0x254)!=4)func_00056C00(p,s);}
 
 void func_00058040(int p) {
- extern int D_00307D10; int func_000487A0(...); int func_00116FB0(...);
- int q=*(int*)(p+0x110); func_000487A0(D_00307D10,*(int*)(q+0x68)); func_00116FB0(q); *(int*)(p+0x110)=0;
+ extern int D_00307D10; int func_000487A0(...); int heap_free(...);
+ int q=*(int*)(p+0x110); func_000487A0(D_00307D10,*(int*)(q+0x68)); heap_free(q); *(int*)(p+0x110)=0;
 }
 
 extern "C" void* memset(void*, int, unsigned);
@@ -196,11 +196,11 @@ void _func_00058200(int p)
 }
 
 void func_000584D0(int p) {
- int func_000A1C00(...),func_00116FB0(...);
+ int func_000A1C00(...),heap_free(...);
  int s=*(int*)(p+0x110);
  func_000A1C00(*(int*)(s+0x14)); func_000A1C00(*(int*)(s+0x10));
  func_000A1C00(*(int*)(s+8)); func_000A1C00(*(int*)(s+0xc));
- func_00116FB0(s);
+ heap_free(s);
 }
 
 void func_00058510(int p)

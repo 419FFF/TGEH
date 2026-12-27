@@ -41,7 +41,7 @@ int func_00117130(...);
 int func_0012DF90(...);
 S9_0012DFD0 func_00128050(unsigned int, unsigned int, unsigned int, unsigned int, int);
 int func_00127B70(int, int, S9_0012DFD0);
-int func_00116FB0(...);
+int heap_free(...);
 extern char D_0000FF00;
 int _func_0012DFD0(int path)
 {
@@ -97,7 +97,7 @@ int _func_0012DFD0(int path)
             }
         }
     }
-    func_00116FB0(buf);
+    heap_free(buf);
     return (int)tex;
 }
 

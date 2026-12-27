@@ -182,22 +182,22 @@ void func_0009C1F0(int param_1, undefined4 param_2)
 
 void func_0009C240(int p)
 {
- int func_00116FB0(...); int func_001160B0(...); int func_00116160(...); int func_000A1CB0(...);
+ int heap_free(...); int func_001160B0(...); int func_00116160(...); int func_000A1CB0(...);
  unsigned int i;
- if(*(int *)(p+0x28)) func_00116FB0(*(int *)(p+0x28));
+ if(*(int *)(p+0x28)) heap_free(*(int *)(p+0x28));
  if(*(int *)(p+0x5c)) {
   i=0;
   if(*(unsigned char *)(p+0x57)>0) do {
    func_001160B0(*(int *)(*(int *)(p+0x5c)+i*4)); ++i;
   } while(i<*(unsigned char *)(p+0x57));
-  func_00116FB0(*(int *)(p+0x5c));
+  heap_free(*(int *)(p+0x5c));
  }
  if(*(int *)(p+0x58)) {
   i=0;
   if(*(unsigned char *)(p+0x56)>0) do {
    func_00116160(*(int *)(*(int *)(p+0x58)+i*4)); ++i;
   } while(i<*(unsigned char *)(p+0x56));
-  func_00116FB0(*(int *)(p+0x58));
+  heap_free(*(int *)(p+0x58));
  }
  if((*(unsigned char *)(p+0x11)&0x40)==0) func_000A1CB0(p+0x64);
  *(short *)(*(int *)(p+0x18)+0x2a) -= 1;

@@ -194,15 +194,15 @@ void func_000667E0(void)
 
 void func_000669E0(void)
 {
-  int func_0011B990(...), func_00116FB0(...);
+  int func_0011B990(...), heap_free(...);
   extern int D_002F77AC, D_002F7784, D_002F7798, D_002F77A0, D_002F779C;
   func_0011B990(D_002F77AC);
   int i = 0;
   D_002F77AC = 0;
   func_0011B990(D_002F7784);
   func_0011B990(D_002F7798);
-  while (i < D_002F77A0) { func_00116FB0(*(int *)(D_002F779C + i * 8)); ++i; }
-  func_00116FB0(D_002F779C);
+  while (i < D_002F77A0) { heap_free(*(int *)(D_002F779C + i * 8)); ++i; }
+  heap_free(D_002F779C);
 }
 
 void func_00066A50(float *color, float *rect, int *uv0, int *uv1)

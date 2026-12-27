@@ -123,7 +123,7 @@ extern int D_003028D4;
 void func_00011CB0(void *, void *);
 char func_0008C740(int);
 void func_0008C120(int);
-void func_00116FB0(int);
+void heap_free(int);
 int func_00131990(int);
 int func_0011BF40(int,int);
 int func_0011BDD0(int,int);

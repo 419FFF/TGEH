@@ -51,11 +51,11 @@ void func_00067CD0(void){extern int D_00308158; extern int D_001D573C; extern un
 void func_00067D50(void)
 {
   extern int *D_002F77B0;
-  int func_00116FB0(...);
+  int heap_free(...);
   extern undefined4 D_002F77B4;
   extern undefined4 D_002F77B8;
   if (D_002F77B0 != 0) {
-    func_00116FB0(D_002F77B0);
+    heap_free(D_002F77B0);
   }
   D_002F77B0 = 0;
   D_002F77B4 = 0;

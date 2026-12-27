@@ -112,7 +112,7 @@ void _func_0004DCE0(char *p)
 }
 void func_0004E9B0(int param) {
     int func_000487A0(int, int);
-    int func_00116FB0(int);
+    int heap_free(int);
     int func_000A1C00(int);
     extern int D_00307D10;
     extern int D_002EEB80;
@@ -126,7 +126,7 @@ void func_0004E9B0(int param) {
             D_002EEB84[i]=0;
             --D_002EEB88;
             if (D_002EEB88 == 0) {
-                func_00116FB0((int)D_002EEB84);
+                heap_free((int)D_002EEB84);
                 D_002EEB80=0;
                 D_002EEB84=0;
                 break;
@@ -135,6 +135,6 @@ void func_0004E9B0(int param) {
     }
     func_000A1C00(obj[0x264/4]);
     func_000A1C00(obj[0x260/4]);
-    func_00116FB0(*(int *)(param+0x110));
+    heap_free(*(int *)(param+0x110));
 }
 

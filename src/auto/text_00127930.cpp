@@ -19,7 +19,7 @@ struct PixelFormat127D60 {
 #define CHANNEL127D60(c, cs) (((((pixel & old.c) >> ((unsigned short *)&old.cs)[0]) << ((unsigned short *)&old.cs)[1]) >> ((unsigned short *)&format.cs)[1]) << ((unsigned short *)&format.cs)[0])
 struct E38 { char pad[0x18]; int f18; char pad2[0x1c]; };
 struct E130 { char pad[0x18]; int n; E38 *a; char pad2[0x110]; };
-int _func_00116FB0(...);
+int heap_free(...);
 int _func_0013AB30(...);
 int _func_0013ADF0(...);
 int stricmp_ci(...);
@@ -60,10 +60,10 @@ char func_00127930(int param_1)
 }
 int _func_00127A10(unsigned int n,void *src){int b=_func_00116070(_D_00331AD0,0x54);*(unsigned int*)(b+0x4c)=n;void *d=(void*)_func_00116A90(n,1,1);*(void**)(b+0x50)=d;memcpy(d,src,n);return b;}
 
-int func_00116FB0(int);
+int heap_free(int);
 int _func_00127A60(int p)
 {
-  return _func_00116FB0(*(int *)(p + 0x50));
+  return heap_free(*(int *)(p + 0x50));
 }
 
 int func_00127A70(int p) { return *(int *)(*(int *)(p + 0xc) + 0x4c) - 1; }
@@ -132,11 +132,11 @@ unsigned int *func_00127B70(unsigned int width, unsigned int height, PixelFormat
 
 void func_00127C30(int param_1)
 {
-  int func_00116FB0(...);
+  int heap_free(...);
   if (*(int *)(param_1 + 0x30) != 0) {
-    func_00116FB0(*(int *)(param_1 + 0x30));
+    heap_free(*(int *)(param_1 + 0x30));
   }
-  func_00116FB0(param_1);
+  heap_free(param_1);
   return;
 }
 
@@ -195,7 +195,7 @@ void func_00127D60(unsigned *p, PixelFormat127D60 format)
 {
   unsigned func_00127C50(unsigned *);
   void *func_00116A90(unsigned, int, int);
-  void func_00116FB0(void *);
+  void heap_free(void *);
   if (p[7] == format.a && p[1] == format.r && p[3] == format.g && p[5] == format.b && p[0] == format.flags)
     return;
   PixelFormat127D60 old;
@@ -236,7 +236,7 @@ void func_00127D60(unsigned *p, PixelFormat127D60 format)
     dst += size;
   }
   *(PixelFormat127D60 *)p = format;
-  func_00116FB0(oldData);
+  heap_free(oldData);
 }
 extern unsigned short D_0000FFFF;
 void _func_00127FF0(unsigned short *p)

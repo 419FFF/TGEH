@@ -136,7 +136,7 @@ void func_0009CE80(int p)
  int strnicmp_ci(...),func_0013E600(...);
  void _func_000688D0(int);
  void func_0001AC90(int),func_000688D0(int),func_0001CBF0(int),func_00027600(int),func_00105360(int),func_001027B0(int),func_0001B3E0(int);
- void func_0007E570(int),func_00116FB0(int),func_00124B70(int),func_00088940(int,int),func_0009CDE0(int),func_0011C3E0(int),func_0009C240(int);
+ void func_0007E570(int),heap_free(int),func_00124B70(int),func_00088940(int,int),func_0009CDE0(int),func_0011C3E0(int),func_0009C240(int);
  char buf[256];
  unsigned i;
  char *q;
@@ -161,16 +161,16 @@ void func_0009CE80(int p)
  case 11:func_0001B3E0(p);break;
  }
  if(*(int*)(p+96)){
- if(*(unsigned char*)(p+17)&32){func_0007E570(*(int*)(p+96));func_00116FB0(*(int*)(p+96));}
+ if(*(unsigned char*)(p+17)&32){func_0007E570(*(int*)(p+96));heap_free(*(int*)(p+96));}
  else func_00124B70(*(int*)(p+96));
  }
  if(*(int*)(p+44)&&*(char*)(p+18)!=9){func_00088940(*(int*)(p+44),1);func_0009CDE0(*(int*)(p+44));}
- func_0011C3E0(p);func_0009C240(p);func_00116FB0(p);
+ func_0011C3E0(p);func_0009C240(p);heap_free(p);
  unsigned count=D_003104B4;
  for(i=0;i<count;++i)if(g_objects[i]==p)g_objects[i]=0;
 }
 
-void func_0009D080(void){extern int D_00308158,D_003104B4,D_0030BFE0,D_0030C498;extern int g_objects[],D_0030BFE8[];extern int func_0009CE80(...),func_0011B990(...),func_00116FB0(...);int i;int base=D_00308158;int obj=*(int*)(base+0x18);i=D_003104B4;--i;if(i<0)goto done1;do{int x=g_objects[i];if(x)func_0009CE80(x);}while(--i>=0);done1:func_0011B990(obj);if(D_0030BFE0){func_00116FB0(D_0030BFE0);D_0030BFE0=0;}unsigned i2=0;if((unsigned)D_0030C498>0)do{func_00116FB0(D_0030BFE8[i2]);}while(++i2<(unsigned)D_0030C498);D_0030C498=0;D_003104B4=0;}
+void func_0009D080(void){extern int D_00308158,D_003104B4,D_0030BFE0,D_0030C498;extern int g_objects[],D_0030BFE8[];extern int func_0009CE80(...),func_0011B990(...),heap_free(...);int i;int base=D_00308158;int obj=*(int*)(base+0x18);i=D_003104B4;--i;if(i<0)goto done1;do{int x=g_objects[i];if(x)func_0009CE80(x);}while(--i>=0);done1:func_0011B990(obj);if(D_0030BFE0){heap_free(D_0030BFE0);D_0030BFE0=0;}unsigned i2=0;if((unsigned)D_0030C498>0)do{heap_free(D_0030BFE8[i2]);}while(++i2<(unsigned)D_0030C498);D_0030C498=0;D_003104B4=0;}
 
 unsigned char func_0009D110(int a,int p){extern int func_0012F120(...),object_get_property(...);extern void func_0012FE20(int,float,float,float);extern float D_001D2BC0;extern char D_001D2BC4,D_001D2BD8;func_0012F120(p);float*v=(float*)object_get_property(a,&D_001D2BC4,0);if(!v)return 0;float z=(float)((long double)v[2]*(long double)D_001D2BC0);float y=(float)((long double)v[1]*(long double)D_001D2BC0);float x=(float)((long double)v[0]*(long double)D_001D2BC0);func_0012FE20(p,x,y,z);int*w=(int*)object_get_property(a,&D_001D2BD8,0);if(!w)return 0;*(int*)(p+0x30)=w[0];*(int*)(p+0x34)=w[1];*(int*)(p+0x38)=w[2];return 1;}
 

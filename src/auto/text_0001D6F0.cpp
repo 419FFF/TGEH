@@ -233,7 +233,7 @@ void func_0001D6F0(int p)
   }
 }
 
-void func_0001DDF0(int p) { int func_000487A0(...),func_000A1C00(...),func_00116FB0(...);extern undefined4 D_00307D10;int q=*(int*)(p+0x110);func_000487A0(D_00307D10,*(undefined4*)(q+0x6c));func_000A1C00(*(undefined4*)(q+0x268));func_000A1C00(*(undefined4*)(q+0x270));func_000A1C00(*(undefined4*)(q+0x26c));func_00116FB0(q);}
+void func_0001DDF0(int p) { int func_000487A0(...),func_000A1C00(...),heap_free(...);extern undefined4 D_00307D10;int q=*(int*)(p+0x110);func_000487A0(D_00307D10,*(undefined4*)(q+0x6c));func_000A1C00(*(undefined4*)(q+0x268));func_000A1C00(*(undefined4*)(q+0x270));func_000A1C00(*(undefined4*)(q+0x26c));heap_free(q);}
 
 void func_0001DE40(int p)
 {
@@ -433,13 +433,13 @@ void func_0001E4C0(int param_1)
   int func_000487A0(...);
   extern undefined4 D_00307D10;
   int func_000A1C00(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int iVar1;
   
   iVar1 = *(int *)(param_1 + 0x110);
   func_000487A0(D_00307D10,*(undefined4 *)(iVar1 + 0x68));
   func_000A1C00(*(undefined4 *)(iVar1 + 0x254));
-  func_00116FB0(iVar1);
+  heap_free(iVar1);
   return;
 }
 

@@ -31,25 +31,25 @@ extern "C" char *strcpy(char *, const char *);
 
 void func_000A1BB0(int param_1,int param_2) { int func_000A18A0(...);extern int _D_003080AC; unsigned char *p=(unsigned char*)param_1; int v; if(p[0x10]&8){ v=3; } else { v=(_D_003080AC!=0)+1; } func_000A18A0(p+0x64,param_2,v); }
 
-void func_000A1C00(int param_1) { int func_00115E40(...);int func_0011C3E0(...);int func_00116FB0(...);int esi=param_1;int eax=*(int*)(esi+0x18);if(*(int*)(eax+0x20)==esi)*(int*)(eax+0x20)=0;int edi=0;if(*(unsigned short*)(esi+0xc)>0){do{eax=*(int*)(esi+0x10);eax=*(int*)(eax+edi*8);if(eax)func_00115E40(eax);unsigned int ecx=*(unsigned short*)(esi+0xc);++edi;}while((unsigned int)edi<*(unsigned short*)(esi+0xc));}func_0011C3E0(esi);func_00116FB0(esi);}
+void func_000A1C00(int param_1) { int func_00115E40(...);int func_0011C3E0(...);int heap_free(...);int esi=param_1;int eax=*(int*)(esi+0x18);if(*(int*)(eax+0x20)==esi)*(int*)(eax+0x20)=0;int edi=0;if(*(unsigned short*)(esi+0xc)>0){do{eax=*(int*)(esi+0x10);eax=*(int*)(eax+edi*8);if(eax)func_00115E40(eax);unsigned int ecx=*(unsigned short*)(esi+0xc);++edi;}while((unsigned int)edi<*(unsigned short*)(esi+0xc));}func_0011C3E0(esi);heap_free(esi);}
 
 void func_000A1C50(int param_1,int param_2) { int func_000A18A0(...);extern int D_001D756C,D_001D29C7;int a,b;if(*(char*)(param_1+0x30)){a=func_000A18A0(param_1,&D_001D756C,param_2);*(int*)(param_1+0x18)=a;b=func_000A18A0(param_1,&D_001D756C,param_2);*(int*)(param_1+0x1c)=b;}else{a=func_000A18A0(param_1,&D_001D29C7,param_2);*(int*)(param_1+0x18)=a;b=func_000A18A0(param_1,&D_001D29C7,param_2);*(int*)(param_1+0x1c)=b;}}
 
 void func_000A1CB0(int *p)
 {
   int func_00116160(int);
-  void func_00116FB0(...);
+  void heap_free(...);
   unsigned int i;
   while (*p)
     func_000A1C00(*(int *)(*p + 8));
   for (i = 0; i < (unsigned int)p[4]; i++)
     func_00116160(*(int *)(p[5] + i * 0x18 + 0x10));
-  func_00116FB0(p[5]);
+  heap_free(p[5]);
 }
 
 extern int func_00115F60(int, int);
 extern void func_000A1C00(...);
-extern void func_00116FB0(...);
+extern void heap_free(...);
 
 extern float float_0_0;
 extern float _func_00116480(int);

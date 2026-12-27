@@ -33,7 +33,7 @@ void func_0009C300(void)
   int func_0013E600(...);
   int func_00116A90(...);
   int string_pool_add(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   unsigned int total;
   unsigned int i, j, k, n;
 
@@ -73,7 +73,7 @@ void func_0009C300(void)
               n++;
             }
           }
-          func_00116FB0(old);
+          heap_free(old);
         }
         e->type = 3;
       }

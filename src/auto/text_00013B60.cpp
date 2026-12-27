@@ -144,8 +144,8 @@ void func_00013B60(int p)
 #pragma optimize("", on)
 int _func_00013E30(void *arg)
 {
-    int _func_00116FB0(...);
-    return _func_00116FB0(*(int *)((char *)arg + 0x110));
+    int heap_free(...);
+    return heap_free(*(int *)((char *)arg + 0x110));
 }
 
 void func_00013E50(int p)

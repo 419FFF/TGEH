@@ -150,7 +150,7 @@ void func_00093990(void)
   D_00306E68->flag = 0;
 }
 
-void _func_00093B10(int p){extern int _D_00306E68;int _func_00116FB0(...);int _func_000968D0(...);int _func_0011B990(...);int x=*(int*)(p+0x104);_D_00306E68=p;if(x){_func_00116FB0(x);p=_D_00306E68;*(int*)(p+0x104)=0;}_func_000968D0(*(int*)(p+0xf8));_func_00116FB0(*(int*)(_D_00306E68+0x514));_func_00116FB0(*(int*)(_D_00306E68+0x518));int base=_D_00306E68;x=*(int*)(base+0x508);if(x){*(short*)(x+0x2a)=*(short*)(x+0x2a)-1;x=*(int*)(base+0x508);_func_0011B990(x);*(int*)(_D_00306E68+0x508)=0;}}
+void _func_00093B10(int p){extern int _D_00306E68;int heap_free(...);int _func_000968D0(...);int _func_0011B990(...);int x=*(int*)(p+0x104);_D_00306E68=p;if(x){heap_free(x);p=_D_00306E68;*(int*)(p+0x104)=0;}_func_000968D0(*(int*)(p+0xf8));heap_free(*(int*)(_D_00306E68+0x514));heap_free(*(int*)(_D_00306E68+0x518));int base=_D_00306E68;x=*(int*)(base+0x508);if(x){*(short*)(x+0x2a)=*(short*)(x+0x2a)-1;x=*(int*)(base+0x508);_func_0011B990(x);*(int*)(_D_00306E68+0x508)=0;}}
 
 void func_00093BA0(void)
 {

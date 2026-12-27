@@ -76,7 +76,7 @@ void _func_00125D20(int *p, char *name, int arg) {
 
 void func_00125D90(int param_1)
 {
-  int func_00116FB0(...);
+  int heap_free(...);
   extern undefined4 D_0033153C;
   int i;
   int *a;
@@ -84,11 +84,11 @@ void func_00125D90(int param_1)
   while (0 < *(int *)(param_1 + 0x48)) {
     func_00125D90(**(undefined4 **)(param_1 + 0x4c));
   }
-  func_00116FB0(*(undefined4 *)(param_1 + 0x4c));
+  heap_free(*(undefined4 *)(param_1 + 0x4c));
   for (i = 0; i < *(int *)(param_1 + 0x50); i++) {
-    func_00116FB0(*(undefined4 *)(*(int *)(param_1 + 0x54) + i * 4));
+    heap_free(*(undefined4 *)(*(int *)(param_1 + 0x54) + i * 4));
   }
-  func_00116FB0(*(undefined4 *)(param_1 + 0x54));
+  heap_free(*(undefined4 *)(param_1 + 0x54));
   a = *(int **)(param_1 + 0x58);
   for (i = 0; i < a[0x12]; i++) {
     if (((int *)a[0x13])[i] == param_1) {
@@ -99,10 +99,10 @@ void func_00125D90(int param_1)
       break;
     }
   }
-  func_00116FB0(param_1);
+  heap_free(param_1);
   if (*(int *)(D_0033153C + 0x48) == 0) {
-    func_00116FB0(*(undefined4 *)(D_0033153C + 0x4c));
-    func_00116FB0(D_0033153C);
+    heap_free(*(undefined4 *)(D_0033153C + 0x4c));
+    heap_free(D_0033153C);
     D_0033153C = 0;
   }
 }
@@ -251,24 +251,24 @@ void func_00126170(int param_1, undefined4 param_2)
 }
 
 int func_00126180(int *p) {
- int func_00131D60(...),func_00116FB0(...),func_00117100(...),func_00117130(...),func_00116A90(...);
+ int func_00131D60(...),heap_free(...),func_00117100(...),func_00117130(...),func_00116A90(...);
  int result=0;
  if(p[2]==0) { func_00131D60(p[0],&p[1],4); func_00131D60(p[0],&p[3],4); func_00117100(); p[2]=func_00116A90(p[1]<<2,1,0); func_00131D60(p[0],p[2],p[1]<<2); func_00117130(); p[4]=func_00116A90(p[3],1,0); func_00131D60(p[0],p[4],p[3]); }
  unsigned int ecx=*(unsigned int*)(p[2]+p[5]*4); int edi=0;
  if(ecx>0) edi=p[6]+p[4];
  unsigned int eax=p[5]+1; p[6]+=ecx; p[5]=eax;
- if(eax==(unsigned int)p[1]) { func_00116FB0(p[2]); p[2]=0;p[5]=0;p[6]=0;p[3]=0;p[1]=0; }
+ if(eax==(unsigned int)p[1]) { heap_free(p[2]); p[2]=0;p[5]=0;p[6]=0;p[3]=0;p[1]=0; }
  return edi;
 }
 
 int func_00126240(int *p, int param_2) {
- int func_00131D60(...),func_00116FB0(...),func_00117100(...),func_00117130(...),func_00116A90(...);
+ int func_00131D60(...),heap_free(...),func_00117100(...),func_00117130(...),func_00116A90(...);
  int result=0;
  if(p[2]==0) { func_00131D60(p[0],&p[1],4); func_00131D60(p[0],&p[3],4); func_00117100(); p[2]=func_00116A90(p[1]<<2,1,0); func_00131D60(p[0],p[2],p[1]<<2); func_00117130(); p[4]=func_00116A90(p[3],param_2,0); func_00131D60(p[0],p[4],p[3]); }
  unsigned int ecx=*(unsigned int*)(p[2]+p[5]*4); int edi=0;
  if(ecx>0) edi=p[6]+p[4];
  unsigned int eax=p[5]+1; p[6]+=ecx; p[5]=eax;
- if(eax==(unsigned int)p[1]) { func_00116FB0(p[2]); p[2]=0;p[5]=0;p[6]=0;p[3]=0;p[1]=0; }
+ if(eax==(unsigned int)p[1]) { heap_free(p[2]); p[2]=0;p[5]=0;p[6]=0;p[3]=0;p[1]=0; }
  return edi;
 }
 

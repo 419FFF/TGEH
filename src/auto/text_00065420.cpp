@@ -186,14 +186,14 @@ float *_func_000655D0(unsigned int w, unsigned int h, float sx, float sy)
 // cells apart (flag 4). Each spring stores its rest length and stiffness terms.
 void func_000658A0(Grid_658A0 *grid)
 {
-  int func_00116FB0(...);
+  int heap_free(...);
   Spring_658A0 *func_00116A90(...);
   float func_00131220(float);
   unsigned cols, rows, x, y, n, i;
   float dx, dy;
 
   if (grid->springs) {
-    func_00116FB0(grid->springs);
+    heap_free(grid->springs);
   }
   cols = grid->nx;
   grid->springs = 0;
@@ -307,20 +307,20 @@ int func_00065E10(int p,int *src,int value){struct E{int v[3];float f;};int func
 
 void func_00065E70(int param_1)
 {
-  int func_00116FB0(...);
+  int heap_free(...);
   if (*(int *)(param_1 + 0x50) != 0) {
-    func_00116FB0(*(int *)(param_1 + 0x50));
+    heap_free(*(int *)(param_1 + 0x50));
   }
   if (*(int *)(param_1 + 0x6c) != 0) {
-    func_00116FB0(*(int *)(param_1 + 0x6c));
+    heap_free(*(int *)(param_1 + 0x6c));
   }
   if (*(int *)(param_1 + 0x74) != 0) {
-    func_00116FB0(*(int *)(param_1 + 0x74));
+    heap_free(*(int *)(param_1 + 0x74));
   }
   if (*(int *)(param_1 + 0x7c) != 0) {
-    func_00116FB0(*(int *)(param_1 + 0x7c));
+    heap_free(*(int *)(param_1 + 0x7c));
   }
-  func_00116FB0(param_1);
+  heap_free(param_1);
   return;
 }
 

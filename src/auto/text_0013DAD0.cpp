@@ -250,12 +250,12 @@ int func_0013E290(RenderKey *key)
 void func_0013E310(void)
 {
   extern unsigned int D_003781D8[256], D_0037B9D8, D_0037A5D8[256], D_003381D8[0x10000];
-  int func_00116FB0(...); void __stdcall func_0014D050(unsigned int); void __stdcall func_0016072D(unsigned int);
+  int heap_free(...); void __stdcall func_0014D050(unsigned int); void __stdcall func_0016072D(unsigned int);
   void func_00040000(void);
   unsigned int i; unsigned int *node;
   for(i=0;i<256;i++) D_003781D8[i]=0;
   D_0037B9D8=0;
-  for(i=0;i<256;i++) { if(D_0037A5D8[i]) { func_00116FB0(D_0037A5D8[i]); D_0037A5D8[i]=0; } }
+  for(i=0;i<256;i++) { if(D_0037A5D8[i]) { heap_free(D_0037A5D8[i]); D_0037A5D8[i]=0; } }
   for(i=0;i<256;i++) for(node=(unsigned int*)D_003781D8[i];node;node=(unsigned int*)node[0]) func_0014D050(node[2]);
   i=0;
   do { unsigned int *q=(unsigned int*)((char*)D_003381D8+i); if(*q) { func_0016072D(*q); *q=0; } i+=4; } while(i<(unsigned int)func_00040000);

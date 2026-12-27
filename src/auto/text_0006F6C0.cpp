@@ -9,14 +9,14 @@ void func_0006F6C0(void) { extern unsigned int D_00324AF8; extern int D_00324968
 void func_0006F7B0(int p)
 {
   void func_0011B990(int);
-  void func_00116FB0(int);
+  void heap_free(int);
   if (*(int *)(p + 0x304) != 0) {
     int s = *(int *)(*(int *)(p + 0x304) + 0x54);
     if (s != 0) {
       --*(short *)(s + 0x2a);
       func_0011B990(*(int *)(*(int *)(p + 0x304) + 0x54));
     }
-    func_00116FB0(*(int *)(p + 0x304));
+    heap_free(*(int *)(p + 0x304));
   }
 }
 #pragma optimize("t", off)

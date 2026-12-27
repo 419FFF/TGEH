@@ -157,12 +157,12 @@ void func_00049D60(int param_1)
 {
   int func_000487A0(...);
   extern undefined4 D_00307D10;
-  int func_00116FB0(...);
+  int heap_free(...);
   int iVar1;
   
   iVar1 = *(int *)(param_1 + 0x110);
   func_000487A0(D_00307D10,*(undefined4 *)(iVar1 + 0x6c));
-  func_00116FB0(iVar1);
+  heap_free(iVar1);
   return;
 }
 

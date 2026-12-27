@@ -10,10 +10,10 @@
 
 void _func_00054CB0(int param_1)
 {
- int _func_000487A0(...); int _func_00116FB0(...); extern int _D_00307D10;
+ int _func_000487A0(...); int heap_free(...); extern int _D_00307D10;
  int *p=*(int **)(param_1+0x110);
  _func_000487A0(_D_00307D10,*(int *)(p+0x68/4));
- _func_00116FB0(p);
+ heap_free(p);
 }
 
 void _func_00054CE0(int item,char *object)

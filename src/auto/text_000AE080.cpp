@@ -42,7 +42,7 @@ int func_000AE0D0(int *p) { int x = ++p[3]; return x * 0x34 + p[4] - 0x34; }
 void func_000AE0F0(Obj_AE0F0 *o)
 {
   int func_00116A90(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   unsigned int i, j, k;
   Ent_AE0F0 *e;
 
@@ -52,7 +52,7 @@ void func_000AE0F0(Obj_AE0F0 *o)
     e = &o->ents[i];
     for (j = 0; j < e->n; j++)
       o->out[k + j] = e->p[j];
-    func_00116FB0(e->p);
+    heap_free(e->p);
     e->p = o->out + k;
     k += j;
   }
@@ -408,7 +408,7 @@ void _func_000AEB80(float *out, int *v)
 void func_000AEBC0(int p)
 {
     int func_0013F2E9(...);
-    int func_00116FB0(...);
+    int heap_free(...);
     int func_0011B990(...);
     extern char D_001D87E8[], D_001D87E4[], D_001D87E0[], D_001D87D8[];
     int *e = (int *)(*(int *)(p + 0x30) + *(int *)(p + 0x2c) * 0x14);
@@ -420,7 +420,7 @@ void func_000AEBC0(int p)
         func_0013F2E9(e[1], D_001D87D8);
         return;
     } while (0);
-    func_00116FB0(e[4]);
+    heap_free(e[4]);
     func_0011B990(e[0]);
     --*(int *)(p + 0x2c);
 }

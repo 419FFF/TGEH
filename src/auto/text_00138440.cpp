@@ -40,7 +40,7 @@ void _func_00138490(unsigned char a)
   __imp__RtlLeaveCriticalSection(&g_texture_lock);
 }
 
-void func_001384D0(int p){extern int g_texture_lock;extern void __stdcall RtlEnterCriticalSection(void*);extern void __stdcall RtlLeaveCriticalSection(void*);void func_00137EF0(...);int func_00116FB0(...);extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);__imp__RtlEnterCriticalSection(&g_texture_lock);func_00137EF0(p,0,0);__imp__RtlLeaveCriticalSection(&g_texture_lock);func_00116FB0(p);}
+void func_001384D0(int p){extern int g_texture_lock;extern void __stdcall RtlEnterCriticalSection(void*);extern void __stdcall RtlLeaveCriticalSection(void*);void func_00137EF0(...);int heap_free(...);extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);__imp__RtlEnterCriticalSection(&g_texture_lock);func_00137EF0(p,0,0);__imp__RtlLeaveCriticalSection(&g_texture_lock);heap_free(p);}
 
 int func_00138510(int a,int b,int c){int __stdcall func_0010EF64(int);int __stdcall func_0010EF78(int,int,int);int __stdcall func_0010EFC6(int,int);register int result=1;int s=func_0010EF64(0);if(s==-1)return 0;if(func_0010EF78(s,a,b))result=0;int r=result;if(func_0010EFC6(s,c))r=0;return r;}
 
@@ -285,7 +285,7 @@ int _func_00138BD0(int a1, int a2, int a3)
   return 0;
 }
 
-int func_00138D60(int p){int __stdcall func_0010B7F8(int);int func_00116FB0(...);if(p){int x=*(int*)(p+0x1f4);if(x!=-1)func_0010B7F8(x);func_00116FB0(p);}return 0;}
+int func_00138D60(int p){int __stdcall func_0010B7F8(int);int heap_free(...);if(p){int x=*(int*)(p+0x1f4);if(x!=-1)func_0010B7F8(x);heap_free(p);}return 0;}
 
 unsigned int func_00138D90(int p, float *out) {
  struct V { float v[3]; };
@@ -344,7 +344,7 @@ int func_00138E80(int a0, char *name, int size, int *out, char **a4)
   int __stdcall func_0010BCE7(int, int, int, int);
   int __stdcall func_0010BB8D(int, void *, int, int *, int);
   char *func_00116A90(int, int, int);
-  void func_00116FB0(void *);
+  void heap_free(void *);
   int func_00138510(void *, int, int *);
   void func_00138650(int *, char *, char *);
   int __stdcall func_0010F1F7(char *, int, void *);
@@ -377,28 +377,28 @@ int func_00138E80(int a0, char *name, int size, int *out, char **a4)
   char *mem = func_00116A90(size, 1, 1);
   memset(mem, 0, size);
   if (func_0010BCE7(h, sizeof(hdr), 0, 0) == -1) {
-    func_00116FB0(mem);
+    heap_free(mem);
     return 1;
   }
   if (!func_0010BB8D(h, mem, size, &written, 0)) {
-    func_00116FB0(mem);
+    heap_free(mem);
     return 1;
   }
   int ok = func_00138510(mem, size, hdr.sig);
   hdr.size = total;
   if (!ok) {
-    func_00116FB0(mem);
+    heap_free(mem);
     return 1;
   }
   if (func_0010BCE7(h, 0, 0, 0) == -1) {
-    func_00116FB0(mem);
+    heap_free(mem);
     return 1;
   }
   if (!func_0010BB8D(h, &hdr, sizeof(hdr), &written, 0)) {
-    func_00116FB0(mem);
+    heap_free(mem);
     return 1;
   }
-  func_00116FB0(mem);
+  heap_free(mem);
   if (*a4)
     func_00138650(path, *a4 + 0x20, *a4 + 0x48);
   char *r = func_00116A90(0x204, 1, 1);
@@ -421,7 +421,7 @@ static __declspec(noinline) void func_00139170(void *p) {
 extern int _D_00332AC0;
 extern void __stdcall MmFreeContiguousMemory(void*);
 void _func_00131D10(void*);
-void _func_00116FB0(void*);
+void heap_free(void*);
 void _func_0011C3E0(void*);
 void list_push_front(int*,void*,void*);
 int *v;
@@ -429,7 +429,7 @@ if(!*(int*)((char*)p+0x90))return;
 void*q=*(void**)((char*)p+0x9c);
 if(q){(*(void(__stdcall**)(void*))(*(char**)q+4))(q);*(void**)((char*)p+0x9c)=0;v=(int*)((char*)p+0xa0);for(int i=0;i<3;i++){MmFreeContiguousMemory((void*)*v);*v++=0;}}
 if(*(void**)((char*)p+0x94)){_func_00131D10(*(void**)((char*)p+0x94));*(void**)((char*)p+0x94)=0;}
-if(*(void**)((char*)p+0xc)){_func_00116FB0(*(void**)((char*)p+0xc));*(void**)((char*)p+0xc)=0;}
+if(*(void**)((char*)p+0xc)){heap_free(*(void**)((char*)p+0xc));*(void**)((char*)p+0xc)=0;}
 _func_0011C3E0(p);list_push_front(&_D_00332AC0,p,p);*(int*)((char*)p+0x90)=0;
 }
 
@@ -466,13 +466,13 @@ void func_001392D0(void) {
 
 #pragma intrinsic(strcpy)
 void *_func_001392E0(char *s,int a,unsigned short b) {
-void *_func_00116A90(int,int,int); int _func_00131C80(char*,int); void _func_00116FB0(void*);
+void *_func_00116A90(int,int,int); int _func_00131C80(char*,int); void heap_free(void*);
 void list_push_front(void*,void*,void*); int __stdcall _func_00109C1F(int);
 extern char _D_00332AE0; extern int _D_00332ACC;
 char*p=(char*)_func_00116A90(0xd0,0x20,1);
 strcpy(p+0x10,s);
 *(int*)(p+0x90)=1;int h=_func_00131C80(p+0x10,0);*(int*)(p+0x94)=h;
-if(!h){_func_00116FB0(p);return 0;}
+if(!h){heap_free(p);return 0;}
 *(unsigned short*)(p+0xb8)=b;*(unsigned int*)(p+0xbc)=0x3f800000;list_push_front(&_D_00332AE0,p,p);_func_00109C1F(_D_00332ACC);return p;
 }
 void _func_00139370(void *p) {
@@ -588,7 +588,7 @@ void func_001395C0(void)
   }
 }
 
-static __declspec(noinline) void func_00139630(int p) { extern int func_0011C3E0(...),func_00139460(...),func_00116FB0(...); extern int D_00332AEC; func_00139170((void *)p); if(p){ if(*(int*)(p+0xc0))func_0011C3E0(p+0xc4); int b=*(int*)(p+0xbc); *(int*)(p+0xc0)=0; func_00139460(p,b); } func_0011C3E0(p); func_00116FB0(p); extern void __stdcall func_00109C1F(int); func_00109C1F(D_00332AEC); }
+static __declspec(noinline) void func_00139630(int p) { extern int func_0011C3E0(...),func_00139460(...),heap_free(...); extern int D_00332AEC; func_00139170((void *)p); if(p){ if(*(int*)(p+0xc0))func_0011C3E0(p+0xc4); int b=*(int*)(p+0xbc); *(int*)(p+0xc0)=0; func_00139460(p,b); } func_0011C3E0(p); heap_free(p); extern void __stdcall func_00109C1F(int); func_00109C1F(D_00332AEC); }
 
 static __declspec(noinline) void func_00139690(int self)
 {
@@ -669,7 +669,7 @@ void _func_001398C0(void)
     extern int D_00332AEC;
     extern int D_00332ACC;
     extern char D_00332ADC;
-    int func_0013AF50(...), func_0013AF70(...), func_0011C3E0(...), func_00139460(...), func_00116FB0(...);
+    int func_0013AF50(...), func_0013AF70(...), func_0011C3E0(...), func_00139460(...), heap_free(...);
     void __stdcall func_00109CF3(int, int);
     void __stdcall func_00109C1F(int);
     unsigned int i, n, j;
@@ -703,7 +703,7 @@ void _func_001398C0(void)
                     *(int *)(obj + 0xc0) = 0;
                     func_00139460(obj, *(int *)(obj + 0xbc));
                     func_0011C3E0(obj);
-                    func_00116FB0(obj);
+                    heap_free(obj);
                     func_00109C1F(D_00332AEC);
                     did = true;
                     break;

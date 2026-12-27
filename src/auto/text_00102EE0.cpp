@@ -128,9 +128,9 @@ int func_00103210(char *path)
 void _func_001032A0(void) { extern int D_00324EA8,D_00324EA0,D_00324E9C,D_00324E98,D_00324BEC,D_00324BCC,D_00324BF4,D_00324BDC; D_00324EA8=0; D_00324EA0=0; D_00324E9C=0; D_00324E98=0; D_00324BEC=0; D_00324BCC=0; D_00324BF4=0; D_00324BDC=0; }
 
 void _func_001032D0(void) {
-extern void *_D_00324BEC;extern int _D_00324E98,_D_00324EA0,_D_00324D34;void _func_00116FB0(void*);
+extern void *_D_00324BEC;extern int _D_00324E98,_D_00324EA0,_D_00324D34;void heap_free(void*);
 void *node=_D_00324BEC;
-if(node){do{void *next=*(void**)node;_func_00116FB0(*(void**)((char*)node+4));node=next;}while(node);}
+if(node){do{void *next=*(void**)node;heap_free(*(void**)((char*)node+4));node=next;}while(node);}
 _D_00324E98=0;_D_00324EA0=0;_D_00324D34=0;
 }
 
@@ -193,11 +193,11 @@ void func_00103400(int *param_1)
 {
   int func_0013ADF0(...);
   int func_0011B990(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   func_0013ADF0(param_1[1]);
   *(short *)(*param_1 + 0x2a) = *(short *)(*param_1 + 0x2a) + -1;
   func_0011B990(*param_1);
-  func_00116FB0(param_1);
+  heap_free(param_1);
   return;
 }
 

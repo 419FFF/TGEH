@@ -1072,7 +1072,7 @@ void func_0001C930(int param_1)
   int func_000487A0(...);
   extern undefined4 D_00307D10;
   int func_000A1C00(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int iVar1;
   
   iVar1 = *(int *)(param_1 + 0x110);
@@ -1081,7 +1081,7 @@ void func_0001C930(int param_1)
   func_000A1C00(*(undefined4 *)(iVar1 + 0x270));
   func_000A1C00(*(undefined4 *)(iVar1 + 0x278));
   func_000A1C00(*(undefined4 *)(iVar1 + 0x274));
-  func_00116FB0(iVar1);
+  heap_free(iVar1);
   return;
 }
 

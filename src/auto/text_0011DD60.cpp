@@ -106,13 +106,13 @@ static __forceinline void ScaleToLargest(ParticleVec *v)
 #pragma optimize("y", on)
 
 #pragma optimize("", on)
-void func_00116FB0(int);
+void heap_free(int);
 /* Frees the shared data of an emitter type once its last emitter is gone. */
 static __forceinline void FreeEmitterData(int type)
 {
   int data = *(int *)(type + 0x2c);
   if (data)
-    func_00116FB0(data);
+    heap_free(data);
 }
 
 extern float float_0_0;

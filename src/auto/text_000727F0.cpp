@@ -348,7 +348,7 @@ void func_000733C0(void)
 {
   extern undefined D_002FA380;
   extern undefined D_002FA3C8;
-  int func_00116FB0(...);
+  int heap_free(...);
   undefined4 *puVar1;
   char *pcVar2;
   undefined4 *puVar3;
@@ -362,12 +362,12 @@ void func_000733C0(void)
       pcVar2 = (char *)*puVar3;
       if (pcVar2 != (char *)0x0) {
         if (*pcVar2 == '-') break;
-        func_00116FB0(pcVar2);
+        heap_free(pcVar2);
       }
       puVar3 = puVar3 + 3;
     } while( true );
-    func_00116FB0(*puVar3);
-    func_00116FB0(puVar1);
+    heap_free(*puVar3);
+    heap_free(puVar1);
     puVar4 = puVar4 + 1;
   } while ((int)puVar4 < (int)&D_002FA3C8);
 }
@@ -1269,8 +1269,8 @@ struct SaveSlot { char name[0x34]; SaveLevel levels[6]; };
 static __forceinline void setMenuText(char **dst, const char *src)
 {
   void *func_00116A90(int, int, int);
-  void func_00116FB0(void *);
-  if (*dst) func_00116FB0(*dst);
+  void heap_free(void *);
+  if (*dst) heap_free(*dst);
   *dst = (char *)func_00116A90(strlen(src) + 1, 1, 1);
   strcpy(*dst, src);
 }

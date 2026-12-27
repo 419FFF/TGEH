@@ -60,7 +60,7 @@ void func_000C2F00(void)
   extern undefined D_001D9AAC;
   int func_000B5650(...);
   int func_000B6600(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   char cVar1;
   int iVar2;
   
@@ -69,7 +69,7 @@ void func_000C2F00(void)
   if (cVar1 != '\0') {
     func_000B6600(4);
   }
-  func_00116FB0(*(undefined4 *)(iVar2 + 0x110));
+  heap_free(*(undefined4 *)(iVar2 + 0x110));
   return;
 }
 

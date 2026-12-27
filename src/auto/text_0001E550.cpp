@@ -476,5 +476,5 @@ draw:
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
-void __cdecl _func_0001F4B0(int p) { extern int _D_00307D10; extern void __cdecl _func_000487A0(int,int); extern void __cdecl _func_000A1C00(int); extern void __cdecl _func_00116FB0(int); int *s=*(int **)(p+0x110); _func_000487A0(_D_00307D10,s[0x70/4]); _func_000A1C00(s[0x268/4]); _func_000A1C00(s[0x25c/4]); _func_000A1C00(s[0x26c/4]); _func_000A1C00(s[0x260/4]); _func_000A1C00(s[0x264/4]); _func_00116FB0((int)s); }
+void __cdecl _func_0001F4B0(int p) { extern int _D_00307D10; extern void __cdecl _func_000487A0(int,int); extern void __cdecl _func_000A1C00(int); extern void __cdecl heap_free(int); int *s=*(int **)(p+0x110); _func_000487A0(_D_00307D10,s[0x70/4]); _func_000A1C00(s[0x268/4]); _func_000A1C00(s[0x25c/4]); _func_000A1C00(s[0x26c/4]); _func_000A1C00(s[0x260/4]); _func_000A1C00(s[0x264/4]); heap_free((int)s); }
 #pragma optimize("", on)

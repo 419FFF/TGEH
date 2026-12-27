@@ -64,9 +64,9 @@ void func_0013ADD0(int param_1)
 }
 
 void _func_0013ADF0(void *p) {
-void _func_0013AB30(void*);void _func_0011C3E0(void*);void _func_00116FB0(void*);
+void _func_0013AB30(void*);void _func_0011C3E0(void*);void heap_free(void*);
 if(*(int*)((char*)p+0x14))_func_0013AB30(p);
-_func_0011C3E0(p);if(*(int*)((char*)p+0x78))_func_0011C3E0((char*)p+0x7c);_func_00116FB0(p);
+_func_0011C3E0(p);if(*(int*)((char*)p+0x78))_func_0011C3E0((char*)p+0x7c);heap_free(p);
 }
 
 void _func_0013AE30(void)
@@ -132,7 +132,7 @@ extern unsigned char _D_00334E31; void* _func_00116A90(int,int,int);
 _D_00334E31=1; void*p=_func_00116A90(0x1c,1,1); __imp__RtlInitializeCriticalSection(p); _D_00334E31=0; return p;
 }
 
-void _func_0013AF30(void *p) { extern unsigned char _D_00334E31; void _func_00116FB0(void*); _D_00334E31=1; if(p)_func_00116FB0(p); _D_00334E31=0; }
+void _func_0013AF30(void *p) { extern unsigned char _D_00334E31; void heap_free(void*); _D_00334E31=1; if(p)heap_free(p); _D_00334E31=0; }
 
 void func_0013AF50(void *param_1)
 {
@@ -214,11 +214,11 @@ void _func_0013B140(void *param_1)
     extern void (__stdcall *__imp__RtlEnterCriticalSection)(void *);
     extern void (__stdcall *__imp__RtlLeaveCriticalSection)(void *);
     void __stdcall _func_0010B7F8(int);
-    void _func_00116FB0(int);
+    void heap_free(int);
     unsigned int i;
     (*__imp__RtlEnterCriticalSection)(&_D_00334E14);
     _func_0010B7F8(*(int *)param_1);
-    _func_00116FB0((int)param_1);
+    heap_free((int)param_1);
     for(i=0;i<_D_00334E10;) {
         int v=_D_00334DC0[i++];
         if((void *)v==param_1) {
@@ -282,9 +282,9 @@ int _func_0013B2B0(int *param_1, float param_2)
 void func_0013B300(undefined4 *param_1)
 {
   int __stdcall func_0010B7F8(int);
-  int func_00116FB0(...);
+  int heap_free(...);
   func_0010B7F8((int)(*param_1));
-  func_00116FB0(param_1);
+  heap_free(param_1);
   return;
 }
 

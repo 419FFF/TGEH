@@ -9,7 +9,7 @@ extern int _D_00324588;
 extern int _D_00324578;
 int _func_0011B610(...);
 int _func_001053A0(...);
-int _func_00116FB0(...);
+int heap_free(...);
 extern char _D_001D73E4[];
 extern int g_string_pool;
 extern int _D_00326110;
@@ -328,13 +328,13 @@ Set_000EB6A0 *func_000EB6A0(char *set_name)
     return set;
 }
 void func_000EBA20(int a, int *p) {
- int func_00116FB0(int);
+ int heap_free(int);
  unsigned int i;
  if (p[3]) {
-   for (i=0; i<(unsigned)p[2]; ++i) func_00116FB0(*(int *)(p[3]+i*0x80+0x78));
-   func_00116FB0(p[3]);
+   for (i=0; i<(unsigned)p[2]; ++i) heap_free(*(int *)(p[3]+i*0x80+0x78));
+   heap_free(p[3]);
  }
- func_00116FB0((int)p);
+ heap_free((int)p);
 }
 
 void func_000EBA80(int n) {
@@ -355,7 +355,7 @@ void func_000EBA80(int n) {
 void func_000EBAE0(void) {
   _func_0011B610(&_D_001DC7EC);
   _func_001053A0(_D_00324588);
-  _func_00116FB0(_D_00324578);
+  heap_free(_D_00324578);
 }
 
 void __cdecl _func_000EBB10(char *name, Loaded_000EBB10 *out)

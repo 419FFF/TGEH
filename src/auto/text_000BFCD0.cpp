@@ -542,7 +542,7 @@ void func_000C0A50(void)
   extern undefined4 D_00314D90;
   int func_000487A0(...);
   extern undefined4 D_00307D10;
-  int func_00116FB0(...);
+  int heap_free(...);
   int func_0011B990(...);
   extern undefined4 D_00314DBC;
   int iVar1;
@@ -550,7 +550,7 @@ void func_000C0A50(void)
   find_object_by_name(((undefined *)&D_001D9794));
   iVar1 = *(int *)(D_00314D90 + 0x110);
   func_000487A0(D_00307D10,*(undefined4 *)(iVar1 + 0x16c));
-  func_00116FB0(iVar1);
+  heap_free(iVar1);
   func_0011B990(D_00314DBC);
   return;
 }

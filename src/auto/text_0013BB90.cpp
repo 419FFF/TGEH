@@ -169,12 +169,12 @@ void func_0013C000(undefined4 param_1)
 
 void func_0013C020(int param_1)
 {
-  int func_00116FB0(...);
+  int heap_free(...);
   if (*(int *)(param_1 + 4) != 0) {
-    func_00116FB0(*(int *)(param_1 + 4));
+    heap_free(*(int *)(param_1 + 4));
     *(undefined4 *)(param_1 + 4) = 0;
   }
-  func_00116FB0(param_1);
+  heap_free(param_1);
   return;
 }
 

@@ -22,7 +22,7 @@ int load_key_value_file(int name)
     int func_00131D10(...);
     int func_00117130(...);
     int func_00116E50(...);
-    int func_00116FB0(...);
+    int heap_free(...);
     int list_push_front(...);
     char line[0x1000];
     char key[0x1000];
@@ -83,8 +83,8 @@ int load_key_value_file(int name)
     memcpy(res->valData, vals, voff);
     res->keyData = (char *)func_00116A90(koff, 1, 1);
     memcpy(res->keyData, keys, koff);
-    func_00116FB0(keys);
-    func_00116FB0(vals);
+    heap_free(keys);
+    heap_free(vals);
     unsigned int i;
     int ko = 0, vo = 0;
     for (i = 0; i < res->count; i++) {

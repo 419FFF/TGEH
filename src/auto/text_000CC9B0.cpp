@@ -10,7 +10,7 @@ void _func_000CC9B0(void)
   extern char D_001DAA94, D_0031AA18, D_0031AA40, D_001DAA80;
   extern float *func_0009C7A0(int, void *, int);
   extern void func_00110330(int, bool);
-  extern void func_00116FB0(int);
+  extern void heap_free(int);
   extern void func_0005CCC0(int);
   extern void func_0002DF20(int);
   extern void func_000A2EE0(void *);
@@ -32,7 +32,7 @@ void _func_000CC9B0(void)
   func_00110330(*(int *)(D_00318D14 + 0x2c), true);
   func_00110330(*(int *)(D_00318D10 + 0x2c), false);
   D_0031AC78 = D_002EB020;
-  if (D_0031A9CC) func_00116FB0(D_0031A9CC);
+  if (D_0031A9CC) heap_free(D_0031A9CC);
   D_0031A9CC = 0;
   D_0031A9D0 = 0.0f;
   D_0031A9D8 = 0.0f;

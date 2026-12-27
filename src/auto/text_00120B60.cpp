@@ -126,7 +126,7 @@ void *func_00120BF0(int name)
     return obj;
 }
 
-void func_00120DD0(int p){int func_0011B990(int),func_00116FB0(int);int x=*(int*)(p+0x2590);--*(short*)(x+0x2a);func_0011B990(*(volatile int*)(p+0x2590));func_00116FB0(p);}
+void func_00120DD0(int p){int func_0011B990(int),heap_free(int);int x=*(int*)(p+0x2590);--*(short*)(x+0x2a);func_0011B990(*(volatile int*)(p+0x2590));heap_free(p);}
 
 void func_00120E00(int param_1)
 {

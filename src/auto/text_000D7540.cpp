@@ -393,7 +393,7 @@ void _func_000D8090(void)
     int func_0009D640(...);
     int func_0002DF20(...);
     int func_00107C40(...);
-    int func_00116FB0(...);
+    int heap_free(...);
     int func_0010F8A0(...);
     int func_0011BE30(...);
     int Camera_UpdateRooms(...);
@@ -486,7 +486,7 @@ void _func_000D8090(void)
     func_0002DF20(g_player);
     D_002EECA0 = 1;
     if (*base) func_00107C40(D_003251A4, D_00308158, D_00308158);
-    func_00116FB0(base);
+    heap_free(base);
     func_0010F8A0();
     func_0010F8A0();
     func_0010F8A0();

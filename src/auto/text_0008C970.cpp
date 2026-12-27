@@ -201,7 +201,7 @@ void func_0008D340(void)
     extern int* D_002FE0C4;
     char func_0008C740(int);
     void func_0008C120(int);
-    void func_00116FB0(void*);
+    void heap_free(void*);
     int* prev = 0;
     int* n = D_002FE0C4;
     while (n) {
@@ -211,7 +211,7 @@ void func_0008D340(void)
             else D_002FE0C4 = (int*)D_002FE0C4[1];
             func_0008C120(n[0]);
             n = (int*)n[1];
-            func_00116FB0(dead);
+            heap_free(dead);
         } else {
             prev = n;
             n = (int*)n[1];

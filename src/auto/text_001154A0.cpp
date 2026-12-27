@@ -72,9 +72,9 @@ void func_001155F0(int param_1, int param_2, undefined4 param_3)
 
 void func_001156D0(int param_1)
 {
-  int func_00116FB0(...);
+  int heap_free(...);
   if (*(int *)(param_1 + 0x20) != 0) {
-    func_00116FB0(*(int *)(param_1 + 0x20));
+    heap_free(*(int *)(param_1 + 0x20));
     *(undefined4 *)(param_1 + 0x20) = 0;
   }
   return;
@@ -307,12 +307,12 @@ void func_00115E40(int param_1)
   struct HandlerEntry { void (*fn)(int); int unk4[5]; };
   extern void *_D_00326198[];
   int func_0011C3E0(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   unsigned short *def = *(unsigned short **)(param_1 + 0xc);
   if (((struct HandlerEntry *)_D_00326198)[*def].fn)
     ((struct HandlerEntry *)_D_00326198)[*def].fn(param_1);
   func_0011C3E0(param_1);
-  func_00116FB0(param_1);
+  heap_free(param_1);
 }
 
 unsigned char __cdecl _func_00115E70(unsigned short *arg)
@@ -412,7 +412,7 @@ extern "C" void* func_00116A90(unsigned int,int,int);
 extern "C" void list_push_front(void*,void*,void*);
 void* _func_00116070(unsigned short id, unsigned int size) { unsigned char* p=(unsigned char*)func_00116A90(size,1,1); *(unsigned short*)p=id; *(void**)(p+4)=p+0x10; *(void**)(p+0x14)=p+4; *(void**)(p+0x28)=p; list_push_front(p+4,p+0x1c,p+0x1c); return p; }
 
-extern "C" void func_00116FB0(void*);
+extern "C" void heap_free(void*);
 extern "C" void func_0011C3E0(void*);
 extern "C" void list_push_front(void*, void*, void*);
 extern "C" void* func_00116A90(unsigned int, int, int);
@@ -421,7 +421,7 @@ extern void* _D_00326198[];
 extern float float_0_0;
 extern float float_1_0;
 extern float g_time;
-extern void* _D_0032619C[]; void _func_001160B0(unsigned short* p) { void (*f)(void*)=(void(*)(void*))_D_0032619C[p[0]*6]; if(f) f(p); func_00116FB0(p); }
+extern void* _D_0032619C[]; void _func_001160B0(unsigned short* p) { void (*f)(void*)=(void(*)(void*))_D_0032619C[p[0]*6]; if(f) f(p); heap_free(p); }
 
 void func_001160E0(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5)
 {
@@ -1089,7 +1089,7 @@ int _func_00116E50(int p, unsigned int size, int a, int b)
     return r;
 }
 
-void func_00116FB0(int p){extern int D_00326814,D_00326790[]; void func_0013AF50(int); void func_0013AF70(int); void func_00116CC0(int,int); if(p){func_0013AF50(D_00326814); int q=*(int*)(p-4); func_00116CC0(D_00326790[*(unsigned char*)(q+0x13)],q); int m=D_00326814; *(int*)(p-4)=0; func_0013AF70(m);}}
+void heap_free(int p){extern int D_00326814,D_00326790[]; void func_0013AF50(int); void func_0013AF70(int); void func_00116CC0(int,int); if(p){func_0013AF50(D_00326814); int q=*(int*)(p-4); func_00116CC0(D_00326790[*(unsigned char*)(q+0x13)],q); int m=D_00326814; *(int*)(p-4)=0; func_0013AF70(m);}}
 
 int _func_00117000(char param_1)
 {
@@ -1207,7 +1207,7 @@ unsigned int *func_00117160(int bytes, unsigned int align, unsigned int nodes)
  }
  return h;
 }
-void func_00117340(int p){extern int D_00326880; extern int D_00326790[]; void func_00116FB0(int); void func_00136B20(int); D_00326790[*(int*)(p+0xe8)]=0; if(p!=D_00326880){func_00116FB0(p);return;} func_00136B20(p);}
+void func_00117340(int p){extern int D_00326880; extern int D_00326790[]; void heap_free(int); void func_00136B20(int); D_00326790[*(int*)(p+0xe8)]=0; if(p!=D_00326880){heap_free(p);return;} func_00136B20(p);}
 
 void _func_00117370(int p)
 {

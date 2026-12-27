@@ -135,14 +135,14 @@ static __declspec(noinline) void _func_00063690(int *self)
 void _func_00063700(void) {
  extern int D_002EF6F4[];
  extern int D_002F7308;
- int func_00116FB0(...), func_00068A40(...);
+ int heap_free(...), func_00068A40(...);
  int i, j;
  for (j = 0; j < D_002F7308; j++) {
   int *record = &D_002EF6F4[j * 0x7e];
   for (i = 0; i < record[0]; i++)
-   func_00116FB0(record[i - 0x3c]);
+   heap_free(record[i - 0x3c]);
   int *object=(int *)record[-0x7b];
-  if(object) { func_00068A40(object[0]); func_00116FB0(object); }
+  if(object) { func_00068A40(object[0]); heap_free(object); }
   record[-0x7b]=0;
   record[-0x3e]=0;
  }

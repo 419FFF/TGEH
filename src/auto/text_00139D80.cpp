@@ -16,7 +16,7 @@ int _func_00126180(...);
 int _func_00116A90(...);
 int _func_0012E760(...);
 int list_push_front(...);
-int _func_00116FB0(...);
+int heap_free(...);
 extern int _D_00334C98;
 extern int _D_00334C8C;
 extern "C" double acos(double);
@@ -29,7 +29,7 @@ void func_00139D80(void)
   extern int D_00332B10[];
   int func_0013AF00(...);
   int func_00132140(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int func_00139CD0(...);
   void __stdcall func_001B14F9(int, int, int);
   void func_001AEB4D(...);
@@ -51,7 +51,7 @@ void func_00139D80(void)
       loc[1] = 3;
       func_001AF922(D_00332B84, h, size, loc, &desc);
       func_001B1333(D_00332B84, &D_001E8334, 0);
-      func_00116FB0(h);
+      heap_free(h);
       func_001B12EB(D_00332B84, 0x3c23d70a, 0);
       func_001B130F(D_00332B84, 0x3f800000, 0);
       func_00139CD0(1);
@@ -89,13 +89,13 @@ int _func_00139FC0(int param_1)
 {
   int _func_00126180(...);
   int _func_00139F00(...);
-  int _func_00116FB0(...);
+  int heap_free(...);
   int a = _func_00126180(param_1);
   int b = _func_00126180(param_1);
   *(int *)(a + 0x24) = b;
   int result = _func_00139F00(a);
-  _func_00116FB0(*(int *)(a + 0x24));
-  _func_00116FB0(a);
+  heap_free(*(int *)(a + 0x24));
+  heap_free(a);
   return result;
 }
 
@@ -104,10 +104,10 @@ void func_0013A000(void)
   int func_0013AF50(...);
   extern undefined4 D_00334C98;
   int func_0013AF70(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   func_0013AF50(D_00334C98);
   func_0013AF70(D_00334C98);
-  func_00116FB0();
+  heap_free();
   return;
 }
 

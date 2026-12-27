@@ -11,7 +11,7 @@
     func_00131D60(f, buffer, 0x11);
     for (i = 0; i < 0x11; i++) {
         if (buffer[i] != D_001DF73C[i]) {
-            func_00116FB0(mod);
+            heap_free(mod);
             return 0;
         }
     }
@@ -116,7 +116,7 @@
                 }
                 F8 = count;
             }
-            func_00116FB0(C8);
+            heap_free(C8);
             D8 = notes;
         }
     }
@@ -266,7 +266,7 @@
                         sound.unk0 = 0;
                         sound.rate = 44100;
                         sample->sound = func_00139F00((int *)&sound);
-                        func_00116FB0(sound.data);
+                        heap_free(sound.data);
                     }
                 }
             }

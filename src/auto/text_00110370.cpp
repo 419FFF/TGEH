@@ -162,7 +162,7 @@ void func_00110760(int param_1)
 {
   int func_00110420(...);
   extern undefined D_0032531C;
-  int func_00116FB0(...);
+  int heap_free(...);
   undefined4 *puVar1;
   int iVar2;
   undefined4 *puVar3;
@@ -181,7 +181,7 @@ void func_00110760(int param_1)
   if (*(code **)(((undefined *)&D_0032531C) + (uint)*(byte *)(param_1 + 0x22) * 0x1c) != (code *)0x0) {
     (**(code **)(((undefined *)&D_0032531C) + (uint)*(byte *)(param_1 + 0x22) * 0x1c))(param_1);
   }
-  func_00116FB0(param_1);
+  heap_free(param_1);
   return;
 }
 

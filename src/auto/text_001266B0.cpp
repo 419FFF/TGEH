@@ -14,13 +14,13 @@ extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
 void func_001266B0(int param_1)
 {
   int func_0011C3E0(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   func_0011C3E0(param_1);
-  func_00116FB0(*(undefined4 *)(param_1 + 0x18));
-  func_00116FB0(*(undefined4 *)(param_1 + 0x14));
-  func_00116FB0(*(undefined4 *)(param_1 + 0x10));
-  func_00116FB0(*(undefined4 *)(param_1 + 0x1c));
-  func_00116FB0(param_1);
+  heap_free(*(undefined4 *)(param_1 + 0x18));
+  heap_free(*(undefined4 *)(param_1 + 0x14));
+  heap_free(*(undefined4 *)(param_1 + 0x10));
+  heap_free(*(undefined4 *)(param_1 + 0x1c));
+  heap_free(param_1);
   return;
 }
 
@@ -254,7 +254,7 @@ int _func_00126EC0(int param_1)
   int func_00127B70(int, int, S36_00126EC0);
   int func_00126B90(...);
   int func_00116A90(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int file;
   int obj;
   unsigned char *src;
@@ -331,7 +331,7 @@ int _func_00126EC0(int param_1)
   } else {
     func_00126B90(*(int *)(obj + 0x30), &h, h.idLength + file + 0x12, flag);
   }
-  func_00116FB0(file);
+  heap_free(file);
   return obj;
 }
 

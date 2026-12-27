@@ -187,7 +187,7 @@ void func_0011B610(undefined4 param_1)
 {
   int func_0011B580(...);
   int func_0011C3E0(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int iVar1;
   int iVar2;
   int *piVar3;
@@ -203,14 +203,14 @@ void func_0011B610(undefined4 param_1)
       *(int *)(iVar2 + 0x18) = *(int *)(iVar2 + 0x18) - *(int *)(iVar1 + 0x34);
       *(undefined4 *)(iVar1 + 0x34) = 0;
       func_0011C3E0(*piVar3);
-      func_00116FB0(iVar1);
+      heap_free(iVar1);
       iVar1 = *piVar3;
     }
     piVar3 = piVar3 + 3;
     local_4 = local_4 + -1;
   } while (local_4 != 0);
   func_0011C3E0(iVar2);
-  func_00116FB0(iVar2);
+  heap_free(iVar2);
   return;
 }
 
@@ -344,7 +344,7 @@ short _func_0011B990(int param_1)
 {
   int func_0011B690(...);
   int func_0011C3E0(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   void func_0013AF50(int);
   short func_0013AF70(int);
   static int D_003278A8;
@@ -369,7 +369,7 @@ short _func_0011B990(int param_1)
         }
       }
       func_0011C3E0(param_1);
-      func_00116FB0(param_1);
+      heap_free(param_1);
     } else
       *(unsigned char *)(param_1 + 0x18) = 0;
     return func_0013AF70(D_003278A8);
@@ -382,7 +382,7 @@ short _func_0011B990(int param_1)
       func_0011C3E0(param_1 + 0xc);
   }
   func_0011C3E0(param_1);
-  func_00116FB0(param_1);
+  heap_free(param_1);
   return func_0013AF70(D_003278A8);
 }
 

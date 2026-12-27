@@ -311,7 +311,7 @@ void func_000C14F0(void)
   int func_0009D280(...);
   int func_0005CCC0(...);
   int func_0005F310(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   extern undefined4 D_00314E58;
   extern undefined4 D_00314E54;
   undefined4 uVar1;
@@ -324,9 +324,9 @@ void func_000C14F0(void)
     func_0005CCC0(1);
     func_0005F310(0);
     D_00314D94 = 2;
-    func_00116FB0(D_00314E58);
+    heap_free(D_00314E58);
     D_00314E58 = 0;
-    func_00116FB0(D_00314E54);
+    heap_free(D_00314E54);
     D_00314E54 = 0;
   }
   return;

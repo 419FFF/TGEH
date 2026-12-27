@@ -138,12 +138,12 @@ static int _D_00307CB0;
 void func_00099410(void)
 {
     extern int D_00307CAC;
-    int func_0011B990(int), func_0013C020(int), func_00116FB0(int);
+    int func_0011B990(int), func_0013C020(int), heap_free(int);
     if (_D_00307CB0) {
         --*(short *)(*(int *)(_D_00307CB0 + 0x1414) + 0x2a);
         func_0011B990(*(int *)(_D_00307CB0 + 0x1414));
         func_0013C020(*(int *)(_D_00307CB0 + 0x141c));
-        func_00116FB0(_D_00307CB0);
+        heap_free(_D_00307CB0);
     }
     D_00307CAC = 0;
     _D_00307CB0 = 0;

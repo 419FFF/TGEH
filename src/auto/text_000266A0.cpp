@@ -100,8 +100,8 @@ unsigned char *func_00026910(unsigned char *p) { extern void *func_00116A90(...)
 
 void func_00026970(int param_1)
 {
-  int func_00116FB0(...);
-  func_00116FB0(*(undefined4 *)(param_1 + 4));
-  func_00116FB0(param_1);
+  int heap_free(...);
+  heap_free(*(undefined4 *)(param_1 + 4));
+  heap_free(param_1);
   return;
 }

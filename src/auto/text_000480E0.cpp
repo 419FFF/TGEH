@@ -149,7 +149,7 @@ void func_000486C0(int *param_1)
 {
   int func_0013E469(...);
   extern undefined D_001D4E04;
-  int func_00116FB0(...);
+  int heap_free(...);
   int iVar1;
   undefined1 local_100 [256];
   
@@ -163,14 +163,14 @@ void func_000486C0(int *param_1)
       iVar1 = iVar1 + 1;
     } while (iVar1 != *param_1);
   }
-  func_00116FB0(param_1[1]);
-  func_00116FB0(param_1);
+  heap_free(param_1[1]);
+  heap_free(param_1);
   return;
 }
 
 int func_00048720(int *p,undefined4 a,undefined4 b,undefined4 c){int func_00116A90(...);int func_00106010(...);int r;if(!p[1])p[1]=func_00116A90(0x640,1,1);*(int*)(p[1]+p[0]*8)=c;r=func_00116A90(0x614,1,1);func_00106010(r+4,a,a,c);*(int*)(r+8)=b;*(int*)(r+0x5cc)=-1;*(int*)(r+0x604)=2;*(int*)(p[1]+p[0]*8+4)=r;p[0]++;return r;}
 
-void func_000487A0(int *p,int key){int func_00106060(...);int func_00116FB0(...);int i;for(i=0;i!=p[0];i++){if(*(int*)(p[1]+4+i*8)==key){func_00106060(*(int*)(p[1]+4+i*8)+4);func_00116FB0(*(int*)(p[1]+4+i*8));*(int*)(p[1]+4+i*8)=*(int*)(p[1]-4+p[0]*8);*(int*)(p[1]+i*8)=*(int*)(p[1]-8+p[0]*8);p[0]--;return;}}}
+void func_000487A0(int *p,int key){int func_00106060(...);int heap_free(...);int i;for(i=0;i!=p[0];i++){if(*(int*)(p[1]+4+i*8)==key){func_00106060(*(int*)(p[1]+4+i*8)+4);heap_free(*(int*)(p[1]+4+i*8));*(int*)(p[1]+4+i*8)=*(int*)(p[1]-4+p[0]*8);*(int*)(p[1]+i*8)=*(int*)(p[1]-8+p[0]*8);p[0]--;return;}}}
 
 void func_00048820(int param_1, float *param_2)
 {

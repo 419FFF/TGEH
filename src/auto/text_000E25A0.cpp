@@ -273,10 +273,10 @@ void func_000E2D30(void)
 {
   int func_0011B990(...);
   extern undefined4 D_0031FEF0;
-  int func_00116FB0(...);
+  int heap_free(...);
   extern undefined4 path_map;
   func_0011B990(D_0031FEF0);
-  func_00116FB0(path_map);
+  heap_free(path_map);
   return;
 }
 

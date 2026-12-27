@@ -206,11 +206,11 @@ void func_0007E4F0(int p,undefined4 *a) { int func_00116A90(...); extern float f
 
 void func_0007E570(int param_1)
 {
-  int func_00116FB0(...);
+  int heap_free(...);
   if (*(int *)(param_1 + 0x18) != 0) {
-    func_00116FB0(*(int *)(param_1 + 0x18));
+    heap_free(*(int *)(param_1 + 0x18));
     if (*(int *)(param_1 + 0x1c) != 0) {
-      func_00116FB0(*(int *)(param_1 + 0x1c));
+      heap_free(*(int *)(param_1 + 0x1c));
     }
     *(undefined4 *)(param_1 + 0x18) = 0;
     *(undefined4 *)(param_1 + 0x1c) = 0;

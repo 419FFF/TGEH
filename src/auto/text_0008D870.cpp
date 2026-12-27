@@ -739,7 +739,7 @@ void func_0008ECF0(void)
  extern int _D_00302A0C;
  extern unsigned char _D_00302A14;
  extern float _D_003029A8;
- int func_0011B990(...),func_00116FB0(...);
+ int func_0011B990(...),heap_free(...);
  int p=_D_00302A10;
  if(p) {
    --*(short *)(p+0x2a);
@@ -747,7 +747,7 @@ void func_0008ECF0(void)
    _D_00302A10=0;
  }
  p=_D_00302A08;
- if(p) { func_00116FB0(p); _D_00302A08=0; }
+ if(p) { heap_free(p); _D_00302A08=0; }
  _D_00302A0C=0;
  _D_00302A14=0;
  _D_003029A8=0.0f;

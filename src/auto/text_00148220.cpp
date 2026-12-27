@@ -34,12 +34,12 @@ struct Pack {
 
 void _func_0013AF30(void *);
 void _func_00131D10(void *);
-void _func_00116FB0(void *);
+void heap_free(void *);
 int *_func_00148220(int arg)
 {
   extern char D_001E2B2C;
   void *_func_00116A90(...);
-  void _func_00116FB0(void *);
+  void heap_free(void *);
   int new_var;
   void _func_00131D10(void *);
   int _func_00131EB0(...);
@@ -69,7 +69,7 @@ int *_func_00148220(int arg)
   obj[0] = _func_00131C80(arg, 0);
   if (obj[0] == 0)
   {
-    _func_00116FB0(obj);
+    heap_free(obj);
     return 0;
   }
   _func_00131D60(obj[0], obj + 3, 0x18);
@@ -78,7 +78,7 @@ int *_func_00148220(int arg)
   obj[1] = (int) _func_00116A90(obj[7], 1, 1);
   if (_func_0013E5C0(obj + 3, &D_001E2B2C, 4) != 0)
   {
-    _func_00116FB0(obj);
+    heap_free(obj);
     return 0;
   }
   n = (obj[new_var] ^ 0) * 0x18;
@@ -88,7 +88,7 @@ int *_func_00148220(int arg)
   if (ent == 0)
   {
     _func_00131D10((void *) obj[0]);
-    _func_00116FB0(obj);
+    heap_free(obj);
     return 0;
   }
   _func_00131D60(obj[0], ent, n);
@@ -153,7 +153,7 @@ int *_func_00148220(int arg)
     }
     while (i < obj[new_var]);
   }
-  _func_00116FB0(ent);
+  heap_free(ent);
   obj[0x20a] = -1;
   obj[0x20b] = _func_0013AF00();
   return obj;
@@ -164,10 +164,10 @@ void _func_00148540(char *obj)
     if (obj != 0) {
         _func_0013AF30(*(void **)(obj + 0x82C));
         _func_00131D10(*(void **)obj);
-        _func_00116FB0(*(void **)(obj + 0x824));
-        _func_00116FB0(*(void **)(obj + 0x8));
-        _func_00116FB0(*(void **)(obj + 0x4));
-        _func_00116FB0(obj);
+        heap_free(*(void **)(obj + 0x824));
+        heap_free(*(void **)(obj + 0x8));
+        heap_free(*(void **)(obj + 0x4));
+        heap_free(obj);
     }
 }
 
@@ -271,7 +271,7 @@ unsigned int func_00148800(int *obj, char *buffer, unsigned int amount)
             obj[4] += size + 4;
             _func_0013AF70(*(unsigned int *)(obj[1] + 0x82c));
             func_001480C0(buf, obj[2]);
-            _func_00116FB0(buf);
+            heap_free(buf);
         }
         size = 0x20000 - pos;
         if (size > remaining)
@@ -330,7 +330,7 @@ void func_001489A0(int *obj, int amount, int mode)
                 obj[4] += size + 4;
                 _func_0013AF70(*(unsigned int *)(obj[1] + 0x82c));
                 func_001480C0(buf, obj[2]);
-                _func_00116FB0(buf);
+                heap_free(buf);
             }
             size = 0x20000 - pos;
             if (size > delta)
@@ -348,7 +348,7 @@ undefined4 func_00148AE0(int param_1)
 
 unsigned char _func_00148AF0(unsigned int* p) { return p[3] >= (*(unsigned int*)(p[0]+12)&0x7fffffff); }
 
-void func_00148B10(int param_1) { int func_00116FB0(...); func_00116FB0(*(undefined4 *)(param_1+8)); func_00116FB0(param_1); }
+void func_00148B10(int param_1) { int heap_free(...); heap_free(*(undefined4 *)(param_1+8)); heap_free(param_1); }
 
 unsigned __int64 __fastcall _func_00148B30(unsigned char count, unsigned __int64 value)
 {

@@ -144,7 +144,7 @@ void func_0009B5C0(int param_1)
   int Level_Load(...);
   int func_0013B3F0(...);
   int func_00116A90(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   char buf[128];
   Mat matrix;
   int value;
@@ -353,6 +353,6 @@ void func_0009B5C0(int param_1)
   func_000688D0(((Timer *)D_00326880)->offset + ((Timer *)D_00326880)->base - 0x186a0, 0x7fffffff, D_001D72A0, 0x4e1);
   Camera_UpdateRooms(1, 0);
   D_00307D68 = func_00116A90(0x400, 1, 1);
-  func_00116FB0(D_00307D68);
+  heap_free(D_00307D68);
   func_000688D0(D_00307D68, 0x7fffffff, D_001D72A0, 0x4eb);
 }

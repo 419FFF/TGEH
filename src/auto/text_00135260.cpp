@@ -40,7 +40,7 @@ int *texture_load_desc(unsigned *desc)
   int func_00127CA0(unsigned *);
   unsigned func_00127B10(TextureFormatHeader);
   int *func_00116A90(unsigned, int, int);
-  void func_00116FB0(void *);
+  void heap_free(void *);
   int __stdcall func_0010C49A(int, int, int, int);
   void __stdcall func_00164A0A(int, int *, int);
   void __stdcall func_0014E060(int *, int);
@@ -197,7 +197,7 @@ int *texture_load_desc(unsigned *desc)
   }
   if (convert)
   {
-    func_00116FB0(scratch);
+    heap_free(scratch);
   }
   RtlLeaveCriticalSection(&g_texture_lock);
   texture[1] = desc[10];

@@ -37,35 +37,35 @@ struct WeldModel {
 };
 
 void _func_00117460(unsigned int *p) {
-  void _func_00116FB0(void *);
+  void heap_free(void *);
   unsigned int i, j, k;
   for (i=0; i<p[0]; i++) {
     unsigned int off=i*0xb8;
-    _func_00116FB0(*(void **)(*(char **)((char *)p[4]+off)+0x38));
-    { void *x=*(void **)(*(char **)((char *)p[4]+off)+16); if(x) _func_00116FB0(x); }
-    { void *x=*(void **)(*(char **)((char *)p[4]+off)+20); if(x) _func_00116FB0(x); }
-    { void *x=*(void **)(*(char **)((char *)p[4]+off)+24); if(x) _func_00116FB0(x); }
-    { void *x=*(void **)(*(char **)((char *)p[4]+off)+28); if(x) _func_00116FB0(x); }
-    { void *x=*(void **)(*(char **)((char *)p[4]+off)+32); if(x) _func_00116FB0(x); }
-    { void *x=*(void **)(*(char **)((char *)p[4]+off)+36); if(x) _func_00116FB0(x); }
-    { void *x=*(void **)(*(char **)((char *)p[4]+off)+40); if(x) _func_00116FB0(x); }
-    { void *x=*(void **)(*(char **)((char *)p[4]+off)+48); if(x) _func_00116FB0(x); }
+    heap_free(*(void **)(*(char **)((char *)p[4]+off)+0x38));
+    { void *x=*(void **)(*(char **)((char *)p[4]+off)+16); if(x) heap_free(x); }
+    { void *x=*(void **)(*(char **)((char *)p[4]+off)+20); if(x) heap_free(x); }
+    { void *x=*(void **)(*(char **)((char *)p[4]+off)+24); if(x) heap_free(x); }
+    { void *x=*(void **)(*(char **)((char *)p[4]+off)+28); if(x) heap_free(x); }
+    { void *x=*(void **)(*(char **)((char *)p[4]+off)+32); if(x) heap_free(x); }
+    { void *x=*(void **)(*(char **)((char *)p[4]+off)+36); if(x) heap_free(x); }
+    { void *x=*(void **)(*(char **)((char *)p[4]+off)+40); if(x) heap_free(x); }
+    { void *x=*(void **)(*(char **)((char *)p[4]+off)+48); if(x) heap_free(x); }
     for(j=0;j<*(unsigned int *)((char *)p[4]+off+0xa8);j++) {
       for(k=0;k<4;k++) {
         void *x=*(void **)(*(char **)((char *)p[4]+off+0xb0)+0x54+j*0x64+k*4);
-        if(x) _func_00116FB0(x);
+        if(x) heap_free(x);
       }
     }
     if (*(void **)(*(char **)((char *)p[4]+off)+0x48)) {
       for(j=0;j<*(unsigned int *)(*(char **)((char *)p[4]+off)+0x44);j++)
-        _func_00116FB0(*(void **)(*(char **)(*(char **)((char *)p[4]+off)+0x48)+j*4));
-      _func_00116FB0(*(void **)(*(char **)((char *)p[4]+off)+0x48));
+        heap_free(*(void **)(*(char **)(*(char **)((char *)p[4]+off)+0x48)+j*4));
+      heap_free(*(void **)(*(char **)((char *)p[4]+off)+0x48));
     }
-    _func_00116FB0(*(void **)((char *)p[4]+off));
-    _func_00116FB0(*(void **)((char *)p[4]+off+0xb0));
+    heap_free(*(void **)((char *)p[4]+off));
+    heap_free(*(void **)((char *)p[4]+off+0xb0));
   }
-  _func_00116FB0((void *)p[4]);
-  _func_00116FB0(p);
+  heap_free((void *)p[4]);
+  heap_free(p);
 }
 
 #pragma optimize("p", on)
@@ -239,7 +239,7 @@ unsigned int weld_model_build(WeldModel *model)
   void func_00117100(void);
   void func_00117130(void);
   void *func_00116A90(unsigned int, int, int);
-  void func_00116FB0(void *);
+  void heap_free(void *);
   unsigned int func_001298E0(WeldVertex *, WeldTri *, unsigned int, unsigned int, void *);
   WeldVertex *verts;
   WeldTri *tris;
@@ -321,7 +321,7 @@ unsigned int weld_model_build(WeldModel *model)
   }
   if (hasUVs) {
     func_00117A10(triCount, (int)verts, (unsigned short *)tris, (int)uvs, (int)triUVs);
-    func_00116FB0(uvs);
+    heap_free(uvs);
   }
   if (base > 0) {
     unsigned short *remap;
@@ -356,14 +356,14 @@ unsigned int weld_model_build(WeldModel *model)
       tris[i].b = remap[tris[i].b];
       tris[i].c = remap[tris[i].c];
     }
-    func_00116FB0(remap);
+    heap_free(remap);
     model->welded = 1;
     result = func_001298E0(verts, tris, count, triCount, hasUVs ? triUVs : 0);
   }
   if (hasUVs)
-    func_00116FB0(triUVs);
-  func_00116FB0(verts);
-  func_00116FB0(tris);
+    heap_free(triUVs);
+  heap_free(verts);
+  heap_free(tris);
   return result;
 }
 

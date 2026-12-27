@@ -425,7 +425,7 @@ void func_00081900(void)
   }
 }
 
-void func_00081A40(void) { int func_0013C020(...); int func_0011B990(...); int func_00116FB0(...); if(D_002FBB00){func_0013C020(((int*)D_002FBB00)[0x660/4]); --*(short*)(((int*)D_002FBB00)[0x658/4]+0x2a); func_0011B990(((int*)D_002FBB00)[0x658/4]); func_00116FB0(D_002FBB00); D_002FBB00=0;} }
+void func_00081A40(void) { int func_0013C020(...); int func_0011B990(...); int heap_free(...); if(D_002FBB00){func_0013C020(((int*)D_002FBB00)[0x660/4]); --*(short*)(((int*)D_002FBB00)[0x658/4]+0x2a); func_0011B990(((int*)D_002FBB00)[0x658/4]); heap_free(D_002FBB00); D_002FBB00=0;} }
 
 void func_00081A90(int obj, int key, int ent, float *pos)
 {

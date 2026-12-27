@@ -63,7 +63,7 @@ void _func_001317D0(char *name) {
     extern char *D_00331B64;
     extern int func_0011C3E0(char *);
     extern int func_00148540(int);
-    extern int func_00116FB0(char *);
+    extern int heap_free(char *);
     char *node = D_00331B64;
     char *obj;
     if (D_00331B64) {
@@ -75,7 +75,7 @@ void _func_001317D0(char *name) {
     }
     func_0011C3E0(node);
     func_00148540(*(int *)(obj + 0x8c));
-    func_00116FB0(obj);
+    heap_free(obj);
 }
 int *_func_00131850(void *name)
 {
@@ -267,7 +267,7 @@ void *_func_00131C80(unsigned int a)
   return found;
 }
 
-void _func_00131D10(char*p){int func_00148B10(int);int func_00116FB0(void*);void __stdcall func_0010B7F8(int);if(*p==0){int x=*(int*)(p+8);if(x){func_00148B10(x);func_00116FB0(p);return;}x=*(int*)(p+4);if(x!=-1)func_0010B7F8(x);func_00116FB0(*(void**)(p+0x28));func_00116FB0(p);}}
+void _func_00131D10(char*p){int func_00148B10(int);int heap_free(void*);void __stdcall func_0010B7F8(int);if(*p==0){int x=*(int*)(p+8);if(x){func_00148B10(x);heap_free(p);return;}x=*(int*)(p+4);if(x!=-1)func_0010B7F8(x);heap_free(*(void**)(p+0x28));heap_free(p);}}
 
 #pragma optimize("t", on)
 int _func_00131D60(char *p, char *dst, int n)

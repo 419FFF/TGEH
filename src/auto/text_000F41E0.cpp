@@ -90,7 +90,7 @@ int func_000F42D0(void)
 void func_000F4320(void)
 {
   extern undefined4 D_00324828;
-  int func_00116FB0(...);
+  int heap_free(...);
   extern S_F4390 *D_00324834;
   extern undefined4 D_0032483C;
   int func_0013C020(...);
@@ -100,11 +100,11 @@ void func_000F4320(void)
   int iVar1;
   
   if (D_00324828 != 0) {
-    func_00116FB0(D_00324828);
+    heap_free(D_00324828);
     D_00324828 = 0;
   }
   if (D_00324834 != 0) {
-    func_00116FB0(D_00324834);
+    heap_free(D_00324834);
     D_00324834 = 0;
   }
   if (D_0032483C != 0) {

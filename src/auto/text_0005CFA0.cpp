@@ -62,7 +62,7 @@ void func_0005CFA0(void)
   bool segment_clip_aabb(FadeVec *, FadeVec *, float *, FadeVec *);
   void func_00088840(FadeObj *);
   void func_00088900(FadeObj *);
-  int func_00116FB0(...);
+  int heap_free(...);
   static FadeNode *D_002EEE50;
   FadeMat m;
   FadeNode *faded = 0;
@@ -139,7 +139,7 @@ void func_0005CFA0(void)
         if (obj->skins[0].alpha >= 1.0f) {
           func_00088900(obj);
           func_0011C3E0(node);
-          func_00116FB0(node);
+          heap_free(node);
         } else {
           float alpha = obj->skins[0].alpha + 0.02f;
           for (j = 0; j < obj->skinCount; j++)

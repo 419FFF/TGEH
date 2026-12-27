@@ -670,7 +670,7 @@ void func_00087FE0(void)
   int func_0007F1F0(...);
   int func_0007BDB0(...);
   int func_00088700(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   func_000809E0();
   func_0008EC00();
   func_0008D4F0();
@@ -780,7 +780,7 @@ void func_00087FE0(void)
   func_000688D0();
   func_000688D0();
   if (D_00307C08 != 0) {
-    func_00116FB0(D_00307C08);
+    heap_free(D_00307C08);
     D_00307C08 = 0;
   }
   return;

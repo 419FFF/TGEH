@@ -59,7 +59,7 @@ unsigned int *object_create(char *param_1, unsigned char param_2, int param_3)
   }
   return p;
 }
-extern int *D_00326128;int func_0011C3E0(...);int func_00116FB0(...);
+extern int *D_00326128;int func_0011C3E0(...);int heap_free(...);
 static __forceinline int *Unlink_0010F7F0(int obj,int *node)
 {
  int *entry=node;int owner=obj;int count=2;int *prev,*cur;
@@ -68,7 +68,7 @@ static __forceinline int *Unlink_0010F7F0(int obj,int *node)
   cur=*(int**)(owner+0x28+type*4);prev=0;
   while(cur!=0){
    if(cur==entry){
-    if(type==1){int *s=D_00326128;while(s!=0){if(s[2]==owner){func_0011C3E0(s);func_00116FB0(s);break;}s=(int*)s[0];}}
+    if(type==1){int *s=D_00326128;while(s!=0){if(s[2]==owner){func_0011C3E0(s);heap_free(s);break;}s=(int*)s[0];}}
     if(prev!=0)prev[3]=entry[3];else *(int**)(owner+0x28+*(unsigned short*)((char*)entry+4)*4)=(int*)entry[3];
     break;
    }prev=cur;cur=(int*)cur[3];
@@ -81,16 +81,16 @@ void func_0010F7F0(int obj,int *node)
 {
  Unlink_0010F7F0(obj, node);
  if (node < (int *)node[2])
-  func_00116FB0(node);
+  heap_free(node);
  else
-  func_00116FB0(node[2]);
+  heap_free(node[2]);
 }
 
 bool func_0010F8A0(void)
 {
- extern int *D_00326124;extern int D_0032531C[];int func_00116FB0(...);
+ extern int *D_00326124;extern int D_0032531C[];int heap_free(...);
  int *prev=0,*p=D_00326124,*next,*owner;unsigned int type;int fn;
- if(p){do{next=(int*)p[3];if(*(unsigned short*)(p+1)>0)*(unsigned short*)(p+1)=*(unsigned short*)(p+1)-1;if(*(unsigned short*)(p+1)==0){owner=(int*)*p;if(prev)prev[3]=(int)next;else D_00326124=next;func_00116FB0(*(int*)((char*)owner+0x28));type=*(unsigned char*)((char*)owner+0x22);fn=*(int*)((char*)D_0032531C+type*0x1c);if(fn)((void(*)(int))fn)((int)owner);func_00116FB0((int)owner);}else prev=p;p=next;}while(p);
+ if(p){do{next=(int*)p[3];if(*(unsigned short*)(p+1)>0)*(unsigned short*)(p+1)=*(unsigned short*)(p+1)-1;if(*(unsigned short*)(p+1)==0){owner=(int*)*p;if(prev)prev[3]=(int)next;else D_00326124=next;heap_free(*(int*)((char*)owner+0x28));type=*(unsigned char*)((char*)owner+0x22);fn=*(int*)((char*)D_0032531C+type*0x1c);if(fn)((void(*)(int))fn)((int)owner);heap_free((int)owner);}else prev=p;p=next;}while(p);
  if(D_00326124)return true;}
  return false;
 }
@@ -183,7 +183,7 @@ void func_0010FB70(int a0, int a1, int a2) {
 void *memcpy(void *,const void *,unsigned int);
 void func_0010FBA0(int p, int value)
 {
- int func_00116A90(...),list_push_front(...),func_0011C3E0(...),func_00116FB0(...);
+ int func_00116A90(...),list_push_front(...),func_0011C3E0(...),heap_free(...);
  extern int *D_00326128;
  int obj=*(int *)(p+0x2c);
  if(!obj) return;
@@ -194,7 +194,7 @@ void func_0010FBA0(int p, int value)
    while(it) {
     if(it[2]==p) {
      func_0011C3E0(it);
-     func_00116FB0(it);
+     heap_free(it);
      return;
     }
     it=(int *)*it;

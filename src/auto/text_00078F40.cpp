@@ -399,9 +399,9 @@ extern undefined4 D_00079D10_arg0;
 void func_00079D10(void *a)
 {
  extern int func_0011DEF0(...);
- extern void func_00116FB0(...);
+ extern void heap_free(...);
  func_0011DEF0(a);
- func_00116FB0(*(int *)((unsigned char *)a+0x17c));
+ heap_free(*(int *)((unsigned char *)a+0x17c));
 }
 
 void func_00079D30(int a,int b,int c){extern void func_0011E3D0(int);extern float func_0012E7B0(int,int);extern void func_0011CFC0(int,float);extern float _D_001D6534;func_0011E3D0(a);int p=*(int*)(a+0x17c);int q=c+0x30;int r=p+4;float d=func_0012E7B0(r,q);if(*(float*)(c+0x34)>_D_001D6534)func_0011CFC0(a+0x54,0.0f);else func_0011CFC0(a+0x54,d*4.0f);*(int*)r=*(int*)q;*(int*)(p+8)=*(int*)(c+0x34);*(int*)(p+12)=*(int*)(c+0x38);}

@@ -11,7 +11,7 @@ float vec3_length(int);
 void func_00117100(void);
 void func_00117130(void);
 void *func_00116A90(unsigned int, int, int);
-void func_00116FB0(void *);
+void heap_free(void *);
 float func_00131210(float);
 float vec3_length(float *);
 float func_0012EA60(float *);
@@ -367,12 +367,12 @@ Track *_func_00129CA0(unsigned int n, float (*mats)[4][4], bool noScale)
         out->consts[k++] = tmax[1];
         out->consts[k++] = tmax[2];
     }
-    func_00116FB0(work.rotIdx);
-    func_00116FB0(work.scaleIdx);
-    func_00116FB0(work.transIdx);
-    func_00116FB0(work.rot);
-    func_00116FB0(work.trans);
-    func_00116FB0(work.scale);
+    heap_free(work.rotIdx);
+    heap_free(work.scaleIdx);
+    heap_free(work.transIdx);
+    heap_free(work.rot);
+    heap_free(work.trans);
+    heap_free(work.scale);
     return out;
 }
 #pragma optimize("", on)

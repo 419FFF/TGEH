@@ -357,7 +357,7 @@ void func_0001FEC0(int param_1)
   int func_000487A0(...);
   extern undefined4 D_00307D10;
   int func_000A1C00(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int iVar1;
   
   iVar1 = *(int *)(param_1 + 0x110);
@@ -365,7 +365,7 @@ void func_0001FEC0(int param_1)
   func_000A1C00(*(undefined4 *)(iVar1 + 600));
   func_000A1C00(*(undefined4 *)(iVar1 + 0x254));
   func_000A1C00(*(undefined4 *)(iVar1 + 0x25c));
-  func_00116FB0(iVar1);
+  heap_free(iVar1);
   return;
 }
 
@@ -557,5 +557,5 @@ void enemy_brain_update(int self)
 }
 #pragma optimize("", on)
 
-void _func_000204C0(int arg) { extern int _D_00307D10; extern void _func_000487A0(int, int); extern void _func_00116FB0(int); _func_000487A0(_D_00307D10, *(int*)(*(int*)(arg + 0x110) + 0x70)); _func_00116FB0(*(int*)(arg + 0x110)); }
+void _func_000204C0(int arg) { extern int _D_00307D10; extern void _func_000487A0(int, int); extern void heap_free(int); _func_000487A0(_D_00307D10, *(int*)(*(int*)(arg + 0x110) + 0x70)); heap_free(*(int*)(arg + 0x110)); }
 

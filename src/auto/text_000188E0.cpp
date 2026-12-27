@@ -5,7 +5,7 @@ struct Block19480 { unsigned int x[0x44]; };
 
 extern int D_00307D10;
 extern int func_000487A0(int, int);
-extern int func_00116FB0(int);
+extern int heap_free(int);
 extern void *func_00116A90(int, int, int);
 extern void func_0009DAF0(void *);
 extern void func_00012D60(void *, int);
@@ -365,7 +365,7 @@ void enemy_watch_update(int enemy)
   } while (i != 3);
 }
 #pragma optimize("", on)
-int _func_00019440(int param_1) { func_000487A0(D_00307D10, *(int *)(*(int *)(param_1 + 0x110) + 0xE8)); return func_00116FB0(*(int *)(param_1 + 0x110)); }
+int _func_00019440(int param_1) { func_000487A0(D_00307D10, *(int *)(*(int *)(param_1 + 0x110) + 0xE8)); return heap_free(*(int *)(param_1 + 0x110)); }
 
 void *func_00019480(void *arg)
 {

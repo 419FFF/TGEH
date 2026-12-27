@@ -6,7 +6,7 @@
 void func_0004B5E0(int param_1)
 {
   int func_000A1C00(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int iVar1;
   
   iVar1 = *(int *)(param_1 + 0x110);
@@ -18,7 +18,7 @@ void func_0004B5E0(int param_1)
   func_000A1C00(*(undefined4 *)(iVar1 + 0x40));
   func_000A1C00(*(undefined4 *)(iVar1 + 0x50));
   func_000A1C00(*(undefined4 *)(iVar1 + 0x54));
-  func_00116FB0(iVar1);
+  heap_free(iVar1);
   return;
 }
 

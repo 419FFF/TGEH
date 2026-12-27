@@ -14,7 +14,7 @@ struct Hdr {
 extern "C" char D_001DF73C[];
 extern "C" char D_001D73E4[];
 extern void *__cdecl func_00116A90(int, int, int);
-extern void __cdecl func_00116FB0(void *);
+extern void __cdecl heap_free(void *);
 extern void __cdecl func_00117100(void);
 extern void __cdecl func_00117130(void);
 extern void __cdecl func_00131EB0(int, int, int);
@@ -60,7 +60,7 @@ unsigned char *__cdecl _func_0012D240(int f)
     func_00131D60(f, buffer, 0x11);
     for (i = 0; i < 0x11; i++) {
         if (buffer[i] != D_001DF73C[i]) {
-            func_00116FB0(mod);
+            heap_free(mod);
             return 0;
         }
     }
@@ -168,7 +168,7 @@ unsigned char *__cdecl _func_0012D240(int f)
                 }
                 pattern->tracks[j].count = count;
             }
-            func_00116FB0(pattern->tracks[j].notes);
+            heap_free(pattern->tracks[j].notes);
             pattern->tracks[j].notes = notes;
         }
     }
@@ -319,7 +319,7 @@ unsigned char *__cdecl _func_0012D240(int f)
                         sound.unk0 = 0;
                         sound.rate = 44100;
                         sample->sound = func_00139F00((int *)&sound);
-                        func_00116FB0(sound.data);
+                        heap_free(sound.data);
                     }
                 }
             }

@@ -270,20 +270,20 @@ static __declspec(noinline) void func_00132350(MeshBuffers *buffers, MeshData *m
 }
 
 void *func_00116A90(int, int, int);
-void func_00116FB0(void *);
+void heap_free(void *);
 
 static __declspec(noinline) void func_001325C0(MeshData *mesh)
 {
-  if (mesh->positions) func_00116FB0(mesh->positions);
-  if (mesh->normals) func_00116FB0(mesh->normals);
-  if (mesh->f1c) func_00116FB0(mesh->f1c);
-  if (mesh->f20) func_00116FB0(mesh->f20);
-  if (mesh->f24) func_00116FB0(mesh->f24);
-  if (mesh->f28) func_00116FB0(mesh->f28);
-  if (mesh->tangents) func_00116FB0(mesh->tangents);
-  if (mesh->weights) func_00116FB0(mesh->weights);
-  if (mesh->indices) func_00116FB0(mesh->indices);
-  func_00116FB0(mesh);
+  if (mesh->positions) heap_free(mesh->positions);
+  if (mesh->normals) heap_free(mesh->normals);
+  if (mesh->f1c) heap_free(mesh->f1c);
+  if (mesh->f20) heap_free(mesh->f20);
+  if (mesh->f24) heap_free(mesh->f24);
+  if (mesh->f28) heap_free(mesh->f28);
+  if (mesh->tangents) heap_free(mesh->tangents);
+  if (mesh->weights) heap_free(mesh->weights);
+  if (mesh->indices) heap_free(mesh->indices);
+  heap_free(mesh);
 }
 
 static __declspec(noinline) MeshData *func_00132660(MeshData *mesh)
@@ -416,7 +416,7 @@ undefined4 func_00132B80(undefined4 param_1, undefined4 param_2)
   int func_00126180(...);
   int func_00117130(...);
   int func_001329E0(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int iVar1;
   undefined4 uVar2;
   int iVar3;
@@ -450,7 +450,7 @@ undefined4 func_00132B80(undefined4 param_1, undefined4 param_2)
   }
   local_c0.a[0] = iVar1;
   uVar2 = func_001329E0(&local_c0);
-  func_00116FB0(iVar1);
+  heap_free(iVar1);
   return uVar2;
 }
 
@@ -462,7 +462,7 @@ void func_00132C60(MeshBuffers *buffers)
   extern int D_00331D64;
   void __stdcall func_0014CD60(unsigned int, int, int);
   void __stdcall func_0014E090(void *);
-  void func_00116FB0(void *);
+  void heap_free(void *);
   void func_0013E310(void);
   unsigned int i;
   if (!buffers) return;
@@ -481,12 +481,12 @@ void func_00132C60(MeshBuffers *buffers)
     }
   }
   if (buffers->flags & 0x20000) {
-    func_00116FB0(((void **)buffers)[9]);
+    heap_free(((void **)buffers)[9]);
   }
   for (i = (buffers->flags & 0x40000) ? 3 : 0; i < buffers->streamCount; i++) {
     func_0014E090(&buffers->streams[i]);
   }
-  func_00116FB0(buffers);
+  heap_free(buffers);
   if (--D_00331D64 == 0) {
     func_0013E310();
   }

@@ -241,13 +241,13 @@ static __forceinline void ScaleToLargest(ParticleVec *v)
 #pragma optimize("y", on)
 
 #pragma optimize("", on)
-void func_00116FB0(int);
+void heap_free(int);
 /* Frees the shared data of an emitter type once its last emitter is gone. */
 static __forceinline void FreeEmitterData(int type)
 {
   int data = *(int *)(type + 0x2c);
   if (data)
-    func_00116FB0(data);
+    heap_free(data);
 }
 
 extern float float_0_0;
@@ -256,7 +256,7 @@ void func_0011D0E0(char *s)
 {
   static unsigned int D_003281E0;
   static char **D_003281D8;
-  void func_00116FB0(int);
+  void heap_free(int);
   char *p = s;
   int sum = 0;
   unsigned int i;
@@ -265,7 +265,7 @@ void func_0011D0E0(char *s)
   for (i = 0; i < D_003281E0; i++) {
     char **tbl = D_003281D8;
     if (tbl[i] && sum == *(int *)(tbl[i] + 0x20) && strcmp(tbl[i], s) == 0) {
-      func_00116FB0((int)D_003281D8[i]);
+      heap_free((int)D_003281D8[i]);
       D_003281D8[i] = 0;
       break;
     }
@@ -274,7 +274,7 @@ void func_0011D0E0(char *s)
     for (i = 0; i < D_003281E0; i++)
       if (D_003281D8[i] != 0) break;
     if (i == D_003281E0) {
-      func_00116FB0((int)D_003281D8);
+      heap_free((int)D_003281D8);
       D_003281D8 = 0;
       D_003281E0 = 0;
     }

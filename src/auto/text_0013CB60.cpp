@@ -312,7 +312,7 @@ extern "C" void *memcpy(void *, const void *, unsigned int);
 static __declspec(noinline) void func_0013D500(unsigned int *order, unsigned short *tris, unsigned int n)
 {
   int func_00116A90(...);
-  void func_00116FB0(void *);
+  void heap_free(void *);
   unsigned int size = n * 6;
   unsigned short *sorted = (unsigned short *) func_00116A90(size, 1, 0);
   unsigned int i;
@@ -324,7 +324,7 @@ static __declspec(noinline) void func_0013D500(unsigned int *order, unsigned sho
     sorted[i * 3 + 2] = tris[order[i] * 3 + 2];
   }
   memcpy(tris, sorted, size);
-  func_00116FB0(sorted);
+  heap_free(sorted);
 }
 static __declspec(noinline) void func_0013D590(int self, unsigned char *buf)
 {
@@ -424,7 +424,7 @@ void func_0013D7B0(int param_1, int param_2)
   void func_00117100(void);
   void *func_00116A90(unsigned int, int, int);
   void *func_00116E50(void *, unsigned int, int, int);
-  void func_00116FB0(void *);
+  void heap_free(void *);
   void func_00117130(void);
   char func_00132F90(unsigned char);
   Mesh *mesh = (Mesh *) param_1;
@@ -485,7 +485,7 @@ void func_0013D7B0(int param_1, int param_2)
       func_0013D590((int) mesh, (unsigned char *) indices);
       break;
   }
-  func_00116FB0(skin->weights);
+  heap_free(skin->weights);
   func_00117130();
 
   SkinVertex *vertices = (SkinVertex *) func_00116A90(skin->vertexCount * sizeof(SkinVertex), 1, 1);
@@ -502,9 +502,9 @@ void func_0013D7B0(int param_1, int param_2)
     vertices[i].bones[2] = func_00132F90(indices[i * 4 + 2]);
     vertices[i].bones[3] = func_00132F90(indices[i * 4 + 3]);
   }
-  func_00116FB0(used);
-  func_00116FB0(order);
-  func_00116FB0(weights);
-  func_00116FB0(indices);
+  heap_free(used);
+  heap_free(order);
+  heap_free(weights);
+  heap_free(indices);
 }
 

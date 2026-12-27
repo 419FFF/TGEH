@@ -217,11 +217,11 @@ void func_000294F0(int param_1)
 void func_00029B40(int param_1)
 {
   int func_000A1C00(...);
-  int func_00116FB0(...);
+  int heap_free(...);
   int iVar1;
   
   iVar1 = *(int *)(param_1 + 0x110);
   func_000A1C00(*(undefined4 *)(iVar1 + 0x1c));
-  func_00116FB0(iVar1);
+  heap_free(iVar1);
   return;
 }

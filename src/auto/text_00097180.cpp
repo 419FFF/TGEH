@@ -93,7 +93,7 @@ __declspec(noinline) static void func_000972F0(int width, int height)
   int func_00116A90(int, int, int);
   int __stdcall func_00165153(int);
   void __stdcall func_00165A09(void *, int, void *, void *, int, int, void *, int);
-  void func_00116FB0(void *);
+  void heap_free(void *);
   void __stdcall func_0014DF80(int);
   int surf;
   LockedRect lr;
@@ -157,7 +157,7 @@ __declspec(noinline) static void func_000972F0(int width, int height)
     {
       func_00165A09(buf, 0, 0, lr.bits, desc.width, desc.height, 0, 4);
     }
-    func_00116FB0(buf);
+    heap_free(buf);
   }
 
   func_0014DF80(surf);

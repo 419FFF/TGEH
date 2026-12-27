@@ -141,7 +141,7 @@ short func_0001B280(int p)
     int func_0009CDE0(int);
     int func_000A1CB0(int);
     int func_0011C3E0(int);
-    short func_00116FB0(int);
+    short heap_free(int);
     char *b = *(char **)(p + 0x114);
     func_0001AED0(p);
     if (--*(short *)(b + 0x2c) == 0) {
@@ -153,7 +153,7 @@ short func_0001B280(int p)
             func_000A1CB0((int)(slot + 4));
         }
         func_0011C3E0((int)b);
-        return func_00116FB0((int)b);
+        return heap_free((int)b);
     }
     return *(short *)(b + 0x2c);
 }
