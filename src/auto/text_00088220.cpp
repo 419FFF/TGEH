@@ -5,7 +5,11 @@
 /* 23 functions from 0x00088220 to 0x0008921F, found by Ghidra. */
 struct Copy100 { int x[25]; };
 
-int func_00088220(int param_1)
+/* Spawns the effect or sets up the object of the given type, the first time it
+   is seen. The "ObjectType" property picks the case; "twater", "NoSplashes" and
+   "WaveHeight" properties feed the water and lava cases, "Scale" the gun
+   message. Returns the spawn result, or 0 when the object was already set up. */
+int func_00088220(int obj)
 {
   struct F { float f; };
   extern undefined D_001D28A0;
@@ -33,70 +37,70 @@ int func_00088220(int param_1)
   void func_0007DD80(int, F);
   int func_00093C50(...);
   extern undefined D_001D6CCC;
-  int iVar1;
-  undefined4 *puVar2;
-  undefined4 uVar3;
-  volatile undefined4 local_4;
+  int result;
+  undefined4 *prop;
+  undefined4 type;
+  volatile undefined4 no_splashes;
   int flag;
 
-  iVar1 = func_000886A0(param_1);
-  if (iVar1 == 0) {
-    puVar2 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D28A0),0);
-    uVar3 = func_001313C0(*puVar2);
-    switch(uVar3) {
+  result = func_000886A0(obj);
+  if (result == 0) {
+    prop = (undefined4 *)object_get_property(obj, ((undefined *)&D_001D28A0), 0);
+    type = func_001313C0(*prop);
+    switch (type) {
     case 0x42:
-      iVar1 = func_00093C50(((undefined *)&D_001D6CCC),param_1,1);
-      *(undefined1 *)(param_1 + 0x14) = 1;
+      result = func_00093C50(((undefined *)&D_001D6CCC), obj, 1);
+      *(undefined1 *)(obj + 0x14) = 1;
       break;
     case 0x24:
-      object_get_property(param_1,((undefined *)&D_001D6CC0),0);
-      iVar1 = func_00086280(((undefined *)&D_001D6CB8),param_1,1);
-      *(undefined1 *)(param_1 + 0x14) = 1;
+      object_get_property(obj, ((undefined *)&D_001D6CC0), 0);
+      result = func_00086280(((undefined *)&D_001D6CB8), obj, 1);
+      *(undefined1 *)(obj + 0x14) = 1;
       break;
     case 0x21:
-      object_get_property(param_1,((undefined *)&D_001D6CC0),0);
-      iVar1 = func_00086230(((undefined *)&D_001D6CB0),param_1,1);
-      *(undefined1 *)(param_1 + 0x14) = 1;
+      object_get_property(obj, ((undefined *)&D_001D6CC0), 0);
+      result = func_00086230(((undefined *)&D_001D6CB0), obj, 1);
+      *(undefined1 *)(obj + 0x14) = 1;
       break;
     case 0xc:
       flag = 0;
-      if (stricmp_ci(((undefined *)&D_001D6CA8),*(undefined4 *)(param_1 + 0xc)) == 0) {
+      if (stricmp_ci(((undefined *)&D_001D6CA8), *(undefined4 *)(obj + 0xc)) == 0) {
         flag = 1;
       }
-      iVar1 = object_get_property(param_1,((undefined *)&D_001D6CC0),0);
-      local_4 = 0;
-      puVar2 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D6C9C),0);
-      if (puVar2 != (undefined4 *)0x0) {
-        local_4 = *puVar2;
+      result = object_get_property(obj, ((undefined *)&D_001D6CC0), 0);
+      no_splashes = 0;
+      prop = (undefined4 *)object_get_property(obj, ((undefined *)&D_001D6C9C), 0);
+      if (prop != (undefined4 *)0x0) {
+        no_splashes = *prop;
       }
-      iVar1 = func_00096F20(((undefined *)&D_001D6C94),param_1,iVar1,flag,local_4);
-      *(undefined1 *)(param_1 + 0x14) = 1;
+      result = func_00096F20(((undefined *)&D_001D6C94), obj, result, flag, no_splashes);
+      *(undefined1 *)(obj + 0x14) = 1;
       break;
     case 0xd:
-      iVar1 = func_00091310(((undefined *)&D_001D6C8C),param_1);
-      *(undefined1 *)(param_1 + 0x14) = 1;
+      result = func_00091310(((undefined *)&D_001D6C8C), obj);
+      *(undefined1 *)(obj + 0x14) = 1;
       break;
     case 0x13:
-      iVar1 = func_00083DE0(((undefined *)&D_001D6C80),param_1);
+      result = func_00083DE0(((undefined *)&D_001D6C80), obj);
       break;
     case 0x14:
-      iVar1 = func_00083190(((undefined *)&D_001D6C74),param_1);
+      result = func_00083190(((undefined *)&D_001D6C74), obj);
       break;
     case 0x33: {
-      F r;
-      iVar1 = func_0007D750(*(undefined4 *)(param_1 + 0xc));
-      puVar2 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D6C6C),0);
-      if (puVar2 != (undefined4 *)0x0) {
-        r.f = *(float *)puVar2;
+      F scale;
+      result = func_0007D750(*(undefined4 *)(obj + 0xc));
+      prop = (undefined4 *)object_get_property(obj, ((undefined *)&D_001D6C6C), 0);
+      if (prop != (undefined4 *)0x0) {
+        scale.f = *(float *)prop;
       } else {
-        r.f = 100.0f;
+        scale.f = 100.0f;
       }
-      func_0007DD80(iVar1,r);
+      func_0007DD80(result, scale);
       break;
     }
     }
   }
-  return iVar1;
+  return result;
 }
 
 void _func_00088430(void)
