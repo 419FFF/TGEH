@@ -85,7 +85,10 @@ int func_00084750(char *node)
 }
 
 #pragma optimize("r", off)
-void func_00084E80(int *param_1, int param_2)
+/* Sets up a particle system: allocates its mesh (20 particles) into *system and
+   fills the position, velocity, colour, size and texture-coordinate buffers with
+   fixed random ranges, then sets the emitter's rate, spread, gravity and limits. */
+void _func_00084E80(int *system, int emitter)
 {
  int mesh_alloc(...);
  float func_00131760(void);
@@ -93,58 +96,58 @@ void func_00084E80(int *param_1, int param_2)
  int func_0011CDF0(...),func_0011CE20(...),func_0011CE10(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
  unsigned int i;
  float f;
- *param_1=mesh_alloc(20,20,1,5,4);
+ *system=mesh_alloc(20,20,1,5,4);
  i=0;
  do {
- *(float *)(*(int *)(*param_1+4)+i)=(func_00131760()-0.5f)*2.0f;
- *(float *)(*(int *)(*param_1+4)+i+4)=func_00131760()*5.0f;
+ *(float *)(*(int *)(*system+4)+i)=(func_00131760()-0.5f)*2.0f;
+ *(float *)(*(int *)(*system+4)+i+4)=func_00131760()*5.0f;
  f=func_00131760();
  i+=12;
- *(float *)(*(int *)(*param_1+4)+i-4)=(f-0.5f)*2.0f;
+ *(float *)(*(int *)(*system+4)+i-4)=(f-0.5f)*2.0f;
  }while(i<240);
  i=0;
  do {
- *(float *)(*(int *)(*param_1+12)+i)=(func_00131760()-0.5f)*5.0f;
- *(float *)(*(int *)(*param_1+12)+i+4)=func_00131760()*2.0f;
+ *(float *)(*(int *)(*system+12)+i)=(func_00131760()-0.5f)*5.0f;
+ *(float *)(*(int *)(*system+12)+i+4)=func_00131760()*2.0f;
  f=func_00131760();
  i+=12;
- *(float *)(*(int *)(*param_1+12)+i-4)=(f-0.5f)*5.0f;
+ *(float *)(*(int *)(*system+12)+i-4)=(f-0.5f)*5.0f;
  }while(i<240);
- *(int *)(*(int *)(*param_1+20)+0)=0x3f4ccccd;
- *(int *)(*(int *)(*param_1+20)+4)=0x3f4ccccd;
- *(int *)(*(int *)(*param_1+20)+8)=0x3f4ccccd;
- *(int *)(*(int *)(*param_1+20)+12)=0x3e4ccccd;
+ *(int *)(*(int *)(*system+20)+0)=0x3f4ccccd;
+ *(int *)(*(int *)(*system+20)+4)=0x3f4ccccd;
+ *(int *)(*(int *)(*system+20)+8)=0x3f4ccccd;
+ *(int *)(*(int *)(*system+20)+12)=0x3e4ccccd;
  i=0;
  do {
- *(float *)(*(int *)(*param_1+28)+i+4)=(float)(func_00131760()*D_001D31C8+D_001D2A2C);
- int *q=(int *)(*(int *)(*param_1+28)+i+4);
- int *p=(int *)(*(int *)(*param_1+28)+i);
+ *(float *)(*(int *)(*system+28)+i+4)=(float)(func_00131760()*D_001D31C8+D_001D2A2C);
+ int *q=(int *)(*(int *)(*system+28)+i+4);
+ int *p=(int *)(*(int *)(*system+28)+i);
  i+=8;
  *p=*q;
  }while(i<40);
- *(int *)(*(int *)(*param_1+36)+0)=0x0;
- *(int *)(*(int *)(*param_1+36)+4)=0x0;
- *(int *)(*(int *)(*param_1+36)+8)=0x3f000000;
- *(int *)(*(int *)(*param_1+36)+12)=0x3f000000;
- *(int *)(*(int *)(*param_1+36)+16)=0x3f000000;
- *(int *)(*(int *)(*param_1+36)+20)=0x0;
- *(int *)(*(int *)(*param_1+36)+24)=0x3f800000;
- *(int *)(*(int *)(*param_1+36)+28)=0x3f000000;
- *(int *)(*(int *)(*param_1+36)+32)=0x0;
- *(int *)(*(int *)(*param_1+36)+36)=0x3f000000;
- *(int *)(*(int *)(*param_1+36)+40)=0x3f000000;
- *(int *)(*(int *)(*param_1+36)+44)=0x3f800000;
- *(int *)(*(int *)(*param_1+36)+48)=0x3f000000;
- *(int *)(*(int *)(*param_1+36)+52)=0x3f000000;
- *(int *)(*(int *)(*param_1+36)+56)=0x3f800000;
- *(int *)(*(int *)(*param_1+36)+60)=0x3f800000;
- func_0011CDF0(param_2);
- func_0011CE20(param_2,0x3e99999a);
- func_0011CE10(param_2,0);
- func_0011CE30(param_2,0x42200000,0x42200000);
- func_0011CE50(param_2,0,0,0,0xbecccccd);
- func_0011CF30(param_2,0x42200000,0x42200000);
- func_0011CFC0(param_2,0x447a0000);
+ *(int *)(*(int *)(*system+36)+0)=0x0;
+ *(int *)(*(int *)(*system+36)+4)=0x0;
+ *(int *)(*(int *)(*system+36)+8)=0x3f000000;
+ *(int *)(*(int *)(*system+36)+12)=0x3f000000;
+ *(int *)(*(int *)(*system+36)+16)=0x3f000000;
+ *(int *)(*(int *)(*system+36)+20)=0x0;
+ *(int *)(*(int *)(*system+36)+24)=0x3f800000;
+ *(int *)(*(int *)(*system+36)+28)=0x3f000000;
+ *(int *)(*(int *)(*system+36)+32)=0x0;
+ *(int *)(*(int *)(*system+36)+36)=0x3f000000;
+ *(int *)(*(int *)(*system+36)+40)=0x3f000000;
+ *(int *)(*(int *)(*system+36)+44)=0x3f800000;
+ *(int *)(*(int *)(*system+36)+48)=0x3f000000;
+ *(int *)(*(int *)(*system+36)+52)=0x3f000000;
+ *(int *)(*(int *)(*system+36)+56)=0x3f800000;
+ *(int *)(*(int *)(*system+36)+60)=0x3f800000;
+ func_0011CDF0(emitter);
+ func_0011CE20(emitter,0x3e99999a);
+ func_0011CE10(emitter,0);
+ func_0011CE30(emitter,0x42200000,0x42200000);
+ func_0011CE50(emitter,0,0,0,0xbecccccd);
+ func_0011CF30(emitter,0x42200000,0x42200000);
+ func_0011CFC0(emitter,0x447a0000);
 }
 #pragma optimize("", on)
 void func_000850A0(int param_1, int *param_2)
