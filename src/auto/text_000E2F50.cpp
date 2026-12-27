@@ -503,34 +503,38 @@ void _func_000E3C00(int arg, char *p)
   struct Seg { char unk0[0xc]; int state; Node *node; char unk14[8]; float pos; char unk20[0xc]; float vel; float timer; char unk34[0x40]; };
   struct Chain { char unk0[0x2e0]; Seg seg[19]; char unkB7C[4]; float speed; char unkB84[4]; int attached; };
   Chain *c = (Chain *)p;
-  char *cur;
+  char *target;
   V3 vec;
   int i;
-  int *obj;
+  int *found;
   Mat mat;
 
-  cur = 0;
+  /* Updates the chain (19 segments hanging from c->seg[18], the head) for one
+     frame: moves the head with its speed, then runs each segment's state
+     machine from the head back to the root. Also keeps the chain's attached
+     target and the player's matrix in step. */
+  target = 0;
   if (D_003080FC != 0) {
-    obj = (int *)func_000E3BB0(p, D_003080FC);
-    if (obj != 0) {
-      cur = (char *)obj[4];
+    found = (int *)func_000E3BB0(p, D_003080FC);
+    if (found != 0) {
+      target = (char *)found[4];
     }
   } else {
     if (c->attached != 0) {
-      cur = *(char **)(c->attached + 0x10);
+      target = *(char **)(c->attached + 0x10);
     }
   }
-  obj = (int *)(D_003227F8 = func_000E3BB0(p, cur));
-  if (obj != 0) {
+  found = (int *)(D_003227F8 = func_000E3BB0(p, target));
+  if (found != 0) {
     int *from;
     int *m;
-    func_001100A0(*(int *)(cur + 0x2c), &from);
+    func_001100A0(*(int *)(target + 0x2c), &from);
     func_001100A0(*(int *)(D_00307DF8 + 0x2c), &m);
     vec.x = m[0xc];
     vec.y = m[0xd];
     vec.z = m[0xe];
     func_0012F890(&vec, from);
-    c->attached = (int)obj;
+    c->attached = (int)found;
   }
   float speed = c->speed;
   c->seg[18].vel = speed;
@@ -575,9 +579,9 @@ void _func_000E3C00(int arg, char *p)
     }
     func_000E34A0(p, &c->seg[i]);
   }
-  if (cur != 0) {
+  if (target != 0) {
     int *m;
-    func_001100A0(*(int *)(cur + 0x2c), &m);
+    func_001100A0(*(int *)(target + 0x2c), &m);
     func_0012F7A0(&vec, m);
     func_00110060(*(int *)(D_00307DF8 + 0x2c), &mat);
     mat.m[12] = vec.x;
