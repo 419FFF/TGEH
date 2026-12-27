@@ -117,67 +117,70 @@ void func_00124BE0(int param_1, float param_2)
   *(unsigned char *)(param_1 + 0x12) = 1;
 }
 
+/* Sorts a list of RNodes by their four key bytes k[0..3] with four stable bucket passes
+   (k[0], then ~k[1], then k[2], then ~k[3], so the last key byte is the most significant).
+   Relinks the nodes in place and returns the new head, or 0 for an empty list. */
 RNode *rnode_radix_sort(RNode *list)
 {
-  RNode *b[256];
-  RNode *a[256];
+  RNode *bins[256];
+  RNode *lists[256];
   RNode *n, *nx, *t, *head;
   unsigned i;
   unsigned char c;
 
   if (list == 0) return 0;
-  for (i = 0; i < 256; i++) b[i] = 0;
-  for (i = 0; i < 256; i++) a[i] = 0;
+  for (i = 0; i < 256; i++) bins[i] = 0;
+  for (i = 0; i < 256; i++) lists[i] = 0;
   n = list;
   do {
-    t = b[n->k[0]];
-    b[n->k[0]] = n;
+    t = bins[n->k[0]];
+    bins[n->k[0]] = n;
     nx = n->next;
     n->next = t;
     n = nx;
   } while (n);
   for (i = 0; i < 256; i++) {
-    n = b[i];
+    n = bins[i];
     while (n) {
       c = ~n->k[1];
-      t = a[c];
-      a[c] = n;
+      t = lists[c];
+      lists[c] = n;
       nx = n->next;
       n->next = t;
       n = nx;
     }
   }
-  for (i = 0; i < 256; i++) b[i] = 0;
+  for (i = 0; i < 256; i++) bins[i] = 0;
   for (i = 0; i < 256; i++) {
-    n = a[i];
+    n = lists[i];
     while (n) {
-      t = b[n->k[2]];
-      b[n->k[2]] = n;
+      t = bins[n->k[2]];
+      bins[n->k[2]] = n;
       nx = n->next;
       n->next = t;
       n = nx;
     }
   }
-  for (i = 0; i < 256; i++) a[i] = 0;
+  for (i = 0; i < 256; i++) lists[i] = 0;
   for (i = 0; i < 256; i++) {
-    n = b[i];
+    n = bins[i];
     while (n) {
       c = ~n->k[3];
-      t = a[c];
-      a[c] = n;
+      t = lists[c];
+      lists[c] = n;
       nx = n->next;
       n->next = t;
       n = nx;
     }
   }
   for (i = 0; i < 256; i++) {
-    if (a[i] != 0) break;
+    if (lists[i] != 0) break;
   }
-  head = a[i];
+  head = lists[i];
   if (head == 0) return 0;
   for (n = head; n->next != 0; n = n->next) ;
   while (++i < 256) {
-    t = a[i];
+    t = lists[i];
     if (t != 0) {
       n->next = t;
       while (t->next != 0) t = t->next;
