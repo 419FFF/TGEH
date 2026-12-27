@@ -361,6 +361,9 @@ void func_00020DC0(int p)
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
+// Returns the loaded model called name, loading it from models/<name>/<name>.mdl if it is not
+// in g_model_cache yet. Each hit adds a reference; a new model gets eight mesh slots
+// (0x40 bytes each) filled from the file.
 int func_00020F20(char *name)
 {
   struct LoadParams { int mesh; char type; int anim; int *skin; char shared; char keep; };
