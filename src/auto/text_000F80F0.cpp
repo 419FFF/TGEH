@@ -33,14 +33,15 @@ static inline unsigned int find_000F7E60(int p)
 
 __declspec(noinline) void func_000F7BE0(int param_1);
 
-void func_000F80F0(char param_1)
+// Turns on the ten game variables this state needs, remembering which of them were already on. With enable == 0, turns off only the ones that were switched on by the last call. Only runs in game state 7.
+void func_000F80F0(char enable)
 {
   extern int D_00313B54;
   extern char D_001DD0C0[], D_001DD0B0[], D_001DD0A0[], D_001DD090[], D_001DD07C[], D_001DD06C[], D_001DD05C[], D_001DD04C[], D_001DD03C[], D_001DD028[];
   static bool D_00324B61, D_00324B60, D_00324B5F, D_00324B5E, D_00324B5D, D_00324B5C, D_00324B5B, D_00324B5A, D_00324B59, D_00324B58;
 
   if (D_00313B54 == 7) {
-    if (param_1 != 0) {
+    if (enable != 0) {
       D_00324B61 = getVar_000F80F0(D_001DD0C0);
       D_00324B60 = getVar_000F80F0(D_001DD0B0);
       D_00324B5F = getVar_000F80F0(D_001DD0A0);
