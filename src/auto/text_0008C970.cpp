@@ -114,6 +114,9 @@ static __declspec(noinline) void _func_0008C970(float rate, float threshold, cha
     } while (n);
   }
 }
+// Draws the trails of an emitter's particles as a batch: each part draws a ribbon between
+// its position and the next part's (or its node's), oriented from the trail's direction.
+// Type 0 is a quad strip, types 1 and 2 are flat trails along x and y.
 static __declspec(noinline) void _func_0008D130(int unaff_EBX)
 {
   struct Vec4 { float x, y, z, w; };
