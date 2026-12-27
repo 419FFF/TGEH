@@ -65,7 +65,9 @@ static __forceinline void place_model_000D3A60(int model)
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
-void func_000D4130(int index)
+/* Respawns one flying actor in slot `slot_index`: puts it at the left or right edge of
+   the course, aims it at the ground below, and randomises its four reveal positions. */
+void func_000D4130(int slot_index)
 {
     extern char D_0031B090[];
     extern int D_0031ACB0;
@@ -100,26 +102,26 @@ void func_000D4130(int index)
     struct { Mtx matrix; V4 start, dir, hit, cross; Mtx world; } m;
     float t;
     void *inverse;
-    char *s = D_0031B090 + index * 0x110;
+    char *slot = D_0031B090 + slot_index * 0x110;
     V4 &pos = *(V4 *)m.matrix.f[3];
 
     func_00110060(D_0031ACB0, &m.world);
-    func_00110060(*(int *)s, &m.matrix);
-    if (!func_000D2AF0(s))
+    func_00110060(*(int *)slot, &m.matrix);
+    if (!func_000D2AF0(slot))
         return;
-    float r = func_0009A8A0();
-    V4 *velocity = (V4 *)(s + 0xc0);
+    float side = func_0009A8A0();
+    V4 *velocity = (V4 *)(slot + 0xc0);
     pos.w = 1.0f;
     pos.y = 0.0f;
-    if (r < 0.5f) {
-        *(int *)(s + 0xd8) = 0;
+    if (side < 0.5f) {
+        *(int *)(slot + 0xd8) = 0;
         pos.x = 1200.0f;
-        pos.z = *(float *)(s + 0xdc);
+        pos.z = *(float *)(slot + 0xdc);
         velocity->x = -100.0f;
     } else {
-        *(int *)(s + 0xd8) = 1;
+        *(int *)(slot + 0xd8) = 1;
         pos.x = -1200.0f;
-        pos.z = *(float *)(s + 0xdc);
+        pos.z = *(float *)(slot + 0xdc);
         velocity->x = 100.0f;
     }
     velocity->y = 0.0f;
@@ -141,18 +143,18 @@ void func_000D4130(int index)
         func_0012F7A0(&m.hit, inverse);
         *(V3 *)&pos = *(V3 *)&m.hit;
     }
-    ((V4 *)(s + 0xb0))->Set(pos);
-    ((V4 *)(s + 0x94))->Set(pos);
+    ((V4 *)(slot + 0xb0))->Set(pos);
+    ((V4 *)(slot + 0x94))->Set(pos);
     func_0012F7A0(velocity, &m.world);
     func_0012E700(&m.cross, velocity, m.world.f[3]);
     func_0012EBF0(velocity, &m.cross);
     t = func_00131610(m.cross.x, m.cross.z);
     func_0012FE20(&m.matrix, 0, t, 0);
     func_00130590(&m.matrix);
-    func_001105E0(*(int *)s, &m.matrix, 0);
-    func_00110000(*(int *)s);
+    func_001105E0(*(int *)slot, &m.matrix, 0);
+    func_00110000(*(int *)slot);
     t = D_0031B7E0;
-    Slot *slots = (Slot *)(s + 0xe4);
+    Slot *slots = (Slot *)(slot + 0xe4);
     float *p = &slots[0].value;
     int i;
     for (i = 0; i < 4; i++) {
@@ -168,11 +170,11 @@ void func_000D4130(int index)
         slots[a].value = slots[b].value;
         slots[b].value = f;
     }
-    *(int *)(s + 0xa0) = 0;
-    s[0x104] = 0;
-    *(float *)(s + 0xd0) = func_0009A8A0() * 5.0f + 9.0f;
-    s[0x105] = func_0009A880() % 15;
-    s[0xd4] = 1;
+    *(int *)(slot + 0xa0) = 0;
+    slot[0x104] = 0;
+    *(float *)(slot + 0xd0) = func_0009A8A0() * 5.0f + 9.0f;
+    slot[0x105] = func_0009A880() % 15;
+    slot[0xd4] = 1;
 }
 /* Animates the 16 flying pieces each frame: they fly toward their slots, bounce when they land on
    the floor, drop when they fall, and spin when they are done. Plays a sound when a piece lands. */
