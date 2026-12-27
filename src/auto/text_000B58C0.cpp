@@ -47,7 +47,7 @@ int func_000E2BD0(...); int func_000E2C60(...);
 int func_000EB340(...); int func_000EB330(...); int func_000EB2C0(...); int func_000EAD80(...);
 int func_000C80F0(...);
 int func_000DF3D0(...); int func_000E08C0(...); int func_000DF450(...); int water_puzzle_init(...);
-int func_000E1330(...); int func_000E1120(...);
+int stargate_update(...); int func_000E1120(...);
 int func_000E9D90(...); int func_000E9740(...);
 
 static inline bool IsStateActive(int id)
@@ -101,7 +101,7 @@ void func_000B58C0(int param_1, int param_2)
   case 21:
     if (b7) D_00313EF0 = (undefined4)&D_001D8DE4;
     else if (b0) func_000E1120();
-    else if (b2) func_000E1330();
+    else if (b2) stargate_update();
     else if (b6) EmptyHandler<21, 6>::func_000688D0();
     else if (b3) EmptyHandler<21, 3>::func_000688D0();
     break;

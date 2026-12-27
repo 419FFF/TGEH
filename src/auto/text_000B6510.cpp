@@ -47,7 +47,7 @@ int func_000E2BD0(...); int func_000E2C60(...);
 int func_000EB340(...); int func_000EB330(...); int func_000EB2C0(...); int func_000EAD80(...);
 int func_000C80F0(...);
 int func_000DF3D0(...); int func_000E08C0(...); int func_000DF450(...); int water_puzzle_init(...);
-int func_000E1330(...); int func_000E1120(...);
+int stargate_update(...); int func_000E1120(...);
 int func_000E9D90(...); int func_000E9740(...);
 
 static inline bool IsStateActive(int id)

@@ -10,7 +10,7 @@ extern "C" void _ReadWriteBarrier(void);
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 #pragma optimize("y", on)
-void func_000E1330(void)
+void stargate_update(void)
 {
   float *func_0009C7A0(int, char *, int);
   int func_00110060(int, float *);
