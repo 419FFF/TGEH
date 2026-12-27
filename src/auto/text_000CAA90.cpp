@@ -363,28 +363,61 @@ extern "C" char *strcpy(char *,const char *);
 extern "C" char *strcat(char *,const char *);
 #pragma optimize("y", on)
 #pragma intrinsic(memset,strcpy,strcat)
+/* Resets the global object table and builds one 0xc0-byte entry per face (1..n): the face
+   object, its "butt" and "light" objects, each looked up by name in the scene, and clears
+   the related globals. */
 void func_000CB7B0(void) {
- extern int D_001DAA30,D_001DAA34;extern short D_001DAA38;
- extern char D_00318E30,D_00318E40,D_00319500,D_0031A940;extern int D_00318D10,D_0031A944,D_0031A948,D_0031AC44;
- extern unsigned char D_00318D04,D_0031AC50,D_0031AC51,D_0031A954;extern float D_001D27EC;
- int func_0013E469(char *,const char *,...);int func_00110300(int,char *,int);void func_0012F120(void *);void func_001105E0(int,void *,int);void func_000CB500();
- char number[4];int i;char name[52];__declspec(align(16)) char mat[64];
- memset(&D_00318E30,0,0x1b20);i=1;
- char *p=&D_00318E40;
- do {
- *(int*)name=D_001DAA30;*(int*)(name+4)=D_001DAA34;*(short*)(name+8)=D_001DAA38;func_0013E469(number,"%d",i);
- if((int)p<(int)&D_00319500){strcat(name,"0");number[1]=0;}
- strcat(name,number);
- *(int *)p=func_00110300(*(int *)(D_00318D10+0x2c),name,0x18);
- func_0012F120(mat);func_001105E0(*(int *)p,mat,1);
- *(int *)(p+8)=(int)((double)(i-1)*D_001D27EC);
- strcat(name,"b");int b=func_00110300(*(int *)(D_00318D10+0x2c),name,0x18);*(int *)(p+0xc)=b;func_001105E0(b,mat,1);
- strcpy(name,"face5butt");func_0013E469(number,"%d",i);
- if((int)p<(int)&D_00319500){strcat(name,"0");number[1]=0;}
- strcat(name,number);strcat(name,"light");
- *(int *)(p+0x10)=func_00110300(*(int *)(D_00318D10+0x2c),name,0x18);
- ++i;p+=0xc0;
- }while(p!=&D_0031A940);
- D_0031A944=-1;D_0031A948=-1;D_0031AC44=0;D_00318D04=0;D_0031AC50=0;D_0031AC51=0;D_0031A954=1;func_000CB500();
+  extern int D_001DAA30, D_001DAA34;
+  extern short D_001DAA38;
+  extern char D_00318E30, D_00318E40, D_00319500, D_0031A940;
+  extern int D_00318D10, D_0031A944, D_0031A948, D_0031AC44;
+  extern unsigned char D_00318D04, D_0031AC50, D_0031AC51, D_0031A954;
+  extern float D_001D27EC;
+  int func_0013E469(char *, const char *, ...);
+  int func_00110300(int, char *, int);
+  void func_0012F120(void *);
+  void func_001105E0(int, void *, int);
+  void func_000CB500();
+  char number[4];
+  int i;
+  char name[52];
+  __declspec(align(16)) char mat[64];
+  char *entry;
+
+  memset(&D_00318E30, 0, 0x1b20);
+  i = 1;
+  entry = &D_00318E40;
+  do {
+    *(int *)name = D_001DAA30;
+    *(int *)(name + 4) = D_001DAA34;
+    *(short *)(name + 8) = D_001DAA38;
+    func_0013E469(number, "%d", i);
+    if ((int)entry < (int)&D_00319500) { strcat(name, "0"); number[1] = 0; }
+    strcat(name, number);
+    *(int *)entry = func_00110300(*(int *)(D_00318D10 + 0x2c), name, 0x18);
+    func_0012F120(mat);
+    func_001105E0(*(int *)entry, mat, 1);
+    *(int *)(entry + 8) = (int)((double)(i - 1) * D_001D27EC);
+    strcat(name, "b");
+    int butt = func_00110300(*(int *)(D_00318D10 + 0x2c), name, 0x18);
+    *(int *)(entry + 0xc) = butt;
+    func_001105E0(butt, mat, 1);
+    strcpy(name, "face5butt");
+    func_0013E469(number, "%d", i);
+    if ((int)entry < (int)&D_00319500) { strcat(name, "0"); number[1] = 0; }
+    strcat(name, number);
+    strcat(name, "light");
+    *(int *)(entry + 0x10) = func_00110300(*(int *)(D_00318D10 + 0x2c), name, 0x18);
+    ++i;
+    entry += 0xc0;
+  } while (entry != &D_0031A940);
+  D_0031A944 = -1;
+  D_0031A948 = -1;
+  D_0031AC44 = 0;
+  D_00318D04 = 0;
+  D_0031AC50 = 0;
+  D_0031AC51 = 0;
+  D_0031A954 = 1;
+  func_000CB500();
 }
 #pragma optimize("", on)
