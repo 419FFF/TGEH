@@ -210,62 +210,64 @@ void func_0013D0F0(int param_1, uint param_2)
 }
 
 #pragma optimize("gty", on)
-void func_0013D1A0(char *indices, unsigned char *weights, float *values, unsigned count, unsigned rows)
+// Picks the four most influential bones for each vertex row (bone_ids holds 4 per row, 'A' = empty slot)
+// and normalises their weights into blend_weights so they sum to 255.
+void func_0013D1A0(char *bone_ids, unsigned char *blend_weights, float *influences, unsigned bone_count, unsigned vertex_count)
 {
   extern float D_001D66D8;
-  int maximum = 0;
+  int max_used = 0;
   unsigned i, j;
-  for (i = 0; i < rows; i++) {
-    int used = 0;
-    float *v = &values[i * count];
-    indices[i * 4 + 0] = 'A';
-    indices[i * 4 + 1] = 'A';
-    indices[i * 4 + 2] = 'A';
-    indices[i * 4 + 3] = 'A';
-    for (j = 0; j < count; j++) {
-      if (v[j] != float_0_0) {
-        used++;
-        if (WeightBefore(v, j, indices[i * 4 + 0])) {
-          indices[i * 4 + 3] = indices[i * 4 + 2];
-          indices[i * 4 + 2] = indices[i * 4 + 1];
-          indices[i * 4 + 1] = indices[i * 4 + 0];
-          indices[i * 4 + 0] = (char)j;
-        } else if (WeightBefore(v, j, indices[i * 4 + 1])) {
-          indices[i * 4 + 3] = indices[i * 4 + 2];
-          indices[i * 4 + 2] = indices[i * 4 + 1];
-          indices[i * 4 + 1] = (char)j;
-        } else if (WeightBefore(v, j, indices[i * 4 + 2])) {
-          indices[i * 4 + 3] = indices[i * 4 + 2];
-          indices[i * 4 + 2] = (char)j;
-        } else if (WeightBefore(v, j, indices[i * 4 + 3])) {
-          indices[i * 4 + 3] = (char)j;
+  for (i = 0; i < vertex_count; i++) {
+    int used_count = 0;
+    float *row = &influences[i * bone_count];
+    bone_ids[i * 4 + 0] = 'A';
+    bone_ids[i * 4 + 1] = 'A';
+    bone_ids[i * 4 + 2] = 'A';
+    bone_ids[i * 4 + 3] = 'A';
+    for (j = 0; j < bone_count; j++) {
+      if (row[j] != float_0_0) {
+        used_count++;
+        if (WeightBefore(row, j, bone_ids[i * 4 + 0])) {
+          bone_ids[i * 4 + 3] = bone_ids[i * 4 + 2];
+          bone_ids[i * 4 + 2] = bone_ids[i * 4 + 1];
+          bone_ids[i * 4 + 1] = bone_ids[i * 4 + 0];
+          bone_ids[i * 4 + 0] = (char)j;
+        } else if (WeightBefore(row, j, bone_ids[i * 4 + 1])) {
+          bone_ids[i * 4 + 3] = bone_ids[i * 4 + 2];
+          bone_ids[i * 4 + 2] = bone_ids[i * 4 + 1];
+          bone_ids[i * 4 + 1] = (char)j;
+        } else if (WeightBefore(row, j, bone_ids[i * 4 + 2])) {
+          bone_ids[i * 4 + 3] = bone_ids[i * 4 + 2];
+          bone_ids[i * 4 + 2] = (char)j;
+        } else if (WeightBefore(row, j, bone_ids[i * 4 + 3])) {
+          bone_ids[i * 4 + 3] = (char)j;
         }
       }
     }
-    if (used == 0)
-      indices[i * 4 + 0] = 0;
-    if (used > maximum)
-      maximum = used;
+    if (used_count == 0)
+      bone_ids[i * 4 + 0] = 0;
+    if (used_count > max_used)
+      max_used = used_count;
   }
-  for (i = 0; i < rows; i++) {
-    int i1 = i * count + indices[i * 4 + 1];
-    int i2 = i * count + indices[i * 4 + 2];
-    int i3 = i * count + indices[i * 4 + 3];
-    float a = indices[i * 4 + 0] == 'A' ? 0.0f : values[i * count + indices[i * 4 + 0]];
-    float b = indices[i * 4 + 1] == 'A' ? float_0_0 : values[i1];
-    float c = indices[i * 4 + 2] == 'A' ? float_0_0 : values[i2];
-    float d = indices[i * 4 + 3] == 'A' ? float_0_0 : values[i3];
-    float scale = D_001D66D8 / (d + c + b + a);
-    weights[i * 4 + 1] = (unsigned char)(scale * b);
-    weights[i * 4 + 2] = (unsigned char)(scale * c);
-    weights[i * 4 + 3] = (unsigned char)(scale * d);
-    weights[i * 4 + 0] = 255 - weights[i * 4 + 3] - weights[i * 4 + 2] - weights[i * 4 + 1];
-    if (indices[i * 4 + 1] == 'A')
-      indices[i * 4 + 1] = indices[i * 4 + 0];
-    if (indices[i * 4 + 2] == 'A')
-      indices[i * 4 + 2] = indices[i * 4 + 1];
-    if (indices[i * 4 + 3] == 'A')
-      indices[i * 4 + 3] = indices[i * 4 + 2];
+  for (i = 0; i < vertex_count; i++) {
+    int k1 = i * bone_count + bone_ids[i * 4 + 1];
+    int k2 = i * bone_count + bone_ids[i * 4 + 2];
+    int k3 = i * bone_count + bone_ids[i * 4 + 3];
+    float w0 = bone_ids[i * 4 + 0] == 'A' ? 0.0f : influences[i * bone_count + bone_ids[i * 4 + 0]];
+    float w1 = bone_ids[i * 4 + 1] == 'A' ? float_0_0 : influences[k1];
+    float w2 = bone_ids[i * 4 + 2] == 'A' ? float_0_0 : influences[k2];
+    float w3 = bone_ids[i * 4 + 3] == 'A' ? float_0_0 : influences[k3];
+    float scale = D_001D66D8 / (w3 + w2 + w1 + w0);
+    blend_weights[i * 4 + 1] = (unsigned char)(scale * w1);
+    blend_weights[i * 4 + 2] = (unsigned char)(scale * w2);
+    blend_weights[i * 4 + 3] = (unsigned char)(scale * w3);
+    blend_weights[i * 4 + 0] = 255 - blend_weights[i * 4 + 3] - blend_weights[i * 4 + 2] - blend_weights[i * 4 + 1];
+    if (bone_ids[i * 4 + 1] == 'A')
+      bone_ids[i * 4 + 1] = bone_ids[i * 4 + 0];
+    if (bone_ids[i * 4 + 2] == 'A')
+      bone_ids[i * 4 + 2] = bone_ids[i * 4 + 1];
+    if (bone_ids[i * 4 + 3] == 'A')
+      bone_ids[i * 4 + 3] = bone_ids[i * 4 + 2];
   }
 }
 #pragma optimize("", on)
