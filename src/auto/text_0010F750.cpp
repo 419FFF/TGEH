@@ -279,7 +279,11 @@ void func_0010FC60(int param_1)
   *(unsigned short *)(param_1 + 0x20) &= ~2;
 }
 
-int func_0010FDA0(int param_1, int param_2, int param_3)
+/* Tests whether object 'from' can see object 'to' through the polygons of the
+   objects linked to 'to': returns the first blocking object, or 0 when the
+   line of sight is clear. Each object is visited once per pass (tagged with
+   the frame counter D_003291C0). */
+int func_0010FDA0(int from, int to, int view)
 {
     struct Poly { unsigned int n; float plane[4]; char (*v)[16]; };
     struct Obj { char pad[0xe0]; unsigned int count; Poly *polys; };
@@ -291,20 +295,20 @@ int func_0010FDA0(int param_1, int param_2, int param_3)
     float a[4], b[4];
     Link *l;
 
-    if (param_1 == param_2)
+    if (from == to)
         return 0;
-    if (*(int *)(param_2 + 0x24) == D_003291C0)
+    if (*(int *)(to + 0x24) == D_003291C0)
         return 0;
-    *(int *)(param_2 + 0x24) = D_003291C0;
-    l = *(Link **)(param_2 + 0x30);
+    *(int *)(to + 0x24) = D_003291C0;
+    l = *(Link **)(to + 0x30);
     while (l != 0) {
         if (!(((unsigned char *)l)[6] & 0x10)) {
             Obj *o = l->obj;
             if (!(o->pad[0x20] & 0x10)) {
                 func_0010FC60(o);
-                func_0012F810(a, param_1 + *(unsigned char *)(param_1 + 0x23) * 0x40 + 0x70,
+                func_0012F810(a, from + *(unsigned char *)(from + 0x23) * 0x40 + 0x70,
                               (char *)o + (*(unsigned char *)&o->pad[0x23] + 1) * 0x40);
-                func_0012F810(b, param_3 + 0x30, (char *)o + (*(unsigned char *)&o->pad[0x23] + 1) * 0x40);
+                func_0012F810(b, view + 0x30, (char *)o + (*(unsigned char *)&o->pad[0x23] + 1) * 0x40);
                 for (unsigned int i = 0; i < o->count; i++) {
                     Poly *p = &o->polys[i];
                     float x = func_0012E8C0(a, p->plane) - func_0012E8C0(p->v, p->plane);
