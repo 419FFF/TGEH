@@ -862,9 +862,9 @@ void func_00030790(int param_1, int param_2)
   return;
 }
 
-// Per-frame movement update of the player: the pad's shoulder button and the stick feed the
-// movement state (state[0]), and a timer in state[0xc4] that runs past 0.2 lets the state change.
-// Then a ground query under the player fills in the ground and the matrix kept in globals.
+// Per-frame movement update of the player: a pad button and the stick feed the movement state
+// (state[0]), and a timer in state[0xc4] that runs past 0.2 lets the state change. Then a ground
+// query under the player fills in the ground and the matrix kept in globals.
 void func_000307D0(int player, int *state)
 {
     struct Button { float value; int unk4[3]; short pressed; short unk12; int unk14; };
