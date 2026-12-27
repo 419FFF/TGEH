@@ -6,23 +6,26 @@ struct H43710 { int pad[3]; int count; E43710 *items; };
 
 extern "C" void * __cdecl memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
-void update_player_guarded(int param_1)
+/* Runs the player state update (func_00042590) for one frame. Before it, it saves the item table
+   and clears the entries of the items the player is holding, then restores the table afterwards.
+   Does nothing while the lock flag D_002EEAA4 is set. */
+void update_player_guarded(int player)
 {
   extern char D_002EEAA4, D_002EEAAC, D_002EEAA3, D_002EEAA2;
   extern H43710 *D_00307D08;
   extern int D_00313A88, D_00313B34, D_00313AD0, D_00313AF8, D_00307DF0;
   int func_000FA580(...);
   int func_00042590(...);
-  char buf[0x20c];
-  E43710 *p;
+  char saved[0x20c];
+  E43710 *items;
 
   if (D_002EEAA4 == 0) {
     D_002EEAAC = func_000FA580() & 1;
     if (D_002EEAA3 != 0 || D_002EEAA2 != 0) {
-      p = D_00307D08->items;
-      memcpy(buf, p, D_00307D08->count * 24);
+      items = D_00307D08->items;
+      memcpy(saved, items, D_00307D08->count * 24);
       if (D_002EEAA3 != 0) {
-        p[D_00313A88].a = 0;
+        items[D_00313A88].a = 0;
         D_00307D08->items[D_00313A88].e = 0;
         D_00307D08->items[D_00313A88].d = 0;
       }
@@ -39,9 +42,9 @@ void update_player_guarded(int param_1)
       }
     }
     D_00307DF0 = 0;
-    func_00042590(param_1);
+    func_00042590(player);
     if (D_002EEAA3 != 0 || D_002EEAA2 != 0)
-      memcpy(D_00307D08->items, buf, D_00307D08->count * 24);
+      memcpy(D_00307D08->items, saved, D_00307D08->count * 24);
   }
 }
 void _func_000438D0(char *param)
