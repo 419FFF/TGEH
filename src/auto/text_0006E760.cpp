@@ -248,7 +248,10 @@ void func_0006ED30(unsigned int param_1, float *param_2, float *param_3, int par
   func_00137A90(param_5[0], param_6[0]);
 }
 
-void func_0006EF70(char param_1, float *param_2, float *param_3, int param_4, int *param_5, int *param_6)
+// Draws a quad around the segment from `start` to `end`, 30% wider than the segment and
+// rotated by the table angle for `phase` (wobbling 7.5 units vertically), in `color`, with
+// texture coordinates taken from u and v.
+void func_0006EF70(char phase, float *start, float *end, int color, int *u, int *v)
 {
   extern float D_002FA028[];
   extern float g_vertex_x, g_vertex_y, g_vertex_z;
@@ -257,19 +260,19 @@ void func_0006EF70(char param_1, float *param_2, float *param_3, int param_4, in
   int func_00137A90(...);
   void func_00131270(float, float *, float *);
   float p[4][2];
-  float dx = (param_3[0] - param_2[0]) * 0.5f;
-  float dy = (param_3[1] - param_2[1]) * 0.5f;
-  float cx = dx + param_2[0];
-  float cy = dy + param_2[1];
+  float dx = (end[0] - start[0]) * 0.5f;
+  float dy = (end[1] - start[1]) * 0.5f;
+  float cx = dx + start[0];
+  float cy = dy + start[1];
   float hx = dx * 1.3f;
   float hy = dy * 1.3f;
   float s, c;
-  func_00131270(D_002FA028[param_1 & 7] + 3.14159274f, &s, &c);
+  func_00131270(D_002FA028[phase & 7] + 3.14159274f, &s, &c);
   float a = s * hx;
   float b = c * hx;
   s *= hy;
   c *= hy;
-  cy += D_002FA028[(param_1 + 3) & 7] * 7.5f;
+  cy += D_002FA028[(phase + 3) & 7] * 7.5f;
   p[0][0] = cx - a - b;
   p[0][1] = cy - s + c;
   p[1][0] = cx - a + b;
@@ -280,28 +283,28 @@ void func_0006EF70(char param_1, float *param_2, float *param_3, int param_4, in
   p[3][1] = cy - s - c;
   flush_vertex();
   g_vertex_x = p[0][0]; g_vertex_y = p[0][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[1], param_6[0]);
+  func_00137A60(color);
+  func_00137A90(u[1], v[0]);
   flush_vertex();
   g_vertex_x = p[1][0]; g_vertex_y = p[1][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[0], param_6[0]);
+  func_00137A60(color);
+  func_00137A90(u[0], v[0]);
   flush_vertex();
   g_vertex_x = p[2][0]; g_vertex_y = p[2][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[0], param_6[1]);
+  func_00137A60(color);
+  func_00137A90(u[0], v[1]);
   flush_vertex();
   g_vertex_x = p[2][0]; g_vertex_y = p[2][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[0], param_6[1]);
+  func_00137A60(color);
+  func_00137A90(u[0], v[1]);
   flush_vertex();
   g_vertex_x = p[3][0]; g_vertex_y = p[3][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[1], param_6[1]);
+  func_00137A60(color);
+  func_00137A90(u[1], v[1]);
   flush_vertex();
   g_vertex_x = p[0][0]; g_vertex_y = p[0][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[1], param_6[0]);
+  func_00137A60(color);
+  func_00137A90(u[1], v[0]);
 }
 
 void func_0006F1F0(int param_1, float *param_2, float *param_3, int param_4, int *param_5, int *param_6)
