@@ -472,6 +472,9 @@ static __inline int PEFindRoot(int obj)
   return obj;
 }
 
+// Refreshes the output quads of the particle emitters once a frame. Each live emitter is pulled
+// 150 units toward the attract point and takes its size from the table; the batch then goes to
+// the renderer.
 void func_00081BD0(void)
 {
   extern int D_002FBB00;
@@ -484,62 +487,62 @@ void func_00081BD0(void)
   float func_0012EA60(...);
   int func_00133F30(...);
   int func_0013C980(...);
-  PEMgr *m;
-  unsigned i;
+  PEMgr *mgr;
+  unsigned index;
   if (D_002FBB00 != 0) {
     func_000688D0();
-    m = (PEMgr *)D_002FBB00;
-    for (i = 0; i < 64; i++) {
-      PEOut *o = &m->o[i];
-      if (i < m->n) {
-        int r = PEFindRoot(m->b[i]);
-        char flag;
-        if (r == m->e[i]) {
-          flag = *(char *)(m->f[i] + 0x284);
-          if (flag == 0) {
-            o->s0 = 0.0f;
-            o->s1 = 0.0f;
+    mgr = (PEMgr *)D_002FBB00;
+    for (index = 0; index < 64; index++) {
+      PEOut *out = &mgr->o[index];
+      if (index < mgr->n) {
+        int root = PEFindRoot(mgr->b[index]);
+        char visible;
+        if (root == mgr->e[index]) {
+          visible = *(char *)(mgr->f[index] + 0x284);
+          if (visible == 0) {
+            out->s0 = 0.0f;
+            out->s1 = 0.0f;
             continue;
           }
         } else {
-          int t;
-          m->e[i] = r;
-          t = func_000F8F40(m->b[i]);
-          m = (PEMgr *)D_002FBB00;
-          m->f[i] = t;
-          flag = *(char *)(t + 0x284);
+          int node;
+          mgr->e[index] = root;
+          node = func_000F8F40(mgr->b[index]);
+          mgr = (PEMgr *)D_002FBB00;
+          mgr->f[index] = node;
+          visible = *(char *)(node + 0x284);
         }
-        if (flag == 0 || (*(unsigned char *)(m->b[i] + 0x20) & 1) != 0) {
-          o->s0 = 0.0f;
-          o->s1 = 0.0f;
+        if (visible == 0 || (*(unsigned char *)(mgr->b[index] + 0x20) & 1) != 0) {
+          out->s0 = 0.0f;
+          out->s1 = 0.0f;
         } else {
           int obj;
-          float v[3];
-          func_001100A0(m->a[i], &obj);
-          m = (PEMgr *)D_002FBB00;
-          o->p[0] = m->c[i][0] + *(float *)(obj + 0x30);
-          o->p[1] = m->c[i][1] + *(float *)(obj + 0x34);
-          o->p[2] = m->c[i][2] + *(float *)(obj + 0x38);
-          v[0] = -(D_00329320 - o->p[0]);
-          v[1] = -(D_00329324 - o->p[1]);
-          v[2] = -(D_00329328 - o->p[2]);
-          func_0012EA60(v);
-          m = (PEMgr *)D_002FBB00;
-          o->p[0] = o->p[0] - v[0] * 150.0f;
-          o->p[1] = o->p[1] - v[1] * 150.0f;
-          o->p[2] = o->p[2] - v[2] * 150.0f;
+          float dir[3];
+          func_001100A0(mgr->a[index], &obj);
+          mgr = (PEMgr *)D_002FBB00;
+          out->p[0] = mgr->c[index][0] + *(float *)(obj + 0x30);
+          out->p[1] = mgr->c[index][1] + *(float *)(obj + 0x34);
+          out->p[2] = mgr->c[index][2] + *(float *)(obj + 0x38);
+          dir[0] = -(D_00329320 - out->p[0]);
+          dir[1] = -(D_00329324 - out->p[1]);
+          dir[2] = -(D_00329328 - out->p[2]);
+          func_0012EA60(dir);
+          mgr = (PEMgr *)D_002FBB00;
+          out->p[0] = out->p[0] - dir[0] * 150.0f;
+          out->p[1] = out->p[1] - dir[1] * 150.0f;
+          out->p[2] = out->p[2] - dir[2] * 150.0f;
           {
-            float s = m->d[i];
-            o->s0 = s;
-            o->s1 = s;
+            float size = mgr->d[index];
+            out->s0 = size;
+            out->s1 = size;
           }
         }
       } else {
-        o->s0 = 0.0f;
-        o->s1 = 0.0f;
+        out->s0 = 0.0f;
+        out->s1 = 0.0f;
       }
     }
-    func_00133F30(&m->unk[0]);
+    func_00133F30(&mgr->unk[0]);
     func_0013C980(((PEMgr *)D_002FBB00)->h, &((PEMgr *)D_002FBB00)->o[0], 8);
   }
 }
