@@ -225,12 +225,12 @@ if(owner) {
 undefined4 func_000F91D0(undefined4 param_1)
 {
   extern uint D_00324AF8;
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   extern int D_00324968[];
   uint i;
 
   for (i = 0; i < D_00324AF8; i++) {
-    if (func_0011B4F0(*(undefined4 *)(D_00324968[i] + 0x38), param_1) == 0) {
+    if (stricmp_ci(*(undefined4 *)(D_00324968[i] + 0x38), param_1) == 0) {
       return D_00324968[i];
     }
   }
@@ -253,14 +253,14 @@ int _func_000F9280(int p){extern int _D_00324AFC,_D_00324AF8,_D_00324968[]; int 
 void _func_000F9330(int p){extern int _D_00324AF8,_D_00324968[]; int _func_000F7FB0(...),_func_0011CCD0(...); for(unsigned i=0;i<(unsigned)_D_00324AF8;i++)if(*(int*)(_D_00324968[i]+0xe0)==p)return; int x=_func_000F7FB0(p);*(char*)(x+0x284)=0;*(char*)(x+0x28c)=0; for(int* n=*(int**)(p+0x30);n;n=(int*)n[3])if(!(*(unsigned char*)(*n+0x20)&0x10))_func_000F9330(_func_0011CCD0(*n));}
 
 void func_000F93A0(int a,int b) {
- int _func_000F91D0(...); int _func_0011B4F0(...);
+ int _func_000F91D0(...); int stricmp_ci(...);
  struct Ent { int *node; int extra; };
  char *p=(char *)_func_000F91D0(a); unsigned i=0;
  if(i>=*(unsigned *)(p+0xe4))return;
  {
    Ent *cur=(Ent *)(p+0xe8);
    do {
-     if(!_func_0011B4F0(*(int *)(*(int *)((char *)cur->node+0xe0)+0x38),b)) goto found;
+     if(!stricmp_ci(*(int *)(*(int *)((char *)cur->node+0xe0)+0x38),b)) goto found;
      ++i; ++cur;
    } while(i<*(unsigned *)(p+0xe4));
    return;

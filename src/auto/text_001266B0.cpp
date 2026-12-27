@@ -26,13 +26,13 @@ void func_001266B0(int param_1)
 
 #pragma intrinsic(memset)
 int func_001266F0(int key) {
- extern int *D_00331540; int func_0011B4F0(...);
+ extern int *D_00331540; int stricmp_ci(...);
  int *list;
  for(list=D_00331540;list!=0;list=(int *)list[0]) {
   int *block=(int *)list[2];
   unsigned int i;
   for(i=0;i<*(unsigned int *)((char *)block+0xc);i++) {
-   if(func_0011B4F0(((int *)block[4])[i],key)==0)
+   if(stricmp_ci(((int *)block[4])[i],key)==0)
     return ((int *)block[5])[i];
   }
  }

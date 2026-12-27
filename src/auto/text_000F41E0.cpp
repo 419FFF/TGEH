@@ -349,7 +349,7 @@ void func_000F49D0(int name, char activate)
   void func_00110060(F4Frame *, float *);
   void func_0009D3E0(F4Object *);
   void func_00110420(int, F4Frame *);
-  int func_0011B4F0(int, char *);
+  int stricmp_ci(int, char *);
   void func_0009D280(F4Object *);
   void func_0009D780(F4Object *);
   void func_001105E0(F4Frame *, float *, int);
@@ -387,9 +387,9 @@ void func_000F49D0(int name, char activate)
     func_00110420(*D_00307D00->frame->parent, D_00307D00->frame);
   if (D_00307CFC->frame->parent)
     func_00110420(*D_00307CFC->frame->parent, D_00307CFC->frame);
-  if (!func_0011B4F0(name, &D_001D734C))
+  if (!stricmp_ci(name, &D_001D734C))
     g_player = D_003080B0;
-  else if (!func_0011B4F0(name, &D_001D42F0))
+  else if (!stricmp_ci(name, &D_001D42F0))
     g_player = D_00307D00;
   else
     g_player = D_00307CFC;

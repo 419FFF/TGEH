@@ -22,7 +22,7 @@ struct E130 { char pad[0x18]; int n; E38 *a; char pad2[0x110]; };
 int _func_00116FB0(...);
 int _func_0013AB30(...);
 int _func_0013ADF0(...);
-int _func_0011B4F0(...);
+int stricmp_ci(...);
 int _func_00116070(...);
 int _func_00116A90(...);
 extern int _D_00331AD0;

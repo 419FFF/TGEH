@@ -29,14 +29,14 @@ int func_00125BC0(int param_1,char *param_2,int param_3,int param_4) {
 
 undefined4 func_00125CA0(int param_1, undefined4 param_2)
 {
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   int iVar1;
   int iVar2;
   
   iVar2 = 0;
   if (0 < *(int *)(param_1 + 0x48)) {
     do {
-      iVar1 = func_0011B4F0(*(undefined4 *)(*(int *)(param_1 + 0x4c) + iVar2 * 4),param_2);
+      iVar1 = stricmp_ci(*(undefined4 *)(*(int *)(param_1 + 0x4c) + iVar2 * 4),param_2);
       if (iVar1 == 0) {
         return *(undefined4 *)(*(int *)(param_1 + 0x4c) + iVar2 * 4);
       }
@@ -47,9 +47,9 @@ undefined4 func_00125CA0(int param_1, undefined4 param_2)
 }
 
 unsigned int func_00125CE0(int param_1,unsigned int param_2) {
- int func_0011B4F0(...); int iVar1,iVar2=0;
+ int stricmp_ci(...); int iVar1,iVar2=0;
  if(0<*(int*)(param_1+0x50)) do {
- iVar1=func_0011B4F0(*(int*)(*(int*)(param_1+0x54)+iVar2*4),param_2);
+ iVar1=stricmp_ci(*(int*)(*(int*)(param_1+0x54)+iVar2*4),param_2);
  if(iVar1==0)return *(unsigned int*)(*(int*)(param_1+0x54)+iVar2*4);
  iVar2++;
  } while(iVar2<*(int*)(param_1+0x50));

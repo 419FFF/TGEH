@@ -150,7 +150,7 @@ void _func_00110480(int, S_000F4C90_Frame *, int);
 void _func_00110420(int, S_000F4C90_Frame *);
 int *object_get_property(S_000F4C90_Obj *, char *, int);
 void anim_play(int *, int, int, int, int, int);
-int _func_0011B4F0(char *, char *);
+int stricmp_ci(char *, char *);
 S_000F4C90_Geom *_func_0011BDD0(S_000F4C90_Anim *, int);
 void _func_00110330(S_000F4C90_Frame *, int);
 void _func_00110060(int, S_000F4C90_Mtx *);
@@ -261,7 +261,7 @@ void _func_000F4C90(void)
             for (child = frame->unk_0x28; child != NULL; child = child->next) {
                 list[count++] = child->frame;
             }
-            if (_func_0011B4F0(frame->unk_0x38, _D_001D2E7C) == 0) {
+            if (stricmp_ci(frame->unk_0x38, _D_001D2E7C) == 0) {
                 list[count++] = node->frame;
             }
         }
@@ -271,10 +271,10 @@ void _func_000F4C90(void)
         for (i = 0; i < count; i++) {
             frame = list[i];
             if (frame->unk_0x22 == _D_003268B0) {
-                if (_func_0011B4F0(frame->unk_0x38, _D_001DCEA0) == 0) {
+                if (stricmp_ci(frame->unk_0x38, _D_001DCEA0) == 0) {
                     _D_00324850 = frame;
                 }
-                if (_func_0011B4F0(frame->unk_0x38, _D_001D2E7C) == 0) {
+                if (stricmp_ci(frame->unk_0x38, _D_001D2E7C) == 0) {
                     _D_003248A0 = frame;
                 }
             }

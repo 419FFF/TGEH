@@ -45,7 +45,7 @@ CfgFile* func_0011BDD0(unsigned int, int);
 int func_001053E0(int, char*);
 int func_0013F2E9(char*, void*);
 int func_00116A90(int, int, int);
-int func_0011B4F0(char*, char*);
+int stricmp_ci(char*, char*);
 void func_0009C8B0(ObjDesc*, char*, CfgVal);
 void func_0009C240(ObjDesc*);
 char* func_0009DD00(ObjDesc*);
@@ -134,7 +134,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
           if (d != 0) {
             unsigned int k;
             for (k = 0; k < ((CfgChild*)d)->n; k++) {
-              if (func_0011B4F0(((CfgChild*)d)->e[k].name, f->e[j].name) == 0) break;
+              if (stricmp_ci(((CfgChild*)d)->e[k].name, f->e[j].name) == 0) break;
             }
             if (k < ((CfgChild*)d)->n) break;
           }

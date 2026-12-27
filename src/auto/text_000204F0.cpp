@@ -372,7 +372,7 @@ int func_00020F20(char *name)
   int func_00110170(...);
   int func_00110330(...);
   int func_0011C3B0(...);
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   int *node;
   int obj;
   char path[128];
@@ -381,7 +381,7 @@ int func_00020F20(char *name)
 
   for (node = D_002EB5CC; node != 0; node = (int *)*node) {
     obj = node[2];
-    if (func_0011B4F0(name, obj + 0xc) == 0) {
+    if (stricmp_ci(name, obj + 0xc) == 0) {
       ++*(int *)(obj + 0x2c);
       return obj;
     }

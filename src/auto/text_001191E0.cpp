@@ -13,7 +13,7 @@ extern "C" const Str10 D_001DF26C_s, D_001DF254_s;
 extern "C" const Str9 D_001DF260_s;
 extern "C" const Str7 D_001DF2F8_s;
 extern "C" char *func_0013E600(char *, const char *);
-extern "C" int func_0011B4F0(const char *, const char *);
+extern "C" int stricmp_ci(const char *, const char *);
 extern char D_001DF36C[], D_001DF368[], D_001DF364[], D_001DF360[], D_001DF35C[], D_001DF354[], D_001DF34C[], D_001DF344[], D_001DF33C[], D_001DF334[], D_001DF32C[], D_001DF324[], D_001DF31C[], D_001DF318[], D_001DF30C[], D_001DF300[], D_001DF2EC[], D_001DF2E0[], D_001DF2D4[], D_001DF2C8[], D_001DF2BC[], D_001DF2B0[], D_001DF2A8[], D_001DF2A0[], D_001DF298[], D_001DF290[], D_001DF288[], D_001DF280[];
 extern int D_001DF26C;
 extern int D_001DF270;
@@ -45,45 +45,45 @@ void material_parse_keywords(char *obj, char **list)
                 for (; *next == ' ' || *next == ','; next--) ;
                 *++next = 0;
             }
-            if (func_0011B4F0(s, D_001DF368) == 0) *(unsigned int *)(obj + 4) |= 1;
-            else if (func_0011B4F0(s, D_001DF364) == 0) *(unsigned int *)(obj + 4) |= 2;
-            else if (func_0011B4F0(s, D_001DF360) == 0) *(unsigned int *)(obj + 4) |= 4;
-            else if (func_0011B4F0(s, D_001DF35C) == 0) *(unsigned int *)(obj + 4) |= 8;
-            else if (func_0011B4F0(s, D_001DF354) == 0) strcpy(obj + 8, "spherical");
-            else if (func_0011B4F0(s, D_001DF34C) == 0) strcpy(obj + 0x28, "spherical");
-            else if (func_0011B4F0(s, D_001DF344) == 0) strcpy(obj + 0x48, "spherical");
-            else if (func_0011B4F0(s, D_001DF33C) == 0) strcpy(obj + 0x68, "spherical");
-            else if (func_0011B4F0(s, D_001DF334) == 0) { strcpy(obj + 8, "celshader"); *(unsigned int *)(obj + 4) |= 0x10; }
-            else if (func_0011B4F0(s, D_001DF32C) == 0) { strcpy(obj + 0x28, "celshader"); *(unsigned int *)(obj + 4) |= 0x10; }
-            else if (func_0011B4F0(s, D_001DF324) == 0) { strcpy(obj + 0x48, "celshader"); *(unsigned int *)(obj + 4) |= 0x10; }
-            else if (func_0011B4F0(s, D_001DF31C) == 0) { strcpy(obj + 0x68, "celshader"); *(unsigned int *)(obj + 4) |= 0x10; }
-            else if (func_0011B4F0(s, D_001DF318) == 0) *(unsigned int *)(obj + 4) |= 0x10;
-            else if (func_0011B4F0(s, D_001DF30C) == 0) strcpy(obj + 8, "planar");
-            else if (func_0011B4F0(s, D_001DF300) == 0) strcpy(obj + 0x28, "planar");
-            else if (func_0011B4F0(s, D_001DF2EC) == 0) strcpy(obj + 0x48, "planar");
-            else if (func_0011B4F0(s, D_001DF2E0) == 0) strcpy(obj + 0x68, "planar");
-            else if (func_0011B4F0(s, D_001DF2D4) == 0) strcpy(obj + 8, "specular");
-            else if (func_0011B4F0(s, D_001DF2C8) == 0) strcpy(obj + 0x28, "specular");
-            else if (func_0011B4F0(s, D_001DF2BC) == 0) strcpy(obj + 0x48, "specular");
-            else if (func_0011B4F0(s, D_001DF2B0) == 0) strcpy(obj + 0x68, "specular");
-            else if (func_0011B4F0(s, D_001DF2A8) == 0) *(unsigned int *)(obj + 4) |= 0x80000;
-            else if (func_0011B4F0(s, D_001DF2A0) == 0) {
+            if (stricmp_ci(s, D_001DF368) == 0) *(unsigned int *)(obj + 4) |= 1;
+            else if (stricmp_ci(s, D_001DF364) == 0) *(unsigned int *)(obj + 4) |= 2;
+            else if (stricmp_ci(s, D_001DF360) == 0) *(unsigned int *)(obj + 4) |= 4;
+            else if (stricmp_ci(s, D_001DF35C) == 0) *(unsigned int *)(obj + 4) |= 8;
+            else if (stricmp_ci(s, D_001DF354) == 0) strcpy(obj + 8, "spherical");
+            else if (stricmp_ci(s, D_001DF34C) == 0) strcpy(obj + 0x28, "spherical");
+            else if (stricmp_ci(s, D_001DF344) == 0) strcpy(obj + 0x48, "spherical");
+            else if (stricmp_ci(s, D_001DF33C) == 0) strcpy(obj + 0x68, "spherical");
+            else if (stricmp_ci(s, D_001DF334) == 0) { strcpy(obj + 8, "celshader"); *(unsigned int *)(obj + 4) |= 0x10; }
+            else if (stricmp_ci(s, D_001DF32C) == 0) { strcpy(obj + 0x28, "celshader"); *(unsigned int *)(obj + 4) |= 0x10; }
+            else if (stricmp_ci(s, D_001DF324) == 0) { strcpy(obj + 0x48, "celshader"); *(unsigned int *)(obj + 4) |= 0x10; }
+            else if (stricmp_ci(s, D_001DF31C) == 0) { strcpy(obj + 0x68, "celshader"); *(unsigned int *)(obj + 4) |= 0x10; }
+            else if (stricmp_ci(s, D_001DF318) == 0) *(unsigned int *)(obj + 4) |= 0x10;
+            else if (stricmp_ci(s, D_001DF30C) == 0) strcpy(obj + 8, "planar");
+            else if (stricmp_ci(s, D_001DF300) == 0) strcpy(obj + 0x28, "planar");
+            else if (stricmp_ci(s, D_001DF2EC) == 0) strcpy(obj + 0x48, "planar");
+            else if (stricmp_ci(s, D_001DF2E0) == 0) strcpy(obj + 0x68, "planar");
+            else if (stricmp_ci(s, D_001DF2D4) == 0) strcpy(obj + 8, "specular");
+            else if (stricmp_ci(s, D_001DF2C8) == 0) strcpy(obj + 0x28, "specular");
+            else if (stricmp_ci(s, D_001DF2BC) == 0) strcpy(obj + 0x48, "specular");
+            else if (stricmp_ci(s, D_001DF2B0) == 0) strcpy(obj + 0x68, "specular");
+            else if (stricmp_ci(s, D_001DF2A8) == 0) *(unsigned int *)(obj + 4) |= 0x80000;
+            else if (stricmp_ci(s, D_001DF2A0) == 0) {
                 *(unsigned int *)(obj + 4) |= 0x100000;
                 char *o = *(char **)(obj + 0xb0);
                 char *n = *(char **)(o + 0x54);
                 if (n != 0 && (*n == 'A' || *n == 'a')) *(int *)(o + 4) = 2;
             }
-            else if (func_0011B4F0(s, D_001DF298) == 0) *(unsigned int *)(obj + 4) |= 0x10000001;
-            else if (func_0011B4F0(s, D_001DF290) == 0) *(unsigned int *)(obj + 4) |= 0x10000002;
-            else if (func_0011B4F0(s, D_001DF288) == 0) *(unsigned int *)(obj + 4) |= 0x10000004;
-            else if (func_0011B4F0(s, D_001DF280) == 0) *(unsigned int *)(obj + 4) |= 0x10000008;
+            else if (stricmp_ci(s, D_001DF298) == 0) *(unsigned int *)(obj + 4) |= 0x10000001;
+            else if (stricmp_ci(s, D_001DF290) == 0) *(unsigned int *)(obj + 4) |= 0x10000002;
+            else if (stricmp_ci(s, D_001DF288) == 0) *(unsigned int *)(obj + 4) |= 0x10000004;
+            else if (stricmp_ci(s, D_001DF280) == 0) *(unsigned int *)(obj + 4) |= 0x10000008;
             if (next == 0) break;
             s = next + 1;
         } while (s != 0);
     }
 }
 void func_00119750(int p,char **q) {
-int func_0011B4F0(...); char *func_0013E600(...);
+int stricmp_ci(...); char *func_0013E600(...);
 extern char D_001DF36C[],D_001DF4B0[]; extern char D_001DF4AC[];
 extern char D_001DF4A4[];
 extern char D_001DF49C[];
@@ -114,32 +114,32 @@ do {
 while(*s==' ')++s;
 char *end=func_0013E600(s,D_001DF36C);
 if(end){while(*end==' '||*end==',')--end; ++end; *end=0;}
-if(!func_0011B4F0(s,D_001DF4B0)){
+if(!stricmp_ci(s,D_001DF4B0)){
 value=0;
 if(!i){*(int*)(*(int*)(p+0xb0)+4)=0; goto first;}
 else goto second;
 } else {
-if(!func_0011B4F0(s,D_001DF4AC))value=1;
-else if(!func_0011B4F0(s,D_001DF4A4))value=4;
-else if(!func_0011B4F0(s,D_001DF49C))value=11;
-else if(!func_0011B4F0(s,D_001DF494))value=2;
-else if(!func_0011B4F0(s,D_001DF484))value=5;
-else if(!func_0011B4F0(s,D_001DF474))value=6;
-else if(!func_0011B4F0(s,D_001DF464))value=7;
-else if(!func_0011B4F0(s,D_001DF458))value=8;
-else if(!func_0011B4F0(s,D_001DF44C))value=9;
-else if(!func_0011B4F0(s,D_001DF438))value=10;
-else if(!func_0011B4F0(s,D_001DF42C))value=12;
-else if(!func_0011B4F0(s,D_001DF418))value=23;
-else if(!func_0011B4F0(s,D_001DF40C))value=14;
-else if(!func_0011B4F0(s,D_001DF3FC))value=15;
-else if(!func_0011B4F0(s,D_001DF3E8))value=16;
-else if(!func_0011B4F0(s,D_001DF3D4))value=18;
-else if(!func_0011B4F0(s,D_001DF3BC))value=19;
-else if(!func_0011B4F0(s,D_001DF3A8))value=20;
-else if(!func_0011B4F0(s,D_001DF38C))value=22;
-else if(!func_0011B4F0(s,D_001DF37C))value=24;
-else if(!func_0011B4F0(s,D_001DF370))value=25;
+if(!stricmp_ci(s,D_001DF4AC))value=1;
+else if(!stricmp_ci(s,D_001DF4A4))value=4;
+else if(!stricmp_ci(s,D_001DF49C))value=11;
+else if(!stricmp_ci(s,D_001DF494))value=2;
+else if(!stricmp_ci(s,D_001DF484))value=5;
+else if(!stricmp_ci(s,D_001DF474))value=6;
+else if(!stricmp_ci(s,D_001DF464))value=7;
+else if(!stricmp_ci(s,D_001DF458))value=8;
+else if(!stricmp_ci(s,D_001DF44C))value=9;
+else if(!stricmp_ci(s,D_001DF438))value=10;
+else if(!stricmp_ci(s,D_001DF42C))value=12;
+else if(!stricmp_ci(s,D_001DF418))value=23;
+else if(!stricmp_ci(s,D_001DF40C))value=14;
+else if(!stricmp_ci(s,D_001DF3FC))value=15;
+else if(!stricmp_ci(s,D_001DF3E8))value=16;
+else if(!stricmp_ci(s,D_001DF3D4))value=18;
+else if(!stricmp_ci(s,D_001DF3BC))value=19;
+else if(!stricmp_ci(s,D_001DF3A8))value=20;
+else if(!stricmp_ci(s,D_001DF38C))value=22;
+else if(!stricmp_ci(s,D_001DF37C))value=24;
+else if(!stricmp_ci(s,D_001DF370))value=25;
 if(!i){first: **(int**)(p+0xb0)=value;}else { second: *(int*)(*(int*)(p+0xb0)+4)=value; }
 }
 s=end;if(end)s=end+1;++i;
@@ -179,7 +179,7 @@ void _func_00119B00(int a, int *b) { if (*(int *)(a+0xb0)) { unsigned int i=0; f
 
 void func_00119B50(int self, int *args)
 {
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   int func_0013E9DB(...);
   extern undefined D_001DF508, D_001DF504, D_001DF4F8, D_001DF4E8, D_001DF4DC, D_001DF4D0, D_001DF4C4, D_001DF4B4;
   int mode;
@@ -187,14 +187,14 @@ void func_00119B50(int self, int *args)
 
   if (*(int *)(self + 0xb0) != 0) {
     for (i = 0; i < 2; i++) {
-      if (func_0011B4F0(args[i], &D_001DF508) == 0) mode = 0;
-      else if (func_0011B4F0(args[i], &D_001DF504) == 0) mode = 1;
-      else if (func_0011B4F0(args[i], &D_001DF4F8) == 0) mode = 2;
-      else if (func_0011B4F0(args[i], &D_001DF4E8) == 0) mode = 3;
-      else if (func_0011B4F0(args[i], &D_001DF4DC) == 0) mode = 4;
-      else if (func_0011B4F0(args[i], &D_001DF4D0) == 0) mode = 5;
-      else if (func_0011B4F0(args[i], &D_001DF4C4) == 0) mode = 6;
-      else if (func_0011B4F0(args[i], &D_001DF4B4) == 0) mode = 7;
+      if (stricmp_ci(args[i], &D_001DF508) == 0) mode = 0;
+      else if (stricmp_ci(args[i], &D_001DF504) == 0) mode = 1;
+      else if (stricmp_ci(args[i], &D_001DF4F8) == 0) mode = 2;
+      else if (stricmp_ci(args[i], &D_001DF4E8) == 0) mode = 3;
+      else if (stricmp_ci(args[i], &D_001DF4DC) == 0) mode = 4;
+      else if (stricmp_ci(args[i], &D_001DF4D0) == 0) mode = 5;
+      else if (stricmp_ci(args[i], &D_001DF4C4) == 0) mode = 6;
+      else if (stricmp_ci(args[i], &D_001DF4B4) == 0) mode = 7;
       if (i == 0) {
         if (mode != 1) {
           *(int *)(*(int *)(self + 0xb0) + 0x44) = 0;
@@ -260,23 +260,23 @@ void _func_00119D70(int param_1, int *param_2)
 
 void func_00119DA0(int param_1, undefined4 *param_2)
 {
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   extern undefined D_001DCFFC;
   extern undefined D_001DF514;
   extern undefined D_001DF510;
   int iVar1;
   
-  iVar1 = func_0011B4F0(*param_2,((undefined *)&D_001DCFFC));
+  iVar1 = stricmp_ci(*param_2,((undefined *)&D_001DCFFC));
   if (iVar1 == 0) {
     *(undefined4 *)(*(int *)(param_1 + 0xb0) + 0x4c) = 2;
     return;
   }
-  iVar1 = func_0011B4F0(*param_2,((undefined *)&D_001DF514));
+  iVar1 = stricmp_ci(*param_2,((undefined *)&D_001DF514));
   if (iVar1 == 0) {
     *(undefined4 *)(*(int *)(param_1 + 0xb0) + 0x4c) = 0;
     return;
   }
-  iVar1 = func_0011B4F0(*param_2,((undefined *)&D_001DF510));
+  iVar1 = stricmp_ci(*param_2,((undefined *)&D_001DF510));
   if (iVar1 == 0) {
     *(undefined4 *)(*(int *)(param_1 + 0xb0) + 0x4c) = 1;
   }

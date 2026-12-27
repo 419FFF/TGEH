@@ -22,7 +22,7 @@ struct E130 { char pad[0x18]; int n; E38 *a; char pad2[0x110]; };
 int _func_00116FB0(...);
 int _func_0013AB30(...);
 int _func_0013ADF0(...);
-int _func_0011B4F0(...);
+int stricmp_ci(...);
 int _func_00116070(...);
 int _func_00116A90(...);
 extern int _D_00331AD0;
@@ -124,14 +124,14 @@ void _func_001275D0(char *p)
 
 void func_001278C0(int param_1, undefined4 param_2, undefined1 param_3)
 {
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   uint i;
   uint j;
   int iVar3;
 
   for (i = 0; i < (uint)(int)*(short *)(param_1 + 0x24); i++) {
     iVar3 = *(int *)(param_1 + 4) + i * 0x130;
-    if (func_0011B4F0(iVar3,param_2) == 0) {
+    if (stricmp_ci(iVar3,param_2) == 0) {
       for (j = 0; j < *(uint *)(iVar3 + 0x18); j++) {
         *(undefined1 *)(*(int *)(iVar3 + 0x1c) + j * 0x38 + 0x30) = param_3;
       }

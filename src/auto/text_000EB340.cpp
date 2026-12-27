@@ -242,7 +242,7 @@ Set_000EB6A0 *func_000EB6A0(char *param_1)
     extern char D_001DC7E8[], D_001DC7DC[], D_001DC7CC[], D_001DC7BC[], D_001DC7AC[], D_001DC7A0[], D_001DC794[], D_001DC790[], D_001DC78C[];
     int func_00125E80(char *, Set_000EB6A0 *);
     char func_000EB560(char *, char *);
-    int func_0011B4F0(const char *, const char *);
+    int stricmp_ci(const char *, const char *);
     int strnicmp_ci(const char *, const char *, int);
     void func_0013EB10(void *, void *, int);
     Set_000EB6A0 *set;
@@ -259,11 +259,11 @@ Set_000EB6A0 *func_000EB6A0(char *param_1)
         set->flag = 1;
     if (D_001E5998 != -1) {
         for (i = 0; i < set->count; i++) {
-            if (func_0011B4F0(set->entries[i].str, D_001DC7DC) == 0 ||
-                func_0011B4F0(set->entries[i].str, D_001DC7CC) == 0 ||
-                func_0011B4F0(set->entries[i].str, D_001DC7BC) == 0 ||
-                func_0011B4F0(set->entries[i].str, D_001DC7AC) == 0 ||
-                func_0011B4F0(set->entries[i].str, D_001DC7A0) == 0) {
+            if (stricmp_ci(set->entries[i].str, D_001DC7DC) == 0 ||
+                stricmp_ci(set->entries[i].str, D_001DC7CC) == 0 ||
+                stricmp_ci(set->entries[i].str, D_001DC7BC) == 0 ||
+                stricmp_ci(set->entries[i].str, D_001DC7AC) == 0 ||
+                stricmp_ci(set->entries[i].str, D_001DC7A0) == 0) {
                 goto remove;
             }
             if (strnicmp_ci(set->entries[i].str, D_001DC794, 10) == 0) {
@@ -286,14 +286,14 @@ Set_000EB6A0 *func_000EB6A0(char *param_1)
         e = &set->entries[i];
         e->idx = -1;
         for (j = i - 1; j >= 0; j--) {
-            if (func_0011B4F0(set->entries[j].str, e->ref) == 0) {
+            if (stricmp_ci(set->entries[j].str, e->ref) == 0) {
                 e->idx = j;
                 break;
             }
         }
         if (e->idx == -1) {
             for (j = i + 1; j < set->count; j++) {
-                if (func_0011B4F0(set->entries[j].str, e->ref) == 0) {
+                if (stricmp_ci(set->entries[j].str, e->ref) == 0) {
                     e->idx = j;
                     break;
                 }
@@ -309,12 +309,12 @@ Set_000EB6A0 *func_000EB6A0(char *param_1)
         l->idx1 = -1;
         l->idx2 = -1;
         for (j = 0; j < set->count; j++) {
-            if (func_0011B4F0(l->name1, set->entries[j].str) == 0) {
+            if (stricmp_ci(l->name1, set->entries[j].str) == 0) {
                 l->idx1 = j;
                 if (l->idx2 != -1)
                     break;
             }
-            if (func_0011B4F0(l->name2, set->entries[j].str) == 0) {
+            if (stricmp_ci(l->name2, set->entries[j].str) == 0) {
                 l->idx2 = j;
                 if (l->idx1 != -1)
                     break;

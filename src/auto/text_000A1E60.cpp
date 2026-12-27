@@ -217,7 +217,7 @@ bool _func_000A21A0(ResourceList *list)
 
 int func_000A2230(undefined4 *param_1, undefined4 param_2)
 {
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   int iVar1;
   int iVar2;
   
@@ -227,7 +227,7 @@ int func_000A2230(undefined4 *param_1, undefined4 param_2)
       return 0;
     }
     iVar1 = param_1[2];
-    iVar2 = func_0011B4F0(iVar1 + 0x1c,param_2);
+    iVar2 = stricmp_ci(iVar1 + 0x1c,param_2);
     if (iVar2 == 0) break;
     param_1 = (undefined4 *)*param_1;
   }
@@ -236,14 +236,14 @@ int func_000A2230(undefined4 *param_1, undefined4 param_2)
 
 int _func_000A2270(undefined4 *param_1, undefined4 param_2)
 {
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   undefined4 *esi = (undefined4 *)*param_1;
   undefined4 *edi;
   int ebx = param_2;
   while (esi != 0) {
     edi = (undefined4 *)esi[2];
     if (*(short *)((char *)edi + 0xe) != 0 &&
-        func_0011B4F0((char *)edi + 0x1c, ebx) == 0)
+        stricmp_ci((char *)edi + 0x1c, ebx) == 0)
       return (int)edi;
     esi = (undefined4 *)*esi;
   }

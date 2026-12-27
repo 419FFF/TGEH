@@ -68,7 +68,7 @@ extern "C" unsigned int strlen(const char *);
 int func_0013E9DB(const char *);
 float *object_get_property(void *, const char *, int);
 void func_0009D280(void *);
-int func_0011B4F0(const char *, const char *);
+int stricmp_ci(const char *, const char *);
 void func_000F6210(void *);
 void func_00110060(int, float *);
 void func_00130F00(float *, float *);
@@ -177,9 +177,9 @@ void _func_000F63F0(void)
             if (p && *p != 0.0f)
                 *p = 1.0f;
         }
-        if (func_0011B4F0(g_player->name, D_001D734C) == 0)
+        if (stricmp_ci(g_player->name, D_001D734C) == 0)
             obj = D_00324884;
-        else if (func_0011B4F0(g_player->name, D_001D42F0) == 0)
+        else if (stricmp_ci(g_player->name, D_001D42F0) == 0)
             obj = D_0032485C;
         else
             obj = D_00324888;

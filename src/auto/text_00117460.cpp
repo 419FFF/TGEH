@@ -72,7 +72,7 @@ void _func_00117460(unsigned int *p) {
 unsigned int _func_00117650(unsigned char *p)
 {
   unsigned int _func_00129C50(...);
-  int _func_0011B4F0(...);
+  int stricmp_ci(...);
   void _func_00129C70(...);
   extern unsigned int _D_003268A8, _D_003268BC, _D_00326890, _D_00326898[4];
   extern float float_0_0;
@@ -82,11 +82,11 @@ unsigned int _func_00117650(unsigned char *p)
   unsigned int obj = _func_00129C50(o->id);
   for (unsigned int i = 0; i < 4; i++)
   {
-    if (!_func_0011B4F0(o->names[i], &_D_001DF26C))
+    if (!stricmp_ci(o->names[i], &_D_001DF26C))
       _func_00129C70(obj, i, _D_003268A8);
-    else if (!_func_0011B4F0(o->names[i], &_D_001DF260))
+    else if (!stricmp_ci(o->names[i], &_D_001DF260))
       _func_00129C70(obj, i, _D_003268BC);
-    else if (!_func_0011B4F0(o->names[i], &_D_001DF254))
+    else if (!stricmp_ci(o->names[i], &_D_001DF254))
       _func_00129C70(obj, i, _D_00326890);
     else if (o->pos[i][0] != float_0_0 || o->pos[i][1] != float_0_0)
       _func_00129C70(obj, i, _D_00326898[i]);

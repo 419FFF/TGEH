@@ -18,7 +18,7 @@ extern int D_001D30FC;
 extern int D_00325314;
 extern int D_003268B0;
 
-extern int func_0011B4F0(int, int);
+extern int stricmp_ci(int, int);
 extern int func_00110300(int, int, int);
 extern int func_0011BDD0(int, int);
 
@@ -195,7 +195,7 @@ extern int D_001D30FC;
 extern int D_00325314;
 extern int D_003268B0;
 
-extern int func_0011B4F0(int, int);
+extern int stricmp_ci(int, int);
 extern int func_00110300(int, int, int);
 extern int func_0011BDD0(int, int);
 
@@ -213,7 +213,7 @@ extern int D_001D30FC;
 extern int D_00325314;
 extern int D_003268B0;
 
-extern int func_0011B4F0(int, int);
+extern int stricmp_ci(int, int);
 extern int func_00110300(int, int, int);
 extern int func_0011BDD0(int, int);
 
@@ -234,7 +234,7 @@ extern int D_001D30FC;
 extern int D_00325314;
 extern int D_003268B0;
 
-extern int func_0011B4F0(int, int);
+extern int stricmp_ci(int, int);
 extern int func_00110300(int, int, int);
 extern int func_0011BDD0(int, int);
 
@@ -413,15 +413,15 @@ extern int D_001D57C8;
 extern int D_002F9E10;
 extern int D_002F9FA0;
 extern int D_001D30FC;
-extern int func_0011B4F0(int, int);
+extern int stricmp_ci(int, int);
 extern int func_00110300(int, int, int);
 
 void func_0006E2C0(int p)
 {
   if (D_002FA004 != 100) {
-    if (func_0011B4F0((int)&D_001D46D8, *(int *)(p + 0xc)) &&
-        func_0011B4F0((int)&D_001D57D4, *(int *)(p + 0xc)) &&
-        func_0011B4F0((int)&D_001D57C8, *(int *)(p + 0xc))) {
+    if (stricmp_ci((int)&D_001D46D8, *(int *)(p + 0xc)) &&
+        stricmp_ci((int)&D_001D57D4, *(int *)(p + 0xc)) &&
+        stricmp_ci((int)&D_001D57C8, *(int *)(p + 0xc))) {
       ((int *)&D_002F9E10)[D_002FA004] = *(int *)(p + 0x2c);
       ((char *)&D_002F9FA0)[D_002FA004] = 0;
       D_002FA004++;
@@ -597,7 +597,7 @@ typedef struct {
     unsigned char pad3[0xE0];
     void* ptr4;
 } S_D_0006E360_arg0;
-extern int func_0011B4F0(int, int);
+extern int stricmp_ci(int, int);
 extern int func_00110300(int, int, int);
 extern int D_002FA004;
 extern int D_001D46D8;

@@ -117,7 +117,7 @@ void func_0011B080(int capacity)
     ++D_003268D0;
 }
 
-int _func_0011B4F0(char *a, char *b)
+int stricmp_ci(char *a, char *b)
 {
   char c1;
   char c2;
@@ -153,11 +153,11 @@ int strnicmp_ci(char *a, char *b, int n)
 
 int _func_0011B580(char *name)
 {
- int _func_0011B4F0(...); extern int *_D_003268DC;
+ int stricmp_ci(...); extern int *_D_003268DC;
  int *head=_D_003268DC;
  while(head) {
    int item=head[2];
-   if(_func_0011B4F0(item+0xc,name)==0) return item;
+   if(stricmp_ci(item+0xc,name)==0) return item;
    head=(int *)*head;
  }
  return 0;
@@ -212,7 +212,7 @@ void func_0011B610(undefined4 param_1)
 
 int _func_0011B690(char *s)
 {
- int _func_0011B4F0(...); extern int *_D_003268DC;
+ int stricmp_ci(...); extern int *_D_003268DC;
  int len=strlen(s);
  char *end=s+len-1;
  char c;
@@ -220,7 +220,7 @@ int _func_0011B690(char *s)
  int *head=_D_003268DC;
  while(head) {
    int *item=(int *)head[2];
-   if(_func_0011B4F0((int)(item+3),end+1)==0) return (int)item;
+   if(stricmp_ci((int)(item+3),end+1)==0) return (int)item;
    head=(int *)*head;
  }
  return 0;
@@ -229,7 +229,7 @@ int _func_0011B690(char *s)
 int func_0011B700(int param_1, undefined4 param_2)
 {
   int func_0012B1A0(...);
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   undefined4 *puVar1;
   int iVar2;
   uint uVar3;
@@ -244,7 +244,7 @@ int func_0011B700(int param_1, undefined4 param_2)
       return 0;
     }
     iVar2 = puVar1[2];
-    iVar4 = func_0011B4F0(*(undefined4 *)(iVar2 + 0x1c),param_2);
+    iVar4 = stricmp_ci(*(undefined4 *)(iVar2 + 0x1c),param_2);
     if (iVar4 == 0) break;
     puVar1 = (undefined4 *)*puVar1;
   }

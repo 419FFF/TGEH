@@ -275,7 +275,7 @@ extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strcpy, strcat, strlen)
 void func_00108220(int param_1)
 {
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   float func_00116480(...);
   int func_001313C0(float);
   int obj, data, anim, n, tag;
@@ -289,7 +289,7 @@ void func_00108220(int param_1)
     if (tag != 0) {
       strcpy(name, *(char **)(obj + 0x70));
       strcat(name, (char *)(*(int *)(obj + 0x84) + 0x1c));
-      if (func_0011B4F0(name, tag) != 0)
+      if (stricmp_ci(name, tag) != 0)
         return;
     } else {
       n = strlen((char *)(data + 0x1c));

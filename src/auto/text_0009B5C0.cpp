@@ -122,7 +122,7 @@ void func_0009B5C0(int param_1)
   int func_000FA8D0(...);
   int func_00101110(...);
   int func_000F8F40(...);
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   int func_000F8870(...);
   int func_000F8B60(...);
   int func_0005F310(...);
@@ -321,7 +321,7 @@ void func_0009B5C0(int param_1)
   func_00101110(D_00313B54);
   D_00324AFC = func_000F8F40(((Node *)D_00307DF8)->node);
   for (i = 0; i < ((Group *)D_00324AFC)->count; i++) {
-    if (D_00313B54 != 3 || func_0011B4F0(((Group *)D_00324AFC)->slots[i].item->sub->name, D_001D72DC))
+    if (D_00313B54 != 3 || stricmp_ci(((Group *)D_00324AFC)->slots[i].item->sub->name, D_001D72DC))
       func_000F8870(((Group *)D_00324AFC)->slots[i].item);
   }
   func_000F8B60(0, 0);

@@ -256,7 +256,7 @@ int func_00113400(undefined4 param_1)
 void func_00113430(SkelSrc_00113430 *p)
 {
   void *func_00116A90(int, int, int);
-  int func_0011B4F0(char *, char *);
+  int stricmp_ci(char *, char *);
   int func_0012F2E0(...);
   int func_00116FB0(...);
   Skel_00113430 *s = (Skel_00113430 *)func_00116A90(0x4c, 1, 1);
@@ -269,7 +269,7 @@ void func_00113430(SkelSrc_00113430 *p)
     strcpy(s->nodes[i].name, p->nodes[i].name);
     s->nodes[i].parent = -1;
     for (j = 0; j < s->count; j++) {
-      if (i != j && !func_0011B4F0(p->nodes[i].parentName, p->nodes[j].name)) {
+      if (i != j && !stricmp_ci(p->nodes[i].parentName, p->nodes[j].name)) {
         s->nodes[i].parent = j;
         break;
       }

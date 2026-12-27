@@ -101,7 +101,7 @@ void __stdcall func_0014D320(int);
 void __stdcall func_0014D520(int, void *, int);
 void func_00133DD0(int, int, int);
 void camera_set_viewport(float, float, float, float);
-int func_0011B4F0(int, char *);
+int stricmp_ci(int, char *);
 void func_00097260(int *, int, int);
 
 /* the quad both halves of func_00097900 draw is a D3DVIEWPORT8 sized render target away from the screen */
@@ -433,7 +433,7 @@ static __forceinline void DrawShadows() {
     float colors[3][4];
     switch (D_00313B54) {
     case 4: {
-      int result = func_0011B4F0(mesh[14], D_001D723C);
+      int result = stricmp_ci(mesh[14], D_001D723C);
       colors[1][0] = colors[1][1] = colors[2][0] = colors[2][1] = 140 / 255.0f;
       colors[0][0] = colors[0][1] = 130 / 255.0f;
       if (!result) {
@@ -446,7 +446,7 @@ static __forceinline void DrawShadows() {
       break;
     }
     case 8:
-      if (func_0011B4F0(mesh[14], D_001D7248) == 0) {
+      if (stricmp_ci(mesh[14], D_001D7248) == 0) {
         if (V(4)) colors[0][2] = 30 / 255.0f;
         colors[0][0] = 30 / 255.0f;
         colors[0][1] = 30 / 255.0f;
@@ -808,7 +808,7 @@ void _func_00097900(void) {
 #define SET_ALPHAS colors[0][3] = 1.0f; colors[1][3] = 1.0f; colors[2][3] = 1.0f;
       switch (D_00313B54) {
       case 4: {
-        int result = func_0011B4F0(mesh[14], D_001D723C);
+        int result = stricmp_ci(mesh[14], D_001D723C);
         colors[1][0] = colors[1][1] = colors[2][0] = colors[2][1] = 140 / 255.0f;
         if (!result) {
           SET_COLOR(0, 130 / 255.0f, 130 / 255.0f, 210 / 255.0f)
@@ -823,7 +823,7 @@ void _func_00097900(void) {
         break;
       }
       case 8:
-        if (func_0011B4F0(mesh[14], D_001D7248) == 0) {
+        if (stricmp_ci(mesh[14], D_001D7248) == 0) {
           SET_COLOR(0, 30 / 255.0f, 30 / 255.0f, 30 / 255.0f)
           SET_COLOR(1, 155 / 255.0f, 155 / 255.0f, 155 / 255.0f)
           SET_COLOR(2, 155 / 255.0f, 155 / 255.0f, 155 / 255.0f)

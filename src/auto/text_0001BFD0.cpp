@@ -1087,7 +1087,7 @@ void func_0001C930(int param_1)
 
 extern unsigned short D_003281E4;
 extern char D_001D2F4C, D_001D2F40, D_001D2F38, D_001D2F30, D_001D2F28;
-int func_0011B4F0(int, const void *);
+int stricmp_ci(int, const void *);
 int func_0011E7E0(int);
 void func_000688D0(int);
 int func_0011D310(int, int, int);
@@ -1096,7 +1096,7 @@ void _func_0001C990(int p)
   int *o = *(int **)(*(int *)(p + 0x2c) + 0x158);
   if (*(unsigned short *)o == *(int *)&D_003281E4)
   {
-    if (!func_0011B4F0(o[0x14], &D_001D2F4C) || !func_0011B4F0(o[0x14], &D_001D2F40) || !func_0011B4F0(o[0x14], &D_001D2F38) || !func_0011B4F0(o[0x14], &D_001D2F30) || !func_0011B4F0(o[0x14], &D_001D2F28))
+    if (!stricmp_ci(o[0x14], &D_001D2F4C) || !stricmp_ci(o[0x14], &D_001D2F40) || !stricmp_ci(o[0x14], &D_001D2F38) || !stricmp_ci(o[0x14], &D_001D2F30) || !stricmp_ci(o[0x14], &D_001D2F28))
     {
       return;
     }
@@ -1113,7 +1113,7 @@ void func_0001CA30(int p)
   unsigned char *s = *((unsigned char **) (q + 0x158));
   unsigned int d = *((unsigned int *) (&D_003281E4));
   new_var2 = 0x50;
-  if (((*((unsigned short *) s)) != d) || ((((func_0011B4F0(*((int *) (s + new_var2)), &D_001D2F4C) && func_0011B4F0(*((int *) (s + new_var2)), &D_001D2F40)) && func_0011B4F0(*((int *) (s + new_var2)), &D_001D2F38)) && func_0011B4F0(*((int *) (s + 0x50)), &D_001D2F30)) && func_0011B4F0(*((int *) (s + new_var2)), &D_001D2F28)))
+  if (((*((unsigned short *) s)) != d) || ((((stricmp_ci(*((int *) (s + new_var2)), &D_001D2F4C) && stricmp_ci(*((int *) (s + new_var2)), &D_001D2F40)) && stricmp_ci(*((int *) (s + new_var2)), &D_001D2F38)) && stricmp_ci(*((int *) (s + 0x50)), &D_001D2F30)) && stricmp_ci(*((int *) (s + new_var2)), &D_001D2F28)))
   {
     func_0011E800(*((int *) (p + 0x2c)));
     if (((*((int *) (q + 0x150))) != 0x30) && ((*((unsigned short *) s)) == (*((unsigned int *) (&D_003281E4)))))

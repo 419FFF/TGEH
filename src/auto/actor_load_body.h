@@ -1,6 +1,6 @@
   CfgFile* func_0011BDD0(unsigned int, int); int func_001053E0(int, char*); extern int D_00307D18;
   int func_0013F2E9(char*, void*); extern CfgVal D_0030C178[]; extern char D_001D7474[]; extern char D_001D32A0[];
-  extern int D_0030C4A0[]; extern int D_0030BFE8[]; int func_00116A90(int, int, int); int func_0011B4F0(char*, char*);
+  extern int D_0030C4A0[]; extern int D_0030BFE8[]; int func_00116A90(int, int, int); int stricmp_ci(char*, char*);
   void func_0009C8B0(ObjDesc*, char*, CfgVal); extern char D_001D74C4[], D_001D74B4[]; int func_000F91D0(char*);
   char* func_0009DD00(ObjDesc*); char* func_0009E250(ObjDesc*); char* func_00027580(ObjDesc*, char*); char* func_0001CE80(ObjDesc*, unsigned int);
   char* func_00101080(char*, ObjDesc*, unsigned int); char* func_0009DD90(ObjDesc*); void func_0009DF20(ObjDesc*, unsigned int); void func_0009C240(ObjDesc*);
@@ -102,7 +102,7 @@
               K_DECL
 
             for (k = 0; k < ((CfgChild*)d)->n; k++) {
-              if (func_0011B4F0(((CfgChild*)d)->e[k].name, f->e[J].name) == 0) break;
+              if (stricmp_ci(((CfgChild*)d)->e[k].name, f->e[J].name) == 0) break;
             }
             if (k < ((CfgChild*)d)->n) break;
           }

@@ -89,7 +89,7 @@ void func_00029D50(int param_1)
 }
 
 extern int *D_002ED3EC;
-int func_0011B4F0(...);
+int stricmp_ci(...);
 extern int D_001D2E38;
 extern int D_001D2E34;
 extern short D_001D2E30;
@@ -112,7 +112,7 @@ int func_00029F00(char *name, unsigned short count)
   int func_00110170(...);
   int func_00110330(...);
   int func_0011C3B0(...);
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   int *node;
   int obj;
   char path[128];
@@ -121,7 +121,7 @@ int func_00029F00(char *name, unsigned short count)
 
   for (node = D_002ED3EC; node != 0; node = (int *)*node) {
     obj = node[2];
-    if (func_0011B4F0(name, obj + 0xc) == 0) {
+    if (stricmp_ci(name, obj + 0xc) == 0) {
       *(short *)(obj + 0x2c) = *(short *)(obj + 0x2c) + 1;
       return obj;
     }

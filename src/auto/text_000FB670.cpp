@@ -63,7 +63,7 @@ unsigned char func_000FB7C0(int param_1, int *param_2)
   int func_0007E570(...);
   int func_00116FB0(...);
   int func_00124B30(int, float, float, int);
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   int func_00124BB0(...);
   int func_00124BE0(...);
   int func_0008F840(...);
@@ -80,12 +80,12 @@ unsigned char func_000FB7C0(int param_1, int *param_2)
     goto done;
   }
   *(int *)(node + 0x60) = func_00124B30(*(int *)(node + 0x2c), radius, height, (int)(longdouble)*(float *)param_2[7]);
-  if (func_0011B4F0(*(int *)(node + 0xc), &D_001D734C) == 0 ||
-      func_0011B4F0(*(int *)(node + 0xc), &D_001D42F0) == 0 ||
-      func_0011B4F0(*(int *)(node + 0xc), &D_001D7348) == 0 ||
-      func_0011B4F0(*(int *)(node + 0xc), &D_001DCE38) == 0 ||
-      func_0011B4F0(*(int *)(node + 0xc), &D_001DCE2C) == 0 ||
-      func_0011B4F0(*(int *)(node + 0xc), &D_001DCE24) == 0) {
+  if (stricmp_ci(*(int *)(node + 0xc), &D_001D734C) == 0 ||
+      stricmp_ci(*(int *)(node + 0xc), &D_001D42F0) == 0 ||
+      stricmp_ci(*(int *)(node + 0xc), &D_001D7348) == 0 ||
+      stricmp_ci(*(int *)(node + 0xc), &D_001DCE38) == 0 ||
+      stricmp_ci(*(int *)(node + 0xc), &D_001DCE2C) == 0 ||
+      stricmp_ci(*(int *)(node + 0xc), &D_001DCE24) == 0) {
     func_00124BB0(*(int *)(node + 0x60), 1);
     func_00124BE0(*(int *)(node + 0x60), 0x43480000);
     *(unsigned char *)(*(int *)(node + 0x60) + 0x13) |= 0x10;

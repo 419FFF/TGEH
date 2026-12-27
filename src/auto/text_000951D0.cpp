@@ -131,12 +131,12 @@ float _func_000957F0(float *p, float **out, int flag)
 
 int func_000959D0(int param_1, undefined4 param_2)
 {
-  int func_0011B4F0(int, undefined4);
+  int stricmp_ci(int, undefined4);
   undefined4 *puVar1;
   int iVar2;
   
   if (((*(byte *)(param_1 + 0x20) & 8) != 0) &&
-     (iVar2 = func_0011B4F0(*(undefined4 *)(param_1 + 0x38),param_2), iVar2 == 0)) {
+     (iVar2 = stricmp_ci(*(undefined4 *)(param_1 + 0x38),param_2), iVar2 == 0)) {
     return param_1;
   }
   puVar1 = *(undefined4 **)(param_1 + 0x28);

@@ -5,7 +5,7 @@ struct E_000AED30 { int a[1]; unsigned short b; unsigned short t; int c[4]; };
 
 struct Ent_AE0F0 { unsigned short a; unsigned short n; unsigned int *p; };
 struct Obj_AE0F0 { char pad0[6]; unsigned short count; char pad8[0x20]; Ent_AE0F0 *ents; int total; unsigned int *out; };
-int func_0011B4F0(...);
+int stricmp_ci(...);
 int func_0013E9DB(...);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" unsigned int strlen(const char *);
@@ -26,11 +26,11 @@ struct Table_000AE080 {
 };
 void func_000AE080(Table_000AE080 *table, int *name)
 {
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   unsigned int i = 0;
   for (; i < table->count; ++i) {
     const Table_000AE080 *t = table;
-    if (!func_0011B4F0(t->entries[i].name, *name)) {
+    if (!stricmp_ci(t->entries[i].name, *name)) {
       table->entries[i].state = 3;
       return;
     }
@@ -68,7 +68,7 @@ void func_000AE180(int param_1, undefined4 *param_2)
 void _func_000AE1B0(int param_1, int *param_2)
 {
   int func_0013E9DB(...);
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   extern char D_001D8750, D_001D8748, D_001D8734, D_001D8720, D_001D6B04, D_001D87A0, D_001D3A28, D_001D8798, D_001D8794;
   char *s = (char *)param_2[1];
   char *e = s + 1;
@@ -87,39 +87,39 @@ void _func_000AE1B0(int param_1, int *param_2)
     if (*(unsigned short *)(param_1 + 4) <= idx) {
       *(short *)(param_1 + 4) = idx + 1;
     }
-    if (func_0011B4F0(param_2[1], &D_001D8750) == 0) {
+    if (stricmp_ci(param_2[1], &D_001D8750) == 0) {
       *(int *)(param_1 + 8 + idx * 4) = 0;
       return;
     }
-    if (func_0011B4F0(param_2[1], &D_001D8748) == 0) {
+    if (stricmp_ci(param_2[1], &D_001D8748) == 0) {
       *(int *)(param_1 + 8 + idx * 4) = 1;
       return;
     }
-    if (func_0011B4F0(param_2[1], &D_001D8734) == 0) {
+    if (stricmp_ci(param_2[1], &D_001D8734) == 0) {
       *(int *)(param_1 + 8 + idx * 4) = 2;
       return;
     }
-    if (func_0011B4F0(param_2[1], &D_001D8720) == 0) {
+    if (stricmp_ci(param_2[1], &D_001D8720) == 0) {
       *(int *)(param_1 + 8 + idx * 4) = 3;
       return;
     }
-    if (func_0011B4F0(param_2[1], &D_001D6B04) == 0) {
+    if (stricmp_ci(param_2[1], &D_001D6B04) == 0) {
       *(int *)(param_1 + 8 + idx * 4) = 4;
       return;
     }
-    if (func_0011B4F0(param_2[1], &D_001D87A0) == 0) {
+    if (stricmp_ci(param_2[1], &D_001D87A0) == 0) {
       *(int *)(param_1 + 8 + idx * 4) = 5;
       return;
     }
-    if (func_0011B4F0(param_2[1], &D_001D3A28) == 0) {
+    if (stricmp_ci(param_2[1], &D_001D3A28) == 0) {
       *(int *)(param_1 + 8 + idx * 4) = 6;
       return;
     }
-    if (func_0011B4F0(param_2[1], &D_001D8798) == 0) {
+    if (stricmp_ci(param_2[1], &D_001D8798) == 0) {
       *(int *)(param_1 + 8 + idx * 4) = 8;
       return;
     }
-    if (func_0011B4F0(param_2[1], &D_001D8794) == 0) {
+    if (stricmp_ci(param_2[1], &D_001D8794) == 0) {
       *(int *)(param_1 + 8 + idx * 4) = 9;
     }
   }
@@ -149,7 +149,7 @@ char *skip_blanks(char *p) { while (*p == ' ' || *p == '\t') p++; return p; }
 void parse_script_line(int param_1, char **param_2)
 {
   int strnicmp_ci(...);
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   extern char D_001D87D4[];
   extern char D_001D87D0[];
   extern char D_001D87CC[];
@@ -210,7 +210,7 @@ void parse_script_line(int param_1, char **param_2)
       e[1]++;
       p = q;
     }
-  } else if (func_0011B4F0(buf, D_001D87D0) == 0) {
+  } else if (stricmp_ci(buf, D_001D87D0) == 0) {
     *e = find_keyword(D_001D87CC);
     while (*p == ' ' || *p == '\t') p++;
     q = read_token(p, buf);
@@ -232,10 +232,10 @@ void parse_script_line(int param_1, char **param_2)
     while (*q == ' ' || *q == '\t') q++;
     s = read_token(q, buf);
     while (*s == ' ' || *s == '\t') s++;
-  } else if (func_0011B4F0(buf, D_001D87C0) == 0) {
+  } else if (stricmp_ci(buf, D_001D87C0) == 0) {
     *e = find_keyword(D_001D87BC);
     while (*p == ' ' || *p == '\t') p++;
-  } else if (func_0011B4F0(buf, D_001D87B4) == 0) {
+  } else if (stricmp_ci(buf, D_001D87B4) == 0) {
     *e = find_keyword(D_001D87B0);
   } else {
     *e = find_keyword(D_001D87AC);
@@ -457,7 +457,7 @@ void func_000AECE0(int *state, undefined4 *args)
 void _func_000AED30(int param_1, int *param_2)
 {
     extern int D_003104B0;
-    int func_0011BDD0(...), func_00117100(...), func_00117130(...), func_001053E0(...), func_0011B4F0(...), func_0013E9DB(...);
+    int func_0011BDD0(...), func_00117100(...), func_00117130(...), func_001053E0(...), stricmp_ci(...), func_0013E9DB(...);
     float func_0013E9E0(...);
     int *piVar1;
     int *puVar2;
@@ -479,7 +479,7 @@ void _func_000AED30(int param_1, int *param_2)
         if (uVar7 < *(unsigned short *)(iVar4 + 4)) {
             param_1 = 0;
             do {
-                if (func_0011B4F0(*param_2, *(int *)(*(int *)(iVar4 + 8) + param_1)) == 0) break;
+                if (stricmp_ci(*param_2, *(int *)(*(int *)(iVar4 + 8) + param_1)) == 0) break;
                 uVar7++;
                 param_1 = param_1 + 0x18;
             } while (uVar7 < *(unsigned short *)(iVar4 + 4));

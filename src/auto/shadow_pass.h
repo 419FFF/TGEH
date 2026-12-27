@@ -292,7 +292,7 @@
     CUT(17)
     switch (D_00313B54) {
     case 4: {
-      int result = func_0011B4F0(mesh[14], D_001D723C);
+      int result = stricmp_ci(mesh[14], D_001D723C);
       colors[1][0] = colors[1][1] = colors[2][0] = colors[2][1] = 140 / 255.0f;
       colors[0][0] = colors[0][1] = 130 / 255.0f;
       if (!result) {
@@ -305,7 +305,7 @@
       break;
     }
     case 8:
-      if (func_0011B4F0(mesh[14], D_001D7248) == 0) {
+      if (stricmp_ci(mesh[14], D_001D7248) == 0) {
         colors[0][0] = 30 / 255.0f;
         colors[0][1] = 30 / 255.0f;
         colors[0][2] = 30 / 255.0f;

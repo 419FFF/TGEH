@@ -449,7 +449,7 @@ void func_00110170(int param_1)
 int func_00110290(int param_1, undefined4 param_2, uint param_3)
 {
   extern undefined4 D_003291C0;
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   undefined4 *puVar1;
   int iVar2;
   
@@ -458,7 +458,7 @@ int func_00110290(int param_1, undefined4 param_2, uint param_3)
   }
   *(int *)(param_1 + 0x24) = D_003291C0;
   if ((*(int *)(param_1 + 0x38) != 0) &&
-     (iVar2 = func_0011B4F0(*(int *)(param_1 + 0x38),param_2), iVar2 == 0)) {
+     (iVar2 = stricmp_ci(*(int *)(param_1 + 0x38),param_2), iVar2 == 0)) {
     return param_1;
   }
   puVar1 = *(undefined4 **)(param_1 + 0x28);

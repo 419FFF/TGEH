@@ -160,7 +160,7 @@ void func_000F6210(int p1)
   extern unsigned int D_003268B0;
   extern char D_001D2E7C[];
   extern char D_001DCEA0[];
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   int func_0011BDD0(...);
   int func_00110330(...);
   struct Node
@@ -196,7 +196,7 @@ void func_000F6210(int p1)
       stk[n++] = c->obj;
     }
 
-    if (func_0011B4F0(*((int *) (node->obj + 0x38)), D_001D2E7C) == 0)
+    if (stricmp_ci(*((int *) (node->obj + 0x38)), D_001D2E7C) == 0)
     {
       stk[n++] = node->obj;
     }
@@ -209,11 +209,11 @@ void func_000F6210(int p1)
     int o = stk[i];
     if ((*((unsigned char *) (o + 0x22))) == D_003268B0)
     {
-      if (func_0011B4F0(*((int *) (o + 0x38)), D_001DCEA0) == 0)
+      if (stricmp_ci(*((int *) (o + 0x38)), D_001DCEA0) == 0)
       {
         D_003248C4 = o;
       }
-      if (func_0011B4F0(*((int *) (o + 0x38)), D_001D2E7C) == 0)
+      if (stricmp_ci(*((int *) (o + 0x38)), D_001D2E7C) == 0)
       {
         D_00324924 = o;
       }

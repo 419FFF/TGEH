@@ -60,9 +60,9 @@
             if (p && *p != 0.0f)
                 *p = 1.0f;
         }
-        if (func_0011B4F0(g_player->name, D_001D734C) == 0)
+        if (stricmp_ci(g_player->name, D_001D734C) == 0)
             obj = D_00324884;
-        else if (func_0011B4F0(g_player->name, D_001D42F0) == 0)
+        else if (stricmp_ci(g_player->name, D_001D42F0) == 0)
             obj = D_0032485C;
         else
             obj = D_00324888;

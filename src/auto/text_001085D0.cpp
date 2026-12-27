@@ -7,10 +7,10 @@ static __forceinline unsigned int findEntryIndex(const char *name)
 {
     extern unsigned int D_003251FC;
     extern char (*D_003251D0)[0x30];
-    int func_0011B4F0(const char *, const char *);
+    int stricmp_ci(const char *, const char *);
 
     for (unsigned int i = 0; i < D_003251FC; ++i) {
-        if (func_0011B4F0(D_003251D0[i], name) == 0)
+        if (stricmp_ci(D_003251D0[i], name) == 0)
             return i;
     }
     return 0;
@@ -159,7 +159,7 @@ void func_001085D0(void)
   char path[128];
   extern unsigned int D_003251FC;
   extern char (*D_003251D0)[0x30];
-  int func_0011B4F0(const char *, const char *);
+  int stricmp_ci(const char *, const char *);
   unsigned int i;
   
   func_00117100();
@@ -223,7 +223,7 @@ void func_001085D0(void)
   if (D_003251FC > 0) {
     unsigned int offset = 0;
     do {
-      if (!func_0011B4F0((const char *)D_003251D0 + offset, &D_001DE8C0))
+      if (!stricmp_ci((const char *)D_003251D0 + offset, &D_001DE8C0))
         goto found_E8C0;
       ++i;
       offset += 0x30;
@@ -237,7 +237,7 @@ found_E8C0:
   if (D_003251FC > 0) {
     unsigned int offset = 0;
     do {
-      if (!func_0011B4F0((const char *)D_003251D0 + offset, &D_001DE8A0))
+      if (!stricmp_ci((const char *)D_003251D0 + offset, &D_001DE8A0))
         goto found_E8A0;
       ++i;
       offset += 0x30;
@@ -250,7 +250,7 @@ found_E8A0:
   if (D_003251FC > 0) {
     unsigned int offset = 0;
     do {
-      if (!func_0011B4F0((const char *)D_003251D0 + offset, &D_001DE88C))
+      if (!stricmp_ci((const char *)D_003251D0 + offset, &D_001DE88C))
         goto found_E88C;
       ++i;
       offset += 0x30;
@@ -263,7 +263,7 @@ found_E88C:
   if (D_003251FC > 0) {
     unsigned int offset = 0;
     do {
-      if (!func_0011B4F0((const char *)D_003251D0 + offset, &D_001DE878))
+      if (!stricmp_ci((const char *)D_003251D0 + offset, &D_001DE878))
         goto found_E878;
       ++i;
       offset += 0x30;

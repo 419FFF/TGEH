@@ -174,7 +174,7 @@ void _func_00148540(char *obj)
 PackEntry *func_00148590(Pack *pack, char *path)
 {
     int strnicmp_ci(const char *, const char *, int);
-    int func_0011B4F0(const char *, const char *);
+    int stricmp_ci(const char *, const char *);
     int func_00131FB0(int);
     unsigned int func_0012B1A0(const char *);
     PackEntry *e;
@@ -189,7 +189,7 @@ PackEntry *func_00148590(Pack *pack, char *path)
     if (pack->last < pack->count - 1) {
         e = &pack->entries[pack->last + 1];
         len = strlen(e->dir);
-        if (strnicmp_ci(e->dir, path, len) == 0 && func_0011B4F0(e->name, path + len) == 0)
+        if (strnicmp_ci(e->dir, path, len) == 0 && stricmp_ci(e->name, path + len) == 0)
             return e;
     }
     best = 0;
@@ -200,7 +200,7 @@ PackEntry *func_00148590(Pack *pack, char *path)
     for (i = 0; i < pack->bucketCount[hash]; i++) {
         e = &pack->buckets[hash][i];
         len = strlen(e->dir);
-        if (strnicmp_ci(e->dir, path, len) == 0 && func_0011B4F0(e->name, path + len) == 0) {
+        if (strnicmp_ci(e->dir, path, len) == 0 && stricmp_ci(e->name, path + len) == 0) {
             dist = e->offset - pos;
             if (dist < 0)
                 dist = -dist;

@@ -12,7 +12,7 @@ int func_00088220(int param_1)
   undefined4 func_000886A0(undefined4);
   int object_get_property(...);
   int func_001313C0(...);
-  int func_0011B4F0(...);
+  int stricmp_ci(...);
   extern undefined D_001D6CC0;
   extern undefined D_001D6CA8;
   extern undefined D_001D6C9C;
@@ -60,7 +60,7 @@ int func_00088220(int param_1)
       break;
     case 0xc:
       flag = 0;
-      if (func_0011B4F0(((undefined *)&D_001D6CA8),*(undefined4 *)(param_1 + 0xc)) == 0) {
+      if (stricmp_ci(((undefined *)&D_001D6CA8),*(undefined4 *)(param_1 + 0xc)) == 0) {
         flag = 1;
       }
       iVar1 = object_get_property(param_1,((undefined *)&D_001D6CC0),0);

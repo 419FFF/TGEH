@@ -10,13 +10,13 @@ int _func_0009C590(char *name)
   extern unsigned int D_003104B4;
   extern int D_00308160[];
   extern char D_001D73F0[], D_001D73E8[];
-  int func_0011B4F0(...), strnicmp_ci(...), func_0013F2E9(...);
+  int stricmp_ci(...), strnicmp_ci(...), func_0013F2E9(...);
   char buf[256];
   char *key = name;
   int n;
   unsigned int idx;
   int r;
-  if (func_0011B4F0(name, D_001D73F0) == 0) return g_player;
+  if (stricmp_ci(name, D_001D73F0) == 0) return g_player;
   if (strnicmp_ci(name, D_001D73E8, 7) == 0) {
     strcpy(buf, *(char **)(g_player + 0xc));
     strcat(buf, name + 6);
@@ -41,7 +41,7 @@ int func_0009C6A0(int p, char *name)
 {
     extern unsigned int D_003104B4;
     extern int D_0030C630[];
-    int func_0011B4F0(...), strnicmp_ci(...);
+    int stricmp_ci(...), strnicmp_ci(...);
     char buf[256];
     unsigned int i;
     int n = strlen(name);
@@ -56,7 +56,7 @@ int func_0009C6A0(int p, char *name)
         if (D_0030C630[i] != 0) {
             if (strnicmp_ci(*(char **)(D_0030C630[i] + 0xc), buf, n) != 0)
                 break;
-            if (func_0011B4F0(*(char **)(D_0030C630[i] + 0xc) + n, name) == 0)
+            if (stricmp_ci(*(char **)(D_0030C630[i] + 0xc) + n, name) == 0)
                 return D_0030C630[i];
         }
     }
@@ -65,7 +65,7 @@ int func_0009C6A0(int p, char *name)
 
 char *object_get_property(int p, int q)
 {
-  int func_0009C510(...), func_0009C590(...), func_0011B4F0(...);
+  int func_0009C510(...), func_0009C590(...), stricmp_ci(...);
   char x[512];
   int *s;
   int n;
@@ -79,7 +79,7 @@ char *object_get_property(int p, int q)
   if (i < *(unsigned short *)((char *)s + 4)) {
     off = 0;
     do {
-      if (!func_0011B4F0(*(int *)(((char *)s[2]) + off), x + 256)) {
+      if (!stricmp_ci(*(int *)(((char *)s[2]) + off), x + 256)) {
         short t = *(short *)(((char *)s[2]) + off + 4);
         if (t == 2) return (char *)(n * 0x10 + *(int *)(p + 0x24));
         if (t == 1) return (char *)(s[2] + 8 + i * 0x18);
