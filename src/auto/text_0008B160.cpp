@@ -293,7 +293,9 @@ void func_0008B8E0(void) {
     func_0011D0E0((int)&D_001D6E98);
 }
 
-void func_0008B8F0(int *param_1, unsigned int param_2)
+// Sets up a particle emitter: allocates its mesh, fills the position, velocity and
+// colour arrays with random values in their ranges, and resets its transform.
+void func_0008B8F0(int *emitter, unsigned int param_2)
 {
   int mesh_alloc(...);
   float func_00131760(...);
@@ -302,29 +304,29 @@ void func_0008B8F0(int *param_1, unsigned int param_2)
   extern float D_001D4270, D_001D31C8, D_001D2B64, D_001D2A2C, D_001D29F4, float_1_0;
   unsigned int i;
 
-  *param_1 = mesh_alloc(0x14, 0x14, 1, 4, 1);
+  *emitter = mesh_alloc(0x14, 0x14, 1, 4, 1);
   for (i = 0; i < 0xf0; i += 12) {
-    *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * D_001D4270 - D_001D31C8;
-    *(float *)(*(int *)(*param_1 + 4) + i + 4) = func_00131760() * D_001D2B64;
-    *(float *)(*(int *)(*param_1 + 4) + i + 8) = func_00131760() * D_001D4270 - D_001D31C8;
+    *(float *)(*(int *)(*emitter + 4) + i) = func_00131760() * D_001D4270 - D_001D31C8;
+    *(float *)(*(int *)(*emitter + 4) + i + 4) = func_00131760() * D_001D2B64;
+    *(float *)(*(int *)(*emitter + 4) + i + 8) = func_00131760() * D_001D4270 - D_001D31C8;
   }
   for (i = 0; i < 0xf0; i += 12) {
-    *(float *)(*(int *)(*param_1 + 0xc) + i) = func_00131760() * D_001D2A2C - D_001D29F4;
-    *(float *)(*(int *)(*param_1 + 0xc) + i + 4) = func_00131760() * 2.0f;
-    *(float *)(*(int *)(*param_1 + 0xc) + i + 8) = func_00131760() * D_001D2A2C - D_001D29F4;
+    *(float *)(*(int *)(*emitter + 0xc) + i) = func_00131760() * D_001D2A2C - D_001D29F4;
+    *(float *)(*(int *)(*emitter + 0xc) + i + 4) = func_00131760() * 2.0f;
+    *(float *)(*(int *)(*emitter + 0xc) + i + 8) = func_00131760() * D_001D2A2C - D_001D29F4;
   }
   for (i = 0; i < 0x20; i += 8) {
-    *(float *)(*(int *)(*param_1 + 0x1c) + i + 4) = (func_00131760() + float_1_0) * D_001D31C8;
-    *(int *)(*(int *)(*param_1 + 0x1c) + i) = *(int *)(*(int *)(*param_1 + 0x1c) + i + 4);
+    *(float *)(*(int *)(*emitter + 0x1c) + i + 4) = (func_00131760() + float_1_0) * D_001D31C8;
+    *(int *)(*(int *)(*emitter + 0x1c) + i) = *(int *)(*(int *)(*emitter + 0x1c) + i + 4);
   }
-  *(int *)(*(int *)(*param_1 + 0x24)) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 12) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x14)) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x14) + 4) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x14) + 12) = 0x3f800000;
+  *(int *)(*(int *)(*emitter + 0x24)) = 0;
+  *(int *)(*(int *)(*emitter + 0x24) + 4) = 0;
+  *(int *)(*(int *)(*emitter + 0x24) + 8) = 0x3f800000;
+  *(int *)(*(int *)(*emitter + 0x24) + 12) = 0x3f800000;
+  *(int *)(*(int *)(*emitter + 0x14)) = 0x3f800000;
+  *(int *)(*(int *)(*emitter + 0x14) + 4) = 0x3f800000;
+  *(int *)(*(int *)(*emitter + 0x14) + 8) = 0x3f800000;
+  *(int *)(*(int *)(*emitter + 0x14) + 12) = 0x3f800000;
   func_0011CDF0(param_2);
   func_0011CE20(param_2, 0x3f800000);
   func_0011CE10(param_2, 0x3f800000);
