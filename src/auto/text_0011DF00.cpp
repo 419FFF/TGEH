@@ -507,6 +507,9 @@ struct Emitter0011EE40 {
     Color0011EE40 uv; Particle0011EE40 *particles;
 };
 
+// Updates an emitter's particles for this frame: ages and fades the live ones,
+// moves them by their velocity, and spawns new ones at the emitter's rate (up to one
+// per whole unit of pending emission), each with random life, velocity and speed.
 bool _func_0011EE40(Emitter0011EE40 *self, Mesh0011EE40 *mesh, Matrix0011EE40 *mtx)
 {
     int _func_001163C0(char *);
