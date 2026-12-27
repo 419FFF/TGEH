@@ -45,7 +45,7 @@ void keyframe_path_update(void)
   extern float D_002F7724, D_002F7728, D_002F772C, D_002F76F0, D_002F76F4, D_002F76F8, D_001D27F0, D_001E3CA4;
   extern float D_001E3BEC, D_001D27EC, D_001D55BC, D_001D55B8, D_001E3BE0, D_001D31C8, D_001D55B4, D_001D55B0;
   extern float D_001D55AC, D_001D27B0, float_0_0;
-  extern int keyframe_target, D_002F7730;
+  extern int keyframe_target, keyframe_node;
   extern char D_001E3B48[], D_001E3C00[], D_001D5598[], D_002F76B0[];
   int func_001313C0(int);
   float func_00131250(float);
@@ -122,16 +122,16 @@ void keyframe_path_update(void)
       fv = func_00131230(fv * 1.57079506f + D_001D55B0) + D_001D27B0;
     }
   }
-  pos[0] = *(float *)(D_002F7730 + 0xc0);
-  pos[1] = *(float *)(D_002F7730 + 0xc4);
-  pos[2] = *(float *)(D_002F7730 + 0xc8);
+  pos[0] = *(float *)(keyframe_node + 0xc0);
+  pos[1] = *(float *)(keyframe_node + 0xc4);
+  pos[2] = *(float *)(keyframe_node + 0xc8);
   func_0012F120(m1);
   func_0012E650(&m1[12], pos);
   func_0012F120(m2);
   func_0012FE20(m2, 0, 0, fv);
   func_0012F2E0(m1, m2);
   vec3_add_to(&m1[12], pos);
-  func_0010FF70(D_002F7730, m1);
+  func_0010FF70(keyframe_node, m1);
   func_0012F120(m1);
   m1[0] = D_002F76F0;
   m1[5] = D_002F76F4;

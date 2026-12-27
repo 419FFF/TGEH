@@ -17,7 +17,7 @@ extern float D_002F7330;
 extern float D_002F7334;
 extern void* D_00313B60;
 static int keyframe_target;
-static int D_002F7730;
+static int keyframe_node;
 void func_00110060(void*,void*);
 void func_001105E0(void*,void*,int);
 #pragma optimize("y", on)
