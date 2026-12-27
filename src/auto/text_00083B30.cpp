@@ -107,6 +107,11 @@ void func_00083DD0(void) {
     func_0011D0E0((int)&D_001D68D8);
 }
 
+/* Creates an object from the spawn data param_2 and attaches it to a shared
+   slot of the light table D_002FBBD8 (five ints a slot: owner, use count, and
+   three light handles). The first user of a slot creates its lights: a sun
+   light and a fill light unless the slot is 4 or 0x18, plus an ambient light
+   on every slot. Returns the object. */
 int func_00083DE0(int param_1, int param_2)
 {
   struct Material { int texture; float r, g, b, a; int pipeline; float ambient, specular, diffuse; };
