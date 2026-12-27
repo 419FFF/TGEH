@@ -6,7 +6,7 @@ void _func_00011CB0(float *, float *); void _func_0012FA20(float *, float *, flo
 float _func_00131210(int); float _func_00131290(float, float, float); int *_func_0011BDD0(int, int);
 void _func_00116490(int, int, float *); void _func_0013AF50(int); void _func_0013AF70(int);
 void _func_0011C3E0(int); void _func_0011C3B0(int, int, int);
-void _func_00113F50(int, int, int, float *, float *, int, int, float *, int);
+void anim_blend_skin_matrices(int, int, int, float *, float *, int, int, float *, int);
 static int D_00329238; static float D_00329234; static float D_0032923C; static int D_0032615C; static int D_00326164; static int D_00326178[3];
 struct Pose;
 struct PoseLink { PoseLink *next; PoseLink *prev; Pose *obj; };
@@ -60,7 +60,7 @@ void _func_0011C3E0(PoseLink *);
 void _func_0011C3E0(Pose *);
 void _func_0011C3B0(PoseList *, PoseLink *, Pose *);
 void _func_0011C3B0(int *, Pose *, Pose *);
-void _func_00113F50(Skeleton *, int, int, int *, FramePair *, float, char *, float (*)[16], int);
+void anim_blend_skin_matrices(Skeleton *, int, int, int *, FramePair *, float, char *, float (*)[16], int);
 
 static __forceinline Pose *FindClipPose(AnimClip *clip, int frame)
 {
@@ -126,7 +126,7 @@ static __forceinline int GetPose(Skeleton *skel, Anim *anim, AnimClip *clip, con
         else
             pose = NewAnimPose(anim, frame, D_0032923C);
         _func_0013AF70(D_0032615C);
-        _func_00113F50(skel, clip->data, frame, data, layers, blend, flags, mats, pose->buffer);
+        anim_blend_skin_matrices(skel, clip->data, frame, data, layers, blend, flags, mats, pose->buffer);
         _func_0013AF50(D_0032615C);
     }
     _func_0011C3E0(pose);
@@ -148,7 +148,7 @@ static __forceinline Pose *UsePose(Skeleton *skel, Anim *anim, AnimClip *clip, c
         else
             pose = NewAnimPose(anim, frame, D_0032923C);
         _func_0013AF70(D_0032615C);
-        _func_00113F50(skel, clip->data, frame, data, layers, blend, flags, mats, pose->buffer);
+        anim_blend_skin_matrices(skel, clip->data, frame, data, layers, blend, flags, mats, pose->buffer);
         _func_0013AF50(D_0032615C);
     }
     _func_0011C3E0(pose);
@@ -178,7 +178,7 @@ found:
         else
             pose = NewAnimPose(anim, frame, D_0032923C);
         _func_0013AF70(D_0032615C);
-        _func_00113F50(skel, clip->data, frame, (int *)data, layers, blend, flags, mats, pose->buffer);
+        anim_blend_skin_matrices(skel, clip->data, frame, (int *)data, layers, blend, flags, mats, pose->buffer);
         _func_0013AF50(D_0032615C);
     }
     _func_0011C3E0(pose);
@@ -212,7 +212,7 @@ static __forceinline int GetPose(Skeleton *skel, Anim *anim, AnimClip *clip, con
         else
             pose = NewAnimPose(anim, frame, D_0032923C);
         _func_0013AF70(D_0032615C);
-        _func_00113F50(skel, clip->data, pair.frame[which], data, layers, blend, flags, mats, pose->buffer);
+        anim_blend_skin_matrices(skel, clip->data, pair.frame[which], data, layers, blend, flags, mats, pose->buffer);
         _func_0013AF50(D_0032615C);
     }
     _func_0011C3E0(pose);

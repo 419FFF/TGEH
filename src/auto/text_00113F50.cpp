@@ -95,7 +95,7 @@ void func_00117130(void);
 
 #pragma optimize("y", on)
 
-void _func_00113F50(unsigned int *p1, int *p2, unsigned int p3, int **p4, int *p5, float p6, char *p7, char *p8, float *p9)
+void anim_blend_skin_matrices(unsigned int *p1, int *p2, unsigned int p3, int **p4, int *p5, float p6, char *p7, char *p8, float *p9)
 {
     void func_0012FA20(float *, float *, float, float *, float);
     AnimModel *model = (AnimModel *)p1;
