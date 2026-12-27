@@ -120,6 +120,10 @@ static __declspec(noinline) void func_00126A40(unsigned char h, unsigned char s,
   }
 }
 
+/* Copies one decoded image into the frame buffer `dst` (row pitch `stride`), from the
+   packed or run-length compressed source `src`, described by the image header `info`
+   (width at +0x20, height at +0x24, bits per pixel at +0x28, format at +8, flip flags at +0x2c).
+   Applies the global saturation and gamma settings to each pixel, then resets them. */
 void func_00126B90(unsigned char *dst, int info, unsigned char *src, int stride)
 {
   extern float D_00331958, D_001E7D6C, D_00331550[];
