@@ -174,6 +174,8 @@ void _func_000D2040(void)
 }
 
 extern "C" void __cdecl _func_000D2360_unused(void);
+// Per-frame update of the four-position rotating platform: counts its turn down,
+// steps it through the quarter-turn positions, and updates the objects riding it.
 void RotatingPlatform_Update(void)
 {
     extern unsigned D_00307DF8, D_00307D08;
@@ -199,8 +201,8 @@ void RotatingPlatform_Update(void)
     int func_001031C0(unsigned, char *);
     void func_00103990(int, int);
     void func_000B6600(int);
-    float c[16], b[16];
-    __declspec(align(16)) float a[16];
+    float mtx_c[16], mtx_b[16];
+    __declspec(align(16)) float mtx_a[16];
 
     object_activate(D_00307DF8);
     func_00110330(*(unsigned *)(D_00307DF8 + 0x2c), 0);
@@ -224,7 +226,7 @@ void RotatingPlatform_Update(void)
         switch (D_00318D18) {
         case 2:
             D_0031A954 = false;
-            func_00110060(*(unsigned *)(D_00318D10 + 0x2c), b);
+            func_00110060(*(unsigned *)(D_00318D10 + 0x2c), mtx_b);
             if (D_00317260 > D_0031AC6C) {
                 D_00317260 -= D_0031AC6C;
                 D_0031AA08 += D_00317274 * D_0031AC6C;
@@ -291,31 +293,31 @@ void RotatingPlatform_Update(void)
             }
             break;
         }
-        func_0012F120(a);
-        func_0012FCF0(a, D_001D2A10 * D_001E4A2C + D_0031AA08);
-        func_00110060(*(unsigned *)(D_00318D14 + 0x2c), c);
-        a[12] = c[12];
-        a[13] = c[13];
-        a[14] = c[14];
-        func_001105E0(*(unsigned *)(D_00318D10 + 0x2c), a, 1);
+        func_0012F120(mtx_a);
+        func_0012FCF0(mtx_a, D_001D2A10 * D_001E4A2C + D_0031AA08);
+        func_00110060(*(unsigned *)(D_00318D14 + 0x2c), mtx_c);
+        mtx_a[12] = mtx_c[12];
+        mtx_a[13] = mtx_c[13];
+        mtx_a[14] = mtx_c[14];
+        func_001105E0(*(unsigned *)(D_00318D10 + 0x2c), mtx_a, 1);
         if (D_0031A954) {
-            int n = 0;
+            int activeCount = 0;
             if (D_00318D1C)
-                n = 1;
+                activeCount = 1;
             if (D_00318E30)
-                n++;
+                activeCount++;
             if (D_0031A9B4)
-                n++;
+                activeCount++;
             if (D_0031A9E0)
-                n++;
+                activeCount++;
             D_0031A9F6 = false;
-            if (n == 4) {
+            if (activeCount == 4) {
                 D_0031A9F6 = true;
                 func_00103990(func_001031C0(D_00318D14, &D_001DAB88), 0);
             }
             if (*(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AF4 * 0x18) > float_0_0) {
-                D_0031A9E6 = n > 0;
-                if (n == 4)
+                D_0031A9E6 = activeCount > 0;
+                if (activeCount == 4)
                     D_0031A9E4 = true;
                 func_000B6600(7);
             }
