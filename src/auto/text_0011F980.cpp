@@ -11,7 +11,10 @@ struct Blk9 { int v[9]; };
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-unsigned func_0011F980(int param_1, int param_2, unsigned mask, int *out)
+// Picks the up to nine entities nearest to and most relevant for the listener (skipping masked,
+// hidden and trigger-type ones): each one gets a priority by type, and distance-based weight for
+// the kinds that need it. Closer, higher-priority ones take the output slots; returns the count.
+unsigned func_0011F980(int listener, int listener_mtx, unsigned skip_mask, int *out)
 {
   extern int D_00328208[];
   extern unsigned D_003291B8;
@@ -39,7 +42,7 @@ unsigned func_0011F980(int param_1, int param_2, unsigned mask, int *out)
 
   for (i = 0; i < D_003291B8; i++) {
     Entity *e = (Entity *)D_00328208[i];
-    if (e->mask & mask)
+    if (e->mask & skip_mask)
       continue;
     if (e->flags & 1)
       continue;
@@ -59,18 +62,18 @@ unsigned func_0011F980(int param_1, int param_2, unsigned mask, int *out)
     case 3:
       pri = 1;
       if (e->kind > 0 && e->kind <= 2) {
-        if (*(unsigned char *)(param_1 + 0x22) == D_003268B0) {
-          if ((*(unsigned char *)(param_1 + 0x21) & 8) && *(int *)(param_1 + 0xe4)) {
-            func_001151F0(*(int *)(param_1 + 0xe4), 0, mat);
-            func_0012F2E0(mat, param_2);
-            func_0012F730(vec, param_1, mat);
+        if (*(unsigned char *)(listener + 0x22) == D_003268B0) {
+          if ((*(unsigned char *)(listener + 0x21) & 8) && *(int *)(listener + 0xe4)) {
+            func_001151F0(*(int *)(listener + 0xe4), 0, mat);
+            func_0012F2E0(mat, listener_mtx);
+            func_0012F730(vec, listener, mat);
           } else {
-            func_0012F730(vec, param_1, param_2);
+            func_0012F730(vec, listener, listener_mtx);
           }
         } else {
-          func_0012F730(vec, param_1, param_2);
+          func_0012F730(vec, listener, listener_mtx);
         }
-        float dist = func_0012E7B0(vec, d4 + 0x30) - *(float *)(param_1 + 0xd8);
+        float dist = func_0012E7B0(vec, d4 + 0x30) - *(float *)(listener + 0xd8);
         if (dist > 1.0f) {
           if (e->kind == 1)
             w = w / dist;
