@@ -6,7 +6,7 @@ struct V3_00102870 { int x, y, z; };
 struct F_00102A80 { unsigned short a:4, b:1, c:1; };
 struct G_00102F50 { unsigned char a:4, b:1, c:1; };
 
-void _func_00102870(int p)
+void sound_emitter_update_position(int p)
 {
     int func_00110060(...); int func_001100A0(...); float func_0011F7C0(...); int spline_eval(int, float, void *, int); int func_0012F730(...);
     extern int D_00324BD4, D_00324D38, D_00308158;

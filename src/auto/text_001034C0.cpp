@@ -20,7 +20,7 @@ void _func_001034C0(int* sound, int queued)
     float _func_00131760();
     void _func_00103350(int*);
     char _func_00102810(int*);
-    void _func_00102870(int*);
+    void sound_emitter_update_position(int*);
     float _func_001019D0(int*);
     void _func_00102E80(int*);
     void sound_emitter_update(int*);
@@ -84,7 +84,7 @@ void _func_001034C0(int* sound, int queued)
         return;
     if (!((volatile SoundBits*)(info + 0x32))->b0 && !((double)float_1_0 != D_00324D30))
         return;
-    _func_00102870(sound);
+    sound_emitter_update_position(sound);
     if (_func_001019D0(sound) >= *(float*)(sound[0x1e] + 0x38))
         return;
     _func_00102E80(sound);
@@ -196,7 +196,7 @@ void func_001039C0(void)
   struct Vec { float x, y, z; };
   struct Obj { char pad[0xe4]; Vec pos; };
   int sound_emitter_update(int);
-  int func_00102870(int);
+  int sound_emitter_update_position(int);
   int func_001100A0(int, int *);
   extern int D_00324BD4;
   void vec3_sub(...);
@@ -256,7 +256,7 @@ void func_001039C0(void)
       unsigned char busy = (unsigned char)(state >> 5) & 1;
       if (busy) continue;
     }
-    func_00102870(obj);
+    sound_emitter_update_position(obj);
     flags->b0 = 1;
     int listener;
     func_001100A0(D_00324BD4, &listener);
@@ -319,7 +319,7 @@ void func_001039C0(void)
     obj = node[2];
     flags = (Flags *)(obj + 0xb6);
     unsigned char fixed = (unsigned char)(*(unsigned short *)(*(int *)(obj + 0x78) + 0x32) >> 9) & 1;
-    if (!fixed) func_00102870(obj);
+    if (!fixed) sound_emitter_update_position(obj);
     unsigned char paused = (unsigned char)(*(unsigned short *)(obj + 0xb6) >> 4) & 1;
     if (!paused) {
       struct Sound { char pad[0x32]; SoundBits bits; } *snd = *(Sound **)(obj + 0x78);
