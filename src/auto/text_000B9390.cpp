@@ -446,7 +446,13 @@ void func_000B9E10(void) {
  if(func_000400D0()) func_000B6C80();
 }
 
-void func_000B9EE0(int param_1)
+/*
+ * Advances one kart's race progress, D_00314338[kart]: lap * 10 + checkpoint + a fraction towards the
+ * next one. It finds which checkpoint box the kart is in and counts it when the kart has moved to the next
+ * or the previous checkpoint. Passing from checkpoint 9 to 0 completes a lap, and the player's first
+ * completed lap plays the lap sound.
+ */
+void func_000B9EE0(int kart)
 {
   struct __declspec(align(16)) Vec { float x, y, z, w; };
   struct __declspec(align(16)) Matrix { Vec row[3]; Vec pos; };
@@ -463,49 +469,49 @@ void func_000B9EE0(int param_1)
   extern float D_00314338[];
   extern float D_001D2BB4, D_001D31C8;
   extern WheelDigit *D_00314310[];
-  Vec local, rel, delta;
-  Matrix actor, wheel;
-  float frac;
-  int tens, ones, value, i;
+  Vec in_checkpoint, from_checkpoint, kart_from_track;
+  Matrix track_xf, kart_xf;
+  float fraction;
+  int lap, checkpoint, whole, i;
 
-  int object = find_object_by_name(&D_001D918C);
-  func_00110060(*(int *)(object + 0x2c), &actor);
-  func_00110060(*(int *)(*(int *)(D_00314414 + param_1 * 0x1f0) + 0x2c), &wheel);
-  func_0012E700(&delta, &wheel.pos, &actor.pos);
-  value = func_001313C0(D_00314338[param_1]);
-  ones = value % 10;
-  tens = (value - ones) / 10;
-  frac = D_00314338[param_1] - (float)value + D_001D2BB4;
-  if (frac > 0.99f) frac = 0.99f;
+  int track = find_object_by_name(&D_001D918C);
+  func_00110060(*(int *)(track + 0x2c), &track_xf);
+  func_00110060(*(int *)(*(int *)(D_00314414 + kart * 0x1f0) + 0x2c), &kart_xf);
+  func_0012E700(&kart_from_track, &kart_xf.pos, &track_xf.pos);
+  whole = func_001313C0(D_00314338[kart]);
+  checkpoint = whole % 10;
+  lap = (whole - checkpoint) / 10;
+  fraction = D_00314338[kart] - (float)whole + D_001D2BB4;
+  if (fraction > 0.99f) fraction = 0.99f;
   for (i = 0; i < 10; i++) {
-    func_0012E700(&rel, &delta, D_00314310[i]->center);
-    func_0012F810(&local, &rel, D_00314310[i]);
-    if (func_00131210(local.x) < D_00314310[i]->size[0] &&
-        func_00131210(local.y) < D_00314310[i]->size[1] &&
-        func_00131210(local.z) < D_00314310[i]->size[2]) {
-      if (i - ones == 1 || (i == 0 && ones == 9)) {
-        ones++;
-        frac = 0.0f;
-        if (ones == 10) {
-          ones = 0;
-          tens++;
-          if (param_1 == 0) func_00103990(func_00103210(&D_001D9168), 0);
+    func_0012E700(&from_checkpoint, &kart_from_track, D_00314310[i]->center);
+    func_0012F810(&in_checkpoint, &from_checkpoint, D_00314310[i]);
+    if (func_00131210(in_checkpoint.x) < D_00314310[i]->size[0] &&
+        func_00131210(in_checkpoint.y) < D_00314310[i]->size[1] &&
+        func_00131210(in_checkpoint.z) < D_00314310[i]->size[2]) {
+      if (i - checkpoint == 1 || (i == 0 && checkpoint == 9)) {
+        checkpoint++;
+        fraction = 0.0f;
+        if (checkpoint == 10) {
+          checkpoint = 0;
+          lap++;
+          if (kart == 0) func_00103990(func_00103210(&D_001D9168), 0);
         }
-      } else if (i - ones == -1 || (i == 9 && ones == 0)) {
-        ones--;
-        frac = 0.0f;
-        if (ones == -1) {
-          tens--;
-          ones = 9;
-          if (tens < 0) {
-            ones = 0;
-            tens = 0;
+      } else if (i - checkpoint == -1 || (i == 9 && checkpoint == 0)) {
+        checkpoint--;
+        fraction = 0.0f;
+        if (checkpoint == -1) {
+          lap--;
+          checkpoint = 9;
+          if (lap < 0) {
+            checkpoint = 0;
+            lap = 0;
           }
         }
       }
     }
   }
-  D_00314338[param_1] = (float)tens * D_001D31C8 + (float)ones + frac;
+  D_00314338[kart] = (float)lap * D_001D31C8 + (float)checkpoint + fraction;
 }
 
 extern "C" void * __cdecl memset(void *, int, unsigned int);
