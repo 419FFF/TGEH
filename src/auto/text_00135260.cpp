@@ -32,7 +32,7 @@ undefined4 func_00135270(int param_1)
 #pragma optimize("y", on)
 int *texture_load_desc(unsigned *desc)
 {
-  extern int D_00331DB4;
+  extern int g_texture_count;
   extern int g_texture_lock;
   int func_00127CA0(unsigned *);
   unsigned func_00127B10(TextureFormatHeader);
@@ -49,7 +49,7 @@ int *texture_load_desc(unsigned *desc)
   void *__stdcall func_0014E470(int *, int);
   bool convert = false;
   bool compressed = false;
-  ++D_00331DB4;
+  ++g_texture_count;
   int payload = func_00127CA0(desc);
   bool palette = (desc[0] >> 5) & 1;
   unsigned height, width;
@@ -209,7 +209,7 @@ int *texture_load_desc(unsigned *desc)
 
 int* func_001356B0(int a)
 {
-    extern int D_00331DB4;
+    extern int g_texture_count;
     extern int g_texture_lock;
     int* func_00126240(int, int);
     int __stdcall func_0010C49A(int, int, int, int);
@@ -221,9 +221,9 @@ int* func_001356B0(int a)
     int y;
     int x;
     int* p;
-    int id = D_00331DB4;
+    int id = g_texture_count;
     id++;
-    D_00331DB4 = id;
+    g_texture_count = id;
     p = func_00126240(a, 0x80);
     if (p[3] == 11) {
         if (id) _ReadWriteBarrier(); else _ReadWriteBarrier();
