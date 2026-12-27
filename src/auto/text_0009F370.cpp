@@ -188,6 +188,8 @@ void func_0009F990(void)
         _D_003115C0 = 0xaf;
 }
 
+// Draws the HUD counter: its label and bar are textured quads whose UV rectangles
+// depend on the counter value, drawn lower when the second display flag is set.
 void func_0009F9C0(void)
 {
   bool func_000B5650(int);
@@ -197,8 +199,8 @@ void func_0009F9C0(void)
   void func_0011E4A0(float, float, float, float, int, int, float *, float);
   extern int D_003115C0;
   float y;
-  float label[4];
-  float bar[4];
+  float label_uv[4];
+  float bar_uv[4];
   int state[21];
 
   if (func_000B5650(12))
@@ -218,30 +220,30 @@ void func_0009F9C0(void)
   state[19] = 2;
   func_00133F30(state);
   if (D_003115C0 < 0x2c) {
-    label[0] = 0.75f;
-    label[1] = 0.0f;
-    bar[0] = 1.0f;
-    bar[1] = 0.0f;
+    label_uv[0] = 0.75f;
+    label_uv[1] = 0.0f;
+    bar_uv[0] = 1.0f;
+    bar_uv[1] = 0.0f;
   } else if (D_003115C0 < 0x28) {
-    label[0] = 0.75f;
-    label[1] = 0.75f;
-    bar[0] = 1.0f;
-    bar[1] = 1.0f;
+    label_uv[0] = 0.75f;
+    label_uv[1] = 0.75f;
+    bar_uv[0] = 1.0f;
+    bar_uv[1] = 1.0f;
   } else {
-    label[0] = 0.0f;
-    label[1] = 0.75f;
-    bar[0] = 0.0f;
-    bar[1] = 1.0f;
+    label_uv[0] = 0.0f;
+    label_uv[1] = 0.75f;
+    bar_uv[0] = 0.0f;
+    bar_uv[1] = 1.0f;
   }
-  label[2] = 0.0f;
-  label[3] = 1.0f;
-  bar[2] = 0.0f;
-  bar[3] = 1.0f;
+  label_uv[2] = 0.0f;
+  label_uv[3] = 1.0f;
+  bar_uv[2] = 0.0f;
+  bar_uv[3] = 1.0f;
   y = 440.0f;
   if (func_000B5650(12))
     y = 400.0f;
-  func_0011E4A0(268.0f, y - 12.0f, 372.0f, y + 12.0f, 0, 0, label, 1.0f);
-  func_0011E4A0(270.0f, y - 10.0f, D_003115C0 * 0.571428597f + 270.0f, y + 10.0f, 0, 0, bar, 1.0f);
+  func_0011E4A0(268.0f, y - 12.0f, 372.0f, y + 12.0f, 0, 0, label_uv, 1.0f);
+  func_0011E4A0(270.0f, y - 10.0f, D_003115C0 * 0.571428597f + 270.0f, y + 10.0f, 0, 0, bar_uv, 1.0f);
 }
 
 /* 8 functions from 0x0009FB60 to 0x000A0778, found by Ghidra. */
