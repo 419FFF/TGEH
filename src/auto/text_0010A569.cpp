@@ -368,7 +368,11 @@ extern "C" char * __cdecl strcpy(char *, const char *);
 #pragma intrinsic(strlen, strcpy)
 /* Emits nothing: raises the register priority of what the test reads. */
 #define WEIGH(test) if (test) _ReadWriteBarrier(); else _ReadWriteBarrier();
-int __stdcall func_0010ADBC(void *dev, XSTR_0010A86C *sp, char *sub, int share, short *p4, int stamp)
+// Creates a file under the given root path and, for the parts that need it, writes
+// its contents and sets the file's timestamp; then links the device object to the
+// file as a symbolic link. The file is written from the registered buffer when one
+// exists, otherwise from the formatted text. Returns an NT status code.
+int __stdcall func_0010ADBC(void *device_object, XSTR_0010A86C *root_path, char *sub, int share, short *p4, int stamp)
 {
   extern char D_001DEF34[], D_001DEF28[], D_001DEF1C[], D_001DEE30[], D_001DEED4[], D_001DEEFC[], D_001DEE90[], D_001DEE44[], D_001DEE58[];
   unsigned int __stdcall func_0010C510(char *);
@@ -382,15 +386,15 @@ int __stdcall func_0010ADBC(void *dev, XSTR_0010A86C *sp, char *sub, int share, 
   char buf[0x104];
   oba.root = 0;
   oba.attr = 0x40;
-  oba.name = sp;
+  oba.name = root_path;
   status = __imp__NtCreateFile(&h, 0x100001, &oba, iosb, 0, 0x80, 3, 3, 0x4021);
   if (status >= 0) __imp__NtClose(h);
   else if (status == 0xc0000103) status = 0;
   if (status < 0) goto out;
-  strcpy(buf, sp->Buffer);
-  if (buf[sp->Length - 1] != '\\') buf[sp->Length] = '\\';
-  else sp->Length--;
-  strcpy(buf + 1 + sp->Length, sub);
+  strcpy(buf, root_path->Buffer);
+  if (buf[root_path->Length - 1] != '\\') buf[root_path->Length] = '\\';
+  else root_path->Length--;
+  strcpy(buf + 1 + root_path->Length, sub);
   __imp__RtlInitAnsiString(&as1, buf);
   oba.name = &as1;
   oba.root = 0;
@@ -441,7 +445,7 @@ int __stdcall func_0010ADBC(void *dev, XSTR_0010A86C *sp, char *sub, int share, 
     }
   }
   __imp__NtClose(h);
-  if (status >= 0) status = __imp__IoCreateSymbolicLink(dev, &as1);
+  if (status >= 0) status = __imp__IoCreateSymbolicLink(device_object, &as1);
 out:
   /* Emits nothing: both have their address taken, so they live in memory. */
   if (0) func_0013F32C(&status, &sub);
