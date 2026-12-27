@@ -142,7 +142,10 @@ int _func_00127A10(int, unsigned char *);
 Node_000EBB10 *_func_0011C430(int, char **, int);
 void _func_0011B990(Resource_000EBB10 *);
 int _func_00105380(int);
-void func_000EB340(void)
+/* Sets up the witch boss at level start: caches her two hand bones, drops each
+   spawn point in the level's list onto the ground with a downward ray test, and
+   resets the witch's state, her appear frame and the current-health value. */
+void _func_000EB340(void)
 {
   struct Vec {
     float x, y, z;
@@ -181,39 +184,39 @@ void func_000EB340(void)
   void object_activate(int);
   void func_0009D280(int);
   float *func_0009C7A0(int, void *, int);
-  __declspec(align(16)) Matrix matA;
-  __declspec(align(16)) Matrix matB;
+  __declspec(align(16)) Matrix witch_mat;
+  __declspec(align(16)) Matrix hand_mat;
   Hit hit;
-  __declspec(align(16)) char buf[0x970];
+  __declspec(align(16)) char ray_buf[0x970];
   unsigned int i;
 
-  int obj = find_object_by_name(&D_001DC750);
-  func_00110060(*(int *)(obj + 0x2c), &matA);
-  func_0012F120(&matB);
-  matB.pos = matA.pos;
-  func_001105E0(*(int *)(obj + 0x2c), &matB, 1);
-  D_003244CC = func_00115100(*(int *)(obj + 0x98), &D_001D31B8);
-  D_003244C8 = func_00115100(*(int *)(obj + 0x98), &D_001D3448);
+  int witch = find_object_by_name(&D_001DC750);
+  func_00110060(*(int *)(witch + 0x2c), &witch_mat);
+  func_0012F120(&hand_mat);
+  hand_mat.pos = witch_mat.pos;
+  func_001105E0(*(int *)(witch + 0x2c), &hand_mat, 1);
+  D_003244CC = func_00115100(*(int *)(witch + 0x98), &D_001D31B8);
+  D_003244C8 = func_00115100(*(int *)(witch + 0x98), &D_001D3448);
   D_00323F20 = 1;
-  func_00110060(*(int *)(obj + 0x2c), &matA);
-  func_000696A0(&matA.pos, 5000.0f, buf, obj);
+  func_00110060(*(int *)(witch + 0x2c), &witch_mat);
+  func_000696A0(&witch_mat.pos, 5000.0f, ray_buf, witch);
   for (i = 0; i != ((List *)D_0032417C)->count; i++) {
-    __declspec(align(16)) Vec from = ((List *)D_0032417C)->data[i].pos;
-    __declspec(align(16)) Vec to = ((List *)D_0032417C)->data[i].pos;
-    from.y += 100.0f;
-    to.y -= 5000.0f;
-    if (func_00069E60(&from, &to, buf, &hit, 0)) {
-      Pos &d = *(Pos *)&((List *)D_0032417C)->data[i].pos;
-      d.x = hit.pos[0]; d.y = hit.pos[1]; d.z = hit.pos[2];
+    __declspec(align(16)) Vec top = ((List *)D_0032417C)->data[i].pos;
+    __declspec(align(16)) Vec bottom = ((List *)D_0032417C)->data[i].pos;
+    top.y += 100.0f;
+    bottom.y -= 5000.0f;
+    if (func_00069E60(&top, &bottom, ray_buf, &hit, 0)) {
+      Pos &spot = *(Pos *)&((List *)D_0032417C)->data[i].pos;
+      spot.x = hit.pos[0]; spot.y = hit.pos[1]; spot.z = hit.pos[2];
     }
   }
-  func_00012040(obj, D_00324514);
+  func_00012040(witch, D_00324514);
   func_00012040(D_00324194, D_00324514);
   object_activate(D_00324194);
   func_0009D280(D_00307DF8);
   g_witch_state = 0;
-  *func_0009C7A0(obj, &D_001D2AF8, 0) = 1.0f;
-  func_00110060(*(int *)(obj + 0x2c), &D_003244D0);
+  *func_0009C7A0(witch, &D_001D2AF8, 0) = 1.0f;
+  func_00110060(*(int *)(witch + 0x2c), &D_003244D0);
   D_00324564 = D_00324504;
 }
 
