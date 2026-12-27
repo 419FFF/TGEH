@@ -288,7 +288,11 @@ bool __cdecl _func_000DC610(int *param_1, float *param_2)
   return r;
 }
 
-char func_000DC740(int param_1, int param_2, float *param_3, int param_4, float *param_5)
+/* Tests the object self against the other live objects in the table at
+   D_0031EC00 (skipping self and ignore_obj) with axis-aligned boxes. On a hit
+   it sets out_push to the push direction and returns 1; out_pos is set to
+   self's position moved back out of the other object. */
+char func_000DC740(int self, int self_matrix, float *out_push, int ignore_obj, float *out_pos)
 {
     struct Vec3 { float x, y, z; };
     struct Half { float y0, y1; };
@@ -297,62 +301,62 @@ char func_000DC740(int param_1, int param_2, float *param_3, int param_4, float 
     int func_001100A0(...), vec3_sub(...);
     char hit;
     float sumY, sumX, absY, absX;
-    Vec3 d;
+    Vec3 delta;
     int i;
     float hy0, hy1, hx0, hx1;
-    float *matrix;
-    V4a a0, a90;
-    Buf28 m;
-    int obj;
+    float *other_mtx;
+    V4a pt_self, pt_other;
+    Buf28 box;
+    int other;
 
-    m = *(Buf28 *)(param_1 + 0xa0);
+    box = *(Buf28 *)(self + 0xa0);
     hit = 0;
     for (i = 0; i != 5; i++) {
-        obj = *(int *)(D_0031EC00 + i * 0x310);
-        if (obj != param_1 && obj != param_4) {
-            a0.x = m.a[18];
-            a0.y = m.a[19];
-            a0.z = m.a[20];
-            a90.x = *(float *)(obj + 0xe8);
-            a90.y = *(float *)(obj + 0xec);
-            a90.z = *(float *)(obj + 0xf0);
-            func_001100A0(*(int *)(obj + 0x2c), &matrix);
-            a0.x += ((float *)param_2)[12];
-            a0.y += ((float *)param_2)[13];
-            a90.x += matrix[12];
-            a90.y += matrix[13];
-            *(volatile float *)&hy0 = m.a[22] * 0.95f;
-            hy1 = *(float *)(obj + 0xf8) * 0.95f;
-            hx0 = m.a[21] * 0.95f;
-            hx1 = *(float *)(obj + 0xf4) * 0.95f;
-            vec3_sub(&d, &a0, &a90);
+        other = *(int *)(D_0031EC00 + i * 0x310);
+        if (other != self && other != ignore_obj) {
+            pt_self.x = box.a[18];
+            pt_self.y = box.a[19];
+            pt_self.z = box.a[20];
+            pt_other.x = *(float *)(other + 0xe8);
+            pt_other.y = *(float *)(other + 0xec);
+            pt_other.z = *(float *)(other + 0xf0);
+            func_001100A0(*(int *)(other + 0x2c), &other_mtx);
+            pt_self.x += ((float *)self_matrix)[12];
+            pt_self.y += ((float *)self_matrix)[13];
+            pt_other.x += other_mtx[12];
+            pt_other.y += other_mtx[13];
+            *(volatile float *)&hy0 = box.a[22] * 0.95f;
+            hy1 = *(float *)(other + 0xf8) * 0.95f;
+            hx0 = box.a[21] * 0.95f;
+            hx1 = *(float *)(other + 0xf4) * 0.95f;
+            vec3_sub(&delta, &pt_self, &pt_other);
             sumY = hy0 + hy1;
-            d.z = 0.0f;
-            absY = (float)fabs(d.y);
+            delta.z = 0.0f;
+            absY = (float)fabs(delta.y);
             if (absY < sumY) {
-                absX = (float)fabs(d.x);
+                absX = (float)fabs(delta.x);
                 sumX = hx1 + hx0;
                 if (sumX > absX) {
-                    if (i != 3 || !(sumY - hx1 < d.y) || !(d.y < sumY) || !(sumY - d.y + hx0 < absX)) {
+                    if (i != 3 || !(sumY - hx1 < delta.y) || !(delta.y < sumY) || !(sumY - delta.y + hx0 < absX)) {
                         hit = 1;
-                        D_0031FCAC = *(int *)(obj + 0xc);
-                        param_3[0] = d.x;
-                        param_3[1] = d.y;
-                        param_3[2] = 0.0f;
-                        if (d.x == 0.0f && d.y == 0.0f)
-                            param_3[1] = 1.0f;
+                        D_0031FCAC = *(int *)(other + 0xc);
+                        out_push[0] = delta.x;
+                        out_push[1] = delta.y;
+                        out_push[2] = 0.0f;
+                        if (delta.x == 0.0f && delta.y == 0.0f)
+                            out_push[1] = 1.0f;
                     }
-                    param_5[0] = ((float *)param_2)[12];
-                    param_5[1] = ((float *)param_2)[13];
-                    param_5[2] = ((float *)param_2)[14];
-                    if (d.x > 0.0f)
-                        param_5[0] -= m.a[21];
+                    out_pos[0] = ((float *)self_matrix)[12];
+                    out_pos[1] = ((float *)self_matrix)[13];
+                    out_pos[2] = ((float *)self_matrix)[14];
+                    if (delta.x > 0.0f)
+                        out_pos[0] -= box.a[21];
                     else
-                        param_5[0] += m.a[21];
-                    if (d.y > 0.0f)
-                        param_5[1] -= m.a[22];
+                        out_pos[0] += box.a[21];
+                    if (delta.y > 0.0f)
+                        out_pos[1] -= box.a[22];
                     else
-                        param_5[1] += m.a[22];
+                        out_pos[1] += box.a[22];
                 }
             }
         }
