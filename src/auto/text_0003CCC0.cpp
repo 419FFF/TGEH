@@ -316,7 +316,10 @@ void _func_0003D4F0(char *obj, char *s)
   sound_play(*(int*)(s+0x32c),0);
 }
 
-void func_0003D6C0(int param_1, char *s)
+/* Moves one flying projectile for a frame: slows its speed and sets its
+   velocity, pushes its message through the collision test (func_0006D7A0),
+   and on the first hit marks it done and plays the impact sound and effect. */
+void _func_0003D6C0(int owner, char *proj)
 {
   extern float float_0_0, D_001E461C, D_001D2A1C, D_001D39B4, D_001D3B18, D_001D3E00, D_001D2B64;
   extern float D_002EE848, D_002EE850, g_game_time, float_1_0;
@@ -330,48 +333,48 @@ void func_0003D6C0(int param_1, char *s)
   int func_0009C7A0(...);
   void func_000A22B0(...);
   void func_00103990(...);
-  __declspec(align(16)) unsigned int buf[0x58];
-  int *p;
+  __declspec(align(16)) unsigned int msg[0x58];
+  int *pos;
   int snd;
-  if (*(char *)(s + 0x31c) == 0) {
-    if (*(float *)(s + 0x318) > float_0_0) {
-      *(float *)(s + 0x318) -= D_001D2A1C * D_001E461C;
-      if (*(float *)(s + 0x318) < float_0_0) {
-        *(float *)(s + 0x318) = 0.0f;
+  if (*(char *)(proj + 0x31c) == 0) {
+    if (*(float *)(proj + 0x318) > float_0_0) {
+      *(float *)(proj + 0x318) -= D_001D2A1C * D_001E461C;
+      if (*(float *)(proj + 0x318) < float_0_0) {
+        *(float *)(proj + 0x318) = 0.0f;
       }
-      *(float *)(s + 0x98) = *(float *)(s + 0x310) * *(float *)(s + 0x318);
-      *(float *)(s + 0xa0) = *(float *)(s + 0x314) * *(float *)(s + 0x318);
+      *(float *)(proj + 0x98) = *(float *)(proj + 0x310) * *(float *)(proj + 0x318);
+      *(float *)(proj + 0xa0) = *(float *)(proj + 0x314) * *(float *)(proj + 0x318);
     }
-    memset(buf, 0, sizeof(buf));
-    buf[0] = 0x15b;
-    *(float *)(s + 0x9c) -= 4000.0f * D_001E461C;
-    if (*(float *)(s + 0x9c) < D_001D3B18) {
-      *(float *)(s + 0x9c) = -3000.0f;
+    memset(msg, 0, sizeof(msg));
+    msg[0] = 0x15b;
+    *(float *)(proj + 0x9c) -= 4000.0f * D_001E461C;
+    if (*(float *)(proj + 0x9c) < D_001D3B18) {
+      *(float *)(proj + 0x9c) = -3000.0f;
     }
-    func_0012ED20(&buf[1], s + 0x98, *(int *)&D_001E461C);
-    ((float *)buf)[5] = D_001D3E00 * D_002EE848 + D_001D2B64;
-    buf[83] = (unsigned int)&D_002EDDE8;
-    buf[82] = (unsigned int)&func_0002E300;
-    ((float *)buf)[4] = 30.0f;
-    ((float *)buf)[6] = D_002EE850 * D_001D3E00 + D_001D2B64;
-    func_0006D7A0(param_1, s + 0x10, buf);
-    if (buf[16] & 0x10) *(char *)(s + 0x31c) = 1;
-    if (buf[16] & 0x200) *(char *)(s + 0x31c) = 1;
-    if (buf[16] & 0x480) *(char *)(s + 0x31c) = 1;
-    if (buf[16] & 2) *(char *)(s + 0x31c) = 1;
-    if (buf[16] & 0x100) *(char *)(s + 0x31c) = 1;
-    if (buf[16] & 0x20) *(char *)(s + 0x31c) = 1;
-    if (buf[16] & 0x40) *(char *)(s + 0x31c) = 1;
-    if (*(char *)(s + 0x31c) != 0) {
-      func_00110000(*(int *)(param_1 + 0x2c));
-      p = (int *)func_0009C7A0(param_1, &D_001D4008, 0);
-      func_000A22B0(param_1 + 100, 1, p[0], p[1], p[2], 0);
-      func_00102E80(*(int *)(s + 0x324));
-      func_00102E80(*(int *)(s + 0x328));
-      func_00102E80(*(int *)(s + 0x32c));
+    func_0012ED20(&msg[1], proj + 0x98, *(int *)&D_001E461C);
+    ((float *)msg)[5] = D_001D3E00 * D_002EE848 + D_001D2B64;
+    msg[83] = (unsigned int)&D_002EDDE8;
+    msg[82] = (unsigned int)&func_0002E300;
+    ((float *)msg)[4] = 30.0f;
+    ((float *)msg)[6] = D_002EE850 * D_001D3E00 + D_001D2B64;
+    func_0006D7A0(owner, proj + 0x10, msg);
+    if (msg[16] & 0x10) *(char *)(proj + 0x31c) = 1;
+    if (msg[16] & 0x200) *(char *)(proj + 0x31c) = 1;
+    if (msg[16] & 0x480) *(char *)(proj + 0x31c) = 1;
+    if (msg[16] & 2) *(char *)(proj + 0x31c) = 1;
+    if (msg[16] & 0x100) *(char *)(proj + 0x31c) = 1;
+    if (msg[16] & 0x20) *(char *)(proj + 0x31c) = 1;
+    if (msg[16] & 0x40) *(char *)(proj + 0x31c) = 1;
+    if (*(char *)(proj + 0x31c) != 0) {
+      func_00110000(*(int *)(owner + 0x2c));
+      pos = (int *)func_0009C7A0(owner, &D_001D4008, 0);
+      func_000A22B0(owner + 100, 1, pos[0], pos[1], pos[2], 0);
+      func_00102E80(*(int *)(proj + 0x324));
+      func_00102E80(*(int *)(proj + 0x328));
+      func_00102E80(*(int *)(proj + 0x32c));
       snd = func_00103210(&D_001D47FC);
       func_00103990(snd, 0);
-      *(float *)(s + 0x334) = float_1_0 + g_game_time;
+      *(float *)(proj + 0x334) = float_1_0 + g_game_time;
     }
   }
 }
