@@ -48,7 +48,10 @@ struct Input { char pad00[0x10]; Stick *sticks; };
 extern short D_001DAE50,D_001DAE48;
 extern char D_001DAE52,D_001DAE4A;
 
-void pulley_update(int param_1)
+// Moves the pulley-driven shoe each frame: applies the stick (or a fixed push
+// for mode 2, a swing-back for mode 3), spins the pulley by the shoe's speed,
+// clamps the shoe to its track, and updates the camera and attached nodes.
+void pulley_update(int mode)
 {
     extern int D_0031ACB0, D_0031ACB4, D_0031ADBC, D_00313AF8, D_0031AE80, D_0031AD00, D_0031ADF0;
     extern float D_0031ACAC, D_0031ADA0, D_0031ADA4;
@@ -76,24 +79,24 @@ void pulley_update(int param_1)
     void func_000D5250(int, float *);
     void func_000D31E0(float *, float);
 
-    __declspec(align(16)) float base[16];
+    __declspec(align(16)) float anchor_mtx[16];
     __declspec(align(16)) float matrices[2][16];
     float *const world = matrices[0], *const view = matrices[1];
     float offset[3];
 
-    D_0031ADBC = param_1;
-    func_00110060(D_0031ACB0, base);
+    D_0031ADBC = mode;
+    func_00110060(D_0031ACB0, anchor_mtx);
     float limits[4];
     float &minY = limits[0], &minX = limits[1], &maxX = limits[2], &maxY = limits[3];
-    minX = base[12] - 380.0f;
-    maxX = base[12] + 380.0f;
-    minY = base[13] + 160.0f;
-    maxY = base[13] + 610.0f;
-    float midY = base[13] + 200.0f;
+    minX = anchor_mtx[12] - 380.0f;
+    maxX = anchor_mtx[12] + 380.0f;
+    minY = anchor_mtx[13] + 160.0f;
+    maxY = anchor_mtx[13] + 610.0f;
+    float midY = anchor_mtx[13] + 200.0f;
     D_0031AD9C = D_00307D08->sticks[D_00313AF8].value > 0.0f && D_0031AD44 >= midY && D_0031ADB8 <= 4;
     func_00110330(D_0031AE80, D_0031AD9C);
 
-    switch (param_1) {
+    switch (mode) {
     case 0:
         D_0031ADA0 += D_00307D08->sticks[0].value * 4.5f;
         D_0031ADA4 += D_00307D08->sticks[1].value * 4.5f;
@@ -167,7 +170,7 @@ void pulley_update(int param_1)
     func_0012E5F0(&view[12], offset, &D_0031AF00);
     func_001105E0(D_0031AE80, view, 0);
     func_000D5250(D_0031AE80, D_0031AE90);
-    if (param_1 != 1)
+    if (mode != 1)
         func_000D31E0(view, midY);
     func_00110060(D_0031B7E8->root, world);
     func_0012E5F0(&world[12], &D_0031B820, offset);
