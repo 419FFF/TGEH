@@ -7,6 +7,9 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
 #pragma optimize("y", on)
+// Draws the overlay quads (outline and fill passes) for the current view, when
+// the view mode is one of the two overlay modes. Moves the view to the
+// player's camera, draws the quads, then restores the view.
 void _func_000AA9D0(void)
 {
   extern int D_00324AFC, D_0031312C, D_003130E8, D_002EEC00, g_player, D_00313B60, D_00313098, D_00329330;
