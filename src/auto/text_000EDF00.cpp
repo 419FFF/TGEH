@@ -562,6 +562,8 @@ void func_000EEFD0(void)
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
+/* Sets up the scene: finds the eight scene objects by name and activates them, creates the
+   camera and the two lights, and links their sub-objects. */
 void scene_init(void)
 {
   struct LightDesc {
@@ -623,6 +625,7 @@ void scene_init(void)
   D_003246C0[2] = 650.0f;
   D_003246D0 = object_create(&D_001D5814, D_00326110, 0xe0);
   func_00110480(D_003246D0, D_003246F0, 8);
+  /* Light 0: a point light at full white, with no range falloff. */
   memset(&light, 0, sizeof(light));
   light.type = 1;
   light.unk14 = 0;
@@ -634,6 +637,7 @@ void scene_init(void)
   light.b = 1.0f;
   light.unk10 = 0.0f;
   D_00324600[0] = light_create(&D_001D68E4, &light);
+  /* Light 1: a dim ambient light. */
   memset(&light, 0, sizeof(light));
   light.type = 0;
   light.unk18 = 1.0f;
@@ -657,6 +661,7 @@ void scene_init(void)
   D_003246A0 = func_00110300(*(int *)(D_00324638 + 0x2c), &D_001DCB40, 0);
   D_0032469C = func_00110300(*(int *)(D_00324638 + 0x2c), &D_001DCB30, 0);
   D_00324698 = func_00110300(*(int *)(D_00324638 + 0x2c), &D_001DCB20, 0);
+  /* Only the selected one of each group of three is enabled. */
   func_00110330(D_003246A8[0], D_003246FC == 0);
   func_00110330(D_003246A8[1], D_003246FC == 1);
   func_00110330(D_003246A8[2], D_003246FC == 2);
