@@ -55,6 +55,9 @@ void func_000A9280(void)
 }
 
 #pragma optimize("y", on)
+// Scene setup: looks up and stores the scene's animation and object handles in the
+// D_00312xxx block, sets the flags on the listed objects, and starts the objects
+// that the level's state asks for before the scene is loaded.
 void _func_000A92B0(void)
 {
   int func_000F91D0(const char *);
@@ -80,8 +83,8 @@ void _func_000A92B0(void)
   extern int D_00308158, D_00312DE8, D_00312DEC, D_00312DF0, D_00312DF4, D_00312DF8, D_00312DFC, D_00312E00, D_00312E04, D_00312DD0, D_00312DD4, D_00312DD8, D_00312E0C, D_00312E10, D_00312E14, D_00312E08, D_0031304C, D_00313050, D_00313054, D_00313058, D_00312E18, D_00313048, D_00312DE0, D_00312DE4;
   extern float float_0_0;
   static int D_00312E1C;
-  int iVar2;
-  int local_4;
+  int obj_id;
+  int obj_data;
   long double ld;
 
   func_000F7EF0(func_000F91D0(D_001D7CD4), func_000F91D0(D_001D7CDC));
@@ -115,9 +118,9 @@ void _func_000A92B0(void)
   if (func_0009CBE0(D_001D7BE0) != 0) {
     object_activate(find_object_by_name(D_001D7BE0));
   }
-  iVar2 = func_0009CBE0(D_001D7BD4);
-  if (iVar2 != 0) {
-    object_activate(iVar2);
+  obj_id = func_0009CBE0(D_001D7BD4);
+  if (obj_id != 0) {
+    object_activate(obj_id);
     ld = *func_0009C7A0(D_00308158, D_001D7AB8, 0);
     if (ld == float_0_0) {
       object_activate(find_object_by_name(D_001D697C));
@@ -130,8 +133,8 @@ void _func_000A92B0(void)
   D_00313050 = func_000F91D0(D_001D7BC4);
   D_00313054 = find_object_by_name(D_001D7BBC);
   D_00313058 = 1;
-  func_001100A0(*(int *)(find_object_by_name(D_001D7304) + 0x2c), &local_4);
-  func_0011A600(local_4);
+  func_001100A0(*(int *)(find_object_by_name(D_001D7304) + 0x2c), &obj_data);
+  func_0011A600(obj_data);
   D_00312E18 = find_object_by_name(D_001D7BAC);
   D_00313048 = func_0009CBF0(D_00308158, D_001D7B9C) + 4;
   func_00110330(*(int *)(D_00312E18 + 0x2c), 0);
