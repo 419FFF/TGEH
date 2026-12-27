@@ -228,7 +228,11 @@ int path_update_target(char *walker, float *pos, float radius)
 float func_00131760(void);
 float func_00131220(float);
 float func_00131210(float);
-int path_find_to_target(char *self, float *target)
+/* Finds the walkable grid cell nearest to target (x, z) within a radius that scales with the
+   grid's size, then stores that cell's centre at +0x5d4 / +0x5dc and builds a path from the
+   grid to it into the path at +0x118. Returns 0 when a path was found, 3 when the grid is
+   empty, and 2 when there's no cell or no path. */
+int path_find_to_target(char *grid, float *target)
 {
   int func_00106210(...);
   int func_00026F50(...);
@@ -242,21 +246,21 @@ int path_find_to_target(char *self, float *target)
   float point[2];
   float chosen[3];
 
-  if (!*self)
+  if (!*grid)
     return 3;
-  const float &scale = *(int *)(self + 0xc) * *(float *)(*(int *)(self + 8) + 0x74) * 0.5f;
+  const float &scale = *(int *)(grid + 0xc) * *(float *)(*(int *)(grid + 8) + 0x74) * 0.5f;
   const float &roll = func_00131760() + 1.0f;
   nearest = 3.4028235e+38f;
   *(volatile float *)&radius = roll * scale * 0.5f;
-  cells = *(char **)(*(int *)(self + 0x28) + 4);
+  cells = *(char **)(*(int *)(grid + 0x28) + 4);
   index = 0;
   *(volatile int *)&best = -1;
-  for (*(volatile int *)&row = 0; row != *(int *)(self + 0xc); row++) {
-    for (col = 0; col != *(int *)(self + 0xc); col++) {
+  for (*(volatile int *)&row = 0; row != *(int *)(grid + 0xc); row++) {
+    for (col = 0; col != *(int *)(grid + 0xc); col++) {
       if ((cells[2] & 0x50) == 0x50) {
         cell[0] = col;
         cell[1] = row;
-        func_00106210(self + 4, cell, point);
+        func_00106210(grid + 4, cell, point);
         double dz = point[1] - target[2];
         double dx = point[0] - target[0];
         float squared = (float)(dx * dx + dz * dz);
@@ -275,12 +279,12 @@ int path_find_to_target(char *self, float *target)
   }
   if (best == -1)
     return 2;
-  *(float *)(self + 0x5d4) = chosen[0];
-  *(float *)(self + 0x5dc) = chosen[2];
-  count = func_00026F50(*(int *)(self + 0x28), best, self + 0x118, 300);
+  *(float *)(grid + 0x5d4) = chosen[0];
+  *(float *)(grid + 0x5dc) = chosen[2];
+  count = func_00026F50(*(int *)(grid + 0x28), best, grid + 0x118, 300);
   if (count == 0)
     return 2;
-  *(int *)(self + 0x5c8) = func_00026EA0(*(int *)(self + 0x28), self + 0x118, count);
+  *(int *)(grid + 0x5c8) = func_00026EA0(*(int *)(grid + 0x28), grid + 0x118, count);
   return 0;
 }
 
