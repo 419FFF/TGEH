@@ -62,6 +62,9 @@ struct Racer {
 };
 
 #pragma optimize("y", on)
+/* Sets up the level's objects when it loads: looks up the named objects from the
+   level data, fills the four per-slot tables (positions, offsets, sound and
+   animation handles) and the fixed distance and timing values. */
 void func_000BBB90(void)
 {
   extern int D_00307D04;
