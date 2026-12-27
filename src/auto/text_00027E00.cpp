@@ -357,7 +357,10 @@ void _func_00028AE0(int param_1)
 }
 
 #pragma optimize("y", on)
-void func_00028B40(int param_1)
+// Recycles a type-'4' effect object for the owner at `owner`: when every object is in use,
+// the one whose timer runs out first is reset. The chosen object goes 10 seconds on
+// with its transform lifted 100 units above the owner.
+void func_00028B40(int owner)
 {
   struct Ent { char pad0[0x13]; char type; char pad14[0x18]; char *obj; char pad30[0xe0]; char *f110; int state; char pad118[0x20]; float time; char pad13c[4]; char f140[4]; };
   extern unsigned char _D_0031151C, D_0031151D;
@@ -370,44 +373,44 @@ void func_00028B40(int param_1)
   char *_func_000F8F40(void *);
   void _func_001105E0(void *, void *, int);
   void _func_000F8FA0(void *);
-  __declspec(align(16)) float m[16];
-  Ent *found, *e;
-  float best;
-  unsigned int i, n;
-  float limit;
+  __declspec(align(16)) float xform[16];
+  Ent *found, *ent;
+  float soonest;
+  unsigned int i, count;
+  float threshold;
 
-  limit = 1.0f - (float)(_D_0031151C - 1) / (D_0031151D - 1);
-  if (_func_00131760() >= limit)
+  threshold = 1.0f - (float)(_D_0031151C - 1) / (D_0031151D - 1);
+  if (_func_00131760() >= threshold)
     return;
-  n = D_003104B4;
-  best = g_game_time + 100.0f;
+  count = D_003104B4;
+  soonest = g_game_time + 100.0f;
   found = 0;
-  for (i = 0; i < n; i++) {
-    e = (Ent *)g_objects[i];
-    if (e && e->type == '4') {
-      if (e->state == 6)
+  for (i = 0; i < count; i++) {
+    ent = (Ent *)g_objects[i];
+    if (ent && ent->type == '4') {
+      if (ent->state == 6)
         break;
-      if (best > e->time && e->state == 0) {
-        found = e;
-        best = e->time;
+      if (soonest > ent->time && ent->state == 0) {
+        found = ent;
+        soonest = ent->time;
       }
     }
   }
-  if (i >= n) {
+  if (i >= count) {
     if (!found)
       return;
-    e = found;
-    _func_0005C5E0(e->f140);
-    e->state = 0;
+    ent = found;
+    _func_0005C5E0(ent->f140);
+    ent->state = 0;
   }
-  _func_0009D280(e);
-  e->state = 7;
-  e->time = g_game_time + 10.0f;
-  _func_00110060(*(char **)(param_1 + 0x2c), m);
-  m[13] += 100.0f;
-  e->f110 = _func_000F8F40(**(void ***)(*(char **)(param_1 + 0x2c) + 0x2c));
-  _func_001105E0(e->obj, m, 0);
-  _func_000F8FA0(e);
+  _func_0009D280(ent);
+  ent->state = 7;
+  ent->time = g_game_time + 10.0f;
+  _func_00110060(*(char **)(owner + 0x2c), xform);
+  xform[13] += 100.0f;
+  ent->f110 = _func_000F8F40(**(void ***)(*(char **)(owner + 0x2c) + 0x2c));
+  _func_001105E0(ent->obj, xform, 0);
+  _func_000F8FA0(ent);
 }
 #pragma optimize("", on)
 
