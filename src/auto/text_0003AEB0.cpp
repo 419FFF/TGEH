@@ -590,7 +590,11 @@ static void ladder_update_old(int a, char *p)
 
 void _func_0003B8D0(int a, undefined4 *p) { int object_get_property(...); int anim_play(...); int MatrixStore(...); int _func_0007BAC0(...); int find_object_by_name(...); int _func_0009D280(...); char _func_00104600(...); int _func_00101270(...); extern undefined D_001D45F0,D_001D45E0,D_001E3A60; int *q=(int*)object_get_property(a,&D_001D45F0,0); anim_play(a+100,2,q[0],q[1],q[2],0x3e4ccccd); p[0x36c/4]=0;p[0x310/4]=0;MatrixStore((char*)p+0x320,(char*)p+0x410);int x=p[0x450/4];p[0x360/4]=x;p[0x364/4]=p[0x454/4];p[0x368/4]=p[0x458/4];_func_0007BAC0(*(int*)(x+0x2c),x);_func_0009D280(find_object_by_name(&D_001D45E0));if(!_func_00104600())_func_00101270(0,&D_001E3A60,0);}
 
-void func_0003B990(int a, char *p)
+/* One step of a game object's state machine. `object` is the actor, `state` its
+   per-actor block: state->0x310 selects the phase. Phase 0 waits for the animation
+   to reach its end (then starts the next animation), phase 1 hands the actor to the
+   linked target and moves it there. */
+void func_0003B990(int object, char *state)
 {
   float func_000A2310(int);
   int func_000A2370(int);
@@ -616,51 +620,55 @@ void func_0003B990(int a, char *p)
   extern float D_001E461C;
   extern char D_001D45F0[], D_001D37C0[], D_001D460C[], D_001D45E0[];
 
-  switch (*(int *)(p + 0x310)) {
+  switch (*(int *)(state + 0x310)) {
   case 0:
-    *(float *)(p + 0x36c) += D_001E461C;
-    if (*(float *)(p + 0x36c) > 3.0f) {
-      float frame = func_000A2310(a + 0x64);
-      int *anim = func_0009C7A0(a, D_001D45F0, 0);
-      func_000A22B0(a + 0x64, 1, anim[0], anim[1], anim[2], 0);
-      func_000A2350(a + 0x64, frame);
-      *(int *)(p + 0x310) = 1;
+    /* Count the animation down; past 3 seconds, start the next one. */
+    *(float *)(state + 0x36c) += D_001E461C;
+    if (*(float *)(state + 0x36c) > 3.0f) {
+      float frame = func_000A2310(object + 0x64);
+      int *anim = func_0009C7A0(object, D_001D45F0, 0);
+      func_000A22B0(object + 0x64, 1, anim[0], anim[1], anim[2], 0);
+      func_000A2350(object + 0x64, frame);
+      *(int *)(state + 0x310) = 1;
     } else {
-      float t = func_000A2310(a + 0x64);
+      float t = func_000A2310(object + 0x64);
       if (t > 1605.0f && t < 1610.0f)
-        func_0007B3E0(a);
+        func_0007B3E0(object);
       return;
     }
   case 1:
-    if (!func_000A2370(a + 0x64)) {
-      char *s = (char *)find_object_by_name(*func_0009C7A0(*(int *)(p + 0x360), D_001D37C0, 0));
-      if (s[0x13] == 4) {
-        __declspec(align(16)) float m[16];
-        func_00110330(func_00110300(*(int *)(*(int *)(p + 0x360) + 0x2c), D_001D460C, 0x18), 0);
-        func_00110060(*(int *)(s + 0x2c), m);
-        m[13] = m[13] + 50.0f;
-        func_001105E0(*(int *)(s + 0x2c), m, 0);
-        func_00028AE0((int)s);
-        *(int *)p = 2;
-        *(int *)(p + 0x9c) = 0;
+    /* Wait for the animation to finish, then hand over. */
+    if (!func_000A2370(object + 0x64)) {
+      char *target = (char *)find_object_by_name(*func_0009C7A0(*(int *)(state + 0x360), D_001D37C0, 0));
+      if (target[0x13] == 4) {
+        /* Target is a physical object: move its matrix up by 50 and release it. */
+        __declspec(align(16)) float matrix[16];
+        func_00110330(func_00110300(*(int *)(*(int *)(state + 0x360) + 0x2c), D_001D460C, 0x18), 0);
+        func_00110060(*(int *)(target + 0x2c), matrix);
+        matrix[13] = matrix[13] + 50.0f;
+        func_001105E0(*(int *)(target + 0x2c), matrix, 0);
+        func_00028AE0((int)target);
+        *(int *)state = 2;
+        *(int *)(state + 0x9c) = 0;
       } else {
-        func_00110420(*(int *)(a + 0x2c), **(int **)(*(int *)(a + 0x2c) + 0x2c));
-        func_00110480(*(int *)(p + 0x368), *(int *)(a + 0x2c), 8);
-        MatrixStore(p + 0x10, p + 0x320);
-        func_001105E0(*(int *)(a + 0x2c), p + 0x10, 1);
-        func_00110000(*(int *)(a + 0x2c));
-        func_000F8FA0(a);
+        /* Otherwise attach the actor to the target and pull it towards the origin. */
+        func_00110420(*(int *)(object + 0x2c), **(int **)(*(int *)(object + 0x2c) + 0x2c));
+        func_00110480(*(int *)(state + 0x368), *(int *)(object + 0x2c), 8);
+        MatrixStore(state + 0x10, state + 0x320);
+        func_001105E0(*(int *)(object + 0x2c), state + 0x10, 1);
+        func_00110000(*(int *)(object + 0x2c));
+        func_000F8FA0(object);
         func_0005F310(0);
-        *(int *)p = 2;
-        *(int *)(p + 0x9c) = 0;
-        float pos[4];
-        pos[0] = 0.0f;
-        pos[1] = 0.0f;
-        pos[2] = 0.0f;
-        func_00100270(func_00110300(*(int *)(*(int *)(p + 0x360) + 0x2c), D_001D460C, 0x18), 0, pos, 1000.0f, 1);
+        *(int *)state = 2;
+        *(int *)(state + 0x9c) = 0;
+        float origin[4];
+        origin[0] = 0.0f;
+        origin[1] = 0.0f;
+        origin[2] = 0.0f;
+        func_00100270(func_00110300(*(int *)(*(int *)(state + 0x360) + 0x2c), D_001D460C, 0x18), 0, origin, 1000.0f, 1);
       }
       {
-        int obj = *(int *)(p + 0x360);
+        int obj = *(int *)(state + 0x360);
         func_0007BB70(*(int *)(obj + 0x2c), obj);
         object_activate(find_object_by_name(D_001D45E0));
       }
