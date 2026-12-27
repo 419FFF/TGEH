@@ -53,7 +53,11 @@ void _func_00054620(int p1, int p2)
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
-void func_000546E0(char *a, char *s)
+// Per-frame update of a camera-tracked actor's state machine (state s, actor a):
+// it swings toward the target's camera, waits for the line of sight to clear
+// and then follows its path, or runs its attack/return sequence. Afterwards it
+// rebuilds the actor's transform and draws its extra parts.
+void func_000546E0(char *actor, char *state)
 {
   int func_00110060(...);
   extern char *D_00307DF8;
@@ -92,144 +96,144 @@ void func_000546E0(char *a, char *s)
   float f;
 
   func_00110060(*(int *)(D_00307DF8 + 0x2c), cam);
-  flags = func_00047960(a, s + 0x6c, *(int *)(s + 0x90), *(int *)(s + 0x84), 0, 0);
-  switch (*(int *)(s + 0x98)) {
+  flags = func_00047960(actor, state + 0x6c, *(int *)(state + 0x90), *(int *)(state + 0x84), 0, 0);
+  switch (*(int *)(state + 0x98)) {
   case 0x57:
-    v = *(int **)(s + 4);
-    func_000A22B0(a + 100, 2, v[0], v[1], v[2], 0.2f);
-    *(int *)(s + 0x98) = 0x58;
-    *(int *)(s + 0x150) = 0;
-    *(float *)(s + 0x154) = func_00131760() * *(float *)(s + 0x78) + *(float *)(s + 0x7c);
-    *(int *)(*(char **)(s + 0x68) + 0x600) = 0;
+    v = *(int **)(state + 4);
+    func_000A22B0(actor + 100, 2, v[0], v[1], v[2], 0.2f);
+    *(int *)(state + 0x98) = 0x58;
+    *(int *)(state + 0x150) = 0;
+    *(float *)(state + 0x154) = func_00131760() * *(float *)(state + 0x78) + *(float *)(state + 0x7c);
+    *(int *)(*(char **)(state + 0x68) + 0x600) = 0;
     break;
   case 0x58:
     if (flags & 3) {
-      p = s + 0x138;
-      if (!func_00047260(a, *(int *)(*(char **)(s + 0x68) + 8), p, tmp)) {
-        func_00045D00(*(int *)(s + 0x68), p);
-        func_00045CC0(*(int *)(s + 0x68), p);
-        func_00045C20(*(int *)(s + 0x68), 1, 0);
-        if (func_0004F660(a, s, p, &cam[12]) == 0) {
-          *(int *)(s + 0x98) = 0x5a;
+      p = state + 0x138;
+      if (!func_00047260(actor, *(int *)(*(char **)(state + 0x68) + 8), p, tmp)) {
+        func_00045D00(*(int *)(state + 0x68), p);
+        func_00045CC0(*(int *)(state + 0x68), p);
+        func_00045C20(*(int *)(state + 0x68), 1, 0);
+        if (func_0004F660(actor, state, p, &cam[12]) == 0) {
+          *(int *)(state + 0x98) = 0x5a;
           break;
         }
       }
     }
-    f = D_001E461C + *(float *)(s + 0x150);
-    *(float *)(s + 0x150) = f;
-    if (f > *(float *)(s + 0x154)) {
-      if (func_0004F9B0(a, s, flags)) {
-        *(int *)(s + 0x98) = 0x59;
+    f = D_001E461C + *(float *)(state + 0x150);
+    *(float *)(state + 0x150) = f;
+    if (f > *(float *)(state + 0x154)) {
+      if (func_0004F9B0(actor, state, flags)) {
+        *(int *)(state + 0x98) = 0x59;
       } else {
-        *(int *)(s + 0x150) = 0;
+        *(int *)(state + 0x150) = 0;
       }
     }
     break;
   case 0x59:
-    if (func_000A2370(a + 100) == 0) {
-      *(int *)(s + 0x98) = 0x57;
+    if (func_000A2370(actor + 100) == 0) {
+      *(int *)(state + 0x98) = 0x57;
     }
     if (flags & 3) {
-      p = s + 0x138;
-      if (!func_00047260(a, *(int *)(*(char **)(s + 0x68) + 8), p, tmp)) {
-        func_00045D00(*(int *)(s + 0x68), p);
-        func_00045CC0(*(int *)(s + 0x68), p);
-        func_00045C20(*(int *)(s + 0x68), 1, 0);
-        if (func_0004F660(a, s, p, &cam[12]) == 0) {
-          *(int *)(s + 0x98) = 0x5a;
+      p = state + 0x138;
+      if (!func_00047260(actor, *(int *)(*(char **)(state + 0x68) + 8), p, tmp)) {
+        func_00045D00(*(int *)(state + 0x68), p);
+        func_00045CC0(*(int *)(state + 0x68), p);
+        func_00045C20(*(int *)(state + 0x68), 1, 0);
+        if (func_0004F660(actor, state, p, &cam[12]) == 0) {
+          *(int *)(state + 0x98) = 0x5a;
         }
       }
     }
     break;
   case 0x5a:
-    p = s + 0x138;
-    func_00045D00(*(int *)(s + 0x68), p);
-    func_00045CC0(*(int *)(s + 0x68), p);
-    func_00045C20(*(int *)(s + 0x68), 1, 0);
-    if (func_0004F660(a, s, p, &cam[12]) == 0) {
-      v = *(int **)(s + 0x50);
-      func_000A22B0(a + 100, 2, v[0], v[1], v[2], 0.2f);
-      *(int *)(s + 0x98) = 0x5b;
-      func_00046F90(*(int *)(s + 0x68), **(int **)(s + 0x54), *(int *)&D_001E461C, *(int *)(s + 0x88), 0x3f000000, 0);
+    p = state + 0x138;
+    func_00045D00(*(int *)(state + 0x68), p);
+    func_00045CC0(*(int *)(state + 0x68), p);
+    func_00045C20(*(int *)(state + 0x68), 1, 0);
+    if (func_0004F660(actor, state, p, &cam[12]) == 0) {
+      v = *(int **)(state + 0x50);
+      func_000A22B0(actor + 100, 2, v[0], v[1], v[2], 0.2f);
+      *(int *)(state + 0x98) = 0x5b;
+      func_00046F90(*(int *)(state + 0x68), **(int **)(state + 0x54), *(int *)&D_001E461C, *(int *)(state + 0x88), 0x3f000000, 0);
     } else {
-      *(int *)(s + 0x98) = 0x57;
+      *(int *)(state + 0x98) = 0x57;
     }
     break;
   case 0x5b:
-    switch (func_0004F910(a, s, *(int *)(s + 0x68))) {
+    switch (func_0004F910(actor, state, *(int *)(state + 0x68))) {
     case 1:
     case 2: {
-      p = s + 0x138;
-      func_00045D00(*(int *)(s + 0x68), p);
-      func_00045CC0(*(int *)(s + 0x68), p);
-      func_00045C20(*(int *)(s + 0x68), 1, 0);
-      int r = func_0004F660(a, s, p, &cam[12]);
+      p = state + 0x138;
+      func_00045D00(*(int *)(state + 0x68), p);
+      func_00045CC0(*(int *)(state + 0x68), p);
+      func_00045C20(*(int *)(state + 0x68), 1, 0);
+      int r = func_0004F660(actor, state, p, &cam[12]);
       if (r == 0) {
-        func_00046F90(*(int *)(s + 0x68), **(int **)(s + 0x54), *(int *)&D_001E461C, *(int *)(s + 0x88), 0x3f000000, r);
+        func_00046F90(*(int *)(state + 0x68), **(int **)(state + 0x54), *(int *)&D_001E461C, *(int *)(state + 0x88), 0x3f000000, r);
       } else {
-        *(int *)(s + 0x98) = 0x57;
+        *(int *)(state + 0x98) = 0x57;
       }
       break;
     }
     case 3:
-      *(int *)(s + 0x98) = 0x80;
-      *(float *)(s + 0x130) = func_00047510(*(int *)(*(char **)(s + 0x68) + 0x608), *(int *)(*(char **)(s + 0x68) + 0x610));
-      *(char *)(s + 0x12d) = 1;
+      *(int *)(state + 0x98) = 0x80;
+      *(float *)(state + 0x130) = func_00047510(*(int *)(*(char **)(state + 0x68) + 0x608), *(int *)(*(char **)(state + 0x68) + 0x610));
+      *(char *)(state + 0x12d) = 1;
       break;
     }
-    func_0004ECC0(a, s);
+    func_0004ECC0(actor, state);
     break;
   case 0x80:
-    f = func_00012070(*(int *)(s + 0x158), *(int *)(s + 0x130));
+    f = func_00012070(*(int *)(state + 0x158), *(int *)(state + 0x130));
     if (f > 0.16f) {
-      *(float *)(s + 0x158) += 0.16f;
+      *(float *)(state + 0x158) += 0.16f;
     } else if (f < -0.16f) {
-      *(float *)(s + 0x158) -= 0.16f;
+      *(float *)(state + 0x158) -= 0.16f;
     } else {
-      *(int *)(*(char **)(s + 0x68) + 0x600) = 0;
-      func_00131210(*(float *)(s + 0x158) - *(float *)(s + 0x130));
-      *(int *)(s + 0x158) = *(int *)(s + 0x130);
-      *(int *)(s + 0x98) = (*(char *)(s + 0x12d) ? 3 : 0) + 0x57;
+      *(int *)(*(char **)(state + 0x68) + 0x600) = 0;
+      func_00131210(*(float *)(state + 0x158) - *(float *)(state + 0x130));
+      *(int *)(state + 0x158) = *(int *)(state + 0x130);
+      *(int *)(state + 0x98) = (*(char *)(state + 0x12d) ? 3 : 0) + 0x57;
     }
     break;
   case 0x5c:
-    if (func_000A2370(a + 100) != 0) break;
-    v = *(int **)(s + 0x20);
+    if (func_000A2370(actor + 100) != 0) break;
+    v = *(int **)(state + 0x20);
     if (v != 0) {
-      func_000A22B0(a + 100, 1, v[0], v[1], v[2], 0.2f);
-      *(int *)(s + 0x98) = 0x5d;
+      func_000A22B0(actor + 100, 1, v[0], v[1], v[2], 0.2f);
+      *(int *)(state + 0x98) = 0x5d;
     } else {
-      v = *(int **)(s + 4);
-      func_000A22B0(a + 100, 1, v[0], v[1], v[2], 0.2f);
-      *(int *)(s + 0x98) = 0x5a;
-      *(char *)(a + 0x175) = 0;
+      v = *(int **)(state + 4);
+      func_000A22B0(actor + 100, 1, v[0], v[1], v[2], 0.2f);
+      *(int *)(state + 0x98) = 0x5a;
+      *(char *)(actor + 0x175) = 0;
     }
     break;
   case 0x5d:
-    if (func_000A2370(a + 100) != 0) break;
-    v = *(int **)(s + 4);
-    func_000A22B0(a + 100, 1, v[0], v[1], v[2], 0.2f);
-    *(int *)(s + 0x98) = 0x5a;
-    *(char *)(a + 0x175) = 0;
+    if (func_000A2370(actor + 100) != 0) break;
+    v = *(int **)(state + 4);
+    func_000A22B0(actor + 100, 1, v[0], v[1], v[2], 0.2f);
+    *(int *)(state + 0x98) = 0x5a;
+    *(char *)(actor + 0x175) = 0;
     break;
   case 0x81:
-    func_0004FE30(a, s);
+    func_0004FE30(actor, state);
     break;
   case 0x82:
-    func_0004FEC0(a, s);
+    func_0004FEC0(actor, state);
     break;
   case 0x83:
-    func_0004FF10(a, s);
+    func_0004FF10(actor, state);
     break;
   }
   func_0012F120(mat);
-  vec[0] = *(int *)(a + 0xe8);
-  vec[2] = *(int *)(a + 0xf0);
+  vec[0] = *(int *)(actor + 0xe8);
+  vec[2] = *(int *)(actor + 0xf0);
   vec[1] = 0;
-  func_000475E0(mat, vec, s + 0x138, *(int *)(s + 0x158), s + 0x144);
-  func_0004F0F0(a, mat, s);
-  func_001105E0(*(int *)(a + 0x2c), mat, 1);
-  if (*(char *)(a + 0x174)) {
-    func_0004F310(a, s);
+  func_000475E0(mat, vec, state + 0x138, *(int *)(state + 0x158), state + 0x144);
+  func_0004F0F0(actor, mat, state);
+  func_001105E0(*(int *)(actor + 0x2c), mat, 1);
+  if (*(char *)(actor + 0x174)) {
+    func_0004F310(actor, state);
   }
 }
