@@ -226,8 +226,8 @@ static __declspec(noinline) unsigned char func_00110820(TriVec *normal, float d,
 
 void func_001108F0(int a0, int a1, int a2, int a3, int a4, int a5) {
     extern int D_001E7CE0;
-    int func_00121FC0(...);
-    func_00121FC0(a0, a1, a2, a3, a4, a5, (int)&D_001E7CE0);
+    int collide_segment_tree(...);
+    collide_segment_tree(a0, a1, a2, a3, a4, a5, (int)&D_001E7CE0);
 }
 
 void func_00110920(void) {

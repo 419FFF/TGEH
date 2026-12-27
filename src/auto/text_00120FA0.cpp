@@ -440,7 +440,7 @@ unsigned char func_00121E60(short*out,float*a,float*b,float scale){extern float 
 
 void func_00121F20(short *p,int list){extern int D_0032B710[],D_0032F750;unsigned int n,count,j,k;D_0032B710[0]=list;n=0;count=1;for(j=0;j<count;j++){short *d=(short*)D_0032B710[j];for(k=0;k<0x1a;k+=2){if(p[k]>d[k])break;if(p[k+1]>d[k+1]){k++;break;}}if(k==0x1a){if(*(char*)((char*)d+0x34))D_0032B710[n++]=(int)d;else{D_0032B710[count++]=*(int*)((char*)d+0x38);D_0032B710[count++]=*(int*)((char*)d+0x38)+0x40;}}}D_0032F750=n;}
 
-unsigned char _func_00121FC0(int param_1, int param_2, int param_3, float *param_4, int param_5, int param_6, int param_7)
+unsigned char collide_segment_tree(int param_1, int param_2, int param_3, float *param_4, int param_5, int param_6, int param_7)
 {
     struct Vec {
         float x, y, z;
