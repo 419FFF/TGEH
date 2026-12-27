@@ -154,7 +154,9 @@ next:
   return best < radius * radius;
 }
 
-char func_0002D170(int param_1, int param_2)
+/* Casts a ray from the entity's position along its heading against the level. If it hits a
+   floor-type surface, aligns the rig's basis to that surface and places the rig on it. */
+char func_0002D170(int ent, int rig)
 {
   struct Vec { float x, y, z; };
   struct Vec4 { float x, y, z, w; };
@@ -174,52 +176,52 @@ char func_0002D170(int param_1, int param_2)
   extern char D_002EDDE8;
   extern int D_00307D08, D_00313B34, D_00313AD0, D_00313B60;
   extern S_0002D170_hit D_002EDDA8;
-  Vec dir, v, tmp;
-  Vec4 a, b;
+  Vec dir, normal, offset;
+  Vec4 ray_start, ray_end;
   Hit hit;
   __declspec(align(16)) float mat[16];
 
-  *(int *)&a.x = *(int *)(param_1 + 0xe8);
-  *(int *)&a.y = *(int *)(param_1 + 0xec);
-  *(int *)&a.z = *(int *)(param_1 + 0xf0);
-  func_0012F7A0(&a, (void *)(param_2 + 0x10));
-  b.z = *(float *)(param_1 + 0xfc) * 2.0f;
-  b.x = 0.0f;
-  b.y = 0.0f;
-  func_0012F610(&b, (void *)(param_2 + 0x10));
-  func_0012E590(&b, &a);
-  if (func_00069E60(&a, &b, &D_002EDDE8, &hit, 0)) {
+  *(int *)&ray_start.x = *(int *)(ent + 0xe8);
+  *(int *)&ray_start.y = *(int *)(ent + 0xec);
+  *(int *)&ray_start.z = *(int *)(ent + 0xf0);
+  func_0012F7A0(&ray_start, (void *)(rig + 0x10));
+  ray_end.z = *(float *)(ent + 0xfc) * 2.0f;
+  ray_end.x = 0.0f;
+  ray_end.y = 0.0f;
+  func_0012F610(&ray_end, (void *)(rig + 0x10));
+  func_0012E590(&ray_end, &ray_start);
+  if (func_00069E60(&ray_start, &ray_end, &D_002EDDE8, &hit, 0)) {
     dir.x = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313B34 * 0x18);
     dir.z = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AD0 * 0x18);
     dir.y = 0.0f;
     if (dir.x != 0.0f || dir.z != 0.0f) {
       func_00110060(D_00313B60, mat);
       func_0012F610(&dir, mat);
-      func_0012F6D0(&dir, (void *)(param_2 + 0x10));
+      func_0012F6D0(&dir, (void *)(rig + 0x10));
       dir.y = 0.0f;
       func_0012EA60(&dir.x);
       if (dir.z > 0.0f) {
         D_002EDDA8 = *(S_0002D170_hit *)hit.tri;
         if (*(int *)&hit.tri[3][3] == 0x10 && (func_0009F820() & 0x100)) {
-          float *mtx = (float *)(param_2 + 0x410);
+          float *mtx = (float *)(rig + 0x410);
           func_0012F120(mtx);
-          *(float *)(param_2 + 0x420) = 0.0f;
-          *(float *)(param_2 + 0x424) = 1.0f;
-          *(float *)(param_2 + 0x428) = 0.0f;
-          func_000459C0(hit.tri, &v.x);
-          v.y = 0.0f;
-          func_0012EA60(&v.x);
-          func_0012ED20((void *)(param_2 + 0x430), &v, -1.0f);
-          vec3_cross(mtx, (float *)(param_2 + 0x420), (float *)(param_2 + 0x430));
+          *(float *)(rig + 0x420) = 0.0f;
+          *(float *)(rig + 0x424) = 1.0f;
+          *(float *)(rig + 0x428) = 0.0f;
+          func_000459C0(hit.tri, &normal.x);
+          normal.y = 0.0f;
+          func_0012EA60(&normal.x);
+          func_0012ED20((void *)(rig + 0x430), &normal, -1.0f);
+          vec3_cross(mtx, (float *)(rig + 0x420), (float *)(rig + 0x430));
           func_0012EA60(mtx);
-          float *pos = (float *)(param_2 + 0x440);
+          float *pos = (float *)(rig + 0x440);
           pos[0] = hit.point.x;
           *(volatile float *)&pos[1] = hit.point.y;
           *(int *)&pos[2] = *(int *)&hit.point.z;
-          pos[1] = *(float *)(param_2 + 0x44);
-          func_0012F5B0(&tmp, (void *)(param_2 + 0xd4), mtx);
-          pos[0] -= tmp.x;
-          pos[2] -= tmp.z;
+          pos[1] = *(float *)(rig + 0x44);
+          func_0012F5B0(&offset, (void *)(rig + 0xd4), mtx);
+          pos[0] -= offset.x;
+          pos[2] -= offset.z;
           return 1;
         }
       }
