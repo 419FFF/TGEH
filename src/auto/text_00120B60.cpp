@@ -63,7 +63,11 @@ void func_00120BA0(void)
   return;
 }
 
-void *func_00120BF0(int name)
+// Loads resource file number file_id: opens its data file (if it isn't there,
+// releases the resource entry and returns 0), reads the 0x2582 bytes into a new
+// 0x2598-byte block and converts its 240 records of 20 big-endian shorts to
+// little-endian in place. Returns the block.
+void *func_00120BF0(int file_id)
 {
     extern char D_001DF658, D_001DF650;
     int func_0013E469(...);
@@ -78,26 +82,26 @@ void *func_00120BF0(int name)
     int file_close(...);
     char path[256];
     char *obj;
-    int a, h, f;
+    int res, res_hdr, fh;
     unsigned char *p;
     int i;
-    func_0013E469(path, &D_001DF658, name);
-    a = func_0011BF40(path, 0);
-    h = func_0011BDD0(a, 0);
-    func_0013E469(path, &D_001DF650, name);
-    f = file_open(path, 0);
-    if (f == 0) {
-        (*(short *)(a + 0x2a))--;
-        func_0011B990(a);
+    func_0013E469(path, &D_001DF658, file_id);
+    res = func_0011BF40(path, 0);
+    res_hdr = func_0011BDD0(res, 0);
+    func_0013E469(path, &D_001DF650, file_id);
+    fh = file_open(path, 0);
+    if (fh == 0) {
+        (*(short *)(res + 0x2a))--;
+        func_0011B990(res);
         return 0;
     }
     obj = func_00116A90(0x2598, 1, 1);
-    *(int *)(obj + 0x2590) = a;
-    *(int *)(obj + 0x2594) = h;
-    *(short *)(obj + 0x258a) = func_00135260(h);
-    *(short *)(obj + 0x258c) = func_00135270(h);
-    file_read(f, obj, 0x2582);
-    file_close(f);
+    *(int *)(obj + 0x2590) = res;
+    *(int *)(obj + 0x2594) = res_hdr;
+    *(short *)(obj + 0x258a) = func_00135260(res_hdr);
+    *(short *)(obj + 0x258c) = func_00135270(res_hdr);
+    file_read(fh, obj, 0x2582);
+    file_close(fh);
     p = (unsigned char *)(obj + 2);
     for (i = 0; i < 0xf0; i++) {
         unsigned short *q = (unsigned short *)p;
