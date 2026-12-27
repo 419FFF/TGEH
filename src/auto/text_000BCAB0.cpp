@@ -212,108 +212,111 @@ void func_000BCBB0(void)
 }
 
 #pragma optimize("y", on)
+// Starts the goat-herding stage: sets up the three goats and the troll (each
+// with its object, model, state and animations), places the goats that are
+// not yet saved, then sets the camera targets and starts the stage.
 void goat_game_init(void)
 {
-    static GoatGame D_00314BB0;
-    int saved;
-    __declspec(align(16)) float m[16];
-    __declspec(align(16)) float start[16];
+    static GoatGame goat_game;
+    int saved_count;
+    __declspec(align(16)) float node_mtx[16];
+    __declspec(align(16)) float start_mtx[16];
 
     func_0005CCC0(0x10);
     **(int **)(g_player + 0x110) = 2;
     func_00102E80(sound_find(g_player, D_001D44F8));
-    func_00110060(((GoatObject *)func_0009C590(D_001D95D0))->node, start);
+    func_00110060(((GoatObject *)func_0009C590(D_001D95D0))->node, start_mtx);
     func_000BC9D0(0.0f);
 
-    D_00314BB0.goats[0].object = (GoatObject *)func_0009C590(D_001D95C4);
-    D_00314BB0.goats[0].model = func_0009CBF0(D_00308158, D_001D95BC);
-    D_00314BB0.goats[0].state = 0;
-    D_00314BB0.goats[0].timer = 0.0f;
-    D_00314BB0.goats[0].speed = D_001E47F0;
-    D_00314BB0.goats[0].unk10 = 0.0f;
-    D_00314BB0.goats[1].object = (GoatObject *)func_0009C590(D_001D95B0);
-    D_00314BB0.goats[1].model = func_0009CBF0(D_00308158, D_001D95A8);
-    D_00314BB0.goats[1].state = 0;
-    D_00314BB0.goats[1].timer = 0.0f;
-    D_00314BB0.goats[1].speed = D_001E47F4;
-    D_00314BB0.goats[1].unk10 = 0.0f;
-    D_00314BB0.goats[2].object = (GoatObject *)func_0009C590(D_001D959C);
-    D_00314BB0.goats[2].model = func_0009CBF0(D_00308158, D_001D9594);
-    D_00314BB0.goats[2].state = 0;
-    D_00314BB0.goats[2].timer = 0.0f;
-    D_00314BB0.goats[2].speed = D_001E47F8;
-    D_00314BB0.goats[2].unk10 = 0.0f;
-    D_00314BB0.troll.object = (GoatObject *)func_0009C590(D_001D958C);
-    D_00314BB0.troll.state = 0;
-    D_00314BB0.troll.timer = 0.0f;
-    D_00314BB0.unkC8 = 0;
+    goat_game.goats[0].object = (GoatObject *)func_0009C590(D_001D95C4);
+    goat_game.goats[0].model = func_0009CBF0(D_00308158, D_001D95BC);
+    goat_game.goats[0].state = 0;
+    goat_game.goats[0].timer = 0.0f;
+    goat_game.goats[0].speed = D_001E47F0;
+    goat_game.goats[0].unk10 = 0.0f;
+    goat_game.goats[1].object = (GoatObject *)func_0009C590(D_001D95B0);
+    goat_game.goats[1].model = func_0009CBF0(D_00308158, D_001D95A8);
+    goat_game.goats[1].state = 0;
+    goat_game.goats[1].timer = 0.0f;
+    goat_game.goats[1].speed = D_001E47F4;
+    goat_game.goats[1].unk10 = 0.0f;
+    goat_game.goats[2].object = (GoatObject *)func_0009C590(D_001D959C);
+    goat_game.goats[2].model = func_0009CBF0(D_00308158, D_001D9594);
+    goat_game.goats[2].state = 0;
+    goat_game.goats[2].timer = 0.0f;
+    goat_game.goats[2].speed = D_001E47F8;
+    goat_game.goats[2].unk10 = 0.0f;
+    goat_game.troll.object = (GoatObject *)func_0009C590(D_001D958C);
+    goat_game.troll.state = 0;
+    goat_game.troll.timer = 0.0f;
+    goat_game.unkC8 = 0;
 
-    saved = (int)*object_get_property(D_00308158, D_001D9578, 0);
-    if (saved < 1)
-        place_goat_object(D_00314BB0.goats[0].object, D_001D9568);
-    if (saved < 2)
-        place_goat_object(D_00314BB0.goats[1].object, D_001D9558);
-    if (saved < 3)
-        place_goat_object(D_00314BB0.goats[2].object, D_001D9548);
+    saved_count = (int)*object_get_property(D_00308158, D_001D9578, 0);
+    if (saved_count < 1)
+        place_goat_object(goat_game.goats[0].object, D_001D9568);
+    if (saved_count < 2)
+        place_goat_object(goat_game.goats[1].object, D_001D9558);
+    if (saved_count < 3)
+        place_goat_object(goat_game.goats[2].object, D_001D9548);
 
     func_00131990(D_001D9534);
-    D_00314BB0.goats[0].animGrabbed = func_000A1BB0((int *)D_00314BB0.goats[0].object, D_001D9464);
-    D_00314BB0.goats[0].animIdle = func_000A1BB0((int *)D_00314BB0.goats[0].object, D_001D9480);
-    D_00314BB0.goats[0].animPawing = func_000A1BB0((int *)D_00314BB0.goats[0].object, D_001D952C);
-    D_00314BB0.goats[0].animRun = func_000A1BB0((int *)D_00314BB0.goats[0].object, D_001D9528);
-    D_00314BB0.goats[0].animStand = func_000A1BB0((int *)D_00314BB0.goats[0].object, D_001D4F0C);
-    D_00314BB0.goats[0].animTakenAway = func_000A1BB0((int *)D_00314BB0.goats[0].object, D_001D951C);
+    goat_game.goats[0].animGrabbed = func_000A1BB0((int *)goat_game.goats[0].object, D_001D9464);
+    goat_game.goats[0].animIdle = func_000A1BB0((int *)goat_game.goats[0].object, D_001D9480);
+    goat_game.goats[0].animPawing = func_000A1BB0((int *)goat_game.goats[0].object, D_001D952C);
+    goat_game.goats[0].animRun = func_000A1BB0((int *)goat_game.goats[0].object, D_001D9528);
+    goat_game.goats[0].animStand = func_000A1BB0((int *)goat_game.goats[0].object, D_001D4F0C);
+    goat_game.goats[0].animTakenAway = func_000A1BB0((int *)goat_game.goats[0].object, D_001D951C);
     func_00131990(D_001D29C7);
     func_00131990(D_001D9508);
-    D_00314BB0.goats[1].animGrabbed = func_000A1BB0((int *)D_00314BB0.goats[1].object, D_001D9464);
-    D_00314BB0.goats[1].animIdle = func_000A1BB0((int *)D_00314BB0.goats[1].object, D_001D9480);
-    D_00314BB0.goats[1].animPawing = func_000A1BB0((int *)D_00314BB0.goats[1].object, D_001D952C);
-    D_00314BB0.goats[1].animRun = func_000A1BB0((int *)D_00314BB0.goats[1].object, D_001D9528);
-    D_00314BB0.goats[1].animStand = func_000A1BB0((int *)D_00314BB0.goats[1].object, D_001D4F0C);
-    D_00314BB0.goats[1].animTakenAway = func_000A1BB0((int *)D_00314BB0.goats[1].object, D_001D951C);
+    goat_game.goats[1].animGrabbed = func_000A1BB0((int *)goat_game.goats[1].object, D_001D9464);
+    goat_game.goats[1].animIdle = func_000A1BB0((int *)goat_game.goats[1].object, D_001D9480);
+    goat_game.goats[1].animPawing = func_000A1BB0((int *)goat_game.goats[1].object, D_001D952C);
+    goat_game.goats[1].animRun = func_000A1BB0((int *)goat_game.goats[1].object, D_001D9528);
+    goat_game.goats[1].animStand = func_000A1BB0((int *)goat_game.goats[1].object, D_001D4F0C);
+    goat_game.goats[1].animTakenAway = func_000A1BB0((int *)goat_game.goats[1].object, D_001D951C);
     func_00131990(D_001D29C7);
     func_00131990(D_001D94F4);
-    D_00314BB0.goats[2].animGrabbed = func_000A1BB0((int *)D_00314BB0.goats[2].object, D_001D9464);
-    D_00314BB0.goats[2].animIdle = func_000A1BB0((int *)D_00314BB0.goats[2].object, D_001D9480);
-    D_00314BB0.goats[2].animPawing = func_000A1BB0((int *)D_00314BB0.goats[2].object, D_001D952C);
-    D_00314BB0.goats[2].animRun = func_000A1BB0((int *)D_00314BB0.goats[2].object, D_001D9528);
-    D_00314BB0.goats[2].animStand = func_000A1BB0((int *)D_00314BB0.goats[2].object, D_001D4F0C);
-    D_00314BB0.goats[2].animTakenAway = func_000A1BB0((int *)D_00314BB0.goats[2].object, D_001D951C);
+    goat_game.goats[2].animGrabbed = func_000A1BB0((int *)goat_game.goats[2].object, D_001D9464);
+    goat_game.goats[2].animIdle = func_000A1BB0((int *)goat_game.goats[2].object, D_001D9480);
+    goat_game.goats[2].animPawing = func_000A1BB0((int *)goat_game.goats[2].object, D_001D952C);
+    goat_game.goats[2].animRun = func_000A1BB0((int *)goat_game.goats[2].object, D_001D9528);
+    goat_game.goats[2].animStand = func_000A1BB0((int *)goat_game.goats[2].object, D_001D4F0C);
+    goat_game.goats[2].animTakenAway = func_000A1BB0((int *)goat_game.goats[2].object, D_001D951C);
     func_00131990(D_001D29C7);
     func_00131990(D_001D94E4);
-    D_00314BB0.troll.animAppear = func_000A1BB0((int *)D_00314BB0.troll.object, D_001D9444);
-    D_00314BB0.troll.animAttack = func_000A1BB0((int *)D_00314BB0.troll.object, D_001D943C);
-    D_00314BB0.troll.animGetHit = func_000A1BB0((int *)D_00314BB0.troll.object, D_001D9428);
-    D_00314BB0.troll.animIdle = func_000A1BB0((int *)D_00314BB0.troll.object, D_001D9480);
-    D_00314BB0.troll.animRetreat = func_000A1BB0((int *)D_00314BB0.troll.object, D_001D9420);
-    D_00314BB0.troll.animGrabGoat = func_000A1BB0((int *)D_00314BB0.troll.object, D_001D9414);
-    D_00314BB0.troll.animRetreatWithGoat = func_000A1BB0((int *)D_00314BB0.troll.object, D_001D94D4);
-    D_00314BB0.troll.animStand = func_000A1BB0((int *)D_00314BB0.troll.object, D_001D4F0C);
+    goat_game.troll.animAppear = func_000A1BB0((int *)goat_game.troll.object, D_001D9444);
+    goat_game.troll.animAttack = func_000A1BB0((int *)goat_game.troll.object, D_001D943C);
+    goat_game.troll.animGetHit = func_000A1BB0((int *)goat_game.troll.object, D_001D9428);
+    goat_game.troll.animIdle = func_000A1BB0((int *)goat_game.troll.object, D_001D9480);
+    goat_game.troll.animRetreat = func_000A1BB0((int *)goat_game.troll.object, D_001D9420);
+    goat_game.troll.animGrabGoat = func_000A1BB0((int *)goat_game.troll.object, D_001D9414);
+    goat_game.troll.animRetreatWithGoat = func_000A1BB0((int *)goat_game.troll.object, D_001D94D4);
+    goat_game.troll.animStand = func_000A1BB0((int *)goat_game.troll.object, D_001D4F0C);
     func_00131990(D_001D29C7);
 
-    D_00314BB0.state = 0;
+    goat_game.state = 0;
     func_001007B0(*(int *)(g_player + 0x2c));
-    if (saved == 3) {
+    if (saved_count == 3) {
         func_000B6600(0xb);
         return;
     }
-    D_00314BB0.timer = 0.0f;
-    D_00314BB0.savedCount = saved;
-    func_00110060(((GoatObject *)func_0009C590(D_001D94BC))->node, m);
-    goat_vec3_set(&D_00314BB0.cameraFocus, m[12], m[13], m[14]);
-    func_00110060(((GoatObject *)func_0009C590(D_001D95D0))->node, m);
-    goat_vec3_set(&D_00314BB0.cameraStart, m[12], m[13], m[14]);
-    func_00110060(((GoatObject *)func_0009C590(D_001D94A4))->node, m);
-    goat_vec3_set(&D_00314BB0.daddyPos, m[12], m[13], m[14]);
-    D_00314BB0.unkF0[0] = 1100.0f;
-    D_00314BB0.unkF0[1] = 2000.0f;
-    D_00314BB0.unkF0[2] = 2000.0f;
-    D_00314BB0.unk108[0] = 70.0f;
-    D_00314BB0.unk108[1] = 1.0f;
-    D_00314BB0.unk108[2] = 60.0f;
-    D_00314BB0.unkFC[0] = 280.0f;
-    D_00314BB0.unkFC[1] = 280.0f;
-    D_00314BB0.unkFC[2] = 280.0f;
+    goat_game.timer = 0.0f;
+    goat_game.savedCount = saved_count;
+    func_00110060(((GoatObject *)func_0009C590(D_001D94BC))->node, node_mtx);
+    goat_vec3_set(&goat_game.cameraFocus, node_mtx[12], node_mtx[13], node_mtx[14]);
+    func_00110060(((GoatObject *)func_0009C590(D_001D95D0))->node, node_mtx);
+    goat_vec3_set(&goat_game.cameraStart, node_mtx[12], node_mtx[13], node_mtx[14]);
+    func_00110060(((GoatObject *)func_0009C590(D_001D94A4))->node, node_mtx);
+    goat_vec3_set(&goat_game.daddyPos, node_mtx[12], node_mtx[13], node_mtx[14]);
+    goat_game.unkF0[0] = 1100.0f;
+    goat_game.unkF0[1] = 2000.0f;
+    goat_game.unkF0[2] = 2000.0f;
+    goat_game.unk108[0] = 70.0f;
+    goat_game.unk108[1] = 1.0f;
+    goat_game.unk108[2] = 60.0f;
+    goat_game.unkFC[0] = 280.0f;
+    goat_game.unkFC[1] = 280.0f;
+    goat_game.unkFC[2] = 280.0f;
     func_000B54A0(1);
     func_000B54B0(0);
 }
