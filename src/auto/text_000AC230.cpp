@@ -244,7 +244,7 @@ void func_000AC9C0()
     extern DoorObject *door_objects[4];
     extern int *D_003138B8[4], *D_003138D0[4];
     extern char door_sfx_played[4];
-    extern DoorActor *D_00313884[], *D_00307DF8;
+    extern DoorActor *door_hit_actors[], *D_00307DF8;
     extern int D_00313908, D_003138E0;
     int func_00110330(int, int);
     int func_00103990(int, int);
@@ -305,7 +305,7 @@ void func_000AC9C0()
                         int j;
                         bool isNew = true;
                         for (j = 0; j != D_003138E0; j++) {
-                            if (D_00313884[j] == actor) isNew = false;
+                            if (door_hit_actors[j] == actor) isNew = false;
                         }
                         if (isNew && (actor->type == 0x19 || actor == D_00307DF8)) {
                             DoorMatrix world, rel, inv;
@@ -328,7 +328,7 @@ void func_000AC9C0()
                                 func_001100A0(actor->node, &node);
                                 func_0012F7A0(&impact, node);
                                 copy_vec(actor->hit.pos, &impact.x);
-                                D_00313884[D_003138E0++] = actor;
+                                door_hit_actors[D_003138E0++] = actor;
                             }
                         }
                     }
