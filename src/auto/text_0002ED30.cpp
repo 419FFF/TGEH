@@ -277,7 +277,7 @@ int func_0002F450(int entity, char *state)
   float func_0012EA60(float *);
   void func_0012F120(float *);
   void func_0012FE20(float *, int, float, int);
-  void func_00011CB0(float *, const float *);
+  void MatrixStore(float *, const float *);
   union Speed { int i; float f; };
   float amount;
   float angle;
@@ -407,7 +407,7 @@ int func_0002F450(int entity, char *state)
     yaw_mtx[13] = *(float *)(state + 0x44);
     yaw_mtx[14] = *(float *)(state + 0x48);
     if (angle != 0.0f)
-      func_00011CB0((float *)(state + 0x10), yaw_mtx);
+      MatrixStore((float *)(state + 0x10), yaw_mtx);
   }
   return mode;
 }
@@ -528,7 +528,7 @@ void func_0002FAB0(char *obj)
   int func_0009C1F0(...);
   int func_0006EC00(...);
   int func_00110060(...);
-  int func_00011CB0(...);
+  int MatrixStore(...);
   float Cos(float);
   char name[64];
   char *data;
@@ -607,7 +607,7 @@ void func_0002FAB0(char *obj)
   func_0009C1F0(*(int *)(obj + 0x2c), 0);
   func_0006EC00(0x40000000);
   func_00110060(*(int *)(obj + 0x2c), data + 0x10);
-  func_00011CB0(data + 0x50, data + 0x10);
+  MatrixStore(data + 0x50, data + 0x10);
 }
 
 #pragma optimize("y", on)

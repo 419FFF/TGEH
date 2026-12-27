@@ -61,7 +61,7 @@ void _func_0003AD10(int param_1, int param_2)
   struct Vec3 { int x, y, z; void Set(int a, int b, int c) { x = a; y = b; z = c; } };
   struct Mtx { float r[12]; Vec3 pos; float w; };
   struct Mover { char pad0[0x360]; Vec3 vel; char alpha; char pad1[3]; Vec3 start; };
-  int func_00011CB0(...);
+  int MatrixStore(...);
   int *object_get_property(...);
   extern char D_001D3D50, D_001D4578;
   int func_00115170(...);
@@ -71,8 +71,8 @@ void _func_0003AD10(int param_1, int param_2)
   int *anims;
   Mover *mover = (Mover *)param_2;
   __declspec(align(16)) struct { Mtx start, end; } m;
-  func_00011CB0(param_2 + 0x10, param_2 + 0x410);
-  func_00011CB0(param_2 + 0x320, param_2 + 0x410);
+  MatrixStore(param_2 + 0x10, param_2 + 0x410);
+  MatrixStore(param_2 + 0x320, param_2 + 0x410);
   if (*(char *)(param_2 + 0x1a6) != 0) {
     *(char *)(param_2 + 0x1a6) = 0;
     *(char *)(param_2 + 0x37c) = 1;

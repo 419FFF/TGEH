@@ -26,7 +26,7 @@ void stargate_update(void)
   float Sin(float);
   float Cos(float);
   int func_001031A0(int, float);
-  void func_00011CB0(float *, float *);
+  void MatrixStore(float *, float *);
   int func_0012F7A0(float *, float *);
   int func_00068DA0(float *, float *, float *);
   void func_001105E0(int, float *, int);
@@ -118,7 +118,7 @@ void stargate_update(void)
     sin_angle = Cos(angle);
     func_001031A0(D_0031FEE4, sin_angle);
     height = ((float)D_0031FE88 - (float)D_0031FE84) * blend + (float)D_0031FE84;
-    func_00011CB0(view_mat, D_0031FE40);
+    MatrixStore(view_mat, D_0031FE40);
     pos[0] = D_0031FE80[0];
     pos[1] = D_0031FE80[1];
     pos[2] = D_0031FE80[2];
@@ -302,7 +302,7 @@ bool _func_000E1EA0(int value)
 
 extern unsigned char *path_map;
 void func_00130620(void *, void *, void *, int);
-void func_00011CB0(void *, void *);
+void MatrixStore(void *, void *);
 void func_001105E0(int, void *, int);
 void func_000E1F20(char *p)
 {
@@ -328,7 +328,7 @@ void func_000E1F20(char *p)
     }
     v.y = *(int *)(p + 0x44);
     func_00130620(p + 0xa0, p + 0x40, &v, 0);
-    func_00011CB0(buf, p + 0xa0);
+    MatrixStore(buf, p + 0xa0);
     func_001105E0(*(int *)(p + 0x94), buf, 0);
 }
 

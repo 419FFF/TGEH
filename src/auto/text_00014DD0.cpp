@@ -30,7 +30,7 @@ void func_00014DD0(char *obj)
   float func_0012E940(void *);
   float func_00131220(float);
   int func_001313C0(float);
-  void func_00011CB0(void *, void *);
+  void MatrixStore(void *, void *);
   void func_0012F120(void *);
   void func_0012FE20(void *, float, float, float);
   void func_0012F250(void *, void *, void *);
@@ -86,7 +86,7 @@ void func_00014DD0(char *obj)
     s->timer -= D_001E461C;
     if (s->timer <= 0.0f) {
       int n = func_001313C0(func_0012E940(&step) / *(float *)(obj + 0xf8) * 0.95f) + 1;
-      func_00011CB0(&m3, &m);
+      MatrixStore(&m3, &m);
       func_0012ED20(&dstep, &step, 1.0f / (float)n);
       for (int i = 0; i < n; i++) {
         func_0012E590(m3.m[3], &dstep);
@@ -191,7 +191,7 @@ void func_00014DD0(char *obj)
     s->timer -= D_001E461C;
     if (s->timer <= 0.0f) {
       int n = func_001313C0(func_0012E940(&step) / *(float *)(obj + 0xfc) * 0.95f) + 1;
-      func_00011CB0(&m4, &m);
+      MatrixStore(&m4, &m);
       func_0012ED20(&dstep, &step, 1.0f / (float)n);
       for (int i = 0; i < n; i++) {
         func_0012E590(m4.m[3], &dstep);

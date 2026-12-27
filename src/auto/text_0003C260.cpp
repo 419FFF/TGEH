@@ -11,7 +11,7 @@ struct IV3BD10 { int x, y, z; };
 
 bool func_0003C260(int param_1, int param_2, int param_3)
 {
-  int func_00011CB0(...), func_0012F7A0(...), func_0012ECA0(...), func_00110060(...);
+  int MatrixStore(...), func_0012F7A0(...), func_0012ECA0(...), func_00110060(...);
   char func_0011AFD0(...);
   extern int D_002EE7C0, D_002EE7C4, D_002EE7C8;
   extern int D_002EE754;
@@ -23,7 +23,7 @@ bool func_0003C260(int param_1, int param_2, int param_3)
   __declspec(align(16)) char m2[64];
   int i;
   int *e;
-  func_00011CB0(m, param_2 + 0x10);
+  MatrixStore(m, param_2 + 0x10);
   v[0] = D_002EE7C0;
   v[1] = D_002EE7C4;
   v[2] = D_002EE7C8;

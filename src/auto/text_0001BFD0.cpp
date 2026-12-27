@@ -120,7 +120,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   int heap_realloc(int, int, int, int);
   int func_00115AB0(int, int);
   void func_0010FBA0(int, int);
-  void func_00011CB0(float *, float *);
+  void MatrixStore(float *, float *);
   void func_0012F310(float *, float *);
   void func_0012F250(float *, float *, float *);
   char obb_overlap_test(float *, float *, float *);
@@ -340,7 +340,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       size[0] = 30.0f;
       size[1] = 40.0f;
       size[2] = 60.0f;
-      func_00011CB0(m, world);
+      MatrixStore(m, world);
       center[0] = 0.0f;
       center[1] = 0.0f;
       center[2] = 60.0f;
@@ -419,7 +419,7 @@ void _func_0001BFD0(char *o)
   int heap_realloc(int, int, int, int);
   int func_00115AB0(int, int);
   void func_0010FBA0(int, int);
-  void func_00011CB0(float *, float *);
+  void MatrixStore(float *, float *);
   void func_0012F310(float *, float *);
   void func_0012F250(float *, float *, float *);
   char obb_overlap_test(float *, float *, float *);
@@ -639,7 +639,7 @@ void _func_0001BFD0(char *o)
       size[0] = 30.0f;
       size[1] = 40.0f;
       size[2] = 60.0f;
-      func_00011CB0(m, world);
+      MatrixStore(m, world);
       center[0] = 0.0f;
       center[1] = 0.0f;
       center[2] = 60.0f;
@@ -800,7 +800,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   int heap_realloc(int, int, int, int);
   int func_00115AB0(int, int);
   void func_0010FBA0(int, int);
-  void func_00011CB0(float *, float *);
+  void MatrixStore(float *, float *);
   void func_0012F310(float *, float *);
   void func_0012F250(float *, float *, float *);
   char obb_overlap_test(float *, float *, float *);
@@ -1027,7 +1027,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       size[0] = 30.0f;
       size[1] = 40.0f;
       size[2] = 60.0f;
-      func_00011CB0(m, world);
+      MatrixStore(m, world);
       center[0] = 0.0f;
       center[1] = 0.0f;
       center[2] = 60.0f;

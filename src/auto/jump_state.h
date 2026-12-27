@@ -103,7 +103,7 @@
     void func_00110060(int, JumpMatrix *);
     bool func_0002D170(JumpObject *, JumpState *);
     int func_0009CBF0(int, char *);
-    void func_00011CB0(void *, JumpMatrix *);
+    void MatrixStore(void *, JumpMatrix *);
 
     Jump *jump = &self->jump;
     float t;
@@ -527,7 +527,7 @@
 #ifdef KNOWN_COPY
         jump_known_copy((int *)&self->arg, (int *)&query.rope);
 #else
-        func_00011CB0(&self->arg, &query.rope);
+        MatrixStore(&self->arg, &query.rope);
 #endif
         D_00307D0C = grab;
         D_003080F8 = query.grabNode;

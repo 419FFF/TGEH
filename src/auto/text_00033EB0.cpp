@@ -52,7 +52,7 @@ int func_00033EB0(char *entity, char *state)
     void func_0012F120(float *);
     void func_0012FE20(float *, float, float, float);
     void func_001105E0(int, const float *, int);
-    void func_00011CB0(char *, const float *);
+    void MatrixStore(char *, const float *);
     void func_0012FCF0(float *, float);
     float vec3_length(const float *);
     void vec3_scale(float *, const float *, float);
@@ -106,7 +106,7 @@ int func_00033EB0(char *entity, char *state)
         func_00110060(*(int *)(entity + 0x2c), objMatrix);
         func_0012FCF0(objMatrix, (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6] * 0.1f);
         func_001105E0(*(int *)(entity + 0x2c), objMatrix, 0);
-        func_00011CB0(state + 0x10, objMatrix);
+        MatrixStore(state + 0x10, objMatrix);
         vec3_rotate(velocity, objMatrix);
         *(float *)(state + 0xb0) = velocity[0];
         *(float *)(state + 0xb8) = velocity[2];
@@ -168,7 +168,7 @@ int func_00033EB0(char *entity, char *state)
     newMatrix[14] = objMatrix[14];
     if (stickAngle != 0.0f) {
         func_001105E0(*(int *)(entity + 0x2c), newMatrix, 0);
-        func_00011CB0(state + 0x10, newMatrix);
+        MatrixStore(state + 0x10, newMatrix);
     }
     return moveMode;
 }
@@ -345,7 +345,7 @@ static __declspec(noinline) void func_00034A60(Entity34730 *entity, char *query,
   float func_00131240(float);
   void func_0012FCF0(float *, float);
   void func_001105E0(int, const float *, int);
-  void func_00011CB0(char *, const float *);
+  void MatrixStore(char *, const float *);
   float forward[4];
   float normal[4];
   __declspec(align(16)) float matrix[16];
@@ -373,7 +373,7 @@ static __declspec(noinline) void func_00034A60(Entity34730 *entity, char *query,
       func_0012FCF0(matrix, 0.05f);
   }
   func_001105E0(entity->h2c, matrix, 0);
-  func_00011CB0(state + 0x10, matrix);
+  MatrixStore(state + 0x10, matrix);
 }
 
 /* Not a function of the game: the call func_00034E50 (text_00034E50.cpp) makes. Both were in one original

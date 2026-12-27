@@ -16,7 +16,7 @@ void vec3_rotate(float *, float *);
 float func_000A2310(char *);
 unsigned int *object_get_property(char *, void *, int);
 void anim_play(char *, int, unsigned int, unsigned int, unsigned int, float);
-void func_00011CB0(void *, float *);
+void MatrixStore(void *, float *);
 void func_0012F5B0(float *, float *, float *);
 void vec3_add_to(float *, float *);
 void func_0006D7A0(char *, float *, int *);
@@ -82,10 +82,10 @@ void func_00035770(char *a, char *p)
         q = object_get_property(a, &D_001D42A4, 0);
         anim_play(a + 0x64, 1, q[0], q[1], q[2], 0.0f);
         *(int *)(p + 0x31c) = 1;
-        func_00011CB0(M2, (float *)(p + 0x10));
+        MatrixStore(M2, (float *)(p + 0x10));
         func_0012F5B0(D, (float *)(p + 0x110), (float *)(p + 0x10));
         vec3_add_to(D, C);
-        func_00011CB0(M, M2);
+        MatrixStore(M, M2);
         memset(S, 0, sizeof(S));
         S[0x50] = 0;
         S[0] = 0x38;
@@ -109,7 +109,7 @@ void func_00035770(char *a, char *p)
         E[1] = *(float *)(a + 0xec);
         E[2] = *(float *)(a + 0xf0);
         func_0012F7A0(E, (float *)(p + 0x10));
-        func_00011CB0(&D_002EE940, (float *)(p + 0x10));
+        MatrixStore(&D_002EE940, (float *)(p + 0x10));
         D_002EE970 = E[0];
         D_002EE974 = E[1];
         D_002EE978 = E[2];
@@ -120,7 +120,7 @@ void func_00035770(char *a, char *p)
         E[1] = *(float *)(a + 0xec);
         E[2] = *(float *)(a + 0xf0);
         func_0012F7A0(E, M2);
-        func_00011CB0(&D_002EE9A0, M2);
+        MatrixStore(&D_002EE9A0, M2);
         D_002EE9D0 = E[0];
         D_002EE9D4 = E[1];
         D_002EE9D8 = E[2];
@@ -211,7 +211,7 @@ void func_00035770(char *a, char *p)
         if (INPUT_35770->axes[D_00313B2C].value == 0.0f && INPUT_35770->axes[D_00313B3C].value == 0.0f)
             M[13] -= D_001E461C * 50.0f;
         func_001105E0(*(int *)(a + 0x2c), M, 1);
-        func_00011CB0((float *)(p + 0x10), M);
+        MatrixStore((float *)(p + 0x10), M);
         *(float *)(p + 0x318) += D_001E461C;
         t = func_000A2310(a + 0x64);
         if (t > (*(unsigned int **)(p + 0x350))[1])
@@ -287,7 +287,7 @@ void func_00035770(char *a, char *p)
         vec3_rotate(X, M2);
         func_00068DA0(M2, X, 0);
         func_001105E0(*(int *)(a + 0x2c), M2, 1);
-        func_00011CB0((float *)(p + 0x10), M2);
+        MatrixStore((float *)(p + 0x10), M2);
         if (!anim_is_playing(a + 0x64))
             *(int *)p = 0x21;
         break;

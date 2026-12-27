@@ -35,7 +35,7 @@ void func_001155F0(int param_1, int param_2, undefined4 param_3)
   int func_00116A90(...);
   int func_0012F120(...);
   extern int D_00329238;
-  int func_00011CB0(...);
+  int MatrixStore(...);
   int iVar2;
   unsigned int i;
   int off;
@@ -66,7 +66,7 @@ void func_001155F0(int param_1, int param_2, undefined4 param_3)
   if (*(int *)(p + 4) != D_00329238)
     *(unsigned int *)(p + 8) ^= 1;
   *(int *)(p + 4) = D_00329238;
-  func_00011CB0(p + *(int *)(p + 8) * 0x40 + 0x10, param_3);
+  MatrixStore(p + *(int *)(p + 8) * 0x40 + 0x10, param_3);
   *p = 0;
 }
 

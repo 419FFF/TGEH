@@ -414,11 +414,11 @@ static __forceinline void BodyMtxCopy(float *dst, const float *src) {
 }
 
 // Saves each body part's current matrix as its previous one (for motion blur or
-// interpolation): first four pairs of globals go through func_00011CB0, then the
+// interpolation): first four pairs of globals go through MatrixStore, then the
 // head, hands and feet of the three characters, then every limb segment.
 void body_save_prev_matrices(void)
 {
-  int func_00011CB0(...);
+  int MatrixStore(...);
   extern char D_0031B8B0;
   extern char D_0031B870;
   extern char D_0031BAB0;
@@ -431,10 +431,10 @@ void body_save_prev_matrices(void)
   extern BodyEnds D_0031D470;
   signed char i, j;
 
-  func_00011CB0(&D_0031B8B0, &D_0031B870);
-  func_00011CB0(&D_0031BAB0, &D_0031BA70);
-  func_00011CB0(&D_0031BB40, &D_0031BB00);
-  func_00011CB0(&D_0031BBD0, &D_0031BB90);
+  MatrixStore(&D_0031B8B0, &D_0031B870);
+  MatrixStore(&D_0031BAB0, &D_0031BA70);
+  MatrixStore(&D_0031BB40, &D_0031BB00);
+  MatrixStore(&D_0031BBD0, &D_0031BB90);
   for (i = 0; i < 3; i++) {
     BodyMtxCopy(D_0031D470.head[i].previous, D_0031D470.head[i].current);
     BodyMtxCopy(D_0031D470.hands[i].previous, D_0031D470.hands[i].current);
@@ -450,7 +450,7 @@ void body_save_prev_matrices(void)
 
 void func_000D6390(void)
 {
-  int func_00011CB0(...);
+  int MatrixStore(...);
   extern undefined D_0031B870;
   extern undefined D_0031B8B0;
   int func_000D51E0(...);
@@ -469,7 +469,7 @@ void func_000D6390(void)
   int iVar4;
   int j;
   
-  func_00011CB0(&D_0031B870,&D_0031B8B0);
+  MatrixStore(&D_0031B870,&D_0031B8B0);
   func_000D51E0(&D_0031B870,D_0031B864);
   func_000D5290(&D_0031BA60);
   func_000D5290(&D_0031BAF0);
@@ -520,13 +520,13 @@ void func_000D6490(int a,int b,int c) {
 }
 
 void func_000D64F0(void) {
- int func_0012F120(...); int func_00011CB0(...); int func_0012E760(...); int func_0012F7A0(...); int func_00011E30(...); int func_001105E0(...);
+ int func_0012F120(...); int MatrixStore(...); int func_0012E760(...); int func_0012F7A0(...); int func_00011E30(...); int func_001105E0(...);
  extern int D_0031BAB0;
  extern int D_0031B9D4;
  extern int D_00313B60;
  __declspec(align(16)) float m[16]; __declspec(align(16)) float q[16]; float r[3]; float v[4];
  func_0012F120(m);
- func_00011CB0(q,&D_0031BAB0);
+ MatrixStore(q,&D_0031BAB0);
  func_0012E760(v);
  v[1]=-10.0f;
  func_0012F7A0(v,q);

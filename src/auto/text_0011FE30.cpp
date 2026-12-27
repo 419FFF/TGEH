@@ -60,20 +60,20 @@ void func_0011FEA0(int param_1)
   return;
 }
 
-void func_0011FED0(int p,int q){extern int D_00329238,D_00329234,D_00329330;extern float float_1_0;extern int D_00329340;int func_0010FC60(int),func_00011CB0(int,int),func_0012FA20(int,int,float,int,float),MatrixMultiplyInPlace(int,int);if(*(unsigned char*)(p+0x20)&2)func_0010FC60(p);if(*(int*)(p+0xd4)!=D_00329238)func_00011CB0(q,p+((unsigned char)*(char*)(p+0x23)+1)*64);else {int a=(unsigned char)*(char*)(p+0x23);float x=float_1_0-*(float*)&D_00329234;func_0012FA20(q,p+(2-a)*64,x,p+(a+1)*64,*(float*)&D_00329234);}if((unsigned)D_00329330>0)MatrixMultiplyInPlace(q,(int)&D_00329340);}
+void func_0011FED0(int p,int q){extern int D_00329238,D_00329234,D_00329330;extern float float_1_0;extern int D_00329340;int func_0010FC60(int),MatrixStore(int,int),func_0012FA20(int,int,float,int,float),MatrixMultiplyInPlace(int,int);if(*(unsigned char*)(p+0x20)&2)func_0010FC60(p);if(*(int*)(p+0xd4)!=D_00329238)MatrixStore(q,p+((unsigned char)*(char*)(p+0x23)+1)*64);else {int a=(unsigned char)*(char*)(p+0x23);float x=float_1_0-*(float*)&D_00329234;func_0012FA20(q,p+(2-a)*64,x,p+(a+1)*64,*(float*)&D_00329234);}if((unsigned)D_00329330>0)MatrixMultiplyInPlace(q,(int)&D_00329340);}
 
 void func_0011FF70(int a, int b)
 {
     extern int D_003292E0, D_00329330, D_003292F0;
     extern Ent *D_00329338;
-    void func_00011CB0(void *, int);
+    void MatrixStore(void *, int);
     void func_0012F730(float *, int, int);
     void func_0012F890(float *, int);
     float v[4];
     unsigned t;
     Ent *e;
     D_00329338[D_003292E0].obj = a;
-    func_00011CB0(D_00329338[D_003292E0].m, b);
+    MatrixStore(D_00329338[D_003292E0].m, b);
     func_0012F730(v, a, b);
     func_0012F890(v, (int)&D_003292F0);
     D_00329338[D_003292E0].unk50 = D_00329330;

@@ -19,7 +19,7 @@ void func_0007D780(int obj, int param_2, char draw)
   int func_0011BDD0(int, int);
   void func_00133F30(int *);
   void func_00110060(int, float *);
-  void func_00011CB0(float *, int);
+  void MatrixStore(float *, int);
   void func_001364D0(float *);
   void func_00131270(float, float *, float *);
   void func_001378E0(int, int);
@@ -65,7 +65,7 @@ void func_0007D780(int obj, int param_2, char draw)
   render_state[19] = 2;
   func_00133F30(render_state);
   func_00110060(D_00313B60, view_mtx);
-  func_00011CB0(world_mtx, param_2);
+  MatrixStore(world_mtx, param_2);
   world_mtx[0] = view_mtx[0]; world_mtx[1] = view_mtx[1]; world_mtx[2] = view_mtx[2];
   world_mtx[4] = view_mtx[4]; world_mtx[5] = view_mtx[5]; world_mtx[6] = view_mtx[6];
   world_mtx[8] = view_mtx[8]; world_mtx[9] = view_mtx[9]; world_mtx[10] = view_mtx[10];

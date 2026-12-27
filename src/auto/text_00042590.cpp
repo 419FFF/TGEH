@@ -4,7 +4,7 @@
 
 float *func_0009CC90(int, void *);
 void func_00110060(int, void *);
-void func_00011CB0(void *, void *);
+void MatrixStore(void *, void *);
 void func_000696A0(void *, float, void *, int);
 char func_0008F2E0(void);
 void func_0008F200(int, void *);
@@ -105,7 +105,7 @@ void _func_00042590(int a)
     s[0x2d] = 0;
     s[0x2e] = 0;
     func_00110060(*(int *)(a + 0x2c), s + 4);
-    func_00011CB0(s + 0x14, s + 4);
+    MatrixStore(s + 0x14, s + 4);
     if (s[0x77] != (int)0xbf800000) {
         ((float *)s)[0x77] = D_001E461C + ((float *)s)[0x77];
         if (((float *)s)[0x77] > D_001D27EC)
@@ -472,7 +472,7 @@ void _func_00042590(int a)
     s[0x4a] = 0;
     s[0x4b] = 0;
     s[0x4c] = 0;
-    func_00011CB0(&D_002EDC70, s + 4);
+    MatrixStore(&D_002EDC70, s + 4);
     D_002EDCB0 = *(int *)(a + 0xf4);
     D_002EDCB4 = *(int *)(a + 0xf8);
     D_002EDCB8 = *(int *)(a + 0xfc);

@@ -41,7 +41,7 @@ void camera_update(char smooth)
   float func_0012E9B0(...);
   extern float D_001D333C;
   int func_0005D480(...);
-  int func_00011CB0(...);
+  int MatrixStore(...);
   extern char g_cameraMatrix[];
   int func_001105E0(...);
   extern int D_00313B60;
@@ -161,13 +161,13 @@ void camera_update(char smooth)
   horizontal[1] = D_002EEF10 - D_002EEE78;
   if (func_0012E9B0(horizontal) < (D_002EEF0C - D_002EEE74) * D_001D333C) {
     // looking almost straight down: keep the previous orientation
-    func_00011CB0(cameraMatrix, g_cameraMatrix);
+    MatrixStore(cameraMatrix, g_cameraMatrix);
     cameraMatrix[12] = g_cameraPosition;
     cameraMatrix[13] = D_002EEF0C;
     cameraMatrix[14] = D_002EEF10;
   } else {
     func_0005D480(cameraMatrix, &g_cameraLookAt, &g_cameraPosition);
-    func_00011CB0(g_cameraMatrix, cameraMatrix);
+    MatrixStore(g_cameraMatrix, cameraMatrix);
   }
   func_001105E0(D_00313B60, cameraMatrix, 1);
   if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313B64 * 0x18) == 0)

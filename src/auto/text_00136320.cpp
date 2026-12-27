@@ -15,7 +15,7 @@ int func_0014B050(void);
 int __stdcall func_0014AF40(int);
 int func_0012F310(...);
 int __stdcall func_0014ADB0(int, int *);
-int func_00011CB0(...);
+int MatrixStore(...);
 
 extern short D_00332320, D_00332318;
 extern float D_001DF788, D_001DF784, D_001DF780, float_1_0, D_001D27EC;
@@ -88,14 +88,14 @@ void func_00136480(int a, int b) {
   D_0033244C = a;
   func_0012F310(&D_003323A0, b);
   func_0014ADB0(0, &D_003323A0);
-  func_00011CB0(&D_00332340, b);
+  MatrixStore(&D_00332340, b);
   RtlLeaveCriticalSection(&g_texture_lock);
 }
 
 void func_001364D0(int a) {
   RtlEnterCriticalSection(&g_texture_lock);
   func_0014ADB0(6, (int *)a);
-  func_00011CB0(&D_003326D0, a);
+  MatrixStore(&D_003326D0, a);
   RtlLeaveCriticalSection(&g_texture_lock);
 }
 
@@ -203,7 +203,7 @@ void camera_set_viewport(float x0, float x1, float y1, float y0)
   }
   RtlEnterCriticalSection(&g_texture_lock);
   func_0014ADB0(1, (int *)m);
-  func_00011CB0(&D_003321C0, m);
+  MatrixStore(&D_003321C0, m);
   RtlLeaveCriticalSection(&g_texture_lock);
   RtlEnterCriticalSection(&g_texture_lock);
   func_0014B4E0(&D_00332434);

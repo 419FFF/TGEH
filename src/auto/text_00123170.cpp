@@ -161,7 +161,7 @@ static __declspec(noinline) void _func_001235F0(int *s)
 {
     extern int _D_00331368, _D_00331510, _D_00331170, _D_003292E4, _D_00331118;
     extern void __cdecl _func_001100A0(int, float **);
-    extern void __cdecl _func_00011CB0(int *, float *);
+    extern void __cdecl MatrixStore(int *, float *);
     extern void __cdecl _func_001360A0(float *, int);
     extern void __cdecl _func_000688D0(int);
     extern void __cdecl _func_0011FD20(void);
@@ -185,7 +185,7 @@ static __declspec(noinline) void _func_001235F0(int *s)
         *(float *)(_D_00331510 + 0xe4) = 2.0f / *(float *)&s[0x14];
         *(float *)(_D_00331510 + 0xe8) = 2.0f / *(float *)&s[0x14];
         p = m;
-        _func_00011CB0(&s[4], p);
+        MatrixStore(&s[4], p);
         *(float *)&s[0x10] = *(float *)&s[0x16] - 2 * (p[8] * *(float *)(g + 0x34));
         *(float *)&s[0x11] = *(float *)&s[0x17] - 2 * (p[9] * *(float *)(g + 0x34));
         *(float *)&s[0x12] = *(float *)&s[0x18] - 2 * (p[10] * *(float *)(g + 0x34));

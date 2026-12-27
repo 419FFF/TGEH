@@ -1,5 +1,5 @@
   /* Work in progress: _func_0006D7A0's body with switches, to compare variants by score. */
-  int func_00011CB0(...);
+  int MatrixStore(...);
   int func_000696A0(void *, float, void *, int);
   int func_0012E590(...);
   int func_0012E5F0(...);
@@ -46,7 +46,7 @@
   List *list;
 
   param_3[0x10] = 0;
-  func_00011CB0(&saved, param_2);
+  MatrixStore(&saved, param_2);
   list = (List *)param_3[0x53];
   if (list == 0) {
     func_000696A0(param_2 + 12, 250.0f, &local, param_1);

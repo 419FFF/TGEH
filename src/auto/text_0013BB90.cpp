@@ -76,7 +76,7 @@ void update_pad_matrices(unsigned int count, char **objs)
  extern int _D_001E8988[], _D_001E8968[];
  extern unsigned char __cdecl _func_00133C60(float *, unsigned int);
  extern void __stdcall _func_00149F20(unsigned int, int);
- int _func_00011CB0(...), _func_0012F120(...), _func_0002CEB0(...), MatrixMultiplyInPlace(...), _func_0012F250(...);
+ int MatrixStore(...), _func_0012F120(...), _func_0002CEB0(...), MatrixMultiplyInPlace(...), _func_0012F250(...);
  __declspec(align(16)) float m20[16];
  __declspec(align(16)) float m60[16];
  __declspec(align(16)) float mA0[16];
@@ -105,14 +105,14 @@ void update_pad_matrices(unsigned int count, char **objs)
     switch (*(int*)(objs[i] + 4)) {
     case 1: case 2: case 3:
      if (*(int*)(objs[i] + 4) == 3) {
-      _func_00011CB0(m20, &_D_00332340);
+      MatrixStore(m20, &_D_00332340);
      } else {
       _func_0012F120(m20);
       _func_0002CEB0(m20, &_D_00332340);
      }
      MatrixMultiplyInPlace(m20, objs[i] + 0x10);
      if (ok) {
-      _func_00011CB0(mA0, m20);
+      MatrixStore(mA0, m20);
       _func_0012F250(m20, mA0, m60);
      }
      SetPadMatrix(i, m20);

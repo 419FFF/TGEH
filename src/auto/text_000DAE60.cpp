@@ -38,7 +38,7 @@ void _func_000DAE60(void)
   extern undefined4 D_0031E514;
   extern int D_0031B864;
   extern M_000DA570 D_0031B870;
-  int func_00011CB0(...);
+  int MatrixStore(...);
   int part_update_transform(...);
   int func_000D51E0(...);
   int iVar1;
@@ -47,22 +47,22 @@ void _func_000DAE60(void)
 
   iVar1 = D_0031E514;
   iVar3 = iVar1 + 0x6d0;
-  func_00011CB0(iVar3, iVar1 + 0x710);
+  MatrixStore(iVar3, iVar1 + 0x710);
   part_update_transform(iVar3, *(undefined4 *)(iVar1 + 0x6c4));
   iVar3 = iVar1 + 0xb0;
-  func_00011CB0(iVar3, iVar1 + 0xf0);
+  MatrixStore(iVar3, iVar1 + 0xf0);
   part_update_transform(iVar3, *(undefined4 *)(iVar1 + 0xa4));
   iVar3 = iVar1 + 0x7a0;
-  func_00011CB0(iVar3, iVar1 + 0x7e0);
+  MatrixStore(iVar3, iVar1 + 0x7e0);
   part_update_transform(iVar3, *(undefined4 *)(iVar1 + 0x794));
   iVar3 = iVar1 + 0x410;
-  func_00011CB0(iVar3, iVar1 + 0x450);
+  MatrixStore(iVar3, iVar1 + 0x450);
   part_update_transform(iVar3, *(undefined4 *)(iVar1 + 0x404));
   iVar3 = iVar1 + 0x4c0;
-  func_00011CB0(iVar3, iVar1 + 0x500);
+  MatrixStore(iVar3, iVar1 + 0x500);
   part_update_transform(iVar3, *(undefined4 *)(iVar1 + 0x4b4));
   iVar3 = iVar1 + 0x550;
-  func_00011CB0(iVar3, iVar1 + 0x590);
+  MatrixStore(iVar3, iVar1 + 0x590);
   part_update_transform(iVar3, *(undefined4 *)(iVar1 + 0x544));
   iVar3 = iVar1 + 0x144;
   iVar2 = 5;
@@ -95,12 +95,12 @@ void _func_000DAE60(void)
   return;
 }
 void func_000DAFF0(void) {
- int func_0012F120(...); int func_00011CB0(...); int func_0012E760(...); int func_0012F7A0(...); int func_00011E30(...); int func_001105E0(...);
+ int func_0012F120(...); int MatrixStore(...); int func_0012E760(...); int func_0012F7A0(...); int func_00011E30(...); int func_001105E0(...);
  extern int D_0031E514,D_00313B60;
  __declspec(align(16)) float m[16]; __declspec(align(16)) float q[16]; float r[3]; float v[4];
  int self=D_0031E514;
  func_0012F120(m);
- func_00011CB0(q,self+0x20);
+ MatrixStore(q,self+0x20);
  func_0012E760(v);
  v[1]=140.0f;
  func_0012F7A0(v,q);

@@ -96,7 +96,7 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
     void func_00103960(int, FallObject *, int);
     bool func_000B5650(int);
     bool func_00011D20(FallObject *);
-    void func_00011CB0(float *, float *);
+    void MatrixStore(float *, float *);
     float func_0012EA60(FallVec *);
     void func_0002E000(FallState *, FallVec *, FallVec *, float, int);
     void func_00110000(int);
@@ -208,7 +208,7 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
     CUT(6);
     if (HITS & 0x20) {
         FallVec start, end;
-        func_00011CB0(self->mtx, self->home);
+        MatrixStore(self->mtx, self->home);
         if (BIT(3)) end = _D_002EE848;
         else {
         end.x = _D_002EE848.x;
@@ -335,7 +335,7 @@ void fall_update_airborne(FallObject *volatile object, FallState *self)
     void func_00103960(int, FallObject *, int);
     bool func_000B5650(int);
     bool func_00011D20(FallObject *);
-    void func_00011CB0(float *, float *);
+    void MatrixStore(float *, float *);
     float func_0012EA60(FallVec *);
     void func_0002E000(FallState *, FallVec *, FallVec *, float, int);
     void func_00110000(int);
@@ -415,7 +415,7 @@ skip:
     }
     if (flags & 0x20) {
         FallVec start, end;
-        func_00011CB0(self->mtx, self->home);
+        MatrixStore(self->mtx, self->home);
         Move::copy(&end, &_D_002EE848);
         start.x = end.x * 0.4f;
         start.y = end.y;

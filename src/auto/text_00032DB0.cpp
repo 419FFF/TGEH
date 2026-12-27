@@ -24,7 +24,7 @@ void func_00032DB0(int obj, int s)
   extern float D_001D27EC, float_0_0;
   extern void func_000A1F10(int, float);
   extern void anim_play(int, int, int, int, int, int);
-  void func_00011CB0(int *, int *);
+  void MatrixStore(int *, int *);
   extern void func_00110060(int, void *);
   extern int D_00307D0C;
   int *p;
@@ -51,8 +51,8 @@ void func_00032DB0(int obj, int s)
   }
   p = object_get_property(obj, &D_001D3DE0, 0);
   anim_play(obj + 100, 2, p[0], p[1], p[2], 0x3f000000);
-  func_00011CB0((int *)(s + 0x310), (int *)(s + 0x410));
-  func_00011CB0((int *)(s + 0x10), (int *)(s + 0x410));
+  MatrixStore((int *)(s + 0x310), (int *)(s + 0x410));
+  MatrixStore((int *)(s + 0x10), (int *)(s + 0x410));
   *(int *)(s + 0x350) = 0;
   *(int *)(s + 0x354) = 0;
   func_00110060(D_00307D0C, (void *)(s + 0x3c0));

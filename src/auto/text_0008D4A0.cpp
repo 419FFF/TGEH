@@ -120,7 +120,7 @@ extern int D_001D29C7;
 extern int D_001D6F3C;
 extern int D_003028D0;
 extern int D_003028D4;
-void func_00011CB0(void *, void *);
+void MatrixStore(void *, void *);
 char func_0008C740(int);
 void func_0008C120(int);
 void heap_free(int);
@@ -131,7 +131,7 @@ int func_0011B990(int);
 struct Blk0600 { char b[0x600]; };
 void func_0008D760(int index, void *src)
 {
-    func_00011CB0((char *)&D_002FE0D0 + index * 0x600, src);
+    MatrixStore((char *)&D_002FE0D0 + index * 0x600, src);
 }
 void func_0008D780(int index,int *values) { float func_00131290(...); extern float D_002FE110,D_002FE114,D_002FE118,D_002FE11C; if(!values)return; int off=index*0x600; *(float *)((char *)&D_002FE110+off)=func_00131290(values[0],0,0x3f800000); *(float *)((char *)&D_002FE114+off)=func_00131290(values[1],0,0x3f800000); *(float *)((char *)&D_002FE118+off)=func_00131290(values[2],0,0x3f800000); *(float *)((char *)&D_002FE11C+off)=func_00131290(values[3],0,0x3f800000); }
 

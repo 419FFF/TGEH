@@ -15,7 +15,7 @@ int func_0014B050(void);
 int __stdcall func_0014AF40(int);
 int func_0012F310(...);
 int __stdcall func_0014ADB0(int, int *);
-int func_00011CB0(...);
+int MatrixStore(...);
 
 extern short D_00332320, D_00332318;
 extern float D_001DF788, D_001DF784, D_001DF780, float_1_0, D_001D27EC;

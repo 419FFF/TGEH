@@ -49,7 +49,7 @@ void _func_00033000(void *a, char *s)
   extern char D_001D4040;
   extern char D_001D4024;
   void func_00032F90(void *, void *, void *);
-  void func_00011CB0(void *, void *);
+  void MatrixStore(void *, void *);
   int func_001105E0(...);
   void func_0002E300(void);
   int func_0006D7A0(...);
@@ -104,7 +104,7 @@ void _func_00033000(void *a, char *s)
     func_00032F90(s + 0x10, s + 0x3c0, mp);
     func_00032F90(s + 0x310, s + 0x3c0, mp);
     func_00032F90(s + 0x360, s + 0x3c0, mp);
-    func_00011CB0(s + 0x3c0, mp);
+    MatrixStore(s + 0x3c0, mp);
     func_001105E0(ILD(a, 0x2c), s + 0x10, 1);
     FLD(s, 0x408) += FLD(s, 0x44) - old44;
   }
@@ -236,7 +236,7 @@ void _func_00033000(void *a, char *s)
       ILD(s, 0x3b0) = D_002EEAC4;
       ILD(s, 0x3b4) = D_002EEAC8;
       vec3_rotate(&D_002EEAC0, s + 0x10);
-      func_00011CB0(m, s + 0x10);
+      MatrixStore(m, s + 0x10);
       vec3_add_to(&m[12], &D_002EEAC0);
       D_002EEAC8 = 0;
       *(int *)&D_002EEAC0 = 0;
@@ -304,7 +304,7 @@ void _func_00033000(void *a, char *s)
     ILD(s, 0x3b0) = D_002EEAC4;
     ILD(s, 0x3b4) = D_002EEAC8;
     vec3_rotate(&D_002EEAC0, s + 0x10);
-    func_00011CB0(m, s + 0x10);
+    MatrixStore(m, s + 0x10);
     vec3_add_to(&m[12], &D_002EEAC0);
     D_002EEAC8 = 0;
     *(int *)&D_002EEAC0 = 0;
@@ -325,7 +325,7 @@ void _func_00033000(void *a, char *s)
     func_0006D7A0(a, m, q2);
     if (*(char *)&q2[16] & 1)
     {
-      func_00011CB0(s + 0x360, &q2[20]);
+      MatrixStore(s + 0x360, &q2[20]);
       ILD(s, 0x354) = 6;
       if (BLD(s, 0x3a0) == 'l')
         anim = object_get_property(a, &D_001D40C8, 0);
@@ -351,10 +351,10 @@ void _func_00033000(void *a, char *s)
       t = 1.0f;
     else
       t = (now - FLD(s, 0x3a4)) / (FLD(s, 0x3a8) - FLD(s, 0x3a4));
-    func_00011CB0(m, s + 0x360);
+    MatrixStore(m, s + 0x360);
     func_0012F010(m, s + 0x310);
     MatrixScale(m, t);
-    func_00011CB0(s + 0x10, s + 0x310);
+    MatrixStore(s + 0x10, s + 0x310);
     MatrixAdd(s + 0x10, m);
     pos[0] = ILD(s, 0x3ac);
     pos[1] = ILD(s, 0x3b0);
@@ -364,8 +364,8 @@ void _func_00033000(void *a, char *s)
     func_0012E650(s + 0x40, pos);
     if (anim_is_playing((int)a + 0x64) == 0)
     {
-      func_00011CB0(s + 0x310, s + 0x360);
-      func_00011CB0(s + 0x10, s + 0x310);
+      MatrixStore(s + 0x310, s + 0x360);
+      MatrixStore(s + 0x10, s + 0x310);
       func_001105E0(ILD(a, 0x2c), s + 0x10, 1);
       func_00110000(ILD(a, 0x2c));
       t = *(float *)((char *)ILD(D_00307D08, 0x10) + D_00313B34 * 0x18);

@@ -181,7 +181,7 @@ bool func_00012360(SwingObject *, SwingVec *, int, SwingMtx *, unsigned char);
 bool func_00012120(SwingObject *, SwingVec *, SwingVec *, SwingMtx *, unsigned char);
 void func_0012F7A0(SwingVec *, SwingMtx *);
 void func_0003F820(SwingObject *, SwingPlayer *);
-void func_00011CB0(SwingMtx *, SwingMtx *);
+void MatrixStore(SwingMtx *, SwingMtx *);
 int func_00069540(SwingVec *, int, SwingHits *, int);
 bool func_0011AF80(SwingNode *, SwingMtx *, int, SwingMtx *);
 bool func_0011AFD0(SwingNode *, SwingMtx *, SwingVec *, SwingMtx *);
@@ -499,7 +499,7 @@ void func_0002AE60(SwingObject *object)
             axis.x = object->pos.x;
             axis.y = object->pos.y;
             axis.z = object->pos.z;
-            func_00011CB0(&mtx, &world);
+            MatrixStore(&mtx, &world);
             func_0012F7A0(&axis, &mtx);
             mtx.pos.x = axis.x;
             mtx.pos.y = axis.y;

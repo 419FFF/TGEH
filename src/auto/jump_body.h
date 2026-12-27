@@ -74,7 +74,7 @@
     void func_00110060(int, JumpMatrix *);
     bool func_0002D170(JumpObject *, JumpState *);
     int func_0009CBF0(int, char *);
-    void func_00011CB0(void *, JumpMatrix *);
+    void MatrixStore(void *, JumpMatrix *);
 
     Jump *jump = &self->jump;
     float t;
@@ -430,7 +430,7 @@
         }
         self->state = 0xe;
         jump_zero(vel);
-        func_00011CB0(&self->arg, &query.rope);
+        MatrixStore(&self->arg, &query.rope);
         D_00307D0C = grab;
         D_003080F8 = query.grabNode;
         return;

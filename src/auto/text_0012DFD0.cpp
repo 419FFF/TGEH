@@ -561,10 +561,10 @@ void func_0012F270(unsigned int *matrix, unsigned int transform)
 void MatrixMultiplyInPlace(undefined4 *matrix, undefined4 *rhs)
 {
   int __stdcall func_0010F29B(int, int, int);
-  void func_00011CB0(undefined4 *, undefined4 *);
+  void MatrixStore(undefined4 *, undefined4 *);
   __declspec(align(16)) undefined4 result[16];
   func_0010F29B((int)result, (int)matrix, (int)rhs);
-  func_00011CB0(matrix, result);
+  MatrixStore(matrix, result);
 }
 #pragma optimize("y", on)
 void func_0012F310(float *d, float *s)
@@ -611,10 +611,10 @@ void _func_0012F3C0(float *p)
 #pragma optimize("", on)
 void func_0012F420(float *matrix)
 {
-  void func_00011CB0(undefined4 *, undefined4 *);
+  void MatrixStore(undefined4 *, undefined4 *);
   __declspec(align(16)) float inverse[16];
   func_0012F310(inverse, matrix);
-  func_00011CB0((undefined4 *)matrix, (undefined4 *)inverse);
+  MatrixStore((undefined4 *)matrix, (undefined4 *)inverse);
 }
 #pragma optimize("y", on)
 #pragma optimize("", on)
@@ -655,7 +655,7 @@ void func_0012F4F0(unsigned int *matrix, unsigned int transform)
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
-void _func_0012F560(void *a,void *b){__declspec(align(16)) float t[16];__declspec(align(16)) float r[16];void _func_0012F310(void *,void *);void __stdcall _func_0010F29B(void *,void *,void *);void _func_00011CB0(void *,void *);_func_0012F310(t,b);_func_0010F29B(r,a,t);_func_00011CB0(a,r);}
+void _func_0012F560(void *a,void *b){__declspec(align(16)) float t[16];__declspec(align(16)) float r[16];void _func_0012F310(void *,void *);void __stdcall _func_0010F29B(void *,void *,void *);void MatrixStore(void *,void *);_func_0012F310(t,b);_func_0010F29B(r,a,t);MatrixStore(a,r);}
 #pragma optimize("", on)
 
 /* 34 functions from 0x0012EF70 to 0x0012FF3B, found by Ghidra. */
@@ -1083,7 +1083,7 @@ static __forceinline void CrossAxis(Axis &out, Axis &a, Axis &b)
 
 extern float float_1_0;
 extern double D_001DF1B0;
-void func_00011CB0(float *dst, void *src);
+void MatrixStore(float *dst, void *src);
 #pragma intrinsic(fabs)
 // Inverts the 4x4 float matrix at src (row-major) with Gauss-Jordan elimination and partial
 // pivoting, writing the 16 floats to out. Returns false when the matrix is singular.
@@ -1093,7 +1093,7 @@ bool mat4_invert(float *out, void *src)
   __declspec(align(16)) float inv[4][4];
   Row4 t;
   unsigned int i, j, k, p;
-  func_00011CB0((float *)m, src);
+  MatrixStore((float *)m, src);
   inv[0][1] = inv[0][2] = inv[0][3] = inv[1][0] = inv[1][2] = inv[1][3] =
     inv[2][0] = inv[2][1] = inv[2][3] = inv[3][0] = inv[3][1] = inv[3][2] = 0.0f;
   inv[0][0] = inv[1][1] = inv[2][2] = inv[3][3] = 1.0f;
@@ -1300,7 +1300,7 @@ void MatrixRotateAboutAxis(float *m, float *axis, float *pivot, float angle)
   float Cos(float);
   float Sin(float);
   float Vec3Normalize(float *, float *);
-  void func_00011CB0(float *, float *);
+  void MatrixStore(float *, float *);
   void MatrixScale(float *, float);
   void __stdcall func_0010F29B(float *, float *, float *);
   float c = Cos(angle);
@@ -1320,7 +1320,7 @@ void MatrixRotateAboutAxis(float *m, float *axis, float *pivot, float angle)
   r[0][0] = 0.0f; r[1][0] = n[2]; r[2][0] = -n[1];
   r[0][1] = -n[2]; r[1][1] = 0.0f; r[2][1] = n[0];
   r[0][2] = n[1]; r[1][2] = -n[0]; r[2][2] = 0.0f;
-  func_00011CB0((float *)t, (float *)a);
+  MatrixStore((float *)t, (float *)a);
   u[3][2] = 0.0f; u[3][1] = 0.0f; u[3][0] = 0.0f; u[2][3] = 0.0f; u[2][1] = 0.0f; u[2][0] = 0.0f;
   u[1][3] = 0.0f; u[1][2] = 0.0f; u[1][0] = 0.0f; u[0][3] = 0.0f; u[0][2] = 0.0f; u[0][1] = 0.0f;
   u[3][3] = 1.0f; u[2][2] = 1.0f; u[1][1] = 1.0f; u[0][0] = 1.0f;

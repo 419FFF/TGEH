@@ -153,7 +153,7 @@ void func_000E4340(int param_1)
   int func_00110060(...);
   int func_0012F120(...);
   int func_0012FE20(...);
-  int func_00011CB0(...);
+  int MatrixStore(...);
   extern int D_003234BC;
   extern float D_00322838[];
   int func_001105E0(...);
@@ -164,7 +164,7 @@ void func_000E4340(int param_1)
   *(float *)(param_1 + 0xed0) = *(float *)(param_1 + 0xed0) + 0.25f;
   func_0012F120(l.b50);
   func_0012FE20(l.b50,0,*(int *)(param_1 + 0xed0),0);
-  func_00011CB0(l.d0,l.b50);
+  MatrixStore(l.d0,l.b50);
   l.d0[12] = l.a90[12] + D_00322838[D_003234BC*4];
   l.d0[13] = l.a90[13] + D_00322838[D_003234BC*4+1];
   l.d0[14] = l.a90[14] + D_00322838[D_003234BC*4+2];

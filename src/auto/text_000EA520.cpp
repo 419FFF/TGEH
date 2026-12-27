@@ -36,7 +36,7 @@ void func_000EA520(char *p)
   float Vec3Normalize(void *, Vec3 *);
   int *func_0009C7A0(char *, void *, int);
   void func_000A22B0(char *, int, int, int, int, float);
-  void func_00011CB0(void *, void *);
+  void MatrixStore(void *, void *);
   int func_000A2370(char *);
   void func_00048950(void *, void *, float);
   float func_000A2310(char *);
@@ -136,7 +136,7 @@ void func_000EA520(char *p)
       Matrix b;
       Matrix g;
       func_00110060(*(int *)(D_00324194 + 0x2c), &b);
-      func_00011CB0(&g, &b);
+      MatrixStore(&g, &b);
       if (!func_000A2370(D_00324194 + 0x64))
         D_003241E8 = 0;
       else
@@ -260,7 +260,7 @@ void witch_update(void)
   int func_000A2370(char *);
   void func_0012E5F0(void *, void *, void *);
   void func_0012ECA0(void *, float);
-  void func_00011CB0(void *, void *);
+  void MatrixStore(void *, void *);
   int func_001031C0(char *, void *);
   void func_00103990(int, int);
   Vec4 pos;
@@ -328,7 +328,7 @@ void witch_update(void)
       func_0012E5F0(&mid, head_pos, head_pos);
       func_0012ECA0(&mid, 0.5f);
       func_00110060(*(int *)(witch + 0x2c), &m);
-      func_00011CB0(&D_003241A0, &m);
+      MatrixStore(&D_003241A0, &m);
       func_0012F7A0(&mid, &m);
       D_003241D0 = mid.x;
       D_003241D4 = mid.y;

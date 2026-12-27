@@ -59,7 +59,7 @@ void func_00013220(int param_1)
 
 void func_00013250(int p)
 {
-  int func_00011CB0(...);
+  int MatrixStore(...);
   int func_0012F7A0(...);
   int func_00068DA0(...);
   int func_001105E0(...);
@@ -68,7 +68,7 @@ void func_00013250(int p)
   __declspec(align(16)) char mat[64];
   volatile float *ang = (volatile float *)(p + 0x114);
   float *src;
-  func_00011CB0(mat, p + 0x120);
+  MatrixStore(mat, p + 0x120);
   *ang = *ang + 0.3f;
   if (*ang < 0.0f) *ang = *ang + 6.283185f;
   if (*ang > 6.283185f) *ang = *ang - 6.283185f;
@@ -146,7 +146,7 @@ void func_00013350(int arg)
 #pragma optimize("y", on)
 void func_00013470(int p)
 {
-    int func_00011CB0(...);
+    int MatrixStore(...);
     float func_00131210(float);
     int func_00103990(...);
     int func_0012F7A0(...);
@@ -158,7 +158,7 @@ void func_00013470(int p)
     extern float float_0_0;
     int state = *(int *)(p + 0x110);
     if (*(int *)(state + 0x40) && (double)float_0_0 != (double)*(float *)(state + 0x48)) {
-        func_00011CB0(matrix, state);
+        MatrixStore(matrix, state);
         float *angle = (float *)(state + 0x44);
         float value = (float)((double)angle[1] + angle[0]);
         *angle = value;

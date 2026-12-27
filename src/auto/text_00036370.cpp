@@ -95,7 +95,7 @@ void func_00036370(int object, int* state)
 {
     void func_00035770(...);
     void func_00110060(...);
-    void func_00011CB0(...);
+    void MatrixStore(...);
     void func_0012F7A0(...);
     float func_0012EA60(void*);
     void vec3_scale(void*, void*, float);
@@ -123,7 +123,7 @@ void func_00036370(int object, int* state)
     func_00035770(object, state);
     if (state[199] != 1 && !*(char*)(state + 0xe2)) {
     func_00110060(*(int*)(object + 0x2c), work.current);
-    func_00011CB0(work.previous, work.current);
+    MatrixStore(work.previous, work.current);
     work.point[0] = *(int*)(object + 0xe8);
     work.point[1] = *(int*)(object + 0xec);
     work.point[2] = *(int*)(object + 0xf0);
@@ -164,7 +164,7 @@ void func_00036370(int object, int* state)
                     state[0x6c] = work.query.surface;
                     _func_0013E469(work.name, &D_001D3CB8, *(int*)(object + 0xc));
                     object_activate(find_object_by_name(work.name));
-                    func_00011CB0(state + 4, work.previous);
+                    MatrixStore(state + 4, work.previous);
                     *(float*)(state + 0x11) = work.query.height - D_002EE84C;
                     *(int*)(object + 0xf4) = *(int*)&_D_002EE848;
                     *(int*)(object + 0xf8) = *(int*)&D_002EE84C;
@@ -186,11 +186,11 @@ void func_00036370(int object, int* state)
 
     func_0006E280();
     func_001105E0(*(int*)(object + 0x2c), work.current, 1);
-    func_00011CB0(state + 4, work.current);
+    MatrixStore(state + 4, work.current);
     if (work.query.flags & 0x20) {
         if (state[199] == 2)
             *(float*)&work.previous[13] += _D_001E461C * 50.0f;
-        func_00011CB0(state + 4, work.previous);
+        MatrixStore(state + 4, work.previous);
         *(float*)(state + 0xd6) = saved.pitch;
         *(float*)(state + 0xd7) = saved.yaw;
         *(float*)(state + 0x26) = *(float*)(state + 0x27) = *(float*)(state + 0x28) = 0.0f;

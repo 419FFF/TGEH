@@ -106,7 +106,7 @@ void func_000120E0(int param_1)
 unsigned char func_00012120(int obj, int *pos, int *arg, int transform, unsigned char c)
 {
  extern int g_player, D_003251B8, D_00325200, D_00325150;
- void func_00011CB0(void *,int);
+ void MatrixStore(void *,int);
  void func_0012F7A0(int *,int);
  void func_00110060(int,void *);
  void func_0012F310(void *,void *);
@@ -118,7 +118,7 @@ unsigned char func_00012120(int obj, int *pos, int *arg, int transform, unsigned
  int *q=v, *r=v+7, *d=v+4;
  __declspec(align(16)) char m[64], n[64], t[64];
  r[0]=arg[0]; r[1]=arg[1]; r[2]=arg[2];
- func_00011CB0(n,transform);
+ MatrixStore(n,transform);
  p[0]=pos[0]; p[1]=pos[1]; p[2]=pos[2];
  func_0012F7A0(p,transform);
  ((int*)n)[12]=p[0]; ((int*)n)[13]=p[1]; ((int*)n)[14]=p[2];
@@ -203,7 +203,7 @@ unsigned char func_000124E0(int param_1, undefined4 param_2, undefined4 param_3,
   int func_00115170(...);
   int func_0012F310(...);
   int func_0012F120(...);
-  int func_00011CB0(...);
+  int MatrixStore(...);
   extern undefined D_002EAFC0;
   extern undefined4 D_002EB000;
   extern undefined4 D_002EB004;
@@ -246,7 +246,7 @@ unsigned char func_000124E0(int param_1, undefined4 param_2, undefined4 param_3,
       n[12] = p[0];
       n[13] = p[1];
       n[14] = p[2];
-      func_00011CB0(((undefined *)&D_002EAFC0),n);
+      MatrixStore(((undefined *)&D_002EAFC0),n);
       D_002EB000 = scale[0];
       D_002EB004 = scale[1];
       D_002EB008 = scale[2];

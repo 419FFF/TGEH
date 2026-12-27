@@ -47,7 +47,7 @@ extern unsigned char D_0032F720, D_0032F728, D_0032F730;
 
 void vec3_add(float *, float *, float *);
 void _func_0012ECA0(float *, float);
-void _func_00011CB0(float *, float *);
+void MatrixStore(float *, float *);
 void _func_0012F7A0(float *, float *);
 void _func_00069340(float *, float *, List6B690 *, int *, int *);
 int _func_000692C0(float *, float *, int *, int, Tri6B690 *, unsigned int);
@@ -299,7 +299,7 @@ bool _func_0006B690(float *a, float *b, List6B690 *c, float *d, float *e, float 
     _func_0012ECA0(mid, 0.5f);
     a[13] = (b[13] + a[13]) * 0.5f;
     F_SIZE1
-    _func_00011CB0(M1, a);
+    MatrixStore(M1, a);
     F_POS(M1, mid);
     _func_0012F7A0(M1 + 12, a);
     F_BEGIN(500);
@@ -403,7 +403,7 @@ bool _func_0006B690(float *a, float *b, List6B690 *c, float *d, float *e, float 
             continue;
         }
 
-        _func_00011CB0(g, M2);
+        MatrixStore(g, M2);
         best = dist;
         found = true;
         bestA = valA;

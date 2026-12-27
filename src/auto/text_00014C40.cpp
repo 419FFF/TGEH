@@ -6,7 +6,7 @@
 
 float func_00014C40(int p, int q, int r)
 {
-  char func_00012120(...); int func_00011CB0(...); int func_0012F7A0(...); int func_000F8F40(...);
+  char func_00012120(...); int MatrixStore(...); int func_0012F7A0(...); int func_000F8F40(...);
   int func_00069540(...); int func_00110060(...); char func_0011AFD0(...);
   extern float float_1_0; extern float float_0_0;
   V3 *ps = (V3*)(p + 0xf4); V3 *pd = (V3*)(p + 0xe8);
@@ -17,7 +17,7 @@ float func_00014C40(int p, int q, int r)
   int i;
   if (func_00012120(p, pd, ps, q, r)) return float_1_0;
   a = *ps;
-  func_00011CB0(m, q);
+  MatrixStore(m, q);
   *(V3*)b = *pd;
   func_0012F7A0(b, q);
   *(V3*)m[3] = *(V3*)b;

@@ -243,7 +243,7 @@ char _func_0006A1C0(int a, int b, float *c, int d, void (*cb)(int *)){
   int func_00110060(...);
   char func_0011AFD0(...);
   int func_0012F7A0(...);
-  int func_00011CB0(...);
+  int MatrixStore(...);
   char func_001127A0(...);
   float func_00131210(float);
   float func_0012E910(...);
@@ -282,7 +282,7 @@ char _func_0006A1C0(int a, int b, float *c, int d, void (*cb)(int *)){
           boxMtx.m[3][0] = center.x;
           boxMtx.m[3][1] = center.y;
           boxMtx.m[3][2] = center.z;
-          func_00011CB0(&box.mtx, &boxMtx);
+          MatrixStore(&box.mtx, &boxMtx);
           Calc::copy(&box.size, &group->entries[i].item->size);
           if (func_001127A0(b, c, &box)) {
             if (cb) {

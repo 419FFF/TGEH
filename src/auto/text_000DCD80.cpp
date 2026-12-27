@@ -265,7 +265,7 @@ extern int D_0031E6D4, D_00313B60;
 extern char D_0031E7A0[], D_0031E6E0[];
 extern void __cdecl _func_000D5450(void *, void *);
 extern void __cdecl _func_0012F120(void *);
-extern void __cdecl _func_00011CB0(void *, void *);
+extern void __cdecl MatrixStore(void *, void *);
 extern void __cdecl _func_0012E760(void *);
 extern void __cdecl _func_0012F7A0(void *, void *);
 extern void __cdecl _func_00011E30(void *, void *, void *);
@@ -288,7 +288,7 @@ void __cdecl _func_000DD390(void)
     D_0031FC20 = (locals.temporary.b[1] - 250.0f) * 0.33333334f + D_0031FC20;
   }
   _func_0012F120(locals.m70);
-  _func_00011CB0(locals.temporary.storage.matrix, D_0031E6E0);
+  MatrixStore(locals.temporary.storage.matrix, D_0031E6E0);
   _func_0012E760(locals.v);
   *(int *)&locals.v[1] = *(int *)&D_0031FC20;
   _func_0012F7A0(locals.v, locals.temporary.storage.matrix);

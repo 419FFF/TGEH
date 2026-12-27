@@ -2,7 +2,7 @@
 
     #include "common.h"
 struct BlendOut { int ofs[8]; float w[8]; unsigned int n; };
-void _func_00011CB0(float *, float *); void _func_0012FA20(float *, float *, float, float *, float);
+void MatrixStore(float *, float *); void _func_0012FA20(float *, float *, float, float *, float);
 float _func_00131210(int); float _func_00131290(float, float, float); int *_func_0011BDD0(int, int);
 void _func_00116490(int, int, float *); void _func_0013AF50(int); void _func_0013AF70(int);
 void _func_0011C3E0(int); void list_push_front(int, int, int);
@@ -244,7 +244,7 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
             } else {
                 set[i] = 0;
                 if (bone->stamp != D_00329238)
-                    _func_00011CB0(mats[i], bone->mats[bone->current]);
+                    MatrixStore(mats[i], bone->mats[bone->current]);
                 else
                     _func_0012FA20(mats[i], bone->mats[1 - bone->current], 1.0f - D_00329234,
                                    bone->mats[bone->current], D_00329234);
@@ -473,9 +473,9 @@ unsigned int func_00115100(int a,int b){int func_0011BDD0(int,int);int stricmp_c
 
 void func_00115170(int a,int b,int c){int func_0011BDD0(int,int);int func_00114E80(...);int func_0012F250(...);int func_0012F120(int);__declspec(align(16)) char x[0x1000];int r=func_0011BDD0(*(int*)(a+0x1c),0);if(r){func_00114E80(a,r,x,b);func_0012F250(c,*(int*)(r+8)+b*0xf0+0x30,x+b*0x40);--*(short*)(*(int*)(a+0x1c)+0x2a);}else func_0012F120(c);}
 
-void func_001151F0(int a,int b,int c){int func_0011BDD0(int,int);int func_00114E80(...);int func_00011CB0(...);int func_0012F120(int);__declspec(align(16)) char x[0x1000];int r=func_0011BDD0(*(int*)(a+0x1c),0);if(r){func_00114E80(a,r,x,b);func_00011CB0(c,x+b*0x40);--*(short*)(*(int*)(a+0x1c)+0x2a);}else func_0012F120(c);}
+void func_001151F0(int a,int b,int c){int func_0011BDD0(int,int);int func_00114E80(...);int MatrixStore(...);int func_0012F120(int);__declspec(align(16)) char x[0x1000];int r=func_0011BDD0(*(int*)(a+0x1c),0);if(r){func_00114E80(a,r,x,b);MatrixStore(c,x+b*0x40);--*(short*)(*(int*)(a+0x1c)+0x2a);}else func_0012F120(c);}
 
-void func_00115260(int a,int b,int c){int func_0011BDD0(int,int);int func_00011CB0(...);int func_0012F120(int);int r=func_0011BDD0(*(int*)(a+0x1c),0);if(r){func_00011CB0(c,*(int*)(r+8)+b*0xf0+0x30);--*(short*)(*(int*)(a+0x1c)+0x2a);}else func_0012F120(c);}
+void func_00115260(int a,int b,int c){int func_0011BDD0(int,int);int MatrixStore(...);int func_0012F120(int);int r=func_0011BDD0(*(int*)(a+0x1c),0);if(r){MatrixStore(c,*(int*)(r+8)+b*0xf0+0x30);--*(short*)(*(int*)(a+0x1c)+0x2a);}else func_0012F120(c);}
 
 void func_001152B0(int a,int b)
 {

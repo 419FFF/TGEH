@@ -96,7 +96,7 @@ void func_001064C0(int self, int object, unsigned char clear, unsigned char set,
     unsigned char *GridFlags(int index) { return *(unsigned char **)(*(volatile int *)&grid + 0xc4) + index; }
     unsigned char *CellFlags(int index) { return *(unsigned char **)(*(volatile int *)&cells + 4) + index * 4 + 2; }
   };
-  int func_00110060(...), func_00011CB0(...);
+  int func_00110060(...), MatrixStore(...);
   __declspec(align(16)) float matrix[16];
   Vec corners[4];
   Vec4 position;
@@ -105,7 +105,7 @@ void func_001064C0(int self, int object, unsigned char clear, unsigned char set,
   if (!transform)
     func_00110060(*(int *)(object + 0x2c), matrix);
   else
-    func_00011CB0(matrix, transform);
+    MatrixStore(matrix, transform);
   {
     Vec half;
     half.x = *(float *)(object + 0xf4);

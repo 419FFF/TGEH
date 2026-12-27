@@ -498,10 +498,10 @@ void _func_0013ACC0(unsigned int p){extern unsigned int D_001E8878,D_00332B18,D_
 
 void func_0013ACF0(undefined4 param_1)
 {
-  int func_00011CB0(...);
+  int MatrixStore(...);
   extern undefined D_00332B30;
   extern undefined4 D_00332B10;
-  func_00011CB0(((undefined *)&D_00332B30),param_1);
+  MatrixStore(((undefined *)&D_00332B30),param_1);
   D_00332B10 = D_00332B10 | 1;
   return;
 }

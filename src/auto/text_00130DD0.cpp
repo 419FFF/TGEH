@@ -14,7 +14,7 @@ static inline void Cross_00130590(float *out, const float *a, const float *b)
 
 extern float float_1_0;
 extern double D_001DF1B0;
-void func_00011CB0(float *dst, void *src);
+void MatrixStore(float *dst, void *src);
 #pragma intrinsic(fabs)
 
 extern float float_1_0, D_001D3324;

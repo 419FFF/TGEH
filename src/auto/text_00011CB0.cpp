@@ -12,7 +12,7 @@ extern float _D_001D2808;
 extern float float_1_0;
 extern void __cdecl func_00011000(float);
 
-void func_00011CB0(undefined4 *param_1, undefined4 *param_2)
+void MatrixStore(undefined4 *param_1, undefined4 *param_2)
 {
   *param_1 = *param_2;
   param_1[1] = param_2[1];

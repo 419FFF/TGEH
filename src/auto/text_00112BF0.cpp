@@ -232,14 +232,14 @@ unsigned char _func_00113000(float *xform, float *box, int body)
 void _func_00113380(int *from, int radius, int *to, int param_4)
 {
   void _func_0012F120(...);
-  void _func_00011CB0(...);
+  void MatrixStore(...);
   void _func_00113000(...);
   struct Sweep { int m[16]; int unk_40[3]; int radius; };
   __declspec(align(16)) int end[16];
   __declspec(align(16)) Sweep start;
 
   _func_0012F120(end);
-  _func_00011CB0(&start, end);
+  MatrixStore(&start, end);
   start.m[12] = from[0];
   start.m[13] = from[1];
   start.m[14] = from[2];

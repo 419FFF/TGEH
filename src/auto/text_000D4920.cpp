@@ -296,10 +296,10 @@ void func_000D5130(undefined4 param_1, undefined4 *param_2)
 void __fastcall func_000D4130(int);
 void part_update_transform(int param1, int param2)
 {
-  int func_00011CB0(...), vec3_scale(...), func_0012F7A0(...), func_001105E0(...);
+  int MatrixStore(...), vec3_scale(...), func_0012F7A0(...), func_001105E0(...);
   __declspec(align(16)) char local[0x40];
   __declspec(align(16)) int v[4];
-  func_00011CB0(local, param1);
+  MatrixStore(local, param1);
   vec3_scale(v, param2, 0xbf800000);
   func_0012F7A0(v, param1);
   *(int *)(local + 0x30) = v[0]; *(int *)(local + 0x34) = v[1]; *(int *)(local + 0x38) = v[2];
@@ -308,10 +308,10 @@ void part_update_transform(int param1, int param2)
 
 void func_000D51E0(int param1, int param2)
 {
-  int func_00011CB0(...), vec3_scale(...), func_0012F7A0(...), func_001105E0(...);
+  int MatrixStore(...), vec3_scale(...), func_0012F7A0(...), func_001105E0(...);
   __declspec(align(16)) char local[0x40];
   __declspec(align(16)) int v[4];
-  func_00011CB0(local, param1);
+  MatrixStore(local, param1);
   vec3_scale(v, param2 + 0x40, 0xbf800000);
   func_0012F7A0(v, param1);
   *(int *)(local + 0x30) = v[0]; *(int *)(local + 0x34) = v[1]; *(int *)(local + 0x38) = v[2];
@@ -328,16 +328,16 @@ void func_000D5250(int param_1,int param_2)
 #pragma optimize("", on)
 void func_000D5290(int param_1)
 {
-  int func_00011CB0(...);
+  int MatrixStore(...);
   int part_update_transform(...);
-  func_00011CB0(param_1 + 0x10,param_1 + 0x50);
+  MatrixStore(param_1 + 0x10,param_1 + 0x50);
   part_update_transform(param_1 + 0x10,*(undefined4 *)(param_1 + 4));
   return;
 }
 
 void func_000D52C0(int *param_1,unsigned int param_2,char *out)
 {
- int func_00110300(...); int func_00110060(...); int func_0012F730(...); int func_00011CB0(...); int func_0013E469(...); extern char D_001DAE24;
+ int func_00110300(...); int func_00110060(...); int func_0012F730(...); int MatrixStore(...); int func_0013E469(...); extern char D_001DAE24;
  __declspec(align(16)) int local[16];
  float v[4];
  char error[256];
@@ -350,7 +350,7 @@ void func_000D52C0(int *param_1,unsigned int param_2,char *out)
   func_00110060(obj,m);
   func_0012F730(v,obj,m);
   *(float *)(m+0x30)=v[0]; *(float *)(m+0x34)=v[1]; *(float *)(m+0x38)=v[2];
-  func_00011CB0(out+0x50,m);
+  MatrixStore(out+0x50,m);
   return;
  }
  func_0013E469(error,&D_001DAE24,param_2);
@@ -359,14 +359,14 @@ void func_000D52C0(int *param_1,unsigned int param_2,char *out)
 void func_000D5360(int *param_1,unsigned int param_2,char *out)
 {
  struct M16 { int m[16]; };
- int func_00110300(...); int func_00110060(...); int func_00011CB0(...); int func_0013E469(...); extern char D_001DAE24;
+ int func_00110300(...); int func_00110060(...); int MatrixStore(...); int func_0013E469(...); extern char D_001DAE24;
  __declspec(align(16)) M16 local;
  char error[256];
  int obj=func_00110300(*(int *)(*param_1+0x2c),param_2,0);
  if(obj!=0) {
   *(int *)(out+4)=obj; func_00110060(obj,&local);
   *(M16 *)(out+0x10)=local;
-  func_00011CB0(out+0x50,out+0x10);
+  MatrixStore(out+0x50,out+0x10);
   return;
  }
  func_0013E469(error,&D_001DAE24,param_2);
@@ -375,13 +375,13 @@ void func_000D5360(int *param_1,unsigned int param_2,char *out)
 bool func_000D53E0(int *param_1,unsigned int param_2,char *out)
 {
  struct M16 { int m[16]; };
- int func_00110300(...); int func_00110060(...); int func_00011CB0(...);
+ int func_00110300(...); int func_00110060(...); int MatrixStore(...);
  __declspec(align(16)) M16 local;
  int obj=func_00110300(*(int *)(*param_1+0x2c),param_2,0);
  if(obj!=0) {
   *(int *)(out+4)=obj; func_00110060(obj,&local);
   *(M16 *)(out+0x10)=local;
-  func_00011CB0(out+0x50,out+0x10);
+  MatrixStore(out+0x50,out+0x10);
   return true;
  }
  return false;

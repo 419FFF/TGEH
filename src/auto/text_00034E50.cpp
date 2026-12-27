@@ -35,7 +35,7 @@ static __declspec(noinline) void func_00034A60(Entity34E50 *entity, Query34E50 *
   float func_00131240(float);
   void func_0012FCF0(float *, float);
   void func_001105E0(int, const float *, int);
-  void func_00011CB0(float *, const float *);
+  void MatrixStore(float *, const float *);
   float forward[4];
   float normal[4];
   __declspec(align(16)) float matrix[16];
@@ -59,7 +59,7 @@ static __declspec(noinline) void func_00034A60(Entity34E50 *entity, Query34E50 *
       func_0012FCF0(matrix, 0.05f);
   }
   func_001105E0(entity->h2c, matrix, 0);
-  func_00011CB0(state->m10, matrix);
+  MatrixStore(state->m10, matrix);
 }
 
 #pragma optimize("y", on)
@@ -73,7 +73,7 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
   extern Ignore34E50 D_002EDDE8[];
   extern char D_001D4278, D_001D3CB8, D_001D4254, D_001D4234, D_001D3E34, D_001D4220;
   void vec3_scale(Vec34E50 *, const Vec34E50 *, float);
-  void func_00011CB0(float *, const float *);
+  void MatrixStore(float *, const float *);
   void func_001105E0(int, const float *, int);
   void func_00110000(int);
   void func_0005CCC0(int);
@@ -120,7 +120,7 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
     p->f3a0 += D_001E461C;
     if (p->f3a0 > p->f3a4) {
       p->s0 = 2;
-      func_00011CB0(p->m10, p->m360);
+      MatrixStore(p->m10, p->m360);
       func_001105E0(self->h2c, p->m360, 0);
       func_00110000(self->h2c);
       p->f98 = 0.0f;
@@ -235,9 +235,9 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
         }
       }
     }
-    func_00011CB0(p->m10, matrix);
+    MatrixStore(p->m10, matrix);
     func_001105E0(self->h2c, matrix, 1);
-    if (query.flags & 0x20) func_00011CB0(p->m10, p->m50);
+    if (query.flags & 0x20) MatrixStore(p->m10, p->m50);
     if (query.flags & 0x40) func_00034A60(self, &query, p);
     if (p->i324 == 1) {
       if (p->c1a0) {

@@ -99,7 +99,7 @@
     box.x = 50.0f;
     box.z = 200.0f;
     box.y = h;
-    _func_00011CB0(M1, a);
+    MatrixStore(M1, a);
     CP3B(M1 + 12, &mid.x);
     _func_0012F7A0(M1 + 12, a);
     BEGIN(500);
@@ -241,7 +241,7 @@
             BAD;
         }
 
-        _func_00011CB0(g, M2);
+        MatrixStore(g, M2);
         best = dist;
         found = true;
         bestA = valA;
@@ -381,7 +381,7 @@
     _func_0012ECA0(mid, 0.5f);
     a[13] = (b[13] + a[13]) * 0.5f;
     SIZE1
-    _func_00011CB0(M1, a);
+    MatrixStore(M1, a);
     POS(M1, mid);
     _func_0012F7A0(M1 + 12, a);
     BEGIN(500);
@@ -479,7 +479,7 @@
             found = false;
             continue;
         }
-        _func_00011CB0(g, M2);
+        MatrixStore(g, M2);
         best = dist;
         found = true;
         bestA = valA;

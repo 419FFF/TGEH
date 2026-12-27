@@ -100,7 +100,7 @@ void _func_0003DA60(char *a, char *b)
     void _func_0002E990(void*, int); void _func_00131270(float, float*, float*); int _func_000A1F50(int);
     float *_func_0009C7A0(void*, void*, int); void _func_0012F670(float*, float*, void*); float _func_0012EA60(float*);
     float _func_00131610(float, float); float _func_00131210(float); void _func_0012F120(float*);
-    void _func_0012FE20(float*, int, float, int); void _func_00011CB0(void*, void*); void _func_000A1D10(int, int, int, void*, float, int);
+    void _func_0012FE20(float*, int, float, int); void MatrixStore(void*, void*); void _func_000A1D10(int, int, int, void*, float, int);
     void _func_0012ECA0(float*, float); float _func_0012E940(float*); float _func_0012E910(float*); void _func_0012EC80(float*, float);
     void _func_00068F90(void*, float*, void*); void _func_0012ED20(float*, float*, float); void _func_0002E300();
     void _func_0006D7A0(void*, void*, MoveQuery*); char *_func_0009CC90(void*, void*);
@@ -156,7 +156,7 @@ void _func_0003DA60(char *a, char *b)
         m.m[12] = *(float*)(b + 0x40);
         m.m[13] = *(float*)(b + 0x44);
         m.m[14] = *(float*)(b + 0x48);
-        _func_00011CB0(b + 0x10, &m);
+        MatrixStore(b + 0x10, &m);
     }
     _D_00307CF8 = 1;
     *(int*)(b + 0x174) = 3;
@@ -210,7 +210,7 @@ void _func_0003DA60(char *a, char *b)
     _func_0006D7A0(a, b + 0x10, &st);
     if (st.platform.m[0] != 0.0f) _D_00307D70 = st.platform;
     if (st.hit & 0x20) {
-        _func_00011CB0(b + 0x10, b + 0x50);
+        MatrixStore(b + 0x10, b + 0x50);
         *(float*)(b + 0x9c) = 0.0f;
     }
     float moved = *(float*)(b + 0x44) - oldY;
@@ -301,7 +301,7 @@ void _func_0003DA60(char *a, char *b)
     if (*(float*)(b + 0x9c) >= 0.0f) *(float*)(b + 0x364) = 0.0f;
     else if (*(float*)(b + 0x9c) < -2500.0f) *(int*)b = 0xa;
     if (st.hit & 0x20) {
-        _func_00011CB0(b + 0x10, b + 0x50);
+        MatrixStore(b + 0x10, b + 0x50);
         *(char*)(b + 0x1a9) = 1;
     }
     if (st.hit & 0x40) {

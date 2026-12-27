@@ -558,7 +558,7 @@ void _func_000A0780(void)
     extern int D_00313B4C;
     extern unsigned char func_0009F820();
     extern void func_0009F990();
-    extern int func_00083200(int), func_00110060(int, void *), func_00011CB0(void *, void *), func_00063090(void *);
+    extern int func_00083200(int), func_00110060(int, void *), MatrixStore(void *, void *), func_00063090(void *);
     extern int func_0009F890(float, float, void *), func_0012ECA0(void *, float), func_0012F7A0(void *, void *), func_000A05D0(bool);
     __declspec(align(16)) float view_matrix[16];
     __declspec(align(16)) float basis[16];
@@ -592,7 +592,7 @@ void _func_000A0780(void)
         return;
     }
     func_00110060(D_00313B60, view_matrix);
-    func_00011CB0(basis, view_matrix);
+    MatrixStore(basis, view_matrix);
     origin[3] = 1.0f;
     basis[12] += basis[0] * D_003115DC;
     basis[13] += basis[1] * D_003115DC;

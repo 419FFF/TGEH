@@ -70,7 +70,7 @@ extern "C" void func_00110550(int a, char *p, int c)
 {
   extern int D_00329238;
   void func_0010FC60(char *);
-  void func_00011CB0(void *, void *);
+  void MatrixStore(void *, void *);
   void func_0010F970(int, char *, int, int, int, int, void *, void *);
   void func_0010F930(char *);
   __declspec(align(16)) float m1[16];
@@ -78,9 +78,9 @@ extern "C" void func_00110550(int a, char *p, int c)
   unsigned int i;
   func_0010FC60(p);
   i = *(unsigned char *)(p + 0x23);
-  func_00011CB0(m0, p + (i + 1) * 0x40);
+  MatrixStore(m0, p + (i + 1) * 0x40);
   if (*(int *)(p + 0xd4) == D_00329238) i = 1 - i;
-  func_00011CB0(m1, p + (i + 1) * 0x40);
+  MatrixStore(m1, p + (i + 1) * 0x40);
   func_0010F970(a, p, 0, c, 1, c, m0, m1);
   *(unsigned short *)(p + 0x20) |= 2;
   func_0010F930(p);
@@ -188,7 +188,7 @@ void func_00110760(int param_1)
 extern float D_001D333C;
 extern int D_00329238;
 int func_0010FC60(int);
-void func_00011CB0(void *,void *);
+void MatrixStore(void *,void *);
 int func_0010F970(...);
 int func_0010F930(int);
 int func_0013E9DB(int);
@@ -642,7 +642,7 @@ bool _func_001118C0(float *matrix, float *half, int unused, float *p0, float *p1
   return true;
 }
 
-extern void _func_00011CB0(float *, int);
+extern void MatrixStore(float *, int);
 extern void _func_0012F3C0(float *);
 extern float _func_00131210(float);
 // Separating axis test between two oriented boxes: the box with half extents half_a at the
@@ -653,7 +653,7 @@ bool obb_overlap_test(float *half_a, int src, float *half_b)
   __declspec(align(16)) float m[16];
   float a[16];
   float f, t, r;
-  _func_00011CB0(m, src);
+  MatrixStore(m, src);
   _func_0012F3C0(m);
   a[0] = _func_00131210(m[0]);
   a[1] = _func_00131210(m[1]);

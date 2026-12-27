@@ -88,7 +88,7 @@ void func_0002C170(int object)
   void func_001100A0(int, int **);
   void func_00102E80(int);
   void vec3_scale(int *, int *, float);
-  void func_00011CB0(int *, const int *);
+  void MatrixStore(int *, const int *);
   void vec3_add_to(int *, const int *);
   void func_001105E0(int, const int *, int);
   void vec3_sub(int *, const int *, const int *);
@@ -150,7 +150,7 @@ void func_0002C170(int object)
         state[0x1c] = 0;
       }
       vec3_scale(offset, state + 0x14, fraction * timers[0x1b]);
-      func_00011CB0(pose, state + 4);
+      MatrixStore(pose, state + 4);
       vec3_add_to(pose + 12, offset);
       func_001105E0(state[1], pose, 0);
       newPosition[0] = pose[12];
@@ -239,7 +239,7 @@ void func_0002C170(int object)
       func_00102E80(sound_find(object, &D_001D3AA8));
     }
       vec3_scale(returnMovement, state + 0x14, fraction * timers[0x1b]);
-      func_00011CB0(returnPose, state + 4);
+      MatrixStore(returnPose, state + 4);
       vec3_add_to(returnPose + 12, returnMovement);
       func_001105E0(state[1], returnPose, 0);
       return;
@@ -309,7 +309,7 @@ void func_0002C770(int object)
   void func_00102E80(int);
   float func_00047C90(int, int, int);
   void vec3_scale(int *, int *, float);
-  void func_00011CB0(int *, const int *);
+  void MatrixStore(int *, const int *);
   void vec3_add_to(int *, const int *);
   void func_001105E0(int, const int *, int);
   void vec3_sub(int *, const int *, const int *);
@@ -437,7 +437,7 @@ void func_0002C770(int object)
         else
           vec3_scale(movement, state + 4, fraction * time[0x1b] + time[0x1a]);
       }
-      func_00011CB0(pose, state + 4);
+      MatrixStore(pose, state + 4);
       vec3_add_to(pose + 12, movement);
       func_001105E0(*(int *) (object + 0x2c), pose, 0);
       newPosition[0] = pose[12];
@@ -538,7 +538,7 @@ void func_0002C770(int object)
         vec3_scale(returnMovement, state + 0xc, (time[0x1b] + time[0x1a]) * fraction);
       else
         vec3_scale(returnMovement, state + 4, (time[0x1b] + time[0x1a]) * fraction);
-      func_00011CB0(playerPose, state + 4);
+      MatrixStore(playerPose, state + 4);
       vec3_add_to(playerPose + 12, returnMovement);
       func_001105E0(*(int *) (object + 0x2c), playerPose, 0);
       return;

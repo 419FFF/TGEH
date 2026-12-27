@@ -90,7 +90,7 @@ struct MoveArgs
   int node; V3 velocity; int actor; int unk14[6]; NearList *nearby;
 };
 struct Ground { int tri; int obj; float tm[16]; V4 point; };
-void func_00011CB0(void *, void *);
+void MatrixStore(void *, void *);
 void func_0012E590(void *, void *);
 char func_0006B690(void *, void *, int, void *, void *, int, void *, float, void *, void *);
 void func_0012F7A0(void *, void *);
@@ -141,7 +141,7 @@ void func_0006C850(uint *param_1, int *param_2)
     int a; M4 *mtx; V3 pos; int world; V3 contact; int b; float slope; int c; int *d; int e; int pad[3];
   };
   struct Ground { int tri; int obj; float tm[16]; V4 point; };
-  void func_00011CB0(void *, void *);
+  void MatrixStore(void *, void *);
   void func_0012E590(void *, void *);
   char func_0006B690(void *, void *, int, void *, void *, int, void *, float, void *, void *);
   void func_0012F7A0(void *, void *);
@@ -172,7 +172,7 @@ void func_0006C850(uint *param_1, int *param_2)
   register float *o = (float *) param_1;
   int *node = (int *) (*param_2);
   float *ctx = (float *) param_2;
-  func_00011CB0(&world, node);
+  MatrixStore(&world, node);
   func_0012E590(((char *) node) + 0x30, param_2 + 1);
   if (param_1[0] & 4)
   {
@@ -180,13 +180,13 @@ void func_0006C850(uint *param_1, int *param_2)
     M4 out;
     u32 tri;
     char *found;
-    func_00011CB0(&cur, (void *) (*param_2));
+    MatrixStore(&cur, (void *) (*param_2));
     if (func_0006B690(&cur, &world, param_2[0xb], param_1 + 7, param_1 + 10, param_2[4], &out, 20.0f, &tri, &found) && ((found == 0) || (found[0x13] != 0x22)))
     {
       char *hit = found;
 
-      func_00011CB0(param_1 + 0x14, &out);
-      func_00011CB0((void *) (*param_2), &out);
+      MatrixStore(param_1 + 0x14, &out);
+      MatrixStore((void *) (*param_2), &out);
       param_1[0x10] |= 1;
       param_1[0x4d] = tri;
       param_1[0x4e] = (uint) hit;
@@ -293,12 +293,12 @@ void func_0006C850(uint *param_1, int *param_2)
     start.x = ctx[8];
     start.y = ctx[9] - (ctx[6] - ctx[0xc]);
     start.z = ctx[10];
-    func_00011CB0(&inv, (void *) (*param_2));
+    MatrixStore(&inv, (void *) (*param_2));
     func_0012F7A0(&start, &inv);
     inv.m[12] = start.x;
     inv.m[13] = start.y;
     inv.m[14] = start.z;
-    func_00011CB0(D_002EEA00, &inv);
+    MatrixStore(D_002EEA00, &inv);
     *(V3 *) D_002EEA40 = scale;
     if (param_1[0x10] & 0x100)
     {

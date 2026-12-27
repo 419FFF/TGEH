@@ -23,7 +23,7 @@ void func_0003BED0(int owner, int state)
   int func_00103960(...);
   int func_0012E6D0(...);
   int func_00100270(...);
-  int func_00011CB0(...);
+  int MatrixStore(...);
   int func_0012E750(...);
   int func_00110420(...);
   int func_00110480(...);
@@ -59,7 +59,7 @@ void func_0003BED0(int owner, int state)
     obj = func_00100270(**(int **)(state + 0x324), *(int *)(state + 0x324), &loc, 0x41200000, 0);
     base = *(int *)(*(int *)(state + 0x310) + 4);
     func_0012E6D0(obj + 0x50, base + 0x10, base);
-    func_00011CB0(obj + 0x10, state + 0x330);
+    MatrixStore(obj + 0x10, state + 0x330);
     func_0012E750(obj + 0x5c);
     func_00110420(**(int **)(state + 0x324), **(int **)(**(int **)(state + 0x324) + 0x2c));
     func_00110480(*(int *)(state + 0x37c), **(int **)(state + 0x324), 0);

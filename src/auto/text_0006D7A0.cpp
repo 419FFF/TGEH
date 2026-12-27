@@ -27,7 +27,7 @@ extern int func_0011BDD0(int, int);
 #pragma intrinsic(memcpy, memset)
 void func_0006D7A0(SweepObject *self, SweepMatrix *m, SweepQuery *query)
 {
-  int func_00011CB0(...);
+  int MatrixStore(...);
   int func_000696A0(SweepVec *, float, SweepList *, SweepObject *);
   int func_0012E590(...);
   int func_0012E5F0(...);
@@ -56,7 +56,7 @@ void func_0006D7A0(SweepObject *self, SweepMatrix *m, SweepQuery *query)
   SweepList *list;
 
   query->result = 0;
-  func_00011CB0(&saved, m);
+  MatrixStore(&saved, m);
   list = query->list;
   if (list == 0) {
     func_000696A0(&m->pos, 250.0f, &local, self);

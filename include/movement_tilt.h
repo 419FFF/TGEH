@@ -19,7 +19,7 @@ static __declspec(noinline) void func_00034B80(char *state, char *query, int obj
     void func_0012FC50(float *, float);
     void func_0012F270(float *, const float *);
     void func_001105E0(int, const float *, int);
-    void func_00011CB0(char *, const float *);
+    void MatrixStore(char *, const float *);
 
     int &obj = object;
     float v[4];
@@ -74,7 +74,7 @@ static __declspec(noinline) void func_00034B80(char *state, char *query, int obj
     func_0012FC50(m, -*(float *)(state + 0x358));
     func_0012F270(m, m2);
     func_001105E0(*(int *)(obj + 0x2c), m, 0);
-    func_00011CB0(state + 0x10, m);
+    MatrixStore(state + 0x10, m);
 }
 
 #endif

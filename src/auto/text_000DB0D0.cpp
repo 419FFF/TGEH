@@ -37,7 +37,7 @@ void func_000DA0A0(void);
 void func_0012F120(void *);
 int func_001313C0(float);
 void func_00110330(int, int);
-void func_00011CB0(float *, float *);
+void MatrixStore(float *, float *);
 void vec3_scale(float *, int, float);
 void func_0012F7A0(float *, float *);
 void func_001105E0(int, float *, int);
@@ -307,7 +307,7 @@ void func_000DB0D0(Obj_DB0D0 *s)
             func_000DA570();
         }
     }
-    func_00011CB0(mtx, s->m10);
+    MatrixStore(mtx, s->m10);
     vec3_scale(tv, s->node, -1.0f);
     func_0012F7A0(tv, s->m10);
     mtx[12] = tv[0];

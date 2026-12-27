@@ -289,7 +289,7 @@ static __declspec(noinline) void func_0008DEC0(char *self, float *out, int cente
 // heading, and draws each one that is over the ground (or all of them when force is set).
 static __declspec(noinline) void func_0008E140(int *entry, float *camera, char force)
 {
-  void func_00011CB0(void *, int);
+  void MatrixStore(void *, int);
   int func_00131460(float);
   float func_00131610(float, float);
   void func_00131270(float, float *, float *);
@@ -314,7 +314,7 @@ static __declspec(noinline) void func_0008E140(int *entry, float *camera, char f
   int i;
   int object = *entry;
 
-  func_00011CB0(&world, object);
+  MatrixStore(&world, object);
   world.row[3].x = camera[12];
   world.row[3].y = *(float *)(object + 0x4c) + *(float *)(object + 0x58);
   world.row[3].z = camera[14];
@@ -340,7 +340,7 @@ static __declspec(noinline) void func_0008E140(int *entry, float *camera, char f
   }
 }
 extern float D_001D3ADC,D_001D27EC,float_0_0;
-extern void __cdecl func_00011CB0(void*,int);
+extern void __cdecl MatrixStore(void*,int);
 extern void __cdecl func_0008D760(int,void*);
 extern void __cdecl vec3_sub(void*,float*,float*);
 extern float __cdecl vec3_length(void*);
@@ -382,7 +382,7 @@ static __declspec(noinline) void func_0008E590(ShadowEntry *entry, ShadowVec *ce
 
   if (to->x != from->x || to->z != from->z) {
     object = entry->object;
-    func_00011CB0(&world, object);
+    MatrixStore(&world, object);
     world.row[3].x = *(float *)(object + 0x48);
     world.row[3].y = *(float *)(object + 0x4c) + *(float *)(object + 0x58);
     world.row[3].z = *(float *)(object + 0x50);

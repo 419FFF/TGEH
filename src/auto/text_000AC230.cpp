@@ -258,7 +258,7 @@ void door_update_all()
     void func_0012E590(void *, void *);
     void func_001105E0(void *, void *, int);
     void func_0012F730(void *, void *, void *);
-    void func_00011CB0(void *, void *);
+    void MatrixStore(void *, void *);
     void func_000696A0(void *, float, void *, int);
     void func_00110060(void *, void *);
     void func_0012F7A0(void *, void *);
@@ -297,7 +297,7 @@ void door_update_all()
                 DoorMatrix door_box;
                 DoorVec4 ext;
 
-                func_00011CB0(&door_box, &door_mtx);
+                MatrixStore(&door_box, &door_mtx);
                 DoorObject *obj = door_objects[i];
                 copy_vec(&ext.x, obj->extent);
                 copy_vec(door_box.m[3], &ext.x);

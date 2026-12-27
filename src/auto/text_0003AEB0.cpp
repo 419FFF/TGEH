@@ -106,7 +106,7 @@ void vec3_sub(LadderVec *, LadderVec *, LadderVec *);
 void func_0012F7A0(LadderVec *, float *);
 void func_0012F5B0(LadderVec *, LadderVec *, float *);
 char func_00069E60(LadderVec *, LadderVec *, void *, LadderHit *, int);
-void func_00011CB0(void *, void *);
+void MatrixStore(void *, void *);
 void func_000696A0(LadderVec *, float, PathBuf *, LadderObj *);
 char func_0006B690(LadderMtx *, LadderMtx *, PathBuf *, LadderVec *, LadderVec *, int *, LadderMtx *, float, int *, int *);
 void vec3_scale(LadderVec *, LadderVec *, float);
@@ -215,8 +215,8 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
       PathBuf buf;
       int r0, r1;
       func_00115170(a->skeleton, 0, &bone);
-      func_00011CB0(&src, p->mtx);
-      func_00011CB0(&dst, &src);
+      MatrixStore(&src, p->mtx);
+      MatrixStore(&dst, &src);
       int h1 = func_00115100(a->skeleton, D_001D3448);
       int h2 = func_00115100(a->skeleton, D_001D31B8);
       func_00115170(a->skeleton, h1, &m1);
@@ -230,7 +230,7 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
         func_0003AC60(a);
         p->state = 0xe;
         p->vel.Set(0.0f, 0.0f, 0.0f);
-        func_00011CB0(p->exitMtx, &out);
+        MatrixStore(p->exitMtx, &out);
         D_00307D0C = r0;
         D_003080F8 = r1;
         return;
@@ -340,7 +340,7 @@ static void ladder_update_old(int a, char *p)
   void func_0012F7A0(float *, void *);
   void func_0012F5B0(float *, float *, void *);
   char func_00069E60(float *, float *, void *, void *, int);
-  void func_00011CB0(void *, void *);
+  void MatrixStore(void *, void *);
   void func_000696A0(void *, float, void *, int);
   char func_0006B690(float *, float *, void *, void *, void *, void *, float *, float, int *, int *);
   void vec3_scale(float *, void *, float);
@@ -474,8 +474,8 @@ static void ladder_update_old(int a, char *p)
       int h1, h2;
       float d;
       func_00115170(*(int *)(a + 0x98), 0, bone);
-      func_00011CB0(src, p + 0x10);
-      func_00011CB0(dst, src);
+      MatrixStore(src, p + 0x10);
+      MatrixStore(dst, src);
       h1 = func_00115100(*(int *)(a + 0x98), D_001D3448);
       h2 = func_00115100(*(int *)(a + 0x98), D_001D31B8);
       func_00115170(*(int *)(a + 0x98), h1, m1);
@@ -491,7 +491,7 @@ static void ladder_update_old(int a, char *p)
         *(int *)(p + 0x98) = 0;
         *(int *)(p + 0x9c) = 0;
         *(int *)(p + 0xa0) = 0;
-        func_00011CB0(p + 0x410, out);
+        MatrixStore(p + 0x410, out);
         D_00307D0C = r0;
         D_003080F8 = r1;
         return;
@@ -588,7 +588,7 @@ static void ladder_update_old(int a, char *p)
   }
 }
 
-void _func_0003B8D0(int a, undefined4 *p) { int object_get_property(...); int anim_play(...); int _func_00011CB0(...); int _func_0007BAC0(...); int find_object_by_name(...); int _func_0009D280(...); char _func_00104600(...); int _func_00101270(...); extern undefined D_001D45F0,D_001D45E0,D_001E3A60; int *q=(int*)object_get_property(a,&D_001D45F0,0); anim_play(a+100,2,q[0],q[1],q[2],0x3e4ccccd); p[0x36c/4]=0;p[0x310/4]=0;_func_00011CB0((char*)p+0x320,(char*)p+0x410);int x=p[0x450/4];p[0x360/4]=x;p[0x364/4]=p[0x454/4];p[0x368/4]=p[0x458/4];_func_0007BAC0(*(int*)(x+0x2c),x);_func_0009D280(find_object_by_name(&D_001D45E0));if(!_func_00104600())_func_00101270(0,&D_001E3A60,0);}
+void _func_0003B8D0(int a, undefined4 *p) { int object_get_property(...); int anim_play(...); int MatrixStore(...); int _func_0007BAC0(...); int find_object_by_name(...); int _func_0009D280(...); char _func_00104600(...); int _func_00101270(...); extern undefined D_001D45F0,D_001D45E0,D_001E3A60; int *q=(int*)object_get_property(a,&D_001D45F0,0); anim_play(a+100,2,q[0],q[1],q[2],0x3e4ccccd); p[0x36c/4]=0;p[0x310/4]=0;MatrixStore((char*)p+0x320,(char*)p+0x410);int x=p[0x450/4];p[0x360/4]=x;p[0x364/4]=p[0x454/4];p[0x368/4]=p[0x458/4];_func_0007BAC0(*(int*)(x+0x2c),x);_func_0009D280(find_object_by_name(&D_001D45E0));if(!_func_00104600())_func_00101270(0,&D_001E3A60,0);}
 
 void func_0003B990(int a, char *p)
 {
@@ -605,7 +605,7 @@ void func_0003B990(int a, char *p)
   void func_00028AE0(int);
   void func_00110420(int, int);
   void func_00110480(int, int, int);
-  void func_00011CB0(void *, void *);
+  void MatrixStore(void *, void *);
   void func_00110000(int);
   void func_000F8FA0(int);
   void func_0005F310(int);
@@ -646,7 +646,7 @@ void func_0003B990(int a, char *p)
       } else {
         func_00110420(*(int *)(a + 0x2c), **(int **)(*(int *)(a + 0x2c) + 0x2c));
         func_00110480(*(int *)(p + 0x368), *(int *)(a + 0x2c), 8);
-        func_00011CB0(p + 0x10, p + 0x320);
+        MatrixStore(p + 0x10, p + 0x320);
         func_001105E0(*(int *)(a + 0x2c), p + 0x10, 1);
         func_00110000(*(int *)(a + 0x2c));
         func_000F8FA0(a);

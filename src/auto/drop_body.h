@@ -97,7 +97,7 @@
   extern char D_001D5054[], D_001D34CC[];
   int func_00110060(...), func_0012F7A0(...), func_001031C0(...), func_00103990(...), func_000F8F40(...);
   int func_00069540(DropVec4 *, float, DropTris *, int);
-  int func_00011CB0(...), func_0012F120(...);
+  int MatrixStore(...), func_0012F120(...);
   int func_0012F610(...), vec3_sub(...), vec3_cross(...), func_0012E650(...), func_000473B0(...);
   int func_00068DA0(...), func_0012F5B0(...), func_001105E0(...), func_001100A0(...), func_0012F4C0(...);
   void func_0012FCF0(DropMatrix *, float);
@@ -208,7 +208,7 @@
     if (func_00069E60(&rayFrom, &rayTo, &tris, &hit, 0))
     {
       COPY_VEC3(q + 0x308, &hit.point);
-      func_00011CB0(q + 0x270, &m);
+      MatrixStore(q + 0x270, &m);
       COPY_VEC3(q + 0x2a0, &start);
       *(float *)(q + 0x2f8) = start.y - hit.point.y - *(float *)(g_player + 0xf8) * 2.0f;
       *(float *)(q + 0x2f0) = 0.26179942f;

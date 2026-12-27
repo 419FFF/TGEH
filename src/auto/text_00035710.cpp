@@ -34,7 +34,7 @@ static __declspec(noinline) void func_00034A60(Entity34E50 *entity, Query34E50 *
   float func_00131240(float);
   void func_0012FCF0(float *, float);
   void func_001105E0(int, const float *, int);
-  void func_00011CB0(float *, const float *);
+  void MatrixStore(float *, const float *);
   float forward[4];
   float normal[4];
   __declspec(align(16)) float matrix[16];
@@ -58,7 +58,7 @@ static __declspec(noinline) void func_00034A60(Entity34E50 *entity, Query34E50 *
       func_0012FCF0(matrix, 0.05f);
   }
   func_001105E0(entity->h2c, matrix, 0);
-  func_00011CB0(state->m10, matrix);
+  MatrixStore(state->m10, matrix);
 }
 
 #pragma optimize("y", on)

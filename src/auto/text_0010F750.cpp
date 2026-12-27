@@ -231,7 +231,7 @@ void func_0010FC60(int param_1)
   extern int D_00329238;
   int func_00115E90(...);
   int func_0012F250(...);
-  int func_00011CB0(...);
+  int MatrixStore(...);
   int *s;
   int q;
   unsigned int a, b, c;
@@ -254,7 +254,7 @@ void func_0010FC60(int param_1)
       b = *(unsigned char *)(q + 0x23);
       m = s[6];
       if ((*(unsigned char *)((int)s + 6) & 1) != 0) {
-        func_00011CB0((a + 1) * 0x40 + param_1, (b + 1) * 0x40 + q);
+        MatrixStore((a + 1) * 0x40 + param_1, (b + 1) * 0x40 + q);
       } else {
         func_0012F250((a + 1) * 0x40 + param_1, (int)s + m * 0x40 + 0x20, (b + 1) * 0x40 + q);
       }
@@ -266,7 +266,7 @@ void func_0010FC60(int param_1)
         b = 1 - b;
       }
       if ((*(unsigned char *)((int)s + 6) & 1) != 0) {
-        func_00011CB0((c + 1) * 0x40 + param_1, (b + 1) * 0x40 + *s);
+        MatrixStore((c + 1) * 0x40 + param_1, (b + 1) * 0x40 + *s);
       } else {
         func_0012F250((c + 1) * 0x40 + param_1, (int)s + m * 0x40 + 0x20, (b + 1) * 0x40 + *s);
       }

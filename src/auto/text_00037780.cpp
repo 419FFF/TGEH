@@ -132,7 +132,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
     void func_00068F90(SpinSurface *, SpinVec *, char *);
     void func_0002E300(void);
     void func_0006D7A0(SpinObject *, SpinMatrix *, SpinMove *);
-    void func_00011CB0(SpinMatrix *, SpinMatrix *);
+    void MatrixStore(SpinMatrix *, SpinMatrix *);
     void func_00110330(int, int);
     void func_000120B0(void *, float, int, int);
     int func_00103210(char *);
@@ -212,7 +212,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
         result = first;
         state->surface = move.surface;
         if (first & 0x20) {
-            func_00011CB0(&state->matrix, &state->previous);
+            MatrixStore(&state->matrix, &state->previous);
             if (state->bounced) {
                 state->bounced = 0;
             } else {
@@ -298,7 +298,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
             state->velocity.y = 0;
         }
         if (state->delay > 0.0f)
-            func_00011CB0(&state->matrix, &state->previous);
+            MatrixStore(&state->matrix, &state->previous);
         func_00110330(state->prop, 1);
         if (D_00307D08->buttons[D_00313A88].pressed)
             state->idleTime = 0;
@@ -670,7 +670,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
   void func_0002F450(HeroH *, HeroStateH *);
   char func_000B5650(int);
   void func_0006D7A0(HeroH *, MatrixH *, MoveH *);
-  void func_00011CB0(MatrixH *, MatrixH *);
+  void MatrixStore(MatrixH *, MatrixH *);
   void func_00110330(int, int);
   int func_00103210(char *);
   void func_00103960(int, HeroH *, int);
@@ -746,7 +746,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
   D_00307DD8 = move.unke8;
   D_003080B8 = move.contact;
   if (move.result & 0x20) {
-    func_00011CB0(&state->matrix, &state->previous);
+    MatrixStore(&state->matrix, &state->previous);
     if (state->bounced) {
       state->bounced = 0;
       state->speed = state->velocity.x = state->velocity.z = 0;
@@ -758,7 +758,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
     }
   }
   if (state->matrix.m[13] > state->previous.m[13])
-    func_00011CB0(&state->matrix, &state->previous);
+    MatrixStore(&state->matrix, &state->previous);
   if ((move.result & 0x10) && state->velocity.y < 0.0f && hero->height * 1.5f < move.stepHeight) {
     state->state = 0x10;
     state->ledgeHeight = move.ledgeHeight;
@@ -788,7 +788,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
   if (move.result & 1) {
     state->state = 0xe;
     set_vec3h(&state->velocity, 0, 0, 0);
-    func_00011CB0(&state->matrix410, &move.matrix);
+    MatrixStore(&state->matrix410, &move.matrix);
     D_00307D0C = move.unk134;
     D_003080F8 = move.unk138;
     func_00110330(state->prop, 0);
