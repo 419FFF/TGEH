@@ -15,7 +15,7 @@ extern "C" char *strcat(char *, const char *);
 struct Clip { char unk0[0x310]; char *name; int unk314; char unk318[4]; unsigned char unk31c; };
 struct Channel { Clip *clip; int unk4; int state; unsigned char unkC; char unkD[7]; int buffers[5]; char unk28[4]; char *name; int unk30; };
 
-void func_00068100(int param_1)
+void func_00068100(int obj_ptr)
 {
   unsigned char func_000680B0(int);
   unsigned char func_00068090(int, int);
@@ -27,53 +27,56 @@ void func_00068100(int param_1)
   static unsigned char D_002F7EF8;
   extern unsigned char D_002F7EF9;
   extern const float float_0_0;
-  struct Obj { int unk0; float t; int state; int unkC[2]; int h14; int h18; int unk1C[6]; unsigned char f34, f35; int m38; int m3c; };
-  Obj *s = (Obj *)param_1;
+  struct Obj { int unk0; float fade; int phase; int unkC[2]; int snd_h14; int snd_h18; int unk1C[6]; unsigned char side_a_done, side_b_done; int m38; int m3c; };
+  Obj *s = (Obj *)obj_ptr;
 
-  if (func_000680B0(param_1)) {
-    switch (s->state) {
+  /* Two-part door/gate animation driven by a small phase machine: 1 resets,
+   * 2 waits for both sides to finish their checks, 3 opens and plays the
+   * sound loop, 4 closes. Side B is only used when D_002F7EF8 is set. */
+  if (func_000680B0(obj_ptr)) {
+    switch (s->phase) {
     case 1:
-      s->t = 0.0f;
-      func_00067F50(param_1, 0);
-      if (D_002F7EF8) func_00067F50(param_1, 1);
+      s->fade = 0.0f;
+      func_00067F50(obj_ptr, 0);
+      if (D_002F7EF8) func_00067F50(obj_ptr, 1);
       {
-        s->f34 = 0;
-        if (D_002F7EF8) s->f35 = 0;
+        s->side_a_done = 0;
+        if (D_002F7EF8) s->side_b_done = 0;
       }
-      s->state = 2;
+      s->phase = 2;
       break;
     case 2:
-      if (func_00068090(param_1, 0) && !s->f34) s->f34 = 1;
-      if (D_002F7EF8 && func_00068090(param_1, 1) && !s->f35) s->f35 = 1;
-      s->t = 0.0f;
-      func_00067E60(param_1, 0);
-      if (D_002F7EF8) func_00067E60(param_1, 1);
-      if (s->f34 && (!D_002F7EF8 || s->f35)) {
-        s->t = 0.0f;
-        func_00067E60(param_1, 0);
-        if (D_002F7EF8) func_00067E60(param_1, 1);
-        func_00068050(param_1, 0);
-        if (D_002F7EF8) func_00068050(param_1, 1);
-        s->state = 3;
+      if (func_00068090(obj_ptr, 0) && !s->side_a_done) s->side_a_done = 1;
+      if (D_002F7EF8 && func_00068090(obj_ptr, 1) && !s->side_b_done) s->side_b_done = 1;
+      s->fade = 0.0f;
+      func_00067E60(obj_ptr, 0);
+      if (D_002F7EF8) func_00067E60(obj_ptr, 1);
+      if (s->side_a_done && (!D_002F7EF8 || s->side_b_done)) {
+        s->fade = 0.0f;
+        func_00067E60(obj_ptr, 0);
+        if (D_002F7EF8) func_00067E60(obj_ptr, 1);
+        func_00068050(obj_ptr, 0);
+        if (D_002F7EF8) func_00068050(obj_ptr, 1);
+        s->phase = 3;
       }
       break;
     case 3:
-      s->t += 0.0319999978f;
-      if (s->t > 1.0f) s->t = 1.0f;
-      func_00067E60(param_1, 0);
-      if (D_002F7EF8) func_00067E60(param_1, 1);
-      if (s->m38 == 0 || s->m38 == 2) func_001393E0(s->h14, D_002F7EF9);
-      if (D_002F7EF8 && (s->m3c == 0 || s->m3c == 2)) func_001393E0(s->h18, D_002F7EF9);
+      s->fade += 0.0319999978f;
+      if (s->fade > 1.0f) s->fade = 1.0f;
+      func_00067E60(obj_ptr, 0);
+      if (D_002F7EF8) func_00067E60(obj_ptr, 1);
+      if (s->m38 == 0 || s->m38 == 2) func_001393E0(s->snd_h14, D_002F7EF9);
+      if (D_002F7EF8 && (s->m3c == 0 || s->m3c == 2)) func_001393E0(s->snd_h18, D_002F7EF9);
       break;
     case 4:
-      s->t -= 0.0319999978f;
-      if (s->t <= 0.0f) s->t = 0.0f;
-      func_00067E60(param_1, 0);
-      if (D_002F7EF8) func_00067E60(param_1, 1);
-      if ((long double)float_0_0 == (long double)s->t) {
-        func_00067EF0(param_1, 0);
-        if (D_002F7EF8) func_00067EF0(param_1, 1);
-        s->state = 0;
+      s->fade -= 0.0319999978f;
+      if (s->fade <= 0.0f) s->fade = 0.0f;
+      func_00067E60(obj_ptr, 0);
+      if (D_002F7EF8) func_00067E60(obj_ptr, 1);
+      if ((long double)float_0_0 == (long double)s->fade) {
+        func_00067EF0(obj_ptr, 0);
+        if (D_002F7EF8) func_00067EF0(obj_ptr, 1);
+        s->phase = 0;
       }
       break;
     }
