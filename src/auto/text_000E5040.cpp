@@ -27,9 +27,9 @@ static __inline void copyVecE5(float *dst, const Vec3E5 *src)
 
 #pragma optimize("", on)
 
-/* Updates the owner's three items once per frame. An item in state 1 is launched from the owner's
-   bone matrix, state 2 flies along its path and grows, and state 3 drifts down and slows until its
-   timer runs out and it goes back to state 0. Every 3 seconds the owner's timer re-arms. */
+/* Updates the owner's three items once per frame: state 1 launches an item from the owner's
+   matrix, state 2 flies it and grows it, state 3 slows and drops it, and a finished timer sends it
+   back to state 0. The owner's own timer re-arms when it runs out and the trigger check passes. */
 void func_000E5040(int trigger, int obj)
 {
     extern float D_001E461C;
