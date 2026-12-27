@@ -120,14 +120,14 @@ int func_00132010(int p,int *out)
 
 int func_001320D0(int p,int *out)
 {
- int file_open(...); int __stdcall func_0010BF0E(int,int); int func_00116A90(...); int func_00131D60(...); int func_00131D10(...);
+ int file_open(...); int __stdcall func_0010BF0E(int,int); int func_00116A90(...); int file_read(...); int func_00131D10(...);
  int obj=file_open(p,0);
  if(!obj)return 0;
  int v=func_0010BF0E(*(int *)(obj+4),0);
  if(!v)return 0;
  int alloc=func_00116A90(v,1,1);
  if(!alloc)return 0;
- if(func_00131D60(obj,alloc,v)!=v)return 0;
+ if(file_read(obj,alloc,v)!=v)return 0;
  func_00131D10(obj);
  if(out)*out=v;
  return alloc;

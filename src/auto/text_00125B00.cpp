@@ -112,7 +112,7 @@ extern "C" unsigned int strlen(const char *);
 void func_00125E80(char *path, int root)
 {
     extern int D_0033153C;
-    int file_open(...), file_at_end(...), func_00131D60(...), func_00131D10(...);
+    int file_open(...), file_at_end(...), file_read(...), func_00131D10(...);
     int func_00125CA0(...), func_00125CE0(...);
     volatile int len;
     int *cur, node, file;
@@ -131,7 +131,7 @@ void func_00125E80(char *path, int root)
             i = 0;
             paren = -1;
             while ((char)file_at_end(file) == 0) {
-                func_00131D60(file, &s.line[i], 1);
+                file_read(file, &s.line[i], 1);
                 if (s.line[i] == '(' && paren == -1)
                     paren = i;
                 if (s.line[i] == '\r') {
@@ -251,9 +251,9 @@ void func_00126170(int param_1, undefined4 param_2)
 }
 
 int func_00126180(int *p) {
- int func_00131D60(...),heap_free(...),func_00117100(...),func_00117130(...),func_00116A90(...);
+ int file_read(...),heap_free(...),func_00117100(...),func_00117130(...),func_00116A90(...);
  int result=0;
- if(p[2]==0) { func_00131D60(p[0],&p[1],4); func_00131D60(p[0],&p[3],4); func_00117100(); p[2]=func_00116A90(p[1]<<2,1,0); func_00131D60(p[0],p[2],p[1]<<2); func_00117130(); p[4]=func_00116A90(p[3],1,0); func_00131D60(p[0],p[4],p[3]); }
+ if(p[2]==0) { file_read(p[0],&p[1],4); file_read(p[0],&p[3],4); func_00117100(); p[2]=func_00116A90(p[1]<<2,1,0); file_read(p[0],p[2],p[1]<<2); func_00117130(); p[4]=func_00116A90(p[3],1,0); file_read(p[0],p[4],p[3]); }
  unsigned int ecx=*(unsigned int*)(p[2]+p[5]*4); int edi=0;
  if(ecx>0) edi=p[6]+p[4];
  unsigned int eax=p[5]+1; p[6]+=ecx; p[5]=eax;
@@ -262,9 +262,9 @@ int func_00126180(int *p) {
 }
 
 int func_00126240(int *p, int param_2) {
- int func_00131D60(...),heap_free(...),func_00117100(...),func_00117130(...),func_00116A90(...);
+ int file_read(...),heap_free(...),func_00117100(...),func_00117130(...),func_00116A90(...);
  int result=0;
- if(p[2]==0) { func_00131D60(p[0],&p[1],4); func_00131D60(p[0],&p[3],4); func_00117100(); p[2]=func_00116A90(p[1]<<2,1,0); func_00131D60(p[0],p[2],p[1]<<2); func_00117130(); p[4]=func_00116A90(p[3],param_2,0); func_00131D60(p[0],p[4],p[3]); }
+ if(p[2]==0) { file_read(p[0],&p[1],4); file_read(p[0],&p[3],4); func_00117100(); p[2]=func_00116A90(p[1]<<2,1,0); file_read(p[0],p[2],p[1]<<2); func_00117130(); p[4]=func_00116A90(p[3],param_2,0); file_read(p[0],p[4],p[3]); }
  unsigned int ecx=*(unsigned int*)(p[2]+p[5]*4); int edi=0;
  if(ecx>0) edi=p[6]+p[4];
  unsigned int eax=p[5]+1; p[6]+=ecx; p[5]=eax;

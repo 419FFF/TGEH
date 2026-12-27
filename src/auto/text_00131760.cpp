@@ -270,7 +270,7 @@ void *file_open(unsigned int a)
 void _func_00131D10(char*p){int func_00148B10(int);int heap_free(void*);void __stdcall func_0010B7F8(int);if(*p==0){int x=*(int*)(p+8);if(x){func_00148B10(x);heap_free(p);return;}x=*(int*)(p+4);if(x!=-1)func_0010B7F8(x);heap_free(*(void**)(p+0x28));heap_free(p);}}
 
 #pragma optimize("t", on)
-int _func_00131D60(char *p, char *dst, int n)
+int file_read(char *p, char *dst, int n)
 {
   extern char D_00010000;
   int func_00148800(int, char *, int);

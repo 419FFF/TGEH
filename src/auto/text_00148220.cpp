@@ -44,7 +44,7 @@ int *_func_00148220(int arg)
   void _func_00131D10(void *);
   int _func_00131EB0(...);
   int file_open(...);
-  int _func_00131D60(...);
+  int file_read(...);
   int _func_0013E5C0(...);
   void _func_00117100(void);
   void _func_00117130(void);
@@ -72,7 +72,7 @@ int *_func_00148220(int arg)
     heap_free(obj);
     return 0;
   }
-  _func_00131D60(obj[0], obj + 3, 0x18);
+  file_read(obj[0], obj + 3, 0x18);
   obj[0x209] = (int) _func_00116A90(obj[new_var] << 4, 1, 1);
   obj[2] = (int) _func_00116A90(obj[8], 1, 1);
   obj[1] = (int) _func_00116A90(obj[7], 1, 1);
@@ -91,10 +91,10 @@ int *_func_00148220(int arg)
     heap_free(obj);
     return 0;
   }
-  _func_00131D60(obj[0], ent, n);
+  file_read(obj[0], ent, n);
   _func_00131EB0(obj[0], obj[6], 0);
-  _func_00131D60(obj[0], obj[2], obj[8]);
-  _func_00131D60(obj[0], obj[1], obj[7]);
+  file_read(obj[0], obj[2], obj[8]);
+  file_read(obj[0], obj[1], obj[7]);
   idx = 0;
   if (0 < obj[new_var])
   {
@@ -236,7 +236,7 @@ void* _func_00148740(unsigned int* p, void* q) { _func_0013AF50(p[0x20b]); int* 
 
 unsigned int func_00148800(int *obj, char *buffer, unsigned int amount)
 {
-    int func_00131D60(int, void *, int);
+    int file_read(int, void *, int);
     void func_00117100(void);
     void func_00117130(void);
     void func_001480C0(void *, int);
@@ -248,7 +248,7 @@ unsigned int func_00148800(int *obj, char *buffer, unsigned int amount)
             count = left;
         _func_0013AF50(*(unsigned int *)(obj[1] + 0x82c));
         _func_00131EB0(*(int *)obj[1], *(int *)(*obj + 8) + obj[3], 0);
-        func_00131D60(*(int *)obj[1], buffer, count);
+        file_read(*(int *)obj[1], buffer, count);
         _func_0013AF70(*(unsigned int *)(obj[1] + 0x82c));
         obj[3] += count;
         return count;
@@ -263,11 +263,11 @@ unsigned int func_00148800(int *obj, char *buffer, unsigned int amount)
             void *buf;
             _func_0013AF50(*(unsigned int *)(obj[1] + 0x82c));
             _func_00131EB0(*(int *)obj[1], obj[4], 0);
-            func_00131D60(*(int *)obj[1], &size, 4);
+            file_read(*(int *)obj[1], &size, 4);
             func_00117100();
             buf = _func_00116A90(size, 1, 1);
             func_00117130();
-            func_00131D60(*(int *)obj[1], buf, size);
+            file_read(*(int *)obj[1], buf, size);
             obj[4] += size + 4;
             _func_0013AF70(*(unsigned int *)(obj[1] + 0x82c));
             func_001480C0(buf, obj[2]);
@@ -286,7 +286,7 @@ unsigned int func_00148800(int *obj, char *buffer, unsigned int amount)
 
 void func_001489A0(int *obj, int amount, int mode)
 {
-    int func_00131D60(int, void *, int);
+    int file_read(int, void *, int);
     void func_00117100(void);
     void func_00117130(void);
     void func_001480C0(void *, int);
@@ -322,11 +322,11 @@ void func_001489A0(int *obj, int amount, int mode)
             if (pos == 0) {
                 _func_0013AF50(*(unsigned int *)(obj[1] + 0x82c));
                 _func_00131EB0(*(int *)obj[1], obj[4], 0);
-                func_00131D60(*(int *)obj[1], &size, 4);
+                file_read(*(int *)obj[1], &size, 4);
                 func_00117100();
                 buf = _func_00116A90(size, 1, 1);
                 func_00117130();
-                func_00131D60(*(int *)obj[1], buf, size);
+                file_read(*(int *)obj[1], buf, size);
                 obj[4] += size + 4;
                 _func_0013AF70(*(unsigned int *)(obj[1] + 0x82c));
                 func_001480C0(buf, obj[2]);

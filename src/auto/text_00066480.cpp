@@ -116,7 +116,7 @@ void func_000667E0(void)
   struct TextLine { char *text; char isNewParagraph; };
   int func_0011BF40(char *, int);
   int file_open(char *, int);
-  void func_00131D60(int, char *, int);
+  void file_read(int, char *, int);
   char file_at_end(int);
   void func_00131D10(int);
   void *func_00116A90(int, int, int);
@@ -149,7 +149,7 @@ void func_000667E0(void)
   i = 0;
   while (!file_at_end(file))
   {
-    func_00131D60(file, &text[i], 1);
+    file_read(file, &text[i], 1);
     if (text[i] == '\n')
     {
       D_002F77A0++;

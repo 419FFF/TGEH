@@ -49,7 +49,7 @@ struct Tex {
 void _func_00106B00(char *s)
 {
   int file_open(char *, int);
-  void _func_00131D60(int, void *, int);
+  void file_read(int, void *, int);
   void _func_00131D10(int);
   void *_func_00116A90(int, int, int);
   void _func_0006F6C0(char *);
@@ -104,12 +104,12 @@ void _func_00106B00(char *s)
   strcpy((char *)path, s);
   strcat((char *)path, ".tpl");
   file = file_open((char *)path, 0);
-  _func_00131D60(file, &hdr, 0x104);
+  file_read(file, &hdr, 0x104);
   SW32(hdr.count);
   D_0032511C = hdr.count;
   D_00325120 = (void **)_func_00116A90(hdr.count * 4, 1, 1);
   for (i = 0; i != hdr.count; i++) {
-    _func_00131D60(file, &rec, 0x160);
+    file_read(file, &rec, 0x160);
     SW32(rec.height);
     SW32(rec.width);
     SW32(rec.m[0]);
@@ -150,9 +150,9 @@ void _func_00106B00(char *s)
     p->unk_f0 = (h - 0.5f) * 0.5f - inv * *(float *)&p->m[14];
     strcpy(p->name, (char *)rec.name);
     p->data8 = (unsigned char *)_func_00116A90(p->height * p->width, 1, 1);
-    _func_00131D60(file, p->data8, p->height * p->width);
+    file_read(file, p->data8, p->height * p->width);
     p->data16 = (unsigned short *)_func_00116A90(p->height * p->width * 2, 1, 1);
-    _func_00131D60(file, p->data16, p->height * p->width * 2);
+    file_read(file, p->data16, p->height * p->width * 2);
     for (j = 0; j < p->height * p->width; j++) {
       unsigned char *b = (unsigned char *)&p->data16[j];
       *(unsigned short *)b = (b[1] << 8) | b[0];
@@ -160,7 +160,7 @@ void _func_00106B00(char *s)
     p->numLinks = rec.numLinks;
     if (rec.numLinks) {
       p->links = (int *)_func_00116A90(rec.numLinks * 4, 1, 1);
-      _func_00131D60(file, p->links, rec.numLinks * 4);
+      file_read(file, p->links, rec.numLinks * 4);
     } else {
       p->links = 0;
     }

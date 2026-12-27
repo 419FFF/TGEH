@@ -18,7 +18,7 @@ int load_key_value_file(int name)
     int func_00117100(...);
     int file_open(...);
     char file_at_end(...);
-    int func_00131D60(...);
+    int file_read(...);
     int func_00131D10(...);
     int func_00117130(...);
     int heap_realloc(...);
@@ -39,7 +39,7 @@ int load_key_value_file(int name)
     while (!file_at_end(f)) {
         int i = 0;
         while (!file_at_end(f)) {
-            func_00131D60(f, &line[i], 1);
+            file_read(f, &line[i], 1);
             if (line[i] == '\r') {
                 line[i] = 0;
                 break;

@@ -124,7 +124,7 @@ void _func_0012E280(unsigned int *out, unsigned char *in)
 
 int _func_0012E2E0(int param_1)
 {
-  int file_open(...), _func_00116A90(...), _func_00131EB0(...), _func_00131D60(...), _func_0012E280(...), _func_00131D10(...);
+  int file_open(...), _func_00116A90(...), _func_00131EB0(...), file_read(...), _func_0012E280(...), _func_00131D10(...);
   char file_at_end(...);
   int fp, obj;
   U_0012E2E0 tag, size;
@@ -138,14 +138,14 @@ int _func_0012E2E0(int param_1)
   _func_00131EB0(fp, 0xc, 0);
   c = file_at_end(fp);
   for (;;) {
-    if (c || !_func_00131D60(fp, &tag, 4) || !_func_00131D60(fp, &size, 4)) {
+    if (c || !file_read(fp, &tag, 4) || !file_read(fp, &size, 4)) {
       _func_00131D10(fp);
       return obj;
     }
     size.u = ((((size.b[3] << 8) | size.b[2]) << 8 | size.b[1]) << 8) | size.b[0];
     if (tag.b[0] == 'f') {
       if (tag.b[1] == 'm' && tag.b[2] == 't' && tag.b[3] == ' ') {
-        _func_00131D60(fp, fmt, 0x10);
+        file_read(fp, fmt, 0x10);
         _func_0012E280(obj, fmt);
         _func_00131EB0(fp, size.u - 0x10, 1);
       } else {
@@ -158,7 +158,7 @@ int _func_0012E2E0(int param_1)
         *(unsigned int *)(obj + 0x20) = size.u;
         buf = (unsigned char *)_func_00116A90(size.u, 1, 1);
         *(unsigned char **)(obj + 0x24) = buf;
-        _func_00131D60(fp, buf, *(unsigned int *)(obj + 0x20));
+        file_read(fp, buf, *(unsigned int *)(obj + 0x20));
         buf = *(unsigned char **)(obj + 0x24);
         i = 0;
         if ((*(unsigned int *)(obj + 0x20) & 0xfffffffe) > 0u) {
@@ -173,7 +173,7 @@ int _func_0012E2E0(int param_1)
   }
 }
 
-extern int func_00131D60(void *, void *, int);
+extern int file_read(void *, void *, int);
 extern int func_00116A90(int, int, int);
 extern char file_at_end(void *);
 extern void func_0012E280(int, void *);
@@ -187,16 +187,16 @@ int func_0012E460(void *f)
     unsigned char riff[12];
     unsigned int *obj;
 
-    func_00131D60(f, riff, 12);
+    file_read(f, riff, 12);
     obj = (unsigned int *)func_00116A90(0x28, 1, 1);
     while (!file_at_end(f)) {
-        if (!func_00131D60(f, tag, 4)) break;
-        if (!func_00131D60(f, &size, 4)) break;
+        if (!file_read(f, tag, 4)) break;
+        if (!file_read(f, &size, 4)) break;
         size.v = (((size.b[3] << 8 | size.b[2]) << 8 | size.b[1]) << 8) | size.b[0];
         unsigned int skipSize = size.v;
         if (tag[0] == 'f') {
             if (tag[1] != 'm' || tag[2] != 't' || tag[3] != ' ') goto skip;
-            func_00131D60(f, fmt, 16);
+            file_read(f, fmt, 16);
             func_0012E280((int)obj, fmt);
             func_00131EB0(f, size.v - 16, 1);
         } else {

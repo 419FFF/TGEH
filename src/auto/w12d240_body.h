@@ -8,7 +8,7 @@
     if (mod == 0)
         return 0;
     func_00131EB0(f, 0, 0);
-    func_00131D60(f, buffer, 0x11);
+    file_read(f, buffer, 0x11);
     for (i = 0; i < 0x11; i++) {
         if (buffer[i] != D_001DF73C[i]) {
             heap_free(mod);
@@ -20,24 +20,24 @@
         u8_xm size[4];
         u8_xm w[2];
         func_00131EB0(f, 0x3c, 0);
-        func_00131D60(f, size, 4);
-        func_00131D60(f, w, 2);
+        file_read(f, size, 4);
+        file_read(f, w, 2);
         mod->length = XM_LE16(w);
-        func_00131D60(f, w, 2);
+        file_read(f, w, 2);
         mod->restart = XM_LE16(w);
-        func_00131D60(f, w, 2);
+        file_read(f, w, 2);
         mod->channels = XM_LE16(w);
-        func_00131D60(f, w, 2);
+        file_read(f, w, 2);
         patterns = XM_LE16(w);
-        func_00131D60(f, w, 2);
+        file_read(f, w, 2);
         mod->instrumentCount = XM_LE16(w);
-        func_00131D60(f, w, 2);
+        file_read(f, w, 2);
         mod->linear = w[0] & 1;
-        func_00131D60(f, w, 2);
+        file_read(f, w, 2);
         mod->tempo = XM_LE16(w);
-        func_00131D60(f, w, 2);
+        file_read(f, w, 2);
         mod->bpm = XM_LE16(w);
-        func_00131D60(f, mod->order, 0x100);
+        file_read(f, mod->order, 0x100);
         func_00131EB0(f, XM_LE32(size) + 0x3c, 0);
     }
     mod->usedPatterns = 0;
@@ -54,11 +54,11 @@
         u8_xm rows[2];
         u8_xm packed[2];
         u16_xm packedSize;
-        func_00131D60(f, size, 4);
-        func_00131D60(f, &packing, 1);
-        func_00131D60(f, rows, 2);
+        file_read(f, size, 4);
+        file_read(f, &packing, 1);
+        file_read(f, rows, 2);
         pattern->rows = XM_LE16(rows);
-        func_00131D60(f, packed, 2);
+        file_read(f, packed, 2);
         packedSize = XM_LE16(packed);
         pattern->tracks = (XmTrack *)func_00116A90(mod->channels * 8, 1, 1);
         for (j = 0; j < mod->channels; j++) {
@@ -71,20 +71,20 @@
                 for (j = 0; j < mod->channels; j++) {
                     XmNote *note = &pattern->tracks[j].notes[k];
                     u8_xm c;
-                    func_00131D60(f, &c, 1);
+                    file_read(f, &c, 1);
                     if (c & 0x80) {
-                        if (c & 1) func_00131D60(f, &note->note, 1);
-                        if (c & 2) func_00131D60(f, &note->instrument, 1);
-                        if (c & 4) func_00131D60(f, &note->volume, 1);
-                        if (c & 8) func_00131D60(f, &note->effect, 1);
-                        if (c & 0x10) func_00131D60(f, &note->param, 1);
+                        if (c & 1) file_read(f, &note->note, 1);
+                        if (c & 2) file_read(f, &note->instrument, 1);
+                        if (c & 4) file_read(f, &note->volume, 1);
+                        if (c & 8) file_read(f, &note->effect, 1);
+                        if (c & 0x10) file_read(f, &note->param, 1);
                     } else {
                         if (c)
                             note->note = c;
-                        func_00131D60(f, &note->instrument, 1);
-                        func_00131D60(f, &note->volume, 1);
-                        func_00131D60(f, &note->effect, 1);
-                        func_00131D60(f, &note->param, 1);
+                        file_read(f, &note->instrument, 1);
+                        file_read(f, &note->volume, 1);
+                        file_read(f, &note->effect, 1);
+                        file_read(f, &note->param, 1);
                     }
                     if (note->note == 0x61)
                         note->note = 0xff;
@@ -127,11 +127,11 @@
         u8_xm samples[2];
         u16_xm count;
         int next = func_00131FB0(f);
-        func_00131D60(f, size, 4);
+        file_read(f, size, 4);
         next += XM_LE32(size);
-        func_00131D60(f, ins, 0x17);
+        file_read(f, ins, 0x17);
         ins->name[0x17] = 0;
-        func_00131D60(f, samples, 2);
+        file_read(f, samples, 2);
         count = XM_LE16(samples);
         if (count > 0x10)
             return 0;
@@ -142,33 +142,33 @@
             u8_xm fade[2];
             unsigned int s;
             ins->samples = (XmSample *)func_00116A90(count * 0x38, 1, 1);
-            func_00131D60(f, header, 4);
-            func_00131D60(f, ins->map, 0x60);
+            file_read(f, header, 4);
+            file_read(f, ins->map, 0x60);
             for (j = 0; j < 24; j++) {
                 u8_xm w[2];
-                func_00131D60(f, w, 2);
+                file_read(f, w, 2);
                 ins->volumeEnv[j] = XM_LE16(w);
             }
             for (j = 0; j < 24; j++) {
                 u8_xm w[2];
-                func_00131D60(f, w, 2);
+                file_read(f, w, 2);
                 ins->panEnv[j] = XM_LE16(w);
             }
-            func_00131D60(f, &ins->volumePoints, 1);
-            func_00131D60(f, &ins->panPoints, 1);
-            func_00131D60(f, &ins->volumeSustain, 1);
-            func_00131D60(f, &ins->volumeLoopStart, 1);
-            func_00131D60(f, &ins->volumeLoopEnd, 1);
-            func_00131D60(f, &ins->panSustain, 1);
-            func_00131D60(f, &ins->panLoopStart, 1);
-            func_00131D60(f, &ins->panLoopEnd, 1);
-            func_00131D60(f, &ins->volumeType, 1);
-            func_00131D60(f, &ins->panType, 1);
-            func_00131D60(f, &ins->vibratoType, 1);
-            func_00131D60(f, &ins->vibratoSweep, 1);
-            func_00131D60(f, &ins->vibratoDepth, 1);
-            func_00131D60(f, &ins->vibratoRate, 1);
-            func_00131D60(f, fade, 2);
+            file_read(f, &ins->volumePoints, 1);
+            file_read(f, &ins->panPoints, 1);
+            file_read(f, &ins->volumeSustain, 1);
+            file_read(f, &ins->volumeLoopStart, 1);
+            file_read(f, &ins->volumeLoopEnd, 1);
+            file_read(f, &ins->panSustain, 1);
+            file_read(f, &ins->panLoopStart, 1);
+            file_read(f, &ins->panLoopEnd, 1);
+            file_read(f, &ins->volumeType, 1);
+            file_read(f, &ins->panType, 1);
+            file_read(f, &ins->vibratoType, 1);
+            file_read(f, &ins->vibratoSweep, 1);
+            file_read(f, &ins->vibratoDepth, 1);
+            file_read(f, &ins->vibratoRate, 1);
+            file_read(f, fade, 2);
             ins->fadeout = XM_LE16(fade) * 2;
             if (ins->volumePoints < 2)
                 ins->volumeType = 0;
@@ -182,17 +182,17 @@
                 u8_xm loopLength[4];
                 u8_xm type;
                 char *end;
-                func_00131D60(f, length, 4);
+                file_read(f, length, 4);
                 sample->length = XM_LE32(length);
-                func_00131D60(f, loopStart, 4);
+                file_read(f, loopStart, 4);
                 sample->loopStart = XM_LE32(loopStart);
-                func_00131D60(f, loopLength, 4);
+                file_read(f, loopLength, 4);
                 sample->loopLength = XM_LE32(loopLength);
-                func_00131D60(f, &sample->finetune, 1);
-                func_00131D60(f, &sample->type2d, 1);
+                file_read(f, &sample->finetune, 1);
+                file_read(f, &sample->type2d, 1);
                 sample->loop = 1;
                 sample->bits = 8;
-                func_00131D60(f, &type, 1);
+                file_read(f, &type, 1);
                 if (type & 1)
                     sample->loop = (sample->loop & ~1) | 2;
                 if (type & 2)
@@ -213,11 +213,11 @@
                     sample->loopLength = sample->length;
                     sample->loop = 1;
                 }
-                func_00131D60(f, &c, 1);
+                file_read(f, &c, 1);
                 sample->volume = c;
-                func_00131D60(f, &c, 1);
+                file_read(f, &c, 1);
                 sample->relativeNote = c;
-                func_00131D60(f, buffer, 0x17);
+                file_read(f, buffer, 0x17);
                 end = func_0013E600(buffer + 1, D_001D73E4);
                 if (end)
                     *end = 0;
@@ -235,7 +235,7 @@
                     func_00117100();
                     data = (u16_xm *)func_00116A90(sample->length * 2 + 0x10, 1, 1);
                     func_00117130();
-                    func_00131D60(f, data, bytes);
+                    file_read(f, data, bytes);
                     if (sample->bits == 8) {
                         in = (u8_xm *)data;
                         ELOOP

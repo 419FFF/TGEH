@@ -602,7 +602,7 @@ static __declspec(noinline) void func_001396C0(int obj, int k)
 {
     extern int D_00332AD8;
     extern char * D_00332AD4;
-    int func_0013AF70(...), func_0013AF50(...), func_0012E460(...), func_00131EB0(...), func_00131D60(...);
+    int func_0013AF70(...), func_0013AF50(...), func_0012E460(...), func_00131EB0(...), file_read(...);
     struct Packet { int data; unsigned int size; int done; int *status; int event; int stamp; };
     unsigned int rem, cnt;
     int off;
@@ -623,11 +623,11 @@ static __declspec(noinline) void func_001396C0(int obj, int k)
     while (rem > 0) {
         cnt = *(int *)(*(int *)(obj + 0xc) + 0x20) - *(int *)(obj + 0x98);
         if (cnt >= rem) {
-            func_00131D60(*(int *)(obj + 0x94), buf + off, rem);
+            file_read(*(int *)(obj + 0x94), buf + off, rem);
             *(int *)(obj + 0x98) += rem;
             break;
         }
-        func_00131D60(*(int *)(obj + 0x94), buf + off, cnt);
+        file_read(*(int *)(obj + 0x94), buf + off, cnt);
         *(int *)(obj + 0x98) += cnt;
         off += cnt;
         rem -= cnt;
