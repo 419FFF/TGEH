@@ -86,35 +86,38 @@ void func_0001AF40(int param_1)
 }
 
 #pragma intrinsic(strcpy, strcat)
-int model_get_or_load(char *name, unsigned short count)
+// Returns the model called `name`: if it is already in g_model_list its reference
+// count goes up, otherwise it is allocated, its `count` parts are loaded from
+// models/<name>/ and it is linked into the list.
+int _func_0001B0D0(char *name, unsigned short count)
 {
   struct LoadParams { int mesh; char type; int anim; int *skin; char shared; char keep; };
   extern int *g_model_list;
   extern char D_001D29C7;
   int func_00116A90(...);
   int func_00131990(...);
-  int model_load_file(...);
+  int func_000EBB10(...);
   int func_00110170(...);
   int func_00110330(...);
   int list_push_front(...);
   int stricmp_ci(...);
-  int *node;
-  int obj;
+  S_0001B0D0_node *node;
+  Model_0001B0D0 *model;
   char path[128];
   LoadParams params;
   unsigned int i;
 
-  for (node = g_model_list; node != 0; node = (int *)*node) {
-    obj = node[2];
-    if (stricmp_ci(name, obj + 0xc) == 0) {
-      *(short *)(obj + 0x2c) = *(short *)(obj + 0x2c) + 1;
-      return obj;
+  for (node = (S_0001B0D0_node *)g_model_list; node != 0; node = node->next) {
+    model = (Model_0001B0D0 *)node->data;
+    if (stricmp_ci(name, model->name) == 0) {
+      model->refCount++;
+      return (int)model;
     }
   }
-  obj = func_00116A90(0xf0, 1, 1);
-  strcpy((char *)(obj + 0xc), name);
-  *(unsigned short *)(obj + 0x2e) = count;
-  *(short *)(obj + 0x2c) = 1;
+  model = (Model_0001B0D0 *)func_00116A90(0xf0, 1, 1);
+  strcpy(model->name, name);
+  model->partCount = count;
+  model->refCount = 1;
   strcpy(path, "models/");
   strcat(path, name);
   strcat(path, "/");
@@ -122,19 +125,19 @@ int model_get_or_load(char *name, unsigned short count)
   strcpy(path, name);
   strcat(path, ".mdl");
   for (i = 0; i < count; i++) {
-    int *slot = (int *)(obj + 0x30 + i * 0x40);
+    ModelPart_0001B0D0 *part = &model->parts[i];
     memset(&params, 0, sizeof(params));
     params.keep = 0;
     params.shared = 1;
-    params.skin = slot + 1;
-    model_load_file(path, &params);
-    *slot = params.mesh;
+    params.skin = part->skin;
+    func_000EBB10(path, &params);
+    part->mesh = params.mesh;
     func_00110170(params.mesh);
-    func_00110330(*slot, 0);
+    func_00110330(part->mesh, 0);
   }
   func_00131990(&D_001D29C7);
-  list_push_front(&g_model_list, obj, obj);
-  return obj;
+  list_push_front(&g_model_list, model, model);
+  return (int)model;
 }
 short func_0001B280(int p)
 {
