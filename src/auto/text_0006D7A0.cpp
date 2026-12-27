@@ -450,7 +450,11 @@ void func_0006E360(int p)
         func_0006E360((int)n[0]);
 }
 
-void func_0006E3F0(void)
+/* Updates each live object in the table D_002F9E10 (count D_002FA004) by its
+   state byte: moves a state-0 or state-2 object's animation on, then turns the
+   objects that are still in a state-1 or state-3 pose to face the reference
+   node D_00313B60 and applies the result. */
+void _func_0006E3F0(void)
 {
     extern int D_00313B60;
     extern float D_001D286C, D_001E3CCC;
@@ -483,50 +487,50 @@ void func_0006E3F0(void)
                 break;
             }
             if ((*(unsigned char *)(obj + 0x20) & 1) == 0) {
-                int node;
-                float angle;
+                int ref_node;
+                float yaw;
                 struct { float x, y, z, w; } pos;
-                __declspec(align(16)) float m1[16];
-                __declspec(align(16)) float m2[16];
+                __declspec(align(16)) float rot[16];
+                __declspec(align(16)) float pose[16];
 
                 if (state[i] == 1) {
-                    func_001100A0(D_00313B60, &node);
-                    angle = func_00131610(*(int *)(node + 0x20), *(int *)(node + 0x28)) + D_001D286C;
-                    func_0012F120(m1);
-                    func_0012FE20(m1, 0, angle, 0);
-                    func_00110060(obj, m2);
-                    m2[0] = m1[0];
-                    m2[1] = m1[1];
-                    m2[2] = m1[2];
-                    m2[4] = m1[4];
-                    m2[5] = m1[5];
-                    m2[6] = m1[6];
-                    m2[8] = m1[8];
-                    m2[9] = m1[9];
-                    m2[10] = m1[10];
-                    func_001105E0(obj, m2, 0);
+                    func_001100A0(D_00313B60, &ref_node);
+                    yaw = func_00131610(*(int *)(ref_node + 0x20), *(int *)(ref_node + 0x28)) + D_001D286C;
+                    func_0012F120(rot);
+                    func_0012FE20(rot, 0, yaw, 0);
+                    func_00110060(obj, pose);
+                    pose[0] = rot[0];
+                    pose[1] = rot[1];
+                    pose[2] = rot[2];
+                    pose[4] = rot[4];
+                    pose[5] = rot[5];
+                    pose[6] = rot[6];
+                    pose[8] = rot[8];
+                    pose[9] = rot[9];
+                    pose[10] = rot[10];
+                    func_001105E0(obj, pose, 0);
                 } else if (state[i] == 3 && (*(unsigned char *)(anim + 0x20) & 1) == 0) {
-                    float diff;
+                    float yaw_delta;
 
                     func_0006E360(obj);
-                    func_001100A0(D_00313B60, &node);
-                    angle = -func_00131610(*(int *)(node + 0x20), *(int *)(node + 0x28));
-                    func_001100A0(**(int **)(obj + 0x2c), &node);
-                    diff = -func_00131610(*(int *)(node + 0x20), *(int *)(node + 0x28));
-                    diff -= angle;
-                    angle = D_001E3CCC + diff;
+                    func_001100A0(D_00313B60, &ref_node);
+                    yaw = -func_00131610(*(int *)(ref_node + 0x20), *(int *)(ref_node + 0x28));
+                    func_001100A0(**(int **)(obj + 0x2c), &ref_node);
+                    yaw_delta = -func_00131610(*(int *)(ref_node + 0x20), *(int *)(ref_node + 0x28));
+                    yaw_delta -= yaw;
+                    yaw = D_001E3CCC + yaw_delta;
                     func_00110140(obj, &pos);
-                    func_0012F120(m1);
-                    m1[12] = -pos.x;
-                    m1[13] = -pos.y;
-                    m1[14] = -pos.z;
-                    func_0012F120(m2);
-                    func_0012FE20(m2, 0, angle, 0);
-                    MatrixMultiplyInPlace(m1, m2);
-                    m1[12] += pos.x;
-                    m1[13] += pos.y;
-                    m1[14] += pos.z;
-                    func_0010FF70(obj, m1);
+                    func_0012F120(rot);
+                    rot[12] = -pos.x;
+                    rot[13] = -pos.y;
+                    rot[14] = -pos.z;
+                    func_0012F120(pose);
+                    func_0012FE20(pose, 0, yaw, 0);
+                    MatrixMultiplyInPlace(rot, pose);
+                    rot[12] += pos.x;
+                    rot[13] += pos.y;
+                    rot[14] += pos.z;
+                    func_0010FF70(obj, rot);
                 }
             }
         }
