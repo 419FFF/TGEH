@@ -301,6 +301,10 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
     }
 }
 
+// Runs one frame of the falling state while the object is in the air: applies
+// gravity and any push, sweeps the ground, water, hit and ledge queries, and
+// moves the state machine on (landing, swimming, hit, respawn) from the flags
+// the query returns.
 void fall_update_airborne(FallObject *volatile object, FallState *self)
 {
 #define FLAGS() (*(volatile unsigned int *)&query.flags)
