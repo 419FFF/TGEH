@@ -336,7 +336,7 @@ void func_000F49A0(void)
   return;
 }
 
-void func_000F49D0(int name, char activate)
+void _func_000F49D0(int char_name, char activate)
 {
   extern F4Object *g_player, *D_003080B0, *D_00307D00, *D_00307CFC, *D_002EED64;
   extern unsigned int D_00325160, D_003251C8, D_00325214, D_00325220, D_00325200, D_003251C4, D_00325150, D_003251AC;
@@ -363,6 +363,9 @@ void func_000F49D0(int name, char activate)
   __declspec(align(16)) float matrix[16];
   int root;
 
+  /* Switches the player to the character named by char_name (or to the third
+     character if the name matches neither), carrying over its position and
+     event targets. Pass activate != 0 to also bring the new character up. */
   if (g_player) {
     if (g_player == D_003080B0) {
       F4Object *o = find_object_by_name(&D_001D46D8);
@@ -387,9 +390,9 @@ void func_000F49D0(int name, char activate)
     func_00110420(*D_00307D00->frame->parent, D_00307D00->frame);
   if (D_00307CFC->frame->parent)
     func_00110420(*D_00307CFC->frame->parent, D_00307CFC->frame);
-  if (!stricmp_ci(name, &D_001D734C))
+  if (!stricmp_ci(char_name, &D_001D734C))
     g_player = D_003080B0;
-  else if (!stricmp_ci(name, &D_001D42F0))
+  else if (!stricmp_ci(char_name, &D_001D42F0))
     g_player = D_00307D00;
   else
     g_player = D_00307CFC;
