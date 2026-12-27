@@ -418,6 +418,10 @@ void func_0003E840(undefined4 param_1, int param_2) {
  *(undefined4*)(param_2+0x314)=0;
 }
 
+// One step of an actor's two-phase move between its start and end points, driven by its effect.
+// Phase 0 swaps the actor's part for its texture and starts the move sound at the start point;
+// phase 1 moves the effect to the end point and deactivates the body; phase 2 waits for the
+// effect to finish and then enters the next state.
 void func_0003E880(int param_1, int *param_2)
 {
   int func_000A1F50(...);
