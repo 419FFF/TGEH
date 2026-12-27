@@ -139,7 +139,10 @@ void __cdecl _func_000EE120(void)
   _func_00110000(*(int *)(_D_00324620[D_003246E8] + 0x2c));
 }
 
-static __declspec(noinline) void func_000EE290(bool param_1)
+/* Sets up the three visible menu slots. With animate clear, it only re-activates them and
+   their nodes; otherwise it advances the carousel (menu_slot_cur, menu_slot_prev,
+   menu_slot_next) and spins the three slot objects to their 120-degree positions. */
+static __declspec(noinline) void func_000EE290(bool animate)
 {
   extern int D_00324638,D_0032463C,D_003246D0;
   int func_0009D280(...); int func_00110480(...); int func_0012F120(...); int func_0012FE20(...); int func_001105E0(...); int func_00110000(...);
@@ -149,11 +152,11 @@ static __declspec(noinline) void func_000EE290(bool param_1)
   int func_0012F250(...);
   int func_0012E590(...);
   __declspec(align(16)) unsigned char frame[208];
-  unsigned *v=(unsigned*)(frame+4);
-  void *local_d0=frame+16, *local_90=frame+80, *local_50=frame+144, *local_20=frame+192;
-  float *local_60=(float*)(frame+128);
+  unsigned *offset=(unsigned*)(frame+4);
+  void *spin_mtx=frame+16, *base_mtx=frame+80, *result_mtx=frame+144, *out_vec=frame+192;
+  float *pos=(float*)(frame+128);
 
-  if (!param_1) {
+  if (!animate) {
     object_activate(D_00324638);
     object_activate(D_0032463C);
     func_00110420(D_003246D0,*(undefined4 *)(D_00324638 + 0x2c));
@@ -164,11 +167,11 @@ static __declspec(noinline) void func_000EE290(bool param_1)
     func_00110420(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c));
     return;
   }
-  v[0] = 0;
-  v[1] = 0x437a0000;
-  v[2] = 0;
-  func_0012F120(local_90);
-  func_0012E650(local_60,&v[0]);
+  offset[0] = 0;
+  offset[1] = 0x437a0000;
+  offset[2] = 0;
+  func_0012F120(base_mtx);
+  func_0012E650(pos,&offset[0]);
   if ((unsigned)D_003246CC > 0) { D_003246F4=D_003246CC-1; } else { D_003246F4=5; }
   if ((unsigned)D_003246CC < 5) {
     D_003246E8 = D_003246CC + 1;
@@ -180,21 +183,21 @@ static __declspec(noinline) void func_000EE290(bool param_1)
   func_00110480(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246F4 * 4) + 0x2c),8);
   func_00110480(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c),8);
   func_00110480(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c),8);
-  func_0012F120(local_d0);
+  func_0012F120(spin_mtx);
   if (D_003246CC == 6) {
-    func_0012FE20(local_d0,0x3fc90fd0,0,0);
+    func_0012FE20(spin_mtx,0x3fc90fd0,0,0);
   }
   else {
-    func_0012FE20(local_d0,0xbfc90fd0,0,0);
-    local_60[1] = (float)-(double)local_60[1];
+    func_0012FE20(spin_mtx,0xbfc90fd0,0,0);
+    pos[1] = (float)-(double)pos[1];
   }
-  func_0012F250(local_50,local_90,local_d0);
-  func_0012E590(local_20,&v[0]);
-  func_001105E0(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c),local_50,0);
-  func_0012FE20(local_d0,0,0x40060a8b,0);
-  func_001105E0(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246F4 * 4) + 0x2c),local_d0,0);
-  func_0012FE20(local_d0,0,0xc0060a8b,0);
-  func_001105E0(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c),local_d0,0);
+  func_0012F250(result_mtx,base_mtx,spin_mtx);
+  func_0012E590(out_vec,&offset[0]);
+  func_001105E0(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c),result_mtx,0);
+  func_0012FE20(spin_mtx,0,0x40060a8b,0);
+  func_001105E0(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246F4 * 4) + 0x2c),spin_mtx,0);
+  func_0012FE20(spin_mtx,0,0xc0060a8b,0);
+  func_001105E0(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c),spin_mtx,0);
   func_00110000(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246F4 * 4) + 0x2c));
   func_00110000(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c));
   func_00110000(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c));
