@@ -26,6 +26,9 @@ void func_00094C90(void)
   return;
 }
 
+// Trail ribbon for the player: each frame, samples the two trail nodes' matrices into a
+// free slot of the trail pool, ages every live segment, drops the expired ones, and draws
+// the live segments as a strip of quads.
 void trail_update_and_draw(void)
 {
   extern int g_player, trail_last_player, D_003080B0, D_00307D00, D_00307CFC;
@@ -51,14 +54,14 @@ void trail_update_and_draw(void)
   void func_00137A70(void *);
   void func_00137A90(float, float);
   void func_00137AB0(void);
-  __declspec(align(16)) int mm[2][16];
-  __declspec(align(16)) int m3[16];
-  __declspec(align(16)) int m4[16];
-  int cfg[21];
-  float C[8];
-  int i, j;
-  Part *p, *q, *prev;
-  int *pn;
+  __declspec(align(16)) int node_mtx[2][16];
+  __declspec(align(16)) int owner_mtx[16];
+  __declspec(align(16)) int view_mtx[16];
+  int draw_cfg[21];
+  float verts[8];
+  int i, head;
+  Part *cur, *prev;
+  int *link;
 
   if (trail_last_player != g_player) {
     if (g_player == D_003080B0) {
@@ -78,21 +81,22 @@ void trail_update_and_draw(void)
   trail_last_player = g_player;
   if (trail_node_a == -1 || trail_node_b == -1)
     return;
-  func_00115170(*(int *)(g_player + 0x98), trail_node_a, mm[0]);
-  func_00115170(*(int *)(g_player + 0x98), trail_node_b, mm[1]);
-  func_00110060(*(int *)(g_player + 0x2c), m3);
-  func_0012F2E0(mm[0], m3);
-  func_0012F2E0(mm[1], m3);
+  func_00115170(*(int *)(g_player + 0x98), trail_node_a, node_mtx[0]);
+  func_00115170(*(int *)(g_player + 0x98), trail_node_b, node_mtx[1]);
+  func_00110060(*(int *)(g_player + 0x2c), owner_mtx);
+  func_0012F2E0(node_mtx[0], owner_mtx);
+  func_0012F2E0(node_mtx[1], owner_mtx);
+  // Spawn a segment from the free pool while the owner isn't flagged (bit 0 of +0x20).
   if (!(*(unsigned char *)(trail_owner + 0x20) & 1)) {
     for (i = 0; i < 100; i++) {
       if (trail_used[i] == 0) {
         if (i != -1) {
-          trail_parts[i].a[0] = mm[0][12];
-          trail_parts[i].a[1] = mm[0][13];
-          trail_parts[i].a[2] = mm[0][14];
-          trail_parts[i].b[0] = mm[1][12];
-          trail_parts[i].b[1] = mm[1][13];
-          trail_parts[i].b[2] = mm[1][14];
+          trail_parts[i].a[0] = node_mtx[0][12];
+          trail_parts[i].a[1] = node_mtx[0][13];
+          trail_parts[i].a[2] = node_mtx[0][14];
+          trail_parts[i].b[0] = node_mtx[1][12];
+          trail_parts[i].b[1] = node_mtx[1][13];
+          trail_parts[i].b[2] = node_mtx[1][14];
           trail_parts[i].next = trail_head;
           trail_parts[i].life = 1.0f;
           trail_head = i;
@@ -102,70 +106,72 @@ void trail_update_and_draw(void)
       }
     }
   }
-  j = trail_head;
-  for (i = j; i != -1; i = trail_parts[i].next)
+  // Age every live segment.
+  head = trail_head;
+  for (i = head; i != -1; i = trail_parts[i].next)
     trail_parts[i].life -= float_0_1;
+  // Unlink and free the segments whose life ran out.
   prev = &trail_sentinel;
   Part (&pool)[100] = trail_parts;
-  if (j != -1) {
+  if (head != -1) {
     do {
       i = prev->next;
-      q = &trail_parts[i];
+      cur = &trail_parts[i];
       if (pool[i].life < float_0_0) {
         trail_used[i] = 0;
-        prev->next = q->next;
+        prev->next = cur->next;
       } else
-        prev = q;
+        prev = cur;
     } while (prev->next != -1);
   }
   func_001383B0();
-  func_0012F120(m4);
-  func_001364D0(m4);
+  func_0012F120(view_mtx);
+  func_001364D0(view_mtx);
   func_000688D0();
-  cfg[0] = 2; cfg[1] = 2; cfg[19] = 2;
-  cfg[2] = D_00307B58;
-  cfg[6] = 0; cfg[10] = 4; cfg[11] = 5; cfg[12] = 0;
-  cfg[18] = 0; cfg[17] = 0;
-  func_00133F30(cfg);
-  C[4] = 1.0f; C[0] = 1.0f;
-  C[5] = 1.0f; C[1] = 1.0f;
-  C[6] = 0.2f; C[2] = 0.2f;
+  draw_cfg[0] = 2; draw_cfg[1] = 2; draw_cfg[19] = 2;
+  draw_cfg[2] = D_00307B58;
+  draw_cfg[6] = 0; draw_cfg[10] = 4; draw_cfg[11] = 5; draw_cfg[12] = 0;
+  draw_cfg[18] = 0; draw_cfg[17] = 0;
+  func_00133F30(draw_cfg);
+  verts[4] = 1.0f; verts[0] = 1.0f;
+  verts[5] = 1.0f; verts[1] = 1.0f;
+  verts[6] = 0.2f; verts[2] = 0.2f;
   func_001378E0(3, 7);
   prev = &trail_sentinel;
   if (trail_head != -1) {
-    pn = &trail_head;
+    link = &trail_head;
     do {
-      q = &trail_parts[*pn];
+      cur = &trail_parts[*link];
       if (prev != &trail_sentinel) {
-        C[3] = prev->life;
-        C[7] = q->life;
+        verts[3] = prev->life;
+        verts[7] = cur->life;
         func_00137A20();
         D_00332738 = prev->a[0]; D_0033273C = prev->a[1]; D_00332740 = prev->a[2];
-        func_00137A70(C);
+        func_00137A70(verts);
         func_00137A90(0, 0);
         func_00137A20();
         D_00332738 = prev->b[0]; D_0033273C = prev->b[1]; D_00332740 = prev->b[2];
-        func_00137A70(C);
+        func_00137A70(verts);
         func_00137A90(1.0f, 0);
         func_00137A20();
-        D_00332738 = q->a[0]; D_0033273C = q->a[1]; D_00332740 = q->a[2];
-        func_00137A70(&C[4]);
+        D_00332738 = cur->a[0]; D_0033273C = cur->a[1]; D_00332740 = cur->a[2];
+        func_00137A70(&verts[4]);
         func_00137A90(0, 1.0f);
         func_00137A20();
         D_00332738 = prev->b[0]; D_0033273C = prev->b[1]; D_00332740 = prev->b[2];
-        func_00137A70(C);
+        func_00137A70(verts);
         func_00137A90(1.0f, 0);
         func_00137A20();
-        D_00332738 = q->a[0]; D_0033273C = q->a[1]; D_00332740 = q->a[2];
-        func_00137A70(&C[4]);
+        D_00332738 = cur->a[0]; D_0033273C = cur->a[1]; D_00332740 = cur->a[2];
+        func_00137A70(&verts[4]);
         func_00137A90(0, 1.0f);
         func_00137A20();
-        D_00332738 = q->b[0]; D_0033273C = q->b[1]; D_00332740 = q->b[2];
-        func_00137A70(&C[4]);
+        D_00332738 = cur->b[0]; D_0033273C = cur->b[1]; D_00332740 = cur->b[2];
+        func_00137A70(&verts[4]);
         func_00137A90(1.0f, 1.0f);
       }
-      prev = &trail_parts[*pn];
-      pn = &prev->next;
+      prev = &trail_parts[*link];
+      link = &prev->next;
     } while (prev->next != -1);
   }
   func_00137AB0();
