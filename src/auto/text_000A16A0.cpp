@@ -29,11 +29,11 @@ extern "C" int strcmp(const char *, const char *);
 struct FileFound { bool found; };
 extern "C" char *strcpy(char *, const char *);
 
-void func_000A1BB0(int param_1,int param_2) { int func_000A18A0(...);extern int _D_003080AC; unsigned char *p=(unsigned char*)param_1; int v; if(p[0x10]&8){ v=3; } else { v=(_D_003080AC!=0)+1; } func_000A18A0(p+0x64,param_2,v); }
+void func_000A1BB0(int param_1,int param_2) { int anim_set_build(...);extern int _D_003080AC; unsigned char *p=(unsigned char*)param_1; int v; if(p[0x10]&8){ v=3; } else { v=(_D_003080AC!=0)+1; } anim_set_build(p+0x64,param_2,v); }
 
 void func_000A1C00(int param_1) { int func_00115E40(...);int func_0011C3E0(...);int heap_free(...);int esi=param_1;int eax=*(int*)(esi+0x18);if(*(int*)(eax+0x20)==esi)*(int*)(eax+0x20)=0;int edi=0;if(*(unsigned short*)(esi+0xc)>0){do{eax=*(int*)(esi+0x10);eax=*(int*)(eax+edi*8);if(eax)func_00115E40(eax);unsigned int ecx=*(unsigned short*)(esi+0xc);++edi;}while((unsigned int)edi<*(unsigned short*)(esi+0xc));}func_0011C3E0(esi);heap_free(esi);}
 
-void func_000A1C50(int param_1,int param_2) { int func_000A18A0(...);extern int D_001D756C,D_001D29C7;int a,b;if(*(char*)(param_1+0x30)){a=func_000A18A0(param_1,&D_001D756C,param_2);*(int*)(param_1+0x18)=a;b=func_000A18A0(param_1,&D_001D756C,param_2);*(int*)(param_1+0x1c)=b;}else{a=func_000A18A0(param_1,&D_001D29C7,param_2);*(int*)(param_1+0x18)=a;b=func_000A18A0(param_1,&D_001D29C7,param_2);*(int*)(param_1+0x1c)=b;}}
+void func_000A1C50(int param_1,int param_2) { int anim_set_build(...);extern int D_001D756C,D_001D29C7;int a,b;if(*(char*)(param_1+0x30)){a=anim_set_build(param_1,&D_001D756C,param_2);*(int*)(param_1+0x18)=a;b=anim_set_build(param_1,&D_001D756C,param_2);*(int*)(param_1+0x1c)=b;}else{a=anim_set_build(param_1,&D_001D29C7,param_2);*(int*)(param_1+0x18)=a;b=anim_set_build(param_1,&D_001D29C7,param_2);*(int*)(param_1+0x1c)=b;}}
 
 void func_000A1CB0(int *p)
 {
@@ -92,7 +92,7 @@ void func_000A16A0(int param_1, int *param_2, int param_3)
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-AnimSet *_func_000A18A0(AnimArchive *arc, char *suffix, int type)
+AnimSet *anim_set_build(AnimArchive *arc, char *suffix, int type)
 {
     extern char *func_00116A90(int, int, int);
     extern bool func_00131A10(char *);
