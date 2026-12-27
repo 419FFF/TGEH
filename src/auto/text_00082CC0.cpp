@@ -409,6 +409,9 @@ void func_000837F0(void)
 
 void *_func_00083820(int a,int *b){int _func_00110420(...);int _func_0012F120(...);int _func_001105E0(...);int _func_00110000(...);int _func_00110550(...);int _func_0011DED0(...);int _func_00083650(...);extern unsigned int _D_002FBB40[20],_D_002FBB88;extern int _D_002FBB38[20],_D_002FBB44[20],_D_002FBB3C[20],_D_002FBB50,_D_002FBB60,_D_002FBB70,_D_002FBB80;register unsigned int v=0xffffffffu,slot=0,t=_D_002FBB40[0];if(t<=v){v=t;slot=0;}t=_D_002FBB40[4];if(t<=v){v=t;slot=1;}t=_D_002FBB40[8];if(t<=v){v=t;slot=2;}t=_D_002FBB40[12];if(t<=v){v=t;slot=3;}t=_D_002FBB40[16];if(t<=(int)v)slot=4;int *p=&_D_002FBB38[slot*4];int *o=*(int**)(p[0]+0x2c);_func_00110420(*o,p[0]);_D_002FBB44[slot*4]=0;__declspec(align(16)) char local[64];_func_0012F120(local);*(int*)(local+48)=b[0];*(int*)(local+52)=b[1];*(int*)(local+56)=b[2];_func_001105E0(p[0],local,0);_func_00110000(p[0]);_func_00110550(a,p[0],8);_D_002FBB44[slot*4]=1;_func_0011DED0(_D_002FBB3C[slot*4]);_D_002FBB40[slot*4]=_D_002FBB88;++_D_002FBB88;_func_00083650(p[0]);return p;}
 
+// Colours the mesh of the hit-attack effect self: the colour runs from the start colour to the
+// end colour across the mesh's colour entries. Each colour is read from the effect's object
+// properties HitAttackColourR/G/B (0..255) and stored scaled to 0..1. Missing properties keep 255.
 void _func_00083930(int self)
 {
     extern int g_player;
@@ -423,21 +426,21 @@ void _func_00083930(int self)
 
     int root = **(int **)(*(int *)(g_player + 0x2c) + 0x2c);
     int obj = _func_00083820(root, self + 8);
-    float r0 = 255.0f, g0 = 255.0f, b0 = 255.0f;
-    float r1 = 255.0f, g1 = 255.0f, b1 = 255.0f;
-    if ((value = (float *)object_get_property(*(int *)(self + 4), D_001D68C4, 0)) != 0) r0 = *value;
-    if ((value = (float *)object_get_property(*(int *)(self + 4), D_001D68B0, 0)) != 0) g0 = *value;
-    if ((value = (float *)object_get_property(*(int *)(self + 4), D_001D689C, 0)) != 0) b0 = *value;
-    if ((value = (float *)object_get_property(*(int *)(self + 4), D_001D6888, 0)) != 0) r1 = *value;
-    if ((value = (float *)object_get_property(*(int *)(self + 4), D_001D6874, 0)) != 0) g1 = *value;
-    if ((value = (float *)object_get_property(*(int *)(self + 4), D_001D6860, 0)) != 0) b1 = *value;
+    float start_r = 255.0f, start_g = 255.0f, start_b = 255.0f;
+    float end_r = 255.0f, end_g = 255.0f, end_b = 255.0f;
+    if ((value = (float *)object_get_property(*(int *)(self + 4), D_001D68C4, 0)) != 0) start_r = *value;
+    if ((value = (float *)object_get_property(*(int *)(self + 4), D_001D68B0, 0)) != 0) start_g = *value;
+    if ((value = (float *)object_get_property(*(int *)(self + 4), D_001D689C, 0)) != 0) start_b = *value;
+    if ((value = (float *)object_get_property(*(int *)(self + 4), D_001D6888, 0)) != 0) end_r = *value;
+    if ((value = (float *)object_get_property(*(int *)(self + 4), D_001D6874, 0)) != 0) end_g = *value;
+    if ((value = (float *)object_get_property(*(int *)(self + 4), D_001D6860, 0)) != 0) end_b = *value;
     obj = *(int *)(obj + 4);
 #define MESH (*(Mesh **)(*(int *)(obj + 0x50) + 0x2c))
     for (i = 0; i < MESH->colorCount; i++) {
         t = (float)i / (float)MESH->colorCount;
-        MESH->colors[i].r = (r1 - r0) * t + r0;
-        MESH->colors[i].g = (g1 - g0) * t + g0;
-        MESH->colors[i].b = (b1 - b0) * t + b0;
+        MESH->colors[i].r = (end_r - start_r) * t + start_r;
+        MESH->colors[i].g = (end_g - start_g) * t + start_g;
+        MESH->colors[i].b = (end_b - start_b) * t + start_b;
         MESH->colors[i].r *= 0.003921569f;
         MESH->colors[i].g *= 0.003921569f;
         MESH->colors[i].b *= 0.003921569f;
