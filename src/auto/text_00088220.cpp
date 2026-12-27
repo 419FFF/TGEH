@@ -469,7 +469,10 @@ void func_00088F00(void) {
 }
 
 #pragma optimize("p", off)
-static __declspec(noinline) void func_00088F10(unsigned char idx, int value)
+// Stores a value in setting slot `slot`, skipping it when unchanged. Slots below
+// 0x5c are plain values, 0x5c to 0x87 are bit flags, and 0x88 and up call the
+// handler that applies that setting.
+static __declspec(noinline) void func_00088F10(unsigned char slot, int value)
 {
     extern int D_00331DC0[];
     extern int D_0015A0F0[];
@@ -507,7 +510,7 @@ static __declspec(noinline) void func_00088F10(unsigned char idx, int value)
     void __stdcall func_0014ABB0(int);
     void __stdcall func_0014ABD0(int);
     void __stdcall func_0014ABF0(int);
-    int n = idx;
+    int n = slot;
 
     if (D_00331DC0[n] == value)
         return;
