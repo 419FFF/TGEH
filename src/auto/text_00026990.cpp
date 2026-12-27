@@ -284,7 +284,9 @@ void func_00027110(int param_1)
   return;
 }
 
-void func_00027160(int param_1)
+// Checks whether the player's oriented box overlaps this object's box while the object is active (type 3); on a hit,
+// it marks the trigger as fired (once) and calls the registered callback with the hit object and the player.
+void func_00027160(int obj)
 {
   extern float float_0_0;
   extern int D_00307DF8;
@@ -295,60 +297,60 @@ void func_00027160(int param_1)
   int func_0012F250(...);
   char obb_overlap_test(...);
   int func_001100A0(...);
-  float v[4];
+  float pos[4];
   int *lp;
-  int e[4];
+  int player_pos[4];
   struct { int obj; int player; int x, y, z; float a, b, c; } s;
-  __declspec(align(16)) int m1[16];
-  __declspec(align(16)) int m2[16];
-  __declspec(align(16)) int m3[16];
-  if ((float_0_0 != ((long double) (*(*((float **) (param_1 + 0x114)))))) && ((*((int *) ((*((int *) (param_1 + 0x110))) + 0x44))) == 3))
+  __declspec(align(16)) int player_xform[16];
+  __declspec(align(16)) int obj_xform[16];
+  __declspec(align(16)) int rel_xform[16];
+  if ((float_0_0 != ((long double) (*(*((float **) (obj + 0x114)))))) && ((*((int *) ((*((int *) (obj + 0x110))) + 0x44))) == 3))
   {
-    func_00110060(*((int *) (D_00307DF8 + 0x2c)), m1);
-    ((int *) v)[0] = *((int *) (D_00307DF8 + 0xf4));
-    ((int *) v)[1] = *((int *) (D_00307DF8 + 0xf8));
-    ((int *) v)[2] = *((int *) (D_00307DF8 + 0xfc));
-    v[3] = 1.0f;
-    func_0012F7A0(v, m1);
-    m1[12] = ((int *) v)[0];
-    m1[13] = ((int *) v)[1];
-    m1[14] = ((int *) v)[2];
-    func_00110060(*((int *) (param_1 + 0x2c)), m2);
+    func_00110060(*((int *) (D_00307DF8 + 0x2c)), player_xform);
+    ((int *) pos)[0] = *((int *) (D_00307DF8 + 0xf4));
+    ((int *) pos)[1] = *((int *) (D_00307DF8 + 0xf8));
+    ((int *) pos)[2] = *((int *) (D_00307DF8 + 0xfc));
+    pos[3] = 1.0f;
+    func_0012F7A0(pos, player_xform);
+    player_xform[12] = ((int *) pos)[0];
+    player_xform[13] = ((int *) pos)[1];
+    player_xform[14] = ((int *) pos)[2];
+    func_00110060(*((int *) (obj + 0x2c)), obj_xform);
     {
-      int *q = (int *) ((*((int *) (param_1 + 0x110))) + 0x48);
-      ((int *) v)[0] = q[0];
-      ((int *) v)[1] = q[1];
-      ((int *) v)[2] = q[2];
+      int *q = (int *) ((*((int *) (obj + 0x110))) + 0x48);
+      ((int *) pos)[0] = q[0];
+      ((int *) pos)[1] = q[1];
+      ((int *) pos)[2] = q[2];
     }
-    v[3] = 1.0f;
-    func_0012F7A0(v, m2);
-    m2[12] = ((int *) v)[0];
-    m2[13] = ((int *) v)[1];
-    m2[14] = ((int *) v)[2];
-    func_0012F420(m1);
-    func_0012F250(m3, m2, m1);
-    if (obb_overlap_test(D_00307DF8 + 0xf4, m3, (*((int *) (param_1 + 0x110))) + 0x54))
+    pos[3] = 1.0f;
+    func_0012F7A0(pos, obj_xform);
+    obj_xform[12] = ((int *) pos)[0];
+    obj_xform[13] = ((int *) pos)[1];
+    obj_xform[14] = ((int *) pos)[2];
+    func_0012F420(player_xform);
+    func_0012F250(rel_xform, obj_xform, player_xform);
+    if (obb_overlap_test(D_00307DF8 + 0xf4, rel_xform, (*((int *) (obj + 0x110))) + 0x54))
     {
       char *h = (char *) (D_00307DF8 + 0x150);
       if (h[0x25] == 0)
       {
         h[0x24] = 1;
-        *((int *) (h + 0x18)) = *(*((int **) (param_1 + 0x118)));
+        *((int *) (h + 0x18)) = *(*((int **) (obj + 0x118)));
         *((int *) (h + 0x28)) = 1;
         if (D_002EAF80 != 0)
         {
           s.c = 0.0f;
           s.b = 0.0f;
           s.a = 0.0f;
-          e[0] = *((int *) (D_00307DF8 + 0xe8));
-          e[1] = *((int *) (D_00307DF8 + 0xec));
-          e[2] = *((int *) (D_00307DF8 + 0xf0));
+          player_pos[0] = *((int *) (D_00307DF8 + 0xe8));
+          player_pos[1] = *((int *) (D_00307DF8 + 0xec));
+          player_pos[2] = *((int *) (D_00307DF8 + 0xf0));
           func_001100A0(*((int *) (D_00307DF8 + 0x2c)), &lp);
-          func_0012F7A0(e, lp);
-          s.x = e[0];
-          s.y = e[1];
-          s.z = e[2];
-          s.obj = param_1;
+          func_0012F7A0(player_pos, lp);
+          s.x = player_pos[0];
+          s.y = player_pos[1];
+          s.z = player_pos[2];
+          s.obj = obj;
           s.player = D_00307DF8;
           D_002EAF80((int *) &s);
         }
