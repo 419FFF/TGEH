@@ -16,6 +16,8 @@ extern uint D_00311E70, D_00311E74;
 extern uint D_00311E78, D_00311E7C;
 
 #pragma optimize("gty", on)
+/* Lays out the four HUD panels for the two-player results screen (mode 2): each
+   panel gets its rectangle, a texture pick from its flag, and is drawn by func_000845F0. */
 void func_000A31E0(void) {
 extern unsigned D_003080AC,D_00311FA0,D_00312510,D_00312020,D_00311AD0;
 extern float D_00311F90,D_00311F94,D_00311F98,D_00311F9C,D_00312500,D_00312504,D_00312508,D_0031250C,D_00312010,D_00312014,D_00312018,D_0031201C,D_00311AC0,D_00311AC4,D_00311AC8,D_00311ACC;
