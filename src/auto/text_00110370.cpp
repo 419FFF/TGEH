@@ -281,23 +281,64 @@ unsigned char func_00110A20(float a, float b, float c, float d, float *out)
 }
 
 #pragma optimize("p", off)
-unsigned char func_00110A80(float *p,float *q,float *a,float *b,float *c,float *out,float *normal)
+/* Ray against triangle (a, b, c): the ray runs from `ray_from` to `ray_to`. Returns 1
+   and writes the hit point to `hit_out` and the triangle normal to `normal_out` (both
+   optional) when the ray crosses the triangle, 0 otherwise. */
+unsigned char func_00110A80(float *ray_from, float *ray_to, float *a, float *b, float *c,
+                            float *hit_out, float *normal_out)
 {
- void vec3_sub(float *,float *,float *); void vec3_cross(float *,float *,float *);
- float x,y; float t[3],hit[3],n[3],d[3],e1[3],e2[3],v[3],e3[3];
- vec3_sub(e1,a,b); vec3_sub(e2,b,c); vec3_sub(e3,c,a);
- vec3_cross(n,e1,e2); vec3_sub(d,q,p); vec3_sub(v,a,p);
- x=func_0012E8C0(n,v); y=func_0012E8C0(n,d);
- if(float_0_0==(double)y)return 0;
- if(x<float_0_0 && x<y)return 0;
- if(x>float_0_0 && x>y)return 0;
- x=x/y;
- hit[0]=d[0]*x+p[0];hit[1]=d[1]*x+p[1];hit[2]=d[2]*x+p[2];
- vec3_cross(t,e1,n);x=func_0012E8C0(t,a);if(func_0012E8C0(t,hit)<x)return 0;
- vec3_cross(t,e2,n);x=func_0012E8C0(t,b);if(func_0012E8C0(t,hit)<x)return 0;
- vec3_cross(t,e3,n);x=func_0012E8C0(t,c);if(func_0012E8C0(t,hit)<x)return 0;
- if(out){((unsigned int *)out)[0]=((unsigned int *)hit)[0];((unsigned int *)out)[1]=((unsigned int *)hit)[1];((unsigned int *)out)[2]=((unsigned int *)hit)[2];if(normal){((unsigned int *)normal)[0]=((unsigned int *)n)[0];((unsigned int *)normal)[1]=((unsigned int *)n)[1];((unsigned int *)normal)[2]=((unsigned int *)n)[2];}}
- return 1;
+    void vec3_sub(float *, float *, float *);
+    void vec3_cross(float *, float *, float *);
+    float dist, denom;
+    float tmp[3], hit[3], normal[3], dir[3], edge_ab[3], edge_bc[3], to_a[3], edge_ca[3];
+
+    vec3_sub(edge_ab, a, b);
+    vec3_sub(edge_bc, b, c);
+    vec3_sub(edge_ca, c, a);
+    vec3_cross(normal, edge_ab, edge_bc);
+    vec3_sub(dir, ray_to, ray_from);
+    vec3_sub(to_a, a, ray_from);
+
+    dist = func_0012E8C0(normal, to_a);
+    denom = func_0012E8C0(normal, dir);
+    if (float_0_0 == (double)denom)
+        return 0; /* ray parallel to the plane */
+    if (dist < float_0_0 && dist < denom)
+        return 0;
+    if (dist > float_0_0 && dist > denom)
+        return 0;
+
+    /* Point where the ray meets the triangle's plane. */
+    dist = dist / denom;
+    hit[0] = dir[0] * dist + ray_from[0];
+    hit[1] = dir[1] * dist + ray_from[1];
+    hit[2] = dir[2] * dist + ray_from[2];
+
+    /* The hit point must be on the inner side of each edge. */
+    vec3_cross(tmp, edge_ab, normal);
+    dist = func_0012E8C0(tmp, a);
+    if (func_0012E8C0(tmp, hit) < dist)
+        return 0;
+    vec3_cross(tmp, edge_bc, normal);
+    dist = func_0012E8C0(tmp, b);
+    if (func_0012E8C0(tmp, hit) < dist)
+        return 0;
+    vec3_cross(tmp, edge_ca, normal);
+    dist = func_0012E8C0(tmp, c);
+    if (func_0012E8C0(tmp, hit) < dist)
+        return 0;
+
+    if (hit_out) {
+        ((unsigned int *)hit_out)[0] = ((unsigned int *)hit)[0];
+        ((unsigned int *)hit_out)[1] = ((unsigned int *)hit)[1];
+        ((unsigned int *)hit_out)[2] = ((unsigned int *)hit)[2];
+        if (normal_out) {
+            ((unsigned int *)normal_out)[0] = ((unsigned int *)normal)[0];
+            ((unsigned int *)normal_out)[1] = ((unsigned int *)normal)[1];
+            ((unsigned int *)normal_out)[2] = ((unsigned int *)normal)[2];
+        }
+    }
+    return 1;
 }
 #pragma optimize("", on)
 char _func_00110CD0(int param_1, int param_2, int param_3, float param_4, int param_5)
