@@ -48,7 +48,7 @@ void func_00122D70(Anim122 *p)
   extern Chan122 D_0032F910[];
   extern float float_0_0;
   extern float g_time;
-  extern float D_001E7D4C;
+  extern float g_hit_hold_time;
   void func_0013CDE0(Anim122 *);
   float func_00131220(float);
   float func_00122AF0(float, float);
@@ -158,7 +158,7 @@ void func_00122D70(Anim122 *p)
       {
         p->chans[i].hit = 1;
       }
-      p->chans[i].timer = D_001E7D4C + g_time;
+      p->chans[i].timer = g_hit_hold_time + g_time;
     }
     float neg = -p->chans[i].limit;
     if ((neg > p->chans[i].value) && (neg <= D_0032F910[i].value))
@@ -168,7 +168,7 @@ void func_00122D70(Anim122 *p)
       {
         p->chans[i].hit = 1;
       }
-      p->chans[i].timer = D_001E7D4C + g_time;
+      p->chans[i].timer = g_hit_hold_time + g_time;
     }
   }
 
