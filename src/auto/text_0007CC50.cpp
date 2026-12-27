@@ -149,7 +149,7 @@ void func_0007CF70(void) { extern int g_player; extern float D_001D2888; extern 
 #pragma optimize("", on)
 static void func_0007CFE0(const void *obj, int flag, float scale, float color)
 {
-  extern float D_00332738, D_0033273C, D_00332740;
+  extern float g_vertex_x, D_0033273C, D_00332740;
   float func_00131230(float);
   float func_00131250(float);
   int func_00137A20(void);
@@ -166,27 +166,27 @@ static void func_0007CFE0(const void *obj, int flag, float scale, float color)
     p1.x = func_00131230(b) * scale;
     p1.y = func_00131250(b) * scale;
     func_00137A20();
-    D_00332738 = 0.0f; D_0033273C = 0.0f; D_00332740 = color;
+    g_vertex_x = 0.0f; D_0033273C = 0.0f; D_00332740 = color;
     *(float *)((char *)obj + 0xc) = 1.0f;
     func_00137A70(obj);
     func_00137A20();
-    D_00332738 = p1.x; D_0033273C = p1.y; D_00332740 = color;
+    g_vertex_x = p1.x; D_0033273C = p1.y; D_00332740 = color;
     *(float *)((char *)obj + 0xc) = flag ? 0.0f : 1.0f;
     func_00137A70(obj);
     func_00137A20();
-    D_00332738 = p0.x; D_0033273C = p0.y; D_00332740 = color;
+    g_vertex_x = p0.x; D_0033273C = p0.y; D_00332740 = color;
     *(float *)((char *)obj + 0xc) = flag ? 0.0f : 1.0f;
     func_00137A70(obj);
     func_00137A20();
-    D_00332738 = 0.0f; D_0033273C = 0.0f; D_00332740 = color;
+    g_vertex_x = 0.0f; D_0033273C = 0.0f; D_00332740 = color;
     *(float *)((char *)obj + 0xc) = 1.0f;
     func_00137A70(obj);
     func_00137A20();
-    D_00332738 = p0.x; D_0033273C = p0.y; D_00332740 = color;
+    g_vertex_x = p0.x; D_0033273C = p0.y; D_00332740 = color;
     *(float *)((char *)obj + 0xc) = flag ? 0.0f : 1.0f;
     func_00137A70(obj);
     func_00137A20();
-    D_00332738 = p1.x; D_0033273C = p1.y; D_00332740 = color;
+    g_vertex_x = p1.x; D_0033273C = p1.y; D_00332740 = color;
     *(float *)((char *)obj + 0xc) = flag ? 0.0f : 1.0f;
     func_00137A70(obj);
   }

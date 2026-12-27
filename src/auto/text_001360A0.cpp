@@ -3,7 +3,7 @@
 #include "ghidra.h"
 #include "render_state.h"
 
-extern int D_00332738, D_0033273C, D_00332740;
+extern int g_vertex_x, D_0033273C, D_00332740;
 extern int g_texture_lock, D_003323A0, D_0033244C, D_00332340, D_003326D0;
 extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(int *);
 extern void __stdcall __imp__RtlEnterCriticalSection(int *);

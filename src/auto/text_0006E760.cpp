@@ -204,7 +204,7 @@ void func_0006EC40(void)
 void func_0006ED30(unsigned int param_1, float *param_2, float *param_3, int param_4, int *param_5, int *param_6)
 {
   extern float D_002FA050, D_001E3CD4, D_001D28E0, D_002FA028[];
-  extern float D_00332738, D_0033273C, D_00332740;
+  extern float g_vertex_x, D_0033273C, D_00332740;
   int func_00137A20(...);
   int func_00137A60(...);
   int func_00137A90(...);
@@ -223,27 +223,27 @@ void func_0006ED30(unsigned int param_1, float *param_2, float *param_3, int par
   p[2][0] = cx + dx; p[2][1] = cy + dy;
   p[3][0] = cx + dx; p[3][1] = cy - dy;
   func_00137A20();
-  D_00332738 = p[0][0]; D_0033273C = p[0][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[0][0]; D_0033273C = p[0][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[0], param_6[0]);
   func_00137A20();
-  D_00332738 = p[1][0]; D_0033273C = p[1][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[1][0]; D_0033273C = p[1][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[0], param_6[1]);
   func_00137A20();
-  D_00332738 = p[2][0]; D_0033273C = p[2][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[2][0]; D_0033273C = p[2][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[1], param_6[1]);
   func_00137A20();
-  D_00332738 = p[2][0]; D_0033273C = p[2][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[2][0]; D_0033273C = p[2][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[1], param_6[1]);
   func_00137A20();
-  D_00332738 = p[3][0]; D_0033273C = p[3][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[3][0]; D_0033273C = p[3][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[1], param_6[0]);
   func_00137A20();
-  D_00332738 = p[0][0]; D_0033273C = p[0][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[0][0]; D_0033273C = p[0][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[0], param_6[0]);
 }
@@ -251,7 +251,7 @@ void func_0006ED30(unsigned int param_1, float *param_2, float *param_3, int par
 void func_0006EF70(char param_1, float *param_2, float *param_3, int param_4, int *param_5, int *param_6)
 {
   extern float D_002FA028[];
-  extern float D_00332738, D_0033273C, D_00332740;
+  extern float g_vertex_x, D_0033273C, D_00332740;
   int func_00137A20(...);
   int func_00137A60(...);
   int func_00137A90(...);
@@ -279,27 +279,27 @@ void func_0006EF70(char param_1, float *param_2, float *param_3, int param_4, in
   p[3][0] = cx + a - b;
   p[3][1] = cy - s - c;
   func_00137A20();
-  D_00332738 = p[0][0]; D_0033273C = p[0][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[0][0]; D_0033273C = p[0][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[1], param_6[0]);
   func_00137A20();
-  D_00332738 = p[1][0]; D_0033273C = p[1][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[1][0]; D_0033273C = p[1][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[0], param_6[0]);
   func_00137A20();
-  D_00332738 = p[2][0]; D_0033273C = p[2][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[2][0]; D_0033273C = p[2][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[0], param_6[1]);
   func_00137A20();
-  D_00332738 = p[2][0]; D_0033273C = p[2][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[2][0]; D_0033273C = p[2][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[0], param_6[1]);
   func_00137A20();
-  D_00332738 = p[3][0]; D_0033273C = p[3][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[3][0]; D_0033273C = p[3][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[1], param_6[1]);
   func_00137A20();
-  D_00332738 = p[0][0]; D_0033273C = p[0][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[0][0]; D_0033273C = p[0][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[1], param_6[0]);
 }
@@ -307,7 +307,7 @@ void func_0006EF70(char param_1, float *param_2, float *param_3, int param_4, in
 void func_0006F1F0(int param_1, float *param_2, float *param_3, int param_4, int *param_5, int *param_6)
 {
   extern float D_002FA028;
-  extern float D_00332738, D_0033273C, D_00332740;
+  extern float g_vertex_x, D_0033273C, D_00332740;
   int func_00137A20(...);
   int func_00137A60(...);
   int func_00137A90(...);
@@ -324,27 +324,27 @@ void func_0006F1F0(int param_1, float *param_2, float *param_3, int param_4, int
   p[2][0] = cx + dx; p[2][1] = cy + dy;
   p[3][0] = cx + dx; p[3][1] = cy - dy;
   func_00137A20();
-  D_00332738 = p[0][0]; D_0033273C = p[0][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[0][0]; D_0033273C = p[0][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[0], param_6[0]);
   func_00137A20();
-  D_00332738 = p[1][0]; D_0033273C = p[1][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[1][0]; D_0033273C = p[1][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[0], param_6[1]);
   func_00137A20();
-  D_00332738 = p[2][0]; D_0033273C = p[2][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[2][0]; D_0033273C = p[2][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[1], param_6[1]);
   func_00137A20();
-  D_00332738 = p[2][0]; D_0033273C = p[2][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[2][0]; D_0033273C = p[2][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[1], param_6[1]);
   func_00137A20();
-  D_00332738 = p[3][0]; D_0033273C = p[3][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[3][0]; D_0033273C = p[3][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[1], param_6[0]);
   func_00137A20();
-  D_00332738 = p[0][0]; D_0033273C = p[0][1]; D_00332740 = 0.0f;
+  g_vertex_x = p[0][0]; D_0033273C = p[0][1]; D_00332740 = 0.0f;
   func_00137A60(param_4);
   func_00137A90(param_5[0], param_6[0]);
 }

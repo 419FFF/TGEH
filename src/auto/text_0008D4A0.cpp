@@ -4,7 +4,7 @@ struct S_002FE120 { int active; float t; float limit; float k0; float k1; char p
 #include "ghidra.h"
 
 extern float _D_001D27B0, _D_00329234, float_0_0, _D_001D6F38;
-extern float _D_00332738, _D_0033273C, _D_00332740;
+extern float g_vertex_x, _D_0033273C, _D_00332740;
 float _func_0012EA60(float *);
 void _func_00137A20(void);
 void _func_00137A60(int);
@@ -12,7 +12,7 @@ void _func_00137A90(float, float);
 #define TRAIL_EMIT(px, py, pz, u, v) \
   p.z = (pz); p.y = (py); p.x = (px); \
   _func_00137A20(); \
-  *(TrailVec *)&_D_00332738 = p; \
+  *(TrailVec *)&g_vertex_x = p; \
   _func_00137A60(n->color); \
   _func_00137A90(u, v);
 

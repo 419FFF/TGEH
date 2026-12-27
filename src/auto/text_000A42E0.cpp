@@ -61,7 +61,7 @@ void _func_0011E4A0(int,int,float,float,int,int,float*,float);
 void _func_0014E4A0_24(int,int,int,int,float,int);
 void func_00137A20();
 void func_00137A70(float *);
-extern float D_00332738, D_0033273C, D_00332740;
+extern float g_vertex_x, D_0033273C, D_00332740;
 
 /* The HUD's panels: state, slide position and time left are the _D_ globals above. */
 extern volatile int D_00312470[];
@@ -317,12 +317,12 @@ static inline void spin_floats(float *p) {
 /* One vertex of an immediate-mode primitive. */
 static __forceinline void draw_vertex(float x, float y, float z, float *color) {
     func_00137A20();
-    D_00332738 = x;
+    g_vertex_x = x;
     D_0033273C = y;
     D_00332740 = z;
     func_00137A70(color);
 }
-#define WEDGE_VERTEX(vx, vy) { float z = D_001E4654; func_00137A20(); D_00332738 = vx; D_0033273C = vy; D_00332740 = z; func_00137A70(color); }
+#define WEDGE_VERTEX(vx, vy) { float z = D_001E4654; func_00137A20(); g_vertex_x = vx; D_0033273C = vy; D_00332740 = z; func_00137A70(color); }
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)

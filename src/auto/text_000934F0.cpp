@@ -19,14 +19,14 @@ struct S_00306E68 {
 };
 
 struct Vec2_000934F0 { float u, v; };
-extern S_00306E68_row D_00332738;
+extern S_00306E68_row g_vertex_x;
 int func_00137A20(...);
 int func_00137A90(float, float);
 
 static __forceinline void vert_000934F0(const S_00306E68_row &pos, float u, float v)
 {
   func_00137A20();
-  D_00332738 = pos;
+  g_vertex_x = pos;
   func_00137A90(u, v);
 }
 
@@ -259,7 +259,7 @@ void func_00093E00(int param_1)
   extern float D_001D2A2C;
   int func_001313C0(float);
   int func_00137A20(...);
-  extern S_00306E68_row D_00332738;
+  extern S_00306E68_row g_vertex_x;
   int func_00137A90(float,float);
   int func_00137AB0(...);
   __declspec(align(16)) int matrix[16];
@@ -327,19 +327,19 @@ void func_00093E00(int param_1)
       {
         S_00306E68_row *p=&points[a];
         func_00137A20();
-        D_00332738=*p;
+        g_vertex_x=*p;
         func_00137A90(ua-originU,va-originV);
       }
       {
         S_00306E68_row *p=&points[b];
         func_00137A20();
-        D_00332738=*p;
+        g_vertex_x=*p;
         func_00137A90(ub-originU,vb-originV);
       }
       {
         S_00306E68_row *p=&points[c];
         func_00137A20();
-        D_00332738=*p;
+        g_vertex_x=*p;
         func_00137A90(uc,vc);
       }
     }

@@ -8,7 +8,7 @@ extern "C" void _WriteBarrier(void);
 #pragma intrinsic(_WriteBarrier)
 
 extern float _D_001D27B0, _D_00329234, float_0_0, _D_001D6F38;
-extern float _D_00332738, _D_0033273C, _D_00332740;
+extern float g_vertex_x, _D_0033273C, _D_00332740;
 float _func_0012EA60(float *);
 void _func_00137A20(void);
 void _func_00137A60(int);
@@ -20,7 +20,7 @@ struct TrailHead { char unk0[8]; TrailVec pos; char unk14[8]; TrailNode *node; }
 static __forceinline void trail_vertex(TrailNode *n, float x, float y, float z, float u, float v)
 {
   _func_00137A20();
-  _D_00332738 = x;
+  g_vertex_x = x;
   _D_0033273C = y;
   _D_00332740 = z;
   _func_00137A60(n->color);

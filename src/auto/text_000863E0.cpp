@@ -12,7 +12,7 @@ static Model_000863E0 *_D_002FDDBC;
 static int _D_002FDDC4, _D_002FDDC8;
 extern int _D_00313B60;
 static float _D_002FDDD0, _D_002FDDD4;
-extern Vec3_000863E0 _D_00332738;
+extern Vec3_000863E0 g_vertex_x;
 void _func_001383B0(void);
 void _func_0012F120(float *);
 void _func_001364D0(float *);
@@ -30,7 +30,7 @@ void _func_00137AB0(void);
 static __forceinline void vertex_000863E0(const Vec3_000863E0 *pos, int color, float u, float v)
 {
     _func_00137A20();
-    _D_00332738 = *pos;
+    g_vertex_x = *pos;
     _func_00137A60(color);
     _func_00137A90(u, v);
 }
@@ -39,7 +39,7 @@ extern float _D_0033273C, _D_00332740;
 static __forceinline void vert_000863E0(const Vec3_000863E0 &pos, int color, float u, float v)
 {
     _func_00137A20();
-    *(float *)&_D_00332738 = pos.x;
+    *(float *)&g_vertex_x = pos.x;
     _D_0033273C = pos.y;
     _D_00332740 = pos.z;
     _func_00137A60(color);

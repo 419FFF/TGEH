@@ -23,7 +23,7 @@ struct BeamState { int mode[2]; int texture; int unk_0C[3]; int unk_18; int unk_
 extern Beam *D_00314E58;
 extern BeamTunnel *D_00314E54;
 extern float D_00329234;
-extern float D_00332738, D_0033273C, D_00332740;
+extern float g_vertex_x, D_0033273C, D_00332740;
 extern void func_001364D0(void*);
 extern void func_001378E0(int, int);
 extern unsigned int pack_argb(float, float, float, float);
@@ -38,7 +38,7 @@ extern float func_00131760(void);
     points[i + n].z = D_00314E54->rings[0][i + n].z
 static __forceinline void beamVertex(float x, float y, float z) {
     func_00137A20();
-    D_00332738 = x;
+    g_vertex_x = x;
     D_0033273C = y;
     D_00332740 = z;
 }

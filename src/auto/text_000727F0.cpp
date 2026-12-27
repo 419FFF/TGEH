@@ -20,7 +20,7 @@ void func_000727F0(void)
         D_001D533C[], D_001D5328[], D_001D5310[], D_001D5378[], D_001D5364[], D_001D5FBC[], D_001D5270[], D_001D52FC[], D_001D52E8[], D_001D52D4[], D_001D52C8[],
         D_001D5FAC[], D_001D5F98[], D_001D5F80[];
     unsigned int func_000B0E60(void);
-    void func_00072430(void);
+    void Menu_DrawRects(void);
     void func_000688D0(void);
     void func_00120E20(float, float, float, float);
     void func_00120E00(int);
@@ -51,7 +51,7 @@ void func_000727F0(void)
     case 0: case 1: case 11: case 28:
         break;
     default:
-        func_00072430();
+        Menu_DrawRects();
         break;
     }
     func_000688D0();
@@ -379,9 +379,9 @@ static unsigned char D_002FA5BB;
 static __forceinline void BeginVertex(float x, float y)
 {
   void func_00137A20(void);
-  extern float D_00332738, D_0033273C, D_00332740;
+  extern float g_vertex_x, D_0033273C, D_00332740;
   func_00137A20();
-  D_00332738 = x;
+  g_vertex_x = x;
   D_0033273C = y;
   D_00332740 = 0.0f;
 }
@@ -1095,7 +1095,7 @@ void save_menu_update(int input)
   extern unsigned char D_002FA5E5;
   extern unsigned char D_002FA5E4;
   extern int D_002FA5E0;
-  int func_00072430(...);
+  int Menu_DrawRects(...);
   int func_000688D0(...);
   int func_00120E20(float,float,float,float);
   int func_00120E00(...);
@@ -1174,7 +1174,7 @@ void save_menu_update(int input)
   }
     if (input == -2) {
       if ((state == 1) && (D_002FA5EC != '\0')) {
-        func_00072430();
+        Menu_DrawRects();
         func_000688D0();
         func_00120E20(130.0f,110.0f,380.0f,260.0f);
         func_00120E00(D_00313AB8);

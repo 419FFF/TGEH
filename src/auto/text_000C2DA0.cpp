@@ -94,20 +94,20 @@ void func_000C2F80(float *param_1, float *param_2)
     static __forceinline void add(C2FVec *d, const float (*m)[4], const float *p) { d->x = m[3][0] + p[0]; d->y = m[3][1] + p[1]; d->z = m[3][2] + p[2]; }
     static __forceinline void xyz(float x, float y, float z)
     {
-      extern float D_00332738, D_0033273C, D_00332740;
+      extern float g_vertex_x, D_0033273C, D_00332740;
       void func_00137A20(void);
       void func_00137A60(int);
       func_00137A20();
-      D_00332738 = x; D_0033273C = y; D_00332740 = z;
+      g_vertex_x = x; D_0033273C = y; D_00332740 = z;
       func_00137A60(-1);
     }
     static __forceinline void pos(const C2FVec *v)
     {
-      extern float D_00332738, D_0033273C, D_00332740;
+      extern float g_vertex_x, D_0033273C, D_00332740;
       void func_00137A20(void);
       void func_00137A60(int);
       func_00137A20();
-      D_00332738 = v->x; D_0033273C = v->y; D_00332740 = v->z;
+      g_vertex_x = v->x; D_0033273C = v->y; D_00332740 = v->z;
       func_00137A60(-1);
     }
   };
