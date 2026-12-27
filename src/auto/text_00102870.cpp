@@ -46,17 +46,20 @@ void _func_00102870(int p)
 
 void _func_00102A20(int p) { int func_00110060(int,void*); int func_001105E0(int,void*,int); __declspec(align(16)) int a[16]; if(*(int*)(p+0xb8)){func_00110060(*(int*)(p+0xb8),a); a[12]=*(int*)(p+0xe4); a[13]=*(int*)(p+0xe8); a[14]=*(int*)(p+0xec); func_001105E0(*(int*)(p+0xb8),a,0);} }
 
-void _func_00102A80(int p)
+/* Per-frame update of a sound emitter: once the sounds it holds are released, it
+   clears the release flag and caches each sound's range on its source, the first
+   time the source needs them. */
+void _func_00102A80(int emitter_addr)
 {
     int func_0011BDD0(...); unsigned int func_001288B0(...);
     struct Source { char pad0[0x2c]; float range; unsigned char count; char pad31[0x1f]; float ranges[1]; };
     struct Sound { char pad0[0xec]; int data; };
     struct Emitter { char pad0[0x78]; Source *source; char pad7c[0x3a]; unsigned short flags; Sound *sound; Sound *sounds[4]; float range; float ranges[1]; };
-    Emitter *emitter = (Emitter *)p;
+    Emitter *emitter = (Emitter *)emitter_addr;
     int i;
-    unsigned char pending = (unsigned char)(emitter->flags >> 5) & 1;
+    unsigned char releasing = (unsigned char)(emitter->flags >> 5) & 1;
 
-    if (pending) {
+    if (releasing) {
         Sound *sound = emitter->sound;
         if (!func_0011BDD0(sound->data, 0)) return;
         (*(short *)(sound->data + 0x2a))--;
@@ -67,8 +70,8 @@ void _func_00102A80(int p)
         }
         emitter->flags &= ~0x20;
     }
-    unsigned char loading = (unsigned char)(emitter->flags >> 5) & 1;
-    if (!loading) {
+    unsigned char held = (unsigned char)(emitter->flags >> 5) & 1;
+    if (!held) {
         unsigned char stopped = (unsigned char)(emitter->flags >> 4) & 1;
         if (!stopped) {
             if (emitter->source->range == 0.0f && emitter->sound)
