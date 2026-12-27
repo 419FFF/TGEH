@@ -364,7 +364,7 @@ void func_00027160(int obj)
 
 void func_00027390(char *p) { struct T { int x, y, z; }; struct U { struct T v; int w; }; struct U *d; struct T *s; d = (struct U *)(p + 0x110); s = (struct T *)(p + 0x130); d->v = *s; d->w = 0; }
 
-void func_000273C0(int param_1, int *param_2)
+void spline_track_update(int param_1, int *param_2)
 {
   int func_00110060(...);
   int spline_eval(...);
@@ -420,8 +420,8 @@ void func_000273C0(int param_1, int *param_2)
 
 void func_00027560(int param_1)
 {
-  int func_000273C0(...);
-  func_000273C0(param_1,param_1 + 0x110);
+  int spline_track_update(...);
+  spline_track_update(param_1,param_1 + 0x110);
   return;
 }
 
