@@ -118,67 +118,70 @@ void func_00065550(void)
     func_00110000(keyframe_node);
 }
 
-float *_func_000655D0(unsigned int w, unsigned int h, float sx, float sy)
+/* Allocates a grid of w x h vertices covering a width sx by height sy, centred on the
+ * origin, with 0x58-byte vertex records. Returns the grid object, or 0 for a grid
+ * smaller than 2x2 or with no size. */
+float *_func_000655D0(unsigned int cols, unsigned int rows, float width, float height)
 {
   int func_00116A90(...);
   extern float float_0_0;
-  float *p;
-  unsigned int y;
-  if (w < 2) return 0;
-  if (h < 2) return 0;
-  if (sx <= float_0_0) return 0;
-  if (sy <= float_0_0) return 0;
-  p = (float *)func_00116A90(0x80, 1, 1);
-  p[0] = sx;
-  *(unsigned int *)(p + 0x13) = w * h;
-  *(unsigned int *)(p + 2) = w;
-  *(unsigned int *)(p + 3) = h;
-  p[1] = sy;
-  *(int *)(p + 0x14) = func_00116A90(w * h * 0x58, 1, 1);
-  p[0xf] = 1.01f;
-  p[0x10] = 0.9f;
-  p[0x11] = 100.0f;
-  float dx = sx / (float)(w - 1);
-  float dy = sy / (float)(h - 1);
-  for (y = 0; y < h; y++) {
-    unsigned int x = 0;
-    if ((int)w >= 4) {
-      float hx = sx * 0.5f;
-      float fy = (float)y * dy - sy * 0.5f;
+  float *grid;
+  unsigned int row;
+  if (cols < 2) return 0;
+  if (rows < 2) return 0;
+  if (width <= float_0_0) return 0;
+  if (height <= float_0_0) return 0;
+  grid = (float *)func_00116A90(0x80, 1, 1);
+  grid[0] = width;
+  *(unsigned int *)(grid + 0x13) = cols * rows;
+  *(unsigned int *)(grid + 2) = cols;
+  *(unsigned int *)(grid + 3) = rows;
+  grid[1] = height;
+  *(int *)(grid + 0x14) = func_00116A90(cols * rows * 0x58, 1, 1);
+  grid[0xf] = 1.01f;
+  grid[0x10] = 0.9f;
+  grid[0x11] = 100.0f;
+  float step_x = width / (float)(cols - 1);
+  float step_y = height / (float)(rows - 1);
+  for (row = 0; row < rows; row++) {
+    unsigned int col = 0;
+    if ((int)cols >= 4) {
+      float half_w = width * 0.5f;
+      float y = (float)row * step_y - height * 0.5f;
       int j = 2;
-      int off = y * w * 0x58 + 0x58;
+      int off = row * cols * 0x58 + 0x58;
       do {
-        *(float *)(off - 0x50 + *(int *)(p + 0x14)) = (float)x * dx - hx;
-        *(int *)(off - 0x4c + *(int *)(p + 0x14)) = 0;
-        *(float *)(off - 0x48 + *(int *)(p + 0x14)) = fy;
-        *(float *)(off + 8 + *(int *)(p + 0x14)) = (float)(unsigned)(j - 1) * dx - hx;
-        *(int *)(off + 0xc + *(int *)(p + 0x14)) = 0;
-        *(float *)(off + 0x10 + *(int *)(p + 0x14)) = fy;
-        *(float *)(off + 0x60 + *(int *)(p + 0x14)) = (float)(unsigned)j * dx - hx;
-        *(int *)(off + 0x64 + *(int *)(p + 0x14)) = 0;
-        *(float *)(off + 0x68 + *(int *)(p + 0x14)) = fy;
-        *(float *)(off + 0xb8 + *(int *)(p + 0x14)) = (float)(unsigned)(x + 3) * dx - hx;
-        *(int *)(off + 0xbc + *(int *)(p + 0x14)) = 0;
-        *(float *)(off + 0xc0 + *(int *)(p + 0x14)) = fy;
+        *(float *)(off - 0x50 + *(int *)(grid + 0x14)) = (float)col * step_x - half_w;
+        *(int *)(off - 0x4c + *(int *)(grid + 0x14)) = 0;
+        *(float *)(off - 0x48 + *(int *)(grid + 0x14)) = y;
+        *(float *)(off + 8 + *(int *)(grid + 0x14)) = (float)(unsigned)(j - 1) * step_x - half_w;
+        *(int *)(off + 0xc + *(int *)(grid + 0x14)) = 0;
+        *(float *)(off + 0x10 + *(int *)(grid + 0x14)) = y;
+        *(float *)(off + 0x60 + *(int *)(grid + 0x14)) = (float)(unsigned)j * step_x - half_w;
+        *(int *)(off + 0x64 + *(int *)(grid + 0x14)) = 0;
+        *(float *)(off + 0x68 + *(int *)(grid + 0x14)) = y;
+        *(float *)(off + 0xb8 + *(int *)(grid + 0x14)) = (float)(unsigned)(col + 3) * step_x - half_w;
+        *(int *)(off + 0xbc + *(int *)(grid + 0x14)) = 0;
+        *(float *)(off + 0xc0 + *(int *)(grid + 0x14)) = y;
         off += 0x160;
-        x += 4;
+        col += 4;
         j += 4;
-      } while (x < w - 3);
+      } while (col < cols - 3);
     }
-    if (x < w) {
-      float hx = sx * 0.5f;
-      float fy = (float)y * dy;
-      int off = (y * w + x) * 0x58;
+    if (col < cols) {
+      float half_w = width * 0.5f;
+      float y = (float)row * step_y;
+      int off = (row * cols + col) * 0x58;
       do {
-        *(float *)(off + 8 + *(int *)(p + 0x14)) = (float)x * dx - hx;
-        *(int *)(off + 0xc + *(int *)(p + 0x14)) = 0;
-        *(float *)(off + 0x10 + *(int *)(p + 0x14)) = fy - sy * 0.5f;
-        x++;
+        *(float *)(off + 8 + *(int *)(grid + 0x14)) = (float)col * step_x - half_w;
+        *(int *)(off + 0xc + *(int *)(grid + 0x14)) = 0;
+        *(float *)(off + 0x10 + *(int *)(grid + 0x14)) = y - height * 0.5f;
+        col++;
         off += 0x58;
-      } while (x < w);
+      } while (col < cols);
     }
   }
-  return p;
+  return grid;
 }
 
 // (Re)builds a cloth grid's spring list: structural springs along the rows and
