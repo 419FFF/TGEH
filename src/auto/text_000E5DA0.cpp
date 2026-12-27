@@ -8,6 +8,10 @@ void func_000E5DD0(void *a, int *b) { extern char D_001DC18C; int func_0013E469(
 
 void func_000E5E60(void *a, char *b) { extern int D_001E57F0,D_001E583C; extern char D_001DC194; int func_0009CBE0(...); int func_0013E600(...); int *p=&D_001E57F0; char *q=b+0x350; do { int x=func_0009CBE0(*p); *(int*)(q-0x60)=x; int y=func_0013E600(*p,&D_001DC194); *q=(y!=0); ++p;q+=0x74;}while((int)p<(int)&D_001E583C); }
 
+// Lays out the scene's 19 items in a row from the start point, placing each
+// one after the previous by its node height and orienting it along its node's
+// direction. Each item gets a random speed, phase and size; the last one is
+// fixed (stationary, large).
 void func_000E5EB0(int unused, void *param)
 {
  int func_0009CBE0(...); void func_00110060(...),func_000A2350(...),func_000A22D0(...),func_0012F120(...),func_0009D9E0(...),func_00110330(...),func_0012E650(...),func_001105E0(...),func_00110000(...);
