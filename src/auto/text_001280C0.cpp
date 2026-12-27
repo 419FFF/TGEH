@@ -17,7 +17,7 @@ static inline int inl_strlen(const char *s)
     return (int)((unsigned)s - (unsigned)e);
 }
 
-void func_001280C0(unsigned *img, unsigned minW, unsigned minH, unsigned maxLv)
+void texture_build_mipmaps(unsigned *img, unsigned minW, unsigned minH, unsigned maxLv)
 {
   Desc36 func_00128050(...);
   int func_00127D60(...);
@@ -101,7 +101,7 @@ int _func_00128450(char *param_1)
     void func_00117100(...);
     int func_00126EC0(...);
     void func_00117130(...);
-    void func_001280C0(...);
+    void texture_build_mipmaps(...);
     int texture_load_desc(...);
     void func_00116FB0(...);
     char buf[256];
@@ -121,7 +121,7 @@ int _func_00128450(char *param_1)
         func_00117130();
         return 0;
     }
-    func_001280C0(iVar7, 1, 1, 0x20);
+    texture_build_mipmaps(iVar7, 1, 1, 0x20);
     func_00117130();
     uVar5 = texture_load_desc(iVar7);
     func_00116FB0(*(int *)(iVar7 + 0x30));
@@ -133,7 +133,7 @@ undefined4 func_00128540(undefined4 param_1)
 {
   int func_00117100(...);
   int func_0012DFD0(...);
-  int func_001280C0(...);
+  int texture_build_mipmaps(...);
   int func_00117130(...);
   int texture_load_desc(...);
   int func_00116FB0(...);
@@ -145,7 +145,7 @@ undefined4 func_00128540(undefined4 param_1)
   if (iVar1 == 0) {
     return 0;
   }
-  func_001280C0(iVar1,1,1,0x20);
+  texture_build_mipmaps(iVar1,1,1,0x20);
   func_00117130();
   uVar2 = texture_load_desc(iVar1);
   func_00116FB0(*(undefined4 *)(iVar1 + 0x30));
