@@ -228,7 +228,9 @@ void func_000814D0(void) {
     func_0011D0E0((int)&D_001D67A0);
 }
 
-void _func_000814E0(Emitter **param_1, int param_2)
+// Creates a particle emitter with 10 particles (in *out): random positions and velocities,
+// a fixed colour, random sizes and a whole-texture rectangle, then sets up the effect `effect`.
+void _func_000814E0(Emitter **out, int effect)
 {
     int mesh_alloc(...);
     float func_00131760(void);
@@ -241,50 +243,50 @@ void _func_000814E0(Emitter **param_1, int param_2)
     int func_0011CF30(...);
     int func_0011CFC0(...);
     extern float D_001D27EC, D_001D2B64, D_001D3330, D_001D67AC, D_001D3E00, D_001D2808;
-    unsigned int i;
+    unsigned int off;
     float r;
 
-    *param_1 = (Emitter *)mesh_alloc(10, 10, 1, 4, 1);
-    for (i = 0; i < 0x78; i += 0xc) {
-        *(float *)((int)(*param_1)->pos + i) = func_00131760() - D_001D27EC;
-        *(float *)((int)(*param_1)->pos + i + 4) = func_00131760() - D_001D27EC;
-        *(float *)((int)(*param_1)->pos + i + 8) = func_00131760() - D_001D27EC;
-        func_0012EA60((void *)((int)(*param_1)->pos + i));
-        *(float *)((int)(*param_1)->pos + i) = func_00131760() * *(float *)((int)(*param_1)->pos + i) * D_001D2B64;
-        *(float *)((int)(*param_1)->pos + i + 4) = func_00131760() * *(float *)((int)(*param_1)->pos + i + 4) * D_001D2B64;
-        *(float *)((int)(*param_1)->pos + i + 8) = func_00131760() * *(float *)((int)(*param_1)->pos + i + 8) * D_001D2B64;
+    *out = (Emitter *)mesh_alloc(10, 10, 1, 4, 1);
+    for (off = 0; off < 0x78; off += 0xc) {
+        *(float *)((int)(*out)->pos + off) = func_00131760() - D_001D27EC;
+        *(float *)((int)(*out)->pos + off + 4) = func_00131760() - D_001D27EC;
+        *(float *)((int)(*out)->pos + off + 8) = func_00131760() - D_001D27EC;
+        func_0012EA60((void *)((int)(*out)->pos + off));
+        *(float *)((int)(*out)->pos + off) = func_00131760() * *(float *)((int)(*out)->pos + off) * D_001D2B64;
+        *(float *)((int)(*out)->pos + off + 4) = func_00131760() * *(float *)((int)(*out)->pos + off + 4) * D_001D2B64;
+        *(float *)((int)(*out)->pos + off + 8) = func_00131760() * *(float *)((int)(*out)->pos + off + 8) * D_001D2B64;
     }
-    i = 0;
+    off = 0;
     do {
-        *(float *)(i + (int)(*param_1)->vel) = D_001D67AC - func_00131760() * D_001D3330;
-        *(float *)((int)(*param_1)->vel + i + 4) = func_00131760() * D_001D3330 + D_001D3E00;
+        *(float *)(off + (int)(*out)->vel) = D_001D67AC - func_00131760() * D_001D3330;
+        *(float *)((int)(*out)->vel + off + 4) = func_00131760() * D_001D3330 + D_001D3E00;
         r = D_001D67AC - func_00131760() * D_001D3330;
-        i += 0xc;
-        *(float *)((int)(*param_1)->vel + i - 4) = r;
-    } while (i < 0x78);
-    *(int *)((*param_1)->col) = 0x3f800000;
-    *(int *)((*param_1)->col + 1) = 0x3e4ccccd;
-    *(int *)((*param_1)->col + 2) = 0x3f800000;
-    *(int *)((*param_1)->col + 3) = 0x3f000000;
-    i = 0;
+        off += 0xc;
+        *(float *)((int)(*out)->vel + off - 4) = r;
+    } while (off < 0x78);
+    *(int *)((*out)->col) = 0x3f800000;
+    *(int *)((*out)->col + 1) = 0x3e4ccccd;
+    *(int *)((*out)->col + 2) = 0x3f800000;
+    *(int *)((*out)->col + 3) = 0x3f000000;
+    off = 0;
     do {
         r = func_00131760();
-        *(float *)(i + (int)(*param_1)->size) = r + r + D_001D2808;
+        *(float *)(off + (int)(*out)->size) = r + r + D_001D2808;
         r = func_00131760();
-        i += 8;
-        *(float *)((int)(*param_1)->size + i - 4) = r + r + D_001D2808;
-    } while (i < 0x20);
-    *(int *)((*param_1)->tex) = 0;
-    *(int *)((*param_1)->tex + 1) = 0;
-    *(int *)((*param_1)->tex + 2) = 0x3f800000;
-    *(int *)((*param_1)->tex + 3) = 0x3f800000;
-    func_0011CDF0(param_2);
-    func_0011CE10(param_2, 0);
-    func_0011CE20(param_2, 0);
-    func_0011CE30(param_2, 0x41200000, 0x41a00000);
-    func_0011CE50(param_2, 0, 0, 0, 0xbe800000);
-    func_0011CF30(param_2, 0x3fc00000, 0x40200000);
-    func_0011CFC0(param_2, 0x41200000);
+        off += 8;
+        *(float *)((int)(*out)->size + off - 4) = r + r + D_001D2808;
+    } while (off < 0x20);
+    *(int *)((*out)->tex) = 0;
+    *(int *)((*out)->tex + 1) = 0;
+    *(int *)((*out)->tex + 2) = 0x3f800000;
+    *(int *)((*out)->tex + 3) = 0x3f800000;
+    func_0011CDF0(effect);
+    func_0011CE10(effect, 0);
+    func_0011CE20(effect, 0);
+    func_0011CE30(effect, 0x41200000, 0x41a00000);
+    func_0011CE50(effect, 0, 0, 0, 0xbe800000);
+    func_0011CF30(effect, 0x3fc00000, 0x40200000);
+    func_0011CFC0(effect, 0x41200000);
 }
 
 void _func_000816E0(void)
