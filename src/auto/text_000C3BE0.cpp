@@ -127,7 +127,7 @@ void func_000C3E40(void)
 void func_000C3F00(void)
 {
   extern char D_001D7108[];
-  void func_00103990(int, int), func_0007F4C0(float, FlyVec *), func_00110330(int, int), func_00091510(char *, int, int *, int, int);
+  void func_00103990(int, int), func_0007F4C0(float, FlyVec *), func_00110330(int, int), effect_start(char *, int, int *, int, int);
   int i;
 
   if (FLY->bombTimer != -1) {
@@ -160,7 +160,7 @@ void func_000C3F00(void)
             FLY->enemies[i].start.z = FLY->enemies[i].pos.z;
             func_00103990(FLY->sfxD90, 0);
             func_0007F4C0(1000.0f, &FLY->enemies[i].pos);
-            func_00091510(D_001D7108, FLY->unkC, FLY->enemies[i].unk40, 1, 0);
+            effect_start(D_001D7108, FLY->unkC, FLY->enemies[i].unk40, 1, 0);
           }
         }
       }

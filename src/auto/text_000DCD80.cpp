@@ -333,7 +333,7 @@ void func_000DD560(int *self)
     void func_0012ED20(void *, void *, float);
     void func_00091F00(void *);
     float func_0012E940(void *);
-    void func_00091510(void *, int, void *, int, int);
+    void effect_start(void *, int, void *, int, int);
     float func_0012EA60(void *);
     void func_0012ECA0(void *, float);
     char func_000DC610(int *, void *);
@@ -362,7 +362,7 @@ void func_000DD560(int *self)
         matB.m[3][1] -= D_001D9B68;
         func_00091F00(&matB);
         if (func_0012E940(&obj->vel) > D_001D31C8)
-            func_00091510(&D_001D70F8, D_0031E760, &matB, 0, 0);
+            effect_start(&D_001D70F8, D_0031E760, &matB, 0, 0);
         func_0012EA60(&v);
         func_0012ECA0(&v, 10.0f);
         matA.m[3][0] += v.x;
@@ -921,7 +921,7 @@ void func_000DE4F0(int *param_1)
   void func_000DCAE0(void);
   void func_00091F00(void *);
   float vec3_length(void *);
-  void func_00091510(char *, int, void *, int, int);
+  void effect_start(char *, int, void *, int, int);
   float func_0012EA60(void *);
   void func_0012ECA0(void *, float);
   void func_000DC610(int *, void *);
@@ -971,7 +971,7 @@ void func_000DE4F0(int *param_1)
     buf[14] = pos[2];
     func_00091F00(buf);
     if (vec3_length(vel) > D_001D31C8)
-      func_00091510(&D_001D70F8, D_0031E760, buf, 0, 0);
+      effect_start(&D_001D70F8, D_0031E760, buf, 0, 0);
     func_0012EA60(hit);
     func_0012ECA0(hit, 5.0f);
     mat[12] = hit[0] + mat[12];

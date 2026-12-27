@@ -39,7 +39,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     void func_000E8310(char);
     int func_0013F2E9(char *, char *);
     void func_00091F00(float *);
-    void func_00091510(char *, int, float *, int, int);
+    void effect_start(char *, int, float *, int, int);
     short *func_0009CB40(int, char *);
     void func_00107BF0(void *, int);
     int func_000F8F40(int);
@@ -102,7 +102,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                     m[13] = ((float *)hit)[19];
                     m[14] = ((float *)hit)[20];
                     func_00091F00(m);
-                    func_00091510(D_001D5458, hit[0], m, 0, 0);
+                    effect_start(D_001D5458, hit[0], m, 0, 0);
                 }
             } else if (hit[0]) {
                 obj = (char *)hit[0];

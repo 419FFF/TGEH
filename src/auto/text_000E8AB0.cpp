@@ -26,7 +26,7 @@ void func_000E8AB0(void)
  typedef Mat_00323AB0 Mat;
  int func_000A1D10(int,int,int,void*,float,int); int func_001105E0(...); int func_0009D280(...); int func_0001B3F0(...);
  float func_000A1EE0(int); int func_00103210(...); int sound_play(...); int func_00110060(...);
- int func_00091F00(...); int func_00091510(...); int func_00063F60(int,float,float); int sound_find(...);
+ int func_00091F00(...); int effect_start(...); int func_00063F60(int,float,float); int sound_find(...);
  int func_001031A0(int,float); float func_00131760(void); int func_00110330(...); int *object_get_property(...);
  int anim_play(int,int,int,int,int,float); float func_000A2310(int); int func_00102E80(...); int func_000E7E00(int,int,float);
  int anim_is_playing(...); int func_0005CCC0(...); int func_00103F20(...); int func_000A05D0(...);
@@ -88,7 +88,7 @@ void func_000E8AB0(void)
    func_00110060(object_node(D_003234E4), a);
    func_00091F00(a);
    a[14] += a[10] * 100.0f - a[2] * 150.0f;
-   func_00091510(&D_001D70B4, D_003234E4, a, 0, 0);
+   effect_start(&D_001D70B4, D_003234E4, a, 0, 0);
    func_00063F60(0, 10.0f, 1.0f);
    D_003234E0 = 3;
    D_003234E8 = 0.0f;

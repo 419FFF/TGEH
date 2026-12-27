@@ -360,4 +360,4 @@ char func_000DC740(int param_1, int param_2, float *param_3, int param_4, float 
     return hit;
 }
 
-void func_000DC9E0(void) { extern float D_0031FC98,D_0031FC9C,D_0031FCA0,D_001D7FA0,D_001DB5F0; extern int D_0031E760; extern char D_001D70E8,D_001D70D4; int func_00091F00(...); int func_00091510(...); __declspec(align(16)) float m[16]; *(int*)(m+12)=*(int*)&D_0031FC98;*(int*)(m+13)=*(int*)&D_0031FC9C;*(int*)(m+14)=*(int*)&D_0031FCA0;func_00091F00(m);if(D_0031FC98<D_001D7FA0||D_0031FC98>D_001DB5F0)func_00091510(&D_001D70D4,D_0031E760,m,0,0);else func_00091510(&D_001D70E8,D_0031E760,m,0,0); }
+void func_000DC9E0(void) { extern float D_0031FC98,D_0031FC9C,D_0031FCA0,D_001D7FA0,D_001DB5F0; extern int D_0031E760; extern char D_001D70E8,D_001D70D4; int func_00091F00(...); int effect_start(...); __declspec(align(16)) float m[16]; *(int*)(m+12)=*(int*)&D_0031FC98;*(int*)(m+13)=*(int*)&D_0031FC9C;*(int*)(m+14)=*(int*)&D_0031FCA0;func_00091F00(m);if(D_0031FC98<D_001D7FA0||D_0031FC98>D_001DB5F0)effect_start(&D_001D70D4,D_0031E760,m,0,0);else effect_start(&D_001D70E8,D_0031E760,m,0,0); }

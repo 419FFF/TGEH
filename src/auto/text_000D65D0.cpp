@@ -369,7 +369,7 @@ void func_000D6E80()
     int func_001031C0(int, char *);
     void func_00103990(int, int);
     void func_000ECB20(int, float, float), func_00110060(int, void *), func_00091F00(void *);
-    void func_0001B520(int, int, int), func_00091510(char *, int, void *, int, int);
+    void func_0001B520(int, int, int), effect_start(char *, int, void *, int, int);
     void func_00090180(void *, float *, float, float, unsigned int, int);
 
     signed char count = 0;
@@ -450,9 +450,9 @@ void func_000D6E80()
                 matrix[12] += 250.0f;
                 matrix[13] += 400.0f;
                 func_0001B520(D_0031BA60, 255, 1);
-                func_00091510(&D_001D70A4, D_0031BA60, matrix, 0, 0);
-                func_00091510(&D_001D7094, D_0031BA60, matrix, 0, 0);
-                func_00091510(&D_001D7084, D_0031BA60, matrix, 0, 0);
+                effect_start(&D_001D70A4, D_0031BA60, matrix, 0, 0);
+                effect_start(&D_001D7094, D_0031BA60, matrix, 0, 0);
+                effect_start(&D_001D7084, D_0031BA60, matrix, 0, 0);
                 rect.x = 0;
                 rect.y = 0;
                 rect.z = 1;

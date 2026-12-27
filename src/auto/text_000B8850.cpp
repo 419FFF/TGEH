@@ -14,7 +14,7 @@ void func_000B88B0(void)
   extern char D_001D8FF4;
   extern char D_001D7064;
   int func_00091F00(...);
-  int func_00091510(...);
+  int effect_start(...);
   int func_001105E0(...);
   int func_00110000(...);
   extern int D_00314058;
@@ -47,7 +47,7 @@ void func_000B88B0(void)
   start.y += 100.0f;
   start.x -= 100.0f;
   func_00091F00(&start);
-  func_00091510(&D_001D7064, menu->target, &start, 0, 0);
+  effect_start(&D_001D7064, menu->target, &start, 0, 0);
   func_00110060(slot->node, &mtx);
   mtx.y -= 5000.0f;
   func_001105E0(slot->node, &mtx, 0);

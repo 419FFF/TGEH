@@ -63,7 +63,7 @@ static __forceinline int find_effect_slot(int def)
     return slot;
 }
 
-void __cdecl _func_00091510(char *name, int b, int *c, unsigned char d, unsigned char e)
+void __cdecl effect_start(char *name, int b, int *c, unsigned char d, unsigned char e)
 {
     extern char D_001E4070[], D_001E4074[], D_001E4078[], D_001E407C[], D_001E4080[], D_001E4084[];
     extern char D_001E4088[], D_001E408C[], D_001E408D[], D_001E4090[], D_001E4094[], D_001E4095[];

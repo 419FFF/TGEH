@@ -58,7 +58,7 @@ void func_000E7E40(Obj_E7E40 *o)
   int func_00102E80(...);
   int sound_play(...);
   int func_00091F00(...);
-  int func_00091510(...);
+  int effect_start(...);
   int func_00103210(...);
   int *object_get_property(...);
   int anim_play(...);
@@ -102,7 +102,7 @@ void func_000E7E40(Obj_E7E40 *o)
       m.m[13] = m.m[13] - o->height;
       m.m[13] = m.m[13] - D_001D504C;
       func_00091F00(&m);
-      func_00091510(&D_001D7074, D_003234E4, &m, 0, 0);
+      effect_start(&D_001D7074, D_003234E4, &m, 0, 0);
     }
     break;
   case 4:
@@ -130,7 +130,7 @@ void func_000E7E40(Obj_E7E40 *o)
       m.m[13] = m.m[13] - h;
       func_00091F00(&m);
       func_0001B520(o->ent, 0xff, 1);
-      func_00091510(&D_001D7074, D_003234E4, &m, 0, 0);
+      effect_start(&D_001D7074, D_003234E4, &m, 0, 0);
       o->state = 7;
     }
     break;

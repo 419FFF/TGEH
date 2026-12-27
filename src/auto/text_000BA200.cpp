@@ -109,7 +109,7 @@ void func_000BA3A0(int index)
     extern float D_001E461C;
     int func_00103210(const char*);
     void func_00103990(int, int);
-    void func_00091510(const char*, void*, void*, int, int);
+    void effect_start(const char*, void*, void*, int, int);
     void func_0012F0F0(MtxBA3A0*);
     void func_0012FCF0(MtxBA3A0*, float);
     void func_0012F5B0(Vec3BA3A0*, Vec3BA3A0*, MtxBA3A0*);
@@ -127,8 +127,8 @@ void func_000BA3A0(int index)
         D_00314338.boosts--;
         D_00314338.boostTimer = 2.5f;
         func_00103990(func_00103210("Hippodrome.SFX_Boost"), 0);
-        func_00091510("AxleSparks", D_00314338.karts[index].model, &D_00314338.karts[index].leftAxle, 1, 1);
-        func_00091510("AxleSparks", D_00314338.karts[index].model, &D_00314338.karts[index].rightAxle, 1, 1);
+        effect_start("AxleSparks", D_00314338.karts[index].model, &D_00314338.karts[index].leftAxle, 1, 1);
+        effect_start("AxleSparks", D_00314338.karts[index].model, &D_00314338.karts[index].rightAxle, 1, 1);
     }
     D_00314338.karts[index].maxSpeed = D_00314338.karts[index].baseSpeed;
     if (index > 0) {
@@ -234,7 +234,7 @@ void func_000BA7E0(int param_1)
   extern char D_001D91C4, D_001D91B8, D_001D7040, D_001D7054;
   int func_00103990(...);
   int func_00091F00(...);
-  int func_00091510(...);
+  int effect_start(...);
   char cVar1;
   char cVar2;
   int i;
@@ -286,16 +286,16 @@ void func_000BA7E0(int param_1)
     (&D_0031453D)[param_1] = 1;
     func_00091F00(m1);
     func_00091F00(m2);
-    func_00091510(&D_001D7040, *(int *)(&D_00314418 + param_1), m1, 0, 0);
-    func_00091510(&D_001D7040, *(int *)(&D_00314418 + param_1), m2, 0, 0);
+    effect_start(&D_001D7040, *(int *)(&D_00314418 + param_1), m1, 0, 0);
+    effect_start(&D_001D7040, *(int *)(&D_00314418 + param_1), m2, 0, 0);
   }
   if ((&D_0031453E)[param_1] != 0 && cVar2 == 0) {
     func_00103990(func_001031C0(*(int *)(&D_00314414 + param_1), &D_001D91B8), 0);
     (&D_00314540)[param_1] = 1;
     func_00091F00(m1);
     func_00091F00(m2);
-    func_00091510(&D_001D7054, *(int *)(&D_00314418 + param_1), m1, 0, 0);
-    func_00091510(&D_001D7054, *(int *)(&D_00314418 + param_1), m2, 0, 0);
+    effect_start(&D_001D7054, *(int *)(&D_00314418 + param_1), m1, 0, 0);
+    effect_start(&D_001D7054, *(int *)(&D_00314418 + param_1), m2, 0, 0);
   }
 }
 
