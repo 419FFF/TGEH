@@ -39,6 +39,9 @@ void func_000C1B00(void)
   D_00314EE0[1] = ((double) D_00314EE0[1]) + D_001D7FA0;
 }
 
+// Camera update. While the intro runs (D_00314ED4 set) it frames the anchor object
+// once and then hands over to the game camera; after that it eases the look point
+// and the camera toward a point behind and above the player.
 void func_000C1BD0(void)
 {
   extern int D_00314ED4, D_00308158, g_player, D_00313B60, D_00314E74;
@@ -63,22 +66,22 @@ void func_000C1BD0(void)
     Vec3_C1BD0 at; float w2;
     Vec3_C1BD0 pos; float w3;
   };
-  int target;
-  Matrix bone;
-  Matrix camera;
-  Vec3_C1BD0 offset;
+  int anchor;
+  Matrix player_xf;
+  Matrix cam;
+  Vec3_C1BD0 look_offset;
 
   if (D_00314ED4 != 0) {
-    target = func_0009CBF0(D_00308158, &D_001D9AD4);
-    func_00110060(*(int *)(g_player + 0x2c), &bone);
-    bone.pos.y += 100.0f;
-    func_0012F120(&camera);
-    Vec3_C1BD0 *pos = *(Vec3_C1BD0 **)(target + 8);
-    camera.pos = *pos;
-    camera.pos.y += 150.0f;
-    camera.pos.x += 200.0f;
-    func_00130620(&camera, &camera.pos, &bone.pos, 0);
-    func_001105E0(D_00313B60, &camera, 0);
+    anchor = func_0009CBF0(D_00308158, &D_001D9AD4);
+    func_00110060(*(int *)(g_player + 0x2c), &player_xf);
+    player_xf.pos.y += 100.0f;
+    func_0012F120(&cam);
+    Vec3_C1BD0 *pos = *(Vec3_C1BD0 **)(anchor + 8);
+    cam.pos = *pos;
+    cam.pos.y += 150.0f;
+    cam.pos.x += 200.0f;
+    func_00130620(&cam, &cam.pos, &player_xf.pos, 0);
+    func_001105E0(D_00313B60, &cam, 0);
     if (D_00314ED4 == 1) {
       func_00110000(D_00313B60);
     }
@@ -86,23 +89,23 @@ void func_000C1BD0(void)
     return;
   }
   D_00314E74 = find_object_by_name(&D_001D9AAC);
-  func_00110060(*(int *)(D_00314E74 + 0x2c), &camera);
-  func_00115170(*(int *)(D_00314E74 + 0x98), 0, &bone);
-  MatrixMultiplyInPlace(&bone, &camera);
+  func_00110060(*(int *)(D_00314E74 + 0x2c), &cam);
+  func_00115170(*(int *)(D_00314E74 + 0x98), 0, &player_xf);
+  MatrixMultiplyInPlace(&player_xf, &cam);
   func_0012ECA0(&D_00314EC4, 0x40800000);
-  vec3_add_to(&D_00314EC4, &bone.pos);
+  vec3_add_to(&D_00314EC4, &player_xf.pos);
   D_00314EC8 += 200.0f;
   func_0012ECA0(&D_00314EC4, 0x3e4ccccd);
-  vec3_scale(&offset, &camera.at, 0xc4480000);
-  vec3_add_to(&offset, &bone.pos);
-  offset.y += 800.0f;
+  vec3_scale(&look_offset, &cam.at, 0xc4480000);
+  vec3_add_to(&look_offset, &player_xf.pos);
+  look_offset.y += 800.0f;
   func_0012ECA0(&D_00314EE0, 0x40800000);
-  vec3_add_to(&D_00314EE0, &offset);
+  vec3_add_to(&D_00314EE0, &look_offset);
   func_0012ECA0(&D_00314EE0, 0x3e4ccccd);
-  func_0012F120(&camera);
-  func_00130620(&camera, &D_00314EE0, &D_00314EC4, 0);
-  camera.pos = D_00314EE0;
-  func_001105E0(D_00313B60, &camera, 0);
+  func_0012F120(&cam);
+  func_00130620(&cam, &D_00314EE0, &D_00314EC4, 0);
+  cam.pos = D_00314EE0;
+  func_001105E0(D_00313B60, &cam, 0);
 }
 
 void _func_000C1E00(int param_1) { extern int func_00131310(void); unsigned int v; unsigned int same; do { v = func_00131310() & 3; same = 0; if (*(unsigned int*)(param_1 + 0x2ec) == v) same = 1; if (*(unsigned int*)(param_1 + 0x2f0) == v) same++; } while (same >= 2U); *(unsigned int*)(param_1 + 0x2ec + *(int*)(param_1 + 0x2f4) * 4) = v; *(int*)(param_1 + 0x2f4) = (*(int*)(param_1 + 0x2f4) - 1) & 1; }
