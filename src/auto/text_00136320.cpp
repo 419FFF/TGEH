@@ -100,16 +100,20 @@ void func_001364D0(int a) {
 }
 
 extern "C" void *memset(void *, int, unsigned int);
-void camera_set_viewport(float p1, float p2, float p3, float p4)
+// Sets the viewport rectangle and the projection matrix for the current camera from a
+// normalized screen rectangle (x0, x1, y1, y0 in -1..1). Uses the camera's own projection
+// when one is set, otherwise a plain pixel-space projection. Writes the result into the
+// shared viewport block and the render state, under the render lock.
+void camera_set_viewport(float x0, float x1, float y1, float y0)
 {
   float m[16];
   if (D_00332454 == 0) {
     float x = (float)D_00332320 * D_001DF788;
-    p1 = p1 + x;
+    x0 = x0 + x;
     float y = (float)D_00332318 * D_001DF784;
-    p3 = p3 * 0.9405f + y;
-    p2 = p2 + x;
-    p4 = p4 * 0.9405f + y;
+    y1 = y1 * 0.9405f + y;
+    x1 = x1 + x;
+    y0 = y0 * 0.9405f + y;
   }
   int width = D_0033232C;
   int height = D_0033228C;
@@ -119,10 +123,10 @@ void camera_set_viewport(float p1, float p2, float p3, float p4)
       width = *(int *)(q + 0xf4);
       height = *(int *)(q + 0xf8);
     }
-    int a = func_001313C0((p1 + 1.0f) * (float)width * 0.5f);
-    int b = func_001313C0((1.0f - p4) * (float)height * 0.5f);
-    int r = func_001313C0((p2 + 1.0f) * (float)width * 0.5f) + 1;
-    int t = func_001313C0((1.0f - p3) * (float)height * 0.5f) + 1;
+    int a = func_001313C0((x0 + 1.0f) * (float)width * 0.5f);
+    int b = func_001313C0((1.0f - y0) * (float)height * 0.5f);
+    int r = func_001313C0((x1 + 1.0f) * (float)width * 0.5f) + 1;
+    int t = func_001313C0((1.0f - y1) * (float)height * 0.5f) + 1;
     if (r <= a) r = a + 1;
     if (t <= b) t = b + 1;
     if (a < 0) a = 0;
@@ -145,14 +149,14 @@ void camera_set_viewport(float p1, float p2, float p3, float p4)
       m[14] = -(*(float *)(q + 0xec) * *(float *)(q + 0x104) / (*(float *)(q + 0xf0) - *(float *)(q + 0xec)));
     } else {
       float fw = (float)width;
-      float s = (p1 + 1.0f) * fw * 0.5f;
+      float s = (x0 + 1.0f) * fw * 0.5f;
       float fa = (float)r - s;
-      float fb = (D_001D27B0 - p4) * (float)height * 0.5f;
+      float fb = (D_001D27B0 - y0) * (float)height * 0.5f;
       float fc = (float)t - fb;
       float ga = (float)a - s;
       float gb = (float)b - fb;
-      float w = (p2 - p1) * (float)width * 0.5f;
-      float h = (p4 - p3) * (float)height * 0.5f;
+      float w = (x1 - x0) * (float)width * 0.5f;
+      float h = (y0 - y1) * (float)height * 0.5f;
       m[0] = w * *(float *)(q + 0xe4) / (fa - ga);
       m[5] = h * *(float *)(q + 0xe8) / (fc - gb);
       m[8] = (2.0f * *(float *)(q + 0x108) + (w - (ga + fa))) / (fa - ga);
@@ -173,10 +177,10 @@ void camera_set_viewport(float p1, float p2, float p3, float p4)
     if ((unsigned int)D_0033243C <= 0) D_0033243C = 1;
     if ((unsigned int)D_00332440 <= 0) D_00332440 = 1;
   } else {
-    int a = func_001313C0((p1 + 1.0f) * (float)D_0033232C * 0.5f);
-    int b = func_001313C0((1.0f - p4) * (float)height * 0.5f);
-    int r = func_001313C0((p2 + 1.0f) * (float)width * 0.5f) + 1;
-    int t = func_001313C0((1.0f - p3) * (float)height * 0.5f) + 1;
+    int a = func_001313C0((x0 + 1.0f) * (float)D_0033232C * 0.5f);
+    int b = func_001313C0((1.0f - y0) * (float)height * 0.5f);
+    int r = func_001313C0((x1 + 1.0f) * (float)width * 0.5f) + 1;
+    int t = func_001313C0((1.0f - y1) * (float)height * 0.5f) + 1;
     if (r <= a) r = a + 1;
     if (t <= b) t = b + 1;
     if (a < 0) a = 0;
