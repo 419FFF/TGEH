@@ -591,7 +591,11 @@ static __declspec(noinline) void _func_00122470(char *dst, char *src)
   vec3_cross(dst, dst + 0x10, dst + 0x20);
 }
 
-unsigned char _func_001224D0(int param_1, float *param_2, int param_3, int param_4)
+// Box against mesh test: copies both transforms, moves the box into the mesh's
+// space and collects the mesh's triangles it touches. Each hit triangle is
+// recorded with add_hit_triangle. Returns 1 if any triangle was hit (or the
+// test was stopped early by the D_0032F730 flag).
+unsigned char _func_001224D0(int xform, float *box, int mesh, int other_xform)
 {
     struct Vec { float x, y, z; };
     struct Strip { unsigned char count, packed; unsigned short indices[1]; };
@@ -600,21 +604,21 @@ unsigned char _func_001224D0(int param_1, float *param_2, int param_3, int param
     extern int D_0032B710[]; int _func_0012B1F0(...); extern char D_0032F730; char _func_001118C0(...);
     unsigned char hit = 0;
     Matrix matrix;
-    Matrix a, b;
+    Matrix copy_a, copy_b;
     float corners[24];
     short bounds[26];
     unsigned short unpacked[128];
 
-    box_corners(param_2, corners);
-    _func_00122470((char *)&b, (char *)param_4);
-    _func_00122470((char *)&a, (char *)param_1);
-    _func_0012F4C0(&matrix, &a, &b);
+    box_corners(box, corners);
+    _func_00122470((char *)&copy_b, (char *)other_xform);
+    _func_00122470((char *)&copy_a, (char *)xform);
+    _func_0012F4C0(&matrix, &copy_a, &copy_b);
     D_0032F750 = 0;
-    if (_func_00121B50(bounds, corners, &matrix, *(int *)(param_3 + 0x10))) {
-        _func_00121F20(bounds, *(int *)(param_3 + 4));
+    if (_func_00121B50(bounds, corners, &matrix, *(int *)(mesh + 0x10))) {
+        _func_00121F20(bounds, *(int *)(mesh + 4));
     }
     if (D_0032F750 != 0) {
-        Vec *verts = *(Vec **)(param_3 + 0xc);
+        Vec *verts = *(Vec **)(mesh + 0xc);
         for (unsigned int i = 0; i < D_0032F750; i++) {
             Strip *strip = *(Strip **)(D_0032B710[i] + 0x38);
             unsigned short *indices;
@@ -634,8 +638,8 @@ unsigned char _func_001224D0(int param_1, float *param_2, int param_3, int param
                 unsigned short s1 = *next++;
                 unsigned short s2 = *next++;
                 unsigned short flag = *next++;
-                if (_func_001118C0(&matrix, param_2, corners, &verts[s0], &verts[s1], &verts[s2])) {
-                    add_hit_triangle((int)&verts[s0], (int)&verts[s1], (int)&verts[s2], flag, param_4);
+                if (_func_001118C0(&matrix, box, corners, &verts[s0], &verts[s1], &verts[s2])) {
+                    add_hit_triangle((int)&verts[s0], (int)&verts[s1], (int)&verts[s2], flag, other_xform);
                     hit = 1;
                 }
             }
