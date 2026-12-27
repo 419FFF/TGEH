@@ -161,7 +161,10 @@ void func_00039F90(int a, int *p)
   }
 }
 #pragma optimize("", on)
-void func_0003A090(int a, int *p, int *s)
+/* Per-frame update of one actor's movement: applies gravity and damping to its
+   velocity, pushes it out of the surrounding volumes, runs the collision handler
+   on a message record, and reacts to contact with a wall or a pickup. */
+void func_0003A090(int owner, int *state, int *msg)
 {
     extern float D_001D39B4, D_001D3B18;
     extern int D_002EE754, D_00313B54;
@@ -188,88 +191,88 @@ void func_0003A090(int a, int *p, int *s)
         __forceinline void set(const float *v) { x = *(const int *)&v[0]; y = *(const int *)&v[1]; z = *(const int *)&v[2]; }
     };
     float len;
-    int w[4];
-    float v[3];
-    char buf[256];
-    int i, h;
+    int pos[4];
+    float vel[3];
+    char name[256];
+    int i, handle;
 
-    ((float *)p)[0x27] -= D_001D39B4 * D_001E461C;
-    if (((float *)p)[0x27] < D_001D3B18) p[0x27] = 0xc53b8000;
-    v[0] = 0.0f;
-    v[1] = 0.0f;
-    v[2] = 0.0f;
-    vec3_scale(v, p + 12, (((float *)p)[0xc5] + ((float *)p)[0xc5] + ((float *)p)[0xc7] * ((float *)p)[0xc6]) * D_001E461C);
-    if (*((char *)p + 0x310)) {
+    ((float *)state)[0x27] -= D_001D39B4 * D_001E461C;
+    if (((float *)state)[0x27] < D_001D3B18) state[0x27] = 0xc53b8000;
+    vel[0] = 0.0f;
+    vel[1] = 0.0f;
+    vel[2] = 0.0f;
+    vec3_scale(vel, state + 12, (((float *)state)[0xc5] + ((float *)state)[0xc5] + ((float *)state)[0xc7] * ((float *)state)[0xc6]) * D_001E461C);
+    if (*((char *)state + 0x310)) {
         float z, x;
-        w[0] = *(int *)(a + 0xe8);
-        w[1] = *(int *)(a + 0xec);
-        w[2] = *(int *)(a + 0xf0);
-        func_0012F7A0(w, p + 4);
-        vec3_add_to(w, v);
-        z = *(float *)(a + 0x38);
-        x = *(float *)(a + 0x30);
+        pos[0] = *(int *)(owner + 0xe8);
+        pos[1] = *(int *)(owner + 0xec);
+        pos[2] = *(int *)(owner + 0xf0);
+        func_0012F7A0(pos, state + 4);
+        vec3_add_to(pos, vel);
+        z = *(float *)(owner + 0x38);
+        x = *(float *)(owner + 0x30);
         len = x * x + z * z;
         len = func_00131220(*(int *)&len);
         for (i = 0; i != D_002EE754; i++)
-            func_0002ED30(&D_002EDDE8 + i * 12, p + 0xcb, w, len, *(int *)(a + 0xf8), 3);
+            func_0002ED30(&D_002EDDE8 + i * 12, state + 0xcb, pos, len, *(int *)(owner + 0xf8), 3);
     }
-    memset(s, 0, 0x58 * 4);
-    s[0] = 0x15b;
-    ((MsgPos *)(s + 1))->set(v);
-    s[4] = 0x41f00000;
-    ((float *)s)[2] += D_001E461C * ((float *)p)[0x27];
-    s[0x53] = (int)&D_002EDDE8;
-    func_0006D7A0(a, p + 4, s);
-    D_003080FC = s[0x3b];
-    D_00307DD8 = s[0x3a];
-    memcpy(D_003080B8, s + 0x2a, 64);
-    p[0x70] = 0;
-    if (*((unsigned char *)s + 0x40) & 0x10) {
-        if (*(float *)(a + 0x34) * 0.6666667f < ((float *)s)[0x24]) {
-            p[0x70] = 1;
-            w[0] = *(int *)(a + 0xe8);
-            w[2] = *(int *)(a + 0xf0);
-            func_0012F7A0(w, p + 4);
-            w[1] = s[0x25];
+    memset(msg, 0, 0x58 * 4);
+    msg[0] = 0x15b;
+    ((MsgPos *)(msg + 1))->set(vel);
+    msg[4] = 0x41f00000;
+    ((float *)msg)[2] += D_001E461C * ((float *)state)[0x27];
+    msg[0x53] = (int)&D_002EDDE8;
+    func_0006D7A0(owner, state + 4, msg);
+    D_003080FC = msg[0x3b];
+    D_00307DD8 = msg[0x3a];
+    memcpy(D_003080B8, msg + 0x2a, 64);
+    state[0x70] = 0;
+    if (*((unsigned char *)msg + 0x40) & 0x10) {
+        if (*(float *)(owner + 0x34) * 0.6666667f < ((float *)msg)[0x24]) {
+            state[0x70] = 1;
+            pos[0] = *(int *)(owner + 0xe8);
+            pos[2] = *(int *)(owner + 0xf0);
+            func_0012F7A0(pos, state + 4);
+            pos[1] = msg[0x25];
             if (!D_002EDC00) {
                 D_002EDC00 = func_00131310() % 5 + 10;
-                func_0008F380(w);
+                func_0008F380(pos);
             }
             D_002EDC00--;
         }
-        if (((float *)p)[0x27] <= float_0_0 && *(float *)(a + 0x34) * 1.5f < ((float *)s)[0x24]) {
-            p[0] = 0x10;
-            func_00110330(p[0x84], 0);
-            *((char *)p + 0x1ac) = 0;
+        if (((float *)state)[0x27] <= float_0_0 && *(float *)(owner + 0x34) * 1.5f < ((float *)msg)[0x24]) {
+            state[0] = 0x10;
+            func_00110330(state[0x84], 0);
+            *((char *)state + 0x1ac) = 0;
             func_0002D450(&D_001D44F8);
             return;
         }
     }
-    if ((s[0x10] & 0x200) && ((float *)s)[0x25] - ((float *)p)[0x11] > float_0_0) {
-        if (p[0x6f] == 0) {
-            h = func_00103210(&D_001D3F60);
-            func_00103960(h, a, 0);
-            p[0x26] = 0;
-            p[0x27] = 0;
-            p[0x28] = 0;
+    if ((msg[0x10] & 0x200) && ((float *)msg)[0x25] - ((float *)state)[0x11] > float_0_0) {
+        if (state[0x6f] == 0) {
+            handle = func_00103210(&D_001D3F60);
+            func_00103960(handle, owner, 0);
+            state[0x26] = 0;
+            state[0x27] = 0;
+            state[0x28] = 0;
         }
-        p[0x6f] = 1;
-        if (((float *)p)[0x27] < float_0_0) {
-            p[0] = 2;
+        state[0x6f] = 1;
+        if (((float *)state)[0x27] < float_0_0) {
+            state[0] = 2;
             func_0002D450(&D_001D44F8);
             return;
         }
     } else {
-        p[0x6f] = 0;
+        state[0x6f] = 0;
     }
-    if (s[0x10] & 0x480) {
-        if (D_00313B54 == 5 && func_00011D20(a)) return;
-        *((char *)p + 0x410) = ((unsigned)s[0x10] >> 10) & 1;
-        p[0x105] = s[0x25];
-        p[0] = 0x4c;
-        func_0013E469(buf, &D_001D3BCC, *(int *)(g_player + 0xc), &D_001D44F8);
-        h = func_00103210(buf);
-        if (h) func_00102E80(h);
+    if (msg[0x10] & 0x480) {
+        if (D_00313B54 == 5 && func_00011D20(owner)) return;
+        *((char *)state + 0x410) = ((unsigned)msg[0x10] >> 10) & 1;
+        state[0x105] = msg[0x25];
+        state[0] = 0x4c;
+        func_0013E469(name, &D_001D3BCC, *(int *)(g_player + 0xc), &D_001D44F8);
+        handle = func_00103210(name);
+        if (handle) func_00102E80(handle);
     }
 }
 
