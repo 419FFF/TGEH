@@ -18,6 +18,9 @@ extern "C" __declspec(dllimport) void __stdcall KeQuerySystemTime(unsigned __int
 extern "C" void * __cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 #pragma optimize("y", off)
+// Formats the partition at the given device path as an Xbox FATX volume: writes the
+// reserved header page, the FAT (16-bit when the cluster count allows it, else 32-bit)
+// and the root directory's first cluster. Returns 1 on success, 0 with the error reported.
 int __stdcall func_0010B32A(void *name, unsigned long clusterSize)
 {
   struct ObjectAttributes { void *root; void *name; unsigned long attributes; };
