@@ -84,23 +84,24 @@ void func_00049480(void) {
     D_002EEB78 = 0;
 }
 
-void func_000494B0(int param_1) {
+/* Creates the state block (0x268 bytes, stored at actor+0x110) for an actor: loads its assets, takes its entry in the shared table D_002EEB78, and sets up its sound and animation from the actor's config at actor+0x130. */
+void func_000494B0(int actor) {
 int func_00116A90(...), func_001060A0(...), func_00106150(...), asset_list_load(...), func_0013E469(...), func_00110300(...), func_0013F2E9(...), func_00048720(...);
 extern char D_001D4E94,D_001D4E88,D_001D4E8C,D_001D4E74,D_001D4E7C,D_001D4E60;
 extern int D_002EEB78,D_001D4E50,D_001D4E54,D_001D4E58,D_001D4E5C,D_00307D10;
 struct Entry { int v[11]; };
-char local[256]; int *p; int v=param_1+0x130;
-p=(int*)func_00116A90(0x268,1,1);
-*(int**)(param_1+0x110)=p;
-func_00106150(func_001060A0(&D_001D4E94),param_1,1);asset_list_load(param_1,p+1);
+char local[256]; int *state; int cfg=actor+0x130;
+state=(int*)func_00116A90(0x268,1,1);
+*(int**)(actor+0x110)=state;
+func_00106150(func_001060A0(&D_001D4E94),actor,1);asset_list_load(actor,state+1);
 if(!D_002EEB78)D_002EEB78=func_00116A90(0x108,1,1);
-p[0x96]=(int)&((Entry*)D_002EEB78)[D_002EEB7C++];
-if(*(int*)(v+0xc))func_0013E469(local,&D_001D4E8C,v,*(int*)(v+0xc));else func_0013E469(local,&D_001D4E88,v);
-*(int*)p[0x96]=func_00110300(**(int**)(*(int*)(param_1+0x2c)+0x2c),local,0);
-if(*(int*)(v+0xc))func_0013E469(local,&D_001D4E7C,v,*(int*)(v+0xc));else func_0013E469(local,&D_001D4E74,v);
+state[0x96]=(int)&((Entry*)D_002EEB78)[D_002EEB7C++];
+if(*(int*)(cfg+0xc))func_0013E469(local,&D_001D4E8C,cfg,*(int*)(cfg+0xc));else func_0013E469(local,&D_001D4E88,cfg);
+*(int*)state[0x96]=func_00110300(**(int**)(*(int*)(actor+0x2c)+0x2c),local,0);
+if(*(int*)(cfg+0xc))func_0013E469(local,&D_001D4E7C,cfg,*(int*)(cfg+0xc));else func_0013E469(local,&D_001D4E74,cfg);
 if(!func_0013F2E9(local,&D_001D4E60)){((int*)local)[0]=D_001D4E50;((int*)local)[1]=D_001D4E54;((int*)local)[2]=D_001D4E58;((int*)local)[3]=D_001D4E5C;}
-((int*)p[0x96])[1]=func_00110300(*(int*)p[0x96],local,0);((int*)p[0x96])[2]=0;*p=0;
-p[0x1b]=func_00048720(D_00307D10,0x19,func_001060A0(&D_001D4E94),param_1);*(char*)(p+0x99)=1;
+((int*)state[0x96])[1]=func_00110300(*(int*)state[0x96],local,0);((int*)state[0x96])[2]=0;*state=0;
+state[0x1b]=func_00048720(D_00307D10,0x19,func_001060A0(&D_001D4E94),actor);*(char*)(state+0x99)=1;
 }
 
 void func_00049660(int param_1, int param_2)
