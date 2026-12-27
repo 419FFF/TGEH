@@ -41,7 +41,7 @@ static int D_002F7714;
 
 void func_00064F40(void)
 {
-  extern float trail_dt, D_001D55C0, D_002F7700, D_002F7704, D_002F7708;
+  extern float float_0_1, D_001D55C0, D_002F7700, D_002F7704, D_002F7708;
   extern float D_002F7724, D_002F7728, D_002F772C, D_002F76F0, D_002F76F4, D_002F76F8, D_001D27F0, D_001E3CA4;
   extern float D_001E3BEC, D_001D27EC, D_001D55BC, D_001D55B8, D_001E3BE0, D_001D31C8, D_001D55B4, D_001D55B0;
   extern float D_001D55AC, D_001D27B0, float_0_0;
@@ -72,7 +72,7 @@ void func_00064F40(void)
 
   if (D_002F770C == 5) return;
   if (D_002F770C == 3) {
-    D_002F7710 = D_002F7710 - trail_dt;
+    D_002F7710 = D_002F7710 - float_0_1;
   } else {
     if (D_002F770C == 0 || D_002F770C == 2) {
       D_002F76FC += D_001D55C0;

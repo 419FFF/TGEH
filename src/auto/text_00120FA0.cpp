@@ -673,7 +673,7 @@ int *func_00122830(void)
     extern unsigned int D_0032F900;
     extern int *D_0032F76C[];
     extern int *D_0032F75C;
-    extern float float_0_0, trail_dt, D_001D27B0;
+    extern float float_0_0, float_0_1, D_001D27B0;
     int func_0013B380(...);
     int *p;
     int t;
@@ -694,7 +694,7 @@ int *func_00122830(void)
         int o = p[2];
         f = 1.0f / sum * *(float *)(o + 0x50);
         *(float *)(o + 0x54) = f;
-        *(float *)(o + 0x5c) = (*(float *)(o + 0x5c) * 9.0f + f) * trail_dt;
+        *(float *)(o + 0x5c) = (*(float *)(o + 0x5c) * 9.0f + f) * float_0_1;
         if (f > *(float *)(o + 0x58)) *(float *)(o + 0x58) = f;
     }
     if (D_0032F904 != 0) {

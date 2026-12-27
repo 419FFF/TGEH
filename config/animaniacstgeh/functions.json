@@ -562091,7 +562091,7 @@
  },
  "names": {
   "D_001D27B8": "float_0_0",
-  "D_001D29E0": "trail_dt",
+  "D_001D29E0": "float_0_1",
   "D_001E4068": "effect_defs",
   "D_002EEE70": "g_cameraLookAt",
   "D_002EEEB8": "g_cameraLedgeBlend",

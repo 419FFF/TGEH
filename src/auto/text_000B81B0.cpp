@@ -26,7 +26,7 @@ extern void func_001105E0(int, float *, int);
 #pragma optimize("y", on)
 void func_000B81B0(void)
 {
-  extern float D_001D8FB4, trail_dt, D_001D2BB4, float_0_0, D_001D8FB0, D_001D4F8C;
+  extern float D_001D8FB4, float_0_1, D_001D2BB4, float_0_0, D_001D8FB0, D_001D4F8C;
   extern float D_001D8FAC, D_001D286C, D_001E461C, D_001D27EC;
   extern float D_001E4758[], D_001E4764[];
   extern char D_001D8F64, D_001D8FA4, D_001D8F58;
@@ -59,7 +59,7 @@ void func_000B81B0(void)
   ent = base + *(int *)(base + 0x27b0) * 0x160 + 0x10;
   t = *(float *)(ent + 0x134) * 0.159154937f;
   saved = base;
-  t = t + trail_dt;
+  t = t + float_0_1;
   t = t - func_001313C0(t);
   reset = 1;
   if (*(int *)(base + 0x27b0) == 1) {

@@ -222,7 +222,7 @@ void func_001068B0(int self, int *pos, int param_3, int param_4, char fade)
   float func_00131220(float);
   void func_00106730(int *);
   extern int D_00307DF8;
-  extern float D_001D3330, trail_dt, D_001D54E4;
+  extern float D_001D3330, float_0_1, D_001D54E4;
   Map *map = (Map *)self;
   Matrix matrix;
   int center[2];
@@ -251,8 +251,8 @@ void func_001068B0(int self, int *pos, int param_3, int param_4, char fade)
           int dx = center[0] - x;
           int dy = center[1] - y;
           float dist = func_00131220((float)(dy * dy + dx * dx)) * D_001D3330;
-          if (dist < trail_dt)
-            dist = trail_dt;
+          if (dist < float_0_1)
+            dist = float_0_1;
           level = (int)(D_001D54E4 / dist);
         }
         map->cells->data[n].flags |= 0x10;

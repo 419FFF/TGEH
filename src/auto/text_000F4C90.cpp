@@ -124,7 +124,7 @@ extern const float float_0_0; /* 0.0f */
 extern const float _D_001D27EC; /* 0.5f */
 extern const float _D_001D27F0; /* 3.14159f */
 extern const float _D_001D2868; /* 6.2831853f */
-extern const float trail_dt; /* 0.1f */
+extern const float float_0_1; /* 0.1f */
 extern const float _D_001D2A2C; /* 4.0f */
 extern const float _D_001D2BB4; /* 0.02f */
 extern const float _D_001D2BF4; /* 0.05f */

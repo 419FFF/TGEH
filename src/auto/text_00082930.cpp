@@ -14,7 +14,7 @@ struct Emitter823A0 { char pad[0x14c]; int frames; };
 
 void func_00082930(int *p, int *q)
 {
-  extern float trail_dt, D_001D27AC, D_001D29D8, D_001D2C00, D_001D2A2C;
+  extern float float_0_1, D_001D27AC, D_001D29D8, D_001D2C00, D_001D2A2C;
   extern float D_001D27B0, D_001D2A14, D_001D31C8, D_001D3F88;
   float func_00131760(...);
   float func_00131230(float);
@@ -36,7 +36,7 @@ void func_00082930(int *p, int *q)
 
   if (*q == 0) {
     for (i = 0; i < 20; i++) {
-      angle = (float)k * D_001D27AC * trail_dt;
+      angle = (float)k * D_001D27AC * float_0_1;
       speed = (func_00131760() * D_001D29D8 + D_001D2C00) * D_001D31C8;
       Point *&points = particles->points;
       points[i].x = func_00131230(angle) * speed;
@@ -55,7 +55,7 @@ void func_00082930(int *p, int *q)
   }
   Point *&points = particles->points;
   for (i = 0; i < 20; i++) {
-    angle = (float)k * D_001D27AC * trail_dt;
+    angle = (float)k * D_001D27AC * float_0_1;
     speed = (func_00131760() * D_001D29D8 + D_001D2C00) * D_001D2A2C;
     points[i].x = func_00131230(angle) * speed;
     points[i].y = func_00131760() + D_001D27B0;

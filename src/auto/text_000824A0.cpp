@@ -43,11 +43,11 @@ void func_000824C0(int p)
 void func_00082570(int *p,unsigned q) {
  int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
  float func_00131760(void); float func_00131230(float);float func_00131250(float);
- extern float trail_dt,D_001D4270,D_001D27B0,D_001D3F88,D_001D2A14;
+ extern float float_0_1,D_001D4270,D_001D27B0,D_001D3F88,D_001D2A14;
  *p=func_0011CD40(20,20,1,10,4);
  float angle; volatile float row=0; int i=0;unsigned offset=0;
  do {
- angle=i*D_001D27AC*trail_dt;
+ angle=i*D_001D27AC*float_0_1;
  float radius=row*D_001D4270;
  float trig=func_00131230(angle);
  *(float*)(*(int*)(*p+4)+offset)=func_00131760()*trig*radius;
@@ -60,7 +60,7 @@ void func_00082570(int *p,unsigned q) {
  i=0;offset=0;
  do{
  float radius;
- angle=i*D_001D27AC*trail_dt;
+ angle=i*D_001D27AC*float_0_1;
  radius=(func_00131760()*D_001D29D8+D_001D2C00)*D_001D31C8;
  *(float*)(*(int*)(*p+12)+offset)=func_00131230(angle)*radius;
  *(unsigned*)(*(int*)(*p+12)+offset+4)=0x3f800000;

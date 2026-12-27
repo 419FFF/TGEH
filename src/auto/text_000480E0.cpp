@@ -260,7 +260,7 @@ float func_00048A60(float *p,undefined4 *q,float v){float func_00047510(int,int)
 
 unsigned char func_00048AE0(char* a, float* b, float* c)
 {
-    extern float D_001D27B0, trail_dt, D_001D28E4, D_001D2868, D_001E461C;
+    extern float D_001D27B0, float_0_1, D_001D28E4, D_001D2868, D_001E461C;
     void func_00058B80(char*, float, float*);
     float func_00047510(float, float);
     float f[9];

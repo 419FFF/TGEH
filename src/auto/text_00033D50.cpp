@@ -6,7 +6,7 @@
 #define BLD(p, o) (*(char *)((char *)(p) + (o)))
 
 extern int D_00307D0C;
-extern float trail_dt;
+extern float float_0_1;
 extern int D_003080F8;
 void _func_001100A0(int, void*);
 float _func_0012E870(void*, void*);

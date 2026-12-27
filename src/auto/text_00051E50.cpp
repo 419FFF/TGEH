@@ -9,7 +9,7 @@ extern float D_001D505C;
 extern float D_001D27EC;
 extern float D_001D35A0;
 extern float D_001D359C;
-extern float trail_dt;
+extern float float_0_1;
 extern float D_001D29DC;
 extern float D_001D37D0;
 #define QF(o) (*(float *)(q + (o)))
@@ -262,10 +262,10 @@ void _func_00051E50(int object, int q) {
         float m2[16];
         float t = angle_to_player(object);
         d = func_00012070(QF(0x158), t);
-        if (d > trail_dt)
+        if (d > float_0_1)
             QF(0x158) = QF(0x158) + 0.1f;
         else if (d < D_001D29DC)
-            QF(0x158) = QF(0x158) - trail_dt;
+            QF(0x158) = QF(0x158) - float_0_1;
         else
             QF(0x158) = t;
         func_00110060(*(int *)(object + 0x2c), m2);

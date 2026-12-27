@@ -281,7 +281,7 @@ void func_000731E0(void)
 void func_00073200(void)
 {
     extern short _D_00313A78;
-    extern float trail_dt;
+    extern float float_0_1;
     extern int _D_001D5FEC;
     extern void __cdecl func_0013BA90(float);
     extern void __cdecl func_000ECEE0(int,int,int,int);
@@ -290,7 +290,7 @@ void func_00073200(void)
     extern void __cdecl func_00070560(int);
     int i = _D_00313A78;
     double d = i;
-    func_0013BA90((float)(d * trail_dt));
+    func_0013BA90((float)(d * float_0_1));
     func_000ECEE0((int)&_D_001D5FEC,0,0,(int)func_000730B0);
     func_00070560(func_000705A0());
     func_0013BA90(1.0f);
@@ -1656,7 +1656,7 @@ void func_00075C60(int param_1)
   extern int D_002FA608;
   extern short D_00313A78;
   extern char D_0031151A;
-  extern float trail_dt;
+  extern float float_0_1;
   long double a;
 
   if (param_1 != -2) {
@@ -1677,9 +1677,9 @@ void func_00075C60(int param_1)
     } else if (param_1 & 2) {
       func_00073B40(4);
       a = D_002FA60C;
-      func_00100BC0((float)(a * trail_dt));
+      func_00100BC0((float)(a * float_0_1));
       a = D_002FA60C;
-      func_00104050((float)(a * trail_dt));
+      func_00104050((float)(a * float_0_1));
       D_002FA5B8 = 0;
       return;
     }
@@ -1689,9 +1689,9 @@ void func_00075C60(int param_1)
       D_002FA608 = 10;
     }
     a = D_002FA608;
-    func_00100BC0((float)(a * trail_dt));
+    func_00100BC0((float)(a * float_0_1));
     a = D_002FA608;
-    func_00104050((float)(a * trail_dt));
+    func_00104050((float)(a * float_0_1));
     return;
   }
   func_00075A70(D_002FA608);

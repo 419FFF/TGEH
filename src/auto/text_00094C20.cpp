@@ -34,7 +34,7 @@ void trail_update_and_draw(void)
   extern char trail_used[100];
   extern Part trail_parts[100];
   extern Part trail_sentinel;
-  extern float trail_dt, float_0_0;
+  extern float float_0_1, float_0_0;
   extern int D_00332738, D_0033273C, D_00332740;
   int func_00115100(int, char *);
   int func_00110300(int, char *, int);
@@ -104,7 +104,7 @@ void trail_update_and_draw(void)
   }
   j = trail_head;
   for (i = j; i != -1; i = trail_parts[i].next)
-    trail_parts[i].life -= trail_dt;
+    trail_parts[i].life -= float_0_1;
   prev = &trail_sentinel;
   Part (&pool)[100] = trail_parts;
   if (j != -1) {

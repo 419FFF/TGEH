@@ -1,7 +1,7 @@
 /* 7 functions from 0x00066C20 to 0x00067B3B, found by Ghidra. */
 #include "common.h"
 
-extern float D_001D27B0, D_00329234, D_002F7790, D_002F7788, D_001D4210, D_002F77A4, D_002F7780, D_001D5724, trail_dt, float_0_0;
+extern float D_001D27B0, D_00329234, D_002F7790, D_002F7788, D_001D4210, D_002F77A4, D_002F7780, D_001D5724, float_0_1, float_0_0;
 
 extern "C" void* __cdecl memset(void*,int,unsigned int);
 #pragma optimize("p", on)
@@ -12,7 +12,7 @@ void __cdecl _func_00067800(void)
 {
     extern int _D_002F77A8, _D_00313ABC, _D_00313B40;
     extern float _D_002F7794, _D_002F7780, _D_002F7788, _D_002F7790, _D_002F77A4;
-    extern float _D_001D2BF4, _D_001D27B0, _D_001D27F4, _D_001D2E24, trail_dt, float_0_0;
+    extern float _D_001D2BF4, _D_001D27B0, _D_001D27F4, _D_001D2E24, float_0_1, float_0_0;
     extern char _D_002F778C;
     extern char *_D_00307D08;
     extern void __cdecl _func_000667E0(void);
@@ -56,7 +56,7 @@ void __cdecl _func_00067800(void)
         }
         break;
     case 5:
-        _D_002F7794 = _D_002F7794 - trail_dt;
+        _D_002F7794 = _D_002F7794 - float_0_1;
         if (_D_002F7794 < float_0_0) {
             _D_002F77A8 = 3;
             _D_002F7794 = 0.0f;
