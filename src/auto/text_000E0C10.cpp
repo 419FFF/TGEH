@@ -1,6 +1,9 @@
 /* 9 functions from 0x000E08C0 to 0x000E132D, found by Ghidra. */
 #include "common.h"
 
+// Draws the on-screen message for the current state (states 3 to 8): the
+// countdown, the fading title, the two-line choice prompt, and so on.
+// Each case sets the text position and colour, then draws the localized string.
 void draw_state_message(void)
 {
   extern undefined4 D_00313AB8, D_00313EF4;
