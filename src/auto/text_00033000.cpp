@@ -71,7 +71,7 @@ void _func_00033000(void *a, char *s)
   float func_000A2310(int);
   int func_0012F010(...);
   void MatrixScale(void *, float);
-  int func_0012EF70(...);
+  int MatrixAdd(...);
   void func_0012ECA0(void *, float);
   int func_0012E650(...);
   float *mp;
@@ -355,7 +355,7 @@ void _func_00033000(void *a, char *s)
     func_0012F010(m, s + 0x310);
     MatrixScale(m, t);
     func_00011CB0(s + 0x10, s + 0x310);
-    func_0012EF70(s + 0x10, m);
+    MatrixAdd(s + 0x10, m);
     pos[0] = ILD(s, 0x3ac);
     pos[1] = ILD(s, 0x3b0);
     pos[2] = ILD(s, 0x3b4);

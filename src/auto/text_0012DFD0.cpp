@@ -426,7 +426,7 @@ float func_0012EE40(const volatile V3 *a, const V3 *d, const volatile V3 *c)
 
 /* 34 functions from 0x0012EF70 to 0x0012FF3B, found by Ghidra. */
 
-void _func_0012EF70(float *a, float *b)
+void MatrixAdd(float *a, float *b)
 {
   a[0] = a[0] + b[0];
   a[1] = b[1] + a[1];
@@ -1325,11 +1325,11 @@ void func_00130AC0(float *m, float *axis, float *pivot, float angle)
   u[1][3] = 0.0f; u[1][2] = 0.0f; u[1][0] = 0.0f; u[0][3] = 0.0f; u[0][2] = 0.0f; u[0][1] = 0.0f;
   u[3][3] = 1.0f; u[2][2] = 1.0f; u[1][1] = 1.0f; u[0][0] = 1.0f;
   MatrixScale((float *)a, -1.0f);
-  _func_0012EF70((float *)u, (float *)a);
+  MatrixAdd((float *)u, (float *)a);
   MatrixScale((float *)u, c);
-  _func_0012EF70((float *)t, (float *)u);
+  MatrixAdd((float *)t, (float *)u);
   MatrixScale((float *)r, s);
-  _func_0012EF70((float *)t, (float *)r);
+  MatrixAdd((float *)t, (float *)r);
   }
   m[12] -= pivot[0]; m[13] -= pivot[1]; m[14] -= pivot[2];
   func_0012F2E0((undefined4 *)m, (undefined4 *)t);
