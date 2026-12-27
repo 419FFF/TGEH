@@ -36,7 +36,7 @@ struct Grid_658A0 {
 /* this file's own state: static, so stores to it never alias pointer reads */
 static int keyframe_state;
 static float D_002F7710;
-static float D_002F76FC;
+static float keyframe_time;
 static int D_002F7714;
 
 void keyframe_path_update(void)
@@ -75,9 +75,9 @@ void keyframe_path_update(void)
     D_002F7710 = D_002F7710 - float_0_1;
   } else {
     if (keyframe_state == 0 || keyframe_state == 2) {
-      D_002F76FC += D_001D55C0;
-      if (D_002F76FC > D_001D27B0) D_002F76FC = 1.0f;
-      fv = D_002F76FC * 4.0f;
+      keyframe_time += D_001D55C0;
+      if (keyframe_time > D_001D27B0) keyframe_time = 1.0f;
+      fv = keyframe_time * 4.0f;
       idx = func_001313C0(*(int *)&fv);
       uv = idx + 1;
       if (uv > 4) uv = 4;
@@ -96,18 +96,18 @@ void keyframe_path_update(void)
       D_002F76F4 = (pf1[7] - pf2[7]) * fv + pf2[7];
       D_002F76F8 = (pf1[8] - pf2[8]) * fv + pf2[8];
     } else {
-      D_002F76FC += D_001D55C0;
-      if (D_002F76FC > D_001D27B0) D_002F76FC = 1.0f;
-      float t = (func_00131250((D_002F76FC + D_001D27B0) * D_001D27F0) + D_001D27B0) * D_001D27EC;
+      keyframe_time += D_001D55C0;
+      if (keyframe_time > D_001D27B0) keyframe_time = 1.0f;
+      float t = (func_00131250((keyframe_time + D_001D27B0) * D_001D27F0) + D_001D27B0) * D_001D27EC;
       D_002F7708 = (D_001E3CA4 - D_001E3BEC) * t + D_001E3BEC;
-      D_002F772C = (func_00131250(D_002F76FC * 3.14159265f - D_001D55BC) + D_001D27B0) * D_001D27EC * D_001D55B8 + D_001E3BE0;
+      D_002F772C = (func_00131250(keyframe_time * 3.14159265f - D_001D55BC) + D_001D27B0) * D_001D27EC * D_001D55B8 + D_001E3BE0;
     }
   }
   if (keyframe_state == 3) {
     fv = 0.0f;
     if (D_002F7710 < float_0_0) {
       keyframe_state = 0;
-      D_002F76FC = 0.0f;
+      keyframe_time = 0.0f;
       func_00110330(*(int *)(D_002F7720 + 0x2c), 1);
     }
   } else if (keyframe_state == 0) {
@@ -115,7 +115,7 @@ void keyframe_path_update(void)
   } else if (keyframe_state == 2) {
     fv = 0.0f;
   } else {
-    fv = (D_001D27B0 - D_002F76FC) * D_001D31C8 - D_001D55B4;
+    fv = (D_001D27B0 - keyframe_time) * D_001D31C8 - D_001D55B4;
     if (fv <= float_0_0) {
       fv = 0.0f;
     } else {
@@ -143,21 +143,21 @@ void keyframe_path_update(void)
   m1[12] = D_002F7700;
   m1[14] = D_002F7708 + 80.0f;
   func_001105E0(*(int *)(D_002F7720 + 0x2c), m1, 0);
-  if (!((double)D_001D27B0 == (double)D_002F76FC)) return;
+  if (!((double)D_001D27B0 == (double)keyframe_time)) return;
   switch (keyframe_state) {
   case 0:
     keyframe_state = 1;
-    D_002F76FC = 0.0f;
+    keyframe_time = 0.0f;
     idx = func_00103210(D_001D5598);
     sound_play(idx, 0);
     break;
   case 1:
     keyframe_state = 2;
-    D_002F76FC = 0.0f;
+    keyframe_time = 0.0f;
     break;
   case 2:
     D_002F7714 = 0;
-    D_002F76FC = 0.0f;
+    keyframe_time = 0.0f;
     func_001105E0(*(int *)(D_002F7720 + 0x2c), D_002F76B0, 0);
     func_00110000(*(int *)(D_002F7720 + 0x2c));
     func_00110330(*(int *)(D_002F7720 + 0x2c), 0);
