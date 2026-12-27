@@ -129,7 +129,7 @@ void func_000875E0(void) {
  return;
 }
 
-void func_000876D0(const float *origin, const float *target)
+void sparkle_effect_update(const float *origin, const float *target)
 {
     struct Particle { float time; signed char frame; signed char step; char pad[2]; };
     struct Offset { float x, y; };

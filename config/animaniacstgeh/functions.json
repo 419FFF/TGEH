@@ -562162,6 +562162,7 @@
   "func_00064F40": "keyframe_path_update",
   "func_000708D0": "mode_frame_update",
   "func_000749F0": "save_menu_update",
+  "func_000876D0": "sparkle_effect_update",
   "func_0008FC60": "draw_marks",
   "func_00091510": "effect_start",
   "func_00094CB0": "trail_update_and_draw",

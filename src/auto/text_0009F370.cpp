@@ -684,7 +684,7 @@ void func_000A0BA0(void)
     extern int func_0012F250(void *, void *, void *), func_0012F7A0(void *, void *), func_0012F6D0(void *, float);
     extern int func_0012FE20(void *, float, float, float), func_0012E6D0(void *, void *, void *), func_0012ECA0(void *, float);
     extern float func_0012EA60(void *), func_00131550(float);
-    extern int func_000876D0(void *, void *);
+    extern int sparkle_effect_update(void *, void *);
     __declspec(align(16)) float world[16];
     __declspec(align(16)) float camera[16];
     __declspec(align(16)) float turn[16];
@@ -868,7 +868,7 @@ void func_000A0BA0(void)
     D_003115B4[2] += step[2];
     func_0009FB60();
     if (!func_000B5650(8) && D_00311548)
-        func_000876D0(D_003115A0, D_003115B4);
+        sparkle_effect_update(D_003115A0, D_003115B4);
     func_0009F9C0();
 }
 

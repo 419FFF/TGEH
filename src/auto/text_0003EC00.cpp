@@ -61,7 +61,7 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 /* A blend weight, never above -0.01. */
 static __forceinline float blend_weight(float weight) { return weight > -0.01f ? -0.01f : weight; }
-extern void __cdecl func_000876D0(float *, float *);
+extern void __cdecl sparkle_effect_update(float *, float *);
 extern void __cdecl func_0006D7A0(unsigned char *, float *, int *);
 extern void __cdecl func_0002E300(void);
 extern int __cdecl object_get_property(unsigned char *, const void *, int);
@@ -148,7 +148,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
                 *(Vec3_3EC00 *)&to = D_002EF4B0;
             D_003115B4 = *(Vec3_3EC00 *)&from;
             D_003115A0 = *(Vec3_3EC00 *)&to;
-            func_000876D0(&from.x, &to.x);
+            sparkle_effect_update(&from.x, &to.x);
             if (!p[0x31c]) {
                 p[0x31c] = 1;
                 func_000A1E60(PI(0x2cc));
