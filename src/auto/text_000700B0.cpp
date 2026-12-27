@@ -271,7 +271,7 @@ void func_000708B0(void) {
 }
 
 #pragma optimize("y", on)
-void func_000708D0()
+void mode_frame_update()
 {
   extern ModeCallbacks D_001E3F00[];
   extern int D_00313B60;

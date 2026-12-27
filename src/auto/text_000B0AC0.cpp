@@ -69,7 +69,7 @@ void __cdecl _func_000705C0(void);
 void __cdecl _func_0009B5C0(int, char *);
 void __cdecl _func_000A7A30(void);
 void __cdecl _func_000ED620(void);
-void __cdecl _func_000708D0(void);
+void __cdecl mode_frame_update(void);
 void __cdecl _func_0009ABD0(void);
 
 struct SaveLevel {

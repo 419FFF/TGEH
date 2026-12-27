@@ -517,7 +517,7 @@ void __cdecl _func_000705C0(void);
 void __cdecl _func_0009B5C0(int, char *);
 void __cdecl _func_000A7A30(void);
 void __cdecl _func_000ED620(void);
-void __cdecl _func_000708D0(void);
+void __cdecl mode_frame_update(void);
 void __cdecl _func_0009ABD0(void);
 void __cdecl _func_000B09A0(void)
 {
@@ -539,7 +539,7 @@ void __cdecl _func_000B09A0(void)
     switch (D_00313B54) {
     case 1: _func_000A7A30(); break;
     case 12: _func_000ED620(); break;
-    case 2: _func_000708D0(); break;
+    case 2: mode_frame_update(); break;
     case 3: case 4: case 5: case 6: case 7: case 8: case 9: _func_0009ABD0(); break;
     }
 }
