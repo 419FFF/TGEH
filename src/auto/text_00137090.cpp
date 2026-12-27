@@ -159,7 +159,7 @@ void func_00137400(void)
  }
 }
 
-unsigned char func_00137690(int* s) {
+unsigned char render_init(int* s) {
   int func_001359A0(...);
  int func_00116A90(...); void func_00040000(void);
  int __stdcall func_00157D30(int), __stdcall func_00157D40(int,int,void*), __stdcall func_00157DF0(int,int), __stdcall func_00157E10(int,int,int,int,void*,void*);
