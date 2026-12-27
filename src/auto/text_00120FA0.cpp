@@ -528,14 +528,14 @@ unsigned char collide_segment_tree(int from_pos, int to_pos, int tree, float *hi
 
 // Tests a mesh against an axis-aligned box: gathers the strips whose bounds meet the box,
 // then tests each triangle of those strips against it and records the hits. Returns 1 when
-// any triangle hit, or early when g_collide_abort is set.
+// any triangle hit, or early when D_0032F730 (the abort flag) is set.
 unsigned char _func_001222C0(int param_1, int param_2, int param_3, int param_4)
 {
     struct Vec { float x, y, z; };
     struct Strip { unsigned char count, packed; unsigned short indices[1]; };
     struct __declspec(align(16)) Matrix { float m[4][4]; };
     int _func_0012F4C0(...); extern unsigned int g_hit_strip_count; char _func_00121DB0(...); int _func_00121F20(...);
-    extern int g_hit_strips[]; int _func_0012B1F0(...); extern char g_collide_abort; char triangle_intersects_box(...);
+    extern int g_hit_strips[]; int _func_0012B1F0(...); extern char D_0032F730; char triangle_intersects_box(...);
     unsigned char any_hit = 0;
     Matrix box_xform;
     short bounds[26];
@@ -560,7 +560,7 @@ unsigned char _func_001222C0(int param_1, int param_2, int param_3, int param_4)
             }
             unsigned short *next = indices;
             for (unsigned int j = 0; j < count; j++) {
-                if (g_collide_abort != 0) {
+                if (D_0032F730 != 0) {
                     return 1;
                 }
                 unsigned short s0 = *next++;
