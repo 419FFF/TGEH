@@ -264,56 +264,60 @@ int func_00113400(undefined4 param_1)
   return iVar1;
 }
 
-void func_00113430(SkelSrc_00113430 *p)
+// Builds the runtime skeleton from its source nodes: copies each node's name, links
+// it to its parent (matched by name, case-insensitive), orders the nodes so every
+// parent comes before its children, then copies each node's bind and rest matrices
+// (the parent's rest matrix is kept for the child's world transform). Frees the source.
+void func_00113430(SkelSrc_00113430 *src)
 {
   void *func_00116A90(int, int, int);
   int stricmp_ci(char *, char *);
   int func_0012F2E0(...);
   int heap_free(...);
-  Skel_00113430 *s = (Skel_00113430 *)func_00116A90(0x4c, 1, 1);
+  Skel_00113430 *skel = (Skel_00113430 *)func_00116A90(0x4c, 1, 1);
   unsigned int i, j, k, n;
 
-  *p->out = s;
-  s->count = p->count;
-  s->nodes = (SkelNode_00113430 *)func_00116A90(p->count * 0xf0, 1, 1);
-  for (i = 0; i < s->count; i++) {
-    strcpy(s->nodes[i].name, p->nodes[i].name);
-    s->nodes[i].parent = -1;
-    for (j = 0; j < s->count; j++) {
-      if (i != j && !stricmp_ci(p->nodes[i].parentName, p->nodes[j].name)) {
-        s->nodes[i].parent = j;
+  *src->out = skel;
+  skel->count = src->count;
+  skel->nodes = (SkelNode_00113430 *)func_00116A90(src->count * 0xf0, 1, 1);
+  for (i = 0; i < skel->count; i++) {
+    strcpy(skel->nodes[i].name, src->nodes[i].name);
+    skel->nodes[i].parent = -1;
+    for (j = 0; j < skel->count; j++) {
+      if (i != j && !stricmp_ci(src->nodes[i].parentName, src->nodes[j].name)) {
+        skel->nodes[i].parent = j;
         break;
       }
     }
   }
-  for (n = 0; n < s->count;) {
-    for (j = 0; j < s->count; j++) {
+  for (n = 0; n < skel->count;) {
+    for (j = 0; j < skel->count; j++) {
       for (k = 0; k < n; k++)
-        if (s->order[k] == j) break;
+        if (skel->order[k] == j) break;
       if (k < n) continue;
-      int parent = s->nodes[j].parent;
+      int parent = skel->nodes[j].parent;
       if (parent != -1) {
         for (k = 0; k < n; k++)
-          if (s->order[k] == parent) break;
+          if (skel->order[k] == parent) break;
         if (k >= n) {
           j = parent - 1;
           continue;
         }
       }
-      s->order[n++] = j;
+      skel->order[n++] = j;
     }
   }
-  for (unsigned int m = 0; m < s->count; m++) {
-    int idx = s->order[m];
-    int parent = s->nodes[idx].parent;
+  for (unsigned int order_pos = 0; order_pos < skel->count; order_pos++) {
+    int idx = skel->order[order_pos];
+    int parent = skel->nodes[idx].parent;
     int off = idx * 0x110, off2;
-    s->nodes[idx].m30 = *(SkelMtx_00113430 *)((char *)p->nodes + off + 0x40);
-    s->nodes[idx].m70 = *(SkelMtx_00113430 *)((char *)p->nodes + off + 0x80);
+    skel->nodes[idx].m30 = *(SkelMtx_00113430 *)((char *)src->nodes + off + 0x40);
+    skel->nodes[idx].m70 = *(SkelMtx_00113430 *)((char *)src->nodes + off + 0x80);
     off2 = parent != -1 ? idx * 0x110 : idx * 0x110;
-    s->nodes[idx].mb0 = *(SkelMtx_00113430 *)((char *)p->nodes + off2 + 0x40);
+    skel->nodes[idx].mb0 = *(SkelMtx_00113430 *)((char *)src->nodes + off2 + 0x40);
     if (parent != -1)
-      func_0012F2E0(&s->nodes[idx].mb0, &s->nodes[parent].m70);
+      func_0012F2E0(&skel->nodes[idx].mb0, &skel->nodes[parent].m70);
   }
-  heap_free(p->nodes);
-  heap_free(p);
+  heap_free(src->nodes);
+  heap_free(src);
 }
