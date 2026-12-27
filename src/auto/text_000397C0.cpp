@@ -127,7 +127,12 @@ void func_000399F0(int param_1, int param_2)
   sound_play(func_00103210(&D_001D44D4), 0);
 }
 
-void _func_00039AA0(int a, int *p)
+/* Chase step for an enemy: while the player is within 0.3 units and in front of it, or
+   one of the player's flags is set, it records the player's last seen point and counts the
+   sightings. When the sighting time runs out or it has seen the player more than 10 times,
+   it gives up and returns to idle. Then it sends the chase parameters on with
+   _func_0006D7A0. */
+void _func_00039AA0(int obj, int *state)
 {
     struct Vec2 { float x, y; };
     struct Mat { int m[16]; };
@@ -141,37 +146,37 @@ void _func_00039AA0(int a, int *p)
     extern float _func_0012EA00(float *);
     extern void _func_00099EB0(int);
     extern int _func_0006D7A0(int, int *, int *);
-    Vec2 v;
-    float len;
-    __declspec(align(16)) int s[0x58];
-    v.x = *(float *)(D_00307D08[4] + D_00313B34 * 0x18);
-    v.y = *(float *)(D_00307D08[4] + D_00313AD0 * 0x18);
+    Vec2 to_player;
+    float dist;
+    __declspec(align(16)) int params[0x58];
+    to_player.x = *(float *)(D_00307D08[4] + D_00313B34 * 0x18);
+    to_player.y = *(float *)(D_00307D08[4] + D_00313AD0 * 0x18);
     _func_000BECD0();
-    len = _func_0012E910(&v.x);
-    if ((len > 0.3f && (_func_0012E8A0(&v.x, (float *)p + 0xc5) < -0.5f || p[0xc4] == 0))
+    dist = _func_0012E910(&to_player.x);
+    if ((dist > 0.3f && (_func_0012E8A0(&to_player.x, (float *)state + 0xc5) < -0.5f || state[0xc4] == 0))
         || *(short *)(D_00307D08[4] + D_00313AF8 * 0x18 + 0x10) != 0
         || *(short *)(D_00307D08[4] + D_00313A88 * 0x18 + 0x10) != 0) {
-        _func_0012EA00(&v.x);
-        *(Vec2 *)(p + 0xc5) = v;
-        p[0xc4]++;
+        _func_0012EA00(&to_player.x);
+        *(Vec2 *)(state + 0xc5) = to_player;
+        state[0xc4]++;
     }
-    if (((float *)p)[199] < g_game_time || p[0xc4] > 10) {
-        p[0] = 2;
-        p[0x27] = 0;
-        *((char *)p + 0x1a1) = 0;
-        *((char *)a + 0x175) = 0;
-        _func_00099EB0(a + 0x170);
+    if (((float *)state)[199] < g_game_time || state[0xc4] > 10) {
+        state[0] = 2;
+        state[0x27] = 0;
+        *((char *)state + 0x1a1) = 0;
+        *((char *)obj + 0x175) = 0;
+        _func_00099EB0(obj + 0x170);
     }
-    memset(s, 0, sizeof(s));
-    s[0] = 0x19;
-    ((float *)s)[4] = 30.0f;
-    ((float *)s)[2] = -10.0f;
-    ((float *)s)[5] = D_002EE848 * 0.4f + 5.0f;
-    ((float *)s)[6] = D_002EE850 * 0.4f + 5.0f;
-    _func_0006D7A0(a, p + 4, s);
-    D_003080FC = s[59];
-    D_00307DD8 = s[58];
-    *(Mat *)D_003080B8 = *(Mat *)(s + 42);
+    memset(params, 0, sizeof(params));
+    params[0] = 0x19;
+    ((float *)params)[4] = 30.0f;
+    ((float *)params)[2] = -10.0f;
+    ((float *)params)[5] = D_002EE848 * 0.4f + 5.0f;
+    ((float *)params)[6] = D_002EE850 * 0.4f + 5.0f;
+    _func_0006D7A0(obj, state + 4, params);
+    D_003080FC = params[59];
+    D_00307DD8 = params[58];
+    *(Mat *)D_003080B8 = *(Mat *)(params + 42);
 }
 
 #pragma optimize("", on)
