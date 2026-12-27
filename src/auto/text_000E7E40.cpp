@@ -44,6 +44,10 @@ struct Obj_E7E40 {
 };
 
 #pragma optimize("y", on)
+/* Moving object (a drop or lift that the player can ride): state 2 falls with
+   gravity and grabs the player when it lands on him, state 4 hovers, state 6
+   falls and plays the landing sound and animation, state 8 waits and then
+   resets to 0. The object is drawn at its current height every frame. */
 void func_000E7E40(Obj_E7E40 *o)
 {
   extern char D_001DC518, D_001DC50C, D_001D7074, D_001DC4F4, D_001D5010, D_001DC4D8;
@@ -65,11 +69,11 @@ void func_000E7E40(Obj_E7E40 *o)
   int func_0001B520(...);
   float func_00131760(void);
   int func_001105E0(...);
-  __declspec(align(16)) Mat16f m;
+  __declspec(align(16)) Mat16f draw_mat;
   float pos[4];
-  float cam[16];
-  float tgt[16];
-  float h;
+  float player_mtx[16];
+  float target_mtx[16];
+  float clamped;
 
   switch (o->state) {
   case 2:
@@ -77,10 +81,10 @@ void func_000E7E40(Obj_E7E40 *o)
     o->height = D_001E461C * o->vel + o->height;
     o->vel = D_001E461C * D_001D27F8 + o->vel;
     if (o->maxHeight - D_001D27FC < o->height) {
-      m = o->mat;
-      m.m[13] = m.m[13] - o->height;
-      func_00110060(*(int *)(g_player + 0x2c), cam);
-      if ((float)fabs(m.m[12] - cam[12]) < D_001D27FC && (float)fabs(m.m[14] - cam[14]) < D_001D27FC) {
+      draw_mat = o->mat;
+      draw_mat.m[13] = draw_mat.m[13] - o->height;
+      func_00110060(*(int *)(g_player + 0x2c), player_mtx);
+      if ((float)fabs(draw_mat.m[12] - player_mtx[12]) < D_001D27FC && (float)fabs(draw_mat.m[14] - player_mtx[14]) < D_001D27FC) {
         memset((void *)(g_player + 0x150), 0, 0xb * 4);
         *(char *)(g_player + 0x174) = 1;
         *(int *)(g_player + 0x160) = o->ent;
@@ -88,8 +92,8 @@ void func_000E7E40(Obj_E7E40 *o)
         pos[0] = *(float *)(g_player + 0xe8);
         pos[1] = *(float *)(g_player + 0xec);
         pos[2] = *(float *)(g_player + 0xf0);
-        func_00110060(*(int *)(g_player + 0x2c), tgt);
-        func_0012F730(g_player + 0x150, pos, tgt);
+        func_00110060(*(int *)(g_player + 0x2c), target_mtx);
+        func_0012F730(g_player + 0x150, pos, target_mtx);
         *(float *)(g_player + 0x16c) = 1.0f;
       }
     }
@@ -98,11 +102,11 @@ void func_000E7E40(Obj_E7E40 *o)
       o->state = 3;
       func_00102E80(sound_find(o->ent, &D_001DC518));
       sound_play(sound_find(o->ent, &D_001DC50C), 0);
-      m = o->mat;
-      m.m[13] = m.m[13] - o->height;
-      m.m[13] = m.m[13] - D_001D504C;
-      func_00091F00(&m);
-      effect_start(&D_001D7074, D_003234E4, &m, 0, 0);
+      draw_mat = o->mat;
+      draw_mat.m[13] = draw_mat.m[13] - o->height;
+      draw_mat.m[13] = draw_mat.m[13] - D_001D504C;
+      func_00091F00(&draw_mat);
+      effect_start(&D_001D7074, D_003234E4, &draw_mat, 0, 0);
     }
     break;
   case 4:
@@ -116,21 +120,21 @@ void func_000E7E40(Obj_E7E40 *o)
     if (o->height > D_001D9B6C && D_003234E0 == 8) {
       sound_play(func_00103210(&D_001DC4F4), 0);
       D_003234E0 = 9;
-      int *p = object_get_property(D_003234E4, &D_001D5010, 0);
-      anim_play(D_003234E4 + 100, 1, p[0], p[1], p[2], 0x3e4ccccd);
+      int *anim_pos = object_get_property(D_003234E4, &D_001D5010, 0);
+      anim_play(D_003234E4 + 100, 1, anim_pos[0], anim_pos[1], anim_pos[2], 0x3e4ccccd);
       D_003234E8 = 0.0f;
       sound_play(func_00103210(&D_001DC4D8), 1);
       func_00102E80(sound_find(o->ent, &D_001DC518));
       sound_play(sound_find(o->ent, &D_001DC50C), 0);
     }
     if (o->height > o->maxHeight) {
-      h = o->maxHeight;
-      o->height = h;
-      m = o->mat;
-      m.m[13] = m.m[13] - h;
-      func_00091F00(&m);
+      clamped = o->maxHeight;
+      o->height = clamped;
+      draw_mat = o->mat;
+      draw_mat.m[13] = draw_mat.m[13] - clamped;
+      func_00091F00(&draw_mat);
       func_0001B520(o->ent, 0xff, 1);
-      effect_start(&D_001D7074, D_003234E4, &m, 0, 0);
+      effect_start(&D_001D7074, D_003234E4, &draw_mat, 0, 0);
       o->state = 7;
     }
     break;
@@ -139,14 +143,14 @@ void func_000E7E40(Obj_E7E40 *o)
       o->state = 0;
     break;
   }
-  m = o->mat;
-  m.m[13] = m.m[13] - o->height;
+  draw_mat = o->mat;
+  draw_mat.m[13] = draw_mat.m[13] - o->height;
   if (o->state == 4 && D_00323E44 > float_0_0) {
-    m.m[12] = (func_00131760() - D_001D27EC) * D_00323E44 * D_001D31C8 + m.m[12];
-    m.m[13] = (func_00131760() - D_001D27EC) * D_00323E44 * D_001D31C8 + m.m[13];
-    m.m[14] = (func_00131760() - D_001D27EC) * D_00323E44 * D_001D31C8 + m.m[14];
+    draw_mat.m[12] = (func_00131760() - D_001D27EC) * D_00323E44 * D_001D31C8 + draw_mat.m[12];
+    draw_mat.m[13] = (func_00131760() - D_001D27EC) * D_00323E44 * D_001D31C8 + draw_mat.m[13];
+    draw_mat.m[14] = (func_00131760() - D_001D27EC) * D_00323E44 * D_001D31C8 + draw_mat.m[14];
   }
-  func_001105E0(*(int *)(o->ent + 0x2c), &m, 0);
+  func_001105E0(*(int *)(o->ent + 0x2c), &draw_mat, 0);
 }
 
 void func_000E8310(char a0) {
