@@ -318,7 +318,10 @@ void func_000ADE40(int param_1, undefined4 *param_2)
   *(undefined4 *)(param_1+0x30)=func_00116A90(func_0013E9DB(*param_2)*0x14,1,1);
 }
 
-void func_000ADE70(Table18 *param_1, int *param_2)
+// Appends one parsed config line to the table. fields[0] is the item's name, fields[1] its
+// category ("const", or "amend" for an override), fields[2] its kind ("number", "string",
+// "wavstring", "vector", "boundvector" or "range") and fields[3..6] its values as text.
+void func_000ADE70(ConfigItemList *table, char **fields)
 {
   extern int g_string_pool;
   extern char D_001D878C, D_001D8784, D_001D8774, D_001D73F8, D_001D28F0, D_001D8764, D_001D8758;
@@ -328,49 +331,50 @@ void func_000ADE70(Table18 *param_1, int *param_2)
   int func_0013F2E9(...);
   int func_0013E9DB(...);
   float func_0013E9E0(...);
-  Item18 *p;
+  ConfigItem *item;
 
-  p = param_1->items + param_1->count++;
-  p->name = string_pool_add(g_string_pool, *param_2);
-  if (stricmp_ci(param_2[1], &D_001D878C) != 0) {
-    if (stricmp_ci(param_2[1], &D_001D8784) != 0) goto L2;
-    if (func_0013F2E9(p->name, &D_001D8774) != 0 &&
-        func_0013F2E9(p->name, &D_001D73F8) != 0 &&
-        func_0013F2E9(p->name, &D_001D28F0) != 0 &&
-        func_0013F2E9(p->name, &D_001D8764) != 0 &&
-        func_0013F2E9(p->name, &D_001D8758) != 0) {
-      p->type = 2;
-      goto L2;
+  item = table->items + table->count++;
+  item->name = (char *)string_pool_add(g_string_pool, *fields);
+  if (stricmp_ci(fields[1], &D_001D878C) != 0) {
+    if (stricmp_ci(fields[1], &D_001D8784) != 0) goto parse_kind;
+    /* An amend of a name the game reads itself stays plain. */
+    if (func_0013F2E9(item->name, &D_001D8774) != 0 &&
+        func_0013F2E9(item->name, &D_001D73F8) != 0 &&
+        func_0013F2E9(item->name, &D_001D28F0) != 0 &&
+        func_0013F2E9(item->name, &D_001D8764) != 0 &&
+        func_0013F2E9(item->name, &D_001D8758) != 0) {
+      item->type = 2;
+      goto parse_kind;
     }
   }
-  p->type = 1;
-L2:
-  if (stricmp_ci(param_2[2], &D_001D8750) == 0) {
-    p->kind = 0;
-    p->v[0].f = func_0013E9E0(param_2[3]);
+  item->type = 1;
+parse_kind:
+  if (stricmp_ci(fields[2], &D_001D8750) == 0) {
+    item->kind = 0;
+    item->v[0].f = func_0013E9E0(fields[3]);
     return;
   }
-  if (stricmp_ci(param_2[2], &D_001D8748) != 0 && stricmp_ci(param_2[2], &D_001D873C) != 0) {
-    if (stricmp_ci(param_2[2], &D_001D8734) != 0 && stricmp_ci(param_2[2], &D_001D8728) != 0) {
-      if (stricmp_ci(param_2[2], &D_001D8720) != 0)
+  if (stricmp_ci(fields[2], &D_001D8748) != 0 && stricmp_ci(fields[2], &D_001D873C) != 0) {
+    if (stricmp_ci(fields[2], &D_001D8734) != 0 && stricmp_ci(fields[2], &D_001D8728) != 0) {
+      if (stricmp_ci(fields[2], &D_001D8720) != 0)
         return;
-      p->kind = 3;
-      p->v[0].i = func_0013E9DB(param_2[3]);
-      p->v[1].i = func_0013E9DB(param_2[4]);
-      p->v[2].f = func_0013E9E0(param_2[5]);
+      item->kind = 3;
+      item->v[0].i = func_0013E9DB(fields[3]);
+      item->v[1].i = func_0013E9DB(fields[4]);
+      item->v[2].f = func_0013E9E0(fields[5]);
       return;
     }
-    p->kind = 2;
-    p->v[0].f = func_0013E9E0(param_2[3]);
-    p->v[1].f = func_0013E9E0(param_2[4]);
-    p->v[2].f = func_0013E9E0(param_2[5]);
-    if (param_2[6] != 0)
-      p->v[3].f = func_0013E9E0(param_2[6]);
+    item->kind = 2;
+    item->v[0].f = func_0013E9E0(fields[3]);
+    item->v[1].f = func_0013E9E0(fields[4]);
+    item->v[2].f = func_0013E9E0(fields[5]);
+    if (fields[6] != 0)
+      item->v[3].f = func_0013E9E0(fields[6]);
     else
-      p->v[3].i = 0;
+      item->v[3].i = 0;
     return;
   }
-  p->kind = 1;
-  p->v[0].i = string_pool_add(g_string_pool, param_2[3]);
+  item->kind = 1;
+  item->v[0].i = string_pool_add(g_string_pool, fields[3]);
 }
 
