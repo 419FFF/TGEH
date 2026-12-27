@@ -98,7 +98,11 @@ undefined4 func_00046300(char *param_1, undefined4 *param_2)
 }
 
 #pragma optimize("y", on)
-int path_update_target(char *p, float *pos, float radius)
+// Updates a path walker's target for a position: if the walker's current cell is
+// reachable and within radius, it sets the target to that cell's centre; otherwise it
+// searches the cells within radius for the nearest one on the path. Returns 0 when a
+// target was set, 2 when nothing was found, 3 when the walker is inactive.
+int path_update_target(char *walker, float *pos, float radius)
 {
   struct Vec2 { float x, y; };
   struct Vec3 { float x, y, z; };
@@ -133,60 +137,60 @@ int path_update_target(char *p, float *pos, float radius)
   int func_00131460(float);
   void func_00106080(int, int, IVec2 *);
 
-  Path *path = (Path *)p;
+  Path *path = (Path *)walker;
   IVec2 cell;
   if (!path->active)
     return 3;
   func_00106AC0(&path->map, pos, &cell);
   if (cell.x >= 0 && cell.x < path->map.width && cell.y >= 0 && cell.y < path->map.width) {
-    int idx = cell.y * path->map.width + cell.x;
-    int n = func_00026F50(path->nav, idx, path->cells, 300);
-    if (n) {
-      Vec3 q;
-      IVec2 global;
-      global.x = cell.x + path->map.origin.x;
-      global.y = cell.y + path->map.origin.y;
-      if (func_00045A10(path->map.grid, &global)) {
-        Vec2 w;
-        func_00106210(&path->map, &cell, &w);
-        q.x = w.x;
-        q.z = w.y;
-        q.y = pos[1];
+    int cellIndex = cell.y * path->map.width + cell.x;
+    int pathLen = func_00026F50(path->nav, cellIndex, path->cells, 300);
+    if (pathLen) {
+      Vec3 snapped;
+      IVec2 globalCell;
+      globalCell.x = cell.x + path->map.origin.x;
+      globalCell.y = cell.y + path->map.origin.y;
+      if (func_00045A10(path->map.grid, &globalCell)) {
+        Vec2 centre;
+        func_00106210(&path->map, &cell, &centre);
+        snapped.x = centre.x;
+        snapped.z = centre.y;
+        snapped.y = pos[1];
       } else {
-        H::set(&q, pos[0], pos[1], pos[2]);
+        H::set(&snapped, pos[0], pos[1], pos[2]);
       }
-      if (func_0012E870(pos, &q) <= radius * radius) {
-        int res = func_00026EA0(path->nav, path->cells, n);
+      if (func_0012E870(pos, &snapped) <= radius * radius) {
+        int res = func_00026EA0(path->nav, path->cells, pathLen);
         if (res == 1) {
           path->count = 2;
           path->cells[1] = path->cells[0];
         } else {
           path->count = res;
         }
-        H::copy(&path->target, &q);
+        H::copy(&path->target, &snapped);
         return 0;
       }
     }
   }
 
-  float range = radius / path->map.grid->cellSize;
-  int r = func_00131460(range) + 1;
-  int x0, x1, y0, y1;
-  x0 = cell.x - r;
-  x1 = cell.x + r;
-  y0 = cell.y - r;
-  y1 = cell.y + r;
-  H::clamp(&x0, 0, path->map.width - 1);
-  H::clamp(&x1, 0, path->map.width - 1);
-  H::clamp(&y0, 0, path->map.width - 1);
-  H::clamp(&y1, 0, path->map.width - 1);
+  float searchRange = radius / path->map.grid->cellSize;
+  int searchCells = func_00131460(searchRange) + 1;
+  int minX, maxX, minY, maxY;
+  minX = cell.x - searchCells;
+  maxX = cell.x + searchCells;
+  minY = cell.y - searchCells;
+  maxY = cell.y + searchCells;
+  H::clamp(&minX, 0, path->map.width - 1);
+  H::clamp(&maxX, 0, path->map.width - 1);
+  H::clamp(&minY, 0, path->map.width - 1);
+  H::clamp(&maxY, 0, path->map.width - 1);
 
-  float best = radius * radius;
-  int skip = x1 - x0 + 1;
-  int index = path->map.width * y0 + x0;
-  int found = -1;
-  for (int y = y0; y != y1 + 1; y++) {
-    for (int x = x0; x != x1 + 1; x++) {
+  float bestDist2 = radius * radius;
+  int rowSpan = maxX - minX + 1;
+  int index = path->map.width * minY + minX;
+  int bestIndex = -1;
+  for (int y = minY; y != maxY + 1; y++) {
+    for (int x = minX; x != maxX + 1; x++) {
       if ((path->nav->cells[index].flags & 0x50) == 0x50) {
         IVec2 g;
         Vec2 v;
@@ -197,25 +201,25 @@ int path_update_target(char *p, float *pos, float radius)
         diff.y = v.y - pos[2];
         diff.x = v.x - pos[0];
         float d = H::len2(diff.x, diff.y);
-        if (d < best) {
-          best = d;
-          found = index;
+        if (d < bestDist2) {
+          bestDist2 = d;
+          bestIndex = index;
         }
       }
       index++;
     }
-    index += path->map.width - skip;
+    index += path->map.width - rowSpan;
   }
-  if (found != -1) {
-    int n = func_00026F50(path->nav, found, path->cells, 300);
-    if (n) {
+  if (bestIndex != -1) {
+    int pathLen = func_00026F50(path->nav, bestIndex, path->cells, 300);
+    if (pathLen) {
       IVec2 g;
       Vec2 v;
-      func_00106080(path->map.width, found, &g);
+      func_00106080(path->map.width, bestIndex, &g);
       func_00106210(&path->map, &g, &v);
       path->target.x = v.x;
       path->target.z = v.y;
-      path->count = func_00026EA0(path->nav, path->cells, n);
+      path->count = func_00026EA0(path->nav, path->cells, pathLen);
       return 0;
     }
   }
