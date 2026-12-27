@@ -116,7 +116,10 @@ void func_000BB2C0(int index)
     }
 }
 
-void func_000BB480(int param_1)
+// Advances the two swaying parts of the object in slot `slot` (records 0x1f0 bytes
+// apart): each one's angle grows by its speed, capped at 30 degrees, and its transform is
+// rebuilt around the pivot point it is attached to. The new offsets are stored in the record.
+void func_000BB480(int slot)
 {
   extern undefined D_0031444C;
   int func_0012E6D0(...);
@@ -129,65 +132,64 @@ void func_000BB480(int param_1)
   int func_0010FF70(...);
   extern undefined D_00314464;
   extern undefined D_00314460;
-  float *pfVar1;
-  float fVar2;
-  int *out;
-  float pos[4];
-  __declspec(align(16)) float local_a0[16];
-  float local_60[4];
-  __declspec(align(16)) float local_50[16];
-  
-  param_1 = param_1 * 0x1f0;
-  func_00110060(*(undefined4 *)(*(int *)(((undefined *)&D_0031444C) + param_1) + 0x2c),local_a0);
-  func_0012E6D0(local_60,local_a0+12,D_00314370 + 0xe0 + param_1);
-  out=(int *)(D_00314370+0xe0+param_1);
-  out[0]=((int *)local_a0)[12];
-  out[1]=((int *)local_a0)[13];
-  out[2]=((int *)local_a0)[14];
-  fVar2 = *(float *)(D_00314370 + param_1) * 0.001f;
-  if (fVar2 > 0.52359879f) {
-    fVar2 = 0.52359879f;
+  float *angle;
+  float step;
+  int *dst;
+  float pivot[4];
+  __declspec(align(16)) float xform[16];
+  float vec[4];
+  __declspec(align(16)) float rot[16];
+  slot = slot * 0x1f0;
+  func_00110060(*(undefined4 *)(*(int *)(((undefined *)&D_0031444C) + slot) + 0x2c), xform);
+  func_0012E6D0(vec, xform + 12, D_00314370 + 0xe0 + slot);
+  dst = (int *)(D_00314370 + 0xe0 + slot);
+  dst[0] = ((int *)xform)[12];
+  dst[1] = ((int *)xform)[13];
+  dst[2] = ((int *)xform)[14];
+  step = *(float *)(D_00314370 + slot) * 0.001f;
+  if (step > 0.52359879f) {
+    step = 0.52359879f;
   }
-  pfVar1 = (float *)(D_00314370 + 0xec + param_1);
-  *pfVar1 = fVar2 + *pfVar1;
-  func_000473B0(pfVar1);
-  func_00110140(*(undefined4 *)(((undefined *)&D_00314448) + param_1),pos);
-  func_0012F120(local_a0);
-  local_a0[12] = -pos[0];
-  local_a0[13] = -pos[1];
-  local_a0[14] = -pos[2];
-  func_0012F120(local_50);
-  func_0012FE20(local_50,*pfVar1,0,0);
-  MatrixMultiplyInPlace(local_a0,local_50);
-  local_a0[12] = local_a0[12] + pos[0];
-  local_a0[13] = local_a0[13] + pos[1];
-  local_a0[14] = local_a0[14] + pos[2];
-  func_0010FF70(*(undefined4 *)(((undefined *)&D_00314448) + param_1),local_a0);
-  func_00110060(*(undefined4 *)(*(int *)(((undefined *)&D_00314464) + param_1) + 0x2c),local_a0);
-  func_0012E6D0(local_60,&local_a0[12],D_00314370 + 0xf8 + param_1);
-  out=(int *)(D_00314370+0xf8+param_1);
-  out[0]=((int *)local_a0)[12];
-  out[1]=((int *)local_a0)[13];
-  out[2]=((int *)local_a0)[14];
-  fVar2 = *(float *)(D_00314370 + param_1) * 0.001f;
-  if (fVar2 > 0.52359879f) {
-    fVar2 = 0.52359879f;
+  angle = (float *)(D_00314370 + 0xec + slot);
+  *angle = step + *angle;
+  func_000473B0(angle);
+  func_00110140(*(undefined4 *)(((undefined *)&D_00314448) + slot), pivot);
+  func_0012F120(xform);
+  xform[12] = -pivot[0];
+  xform[13] = -pivot[1];
+  xform[14] = -pivot[2];
+  func_0012F120(rot);
+  func_0012FE20(rot, *angle, 0, 0);
+  MatrixMultiplyInPlace(xform, rot);
+  xform[12] = xform[12] + pivot[0];
+  xform[13] = xform[13] + pivot[1];
+  xform[14] = xform[14] + pivot[2];
+  func_0010FF70(*(undefined4 *)(((undefined *)&D_00314448) + slot), xform);
+  func_00110060(*(undefined4 *)(*(int *)(((undefined *)&D_00314464) + slot) + 0x2c), xform);
+  func_0012E6D0(vec, &xform[12], D_00314370 + 0xf8 + slot);
+  dst = (int *)(D_00314370 + 0xf8 + slot);
+  dst[0] = ((int *)xform)[12];
+  dst[1] = ((int *)xform)[13];
+  dst[2] = ((int *)xform)[14];
+  step = *(float *)(D_00314370 + slot) * 0.001f;
+  if (step > 0.52359879f) {
+    step = 0.52359879f;
   }
-  pfVar1 = (float *)(D_00314370 + 0x104 + param_1);
-  *pfVar1 = fVar2 + *pfVar1;
-  func_000473B0(pfVar1);
-  func_00110140(*(undefined4 *)(((undefined *)&D_00314460) + param_1),pos);
-  func_0012F120(local_a0);
-  local_a0[12] = -pos[0];
-  local_a0[13] = -pos[1];
-  local_a0[14] = -pos[2];
-  func_0012F120(local_50);
-  func_0012FE20(local_50,*pfVar1,0,0);
-  MatrixMultiplyInPlace(local_a0,local_50);
-  local_a0[12] = local_a0[12] + pos[0];
-  local_a0[13] = local_a0[13] + pos[1];
-  local_a0[14] = local_a0[14] + pos[2];
-  func_0010FF70(*(undefined4 *)(((undefined *)&D_00314460) + param_1),local_a0);
+  angle = (float *)(D_00314370 + 0x104 + slot);
+  *angle = step + *angle;
+  func_000473B0(angle);
+  func_00110140(*(undefined4 *)(((undefined *)&D_00314460) + slot), pivot);
+  func_0012F120(xform);
+  xform[12] = -pivot[0];
+  xform[13] = -pivot[1];
+  xform[14] = -pivot[2];
+  func_0012F120(rot);
+  func_0012FE20(rot, *angle, 0, 0);
+  MatrixMultiplyInPlace(xform, rot);
+  xform[12] = xform[12] + pivot[0];
+  xform[13] = xform[13] + pivot[1];
+  xform[14] = xform[14] + pivot[2];
+  func_0010FF70(*(undefined4 *)(((undefined *)&D_00314460) + slot), xform);
   return;
 }
 
