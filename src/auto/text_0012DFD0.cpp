@@ -1295,7 +1295,7 @@ void _func_001309B0(float *m, float *a, float *b)
   m[15] = 1.0f;
 }
 
-void func_00130AC0(float *m, float *axis, float *pivot, float angle)
+void MatrixRotateAboutAxis(float *m, float *axis, float *pivot, float angle)
 {
   float Cos(float);
   float Sin(float);

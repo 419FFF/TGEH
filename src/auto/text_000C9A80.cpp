@@ -40,12 +40,12 @@ extern int D_00316180;
 
 void func_000C9A80(float *m, float s)
 {
-  void func_00130AC0(float *, void *, float *, float);
+  void MatrixRotateAboutAxis(float *, void *, float *, float);
   extern int D_00316D08;
   __declspec(align(16)) float t[16];
   struct M16 { float f[16]; };
   *(M16 *)t = *(M16 *)m;
-  func_00130AC0(m, &D_00316D08, &t[12], s * 0.8f);
+  MatrixRotateAboutAxis(m, &D_00316D08, &t[12], s * 0.8f);
   m[15] = 1.0f;
   m[13] += s * 20.0f;
 }
