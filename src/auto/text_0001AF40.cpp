@@ -354,7 +354,11 @@ void *func_0001B820(void *p)
  return b;
 }
 
-void _func_0001B870(int param_1)
+/* Sets up an object's two endpoint nodes (named by its properties, looked up
+   under the scene root D_00308158) and, when both exist, links the two
+   endpoints' nodes together. Also resolves its two optional marker objects
+   (at +0x114 and +0x118) and attaches them to the endpoints. */
+void _func_0001B870(int obj)
 {
   int object_get_property(...);
   extern undefined D_001D2EB8, D_001D2EB0, D_001D2EA8, D_001D2E98, D_001D2E8C, D_001D2E84, D_001D2E7C;
@@ -367,64 +371,64 @@ void _func_0001B870(int param_1)
   int func_00110420(...);
   int func_00110480(...);
   unsigned short one = 1;
-  int *puVar2;
-  int uVar3;
-  int iVar4;
+  int *prop;
+  int node;
+  int other;
   char local_80[128];
 
-  *(int *)(param_1 + 300) = 0;
-  puVar2 = (int *)object_get_property(param_1, &D_001D2EB8, 0);
-  *(int *)(param_1 + 0x110) = *puVar2;
-  puVar2 = (int *)object_get_property(param_1, &D_001D2EB0, 0);
-  uVar3 = func_00110300(*(int *)(D_00308158 + 0x2c), *puVar2, 0x18);
-  *(int *)(param_1 + 0x11c) = uVar3;
-  puVar2 = (int *)object_get_property(param_1, &D_001D2EA8, 0);
-  iVar4 = func_00110300(*(int *)(D_00308158 + 0x2c), *puVar2, 0x18);
-  *(int *)(param_1 + 0x120) = iVar4;
-  if ((*(int *)(param_1 + 0x11c) == 0) || (iVar4 == 0)) {
-    *(int *)(param_1 + 0x11c) = 0;
+  *(int *)(obj + 300) = 0;
+  prop = (int *)object_get_property(obj, &D_001D2EB8, 0);
+  *(int *)(obj + 0x110) = *prop;
+  prop = (int *)object_get_property(obj, &D_001D2EB0, 0);
+  node = func_00110300(*(int *)(D_00308158 + 0x2c), *prop, 0x18);
+  *(int *)(obj + 0x11c) = node;
+  prop = (int *)object_get_property(obj, &D_001D2EA8, 0);
+  other = func_00110300(*(int *)(D_00308158 + 0x2c), *prop, 0x18);
+  *(int *)(obj + 0x120) = other;
+  if ((*(int *)(obj + 0x11c) == 0) || (other == 0)) {
+    *(int *)(obj + 0x11c) = 0;
   } else {
-    func_0013E469(local_80, &D_001D2E98, *(int *)(*(int *)(param_1 + 0x11c) + 0x38), *(int *)(iVar4 + 0x38));
-    uVar3 = func_00110300(*(int *)(D_00308158 + 0x2c), local_80, 0x18);
-    *(int *)(param_1 + 0x124) = uVar3;
-    func_0013E469(local_80, &D_001D2E98, *(int *)(*(int *)(param_1 + 0x120) + 0x38), *(int *)(*(int *)(param_1 + 0x11c) + 0x38));
-    uVar3 = func_00110300(*(int *)(D_00308158 + 0x2c), local_80, 0x18);
-    *(int *)(param_1 + 0x128) = uVar3;
-    iVar4 = func_0013F2E9(*(int *)(param_1 + 0xc), &D_001D2E8C);
-    if (iVar4 != 0) {
-      *(unsigned short *)(*(int *)(param_1 + 0x124) + 0x20) |= one;
-      *(unsigned short *)(*(int *)(param_1 + 0x128) + 0x20) |= one;
+    func_0013E469(local_80, &D_001D2E98, *(int *)(*(int *)(obj + 0x11c) + 0x38), *(int *)(other + 0x38));
+    node = func_00110300(*(int *)(D_00308158 + 0x2c), local_80, 0x18);
+    *(int *)(obj + 0x124) = node;
+    func_0013E469(local_80, &D_001D2E98, *(int *)(*(int *)(obj + 0x120) + 0x38), *(int *)(*(int *)(obj + 0x11c) + 0x38));
+    node = func_00110300(*(int *)(D_00308158 + 0x2c), local_80, 0x18);
+    *(int *)(obj + 0x128) = node;
+    other = func_0013F2E9(*(int *)(obj + 0xc), &D_001D2E8C);
+    if (other != 0) {
+      *(unsigned short *)(*(int *)(obj + 0x124) + 0x20) |= one;
+      *(unsigned short *)(*(int *)(obj + 0x128) + 0x20) |= one;
     }
   }
-  puVar2 = (int *)object_get_property(param_1, &D_001D2E84, 0);
-  if (*(char *)*puVar2 != '\0') {
-    uVar3 = func_00110300(*(int *)(D_00308158 + 0x2c), (char *)*puVar2, 0x18);
-    *(int *)(param_1 + 0x114) = uVar3;
-    if (*(int *)(param_1 + 0x11c) != 0) {
-      func_000F8810(uVar3);
-      func_000F9610(*(int *)(param_1 + 0x114));
-      func_00110420(*(int *)(param_1 + 0x114), **(int **)(*(int *)(param_1 + 0x114) + 0x2c));
-      *(unsigned short *)(*(int *)(param_1 + 0x114) + 0xd0) |= one;
-      func_00110480(*(int *)(param_1 + 0x11c), *(int *)(param_1 + 0x114), 0);
-      func_00110480(*(int *)(param_1 + 0x120), *(int *)(param_1 + 0x114), 0);
+  prop = (int *)object_get_property(obj, &D_001D2E84, 0);
+  if (*(char *)*prop != '\0') {
+    node = func_00110300(*(int *)(D_00308158 + 0x2c), (char *)*prop, 0x18);
+    *(int *)(obj + 0x114) = node;
+    if (*(int *)(obj + 0x11c) != 0) {
+      func_000F8810(node);
+      func_000F9610(*(int *)(obj + 0x114));
+      func_00110420(*(int *)(obj + 0x114), **(int **)(*(int *)(obj + 0x114) + 0x2c));
+      *(unsigned short *)(*(int *)(obj + 0x114) + 0xd0) |= one;
+      func_00110480(*(int *)(obj + 0x11c), *(int *)(obj + 0x114), 0);
+      func_00110480(*(int *)(obj + 0x120), *(int *)(obj + 0x114), 0);
     }
   } else {
-    *(int *)(param_1 + 0x114) = 0;
+    *(int *)(obj + 0x114) = 0;
   }
-  puVar2 = (int *)object_get_property(param_1, &D_001D2E7C, 0);
-  if (*(char *)*puVar2 != '\0') {
-    uVar3 = func_00110300(*(int *)(D_00308158 + 0x2c), (char *)*puVar2, 0x18);
-    *(int *)(param_1 + 0x118) = uVar3;
-    if (*(int *)(param_1 + 0x11c) != 0) {
-      func_000F8810(uVar3);
-      func_000F9610(*(int *)(param_1 + 0x118));
-      func_00110420(*(int *)(param_1 + 0x118), **(int **)(*(int *)(param_1 + 0x118) + 0x2c));
-      *(unsigned short *)(*(int *)(param_1 + 0x118) + 0xd0) |= one;
-      func_00110480(*(int *)(param_1 + 0x11c), *(int *)(param_1 + 0x118), 0);
-      func_00110480(*(int *)(param_1 + 0x120), *(int *)(param_1 + 0x118), 0);
+  prop = (int *)object_get_property(obj, &D_001D2E7C, 0);
+  if (*(char *)*prop != '\0') {
+    node = func_00110300(*(int *)(D_00308158 + 0x2c), (char *)*prop, 0x18);
+    *(int *)(obj + 0x118) = node;
+    if (*(int *)(obj + 0x11c) != 0) {
+      func_000F8810(node);
+      func_000F9610(*(int *)(obj + 0x118));
+      func_00110420(*(int *)(obj + 0x118), **(int **)(*(int *)(obj + 0x118) + 0x2c));
+      *(unsigned short *)(*(int *)(obj + 0x118) + 0xd0) |= one;
+      func_00110480(*(int *)(obj + 0x11c), *(int *)(obj + 0x118), 0);
+      func_00110480(*(int *)(obj + 0x120), *(int *)(obj + 0x118), 0);
     }
   } else {
-    *(int *)(param_1 + 0x118) = 0;
+    *(int *)(obj + 0x118) = 0;
   }
 }
 
