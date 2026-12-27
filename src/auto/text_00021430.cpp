@@ -146,7 +146,10 @@ void func_000218D0(int param_1)
   heap_free(*(int *)(param_1 + 0x110));
 }
 
-void func_00021900(int o)
+/* Sets up an object's walk/animation state: allocates its state block (stored at +0x110),
+ * reads its path and timing values from the object's data, and places the start point
+ * on its model's ground plane, facing along the model's heading. */
+void func_00021900(int obj)
 {
  extern char D_001D2940, D_001D3314, D_001D2A30, D_001D2AA4, D_001D3304, D_001D32F4, D_001D32E4, D_001D32D8, D_001D32CC, D_0000FFFF; extern int D_00307D10;
  int *func_00116A90(...); int func_00110060(...); float func_00047510(float, float); int func_0012F7A0(...); int *func_0009CD40(...); int *func_0009C7A0(...);
@@ -157,52 +160,52 @@ void func_00021900(int o)
  struct Vec4 : Vec { float w; };
  struct Node { char unk0[0x20]; unsigned short flags; };
  struct Clip { int model; float length; };
- Clip *clip = (Clip *)(o + 0x130); int **slot = (int **)(o + 0x110); int *s; __declspec(align(16)) float m[16]; Vec4 pos; Vec4 start; Vec dir; int *q; float e; Node *n;
- s = func_00116A90(0x8c, 1, 1);
- *slot = s;
- func_00110060(*(int *)(o + 0x2c), m);
- ((Vec *)(s + 0xc))->set(0.0f, 1.0f, 0.0f);
- *(float *)(s + 0x10) = func_00047510(m[8], m[10]);
- pos.copy(*(Vec *)(o + 0xe8));
+ Clip *clip = (Clip *)(obj + 0x130); int **slot = (int **)(obj + 0x110); int *state; __declspec(align(16)) float m[16]; Vec4 pos; Vec4 start; Vec dir; int *found; float len; Node *n;
+ state = func_00116A90(0x8c, 1, 1);
+ *slot = state;
+ func_00110060(*(int *)(obj + 0x2c), m);
+ ((Vec *)(state + 0xc))->set(0.0f, 1.0f, 0.0f);
+ *(float *)(state + 0x10) = func_00047510(m[8], m[10]);
+ pos.copy(*(Vec *)(obj + 0xe8));
  pos.y = 0.0f;
  func_0012F7A0(&pos, m);
- ((Vec *)(s + 9))->copy(pos);
- q = func_0009CD40(o, &D_001D2940);
- if (q) ((Vec *)(s + 0x15))->copy(*(Vec *)(q + 0x15));
- else ((Vec *)(s + 0x15))->set(800.0f, 600.0f, 200.0f);
- q = func_0009C7A0(o, &D_001D2940, 0);
- if (q) ((Vec *)(s + 0x15))->copy(*(Vec *)q);
- s[0x18] = (int)func_0009C7A0(o, &D_001D3314, 0);
- s[0x19] = (int)func_0009C7A0(o, &D_001D2A30, 0);
- q = func_0009C7A0(o, &D_001D2AA4, 0);
- if (q) s[0x13] = *q; else s[0x13] = 0;
- *(char *)(s + 0xf) = 0;
- q = func_0009C7A0(o, &D_001D3304, 0);
- if (q) { *(char *)(s + 0xf) = 1; s[0x11] = *q; }
- q = func_0009C7A0(o, &D_001D32F4, 0);
- if (q) s[0x12] = *q; else *(char *)((int)s + 0x3d) = 1;
- s[1] = clip->model;
- s[2] = (int)(clip->length / *(float *)(s[1] + 0x74)) * 2;
- s[3] = func_00048720(D_00307D10, s[2], s[1], o);
- *(char *)(o + 0x174) = 0;
- s[0] = 0;
- start.copy(*(Vec *)(o + 0xe8));
+ ((Vec *)(state + 9))->copy(pos);
+ found = func_0009CD40(obj, &D_001D2940);
+ if (found) ((Vec *)(state + 0x15))->copy(*(Vec *)(found + 0x15));
+ else ((Vec *)(state + 0x15))->set(800.0f, 600.0f, 200.0f);
+ found = func_0009C7A0(obj, &D_001D2940, 0);
+ if (found) ((Vec *)(state + 0x15))->copy(*(Vec *)found);
+ state[0x18] = (int)func_0009C7A0(obj, &D_001D3314, 0);
+ state[0x19] = (int)func_0009C7A0(obj, &D_001D2A30, 0);
+ found = func_0009C7A0(obj, &D_001D2AA4, 0);
+ if (found) state[0x13] = *found; else state[0x13] = 0;
+ *(char *)(state + 0xf) = 0;
+ found = func_0009C7A0(obj, &D_001D3304, 0);
+ if (found) { *(char *)(state + 0xf) = 1; state[0x11] = *found; }
+ found = func_0009C7A0(obj, &D_001D32F4, 0);
+ if (found) state[0x12] = *found; else *(char *)((int)state + 0x3d) = 1;
+ state[1] = clip->model;
+ state[2] = (int)(clip->length / *(float *)(state[1] + 0x74)) * 2;
+ state[3] = func_00048720(D_00307D10, state[2], state[1], obj);
+ *(char *)(obj + 0x174) = 0;
+ state[0] = 0;
+ start.copy(*(Vec *)(obj + 0xe8));
  start.y = 0.0f;
- func_00110060(*(int *)(o + 0x2c), m);
+ func_00110060(*(int *)(obj + 0x2c), m);
  func_0012F7A0(&start, m);
- func_00048820(*(int *)(s[3] + 8), &start);
- ((Vec *)(s + 9))->copy(start);
- ((Vec *)(s + 6))->copy(start);
- func_00045CC0(s[3], &start);
+ func_00048820(*(int *)(state[3] + 8), &start);
+ ((Vec *)(state + 9))->copy(start);
+ ((Vec *)(state + 6))->copy(start);
+ func_00045CC0(state[3], &start);
  dir.set(m[8], 0.0f, m[10]);
  func_0012EA60(&dir);
- *(float *)(s + 4) = dir.x; *(float *)(s + 5) = dir.z;
- q = func_0009C7A0(o, &D_001D32E4, 0);
- if (q) e = *(float *)q; else e = 24.0f;
- func_000A22B0(o + 0x64, 2, 0, (int)&D_0000FFFF, e, 0);
- q = func_0009C7A0(o, &D_001D32D8, 0);
- s[0x1a] = func_001313C0(*q);
- n = (Node *)func_00110300(*(int *)(o + 0x2c), &D_001D32CC, 0);
+ *(float *)(state + 4) = dir.x; *(float *)(state + 5) = dir.z;
+ found = func_0009C7A0(obj, &D_001D32E4, 0);
+ if (found) len = *(float *)found; else len = 24.0f;
+ func_000A22B0(obj + 0x64, 2, 0, (int)&D_0000FFFF, len, 0);
+ found = func_0009C7A0(obj, &D_001D32D8, 0);
+ state[0x1a] = func_001313C0(*found);
+ n = (Node *)func_00110300(*(int *)(obj + 0x2c), &D_001D32CC, 0);
  n->flags &= 0xfffb;
 }
 
