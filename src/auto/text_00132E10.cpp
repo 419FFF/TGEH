@@ -40,8 +40,8 @@ signed char _func_00132F90(signed char index) { extern signed char _D_001E82AC[]
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 /* Uploads the scene's lights to the GPU constant registers for the object at arg: up to 4
-   directional lights (type 1) and 4 point lights (type 2) that are in range, each as a direction
-   or position in the object's space, then zeroes the unused slots. Returns the number of lights. */
+   directional lights (type 1) and up to 4 point lights (type 2), each as a direction or
+   position in the object's space, then zeroes the unused slots. Returns the number of lights. */
 int scene_lights_upload(float *arg)
 {
     extern float float_1_0, _D_00331CCC[], _D_00331CD0[];
