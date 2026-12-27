@@ -231,6 +231,9 @@ char __cdecl _func_000ABE30(int param_1)
   return 1;
 }
 
+// Animates the four spinning objects: advances each angle (two forward, two backward),
+// wraps it to [-pi, pi], builds a rotation about it, applies it to the object's base
+// transform and gives the result to the object.
 void func_000ABEF0(void)
 {
   extern float g_spin_angle[4];
