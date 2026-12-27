@@ -80,7 +80,7 @@ int func_000679C0(void) {
     return D_002F77A8;
 }
 
-void func_0012E700(void*, void*, void*);
+void vec3_sub_out(void*, void*, void*);
 void vec3_world_to_local(void*, void*, void*);
 float fabs_f(float);
 float func_0012E910(void*);
@@ -88,7 +88,7 @@ unsigned char func_000679D0(char *a, void *b)
 {
   float v[4];
   float m[4];
-  func_0012E700(m, b, a + 0x48);
+  vec3_sub_out(m, b, a + 0x48);
   vec3_world_to_local(v, m, a);
   switch (*(int*)(a + 0x44)) {
   case 2: {

@@ -21,7 +21,7 @@ void func_000BA200(int param_1)
   extern unsigned char D_001D918C, D_00314B9C, D_00314374, D_00314B7C, D_003143A4, D_0031436C;
   extern unsigned int D_00314B20, D_00314B8C, D_00307D08, D_00313B34, D_00314360, D_00314364, D_00313AF8, D_00314368, D_00313AA8, D_00314B94;
   extern float D_00314B78, D_00314B74, D_001D8FB4, D_001D2868, D_00314B70, D_001E461C, float_1_0, D_001D2D4C;
-  int find_object_by_name(...), func_00110060(...), func_0012E700(...), spline_eval(unsigned int, float, void *, void *), func_00131460(float);
+  int find_object_by_name(...), func_00110060(...), vec3_sub_out(...), spline_eval(unsigned int, float, void *, void *), func_00131460(float);
   float func_00131610(unsigned int, unsigned int), func_0011F7C0(...);
   __m128 aligned = _mm_setzero_ps();
   float matrix[16];
@@ -30,7 +30,7 @@ void func_000BA200(int param_1)
   iVar2=find_object_by_name(&D_001D918C);
   func_00110060(*(unsigned int*)((char*)iVar2+0x2c), matrix);
   iVar2=param_1*0x1f0;
-  func_0012E700(&D_00314B9C,(char*)&D_00314374+iVar2,matrix + 12);
+  vec3_sub_out(&D_00314B9C,(char*)&D_00314374+iVar2,matrix + 12);
   lVar4=func_0011F7C0(D_00314B20,&D_00314B9C,100);
   spline_eval(D_00314B20,lVar4,&D_00314B7C,&D_00314B8C);
   *(float*)((char*)&D_003143A4+iVar2)=lVar4;

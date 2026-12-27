@@ -132,7 +132,7 @@ void __cdecl _func_0008DD30(void)
   _func_0008EC40();
 }
 
-void func_0012E700(float*, int, int);
+void vec3_sub_out(float*, int, int);
 void vec3_world_to_local(float*, float*, int);
 float func_0012E910(float*);
 float fabs_f(float);
@@ -141,7 +141,7 @@ char _func_0008DD60(int o, int q, float r)
 {
   float v[4];
   float m[4];
-  func_0012E700(m, q, o + 0x48);
+  vec3_sub_out(m, q, o + 0x48);
   vec3_world_to_local(v, m, o);
   switch (*(int*)(o + 0x44)) {
   case 2: {
@@ -167,7 +167,7 @@ char _func_0008DD60(int o, int q, float r)
    self+0x48/0x50 and the target point; contacts may be NULL to skip the output. */
 static __declspec(noinline) void func_0008DEC0(char *self, float *contacts, int target)
 {
-  int func_0012E700(...);
+  int vec3_sub_out(...);
   int vec3_world_to_local(...);
   int func_00131460(float);
   int func_0012F610(...);
@@ -176,7 +176,7 @@ static __declspec(noinline) void func_0008DEC0(char *self, float *contacts, int 
   float half_x;
   float half_z;
 
-  func_0012E700(offset, target, self + 0x48);
+  vec3_sub_out(offset, target, self + 0x48);
   vec3_world_to_local(local, offset, self);
   half_x = func_00131460(*(float *)(self + 0x54) * 0.005f) * 200.0f;
   half_z = func_00131460(*(float *)(self + 0x5c) * 0.005f) * 200.0f;
@@ -437,7 +437,7 @@ void func_0008E780(void)
   int func_0008F1F0(...);
   int func_0008D800(...);
   int func_00101650(float);
-  int func_0012E700(...);
+  int vec3_sub_out(...);
   int func_0012F890(...);
   float func_0012E910(...);
   float func_001312C0(float, float);
@@ -498,7 +498,7 @@ void func_0008E780(void)
           func_0011FED0(*(int *)(g_player + 0x2c), &player);
           if (_func_0008DD60(entry->object, (int)&player.row[3], 100.0f))
             func_0008F1F0(1);
-          func_0012E700(&delta, &camera.row[3], entry->object + 0x48);
+          vec3_sub_out(&delta, &camera.row[3], entry->object + 0x48);
           func_0012F890(&delta, entry->object);
           delta.x = fabs_f(delta.x) - fabs_f(*(float *)(entry->object + 0x54));
           delta.y = fabs_f(delta.z) - fabs_f(*(float *)(entry->object + 0x5c));
@@ -544,7 +544,7 @@ void func_0008E780(void)
   int func_00101650(float);
   int func_0008DEC0(float *);
   int func_0008E590(float *, float *, float *, int);
-  int func_0012E700(float *, float *, int);
+  int vec3_sub_out(float *, float *, int);
   int func_0012F890(float *, int);
   float fabs_f(float);
   float func_0012E910(float *);
@@ -614,7 +614,7 @@ void func_0008E780(void)
           func_0011FED0(*(int *)(D_00307DF8 + 0x2c), mtx);
           if (func_0008DD60(*c, hit, 100.0f))
             func_0008F1F0(1);
-          func_0012E700(dv, pos, *c + 0x48);
+          vec3_sub_out(dv, pos, *c + 0x48);
           func_0012F890(dv, *c);
           dv[0] = fabs_f(dv[0]) - fabs_f(*(float *)(*c + 0x54));
           dv[1] = fabs_f(dv[2]) - fabs_f(*(float *)(*c + 0x5c));

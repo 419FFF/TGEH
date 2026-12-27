@@ -235,7 +235,7 @@ void func_0012E6B0(float *param_1, float *param_2, float *param_3)
 
 void vec3_sub(float *out, float *a, float *b) { out[0]=a[0]-b[0]; out[1]=a[1]-b[1]; out[2]=a[2]-b[2]; }
 
-void func_0012E700(float *out, float *a, float *b) { out[0]=a[0]-b[0]; out[1]=a[1]-b[1]; out[2]=a[2]-b[2]; out[3]=a[3]-b[3]; }
+void vec3_sub_out(float *out, float *a, float *b) { out[0]=a[0]-b[0]; out[1]=a[1]-b[1]; out[2]=a[2]-b[2]; out[3]=a[3]-b[3]; }
 
 void func_0012E730(undefined4 *param_1)
 {

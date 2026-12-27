@@ -458,7 +458,7 @@ void func_000B9EE0(int kart)
   struct __declspec(align(16)) Matrix { Vec row[3]; Vec pos; };
   int find_object_by_name(...);
   int func_00110060(...);
-  int func_0012E700(...);
+  int vec3_sub_out(...);
   int vec3_world_to_local(...);
   int func_001313C0(float);
   float fabs_f(float);
@@ -477,14 +477,14 @@ void func_000B9EE0(int kart)
   int track = find_object_by_name(&D_001D918C);
   func_00110060(*(int *)(track + 0x2c), &track_xf);
   func_00110060(*(int *)(*(int *)(D_00314414 + kart * 0x1f0) + 0x2c), &kart_xf);
-  func_0012E700(&kart_from_track, &kart_xf.pos, &track_xf.pos);
+  vec3_sub_out(&kart_from_track, &kart_xf.pos, &track_xf.pos);
   whole = func_001313C0(D_00314338[kart]);
   checkpoint = whole % 10;
   lap = (whole - checkpoint) / 10;
   fraction = D_00314338[kart] - (float)whole + D_001D2BB4;
   if (fraction > 0.99f) fraction = 0.99f;
   for (i = 0; i < 10; i++) {
-    func_0012E700(&from_checkpoint, &kart_from_track, D_00314310[i]->center);
+    vec3_sub_out(&from_checkpoint, &kart_from_track, D_00314310[i]->center);
     vec3_world_to_local(&in_checkpoint, &from_checkpoint, D_00314310[i]);
     if (fabs_f(in_checkpoint.x) < D_00314310[i]->size[0] &&
         fabs_f(in_checkpoint.y) < D_00314310[i]->size[1] &&

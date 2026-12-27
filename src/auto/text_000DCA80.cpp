@@ -52,7 +52,7 @@ extern char D_0031E9B0[], D_0031E7E0[], D_0031E770[], D_0031E970[], D_0031E940[]
 extern char* D_0031E934;
 extern int D_0031E7F4, D_0031EA88, D_0031E894;
 extern float D_0031E974, D_0031E7A4;
-void func_0012E700(void*, void*, void*);
+void vec3_sub_out(void*, void*, void*);
 void func_0012F730(void*, void*, void*);
 void part_update_transform(void*, int);
 void func_0012FE20(void*, int, int, int);
@@ -61,13 +61,13 @@ void func_000DCB30(void)
 {
     char local[16];
     struct { int x; float y; int z; int w; } v;
-    func_0012E700(local, D_0031E9B0, D_0031E7E0);
+    vec3_sub_out(local, D_0031E9B0, D_0031E7E0);
     func_0012F730(D_0031E970, local, D_0031E770);
     part_update_transform(D_0031E940, (int)D_0031E934);
-    func_0012E700(local, D_0031E870, D_0031E7E0);
+    vec3_sub_out(local, D_0031E870, D_0031E7E0);
     func_0012F730(D_0031E830, local, D_0031E770);
     part_update_transform(D_0031E800, D_0031E7F4);
-    func_0012E700(local, D_0031E910, D_0031E7E0);
+    vec3_sub_out(local, D_0031E910, D_0031E7E0);
     func_0012F730(D_0031E8D0, local, D_0031E770);
     func_0012FE20(D_0031E8A0, 0, D_0031EA88, 0);
     part_update_transform(D_0031E8A0, D_0031E894);

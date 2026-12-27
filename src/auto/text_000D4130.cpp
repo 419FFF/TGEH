@@ -91,7 +91,7 @@ void func_000D4130(int slot_index)
     void func_001100A0(int, void **);
     void func_0012F890(void *, void *);
     char func_0011B020(int, void *, void *, void *, int, int);
-    void func_0012E700(void *, void *, void *);
+    void vec3_sub_out(void *, void *, void *);
     float func_0012EBF0(void *, void *);
     float func_00131610(float, float);
     void func_0012FE20(void *, float, float, float);
@@ -146,7 +146,7 @@ void func_000D4130(int slot_index)
     ((V4 *)(slot + 0xb0))->Set(pos);
     ((V4 *)(slot + 0x94))->Set(pos);
     func_0012F7A0(velocity, &m.world);
-    func_0012E700(&m.cross, velocity, m.world.f[3]);
+    vec3_sub_out(&m.cross, velocity, m.world.f[3]);
     func_0012EBF0(velocity, &m.cross);
     t = func_00131610(m.cross.x, m.cross.z);
     func_0012FE20(&m.matrix, 0, t, 0);

@@ -467,7 +467,7 @@ void func_000D2BC0(void)
   void func_0012E5C0(float *, float *);
   float func_0012E780(float *, V3_D2DF0 *);
   char func_000D4FB0(Mover_D2BC0 *, char *, float, float, int, float);
-  void func_0012E700(float *, float *, V3_D2DF0 *);
+  void vec3_sub_out(float *, float *, V3_D2DF0 *);
   float func_0012E970(float *);
   int func_00110060(...);
   int func_001105E0(...);
@@ -512,7 +512,7 @@ void func_000D2BC0(void)
           pos->y = mat[13];
           pos->z = mat[14];
         }
-        func_0012E700(step, &mat[12], &m->target);
+        vec3_sub_out(step, &mat[12], &m->target);
         if (func_0012E970(step) > 2400.0f)
           m->active = 0;
         break;
