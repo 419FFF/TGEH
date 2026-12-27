@@ -335,7 +335,7 @@ void func_000ADE70(ConfigItemList *table, char **fields)
   item->name = (char *)string_pool_add(g_string_pool, *fields);
   if (stricmp_ci(fields[1], &D_001D878C) != 0) {
     if (stricmp_ci(fields[1], &D_001D8784) != 0) goto parse_kind;
-    /* An amend of a name the game reads itself stays plain. */
+    /* An amend is an override (type 2) unless the name is one the game reads itself. */
     if (func_0013F2E9(item->name, &D_001D8774) != 0 &&
         func_0013F2E9(item->name, &D_001D73F8) != 0 &&
         func_0013F2E9(item->name, &D_001D28F0) != 0 &&
