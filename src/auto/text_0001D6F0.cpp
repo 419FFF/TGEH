@@ -268,7 +268,10 @@ void func_0001DE40(int p)
   x[0x9d] = sound_find(p, &D_001D30D0);
 }
 
-void func_0001DFA0(int param_1)
+// Per-frame AI for one enemy object: ticks its energy bar and its state machine (state at
+// self+0x98), updates its light and sound levels from the energy fraction, and grabs the
+// player when the player is within range and the enemy is free to attack.
+void func_0001DFA0(int obj)
 {
   extern float float_0_0, D_001E461C, D_001D27EC, D_001D288C, D_001D280C, D_001D314C, D_001D27FC, D_001D313C;
   extern char D_00307D6C, D_002EDCD0, D_0000FFFF, D_001D3140;
@@ -292,130 +295,135 @@ void func_0001DFA0(int param_1)
   int func_00088A50(int, float, int);
   char func_00103130(...);
   int func_00102E80(...);
-  int s;
+  int self;
   char *ctl;
-  float *pf;
-  float f;
-  int *pl;
-  int *v;
-  int st;
-  int m1, m2;
-  float d[3];
-  float r;
+  float *energy;
+  float t;
+  int *pstate;
+  int *anim;
+  int state;
+  int player_mtx, obj_mtx;
+  float delta[3];
+  float radius;
 
-  s = *(int *)(param_1 + 0x110);
-  ctl = (char *)(param_1 + 0x150);
-  if (*(char *)(param_1 + 0x174) == 0) {
-    pf = *(float **)(s + 0x25c);
-    if (*pf > float_0_0 && *pf < *(float *)(s + 0x260)) {
-      *pf = D_001E461C * *(float *)(s + 0x260) * D_001D27EC + *pf;
-      pf = *(float **)(s + 0x25c);
-      if (*pf > *(float *)(s + 0x260))
-        *(int *)pf = *(int *)(s + 0x260);
+  self = *(int *)(obj + 0x110);
+  ctl = (char *)(obj + 0x150);
+  // Drain the energy bar (self+0x25c points at the current value, self+0x260 is the max)
+  // while it's not being refilled.
+  if (*(char *)(obj + 0x174) == 0) {
+    energy = *(float **)(self + 0x25c);
+    if (*energy > float_0_0 && *energy < *(float *)(self + 0x260)) {
+      *energy = D_001E461C * *(float *)(self + 0x260) * D_001D27EC + *energy;
+      energy = *(float **)(self + 0x25c);
+      if (*energy > *(float *)(self + 0x260))
+        *(int *)energy = *(int *)(self + 0x260);
     }
   }
-  switch (*(int *)(s + 0x98)) {
+  // State machine: 0xf = attacking, 0x10 = stunned, 0x82 = hit, default = idle.
+  switch (*(int *)(self + 0x98)) {
   case 0xf:
     if (ctl[0x24] != 0 && (ctl[0x24] = 0, *(int *)(ctl + 0x28) == 9)) {
-      f = func_00011D40(param_1);
+      t = func_00011D40(obj);
       *(int *)(ctl + 0x10) = 0;
-      pf = *(float **)(s + 0x25c);
-      if (*pf > D_001D288C && f > D_001D280C) {
-        *pf = *pf - f;
-        if (**(float **)(s + 0x25c) < D_001D314C) {
-          func_00028B40(param_1);
-          *(int *)(s + 0x98) = 0x81;
-          sound_play(*(int *)(s + 0x274), 0);
+      energy = *(float **)(self + 0x25c);
+      if (*energy > D_001D288C && t > D_001D280C) {
+        *energy = *energy - t;
+        if (**(float **)(self + 0x25c) < D_001D314C) {
+          func_00028B40(obj);
+          *(int *)(self + 0x98) = 0x81;
+          sound_play(*(int *)(self + 0x274), 0);
           func_000120B0(ctl, -1.0f, 0, 0);
-          **(int **)(s + 0x25c) = 0;
+          **(int **)(self + 0x25c) = 0;
         }
       }
-      *(float *)(s + 0x264) = 0.4f;
+      *(float *)(self + 0x264) = 0.4f;
     } else {
-      f = *(float *)(s + 0x264) - D_001E461C;
-      *(float *)(s + 0x264) = f;
-      if (f <= float_0_0) {
-        v = *(int **)(s + 0x48);
-        *(int *)(s + 0x98) = 0xd;
-        anim_play(param_1 + 100, 2, v[0], v[1], v[2], 0.1f);
-        *(int *)(s + 0x150) = 0;
+      t = *(float *)(self + 0x264) - D_001E461C;
+      *(float *)(self + 0x264) = t;
+      if (t <= float_0_0) {
+        anim = *(int **)(self + 0x48);
+        *(int *)(self + 0x98) = 0xd;
+        anim_play(obj + 100, 2, anim[0], anim[1], anim[2], 0.1f);
+        *(int *)(self + 0x150) = 0;
       }
     }
     break;
   case 0x10:
-    if (anim_is_playing(param_1 + 100) == 0) {
-      v = *(int **)(s + 0x48);
-      *(int *)(s + 0x98) = 0xd;
-      anim_play(param_1 + 100, 2, v[0], v[1], v[2], 0.1f);
-      *(int *)(s + 0x150) = 0;
-      func_00056C00(param_1, s);
+    if (anim_is_playing(obj + 100) == 0) {
+      anim = *(int **)(self + 0x48);
+      *(int *)(self + 0x98) = 0xd;
+      anim_play(obj + 100, 2, anim[0], anim[1], anim[2], 0.1f);
+      *(int *)(self + 0x150) = 0;
+      func_00056C00(obj, self);
     }
     break;
   case 0x82:
     ctl[0x25] = 0;
-    func_0007A4D0(param_1, param_1);
-    func_00110330(*(int *)(param_1 + 0x2c), 0);
-    *(float *)(s + 0x154) = 2.0f;
-    *(int *)(s + 0x98) = 0x83;
-    *(int *)(s + 0x150) = 0;
+    func_0007A4D0(obj, obj);
+    func_00110330(*(int *)(obj + 0x2c), 0);
+    *(float *)(self + 0x154) = 2.0f;
+    *(int *)(self + 0x98) = 0x83;
+    *(int *)(self + 0x150) = 0;
     break;
   default:
-    func_00056C00(param_1, s);
+    func_00056C00(obj, self);
     break;
   }
-  st = *(int *)(s + 0x98);
-  if (st == 0xf) {
+  state = *(int *)(self + 0x98);
+  if (state == 0xf) {
     if (*(int *)(ctl + 0x28) == 9 && ctl[0x25] != 0) {
-      func_00099EB0(param_1 + 0x170);
+      func_00099EB0(obj + 0x170);
       ctl[0x25] = 0;
-      func_000A1D10(*(int *)(s + 0x254), 2, 0, &D_0000FFFF, 18.0f, 0.2f);
-      *(float *)(s + 0x264) = 0.4f;
-      sound_play(*(int *)(s + 0x270), 1);
+      func_000A1D10(*(int *)(self + 0x254), 2, 0, &D_0000FFFF, 18.0f, 0.2f);
+      *(float *)(self + 0x264) = 0.4f;
+      sound_play(*(int *)(self + 0x270), 1);
     }
-  } else if (st != 0x81 && st != 0x82 && st != 0x83 && D_00307D6C == 0 && D_002EDCD0 == 0) {
-    func_001100A0(*(int *)(g_player + 0x2c), &m1);
-    func_001100A0(*(int *)(param_1 + 0x2c), &m2);
-    vec3_sub(d, m1 + 0x30, m2 + 0x30);
-    r = *(float *)(s + 0x74);
-    if (func_0012E9D0(d) < r * r) {
-      pl = *(int **)(g_player + 0x110);
-      if (*pl != 0x4a && *pl != 0x4b && *pl != 0x33) {
-        *pl = 0x4a;
-        pl[0xdc] = *object_get_property(param_1, &D_001D3140, 0);
-        pl[0xda] = *(int *)&d[0];
-        pl[0xdb] = *(int *)&d[2];
-        func_0012EA00(pl + 0xda);
-        v = *(int **)(s + 0x258);
-        anim_play(param_1 + 100, 1, v[0], v[1], v[2], 0);
-        *(int *)(s + 0x98) = 0x10;
+  } else if (state != 0x81 && state != 0x82 && state != 0x83 && D_00307D6C == 0 && D_002EDCD0 == 0) {
+    // Not in a hit/stun state: grab the player if it's within the enemy's radius (self+0x74).
+    func_001100A0(*(int *)(g_player + 0x2c), &player_mtx);
+    func_001100A0(*(int *)(obj + 0x2c), &obj_mtx);
+    vec3_sub(delta, player_mtx + 0x30, obj_mtx + 0x30);
+    radius = *(float *)(self + 0x74);
+    if (func_0012E9D0(delta) < radius * radius) {
+      pstate = *(int **)(g_player + 0x110);
+      if (*pstate != 0x4a && *pstate != 0x4b && *pstate != 0x33) {
+        *pstate = 0x4a;
+        pstate[0xdc] = *object_get_property(obj, &D_001D3140, 0);
+        pstate[0xda] = *(int *)&delta[0];
+        pstate[0xdb] = *(int *)&delta[2];
+        func_0012EA00(pstate + 0xda);
+        anim = *(int **)(self + 0x258);
+        anim_play(obj + 100, 1, anim[0], anim[1], anim[2], 0);
+        *(int *)(self + 0x98) = 0x10;
       }
     }
   }
-  pf = *(float **)(s + 0x25c);
-  if (*pf < *(float *)(s + 0x260)) {
-    f = *pf / *(float *)(s + 0x260);
-    func_00088A50(*(int *)(param_1 + 0x2c), f, 1);
-    if (*(int *)(s + 0x268) != 0 && *(int *)(s + 0x26c) != 0) {
-      (*(char **)(s + 0x268))[1] = (unsigned char)(f * 100.0f);
-      **(char **)(s + 0x268) = (*(char **)(s + 0x268))[1];
-      (*(char **)(s + 0x26c))[1] = **(char **)(s + 0x268);
-      **(char **)(s + 0x26c) = (*(char **)(s + 0x26c))[1];
-      (*(char **)(s + 0x26c))[2] = (unsigned char)(f * 40.0f);
-      (*(char **)(s + 0x268))[2] = (*(char **)(s + 0x26c))[2];
+  // Set the light/sound level from the energy fraction (or full when the energy is full).
+  energy = *(float **)(self + 0x25c);
+  if (*energy < *(float *)(self + 0x260)) {
+    t = *energy / *(float *)(self + 0x260);
+    func_00088A50(*(int *)(obj + 0x2c), t, 1);
+    if (*(int *)(self + 0x268) != 0 && *(int *)(self + 0x26c) != 0) {
+      (*(char **)(self + 0x268))[1] = (unsigned char)(t * 100.0f);
+      **(char **)(self + 0x268) = (*(char **)(self + 0x268))[1];
+      (*(char **)(self + 0x26c))[1] = **(char **)(self + 0x268);
+      **(char **)(self + 0x26c) = (*(char **)(self + 0x26c))[1];
+      (*(char **)(self + 0x26c))[2] = (unsigned char)(t * 40.0f);
+      (*(char **)(self + 0x268))[2] = (*(char **)(self + 0x26c))[2];
     }
-  } else if (*(int *)(*(int *)(param_1 + 0x2c) + 0x128) != 0) {
-    func_00088A50(*(int *)(param_1 + 0x2c), 1.0f, 1);
-    if (*(int *)(s + 0x268) != 0 && *(int *)(s + 0x26c) != 0) {
-      (*(char **)(s + 0x268))[1] = 100;
-      **(char **)(s + 0x268) = 100;
-      (*(char **)(s + 0x26c))[1] = 100;
-      **(char **)(s + 0x26c) = 100;
-      (*(char **)(s + 0x26c))[2] = 0x28;
-      (*(char **)(s + 0x268))[2] = 0x28;
+  } else if (*(int *)(*(int *)(obj + 0x2c) + 0x128) != 0) {
+    func_00088A50(*(int *)(obj + 0x2c), 1.0f, 1);
+    if (*(int *)(self + 0x268) != 0 && *(int *)(self + 0x26c) != 0) {
+      (*(char **)(self + 0x268))[1] = 100;
+      **(char **)(self + 0x268) = 100;
+      (*(char **)(self + 0x26c))[1] = 100;
+      **(char **)(self + 0x26c) = 100;
+      (*(char **)(self + 0x26c))[2] = 0x28;
+      (*(char **)(self + 0x268))[2] = 0x28;
     }
   }
-  if (func_00103130(*(int *)(s + 0x270)) == 0 && *(int *)(param_1 + 0x84) != *(int *)(s + 0x254))
-    func_00102E80(*(int *)(s + 0x270));
+  if (func_00103130(*(int *)(self + 0x270)) == 0 && *(int *)(obj + 0x84) != *(int *)(self + 0x254))
+    func_00102E80(*(int *)(self + 0x270));
 }
 
 #pragma optimize("", on)
