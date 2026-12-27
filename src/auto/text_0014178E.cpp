@@ -652,7 +652,12 @@ void func_00142541(int *pExcept, int pRN, int pContext, int pDC, int pFuncInfo, 
 
 #pragma optimize("sy", off)
 #pragma optimize("s", on)
-void __cdecl _func_001425FF(int *pExcept, int pRN, int context, int pDC, int pFuncInfo, char recursive, int depth, int pMarker)
+// C++ exception dispatch for one frame (the CRT's FindHandler). Checks the thrown
+// exception (magic 0xe06d7363) against this frame's try blocks for the current
+// state and calls the first matching catch through _func_001424DA. A rethrow
+// is redirected to the saved exception. When no catch here takes it, the frame
+// is unwound with func_00142541, or the search fails when recursive.
+void __cdecl _func_001425FF(int *exception_record, int reg_node, int context, int dispatch_ctx, int func_info, char recursive, int depth, int marker)
 {
   extern void __cdecl _func_00142ACC(void);
   extern int _func_00142880(...);
@@ -662,50 +667,50 @@ void __cdecl _func_001425FF(int *pExcept, int pRN, int context, int pDC, int pFu
   unsigned int cur;
   unsigned int end;
   char isRethrow = 0;
-  int state = *(int *)(pRN + 8);
+  int state = *(int *)(reg_node + 8);
 
-  if (state < -1 || state >= *(int *)(pFuncInfo + 4))
+  if (state < -1 || state >= *(int *)(func_info + 4))
     _func_00142ACC();
-  if (pExcept[0] == 0xe06d7363) {
-    if (pExcept[4] == 3 && pExcept[5] == 0x19930520 && pExcept[7] == 0) {
+  if (exception_record[0] == 0xe06d7363) {
+    if (exception_record[4] == 3 && exception_record[5] == 0x19930520 && exception_record[7] == 0) {
       if (*(int *)(_func_00142880() + 0x78) == 0)
         return;
-      pExcept = *(int **)(_func_00142880() + 0x78);
+      exception_record = *(int **)(_func_00142880() + 0x78);
       context = *(int *)(_func_00142880() + 0x7c);
       isRethrow = 1;
-      if (!_func_00145DDC(pExcept, 1))
+      if (!_func_00145DDC(exception_record, 1))
         _func_00142ACC();
-      if (pExcept[0] == 0xe06d7363 && pExcept[4] == 3 && pExcept[5] == 0x19930520 && pExcept[7] == 0)
+      if (exception_record[0] == 0xe06d7363 && exception_record[4] == 3 && exception_record[5] == 0x19930520 && exception_record[7] == 0)
         _func_00142ACC();
     }
-    if (pExcept[0] == 0xe06d7363 && pExcept[4] == 3 && pExcept[5] == 0x19930520) {
+    if (exception_record[0] == 0xe06d7363 && exception_record[4] == 3 && exception_record[5] == 0x19930520) {
       int *entry;
-      for (entry = _func_0013F815(pFuncInfo, depth, state, &cur, &end); cur < end; cur++, entry += 5) {
+      for (entry = _func_0013F815(func_info, depth, state, &cur, &end); cur < end; cur++, entry += 5) {
         int *handler;
         int catches;
         if (entry[0] > state || state > entry[1])
           continue;
         handler = (int *)entry[4];
         for (catches = entry[3]; catches > 0; catches--, handler += 4) {
-          int **type = (int **)(((int **)pExcept[7])[3] + 1);
-          int types = *((int **)pExcept[7])[3];
+          int **type = (int **)(((int **)exception_record[7])[3] + 1);
+          int types = *((int **)exception_record[7])[3];
           for (; types > 0; types--, type++) {
             int *conv = *type;
-            if (!func_00141FF5((unsigned int *)handler, (unsigned int *)conv, (unsigned int *)pExcept[7]))
+            if (!func_00141FF5((unsigned int *)handler, (unsigned int *)conv, (unsigned int *)exception_record[7]))
               continue;
-            _func_001424DA(pExcept, (int *)pRN, context, pDC, (int *)pFuncInfo, handler, conv, entry, depth, (int *)pMarker, isRethrow);
+            _func_001424DA(exception_record, (int *)reg_node, context, dispatch_ctx, (int *)func_info, handler, conv, entry, depth, (int *)marker, isRethrow);
             goto next;
           }
         }
       next:;
       }
       if (recursive)
-        func_00142153(pExcept, 1);
+        func_00142153(exception_record, 1);
       return;
     }
   }
   if (!recursive)
-    func_00142541(pExcept, pRN, context, pDC, pFuncInfo, state, depth, pMarker);
+    func_00142541(exception_record, reg_node, context, dispatch_ctx, func_info, state, depth, marker);
   else
     _func_00142A90();
 }
