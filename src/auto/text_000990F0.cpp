@@ -25,6 +25,9 @@ struct Precip {
 };
 extern "C" void * __cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
+// Creates the precipitation particle system for the current level (rain or
+// snow, by level): allocates its state, loads its texture and file, sets up the
+// particle material and colours, and scatters the particles through the volume.
 void _func_000990F0(void)
 {
   static Precip *D_00307CB0;
@@ -53,17 +56,17 @@ void _func_000990F0(void)
   func_0012F120(D_00307CB0->matrix);
   func_000688D0();
   func_00131990(D_001D29C7);
-  int file;
+  int fileHandle;
   if (D_00313B54 == 7) {
-    file = func_0011BF40(D_001D7268, 0);
+    fileHandle = func_0011BF40(D_001D7268, 0);
     p = D_00307CB0;
     p->count = 80;
   } else {
-    file = func_0011BF40(D_001D7254, 0);
+    fileHandle = func_0011BF40(D_001D7254, 0);
     p = D_00307CB0;
     p->count = 200;
   }
-  p->file = file;
+  p->file = fileHandle;
   func_00131990(D_001D29C7);
   D_00307CB0->texture = func_0011BDD0(D_00307CB0->file, 0);
   func_000688D0();
