@@ -473,6 +473,9 @@ void _func_00135A10(P_00135A10 *param_1)
   D_003323E0 = 0x1e0;
 }
 
+// Resets the render state to its defaults. Each cached value is compared with
+// its default and written to the hardware register only when it differs; the
+// matching dirty bit in D_00159EE8 is set so the next draw reloads that group.
 void render_state_reset(void)
 {
     extern unsigned int D_00331DC0[0x100], D_00332458;
