@@ -147,6 +147,10 @@ void func_0007CED0(void)
 #pragma optimize("y", on)
 void func_0007CF70(void) { extern int g_player; extern float D_001D2888; extern unsigned char D_00308151; extern int D_002FAC8C,D_002FAC90; int func_00110060(int,void*); int func_001105E0(int,void*,int); int func_00110000(int); void func_0005A750(void); __m128 dummy = _mm_setzero_ps(); float a[16]; int esi=*(int*)(g_player+44); func_00110060(esi,a); a[13] -= D_001D2888; func_001105E0(esi,a,0); func_00110000(esi); D_002FAC8C=0; D_002FAC90=0; if(!D_00308151)func_0005A750(); }
 #pragma optimize("", on)
+/* Draws a flat disc of radius scale in 20 wedges around the origin, each wedge
+   a fan of quads from the centre to its two edge points. The vertex colour is
+   color; the object's alpha at +0xc is 1 on the centre and flag ? 0 : 1 on the
+   rim. */
 static void func_0007CFE0(const void *obj, int flag, float scale, float color)
 {
   extern float g_vertex_x, g_vertex_y, g_vertex_z;
