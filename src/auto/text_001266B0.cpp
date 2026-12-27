@@ -39,37 +39,40 @@ int func_001266F0(int key) {
  return 0;
 }
 
-int func_00126750(unsigned char r, unsigned char g, unsigned char b, unsigned char *h, unsigned char *s, unsigned char *l)
+// Converts an RGB colour to HSL on Windows' 0..240 scale: hue and saturation and lightness
+// are written through the pointers. A grey (no hue) writes hue 160 and saturation 0 and returns
+// 0; otherwise returns 1.
+int func_00126750(unsigned char red, unsigned char green, unsigned char blue, unsigned char *hue_out, unsigned char *sat_out, unsigned char *lum_out)
 {
-  unsigned char low;
-  unsigned char high;
+  unsigned char min_c;
+  unsigned char max_c;
   unsigned int sum;
   float delta;
   float hue;
 
-  r = (r > 0 ? r : 0) < 255 ? (r > 0 ? r : 0) : 255;
-  g = (g > 0 ? g : 0) < 255 ? (g > 0 ? g : 0) : 255;
-  b = (b > 0 ? b : 0) < 255 ? (b > 0 ? b : 0) : 255;
-  low = (r < g ? r : g) < b ? (r < g ? r : g) : b;
-  high = (r < g ? g : r) < b ? b : (r < g ? g : r);
-  sum = low + high;
-  *l = (unsigned char)(sum * 240 * (1.0 / 510.0) + 0.5);
-  if (high == low) {
-    *s = 0;
-    *h = 160;
+  red = (red > 0 ? red : 0) < 255 ? (red > 0 ? red : 0) : 255;
+  green = (green > 0 ? green : 0) < 255 ? (green > 0 ? green : 0) : 255;
+  blue = (blue > 0 ? blue : 0) < 255 ? (blue > 0 ? blue : 0) : 255;
+  min_c = (red < green ? red : green) < blue ? (red < green ? red : green) : blue;
+  max_c = (red < green ? green : red) < blue ? blue : (red < green ? green : red);
+  sum = min_c + max_c;
+  *lum_out = (unsigned char)(sum * 240 * (1.0 / 510.0) + 0.5);
+  if (max_c == min_c) {
+    *sat_out = 0;
+    *hue_out = 160;
     return 0;
   }
-  delta = (float)high - (float)low;
-  *s = (unsigned char)(delta / (float)(sum <= 255 ? sum : 510 - sum) * 240.0f + 0.5);
-  if (r == high)
-    hue = (g - b) / delta * 40.0f;
-  else if (g == high)
-    hue = ((b - r) / delta + 2.0f) * 40.0f;
-  else if (b == high)
-    hue = ((r - g) / delta + 4.0f) * 40.0f;
+  delta = (float)max_c - (float)min_c;
+  *sat_out = (unsigned char)(delta / (float)(sum <= 255 ? sum : 510 - sum) * 240.0f + 0.5);
+  if (red == max_c)
+    hue = (green - blue) / delta * 40.0f;
+  else if (green == max_c)
+    hue = ((blue - red) / delta + 2.0f) * 40.0f;
+  else if (blue == max_c)
+    hue = ((red - green) / delta + 4.0f) * 40.0f;
   if (hue > 240.0f)
     hue -= 240.0f;
-  *h = (unsigned char)(hue + 0.5);
+  *hue_out = (unsigned char)(hue + 0.5);
   return 1;
 }
 
