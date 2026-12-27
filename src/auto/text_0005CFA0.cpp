@@ -275,70 +275,73 @@ extern float vec3_length(void *);
 extern void func_0005D5D0(int *);
 extern bool _func_0005D690(int *p, int q);
 extern float float_1_0;
-void _func_0005D780(int *p, int *out)
+/* Finds where a moving point (the first vector of the triangle `tri`, which holds
+   three vertex pointers) meets the triangle's three edges and writes the nearest hit
+   to `out`. If no edge is crossed, `out` gets the vertex nearest to the start. */
+void _func_0005D780(int *tri, int *out)
 {
-    float t[4];
+    float edge[4];
     char hit;
-    float s, d, la, lb, lc;
+    float param, dist, len0, len1, len2;
     int *src;
 
-    func_0005D5D0(p);
-    s = func_0012E8C0((void *)*p, p + 1);
-    vec3_scale(out, p + 1, s);
-    if (!_func_0005D690(p, (int)out)) {
+    func_0005D5D0(tri);
+    param = func_0012E8C0((void *)*tri, tri + 1);
+    vec3_scale(out, tri + 1, param);
+    if (!_func_0005D690(tri, (int)out)) {
         hit = 0;
-        vec3_sub(t, *p, *p + 0x10);
-        d = func_0012E8C0(t, (void *)(*p + 0x10));
-        s = -(d / func_0012E8C0(t, t));
-        if (s >= float_0_0 && s <= float_1_0) {
-            vec3_scale(out, t, s);
-            vec3_add_to(out, (void *)(*p + 0x10));
+        vec3_sub(edge, *tri, *tri + 0x10);
+        dist = func_0012E8C0(edge, (void *)(*tri + 0x10));
+        param = -(dist / func_0012E8C0(edge, edge));
+        if (param >= float_0_0 && param <= float_1_0) {
+            vec3_scale(out, edge, param);
+            vec3_add_to(out, (void *)(*tri + 0x10));
             hit = 1;
         }
-        vec3_sub(t, *p + 0x10, *p + 0x20);
-        d = func_0012E8C0(t, (void *)(*p + 0x20));
-        s = -(d / func_0012E8C0(t, t));
-        if (s >= float_0_0 && s <= float_1_0) {
+        vec3_sub(edge, *tri + 0x10, *tri + 0x20);
+        dist = func_0012E8C0(edge, (void *)(*tri + 0x20));
+        param = -(dist / func_0012E8C0(edge, edge));
+        if (param >= float_0_0 && param <= float_1_0) {
             if (!hit) {
-                vec3_scale(out, t, s);
-                vec3_add_to(out, (void *)(*p + 0x20));
+                vec3_scale(out, edge, param);
+                vec3_add_to(out, (void *)(*tri + 0x20));
                 hit = 1;
             } else {
-                func_0012ECA0(t, s);
-                vec3_add_to(t, (void *)(*p + 0x20));
-                if (vec3_length(out) > vec3_length(t)) {
-                    out[0] = ((int *)t)[0]; out[1] = ((int *)t)[1]; out[2] = ((int *)t)[2];
+                func_0012ECA0(edge, param);
+                vec3_add_to(edge, (void *)(*tri + 0x20));
+                if (vec3_length(out) > vec3_length(edge)) {
+                    out[0] = ((int *)edge)[0]; out[1] = ((int *)edge)[1]; out[2] = ((int *)edge)[2];
                 }
             }
         }
-        vec3_sub(t, *p + 0x20, *p);
-        d = func_0012E8C0(t, (void *)*p);
-        s = -(d / func_0012E8C0(t, t));
-        if (s >= float_0_0 && s <= float_1_0) {
+        vec3_sub(edge, *tri + 0x20, *tri);
+        dist = func_0012E8C0(edge, (void *)*tri);
+        param = -(dist / func_0012E8C0(edge, edge));
+        if (param >= float_0_0 && param <= float_1_0) {
             if (!hit) {
-                vec3_scale(out, t, s);
-                vec3_add_to(out, (void *)*p);
+                vec3_scale(out, edge, param);
+                vec3_add_to(out, (void *)*tri);
                 return;
             } else {
-                func_0012ECA0(t, s);
-                vec3_add_to(t, (void *)*p);
-                if (vec3_length(out) > vec3_length(t)) {
-                    out[0] = ((int *)t)[0]; out[1] = ((int *)t)[1]; out[2] = ((int *)t)[2];
+                func_0012ECA0(edge, param);
+                vec3_add_to(edge, (void *)*tri);
+                if (vec3_length(out) > vec3_length(edge)) {
+                    out[0] = ((int *)edge)[0]; out[1] = ((int *)edge)[1]; out[2] = ((int *)edge)[2];
                 }
             }
         }
         if (!hit) {
-            la = vec3_length((void *)*p);
-            lb = vec3_length((void *)(*p + 0x10));
-            lc = vec3_length((void *)(*p + 0x10));
-            if (la < lb && la < lc) {
-                src = (int *)*p;
+            len0 = vec3_length((void *)*tri);
+            len1 = vec3_length((void *)(*tri + 0x10));
+            len2 = vec3_length((void *)(*tri + 0x10));
+            if (len0 < len1 && len0 < len2) {
+                src = (int *)*tri;
                 out[0] = src[0]; out[1] = src[1]; out[2] = src[2];
-            } else if (lb < lc) {
-                src = (int *)(*p + 0x10);
+            } else if (len1 < len2) {
+                src = (int *)(*tri + 0x10);
                 out[0] = src[0]; out[1] = src[1]; out[2] = src[2];
             } else {
-                src = (int *)(*p + 0x20);
+                src = (int *)(*tri + 0x20);
                 out[0] = src[0]; out[1] = src[1]; out[2] = src[2];
             }
         }
