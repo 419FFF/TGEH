@@ -211,7 +211,10 @@ char _func_00069E60(int start_pos, int *end_pos, int level, int *hit_info, char 
   return found;
 }
 
-char _func_0006A1C0(int a, int b, float *c, int d, void (*cb)(int *)){
+/* Tests a moving ball (`ball`, its position and the point `point`) against the colliders of a
+   group (`data`): triangle meshes, boxes and cylinders. On each hit it calls `on_hit` (if set)
+   with the owner and the entry. Returns 1 when something was hit; stops at the first hit. */
+char _func_0006A1C0(int owner, int ball, float *point, int data, void (*on_hit)(int *)){
   struct V4 { float x, y, z, w; };
   struct V3 { float x, y, z; };
   struct V2 { float x, z; };
@@ -261,15 +264,15 @@ char _func_0006A1C0(int a, int b, float *c, int d, void (*cb)(int *)){
   V4 pos;
   char found = 0;
   int i;
-  Group *group = (Group *)d;
+  Group *group = (Group *)data;
 
   for (i = 0; i != group->count; i++) {
     if (!found && group->entries[i].item != 0) {
       if (group->entries[i].item->type == 3) {
         func_00110060(group->entries[i].node, &mesh);
-        if (func_0011AFD0(group->entries[i].node, b, c, &mesh)) {
-          if (cb) {
-            Calc::report(cb, &meshHit, a, &group->entries[i]);
+        if (func_0011AFD0(group->entries[i].node, ball, point, &mesh)) {
+          if (on_hit) {
+            Calc::report(on_hit, &meshHit, owner, &group->entries[i]);
           }
           found = 1;
         }
@@ -284,30 +287,30 @@ char _func_0006A1C0(int a, int b, float *c, int d, void (*cb)(int *)){
           boxMtx.m[3][2] = center.z;
           MatrixStore(&box.mtx, &boxMtx);
           Calc::copy(&box.size, &group->entries[i].item->size);
-          if (func_001127A0(b, c, &box)) {
-            if (cb) {
-              Calc::report(cb, &boxHit, a, &group->entries[i]);
+          if (func_001127A0(ball, point, &box)) {
+            if (on_hit) {
+              Calc::report(on_hit, &boxHit, owner, &group->entries[i]);
             }
             found = 1;
           }
         }
         if (group->entries[i].item->shape == 4) {
-          pos.x = ((Ball *)b)->pos.x;
-          pos.y = ((Ball *)b)->pos.y;
-          pos.z = ((Ball *)b)->pos.z;
+          pos.x = ((Ball *)ball)->pos.x;
+          pos.y = ((Ball *)ball)->pos.y;
+          pos.z = ((Ball *)ball)->pos.z;
           Calc::copy(&q, &group->entries[i].item->center);
           func_00110060(group->entries[i].item->node, &cylMtx);
           func_0012F7A0(&q, &cylMtx);
           diff.x = q.x - pos.x;
           diff.z = q.z - pos.z;
           float ly = func_00131210(q.y - pos.y);
-          float ln = Calc::length(c[0], c[2]);
+          float ln = Calc::length(point[0], point[2]);
           float r = group->entries[i].item->size.x;
           float dd = func_0012E910(&diff) - ln - r;
-          if (ly - c[1] - group->entries[i].item->size.y < float_0_0 && dd < float_0_0) {
+          if (ly - point[1] - group->entries[i].item->size.y < float_0_0 && dd < float_0_0) {
             found = 1;
-            if (cb) {
-              Calc::report(cb, &cylHit, a, &group->entries[i]);
+            if (on_hit) {
+              Calc::report(on_hit, &cylHit, owner, &group->entries[i]);
             }
           }
         }
