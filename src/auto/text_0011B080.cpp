@@ -6,6 +6,10 @@
 
 #pragma optimize("y", on)
 #pragma optimize("a", off)
+// Builds the UI node tree the first time it is called (the reference count
+// D_003268D0 says how many users hold it): the callback tables, the node
+// hierarchy, the screen matrix, and the item pools, which are sized by
+// capacity when it is non-zero.
 void ui_tree_init(int capacity)
 {
     typedef void (*Callback)();
