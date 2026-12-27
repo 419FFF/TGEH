@@ -8,7 +8,8 @@ struct V3BD10 { float x, y, z; };
 struct IV3BD10 { int x, y, z; };
 
 #pragma optimize("y", on)
-void func_0003BD10(int param_1, int param_2)
+/* Sets up a patrolling actor's state block: its patrol path (the pointer at self+0x410), the heading along the path's first segment, the start pose, and the idle animation. */
+void func_0003BD10(int actor, int self)
 {
   int func_0012F120(...);
   int func_0012E6D0(...);
@@ -37,32 +38,32 @@ void func_0003BD10(int param_1, int param_2)
   M3BD10 identity;
 
   func_0012F120(&identity);
-  path = *(int *)(param_2 + 0x410);
-  *(int *)(param_2 + 0x310) = path;
-  *(int *)(param_2 + 0x324) = *(int *)(param_2 + 0x414);
+  path = *(int *)(self + 0x410);
+  *(int *)(self + 0x310) = path;
+  *(int *)(self + 0x324) = *(int *)(self + 0x414);
   func_0012E6D0(dir, *(int *)(path + 4) + 0x10, *(int *)(path + 4));
-  *(float *)(param_2 + 0x318) = func_0012E940(dir);
+  *(float *)(self + 0x318) = func_0012E940(dir);
   dir[1] = 0.0f;
   func_0012EA60(dir);
-  func_001100D0(**(int **)(param_2 + 0x324), param_2 + 0x330);
-  func_00110060(**(int **)(param_2 + 0x324), &mtx);
-  func_0012E6D0(param_2 + 0x370, (char *)&mtx + 0x30, *(int *)(path + 4));
-  func_0006B640(param_2 + 0x10, dir);
-  *(float *)(param_2 + 0x314) = 0.0f;
-  *(float *)(param_2 + 0x31c) = 326.5306f;
-  *(int *)(param_2 + 0x37c) = **(int **)(**(int **)(param_2 + 0x324) + 0x2c);
-  prop = func_0009C7A0(param_1, &D_001D4650, 0);
-  func_000A22B0(param_1 + 100, 1, prop[0], prop[1], prop[2], 0x3e4ccccd);
-  *(float *)(param_2 + 0x320) = 0.0f;
-  pos.v = ***(V3BD10 ***)(param_2 + 0x324);
+  func_001100D0(**(int **)(self + 0x324), self + 0x330);
+  func_00110060(**(int **)(self + 0x324), &mtx);
+  func_0012E6D0(self + 0x370, (char *)&mtx + 0x30, *(int *)(path + 4));
+  func_0006B640(self + 0x10, dir);
+  *(float *)(self + 0x314) = 0.0f;
+  *(float *)(self + 0x31c) = 326.5306f;
+  *(int *)(self + 0x37c) = **(int **)(**(int **)(self + 0x324) + 0x2c);
+  prop = func_0009C7A0(actor, &D_001D4650, 0);
+  func_000A22B0(actor + 100, 1, prop[0], prop[1], prop[2], 0x3e4ccccd);
+  *(float *)(self + 0x320) = 0.0f;
+  pos.v = ***(V3BD10 ***)(self + 0x324);
   pos.v.y -= 30.0f;
   func_0012F7A0(&pos, &mtx);
-  func_0012F5B0(angles, param_2 + 0x104, param_2 + 0x10);
+  func_0012F5B0(angles, self + 0x104, self + 0x10);
   func_0012E650(&pos, angles);
-  *(int *)(param_2 + 0x40) = pos.w[0];
-  *(int *)(param_2 + 0x44) = pos.w[1];
-  *(int *)(param_2 + 0x48) = pos.w[2];
-  func_001105E0(*(int *)(param_1 + 0x2c), param_2 + 0x10, 1);
-  func_00110000(*(int *)(param_1 + 0x2c));
-  *(int *)(param_2 + 0x380) = func_00103210(&D_001D4644);
+  *(int *)(self + 0x40) = pos.w[0];
+  *(int *)(self + 0x44) = pos.w[1];
+  *(int *)(self + 0x48) = pos.w[2];
+  func_001105E0(*(int *)(actor + 0x2c), self + 0x10, 1);
+  func_00110000(*(int *)(actor + 0x2c));
+  *(int *)(self + 0x380) = func_00103210(&D_001D4644);
 }
