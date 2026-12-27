@@ -349,6 +349,9 @@ void _func_000128D0(int param_1)
 
 static __declspec(noinline) unsigned char func_00012900(int esi){extern int D_00307DF8;extern void* D_001E3624[];int func_00131310(...);int func_001160E0(int,int,int,int,float);int func_000120E0(...),func_000F8FA0(...);if(*(int*)(esi+0x5c)){int n=func_00131310();if(n%50==0)func_001160E0(**(int**)(esi+0x5c),1,0,5,25.0f);}if(*(unsigned char*)(esi+0x12)==1&&*(unsigned char*)(esi+0x175))func_000120E0(esi+0x150);if(D_00307DF8==esi)return 1;unsigned short flags=*(unsigned short*)(esi+0x10);if(!(flags&0x10)&&!(flags&0x800)){unsigned char state=*(unsigned char*)(esi+0x15);void(*f)(int)=(void(*)(int))D_001E3624[state*3];if(f){int old=**(int**)(*(int*)(esi+0x2c)+0x2c);f(esi);int cur=**(int**)(*(int*)(esi+0x2c)+0x2c);if(cur!=old)func_000F8FA0(esi);}}return 0;}
 
+// Per-frame update of the player's surroundings: places the player's probe with
+// the player, ticks the countdown timers in _D_00307DC0, and runs the touch
+// callbacks of the objects near the player in the active zone.
 void _func_000129B0(void)
 {
   extern char _D_002EB02C, _D_002EB02D, _D_002EAF8C, _D_002EB02E;
@@ -363,16 +366,16 @@ void _func_000129B0(void)
   unsigned char func_000F8580(int);
   int func_00049D90(void);
   int func_000F8FA0(int);
-  struct Node { Node *next; int unk4; int obj; };
-  int matrix;
-  float offset[3];
-  int objects[200];
+  struct ObjNode { ObjNode *next; int unk4; int obj; };
+  int playerMatrix;
+  float relPos[3];
+  int nearby[200];
 
   if (_D_002EB02C != 0) return;
-  func_001100A0(*(int *)(g_player + 0x2c), &matrix);
-  func_0012F5B0(offset, g_player + 0xe8, matrix);
-  offset[1] -= *(float *)(g_player + 0xf8);
-  vec3_add(&_D_00307CE8, offset, matrix + 0x30);
+  func_001100A0(*(int *)(g_player + 0x2c), &playerMatrix);
+  func_0012F5B0(relPos, g_player + 0xe8, playerMatrix);
+  relPos[1] -= *(float *)(g_player + 0xf8);
+  vec3_add(&_D_00307CE8, relPos, playerMatrix + 0x30);
   _D_00307DB8 = 0;
   _D_002EB02D = 0;
   if (_D_002EAF8C != 0) {
@@ -389,54 +392,54 @@ void _func_000129B0(void)
     }
   }
   _D_002EB02E = 0;
-  unsigned char found = 0;
-  int target = func_000F8F40(*(int *)(g_player + 0x2c));
+  unsigned char hitAny = 0;
+  int root = func_000F8F40(*(int *)(g_player + 0x2c));
   for (unsigned int i = 0; i < *(unsigned int *)(_D_00324AFC + 0xe4); i++) {
     if (*(unsigned int *)(_D_00324AFC + i * 8 + 0xec) > 1) break;
-    int obj = *(int *)(_D_00324AFC + i * 8 + 0xe8);
-    if (func_000F8580(*(int *)(obj + 0xe0)) && *(unsigned char *)(obj + 0x28c)) {
+    int actor = *(int *)(_D_00324AFC + i * 8 + 0xe8);
+    if (func_000F8580(*(int *)(actor + 0xe0)) && *(unsigned char *)(actor + 0x28c)) {
       unsigned int count = 0;
-      for (Node *n = *(Node **)(obj + 0x294); n; n = n->next) {
+      for (ObjNode *n = *(ObjNode **)(actor + 0x294); n; n = n->next) {
         if (!(*(unsigned char *)(n->obj + 0x11) & 0x10))
-          objects[count++] = n->obj;
+          nearby[count++] = n->obj;
       }
       for (unsigned int k = 0; k < count; k++) {
-        if (func_00012900(objects[k])) found = 1;
+        if (func_00012900(nearby[k])) hitAny = 1;
       }
-      Node *p = *(Node **)(obj + 0x2a0);
-      while (p) {
-        Node *next = p->next;
-        int o = p->obj;
-        if (obj == _D_00324AFC && *(char *)(o + 0x13) == 4 && *(int *)(o + 0x118) == 1 &&
-            (*(int *)(o + 0x114) == 0 || *(int *)(o + 0x114) == 6))
+      ObjNode *entry = *(ObjNode **)(actor + 0x2a0);
+      while (entry) {
+        ObjNode *next = entry->next;
+        int other = entry->obj;
+        if (actor == _D_00324AFC && *(char *)(other + 0x13) == 4 && *(int *)(other + 0x118) == 1 &&
+            (*(int *)(other + 0x114) == 0 || *(int *)(other + 0x114) == 6))
           _D_002EB02E = 1;
-        void (*f)(int) = (void (*)(int))_D_001E3624[*(unsigned char *)(o + 0x15) * 3];
-        if (f) f(o);
-        p = next;
+        void (*onTouch)(int) = (void (*)(int))_D_001E3624[*(unsigned char *)(other + 0x15) * 3];
+        if (onTouch) onTouch(other);
+        entry = next;
       }
     }
   }
   for (unsigned int l = 0; l < 2; l++) {
-    Node *q = l == 0 ? *(Node **)(_D_00324AFC + 0x2a0) : *(Node **)(_D_00324AFC + 0x2d0);
-    while (q && !_D_002EB02E) {
-      int o = q->obj;
-      if (*(char *)(o + 0x13) == 4 && *(int *)(o + 0x118) == 1 &&
-          (*(int *)(o + 0x114) == 0 || *(int *)(o + 0x114) == 6))
+    ObjNode *list = l == 0 ? *(ObjNode **)(_D_00324AFC + 0x2a0) : *(ObjNode **)(_D_00324AFC + 0x2d0);
+    while (list && !_D_002EB02E) {
+      int other = list->obj;
+      if (*(char *)(other + 0x13) == 4 && *(int *)(other + 0x118) == 1 &&
+          (*(int *)(other + 0x114) == 0 || *(int *)(other + 0x114) == 6))
         _D_002EB02E = 1;
-      q = q->next;
+      list = list->next;
     }
   }
   for (unsigned int m = 0; m < 10; m++) {
-    if (_D_002EAF90[m] && func_00012900(_D_002EAF90[m])) found = 1;
+    if (_D_002EAF90[m] && func_00012900(_D_002EAF90[m])) hitAny = 1;
   }
   func_00049D90();
-  if (found) {
-    int o = g_player;
-    func_000F8F40(*(int *)(o + 0x2c));
-    void (*f)(int) = (void (*)(int))_D_001E3624[*(unsigned char *)(o + 0x15) * 3];
-    if (f) f(o);
+  if (hitAny) {
+    int player = g_player;
+    func_000F8F40(*(int *)(player + 0x2c));
+    void (*onTouch)(int) = (void (*)(int))_D_001E3624[*(unsigned char *)(player + 0x15) * 3];
+    if (onTouch) onTouch(player);
   }
-  if (**(int **)(*(int *)(g_player + 0x2c) + 0x2c) != *(int *)(target + 0xe0))
+  if (**(int **)(*(int *)(g_player + 0x2c) + 0x2c) != *(int *)(root + 0xe0))
     func_000F8FA0(g_player);
 }
 
