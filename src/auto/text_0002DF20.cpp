@@ -60,7 +60,11 @@ void __cdecl _func_0002DF20(int param_1)
 
 void func_0002E000(int p, int *a, int *b, int q, char flag) { *(int *)(p+0x1e4)=q; *(int *)(p+0x1e0)=0; *(int *)(p+0x134)=a[0]; *(int *)(p+0x138)=a[1]; *(int *)(p+0x13c)=a[2]; *(int *)(p+0x140)=b[0]; *(int *)(p+0x144)=b[1]; *(int *)(p+0x148)=b[2]; *(char *)(p+0x1ae)=flag; if(flag) *(char *)(p+0x1ad)=1; }
 
-void __cdecl _func_0002E070(int param_1, int param_2)
+// Advances a moving entity along its path by one step. The path time (+0x1e0) runs
+// up to the path's end time (+0x1e4); the position is taken from the path curve and
+// the step is undone if the entity hits something. When the path ends, its state
+// (+0x1ad) takes the next state (+0x1ae).
+void __cdecl _func_0002E070(int entity, int path)
 {
     extern float D_001D2D4C, D_001E461C;
     extern char D_002EDDE8;
@@ -77,74 +81,74 @@ void __cdecl _func_0002E070(int param_1, int param_2)
     float ratio, len, m;
     int i, j;
 
-    if (*(float *)(param_2 + 0x1e0) > D_001D2D4C) {
-        savedT = *(float *)(param_2 + 0x1e0);
-        oldp.x = *(float *)(param_1 + 0xf4);
-        oldp.y = *(float *)(param_1 + 0xf8);
-        oldp.z = *(float *)(param_1 + 0xfc);
-        *(float *)(param_2 + 0x1e0) += D_001E461C;
-        if (*(float *)(param_2 + 0x1e0) > *(float *)(param_2 + 0x1e4)) {
-            *(float *)(param_2 + 0x1e0) = -1.0f;
+    if (*(float *)(path + 0x1e0) > D_001D2D4C) {
+        savedT = *(float *)(path + 0x1e0);
+        oldp.x = *(float *)(entity + 0xf4);
+        oldp.y = *(float *)(entity + 0xf8);
+        oldp.z = *(float *)(entity + 0xfc);
+        *(float *)(path + 0x1e0) += D_001E461C;
+        if (*(float *)(path + 0x1e0) > *(float *)(path + 0x1e4)) {
+            *(float *)(path + 0x1e0) = -1.0f;
             ratio = 1.0f;
         } else {
-            ratio = *(float *)(param_2 + 0x1e0) / *(float *)(param_2 + 0x1e4);
+            ratio = *(float *)(path + 0x1e0) / *(float *)(path + 0x1e4);
         }
-        func_0012E6D0(&mid, param_2 + 0x140, param_2 + 0x134);
+        func_0012E6D0(&mid, path + 0x140, path + 0x134);
         func_0012ECA0(&mid, ratio);
-        func_0012E5F0(&newp, &mid, param_2 + 0x134);
-        *(float *)(param_1 + 0xf4) = newp.x;
-        *(float *)(param_1 + 0xf8) = newp.y;
-        *(float *)(param_1 + 0xfc) = newp.z;
-        if (*(char *)(param_2 + 0x1ad))
-            *(float *)(param_1 + 0xec) = *(float *)(param_1 + 0xf8);
+        func_0012E5F0(&newp, &mid, path + 0x134);
+        *(float *)(entity + 0xf4) = newp.x;
+        *(float *)(entity + 0xf8) = newp.y;
+        *(float *)(entity + 0xfc) = newp.z;
+        if (*(char *)(path + 0x1ad))
+            *(float *)(entity + 0xec) = *(float *)(entity + 0xf8);
         memset(S, 0, sizeof(S));
         S[0] = 0x11;
         *(float *)&S[4] = 30.0f;
-        S[5] = *(int *)(param_2 + 0x90);
-        S[6] = *(int *)(param_2 + 0x94);
+        S[5] = *(int *)(path + 0x90);
+        S[6] = *(int *)(path + 0x94);
         S[0x54] = 2;
         {
-            float z = *(volatile float *)(param_1 + 0xfc);
-            float x = *(volatile float *)(param_1 + 0xf4);
+            float z = *(volatile float *)(entity + 0xfc);
+            float x = *(volatile float *)(entity + 0xf4);
             ratio = x * x + z * z;
             len = func_00131220(*(int *)&ratio);
         }
-        m = *(float *)(param_1 + 0xf4);
+        m = *(float *)(entity + 0xf4);
         i = 1;
     next:
-        if (m > *(float *)(param_1 + 0xf4 + i * 4))
-            m = *(float *)(param_1 + 0xf4 + i * 4);
+        if (m > *(float *)(entity + 0xf4 + i * 4))
+            m = *(float *)(entity + 0xf4 + i * 4);
         j = i + 1;
         i = j;
         if (j != 3)
             goto next;
-        *(float *)(param_1 + 0xfc) = len;
-        *(float *)(param_1 + 0xf4) = len;
+        *(float *)(entity + 0xfc) = len;
+        *(float *)(entity + 0xf4) = len;
         S[0x53] = (int)&D_002EDDE8;
-        V3_2E070 *d = (V3_2E070 *)(param_2 + 0x40);
+        V3_2E070 *d = (V3_2E070 *)(path + 0x40);
         dir.x = d->x;
         dir.y = d->y;
         dir.z = d->z;
-        func_0006D7A0(param_1, param_2 + 0x10, S);
+        func_0006D7A0(entity, path + 0x10, S);
         func_0012E7B0(d, &dir);
         if (*((unsigned char *)S + 0x40) & 0x20) {
             if (newp.x > oldp.x || newp.z > oldp.z || newp.y > oldp.y) {
-                *(float *)(param_1 + 0xf4) = oldp.x;
-                *(float *)(param_1 + 0xf8) = oldp.y;
-                *(float *)(param_1 + 0xfc) = oldp.z;
-                *(float *)(param_2 + 0x1e0) = savedT;
+                *(float *)(entity + 0xf4) = oldp.x;
+                *(float *)(entity + 0xf8) = oldp.y;
+                *(float *)(entity + 0xfc) = oldp.z;
+                *(float *)(path + 0x1e0) = savedT;
             } else {
-                *(float *)(param_1 + 0xf4) = oldp.x;
-                *(float *)(param_1 + 0xf8) = oldp.y;
-                *(float *)(param_1 + 0xfc) = oldp.z;
+                *(float *)(entity + 0xf4) = oldp.x;
+                *(float *)(entity + 0xf8) = oldp.y;
+                *(float *)(entity + 0xfc) = oldp.z;
             }
         } else {
-            *(float *)(param_1 + 0xf4) = newp.x;
-            *(float *)(param_1 + 0xf8) = newp.y;
-            *(float *)(param_1 + 0xfc) = newp.z;
+            *(float *)(entity + 0xf4) = newp.x;
+            *(float *)(entity + 0xf8) = newp.y;
+            *(float *)(entity + 0xfc) = newp.z;
         }
-        if (*(int *)(param_2 + 0x1e0) == 0xbf800000)
-            *(char *)(param_2 + 0x1ad) = *(char *)(param_2 + 0x1ae);
+        if (*(int *)(path + 0x1e0) == 0xbf800000)
+            *(char *)(path + 0x1ad) = *(char *)(path + 0x1ae);
     }
 }
 
