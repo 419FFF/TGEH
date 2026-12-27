@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 
 
-void func_000951D0(int *p, undefined4 q){int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...); float func_00131760(...); float func_0012EA60(...); extern float _D_001D27EC,_D_001D5444,_D_001D4270,_D_001D3AE0,_D_001D313C,_D_001D6E28; unsigned int i; unsigned int j; *p=func_0011CD40(20,20,1,4,1); for(i=0;i<240;i+=12){*(float *)(*(int *)(*p+4)+i)=func_00131760()-_D_001D27EC;*(float *)(*(int *)(*p+4)+i+4)=func_00131760()-_D_001D27EC;*(float *)(*(int *)(*p+4)+i+8)=func_00131760()-_D_001D27EC;func_0012EA60((void *)(*(int *)(*p+4)+i));*(float *)(*(int *)(*p+4)+i)=func_00131760()**(float *)(*(int *)(*p+4)+i)*_D_001D5444;*(float *)(*(int *)(*p+4)+i+4)=func_00131760()**(float *)(*(int *)(*p+4)+i+4)*_D_001D5444;*(float *)(*(int *)(*p+4)+i+8)=func_00131760()**(float *)(*(int *)(*p+4)+i+8)*_D_001D4270;}
+void particle_emitter_init_alt(int *p, undefined4 q){int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...); float func_00131760(...); float func_0012EA60(...); extern float _D_001D27EC,_D_001D5444,_D_001D4270,_D_001D3AE0,_D_001D313C,_D_001D6E28; unsigned int i; unsigned int j; *p=func_0011CD40(20,20,1,4,1); for(i=0;i<240;i+=12){*(float *)(*(int *)(*p+4)+i)=func_00131760()-_D_001D27EC;*(float *)(*(int *)(*p+4)+i+4)=func_00131760()-_D_001D27EC;*(float *)(*(int *)(*p+4)+i+8)=func_00131760()-_D_001D27EC;func_0012EA60((void *)(*(int *)(*p+4)+i));*(float *)(*(int *)(*p+4)+i)=func_00131760()**(float *)(*(int *)(*p+4)+i)*_D_001D5444;*(float *)(*(int *)(*p+4)+i+4)=func_00131760()**(float *)(*(int *)(*p+4)+i+4)*_D_001D5444;*(float *)(*(int *)(*p+4)+i+8)=func_00131760()**(float *)(*(int *)(*p+4)+i+8)*_D_001D4270;}
  for(j=0;j<20;j++){
   ((float *)*(int *)(*p+12))[j*3]=(float)-((double)((float *)*(int *)(*p+4))[j*3]*_D_001D3AE0);
   ((float *)*(int *)(*p+12))[j*3+1]=(float)-((double)((float *)*(int *)(*p+4))[j*3+1]*_D_001D3AE0);
@@ -19,11 +19,11 @@ void _func_000955D0(void)
   int _func_0011D270(int, int);
   int _func_0011D290(int, int);
   int _func_0011D2B0(int, int);
-  int _func_000951D0(void);
+  int particle_emitter_init_alt(void);
   int _func_0007FC90(void);
   int _func_00085E20(void);
   int _func_000688D0(void);
-  _func_0011D000((int)&D_001D71F8, (int)_func_000951D0);
+  _func_0011D000((int)&D_001D71F8, (int)particle_emitter_init_alt);
   _func_0011D270((int)&D_001D71F8, (int)_func_0007FC90);
   _func_0011D290((int)&D_001D71F8, (int)_func_00085E20);
   _func_0011D2B0((int)&D_001D71F8, (int)_func_000688D0);
