@@ -242,7 +242,10 @@ int __cdecl _func_00126E80(int param_1)
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-int _func_00126EC0(int param_1)
+// Loads a TGA file (uncompressed, 8-bit colour-mapped, 24- or 32-bit) into a new texture.
+// Colour-mapped pixels are expanded into the palette; true-colour ones are copied as is.
+// Returns the texture, or 0 when the file can't be opened.
+int _func_00126EC0(int path)
 {
   struct Header {
     int idLength, mapType, imageType, mapStart;
@@ -259,84 +262,84 @@ int _func_00126EC0(int param_1)
   int func_00126B90(...);
   int func_00116A90(...);
   int heap_free(...);
-  int file;
-  int obj;
+  int file_data;
+  int texture;
   unsigned char *src;
   unsigned int i;
   int flag;
-  Header h;
-  S36_00126EC0 b4;
+  Header header;
+  S36_00126EC0 pixel_format;
 
   func_00117100();
-  file = func_00132140(param_1, 0);
-  D_00331950 = file;
+  file_data = func_00132140(path, 0);
+  D_00331950 = file_data;
   func_00117130();
-  if (file == 0) {
+  if (file_data == 0) {
     return 0;
   }
-  h.idLength = func_00126E80(1);
-  h.mapType = func_00126E80(1);
-  h.imageType = func_00126E80(1);
-  h.mapStart = func_00126E80(2);
+  header.idLength = func_00126E80(1);
+  header.mapType = func_00126E80(1);
+  header.imageType = func_00126E80(1);
+  header.mapStart = func_00126E80(2);
   unsigned int count = func_00126E80(2);
-  h.mapCount = count;
+  header.mapCount = count;
   int depth = func_00126E80(1);
-  h.mapDepth = depth;
-  h.x = func_00126E80(2);
-  h.y = func_00126E80(2);
+  header.mapDepth = depth;
+  header.x = func_00126E80(2);
+  header.y = func_00126E80(2);
   int w = func_00126E80(2);
-  h.w = w;
-  h.h = func_00126E80(2);
+  header.w = w;
+  header.h = func_00126E80(2);
   int bpp = func_00126E80(1);
-  h.bpp = bpp;
-  h.desc = func_00126E80(1);
+  header.bpp = bpp;
+  header.desc = func_00126E80(1);
   switch (bpp) {
   case 0x20:
     flag = 4;
-    b4 = func_00128050(0xff000000, 0xff0000, 0xff00, 0xff, 0);
+    pixel_format = func_00128050(0xff000000, 0xff0000, 0xff00, 0xff, 0);
     break;
   case 0x18:
     flag = 4;
-    b4 = func_00128050(0, 0xff0000, 0xff00, 0xff, 0);
+    pixel_format = func_00128050(0, 0xff0000, 0xff00, 0xff, 0);
     break;
   case 8:
     if (depth == 0x18)
-      b4 = func_00128050(0, 0xff0000, 0xff00, 0xff, 0x20);
+      pixel_format = func_00128050(0, 0xff0000, 0xff00, 0xff, 0x20);
     else
-      b4 = func_00128050(0xff000000, 0xff0000, 0xff00, 0xff, 0x20);
+      pixel_format = func_00128050(0xff000000, 0xff0000, 0xff00, 0xff, 0x20);
     break;
   }
-  obj = func_00127B70(w, h.h, b4);
-  if (h.bpp != 0x18 && h.bpp != 0x20) {
-    src = (unsigned char *)(h.idLength + file + 0x12);
-    if (h.mapDepth == 0x20) {
-      *(unsigned int *)(obj + 0x34) = count;
-      *(int *)(obj + 0x38) = func_00116A90(0x400, 1, 1);
+  texture = func_00127B70(w, header.h, pixel_format);
+  if (header.bpp != 0x18 && header.bpp != 0x20) {
+    src = (unsigned char *)(header.idLength + file_data + 0x12);
+    if (header.mapDepth == 0x20) {
+      *(unsigned int *)(texture + 0x34) = count;
+      *(int *)(texture + 0x38) = func_00116A90(0x400, 1, 1);
       for (i = 0; i < count; i++) {
-        *(unsigned char *)(*(int *)(obj + 0x38) + i * 4) = src[0];
-        *(unsigned char *)(*(int *)(obj + 0x38) + 1 + i * 4) = src[1];
-        *(unsigned char *)(*(int *)(obj + 0x38) + 2 + i * 4) = src[2];
-        *(unsigned char *)(*(int *)(obj + 0x38) + 3 + i * 4) = src[3];
+        *(unsigned char *)(*(int *)(texture + 0x38) + i * 4) = src[0];
+        *(unsigned char *)(*(int *)(texture + 0x38) + 1 + i * 4) = src[1];
+        *(unsigned char *)(*(int *)(texture + 0x38) + 2 + i * 4) = src[2];
+        *(unsigned char *)(*(int *)(texture + 0x38) + 3 + i * 4) = src[3];
         src += 4;
       }
     } else {
-      *(unsigned int *)(obj + 0x34) = count;
-      *(int *)(obj + 0x38) = func_00116A90(0x400, 1, 1);
+      *(unsigned int *)(texture + 0x34) = count;
+      *(int *)(texture + 0x38) = func_00116A90(0x400, 1, 1);
       for (i = 0; i < count; i++) {
-        *(unsigned char *)(*(int *)(obj + 0x38) + i * 4) = src[0];
-        *(unsigned char *)(*(int *)(obj + 0x38) + 1 + i * 4) = src[1];
-        *(unsigned char *)(*(int *)(obj + 0x38) + 2 + i * 4) = src[2];
+        *(unsigned char *)(*(int *)(texture + 0x38) + i * 4) = src[0];
+        *(unsigned char *)(*(int *)(texture + 0x38) + 1 + i * 4) = src[1];
+        *(unsigned char *)(*(int *)(texture + 0x38) + 2 + i * 4) = src[2];
         src += 3;
       }
     }
-    unsigned char *end = src + h.h * h.w;
-    *(int *)(obj + 0x30) = func_00116A90(end - src, 1, 1);
-    memcpy(*(void **)(obj + 0x30), src, end - src);
+    unsigned char *end = src + header.h * header.w;
+    *(int *)(texture + 0x30) = func_00116A90(end - src, 1, 1);
+    memcpy(*(void **)(texture + 0x30), src, end - src);
   } else {
-    func_00126B90(*(int *)(obj + 0x30), &h, h.idLength + file + 0x12, flag);
+    func_00126B90(*(int *)(texture + 0x30), &header, header.idLength + file_data + 0x12, flag);
   }
-  heap_free(file);
-  return obj;
+  heap_free(file_data);
+  return texture;
 }
 
 void func_00127170(void) {
