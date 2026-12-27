@@ -52,6 +52,9 @@ void func_00110480(int,int,int);
 extern int D_00313B60;
 extern char D_002EED20,D_001DBD3C,D_001DBD4C,D_001DBD28;
 extern "C" char* __cdecl strcat(char*,const char*);
+// Builds the point list for one route through the path map, from the hub's
+// target onwards, and draws a line segment between each pair of points.
+// flag != 0 draws the route in the clear colour (hidden), otherwise the hub's colour.
 void path_build_route(PathHub *hub, char flag)
 {
   extern char *path_map;
@@ -66,11 +69,11 @@ void path_build_route(PathHub *hub, char flag)
   void func_00133F30(void *);
   void func_000E1910(void *, void *, float, float, int, float, float, void *);
   char *map = path_map;
-  bool done = false;
+  bool arrived = false;
   E2080Vec4 clear = { 0.0f, 0.0f, 0.0f, 0.0f };
   PathState state;
-  int type, count, n, i;
-  int last = 0;
+  int type, steps, npts, i;
+  int last_pt = 0;
 
   func_001383B0();
   memset(&state, 0, sizeof(state));
@@ -103,75 +106,75 @@ void path_build_route(PathHub *hub, char flag)
     path_points[0].color.Set(color);
   }
   path_points[0].pos.Set(*(E2080Vec4 *)(map + 0x20bc));
-  n = 1;
-  count = 99;
-  while (count-- > 0 && !done) {
+  npts = 1;
+  steps = 99;
+  while (steps-- > 0 && !arrived) {
     const E2080Vec4 &color = flag ? clear : hub->color;
-    path_points[n].color.Set(color);
-    path_points[n].pos.y += 200.0f;
+    path_points[npts].color.Set(color);
+    path_points[npts].pos.y += 200.0f;
     if (type > 0 && type < 0x1b) {
       if (hub == &((PathMap *)map)->hubs[0] || hub == &((PathMap *)map)->hubs[1]) {
-        if (D_001E5598[0] == type) done = true;
-        if (D_001E5598[1] == type) done = true;
-        if (D_001E5598[2] == type) done = true;
-        if (D_001E5598[3] == type) done = true;
-        if (D_001E5598[4] == type) done = true;
-        if (D_001E5598[5] == type) done = true;
-        if (D_001E5598[6] == type) done = true;
+        if (D_001E5598[0] == type) arrived = true;
+        if (D_001E5598[1] == type) arrived = true;
+        if (D_001E5598[2] == type) arrived = true;
+        if (D_001E5598[3] == type) arrived = true;
+        if (D_001E5598[4] == type) arrived = true;
+        if (D_001E5598[5] == type) arrived = true;
+        if (D_001E5598[6] == type) arrived = true;
       }
       if (hub == &((PathMap *)map)->hubs[0] || hub == &((PathMap *)map)->hubs[2]) {
-        if (D_001E55B4[0] == type) done = true;
-        if (D_001E55B4[1] == type) done = true;
-        if (D_001E55B4[2] == type) done = true;
-        if (D_001E55B4[3] == type) done = true;
-        if (D_001E55B4[4] == type) done = true;
-        if (D_001E55B4[5] == type) done = true;
-        if (D_001E55B4[6] == type) done = true;
-        if (D_001E55B4[7] == type) done = true;
+        if (D_001E55B4[0] == type) arrived = true;
+        if (D_001E55B4[1] == type) arrived = true;
+        if (D_001E55B4[2] == type) arrived = true;
+        if (D_001E55B4[3] == type) arrived = true;
+        if (D_001E55B4[4] == type) arrived = true;
+        if (D_001E55B4[5] == type) arrived = true;
+        if (D_001E55B4[6] == type) arrived = true;
+        if (D_001E55B4[7] == type) arrived = true;
       }
       if (hub == &((PathMap *)map)->hubs[1] || hub == &((PathMap *)map)->hubs[2]) {
         for (i = 0; i < 11; i++)
           if (D_001E55D4[i] == type)
-            done = true;
+            arrived = true;
       }
       PathNode *node = &((PathMap *)map)->nodes[type - 1];
-      path_points[n].pos.Set(node->pos);
-      n++;
-      last = n - 1;
-      path_points[last].pos.y += 200.0f;
+      path_points[npts].pos.Set(node->pos);
+      npts++;
+      last_pt = npts - 1;
+      path_points[last_pt].pos.y += 200.0f;
       type = node->links[node->choice];
     } else if (type >= 0x1b && type <= 0x1d) {
       if (hub->id == type) {
         switch (type) {
         case 0x1b:
-          path_points[n].pos.Set(*(E2080Vec4 *)&((PathMap *)map)->hubs[0].pos);
-          n++;
+          path_points[npts].pos.Set(*(E2080Vec4 *)&((PathMap *)map)->hubs[0].pos);
+          npts++;
           break;
         case 0x1c:
-          path_points[n].pos.Set(*(E2080Vec4 *)&((PathMap *)map)->hubs[1].pos);
-          n++;
+          path_points[npts].pos.Set(*(E2080Vec4 *)&((PathMap *)map)->hubs[1].pos);
+          npts++;
           break;
         case 0x1d:
-          path_points[n].pos.Set(*(E2080Vec4 *)&((PathMap *)map)->hubs[2].pos);
-          n++;
+          path_points[npts].pos.Set(*(E2080Vec4 *)&((PathMap *)map)->hubs[2].pos);
+          npts++;
           break;
         }
         hub->reached = 1;
       }
-      done = true;
+      arrived = true;
     } else if (type >= 0x1f) {
-      path_points[n].pos.Set(*(E2080Vec4 *)&((E2080Vec3 *)(map + 0x1fc8))[type - 0x1f]);
-      n++;
-      done = true;
+      path_points[npts].pos.Set(*(E2080Vec4 *)&((E2080Vec3 *)(map + 0x1fc8))[type - 0x1f]);
+      npts++;
+      arrived = true;
     } else if (type == 0) {
-      path_points[n].pos.Set(*(E2080Vec4 *)(map + 0x20bc));
-      n++;
-      last = n - 1;
-      path_points[last].pos.y += 200.0f;
-      done = true;
+      path_points[npts].pos.Set(*(E2080Vec4 *)(map + 0x20bc));
+      npts++;
+      last_pt = npts - 1;
+      path_points[last_pt].pos.y += 200.0f;
+      arrived = true;
     }
   }
-  for (i = 0; i < n - 1; i++)
+  for (i = 0; i < npts - 1; i++)
     func_000E1910(&path_points[i], &path_points[i + 1], D_001E5594, D_001E5594, 6, 0.0f, 6.2831855f, &path_points[i].color);
   if (!flag)
     (*(short *)(D_0031FEF0 + 0x2a))--;
