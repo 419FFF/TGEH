@@ -18,7 +18,10 @@ static inline int PathTest(unsigned char *bits, unsigned int n) { return bits[n 
 static inline void PathSet(unsigned char *bits, int n) { bits[n >> 3] |= 1 << (n & 7); }
 static inline void PathSetU(unsigned char *bits, unsigned int n) { bits[n >> 3] |= 1 << (n & 7); }
 
-unsigned char path_flood_fill(PathGrid *obj, unsigned char x, unsigned char y)
+/* Flood-fills the path grid from the start cell (x, y), a cell at a time in order of
+   the lowest accumulated cost, and records each reached cell as a node in D_002EB608.
+   Returns 0 if the start cell isn't walkable, 1 once the fill has run out of cells. */
+unsigned char path_flood_fill(PathGrid *grid, unsigned char x, unsigned char y)
 {
   extern PathNode D_002EB608[];
   extern unsigned char D_002EB609;
@@ -28,64 +31,67 @@ unsigned char path_flood_fill(PathGrid *obj, unsigned char x, unsigned char y)
   extern PathNode *D_002ED354;
   unsigned int count;
   unsigned short best;
-  unsigned char vis[79];
-  unsigned int cand[625];
+  unsigned char visited[79];
+  unsigned int cands[625];
   unsigned short start;
   PathNode *node;
   unsigned int i;
 
-  start = (unsigned short)obj->width * (unsigned short)y + (unsigned short)x;
-  if (!obj->cells[start].walkable)
+  start = (unsigned short)grid->width * (unsigned short)y + (unsigned short)x;
+  if (!grid->cells[start].walkable)
     return 0;
-  obj->cells[start].done = 1;
-  obj->cells[start].cost = 0;
-  obj->startX = x;
-  obj->startY = y;
-  obj->start = start;
-  unsigned char wd = obj->width;
+  grid->cells[start].done = 1;
+  grid->cells[start].cost = 0;
+  grid->startX = x;
+  grid->startY = y;
+  grid->start = start;
+  unsigned char wd = grid->width;
   D_002EB608[0].x = x;
   D_002EB609 = y;
   D_002EB60A = (unsigned short)wd * (unsigned short)y + (unsigned short)x;
   D_002EB610 = 0;
   D_002EB60C = 0;
-  memset(vis, 0, sizeof(vis));
-  PathSetU(vis, start);
+  memset(visited, 0, sizeof(visited));
+  PathSetU(visited, start);
   D_002EB600 = 1;
   D_002ED354 = D_002EB608;
   do {
     best = 0xffff;
     count = 0;
+    /* Gather the unvisited neighbours of every node in the open list, each tagged with
+       the cost of the node it came from in the high 16 bits. */
     for (node = D_002ED354; node; node = node->next) {
       unsigned int idx = node->idx;
-      unsigned int hi = (unsigned int)obj->cells[idx].cost << 16;
-      unsigned int w = obj->width;
+      unsigned int hi = (unsigned int)grid->cells[idx].cost << 16;
+      unsigned int w = grid->width;
       unsigned int n;
       if (node->x != 0) {
         n = idx - 1;
-        if (!PathTest(vis, n))
-          cand[count++] = n | hi;
+        if (!PathTest(visited, n))
+          cands[count++] = n | hi;
       }
       if (node->x != w - 1) {
         n = idx + 1;
-        if (!PathTest(vis, n))
-          cand[count++] = n | hi;
+        if (!PathTest(visited, n))
+          cands[count++] = n | hi;
       }
       if (node->y != 0) {
         n = idx - w;
-        if (!PathTest(vis, n))
-          cand[count++] = n | hi;
+        if (!PathTest(visited, n))
+          cands[count++] = n | hi;
       }
       if (node->y != w - 1) {
         n = idx + w;
-        if (!PathTest(vis, n))
-          cand[count++] = n | hi;
+        if (!PathTest(visited, n))
+          cands[count++] = n | hi;
       }
     }
     for (i = 0; (int)i < (int)count; i++)
-      obj->cells[(unsigned short)cand[i]].cost = 0xffff;
+      grid->cells[(unsigned short)cands[i]].cost = 0xffff;
+    /* Relax each candidate: its cost is the source's cost plus its own weight. */
     for (i = 0; (int)i < (int)count; i++) {
-      unsigned int c = cand[i];
-      PathCell *p = &obj->cells[c & 0xffff];
+      unsigned int c = cands[i];
+      PathCell *p = &grid->cells[c & 0xffff];
       if (p->walkable) {
         unsigned short v = p->weight + (c >> 16);
         if (best >= v && p->cost > v) {
@@ -94,14 +100,15 @@ unsigned char path_flood_fill(PathGrid *obj, unsigned char x, unsigned char y)
         }
       }
     }
+    /* Add the candidates that reached the lowest cost this round to the open list. */
     for (i = 0; (int)i < (int)count; i++) {
-      unsigned int c = cand[i] & 0xffff;
-      PathCell *p = &obj->cells[c];
+      unsigned int c = cands[i] & 0xffff;
+      PathCell *p = &grid->cells[c];
       if (best < 0xffff && best == p->cost && !p->done) {
         unsigned char wb;
         PathNode *nn, *head;
         p->done = 1;
-        wb = obj->width;
+        wb = grid->width;
         head = D_002ED354;
         nn = &D_002EB608[D_002EB600++];
         head->prev = nn;
@@ -110,27 +117,28 @@ unsigned char path_flood_fill(PathGrid *obj, unsigned char x, unsigned char y)
         D_002ED354 = nn;
         nn->y = (unsigned char)((int)(unsigned short)c / (int)wb);
         nn->x = (unsigned char)((int)(unsigned short)c % (int)wb);
-        PathSet(vis, c);
+        PathSet(visited, c);
       }
     }
+    /* Drop nodes whose four neighbours are all visited from the open list. */
     node = D_002ED354;
     while (node) {
       unsigned int ww;
       PathNode *next, *prev;
-      if (node->x != 0 && !PathTest(vis, node->idx - 1)) {
+      if (node->x != 0 && !PathTest(visited, node->idx - 1)) {
         node = node->next;
         continue;
       }
-      ww = obj->width;
-      if (node->x != ww - 1 && !PathTest(vis, node->idx + 1)) {
+      ww = grid->width;
+      if (node->x != ww - 1 && !PathTest(visited, node->idx + 1)) {
         node = node->next;
         continue;
       }
-      if (node->y != 0 && !PathTest(vis, node->idx - ww)) {
+      if (node->y != 0 && !PathTest(visited, node->idx - ww)) {
         node = node->next;
         continue;
       }
-      if (node->y != ww - 1 && !PathTest(vis, node->idx + ww)) {
+      if (node->y != ww - 1 && !PathTest(visited, node->idx + ww)) {
         node = node->next;
         continue;
       }
