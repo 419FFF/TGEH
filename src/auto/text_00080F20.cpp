@@ -128,7 +128,7 @@ char func_00081290(void) {
     return D_002FBAFD;
 }
 
-void func_000812A0(int *param_1, int param_2)
+void build_small_random_mesh(int *param_1, int param_2)
 {
   int mesh_alloc(...);
   float func_00131760(void);
@@ -212,11 +212,11 @@ void _func_00081490(void)
   int _func_0011D270(...);
   int _func_0011D290(...);
   int _func_0011D2B0(...);
-  int _func_000812A0(...);
+  int build_small_random_mesh(...);
   int _func_00081460(...);
   int _func_00085E20(...);
   int _func_000688D0(...);
-  _func_0011D000(&D_001D67A0, _func_000812A0);
+  _func_0011D000(&D_001D67A0, build_small_random_mesh);
   _func_0011D270(&D_001D67A0, _func_00081460);
   _func_0011D290(&D_001D67A0, _func_00085E20);
   _func_0011D2B0(&D_001D67A0, _func_000688D0);
