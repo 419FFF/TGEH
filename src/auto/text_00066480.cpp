@@ -115,7 +115,7 @@ void func_000667E0(void)
 {
   struct TextLine { char *text; char isNewParagraph; };
   int func_0011BF40(char *, int);
-  int func_00131C80(char *, int);
+  int file_open(char *, int);
   void func_00131D60(int, char *, int);
   char func_00131FD0(int);
   void func_00131D10(int);
@@ -140,11 +140,11 @@ void func_000667E0(void)
   D_002F7784 = func_0011BF40(D_001D5694, 0);
   switch (D_00313B6C)
   {
-    case 0: file = func_00131C80(D_001D5674, 0); break;
-    case 1: file = func_00131C80(D_001D5654, 0); break;
-    case 2: file = func_00131C80(D_001D5634, 0); break;
-    case 3: file = func_00131C80(D_001D5614, 0); break;
-    case 4: file = func_00131C80(D_001D55F4, 0); break;
+    case 0: file = file_open(D_001D5674, 0); break;
+    case 1: file = file_open(D_001D5654, 0); break;
+    case 2: file = file_open(D_001D5634, 0); break;
+    case 3: file = file_open(D_001D5614, 0); break;
+    case 4: file = file_open(D_001D55F4, 0); break;
   }
   i = 0;
   while (!func_00131FD0(file))

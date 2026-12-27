@@ -16,7 +16,7 @@ int load_key_value_file(int name)
     typedef struct { int pad[3]; unsigned int count; char **keys; char **vals; char *keyData; char *valData; } Table;
     int func_00116A90(...);
     int func_00117100(...);
-    int func_00131C80(...);
+    int file_open(...);
     char func_00131FD0(...);
     int func_00131D60(...);
     int func_00131D10(...);
@@ -35,7 +35,7 @@ int load_key_value_file(int name)
     unsigned int len;
     int f;
     func_00117100();
-    f = func_00131C80(name, 0);
+    f = file_open(name, 0);
     while (!func_00131FD0(f)) {
         int i = 0;
         while (!func_00131FD0(f)) {

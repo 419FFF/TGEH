@@ -124,7 +124,7 @@ void _func_0012E280(unsigned int *out, unsigned char *in)
 
 int _func_0012E2E0(int param_1)
 {
-  int _func_00131C80(...), _func_00116A90(...), _func_00131EB0(...), _func_00131D60(...), _func_0012E280(...), _func_00131D10(...);
+  int file_open(...), _func_00116A90(...), _func_00131EB0(...), _func_00131D60(...), _func_0012E280(...), _func_00131D10(...);
   char _func_00131FD0(...);
   int fp, obj;
   U_0012E2E0 tag, size;
@@ -133,7 +133,7 @@ int _func_0012E2E0(int param_1)
   unsigned int i;
   char c;
 
-  fp = _func_00131C80(param_1, 0);
+  fp = file_open(param_1, 0);
   obj = _func_00116A90(0x28, 1, 1);
   _func_00131EB0(fp, 0xc, 0);
   c = _func_00131FD0(fp);

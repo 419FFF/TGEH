@@ -48,7 +48,7 @@ struct Tex {
 
 void _func_00106B00(char *s)
 {
-  int _func_00131C80(char *, int);
+  int file_open(char *, int);
   void _func_00131D60(int, void *, int);
   void _func_00131D10(int);
   void *_func_00116A90(int, int, int);
@@ -103,7 +103,7 @@ void _func_00106B00(char *s)
 
   strcpy((char *)path, s);
   strcat((char *)path, ".tpl");
-  file = _func_00131C80((char *)path, 0);
+  file = file_open((char *)path, 0);
   _func_00131D60(file, &hdr, 0x104);
   SW32(hdr.count);
   D_0032511C = hdr.count;

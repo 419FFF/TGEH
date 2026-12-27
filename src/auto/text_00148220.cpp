@@ -43,7 +43,7 @@ int *_func_00148220(int arg)
   int new_var;
   void _func_00131D10(void *);
   int _func_00131EB0(...);
-  int _func_00131C80(...);
+  int file_open(...);
   int _func_00131D60(...);
   int _func_0013E5C0(...);
   void _func_00117100(void);
@@ -66,7 +66,7 @@ int *_func_00148220(int arg)
   {
     return 0;
   }
-  obj[0] = _func_00131C80(arg, 0);
+  obj[0] = file_open(arg, 0);
   if (obj[0] == 0)
   {
     heap_free(obj);

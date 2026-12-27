@@ -383,7 +383,7 @@ char* func_00127200(char* name)
     int func_00126120(char*);
     int func_0012DE60(int);
     void func_00126300(int);
-    int func_00131C80(char*, int);
+    int file_open(char*, int);
     int func_0012D240(int);
     void func_00131D10(int);
     int func_00116A90(int, int, int);
@@ -402,7 +402,7 @@ char* func_00127200(char* name)
         r = (char*)func_0012DE60(h);
         func_00126300(h);
     } else {
-        h = func_00131C80(name, 0);
+        h = file_open(name, 0);
         if (h == 0)
             return 0;
         r = (char*)func_0012D240(h);

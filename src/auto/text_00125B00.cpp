@@ -112,7 +112,7 @@ extern "C" unsigned int strlen(const char *);
 void func_00125E80(char *path, int root)
 {
     extern int D_0033153C;
-    int func_00131C80(...), func_00131FD0(...), func_00131D60(...), func_00131D10(...);
+    int file_open(...), func_00131FD0(...), func_00131D60(...), func_00131D10(...);
     int func_00125CA0(...), func_00125CE0(...);
     volatile int len;
     int *cur, node, file;
@@ -122,7 +122,7 @@ void func_00125E80(char *path, int root)
     char *p, *q;
     char c;
 
-    file = func_00131C80(path, 0);
+    file = file_open(path, 0);
     node = D_0033153C;
     s.stack[0] = root;
     if ((char)func_00131FD0(file) == 0) {
@@ -224,7 +224,7 @@ undefined4 * func_00126120(undefined4 param_1)
 {
   int func_00117100(...);
   int func_00116A90(...);
-  int func_00131C80(...);
+  int file_open(...);
   int func_00117130(...);
   int func_00131EB0(...);
   undefined4 *puVar1;
@@ -232,7 +232,7 @@ undefined4 * func_00126120(undefined4 param_1)
   
   func_00117100();
   puVar1 = (undefined4 *)func_00116A90(0x20,1,1);
-  uVar2 = func_00131C80(param_1,0);
+  uVar2 = file_open(param_1,0);
   *puVar1 = uVar2;
   puVar1[5] = 0;
   puVar1[6] = 0;

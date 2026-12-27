@@ -69,7 +69,7 @@ void *func_00120BF0(int name)
     int func_0013E469(...);
     int func_0011BF40(...);
     int func_0011BDD0(...);
-    int func_00131C80(...);
+    int file_open(...);
     int func_0011B990(...);
     char *func_00116A90(...);
     short func_00135260(...);
@@ -85,7 +85,7 @@ void *func_00120BF0(int name)
     a = func_0011BF40(path, 0);
     h = func_0011BDD0(a, 0);
     func_0013E469(path, &D_001DF650, name);
-    f = func_00131C80(path, 0);
+    f = file_open(path, 0);
     if (f == 0) {
         (*(short *)(a + 0x2a))--;
         func_0011B990(a);

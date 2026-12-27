@@ -240,7 +240,7 @@ void *_func_00131B80(unsigned int a) {
     return p;
 }
 
-void *_func_00131C80(unsigned int a)
+void *file_open(unsigned int a)
 {
   extern volatile int _D_00331B70;
   extern int _D_003291C8;
