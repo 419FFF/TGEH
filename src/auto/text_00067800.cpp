@@ -8,6 +8,9 @@ extern "C" void* __cdecl memset(void*,int,unsigned int);
 
 #pragma optimize("", on)
 
+/* One step of the scene's state machine: 1 starts it, 2 scrolls and waits for the
+   stop flag, 6 runs the main phase and waits for the exit condition, 5 fades out,
+   3 tears the scene down and 4 is idle. Called once per frame. */
 void __cdecl _func_00067800(void)
 {
     extern int _D_002F77A8, _D_00313ABC, _D_00313B40;
