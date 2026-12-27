@@ -25,7 +25,7 @@ int _func_001313C0(float);
 void flush_vertex(void);
 void _func_00137A60(int);
 void _func_00137A90(float, float);
-void _func_00137AB0(void);
+void end_vertex_batch(void);
 
 static __forceinline void vertex_000863E0(const Vec3_000863E0 *pos, int color, float u, float v)
 {
@@ -103,7 +103,7 @@ void func_000863E0(Model_000863E0 *model)
             vert_000863E0(verts[c], color, cx - fx, cy - fy);
         }
     }
-    _func_00137AB0();
+    end_vertex_batch();
     opts[10] = 1;
     opts[11] = 1;
     _func_00133F30(opts);
@@ -133,5 +133,5 @@ void func_000863E0(Model_000863E0 *model)
             vert_000863E0(verts[c], color, cx - fx, cy - fy);
         }
     }
-    _func_00137AB0();
+    end_vertex_batch();
 }

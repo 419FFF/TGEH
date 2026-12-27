@@ -562256,6 +562256,7 @@
   "func_00137870": "pack_argb",
   "func_00137A20": "flush_vertex",
   "func_00137A70": "draw_quad",
+  "func_00137AB0": "end_vertex_batch",
   "func_0013BB90": "update_pad_matrices",
   "func_0013E3F4": "_ftol2",
   "func_0013E4F0": "__chkstk",

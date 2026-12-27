@@ -27,7 +27,7 @@ void func_0005B1E0(void)
   extern float g_vertex_y;
   extern float g_vertex_z;
   void draw_quad(float *);
-  void func_00137AB0(void);
+  void end_vertex_batch(void);
   void func_000688D0(void);
   void func_00120E00(int);
   extern int D_00313AB8;
@@ -111,7 +111,7 @@ void func_0005B1E0(void)
   flush_vertex(); g_vertex_x = 510.0f; g_vertex_y = 390.0f; g_vertex_z = 0.5f; draw_quad(c1);
   flush_vertex(); g_vertex_x = 530.0f; g_vertex_y = 370.0f; g_vertex_z = 0.5f; draw_quad(c1);
   flush_vertex(); g_vertex_x = 530.0f; g_vertex_y = 110.0f; g_vertex_z = 0.5f; draw_quad(c0);
-  func_00137AB0();
+  end_vertex_batch();
   func_000688D0();
   func_00120E00(D_00313AB8);
   func_00120EA0(1, 1, 1, 0);

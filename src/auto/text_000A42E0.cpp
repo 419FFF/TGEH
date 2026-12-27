@@ -127,7 +127,7 @@ void func_0012F5B0(float *, float *, float *);
 void func_00095A30(int);
 void func_000A30A0(char *, int);
 void func_000A31E0();
-void func_00137AB0();
+void end_vertex_batch();
 void func_00084390();
 float func_00131230(float);
 float func_00131250(float);
@@ -770,7 +770,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             WEDGE_VERTEX(x * 20.0f, y * 20.0f)
 
         }
-        func_00137AB0();
+        end_vertex_batch();
         func_00084390();
     }
     _func_00084740();

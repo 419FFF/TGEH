@@ -33,7 +33,7 @@ void func_0003C360(void)
     void flush_vertex(void);
     void func_00137A60(int);
     void func_00137A90(float, float);
-    void func_00137AB0(void);
+    void end_vertex_batch(void);
     struct __declspec(align(16)) Matrix { float m[4][4]; };
     struct Msg { int v[0x16]; };
     struct Vec3 { float x, y, z; };
@@ -127,7 +127,7 @@ void func_0003C360(void)
         g_vertex_z = 40.0f;
         func_00137A60(0xffffff);
         func_00137A90(1.0f, 1.0f);
-        func_00137AB0();
+        end_vertex_batch();
         func_00138440(1);
     }
 }

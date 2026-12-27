@@ -196,7 +196,7 @@ void _func_0007D1F0(void)
 {
   extern int g_player;
   extern float D_002FAC84, D_001E3F60, D_001E3F64, D_001E3F5C, D_001D2804, D_001D35F8;
-  int func_00110060(...); int func_00133F30(...); int func_001364D0(...); int func_001383B0(...); int func_001378E0(...); int func_00137AB0(...);
+  int func_00110060(...); int func_00133F30(...); int func_001364D0(...); int func_001383B0(...); int func_001378E0(...); int end_vertex_batch(...);
   struct __declspec(align(16)) Matrix { float m[4][4]; };
   struct __declspec(align(16)) Color { float r, g, b, a; };
   struct Light { unsigned int z[22]; };
@@ -230,24 +230,24 @@ void _func_0007D1F0(void)
     c.r = 1.0f; c.g = 1.0f; c.b = 1.0f; c.a = 1.0f;
     func_001378E0(3, 3);
     func_0007CFE0((int *)&c, 0, D_001E3F5C * D_001D2804, 0.0f);
-    func_00137AB0();
+    end_vertex_batch();
     c.r = 1.0f; c.g = 0.0f; c.b = 0.0f; c.a = 1.0f;
     func_001378E0(3, 3);
     func_0007CFE0((int *)&c, 1, D_001E3F5C * D_002FAC80 * D_001D35F8, 4.0f);
-    func_00137AB0();
+    end_vertex_batch();
     func_001378E0(3, 3);
     func_0007CFE0((int *)&c, 1, D_001E3F5C * D_002FAC80 * D_001D35F8, -4.0f);
-    func_00137AB0();
+    end_vertex_batch();
     if (D_002FAC90 != 0) {
       D_002FAC84 = D_002FAC84 + 1.0f / 60.0f;
       if (D_002FAC84 > 2.5f) D_002FAC84 = 2.5f;
       c.r = 1.0f; c.g = 1.0f; c.b = 0.0f; c.a = 1.0f;
       func_001378E0(3, 3);
       func_0007CFE0((int *)&c, 1, D_001E3F5C * D_002FAC84 * D_001D35F8, 8.0f);
-      func_00137AB0();
+      end_vertex_batch();
       func_001378E0(3, 3);
       func_0007CFE0((int *)&c, 1, D_001E3F5C * D_002FAC84 * D_001D35F8, -8.0f);
-      func_00137AB0();
+      end_vertex_batch();
     }
   }
 }

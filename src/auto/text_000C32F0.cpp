@@ -22,7 +22,7 @@ void func_000C32F0(void) {
     int func_0012FE20(void *, float, float, float);
     int func_0012F610(void *, void *);
     int func_000C2F80(void *, void *);
-    int func_00137AB0(void);
+    int end_vertex_batch(void);
     struct __declspec(align(16)) Vec { float x, y, z, w; };
     struct __declspec(align(16)) Matrix { float m[4][4]; };
     Vec high[25];
@@ -95,6 +95,6 @@ void func_000C32F0(void) {
         }
         func_000C2F80(high, low);
     }
-    func_00137AB0();
+    end_vertex_batch();
     --*(short *)(D_0031609C + 0x2a);
 }

@@ -199,7 +199,7 @@ void exit_prompt_draw(void)
   extern char D_001D871C, D_001D5400, D_001D870C, D_001D8700, D_001D86F4, D_001D86E8, D_001D86DC, D_001D86D0, D_001D86C4, D_001D86B8;
   int func_000688D0(...); int func_001383B0(...); int func_0012F120(...); int func_001364D0(...);
   int func_00133F30(...); int func_001378E0(...); int flush_vertex(...); int draw_quad(...);
-  int func_00137AB0(...); int func_00120E00(...); int func_00120EA0(...); int func_00120ED0(...);
+  int end_vertex_batch(...); int func_00120E00(...); int func_00120EA0(...); int func_00120ED0(...);
   int func_00120E20(...); int func_00120E70(...); int get_localized_string(...); int prompt_draw_text(...);
   M760 identity;
   int renderState[22];
@@ -237,7 +237,7 @@ void exit_prompt_draw(void)
     VERTEX(510.0f, 390.0f); draw_quad(&colors[4]);
     VERTEX(530.0f, 370.0f); draw_quad(&colors[4]);
     VERTEX(530.0f, 110.0f); draw_quad(&colors[0]);
-    func_00137AB0();
+    end_vertex_batch();
     func_00120E00(D_00313AB8);
     func_00120EA0(1, 1, 1, 0);
     func_00120ED0(4, 5);

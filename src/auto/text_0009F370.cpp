@@ -271,7 +271,7 @@ int func_001313C0(float);
 void flush_vertex(void);
 void draw_quad(Color4 *);
 void func_00137A90(float, float);
-void func_00137AB0(void);
+void end_vertex_batch(void);
 
 /* one vertex of the beam: position, colour, texture coordinates */
 static inline void beam_position(float x, float y, float z)
@@ -436,7 +436,7 @@ void func_0009FB60(void)
             l1 = nl1;
             r1 = nr1;
         }
-        func_00137AB0();
+        end_vertex_batch();
     }
     func_0009F9C0();
 }

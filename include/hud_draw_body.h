@@ -418,7 +418,7 @@
             y = func_00131250(angle);
             hud_vertex(x * 20.0f, y * 20.0f, D_001E4654, color);
         }
-        func_00137AB0();
+        end_vertex_batch();
         func_00084390();
     }
     _func_00084740();

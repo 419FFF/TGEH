@@ -177,7 +177,7 @@ void func_000E1910(float *p0, float *p1, float r0, float r1, int segments, float
   void flush_vertex(void);
   void draw_quad(undefined4);
   void func_00137A90(float, float);
-  void func_00137AB0(void);
+  void end_vertex_batch(void);
   extern float D_0032247C, D_00322480;
   extern StageVec g_vertex_x;
   int i;
@@ -269,7 +269,7 @@ void func_000E1910(float *p0, float *p1, float r0, float r1, int segments, float
       func_00137A90(u1 + D_0032247C, D_00322480);
     }
   }
-  func_00137AB0();
+  end_vertex_batch();
 }
 
 bool _func_000E1EA0(int value)

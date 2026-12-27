@@ -50,7 +50,7 @@ void func_0007E720(void)
   float func_0012EA60(float *);
   int flush_vertex(void);
   int func_00137A90(float, float);
-  int func_00137AB0(void);
+  int end_vertex_batch(void);
   int func_00137030(void);
   Obj *obj;
   unsigned int i;
@@ -194,7 +194,7 @@ void func_0007E720(void)
       func_00137A90(t[0], t[1]);
     }
   }
-  func_00137AB0();
+  end_vertex_batch();
   func_00137030();
   *(short *)(D_002FB308 + 0x2a) = *(short *)(D_002FB308 + 0x2a) - 1;
   D_002FB30C = 0;

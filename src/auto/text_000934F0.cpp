@@ -261,7 +261,7 @@ void func_00093E00(int param_1)
   int flush_vertex(...);
   extern S_00306E68_row g_vertex_x;
   int func_00137A90(float,float);
-  int func_00137AB0(...);
+  int end_vertex_batch(...);
   __declspec(align(16)) int matrix[16];
   int state[21], frame;
   D_00306E68 = (S_00306E68 *)param_1;
@@ -344,7 +344,7 @@ void func_00093E00(int param_1)
       }
     }
   }
-  func_00137AB0();
+  end_vertex_batch();
 }
 #pragma optimize("", on)
 

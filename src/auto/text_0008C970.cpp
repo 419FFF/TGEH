@@ -123,7 +123,7 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
   extern float D_002FE080[16];
   void func_00133F30(int *);
   void func_001378E0(int, int);
-  void func_00137AB0(void);
+  void end_vertex_batch(void);
   void func_0012F7A0(Vec4 *, float *);
   float func_00131220(float);
   void func_0012F610(TrailVec *, float *);
@@ -194,7 +194,7 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
       break;
     }
   }
-  func_00137AB0();
+  end_vertex_batch();
 }
 void func_0008D340(void)
 {

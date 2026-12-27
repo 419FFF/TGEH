@@ -330,7 +330,7 @@ void draw_arc_strip(float *from, float *to, float r_from, float r_to, int segmen
   void flush_vertex(void);
   void draw_quad(undefined4);
   void func_00137A90(float, float);
-  void func_00137AB0(void);
+  void end_vertex_batch(void);
   extern float D_003160A0, D_003160A4;
   extern StageVec g_vertex_x;
   int i;
@@ -423,7 +423,7 @@ void draw_arc_strip(float *from, float *to, float r_from, float r_to, int segmen
       func_00137A90(u1 + D_003160A0, D_003160A4);
     }
   }
-  func_00137AB0();
+  end_vertex_batch();
 }
 
 void func_000C7D20(void)

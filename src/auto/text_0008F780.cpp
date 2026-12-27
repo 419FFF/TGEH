@@ -154,7 +154,7 @@ void draw_marks(void)
   int func_0012F610(...);
   int func_00137A60(...);
   int func_00137A90(float, float);
-  int func_00137AB0(...);
+  int end_vertex_batch(...);
   __declspec(align(16)) float mtx[16];
   float alpha, half_size;
   int colour, i;
@@ -209,7 +209,7 @@ void draw_marks(void)
       Vertex_8FC60(q2.x, q2.y, q2.z);
       func_00137A60(colour); func_00137A90(u0, v1);
     }
-    func_00137AB0();
+    end_vertex_batch();
     func_00138440(1);
   }
 }

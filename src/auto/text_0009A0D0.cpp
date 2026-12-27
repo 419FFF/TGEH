@@ -21,7 +21,7 @@ void func_0009A1E0(void)
   int func_001378E0(...);
   int flush_vertex(...);
   int draw_quad(...);
-  int func_00137AB0(...);
+  int end_vertex_batch(...);
   int func_00120EA0(...);
   int func_00120E20(...);
   int func_00120E00(...);
@@ -63,7 +63,7 @@ void func_0009A1E0(void)
     flush_vertex();
     g_vertex_x = 610.0f; g_vertex_y = 320.0f; g_vertex_z = 0.5f;
     draw_quad(color);
-    func_00137AB0();
+    end_vertex_batch();
     func_000688D0();
     func_00120EA0(1, 1, 1, 0);
     func_00120E20(0x42700000, 0x42480000, 0x44020000, 0x43be0000);

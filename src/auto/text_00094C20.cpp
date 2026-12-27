@@ -53,7 +53,7 @@ void trail_update_and_draw(void)
   void flush_vertex(void);
   void draw_quad(void *);
   void func_00137A90(float, float);
-  void func_00137AB0(void);
+  void end_vertex_batch(void);
   __declspec(align(16)) int node_mtx[2][16];
   __declspec(align(16)) int owner_mtx[16];
   __declspec(align(16)) int view_mtx[16];
@@ -174,6 +174,6 @@ void trail_update_and_draw(void)
       link = &prev->next;
     } while (prev->next != -1);
   }
-  func_00137AB0();
+  end_vertex_batch();
 }
 #pragma optimize("y", on)

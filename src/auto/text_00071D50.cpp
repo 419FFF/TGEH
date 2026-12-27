@@ -168,7 +168,7 @@ void Menu_DrawRects(void)
   extern float g_vertex_y;
   extern float g_vertex_z;
   int draw_quad(...);
-  int func_00137AB0(...);
+  int end_vertex_batch(...);
   unsigned local[29];
   
   local[8] = 0;
@@ -281,7 +281,7 @@ void Menu_DrawRects(void)
   g_vertex_y = 110.0f;
   g_vertex_z = 0.5f;
   draw_quad(&local[4]);
-  func_00137AB0();
+  end_vertex_batch();
   return;
 }
 #pragma optimize("", on)

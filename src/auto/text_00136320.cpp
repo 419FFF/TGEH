@@ -10,7 +10,7 @@ extern void __stdcall __imp__RtlEnterCriticalSection(int *);
 extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(int *);
 int func_001378E0(...);
 int flush_vertex(...);
-int func_00137AB0(...);
+int end_vertex_batch(...);
 int func_0014B050(void);
 int __stdcall func_0014AF40(int);
 int func_0012F310(...);
@@ -47,7 +47,7 @@ void func_00136320(void)
         *(float *)&g_vertex_y = 0.0f;
         *(float *)&g_vertex_z = 0.0f;
     } while (i != 0);
-    func_00137AB0();
+    end_vertex_batch();
 }
 void func_00136360(void) {
  extern int D_003326A8,D_00332240,D_00332334,D_00332714,D_001E832C;

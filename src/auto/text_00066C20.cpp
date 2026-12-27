@@ -30,7 +30,7 @@ void func_00066C20(void)
   void func_00133F30(int *);
   void func_001378E0(int, int);
   void func_00066A50(float *, float *, float *, float *);
-  void func_00137AB0(void);
+  void end_vertex_batch(void);
   void func_00120E70(float, float, float, float);
   void func_00120E20(float, float, float, float);
   void func_00120E00(int);
@@ -102,7 +102,7 @@ void func_00066C20(void)
     rect[2] = rect[0] + 30.0f;
     rect[3] = rect[1] + 40.0f;
     func_00066A50(color, rect, uv0, uv1);
-    func_00137AB0();
+    end_vertex_batch();
   }
   --*(short *)(D_002F7784 + 0x2a);
   fade = mix;
@@ -201,7 +201,7 @@ void func_00066C20(void)
   rect[2] = 600.0f;
   rect[3] = 450.0f;
   func_00066A50(color, rect, uv0, uv1);
-  func_00137AB0();
+  end_vertex_batch();
   int texture = D_002F7798 + (int)&D_00313A74 - (int)&D_00313A74 + (int)&D_002F778C - (int)&D_002F778C;
   --*(short *)(texture + 0x2a);
   func_00120E70(1.0f, 1.0f, 1.0f, color[3]);

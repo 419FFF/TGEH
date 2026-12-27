@@ -254,7 +254,7 @@ void func_0011E4A0(float x0, float y0, float x1, float y1, int *uv0, int *uv1, i
   extern float g_vertex_x, g_vertex_y, g_vertex_z;
   void func_00137A60(int);
   void func_00137A90(int, int);
-  void func_00137AB0(void);
+  void end_vertex_batch(void);
   int handle;
   int flags;
 
@@ -320,7 +320,7 @@ void func_0011E4A0(float x0, float y0, float x1, float y1, int *uv0, int *uv1, i
     func_00137A60(handle);
   if (uv0)
     func_00137A90(uv0[0], uv0[1]);
-  func_00137AB0();
+  end_vertex_batch();
 }
 
 void func_0011E690(int param_1, char *param_2, char param_3)

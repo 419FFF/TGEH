@@ -32,7 +32,7 @@ void _func_000AA9D0(void)
   int func_001378E0(...);
   int flush_vertex(...);
   int draw_quad(...);
-  int func_00137AB0(...);
+  int end_vertex_batch(...);
   int func_0011FED0(...);
   int iVar1, iVar2;
   struct V { float x, y, z; V &operator=(const V &o) { x = o.x; y = o.y; z = o.z; return *this; } };
@@ -96,7 +96,7 @@ void _func_000AA9D0(void)
     flush_vertex(); g_vertex_x = v[0][0]; g_vertex_y = v[0][1]; g_vertex_z = 100000.0f; draw_quad(col);
     flush_vertex(); g_vertex_x = v[2][0]; g_vertex_y = v[2][1]; g_vertex_z = 100000.0f; draw_quad(col);
     flush_vertex(); g_vertex_x = v[3][0]; g_vertex_y = v[3][1]; g_vertex_z = 100000.0f; draw_quad(col);
-    func_00137AB0();
+    end_vertex_batch();
     func_000688D0();
     D_00329330 = 0;
     func_0011FED0(D_00313B60, mat);
@@ -117,7 +117,7 @@ void _func_000AA9D0(void)
     flush_vertex(); g_vertex_x = v[0][0]; g_vertex_y = v[0][1]; g_vertex_z = v[0][2]; draw_quad(col);
     flush_vertex(); g_vertex_x = v[2][0]; g_vertex_y = v[2][1]; g_vertex_z = v[2][2]; draw_quad(col);
     flush_vertex(); g_vertex_x = v[3][0]; g_vertex_y = v[3][1]; g_vertex_z = v[3][2]; draw_quad(col);
-    func_00137AB0();
+    end_vertex_batch();
     func_000688D0();
     if (D_002EEC00 == 4) func_00110330(*(int *)(g_player + 0x2c), 0);
   }
@@ -193,7 +193,7 @@ void stargate_draw_overlay(void)
   int func_001378E0(...);
   int flush_vertex(...);
   int draw_quad(...);
-  int func_00137AB0(...);
+  int end_vertex_batch(...);
   int func_0011FED0(...);
   struct V { float x, y, z; V &operator=(const V &o) { x = o.x; y = o.y; z = o.z; return *this; } };
   struct V4 { float x, y, z, w; };
@@ -251,7 +251,7 @@ void stargate_draw_overlay(void)
     flush_vertex(); g_vertex_x = corners[0].x; g_vertex_y = corners[0].y; g_vertex_z = 100000.0f; draw_quad(color);
     flush_vertex(); g_vertex_x = corners[2].x; g_vertex_y = corners[2].y; g_vertex_z = 100000.0f; draw_quad(color);
     flush_vertex(); g_vertex_x = corners[3].x; g_vertex_y = corners[3].y; g_vertex_z = 100000.0f; draw_quad(color);
-    func_00137AB0();
+    end_vertex_batch();
     func_000688D0();
     D_00329330 = 0;
     func_0011FED0(D_00313B60, world_mat);
@@ -269,7 +269,7 @@ void stargate_draw_overlay(void)
     flush_vertex(); g_vertex_x = corners[0].x; g_vertex_y = corners[0].y; g_vertex_z = corners[0].z; draw_quad(color);
     flush_vertex(); g_vertex_x = corners[2].x; g_vertex_y = corners[2].y; g_vertex_z = corners[2].z; draw_quad(color);
     flush_vertex(); g_vertex_x = corners[3].x; g_vertex_y = corners[3].y; g_vertex_z = corners[3].z; draw_quad(color);
-    func_00137AB0();
+    end_vertex_batch();
     func_000688D0();
     if (D_002EEC00 == 4) func_00110330(*(int *)(D_00307DF8 + 0x2c), 0);
     if (D_00324AFC == D_00313448) {

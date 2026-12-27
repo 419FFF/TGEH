@@ -48,7 +48,7 @@ void func_00137260(float a0, float a1, float a2, float a3, int *a4, int *a5)
     void func_001378E0(int, unsigned int);
     void flush_vertex(void);
     void func_00137A90(int, int);
-    void func_00137AB0(void);
+    void end_vertex_batch(void);
     func_001378E0(8, 1);
     flush_vertex();
     g_vertex_x = a0;
@@ -80,7 +80,7 @@ void func_00137260(float a0, float a1, float a2, float a3, int *a4, int *a5)
     g_vertex_y = a1;
     g_vertex_z = 0.5f;
     func_00137A90(a4[0], a4[1]);
-    func_00137AB0();
+    end_vertex_batch();
 }
 
 extern "C" void __wbinvd(void);

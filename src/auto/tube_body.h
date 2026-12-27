@@ -70,7 +70,7 @@
     void flush_vertex(void);
     void draw_quad(int);
     void func_00137A90(float, float);
-    void func_00137AB0(void);
+    void end_vertex_batch(void);
     extern float g_vertex_x, g_vertex_y, g_vertex_z;
     extern float D_0032247C, D_00322480;
 #if T & 256
@@ -177,4 +177,4 @@
         draw_quad(color);
         func_00137A90(U1 * 0.2f + D_0032247C, D_00322480);
     }
-    func_00137AB0();
+    end_vertex_batch();

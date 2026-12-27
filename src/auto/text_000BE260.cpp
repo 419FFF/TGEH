@@ -30,7 +30,7 @@ extern unsigned int pack_argb(float, float, float, float);
 extern void flush_vertex(void);
 extern void func_00137A60(unsigned int);
 extern void func_00137A90(float, float);
-extern void func_00137AB0(void);
+extern void end_vertex_batch(void);
 extern float func_00131760(void);
 #define COPY_POINT(n) \
     points[i + n].x = D_00314E54->rings[0][i + n].x; \
@@ -123,7 +123,7 @@ void func_000BE260(void) {
                 i++;
             } while (i < D_00314DB8);
         }
-        func_00137AB0();
+        end_vertex_batch();
         texture = D_00314DBC;
         --*(short *)(texture + 0x2a);
     } else {
@@ -192,7 +192,7 @@ void func_000BE260(void) {
                 point++;
             }
         }
-        func_00137AB0();
+        end_vertex_batch();
     }
 }
 

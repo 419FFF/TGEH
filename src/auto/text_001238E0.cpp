@@ -85,7 +85,7 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
   void vec3_cross(float *, const float *, const float *);
   float func_0012EA60(...);
   float func_0012E8C0(const float *, const float *);
-  void func_00137AB0(void);
+  void end_vertex_batch(void);
   void func_0013BF80(void);
   extern int D_0033136C, D_00331188;
   extern char D_00331180;
@@ -191,7 +191,7 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
       }
     }
   }
-  if (!s->unk_0x6D) func_00137AB0();
+  if (!s->unk_0x6D) end_vertex_batch();
   func_0013BF80();
 }
 

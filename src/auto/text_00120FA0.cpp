@@ -213,7 +213,7 @@ void func_001215E0(unsigned int first, char *text)
     void func_00133F30(RenderState215E0 *);
     void func_001378E0(int, int);
     void func_00121140(unsigned char *);
-    void func_00137AB0(void);
+    void end_vertex_batch(void);
     void func_001313C0(float);
     int left, top, right, bottom;
     float width;
@@ -265,7 +265,7 @@ void func_001215E0(unsigned int first, char *text)
             D_0032B6F0 += line_height();
             if (D_0032B6F0 > D_001E7D3C) break;
         }
-        func_00137AB0();
+        end_vertex_batch();
     }
     func_00133F30(&D_00329388);
     func_001378E0(D_001E7D44, 7);
@@ -288,7 +288,7 @@ void func_001215E0(unsigned int first, char *text)
         D_0032B6F0 += line_height();
         if (D_0032B6F0 > D_001E7D3C) break;
     }
-    func_00137AB0();
+    end_vertex_batch();
     func_00137090(left, top, right, bottom);
 }
 

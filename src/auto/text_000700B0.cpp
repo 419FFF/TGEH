@@ -108,8 +108,8 @@ void func_00070200(float *param_1, float *param_2)
 }
 
 void func_00070370(void) {
-    int func_00137AB0(...);
-    func_00137AB0();
+    int end_vertex_batch(...);
+    end_vertex_batch();
 }
 
 void func_00070380(int x, int *p)

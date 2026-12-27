@@ -114,7 +114,7 @@ void func_0007BE40(void)
   int func_0012F5B0(...);
   int func_0012E590(...);
   float func_00131230(float);
-  int func_00137AB0(...);
+  int end_vertex_batch(...);
   __declspec(align(16)) float world[16];
   __declspec(align(16)) float spin_a[16];
   __declspec(align(16)) float spin_b[16];
@@ -183,7 +183,7 @@ void func_0007BE40(void)
       vtx3_7BE40(q3.x, q3.y, q3.z, color, 0x3f800000, 0x3f800000);
     }
   }
-  func_00137AB0();
+  end_vertex_batch();
   func_00138440(1);
 }
 void func_0007C3F0(float scale, unsigned int color, int a, int b) {
