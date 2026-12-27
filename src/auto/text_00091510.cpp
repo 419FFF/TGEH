@@ -527,7 +527,10 @@ void func_00092300(void)
 }
 
 #pragma optimize("", on)
-void _func_00092330(int p)
+/* Per-frame update of a follower object: moves its attached node to the player's
+   bone position, releases the pending object once all of its targets are dead,
+   and starts the follow timer (10 frames) unless the player is in state 0x1b. */
+void _func_00092330(int obj)
 {
     extern int D_00306E4C, g_player, D_00306E38, D_00306E3C, D_00306E48, D_0030809C, D_00306E40;
     int func_00115170(...), func_00110060(...), MatrixMultiplyInPlace(...), func_00110420(...), func_00110480(...), func_0011CFC0(...);
@@ -538,15 +541,15 @@ void _func_00092330(int p)
     func_00115170(*(int *)(g_player + 0x98), D_00306E4C, bone);
     func_00110060(*(int *)(g_player + 0x2c), world);
     MatrixMultiplyInPlace(bone, world);
-    (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 4))[0] = bone[12];
-    (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 4))[1] = bone[13];
-    (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 4))[2] = bone[14];
+    (*(float **)(*(int *)(*(int *)(obj + 0x50) + 0x2c) + 4))[0] = bone[12];
+    (*(float **)(*(int *)(*(int *)(obj + 0x50) + 0x2c) + 4))[1] = bone[13];
+    (*(float **)(*(int *)(*(int *)(obj + 0x50) + 0x2c) + 4))[2] = bone[14];
     if (D_00306E38) {
-        for (i = 0; i < *(unsigned int *)(p + 0x15c); i++) {
-            if ((*(S91B50_Entry **)(p + 0x160))[i].alive != 0.0f)
+        for (i = 0; i < *(unsigned int *)(obj + 0x15c); i++) {
+            if ((*(S91B50_Entry **)(obj + 0x160))[i].alive != 0.0f)
                 break;
         }
-        if (i == *(unsigned int *)(p + 0x15c)) {
+        if (i == *(unsigned int *)(obj + 0x15c)) {
             D_00306E38 = 0;
             func_00110420(*(int *)(D_00306E48 + 0xe0), D_00306E3C);
             func_00110480(D_0030809C, D_00306E3C, 8);
