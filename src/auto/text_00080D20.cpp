@@ -17,7 +17,9 @@ int _func_00131990(...);
 int _func_0011BF40(...);
 int _func_0011BDD0(...);
 
-void func_00080D20(int *p, unsigned q)
+/* Builds an effect object: a 15x10 particle mesh, plus the four parameter
+   sets of the effect at offsets 12, 20, 28 and 36 of the mesh data. */
+void func_00080D20(int *mesh_out, unsigned emitter)
 {
   int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...);
@@ -27,37 +29,37 @@ void func_00080D20(int *p, unsigned q)
   extern unsigned char D_002FBAFD, D_002FBAFC;
   unsigned i;
 
-  *p = mesh_alloc(15, 10, 1, 5, 1);
+  *mesh_out = mesh_alloc(15, 10, 1, 5, 1);
   for (i = 0; i < 180; i += 12) {
     float angle = func_00131760() * D_001D27AC;
-    *(float *)(*(int *)(*p + 4) + i) = Sin(angle) * func_00131760() * D_001D4270;
-    *(unsigned *)(*(int *)(*p + 4) + i + 4) = 0;
-    *(float *)(*(int *)(*p + 4) + i + 8) = Cos(angle) * func_00131760() * D_001D31C8;
+    *(float *)(*(int *)(*mesh_out + 4) + i) = Sin(angle) * func_00131760() * D_001D4270;
+    *(unsigned *)(*(int *)(*mesh_out + 4) + i + 4) = 0;
+    *(float *)(*(int *)(*mesh_out + 4) + i + 8) = Cos(angle) * func_00131760() * D_001D31C8;
   }
   for (i = 0; i < 120; i += 12) {
-    *(float *)(*(int *)(*p + 12) + i) = func_00131760() * D_001D27D4 - D_001D2808;
-    *(unsigned *)(*(int *)(*p + 12) + i + 4) = 0x3f800000;
-    *(unsigned *)(*(int *)(*p + 12) + i + 8) = 0x40800000;
+    *(float *)(*(int *)(*mesh_out + 12) + i) = func_00131760() * D_001D27D4 - D_001D2808;
+    *(unsigned *)(*(int *)(*mesh_out + 12) + i + 4) = 0x3f800000;
+    *(unsigned *)(*(int *)(*mesh_out + 12) + i + 8) = 0x40800000;
   }
-  *(unsigned *)(*(int *)(*p + 20)) = 0;
-  *(unsigned *)(*(int *)(*p + 20) + 4) = 0;
-  *(unsigned *)(*(int *)(*p + 20) + 8) = 0;
-  *(unsigned *)(*(int *)(*p + 20) + 12) = 0;
+  *(unsigned *)(*(int *)(*mesh_out + 20)) = 0;
+  *(unsigned *)(*(int *)(*mesh_out + 20) + 4) = 0;
+  *(unsigned *)(*(int *)(*mesh_out + 20) + 8) = 0;
+  *(unsigned *)(*(int *)(*mesh_out + 20) + 12) = 0;
   for (i = 0; i < 40; i += 8) {
-    *(float *)(*(int *)(*p + 28) + i + 4) = (func_00131760() + float_1_0) * D_001D2A14;
-    *(float *)(*(int *)(*p + 28) + i) = *(float *)(*(int *)(*p + 28) + i + 4);
+    *(float *)(*(int *)(*mesh_out + 28) + i + 4) = (func_00131760() + float_1_0) * D_001D2A14;
+    *(float *)(*(int *)(*mesh_out + 28) + i) = *(float *)(*(int *)(*mesh_out + 28) + i + 4);
   }
-  *(unsigned *)(*(int *)(*p + 36)) = 0;
-  *(unsigned *)(*(int *)(*p + 36) + 4) = 0;
-  *(unsigned *)(*(int *)(*p + 36) + 8) = 0x3f800000;
-  *(unsigned *)(*(int *)(*p + 36) + 12) = 0x3f800000;
-  func_0011CDF0(q);
-  func_0011CE20(q, 0);
-  func_0011CE10(q, 0);
-  func_0011CE30(q, 0x40a00000, 0x420c0000);
-  func_0011CE50(q, 0, 0, 0, 0xbf4ccccd);
-  func_0011CF30(q, 0x42a00000, 0x42a00000);
-  func_0011CFC0(q, 0x42c80000);
+  *(unsigned *)(*(int *)(*mesh_out + 36)) = 0;
+  *(unsigned *)(*(int *)(*mesh_out + 36) + 4) = 0;
+  *(unsigned *)(*(int *)(*mesh_out + 36) + 8) = 0x3f800000;
+  *(unsigned *)(*(int *)(*mesh_out + 36) + 12) = 0x3f800000;
+  func_0011CDF0(emitter);
+  func_0011CE20(emitter, 0);
+  func_0011CE10(emitter, 0);
+  func_0011CE30(emitter, 0x40a00000, 0x420c0000);
+  func_0011CE50(emitter, 0, 0, 0, 0xbf4ccccd);
+  func_0011CF30(emitter, 0x42a00000, 0x42a00000);
+  func_0011CFC0(emitter, 0x42c80000);
   D_002FBAFD = 0;
   D_002FBAFC = 0;
 }
