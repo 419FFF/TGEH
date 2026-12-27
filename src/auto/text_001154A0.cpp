@@ -80,7 +80,10 @@ void func_001156D0(int param_1)
   return;
 }
 
-char func_001156F0(unsigned char *param_1, unsigned char *param_2)
+// Blends up to eight animation clips of a blend list into one pose for an instance's
+// two skeleton slots, then copies the result to the instance. With no clips left in
+// the list it just places the root matrix in both slots.
+char func_001156F0(unsigned char *blend, unsigned char *inst)
 {
   extern float g_time;
   extern int D_00329238;
@@ -93,85 +96,85 @@ char func_001156F0(unsigned char *param_1, unsigned char *param_2)
   int func_001151F0(...);
   int func_0012F250(...);
   int func_0012F2E0(...);
-  __declspec(align(16)) float acc[16];
-  __declspec(align(16)) float tmp[16];
+  __declspec(align(16)) float blended[16];
+  __declspec(align(16)) float pose[16];
   int key[4];
-  __declspec(align(16)) float mat[16];
-  unsigned char *obj = *(unsigned char **)(param_2 + 0x2c);
-  unsigned int cur = param_2[0x23];
+  __declspec(align(16)) float root_mat[16];
+  unsigned char *model = *(unsigned char **)(inst + 0x2c);
+  unsigned int cur_slot = inst[0x23];
   float weight = 1.0f;
-  unsigned int other = (*(unsigned char **)obj)[0x23];
-  int idx = *(int *)(obj + 0x18);
+  unsigned int other_slot = (*(unsigned char **)model)[0x23];
+  int idx = *(int *)(model + 0x18);
 
-  if (*(int **)(param_1 + 4) != (int *)(param_1 + 0x10)) {
+  if (*(int **)(blend + 4) != (int *)(blend + 0x10)) {
     unsigned int count = 0;
     int *node;
-    func_0012F0B0(acc);
-    acc[15] = 1.0f;
-    for (node = *(int **)(param_1 + 4); node != (int *)(param_1 + 0x10); node = (int *)*node) {
+    func_0012F0B0(blended);
+    blended[15] = 1.0f;
+    for (node = *(int **)(blend + 4); node != (int *)(blend + 0x10); node = (int *)*node) {
       if (count >= 8)
         break;
-      int data = node[2];
-      int anim = func_0011BDD0(*(int *)(data + 0x30), 0);
+      int clip = node[2];
+      int anim = func_0011BDD0(*(int *)(clip + 0x30), 0);
       if (anim != 0) {
-        float f;
+        float elapsed;
         float t;
         float s;
-        func_00116490(data, *(unsigned short *)(anim + 2), key);
-        func_0012B140(*(int *)(anim + 4), key, tmp);
-        f = g_time - *(float *)(data + 0x28);
-        if (!(f >= *(float *)(data + 0x2c)) && (int *)*node != (int *)(param_1 + 0x10) && count + 2 < 8)
-          t = f / *(float *)(data + 0x2c);
+        func_00116490(clip, *(unsigned short *)(anim + 2), key);
+        func_0012B140(*(int *)(anim + 4), key, pose);
+        elapsed = g_time - *(float *)(clip + 0x28);
+        if (!(elapsed >= *(float *)(clip + 0x2c)) && (int *)*node != (int *)(blend + 0x10) && count + 2 < 8)
+          t = elapsed / *(float *)(clip + 0x2c);
         else
           t = 1.0f;
         s = weight * t;
         weight = (1.0f - t) * weight;
-        acc[0] += tmp[0] * s;
-        acc[1] += tmp[1] * s;
-        acc[2] += tmp[2] * s;
-        acc[4] += tmp[4] * s;
-        acc[5] += tmp[5] * s;
-        acc[6] += tmp[6] * s;
-        acc[8] += tmp[8] * s;
-        acc[9] += tmp[9] * s;
-        acc[10] += tmp[10] * s;
-        acc[12] += tmp[12] * s;
-        acc[13] += tmp[13] * s;
-        acc[14] += tmp[14] * s;
-        if (node == *(int **)(param_1 + 4)) {
+        blended[0] += pose[0] * s;
+        blended[1] += pose[1] * s;
+        blended[2] += pose[2] * s;
+        blended[4] += pose[4] * s;
+        blended[5] += pose[5] * s;
+        blended[6] += pose[6] * s;
+        blended[8] += pose[8] * s;
+        blended[9] += pose[9] * s;
+        blended[10] += pose[10] * s;
+        blended[12] += pose[12] * s;
+        blended[13] += pose[13] * s;
+        blended[14] += pose[14] * s;
+        if (node == *(int **)(blend + 4)) {
           if (*(char *)(key[0] + *(int *)(anim + 8)) != 0)
-            func_00110330(param_2, 0);
+            func_00110330(inst, 0);
           else
-            func_00110330(param_2, 1);
+            func_00110330(inst, 1);
         }
-        --*(short *)(*(int *)(data + 0x30) + 0x2a);
+        --*(short *)(*(int *)(clip + 0x30) + 0x2a);
         if (weight <= 0.0f)
           break;
         count += 2;
       }
     }
-    func_00115170(*(int *)(param_1 + 0x1c), *(int *)(param_1 + 0x20), mat);
-    func_0012F2E0(acc, mat);
-    func_0012F250(param_2 + (cur + 1) * 0x40, acc, *(unsigned char **)obj + (other + 1) * 0x40);
-    cur = 1 - cur;
-    if (*(int *)(*(unsigned char **)obj + 0xd4) == D_00329238)
-      other = 1 - other;
-    func_0012F250(param_2 + (cur + 1) * 0x40, acc, *(unsigned char **)obj + (other + 1) * 0x40);
-    *(unsigned short *)(obj + 6) &= ~1;
+    func_00115170(*(int *)(blend + 0x1c), *(int *)(blend + 0x20), root_mat);
+    func_0012F2E0(blended, root_mat);
+    func_0012F250(inst + (cur_slot + 1) * 0x40, blended, *(unsigned char **)model + (other_slot + 1) * 0x40);
+    cur_slot = 1 - cur_slot;
+    if (*(int *)(*(unsigned char **)model + 0xd4) == D_00329238)
+      other_slot = 1 - other_slot;
+    func_0012F250(inst + (cur_slot + 1) * 0x40, blended, *(unsigned char **)model + (other_slot + 1) * 0x40);
+    *(unsigned short *)(model + 6) &= ~1;
     return 1;
   }
-  func_001151F0(*(int *)(param_1 + 0x1c), *(int *)(param_1 + 0x20), mat);
-  func_0012F250(param_2 + (cur + 1) * 0x40, obj + idx * 0x40 + 0x20, mat);
-  func_0012F250(param_2 + (2 - cur) * 0x40, obj + (1 - idx) * 0x40 + 0x20, mat);
-  int ofs = other * 0x40;
-  int &r = ofs;
-  unsigned char *m = *(unsigned char **)obj;
-  m += r;
-  func_0012F2E0(param_2 + (cur + 1) * 0x40, m + 0x40);
-  if (*(int *)(*(unsigned char **)obj + 0xd4) == D_00329238)
-    func_0012F2E0(param_2 + (2 - cur) * 0x40, *(unsigned char **)obj + (2 - other) * 0x40);
+  func_001151F0(*(int *)(blend + 0x1c), *(int *)(blend + 0x20), root_mat);
+  func_0012F250(inst + (cur_slot + 1) * 0x40, model + idx * 0x40 + 0x20, root_mat);
+  func_0012F250(inst + (2 - cur_slot) * 0x40, model + (1 - idx) * 0x40 + 0x20, root_mat);
+  int ofs = other_slot * 0x40;
+  int &slot_ofs = ofs;
+  unsigned char *m = *(unsigned char **)model;
+  m += slot_ofs;
+  func_0012F2E0(inst + (cur_slot + 1) * 0x40, m + 0x40);
+  if (*(int *)(*(unsigned char **)model + 0xd4) == D_00329238)
+    func_0012F2E0(inst + (2 - cur_slot) * 0x40, *(unsigned char **)model + (2 - other_slot) * 0x40);
   else
-    func_0012F2E0(param_2 + (2 - cur) * 0x40, *(unsigned char **)obj + (other + 1) * 0x40);
+    func_0012F2E0(inst + (2 - cur_slot) * 0x40, *(unsigned char **)model + (other_slot + 1) * 0x40);
   return 1;
 }
 
