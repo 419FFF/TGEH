@@ -405,13 +405,15 @@ undefined4 func_00096940(int param_1)
   return *(undefined4 *)(**(int **)(param_1 + 0x2c) + 0xe0);
 }
 
-void func_00096950(int *p, int q)
+void func_00096950(int *mesh_ref, int handle)
 {
   int mesh_alloc(...), func_0011CDF0(...), func_0011CE20(...), func_0011CE10(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...), func_0011CF90(...), func_00131310(...);
   float func_00131760(...);
   extern float float_0_0, D_001D27EC, D_001D3418, D_001D27F4, float_1_0, D_001D515C, D_001D3F50, D_001D2C00, D_001D29D8, D_001D31C8, D_001D605C;
   unsigned int i;
-  *p = mesh_alloc(0x23, 10, 5, 5, 1);
+  /* Builds a particle effect: allocates its mesh block, then fills the vertex,
+     index, colour and UV arrays with random values and sets its default state. */
+  *mesh_ref = mesh_alloc(0x23, 10, 5, 5, 1);
   i = 0;
   do
   {
@@ -419,10 +421,10 @@ void func_00096950(int *p, int q)
     do
       f -= func_00131760();
     while (f > float_0_0);
-    *(float *)(*(int *)(*p + 4) + i) = (func_00131760() - D_001D27EC) * D_001D3418;
+    *(float *)(*(int *)(*mesh_ref + 4) + i) = (func_00131760() - D_001D27EC) * D_001D3418;
     i += 12;
-    *(int *)(*(int *)(*p + 4) + i - 8) = 0;
-    *(int *)(*(int *)(*p + 4) + i - 4) = 0;
+    *(int *)(*(int *)(*mesh_ref + 4) + i - 8) = 0;
+    *(int *)(*(int *)(*mesh_ref + 4) + i - 4) = 0;
   }
   while (i < 0x1a4);
   i = 0;
@@ -431,15 +433,15 @@ void func_00096950(int *p, int q)
     int r = func_00131310() % 10;
     if (r > 6)
     {
-      *(int *)(*(int *)(*p + 12) + i) = 0;
-      *(float *)(*(int *)(*p + 12) + i + 4) = func_00131760() * D_001D27F4 + float_1_0;
-      *(float *)(*(int *)(*p + 12) + i + 8) = func_00131760() * D_001D515C + D_001D27EC;
+      *(int *)(*(int *)(*mesh_ref + 12) + i) = 0;
+      *(float *)(*(int *)(*mesh_ref + 12) + i + 4) = func_00131760() * D_001D27F4 + float_1_0;
+      *(float *)(*(int *)(*mesh_ref + 12) + i + 8) = func_00131760() * D_001D515C + D_001D27EC;
     }
     else
     {
-      *(int *)(*(int *)(*p + 12) + i) = 0;
-      *(float *)(*(int *)(*p + 12) + i + 4) = func_00131760() * D_001D27F4 + float_1_0;
-      *(float *)(*(int *)(*p + 12) + i + 8) = D_001D3F50 - func_00131760();
+      *(int *)(*(int *)(*mesh_ref + 12) + i) = 0;
+      *(float *)(*(int *)(*mesh_ref + 12) + i + 4) = func_00131760() * D_001D27F4 + float_1_0;
+      *(float *)(*(int *)(*mesh_ref + 12) + i + 8) = D_001D3F50 - func_00131760();
     }
     i += 12;
   }
@@ -447,33 +449,33 @@ void func_00096950(int *p, int q)
   i = 0;
   do
   {
-    *(float *)(*(int *)(*p + 20) + i) = func_00131760() * D_001D2C00 + D_001D29D8;
-    *(int *)(*(int *)(*p + 20) + i + 4) = *(int *)(*(int *)(*p + 20) + i);
-    *(int *)(*(int *)(*p + 20) + i + 8) = *(int *)(*(int *)(*p + 20) + i);
-    *(int *)(*(int *)(*p + 20) + i + 12) = 0x3f333333;
+    *(float *)(*(int *)(*mesh_ref + 20) + i) = func_00131760() * D_001D2C00 + D_001D29D8;
+    *(int *)(*(int *)(*mesh_ref + 20) + i + 4) = *(int *)(*(int *)(*mesh_ref + 20) + i);
+    *(int *)(*(int *)(*mesh_ref + 20) + i + 8) = *(int *)(*(int *)(*mesh_ref + 20) + i);
+    *(int *)(*(int *)(*mesh_ref + 20) + i + 12) = 0x3f333333;
     i += 16;
   }
   while (i < 0x50);
   i = 0;
   do
   {
-    *(float *)(*(int *)(*p + 28) + 4 + i) = func_00131760() * D_001D31C8 + D_001D605C;
-    *(int *)(*(int *)(*p + 28) + i) = *(int *)(*(int *)(*p + 28) + 4 + i);
+    *(float *)(*(int *)(*mesh_ref + 28) + 4 + i) = func_00131760() * D_001D31C8 + D_001D605C;
+    *(int *)(*(int *)(*mesh_ref + 28) + i) = *(int *)(*(int *)(*mesh_ref + 28) + 4 + i);
     i += 8;
   }
   while (i < 0x28);
-  *(int *)(*(int *)(*p + 36)) = 0;
-  *(int *)(*(int *)(*p + 36) + 4) = 0;
-  *(int *)(*(int *)(*p + 36) + 8) = 0x3f800000;
-  *(int *)(*(int *)(*p + 36) + 12) = 0x3f4ccccd;
-  func_0011CDF0(q);
-  func_0011CE20(q, 0);
-  func_0011CE10(q, 0);
-  func_0011CE30(q, 0x430c0000, 0x43200000);
-  func_0011CE50(q, 0, 0, 0, 0xbeb33333);
-  func_0011CF30(q, 0, 0);
-  func_0011CFC0(q, 0x42340000);
-  func_0011CF90(q, 0, 0, 0xc3340000, 0);
+  *(int *)(*(int *)(*mesh_ref + 36)) = 0;
+  *(int *)(*(int *)(*mesh_ref + 36) + 4) = 0;
+  *(int *)(*(int *)(*mesh_ref + 36) + 8) = 0x3f800000;
+  *(int *)(*(int *)(*mesh_ref + 36) + 12) = 0x3f4ccccd;
+  func_0011CDF0(handle);
+  func_0011CE20(handle, 0);
+  func_0011CE10(handle, 0);
+  func_0011CE30(handle, 0x430c0000, 0x43200000);
+  func_0011CE50(handle, 0, 0, 0, 0xbeb33333);
+  func_0011CF30(handle, 0, 0);
+  func_0011CFC0(handle, 0x42340000);
+  func_0011CF90(handle, 0, 0, 0xc3340000, 0);
 }
 
 void _func_00096B60(void)
