@@ -76,6 +76,10 @@ void func_000D65D0(void)
   __declspec(align(16)) PieceMatrix matrix;
   char name[256];
 
+  /* Level setup: resets the scene state, loads the model and node tables
+     for the stage, places the Edgar pieces and the 20 scene objects, sets
+     the game clock and player, and enables the start-up flags. */
+
   D_0031E500 = 0;
   func_00131370(func_0013B380(D_00313B00));
   func_00136450();
