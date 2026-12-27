@@ -29,7 +29,7 @@ void func_00066C20(void)
   int func_0011BDD0(int, int);
   void func_00133F30(int *);
   void func_001378E0(int, int);
-  void func_00066A50(float *, float *, float *, float *);
+  void draw_quad_uv(float *, float *, float *, float *);
   void end_vertex_batch(void);
   void func_00120E70(float, float, float, float);
   void func_00120E20(float, float, float, float);
@@ -102,7 +102,7 @@ void func_00066C20(void)
     rect[1] = i * 60.0f + 50.0f;
     rect[2] = rect[0] + 30.0f;
     rect[3] = rect[1] + 40.0f;
-    func_00066A50(color, rect, uv0, uv1);
+    draw_quad_uv(color, rect, uv0, uv1);
     end_vertex_batch();
   }
   --*(short *)(D_002F7784 + 0x2a);
@@ -201,7 +201,7 @@ void func_00066C20(void)
   rect[1] = 420.0f;
   rect[2] = 600.0f;
   rect[3] = 450.0f;
-  func_00066A50(color, rect, uv0, uv1);
+  draw_quad_uv(color, rect, uv0, uv1);
   end_vertex_batch();
   int texture = D_002F7798 + (int)&D_00313A74 - (int)&D_00313A74 + (int)&D_002F778C - (int)&D_002F778C;
   --*(short *)(texture + 0x2a);

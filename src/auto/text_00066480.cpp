@@ -211,7 +211,7 @@ void func_000669E0(void)
   heap_free(D_002F779C);
 }
 
-void func_00066A50(float *color, float *rect, int *uv0, int *uv1)
+void draw_quad_uv(float *color, float *rect, int *uv0, int *uv1)
 {
   int pack_argb(int, int, int, int);
   void flush_vertex(void);
