@@ -5,7 +5,14 @@
 
 struct Part { int a[3]; int b[3]; float life; int next; };
 
-struct Buf { int unk0; float *a; float *unk8; float *b; float *unk10; float *c; float *unk18; float *d; float *unk20; float *e; };
+/* Effect object from _func_0011CD40: five (count, data) pairs. */
+struct Buf {
+  int count_a; float *a; /* a: positions, vec3 */
+  int count_b; float *b; /* b: velocities, vec3 */
+  int count_c; float *c; /* c: colour, vec4 */
+  int count_d; float *d; /* d: random pairs */
+  int count_e; float *e; /* e: uv rectangle, vec4 */
+};
 
 void _func_00094380(Buf **out, int obj)
 {
