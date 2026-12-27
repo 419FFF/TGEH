@@ -173,7 +173,7 @@ int func_00033EB0(char *entity, char *state)
     return moveMode;
 }
 
-void _func_00034360(Obj34360 *o, Ctl34360 *c)
+void Actor_UpdateAnim(Obj34360 *o, Ctl34360 *c)
 {
   extern int D_002EEC00, D_00307D00, D_002EEA94;
   extern Input34360 *D_00307D08;

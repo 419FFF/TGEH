@@ -88,7 +88,7 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
   void func_0013E469(...);
   int find_object_by_name(char *);
   void func_0009D280(int);
-  void func_00034360(Entity34E50 *, State34E50 *);
+  void Actor_UpdateAnim(Entity34E50 *, State34E50 *);
   void vec3_add_to(Vec34E50 *, const Vec34E50 *);
   void func_001100A0(int, char **);
   float func_0012E7B0(char *, char *);
@@ -178,7 +178,7 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
       p->f9c = 0.0f;
       break;
     }
-    func_00034360(self, p);
+    Actor_UpdateAnim(self, p);
     memset(&query, 0, sizeof(query));
     query.type = 0x3b;
     if (p->i324 == 1) {

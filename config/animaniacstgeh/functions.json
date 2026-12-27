@@ -562153,6 +562153,7 @@
   "func_00026990": "path_flood_fill",
   "func_0002FD50": "actor_update_ik_targets",
   "func_000328C0": "fall_update_airborne",
+  "func_00034360": "Actor_UpdateAnim",
   "func_0003A710": "Air_Update",
   "func_00042150": "slide_state_update",
   "func_00043AB0": "path_update_follow",
