@@ -181,92 +181,96 @@ float *_func_000655D0(unsigned int w, unsigned int h, float sx, float sy)
   return p;
 }
 
-void func_000658A0(Grid_658A0 *g)
+// (Re)builds a cloth grid's spring list: structural springs along the rows and
+// columns (flag 1), shear springs on the diagonals (flag 2) and bend springs two
+// cells apart (flag 4). Each spring stores its rest length and stiffness terms.
+void func_000658A0(Grid_658A0 *grid)
 {
   int func_00116FB0(...);
   Spring_658A0 *func_00116A90(...);
   float func_00131220(float);
-  unsigned nx, ny, x, y, n, i;
+  unsigned cols, rows, x, y, n, i;
   float dx, dy;
 
-  if (g->springs) {
-    func_00116FB0(g->springs);
+  if (grid->springs) {
+    func_00116FB0(grid->springs);
   }
-  nx = g->nx;
-  g->springs = 0;
-  g->count = 0;
-  ny = g->ny;
-  dx = g->w / (float)(nx - 1);
-  dy = g->h / (float)(ny - 1);
-  if (g->flags & 1) g->count = (ny - 1) * nx + (nx - 1) * ny;
-  if (g->flags & 2) g->count += (ny - 1) * (nx - 1) * 2;
-  if (g->flags & 4) g->count += (nx - 2) * ny + (ny - 2) * nx;
-  if (g->count) {
-    g->springs = func_00116A90(g->count * sizeof(Spring_658A0), 1, 1);
+  cols = grid->nx;
+  grid->springs = 0;
+  grid->count = 0;
+  rows = grid->ny;
+  dx = grid->w / (float)(cols - 1);
+  dy = grid->h / (float)(rows - 1);
+  if (grid->flags & 1) grid->count = (rows - 1) * cols + (cols - 1) * rows;
+  if (grid->flags & 2) grid->count += (rows - 1) * (cols - 1) * 2;
+  if (grid->flags & 4) grid->count += (cols - 2) * rows + (rows - 2) * cols;
+  if (grid->count) {
+    grid->springs = func_00116A90(grid->count * sizeof(Spring_658A0), 1, 1);
     n = 0;
-    for (y = 0; y < ny; y++) {
-      for (x = 0; x < nx; x++) {
-        if (g->flags & 1) {
+    for (y = 0; y < rows; y++) {
+      for (x = 0; x < cols; x++) {
+        if (grid->flags & 1) {
           if (y > 0) {
-            g->springs[n].i0 = y * nx + x;
-            g->springs[n].i1 = (y - 1) * nx + x;
-            g->springs[n].k8 = g->a14;
-            g->springs[n].kc = g->a18;
-            g->springs[n].len = dy;
+            grid->springs[n].i0 = y * cols + x;
+            grid->springs[n].i1 = (y - 1) * cols + x;
+            grid->springs[n].k8 = grid->a14;
+            grid->springs[n].kc = grid->a18;
+            grid->springs[n].len = dy;
             n++;
           }
           if (x > 0) {
-            g->springs[n].i0 = nx * y + x;
-            g->springs[n].i1 = nx * y + x - 1;
-            g->springs[n].k8 = g->a14;
-            g->springs[n].kc = g->a18;
-            g->springs[n].len = dx;
+            grid->springs[n].i0 = cols * y + x;
+            grid->springs[n].i1 = cols * y + x - 1;
+            grid->springs[n].k8 = grid->a14;
+            grid->springs[n].kc = grid->a18;
+            grid->springs[n].len = dx;
             n++;
           }
         }
-        if ((g->flags & 2) && x > 0) {
+        if ((grid->flags & 2) && x > 0) {
           if (y > 0) {
-            g->springs[n].i0 = y * nx + x;
-            g->springs[n].i1 = (y - 1) * nx + x - 1;
-            g->springs[n].k8 = g->a1c;
-            g->springs[n].kc = g->a20;
-            g->springs[n].len = func_00131220(dy * dy + dx * dx);
+            grid->springs[n].i0 = y * cols + x;
+            grid->springs[n].i1 = (y - 1) * cols + x - 1;
+            grid->springs[n].k8 = grid->a1c;
+            grid->springs[n].kc = grid->a20;
+            grid->springs[n].len = func_00131220(dy * dy + dx * dx);
             n++;
           }
-          if (y < ny - 1) {
-            g->springs[n].i0 = y * nx + x;
-            g->springs[n].i1 = (y + 1) * nx + x - 1;
-            g->springs[n].k8 = g->a1c;
-            g->springs[n].kc = g->a20;
-            g->springs[n].len = func_00131220(dy * dy + dx * dx);
+          if (y < rows - 1) {
+            grid->springs[n].i0 = y * cols + x;
+            grid->springs[n].i1 = (y + 1) * cols + x - 1;
+            grid->springs[n].k8 = grid->a1c;
+            grid->springs[n].kc = grid->a20;
+            grid->springs[n].len = func_00131220(dy * dy + dx * dx);
             n++;
           }
         }
-        if (g->flags & 4) {
+        if (grid->flags & 4) {
           if (y > 1) {
-            g->springs[n].i0 = y * nx + x;
-            g->springs[n].i1 = (y - 2) * nx + x;
-            g->springs[n].k8 = g->a24;
-            g->springs[n].kc = g->a28;
-            g->springs[n].len = dy + dy;
+            grid->springs[n].i0 = y * cols + x;
+            grid->springs[n].i1 = (y - 2) * cols + x;
+            grid->springs[n].k8 = grid->a24;
+            grid->springs[n].kc = grid->a28;
+            grid->springs[n].len = dy + dy;
             n++;
           }
           if (x > 1) {
-            g->springs[n].i0 = nx * y + x;
-            g->springs[n].i1 = nx * y + x - 2;
-            g->springs[n].k8 = g->a24;
-            g->springs[n].kc = g->a28;
-            g->springs[n].len = dx + dx;
+            grid->springs[n].i0 = cols * y + x;
+            grid->springs[n].i1 = cols * y + x - 2;
+            grid->springs[n].k8 = grid->a24;
+            grid->springs[n].kc = grid->a28;
+            grid->springs[n].len = dx + dx;
             n++;
           }
         }
       }
     }
-    for (i = 0; i < g->count; i++) {
-      g->springs[i].f1c = g->springs[i].len * g->s3c;
-      g->springs[i].f20 = g->springs[i].len * g->s40;
-      g->springs[i].f14 = g->springs[i].f1c * g->springs[i].f1c;
-      g->springs[i].f18 = g->springs[i].f20 * g->springs[i].f20;
+    /* per-spring derived terms from the rest length and the two stiffness scales */
+    for (i = 0; i < grid->count; i++) {
+      grid->springs[i].f1c = grid->springs[i].len * grid->s3c;
+      grid->springs[i].f20 = grid->springs[i].len * grid->s40;
+      grid->springs[i].f14 = grid->springs[i].f1c * grid->springs[i].f1c;
+      grid->springs[i].f18 = grid->springs[i].f20 * grid->springs[i].f20;
     }
   }
 }
