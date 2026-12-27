@@ -155,6 +155,11 @@ static __declspec(noinline) void func_000E9AE0(int *mover)
   }
 }
 
+// Runs this scene's small state machine (D_00323E84): state 0 waits for the
+// tracked object to become active, then starts two movers; state 1 starts the
+// second mover's move once the first has finished and, when both are done, goes
+// back to 0 and copies the tracked object's position out. State 2 resets at once.
+// Then it updates both movers and draws the view with the given parameters.
 void func_000E9D90(void)
 {
   extern float D_00323E80, D_001E461C, D_00323E90, D_00323EB4, D_00323EC8, D_00323E6C, D_00323E70, D_00323E74;
@@ -169,8 +174,8 @@ void func_000E9D90(void)
   void func_000BC990(int, char *);
   void func_0012F120(float *);
   void func_00011E30(float *, char *, float *);
-  __declspec(align(16)) float world[16];
-  float t;
+  __declspec(align(16)) float view_mtx[16];
+  float progress;
 
   D_00323E80 = D_001E461C + D_00323E80;
   switch (D_00323E84) {
@@ -192,47 +197,47 @@ void func_000E9D90(void)
       D_00323EB0 = 3;
       D_00323EB4 = 0.0f;
     }
-    t = func_000A1EE0(D_00323EC0);
-    if (t >= 18.0f && t < 30.0f)
+    progress = func_000A1EE0(D_00323EC0);
+    if (progress >= 18.0f && progress < 30.0f)
       func_000A1F10(D_00323EC0, 34.0f);
     if (D_00323EB0 == 5 && D_00323E8C == 5 && *(short *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18 + 0x10) > 0) {
-      __declspec(align(16)) float m[16];
+      __declspec(align(16)) float pos_mtx[16];
       D_00323E84 = 0;
       D_00323E8C = 0;
       D_00323EB0 = 0;
       func_000BC990(D_00323E88, &D_001DC6C8);
       func_000BC990(D_00323EAC, &D_001DC6BC);
-      func_00110060(*(int *)(find_object_by_name(&D_001DC6D4) + 0x2c), m);
-      D_00323E6C = m[12];
-      D_00323E70 = m[13];
-      D_00323E74 = m[14];
+      func_00110060(*(int *)(find_object_by_name(&D_001DC6D4) + 0x2c), pos_mtx);
+      D_00323E6C = pos_mtx[12];
+      D_00323E70 = pos_mtx[13];
+      D_00323E74 = pos_mtx[14];
     }
     break;
   case 2: {
-    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float pos_mtx[16];
     D_00323E84 = 0;
     D_00323E8C = 0;
     D_00323EB0 = 0;
     copy_transform(D_00323E88, &D_001DC6C8);
     copy_transform(D_00323EAC, &D_001DC6BC);
-    func_00110060(*(int *)(find_object_by_name(&D_001DC6D4) + 0x2c), m);
-    D_00323E6C = m[12];
-    D_00323E70 = m[13];
-    D_00323E74 = m[14];
+    func_00110060(*(int *)(find_object_by_name(&D_001DC6D4) + 0x2c), pos_mtx);
+    D_00323E6C = pos_mtx[12];
+    D_00323E70 = pos_mtx[13];
+    D_00323E74 = pos_mtx[14];
     break;
   }
   }
   func_000E9AE0(&D_00323E88);
   func_000E9970((Mover *)&D_00323EAC);
-  func_0012F120(world);
-  world[12] = D_00323E6C;
-  world[13] = D_00323E70;
-  world[14] = D_00323E74;
-  float size[3];
-  size[0] = 1600.0f;
-  size[1] = 1.3962635f;
-  size[2] = 2.792527f;
-  func_00011E30(world, &D_002EEE00, size);
+  func_0012F120(view_mtx);
+  view_mtx[12] = D_00323E6C;
+  view_mtx[13] = D_00323E70;
+  view_mtx[14] = D_00323E74;
+  float view_params[3];
+  view_params[0] = 1600.0f;
+  view_params[1] = 1.3962635f;
+  view_params[2] = 2.792527f;
+  func_00011E30(view_mtx, &D_002EEE00, view_params);
 }
 
 void func_000EA0D0(int param_1)
