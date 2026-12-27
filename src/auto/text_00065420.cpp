@@ -34,7 +34,7 @@ struct Grid_658A0 {
 };
 
 /* this file's own state: static, so stores to it never alias pointer reads */
-static int D_002F770C;
+static int keyframe_state;
 static float D_002F7710;
 static float D_002F76FC;
 static int D_002F7714;
@@ -49,14 +49,14 @@ void func_00065420(void)
   void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
   void func_00120750(int, int);
   void func_001206B0(void);
-  extern int D_002F7714, D_002F770C, D_002F7718;
+  extern int D_002F7714, keyframe_state, D_002F7718;
 
-  if ((D_002F7714 != 0) && (D_002F770C != 3)) {
+  if ((D_002F7714 != 0) && (keyframe_state != 3)) {
     float b[2] = {0.0f, 0.0f};
     float a[2] = {1.0f, 1.0f};
     int s[21];
     func_001383B0();
-    if (D_002F770C == 2) {
+    if (keyframe_state == 2) {
       s[17] = 1;
       s[0] = 0;
       s[1] = 0;
@@ -103,16 +103,16 @@ void func_00065550(void)
     void func_00110000(int);
 
     D_002F7714 = 1;
-    D_002F770C = 3;
+    keyframe_state = 3;
     D_002F7710 = 1.0f;
     keyframe_path_update();
-    D_002F770C = 3;
+    keyframe_state = 3;
     D_002F7710 = 1.0f;
     keyframe_path_update();
-    D_002F770C = 3;
+    keyframe_state = 3;
     D_002F7710 = 1.0f;
     keyframe_path_update();
-    D_002F770C = 3;
+    keyframe_state = 3;
     D_002F7710 = 1.0f;
     func_00110000(D_002F7720[11]);
     func_00110000(D_002F7730);

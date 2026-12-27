@@ -31,7 +31,7 @@ void _func_00064DF0(void)
   extern V3_00064DF0 D_001E3B48, D_001E3B54, D_001E3B60;
   extern V3_00064DF0 D_002F7700, D_002F7724, D_002F76F0;
   extern float D_002F76FC;
-  extern int D_002F770C;
+  extern int keyframe_state;
   extern int D_002F7718;
   extern int D_002F7714, D_002F771C;
   extern char D_001D5580;
@@ -43,7 +43,7 @@ void _func_00064DF0(void)
   D_002F7724 = D_001E3B48;
   D_002F76F0 = D_001E3B60;
   D_002F76FC = 0.0f;
-  D_002F770C = 5;
+  keyframe_state = 5;
   D_002F7718 = _func_001229B0(&D_001D5580);
   _func_00063F30(D_002F7718, 0x4019999a, 0x404ccccd);
 }
