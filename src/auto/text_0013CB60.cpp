@@ -393,6 +393,10 @@ static __declspec(noinline) void func_0013D750(int mesh, char *indices)
   }
 }
 
+// Builds the skinning data for a mesh: packs each vertex's bone indices and
+// weights, splits the triangles into bone groups that share a small set of
+// bones (reordering the index buffer group by group), and rewrites the skin's
+// vertices in the packed SkinVertex layout.
 void func_0013D7B0(int param_1, int param_2)
 {
   struct BoneGroup { int faceCount; unsigned int boneCount; unsigned char bones[48]; };
@@ -429,60 +433,60 @@ void func_0013D7B0(int param_1, int param_2)
   char func_00132F90(unsigned char);
   Mesh *mesh = (Mesh *) param_1;
   Skin *skin = (Skin *) param_2;
-  unsigned int triCount, count, group = 0, i;
-  char *indices;
-  unsigned char *weights;
-  unsigned int *order;
-  char *used;
+  unsigned int triCount, placed, groupIndex = 0, i;
+  char *boneIdx;
+  unsigned char *boneWeight;
+  unsigned int *triOrder;
+  char *triUsed;
 
   func_00117100();
   triCount = mesh->indexCount / 3;
-  indices = (char *) func_00116A90(mesh->vertexCount * 4, 1, 0);
-  memset(indices, 0, mesh->vertexCount * 4);
-  weights = (unsigned char *) func_00116A90(mesh->vertexCount * 4, 1, 0);
-  memset(weights, 0, mesh->vertexCount * 4);
-  order = (unsigned int *) func_00116A90(triCount * 4, 1, 0);
-  memset(order, 0, triCount * 4);
-  used = (char *) func_00116A90(triCount, 1, 0);
-  memset(used, 0, triCount);
-  func_0013D1A0(indices, weights, (float *) skin->weights, skin->boneCount, skin->vertexCount);
+  boneIdx = (char *) func_00116A90(mesh->vertexCount * 4, 1, 0);
+  memset(boneIdx, 0, mesh->vertexCount * 4);
+  boneWeight = (unsigned char *) func_00116A90(mesh->vertexCount * 4, 1, 0);
+  memset(boneWeight, 0, mesh->vertexCount * 4);
+  triOrder = (unsigned int *) func_00116A90(triCount * 4, 1, 0);
+  memset(triOrder, 0, triCount * 4);
+  triUsed = (char *) func_00116A90(triCount, 1, 0);
+  memset(triUsed, 0, triCount);
+  func_0013D1A0(boneIdx, boneWeight, (float *) skin->weights, skin->boneCount, skin->vertexCount);
 
-  count = 0;
-  while (count < triCount)
+  placed = 0;
+  while (placed < triCount)
   {
-    char set[0x42];
+    char groupBones[0x42];
     mesh->groups = (BoneGroup *) heap_realloc(mesh->groups, (mesh->groupCount + 1) * sizeof(BoneGroup), 1, 1);
-    memset(&mesh->groups[group], 0, sizeof(BoneGroup));
-    memset(set, 0, sizeof(set));
+    memset(&mesh->groups[groupIndex], 0, sizeof(BoneGroup));
+    memset(groupBones, 0, sizeof(groupBones));
     for (i = 0; i < triCount; i++)
     {
-      if (!used[i] && FITS(indices, i, set, skin->tris, 0x30))
+      if (!triUsed[i] && FITS(boneIdx, i, groupBones, skin->tris, 0x30))
       {
-        order[count++] = i;
+        triOrder[placed++] = i;
         mesh->groups[mesh->groupCount].faceCount++;
-        used[i] = 1;
+        triUsed[i] = 1;
       }
     }
-    for (unsigned int bone = 0; bone < sizeof(set); bone++)
+    for (unsigned int bone = 0; bone < sizeof(groupBones); bone++)
     {
-      if (set[bone])
+      if (groupBones[bone])
       {
         mesh->groups[mesh->groupCount].bones[mesh->groups[mesh->groupCount].boneCount] = (unsigned char) bone;
         mesh->groups[mesh->groupCount].boneCount++;
       }
     }
     mesh->groupCount++;
-    group++;
+    groupIndex++;
   }
-  REORDER(skin->tris, order, triCount);
+  REORDER(skin->tris, triOrder, triCount);
   switch (mesh->groupCount)
   {
     case 0:
     case 1:
-      func_0013D750((int) mesh, indices);
+      func_0013D750((int) mesh, boneIdx);
       break;
     case 2:
-      func_0013D590((int) mesh, (unsigned char *) indices);
+      func_0013D590((int) mesh, (unsigned char *) boneIdx);
       break;
   }
   heap_free(skin->weights);
@@ -492,19 +496,19 @@ void func_0013D7B0(int param_1, int param_2)
   skin->weights = vertices;
   for (i = 0; i < skin->vertexCount; i++)
   {
-    unsigned char weight = weights[i * 4];
+    unsigned char weight = boneWeight[i * 4];
     vertices[i].weight = weight;
     vertices[i].rest = 255 - weight;
     vertices[i].unk0 = 0;
     vertices[i].unk3 = 0;
-    vertices[i].bones[0] = func_00132F90(indices[i * 4]);
-    vertices[i].bones[1] = func_00132F90(indices[i * 4 + 1]);
-    vertices[i].bones[2] = func_00132F90(indices[i * 4 + 2]);
-    vertices[i].bones[3] = func_00132F90(indices[i * 4 + 3]);
+    vertices[i].bones[0] = func_00132F90(boneIdx[i * 4]);
+    vertices[i].bones[1] = func_00132F90(boneIdx[i * 4 + 1]);
+    vertices[i].bones[2] = func_00132F90(boneIdx[i * 4 + 2]);
+    vertices[i].bones[3] = func_00132F90(boneIdx[i * 4 + 3]);
   }
-  heap_free(used);
-  heap_free(order);
-  heap_free(weights);
-  heap_free(indices);
+  heap_free(triUsed);
+  heap_free(triOrder);
+  heap_free(boneWeight);
+  heap_free(boneIdx);
 }
 
