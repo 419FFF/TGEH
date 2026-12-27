@@ -374,6 +374,8 @@ int func_000B06B0()
     return D_00313AE8;
 }
 
+// Game startup: copies the setup block into the global config, then initialises the
+// subsystems (UI, camera, HUD, sound) in order and sets their default values.
 void func_000B0730(int config)
 {
   int func_0011FD80(...); int func_000688D0(...); int func_001103D0(...); int func_00116150(...);
