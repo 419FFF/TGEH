@@ -247,111 +247,115 @@ void func_00022D70(int a, int *p)
     }
 }
 #pragma optimize("", on)
-void func_00023720(int a, int *p)
+/* One frame of an enemy's AI. ai[0] is the main state: 13 sets the enemy up (properties, spawn point,
+   timers) and falls into 14, which runs the enemy; the state ends at 15 when it is done. ai[39] is the
+   attack sub-state: 107 takes an object from the spawner and attaches it to the hand bone, 108 holds it
+   there while the animation plays, then releases it when the timer runs out. */
+void func_00023720(int ent, int *ai)
 {
-    int *v;
-    int s;
-    __declspec(align(16)) float m1[16];
+    int *pt;
+    int idx;
+    __declspec(align(16)) float hand_mtx[16];
 
-    switch (*p) {
+    switch (*ai) {
     case 13:
-        *p = 14;
-        p[19] = object_get_property(a, &_D_001D2ACC, 1);
-        p[13] = object_get_property(a, &_D_001D2950, 1);
-        p[15] = object_get_property(a, &_D_001D3518, 0);
-        p[20] = object_get_property(a, &_D_001D3314, 1);
-        p[5] = 0;
-        p[4] = 0;
-        p[3] = 0;
-        *((char *)p + 0x99) = 1;
-        p[1] = 10;
-        *(int *)p[0xac] = 0x40000000;
-        v = (int *)_func_0009CC90(a, &_D_001D2C3C) + 21;
-        p[28] = v[0];
-        p[29] = v[1];
-        p[30] = v[2];
-        v = (int *)object_get_property(a, &_D_001D2940, 0);
-        if (v) {
-            p[28] = v[0];
-            p[29] = v[1];
-            p[30] = v[2];
+        *ai = 14;
+        ai[19] = object_get_property(ent, &_D_001D2ACC, 1);
+        ai[13] = object_get_property(ent, &_D_001D2950, 1);
+        ai[15] = object_get_property(ent, &_D_001D3518, 0);
+        ai[20] = object_get_property(ent, &_D_001D3314, 1);
+        ai[5] = 0;
+        ai[4] = 0;
+        ai[3] = 0;
+        *((char *)ai + 0x99) = 1;
+        ai[1] = 10;
+        *(int *)ai[0xac] = 0x40000000;
+        pt = (int *)_func_0009CC90(ent, &_D_001D2C3C) + 21;
+        ai[28] = pt[0];
+        ai[29] = pt[1];
+        ai[30] = pt[2];
+        pt = (int *)object_get_property(ent, &_D_001D2940, 0);
+        if (pt) {
+            ai[28] = pt[0];
+            ai[29] = pt[1];
+            ai[30] = pt[2];
         }
-        _func_00056D50(a, &p[1]);
-        *((char *)p + 0x2f4) = 0;
-        *(char *)(a + 0x175) = 0;
-        *(char *)(a + 0x174) = 0;
-        _func_00099EB0(a + 0x170);
-        p[0xbb] = 0x40a00000;
+        _func_00056D50(ent, &ai[1]);
+        *((char *)ai + 0x2f4) = 0;
+        *(char *)(ent + 0x175) = 0;
+        *(char *)(ent + 0x174) = 0;
+        _func_00099EB0(ent + 0x170);
+        ai[0xbb] = 0x40a00000;
     case 14:
         break;
     default:
         return;
     }
-    if (*(char *)(a + 0x174))
-        *((char *)p + 0x2f4) = 1;
-    if (*(float *)&p[0xbb] > float_0_0) {
+    if (*(char *)(ent + 0x174))
+        *((char *)ai + 0x2f4) = 1;
+    if (*(float *)&ai[0xbb] > float_0_0) {
         EnemyVec saved;
-        *(float *)&p[0xbb] -= _D_001E461C;
-        saved.x = *(float *)&p[28];
-        saved.y = *(float *)&p[29];
-        *(float *)&p[29] = *(float *)&p[28] = 1000.0f;
-        _func_00056C00(a, &p[1]);
-        *(float *)&p[28] = saved.x;
-        *(float *)&p[29] = saved.y;
+        *(float *)&ai[0xbb] -= _D_001E461C;
+        saved.x = *(float *)&ai[28];
+        saved.y = *(float *)&ai[29];
+        *(float *)&ai[29] = *(float *)&ai[28] = 1000.0f;
+        _func_00056C00(ent, &ai[1]);
+        *(float *)&ai[28] = saved.x;
+        *(float *)&ai[29] = saved.y;
     } else {
-        _func_00056C00(a, &p[1]);
+        _func_00056C00(ent, &ai[1]);
     }
-    switch (p[39]) {
+    switch (ai[39]) {
     case 108:
-        if (p[0xaf]) {
-            __declspec(align(16)) float m2[16];
-            float times[3];
-            times[0] = _func_000A1EE0(p[0xad]);
-            times[2] = *(float *)object_get_property(a, &_D_001D34FC, 1);
-            times[1] = *(float *)object_get_property(a, &_D_001D34E0, 1);
-            s = _func_00115100(*(int *)(a + 0x98), &_D_001D3448);
-            _func_00115170(*(int *)(a + 0x98), s, m1);
-            _func_00110060(*(int *)(a + 0x2c), m2);
-            _func_0012F2E0(m1, m2);
-            _func_00130590(m1);
-            _func_001105E0(*(int *)(p[0xaf] + 0x2c), m1, 0);
-            if (times[0] >= times[1] && (*(unsigned char *)(*(int *)(p[0xaf] + 0x2c) + 0x20) & 1)) {
-                _func_00110330(*(int *)(p[0xaf] + 0x2c), 1);
-                _func_00110000(*(int *)(p[0xaf] + 0x2c));
-                _func_000F8FA0(p[0xaf]);
+        if (ai[0xaf]) {
+            __declspec(align(16)) float ent_mtx[16];
+            float anim_t[3];
+            anim_t[0] = _func_000A1EE0(ai[0xad]);
+            anim_t[2] = *(float *)object_get_property(ent, &_D_001D34FC, 1);
+            anim_t[1] = *(float *)object_get_property(ent, &_D_001D34E0, 1);
+            idx = _func_00115100(*(int *)(ent + 0x98), &_D_001D3448);
+            _func_00115170(*(int *)(ent + 0x98), idx, hand_mtx);
+            _func_00110060(*(int *)(ent + 0x2c), ent_mtx);
+            _func_0012F2E0(hand_mtx, ent_mtx);
+            _func_00130590(hand_mtx);
+            _func_001105E0(*(int *)(ai[0xaf] + 0x2c), hand_mtx, 0);
+            if (anim_t[0] >= anim_t[1] && (*(unsigned char *)(*(int *)(ai[0xaf] + 0x2c) + 0x20) & 1)) {
+                _func_00110330(*(int *)(ai[0xaf] + 0x2c), 1);
+                _func_00110000(*(int *)(ai[0xaf] + 0x2c));
+                _func_000F8FA0(ai[0xaf]);
             }
-            if (times[0] >= times[2]) {
-                _func_00014DB0(p[0xaf]);
-                p[0xaf] = 0;
-                p[0x5a] = p[0xb4];
+            if (anim_t[0] >= anim_t[2]) {
+                _func_00014DB0(ai[0xaf]);
+                ai[0xaf] = 0;
+                ai[0x5a] = ai[0xb4];
             }
-        } else if (!_func_000A1F50(p[0xad])) {
-            v = (int *)p[21];
-            p[39] = 102;
-            anim_play(a + 0x64, 2, v[0], v[1], v[2], 0x3e4ccccd);
+        } else if (!_func_000A1F50(ai[0xad])) {
+            pt = (int *)ai[21];
+            ai[39] = 102;
+            anim_play(ent + 0x64, 2, pt[0], pt[1], pt[2], 0x3e4ccccd);
         }
         break;
     case 107:
-        if (!p[0xaf]) {
-            p[0xaf] = _func_00022BD0();
-            if (!p[0xaf]) {
-                p[39] = 102;
-                p[0x5a] = p[0xb4];
+        if (!ai[0xaf]) {
+            ai[0xaf] = _func_00022BD0();
+            if (!ai[0xaf]) {
+                ai[39] = 102;
+                ai[0x5a] = ai[0xb4];
                 break;
             }
-            s = *(int *)(p[0xaf] + 0x110);
-            *(char *)(s + 0x5c) = *((char *)p + 0x2f5);
-            *(int *)(s + 0x48) = 0x3fa00000;
+            idx = *(int *)(ai[0xaf] + 0x110);
+            *(char *)(idx + 0x5c) = *((char *)ai + 0x2f5);
+            *(int *)(idx + 0x48) = 0x3fa00000;
         }
-        _func_000A1D10(p[0xad], 1, 0, &_D_0000FFFF, 0x41700000, 0x3e4ccccd);
-        _func_00110420(*(int *)(p[0xaf] + 0x2c), _D_0030809C);
-        s = _func_000F8F40(*(int *)(a + 0x2c));
-        _func_00110480(*(int *)(s + 0xe0), *(int *)(p[0xaf] + 0x2c), 8);
-        p[39] = 108;
+        _func_000A1D10(ai[0xad], 1, 0, &_D_0000FFFF, 0x41700000, 0x3e4ccccd);
+        _func_00110420(*(int *)(ai[0xaf] + 0x2c), _D_0030809C);
+        idx = _func_000F8F40(*(int *)(ent + 0x2c));
+        _func_00110480(*(int *)(idx + 0xe0), *(int *)(ai[0xaf] + 0x2c), 8);
+        ai[39] = 108;
         break;
     }
-    if (*((char *)p + 0x2f4) && *(float *)p[0xac] <= _D_001D27B0)
-        *p = 15;
+    if (*((char *)ai + 0x2f4) && *(float *)ai[0xac] <= _D_001D27B0)
+        *ai = 15;
 }
 #pragma optimize("", on)
 
