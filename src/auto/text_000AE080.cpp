@@ -150,7 +150,7 @@ void parse_script_line(int param_1, char **param_2)
 {
   int strnicmp_ci(...);
   int stricmp_ci(...);
-  extern char D_001D87D4[];
+  extern char str_comment[];
   extern char D_001D87D0[];
   extern char D_001D87CC[];
   extern char D_001D87C0[];
@@ -178,7 +178,7 @@ void parse_script_line(int param_1, char **param_2)
 
   p = *param_2;
   while (*p == ' ' || *p == '\t') p++;
-  if (strnicmp_ci(p, D_001D87D4, 2) == 0) return;
+  if (strnicmp_ci(p, str_comment, 2) == 0) return;
   len = strlen(p);
   if (len == 0) return;
   for (i = 0; i < 16; i++) tab[i][0] = 0;
