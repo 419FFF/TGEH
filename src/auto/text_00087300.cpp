@@ -240,7 +240,10 @@ void sparkle_effect_update(const float *origin, const float *target)
     }
 }
 
-void func_00087AF0(int *param_1, undefined4 param_2)
+// Builds the particle sprite mesh at *mesh_out: 10 points with random positions
+// and velocities in a 12-byte stride, 16 colour and size entries, and the
+// fixed colour/size render states, then sets the emitter's parameters on ctx.
+void func_00087AF0(int *mesh_out, undefined4 ctx)
 {
   int mesh_alloc(...);
   float func_0012EA60(...);
@@ -255,40 +258,40 @@ void func_00087AF0(int *param_1, undefined4 param_2)
   extern float float_1_0, D_001D2B64, D_001D2A2C, D_001D29F4;
   unsigned int i;
 
-  *param_1 = mesh_alloc(10, 0x10, 1, 1, 1);
+  *mesh_out = mesh_alloc(10, 0x10, 1, 1, 1);
   for (i = 0; i < 120; i += 12) {
-    *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * 2 - float_1_0;
-    *(int *)(*(int *)(*param_1 + 4) + i + 4) = 0;
-    *(float *)(*(int *)(*param_1 + 4) + i + 8) = func_00131760() * 2 - float_1_0;
-    func_0012EA60((void *)(*(int *)(*param_1 + 4) + i));
-    *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + i) * D_001D2B64;
-    *(float *)(*(int *)(*param_1 + 4) + i + 8) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + i + 8) * D_001D2B64;
+    *(float *)(*(int *)(*mesh_out + 4) + i) = func_00131760() * 2 - float_1_0;
+    *(int *)(*(int *)(*mesh_out + 4) + i + 4) = 0;
+    *(float *)(*(int *)(*mesh_out + 4) + i + 8) = func_00131760() * 2 - float_1_0;
+    func_0012EA60((void *)(*(int *)(*mesh_out + 4) + i));
+    *(float *)(*(int *)(*mesh_out + 4) + i) = func_00131760() * *(float *)(*(int *)(*mesh_out + 4) + i) * D_001D2B64;
+    *(float *)(*(int *)(*mesh_out + 4) + i + 8) = func_00131760() * *(float *)(*(int *)(*mesh_out + 4) + i + 8) * D_001D2B64;
   }
   i = 0;
   do {
-    *(float *)(*(int *)(*param_1 + 12) + i) = func_00131760() * D_001D2A2C - D_001D29F4;
-    *(float *)(*(int *)(*param_1 + 12) + i + 4) = func_00131760() * D_001D2A2C - D_001D29F4;
+    *(float *)(*(int *)(*mesh_out + 12) + i) = func_00131760() * D_001D2A2C - D_001D29F4;
+    *(float *)(*(int *)(*mesh_out + 12) + i + 4) = func_00131760() * D_001D2A2C - D_001D29F4;
     float f = func_00131760() * D_001D2A2C - D_001D29F4;
     i += 12;
-    *(float *)(*(int *)(*param_1 + 12) + i - 4) = f;
+    *(float *)(*(int *)(*mesh_out + 12) + i - 4) = f;
   } while (i < 192);
-  **(undefined4 **)(*param_1 + 0x14) = 0x3f800000;
-  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 4) = 0x3f63d70a;
-  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f63d70a;
-  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3f7d70a4;
-  **(undefined4 **)(*param_1 + 0x1c) = 0x40000000;
-  *(undefined4 *)(*(int *)(*param_1 + 0x1c) + 4) = 0x40000000;
-  **(undefined4 **)(*param_1 + 0x24) = 0;
-  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 4) = 0;
-  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
-  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(param_2);
-  func_0011CE10(param_2, 0);
-  func_0011CE20(param_2, 0);
-  func_0011CE30(param_2, 0x42a00000, 0x42a00000);
-  func_0011CE50(param_2, 0, 0xbdcccccd, 0xbdcccccd, 0xbf666666);
-  func_0011CF30(param_2, 0x3fc00000, 0x3fc00000);
-  func_0011CFC0(param_2, 0x41200000);
+  **(undefined4 **)(*mesh_out + 0x14) = 0x3f800000;
+  *(undefined4 *)(*(int *)(*mesh_out + 0x14) + 4) = 0x3f63d70a;
+  *(undefined4 *)(*(int *)(*mesh_out + 0x14) + 8) = 0x3f63d70a;
+  *(undefined4 *)(*(int *)(*mesh_out + 0x14) + 0xc) = 0x3f7d70a4;
+  **(undefined4 **)(*mesh_out + 0x1c) = 0x40000000;
+  *(undefined4 *)(*(int *)(*mesh_out + 0x1c) + 4) = 0x40000000;
+  **(undefined4 **)(*mesh_out + 0x24) = 0;
+  *(undefined4 *)(*(int *)(*mesh_out + 0x24) + 4) = 0;
+  *(undefined4 *)(*(int *)(*mesh_out + 0x24) + 8) = 0x3f800000;
+  *(undefined4 *)(*(int *)(*mesh_out + 0x24) + 0xc) = 0x3f800000;
+  func_0011CDF0(ctx);
+  func_0011CE10(ctx, 0);
+  func_0011CE20(ctx, 0);
+  func_0011CE30(ctx, 0x42a00000, 0x42a00000);
+  func_0011CE50(ctx, 0, 0xbdcccccd, 0xbdcccccd, 0xbf666666);
+  func_0011CF30(ctx, 0x3fc00000, 0x3fc00000);
+  func_0011CFC0(ctx, 0x41200000);
 }
 
 void func_00087CC0(int param_1, int param_2)
