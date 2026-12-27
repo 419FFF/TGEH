@@ -86,7 +86,7 @@ void func_000AC230(void)
     extern int D_00308158, D_003138FC, D_003138C8, D_003138CC, D_003138E8, D_00313900, D_00313904, D_00313908;
     extern int D_00313800, D_003138B4, D_00313818, D_00313880;
     extern float D_003138AC, D_003138B0;
-    extern int *D_00313804[4], *D_003138B8[4], *D_003138D0[4];
+    extern int *door_objects[4], *D_003138B8[4], *D_003138D0[4];
     extern float door_open_progress[4];
     extern char D_003138E4[4];
     extern char D_001D85B0[], D_001D85A8[], D_001D8018[], D_001D7AB8[], D_001D8594[], D_001D7AAC[], D_001D8588[], D_001D857C[];
@@ -129,10 +129,10 @@ void func_000AC230(void)
         if (func_0009F820() & 8)
             func_0009D3E0(func_0009C590(D_001D8594));
     }
-    D_00313804[0] = func_000F9280(D_001D8588);
-    D_00313804[1] = func_000F9280(D_001D857C);
-    D_00313804[2] = func_000F9280(D_001D8570);
-    D_00313804[3] = func_000F9280(D_001D8564);
+    door_objects[0] = func_000F9280(D_001D8588);
+    door_objects[1] = func_000F9280(D_001D857C);
+    door_objects[2] = func_000F9280(D_001D8570);
+    door_objects[3] = func_000F9280(D_001D8564);
     door_open_progress[0] = 0.0f;
     door_open_progress[1] = 0.0f;
     door_open_progress[2] = 0.0f;
@@ -241,7 +241,7 @@ void func_000AC9B0(void) {
 void func_000AC9C0()
 {
     extern float door_open_progress[4], door_check_timer, D_001E461C, g_game_time, door_settle_time, D_00307DF4;
-    extern DoorObject *D_00313804[4];
+    extern DoorObject *door_objects[4];
     extern int *D_003138B8[4], *D_003138D0[4];
     extern char D_003138E4[4];
     extern DoorActor *D_00313884[], *D_00307DF8;
@@ -281,13 +281,13 @@ void func_000AC9C0()
                 D_003138E4[i] = 1;
             }
             func_0012F120(&mtx);
-            func_0012E650(mtx.m[3], D_00313804[i]->node->pos);
+            func_0012E650(mtx.m[3], door_objects[i]->node->pos);
             func_0012F120(&rot);
             func_0012FE20(&rot, 0, 0, door_open_progress[i] * 1.5707964f);
             func_0012F2E0(&mtx, &rot);
-            func_0012E590(mtx.m[3], D_00313804[i]->node->pos);
-            func_001105E0(D_00313804[i]->node, &mtx, 0);
-            func_0012F730(D_00313804[i]->extent, D_00313804[i]->node, &mtx);
+            func_0012E590(mtx.m[3], door_objects[i]->node->pos);
+            func_001105E0(door_objects[i]->node, &mtx, 0);
+            func_0012F730(door_objects[i]->extent, door_objects[i]->node, &mtx);
 
             if (door_check_timer > 0.25f) {
                 DoorList list;
@@ -295,7 +295,7 @@ void func_000AC9C0()
                 DoorVec4 extent;
 
                 func_00011CB0(&box, &mtx);
-                DoorObject *obj = D_00313804[i];
+                DoorObject *obj = door_objects[i];
                 copy_vec(&extent.x, obj->extent);
                 copy_vec(box.m[3], &extent.x);
                 func_000696A0(box.m[3], max_extent(obj->extent), &list, 0);
@@ -319,9 +319,9 @@ void func_000AC9C0()
                             copy_vec(world.m[3], &pos.x);
                             func_0012F310(&inv, &world);
                             func_0012F250(&rel, &box, &inv);
-                            size[0] = D_00313804[j]->node->halfX * 0.55f;
-                            size[2] = D_00313804[j]->node->halfZ * 0.55f;
-                            size[1] = D_00313804[j]->node->halfY;
+                            size[0] = door_objects[j]->node->halfX * 0.55f;
+                            size[2] = door_objects[j]->node->halfZ * 0.55f;
+                            size[1] = door_objects[j]->node->halfY;
                             if (obb_overlap_test(actor->bounds, &rel, size)) {
                                 init_hit(&actor->hit);
                                 copy_vec(&impact.x, actor->pos);
@@ -341,7 +341,7 @@ void func_000AC9C0()
 
 void func_000ACE50(float *pos) {
     extern float door_open_progress[4];
-    extern unsigned int *D_00313804[4];
+    extern unsigned int *door_objects[4];
     extern int D_00313904, D_00307DF8;
     extern float D_003138E0;
     extern float door_check_timer, D_001D85C0;
@@ -350,10 +350,10 @@ void func_000ACE50(float *pos) {
     float v[4];
     for (unsigned int i = 0; i < 4; i++) {
         if (door_open_progress[i] == 0.0f) {
-            v[0] = ((float *)D_00313804[i])[2];
-            v[1] = ((float *)D_00313804[i])[3];
-            v[2] = ((float *)D_00313804[i])[4];
-            v[1] -= *(float *)(*(char **)D_00313804[i] + 0x14);
+            v[0] = ((float *)door_objects[i])[2];
+            v[1] = ((float *)door_objects[i])[3];
+            v[2] = ((float *)door_objects[i])[4];
+            v[1] -= *(float *)(*(char **)door_objects[i] + 0x14);
             if (func_0012E870(pos, v) < D_001D85C0) {
                 int sound = D_00313904;
                 if (sound) {
@@ -361,7 +361,7 @@ void func_000ACE50(float *pos) {
                     D_003138E0 = 0;
                     door_check_timer = 0.0f;
                 }
-                *(unsigned short *)(*(unsigned char **)D_00313804[i] + 0xd0) |= 4;
+                *(unsigned short *)(*(unsigned char **)door_objects[i] + 0xd0) |= 4;
                 door_open_progress[i] = 0.001f;
             }
         }

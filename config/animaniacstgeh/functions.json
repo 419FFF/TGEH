@@ -562123,6 +562123,7 @@
   "D_00307DB0": "door_settle_time",
   "D_00307DB4": "g_game_time",
   "D_00307DF8": "g_player",
+  "D_00313804": "door_objects",
   "D_00313814": "door_check_timer",
   "D_003138EC": "door_open_progress",
   "D_00313918": "g_exitPromptKind",
