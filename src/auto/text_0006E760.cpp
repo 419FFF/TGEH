@@ -309,49 +309,54 @@ void func_0006EF70(char phase, float *start, float *end, int color, int *u, int 
   func_00137A90(u[1], v[0]);
 }
 
-void func_0006F1F0(int param_1, float *param_2, float *param_3, int param_4, int *param_5, int *param_6)
+/*
+ * Draws a quad around the rectangle from corner a to corner b, grown outwards (D_002FA028 widens it in x,
+ * and y gets a little more), as two triangles through the immediate vertex path. Each corner takes its
+ * texture coordinate from the pair of indices in u and v; state is set once for the whole quad.
+ */
+void func_0006F1F0(int unused, float *a, float *b, int state, int *u, int *v)
 {
   extern float D_002FA028;
   extern float g_vertex_x, g_vertex_y, g_vertex_z;
   int flush_vertex(...);
   int func_00137A60(...);
   int func_00137A90(...);
-  float p[4][2];
+  float corners[4][2];
   float cx, cy;
-  float dx = (param_3[0] - param_2[0]) * 0.5f;
-  float dy = (param_3[1] - param_2[1]) * 0.5f;
-  cx = dx + param_2[0];
-  cy = dy + param_2[1];
+  float dx = (b[0] - a[0]) * 0.5f;
+  float dy = (b[1] - a[1]) * 0.5f;
+  cx = dx + a[0];
+  cy = dy + a[1];
   dx *= D_002FA028 * 0.5f + 1.0f;
   dy *= D_002FA028 * 0.5f + 1.3f;
-  p[0][0] = cx - dx; p[0][1] = cy - dy;
-  p[1][0] = cx - dx; p[1][1] = cy + dy;
-  p[2][0] = cx + dx; p[2][1] = cy + dy;
-  p[3][0] = cx + dx; p[3][1] = cy - dy;
+  corners[0][0] = cx - dx; corners[0][1] = cy - dy;
+  corners[1][0] = cx - dx; corners[1][1] = cy + dy;
+  corners[2][0] = cx + dx; corners[2][1] = cy + dy;
+  corners[3][0] = cx + dx; corners[3][1] = cy - dy;
   flush_vertex();
-  g_vertex_x = p[0][0]; g_vertex_y = p[0][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[0], param_6[0]);
+  g_vertex_x = corners[0][0]; g_vertex_y = corners[0][1]; g_vertex_z = 0.0f;
+  func_00137A60(state);
+  func_00137A90(u[0], v[0]);
   flush_vertex();
-  g_vertex_x = p[1][0]; g_vertex_y = p[1][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[0], param_6[1]);
+  g_vertex_x = corners[1][0]; g_vertex_y = corners[1][1]; g_vertex_z = 0.0f;
+  func_00137A60(state);
+  func_00137A90(u[0], v[1]);
   flush_vertex();
-  g_vertex_x = p[2][0]; g_vertex_y = p[2][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[1], param_6[1]);
+  g_vertex_x = corners[2][0]; g_vertex_y = corners[2][1]; g_vertex_z = 0.0f;
+  func_00137A60(state);
+  func_00137A90(u[1], v[1]);
   flush_vertex();
-  g_vertex_x = p[2][0]; g_vertex_y = p[2][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[1], param_6[1]);
+  g_vertex_x = corners[2][0]; g_vertex_y = corners[2][1]; g_vertex_z = 0.0f;
+  func_00137A60(state);
+  func_00137A90(u[1], v[1]);
   flush_vertex();
-  g_vertex_x = p[3][0]; g_vertex_y = p[3][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[1], param_6[0]);
+  g_vertex_x = corners[3][0]; g_vertex_y = corners[3][1]; g_vertex_z = 0.0f;
+  func_00137A60(state);
+  func_00137A90(u[1], v[0]);
   flush_vertex();
-  g_vertex_x = p[0][0]; g_vertex_y = p[0][1]; g_vertex_z = 0.0f;
-  func_00137A60(param_4);
-  func_00137A90(param_5[0], param_6[0]);
+  g_vertex_x = corners[0][0]; g_vertex_y = corners[0][1]; g_vertex_z = 0.0f;
+  func_00137A60(state);
+  func_00137A90(u[0], v[0]);
 }
 
 #pragma optimize("t", off)
