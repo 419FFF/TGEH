@@ -2,6 +2,15 @@
 #include "common.h"
 #include "ghidra.h"
 
+/* Effect object from func_0011CD40: five (count, data) pairs. */
+struct Buf {
+  int count_a; float *a; /* a: positions, vec3 */
+  int count_b; float *b; /* b: velocities, vec3 */
+  int count_c; float *c; /* c: colour, vec4 */
+  int count_d; float *d; /* d: random pairs */
+  int count_e; float *e; /* e: uv rectangle, vec4 */
+};
+
 void func_00078F40(void)
 {
  extern float _D_002FA680,_D_001D4F8C,_D_002FA684; extern char _D_001D64F8;
