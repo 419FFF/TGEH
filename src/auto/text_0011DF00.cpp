@@ -436,20 +436,23 @@ void func_0011E950(int p){int func_0011B990(...);int heap_free(...);int func_001
 
 void func_0011E990(void){extern int D_003281F4,D_003281F0;int func_000688D0(...);int func_0011E950(...);int func_0011E690(...);int func_00110370(...);int local[7];if(!D_003281F4){func_000688D0();local[4]=0;local[3]=(int)func_0011E950;local[1]=(int)func_0011E690;local[2]=0;D_003281F0=func_00110370(local);}D_003281F4++;}
 
-int func_0011E9E0(int *param_1)
+// Creates one curve track: a 0xf0-byte object from the pool in D_003281F8, with
+// count keyframes in a buffer of count * 0x18 bytes and its curves set from the
+// descriptor desc (count is its first word). Returns the track.
+int func_0011E9E0(int *desc)
 {
   int func_00116070(...);
   int func_00116A90(...);
   extern int D_003281F8;
-  int obj, count;
+  int track, count;
 
-  obj = func_00116070(D_003281F8, 0xf0);
-  count = *param_1;
-  *(int *)(obj + 0x50) = count;
-  *(int *)(obj + 0xec) = func_00116A90(count * 0x18, 1, 1);
-  CurveSetterB<13, 6>::Set(obj, (int)param_1);
-  *(char *)(obj + 0x4c) = 1;
-  return obj;
+  track = func_00116070(D_003281F8, 0xf0);
+  count = *desc;
+  *(int *)(track + 0x50) = count;
+  *(int *)(track + 0xec) = func_00116A90(count * 0x18, 1, 1);
+  CurveSetterB<13, 6>::Set(track, (int)desc);
+  *(char *)(track + 0x4c) = 1;
+  return track;
 }
 
 /* power-basis coefficients of a quadratic Bezier */
