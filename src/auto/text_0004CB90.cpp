@@ -282,7 +282,7 @@ void chase_enemy_update(int object)
   int func_0007A4D0(...);
   int func_00110330(...);
   int func_0007A5C0(...);
-  int func_0009D3E0(...);
+  int object_activate(...);
   float angle_to_player(...);
   float func_00012070(...);
   int func_001100A0(...);
@@ -395,7 +395,7 @@ void chase_enemy_update(int object)
       if ((*(float *)&enemy[CHASE_TIMER] = *(float *)&enemy[CHASE_TIMER] - *(float *)&D_001E461C) <= float_0_0) {
         func_0007A5C0(*(int *)(object + 0x2c), object);
         *(float *)&enemy[CHASE_TIMER] = -1.0f;
-        func_0009D3E0(object);
+        object_activate(object);
       }
     }
     break;

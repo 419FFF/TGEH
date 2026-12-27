@@ -389,7 +389,7 @@ void _func_000D8090(void)
     int func_000688D0(...);
     int func_0011B990(...);
     int func_00110760(...);
-    int func_0009D3E0(...);
+    int object_activate(...);
     int func_0009D640(...);
     int func_0002DF20(...);
     int func_00107C40(...);
@@ -481,7 +481,7 @@ void _func_000D8090(void)
         func_000688D0();
         p += 5;
     } while (--i);
-    func_0009D3E0(*(int *)(base + 0xefec));
+    object_activate(*(int *)(base + 0xefec));
     func_0009D640(*(int *)(base + 0xefec));
     func_0002DF20(g_player);
     D_002EECA0 = 1;

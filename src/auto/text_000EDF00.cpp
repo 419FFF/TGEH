@@ -143,7 +143,7 @@ static __declspec(noinline) void func_000EE290(bool param_1)
 {
   extern int D_00324638,D_0032463C,D_003246D0;
   int func_0009D280(...); int func_00110480(...); int func_0012F120(...); int func_0012FE20(...); int func_001105E0(...); int func_00110000(...);
-  int func_0009D3E0(...);
+  int object_activate(...);
   int func_00110420(...);
   int func_0012E650(...);
   int func_0012F250(...);
@@ -154,12 +154,12 @@ static __declspec(noinline) void func_000EE290(bool param_1)
   float *local_60=(float*)(frame+128);
 
   if (!param_1) {
-    func_0009D3E0(D_00324638);
-    func_0009D3E0(D_0032463C);
+    object_activate(D_00324638);
+    object_activate(D_0032463C);
     func_00110420(D_003246D0,*(undefined4 *)(D_00324638 + 0x2c));
     func_00110420(D_003246D0,*(undefined4 *)(D_0032463C + 0x2c));
-    func_0009D3E0(*(undefined4 *)(((undefined *)&D_00324620) + D_003246F4 * 4));
-    func_0009D3E0(*(undefined4 *)(((undefined *)&D_00324620) + D_003246E8 * 4));
+    object_activate(*(undefined4 *)(((undefined *)&D_00324620) + D_003246F4 * 4));
+    object_activate(*(undefined4 *)(((undefined *)&D_00324620) + D_003246E8 * 4));
     func_00110420(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246F4 * 4) + 0x2c));
     func_00110420(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c));
     return;
@@ -587,7 +587,7 @@ void scene_init(void)
   extern char D_001DCB78, D_001DCB70, D_001DCB68, D_001DCB60, D_001DCB58, D_001DCB50, D_001DCB40, D_001DCB30, D_001DCB20;
   extern char D_001D5694, D_001DCB08, D_001DCAF0;
   int find_object_by_name(void *);
-  void func_0009D3E0(int);
+  void object_activate(int);
   int func_001229B0(void *);
   void func_00063F30(int, float, float);
   int func_0010F750(void *, int, int);
@@ -615,7 +615,7 @@ void scene_init(void)
   D_00324634 = find_object_by_name(&D_001DCB8C);
   D_0032463C = find_object_by_name(&D_001DCB80);
   for (i = 0; i < 8; i++)
-    func_0009D3E0(slots[i]);
+    object_activate(slots[i]);
   D_003246F0 = func_001229B0(&D_001D581C);
   func_00063F30(D_003246F0, 1.2f, 1.6f);
   D_003246C0[0] = 0.0f;
@@ -1600,10 +1600,10 @@ void func_000F33B0(int a0) {
 void func_000F33C0(void)
 {
  extern int D_001E59A4;
- void func_0009D3E0(int); void func_00110420(int,int);
- func_0009D3E0(D_00324620[D_003246F4]);
- func_0009D3E0(D_00324620[D_003246CC]);
- func_0009D3E0(D_00324620[D_003246E8]);
+ void object_activate(int); void func_00110420(int,int);
+ object_activate(D_00324620[D_003246F4]);
+ object_activate(D_00324620[D_003246CC]);
+ object_activate(D_00324620[D_003246E8]);
  func_00110420(D_003246D0,*(int *)(D_00324620[D_003246F4]+0x2c));
  func_00110420(D_003246D0,*(int *)(D_00324620[D_003246CC]+0x2c));
  func_00110420(D_003246D0,*(int *)(D_00324620[D_003246E8]+0x2c));
@@ -1758,7 +1758,7 @@ extern char D_001DCA00[];
 char *get_localized_string(const char *);
 extern int D_001E59A4;
 
-int func_0009D3E0(int);
+int object_activate(int);
 int func_00110420(int, int);
 #undef D_003246D4
 void _func_000F3890(void)

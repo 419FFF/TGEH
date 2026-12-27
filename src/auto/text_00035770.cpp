@@ -21,7 +21,7 @@ void func_0012F5B0(float *, float *, float *);
 void vec3_add_to(float *, float *);
 void func_0006D7A0(char *, float *, int *);
 void func_000A2350(char *, float);
-void func_0009D3E0(int);
+void object_activate(int);
 void vec3_sub(float *, float *, float *);
 void func_0012E650(float *, float *);
 void vec3_scale(float *, float *, float);
@@ -102,7 +102,7 @@ void func_00035770(char *a, char *p)
             *(float *)(p + 0x9c) = -200.0f;
             *(int *)(p + 0x1b0) = S[0x26];
             func_0013E469(str, &D_001D3CB8, *(int *)(a + 0xc));
-            func_0009D3E0(find_object_by_name(str));
+            object_activate(find_object_by_name(str));
             return;
         }
         E[0] = *(float *)(a + 0xe8);

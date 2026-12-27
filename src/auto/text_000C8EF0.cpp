@@ -42,7 +42,7 @@ void _func_000C8EF0(void)
   void func_0009D280(...);
   void func_00110060(...);
   void func_001105E0(...);
-  void func_0009D3E0(...);
+  void object_activate(...);
   __declspec(align(16)) int m[16];
   float f;
   D_00316220 = func_000C8100(D_0031621C);
@@ -59,7 +59,7 @@ void _func_000C8EF0(void)
   m[13] = D_00316228;
   m[14] = D_0031622C;
   func_001105E0(*((int *) (g_player + 0x2c)), m, 0);
-  func_0009D3E0(g_player);
+  object_activate(g_player);
 }
 
 void _func_000C9000(void)
@@ -177,7 +177,7 @@ void func_000C9340(int param_1)
   extern char D_001DA8C0;
   extern int D_003163F0[];
   int func_000C8530(...);
-  void func_0009D3E0(int);
+  void object_activate(int);
   int sound_find(int, char *);
   int sound_play(...);
   Emitter *p;
@@ -186,7 +186,7 @@ void func_000C9340(int param_1)
   if (D_003161C0 == 1) {
     if (param_1 == D_0031691C) {
       func_000C8530(D_0031691C, 0x32);
-      func_0009D3E0(D_0031691C);
+      object_activate(D_0031691C);
       D_00316920 = 0.0f;
       sound = sound_find(D_0031691C, &D_001DA8C0);
       sound_play(sound, 0);
@@ -196,7 +196,7 @@ void func_000C9340(int param_1)
     do {
       if (p->on && param_1 == p->id) {
         func_000C8530(p->id, p->fade);
-        func_0009D3E0(p->id);
+        object_activate(p->id);
         int id = p->id;
         p->on = 0;
         sound = sound_find(id, &D_001DA8C0);

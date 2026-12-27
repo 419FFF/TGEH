@@ -32,7 +32,7 @@ void func_0001A000(int p)
   void func_0007A4D0(int, int);
   void func_00110330(int, int);
   void func_0007A5C0(int, int);
-  void func_0009D3E0(int);
+  void object_activate(int);
   char func_00048AE0(int *, int *, int *);
   float func_000A2310(int);
   void func_000A2350(int, float);
@@ -223,7 +223,7 @@ void func_0001A000(int p)
       {
         func_0007A5C0(*(int *)(p + 0x2c), p);
         ((float *)s)[0x54] = -1.0f;
-        func_0009D3E0(p);
+        object_activate(p);
       }
     }
     break;

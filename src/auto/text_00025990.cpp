@@ -204,7 +204,7 @@ void func_00025C00(int param_1)
     int func_000F91D0(...);
     int func_00110420(...);
     int func_00110480(...);
-    int func_0009D3E0(...);
+    int object_activate(...);
     int func_0012F120(...);
     int func_000475E0(...);
     int func_0004F0F0(...);
@@ -410,7 +410,7 @@ void func_00025C00(int param_1)
                 int q = func_000F91D0(*(int *)(obj->unk20 + 8));
                 func_00110420(obj->frame, **(int **)(obj->frame + 0x2c));
                 func_00110480(*(int *)(q + 0xe0), obj->frame, 8);
-                func_0009D3E0(obj);
+                object_activate(obj);
                 obj->flags = (obj->flags & 0xff7f) | 0x100;
             }
         }

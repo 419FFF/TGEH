@@ -204,13 +204,13 @@ void _func_0001B400(int param_1)
   extern int _D_0030C630[];
   void _func_00088A50(int, float, ...);
   int _func_0001AED0(...);
-  int _func_0009D3E0(...);
+  int object_activate(...);
   unsigned int i;
   int iVar2;
 
   switch (*(unsigned short *)(param_1 + 0x110)) {
   case 3:
-    _func_0009D3E0(param_1);
+    object_activate(param_1);
     return;
   case 2:
     if (*(float *)(param_1 + 0x11c) < g_game_time) {

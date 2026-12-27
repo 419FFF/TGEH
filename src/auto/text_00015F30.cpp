@@ -76,7 +76,7 @@ void func_00015F30(char *a)
   void func_0007A4D0(char *, char *);
   void func_00110330(int, int);
   void func_0007A5C0(int, char *);
-  void func_0009D3E0(char *);
+  void object_activate(char *);
   char func_00048AE0(char *, float *, float *);
   void func_000475E0(float *, float *, float *, float, int);
   void func_00047F00(char *, float *, float *, int, int, float, int);
@@ -272,7 +272,7 @@ void func_00015F30(char *a)
       if (s->timer <= 0.0f) {
         func_0007A5C0(*(int *)(a + 0x2c), a);
         s->timer = -1.0f;
-        func_0009D3E0(a);
+        object_activate(a);
         *(unsigned short *)(a + 0x10) = (*(unsigned short *)(a + 0x10) & 0xff7f) | 0x100;
       }
     }

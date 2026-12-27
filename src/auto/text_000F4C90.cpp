@@ -144,7 +144,7 @@ extern const float _D_001DCE94; /* -1.8849541f */
 bool _func_00104600(void);
 void _func_00101270(char *, char *, char *);
 void _func_0009D280(S_000F4C90_Obj *);
-void _func_0009D3E0(S_000F4C90_Obj *);
+void object_activate(S_000F4C90_Obj *);
 void _func_0002D030(S_000F4C90_Obj *);
 void _func_00110480(int, S_000F4C90_Frame *, int);
 void _func_00110420(int, S_000F4C90_Frame *);
@@ -315,7 +315,7 @@ void _func_000F4C90(void)
             _D_00324860[2] = -_D_00324860[2];
             _D_00324860[3] = -_D_00324860[3];
         }
-        _func_0009D3E0(g_player);
+        object_activate(g_player);
         _func_000B5860();
         _D_00324848 = 6;
         _D_00324858 = 0.0f;
@@ -575,7 +575,7 @@ void _func_000F4C90(void)
     if (mode == 0) {
         for (i = 0; i < 3; i++) {
             obj = objs[i];
-            _func_0009D3E0(obj);
+            object_activate(obj);
             _func_0012F970(&m4, 0.0f);
             _func_001105E0(obj->unk_0x2C, &m4, 0);
             if (_D_00324848 == 1) {
@@ -599,10 +599,10 @@ void _func_000F4C90(void)
             }
         }
         if (!(_func_0009F820() & 0x10)) {
-            _func_0009D3E0(_D_0032485C);
+            object_activate(_D_0032485C);
         }
         if (!(_func_0009F820() & 0x20)) {
-            _func_0009D3E0(_D_00324888);
+            object_activate(_D_00324888);
         }
     }
     if (_D_00307D08->unk_0x10[_D_00313B40].unk_0x10 != 0) {

@@ -182,7 +182,7 @@ void _func_000D2360(void)
     extern int D_00318D18, D_001E4A3C, D_0031A950, D_00313AF4;
     extern bool D_0031A9E6;
     extern char D_001DAB88;
-    void func_0009D3E0(unsigned);
+    void object_activate(unsigned);
     void func_00110330(unsigned, int);
     void func_000CC8A0(void);
     void func_000CCB40(void);
@@ -202,7 +202,7 @@ void _func_000D2360(void)
     float c[16], b[16];
     __declspec(align(16)) float a[16];
 
-    func_0009D3E0(D_00307DF8);
+    object_activate(D_00307DF8);
     func_00110330(*(unsigned *)(D_00307DF8 + 0x2c), 0);
     D_0031AC58 -= D_001E461C;
     if (D_0031AC58 < float_0_0)
@@ -329,7 +329,7 @@ void func_000D2750(void)
     int func_00103210(...); int func_00102E80(...); int func_00110420(...); int func_00110480(...);
     int func_00110330(...); int func_00110060(...); int func_001105E0(...); int func_00110000(...);
     int func_000CC130(...); int func_000CD0A0(...); int object_get_property(...); int func_000CC7C0(...);
-    int func_0005CCC0(...); int func_0002D7B0(...); int func_0009D3E0(...); int func_001033A0(...);
+    int func_0005CCC0(...); int func_0002D7B0(...); int object_activate(...); int func_001033A0(...);
     int func_000CCB10(...); int func_00100C30(...);
     float c[16], b[16];
     __declspec(align(16)) float a[16];
@@ -368,7 +368,7 @@ void func_000D2750(void)
     func_0005CCC0(8);
     func_0002D7B0(g_player,1);
     D_0031151E|=8;
-    func_0009D3E0(g_player);
+    object_activate(g_player);
     func_00110330(*(unsigned *)(g_player+0x2c),0);
     func_001033A0(&func_000CCB10);
     func_00100C30(0x3f000000);
@@ -392,7 +392,7 @@ void func_000D2A00(void)
   int func_00110000(...);
   int find_object_by_name(...);
   extern undefined D_001D7BD4;
-  int func_0009D3E0(...);
+  int object_activate(...);
   int func_0009D640(...);
   extern undefined D_0031ACA0;
   int func_00107C40(...);
@@ -420,7 +420,7 @@ void func_000D2A00(void)
   func_00110000(D_0031AD00);
   func_00110000(D_0031ADF0);
   uVar1 = find_object_by_name(((undefined *)&D_001D7BD4));
-  func_0009D3E0(uVar1);
+  object_activate(uVar1);
   uVar1 = find_object_by_name(((undefined *)&D_001D7BD4));
   func_0009D640(uVar1);
   if (D_0031ACA0 != '\0') {

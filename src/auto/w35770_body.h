@@ -52,7 +52,7 @@
             *(float *)(p + 0x9c) = -200.0f;
             *(int *)(p + 0x1b0) = S[0x26];
             func_0013E469(str, &D_001D3CB8, *(int *)(a + 0xc));
-            func_0009D3E0(find_object_by_name(str));
+            object_activate(find_object_by_name(str));
             return;
         }
         E[0] = *(float *)(a + 0xe8);

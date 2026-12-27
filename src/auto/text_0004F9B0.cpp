@@ -252,14 +252,14 @@ void func_0004FEC0(int param_1, int param_2)
 }
 
 void func_0004FF10(int p,int q) {
- extern float D_001E461C; int func_0007A5C0(...),func_000F91D0(...),func_00110420(...),func_00110480(...),func_0009D3E0(...);
+ extern float D_001E461C; int func_0007A5C0(...),func_000F91D0(...),func_00110420(...),func_00110480(...),object_activate(...);
  if(*(int*)(q+0x154)==0xbf800000)return;
  float t=D_001E461C+*(float*)(q+0x150); *(float*)(q+0x150)=t;
  if(!(t>*(float*)(q+0x154)))return;
  func_0007A5C0(*(int*)(p+0x2c),p); *(int*)(q+0x154)=0xbf800000;
  int r=func_000F91D0(*(int*)(*(int*)(p+0x20)+8)); int x=*(int*)(p+0x2c);
  func_00110420(x,**(int**)(x+0x2c)); x=*(int*)(p+0x2c);
- func_00110480(*(int*)(r+0xe0),x,8); func_0009D3E0(p);
+ func_00110480(*(int*)(r+0xe0),x,8); object_activate(p);
  *(unsigned short*)(p+0x10)=(*(unsigned short*)(p+0x10)&0xff7f)|0x100;
 }
 

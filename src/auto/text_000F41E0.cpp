@@ -347,7 +347,7 @@ void func_000F49D0(int name, char activate)
   void func_000F8FA0(F4Object *);
   void func_0009D640(F4Object *);
   void func_00110060(F4Frame *, float *);
-  void func_0009D3E0(F4Object *);
+  void object_activate(F4Object *);
   void func_00110420(int, F4Frame *);
   int stricmp_ci(int, char *);
   void func_0009D280(F4Object *);
@@ -378,9 +378,9 @@ void func_000F49D0(int name, char activate)
     root = *D_003080B0->frame->parent;
     func_00110060(D_003080B0->frame, matrix);
   }
-  func_0009D3E0(D_003080B0);
-  func_0009D3E0(D_00307D00);
-  func_0009D3E0(D_00307CFC);
+  object_activate(D_003080B0);
+  object_activate(D_00307D00);
+  object_activate(D_00307CFC);
   if (D_003080B0->frame->parent)
     func_00110420(*D_003080B0->frame->parent, D_003080B0->frame);
   if (D_00307D00->frame->parent)

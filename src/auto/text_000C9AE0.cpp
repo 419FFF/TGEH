@@ -71,7 +71,7 @@ void func_000C9AE0(void)
   extern char D_001DA9C4;
   extern char D_001DA9B0;
   extern char D_001DA99C;
-  int func_0009D3E0(...);
+  int object_activate(...);
   int func_00110060(...);
   void func_000C9A80(Mat16 *, float);
   int func_001105E0(...);
@@ -98,7 +98,7 @@ void func_000C9AE0(void)
   {
   case 0:
     g.state = 1;
-    func_0009D3E0(D_00307DF8);
+    object_activate(D_00307DF8);
     break;
 
   case 1:

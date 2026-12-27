@@ -308,7 +308,7 @@ void func_0006DF80(void)
 void func_0006E060(void)
 {
     extern int D_002F9C04, D_00313B54, D_002F9C1C, D_002F9C18;
-    int func_0009D280(...), func_0009D3E0(...);
+    int func_0009D280(...), object_activate(...);
 
     for (int *p = (int *)D_002F9C04; p; p = (int *)p[4]) {
         int offset = ((D_00313B54 - 3) * 9 + p[0]) * 8;
@@ -318,7 +318,7 @@ void func_0006E060(void)
                 func_0009D280(p[2]);
         } else {
             if (p[2])
-                func_0009D3E0(p[2]);
+                object_activate(p[2]);
         }
     }
 }

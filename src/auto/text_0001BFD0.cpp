@@ -112,7 +112,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void func_0007A4D0(char *, char *);
   void func_00110330(int, int);
   void func_0007A5C0(int, char *);
-  void func_0009D3E0(char *);
+  void object_activate(char *);
   int func_0004F910(char *, char *, int);
   float func_00047510(int, int);
   void func_0004ECC0(char *, char *);
@@ -247,7 +247,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       {
         func_0007A5C0(*(int *)(o + 0x2c), o);
         *(int *)(s + 0x158) = 0xbf800000;
-        func_0009D3E0(o);
+        object_activate(o);
         *(unsigned short *)(o + 0x10) = (*(unsigned short *)(o + 0x10) & 0xff7f) | 0x100;
       }
     }
@@ -411,7 +411,7 @@ void _func_0001BFD0(char *o)
   void func_0007A4D0(char *, char *);
   void func_00110330(int, int);
   void func_0007A5C0(int, char *);
-  void func_0009D3E0(char *);
+  void object_activate(char *);
   int func_0004F910(char *, char *, int);
   float func_00047510(int, int);
   void func_0004ECC0(char *, char *);
@@ -546,7 +546,7 @@ void _func_0001BFD0(char *o)
       {
         func_0007A5C0(*(int *)(o + 0x2c), o);
         *(int *)(s + 0x158) = 0xbf800000;
-        func_0009D3E0(o);
+        object_activate(o);
         *(unsigned short *)(o + 0x10) = (*(unsigned short *)(o + 0x10) & 0xff7f) | 0x100;
       }
     }
@@ -792,7 +792,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void func_0007A4D0(char *, char *);
   void func_00110330(int, int);
   void func_0007A5C0(int, char *);
-  void func_0009D3E0(char *);
+  void object_activate(char *);
   int func_0004F910(char *, char *, int);
   float func_00047510(int, int);
   void func_0004ECC0(char *, char *);
@@ -934,7 +934,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       {
         func_0007A5C0(*(int *)(o + 0x2c), o);
         *(int *)(s + 0x158) = 0xbf800000;
-        func_0009D3E0(o);
+        object_activate(o);
         *(unsigned short *)(o + 0x10) = (*(unsigned short *)(o + 0x10) & 0xff7f) | 0x100;
       }
     }

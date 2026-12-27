@@ -611,7 +611,7 @@ void func_0003B990(int a, char *p)
   void func_0005F310(int);
   void func_00100270(int, int, float *, float, int);
   void func_0007BB70(int, int);
-  void func_0009D3E0(int);
+  void object_activate(int);
   void func_0007B3E0(int);
   extern float D_001E461C;
   extern char D_001D45F0[], D_001D37C0[], D_001D460C[], D_001D45E0[];
@@ -662,7 +662,7 @@ void func_0003B990(int a, char *p)
       {
         int obj = *(int *)(p + 0x360);
         func_0007BB70(*(int *)(obj + 0x2c), obj);
-        func_0009D3E0(find_object_by_name(D_001D45E0));
+        object_activate(find_object_by_name(D_001D45E0));
       }
     }
     break;
@@ -693,14 +693,14 @@ void func_0003BCD0(undefined4 param_1, undefined4 *param_2)
   int func_000A1F50(...);
   int find_object_by_name(...);
   extern undefined D_001D45E0;
-  int func_0009D3E0(...);
+  int object_activate(...);
   int iVar1;
   undefined4 uVar2;
   
   iVar1 = func_000A1F50(param_2[0xa6]);
   if (iVar1 == 0) {
     uVar2 = find_object_by_name(((undefined *)&D_001D45E0));
-    func_0009D3E0(uVar2);
+    object_activate(uVar2);
     *param_2 = 2;
   }
   return;

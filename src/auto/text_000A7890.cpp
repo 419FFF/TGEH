@@ -221,7 +221,7 @@ void func_000A7D80(void)
   extern undefined D_001D7928;
   int find_object_by_name(...);
   extern undefined D_001D7918;
-  int func_0009D3E0(...);
+  int object_activate(...);
   extern undefined D_001D7908;
   extern undefined D_001D78F8;
   extern undefined4 D_00312DA4;
@@ -243,9 +243,9 @@ void func_000A7D80(void)
   func_000F93A0(((undefined *)&D_001D7940),((undefined *)&D_001D7934));
   func_000F93A0(((undefined *)&D_001D7940),((undefined *)&D_001D7928));
   uVar1 = find_object_by_name(((undefined *)&D_001D7918));
-  func_0009D3E0(uVar1);
+  object_activate(uVar1);
   uVar1 = find_object_by_name(((undefined *)&D_001D7908));
-  func_0009D3E0(uVar1);
+  object_activate(uVar1);
   iVar2 = find_object_by_name(((undefined *)&D_001D78F8));
   D_00312DA4 = *(undefined4 *)(iVar2 + 0x2c);
   D_00312D90 = func_00110300(D_00312DA4,((undefined *)&D_001D78EC),0);

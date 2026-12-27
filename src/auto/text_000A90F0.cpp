@@ -67,7 +67,7 @@ void _func_000A92B0(void)
   int func_00100540(const char *);
   int func_0009CBE0(const char *);
   int find_object_by_name(const char *);
-  int func_0009D3E0(int);
+  int object_activate(int);
   float *func_0009C7A0(int, const char *, int);
   int func_000A8930(void);
   int func_001100A0(int, int *);
@@ -113,16 +113,16 @@ void _func_000A92B0(void)
   *(int *)(func_000F91D0(D_001D7BF4) + 0x290) = 1;
   D_00312E08 = func_00100540(D_001D7BEC);
   if (func_0009CBE0(D_001D7BE0) != 0) {
-    func_0009D3E0(find_object_by_name(D_001D7BE0));
+    object_activate(find_object_by_name(D_001D7BE0));
   }
   iVar2 = func_0009CBE0(D_001D7BD4);
   if (iVar2 != 0) {
-    func_0009D3E0(iVar2);
+    object_activate(iVar2);
     ld = *func_0009C7A0(D_00308158, D_001D7AB8, 0);
     if (ld == float_0_0) {
-      func_0009D3E0(find_object_by_name(D_001D697C));
+      object_activate(find_object_by_name(D_001D697C));
     } else {
-      func_0009D3E0(find_object_by_name(D_001D7AAC));
+      object_activate(find_object_by_name(D_001D7AAC));
     }
   }
   func_000A8930();
@@ -150,7 +150,7 @@ void func_000A9660(void)
   void func_0009C1F0(...);
   char *find_object_by_name(...);
   void func_0010FB70(...);
-  void func_0009D3E0(...);
+  void object_activate(...);
   void func_000F93A0(...);
   void func_000F7EF0(...);
   void func_00110330(...);
@@ -197,7 +197,7 @@ void func_000A9660(void)
   char *obj = find_object_by_name(D_001D7F58);
   int tex = *(int *)(find_object_by_name(D_001D7F58) + 0x2c);
   func_0010FB70(D_00313158, tex, 3);
-  func_0009D3E0(obj);
+  object_activate(obj);
   for (i = 0; i < D_00324AF8; i++)
     *(int *)(D_00324968[i] + 0x290) = 1;
   *(int *)(func_000F91D0(D_001D7F70) + 0x290) = 0;

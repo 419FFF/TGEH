@@ -22,7 +22,7 @@ void func_000EA520(char *p)
   void func_0009D280(char *);
   void func_001105E0(int, void *, int);
   void func_00110000(int);
-  void func_0009D3E0(char *);
+  void object_activate(char *);
   void func_00110060(int, void *);
   void func_0012ED20(Vec3 *, void *, float);
   void func_0012E590(void *, Vec3 *);
@@ -70,7 +70,7 @@ void func_000EA520(char *p)
     if (D_003241E0)
       limit = D_001D2808;
     if (D_003241E4 > limit) {
-      func_0009D3E0(s);
+      object_activate(s);
       D_00324190 = 0;
       return;
     }
@@ -207,7 +207,7 @@ void __cdecl _func_000EAD80(void)
 {
   extern int _D_00323F20[], _D_00323F24, _D_00323F28, _D_0032417C, _D_00324194, _D_00324198, _D_00324190, _D_00324560, _D_00324510, _D_003241FC, _D_00324200, _D_00324514, _D_00308158;
   extern char _D_001DC750[], _D_001DC73C[], _D_001DC72C[], _D_001DC720[], _D_001DC718[], _D_001DC70C[], _D_003244D0[], _D_001D2A30[], _D_001D5108[];
-  int find_object_by_name(...), _func_001060A0(...), _func_0009CBF0(...), _func_0004FA80(...), _func_00056D50(...), _func_0009CBE0(...), _func_0009D3E0(...), _func_00110060(...), object_get_property(...);
+  int find_object_by_name(...), _func_001060A0(...), _func_0009CBF0(...), _func_0004FA80(...), _func_00056D50(...), _func_0009CBE0(...), object_activate(...), _func_00110060(...), object_get_property(...);
   int s, i;
   s = find_object_by_name(_D_001DC750);
   for (i = 0; i < 0x180; i++) _D_00323F20[i] = 0;
@@ -222,8 +222,8 @@ void __cdecl _func_000EAD80(void)
   _D_00324198 = _func_0009CBE0(_D_001DC718);
   _D_00324190 = 0;
   _D_00324560 = _func_0009CBE0(_D_001DC70C);
-  _func_0009D3E0(_D_00324194);
-  _func_0009D3E0(_D_00324198);
+  object_activate(_D_00324194);
+  object_activate(_D_00324198);
   _func_00110060(*(int *)(s + 0x2c), _D_003244D0);
   _D_00324510 = 0;
   _D_003241FC = *(int *)object_get_property(_D_00324194, _D_001D2A30, 0);

@@ -48,7 +48,7 @@ void _func_000C8C20(void)
     void func_0009D280(...);
     void func_00110000(...);
     void func_00088A50(...);
-    void func_0009D3E0(...);
+    void object_activate(...);
     struct V { float x, y, z, w; };
     struct __declspec(align(16)) M { float m[16]; };
     V pos;
@@ -80,7 +80,7 @@ void _func_000C8C20(void)
         }
         if (D_00316920 > 3.0f) {
             D_00316920 = 0.0f;
-            func_0009D3E0(D_0031691C);
+            object_activate(D_0031691C);
         }
     } else if (func_00131760() < 0.01f) {
         D_00316920 = 0.001f;

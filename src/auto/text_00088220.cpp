@@ -643,7 +643,7 @@ void func_00089220(void)
 
 void func_00089320(char a, char b) {
     extern int D_002FDF68, g_player, D_00313B00, D_001E46B4; extern char D_002FDF64; extern float D_002FDF5C, D_001D290C;
-    int func_000F8F40(...); int func_0010FB70(...); int func_00110420(...); int func_0009D3E0(...); int func_0013B380(...);
+    int func_000F8F40(...); int func_0010FB70(...); int func_00110420(...); int object_activate(...); int func_0013B380(...);
     if (D_002FDF64 != a) {
         int v = *(int *)(func_000F8F40(*(int *)(g_player + 0x2c)) + 0xe0);
         int *p = *(int **)(v + 0x2c);
@@ -653,7 +653,7 @@ void func_00089320(char a, char b) {
         } else {
             if (p) func_00110420(*p, D_002FDF68);
             else func_00110420(v, D_002FDF68);
-            if (b) func_0009D3E0(*(int *)(*(int *)(g_player + 0x110) + 0x1b4));
+            if (b) object_activate(*(int *)(*(int *)(g_player + 0x110) + 0x1b4));
         }
         D_002FDF64 = a;
         D_002FDF5C = (float)(unsigned int)func_0013B380(D_00313B00) / (float)(unsigned int)D_001E46B4;

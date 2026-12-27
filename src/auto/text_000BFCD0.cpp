@@ -84,7 +84,7 @@ void _func_000BFCD0(void)
   int func_0009CBE0(char *);
   void func_000BEB80(int);
   void func_000B6600(int);
-  void func_0009D3E0(int);
+  void object_activate(int);
   void func_000BFB40(int);
   void func_000BF730(int *);
   void func_000BF860(int *);
@@ -493,10 +493,10 @@ void _func_000BFCD0(void)
   case 0x14:
     if (!BLD(object, 0x175))
     {
-      func_0009D3E0(object);
-      func_0009D3E0(func_0009CBE0(&D_001D9874));
-      func_0009D3E0(func_0009CBE0(&D_001D9860));
-      func_0009D3E0(func_0009CBE0(&D_001D984C));
+      object_activate(object);
+      object_activate(func_0009CBE0(&D_001D9874));
+      object_activate(func_0009CBE0(&D_001D9860));
+      object_activate(func_0009CBE0(&D_001D984C));
       *s = 0x15;
     }
     break;
@@ -557,8 +557,8 @@ void func_000C0A50(void)
 
 void func_000C0A90(int param_1)
 {
-  int func_0009D3E0(...);
-  func_0009D3E0(param_1);
+  int object_activate(...);
+  object_activate(param_1);
   *(undefined4 *)(param_1 + 0x110) = 0;
   return;
 }

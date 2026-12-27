@@ -539,11 +539,11 @@ bool func_000FB3D0(int p, int q)
 unsigned char _func_000FB450(int a, int *p)
 {
     extern float float_0_0;
-    void func_0009D3E0(int);
+    void object_activate(int);
     void func_0009D280(int);
     if (*p) {
         if (*(float *)p[3] == float_0_0)
-            func_0009D3E0(*p);
+            object_activate(*p);
         else
             func_0009D280(*p);
     }

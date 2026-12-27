@@ -246,9 +246,9 @@ void func_0002A260(int param_1)
   return;
 }
 
-void func_0009D3E0(int);
+void object_activate(int);
 void func_00029D50(int);
-void func_0002A280(int p){int *q=*(int**)(p+0x110);if(*(unsigned char*)(p+0x10)&8){func_0009D3E0(p);return;}q[5]=1;q[0]=0;q[1]=0;q[2]=0;q[4]=0;*(char*)(p+0x14)=0;func_00029D50(p);}
+void func_0002A280(int p){int *q=*(int**)(p+0x110);if(*(unsigned char*)(p+0x10)&8){object_activate(p);return;}q[5]=1;q[0]=0;q[1]=0;q[2]=0;q[4]=0;*(char*)(p+0x14)=0;func_00029D50(p);}
 
 void func_0002A2C0(int obj)
 {

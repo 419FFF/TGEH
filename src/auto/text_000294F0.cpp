@@ -31,7 +31,7 @@ void func_000294F0(int param_1)
   int func_000F91D0(int);
   void func_00110420(int, int);
   void func_00110480(int, int, int);
-  void func_0009D3E0(int);
+  void object_activate(int);
   float func_00011D40(int);
   void func_00028B40(int);
   int p = param_1;
@@ -165,7 +165,7 @@ void func_000294F0(int param_1)
         int object = *(int *)(p + 0x2c);
         func_00110420(object, **(int **)(object + 0x2c));
         func_00110480(*(int *)(model + 0xe0), *(int *)(p + 0x2c), 8);
-        func_0009D3E0(p);
+        object_activate(p);
         *(unsigned short *)(p + 0x10) = (*(unsigned short *)(p + 0x10) & 0xff7f) | 0x100;
       }
     }

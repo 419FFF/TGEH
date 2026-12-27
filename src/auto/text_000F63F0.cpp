@@ -76,7 +76,7 @@ void func_0012F5B0(float *, float *, float *);
 void func_0012F120(float *);
 void func_0012FE20(float *, float, float, float);
 void func_0012F2E0(float *, float *);
-void func_0009D3E0(void *);
+void object_activate(void *);
 void func_000B5860(void);
 float func_00131230(float);
 float func_00131250(float);
@@ -206,7 +206,7 @@ void _func_000F63F0(void)
             D_0032490C = -D_0032490C;
             D_00324910 = -D_00324910;
         }
-        func_0009D3E0(g_player);
+        object_activate(g_player);
         func_000B5860();
         D_003248E0 = 1;
         D_0032492C = 0.0f;

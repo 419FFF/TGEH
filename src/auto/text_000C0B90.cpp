@@ -19,7 +19,7 @@ int vec3_length(...);
 int func_00131760(...);
 int func_0012EB70(...);
 int func_001105E0(...);
-int func_0009D3E0(...);
+int object_activate(...);
 float func_00131230(...);
 
 struct GhostVec3 {
@@ -77,7 +77,7 @@ float func_0012EB70(GhostVec3 *, const GhostVec3 *);
 void func_00068DA0(GhostMtx *, GhostColor *, int);
 void func_000120B0(int *, float, int, int);
 void func_0009D280(Ghost *);
-void func_0009D3E0(Ghost *);
+void object_activate(Ghost *);
 void func_000696A0(GhostVec3 *, float, void *, Ghost *);
 void func_0006A4A0(Ghost *, GhostMtx *, void *, void *, void *, int, int, void *);
 int func_000C0AB0(...);
@@ -199,7 +199,7 @@ void func_000C0B90(Ghost *ghost)
         ghost->state = 10;
         break;
     case 10:
-        func_0009D3E0(ghost);
+        object_activate(ghost);
         ghost->state = 0;
         break;
     case 11: {
@@ -212,7 +212,7 @@ void func_000C0B90(Ghost *ghost)
     }
     case 12:
         if (ghost->timer < g_game_time) {
-            func_0009D3E0(ghost);
+            object_activate(ghost);
             ghost->state = 0;
         } else {
             func_00110060(ghost->model, &m);
@@ -279,7 +279,7 @@ void func_000C1390(void)
     D_00314DF4 = *(undefined4 *)&m[15];
     obj = find_object_by_name((undefined *)&D_001D9A40);
     func_00107C40(D_00325194, obj, obj);
-    func_0009D3E0(obj);
+    object_activate(obj);
     obj = find_object_by_name((undefined *)&D_001D9A30);
     func_00110060(*(int *)(obj + 0x2c), m);
     func_001105E0(*(int *)(g_player + 0x2c), m, 0);

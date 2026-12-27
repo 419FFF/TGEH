@@ -101,7 +101,7 @@ void func_000AC230(void)
     int func_00110300(int, char *, int);
     float func_00131760(void);
     int find_object_by_name(char *);
-    void func_0009D3E0(int);
+    void object_activate(int);
     float *func_0009C7A0(int, char *, int);
     unsigned char func_0009F820(void);
     int *func_000F9280(char *);
@@ -121,13 +121,13 @@ void func_000AC230(void)
     D_003138B0 = func_00131760();
     int actor = find_object_by_name(D_001D8018);
     if (actor) {
-        func_0009D3E0(actor);
+        object_activate(actor);
         if (*func_0009C7A0(D_00308158, D_001D7AB8, 0) == 0.0f)
-            func_0009D3E0(find_object_by_name(D_001D8594));
+            object_activate(find_object_by_name(D_001D8594));
         else
-            func_0009D3E0(find_object_by_name(D_001D7AAC));
+            object_activate(find_object_by_name(D_001D7AAC));
         if (func_0009F820() & 8)
-            func_0009D3E0(find_object_by_name(D_001D8594));
+            object_activate(find_object_by_name(D_001D8594));
     }
     door_objects[0] = func_000F9280(D_001D8588);
     door_objects[1] = func_000F9280(D_001D857C);

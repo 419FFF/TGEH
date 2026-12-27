@@ -116,7 +116,7 @@ int func_0008F610(int);
 int func_0008F740(int);
 int func_0005CCC0(int);
 void func_0002DF20(int);
-int func_0009D3E0(int);
+int object_activate(int);
 int func_0009D640(int);
 void func_0010F8A0();
 void func_0011BE30();

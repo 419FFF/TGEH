@@ -130,7 +130,7 @@ void func_000AAFC0(void)
     int func_00100540(...);
     int func_000F91D0(...);
     int find_object_by_name(...);
-    int func_0009D3E0(...);
+    int object_activate(...);
     int* func_000F9280(...);
     int func_000F93A0(...);
     D_00313440 = func_00100540(&D_001D80B8);
@@ -145,7 +145,7 @@ void func_000AAFC0(void)
     *(int*)(func_000F91D0(&D_001D8044) + 0x290) = 1;
     *(int*)(func_000F91D0(&D_001D8038) + 0x290) = 1;
     *(int*)(func_000F91D0(&D_001D8028) + 0x290) = 1;
-    func_0009D3E0(find_object_by_name(&D_001D8018));
+    object_activate(find_object_by_name(&D_001D8018));
     D_00313450 = *func_000F9280(&D_001D8008);
     D_0031344C = func_000F91D0(&D_001D7FFC);
     D_00313448 = func_000F91D0(&D_001D7FF4);

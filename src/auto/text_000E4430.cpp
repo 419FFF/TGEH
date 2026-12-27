@@ -23,7 +23,7 @@ void func_000E4430(void *param)
 {
   int func_00110060(...);
   int func_001105E0(...);
-  int func_0009D3E0(...);
+  int object_activate(...);
   int func_0009D280(...);
   int func_00088A50(int, float, int);
   extern float D_001E461C;
@@ -49,7 +49,7 @@ void func_000E4430(void *param)
     if (trail->visible[k])
       func_0009D280(trail->nodes[k]);
     else
-      func_0009D3E0(trail->nodes[k]);
+      object_activate(trail->nodes[k]);
     func_00088A50(trail->nodes[k]->frame, (i + 1.0f) * D_001DBF48, 1);
   }
   trail->mats[0] = local;

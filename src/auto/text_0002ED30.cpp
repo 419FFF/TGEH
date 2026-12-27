@@ -516,7 +516,7 @@ void func_0002FAB0(char *obj)
   int func_0006B5A0(...);
   int func_0013E469(...);
   int find_object_by_name(...);
-  int func_0009D3E0(...);
+  int object_activate(...);
   int func_0002D030(...);
   int func_0009C7A0(...);
   int func_000A22B0(...);
@@ -583,7 +583,7 @@ void func_0002FAB0(char *obj)
   func_0006B5A0(obj, &D_001D3CC4);
   *(int *)(data + 0x1bc) = 0;
   func_0013E469(name, &D_001D3CB8, *(int *)(obj + 0xc));
-  func_0009D3E0(find_object_by_name(name));
+  object_activate(find_object_by_name(name));
   func_0002D030(obj);
   data[0x1a7] = 0;
   D_00307D0C = 0;
@@ -595,7 +595,7 @@ void func_0002FAB0(char *obj)
   D_00307D6C = 0;
   D_002EDCD0 = 0;
   func_00089320(0, 1);
-  func_0009D3E0(*(int *)(data + 0x1b4));
+  object_activate(*(int *)(data + 0x1b4));
   data[0x1ac] = 0;
   func_00110330(*(int *)(data + 0x210), 0);
   D_002EE758 = 0;

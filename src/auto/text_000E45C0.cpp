@@ -77,7 +77,7 @@ void func_0012E650(Vec3E5 *, Vec3E5 *);
 void func_0012E6D0(Vec3E5 *, Vec3E5 *, Vec3E5 *);
 float func_0012EA60(Vec3E5 *);
 AnimE5 *func_0009C7A0(ObjE5 *, char *, int);
-void func_0009D3E0(int);
+void object_activate(int);
 void func_0009D280(int);
 void func_000A1D10(TrackE5 *, int, int, int, float, float);
 float func_000A1EE0(TrackE5 *);
@@ -152,7 +152,7 @@ void func_000E45C0(int unused, ShowE5 *show)
         func_000A22B0(show->hand->anim, 1, anim->start, anim->end, anim->speed, 0);
         func_00110330(show->hand->frame, 1);
         show->visible = 1;
-        func_0009D3E0(show->shadow);
+        object_activate(show->shadow);
         show->hand->sphere.active = 0;
       }
       break;
@@ -203,7 +203,7 @@ void func_000E45C0(int unused, ShowE5 *show)
     case 10:
       func_000E4340(show);
       if (func_000A1EE0(show->reach) > 10.0f) {
-        func_0009D3E0(show->shadow);
+        object_activate(show->shadow);
         func_00110330(show->openFrame, 0);
         func_00110330(show->closedFrame, 1);
         show->event->state = 11;

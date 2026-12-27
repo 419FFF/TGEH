@@ -291,7 +291,7 @@ void func_000127A0(void)
   extern float D_001D2888;
   int func_001100A0(int, int *);
   float func_0012E870(int, int);
-  void func_0009D3E0(int *);
+  void object_activate(int *);
   unsigned int i, j;
   int a, b;
   for (i = 0; i < D_003104B4; i++) {
@@ -302,7 +302,7 @@ void func_000127A0(void)
         if (o && o[0x13] == 0x30) {
           func_001100A0(*(int *)(o + 0x2c), &b);
           if (func_0012E870(a + 0x30, b + 0x30) < D_001D2888) {
-            func_0009D3E0(D_0030C630[i]);
+            object_activate(D_0030C630[i]);
             o = (char *)D_0030C630[j];
             *(short *)(o + 0x144 + *(int *)(o + 0x140) * 2) = (short)i;
             *(int *)(o + 0x140) = *(int *)(o + 0x140) + 1;

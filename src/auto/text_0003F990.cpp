@@ -227,7 +227,7 @@ void func_00040390(int param_1)
   int func_0006B5A0(...);
   int func_0013E469(...);
   int find_object_by_name(...);
-  int func_0009D3E0(...);
+  int object_activate(...);
   int func_0002D030(...);
   extern int D_00307D0C, D_002EEEE4, g_cameraLedgeBlend;
   int object_get_property(...);
@@ -296,7 +296,7 @@ void func_00040390(int param_1)
   func_0006B5A0(param_1, &D_001D3CC4);
   o[0x6f] = 0;
   func_0013E469(buf2, &D_001D3CB8, *(int *)(param_1 + 0xc));
-  func_0009D3E0(find_object_by_name(buf2));
+  object_activate(find_object_by_name(buf2));
   func_0002D030(param_1);
   *((char *)o + 0x1a7) = 0;
   D_00307D0C = 0;
@@ -333,7 +333,7 @@ void func_00040390(int param_1)
     (*(int **)(o[0x6d] + 0x58))[o[0x74]] = func_00115AB0(*(int *)(*(int *)(o[0x8f] + 0x18) + 0x34), o[0x75]);
     func_0010FBA0(*(int *)(o[0x6d] + 0x2c), (*(int **)(o[0x6d] + 0x58))[o[0x74]]);
   }
-  func_0009D3E0(o[0x6d]);
+  object_activate(o[0x6d]);
   t = func_00110300(*(int *)(param_1 + 0x2c), &D_001D3BB0, 0x18);
   o[0x84] = t;
   *((char *)o + 0x1ac) = 0;

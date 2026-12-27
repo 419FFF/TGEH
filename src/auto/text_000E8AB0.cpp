@@ -318,7 +318,7 @@ void func_000E8AB0(void)
 
 void func_000E9740(void)
 {
- int func_0005CCC0(...); int find_object_by_name(...); void func_00110060(int, float *); void func_001105E0(int, const float *, int); void func_00131990(...); int func_000A1BB0(...); void func_0009D3E0(...);
+ int func_0005CCC0(...); int find_object_by_name(...); void func_00110060(int, float *); void func_001105E0(int, const float *, int); void func_00131990(...); int func_000A1BB0(...); void object_activate(...);
  float func_00131250(float); float func_00131230(float);
  extern char D_001DC6D4,D_001D95B0,D_001D958C,D_001DC6C8,D_001DC6BC,D_001D9508,D_001D9480,D_001D29C7,D_001D94E4,D_001DC6B0;
  extern int D_00323E88,D_00323EAC,D_00323E9C,D_00323EA0,D_00323EA4,D_00323EA8,D_00323EB8,D_00323EBC,D_00323EC0,D_00323EC4,g_player;
@@ -352,6 +352,6 @@ void func_000E9740(void)
  D_00323E84=0;D_00323E80=0;
  D_00323ECC=func_00131250(1.22173047f);D_00323ED0=func_00131230(1.22173047f);
  D_00323ED4=func_00131250(0.52359879f);D_00323E68=func_00131230(0.52359879f);
- func_0009D3E0(g_player);
+ object_activate(g_player);
 }
 #pragma optimize("", on)

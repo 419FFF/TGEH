@@ -34,7 +34,7 @@ void sound_play(int);
 void _func_0009A0D0(int);
 void _func_00027C80(void*);
 void _func_0009D280(void*);
-void _func_0009D3E0(void*);
+void object_activate(void*);
 void _func_0009F840(int);
 void _func_000F33B0(int);
 extern int _D_001E4618;
@@ -111,7 +111,7 @@ void _func_00027E00(void* arg)
                     _func_0009D280(p);
                     _func_00107C40((void*)_D_003251F0, _D_00308158, (int)p);
                     _func_00107C40((void*)_D_003251F0, (int)p, (int)p);
-                    _func_0009D3E0(p);
+                    object_activate(p);
                     _func_0006E240(*(int*)(p + 0xc));
                     _func_000A4260(0);
                     return;
@@ -130,7 +130,7 @@ void _func_00027E00(void* arg)
                     _func_0009D280(p);
                     _func_00107C40((void*)_D_003251F0, _D_00308158, (int)p);
                     _func_00107C40((void*)_D_003251F0, (int)p, (int)p);
-                    _func_0009D3E0(p);
+                    object_activate(p);
                     return;
                 }
                 *(int*)(p + 0x114) = 5;
@@ -170,7 +170,7 @@ void _func_00027E00(void* arg)
                 if (*(Slot**)(p + 0x15c) == &_D_002ED358[n]) _D_002ED358[n].used = 0;
             *(int*)(p + 0x15c) = 0;
             *(int*)(p + 0x114) = 6;
-            _func_0009D3E0(p);
+            object_activate(p);
         }
         return;
     }
@@ -222,7 +222,7 @@ void _func_00027E00(void* arg)
             _func_0008A270(*(void**)(p + 0x2c), p);
             if (p[0x13] == 0x34) {
                 *(int*)(p + 0x114) = 6;
-                _func_0009D3E0(p);
+                object_activate(p);
             } else {
                 _func_00027C80(p);
             }

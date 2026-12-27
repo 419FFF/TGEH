@@ -31,7 +31,7 @@
   float func_00047510(float, float);
   void func_0007A4D0(int, int);
   void func_0007A5C0(int, int);
-  void func_0009D3E0(int);
+  void object_activate(int);
   void func_000120B0(int, float, int, int);
   void func_0007C4C0(int);
 #define MODEL (*(int *)(param_1 + 0x2c))
@@ -201,7 +201,7 @@
     }
     break;
   case 6:
-    func_0009D3E0(param_1);
+    object_activate(param_1);
 #if W(5)
     *(unsigned short *)(param_1 + 0x10) &= ~0x80;
     *(unsigned short *)(param_1 + 0x10) |= 0x100;

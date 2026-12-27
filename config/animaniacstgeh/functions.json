@@ -562164,6 +562164,7 @@
   "func_00094CB0": "trail_update_and_draw",
   "func_0009C590": "find_object_by_name",
   "func_0009C7A0": "object_get_property",
+  "func_0009D3E0": "object_activate",
   "func_000A22B0": "anim_play",
   "func_000A2370": "anim_is_playing",
   "func_000AB140": "stargate_draw_overlay",

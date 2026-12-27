@@ -72,7 +72,7 @@ void func_000E30F0(void)
   int func_0009D280(...);
   int func_00110060(...);
   int func_001105E0(...);
-  int func_0009D3E0(...);
+  int object_activate(...);
   __declspec(align(16)) float b[16];
   __declspec(align(16)) float a[16];
 
@@ -89,7 +89,7 @@ void func_000E30F0(void)
     *(int *)(s + 0x10) = D_0032280C;
     *(int *)(s + 0x28) = 0;
     *(float *)(s + 0x18) = 1.0f;
-    func_0009D3E0(D_0032280C);
+    object_activate(D_0032280C);
   }
 }
 
@@ -148,7 +148,7 @@ void func_000E3340(void)
     extern int D_00322820, g_player, D_0032280C;
     extern float D_001D35F8;
     int func_00110060(...);
-    int func_0009D3E0(...);
+    int object_activate(...);
     int p = *(int *)(D_00322820 + 0x110);
     int o = *(int *)(p + 0xcf4);
     if (o != 0) {
@@ -164,7 +164,7 @@ void func_000E3340(void)
                 *(char *)(s + 0x24) = 1;
                 *(int *)(s + 0x10) = *(int *)(p + 0xbc0);
                 *(int *)(s + 0x28) = 0;
-                func_0009D3E0(D_0032280C);
+                object_activate(D_0032280C);
                 *(float *)(s + 0x18) = 1.0f;
                 *(int *)(s + 0x1c) = 0;
                 *(char *)(p + 0xee4) = 0;
@@ -313,7 +313,7 @@ void func_000E3690(int param_1, int param_2, float param_3)
 int func_000E37C0(unsigned int param_1)
 {
   int func_0009C6A0(...);
-  int func_0009D3E0(...);
+  int object_activate(...);
   int func_00110330(...);
   float func_00131760(void);
   int func_0009D280(...);
@@ -332,7 +332,7 @@ int func_000E37C0(unsigned int param_1)
     int part = parts[i];
     if (part)
     {
-      func_0009D3E0(part);
+      object_activate(part);
       func_00110330(*(int *)(part + 0x2c), 0);
       float roll = func_00131760();
       float chance = D_003234B8 * D_001D2C00;

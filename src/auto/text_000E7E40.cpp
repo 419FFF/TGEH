@@ -163,13 +163,13 @@ void func_000E8320(void)
   int func_000A2780(...);
   int find_object_by_name(...);
   extern undefined D_001DC524;
-  int func_0009D3E0(...);
+  int object_activate(...);
   undefined4 uVar1;
   
   func_000687F0();
   func_000A2780(0x34,0,0);
   uVar1 = find_object_by_name(((undefined *)&D_001DC524));
-  func_0009D3E0(uVar1);
+  object_activate(uVar1);
   return;
 }
 
@@ -321,7 +321,7 @@ void func_000E87E0(void)
     extern int D_00323B68[];
     extern char D_00323E48, D_00323E49, D_00323E41;
     int find_object_by_name(...), func_00131990(...), func_000A1BB0(...), func_0013E469(...), func_0009CBE0(...);
-    int func_001105E0(...), func_00110060(...), func_0009D3E0(...), func_00103210(...), func_00110330(...);
+    int func_001105E0(...), func_00110060(...), object_activate(...), func_00103210(...), func_00110330(...);
     int func_00110420(...), func_00110480(...), func_0009D280(...), func_000687C0(...), func_000A0690(...);
     int func_0005CCC0(...), func_000E83C0(...);
     __declspec(align(16)) float m[16];
@@ -348,7 +348,7 @@ void func_000E87E0(void)
         obj = func_0009CBE0(buf);
         func_00110060(*(int *)(obj + 0x2c), m);
         game->targets[i].height = game->targets[i].m[13] - m[13];
-        func_0009D3E0(obj);
+        object_activate(obj);
         func_00110330(*(int *)(obj + 0x2c), 0);
     }
     D_00323AA0 = func_0009CBE0(&D_001DC474);

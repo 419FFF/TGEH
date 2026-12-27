@@ -68,7 +68,7 @@ void func_0003F820(int param_1, int *param_2)
     int func_0002D450(...);
     int func_0003AC60(...);
     int func_0009C6A0(...);
-    int func_0009D3E0(...);
+    int object_activate(...);
     int func_000A2990(...);
     int func_00101970(...);
     int func_00110330(...);
@@ -98,7 +98,7 @@ void func_0003F820(int param_1, int *param_2)
     case 0x3d:
         iVar1 = func_0009C6A0(param_1, &D_001D2B20);
         if (*(char *)(iVar1 + 0x15) != 0x1d) {
-            func_0009D3E0(iVar1);
+            object_activate(iVar1);
             return;
         }
         break;

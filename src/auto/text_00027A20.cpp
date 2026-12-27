@@ -48,7 +48,7 @@ void func_00027A20(int param_1)
 #pragma optimize("p", on)
 void func_00027A70(int a)
 {
- int func_001100A0(...),object_get_property(...),func_001313C0(...),func_00110550(...),func_0009D3E0(...),find_object_by_name(...),func_0011C3E0(...),func_0011C3B0(...),func_00110300(...),func_0011BDD0(...);
+ int func_001100A0(...),object_get_property(...),func_001313C0(...),func_00110550(...),object_activate(...),find_object_by_name(...),func_0011C3E0(...),func_0011C3B0(...),func_00110300(...),func_0011BDD0(...);
  float func_00131760(); float func_0012E870(...);
  extern char D_001D32D8,D_001D37C0,D_001D37B8;
  extern int D_00313B54;extern unsigned int D_003104B4;extern int D_0030C630[];extern float D_001D2888;
@@ -63,7 +63,7 @@ void func_00027A70(int a)
  if(*(char*)(object+19)==0x34) goto remove;
  if(D_00313B54==8){
    p=*(int*)(object+0x118);
-   if(p==13){remove: *(int*)(object+0x114)=6;func_0009D3E0(object);return;}
+   if(p==13){remove: *(int*)(object+0x114)=6;object_activate(object);return;}
    if(p==23){*(int*)(object+0x118)=13;return;}
  }
  for(i=0;i<D_003104B4;++i){
@@ -71,12 +71,12 @@ void func_00027A70(int a)
   if(p){
    if(*(char*)(p+19)==0x2d){
     q=find_object_by_name(*(int*)object_get_property(p,&D_001D37C0,0));
-    if(object==q){*(int*)(object+0x114)=6;func_0009D3E0(object);break;}
+    if(object==q){*(int*)(object+0x114)=6;object_activate(object);break;}
    }
    if(*(char*)(D_0030C630[i]+19)==0x30){
     func_001100A0(*(int*)(D_0030C630[i]+44),&n);
     if(func_0012E870(m+48,n+48)<D_001D2888){
-     *(int*)(object+0x114)=6;func_0009D3E0(object);
+     *(int*)(object+0x114)=6;object_activate(object);
      p=D_0030C630[i];
      *(short*)(p+0x12c+*(int*)(p+0x128)*2)=*(short*)(object+0x54);
      ++*(int*)(p+0x128);break;
@@ -96,7 +96,7 @@ void _func_00027C80(int param_1)
 {
   int _func_0005C5E0(...);
   int _func_00012D60(...);
-  int _func_0009D3E0(...);
+  int object_activate(...);
   extern int _D_002ED3D8;
   int iVar1 = *(int *)(param_1 + 0x114);
   if (iVar1 != 4) {
@@ -104,7 +104,7 @@ void _func_00027C80(int param_1)
     if (iVar1 == 6 || iVar1 == 7 || iVar1 == 8) _func_0005C5E0(param_1 + 0x140);
     *(int *)(param_1 + 0x114) = 4;
     _func_00012D60(param_1, 0);
-    _func_0009D3E0(param_1);
+    object_activate(param_1);
   }
 }
 

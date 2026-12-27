@@ -178,7 +178,7 @@ void func_000EB340(void)
   void func_000696A0(void *, float, void *, int);
   char func_00069E60(void *, void *, void *, void *, int);
   void func_00012040(int, int);
-  void func_0009D3E0(int);
+  void object_activate(int);
   void func_0009D280(int);
   float *func_0009C7A0(int, void *, int);
   __declspec(align(16)) Matrix matA;
@@ -209,7 +209,7 @@ void func_000EB340(void)
   }
   func_00012040(obj, D_00324514);
   func_00012040(D_00324194, D_00324514);
-  func_0009D3E0(D_00324194);
+  object_activate(D_00324194);
   func_0009D280(D_00307DF8);
   D_00324190 = 0;
   *func_0009C7A0(obj, &D_001D2AF8, 0) = 1.0f;

@@ -16,7 +16,7 @@ void func_000A9E10(void)
   extern char D_00313160, D_001D7F8C, D_001D7F7C, D_003130D8, D_00313430;
   static float next_time;
   extern float g_game_time, D_001D27F4, D_001D29F4, D_001D27EC, D_001D27B0, D_003130AC, D_001D7F9C;
-  int func_001100A0(...); int func_00107C40(...); int func_0009D3E0(...); int func_0005CCC0(...);
+  int func_001100A0(...); int func_00107C40(...); int object_activate(...); int func_0005CCC0(...);
   int func_00110420(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...);
   int func_00110480(...); int func_0005F7D0(...); int func_000F8FA0(...); int func_0002D7B0(...);
   int func_00103210(...); int sound_play(...); int func_0009D280(...); int func_0002DF20(...);
@@ -61,8 +61,8 @@ void func_000A9E10(void)
   case 1:
     func_00107C40(D_00325194, D_003130F4, D_003130F4);
     func_00107C40(D_00325194, D_003130A0, D_003130A0);
-    func_0009D3E0(D_003130F4);
-    func_0009D3E0(D_003130A0);
+    object_activate(D_003130F4);
+    object_activate(D_003130A0);
     next_time = g_game_time + 1.5f;
     state = 2;
     func_0005CCC0(0xd);

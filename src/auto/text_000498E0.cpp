@@ -370,7 +370,7 @@ void func_0007A5C0(int, int);
 int func_000F91D0(int);
 void func_00110420(int, int);
 void func_00110480(int, int, int);
-void func_0009D3E0(int);
+void object_activate(int);
 void func_0012F120(void *);
 void func_000475E0(void *, void *, void *, float, int);
 void func_00047F00(int, void *, void *, int, int, int, int);
@@ -804,7 +804,7 @@ void _func_0004A580(int a)
                 r = func_000F91D0(IN(IN(a, 0x20), 8));
                 func_00110420(IN(a, 0x2c), *(int *)IN(IN(a, 0x2c), 0x2c));
                 func_00110480(IN(r, 0xe0), IN(a, 0x2c), 8);
-                func_0009D3E0(a);
+                object_activate(a);
                 *(unsigned short *)(a + 0x10) = (*(unsigned short *)(a + 0x10) & 0xff7f) | 0x100;
             }
         }

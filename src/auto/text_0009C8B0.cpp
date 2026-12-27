@@ -230,7 +230,7 @@ void func_0009D2B0(int p)
   func_000F8FA0(p);
 }
 
-void func_0009D3E0(int p)
+void object_activate(int p)
 {
   int func_0009D2B0(...);
   unsigned short flags = *(unsigned short *)(p + 0x10);

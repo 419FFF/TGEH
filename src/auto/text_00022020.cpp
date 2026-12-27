@@ -26,7 +26,7 @@ extern "C" int func_00045F80(int, void *);
 extern "C" void func_00046F90(int, int, int, float, float, void *);
 extern "C" int func_000492F0(int, void *, void *);
 extern "C" int func_00046300(int, void *);
-extern "C" void func_0009D3E0(int);
+extern "C" void object_activate(int);
 extern "C" void func_000A28D0(int);
 extern "C" void func_000A2910(int);
 extern "C" void func_000A2950(int);
@@ -169,7 +169,7 @@ void func_00022020(int actor)
       break;
 
     case 6:
-      func_0009D3E0(actor);
+      object_activate(actor);
       break;
 
     case 7:

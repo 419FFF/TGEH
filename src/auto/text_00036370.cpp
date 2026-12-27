@@ -78,7 +78,7 @@ void func_00036370(int object, int* state)
     void func_0012F730(...);
     void func_0012F120(...);
     void func_0012EE00(...);
-    void func_0009D3E0(...);
+    void object_activate(...);
     int find_object_by_name(...);
     void func_001105E0(...);
     void func_00110000(...);
@@ -137,7 +137,7 @@ void func_00036370(int object, int* state)
                     state[0x27] = 0xc2c80000;
                     state[0x6c] = work.query.surface;
                     _func_0013E469(work.name, &D_001D3CB8, *(int*)(object + 0xc));
-                    func_0009D3E0(find_object_by_name(work.name));
+                    object_activate(find_object_by_name(work.name));
                     func_00011CB0(state + 4, work.previous);
                     *(float*)(state + 0x11) = work.query.height - D_002EE84C;
                     *(int*)(object + 0xf4) = *(int*)&_D_002EE848;

@@ -25,7 +25,7 @@ void _func_000E61A0(void)
   int func_001105E0(int, Mat *, int);
   int func_0009D280(int);
   int func_00110060(int, Mat *);
-  int func_0009D3E0(int);
+  int object_activate(int);
   int func_00103210(char *);
   int func_00103990(int, int);
   Vec4 v = {0.0f, 0.0f, 0.0f, 0.0f};
@@ -92,7 +92,7 @@ void _func_000E61A0(void)
   if (!D_003227C8)
     visible = false;
   if (!D_003227C8 || (D_003234A8++ & 8))
-    func_0009D3E0(D_003227E4);
+    object_activate(D_003227E4);
   if (visible & !D_003234AC)
     func_00103990(func_00103210(D_001DC1D0), 0);
   D_003234AC = visible;

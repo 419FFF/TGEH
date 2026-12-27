@@ -90,7 +90,7 @@
             D_0032490C = -D_0032490C;
             D_00324910 = -D_00324910;
         }
-        func_0009D3E0(g_player);
+        object_activate(g_player);
         func_000B5860();
         D_003248E0 = 1;
         D_0032492C = 0.0f;

@@ -36,7 +36,7 @@ void func_00057760(void *self)
   int func_000F91D0(int);
   void func_00110420(int, int);
   void func_00110480(int, int, int);
-  void func_0009D3E0(int);
+  void object_activate(int);
   void func_0007C4C0(int);
   float func_00011D40(int);
   void func_00028B40(int);
@@ -175,7 +175,7 @@ void func_00057760(void *self)
         int object = *(int *)(p + 0x2c);
         func_00110420(object, **(int **)(object + 0x2c));
         func_00110480(*(int *)(model + 0xe0), *(int *)(p + 0x2c), 8);
-        func_0009D3E0(p);
+        object_activate(p);
         *(unsigned short *)(p + 0x10) = (*(unsigned short *)(p + 0x10) & 0xff7f) | 0x100;
       }
     }

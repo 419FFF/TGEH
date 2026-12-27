@@ -240,7 +240,7 @@ void func_000EA0D0(int param_1)
   int func_00110330(...);
   extern int D_00324194;
   extern int D_00324198;
-  int func_0009D3E0(...);
+  int object_activate(...);
   int func_0009D280(...);
   int func_00110300(...);
   extern char D_001DC6F4;
@@ -258,9 +258,9 @@ void func_000EA0D0(int param_1)
   func_00110330(*(int *)(param_1 + 0x2c), 0);
   func_00110330(*(int *)(D_00324194 + 0x2c), 1);
   func_00110330(*(int *)(D_00324198 + 0x2c), 0);
-  func_0009D3E0(param_1);
+  object_activate(param_1);
   func_0009D280(D_00324194);
-  func_0009D3E0(D_00324198);
+  object_activate(D_00324198);
   func_00110330(func_00110300(*(int *)(D_00324194 + 0x2c), &D_001DC6F4, 0x18), 1);
   func_000120B0(param_1 + 0x150, 0xbf800000, 0, 1);
   func_00110060(*(int *)(param_1 + 0x2c), m);
@@ -276,7 +276,7 @@ void func_000EA1C0(int param_1)
 {
   extern int g_player, D_00324194, D_00324198, D_00324190, D_003241F8;
   extern char D_001DC6F4, D_001DC6E8, D_003241E8;
-  int func_0003F820(...), func_0009D3E0(...), func_0009D280(...), func_00110300(...), func_00110330(...);
+  int func_0003F820(...), object_activate(...), func_0009D280(...), func_00110300(...), func_00110330(...);
   int func_00110060(...), func_0012F7A0(...), func_001105E0(...), func_00110000(...), sound_find(...), sound_play(...);
   int *state;
   int sound;
@@ -286,7 +286,7 @@ void func_000EA1C0(int param_1)
   state = *(int **)(g_player + 0x110);
   func_0003F820(g_player, state);
   *state = 1;
-  func_0009D3E0(g_player);
+  object_activate(g_player);
   func_0009D280(D_00324194);
   func_00110330(func_00110300(*(int *)(D_00324194 + 0x2c), &D_001DC6F4, 0x18), 0);
   func_00110330(*(int *)(g_player + 0x2c), 0);
@@ -314,10 +314,10 @@ void func_000EA330(int param_1)
 {
   extern int g_player,D_00324194,D_00324514,D_00323F20,D_00324190;
   extern char D_001D2AF8,D_003244D0;
-  int func_00110330(...),func_0009D3E0(...),func_0009D280(...),func_00012040(...),object_get_property(...),func_00110060(...);
+  int func_00110330(...),object_activate(...),func_0009D280(...),func_00012040(...),object_get_property(...),func_00110060(...);
   **(int **)(g_player+0x110)=2;
   func_00110330(*(int*)(D_00324194+0x2c),0); func_00110330(*(int*)(g_player+0x2c),1);
-  func_0009D3E0(D_00324194); func_0009D280(g_player);
+  object_activate(D_00324194); func_0009D280(g_player);
   D_00323F20=1; func_00012040(param_1,D_00324514); func_00012040(D_00324194,D_00324514);
   D_00324190=0; int *p=(int*)object_get_property(param_1,&D_001D2AF8,0); *p=0x3f800000;
   func_00110060(*(int*)(param_1+0x2c),&D_003244D0);

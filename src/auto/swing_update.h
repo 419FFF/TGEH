@@ -26,7 +26,7 @@
     float func_000A2310(char *);
     void func_00029CB0(SwingObject *);
     void func_00088A50(int, float, int);
-    void func_0009D3E0(SwingObject *);
+    void object_activate(SwingObject *);
     float *object_get_property(SwingObject *, char *, int);
     void func_000ECB20(int, float, float);
     void func_0012F120(SwingMtx *);
@@ -204,7 +204,7 @@
     }
     switch (self->dying) {
     case 3:
-        func_0009D3E0(object);
+        object_activate(object);
         return;
     case 2:
         if (self->dieTime < g_game_time) {

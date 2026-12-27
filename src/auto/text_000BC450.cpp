@@ -42,7 +42,7 @@ int func_0008F610(int);
 int func_0008F740(int);
 int func_0005CCC0(int);
 void func_0002DF20(int);
-int func_0009D3E0(int);
+int object_activate(int);
 int func_0009D640(int);
 void func_0010F8A0();
 void func_0011BE30();
@@ -266,7 +266,7 @@ void func_000BC800(void)
   func_0002DF20(g_player);
   func_00012040(g_player, *(int *)(ent + 0xe0));
   D_00314B28 = 2;
-  func_0009D3E0(obj);
+  object_activate(obj);
   func_0009D640(obj);
   func_0010F8A0();
   func_0010F8A0();

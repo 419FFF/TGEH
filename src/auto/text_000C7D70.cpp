@@ -199,7 +199,7 @@ void _func_000C8180(int param_1)
   GtObj *find_object_by_name(char *);
   int func_00110060(void *, void *);
   GtPath *func_0009CBF0(GtObj *, char *);
-  int func_0009D3E0(...);
+  int object_activate(...);
   int func_0005CCC0(...);
   int func_0005CCE0(...);
   int func_0011F270(int *, float, float *, float *);
@@ -225,7 +225,7 @@ void _func_000C8180(int param_1)
   func_00110060(D_003161CC->unk2C, D_003161D0);
   D_00316210 = func_0009CBF0(D_003161CC, D_001DA848);
   D_00316214 = D_00316210->count;
-  func_0009D3E0(D_00307DF8);
+  object_activate(D_00307DF8);
   func_0005CCC0(4);
   func_0005CCE0(1);
   D_00316220 = 0.0f;
@@ -245,7 +245,7 @@ void _func_000C8180(int param_1)
     func_0013E469(name, D_001DA83C, i + 1);
     D_003163F0[i].obj = func_0009C6A0(D_003161CC, name);
     D_003163F0[i].unk4 = 0;
-    func_0009D3E0(D_003163F0[i].obj);
+    object_activate(D_003163F0[i].obj);
     D_003163F0[i].points = 0;
     if (func_0013F2E9(*D_003163F0[i].obj->info, D_001DA828) == 0) {
       D_003163F0[i].type = 0;
@@ -273,7 +273,7 @@ void _func_000C8180(int param_1)
   for (i = 0; i < 8; i++)
     ((SlotFlag *)D_00316854)[i].set = 0;
   D_0031691C = find_object_by_name(D_001DA7A4);
-  func_0009D3E0(D_0031691C);
+  object_activate(D_0031691C);
   D_00316920 = 0.0f;
   D_00316924 = 0;
   D_00316928 = find_object_by_name(D_001DA794);
@@ -281,7 +281,7 @@ void _func_000C8180(int param_1)
   D_0031692C = find_object_by_name(D_001DA774);
   D_0031692C->unk14 = 0;
   func_00088990(D_0031692C->unk2C, 0, 0, 1);
-  func_0009D3E0(D_0031692C);
+  object_activate(D_0031692C);
   D_003161C0 = 0;
   D_003161C4 = 0.0f;
   func_000A29C0(1);
@@ -368,7 +368,7 @@ void func_000C85E0(void)
   extern Mtx_C85E0 D_00316180;
   extern Ent_C85E0 D_003163F0[25];
   void func_00088A50(int, float, int);
-  int func_0009D3E0(...);
+  int object_activate(...);
   int func_0009D280(...);
   float func_000C8100(float);
   int func_0011F270(int, float, void *, int);
@@ -409,7 +409,7 @@ void func_000C85E0(void)
     if (D_0031621C > D_003163F0[i].f8) {
       func_00088A50(*(int *)(D_003163F0[i].obj + 0x2c), 1.0f, 1);
       D_003163F0[i].active = 0;
-      func_0009D3E0(D_003163F0[i].obj);
+      object_activate(D_003163F0[i].obj);
     } else {
       float pos[4];
       float origin[4];

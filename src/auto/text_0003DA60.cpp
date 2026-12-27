@@ -427,7 +427,7 @@ void func_0003E880(int param_1, int *param_2)
   extern int D_00307DF8;
   extern char D_001D4828;
   int func_00103990(...);
-  int func_0009D3E0(...);
+  int object_activate(...);
   int func_000A1D10(...);
   struct Point { int x, y, z; };
   struct Body { char pad0[0x2c]; int frame; char pad30[0x28]; int *parts; };
@@ -475,7 +475,7 @@ void func_0003E880(int param_1, int *param_2)
   case 1:
     if (func_000A1F50(actor->effect) == 0) {
       func_000A1D10(actor->effect, 1, actor->end->x, actor->end->y, actor->end->z, 0);
-      func_0009D3E0(actor->body);
+      object_activate(actor->body);
       actor->phase = 2;
     }
     break;

@@ -111,7 +111,7 @@ void _func_000A86D0(void)
   extern int D_00312DA8, D_00312DAC, D_00308158, D_00312D8C;
   int find_object_by_name(char *);
   float *func_0009C7A0(int, char *, int);
-  void func_0009D3E0(int);
+  void object_activate(int);
   int func_00100540(char *);
   void func_000A7D80(void);
   void func_000A7E60(void);
@@ -127,7 +127,7 @@ void _func_000A86D0(void)
   D_00312DA8 = -1;
   D_00312DAC = (int)func_0009C7A0(D_00308158, &D_001D7AC8, 0);
   if (*func_0009C7A0(D_00308158, &D_001D7AB8, 0) != 0.0f) {
-    func_0009D3E0(find_object_by_name(&D_001D7AAC));
+    object_activate(find_object_by_name(&D_001D7AAC));
   }
   D_00312D8C = func_00100540(&D_001D7AA4);
   func_000A7D80();
@@ -156,7 +156,7 @@ void func_000A87A0(void)
   void func_001006C0(int);
   int func_0009CBE0(...);
   void func_0009D280(...);
-  void func_0009D3E0(...);
+  void object_activate(...);
   int func_0013E469(char *, char *, ...);
   void func_00110060(int, void *);
   void func_0012F120(void *);
@@ -188,7 +188,7 @@ void func_000A87A0(void)
       n = 0;
       do {
         func_0013E469(buf, &D_001D7AD8, n + 1);
-        func_0009D3E0(func_0009CBE0(buf));
+        object_activate(func_0009CBE0(buf));
         n = n + 1;
       } while (n != 4);
     }
