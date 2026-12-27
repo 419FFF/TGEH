@@ -61,6 +61,9 @@ int func_000A6690(void) {
 }
 
 #pragma optimize("b", off)
+/* Lays out the menu's row of items: two views are set up first, then `count` items
+   are spaced evenly around the middle of the row, each at y = 560 with its text.
+   Does nothing in menu modes 2, 5 and 6. */
 void func_000A66A0(void)
 {
   extern int D_003080AC, D_00312B00;
@@ -78,8 +81,8 @@ void func_000A66A0(void)
   extern int D_003129B0;
   extern int func_000845F0(float, float, float, float, float, float, float, int, char *, int);
   extern int func_0012F120(char *);
-  volatile float halfCount;
-  struct { float start; int index; } layout;
+  volatile float half_count;
+  struct { float start; int index; } row;
   int count;
 
   if (D_00312B00 != 0 && D_003080AC != 5 && D_003080AC != 6 && D_003080AC != 2)
@@ -89,38 +92,38 @@ void func_000A66A0(void)
     func_000845F0(D_00312A10, D_00312A14, D_00312A18, D_00312A1C, 0.523598373f, 1000.0f,
                   4.0f / 3.0f, D_00312A20, D_00312A30, 1);
     count = D_001E48B8[D_00314ED8];
-    *(volatile int *)&layout.index = count + 1;
-    D_00314E78 = ((double)D_00312A10 - D_00312A90) / (float)layout.index;
+    *(volatile int *)&row.index = count + 1;
+    D_00314E78 = ((double)D_00312A10 - D_00312A90) / (float)row.index;
     if (count & 1) {
-      layout.index = count >> 1;
-      double half = (double)layout.index;
-      halfCount = (float)half;
-      layout.start = half * D_00314E78;
-      layout.start = D_001D2800 - layout.start;
+      row.index = count >> 1;
+      double half = (double)row.index;
+      half_count = (float)half;
+      row.start = half * D_00314E78;
+      row.start = D_001D2800 - row.start;
     } else {
-      layout.index = count >> 1;
-      double half = (double)layout.index;
-      halfCount = (float)half;
-      layout.start = half * D_00314E78;
+      row.index = count >> 1;
+      double half = (double)row.index;
+      half_count = (float)half;
+      row.start = half * D_00314E78;
       double adjustment = D_00314E78;
       adjustment *= D_001D27EC;
-      layout.start = D_001D2800 - layout.start + adjustment;
+      row.start = D_001D2800 - row.start + adjustment;
     }
-    for (layout.index = 0; layout.index < count; layout.index++) {
+    for (row.index = 0; row.index < count; row.index++) {
         *(int *)&D_00312934 = 0x43160000;
         *(int *)&D_00312938 = 0x440c0000;
         D_0031293C = 560.0f;
-        D_00312930 = (float)((float)layout.index * (double)D_00314E78 + layout.start);
+        D_00312930 = (float)((float)row.index * (double)D_00314E78 + row.start);
         func_0012F120(D_00312950);
         func_000845F0(D_00312930, D_00312934, D_00312938, D_0031293C, 0.523598373f, 1000.0f,
                       4.0f / 3.0f, D_00312940, D_00312950, 1);
     }
-    double position = halfCount;
+    double position = half_count;
     position += *(volatile float *)&D_00312A80;
     *(volatile int *)&D_003129A4 = 0x43160000;
     *(volatile int *)&D_003129A8 = 0x440c0000;
     *(volatile float *)&D_003129AC = 560.0f;
-    D_003129A0 = (float)((float)position * (double) *(volatile float *)&D_00314E78 + layout.start);
+    D_003129A0 = (float)((float)position * (double) *(volatile float *)&D_00314E78 + row.start);
     func_0012F120(D_003129C0);
     func_000845F0(D_003129A0, D_003129A4, D_003129A8, D_003129AC, 0.523598373f, 1000.0f,
                   4.0f / 3.0f, D_003129B0, D_003129C0, 1);
