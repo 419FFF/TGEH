@@ -146,16 +146,20 @@ char *read_token(char *s, char *out)
 char *skip_blanks(char *p) { while (*p == ' ' || *p == '\t') p++; return p; }
 
 #pragma intrinsic(strlen, strcpy, strcat, memcpy)
+/* Parses one line of a level script (an if / else / endif line, or an object
+   command with its argument list) into the next entry of the script's entry
+   table (param_1 + 0x28, count at +6). The entry gets its keyword id, and its
+   argument strings are copied into the string pool (g_string_pool). */
 void parse_script_line(int param_1, char **param_2)
 {
   int strnicmp_ci(...);
   int stricmp_ci(...);
   extern char str_comment[];
   extern char str_if[];
-  extern char D_001D87CC[];
   extern char str_else[];
-  extern char D_001D87BC[];
   extern char str_endif[];
+  extern char D_001D87CC[];
+  extern char D_001D87BC[];
   extern char D_001D87B0[];
   extern char D_001D87AC[];
   extern char D_001D87A8[];
@@ -163,110 +167,109 @@ void parse_script_line(int param_1, char **param_2)
   char *read_token(...);
   char *skip_blanks(...);
   short find_keyword(...);
-  int func_00117100(...);
-  int func_00116A90(...);
-  int func_00117130(...);
+  int _func_00116A90(...);
+  int _func_00117100(...);
+  int _func_00117130(...);
   int string_pool_add(...);
   int len;
-  char buf[0x80];
-  char tab[16][0x80];
-  char *p, *q, *r, *s;
-  short *e;
-  short sv;
-  int n;
-  unsigned short i;
+  char word[0x80];
+  char args[16][0x80];
+  char *cur, *scan, *end, *start, *tail;
+  short *entry;
+  short kw;
+  unsigned short row;
 
-  p = *param_2;
-  while (*p == ' ' || *p == '\t') p++;
-  if (strnicmp_ci(p, str_comment, 2) == 0) return;
-  len = strlen(p);
+  cur = *param_2;
+  while (*cur == ' ' || *cur == '\t') cur++;
+  if (strnicmp_ci(cur, str_comment, 2) == 0) return;
+  len = strlen(cur);
   if (len == 0) return;
-  for (i = 0; i < 16; i++) tab[i][0] = 0;
+  for (row = 0; row < 16; row++) args[row][0] = 0;
   {
-    unsigned short *cnt = (unsigned short *)(param_1 + 6);
-    e = (short *)(*(int *)(param_1 + 0x28) + *cnt * 8);
-    (*cnt)++;
+    unsigned short *count = (unsigned short *)(param_1 + 6);
+    entry = (short *)(*(int *)(param_1 + 0x28) + *count * 8);
+    (*count)++;
   }
-  p = read_token(p, buf);
-  sv = find_keyword(buf);
-  if (sv >= 0) {
-    q = p;
-    while (*q == ' ' || *q == '\t') q++;
-    *e = sv;
-    p = q;
-    while (*p != ')') {
-      p++;
-      while (*p == ' ' || *p == '\t') p++;
-      q = p; s = p; r = p;
+  cur = read_token(cur, word);
+  kw = find_keyword(word);
+  if (kw >= 0) {
+    scan = cur;
+    while (*scan == ' ' || *scan == '\t') scan++;
+    *entry = kw;
+    cur = scan;
+    while (*cur != ')') {
+      cur++;
+      while (*cur == ' ' || *cur == '\t') cur++;
+      scan = cur; start = cur; end = cur;
       {
-        bool inq = false;
-        for (; *q && (inq || (*q != ',' && *q != ')')); q++) {
-          if (*q == '"') inq = !inq;
-          if (*q != ' ' && *q != '\t') r = q + 1;
+        bool in_quote = false;
+        for (; *scan && (in_quote || (*scan != ',' && *scan != ')')); scan++) {
+          if (*scan == '"') in_quote = !in_quote;
+          if (*scan != ' ' && *scan != '\t') end = scan + 1;
         }
       }
-      memcpy(tab[(unsigned short)e[1]], s, r - s);
-      tab[(unsigned short)e[1]][r - s] = 0;
-      e[1]++;
-      p = q;
+      memcpy(args[(unsigned short)entry[1]], start, end - start);
+      args[(unsigned short)entry[1]][end - start] = 0;
+      entry[1]++;
+      cur = scan;
     }
-  } else if (stricmp_ci(buf, str_if) == 0) {
-    *e = find_keyword(D_001D87CC);
-    while (*p == ' ' || *p == '\t') p++;
-    q = read_token(p, buf);
-    strcpy(tab[(unsigned short)e[1]], buf);
-    e[1]++;
-    r = q;
-    while (*r == ' ' || *r == '\t') r++;
-    r = read_token(r, buf);
-    strcpy(tab[(unsigned short)e[1]], "\"");
-    strcat(tab[(unsigned short)e[1]], buf);
-    strcat(tab[(unsigned short)e[1]], "\"");
-    e[1]++;
-    s = r;
-    while (*s == ' ' || *s == '\t') s++;
-    s = read_token(s, buf);
-    strcpy(tab[(unsigned short)e[1]], buf);
-    e[1]++;
-    q = s;
-    while (*q == ' ' || *q == '\t') q++;
-    s = read_token(q, buf);
-    while (*s == ' ' || *s == '\t') s++;
-  } else if (stricmp_ci(buf, str_else) == 0) {
-    *e = find_keyword(D_001D87BC);
-    while (*p == ' ' || *p == '\t') p++;
-  } else if (stricmp_ci(buf, str_endif) == 0) {
-    *e = find_keyword(D_001D87B0);
+  } else if (stricmp_ci(word, str_if) == 0) {
+    *entry = find_keyword(D_001D87CC);
+    while (*cur == ' ' || *cur == '\t') cur++;
+    scan = read_token(cur, word);
+    strcpy(args[(unsigned short)entry[1]], word);
+    entry[1]++;
+    end = scan;
+    while (*end == ' ' || *end == '\t') end++;
+    end = read_token(end, word);
+    strcpy(args[(unsigned short)entry[1]], "\"");
+    strcat(args[(unsigned short)entry[1]], word);
+    strcat(args[(unsigned short)entry[1]], "\"");
+    entry[1]++;
+    start = end;
+    while (*start == ' ' || *start == '\t') start++;
+    start = read_token(start, word);
+    strcpy(args[(unsigned short)entry[1]], word);
+    entry[1]++;
+    scan = start;
+    while (*scan == ' ' || *scan == '\t') scan++;
+    start = read_token(scan, word);
+    while (*start == ' ' || *start == '\t') start++;
+  } else if (stricmp_ci(word, str_else) == 0) {
+    *entry = find_keyword(D_001D87BC);
+    while (*cur == ' ' || *cur == '\t') cur++;
+  } else if (stricmp_ci(word, str_endif) == 0) {
+    *entry = find_keyword(D_001D87B0);
   } else {
-    *e = find_keyword(D_001D87AC);
-    strcpy(tab[(unsigned short)e[1]], buf);
-    e[1]++;
-    q = skip_blanks(p);
-    q = read_token(q, buf);
-    q = skip_blanks(q);
-    q = read_token(q, buf);
-    strcpy(tab[(unsigned short)e[1]], buf);
-    e[1]++;
-    s = skip_blanks(q);
-    if (*s) {
-      *e = find_keyword(D_001D87A8);
-      r = read_token(s, buf);
-      strcpy(tab[(unsigned short)e[1]], "\"");
-      strcat(tab[(unsigned short)e[1]], buf);
-      strcat(tab[(unsigned short)e[1]], "\"");
-      e[1]++;
-      read_token(skip_blanks(r), buf);
-      strcpy(tab[(unsigned short)e[1]], buf);
-      e[1]++;
+    *entry = find_keyword(D_001D87AC);
+    strcpy(args[(unsigned short)entry[1]], word);
+    entry[1]++;
+    tail = skip_blanks(cur);
+    tail = read_token(tail, word);
+    tail = skip_blanks(tail);
+    tail = read_token(tail, word);
+    strcpy(args[(unsigned short)entry[1]], word);
+    entry[1]++;
+    start = skip_blanks(tail);
+    if (*start) {
+      *entry = find_keyword(D_001D87A8);
+      end = read_token(start, word);
+      strcpy(args[(unsigned short)entry[1]], "\"");
+      strcat(args[(unsigned short)entry[1]], word);
+      strcat(args[(unsigned short)entry[1]], "\"");
+      entry[1]++;
+      read_token(skip_blanks(end), word);
+      strcpy(args[(unsigned short)entry[1]], word);
+      entry[1]++;
     }
   }
-  func_00117100();
-  *(int *)(e + 2) = func_00116A90((unsigned short)e[1] << 2, 1, 1);
-  func_00117130();
-  for (sv = 0; sv < (unsigned short)e[1]; sv++) {
-    *(int *)(*(int *)(e + 2) + sv * 4) = string_pool_add(g_string_pool, tab[sv]);
+  _func_00117100();
+  *(int *)(entry + 2) = _func_00116A90((unsigned short)entry[1] << 2, 1, 1);
+  _func_00117130();
+  for (kw = 0; kw < (unsigned short)entry[1]; kw++) {
+    *(int *)(*(int *)(entry + 2) + kw * 4) = string_pool_add(g_string_pool, args[kw]);
   }
-  *(unsigned *)(param_1 + 0x2c) += (unsigned short)e[1];
+  *(unsigned *)(param_1 + 0x2c) += (unsigned short)entry[1];
 }
 int func_000AE8D0(int *p) { int x = ++p[5]; return x * 0x34 + p[6] - 0x34; }
 
