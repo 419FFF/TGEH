@@ -285,6 +285,8 @@ static __declspec(noinline) void func_0008DEC0(char *self, float *out, int cente
   }
 }
 #pragma optimize("y", on)
+// Places the shadow quads of an object on a 200-unit grid around it, facing the camera
+// heading, and draws each one that is over the ground (or all of them when force is set).
 static __declspec(noinline) void func_0008E140(int *entry, float *camera, char force)
 {
   void func_00011CB0(void *, int);
@@ -307,8 +309,8 @@ static __declspec(noinline) void func_0008E140(int *entry, float *camera, char f
   float sine;
   float cosine;
   float heading;
-  int cellX;
-  int cellZ;
+  int cell_x;
+  int cell_z;
   int i;
   int object = *entry;
 
@@ -316,10 +318,10 @@ static __declspec(noinline) void func_0008E140(int *entry, float *camera, char f
   world.row[3].x = camera[12];
   world.row[3].y = *(float *)(object + 0x4c) + *(float *)(object + 0x58);
   world.row[3].z = camera[14];
-  cellX = func_00131460((world.row[3].x - *(float *)(object + 0x48)) * 0.005f);
-  cellZ = func_00131460((world.row[3].z - *(float *)(*entry + 0x50)) * 0.005f);
-  world.row[3].x = cellX * 200.0f + *(float *)(*entry + 0x48);
-  world.row[3].z = cellZ * 200.0f + *(float *)(*entry + 0x50);
+  cell_x = func_00131460((world.row[3].x - *(float *)(object + 0x48)) * 0.005f);
+  cell_z = func_00131460((world.row[3].z - *(float *)(*entry + 0x50)) * 0.005f);
+  world.row[3].x = cell_x * 200.0f + *(float *)(*entry + 0x48);
+  world.row[3].z = cell_z * 200.0f + *(float *)(*entry + 0x50);
   func_0008D760(entry[5], &world);
   heading = func_00131610(camera[8], camera[10]);
   func_00131270(heading, &sine, &cosine);
@@ -328,10 +330,10 @@ static __declspec(noinline) void func_0008E140(int *entry, float *camera, char f
     pos.z = cosine * points[i].z - sine * points[i].x;
     pos.x += world.row[3].x;
     pos.z += world.row[3].z;
-    cellX = func_00131460((pos.x - *(float *)(*entry + 0x48)) * 0.005f);
-    cellZ = func_00131460((pos.z - *(float *)(*entry + 0x50)) * 0.005f);
-    pos.x = cellX * 200.0f + *(float *)(*entry + 0x48);
-    pos.z = cellZ * 200.0f + *(float *)(*entry + 0x50);
+    cell_x = func_00131460((pos.x - *(float *)(*entry + 0x48)) * 0.005f);
+    cell_z = func_00131460((pos.z - *(float *)(*entry + 0x50)) * 0.005f);
+    pos.x = cell_x * 200.0f + *(float *)(*entry + 0x48);
+    pos.z = cell_z * 200.0f + *(float *)(*entry + 0x50);
     pos.y = *(float *)(*entry + 0x4c);
     if (force || _func_0008DD60(*entry, (int)&pos, 100.0f))
       func_0008D820(entry[5], pos.x - world.row[3].x, pos.z - world.row[3].z);
