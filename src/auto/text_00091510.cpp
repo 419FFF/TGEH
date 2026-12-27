@@ -11,9 +11,9 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 static __forceinline int find_91510(char *name)
 {
-    extern char D_001E4068[], D_001E45FC[];
+    extern char effect_defs[], D_001E45FC[];
     int i = 0;
-    char *p = D_001E4068;
+    char *p = effect_defs;
     do {
         if (func_0013F2E9(*(char **)p, name) == 0) return i;
         p += 0x54;
@@ -50,12 +50,12 @@ struct EffectSlot {
 };
 static __forceinline int find_effect_slot(int def)
 {
-    extern char D_001E4068[], D_00304200[];
+    extern char effect_defs[], D_00304200[];
     extern int D_00305E20;
     float best = 100000.0f;
     int slot = -1;
     for (int i = 0; i < D_00305E20; i++) {
-        if (((EffectSlot *)D_00304200)[i].type == ((EffectDef *)D_001E4068)[def].type && ((EffectSlot *)D_00304200)[i].time < best) {
+        if (((EffectSlot *)D_00304200)[i].type == ((EffectDef *)effect_defs)[def].type && ((EffectSlot *)D_00304200)[i].time < best) {
             slot = i;
             best = ((EffectSlot *)D_00304200)[i].time;
         }
@@ -102,10 +102,10 @@ void __cdecl effect_start(char *name, int b, int *c, unsigned char d, unsigned c
     __declspec(align(16)) float mat[16];
 
     {
-        extern char D_001E4068[];
+        extern char effect_defs[];
         idx = -1;
         for (i = 0; i < 17; i++) {
-            if (func_0013F2E9(*(char **)(D_001E4068 + i * 0x54), name) == 0) {
+            if (func_0013F2E9(*(char **)(effect_defs + i * 0x54), name) == 0) {
                 idx = i;
                 break;
             }
@@ -288,7 +288,7 @@ void _func_00091B50(S91B50 *s)
 
 void _func_00091CF0(void)
 {
-    extern int D_001E3FE0[], D_001E4064[], D_001E40B8[], D_001E464C[], D_001E3FE4[], D_001E4068[];
+    extern int D_001E3FE0[], D_001E4064[], D_001E40B8[], D_001E464C[], D_001E3FE4[], effect_defs[];
     extern int D_00305E20;
     extern char D_00304200[];
     int func_0011D000(int, void *);
@@ -334,7 +334,7 @@ void _func_00091CF0(void)
             } while (i < *r);
         }
         r += 0xb;
-    } while ((int)r < (int)D_001E4068);
+    } while ((int)r < (int)effect_defs);
 }
 
 void func_00091DE0(void){ extern int D_00305E20; extern S91DE0_R D_00304204[]; int func_0011CFC0(int,int); int i; for(i=0;i<D_00305E20;i++) { S91DE0_R *p=&D_00304204[i]; p->f68=0; func_0011CFC0((int)p->o+0x54,0x3727c5ac); for(int j=0;j<p->o->n;j++){ p->o->e[j].a=0; p->o->e[j].b=0; } } }
