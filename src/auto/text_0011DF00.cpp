@@ -463,31 +463,35 @@ static __forceinline void QuadraticCoefficients(float *out, float p0, float p1, 
   out[2] = p0;
 }
 
-void func_0011EC30(int param_1, int param_2)
+/* Loads a path's keyframe data into a curve state: copies the four key values
+   at +0x28..+0x34 and the ten at +0x10..+0x24 and +0x74..+0x80 into the curve,
+   computes the quadratic coefficients of each axis from its three control
+   values, and resets the curve's play position and state. */
+void func_0011EC30(int curve, int path)
 {
-  *(int *)(param_1 + 0x90) = *(int *)(param_2 + 0x28);
-  *(int *)(param_1 + 0x94) = *(int *)(param_2 + 0x2c);
-  *(int *)(param_1 + 0x98) = *(int *)(param_2 + 0x30);
-  *(int *)(param_1 + 0x9c) = *(int *)(param_2 + 0x34);
-  *(int *)(param_1 + 0x78) = *(int *)(param_2 + 0x10);
-  *(int *)(param_1 + 0x7c) = *(int *)(param_2 + 0x14);
-  *(int *)(param_1 + 0x80) = *(int *)(param_2 + 0x18);
-  *(int *)(param_1 + 0x84) = *(int *)(param_2 + 0x1c);
-  *(int *)(param_1 + 0x88) = *(int *)(param_2 + 0x20);
-  *(int *)(param_1 + 0x8c) = *(int *)(param_2 + 0x24);
-  *(int *)(param_1 + 0xdc) = *(int *)(param_2 + 0x74);
-  *(int *)(param_1 + 0xe0) = *(int *)(param_2 + 0x78);
-  *(int *)(param_1 + 0xe4) = *(int *)(param_2 + 0x7c);
-  *(int *)(param_1 + 0xe8) = *(int *)(param_2 + 0x80);
-  QuadraticCoefficients((float *)(param_1 + 0x60), *(float *)(param_2 + 4), *(float *)(param_2 + 8), *(float *)(param_2 + 0xc));
-  QuadraticCoefficients((float *)(param_1 + 0xa0), *(float *)(param_2 + 0x38), *(float *)(param_2 + 0x48), *(float *)(param_2 + 0x58));
-  QuadraticCoefficients((float *)(param_1 + 0xac), *(float *)(param_2 + 0x3c), *(float *)(param_2 + 0x4c), *(float *)(param_2 + 0x5c));
-  QuadraticCoefficients((float *)(param_1 + 0xb8), *(float *)(param_2 + 0x40), *(float *)(param_2 + 0x50), *(float *)(param_2 + 0x60));
-  QuadraticCoefficients((float *)(param_1 + 0xc4), *(float *)(param_2 + 0x44), *(float *)(param_2 + 0x54), *(float *)(param_2 + 0x64));
-  QuadraticCoefficients((float *)(param_1 + 0xd0), *(float *)(param_2 + 0x68), *(float *)(param_2 + 0x6c), *(float *)(param_2 + 0x70));
-  *(int *)(param_1 + 0x58) = 0;
-  *(int *)(param_1 + 0x5c) = 0;
-  *(char *)(param_1 + 0x54) = 1;
+  *(int *)(curve + 0x90) = *(int *)(path + 0x28);
+  *(int *)(curve + 0x94) = *(int *)(path + 0x2c);
+  *(int *)(curve + 0x98) = *(int *)(path + 0x30);
+  *(int *)(curve + 0x9c) = *(int *)(path + 0x34);
+  *(int *)(curve + 0x78) = *(int *)(path + 0x10);
+  *(int *)(curve + 0x7c) = *(int *)(path + 0x14);
+  *(int *)(curve + 0x80) = *(int *)(path + 0x18);
+  *(int *)(curve + 0x84) = *(int *)(path + 0x1c);
+  *(int *)(curve + 0x88) = *(int *)(path + 0x20);
+  *(int *)(curve + 0x8c) = *(int *)(path + 0x24);
+  *(int *)(curve + 0xdc) = *(int *)(path + 0x74);
+  *(int *)(curve + 0xe0) = *(int *)(path + 0x78);
+  *(int *)(curve + 0xe4) = *(int *)(path + 0x7c);
+  *(int *)(curve + 0xe8) = *(int *)(path + 0x80);
+  QuadraticCoefficients((float *)(curve + 0x60), *(float *)(path + 4), *(float *)(path + 8), *(float *)(path + 0xc));
+  QuadraticCoefficients((float *)(curve + 0xa0), *(float *)(path + 0x38), *(float *)(path + 0x48), *(float *)(path + 0x58));
+  QuadraticCoefficients((float *)(curve + 0xac), *(float *)(path + 0x3c), *(float *)(path + 0x4c), *(float *)(path + 0x5c));
+  QuadraticCoefficients((float *)(curve + 0xb8), *(float *)(path + 0x40), *(float *)(path + 0x50), *(float *)(path + 0x60));
+  QuadraticCoefficients((float *)(curve + 0xc4), *(float *)(path + 0x44), *(float *)(path + 0x54), *(float *)(path + 0x64));
+  QuadraticCoefficients((float *)(curve + 0xd0), *(float *)(path + 0x68), *(float *)(path + 0x6c), *(float *)(path + 0x70));
+  *(int *)(curve + 0x58) = 0;
+  *(int *)(curve + 0x5c) = 0;
+  *(char *)(curve + 0x54) = 1;
 }
 #pragma optimize("", on)
 
