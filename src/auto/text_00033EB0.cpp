@@ -30,6 +30,9 @@ static inline float remap34730(float value, float inLow, float inHigh, float out
 struct Axis34360 { float value; char pad[0x14]; };
 struct Input34360 { int s0; int type; int s8; unsigned count; Axis34360 *axes; };
 #pragma optimize("y", on)
+// Moves a player-controlled entity from the pad's stick: picks the stick angle (in the
+// camera's frame when the camera is in follow mode), chooses the move mode and speed from
+// the entity's animation state, and turns the entity to face its movement direction.
 int func_00033EB0(char *entity, char *state)
 {
     extern char *D_00307D08;
@@ -54,29 +57,29 @@ int func_00033EB0(char *entity, char *state)
     float vec3_length(const float *);
     void vec3_scale(float *, const float *, float);
 
-    float amount;
-    float angle;
-    float direction[3];
-    float raw[2];
+    float stickMagnitude;
+    float stickAngle;
+    float moveDir[3];
+    float stick[2];
     float sign;
-    float movement[4];
+    float velocity[4];
     float projected[3];
-    __declspec(align(16)) float matrix[16];
-    __declspec(align(16)) float rotation[16];
-    __declspec(align(16)) float camera[16];
+    __declspec(align(16)) float objMatrix[16];
+    __declspec(align(16)) float newMatrix[16];
+    __declspec(align(16)) float cameraMatrix[16];
     float &speed = *(float *)(state + 0x314);
     if (*(int *)(D_00307D08 + 4) == 3) {
-        angle = func_00131210((*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6]);
+        stickAngle = func_00131210((*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6]);
     } else {
-        raw[0] = (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6];
-        raw[1] = (*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6];
-        func_00131610(raw[0], raw[1]);
-        angle = func_0012E910(raw);
+        stick[0] = (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6];
+        stick[1] = (*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6];
+        func_00131610(stick[0], stick[1]);
+        stickAngle = func_0012E910(stick);
     }
     if (*(int *)(state + 0x324) == 0 && !(func_0009F820() & 0x80))
-        angle = 0.0f;
-    int mode = func_0002F380(entity, state, *(int *)(state + 0x310), angle);
-    switch (mode) {
+        stickAngle = 0.0f;
+    int moveMode = func_0002F380(entity, state, *(int *)(state + 0x310), stickAngle);
+    switch (moveMode) {
     case 0:
         object_get_property(entity, &D_001D3CD4, 0);
         speed = 0.0f;
@@ -94,80 +97,80 @@ int func_00033EB0(char *entity, char *state)
         break;
     }
 
-    movement[0] = 0.0f;
-    movement[1] = 0.0f;
-    movement[2] = speed;
+    velocity[0] = 0.0f;
+    velocity[1] = 0.0f;
+    velocity[2] = speed;
     if (*(int *)(D_00307D08 + 4) == 3) {
         if ((*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6] < 0.0f)
-            movement[2] = -movement[2];
-        func_00110060(*(int *)(entity + 0x2c), matrix);
-        func_0012FCF0(matrix, (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6] * 0.1f);
-        func_001105E0(*(int *)(entity + 0x2c), matrix, 0);
-        func_00011CB0(state + 0x10, matrix);
-        vec3_rotate(movement, matrix);
-        *(float *)(state + 0xb0) = movement[0];
-        *(float *)(state + 0xb8) = movement[2];
-        direction[0] = matrix[8];
-        direction[1] = 0.0f;
-        direction[2] = matrix[10];
-        func_0012EA60(direction);
-        vec3_scale((float *)(state + 0xb0), direction, vec3_length(movement));
-        return mode;
+            velocity[2] = -velocity[2];
+        func_00110060(*(int *)(entity + 0x2c), objMatrix);
+        func_0012FCF0(objMatrix, (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6] * 0.1f);
+        func_001105E0(*(int *)(entity + 0x2c), objMatrix, 0);
+        func_00011CB0(state + 0x10, objMatrix);
+        vec3_rotate(velocity, objMatrix);
+        *(float *)(state + 0xb0) = velocity[0];
+        *(float *)(state + 0xb8) = velocity[2];
+        moveDir[0] = objMatrix[8];
+        moveDir[1] = 0.0f;
+        moveDir[2] = objMatrix[10];
+        func_0012EA60(moveDir);
+        vec3_scale((float *)(state + 0xb0), moveDir, vec3_length(velocity));
+        return moveMode;
     }
 
-    func_00110060(*(int *)(entity + 0x2c), matrix);
-    func_00110060(D_00313B60, camera);
-    direction[0] = raw[0];
-    direction[1] = 0.0f;
-    direction[2] = raw[1];
-    vec3_rotate(direction, camera);
-    func_0012F670(projected, direction, matrix);
-    direction[1] = 0.0f;
+    func_00110060(*(int *)(entity + 0x2c), objMatrix);
+    func_00110060(D_00313B60, cameraMatrix);
+    moveDir[0] = stick[0];
+    moveDir[1] = 0.0f;
+    moveDir[2] = stick[1];
+    vec3_rotate(moveDir, cameraMatrix);
+    func_0012F670(projected, moveDir, objMatrix);
+    moveDir[1] = 0.0f;
     projected[1] = 0.0f;
-    func_0012EA60(direction);
+    func_0012EA60(moveDir);
     func_0012EA60(projected);
-    amount = func_00131610(projected[0], projected[2]);
-    sign = amount < 0.0f ? -1.0f : 1.0f;
-    amount = func_00131210(amount);
-    switch (mode) {
+    stickMagnitude = func_00131610(projected[0], projected[2]);
+    sign = stickMagnitude < 0.0f ? -1.0f : 1.0f;
+    stickMagnitude = func_00131210(stickMagnitude);
+    switch (moveMode) {
     case 0:
-        if (amount > 0.1f) {
+        if (stickMagnitude > 0.1f) {
             speed = 0.0f;
-            amount = 0.1f;
+            stickMagnitude = 0.1f;
         }
         break;
     case 1:
-        if (amount > 0.2f) {
+        if (stickMagnitude > 0.2f) {
             speed = 0.0f;
-            amount = 0.2f;
+            stickMagnitude = 0.2f;
         }
         break;
     case 2:
-        if (amount > 0.3f) {
-            amount = 0.3f;
+        if (stickMagnitude > 0.3f) {
+            stickMagnitude = 0.3f;
             speed = 0.0f;
         }
         break;
     case 3:
-        if (amount > 0.3f) {
-            amount = 0.3f;
+        if (stickMagnitude > 0.3f) {
+            stickMagnitude = 0.3f;
             speed *= 0.5f;
         }
         break;
     }
 
-    func_0012F120(rotation);
-    func_0012FE20(rotation, 0.0f, func_00131610(matrix[8], matrix[10]) + sign * amount * 0.75f, 0.0f);
-    *(float *)(state + 0xb0) = direction[0] * speed;
-    *(float *)(state + 0xb8) = direction[2] * speed;
-    rotation[12] = matrix[12];
-    rotation[13] = matrix[13];
-    rotation[14] = matrix[14];
-    if (angle != 0.0f) {
-        func_001105E0(*(int *)(entity + 0x2c), rotation, 0);
-        func_00011CB0(state + 0x10, rotation);
+    func_0012F120(newMatrix);
+    func_0012FE20(newMatrix, 0.0f, func_00131610(objMatrix[8], objMatrix[10]) + sign * stickMagnitude * 0.75f, 0.0f);
+    *(float *)(state + 0xb0) = moveDir[0] * speed;
+    *(float *)(state + 0xb8) = moveDir[2] * speed;
+    newMatrix[12] = objMatrix[12];
+    newMatrix[13] = objMatrix[13];
+    newMatrix[14] = objMatrix[14];
+    if (stickAngle != 0.0f) {
+        func_001105E0(*(int *)(entity + 0x2c), newMatrix, 0);
+        func_00011CB0(state + 0x10, newMatrix);
     }
-    return mode;
+    return moveMode;
 }
 
 void _func_00034360(Obj34360 *o, Ctl34360 *c)
