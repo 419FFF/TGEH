@@ -39,6 +39,9 @@ float _func_00066480(unsigned int *tbl, int ctx, unsigned int scale)
     return bestIdx;
 }
 
+// Computes the follow camera's transform: finds the named bone of the followed object, places the
+// camera on the spline at a point offset from that bone, aims it at a point just above the bone
+// and stores the resulting matrix in D_002EEC60.
 void func_00066590(void)
 {
   int func_00110060(...);
@@ -58,43 +61,43 @@ void func_00066590(void)
   extern E660C0 D_002EEC60;
   int bone;
   float t;
-  float a[4], b[4], c[4];
-  __declspec(align(16)) float m[16];
-  float n[16];
-  float local_d0[16];
-  float local_90[16];
-  float p[16];
+  float target[4], eye[4], dir[4];
+  __declspec(align(16)) float cam[16];
+  float tilt[16];
+  float lookRot[16];
+  float bonePose[16];
+  float boneMatrix[16];
 
-  func_00110060(*(int *)(D_00307DF8 + 0x2c), m);
+  func_00110060(*(int *)(D_00307DF8 + 0x2c), cam);
   bone = func_00115100(*(int *)(D_00307DF8 + 0x98), &D_001D5450);
-  func_00115170(*(int *)(D_00307DF8 + 0x98), bone, local_90);
-  func_0012F250(p, local_90, m);
-  t = _func_00066480((unsigned int *)(D_002F776C + 4), (int)(p + 12), 0x32);
-  spline_eval(D_002F776C + 4, t, b, c);
-  func_0012EA60(c);
-  a[0] = D_002F7774 * c[0] + b[0];
-  a[1] = D_002F7774 * c[1] + b[1];
-  a[2] = D_002F7774 * c[2] + b[2];
-  a[3] = 1.0f;
-  t = _func_00066480((unsigned int *)(D_002F776C + 4), (int)a, 0x32);
-  spline_eval(D_002F776C + 4, t, a, 0);
-  a[1] = D_002F7778 + a[1];
-  b[1] = a[1];
-  a[3] = 1.0f;
-  b[3] = 1.0f;
-  func_0012F120(local_d0);
-  func_00130620(local_d0, a, b, 0);
-  func_0012F120(n);
-  func_0012FE20(n, D_001D2A10 * D_002F777C, 0, 0);
-  func_0012F250(m, n, local_d0);
-  m[12] = a[0];
-  m[13] = a[1];
-  m[14] = a[2];
-  m[3] = 0.0f;
-  m[7] = 0.0f;
-  m[11] = 0.0f;
-  m[15] = 1.0f;
-  D_002EEC60 = *(E660C0 *)m;
+  func_00115170(*(int *)(D_00307DF8 + 0x98), bone, bonePose);
+  func_0012F250(boneMatrix, bonePose, cam);
+  t = _func_00066480((unsigned int *)(D_002F776C + 4), (int)(boneMatrix + 12), 0x32);
+  spline_eval(D_002F776C + 4, t, eye, dir);
+  func_0012EA60(dir);
+  target[0] = D_002F7774 * dir[0] + eye[0];
+  target[1] = D_002F7774 * dir[1] + eye[1];
+  target[2] = D_002F7774 * dir[2] + eye[2];
+  target[3] = 1.0f;
+  t = _func_00066480((unsigned int *)(D_002F776C + 4), (int)target, 0x32);
+  spline_eval(D_002F776C + 4, t, target, 0);
+  target[1] = D_002F7778 + target[1];
+  eye[1] = target[1];
+  target[3] = 1.0f;
+  eye[3] = 1.0f;
+  func_0012F120(lookRot);
+  func_00130620(lookRot, target, eye, 0);
+  func_0012F120(tilt);
+  func_0012FE20(tilt, D_001D2A10 * D_002F777C, 0, 0);
+  func_0012F250(cam, tilt, lookRot);
+  cam[12] = target[0];
+  cam[13] = target[1];
+  cam[14] = target[2];
+  cam[3] = 0.0f;
+  cam[7] = 0.0f;
+  cam[11] = 0.0f;
+  cam[15] = 1.0f;
+  D_002EEC60 = *(E660C0 *)cam;
 }
 
 void func_000667A0(int a0, int a1, int a2, int a3, int a4) {
