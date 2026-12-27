@@ -199,30 +199,34 @@ void func_00104B30(void)
   return;
 }
 
+// Allocates a new object of 0x150 bytes, copies the template's 0x110-byte header
+// into it, reads its properties from the object's property table, and creates
+// its child node. Returns the new object.
 void *object_clone_from_template(void *src)
 {
- int func_00116A90(...),object_create(...); float *object_get_property(...); void func_0011C410(...);
- extern int D_00326110,D_00324F80; extern char D_001DE834,D_001DE828,D_001DE81C,D_001DE810,D_001DE804,D_001DE7F8,D_001DE7EC,D_001DE7E0,D_001DE7D4,D_001DE600,D_001DE5F0,D_001DCFF4,D_001DE5BC,D_00324F78;
- char *p=(char*)func_00116A90(0x150,1,1);
- int *d=(int*)p,*q=(int*)src;
- memcpy(p,src,0x110);
- p[0x12]=9; p[0x138]=0; p[0x139]=0;
- *(int*)(p+0x2c)=object_create(&D_001DE834,D_00326110,0xe0);
- p[0x130]=(unsigned char)(long double)*object_get_property(p,&D_001DE828,0);
- p[0x131]=(unsigned char)(long double)*object_get_property(p,&D_001DE81C,0);
- p[0x132]=(unsigned char)(long double)*object_get_property(p,&D_001DE810,0);
- p[0x133]=(unsigned char)(long double)*object_get_property(p,&D_001DE804,0);
- p[0x134]=(unsigned char)(long double)*object_get_property(p,&D_001DE7F8,0);
- p[0x135]=(unsigned char)(long double)*object_get_property(p,&D_001DE7EC,0);
- p[0x136]=(unsigned char)(long double)*object_get_property(p,&D_001DE7E0,0);
- p[0x137]=(unsigned char)(long double)*object_get_property(p,&D_001DE7D4,0);
- *(int*)(p+0x144)=*(int*)object_get_property(p,&D_001DE600,0);
- *(int*)(p+0x140)=*(int*)object_get_property(p,&D_001DE5F0,0);
- *(int*)(p+0x128)=*(int*)object_get_property(p,&D_001DCFF4,0);
- *(int*)(p+0x13c)=(int)(long double)*object_get_property(p,&D_001DE5BC,0);
- func_0011C410(&D_00324F78,p+0x114,p);
- D_00324F80++;
- return p;
+  int func_00116A90(...), object_create(...); float *object_get_property(...); void func_0011C410(...);
+  extern int D_00326110, D_00324F80; extern char D_001DE834, D_001DE828, D_001DE81C, D_001DE810, D_001DE804, D_001DE7F8, D_001DE7EC, D_001DE7E0, D_001DE7D4, D_001DE600, D_001DE5F0, D_001DCFF4, D_001DE5BC, D_00324F78;
+  char *obj = (char *)func_00116A90(0x150, 1, 1);
+  memcpy(obj, src, 0x110);
+  obj[0x12] = 9;
+  obj[0x138] = 0;
+  obj[0x139] = 0;
+  *(int *)(obj + 0x2c) = object_create(&D_001DE834, D_00326110, 0xe0);
+  obj[0x130] = (unsigned char)(long double)*object_get_property(obj, &D_001DE828, 0);
+  obj[0x131] = (unsigned char)(long double)*object_get_property(obj, &D_001DE81C, 0);
+  obj[0x132] = (unsigned char)(long double)*object_get_property(obj, &D_001DE810, 0);
+  obj[0x133] = (unsigned char)(long double)*object_get_property(obj, &D_001DE804, 0);
+  obj[0x134] = (unsigned char)(long double)*object_get_property(obj, &D_001DE7F8, 0);
+  obj[0x135] = (unsigned char)(long double)*object_get_property(obj, &D_001DE7EC, 0);
+  obj[0x136] = (unsigned char)(long double)*object_get_property(obj, &D_001DE7E0, 0);
+  obj[0x137] = (unsigned char)(long double)*object_get_property(obj, &D_001DE7D4, 0);
+  *(int *)(obj + 0x144) = *(int *)object_get_property(obj, &D_001DE600, 0);
+  *(int *)(obj + 0x140) = *(int *)object_get_property(obj, &D_001DE5F0, 0);
+  *(int *)(obj + 0x128) = *(int *)object_get_property(obj, &D_001DCFF4, 0);
+  *(int *)(obj + 0x13c) = (int)(long double)*object_get_property(obj, &D_001DE5BC, 0);
+  func_0011C410(&D_00324F78, obj + 0x114, obj);
+  D_00324F80++;
+  return obj;
 }
 
 extern "C" void _ReadWriteBarrier();
