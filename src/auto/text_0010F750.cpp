@@ -110,7 +110,11 @@ static __declspec(noinline) void func_0010F930(int param_1)
   return;
 }
 
-void func_0010F970(int p0, int p1, int t0, int f0, int t1, int f1, int *m0, int *m1)
+// Creates the two nodes of a link between objects obj_a and obj_b. Node i belongs to one of them
+// and is put on the list of the other object's node types (at +0x28). A node of type 1 (a
+// transform) takes the matrices m_a and m_b, or identity when they are null, and its flags say
+// whether they are plain identity. Then the two nodes point at each other.
+void func_0010F970(int obj_a, int obj_b, int type_a, int flags_a, int type_b, int flags_b, int *m_a, int *m_b)
 {
     int func_00116A90(...), func_0012F120(...);
     extern int D_00329238;
@@ -118,22 +122,22 @@ void func_0010F970(int p0, int p1, int t0, int f0, int t1, int f1, int *m0, int 
     int kinds[2][2], links[3][2];
     int (&type)[2] = kinds[0], (&flags)[2] = kinds[1], (&objects)[2] = links[0], (&owners)[2] = links[1];
     Node *(&result)[2] = *(Node *(*)[2])links[2];
-    owners[0] = p0;
-    objects[0] = p1;
-    type[0] = t0;
-    int a = *(volatile int *)&f0;
-    owners[1] = p1;
-    objects[1] = p0;
-    type[1] = t1;
-    int c = *(volatile int *)&f1;
-    int size = t0 == 1 ? 0xa0 : 0x10;
-    if (t1 == 1) {
-        *(volatile int *)&flags[0] = a;
-        *(volatile int *)&flags[1] = c;
+    owners[0] = obj_a;
+    objects[0] = obj_b;
+    type[0] = type_a;
+    int fa = *(volatile int *)&flags_a;
+    owners[1] = obj_b;
+    objects[1] = obj_a;
+    type[1] = type_b;
+    int fb = *(volatile int *)&flags_b;
+    int size = type_a == 1 ? 0xa0 : 0x10;
+    if (type_b == 1) {
+        *(volatile int *)&flags[0] = fa;
+        *(volatile int *)&flags[1] = fb;
         size += 0xa0;
     } else {
-        *(volatile int *)&flags[0] = a;
-        *(volatile int *)&flags[1] = c;
+        *(volatile int *)&flags[0] = fa;
+        *(volatile int *)&flags[1] = fb;
         size += 0x10;
     }
     char *next = (char *)func_00116A90(size, 1, 1);
@@ -144,20 +148,20 @@ void func_0010F970(int p0, int p1, int t0, int f0, int t1, int f1, int *m0, int 
             node->x = 0;
             node->time = D_00329238;
             node->cur = 0;
-            if (m0) {
-                *(CopyBlock *)node->m = *(CopyBlock *)m0;
-                *(CopyBlock *)node->m2 = *(CopyBlock *)m1;
+            if (m_a) {
+                *(CopyBlock *)node->m = *(CopyBlock *)m_a;
+                *(CopyBlock *)node->m2 = *(CopyBlock *)m_b;
             } else {
                 func_0012F120(node->m);
                 func_0012F120(node->m2);
             }
             node->flags = 1;
             for (int r = 0; r < 4; r++) {
-                for (int c = 0; c < 4; c++) {
-                    if (r == c) {
-                        if (node->m[r][c] != 1.0f)
+                for (int col = 0; col < 4; col++) {
+                    if (r == col) {
+                        if (node->m[r][col] != 1.0f)
                             node->flags = 0;
-                    } else if (node->m[r][c] != 0.0f)
+                    } else if (node->m[r][col] != 0.0f)
                         node->flags = 0;
                 }
             }
