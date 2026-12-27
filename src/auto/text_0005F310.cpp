@@ -13,6 +13,9 @@ void camera_update(char smooth);
 
 #pragma optimize("y", on)
 
+// Cutscene/camera pass: for each of five camera angles it places the camera around the
+// target, pulls it out of geometry, updates the camera and draws the scene. Afterwards it
+// restores the saved globals and picks the final camera position from the player's state.
 void func_0005F310(char param_1)
 {
   extern float D_002EEEE0;
@@ -73,17 +76,17 @@ void func_0005F310(char param_1)
   extern float D_002EEE88;
   extern float D_002EEE9C;
   int func_00063F10(...);
-  int *piVar1;
-  bool bVar2;
-  undefined1 uVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
+  int *owner;
+  bool again;
+  undefined1 savedFlag;
+  undefined4 savedCount;
+  undefined4 savedList;
   double fVar6;
-  char cVar8;
-  char cVar9;
-  uint uVar10;
-  int iVar11;
-  uint uVar12;
+  char hit;
+  char hit2;
+  uint iter;
+  int n;
+  uint step;
   double lVar13;
   struct Vec4 { float x, y, z, w; };
   __declspec(align(16)) struct Matrix { Vec4 right, up, at, pos; };
@@ -94,33 +97,33 @@ void func_0005F310(char param_1)
   D_002EED18 = func_000F8F40(**(undefined4 **)(D_00313B60 + 0x2c));
   func_00110060(*(undefined4 *)(D_002EED64 + 0x2c),&work.follow);
   func_0005DB00();
-  uVar12 = 0;
+  step = 0;
   do {
     func_000606C0(&D_002EEE94);
     fVar6 = (double)D_002EEEDC * D_002EEEE0 * D_001D27EC * D_002EEE6C;
     work.offset.x = (D_002EEEF8 - D_002EEEE8) * fVar6 + D_002EEEE8;
     work.offset.y = (D_002EEEFC - D_002EEEEC) * fVar6 + D_002EEEEC;
-    float &local_a8 = work.offset.z;
-    local_a8 = (D_002EEF00 - D_002EEEF0) * fVar6 + D_002EEEF0;
+    float &zOffset = work.offset.z;
+    zOffset = (D_002EEF00 - D_002EEEF0) * fVar6 + D_002EEEF0;
     if (param_1 == '\0') {
-      local_a8 = local_a8 * D_001D2D4C;
+      zOffset = zOffset * D_001D2D4C;
     }
     g_cameraPosition = 0.0f;
     *(int *)&D_002EEF0C = *(int *)&work.offset.y;
     D_002EEF10 = 0.0f;
-    if (uVar12 == 0 || uVar12 == 4) {
+    if (step == 0 || step == 4) {
       goto store_z;
-    } else if (uVar12 == 1) {
-      lVar13 = -local_a8;
+    } else if (step == 1) {
+      lVar13 = -zOffset;
       goto store_n;
 store_z:
-      lVar13 = local_a8;
+      lVar13 = zOffset;
 store_n:
       D_002EEF10 = lVar13;
-    } else if (uVar12 == 2) {
-      g_cameraPosition = local_a8;
-    } else if (uVar12 == 3) {
-      g_cameraPosition = -local_a8;
+    } else if (step == 2) {
+      g_cameraPosition = zOffset;
+    } else if (step == 3) {
+      g_cameraPosition = -zOffset;
     }
     D_002EEF14 = 0x3f800000;
     vec3_rotate(&g_cameraPosition,&work.follow);
@@ -136,43 +139,43 @@ store_n:
     }
     func_00110480(**(undefined4 **)(*(int *)(D_002EED64 + 0x2c) + 0x2c),D_00313B60,8);
     func_0012E760(((undefined *)&D_002EEECC));
-    uVar3 = D_002EEEB0;
+    savedFlag = D_002EEEB0;
     _func_0005F110();
-    D_002EEEB0 = uVar3;
+    D_002EEEB0 = savedFlag;
     func_00060980();
-    uVar10 = 0;
-    bVar2 = true;
+    iter = 0;
+    again = true;
     do {
-      if (!bVar2) break;
-      bVar2 = false;
-      if (func_0005DE30()) bVar2 = true;
-      cVar9 = func_00060B60(&D_002EEE94,&g_cameraPosition,&g_cameraPosition);
-      if (cVar9 != '\0') {
+      if (!again) break;
+      again = false;
+      if (func_0005DE30()) again = true;
+      hit = func_00060B60(&D_002EEE94,&g_cameraPosition,&g_cameraPosition);
+      if (hit != '\0') {
         vec3_sub(&work.offset.x,&D_002EEE94,&g_cameraPosition);
         func_0012EA60(&work.offset.x);
         func_0012ECA0(&work.offset.x,30.0f);
         vec3_add_to(&g_cameraPosition,&work.offset);
-        bVar2 = true;
+        again = true;
       }
-      uVar10 = uVar10 + 1;
-    } while (uVar10 < 10);
+      iter = iter + 1;
+    } while (iter < 10);
     func_00060AA0();
     camera_update(0);
-    iVar11 = 0x14;
+    n = 0x14;
     do {
       func_0005E650();
       camera_update(1);
-      iVar11 = iVar11 + -1;
-    } while (iVar11 != 0);
-    cVar8 = func_00060B60(&D_002EEE94,&g_cameraPosition,&g_cameraPosition);
-    if (!cVar8 && D_002EEF0C > D_002EEE98 - D_001D35F8 &&
+      n = n + -1;
+    } while (n != 0);
+    hit2 = func_00060B60(&D_002EEE94,&g_cameraPosition,&g_cameraPosition);
+    if (!hit2 && D_002EEF0C > D_002EEE98 - D_001D35F8 &&
         func_0012E7B0(&g_cameraPosition, &D_002EEE94) > D_001D27FC)
       break;
-  } while (++uVar12 < 5);
+  } while (++step < 5);
   *(int *)&D_002EEEDC = 0x3f800000;
   func_00110000(D_00313B60);
-  uVar5 = D_002EEF78;
-  uVar4 = D_002EEF74;
+  savedCount = D_002EEF78;
+  savedList = D_002EEF74;
   D_002EEF74 = D_00307C08;
   D_002EEF78 = D_00307C04;
   work.raised.x = g_cameraPosition;
@@ -193,8 +196,8 @@ store_n:
     work.clipped.y = D_002EEE98;
     work.clipped.z = D_002EEE9C;
 LAB_00002c2c:
-    cVar8 = func_00060B60(&work.raised.x,&work.clipped.x,&work.clipped.x);
-    if (cVar8 != '\0') {
+    hit = func_00060B60(&work.raised.x,&work.clipped.x,&work.clipped.x);
+    if (hit != '\0') {
       if (work.clipped.y > D_002EEF0C) {
         D_002EEEB0 = 1;
         D_002EEE88 = work.clipped.y - D_002EEF0C;
@@ -205,23 +208,23 @@ LAB_00002c2c:
     }
   }
   else {
-    uVar12 = 0;
+    step = 0;
     D_002EEEB0 = 0;
     D_002EEE88 = 0.0f;
-    for (uVar12 = 0; uVar12 < (uint)D_002EEF78; ) {
+    for (step = 0; step < (uint)D_002EEF78; ) {
       {
         int *list = *(int *volatile *)&D_002EEF74;
-        iVar11 = list[uVar12];
-        piVar1 = *(int **)(iVar11 + 0x2c);
-        if (((piVar1 == (int *)0x0) || ((*(byte *)(*piVar1 + 0x20) & 1) == 0)) &&
-           (iVar11 = func_000F8F40(iVar11),
-           *(int *)(iVar11 + 0xe0) == **(int **)(D_00313B60 + 0x2c))) goto LAB_00002c2c;
-        uVar12 = uVar12 + 1;
+        n = list[step];
+        owner = *(int **)(n + 0x2c);
+        if (((owner == (int *)0x0) || ((*(byte *)(*owner + 0x20) & 1) == 0)) &&
+           (n = func_000F8F40(n),
+           *(int *)(n + 0xe0) == **(int **)(D_00313B60 + 0x2c))) goto LAB_00002c2c;
+        step = step + 1;
       }
     }
   }
-  D_002EEF78 = uVar5;
-  D_002EEF74 = uVar4;
+  D_002EEF78 = savedCount;
+  D_002EEF74 = savedList;
   func_00063F10();
   return;
 }
