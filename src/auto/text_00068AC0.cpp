@@ -164,7 +164,12 @@ float func_00068EA0(float a, float b, int p)
 }
 
 struct V3_00068F90 { float x, y, z; };
-void func_00068F90(float *p, float *v, bool *hit)
+/* Slides a velocity along the ground under body `p` (three points: p, p+4 and p+8).
+   If the body is not flagged 0x100, its ground normal is taken from the three points
+   and the velocity is projected onto the slope. `*grounded` is set when the body is
+   on a steep enough surface; a body that is not ahead of the slope has its velocity
+   pushed back along the slope. */
+void func_00068F90(float *body, float *vel, bool *grounded)
 {
   void func_0012E6D0(float *, float *, float *);
   void vec3_cross(float *, float *, float *);
@@ -175,51 +180,51 @@ void func_00068F90(float *p, float *v, bool *hit)
   float func_0012E8C0(float *, float *);
   void func_0012ED20(float *, float *, float);
   void func_0012E650(float *, float *);
-  float up[3], dir[3];
-  float a[3], c[3], t[3], m[3][4];
-  float r;
+  float up[3], slope_dir[3];
+  float e1[3], normal[3], axis[3], points[3][4];
+  float slope;
 
   up[0] = 0.0f; up[1] = -1.0f; up[2] = 0.0f;
-  dir[0] = 0.0f; dir[1] = 0.0f; dir[2] = 0.0f;
-  if (!(*(int *)(p + 0xf) & 0x100)) {
-    float *r1 = p + 4;
-    float *r2;
+  slope_dir[0] = 0.0f; slope_dir[1] = 0.0f; slope_dir[2] = 0.0f;
+  if (!(*(int *)(body + 0xf) & 0x100)) {
+    float *p1 = body + 4;
+    float *p2;
     {
-      float b[3];
-      func_0012E6D0(a, r1, p);
-      r2 = p + 8;
-      func_0012E6D0(b, r2, p);
-      vec3_cross(c, a, b);
+      float e2[3];
+      func_0012E6D0(e1, p1, body);
+      p2 = body + 8;
+      func_0012E6D0(e2, p2, body);
+      vec3_cross(normal, e1, e2);
     }
-    func_0012EA60(c);
-    vec3_cross(t, up, c);
-    vec3_cross(dir, t, c);
-    func_0012EA60(dir);
-    if (dir[1] > 0.0f) func_0012ECA0(dir, -1.0f);
-    m[0][0] = p[0]; m[0][1] = p[1]; m[0][2] = p[2];
-    m[1][0] = r1[0]; m[1][1] = r1[1]; m[1][2] = r1[2];
-    m[2][0] = r2[0]; m[2][1] = r2[1]; m[2][2] = r2[2];
-    r = func_00068EA0(0.52359885f, 0.78539824f, m[0]);
-    *hit = false;
-    if (r == 0.0f) *hit = true;
+    func_0012EA60(normal);
+    vec3_cross(axis, up, normal);
+    vec3_cross(slope_dir, axis, normal);
+    func_0012EA60(slope_dir);
+    if (slope_dir[1] > 0.0f) func_0012ECA0(slope_dir, -1.0f);
+    points[0][0] = body[0]; points[0][1] = body[1]; points[0][2] = body[2];
+    points[1][0] = p1[0]; points[1][1] = p1[1]; points[1][2] = p1[2];
+    points[2][0] = p2[0]; points[2][1] = p2[1]; points[2][2] = p2[2];
+    slope = func_00068EA0(0.52359885f, 0.78539824f, points[0]);
+    *grounded = false;
+    if (slope == 0.0f) *grounded = true;
     bool ahead = false;
     {
       float tmp[3];
-      if ((v[0] == 0.0f && v[2] == 0.0f) ||
-          (Vec3Normalize(tmp, v), tmp[1] = 0.0f, func_0012E8C0(tmp, dir) >= 0.0f))
+      if ((vel[0] == 0.0f && vel[2] == 0.0f) ||
+          (Vec3Normalize(tmp, vel), tmp[1] = 0.0f, func_0012E8C0(tmp, slope_dir) >= 0.0f))
         ahead = true;
     }
-    if (*hit) {
+    if (*grounded) {
       if (!ahead) {
-        r = func_0012E8C0(v, dir);
-        func_0012ED20(a, dir, r);
-        func_0012E650(v, a);
+        slope = func_0012E8C0(vel, slope_dir);
+        func_0012ED20(e1, slope_dir, slope);
+        func_0012E650(vel, e1);
       }
     } else {
       float tmp[3];
-      tmp[0] = v[0]; tmp[2] = v[2]; tmp[1] = 0.0f;
-      func_0012ECA0(tmp, r);
-      v[0] = tmp[0]; v[2] = tmp[2];
+      tmp[0] = vel[0]; tmp[2] = vel[2]; tmp[1] = 0.0f;
+      func_0012ECA0(tmp, slope);
+      vel[0] = tmp[0]; vel[2] = tmp[2];
     }
   }
 }
