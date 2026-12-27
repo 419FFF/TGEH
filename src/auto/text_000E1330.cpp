@@ -10,6 +10,10 @@ extern "C" void _ReadWriteBarrier(void);
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 #pragma optimize("y", on)
+// Star Gate puzzle step, run every frame until StarGateDone is set. Finds which dummy
+// button the player's view is at, then drives the crystal's state machine (D_0031FE8C):
+// 0 reset, 2 wait, 3 wait for a button, 4 start the move, 5 animate the gate's
+// rotation and height until the move ends, then start the next crystal.
 void stargate_update(void)
 {
   float *func_0009C7A0(int, char *, int);
@@ -40,28 +44,28 @@ void stargate_update(void)
   extern char D_001E5574[], D_001E5584[];
   extern float D_0031FE40[];
   extern float *D_0031FE80;
-  int found;
-  int n;
-  float t, a, v, h, c;
+  int button;
+  int idx;
+  float progress, angle, blend, height, sin_angle;
   float pos[4];
-  float aa[4];
-  __declspec(align(16)) float mA[16];
-  __declspec(align(16)) float mB[16];
+  float axis_angle[4];
+  __declspec(align(16)) float view_mat[16];
+  __declspec(align(16)) float node_mat[16];
 
-  found = 0;
+  button = 0;
   if (!(*func_0009C7A0(D_00308158, D_001DBBE0, 0) == 0.0f))
     return;
   D_0031FEBC = D_001E461C + D_0031FEBC;
-  func_00110060(*(int *)(D_00307DF8 + 0x2c), mA);
-  func_00110060(*(int *)(func_0009C590(D_001DBBD0) + 0x2c), mB);
-  if ((float)fabs(mA[12] - mB[12]) < D_001D35F8 && (float)fabs(mA[13] - mB[13]) < D_001D35F8 && (float)fabs(mA[14] - mB[14]) < D_001D35F8)
-    found = 1;
-  func_00110060(*(int *)(func_0009C590(D_001DBBC0) + 0x2c), mB);
-  if ((float)fabs(mA[12] - mB[12]) < D_001D35F8 && (float)fabs(mA[13] - mB[13]) < D_001D35F8 && (float)fabs(mA[14] - mB[14]) < D_001D35F8)
-    found = 2;
-  func_00110060(*(int *)(func_0009C590(D_001DBBB0) + 0x2c), mB);
-  if ((float)fabs(mA[12] - mB[12]) < D_001D35F8 && (float)fabs(mA[13] - mB[13]) < D_001D35F8 && (float)fabs(mA[14] - mB[14]) < D_001D35F8)
-    found = 3;
+  func_00110060(*(int *)(D_00307DF8 + 0x2c), view_mat);
+  func_00110060(*(int *)(func_0009C590(D_001DBBD0) + 0x2c), node_mat);
+  if ((float)fabs(view_mat[12] - node_mat[12]) < D_001D35F8 && (float)fabs(view_mat[13] - node_mat[13]) < D_001D35F8 && (float)fabs(view_mat[14] - node_mat[14]) < D_001D35F8)
+    button = 1;
+  func_00110060(*(int *)(func_0009C590(D_001DBBC0) + 0x2c), node_mat);
+  if ((float)fabs(view_mat[12] - node_mat[12]) < D_001D35F8 && (float)fabs(view_mat[13] - node_mat[13]) < D_001D35F8 && (float)fabs(view_mat[14] - node_mat[14]) < D_001D35F8)
+    button = 2;
+  func_00110060(*(int *)(func_0009C590(D_001DBBB0) + 0x2c), node_mat);
+  if ((float)fabs(view_mat[12] - node_mat[12]) < D_001D35F8 && (float)fabs(view_mat[13] - node_mat[13]) < D_001D35F8 && (float)fabs(view_mat[14] - node_mat[14]) < D_001D35F8)
+    button = 3;
   switch (D_0031FE8C) {
   case 0:
     D_0031FEBC = 0.0f;
@@ -75,9 +79,9 @@ void stargate_update(void)
     D_0031FEBC = 0.0f;
     return;
   case 3:
-    if (found != 0) {
+    if (button != 0) {
       D_0031FE8C = 4;
-      D_0031FEC4 = found;
+      D_0031FEC4 = button;
       D_0031FEBC = 0.0f;
       func_00103960(D_0031FEE0, D_0031FEEC, 0);
     }
@@ -100,31 +104,31 @@ void stargate_update(void)
     }
   case 5:
     if (D_0031FEC8 == 3) {
-      n = (int)(D_001D2A2C - (D_0031FEBC + D_0031FEBC));
-      if (n >= 0 && n <= 3)
-        func_00110330(D_0031FE94[n], 1);
+      idx = (int)(D_001D2A2C - (D_0031FEBC + D_0031FEBC));
+      if (idx >= 0 && idx <= 3)
+        func_00110330(D_0031FE94[idx], 1);
     }
-    t = D_0031FEBC / D_0031FE90;
-    if (t < D_001D27B8)
-      t = D_001D27B8;
-    else if (t > D_001D27B0)
-      t = D_001D27B0;
-    a = (t + t - D_001D27B0) * D_001D342C;
-    v = (func_00131230(a) + D_001D27B0) * D_001D27EC;
-    c = func_00131250(a);
-    func_001031A0(D_0031FEE4, c);
-    h = ((float)D_0031FE88 - (float)D_0031FE84) * v + (float)D_0031FE84;
-    func_00011CB0(mA, D_0031FE40);
+    progress = D_0031FEBC / D_0031FE90;
+    if (progress < D_001D27B8)
+      progress = D_001D27B8;
+    else if (progress > D_001D27B0)
+      progress = D_001D27B0;
+    angle = (progress + progress - D_001D27B0) * D_001D342C;
+    blend = (func_00131230(angle) + D_001D27B0) * D_001D27EC;
+    sin_angle = func_00131250(angle);
+    func_001031A0(D_0031FEE4, sin_angle);
+    height = ((float)D_0031FE88 - (float)D_0031FE84) * blend + (float)D_0031FE84;
+    func_00011CB0(view_mat, D_0031FE40);
     pos[0] = D_0031FE80[0];
     pos[1] = D_0031FE80[1];
     pos[2] = D_0031FE80[2];
-    func_0012F7A0(pos, mA);
-    aa[3] = h * -0.52359879f;
-    aa[0] = 0.0f;
-    aa[1] = 0.0f;
-    aa[2] = 1.0f;
-    func_00068DA0(mA, aa, pos);
-    func_001105E0((int)D_0031FE80, mA, 0);
+    func_0012F7A0(pos, view_mat);
+    axis_angle[3] = height * -0.52359879f;
+    axis_angle[0] = 0.0f;
+    axis_angle[1] = 0.0f;
+    axis_angle[2] = 1.0f;
+    func_00068DA0(view_mat, axis_angle, pos);
+    func_001105E0((int)D_0031FE80, view_mat, 0);
     if (!(D_0031FEBC >= D_0031FE90))
       return;
     func_00102E80(D_0031FEE4);
