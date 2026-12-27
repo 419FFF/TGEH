@@ -411,8 +411,10 @@ static __declspec(noinline) char _func_0013B570(int s, int surface, unsigned int
 }
 
 struct MovieInfo { unsigned int width, height, unk8, tracks; };
-/* Plays a movie; the high bit of `track` asks for a 5.1 mix, three stereo tracks in a row. */
-void __cdecl _func_0013B7E0(int a, int unused, unsigned int track, int (*cb)(void))
+// Plays a movie (.xmv) named by `name_id`; the high bit of `track` asks for a 5.1 mix,
+// three stereo tracks in a row. Frames are shown until the movie ends, or until
+// `frame_callback` returns nonzero.
+void __cdecl _func_0013B7E0(int name_id, int unused, unsigned int track, int (*frame_callback)(void))
 {
   extern int _func_00131920(int, void *);
   extern char *_func_0013EA50(void *, int);
@@ -449,7 +451,7 @@ void __cdecl _func_0013B7E0(int a, int unused, unsigned int track, int (*cb)(voi
   unsigned int i;
   int frames, cur;
 
-  _func_00131920(a, name);
+  _func_00131920(name_id, name);
   strcpy(_func_0013EA50(name, 0x2e), ".xmv");
   if (_func_0017DF4D(0, name, &movie) < 0) return;
   bool surround = (track >> 31) & 1;
@@ -490,7 +492,7 @@ void __cdecl _func_0013B7E0(int a, int unused, unsigned int track, int (*cb)(voi
       status = 0;
       break;
     }
-    if (frames != 0 && _func_0013B570(tex[cur ^ 1], surf[cur ^ 1], info.width, info.height, cb)) break;
+    if (frames != 0 && _func_0013B570(tex[cur ^ 1], surf[cur ^ 1], info.width, info.height, frame_callback)) break;
     if (status == 1) {
       frames++;
       cur ^= 1;
