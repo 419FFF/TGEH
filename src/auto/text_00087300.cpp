@@ -2,7 +2,9 @@
 #include "common.h"
 #include "ghidra.h"
 
-void func_00087300(int *param_1, undefined4 param_2)
+// Creates an effect emitter in *emitter: a 10x10 mesh whose vertices get random positions and
+// velocities, then the color and size buffers, then the emitter's render settings on ctx.
+void func_00087300(int *emitter, undefined4 ctx)
 {
   int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
   float func_00131760(...),func_0012EA60(...);
@@ -17,47 +19,47 @@ void func_00087300(int *param_1, undefined4 param_2)
   longdouble lVar5;
   
   iVar3 = mesh_alloc(10,10,1,4,1);
-  *param_1 = iVar3;
+  *emitter = iVar3;
  for(uVar4=0;uVar4<120;uVar4+=12) {
- *(float *)(*(int *)(*param_1+4)+uVar4)=func_00131760()-D_001D27EC;
- *(float *)(*(int *)(*param_1+4)+uVar4+4)=func_00131760()-D_001D27EC;
- *(float *)(*(int *)(*param_1+4)+uVar4+8)=func_00131760()-D_001D27EC;
- func_0012EA60((void *)(*(int *)(*param_1+4)+uVar4));
- *(float *)(*(int *)(*param_1+4)+uVar4)=func_00131760()**(float *)(*(int *)(*param_1+4)+uVar4)*D_001D2E24;
- *(float *)(*(int *)(*param_1+4)+uVar4+4)=func_00131760()**(float *)(*(int *)(*param_1+4)+uVar4+4)*D_001D4270;
- *(float *)(*(int *)(*param_1+4)+uVar4+8)=func_00131760()**(float *)(*(int *)(*param_1+4)+uVar4+8)*D_001D2E24;
- *(float *)(*(int *)(*param_1+4)+uVar4+4)=(float)((double)*(float *)(*(int *)(*param_1+4)+uVar4+4)+D_001D411C);
+ *(float *)(*(int *)(*emitter+4)+uVar4)=func_00131760()-D_001D27EC;
+ *(float *)(*(int *)(*emitter+4)+uVar4+4)=func_00131760()-D_001D27EC;
+ *(float *)(*(int *)(*emitter+4)+uVar4+8)=func_00131760()-D_001D27EC;
+ func_0012EA60((void *)(*(int *)(*emitter+4)+uVar4));
+ *(float *)(*(int *)(*emitter+4)+uVar4)=func_00131760()**(float *)(*(int *)(*emitter+4)+uVar4)*D_001D2E24;
+ *(float *)(*(int *)(*emitter+4)+uVar4+4)=func_00131760()**(float *)(*(int *)(*emitter+4)+uVar4+4)*D_001D4270;
+ *(float *)(*(int *)(*emitter+4)+uVar4+8)=func_00131760()**(float *)(*(int *)(*emitter+4)+uVar4+8)*D_001D2E24;
+ *(float *)(*(int *)(*emitter+4)+uVar4+4)=(float)((double)*(float *)(*(int *)(*emitter+4)+uVar4+4)+D_001D411C);
  }
  uVar4=0;
  do {
- *(float *)(*(int *)(*param_1+12)+uVar4)=(func_00131760()-D_001D27EC)*D_001D2C00;
- *(int *)(*(int *)(*param_1+12)+uVar4+4)=0x3f800000;
+ *(float *)(*(int *)(*emitter+12)+uVar4)=(func_00131760()-D_001D27EC)*D_001D2C00;
+ *(int *)(*(int *)(*emitter+12)+uVar4+4)=0x3f800000;
  float f=(func_00131760()-D_001D27EC)*D_001D2C00;
  uVar4+=12;
- *(float *)(*(int *)(*param_1+12)+uVar4-4)=f;
+ *(float *)(*(int *)(*emitter+12)+uVar4-4)=f;
  }while(uVar4<120);
-  **(undefined4 **)(*param_1 + 0x14) = 0x3f800000;
-  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 4) = 0x3f800000;
-  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f800000;
-  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3f4ccccd;
+  **(undefined4 **)(*emitter + 0x14) = 0x3f800000;
+  *(undefined4 *)(*(int *)(*emitter + 0x14) + 4) = 0x3f800000;
+  *(undefined4 *)(*(int *)(*emitter + 0x14) + 8) = 0x3f800000;
+  *(undefined4 *)(*(int *)(*emitter + 0x14) + 0xc) = 0x3f4ccccd;
  uVar4=0;
  do {
- *(float *)(*(int *)(*param_1+28)+uVar4)=(func_00131760()+float_1_0)*D_001D2B64;
+ *(float *)(*(int *)(*emitter+28)+uVar4)=(func_00131760()+float_1_0)*D_001D2B64;
  float f=(func_00131760()+float_1_0)*D_001D2B64;
  uVar4+=8;
- *(float *)(*(int *)(*param_1+28)+uVar4-4)=f;
+ *(float *)(*(int *)(*emitter+28)+uVar4-4)=f;
  }while(uVar4<32);
-  **(undefined4 **)(*param_1 + 0x24) = 0;
-  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 4) = 0;
-  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
-  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(param_2);
-  func_0011CE10(param_2,0);
-  func_0011CE20(param_2,0);
-  func_0011CE30(param_2,0x42700000,0x42a00000);
-  func_0011CE50(param_2,0,0,0,0xbecccccd);
-  func_0011CF30(param_2,0x40a00000,0x40a00000);
-  func_0011CFC0(param_2,0x41c80000);
+  **(undefined4 **)(*emitter + 0x24) = 0;
+  *(undefined4 *)(*(int *)(*emitter + 0x24) + 4) = 0;
+  *(undefined4 *)(*(int *)(*emitter + 0x24) + 8) = 0x3f800000;
+  *(undefined4 *)(*(int *)(*emitter + 0x24) + 0xc) = 0x3f800000;
+  func_0011CDF0(ctx);
+  func_0011CE10(ctx,0);
+  func_0011CE20(ctx,0);
+  func_0011CE30(ctx,0x42700000,0x42a00000);
+  func_0011CE50(ctx,0,0,0,0xbecccccd);
+  func_0011CF30(ctx,0x40a00000,0x40a00000);
+  func_0011CFC0(ctx,0x41c80000);
   return;
 }
 
