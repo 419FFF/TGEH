@@ -126,6 +126,8 @@ void _func_00117710(int a, unsigned int *o) {
 }
 
 #pragma optimize("", on)
+// Computes the model's bounding box from every vertex of every mesh: stores the box center in
+// model->center, its half-size in model->extent, and the largest distance from the center in model->radius.
 void func_001177F0(uint *param_1)
 {
   struct Info { char pad[0xc]; unsigned int num; float (*verts)[3]; };
