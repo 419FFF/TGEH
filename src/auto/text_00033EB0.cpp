@@ -173,7 +173,10 @@ int func_00033EB0(char *entity, char *state)
     return moveMode;
 }
 
-void Actor_UpdateAnim(Obj34360 *o, Ctl34360 *c)
+// Per-frame animation update for an actor: when its wanted state changes, plays the
+// matching clip (blending in the new one), then handles the look-at timer and, while
+// the actor is in state 1, the head/position update with a periodic sound effect.
+void Actor_UpdateAnim(Obj34360 *actor, Ctl34360 *ctl)
 {
   extern int D_002EEC00, D_00307D00, D_002EEA94;
   extern Input34360 *D_00307D08;
@@ -189,76 +192,76 @@ void Actor_UpdateAnim(Obj34360 *o, Ctl34360 *c)
   void _func_00110060(...);
   unsigned _func_00131310();
   void _func_0008F380(...);
-  float v[4];
+  float pos[4];
   __declspec(align(16)) float tmp[16];
-  int st, nx;
-  unsigned *p;
-  float t;
-  unsigned k;
+  int new_state, next_anim;
+  unsigned *anim_props;
+  float blend_t;
+  unsigned i;
   if (D_002EEC00 == 4) return;
-  st = _func_00033EB0(o, c);
-  if (c->c310 != st || c->c318 != 0) {
-    switch (c->c310) {
-    case 1: p = object_get_property(o, &D_001D415C, 0); break;
-    case 2: p = object_get_property(o, &D_001D4174, 0); break;
-    case 3: p = object_get_property(o, &D_001D4188, 0); break;
-    default: p = object_get_property(o, &D_001D3CD4, 0); break;
+  new_state = _func_00033EB0(actor, ctl);
+  if (ctl->c310 != new_state || ctl->c318 != 0) {
+    switch (ctl->c310) {
+    case 1: anim_props = object_get_property(actor, &D_001D415C, 0); break;
+    case 2: anim_props = object_get_property(actor, &D_001D4174, 0); break;
+    case 3: anim_props = object_get_property(actor, &D_001D4188, 0); break;
+    default: anim_props = object_get_property(actor, &D_001D3CD4, 0); break;
     }
-    if ((int)o == D_00307D00 && c->c318 == 0) {
-      if (c->c310 == 0) _func_000A1D10(c->h2e0, 1, 0, &D_0000FFFF, 25.0f, 0);
-      else if (st == 0) _func_000A1D10(c->h2e0, 4, 0, &D_0000FFFF, 25.0f, 0);
+    if ((int)actor == D_00307D00 && ctl->c318 == 0) {
+      if (ctl->c310 == 0) _func_000A1D10(ctl->h2e0, 1, 0, &D_0000FFFF, 25.0f, 0);
+      else if (new_state == 0) _func_000A1D10(ctl->h2e0, 4, 0, &D_0000FFFF, 25.0f, 0);
     }
-    if (p[0] == p[1]) t = 0.0f;
+    if (anim_props[0] == anim_props[1]) blend_t = 0.0f;
     else {
-      float frame = _func_000A2310(o->sub);
-      t = (frame - p[0]) / (p[1] - p[0]);
-      if (t < 0.0f) t = 0.0f;
-      else if (t > 1.0f) t = 1.0f;
+      float frame = _func_000A2310(actor->sub);
+      blend_t = (frame - anim_props[0]) / (anim_props[1] - anim_props[0]);
+      if (blend_t < 0.0f) blend_t = 0.0f;
+      else if (blend_t > 1.0f) blend_t = 1.0f;
     }
-    switch (st) {
-    case 0: p = object_get_property(o, &D_001D3CD4, 0); nx = 4; D_00307CF8 = 0; break;
-    case 1: p = object_get_property(o, &D_001D415C, 0); nx = 5; D_00307CF8 = 1; break;
-    case 2: p = object_get_property(o, &D_001D4174, 0); nx = 6; D_00307CF8 = 1; break;
-    case 3: p = object_get_property(o, &D_001D4188, 0); nx = 7; D_00307CF8 = 0; break;
+    switch (new_state) {
+    case 0: anim_props = object_get_property(actor, &D_001D3CD4, 0); next_anim = 4; D_00307CF8 = 0; break;
+    case 1: anim_props = object_get_property(actor, &D_001D415C, 0); next_anim = 5; D_00307CF8 = 1; break;
+    case 2: anim_props = object_get_property(actor, &D_001D4174, 0); next_anim = 6; D_00307CF8 = 1; break;
+    case 3: anim_props = object_get_property(actor, &D_001D4188, 0); next_anim = 7; D_00307CF8 = 0; break;
     }
-    if ((unsigned)c->c318 > 1) {
-      t = (p[1] - p[0]) * t + p[0];
-      if ((int)o == D_00307D00) {
-        if (c->c310 != 0) {
-          if (st != 0) goto blend;
-          anim_play(o->sub, 2, p[0], p[1], p[2], 0.1f);
+    if ((unsigned)ctl->c318 > 1) {
+      blend_t = (anim_props[1] - anim_props[0]) * blend_t + anim_props[0];
+      if ((int)actor == D_00307D00) {
+        if (ctl->c310 != 0) {
+          if (new_state != 0) goto blend;
+          anim_play(actor->sub, 2, anim_props[0], anim_props[1], anim_props[2], 0.1f);
         } else {
-          anim_play(o->sub, 2, p[0], p[1], p[2], 0.0f);
+          anim_play(actor->sub, 2, anim_props[0], anim_props[1], anim_props[2], 0.0f);
         }
       } else {
       blend:
-        anim_play(o->sub, 2, p[0], p[1], p[2], 0.2f);
-        _func_000A2350(o->sub, t);
+        anim_play(actor->sub, 2, anim_props[0], anim_props[1], anim_props[2], 0.2f);
+        _func_000A2350(actor->sub, blend_t);
       }
-      c->c310 = st;
-      c->c318 = 0;
-      D_002EEA94 = nx;
+      ctl->c310 = new_state;
+      ctl->c318 = 0;
+      D_002EEA94 = next_anim;
     } else {
-      c->c318++;
+      ctl->c318++;
     }
   }
-  for (k = 0; k < D_00307D08->count; k++) {
-    if (D_00307D08->axes[k].value != 0.0f)
-      c->f31c = g_game_time;
+  for (i = 0; i < D_00307D08->count; i++) {
+    if (D_00307D08->axes[i].value != 0.0f)
+      ctl->f31c = g_game_time;
   }
-  if (c->f31c + 5.0f < g_game_time) {
-    if (c->c324 != 1) return;
-    c->s0 = 0x16;
+  if (ctl->f31c + 5.0f < g_game_time) {
+    if (ctl->c324 != 1) return;
+    ctl->s0 = 0x16;
   }
-  if (c->c324 == 1) {
-    _func_00110060(o->h2c, tmp);
-    v[0] = tmp[12];
-    v[1] = tmp[13];
-    v[2] = tmp[14];
-    v[1] = c->f334 + (o->f34 + o->f34);
+  if (ctl->c324 == 1) {
+    _func_00110060(actor->h2c, tmp);
+    pos[0] = tmp[12];
+    pos[1] = tmp[13];
+    pos[2] = tmp[14];
+    pos[1] = ctl->f334 + (actor->f34 + actor->f34);
     if (D_002EDC00 == 0) {
       D_002EDC00 = _func_00131310() % 5 + 10;
-      _func_0008F380(v);
+      _func_0008F380(pos);
     }
     D_002EDC00--;
   }
