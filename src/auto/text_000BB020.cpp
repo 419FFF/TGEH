@@ -83,7 +83,7 @@ void func_000BB220(int i)
 }
 #pragma optimize("", on)
 
-void func_000BB2C0(int index)
+void update_slot_anim(int index)
 {
     float func_000A2310(int);
     int object_get_property(...);
@@ -250,7 +250,7 @@ void _func_000BB700(int index)
     }
 }
 
-void func_000BB8E0(int index) { extern char D_00314B60, D_0031453F[], D_003143B0[], D_00314414[], D_00314418[], D_0031441C[], D_001D9210[]; extern float D_001D333C, float_1_0; int func_00110000(...); float vec3_length(...); int func_001031A0(int, float); int sound_find(...); float v; func_000BB020(index); func_000BB2C0(index); func_000BB480(index); _func_000BB700(index); if (D_00314B60) { int o = index * 0x1f0; func_00110000(*(int *)(*(int *)(D_00314414 + o) + 0x2c)); func_00110000(*(int *)(*(int *)(D_00314418 + o) + 0x2c)); func_00110000(*(int *)(*(int *)(D_0031441C + o) + 0x2c)); } index *= 0x1f0; if (D_0031453F[index]) { v = vec3_length(D_003143B0 + index) * D_001D333C; if (v > float_1_0) v = 1.0f; } else v = 0.0f; func_001031A0(sound_find(*(int *)(D_00314414 + index), D_001D9210), v); }
+void func_000BB8E0(int index) { extern char D_00314B60, D_0031453F[], D_003143B0[], D_00314414[], D_00314418[], D_0031441C[], D_001D9210[]; extern float D_001D333C, float_1_0; int func_00110000(...); float vec3_length(...); int func_001031A0(int, float); int sound_find(...); float v; func_000BB020(index); update_slot_anim(index); func_000BB480(index); _func_000BB700(index); if (D_00314B60) { int o = index * 0x1f0; func_00110000(*(int *)(*(int *)(D_00314414 + o) + 0x2c)); func_00110000(*(int *)(*(int *)(D_00314418 + o) + 0x2c)); func_00110000(*(int *)(*(int *)(D_0031441C + o) + 0x2c)); } index *= 0x1f0; if (D_0031453F[index]) { v = vec3_length(D_003143B0 + index) * D_001D333C; if (v > float_1_0) v = 1.0f; } else v = 0.0f; func_001031A0(sound_find(*(int *)(D_00314414 + index), D_001D9210), v); }
 
 void func_000BB9B0(void)
 {
