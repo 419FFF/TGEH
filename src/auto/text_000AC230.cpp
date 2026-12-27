@@ -87,7 +87,7 @@ void func_000AC230(void)
     extern int D_00313800, D_003138B4, D_00313818, D_00313880;
     extern float D_003138AC, D_003138B0;
     extern int *D_00313804[4], *D_003138B8[4], *D_003138D0[4];
-    extern float D_003138EC[4];
+    extern float door_open_progress[4];
     extern char D_003138E4[4];
     extern char D_001D85B0[], D_001D85A8[], D_001D8018[], D_001D7AB8[], D_001D8594[], D_001D7AAC[], D_001D8588[], D_001D857C[];
     extern char D_001D8570[], D_001D8564[], D_001D8558[], D_001D854C[], D_001D8540[], D_001D8534[], D_001D8524[], D_001D8514[];
@@ -133,10 +133,10 @@ void func_000AC230(void)
     D_00313804[1] = func_000F9280(D_001D857C);
     D_00313804[2] = func_000F9280(D_001D8570);
     D_00313804[3] = func_000F9280(D_001D8564);
-    D_003138EC[0] = 0.0f;
-    D_003138EC[1] = 0.0f;
-    D_003138EC[2] = 0.0f;
-    D_003138EC[3] = 0.0f;
+    door_open_progress[0] = 0.0f;
+    door_open_progress[1] = 0.0f;
+    door_open_progress[2] = 0.0f;
+    door_open_progress[3] = 0.0f;
     D_003138B8[0] = func_000F9280(D_001D8558);
     D_003138B8[1] = func_000F9280(D_001D854C);
     D_003138B8[2] = func_000F9280(D_001D8540);
@@ -240,7 +240,7 @@ void func_000AC9B0(void) {
 #pragma optimize("y", on)
 void func_000AC9C0()
 {
-    extern float D_003138EC[4], D_00313814, D_001E461C, g_game_time, D_00307DB0, D_00307DF4;
+    extern float door_open_progress[4], D_00313814, D_001E461C, g_game_time, D_00307DB0, D_00307DF4;
     extern DoorObject *D_00313804[4];
     extern int *D_003138B8[4], *D_003138D0[4];
     extern char D_003138E4[4];
@@ -265,17 +265,17 @@ void func_000AC9C0()
     void func_001100A0(void *, void **);
 
     for (unsigned int i = 0; i < 4; i++) {
-        if (D_003138EC[i] != 0.0f && D_003138EC[i] != 1.0f) {
+        if (door_open_progress[i] != 0.0f && door_open_progress[i] != 1.0f) {
             DoorMatrix mtx, rot;
 
-            D_003138EC[i] += 0.04f;
+            door_open_progress[i] += 0.04f;
             D_00313814 += D_001E461C;
-            if (D_003138EC[i] > 1.0f) {
+            if (door_open_progress[i] > 1.0f) {
                 D_00307DB0 = g_game_time + 1.0f;
-                D_003138EC[i] = 1.0f;
+                door_open_progress[i] = 1.0f;
                 D_00307DF4 = 0.01f;
                 if (D_00313908) func_00103990(D_00313908, 0);
-            } else if (D_003138E4[i] == 0 && D_003138EC[i] > 0.5f) {
+            } else if (D_003138E4[i] == 0 && door_open_progress[i] > 0.5f) {
                 func_00110330(*D_003138B8[i], 0);
                 func_00110330(*D_003138D0[i], 1);
                 D_003138E4[i] = 1;
@@ -283,7 +283,7 @@ void func_000AC9C0()
             func_0012F120(&mtx);
             func_0012E650(mtx.m[3], D_00313804[i]->node->pos);
             func_0012F120(&rot);
-            func_0012FE20(&rot, 0, 0, D_003138EC[i] * 1.5707964f);
+            func_0012FE20(&rot, 0, 0, door_open_progress[i] * 1.5707964f);
             func_0012F2E0(&mtx, &rot);
             func_0012E590(mtx.m[3], D_00313804[i]->node->pos);
             func_001105E0(D_00313804[i]->node, &mtx, 0);
@@ -340,7 +340,7 @@ void func_000AC9C0()
 #pragma optimize("", on)
 
 void func_000ACE50(float *pos) {
-    extern float D_003138EC[4];
+    extern float door_open_progress[4];
     extern unsigned int *D_00313804[4];
     extern int D_00313904, D_00307DF8;
     extern float D_003138E0;
@@ -349,7 +349,7 @@ void func_000ACE50(float *pos) {
     extern void __cdecl func_00103960(int,int,int);
     float v[4];
     for (unsigned int i = 0; i < 4; i++) {
-        if (D_003138EC[i] == 0.0f) {
+        if (door_open_progress[i] == 0.0f) {
             v[0] = ((float *)D_00313804[i])[2];
             v[1] = ((float *)D_00313804[i])[3];
             v[2] = ((float *)D_00313804[i])[4];
@@ -362,7 +362,7 @@ void func_000ACE50(float *pos) {
                     D_00313814 = 0.0f;
                 }
                 *(unsigned short *)(*(unsigned char **)D_00313804[i] + 0xd0) |= 4;
-                D_003138EC[i] = 0.001f;
+                door_open_progress[i] = 0.001f;
             }
         }
     }
