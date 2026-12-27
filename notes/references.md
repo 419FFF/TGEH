@@ -37,6 +37,17 @@ for byte. If you copied the C++ of one of these before that date, take it again.
 - A function's address written as a plain number, now by name: `func_00077190`, `func_00087D40`, `func_00093430`, `func_000FE410`,
   `func_00115B10`, `func_0011B080`, `func_00127AC0`, `func_00137690`, `func_0013E3A6`, `func_00142A1D`.
 
+## Corrected later the same day
+
+The first check had three gaps of its own; each is closed in decompdecomp, and all 4,183 functions were checked again.
+
+- It took a constant of zeros for the same as anything. The game's value, where the C had 0: `func_00022D70` (2.0), `func_00034E50` and
+  `func_00035770` (0.95), `func_0006ED30` (-1.0, twice), `func_000DD510`, `func_00100C80`, `func_00100CF0`, `func_00100D60` (a variable).
+- It let a function use a variable of its own for one the game shares: `goat_game_init` (`func_000BCDB0`) set up a private copy of the
+  minigame's data, which the eight other functions that use it never saw.
+- objdiff prints a comparison with a register and one with the memory it points at the same way: `func_00051C80` compared an object
+  with the address of a list's entry, not with the entry (from a tidy-up at 11:42 to 15:20 on 27 December).
+
 ## How it is checked
 
 `ninja rebuild` takes 4,062 of the matched functions from the C++ and compares the program byte for byte. The other 121 matched functions use a
