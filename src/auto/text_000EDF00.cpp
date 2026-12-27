@@ -1694,6 +1694,11 @@ void _func_000F3460(void)
     }
 }
 
+// Menu input for the three-option screen: each frame, a press of the select
+// button (the first player's slot at index D_00313AC4) starts the option's
+// action; the up or down button (D_00313ABC or D_00313A80) moves the highlight
+// across the three options with wrap-around, and the highlight drives the
+// three option markers.
 void func_000F36C0(void)
 {
     extern int D_00307D08;
