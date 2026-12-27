@@ -137,6 +137,10 @@ void stand_in_00044020(int leader, int follower)
     func_00043A00(leader, follower);
 }
 
+// Moves an actor along its path toward the target position. Actors in a leader/follower chain
+// are re-sorted by distance and tied to the one ahead; a follower walks the leader's recorded
+// cell trail, and a leader steers to pos. Returns 4 when the path has arrived, 2 while still
+// moving, and 0 otherwise.
 int path_update_follow(PathObject *object, Path *path, PathVec4 *pos, float *radius)
 {
   int func_0004FDE0(...);
