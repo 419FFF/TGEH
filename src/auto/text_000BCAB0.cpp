@@ -172,21 +172,26 @@ extern void func_00011E30(float *, float *, float *);
 extern float D_00314C80[][3];
 extern float D_00314C84[][3];
 #pragma optimize("y", on)
+// Moves the camera along its keyframed path for one frame. State 2 keeps the current
+// keyframe's pose and counts its timer down (restarting it at 0.5 when it runs out).
+// Otherwise the progress value moves toward its target at D_00314CDC per frame, and the
+// camera blends between the two keyframes (from -> to) by an eased factor, writing the
+// view matrix into D_002EEC10.
 void func_000BCBB0(void)
 {
-    float f;
-    float v[3];
-    __declspec(align(16)) float m[16];
-    __declspec(align(16)) float x[16];
-    float s;
+    float progress;
+    float pos[3];
+    __declspec(align(16)) float view[16];
+    __declspec(align(16)) float pose[16];
+    float ease;
     int from, to;
 
     if (D_00314CF4 == 2) {
         D_00314CF8 -= D_001D314C;
         if (D_00314CF8 < D_001D27EC)
             D_00314CF8 = 0.5f;
-        func_00110060(D_00314BB8[D_00314CF0 * 12][0x2c / 4], x);
-        _func_000BCAB0(D_002EEC10, D_00314CE0, &x[12], D_00314CF8);
+        func_00110060(D_00314BB8[D_00314CF0 * 12][0x2c / 4], pose);
+        _func_000BCAB0(D_002EEC10, D_00314CE0, &pose[12], D_00314CF8);
         return;
     }
     if (D_00314CD8 < D_00314CD4) {
@@ -199,18 +204,18 @@ void func_000BCBB0(void)
         if (D_00314CD8 < float_0_0)
             D_00314CD8 = 0.0f;
     }
-    f = D_00314CD8;
-    func_0012F120((unsigned *)m);
-    s = (Sin((f - D_001D27EC) * D_001D286C) + float_1_0) * D_001D27EC;
+    progress = D_00314CD8;
+    func_0012F120((unsigned *)view);
+    ease = (Sin((progress - D_001D27EC) * D_001D286C) + float_1_0) * D_001D27EC;
     from = D_00314CF0;
     to = D_00314CF4;
-    v[2] = 4.88692191f;
-    m[12] = (D_00314C7C[to][0] - D_00314C7C[from][0]) * s + D_00314C7C[from][0];
-    m[13] = (D_00314C80[to][0] - D_00314C80[from][0]) * s + D_00314C80[from][0];
-    m[14] = (D_00314C84[to][0] - D_00314C84[from][0]) * s + D_00314C84[from][0];
-    v[0] = (D_00314CA0[to] - D_00314CA0[from]) * s + D_00314CA0[from];
-    v[1] = ((D_00314CB8[to] - D_00314CB8[from]) * s * f + D_00314CB8[from]) * D_001D2BC0;
-    func_00011E30(m, D_002EEC10, v);
+    pos[2] = 4.88692191f;
+    view[12] = (D_00314C7C[to][0] - D_00314C7C[from][0]) * ease + D_00314C7C[from][0];
+    view[13] = (D_00314C80[to][0] - D_00314C80[from][0]) * ease + D_00314C80[from][0];
+    view[14] = (D_00314C84[to][0] - D_00314C84[from][0]) * ease + D_00314C84[from][0];
+    pos[0] = (D_00314CA0[to] - D_00314CA0[from]) * ease + D_00314CA0[from];
+    pos[1] = ((D_00314CB8[to] - D_00314CB8[from]) * ease * progress + D_00314CB8[from]) * D_001D2BC0;
+    func_00011E30(view, D_002EEC10, pos);
 }
 
 #pragma optimize("y", on)
