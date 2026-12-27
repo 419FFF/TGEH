@@ -339,6 +339,9 @@ static __declspec(noinline) void func_000245D0(int *p)
 }
 
 #pragma optimize("y", on)
+/* Sets up a path-following object (obj, passed as param_1): allocates its 0x27c-byte
+   state, loads its assets and animation, places it at its start point on the path,
+   and finds the path point nearest to it and the object's index in its model. */
 void _func_00024620(int param_1)
 {
   struct V3
@@ -460,78 +463,78 @@ void _func_00024620(int param_1)
   extern char D_001D3344;
   extern char D_001D3564;
   extern int D_00307D10;
-  M m;
-  V4 v;
+  M node_matrix;
+  V4 start_pos;
   float best;
-  unsigned int bestIndex;
+  unsigned int best_index;
   unsigned int i;
-  float *p;
+  float *value;
   Obj *obj = (Obj *) param_1;
-  float *w = &obj->v17c;
+  float *vec = &obj->v17c;
   State *state;
   obj->state = (state = (State *) func_00116A90(0x27c, 1, 1));
   memset(state, 0, sizeof(State));
   asset_list_load(obj, &state->pad4);
-  w[0] = 0.0f;
-  w[1] = 1.0f;
-  w[2] = 0.0f;
-  w[3] = 0.0f;
-  w[4] = 0.0f;
-  w[5] = 0.0f;
-  w[6] = 0.0f;
-  w[7] = 0.0f;
-  w[8] = 0.0f;
-  w[9] = 0.0f;
+  vec[0] = 0.0f;
+  vec[1] = 1.0f;
+  vec[2] = 0.0f;
+  vec[3] = 0.0f;
+  vec[4] = 0.0f;
+  vec[5] = 0.0f;
+  vec[6] = 0.0f;
+  vec[7] = 0.0f;
+  vec[8] = 0.0f;
+  vec[9] = 0.0f;
   state->unk258 = func_0009C7A0(obj, &D_001D3584, 0);
   state->unk99 = 0;
   state->info = obj->info;
-  int n = ((int) ((long double) obj->duration / state->info->rate)) << 1;
-  state->frames = n;
-  state->anim = (Anim *) func_00048720(D_00307D10, n, state->info, obj);
+  int frame_count = ((int) ((long double) obj->duration / state->info->rate)) << 1;
+  state->frames = frame_count;
+  state->anim = (Anim *) func_00048720(D_00307D10, frame_count, state->info, obj);
   state->path = obj->path;
   func_00110330(func_00110300(obj->node, &D_001D3578, 0x18), 0);
   func_00045A60(obj);
   state->unk25c = func_000A1BB0(obj, &D_001D3570);
   func_00131990(&D_001D29C7);
-  p = (float *) func_0009C7A0(obj, &D_001D3344, 0);
-  if (p)
+  value = (float *) func_0009C7A0(obj, &D_001D3344, 0);
+  if (value)
   {
-    state->unk260 = *p;
+    state->unk260 = *value;
   }
-  p = (float *) func_0009C7A0(obj, &D_001D3564, 0);
-  if (p)
+  value = (float *) func_0009C7A0(obj, &D_001D3564, 0);
+  if (value)
   {
-    state->unk270 = *p;
+    state->unk270 = *value;
   }
   else
   {
     state->unk270 = 3.0f;
   }
-  func_00110060(obj->node, &m);
+  func_00110060(obj->node, &node_matrix);
   state->up.x = 0.0f;
   state->up.y = 1.0f;
   state->up.z = 0.0f;
-  state->angle = func_00047510(m.m[2][0], m.m[2][2]);
-  v.x = obj->start.x;
-  v.z = obj->start.z;
-  v.y = 0.0f;
-  func_0012F7A0(&v, &m);
-  state->pos.x = v.x;
-  state->pos.y = v.y;
-  state->pos.z = v.z;
+  state->angle = func_00047510(node_matrix.m[2][0], node_matrix.m[2][2]);
+  start_pos.x = obj->start.x;
+  start_pos.z = obj->start.z;
+  start_pos.y = 0.0f;
+  func_0012F7A0(&start_pos, &node_matrix);
+  state->pos.x = start_pos.x;
+  state->pos.y = start_pos.y;
+  state->pos.z = start_pos.z;
   obj->unk174 = 0;
   best = 3.4028235e+38f;
   for (i = 0; i != state->path->count; i++)
   {
-    float d = func_0012E870(&state->path->points[i], &m.m[3][0]);
-    if (d < best)
+    float dist = func_0012E870(&state->path->points[i], &node_matrix.m[3][0]);
+    if (dist < best)
     {
-      best = d;
-      bestIndex = i;
+      best = dist;
+      best_index = i;
     }
   }
 
-  state->nearest = (float) ((float) bestIndex);
+  state->nearest = (float) ((float) best_index);
   state->index = -1;
   for (i = 0; i != state->anim->model->count; i++)
   {
