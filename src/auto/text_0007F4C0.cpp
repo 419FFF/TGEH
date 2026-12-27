@@ -66,7 +66,7 @@ static __forceinline Burst *burst_find(void)
 int _func_0011CD40(...),_func_0011CDF0(...),_func_0011CE10(...),_func_0011CE20(...),_func_0011CE30(...),_func_0011CE50(...),_func_0011CF30(...),_func_0011CFC0(...);
 
 
-void _func_0007F4C0(float scale, float *pos)
+void Burst_Spawn(float scale, float *pos)
 {
   extern unsigned int D_001E4618;
   extern char *D_00307DF8;

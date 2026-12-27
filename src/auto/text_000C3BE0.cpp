@@ -127,7 +127,7 @@ void func_000C3E40(void)
 void func_000C3F00(void)
 {
   extern char D_001D7108[];
-  void func_00103990(int, int), func_0007F4C0(float, FlyVec *), func_00110330(int, int), effect_start(char *, int, int *, int, int);
+  void func_00103990(int, int), Burst_Spawn(float, FlyVec *), func_00110330(int, int), effect_start(char *, int, int *, int, int);
   int i;
 
   if (FLY->bombTimer != -1) {
@@ -140,7 +140,7 @@ void func_000C3F00(void)
       for (i = 0; i < 10; i++) {
         if (FLY->rings[i].active && FLY->rings[i].whole && FLY->rings[i].aimed) {
           func_00103990(FLY->sfxDB8, 0);
-          func_0007F4C0(500.0f, &FLY->rings[i].pos);
+          Burst_Spawn(500.0f, &FLY->rings[i].pos);
           FLY->rings[i].whole = 0;
           func_00110330(FLY->rings[i].model, 0);
           func_00110330(FLY->rings[i].obj2[11], 1);
@@ -159,7 +159,7 @@ void func_000C3F00(void)
             FLY->enemies[i].start.y = FLY->enemies[i].pos.y;
             FLY->enemies[i].start.z = FLY->enemies[i].pos.z;
             func_00103990(FLY->sfxD90, 0);
-            func_0007F4C0(1000.0f, &FLY->enemies[i].pos);
+            Burst_Spawn(1000.0f, &FLY->enemies[i].pos);
             effect_start(D_001D7108, FLY->unkC, FLY->enemies[i].unk40, 1, 0);
           }
         }
@@ -189,8 +189,8 @@ void func_000C4020(void)
 
 void func_000C40A0(void) {
  extern int D_003159A0,D_00315CA8,D_00314F60,D_00314FB4,D_00314FB8,D_00314FC4,D_00314FC8,D_00315CAC,D_00314F00,D_00314F04;extern unsigned char D_0031151C,D_00315C90;extern float D_001E4908[8],D_00315FA4;
- int sound_play(...),func_0007F4C0(...),func_00131310(...),func_000A4010(...);
- if(D_003159A0||!D_0031151C)return;sound_play(D_00315CA8,0);func_0007F4C0(0x43fa0000,&D_00314F60);D_00315C90=0;
+ int sound_play(...),Burst_Spawn(...),func_00131310(...),func_000A4010(...);
+ if(D_003159A0||!D_0031151C)return;sound_play(D_00315CA8,0);Burst_Spawn(0x43fa0000,&D_00314F60);D_00315C90=0;
  unsigned int v=func_00131310();D_00315FA4=D_001E4908[v&7];func_000A4010(D_0031151C-1);
  if((unsigned char)D_0031151C>0){D_003159A0=0x4b;D_00314FC4=D_00314FB4;D_00314FC8=D_00314FB8;return;}
  sound_play(D_00315CAC,0);D_00314F00=11;D_00314F04=0;D_00315C90=0;
@@ -232,7 +232,7 @@ void func_000C4240(void)
   extern char D_00315720;
   extern float D_001E461C, D_00314F68, D_00314F60, D_00314F64, D_001D4EB0;
   extern int D_00315CBC;
-  int func_0012F120(...), func_0012FE20(...), func_0012F910(...), func_001105E0(...), sound_play(...), func_0007F4C0(...), func_00110330(...);
+  int func_0012F120(...), func_0012FE20(...), func_0012F910(...), func_001105E0(...), sound_play(...), Burst_Spawn(...), func_00110330(...);
   __declspec(align(16)) float m[16];
   char *position = &D_00315460;
   do {
@@ -250,7 +250,7 @@ void func_000C4240(void)
       func_001105E0(*(int *)(p->obj + 0x2c), m, 0);
       if (p->z < D_00314F68 + p->lim) {
         sound_play(D_00315CBC, 0);
-        func_0007F4C0(0x447a0000, &p->x);
+        Burst_Spawn(0x447a0000, &p->x);
         p->on = 0;
         func_00110330(*(int *)(p->obj + 0x2c), 0);
         if ((float)fabs(p->x - D_00314F60) < D_001D4EB0 && (float)fabs(p->y - D_00314F64) < D_001D4EB0)

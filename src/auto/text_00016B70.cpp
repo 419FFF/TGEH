@@ -72,7 +72,7 @@ void func_00016B70(void *param_1)
   void func_0012E650(void *, void *);
   void func_00102E80(int);
   void func_001100A0(int, void *);
-  void func_0007F4C0(float, void *);
+  void Burst_Spawn(float, void *);
   char func_00011D20(void *);
   float func_0012E7B0(void *, void *);
   void func_00107C40(int, void *, int);
@@ -141,7 +141,7 @@ void func_00016B70(void *param_1)
     int sound = sound_find(p->actor, "explode");
     sound_play(sound, 0);
     func_001100A0(p->actor->node, &model);
-    func_0007F4C0(300.0f, model + 0x30);
+    Burst_Spawn(300.0f, model + 0x30);
     for (unsigned int i = 0; i < *(unsigned int *)(D_00324AFC + 0xe4); i++) {
       for (ActorLink_16B70 *link = *(ActorLink_16B70 **)(*(int *)(D_00324AFC + i * 8 + 0xe8) + 0x294); link; link = link->next) {
         Actor_16B70 *actor = link->actor;

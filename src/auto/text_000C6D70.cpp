@@ -28,7 +28,7 @@ void func_000C6D70(void)
   float func_00131760(void);
   void func_000C4370(float, float, float);
   void func_000C65F0(void);
-  void func_0007F4C0(float, float *);
+  void Burst_Spawn(float, float *);
   void func_00110330(int, int);
   void func_00103990(int, int);
   void func_000C5040(void);
@@ -124,7 +124,7 @@ void func_000C6D70(void)
     if (D_00315998 >= D_00315F88) {
       for (i = 0; i < 10; i++) {
         if (D_00315710[i].active) {
-          func_0007F4C0(500.0f, &D_00315710[i].pos.x);
+          Burst_Spawn(500.0f, &D_00315710[i].pos.x);
           D_00315710[i].active = 0;
           func_00110330(*(int *)(D_00315710[i].obj + 0x2c), 0);
         }
@@ -198,7 +198,7 @@ void func_000C6D70(void)
       pos.y = func_00131250(angle) * radius + D_00314F84;
       pos.z = D_00314F88 + 800.0f;
       float size = (func_00131760() + 1.0f) * 500.0f;
-      func_0007F4C0(size, &pos.x);
+      Burst_Spawn(size, &pos.x);
       float volume = 1.0f - D_00314F04 * 0.25f;
       D_00315FA0 = (D_00315FA0 + 1) % 3;
       if (volume < 0.0f)
@@ -233,7 +233,7 @@ void func_000C6D70(void)
       pos.y = func_00131250(angle) * radius + D_00314F64;
       pos.z = func_00131760() * 400.0f + D_00314F68 - 200.0f;
       float size = (func_00131760() + 1.0f) * 500.0f;
-      func_0007F4C0(size, &pos.x);
+      Burst_Spawn(size, &pos.x);
       float volume = 1.0f - D_00314F04 * 0.25f;
       D_00315FA0 = (D_00315FA0 + 1) % 3;
       if (volume < 0.0f)
