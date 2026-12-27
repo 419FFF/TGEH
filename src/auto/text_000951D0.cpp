@@ -47,16 +47,16 @@ void func_00095650(int a0, int a1) {
 #pragma optimize("y", on)
 float* _func_00095670(void)
 {
-  extern float D_00307BF4, trail_min_life, D_0032923C, D_001D28E4, D_00307BEC, D_001D27B0, D_00307BF8, D_001D4270, D_001D2BF4, D_001D2868, trail_dt, D_00307BFC, D_00307C00;
+  extern float D_00307BF4, float_0_0, D_0032923C, D_001D28E4, D_00307BEC, D_001D27B0, D_00307BF8, D_001D4270, D_001D2BF4, D_001D2868, trail_dt, D_00307BFC, D_00307C00;
   extern int D_00307BF0;
   float func_00131230(float);
   float func_00131250(float);
   float fVar1, local_4;
-  if (D_00307BF4 >= trail_min_life) {
+  if (D_00307BF4 >= float_0_0) {
     fVar1 = D_0032923C - D_00307BF4;
     D_00307BF4 = D_0032923C;
   } else {
-    fVar1 = trail_min_life;
+    fVar1 = float_0_0;
     D_00307BF4 = D_0032923C;
   }
   D_00307BEC = fVar1 * D_001D28E4 + D_00307BEC;
@@ -84,7 +84,7 @@ float _func_000957F0(float *p, float **out, int flag)
 {
   extern int D_00307C04;
   extern float **D_00307C08;
-  extern float D_001D27F8, D_001D2888, trail_min_life;
+  extern float D_001D27F8, D_001D2888, float_0_0;
   int _func_001100A0(float *, int **);
   int _func_0012F7A0(float *, int *);
   int _func_0012F890(float *, int *);
@@ -122,11 +122,11 @@ float _func_000957F0(float *p, float **out, int flag)
         dy = e[1] - p[1];
         r = dy;
         if (flag) r = _func_00097180(o, p[0], p[2]) + dy;
-        if (r >= trail_min_life) return r;
+        if (r >= float_0_0) return r;
       }
     }
   }
-  return trail_min_life;
+  return float_0_0;
 }
 
 int func_000959D0(int param_1, undefined4 param_2)

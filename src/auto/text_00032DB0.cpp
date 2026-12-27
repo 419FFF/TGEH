@@ -21,7 +21,7 @@ void func_00032DB0(int obj, int s)
   extern unsigned char D_001D3D68, D_001D3DE0;
   extern void func_000A1D10(int, int, int, int, int, int);
   extern void func_00115170(int, int, void *);
-  extern float D_001D27EC, trail_min_life;
+  extern float D_001D27EC, float_0_0;
   extern void func_000A1F10(int, float);
   extern void anim_play(int, int, int, int, int, int);
   void func_00011CB0(int *, int *);
@@ -29,7 +29,7 @@ void func_00032DB0(int obj, int s)
   extern int D_00307D0C;
   int *p;
 
-  if (*(float *)(s + 0xe4) == trail_min_life && func_000A21A0(*(int *)(s + 0x238))) {
+  if (*(float *)(s + 0xe4) == float_0_0 && func_000A21A0(*(int *)(s + 0x238))) {
     __declspec(align(16)) float b[16];
     __declspec(align(16)) float a[16];
     int anim = *(int *)(obj + 0x84);

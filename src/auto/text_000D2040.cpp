@@ -177,7 +177,7 @@ extern "C" void __cdecl _func_000D2360_unused(void);
 void _func_000D2360(void)
 {
     extern unsigned D_00307DF8, D_00307D08;
-    extern float D_0031AC58, D_001E461C, trail_min_life, D_00317260, D_0031AC6C, D_00317274, D_0031AA08;
+    extern float D_0031AC58, D_001E461C, float_0_0, D_00317260, D_0031AC6C, D_00317274, D_0031AA08;
     extern float D_00318D00, D_0031857C, D_0031A9DC, D_001E4A2C, D_001D2A10;
     extern int D_00318D18, D_001E4A3C, D_0031A950, D_00313AF4;
     extern bool D_0031A9E6;
@@ -205,11 +205,11 @@ void _func_000D2360(void)
     func_0009D3E0(D_00307DF8);
     func_00110330(*(unsigned *)(D_00307DF8 + 0x2c), 0);
     D_0031AC58 -= D_001E461C;
-    if (D_0031AC58 < trail_min_life)
+    if (D_0031AC58 < float_0_0)
         D_0031AC58 = 0.0f;
     if (D_0031A9F6) {
         *(float *)&D_0031A9E8 -= D_001E461C;
-        if (*(float *)&D_0031A9E8 < trail_min_life) {
+        if (*(float *)&D_0031A9E8 < float_0_0) {
             D_0031A9E6 = true;
             *(float *)&D_0031A9E8 = 0.0f;
             D_0031A9F6 = false;
@@ -313,7 +313,7 @@ void _func_000D2360(void)
                 D_0031A9F6 = true;
                 func_00103990(func_001031C0(D_00318D14, &D_001DAB88), 0);
             }
-            if (*(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AF4 * 0x18) > trail_min_life) {
+            if (*(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AF4 * 0x18) > float_0_0) {
                 D_0031A9E6 = n > 0;
                 if (n == 4)
                     D_0031A9E4 = true;
@@ -525,20 +525,20 @@ int func_000D2D40(int key)
 #pragma optimize("y", on)
 unsigned char func_000D2D70(char *p, int a, int b)
 {
-    extern float trail_min_life, _D_001D27B0;
+    extern float float_0_0, _D_001D27B0;
     struct Slot { char on; float time; };
     struct Fader { char pad[0xe0]; char active; Slot slot[1]; };
     Fader *f = (Fader *)p;
     f->active = 1;
     if (f->slot[a].on) {
-        if (f->slot[a].time > trail_min_life) {
+        if (f->slot[a].time > float_0_0) {
             f->slot[a].time -= _D_001D27B0;
         } else {
             f->slot[a].on = 0;
             return 1;
         }
     } else if (f->slot[b].on) {
-        if (f->slot[b].time > trail_min_life) {
+        if (f->slot[b].time > float_0_0) {
             f->slot[b].time -= _D_001D27B0;
         } else {
             f->slot[b].on = 0;
@@ -581,7 +581,7 @@ char _func_000D2DF0(int *pos, int *dst)
 
 void func_000D2ED0(void* obj,void* out) {
  extern char _D_0031AF24[],_D_0031B0A4[],_D_0031AF14[];
- extern float _D_001D29FC,_D_001DABB0,trail_min_life,_D_001DABAC,_D_001DABA8;
+ extern float _D_001D29FC,_D_001DABB0,float_0_0,_D_001DABAC,_D_001DABA8;
  float _func_0009A8A0(...); void _func_0012FE20(...);
  char *p; int i; int idx=-1; float *f; int *s;
  i=0; p=_D_0031AF24;

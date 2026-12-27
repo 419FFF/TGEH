@@ -822,7 +822,7 @@
 #if B(4)
 #define MOVED (values[67] != 0.0f)
 #else
-#define MOVED ((double)trail_min_life != (double)values[67])
+#define MOVED ((double)float_0_0 != (double)values[67])
 #endif
 #if B(23)
 #define j index

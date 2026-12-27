@@ -36,7 +36,7 @@ void _func_00033000(void *a, char *s)
   extern char D_001D40DC;
   extern float D_002EEAC0;
   extern int D_002EEAC4;
-  extern float trail_min_life;
+  extern float float_0_0;
   extern int D_002EEAC8;
   extern char D_001D3DB8;
   extern char D_001D3D9C;

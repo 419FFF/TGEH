@@ -115,7 +115,7 @@ void func_0007AAA0(int *param_1, int param_2)
   func_0011CFC0(param_2, 0x46435000);
 }
 
-extern float trail_min_life;
+extern float float_0_0;
 extern int D_002FA6D8;
 extern int D_0030809C;
 extern int _func_000F8F40(int);
@@ -133,7 +133,7 @@ void _func_0007AC20(int param_1, int param_2, int param_3)
 
   if (*(int *)(param_1 + 0x4c) == 0) {
     for (i = 0; i < *(unsigned int *)(param_1 + 0x15c); i++) {
-      if ((*(Target **)(param_1 + 0x160))[i].alive != trail_min_life)
+      if ((*(Target **)(param_1 + 0x160))[i].alive != float_0_0)
         break;
     }
     if (i == *(unsigned int *)(param_1 + 0x15c)) {

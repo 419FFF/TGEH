@@ -75,7 +75,7 @@ unsigned int _func_00117650(unsigned char *p)
   int _func_0011B4F0(...);
   void _func_00129C70(...);
   extern unsigned int _D_003268A8, _D_003268BC, _D_00326890, _D_00326898[4];
-  extern float trail_min_life;
+  extern float float_0_0;
   extern char _D_001DF26C, _D_001DF260, _D_001DF254;
   struct Obj { char unk0[4]; unsigned int id; char names[4][0x20]; float pos[4][2]; };
   Obj *o = (Obj *)p;
@@ -88,7 +88,7 @@ unsigned int _func_00117650(unsigned char *p)
       _func_00129C70(obj, i, _D_003268BC);
     else if (!_func_0011B4F0(o->names[i], &_D_001DF254))
       _func_00129C70(obj, i, _D_00326890);
-    else if (o->pos[i][0] != trail_min_life || o->pos[i][1] != trail_min_life)
+    else if (o->pos[i][0] != float_0_0 || o->pos[i][1] != float_0_0)
       _func_00129C70(obj, i, _D_00326898[i]);
   }
   return obj;

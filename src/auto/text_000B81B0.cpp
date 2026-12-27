@@ -3,7 +3,7 @@
 #include "xmmintrin.h"
 #include "string.h"
 
-extern float trail_min_life, D_001D2868, D_001D286C, D_001D8F48;
+extern float float_0_0, D_001D2868, D_001D286C, D_001D8F48;
 #pragma optimize("", on)
 #pragma optimize("y", on)
 
@@ -13,7 +13,7 @@ extern float D_001D29F4,D_00314058,D_001D27B0,D_001D2808;
 extern int D_00314170;
 static __inline void Tick_B81B0(float *p, float d)
 {
-  if ((*p = *p - d) < trail_min_life)
+  if ((*p = *p - d) < float_0_0)
     *p = 0.0f;
 }
 extern int func_0009C590(char *);
@@ -26,7 +26,7 @@ extern void func_001105E0(int, float *, int);
 #pragma optimize("y", on)
 void func_000B81B0(void)
 {
-  extern float D_001D8FB4, trail_dt, D_001D2BB4, trail_min_life, D_001D8FB0, D_001D4F8C;
+  extern float D_001D8FB4, trail_dt, D_001D2BB4, float_0_0, D_001D8FB0, D_001D4F8C;
   extern float D_001D8FAC, D_001D286C, D_001E461C, D_001D27EC;
   extern float D_001E4758[], D_001E4764[];
   extern char D_001D8F64, D_001D8FA4, D_001D8F58;
@@ -65,13 +65,13 @@ void func_000B81B0(void)
   if (*(int *)(base + 0x27b0) == 1) {
     p = (float *)(base + 0x157c);
     *p = *p - D_001D2BB4;
-    if (*p < trail_min_life) *p = 0.0f;
+    if (*p < float_0_0) *p = 0.0f;
     p = (float *)(base + 0x15b8);
     *p = *p - D_001D2BB4;
-    if (*p < trail_min_life) *p = 0.0f;
+    if (*p < float_0_0) *p = 0.0f;
     p = (float *)(base + 0x15f4);
     *p = *p - D_001D2BB4;
-    if (*p < trail_min_life) *p = 0.0f;
+    if (*p < float_0_0) *p = 0.0f;
     if (*(char *)(base + 0x1a81)) {
       p = (float *)(base + 0x157c);
       for (k = 0; k < 3; k++, p += 15) {
@@ -94,7 +94,7 @@ void func_000B81B0(void)
           mat[13] = pos[1];
           mat[14] = pos[2];
           func_001105E0(*(int *)(obj + 0x2c), mat, 0);
-          if ((double)trail_min_life == (double)D_0031405C)
+          if ((double)float_0_0 == (double)D_0031405C)
             func_000F9C00(obj, &D_001D8FA4);
           reset = 0;
           D_0031405C = D_001E461C + D_0031405C;
@@ -121,7 +121,7 @@ void func_000B81B0(void)
       }
     }
   }
-  if (reset && (double)trail_min_life != (double)D_0031405C) {
+  if (reset && (double)float_0_0 != (double)D_0031405C) {
     obj = func_0009C590(&D_001D8F64);
     func_000F9C00(obj, &D_001D8F58);
     D_0031405C = 0.0f;

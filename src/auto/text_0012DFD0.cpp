@@ -312,14 +312,14 @@ longdouble _func_0012E9D0(float *p){return (longdouble)p[2]*p[2]+(longdouble)p[1
 
 float func_0012EA00(float *p)
 {
-  extern float trail_min_life;
+  extern float float_0_0;
   extern float D_001D27B0;
   float func_00131220(float);
   float n;
   float r;
 
   n = func_00131220(p[1] * p[1] + p[0] * p[0]);
-  if (trail_min_life == (double)n)
+  if (float_0_0 == (double)n)
   {
     p[0] = 0.0f;
     p[1] = 1.0f;
@@ -333,26 +333,26 @@ float func_0012EA00(float *p)
   return n;
 }
 
-float func_0012EA60(float *p) { extern float trail_min_life; extern float D_001D27B0; float n; float r; float func_00131220(float); n=func_00131220(p[2]*p[2]+p[1]*p[1]+p[0]*p[0]); if(trail_min_life==(double)n){p[0]=0.0f;p[1]=0.0f;p[2]=1.0f;}else{r=D_001D27B0/n;p[0]*=r;p[1]*=r;p[2]*=r;} return n; }
+float func_0012EA60(float *p) { extern float float_0_0; extern float D_001D27B0; float n; float r; float func_00131220(float); n=func_00131220(p[2]*p[2]+p[1]*p[1]+p[0]*p[0]); if(float_0_0==(double)n){p[0]=0.0f;p[1]=0.0f;p[2]=1.0f;}else{r=D_001D27B0/n;p[0]*=r;p[1]*=r;p[2]*=r;} return n; }
 
 float func_0012EAE0(float *v)
 {
     extern float func_00131220(float);
-    extern float trail_min_life, D_001D27B0;
+    extern float float_0_0, D_001D27B0;
     float len = func_00131220(v[0]*v[0] + v[1]*v[1] + v[2]*v[2] + v[3]*v[3]);
-    if ((double)trail_min_life == (double)len) { v[0] = 0; v[1] = 0; v[2] = 0; v[3] = 1; return len; }
+    if ((double)float_0_0 == (double)len) { v[0] = 0; v[1] = 0; v[2] = 0; v[3] = 1; return len; }
     float scale = D_001D27B0 / len;
     v[0] = scale*v[0]; v[1] = scale*v[1]; v[2] = scale*v[2]; v[3] = scale*v[3];
     return len;
 }
 
-float func_0012EB70(float *out,float *v) { extern float trail_min_life; extern float D_001D27B0; float n; float r; float func_00131220(float); n=func_00131220(v[2]*v[2]+v[1]*v[1]+v[0]*v[0]); if((double)trail_min_life==(double)n){out[0]=0.0f;out[1]=0.0f;out[2]=1.0f;}else{r=D_001D27B0/n;out[0]=r*v[0];out[1]=r*v[1];out[2]=r*v[2];} return n; }
+float func_0012EB70(float *out,float *v) { extern float float_0_0; extern float D_001D27B0; float n; float r; float func_00131220(float); n=func_00131220(v[2]*v[2]+v[1]*v[1]+v[0]*v[0]); if((double)float_0_0==(double)n){out[0]=0.0f;out[1]=0.0f;out[2]=1.0f;}else{r=D_001D27B0/n;out[0]=r*v[0];out[1]=r*v[1];out[2]=r*v[2];} return n; }
 
 float func_0012EBF0(float *out,float *v) {
     extern float func_00131220(float);
-    extern float trail_min_life, D_001D27B0;
+    extern float float_0_0, D_001D27B0;
     float len=func_00131220(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]+v[3]*v[3]);
-    if((double)trail_min_life==(double)len) { out[0]=0; out[1]=0; out[2]=0; out[3]=1; return len; }
+    if((double)float_0_0==(double)len) { out[0]=0; out[1]=0; out[2]=0; out[3]=1; return len; }
     float scale=D_001D27B0/len;
     out[0]=scale*v[0]; out[1]=scale*v[1]; out[2]=scale*v[2]; out[3]=scale*v[3];
     return len;
@@ -400,13 +400,13 @@ void _func_0012EE00(float *out, float *a, float *b)
 
 float func_0012EE40(const volatile V3 *a, const V3 *d, const volatile V3 *c)
 {
-  extern float trail_min_life;
+  extern float float_0_0;
   float dx = c->x - a->x;
   volatile float sx = dx;
   float dy = c->y - a->y;
   float dz = c->z - a->z;
   float dot = dz * d->z + dy * d->y + dx * d->x;
-  if (dot <= trail_min_life)
+  if (dot <= float_0_0)
     return LenSq3(sx, c->y - a->y, c->z - a->z);
   float len2 = LenSq3(d->x, d->y, d->z);
   if (len2 <= dot) {
@@ -1218,14 +1218,14 @@ void func_00130700(float *out, float *m) { extern float _func_00131220(float); e
 
 void func_001307B0(float *out, float *a, float *b, float t)
 {
-  extern float trail_min_life, D_001DF754;
+  extern float float_0_0, D_001DF754;
   float func_00131260(float);
   double func_00131230(float);
   float sign = 1.0f;
   float d = a[0] * b[0] + a[2] * b[2] + a[1] * b[1] + b[3] * a[3];
   float s0, ang, inv;
   float s1;
-  if (d < trail_min_life) {
+  if (d < float_0_0) {
     d = -d;
     sign = -1.0f;
   }

@@ -5,7 +5,7 @@
 void _func_000195A0(int param_1)
 {
     extern int D_003080FC, D_00307DF8, D_00307DD8;
-    extern float D_00307DB4, D_001E461C, trail_min_life;
+    extern float D_00307DB4, D_001E461C, float_0_0;
     void func_001100A0(int, float **);
     void func_00110060(int, float *);
     void func_0010FF70(int, float *);
@@ -74,9 +74,9 @@ void _func_000195A0(int param_1)
         t = 1.0f;
     float sway = 0.0f;
     float twist = 0.0f;
-    if (s->swayTime == trail_min_life)
+    if (s->swayTime == float_0_0)
         sway = 1.0f;
-    if (s->twistTime == trail_min_life)
+    if (s->twistTime == float_0_0)
         twist = 1.0f;
     if (s->state != s->lastState) {
         s->soundTimer = 0.0f;
@@ -107,7 +107,7 @@ void _func_000195A0(int param_1)
         break;
     case 2:
         if (s->duration + s->start < D_00307DB4) {
-            if (s->twistTime == trail_min_life) {
+            if (s->twistTime == float_0_0) {
                 s->state = 4;
                 s->duration = s->swayTime;
                 s->start = D_00307DB4;
@@ -145,7 +145,7 @@ void _func_000195A0(int param_1)
         break;
     case 6:
         if (s->duration + s->start < D_00307DB4) {
-            if (s->swayTime == trail_min_life) {
+            if (s->swayTime == float_0_0) {
                 s->duration = s->twistTime * 2.0f;
                 s->start = D_00307DB4;
                 s->state = 8;
@@ -201,7 +201,7 @@ void _func_000195A0(int param_1)
     func_0010FF70((int)s->body, bone.m[0]);
 
     func_0012F120(rotation.m[0]);
-    if (sway != trail_min_life)
+    if (sway != float_0_0)
         func_0012FC50(rotation.m[0], -(sway / s->swayAmount));
 
     func_0012F120(bone.m[0]);

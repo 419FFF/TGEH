@@ -26,7 +26,7 @@ void func_0007D780(int obj, int param_2, char draw)
   void func_00137A20(void);
   void func_00137A90(float, float);
   void func_00137AB0(void);
-  extern float trail_min_life, D_0032923C, D_001D4F8C, D_001D2868;
+  extern float float_0_0, D_0032923C, D_001D4F8C, D_001D2868;
   extern int D_002FADF0, D_00313B60;
   extern V3 D_00332738;
   Spin *spin = (Spin *)obj;
@@ -42,7 +42,7 @@ void func_0007D780(int obj, int param_2, char draw)
     func_0011FF70(obj, param_2);
     return;
   }
-  if (spin->time < trail_min_life) {
+  if (spin->time < float_0_0) {
     spin->time = D_0032923C;
     return;
   }

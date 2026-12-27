@@ -237,7 +237,7 @@ void func_00104D10()
     extern int D_00324BE8, D_00324F78, D_00324D34, D_00324BD4;
     extern unsigned char D_00324D45, D_001E6231, D_001E6232, D_001E6233, D_001E6234;
     extern float D_00324D20, D_00324D10, D_00324D30, D_001D2B60;
-    extern float trail_min_life, D_001D27B0, D_001D29D8, D_001D314C;
+    extern float float_0_0, D_001D27B0, D_001D29D8, D_001D314C;
     int func_000F8F40(int);
     int func_0011BDD0(...);
     void func_00128840(int, float);
@@ -283,7 +283,7 @@ void func_00104D10()
                 goto spatial;
             }
         }
-        if ((voice->fade -= D_001D2B60) < trail_min_life)
+        if ((voice->fade -= D_001D2B60) < float_0_0)
             voice->fade = 0.0f;
     spatial:
         int listenerMatrix, objMatrix;

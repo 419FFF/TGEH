@@ -191,7 +191,7 @@ void func_0006FE60(void)
     extern int g_player, D_002FA2C4, D_002FA2C8, D_00307D04, D_00324AFC;
     extern unsigned int D_003080F4;
     extern int D_002FA0A8[], D_002FA0AC[];
-    extern float trail_min_life;
+    extern float float_0_0;
     char func_00100D90(void);
     char func_00081290(void);
     void func_00110330(int, int);
@@ -263,7 +263,7 @@ void func_0006FE60(void)
             func_0013AB80(D_002FA2C4, &m[8]);
             func_0013ABE0(D_002FA2C4, 1000.0f, 10000.0f);
             func_0013AC00(D_002FA2C4, volume);
-            if (*(float *)(D_00324AFC + 0x320) != trail_min_life)
+            if (*(float *)(D_00324AFC + 0x320) != float_0_0)
                 func_0013AC60(D_002FA2C4, 1);
             else
                 func_0013AC60(D_002FA2C4, 0);
@@ -272,7 +272,7 @@ void func_0006FE60(void)
     }
 }
 
-void func_00070006(void) { extern int D_002FA2C4; extern float trail_min_life; extern char *D_00324AFC; extern void _func_0013ABC0(void); extern void _func_0013AB80(int,void*); extern void _func_0013ABE0(int,float,float); extern void _func_0013AC00(int,int); extern void _func_0013AC60(int,int); extern void _func_0013AA30(int,int); int temp[20]; _func_0013ABC0(); _func_0013AB80(D_002FA2C4,&temp[0x50/4]); _func_0013ABE0(D_002FA2C4,1000.0f,10000.0f); _func_0013AC00(D_002FA2C4,temp[0]); if(trail_min_life != *(float *)(D_00324AFC+0x320)) _func_0013AC60(D_002FA2C4,1); else _func_0013AC60(D_002FA2C4,0); _func_0013AA30(D_002FA2C4,0); }
+void func_00070006(void) { extern int D_002FA2C4; extern float float_0_0; extern char *D_00324AFC; extern void _func_0013ABC0(void); extern void _func_0013AB80(int,void*); extern void _func_0013ABE0(int,float,float); extern void _func_0013AC00(int,int); extern void _func_0013AC60(int,int); extern void _func_0013AA30(int,int); int temp[20]; _func_0013ABC0(); _func_0013AB80(D_002FA2C4,&temp[0x50/4]); _func_0013ABE0(D_002FA2C4,1000.0f,10000.0f); _func_0013AC00(D_002FA2C4,temp[0]); if(float_0_0 != *(float *)(D_00324AFC+0x320)) _func_0013AC60(D_002FA2C4,1); else _func_0013AC60(D_002FA2C4,0); _func_0013AA30(D_002FA2C4,0); }
 
 void _func_00070091(unsigned char *a)
 {

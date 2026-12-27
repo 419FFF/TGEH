@@ -169,7 +169,7 @@ void func_00049D90(void){extern int D_002EEB7C;extern int D_002EEB78;int func_00
 
 void func_00049DD0(undefined4*a,undefined4*b,undefined4 c){void vec3_sub(float*,undefined4,undefined4*);float vec3_length(float*);void func_0012ECA0(float*,float);float func_0012EA00(float*);extern float D_001D27B0;float*p=(float*)(a+3);a[0]=b[0];a[1]=b[1];a[2]=b[2];vec3_sub(p,c,b);float l=vec3_length(p);*(float*)(a+8)=l;func_0012ECA0(p,D_001D27B0/l);float x=*p;float*q=(float*)(a+6);q[0]=-*(float*)(a+5);q[1]=x;func_0012EA00(q);}
 
-longdouble func_00049E40(int a,undefined4 b){int vec3_sub(...);float func_00131210(float);extern float trail_min_life,D_001D27B0;float q[3];vec3_sub(q,b,a);float r;if(func_00131210(*(float*)(a+12))>func_00131210(*(float*)(a+20)))r=q[0]/(*(float*)(a+32)* *(float*)(a+12));else r=q[2]/(*(float*)(a+32)* *(float*)(a+20));if(r<trail_min_life)return trail_min_life;if(r>D_001D27B0)return D_001D27B0;return r;}
+longdouble func_00049E40(int a,undefined4 b){int vec3_sub(...);float func_00131210(float);extern float float_0_0,D_001D27B0;float q[3];vec3_sub(q,b,a);float r;if(func_00131210(*(float*)(a+12))>func_00131210(*(float*)(a+20)))r=q[0]/(*(float*)(a+32)* *(float*)(a+12));else r=q[2]/(*(float*)(a+32)* *(float*)(a+20));if(r<float_0_0)return float_0_0;if(r>D_001D27B0)return D_001D27B0;return r;}
 
 void func_00049ED0(int a,float *b,int c,float d)
 {
@@ -184,11 +184,11 @@ void func_00049ED0(int a,float *b,int c,float d)
 void func_00049F30(int a,float *b,int c,float d)
 {
   int vec3_scale(int,int,float); int vec3_add_to(int,int);
-  extern float D_001E461C; extern float trail_min_life;
+  extern float D_001E461C; extern float float_0_0;
   vec3_scale(c,a+0xc,*b**(float *)(a+0x20));
   vec3_add_to(c,a);
   *b=*b-(D_001E461C/ *(float *)(a+0x20))*d;
-  if(*b<trail_min_life) *b=0.0f;
+  if(*b<float_0_0) *b=0.0f;
 }
 
 extern "C" void *memset(void *, int, unsigned int);
@@ -327,7 +327,7 @@ void func_0004A460(int param_1, int param_2, char param_3)
 #pragma optimize("gty", on)
 
 extern int g_player;
-extern float trail_min_life, D_001D4788, D_001D4F2C, D_001E461C, D_001D27EC, D_001D2F24, D_001D2C00, D_001D29D8, D_001D39B4, D_001D290C, D_001D31C8, D_001D27F4, D_001D313C, D_001D2CE0, D_001D3F8C, D_001D2B64, trail_dt, D_001D37AC, D_001D4F28, D_001D4F24, D_001D4F20, D_001D29DC, D_001D288C, D_001D280C, D_001D314C;
+extern float float_0_0, D_001D4788, D_001D4F2C, D_001E461C, D_001D27EC, D_001D2F24, D_001D2C00, D_001D29D8, D_001D39B4, D_001D290C, D_001D31C8, D_001D27F4, D_001D313C, D_001D2CE0, D_001D3F8C, D_001D2B64, trail_dt, D_001D37AC, D_001D4F28, D_001D4F24, D_001D4F20, D_001D29DC, D_001D288C, D_001D280C, D_001D314C;
 extern unsigned int D_001E4618;
 extern char D_00307D6C;
 extern void (*D_002EAF80)(void *);
@@ -463,7 +463,7 @@ void _func_0004A580(int a)
 {
     void func_00049ED0(void *, void *, void *, float);
     void func_0004A460(int, Patrol *, bool);
-    extern float trail_min_life;
+    extern float float_0_0;
     float f;
     float v[3];
     char *q = (char *)(a + 0x150);
@@ -507,13 +507,13 @@ void _func_0004A580(int a)
     }
     switch (s->state) {
     case 0:
-        if (((double)trail_min_life == (double)s->backRate) && func_000A21A0(s->animBack)) {
+        if (((double)float_0_0 == (double)s->backRate) && func_000A21A0(s->animBack)) {
             int n;
             func_000A1D10(s->animBack, 1, 0, (int)0xFFFF, 24.0f, 0.1f);
             n = *(unsigned short *)(**(int **)(s->animBack + 0x10) + 0x1a);
             s->backRate = *s->speed * (n * 0.041666668f);
         }
-        if (((double)trail_min_life == (double)s->forwardRate) && func_000A21A0(s->animForward)) {
+        if (((double)float_0_0 == (double)s->forwardRate) && func_000A21A0(s->animForward)) {
             int n;
             func_000A1D10(s->animForward, 1, 0, (int)0xFFFF, 24.0f, 0.1f);
             n = *(unsigned short *)(**(int **)(s->animForward + 0x10) + 0x1a);

@@ -261,7 +261,7 @@ char func_000604D0(float *p1, float *p2)
     extern int D_002EEC00, D_002EECA0;
     extern unsigned char D_002EEF70;
     extern char D_002EEF28, D_002EEF29;
-    extern float trail_min_life, D_001D4C9C;
+    extern float float_0_0, D_001D4C9C;
     extern char D_002EEE58;
     void vec3_sub(float *, float *, float *);
     void func_0012EDC0(float *, float *);
@@ -282,7 +282,7 @@ char func_000604D0(float *p1, float *p2)
         D_002EEF70 = 0;
         r1 = func_0005FFD0(p2, p1, c, 0);
         if (D_002EEF70) D_002EEF28 = 1;
-        if (r1 != trail_min_life && r1 != D_001D4C9C) {
+        if (r1 != float_0_0 && r1 != D_001D4C9C) {
             func_0012ECA0(a, r1);
             vec3_add_to(&D_002EEE58, a);
         }
@@ -291,7 +291,7 @@ char func_000604D0(float *p1, float *p2)
         a[0] = 0; a[1] = 75.0f; a[2] = 0;
         vec3_add(c, b, a);
         r2 = func_0005FFD0(p2, b, c, 1);
-        if (r2 != trail_min_life && r2 != D_001D4C9C) {
+        if (r2 != float_0_0 && r2 != D_001D4C9C) {
             func_0012ECA0(a, -r2);
             vec3_add_to(&D_002EEE58, a);
             D_002EEF29 = 1;

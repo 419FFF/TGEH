@@ -23,7 +23,7 @@ void part_update_transform(int,void*);
 extern float D_001D7B70, D_001D27D4, D_001D27B0;
 int func_000DA570(...);
 extern int D_0031E514,D_0031E518,D_0031E51C,D_0031E520;
-extern float D_001DB5B4, D_001D2B64, D_001D28E4, D_001D2A28, D_001D7FA0, D_001D3AE4, D_001D27F8, trail_min_life, D_001D4270, D_001D288C, D_001D2B60;
+extern float D_001DB5B4, D_001D2B64, D_001D28E4, D_001D2A28, D_001D7FA0, D_001D3AE4, D_001D27F8, float_0_0, D_001D4270, D_001D288C, D_001D2B60;
 extern char D_001DB5A8[], D_001DB59C[], D_001DB58C[], D_001DB580[], D_001DB570[];
 void func_0012E5C0(float *, float *);
 void vec3_rotate(float *, void *);

@@ -201,7 +201,7 @@ static __declspec(noinline) void func_001107C0(float *min,float *max,float initi
     if(b>*max)*max=b;
 }
 
-extern float trail_min_life;
+extern float float_0_0;
 float func_0012E8C0(float *a, float *b);
 
 struct TriVec { float x, y, z; };
@@ -288,9 +288,9 @@ unsigned char func_00110A80(float *p,float *q,float *a,float *b,float *c,float *
  vec3_sub(e1,a,b); vec3_sub(e2,b,c); vec3_sub(e3,c,a);
  func_0012EE00(n,e1,e2); vec3_sub(d,q,p); vec3_sub(v,a,p);
  x=func_0012E8C0(n,v); y=func_0012E8C0(n,d);
- if(trail_min_life==(double)y)return 0;
- if(x<trail_min_life && x<y)return 0;
- if(x>trail_min_life && x>y)return 0;
+ if(float_0_0==(double)y)return 0;
+ if(x<float_0_0 && x<y)return 0;
+ if(x>float_0_0 && x>y)return 0;
  x=x/y;
  hit[0]=d[0]*x+p[0];hit[1]=d[1]*x+p[1];hit[2]=d[2]*x+p[2];
  func_0012EE00(t,e1,n);x=func_0012E8C0(t,a);if(func_0012E8C0(t,hit)<x)return 0;
@@ -309,7 +309,7 @@ char _func_00110CD0(int param_1, int param_2, int param_3, float param_4, int pa
   int func_0012ED20(int, float *, float);
   int func_0012E590(...);
   extern float D_001D2A2C;
-  extern float trail_min_life;
+  extern float float_0_0;
   extern float D_001D2D4C;
   extern float D_001D27B0;
   float d[3];
@@ -331,12 +331,12 @@ char _func_00110CD0(int param_1, int param_2, int param_3, float param_4, int pa
     c = func_0012E8C0(m, m);
     c += 0;
     disc = square - (((c - (param_4 * param_4)) * a) * 4.0f);
-    if (!(disc <= trail_min_life))
+    if (!(disc <= float_0_0))
     {
       disc = square - (((c - (param_4 * param_4)) * a) * 4.0f);
       b2 = b2 * (-1.0f);
       t = (b2 - func_00131220(disc)) / (a + a);
-      if ((t > trail_min_life) && (t < D_001D27B0))
+      if ((t > float_0_0) && (t < D_001D27B0))
       {
         if (param_5 != 0)
         {

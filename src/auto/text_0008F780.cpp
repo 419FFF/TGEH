@@ -122,7 +122,7 @@ void func_0008FBD0(void)
   return;
 }
 
-void func_0008FBF0(void) { struct S { int a[3]; float c; int d; float t; int r[22]; }; extern int mark_count; extern int marks[0x380]; extern float trail_min_life; int func_0008F9E0(...); S *p=(S*)marks; if(mark_count){ int i=0; int n=mark_count; if(n>0){ S *q=p; S *end=p+n; do { if((p->t-=p->c)<trail_min_life){ mark_count=--n; end--; *q=*end; i--; n=*(volatile int*)&mark_count; q--; p=q; } i++; q++; p++; } while(i<n); } } func_0008F9E0(); }
+void func_0008FBF0(void) { struct S { int a[3]; float c; int d; float t; int r[22]; }; extern int mark_count; extern int marks[0x380]; extern float float_0_0; int func_0008F9E0(...); S *p=(S*)marks; if(mark_count){ int i=0; int n=mark_count; if(n>0){ S *q=p; S *end=p+n; do { if((p->t-=p->c)<float_0_0){ mark_count=--n; end--; *q=*end; i--; n=*(volatile int*)&mark_count; q--; p=q; } i++; q++; p++; } while(i<n); } } func_0008F9E0(); }
 
 struct Mark { float r, g, b, fade, size, life; int pad[2]; float m[12]; V3 pos; int w; unsigned char type; int q[3]; };
 #pragma optimize("y", on)

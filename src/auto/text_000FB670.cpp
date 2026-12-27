@@ -95,7 +95,7 @@ done:
   return 1;
 }
 
-unsigned char func_000FB8F0(unsigned int a,int *p){extern float trail_min_life;int func_0008F840(...);int obj=*p;if(*(int*)(obj+0x60)){double x=*(float*)p[3];func_0008F840(*(int*)(obj+0x2c),(double)trail_min_life!=x?1:0);}return 1;}
+unsigned char func_000FB8F0(unsigned int a,int *p){extern float float_0_0;int func_0008F840(...);int obj=*p;if(*(int*)(obj+0x60)){double x=*(float*)p[3];func_0008F840(*(int*)(obj+0x2c),(double)float_0_0!=x?1:0);}return 1;}
 
 unsigned char func_000FB940(unsigned int param_1, int *p)
 {
@@ -269,7 +269,7 @@ undefined1 func_000FC290(void)
 
 unsigned char func_000FC2A0(unsigned int a,int *p){int func_00012D60(...);int *out=(int*)(*p+0x130);out[0]=p[3]+4;out[1]=*(int*)p[5];out[2]=*(int*)p[7];func_00012D60(*p,0x13);return 1;}
 
-extern int trail_min_life;
+extern int float_0_0;
 unsigned char func_000FC2E0(unsigned int param_1, unsigned int *param_2) { int func_000459A0(...); func_000459A0(*param_2,1); return 1; }
 
 unsigned char func_000FC300(unsigned int param_1, unsigned int *param_2)

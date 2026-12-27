@@ -48,7 +48,7 @@ void func_000E7E40(Obj_E7E40 *o)
 {
   extern char D_001DC518, D_001DC50C, D_001D7074, D_001DC4F4, D_001D5010, D_001DC4D8;
   extern float D_001D27B0, D_001D2A18, D_001E461C, D_001D27F8, D_001D27FC, D_001D504C;
-  extern float D_001D2B64, trail_min_life, D_001D9B6C, D_001D27EC, D_00323E44, D_001D31C8;
+  extern float D_001D2B64, float_0_0, D_001D9B6C, D_001D27EC, D_00323E44, D_001D31C8;
   extern int D_003234E4, D_003234E0;
   extern float D_003234E8;
   int sound_find(...);
@@ -106,7 +106,7 @@ void func_000E7E40(Obj_E7E40 *o)
     }
     break;
   case 4:
-    if ((o->height = D_001D2B64 * D_001E461C + o->height) > trail_min_life)
+    if ((o->height = D_001D2B64 * D_001E461C + o->height) > float_0_0)
       o->height = 0.0f;
     break;
   case 6:
@@ -141,7 +141,7 @@ void func_000E7E40(Obj_E7E40 *o)
   }
   m = o->mat;
   m.m[13] = m.m[13] - o->height;
-  if (o->state == 4 && D_00323E44 > trail_min_life) {
+  if (o->state == 4 && D_00323E44 > float_0_0) {
     m.m[12] = (func_00131760() - D_001D27EC) * D_00323E44 * D_001D31C8 + m.m[12];
     m.m[13] = (func_00131760() - D_001D27EC) * D_00323E44 * D_001D31C8 + m.m[13];
     m.m[14] = (func_00131760() - D_001D27EC) * D_00323E44 * D_001D31C8 + m.m[14];

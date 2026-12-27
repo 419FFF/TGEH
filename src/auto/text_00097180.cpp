@@ -9,20 +9,20 @@ struct MeshEntry { int pad0[8]; unsigned short *indices; unsigned int count; int
 struct MeshData { MeshEntry *entries; int pad0; unsigned int entryCount; unsigned int vertCount; int pad1; int *verts; };
 
 float func_00097180(void) {
-    extern float trail_min_life;
-    return trail_min_life;
+    extern float float_0_0;
+    return float_0_0;
 }
 
 void _func_00097190(void)
 {
-  extern float D_00307C98, D_001D7230, D_001D27B0, D_00307C9C, D_001D333C, trail_min_life, D_00307CA0, D_00307CA4, D_0032923C;
+  extern float D_00307C98, D_001D7230, D_001D27B0, D_00307C9C, D_001D333C, float_0_0, D_00307CA0, D_00307CA4, D_0032923C;
   if ((D_00307C98 = (double)D_00307C98 + D_001D7230) > D_001D27B0) {
     D_00307C98 = (double)D_00307C98 - D_001D27B0;
   }
   if ((D_00307C9C = (double)D_00307C9C + D_001D333C) > D_001D27B0) {
     D_00307C9C = (double)D_00307C9C - D_001D27B0;
   }
-  if (D_00307CA0 >= trail_min_life) {
+  if (D_00307CA0 >= float_0_0) {
     D_00307CA4 = (double)D_0032923C - D_00307CA0;
     *(int *)&D_00307CA0 = *(int *)&D_0032923C;
     return;
@@ -164,7 +164,7 @@ __declspec(noinline) static void func_000972F0(int width, int height)
 }
 void func_00097600(void){void __stdcall func_0014D2D0(int,int);extern char D_00307C90;__declspec(align(8)) unsigned int a[60];for(int i=0;i<60;i++)a[i]=0;a[55]=0;a[56]=0;a[42]=0;a[45]=0xc0;a[26]=0xc0;a[54]=0xc1;a[53]=1;a[34]=0x9200000;a[0]=0x30200000;a[8]=0xc0c00;a[9]=0x1c00;func_0014D2D0((int)a,(int)&D_00307C90);}
 
-extern float D_00307C98,D_001D7230,D_001D27B0,D_00307C9C,D_001D333C,D_00307CA0,trail_min_life,D_0032923C,D_00307CA4;
+extern float D_00307C98,D_001D7230,D_001D27B0,D_00307C9C,D_001D333C,D_00307CA0,float_0_0,D_0032923C,D_00307CA4;
 void __stdcall func_0014D2D0(int,int);
 extern char D_00307C90;
 extern char D_00307C84;

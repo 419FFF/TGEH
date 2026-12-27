@@ -4,7 +4,7 @@
 
 void func_000E5AC0(void)
 {
-    extern float D_001D5420, D_001E461C, D_001D27FC, trail_min_life, D_001D27B0, D_001DC16C, D_003227CC;
+    extern float D_001D5420, D_001E461C, D_001D27FC, float_0_0, D_001D27B0, D_001DC16C, D_003227CC;
     extern int D_0032515C, D_00308158, D_00307DF8;
     extern char D_001D7BE0[], D_001DC170[];
     int func_0009CBE0(char *);
@@ -38,7 +38,7 @@ void func_000E5AC0(void)
     case 3:
         fVar6 = *(float *)(iVar4 + 0xb80) - D_001D27FC * D_001E461C;
         *(float *)(iVar4 + 0xb80) = fVar6;
-        if (fVar6 < trail_min_life) {
+        if (fVar6 < float_0_0) {
             *(int *)(iVar4 + 0xb80) = 0;
             *(int *)(iVar4 + 0x40) = 4;
             func_00107C40(D_0032515C, D_00308158, 0);

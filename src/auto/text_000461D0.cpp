@@ -5,7 +5,7 @@
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
-extern float trail_min_life;
+extern float float_0_0;
 extern float D_001D2B64;
 int func_00106AC0(...);
 int func_00026F50(...);

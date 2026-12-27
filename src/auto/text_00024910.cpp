@@ -4,7 +4,7 @@
 extern int D_001D35A8;
 extern "C" int _func_00115100(int a, void *b);
 extern "C" float _func_0012E910(float *v);
-extern float trail_min_life;
+extern float float_0_0;
 struct Vec2_24910 { float x, y; };
 struct Vec3_24910 { float x, y, z; };
 struct Point_24910 { float x, y, z, w; };
@@ -109,7 +109,7 @@ void _func_00024910(char *o)
   Matrix_24910 *playerMat;
   struct __declspec(align(16)) { float x, y, z; } playerPos;
   Vec3_24910 v;
-  extern float trail_min_life;
+  extern float float_0_0;
 
   if (s->node == -1)
     s->node = func_00115100(*(int *)(o + 0x98), &D_001D35A8);

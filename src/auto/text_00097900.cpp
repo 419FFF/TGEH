@@ -70,7 +70,7 @@ extern int D_00307C8C, D_00307C84, D_00313B54, D_00307C90, D_00332530, D_0033253
 extern int D_00332588, D_00332598, D_0015A020, D_0015A030;
 extern int *D_00307C18[];
 static float D_00307C98, D_00307C9C, D_00307CA4;
-extern float *D_00313B60, trail_min_life, D_001D54E4;
+extern float *D_00313B60, float_0_0, D_001D54E4;
 extern char D_001D723C[], D_001D7248[];
 
 void _func_001383B0();
@@ -423,7 +423,7 @@ static __forceinline void DrawShadows() {
       values[67] += D_00307CA4 * values[69];
       if (values[67] < values[68]) values[67] = values[68];
     }
-    if (V(0) ? (double)trail_min_life != (double)values[67] : values[67] != 0.0f) {
+    if (V(0) ? (double)float_0_0 != (double)values[67] : values[67] != 0.0f) {
       func_0014AED0(6, savedWorld.m);
       Matrix &moved = V(1) ? transform : inverse;
       moved = savedWorld;
@@ -497,7 +497,7 @@ static __forceinline void DrawShadows() {
     func_0014D320(D_00307C84);
     func_0014D520(0, colors, 3);
     func_00097260(D_00307C18[j], 0, 0);
-    if (V(0) ? (double)trail_min_life != (double)values[67] : values[67] != 0.0f) func_0014ADB0(6, savedWorld.m);
+    if (V(0) ? (double)float_0_0 != (double)values[67] : values[67] != 0.0f) func_0014ADB0(6, savedWorld.m);
   }
   CUT(16)
   func_0014D320(0);

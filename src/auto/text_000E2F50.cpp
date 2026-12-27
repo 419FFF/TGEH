@@ -177,12 +177,12 @@ void func_000E3430(void)
 {
     extern int D_00322498;
     extern float D_003224A0[];
-    extern float D_001D288C, D_001E461C, trail_min_life;
+    extern float D_001D288C, D_001E461C, float_0_0;
     extern int D_0032249C[];
     int i;
     for (i = 0; i != D_00322498; ++i) {
         if (D_003224A0[i * 2] > D_001D288C) {
-            if ((D_003224A0[i * 2] -= D_001E461C) < trail_min_life) {
+            if ((D_003224A0[i * 2] -= D_001E461C) < float_0_0) {
                 D_003224A0[i * 2] = -1.0f;
                 *(unsigned char *)(D_0032249C[i * 2] + 0x14) = 1;
             }
@@ -195,7 +195,7 @@ void _func_000E34A0(int param_1, float *param_2)
 {
   int func_0012F120(...);
   int func_0012ECD0(...);
-  extern float D_001E461C, D_001DC030, trail_min_life;
+  extern float D_001E461C, D_001DC030, float_0_0;
   double func_00131230(float);
   int func_0012F7A0(...);
   int func_00068DA0(...);
@@ -224,7 +224,7 @@ void _func_000E34A0(int param_1, float *param_2)
   v1[1] = obj[0x11];
   v1[2] = obj[0x12];
   v1[1] = v1[1] - obj[0xd];
-  if (t > trail_min_life) {
+  if (t > float_0_0) {
     v1[0] = v1[0] - obj[0xc];
   } else {
     v1[0] = v1[0] + obj[0xc];
@@ -270,7 +270,7 @@ void func_000E3690(int param_1, int param_2, float param_3)
 {
   extern int D_00307DF8, D_003080FC;
   extern char D_001DC034;
-  extern float trail_min_life;
+  extern float float_0_0;
   int func_000E35C0(...);
   int func_0012F120(...);
   int func_0009C6A0(...);
@@ -301,7 +301,7 @@ void func_000E3690(int param_1, int param_2, float param_3)
   ma[14] = mb[12 + 2];
   func_001105E0(*(int *)(D_00307DF8 + 0x2c), ma, 0);
   func_00110000(*(int *)(D_00307DF8 + 0x2c));
-  float zero = trail_min_life;
+  float zero = float_0_0;
   **(int **)(D_00307DF8 + 0x110) = 2;
   D_003080FC = *(int *)(param_2 + 0x10);
   *(int *)(param_1 + 0xb88) = param_2;

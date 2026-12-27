@@ -44,7 +44,7 @@ void func_00064F40(void)
   extern float trail_dt, D_001D55C0, D_002F7700, D_002F7704, D_002F7708;
   extern float D_002F7724, D_002F7728, D_002F772C, D_002F76F0, D_002F76F4, D_002F76F8, D_001D27F0, D_001E3CA4;
   extern float D_001E3BEC, D_001D27EC, D_001D55BC, D_001D55B8, D_001E3BE0, D_001D31C8, D_001D55B4, D_001D55B0;
-  extern float D_001D55AC, D_001D27B0, trail_min_life;
+  extern float D_001D55AC, D_001D27B0, float_0_0;
   extern int D_002F7720, D_002F7730;
   extern char D_001E3B48[], D_001E3C00[], D_001D5598[], D_002F76B0[];
   int func_001313C0(int);
@@ -105,7 +105,7 @@ void func_00064F40(void)
   }
   if (D_002F770C == 3) {
     fv = 0.0f;
-    if (D_002F7710 < trail_min_life) {
+    if (D_002F7710 < float_0_0) {
       D_002F770C = 0;
       D_002F76FC = 0.0f;
       func_00110330(*(int *)(D_002F7720 + 0x2c), 1);
@@ -116,7 +116,7 @@ void func_00064F40(void)
     fv = 0.0f;
   } else {
     fv = (D_001D27B0 - D_002F76FC) * D_001D31C8 - D_001D55B4;
-    if (fv <= trail_min_life) {
+    if (fv <= float_0_0) {
       fv = 0.0f;
     } else {
       fv = func_00131230(fv * 1.57079506f + D_001D55B0) + D_001D27B0;

@@ -14,8 +14,8 @@ unsigned char func_000FC660(int context, float **args)
 
 unsigned char func_000FC680(unsigned char *obj, float **msg)
 {
-  extern float trail_min_life;
-  if ((double)trail_min_life != (double)*msg[1])
+  extern float float_0_0;
+  if ((double)float_0_0 != (double)*msg[1])
     obj[0x15] |= 1;
   else
     obj[0x15] &= 0xfe;

@@ -410,7 +410,7 @@ unsigned char func_000FD2D0(int unused, int *args)
   return 1;
 }
 
-unsigned char func_000FD330(unsigned int a,int* p){extern float trail_min_life;extern int func_000F91D0(int);extern int func_0008EAD0(...);int v=func_000F91D0(*(int*)p[3]);volatile bool b=true;if((long double)trail_min_life==(long double)*(float*)p[5])b=false;func_0008EAD0(p[1],v,*(volatile int*)&b,*(int*)p[7]);return 1;}
+unsigned char func_000FD330(unsigned int a,int* p){extern float float_0_0;extern int func_000F91D0(int);extern int func_0008EAD0(...);int v=func_000F91D0(*(int*)p[3]);volatile bool b=true;if((long double)float_0_0==(long double)*(float*)p[5])b=false;func_0008EAD0(p[1],v,*(volatile int*)&b,*(int*)p[7]);return 1;}
 
 unsigned char func_000FD380(int unused, float **msg)
 {
@@ -569,6 +569,6 @@ unsigned char func_000FD5D0(int unused, int **msg)
     
 
 
-extern undefined4 trail_min_life;
+extern undefined4 float_0_0;
 extern undefined4 D_001D290C;
 

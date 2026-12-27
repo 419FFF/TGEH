@@ -243,7 +243,7 @@ char _func_0006A1C0(int a, int b, float *c, int d, void (*cb)(int *)){
   char func_001127A0(...);
   float func_00131210(float);
   float func_0012E910(...);
-  extern float trail_min_life;
+  extern float float_0_0;
   __declspec(align(16)) M mesh;
   __declspec(align(16)) Box box;
   __declspec(align(16)) M boxMtx;
@@ -300,7 +300,7 @@ char _func_0006A1C0(int a, int b, float *c, int d, void (*cb)(int *)){
           float ln = Calc::length(c[0], c[2]);
           float r = group->entries[i].item->size.x;
           float dd = func_0012E910(&diff) - ln - r;
-          if (ly - c[1] - group->entries[i].item->size.y < trail_min_life && dd < trail_min_life) {
+          if (ly - c[1] - group->entries[i].item->size.y < float_0_0 && dd < float_0_0) {
             found = 1;
             if (cb) {
               Calc::report(cb, &cylHit, a, &group->entries[i]);

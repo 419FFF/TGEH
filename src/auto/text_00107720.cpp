@@ -255,7 +255,7 @@ void func_00107E20(void)
 
 void _func_00107F20(short *param_1) { extern int D_003251CC; extern char *D_0032519C; int *slot; if(*param_1 && !(*(unsigned char *)(*(int *)(*(int *)(param_1+2)+0x2c)+0x20)&1)){ slot=(int *)(D_0032519C+D_003251CC*36); ++D_003251CC; slot[0]=(int)param_1; slot[1]=*(int *)(param_1+2); slot[3]=0; } *param_1=0; }
 
-void _func_00107F70(short *p){extern float trail_min_life;float *q=*(float **)(p+10);if(q){if(*q<=trail_min_life){_func_00107BF0(p,0);*p=0;}}}
+void _func_00107F70(short *p){extern float float_0_0;float *q=*(float **)(p+10);if(q){if(*q<=float_0_0){_func_00107BF0(p,0);*p=0;}}}
 
 void _func_00107FA0(short *param_1) { extern unsigned char D_0031A9E4; extern int D_003251CC; extern char *D_0032519C; int n; int *slot; if(D_0031A9E4){ if(*param_1 && !(*(unsigned char *)(*(int *)(*(int *)(param_1+2)+0x2c)+0x20)&1)){ slot=(int *)(D_0032519C+D_003251CC*36); ++D_003251CC; slot[0]=(int)param_1; slot[1]=*(int *)(param_1+2); slot[3]=0; } *param_1=0; } }
 

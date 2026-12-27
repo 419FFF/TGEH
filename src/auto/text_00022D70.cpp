@@ -7,7 +7,7 @@ int _func_0009CC90(int,void*);
 int _func_00056D50(int,int*);
 int _func_00056C00(int,int*);
 extern int _D_001D2ACC,_D_001D3518,_D_001D3314,_D_001D2C3C,_D_001D2940;
-extern float _D_001E461C,trail_min_life,_D_001D27B0;
+extern float _D_001E461C,float_0_0,_D_001D27B0;
 extern int _D_001D2950,_D_001D34FC,_D_001D34E0,_D_001D3448,_D_0000FFFF,_D_0030809C;
 int _func_00099EB0(...),_func_00022BD0(...),_func_000A1D10(...),_func_00110420(...),_func_000F8F40(...),_func_00110480(...),_func_000A1F50(...),anim_play(...),_func_00115100(...),_func_00115170(...),_func_00110060(...),_func_0012F2E0(...),_func_00130590(...),_func_001105E0(...),_func_00110330(...),_func_00110000(...),_func_000F8FA0(...),_func_00014DB0(...);
 float _func_000A1EE0(...);
@@ -289,7 +289,7 @@ void func_00023720(int a, int *p)
     }
     if (*(char *)(a + 0x174))
         *((char *)p + 0x2f4) = 1;
-    if (*(float *)&p[0xbb] > trail_min_life) {
+    if (*(float *)&p[0xbb] > float_0_0) {
         EnemyVec saved;
         *(float *)&p[0xbb] -= _D_001E461C;
         saved.x = *(float *)&p[28];
@@ -357,7 +357,7 @@ void func_00023720(int a, int *p)
 
 int object_get_property(int,void*,int); int _func_0009CC90(int,void*); int _func_00056D50(int,int*); int _func_00056C00(int,int*); extern int _D_001D2ACC,_D_001D3518,_D_001D3314,_D_001D2C3C,_D_001D2940; void _func_00023B00(int a,int* p){switch(*p){case 15:{p[0]=16;p[19]=object_get_property(a,&_D_001D2ACC,1);p[15]=object_get_property(a,&_D_001D3518,1);p[20]=object_get_property(a,&_D_001D3314,1);p[5]=0;p[4]=0;p[3]=0;*((char*)p+0x99)=0;p[2]=0;p[1]=11;*(int*)p[0xac]=0x3f800000;int* v=(int*)_func_0009CC90(a,&_D_001D2C3C)+21;p[28]=v[0];p[29]=v[1];p[30]=v[2];int* q=(int*)object_get_property(a,&_D_001D2940,0);if(q){p[28]=q[0];p[29]=q[1];p[30]=q[2];}_func_00056D50(a,p+1);break;}case 16:_func_00056C00(a,p+1);break;}}
 
-extern float _D_001E461C,trail_min_life,_D_001D27B0,_D_001D31C8; extern void _func_00022D70(void*,void*); extern void _func_00023720(void*,void*); extern void _func_00023B00(void*,void*); extern unsigned int _func_0009A880(void); extern void sound_play(int,int); extern float _func_0009A8A0(void); void func_00023BE0(int arg) { int *p=*(int**)(arg+0x110); int state=*p; if(state<13) _func_00022D70((void*)arg,p); else if(state<15) _func_00023720((void*)arg,p); else _func_00023B00((void*)arg,p); if(*p!=8 && *p!=7) { float *t=(float*)((char*)p+0x2f0); *t-=_D_001E461C; if(*t<=trail_min_life) { unsigned int r=_func_0009A880(); int v=p[(r%3)+0xb0]; if(v) sound_play(v,0); *t=(_func_0009A8A0()+_D_001D27B0)*_D_001D31C8; } } }
+extern float _D_001E461C,float_0_0,_D_001D27B0,_D_001D31C8; extern void _func_00022D70(void*,void*); extern void _func_00023720(void*,void*); extern void _func_00023B00(void*,void*); extern unsigned int _func_0009A880(void); extern void sound_play(int,int); extern float _func_0009A8A0(void); void func_00023BE0(int arg) { int *p=*(int**)(arg+0x110); int state=*p; if(state<13) _func_00022D70((void*)arg,p); else if(state<15) _func_00023720((void*)arg,p); else _func_00023B00((void*)arg,p); if(*p!=8 && *p!=7) { float *t=(float*)((char*)p+0x2f0); *t-=_D_001E461C; if(*t<=float_0_0) { unsigned int r=_func_0009A880(); int v=p[(r%3)+0xb0]; if(v) sound_play(v,0); *t=(_func_0009A8A0()+_D_001D27B0)*_D_001D31C8; } } }
 
 void func_00023C80(int param_1)
 {

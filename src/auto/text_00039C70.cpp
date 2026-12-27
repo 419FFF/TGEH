@@ -36,7 +36,7 @@ __forceinline void set_box_xyz(int state, const BoxVec *from, const BoxVec *to, 
 #include <string.h>
 extern unsigned int D_0000FFFF;
 extern float D_001E461C;
-extern float trail_min_life;
+extern float float_0_0;
 extern float D_001D37AC;
 struct __declspec(align(16)) Mtx39F90 { float m[16]; };
 struct __declspec(align(16)) Vec39F90 { float v[4]; };
@@ -113,7 +113,7 @@ void func_00039D30(int a,int *p) {
  ((float*)p)[0xc6]+=D_001E461C;
  if(((float*)p)[0xc6]<((float*)p)[0xc7]){
  func_0012ED20(v,p+12,(float)((((float*)p)[0xc6]*((float*)p)[0xc5]+((float*)p)[0xc4])*D_001E461C));
- } else if(*(float*)(D_00307D08[4]+D_00313B34*24)!=trail_min_life || *(float*)(D_00307D08[4]+D_00313AD0*24)!=trail_min_life){p[0x27]=0;goto stopped;}
+ } else if(*(float*)(D_00307D08[4]+D_00313B34*24)!=float_0_0 || *(float*)(D_00307D08[4]+D_00313AD0*24)!=float_0_0){p[0x27]=0;goto stopped;}
  if(func_000A2370(a+100)){
  float y=D_001E461C*((float*)p)[0x27]+v[1];
  for(int i=0;i<0x58;++i)s[i]=0;
@@ -237,7 +237,7 @@ void func_0003A090(int a, int *p, int *s)
             }
             D_002EDC00--;
         }
-        if (((float *)p)[0x27] <= trail_min_life && *(float *)(a + 0x34) * 1.5f < ((float *)s)[0x24]) {
+        if (((float *)p)[0x27] <= float_0_0 && *(float *)(a + 0x34) * 1.5f < ((float *)s)[0x24]) {
             p[0] = 0x10;
             func_00110330(p[0x84], 0);
             *((char *)p + 0x1ac) = 0;
@@ -245,7 +245,7 @@ void func_0003A090(int a, int *p, int *s)
             return;
         }
     }
-    if ((s[0x10] & 0x200) && ((float *)s)[0x25] - ((float *)p)[0x11] > trail_min_life) {
+    if ((s[0x10] & 0x200) && ((float *)s)[0x25] - ((float *)p)[0x11] > float_0_0) {
         if (p[0x6f] == 0) {
             h = func_00103210(&D_001D3F60);
             func_00103960(h, a, 0);
@@ -254,7 +254,7 @@ void func_0003A090(int a, int *p, int *s)
             p[0x28] = 0;
         }
         p[0x6f] = 1;
-        if (((float *)p)[0x27] < trail_min_life) {
+        if (((float *)p)[0x27] < float_0_0) {
             p[0] = 2;
             func_0002D450(&D_001D44F8);
             return;
@@ -287,7 +287,7 @@ void func_0003A470(int a, int *p)
   if (((float *)p)[199] < ((float *)p)[200]) {
     ((float *)p)[199] += D_001E461C;
     func_0003A090(a, p, s);
-    if ((((unsigned char *)s)[0x40] & 0x40) != 0 && (long double)trail_min_life != (long double)((float *)s)[0x28]) {
+    if ((((unsigned char *)s)[0x40] & 0x40) != 0 && (long double)float_0_0 != (long double)((float *)s)[0x28]) {
       func_0012EA60(&s[0x27]);
       if (((float *)s)[0x28] < D_001D37AC) {
         p[0] = 0x2d;

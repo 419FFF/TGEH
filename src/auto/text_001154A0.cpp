@@ -415,7 +415,7 @@ extern "C" void func_0011C3B0(void*, void*, void*);
 extern "C" void* func_00116A90(unsigned int, int, int);
 extern void* _D_0032619C[];
 extern void* _D_00326198[];
-extern float trail_min_life;
+extern float float_0_0;
 extern float _D_001D27B0;
 extern float _D_0032923C;
 extern void* _D_0032619C[]; void _func_001160B0(unsigned short* p) { void (*f)(void*)=(void(*)(void*))_D_0032619C[p[0]*6]; if(f) f(p); func_00116FB0(p); }
@@ -564,7 +564,7 @@ void func_00116480(int a0) {
 }
 extern int D_0032615C;
 extern int D_00326198;
-extern float trail_min_life;
+extern float float_0_0;
 extern float D_0032923C;
 extern int D_0000FFFF;
 

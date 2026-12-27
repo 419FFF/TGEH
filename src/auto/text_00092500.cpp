@@ -89,7 +89,7 @@ void func_00092830(int param_1, undefined4 param_2, int param_3)
   int func_00096940(...);
   int func_0008F380(...);
   extern float D_001D715C;
-  extern float trail_min_life;
+  extern float float_0_0;
   extern float D_001D4210;
   extern char D_00306E50;
   int func_00110330(...);
@@ -133,9 +133,9 @@ void func_00092830(int param_1, undefined4 param_2, int param_3)
     pos.x -= dir.x * 50.0f;
     pos.z -= dir.z * 50.0f;
   }
-  if (state->timer > trail_min_life) {
+  if (state->timer > float_0_0) {
     state->timer -= D_001D4210;
-    if (state->timer < trail_min_life) {
+    if (state->timer < float_0_0) {
       func_0011CFC0(param_1 + 0x54, 0x47c35000);
       state->timer = 0.0f;
     }
@@ -152,7 +152,7 @@ void func_00092830(int param_1, undefined4 param_2, int param_3)
   state->last.y = place->pos.y;
   state->last.z = place->pos.z;
   i = 0;
-  while (i < emitter->count && emitter->particles[i].life == trail_min_life)
+  while (i < emitter->count && emitter->particles[i].life == float_0_0)
     i++;
   if (i == emitter->count) {
     if (D_00306E50 >= 20) {
@@ -243,7 +243,7 @@ void func_00092E60(int param_1, undefined4 param_2, int param_3)
   float func_000957F0(...);
   extern undefined4 g_player;
   int func_00096940(...);
-  extern float trail_min_life;
+  extern float float_0_0;
   extern float D_001D4210;
   extern char D_00306E51;
   int func_00110330(...);
@@ -268,9 +268,9 @@ void func_00092E60(int param_1, undefined4 param_2, int param_3)
     active = *(int *)(state + 4);
   else if (active && func_00096940(hit))
     active = 0;
-  if (*(float *)(state + 8) > trail_min_life) {
+  if (*(float *)(state + 8) > float_0_0) {
     *(float *)(state + 8) -= D_001D4210;
-    if (*(float *)(state + 8) < trail_min_life) {
+    if (*(float *)(state + 8) < float_0_0) {
       func_0011CFC0(param_1 + 0x54, 0x47c35000);
       *(int *)(state + 8) = 0;
     }
@@ -284,7 +284,7 @@ void func_00092E60(int param_1, undefined4 param_2, int param_3)
   *(int *)(param_3 + 0x34) = *(int *)(state + 0xc);
   count = *(unsigned int *)(param_1 + 0x15c);
   for (i = 0; i < count; i++) {
-    if (*(float *)(*(int *)(param_1 + 0x160) + i * 0x58 + 0x20) != trail_min_life)
+    if (*(float *)(*(int *)(param_1 + 0x160) + i * 0x58 + 0x20) != float_0_0)
       break;
   }
   if (i == count) {

@@ -226,12 +226,12 @@ void func_000D4DC0(void) {
 
 unsigned char func_000D4FB0(int param_1, int param_2, float param_3, float param_4, char param_5, int param_6)
 {
-  extern float trail_min_life;
+  extern float float_0_0;
   int func_0009C7A0(int, int, int);
   void func_000A22B0(int, int, unsigned int, unsigned int, int, int);
   float func_000A2310(int);
   unsigned int *p = (unsigned int *)func_0009C7A0(*(int *)(param_1 + 4), param_2, 0);
-  if (p != *(unsigned int **)(param_1 + 0x90) && param_3 > trail_min_life)
+  if (p != *(unsigned int **)(param_1 + 0x90) && param_3 > float_0_0)
   {
     *(unsigned int **)(param_1 + 0x90) = p;
     func_000A22B0(*(int *)(param_1 + 4) + 0x64, 1, p[0], p[0], p[2], param_6);

@@ -198,7 +198,7 @@ void func_000850A0(int param_1, int *param_2)
 #pragma optimize("p", on)
 void func_000851F0(int param_1, int param_2)
 {
-  extern float trail_min_life;
+  extern float float_0_0;
   extern char D_002FDD68[], D_002FDD64[];
   extern int D_0030809C;
   int func_000F8F40(...);
@@ -209,7 +209,7 @@ void func_000851F0(int param_1, int param_2)
 
   if (*(int *)(param_1 + 0x4c) == 0) {
     for (i = 0; i < *(unsigned int *)(param_1 + 0x15c); i++) {
-      if ((*(Target **)(param_1 + 0x160))[i].alive != trail_min_life)
+      if ((*(Target **)(param_1 + 0x160))[i].alive != float_0_0)
         break;
     }
     if (i == *(unsigned int *)(param_1 + 0x15c)) {

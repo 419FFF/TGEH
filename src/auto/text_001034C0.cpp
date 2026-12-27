@@ -11,7 +11,7 @@ void _func_001034C0(int* source, int queued)
     extern int D_00324D28, D_00324D2C, D_00324EA4;
     extern char D_00324BF4, D_00324BDC;
     extern char (*D_00324EA8)(int*);
-    extern float trail_min_life, D_001D27B0, D_00324D30, D_001D6C2C;
+    extern float float_0_0, D_001D27B0, D_00324D30, D_001D6C2C;
     void _func_0011C3B0(...);
     void _func_00101990(int*, int, bool);
     float _func_00131760();
@@ -77,7 +77,7 @@ void _func_001034C0(int* source, int queued)
         return;
     info = (char*)source[0x1e];
     unsigned char streamed = (unsigned char)(*(unsigned short*)(info + 0x32) >> 1) & 1;
-    if (!streamed && !((double)trail_min_life != D_00324D30))
+    if (!streamed && !((double)float_0_0 != D_00324D30))
         return;
     if (!((volatile SoundBits*)(info + 0x32))->b0 && !((double)D_001D27B0 != D_00324D30))
         return;
@@ -142,14 +142,14 @@ void _func_001034C0(int* source, int queued)
     unsigned controller = source[0x21];
     if (controller) {
         unsigned char tracked;
-        if ((double)trail_min_life != *(float*)(controller + 0x320) &&
+        if ((double)float_0_0 != *(float*)(controller + 0x320) &&
             (tracked = (unsigned char)(*(unsigned short*)(source[0x1e] + 0x32) >> 2) & 1, tracked))
             _func_00128920(source[0x2e], 1);
         else
             _func_00128920(source[0x2e], 0);
     }
     _func_00128960(source[0x2e], 0);
-    if (!((double)trail_min_life != *(float*)(source + 0x33)))
+    if (!((double)float_0_0 != *(float*)(source + 0x33)))
         return;
     if (*(unsigned char*)(source[0x1e] + 0x30) > 1) {
         int key = _func_00131310() & 0xfff;
@@ -225,7 +225,7 @@ void func_001039C0(void)
   int func_00128C50(int);
   int func_0011C3E0(int);
   extern int D_00324BF4, D_00324BDC, D_00324D2C;
-  extern float D_00324D30, D_001D27B0, trail_min_life, D_001D6C2C;
+  extern float D_00324D30, D_001D27B0, float_0_0, D_001D6C2C;
   extern char D_001E5EC9;
   int *node;
   int obj, data, target;
@@ -293,7 +293,7 @@ void func_001039C0(void)
           func_00102A20(obj);
           func_00102020(obj, 0, *(float *)(obj + 0xac) * *(float *)(obj + 0xa8) * *(float *)(obj + 0xa0) * *(float *)(obj + 0x94) * *(float *)(obj + 0xa4) * D_00324D18);
           func_00128870(*(int *)(obj + 0xb8), (unsigned int)(*(float *)(obj + 0xb0) * *(float *)(obj + 0x9c) * *(float *)(obj + 0x98)));
-        } else if (*(float *)(obj + 0xcc) != trail_min_life) {
+        } else if (*(float *)(obj + 0xcc) != float_0_0) {
           func_00102A20(obj);
           data = *(int *)(obj + 0x78);
           *(float *)(obj + 0xb0) = func_001314B0(2.0f, (func_00131760() * *(float *)(data + 0x68) + *(float *)(data + 0x64)) * D_001D6C2C) * *(float *)(obj + 0xcc);

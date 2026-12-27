@@ -256,7 +256,7 @@ void func_000567A0(char* actor)
 }
 #pragma optimize("", on)
 
-extern float trail_min_life;
+extern float float_0_0;
 float func_0012E910(void*);
 void func_0007E470(char*);
 void func_0004FFB0(char*, char*);

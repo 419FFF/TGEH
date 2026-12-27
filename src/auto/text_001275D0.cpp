@@ -41,7 +41,7 @@ void _func_001275D0(char *p)
   int func_0013AC60(int, int);
   int func_0013ACA0(...);
   int func_0013ADF0(...);
-  extern float trail_min_life;
+  extern float float_0_0;
   int now;
   unsigned int i;
   int *q;
@@ -112,7 +112,7 @@ void _func_001275D0(char *p)
         double d = *(float *)(q + 0x20) * 0.5f;
         float v = (float)d;
         *(float *)(q + 0x20) = (float)d;
-        if (v < trail_min_life) {
+        if (v < float_0_0) {
           func_0013AC00(*q, 0.0f);
         } else {
           func_0013AC00(*q, v);

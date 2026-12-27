@@ -42,7 +42,7 @@ extern int func_00115F60(int, int);
 extern void func_000A1C00(...);
 extern void func_00116FB0(...);
 
-extern float trail_min_life;
+extern float float_0_0;
 extern float _func_00116480(int);
 
 void func_000A1D10(AnimTrack *track, int flags, int start, int end, float speed, float length)

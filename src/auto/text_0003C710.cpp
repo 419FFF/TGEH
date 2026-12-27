@@ -56,7 +56,7 @@ void func_0003C710(int param_1, int *param_2)
 #pragma optimize("y", on)
 void func_0003C840(int param_1, int *param_2)
 {
-  extern float trail_min_life;
+  extern float float_0_0;
   extern int D_00307D08, D_00313AF4, D_002EE8C0;
   extern char D_001D46B8, D_001D46A0, D_002EDDE8;
   int func_0006D7A0(...), func_000A1F50(...), func_000A1D10(...), func_0002E300(...);
@@ -70,7 +70,7 @@ void func_0003C840(int param_1, int *param_2)
   d[0x52] = (int)func_0002E300;
   d[4] = 0x41f00000;
   func_0006D7A0(param_1, param_2 + 4, d);
-  if ((long double)trail_min_life == (long double)*(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AF4 * 0x18))
+  if ((long double)float_0_0 == (long double)*(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AF4 * 0x18))
     *((char *)param_2 + 0x315) = 0;
   if (func_000A1F50(param_2[0xa8]) == 0) {
     if (*((char *)param_2 + 0x315) != 0) {
@@ -91,7 +91,7 @@ extern "C" void *memset(void *, int, unsigned int);
 #pragma optimize("p", on)
 void func_0003CA30(int param_1, int *param_2)
 {
-  extern float D_002EE8C0, D_001D2BF4, trail_min_life, D_001D27F4;
+  extern float D_002EE8C0, D_001D2BF4, float_0_0, D_001D27F4;
   extern int D_00307D08, D_00313AF4;
   extern char D_001D46E4, D_002EDDE8;
   int func_0006D7A0(...), func_000A1F50(...), func_000A1D10(...), func_0002E300(...);
@@ -106,7 +106,7 @@ void func_0003CA30(int param_1, int *param_2)
   func_0006D7A0(param_1, param_2 + 4, d);
   if (func_000A1F50(param_2[0xaa]) == 0) {
     D_002EE8C0 += D_001D2BF4;
-    if ((long double)trail_min_life != (long double)*(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AF4 * 0x18)) {
+    if ((long double)float_0_0 != (long double)*(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AF4 * 0x18)) {
     } else
       *((char *)param_2 + 0x315) = 0;
     if (*((char *)param_2 + 0x315) == 0 || D_002EE8C0 > D_001D27F4) {

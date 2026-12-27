@@ -334,7 +334,7 @@ static __declspec(noinline) void func_0008E140(int *entry, float *camera, char f
       func_0008D820(entry[5], pos.x - world.row[3].x, pos.z - world.row[3].z);
   }
 }
-extern float D_001D3ADC,D_001D27EC,trail_min_life;
+extern float D_001D3ADC,D_001D27EC,float_0_0;
 extern void __cdecl func_00011CB0(void*,int);
 extern void __cdecl func_0008D760(int,void*);
 extern void __cdecl vec3_sub(void*,float*,float*);
@@ -1026,9 +1026,9 @@ void func_0008F400(void)
           light.col[2] = 1.0f;
           light.col[3] = 1.0f;
           extern float D_001D27B0;
-          extern float trail_min_life;
+          extern float float_0_0;
           light.c = D_001D27B0 - p->t / p->life;
-          if (light.c < trail_min_life) light.c = 0.0f;
+          if (light.c < float_0_0) light.c = 0.0f;
           func_0011F8D0(D_00302DA4, &light);
           func_0010FB70(obj, D_00302DA4, 3);
           func_0011FD20();

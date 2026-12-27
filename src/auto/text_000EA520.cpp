@@ -14,7 +14,7 @@ void func_000EA520(char *p)
   extern char *D_00324198, *D_00324194, *D_00324560, *D_00307DF8, *D_00307D08;
   extern char D_003241A0, D_003241E0, D_003241E8, D_003241EC, D_001D2A60, D_001D2AB4, D_00324204, D_00324458, D_001DC6FC;
   extern float D_003241E4, D_001E461C, D_001D27F4, D_001D2808, D_001D41D4, D_001D5444, D_001D4524, D_001D5700;
-  extern float D_001D28E4, D_003241F8, D_001D2B64, D_003241FC, D_0032435C, D_00324180, D_001D288C, D_001D29F4, trail_min_life;
+  extern float D_001D28E4, D_003241F8, D_001D2B64, D_003241FC, D_0032435C, D_00324180, D_001D288C, D_001D29F4, float_0_0;
   extern float D_0032433C;
   extern unsigned int *D_00324200;
   extern int *D_0032424C;
@@ -121,7 +121,7 @@ void func_000EA520(char *p)
     if (!D_003241E8) {
       w.x = *(float *)(*(char **)(D_00307D08 + 0x10) + D_00313B34 * 0x18);
       w.z = *(float *)(*(char **)(D_00307D08 + 0x10) + D_00313AD0 * 0x18);
-      if (w.x != trail_min_life || w.z != trail_min_life) {
+      if (w.x != float_0_0 || w.z != float_0_0) {
         Matrix g;
         func_00110060(D_00313B60, &g);
         w.y = 0.0f;

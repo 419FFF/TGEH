@@ -15,7 +15,7 @@ struct Obj34360 { char p[0x2c]; int h2c; char q[4]; float f34; char r[0x2c]; cha
 
 static __declspec(noinline) void func_00034B80(char *query, char *state, int object)
 {
-    extern float trail_min_life, D_001D421C, D_001D4218, D_001D4214, D_001D420C, D_001D4208, D_001D4204;
+    extern float float_0_0, D_001D421C, D_001D4218, D_001D4214, D_001D420C, D_001D4208, D_001D4204;
     float func_0012EA60(float *);
     void func_00110060(int, float *);
     void vec3_rotate(float *, const float *);
@@ -39,8 +39,8 @@ static __declspec(noinline) void func_00034B80(char *query, char *state, int obj
     __declspec(align(16)) float cr[4];
     __declspec(align(16)) float m[16];
     __declspec(align(16)) float m2[16];
-    if ((double)trail_min_life == (double)*(float *)(state + 0x98) && (double)trail_min_life == (double)*(float *)(state + 0x9c) &&
-        (double)trail_min_life == (double)*(float *)(state + 0xa0))
+    if ((double)float_0_0 == (double)*(float *)(state + 0x98) && (double)float_0_0 == (double)*(float *)(state + 0x9c) &&
+        (double)float_0_0 == (double)*(float *)(state + 0xa0))
         return;
     ((int *)v)[0] = *(int *)(query + 0x9c);
     ((int *)v)[1] = *(int *)(query + 0xa0);
@@ -64,8 +64,8 @@ static __declspec(noinline) void func_00034B80(char *query, char *state, int obj
         double back = a[2];
         back *= v[0];
         float side = func_00131240(turn - back);
-        if ((double)trail_min_life != (double)side) {
-            if (side < trail_min_life)
+        if ((double)float_0_0 != (double)side) {
+            if (side < float_0_0)
                 *(float *)(state + 0x35c) = *(float *)(state + 0x35c) - 0.05f;
             else
                 *(float *)(state + 0x35c) = *(float *)(state + 0x35c) + 0.05f;
@@ -93,8 +93,8 @@ static __declspec(noinline) void func_00034B80(char *query, char *state, int obj
    func_00034B80 is static and so takes its arguments in registers. */
 void func_00036370_tilt(char *query, char *state, int object)
 {
-    extern float trail_min_life;
+    extern float float_0_0;
     float vec3_length(const float *);
-    if ((*(int *)(query + 0x40) & 0x40) && vec3_length((float *)(query + 0x9c)) > trail_min_life)
+    if ((*(int *)(query + 0x40) & 0x40) && vec3_length((float *)(query + 0x9c)) > float_0_0)
         func_00034B80(query, state, object);
 }

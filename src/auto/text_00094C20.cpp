@@ -34,7 +34,7 @@ void trail_update_and_draw(void)
   extern char trail_used[100];
   extern Part trail_parts[100];
   extern Part trail_sentinel;
-  extern float trail_dt, trail_min_life;
+  extern float trail_dt, float_0_0;
   extern int D_00332738, D_0033273C, D_00332740;
   int func_00115100(int, char *);
   int func_00110300(int, char *, int);
@@ -111,7 +111,7 @@ void trail_update_and_draw(void)
     do {
       i = prev->next;
       q = &trail_parts[i];
-      if (pool[i].life < trail_min_life) {
+      if (pool[i].life < float_0_0) {
         trail_used[i] = 0;
         prev->next = q->next;
       } else

@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 
-extern float trail_min_life;
+extern float float_0_0;
 void vec3_sub(void *out, int a, int b);
 float func_0012E8C0(void *a, void *b);
 

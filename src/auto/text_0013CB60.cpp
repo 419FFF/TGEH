@@ -3,7 +3,7 @@
 #include "ghidra.h"
 #include "string.h"
 
-extern float trail_min_life; extern float D_001D27B0; extern float D_001DF0D4;
+extern float float_0_0; extern float D_001D27B0; extern float D_001DF0D4;
 int __stdcall func_00109BBE(int,int,int,int);
 short __ftol2(...);
 int __stdcall func_001CD3AF(int,void*);
@@ -18,8 +18,8 @@ static inline bool WeightBefore(float *weights, int j, int slot)
 static __declspec(noinline) void func_0013CB60(float left, float right, int *pad = 0) {
     struct { unsigned long dwStatus; void *hEvent; unsigned char Reserved[58]; unsigned short wLeft; unsigned short wRight; } feedback;
     if (pad && pad[0x1e]) {
-        if (left < trail_min_life) left = 0.0f; else if (left > D_001D27B0) left = 1.0f;
-        if (right < trail_min_life) right = 0.0f; else if (right > D_001D27B0) right = 1.0f;
+        if (left < float_0_0) left = 0.0f; else if (left > D_001D27B0) left = 1.0f;
+        if (right < float_0_0) right = 0.0f; else if (right > D_001D27B0) right = 1.0f;
         feedback.dwStatus = 0;
         feedback.hEvent = (void *)func_00109BBE(0, 0, 0, 0);
         feedback.wLeft = (unsigned short)(left * 65535.0f);
@@ -97,18 +97,18 @@ if(*(int*)(b+0x78)) *p|=1; else *p&=~1u;
 *(float*)(p[4]+24)=(double)*(short*)(b+12)*D_001DFA24;
 *(float*)(p[4]+48)=(double)*(short*)(b+14)*D_001DFA24;
 *(float*)(p[4]+72)=(double)*(short*)(b+16)*D_001DFA24;
-*(float*)(p[4]+240)=(*b&1) ? (double)D_001D27B0 : (double)trail_min_life;
-*(float*)(p[4]+264)=(*b&2) ? (double)D_001D27B0 : (double)trail_min_life;
-*(float*)(p[4]+288)=(*b&4) ? (double)D_001D27B0 : (double)trail_min_life;
-*(float*)(p[4]+312)=(*b&8) ? (double)D_001D27B0 : (double)trail_min_life;
-*(float*)(p[4]+96)=(*b&16) ? (double)D_001D27B0 : (double)trail_min_life;
-*(float*)(p[4]+120)=(*b&32) ? (double)D_001D27B0 : (double)trail_min_life;
+*(float*)(p[4]+240)=(*b&1) ? (double)D_001D27B0 : (double)float_0_0;
+*(float*)(p[4]+264)=(*b&2) ? (double)D_001D27B0 : (double)float_0_0;
+*(float*)(p[4]+288)=(*b&4) ? (double)D_001D27B0 : (double)float_0_0;
+*(float*)(p[4]+312)=(*b&8) ? (double)D_001D27B0 : (double)float_0_0;
+*(float*)(p[4]+96)=(*b&16) ? (double)D_001D27B0 : (double)float_0_0;
+*(float*)(p[4]+120)=(*b&32) ? (double)D_001D27B0 : (double)float_0_0;
 *(float*)(p[4]+336)=(double)b[2]*D_001D6008;
 *(float*)(p[4]+360)=(double)b[3]*D_001D6008;
 *(float*)(p[4]+384)=(double)b[5]*D_001D6008;
 *(float*)(p[4]+408)=(double)b[4]*D_001D6008;
-*(float*)(p[4]+432)=(*b&64)?(double)D_001D27B0:(double)trail_min_life;
-*(float*)(p[4]+456)=(*b&128)?(double)D_001D27B0:(double)trail_min_life;
+*(float*)(p[4]+432)=(*b&64)?(double)D_001D27B0:(double)float_0_0;
+*(float*)(p[4]+456)=(*b&128)?(double)D_001D27B0:(double)float_0_0;
 *(float*)(p[4]+144)=(double)b[7]*D_001D6008;
 *(float*)(p[4]+192)=(double)b[6]*D_001D6008;
 *(float*)(p[4]+168)=(double)b[8]*D_001D6008;
@@ -223,7 +223,7 @@ void func_0013D1A0(char *indices, unsigned char *weights, float *values, unsigne
     indices[i * 4 + 2] = 'A';
     indices[i * 4 + 3] = 'A';
     for (j = 0; j < count; j++) {
-      if (v[j] != trail_min_life) {
+      if (v[j] != float_0_0) {
         used++;
         if (WeightBefore(v, j, indices[i * 4 + 0])) {
           indices[i * 4 + 3] = indices[i * 4 + 2];
@@ -252,9 +252,9 @@ void func_0013D1A0(char *indices, unsigned char *weights, float *values, unsigne
     int i2 = i * count + indices[i * 4 + 2];
     int i3 = i * count + indices[i * 4 + 3];
     float a = indices[i * 4 + 0] == 'A' ? 0.0f : values[i * count + indices[i * 4 + 0]];
-    float b = indices[i * 4 + 1] == 'A' ? trail_min_life : values[i1];
-    float c = indices[i * 4 + 2] == 'A' ? trail_min_life : values[i2];
-    float d = indices[i * 4 + 3] == 'A' ? trail_min_life : values[i3];
+    float b = indices[i * 4 + 1] == 'A' ? float_0_0 : values[i1];
+    float c = indices[i * 4 + 2] == 'A' ? float_0_0 : values[i2];
+    float d = indices[i * 4 + 3] == 'A' ? float_0_0 : values[i3];
     float scale = D_001D66D8 / (d + c + b + a);
     weights[i * 4 + 1] = (unsigned char)(scale * b);
     weights[i * 4 + 2] = (unsigned char)(scale * c);

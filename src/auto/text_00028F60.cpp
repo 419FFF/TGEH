@@ -31,7 +31,7 @@ void func_00028F60(int param_1)
         float timer;
     };
     struct Node { Node *next; int unk4; Object *object; };
-    extern float D_0032923C, D_001D27AC, D_001D2888, trail_min_life;
+    extern float D_0032923C, D_001D27AC, D_001D2888, float_0_0;
     extern float D_00329320, D_00329310;
     extern char D_0000FFFF;
     extern char D_00325314[];
@@ -56,7 +56,7 @@ void func_00028F60(int param_1)
     func_0012F120(&matrix);
     for (node = *(Node **)(param_1 + 0x2a0); node != 0; node = node->next) {
         object = node->object;
-        if ((double)trail_min_life == (double)object->lastTime) {
+        if ((double)float_0_0 == (double)object->lastTime) {
             object->lastTime = D_0032923C;
             dt = 0.0f;
         } else {
@@ -100,7 +100,7 @@ void func_00028F60(int param_1)
                     }
                 } else {
                     func_00028EF0(object->model, (unsigned int)&matrix, 1, 0);
-                    if ((double)trail_min_life == (double)object->timer) {
+                    if ((double)float_0_0 == (double)object->timer) {
                         if (object->minX < D_001D2888) {
                             Vec2 min, max;
                             min.x = object->minX;

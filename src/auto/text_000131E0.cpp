@@ -42,7 +42,7 @@ static __forceinline void set_state_13790(Actor13790 *actor, unsigned int next)
     func_000F8FA0((int)actor);
 }
 
-void func_000131E0(float*p){extern float trail_min_life,D_001D28AC;if(*p<trail_min_life)*p=(float)((double)*p+D_001D28AC);if(*p>D_001D28AC)*p-=D_001D28AC;}
+void func_000131E0(float*p){extern float float_0_0,D_001D28AC;if(*p<float_0_0)*p=(float)((double)*p+D_001D28AC);if(*p>D_001D28AC)*p-=D_001D28AC;}
 
 void func_00013220(int param_1)
 {
@@ -155,9 +155,9 @@ void func_00013470(int p)
     __declspec(align(16)) int position[3];
     __declspec(align(16)) float direction[4];
     __declspec(align(16)) char matrix[64];
-    extern float trail_min_life;
+    extern float float_0_0;
     int state = *(int *)(p + 0x110);
-    if (*(int *)(state + 0x40) && (double)trail_min_life != (double)*(float *)(state + 0x48)) {
+    if (*(int *)(state + 0x40) && (double)float_0_0 != (double)*(float *)(state + 0x48)) {
         func_00011CB0(matrix, state);
         float *angle = (float *)(state + 0x44);
         float value = (float)((double)angle[1] + angle[0]);

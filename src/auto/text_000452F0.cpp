@@ -266,7 +266,7 @@ unsigned char _func_00045A10(int s,int* b){int _func_00106070(...);int a=b[0];if
 
 extern unsigned int _D_001D2E34, _D_001D2E38;
 extern unsigned short _D_001D2E30;
-extern float trail_min_life, _D_001D290C;
+extern float float_0_0, _D_001D290C;
 void _func_00131990(char *);
 void _func_000A2310(void *);
 void anim_play(void *, int, int, int, int, int, int);
@@ -348,7 +348,7 @@ int _func_000A2350(int,float);
 int _func_000A22D0(int);
 extern unsigned int D_001D2E34, D_001D2E38;
 extern unsigned short D_001D2E30;
-extern float trail_min_life, D_001D290C;
+extern float float_0_0, D_001D290C;
 void func_00045D00(int param_1, float *param_2)
 {
   int func_00106410(...);

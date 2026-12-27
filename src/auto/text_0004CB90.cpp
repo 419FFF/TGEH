@@ -293,7 +293,7 @@ void chase_enemy_update(int object)
   float *object_get_property(...);
   int func_000120B0(...);
   extern undefined4 D_001E461C;
-  extern float D_001D27B0, D_001D4270, trail_min_life, trail_dt, D_001D29DC;
+  extern float D_001D27B0, D_001D4270, float_0_0, trail_dt, D_001D29DC;
   extern void (*D_002EAF80)(int *);
   extern int D_001D2AF8, D_001D5010, D_001D2910;
   int *enemy;
@@ -391,8 +391,8 @@ void chase_enemy_update(int object)
     }
     break;
   case CHASE_VANISHING:
-    if (*(float *)&enemy[CHASE_TIMER] > trail_min_life) {
-      if ((*(float *)&enemy[CHASE_TIMER] = *(float *)&enemy[CHASE_TIMER] - *(float *)&D_001E461C) <= trail_min_life) {
+    if (*(float *)&enemy[CHASE_TIMER] > float_0_0) {
+      if ((*(float *)&enemy[CHASE_TIMER] = *(float *)&enemy[CHASE_TIMER] - *(float *)&D_001E461C) <= float_0_0) {
         func_0007A5C0(*(int *)(object + 0x2c), object);
         *(float *)&enemy[CHASE_TIMER] = -1.0f;
         func_0009D3E0(object);

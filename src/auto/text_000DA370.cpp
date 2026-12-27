@@ -24,7 +24,7 @@ void func_000DA370(void)
 {
   extern int D_00307D08, D_00313B34, D_00313AD0;
   extern char *D_0031E514;
-  extern float D_00307DB4, trail_min_life, D_001D6744, D_001D2BB4, D_001D28C0;
+  extern float D_00307DB4, float_0_0, D_001D6744, D_001D2BB4, D_001D28C0;
   float func_00131610(float, float);
   float func_000DA320(float, float);
   S_000DA370 *p = (S_000DA370 *)(D_0031E514 + 0x910);
@@ -39,7 +39,7 @@ void func_000DA370(void)
   values.a = func_00131610(p->x10, p->x14);
   float c = func_000DA320(values.a, func_00131610(values.u1, values.u2));
   float dt = D_00307DB4 - p->t18;
-  if (dt > trail_min_life) {
+  if (dt > float_0_0) {
     values.r = c / dt;
   }
   p->samples[p->idx] = values.r;
@@ -152,7 +152,7 @@ selected:
 void func_000DA6A0(void)
 {
   extern char *D_0031E514;
-  extern float D_00307DB4, D_001D27FC, trail_min_life, D_001D4DFC;
+  extern float D_00307DB4, D_001D27FC, float_0_0, D_001D4DFC;
   extern char D_001DB3D0, D_0031E530;
   int func_000A27E0(float); int func_000B55C0(float); int func_001031C0(...); int func_00103990(...);
   int func_0012F120(...); int func_0012FE20(void *, int, int, float); int func_0012F5B0(...);
@@ -168,7 +168,7 @@ void func_000DA6A0(void)
     f = *(float *)(p + 0xc) - (D_00307DB4 - *(float *)(p + 0xbf8));
     func_000A27E0(D_001D27FC - (f / *(float *)(p + 0xc)) * D_001D27FC);
     func_000B55C0(f);
-    if (f < trail_min_life) {
+    if (f < float_0_0) {
       p[1] = 1;
       f = 0.0f;
       func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), &D_001DB3D0), 0);

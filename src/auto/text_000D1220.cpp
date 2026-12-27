@@ -222,7 +222,7 @@ void _func_000D13B0(void)
 }
 
 extern int D_003080AC;
-extern float trail_min_life;
+extern float float_0_0;
 extern float D_0031AC58;
 extern int D_0031A950;
 extern char D_001DAB60[], D_001DAB58[], D_001DAB50[], D_001DAB48[], D_001DAB40[], D_001D9B80[];
@@ -284,7 +284,7 @@ void func_000D1AF0(void)
   };
   extern char D_00318E30, D_0031AC48, D_0031A954, D_0031A9F5, D_00318E44;
   extern int D_00318E40, D_00318E4C, D_0031A940, D_0031A944[], D_0031A948, D_00313AF8, D_00307D08, D_00318D10, D_00318D14;
-  extern float D_0031A94C, D_001D4C68, D_001D3334, trail_min_life, D_001E461C;
+  extern float D_0031A94C, D_001D4C68, D_001D3334, float_0_0, D_001E461C;
   extern char D_001DAA3C, D_001DAB78, D_001DAB68;
   void func_000CBAB0(void);
   char func_000CC4F0(int);
@@ -380,7 +380,7 @@ void func_000D1AF0(void)
       case 2:
         if (k == 1) {
           D_0031A94C -= D_001E461C;
-          if (D_0031A94C <= trail_min_life) {
+          if (D_0031A94C <= float_0_0) {
             ((struct Pair *)&D_00318E40)[D_0031A944[0]].state = 3;
             _ReadWriteBarrier();
             ((struct Pair *)&D_00318E40)[D_0031A948].state = 3;
@@ -389,7 +389,7 @@ void func_000D1AF0(void)
         break;
       case 3:
         link->f = link->f - 0.35f;
-        if (link->f <= trail_min_life) {
+        if (link->f <= float_0_0) {
           link->f = 0.0f;
           link->state = 4;
         }

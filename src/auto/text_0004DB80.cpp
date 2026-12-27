@@ -8,7 +8,7 @@ float __cdecl _func_0004DB80(int a, int b)
   float _func_00047510(int, int);
   float _func_00012070(int, int);
   extern int g_player;
-  extern float trail_min_life, _D_001D2BF4;
+  extern float float_0_0, _D_001D2BF4;
   int p[4], q[4];
   int v[3];
   int m;
@@ -28,22 +28,22 @@ float __cdecl _func_0004DB80(int a, int b)
   _func_0012EA60(v);
   ang = _func_00047510(v[0], v[2]);
   d = _func_00012070(*(int *)&ang, *(int *)(b + 0x314));
-  if (d > trail_min_life) {
+  if (d > float_0_0) {
     d = d - _D_001D2BF4;
-    if (d > trail_min_life) {
+    if (d > float_0_0) {
       *(float *)(b + 0x314) = *(float *)(b + 0x314) - _D_001D2BF4;
       return d;
     }
-    d = trail_min_life;
+    d = float_0_0;
     *(float *)(b + 0x314) = ang;
     return d;
   }
   d = d + _D_001D2BF4;
-  if (d < trail_min_life) {
+  if (d < float_0_0) {
     *(float *)(b + 0x314) = *(float *)(b + 0x314) + (double)_D_001D2BF4;
     return d;
   }
-  d = trail_min_life;
+  d = float_0_0;
   *(float *)(b + 0x314) = ang;
   return d;
 }
@@ -69,7 +69,7 @@ extern "C" void _func_000120B0(char *, float, int, int);
 extern char D_001D2CA0[];
 extern float D_001E461C;
 extern float D_001D341C;
-extern float trail_min_life;
+extern float float_0_0;
 extern float D_001D288C;
 extern float D_001D280C;
 extern float D_001D314C;

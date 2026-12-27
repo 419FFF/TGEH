@@ -9,7 +9,7 @@ struct V4u { unsigned int a, b, c, d; };
 #pragma optimize("", on)
 
 int func_0011D1E0(int);
-extern float trail_min_life;
+extern float float_0_0;
 extern float D_001D27B0;
 
 extern "C" int strcmp(const char *, const char *);
@@ -124,7 +124,7 @@ static __forceinline void FreeEmitterData(int type)
     func_00116FB0(data);
 }
 
-extern float trail_min_life;
+extern float float_0_0;
 extern float D_001D27B0;
 
 #pragma optimize("y", on)

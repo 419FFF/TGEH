@@ -83,6 +83,6 @@ void func_000B7810(void)
   return;
 }
 
-extern float trail_min_life, D_001D2868, D_001D286C, D_001D8F48;
+extern float float_0_0, D_001D2868, D_001D286C, D_001D8F48;
 #pragma optimize("", on)
 #pragma optimize("y", on)

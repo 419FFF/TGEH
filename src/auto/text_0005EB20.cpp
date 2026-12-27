@@ -24,7 +24,7 @@ void camera_update(char smooth)
   int func_0005D410(float, float *, float *);
   extern float D_002EEEE4;
   extern float g_cameraLedgeBlend;
-  extern float trail_min_life;
+  extern float float_0_0;
   void func_0012E6D0(float *, float *, float *);
   int func_0012EDC0(...);
   float func_0012EA60(float *);
@@ -119,7 +119,7 @@ void camera_update(char smooth)
     target[1] = D_002EEEE4 - (D_002EEEE4 - (*(float *)(playerMatrix + 0x34) + 50.0f)) * g_cameraLedgeBlend;
     break;
   default:
-    if (g_cameraLedgeBlend > trail_min_life) {
+    if (g_cameraLedgeBlend > float_0_0) {
       g_cameraLedgeBlend = g_cameraLedgeBlend - D_001D2BF4;
       target[1] = target[1] - (target[1] - (*(float *)(playerMatrix + 0x34) + 50.0f)) * g_cameraLedgeBlend;
     } else {

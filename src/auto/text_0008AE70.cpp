@@ -7,13 +7,13 @@ void _func_0008AE70(char *obj, int unused, int *src)
     void _func_0011E3D0(char *);
     float _func_0012E7B0(int *, int *);
     void _func_0011CFC0(char *, float);
-    extern float trail_min_life, D_001D4270;
+    extern float float_0_0, D_001D4270;
     _func_0011E3D0(obj);
     int *dest = *(int **)(obj + 0x17c);
     int *from = src + 12;
     int *to = dest + 1;
     float value = _func_0012E7B0(to, from);
-    if (value > trail_min_life && value < D_001D4270)
+    if (value > float_0_0 && value < D_001D4270)
         _func_0011CFC0(obj + 0x54, value);
     else
         _func_0011CFC0(obj + 0x54, 0.0f);

@@ -47,11 +47,11 @@ void func_000CAB50(void)
 
 void func_000CABE0(void)
 {
- extern float D_001D27F4,D_0031A9D8,trail_min_life,D_001D27B0;
+ extern float D_001D27F4,D_0031A9D8,float_0_0,D_001D27B0;
  extern int D_0031A9EC;
  int func_00116130(int,float);
  float value=D_001D27F4-D_0031A9D8;
- if(value<trail_min_life) value=trail_min_life;
+ if(value<float_0_0) value=float_0_0;
  else if(value>D_001D27B0) value=D_001D27B0;
  func_00116130(D_0031A9EC,value*100.0f);
 }
@@ -243,7 +243,7 @@ void func_000CB2F0(void)
   extern int D_00318D18;
   extern float D_001D2BF4;
   extern float D_001D28E4;
-  extern float trail_min_life, D_001D27B0;
+  extern float float_0_0, D_001D27B0;
   extern int D_0031A96C[7];
   extern volatile char D_0031A9A4[7];
   extern int D_0031A9B0, D_0031A9C4, D_0031A9AC;
@@ -259,12 +259,12 @@ void func_000CB2F0(void)
       *(float *)&D_0031A9C4 = 1.0f;
   } else {
     *(float *)&D_0031A9C4 = *(float *)&D_0031A9C4 - D_001D28E4;
-    if (*(float *)&D_0031A9C4 < trail_min_life)
+    if (*(float *)&D_0031A9C4 < float_0_0)
       *(float *)&D_0031A9C4 = 0.0f;
   }
   for (i = 0; i < 7; i++) {
     on.b = true;
-    if (!(*(float *)&D_0031A9C4 > trail_min_life))
+    if (!(*(float *)&D_0031A9C4 > float_0_0))
       on.b = false;
     val = D_0031A9C4;
     if (D_0031A9A4[i]) {

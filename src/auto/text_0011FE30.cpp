@@ -96,7 +96,7 @@ bool func_00120040(char *obj, int arg, unsigned int n, unsigned int *counts, flo
     float func_0012E8C0(float *, float *);
     float func_00131210(float);
     extern int D_003292F0;
-    extern float trail_min_life;
+    extern float float_0_0;
     unsigned int i, j, k;
     float v[4];
     __declspec(align(16)) float m[16];
@@ -108,7 +108,7 @@ bool func_00120040(char *obj, int arg, unsigned int n, unsigned int *counts, flo
             func_0012F5B0(v, p, m);
             v[3] = p[3] - func_0012E8C0(&m[12], v);
             if (func_00131210(v[2]) * *(float *)(obj + 0x18) + (func_00131210(v[0]) * *(float *)(obj + 0x10) + func_00131210(v[1]) * *(float *)(obj + 0x14))
-                - (func_0012E8C0((float *)obj, v) + v[3]) < trail_min_life)
+                - (func_0012E8C0((float *)obj, v) + v[3]) < float_0_0)
                 return false;
         }
     }
@@ -190,7 +190,7 @@ void _func_00120300(char *root, unsigned int n, unsigned int *counts, float *pts
   float func_0012E8C0(float *, float *);
   extern int D_00329380, D_00329238;
   extern char *D_003292E4;
-  extern float trail_min_life;
+  extern float float_0_0;
   int *node;
   char *child;
   char *obj;
@@ -240,7 +240,7 @@ void _func_00120300(char *root, unsigned int n, unsigned int *counts, float *pts
         p = (float *)(seg + 1);
         d1 = func_0012E8C0(v10, p) - func_0012E8C0((float *)seg[5], p);
         d2 = func_0012E8C0(v20, p) - func_0012E8C0((float *)seg[5], p);
-        if (!(d2 < trail_min_life) && !(d1 > trail_min_life)) {
+        if (!(d2 < float_0_0) && !(d1 > float_0_0)) {
           for (m = 2; m < seg[0]; m++) {
             q = seg[5] + m * 16;
             if (func_00110A80(v10, v20, seg[5], q - 0x10, q, 0, 0)) {

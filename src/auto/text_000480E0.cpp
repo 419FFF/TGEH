@@ -63,7 +63,7 @@ void func_00048350(int *param_1, float *param_2, float *param_3, int param_4, fl
   int func_0011F270(...);
   float vec3_length(...);
   extern float D_001D27B0;
-  extern float trail_min_life;
+  extern float float_0_0;
   extern float D_001D2D4C;
   int vec3_scale(int, float*, float);
   extern float D_001E461C;
@@ -76,7 +76,7 @@ void func_00048350(int *param_1, float *param_2, float *param_3, int param_4, fl
   func_0011F270(param_1, *(int *)param_2, v, m);
   len = vec3_length(m);
   if (param_4 != 0) {
-    if (param_5 < trail_min_life)
+    if (param_5 < float_0_0)
       vec3_scale(param_4, m, D_001D2D4C / len);
     else
       vec3_scale(param_4, m, D_001D27B0 / len);
@@ -93,13 +93,13 @@ void func_00048350(int *param_1, float *param_2, float *param_3, int param_4, fl
   }
 }
 
-void _func_00048430(unsigned int a,unsigned int b,unsigned int c,unsigned int d,float e,int n) { extern float trail_min_life; void _func_00048350(unsigned int,unsigned int,unsigned int,unsigned int,float); int cnt = (e > trail_min_life) ? n : 1; float f = e / (float)cnt; while (cnt) { _func_00048350(a,b,c,d,f); --cnt; } }
+void _func_00048430(unsigned int a,unsigned int b,unsigned int c,unsigned int d,float e,int n) { extern float float_0_0; void _func_00048350(unsigned int,unsigned int,unsigned int,unsigned int,float); int cnt = (e > float_0_0) ? n : 1; float f = e / (float)cnt; while (cnt) { _func_00048350(a,b,c,d,f); --cnt; } }
 
 void func_000484A0(undefined4 a, undefined4 b, undefined4 c, undefined4 d, float e, int n)
 {
-  extern float trail_min_life;
+  extern float float_0_0;
   void func_00048350(undefined4, undefined4, undefined4, undefined4, float);
-  int count = (e > trail_min_life) ? n : 1;
+  int count = (e > float_0_0) ? n : 1;
   float step = -(e / (float)count);
   while (count) {
     func_00048350(a, b, c, d, step);
@@ -109,7 +109,7 @@ void func_000484A0(undefined4 a, undefined4 b, undefined4 c, undefined4 d, float
 
 void func_00048510(int *p, float *q, float *out, int n, float v)
 {
-  extern float D_001D27B0, D_001E461C, trail_min_life, D_001D290C;
+  extern float D_001D27B0, D_001E461C, float_0_0, D_001D290C;
   int func_0011F270(...);
   float vec3_length(...);
   int vec3_scale(int, float*, float);
@@ -128,7 +128,7 @@ void func_00048510(int *p, float *q, float *out, int n, float v)
     unsigned int k = (unsigned int)*s - 1;
     float m = k;
     if (v >= m) { *q = (float)(m + m - v); ((char*)p)[5] = 1; }
-    if (*q <= trail_min_life) { *q = (float)-(longdouble)*q; ((char*)p)[5] = 0; }
+    if (*q <= float_0_0) { *q = (float)-(longdouble)*q; ((char*)p)[5] = 0; }
   } else {
     int *s = (int*)*p;
     if (((char*)s)[8]) {
@@ -138,7 +138,7 @@ void func_00048510(int *p, float *q, float *out, int n, float v)
   }
 }
 
-void func_00048640(int *a, float *b, float *c, int d, float e, int n) { extern float trail_min_life; void func_00048510(int *p, float *q, float *out, int n, float v); int cnt = (e > trail_min_life) ? n : 1; float f = e / (float)cnt; while (cnt) { func_00048510(a,b,c,d,f); --cnt; } }
+void func_00048640(int *a, float *b, float *c, int d, float e, int n) { extern float float_0_0; void func_00048510(int *p, float *q, float *out, int n, float v); int cnt = (e > float_0_0) ? n : 1; float f = e / (float)cnt; while (cnt) { func_00048510(a,b,c,d,f); --cnt; } }
 
 void func_000486B0(void) {
     int func_00116A90(...);
@@ -292,7 +292,7 @@ unsigned char func_00048AE0(char* a, float* b, float* c)
     return r;
 }
 
-extern float trail_min_life;
+extern float float_0_0;
 extern float D_001D2D4C;
 extern float D_001D27B0;
 extern float D_001E461C;

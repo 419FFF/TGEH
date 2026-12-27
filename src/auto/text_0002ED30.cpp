@@ -453,7 +453,7 @@ extern float D_002EE848;
 extern float D_002EE850;
 extern float D_001D3E00;
 extern float D_001D2B64;
-extern float trail_min_life;
+extern float float_0_0;
 extern float D_001D27B0;
 extern float D_001D290C;
 extern int D_00307DB4;

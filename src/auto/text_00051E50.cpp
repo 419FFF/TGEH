@@ -3,7 +3,7 @@
 
 struct Vec3_51E50 { float x, y, z; };
 extern int g_player;
-extern float trail_min_life;
+extern float float_0_0;
 extern float D_001E461C;
 extern float D_001D505C;
 extern float D_001D27EC;
@@ -85,7 +85,7 @@ void _func_00051E50(int object, int q) {
         func_0012F7A0(&v, facing);
     }
     saved = *(char *)(g_player + 0x175);
-    if (QF(0x164) > trail_min_life)
+    if (QF(0x164) > float_0_0)
         QF(0x164) = QF(0x164) - D_001E461C;
     flag2 = 0;
     switch (QI(0x98)) {
@@ -147,7 +147,7 @@ void _func_00051E50(int object, int q) {
             anim_play(object + 0x64, 2, p[0], p[1], p[2], 0.0f);
         }
         if (func_000471B0(Q68, (void *)(q + 0x138), 0)) {
-            if (*(char *)(q + 0x95) && QF(0x164) <= trail_min_life && (flags & 0x40)) {
+            if (*(char *)(q + 0x95) && QF(0x164) <= float_0_0 && (flags & 0x40)) {
                 QI(0x98) = 0x20;
                 break;
             }

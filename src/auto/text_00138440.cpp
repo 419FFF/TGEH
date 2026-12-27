@@ -506,8 +506,8 @@ void func_001393E0(int self, char flag)
 }
 
 float _func_00139440(void *p) {
-    extern volatile float trail_min_life;
-    if (p == 0) return trail_min_life;
+    extern volatile float float_0_0;
+    if (p == 0) return float_0_0;
     return *(float *)((char *)p + 0xbc);
 }
 
@@ -515,7 +515,7 @@ extern "C" double pow(double, double);
 #pragma intrinsic(pow)
 void func_00139460(int p, float v)
 {
-    extern float trail_min_life;
+    extern float float_0_0;
     extern float D_001D27B0;
     extern float D_001D333C;
     extern float D_001D3340;
@@ -524,7 +524,7 @@ void func_00139460(int p, float v)
     float func_0013ADC0(int);
     int func_001313C0(float);
     void __stdcall func_001AFA11(int, int);
-    if (v < trail_min_life) {
+    if (v < float_0_0) {
         v = 0.0f;
     } else if (v > D_001D27B0) {
         v = 1.0f;
@@ -541,7 +541,7 @@ void func_00139460(int p, float v)
     } else {
         float t = v * 0.5f;
         v = -pow(D_001DF7E0, 3.80618f - t * 3.80618f);
-        if (v > trail_min_life) {
+        if (v > float_0_0) {
             v = 0.0f;
         } else if (v < D_001DF7D8) {
             v = -10000.0f;

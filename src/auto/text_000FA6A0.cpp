@@ -420,8 +420,8 @@ unsigned char func_000FB0E0(undefined4 param_1, int *param_2)
 
 unsigned char func_000FB1A0(int unused, float **msg)
 {
-  extern float trail_min_life;
-  if (*msg[3] > trail_min_life)
+  extern float float_0_0;
+  if (*msg[3] > float_0_0)
     *(short *)msg[1] = 1;
   else
     *(short *)msg[1] = 0;
@@ -430,8 +430,8 @@ unsigned char func_000FB1A0(int unused, float **msg)
 
 unsigned char func_000FB1D0(int unused, float **msg)
 {
-  extern float trail_min_life;
-  if (*msg[3] > trail_min_life)
+  extern float float_0_0;
+  if (*msg[3] > float_0_0)
     *((unsigned char *)msg[1] + 0x60) = 1;
   else
     *((unsigned char *)msg[1] + 0x60) = 0;
@@ -520,12 +520,12 @@ unsigned char _func_000FB380(int a,int*p){int func_001313C0(unsigned int);int fu
 
 bool func_000FB3D0(int p, int q)
 {
-  extern float trail_min_life;
+  extern float float_0_0;
   extern float D_00307DB4;
   extern float D_001D4F8C;
   bool func_000B56A0();
   bool func_00063C20(int);
-  if (*(float *)(p + 0x4dc) == trail_min_life)
+  if (*(float *)(p + 0x4dc) == float_0_0)
     *(float *)(p + 0x4dc) = D_00307DB4 + **(float **)(q + 4);
   if (func_000B56A0())
     *(float *)(p + 0x4dc) = D_00307DB4 - D_001D4F8C;
@@ -538,11 +538,11 @@ bool func_000FB3D0(int p, int q)
 
 unsigned char _func_000FB450(int a, int *p)
 {
-    extern float trail_min_life;
+    extern float float_0_0;
     void func_0009D3E0(int);
     void func_0009D280(int);
     if (*p) {
-        if (*(float *)p[3] == trail_min_life)
+        if (*(float *)p[3] == float_0_0)
             func_0009D3E0(*p);
         else
             func_0009D280(*p);
@@ -552,18 +552,18 @@ unsigned char _func_000FB450(int a, int *p)
 
 unsigned char _func_000FB490(int a, int *p)
 {
-    extern float trail_min_life;
+    extern float float_0_0;
     int x = *p;
-    if (*(float *)p[3] == trail_min_life)
+    if (*(float *)p[3] == float_0_0)
         *(unsigned short *)(x + 0x10) |= 0x800;
     else
         *(unsigned short *)(x + 0x10) &= ~0x800;
     return 1;
 }
 
-unsigned char _func_000FB4C0(int p,undefined4 *q){unsigned char func_00100D80(...);int sound_play(...);extern float trail_min_life;if(func_00100D80()){float a=*(float*)q[3];if(a==trail_min_life){sound_play(*q,0);return 1;}sound_play(*q,1);}return 1;}
+unsigned char _func_000FB4C0(int p,undefined4 *q){unsigned char func_00100D80(...);int sound_play(...);extern float float_0_0;if(func_00100D80()){float a=*(float*)q[3];if(a==float_0_0){sound_play(*q,0);return 1;}sound_play(*q,1);}return 1;}
 
-unsigned char _func_000FB510(int p,int q){unsigned char func_00100D80(...);int func_00103210(...);int func_00103960(...);extern float trail_min_life;if(func_00100D80()){if(**(float**)(q+0xc)==trail_min_life){func_00103960(func_00103210(**(int**)(q+4)),*(int*)(p+0xc),0);return 1;}func_00103960(func_00103210(**(int**)(q+4)),*(int*)(p+0xc),1);}return 1;}
+unsigned char _func_000FB510(int p,int q){unsigned char func_00100D80(...);int func_00103210(...);int func_00103960(...);extern float float_0_0;if(func_00100D80()){if(**(float**)(q+0xc)==float_0_0){func_00103960(func_00103210(**(int**)(q+4)),*(int*)(p+0xc),0);return 1;}func_00103960(func_00103210(**(int**)(q+4)),*(int*)(p+0xc),1);}return 1;}
 
 unsigned char _func_000FB580(int p,undefined4 *q){unsigned char func_00100D80(...);int func_00102E80(...);if(func_00100D80())func_00102E80(*q);return 1;}
 
@@ -582,7 +582,7 @@ undefined1 func_000FB5A0(void)
 
 char _func_000FB5C0(void) { int func_000688D0(...); func_000688D0(); return 1; }
 
-unsigned char _func_000FB5D0(int a,int *p){int func_00110300(...);int func_00110330(...);extern float trail_min_life;int x=func_00110300(*(int*)(p[0]+0x2c),*(int*)p[3],0);if(*(float*)p[5]==trail_min_life){func_00110330(x,0);return 1;}func_00110330(x,1);return 1;}
+unsigned char _func_000FB5D0(int a,int *p){int func_00110300(...);int func_00110330(...);extern float float_0_0;int x=func_00110300(*(int*)(p[0]+0x2c),*(int*)p[3],0);if(*(float*)p[5]==float_0_0){func_00110330(x,0);return 1;}func_00110330(x,1);return 1;}
 
 extern int _func_00061540(int, int);
 extern int _func_00061570(int, int, int);
@@ -664,7 +664,7 @@ extern u16 _D_001D2E34;
 extern u16 _D_001D2E38;
 extern u16 _D_001D2E30;
 extern u16 _D_001D29C7;
-extern float trail_min_life;
+extern float float_0_0;
 extern float _D_00307DB4;
 extern float _D_001D4F8C;
 extern u16 _D_001D28F0;
@@ -672,7 +672,7 @@ extern u16 _D_001D2E34;
 extern u16 _D_001D2E38;
 extern u16 _D_001D2E30;
 extern u16 _D_001D29C7;
-extern float trail_min_life;
+extern float float_0_0;
 extern float _D_00307DB4;
 extern float _D_001D4F8C;
 extern u16 _D_001D28F0;

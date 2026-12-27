@@ -58,7 +58,7 @@ void func_0007ED60(void)
 
 void func_0007EEE0(void)
 {
-  extern float trail_min_life, D_001D27B0;
+  extern float float_0_0, D_001D27B0;
   extern V3_7ED60 D_002FB318[];
   extern unsigned int D_002FB3D8;
   struct RenderState {
@@ -71,9 +71,9 @@ void func_0007EEE0(void)
 
   func_0007ED60();
   if (D_002FB3D8 != 0) {
-    float r = trail_min_life;
-    float g = trail_min_life;
-    float b = trail_min_life;
+    float r = float_0_0;
+    float g = float_0_0;
+    float b = float_0_0;
     RenderState state;
     float color[4];
     float uv0[2];

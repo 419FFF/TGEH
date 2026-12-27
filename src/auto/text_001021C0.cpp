@@ -48,7 +48,7 @@ Obj21C0 *__cdecl _func_001021C0(char *param_1, Obj21C0 *param_2, unsigned int pa
   extern char D_001D5814[];
   extern char D_001DE724[];
   extern char D_001DE71C[];
-  extern float trail_min_life;
+  extern float float_0_0;
   int func_000F91D0(...);
   Obj21C0 *func_00116A90(...);
   void func_0011C410(...);

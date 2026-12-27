@@ -447,7 +447,7 @@ void func_000D8EC0(void)
   struct Pad { float x; char pad4[0xc]; short held; char pad12[6]; };
   struct PadSys { char pad0[0x10]; Pad *pads; };
   extern int D_0031E508, D_00313B34, D_00313AD0, D_00307D08, D_00307DB4;
-  extern float trail_min_life;
+  extern float float_0_0;
   extern char D_001DB278[];
   int func_001031C0(...);
   void func_00103990(...);

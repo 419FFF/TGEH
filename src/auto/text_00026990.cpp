@@ -278,7 +278,7 @@ void func_00027110(int param_1)
 
 void func_00027160(int param_1)
 {
-  extern float trail_min_life;
+  extern float float_0_0;
   extern int D_00307DF8;
   extern void (*D_002EAF80)(int *);
   int func_00110060(...);
@@ -294,7 +294,7 @@ void func_00027160(int param_1)
   __declspec(align(16)) int m1[16];
   __declspec(align(16)) int m2[16];
   __declspec(align(16)) int m3[16];
-  if ((trail_min_life != ((long double) (*(*((float **) (param_1 + 0x114)))))) && ((*((int *) ((*((int *) (param_1 + 0x110))) + 0x44))) == 3))
+  if ((float_0_0 != ((long double) (*(*((float **) (param_1 + 0x114)))))) && ((*((int *) ((*((int *) (param_1 + 0x110))) + 0x44))) == 3))
   {
     func_00110060(*((int *) (D_00307DF8 + 0x2c)), m1);
     ((int *) v)[0] = *((int *) (D_00307DF8 + 0xf4));

@@ -24,12 +24,12 @@ void func_0011CF90(int param_1, int param_2, int param_3, int param_4, int param
 }
 
 int func_0011D1E0(int);
-extern float trail_min_life;
+extern float float_0_0;
 extern float D_001D27B0;
 void func_0011CFC0(int param_1, float param_2)
 {
   *(float *)(param_1 + 0xf4) = param_2;
-  if (param_2 > trail_min_life)
+  if (param_2 > float_0_0)
     *(float *)(param_1 + 0xf8) = D_001D27B0 / param_2;
   else
     *(int *)(param_1 + 0xf8) = 0;

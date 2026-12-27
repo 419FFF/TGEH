@@ -5,7 +5,7 @@ struct V3_397C0 { float x, y, z; };
 #include <string.h>
 extern unsigned int D_0000FFFF;
 extern float D_001E461C;
-extern float trail_min_life;
+extern float float_0_0;
 extern float D_001D37AC;
 struct __declspec(align(16)) Mtx39F90 { float m[16]; };
 struct __declspec(align(16)) Vec39F90 { float v[4]; };

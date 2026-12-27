@@ -33,7 +33,7 @@ void _func_00022680(float *out, float *src, float *axis, float angle)
   void _func_00131270(float, float *, float *);
   float _func_0012E8C0(float *, float *);
   void _func_0012EE00(float *, float *, float *);
-  extern float trail_min_life;
+  extern float float_0_0;
   float proj[3];
   float cross[3];
   float rej[3];
@@ -51,7 +51,7 @@ void _func_00022680(float *out, float *src, float *axis, float angle)
     i++;
   } while (i != 3);
   _func_0012EE00(cross, rej, axis);
-  if ((long double)trail_min_life == (long double)cross[0] && (long double)trail_min_life == (long double)cross[1] && (long double)trail_min_life == (long double)cross[2]) {
+  if ((long double)float_0_0 == (long double)cross[0] && (long double)float_0_0 == (long double)cross[1] && (long double)float_0_0 == (long double)cross[2]) {
     out[0] = src[0];
     out[1] = src[1];
     out[2] = src[2];

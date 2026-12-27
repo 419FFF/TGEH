@@ -9,7 +9,7 @@ struct Buf { int unk0; float *a; float *unk8; float *b; float *unk10; float *c; 
 
 void _func_00094380(Buf **out, int obj)
 {
-  extern float D_001D27B0, trail_min_life, D_001D4210, D_001D71B0;
+  extern float D_001D27B0, float_0_0, D_001D4210, D_001D71B0;
   Buf *_func_0011CD40(int,int,int,int,int);
   float _func_00131760();
   float _func_0012EA60(...);
@@ -32,7 +32,7 @@ void _func_00094380(Buf **out, int obj)
     *(float *)((char *)(*out)->a + 8 + i) = f + f - D_001D27B0;
     _func_0012EA60((float *)((char *)(*out)->a + i));
     *(float *)((char *)(*out)->a + i) = _func_00131760() * *(float *)((char *)(*out)->a + i) * 5.0f;
-    *(float *)((char *)(*out)->a + 4 + i) = (float)((double)*(float *)((char *)(*out)->a + 4 + i) * trail_min_life);
+    *(float *)((char *)(*out)->a + 4 + i) = (float)((double)*(float *)((char *)(*out)->a + 4 + i) * float_0_0);
     *(float *)((char *)(*out)->a + 8 + i) = _func_00131760() * *(float *)((char *)(*out)->a + 8 + i) * 5.0f;
   }
 #define NEG(o) *(float *)((char *)(*out)->b + (o)) = (float)-((double)*(float *)((char *)(*out)->a + (o)) * D_001D4210)

@@ -18,7 +18,7 @@ extern int func_00115F60(int, int);
 extern void func_000A1C00(...);
 extern void func_00116FB0(...);
 
-extern float trail_min_life;
+extern float float_0_0;
 extern float _func_00116480(int);
 
 void func_000A1E60(int param_1)
@@ -52,14 +52,14 @@ void func_000A1EA0(int param_1, int param_2)
 float func_000A1EE0(int p)
 {
   float func_00116480(int);
-  extern float trail_min_life;
+  extern float float_0_0;
   unsigned int i;
   for (i = 0; i < *(unsigned short *)(p + 0xc); i++) {
     int *e = *(int **)(p + 0x10) + i * 2;
     if (*e)
       return func_00116480(*e);
   }
-  return trail_min_life;
+  return float_0_0;
 }
 
 void func_000A1F10(int param_1, int param_2)
@@ -269,11 +269,11 @@ void func_000A22F0(int param_1)
 float func_000A2310(int a)
 {
   float func_000A1EE0(int);
-  extern float trail_min_life;
+  extern float float_0_0;
   int p = *(int *)(a + 0x18);
   if (p)
     return func_000A1EE0(p);
-  return trail_min_life;
+  return float_0_0;
 }
 
 void _func_000A2350(int param_1)

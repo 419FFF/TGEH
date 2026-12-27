@@ -26,7 +26,7 @@ void func_00068100(int param_1)
   void func_001393E0(int, unsigned char);
   static unsigned char D_002F7EF8;
   extern unsigned char D_002F7EF9;
-  extern const float trail_min_life;
+  extern const float float_0_0;
   struct Obj { int unk0; float t; int state; int unkC[2]; int h14; int h18; int unk1C[6]; unsigned char f34, f35; int m38; int m3c; };
   Obj *s = (Obj *)param_1;
 
@@ -70,7 +70,7 @@ void func_00068100(int param_1)
       if (s->t <= 0.0f) s->t = 0.0f;
       func_00067E60(param_1, 0);
       if (D_002F7EF8) func_00067E60(param_1, 1);
-      if ((long double)trail_min_life == (long double)s->t) {
+      if ((long double)float_0_0 == (long double)s->t) {
         func_00067EF0(param_1, 0);
         if (D_002F7EF8) func_00067EF0(param_1, 1);
         s->state = 0;

@@ -34,7 +34,7 @@ void func_000E8AB0(void)
  int func_000B6600(...); int func_000E72A0(...); int func_0009C590(...); int func_000E8A70(...);
  int func_000E7E40(...); int func_000E7460(...);
  extern float D_003234E8, D_001E461C;
- extern float trail_min_life, D_00323B00, D_00323B54, D_00323B58;
+ extern float float_0_0, D_00323B00, D_00323B54, D_00323B58;
  extern float D_00323AA8, D_00323E44, D_00323AF0, D_00323AF4;
  extern int D_003234F0, D_003234E0, D_003234EC, D_003234E4, D_00323B50, D_00323B60, D_00323E34;
  extern int g_player, D_00323E4C, D_00323E50, D_00323E54, D_00323E58, D_00323AA4;
@@ -119,7 +119,7 @@ void func_000E8AB0(void)
  case 4:
   t = func_000A2310(D_003234E4 + 100);
   if (t >= D_00323B54) {
-   if (D_00323B00 == trail_min_life)
+   if (D_00323B00 == float_0_0)
     sound_play(func_00103210(&D_001DC55C), 1);
    D_00323B00 += D_001E461C * 125.0f;
    if (D_00323B00 > 250.0f) {

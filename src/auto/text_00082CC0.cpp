@@ -266,7 +266,7 @@ void func_00083550(int param_1)
   return;
 }
 
-extern float trail_min_life;
+extern float float_0_0;
 #pragma optimize("p", on)
 void func_00083590(int param_1)
 {
