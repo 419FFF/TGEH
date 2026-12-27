@@ -83,7 +83,10 @@ void func_00105D10(char *param_1)
   D_003250F4 = D_003250E0 + D_003250F0;
 }
 
-void _func_00105D40(float param_1, char param_2)
+/* Draws the scrolling text panel (when it is on): a backdrop on the first call or
+   when forced, then the text, scrolled by the stored position and clamped so it
+   stops at the end of the text. */
+void _func_00105D40(float position, char force)
 {
   extern float D_003250E0;
   extern float D_003250EC;
@@ -121,9 +124,9 @@ void _func_00105D40(float param_1, char param_2)
   float scroll;
   float limit;
 
-  D_003250E0 = param_1;
+  D_003250E0 = position;
   if (D_00324F90 != 0) {
-    if (func_000A7D70() == 0 || param_2 != 0) {
+    if (func_000A7D70() == 0 || force != 0) {
       func_0012F120(matrix);
       float x = D_001E623C;
       float y = D_001E623C;
