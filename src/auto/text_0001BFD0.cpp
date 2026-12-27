@@ -105,7 +105,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void func_00045D00(int, char *);
   void func_00045C20(int, int, int);
   char func_0004F1D0(char *);
-  int func_000463C0(int, float *, float);
+  int path_update_target(int, float *, float);
   void anim_play(char *, int, float, float, float, float);
   void func_00046F90(int, int, float, int, int, int);
   void func_00046EB0(int, int, float, int, float, float *);
@@ -206,7 +206,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       *(int *)(s + 0x178) = *(int *)(s + 0x15c);
               if (func_0004F1D0(o))
         {
-          if (func_000463C0(*(int *)(s + 0x6c), v, *(float *)(s + 0x78)) == 0)
+          if (path_update_target(*(int *)(s + 0x6c), v, *(float *)(s + 0x78)) == 0)
           {
             p = *(float **)(s + 0x54);
             anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
@@ -281,7 +281,7 @@ static __forceinline void func_0001BFD0_update(char *o)
         {
           func_00045D00(*(int *)(s + 0x6c), s + 0x13c);
           func_00045C20(*(int *)(s + 0x6c), 1, 0);
-          if (func_000463C0(*(int *)(s + 0x6c), v, *(float *)(s + 0x78) * 0.5f) == 0)
+          if (path_update_target(*(int *)(s + 0x6c), v, *(float *)(s + 0x78) * 0.5f) == 0)
             func_00046EB0(*(int *)(s + 0x6c), **(int **)(s + 0x58), D_001E461C, *(int *)(s + 0x8c), 0.5f, v);
           else
           {
@@ -404,7 +404,7 @@ void _func_0001BFD0(char *o)
   void func_00045D00(int, char *);
   void func_00045C20(int, int, int);
   char func_0004F1D0(char *);
-  int func_000463C0(int, float *, float);
+  int path_update_target(int, float *, float);
   void anim_play(char *, int, float, float, float, float);
   void func_00046F90(int, int, float, int, int, int);
   void func_00046EB0(int, int, float, int, float, float *);
@@ -505,7 +505,7 @@ void _func_0001BFD0(char *o)
       *(int *)(s + 0x178) = *(int *)(s + 0x15c);
       if (func_0004F1D0(o))
       {
-        if (func_000463C0(*(int *)(s + 0x6c), v, *(float *)(s + 0x78)) == 0)
+        if (path_update_target(*(int *)(s + 0x6c), v, *(float *)(s + 0x78)) == 0)
         {
           p = *(float **)(s + 0x54);
           anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
@@ -580,7 +580,7 @@ void _func_0001BFD0(char *o)
         {
           func_00045D00(*(int *)(s + 0x6c), s + 0x13c);
           func_00045C20(*(int *)(s + 0x6c), 1, 0);
-          if (func_000463C0(*(int *)(s + 0x6c), v, *(float *)(s + 0x78) * 0.5f) == 0)
+          if (path_update_target(*(int *)(s + 0x6c), v, *(float *)(s + 0x78) * 0.5f) == 0)
             func_00046EB0(*(int *)(s + 0x6c), **(int **)(s + 0x58), D_001E461C, *(int *)(s + 0x8c), 0.5f, v);
           else
           {
@@ -785,7 +785,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void func_00045D00(int, char *);
   void func_00045C20(int, int, int);
   char func_0004F1D0(char *);
-  int func_000463C0(int, float *, float);
+  int path_update_target(int, float *, float);
   void anim_play(char *, int, float, float, float, float);
   void func_00046F90(int, int, float, int, int, int);
   void func_00046EB0(int, int, float, int, float, float *);
@@ -887,7 +887,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       *(int *)(s + 0x178) = *(int *)(s + 0x15c);
       if (func_0004F1D0(o))
       {
-        if (func_000463C0(*(int *)(s + 0x6c), v, *(float *)(s + 0x78)) == 0)
+        if (path_update_target(*(int *)(s + 0x6c), v, *(float *)(s + 0x78)) == 0)
         {
           p = *(float **)(s + 0x54);
           anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
@@ -968,7 +968,7 @@ static __forceinline void func_0001BFD0_update(char *o)
         {
           func_00045D00(*(int *)(s + 0x6c), s + 0x13c);
           func_00045C20(*(int *)(s + 0x6c), 1, 0);
-          if (func_000463C0(*(int *)(s + 0x6c), v, *(float *)(s + 0x78) * 0.5f) == 0)
+          if (path_update_target(*(int *)(s + 0x6c), v, *(float *)(s + 0x78) * 0.5f) == 0)
             func_00046EB0(*(int *)(s + 0x6c), **(int **)(s + 0x58), D_001E461C, *(int *)(s + 0x8c), 0.5f, v);
           else
           {

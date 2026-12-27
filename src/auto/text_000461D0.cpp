@@ -98,7 +98,7 @@ undefined4 func_00046300(char *param_1, undefined4 *param_2)
 }
 
 #pragma optimize("y", on)
-int func_000463C0(char *p, float *pos, float radius)
+int path_update_target(char *p, float *pos, float radius)
 {
   struct Vec2 { float x, y; };
   struct Vec3 { float x, y, z; };

@@ -150,7 +150,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
     void func_0004F290(GuardObject *);
     void func_0004ECA0(GuardObject *, GuardState *);
     void func_0004ECC0(GuardObject *, GuardState *);
-    int func_000463C0(GuardPath *, void *, float);
+    int path_update_target(GuardPath *, void *, float);
     char func_0004F9B0(GuardObject *, GuardState *, int);
     char func_00047260(GuardObject *, int, void *, void *);
     int func_00046730(GuardPath *, GuardVec *);
@@ -222,7 +222,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
     case 0x5f:
         if ((flags & 3) && func_0004F1D0(self)) {
             func_00045C20(st->path, 1, 0);
-            if (func_000463C0(st->path, &player, st->eye.z) == 0) {
+            if (path_update_target(st->path, &player, st->eye.z) == 0) {
                 if (st->noticeClip && st->noticeTime > st->noticeLimit) {
                     func_0004ECA0(self, st);
                     st->state = 0x61;
@@ -253,7 +253,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
         if ((flags & 3) && func_0004F1D0(self)) {
             if (!func_00047260(self, st->path->grid, &st->position, &hit)) {
                 func_00045C20(st->path, 1, 0);
-                if (func_000463C0(st->path, &player, st->eye.z) == 0) {
+                if (path_update_target(st->path, &player, st->eye.z) == 0) {
                     if (st->noticeClip && st->noticeTime > st->noticeLimit) {
                         func_0004ECA0(self, st);
                         st->state = 0x61;
@@ -297,7 +297,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
             if (!func_00047260(self, st->path->grid, &st->position, &hit) && func_000471B0(st->path, &st->position, 0)) {
                 func_00045D00(st->path, &st->position);
                 func_00045C20(st->path, 1, 0);
-                if (func_000463C0(st->path, &player, st->eye.z) == 0) {
+                if (path_update_target(st->path, &player, st->eye.z) == 0) {
                     if (st->noticeClip && st->noticeTime > st->noticeLimit) {
                         func_0004ECA0(self, st);
                         st->state = 0x61;
@@ -355,7 +355,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
     case 0x65:
         st->path->travelled = 0.0f;
         func_00045C20(st->path, 1, 0);
-        if (func_000463C0(st->path, &player, st->eye.z) == 0) {
+        if (path_update_target(st->path, &player, st->eye.z) == 0) {
             st->state = 0x66;
             func_00046EB0(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, &player);
         } else {
@@ -401,7 +401,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
                     func_00045CC0(st->path, &st->position);
                     func_00045D00(st->path, &st->position);
                     func_00045C20(st->path, 1, 0);
-                    if (func_000463C0(st->path, &player, st->eye.z) == 0) {
+                    if (path_update_target(st->path, &player, st->eye.z) == 0) {
                         st->state = 0x66;
                         func_00046EB0(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, &player);
                     } else {
@@ -490,7 +490,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
         func_00045D00(st->path, &st->position);
         func_00045C20(st->path, 1, 0);
         if ((flags & 3) && func_0004F1D0(self)) {
-            if (func_000463C0(st->path, &player, st->eye.z) == 0) {
+            if (path_update_target(st->path, &player, st->eye.z) == 0) {
                 clip = st->runClip;
                 func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
                 func_00046EB0(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, &player);

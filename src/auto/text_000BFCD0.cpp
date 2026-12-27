@@ -59,7 +59,7 @@ void _func_000BFCD0(void)
   void func_00045CC0(int, BossVec3 *);
   void func_00045D00(int, int);
   void func_00045C20(int, int, int);
-  void func_000463C0(int, void *, int);
+  void path_update_target(int, void *, int);
   void func_00047040(int);
   char func_000BF580(int *, float);
   void func_000BF130(void);
@@ -327,7 +327,7 @@ void _func_000BFCD0(void)
     func_0012F7A0(pos, node);
     func_00045D00(ILD(s, 0x16c), (int)s + 0x23c);
     func_00045C20(ILD(s, 0x16c), 1, 0);
-    func_000463C0(ILD(s, 0x16c), pos, ILD(s, 0x28c));
+    path_update_target(ILD(s, 0x16c), pos, ILD(s, 0x28c));
     ILD(s, 0x19c) = 0x16;
     *s = 1;
     FLD(s, 0xf4) = 0.0f;

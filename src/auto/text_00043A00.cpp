@@ -154,7 +154,7 @@ int path_update_follow(PathObject *object, Path *path, PathVec4 *pos, float *rad
   void func_00106210(PathMap *, PathCell *, PathPoint *);
   void func_00106AC0(PathMap *, PathVec4 *, PathCell *);
   int func_00026EA0(...);
-  int func_000463C0(Path *, PathVec4 *, float);
+  int path_update_target(Path *, PathVec4 *, float);
   void func_0012ECA0(PathVec3 *, float);
   int vec3_add(...);
   PathVec4 target;
@@ -251,13 +251,13 @@ int path_update_follow(PathObject *object, Path *path, PathVec4 *pos, float *rad
     pos->y = target.y;
     pos->z = target.z;
     *radius = self->reach;
-    int ret = func_000463C0(path, pos, *radius);
+    int ret = path_update_target(path, pos, *radius);
     while (ret == 2) {
       vec3_sub(&diff, pos, &self->pos);
       if (func_0012E9D0(&diff) <= Square(*radius)) return ret;
       func_0012ECA0(&diff, 0.75f);
       vec3_add(pos, &self->pos, &diff);
-      ret = func_000463C0(path, pos, *radius);
+      ret = path_update_target(path, pos, *radius);
     }
     {
       PathCell here;

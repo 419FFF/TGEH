@@ -31,7 +31,7 @@ extern char func_0004F9B0(int, int, int);
 extern void func_00045CC0(int, void *);
 extern void func_00045D00(int, void *);
 extern void func_00045C20(int, int, int);
-extern int func_000463C0(int, void *, int);
+extern int path_update_target(int, void *, int);
 extern int func_00046300(int, void *);
 extern void func_00046EB0(int, float, float, int, float, void *);
 extern void func_00046F90(int, float, float, int, float, void *);
@@ -101,7 +101,7 @@ void _func_00051E50(int object, int q) {
             func_00045CC0(Q68, (void *)(q + 0x174));
             func_00045D00(Q68, (void *)(q + 0x138));
             func_00045C20(Q68, 1, 0);
-            if (func_000463C0(Q68, &v, QI(0x188)) == 0) {
+            if (path_update_target(Q68, &v, QI(0x188)) == 0) {
                 QI(0x98) = QI(0x14) == 0 ? 0x16 : 0x14;
                 break;
             }
@@ -119,7 +119,7 @@ void _func_00051E50(int object, int q) {
             func_00045CC0(Q68, (void *)(q + 0x174));
             func_00045D00(Q68, (void *)(q + 0x138));
             func_00045C20(Q68, 1, 0);
-            if (func_000463C0(Q68, &v, QI(0x188)) == 0) {
+            if (path_update_target(Q68, &v, QI(0x188)) == 0) {
                 QI(0x98) = QI(0x14) == 0 ? 0x16 : 0x14;
                 break;
             }
@@ -169,7 +169,7 @@ void _func_00051E50(int object, int q) {
             func_00045CC0(Q68, (void *)(q + 0x174));
             func_00045D00(Q68, (void *)(q + 0x138));
             func_00045C20(Q68, 1, 0);
-            if (func_000463C0(Q68, &v, QI(0x188)) == 0) {
+            if (path_update_target(Q68, &v, QI(0x188)) == 0) {
                 func_00046EB0(Q68, **(float **)(q + 0x54), D_001E461C, QI(0x88), 0.5f, &v);
             } else {
                 func_0004F290(object);
@@ -226,7 +226,7 @@ void _func_00051E50(int object, int q) {
                 func_00045CC0(Q68, (void *)(q + 0x174));
                 func_00045D00(Q68, (void *)(q + 0x138));
                 func_00045C20(Q68, 1, 0);
-                if (func_000463C0(Q68, &v, QI(0x188)) == 0) {
+                if (path_update_target(Q68, &v, QI(0x188)) == 0) {
                     func_0004ECA0(object, q);
                     func_00046F90(Q68, **(float **)(q + 0x54), D_001E461C, QI(0x88), 0.0f, 0);
                     QI(0x98) = 0x17;
@@ -316,7 +316,7 @@ void _func_00051E50(int object, int q) {
             func_00045CC0(Q68, (void *)(q + 0x174));
             func_00045D00(Q68, (void *)(q + 0x138));
             func_00045C20(Q68, 1, 0);
-            if (func_000463C0(Q68, &v, QI(0x188)) == 0) {
+            if (path_update_target(Q68, &v, QI(0x188)) == 0) {
                 func_00045AF0(object, QI(0x50), 1);
                 func_00046F90(Q68, **(float **)(q + 0x54), D_001E461C, QI(0x88), 0.0f, 0);
                 QI(0x98) = 0x17;

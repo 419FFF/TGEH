@@ -60,7 +60,7 @@ void func_00015F30(char *a)
   int func_000492F0(char *, float *, float *);
   void func_00045D00(char *, float *);
   void func_00045C20(char *, int, int);
-  int func_000463C0(char *, float *, float);
+  int path_update_target(char *, float *, float);
   void func_00046F90(char *, float, float, float, float, int);
   char func_000471B0(char *, float *, int);
   char func_00011D20(char *);
@@ -165,7 +165,7 @@ void func_00015F30(char *a)
       func_00045C20(s->path, 1, 0);
       if (*s->path) {
         ((MoverVec *)s->saved)->Copy(*(MoverVec *)pos);
-        if (func_000463C0(s->path, cam, s->radius) == 0) {
+        if (path_update_target(s->path, cam, s->radius) == 0) {
           func_00046F90(s->path, *s->speedA, D_001E461C, s->speed, 0.5f, 0);
           anim = s->anim1;
           anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
@@ -185,7 +185,7 @@ void func_00015F30(char *a)
     if (func_000492F0(s->path, s->pos, &s->dist)) {
       func_00045D00(s->path, s->pos);
       func_00045C20(s->path, 1, 0);
-      if (func_000463C0(s->path, cam, s->radius) == 0)
+      if (path_update_target(s->path, cam, s->radius) == 0)
         func_00046F90(s->path, *s->speedA, D_001E461C, s->speed, 0.5f, 0);
       else
         s->state = 7;
@@ -281,7 +281,7 @@ void func_00015F30(char *a)
     if (!anim_is_playing(a + 0x64)) {
       func_00045D00(s->path, s->pos);
       func_00045C20(s->path, 1, 0);
-      if (func_000463C0(s->path, cam, s->radius) == 0) {
+      if (path_update_target(s->path, cam, s->radius) == 0) {
         anim = s->anim1;
         anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.1f);
         func_00046F90(s->path, *s->speedA, D_001E461C, s->speed, 0.5f, 0);

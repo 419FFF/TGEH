@@ -18,7 +18,7 @@ char func_00047260(int, int, void *, void *);
 void func_00045CC0(int, void *);
 void func_00045D00(int, void *);
 void func_00045C20(int, int, int);
-int func_000463C0(int, void *, int);
+int path_update_target(int, void *, int);
 void func_0004F290(int);
 char func_0004F9B0(int, char *, int);
 void func_0004F6A0(int, char *, void *);
@@ -125,7 +125,7 @@ void _func_00053430(int a, char *s)
             func_00045CC0(S68, s + 0x178);
             func_00045D00(S68, s + 0x138);
             func_00045C20(S68, 1, 0);
-            if (func_000463C0(S68, v, SI(0x74)) == 0) {
+            if (path_update_target(S68, v, SI(0x74)) == 0) {
                 p = SP(0x14);
                 if (p == 0)
                     goto to31;
@@ -158,7 +158,7 @@ void _func_00053430(int a, char *s)
             func_00045CC0(S68, s + 0x138);
             func_00045D00(S68, s + 0x138);
             func_00045C20(S68, 1, 0);
-            if (func_000463C0(S68, v, SI(0x74)) == 0) {
+            if (path_update_target(S68, v, SI(0x74)) == 0) {
                 p = SP(0x14);
                 if (p == 0)
                     goto to31;
@@ -183,7 +183,7 @@ void _func_00053430(int a, char *s)
         func_00045D00(S68, s + 0x138);
         func_00045C20(S68, 1, 0);
         SI(0x174) = SI(0x158);
-        if (func_000463C0(S68, v, SI(0x74)) == 0) {
+        if (path_update_target(S68, v, SI(0x74)) == 0) {
             p = SP(0x50);
             anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
             func_00046EB0(S68, *SP(0x54), D_001E461C, SI(0x88), 0.5f, v);
@@ -253,7 +253,7 @@ void _func_00053430(int a, char *s)
         case 2:
             func_00045D00(S68, s + 0x138);
             func_00045C20(S68, 1, 0);
-            if (func_000463C0(S68, v, SI(0x74)) == 0) {
+            if (path_update_target(S68, v, SI(0x74)) == 0) {
                 func_00046EB0(S68, *SP(0x54), D_001E461C, SI(0x88), 0.5f, v);
             } else {
                 func_0004F290(a);
@@ -328,7 +328,7 @@ void _func_00053430(int a, char *s)
                 func_00045D00(S68, s + 0x138);
                 func_00045C20(S68, 1, 0);
                 SI(0x174) = SI(0x158);
-                if (func_000463C0(S68, v, SI(0x74)) == 0) {
+                if (path_update_target(S68, v, SI(0x74)) == 0) {
                     if (SI(0x58) != 0) {
                         float t = func_000A2310(a + 0x64);
                         p = SP(0x48);
@@ -465,7 +465,7 @@ void _func_00053430(int a, char *s)
         func_00045C20(S68, 1, 0);
         SI(0x174) = SI(0x158);
         if (func_0004F1D0(a)) {
-            if (func_000463C0(S68, v, SI(0x74)) == 0) {
+            if (path_update_target(S68, v, SI(0x74)) == 0) {
                 func_00045AF0(a, SP(0x50), 1);
                 func_00046F90(S68, *SP(0x54), D_001E461C, SI(0x88), 0.0f, 0);
                 SI(0x98) = 0x32;

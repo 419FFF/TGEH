@@ -146,7 +146,7 @@ void func_0001F710(EnemyObject *obj)
   void func_0012F7A0(EnemyVec *, EnemyMatrix *);
   void func_00045D00(EnemyPath *, EnemyVec *);
   void func_00045C20(EnemyPath *, int, bool);
-  int func_000463C0(EnemyPath *, EnemyVec *, float);
+  int path_update_target(EnemyPath *, EnemyVec *, float);
   void func_00046EB0(EnemyPath *, float, float, float, float, EnemyVec *);
   void func_00046F90(EnemyPath *, float, float, float, float, int);
   bool func_000471B0(EnemyPath *, EnemyVec *, int);
@@ -202,7 +202,7 @@ void func_0001F710(EnemyObject *obj)
     func_00045D00(s->path, &s->goal);
     func_00045C20(s->path, 1, !behind);
     s->lastHeading = s->heading;
-    if (!func_000463C0(s->path, &target, s->radius)) {
+    if (!path_update_target(s->path, &target, s->radius)) {
       anim = s->runAnim;
       func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
       func_00046EB0(s->path, *s->runSpeed, D_001E461C, s->turnRate, 0.5f, &target);
@@ -246,7 +246,7 @@ void func_0001F710(EnemyObject *obj)
     case 2:
       func_00045D00(s->path, &s->goal);
       func_00045C20(s->path, 1, !behind);
-      if (!func_000463C0(s->path, &target, s->radius)) {
+      if (!path_update_target(s->path, &target, s->radius)) {
         func_00046EB0(s->path, *s->runSpeed, D_001E461C, s->turnRate, 0.5f, &target);
       } else {
         func_0004F290(obj);
@@ -302,7 +302,7 @@ void func_0001F710(EnemyObject *obj)
       func_00045C20(s->path, 1, !behind);
       s->lastHeading = s->heading;
       if (func_0004F1D0(obj)) {
-        if (!func_000463C0(s->path, &target, s->radius)) {
+        if (!path_update_target(s->path, &target, s->radius)) {
           anim = s->runAnim;
           func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
           func_00046F90(s->path, *s->runSpeed, D_001E461C, s->turnRate, 0.0f, 0);

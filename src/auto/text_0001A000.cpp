@@ -18,7 +18,7 @@ void func_0001A000(int p)
   void func_00045CC0(int, int *);
   void func_00045D00(int, int *);
   void func_00045C20(int, int, int);
-  int func_000463C0(int, void *, int);
+  int path_update_target(int, void *, int);
   void func_000476A0(int *, int *, int *);
   int anim_is_playing(int);
   void func_00046F90(int, int, float, int, float, int);
@@ -77,7 +77,7 @@ void func_0001A000(int p)
       {
         ((Vec3i *)(s + 0x51))->Copy((Vec3i *)goal);
       }
-      if (func_000463C0(s[3], pos, s[0xc]) == 0)
+      if (path_update_target(s[3], pos, s[0xc]) == 0)
       {
         v = (float *)s[7];
         anim_play(p + 100, 1, v[0], v[1], v[2], 0.2f);
@@ -108,7 +108,7 @@ void func_0001A000(int p)
     {
       func_00045D00(s[3], s + 0x29);
       func_00045C20(s[3], 1, 0);
-      if (func_000463C0(s[3], pos, s[0xc]) == 0)
+      if (path_update_target(s[3], pos, s[0xc]) == 0)
         func_00046F90(s[3], *(int *)s[6], D_001E461C, s[0x28], 0.5f, 0);
       else
         *s = 4;
@@ -147,7 +147,7 @@ void func_0001A000(int p)
     {
       func_00045D00(s[3], s + 0x29);
       func_00045C20(s[3], 1, 0);
-      if (func_000463C0(s[3], pos, s[0xc]) == 0)
+      if (path_update_target(s[3], pos, s[0xc]) == 0)
       {
         func_00046F90(s[3], *(int *)s[6], D_001E461C, s[0x28], 1.0f, 0);
         *s = 3;
@@ -194,7 +194,7 @@ void func_0001A000(int p)
       func_00045CC0(s[3], s + 0x29);
       func_00045D00(s[3], s + 0x29);
       func_00045C20(s[3], 1, 0);
-      if (func_000463C0(s[3], pos, s[0xc]) == 0)
+      if (path_update_target(s[3], pos, s[0xc]) == 0)
       {
         func_00046F90(s[3], *(int *)s[6], D_001E461C, s[0x28], 1.0f, 0);
         v = (float *)s[4];

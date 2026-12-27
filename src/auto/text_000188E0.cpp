@@ -241,7 +241,7 @@ void enemy_watch_update(int enemy)
   int func_000A22D0(...);
   int func_00045D00(...);
   int func_00045C20(...);
-  int func_000463C0(...);
+  int path_update_target(...);
   int func_00046F90(...);
   int func_001156D0(...);
   int func_0012F120(...);
@@ -320,7 +320,7 @@ void enemy_watch_update(int enemy)
       func_00110060(*(int *)(D_00307DF8 + 0x2c), rot_mat);
       func_00045D00(state[0x3a], state + 0x6e);
       func_00045C20(state[0x3a], 1, 0);
-      if (func_000463C0(state[0x3a], rot_mat + 0x30, state[0x3d]) == 0) {
+      if (path_update_target(state[0x3a], rot_mat + 0x30, state[0x3d]) == 0) {
         anim = (int *)state[0x34];
         func_000A22B0(enemy + 100, 2, anim[0], anim[1], anim[2], 0x3e4ccccd);
         func_00046F90(state[0x3a], *(int *)state[0x35], *(int *)&D_001E461C, state[0x42], 0, 0);
