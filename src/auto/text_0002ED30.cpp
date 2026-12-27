@@ -508,6 +508,8 @@ extern unsigned char D_001D3E04;
 extern unsigned char D_00307CF8;
 
 extern "C" void* __cdecl memset(void*,int,unsigned);
+/* Resets an object's transforms and state block (at obj+0x110) to their defaults, and starts
+   its setup once it reaches state 0x15; in any other state it hands off to func_00012D60. */
 void func_0002FAB0(char *obj)
 {
   extern char D_002EEAAC, D_002EEAA2, D_002EEAA3, D_002EEAA4, D_00307D6C, D_002EDCD0, D_002EE758;
