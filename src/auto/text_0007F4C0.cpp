@@ -77,7 +77,7 @@ void Burst_Spawn(float size, float *pos)
   float Sin(float);
   float func_00131760(void);
   void node_unlink(BurstObject *, int);
-  void func_00110480(int, BurstObject *, int);
+  void node_link(int, BurstObject *, int);
   void func_00090180(float *, float *, float, float, int, int);
 
   Burst *burst = 0;
@@ -121,9 +121,9 @@ void Burst_Spawn(float size, float *pos)
     }
     if (burst->obj[0]->anim) node_unlink(burst->obj[0], *burst->obj[0]->anim);
     int scene = **(int **)(*(int *)(D_00307DF8 + 0x2c) + 0x2c);
-    func_00110480(scene, burst->obj[0], 8);
+    node_link(scene, burst->obj[0], 8);
     if (burst->obj[1]->anim) node_unlink(burst->obj[1], *burst->obj[1]->anim);
-    func_00110480(scene, burst->obj[1], 8);
+    node_link(scene, burst->obj[1], 8);
     burst->rate = (float)(1.0f / (float)frame_rate) * 1.6f;
     burst->time = 1.0f;
     float rot[4] = {0.0f, 1.0f, 0.0f, 1.0f};

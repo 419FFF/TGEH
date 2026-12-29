@@ -362,7 +362,7 @@ void _func_000F49D0(int char_name, char activate)
   void func_0009D780(F4Object *);
   void node_set_matrix(F4Frame *, float *, int);
   void node_commit_matrix(F4Frame *);
-  void func_00110480(int, F4Frame *, int);
+  void node_link(int, F4Frame *, int);
   void func_0011BED0(void);
   void func_0009BF40(F4Object *);
   void actor_update_ik_targets(F4Object *);
@@ -409,7 +409,7 @@ void _func_000F49D0(int char_name, char activate)
   func_0009D780(g_player);
   node_set_matrix(g_player->frame, matrix, 0);
   node_commit_matrix(g_player->frame);
-  func_00110480(root, g_player->frame, 8);
+  node_link(root, g_player->frame, 8);
   if (activate) {
     func_0011BED0();
     func_0009BF40(g_player);

@@ -58,7 +58,7 @@ void func_00082CC0(int param_1)
   float func_00131760(void);
   extern float float_0_1, D_001D29D8, D_001D2C00, D_001D27EC, D_001D28C0, float_1_0;
   int node_set_matrix(...);
-  int func_00110480(...);
+  int node_link(...);
   int func_0011DED0(...);
   int hit_index;
   float pos[3];
@@ -75,7 +75,7 @@ void func_00082CC0(int param_1)
   node_set_matrix(D_002FBB18, mtx, 0);
   node_commit_matrix(D_002FBB18);
   owner = func_000F8F40(*(int *)(param_1 + 0x2c));
-  func_00110480(*(int *)(owner + 0xe0), D_002FBB18, 8);
+  node_link(*(int *)(owner + 0xe0), D_002FBB18, 8);
   func_0011E3A0(D_002FBB1C, &hit_index);
   func_0011DED0(D_002FBB1C);
   double height = mtx[13];
@@ -124,7 +124,7 @@ void func_00082CC0(int param_1)
 void func_00082F00(int obj)
 {
   extern int D_002FBB14, D_002FBB18, D_002FBB1C, D_003080F4;
-  int node_copy_front_matrix(...), node_unlink(...), node_set_matrix(...), node_commit_matrix(...), func_000F8F40(...), func_00110480(...), func_0011E3A0(...), func_0011DED0(...), func_00090180(...);
+  int node_copy_front_matrix(...), node_unlink(...), node_set_matrix(...), node_commit_matrix(...), func_000F8F40(...), node_link(...), func_0011E3A0(...), func_0011DED0(...), func_00090180(...);
   float func_00131760(void);
   extern float float_0_1, D_001D29D8, D_001D2C00, D_001D27EC, D_001D28C0, float_1_0;
   __declspec(align(16)) float m[16];
@@ -146,7 +146,7 @@ void func_00082F00(int obj)
     node_commit_matrix(D_002FBB18);
     {
       int root = func_000F8F40(*(int *)(obj + 0x2c));
-      func_00110480(*(int *)(root + 0xe0), D_002FBB18, 8);
+      node_link(*(int *)(root + 0xe0), D_002FBB18, 8);
     }
     func_0011E3A0(D_002FBB1C, &one);
     func_0011DED0(D_002FBB1C);
@@ -345,7 +345,7 @@ void func_00083670(void)
   int func_0011DD60(...);
   int func_0011E830(...);
   int func_0011DEF0(...);
-  int func_00110480(...);
+  int node_link(...);
   int a[61];
   unsigned int k;
   int r;
@@ -385,7 +385,7 @@ void func_00083670(void)
     func_0011DEF0(*(int *)(D_002FBB3C + k));
     *(int *)(D_002FBB40 + k) = 1;
     *(int *)(D_002FBB44 + k) = 0;
-    func_00110480(D_0030809C, *(int *)(D_002FBB38 + k), 8);
+    node_link(D_0030809C, *(int *)(D_002FBB38 + k), 8);
   }
   D_002FBB88 = 1;
 }

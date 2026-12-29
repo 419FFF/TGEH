@@ -16,7 +16,7 @@ void func_000EDF00(void)
   int func_0009D280(...);
   extern undefined D_00324620;
   extern undefined4 D_003246CC;
-  int func_00110480(...);
+  int node_link(...);
   extern undefined4 D_003246D0;
   int node_commit_matrix(...);
   D_003246F4 = 0;
@@ -47,8 +47,8 @@ void func_000EDF00(void)
   }
   func_0009D280(*(undefined4 *)(((undefined *)&D_00324620) + D_003246CC * 4));
   func_0009D280(*(undefined4 *)(((undefined *)&D_00324620) + D_003246E8 * 4));
-  func_00110480(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c),8);
-  func_00110480(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c),8);
+  node_link(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c),8);
+  node_link(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c),8);
   node_commit_matrix(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c));
   node_commit_matrix(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c));
   return;
@@ -57,7 +57,7 @@ void func_000EDF00(void)
 extern int _D_003246CC, _D_003246D0;
 extern int _D_00324620[];
 extern void __cdecl _func_0009D280(int);
-extern void __cdecl _func_00110480(int, int, int);
+extern void __cdecl node_link(int, int, int);
 extern float D_003246DC;
 extern float D_003246D4;
 extern float D_001DCA80;
@@ -86,7 +86,7 @@ void __cdecl _func_000EE040(void)
   __declspec(align(16)) int md0[16];
   int v[3];
   _func_0009D280(_D_00324620[_D_003246CC]);
-  _func_00110480(_D_003246D0, *(int *)(_D_00324620[_D_003246CC] + 0x2c), 8);
+  node_link(_D_003246D0, *(int *)(_D_00324620[_D_003246CC] + 0x2c), 8);
   v[0] = 0;
   v[1] = 0x437a0000;
   v[2] = 0;
@@ -124,8 +124,8 @@ void __cdecl _func_000EE120(void)
     D_003246E8 = r;
   _func_0009D280(_D_00324620[c]);
   _func_0009D280(_D_00324620[D_003246E8]);
-  _func_00110480(_D_003246D0, *(int *)(_D_00324620[D_003246CC] + 0x2c), 8);
-  _func_00110480(_D_003246D0, *(int *)(_D_00324620[D_003246E8] + 0x2c), 8);
+  node_link(_D_003246D0, *(int *)(_D_00324620[D_003246CC] + 0x2c), 8);
+  node_link(_D_003246D0, *(int *)(_D_00324620[D_003246E8] + 0x2c), 8);
   _func_0012F120(m);
   node_set_matrix(*(int *)(_D_00324620[D_003246CC] + 0x2c), m, 0);
   if (r == 6) {
@@ -145,7 +145,7 @@ void __cdecl _func_000EE120(void)
 static __declspec(noinline) void func_000EE290(bool animate)
 {
   extern int D_00324638,D_0032463C,D_003246D0;
-  int func_0009D280(...); int func_00110480(...); int func_0012F120(...); int func_0012FE20(...); int node_set_matrix(...); int node_commit_matrix(...);
+  int func_0009D280(...); int node_link(...); int func_0012F120(...); int func_0012FE20(...); int node_set_matrix(...); int node_commit_matrix(...);
   int object_activate(...);
   int node_unlink(...);
   int vec3_sub_in_place(...);
@@ -180,9 +180,9 @@ static __declspec(noinline) void func_000EE290(bool animate)
     D_003246E8 = 0;
   }
   func_0009D280(*(undefined4 *)(((undefined *)&D_00324620) + D_003246CC * 4));
-  func_00110480(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246F4 * 4) + 0x2c),8);
-  func_00110480(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c),8);
-  func_00110480(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c),8);
+  node_link(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246F4 * 4) + 0x2c),8);
+  node_link(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c),8);
+  node_link(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c),8);
   func_0012F120(spin_mtx);
   if (D_003246CC == 6) {
     func_0012FE20(spin_mtx,0x3fc90fd0,0,0);
@@ -207,7 +207,7 @@ static __declspec(noinline) void func_000EE290(bool animate)
 void func_000EE570(void)
 {
   int func_0009D280(...);
-  int func_00110480(...);
+  int node_link(...);
   int func_0012F120(...);
   int node_set_matrix(...);
   int func_0012FE20(...);
@@ -270,9 +270,9 @@ LAB_00002725:
   func_0009D280(D_00324620[D_003246F4]);
   func_0009D280(D_00324620[D_003246CC]);
   func_0009D280(D_00324620[D_003246E8]);
-  func_00110480(D_003246D0,*(int *)(D_00324620[D_003246F4] + 0x2c),8);
-  func_00110480(D_003246D0,*(int *)(D_00324620[D_003246CC] + 0x2c),8);
-  func_00110480(D_003246D0,*(int *)(D_00324620[D_003246E8] + 0x2c),8);
+  node_link(D_003246D0,*(int *)(D_00324620[D_003246F4] + 0x2c),8);
+  node_link(D_003246D0,*(int *)(D_00324620[D_003246CC] + 0x2c),8);
+  node_link(D_003246D0,*(int *)(D_00324620[D_003246E8] + 0x2c),8);
   func_0012F120(matrix);
   node_set_matrix(*(int *)(D_00324620[D_003246CC] + 0x2c),matrix,0);
   func_0012FE20(matrix,0,0x40060a8b,0);
@@ -607,7 +607,7 @@ void scene_init(void)
   int camera_create(void *);
   void func_00063F30(int, float, float);
   int object_create(void *, int, int);
-  void func_00110480(int, int, int);
+  void node_link(int, int, int);
   int light_create(void *, void *);
   void func_0010FB70(int, int, int);
   int func_00110300(int, void *, int);
@@ -638,7 +638,7 @@ void scene_init(void)
   D_003246C0[1] = 230.0f;
   D_003246C0[2] = 650.0f;
   D_003246D0 = object_create(&D_001D5814, D_00326110, 0xe0);
-  func_00110480(D_003246D0, D_003246F0, 8);
+  node_link(D_003246D0, D_003246F0, 8);
   /* Light 0: a point light at full white, with no range falloff. */
   memset(&light, 0, sizeof(light));
   light.type = 1;

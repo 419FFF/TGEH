@@ -69,7 +69,7 @@ void _func_0007AF50(int s, int arg)
   extern unsigned int frame_rate;
   extern char D_002FA6D4;
   extern int D_002FA6C8, D_0030809C;
-  int func_000F8F40(...); int node_unlink(...); int func_00110480(...);
+  int func_000F8F40(...); int node_unlink(...); int node_link(...);
   Obj *o = (Obj *)s;
   bool b = false;
   unsigned int i;
@@ -81,7 +81,7 @@ void _func_0007AF50(int s, int arg)
     if (!b) {
       int r = func_000F8F40(arg);
       node_unlink(*(int *)(r + 0xe0), D_002FA6C8);
-      func_00110480(D_0030809C, D_002FA6C8, 8);
+      node_link(D_0030809C, D_002FA6C8, 8);
       D_002FA6D4 = 0;
     }
   } else {
@@ -154,7 +154,7 @@ void _func_0007B1D0(void)
   extern undefined D_001D65B8;
   extern int D_002FA6D8, D_002FA6DC, D_002FA6C8, D_002FA6CC, D_0030809C;
   extern char D_002FA6D4;
-  int func_0011E840(...); int func_0011DD60(...); int func_0011E830(...); int func_0011DEF0(...); int func_00110480(...);
+  int func_0011E840(...); int func_0011DD60(...); int func_0011E830(...); int func_0011DEF0(...); int node_link(...);
   union { double align; int s[0x3d]; } u;
   int *settings = u.s;
   memset(settings, 0, 0xf4);
@@ -173,7 +173,7 @@ void _func_0007B1D0(void)
   D_002FA6DC = func_0011DD60(&D_001D65C0, 10, D_002FA6D8, *(int *)(D_002FA6D8 + 0x14c));
   func_0011E830(D_002FA6D8, D_002FA6DC);
   func_0011DEF0(D_002FA6DC);
-  func_00110480(D_0030809C, D_002FA6D8, 8);
+  node_link(D_0030809C, D_002FA6D8, 8);
   settings[0x2e] = 4;
   settings[0x2f] = 5;
   settings[0x24] = 2;
@@ -189,7 +189,7 @@ void _func_0007B1D0(void)
   D_002FA6CC = func_0011DD60(&D_001D65B8, 0x1e, D_002FA6C8, *(int *)(D_002FA6C8 + 0x14c));
   func_0011E830(D_002FA6C8, D_002FA6CC);
   func_0011DEF0(D_002FA6CC);
-  func_00110480(D_0030809C, D_002FA6C8, 8);
+  node_link(D_0030809C, D_002FA6C8, 8);
   D_002FA6D4 = 0;
 }
 
@@ -212,7 +212,7 @@ void func_0007B3E0(int param_1)
 {
   int node_copy_front_matrix(...); int func_0012F120(...); int node_unlink(...);
   int node_set_matrix(...); int node_commit_matrix(...); int func_000F8F40(...);
-  int func_00110480(...); int func_0011E3A0(...); int func_0011DED0(...);
+  int node_link(...); int func_0011E3A0(...); int func_0011DED0(...);
   extern int D_002FA6D8, D_002FA6DC, D_002FA6E0, D_002FA6C8, D_002FA6CC, D_002FA6D0;
   extern char D_002FA6D4;
   int iVar1;
@@ -231,7 +231,7 @@ void func_0007B3E0(int param_1)
   node_set_matrix(D_002FA6D8, &B, 0);
   node_commit_matrix(D_002FA6D8);
   iVar1 = func_000F8F40(*(int *)(param_1 + 0x2c));
-  func_00110480(*(int *)(iVar1 + 0xe0), D_002FA6D8, 8);
+  node_link(*(int *)(iVar1 + 0xe0), D_002FA6D8, 8);
   D_002FA6E0 = param_1;
   func_0011E3A0(D_002FA6DC, 0);
   func_0011DED0(D_002FA6DC);
@@ -239,7 +239,7 @@ void func_0007B3E0(int param_1)
   node_set_matrix(D_002FA6C8, &B, 0);
   node_commit_matrix(D_002FA6C8);
   iVar1 = func_000F8F40(*(int *)(param_1 + 0x2c));
-  func_00110480(*(int *)(iVar1 + 0xe0), D_002FA6C8, 8);
+  node_link(*(int *)(iVar1 + 0xe0), D_002FA6C8, 8);
   D_002FA6D0 = param_1;
   func_0011E3A0(D_002FA6CC, 0);
   func_0011DED0(D_002FA6CC);
@@ -397,7 +397,7 @@ void _func_0007B900(void)
   extern short D_001D6630;
   extern char D_001D6610, D_001D65F8, D_002FA6E4[], D_002FA6E8[], D_002FA6F4[];
   extern int D_0030809C;
-  int func_0011E840(...); int func_0011DD60(...); int func_0011E830(...); int func_0011DEF0(...); int func_00110480(...);
+  int func_0011E840(...); int func_0011DD60(...); int func_0011E830(...); int func_0011DEF0(...); int node_link(...);
   int a[61];
   unsigned int k;
   int r;
@@ -437,7 +437,7 @@ void _func_0007B900(void)
     func_0011E830(*(int *)(D_002FA6E4 + k), r);
     func_0011DEF0(*(int *)(D_002FA6E8 + k));
     *(int *)(D_002FA6F4 + k) = 0;
-    func_00110480(D_0030809C, *(int *)(D_002FA6E4 + k), 8);
+    node_link(D_0030809C, *(int *)(D_002FA6E4 + k), 8);
   }
 }
 
@@ -478,13 +478,13 @@ int* func_0007BAC0(int param_1,int param_2) {
 void func_0007BB70(int param_1, int param_2)
 {
   extern int D_002FA6F8[], D_002FA6E4[], D_002FA6E8[], D_002FA6F4[], D_0030809C;
-  int node_unlink(...); int func_00110480(...); int func_0011DF00(...); int func_0011D310(...);
+  int node_unlink(...); int node_link(...); int func_0011DF00(...); int func_0011D310(...);
   int i = 0; unsigned int off = 0;
   do {
     if (*(int*)((char*)D_002FA6F8 + off) == param_2) {
       int o = i * 0x18;
       node_unlink(param_1, *(int*)((char*)D_002FA6E4 + o));
-      func_00110480(D_0030809C, *(int*)((char*)D_002FA6E4 + o), 8);
+      node_link(D_0030809C, *(int*)((char*)D_002FA6E4 + o), 8);
       func_0011DF00(*(int*)((char*)D_002FA6E8 + o));
       int p = *(int*)((char*)D_002FA6E8 + o);
       unsigned int j = 0;

@@ -324,7 +324,7 @@ void func_000AF7D0(void)
   int camera_create(...);
   extern undefined D_001D894C;
   int func_00063F30(...);
-  int func_00110480(...);
+  int node_link(...);
   extern undefined4 g_objects;
   extern undefined4 D_0030C634;
   int func_00110300(...);
@@ -368,7 +368,7 @@ void func_000AF7D0(void)
   D_001E5998 = 0xffffffff;
   D_0031394C = camera_create(((undefined *)&D_001D894C));
   func_00063F30(D_0031394C, 0x3ff8e475, 0x4025e304);
-  func_00110480(*(undefined4 *)(g_objects + 0x2c), D_0031394C, 8);
+  node_link(*(undefined4 *)(g_objects + 0x2c), D_0031394C, 8);
   D_0031392C = *(undefined4 *)(D_0030C634 + 0x2c);
   D_00313950 = func_00110300(*(undefined4 *)(g_objects + 0x2c), ((undefined *)&D_001D8940), 0x18);
   if (D_00313B54 != 9) {

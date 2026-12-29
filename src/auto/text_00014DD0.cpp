@@ -16,7 +16,7 @@ void func_00014DD0(char *obj)
   void node_set_matrix(int, void *, int);
   void node_commit_matrix(int);
   void node_unlink(int, int);
-  void func_00110480(int, int, int);
+  void node_link(int, int, int);
   void func_00110330(int, int);
   void func_000F8FA0(char *);
   void func_00078BC0(char *);
@@ -77,7 +77,7 @@ void func_00014DD0(char *obj)
     s->life -= frame_time;
     if (s->life <= 0.0f) {
       node_unlink(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
-      func_00110480(D_0030809C, *(int *)(obj + 0x2c), 8);
+      node_link(D_0030809C, *(int *)(obj + 0x2c), 8);
       func_00110330(*(int *)(obj + 0x2c), 0);
       func_000F8FA0(obj);
       s->state = 0;
@@ -94,7 +94,7 @@ void func_00014DD0(char *obj)
           func_00078BC0(obj);
           if (s->sound != 0) func_00103990(s->sound, 0);
           node_unlink(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
-          func_00110480(D_0030809C, *(int *)(obj + 0x2c), 8);
+          node_link(D_0030809C, *(int *)(obj + 0x2c), 8);
           func_00110330(*(int *)(obj + 0x2c), 0);
           func_000F8FA0(obj);
           s->state = 0;
@@ -182,7 +182,7 @@ void func_00014DD0(char *obj)
     s->life -= frame_time;
     if (s->life <= 0.0f) {
       node_unlink(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
-      func_00110480(D_0030809C, *(int *)(obj + 0x2c), 8);
+      node_link(D_0030809C, *(int *)(obj + 0x2c), 8);
       func_00110330(*(int *)(obj + 0x2c), 0);
       func_000F8FA0(obj);
       s->state = 0;
@@ -199,7 +199,7 @@ void func_00014DD0(char *obj)
           func_00078BC0(obj);
           if (s->sound != 0) func_00103990(s->sound, 0);
           node_unlink(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
-          func_00110480(D_0030809C, *(int *)(obj + 0x2c), 8);
+          node_link(D_0030809C, *(int *)(obj + 0x2c), 8);
           func_00110330(*(int *)(obj + 0x2c), 0);
           func_000F8FA0(obj);
           s->state = 0;

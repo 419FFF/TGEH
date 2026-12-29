@@ -658,7 +658,7 @@ void _func_000DDB30(void) {
     int func_000A2810(void);
     int func_0002D7B0(int, int);
     int node_unlink(int, int);
-    int func_00110480(int, int, int);
+    int node_link(int, int, int);
     float func_00131760(void);
     int func_0009CBE0(char *);
     int light_create(char *, void *);
@@ -779,7 +779,7 @@ void _func_000DDB30(void) {
     func_0002D7B0(g_player, 1);
     D_002EECA0 = 0;
     node_unlink(D_00313B60, **(int **)(D_00313B60 + 0x2c));
-    func_00110480(*(int *)(D_0031E6D0 + 0x2c), D_00313B60, 8);
+    node_link(*(int *)(D_0031E6D0 + 0x2c), D_00313B60, 8);
     D_0031151E |= 1;
     D_0031E6C0 = 0;
     D_0031FC20 = 0xc59c4000;

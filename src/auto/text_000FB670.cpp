@@ -27,7 +27,7 @@ unsigned char func_000FB670(unsigned int a, int **p)
   int node_set_matrix(...);
   int node_commit_matrix(...);
   int node_unlink(...);
-  int func_00110480(...);
+  int node_link(...);
   int func_000F8FA0(...);
   __declspec(align(16)) float local[16];
   int **node = (int **)p[0][11];
@@ -46,7 +46,7 @@ unsigned char func_000FB670(unsigned int a, int **p)
   }
   if (r)
   {
-    func_00110480(r[56], node, 8);
+    node_link(r[56], node, 8);
   }
   func_000F8FA0(p[0]);
   return 1;

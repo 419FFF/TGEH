@@ -131,7 +131,7 @@ void func_0007E060(void)
   int func_0011DD60(...);
   int func_0011E830(...);
   int func_0011DEF0(...);
-  int func_00110480(...);
+  int node_link(...);
   int a[61];
   unsigned int k;
   int r;
@@ -171,7 +171,7 @@ void func_0007E060(void)
     func_0011DEF0(*(int *)(D_002FADFC + k));
     *(int *)(D_002FAE00 + k) = 1;
     *(int *)(D_002FAE04 + k) = 0;
-    func_00110480(D_0030809C, *(int *)(D_002FADF8 + k), 8);
+    node_link(D_0030809C, *(int *)(D_002FADF8 + k), 8);
   }
   D_002FAE48 = 1;
 }

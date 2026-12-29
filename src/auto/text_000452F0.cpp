@@ -177,7 +177,7 @@ void func_00045790(int param_1)
              float time; float length; int startSound[2]; int endSound[2]; };
   void node_copy_front_matrix(int, float *);
   void node_unlink(int, int);
-  void func_00110480(int, int, int);
+  void node_link(int, int, int);
   void node_set_matrix(int, float *, int);
   void node_commit_matrix(int);
   int func_00131310(void);
@@ -201,7 +201,7 @@ void func_00045790(int param_1)
     if (h != 0) {
       node_unlink(h, *(int *)(param_1 + 0x2c));
     }
-    func_00110480(mover->anim, *(int *)(param_1 + 0x2c), 8);
+    node_link(mover->anim, *(int *)(param_1 + 0x2c), 8);
     *(Vec *)&m[12] = *(Vec *)mover->path[1];
     node_set_matrix(*(int *)(param_1 + 0x2c), m, 0);
     node_commit_matrix(*(int *)(param_1 + 0x2c));

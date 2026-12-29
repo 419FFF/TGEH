@@ -228,7 +228,7 @@ void func_0005F110(void)
   extern float D_002EEC50;
   extern float D_002EECA8;
   int node_unlink(...);
-  int func_00110480(...);
+  int node_link(...);
   int node_copy_front_matrix(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
@@ -239,7 +239,7 @@ void func_0005F110(void)
   Matrix view;
   Matrix follow;
   node_unlink(D_00313B60, **(int **)(D_00313B60 + 0x2c));
-  func_00110480(**(int **)(*(int *)(D_002EED64 + 0x2c) + 0x2c), D_00313B60, 8);
+  node_link(**(int **)(*(int *)(D_002EED64 + 0x2c) + 0x2c), D_00313B60, 8);
   node_copy_front_matrix(*(int *)(D_002EED64 + 0x2c), &follow);
   follow.pos.y += 150.0f;
   node_copy_front_matrix(D_00313B60, &view);

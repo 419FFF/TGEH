@@ -327,7 +327,7 @@ void func_000E87E0(void)
     extern char D_00323E48, D_00323E49, D_00323E41;
     int find_object_by_name(...), func_00131990(...), func_000A1BB0(...), func_0013E469(...), func_0009CBE0(...);
     int node_set_matrix(...), node_copy_front_matrix(...), object_activate(...), func_00103210(...), func_00110330(...);
-    int node_unlink(...), func_00110480(...), func_0009D280(...), func_000687C0(...), func_000A0690(...);
+    int node_unlink(...), node_link(...), func_0009D280(...), func_000687C0(...), func_000A0690(...);
     int func_0005CCC0(...), func_000E83C0(...);
     __declspec(align(16)) float m[16];
     char buf[256];
@@ -393,7 +393,7 @@ void func_000E87E0(void)
     if (**(int **)(D_00313B60 + 0x2c) != 0)
         node_unlink(**(int **)(D_00313B60 + 0x2c), D_00313B60);
     int node = **(int **)(*(int *)(find_object_by_name(&D_001D5448) + 0x2c) + 0x2c);
-    func_00110480(node, D_00313B60, 8);
+    node_link(node, D_00313B60, 8);
     func_0005CCC0(0x14);
     func_000E83C0();
     D_00323E49 = 0;

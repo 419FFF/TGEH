@@ -18,7 +18,7 @@ void func_000A9E10(void)
   extern float g_game_time, D_001D27F4, D_001D29F4, D_001D27EC, float_1_0, D_003130AC, D_001D7F9C;
   int func_001100A0(...); int func_00107C40(...); int object_activate(...); int func_0005CCC0(...);
   int node_unlink(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...);
-  int func_00110480(...); int func_0005F7D0(...); int func_000F8FA0(...); int func_0002D7B0(...);
+  int node_link(...); int func_0005F7D0(...); int func_000F8FA0(...); int func_0002D7B0(...);
   int func_00103210(...); int sound_play(...); int func_0009D280(...); int func_0002DF20(...);
   int func_0012F120(...); int func_0012FD80(void *, float); int vec3_sub_in_place(...); int MatrixMultiplyInPlace(...);
   int node_set_matrix(...);
@@ -81,7 +81,7 @@ void func_000A9E10(void)
       vec3_sub(offset, pos_a, pos_b);
       vec3_add_to(*(int *)(g_player + 0x2c) + 0x70, offset);
       vec3_add_to(*(int *)(g_player + 0x2c) + 0xb0, offset);
-      func_00110480(*(int *)(D_0031342C + 0xe0), *(int *)(g_player + 0x2c), 8);
+      node_link(*(int *)(D_0031342C + 0xe0), *(int *)(g_player + 0x2c), 8);
       func_0005F7D0(*(int *)(D_0031342C + 0xe0));
       func_000F8FA0(g_player);
       func_0002D7B0(g_player, 0);

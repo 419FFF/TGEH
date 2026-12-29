@@ -161,10 +161,10 @@
             func_000F61B0(D_00324958[0]);
             func_000F61B0(D_0032495C);
             func_000F61B0(D_00324960);
-            func_00110480(D_00324928, D_00324958[0], 8);
-            func_00110480(D_00324928, D_0032495C, 8);
-            func_00110480(D_00324928, D_00324960, 8);
-            func_00110480(D_00324928, D_00324948->node, 8);
+            node_link(D_00324928, D_00324958[0], 8);
+            node_link(D_00324928, D_0032495C, 8);
+            node_link(D_00324928, D_00324960, 8);
+            node_link(D_00324928, D_00324948->node, 8);
         }
         break;
     case 3:
@@ -218,9 +218,9 @@
         mode = 1;
         k = func_000F8F40(D_003248E8[sel]->node);
         node_unlink(g_player->node, **(int **)(g_player->node + 0x2c));
-        func_00110480(*(int *)(k + 0xe0), g_player->node, 8);
+        node_link(*(int *)(k + 0xe0), g_player->node, 8);
         node_unlink(D_00313B60, **(int **)(D_00313B60 + 0x2c));
-        func_00110480(*(int *)(k + 0xe0), D_00313B60, 8);
+        node_link(*(int *)(k + 0xe0), D_00313B60, 8);
         node_copy_front_matrix(D_003248E8[sel]->node, m2);
         t[0] = 0.0f;
         t[1] = 0.0f;

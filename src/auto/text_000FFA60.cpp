@@ -288,7 +288,7 @@ int __cdecl func_00100540(int arg)
     int __cdecl func_000F8810(int);
     int __cdecl node_unlink(int, int);
     int __cdecl func_0011BDD0(int, int);
-    int __cdecl func_00110480(int, int, int);
+    int __cdecl node_link(int, int, int);
     int __cdecl func_0009C1F0(int, int);
     int __cdecl func_0013EB10(int, int, int);
     unsigned int i, j, k;
@@ -312,7 +312,7 @@ int __cdecl func_00100540(int arg)
         *(int *)(*(int *)(k * 0x30 + 0x28 + p[2]) + 0x54) = 0;
     (*(short *)(*(int *)(e + 0xe0) + 0x2a))--;
     for (k = 0; k < D_00324AF8; k++)
-        func_00110480(*(int *)((char *)D_00324968[k] + 0xe0), e, 8);
+        node_link(*(int *)((char *)D_00324968[k] + 0xe0), e, 8);
     func_0009C1F0(e, -1);
     func_0013EB10(s[0x280 / 4] + j * 0x18, s[0x280 / 4] + j * 0x18 + 0x18, (s[0x27c / 4] - j - 1) * 0x18);
     s[0x27c / 4]--;
@@ -324,9 +324,9 @@ void func_001006C0(int p){int node_copy_front_matrix(int,void*);int func_001100A
 #pragma optimize("", on)
 void func_00100730(undefined4 param_1)
 {
-  int func_00110480(...);
+  int node_link(...);
   extern undefined4 D_00324968;
-  func_00110480(*(undefined4 *)(D_00324968 + 0xe0),param_1,0);
+  node_link(*(undefined4 *)(D_00324968 + 0xe0),param_1,0);
   return;
 }
 

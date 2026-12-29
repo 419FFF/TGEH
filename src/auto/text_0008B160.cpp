@@ -376,7 +376,7 @@ void func_0008BAE0(void)
   extern undefined D_001D6EC0;
   extern unsigned int D_002FE018,D_002FE024; extern int D_002FE01C,D_002FE028,D_0030809C;
   extern char D_002FE020,D_002FE02C,D_001D6E98,D_001D6EAC;
-  int func_0011DEF0(...); int func_00110480(...);
+  int func_0011DEF0(...); int node_link(...);
   double storage[31];
   unsigned int *params=(unsigned int*)storage;
   int i;
@@ -417,7 +417,7 @@ void func_0008BAE0(void)
   func_0011E830(D_002FE018,D_002FE01C);
   func_0011DEF0(D_002FE01C);
   D_002FE020 = 0;
-  func_00110480(D_0030809C,D_002FE018,8);
+  node_link(D_0030809C,D_002FE018,8);
   cursor = params;
   for (i = 0x3d; i != 0; i = i + -1) {
     *cursor = 0;
@@ -453,7 +453,7 @@ void func_0008BAE0(void)
   func_0011E830(D_002FE024,D_002FE028);
   func_0011DEF0(D_002FE028);
   D_002FE02C = 0;
-  func_00110480(D_0030809C,D_002FE024,8);
+  node_link(D_0030809C,D_002FE024,8);
   return;
 }
 #pragma optimize("", on)
@@ -479,7 +479,7 @@ void func_0008BD80(void)
 void func_0008BDC0(int mode, float height)
 {
   int node_unlink(...);
-  int func_00110480(...);
+  int node_link(...);
   int func_0012F120(...);
   int func_0010FF70(...);
   int func_0011E3A0(...);
@@ -495,7 +495,7 @@ void func_0008BDC0(int mode, float height)
   case 0:
     if (!D_002FE020) {
       node_unlink(D_0030809C, D_002FE018);
-      func_00110480(*(int *)(g_player + 0x2c), D_002FE018, 8);
+      node_link(*(int *)(g_player + 0x2c), D_002FE018, 8);
       func_0012F120(transform);
       transform[3][1] = height;
       func_0010FF70(D_002FE018, transform);
@@ -507,7 +507,7 @@ void func_0008BDC0(int mode, float height)
   case 1:
     if (!D_002FE020) {
       node_unlink(D_0030809C, D_002FE018);
-      func_00110480(*(int *)(g_player + 0x2c), D_002FE018, 8);
+      node_link(*(int *)(g_player + 0x2c), D_002FE018, 8);
       func_0012F120(transform);
       transform[3][1] = height;
       func_0010FF70(D_002FE018, transform);
@@ -519,7 +519,7 @@ void func_0008BDC0(int mode, float height)
   case 2:
     if (!D_002FE02C) {
       int bone;
-      func_00110480(*(int *)(g_player + 0x2c), D_002FE024, 8);
+      node_link(*(int *)(g_player + 0x2c), D_002FE024, 8);
       bone = func_00115100(*(int *)(g_player + 0x98), &D_001D6EFC);
       mesh_get_bone_matrix(*(int *)(g_player + 0x98), bone, transform);
       if (g_player == D_003080B0)
@@ -540,7 +540,7 @@ void func_0008BFB0(int param_1)
 {
   int node_unlink(...);
   extern int g_player;
-  int func_00110480(...);
+  int node_link(...);
   extern int D_0030809C;
   int func_0011DEF0(...);
   int func_0011D310(...);
@@ -561,14 +561,14 @@ void func_0008BFB0(int param_1)
     if (param_1 > 1) {
       if (param_1 == 2) {
         node_unlink(*(int *)(g_player + 0x2c),D_002FE024);
-        func_00110480(D_0030809C,D_002FE024,8);
+        node_link(D_0030809C,D_002FE024,8);
         func_0011DEF0(D_002FE028);
         ((R *)D_002FE028)->reset();
         D_002FE02C = 0;
       }
     } else {
       node_unlink(*(int *)(g_player + 0x2c),D_002FE018);
-      func_00110480(D_0030809C,D_002FE018,8);
+      node_link(D_0030809C,D_002FE018,8);
       func_0011DEF0(D_002FE01C);
       ((R *)D_002FE01C)->reset();
       D_002FE020 = 0;

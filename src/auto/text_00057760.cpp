@@ -35,7 +35,7 @@ void func_00057760(void *self)
   void func_0007A5C0(int, int);
   int func_000F91D0(int);
   void node_unlink(int, int);
-  void func_00110480(int, int, int);
+  void node_link(int, int, int);
   void object_activate(int);
   void func_0007C4C0(int);
   float func_00011D40(int);
@@ -174,7 +174,7 @@ void func_00057760(void *self)
         int model = func_000F91D0(*(int *)(*(int *)(p + 0x20) + 8));
         int object = *(int *)(p + 0x2c);
         node_unlink(object, **(int **)(object + 0x2c));
-        func_00110480(*(int *)(model + 0xe0), *(int *)(p + 0x2c), 8);
+        node_link(*(int *)(model + 0xe0), *(int *)(p + 0x2c), 8);
         object_activate(p);
         *(unsigned short *)(p + 0x10) = (*(unsigned short *)(p + 0x10) & 0xff7f) | 0x100;
       }

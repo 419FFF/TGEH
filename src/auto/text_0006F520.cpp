@@ -36,7 +36,7 @@ void func_0006F540(void)
   int camera_create(...);
   int func_00063F30(...);
   int object_create(...);
-  int func_00110480(...);
+  int node_link(...);
   int func_00110300(...);
   int func_0011BDD0(...);
   int iVar3, iVar4;
@@ -48,8 +48,8 @@ void func_0006F540(void)
     D_002FA070 = 0;
     D_002FA074 = 0;
     D_002FA054 = object_create(&D_001D5814, D_00326110, 0xe0);
-    func_00110480(D_002FA054, D_002FA07C, 8);
-    func_00110480(D_002FA054, *(undefined4 *)(D_002FA058 + 0x2c), 8);
+    node_link(D_002FA054, D_002FA07C, 8);
+    node_link(D_002FA054, *(undefined4 *)(D_002FA058 + 0x2c), 8);
     iVar3 = func_00110300(*(undefined4 *)(D_002FA058 + 0x2c), &D_001D580C, 0x18);
     iVar4 = func_0011BDD0(*(undefined4 *)(iVar3 + 0xe0), 0);
     *(undefined4 *)(*(int *)(*(int *)(iVar4 + 8) + 0x28) + 0x54) = 1;

@@ -47,7 +47,7 @@ void func_0005F310(char param_1)
   extern undefined g_cameraLookAt;
   int node_set_matrix(...);
   int node_unlink(...);
-  int func_00110480(...);
+  int node_link(...);
   int vec4_zero(...);
   extern undefined g_cameraCorrection;
   extern undefined D_002EEEB0;
@@ -137,7 +137,7 @@ store_n:
     if (**(int **)(D_00313B60 + 0x2c) != 0) {
       node_unlink(**(int **)(D_00313B60 + 0x2c),D_00313B60);
     }
-    func_00110480(**(undefined4 **)(*(int *)(D_002EED64 + 0x2c) + 0x2c),D_00313B60,8);
+    node_link(**(undefined4 **)(*(int *)(D_002EED64 + 0x2c) + 0x2c),D_00313B60,8);
     vec4_zero(((undefined *)&g_cameraCorrection));
     savedFlag = D_002EEEB0;
     _func_0005F110();
@@ -232,7 +232,7 @@ LAB_00002c2c:
 void _func_0005F7D0(int param_1)
 {
   extern int _D_00313B60;
-  int node_unlink(...); int _func_001100A0(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...); int _func_00110480(...);
+  int node_unlink(...); int _func_001100A0(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...); int node_link(...);
   extern char g_cameraPosition, g_cameraTargetPosition, g_cameraLookAt;
   int local_34;
   char local_30[16];
@@ -250,7 +250,7 @@ void _func_0005F7D0(int param_1)
   vec3_add_to(&g_cameraPosition,local_30);
   vec3_add_to(&g_cameraTargetPosition,local_30);
   vec3_add_to(&g_cameraLookAt,local_30);
-  _func_00110480(param_1,_D_00313B60,8);
+  node_link(param_1,_D_00313B60,8);
 }
 
 #pragma optimize("y", off)

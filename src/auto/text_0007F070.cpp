@@ -18,7 +18,7 @@ void func_0007F070(void)
   extern int D_001D670C, D_001D6710, D_001D6714, D_001D6718, D_001D671C;
   int func_0011E840(...);
   extern char D_001D6700, D_001D66F0;
-  int func_00110480(...);
+  int node_link(...);
   extern int D_0030809C, D_002FB98C;
   int b[0x3d];
   int a[0x3d];
@@ -44,8 +44,8 @@ void func_0007F070(void)
     *(int *)(p[0] + 0x11c) = 4;
     *(int *)(p[0] + 0x120) = 5;
     *(int *)(p[0] + 0x10c) = 3;
-    func_00110480(D_0030809C, p[-1], 8);
-    func_00110480(D_0030809C, p[0], 8);
+    node_link(D_0030809C, p[-1], 8);
+    node_link(D_0030809C, p[0], 8);
     p += 0xb4;
   } while ((int)p < (int)&D_002FB98C);
 }
@@ -62,7 +62,7 @@ void _func_0007F220(void)
     struct Effect { int entA, entB; Spark spark[16]; float time, step; int pad[2]; };
     extern char D_002FB3E8[];
     extern int D_0030809C;
-    int func_000F8F40(...), node_unlink(...), func_00110480(...);
+    int func_000F8F40(...), node_unlink(...), node_link(...);
     Effect *fx = (Effect *)D_002FB3E8;
     int count = 2;
 
@@ -128,10 +128,10 @@ void _func_0007F220(void)
                 fx->time = 0.0f;
                 int owner = func_000F8F40(ent);
                 node_unlink(*(int *)(owner + 0xe0), ent);
-                func_00110480(D_0030809C, ent, 8);
+                node_link(D_0030809C, ent, 8);
                 ent = fx->entB;
                 node_unlink(*(int *)(owner + 0xe0), ent);
-                func_00110480(D_0030809C, ent, 8);
+                node_link(D_0030809C, ent, 8);
             } else {
                 fx->time += fx->step;
             }

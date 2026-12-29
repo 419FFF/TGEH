@@ -33,7 +33,7 @@ void func_0008A270(int param_1, int param_2)
   extern int D_002FDF78[];
   extern int D_0030809C;
   int node_unlink(...);
-  int func_00110480(...);
+  int node_link(...);
   char *new_var;
   int func_0011DEF0(...);
   int func_0011D310(...);
@@ -45,7 +45,7 @@ void func_0008A270(int param_1, int param_2)
     {
       int o = i * 0x10;
       node_unlink(param_1, *((int *) (((char *) D_002FDF70) + o)));
-      func_00110480(D_0030809C, *((int *) (((char *) D_002FDF70) + o)), 8);
+      node_link(D_0030809C, *((int *) (((char *) D_002FDF70) + o)), 8);
       new_var = (char *) D_002FDF74;
       func_0011DEF0(*((int *) (((char *) D_002FDF74) + o)));
       int p = *((int *) (new_var + o));

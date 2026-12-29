@@ -321,7 +321,7 @@ void func_00020DC0(int p)
 {
   int func_00020D20(...); int node_copy_front_matrix(...); int func_00110330(...);
   float func_000A2310(...);
-  int node_set_matrix(...); int node_commit_matrix(...); int func_00110480(...);
+  int node_set_matrix(...); int node_commit_matrix(...); int node_link(...);
   int func_000A22B0(int *, int, int, int, float, int);
   struct Slot { int model; int anim[14]; int owner; };
   struct SlotSet { char pad[0x30]; Slot slots[8]; };
@@ -352,7 +352,7 @@ void func_00020DC0(int p)
   func_00110330(set->slots[i].model, 1);
   node_set_matrix(set->slots[i].model, mtx, 0);
   node_commit_matrix(set->slots[i].model);
-  func_00110480(parent, set->slots[i].model, 8);
+  node_link(parent, set->slots[i].model, 8);
   func_000A22B0(set->slots[i].anim, 1, 1, 0x18, 24.0f, 0);
   *(int *)(ctx + 0xc8) = *(int *)(p + 0x2c);
   *(int *)(p + 0x2c) = set->slots[i].model;

@@ -608,7 +608,7 @@ void func_0003B990(int object, char *state)
   void node_set_matrix(int, void *, int);
   void func_00028AE0(int);
   void node_unlink(int, int);
-  void func_00110480(int, int, int);
+  void node_link(int, int, int);
   void MatrixStore(void *, void *);
   void node_commit_matrix(int);
   void func_000F8FA0(int);
@@ -653,7 +653,7 @@ void func_0003B990(int object, char *state)
       } else {
         /* Otherwise attach the actor to the target and pull it towards the origin. */
         node_unlink(*(int *)(object + 0x2c), **(int **)(*(int *)(object + 0x2c) + 0x2c));
-        func_00110480(*(int *)(state + 0x368), *(int *)(object + 0x2c), 8);
+        node_link(*(int *)(state + 0x368), *(int *)(object + 0x2c), 8);
         MatrixStore(state + 0x10, state + 0x320);
         node_set_matrix(*(int *)(object + 0x2c), state + 0x10, 1);
         node_commit_matrix(*(int *)(object + 0x2c));

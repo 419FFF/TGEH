@@ -11,7 +11,7 @@ void func_00082230(int param_1, int param_2)
   extern char D_002FBB04;
   int func_000F8F40(...);
   int node_unlink(...);
-  int func_00110480(...);
+  int node_link(...);
   struct Target { char unk0[0x20]; float alive; char unk24[0x34]; };
   unsigned int i;
 
@@ -23,7 +23,7 @@ void func_00082230(int param_1, int param_2)
     if (i == *(unsigned int *)(param_1 + 0x15c)) {
       int obj = func_000F8F40(param_2);
       node_unlink(*(int *)(obj + 0xe0), D_002FBB08);
-      func_00110480(D_0030809C, D_002FBB08, 8);
+      node_link(D_0030809C, D_002FBB08, 8);
       D_002FBB04 = 0;
     }
   }

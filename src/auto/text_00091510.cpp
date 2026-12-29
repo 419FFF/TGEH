@@ -91,7 +91,7 @@ void __cdecl effect_start(char *name, int owner, int *matrix, unsigned char has_
     int func_0012F120(...);
     int node_unlink(...);
     int func_000F8F40(...);
-    int func_00110480(...);
+    int node_link(...);
     int func_0011DED0(...);
     int def_index;
     int slot_index;
@@ -219,7 +219,7 @@ void __cdecl effect_start(char *name, int owner, int *matrix, unsigned char has_
         }
         r = func_000F8F40(*(int *)(owner + 0x2c));
         *(int *)(slot + 0x14) = r;
-        func_00110480(*(int *)(r + 0xe0), *(int *)(slot + 0xc), 8);
+        node_link(*(int *)(r + 0xe0), *(int *)(slot + 0xc), 8);
         func_0011CFC0(ten + 0x54, *(int *)(D_001E4074 + *(int *)(slot + 0x64) * 0x54));
         *(int *)(slot + 0x18) = 1;
         func_0011DED0(*(int *)(slot + 0x10));
@@ -479,7 +479,7 @@ void func_000920F0(void)
     int func_0011DD60(...);
     int func_0011E830(...);
     int func_0011DEF0(...);
-    int func_00110480(...);
+    int node_link(...);
     __declspec(align(8)) int s[0x3d];
     memset(s, 0, sizeof(s));
     s[0x24] = 2;
@@ -501,7 +501,7 @@ void func_000920F0(void)
     D_00306E40 = func_0011DD60(&D_001D7140, 0xf, D_00306E3C, *(int *)(D_00306E3C + 0x14c));
     func_0011E830(D_00306E3C, D_00306E40);
     func_0011DEF0(D_00306E40);
-    func_00110480(D_0030809C, D_00306E3C, 8);
+    node_link(D_0030809C, D_00306E3C, 8);
     D_00306E38 = 0;
 }
 void func_00092220(void)
@@ -515,7 +515,7 @@ void func_00092220(void)
 }
 
 #pragma optimize("y", on)
-void func_00092240(int param){extern int D_00306E40,D_00306E3C,D_00306E44,D_00306E48,D_00306E38;int func_0012F120(void*),node_unlink(int,int),node_set_matrix(int,void*,int),node_commit_matrix(int),func_000F8F40(int),func_00110480(int,int,int),func_0011E3A0(int,int),func_0011CFC0(int,int),func_0011DED0(int);__declspec(align(16)) float local[16];int a=D_00306E40;func_0012F120(local);if(*(int*)(D_00306E3C+0x2c))node_unlink(D_00306E3C,**(int**)(D_00306E3C+0x2c));node_set_matrix(D_00306E3C,local,0);node_commit_matrix(D_00306E3C);int b=func_000F8F40(*(int*)(param+0x2c));func_00110480(*(int*)(b+0xe0),D_00306E3C,8);D_00306E44=param;D_00306E48=b;func_0011E3A0(D_00306E40,0);func_0011CFC0(a+0x54,0x42200000);D_00306E38=0;func_0011DED0(D_00306E40);}
+void func_00092240(int param){extern int D_00306E40,D_00306E3C,D_00306E44,D_00306E48,D_00306E38;int func_0012F120(void*),node_unlink(int,int),node_set_matrix(int,void*,int),node_commit_matrix(int),func_000F8F40(int),node_link(int,int,int),func_0011E3A0(int,int),func_0011CFC0(int,int),func_0011DED0(int);__declspec(align(16)) float local[16];int a=D_00306E40;func_0012F120(local);if(*(int*)(D_00306E3C+0x2c))node_unlink(D_00306E3C,**(int**)(D_00306E3C+0x2c));node_set_matrix(D_00306E3C,local,0);node_commit_matrix(D_00306E3C);int b=func_000F8F40(*(int*)(param+0x2c));node_link(*(int*)(b+0xe0),D_00306E3C,8);D_00306E44=param;D_00306E48=b;func_0011E3A0(D_00306E40,0);func_0011CFC0(a+0x54,0x42200000);D_00306E38=0;func_0011DED0(D_00306E40);}
 #pragma optimize("", on)
 void func_00092300(void)
 {
@@ -536,7 +536,7 @@ void func_00092300(void)
 void _func_00092330(int obj)
 {
     extern int D_00306E4C, g_player, D_00306E38, D_00306E3C, D_00306E48, D_0030809C, D_00306E40;
-    int mesh_get_bone_matrix(...), node_copy_front_matrix(...), MatrixMultiplyInPlace(...), node_unlink(...), func_00110480(...), func_0011CFC0(...);
+    int mesh_get_bone_matrix(...), node_copy_front_matrix(...), MatrixMultiplyInPlace(...), node_unlink(...), node_link(...), func_0011CFC0(...);
     __declspec(align(16)) float bone[16];
     __declspec(align(16)) float world[16];
     unsigned int i;
@@ -555,7 +555,7 @@ void _func_00092330(int obj)
         if (i == *(unsigned int *)(obj + 0x15c)) {
             D_00306E38 = 0;
             node_unlink(*(int *)(D_00306E48 + 0xe0), D_00306E3C);
-            func_00110480(D_0030809C, D_00306E3C, 8);
+            node_link(D_0030809C, D_00306E3C, 8);
         }
     }
     if (**(int **)(g_player + 0x110) != 0x1b && D_00306E38 == 0) {

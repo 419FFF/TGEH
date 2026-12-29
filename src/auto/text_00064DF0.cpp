@@ -60,7 +60,7 @@ void func_00064EB0(int param_1)
   extern char D_001D5590;
   void node_copy_front_matrix(...);
   extern char D_002F76B0;
-  int func_00110480(...);
+  int node_link(...);
   extern int D_002F7718;
   int func_00110330(...);
   struct Local {
@@ -71,7 +71,7 @@ void func_00064EB0(int param_1)
     keyframe_node = func_00110300(*(int *)(param_1 + 0x2c), &D_001D5590, 0x18);
     node_copy_front_matrix(*(int *)(param_1 + 0x2c), &D_002F76B0);
     Local::reparent(*(int *)(keyframe_target + 0x2c));
-    func_00110480(D_002F7718, *(int *)(keyframe_target + 0x2c), 8);
+    node_link(D_002F7718, *(int *)(keyframe_target + 0x2c), 8);
     func_00110330(*(int *)(keyframe_target + 0x2c), 0);
   }
 }

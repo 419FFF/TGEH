@@ -21,7 +21,7 @@ void func_00029D50(int actor)
   int func_0009C1F0(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
-  int func_00110480(...);
+  int node_link(...);
   int anim_play(...);
   int state;
   int list;
@@ -80,7 +80,7 @@ void func_00029D50(int actor)
   func_00110330(*(int *)(list + 0x30), 1);
   node_set_matrix(*(int *)(list + 0x30), &xform, 0);
   node_commit_matrix(*(int *)(list + 0x30));
-  func_00110480(parent, *(int *)(list + 0x30), 8);
+  node_link(parent, *(int *)(list + 0x30), 8);
   anim_play(list + 0x34, 1, 1, 0x18, 0x41c00000, 0);
   *(int *)(state + 0xd4) = *(int *)(actor + 0x2c);
   *(int *)(actor + 0x2c) = *(int *)(list + 0x30);
@@ -277,7 +277,7 @@ void func_0002A2C0(int obj)
     void node_set_matrix(int, float *, int);
     void node_commit_matrix(int);
     void node_unlink(int, int);
-    void func_00110480(int, int, int);
+    void node_link(int, int, int);
     void func_000F8FA0(int);
     int *state = *(int **)(obj + 0x110);
     float *state_f = (float *)state;
@@ -348,7 +348,7 @@ void func_0002A2C0(int obj)
     node_set_matrix(*(int *)(obj + 0x2c), world_mat, 0);
     node_commit_matrix(*(int *)(obj + 0x2c));
     node_unlink(**(int **)(*(int *)(obj + 0x2c) + 0x2c), *(int *)(obj + 0x2c));
-    func_00110480(*(int *)(state[0x13] + 0xe0), *(int *)(obj + 0x2c), 8);
+    node_link(*(int *)(state[0x13] + 0xe0), *(int *)(obj + 0x2c), 8);
     func_000F8FA0(obj);
 }
 

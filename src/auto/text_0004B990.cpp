@@ -92,7 +92,7 @@ void func_0007A5C0(int, int);
 void func_00110330(int, int);
 int func_000F91D0(int);
 void node_unlink(int, int);
-void func_00110480(int, int, int);
+void node_link(int, int, int);
 void object_activate(int);
 void func_0012F120(float *);
 void func_000475E0(float *, float *, void *, int, void *);
@@ -518,7 +518,7 @@ void _func_0004BAA0(int o)
                 SF(0x80) = -1.0f;
                 fragment = func_000F91D0(*(int *)(*(int *)(o + 0x20) + 8));
                 node_unlink(*(int *)(o + 0x2c), **(int **)(*(int *)(o + 0x2c) + 0x2c));
-                func_00110480(*(int *)(fragment + 0xe0), *(int *)(o + 0x2c), 8);
+                node_link(*(int *)(fragment + 0xe0), *(int *)(o + 0x2c), 8);
                 object_activate(o);
                 *(unsigned short *)(o + 0x10) = *(unsigned short *)(o + 0x10) & ~0x80 | 0x100;
             }

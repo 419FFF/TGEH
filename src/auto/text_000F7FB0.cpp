@@ -37,7 +37,7 @@ int func_000F7FB0(int param_1)
 {
   struct Obj { int pad[0xb7]; int zero[10]; };
   int object_create(...);
-  int func_00110480(...);
+  int node_link(...);
   extern int D_00324B00, D_00324AF8;
   extern char *D_00324968[], *D_00324964[];
   int iVar1;
@@ -54,7 +54,7 @@ int func_000F7FB0(int param_1)
   *(char *)(D_00324968[D_00324AF8] + 0x28f) = 0;
   *(int *)(D_00324968[D_00324AF8] + 0x30c) = D_00324AF8;
   func_000F7BE0((int)D_00324968[D_00324AF8]);
-  func_00110480(param_1, D_00324968[D_00324AF8], 8);
+  node_link(param_1, D_00324968[D_00324AF8], 8);
   D_00324AF8 = D_00324AF8 + 1;
   return (int)D_00324964[D_00324AF8];
 }

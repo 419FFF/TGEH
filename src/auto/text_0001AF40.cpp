@@ -19,7 +19,7 @@ void func_0001AF40(int param_1)
   int func_0009C1F0(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
-  int func_00110480(...);
+  int node_link(...);
   int anim_play(...);
   extern char D_0000FFFF;
   int uVar1;
@@ -79,7 +79,7 @@ void func_0001AF40(int param_1)
   func_00110330(*(int *)(iVar5 + 0x30), 1);
   node_set_matrix(*(int *)(iVar5 + 0x30), local_50, 0);
   node_commit_matrix(*(int *)(iVar5 + 0x30));
-  func_00110480(uVar1, *(int *)(iVar5 + 0x30), 8);
+  node_link(uVar1, *(int *)(iVar5 + 0x30), 8);
   anim_play(iVar5 + 0x34, 1, 1, &D_0000FFFF, 0x41c00000, 0);
   *(int *)(param_1 + 0x124) = *(int *)(param_1 + 0x2c);
   *(int *)(param_1 + 0x2c) = *(int *)(iVar5 + 0x30);
@@ -374,7 +374,7 @@ void _func_0001B870(int obj)
   int func_000F8810(...);
   int func_000F9610(...);
   int node_unlink(...);
-  int func_00110480(...);
+  int node_link(...);
   unsigned short one = 1;
   int *prop;
   int node;
@@ -414,8 +414,8 @@ void _func_0001B870(int obj)
       func_000F9610(*(int *)(obj + 0x114));
       node_unlink(*(int *)(obj + 0x114), **(int **)(*(int *)(obj + 0x114) + 0x2c));
       *(unsigned short *)(*(int *)(obj + 0x114) + 0xd0) |= one;
-      func_00110480(*(int *)(obj + 0x11c), *(int *)(obj + 0x114), 0);
-      func_00110480(*(int *)(obj + 0x120), *(int *)(obj + 0x114), 0);
+      node_link(*(int *)(obj + 0x11c), *(int *)(obj + 0x114), 0);
+      node_link(*(int *)(obj + 0x120), *(int *)(obj + 0x114), 0);
     }
   } else {
     *(int *)(obj + 0x114) = 0;
@@ -429,8 +429,8 @@ void _func_0001B870(int obj)
       func_000F9610(*(int *)(obj + 0x118));
       node_unlink(*(int *)(obj + 0x118), **(int **)(*(int *)(obj + 0x118) + 0x2c));
       *(unsigned short *)(*(int *)(obj + 0x118) + 0xd0) |= one;
-      func_00110480(*(int *)(obj + 0x11c), *(int *)(obj + 0x118), 0);
-      func_00110480(*(int *)(obj + 0x120), *(int *)(obj + 0x118), 0);
+      node_link(*(int *)(obj + 0x11c), *(int *)(obj + 0x118), 0);
+      node_link(*(int *)(obj + 0x120), *(int *)(obj + 0x118), 0);
     }
   } else {
     *(int *)(obj + 0x118) = 0;

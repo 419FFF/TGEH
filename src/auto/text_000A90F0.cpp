@@ -149,7 +149,7 @@ void func_000A9660(void)
   void func_000F8810(...);
   void node_unlink(...);
   char *func_000F91D0(...);
-  void func_00110480(...);
+  void node_link(...);
   void func_0009C1F0(...);
   char *find_object_by_name(...);
   void func_0010FB70(...);
@@ -194,8 +194,8 @@ void func_000A9660(void)
   D_00313158 = (char *)func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7F74, 0);
   func_000F8810(D_00313158);
   node_unlink(D_00313158, **(int **)(D_00313158 + 0x2c));
-  func_00110480(*(int *)(func_000F91D0(D_001D7F70) + 0xe0), D_00313158, 8);
-  func_00110480(*(int *)(func_000F91D0(D_001D289C) + 0xe0), D_00313158, 8);
+  node_link(*(int *)(func_000F91D0(D_001D7F70) + 0xe0), D_00313158, 8);
+  node_link(*(int *)(func_000F91D0(D_001D289C) + 0xe0), D_00313158, 8);
   func_0009C1F0(D_00313158, -5);
   char *obj = find_object_by_name(D_001D7F58);
   int tex = *(int *)(find_object_by_name(D_001D7F58) + 0x2c);
@@ -300,10 +300,10 @@ void func_000A9660(void)
 #pragma optimize("", on)
 void func_000A9D70(void)
 {
-  int func_00110480(...);
+  int node_link(...);
   extern undefined4 D_00324968;
   extern undefined4 D_00313158;
-  func_00110480(*(undefined4 *)(D_00324968 + 0xe0),D_00313158,0);
+  node_link(*(undefined4 *)(D_00324968 + 0xe0),D_00313158,0);
   return;
 }
 

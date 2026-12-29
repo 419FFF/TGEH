@@ -22,7 +22,7 @@ void plasma_init(void)
   extern int plasma_objs[];
   extern PlasmaSource D_00315190[];
   int func_0011E840(...);
-  int func_00110480(...);
+  int node_link(...);
   int func_00131310(void);
   int desc[0x3d];
   PlasmaVertex *vert;
@@ -40,7 +40,7 @@ void plasma_init(void)
       *(int *)(plasma_objs[plasma] + 0x11c) = 1;
       *(int *)(plasma_objs[plasma] + 0x120) = 1;
       *(int *)(plasma_objs[plasma] + 0x10c) = 3;
-      func_00110480(D_00315190[plasma].obj[11], plasma_objs[plasma], 8);
+      node_link(D_00315190[plasma].obj[11], plasma_objs[plasma], 8);
       vert = *(PlasmaVertex **)(plasma_objs[plasma] + 0x14c);
       for (vi = 0; vi < 12; vi++, vert++) {
         float t;

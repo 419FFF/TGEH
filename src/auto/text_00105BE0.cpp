@@ -23,7 +23,7 @@ void _func_00105BE0(void)
   int model_load_file(...);
   int func_000EBAE0(...);
   int func_00083DE0(...);
-  int func_00110480(...);
+  int node_link(...);
 
   D_00324F90 = 0;
   if (D_00313B54 == 1 || D_00313B54 == 2) {
@@ -41,7 +41,7 @@ void _func_00105BE0(void)
     func_00131990(&D_001D29C7);
     func_000EBAE0();
     D_003250FC = func_00083DE0(&D_001D6C80, c);
-    func_00110480(D_003250FC, s.a[0], 0);
+    node_link(D_003250FC, s.a[0], 0);
   } else {
     D_003250E8 = func_0011BF40(&D_001D56C8, 0);
   }

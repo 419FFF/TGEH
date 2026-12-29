@@ -10,7 +10,7 @@ char *strcpy(char *, const char *);
 
 int _func_000F8F40(...);
 int node_unlink(...);
-int _func_00110480(...);
+int node_link(...);
 int _func_0011DEF0(...);
 int _func_0011D310(...);
 extern int _D_0030809C;
@@ -120,14 +120,14 @@ extern int D_002FA6D8;
 extern int D_0030809C;
 extern int _func_000F8F40(int);
 extern void node_unlink(int, int);
-extern void _func_00110480(int, int, int);
+extern void node_link(int, int, int);
 #pragma optimize("p", on)
 void _func_0007AC20(int param_1, int param_2, int param_3)
 {
   extern int D_002FA6D8, D_0030809C;
   int func_000F8F40(...);
   int node_unlink(...);
-  int func_00110480(...);
+  int node_link(...);
   struct Target { char unk0[0x20]; float alive; char unk24[0x34]; };
   unsigned int i;
 
@@ -139,7 +139,7 @@ void _func_0007AC20(int param_1, int param_2, int param_3)
     if (i == *(unsigned int *)(param_1 + 0x15c)) {
       int obj = func_000F8F40(param_2);
       node_unlink(*(int *)(obj + 0xe0), D_002FA6D8);
-      func_00110480(D_0030809C, D_002FA6D8, 8);
+      node_link(D_0030809C, D_002FA6D8, 8);
     }
   }
 }

@@ -332,7 +332,7 @@ void _func_000169D0(int obj)
   extern float D_002EB034, g_game_time, D_001D2808;
   int _func_0006B5A0(int, char *);
   int node_unlink(int, int);
-  int _func_00110480(int, int, int);
+  int node_link(int, int, int);
   int node_copy_front_matrix(int, void *);
   int _func_00088A50(int, int, int);
   int _func_0012F7A0(void *, void *);
@@ -350,7 +350,7 @@ void _func_000169D0(int obj)
   _func_0006B5A0(obj, &D_001D2B50);
   D_002EB030 = obj;
   node_unlink(*(int *)(obj + 0x2c), **(int **)(*(int *)(obj + 0x2c) + 0x2c));
-  _func_00110480(*(int *)(g_scene + 0xe0), *(int *)(obj + 0x2c), 8);
+  node_link(*(int *)(g_scene + 0xe0), *(int *)(obj + 0x2c), 8);
   node_copy_front_matrix(*(int *)(obj + 0x2c), m1);
   *(unsigned short *)(obj + 0x10) |= 0x80;
   _func_00088A50(*(int *)(obj + 0x2c), 0x3f800000, 1);

@@ -80,7 +80,7 @@ void func_000E60A0(undefined4 param_1, int param_2)
   int func_0005CCC0(...);
   int node_unlink(...);
   extern undefined4 D_00313B60;
-  int func_00110480(...);
+  int node_link(...);
   int iVar1;
   undefined4 local_14;
   undefined4 local_10[4];
@@ -99,6 +99,6 @@ void func_000E60A0(undefined4 param_1, int param_2)
   *(undefined4 *)(param_2 + 0xe30) = 0xc591a000;
   *(undefined4 *)(param_2 + 0xe38) = 0xc1db3333;
   node_unlink(D_00313B60,**(undefined4 **)(D_00313B60 + 0x2c));
-  func_00110480(**(undefined4 **)(*(int *)(g_player + 0x2c) + 0x2c),D_00313B60,8);
+  node_link(**(undefined4 **)(*(int *)(g_player + 0x2c) + 0x2c),D_00313B60,8);
 }
 

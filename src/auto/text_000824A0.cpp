@@ -22,7 +22,7 @@ void func_000824A0(void)
 void func_000824C0(int p)
 {
   int node_copy_front_matrix(...), node_unlink(...), node_set_matrix(...), node_commit_matrix(...);
-  int func_000F8F40(...), func_00110480(...), func_0011E3A0(...), func_0011DED0(...);
+  int func_000F8F40(...), node_link(...), func_0011E3A0(...), func_0011DED0(...);
   extern char D_002FBB04;
   extern int D_002FBB08, D_002FBB0C;
   __declspec(align(16)) char local[64];
@@ -33,7 +33,7 @@ void func_000824C0(int p)
     node_set_matrix(D_002FBB08, local, 0);
     node_commit_matrix(D_002FBB08);
     int r = func_000F8F40(*(int *)(p + 0x2c));
-    func_00110480(*(int *)(r + 0xe0), D_002FBB08, 8);
+    node_link(*(int *)(r + 0xe0), D_002FBB08, 8);
     func_0011E3A0(D_002FBB0C, p);
     func_0011DED0(D_002FBB0C);
     D_002FBB04 = 1;

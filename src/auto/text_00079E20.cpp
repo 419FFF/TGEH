@@ -171,7 +171,7 @@ void __cdecl _func_0007A350(void)
     int func_0011DD60(...);
     int func_0011E830(...);
     int func_0011DEF0(...);
-    int func_00110480(...);
+    int node_link(...);
     union { double align; int s[0x3d]; } u;
     int *s = u.s;
     unsigned int off = 0;
@@ -203,7 +203,7 @@ void __cdecl _func_0007A350(void)
         func_0011E830(*(int *)(D_002FA688 + off), *(int *)(D_002FA68C + off));
         func_0011DEF0(*(int *)(D_002FA68C + off));
         *(int *)(D_002FA690 + off) = z;
-        func_00110480(D_0030809C, *(int *)(D_002FA688 + off), 8);
+        node_link(D_0030809C, *(int *)(D_002FA688 + off), 8);
         off += 0x10;
     } while (off < 0x40);
 }
@@ -236,7 +236,7 @@ int *_func_0007A4D0(int param_1, int param_2)
     void node_set_matrix(...);
     void node_commit_matrix(...);
     int func_000F8F40(...);
-    void func_00110480(...);
+    void node_link(...);
     void func_0011E3A0(...);
     void func_0011DED0(...);
     __declspec(align(16)) char local[64];
@@ -257,7 +257,7 @@ int *_func_0007A4D0(int param_1, int param_2)
             node_set_matrix(*p, local, 0);
             node_commit_matrix(*p);
             iVar = func_000F8F40(*(int *)(param_1 + 0x2c));
-            func_00110480(*(int *)(iVar + 0xe0), *p, 8);
+            node_link(*(int *)(iVar + 0xe0), *p, 8);
             func_0011E3A0(*(int *)((char *)D_002FA68C + off), param_1);
             func_0011DED0(*(int *)((char *)D_002FA68C + off));
             *(int *)((char *)D_002FA694 + off) = param_2;
@@ -272,7 +272,7 @@ int *_func_0007A4D0(int param_1, int param_2)
 
 int _func_000F8F40(...);
 int node_unlink(...);
-int _func_00110480(...);
+int node_link(...);
 int _func_0011DEF0(...);
 int _func_0011D310(...);
 extern int _D_0030809C;
@@ -283,7 +283,7 @@ void _func_0007A5C0(int p1, int p2)
         if (_D_002FA688[i].d == p2) {
             int r = _func_000F8F40(p1);
             node_unlink(*(int *)(r + 0xe0), _D_002FA688[i].a);
-            _func_00110480(_D_0030809C, _D_002FA688[i].a, 8);
+            node_link(_D_0030809C, _D_002FA688[i].a, 8);
             _func_0011DEF0(_D_002FA688[i].b);
             unsigned char *e = _D_002FA688[i].b;
             unsigned int j;

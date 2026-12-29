@@ -102,7 +102,7 @@ void func_00082B80(void)
     int func_0011DD60(...);
     int func_0011E830(...);
     int func_0011DEF0(...);
-    int func_00110480(...);
+    int node_link(...);
     __declspec(align(8)) int s[0x3d];
     memset(s, 0, sizeof(s));
     s[0x24] = 2;
@@ -125,7 +125,7 @@ void func_00082B80(void)
     func_0011E830(D_002FBB18, D_002FBB1C);
     func_0011DEF0(D_002FBB1C);
     D_002FBB20 = 0;
-    func_00110480(D_0030809C, D_002FBB18, 8);
+    node_link(D_0030809C, D_002FBB18, 8);
     D_002FBB14 = 0;
 }
 

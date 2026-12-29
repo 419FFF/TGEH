@@ -266,7 +266,7 @@ void __cdecl _func_0008A000(void)
     int func_0011DD60(...);
     int func_0011E830(...);
     int func_0011DEF0(...);
-    int func_00110480(...);
+    int node_link(...);
     union { double align; int s[0x3d]; } u;
     int *s = u.s;
     unsigned int off = 0;
@@ -298,7 +298,7 @@ void __cdecl _func_0008A000(void)
         func_0011E830(*(int *)(D_002FDF70 + off), *(int *)(D_002FDF74 + off));
         func_0011DEF0(*(int *)(D_002FDF74 + off));
         *(int *)(D_002FDF78 + off) = z;
-        func_00110480(D_0030809C, *(int *)(D_002FDF70 + off), 8);
+        node_link(D_0030809C, *(int *)(D_002FDF70 + off), 8);
         off += 0x10;
     } while (off < 0xa0);
 }

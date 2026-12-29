@@ -422,7 +422,7 @@ int func_0002F450(int entity, char *state)
 
 void func_0002F950(int p1)
 {
-  int func_0011E840(...); int func_0011DD60(...); int func_0011E830(...); int func_00110480(...);
+  int func_0011E840(...); int func_0011DD60(...); int func_0011E830(...); int node_link(...);
   union { double d; int a[61]; } u;
   int x = *(int*)(p1 + 0x110);
   int i, r;
@@ -441,7 +441,7 @@ void func_0002F950(int p1)
   *(int*)(x + 0x20c) = r;
   *(int*)(x + 0x208) = func_0011DD60("PlayerBreathSmoke", 0x18, r, *(int*)(r + 0x14c));
   func_0011E830(*(int*)(x + 0x20c), *(int*)(x + 0x208));
-  func_00110480(*(int*)(p1 + 0x2c), *(int*)(x + 0x20c), 8);
+  node_link(*(int*)(p1 + 0x2c), *(int*)(x + 0x20c), 8);
 }
 
 extern char D_002EDDE8[];

@@ -15,7 +15,7 @@
     void func_001100A0(SwingNode *, SwingMtx **);
     void vec3_world_to_local(SwingVec *, SwingVec *, SwingMtx *);
     void sound_play(int, int);
-    void func_00110480(int, SwingNode *, int);
+    void node_link(int, SwingNode *, int);
     void node_copy_front_matrix(SwingNode *, SwingMtx *);
     void node_set_matrix(SwingNode *, SwingMtx *, int);
     void node_commit_matrix(SwingNode *);
@@ -149,7 +149,7 @@
             self->sink = -self->sinkDepth;
             if (self->otherNode) {
                 if (!self->otherNode->unk2C)
-                    func_00110480(*object->node->unk2C, self->otherNode, 8);
+                    node_link(*object->node->unk2C, self->otherNode, 8);
                 node_copy_front_matrix(object->node, &hitMtx);
                 node_set_matrix(self->otherNode, &hitMtx, 0);
                 node_commit_matrix(self->otherNode);

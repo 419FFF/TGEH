@@ -384,7 +384,7 @@ unsigned char func_000FB0E0(undefined4 param_1, int *param_2)
   int node_unlink(...);
   int func_00115410(...);
   int func_00115100(...);
-  int func_00110480(...);
+  int node_link(...);
   int func_00115AB0(...);
   int func_0010FBA0(...);
   int heap_realloc(...);
@@ -405,7 +405,7 @@ unsigned char func_000FB0E0(undefined4 param_1, int *param_2)
     func_00115410(*(undefined4 *)(iVar3 + 0x98),0);
   }
   uVar4 = func_00115100(*(undefined4 *)(iVar3 + 0x98),*(undefined4 *)param_2[5]);
-  func_00110480(*(undefined4 *)(iVar3 + 0x2c),*(undefined4 *)(iVar1 + 0x2c),8);
+  node_link(*(undefined4 *)(iVar3 + 0x2c),*(undefined4 *)(iVar1 + 0x2c),8);
   uVar4 = func_00115AB0(*(undefined4 *)(iVar3 + 0x98),uVar4);
   func_0010FBA0(*(undefined4 *)(iVar1 + 0x2c),uVar4);
   iVar5 = heap_realloc(*(undefined4 *)(iVar1 + 0x58),(uint)*(byte *)(iVar1 + 0x56) * 4 + 4,1,1);

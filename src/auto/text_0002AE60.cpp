@@ -149,7 +149,7 @@ float angle_from_xz(float, float);
 void func_001100A0(SwingNode *, SwingMtx **);
 void vec3_world_to_local(SwingVec *, SwingVec *, SwingMtx *);
 void sound_play(int, int);
-void func_00110480(int, SwingNode *, int);
+void node_link(int, SwingNode *, int);
 void node_copy_front_matrix(SwingNode *, SwingMtx *);
 void node_set_matrix(SwingNode *, SwingMtx *, int);
 void node_commit_matrix(SwingNode *);
@@ -290,7 +290,7 @@ void func_0002AE60(SwingObject *object)
             if (self->otherNode) {
                 SwingMtx hitMtx;
                 if (!self->otherNode->unk2C)
-                    func_00110480(*object->node->unk2C, self->otherNode, 8);
+                    node_link(*object->node->unk2C, self->otherNode, 8);
                 node_copy_front_matrix(object->node, &hitMtx);
                 node_set_matrix(self->otherNode, &hitMtx, 0);
                 node_commit_matrix(self->otherNode);

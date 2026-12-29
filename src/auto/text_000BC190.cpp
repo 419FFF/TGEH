@@ -112,7 +112,7 @@ void func_00136450();
 int func_000F91D0(int);
 int func_000F86E0(int);
 void node_unlink(int, int*);
-void func_00110480(int*, int, int);
+void node_link(int*, int, int);
 void func_00124AD0();
 void func_00110760(int);
 int func_0008F610(int);

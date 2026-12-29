@@ -19,7 +19,7 @@
   void func_00130590(float *);
   void node_unlink(int, int);
   int func_000F8F40(int);
-  void func_00110480(int, int, int);
+  void node_link(int, int, int);
   void node_set_matrix(int, float *, int);
   void node_commit_matrix(int);
   void func_00110330(int, int);
@@ -120,10 +120,10 @@
           *(int *)(DATA + 0x54) = count;
           node_unlink(*(int *)(shot + 0x2c), D_0030809C);
 #if W(3)
-          func_00110480(*(int *)(func_000F8F40(MODEL) + 0xe0), *(int *)(shot + 0x2c), 8);
+          node_link(*(int *)(func_000F8F40(MODEL) + 0xe0), *(int *)(shot + 0x2c), 8);
 #else
           int object = func_000F8F40(MODEL);
-          func_00110480(*(int *)(object + 0xe0), *(int *)(shot + 0x2c), 8);
+          node_link(*(int *)(object + 0xe0), *(int *)(shot + 0x2c), 8);
 #endif
           node_copy_front_matrix(MODEL, unused);
           node_set_matrix(*(int *)(shot + 0x2c), matrix, 0);

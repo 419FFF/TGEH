@@ -203,7 +203,7 @@ void func_00025C00(int param_1)
     int func_0007A5C0(...);
     int func_000F91D0(...);
     int node_unlink(...);
-    int func_00110480(...);
+    int node_link(...);
     int object_activate(...);
     int func_0012F120(...);
     int func_000475E0(...);
@@ -409,7 +409,7 @@ void func_00025C00(int param_1)
                 s->timer = -1.0f;
                 int q = func_000F91D0(*(int *)(obj->unk20 + 8));
                 node_unlink(obj->frame, **(int **)(obj->frame + 0x2c));
-                func_00110480(*(int *)(q + 0xe0), obj->frame, 8);
+                node_link(*(int *)(q + 0xe0), obj->frame, 8);
                 object_activate(obj);
                 obj->flags = (obj->flags & 0xff7f) | 0x100;
             }

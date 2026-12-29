@@ -135,7 +135,7 @@ void node_commit_matrix(Node_000EBB10 *);
 void _func_0011AF30(Node_000EBB10 *, int);
 void _func_0011AF40(Node_000EBB10 *, int);
 void _func_0011AF50(Node_000EBB10 *, int);
-void _func_00110480(Node_000EBB10 *, Node_000EBB10 *, int);
+void node_link(Node_000EBB10 *, Node_000EBB10 *, int);
 void _func_0010FBA0(Node_000EBB10 *, int);
 void _func_0010FB70(Node_000EBB10 *, Node_000EBB10 *, int);
 int _func_00127A10(int, unsigned char *);
@@ -453,11 +453,11 @@ void __cdecl model_load_file(char *name, Loaded_000EBB10 *out)
         NodeDesc_000EBB10 *desc = &scene->nodes[i];
         if (desc->idx == -1) {
             if (out->root)
-                _func_00110480(out->root, desc->node, 0);
+                node_link(out->root, desc->node, 0);
             else
                 out->root = desc->node;
         } else {
-            _func_00110480(scene->nodes[desc->idx].node, desc->node, 0);
+            node_link(scene->nodes[desc->idx].node, desc->node, 0);
         }
         if (out->set) {
             if (desc->anim) {
@@ -500,7 +500,7 @@ void __cdecl model_load_file(char *name, Loaded_000EBB10 *out)
         _func_0010FB70(link->node, b, 2);
         node_set_matrix(link->node, link->matrix, 0);
         node_commit_matrix(link->node);
-        _func_00110480(a, link->node, 0);
+        node_link(a, link->node, 0);
         if (!(a->flags & 8))
             a->flags |= 8;
         if (!(b->flags & 8))

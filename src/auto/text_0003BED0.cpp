@@ -26,7 +26,7 @@ void func_0003BED0(int owner, int state)
   int MatrixStore(...);
   int func_0012E750(...);
   int node_unlink(...);
-  int func_00110480(...);
+  int node_link(...);
   extern float float_1_0, D_001D2BB4, frame_time, float_30_0, D_001D4270;
   extern int D_00307DF8;
   float func_0012EA60(...);
@@ -62,7 +62,7 @@ void func_0003BED0(int owner, int state)
     MatrixStore(obj + 0x10, state + 0x330);
     func_0012E750(obj + 0x5c);
     node_unlink(**(int **)(state + 0x324), **(int **)(**(int **)(state + 0x324) + 0x2c));
-    func_00110480(*(int *)(state + 0x37c), **(int **)(state + 0x324), 0);
+    node_link(*(int *)(state + 0x37c), **(int **)(state + 0x324), 0);
     return;
   }
 
@@ -104,7 +104,7 @@ void func_0003BED0(int owner, int state)
     func_0012E5F0((char *)&mtx + 0x30, &dir, state + 0x370);
     node_set_matrix(**(int **)(state + 0x324), &mtx, 0);
     node_unlink(**(int **)(state + 0x324), **(int **)(**(int **)(state + 0x324) + 0x2c));
-    func_00110480(**(int **)(*(int *)(D_00307DF8 + 0x2c) + 0x2c), **(int **)(state + 0x324), 0);
+    node_link(**(int **)(*(int *)(D_00307DF8 + 0x2c) + 0x2c), **(int **)(state + 0x324), 0);
     V3BD10 *src = **(V3BD10 ***)(state + 0x324);
     pos.v = *src;
     pos.v.y -= float_30_0;
