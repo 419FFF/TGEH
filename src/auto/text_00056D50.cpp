@@ -226,7 +226,7 @@ void func_00057430(int param_1)
 void init_frenzy_enemy(int param_1)
 {
   extern undefined str_animation_frames_death, str_animation_frames_hit, str_animation_frames_alert, str_animation_frames_warning, str_attack_item, str_attack_length;
-  extern undefined D_001D519C, D_001D518C, D_001D29C7, D_001D2940;
+  extern undefined str_attack_frenzy, D_001D518C, D_001D29C7, D_001D2940;
   int func_00116A90(...);
   int func_0009C7A0(...);
   int set_actor_model_path(...);
@@ -248,7 +248,7 @@ void init_frenzy_enemy(int param_1)
   p[7] = func_0009C7A0(param_1, &str_attack_item, 1);
   p[8] = func_0009C7A0(param_1, &str_attack_length, 1);
   set_actor_model_path(param_1);
-  p[6] = actor_build_anim_set(param_1, &D_001D519C);
+  p[6] = actor_build_anim_set(param_1, &str_attack_frenzy);
   p[5] = actor_build_anim_set(param_1, &D_001D518C);
   set_asset_path(&D_001D29C7);
   q = (int *)object_find_named_target(param_1, &D_001D2940);
