@@ -368,7 +368,7 @@ __declspec(noinline) static MeshBuffers *mesh_buffers_alloc(MeshData *mesh)
 int mesh_buffers_create(int *arg)
 {
   extern char g_texture_lock;
-  extern int D_00331D64;
+  extern int g_mesh_buffer_count;
   char func_0013E270(unsigned int *);
   void func_0013D0F0(VertexStream *, unsigned int);
   void func_0013D7B0(MeshBuffers *, MeshData *);
@@ -410,7 +410,7 @@ int mesh_buffers_create(int *arg)
   }
   func_00136440();
   RtlLeaveCriticalSection(&g_texture_lock);
-  ++D_00331D64;
+  ++g_mesh_buffer_count;
   return (int)buffers;
 }
 
@@ -463,7 +463,7 @@ void func_00132C60(MeshBuffers *buffers)
   extern char g_texture_lock[];
   extern int D_00332248[16];
   extern int D_00332200[16];
-  extern int D_00331D64;
+  extern int g_mesh_buffer_count;
   void __stdcall func_0014CD60(unsigned int, int, int);
   void __stdcall func_0014E090(void *);
   void heap_free(void *);
@@ -491,7 +491,7 @@ void func_00132C60(MeshBuffers *buffers)
     func_0014E090(&buffers->streams[i]);
   }
   heap_free(buffers);
-  if (--D_00331D64 == 0) {
+  if (--g_mesh_buffer_count == 0) {
     func_0013E310();
   }
 }
