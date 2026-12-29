@@ -203,10 +203,11 @@ char camera_apply_orbit_input()
     return 1;
 }
 
+// Try the orbit move, backing off 30 units from a hit along the target-to-camera line.
 char camera_try_orbit_move()
 {
-    struct { V3 v; int unused; } probe;
-    V3* p = &probe.v;
+    struct { V3 position; int padding; } probe;
+    V3* candidate = &probe.position;
     vec4_zero(&g_cameraMoveDelta);
     if (!camera_check_target_path())
         return 0;
@@ -214,15 +215,15 @@ char camera_try_orbit_move()
         return 0;
     if (vec3_length_sq(&g_cameraCorrection) == float_0_0 && vec3_length_sq(&g_cameraMoveDelta) == float_0_0)
         return 1;
-    vec3_add(p, &g_cameraPosition, &g_cameraMoveDelta);
-    if (camera_trace_segment(&g_cameraPosition, p, 0)) {
-        if (camera_trace_segment(&g_cameraTargetPosition, p, p)) {
-            vec3_sub_in_place(p, &g_cameraTargetPosition);
-            float l = vec3_length(p);
-            vec3_scale_in_place(p, (l - float_30_0) / l);
-            vec3_add(p, &g_cameraTargetPosition, p);
-            if (!camera_trace_segment(&g_cameraPosition, p, 0))
-                g_cameraPosition = probe.v;
+    vec3_add(candidate, &g_cameraPosition, &g_cameraMoveDelta);
+    if (camera_trace_segment(&g_cameraPosition, candidate, 0)) {
+        if (camera_trace_segment(&g_cameraTargetPosition, candidate, candidate)) {
+            vec3_sub_in_place(candidate, &g_cameraTargetPosition);
+            float hitDistance = vec3_length(candidate);
+            vec3_scale_in_place(candidate, (hitDistance - float_30_0) / hitDistance);
+            vec3_add(candidate, &g_cameraTargetPosition, candidate);
+            if (!camera_trace_segment(&g_cameraPosition, candidate, 0))
+                g_cameraPosition = probe.position;
         }
         g_cameraMoveScale = g_cameraMoveScale - float_0_1;
         if (g_cameraMoveScale < float_0_0) {
@@ -231,7 +232,7 @@ char camera_try_orbit_move()
             return 1;
         }
     } else {
-        g_cameraPosition = probe.v;
+        g_cameraPosition = probe.position;
     }
     vec4_zero(&g_cameraMoveDelta);
     return 1;
