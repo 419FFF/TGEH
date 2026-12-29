@@ -19,7 +19,7 @@ extern V3 D_002EEE58, D_002EEE94, g_cameraPosition;
 extern float D_002EEECC, D_002EEEDC, float_0_0, D_001D2E24, float_0_1;
 void vec4_zero(V3*);
 char camera_check_target_path();
-char func_0005E1C0();
+char camera_apply_orbit_input();
 double vec3_length_sq(void*);
 void vec3_add(V3*, V3*, V3*);
 char func_00060C20(V3*, V3*, V3*);
@@ -115,7 +115,7 @@ char func_0005DE30(void)
    camera is far from its target or the stick is moving, and turns the camera (with a
    lateral push when past the threshold) and pulls it back along its direction.
    Always returns 1. */
-char func_0005E1C0()
+char camera_apply_orbit_input()
 {
     int func_0012E6D0(...);
     extern float D_002EEF08[3];
@@ -210,7 +210,7 @@ char camera_try_orbit_move()
     vec4_zero(&D_002EEE58);
     if (!camera_check_target_path())
         return 0;
-    if (!func_0005E1C0())
+    if (!camera_apply_orbit_input())
         return 0;
     if (vec3_length_sq(&D_002EEECC) == float_0_0 && vec3_length_sq(&D_002EEE58) == float_0_0)
         return 1;
