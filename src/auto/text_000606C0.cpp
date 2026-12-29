@@ -33,7 +33,7 @@ void func_000606C0(float *out)
     out[1] = y + D_001D5420;
     ((int *)out)[2] = ((int *)m)[14];
 }
-unsigned char func_00060700(void)
+unsigned char camera_check_target_path(void)
 {
     __declspec(align(16)) float m[16];
     float v[4];
