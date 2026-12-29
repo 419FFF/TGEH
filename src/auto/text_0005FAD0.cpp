@@ -265,7 +265,7 @@ float span_visible_fraction(float *p1, float *p2, float *p3, int axis)
 /*
  * Tests the segment from `from` to `to` against the surfaces beside it: two probes, one out to the side at
  * the end of the segment and one 75 units up from its start, measure how much of each is visible (the
- * visible part pushes D_002EEE58 away and sets flag_a / flag_b). Returns 0 when neither probe sees anything,
+ * visible part pushes g_cameraMoveDelta away and sets flag_a / flag_b). Returns 0 when neither probe sees anything,
  * otherwise 1. Does nothing (returns 1) unless one of the two enable flags is set.
  */
 char func_000604D0(float *from, float *to)
@@ -274,7 +274,7 @@ char func_000604D0(float *from, float *to)
     extern unsigned char D_002EEF70;
     extern char D_002EEF28, D_002EEF29;
     extern float float_0_0, D_001D4C9C;
-    extern char D_002EEE58;
+    extern char g_cameraMoveDelta;
     void vec3_sub(float *, float *, float *);
     void func_0012EDC0(float *, float *);
     float func_0012EA60(float *);
@@ -296,7 +296,7 @@ char func_000604D0(float *from, float *to)
         if (D_002EEF70) D_002EEF28 = 1;
         if (frac_side != float_0_0 && frac_side != D_001D4C9C) {
             vec3_scale_in_place(dir, frac_side);
-            vec3_add_to(&D_002EEE58, dir);
+            vec3_add_to(&g_cameraMoveDelta, dir);
         }
         dir[0] = 0; dir[1] = 0; dir[2] = 0;
         vec3_add(axis, from, dir);
@@ -305,7 +305,7 @@ char func_000604D0(float *from, float *to)
         frac_up = span_visible_fraction(to, axis, probe, 1);
         if (frac_up != float_0_0 && frac_up != D_001D4C9C) {
             vec3_scale_in_place(dir, -frac_up);
-            vec3_add_to(&D_002EEE58, dir);
+            vec3_add_to(&g_cameraMoveDelta, dir);
             D_002EEF29 = 1;
         }
         if (frac_side == D_001D4C9C && frac_up == D_001D4C9C)

@@ -562138,6 +562138,7 @@
   "D_002EB5C0": "g_model_list",
   "D_002EB5CC": "g_model_cache",
   "D_002ED3EC": "model_cache_head",
+  "D_002EEE58": "g_cameraMoveDelta",
   "D_002EEE70": "g_cameraLookAt",
   "D_002EEEB8": "g_cameraLedgeBlend",
   "D_002EEF08": "g_cameraPosition",

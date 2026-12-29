@@ -15,7 +15,7 @@ struct CameraScratch5E650 {
     int unused3;
 };
 __declspec(align(16)) struct M5DE { int f[16]; };
-extern V3 D_002EEE58, D_002EEE94, g_cameraPosition;
+extern V3 g_cameraMoveDelta, D_002EEE94, g_cameraPosition;
 extern float D_002EEECC, D_002EEEDC, float_0_0, D_001D2E24, float_0_1;
 void vec4_zero(V3*);
 char camera_check_target_path();
@@ -187,18 +187,18 @@ char camera_apply_orbit_input()
         func_0012FE20(mat, 0.0f, stick_x * -0.05f, 0.0f);
         func_0012F5B0(rot, dir, mat);
         vec3_sub_in_place(rot, dir);
-        func_0012E590(&D_002EEE58, rot);
+        func_0012E590(&g_cameraMoveDelta, rot);
     }
     if (Cmp::differs(stick_y, 0.0f)) {
         func_0005DBE0(dir);
-        vec3_sub_in_place(&D_002EEE58, dir);
+        vec3_sub_in_place(&g_cameraMoveDelta, dir);
         D_002EEEE0 = D_002EEEE0 - stick_y * 0.05f;
         if (D_002EEEE0 < 0.0f)
             D_002EEEE0 = 0;
         else if (D_002EEEE0 > D_001D29F4)
             D_002EEEE0 = 2.0f;
         func_0005DBE0(dir);
-        func_0012E590(&D_002EEE58, dir);
+        func_0012E590(&g_cameraMoveDelta, dir);
     }
     return 1;
 }
@@ -207,14 +207,14 @@ char camera_try_orbit_move()
 {
     struct { V3 v; int unused; } probe;
     V3* p = &probe.v;
-    vec4_zero(&D_002EEE58);
+    vec4_zero(&g_cameraMoveDelta);
     if (!camera_check_target_path())
         return 0;
     if (!camera_apply_orbit_input())
         return 0;
-    if (vec3_length_sq(&D_002EEECC) == float_0_0 && vec3_length_sq(&D_002EEE58) == float_0_0)
+    if (vec3_length_sq(&D_002EEECC) == float_0_0 && vec3_length_sq(&g_cameraMoveDelta) == float_0_0)
         return 1;
-    vec3_add(p, &g_cameraPosition, &D_002EEE58);
+    vec3_add(p, &g_cameraPosition, &g_cameraMoveDelta);
     if (camera_trace_segment(&g_cameraPosition, p, 0)) {
         if (camera_trace_segment(&D_002EEE94, p, p)) {
             vec3_sub_in_place(p, &D_002EEE94);
@@ -227,13 +227,13 @@ char camera_try_orbit_move()
         D_002EEEDC = D_002EEEDC - float_0_1;
         if (D_002EEEDC < float_0_0) {
             D_002EEEDC = 0.0f;
-            vec4_zero(&D_002EEE58);
+            vec4_zero(&g_cameraMoveDelta);
             return 1;
         }
     } else {
         g_cameraPosition = probe.v;
     }
-    vec4_zero(&D_002EEE58);
+    vec4_zero(&g_cameraMoveDelta);
     return 1;
 }
 
@@ -290,7 +290,7 @@ void func_0005E650()
     D_002EEF18 = g_cameraPosition;
     D_002EEF24 = D_002EEF14;
     vec3_scale_in_place(correction, 0.7f);
-    func_0012E750(&D_002EEE58);
+    func_0012E750(&g_cameraMoveDelta);
 
     if (*player_state == 0x13) {
         func_001100A0(*(int*)(g_player + 0x2c), &work.transform);
@@ -302,7 +302,7 @@ void func_0005E650()
         if (!func_00060B60(&g_cameraPosition, &work.probe, 0)) {
             vec3_sub_in_place(&work.probe, &g_cameraPosition);
             vec3_scale_in_place(&work.probe, 0.04f);
-            vec3_add_to(&D_002EEE58, &work.probe);
+            vec3_add_to(&g_cameraMoveDelta, &work.probe);
         }
     }
     if (*player_state == 0x47) {
@@ -326,18 +326,18 @@ void func_0005E650()
         }
         D_002EEF29 = 0;
     } else {
-        vec3_add_to(&D_002EEE58, &D_002EEE94);
-        vec3_sub_in_place(&D_002EEE58, &D_002EEEBC);
+        vec3_add_to(&g_cameraMoveDelta, &D_002EEE94);
+        vec3_sub_in_place(&g_cameraMoveDelta, &D_002EEEBC);
         func_0012E750(correction);
     }
 
-    if ((float)vec3_length_sq(&D_002EEE58) > 0.0f) {
-        Vec3Normalize(&work.temp, &D_002EEE58);
+    if ((float)vec3_length_sq(&g_cameraMoveDelta) > 0.0f) {
+        Vec3Normalize(&work.temp, &g_cameraMoveDelta);
         vec3_scale_in_place(&work.temp, func_0012E8C0(&work.temp, correction));
         vec3_sub_in_place(correction, &work.temp);
     }
     vec3_add_to(&g_cameraPosition, correction);
-    vec3_add_to(&g_cameraPosition, &D_002EEE58);
+    vec3_add_to(&g_cameraPosition, &g_cameraMoveDelta);
 
     unsigned int pass = 0;
     bool changed = true;
