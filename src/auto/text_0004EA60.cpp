@@ -1,6 +1,7 @@
 /* 17 functions from 0x0004EA60 to 0x0004F9A9, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include "animated_object_lines.h"
 
 int _func_00045BC0(...);
 int _func_00116A90(...);
@@ -18,6 +19,7 @@ int angle_from_xz(...);
 extern int _D_00307D10;
 extern float _D_001D505C;
 extern float _D_001D290C;
+// Draw a gray line from each mode-2 object's transformed origin to its endpoint.
 void draw_animated_object_lines(void)
 {
   extern int g_animated_object_capacity;
@@ -29,58 +31,56 @@ void draw_animated_object_lines(void)
   int func_001383B0(...);
   int func_00133F30(...);
   int func_00136AE0(...);
-  struct Col { int r, g, b, a; void set(int x) { r = x; g = x; b = x; a = x; } }; struct Vert { int pos[4]; int normal[4]; Col color; int rest[12]; };
-  struct Line { Vert v[2]; };
-  __declspec(align(16)) int A[24];
-  Line B[50];
-  int local_8;
-  int local_c;
+  __declspec(align(16)) int matrixOrRenderState[24];
+  AnimatedObjectLine lines[MaxAnimatedObjectLines];
+  int frontMatrix;
+  int lineCount;
   int i;
-  int iVar1;
-  int *piVar2;
-  int *obj;
-  int *p;
+  int node;
+  AnimatedLineState *state;
+  AnimatedLineObject *object;
+  int *endpoint;
 
-  local_c = 0;
+  lineCount = 0;
   if (g_animated_object_capacity != 0) {
     for (i = 0; i != g_animated_object_capacity; i++) {
-      obj = (int *)g_animated_objects[i];
-      if (obj != 0) {
-        piVar2 = *(int **)((char *)obj + 0x110);
-        if (*piVar2 == 2) {
-          iVar1 = *(int *)((char *)obj + 0x2c);
-          if (func_00089430() != 0 || (*(unsigned char *)(iVar1 + 0x124) & 1) == 0) {
-            B[local_c].v[0].color.set(0x3f000000);
-            B[local_c].v[1].color.set(0x3f000000);
-            func_001100A0(*(int *)(g_animated_objects[i] + 0x2c), &local_8);
-            matrix_multiply(A, piVar2 + 0xac, local_8);
-            B[local_c].v[0].pos[0] = A[12];
-            B[local_c].v[0].pos[1] = A[13];
-            B[local_c].v[0].pos[2] = A[14];
-            p = (int *)(g_animated_objects[i] + 0xe8);
-            B[local_c].v[1].pos[0] = p[0];
-            B[local_c].v[1].pos[1] = p[1];
-            B[local_c].v[1].pos[2] = p[2];
-            func_0012F7A0(B[local_c].v[1].pos, local_8);
-            local_c = local_c + 1;
+      object = (AnimatedLineObject *)g_animated_objects[i];
+      if (object != 0) {
+        state = object->state;
+        if (state->mode == 2) {
+          node = object->node;
+          if (func_00089430() != 0 || (*(unsigned char *)(node + 0x124) & 1) == 0) {
+            lines[lineCount].v[0].color.set(HalfIntensityBits);
+            lines[lineCount].v[1].color.set(HalfIntensityBits);
+            func_001100A0(((AnimatedLineObject *)g_animated_objects[i])->node, &frontMatrix);
+            matrix_multiply(matrixOrRenderState, state->transform, frontMatrix);
+            lines[lineCount].v[0].position[0] = matrixOrRenderState[12];
+            lines[lineCount].v[0].position[1] = matrixOrRenderState[13];
+            lines[lineCount].v[0].position[2] = matrixOrRenderState[14];
+            endpoint = ((AnimatedLineObject *)g_animated_objects[i])->endpoint;
+            lines[lineCount].v[1].position[0] = endpoint[0];
+            lines[lineCount].v[1].position[1] = endpoint[1];
+            lines[lineCount].v[1].position[2] = endpoint[2];
+            func_0012F7A0(lines[lineCount].v[1].position, frontMatrix);
+            lineCount = lineCount + 1;
           }
         }
       }
     }
-    if (local_c != 0) {
+    if (lineCount != 0) {
       func_001383B0();
-      A[0] = 0;
-      A[1] = 0;
-      A[2] = 0;
-      A[6] = 0;
-      A[11] = 0;
-      A[12] = 0;
-      A[18] = 0;
-      A[10] = 1;
-      A[17] = 1;
-      A[19] = 2;
-      func_00133F30(A);
-      func_00136AE0(1, local_c * 2, B);
+      matrixOrRenderState[0] = 0;
+      matrixOrRenderState[1] = 0;
+      matrixOrRenderState[2] = 0;
+      matrixOrRenderState[6] = 0;
+      matrixOrRenderState[11] = 0;
+      matrixOrRenderState[12] = 0;
+      matrixOrRenderState[18] = 0;
+      matrixOrRenderState[10] = 1;
+      matrixOrRenderState[17] = 1;
+      matrixOrRenderState[19] = 2;
+      func_00133F30(matrixOrRenderState);
+      func_00136AE0(LineListPrimitive, lineCount * 2, lines);
     }
   }
 }
