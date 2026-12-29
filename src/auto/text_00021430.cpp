@@ -152,7 +152,7 @@ void func_000218D0(int param_1)
 void func_00021900(int obj)
 {
  extern char D_001D2940, D_001D3314, D_001D2A30, D_001D2AA4, D_001D3304, D_001D32F4, D_001D32E4, D_001D32D8, D_001D32CC, D_0000FFFF; extern int D_00307D10;
- int *func_00116A90(...); int node_copy_front_matrix(...); float angle_from_xz(float, float); int func_0012F7A0(...); int *func_0009CD40(...); int *func_0009C7A0(...);
+ int *func_00116A90(...); int node_copy_front_matrix(...); float angle_from_xz(float, float); int func_0012F7A0(...); int *object_find_named_target(...); int *func_0009C7A0(...);
  int func_00048720(...); int func_00048820(...); int func_00045CC0(...); float func_0012EA60(...); int func_000A22B0(int, int, int, int, float, int); int func_001313C0(...); int func_00110300(...);
  struct Vec { float x, y, z;
   __forceinline void set(float a, float b, float c) { x = a; y = b; z = c; }
@@ -170,7 +170,7 @@ void func_00021900(int obj)
  pos.y = 0.0f;
  func_0012F7A0(&pos, m);
  ((Vec *)(state + 9))->copy(pos);
- found = func_0009CD40(obj, &D_001D2940);
+ found = object_find_named_target(obj, &D_001D2940);
  if (found) ((Vec *)(state + 0x15))->copy(*(Vec *)(found + 0x15));
  else ((Vec *)(state + 0x15))->set(800.0f, 600.0f, 200.0f);
  found = func_0009C7A0(obj, &D_001D2940, 0);

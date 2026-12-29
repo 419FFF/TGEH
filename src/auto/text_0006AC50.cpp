@@ -312,7 +312,7 @@ bool func_0006AC50(Motion6AC50 *motion)
     return true;
 }
 #pragma optimize("", on)
-int func_0009CD40(int, int);
+int object_find_named_target(int, int);
 #pragma optimize("y", on)
 void func_0006B5A0(int p, int b)
 {
@@ -321,7 +321,7 @@ void func_0006B5A0(int p, int b)
         float x, y, z;
         static __forceinline void Copy(V3 *d, const V3 *s) { d->x = s->x; d->y = s->y; d->z = s->z; }
     };
-    int *r = (int *)func_0009CD40(p, b);
+    int *r = (int *)object_find_named_target(p, b);
     if (r == 0) {
         V3::Copy((V3 *)(p + 0xe8), (V3 *)(p + 0x40));
         V3::Copy((V3 *)(p + 0xf4), (V3 *)(p + 0x30));

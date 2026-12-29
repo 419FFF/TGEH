@@ -97,7 +97,7 @@ extern "C" void _ReadWriteBarrier(void);
 void asset_list_load(int loader, int obj)
 {
   int *func_0009C7A0(int, char *, int);
-  char *func_0009CD40(int, char *);
+  char *object_find_named_target(int, char *);
   int func_00115100(int, int);
   extern char D_001D2A3C[], D_001D5124[], D_001D381C[], D_001D4DDC[], D_001D4DC4[], D_001D4DAC[];
   extern char D_001D2ACC[], D_001D2968[], D_001D2A60[], D_001D383C[], D_001D3830[], D_001D2950[];
@@ -127,7 +127,7 @@ void asset_list_load(int loader, int obj)
   *(int **)(obj + 0x3c) = func_0009C7A0(loader, D_001D50D8, 0);
   *(int **)(obj + 0x40) = func_0009C7A0(loader, D_001D50C0, 0);
 
-  o = func_0009CD40(loader, D_001D2940);
+  o = object_find_named_target(loader, D_001D2940);
   if (o != 0) {
     *(int *)(obj + 0x6c) = *(int *)(o + 0x54);
     *(int *)(obj + 0x70) = *(int *)(o + 0x58);

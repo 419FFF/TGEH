@@ -562308,6 +562308,7 @@
   "func_0009A460": "Scene_CollectVisibleObjects",
   "func_0009C590": "find_object_by_name",
   "func_0009C7A0": "object_get_property",
+  "func_0009CD40": "object_find_named_target",
   "func_0009D3E0": "object_activate",
   "func_000A16A0": "anim_item_load",
   "func_000A18A0": "anim_set_build",

@@ -204,7 +204,7 @@ void func_00049F90(int *p)
   extern char D_001D4F14[], D_001D4F0C[], D_001D4F00[], D_001D4EF0[], D_001D4EE4[], D_001D4ED4[], D_001D4EC4[], D_001D4904[], D_001D29C7[];
   int *func_00116A90(int, int, int);
   int *func_0009C7A0(int *, char *, int);
-  int *func_0009CD40(int *, char *);
+  int *object_find_named_target(int *, char *);
   void func_00049DD0(int *, int, int);
   void func_0012ED20(int *, int *, float);
   void func_0012E590(int *, int *);
@@ -231,7 +231,7 @@ void func_00049F90(int *p)
   state[11] = (int)func_0009C7A0(p, D_001D3830, 1);
   state[12] = (int)func_0009C7A0(p, D_001D2950, 1);
   state[13] = (int)func_0009C7A0(p, D_001D2A30, 1);
-  link = func_0009CD40(p, D_001D2940);
+  link = object_find_named_target(p, D_001D2940);
   if (link) {
     state[0x17] = link[0x54 / 4];
     state[0x18] = link[0x58 / 4];

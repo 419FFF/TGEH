@@ -60,7 +60,7 @@ void _func_00058080(ActorBase *o)
   int set_actor_model_path(...);
   int actor_build_anim_set(...);
   int set_asset_path(...);
-  int func_0009CD40(...);
+  int object_find_named_target(...);
   int *t = o->tail;
   int *p = (int *)func_00116A90(0x30, 1, 1);
   o->ext = p;
@@ -73,7 +73,7 @@ void _func_00058080(ActorBase *o)
   p[2] = actor_build_anim_set(o, &D_001D51F8);
   p[3] = actor_build_anim_set(o, &D_001D51EC);
   set_asset_path(&D_001D29C7);
-  int *q = (int *)func_0009CD40(o, &D_001D2940);
+  int *q = (int *)object_find_named_target(o, &D_001D2940);
   if (q != 0) {
     p[8] = q[0x15]; p[9] = q[0x16]; p[10] = q[0x17];
   } else {

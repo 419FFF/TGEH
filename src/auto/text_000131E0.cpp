@@ -326,7 +326,7 @@ void _func_00013A70(int param_1)
   int func_00116A90(...);
   int object_get_property(...);
   extern char D_001D2968, D_001D2950, D_001D2940, D_001D2934, D_001D2928;
-  int func_0009CD40(...);
+  int object_find_named_target(...);
   int func_0009CC90(...);
   int *puVar1;
   int uVar2;
@@ -342,7 +342,7 @@ void _func_00013A70(int param_1)
   puVar1[2] = uVar2;
   uVar2 = object_get_property(param_1, &D_001D2950, 0);
   puVar1[1] = uVar2;
-  iVar4 = func_0009CD40(param_1, &D_001D2940);
+  iVar4 = object_find_named_target(param_1, &D_001D2940);
   if (iVar4 != 0) {
     puVar1[4] = *(int *)(iVar4 + 0x54);
     puVar1[5] = *(int *)(iVar4 + 0x58);

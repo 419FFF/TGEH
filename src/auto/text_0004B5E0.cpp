@@ -55,7 +55,7 @@ void func_0004B640(int actor)
   };
   Data *func_00116A90(int, int, int);
   int func_0009C7A0(int, char *, int);
-  char *func_0009CD40(int, char *);
+  char *object_find_named_target(int, char *);
   int func_001100A0(int, Mtx **);
   float func_0012E870(Vec3 *, float *);
   float func_0012EA60(Vec3 *);
@@ -88,7 +88,7 @@ void func_0004B640(int actor)
   data->anims[6] = func_0009C7A0(actor, D_001D2950, 1);
   data->anims[7] = func_0009C7A0(actor, D_001D3314, 1);
   data->anims[8] = func_0009C7A0(actor, D_001D2A30, 1);
-  prop = func_0009CD40(actor, D_001D2940);
+  prop = object_find_named_target(actor, D_001D2940);
   if (prop) {
     data->attack.Copy((Vec3 *)(prop + 0x54));
   } else {

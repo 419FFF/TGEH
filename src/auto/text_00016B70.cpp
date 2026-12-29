@@ -656,7 +656,7 @@ void object_setup_combat_state(int object)
 {
   int func_00116A90(...);
   int object_get_property(...);
-  int func_0009CD40(...);
+  int object_find_named_target(...);
   int set_actor_model_path(...);
   int actor_build_anim_set(...);
   int set_asset_path(...);
@@ -679,7 +679,7 @@ void object_setup_combat_state(int object)
   state = func_00116A90(0x4c, 1, 1);
   *(int *)(object + 0x110) = state;
   *(int *)(state + 4) = object_get_property(object, &D_001D2C4C, 0);
-  target = func_0009CD40(object, &D_001D2C3C);
+  target = object_find_named_target(object, &D_001D2C3C);
   if (target) {
     *(int *)(state + 0x18) = *(int *)(target + 0x54);
     *(int *)(state + 0x1c) = *(int *)(target + 0x58);

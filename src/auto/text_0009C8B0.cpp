@@ -94,7 +94,7 @@ int func_0009CC90(int param1, int param2)
   return 0;
 }
 
-int func_0009CD40(int p,int q) { int func_0009C510(...),find_object_by_name(...),stricmp_ci(...); char x[512]; int *s; int i; func_0009C510(q,x,x+256); if(!p)p=find_object_by_name(x); s=*(int **)(p+28); i=0; if((unsigned)s[9]>0) { do { if(!stricmp_ci(*(int *)((char *)s[10]+i*112+64),x+256)) return (int)((char *)s[10]+i*112); ++i; } while((unsigned)i<(unsigned)s[9]); } return 0; }
+int object_find_named_target(int p,int q) { int func_0009C510(...),find_object_by_name(...),stricmp_ci(...); char x[512]; int *s; int i; func_0009C510(q,x,x+256); if(!p)p=find_object_by_name(x); s=*(int **)(p+28); i=0; if((unsigned)s[9]>0) { do { if(!stricmp_ci(*(int *)((char *)s[10]+i*112+64),x+256)) return (int)((char *)s[10]+i*112); ++i; } while((unsigned)i<(unsigned)s[9]); } return 0; }
 
 void func_0009CDE0(int self)
 {

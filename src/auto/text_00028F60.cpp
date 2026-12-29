@@ -132,7 +132,7 @@ undefined4 func_000291F0(int param_1)
    buffer at obj+0x17c when the object is ready to move. */
 void func_00029200(int obj)
 {
- int func_00116A90(...),object_get_property(...),func_0009CD40(...),set_actor_model_path(...),actor_build_anim_set(...),set_asset_path(...);
+ int func_00116A90(...),object_get_property(...),object_find_named_target(...),set_actor_model_path(...),actor_build_anim_set(...),set_asset_path(...);
  void node_copy_front_matrix(...); float angle_from_xz(...);
  extern char D_001D3854,D_001D383C,D_001D2950,D_001D3830,D_001D2940,D_001D381C,D_001D3808,D_001D3800,D_001D29C7;
  int *trail = (int*)(obj + 0x17c);
@@ -143,7 +143,7 @@ void func_00029200(int obj)
  state[2] = object_get_property(obj, &D_001D383C, 1);
  state[3] = object_get_property(obj, &D_001D2950, 1);
  state[6] = object_get_property(obj, &D_001D3830, 1);
- prop = (int*)func_0009CD40(obj, &D_001D2940);
+ prop = (int*)object_find_named_target(obj, &D_001D2940);
  if (prop) { state[0x18] = prop[0x15]; state[0x19] = prop[0x16]; state[0x1a] = prop[0x17]; }
  else { state[0x18] = 0x44480000; state[0x19] = 0x44160000; state[0x1a] = 0x43480000; }
  prop = (int*)object_get_property(obj, &D_001D2940, 0);
