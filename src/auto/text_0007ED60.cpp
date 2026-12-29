@@ -1,6 +1,7 @@
 /* 9 functions from 0x0007E720 to 0x0007F4B4, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include "screen_tint.h"
 
 struct V3_7ED60 { float x, y, z; };
 
@@ -56,54 +57,52 @@ void queue_distance_tint(void)
   }
 }
 
+// Multiply the screen by the average queued tint, then clear the queue.
 void draw_screen_tint(void)
 {
   extern float float_0_0, float_1_0;
   extern V3_7ED60 g_screen_tints[];
   extern unsigned int g_screen_tint_count;
-  struct RenderState {
-    int f00, f04, f08, pad0c[3], f18, pad1c[3], f28, f2c, f30, pad34[4], f44, f48, f4c, pad50;
-  };
   void render_disable_lights(void);
-  void render_apply_material(RenderState *);
+  void render_apply_material(TintRenderState *);
   void draw_screen_quad(float, float, float, float, float *, float *, float *, float);
   unsigned int i;
 
   queue_distance_tint();
   if (g_screen_tint_count != 0) {
-    float r = float_0_0;
-    float g = float_0_0;
-    float b = float_0_0;
-    RenderState state;
+    float red = float_0_0;
+    float green = float_0_0;
+    float blue = float_0_0;
+    TintRenderState state;
     float color[4];
-    float uv0[2];
-    float uv1[2];
+    float uvTopLeft[2];
+    float uvBottomRight[2];
 
     for (i = 0; i < g_screen_tint_count; i++) {
-      r += g_screen_tints[i].x;
-      g += g_screen_tints[i].y;
-      b += g_screen_tints[i].z;
+      red += g_screen_tints[i].x;
+      green += g_screen_tints[i].y;
+      blue += g_screen_tints[i].z;
     }
-    r *= float_1_0 / g_screen_tint_count;
-    g *= float_1_0 / g_screen_tint_count;
-    b *= float_1_0 / g_screen_tint_count;
+    red *= float_1_0 / g_screen_tint_count;
+    green *= float_1_0 / g_screen_tint_count;
+    blue *= float_1_0 / g_screen_tint_count;
     render_disable_lights();
-    state.f00 = 0;
-    state.f04 = 0;
-    state.f08 = 0;
-    state.f28 = 0;
-    state.f2c = 2;
-    state.f18 = 0;
-    state.f30 = 0;
-    state.f48 = 6;
-    state.f44 = 0;
-    state.f4c = 0;
+    state.colorMode = 0;
+    state.alphaMode = 0;
+    state.textures[0] = 0;
+    state.sourceBlend = TintBlendZero;
+    state.destinationBlend = TintBlendSourceColor;
+    state.textureOptions[0] = 0;
+    state.alphaTest = 0;
+    state.depthCompare = TintDepthAlways;
+    state.depthWrite = 0;
+    state.cullMode = 0;
     render_apply_material(&state);
-    color[0] = r;
-    color[1] = g;
-    color[2] = b;
+    color[0] = red;
+    color[1] = green;
+    color[2] = blue;
     color[3] = 1.0f;
-    draw_screen_quad(0.0f, 0.0f, 640.0f, 480.0f, uv0, uv1, color, 1.0f);
+    draw_screen_quad(0.0f, 0.0f, 640.0f, 480.0f, uvTopLeft, uvBottomRight, color, 1.0f);
   }
   g_screen_tint_count = 0;
 }
