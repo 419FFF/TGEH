@@ -22,7 +22,7 @@ char camera_check_target_path();
 char camera_apply_orbit_input();
 double vec3_length_sq(void*);
 void vec3_add(V3*, V3*, V3*);
-char func_00060C20(V3*, V3*, V3*);
+char camera_trace_segment(V3*, V3*, V3*);
 void func_0012E650(V3*, V3*);
 float vec3_length(V3*);
 void func_0012ECA0(V3*, float);
@@ -215,13 +215,13 @@ char camera_try_orbit_move()
     if (vec3_length_sq(&D_002EEECC) == float_0_0 && vec3_length_sq(&D_002EEE58) == float_0_0)
         return 1;
     vec3_add(p, &g_cameraPosition, &D_002EEE58);
-    if (func_00060C20(&g_cameraPosition, p, 0)) {
-        if (func_00060C20(&D_002EEE94, p, p)) {
+    if (camera_trace_segment(&g_cameraPosition, p, 0)) {
+        if (camera_trace_segment(&D_002EEE94, p, p)) {
             func_0012E650(p, &D_002EEE94);
             float l = vec3_length(p);
             func_0012ECA0(p, (l - D_001D2E24) / l);
             vec3_add(p, &D_002EEE94, p);
-            if (!func_00060C20(&g_cameraPosition, p, 0))
+            if (!camera_trace_segment(&g_cameraPosition, p, 0))
                 g_cameraPosition = probe.v;
         }
         D_002EEEDC = D_002EEEDC - float_0_1;

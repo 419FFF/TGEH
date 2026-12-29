@@ -562251,6 +562251,7 @@
   "func_0005EB20": "camera_update",
   "func_0005FFD0": "span_visible_fraction",
   "func_00060700": "camera_check_target_path",
+  "func_00060C20": "camera_trace_segment",
   "func_00062B10": "camera_aim_update",
   "func_00064F40": "keyframe_path_update",
   "func_00066A50": "draw_quad_uv",

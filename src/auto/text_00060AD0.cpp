@@ -80,7 +80,7 @@ unsigned char func_00060B60(int p1, int *p2, int *p3)
 /* Collision trace: moves `from` through every object in the list, testing against each one's triangles
    (func_00060AD0). With no `hit_out`, returns true at the first hit; otherwise it resolves each hit
    against the triangles and writes the final position to `hit_out`. Returns whether anything was hit. */
-unsigned char func_00060C20(int p1, Vec60 *from, Vec60 *hit_out)
+unsigned char camera_trace_segment(int p1, Vec60 *from, Vec60 *hit_out)
 {
   extern unsigned int D_002EEF78;
   extern int *D_002EEF74;
