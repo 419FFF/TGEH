@@ -183,7 +183,7 @@ void func_000EC7F0(int param)
   extern float float_1_0;
   extern char D_001DC7F4[];
   extern int D_00324588;
-  int func_0012E760(...);
+  int vec4_zero(...);
   int func_0012E5C0(...);
   int vec3_sub(...);
   int vec3_cross(...);
@@ -198,7 +198,7 @@ void func_000EC7F0(int param)
   unsigned int i;
   char *p;
 
-  func_0012E760(buf);
+  vec4_zero(buf);
   for (i = 0; i < *(unsigned int *)(param + 0x64); i++)
     func_0012E5C0(buf, *(int *)(param + 0x78) + i * 0x10);
   func_0012ECD0(buf, float_1_0 / (float)*(unsigned int *)(param + 0x64));

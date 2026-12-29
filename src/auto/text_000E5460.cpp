@@ -62,7 +62,7 @@ void func_000E5610(int rig)
   void node_copy_front_matrix(int, float *);
   void func_0012F120(float *);
   void func_0012FE20(float *, float, int, int);
-  void func_0012E760(float *);
+  void vec4_zero(float *);
   void func_0012E680(float *, int);
   void func_0012F7A0(float *, float *);
   void vec3_add_to(float *, int);
@@ -82,7 +82,7 @@ void func_000E5610(int rig)
   node_copy_front_matrix(*(int *)(*(int *)(rig + 0xba4) + 0x2c), &parent.m[0][0]);
   func_0012F120(&matrix.m[0][0]);
   func_0012FE20(&matrix.m[0][0], -*(float *)(rig + 0xbbc), 0, 0);
-  func_0012E760(&q.x);
+  vec4_zero(&q.x);
   func_0012E680(&q.x, *(int *)(rig + 0xbac) + 0xc0);
   func_0012F7A0(&q.x, &matrix.m[0][0]);
   *(Vec3 *)matrix.m[3] = *(Vec3 *)&q;
@@ -91,7 +91,7 @@ void func_000E5610(int rig)
   node_set_matrix(*(int *)(rig + 0xbac), &matrix.m[0][0], 0);
   func_0012F120(&matrix.m[0][0]);
   func_0012FE20(&matrix.m[0][0], -*(float *)(rig + 0xbbc), 0, 0);
-  func_0012E760(&q.x);
+  vec4_zero(&q.x);
   func_0012E680(&q.x, *(int *)(rig + 0xbb0) + 0xc0);
   func_0012F7A0(&q.x, &matrix.m[0][0]);
   *(Vec3 *)matrix.m[3] = *(Vec3 *)&q;
@@ -112,7 +112,7 @@ void func_000E5610(int rig)
   func_0012F120(&matrix.m[0][0]);
   float angle = func_00131610(-offset.y, 80.0f);
   func_0012FE20(&matrix.m[0][0], angle, 0, 0);
-  func_0012E760(&q.x);
+  vec4_zero(&q.x);
   func_0012E680(&q.x, *(int *)(rig + 0xbb8) + 0xc0);
   func_0012F7A0(&q.x, &matrix.m[0][0]);
   *(Vec3 *)matrix.m[3] = *(Vec3 *)&q;

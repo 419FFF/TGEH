@@ -266,7 +266,7 @@ extern char D_0031E7A0[], D_0031E6E0[];
 extern void __cdecl _func_000D5450(void *, void *);
 extern void __cdecl _func_0012F120(void *);
 extern void __cdecl MatrixStore(void *, void *);
-extern void __cdecl _func_0012E760(void *);
+extern void __cdecl vec4_zero(void *);
 extern void __cdecl _func_0012F7A0(void *, void *);
 extern void __cdecl _func_00011E30(void *, void *, void *);
 extern void __cdecl node_set_matrix(int, void *, int);
@@ -289,7 +289,7 @@ void __cdecl _func_000DD390(void)
   }
   _func_0012F120(locals.m70);
   MatrixStore(locals.temporary.storage.matrix, D_0031E6E0);
-  _func_0012E760(locals.v);
+  vec4_zero(locals.v);
   *(int *)&locals.v[1] = *(int *)&D_0031FC20;
   _func_0012F7A0(locals.v, locals.temporary.storage.matrix);
   locals.temporary.storage.matrix[12] = locals.v[0]; locals.temporary.storage.matrix[13] = locals.v[1]; locals.temporary.storage.matrix[14] = locals.v[2];

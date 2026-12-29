@@ -164,7 +164,7 @@ void func_000A87A0(void)
   void node_copy_front_matrix(int, void *);
   void func_0012F120(void *);
   void func_0012FE20(void *, int, int, int);
-  void func_0012E760(void *);
+  void vec4_zero(void *);
   void func_0012E680(void *, int);
   void func_0012F7A0(void *, void *);
   void vec3_add_to(void *, int);
@@ -202,7 +202,7 @@ void func_000A87A0(void)
   do {
     func_0012F120(matrix);
     func_0012FE20(matrix, 0, 0, *(int *)&D_00312DB0);
-    func_0012E760(vec);
+    vec4_zero(vec);
     func_0012E680(vec, *(int *)p + 0xc0);
     func_0012F7A0(vec, matrix);
     *(int *)(matrix + 0x30) = vec[0];

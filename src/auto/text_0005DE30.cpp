@@ -17,7 +17,7 @@ struct CameraScratch5E650 {
 __declspec(align(16)) struct M5DE { int f[16]; };
 extern V3 D_002EEE58, D_002EEE94, g_cameraPosition;
 extern float D_002EEECC, D_002EEEDC, float_0_0, D_001D2E24, float_0_1;
-void func_0012E760(V3*);
+void vec4_zero(V3*);
 char func_00060700();
 char func_0005E1C0();
 double vec3_length_sq(void*);
@@ -207,7 +207,7 @@ char camera_try_orbit_move()
 {
     struct { V3 v; int unused; } probe;
     V3* p = &probe.v;
-    func_0012E760(&D_002EEE58);
+    vec4_zero(&D_002EEE58);
     if (!func_00060700())
         return 0;
     if (!func_0005E1C0())
@@ -227,13 +227,13 @@ char camera_try_orbit_move()
         D_002EEEDC = D_002EEEDC - float_0_1;
         if (D_002EEEDC < float_0_0) {
             D_002EEEDC = 0.0f;
-            func_0012E760(&D_002EEE58);
+            vec4_zero(&D_002EEE58);
             return 1;
         }
     } else {
         g_cameraPosition = probe.v;
     }
-    func_0012E760(&D_002EEE58);
+    vec4_zero(&D_002EEE58);
     return 1;
 }
 

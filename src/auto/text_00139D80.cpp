@@ -14,7 +14,7 @@ extern int _D_001E8878;
 int _func_00139F00(...);
 int _func_00126180(...);
 int _func_00116A90(...);
-int _func_0012E760(...);
+int vec4_zero(...);
 int list_push_front(...);
 int heap_free(...);
 extern int _D_00334C98;
@@ -113,16 +113,16 @@ void func_0013A000(void)
 
 int _func_0013A020(int param_1, undefined4 param_2)
 {
-  int _func_00116A90(...); int _func_0012E760(...); int list_push_front(...);
+  int _func_00116A90(...); int vec4_zero(...); int list_push_front(...);
   extern int _D_00334C8C;
   int p=_func_00116A90(0x8c,1,1);
   *(undefined4 *)(p+0x18)=param_2; *(int *)(p+0x20)=param_1; *(undefined1 *)(p+0x1c)=0;
-  _func_0012E760(p+0x28); _func_0012E760(p+0x38); _func_0012E760(p+0x48);
+  vec4_zero(p+0x28); vec4_zero(p+0x38); vec4_zero(p+0x48);
   *(undefined4 *)(p+0x58)=0; *(undefined4 *)(p+0x5c)=0; *(undefined4 *)(p+0x60)=0; *(undefined4 *)(p+0x64)=0;
   *(undefined4 *)(p+0x68)=*(undefined4 *)(param_1+0xc); *(undefined4 *)(p+0x6c)=0x3f800000; *(undefined4 *)(p+0x70)=0;
   list_push_front(&_D_00334C8C,p,p); *(undefined1 *)(p+0x1e)=0; return p;
 }
 
-int _func_0013A0A0(int param_1,int param_2){extern int _func_00116A90(int,int,int);extern void _func_0012E760(void*);extern void list_push_front(void*,void*,void*);extern int _D_00334C8C;int* p=(int*)_func_00116A90(0x8c,1,1);p[6]=param_2;p[8]=param_1;*((char*)p+0x1c)=1;_func_0012E760(p+10);_func_0012E760(p+14);_func_0012E760(p+18);p[22]=0;p[23]=0;p[24]=0;p[25]=0;p[26]=*(int*)(param_1+0xc);p[27]=0x3f800000;p[28]=0;p[5]=0;list_push_front(&_D_00334C8C,p,p);*((char*)p+0x1e)=0;return (int)p;}
+int _func_0013A0A0(int param_1,int param_2){extern int _func_00116A90(int,int,int);extern void vec4_zero(void*);extern void list_push_front(void*,void*,void*);extern int _D_00334C8C;int* p=(int*)_func_00116A90(0x8c,1,1);p[6]=param_2;p[8]=param_1;*((char*)p+0x1c)=1;vec4_zero(p+10);vec4_zero(p+14);vec4_zero(p+18);p[22]=0;p[23]=0;p[24]=0;p[25]=0;p[26]=*(int*)(param_1+0xc);p[27]=0x3f800000;p[28]=0;p[5]=0;list_push_front(&_D_00334C8C,p,p);*((char*)p+0x1e)=0;return (int)p;}
 
 extern "C" double __cdecl pow(double, double);

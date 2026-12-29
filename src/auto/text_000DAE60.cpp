@@ -95,13 +95,13 @@ void _func_000DAE60(void)
   return;
 }
 void func_000DAFF0(void) {
- int func_0012F120(...); int MatrixStore(...); int func_0012E760(...); int func_0012F7A0(...); int func_00011E30(...); int node_set_matrix(...);
+ int func_0012F120(...); int MatrixStore(...); int vec4_zero(...); int func_0012F7A0(...); int func_00011E30(...); int node_set_matrix(...);
  extern int D_0031E514,D_00313B60;
  __declspec(align(16)) float m[16]; __declspec(align(16)) float q[16]; float r[3]; float v[4];
  int self=D_0031E514;
  func_0012F120(m);
  MatrixStore(q,self+0x20);
- func_0012E760(v);
+ vec4_zero(v);
  v[1]=140.0f;
  func_0012F7A0(v,q);
  q[12]=v[0]; q[13]=v[1]; q[14]=v[2];

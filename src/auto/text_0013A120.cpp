@@ -14,7 +14,7 @@ static int _D_001E8878 = 8;
 int _func_00139F00(...);
 int _func_00126180(...);
 int _func_00116A90(...);
-int _func_0012E760(...);
+int vec4_zero(...);
 int list_push_front(...);
 int heap_free(...);
 static int _D_00334C98;
