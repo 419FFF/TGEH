@@ -151,7 +151,7 @@ void func_000218D0(int param_1)
  * on its model's ground plane, facing along the model's heading. */
 void func_00021900(int obj)
 {
- extern char D_001D2940, D_001D3314, D_001D2A30, D_001D2AA4, D_001D3304, D_001D32F4, D_001D32E4, D_001D32D8, D_001D32CC, D_0000FFFF; extern int D_00307D10;
+ extern char str_seen_heard_attack, D_001D3314, D_001D2A30, D_001D2AA4, D_001D3304, D_001D32F4, D_001D32E4, D_001D32D8, D_001D32CC, D_0000FFFF; extern int D_00307D10;
  int *func_00116A90(...); int node_copy_front_matrix(...); float angle_from_xz(float, float); int func_0012F7A0(...); int *object_find_named_target(...); int *func_0009C7A0(...);
  int func_00048720(...); int func_00048820(...); int func_00045CC0(...); float func_0012EA60(...); int func_000A22B0(int, int, int, int, float, int); int func_001313C0(...); int func_00110300(...);
  struct Vec { float x, y, z;
@@ -170,10 +170,10 @@ void func_00021900(int obj)
  pos.y = 0.0f;
  func_0012F7A0(&pos, m);
  ((Vec *)(state + 9))->copy(pos);
- found = object_find_named_target(obj, &D_001D2940);
+ found = object_find_named_target(obj, &str_seen_heard_attack);
  if (found) ((Vec *)(state + 0x15))->copy(*(Vec *)(found + 0x15));
  else ((Vec *)(state + 0x15))->set(800.0f, 600.0f, 200.0f);
- found = func_0009C7A0(obj, &D_001D2940, 0);
+ found = func_0009C7A0(obj, &str_seen_heard_attack, 0);
  if (found) ((Vec *)(state + 0x15))->copy(*(Vec *)found);
  state[0x18] = (int)func_0009C7A0(obj, &D_001D3314, 0);
  state[0x19] = (int)func_0009C7A0(obj, &D_001D2A30, 0);

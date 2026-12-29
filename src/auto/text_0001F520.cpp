@@ -5,7 +5,7 @@
 extern void (*_D_002EAF80)(void*);
 extern int _D_00313B54;
 extern float _D_001D2808,_D_001D322C,frame_time;
-extern char _D_00307CF8,_D_001D2940;
+extern char _D_00307CF8,str_seen_heard_attack;
 char _func_0007D5B0(...),_func_000471B0(...),_func_0004F7D0(...);
 unsigned int _func_00131310(...);
 float _func_0012E840(...);
@@ -477,7 +477,7 @@ void enemy_brain_update(int self)
     switch ((unsigned int)brain->state) {
     case 2:
         if (!anim_is_playing(self + 0x64)) {
-            int *v = (int *)(_func_0009CC90(self, &_D_001D2940) + 0x54);
+            int *v = (int *)(_func_0009CC90(self, &str_seen_heard_attack) + 0x54);
             ((int *)&brain->unk74)[0] = v[0];
             ((int *)&brain->unk74)[1] = v[1];
             ((int *)&brain->unk74)[2] = v[2];

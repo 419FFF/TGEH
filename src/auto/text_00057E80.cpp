@@ -54,7 +54,7 @@ extern "C" void* memset(void*, int, unsigned);
 #pragma intrinsic(memset)
 void _func_00058080(ActorBase *o)
 {
-  extern char D_001D2950, str_attack_item, D_001D5208, D_001D5200, D_001D51F8, D_001D51EC, D_001D29C7, D_001D2940, D_001D51DC, D_001D51D0;
+  extern char D_001D2950, str_attack_item, D_001D5208, D_001D5200, D_001D51F8, D_001D51EC, D_001D29C7, str_seen_heard_attack, D_001D51DC, D_001D51D0;
   int func_00116A90(...);
   int object_get_property(...);
   int set_actor_model_path(...);
@@ -73,13 +73,13 @@ void _func_00058080(ActorBase *o)
   p[2] = actor_build_anim_set(o, &D_001D51F8);
   p[3] = actor_build_anim_set(o, &D_001D51EC);
   set_asset_path(&D_001D29C7);
-  int *q = (int *)object_find_named_target(o, &D_001D2940);
+  int *q = (int *)object_find_named_target(o, &str_seen_heard_attack);
   if (q != 0) {
     p[8] = q[0x15]; p[9] = q[0x16]; p[10] = q[0x17];
   } else {
     p[8] = 0x44480000; p[9] = 0x44160000; p[10] = 0x43480000;
   }
-  q = (int *)object_get_property(o, &D_001D2940, 0);
+  q = (int *)object_get_property(o, &str_seen_heard_attack, 0);
   if (q != 0) {
     p[8] = q[0]; p[9] = q[1]; p[10] = q[2];
   }

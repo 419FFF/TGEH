@@ -147,7 +147,7 @@ void func_0004D050(int obj)
   int func_00048720(...);
   extern int D_00307D10;
   int object_get_property(...);
-  extern char D_001D4FFC, D_001D2ACC, D_001D2AC0, D_001D4FF0, D_001D4FD8, D_001D4FC0, D_001D4FA8, D_001D4F90, D_001D2940, str_attack_item;
+  extern char D_001D4FFC, D_001D2ACC, D_001D2AC0, D_001D4FF0, D_001D4FD8, D_001D4FC0, D_001D4FA8, D_001D4F90, str_seen_heard_attack, str_attack_item;
   int func_0009CC90(...);
   int node_copy_front_matrix(...);
   int func_0012F7A0(...);
@@ -174,11 +174,11 @@ void func_0004D050(int obj)
   state[7] = object_get_property(obj, &D_001D4FC0, 0);
   state[5] = object_get_property(obj, &D_001D4FA8, 0);
   state[8] = object_get_property(obj, &D_001D4F90, 0);
-  anchor = (float *)(func_0009CC90(obj, &D_001D2940) + 0x54);
+  anchor = (float *)(func_0009CC90(obj, &str_seen_heard_attack) + 0x54);
   ((float *)state)[0xc] = anchor[0];
   ((float *)state)[0xd] = anchor[1];
   ((float *)state)[0xe] = anchor[2];
-  anchor = (float *)object_get_property(obj, &D_001D2940, 0);
+  anchor = (float *)object_get_property(obj, &str_seen_heard_attack, 0);
   if (anchor != 0) {
     ((float *)state)[0xc] = anchor[0];
     ((float *)state)[0xd] = anchor[1];

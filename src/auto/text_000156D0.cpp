@@ -171,7 +171,7 @@ void _func_00015BC0(int object)
   extern int D_00307D10;
   int func_0009CC90(...);
   int object_get_property(...);
-  extern char D_001D2940, D_001D2A60, D_001D2ACC, D_001D2AC0, D_001D2AB4, D_001D2AA4, D_001D2A8C;
+  extern char str_seen_heard_attack, D_001D2A60, D_001D2ACC, D_001D2AC0, D_001D2AB4, D_001D2AA4, D_001D2A8C;
   int anim_play(...);
   int mesh_get_bone_matrix(...);
   int vec3_sub(...);
@@ -191,11 +191,11 @@ void _func_00015BC0(int object)
   frames = (unsigned int)(((float *)move)[10] / *(float *)(move[9] + 0x74) * 2.0f);
   move[0xf] = func_00048720(D_00307D10, frames, move[9], object);
   move[8] = 0;
-  pos = (float *)(func_0009CC90(object, &D_001D2940) + 0x54);
+  pos = (float *)(func_0009CC90(object, &str_seen_heard_attack) + 0x54);
   ((float *)move)[5] = pos[0];
   ((float *)move)[6] = pos[1];
   ((float *)move)[7] = pos[2];
-  pos = (float *)object_get_property(object, &D_001D2940, 0);
+  pos = (float *)object_get_property(object, &str_seen_heard_attack, 0);
   if (pos != 0) {
     ((float *)move)[5] = pos[0];
     ((float *)move)[6] = pos[1];

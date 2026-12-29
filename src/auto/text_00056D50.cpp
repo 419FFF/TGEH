@@ -226,7 +226,7 @@ void func_00057430(int param_1)
 void init_frenzy_enemy(int param_1)
 {
   extern undefined str_animation_frames_death, str_animation_frames_hit, str_animation_frames_alert, str_animation_frames_warning, str_attack_item, str_attack_length;
-  extern undefined str_attack_frenzy, str_sleep_to_awake, D_001D29C7, D_001D2940;
+  extern undefined str_attack_frenzy, str_sleep_to_awake, D_001D29C7, str_seen_heard_attack;
   int func_00116A90(...);
   int func_0009C7A0(...);
   int set_actor_model_path(...);
@@ -251,7 +251,7 @@ void init_frenzy_enemy(int param_1)
   p[6] = actor_build_anim_set(param_1, &str_attack_frenzy);
   p[5] = actor_build_anim_set(param_1, &str_sleep_to_awake);
   set_asset_path(&D_001D29C7);
-  q = (int *)object_find_named_target(param_1, &D_001D2940);
+  q = (int *)object_find_named_target(param_1, &str_seen_heard_attack);
   if (q != 0) {
     p[0x1c] = q[0x15];
     p[0x1d] = q[0x16];
@@ -261,7 +261,7 @@ void init_frenzy_enemy(int param_1)
     p[0x1d] = 0x44160000;
     p[0x1e] = 0x43480000;
   }
-  q = (int *)func_0009C7A0(param_1, &D_001D2940, 0);
+  q = (int *)func_0009C7A0(param_1, &str_seen_heard_attack, 0);
   if (q != 0) {
     p[0x1c] = q[0];
     p[0x1d] = q[1];

@@ -12,7 +12,7 @@ void _func_00019E20(int obj)
   int func_00048720(...);
   extern int D_00307D10;
   int object_get_property(...);
-  extern char D_001D2DC0, D_001D2DB4, D_001D2DA8, D_001D2D98, D_001D2940, D_001D2D80, D_001D2D68, D_001D2D5C;
+  extern char D_001D2DC0, D_001D2DB4, D_001D2DA8, D_001D2D98, str_seen_heard_attack, D_001D2D80, D_001D2D68, D_001D2D5C;
   int func_0009CC90(...);
   int node_copy_front_matrix(...);
   int func_0012F7A0(...);
@@ -37,11 +37,11 @@ void _func_00019E20(int obj)
   data[6] = object_get_property(obj, &D_001D2DB4, 0);
   data[5] = object_get_property(obj, &D_001D2DA8, 0);
   data[0x28] = *(int *)object_get_property(obj, &D_001D2D98, 0);
-  q = (float *)(func_0009CC90(obj, &D_001D2940) + 0x54);
+  q = (float *)(func_0009CC90(obj, &str_seen_heard_attack) + 0x54);
   ((float *)data)[10] = q[0];
   ((float *)data)[11] = q[1];
   ((float *)data)[12] = q[2];
-  q = (float *)object_get_property(obj, &D_001D2940, 0);
+  q = (float *)object_get_property(obj, &str_seen_heard_attack, 0);
   if (q != 0) {
     ((float *)data)[10] = q[0];
     ((float *)data)[11] = q[1];

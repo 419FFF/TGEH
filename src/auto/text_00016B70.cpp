@@ -664,7 +664,7 @@ void object_setup_combat_state(int object)
   int heap_realloc(...);
   int node_copy_front_matrix(...);
   float angle_from_xz(float, float);
-  extern char D_001D2C4C, D_001D2C3C, D_001D2940, D_001D2878, D_001D2C2C, D_001D2C1C, D_001D2C10, D_001D29C7, D_001D2C08, D_001D28FC;
+  extern char D_001D2C4C, D_001D2C3C, str_seen_heard_attack, D_001D2878, D_001D2C2C, D_001D2C1C, D_001D2C10, D_001D29C7, D_001D2C08, D_001D28FC;
   extern undefined4 D_002EB5B0;
   extern undefined4 D_002EB5B4;
   extern undefined4 D_002EB5B8;
@@ -689,7 +689,7 @@ void object_setup_combat_state(int object)
     *(float *)(state + 0x1c) = 600.0f;
     *(float *)(state + 0x20) = 200.0f;
   }
-  position = (int *)object_get_property(object, &D_001D2940, 0);
+  position = (int *)object_get_property(object, &str_seen_heard_attack, 0);
   if (position) {
     *(int *)(state + 0x18) = position[0];
     *(int *)(state + 0x1c) = position[1];

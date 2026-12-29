@@ -102,7 +102,7 @@ void asset_list_load(int loader, int obj)
   extern char str_animation_frames_death[], D_001D5124[], str_animation_frames_hit[], D_001D4DDC[], D_001D4DC4[], D_001D4DAC[];
   extern char D_001D2ACC[], D_001D2968[], D_001D2A60[], str_animation_frames_warning[], str_attack_item[], D_001D2950[];
   extern char D_001D3314[], D_001D2A30[], D_001D5114[], D_001D5108[], D_001D50F0[], D_001D50D8[];
-  extern char D_001D50C0[], D_001D2940[], D_001D2AA4[], D_001D3304[], D_001D32F4[], D_001D50B4[];
+  extern char D_001D50C0[], str_seen_heard_attack[], D_001D2AA4[], D_001D3304[], D_001D32F4[], D_001D50B4[];
   extern char D_001D5098[], D_001D507C[], D_001D4F48[], D_001D5074[], D_001D5060[], D_001D28FC[];
   int *v;
   char *o;
@@ -127,7 +127,7 @@ void asset_list_load(int loader, int obj)
   *(int **)(obj + 0x3c) = func_0009C7A0(loader, D_001D50D8, 0);
   *(int **)(obj + 0x40) = func_0009C7A0(loader, D_001D50C0, 0);
 
-  o = object_find_named_target(loader, D_001D2940);
+  o = object_find_named_target(loader, str_seen_heard_attack);
   if (o != 0) {
     *(int *)(obj + 0x6c) = *(int *)(o + 0x54);
     *(int *)(obj + 0x70) = *(int *)(o + 0x58);
@@ -137,7 +137,7 @@ void asset_list_load(int loader, int obj)
     *(float *)(obj + 0x70) = 600.0f;
     *(float *)(obj + 0x74) = 200.0f;
   }
-  v = func_0009C7A0(loader, D_001D2940, 0);
+  v = func_0009C7A0(loader, str_seen_heard_attack, 0);
   if (v != 0) {
     *(int *)(obj + 0x6c) = v[0];
     *(int *)(obj + 0x70) = v[1];
