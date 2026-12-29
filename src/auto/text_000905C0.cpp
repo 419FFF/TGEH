@@ -281,7 +281,7 @@ void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
 {
   extern int g_sleepyZsSlot0Sequence;
   extern int D_00304178;
-  extern undefined D_0030416C;
+  extern undefined g_sleepyZsSlot1;
   extern int D_0030418C;
   extern undefined D_00304180;
   extern int D_003041A0;
@@ -309,7 +309,7 @@ void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
   }
   if (D_00304178 < oldest) {
     oldest = D_00304178;
-    slot = (int *)&D_0030416C;
+    slot = (int *)&g_sleepyZsSlot1;
   }
   if (D_0030418C < oldest) {
     oldest = D_0030418C;
