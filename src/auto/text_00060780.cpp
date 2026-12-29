@@ -100,7 +100,7 @@ void _func_00060980(void) {
     void vec3_scale_in_place(float *, float);
     void func_00060880(void *, float *, float);
     void func_00060780(void *, float *, float);
-    extern int D_002EEE94;
+    extern int g_cameraTargetPosition;
     extern struct World60980 *D_002EED18;
     extern int D_00313B54;
     extern int D_00313454;
@@ -108,8 +108,8 @@ void _func_00060980(void) {
     float dist;
     unsigned int i;
 
-    dist = func_0012E7B0((float *)&D_002EEE94, (float *)&g_cameraPosition);
-    vec3_add(vec, (float *)&D_002EEE94, (float *)&g_cameraPosition);
+    dist = func_0012E7B0((float *)&g_cameraTargetPosition, (float *)&g_cameraPosition);
+    vec3_add(vec, (float *)&g_cameraTargetPosition, (float *)&g_cameraPosition);
     vec3_scale_in_place(vec, 0.5f);
     for (i = 0; i < D_002EED18->count; i++) {
         unsigned int type = D_002EED18->e[i].type;

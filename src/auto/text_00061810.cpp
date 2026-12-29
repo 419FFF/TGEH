@@ -114,10 +114,10 @@ char _func_00061B20(void)
   return r;
 }
 #pragma optimize("a", off)
-/* Resets the camera: its default rotation and pivot, the target point from the default position D_002EEE94, and the eye point, offset from the target along the matrix of the object at D_002EED64 (lifted by 60 units). Flips the previous rotation to the shorter way round when it is opposite to the new one, then stamps the game time. */
+/* Resets the camera: its default rotation and pivot, the target point from the default position g_cameraTargetPosition, and the eye point, offset from the target along the matrix of the object at D_002EED64 (lifted by 60 units). Flips the previous rotation to the shorter way round when it is opposite to the new one, then stamps the game time. */
 void func_00061CA0(float *rot, float *pivot, float *prev_rot, float *target, float *eye, float *new_rot)
 {
-  extern float D_002EEF08[4], D_002EEE70[4], D_002EEE94[4];
+  extern float D_002EEF08[4], D_002EEE70[4], g_cameraTargetPosition[4];
   extern int D_00313B60, D_002EED64;
   extern int g_game_time, D_002EF4D8;
   int node_copy_front_matrix(...);
@@ -136,10 +136,10 @@ void func_00061CA0(float *rot, float *pivot, float *prev_rot, float *target, flo
     func_00130F00(prev_rot, m);
   }
   node_copy_front_matrix(*(int *)(D_002EED64 + 0x2c), m);
-  target[0] = D_002EEE94[0];
-  target[1] = D_002EEE94[1];
-  target[2] = D_002EEE94[2];
-  target[3] = D_002EEE94[3];
+  target[0] = g_cameraTargetPosition[0];
+  target[1] = g_cameraTargetPosition[1];
+  target[2] = g_cameraTargetPosition[2];
+  target[3] = g_cameraTargetPosition[3];
   eye[0] += m[8] * 5.0f;
   eye[1] = eye[1] + m[9] * 5.0f - 60.0f;
   eye[2] += m[10] * 5.0f;

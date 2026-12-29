@@ -48,7 +48,7 @@ void _func_0005DB00(void)
     D_002EEE6C = *(float *)(g_scene + 0x324);
 }
 
-void _func_0005DBE0(float *p) { void _func_0005DA90(float *); void func_0012E6D0(float *, void *, void *); extern float D_002EEF08[3]; extern float D_002EEE94[3]; float sqrt_f(float); void func_0012E750(float *); float v[3]; float s; _func_0005DA90(v); func_0012E6D0(p, D_002EEF08, D_002EEE94); s = sqrt_f((v[0] * v[0] - v[2] * v[2]) / (p[0] * p[0] + p[2] * p[2])); p[1] = v[1]; p[0] = s * p[0]; p[2] = s * p[2]; func_0012E750(p); }
+void _func_0005DBE0(float *p) { void _func_0005DA90(float *); void func_0012E6D0(float *, void *, void *); extern float D_002EEF08[3]; extern float g_cameraTargetPosition[3]; float sqrt_f(float); void func_0012E750(float *); float v[3]; float s; _func_0005DA90(v); func_0012E6D0(p, D_002EEF08, g_cameraTargetPosition); s = sqrt_f((v[0] * v[0] - v[2] * v[2]) / (p[0] * p[0] + p[2] * p[2])); p[1] = v[1]; p[0] = s * p[0]; p[2] = s * p[2]; func_0012E750(p); }
 
 void func_0005DC60(void)
 {
@@ -62,7 +62,7 @@ void func_0005DC60(void)
   extern int g_cameraPosition;
   extern int D_002EEF10;
   extern int D_002EEF14;
-  extern int D_002EEE94;
+  extern int g_cameraTargetPosition;
   char func_00060B60(int *, void *, int);
   struct { int a, b, c, d; } x;
   float v;
@@ -74,7 +74,7 @@ void func_0005DC60(void)
     x.d = D_002EEF14;
     v = vec3_length(&x);
     vec3_scale_in_place(&x, (D_001D27FC + v) / v);
-    if (!func_00060B60(&D_002EEE94, &x, 0))
+    if (!func_00060B60(&g_cameraTargetPosition, &x, 0))
     {
       D_002EEEDC = D_002EEEDC + 0.0199999996f;
       if (D_002EEEDC > float_1_0)
@@ -86,11 +86,11 @@ void func_0005DC60(void)
 }
 
 void func_0005DD10(void) {
- int vec3_sub(...); extern int g_cameraPosition,D_002EEE94;
+ int vec3_sub(...); extern int g_cameraPosition,g_cameraTargetPosition;
  float vec3_length(...); extern float D_002EEEAC,float_0_0;
  float func_0012EA60(int); void vec3_scale_in_place(void *, float); int vec3_add_to(...); extern int D_002EEECC;
  float v; char local[16];
- vec3_sub(local,&D_002EEE94,&g_cameraPosition);
+ vec3_sub(local,&g_cameraTargetPosition,&g_cameraPosition);
  v=vec3_length(local)-D_002EEEAC;
  func_0012EA60((int)local);
  if (v<float_0_0) vec3_scale_in_place(local,v*0.32f);

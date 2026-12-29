@@ -12,7 +12,7 @@ void camera_update(char smooth)
   int func_0012F120(...);
   int func_00130620(...);
   extern float g_cameraPosition, D_002EEF0C, D_002EEF10;
-  extern float D_002EEE94, D_002EEE98, D_002EEE9C; // point the camera follows
+  extern float g_cameraTargetPosition, D_002EEE98, D_002EEE9C; // point the camera follows
   int func_001100A0(...);
   extern int D_002EED64;
   extern void __cdecl vec3_world_to_local(float *, float *, float *);
@@ -77,12 +77,12 @@ void camera_update(char smooth)
   playerState = *(int **)(g_player + 0x110);
   func_0012F120(cameraMatrix);
   func_0012F120(viewMatrix);
-  func_00130620(viewMatrix, &g_cameraPosition, &D_002EEE94, 0);
+  func_00130620(viewMatrix, &g_cameraPosition, &g_cameraTargetPosition, 0);
   viewMatrix[12] = g_cameraPosition;
   viewMatrix[13] = D_002EEF0C;
   viewMatrix[14] = D_002EEF10;
   func_001100A0(*(int *)(g_player + 0x2c), &playerMatrix);
-  a[0] = D_002EEE94;
+  a[0] = g_cameraTargetPosition;
   a[1] = D_002EEE98;
   a[2] = D_002EEE9C;
   a[1] = a[1] - (*(float *)(D_002EED64 + 0x34) + *(float *)(D_002EED64 + 0x34));
@@ -125,7 +125,7 @@ void camera_update(char smooth)
       target[1] = target[1] - (target[1] - (*(float *)(playerMatrix + 0x34) + 50.0f)) * g_cameraLedgeBlend;
     } else {
       g_cameraLedgeBlend = 0.0f;
-      func_0012E6D0(a, &D_002EEE94, &g_cameraPosition);
+      func_0012E6D0(a, &g_cameraTargetPosition, &g_cameraPosition);
       b[0] = 0.0f; b[1] = 1.0f; b[2] = 0.0f;
       func_0012EDC0(a, b);
       func_0012EA60(a);

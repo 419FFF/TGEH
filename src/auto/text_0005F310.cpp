@@ -27,7 +27,7 @@ void func_0005F310(char param_1)
   extern undefined4 D_002EED64;
   int func_0005DB00(...);
   int func_000606C0(...);
-  extern float D_002EEE94;
+  extern float g_cameraTargetPosition;
   extern float D_002EEE6C;
   extern float D_001D27EC;
   extern float D_002EEEF8;
@@ -99,7 +99,7 @@ void func_0005F310(char param_1)
   func_0005DB00();
   step = 0;
   do {
-    func_000606C0(&D_002EEE94);
+    func_000606C0(&g_cameraTargetPosition);
     fVar6 = D_002EEEDC * D_002EEEE0 * 0.5f * D_002EEE6C;
     work.offset.x = (D_002EEEF8 - D_002EEEE8) * fVar6 + D_002EEEE8;
     work.offset.y = (D_002EEEFC - D_002EEEEC) * fVar6 + D_002EEEEC;
@@ -127,7 +127,7 @@ store_n:
     }
     D_002EEF14 = 0x3f800000;
     vec3_rotate(&g_cameraPosition,&work.follow);
-    vec3_add_to(&g_cameraPosition,&D_002EEE94);
+    vec3_add_to(&g_cameraPosition,&g_cameraTargetPosition);
     func_00130620(&work.view,&g_cameraPosition,((undefined *)&g_cameraLookAt),0);
     *(int *)&work.view.pos.x = *(int *)&g_cameraPosition;
     *(int *)&work.view.pos.y = *(int *)&D_002EEF0C;
@@ -149,9 +149,9 @@ store_n:
       if (!again) break;
       again = false;
       if (func_0005DE30()) again = true;
-      hit = func_00060B60(&D_002EEE94,&g_cameraPosition,&g_cameraPosition);
+      hit = func_00060B60(&g_cameraTargetPosition,&g_cameraPosition,&g_cameraPosition);
       if (hit != '\0') {
-        vec3_sub(&work.offset.x,&D_002EEE94,&g_cameraPosition);
+        vec3_sub(&work.offset.x,&g_cameraTargetPosition,&g_cameraPosition);
         func_0012EA60(&work.offset.x);
         vec3_scale_in_place(&work.offset.x,30.0f);
         vec3_add_to(&g_cameraPosition,&work.offset);
@@ -167,9 +167,9 @@ store_n:
       camera_update(1);
       n = n + -1;
     } while (n != 0);
-    hit2 = func_00060B60(&D_002EEE94,&g_cameraPosition,&g_cameraPosition);
+    hit2 = func_00060B60(&g_cameraTargetPosition,&g_cameraPosition,&g_cameraPosition);
     if (!hit2 && D_002EEF0C > D_002EEE98 - D_001D35F8 &&
-        func_0012E7B0(&g_cameraPosition, &D_002EEE94) > D_001D27FC)
+        func_0012E7B0(&g_cameraPosition, &g_cameraTargetPosition) > D_001D27FC)
       break;
   } while (++step < 5);
   *(int *)&D_002EEEDC = 0x3f800000;
@@ -192,7 +192,7 @@ store_n:
     work.raised.z = D_002EEF10;
     D_002EEEB0 = 1;
     *(int *)&D_002EEE88 = 0x461c4000;
-    work.clipped.x = D_002EEE94;
+    work.clipped.x = g_cameraTargetPosition;
     work.clipped.y = D_002EEE98;
     work.clipped.z = D_002EEE9C;
 LAB_00002c2c:
@@ -233,7 +233,7 @@ void _func_0005F7D0(int param_1)
 {
   extern int _D_00313B60;
   int _func_00110420(...); int _func_001100A0(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...); int _func_00110480(...);
-  extern char g_cameraPosition, _D_002EEE94, g_cameraLookAt;
+  extern char g_cameraPosition, g_cameraTargetPosition, g_cameraLookAt;
   int local_34;
   char local_30[16];
   char local_20[16];
@@ -248,7 +248,7 @@ void _func_0005F7D0(int param_1)
   vec3_add_to(_D_00313B60 + 0x70,local_30);
   vec3_add_to(_D_00313B60 + 0xb0,local_30);
   vec3_add_to(&g_cameraPosition,local_30);
-  vec3_add_to(&_D_002EEE94,local_30);
+  vec3_add_to(&g_cameraTargetPosition,local_30);
   vec3_add_to(&g_cameraLookAt,local_30);
   _func_00110480(param_1,_D_00313B60,8);
 }
