@@ -229,7 +229,7 @@ static __declspec(noinline) void func_00132300(int *src, unsigned int count, Ver
 
 /* Fills one vertex stream for each vertex attribute the mesh's format has, in format bit
    order, then finishes the buffers. Each stream index follows the one before it. */
-static __declspec(noinline) void func_00132350(MeshBuffers *buffers, MeshData *mesh)
+static __declspec(noinline) void mesh_fill_vertex_streams(MeshBuffers *buffers, MeshData *mesh)
 {
   void func_00136440(void);
   int stream;
@@ -399,14 +399,14 @@ int mesh_buffers_create(int *arg)
     mesh = mesh_copy_skin_data(mesh);
     mesh_build_bone_groups(buffers, mesh);
     mesh_init_vertex_streams(buffers, vertices);
-    func_00132350(buffers, mesh);
+    mesh_fill_vertex_streams(buffers, mesh);
     memcpy(buffers->indices, mesh->indices, mesh->indexCount * 2);
     func_001325C0(mesh);
   } else {
     char *vertices = mem + buffers->indexCount * 2;
     memcpy(mem, mesh->indices, buffers->indexCount * 2);
     mesh_init_vertex_streams(buffers, vertices);
-    func_00132350(buffers, mesh);
+    mesh_fill_vertex_streams(buffers, mesh);
   }
   func_00136440();
   RtlLeaveCriticalSection(&g_texture_lock);
