@@ -288,7 +288,7 @@ void func_00020CE0(int param_1)
 
 void func_00020D20(int p)
 {
-  int func_00110420(...);
+  int node_unlink(...);
   int func_00110330(...);
   int func_00088A50(...);
   struct Slot { int unk_0x00[16]; };
@@ -300,7 +300,7 @@ void func_00020D20(int p)
     int *object = (int *)slots.base[slots.index].unk_0x00[12];
     int *entry = *(int **)((char *)object + 0x2c);
     if (entry != 0) {
-      func_00110420(object, *entry);
+      node_unlink(object, *entry);
     }
     func_00110330(slot->unk_0x00[12], 0);
     func_00088A50(slot->unk_0x00[12], 0x3f800000, 1);

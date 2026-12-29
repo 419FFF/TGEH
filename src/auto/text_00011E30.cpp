@@ -59,10 +59,10 @@ void func_00011E30(int parent, int *matrix, int *angles_in)
 
 void func_00012040(int param_1, undefined4 param_2)
 {
-  int func_00110420(...);
+  int node_unlink(...);
   int func_00110480(...);
   int func_000F8FA0(...);
-  func_00110420(*(int *)(param_1 + 0x2c),**(undefined4 **)(*(int *)(param_1 + 0x2c) + 0x2c));
+  node_unlink(*(int *)(param_1 + 0x2c),**(undefined4 **)(*(int *)(param_1 + 0x2c) + 0x2c));
   func_00110480(param_2,*(undefined4 *)(param_1 + 0x2c),8);
   func_000F8FA0(param_1);
   return;

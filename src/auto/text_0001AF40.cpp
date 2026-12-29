@@ -373,7 +373,7 @@ void _func_0001B870(int obj)
   int func_0013F2E9(...);
   int func_000F8810(...);
   int func_000F9610(...);
-  int func_00110420(...);
+  int node_unlink(...);
   int func_00110480(...);
   unsigned short one = 1;
   int *prop;
@@ -412,7 +412,7 @@ void _func_0001B870(int obj)
     if (*(int *)(obj + 0x11c) != 0) {
       func_000F8810(node);
       func_000F9610(*(int *)(obj + 0x114));
-      func_00110420(*(int *)(obj + 0x114), **(int **)(*(int *)(obj + 0x114) + 0x2c));
+      node_unlink(*(int *)(obj + 0x114), **(int **)(*(int *)(obj + 0x114) + 0x2c));
       *(unsigned short *)(*(int *)(obj + 0x114) + 0xd0) |= one;
       func_00110480(*(int *)(obj + 0x11c), *(int *)(obj + 0x114), 0);
       func_00110480(*(int *)(obj + 0x120), *(int *)(obj + 0x114), 0);
@@ -427,7 +427,7 @@ void _func_0001B870(int obj)
     if (*(int *)(obj + 0x11c) != 0) {
       func_000F8810(node);
       func_000F9610(*(int *)(obj + 0x118));
-      func_00110420(*(int *)(obj + 0x118), **(int **)(*(int *)(obj + 0x118) + 0x2c));
+      node_unlink(*(int *)(obj + 0x118), **(int **)(*(int *)(obj + 0x118) + 0x2c));
       *(unsigned short *)(*(int *)(obj + 0x118) + 0xd0) |= one;
       func_00110480(*(int *)(obj + 0x11c), *(int *)(obj + 0x118), 0);
       func_00110480(*(int *)(obj + 0x120), *(int *)(obj + 0x118), 0);

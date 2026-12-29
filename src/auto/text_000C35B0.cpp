@@ -94,7 +94,7 @@ void func_000C3830(void)
 {
   extern char plasma_inited;
   extern int *plasma_objs[];
-  int func_00110420(...);
+  int node_unlink(...);
   int func_00110760(...);
   int **pp;
 
@@ -102,7 +102,7 @@ void func_000C3830(void)
     pp = plasma_objs;
     do {
       if (((int *volatile *)*pp)[11] != 0) {
-        func_00110420(*pp, *((int *volatile *)*pp)[11]);
+        node_unlink(*pp, *((int *volatile *)*pp)[11]);
       }
       func_00110760(*pp);
       pp++;

@@ -371,7 +371,7 @@ void func_0007A4D0(int, int);
 void func_00110330(int, int);
 void func_0007A5C0(int, int);
 int func_000F91D0(int);
-void func_00110420(int, int);
+void node_unlink(int, int);
 void func_00110480(int, int, int);
 void object_activate(int);
 void func_0012F120(void *);
@@ -845,7 +845,7 @@ void _func_0004A580(int a)
                 func_0007A5C0(IN(a, 0x2c), a);
                 s->duration = -1.0f;
                 r = func_000F91D0(IN(IN(a, 0x20), 8));
-                func_00110420(IN(a, 0x2c), *(int *)IN(IN(a, 0x2c), 0x2c));
+                node_unlink(IN(a, 0x2c), *(int *)IN(IN(a, 0x2c), 0x2c));
                 func_00110480(IN(r, 0xe0), IN(a, 0x2c), 8);
                 object_activate(a);
                 *(unsigned short *)(a + 0x10) = (*(unsigned short *)(a + 0x10) & 0xff7f) | 0x100;

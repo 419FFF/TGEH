@@ -482,7 +482,7 @@ void __cdecl func_00044C90(int p, float *v)
   extern int D_00307DF8, D_00313B60, D_00313B54, D_002EEC00;
   extern char D_001D47D8, D_001D47C0, D_001D47A8;
   int func_000F8F40(...);
-  int func_00110420(...);
+  int node_unlink(...);
   int func_00110480(...);
   int node_copy_front_matrix(...);
   int func_0012F5B0(...);
@@ -505,9 +505,9 @@ void __cdecl func_00044C90(int p, float *v)
   int x;
 
   x = func_000F8F40(*(int *)(p + 0x2c));
-  func_00110420(*(int *)(D_00307DF8 + 0x2c), **(int **)(*(int *)(D_00307DF8 + 0x2c) + 0x2c));
+  node_unlink(*(int *)(D_00307DF8 + 0x2c), **(int **)(*(int *)(D_00307DF8 + 0x2c) + 0x2c));
   func_00110480(*(int *)(x + 0xe0), *(int *)(D_00307DF8 + 0x2c), 8);
-  func_00110420(D_00313B60, **(int **)(D_00313B60 + 0x2c));
+  node_unlink(D_00313B60, **(int **)(D_00313B60 + 0x2c));
   func_00110480(*(int *)(x + 0xe0), D_00313B60, 8);
   node_copy_front_matrix(*(int *)(p + 0x2c), matrix);
   func_0012F5B0(pos, v, matrix);

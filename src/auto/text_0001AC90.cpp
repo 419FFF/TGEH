@@ -71,7 +71,7 @@ void _func_0001ACC0(int effect)
 }
 
 void func_0001AED0(int p) {
-    int func_00110420(...);
+    int node_unlink(...);
     int func_00110330(...);
     int func_00099EB0(...);
     struct Slot { int unk_0x00[16]; };
@@ -80,7 +80,7 @@ void func_0001AED0(int p) {
     if (slots.index != 0xff) {
         Slot *slot = &slots.base[slots.index];
         int *object = (int *)slots.base[slots.index].unk_0x00[12];
-        func_00110420(object, **(int **)((char *)object + 0x2c));
+        node_unlink(object, **(int **)((char *)object + 0x2c));
         func_00110330(slot->unk_0x00[12], 1);
         slot->unk_0x00[27] = 0;
         *(int *)(p + 0x118) = 0xff;

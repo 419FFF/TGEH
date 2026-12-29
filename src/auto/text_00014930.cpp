@@ -47,7 +47,7 @@ void _func_00014930(char *p)
 {
   extern int func_00116A90(...);
   extern int func_001031C0(...);
-  extern int func_00110420(...);
+  extern int node_unlink(...);
   extern int func_00110480(...);
   extern int func_00110330(...);
   extern char D_001D29EC;
@@ -66,7 +66,7 @@ void _func_00014930(char *p)
   else *(float *)(q + 0x48) = 1.0f;
   *(float *)q = 0.0f;
   *(int *)(q + 0x58) = func_001031C0(p, &D_001D29EC);
-  func_00110420(*(int *)(p + 0x2c), **(int **)(*(int *)(p + 0x2c) + 0x2c));
+  node_unlink(*(int *)(p + 0x2c), **(int **)(*(int *)(p + 0x2c) + 0x2c));
   func_00110480(D_0030809C, *(int *)(p + 0x2c), 8);
   func_00110330(*(int *)(p + 0x2c), 0);
 }

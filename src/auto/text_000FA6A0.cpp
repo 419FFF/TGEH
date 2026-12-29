@@ -381,7 +381,7 @@ unsigned char func_000FB030(undefined4 param_1, int *param_2)
 
 unsigned char func_000FB0E0(undefined4 param_1, int *param_2)
 {
-  int func_00110420(...);
+  int node_unlink(...);
   int func_00115410(...);
   int func_00115100(...);
   int func_00110480(...);
@@ -399,7 +399,7 @@ unsigned char func_000FB0E0(undefined4 param_1, int *param_2)
   puVar2 = *(undefined4 **)(*(int *)(iVar1 + 0x2c) + 0x2c);
   iVar3 = param_2[2];
   if (puVar2 != (undefined4 *)0x0) {
-    func_00110420(*(int *)(iVar1 + 0x2c),*puVar2);
+    node_unlink(*(int *)(iVar1 + 0x2c),*puVar2);
   }
   if ((*(byte *)(iVar3 + 0x10) & 8) != 0) {
     func_00115410(*(undefined4 *)(iVar3 + 0x98),0);

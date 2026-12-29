@@ -281,7 +281,7 @@ void func_000F4760(void)
   void func_00131990(char *);
   Object *find_object_by_name(char *);
   int func_00110300(Frame *, char *, int);
-  void func_00110420(int, Frame *);
+  void node_unlink(int, Frame *);
   void func_00110330(int, int);
   __declspec(align(16)) float light_matrix[16];
 
@@ -322,11 +322,11 @@ void func_000F4760(void)
   if (D_0032485C != 0)
     func_00110330(func_00110300(D_0032485C->frame, &D_001DCE18, 0x18), 0);
   if (D_00324884 != 0 && D_00324884->frame->parent != 0)
-    func_00110420(*D_00324884->frame->parent, D_00324884->frame);
+    node_unlink(*D_00324884->frame->parent, D_00324884->frame);
   if (D_0032485C != 0 && D_0032485C->frame->parent != 0)
-    func_00110420(*D_0032485C->frame->parent, D_0032485C->frame);
+    node_unlink(*D_0032485C->frame->parent, D_0032485C->frame);
   if (D_00324888 != 0 && D_00324888->frame->parent != 0)
-    func_00110420(*D_00324888->frame->parent, D_00324888->frame);
+    node_unlink(*D_00324888->frame->parent, D_00324888->frame);
   D_00324848 = 0;
   D_00324850 = 0;
   D_003248A0 = 0;
@@ -356,7 +356,7 @@ void _func_000F49D0(int char_name, char activate)
   void func_0009D640(F4Object *);
   void node_copy_front_matrix(F4Frame *, float *);
   void object_activate(F4Object *);
-  void func_00110420(int, F4Frame *);
+  void node_unlink(int, F4Frame *);
   int stricmp_ci(int, char *);
   void func_0009D280(F4Object *);
   void func_0009D780(F4Object *);
@@ -393,11 +393,11 @@ void _func_000F49D0(int char_name, char activate)
   object_activate(D_00307D00);
   object_activate(D_00307CFC);
   if (D_003080B0->frame->parent)
-    func_00110420(*D_003080B0->frame->parent, D_003080B0->frame);
+    node_unlink(*D_003080B0->frame->parent, D_003080B0->frame);
   if (D_00307D00->frame->parent)
-    func_00110420(*D_00307D00->frame->parent, D_00307D00->frame);
+    node_unlink(*D_00307D00->frame->parent, D_00307D00->frame);
   if (D_00307CFC->frame->parent)
-    func_00110420(*D_00307CFC->frame->parent, D_00307CFC->frame);
+    node_unlink(*D_00307CFC->frame->parent, D_00307CFC->frame);
   if (!stricmp_ci(char_name, &D_001D734C))
     g_player = D_003080B0;
   else if (!stricmp_ci(char_name, &D_001D42F0))

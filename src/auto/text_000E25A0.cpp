@@ -44,7 +44,7 @@ struct PathState {
 void func_0005CCC0(int);
 void func_000B56D0(void*,void*,void*,float);
 void func_0005C800(void);
-void func_00110420(int,int);
+void node_unlink(int,int);
 int find_object_by_name(void*);
 void func_00110480(int,int,int);
 extern int D_00313B60;
@@ -216,7 +216,7 @@ void func_000E2870()
 void func_000E2BD0(void)
 {
     struct Camera {
-        static void detach() { if (**(int **)(D_00313B60 + 0x2c)) func_00110420(**(int **)(D_00313B60 + 0x2c), D_00313B60); }
+        static void detach() { if (**(int **)(D_00313B60 + 0x2c)) node_unlink(**(int **)(D_00313B60 + 0x2c), D_00313B60); }
         static void attach(int parent) { func_00110480(parent, D_00313B60, 8); }
     };
     func_0005CCC0(0x13);

@@ -31,7 +31,7 @@ void func_00018200(int param_1)
   void mesh_get_bone_matrix(int, int, float *);
   void MatrixMultiplyInPlace(float *, float *);
   void func_00130590(float *);
-  void func_00110420(int, int);
+  void node_unlink(int, int);
   int func_000F8F40(int);
   void func_00110480(int, int, int);
   void node_set_matrix(int, float *, int);
@@ -114,7 +114,7 @@ void func_00018200(int param_1)
           *(float *)(data + 0x48) = 2.0f;
           *(int *)(data + 0x50) = shots[0];
           *(int *)(data + 0x54) = count;
-          func_00110420(*(int *)(shot + 0x2c), D_0030809C);
+          node_unlink(*(int *)(shot + 0x2c), D_0030809C);
           int object = func_000F8F40(MODEL);
           func_00110480(*(int *)(object + 0xe0), *(int *)(shot + 0x2c), 8);
           node_copy_front_matrix(MODEL, unused);

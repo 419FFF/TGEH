@@ -147,7 +147,7 @@ void _func_0009D280(S_000F4C90_Obj *);
 void object_activate(S_000F4C90_Obj *);
 void _func_0002D030(S_000F4C90_Obj *);
 void _func_00110480(int, S_000F4C90_Frame *, int);
-void _func_00110420(int, S_000F4C90_Frame *);
+void node_unlink(int, S_000F4C90_Frame *);
 int *object_get_property(S_000F4C90_Obj *, char *, int);
 void anim_play(int *, int, int, int, int, int);
 int stricmp_ci(char *, char *);
@@ -545,9 +545,9 @@ void _func_000F4C90(void)
 
     case 0x63:
         _func_0009D280(g_player);
-        _func_00110420(_D_00324844, _D_00324884->unk_0x2C);
-        _func_00110420(_D_00324844, _D_0032485C->unk_0x2C);
-        _func_00110420(_D_00324844, _D_00324888->unk_0x2C);
+        node_unlink(_D_00324844, _D_00324884->unk_0x2C);
+        node_unlink(_D_00324844, _D_0032485C->unk_0x2C);
+        node_unlink(_D_00324844, _D_00324888->unk_0x2C);
         if (_D_003248A0 != NULL && _D_00324850 != NULL) {
             anim = &_D_00324850->unk_0xE0;
             geom = _func_0011BDD0(*anim, 0);

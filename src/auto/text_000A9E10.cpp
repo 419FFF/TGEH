@@ -17,7 +17,7 @@ void func_000A9E10(void)
   static float next_time;
   extern float g_game_time, D_001D27F4, D_001D29F4, D_001D27EC, float_1_0, D_003130AC, D_001D7F9C;
   int func_001100A0(...); int func_00107C40(...); int object_activate(...); int func_0005CCC0(...);
-  int func_00110420(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...);
+  int node_unlink(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...);
   int func_00110480(...); int func_0005F7D0(...); int func_000F8FA0(...); int func_0002D7B0(...);
   int func_00103210(...); int sound_play(...); int func_0009D280(...); int func_0002DF20(...);
   int func_0012F120(...); int func_0012FD80(void *, float); int vec3_sub_in_place(...); int MatrixMultiplyInPlace(...);
@@ -73,7 +73,7 @@ void func_000A9E10(void)
       __declspec(align(16)) float pos_a[4], pos_b[4], offset[4];
       next_time = g_game_time + 2.0f;
       state = 3;
-      func_00110420(p, **(int **)(p + 0x2c));
+      node_unlink(p, **(int **)(p + 0x2c));
       func_001100A0(*(int *)(D_0031342C + 0xe0), &bounds);
       vec3_add(pos_a, *(int *)(D_0031342C + 0xe0), (int)bounds + 0x30);
       func_001100A0(*(int *)(D_00313090 + 0xe0), &bounds);

@@ -89,7 +89,7 @@ void __cdecl effect_start(char *name, int owner, int *matrix, unsigned char has_
     int vec3_rotate(...);
     int func_0012FD80(...);
     int func_0012F120(...);
-    int func_00110420(...);
+    int node_unlink(...);
     int func_000F8F40(...);
     int func_00110480(...);
     int func_0011DED0(...);
@@ -215,7 +215,7 @@ void __cdecl effect_start(char *name, int owner, int *matrix, unsigned char has_
         func_0012F120(rot_mtx);
         attach = *(int *)(slot + 0xc);
         if (*(int **)(attach + 0x2c) != 0) {
-            func_00110420(attach, **(int **)(attach + 0x2c));
+            node_unlink(attach, **(int **)(attach + 0x2c));
         }
         r = func_000F8F40(*(int *)(owner + 0x2c));
         *(int *)(slot + 0x14) = r;
@@ -515,7 +515,7 @@ void func_00092220(void)
 }
 
 #pragma optimize("y", on)
-void func_00092240(int param){extern int D_00306E40,D_00306E3C,D_00306E44,D_00306E48,D_00306E38;int func_0012F120(void*),func_00110420(int,int),node_set_matrix(int,void*,int),node_commit_matrix(int),func_000F8F40(int),func_00110480(int,int,int),func_0011E3A0(int,int),func_0011CFC0(int,int),func_0011DED0(int);__declspec(align(16)) float local[16];int a=D_00306E40;func_0012F120(local);if(*(int*)(D_00306E3C+0x2c))func_00110420(D_00306E3C,**(int**)(D_00306E3C+0x2c));node_set_matrix(D_00306E3C,local,0);node_commit_matrix(D_00306E3C);int b=func_000F8F40(*(int*)(param+0x2c));func_00110480(*(int*)(b+0xe0),D_00306E3C,8);D_00306E44=param;D_00306E48=b;func_0011E3A0(D_00306E40,0);func_0011CFC0(a+0x54,0x42200000);D_00306E38=0;func_0011DED0(D_00306E40);}
+void func_00092240(int param){extern int D_00306E40,D_00306E3C,D_00306E44,D_00306E48,D_00306E38;int func_0012F120(void*),node_unlink(int,int),node_set_matrix(int,void*,int),node_commit_matrix(int),func_000F8F40(int),func_00110480(int,int,int),func_0011E3A0(int,int),func_0011CFC0(int,int),func_0011DED0(int);__declspec(align(16)) float local[16];int a=D_00306E40;func_0012F120(local);if(*(int*)(D_00306E3C+0x2c))node_unlink(D_00306E3C,**(int**)(D_00306E3C+0x2c));node_set_matrix(D_00306E3C,local,0);node_commit_matrix(D_00306E3C);int b=func_000F8F40(*(int*)(param+0x2c));func_00110480(*(int*)(b+0xe0),D_00306E3C,8);D_00306E44=param;D_00306E48=b;func_0011E3A0(D_00306E40,0);func_0011CFC0(a+0x54,0x42200000);D_00306E38=0;func_0011DED0(D_00306E40);}
 #pragma optimize("", on)
 void func_00092300(void)
 {
@@ -536,7 +536,7 @@ void func_00092300(void)
 void _func_00092330(int obj)
 {
     extern int D_00306E4C, g_player, D_00306E38, D_00306E3C, D_00306E48, D_0030809C, D_00306E40;
-    int mesh_get_bone_matrix(...), node_copy_front_matrix(...), MatrixMultiplyInPlace(...), func_00110420(...), func_00110480(...), func_0011CFC0(...);
+    int mesh_get_bone_matrix(...), node_copy_front_matrix(...), MatrixMultiplyInPlace(...), node_unlink(...), func_00110480(...), func_0011CFC0(...);
     __declspec(align(16)) float bone[16];
     __declspec(align(16)) float world[16];
     unsigned int i;
@@ -554,7 +554,7 @@ void _func_00092330(int obj)
         }
         if (i == *(unsigned int *)(obj + 0x15c)) {
             D_00306E38 = 0;
-            func_00110420(*(int *)(D_00306E48 + 0xe0), D_00306E3C);
+            node_unlink(*(int *)(D_00306E48 + 0xe0), D_00306E3C);
             func_00110480(D_0030809C, D_00306E3C, 8);
         }
     }

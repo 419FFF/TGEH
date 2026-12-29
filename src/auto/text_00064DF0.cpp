@@ -64,7 +64,7 @@ void func_00064EB0(int param_1)
   extern int D_002F7718;
   int func_00110330(...);
   struct Local {
-    static void reparent(int frame) { int func_00110420(...); func_00110420(**(int **)(frame + 0x2c), frame); }
+    static void reparent(int frame) { int node_unlink(...); node_unlink(**(int **)(frame + 0x2c), frame); }
   };
   if (param_1 != 0) {
     keyframe_target = param_1;

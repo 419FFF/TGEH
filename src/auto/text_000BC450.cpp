@@ -34,7 +34,7 @@ void func_00068800(int);
 void func_00136450();
 int func_000F91D0(int);
 int func_000F86E0(int);
-void func_00110420(int, int*);
+void node_unlink(int, int*);
 void func_00110480(int*, int, int);
 void func_00124AD0();
 void func_00110760(int);
@@ -113,7 +113,7 @@ void func_000BC4A0(void)
   extern unsigned short D_0031151F;
   int func_00136450(...);
   extern int D_00314B2C;
-  int func_00110420(...);
+  int node_unlink(...);
   int func_00110480(...);
   int func_00012040(...);
   int func_000F8F40(...);
@@ -158,7 +158,7 @@ void func_000BC4A0(void)
   D_0031151F |= 2;
   func_00136450();
   handle = **(int **)(*(int *)(D_00314B2C + 0x2c) + 0x2c);
-  func_00110420(D_00313B60, **(int **)(D_00313B60 + 0x2c));
+  node_unlink(D_00313B60, **(int **)(D_00313B60 + 0x2c));
   func_00110480(handle, D_00313B60, 0);
   func_00012040(D_00307DF8, handle);
   g_scene = func_000F8F40(*(int *)(D_00314B2C + 0x2c));
@@ -188,7 +188,7 @@ void func_000BC4A0(void)
   func_0006B5A0(D_00314604, &D_001D2B50);
   func_0006B5A0(D_003147F4, &D_001D2B50);
   func_0006B5A0(D_003149E4, &D_001D2B50);
-  func_00110420(D_00313B60, **(int **)(D_00313B60 + 0x2c));
+  node_unlink(D_00313B60, **(int **)(D_00313B60 + 0x2c));
   func_00110480(*(int *)(find_object_by_name(&D_001D918C) + 0x2c), D_00313B60, 8);
   func_0005CCC0(7);
   func_0002D7B0(D_00307DF8, 1);
@@ -256,7 +256,7 @@ void func_000BC800(void)
   func_00136450();
   func_000F86E0(func_000F91D0((int)&D_001D8484));
   ent = func_000F91D0((int)&D_001D84D4);
-  func_00110420(D_00313B60, **(int ***)(D_00313B60 + 0x2c));
+  node_unlink(D_00313B60, **(int ***)(D_00313B60 + 0x2c));
   func_00110480(*(int **)(ent + 0xe0), D_00313B60, 0);
   g_scene = ent;
   D_0033116C = D_00314300;

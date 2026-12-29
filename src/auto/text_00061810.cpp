@@ -22,7 +22,7 @@ void _func_00061810(void)
   void node_copy_front_matrix(int, void *), func_0012F120(void *), func_0012FE20(void *, float, float, float);
   void func_0012F610(Vec3 *, void *), vec3_rotate_axis(void *, void *, Vec3 *, float);
   void node_set_matrix(void *, void *, int), func_0012F0F0(void *);
-  void func_00110420(void *, int), func_00110480(int, void *, int), node_commit_matrix(void *), func_000F8FA0(int);
+  void node_unlink(void *, int), func_00110480(int, void *, int), node_commit_matrix(void *), func_000F8FA0(int);
   __declspec(align(16)) float camMatrix[4][4];
   Vec3 axis;
 
@@ -65,7 +65,7 @@ void _func_00061810(void)
   if (((Pads *)D_00307D08)->inputs[D_00313A6C].pressed != 0) {
     func_0012F0F0(camMatrix);
     if (((Scene *)D_00307DF8)->model->next)
-      func_00110420(((Scene *)D_00307DF8)->model, ((Scene *)D_00307DF8)->model->next->unk0);
+      node_unlink(((Scene *)D_00307DF8)->model, ((Scene *)D_00307DF8)->model->next->unk0);
     func_00110480(((Scene *)D_00313B60)->model->unk0, ((Scene *)D_00307DF8)->model, 8);
     node_set_matrix(((Scene *)D_00307DF8)->model, camMatrix, 1);
     node_commit_matrix(((Scene *)D_00307DF8)->model);

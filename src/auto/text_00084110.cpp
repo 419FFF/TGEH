@@ -46,7 +46,7 @@ void func_000841F0(int param_1, int param_2)
   int func_00095B30(...);
   int func_001206B0(...);
   int func_0011F960(...);
-  int func_00110420(...);
+  int node_unlink(...);
   int iVar1;
   undefined4 uVar2;
   undefined4 uVar3;
@@ -70,7 +70,7 @@ void func_000841F0(int param_1, int param_2)
     func_00095B30(iVar1);
     func_001206B0();
     func_0011F960(uVar4);
-    func_00110420(iVar1,*(undefined4 *)(((undefined *)&D_002FBBE8) + iVar5));
+    node_unlink(iVar1,*(undefined4 *)(((undefined *)&D_002FBBE8) + iVar5));
   }
   return;
 }
@@ -89,7 +89,7 @@ void func_000842B0(int param_1, int param_2)
   int func_00095A30(...);
   int func_001206B0(...);
   int func_0011F960(...);
-  int func_00110420(...);
+  int node_unlink(...);
   int iVar1;
   undefined4 uVar2;
   int iVar3;
@@ -115,8 +115,8 @@ void func_000842B0(int param_1, int param_2)
     func_001206B0();
     func_0011F960(uVar2);
     if ((param_1 != 4) && (param_1 != 0x18)) {
-      func_00110420(iVar1,*(undefined4 *)(((undefined *)&D_002FBBE4) + iVar3));
-      func_00110420(iVar1,*(undefined4 *)(((undefined *)&D_002FBBE0) + iVar3));
+      node_unlink(iVar1,*(undefined4 *)(((undefined *)&D_002FBBE4) + iVar3));
+      node_unlink(iVar1,*(undefined4 *)(((undefined *)&D_002FBBE0) + iVar3));
     }
   }
   return;

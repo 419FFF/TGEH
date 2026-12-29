@@ -59,7 +59,7 @@ void func_000D65D0(void)
   int func_0009CBF0(...), func_00110300(...), func_000D5250(...), func_00110330(...);
   int func_00131310(...);
   int func_000D54E0(...), vec3_rotate(...), vec3_add(...), body_save_prev_matrices(...), object_get_property(...);
-  int func_0002D7B0(...), func_00110420(...), func_00110480(...), func_000B5520(...), func_000687C0(...);
+  int func_0002D7B0(...), node_unlink(...), func_00110480(...), func_000B5520(...), func_000687C0(...);
   extern undefined4 D_00313B00, g_scene, D_0031E4D0, D_0031E4C0, D_0031E4C4, D_0031E4E4, D_00313B60;
   extern float D_0031E4CC, D_0031E4C8, D_0031E4F4;
   extern undefined D_001DAF78, D_001DAF68, D_001DAF4C, D_001DAF3C, D_001DAF20, D_001DAF14, D_001DAF04;
@@ -160,7 +160,7 @@ void func_000D65D0(void)
   D_0031E4C8 = 0.0f;
   func_0002D7B0(g_player, 1);
   D_002EECA0 = 0x12;
-  func_00110420(D_00313B60, **(undefined4 **)(D_00313B60 + 0x2c));
+  node_unlink(D_00313B60, **(undefined4 **)(D_00313B60 + 0x2c));
   func_00110480(*(undefined4 *)(D_0031B9D0 + 0x2c), D_00313B60, 8);
   D_0031151E |= 0x80;
   D_0031E4F4 = 0.0f;

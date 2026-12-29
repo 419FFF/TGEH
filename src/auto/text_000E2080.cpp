@@ -46,7 +46,7 @@ struct PathState {
 void func_0005CCC0(int);
 void func_000B56D0(void*,void*,void*,float);
 void func_0005C800(void);
-void func_00110420(int,int);
+void node_unlink(int,int);
 int find_object_by_name(void*);
 void func_00110480(int,int,int);
 extern int D_00313B60;

@@ -330,7 +330,7 @@ void RotatingPlatform_Update(void)
 void _func_000D2750(void)
 {
     extern unsigned D_00308158, g_player;
-    int func_00103210(...); int func_00102E80(...); int func_00110420(...); int func_00110480(...);
+    int func_00103210(...); int func_00102E80(...); int node_unlink(...); int func_00110480(...);
     int func_00110330(...); int node_copy_front_matrix(...); int node_set_matrix(...); int node_commit_matrix(...);
     int func_000CC130(...); int func_000CD0A0(...); int object_get_property(...); int func_000CC7C0(...);
     int func_0005CCC0(...); int func_0002D7B0(...); int object_activate(...); int func_001033A0(...);
@@ -344,7 +344,7 @@ void _func_000D2750(void)
     D_0031A9F6=0; D_0031A9F4=1; D_0031A9F5=0;
     D_00311524 |= 2;
     func_00102E80(func_00103210(&D_001DAA80));
-    if (**(unsigned **)(D_00313B60+0x2c)) func_00110420(**(unsigned **)(D_00313B60+0x2c),D_00313B60);
+    if (**(unsigned **)(D_00313B60+0x2c)) node_unlink(**(unsigned **)(D_00313B60+0x2c),D_00313B60);
     func_00110480(**(unsigned **)(*(unsigned *)(D_00318D14+0x2c)+0x2c),D_00313B60,0);
     func_00110330(*(unsigned *)(D_00318D14+0x2c),0);
     func_00110330(*(unsigned *)(D_00318D10+0x2c),1);
@@ -353,7 +353,7 @@ void _func_000D2750(void)
     node_set_matrix(*(unsigned *)(D_00318D10+0x2c),child_mtx,1);
     node_commit_matrix(*(unsigned *)(D_00318D10+0x2c));
     unsigned parent=**(unsigned **)(*(unsigned *)(D_00318D10+0x2c)+0x2c);
-    if(parent) func_00110420(parent,*(unsigned *)(D_00318D10+0x2c));
+    if(parent) node_unlink(parent,*(unsigned *)(D_00318D10+0x2c));
     func_00110480(**(unsigned **)(*(unsigned *)(D_00318D14+0x2c)+0x2c),*(unsigned *)(D_00318D10+0x2c),8);
     func_000CC130();
     D_0031A9B0=0;D_0031A9C4=0;

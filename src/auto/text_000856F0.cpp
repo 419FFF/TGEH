@@ -169,7 +169,7 @@ offset=0;do{
 void func_00085BF0(int system)
 {
   float func_00131760(void);
-  int func_00110420(...);
+  int node_unlink(...);
   int func_00110480(...);
   int i;
   int *handle;
@@ -191,7 +191,7 @@ void func_00085BF0(int system)
     {
       D_002FDD9C = 0;
       D_002FDD98 = 0;
-      func_00110420(*handle, D_002FDDA0);
+      node_unlink(*handle, D_002FDDA0);
       func_00110480(D_0030809C, D_002FDDA0, 8);
     }
   }
@@ -285,7 +285,7 @@ void func_00085F80(void)
 void func_00085FA0(int param_1, int param_2, int param_3)
 {
   int func_0012F120(...);
-  int func_00110420(...);
+  int node_unlink(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_000F8F40(...);
@@ -308,7 +308,7 @@ void func_00085FA0(int param_1, int param_2, int param_3)
   }
   func_0012F120(local);
   if (*(int **)(D_002FDDA0 + 0x2c) != 0) {
-    func_00110420(D_002FDDA0, **(int **)(D_002FDDA0 + 0x2c));
+    node_unlink(D_002FDDA0, **(int **)(D_002FDDA0 + 0x2c));
   }
   node_set_matrix(D_002FDDA0, local, 0);
   node_commit_matrix(D_002FDDA0);

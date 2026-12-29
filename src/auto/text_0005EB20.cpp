@@ -227,7 +227,7 @@ void func_0005F110(void)
   extern float D_002EEE68;
   extern float D_002EEC50;
   extern float D_002EECA8;
-  int func_00110420(...);
+  int node_unlink(...);
   int func_00110480(...);
   int node_copy_front_matrix(...);
   int node_set_matrix(...);
@@ -238,7 +238,7 @@ void func_0005F110(void)
   float func_00131300(float);
   Matrix view;
   Matrix follow;
-  func_00110420(D_00313B60, **(int **)(D_00313B60 + 0x2c));
+  node_unlink(D_00313B60, **(int **)(D_00313B60 + 0x2c));
   func_00110480(**(int **)(*(int *)(D_002EED64 + 0x2c) + 0x2c), D_00313B60, 8);
   node_copy_front_matrix(*(int *)(D_002EED64 + 0x2c), &follow);
   follow.pos.y += 150.0f;

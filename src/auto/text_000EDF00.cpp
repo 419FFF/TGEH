@@ -147,7 +147,7 @@ static __declspec(noinline) void func_000EE290(bool animate)
   extern int D_00324638,D_0032463C,D_003246D0;
   int func_0009D280(...); int func_00110480(...); int func_0012F120(...); int func_0012FE20(...); int node_set_matrix(...); int node_commit_matrix(...);
   int object_activate(...);
-  int func_00110420(...);
+  int node_unlink(...);
   int vec3_sub_in_place(...);
   int matrix_multiply(...);
   int func_0012E590(...);
@@ -159,12 +159,12 @@ static __declspec(noinline) void func_000EE290(bool animate)
   if (!animate) {
     object_activate(D_00324638);
     object_activate(D_0032463C);
-    func_00110420(D_003246D0,*(undefined4 *)(D_00324638 + 0x2c));
-    func_00110420(D_003246D0,*(undefined4 *)(D_0032463C + 0x2c));
+    node_unlink(D_003246D0,*(undefined4 *)(D_00324638 + 0x2c));
+    node_unlink(D_003246D0,*(undefined4 *)(D_0032463C + 0x2c));
     object_activate(*(undefined4 *)(((undefined *)&D_00324620) + D_003246F4 * 4));
     object_activate(*(undefined4 *)(((undefined *)&D_00324620) + D_003246E8 * 4));
-    func_00110420(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246F4 * 4) + 0x2c));
-    func_00110420(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c));
+    node_unlink(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246F4 * 4) + 0x2c));
+    node_unlink(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c));
     return;
   }
   offset[0] = 0;
@@ -1619,13 +1619,13 @@ void func_000F33B0(int a0) {
 void func_000F33C0(void)
 {
  extern int D_001E59A4;
- void object_activate(int); void func_00110420(int,int);
+ void object_activate(int); void node_unlink(int,int);
  object_activate(D_00324620[D_003246F4]);
  object_activate(D_00324620[D_003246CC]);
  object_activate(D_00324620[D_003246E8]);
- func_00110420(D_003246D0,*(int *)(D_00324620[D_003246F4]+0x2c));
- func_00110420(D_003246D0,*(int *)(D_00324620[D_003246CC]+0x2c));
- func_00110420(D_003246D0,*(int *)(D_00324620[D_003246E8]+0x2c));
+ node_unlink(D_003246D0,*(int *)(D_00324620[D_003246F4]+0x2c));
+ node_unlink(D_003246D0,*(int *)(D_00324620[D_003246CC]+0x2c));
+ node_unlink(D_003246D0,*(int *)(D_00324620[D_003246E8]+0x2c));
  D_001E59A4=-1;
 }
 
@@ -1786,7 +1786,7 @@ char *get_localized_string(const char *);
 extern int D_001E59A4;
 
 int object_activate(int);
-int func_00110420(int, int);
+int node_unlink(int, int);
 #undef D_003246D4
 void _func_000F3890(void)
 {

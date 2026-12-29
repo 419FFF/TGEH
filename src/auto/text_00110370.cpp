@@ -34,7 +34,7 @@ void func_001103D0(void)
 }
 
 #pragma optimize("p", on)
-void func_00110420(int param_1, int param_2)
+void node_unlink(int param_1, int param_2)
 {
   int func_0010FC60(...);
   struct Link { int node; int f4; int f8; Link *next; };
@@ -104,7 +104,7 @@ static void func_0010F930(Node_0010F930 *node)
 void node_set_matrix(S_1105E0 *obj, unsigned int *param_2, char param_3)
 {
     extern int D_003291C0, D_00329238;
-    int func_0010FC60(...); int func_0010FDA0(...); int func_00110420(...); int func_00110480(...);
+    int func_0010FC60(...); int func_0010FDA0(...); int node_unlink(...); int func_00110480(...);
     int func_0010FBA0(...); int func_0012F4C0(...);
     int iVar2;
     int iVar5;
@@ -122,10 +122,10 @@ void node_set_matrix(S_1105E0 *obj, unsigned int *param_2, char param_3)
                         iVar5 = func_0010FDA0(obj, *p, param_2);
                         if (iVar5 != 0) {
                             iVar2 = p[4];
-                            func_00110420(*p, obj);
+                            node_unlink(*p, obj);
                             while (*(int *)(iVar5 + 0x2c) != 0 && (*(unsigned char *)(iVar5 + 0x20) & 8) == 0)
                                 iVar5 = **(int **)(iVar5 + 0x2c);
-                            func_00110420(iVar5, obj);
+                            node_unlink(iVar5, obj);
                             func_00110480(iVar5, obj, 8);
                             if (iVar2 != 0) func_0010FBA0(obj, iVar2);
                             break;
@@ -160,7 +160,7 @@ void node_set_matrix(S_1105E0 *obj, unsigned int *param_2, char param_3)
 #pragma optimize("", on)
 void func_00110760(int param_1)
 {
-  int func_00110420(...);
+  int node_unlink(...);
   extern undefined D_0032531C;
   int heap_free(...);
   undefined4 *puVar1;
@@ -172,7 +172,7 @@ void func_00110760(int param_1)
   do {
     puVar1 = (undefined4 *)*puVar3;
     while (puVar1 != (undefined4 *)0x0) {
-      func_00110420(param_1,*puVar1);
+      node_unlink(param_1,*puVar1);
       puVar1 = (undefined4 *)*puVar3;
     }
     puVar3 = puVar3 + 1;

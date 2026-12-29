@@ -19,7 +19,7 @@ void _func_000AA9D0(void)
   extern float g_vertex_x, g_vertex_y, g_vertex_z;
   int func_00110330(...);
   int func_001309B0(...);
-  int func_00110420(...);
+  int node_unlink(...);
   int func_00110480(...);
   int func_00120750(...);
   int func_00088610(...);
@@ -60,7 +60,7 @@ void _func_000AA9D0(void)
     iVar1 = *(int *)(D_0031312C + 0xe0);
     iVar2 = **(int **)(D_00313B60 + 0x2c);
     if (iVar2 != iVar1) {
-      func_00110420(iVar2, D_00313B60);
+      node_unlink(iVar2, D_00313B60);
       func_00110480(iVar1, D_00313B60, 8);
     }
     func_00110330(*(int *)(D_00313098 + 0xe0), 0);
@@ -69,7 +69,7 @@ void _func_000AA9D0(void)
     func_001206B0();
     func_00110330(*(int *)(D_00313098 + 0xe0), 1);
     if (iVar2 != iVar1) {
-      func_00110420(iVar1, D_00313B60);
+      node_unlink(iVar1, D_00313B60);
       func_00110480(iVar2, D_00313B60, 8);
     }
     func_000688D0();
@@ -180,7 +180,7 @@ void stargate_draw_overlay(void)
   extern float g_vertex_x, g_vertex_y, g_vertex_z;
   int func_00110330(...);
   int func_001309B0(...);
-  int func_00110420(...);
+  int node_unlink(...);
   int func_00110480(...);
   int func_00120750(...);
   int func_00088610(...);
@@ -217,14 +217,14 @@ void stargate_draw_overlay(void)
     tex = *(int *)(D_0031344C + 0xe0);
     old_tex = **(int **)(D_00313B60 + 0x2c);
     if (old_tex != tex) {
-      func_00110420(old_tex, D_00313B60);
+      node_unlink(old_tex, D_00313B60);
       func_00110480(tex, D_00313B60, 8);
     }
     func_00120750(D_00313B60, 0);
     func_00088610();
     func_001206B0();
     if (old_tex != tex) {
-      func_00110420(tex, D_00313B60);
+      node_unlink(tex, D_00313B60);
       func_00110480(old_tex, D_00313B60, 8);
     }
     func_000688D0();

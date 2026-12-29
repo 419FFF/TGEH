@@ -59,7 +59,7 @@ void func_000DA800(void)
   void node_commit_matrix(int);
   void func_0012E730(float *);
   void func_0002D7B0(int, int);
-  void func_00110420(int, int);
+  void node_unlink(int, int);
   void func_00110480(int, int, int);
   void vec3_scale_in_place(float *, float);
   void func_00110330(int, int);
@@ -187,7 +187,7 @@ void func_000DA800(void)
   *(int *)(game + 0xbf0) = 0;
   func_0002D7B0(D_00307DF8, 1);
   D_002EECA0 = 0;
-  func_00110420(D_00313B60, **(int **)(D_00313B60 + 0x2c));
+  node_unlink(D_00313B60, **(int **)(D_00313B60 + 0x2c));
   func_00110480(*(int *)(*(int *)scene + 0x2c), D_00313B60, 8);
   game[3] = 0;
   game[2] = 0;

@@ -15,7 +15,7 @@ void func_00014DD0(char *obj)
   void node_copy_front_matrix(int, void *);
   void node_set_matrix(int, void *, int);
   void node_commit_matrix(int);
-  void func_00110420(int, int);
+  void node_unlink(int, int);
   void func_00110480(int, int, int);
   void func_00110330(int, int);
   void func_000F8FA0(char *);
@@ -76,7 +76,7 @@ void func_00014DD0(char *obj)
     func_0012ED20(&step, &s->vel, frame_time);
     s->life -= frame_time;
     if (s->life <= 0.0f) {
-      func_00110420(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
+      node_unlink(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
       func_00110480(D_0030809C, *(int *)(obj + 0x2c), 8);
       func_00110330(*(int *)(obj + 0x2c), 0);
       func_000F8FA0(obj);
@@ -93,7 +93,7 @@ void func_00014DD0(char *obj)
         if (func_00014C40((int)obj, (int)&m3, s->flag) != 0.0f) {
           func_00078BC0(obj);
           if (s->sound != 0) func_00103990(s->sound, 0);
-          func_00110420(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
+          node_unlink(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
           func_00110480(D_0030809C, *(int *)(obj + 0x2c), 8);
           func_00110330(*(int *)(obj + 0x2c), 0);
           func_000F8FA0(obj);
@@ -181,7 +181,7 @@ void func_00014DD0(char *obj)
     func_0012ED20(&step, &s->vel, frame_time);
     s->life -= frame_time;
     if (s->life <= 0.0f) {
-      func_00110420(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
+      node_unlink(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
       func_00110480(D_0030809C, *(int *)(obj + 0x2c), 8);
       func_00110330(*(int *)(obj + 0x2c), 0);
       func_000F8FA0(obj);
@@ -198,7 +198,7 @@ void func_00014DD0(char *obj)
         if (func_00014C40((int)obj, (int)&m4, s->flag) != 0.0f) {
           func_00078BC0(obj);
           if (s->sound != 0) func_00103990(s->sound, 0);
-          func_00110420(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
+          node_unlink(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
           func_00110480(D_0030809C, *(int *)(obj + 0x2c), 8);
           func_00110330(*(int *)(obj + 0x2c), 0);
           func_000F8FA0(obj);

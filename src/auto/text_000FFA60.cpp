@@ -286,7 +286,7 @@ int __cdecl func_00100540(int arg)
     extern int *D_00324968[];
     int __cdecl func_0013F2E9(int, int);
     int __cdecl func_000F8810(int);
-    int __cdecl func_00110420(int, int);
+    int __cdecl node_unlink(int, int);
     int __cdecl func_0011BDD0(int, int);
     int __cdecl func_00110480(int, int, int);
     int __cdecl func_0009C1F0(int, int);
@@ -306,7 +306,7 @@ int __cdecl func_00100540(int arg)
     }
     e = *(int *)(s[0x280 / 4] + j * 0x18);
     func_000F8810(e);
-    func_00110420(e, **(int **)(e + 0x2c));
+    node_unlink(e, **(int **)(e + 0x2c));
     p = (int *)func_0011BDD0(*(int *)(e + 0xe0), 1);
     for (k = 0; k < *(unsigned short *)((char *)p + 4); k++)
         *(int *)(*(int *)(k * 0x30 + 0x28 + p[2]) + 0x54) = 0;

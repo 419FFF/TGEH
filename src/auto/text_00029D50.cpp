@@ -276,7 +276,7 @@ void func_0002A2C0(int obj)
     void func_00130590(float *);
     void node_set_matrix(int, float *, int);
     void node_commit_matrix(int);
-    void func_00110420(int, int);
+    void node_unlink(int, int);
     void func_00110480(int, int, int);
     void func_000F8FA0(int);
     int *state = *(int **)(obj + 0x110);
@@ -347,7 +347,7 @@ void func_0002A2C0(int obj)
     func_00130590(world_mat);
     node_set_matrix(*(int *)(obj + 0x2c), world_mat, 0);
     node_commit_matrix(*(int *)(obj + 0x2c));
-    func_00110420(**(int **)(*(int *)(obj + 0x2c) + 0x2c), *(int *)(obj + 0x2c));
+    node_unlink(**(int **)(*(int *)(obj + 0x2c) + 0x2c), *(int *)(obj + 0x2c));
     func_00110480(*(int *)(state[0x13] + 0xe0), *(int *)(obj + 0x2c), 8);
     func_000F8FA0(obj);
 }

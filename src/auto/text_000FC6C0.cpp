@@ -183,13 +183,13 @@ char func_000FCC40(void)
 
 static inline void unlinkObject(int obj)
 {
-  void func_00110420(int, int);
-  func_00110420(**(int **)(obj + 0x2c), obj);
+  void node_unlink(int, int);
+  node_unlink(**(int **)(obj + 0x2c), obj);
 }
 
 unsigned char func_000FCE40(void)
 {
-  struct Node { char unk0[0x2c]; int *link; static __forceinline void detach(Node *const &n) { void func_00110420(int, Node *); func_00110420(*n->link, n); } };
+  struct Node { char unk0[0x2c]; int *link; static __forceinline void detach(Node *const &n) { void node_unlink(int, Node *); node_unlink(*n->link, n); } };
   struct Holder { char unk0[0x2c]; Node *node; };
   extern int D_00324884, D_0032485C, D_00324888;
   int _func_000F8FA0(int);

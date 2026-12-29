@@ -260,7 +260,7 @@ void func_000C1390(void)
     int find_object_by_name(...);
     int func_00107C40(...);
     int node_commit_matrix(...);
-    int func_00110420(...);
+    int node_unlink(...);
     int func_00110480(...);
     int func_000687C0(...);
     int func_000BDE10(...);
@@ -285,7 +285,7 @@ void func_000C1390(void)
     node_set_matrix(*(int *)(g_player + 0x2c), m, 0);
     node_commit_matrix(*(int *)(g_player + 0x2c));
     p = *(int *)(g_player + 0x2c);
-    func_00110420(p, *(int *)*(int *)(p + 0x2c));
+    node_unlink(p, *(int *)*(int *)(p + 0x2c));
     p = *(int *)(obj + 0x2c);
     func_00110480(*(int *)*(int *)(p + 0x2c), *(int *)(g_player + 0x2c), 8);
     D_00314D94 = 1;
@@ -399,7 +399,7 @@ void func_000C1730(void)
 
 void func_000C1740(void) { extern char D_001D9794,D_001D9904; int find_object_by_name(...),func_00103210(...),func_00102E80(...); __m128 a[4]; __m128 b[4]; int *s; find_object_by_name(&D_001D9794); s=*(int**)(D_00314D90+0x110); node_copy_front_matrix(*(int*)(D_00314D90+0x2c),a); node_copy_front_matrix(*(int*)(g_player+0x2c),b); func_00102E80(func_00103210(&D_001D9904)); *s=0x11; find_object_by_name(&D_001D9794); **(int**)(D_00314D90+0x110)=0x11; }
 
-void func_000C17C0(void) { extern int D_00313B60,D_00308158; extern char D_001D7E9C,D_001D9A6C,D_001D9A5C,D_001D7D08; int func_000F91D0(...),func_00110420(...),func_00110480(...),node_commit_matrix(...),func_00110300(...),func_00110330(...); void func_000C1570(...); int p=func_000F91D0(&D_001D7E9C); func_00110420(D_00313B60,**(int**)(D_00313B60+0x2c)); func_00110480(*(int*)(p+0xe0),D_00313B60,8); func_000C1570(); node_commit_matrix(D_00313B60); func_00110330(func_00110300(*(int*)(D_00308158+0x2c),&D_001D9A6C,0x18),0); func_00110330(func_00110300(*(int*)(D_00308158+0x2c),&D_001D9A5C,0x18),0); int c=func_00110300(*(int*)(D_00308158+0x2c),&D_001D7D08,0x18); func_00110330(c,1); }
+void func_000C17C0(void) { extern int D_00313B60,D_00308158; extern char D_001D7E9C,D_001D9A6C,D_001D9A5C,D_001D7D08; int func_000F91D0(...),node_unlink(...),func_00110480(...),node_commit_matrix(...),func_00110300(...),func_00110330(...); void func_000C1570(...); int p=func_000F91D0(&D_001D7E9C); node_unlink(D_00313B60,**(int**)(D_00313B60+0x2c)); func_00110480(*(int*)(p+0xe0),D_00313B60,8); func_000C1570(); node_commit_matrix(D_00313B60); func_00110330(func_00110300(*(int*)(D_00308158+0x2c),&D_001D9A6C,0x18),0); func_00110330(func_00110300(*(int*)(D_00308158+0x2c),&D_001D9A5C,0x18),0); int c=func_00110300(*(int*)(D_00308158+0x2c),&D_001D7D08,0x18); func_00110330(c,1); }
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)

@@ -37,7 +37,7 @@ void func_00060ED0(void)
 {
   extern int D_00313B60, D_002EF008, g_game_time, D_002EF010, D_002EF000;
   extern char camera_ground_dirty;
-  int func_00110420(...);
+  int node_unlink(...);
   int func_0009DAC0(...);
   int func_00110480(...);
   int node_copy_front_matrix(...);
@@ -47,7 +47,7 @@ void func_00060ED0(void)
 
   int parent = **(int **)(D_00313B60 + 0x2c);
   if (parent)
-    func_00110420(parent, D_00313B60);
+    node_unlink(parent, D_00313B60);
   int node = func_0009DAC0(D_002EF008);
   func_00110480(node, D_00313B60, 0);
   node_copy_front_matrix(*(int *)(D_002EF008 + 0x2c), mat);

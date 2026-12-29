@@ -276,7 +276,7 @@ void _func_0005C6C0(void)
   int _func_000688D0(...);
   int _func_00060EC0(...);
   int _func_00063240(...);
-  int _func_00110420(...);
+  int node_unlink(...);
   int _func_00122710(...);
   int _func_0011C3E0(...);
   int heap_free(...);
@@ -290,7 +290,7 @@ void _func_0005C6C0(void)
   {
     while (((Lists *) D_00313B60)->head[i])
     {
-      _func_00110420(D_00313B60, *((Lists *) D_00313B60)->head[i]);
+      node_unlink(D_00313B60, *((Lists *) D_00313B60)->head[i]);
     }
   }
   _func_00122710(D_002EED60);

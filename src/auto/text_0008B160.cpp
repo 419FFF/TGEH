@@ -478,7 +478,7 @@ void func_0008BD80(void)
 // player's bone, raised by a per-character amount.
 void func_0008BDC0(int mode, float height)
 {
-  int func_00110420(...);
+  int node_unlink(...);
   int func_00110480(...);
   int func_0012F120(...);
   int func_0010FF70(...);
@@ -494,7 +494,7 @@ void func_0008BDC0(int mode, float height)
   switch (mode) {
   case 0:
     if (!D_002FE020) {
-      func_00110420(D_0030809C, D_002FE018);
+      node_unlink(D_0030809C, D_002FE018);
       func_00110480(*(int *)(g_player + 0x2c), D_002FE018, 8);
       func_0012F120(transform);
       transform[3][1] = height;
@@ -506,7 +506,7 @@ void func_0008BDC0(int mode, float height)
     break;
   case 1:
     if (!D_002FE020) {
-      func_00110420(D_0030809C, D_002FE018);
+      node_unlink(D_0030809C, D_002FE018);
       func_00110480(*(int *)(g_player + 0x2c), D_002FE018, 8);
       func_0012F120(transform);
       transform[3][1] = height;
@@ -538,7 +538,7 @@ void func_0008BDC0(int mode, float height)
 #pragma optimize("", on)
 void func_0008BFB0(int param_1)
 {
-  int func_00110420(...);
+  int node_unlink(...);
   extern int g_player;
   int func_00110480(...);
   extern int D_0030809C;
@@ -560,14 +560,14 @@ void func_0008BFB0(int param_1)
   if (param_1 >= 0) {
     if (param_1 > 1) {
       if (param_1 == 2) {
-        func_00110420(*(int *)(g_player + 0x2c),D_002FE024);
+        node_unlink(*(int *)(g_player + 0x2c),D_002FE024);
         func_00110480(D_0030809C,D_002FE024,8);
         func_0011DEF0(D_002FE028);
         ((R *)D_002FE028)->reset();
         D_002FE02C = 0;
       }
     } else {
-      func_00110420(*(int *)(g_player + 0x2c),D_002FE018);
+      node_unlink(*(int *)(g_player + 0x2c),D_002FE018);
       func_00110480(D_0030809C,D_002FE018,8);
       func_0011DEF0(D_002FE01C);
       ((R *)D_002FE01C)->reset();

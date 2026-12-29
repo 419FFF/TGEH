@@ -218,7 +218,7 @@ void _func_00013650(int param_1)
   int func_0007A5C0(...);
   int func_000F8FA0(...);
   int func_000F91D0(...);
-  int func_00110420(...);
+  int node_unlink(...);
   int func_00110480(...);
   int object_activate(...);
   int anim;
@@ -249,7 +249,7 @@ void _func_00013650(int param_1)
           func_000F8FA0(param_1);
         }
         anim = func_000F91D0(*(int *)(*(int *)(param_1 + 0x20) + 8));
-        func_00110420(*(int *)(param_1 + 0x2c), **(int **)(*(int *)(param_1 + 0x2c) + 0x2c));
+        node_unlink(*(int *)(param_1 + 0x2c), **(int **)(*(int *)(param_1 + 0x2c) + 0x2c));
         func_00110480(*(int *)(anim + 0xe0), *(int *)(param_1 + 0x2c), 8);
         object_activate(param_1);
         *(unsigned short *)(param_1 + 0x10) = (*(unsigned short *)(param_1 + 0x10) & 0xff7f) | 0x100;

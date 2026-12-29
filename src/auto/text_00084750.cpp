@@ -205,7 +205,7 @@ void func_000851F0(int param_1, int param_2)
   extern char D_002FDD68[], D_002FDD64[];
   extern int D_0030809C;
   int func_000F8F40(...);
-  int func_00110420(...);
+  int node_unlink(...);
   int func_00110480(...);
   struct Target { char unk0[0x20]; float alive; char unk24[0x34]; };
   unsigned int i;
@@ -219,7 +219,7 @@ void func_000851F0(int param_1, int param_2)
       for (unsigned int k = 0; k < 3; k++) {
         if (*(int *)(D_002FDD68 + k * 0x10) == param_1) {
           int obj = func_000F8F40(param_2);
-          func_00110420(*(int *)(obj + 0xe0), *(int *)(D_002FDD64 + k * 0x10));
+          node_unlink(*(int *)(obj + 0xe0), *(int *)(D_002FDD64 + k * 0x10));
           func_00110480(D_0030809C, *(int *)(D_002FDD64 + k * 0x10), 8);
         }
       }
@@ -308,7 +308,7 @@ void func_000854E0(int param_1, int result)
   extern char D_002FDD64[], D_002FDD70[];
   extern unsigned int D_002FDD80, D_002FDD90, D_002FDD94, D_003080F4;
   extern char D_002FDD74, D_002FDD84;
-  int node_copy_front_matrix(...), func_00110420(...), node_set_matrix(...), node_commit_matrix(...), func_000F8F40(...), func_00110480(...), func_0011E3A0(...), func_0011DED0(...);
+  int node_copy_front_matrix(...), node_unlink(...), node_set_matrix(...), node_commit_matrix(...), func_000F8F40(...), func_00110480(...), func_0011E3A0(...), func_0011DED0(...);
   float func_00131760(void);
   extern float float_0_1, D_001D29D8, D_001D2C00, D_001D27EC, D_001D28C0, float_1_0;
   unsigned int best = 999999999;
@@ -330,7 +330,7 @@ void func_000854E0(int param_1, int result)
   node_copy_front_matrix(*(int *)(param_1 + 0x2c), xform);
   prev_node = *(int **)(*slot + 0x2c);
   if (prev_node)
-    func_00110420(*slot, *prev_node);
+    node_unlink(*slot, *prev_node);
   node_set_matrix(*slot, xform, 0);
   node_commit_matrix(*slot);
   owner = func_000F8F40(*(int *)(param_1 + 0x2c));

@@ -147,7 +147,7 @@ void func_000A9660(void)
 {
   int func_00110300(...);
   void func_000F8810(...);
-  void func_00110420(...);
+  void node_unlink(...);
   char *func_000F91D0(...);
   void func_00110480(...);
   void func_0009C1F0(...);
@@ -193,7 +193,7 @@ void func_000A9660(void)
 
   D_00313158 = (char *)func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7F74, 0);
   func_000F8810(D_00313158);
-  func_00110420(D_00313158, **(int **)(D_00313158 + 0x2c));
+  node_unlink(D_00313158, **(int **)(D_00313158 + 0x2c));
   func_00110480(*(int *)(func_000F91D0(D_001D7F70) + 0xe0), D_00313158, 8);
   func_00110480(*(int *)(func_000F91D0(D_001D289C) + 0xe0), D_00313158, 8);
   func_0009C1F0(D_00313158, -5);

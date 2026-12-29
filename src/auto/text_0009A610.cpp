@@ -33,7 +33,7 @@ void func_0009A610(void)
   int func_000AFD00(...);
   extern undefined4 D_00307DD4;
   extern undefined4 D_00313B60;
-  int func_00110420(...);
+  int node_unlink(...);
   int func_00105CC0(...);
   int func_00070D60(...);
   int func_00109650(...);
@@ -123,7 +123,7 @@ void func_0009A610(void)
   func_000486C0(D_00307D10);
   func_000AFD00(D_00307DD4);
   if (*(undefined4 **)(D_00313B60 + 0x2c) != (undefined4 *)0x0) {
-    func_00110420(D_00313B60,**(undefined4 **)(D_00313B60 + 0x2c));
+    node_unlink(D_00313B60,**(undefined4 **)(D_00313B60 + 0x2c));
   }
   func_00105CC0();
   func_000688D0();

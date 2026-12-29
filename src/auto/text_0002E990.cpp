@@ -75,7 +75,7 @@ void func_0002E990(int param_1, char param_2)
   extern int g_player;
   extern unsigned int D_003268B0;
   int light_create(...), func_0011FD30(...), func_00088840(...), func_0010FB70(...);
-  int func_0009C1F0(...), func_00088900(...), func_00110420(...);
+  int func_0009C1F0(...), func_00088900(...), node_unlink(...);
   int *piVar1;
   int iVar2;
   unsigned int uVar3;
@@ -119,7 +119,7 @@ void func_0002E990(int param_1, char param_2)
           func_00088900(*piVar1);
         }
       }
-      func_00110420(*(int *)(g_player + 0x2c), D_002EEAB8);
+      node_unlink(*(int *)(g_player + 0x2c), D_002EEAB8);
       func_0009C1F0(*(int *)(g_player + 0x2c), 0);
     }
     D_002EEABC = param_2;

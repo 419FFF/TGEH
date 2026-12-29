@@ -562349,6 +562349,7 @@
   "func_0010F750": "object_create",
   "func_00110000": "node_commit_matrix",
   "func_00110060": "node_copy_front_matrix",
+  "func_00110420": "node_unlink",
   "func_001105E0": "node_set_matrix",
   "func_00110E00": "triangle_intersects_box",
   "func_00112250": "obb_overlap_test",

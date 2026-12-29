@@ -11,7 +11,7 @@ void func_00089A60(void)
   int func_00110760(...);
   int func_0011B990(...);
   int func_000F8F40(...);
-  int func_00110420(...);
+  int node_unlink(...);
   int object_activate(...);
   int func_0013B380(...);
   int iVar1;
@@ -24,9 +24,9 @@ void func_00089A60(void)
   if (D_002FDF64) {
     iVar1 = *(int *)(func_000F8F40(*(int *)(g_player + 0x2c)) + 0xe0);
     if (*(int *)(iVar1 + 0x2c)) {
-      func_00110420(**(int **)(iVar1 + 0x2c), D_002FDF68);
+      node_unlink(**(int **)(iVar1 + 0x2c), D_002FDF68);
     } else {
-      func_00110420(iVar1, D_002FDF68);
+      node_unlink(iVar1, D_002FDF68);
     }
     object_activate(*(int *)(*(int *)(g_player + 0x110) + 0x1b4));
     D_002FDF64 = 0;
