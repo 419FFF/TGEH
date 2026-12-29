@@ -19,7 +19,7 @@ void func_000A8AC0()
   extern float D_00313044, frame_time, D_001D27F4, float_0_0, float_1_0, D_001D4508;
   extern unsigned int *D_00313048;
   extern char D_001D7B64;
-  int func_00110330(...), sound_play(...), func_00048430(...), func_0012F120(...), func_0012ECA0(...), vec3_cross(...), node_commit_matrix(...), node_copy_front_matrix(...), node_set_matrix(...), func_00102E80(...), func_0009CB40(...), func_001100A0(...);
+  int func_00110330(...), sound_play(...), func_00048430(...), func_0012F120(...), vec3_scale_in_place(...), vec3_cross(...), node_commit_matrix(...), node_copy_front_matrix(...), node_set_matrix(...), func_00102E80(...), func_0009CB40(...), func_001100A0(...);
   float func_0012EA60(...);
   int func_001031A0(int, float);
   A8AC0Work work;
@@ -42,7 +42,7 @@ void func_000A8AC0()
       *(int *)&frame[8] = *(int *)&work.basis.tangent[0];
       *(int *)&frame[9] = *(int *)&work.basis.tangent[1];
       *(int *)&frame[10] = *(int *)&work.basis.tangent[2];
-      func_0012ECA0(&frame[8], 0xbf800000);
+      vec3_scale_in_place(&frame[8], 0xbf800000);
       *(int *)&work.basis.up[0] = 0;
       *(int *)&work.basis.up[1] = 0x3f800000;
       *(int *)&work.basis.up[2] = 0;

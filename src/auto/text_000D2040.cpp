@@ -56,7 +56,7 @@ void _func_000D2040(void)
   void _func_0012F310(float *, float *);
   void _func_0012F250(float *, float *, float *);
   void _func_0012E6D0(float *, float *, float *);
-  void _func_0012ECA0(float *, float);
+  void vec3_scale_in_place(float *, float);
   void _func_0012E5F0(float *, float *, float *);
   void MatrixMultiplyInPlace(float *, float *);
   void node_set_matrix(unsigned, float *, int);
@@ -165,7 +165,7 @@ void _func_000D2040(void)
       D_00318DF4 = D_0031AC90;
     }
       _func_0012E6D0(offset, D_00318E14, D_00318E08);
-      _func_0012ECA0(offset, D_00318E04);
+      vec3_scale_in_place(offset, D_00318E04);
       _func_0012E5F0(blend + 12, D_00318E08, offset);
       MatrixMultiplyInPlace(blend, proj);
       node_set_matrix(target, blend, 1);

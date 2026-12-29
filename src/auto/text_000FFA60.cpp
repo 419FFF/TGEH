@@ -167,14 +167,14 @@ void func_000FFAE0(void)
 
 int func_00100230(int key){extern int* D_00324BA4;extern int* D_00324BB0;int *p=D_00324BA4;while(p){int *v=(int*)p[2];if(v[3]==key)return (int)v;p=(int*)p[0];}p=D_00324BB0;while(p){int *v=(int*)p[2];if(v[3]==key)return (int)v;p=(int*)p[0];}return 0;}
 
-int func_00100270(int key,int a,int* xyz,int d,unsigned char flag){extern int* D_00324BA4;extern int* D_00324BB0;extern int D_00307D04;int func_00116800(...),func_00116A90(...),func_001100D0(...),func_00116820(...),func_0011C3E0(...),list_push_front(...);void vec3_sub(...);float func_0012EA60(...);void func_0012ECA0(...);int *p;int obj;
+int func_00100270(int key,int a,int* xyz,int d,unsigned char flag){extern int* D_00324BA4;extern int* D_00324BB0;extern int D_00307D04;int func_00116800(...),func_00116A90(...),func_001100D0(...),func_00116820(...),func_0011C3E0(...),list_push_front(...);void vec3_sub(...);float func_0012EA60(...);void vec3_scale_in_place(...);int *p;int obj;
   for(p=D_00324BA4;p;p=(int*)p[0]){obj=p[2];if(*(int*)(obj+0xc)==key)break;}
   if(!p){for(p=D_00324BB0;p;p=(int*)p[0]){obj=p[2];if(*(int*)(obj+0xc)==key)break;}}
   if(!p){func_00116800(D_00307D04);obj=func_00116A90(0xa0,1,1);*(int*)(obj+0xc)=key;func_001100D0(key,obj+0x10);func_00116820();}
   else func_0011C3E0(obj);
   list_push_front(&D_00324BA4,obj,obj);
   int *v=(int*)(obj+0x5c);v[0]=xyz[0];v[1]=xyz[1];v[2]=xyz[2];
-  vec3_sub(obj+0x68,v,obj+0x50);func_0012EA60(obj+0x68);func_0012ECA0(obj+0x68,d);
+  vec3_sub(obj+0x68,v,obj+0x50);func_0012EA60(obj+0x68);vec3_scale_in_place(obj+0x68,d);
   *(unsigned char*)(obj+0x90)=flag;*(int*)(obj+0x94)=a;return obj;}
 
 int func_00100340(int key, int a, unsigned int *xyz, int d, unsigned char flag)
@@ -481,4 +481,4 @@ extern void _func_00116820();
 extern void _func_0011C3E0(int);
 extern int vec3_sub(unsigned int, unsigned int, unsigned int);
 extern void _func_0012EA60(unsigned int);
-extern void _func_0012ECA0(unsigned int, int);
+extern void vec3_scale_in_place(unsigned int, int);

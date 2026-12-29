@@ -421,7 +421,7 @@ bool triangle_intersects_box(float *center, float radius, float *v0, float *v1, 
   float func_0012EA60(float *);
   float func_0012E8C0(float *, float *);
   unsigned char func_00110A20(float, float, float, float, float *);
-  void func_0012ECA0(float *, float);
+  void vec3_scale_in_place(float *, float);
   float Vec3Normalize(float *, float *);
   float min, max, depth;
   float a[4], c[4], b[4];
@@ -439,42 +439,42 @@ bool triangle_intersects_box(float *center, float radius, float *v0, float *v1, 
   if (!func_00110A20(min, min, -radius, radius, &depth)) return false;
 
   func_0012EA60(edge1);
-  func_0012ECA0(edge1, -func_0012E8C0(edge1, a));
+  vec3_scale_in_place(edge1, -func_0012E8C0(edge1, a));
   vec3_add(axis1, a, edge1);
   func_0012EA60(axis1);
-  func_0012ECA0(axis1, -1.0f);
+  vec3_scale_in_place(axis1, -1.0f);
   func_001107C0(&min, &max, func_0012E8C0(a, axis1), func_0012E8C0(b, axis1), func_0012E8C0(c, axis1));
   if (!func_00110A20(min, max, -radius, radius, &depth)) return false;
 
   func_0012EA60(edge2);
-  func_0012ECA0(edge2, -func_0012E8C0(edge2, b));
+  vec3_scale_in_place(edge2, -func_0012E8C0(edge2, b));
   vec3_add(axis2, b, edge2);
   func_0012EA60(axis2);
-  func_0012ECA0(axis2, -1.0f);
+  vec3_scale_in_place(axis2, -1.0f);
   func_001107C0(&min, &max, func_0012E8C0(a, axis2), func_0012E8C0(b, axis2), func_0012E8C0(c, axis2));
   if (!func_00110A20(min, max, -radius, radius, &depth)) return false;
 
   vec3_sub(edge3, a, c);
   func_0012EA60(edge3);
-  func_0012ECA0(edge3, -func_0012E8C0(edge3, c));
+  vec3_scale_in_place(edge3, -func_0012E8C0(edge3, c));
   vec3_add(axis3, c, edge3);
   func_0012EA60(axis3);
-  func_0012ECA0(axis3, -1.0f);
+  vec3_scale_in_place(axis3, -1.0f);
   func_001107C0(&min, &max, func_0012E8C0(a, axis3), func_0012E8C0(b, axis3), func_0012E8C0(c, axis3));
   if (!func_00110A20(min, max, -radius, radius, &depth)) return false;
 
   Vec3Normalize(axisA, a);
-  func_0012ECA0(axisA, -1.0f);
+  vec3_scale_in_place(axisA, -1.0f);
   func_001107C0(&min, &max, func_0012E8C0(a, axisA), func_0012E8C0(b, axisA), func_0012E8C0(c, axisA));
   if (!func_00110A20(min, max, -radius, radius, &depth)) return false;
 
   Vec3Normalize(axisB, b);
-  func_0012ECA0(axisB, -1.0f);
+  vec3_scale_in_place(axisB, -1.0f);
   func_001107C0(&min, &max, func_0012E8C0(a, axisB), func_0012E8C0(b, axisB), func_0012E8C0(c, axisB));
   if (!func_00110A20(min, max, -radius, radius, &depth)) return false;
 
   Vec3Normalize(axisC, c);
-  func_0012ECA0(axisC, -1.0f);
+  vec3_scale_in_place(axisC, -1.0f);
   func_001107C0(&min, &max, func_0012E8C0(a, axisC), func_0012E8C0(b, axisC), func_0012E8C0(c, axisC));
   if (!func_00110A20(min, max, -radius, radius, &depth)) return false;
   return true;

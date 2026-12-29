@@ -259,7 +259,7 @@ void witch_update(void)
   float func_000A2310(char *);
   int func_000A2370(char *);
   void func_0012E5F0(void *, void *, void *);
-  void func_0012ECA0(void *, float);
+  void vec3_scale_in_place(void *, float);
   void MatrixStore(void *, void *);
   int func_001031C0(char *, void *);
   void func_00103990(int, int);
@@ -326,7 +326,7 @@ void witch_update(void)
       mesh_get_bone_matrix(*(int *)(witch + 0x98), D_003244CC, &head);
       Vec4 *head_pos = &head.row[3];
       func_0012E5F0(&mid, head_pos, head_pos);
-      func_0012ECA0(&mid, 0.5f);
+      vec3_scale_in_place(&mid, 0.5f);
       node_copy_front_matrix(*(int *)(witch + 0x2c), &m);
       MatrixStore(&D_003241A0, &m);
       func_0012F7A0(&mid, &m);

@@ -72,7 +72,7 @@ void _func_00033000(void *a, char *s)
   int func_0012F010(...);
   void MatrixScale(void *, float);
   int MatrixAdd(...);
-  void func_0012ECA0(void *, float);
+  void vec3_scale_in_place(void *, float);
   int vec3_sub_in_place(...);
   float *mp;
   float old44;
@@ -359,7 +359,7 @@ void _func_00033000(void *a, char *s)
     pos[0] = ILD(s, 0x3ac);
     pos[1] = ILD(s, 0x3b0);
     pos[2] = ILD(s, 0x3b4);
-    func_0012ECA0(pos, t);
+    vec3_scale_in_place(pos, t);
     vec3_rotate(pos, s + 0x360);
     vec3_sub_in_place(s + 0x40, pos);
     if (anim_is_playing((int)a + 0x64) == 0)

@@ -11,7 +11,7 @@ int vec3_add_to(...);
 int func_0012EA60(...);
 int vec3_scale(...);
 int func_00068DA0(...);
-int func_0012ECA0(...);
+int vec3_scale_in_place(...);
 int func_000120B0(...);
 int func_0012F7A0(...);
 int vec3_sub(...);
@@ -69,7 +69,7 @@ void node_set_matrix(int, GhostMtx *, int);
 void func_0012E590(GhostVec3 *, const GhostVec3 *);
 void func_0012ED20(GhostVec3 *, const GhostVec3 *, float);
 void func_0012E6D0(GhostVec3 *, const GhostVec3 *, const GhostVec3 *);
-void func_0012ECA0(GhostVec3 *, float);
+void vec3_scale_in_place(GhostVec3 *, float);
 void func_0012F7A0(GhostVec3 *, const GhostMtx *);
 float func_0012EA60(GhostVec3 *);
 float func_0012E940(const GhostVec3 *);
@@ -127,7 +127,7 @@ void func_000C0B90(Ghost *ghost)
         ghost->state = 4;
         ghost->timer = g_game_time + 5.0f;
         func_0012EA60(&ghost->velocity);
-        func_0012ECA0(&ghost->velocity, 50.0f);
+        vec3_scale_in_place(&ghost->velocity, 50.0f);
         break;
     case 4: {
         GhostTimer *anim = (GhostTimer *)ghost->anim;
@@ -150,7 +150,7 @@ void func_000C0B90(Ghost *ghost)
         func_0012E590(&ghost->velocity, &accel);
         float speed = func_0012E940(&ghost->velocity);
         if (speed > 200.0f)
-            func_0012ECA0(&ghost->velocity, 200.0f / speed);
+            vec3_scale_in_place(&ghost->velocity, 200.0f / speed);
         func_0012ED20(&step, &ghost->velocity, frame_time);
         func_0012E590(&m.pos, &step);
         if (ghost->timer < g_game_time)
@@ -159,7 +159,7 @@ void func_000C0B90(Ghost *ghost)
     }
     case 5:
         ghost->state = 6;
-        func_0012ECA0(&ghost->velocity, -1.0f);
+        vec3_scale_in_place(&ghost->velocity, -1.0f);
         break;
     case 6: {
         GhostColor up = { 0.0f, 1.0f, 0.0f, 0.3f };
@@ -176,7 +176,7 @@ void func_000C0B90(Ghost *ghost)
         func_0012E590(&ghost->velocity, &accel);
         float speed = func_0012E940(&ghost->velocity);
         if (speed > 400.0f)
-            func_0012ECA0(&ghost->velocity, 400.0f / speed);
+            vec3_scale_in_place(&ghost->velocity, 400.0f / speed);
         func_0012ED20(&step, &ghost->velocity, frame_time);
         func_0012E590(&m.pos, &step);
         if (ghost->timer < g_game_time)
@@ -218,7 +218,7 @@ void func_000C0B90(Ghost *ghost)
             node_copy_front_matrix(ghost->model, &m);
             func_0012E590(&m.pos, &ghost->velocity);
             Vec3Normalize(&push, &ghost->velocity);
-            func_0012ECA0(&push, (float)*(int *)(info + 0x310));
+            vec3_scale_in_place(&push, (float)*(int *)(info + 0x310));
             func_0012E590(&m.pos, &push);
             node_set_matrix(ghost->model, &m, 0);
         }
@@ -338,7 +338,7 @@ void func_000C1570(void)
   int func_001100A0(...);
   extern int g_player, D_00314D90, D_00313B60;
   int vec3_add(...);
-  int func_0012ECA0(...);
+  int vec3_scale_in_place(...);
   extern float D_001D9A58, D_00314DE8, D_001D9A54;
   int func_00130620(...);
   int func_00130590(...);
@@ -350,7 +350,7 @@ void func_000C1570(void)
   func_001100A0(*(int *)(g_player + 0x2c), &pa);
   func_001100A0(*(int *)(D_00314D90 + 0x2c), &pb);
   vec3_add(v, pa + 12, pb + 12);
-  func_0012ECA0(v, 0x3f000000);
+  vec3_scale_in_place(v, 0x3f000000);
   v[1] = v[1] + 200.0f;
   t[0] = (pa[12] < pb[12] ? pa[12] : pb[12]) - D_001D9A58;
   t[1] = v[1] + 100.0f;

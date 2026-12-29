@@ -19,7 +19,7 @@ void _func_000195A0(int param_1)
     void func_0012FD80(float *, float);
     void func_0012FCF0(float *, float);
     void func_0012FC50(float *, float);
-    void func_0012ECA0(float *, float);
+    void vec3_scale_in_place(float *, float);
     void MatrixMultiplyInPlace(float *, float *);
     void vec3_sub_in_place(float *, float *);
     void func_0012E590(float *, float *);
@@ -196,7 +196,7 @@ void _func_000195A0(int param_1)
 
     func_0012F120(bone.m[0]);
     float squash = 1.0f - sway / (s->body->height * 2.0f);
-    func_0012ECA0(bone.m[1], squash);
+    vec3_scale_in_place(bone.m[1], squash);
     bone.m[3][1] += (1.0f - squash) * (s->body->height + s->body->y);
     func_0010FF70((int)s->body, bone.m[0]);
 

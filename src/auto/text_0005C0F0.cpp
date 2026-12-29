@@ -113,7 +113,7 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float radius)
   void func_0011AF80(void *, void *, float, void *);
   void vec3_scale(CameraPoint *, CameraPoint *, float);
   void vec3_add_to(CameraBits *, CameraPoint *);
-  void func_0012ECA0(CameraPoint *, float);
+  void vec3_scale_in_place(CameraPoint *, float);
   void vec3_sub_in_place(CameraPoint *, CameraPoint *);
   float fabs_f(float);
   float vec3_length_sq(CameraPoint *);
@@ -210,7 +210,7 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float radius)
             motion->velocity.y *= 0.5f;
             motion->velocity.z *= 0.75f;
           }
-          func_0012ECA0(&normal, 2.0f * func_0012E8C0(&motion->velocity, &normal));
+          vec3_scale_in_place(&normal, 2.0f * func_0012E8C0(&motion->velocity, &normal));
           vec3_sub_in_place(&motion->velocity, &normal);
           if (vec3_length_sq(&motion->velocity) < 1.0f)
           {

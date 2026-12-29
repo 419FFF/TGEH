@@ -38,7 +38,7 @@ void camera_update(char smooth)
   extern float D_001D35F8;
   extern float float_1_0;
   extern float g_cameraLookAt, D_002EEE74, D_002EEE78;
-  void func_0012ECA0(float *, float);
+  void vec3_scale_in_place(float *, float);
   float func_0012E9B0(...);
   extern float D_001D333C;
   int func_0005D480(...);
@@ -150,9 +150,9 @@ void camera_update(char smooth)
   }
   if (smooth) {
     // weighted average of the old look-at point and the new target
-    func_0012ECA0(&g_cameraLookAt, smoothing);
+    vec3_scale_in_place(&g_cameraLookAt, smoothing);
     func_0012E590(&g_cameraLookAt, target);
-    func_0012ECA0(&g_cameraLookAt, 1.0f / (smoothing + 1.0f));
+    vec3_scale_in_place(&g_cameraLookAt, 1.0f / (smoothing + 1.0f));
   } else {
     g_cameraLookAt = target[0];
     D_002EEE74 = target[1];

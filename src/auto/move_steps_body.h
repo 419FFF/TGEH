@@ -12,7 +12,7 @@
   int func_0012F310(...);
   int func_0012F250(...);
   char obb_overlap_test(...);
-  int func_0012ECA0(void *, float);
+  int vec3_scale_in_place(void *, float);
   float Vec3Normalize(...);
   float vec3_length_sq(...);
   int func_0012E6D0(...);
@@ -157,10 +157,10 @@
       }
 #endif
     }
-    func_0012ECA0(&dir, step);
+    vec3_scale_in_place(&dir, step);
     n = (int)(len / step);
     Vec3Normalize(&rem, &v);
-    func_0012ECA0(&rem, len - n * step);
+    vec3_scale_in_place(&rem, len - n * step);
     for (j = 0; j != n + 1; j++) {
       Vec3 d;
       Params p;

@@ -174,7 +174,7 @@ void func_00068F90(float *body, float *vel, bool *grounded)
   void func_0012E6D0(float *, float *, float *);
   void vec3_cross(float *, float *, float *);
   double func_0012EA60(float *);
-  void func_0012ECA0(float *, float);
+  void vec3_scale_in_place(float *, float);
   double func_00068EA0(float, float, float *);
   double Vec3Normalize(float *, float *);
   float func_0012E8C0(float *, float *);
@@ -200,7 +200,7 @@ void func_00068F90(float *body, float *vel, bool *grounded)
     vec3_cross(axis, up, normal);
     vec3_cross(slope_dir, axis, normal);
     func_0012EA60(slope_dir);
-    if (slope_dir[1] > 0.0f) func_0012ECA0(slope_dir, -1.0f);
+    if (slope_dir[1] > 0.0f) vec3_scale_in_place(slope_dir, -1.0f);
     points[0][0] = body[0]; points[0][1] = body[1]; points[0][2] = body[2];
     points[1][0] = p1[0]; points[1][1] = p1[1]; points[1][2] = p1[2];
     points[2][0] = p2[0]; points[2][1] = p2[1]; points[2][2] = p2[2];
@@ -223,7 +223,7 @@ void func_00068F90(float *body, float *vel, bool *grounded)
     } else {
       float tmp[3];
       tmp[0] = vel[0]; tmp[2] = vel[2]; tmp[1] = 0.0f;
-      func_0012ECA0(tmp, slope);
+      vec3_scale_in_place(tmp, slope);
       vel[0] = tmp[0]; vel[2] = tmp[2];
     }
   }

@@ -57,7 +57,7 @@ void func_000C1BD0(void)
   int find_object_by_name(...);
   int mesh_get_bone_matrix(...);
   int MatrixMultiplyInPlace(...);
-  int func_0012ECA0(...);
+  int vec3_scale_in_place(...);
   int vec3_add_to(...);
   int vec3_scale(...);
   struct __declspec(align(16)) Matrix {
@@ -92,16 +92,16 @@ void func_000C1BD0(void)
   node_copy_front_matrix(*(int *)(D_00314E74 + 0x2c), &cam);
   mesh_get_bone_matrix(*(int *)(D_00314E74 + 0x98), 0, &player_xf);
   MatrixMultiplyInPlace(&player_xf, &cam);
-  func_0012ECA0(&D_00314EC4, 0x40800000);
+  vec3_scale_in_place(&D_00314EC4, 0x40800000);
   vec3_add_to(&D_00314EC4, &player_xf.pos);
   D_00314EC8 += 200.0f;
-  func_0012ECA0(&D_00314EC4, 0x3e4ccccd);
+  vec3_scale_in_place(&D_00314EC4, 0x3e4ccccd);
   vec3_scale(&look_offset, &cam.at, 0xc4480000);
   vec3_add_to(&look_offset, &player_xf.pos);
   look_offset.y += 800.0f;
-  func_0012ECA0(&D_00314EE0, 0x40800000);
+  vec3_scale_in_place(&D_00314EE0, 0x40800000);
   vec3_add_to(&D_00314EE0, &look_offset);
-  func_0012ECA0(&D_00314EE0, 0x3e4ccccd);
+  vec3_scale_in_place(&D_00314EE0, 0x3e4ccccd);
   func_0012F120(&cam);
   func_00130620(&cam, &D_00314EE0, &D_00314EC4, 0);
   cam.pos = D_00314EE0;

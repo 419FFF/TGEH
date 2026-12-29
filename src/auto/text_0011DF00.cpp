@@ -529,7 +529,7 @@ bool _func_0011EE40(Emitter0011EE40 *self, Mesh0011EE40 *mesh, Matrix0011EE40 *m
     unsigned char _func_00131460(float);
     float _func_00131760(void);
     float _func_0012EA60(float *);
-    void _func_0012ECA0(float *, float);
+    void vec3_scale_in_place(float *, float);
     void vec3_rotate(void *, const void *);
     extern float g_time;
     char *anim = *(char **)(self->owner + 8);
@@ -593,7 +593,7 @@ bool _func_0011EE40(Emitter0011EE40 *self, Mesh0011EE40 *mesh, Matrix0011EE40 *m
                 p->vel[1] = (_func_00131760() - 0.5f) * self->velRange[1] + self->velBase[1];
                 p->vel[2] = (_func_00131760() - 0.5f) * self->velRange[2] + self->velBase[2];
                 _func_0012EA60(p->vel);
-                _func_0012ECA0(p->vel, (_func_00131760() - 0.5f) * self->speedRange + self->speedBase);
+                vec3_scale_in_place(p->vel, (_func_00131760() - 0.5f) * self->speedRange + self->speedBase);
                 vec3_rotate(p->vel, mtx);
                 v->pos[0] = ((float *)&mtx->pos)[0];
                 v->pos[1] = ((float *)&mtx->pos)[1];

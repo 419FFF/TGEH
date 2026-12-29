@@ -71,7 +71,7 @@ char func_0004F1D0(int);
 void func_0004F290(int);
 int func_000A1F50(int);
 float vec3_length_sq(Vec3_4BAA0 *);
-void func_0012ECA0(Vec3_4BAA0 *, float);
+void vec3_scale_in_place(Vec3_4BAA0 *, float);
 void func_000473B0(float *);
 void func_000A2350(int, float);
 float func_00048A60(void *, void *, float);
@@ -237,7 +237,7 @@ void _func_0004BAA0(int o)
                 func_0004F290(o);
             }
             if (SC(0xa1))
-                func_0012ECA0(&toPlayer, -1.0f);
+                vec3_scale_in_place(&toPlayer, -1.0f);
             if (func_0012E8C0(&toPlayer, s + 0x70) >= 0.0f) {
                 p = SP(0x18);
                 anim_play(o + 0x64, 1, p[0], p[1], p[2], 0.1f);

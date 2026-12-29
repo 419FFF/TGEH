@@ -136,7 +136,7 @@ void func_001177F0(uint *param_1)
   struct Mesh { Info *info; char pad[0xb4]; };
   struct Model { unsigned int numMeshes; char pad4[0xc]; Mesh *meshes; char pad14[4]; float extent[3]; float center[3]; float radius; };
   void func_0012E5F0(float *, float *, float *);
-  void func_0012ECA0(float *, float);
+  void vec3_scale_in_place(float *, float);
   void func_0012E6D0(float *, float *, float *);
   float func_0012E7B0(float *, float *);
   Model *model = (Model *)param_1;
@@ -160,9 +160,9 @@ void func_001177F0(uint *param_1)
     }
   }
   func_0012E5F0(model->center, lo, hi);
-  func_0012ECA0(model->center, 0.5f);
+  vec3_scale_in_place(model->center, 0.5f);
   func_0012E6D0(model->extent, hi, lo);
-  func_0012ECA0(model->extent, 0.5f);
+  vec3_scale_in_place(model->extent, 0.5f);
   model->radius = 0.0f;
   for (unsigned int k = 0; k < model->numMeshes; k++) {
     for (unsigned int l = 0; l < model->meshes[k].info->num; l++) {

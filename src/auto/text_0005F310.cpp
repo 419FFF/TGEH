@@ -57,7 +57,7 @@ void func_0005F310(char param_1)
   char func_00060B60(float *, float *, float *);
   void vec3_sub(float *, float *, float *);
   float func_0012EA60(float *);
-  void func_0012ECA0(float *, float);
+  void vec3_scale_in_place(float *, float);
   int func_00060AA0(...);
 
   int func_0005E650(...);
@@ -153,7 +153,7 @@ store_n:
       if (hit != '\0') {
         vec3_sub(&work.offset.x,&D_002EEE94,&g_cameraPosition);
         func_0012EA60(&work.offset.x);
-        func_0012ECA0(&work.offset.x,30.0f);
+        vec3_scale_in_place(&work.offset.x,30.0f);
         vec3_add_to(&g_cameraPosition,&work.offset);
         again = true;
       }

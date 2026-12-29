@@ -139,7 +139,7 @@ void func_00044350(FollowEntity *entity)
   extern float frame_time;
   int vec3_add_to(FollowVec3 *, FollowVec3 *);
   int vec3_rotate(FollowVec3 *, float *);
-  int func_0012ECA0(FollowVec3 *, float);
+  int vec3_scale_in_place(FollowVec3 *, float);
   int vec3_sub_in_place(FollowVec3 *, FollowVec3 *);
   int func_0012F0F0(float *);
   int func_0012FCF0(float *, float);
@@ -327,7 +327,7 @@ void func_00044350(FollowEntity *entity)
         func_0012F0F0(rotation);
         func_0012FCF0(rotation, state->angle);
         vec3_rotate(&u.forward, rotation);
-        func_0012ECA0(&u.forward, frame_time * *state->speed);
+        vec3_scale_in_place(&u.forward, frame_time * *state->speed);
         vec3_add_to(position, &u.forward);
         if (!func_000471B0(state->path, position, 0)) {
           vec3_sub_in_place(position, &u.forward);

@@ -193,7 +193,7 @@ void Piece_UpdateAll(void)
   void vec3_sub(Vec3_000D44A0 *, Vec3_000D44A0 *, Vec3_000D44A0 *);
   float Vec3Normalize(Vec3_000D44A0 *, Vec3_000D44A0 *);
   float vec3_length(Vec3_000D44A0 *);
-  void func_0012ECA0(Vec3_000D44A0 *, float);
+  void vec3_scale_in_place(Vec3_000D44A0 *, float);
   int sound_find(int, char *);
   void sound_play(int, int);
   unsigned int func_0009A880(void);
@@ -233,7 +233,7 @@ void Piece_UpdateAll(void)
       vec3_add_to(&p->vel, &push);
       vec3_sub(&diff, &target, (Vec3_000D44A0 *)&world[12]);
       Vec3Normalize(&dir, &diff);
-      func_0012ECA0(&dir, vec3_length(&p->vel));
+      vec3_scale_in_place(&dir, vec3_length(&p->vel));
       vec3_add_to((Vec3_000D44A0 *)&world[12], &dir);
       vec3_sub(&dir, &target, (Vec3_000D44A0 *)&world[12]);
       len = vec3_length(&dir);

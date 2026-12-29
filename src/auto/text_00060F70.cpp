@@ -112,7 +112,7 @@ void func_00061130(void)
   int func_00130620(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
-  int func_0012ECA0(void *, float);
+  int vec3_scale_in_place(void *, float);
   int spline_eval(int, float, void *, int);
   float Sin(float);
   char func_000B56A0(void);
@@ -156,8 +156,8 @@ void func_00061130(void)
       frac = 1.0f;
     float ease = Sin(frac * 1.5707964f - 1.5707964f);
     blend = 1.0f - ease * ease;
-    func_0012ECA0(&eye, 1.0f - blend);
-    func_0012ECA0(&look_at, blend);
+    vec3_scale_in_place(&eye, 1.0f - blend);
+    vec3_scale_in_place(&look_at, blend);
     func_0012E590(&eye, &look_at);
   }
   if (func_000B56A0())

@@ -80,7 +80,7 @@ void _func_00024910(char *o)
   void node_copy_front_matrix(int, Matrix_24910 *);
   int func_00045F80(int, void *);
   void func_0012E6D0(Vec3_24910 *, Vec3_24910 *, Vec3_24910 *);
-  void func_0012ECA0(Vec3_24910 *, float);
+  void vec3_scale_in_place(Vec3_24910 *, float);
   void func_0012E5F0(Vec3_24910 *, Vec3_24910 *, Vec3_24910 *);
   void func_0004ECA0(char *, void *);
   float angle_from_xz(int, int);
@@ -335,7 +335,7 @@ void _func_00024910(char *o)
     int r = func_00045F80(s->mover, &p);
     while (r == 1) {
       func_0012E6D0(&d, &p, &s->pos);
-      func_0012ECA0(&d, 0.5f);
+      vec3_scale_in_place(&d, 0.5f);
       func_0012E5F0(&p, &s->pos, &d);
       r = func_00045F80(s->mover, &p);
     }

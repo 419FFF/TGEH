@@ -52,7 +52,7 @@ void func_00099EB0(int);
 float *object_get_property(int, void *, int);
 void func_000454B0(int);
 void vec3_scale(void *, void *, float);
-void func_0012ECA0(void *, float);
+void vec3_scale_in_place(void *, float);
 float func_0012EA60(float *);
 void vec3_sub(void *, void *, void *);
 void node_set_matrix(int, void *, int);
@@ -396,7 +396,7 @@ void _func_00042590(int a)
                             ((float *)s)[0x53] = -((float *)os)[7];
                             s[0x54] = 0;
                             ((float *)s)[0x55] = -((float *)os)[8];
-                            func_0012ECA0(s + 0x53, 500.0f);
+                            vec3_scale_in_place(s + 0x53, 500.0f);
                         } else {
                             int h, h2;
                             Vec4 mine, his;
@@ -467,7 +467,7 @@ void _func_00042590(int a)
         ((float *)s)[0x12] = func_000E6D80(((float *)s)[0x12]);
     }
     vec3_sub(s + 0x29, s + 0x10, s + 0x20);
-    func_0012ECA0(s + 0x29, (float)frame_rate);
+    vec3_scale_in_place(s + 0x29, (float)frame_rate);
     node_set_matrix(*(int *)(a + 0x2c), s + 4, 1);
     s[0x4a] = 0;
     s[0x4b] = 0;

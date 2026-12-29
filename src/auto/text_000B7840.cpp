@@ -146,7 +146,7 @@ void func_000B7C50(int arg)
   float func_0012E7B0(void *, void *);
   void func_0012F120(void *);
   void func_0012FCF0(void *, float);
-  void func_0012ECA0(float *, float);
+  void vec3_scale_in_place(float *, float);
   char func_000400F0(void);
   void func_000F9C00(int, char *);
   int find_object_by_name(...);
@@ -217,7 +217,7 @@ void func_000B7C50(int arg)
   v2[0] = rot[8];
   v2[1] = rot[9];
   v2[2] = rot[10];
-  func_0012ECA0(v2, dist);
+  vec3_scale_in_place(v2, dist);
   func_0012E590(v2, vec);
   dist_to_target = func_0012E7B0(v2, &mat1[12]);
   if (func_000400F0() == 0 && prev_y < vec[1] && dist_to_target < 50.0f && *((char *) (state + 0x1a81)) != 0)

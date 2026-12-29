@@ -30,7 +30,7 @@ void func_0003BED0(int owner, int state)
   extern float float_1_0, D_001D2BB4, frame_time, D_001D2E24, D_001D4270;
   extern int D_00307DF8;
   float func_0012EA60(...);
-  int func_0012ECA0(void *, float);
+  int vec3_scale_in_place(void *, float);
   int func_0012E590(...);
   int node_copy_front_matrix(...);
   int func_0012E5F0(...);
@@ -98,7 +98,7 @@ void func_0003BED0(int owner, int state)
     dist = t * *(float *)(state + 0x31c) * t;
     func_0012E6D0(&dir, *(int *)(*(int *)(state + 0x310) + 4) + 0x10, *(int *)(*(int *)(state + 0x310) + 4));
     func_0012EA60(&dir);
-    func_0012ECA0(&dir, dist);
+    vec3_scale_in_place(&dir, dist);
     func_0012E590(&dir, *(int *)(*(int *)(state + 0x310) + 4));
     node_copy_front_matrix(**(int **)(state + 0x324), &mtx);
     func_0012E5F0((char *)&mtx + 0x30, &dir, state + 0x370);

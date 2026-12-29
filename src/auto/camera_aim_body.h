@@ -9,7 +9,7 @@
     extern int D_00313B4C;
     extern unsigned char func_0009F820();
     extern int func_00083200(int), func_0009F990(), node_copy_front_matrix(int, void *), MatrixStore(void *, void *), func_00063090(void *);
-    extern int func_0009F890(float, float, void *), func_0012ECA0(void *, float), func_0012F7A0(void *, void *), func_000A05D0(bool);
+    extern int func_0009F890(float, float, void *), vec3_scale_in_place(void *, float), func_0012F7A0(void *, void *), func_000A05D0(bool);
 #if FRAME == 0
     __declspec(align(16)) float m[16];
     __declspec(align(16)) float basis[16];
@@ -400,7 +400,7 @@
 #endif
         func_00063090(angles);
         func_0009F890(angles[0] + 320.0f, angles[1] + 240.0f, direction);
-        func_0012ECA0(direction, 5000.0f);
+        vec3_scale_in_place(direction, 5000.0f);
         func_0012F7A0(direction, m);
     }
     func_000A05D0(D_00307D08->keys[D_00313B4C].weight != 0.0f && D_001E4630);

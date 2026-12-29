@@ -57,7 +57,7 @@ void _func_00027E00(void* arg)
     char *_func_000F9C00(void*, void*); void _func_000FA660(void*, int); void _func_0006E240(int); void _func_000A4260(int);
     void _func_00027CE0(void*); void _func_00099E70(void*, int, int); int _func_001313C0(float); void _func_000A40E0(int); int _func_000A27D0(void);
     void _func_0006E160(int, int); void _func_000A4120(int); void _func_000A4010(int); void _func_0008A230(void*, void*); void _func_0008A270(void*, void*);
-    void node_copy_front_matrix(void*, void*); void _func_0005C500(void*, int, void*, float); void _func_0012ECA0(void*, float); float _func_00131760(void);
+    void node_copy_front_matrix(void*, void*); void _func_0005C500(void*, int, void*, float); void vec3_scale_in_place(void*, float); float _func_00131760(void);
     float _func_0012EA60(void*); float _func_0012E8C0(void*, void*); void vec3_scale(void*, void*, float); void node_set_matrix(void*, void*, int);
     void _func_0005C520(void*, void*, void*, int, int, int); float _func_0012E7B0(void*, void*); void _func_0005C5E0(void*); void _func_0012F7A0(void*, void*);
     float vec3_length(void*); void _func_0011C3E0(void*); char *_func_000F8F40(void*); void list_push_front(void*, void*, void*);
@@ -237,7 +237,7 @@ void _func_00027E00(void* arg)
             *(float*)(p + 0x140) = m[8];
             *(float*)(p + 0x144) = m[9];
             *(float*)(p + 0x148) = m[10];
-            _func_0012ECA0(p + 0x140, 10.0f);
+            vec3_scale_in_place(p + 0x140, 10.0f);
             *(float*)(p + 0x144) = 60.0f;
             *(float*)(p + 0x13c) = -3.40282347e+38f;
         } else {
@@ -249,9 +249,9 @@ void _func_00027E00(void* arg)
             *(float*)(p + 0x148) = _func_00131760() - 0.5f;
             _func_0012EA60(p + 0x140);
             if (_func_0012E8C0(p + 0x140, _D_002ED3E0) > 0.85f)
-                _func_0012ECA0(p + 0x140, -7.0f);
+                vec3_scale_in_place(p + 0x140, -7.0f);
             else
-                _func_0012ECA0(p + 0x140, 7.0f);
+                vec3_scale_in_place(p + 0x140, 7.0f);
             vec3_scale(_D_002ED3E0, p + 0x140, 0.14285715f);
             *(float*)(p + 0x144) = 40.0f;
             node_set_matrix(*(void**)(p + 0x2c), m, 0);

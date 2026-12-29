@@ -183,7 +183,7 @@ void func_00045790(int param_1)
   int func_00131310(void);
   void func_00103990(int, int);
   void func_0012E6D0(Vec *, int, int);
-  void func_0012ECA0(Vec *, float);
+  void vec3_scale_in_place(Vec *, float);
   void func_0012E590(Vec *, int);
   extern float frame_time;
   S *mover;
@@ -225,7 +225,7 @@ void func_00045790(int param_1)
       mover->state = 2;
     }
     func_0012E6D0(&v, mover->path[1] + 0x10, mover->path[1]);
-    func_0012ECA0(&v, t);
+    vec3_scale_in_place(&v, t);
     func_0012E590(&v, mover->path[1]);
     *(Vec *)&m[12] = v;
     node_set_matrix(*(int *)(param_1 + 0x2c), m, 1);

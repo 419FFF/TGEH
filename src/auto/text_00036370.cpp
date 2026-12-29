@@ -9,7 +9,7 @@ extern unsigned int frame_rate;
 extern float float_0_0,frame_time,_D_001D39B4,_D_001D3B18,_D_002EE848,_D_001D3E00,_D_001D2B64,_D_002EE850,_D_001D3F90,_D_001D290C,_D_001D3B2C;
 extern char _D_002EDDE8,_D_001D3FC4;
 float _func_000A2310(...);
-int vec3_sub(...),_func_0012ECA0(int*,float),vec3_add_to(...),anim_is_playing(...),anim_play(...),_func_0002E300(...),_func_0006D7A0(...);
+int vec3_sub(...),vec3_scale_in_place(int*,float),vec3_add_to(...),anim_is_playing(...),anim_play(...),_func_0002E300(...),_func_0006D7A0(...);
 char _func_00011D20(...);
 
 
@@ -400,7 +400,7 @@ void func_00036DC0(int object, int* state)
     case 0:
         ratio = (anim_time - landing->land_time) / ((float)landing->end_frame - landing->land_time);
         vec3_sub(offset, landing->start_pos, landing->land_pos);
-        _func_0012ECA0(offset, ratio);
+        vec3_scale_in_place(offset, ratio);
         vec3_add_to(offset, landing->land_pos);
         *(int*)(object + 0xf4) = offset[0];
         *(int*)(object + 0xf8) = offset[1];

@@ -82,7 +82,7 @@
     void func_000A1F10(int, float);
     bool func_000B5650(int);
     void func_0012ED20(JumpVec *, JumpVec *, float);
-    void func_0012ECA0(JumpVec *, float);
+    void vec3_scale_in_place(JumpVec *, float);
     void func_0012E590(JumpVec *, JumpVec *);
     void func_0002E300(void);
     void func_0006D7A0(JumpObject *, JumpMatrix *, JumpQuery *);
@@ -341,7 +341,7 @@
     }
     JumpVec *vel = &self->vel;
     func_0012ED20(&query.move, vel, frame_time);
-    func_0012ECA0(&self->move, frame_time);
+    vec3_scale_in_place(&self->move, frame_time);
     func_0012E590(&query.move, &self->move);
     func_0012E590(&query.move, &self->push);
     jump_copy(&query.unk1C, &self->unkBC);

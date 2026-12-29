@@ -384,7 +384,7 @@ unsigned char _func_000FE230(unsigned int a,unsigned int* p){extern int func_000
 
 unsigned char func_000FE250(int *p){int _func_00012D60(...);_func_00012D60(*(int*)((char*)p+0xc),0x46);return 1;}
 
-unsigned char func_000FE270(void) { extern int * volatile g_player; int node_copy_front_matrix(int,void*); int func_0012ECA0(void*,int); int node_set_matrix(int,void*,int); int node_commit_matrix(int); __declspec(align(16)) char local[0x40]; node_copy_front_matrix(g_player[0x2c/4],local); func_0012ECA0(local,0xbf800000); func_0012ECA0(local+0x20,0xbf800000); node_set_matrix(g_player[0x2c/4],local,0); node_commit_matrix(g_player[0x2c/4]); return 1; }
+unsigned char func_000FE270(void) { extern int * volatile g_player; int node_copy_front_matrix(int,void*); int vec3_scale_in_place(void*,int); int node_set_matrix(int,void*,int); int node_commit_matrix(int); __declspec(align(16)) char local[0x40]; node_copy_front_matrix(g_player[0x2c/4],local); vec3_scale_in_place(local,0xbf800000); vec3_scale_in_place(local+0x20,0xbf800000); node_set_matrix(g_player[0x2c/4],local,0); node_commit_matrix(g_player[0x2c/4]); return 1; }
 
 unsigned char _func_000FE2E0(int p,int q){int func_0002D9B0(...);extern int g_player;func_0002D9B0(g_player,*(int*)(q+4)+4);return 1;}
 

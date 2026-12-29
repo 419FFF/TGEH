@@ -49,7 +49,7 @@ void Air_Update(SweepObject *owner, AirState *air)
   void func_0012E6D0(float *, const float *, const float *);
   void vec3_cross(float *, const float *, const float *);
   float func_0012EA60(float *);
-  void func_0012ECA0(float *, float);
+  void vec3_scale_in_place(float *, float);
 
   __declspec(align(16)) SweepQuery query;
   float startHeight;
@@ -141,7 +141,7 @@ void Air_Update(SweepObject *owner, AirState *air)
     vec3_cross(slide, normal, side);
     slide[1] = 0.0f;
     func_0012EA60(slide);
-    func_0012ECA0(slide, frame_time * 50.0f);
+    vec3_scale_in_place(slide, frame_time * 50.0f);
     air->velocity.x += slide[0];
     air->velocity.z += slide[2];
   }

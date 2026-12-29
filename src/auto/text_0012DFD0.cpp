@@ -362,7 +362,7 @@ float func_0012EBF0(float *out,float *v) {
 
 void _func_0012EC80(float *p, float x) { p[0] *= x; p[1] *= x; }
 
-void func_0012ECA0(float *p, float x) { p[0]=x*p[0]; p[1]=x*p[1]; p[2]=x*p[2]; }
+void vec3_scale_in_place(float *p, float x) { p[0]=x*p[0]; p[1]=x*p[1]; p[2]=x*p[2]; }
 
 void _func_0012ECD0(float *p, float x) { p[0] *= x; p[1] *= x; p[2] *= x; p[3] *= x; }
 

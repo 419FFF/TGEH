@@ -67,7 +67,7 @@ void func_00015F30(char *a)
   void vec3_sub(float *, float *, float *);
   float vec3_length_sq(float *);
   float vec3_length(float *);
-  void func_0012ECA0(float *, float);
+  void vec3_scale_in_place(float *, float);
   float func_0012E8C0(float *, float *);
   void func_00045CC0(char *, float *);
   int func_000461D0(char *, char *);
@@ -217,7 +217,7 @@ void func_00015F30(char *a)
       vec3_sub(&v.x, (float *)(s->list[1] + i * 16), &m[12]);
       float d = vec3_length(&v.x);
       if (d < (float)*(int *)(s->path + 0xc) * *(float *)(s->unk24 + 0x74) * 0.5f) {
-        func_0012ECA0(&v.x, 1.0f / d);
+        vec3_scale_in_place(&v.x, 1.0f / d);
         float dot = func_0012E8C0(&v.x, &m[8]);
         if (dot > bestDot) {
           bestDot = dot;

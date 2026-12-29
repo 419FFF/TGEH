@@ -60,7 +60,7 @@ void func_001289C0(char *obj, int idx)
   void func_0013ABA0(int, char *);
   extern int D_00329238;
   void vec3_sub(char *, char *, char *);
-  void func_0012ECA0(char *, int);
+  void vec3_scale_in_place(char *, int);
   extern int D_001E7D28;
   void func_0012E750(char *);
   void func_0013ABC0(int, char *);
@@ -77,7 +77,7 @@ void func_001289C0(char *obj, int idx)
     if (*(int *)(self + 0xd4) == D_00329238) {
       b = (unsigned char)self[0x23] & 1;
       vec3_sub(m, self + b * -0x40 + 0xb0, self + b * 0x40 + 0x70);
-      func_0012ECA0(m, D_001E7D28);
+      vec3_scale_in_place(m, D_001E7D28);
     } else {
       func_0012E750(m);
     }
@@ -167,7 +167,7 @@ void func_00128C90(char *obj)
     int func_001100A0(...);
     extern int D_00329238;
     int vec3_sub(...);
-    int func_0012ECA0(...);
+    int vec3_scale_in_place(...);
     extern int D_001E7D28;
     int func_0012E750(...);
     int func_0013ACF0(...);
@@ -189,7 +189,7 @@ void func_00128C90(char *obj)
     if (*(int *)(self + 0xd4) == D_00329238) {
         unsigned int k = *(unsigned char *)(self + 0x23) & 1;
         vec3_sub(m, self - k * 0x40 + 0xb0, self + k * 0x40 + 0x70);
-        func_0012ECA0(m, D_001E7D28);
+        vec3_scale_in_place(m, D_001E7D28);
     } else {
         func_0012E750(m);
     }

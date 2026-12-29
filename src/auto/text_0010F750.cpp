@@ -413,7 +413,7 @@ void func_00110170(int param_1)
   extern char D_00325320[];
   int func_0012E750(...);
   int func_0012E6D0(...);
-  int func_0012ECA0(...);
+  int vec3_scale_in_place(...);
   int func_0012E5F0(...);
   float func_0012E940(...);
   int iVar1;
@@ -447,9 +447,9 @@ void func_00110170(int param_1)
     }
     iVar1 = param_1 + 0x10;
     func_0012E6D0(iVar1, local_10, local_20);
-    func_0012ECA0(iVar1, 0x3f000000);
+    vec3_scale_in_place(iVar1, 0x3f000000);
     func_0012E5F0(param_1, local_10, local_20);
-    func_0012ECA0(param_1, 0x3f000000);
+    vec3_scale_in_place(param_1, 0x3f000000);
     *(float *)(param_1 + 0xd8) = func_0012E940(iVar1);
   }
 }

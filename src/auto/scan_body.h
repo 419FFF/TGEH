@@ -3,7 +3,7 @@
     extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
     extern unsigned char D_0032F720, D_0032F728, D_0032F730;
     void vec3_add(float *, float *, float *);
-    void _func_0012ECA0(float *, float);
+    void vec3_scale_in_place(float *, float);
     void MatrixStore(float *, float *);
     void _func_0012F7A0(float *, float *);
     void _func_00069340(float *, float *, List6B690 *, int *, int *);
@@ -26,7 +26,7 @@
     void _func_001100A0(int, int *);
     void _func_0011AFD0(int, float *, float *, int);
     void vec3_add(Vec6B690 &, float *, float *);
-    void _func_0012ECA0(Vec6B690 &, float);
+    void vec3_scale_in_place(Vec6B690 &, float);
     void _func_0012F7A0(Vec6B690 &, float *);
     void _func_00069340(float *, Vec6B690 &, List6B690 *, int *, int *);
     int _func_000692C0(float *, Vec6B690 &, int *, int, Tri6B690 *, unsigned int);
@@ -110,7 +110,7 @@
 #endif
 
     vec3_add(mid, d, e);
-    _func_0012ECA0(mid, 0.5f);
+    vec3_scale_in_place(mid, 0.5f);
     a[13] = (b[13] + a[13]) * 0.5f;
     box.x = 50.0f;
     box.z = 200.0f;
@@ -357,7 +357,7 @@
         g[1] = 0.0f;
         _func_0012EA60(M2);
         if ((dot = _func_0012E8C0(M2, a)) < 0.0f)
-            _func_0012ECA0(M2, -1.0f);
+            vec3_scale_in_place(M2, -1.0f);
         if (fabs_f(dot) < 0.8f)
             continue;
         M2[4] = 0.0f;

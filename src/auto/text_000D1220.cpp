@@ -296,7 +296,7 @@ void func_000D1AF0(void)
   int func_0012F7A0(void *, void *);
   void func_0012F5B0(void *, void *, void *);
   void func_0012E5F0(void *, void *, void *);
-  void func_0012ECA0(void *, float);
+  void vec3_scale_in_place(void *, float);
   void func_00068DA0(void *, void *, void *);
   void node_set_matrix(int, void *, int);
   __declspec(align(16)) unsigned tmp[16], axis[4], v1[4], v2[4], mid[4], mat[16];
@@ -408,7 +408,7 @@ void func_000D1AF0(void)
       func_0012F7A0(v1, link->m1);
       func_0012F7A0(v2, link->m2);
       func_0012E5F0(mid, v1, v2);
-      func_0012ECA0(mid, 0.5f);
+      vec3_scale_in_place(mid, 0.5f);
       src = link->m1;
       tmp[0] = src[0]; tmp[1] = src[1]; tmp[2] = src[2]; tmp[3] = src[3]; tmp[4] = src[4]; tmp[5] = src[5]; tmp[6] = src[6]; tmp[7] = src[7];
       tmp[8] = src[8]; tmp[9] = src[9]; tmp[10] = src[10]; tmp[11] = src[11]; tmp[12] = src[12]; tmp[13] = src[13]; tmp[14] = src[14]; tmp[15] = src[15];

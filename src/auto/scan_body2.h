@@ -94,7 +94,7 @@
 #endif
     VARS;
     vec3_add(mid, d, e);
-    _func_0012ECA0(mid, 0.5f);
+    vec3_scale_in_place(mid, 0.5f);
     a[13] = (b[13] + a[13]) * 0.5f;
     box.x = 50.0f;
     box.z = 200.0f;
@@ -207,7 +207,7 @@
         g[1] = 0.0f;
         _func_0012EA60(M2);
         if ((dot = _func_0012E8C0(M2, a)) < 0.0f)
-            _func_0012ECA0(M2, -1.0f);
+            vec3_scale_in_place(M2, -1.0f);
         if (fabs_f(dot) < 0.8f)
             continue;
         M2[4] = 0.0f;
@@ -378,7 +378,7 @@
     bool found;
 
     vec3_add(mid, d, e);
-    _func_0012ECA0(mid, 0.5f);
+    vec3_scale_in_place(mid, 0.5f);
     a[13] = (b[13] + a[13]) * 0.5f;
     SIZE1
     MatrixStore(M1, a);
@@ -447,7 +447,7 @@
         g[1] = 0.0f;
         _func_0012EA60(M2);
         if ((dot = _func_0012E8C0(M2, a)) < 0.0f)
-            _func_0012ECA0(M2, -1.0f);
+            vec3_scale_in_place(M2, -1.0f);
         if (fabs_f(dot) < 0.8f)
             continue;
         UP(M2);

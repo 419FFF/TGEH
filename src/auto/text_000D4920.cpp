@@ -66,7 +66,7 @@ void pulley_update(int mode)
     extern SceneObject *D_0031B7E8;
     int func_00110330(int, bool);
     void func_0012E590(float *, Vec3 *);
-    void func_0012ECA0(Vec3 *, float);
+    void vec3_scale_in_place(Vec3 *, float);
     void func_000ECB20(int, float, float);
     int func_0009C6A0(int, const char *);
     float fabs_f(float);
@@ -103,7 +103,7 @@ void pulley_update(int mode)
         break;
     case 3:
         func_0012E590(&D_0031AD40, &D_0031ADAC);
-        func_0012ECA0(&D_0031ADAC, -0.7f);
+        vec3_scale_in_place(&D_0031ADAC, -0.7f);
         func_000ECB20(D_0031ADCC, D_0031ADD0, D_0031ADD4);
         D_0031ACAC = D_0031ADD4;
         break;

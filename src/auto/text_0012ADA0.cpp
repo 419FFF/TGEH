@@ -74,7 +74,7 @@ int func_0012ADA0(undefined4 param_1, unsigned int param_2)
 void _func_0012AE40(char *anim_data, int frame, float *out)
 {
   void func_0012FE20(float *, float, float, float);
-  void func_0012ECA0(float *, float);
+  void vec3_scale_in_place(float *, float);
   AnimData12AE40 *anim = (AnimData12AE40 *) anim_data;
   unsigned int rot_idx;
   unsigned int scale_idx;
@@ -136,15 +136,15 @@ void _func_0012AE40(char *anim_data, int frame, float *out)
     func_0012FE20(out, ((unsigned short (*)[3]) anim->rotation)[rot_idx][0] * (3.14159265f / 32767.0f), ((unsigned short (*)[3]) anim->rotation)[rot_idx][1] * (3.14159265f / 32767.0f), ((unsigned short (*)[3]) anim->rotation)[rot_idx][2] * (3.14159265f / 32767.0f));
     if (anim->flags & 2)
     {
-      func_0012ECA0(out, ((float (*)[3]) anim->size)[scale_idx][0]);
-      func_0012ECA0(out + 4, ((float (*)[3]) anim->size)[scale_idx][1]);
-      func_0012ECA0(out + 8, ((float (*)[3]) anim->size)[scale_idx][2]);
+      vec3_scale_in_place(out, ((float (*)[3]) anim->size)[scale_idx][0]);
+      vec3_scale_in_place(out + 4, ((float (*)[3]) anim->size)[scale_idx][1]);
+      vec3_scale_in_place(out + 8, ((float (*)[3]) anim->size)[scale_idx][2]);
     }
     else
     {
-      func_0012ECA0(out, ((short (*)[3]) anim->size)[scale_idx][0] * (*(scale_factor++)));
-      func_0012ECA0(out + 4, ((short (*)[3]) anim->size)[scale_idx][1] * (*(scale_factor++)));
-      func_0012ECA0(out + 8, ((short (*)[3]) anim->size)[scale_idx][2] * (*(scale_factor++)));
+      vec3_scale_in_place(out, ((short (*)[3]) anim->size)[scale_idx][0] * (*(scale_factor++)));
+      vec3_scale_in_place(out + 4, ((short (*)[3]) anim->size)[scale_idx][1] * (*(scale_factor++)));
+      vec3_scale_in_place(out + 8, ((short (*)[3]) anim->size)[scale_idx][2] * (*(scale_factor++)));
     }
   }
   if (anim->flags & 4)

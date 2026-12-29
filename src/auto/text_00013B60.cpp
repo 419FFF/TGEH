@@ -47,7 +47,7 @@ void func_00013B60(int enemy)
   void func_001100A0(int, int *);
   void func_0012F7A0(float *, int);
   float func_0012EA60(float *);
-  void func_0012ECA0(float *, float);
+  void vec3_scale_in_place(float *, float);
   int anim_is_playing(int);
   void node_copy_front_matrix(int, float *);
   float *object_get_property(int, char *, int);
@@ -99,7 +99,7 @@ void func_00013B60(int enemy)
       *(float *)(s + 8) = 0.0f;
       *(float *)(s + 9) = target[2] - origin[2];
       func_0012EA60((float *)(s + 7));
-      func_0012ECA0((float *)(s + 7), 500.0f);
+      vec3_scale_in_place((float *)(s + 7), 500.0f);
     }
     float *v = (float *)s[1];
     anim_play(enemy + 0x64, 1, v[0], v[1], v[2], 0.2f);

@@ -159,7 +159,7 @@ float span_visible_fraction(float *p1, float *p2, float *p3, int axis)
     void func_0012F120(void *);
     void func_00130620(void *, float *, float *, float);
     void func_0012E5F0(void *, float *, float *);
-    void func_0012ECA0(void *, float);
+    void vec3_scale_in_place(void *, float);
     void func_001100A0(SpanObj *, int *);
     void func_0011AFD0(SpanObj *, void *, float *, int);
     float func_0012EA00(void *);
@@ -189,7 +189,7 @@ float span_visible_fraction(float *p1, float *p2, float *p3, int axis)
     func_0012F120(&mtx);
     func_00130620(&mtx, p2, p1, 0.0f);
     func_0012E5F0(&mtx.pos, p1, p2);
-    func_0012ECA0(&mtx.pos, 0.5f);
+    vec3_scale_in_place(&mtx.pos, 0.5f);
     ext[0] = 0.0f;
     ext[1] = 0.0f;
     ext[axis] = dist;
@@ -278,7 +278,7 @@ char func_000604D0(float *from, float *to)
     void vec3_sub(float *, float *, float *);
     void func_0012EDC0(float *, float *);
     float func_0012EA60(float *);
-    void func_0012ECA0(float *, float);
+    void vec3_scale_in_place(float *, float);
     void vec3_add(float *, float *, float *);
     void vec3_add_to(void *, float *);
     float span_visible_fraction(float *, float *, float *, int);
@@ -289,13 +289,13 @@ char func_000604D0(float *from, float *to)
         axis[0] = 0; axis[1] = 1.0f; axis[2] = 0;
         func_0012EDC0(dir, axis);
         func_0012EA60(dir);
-        func_0012ECA0(dir, 100.0f);
+        vec3_scale_in_place(dir, 100.0f);
         vec3_add(probe, dir, from);
         D_002EEF70 = 0;
         frac_side = span_visible_fraction(to, from, probe, 0);
         if (D_002EEF70) D_002EEF28 = 1;
         if (frac_side != float_0_0 && frac_side != D_001D4C9C) {
-            func_0012ECA0(dir, frac_side);
+            vec3_scale_in_place(dir, frac_side);
             vec3_add_to(&D_002EEE58, dir);
         }
         dir[0] = 0; dir[1] = 0; dir[2] = 0;
@@ -304,7 +304,7 @@ char func_000604D0(float *from, float *to)
         vec3_add(probe, axis, dir);
         frac_up = span_visible_fraction(to, axis, probe, 1);
         if (frac_up != float_0_0 && frac_up != D_001D4C9C) {
-            func_0012ECA0(dir, -frac_up);
+            vec3_scale_in_place(dir, -frac_up);
             vec3_add_to(&D_002EEE58, dir);
             D_002EEF29 = 1;
         }

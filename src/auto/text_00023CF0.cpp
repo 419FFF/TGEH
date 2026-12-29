@@ -97,7 +97,7 @@ void func_00023F00(int param_1)
   int mat_set_from_direction(...);
   int *func_0009C7A0(...);
   int func_000A1F50(...);
-  void func_0012ECA0(void *, float);
+  void vec3_scale_in_place(void *, float);
   void func_0012ED20(void *, void *, int);
   void func_000A22B0(void *, int, float, float, float, float);
   void func_000A1D10(int, int, int, int, float, float);
@@ -186,7 +186,7 @@ void func_00023F00(int param_1)
     } else {
       float k = 1.0f - state->time / state->duration;
       func_0012E6D0(&dir, &state->end, &state->start);
-      func_0012ECA0(&dir, k);
+      vec3_scale_in_place(&dir, k);
       func_0012E5F0(mat.m[3], &dir, &state->start);
       node_set_matrix(self->node, &mat, 1);
     }
@@ -245,7 +245,7 @@ void func_00023F00(int param_1)
     from.z = start->z;
     func_0012E6D0(&dir, end, start);
     func_0012EA60(&dir);
-    func_0012ECA0(&dir, k);
+    vec3_scale_in_place(&dir, k);
     func_0012E5F0(mat.m[3], &from, &dir);
     if (state->duration - state->time < frame_time) {
       *(Vec3 *)mat.m[3] = *end;
@@ -262,8 +262,8 @@ void func_00023F00(int param_1)
       state->state = 0;
       state->reverse = !state->reverse;
       node_copy_front_matrix(self->node, &mat);
-      func_0012ECA0(mat.m[0], -1.0f);
-      func_0012ECA0(mat.m[2], -1.0f);
+      vec3_scale_in_place(mat.m[0], -1.0f);
+      vec3_scale_in_place(mat.m[2], -1.0f);
       node_set_matrix(self->node, &mat, 1);
       node_commit_matrix(self->node);
       float *frames = (float *)func_0009C7A0(self, D_001D2968, 0);

@@ -19,7 +19,7 @@ void func_0012F7A0(BoundsVec &, const BoxMat &);
 void node_copy_front_matrix(int, BoxMat &);
 void vec3_add(BoundsVec &, const BoundsVec &, const BoundsVec &);
 void vec3_sub(BoundsVec &, const BoundsVec &, const BoundsVec &);
-void func_0012ECA0(BoundsVec &, float);
+void vec3_scale_in_place(BoundsVec &, float);
 float vec3_length(const BoundsVec &);
 #include "ghidra.h"
 extern "C" void _WriteBarrier(void);
@@ -157,9 +157,9 @@ void _func_0009BF40(BoundsObj *obj)
     if (lo.y > hi.y) { lo.y = 0.0f; hi.y = 0.0f; }
     if (lo.z > hi.z) { lo.z = 0.0f; hi.z = 0.0f; }
     vec3_add(obj->center, lo, hi);
-    func_0012ECA0(obj->center, 0.5f);
+    vec3_scale_in_place(obj->center, 0.5f);
     vec3_sub(obj->size, hi, lo);
-    func_0012ECA0(obj->size, 0.5f);
+    vec3_scale_in_place(obj->size, 0.5f);
     if (*(char *)&obj->type != 0)
         func_0006B5A0(obj, &D_001D3CC4);
     obj->radius = vec3_length(obj->size);

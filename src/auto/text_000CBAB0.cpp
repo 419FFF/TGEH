@@ -28,7 +28,7 @@ void func_000CBAB0(void)
   void func_0012F5B0(void *, void *, void *);
   void func_0012F7A0(void *, void *);
   void vec3_add(void *, void *, void *);
-  void func_0012ECA0(void *, float);
+  void vec3_scale_in_place(void *, float);
   void func_00068DA0(void *, void *, void *);
   void node_set_matrix(int, void *, int);
   __declspec(align(16)) unsigned tmp[16], axis[4], v1[4], v2[4], mid[4], mat[16];
@@ -88,7 +88,7 @@ void func_000CBAB0(void)
     func_0012F7A0(v1, a);
     func_0012F7A0(v2, b);
     vec3_add(mid, v1, v2);
-    func_0012ECA0(mid, 0.5f);
+    vec3_scale_in_place(mid, 0.5f);
     tmp[0] = a[0]; tmp[1] = a[1]; tmp[2] = a[2]; tmp[3] = a[3];
     tmp[4] = a[4]; tmp[5] = a[5]; tmp[6] = a[6]; tmp[7] = a[7];
     tmp[8] = a[8]; tmp[9] = a[9]; tmp[10] = a[10]; tmp[11] = a[11];
@@ -206,7 +206,7 @@ void _func_000CC190(void)
     extern char D_00318D1C;
     extern int func_00110300(int, char *, int);
     extern void node_copy_front_matrix(int, void *);
-    extern void func_0012ECA0(float *, float);
+    extern void vec3_scale_in_place(float *, float);
     extern void vec3_rotate(float *, void *);
     extern void vec3_add_to(void *, float *);
     __declspec(align(16)) struct Locals {
@@ -238,7 +238,7 @@ void _func_000CC190(void)
             local.v[0] = -1.0f;
             local.v[1] = 0.0f;
             local.v[2] = 0.0f;
-            func_0012ECA0(local.v, radius + radius);
+            vec3_scale_in_place(local.v, radius + radius);
             vec3_rotate(local.v, local.mat);
             vec3_add_to(local.out, local.v);
             D_00318DE0 = 0;
@@ -502,7 +502,7 @@ void func_000CC8A0(void)
   extern int D_00307D08, D_00313AD0, D_00313B34;
   extern float D_0031AA0C, D_0031AA10;
   float func_0012E940(float *);
-  int func_0012ECA0(float *, float);
+  int vec3_scale_in_place(float *, float);
   int func_0012E590(float *, float *);
   float v[3];
   float len;
@@ -514,7 +514,7 @@ void func_000CC8A0(void)
   len = func_0012E940(v);
   if (len < 0.0001f)
     return;
-  func_0012ECA0(v, len * len * 10.0f);
+  vec3_scale_in_place(v, len * len * 10.0f);
   func_0012E590(&D_0031AA0C, v);
   if (D_0031AA0C < 32.0f)
     D_0031AA0C = 32.0f;

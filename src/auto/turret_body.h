@@ -29,7 +29,7 @@
     d.y = 0.0f;
     len = vec3_length(&d);
     if (len < b->range) {
-        func_0012ECA0(&d, 1.0f / len);
+        vec3_scale_in_place(&d, 1.0f / len);
         if (d.z > b->minFacing)
             flags |= 4;
     }

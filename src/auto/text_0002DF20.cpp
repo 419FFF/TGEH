@@ -69,7 +69,7 @@ void __cdecl _func_0002E070(int entity, int path)
     extern float D_001D2D4C, frame_time;
     extern char D_002EDDE8;
     int func_0012E6D0(...);
-    int func_0012ECA0(V3_2E070 *, float);
+    int vec3_scale_in_place(V3_2E070 *, float);
     int func_0012E5F0(...);
     float sqrt_f(int);
     int func_0006D7A0(...);
@@ -94,7 +94,7 @@ void __cdecl _func_0002E070(int entity, int path)
             ratio = *(float *)(path + 0x1e0) / *(float *)(path + 0x1e4);
         }
         func_0012E6D0(&mid, path + 0x140, path + 0x134);
-        func_0012ECA0(&mid, ratio);
+        vec3_scale_in_place(&mid, ratio);
         func_0012E5F0(&newp, &mid, path + 0x134);
         *(float *)(entity + 0xf4) = newp.x;
         *(float *)(entity + 0xf8) = newp.y;

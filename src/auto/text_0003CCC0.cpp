@@ -95,7 +95,7 @@ void func_0003CDA0(char *obj, LimboState *s)
   void func_00101970(int);
   void func_0012F670(LimboVec *, LimboVec *, char *);
   float func_0012E940(LimboVec *);
-  void func_0012ECA0(LimboVec *, float);
+  void vec3_scale_in_place(LimboVec *, float);
   float fabs_f(float);
   void func_0002D720(char *);
   void func_00131990(const char *);
@@ -168,7 +168,7 @@ void func_0003CDA0(char *obj, LimboState *s)
         to.y = 0.0f;
         float length = func_0012E940(&to);
         if (length > 0.05f) {
-          func_0012ECA0(&to, 1.0f / length);
+          vec3_scale_in_place(&to, 1.0f / length);
           if (to.z < -0.5f) {
             s->anim = s->animFall;
             anim = func_0009C7A0(obj, "AnimationFramesLimboFall", 0);

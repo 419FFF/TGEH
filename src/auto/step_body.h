@@ -12,7 +12,7 @@
   int func_0012F310(...);
   int func_0012F250(...);
   char obb_overlap_test(...);
-  int func_0012ECA0(void *, float);
+  int vec3_scale_in_place(void *, float);
   float Vec3Normalize(...);
   float vec3_length_sq(...);
   int func_0012E6D0(...);
@@ -200,10 +200,10 @@
       } while (i != 3);
       step = m;
     }
-    func_0012ECA0(&dir, step);
+    vec3_scale_in_place(&dir, step);
     n = (int)(len / step);
     Vec3Normalize(&work.rem, v);
-    func_0012ECA0(&work.rem, len - n * step);
+    vec3_scale_in_place(&work.rem, len - n * step);
     for (j = 0; j != n + 1; j++) {
 #ifdef CURFLOATS
       float curx, cury, curz;

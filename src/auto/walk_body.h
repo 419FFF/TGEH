@@ -38,7 +38,7 @@
     void func_000A1D10(int, int, int, int, float, float);
     void func_0012E750(WalkVec *);
     float func_0012E940(WalkVec *);
-    void func_0012ECA0(WalkVec *, float);
+    void vec3_scale_in_place(WalkVec *, float);
     float func_0012E910(WalkVec2 *);
     void func_0012EC80(WalkVec2 *, float);
     void func_00068F90(WalkSurface *, WalkVec *, char *);
@@ -210,7 +210,7 @@
             self->speed = func_0012E940(&self->move);
         }
         if (self->wading) {
-            func_0012ECA0(&self->move, 0.35f);
+            vec3_scale_in_place(&self->move, 0.35f);
             self->speed = func_0012E940(&self->move);
         }
         float accel = frame_time * 1500.0f;
@@ -635,7 +635,7 @@
             end.y = 0;
             float size = func_0012E940(&end);
             if (size > 0.05f) {
-                func_0012ECA0(&end, 1.0f / size);
+                vec3_scale_in_place(&end, 1.0f / size);
                 if (end.z < -0.9f)
                     self->blocked = 1;
             }

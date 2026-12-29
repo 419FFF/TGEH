@@ -130,7 +130,7 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
   void func_0012F7A0(Vec4 *, float *);
   float sqrt_f(float);
   void func_0012F610(TrailVec *, float *);
-  void func_0012ECA0(TrailVec *, float);
+  void vec3_scale_in_place(TrailVec *, float);
   Emitter *self = (Emitter *)unaff_EBX;
   float inv, width, y, z;
   Vec4 a, b;
@@ -180,7 +180,7 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
         v.y *= s;
       }
       func_0012F610(&v, D_002FE080);
-      func_0012ECA0(&v, width);
+      vec3_scale_in_place(&v, width);
       TRAIL_DRAW((TrailHead *)p, &v);
       break;
     case 1:

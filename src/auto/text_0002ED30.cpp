@@ -644,7 +644,7 @@ void actor_update_ik_targets(int actor)
   extern float D_001D27EC;
   extern char str_animation_frames_step_up;
   int vec3_add(...);
-  int func_0012ECA0(...);
+  int vec3_scale_in_place(...);
   extern float D_001D31C8;
   extern char D_001D3D3C;
   extern char D_001D3D28;
@@ -716,7 +716,7 @@ void actor_update_ik_targets(int actor)
   mesh_get_bone_matrix(*(int *)(actor + 0x98), uVar5, m190);
   mesh_get_bone_matrix(*(int *)(actor + 0x98), uVar6, m150);
   vec3_add(local_19c, &m190[12], &m150[12]);
-  func_0012ECA0(local_19c, 0x3f000000);
+  vec3_scale_in_place(local_19c, 0x3f000000);
   *(int *)(iVar2 + 0xd4) = local_19c[0];
   *(int *)(iVar2 + 0xd8) = local_19c[1];
   *(int *)(iVar2 + 0xdc) = local_19c[2];
@@ -727,7 +727,7 @@ void actor_update_ik_targets(int actor)
   mesh_get_bone_matrix(*(int *)(actor + 0x98), uVar5, lfoot);
   mesh_get_bone_matrix(*(int *)(actor + 0x98), uVar6, rfoot);
   vec3_add(iVar2 + 0x104, &lfoot[12], &rfoot[12]);
-  func_0012ECA0(iVar2 + 0x104, 0x3f000000);
+  vec3_scale_in_place(iVar2 + 0x104, 0x3f000000);
   puVar4 = (int *)object_get_property(actor, &D_001D3D28, 0);
   anim_play(iVar1, 1, puVar4[0], puVar4[0], puVar4[2], 0);
   mesh_get_bone_matrix(*(int *)(actor + 0x98), 0, m190);

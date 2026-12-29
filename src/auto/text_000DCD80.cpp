@@ -339,7 +339,7 @@ void func_000DD560(int *self)
     float func_0012E940(void *);
     void effect_start(void *, int, void *, int, int);
     float func_0012EA60(void *);
-    void func_0012ECA0(void *, float);
+    void vec3_scale_in_place(void *, float);
     char func_000DC610(int *, void *);
     void node_set_matrix(int, void *, int);
     void func_000D5250(int, void *);
@@ -368,11 +368,11 @@ void func_000DD560(int *self)
         if (func_0012E940(&obj->vel) > D_001D31C8)
             effect_start(&D_001D70F8, D_0031E760, &matB, 0, 0);
         func_0012EA60(&v);
-        func_0012ECA0(&v, 10.0f);
+        vec3_scale_in_place(&v, 10.0f);
         matA.m[3][0] += v.x;
         matA.m[3][2] += v.z;
         func_0012EA60(&v);
-        func_0012ECA0(&v, 3.0f);
+        vec3_scale_in_place(&v, 3.0f);
         obj->vel.x *= 0.5f;
         obj->vel.y *= 0.5f;
         obj->vel.z *= 0.5f;
@@ -446,7 +446,7 @@ void func_000DD930(void)
  extern float D_0031EA80,D_0031EA84,D_0031EA60,D_0031EA64,D_0031EA68,D_0031EA6C,D_0031EA70,D_0031FC2C,D_0031EA88,float_0_1,D_001D29D8;
  extern unsigned char D_0031E770,D_0031E760;
  int func_000A29C0(...); void func_000DD800(void);
- int func_000ECB20(...); int func_0012ECA0(...);int func_0012F0F0(...);int func_0012FE20(...);int part_update_transform(...); int func_000DD560(...);
+ int func_000ECB20(...); int vec3_scale_in_place(...);int func_0012F0F0(...);int func_0012FE20(...);int part_update_transform(...); int func_000DD560(...);
  int *old=(int*)D_0031EA8C;
  float amount=1.0f;
  func_000A29C0(1);
@@ -461,7 +461,7 @@ void func_000DD930(void)
  D_0031EA70=0;
  D_0031EA68+=D_0031EA60*D_0031EA80*amount;
  D_0031EA6C+=D_0031EA64*D_0031EA84*amount;
- func_0012ECA0(&D_0031EA68,D_0031FC28);
+ vec3_scale_in_place(&D_0031EA68,D_0031FC28);
  D_0031EA6C+=D_0031FC2C;
  char *p=(char*)D_0031EA8C;
  if(p){
@@ -932,7 +932,7 @@ void func_000DE4F0(int *self)
   float vec3_length(void *);
   void effect_start(char *, int, void *, int, int);
   float func_0012EA60(void *);
-  void func_0012ECA0(void *, float);
+  void vec3_scale_in_place(void *, float);
   void func_000DC610(int *, void *);
   void vec3_scale(void *, void *, float);
   void func_000DC9E0(void);
@@ -982,11 +982,11 @@ void func_000DE4F0(int *self)
     if (vec3_length(vel) > D_001D31C8)
       effect_start(&D_001D70F8, D_0031E760, fx_mat, 0, 0);
     func_0012EA60(contact);
-    func_0012ECA0(contact, 5.0f);
+    vec3_scale_in_place(contact, 5.0f);
     xform[12] = contact[0] + xform[12];
     xform[14] = contact[2] + xform[14];
     func_0012EA60(contact);
-    func_0012ECA0(contact, 5.0f);
+    vec3_scale_in_place(contact, 5.0f);
     vel[0] = vel[0] * 0.5f;
     ((float *)self)[0x9c] = ((float *)self)[0x9c] * 0.0f;
     ((float *)self)[0x9d] = ((float *)self)[0x9d] * 0.5f;
@@ -1108,7 +1108,7 @@ void func_000DEA20(void)
   extern float g_game_time;
   extern float D_001D28E0;
   extern float D_001D2A28;
-  int func_0012ECA0(...);
+  int vec3_scale_in_place(...);
   int func_000DCA80(...);
   int func_000DE4F0(...);
   int func_000DCE40(...);
@@ -1119,7 +1119,7 @@ void func_000DEA20(void)
   char flag;
   if (p == 0) {
     if (D_0031FB50 != 0) {
-      func_0012ECA0(D_0031FB50 + 0x26c, 0x3f733333);
+      vec3_scale_in_place(D_0031FB50 + 0x26c, 0x3f733333);
       *(float *)(D_0031FB50 + 0x270) = D_0031FC2C * 5.0f + *(float *)(D_0031FB50 + 0x270);
       *(float *)(D_0031FB50 + 0x2f4) = *(float *)(D_0031FB50 + 0x2f4) * 0.7f;
       func_000DCA80(D_0031FB50 + 0x10, D_0031FB50);

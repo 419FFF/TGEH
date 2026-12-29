@@ -60,7 +60,7 @@ void vec3_sub(Vec3 *, Vec3 *, Vec3 *);
 void func_0012F6D0(Vec3 *, void *);
 float vec3_length(Vec3 *);
 float func_0012EA60(Vec3 *);
-void func_0012ECA0(Vec3 *, float);
+void vec3_scale_in_place(Vec3 *, float);
 void anim_play(char *, int, float, float, float, float);
 int anim_is_playing(char *);
 char func_0004F1D0(char *);

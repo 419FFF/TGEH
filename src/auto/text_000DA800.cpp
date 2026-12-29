@@ -61,7 +61,7 @@ void func_000DA800(void)
   void func_0002D7B0(int, int);
   void func_00110420(int, int);
   void func_00110480(int, int, int);
-  void func_0012ECA0(float *, float);
+  void vec3_scale_in_place(float *, float);
   void func_00110330(int, int);
   void func_000A29C0(int);
   void func_000A2810(void);
@@ -195,9 +195,9 @@ void func_000DA800(void)
   game[0] = 0;
   D_0031151E |= 0x800;
   if (!D_0031E6B0) {
-    func_0012ECA0((float *)(game + 0x640), 2.0f);
-    func_0012ECA0((float *)(game + 0x650), 2.0f);
-    func_0012ECA0((float *)(game + 0x660), 2.0f);
+    vec3_scale_in_place((float *)(game + 0x640), 2.0f);
+    vec3_scale_in_place((float *)(game + 0x650), 2.0f);
+    vec3_scale_in_place((float *)(game + 0x660), 2.0f);
     D_0031E6B0 = 1;
     *(float *)(*(int *)(game + 0x5f4) + 0x10) *= 2.0f;
     *(float *)(*(int *)(game + 0x5f4) + 0x14) *= 2.0f;

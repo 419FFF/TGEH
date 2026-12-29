@@ -156,14 +156,14 @@ static __declspec(noinline) void func_0009F8F0(bool smooth, float *position, flo
     extern float D_003115B4[3], D_003115A0[3];
     extern float g_game_time, D_0031154C;
     extern int D_00311548;
-    extern void func_0012E6D0(float *, float *, float *), func_0012ECA0(float *, float), func_0012E5F0(float *, float *, float *);
+    extern void func_0012E6D0(float *, float *, float *), vec3_scale_in_place(float *, float), func_0012E5F0(float *, float *, float *);
     extern float func_0012EA60(float *);
     float offset[3];
 
     if (smooth) {
         func_0012E6D0(offset, target, position);
         func_0012EA60(offset);
-        func_0012ECA0(offset, 100.0f);
+        vec3_scale_in_place(offset, 100.0f);
         func_0012E5F0(D_003115B4, position, offset);
     } else {
         D_003115B4[0] = position[0];
@@ -260,7 +260,7 @@ extern Vec3 g_vertex_x;
 extern int g_vertex_y, g_vertex_z;
 void vec3_sub(Vec3 *, Vec3 *, Vec3 *);
 float vec3_length(Vec3 *);
-void func_0012ECA0(Vec3 *, float);
+void vec3_scale_in_place(Vec3 *, float);
 void vec3_cross(Vec3 *, Vec3 *, Vec3 *);
 float func_0012EA60(Vec3 *);
 void func_00133F30(int *);
@@ -306,7 +306,7 @@ void func_0009FB60(void)
     if (D_00311548 != 0) {
         vec3_sub(&dir, &D_003115A0, &D_003115B4);
         D_00311558 = vec3_length(&dir);
-        func_0012ECA0(&dir, 1.0f / D_00311558);
+        vec3_scale_in_place(&dir, 1.0f / D_00311558);
         up.x = 0.0f;
         up.y = 1.0f;
         up.z = 0.0f;
@@ -561,7 +561,7 @@ void _func_000A0780(void)
     extern unsigned char func_0009F820();
     extern void func_0009F990();
     extern int func_00083200(int), node_copy_front_matrix(int, void *), MatrixStore(void *, void *), func_00063090(void *);
-    extern int func_0009F890(float, float, void *), func_0012ECA0(void *, float), func_0012F7A0(void *, void *), func_000A05D0(bool);
+    extern int func_0009F890(float, float, void *), vec3_scale_in_place(void *, float), func_0012F7A0(void *, void *), func_000A05D0(bool);
     __declspec(align(16)) float view_matrix[16];
     __declspec(align(16)) float basis[16];
     __declspec(align(16)) float origin[4];
@@ -617,7 +617,7 @@ void _func_000A0780(void)
 
         func_00063090(angles);
         func_0009F890(angles[0] + 320.0f, angles[1] + 240.0f, direction);
-        func_0012ECA0(direction, 5000.0f);
+        vec3_scale_in_place(direction, 5000.0f);
         func_0012F7A0(direction, view_matrix);
     }
     func_000A05D0(D_00307D08->keys[D_00313B4C].weight != 0.0f && D_001E4630);
@@ -684,7 +684,7 @@ void func_000A0BA0(void)
     extern int func_0011FED0(int, void *), func_00136480(int, void *), camera_set_viewport(float, float, float, float);
     extern int func_00063090(void *), func_0009F890(float, float, void *);
     extern int func_0012F250(void *, void *, void *), func_0012F7A0(void *, void *), func_0012F6D0(void *, float);
-    extern int func_0012FE20(void *, float, float, float), func_0012E6D0(void *, void *, void *), func_0012ECA0(void *, float);
+    extern int func_0012FE20(void *, float, float, float), func_0012E6D0(void *, void *, void *), vec3_scale_in_place(void *, float);
     extern float func_0012EA60(void *), func_00131550(float);
     extern int sparkle_effect_update(void *, void *);
     __declspec(align(16)) float world[16];
@@ -842,7 +842,7 @@ void func_000A0BA0(void)
         from[0] += view[8] * D_001E463C;
         from[1] += view[9] * D_001E463C;
         from[2] += view[10] * D_001E463C;
-        func_0012ECA0(dir, 3000.0f);
+        vec3_scale_in_place(dir, 3000.0f);
         func_0012F7A0(dir, camera);
         point[0] = dir[0];
         point[1] = dir[1];
@@ -854,7 +854,7 @@ void func_000A0BA0(void)
         }
         func_0012E6D0(to, point, from);
         func_0012EA60(to);
-        func_0012ECA0(to, 100.0f);
+        vec3_scale_in_place(to, 100.0f);
         D_003115B4[0] = from[0];
         D_003115B4[1] = from[1];
         D_003115B4[2] = from[2];
@@ -864,7 +864,7 @@ void func_000A0BA0(void)
     }
     func_0012E6D0(step, D_003115A0, D_003115B4);
     func_0012EA60(step);
-    func_0012ECA0(step, 10.0f);
+    vec3_scale_in_place(step, 10.0f);
     D_003115B4[0] += step[0];
     D_003115B4[1] += step[1];
     D_003115B4[2] += step[2];

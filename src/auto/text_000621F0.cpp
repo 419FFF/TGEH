@@ -337,7 +337,7 @@ void camera_aim_update()
     int func_00101270(...);
     int node_copy_front_matrix(...);
     int func_001100A0(...);
-    void func_0012ECA0(float*, float);
+    void vec3_scale_in_place(float*, float);
     int func_0012F7A0(...);
     int func_000A06A0(...);
     float fabs_f(float);
@@ -377,7 +377,7 @@ void camera_aim_update()
     screen_point[1] = -((D_002EF4D4 + camera_matrix[13]) / (*(float*)(camera + 0xe8) * 240.0f));
     screen_point[2] = 1.0f;
     screen_point[3] = 1.0f;
-    func_0012ECA0(screen_point, 10000.0f);
+    vec3_scale_in_place(screen_point, 10000.0f);
     func_0012F7A0(screen_point, camera_transform);
 
     if (D_002EF470) {

@@ -8,7 +8,7 @@ float func_0012E8C0(void *a, void *b);
 
 extern void vec3_scale(void *, void *, float);
 extern void vec3_add_to(void *, void *);
-extern void func_0012ECA0(void *, float);
+extern void vec3_scale_in_place(void *, float);
 extern float vec3_length(void *);
 extern void func_0005D5D0(int *);
 extern bool _func_0005D690(int *p, int q);

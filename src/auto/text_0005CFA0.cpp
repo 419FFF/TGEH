@@ -270,7 +270,7 @@ bool _func_0005D690(int *p, int q)
 
 extern void vec3_scale(void *, void *, float);
 extern void vec3_add_to(void *, void *);
-extern void func_0012ECA0(void *, float);
+extern void vec3_scale_in_place(void *, float);
 extern float vec3_length(void *);
 extern void func_0005D5D0(int *);
 extern bool _func_0005D690(int *p, int q);
@@ -307,7 +307,7 @@ void _func_0005D780(int *tri, int *out)
                 vec3_add_to(out, (void *)(*tri + 0x20));
                 hit = 1;
             } else {
-                func_0012ECA0(edge, param);
+                vec3_scale_in_place(edge, param);
                 vec3_add_to(edge, (void *)(*tri + 0x20));
                 if (vec3_length(out) > vec3_length(edge)) {
                     out[0] = ((int *)edge)[0]; out[1] = ((int *)edge)[1]; out[2] = ((int *)edge)[2];
@@ -323,7 +323,7 @@ void _func_0005D780(int *tri, int *out)
                 vec3_add_to(out, (void *)*tri);
                 return;
             } else {
-                func_0012ECA0(edge, param);
+                vec3_scale_in_place(edge, param);
                 vec3_add_to(edge, (void *)*tri);
                 if (vec3_length(out) > vec3_length(edge)) {
                     out[0] = ((int *)edge)[0]; out[1] = ((int *)edge)[1]; out[2] = ((int *)edge)[2];

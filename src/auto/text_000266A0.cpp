@@ -16,7 +16,7 @@ void func_000266A0(int obj)
   int func_0012F910(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
-  int func_0012ECA0(...);
+  int vec3_scale_in_place(...);
   int func_0011DED0(...);
   int func_000A1D10(...);
   extern undefined D_0000FFFF;
@@ -49,8 +49,8 @@ void func_000266A0(int obj)
     func_0012F910(mtx, latch[5]);
     node_set_matrix(*(int *)(obj + 0x2c), mtx, 0);
     node_commit_matrix(*(int *)(obj + 0x2c));
-    func_0012ECA0(obj + 0xf4, latch[5]);
-    func_0012ECA0(obj + 0x30, latch[5]);
+    vec3_scale_in_place(obj + 0xf4, latch[5]);
+    vec3_scale_in_place(obj + 0x30, latch[5]);
     *(float *)(obj + 0x50) = *(float *)&latch[5] * *(float *)(obj + 0x50);
     *(char *)((int)latch + 0x1a) = 1;
   }

@@ -257,7 +257,7 @@ unsigned _func_00047960(int actor_addr, float *range, float lim_param, float eye
   float fabs_f(float);
   void func_0012E6D0(Vec3 *, Vec3 *, Vec3 *);
   float func_0012E940(Vec3 *);
-  void func_0012ECA0(Vec3 *, float);
+  void vec3_scale_in_place(Vec3 *, float);
   float func_0012E8C0(float *, Vec3 *);
   float func_00131610(float, float);
   char func_00011D20(int);
@@ -297,7 +297,7 @@ unsigned _func_00047960(int actor_addr, float *range, float lim_param, float eye
   vert_gap = fabs_f(self_pos.y - player_pos.y);
   func_0012E6D0(&to_player, &player_pos, &self_pos);
   dist = func_0012E940(&to_player);
-  func_0012ECA0(&to_player, 1.0f / dist);
+  vec3_scale_in_place(&to_player, 1.0f / dist);
   dot = func_0012E8C0(self_mtx.m[2], &to_player);
   if (*((Actor *)D_00307DF8)->state == 5 && (flags & 1))
     vert_gap = 0;

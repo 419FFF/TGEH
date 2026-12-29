@@ -87,7 +87,7 @@ unsigned char _func_00044020(int owner, int actorAddr, float *target)
   void func_00106410(Grid *, float *, Cell *);
   void func_0012E6D0(void *, void *, Vec3 *);
   float fabs_f(float);
-  void func_0012ECA0(void *, float);
+  void vec3_scale_in_place(void *, float);
   void func_0012E590(float *, Vec3 *);
   void func_00106080(int, int, Cell *);
   void func_00106340(Grid *, Cell *, float *);
@@ -173,7 +173,7 @@ unsigned char _func_00044020(int owner, int actorAddr, float *target)
             target[0] = axis_step.x;
             target[1] = axis_step.y;
             target[2] = axis_step.z;
-            func_0012ECA0(target, actor->level->grid->cellSize);
+            vec3_scale_in_place(target, actor->level->grid->cellSize);
             func_0012E590(target, &actor->pos);
             func_00106410(grid, target, &cell);
             cell_index = func_00106070(grid->width, &cell);
@@ -190,7 +190,7 @@ unsigned char _func_00044020(int owner, int actorAddr, float *target)
               dir_len = func_0012E940(&actor->dir);
               actor->dir.w = dir_len;
               actor->unk72C = 0;
-              func_0012ECA0(&actor->dir, 1.0f / dir_len);
+              vec3_scale_in_place(&actor->dir, 1.0f / dir_len);
               if (actor->anim != (-1))
               {
                 actor->prevGrid = actor->level->grid;
