@@ -90,7 +90,7 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
   void func_0009D280(int);
   void Actor_UpdateAnim(Entity34E50 *, State34E50 *);
   void vec3_add_to(Vec34E50 *, const Vec34E50 *);
-  void func_001100A0(int, char **);
+  void node_get_front_matrix(int, char **);
   float func_0012E7B0(char *, char *);
   void func_00107BF0(Trigger34E50 *, int);
   void node_copy_front_matrix(int, float *);
@@ -194,8 +194,8 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
         if (D_00325218[i]->type == D_003251A0) {
           char *other;
           char *own;
-          func_001100A0(D_00325218[i]->object->h2c, &other);
-          func_001100A0(self->h2c, &own);
+          node_get_front_matrix(D_00325218[i]->object->h2c, &other);
+          node_get_front_matrix(self->h2c, &own);
           Trigger34E50 *trigger = D_00325218[i];
           if (func_0012E7B0(other + 0x30, own + 0x30) < trigger->radius)
             func_00107BF0(trigger, 0);

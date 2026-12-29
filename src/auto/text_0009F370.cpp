@@ -680,7 +680,7 @@ void func_000A0BA0(void)
     extern float D_003115E8, D_003115E4, D_003115E0, D_001E4650, D_001E464C, D_001E4648, D_001E4644, D_001E4640, D_001E463C;
     extern float D_003115B0, D_003115C4, D_003115D4, g_time;
     extern unsigned char func_0009F820();
-    extern int func_00083200(int), func_00083210(int, void *), node_copy_front_matrix(int, void *), func_001100A0(int, float *);
+    extern int func_00083200(int), func_00083210(int, void *), node_copy_front_matrix(int, void *), node_get_front_matrix(int, float *);
     extern int func_0011FED0(int, void *), func_00136480(int, void *), camera_set_viewport(float, float, float, float);
     extern int func_00063090(void *), func_0009F890(float, float, void *);
     extern int matrix_multiply(void *, void *, void *), func_0012F7A0(void *, void *), func_0012F6D0(void *, float);
@@ -757,7 +757,7 @@ void func_000A0BA0(void)
     to[2] = D_002EF4B0.z;
     {
         float &x = lens[0], &fov = lens[1];
-        func_001100A0(D_00313B60, &fov);
+        node_get_front_matrix(D_00313B60, &fov);
         func_0012E6D0(point, to, from);
         func_0012EA60(point);
         func_0012F6D0(point, fov);
@@ -812,7 +812,7 @@ void func_000A0BA0(void)
     to[2] = D_002EF4B0.z;
     {
         float &fov = lens[0], &y = lens[1], &x = step[3];
-        func_001100A0(D_00313B60, &fov);
+        node_get_front_matrix(D_00313B60, &fov);
         func_0012E6D0(point, to, from);
         func_0012EA60(point);
         func_0012F6D0(point, fov);

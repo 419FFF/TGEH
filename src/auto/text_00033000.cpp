@@ -8,7 +8,7 @@
 extern int D_00307D0C;
 extern float float_0_1;
 extern int D_003080F8;
-void _func_001100A0(int, void*);
+void node_get_front_matrix(int, void*);
 float _func_0012E870(void*, void*);
 float _func_0012E8C0(void*, void*);
 extern "C" void *memset(void *, int, unsigned int);
@@ -91,7 +91,7 @@ void _func_00033000(void *a, char *s)
   int *e;
   int i;
 
-  _func_001100A0(D_00307D0C, &mp);
+  node_get_front_matrix(D_00307D0C, &mp);
   if (_func_0012E870((char *)mp + 0x30, s + 0x3f0) > float_0_1 ||
       _func_0012E8C0((char *)mp + 0x20, s + 0x3e0) < D_001D3340)
   {

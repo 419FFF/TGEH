@@ -17,7 +17,7 @@ void _func_000498E0(int self)
   float func_0012E7B0(...);
   extern float D_001D3418;
   int func_00049660(...);
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int vec3_sub(...);
   float func_0012EA60(...);
   float angle_from_xz(int, int);
@@ -103,7 +103,7 @@ void _func_000498E0(int self)
       local_f0[0] = puVar4[0];
       local_f0[1] = puVar4[1];
       local_f0[2] = puVar4[2];
-      func_001100A0(*(int *)(obj + 4), &local_f4);
+      node_get_front_matrix(*(int *)(obj + 4), &local_f4);
     }
     func_0012F7A0(local_f0, local_f4);
     vec3_sub(local_104, local_f0, local_11c);
@@ -335,7 +335,7 @@ extern float float_0_0, D_001D4788, D_001D4F2C, frame_time, D_001D27EC, D_001D2F
 extern unsigned int frame_rate;
 extern char D_00307D6C;
 extern void (*D_002EAF80)(void *);
-void func_001100A0(int, void *);
+void node_get_front_matrix(int, void *);
 void node_copy_front_matrix(int, void *);
 void vec3_sub(float *, void *, void *);
 float func_0012E8C0(float *, void *);
@@ -521,8 +521,8 @@ void _func_0004A580(int a)
             char *m1;
             char *m2;
             float v[3];
-            func_001100A0(IN(a, 0x2c), &m1);
-            func_001100A0(IN(g_player, 0x2c), &m2);
+            node_get_front_matrix(IN(a, 0x2c), &m1);
+            node_get_front_matrix(IN(g_player, 0x2c), &m2);
             vec3_sub(v, m2 + 0x30, m1 + 0x30);
             v[1] = 0.0f;
             if (func_0012E8C0(v, m1 + 0x20) > 0.0f) {

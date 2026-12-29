@@ -160,7 +160,7 @@ float span_visible_fraction(float *p1, float *p2, float *p3, int axis)
     void func_00130620(void *, float *, float *, float);
     void func_0012E5F0(void *, float *, float *);
     void vec3_scale_in_place(void *, float);
-    void func_001100A0(SpanObj *, int *);
+    void node_get_front_matrix(SpanObj *, int *);
     void func_0011AFD0(SpanObj *, void *, float *, int);
     float func_0012EA00(void *);
     char func_0005F8E0(void *, void *, void *, int);
@@ -196,7 +196,7 @@ float span_visible_fraction(float *p1, float *p2, float *p3, int axis)
     ext[2] = depth * 0.5f;
     for (i = 0; i < D_002EEF78; i++) {
         if (!(D_002EEF74[i]->flags & 2)) {
-            func_001100A0(D_002EEF74[i], &val);
+            node_get_front_matrix(D_002EEF74[i], &val);
             func_0011AFD0(D_002EEF74[i], &mtx, ext, val);
         }
     }

@@ -16,7 +16,7 @@ extern Vec3_000863E0 g_vertex_x;
 void _func_001383B0(void);
 void _func_0012F120(float *);
 void _func_001364D0(float *);
-void _func_001100A0(int, char **);
+void node_get_front_matrix(int, char **);
 int pack_argb(float, float, float, float);
 void _func_00133F30(int *);
 void _func_001378E0(int, int);
@@ -57,7 +57,7 @@ void func_000863E0(Model_000863E0 *model)
     _func_001383B0();
     _func_0012F120(world.m);
     _func_001364D0(world.m);
-    _func_001100A0(_D_00313B60, &node);
+    node_get_front_matrix(_D_00313B60, &node);
     int color = pack_argb(0.0f, 0.0f, 0.0f, 1.0f);
     Vec3_000863E0 *verts = _D_002FDDBC->mesh->verts;
     memset(opts, 0, sizeof(opts));

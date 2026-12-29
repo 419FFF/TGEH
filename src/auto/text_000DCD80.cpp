@@ -668,7 +668,7 @@ void _func_000DDB30(void) {
     int node_set_matrix(int, float *, int);
     int func_0010FB70(int, int, int);
     char *func_0009CC90(int, char *);
-    int func_001100A0(int, int *);
+    int node_get_front_matrix(int, int *);
     int func_0012F7A0(float *, int);
     int func_00103210(char *);
     int sound_play(int, int);
@@ -850,7 +850,7 @@ void _func_000DDB30(void) {
     func_00110300(*(int *)(D_0031E7F0 + 0x2c), D_001DB764, 0x18);
     func_00110300(*(int *)(D_0031E760 + 0x2c), D_001DB758, 0x18);
     q = func_0009CC90(D_0031E6D0, D_001DB678);
-    func_001100A0(D_0031E6D4, (int *)&e);
+    node_get_front_matrix(D_0031E6D4, (int *)&e);
     ((int *)v)[0] = *(int *)(q + 0x48);
     ((int *)v)[1] = *(int *)(q + 0x4c);
     ((int *)v)[2] = *(int *)(q + 0x50);

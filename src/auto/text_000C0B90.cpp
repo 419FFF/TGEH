@@ -335,7 +335,7 @@ void func_000C14F0(void)
 #pragma optimize("p", off)
 void func_000C1570(void)
 {
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   extern int g_player, D_00314D90, D_00313B60;
   int vec3_add(...);
   int vec3_scale_in_place(...);
@@ -347,8 +347,8 @@ void func_000C1570(void)
   float t[4];
   float v[4];
   __declspec(align(16)) float m[16];
-  func_001100A0(*(int *)(g_player + 0x2c), &pa);
-  func_001100A0(*(int *)(D_00314D90 + 0x2c), &pb);
+  node_get_front_matrix(*(int *)(g_player + 0x2c), &pa);
+  node_get_front_matrix(*(int *)(D_00314D90 + 0x2c), &pb);
   vec3_add(v, pa + 12, pb + 12);
   vec3_scale_in_place(v, 0x3f000000);
   v[1] = v[1] + 200.0f;

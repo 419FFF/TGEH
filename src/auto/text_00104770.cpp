@@ -253,7 +253,7 @@ void mixer_update_voices()
     int func_0011BDD0(...);
     void func_00128840(int, float);
     void func_00128A80(int, int, float);
-    void func_001100A0(int, int*);
+    void node_get_front_matrix(int, int*);
     void vec3_sub(float*, int, int);
     float vec3_length(float*);
 #define MIXER (*(Mixer**)&D_00324BE8)
@@ -299,8 +299,8 @@ void mixer_update_voices()
     spatial:
         int listenerMatrix, objMatrix;
         float delta[4];
-        func_001100A0(voice->handle, &objMatrix);
-        func_001100A0(D_00324BD4, &listenerMatrix);
+        node_get_front_matrix(voice->handle, &objMatrix);
+        node_get_front_matrix(D_00324BD4, &listenerMatrix);
         vec3_sub(delta, objMatrix + 0x30, listenerMatrix + 0x30);
         float distance = vec3_length(delta);
         if (distance >= voice->maxDistance)

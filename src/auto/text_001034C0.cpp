@@ -197,7 +197,7 @@ void func_001039C0(void)
   struct Obj { char pad[0xe4]; Vec pos; };
   int sound_emitter_update(int);
   int sound_emitter_update_position(int);
-  int func_001100A0(int, int *);
+  int node_get_front_matrix(int, int *);
   extern int D_00324BD4;
   void vec3_sub(...);
   float vec3_length(...);
@@ -259,7 +259,7 @@ void func_001039C0(void)
     sound_emitter_update_position(obj);
     flags->b0 = 1;
     int listener;
-    func_001100A0(D_00324BD4, &listener);
+    node_get_front_matrix(D_00324BD4, &listener);
     vec3_sub(offset, obj + 0xe4, listener + 0x30);
     if (vec3_length(offset) >= *(float *)(*(int *)(obj + 0x78) + 0x38))
       flags->b0 = 0;

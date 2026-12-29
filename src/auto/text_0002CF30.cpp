@@ -346,7 +346,7 @@ void func_0002D670(int param_1)
   extern unsigned int D_00325160;
   extern int **D_00325218;
   extern int D_003251A0;
-  int func_001100A0(int, int *);
+  int node_get_front_matrix(int, int *);
   float func_0012E7B0(int, int);
   void func_00107BF0(int, int);
   int a;
@@ -358,8 +358,8 @@ void func_0002D670(int param_1)
   {
     if (*(unsigned short *)((char *)D_00325218[u] + 2) == D_003251A0)
     {
-      func_001100A0(*(int *)(*(int *)((int)((int *volatile *)D_00325218)[u] + 4) + 0x2c), &a);
-      func_001100A0(*(int *)(p + 0x2c), &b);
+      node_get_front_matrix(*(int *)(*(int *)((int)((int *volatile *)D_00325218)[u] + 4) + 0x2c), &a);
+      node_get_front_matrix(*(int *)(p + 0x2c), &b);
       int *x = D_00325218[u];
       if (func_0012E7B0(a + 0x30, b + 0x30) < ((float *)x)[8])
         func_00107BF0((int)x, 0);

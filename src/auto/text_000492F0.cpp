@@ -106,7 +106,7 @@ state[0x1b]=func_00048720(D_00307D10,0x19,func_001060A0(&D_001D4E94),actor);*(ch
 
 void func_00049660(int param_1, int param_2)
 {
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int func_0012F7A0(...);
   int node_copy_front_matrix(...);
   int vec3_sub(...);
@@ -130,7 +130,7 @@ void func_00049660(int param_1, int param_2)
   a[0] = *(float *)(param_1 + 0xe8);
   a[2] = *(float *)(param_1 + 0xf0);
   a[1] = 0.0f;
-  func_001100A0(*(int *)(param_1 + 0x2c), &mp);
+  node_get_front_matrix(*(int *)(param_1 + 0x2c), &mp);
   func_0012F7A0(a, mp);
   *(int *)(param_2 + 8) = 1;
   *(int *)(param_2 + 0x28) = 0;

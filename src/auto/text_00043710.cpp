@@ -56,7 +56,7 @@ void _func_000438D0(char *param)
   extern void asset_list_load(char *, void *);
   extern int _func_00048720(int, int, int, char *);
   float new_var4;
-  extern void _func_001100A0(int, char **);
+  extern void node_get_front_matrix(int, char **);
   extern void _func_00048820(int, void *);
   int new_var3;
   extern void _func_00012890(char *);
@@ -81,7 +81,7 @@ void _func_000438D0(char *param)
   new_var4 = *((float *) (obj + 0x138));
   new_var3 = _func_00048720(_D_00307D10, (int) ((new_var4 * 2) / (*((float *) (ptr + 0x74)))), ptr, obj);
   s[0x1b] = new_var3;
-  _func_001100A0(*((int *) (obj + 0x2c)), &param);
+  node_get_front_matrix(*((int *) (obj + 0x2c)), &param);
   src = (V3 *) (param + 0x30);
   dst = (V3 *) (s + 0x4f);
   dst->x = src->x;

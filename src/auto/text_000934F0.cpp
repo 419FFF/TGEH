@@ -252,7 +252,7 @@ void func_00093E00(int param_1)
   int func_0012F120(...);
   int func_001364D0(...);
   int func_00133F30(...);
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   extern undefined4 D_00313B60;
   int func_001378E0(...);
   int func_00136F80(...);
@@ -282,7 +282,7 @@ void func_00093E00(int param_1)
   state[17]=1;
   state[19]=2;
   func_00133F30(state);
-  func_001100A0(D_00313B60,&frame);
+  node_get_front_matrix(D_00313B60,&frame);
   func_001378E0(3,5);
   float phase=*(float *)&D_00306E68->pad3;
   ushort *xs=(ushort *)D_00306E68->out1;

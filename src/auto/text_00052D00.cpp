@@ -212,7 +212,7 @@ finishAlert:
 #pragma optimize("", on)
 void func_00053350(int a, int s)
 {
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   float func_0012E870(int, int);
   struct Path { unsigned int count; char *points; };
   struct Entry { int id; int value; };
@@ -220,7 +220,7 @@ void func_00053350(int a, int s)
   struct Holder { int a, b; List *list; };
   int local;
   *(int *)(s + 0x98) = 0x2c;
-  func_001100A0(*(int *)(a + 0x2c), &local);
+  node_get_front_matrix(*(int *)(a + 0x2c), &local);
   unsigned int best = *(volatile int *)&a;
   float f = 3.402823466e+38f;
   for (unsigned int i = 0; i != (*(Path **)(s + 0x60))->count; i++) {

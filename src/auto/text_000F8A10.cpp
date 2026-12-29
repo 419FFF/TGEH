@@ -25,7 +25,7 @@ void func_000F8A10(int p)
   int func_000F80F0(...);
   int func_00110170(...);
   int func_000688D0(...);
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int func_0012F730(...);
   struct Ent { int obj; float sq; float v[4]; };
   int t;
@@ -36,7 +36,7 @@ void func_000F8A10(int p)
     func_000688D0(p);
     *(char *)(p + 0x28c) = 1;
     for (unsigned i = 0; i < *(unsigned *)(p + 0x27c); i++) {
-      func_001100A0((*(Ent **)(p + 0x280))[i].obj, &t);
+      node_get_front_matrix((*(Ent **)(p + 0x280))[i].obj, &t);
       func_0012F730((*(Ent **)(p + 0x280))[i].v, (*(Ent **)(p + 0x280))[i].obj, t);
       float f = *(float *)((*(Ent **)(p + 0x280))[i].obj + 0xd8);
       (*(Ent **)(p + 0x280))[i].sq = f * f;

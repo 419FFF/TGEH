@@ -129,7 +129,7 @@ static __declspec(noinline) bool func_00040150(int gait, SlideState *self, char 
     extern char *D_00307D00, *D_003080B0, *D_00307CFC;
     extern char D_001D37C0, D_001D460C, D_001D46D8;
     unsigned int func_0009F820(void);
-    void func_001100A0(int, SlideMatrix **);
+    void node_get_front_matrix(int, SlideMatrix **);
     float func_0012E870(float *, float *);
     char **func_0009C7A0(char *, char *, int);
     char *find_object_by_name(char *);
@@ -142,11 +142,11 @@ static __declspec(noinline) bool func_00040150(int gait, SlideState *self, char 
     if (gait == 0 && SLIDE_INPUT(D_00313AF4).pressed) {
         if (object == D_00307D00 && (func_0009F820() & 2)) {
             SlideMatrix *mine, *other;
-            func_001100A0(*(int *)(object + 0x2c), &mine);
+            node_get_front_matrix(*(int *)(object + 0x2c), &mine);
             for (Entry *entry = *(Entry **)(g_scene + 0x2ac); entry; entry = entry->next) {
                 char *target = entry->object;
                 if (target[0x13] == '-') {
-                    func_001100A0(*(int *)(target + 0x2c), &other);
+                    node_get_front_matrix(*(int *)(target + 0x2c), &other);
                     if (func_0012E870(&other->m[12], &mine->m[12]) < 4900.0f) {
                         Offset offset;
                         *(char **)((char *)self + 0x450) = target;

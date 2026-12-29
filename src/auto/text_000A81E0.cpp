@@ -122,7 +122,7 @@ void _func_000A86D0(void)
   void func_000A81E0(void);
   void func_000A8340(void);
   void func_000A84D0(void);
-  void func_001100A0(int, int *);
+  void node_get_front_matrix(int, int *);
   void func_0011A600(int);
   int local_4;
 
@@ -139,7 +139,7 @@ void _func_000A86D0(void)
   func_000A81E0();
   func_000A8340();
   func_000A84D0();
-  func_001100A0(*(int *)(find_object_by_name(&D_001D7318) + 0x2c), &local_4);
+  node_get_front_matrix(*(int *)(find_object_by_name(&D_001D7318) + 0x2c), &local_4);
   func_0011A600(local_4);
 }
 
@@ -241,13 +241,13 @@ void func_000A89C0(void)
 {
   extern int D_00313B60, D_00312DB4[];
   extern float D_001D286C;
-  int func_001100A0(...); float func_00131610(...); void func_0012F120(...); void func_0012FE20(...);
+  int node_get_front_matrix(...); float func_00131610(...); void func_0012F120(...); void func_0012FE20(...);
   void vec3_sub_in_place(...); void MatrixMultiplyInPlace(...); void vec3_add_to(...); void node_set_matrix(...);
   struct { char a[0x30]; char b[16]; } s;
   __declspec(align(16)) char c[0x40];
   int p;
   float f;
-  func_001100A0(D_00313B60, &p);
+  node_get_front_matrix(D_00313B60, &p);
   f = func_00131610(*(int*)(p + 0x20), *(int*)(p + 0x28)) + D_001D286C;
   func_0012F120(c);
   func_0012FE20(c, 0, *(int*)&f, 0);

@@ -17,7 +17,7 @@ struct V3 { int x, y, z; };
    hit_list. */
 void _func_0002ED30(int actor, int *hit_list, int from, int range, int height, int type)
 {
-  int func_001100A0(...); int func_0012F7A0(...); char func_00011D20(...); char func_0002EC40(...);
+  int node_get_front_matrix(...); int func_0012F7A0(...); char func_00011D20(...); char func_0002EC40(...);
   int func_0002D4A0(...); int func_000C7F80(...); int func_0001B7F0(...); int func_0013F2E9(...);
   int func_000F9C00(...); int func_00107C40(...); int func_000ECB20(...);
   extern int D_00307DF8, D_003251B8;
@@ -30,7 +30,7 @@ void _func_0002ED30(int actor, int *hit_list, int from, int range, int height, i
 
   if (*(int *)(actor + 8) == 0)
     return;
-  func_001100A0(*(int *)(*(int *)(actor + 8) + 0x2c), &mtx);
+  node_get_front_matrix(*(int *)(*(int *)(actor + 8) + 0x2c), &mtx);
   int *src_pos = (int *)(*(int *)(actor + 8) + 0x40);
   pt[0] = src_pos[0];
   pt[1] = src_pos[1];
@@ -99,7 +99,7 @@ void _func_0002ED30(int actor, int *hit_list, int from, int range, int height, i
 // the hit effect for its kind.
 void func_0002EFC0(int ctx, int *hits, int from, int to)
 {
-  int func_001100A0(...); int func_0012F7A0(...); char func_00011D20(...); char func_0002EB20(...); char func_0002EBB0(...);
+  int node_get_front_matrix(...); int func_0012F7A0(...); char func_00011D20(...); char func_0002EB20(...); char func_0002EBB0(...);
   int func_0001B7F0(...); int func_0002D4A0(...); int func_00107C40(...); int func_000C7F80(...);
   int func_0013F2E9(...); int func_000ECB20(...);
   extern int D_003251B8, D_00307DF8, D_00307DF0;
@@ -111,7 +111,7 @@ void func_0002EFC0(int ctx, int *hits, int from, int to)
 
   if (*(int *)(ctx + 8) == 0)
     return;
-  func_001100A0(*(int *)(*(int *)(ctx + 8) + 0x2c), &matrix);
+  node_get_front_matrix(*(int *)(*(int *)(ctx + 8) + 0x2c), &matrix);
   int *pos = (int *)(*(int *)(ctx + 8) + 0x40);
   point[0] = pos[0];
   point[1] = pos[1];

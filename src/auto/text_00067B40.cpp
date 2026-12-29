@@ -68,11 +68,11 @@ void func_00067D90(void)
   struct Entry { int object; int position; int type; };
   extern int D_00313B60;
   extern unsigned int D_002F77B4;
-  int func_001100A0(int, int *);
+  int node_get_front_matrix(int, int *);
   unsigned char func_000679D0(int, int);
   int player = 0;
   if (D_00313B60 != 0) {
-    func_001100A0(D_00313B60, &player);
+    node_get_front_matrix(D_00313B60, &player);
     for (unsigned int i = 0; i < D_002F77B4; i++) {
       switch (((Entry *)D_002F77B0)[i].type) {
       case 1:

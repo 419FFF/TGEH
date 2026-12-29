@@ -6,7 +6,7 @@ void heap_free(int);
 void func_00129C90(int);
 void func_00110760(int);
 void func_00133BB0(int);
-void func_001100A0(int, float*);
+void node_get_front_matrix(int, float*);
 void vec3_rotate(float*, float);
 void func_0012F6D0(float*, int);
 float fabs_f(float);
@@ -98,7 +98,7 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
   int record = 0;
   if (caster->flags & 4) record = 1;
   float *m;
-  func_001100A0(s->owner, (float *)&m);
+  node_get_front_matrix(s->owner, (float *)&m);
   int type = *(int *)(s->owner + 0xe4);
   if (type != 1 && type != 5 && type != 6) {
     float size = s->radius * 0.5f;
@@ -201,7 +201,7 @@ void _func_00123E40(int a, int b, float *c, float *d)
   int *p = *(int**)(a + 0x54);
   float m;
   float v[4];
-  func_001100A0(*p, &m);
+  node_get_front_matrix(*p, &m);
   unsigned i = 0;
   d[0] = 0; d[1] = 0; d[2] = 0;
   do {
@@ -482,7 +482,7 @@ void func_00124570(int *param_1, int param_2)
     int unk_0x70;
     int unk_0x74[3];
   };
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int func_00123370(...);
   int func_0012F730(...);
   int vec3_world_to_local(...);
@@ -505,7 +505,7 @@ void func_00124570(int *param_1, int param_2)
   int e;
 
   if (p == 0) return;
-  func_001100A0(p->object, &m);
+  node_get_front_matrix(p->object, &m);
   p->radius = -1.0f;
   func_00123370(p, m);
   if (p->radius < 0.0f) return;

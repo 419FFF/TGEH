@@ -11,7 +11,7 @@ void func_000E5460(int param_1)
   extern float frame_time;
   extern char D_001DC130[];
   char func_00103130(int);
-  int func_001100A0(int, void *);
+  int node_get_front_matrix(int, void *);
   int sound_play(int, int);
   float func_00131760(void);
   unsigned int func_00131310(void);
@@ -23,7 +23,7 @@ void func_000E5460(int param_1)
 
   if (*(int *)(param_1 + 0xe28) != 0 && func_00103130(*(int *)(param_1 + 0xe20))) {
     void *matrix;
-    func_001100A0(D_00313B60, &matrix);
+    node_get_front_matrix(D_00313B60, &matrix);
     sound_play(*(int *)(param_1 + 0xe20), 0);
     *(int *)(param_1 + 0xe28) = *(int *)(param_1 + 0xe28) - 1;
   }

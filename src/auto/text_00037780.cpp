@@ -977,7 +977,7 @@ void func_00039330(int param_1, undefined4 *param_2)
    in the special mode (func_00011D20), and refreshes its sound/effect cue. */
 void func_00039380(char *obj, char *state)
 {
-  int func_001100A0(...), func_0012F7A0(...), func_0012ED20(...), func_00107C40(...), func_000A22B0(...), func_0002D030(...), func_0008BDC0(...);
+  int node_get_front_matrix(...), func_0012F7A0(...), func_0012ED20(...), func_00107C40(...), func_000A22B0(...), func_0002D030(...), func_0008BDC0(...);
   float func_0012EA60(...);
   int *func_0009C7A0(...);
   bool func_00011D20(...);
@@ -995,7 +995,7 @@ void func_00039380(char *obj, char *state)
     Vec4 a;
     Vec4 b;
     char *node;
-    func_001100A0(*(int *)(self + 0x2c), &node);
+    node_get_front_matrix(*(int *)(self + 0x2c), &node);
     a.x = *(float *)(self + 0xe8);
     a.y = *(float *)(self + 0xec);
     a.z = *(float *)(self + 0xf0);
@@ -1005,7 +1005,7 @@ void func_00039380(char *obj, char *state)
     b.y = *(float *)(target + 0xec);
     b.z = *(float *)(target + 0xf0);
     char *node2;
-    func_001100A0(*(int *)(target + 0x2c), &node2);
+    node_get_front_matrix(*(int *)(target + 0x2c), &node2);
     func_0012F7A0(&b, node2);
     dir.x = a.x - b.x;
     dir.y = 0;

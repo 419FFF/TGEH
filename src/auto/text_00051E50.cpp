@@ -18,7 +18,7 @@ extern float D_001D37D0;
 #pragma optimize("y", on)
 
 extern int enemy_sense_player(int, int, int, int, int, int);
-extern void func_001100A0(int, int *);
+extern void node_get_front_matrix(int, int *);
 extern void node_copy_front_matrix(int, void *);
 extern void func_0012F7A0(void *, int);
 extern float func_00131760(void);
@@ -81,7 +81,7 @@ void _func_00051E50(int object, int q) {
     v.y = 0.0f;
     {
         int facing;
-        func_001100A0(*(int *)(D + 0x2c), &facing);
+        node_get_front_matrix(*(int *)(D + 0x2c), &facing);
         func_0012F7A0(&v, facing);
     }
     saved = *(char *)(g_player + 0x175);
@@ -212,7 +212,7 @@ void _func_00051E50(int object, int q) {
             func_00045CC0(Q68, &w);
             func_00045D00(Q68, &w);
             func_00045C20(Q68, 0, 0);
-            func_001100A0(*(int *)(object + 0x2c), &mat);
+            node_get_front_matrix(*(int *)(object + 0x2c), &mat);
             if (func_00045E00(Q68, q + 0x9c, q + 0x138, mat + 0x20, **(float **)(q + 0x4c), 0, QI(0x88), 0)) {
                 func_0004ECA0(object, q);
                 QI(0x98) = 0x22;
@@ -296,7 +296,7 @@ void _func_00051E50(int object, int q) {
         *(int *)(Q68 + 0x600) = 0;
     case 0x1f: {
         int mat;
-        func_001100A0(*(int *)(object + 0x2c), &mat);
+        node_get_front_matrix(*(int *)(object + 0x2c), &mat);
         p = (float *)(q + 0x15c);
         vec3_scale(&a, mat + 0x20, frame_time * *p);
         vec3_add(&w, &a, (void *)(q + 0x138));

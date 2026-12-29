@@ -200,7 +200,7 @@ void enemy_watch_update(int enemy)
     {
       extern int D_00307DF8;
       extern float D_001D2CEC;
-      int func_001100A0(...);
+      int node_get_front_matrix(...);
       int func_0012F7A0(...);
       float func_0012EA60(...);
       int func_0012F6D0(...);
@@ -211,14 +211,14 @@ void enemy_watch_update(int enemy)
       v.y = *(float *)(D_00307DF8 + 0xec);
       v.z = *(float *)(D_00307DF8 + 0xf0);
       v.w = *(float *)(D_00307DF8 + 0xf4);
-      func_001100A0(*(int *)(D_00307DF8 + 0x2c), &h1);
+      node_get_front_matrix(*(int *)(D_00307DF8 + 0x2c), &h1);
       func_0012F7A0(&v, h1);
       d[0] = v.x - *(float *)&state[0x6e];
       d[1] = 0.0f;
       d[2] = v.z - *(float *)&state[0x70];
       if (!(d[0] * d[0] + d[2] * d[2] < D_001D2CEC)) return false;
       func_0012EA60(d);
-      func_001100A0(*(int *)(enemy + 0x2c), &h2);
+      node_get_front_matrix(*(int *)(enemy + 0x2c), &h2);
       func_0012F6D0(d, h2);
       return d[2] > 0.5f;
     }

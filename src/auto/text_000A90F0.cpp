@@ -73,7 +73,7 @@ void _func_000A92B0(void)
   int object_activate(int);
   float *func_0009C7A0(int, const char *, int);
   int func_000A8930(void);
-  int func_001100A0(int, int *);
+  int node_get_front_matrix(int, int *);
   int func_0011A600(int);
   int func_0009CBF0(int, const char *);
   int func_00110330(int, int);
@@ -133,7 +133,7 @@ void _func_000A92B0(void)
   D_00313050 = func_000F91D0(D_001D7BC4);
   D_00313054 = find_object_by_name(D_001D7BBC);
   D_00313058 = 1;
-  func_001100A0(*(int *)(find_object_by_name(D_001D7304) + 0x2c), &obj_data);
+  node_get_front_matrix(*(int *)(find_object_by_name(D_001D7304) + 0x2c), &obj_data);
   func_0011A600(obj_data);
   D_00312E18 = find_object_by_name(D_001D7BAC);
   D_00313048 = func_0009CBF0(D_00308158, D_001D7B9C) + 4;
@@ -157,7 +157,7 @@ void func_000A9660(void)
   void func_000F93A0(...);
   void func_000F7EF0(...);
   void func_00110330(...);
-  void func_001100A0(...);
+  void node_get_front_matrix(...);
   int func_0009CC90(...);
   void node_copy_front_matrix(...);
   void func_0011A600(...);
@@ -239,12 +239,12 @@ void func_000A9660(void)
   func_00110330(*(int *)(snd + 0x2c), 0);
   D_003130A4 = func_00110300(*(int *)(find_object_by_name(D_001D7E2C) + 0x2c), D_001D7E38, 0x18);
   D_00313164 = func_00110300(*(int *)(find_object_by_name(D_001D7E14) + 0x2c), D_001D7E20, 0x18);
-  func_001100A0(D_003130A4, &m);
+  node_get_front_matrix(D_003130A4, &m);
   D_00313168 = *(int *)(m + 0x30);
   D_0031316C = *(int *)(m + 0x34);
   D_00313170 = *(int *)(m + 0x38);
   D_00313174 = *(int *)(m + 0x3c);
-  func_001100A0(D_00313164, &m);
+  node_get_front_matrix(D_00313164, &m);
   D_003130B8 = *(int *)(m + 0x30);
   D_003130BC = *(int *)(m + 0x34);
   D_003130C0 = *(int *)(m + 0x38);
@@ -260,12 +260,12 @@ void func_000A9660(void)
   D_003130A0 = find_object_by_name(D_001D7DD4);
   D_00313428 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7DC4, 0);
   D_003130C8 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7DB4, 0);
-  func_001100A0(D_00313428, &m);
+  node_get_front_matrix(D_00313428, &m);
   D_003130D8 = *(int *)(m + 0x30);
   D_003130DC = *(int *)(m + 0x34);
   D_003130E0 = *(int *)(m + 0x38);
   D_003130E4 = *(int *)(m + 0x3c);
-  func_001100A0(D_003130C8, &m);
+  node_get_front_matrix(D_003130C8, &m);
   D_00313430 = *(int *)(m + 0x30);
   D_00313434 = *(int *)(m + 0x34);
   D_00313438 = *(int *)(m + 0x38);
@@ -288,7 +288,7 @@ void func_000A9660(void)
     D_00313400[i] = 0;
     D_00313060[i] = 0;
   }
-  func_001100A0(*(int *)(find_object_by_name(D_001D7318) + 0x2c), &world);
+  node_get_front_matrix(*(int *)(find_object_by_name(D_001D7318) + 0x2c), &world);
   func_0011A600(world);
   int h = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7D08, 0);
   func_00110330(h, 0);
@@ -309,4 +309,4 @@ void func_000A9D70(void)
 
 #include <xmmintrin.h>
 #pragma optimize("y", on)
-void _func_000A9D90(void) { extern int D_00313158,D_00313B60; int node_copy_front_matrix(int,void *); int _func_001100A0(int,void *); int vec3_sub_in_place(void *,int); int node_set_matrix(int,void *,int); __m128 dummy = _mm_setzero_ps(); int a[16]; int *object; node_copy_front_matrix(D_00313158,a); _func_001100A0(D_00313B60,&object); a[12]=object[12]; a[13]=object[13]; a[14]=object[14]; vec3_sub_in_place(a+12,D_00313158+0xc0); node_set_matrix(D_00313158,a,0); }
+void _func_000A9D90(void) { extern int D_00313158,D_00313B60; int node_copy_front_matrix(int,void *); int node_get_front_matrix(int,void *); int vec3_sub_in_place(void *,int); int node_set_matrix(int,void *,int); __m128 dummy = _mm_setzero_ps(); int a[16]; int *object; node_copy_front_matrix(D_00313158,a); node_get_front_matrix(D_00313B60,&object); a[12]=object[12]; a[13]=object[13]; a[14]=object[14]; vec3_sub_in_place(a+12,D_00313158+0xc0); node_set_matrix(D_00313158,a,0); }

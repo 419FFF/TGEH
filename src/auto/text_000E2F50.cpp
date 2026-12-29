@@ -484,7 +484,7 @@ int func_000E3BB0(int param_1,int param_2)
 void _func_000E3C00(int arg, char *p)
 {
   int func_000E3BB0(...);
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int func_0012F890(...);
   int func_0012F7A0(...);
   int node_copy_front_matrix(...);
@@ -528,8 +528,8 @@ void _func_000E3C00(int arg, char *p)
   if (found != 0) {
     int *from;
     int *m;
-    func_001100A0(*(int *)(target + 0x2c), &from);
-    func_001100A0(*(int *)(D_00307DF8 + 0x2c), &m);
+    node_get_front_matrix(*(int *)(target + 0x2c), &from);
+    node_get_front_matrix(*(int *)(D_00307DF8 + 0x2c), &m);
     vec.x = m[0xc];
     vec.y = m[0xd];
     vec.z = m[0xe];
@@ -581,7 +581,7 @@ void _func_000E3C00(int arg, char *p)
   }
   if (target != 0) {
     int *m;
-    func_001100A0(*(int *)(target + 0x2c), &m);
+    node_get_front_matrix(*(int *)(target + 0x2c), &m);
     func_0012F7A0(&vec, m);
     node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &mat);
     mat.m[12] = vec.x;

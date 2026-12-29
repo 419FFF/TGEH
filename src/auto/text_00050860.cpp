@@ -75,7 +75,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
   void func_0009D9E0(Actor_50860 *);
   void func_0006B5A0(Actor_50860 *, void *);
   float func_0012E910(void *);
-  void func_001100A0(int, float **);
+  void node_get_front_matrix(int, float **);
   float func_0012E7B0(void *, void *);
   void func_00048430(Path_50860 *, float *, void *, void *, float, int);
   float func_0012EA60(void *);
@@ -126,7 +126,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
       size.z = actor->unk_0x38;
       walker->turnSize = 2.0f * func_0012E910(&size);
     }
-    func_001100A0(actor->node, &model);
+    node_get_front_matrix(actor->node, &model);
     nearest = -1;
     if (!walker->path->closed) {
       nearest = 0;

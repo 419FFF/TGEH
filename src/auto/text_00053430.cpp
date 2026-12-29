@@ -9,7 +9,7 @@
 #define S68 (*(int *)(s + 0x68))
 
 int enemy_sense_player(int, void *, int, int, int, int);
-void func_001100A0(int, int *);
+void node_get_front_matrix(int, int *);
 void func_0012F7A0(float *, int);
 void anim_play(int, int, float, float, float, float);
 float func_00131760(void);
@@ -103,7 +103,7 @@ void _func_00053430(int a, char *s)
     __declspec(align(16)) float mtx[16];
 
     flags = enemy_sense_player(a, s + 0x6c, SI(0x90), SI(0x84), 0, 0);
-    func_001100A0(*(int *)(g_player + 0x2c), &h);
+    node_get_front_matrix(*(int *)(g_player + 0x2c), &h);
     v[0] = *(float *)(g_player + 0xe8);
     v[1] = *(float *)(g_player + 0xec);
     v[2] = *(float *)(g_player + 0xf0);
@@ -285,7 +285,7 @@ void _func_00053430(int a, char *s)
             int idx;
             float best;
             float W[3];
-            func_001100A0(*(int *)(a + 0x2c), &mat);
+            node_get_front_matrix(*(int *)(a + 0x2c), &mat);
             best = 3.4028235e38f;
             idx = -1;
             for (i = 0; i != *(unsigned int *)SI(0x60); i++) {
@@ -435,7 +435,7 @@ void _func_00053430(int a, char *s)
             func_0004F290(a);
             goto to33;
         }
-        func_001100A0(*(int *)(a + 0x2c), &mat);
+        node_get_front_matrix(*(int *)(a + 0x2c), &mat);
         p = (float *)(s + 0x15c);
         vec3_scale(step, mat + 0x20, frame_time * *p);
         vec3_add(W, s + 0x138, step);

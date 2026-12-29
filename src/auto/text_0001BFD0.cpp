@@ -73,9 +73,9 @@ static __forceinline void func_0001BFD0_state(char *o, char *s, int state)
 
 static __forceinline float *func_0001BFD0_world(int node)
 {
-  void func_001100A0(int, float **);
+  void node_get_front_matrix(int, float **);
   float *world;
-  func_001100A0(node, &world);
+  node_get_front_matrix(node, &world);
   return world;
 }
 
@@ -100,7 +100,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   float func_00011D40(char *);
   float *object_get_property(char *, void *, int);
   void func_000120B0(char *, float, int, int);
-  void func_001100A0(int, float **);
+  void node_get_front_matrix(int, float **);
   void func_0012F7A0(float *, float *);
   void func_00045D00(int, char *);
   void func_00045C20(int, int, int);
@@ -196,7 +196,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     {
       float *world;
       *(int *)s = r;
-      func_001100A0(*(int *)(g_player + 0x2c), &world);
+      node_get_front_matrix(*(int *)(g_player + 0x2c), &world);
       v[0] = *(float *)(g_player + 0xe8);
       v[1] = *(float *)(g_player + 0xec);
       v[2] = *(float *)(g_player + 0xf0);
@@ -258,7 +258,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     case 0x36:
       {
         float *world;
-        func_001100A0(*(int *)(g_player + 0x2c), &world);
+        node_get_front_matrix(*(int *)(g_player + 0x2c), &world);
         v[0] = *(float *)(g_player + 0xe8);
         v[1] = *(float *)(g_player + 0xec);
         v[2] = *(float *)(g_player + 0xf0);
@@ -399,7 +399,7 @@ void _func_0001BFD0(char *o)
   float func_00011D40(char *);
   float *object_get_property(char *, void *, int);
   void func_000120B0(char *, float, int, int);
-  void func_001100A0(int, float **);
+  void node_get_front_matrix(int, float **);
   void func_0012F7A0(float *, float *);
   void func_00045D00(int, char *);
   void func_00045C20(int, int, int);
@@ -495,7 +495,7 @@ void _func_0001BFD0(char *o)
     {
       float *world;
       *(int *)s = r;
-      func_001100A0(*(int *)(g_player + 0x2c), &world);
+      node_get_front_matrix(*(int *)(g_player + 0x2c), &world);
       v[0] = *(float *)(g_player + 0xe8);
       v[1] = *(float *)(g_player + 0xec);
       v[2] = *(float *)(g_player + 0xf0);
@@ -557,7 +557,7 @@ void _func_0001BFD0(char *o)
     case 0x36:
       {
         float *world;
-        func_001100A0(*(int *)(g_player + 0x2c), &world);
+        node_get_front_matrix(*(int *)(g_player + 0x2c), &world);
         v[0] = *(float *)(g_player + 0xe8);
         v[1] = *(float *)(g_player + 0xec);
         v[2] = *(float *)(g_player + 0xf0);
@@ -753,9 +753,9 @@ static __forceinline void func_0001BFD0_state(char *o, char *s, int state)
 
 static __forceinline float *func_0001BFD0_world(int node)
 {
-  void func_001100A0(int, float **);
+  void node_get_front_matrix(int, float **);
   float *world;
-  func_001100A0(node, &world);
+  node_get_front_matrix(node, &world);
   return world;
 }
 
@@ -780,7 +780,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   float func_00011D40(char *);
   float *object_get_property(char *, void *, int);
   void func_000120B0(char *, float, int, int);
-  void func_001100A0(int, float **);
+  void node_get_front_matrix(int, float **);
   void func_0012F7A0(float *, float *);
   void func_00045D00(int, char *);
   void func_00045C20(int, int, int);
@@ -877,7 +877,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     {
       float *world;
       *(int *)s = r;
-      func_001100A0(*(int *)(g_player + 0x2c), &world);
+      node_get_front_matrix(*(int *)(g_player + 0x2c), &world);
       v[0] = *(float *)(g_player + 0xe8);
       v[1] = *(float *)(g_player + 0xec);
       v[2] = *(float *)(g_player + 0xf0);
@@ -945,7 +945,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     case 0x36:
       {
         float *world;
-        func_001100A0(*(int *)(g_player + 0x2c), &world);
+        node_get_front_matrix(*(int *)(g_player + 0x2c), &world);
         v[0] = *(float *)(g_player + 0xe8);
         v[1] = *(float *)(g_player + 0xec);
         v[2] = *(float *)(g_player + 0xf0);

@@ -16,7 +16,7 @@ void func_000A9E10(void)
   extern char D_00313160, D_001D7F8C, D_001D7F7C, D_003130D8, D_00313430;
   static float next_time;
   extern float g_game_time, D_001D27F4, D_001D29F4, D_001D27EC, float_1_0, D_003130AC, D_001D7F9C;
-  int func_001100A0(...); int func_00107C40(...); int object_activate(...); int func_0005CCC0(...);
+  int node_get_front_matrix(...); int func_00107C40(...); int object_activate(...); int func_0005CCC0(...);
   int node_unlink(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...);
   int node_link(...); int func_0005F7D0(...); int func_000F8FA0(...); int func_0002D7B0(...);
   int func_00103210(...); int sound_play(...); int func_0009D280(...); int func_0002DF20(...);
@@ -29,7 +29,7 @@ void func_000A9E10(void)
 
   switch (state) {
   case 0:
-    func_001100A0(*(int *)(g_player + 0x2c), &bounds);
+    node_get_front_matrix(*(int *)(g_player + 0x2c), &bounds);
     {
       float *a = (float *)D_003130D4;
       float *b;
@@ -74,9 +74,9 @@ void func_000A9E10(void)
       next_time = g_game_time + 2.0f;
       state = 3;
       node_unlink(p, **(int **)(p + 0x2c));
-      func_001100A0(*(int *)(D_0031342C + 0xe0), &bounds);
+      node_get_front_matrix(*(int *)(D_0031342C + 0xe0), &bounds);
       vec3_add(pos_a, *(int *)(D_0031342C + 0xe0), (int)bounds + 0x30);
-      func_001100A0(*(int *)(D_00313090 + 0xe0), &bounds);
+      node_get_front_matrix(*(int *)(D_00313090 + 0xe0), &bounds);
       vec3_add(pos_b, *(int *)(D_00313090 + 0xe0), (int)bounds + 0x30);
       vec3_sub(offset, pos_a, pos_b);
       vec3_add_to(*(int *)(g_player + 0x2c) + 0x70, offset);

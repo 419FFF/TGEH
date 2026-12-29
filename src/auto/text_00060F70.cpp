@@ -33,7 +33,7 @@ static inline float Lerp61(const float &a, const float &b, const float &t) { ret
 void func_00060F70(void)
 {
   void func_00060980(void);
-  void func_001100A0(int, Pos60 **);
+  void node_get_front_matrix(int, Pos60 **);
   unsigned char func_00060B60(Point60 *, Point60 *, Point60 *);
   extern int D_00313B60;
   extern Point60 camera_last_hit;
@@ -44,7 +44,7 @@ void func_00060F70(void)
 
   func_00060980();
   ListSwap60 swap;
-  func_001100A0(D_00313B60, &camera);
+  node_get_front_matrix(D_00313B60, &camera);
   if (camera_ground_dirty) {
     ray[0].set(camera[4]);
     ray[1].set(camera[4]);
@@ -105,7 +105,7 @@ void func_00061130(void)
   extern int D_002EEFE4;
   extern Entry61 D_002EEFF8[];
   int func_00060ED0(...);
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int func_0012F7A0(...);
   int func_0012E590(...);
   int node_copy_front_matrix(...);
@@ -130,12 +130,12 @@ void func_00061130(void)
       D_002EEFF8[i] = D_002EEFF8[i + 1];
     func_00060ED0();
   }
-  func_001100A0(D_00313B60, &obj_mtx);
+  node_get_front_matrix(D_00313B60, &obj_mtx);
   camera_last_hit = *((int *) (obj_mtx + 0x30));
   D_002EEFDC = *((int *) (obj_mtx + 0x34));
   D_002EEFE0 = *((int *) (obj_mtx + 0x38));
   D_002EEFE4 = *((int *) (obj_mtx + 0x3c));
-  func_001100A0(*((int *) (D_002EF008 + 0x2c)), &obj_mtx);
+  node_get_front_matrix(*((int *) (D_002EF008 + 0x2c)), &obj_mtx);
   eye.x = *((float *) (D_002EF008 + 0x40));
   eye.y = *((float *) (D_002EF008 + 0x44));
   eye.z = *((float *) (D_002EF008 + 0x48));
@@ -144,7 +144,7 @@ void func_00061130(void)
   func_0012F7A0(&eye, obj_mtx);
   if (D_002EF014 > 0.0f)
   {
-    func_001100A0(*((int *) (D_002EF00C + 0x2c)), &obj_mtx);
+    node_get_front_matrix(*((int *) (D_002EF00C + 0x2c)), &obj_mtx);
     look_at.x = *((float *) (D_002EF00C + 0x40));
     look_at.y = *((float *) (D_002EF00C + 0x44));
     look_at.z = *((float *) (D_002EF00C + 0x48));

@@ -211,7 +211,7 @@ void asset_list_load(int loader, int obj)
 void func_0004FDE0(int *param_1)
 {
   extern int g_player;
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int func_0012F7A0(...);
   int *dst = param_1;
   int *src = (int *)(g_player + 0xe8);
@@ -219,7 +219,7 @@ void func_0004FDE0(int *param_1)
   dst[1] = src[1];
   dst[2] = src[2];
   dst[1] = 0;
-  func_001100A0(*(int *)(g_player + 0x2c), &param_1);
+  node_get_front_matrix(*(int *)(g_player + 0x2c), &param_1);
   func_0012F7A0(dst, param_1);
 }
 
@@ -372,7 +372,7 @@ void func_00050130(GuardObject *obj, GuardState *s)
   void func_0004FEC0(GuardObject *, GuardState *);
   void func_0004FF10(GuardObject *, GuardState *);
   bool func_0004F750(GuardObject *, GuardState *);
-  void func_001100A0(int, char **);
+  void node_get_front_matrix(int, char **);
   void func_0012F120(GuardMatrix *);
   void func_000475E0(GuardMatrix *, GuardVec *, GuardVec *, float, GuardVec *);
   void func_0004F0F0(GuardObject *, GuardMatrix *, GuardState *);
@@ -503,7 +503,7 @@ void func_00050130(GuardObject *obj, GuardState *s)
         s->state = 0x7d;
       } else {
         char *node;
-        func_001100A0(obj->model, &node);
+        node_get_front_matrix(obj->model, &node);
         if (!func_00045E00(s->path, s->pad9C, &s->goal, node + 0x20, *s->speed, 0, s->turnRate, 0)) {
           anim = s->walkAnim;
           s->state = 0x7f;

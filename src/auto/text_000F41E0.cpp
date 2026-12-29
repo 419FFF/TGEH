@@ -165,7 +165,7 @@ void func_000F4460(void)
   extern int D_003268B0;
   extern float D_00329310, D_00329314, D_00329318;
   extern float D_001E5DE8[];
-  void func_001100A0(F4Owner *, float **);
+  void node_get_front_matrix(F4Owner *, float **);
   float *owner_mtx;
   int i;
   F4Ent *ent = (F4Ent *)D_00324834;
@@ -210,7 +210,7 @@ cleanup:
     if (ent->state != 0) {
       F4Out *out = ent->out;
       if (out != 0) {
-        func_001100A0(obj->owner, &owner_mtx);
+        node_get_front_matrix(obj->owner, &owner_mtx);
         float *pos = &ent->x;
         out->x = *pos * owner_mtx[0] + ent->y * owner_mtx[4] + ent->z * owner_mtx[8] + owner_mtx[12];
         out->y = owner_mtx[9] * ent->z + owner_mtx[5] * ent->y + owner_mtx[1] * ent->x + owner_mtx[13];

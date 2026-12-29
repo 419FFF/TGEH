@@ -141,7 +141,7 @@ void func_0001F710(EnemyObject *obj)
   extern EnemyObject *D_00307DF8;
   extern char D_00307D6C;
   extern float frame_time;
-  void func_001100A0(int, EnemyMatrix **);
+  void node_get_front_matrix(int, EnemyMatrix **);
   void node_copy_front_matrix(int, EnemyMatrix *);
   void func_0012F7A0(EnemyVec *, EnemyMatrix *);
   void func_00045D00(EnemyPath *, EnemyVec *);
@@ -180,7 +180,7 @@ void func_0001F710(EnemyObject *obj)
   EnemyAnim *anim;
   bool behind, sensed;
 
-  func_001100A0(D_00307DF8->model, &node);
+  node_get_front_matrix(D_00307DF8->model, &node);
   target.x = D_00307DF8->pos.x;
   target.y = D_00307DF8->pos.y;
   target.z = D_00307DF8->pos.z;

@@ -217,7 +217,7 @@ void func_00021BD0(int actor)
   extern char *D_00313B60;
   extern int D_00313B54;
   extern float D_001D3324, D_001D3320;
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int func_000A2B20(...), func_000A2B40(...), func_000A2B60(...), func_000A2B80(...);
   int func_000A2BA0(...), func_000A2BC0(...), func_000A2AE0(...), func_000A2B00(...);
   int func_000A2AA0(...), func_000A2AC0(...), func_000A2A00(...), func_000A2A50(...);
@@ -227,8 +227,8 @@ void func_00021BD0(int actor)
   float anchor[2], anchor_alt[2];
   int index;
 
-  func_001100A0(D_00313B60, &screen);
-  func_001100A0(*(int *)(actor + 0x2c), &pos);
+  node_get_front_matrix(D_00313B60, &screen);
+  node_get_front_matrix(*(int *)(actor + 0x2c), &pos);
   if (*(int *)(obj + 0x68) >= 4 && *(int *)(obj + 0x68) <= 7)
     *(float *)(obj + 0x88) = 2000.0f;
   else
@@ -304,10 +304,10 @@ void func_00021BD0(int actor)
 }
 
 void func_00021E40(int p, int other) {
- int func_001100A0(...); float func_0012E870(...); void func_00021BD0(...); int anim_play(...); int func_000A22D0(...); int func_0008A190(...); int particle_system_restart(...); int func_00107C40(...);
+ int node_get_front_matrix(...); float func_0012E870(...); void func_00021BD0(...); int anim_play(...); int func_000A22D0(...); int func_0008A190(...); int particle_system_restart(...); int func_00107C40(...);
  extern float D_001D332C; extern int D_00308158; extern int D_003251F0;
  int *state=*(int**)(p+0x110); volatile int a,b;
- func_001100A0(*(int*)(p+0x2c),&a); func_001100A0(*(int*)(other+0x2c),&b);
+ node_get_front_matrix(*(int*)(p+0x2c),&a); node_get_front_matrix(*(int*)(other+0x2c),&b);
  int radius=*(int*)(other+0x34);
  float r=*(float*)&radius;
  if(func_0012E870((float*)(a+0x30),(float*)(b+0x30)) < r*r + D_001D332C) {
@@ -321,7 +321,7 @@ void func_00021E40(int p, int other) {
 
 void func_00021F20(int param_1)
 {
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int node_copy_front_matrix(...);
   int node_set_matrix(...);
   extern int D_00313B60;
@@ -333,7 +333,7 @@ void func_00021F20(int param_1)
   V3 p;
   __declspec(align(16)) float out[16];
   Part *s = *(Part **)(param_1 + 0x110);
-  func_001100A0(D_00313B60, &m);
+  node_get_front_matrix(D_00313B60, &m);
   for (int i = 0; i < 1; i++)
     (&p.x)[i] = (&m->_11)[i] * s->local.x + (&m->_21)[i] * s->local.y + (&m->_31)[i] * s->local.z + (&m->_41)[i];
   p.y = m->_12 * s->local.x + (m->_22 * s->local.y + m->_32 * s->local.z) + m->_42;

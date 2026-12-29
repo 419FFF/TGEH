@@ -182,7 +182,7 @@ void __cdecl _func_000996B0(void)
   extern unsigned int D_00307CA8;
   extern char *D_00307DF8;
   extern void *D_00313B60;
-  void func_001100A0(void *, float **);
+  void node_get_front_matrix(void *, float **);
   unsigned char func_001313C0(float);
   float func_00131760(void);
   void func_001383B0(void);
@@ -198,7 +198,7 @@ void __cdecl _func_000996B0(void)
 
   if (D_00307CB0 == 0 || **(int **)(D_00307DF8 + 0x110) == 0x13)
     return;
-  func_001100A0(D_00313B60, &mtx);
+  node_get_front_matrix(D_00313B60, &mtx);
   p = D_00307CB0;
   if (p->unkA4 != 0) {
     delta.x = p->pos[200].x - mtx[12];

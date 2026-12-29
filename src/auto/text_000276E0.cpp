@@ -24,7 +24,7 @@ void func_000276E0(int *cam)
   extern char *D_00313B60;
   extern int D_00313B54;
   extern float D_001D3328, float_1_0, D_001D3324, D_001D3320;
-  int func_001100A0(char *, int *);
+  int node_get_front_matrix(char *, int *);
   void func_000A2B20(float *);
   void func_000A2B40(float *);
   void func_000A2B60(float *);
@@ -43,8 +43,8 @@ void func_000276E0(int *cam)
   char *screen;
   int e;
   screen = D_00313B60;
-  func_001100A0(D_00313B60, &a);
-  func_001100A0((char *)cam[0xb], &b);
+  node_get_front_matrix(D_00313B60, &a);
+  node_get_front_matrix((char *)cam[0xb], &b);
   if (cam[0x118 / 4] >= 4 && cam[0x118 / 4] <= 7)
     ((float *)cam)[0x134 / 4] = 2000.0f;
   else

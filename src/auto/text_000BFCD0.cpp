@@ -71,7 +71,7 @@ void _func_000BFCD0(void)
   void func_000BEE40(int, float);
   void func_000A1D10(int, int, int, char *, float, float);
   void node_copy_front_matrix(int, void *);
-  void func_001100A0(int, void *);
+  void node_get_front_matrix(int, void *);
   void func_0012F7A0(void *, void *);
   void node_set_matrix(int, void *, int);
   void node_commit_matrix(int);
@@ -323,7 +323,7 @@ void _func_000BFCD0(void)
     ILD(pos, 4) = ILD(g_player, 0xec);
     ILD(pos, 8) = ILD(g_player, 0xf0);
     pos[1] = 0.0f;
-    func_001100A0(NODE(g_player), &node);
+    node_get_front_matrix(NODE(g_player), &node);
     func_0012F7A0(pos, node);
     func_00045D00(ILD(s, 0x16c), (int)s + 0x23c);
     func_00045C20(ILD(s, 0x16c), 1, 0);

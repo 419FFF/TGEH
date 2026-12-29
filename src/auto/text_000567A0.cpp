@@ -158,7 +158,7 @@ void func_000567A0(char* actor)
     void func_00048430(char*, float*, float*, float*, int, int);
     float func_0012EA60(float*);
     float angle_from_xz(float, float);
-    void func_001100A0(int, char**);
+    void node_get_front_matrix(int, char**);
     float func_0012E7B0(char*, char*);
     void func_0012E750(void*);
     void func_000475E0(void*, void*, void*, float, void*);
@@ -217,7 +217,7 @@ void func_000567A0(char* actor)
     }
     case 11: {
         char* transform;
-        func_001100A0(*(int*)(actor + 0x2c), &transform);
+        node_get_front_matrix(*(int*)(actor + 0x2c), &transform);
         int nearest = -1;
         float best;
         *(int*)&best = 0x7f7fffff;

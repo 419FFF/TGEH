@@ -483,7 +483,7 @@ void func_00081BD0(void)
   extern int D_002FBB00;
   int func_000688D0(...);
   int node_get_scene(...);
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   extern float D_00329320;
   extern float D_00329324;
   extern float D_00329328;
@@ -521,7 +521,7 @@ void func_00081BD0(void)
         } else {
           int obj;
           float dir[3];
-          func_001100A0(mgr->a[index], &obj);
+          node_get_front_matrix(mgr->a[index], &obj);
           mgr = (PEMgr *)D_002FBB00;
           out->p[0] = mgr->c[index][0] + *(float *)(obj + 0x30);
           out->p[1] = mgr->c[index][1] + *(float *)(obj + 0x34);

@@ -14,15 +14,15 @@ void __cdecl _func_00044FA0(char *p)
     extern int g_scene;
     extern char *g_player;
     extern char D_001D4D20[];
-    int func_001100A0(int, int *);
+    int node_get_front_matrix(int, int *);
     float func_0012E870(int, int);
     int a, b;
     int sound;
     switch (*(int *)(p + 0x110)) {
     case 0:
         if (*(int *)(p + 0x114) == g_scene && D_002EEAF0 != p) {
-            func_001100A0(*(int *)(p + 0x2c), &a);
-            func_001100A0(*(int *)(g_player + 0x2c), &b);
+            node_get_front_matrix(*(int *)(p + 0x2c), &a);
+            node_get_front_matrix(*(int *)(g_player + 0x2c), &b);
             if (func_0012E870(a + 0x30, b + 0x30) <= 250000.0f) {
                 *(int *)(p + 0x110) = 1;
                 *(float *)(p + 0x118) = 1.5f;
@@ -115,7 +115,7 @@ void _func_000451F0(void)
     int strnicmp_ci(int, void *, int);
     int *object_get_property(int, void *, int);
     char *find_object_by_name(int);
-    int func_001100A0(int, int *);
+    int node_get_front_matrix(int, int *);
     int *local;
     unsigned int i = 0;
     int iVar;
@@ -138,7 +138,7 @@ void _func_000451F0(void)
     int *r = object_get_property(D_00308158, &D_001D4D40, 0);
     if (D_00313B54 != 9)
         D_002EEAF0 = find_object_by_name(*r);
-    func_001100A0(*(int *)(g_player + 0x2c), (int *)&local);
+    node_get_front_matrix(*(int *)(g_player + 0x2c), (int *)&local);
     int *p = local;
     D_002EEB5C = p[0x30 / 4];
     D_002EEB60 = p[0x34 / 4];

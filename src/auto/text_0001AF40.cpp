@@ -259,7 +259,7 @@ void _func_0001B520(int actor, int kind, int state)
     int func_00028AE0(...);
     int func_0009D280(...);
     int func_000120B0(int, float, int, int);
-    int func_001100A0(int, float *);
+    int node_get_front_matrix(int, float *);
     int func_0012F7A0(float *, float);
     float func_0012E870(float *, float *);
     int node_copy_front_matrix(...);
@@ -294,8 +294,8 @@ void _func_0001B520(int actor, int kind, int state)
                 func_0009D280(obj);
                 func_000120B0(obj + 0x150, 0.5f, 0, 0);
                 *(char *)(obj + 0x14) = 0;
-                func_001100A0(*(int *)(obj + 0x2c), &angle1);
-                func_001100A0(*(int *)(D_00307DF8 + 0x2c), &angle2);
+                node_get_front_matrix(*(int *)(obj + 0x2c), &angle1);
+                node_get_front_matrix(*(int *)(D_00307DF8 + 0x2c), &angle2);
                 a[0] = *(float *)(obj + 0xe8);
                 a[1] = *(float *)(obj + 0xec);
                 a[2] = *(float *)(obj + 0xf0);

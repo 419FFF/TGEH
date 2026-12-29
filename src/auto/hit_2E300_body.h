@@ -118,11 +118,11 @@
         if (*(float *)(state + 0xa8) < 0.0f) {
             float *m1, *m2;
             float diff[3];
-            _func_001100A0(*(int *)(D_00307DF8 + 0x2c), &m1);
+            node_get_front_matrix(*(int *)(D_00307DF8 + 0x2c), &m1);
             VEC(v, D_00307DF8)
             _func_0012F7A0(v, m1);
             VEC(v2, obj)
-            _func_001100A0(*(int *)(obj + 0x2c), &m2);
+            node_get_front_matrix(*(int *)(obj + 0x2c), &m2);
             _func_0012F7A0(v2, m2);
             _func_0012E6D0(diff, v, v2);
             if (diff[1] > 0.0f) {

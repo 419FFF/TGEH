@@ -70,13 +70,13 @@ void _func_000ABAD0(void)
 {
   extern int _D_00313B60, _D_003137F4;
   extern float _D_001D286C;
-  int _func_001100A0(...); float _func_00131610(...); void _func_0012F120(...); void _func_0012FE20(...);
+  int node_get_front_matrix(...); float _func_00131610(...); void _func_0012F120(...); void _func_0012FE20(...);
   void vec3_sub_in_place(...); void MatrixMultiplyInPlace(...); void vec3_add_to(...); void node_set_matrix(...);
   struct { char a[0x30]; char b[16]; } s;
   __declspec(align(16)) char c[0x40];
   int p;
   float f;
-  _func_001100A0(_D_00313B60, &p);
+  node_get_front_matrix(_D_00313B60, &p);
   f = _func_00131610(*(int*)(p + 0x20), *(int*)(p + 0x28)) + _D_001D286C;
   _func_0012F120(c);
   _func_0012FE20(c, 0, *(int*)&f, 0);
@@ -91,13 +91,13 @@ void func_000ABB80(void)
 {
   extern int D_00313B60, D_00313460[];
   extern float D_001D286C;
-  int func_001100A0(...); float func_00131610(...); void func_0012F120(...); void func_0012FE20(...);
+  int node_get_front_matrix(...); float func_00131610(...); void func_0012F120(...); void func_0012FE20(...);
   void vec3_sub_in_place(...); void MatrixMultiplyInPlace(...); void vec3_add_to(...); void node_set_matrix(...);
   struct { char a[0x30]; char b[16]; } s;
   __declspec(align(16)) char c[0x40];
   int p;
   float f;
-  func_001100A0(D_00313B60, &p);
+  node_get_front_matrix(D_00313B60, &p);
   f = func_00131610(*(int*)(p + 0x20), *(int*)(p + 0x28)) + D_001D286C;
   func_0012F120(c);
   func_0012FE20(c, 0, *(int*)&f, 0);

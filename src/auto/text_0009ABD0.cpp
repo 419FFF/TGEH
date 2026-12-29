@@ -2,7 +2,7 @@
 #include "common.h"
 
 void _func_00067D90(void); void _func_0006F410(void); void _func_0005A6F0(void); void _func_0006EC40(void);
-void _func_001100A0(int, int *); void _func_0007E5C0(int, char *, int); void _func_00124570(int, int);
+void node_get_front_matrix(int, int *); void _func_0007E5C0(int, char *, int); void _func_00124570(int, int);
 void _func_000885C0(void); void _func_0008F780(void); void _func_00064180(void); void _func_00091E60(void); void _func_0005CC80(void);
 void Scene_CollectVisibleObjects(void); void _func_00099EC0(void); void node_copy_front_matrix(int, void *); void _func_0012F120(float *);
 float _func_00131760(void); void _func_0012FE20(float *, float, float, float); void _func_0012F160(float *, void *, float *);
@@ -67,7 +67,7 @@ void func_0009ABD0(void)
                         p = *(char **)(obj + 0x2c);
                         if (!(*(unsigned short *)(p + 0x20) & 0x201)) {
                             int tmp;
-                            _func_001100A0((int)p, &tmp);
+                            node_get_front_matrix((int)p, &tmp);
                             _func_0007E5C0(*(int *)(obj + 0x60), ent, tmp + 0x30);
                         }
                     } else {
@@ -218,7 +218,7 @@ void func_0009ABD0(void)
     _func_00120BA0();
     {
         int cam;
-        _func_001100A0(D_00313B60, &cam);
+        node_get_front_matrix(D_00313B60, &cam);
     }
     for (k = 0; k < g_visible_count; k++)
         _func_00110330(*(int *)(g_visible_objects[k] + 0x2c), 1);

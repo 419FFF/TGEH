@@ -146,7 +146,7 @@ void func_000473B0(float *);
 float func_00131760(void);
 float fabs_f(float);
 float angle_from_xz(float, float);
-void func_001100A0(SwingNode *, SwingMtx **);
+void node_get_front_matrix(SwingNode *, SwingMtx **);
 void vec3_world_to_local(SwingVec *, SwingVec *, SwingMtx *);
 void sound_play(int, int);
 void node_link(int, SwingNode *, int);
@@ -245,8 +245,8 @@ void func_0002AE60(SwingObject *object)
         self->yaw += spin;
         func_000473B0(&self->yaw);
     }
-    func_001100A0(object->node, &frames[1]);
-    func_001100A0(PLAYER->node, &frames[0]);
+    node_get_front_matrix(object->node, &frames[1]);
+    node_get_front_matrix(PLAYER->node, &frames[0]);
     if (self->tiltX > 0.0f || self->tiltZ > 0.0f) {
         float x = 0.0f, z = 0.0f;
         if (HIT == object) {
@@ -464,7 +464,7 @@ void func_0002AE60(SwingObject *object)
                     SwingPlayer *player = (SwingPlayer *)PLAYER->data;
                     if (player->state != 0x56) {
                         SwingMtx *mover;
-                        func_001100A0(PLAYER->node, &mover);
+                        node_get_front_matrix(PLAYER->node, &mover);
                         axis.x = PLAYER->center.x;
                         axis.y = PLAYER->center.y;
                         axis.z = PLAYER->center.z;

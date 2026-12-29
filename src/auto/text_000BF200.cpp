@@ -124,7 +124,7 @@ int func_000BF580(int param_1, float max_turn)
   struct Placement { Vec pos; __declspec(align(16)) float mat[16]; };
   extern int D_00307DF8;
   extern int D_00314D90;
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int func_0012F7A0(...);
   float func_0012EA60(...);
   float angle_from_xz(float, float);
@@ -141,7 +141,7 @@ int func_000BF580(int param_1, float max_turn)
   float r;
   float s;
 
-  func_001100A0(((Object *)D_00307DF8)->model, &matrix);
+  node_get_front_matrix(((Object *)D_00307DF8)->model, &matrix);
   target.pos.set(((Object *)D_00307DF8)->pos);
   target.pos.y = 0.0f;
   func_0012F7A0(&target.pos, matrix);

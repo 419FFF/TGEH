@@ -43,7 +43,7 @@ void func_0003F820(int, int *);
 char func_000B5650(int);
 void func_0012F7A0(float *, int);
 int func_000E3BB0(int *, int);
-void func_001100A0(int, int *);
+void node_get_front_matrix(int, int *);
 void vec3_rotate(float *, int);
 void vec3_add_to(void *, float *);
 float func_000E6D80(float);
@@ -335,7 +335,7 @@ void _func_00042590(int a)
                 } else if (*(char *)(o + 0x15) == 0x47) {
                     Vec4 local;
                     int h;
-                    func_001100A0(*(int *)(o + 0x2c), &h);
+                    node_get_front_matrix(*(int *)(o + 0x2c), &h);
                     func_0012F730(&local.x, *(int *)(a + 0x160) + 0xe8, h);
                     if (((float *)s)[0x11] > local.y)
                         touched = 1;
@@ -401,7 +401,7 @@ void _func_00042590(int a)
                             int h, h2;
                             Vec4 mine, his;
                             Vec3 d;
-                            func_001100A0(*(int *)(a + 0x2c), &h);
+                            node_get_front_matrix(*(int *)(a + 0x2c), &h);
                             mine.x = *(float *)(a + 0xe8);
                             mine.y = *(float *)(a + 0xec);
                             mine.z = *(float *)(a + 0xf0);
@@ -410,7 +410,7 @@ void _func_00042590(int a)
                             his.x = *(float *)(o + 0xe8);
                             his.y = *(float *)(o + 0xec);
                             his.z = *(float *)(o + 0xf0);
-                            func_001100A0(*(int *)(o + 0x2c), &h2);
+                            node_get_front_matrix(*(int *)(o + 0x2c), &h2);
                             func_0012F7A0(&his.x, h2);
                             d.x = mine.x - his.x;
                             d.y = 0.0f;
@@ -458,7 +458,7 @@ void _func_00042590(int a)
             step.x = local.x - ((float *)ps)[0x38d];
             step.y = 0.0f;
             step.z = 0.0f;
-            func_001100A0(*(int *)(o + 0x2c), &h);
+            node_get_front_matrix(*(int *)(o + 0x2c), &h);
             vec3_rotate(&step.x, h);
             vec3_add_to(s + 0x10, &step.x);
         } else {

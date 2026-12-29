@@ -11,7 +11,7 @@ struct G_00102F50 { unsigned char a:4, b:1, c:1; };
    transformed by its object. The result is copied to the emitter's x, y, z. */
 void sound_emitter_update_position(int emitter_addr)
 {
-    int node_copy_front_matrix(...); int func_001100A0(...); float func_0011F7C0(...); int spline_eval(int, float, void *, int); int func_0012F730(...);
+    int node_copy_front_matrix(...); int node_get_front_matrix(...); float func_0011F7C0(...); int spline_eval(int, float, void *, int); int func_0012F730(...);
     extern int D_00324BD4, D_00324D38, D_00308158;
     struct __declspec(align(16)) Mtx { int m[12]; int x, y, z, w; };
     struct Source { char pad0[0x1c]; V3_00102870 pos; char pad28[0xa]; unsigned short flags; };
@@ -32,7 +32,7 @@ void sound_emitter_update_position(int emitter_addr)
         node_copy_front_matrix(*(int *)(emitter->parent + 0x2c), &mtx);
         emitter->x = mtx.x; emitter->y = mtx.y; emitter->z = mtx.z;
     } else if (emitter->path) {
-        func_001100A0(*(int *)(D_00324D38 + 0x2c), &frame);
+        node_get_front_matrix(*(int *)(D_00324D38 + 0x2c), &frame);
         node_copy_front_matrix(emitter->sound, &mtx);
         distance = func_0011F7C0(emitter->path + 4, frame + 12, 10);
         spline_eval(emitter->path + 4, distance, &mtx.x, 0);

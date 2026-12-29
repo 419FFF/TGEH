@@ -112,7 +112,7 @@ void func_0009B5C0(int param_1)
   int func_000AAFC0(...);
   int func_000AB6E0(...);
   int func_000AC230(...);
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int func_0011A600(...);
   int func_000F8FA0(...);
   int strnicmp_ci(...);
@@ -303,7 +303,7 @@ void func_0009B5C0(int param_1)
     D_00308098 = find_object_by_name(D_001D72F0);
     break;
   }
-  func_001100A0(((Node *)D_00308098)->node, &value);
+  node_get_front_matrix(((Node *)D_00308098)->node, &value);
   func_0011A600(value);
   g_scene = 0;
   for (i = 1; i < D_003104B4; i++) {

@@ -299,7 +299,7 @@ void func_00027160(int obj)
   int func_0012F420(...);
   int matrix_multiply(...);
   char obb_overlap_test(...);
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   float pos[4];
   int *lp;
   int player_pos[4];
@@ -348,7 +348,7 @@ void func_00027160(int obj)
           player_pos[0] = *((int *) (D_00307DF8 + 0xe8));
           player_pos[1] = *((int *) (D_00307DF8 + 0xec));
           player_pos[2] = *((int *) (D_00307DF8 + 0xf0));
-          func_001100A0(*((int *) (D_00307DF8 + 0x2c)), &lp);
+          node_get_front_matrix(*((int *) (D_00307DF8 + 0x2c)), &lp);
           func_0012F7A0(player_pos, lp);
           s.x = player_pos[0];
           s.y = player_pos[1];

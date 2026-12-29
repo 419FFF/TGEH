@@ -35,7 +35,7 @@ void func_0004CBF0(int param_1)
 void func_0004CC00(int object)
 {
     extern float _func_0009A8A0(void);
-    extern void _func_001100A0(int, void *);
+    extern void node_get_front_matrix(int, void *);
     extern void _func_0012F120(void *);
     extern void node_set_matrix(int, void *, int);
     struct Bob { int state; float offset; float home[3]; };
@@ -46,7 +46,7 @@ void func_0004CC00(int object)
     if (bob->state == 2) {
         bob->state = 0;
         bob->offset = _func_0009A8A0() * 2.0f;
-        _func_001100A0(*(int *)(object + 0x2c), &world);
+        node_get_front_matrix(*(int *)(object + 0x2c), &world);
         bob->home[0] = world[12];
         bob->home[1] = world[13];
         bob->home[2] = world[14];
@@ -137,7 +137,7 @@ void func_0004CE20(int p)
 
 void _func_0004CF70(int p) { extern float _func_00131760(void); float v=_func_00131760(); *(float*)(p+0x110)=v; int q=*(int*)(p+0x2c); *(unsigned char*)(q+0x20)&=0xfb; }
 
-void _func_0004CF90(int p) { extern void _func_001100A0(int,void*); extern void _func_0012F120(void*); extern float Sin(float); extern void node_set_matrix(int,void*,int); int *obj; __declspec(align(16)) float m[16]; float x=*(float*)(p+0x110)+0.001f; *(float*)(p+0x110)=x; if(x>1.0f) *(float*)(p+0x110)=x-1.0f; _func_001100A0(*(int*)(p+0x2c),&obj); _func_0012F120(m); m[0]=1.0f; m[5]=Sin(*(float*)(p+0x110)*6.28318024f)*0.5f+1.0f; m[10]=1.0f; m[12]=*(float*)((char*)obj+0x30); m[13]=*(float*)((char*)obj+0x34); m[14]=*(float*)((char*)obj+0x38); node_set_matrix(*(int*)(p+0x2c),m,0); }
+void _func_0004CF90(int p) { extern void node_get_front_matrix(int,void*); extern void _func_0012F120(void*); extern float Sin(float); extern void node_set_matrix(int,void*,int); int *obj; __declspec(align(16)) float m[16]; float x=*(float*)(p+0x110)+0.001f; *(float*)(p+0x110)=x; if(x>1.0f) *(float*)(p+0x110)=x-1.0f; node_get_front_matrix(*(int*)(p+0x2c),&obj); _func_0012F120(m); m[0]=1.0f; m[5]=Sin(*(float*)(p+0x110)*6.28318024f)*0.5f+1.0f; m[10]=1.0f; m[12]=*(float*)((char*)obj+0x30); m[13]=*(float*)((char*)obj+0x34); m[14]=*(float*)((char*)obj+0x38); node_set_matrix(*(int*)(p+0x2c),m,0); }
 
 // Allocates the 0x5c-byte state block for an object (stored at object+0x110) and fills it from
 // the object's properties, its world placement (position and facing angle) and its anchor offset.
@@ -207,7 +207,7 @@ extern int _func_00045CC0(int, int);
 extern int _func_00045D00(int, int);
 extern int _func_00045C20(int, int, int);
 extern int g_player;
-extern void _func_001100A0(int, void *);
+extern void node_get_front_matrix(int, void *);
 extern void _func_0012F7A0(void *, int);
 extern int _func_00046900(int, int, void *, int);
 extern int _func_00045F80(int, void *);
@@ -217,7 +217,7 @@ unsigned char chase_enemy_can_reach_player(int unused, int obj) {
     _func_00045D00(*(int *)(obj + 0x3c), (int)at40);
     _func_00045C20(*(int *)(obj + 0x3c), 1, 0);
     int matrix;
-    _func_001100A0(*(int *)(g_player + 0x2c), &matrix);
+    node_get_front_matrix(*(int *)(g_player + 0x2c), &matrix);
     int vec1[4];
     vec1[0] = *(int *)(g_player + 0xe8);
     vec1[1] = *(int *)(g_player + 0xec);
@@ -225,7 +225,7 @@ unsigned char chase_enemy_can_reach_player(int unused, int obj) {
     _func_0012F7A0(vec1, matrix);
     if (_func_00046900(*(int *)(obj + 0x3c), (int)at40, vec1, 0x43fa0000) == 0) {
         int matrix2;
-        _func_001100A0(*(int *)(g_player + 0x2c), &matrix2);
+        node_get_front_matrix(*(int *)(g_player + 0x2c), &matrix2);
         int vec2[4];
         vec2[0] = *(int *)(g_player + 0xe8);
         vec2[1] = *(int *)(g_player + 0xec);
@@ -294,7 +294,7 @@ void chase_enemy_update(int object)
   int object_activate(...);
   float angle_to_player(...);
   float func_00012070(...);
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int func_000124E0(...);
   int func_000475E0(...);
   int object_snap_to_ground(...);
@@ -427,7 +427,7 @@ void chase_enemy_update(int object)
       }
     }
     {
-      func_001100A0(*(int *)(object + 0x2c), vec);
+      node_get_front_matrix(*(int *)(object + 0x2c), vec);
       func_000124E0(object, vec[0], *(int *)enemy[CHASE_ATTACK_ITEM], 0x41700000);
     }
     if (anim_is_playing(object + 100) == 0) {

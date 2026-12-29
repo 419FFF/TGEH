@@ -86,14 +86,14 @@ static __declspec(noinline) void _func_000635B0(int *p, int *out, float *v)
   extern int g_player;
   extern float D_002EF4E0, D_001D41D4, D_001E3B34;
   extern char D_001D3D68;
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   void _func_00063270(float *);
   float fabs_f(float);
   int *object_get_property(int, void *, int);
   int func_0005D410(float, float *, int *);
   int tmp;
   int *st = *(int **)(g_player + 0x110);
-  func_001100A0(*(int *)(g_player + 0x2c), &tmp);
+  node_get_front_matrix(*(int *)(g_player + 0x2c), &tmp);
   _func_00063270(v);
   if (fabs_f(v[1] - D_002EF4E0) > D_001D41D4)
     v[1] = D_002EF4E0 = v[1];

@@ -13,7 +13,7 @@ void camera_update(char smooth)
   int func_00130620(...);
   extern float g_cameraPosition, D_002EEF0C, D_002EEF10;
   extern float g_cameraTargetPosition, D_002EEE98, D_002EEE9C; // point the camera follows
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   extern int D_002EED64;
   extern void __cdecl vec3_world_to_local(float *, float *, float *);
   extern float D_002EECA8;
@@ -81,7 +81,7 @@ void camera_update(char smooth)
   viewMatrix[12] = g_cameraPosition;
   viewMatrix[13] = D_002EEF0C;
   viewMatrix[14] = D_002EEF10;
-  func_001100A0(*(int *)(g_player + 0x2c), &playerMatrix);
+  node_get_front_matrix(*(int *)(g_player + 0x2c), &playerMatrix);
   a[0] = g_cameraTargetPosition;
   a[1] = D_002EEE98;
   a[2] = D_002EEE9C;

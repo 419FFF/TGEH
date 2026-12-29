@@ -6,7 +6,7 @@ void _func_000195A0(int param_1)
 {
     extern int D_003080FC, D_00307DF8, D_00307DD8;
     extern float g_game_time, frame_time, float_0_0;
-    void func_001100A0(int, float **);
+    void node_get_front_matrix(int, float **);
     void node_copy_front_matrix(int, float *);
     void func_0010FF70(int, float *);
     void node_set_matrix(int, float *, int);
@@ -56,8 +56,8 @@ void _func_000195A0(int param_1)
 
     if (D_003080FC == param_1) {
         float *camera, *head;
-        func_001100A0(*(int *)(D_00307DF8 + 0x2c), &camera);
-        func_001100A0(s->top, &head);
+        node_get_front_matrix(*(int *)(D_00307DF8 + 0x2c), &camera);
+        node_get_front_matrix(s->top, &head);
         func_0012F4C0(look.m[0], camera, head);
     }
     if (s->needSounds) {
@@ -185,7 +185,7 @@ void _func_000195A0(int param_1)
     if (D_00307DD8 == s->base) {
         float *pos;
         node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), cameraMatrix.m[0]);
-        func_001100A0(s->base, &pos);
+        node_get_front_matrix(s->base, &pos);
         func_0012F890(cameraMatrix.m[3], pos);
     }
 
@@ -221,14 +221,14 @@ void _func_000195A0(int param_1)
 
     if (D_00307DD8 == s->base) {
         float *pos;
-        func_001100A0(s->base, &pos);
+        node_get_front_matrix(s->base, &pos);
         func_0012F7A0(cameraMatrix.m[3], pos);
         node_set_matrix(*(int *)(D_00307DF8 + 0x2c), cameraMatrix.m[0], 1);
     }
     if (D_003080FC == param_1) {
         float *head;
         Matrix view;
-        func_001100A0(s->top, &head);
+        node_get_front_matrix(s->top, &head);
         matrix_multiply(view.m[0], look.m[0], head);
         view.m[1][0] = 0.0f;
         view.m[1][1] = 1.0f;

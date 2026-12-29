@@ -88,7 +88,7 @@ void func_000D4130(int slot_index)
     void func_0012E590(void *, void *);
     int find_object_by_name(char *);
     int func_00110300(int, char *, int);
-    void func_001100A0(int, void **);
+    void node_get_front_matrix(int, void **);
     void func_0012F890(void *, void *);
     char func_0011B020(int, void *, void *, void *, int, int);
     void vec3_sub_out(void *, void *, void *);
@@ -136,7 +136,7 @@ void func_000D4130(int slot_index)
     m.dir.z = 0.0f;
     func_0012E590(&m.dir, &m.start);
     int handle = func_00110300(*(int *)(find_object_by_name(D_001D7BD4) + 0x2c), D_001D7CDC, 0x18);
-    func_001100A0(handle, &inverse);
+    node_get_front_matrix(handle, &inverse);
     func_0012F890(&m.start, inverse);
     func_0012F890(&m.dir, inverse);
     if (func_0011B020(handle, &m.start, &m.dir, &m.hit, 0, 0)) {

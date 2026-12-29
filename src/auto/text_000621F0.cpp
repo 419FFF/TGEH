@@ -44,7 +44,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     short *func_0009CB40(int, char *);
     void func_00107BF0(void *, int);
     int node_get_scene(int);
-    void func_001100A0(int, int *);
+    void node_get_front_matrix(int, int *);
     float func_0012E870(int, int);
     void func_00028AE0(char *);
     void func_0001B7F0(char *, int, int);
@@ -127,11 +127,11 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                         obj[0x24] = 1;
                         *(int *)(obj + 0x28) = 9;
                         o = node_get_scene(*(int *)(hit[0] + 0x2c));
-                        func_001100A0(*(int *)(hit[0] + 0x2c), &p28);
+                        node_get_front_matrix(*(int *)(hit[0] + 0x2c), &p28);
                         for (n = *(int **)(o + 0x2d0); n; n = (int *)*n) {
                             char *e = (char *)n[2];
                             if (e[0x13] == 4) {
-                                func_001100A0(*(int *)(e + 0x2c), &p2c);
+                                node_get_front_matrix(*(int *)(e + 0x2c), &p2c);
                                 if (func_0012E870(p28 + 0x30, p2c + 0x30) < D_001D2888) {
                                     func_00028AE0(e);
                                 }
@@ -336,7 +336,7 @@ void camera_aim_update()
     int func_00104600(...);
     int func_00101270(...);
     int node_copy_front_matrix(...);
-    int func_001100A0(...);
+    int node_get_front_matrix(...);
     void vec3_scale_in_place(float*, float);
     int func_0012F7A0(...);
     int func_000A06A0(...);
@@ -368,7 +368,7 @@ void camera_aim_update()
     }
     int camera = D_00313B60;
     node_copy_front_matrix(D_002EF494, camera_matrix);
-    func_001100A0(D_00313B60, &camera_transform);
+    node_get_front_matrix(D_00313B60, &camera_transform);
     origin[0] = camera_transform[12];
     origin[1] = camera_transform[13];
     origin[2] = camera_transform[14];

@@ -18,7 +18,7 @@ void func_000FFA60(void) {
 void func_000FFA80(void){extern unsigned int D_00324BA4,D_00324BB0;void func_0011C3E0(unsigned int),heap_free(unsigned int);unsigned int p;while(D_00324BA4){p=*(unsigned int*)(D_00324BA4+8);func_0011C3E0(p);heap_free(p);}while(D_00324BB0){p=*(unsigned int*)(D_00324BB0+8);func_0011C3E0(p);heap_free(p);}}
 
 int func_0012F120(...);
-int func_001100A0(...);
+int node_get_front_matrix(...);
 int func_0012F4C0(...);
 int func_0011C3E0(...);
 int list_push_front(...);
@@ -65,8 +65,8 @@ void func_000FFAE0(void)
         next = (int *)node[0];
         SweepMatrix *world, *playerWorld;
         SweepMatrix relative;
-        func_001100A0(frame, &world);
-        func_001100A0(g_player[11], &playerWorld);
+        node_get_front_matrix(frame, &world);
+        node_get_front_matrix(g_player[11], &playerWorld);
         func_0012F4C0(&relative, playerWorld, world);
         bool done = true;
         float *speed = &glide->offsetSpeed.x;
@@ -135,8 +135,8 @@ void func_000FFAE0(void)
             SweepMatrix *old, *now;
             SweepMatrix moved;
             SweepList list;
-            func_001100A0(g_player[11], &old);
-            func_001100A0(glide->frame, &now);
+            node_get_front_matrix(g_player[11], &old);
+            node_get_front_matrix(glide->frame, &now);
             matrix_multiply(&moved, &relative, now);
             list.count = 0;
             list.count = func_00069540(&moved.pos, 250.0f, &list, g_scene);
@@ -150,7 +150,7 @@ void func_000FFAE0(void)
                     test = moved;
                     test.pos = *(SweepVec *)((char *)g_player + 0xe8);
                     func_0012F7A0(&test.pos, &moved);
-                    func_001100A0(list.entries[i].b, &other);
+                    node_get_front_matrix(list.entries[i].b, &other);
                     if (func_0011AFD0(list.entries[i].b, &test, &size, other)) {
                         blocked = true;
                         break;
@@ -320,7 +320,7 @@ int __cdecl func_00100540(int arg)
 }
 
 #pragma optimize("y", on)
-void func_001006C0(int p){int node_copy_front_matrix(int,void*);int func_001100A0(int,void*);extern int D_00313B60;int vec3_sub_in_place(void*,int);int node_set_matrix(int,void*,int);__m128 dummy = _mm_setzero_ps();int a[16];int* object;node_copy_front_matrix(p,a);func_001100A0(D_00313B60,&object);a[12]=object[12];a[13]=object[13];a[14]=object[14];vec3_sub_in_place(a+12,p+0xc0);node_set_matrix(p,a,0);}
+void func_001006C0(int p){int node_copy_front_matrix(int,void*);int node_get_front_matrix(int,void*);extern int D_00313B60;int vec3_sub_in_place(void*,int);int node_set_matrix(int,void*,int);__m128 dummy = _mm_setzero_ps();int a[16];int* object;node_copy_front_matrix(p,a);node_get_front_matrix(D_00313B60,&object);a[12]=object[12];a[13]=object[13];a[14]=object[14];vec3_sub_in_place(a+12,p+0xc0);node_set_matrix(p,a,0);}
 #pragma optimize("", on)
 void func_00100730(undefined4 param_1)
 {

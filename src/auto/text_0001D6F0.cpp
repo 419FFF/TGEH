@@ -29,7 +29,7 @@ void func_0001D6F0(int p)
   extern char D_0000FFFF;
   int func_00115100(int, void *);
   void func_000A22B0(int, int, int, int, int, float);
-  void func_001100A0(int, int *);
+  void node_get_front_matrix(int, int *);
   void func_000124E0(int, int, int, float);
   float func_0004EF90(int);
   float func_00012070(float, float);
@@ -88,7 +88,7 @@ void func_0001D6F0(int p)
     int node;
     float angle;
     float diff;
-    func_001100A0(*(int *)(p + 0x2c), &node);
+    node_get_front_matrix(*(int *)(p + 0x2c), &node);
     func_000124E0(p, node, *(int *)s[0xc], 15.0f);
     angle = func_0004EF90(p);
     diff = func_00012070(*(float *)&s[0x57], angle);
@@ -118,9 +118,9 @@ void func_0001D6F0(int p)
     Vec step;
     Vec pos;
     Vec hit;
-    func_001100A0(*(int *)(p + 0x2c), &node);
+    node_get_front_matrix(*(int *)(p + 0x2c), &node);
     func_000124E0(p, node, *(int *)s[0xc], 15.0f);
-    func_001100A0(*(int *)(p + 0x2c), &target);
+    node_get_front_matrix(*(int *)(p + 0x2c), &target);
     func_0012ED20(&step, target + 0x20, frame_time * *(float *)&s[0x58]);
     func_0012E5F0(&pos, (Vec *)&s[0x4f], &step);
     if (!func_00047260(p, *(int *)(s[0x1b] + 8), &pos, &hit) && func_000471B0(s[0x1b], &pos, 0))
@@ -287,7 +287,7 @@ void func_0001DFA0(int obj)
   int func_00110330(...);
   int func_00099EB0(...);
   int func_000A1D10(int, int, int, void *, float, float);
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int vec3_sub(...);
   float vec3_length_sq(...);
   int *object_get_property(...);
@@ -380,8 +380,8 @@ void func_0001DFA0(int obj)
     }
   } else if (state != 0x81 && state != 0x82 && state != 0x83 && D_00307D6C == 0 && D_002EDCD0 == 0) {
     // Not in a hit/stun state: grab the player if it's within the enemy's radius (self+0x74).
-    func_001100A0(*(int *)(g_player + 0x2c), &player_mtx);
-    func_001100A0(*(int *)(obj + 0x2c), &obj_mtx);
+    node_get_front_matrix(*(int *)(g_player + 0x2c), &player_mtx);
+    node_get_front_matrix(*(int *)(obj + 0x2c), &obj_mtx);
     vec3_sub(delta, player_mtx + 0x30, obj_mtx + 0x30);
     radius = *(float *)(self + 0x74);
     if (vec3_length_sq(delta) < radius * radius) {

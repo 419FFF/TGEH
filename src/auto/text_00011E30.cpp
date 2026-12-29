@@ -299,18 +299,18 @@ void func_000127A0(void)
   extern unsigned int D_003104B4;
   extern int *g_objects[];
   extern float D_001D2888;
-  int func_001100A0(int, int *);
+  int node_get_front_matrix(int, int *);
   float func_0012E870(int, int);
   void object_activate(int *);
   unsigned int i, j;
   int a, b;
   for (i = 0; i < D_003104B4; i++) {
     if (*((char *)g_objects[i] + 0x13) == 0x19) {
-      func_001100A0(*(int *)((char *)g_objects[i] + 0x2c), &a);
+      node_get_front_matrix(*(int *)((char *)g_objects[i] + 0x2c), &a);
       for (j = 0; j < D_003104B4; j++) {
         char *o = (char *)g_objects[j];
         if (o && o[0x13] == 0x30) {
-          func_001100A0(*(int *)(o + 0x2c), &b);
+          node_get_front_matrix(*(int *)(o + 0x2c), &b);
           if (func_0012E870(a + 0x30, b + 0x30) < D_001D2888) {
             object_activate(g_objects[i]);
             o = (char *)g_objects[j];
@@ -368,7 +368,7 @@ void _func_000129B0(void)
   extern int g_player, _D_00307CE8, _D_00307DB8, _D_00307DC0, _D_00307DC4, g_scene;
   extern float _D_002EB020, _D_001D288C;
   extern void *_D_001E3624[];
-  int func_001100A0(int, int *);
+  int node_get_front_matrix(int, int *);
   int func_0012F5B0(void *, int, int);
   int vec3_add(void *, void *, int);
   int func_001060F0(void);
@@ -382,7 +382,7 @@ void _func_000129B0(void)
   int nearby[200];
 
   if (_D_002EB02C != 0) return;
-  func_001100A0(*(int *)(g_player + 0x2c), &playerMatrix);
+  node_get_front_matrix(*(int *)(g_player + 0x2c), &playerMatrix);
   func_0012F5B0(relPos, g_player + 0xe8, playerMatrix);
   relPos[1] -= *(float *)(g_player + 0xf8);
   vec3_add(&_D_00307CE8, relPos, playerMatrix + 0x30);

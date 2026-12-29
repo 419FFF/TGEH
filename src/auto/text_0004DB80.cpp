@@ -3,7 +3,7 @@
 
 float __cdecl _func_0004DB80(int a, int b)
 {
-  int _func_001100A0(...), _func_0012F7A0(...), vec3_sub(...);
+  int node_get_front_matrix(...), _func_0012F7A0(...), vec3_sub(...);
   float _func_0012EA60(...);
   float angle_from_xz(int, int);
   float _func_00012070(int, int);
@@ -14,7 +14,7 @@ float __cdecl _func_0004DB80(int a, int b)
   int m;
   float ang;
   float d;
-  _func_001100A0(*(int *)(g_player + 0x2c), &m);
+  node_get_front_matrix(*(int *)(g_player + 0x2c), &m);
   p[0] = *(int *)(g_player + 0xe8);
   p[1] = *(int *)(g_player + 0xec);
   p[2] = *(int *)(g_player + 0xf0);
@@ -51,7 +51,7 @@ float __cdecl _func_0004DB80(int a, int b)
 extern "C" int _func_00115100(int, void *);
 extern "C" void node_copy_front_matrix(int, float *);
 extern "C" void node_set_matrix(int, float *, int);
-extern "C" void _func_001100A0(int, float *);
+extern "C" void node_get_front_matrix(int, float *);
 extern "C" void _func_0012F7A0(float *, float *);
 extern "C" void _func_0012F4C0(float *, float *, int);
 extern "C" float angle_from_xz(float, float);

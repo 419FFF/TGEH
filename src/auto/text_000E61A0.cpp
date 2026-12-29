@@ -22,7 +22,7 @@ void _func_000E61A0(void)
   extern int D_003227CC;
   extern char D_001DC1D0[];
   char func_000B5690(void);
-  int func_001100A0(int, int *);
+  int node_get_front_matrix(int, int *);
   int func_0012F7A0(Vec4 *, int);
   int func_0012F120(Mat *);
   int func_00011E30(Mat *, Mat *, float *);
@@ -43,14 +43,14 @@ void _func_000E61A0(void)
     if (D_003227F8 != 0) {
       Vec3 *src = &(*(Obj **)(D_003227F8 + 0x10))->pos;
       *(Vec3 *)&target = *src;
-      func_001100A0(*(int *)(*(int *)(D_003227F8 + 0x10) + 0x2c), &angle);
+      node_get_front_matrix(*(int *)(*(int *)(D_003227F8 + 0x10) + 0x2c), &angle);
       func_0012F7A0(&target, angle);
     }
   } else {
     target.x = *(float *)(D_00307DF8 + 0xe8);
     target.y = *(float *)(D_00307DF8 + 0xec);
     target.z = *(float *)(D_00307DF8 + 0xf0);
-    func_001100A0(*(int *)(D_00307DF8 + 0x2c), &angle);
+    node_get_front_matrix(*(int *)(D_00307DF8 + 0x2c), &angle);
     func_0012F7A0(&target, angle);
     target.z += 300.0f;
   }

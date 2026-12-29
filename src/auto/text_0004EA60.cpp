@@ -11,7 +11,7 @@ int _func_00048720(...);
 int state_enter(...);
 int _func_000A2310(...);
 int _func_000A23B0(...);
-int _func_001100A0(...);
+int node_get_front_matrix(...);
 int _func_0012F7A0(...);
 int vec3_sub(...);
 int _func_0012EA60(...);
@@ -25,7 +25,7 @@ void draw_animated_object_lines(void)
   extern int g_animated_object_capacity;
   extern int *g_animated_objects;
   char func_00089430(void);
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int matrix_multiply(...);
   int func_0012F7A0(...);
   int func_001383B0(...);
@@ -52,7 +52,7 @@ void draw_animated_object_lines(void)
           if (func_00089430() != 0 || (*(unsigned char *)(node + 0x124) & 1) == 0) {
             lines[lineCount].v[0].color.set(HalfIntensityBits);
             lines[lineCount].v[1].color.set(HalfIntensityBits);
-            func_001100A0(((AnimatedLineObject *)g_animated_objects[i])->node, &frontMatrix);
+            node_get_front_matrix(((AnimatedLineObject *)g_animated_objects[i])->node, &frontMatrix);
             matrix_multiply(matrixOrRenderState, state->transform, frontMatrix);
             lines[lineCount].v[0].position[0] = matrixOrRenderState[12];
             lines[lineCount].v[0].position[1] = matrixOrRenderState[13];
@@ -137,7 +137,7 @@ void _func_0004ECC0(int a, int b)
 void func_0004ED30(int actor,int state,char active) {
  extern int D_00307DF8,D_00307D04;
  extern float D_001D286C,D_001D2868,float_0_0,D_001D2C00,D_001D4F28,D_001D4F24;
- void func_0012F120(void *);void func_001100A0(int,int *);void func_0012F7A0(float *,int);float func_0012EA60(float *);void func_0012F6D0(float *,int);float angle_from_xz(float,float);
+ void func_0012F120(void *);void node_get_front_matrix(int,int *);void func_0012F7A0(float *,int);float func_0012EA60(float *);void func_0012F6D0(float *,int);float angle_from_xz(float,float);
  void func_001156D0(int);void func_00068DA0(void *,float *,int);void func_00116800(int);void func_001155F0(int,int,void *);void func_00116820();
  int slot;float slot_f;float to_target[3];__declspec(align(16)) float target_pos[3];__declspec(align(16)) float self_pos[4];__declspec(align(16)) char rot_mat[64];
  float turn_angle;
@@ -145,9 +145,9 @@ void func_0004ED30(int actor,int state,char active) {
  if(active){
  *(char *)(state+0x171)=0;
  ((int*)self_pos)[0]=*(int *)(actor+0xe8);((int*)self_pos)[1]=*(int *)(actor+0xec);((int*)self_pos)[2]=*(int *)(actor+0xf0);
- func_001100A0(*(int *)(actor+0x2c),&slot);func_0012F7A0(self_pos,slot);
+ node_get_front_matrix(*(int *)(actor+0x2c),&slot);func_0012F7A0(self_pos,slot);
  ((int*)target_pos)[0]=*(int *)(D_00307DF8+0xe8);((int*)target_pos)[1]=*(int *)(D_00307DF8+0xec);((int*)target_pos)[2]=*(int *)(D_00307DF8+0xf0);
- func_001100A0(*(int *)(D_00307DF8+0x2c),(int*)&slot_f);func_0012F7A0(target_pos,*(int*)&slot_f);
+ node_get_front_matrix(*(int *)(D_00307DF8+0x2c),(int*)&slot_f);func_0012F7A0(target_pos,*(int*)&slot_f);
  to_target[0]=target_pos[0]-self_pos[0];to_target[1]=0;to_target[2]=target_pos[2]-self_pos[2];func_0012EA60(to_target);func_0012F6D0(to_target,slot);
  turn_angle=angle_from_xz(to_target[0],to_target[2]);if(turn_angle>D_001D286C)turn_angle-=D_001D2868;
  }else if(!*(char *)(state+0x171)){
@@ -167,11 +167,11 @@ void func_0004ED30(int actor,int state,char active) {
 #pragma optimize("", on)
 void angle_to_player(int param_1)
 {
-  int func_001100A0(...); extern int g_player; int func_0012F7A0(...); int vec3_sub(...);
+  int node_get_front_matrix(...); extern int g_player; int func_0012F7A0(...); int vec3_sub(...);
   float func_0012EA60(...); int angle_from_xz(...);
   int s1, s2, r[3], v2[4], v1[4];
-  func_001100A0(*(int*)(g_player + 0x2c), &s1);
-  func_001100A0(*(int*)(param_1 + 0x2c), &s2);
+  node_get_front_matrix(*(int*)(g_player + 0x2c), &s1);
+  node_get_front_matrix(*(int*)(param_1 + 0x2c), &s2);
   v1[0] = *(int*)(g_player + 0xe8);
   v1[1] = *(int*)(g_player + 0xec);
   v1[2] = *(int*)(g_player + 0xf0);
@@ -186,7 +186,7 @@ void angle_to_player(int param_1)
   angle_from_xz(r[0], r[2]);
 }
 
-void _func_0004F060(int p,int q){ int t; int m[3]; int v[4]; _func_001100A0(*(int*)(p+0x2c),&t); v[0]=*(int*)(p+0xe8);v[1]=*(int*)(p+0xec);v[2]=*(int*)(p+0xf0); _func_0012F7A0(v,t); vec3_sub(m,q,v); m[1]=0; ((float(*)(int*))_func_0012EA60)(m); angle_from_xz(m[0],m[2]); }
+void _func_0004F060(int p,int q){ int t; int m[3]; int v[4]; node_get_front_matrix(*(int*)(p+0x2c),&t); v[0]=*(int*)(p+0xe8);v[1]=*(int*)(p+0xec);v[2]=*(int*)(p+0xf0); _func_0012F7A0(v,t); vec3_sub(m,q,v); m[1]=0; ((float(*)(int*))_func_0012EA60)(m); angle_from_xz(m[0],m[2]); }
 
 void func_0004F0F0(int a, int b, int c)
 {

@@ -125,7 +125,7 @@ static __declspec(noinline) void func_0001E890(int p, int arm)
   _func_00130590(a);
   node_set_matrix(*(int *)(arm + 0x2c), a, 0);
 }
-int _func_00115100(int, void *); void _func_001100A0(int, int *); void vec3_sub(float *, int, int); float vec3_length_sq(float *);
+int _func_00115100(int, void *); void node_get_front_matrix(int, int *); void vec3_sub(float *, int, int); float vec3_length_sq(float *);
 void _func_0004F290(int); float _func_000A1EE0(int); int _ftol2(void); void _func_000A1D10(int, int, int, int, float, float); void _func_000A1F10(int, float);
 void _func_000204F0(int); void _func_0007C3F0(float, int, int, int); void _func_0001E500(int); int _func_000A1F50(int); void _func_00110330(int, int);
 char _func_0004F1D0(int); void anim_play(int, int, int, int, int, float); int anim_is_playing(int); void _func_00056C00(int, int *);
@@ -246,8 +246,8 @@ void func_0001EAC0(int p)
         (s[0] != 0 || (s[0x28] != 0x37 && s[0x28] != 0x38 && s[0x28] != 0x81 && s[0x28] != 0x82 && s[0x28] != 0x83))) {
         int a, b;
         float d[3];
-        _func_001100A0(*(int *)(p + 0x2c), &a);
-        _func_001100A0(*(int *)(g_player + 0x2c), &b);
+        node_get_front_matrix(*(int *)(p + 0x2c), &a);
+        node_get_front_matrix(*(int *)(g_player + 0x2c), &b);
         vec3_sub(d, a + 0x30, b + 0x30);
         if (s[0] == 1 || s[0] == 2) {
             f = _func_000A1EE0(s[0x97]);
@@ -429,8 +429,8 @@ void func_0001EAC0(int p)
                 } else {
                     int a, b;
                     float d[3];
-                    _func_001100A0(*(int *)(p + 0x2c), &a);
-                    _func_001100A0(*(int *)(g_player + 0x2c), &b);
+                    node_get_front_matrix(*(int *)(p + 0x2c), &a);
+                    node_get_front_matrix(*(int *)(g_player + 0x2c), &b);
                     vec3_sub(d, a + 0x30, b + 0x30);
                     r = *(float *)&s[0x1f] * 6.0f;
                     if (vec3_length_sq(d) <= r * r) {

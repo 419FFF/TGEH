@@ -58,7 +58,7 @@ extern char D_0000FFFF[];
 #define LAST_FRAME ((int)D_0000FFFF)
 extern void (*D_002EAF80)(Event_4BAA0 *);
 float func_0012E910(Vec2_4BAA0 *);
-void func_001100A0(int, int *);
+void node_get_front_matrix(int, int *);
 void vec3_sub(Vec3_4BAA0 *, void *, void *);
 float func_0012E8C0(Vec3_4BAA0 *, void *);
 float func_000A1EE0(int);
@@ -176,8 +176,8 @@ void _func_0004BAA0(int o)
             int mine;
             int player;
             Vec3_4BAA0 delta;
-            func_001100A0(*(int *)(o + 0x2c), &mine);
-            func_001100A0(*(int *)(g_player + 0x2c), &player);
+            node_get_front_matrix(*(int *)(o + 0x2c), &mine);
+            node_get_front_matrix(*(int *)(g_player + 0x2c), &player);
             vec3_sub(&delta, (void *)(player + 0x30), (void *)(mine + 0x30));
             delta.y = 0.0f;
             if (func_0012E8C0(&delta, (void *)(mine + 0x20)) > 0.0f) {

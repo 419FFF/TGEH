@@ -21,13 +21,13 @@ else{*f-=25.0f;if(*f<0.0f)*f=0.0f;}
 // their 0x10 and 0x20 flag bits.
 void func_00102F50(int self)
 {
-    int func_001100A0(...); int vec3_sub(...); float vec3_length(...); int sound_emitter_update(...); int func_0011C3E0(...); int func_00128C00(...);
+    int node_get_front_matrix(...); int vec3_sub(...); float vec3_length(...); int sound_emitter_update(...); int func_0011C3E0(...); int func_00128C00(...);
     extern int D_00324BD4; extern char D_001E5EC9;
     int camera_mtx; float v[4];
     float maxDist;
     int best;
     int *node;
-    func_001100A0(D_00324BD4, &camera_mtx);
+    node_get_front_matrix(D_00324BD4, &camera_mtx);
     vec3_sub(v, self + 0xe4, camera_mtx + 0x30);
     maxDist = vec3_length(v);
     best = 0;
@@ -40,7 +40,7 @@ void func_00102F50(int self)
             if (!bit5) {
                 unsigned char bit4 = (unsigned char)(flags >> 4) & 1;
                 if (!bit4) {
-                    func_001100A0(D_00324BD4, &camera_mtx);
+                    node_get_front_matrix(D_00324BD4, &camera_mtx);
                     vec3_sub(v, other + 0xe4, camera_mtx + 0x30);
                     float d = vec3_length(v);
                     if (d > maxDist) { maxDist = d; best = other; }

@@ -8,7 +8,7 @@
 extern int D_00307D0C;
 extern float float_0_1;
 extern int D_003080F8;
-void _func_001100A0(int, void*);
+void node_get_front_matrix(int, void*);
 float _func_0012E870(void*, void*);
 float _func_0012E8C0(void*, void*);
 extern "C" void *memset(void *, int, unsigned int);

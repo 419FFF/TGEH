@@ -49,7 +49,7 @@ void func_000F7EF0(int a0, int a1) {
 int func_000F7F10(int param_1, int param_2, int param_3)
 {
   extern undefined4 D_003268B0;
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int func_0012F730(...);
   undefined4 *puVar1;
   int iVar2;
@@ -58,7 +58,7 @@ int func_000F7F10(int param_1, int param_2, int param_3)
   iVar2 = param_3;
   if (*(byte *)(param_1 + 0x22) == D_003268B0) {
     if (param_2 != 0) {
-      func_001100A0(param_1,&param_3);
+      node_get_front_matrix(param_1,&param_3);
       iVar3 = iVar2 * 0x18;
       *(int *)(iVar3 + *(int *)(param_2 + 0x280)) = param_1;
       func_0012F730(*(int *)(param_2 + 0x280) + 8 + iVar3,param_1,param_3);

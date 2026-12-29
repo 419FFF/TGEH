@@ -56,7 +56,7 @@ void func_0004B640(int actor)
   Data *func_00116A90(int, int, int);
   int func_0009C7A0(int, char *, int);
   char *object_find_named_target(int, char *);
-  int func_001100A0(int, Mtx **);
+  int node_get_front_matrix(int, Mtx **);
   float func_0012E870(Vec3 *, float *);
   float func_0012EA60(Vec3 *);
   float angle_from_xz(float, float);
@@ -101,7 +101,7 @@ void func_0004B640(int actor)
   else data->noTurningRadius = 1;
   data->chaseRange = *(float *)func_0009C7A0(actor, D_001D4F48, 1);
   data->health = func_0009C7A0(actor, D_001D28FC, 3);
-  func_001100A0(obj->node, &mtx);
+  node_get_front_matrix(obj->node, &mtx);
   best = 3.402823466e+38f;
   for (i = 0; i != data->path->count; i++) {
     float d = func_0012E870(&data->path->points[i].pos, mtx->m[3]);

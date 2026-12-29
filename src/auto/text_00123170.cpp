@@ -44,7 +44,7 @@ unsigned char func_00123190(float *node, float *lo, float *hi, int arg)
 {
   extern int D_003268B0;
   extern int D_00325314[];
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int func_001151F0(...);
   int MatrixMultiplyInPlace(...);
   int func_0012F4C0(...);
@@ -62,7 +62,7 @@ unsigned char func_00123190(float *node, float *lo, float *hi, int arg)
   if (D_00325314[kind * 7] != 0 && (((unsigned short *)node)[0x10] & 0x201) == 0 && kind == D_003268B0) {
     if ((((unsigned short *)node)[0x10] & 0x400) == 0)
       return 0;
-    func_001100A0(node, &world);
+    node_get_front_matrix(node, &world);
     if ((((unsigned short *)node)[0x10] & 0x800) && *(int *)((char *)node + 0xe4) != 0) {
       func_001151F0(*(int *)((char *)node + 0xe4), 0, &local_mat);
       MatrixMultiplyInPlace(&local_mat, world);
@@ -164,7 +164,7 @@ void func_00123570(int p)
 static __declspec(noinline) void _func_001235F0(int *s)
 {
     extern int _D_00331368, _D_00331510, _D_00331170, _D_003292E4, _D_00331118;
-    extern void __cdecl _func_001100A0(int, float **);
+    extern void __cdecl node_get_front_matrix(int, float **);
     extern void __cdecl MatrixStore(int *, float *);
     extern void __cdecl _func_001360A0(float *, int);
     extern void __cdecl _func_000688D0(int);
@@ -181,7 +181,7 @@ static __declspec(noinline) void _func_001235F0(int *s)
     char *g = (char *)s[0x15];
     *(float *)&s[0x14] = *(float *)(g + 0x34) * 2.3f;
     loc[0] = 0.0f; loc[1] = 0.0f; loc[2] = 0.0f; loc[3] = 0.0f;
-    _func_001100A0(s[0], &m);
+    node_get_front_matrix(s[0], &m);
     e = *(int *)(s[0] + 0xe4);
     if (e == 1 || e == 5 || e == 6) {
         float *p;
@@ -250,14 +250,14 @@ int _func_00123760(unsigned char *p, int *out, unsigned int n, int a, int b, flo
 
 int _func_00123830(unsigned char *p, int *out, unsigned int n, int a, float r)
 {
-    int _func_001100A0(...);
+    int node_get_front_matrix(...);
     int _func_0012F730(...);
     float vec3_length(...);
     float _func_0012E7B0(...);
     float v[4];
     if (p[0x21] & 1) {
         void *m;
-        _func_001100A0(p, &m);
+        node_get_front_matrix(p, &m);
         _func_0012F730(v, p, m);
         float d = vec3_length(p + 0x10);
         if (_func_0012E7B0(a, v) < d + r && n < 0x100) {

@@ -85,7 +85,7 @@ void func_0009A1E0(void)
 void _func_0009A460(void)
 {
   extern int g_visible_count, D_00313B60, g_scene, g_visible_objects;
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int vec3_sub(...);
   float Vec3Normalize(...);
   float func_0012E8C0(...);
@@ -103,7 +103,7 @@ void _func_0009A460(void)
   float dist_sq;
 
   g_visible_count = 0;
-  func_001100A0(D_00313B60, &camera);
+  node_get_front_matrix(D_00313B60, &camera);
   for (layer = 0; layer < *(unsigned int *)(g_scene + 0xe4); layer++) {
     for (link = *(int **)(*(int *)(g_scene + 0xe8 + layer * 8) + 0x294); link != 0; link = (int *)*link) {
       obj = link[2];
@@ -112,7 +112,7 @@ void _func_0009A460(void)
       *(unsigned short *)(obj + 0x10) &= ~0x30;
       if ((*(unsigned char *)(*(int *)(obj + 0x2c) + 0x20) & 1) || (*(unsigned short *)(obj + 0x10) & 0x1080))
         continue;
-      func_001100A0(*(int *)(obj + 0x2c), &obj_xform);
+      node_get_front_matrix(*(int *)(obj + 0x2c), &obj_xform);
       vec3_sub(offset, obj_xform + 0x30, camera + 0x30);
       Vec3Normalize(dir, offset);
       if (func_0012E8C0(offset, camera + 0x20) > 0.5f) {

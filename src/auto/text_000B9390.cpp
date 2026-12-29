@@ -75,7 +75,7 @@ extern int func_0013E469(...);
 extern char *func_00116A90(int, int, int);
 extern void func_000D52C0(int *, char *, int *);
 extern int *object_get_property(int, char *, int);
-extern void func_001100A0(int, int *);
+extern void node_get_front_matrix(int, int *);
 extern void func_0012F7A0(float *, int);
 extern int node_copy_front_matrix(...);
 extern void func_0012FE20(float *, float, float, float);
@@ -296,7 +296,7 @@ void func_000B9690(void)
   totem->revsPerSecond = *object_get_property(totem->body.object, D_001D8F94, 0);
   totem->shotsPerRev = *object_get_property(totem->body.object, D_001D8F88, 0);
   totem->active = 1;
-  func_001100A0(*(int *)(totem->body.object + 0x2c), &root);
+  node_get_front_matrix(*(int *)(totem->body.object + 0x2c), &root);
   float *start = (float *)(totem->body.object + 0x40);
   D_00313F70[0] = start[0];
   D_00313F70[1] = start[1];

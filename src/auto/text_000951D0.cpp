@@ -92,7 +92,7 @@ float _func_000957F0(float *p, float **hit_slide, int with_offset)
   extern int D_00307C04;
   extern float **D_00307C08;
   extern float D_001D27F8, D_001D2888, float_0_0;
-  int _func_001100A0(float *, int **);
+  int node_get_front_matrix(float *, int **);
   int _func_0012F7A0(float *, int *);
   int _func_0012F890(float *, int *);
   char _func_0011B020(float *, float *, float *, float *, int, float *);
@@ -105,7 +105,7 @@ float _func_000957F0(float *p, float **hit_slide, int with_offset)
   if (hit_slide) *hit_slide = 0;
   for (i = 0; i < D_00307C04; i++) {
     slide = D_00307C08[i];
-    _func_001100A0(slide, &matrix);
+    node_get_front_matrix(slide, &matrix);
     centre[0] = ((float *)matrix)[0x30/4];
     centre[1] = ((float *)matrix)[0x34/4];
     centre[2] = ((float *)matrix)[0x38/4];

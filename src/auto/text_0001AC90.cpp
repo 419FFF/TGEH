@@ -17,7 +17,7 @@ void _func_0001ACC0(int effect)
   int _func_00131310(...);
   float _func_00131760(...);
   float sqrt_f(float);
-  int _func_001100A0(...);
+  int node_get_front_matrix(...);
   int _func_0012F890(...);
   extern float D_002EB5BC;
   extern int D_00307DF8;
@@ -57,8 +57,8 @@ void _func_0001ACC0(int effect)
   Mtx *effect_mtx;
   struct Pos4 { float x, y, z, w; };
   Pos4 pos;
-  _func_001100A0(*(int *)(D_00307DF8 + 0x2c), &player_mtx);
-  _func_001100A0(*(int *)(effect + 0x2c), &effect_mtx);
+  node_get_front_matrix(*(int *)(D_00307DF8 + 0x2c), &player_mtx);
+  node_get_front_matrix(*(int *)(effect + 0x2c), &effect_mtx);
   pos.x = player_mtx->pos.x;
   pos.y = player_mtx->pos.y;
   pos.z = player_mtx->pos.z;

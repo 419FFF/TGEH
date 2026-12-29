@@ -351,7 +351,7 @@ unsigned char func_000FB030(undefined4 param_1, int *param_2)
   int func_00115410(...);
   int func_00115100(...);
   int func_00115260(...);
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int MatrixMultiplyInPlace(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
@@ -368,7 +368,7 @@ unsigned char func_000FB030(undefined4 param_1, int *param_2)
   }
   uVar4 = func_00115100(*(undefined4 *)(iVar3 + 0x98), *(undefined4 *)param_2[5]);
   func_00115260(*(undefined4 *)(iVar3 + 0x98), uVar4, m);
-  func_001100A0(*(undefined4 *)(iVar3 + 0x2c), &e0);
+  node_get_front_matrix(*(undefined4 *)(iVar3 + 0x2c), &e0);
   MatrixMultiplyInPlace(m, e0);
   node_set_matrix(*(undefined4 *)(iVar1 + 0x2c), m, 0);
   node_commit_matrix(*(undefined4 *)(iVar1 + 0x2c));

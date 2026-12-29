@@ -44,7 +44,7 @@ void func_00013B60(int enemy)
   int func_0007E470(int);
   void anim_play(int, int, float, float, float, float);
   int enemy_sense_player(int, int *, int, int, int, int);
-  void func_001100A0(int, int *);
+  void node_get_front_matrix(int, int *);
   void func_0012F7A0(float *, int);
   float func_0012EA60(float *);
   void vec3_scale_in_place(float *, float);
@@ -83,7 +83,7 @@ void func_00013B60(int enemy)
       __declspec(align(16)) float origin[3];
       float *v;
       *(char *)(s + 12) = 0;
-      func_001100A0(*(int *)(enemy + 0x2c), &a);
+      node_get_front_matrix(*(int *)(enemy + 0x2c), &a);
       v = (float *)(s[3] + 0x48);
       origin[0] = v[0];
       origin[1] = v[1];
@@ -93,7 +93,7 @@ void func_00013B60(int enemy)
       target[0] = v[0];
       target[1] = v[1];
       target[2] = v[2];
-      func_001100A0(*(int *)(g_player + 0x2c), &b);
+      node_get_front_matrix(*(int *)(g_player + 0x2c), &b);
       func_0012F7A0(target, b);
       *(float *)(s + 7) = target[0] - origin[0];
       *(float *)(s + 8) = 0.0f;
@@ -212,7 +212,7 @@ void func_00013FB0(int param_1)
   void func_0004F290(int);
   void func_00056C00(int, int *);
   int func_000A1F50(int);
-  void func_001100A0(int, int *);
+  void node_get_front_matrix(int, int *);
   void func_000124E0(int, int, int, float);
   float angle_to_player(int);
   float func_00012070(float, float);
@@ -359,7 +359,7 @@ void func_00013FB0(int param_1)
     {
       float angle;
       int position;
-      func_001100A0(MODEL, &position);
+      node_get_front_matrix(MODEL, &position);
       func_000124E0(param_1, position, *s->unk30, 15.0f);
       angle = angle_to_player(param_1);
       float turn = func_00012070(s->angle, angle);
@@ -401,9 +401,9 @@ void func_00013FB0(int param_1)
       Vec13B60 step;
       Vec13B60 point;
       Vec13B60 normal;
-      func_001100A0(MODEL, &position);
+      node_get_front_matrix(MODEL, &position);
       func_000124E0(param_1, position, *s->unk30, 15.0f);
-      func_001100A0(MODEL, &node);
+      node_get_front_matrix(MODEL, &node);
       vec3_scale(&step, node + 0x20, frame_time * s->speed);
       new_var2 = &step;
       vec3_add(&point, &s->target, new_var2);

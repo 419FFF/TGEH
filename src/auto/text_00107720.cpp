@@ -155,7 +155,7 @@ void func_00107C40(unsigned int param_1, int param_2, int param_3)
 {
   extern unsigned int D_00325160, D_00325150, D_003251C4;
   extern int D_00325218;
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int vec3_sub(...);
   float vec3_length_sq(...);
   float fabs_f(float);
@@ -178,7 +178,7 @@ void func_00107C40(unsigned int param_1, int param_2, int param_3)
       func_00107BF0(e, param_3);
       continue;
     }
-    func_001100A0(*(int *)(param_2 + 0x2c), &mtx);
+    node_get_front_matrix(*(int *)(param_2 + 0x2c), &mtx);
     vec3_sub(d, mtx + 0x30, *(int *)(((short **)D_00325218)[i] + 10) + 0x48);
     type = *(int *)(*(int *)(((short *volatile *)D_00325218)[i] + 10) + 0x44);
     if (type == 2) {
@@ -264,9 +264,9 @@ void _func_00107FF0(short *p){extern unsigned char _D_0031A9E6;extern int _D_003
 
 void _func_00108040(short *p){extern int _D_003080FC;extern int _D_003251CC;extern char *_D_0032519C;int *slot;if(*(int *)(p+2)==_D_003080FC){if(*p&&!(*(unsigned char *)(*(int *)(*(int *)(p+2)+0x2c)+0x20)&1)){slot=(int *)(_D_0032519C+_D_003251CC*36);++_D_003251CC;slot[0]=(int)p;slot[1]=*(int *)(p+2);slot[3]=0;}*p=0;}}
 
-void _func_00108090(char *p) { extern float g_game_time; extern int g_player; void _func_001100A0(...); float _func_0012E870(...); void _func_00107BF0(...); int a,b; float d; if (*(float *)(p+0x14) < g_game_time) { _func_001100A0(*(int *)(g_player+0x2c),&a); _func_001100A0(*(int *)(*(int *)(p+4)+0x2c),&b); d=*(float *)(p+0x20); if (_func_0012E870(a+0x30,b+0x30) <= d*d) _func_00107BF0(p,g_player); *(float *)(p+0x14)=g_game_time+*(float *)(p+0x30); } }
+void _func_00108090(char *p) { extern float g_game_time; extern int g_player; void node_get_front_matrix(...); float _func_0012E870(...); void _func_00107BF0(...); int a,b; float d; if (*(float *)(p+0x14) < g_game_time) { node_get_front_matrix(*(int *)(g_player+0x2c),&a); node_get_front_matrix(*(int *)(*(int *)(p+4)+0x2c),&b); d=*(float *)(p+0x20); if (_func_0012E870(a+0x30,b+0x30) <= d*d) _func_00107BF0(p,g_player); *(float *)(p+0x14)=g_game_time+*(float *)(p+0x30); } }
 
-void _func_00108120(char *p) { extern float g_game_time; extern int g_player; void _func_001100A0(...); float _func_0012E870(...); void _func_00107BF0(...); int a,b; float d; if (*(float *)(p+0x14) < g_game_time) { _func_001100A0(*(int *)(g_player+0x2c),&a); _func_001100A0(*(int *)(*(int *)(p+4)+0x2c),&b); d=*(float *)(p+0x20); if (_func_0012E870(a+0x30,b+0x30) > d*d) _func_00107BF0(p,g_player); *(float *)(p+0x14)=g_game_time+*(float *)(p+0x30); } }
+void _func_00108120(char *p) { extern float g_game_time; extern int g_player; void node_get_front_matrix(...); float _func_0012E870(...); void _func_00107BF0(...); int a,b; float d; if (*(float *)(p+0x14) < g_game_time) { node_get_front_matrix(*(int *)(g_player+0x2c),&a); node_get_front_matrix(*(int *)(*(int *)(p+4)+0x2c),&b); d=*(float *)(p+0x20); if (_func_0012E870(a+0x30,b+0x30) > d*d) _func_00107BF0(p,g_player); *(float *)(p+0x14)=g_game_time+*(float *)(p+0x30); } }
 
 void _func_001081B0(char *p){extern float g_game_time;extern int g_player,_D_003251CC;extern char *_D_0032519C;int *slot;if(*(float *)(p+0x14)<g_game_time){int v=g_player;if(*(short *)p&&!(*(unsigned char *)(*(int *)(*(int *)(p+4)+0x2c)+0x20)&1)){slot=(int *)(_D_0032519C+_D_003251CC*36);++_D_003251CC;slot[0]=(int)p;slot[1]=*(int *)(p+4);slot[3]=v;}*(float *)(p+0x14)=g_game_time+*(float *)(p+0x20);}}
 

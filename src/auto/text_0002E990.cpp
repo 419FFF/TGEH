@@ -35,7 +35,7 @@ void _func_0005CCC0(int);
 char _func_00011D20(int);
 char _func_0007D5B0(int);
 void node_copy_front_matrix(int, void *);
-void _func_001100A0(int, float **);
+void node_get_front_matrix(int, float **);
 void _func_0012F7A0(float *, float *);
 void _func_0012F730(int, float *, void *);
 void _func_0012E6D0(float *, float *, float *);
@@ -152,13 +152,13 @@ bool func_0002EBB0(int a, int b, int *p)
 }
 
 bool _func_0002EC40(float *p, float r, float h, int obj, float *out) {
-  int _func_001100A0(...);
+  int node_get_front_matrix(...);
   void _func_0012F7A0(...);
   float sqrt_f(int);
   float fabs_f(float);
   struct V4 { float x, y, z, w; };
   char *mat;
-  _func_001100A0(*(int *)(obj + 0x2c), &mat);
+  node_get_front_matrix(*(int *)(obj + 0x2c), &mat);
   V4 v;
   v.x = *(float *)(obj + 0x40);
   v.y = *(float *)(obj + 0x44);

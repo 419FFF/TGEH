@@ -459,7 +459,7 @@ void _func_0006E3F0(void)
     extern int D_00313B60;
     extern float D_001D286C, D_001E3CCC;
     int func_0010FC60(...);
-    int func_001100A0(...);
+    int node_get_front_matrix(...);
     double func_00131610(...);
     int func_0012F120(float *);
     int func_0012FE20(float *, float, float, float);
@@ -494,7 +494,7 @@ void _func_0006E3F0(void)
                 __declspec(align(16)) float pose[16];
 
                 if (state[i] == 1) {
-                    func_001100A0(D_00313B60, &ref_node);
+                    node_get_front_matrix(D_00313B60, &ref_node);
                     yaw = func_00131610(*(int *)(ref_node + 0x20), *(int *)(ref_node + 0x28)) + D_001D286C;
                     func_0012F120(rot);
                     func_0012FE20(rot, 0, yaw, 0);
@@ -513,9 +513,9 @@ void _func_0006E3F0(void)
                     float yaw_delta;
 
                     func_0006E360(obj);
-                    func_001100A0(D_00313B60, &ref_node);
+                    node_get_front_matrix(D_00313B60, &ref_node);
                     yaw = -func_00131610(*(int *)(ref_node + 0x20), *(int *)(ref_node + 0x28));
-                    func_001100A0(**(int **)(obj + 0x2c), &ref_node);
+                    node_get_front_matrix(**(int **)(obj + 0x2c), &ref_node);
                     yaw_delta = -func_00131610(*(int *)(ref_node + 0x20), *(int *)(ref_node + 0x28));
                     yaw_delta -= yaw;
                     yaw = D_001E3CCC + yaw_delta;

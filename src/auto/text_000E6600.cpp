@@ -128,7 +128,7 @@ void func_000E6A20(void)
   int func_000E6690(...);
   int func_000E68E0(...);
   int func_000E69A0(...);
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int func_0012F7A0(...);
   int func_000A29C0(...);
   int func_000A2810(...);
@@ -173,7 +173,7 @@ void func_000E6A20(void)
   func_000E6690(obj, state);
   func_000E68E0(obj, state);
   func_000E69A0(state);
-  func_001100A0(*(int *)(*(int *)(state + 0x2f0) + 0x2c), &loc[0]);
+  node_get_front_matrix(*(int *)(*(int *)(state + 0x2f0) + 0x2c), &loc[0]);
   p = *(int **)(*(int *)(state + 0x2f0) + 0x2c);
   loc[1] = p[0];
   loc[2] = p[1];

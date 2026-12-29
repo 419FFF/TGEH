@@ -135,7 +135,7 @@ struct GuardState {
 
 void _func_00054D50(GuardObject *self, GuardState *st)
 {
-    void func_001100A0(int, void *);
+    void node_get_front_matrix(int, void *);
     void func_0012F7A0(void *, int);
     int func_00047960(GuardObject *, GuardVec *, int, int, int, int);
     float func_00131760(void);
@@ -189,7 +189,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
     GuardMatrix matrix;
     GuardClip *clip;
 
-    func_001100A0(D_00307DF8->frame, &playerNode);
+    node_get_front_matrix(D_00307DF8->frame, &playerNode);
     player.x = D_00307DF8->center.x;
     player.y = D_00307DF8->center.y;
     player.z = D_00307DF8->center.z;
@@ -437,7 +437,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
         st->attackFacing = func_0004EF90(self);
     case 0x68: {
         int node;
-        func_001100A0(self->frame, &node);
+        node_get_front_matrix(self->frame, &node);
         func_000124E0(self, node, *st->attackDamage, 15.0f);
         float turn = func_00012070(st->facing, st->attackFacing);
         if (turn > 0.1f)
@@ -468,7 +468,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
     case 0x6a: {
         GuardVec step;
         GuardVec next;
-        func_001100A0(self->frame, &lungeNode);
+        node_get_front_matrix(self->frame, &lungeNode);
         func_0012ED20(&step, (void *)(lungeNode + 0x20), frame_time * st->lungeSpeed);
         func_0012E5F0(&next, &step, &st->position);
         if (func_000471B0(st->path, &next, 0) && !func_00047260(self, st->path->grid, &next, &hit)) {
@@ -509,7 +509,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
             st->state = 0x64;
         } else {
             int node;
-            func_001100A0(self->frame, &node);
+            node_get_front_matrix(self->frame, &node);
             if (!func_00045E00(st->path, st->unk9c, &st->position, node + 0x20, *st->walkSpeed, 0.0f, st->turnRate, 0)) {
                 clip = st->walkClip;
                 st->state = 0x6e;

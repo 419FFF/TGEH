@@ -536,7 +536,7 @@ void __cdecl func_00044C90(int p, float *v)
 
 void func_00044E50(void)
 {
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   float func_0012E870(int, int);
   extern int D_00307DF8;
   extern int D_00324B08[2][10];
@@ -547,7 +547,7 @@ void func_00044E50(void)
   int playerMatrix;
   int i;
 
-  func_001100A0(*(int *)(D_00307DF8 + 0x2c), &playerMatrix);
+  node_get_front_matrix(*(int *)(D_00307DF8 + 0x2c), &playerMatrix);
   nearest = -1;
   for (row = 0; row < 2; row++) {
     best = 3.4028235e+38f;
@@ -558,7 +558,7 @@ void func_00044E50(void)
       }
       if ((*(unsigned char *)(obj + 0x10) & 2) == 0) {
         float distance;
-        func_001100A0(*(int *)(obj + 0x2c), &matrix);
+        node_get_front_matrix(*(int *)(obj + 0x2c), &matrix);
         distance = func_0012E870(playerMatrix + 0x30, matrix + 0x30);
         if (distance < best) {
           best = distance;

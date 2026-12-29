@@ -8,7 +8,7 @@ void Mesh_UpdateUvsAndColors(int *self)
 {
     extern int g_player;
     float sqrt_f(...);
-    int _func_001100A0(...), _func_00083820(...);
+    int node_get_front_matrix(...), _func_00083820(...);
     struct Uv { float u, v; };
     struct Color { float r, g, b, a; };
     struct Mesh { int unk_00[4]; unsigned int colorCount; Color *colors; unsigned int uvCount; Uv *uvs; };
@@ -25,7 +25,7 @@ void Mesh_UpdateUvsAndColors(int *self)
     } else if (scale < 0.1f) {
         return;
     }
-    _func_001100A0(*(int *)(self[1] + 0x2c), &node);
+    node_get_front_matrix(*(int *)(self[1] + 0x2c), &node);
     root = **(int **)(*(int *)(g_player + 0x2c) + 0x2c);
     obj = *(int *)(_func_00083820(root, node + 0x30) + 4);
 #define MESH (*(Mesh **)(*(int *)(obj + 0x50) + 0x2c))

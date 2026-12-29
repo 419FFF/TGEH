@@ -128,7 +128,7 @@ char camera_apply_orbit_input()
     float func_0012E870(V3*, V3*);
     float fabs_f(float);
     float func_00131610(float, float);
-    void func_001100A0(int, float*);
+    void node_get_front_matrix(int, float*);
     void func_0012F6D0(V3*, float);
     void func_0012F120(float*);
     void func_0012FE20(float*, float, float, float);
@@ -170,7 +170,7 @@ char camera_apply_orbit_input()
         threshold = D_001D27EC;
     if (D_002EEE8C > threshold) {
         float mat0;
-        func_001100A0(*(int*)(D_002EED64 + 0x2c), &mat0);
+        node_get_front_matrix(*(int*)(D_002EED64 + 0x2c), &mat0);
         func_0012E6D0(dir, &D_002EEF08, &g_cameraTargetPosition);
         func_0012F6D0(dir, mat0);
         stick_x = func_00131610(dir->x, -dir->z) * D_001D3FA8;
@@ -259,7 +259,7 @@ void func_0005E650()
     void func_0005DB00();
     void func_0005DA90(V3*);
     void func_0012E750(V3*);
-    int func_001100A0(...);
+    int node_get_front_matrix(...);
     void vec3_rotate(V3*, int);
     void vec3_add_to(V3*, V3*);
     char func_00060B60(V3*, V3*, V3*);
@@ -294,7 +294,7 @@ void func_0005E650()
     func_0012E750(&g_cameraMoveDelta);
 
     if (*player_state == 0x13) {
-        func_001100A0(*(int*)(g_player + 0x2c), &work.transform);
+        node_get_front_matrix(*(int*)(g_player + 0x2c), &work.transform);
         work.probe.x = 0.0f;
         work.probe.y = 0.0f;
         work.probe.z = -400.0f;

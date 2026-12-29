@@ -19,7 +19,7 @@ extern "C" unsigned int __cdecl _rotl(unsigned int, int);
 void player_check_move_hits(void)
 {
     extern int g_player; extern float g_game_time;
-    int func_00102E80(...); int func_00044E50(...); int func_001100A0(...); float func_0012E870(...);
+    int func_00102E80(...); int func_00044E50(...); int node_get_front_matrix(...); float func_0012E870(...);
     int vec3_sub(...); char segment_clip_aabb(...); int func_001096F0(...); int func_00044C90(...);
     int func_000400C0(...); int func_00109670(...);
     extern char D_002EEB74, D_002EEAFC; extern int D_002EEAF0; extern void (*D_002EEB58)();
@@ -58,7 +58,7 @@ void player_check_move_hits(void)
                 return;
             }
         } else {
-            func_001100A0(*(int*)(g_player + 0x2c), &player_mtx);
+            node_get_front_matrix(*(int*)(g_player + 0x2c), &player_mtx);
             if (D_002EEAFC != 0) {
                 D_002EEAFC = 0;
             } else {

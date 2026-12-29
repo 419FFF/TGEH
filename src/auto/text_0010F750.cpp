@@ -376,7 +376,7 @@ void node_copy_front_matrix(int p, struct CopyBlock *out)
  *out=*src;
 }
 
-void func_001100A0(int param_1, int *param_2)
+void node_get_front_matrix(int param_1, int *param_2)
 {
   int func_0010FC60(...);
   if ((*(byte *)(param_1 + 0x20) & 2) != 0) {

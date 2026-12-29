@@ -23,7 +23,7 @@
     bool _func_00069250(float *, float *, unsigned int, Tri6B690 *);
     bool _func_00069E60(float *, float *, List6B690 *, int *, int);
     void _func_000691E0(float *, float *, List6B690 *);
-    void _func_001100A0(int, int *);
+    void node_get_front_matrix(int, int *);
     void _func_0011AFD0(int, float *, float *, int);
     void vec3_add(Vec6B690 &, float *, float *);
     void vec3_scale_in_place(Vec6B690 &, float);
@@ -586,7 +586,7 @@
         for (j = 0; j != c->count; j++) {
             if (c->entries[j].model) {
                 int node;
-                _func_001100A0(c->entries[j].model, &node);
+                node_get_front_matrix(c->entries[j].model, &node);
                 _func_0011AFD0(c->entries[j].model, M2, ext, node);
             }
         }

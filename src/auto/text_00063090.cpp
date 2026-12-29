@@ -18,9 +18,9 @@ void func_00063090(float *out)
 {
   extern unsigned int D_002EF494;
   extern float D_002EF4D0, D_002EF4D4;
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   float *transform;
-  func_001100A0(D_002EF494, &transform);
+  node_get_front_matrix(D_002EF494, &transform);
   out[0] = D_002EF4D0 + transform[12];
   out[1] = D_002EF4D4 + transform[13];
 }

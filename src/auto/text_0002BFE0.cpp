@@ -28,7 +28,7 @@ void func_0002C020(int *param)
     extern int func_00110300(int, int, int);
     extern int heap_free(int);
     extern void node_copy_front_matrix(int, int);
-    extern void func_001100A0(int, int **);
+    extern void node_get_front_matrix(int, int **);
     extern int D_00308158;
     extern char D_001D3A84, D_001D3A78, D_001D3A70, D_001D3A68, D_001D3A60, D_001D3A58, D_001D3A4C, D_001D3A40;
     int *obj = param;
@@ -62,7 +62,7 @@ void func_0002C020(int *param)
     else
         s[0x1d] = 0;
     node_copy_front_matrix(s[1], (int)(s + 4));
-    func_001100A0(obj[0xb], &param);
+    node_get_front_matrix(obj[0xb], &param);
     int *m = param;
     s[0x14] = m[0];
     s[0x15] = m[1];
@@ -85,7 +85,7 @@ void func_0002C170(int object)
   extern int D_00307DB8;
   int sound_find(int, char *);
   void sound_play(int, int);
-  void func_001100A0(int, int **);
+  void node_get_front_matrix(int, int **);
   void func_00102E80(int);
   void vec3_scale(int *, int *, float);
   void MatrixStore(int *, const int *);
@@ -136,7 +136,7 @@ void func_0002C170(int object)
       int inverse[16];
       int playerPose[16];
       int combined[16];
-      func_001100A0(item, &model);
+      node_get_front_matrix(item, &model);
       oldPosition[0] = model[12];
       oldPosition[1] = model[13];
       oldPosition[2] = model[14];
@@ -306,7 +306,7 @@ void func_0002C770(int object)
   int func_0013F2E9(int, char *);
   int sound_find(int, char *);
   void sound_play(int, int);
-  void func_001100A0(int, int **);
+  void node_get_front_matrix(int, int **);
   void func_00102E80(int);
   float func_00047C90(int, int, int);
   void vec3_scale(int *, int *, float);
@@ -366,7 +366,7 @@ void func_0002C770(int object)
       int inverse[16];
       int playerPose[16];
       int combined[16];
-      func_001100A0(*(int *) (object + 0x2c), &model);
+      node_get_front_matrix(*(int *) (object + 0x2c), &model);
       oldPosition[0] = model[12];
       oldPosition[1] = model[13];
       oldPosition[2] = model[14];

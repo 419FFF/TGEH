@@ -73,7 +73,7 @@ void func_000E60A0(undefined4 param_1, int param_2)
   extern undefined4 g_player;
   int node_copy_front_matrix(...);
   int func_000E3690(...);
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int func_0012F7A0(...);
   extern undefined4 D_003227FC;
   extern undefined4 D_00322800;
@@ -88,7 +88,7 @@ void func_000E60A0(undefined4 param_1, int param_2)
   func_00012040(g_player,*(undefined4 *)(iVar1 + 0xe0));
   node_copy_front_matrix(*(undefined4 *)(g_player + 0x2c),param_2 + 0xd10);
   func_000E3690(param_2,param_2 + 0x2e0,0);
-  func_001100A0(*(undefined4 *)(g_player + 0x2c),&local_14);
+  node_get_front_matrix(*(undefined4 *)(g_player + 0x2c),&local_14);
   local_10[0] = *(undefined4 *)(g_player + 0xe8);
   local_10[1] = *(undefined4 *)(g_player + 0xec);
   local_10[2] = *(undefined4 *)(g_player + 0xf0);

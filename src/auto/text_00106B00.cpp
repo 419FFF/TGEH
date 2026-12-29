@@ -207,7 +207,7 @@ void _func_00107410(int p,int *q){int stricmp_ci(...);int str_to_int(...);extern
 // extents at +0x54..+0x5c, enable flag at +0x60) and is placed by node's transform.
 char _func_001074C0(int probe, unsigned int node)
 {
-  int _func_001100A0(int, void *);
+  int node_get_front_matrix(int, void *);
   void _func_0012E5F0(void *, unsigned int, int);
   void vec3_sub_out(void *, unsigned int, void *);
   void _func_0012F810(void *, void *, int);
@@ -218,10 +218,10 @@ char _func_001074C0(int probe, unsigned int node)
   float local[4];
   int shape = *(int *)(node + 0x14);
   if (*(char *)(shape + 0x60)) {
-    _func_001100A0(*(int *)(*(int *)(node + 0xc) + 0x2c), &node);
+    node_get_front_matrix(*(int *)(*(int *)(node + 0xc) + 0x2c), &node);
     _func_0012E5F0(center, node + 0x30, shape + 0x48);
     center[3] = 1.0f;
-    _func_001100A0(*(int *)(probe + 0x2c), &node);
+    node_get_front_matrix(*(int *)(probe + 0x2c), &node);
     vec3_sub_out(rel, node + 0x30, center);
     _func_0012F810(local, rel, shape);
     switch (*(int *)(shape + 0x44)) {

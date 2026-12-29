@@ -71,7 +71,7 @@ void func_00016B70(void *param_1)
   void func_0012F5B0(void *, void *, void *);
   void vec3_sub_in_place(void *, void *);
   void func_00102E80(int);
-  void func_001100A0(int, void *);
+  void node_get_front_matrix(int, void *);
   void Burst_Spawn(float, void *);
   char func_00011D20(void *);
   float func_0012E7B0(void *, void *);
@@ -140,7 +140,7 @@ void func_00016B70(void *param_1)
     func_00102E80(p->sound);
     int sound = sound_find(p->actor, "explode");
     sound_play(sound, 0);
-    func_001100A0(p->actor->node, &model);
+    node_get_front_matrix(p->actor->node, &model);
     Burst_Spawn(300.0f, model + 0x30);
     for (unsigned int i = 0; i < *(unsigned int *)(g_scene + 0xe4); i++) {
       for (ActorLink_16B70 *link = *(ActorLink_16B70 **)(*(int *)(g_scene + i * 8 + 0xe8) + 0x294); link; link = link->next) {
@@ -149,7 +149,7 @@ void func_00016B70(void *param_1)
           if ((actor->unk_0x14 == 2 || actor->unk_0x14 == 1) && !func_00011D20(actor)) {
             if (!(*(unsigned char *)(actor->node + 0x20) & 1)) {
               Vec4_16B70 pos;
-              func_001100A0(actor->node, &other);
+              node_get_front_matrix(actor->node, &other);
               if (actor->unk_0x14 == 1) {
                 Vec3_16B70 *at = (Vec3_16B70 *)actor->node;
                 pos.x = at->x;
@@ -189,7 +189,7 @@ void func_00016B70(void *param_1)
             }
           }
         } else if (actor->kind == 0xb) {
-          func_001100A0(actor->node, &other);
+          node_get_front_matrix(actor->node, &other);
           if (func_0012E7B0(model + 0x30, other + 0x30) < 300.0f) {
             if (!func_000B5650(0xe)) {
               func_00107C40(D_003251B8, actor, g_player);

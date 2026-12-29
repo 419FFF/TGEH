@@ -99,7 +99,7 @@
   int func_00069540(DropVec4 *, float, DropTris *, int);
   int MatrixStore(...), func_0012F120(...);
   int func_0012F610(...), vec3_sub(...), vec3_cross(...), vec3_sub_in_place(...), func_000473B0(...);
-  int func_00068DA0(...), func_0012F5B0(...), node_set_matrix(...), func_001100A0(...), func_0012F4C0(...);
+  int func_00068DA0(...), func_0012F5B0(...), node_set_matrix(...), node_get_front_matrix(...), func_0012F4C0(...);
   void func_0012FCF0(DropMatrix *, float);
   void func_000A22B0(char *, int, float, float, float, float);
   void func_000A1D10(int, int, int, int, float, float);
@@ -393,7 +393,7 @@
           COPYPOS(&b, pos);
           msg.dir.x = msg.dir.y = msg.dir.z = 0.0f;
 #endif
-          func_001100A0(*(int *)(p + 0x2c), &matrix);
+          node_get_front_matrix(*(int *)(p + 0x2c), &matrix);
           func_0012F7A0(&b, matrix);
           COPY_VEC3(&msg.pos, &b);
           msg.from = g_player;
@@ -493,7 +493,7 @@
 #ifdef CELLDECL2
     CELLDECL2
 #endif
-    func_001100A0(*(int *)(p + 0x2c), cell);
+    node_get_front_matrix(*(int *)(p + 0x2c), cell);
     func_0012F4C0(q + 0x2b0, q + 0x270, cell[0]);
     break;
   }

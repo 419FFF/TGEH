@@ -6,14 +6,14 @@ struct Entity27A70 { char pad0[0x13]; char kind; char pad14[0x18]; int node; cha
 #pragma optimize("p", off)
 void func_00027950(int param_1, int param_2)
 {
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   extern int D_00313B60;
   struct Vec { float x, y, z; };
   float *m;
   Vec pos, d;
   float *a = (float *)param_1;
   float *b = (float *)param_2;
-  func_001100A0(D_00313B60, &m);
+  node_get_front_matrix(D_00313B60, &m);
   float *t = m;
   float *o = a + 0x128 / 4;
   struct Obj { char pad[0x128]; float x, y, z; };

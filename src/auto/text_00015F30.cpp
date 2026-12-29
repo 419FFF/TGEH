@@ -71,7 +71,7 @@ void func_00015F30(char *a)
   float func_0012E8C0(float *, float *);
   void func_00045CC0(char *, float *);
   int func_000461D0(char *, char *);
-  void func_001100A0(int, int *);
+  void node_get_front_matrix(int, int *);
   char func_00045E00(char *, char *, float *, int, float, int, float, int);
   void func_0007A4D0(char *, char *);
   void func_00110330(int, int);
@@ -240,7 +240,7 @@ void func_00015F30(char *a)
       func_00045D00(s->path, s->pos);
       func_00045CC0(s->path, s->saved);
       func_00045C20(s->path, 0, 0);
-      func_001100A0(*(int *)(a + 0x2c), &node);
+      node_get_front_matrix(*(int *)(a + 0x2c), &node);
       anim = s->anim0;
       anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
       s->state = func_00045E00(s->path, s->unkC8, s->pos, node + 0x20, *s->speedB, 0, s->speed, 0) ? 12 : 4;

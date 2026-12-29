@@ -13,7 +13,7 @@ struct S_0001B0D0_st { int a, b, c; void *p; char flag; char z; };
 // tells the property table which event fired.
 void func_0001BB90(int trigger) {
   bool func_0001BB10(int,int,int,int,int);
-  void func_001100A0(int, int *);
+  void node_get_front_matrix(int, int *);
   float func_0012E870(int, int);
   int func_00100230(int);
   void func_00107C40(int, int, int);
@@ -21,14 +21,14 @@ void func_0001BB90(int trigger) {
   extern void __cdecl D_0000FFFE(void);
   int camera_xform, player_xform, owner_xform;
   int state = *(int*)(trigger+0x12c);
-  func_001100A0(*(int*)(trigger+0x2c), &owner_xform);
-  func_001100A0(*(int*)(D_00307DF8+0x2c), &player_xform);
+  node_get_front_matrix(*(int*)(trigger+0x2c), &owner_xform);
+  node_get_front_matrix(*(int*)(D_00307DF8+0x2c), &player_xform);
   if (*(int*)(trigger+0x12c)==0 || *(int*)(trigger+0x12c)==2) {
     float radius = *(float*)(trigger+0x110);
     if (func_0012E870(owner_xform+0x30, player_xform+0x30) < radius*radius) state = 1;
   }
   if (*(int*)(trigger+0x12c)==1 || *(int*)(trigger+0x12c)==2) {
-    func_001100A0(D_00313B60, &camera_xform);
+    node_get_front_matrix(D_00313B60, &camera_xform);
     float z = *(float*)(owner_xform+0x38) - *(float*)(player_xform+0x38);
     float x = *(float*)(owner_xform+0x30) - *(float*)(player_xform+0x30);
     float radius = *(float*)(trigger+0x110);

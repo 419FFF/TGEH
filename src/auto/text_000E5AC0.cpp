@@ -22,7 +22,7 @@ void _func_000E5AC0(void)
     void func_000120B0(char *, float, int, int);
     void func_000E45C0(int, int);
     void func_000E3C00(int, int);
-    int func_001100A0(int, void *);
+    int node_get_front_matrix(int, void *);
     void func_000E3B00(int, int);
     void func_000E5040(int, int);
     void func_000E5460(int);
@@ -114,8 +114,8 @@ L_end:
         int b;
 
         func_000E3C00(game, level);
-        func_001100A0(*(int *)(**(int **)(level + 0x2c4) + 0x2c), &a);
-        func_001100A0(*(int *)(D_00307DF8 + 0x2c), &b);
+        node_get_front_matrix(*(int *)(**(int **)(level + 0x2c4) + 0x2c), &a);
+        node_get_front_matrix(*(int *)(D_00307DF8 + 0x2c), &b);
         if (D_003227CC - *(float *)(a + 0x38) > D_001DC16C)
             func_000E3B00(game, level);
         func_000E5040(game, level);

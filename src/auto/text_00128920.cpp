@@ -55,7 +55,7 @@ void func_00128990(int param_1, char param_2)
 
 void func_001289C0(char *obj, int idx)
 {
-  void func_001100A0(char *, char **);
+  void node_get_front_matrix(char *, char **);
   void func_0013AB80(int, char *);
   void func_0013ABA0(int, char *);
   extern int D_00329238;
@@ -70,7 +70,7 @@ void func_001289C0(char *obj, int idx)
   unsigned b;
 
   if ((self[0x108] & 2) == 0) {
-    func_001100A0(self, &obj);
+    node_get_front_matrix(self, &obj);
     slot = (int *)(self + (idx * 5 + 0x3c) * 4);
     func_0013AB80(*slot, obj + 0x20);
     func_0013ABA0(*slot, obj + 0x30);
@@ -164,7 +164,7 @@ int func_00128C50(int *obj)
 
 void func_00128C90(char *obj)
 {
-    int func_001100A0(...);
+    int node_get_front_matrix(...);
     extern int D_00329238;
     int vec3_sub(...);
     int vec3_scale_in_place(...);
@@ -185,7 +185,7 @@ void func_00128C90(char *obj)
     char *e;
     unsigned char m[12];
 
-    func_001100A0(obj, &obj);
+    node_get_front_matrix(obj, &obj);
     if (*(int *)(self + 0xd4) == D_00329238) {
         unsigned int k = *(unsigned char *)(self + 0x23) & 1;
         vec3_sub(m, self - k * 0x40 + 0xb0, self + k * 0x40 + 0x70);

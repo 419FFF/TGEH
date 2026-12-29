@@ -51,7 +51,7 @@ void func_00027A20(int param_1)
 // special type 21.
 void func_00027A70(int a)
 {
-  int func_001100A0(...), object_get_property(...), func_001313C0(...), func_00110550(...), object_activate(...), find_object_by_name(...), func_0011C3E0(...), list_push_front(...), func_00110300(...), func_0011BDD0(...);
+  int node_get_front_matrix(...), object_get_property(...), func_001313C0(...), func_00110550(...), object_activate(...), find_object_by_name(...), func_0011C3E0(...), list_push_front(...), func_00110300(...), func_0011BDD0(...);
   float func_00131760();
   float func_0012E870(...);
   extern char D_001D32D8, D_001D37C0, D_001D37B8;
@@ -63,7 +63,7 @@ void func_00027A70(int a)
   int self_mtx, other_mtx, p, q;
   unsigned int i;
 
-  func_001100A0(self->node, &self_mtx);
+  node_get_front_matrix(self->node, &self_mtx);
   self->state = 0;
   self->timer = func_00131760();
   self->value = -1.0f;
@@ -98,7 +98,7 @@ void func_00027A70(int a)
         }
       }
       if (*(char *)(g_objects[i] + 19) == 0x30) {
-        func_001100A0(*(int *)(g_objects[i] + 44), &other_mtx);
+        node_get_front_matrix(*(int *)(g_objects[i] + 44), &other_mtx);
         if (func_0012E870(self_mtx + 48, other_mtx + 48) < D_001D2888) {
           self->state = 6;
           object_activate((int)self);

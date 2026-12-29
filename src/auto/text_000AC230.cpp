@@ -265,7 +265,7 @@ void door_update_all()
     void func_0012F310(void *, void *);
     void matrix_multiply(void *, void *, void *);
     bool obb_overlap_test(void *, void *, void *);
-    void func_001100A0(void *, void **);
+    void node_get_front_matrix(void *, void **);
 
     for (unsigned int i = 0; i < 4; i++) {
         if (door_open_progress[i] != 0.0f && door_open_progress[i] != 1.0f) {
@@ -328,7 +328,7 @@ void door_update_all()
                             if (obb_overlap_test(actor->bounds, &rel_box, half_size)) {
                                 init_hit(&actor->hit);
                                 copy_vec(&impact_pos.x, actor->pos);
-                                func_001100A0(actor->node, &actor_node);
+                                node_get_front_matrix(actor->node, &actor_node);
                                 func_0012F7A0(&impact_pos, actor_node);
                                 copy_vec(actor->hit.pos, &impact_pos.x);
                                 door_hit_actors[door_hit_count++] = actor;

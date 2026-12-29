@@ -298,7 +298,7 @@ char func_000DC740(int self, int self_matrix, float *out_push, int ignore_obj, f
     struct Half { float y0, y1; };
     extern char D_0031EC00[];
     static int D_0031FCAC;
-    int func_001100A0(...), vec3_sub(...);
+    int node_get_front_matrix(...), vec3_sub(...);
     char hit;
     float sumY, sumX, absY, absX;
     Vec3 delta;
@@ -320,7 +320,7 @@ char func_000DC740(int self, int self_matrix, float *out_push, int ignore_obj, f
             pt_other.x = *(float *)(other + 0xe8);
             pt_other.y = *(float *)(other + 0xec);
             pt_other.z = *(float *)(other + 0xf0);
-            func_001100A0(*(int *)(other + 0x2c), &other_mtx);
+            node_get_front_matrix(*(int *)(other + 0x2c), &other_mtx);
             pt_self.x += ((float *)self_matrix)[12];
             pt_self.y += ((float *)self_matrix)[13];
             pt_other.x += other_mtx[12];

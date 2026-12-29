@@ -45,7 +45,7 @@ void _func_00024910(char *o)
   int func_00115100(int, void *);
   float func_0012E910(Vec2_24910 *);
   void func_0007E470(char *);
-  void func_001100A0(int, Matrix_24910 **);
+  void node_get_front_matrix(int, Matrix_24910 **);
   void func_0012F7A0(Vec3_24910 *, Matrix_24910 *);
   int func_00047960(char *, void *, int, int, int, int);
   bool func_000471B0(int, Vec3_24910 *, int);
@@ -126,7 +126,7 @@ void _func_00024910(char *o)
   }
   if (*(int *)(o + 0x60) == 0)
     func_0007E470(o);
-  func_001100A0(*(int *)(D_00307DF8 + 0x2c), &playerMat);
+  node_get_front_matrix(*(int *)(D_00307DF8 + 0x2c), &playerMat);
   playerPos.x = *(float *)(D_00307DF8 + 0xe8);
   playerPos.y = *(float *)(D_00307DF8 + 0xec);
   playerPos.z = *(float *)(D_00307DF8 + 0xf0);
@@ -198,7 +198,7 @@ void _func_00024910(char *o)
       s->state = 5;
     } else if (r == 3) {
       Matrix_24910 *mat;
-      func_001100A0(*(int *)(o + 0x2c), &mat);
+      node_get_front_matrix(*(int *)(o + 0x2c), &mat);
       if (func_00045E00(s->mover, s->chase, &s->pos, mat->m[2], *s->speed, 0, s->step, 0)) {
         s->state = 16;
       } else {
@@ -207,7 +207,7 @@ void _func_00024910(char *o)
       }
     } else {
       Matrix_24910 *mat;
-      func_001100A0(*(int *)(o + 0x2c), &mat);
+      node_get_front_matrix(*(int *)(o + 0x2c), &mat);
       float best = 3.4028235e+38f;
       unsigned int bestIndex = -1;
       for (unsigned int i = 0; i != s->path->count; i++) {

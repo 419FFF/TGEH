@@ -74,7 +74,7 @@ void func_00020650(int p)
   extern char D_0000FFFF;
   int func_00115100(int, void *);
   void func_000A22B0(int, int, int, int, int, float);
-  void func_001100A0(int, int *);
+  void node_get_front_matrix(int, int *);
   void func_000124E0(int, int, int, float);
   float func_0004EF90(int);
   float func_00012070(float, float);
@@ -132,7 +132,7 @@ void func_00020650(int p)
     int node;
     float angle;
     float diff;
-    func_001100A0(*(int *)(p + 0x2c), &node);
+    node_get_front_matrix(*(int *)(p + 0x2c), &node);
     func_000124E0(p, node, *(int *)s[0xc], 15.0f);
     angle = func_0004EF90(p);
     diff = func_00012070(*(float *)&s[0x57], angle);
@@ -162,9 +162,9 @@ void func_00020650(int p)
     Vec step;
     Vec pos;
     Vec hit;
-    func_001100A0(*(int *)(p + 0x2c), &node);
+    node_get_front_matrix(*(int *)(p + 0x2c), &node);
     func_000124E0(p, node, *(int *)s[0xc], 15.0f);
-    func_001100A0(*(int *)(p + 0x2c), &target);
+    node_get_front_matrix(*(int *)(p + 0x2c), &target);
     func_0012ED20(&step, target + 0x20, frame_time * *(float *)&s[0x58]);
     func_0012E5F0(&pos, (Vec *)&s[0x4f], &step);
     if (!func_00047260(p, *(int *)(s[0x1b] + 8), &pos, &hit) && func_000471B0(s[0x1b], &pos, 0))

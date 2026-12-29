@@ -14,8 +14,8 @@
     __declspec(align(16)) char rot[64];
 
     flags = enemy_sense_player(p1, (int)b->sense, b->senseArgA, b->senseArgB, 0, 0) & ~4;
-    func_001100A0(I32(a, 0x2c), &ma);
-    func_001100A0(I32(g_player, 0x2c), &mp);
+    node_get_front_matrix(I32(a, 0x2c), &ma);
+    node_get_front_matrix(I32(g_player, 0x2c), &mp);
     *(int *)&va.x = I32(a, 0xe8);
     *(int *)&va.y = I32(a, 0xec);
     *(int *)&va.z = I32(a, 0xf0);
@@ -107,7 +107,7 @@
             float ang, lim;
             b->headReset = 0;
             doTail = 0;
-            func_001100A0(I32(g_player, 0x2c), &mp);
+            node_get_front_matrix(I32(g_player, 0x2c), &mp);
             *(int *)&vp.x = I32(g_player, 0xe8);
             *(int *)&vp.y = I32(g_player, 0xec);
             *(int *)&vp.z = I32(g_player, 0xf0);

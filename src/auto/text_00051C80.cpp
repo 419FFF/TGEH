@@ -3,11 +3,11 @@
 #include "ghidra.h"
 
 int enemy_sense_player(...);
-int func_001100A0(...);
+int node_get_front_matrix(...);
 int func_0012F7A0(...);
 extern int g_player;
 int enemy_sense_player(int,int,int,int,int,int);
-void func_001100A0(int,void*);
+void node_get_front_matrix(int,void*);
 
 #define I32(p, o) (*(int *)((char *)(p) + (o)))
 #define F32(p, o) (*(float *)((char *)(p) + (o)))

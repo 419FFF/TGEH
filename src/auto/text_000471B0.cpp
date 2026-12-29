@@ -27,7 +27,7 @@ unsigned char __cdecl _func_000471B0(int a, int *b, char c)
 
 bool _func_00047260(int self, int world, int *pos, int out)
 {
-    extern void func_001100A0(int, int *);
+    extern void node_get_front_matrix(int, int *);
     extern float func_0012E870(float *, float *);
     extern void func_0012E6D0(int, float *, float *);
     extern float func_0012EA60(int);
@@ -51,7 +51,7 @@ bool _func_00047260(int self, int world, int *pos, int out)
         int o = ent[0];
         if (o != 0 && (*(unsigned char *)(*(int *)(o + 0x2c) + 0x20) & 1) == 0 && o != self) {
             if (Ent::active(o) && Ent::data(ent)) {
-                func_001100A0(*(int *)(o + 0x2c), &mat);
+                node_get_front_matrix(*(int *)(o + 0x2c), &mat);
                 b[0] = *(float *)(mat + 0x30);
                 b[1] = *(float *)(mat + 0x34);
                 b[2] = *(float *)(mat + 0x38);

@@ -20,7 +20,7 @@ unsigned func_0011F980(int listener, int listener_mtx, unsigned skip_mask, int *
   extern unsigned D_003291B8;
   extern unsigned D_003268B0;
   extern unsigned D_00329230;
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int func_001151F0(...);
   int MatrixMultiplyInPlace(...);
   int func_0012F730(...);
@@ -48,7 +48,7 @@ unsigned func_0011F980(int listener, int listener_mtx, unsigned skip_mask, int *
       continue;
     if (e->type == 5 || e->type == 6)
       continue;
-    func_001100A0(e, &d4);
+    node_get_front_matrix(e, &d4);
     w = e->range;
     switch (e->type) {
     case 0:

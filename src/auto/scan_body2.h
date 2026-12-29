@@ -282,7 +282,7 @@
         for (j = 0; j != c->count; j++) {
             if (c->entries[j].model) {
                 int node;
-                _func_001100A0(c->entries[j].model, &node);
+                node_get_front_matrix(c->entries[j].model, &node);
                 _func_0011AFD0(c->entries[j].model, M2, ext, node);
             }
         }
@@ -520,7 +520,7 @@
             if (c->entries[j].model) {
                 int node;
 
-                _func_001100A0(c->entries[j].model, &node);
+                node_get_front_matrix(c->entries[j].model, &node);
                 _func_0011AFD0(c->entries[j].model, M2, ext, node);
             }
         }

@@ -11,7 +11,7 @@ void func_0001A000(int p)
   extern int g_player;
   extern char D_001D2AF8, D_001D2910, D_001D2AE0;
   int enemy_sense_player(int, int *, int, int, int, int);
-  void func_001100A0(int, void *);
+  void node_get_front_matrix(int, void *);
   void func_0012F7A0(void *, int);
   void func_00047DA0(int *, int, int, int, int, int *);
   void anim_play(int, int, float, float, float, float);
@@ -53,7 +53,7 @@ void func_0001A000(int p)
   int n;
 
   flags = enemy_sense_player(p, s + 10, 0, 0, 1, 0);
-  func_001100A0(*(int *)(g_player + 0x2c), &xf);
+  node_get_front_matrix(*(int *)(g_player + 0x2c), &xf);
   pos[0] = *(float *)(g_player + 0xe8);
   pos[1] = *(float *)(g_player + 0xec);
   pos[2] = *(float *)(g_player + 0xf0);
@@ -131,7 +131,7 @@ void func_0001A000(int p)
       func_00045D00(s[3], s + 0x29);
       func_00045CC0(s[3], s + 0x51);
       func_00045C20(s[3], 0, 0);
-      func_001100A0(*(int *)(p + 0x2c), &node);
+      node_get_front_matrix(*(int *)(p + 0x2c), &node);
       if (func_00045E00(s[3], s + 0x2d, s + 0x29, node + 0x20, *(int *)s[5], 0, s[0x28], 0))
       {
         v = (float *)s[4];
@@ -176,7 +176,7 @@ void func_0001A000(int p)
     {
       int node;
       float angle, diff;
-      func_001100A0(*(int *)(p + 0x2c), &node);
+      node_get_front_matrix(*(int *)(p + 0x2c), &node);
       func_000124E0(p, node, *(int *)s[9], 15.0f);
       angle = angle_to_player(p);
       diff = func_00012070(((float *)s)[0x2c], angle);

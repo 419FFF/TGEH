@@ -286,7 +286,7 @@ void _func_0007E630(char *p, int pos, int param_3, float r)
 {
     float func_0012E870(...);
     int func_0011BDD0(...);
-    void func_001100A0(...);
+    void node_get_front_matrix(...);
     void func_0011AFD0(...);
     struct Entry { int obj; float radius; int pos[4]; };
     unsigned int i;
@@ -301,7 +301,7 @@ void _func_0007E630(char *p, int pos, int param_3, float r)
                 float t = *(volatile float *)&(*(Entry **)(p + 0x280))[i].radius + r;
                 if (func_0012E870(pos + 0x30, (*(Entry **)(p + 0x280))[i].pos) < t) {
                     int v;
-                    func_001100A0((*(Entry **)(p + 0x280))[i].obj, &v);
+                    node_get_front_matrix((*(Entry **)(p + 0x280))[i].obj, &v);
                     func_0011AFD0((*(Entry **)(p + 0x280))[i].obj, pos, param_3, v);
                 }
             }

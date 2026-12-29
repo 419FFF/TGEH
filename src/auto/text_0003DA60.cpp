@@ -343,7 +343,7 @@ void _func_0003E540(int obj, int *actor)
     int sound_find(...);
     int sound_play(...);
     int node_copy_front_matrix(...);
-    int func_001100A0(...);
+    int node_get_front_matrix(...);
     int func_0012F560(...);
     int mesh_get_bone_matrix(...);
     int func_00115260(...);
@@ -371,7 +371,7 @@ void _func_0003E540(int obj, int *actor)
             handle = func_00115AB0(*(int *)(*(int *)(actor[0x8f] + 0x18) + 0x34), actor[0x75]);
             *(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4) = handle;
             func_0010FBA0(*(int *)(actor[0x6d] + 0x2c), *(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4));
-            func_001100A0(*(int *)(obj + 0x2c), &node);
+            node_get_front_matrix(*(int *)(obj + 0x2c), &node);
             node_set_matrix(*(int *)(actor[0x6d] + 0x2c), node, 0);
             node_commit_matrix(*(int *)(actor[0x6d] + 0x2c));
             actor[0xc4] = 1;
@@ -387,7 +387,7 @@ void _func_0003E540(int obj, int *actor)
             handle = sound_find(g_player, &D_001D3BE4);
             if (handle != 0) sound_play(handle, 1);
             node_copy_front_matrix(*(int *)(actor[0x6d] + 0x2c), pose_a);
-            func_001100A0(*(int *)(obj + 0x2c), &node);
+            node_get_front_matrix(*(int *)(obj + 0x2c), &node);
             func_0012F560(pose_a, node);
             mesh_get_bone_matrix(*(int *)(*(int *)(actor[0x8f] + 0x18) + 0x34), actor[0x76], pose_b);
             func_0012F560(pose_a, pose_b);
@@ -428,7 +428,7 @@ void func_0003E880(int param_1, int *param_2)
   int func_00116160(...);
   int func_00115AB0(...);
   int func_0010FBA0(...);
-  int func_001100A0(...);
+  int node_get_front_matrix(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_00089320(...);
@@ -472,7 +472,7 @@ void func_0003E880(int param_1, int *param_2)
       func_00116160(actor->body->parts[actor->part]);
       actor->body->parts[actor->part] = func_00115AB0(actor->skin->set->textures, actor->texture);
       func_0010FBA0(actor->body->frame, actor->body->parts[actor->part]);
-      func_001100A0(*(int *)(param_1 + 0x2c), &matrix);
+      node_get_front_matrix(*(int *)(param_1 + 0x2c), &matrix);
       node_set_matrix(actor->body->frame, matrix, 0);
       node_commit_matrix(actor->body->frame);
       func_00089320(0, 0);

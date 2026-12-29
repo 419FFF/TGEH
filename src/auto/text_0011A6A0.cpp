@@ -20,7 +20,7 @@ void _func_0011A700(float *p,int q){extern char D_003268C4;extern float D_003268
 void func_0011A7A0(int param_1)
 {
     int func_0012F120(...);
-    int func_001100A0(...);
+    int node_get_front_matrix(...);
     float func_0012EA60(...);
     int func_0012F0B0(...);
     int func_0013BB50(...);
@@ -36,12 +36,12 @@ void func_0011A7A0(int param_1)
     func_0012F120(t);
     obj = *(int *)(param_1 + 0x130);
     if (obj != 0) {
-        func_001100A0(obj, &a);
+        node_get_front_matrix(obj, &a);
     } else {
         for (i = 0; i < *(unsigned short *)(param_1 + 0xfe); i++) {
             obj = ((int *)(param_1 + 0x100))[i];
             if (*(int *)(obj + 0xe4) == 1) {
-                func_001100A0(obj, &a);
+                node_get_front_matrix(obj, &a);
                 break;
             }
         }

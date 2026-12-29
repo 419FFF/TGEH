@@ -53,7 +53,7 @@ void _func_00027E00(void* arg)
     extern char *g_player; extern float frame_time, g_game_time;
     extern float *_D_002ED388; extern int _D_001D37EC; extern Slot _D_002ED358[7];
     extern float *_D_002ED37C[]; extern char *g_scene; extern int _D_00325164; extern int _D_00313B54; extern float _D_002ED3E0[];
-    void _func_001100A0(void*, void*); float _func_0012E870(void*, void*); float _func_0012EE40(void*, void*, void*);
+    void node_get_front_matrix(void*, void*); float _func_0012E870(void*, void*); float _func_0012EE40(void*, void*, void*);
     char *_func_000F9C00(void*, void*); void _func_000FA660(void*, int); void _func_0006E240(int); void _func_000A4260(int);
     void _func_00027CE0(void*); void _func_00099E70(void*, int, int); int _func_001313C0(float); void _func_000A40E0(int); int _func_000A27D0(void);
     void _func_0006E160(int, int); void _func_000A4120(int); void _func_000A4010(int); void _func_0008A230(void*, void*); void _func_0008A270(void*, void*);
@@ -86,8 +86,8 @@ void _func_00027E00(void* arg)
             f = 3.40282347e+38f;
             r = 0.0f;
         } else {
-            _func_001100A0(*(char**)(p + 0x2c), &a);
-            _func_001100A0(*(char**)(g_player + 0x2c), &b);
+            node_get_front_matrix(*(char**)(p + 0x2c), &a);
+            node_get_front_matrix(*(char**)(g_player + 0x2c), &b);
             r = *(float*)(g_player + 0x34);
             f = _func_0012E870(a + 0x30, b + 0x30);
         }
@@ -285,11 +285,11 @@ done8:
         v.x = *(float*)(g_player + 0xe8);
         v.y = *(float*)(g_player + 0xec);
         v.z = *(float*)(g_player + 0xf0);
-        _func_001100A0(*(void**)(g_player + 0x2c), &a);
+        node_get_front_matrix(*(void**)(g_player + 0x2c), &a);
         _func_0012F7A0(&v, a);
         obj = *(char**)(p + 0x2c);
         w.x = *(float*)(obj + 0); w.y = *(float*)(obj + 4); w.z = *(float*)(obj + 8);
-        _func_001100A0(obj, &b2);
+        node_get_front_matrix(obj, &b2);
         _func_0012F7A0(&w, b2);
         d = _func_0012E7B0(&v, &w);
         if (vec3_length(g_player + 0xf4) + *(float*)(*(char**)(p + 0x2c) + 0xd8) < d) {

@@ -21,7 +21,7 @@ void func_00063240(void)
   return;
 }
 
-void _func_00063270(int *out) { extern int g_player; int func_001100A0(...); int result; int zero=0; func_001100A0(*(int *)(g_player+0x2c), &result); if(result) { out[0]=*(int *)(result+0x30); out[1]=*(int *)(result+0x34); out[2]=*(int *)(result+0x38); out[3]=*(int *)(result+0x3c); } else { out[0]=zero; out[1]=zero; out[2]=zero; out[3]=0x3f800000; } }
+void _func_00063270(int *out) { extern int g_player; int node_get_front_matrix(...); int result; int zero=0; node_get_front_matrix(*(int *)(g_player+0x2c), &result); if(result) { out[0]=*(int *)(result+0x30); out[1]=*(int *)(result+0x34); out[2]=*(int *)(result+0x38); out[3]=*(int *)(result+0x3c); } else { out[0]=zero; out[1]=zero; out[2]=zero; out[3]=0x3f800000; } }
 
 void func_000632D0(void)
 {
