@@ -417,7 +417,7 @@ static __declspec(noinline) void func_0013D750(int mesh, char *indices)
 // weights, splits the triangles into bone groups that share a small set of
 // bones (reordering the index buffer group by group), and rewrites the skin's
 // vertices in the packed SkinVertex layout.
-void func_0013D7B0(int param_1, int param_2)
+void mesh_build_bone_groups(int param_1, int param_2)
 {
   struct BoneGroup { int faceCount; unsigned int boneCount; unsigned char bones[48]; };
   struct Mesh

@@ -371,7 +371,7 @@ int mesh_buffers_create(int *arg)
   extern int g_mesh_buffer_count;
   char mesh_format_is_static(unsigned int *);
   void mesh_set_stream_strides(VertexStream *, unsigned int);
-  void func_0013D7B0(MeshBuffers *, MeshData *);
+  void mesh_build_bone_groups(MeshBuffers *, MeshData *);
   void func_00136440(void);
   MeshData *mesh = *(MeshData **)arg;
   if (!mesh->indexCount || !mesh->vertexCount) return 0;
@@ -397,7 +397,7 @@ int mesh_buffers_create(int *arg)
     char *vertices = mem + buffers->indexCount * 2;
     memcpy(mem, mesh->indices, buffers->indexCount * 2);
     mesh = func_00132660(mesh);
-    func_0013D7B0(buffers, mesh);
+    mesh_build_bone_groups(buffers, mesh);
     func_00132210(buffers, vertices);
     func_00132350(buffers, mesh);
     memcpy(buffers->indices, mesh->indices, mesh->indexCount * 2);
