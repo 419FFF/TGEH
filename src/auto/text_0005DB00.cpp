@@ -88,14 +88,14 @@ void func_0005DC60(void)
 void func_0005DD10(void) {
  int vec3_sub(...); extern int g_cameraPosition,g_cameraTargetPosition;
  float vec3_length(...); extern float D_002EEEAC,float_0_0;
- float func_0012EA60(int); void vec3_scale_in_place(void *, float); int vec3_add_to(...); extern int D_002EEECC;
+ float func_0012EA60(int); void vec3_scale_in_place(void *, float); int vec3_add_to(...); extern int g_cameraCorrection;
  float v; char local[16];
  vec3_sub(local,&g_cameraTargetPosition,&g_cameraPosition);
  v=vec3_length(local)-D_002EEEAC;
  func_0012EA60((int)local);
  if (v<float_0_0) vec3_scale_in_place(local,v*0.32f);
  else vec3_scale_in_place(local,v*0.08f);
- vec3_add_to(&D_002EEECC,local);
+ vec3_add_to(&g_cameraCorrection,local);
 }
 
 void func_0005DDA0(void) {

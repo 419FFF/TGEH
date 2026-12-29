@@ -49,7 +49,7 @@ void func_0005F310(char param_1)
   int func_00110420(...);
   int func_00110480(...);
   int vec4_zero(...);
-  extern undefined D_002EEECC;
+  extern undefined g_cameraCorrection;
   extern undefined D_002EEEB0;
   void _func_0005F110(void);
   int func_00060980(...);
@@ -138,7 +138,7 @@ store_n:
       func_00110420(**(int **)(D_00313B60 + 0x2c),D_00313B60);
     }
     func_00110480(**(undefined4 **)(*(int *)(D_002EED64 + 0x2c) + 0x2c),D_00313B60,8);
-    vec4_zero(((undefined *)&D_002EEECC));
+    vec4_zero(((undefined *)&g_cameraCorrection));
     savedFlag = D_002EEEB0;
     _func_0005F110();
     D_002EEEB0 = savedFlag;
