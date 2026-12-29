@@ -147,7 +147,7 @@ void func_0004D050(int obj)
   int func_00048720(...);
   extern int D_00307D10;
   int object_get_property(...);
-  extern char D_001D4FFC, D_001D2ACC, D_001D2AC0, D_001D4FF0, D_001D4FD8, D_001D4FC0, D_001D4FA8, D_001D4F90, D_001D2940, D_001D3830;
+  extern char D_001D4FFC, D_001D2ACC, D_001D2AC0, D_001D4FF0, D_001D4FD8, D_001D4FC0, D_001D4FA8, D_001D4F90, D_001D2940, str_attack_item;
   int func_0009CC90(...);
   int node_copy_front_matrix(...);
   int func_0012F7A0(...);
@@ -184,7 +184,7 @@ void func_0004D050(int obj)
     ((float *)state)[0xd] = anchor[1];
     ((float *)state)[0xe] = anchor[2];
   }
-  state[9] = object_get_property(obj, &D_001D3830, 0);
+  state[9] = object_get_property(obj, &str_attack_item, 0);
   node_copy_front_matrix(*(int *)(obj + 0x2c), &place.matrix);
   place.pos.x = pos->x;
   place.pos.z = pos->z;

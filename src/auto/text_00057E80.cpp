@@ -54,7 +54,7 @@ extern "C" void* memset(void*, int, unsigned);
 #pragma intrinsic(memset)
 void _func_00058080(ActorBase *o)
 {
-  extern char D_001D2950, D_001D3830, D_001D5208, D_001D5200, D_001D51F8, D_001D51EC, D_001D29C7, D_001D2940, D_001D51DC, D_001D51D0;
+  extern char D_001D2950, str_attack_item, D_001D5208, D_001D5200, D_001D51F8, D_001D51EC, D_001D29C7, D_001D2940, D_001D51DC, D_001D51D0;
   int func_00116A90(...);
   int object_get_property(...);
   int set_actor_model_path(...);
@@ -66,7 +66,7 @@ void _func_00058080(ActorBase *o)
   o->ext = p;
   memset(p, 0, 0x30);
   p[1] = object_get_property(o, &D_001D2950, 1);
-  p[6] = object_get_property(o, &D_001D3830, 1);
+  p[6] = object_get_property(o, &str_attack_item, 1);
   set_actor_model_path(o);
   p[5] = actor_build_anim_set(o, &D_001D5208);
   p[4] = actor_build_anim_set(o, &D_001D5200);

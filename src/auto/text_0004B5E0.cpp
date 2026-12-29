@@ -63,7 +63,7 @@ void func_0004B640(int actor)
   int set_actor_model_path(int);
   int actor_build_anim_set(int, char *);
   int set_asset_path(char *);
-  extern char str_animation_frames_hit[], D_001D4F5C[], D_001D2ACC[], D_001D2A60[], str_animation_frames_warning[], D_001D3830[], D_001D2950[], D_001D3314[], D_001D2A30[], D_001D2940[], D_001D32F4[], D_001D4F48[], D_001D28FC[];
+  extern char str_animation_frames_hit[], D_001D4F5C[], D_001D2ACC[], D_001D2A60[], str_animation_frames_warning[], str_attack_item[], D_001D2950[], D_001D3314[], D_001D2A30[], D_001D2940[], D_001D32F4[], D_001D4F48[], D_001D28FC[];
   extern char D_001D4F14[], D_001D4F00[], D_001D4EF0[], D_001D4EE4[], D_001D4F3C[], D_001D4F30[], D_001D3530[], D_001D29C7[];
   Data *data;
   Mtx *mtx;
@@ -84,7 +84,7 @@ void func_0004B640(int actor)
   data->anims[2] = func_0009C7A0(actor, D_001D2ACC, 1);
   data->anims[3] = func_0009C7A0(actor, D_001D2A60, 1);
   data->anims[4] = func_0009C7A0(actor, str_animation_frames_warning, 1);
-  data->anims[5] = func_0009C7A0(actor, D_001D3830, 1);
+  data->anims[5] = func_0009C7A0(actor, str_attack_item, 1);
   data->anims[6] = func_0009C7A0(actor, D_001D2950, 1);
   data->anims[7] = func_0009C7A0(actor, D_001D3314, 1);
   data->anims[8] = func_0009C7A0(actor, D_001D2A30, 1);
