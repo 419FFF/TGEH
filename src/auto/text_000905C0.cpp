@@ -175,7 +175,7 @@ void func_00090D00(int obj, int arg)
 {
     struct Slot { int object; int owner; int unk8; int unkC; int active; };
     struct Target { char unk0[0x20]; float alive; char unk24[0x34]; };
-    extern int D_00304158[];
+    extern int g_sleepyZsSlots[];
     extern unsigned char D_003041E4, D_003041E5, D_003041E6, D_003041E7, D_003041E8, D_003041E9, D_003041EA, D_003041EB;
     extern int D_003041E0, D_0030809C;
     int node_get_scene(...);
@@ -186,9 +186,9 @@ void func_00090D00(int obj, int arg)
     Slot *slot;
 
     for (i = 0; i < 5; i++) {
-        if (((Slot *)D_00304158)[i].owner == obj) {
-            if (((Slot *)D_00304158)[i].active != 0) {
-                slot = &((Slot *)D_00304158)[i];
+        if (((Slot *)g_sleepyZsSlots)[i].owner == obj) {
+            if (((Slot *)g_sleepyZsSlots)[i].active != 0) {
+                slot = &((Slot *)g_sleepyZsSlots)[i];
                 if (slot != 0) {
                     for (j = 0; j < *(unsigned int *)(obj + 0x15c); j++) {
                         if ((*(Target **)(obj + 0x160))[j].alive != 0.0f)
@@ -242,7 +242,7 @@ void func_00090F20(void)
 {
   extern int D_001D6FF8, D_001D6FFC, D_001D7000, D_001D7004, D_0030809C, g_sleepyZsSequence, D_003041E0;
   extern char D_001D7008, D_001D6FEC, D_001D6FE0;
-  extern int D_00304158[5][5];
+  extern int g_sleepyZsSlots[5][5];
   int func_0011E840(...); int func_0011DD60(...); int func_0011E830(...); int func_0011DEF0(...); int node_link(...);
   int a[61];
   int i;
@@ -261,19 +261,19 @@ void func_00090F20(void)
   a[59] = 0x58;
   for (i = 0; i < 5; i++) {
     int r = func_0011E840(&D_001D6FEC, a);
-    D_00304158[i][0] = r;
-    D_00304158[i][1] = func_0011DD60(&D_001D6FE0, 8, r, *(int *)(r + 0x14c));
-    func_0011E830(D_00304158[i][0], D_00304158[i][1]);
-    func_0011DEF0(D_00304158[i][1]);
-    node_link(D_0030809C, D_00304158[i][0], 8);
-    D_00304158[i][3] = 0;
-    D_00304158[i][4] = 0;
+    g_sleepyZsSlots[i][0] = r;
+    g_sleepyZsSlots[i][1] = func_0011DD60(&D_001D6FE0, 8, r, *(int *)(r + 0x14c));
+    func_0011E830(g_sleepyZsSlots[i][0], g_sleepyZsSlots[i][1]);
+    func_0011DEF0(g_sleepyZsSlots[i][1]);
+    node_link(D_0030809C, g_sleepyZsSlots[i][0], 8);
+    g_sleepyZsSlots[i][3] = 0;
+    g_sleepyZsSlots[i][4] = 0;
   }
   D_003041E0 = 0;
   g_sleepyZsSequence = 0;
 }
 
-void func_00091050(void) { extern int D_00304158,D_003041BC; int func_001160B0(...),func_00110760(...); int *p=&D_00304158; do {func_001160B0(p[1]);func_00110760(p[0]);p+=5;}while((int)p<(int)&D_003041BC); }
+void func_00091050(void) { extern int g_sleepyZsSlots,D_003041BC; int func_001160B0(...),func_00110760(...); int *p=&g_sleepyZsSlots; do {func_001160B0(p[1]);func_00110760(p[0]);p+=5;}while((int)p<(int)&D_003041BC); }
 
 void func_00091080(void) { extern int D_003041E0; extern unsigned char D_003041E4[]; extern int D_003041BC[]; extern float D_001D4210,D_001D27AC,D_001D2B64,D_001D27D4; float Sin(int); int func_001313C0(float); int i; if(D_003041E0){for(i=0;i<8;i++){float a=(float)D_003041BC[i]*D_001D27AC*D_001D4210;D_003041E4[i]=(unsigned char)((float)func_001313C0(Sin(*(int*)&a)*D_001D2B64)+D_001D27D4);if(++D_003041BC[i]>0x28)D_003041BC[i]=0;}}D_003041E0=0;}
 
@@ -293,7 +293,7 @@ void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
   int matrix_multiply(...);
   int node_unlink(...), node_set_matrix(...), node_commit_matrix(...), node_get_scene(...), node_link(...), func_0011CFC0(...), particle_system_restart(...);
   extern int g_sleepyZsSequence;
-  extern undefined D_00304158;
+  extern undefined g_sleepyZsSlots;
   struct __declspec(align(16)) Mat { float m[4][4]; };
   Mat world;
   Mat parent;
@@ -305,7 +305,7 @@ void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
 
   if (D_00304164 < oldest) {
     oldest = D_00304164;
-    slot = (int *)&D_00304158;
+    slot = (int *)&g_sleepyZsSlots;
   }
   if (D_00304178 < oldest) {
     oldest = D_00304178;
