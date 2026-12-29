@@ -30,7 +30,7 @@ void camera_update(char smooth)
   int func_0012EDC0(...);
   float func_0012EA60(float *);
   int func_0012E750(...);
-  int func_0012E650(...);
+  int vec3_sub_in_place(...);
   int MatrixRotateAboutAxis(...);
   int vec3_rotate(...);
   int func_0012E590(...);
@@ -130,7 +130,7 @@ void camera_update(char smooth)
       func_0012EDC0(a, b);
       func_0012EA60(a);
       func_0012E750(b);
-      func_0012E650(target, &g_cameraPosition);
+      vec3_sub_in_place(target, &g_cameraPosition);
       MatrixRotateAboutAxis(viewMatrix, a, b, 0);
       vec3_rotate(target, viewMatrix);
       func_0012E590(target, &g_cameraPosition);

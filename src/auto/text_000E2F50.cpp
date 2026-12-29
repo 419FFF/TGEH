@@ -275,7 +275,7 @@ void func_000E3690(int param_1, int param_2, float param_3)
   int func_0012F120(...);
   int func_0009C6A0(...);
   int node_copy_front_matrix(...);
-  int func_0012E650(...);
+  int vec3_sub_in_place(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_000120B0(int, float, int, int);
@@ -295,7 +295,7 @@ void func_000E3690(int param_1, int param_2, float param_3)
   in[1] = *(int *)(D_00307DF8 + 0xec);
   in[2] = *(int *)(D_00307DF8 + 0xf0);
   in[1] = 0;
-  func_0012E650(mb + 12, in);
+  vec3_sub_in_place(mb + 12, in);
   ma[12] = mb[12 + 0];
   ma[13] = mb[12 + 1];
   ma[14] = mb[12 + 2];

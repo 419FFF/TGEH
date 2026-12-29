@@ -94,7 +94,7 @@ unsigned int func_0011C8A0(int camera, MeshSrc *mesh, unsigned int planeCount,
     extern float D_00329320[4], D_003292F0[4];
     extern unsigned int D_003280B8;
     void func_0011FED0(int, void *), func_0012F5B0(float *, const void *, const void *);
-    void func_0012F730(float *, const void *, const void *), func_0012E650(float *, float *);
+    void func_0012F730(float *, const void *, const void *), vec3_sub_in_place(float *, float *);
     void func_0012F890(float *, float *), vec3_cross(float *, float *, float *);
     float func_0012E8C0(float *, float *), func_0012E870(float *, float *), func_0012EA60(float *);
     char func_0011C7E0(unsigned int);
@@ -105,7 +105,7 @@ unsigned int func_0011C8A0(int camera, MeshSrc *mesh, unsigned int planeCount,
     func_0011FED0(camera, matrix);
     func_0012F5B0(direction, mesh->pos, matrix);
     func_0012F730(point, mesh->verts, matrix);
-    func_0012E650(point, D_00329320);
+    vec3_sub_in_place(point, D_00329320);
     if (func_0012E8C0(direction, point) >= 0.0f)
         return 0;
 

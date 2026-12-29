@@ -14,7 +14,7 @@ void func_000E5E60(void *a, char *b) { extern int D_001E57F0,D_001E583C; extern 
 // fixed (stationary, large).
 void func_000E5EB0(int unused, void *param)
 {
- int func_0009CBE0(...); void node_copy_front_matrix(...),func_000A2350(...),func_000A22D0(...),func_0012F120(...),func_0009D9E0(...),func_00110330(...),func_0012E650(...),node_set_matrix(...),node_commit_matrix(...);
+ int func_0009CBE0(...); void node_copy_front_matrix(...),func_000A2350(...),func_000A22D0(...),func_0012F120(...),func_0009D9E0(...),func_00110330(...),vec3_sub_in_place(...),node_set_matrix(...),node_commit_matrix(...);
  float func_00131760(void);
  extern char D_001DC1A4; extern float D_001DC1A0,D_001DBF48;
  struct Vec { float x, y, z; };
@@ -48,7 +48,7 @@ void func_000E5EB0(int unused, void *param)
   Vec *q = &scene->items[i].node->dir;
   dir.x = q->x; dir.y = q->y; dir.z = q->z;
   dir.y = 0.0f;
-  func_0012E650(p, &dir);
+  vec3_sub_in_place(p, &dir);
   mtx.x = p->x; mtx.y = p->y; mtx.z = p->z;
   node_set_matrix(scene->items[i].node->frame, &mtx, 0);
   node_commit_matrix(scene->items[i].node->frame);

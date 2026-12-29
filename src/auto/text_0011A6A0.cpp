@@ -62,7 +62,7 @@ void func_0011A7A0(int param_1)
     func_0013BB50(D_00326890, m);
 }
 
-void _func_0011A8B0(int a,int *p,int *q,int d){extern int _func_00136B70(...),_func_0012E650(...);extern float _func_0012E940(...);extern void _func_00133860(...);extern float D_001E7D20;extern float D_003268C0;int x[6];x[0]=p[12];x[1]=p[13];x[2]=p[14];int z=_func_00136B70();x[3]=*(int*)((char*)z+0x30);x[4]=*(int*)((char*)z+0x34);x[5]=*(int*)((char*)z+0x38);_func_0012E650(x,x+3);float y=_func_0012E940(x);D_003268C0=D_001E7D20*y;_func_00133860(*(int*)((char*)q+0x2c),d);D_003268C0=0;}
+void _func_0011A8B0(int a,int *p,int *q,int d){extern int _func_00136B70(...),vec3_sub_in_place(...);extern float _func_0012E940(...);extern void _func_00133860(...);extern float D_001E7D20;extern float D_003268C0;int x[6];x[0]=p[12];x[1]=p[13];x[2]=p[14];int z=_func_00136B70();x[3]=*(int*)((char*)z+0x30);x[4]=*(int*)((char*)z+0x34);x[5]=*(int*)((char*)z+0x38);vec3_sub_in_place(x,x+3);float y=_func_0012E940(x);D_003268C0=D_001E7D20*y;_func_00133860(*(int*)((char*)q+0x2c),d);D_003268C0=0;}
 
 struct Res_11AA30 { char pad[0x2a]; short refs; };
 struct State_11AA30 { unsigned char flags; char pad1[3]; unsigned short first; unsigned short last; char *frames; };

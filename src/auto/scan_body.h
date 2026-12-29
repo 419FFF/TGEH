@@ -15,7 +15,7 @@
     bool _func_00065F50(float *, float *, float *, float *, float *);
     float _func_0012E780(float *, float *);
     void _func_0012F5B0(float *, float *, float *);
-    void _func_0012E650(float *, float *);
+    void vec3_sub_in_place(float *, float *);
     float _func_0012E8C0(float *, float *);
     float fabs_f(float);
     void _func_0012F610(float *, float *);
@@ -34,7 +34,7 @@
     void vec3_cross(Vec6B690 &, float *, Vec6B690 &);
     float _func_0012EA60(Vec6B690 &);
     void _func_0012F5B0(float *, Vec6B690 &, float *);
-    void _func_0012E650(Vec6B690 &, float *);
+    void vec3_sub_in_place(Vec6B690 &, float *);
     void _func_0012F610(Vec6B690 &, float *);
     void _func_0012E590(float *, Vec6B690 &);
     bool _func_00069250(float *, Vec6B690 &, unsigned int, Tri6B690 *);
@@ -349,7 +349,7 @@
         tB.x = E0(out);
         tB.y = (edges[i].b[1] - edges[i].a[1]) * t + edges[i].a[1];
         tB.z = E1(out);
-        _func_0012E650(tB, P(tD));
+        vec3_sub_in_place(tB, P(tD));
         M2[12] = tB.x;
         M2[13] = tB.y;
         M2[14] = tB.z;

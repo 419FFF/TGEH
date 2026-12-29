@@ -20,7 +20,7 @@ void func_000A9E10(void)
   int func_00110420(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...);
   int func_00110480(...); int func_0005F7D0(...); int func_000F8FA0(...); int func_0002D7B0(...);
   int func_00103210(...); int sound_play(...); int func_0009D280(...); int func_0002DF20(...);
-  int func_0012F120(...); int func_0012FD80(void *, float); int func_0012E650(...); int MatrixMultiplyInPlace(...);
+  int func_0012F120(...); int func_0012FD80(void *, float); int vec3_sub_in_place(...); int MatrixMultiplyInPlace(...);
   int node_set_matrix(...);
   float speed;
   float *bounds;
@@ -115,13 +115,13 @@ void func_000A9E10(void)
   func_0012F120(rot_mtx);
   func_0012FD80(rot_mtx, D_003130AC);
   func_0012F120(cam_mtx);
-  func_0012E650(cam_mtx + 48, D_00313428 + 0xc0);
+  vec3_sub_in_place(cam_mtx + 48, D_00313428 + 0xc0);
   MatrixMultiplyInPlace(cam_mtx, rot_mtx);
   vec3_add_to(cam_mtx + 48, D_00313428 + 0xc0);
   vec3_add_to(cam_mtx + 48, &D_003130D8);
   node_set_matrix(D_00313428, cam_mtx, 0);
   vec3_add_to(cam_mtx + 48, &D_00313430);
-  func_0012E650(cam_mtx + 48, &D_003130D8);
+  vec3_sub_in_place(cam_mtx + 48, &D_003130D8);
   node_set_matrix(D_003130C8, cam_mtx, 0);
 }
 
@@ -170,7 +170,7 @@ void func_000AA470(void)
   int func_001313C0(float);
   int func_0012F120(...);
   int func_0012FD80(void *, float);
-  int func_0012E650(...);
+  int vec3_sub_in_place(...);
   int MatrixMultiplyInPlace(...);
   int vec3_add_to(...);
   int node_set_matrix(...);
@@ -186,7 +186,7 @@ void func_000AA470(void)
     func_0012F120(rot);
     func_0012FD80(rot, (minutes + 30.0f) * 0.104719755f);
     func_0012F120(hand);
-    func_0012E650(&hand[12], D_003130A4 + 0xc0);
+    vec3_sub_in_place(&hand[12], D_003130A4 + 0xc0);
     MatrixMultiplyInPlace(hand, rot);
     vec3_add_to(&hand[12], D_003130A4 + 0xc0);
     vec3_add_to(&hand[12], &D_00313168);
@@ -194,7 +194,7 @@ void func_000AA470(void)
     func_0012F120(rot);
     func_0012FD80(rot, (hours + 6.0f) * 0.5235988f);
     func_0012F120(hand);
-    func_0012E650(&hand[12], D_00313164 + 0xc0);
+    vec3_sub_in_place(&hand[12], D_00313164 + 0xc0);
     MatrixMultiplyInPlace(hand, rot);
     vec3_add_to(&hand[12], D_00313164 + 0xc0);
     vec3_add_to(&hand[12], &D_003130B8);
@@ -229,7 +229,7 @@ void _func_000AA700(void)
     extern int D_00313180[10][4][4];
     int func_0012F120(...);
     int func_0012FE20(void *, float, float, float);
-    int func_0012E650(...);
+    int vec3_sub_in_place(...);
     int MatrixMultiplyInPlace(...);
     int func_0012E590(...);
     int node_set_matrix(...);
@@ -282,7 +282,7 @@ void _func_000AA700(void)
         mtx[3][1] = base[13];
         mtx[3][2] = base[14];
         mtx[3][3] = base[15];
-        func_0012E650(mtx[3], object + 0xc0);
+        vec3_sub_in_place(mtx[3], object + 0xc0);
         MatrixMultiplyInPlace(mtx, rot);
         func_0012E590(mtx[3], object + 0xc0);
         node_set_matrix(object, mtx, 0);

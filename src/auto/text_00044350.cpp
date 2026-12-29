@@ -140,7 +140,7 @@ void func_00044350(FollowEntity *entity)
   int vec3_add_to(FollowVec3 *, FollowVec3 *);
   int vec3_rotate(FollowVec3 *, float *);
   int func_0012ECA0(FollowVec3 *, float);
-  int func_0012E650(FollowVec3 *, FollowVec3 *);
+  int vec3_sub_in_place(FollowVec3 *, FollowVec3 *);
   int func_0012F0F0(float *);
   int func_0012FCF0(float *, float);
   int func_00106410(FollowGrid *, FollowVec3 *, int *);
@@ -330,7 +330,7 @@ void func_00044350(FollowEntity *entity)
         func_0012ECA0(&u.forward, frame_time * *state->speed);
         vec3_add_to(position, &u.forward);
         if (!func_000471B0(state->path, position, 0)) {
-          func_0012E650(position, &u.forward);
+          vec3_sub_in_place(position, &u.forward);
         }
       }
       state->path->unk_600 = 0;

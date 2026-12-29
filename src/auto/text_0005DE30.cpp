@@ -23,7 +23,7 @@ char camera_apply_orbit_input();
 double vec3_length_sq(void*);
 void vec3_add(V3*, V3*, V3*);
 char camera_trace_segment(V3*, V3*, V3*);
-void func_0012E650(V3*, V3*);
+void vec3_sub_in_place(V3*, V3*);
 float vec3_length(V3*);
 void func_0012ECA0(V3*, float);
 
@@ -93,14 +93,14 @@ char func_0005DE30(void)
       if (d < D_002EEE68 && d > float_0_0) {
         func_0012ECA0(&v144, (0.00999999978f + D_002EEE68) - d);
         d8[0] = &tris[n];
-        func_0012E650(&d8[0]->a, &g_cameraPosition);
-        func_0012E650(&d8[0]->b, &g_cameraPosition);
-        func_0012E650(&d8[0]->c, &g_cameraPosition);
+        vec3_sub_in_place(&d8[0]->a, &g_cameraPosition);
+        vec3_sub_in_place(&d8[0]->b, &g_cameraPosition);
+        vec3_sub_in_place(&d8[0]->c, &g_cameraPosition);
         func_0005D780(d8, &v154);
         func_0012E590(&g_cameraPosition, &v154);
         func_0012EA60(&v154);
         func_0012ECA0(&v154, 0.00999999978f + D_002EEE68);
-        func_0012E650(&g_cameraPosition, &v154);
+        vec3_sub_in_place(&g_cameraPosition, &v154);
         changed = 1;
         moved = changed;
       }
@@ -186,12 +186,12 @@ char camera_apply_orbit_input()
         func_0012F120(mat);
         func_0012FE20(mat, 0.0f, stick_x * -0.05f, 0.0f);
         func_0012F5B0(rot, dir, mat);
-        func_0012E650(rot, dir);
+        vec3_sub_in_place(rot, dir);
         func_0012E590(&D_002EEE58, rot);
     }
     if (Cmp::differs(stick_y, 0.0f)) {
         func_0005DBE0(dir);
-        func_0012E650(&D_002EEE58, dir);
+        vec3_sub_in_place(&D_002EEE58, dir);
         D_002EEEE0 = D_002EEEE0 - stick_y * 0.05f;
         if (D_002EEEE0 < 0.0f)
             D_002EEEE0 = 0;
@@ -217,7 +217,7 @@ char camera_try_orbit_move()
     vec3_add(p, &g_cameraPosition, &D_002EEE58);
     if (camera_trace_segment(&g_cameraPosition, p, 0)) {
         if (camera_trace_segment(&D_002EEE94, p, p)) {
-            func_0012E650(p, &D_002EEE94);
+            vec3_sub_in_place(p, &D_002EEE94);
             float l = vec3_length(p);
             func_0012ECA0(p, (l - D_001D2E24) / l);
             vec3_add(p, &D_002EEE94, p);
@@ -300,7 +300,7 @@ void func_0005E650()
         vec3_rotate(&work.probe, work.transform);
         vec3_add_to(&work.probe, &D_002EEE94);
         if (!func_00060B60(&g_cameraPosition, &work.probe, 0)) {
-            func_0012E650(&work.probe, &g_cameraPosition);
+            vec3_sub_in_place(&work.probe, &g_cameraPosition);
             func_0012ECA0(&work.probe, 0.04f);
             vec3_add_to(&D_002EEE58, &work.probe);
         }
@@ -327,14 +327,14 @@ void func_0005E650()
         D_002EEF29 = 0;
     } else {
         vec3_add_to(&D_002EEE58, &D_002EEE94);
-        func_0012E650(&D_002EEE58, &D_002EEEBC);
+        vec3_sub_in_place(&D_002EEE58, &D_002EEEBC);
         func_0012E750(correction);
     }
 
     if ((float)vec3_length_sq(&D_002EEE58) > 0.0f) {
         Vec3Normalize(&work.temp, &D_002EEE58);
         func_0012ECA0(&work.temp, func_0012E8C0(&work.temp, correction));
-        func_0012E650(correction, &work.temp);
+        vec3_sub_in_place(correction, &work.temp);
     }
     vec3_add_to(&g_cameraPosition, correction);
     vec3_add_to(&g_cameraPosition, &D_002EEE58);

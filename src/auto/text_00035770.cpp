@@ -23,7 +23,7 @@ void func_0006D7A0(char *, float *, int *);
 void func_000A2350(char *, float);
 void object_activate(int);
 void vec3_sub(float *, float *, float *);
-void func_0012E650(float *, float *);
+void vec3_sub_in_place(float *, float *);
 void vec3_scale(float *, float *, float);
 void vec3_add(float *, float *, float *);
 int anim_is_playing(char *);
@@ -128,13 +128,13 @@ void func_00035770(char *a, char *p)
         D_002EE9E4 = *(float *)(a + 0xf8);
         D_002EE9E8 = *(float *)(a + 0xfc);
         vec3_sub((float *)(p + 0x364), &M2[12], &M[12]);
-        func_0012E650(D, C);
+        vec3_sub_in_place(D, C);
         if (*(float *)(p + 0x368) > 0.01f) {
             vec3_scale((float *)(p + 0x364), D, -1.0f);
             ((Vec35770 *)(p + 0x370))->set(*(Vec35770 *)&M[12]);
             ((Vec35770 *)(p + 0x37c))->set(*(Vec35770 *)&M[12]);
         } else {
-            func_0012E650((float *)(p + 0x364), D);
+            vec3_sub_in_place((float *)(p + 0x364), D);
             *(float *)(p + 0x370) = M[12];
             *(float *)(p + 0x374) = M[13];
             *(float *)(p + 0x378) = M[14];

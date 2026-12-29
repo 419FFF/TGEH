@@ -21,7 +21,7 @@ void _func_000195A0(int param_1)
     void func_0012FC50(float *, float);
     void func_0012ECA0(float *, float);
     void MatrixMultiplyInPlace(float *, float *);
-    void func_0012E650(float *, float *);
+    void vec3_sub_in_place(float *, float *);
     void func_0012E590(float *, float *);
     void func_0012F890(float *, float *);
     void func_0012F7A0(float *, float *);
@@ -205,7 +205,7 @@ void _func_000195A0(int param_1)
         func_0012FC50(rotation.m[0], -(sway / s->swayAmount));
 
     func_0012F120(bone.m[0]);
-    func_0012E650(bone.m[3], (float *)(s->middle + 0xc0));
+    vec3_sub_in_place(bone.m[3], (float *)(s->middle + 0xc0));
     MatrixMultiplyInPlace(bone.m[0], rotation.m[0]);
     func_0012E590(bone.m[3], (float *)(s->middle + 0xc0));
     func_0010FF70(s->middle, bone.m[0]);
@@ -214,7 +214,7 @@ void _func_000195A0(int param_1)
     func_0012FCF0(rotation.m[0], twist);
 
     func_0012F120(bone.m[0]);
-    func_0012E650(bone.m[3], (float *)(s->top + 0xc0));
+    vec3_sub_in_place(bone.m[3], (float *)(s->top + 0xc0));
     MatrixMultiplyInPlace(bone.m[0], rotation.m[0]);
     func_0012E590(bone.m[3], (float *)(s->top + 0xc0));
     func_0010FF70(s->top, bone.m[0]);

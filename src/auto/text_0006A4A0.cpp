@@ -49,7 +49,7 @@ bool func_0006A4A0(int owner, float *matrix, float *extent, ContactList6A4A0 *li
     float func_0012E940(float *);
     void func_0012ED20(float *, float *, float);
     void func_0012F610(float *, float *);
-    void func_0012E650(float *, float *);
+    void vec3_sub_in_place(float *, float *);
     float fabs_f(float);
     float sqrt_f(float);
     float func_0012E910(float *);
@@ -114,7 +114,7 @@ bool func_0006A4A0(int owner, float *matrix, float *extent, ContactList6A4A0 *li
                     func_0012F7A0(contact + 4, model);
                     func_0012F7A0(contact + 8, model);
                     func_0012F610(contact + 12, matrix);
-                    func_0012E650(matrix + 12, contact + 12);
+                    vec3_sub_in_place(matrix + 12, contact + 12);
                     hit = 1;
                     break;
                 }
@@ -161,7 +161,7 @@ bool func_0006A4A0(int owner, float *matrix, float *extent, ContactList6A4A0 *li
                                 func_0012ED20(limited, response, 10.0f / length);
                             }
                             func_0012F610(response, matrix);
-                            func_0012E650(matrix + 12, response);
+                            vec3_sub_in_place(matrix + 12, response);
                             if (notify) {
                                 ContactEvent6A4A0 event;
                                 event.entry = &list->entries[i];

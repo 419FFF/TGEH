@@ -25,7 +25,7 @@ void func_0003BD10(int actor, int self)
   int func_000A22B0(...);
   int func_0012F7A0(...);
   int func_0012F5B0(...);
-  int func_0012E650(...);
+  int vec3_sub_in_place(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_00103210(...);
@@ -59,7 +59,7 @@ void func_0003BD10(int actor, int self)
   pos.v.y -= 30.0f;
   func_0012F7A0(&pos, &mtx);
   func_0012F5B0(angles, self + 0x104, self + 0x10);
-  func_0012E650(&pos, angles);
+  vec3_sub_in_place(&pos, angles);
   *(int *)(self + 0x40) = pos.w[0];
   *(int *)(self + 0x44) = pos.w[1];
   *(int *)(self + 0x48) = pos.w[2];

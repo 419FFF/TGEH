@@ -85,7 +85,7 @@ void func_000C1E50(void)
     void mesh_get_bone_matrix(int, int, void *);
     void vec3_sub(void *, void *, void *);
     void vec3_rotate(void *, void *);
-    void func_0012E650(void *, void *);
+    void vec3_sub_in_place(void *, void *);
     void func_000B6600(int);
     void func_00107C40(int, int, int);
     float func_000A2310(int);
@@ -317,7 +317,7 @@ void func_000C1E50(void)
             vec3_sub(v, m4 + 12, m3 + 12);
             node_copy_front_matrix(OI(0x2c), m2);
             vec3_rotate(v, m2);
-            func_0012E650(m2 + 12, v);
+            vec3_sub_in_place(m2 + 12, v);
             node_set_matrix(OI(0x2c), m2, 0);
             node_commit_matrix(OI(0x2c));
         }

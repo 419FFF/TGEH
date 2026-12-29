@@ -99,7 +99,7 @@ void anim_play(int *, int, int, int, float, float);
 AnimProp *object_get_property(LadderObj *, void *, int);
 LadderBox *func_0009CC90(LadderObj *, void *);
 void func_0003AC60(LadderObj *);
-void func_0012E650(LadderVec *, LadderVec *);
+void vec3_sub_in_place(LadderVec *, LadderVec *);
 void mesh_get_bone_matrix(int, int, LadderMtx *);
 int func_00115100(int, void *);
 void vec3_sub(LadderVec *, LadderVec *, LadderVec *);
@@ -281,7 +281,7 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
       mesh_get_bone_matrix(a->skeleton, 0, &m2);
       vec3_sub(&diff, &m2.pos, &m1.pos);
       vec3_rotate(&diff, p->mtx);
-      func_0012E650(&p->pos, &diff);
+      vec3_sub_in_place(&p->pos, &diff);
       node_set_matrix(a->node, p->mtx, 1);
       node_commit_matrix(a->node);
       func_00030B20(a, p);
@@ -331,7 +331,7 @@ static void ladder_update_old(int a, char *p)
   void func_0003AC60(int);
   void vec3_rotate(void *, void *);
   void vec3_add_to(void *, void *);
-  void func_0012E650(void *, void *);
+  void vec3_sub_in_place(void *, void *);
   void node_set_matrix(int, void *, int);
   void node_commit_matrix(int);
   void mesh_get_bone_matrix(int, int, float *);
@@ -549,7 +549,7 @@ static void ladder_update_old(int a, char *p)
     mesh_get_bone_matrix(*(int *)(a + 0x98), 0, m2);
     vec3_sub(diff, &m2[12], &m1[12]);
     vec3_rotate(diff, p + 0x10);
-    func_0012E650(p + 0x40, diff);
+    vec3_sub_in_place(p + 0x40, diff);
     node_set_matrix(*(int *)(a + 0x2c), p + 0x10, 1);
     node_commit_matrix(*(int *)(a + 0x2c));
     func_00030B20(a, p);

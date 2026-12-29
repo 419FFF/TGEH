@@ -69,7 +69,7 @@ void func_00016B70(void *param_1)
   int sound_find(void *, const char *);
   void sound_play(int, int);
   void func_0012F5B0(void *, void *, void *);
-  void func_0012E650(void *, void *);
+  void vec3_sub_in_place(void *, void *);
   void func_00102E80(int);
   void func_001100A0(int, void *);
   void Burst_Spawn(float, void *);
@@ -132,7 +132,7 @@ void func_00016B70(void *param_1)
     p->dropSound = 0;
   }
   func_0012F5B0(&moved, &p->actor->pos, &matrix);
-  func_0012E650(&local, &moved);
+  vec3_sub_in_place(&local, &moved);
   *(Vec3_16B70 *)&matrix.m[12] = *(Vec3_16B70 *)&local;
   if (p->dropTime < g_game_time) {
     char *model;

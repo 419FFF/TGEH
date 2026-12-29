@@ -201,7 +201,7 @@
         tB.x = out.x;
         tB.y = (edges[i].b[1] - edges[i].a[1]) * t + edges[i].a[1];
         tB.z = out.y;
-        _func_0012E650(tB, &tD.x);
+        vec3_sub_in_place(tB, &tD.x);
         CP3B(M2 + 12, &tB.x);
         _func_0012E6D0(M2, edges[i].a, edges[i].b);
         g[1] = 0.0f;
@@ -441,7 +441,7 @@
         _func_0012F5B0(&tD.x, mid, a);
         TCALC
         SIDE
-        _func_0012E650(side, &tD.x);
+        vec3_sub_in_place(side, &tD.x);
         POS(M2, side);
         _func_0012E6D0(M2, edges[i].a, edges[i].b);
         g[1] = 0.0f;

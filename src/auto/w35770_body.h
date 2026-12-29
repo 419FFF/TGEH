@@ -78,7 +78,7 @@
         D_002EE9E4 = *(float *)(a + 0xf8);
         D_002EE9E8 = *(float *)(a + 0xfc);
         vec3_sub((float *)(p + 0x364), &M2[12], &M[12]);
-        func_0012E650(D, C);
+        vec3_sub_in_place(D, C);
         if (*(float *)(p + 0x368) > 0.01f) {
             vec3_scale((float *)(p + 0x364), D, -1.0f);
 #if V & 1
@@ -93,7 +93,7 @@
             *(float *)(p + 0x384) = M[14];
 #endif
         } else {
-            func_0012E650((float *)(p + 0x364), D);
+            vec3_sub_in_place((float *)(p + 0x364), D);
             *(float *)(p + 0x370) = M[12];
             *(float *)(p + 0x374) = M[13];
             *(float *)(p + 0x378) = M[14];

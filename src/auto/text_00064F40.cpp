@@ -56,7 +56,7 @@ void _func_00064F40(void)
   float Sin(float);
   int func_00110330(...);
   int func_0012F120(...);
-  int func_0012E650(...);
+  int vec3_sub_in_place(...);
   int func_0012FE20(float *, float, float, float);
   int MatrixMultiplyInPlace(...);
   int vec3_add_to(...);
@@ -130,7 +130,7 @@ void _func_00064F40(void)
   pos[1] = *(float *)(keyframe_node + 0xc4);
   pos[2] = *(float *)(keyframe_node + 0xc8);
   func_0012F120(xf);
-  func_0012E650(&xf[12], pos);
+  vec3_sub_in_place(&xf[12], pos);
   func_0012F120(rot);
   func_0012FE20(rot, 0, 0, blend);
   MatrixMultiplyInPlace(xf, rot);

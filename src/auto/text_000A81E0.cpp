@@ -242,7 +242,7 @@ void func_000A89C0(void)
   extern int D_00313B60, D_00312DB4[];
   extern float D_001D286C;
   int func_001100A0(...); float func_00131610(...); void func_0012F120(...); void func_0012FE20(...);
-  void func_0012E650(...); void MatrixMultiplyInPlace(...); void vec3_add_to(...); void node_set_matrix(...);
+  void vec3_sub_in_place(...); void MatrixMultiplyInPlace(...); void vec3_add_to(...); void node_set_matrix(...);
   struct { char a[0x30]; char b[16]; } s;
   __declspec(align(16)) char c[0x40];
   int p;
@@ -254,7 +254,7 @@ void func_000A89C0(void)
   for (unsigned int i = 0; i < 0x18; i += 4) {
     if (*(int*)((char*)D_00312DB4 + i) != 0) {
       func_0012F120(s.a);
-      func_0012E650(s.b, *(int*)((char*)D_00312DB4 + i));
+      vec3_sub_in_place(s.b, *(int*)((char*)D_00312DB4 + i));
       MatrixMultiplyInPlace(s.a, c);
       vec3_add_to(s.b, *(int*)((char*)D_00312DB4 + i));
       node_set_matrix(*(int*)((char*)D_00312DB4 + i), s.a, 0);

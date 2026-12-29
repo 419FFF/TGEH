@@ -355,7 +355,7 @@ extern void __cdecl func_0012FCF0(void*,int);
 extern void __cdecl func_0012F730(void*,void*,void*);
 extern void __cdecl vec3_add_to(float*,void*);
 extern void __cdecl func_0008D820(int,float,float);
-extern void __cdecl func_0012E650(void*,void*);
+extern void __cdecl vec3_sub_in_place(void*,void*);
 extern float __cdecl sqrt_f(float);
 
 struct ShadowVec { float x, y, z, w; };
@@ -411,7 +411,7 @@ static __declspec(noinline) void func_0008E590(ShadowEntry *entry, ShadowVec *ce
       pos.z = from->z;
       if (entry->radius == 0.0f || sqrt_f((pos.x - center->x) * (pos.x - center->x) + (pos.z - center->z) * (pos.z - center->z)) < entry->radius) {
         func_0008D820(entry->handle, pos.x - world.row[3].x, pos.z - world.row[3].z);
-        func_0012E650(&pos, &side);
+        vec3_sub_in_place(&pos, &side);
         func_0008D820(entry->handle, pos.x - world.row[3].x, pos.z - world.row[3].z);
       }
       func_0012E590(from, &step);

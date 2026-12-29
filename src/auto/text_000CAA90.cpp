@@ -288,7 +288,7 @@ void func_000CB3E0(int a, int b)
     int func_0012F7A0(...);
     int func_0012E6D0(...);
     int func_0012E590(...);
-    int func_0012E650(...);
+    int vec3_sub_in_place(...);
     int node_set_matrix(...);
     int node_commit_matrix(...);
     int tmp = D_00318E4C[a * 48];
@@ -313,7 +313,7 @@ void func_000CB3E0(int a, int b)
     func_0012F7A0(v2, m2);
     func_0012E6D0(diff, v1, v2);
     func_0012E590(m2 + 0x30, diff);
-    func_0012E650(m1 + 0x30, diff);
+    vec3_sub_in_place(m1 + 0x30, diff);
     node_set_matrix(pa, m1, 0);
     node_set_matrix(pb, m2, 0);
     node_commit_matrix(pa);

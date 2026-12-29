@@ -73,7 +73,7 @@ void func_00110330(int, int);
 void func_0012F7A0(Vec3E5 *, float *);
 void func_0012F890(Vec3E5 *, float *);
 void func_0012F120(MtxE5 *);
-void func_0012E650(Vec3E5 *, Vec3E5 *);
+void vec3_sub_in_place(Vec3E5 *, Vec3E5 *);
 void func_0012E6D0(Vec3E5 *, Vec3E5 *, Vec3E5 *);
 float func_0012EA60(Vec3E5 *);
 AnimE5 *func_0009C7A0(ObjE5 *, char *, int);
@@ -143,7 +143,7 @@ void func_000E45C0(int unused, ShowE5 *show)
         offset.y += 140.0f;
         offset.x -= 80.0f;
         offset.z -= 30.0f;
-        func_0012E650(&pos, &offset);
+        vec3_sub_in_place(&pos, &offset);
         copy_vec3(&show->position, &pos);
         func_0012F890(&show->position, frame);
         show->event->state = 5;

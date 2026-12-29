@@ -179,7 +179,7 @@ void func_00068F90(float *body, float *vel, bool *grounded)
   double Vec3Normalize(float *, float *);
   float func_0012E8C0(float *, float *);
   void func_0012ED20(float *, float *, float);
-  void func_0012E650(float *, float *);
+  void vec3_sub_in_place(float *, float *);
   float up[3], slope_dir[3];
   float e1[3], normal[3], axis[3], points[3][4];
   float slope;
@@ -218,7 +218,7 @@ void func_00068F90(float *body, float *vel, bool *grounded)
       if (!ahead) {
         slope = func_0012E8C0(vel, slope_dir);
         func_0012ED20(e1, slope_dir, slope);
-        func_0012E650(vel, e1);
+        vec3_sub_in_place(vel, e1);
       }
     } else {
       float tmp[3];

@@ -77,7 +77,7 @@ extern void __cdecl _func_0012FE20(void *, int, int, int);
 extern void __cdecl _func_0012F250(void *, void *, void *);
 extern void __cdecl vec3_add_to(void *, void *);
 extern void __cdecl node_set_matrix(int, void *, int);
-extern void __cdecl _func_0012E650(void *, void *);
+extern void __cdecl vec3_sub_in_place(void *, void *);
 #pragma optimize("y", on)
 void __cdecl _func_000EE040(void)
 {
@@ -148,7 +148,7 @@ static __declspec(noinline) void func_000EE290(bool animate)
   int func_0009D280(...); int func_00110480(...); int func_0012F120(...); int func_0012FE20(...); int node_set_matrix(...); int node_commit_matrix(...);
   int object_activate(...);
   int func_00110420(...);
-  int func_0012E650(...);
+  int vec3_sub_in_place(...);
   int func_0012F250(...);
   int func_0012E590(...);
   __declspec(align(16)) unsigned char frame[208];
@@ -171,7 +171,7 @@ static __declspec(noinline) void func_000EE290(bool animate)
   offset[1] = 0x437a0000;
   offset[2] = 0;
   func_0012F120(base_mtx);
-  func_0012E650(pos,&offset[0]);
+  vec3_sub_in_place(pos,&offset[0]);
   if ((unsigned)D_003246CC > 0) { D_003246F4=D_003246CC-1; } else { D_003246F4=5; }
   if ((unsigned)D_003246CC < 5) {
     D_003246E8 = D_003246CC + 1;
@@ -328,7 +328,7 @@ void __cdecl _func_000EE890(void)
     v[2] = 0;
     if (r == 6) {
         _func_0012F120(ma);
-        _func_0012E650(&ma[12], v);
+        vec3_sub_in_place(&ma[12], v);
         f = D_003246D4 * 1.57079506f;
         _func_0012F120(mb);
         _func_0012FE20(mb, f, 0, 0);
@@ -340,7 +340,7 @@ void __cdecl _func_000EE890(void)
     }
     if (r == 7) {
         _func_0012F120(ma);
-        _func_0012E650(&ma[12], v);
+        vec3_sub_in_place(&ma[12], v);
         f = D_003246D4 * -1.57079506f;
         _func_0012F120(mb);
         _func_0012FE20(mb, f, 0, 0);
@@ -358,7 +358,7 @@ void __cdecl _func_000EE890(void)
     }
     if (D_003246CC == 6) {
         _func_0012F120(ma);
-        _func_0012E650(&ma[12], v);
+        vec3_sub_in_place(&ma[12], v);
         f = D_003246D4 * 1.57079506f;
         _func_0012F120(mb);
         _func_0012FE20(mb, f, 0, 0);
@@ -369,7 +369,7 @@ void __cdecl _func_000EE890(void)
         return;
     }
     _func_0012F120(ma);
-    _func_0012E650(&ma[12], v);
+    vec3_sub_in_place(&ma[12], v);
     f = D_003246D4 * -1.57079506f;
     _func_0012F120(mb);
     _func_0012FE20(mb, f, 0, 0);
@@ -391,7 +391,7 @@ extern int D_001E5BC4, D_001E5BC0, D_001E5BBC;
 extern int D_00324638;
 extern void __cdecl _func_0012FE20(void *, float, int, int);
 extern void __cdecl _func_0012FE20b(void *, int, int, int);
-extern void __cdecl _func_0012E650(void *, void *);
+extern void __cdecl vec3_sub_in_place(void *, void *);
 extern void __cdecl MatrixMultiplyInPlace(void *, void *);
 void __cdecl _func_000EEC80(void)
 {
@@ -408,14 +408,14 @@ void __cdecl _func_000EEC80(void)
   v[1] = D_001E5BC4;
   v[2] = D_001E5BC0;
   _func_0012F120(s.a);
-  _func_0012E650(s.b, v);
+  vec3_sub_in_place(s.b, v);
   MatrixMultiplyInPlace(s.a, m90);
   vec3_add_to(s.b, v);
   v[1] = D_001E5BBC;
   v[2] = 0;
   _func_0012F120(m50);
   _func_0012FE20(m50, 0x3fc90fd0, 0, 0);
-  _func_0012E650(s.b, v);
+  vec3_sub_in_place(s.b, v);
   _func_0012F250(m90, s.a, m50);
   vec3_add_to(&m90[12], v);
   node_set_matrix(*(int *)(D_00324638 + 0x2c), m90, 0);

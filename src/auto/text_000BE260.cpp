@@ -269,7 +269,7 @@ void __cdecl _func_000BECD0(void)
 extern float D_001D27D4, D_001D97B8, D_001D2BC0, D_001D2E24, float_0_0, D_001D35F8, D_001D97B4;
 extern char D_001D97A4[];
 extern void __cdecl vec3_rotate(void *, void *);
-extern void __cdecl _func_0012E650(void *, void *);
+extern void __cdecl vec3_sub_in_place(void *, void *);
 extern void __cdecl vec3_sub(void *, void *, void *);
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -331,7 +331,7 @@ void __cdecl _func_000BEE40(char slot, float base_yaw)
         aim.pos.y = origin.y;
         aim.pos.z = origin.z;
         vec3_rotate(&beam, &aim);
-        _func_0012E650(&aim.pos, &beam);
+        vec3_sub_in_place(&aim.pos, &beam);
         _ReadWriteBarrier();_ReadWriteBarrier();_ReadWriteBarrier();_ReadWriteBarrier();
         node_copy_front_matrix(((ShotOwner *)g_player)->node, &player_matrix);
         aim.pos.y -= 30.0f;

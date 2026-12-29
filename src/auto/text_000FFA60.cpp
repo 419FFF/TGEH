@@ -22,7 +22,7 @@ int func_001100A0(...);
 int func_0012F4C0(...);
 int func_0011C3E0(...);
 int list_push_front(...);
-int func_0012E650(...);
+int vec3_sub_in_place(...);
 int func_0012FE20(void *, float, float, float);
 int MatrixMultiplyInPlace(...);
 int vec3_add_to(...);
@@ -104,7 +104,7 @@ void func_000FFAE0(void)
         }
         SweepMatrix mtx;
         mtx = glide->base;
-        func_0012E650(&mtx.pos, (char *)frame + 0xc0);
+        vec3_sub_in_place(&mtx.pos, (char *)frame + 0xc0);
         func_0012FE20(&rot, glide->angle.x, glide->angle.y, glide->angle.z);
         MatrixMultiplyInPlace(&mtx, &rot);
         vec3_add_to(&mtx.pos, (char *)frame + 0xc0);
@@ -320,7 +320,7 @@ int __cdecl func_00100540(int arg)
 }
 
 #pragma optimize("y", on)
-void func_001006C0(int p){int node_copy_front_matrix(int,void*);int func_001100A0(int,void*);extern int D_00313B60;int func_0012E650(void*,int);int node_set_matrix(int,void*,int);__m128 dummy = _mm_setzero_ps();int a[16];int* object;node_copy_front_matrix(p,a);func_001100A0(D_00313B60,&object);a[12]=object[12];a[13]=object[13];a[14]=object[14];func_0012E650(a+12,p+0xc0);node_set_matrix(p,a,0);}
+void func_001006C0(int p){int node_copy_front_matrix(int,void*);int func_001100A0(int,void*);extern int D_00313B60;int vec3_sub_in_place(void*,int);int node_set_matrix(int,void*,int);__m128 dummy = _mm_setzero_ps();int a[16];int* object;node_copy_front_matrix(p,a);func_001100A0(D_00313B60,&object);a[12]=object[12];a[13]=object[13];a[14]=object[14];vec3_sub_in_place(a+12,p+0xc0);node_set_matrix(p,a,0);}
 #pragma optimize("", on)
 void func_00100730(undefined4 param_1)
 {

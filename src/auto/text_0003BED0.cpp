@@ -37,7 +37,7 @@ void func_0003BED0(int owner, int state)
   int node_set_matrix(...);
   int func_0012F7A0(...);
   int func_0012F5B0(...);
-  int func_0012E650(...);
+  int vec3_sub_in_place(...);
   int func_00102E80(...);
   int func_001100A0(...);
 
@@ -110,7 +110,7 @@ void func_0003BED0(int owner, int state)
     pos.v.y -= D_001D2E24;
     func_0012F7A0(&pos, &mtx);
     func_0012F5B0(angles, state + 0x104, state + 0x10);
-    func_0012E650(&pos, angles);
+    vec3_sub_in_place(&pos, angles);
     int *out = (int *)(state + 0x40);
     out[0] = pos.w[0];
     out[1] = pos.w[1];

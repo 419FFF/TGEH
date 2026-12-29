@@ -56,7 +56,7 @@ void func_0005CFA0(void)
   void node_copy_front_matrix(FadeObj *, FadeMat *);
   void func_001100A0(FadeObj *, FadeMat **);
   void vec3_world_to_local(FadeVec *, FadeVec *, FadeMat *);
-  void func_0012E650(FadeVec *, FadeObj *);
+  void vec3_sub_in_place(FadeVec *, FadeObj *);
   int func_0011BDD0(FadeModel *, int);
   bool func_0011B020(FadeObj *, FadeVec *, FadeVec *, FadeVec *, int, int);
   bool segment_clip_aabb(FadeVec *, FadeVec *, float *, FadeVec *);
@@ -94,8 +94,8 @@ void func_0005CFA0(void)
             if (tree) {
               r = func_0011B020(D_002EEF74[i], &from, &to, &hit, 0, 0);
             } else {
-              func_0012E650(&from, D_002EEF74[i]);
-              func_0012E650(&to, D_002EEF74[i]);
+              vec3_sub_in_place(&from, D_002EEF74[i]);
+              vec3_sub_in_place(&to, D_002EEF74[i]);
               r = segment_clip_aabb(&from, &to, D_002EEF74[i]->box, &hit);
             }
             if (r) {

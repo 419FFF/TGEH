@@ -98,7 +98,7 @@
   int node_copy_front_matrix(...), func_0012F7A0(...), func_001031C0(...), func_00103990(...), func_000F8F40(...);
   int func_00069540(DropVec4 *, float, DropTris *, int);
   int MatrixStore(...), func_0012F120(...);
-  int func_0012F610(...), vec3_sub(...), vec3_cross(...), func_0012E650(...), func_000473B0(...);
+  int func_0012F610(...), vec3_sub(...), vec3_cross(...), vec3_sub_in_place(...), func_000473B0(...);
   int func_00068DA0(...), func_0012F5B0(...), node_set_matrix(...), func_001100A0(...), func_0012F4C0(...);
   void func_0012FCF0(DropMatrix *, float);
   void func_000A22B0(char *, int, float, float, float, float);
@@ -290,7 +290,7 @@
     vec3_cross(&swing.row[0], &swing.row[1], &swing.row[2]);
 #endif
     func_0012EA60(&swing.row[0]);
-    func_0012E650(&swing.row[3], &v);
+    vec3_sub_in_place(&swing.row[3], &v);
     func_0012F7A0(&swing.row[3], q + 0x270);
     func_000473B0(q + 0x2f0);
 #ifdef AXISCODE
@@ -338,7 +338,7 @@
     func_0012F610(&axis, &swing);
     func_00068DA0(&swing, &axis, &a);
     func_0012F5B0(&a, pos, &swing);
-    func_0012E650(&swing.row[3], &a);
+    vec3_sub_in_place(&swing.row[3], &a);
     node_set_matrix(*(int *)(p + 0x2c), &swing, 0);
 #if DMG == 4
     char *damage = p + 0x150;

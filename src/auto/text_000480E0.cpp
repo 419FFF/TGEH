@@ -11,7 +11,7 @@ void func_000480E0(int param_1, float param_2)
   int func_00069540(...);
   char func_00069E60(...);
   int func_0012F610(...);
-  int func_0012E650(...);
+  int vec3_sub_in_place(...);
   int node_set_matrix(...);
   struct Vec { float x, y, z; };
   struct Vec4 { float x, y, z, w; };
@@ -42,7 +42,7 @@ void func_000480E0(int param_1, float param_2)
     base.z = *(float *)(param_1 + 0xf0);
     base.y = 0.0f;
     func_0012F610(&p, mtx);
-    func_0012E650(&p, &base);
+    vec3_sub_in_place(&p, &base);
     mtx[13] = p.y + param_2;
     node_set_matrix(*(int *)(param_1 + 0x2c), mtx, 1);
   }
