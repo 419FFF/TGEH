@@ -2,6 +2,7 @@
 #include "common.h"
 #include <string.h>
 #include "sweep.h"
+#include "step_up.h"
 
 #pragma intrinsic(memset)
 
@@ -56,11 +57,9 @@ void _func_0003AC60(int *param)
   _func_0013E469(local, &_D_001D4528, param[3]); object_activate(find_object_by_name(local));
 }
 
-void StepUp_Init(int param_1, int param_2)
+// Start the step-up animation or hold its final pose if requested.
+void StepUp_Init(int actor, StepUpState *state)
 {
-  struct Vec3 { int x, y, z; void Set(int a, int b, int c) { x = a; y = b; z = c; } };
-  struct Mtx { float r[12]; Vec3 pos; float w; };
-  struct Mover { char pad0[0x360]; Vec3 vel; char alpha; char pad1[3]; Vec3 start; };
   int MatrixStore(...);
   int *object_get_property(...);
   extern char str_animation_frames_step_up, str_animation_frames_step_up_lower;
@@ -68,39 +67,38 @@ void StepUp_Init(int param_1, int param_2)
   int anim_play(...);
   int vec3_sub(...);
   void deactivate_hand_and_knee_suckers(int);
-  int *anims;
-  Mover *mover = (Mover *)param_2;
-  __declspec(align(16)) struct { Mtx start, end; } m;
-  MatrixStore(param_2 + 0x10, param_2 + 0x410);
-  MatrixStore(param_2 + 0x320, param_2 + 0x410);
-  if (*(char *)(param_2 + 0x1a6) != 0) {
-    *(char *)(param_2 + 0x1a6) = 0;
-    *(char *)(param_2 + 0x37c) = 1;
+  int *frames;
+  __declspec(align(16)) struct { StepUpMatrix start, end; } poses;
+  MatrixStore(&state->transform, &state->targetTransform);
+  MatrixStore(&state->startTransform, &state->targetTransform);
+  if (state->requestLastFrame != 0) {
+    state->requestLastFrame = 0;
+    state->useLastFrame = 1;
   } else {
-    *(char *)(param_2 + 0x37c) = 0;
+    state->useLastFrame = 0;
   }
-  if (*(char *)(param_2 + 0x37c) != 0) {
-    int *p;
-    *(int *)(param_2 + 0x310) = 1;
-    p = object_get_property(param_1, &str_animation_frames_step_up_lower, 0);
-    anim_play(param_1 + 100, 1, p[1], p[1], 0x3f800000, 0x3e4ccccd);
+  if (state->useLastFrame != 0) {
+    int *lastFrames;
+    state->phase = 1;
+    lastFrames = object_get_property(actor, &str_animation_frames_step_up_lower, 0);
+    anim_play(actor + 0x64, 1, lastFrames[1], lastFrames[1], 0x3f800000, 0x3e4ccccd);
   } else {
-    *(int *)(param_2 + 0x310) = 0;
-    anims = object_get_property(param_1, &str_animation_frames_step_up, 0);
-    mesh_get_bone_matrix(*(int *)(param_1 + 0x98), 0, &m.start);
-    mover->start.x = m.start.pos.x;
-    mover->start.y = m.start.pos.y;
-    mover->start.z = m.start.pos.z;
-    anim_play(param_1 + 100, 1, anims[0], anims[0], 0, 0);
-    mesh_get_bone_matrix(*(int *)(param_1 + 0x98), 0, &m.start);
-    anim_play(param_1 + 100, 1, anims[1], anims[1], 0, 0);
-    mesh_get_bone_matrix(*(int *)(param_1 + 0x98), 0, &m.end);
-    vec3_sub(&mover->vel, &m.end.pos, &m.start.pos);
-    anim_play(param_1 + 100, 1, anims[0], anims[1], anims[2], 0);
+    state->phase = 0;
+    frames = object_get_property(actor, &str_animation_frames_step_up, 0);
+    mesh_get_bone_matrix(*(int *)(actor + 0x98), 0, &poses.start);
+    state->startPosition.x = poses.start.pos.x;
+    state->startPosition.y = poses.start.pos.y;
+    state->startPosition.z = poses.start.pos.z;
+    anim_play(actor + 0x64, 1, frames[0], frames[0], 0, 0);
+    mesh_get_bone_matrix(*(int *)(actor + 0x98), 0, &poses.start);
+    anim_play(actor + 0x64, 1, frames[1], frames[1], 0, 0);
+    mesh_get_bone_matrix(*(int *)(actor + 0x98), 0, &poses.end);
+    vec3_sub(&state->displacement, &poses.end.pos, &poses.start.pos);
+    anim_play(actor + 0x64, 1, frames[0], frames[1], frames[2], 0);
   }
-  mover->vel.Set(0, 0, 0);
-  mover->alpha = 0x75;
-  deactivate_hand_and_knee_suckers(param_1);
+  state->displacement.Set(0, 0, 0);
+  state->alpha = 0x75;
+  deactivate_hand_and_knee_suckers(actor);
 }
 
 #pragma optimize("", on)
