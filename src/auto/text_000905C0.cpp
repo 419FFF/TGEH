@@ -240,7 +240,7 @@ void func_00090F10(void) {
 
 void func_00090F20(void)
 {
-  extern int D_001D6FF8, D_001D6FFC, D_001D7000, D_001D7004, D_0030809C, D_003041DC, D_003041E0;
+  extern int D_001D6FF8, D_001D6FFC, D_001D7000, D_001D7004, D_0030809C, g_sleepyZsSequence, D_003041E0;
   extern char D_001D7008, D_001D6FEC, D_001D6FE0;
   extern int D_00304158[5][5];
   int func_0011E840(...); int func_0011DD60(...); int func_0011E830(...); int func_0011DEF0(...); int node_link(...);
@@ -270,7 +270,7 @@ void func_00090F20(void)
     D_00304158[i][4] = 0;
   }
   D_003041E0 = 0;
-  D_003041DC = 0;
+  g_sleepyZsSequence = 0;
 }
 
 void func_00091050(void) { extern int D_00304158,D_003041BC; int func_001160B0(...),func_00110760(...); int *p=&D_00304158; do {func_001160B0(p[1]);func_00110760(p[0]);p+=5;}while((int)p<(int)&D_003041BC); }
@@ -292,7 +292,7 @@ void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
   int node_copy_front_matrix(...);
   int matrix_multiply(...);
   int node_unlink(...), node_set_matrix(...), node_commit_matrix(...), node_get_scene(...), node_link(...), func_0011CFC0(...), particle_system_restart(...);
-  extern int D_003041DC;
+  extern int g_sleepyZsSequence;
   extern undefined D_00304158;
   struct __declspec(align(16)) Mat { float m[4][4]; };
   Mat world;
@@ -344,13 +344,13 @@ void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
   scene = node_get_scene(*(int *)(param_1 + 0x2c));
   node_link(*(int *)(scene + 0xe0), *slot, 8);
   slot[2] = param_1;
-  slot[3] = D_003041DC;
+  slot[3] = g_sleepyZsSequence;
   slot[4] = 0;
   func_0011CFC0(slot[1] + 0x54, 0x40800000);
   particle_system_restart(slot[1]);
-  D_003041DC++;
-  if (D_003041DC > 5)
-    D_003041DC = 0;
+  g_sleepyZsSequence++;
+  if (g_sleepyZsSequence > 5)
+    g_sleepyZsSequence = 0;
 }
 
 void func_000912B0(int param_1) { extern int D_00304168,D_003041CC; int func_0011CFC0(...); int *p=&D_00304168; do { if(p[-2]==param_1){*p=1;func_0011CFC0(p[-3]+0x54,0x3a83126f);}p+=5;}while((int)p<(int)&D_003041CC); }
