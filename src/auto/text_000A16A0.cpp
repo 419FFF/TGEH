@@ -29,7 +29,7 @@ extern "C" int strcmp(const char *, const char *);
 struct FileFound { bool found; };
 extern "C" char *strcpy(char *, const char *);
 
-void func_000A1BB0(int param_1,int param_2) { int anim_set_build(...);extern int _D_003080AC; unsigned char *p=(unsigned char*)param_1; int v; if(p[0x10]&8){ v=3; } else { v=(_D_003080AC!=0)+1; } anim_set_build(p+0x64,param_2,v); }
+void actor_build_anim_set(int param_1,int param_2) { int anim_set_build(...);extern int _D_003080AC; unsigned char *p=(unsigned char*)param_1; int v; if(p[0x10]&8){ v=3; } else { v=(_D_003080AC!=0)+1; } anim_set_build(p+0x64,param_2,v); }
 
 void func_000A1C00(int param_1) { int func_00115E40(...);int func_0011C3E0(...);int heap_free(...);int esi=param_1;int eax=*(int*)(esi+0x18);if(*(int*)(eax+0x20)==esi)*(int*)(eax+0x20)=0;int edi=0;if(*(unsigned short*)(esi+0xc)>0){do{eax=*(int*)(esi+0x10);eax=*(int*)(eax+edi*8);if(eax)func_00115E40(eax);unsigned int ecx=*(unsigned short*)(esi+0xc);++edi;}while((unsigned int)edi<*(unsigned short*)(esi+0xc));}func_0011C3E0(esi);heap_free(esi);}
 

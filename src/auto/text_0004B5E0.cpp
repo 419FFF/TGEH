@@ -61,7 +61,7 @@ void func_0004B640(int actor)
   float func_0012EA60(Vec3 *);
   float angle_from_xz(float, float);
   int set_actor_model_path(int);
-  int func_000A1BB0(int, char *);
+  int actor_build_anim_set(int, char *);
   int func_00131990(char *);
   extern char D_001D381C[], D_001D4F5C[], D_001D2ACC[], D_001D2A60[], D_001D383C[], D_001D3830[], D_001D2950[], D_001D3314[], D_001D2A30[], D_001D2940[], D_001D32F4[], D_001D4F48[], D_001D28FC[];
   extern char D_001D4F14[], D_001D4F00[], D_001D4EF0[], D_001D4EE4[], D_001D4F3C[], D_001D4F30[], D_001D3530[], D_001D29C7[];
@@ -121,13 +121,13 @@ void func_0004B640(int actor)
   colors->Init(0.0f, 1.0f, 0.5f);
   data->state = 5;
   set_actor_model_path(actor);
-  data->sounds[0] = func_000A1BB0(actor, D_001D4F14);
-  data->sounds[1] = func_000A1BB0(actor, D_001D4F00);
-  data->sounds[2] = func_000A1BB0(actor, D_001D4EF0);
-  data->sounds[3] = func_000A1BB0(actor, D_001D4EE4);
-  data->sounds[4] = func_000A1BB0(actor, D_001D4F3C);
-  data->sounds[5] = func_000A1BB0(actor, D_001D4F30);
-  data->sounds[6] = func_000A1BB0(actor, D_001D3530);
+  data->sounds[0] = actor_build_anim_set(actor, D_001D4F14);
+  data->sounds[1] = actor_build_anim_set(actor, D_001D4F00);
+  data->sounds[2] = actor_build_anim_set(actor, D_001D4EF0);
+  data->sounds[3] = actor_build_anim_set(actor, D_001D4EE4);
+  data->sounds[4] = actor_build_anim_set(actor, D_001D4F3C);
+  data->sounds[5] = actor_build_anim_set(actor, D_001D4F30);
+  data->sounds[6] = actor_build_anim_set(actor, D_001D3530);
   _ReadWriteBarrier();
   func_00131990(D_001D29C7);
 }

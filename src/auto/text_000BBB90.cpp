@@ -158,7 +158,7 @@ void func_000BBB90(void)
   int vec3_sub(void *, void *, void *);
   float sqrt_f(float);
   int func_00131990(...);
-  int func_000A1BB0(int, void *);
+  int actor_build_anim_set(int, void *);
   int object_activate(int);
   int func_0009CBF0(int, void *);
   int func_0013E469(...);
@@ -230,9 +230,9 @@ void func_000BBB90(void)
     {
       func_00131990(&D_001D92B4);
     }
-    SLOT(D_00314510, i) = func_000A1BB0(SLOT(D_0031441C, i), &D_001D92A4);
-    SLOT(D_00314514, i) = func_000A1BB0(SLOT(D_0031441C, i), &D_001D9294);
-    SLOT(D_00314518, i) = func_000A1BB0(SLOT(D_0031441C, i), &D_001D9284);
+    SLOT(D_00314510, i) = actor_build_anim_set(SLOT(D_0031441C, i), &D_001D92A4);
+    SLOT(D_00314514, i) = actor_build_anim_set(SLOT(D_0031441C, i), &D_001D9294);
+    SLOT(D_00314518, i) = actor_build_anim_set(SLOT(D_0031441C, i), &D_001D9284);
     func_00131990(&D_001D29C7);
   }
 

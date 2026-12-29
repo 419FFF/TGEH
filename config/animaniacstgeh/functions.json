@@ -562311,6 +562311,7 @@
   "func_0009D3E0": "object_activate",
   "func_000A16A0": "anim_item_load",
   "func_000A18A0": "anim_set_build",
+  "func_000A1BB0": "actor_build_anim_set",
   "func_000A22B0": "anim_play",
   "func_000A2370": "anim_is_playing",
   "func_000A7270": "menu_frame_update",

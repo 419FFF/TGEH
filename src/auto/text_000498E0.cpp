@@ -215,7 +215,7 @@ void func_00049F90(int *p)
   void node_set_matrix(int, float *, int);
   void node_commit_matrix(int);
   void set_actor_model_path(int *);
-  int func_000A1BB0(int *, char *);
+  int actor_build_anim_set(int *, char *);
   void func_00131990(char *);
   __declspec(align(16)) float m[16];
   int v[3];
@@ -277,14 +277,14 @@ void func_00049F90(int *p)
   cfg[9] = 0x3f000000;
   state[0] = 0;
   set_actor_model_path(p);
-  state[0xf] = func_000A1BB0(p, D_001D4F14);
-  state[0x10] = func_000A1BB0(p, D_001D4F0C);
-  state[0x11] = func_000A1BB0(p, D_001D4F00);
-  state[0x12] = func_000A1BB0(p, D_001D4EF0);
-  state[0x13] = func_000A1BB0(p, D_001D4EE4);
-  state[0x14] = func_000A1BB0(p, D_001D4ED4);
-  state[0x15] = func_000A1BB0(p, D_001D4EC4);
-  state[0x16] = func_000A1BB0(p, D_001D4904);
+  state[0xf] = actor_build_anim_set(p, D_001D4F14);
+  state[0x10] = actor_build_anim_set(p, D_001D4F0C);
+  state[0x11] = actor_build_anim_set(p, D_001D4F00);
+  state[0x12] = actor_build_anim_set(p, D_001D4EF0);
+  state[0x13] = actor_build_anim_set(p, D_001D4EE4);
+  state[0x14] = actor_build_anim_set(p, D_001D4ED4);
+  state[0x15] = actor_build_anim_set(p, D_001D4EC4);
+  state[0x16] = actor_build_anim_set(p, D_001D4904);
   func_00131990(D_001D29C7);
 }
 extern "C" void _ReadWriteBarrier(void);

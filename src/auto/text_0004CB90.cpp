@@ -496,7 +496,7 @@ void func_0004D990(int obj)
   int node_copy_front_matrix(...);
   float angle_from_xz(float, float);
   int set_actor_model_path(...);
-  int func_000A1BB0(...);
+  int actor_build_anim_set(...);
   int func_00131990(...);
   __declspec(align(16)) struct Matrix { float m[4][4]; };
   struct Params { float *kind; float duration; };
@@ -549,8 +549,8 @@ void func_0004D990(int obj)
   node_copy_front_matrix(*(int *)(obj + 0x2c), &matrix);
   ((float *)p)[0xc6] = ((float *)p)[0xc5] = angle_from_xz(matrix.m[2][0], matrix.m[2][2]);
   set_actor_model_path(obj);
-  p[0x98] = func_000A1BB0(obj, &D_001D2C10);
-  p[0x99] = func_000A1BB0(obj, &D_001D5024);
+  p[0x98] = actor_build_anim_set(obj, &D_001D2C10);
+  p[0x99] = actor_build_anim_set(obj, &D_001D5024);
   func_00131990(&D_001D29C7);
   p[0x9a] = -1;
 }

@@ -238,7 +238,7 @@ void func_0001DDF0(int p) { int func_000487A0(...),func_000A1C00(...),heap_free(
 void func_0001DE40(int p)
 {
   int func_00116A90(...); int asset_list_load(...); int object_get_property(...); int state_enter(...);
-  int set_actor_model_path(...); int func_000A1BB0(...); int func_00131990(...); int func_0009C6A0(...);
+  int set_actor_model_path(...); int actor_build_anim_set(...); int func_00131990(...); int func_0009C6A0(...);
   int func_00081B80(...); int sound_find(...);
   extern char D_001D3124, D_001D310C, D_001D28FC, D_001D3104, D_001D29C7, D_001D30FC, D_001D30F4, D_001D30E0, D_001D30D0;
   unsigned int *y;
@@ -260,7 +260,7 @@ void func_0001DE40(int p)
   x[0x97] = (unsigned int)y;
   x[0x98] = *y;
   set_actor_model_path(p);
-  x[0x95] = func_000A1BB0(p, &D_001D3104);
+  x[0x95] = actor_build_anim_set(p, &D_001D3104);
   func_00131990(&D_001D29C7);
   x[0x9a] = func_00081B80(*(int*)(func_0009C6A0(p, &D_001D30FC) + 0x2c));
   x[0x9b] = func_00081B80(*(int*)(func_0009C6A0(p, &D_001D30F4) + 0x2c));

@@ -683,14 +683,14 @@ extern "C" char *strcat(char *, const char *);
 void _func_0003BBE0(int a, undefined4 *p)
 {
   int _func_00131990(...);
-  int _func_000A1BB0(...);
+  int actor_build_anim_set(...);
   extern char D_001D461C[];
   extern char D_001D29C7[];
   int buf[0x20];
   strcpy((char *)buf, "models/");
   strcat((char *)buf, "wakko/");
   _func_00131990((char *)buf);
-  p[0xa6] = _func_000A1BB0(a, D_001D461C);
+  p[0xa6] = actor_build_anim_set(a, D_001D461C);
   _func_00131990(D_001D29C7);
   *p = 0x35;
 }

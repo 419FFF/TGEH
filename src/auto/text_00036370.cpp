@@ -84,7 +84,7 @@ extern S8 D_001D2E34;
 int _func_00131990(...);
 int _func_00131310(...);
 int _func_0013E469(...);
-int _func_000A1BB0(...);
+int actor_build_anim_set(...);
 int object_get_property(...);
 #pragma optimize("y", on)
 /* Per-frame ground movement for a character: probes the floor under the
@@ -240,7 +240,7 @@ void __cdecl _func_00036820(int a, volatile int b)
   _func_00131990(buf);
   n = (_func_00131310() & 3) + 1;
   _func_0013E469(buf, "idle%d", n);
-  p[0xc4] = _func_000A1BB0(a, buf);
+  p[0xc4] = actor_build_anim_set(a, buf);
   _func_0013E469(buf, "AnimationFramesIdle%d", n);
   p[0xc6] = object_get_property(a, buf, 0);
   _func_00131990(&D_001D29C7);
@@ -277,7 +277,7 @@ void __cdecl _func_000369B0(int a, int *p)
   _func_00131990(buf);
   unsigned n = _func_00131310();
   _func_0013E469(buf, "swimidle%d", (n & 3) + 1);
-  q[0] = _func_000A1BB0(a, buf);
+  q[0] = actor_build_anim_set(a, buf);
   _func_0013E469(buf, "AnimationFramesSwimIdle%d", (n & 3) + 1);
   q[2] = object_get_property(a, buf, 0);
   _func_00131990(&D_001D29C7);

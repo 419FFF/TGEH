@@ -419,7 +419,7 @@ found:
 void func_00017840(int p)
 {
     int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
-    int set_actor_model_path(...); int func_000A1BB0(...); int func_00131990(...);
+    int set_actor_model_path(...); int actor_build_anim_set(...); int func_00131990(...);
     extern int D_00307D10;
     extern char D_001D2BEC, D_001D29C8, D_001D29C7;
     int *w = (int *)(p + 0x17c);
@@ -443,8 +443,8 @@ void func_00017840(int p)
     w[9] = 0;
     x[0] = 0;
     set_actor_model_path(p);
-    x[0x96] = func_000A1BB0(p, &D_001D2BEC);
-    x[0x97] = func_000A1BB0(p, &D_001D29C8);
+    x[0x96] = actor_build_anim_set(p, &D_001D2BEC);
+    x[0x97] = actor_build_anim_set(p, &D_001D29C8);
     func_00131990(&D_001D29C7);
     x[0x9a] = 0xffffffff;
 }
@@ -658,7 +658,7 @@ void object_setup_combat_state(int object)
   int object_get_property(...);
   int func_0009CD40(...);
   int set_actor_model_path(...);
-  int func_000A1BB0(...);
+  int actor_build_anim_set(...);
   int func_00131990(...);
   int strnicmp_ci(...);
   int heap_realloc(...);
@@ -704,9 +704,9 @@ void object_setup_combat_state(int object)
   node_copy_front_matrix(*(int *)(object + 0x2c), matrix);
   *(float *)(state + 0x2c) = angle_from_xz(matrix[8], matrix[10]);
   set_actor_model_path(object);
-  *(int *)(state + 8) = func_000A1BB0(object, &D_001D2C2C);
-  *(int *)(state + 0x10) = func_000A1BB0(object, &D_001D2C1C);
-  *(int *)(state + 0xc) = func_000A1BB0(object, &D_001D2C10);
+  *(int *)(state + 8) = actor_build_anim_set(object, &D_001D2C2C);
+  *(int *)(state + 0x10) = actor_build_anim_set(object, &D_001D2C1C);
+  *(int *)(state + 0xc) = actor_build_anim_set(object, &D_001D2C10);
   func_00131990(&D_001D29C7);
   if (D_002EB5B0 == 0) {
     for (unsigned int i = 0; i < D_003104B4; i++) {

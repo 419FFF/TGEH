@@ -26,7 +26,7 @@ void _func_00023CF0(int self)
   int *func_0009C7A0(...);
   int node_commit_matrix(...);
   int set_actor_model_path(...);
-  int func_000A1BB0(...);
+  int actor_build_anim_set(...);
   int func_00131990(...);
   extern int D_00308158;
   extern char D_001D3538[];
@@ -73,7 +73,7 @@ void _func_00023CF0(int self)
   path[0xb] = *func_0009C7A0(self, "SpeedRun", 0);
   path[0xc] = 0;
   set_actor_model_path(self);
-  path[7] = func_000A1BB0(self, "turn180");
+  path[7] = actor_build_anim_set(self, "turn180");
   func_00131990("");
 }
 extern "C" void _ReadWriteBarrier();
@@ -453,7 +453,7 @@ void _func_00024620(int param_1)
   int func_00110300(...);
   int func_00110330(...);
   int set_actor_model_path(...);
-  int func_000A1BB0(...);
+  int actor_build_anim_set(...);
   int func_00131990(...);
   int node_copy_front_matrix(...);
   float angle_from_xz(float, float);
@@ -497,7 +497,7 @@ void _func_00024620(int param_1)
   state->path = obj->path;
   func_00110330(func_00110300(obj->node, &D_001D3578, 0x18), 0);
   set_actor_model_path(obj);
-  state->unk25c = func_000A1BB0(obj, &D_001D3570);
+  state->unk25c = actor_build_anim_set(obj, &D_001D3570);
   func_00131990(&D_001D29C7);
   value = (float *) func_0009C7A0(obj, &D_001D3344, 0);
   if (value)

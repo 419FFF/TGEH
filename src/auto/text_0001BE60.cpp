@@ -39,7 +39,7 @@ static __declspec(noinline) void func_00024580(char *object)
 void func_0001BE60(int p)
 {
   int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
-  int set_actor_model_path(...); int func_000A1BB0(...); int func_00131990(...); int func_0009C6A0(...);
+  int set_actor_model_path(...); int actor_build_anim_set(...); int func_00131990(...); int func_0009C6A0(...);
   int func_0011DF00(...);
   extern int D_00307D10;
   extern char D_001D2EF8, D_001D2EEC, D_001D2EDC, D_001D2ED0, D_001D29C7, D_001D2EC4;
@@ -62,10 +62,10 @@ void func_0001BE60(int p)
   state_enter(p, y);
   x[0] = 0;
   set_actor_model_path(p);
-  x[0x9c] = func_000A1BB0(p, &D_001D2EF8);
-  x[0x9d] = func_000A1BB0(p, &D_001D2EEC);
-  x[0x9e] = func_000A1BB0(p, &D_001D2EDC);
-  x[0x9f] = func_000A1BB0(p, &D_001D2ED0);
+  x[0x9c] = actor_build_anim_set(p, &D_001D2EF8);
+  x[0x9d] = actor_build_anim_set(p, &D_001D2EEC);
+  x[0x9e] = actor_build_anim_set(p, &D_001D2EDC);
+  x[0x9f] = actor_build_anim_set(p, &D_001D2ED0);
   func_00131990(&D_001D29C7);
   x[0x97] = func_0009C6A0(p, &D_001D2EC4);
   x[0x98] = *(unsigned int*)(*(int*)(x[0x97] + 0x2c) + 0x158);

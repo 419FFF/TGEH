@@ -410,7 +410,7 @@ void func_000C1870(void)
   extern undefined D_00314E80;
   int func_00131990(...);
   extern undefined D_001D9A9C;
-  int func_000A1BB0(...);
+  int actor_build_anim_set(...);
   extern undefined4 D_00307D00;
   extern undefined D_001D9A90;
   extern undefined D_001D29C7;
@@ -449,7 +449,7 @@ void func_000C1870(void)
   node_commit_matrix(*(undefined4 *)(g_player + 0x2c));
   node_commit_matrix(*(undefined4 *)(iVar2 + 0x2c));
   func_00131990(((undefined *)&D_001D9A9C));
-  uVar3 = func_000A1BB0(D_00307D00, ((undefined *)&D_001D9A90));
+  uVar3 = actor_build_anim_set(D_00307D00, ((undefined *)&D_001D9A90));
   puVar1[0xb1] = uVar3;
   func_00131990(((undefined *)&D_001D29C7));
   func_000688D0();

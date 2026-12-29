@@ -58,7 +58,7 @@ void _func_00058080(ActorBase *o)
   int func_00116A90(...);
   int object_get_property(...);
   int set_actor_model_path(...);
-  int func_000A1BB0(...);
+  int actor_build_anim_set(...);
   int func_00131990(...);
   int func_0009CD40(...);
   int *t = o->tail;
@@ -68,10 +68,10 @@ void _func_00058080(ActorBase *o)
   p[1] = object_get_property(o, &D_001D2950, 1);
   p[6] = object_get_property(o, &D_001D3830, 1);
   set_actor_model_path(o);
-  p[5] = func_000A1BB0(o, &D_001D5208);
-  p[4] = func_000A1BB0(o, &D_001D5200);
-  p[2] = func_000A1BB0(o, &D_001D51F8);
-  p[3] = func_000A1BB0(o, &D_001D51EC);
+  p[5] = actor_build_anim_set(o, &D_001D5208);
+  p[4] = actor_build_anim_set(o, &D_001D5200);
+  p[2] = actor_build_anim_set(o, &D_001D51F8);
+  p[3] = actor_build_anim_set(o, &D_001D51EC);
   func_00131990(&D_001D29C7);
   int *q = (int *)func_0009CD40(o, &D_001D2940);
   if (q != 0) {
@@ -210,7 +210,7 @@ void func_000584D0(int p) {
 void func_00058510(int p)
 {
     int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
-    int set_actor_model_path(...); int func_000A1BB0(...); int func_00131990(...);
+    int set_actor_model_path(...); int actor_build_anim_set(...); int func_00131990(...);
     extern int D_00307D10;
     extern char D_001D5210, D_001D29C7;
     int *w = (int *)(p + 0x17c);
@@ -229,7 +229,7 @@ void func_00058510(int p)
     x[1] = 10;
     state_enter(p, x + 1);
     set_actor_model_path(p);
-    x[0x96] = func_000A1BB0(p, &D_001D5210);
+    x[0x96] = actor_build_anim_set(p, &D_001D5210);
     func_00131990(&D_001D29C7);
     x[0] = 0;
     x[0x97] = 0xffffffff;

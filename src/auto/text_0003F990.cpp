@@ -111,7 +111,7 @@ void _func_0003FC90(int variant, char *actor)
   extern short D_001D4300, D_001D42F4;
   extern char D_001D4A80, D_001D4A74, D_001D4A68, D_001D4A5C, D_001D4A50, D_001D4A44, D_001D4A38, D_001D4A2C, D_001D4A20, D_001D4A14, D_001D4A08, D_001D49FC, D_001D49F0, D_001D49E4, D_001D49D8, D_001D49D0, D_001D49C4, D_001D49B8, D_001D49AC, D_001D49A0, D_001D498C, D_001D4980, D_001D4974, D_001D4968, D_001D4958, D_001D494C, D_001D493C, D_001D492C, D_001D491C, D_001D490C, D_001D4904, D_001D48FC, D_001D48F4, D_001D48E4, D_001D48D8, D_001D48C8, D_001D48C0;
   extern char D_001D461C, D_001D48B4, D_001D48A8, D_001D489C, D_001D488C, D_001D4880, D_001D29C7;
-  extern int _func_000A1BB0(int, const char *);
+  extern int actor_build_anim_set(int, const char *);
   extern void _func_00131990(const char *);
   char name[64];
   char path[128];
@@ -129,56 +129,56 @@ void _func_0003FC90(int variant, char *actor)
   strcat(path, name);
   strcat(path, "/");
   _func_00131990(path);
-  *(int *)(actor + 0x238) = _func_000A1BB0(variant, &D_001D4A80);
-  *(int *)(actor + 0x23c) = _func_000A1BB0(variant, &D_001D4A74);
-  *(int *)(actor + 0x240) = _func_000A1BB0(variant, &D_001D4A68);
+  *(int *)(actor + 0x238) = actor_build_anim_set(variant, &D_001D4A80);
+  *(int *)(actor + 0x23c) = actor_build_anim_set(variant, &D_001D4A74);
+  *(int *)(actor + 0x240) = actor_build_anim_set(variant, &D_001D4A68);
   if (variant == D_00307CFC) {
-    *(int *)(actor + 0x244) = _func_000A1BB0(variant, &D_001D4A5C);
-    *(int *)(actor + 0x250) = _func_000A1BB0(variant, &D_001D4A50);
-    *(int *)(actor + 0x254) = _func_000A1BB0(variant, &D_001D4A44);
-    *(int *)(actor + 0x258) = _func_000A1BB0(variant, &D_001D4A38);
-    *(int *)(actor + 0x24c) = _func_000A1BB0(variant, &D_001D4A2C);
-    *(int *)(actor + 0x248) = _func_000A1BB0(variant, &D_001D4A20);
+    *(int *)(actor + 0x244) = actor_build_anim_set(variant, &D_001D4A5C);
+    *(int *)(actor + 0x250) = actor_build_anim_set(variant, &D_001D4A50);
+    *(int *)(actor + 0x254) = actor_build_anim_set(variant, &D_001D4A44);
+    *(int *)(actor + 0x258) = actor_build_anim_set(variant, &D_001D4A38);
+    *(int *)(actor + 0x24c) = actor_build_anim_set(variant, &D_001D4A2C);
+    *(int *)(actor + 0x248) = actor_build_anim_set(variant, &D_001D4A20);
   }
-  *(int *)(actor + 0x25c) = _func_000A1BB0(variant, &D_001D4A14);
-  *(int *)(actor + 0x260) = _func_000A1BB0(variant, &D_001D4A08);
-  *(int *)(actor + 0x264) = _func_000A1BB0(variant, &D_001D49FC);
-  *(int *)(actor + 0x268) = _func_000A1BB0(variant, &D_001D49F0);
-  *(int *)(actor + 0x26c) = _func_000A1BB0(variant, &D_001D49E4);
-  *(int *)(actor + 0x270) = _func_000A1BB0(variant, &D_001D49D8);
-  *(int *)(actor + 0x2b0) = _func_000A1BB0(variant, &D_001D49D0);
-  *(int *)(actor + 0x2b4) = _func_000A1BB0(variant, &D_001D49C4);
-  *(int *)(actor + 0x2b8) = _func_000A1BB0(variant, &D_001D49B8);
-  *(int *)(actor + 0x2bc) = _func_000A1BB0(variant, &D_001D49AC);
-  *(int *)(actor + 0x2c0) = _func_000A1BB0(variant, &D_001D49A0);
-  *(int *)(actor + 0x2c4) = _func_000A1BB0(variant, &D_001D498C);
-  *(int *)(actor + 0x2c8) = _func_000A1BB0(variant, &D_001D4980);
-  *(int *)(actor + 0x2cc) = _func_000A1BB0(variant, &D_001D4974);
-  *(int *)(actor + 0x2d0) = _func_000A1BB0(variant, &D_001D4968);
-  *(int *)(actor + 0x2d4) = _func_000A1BB0(variant, &D_001D4958);
-  *(int *)(actor + 0x2d8) = _func_000A1BB0(variant, &D_001D494C);
-  *(int *)(actor + 0x2dc) = _func_000A1BB0(variant, &D_001D493C);
-  *(int *)(actor + 0x274) = _func_000A1BB0(variant, &D_001D492C);
-  *(int *)(actor + 0x278) = _func_000A1BB0(variant, &D_001D491C);
-  *(int *)(actor + 0x27c) = _func_000A1BB0(variant, &D_001D490C);
-  *(int *)(actor + 0x280) = _func_000A1BB0(variant, &D_001D4904);
-  *(int *)(actor + 0x284) = _func_000A1BB0(variant, &D_001D48FC);
-  *(int *)(actor + 0x288) = _func_000A1BB0(variant, &D_001D48F4);
-  *(int *)(actor + 0x28c) = _func_000A1BB0(variant, &D_001D48E4);
-  *(int *)(actor + 0x290) = _func_000A1BB0(variant, &D_001D48D8);
+  *(int *)(actor + 0x25c) = actor_build_anim_set(variant, &D_001D4A14);
+  *(int *)(actor + 0x260) = actor_build_anim_set(variant, &D_001D4A08);
+  *(int *)(actor + 0x264) = actor_build_anim_set(variant, &D_001D49FC);
+  *(int *)(actor + 0x268) = actor_build_anim_set(variant, &D_001D49F0);
+  *(int *)(actor + 0x26c) = actor_build_anim_set(variant, &D_001D49E4);
+  *(int *)(actor + 0x270) = actor_build_anim_set(variant, &D_001D49D8);
+  *(int *)(actor + 0x2b0) = actor_build_anim_set(variant, &D_001D49D0);
+  *(int *)(actor + 0x2b4) = actor_build_anim_set(variant, &D_001D49C4);
+  *(int *)(actor + 0x2b8) = actor_build_anim_set(variant, &D_001D49B8);
+  *(int *)(actor + 0x2bc) = actor_build_anim_set(variant, &D_001D49AC);
+  *(int *)(actor + 0x2c0) = actor_build_anim_set(variant, &D_001D49A0);
+  *(int *)(actor + 0x2c4) = actor_build_anim_set(variant, &D_001D498C);
+  *(int *)(actor + 0x2c8) = actor_build_anim_set(variant, &D_001D4980);
+  *(int *)(actor + 0x2cc) = actor_build_anim_set(variant, &D_001D4974);
+  *(int *)(actor + 0x2d0) = actor_build_anim_set(variant, &D_001D4968);
+  *(int *)(actor + 0x2d4) = actor_build_anim_set(variant, &D_001D4958);
+  *(int *)(actor + 0x2d8) = actor_build_anim_set(variant, &D_001D494C);
+  *(int *)(actor + 0x2dc) = actor_build_anim_set(variant, &D_001D493C);
+  *(int *)(actor + 0x274) = actor_build_anim_set(variant, &D_001D492C);
+  *(int *)(actor + 0x278) = actor_build_anim_set(variant, &D_001D491C);
+  *(int *)(actor + 0x27c) = actor_build_anim_set(variant, &D_001D490C);
+  *(int *)(actor + 0x280) = actor_build_anim_set(variant, &D_001D4904);
+  *(int *)(actor + 0x284) = actor_build_anim_set(variant, &D_001D48FC);
+  *(int *)(actor + 0x288) = actor_build_anim_set(variant, &D_001D48F4);
+  *(int *)(actor + 0x28c) = actor_build_anim_set(variant, &D_001D48E4);
+  *(int *)(actor + 0x290) = actor_build_anim_set(variant, &D_001D48D8);
   if (variant == D_00307CFC) {
-    *(int *)(actor + 0x294) = _func_000A1BB0(variant, &D_001D48C8);
-    *(int *)(actor + 0x29c) = _func_000A1BB0(variant, &D_001D48C0);
+    *(int *)(actor + 0x294) = actor_build_anim_set(variant, &D_001D48C8);
+    *(int *)(actor + 0x29c) = actor_build_anim_set(variant, &D_001D48C0);
   }
   if (variant == D_00307D00) {
-    *(int *)(actor + 0x298) = _func_000A1BB0(variant, &D_001D461C);
-    *(int *)(actor + 0x2e0) = _func_000A1BB0(variant, &D_001D48B4);
+    *(int *)(actor + 0x298) = actor_build_anim_set(variant, &D_001D461C);
+    *(int *)(actor + 0x2e0) = actor_build_anim_set(variant, &D_001D48B4);
   }
   if (variant == D_003080B0) {
-    *(int *)(actor + 0x2a0) = _func_000A1BB0(variant, &D_001D48A8);
-    *(int *)(actor + 0x2a4) = _func_000A1BB0(variant, &D_001D489C);
-    *(int *)(actor + 0x2a8) = _func_000A1BB0(variant, &D_001D488C);
-    *(int *)(actor + 0x2ac) = _func_000A1BB0(variant, &D_001D4880);
+    *(int *)(actor + 0x2a0) = actor_build_anim_set(variant, &D_001D48A8);
+    *(int *)(actor + 0x2a4) = actor_build_anim_set(variant, &D_001D489C);
+    *(int *)(actor + 0x2a8) = actor_build_anim_set(variant, &D_001D488C);
+    *(int *)(actor + 0x2ac) = actor_build_anim_set(variant, &D_001D4880);
   }
   _func_00131990(&D_001D29C7);
 }
@@ -186,7 +186,7 @@ void _func_0003FC90(int variant, char *actor)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 #pragma optimize("s", on)
-void _func_00040000(int key, char *self) { extern int D_00307D00, D_003080B0; extern char D_001D461C, D_001D48B4, D_001D48A8, D_001D489C, D_001D488C, D_001D4880, D_001D29C7; extern int _func_000A1BB0(int, const char *); extern void _func_00131990(const char *); if (key == D_00307D00) { int a = _func_000A1BB0(key,&D_001D461C); *(int *)(self+0x298) = a; int b = _func_000A1BB0(key,&D_001D48B4); *(int *)(self+0x2e0) = b; } if (key == D_003080B0) { int a = _func_000A1BB0(key,&D_001D48A8); *(int *)(self+0x2a0) = a; int b = _func_000A1BB0(key,&D_001D489C); *(int *)(self+0x2a4) = b; int c = _func_000A1BB0(key,&D_001D488C); *(int *)(self+0x2a8) = c; int d = _func_000A1BB0(key,&D_001D4880); *(int *)(self+0x2ac) = d; } _func_00131990(&D_001D29C7); }
+void _func_00040000(int key, char *self) { extern int D_00307D00, D_003080B0; extern char D_001D461C, D_001D48B4, D_001D48A8, D_001D489C, D_001D488C, D_001D4880, D_001D29C7; extern int actor_build_anim_set(int, const char *); extern void _func_00131990(const char *); if (key == D_00307D00) { int a = actor_build_anim_set(key,&D_001D461C); *(int *)(self+0x298) = a; int b = actor_build_anim_set(key,&D_001D48B4); *(int *)(self+0x2e0) = b; } if (key == D_003080B0) { int a = actor_build_anim_set(key,&D_001D48A8); *(int *)(self+0x2a0) = a; int b = actor_build_anim_set(key,&D_001D489C); *(int *)(self+0x2a4) = b; int c = actor_build_anim_set(key,&D_001D488C); *(int *)(self+0x2a8) = c; int d = actor_build_anim_set(key,&D_001D4880); *(int *)(self+0x2ac) = d; } _func_00131990(&D_001D29C7); }
 #pragma optimize("", on)
 void func_000400A0(char a0) {
     extern char D_002EEAA2;

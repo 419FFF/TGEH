@@ -35,7 +35,7 @@ void func_00077F50(void)
   int anim_play(...);
   int func_000A22F0(...);
   int func_00131990(...);
-  int func_000A1BB0(...);
+  int actor_build_anim_set(...);
   int func_000A1D10(...);
   int func_001033B0(...);
   extern char D_001D64AC[], D_001D64A0[], D_001D6488[], D_001D6468[], D_001D6448[], D_001D6428[], D_001D6408[], D_001D63E8[], D_001D5238[], D_001D63D4[], D_001D63C4[], D_001D63B0[], D_001D63A8[], D_001D639C[];
@@ -160,11 +160,11 @@ void func_00077F50(void)
   anim_play(D_002FA3C8 + 100, 2, 0x27, 0x32, 0x41c00000, 0);
   func_000A22F0(D_002FA3C8 + 100, 1);
   func_00131990(D_001D6318);
-  D_002FA598 = func_000A1BB0(D_002FA3C8, D_001D6304);
+  D_002FA598 = actor_build_anim_set(D_002FA3C8, D_001D6304);
   func_00131990(D_001D29C7);
   D_002FA57C = 0;
   func_00131990(D_001D62F4);
-  D_002FA540 = func_000A1BB0(D_002FA564, D_001D62E8);
+  D_002FA540 = actor_build_anim_set(D_002FA564, D_001D62E8);
   func_00131990(D_001D29C7);
   func_000A1D10(D_002FA540, 2, 0x7e, 0x11c, 0x41f00000, 0x3e4ccccd);
   D_002FA548 = func_001033B0(D_001D62D4);

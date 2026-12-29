@@ -10,7 +10,7 @@ void func_0001E550(int obj)
 {
     int _func_00116A90(int, int, int); void asset_list_load(int, int *); int _func_00048720(int, int, int, int);
     void state_enter(int, int *); int _func_00110300(int, void *, int); int _func_0009C6A0(int, void *);
-    void set_actor_model_path(int); int _func_000A1BB0(int, void *); int _func_00131990(void *);
+    void set_actor_model_path(int); int actor_build_anim_set(int, void *); int _func_00131990(void *);
     float *_func_0009C7A0(int, void *, int);
     extern int D_00307D10;
     extern char D_001D31AC[], D_001D31A0[], D_001D3198[], D_001D3190[], D_001D2878[], D_001D3188[], D_001D3178[];
@@ -75,11 +75,11 @@ void func_0001E550(int obj)
     state[0xa1] = -1;
     state[1] = 0;
     set_actor_model_path(obj);
-    state[0x97] = _func_000A1BB0(obj, D_001D3188);
-    state[0x98] = _func_000A1BB0(obj, D_001D3178);
-    state[0x99] = _func_000A1BB0(obj, D_001D3168);
-    state[0x9a] = _func_000A1BB0(obj, D_001D3160);
-    state[0x9b] = _func_000A1BB0(obj, D_001D3150);
+    state[0x97] = actor_build_anim_set(obj, D_001D3188);
+    state[0x98] = actor_build_anim_set(obj, D_001D3178);
+    state[0x99] = actor_build_anim_set(obj, D_001D3168);
+    state[0x9a] = actor_build_anim_set(obj, D_001D3160);
+    state[0x9b] = actor_build_anim_set(obj, D_001D3150);
     _func_00131990(D_001D29C7);
 }
 #pragma optimize("", on)
