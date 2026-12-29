@@ -16,7 +16,7 @@ struct CameraScratch5E650 {
 };
 __declspec(align(16)) struct M5DE { int f[16]; };
 extern V3 g_cameraMoveDelta, g_cameraTargetPosition, g_cameraPosition;
-extern float g_cameraCorrection, D_002EEEDC, float_0_0, D_001D2E24, float_0_1;
+extern float g_cameraCorrection, g_cameraMoveScale, float_0_0, D_001D2E24, float_0_1;
 void vec4_zero(V3*);
 char camera_check_target_path();
 char camera_apply_orbit_input();
@@ -224,9 +224,9 @@ char camera_try_orbit_move()
             if (!camera_trace_segment(&g_cameraPosition, p, 0))
                 g_cameraPosition = probe.v;
         }
-        D_002EEEDC = D_002EEEDC - float_0_1;
-        if (D_002EEEDC < float_0_0) {
-            D_002EEEDC = 0.0f;
+        g_cameraMoveScale = g_cameraMoveScale - float_0_1;
+        if (g_cameraMoveScale < float_0_0) {
+            g_cameraMoveScale = 0.0f;
             vec4_zero(&g_cameraMoveDelta);
             return 1;
         }

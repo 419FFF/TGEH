@@ -52,7 +52,7 @@ void _func_0005DBE0(float *p) { void _func_0005DA90(float *); void func_0012E6D0
 
 void func_0005DC60(void)
 {
-  extern float D_002EEEDC;
+  extern float g_cameraMoveScale;
   extern float float_1_0;
   extern float D_001D27FC;
   extern float D_001D2BB4;
@@ -66,7 +66,7 @@ void func_0005DC60(void)
   char func_00060B60(int *, void *, int);
   struct { int a, b, c, d; } x;
   float v;
-  if (D_002EEEDC < float_1_0)
+  if (g_cameraMoveScale < float_1_0)
   {
     x.a = g_cameraPosition;
     x.b = D_002EEF0C;
@@ -76,10 +76,10 @@ void func_0005DC60(void)
     vec3_scale_in_place(&x, (D_001D27FC + v) / v);
     if (!func_00060B60(&g_cameraTargetPosition, &x, 0))
     {
-      D_002EEEDC = D_002EEEDC + 0.0199999996f;
-      if (D_002EEEDC > float_1_0)
+      g_cameraMoveScale = g_cameraMoveScale + 0.0199999996f;
+      if (g_cameraMoveScale > float_1_0)
       {
-        D_002EEEDC = 1.0f;
+        g_cameraMoveScale = 1.0f;
       }
     }
   }

@@ -19,7 +19,7 @@ void camera_update(char smooth);
 void func_0005F310(char param_1)
 {
   extern float D_002EEEE0;
-  extern float D_002EEEDC;
+  extern float g_cameraMoveScale;
   extern undefined4 D_002EED18;
   int func_000F8F40(...);
   extern undefined4 D_00313B60;
@@ -93,14 +93,14 @@ void func_0005F310(char param_1)
   struct Work { Vec4 clipped, offset, raised; Matrix view, follow; };
   Work work;
   *(int *)&D_002EEEE0 = 0x40000000;
-  *(int *)&D_002EEEDC = 0x3f800000;
+  *(int *)&g_cameraMoveScale = 0x3f800000;
   D_002EED18 = func_000F8F40(**(undefined4 **)(D_00313B60 + 0x2c));
   node_copy_front_matrix(*(undefined4 *)(D_002EED64 + 0x2c),&work.follow);
   func_0005DB00();
   step = 0;
   do {
     func_000606C0(&g_cameraTargetPosition);
-    fVar6 = D_002EEEDC * D_002EEEE0 * 0.5f * D_002EEE6C;
+    fVar6 = g_cameraMoveScale * D_002EEEE0 * 0.5f * D_002EEE6C;
     work.offset.x = (D_002EEEF8 - D_002EEEE8) * fVar6 + D_002EEEE8;
     work.offset.y = (D_002EEEFC - D_002EEEEC) * fVar6 + D_002EEEEC;
     float &zOffset = work.offset.z;
@@ -172,7 +172,7 @@ store_n:
         func_0012E7B0(&g_cameraPosition, &g_cameraTargetPosition) > D_001D27FC)
       break;
   } while (++step < 5);
-  *(int *)&D_002EEEDC = 0x3f800000;
+  *(int *)&g_cameraMoveScale = 0x3f800000;
   node_commit_matrix(D_00313B60);
   savedCount = D_002EEF78;
   savedList = D_002EEF74;

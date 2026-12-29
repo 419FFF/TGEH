@@ -17,4 +17,4 @@ extern float float_1_0;
 extern float _D_001D2BC0;
 extern float _D_002EEE80;
 
-void _func_0005DA90(float *out) { extern float D_002EEE6C, D_002EEEDC, D_002EEEE0, D_001D27EC; extern float D_002EEEE8[3]; extern float D_002EEEF8[3]; float t = 0.5f * D_002EEEE0 * D_002EEEDC * D_002EEE6C; out[0] = (D_002EEEF8[0] - D_002EEEE8[0]) * t + D_002EEEE8[0]; out[1] = (D_002EEEF8[1] - D_002EEEE8[1]) * t + D_002EEEE8[1]; out[2] = (D_002EEEF8[2] - D_002EEEE8[2]) * t + D_002EEEE8[2]; }
+void _func_0005DA90(float *out) { extern float D_002EEE6C, g_cameraMoveScale, D_002EEEE0, D_001D27EC; extern float D_002EEEE8[3]; extern float D_002EEEF8[3]; float t = 0.5f * D_002EEEE0 * g_cameraMoveScale * D_002EEE6C; out[0] = (D_002EEEF8[0] - D_002EEEE8[0]) * t + D_002EEEE8[0]; out[1] = (D_002EEEF8[1] - D_002EEEE8[1]) * t + D_002EEEE8[1]; out[2] = (D_002EEEF8[2] - D_002EEEE8[2]) * t + D_002EEEE8[2]; }
