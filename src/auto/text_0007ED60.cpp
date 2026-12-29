@@ -8,7 +8,7 @@ struct V3_7ED60 { float x, y, z; };
 
 #pragma optimize("", on)
 
-void func_0007ED60(void)
+void queue_distance_tint(void)
 {
   extern int D_002FB3DC;
   char func_00061610(...);
@@ -69,7 +69,7 @@ void draw_screen_tint(void)
   void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
   unsigned int i;
 
-  func_0007ED60();
+  queue_distance_tint();
   if (g_screen_tint_count != 0) {
     float r = float_0_0;
     float g = float_0_0;
