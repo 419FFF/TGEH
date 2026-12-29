@@ -15,7 +15,7 @@ void func_0007ED60(void)
   extern char D_002F7318, camera_ground_hit;
   extern float D_002F731C, camera_ground_dist, D_001E3F68, D_001E3F6C, D_001E3F70;
   void func_00095650(int, float);
-  extern unsigned int D_002FB3D8;
+  extern unsigned int g_screen_tint_count;
   extern V3_7ED60 g_screen_tints[];
   V3_7ED60 color;
   float value;
@@ -32,22 +32,22 @@ void func_0007ED60(void)
   }
   if (D_002FB3DC == 1) {
     if (value > 50.0f) {
-      if (D_002FB3D8 < 0x10) {
-        g_screen_tints[D_002FB3D8].x = D_001E3F68;
-        g_screen_tints[D_002FB3D8].y = D_001E3F6C;
-        g_screen_tints[D_002FB3D8].z = D_001E3F70;
-        D_002FB3D8++;
+      if (g_screen_tint_count < 0x10) {
+        g_screen_tints[g_screen_tint_count].x = D_001E3F68;
+        g_screen_tints[g_screen_tint_count].y = D_001E3F6C;
+        g_screen_tints[g_screen_tint_count].z = D_001E3F70;
+        g_screen_tint_count++;
       }
     } else {
       float t = 1.0f - value * 0.02f;
       color.x = (1.0f - D_001E3F68) * t + D_001E3F68;
       color.y = (1.0f - D_001E3F6C) * t + D_001E3F6C;
       color.z = (1.0f - D_001E3F70) * t + D_001E3F70;
-      if (D_002FB3D8 < 0x10) {
-        g_screen_tints[D_002FB3D8].x = color.x;
-        g_screen_tints[D_002FB3D8].y = color.y;
-        g_screen_tints[D_002FB3D8].z = color.z;
-        D_002FB3D8++;
+      if (g_screen_tint_count < 0x10) {
+        g_screen_tints[g_screen_tint_count].x = color.x;
+        g_screen_tints[g_screen_tint_count].y = color.y;
+        g_screen_tints[g_screen_tint_count].z = color.z;
+        g_screen_tint_count++;
       }
     }
     func_00095650(1, value);
@@ -60,7 +60,7 @@ void draw_screen_tint(void)
 {
   extern float float_0_0, float_1_0;
   extern V3_7ED60 g_screen_tints[];
-  extern unsigned int D_002FB3D8;
+  extern unsigned int g_screen_tint_count;
   struct RenderState {
     int f00, f04, f08, pad0c[3], f18, pad1c[3], f28, f2c, f30, pad34[4], f44, f48, f4c, pad50;
   };
@@ -70,7 +70,7 @@ void draw_screen_tint(void)
   unsigned int i;
 
   func_0007ED60();
-  if (D_002FB3D8 != 0) {
+  if (g_screen_tint_count != 0) {
     float r = float_0_0;
     float g = float_0_0;
     float b = float_0_0;
@@ -79,14 +79,14 @@ void draw_screen_tint(void)
     float uv0[2];
     float uv1[2];
 
-    for (i = 0; i < D_002FB3D8; i++) {
+    for (i = 0; i < g_screen_tint_count; i++) {
       r += g_screen_tints[i].x;
       g += g_screen_tints[i].y;
       b += g_screen_tints[i].z;
     }
-    r *= float_1_0 / D_002FB3D8;
-    g *= float_1_0 / D_002FB3D8;
-    b *= float_1_0 / D_002FB3D8;
+    r *= float_1_0 / g_screen_tint_count;
+    g *= float_1_0 / g_screen_tint_count;
+    b *= float_1_0 / g_screen_tint_count;
     render_disable_lights();
     state.f00 = 0;
     state.f04 = 0;
@@ -105,5 +105,5 @@ void draw_screen_tint(void)
     color[3] = 1.0f;
     func_0011E4A0(0.0f, 0.0f, 640.0f, 480.0f, uv0, uv1, color, 1.0f);
   }
-  D_002FB3D8 = 0;
+  g_screen_tint_count = 0;
 }

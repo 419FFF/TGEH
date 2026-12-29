@@ -23,6 +23,6 @@ void func_0007ED30(void)
 }
 
 void func_0007ED50(void) {
-    extern int D_002FB3D8;
-    D_002FB3D8 = 0;
+    extern int g_screen_tint_count;
+    g_screen_tint_count = 0;
 }
