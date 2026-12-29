@@ -270,7 +270,7 @@ void func_0004FFB0(int param_1, int param_2)
   char func_000A24B0(...);
   int func_00115100(...);
   extern char D_001D3600;
-  int func_00091110(...);
+  int spawn_sleepy_zs(...);
   float func_00131760(...);
   int anim_play(...);
   int anim_is_playing(...);
@@ -287,7 +287,7 @@ void func_0004FFB0(int param_1, int param_2)
     if (cVar3 != 0) {
       iVar4 = func_00115100(*(int *)(param_1 + 0x98), &D_001D3600);
       if (iVar4 != -1) {
-        func_00091110(param_1, iVar4, 0);
+        spawn_sleepy_zs(param_1, iVar4, 0);
       }
       *(char *)(param_2 + 0x174) = 0;
     }

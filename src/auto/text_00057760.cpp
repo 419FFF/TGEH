@@ -14,7 +14,7 @@ void func_00057760(void *self)
   extern float frame_time, D_001D3F8C, float_0_0, D_001D288C, D_001D280C, D_001D314C, D_001D27EC;
   int *func_0009C7A0(int, void *, int);
   int func_00115100(int, int);
-  void func_00091110(int, int, int);
+  void spawn_sleepy_zs(int, int, int);
   void func_000A1D10(int, int, int, int, float, float);
   int func_00047960(...);
   float func_000A1EE0(int);
@@ -55,7 +55,7 @@ void func_00057760(void *self)
       s[0x25] = func_00115100(*(int *)(p + 0x98), (int)D_001D2CA0);
     s[0] = 1;
     *((char *)s + 0x98) = 0;
-    func_00091110(p, s[0x25], 0);
+    spawn_sleepy_zs(p, s[0x25], 0);
     break;
   case 1:
     if (func_00047960(p, s + 0x1c, 0, 0, 0x30, 0) & 2) {
@@ -68,7 +68,7 @@ void func_00057760(void *self)
     }
     if (*((char *)s + 0x98) && !func_000A1F50(s[5])) {
       *((char *)s + 0x98) = 0;
-      func_00091110(p, s[0x25], 0);
+      spawn_sleepy_zs(p, s[0x25], 0);
       func_000A1D10(s[5], 2, 0, 0xb, 12.0f, 0.0f);
     }
     break;

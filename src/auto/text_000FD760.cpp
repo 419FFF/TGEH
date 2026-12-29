@@ -376,7 +376,7 @@ undefined1 func_000FE1C0(void)
   return 1;
 }
 
-unsigned char func_000FE1E0(void *ignored, int *p) { int func_00115100(int,int); int func_00091110(int,int,int); int v=func_00115100(*(int *)(*p+0x98), **(int **)((char*)p+0xc)); func_00091110(*p,v,0); return 1; }
+unsigned char func_000FE1E0(void *ignored, int *p) { int func_00115100(int,int); int spawn_sleepy_zs(int,int,int); int v=func_00115100(*(int *)(*p+0x98), **(int **)((char*)p+0xc)); spawn_sleepy_zs(*p,v,0); return 1; }
 
 unsigned char _func_000FE210(unsigned int a, unsigned int *p) { int _func_000912B0(unsigned int); _func_000912B0(*p); return 1; }
 

@@ -277,7 +277,7 @@ void func_00091050(void) { extern int D_00304158,D_003041BC; int func_001160B0(.
 
 void func_00091080(void) { extern int D_003041E0; extern unsigned char D_003041E4[]; extern int D_003041BC[]; extern float D_001D4210,D_001D27AC,D_001D2B64,D_001D27D4; float Sin(int); int func_001313C0(float); int i; if(D_003041E0){for(i=0;i<8;i++){float a=(float)D_003041BC[i]*D_001D27AC*D_001D4210;D_003041E4[i]=(unsigned char)((float)func_001313C0(Sin(*(int*)&a)*D_001D2B64)+D_001D27D4);if(++D_003041BC[i]>0x28)D_003041BC[i]=0;}}D_003041E0=0;}
 
-void func_00091110(int param_1, undefined4 param_2, float param_3)
+void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
 {
   extern int D_00304164;
   extern int D_00304178;

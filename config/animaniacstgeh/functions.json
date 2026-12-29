@@ -562277,6 +562277,7 @@
   "func_0008A5B0": "particle_emitter_init",
   "func_0008FC60": "draw_marks",
   "func_000903F0": "emitter_setup",
+  "func_00091110": "spawn_sleepy_zs",
   "func_00091510": "effect_start",
   "func_00091B50": "particle_trail_update",
   "func_000935A0": "sparkle_emitter_init",

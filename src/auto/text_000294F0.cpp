@@ -15,7 +15,7 @@ void func_000294F0(int param_1)
   int func_0007E470(...);
   int *func_0009C7A0(int, void *, int);
   int func_00115100(int, int);
-  void func_00091110(int, int, float);
+  void spawn_sleepy_zs(int, int, float);
   void func_000A1D10(int, int, int, int, float, float);
   int func_00047960(...);
   void func_000912B0(int);
@@ -48,7 +48,7 @@ void func_000294F0(int param_1)
     if (s[0x21] == -1)
       s[0x21] = func_00115100(*(int *)(p + 0x98), (int)D_001D3870);
     s[0] = 1;
-    func_00091110(p, s[0x21], *((char *)s + 0x88) ? 0.0f : 80.0f);
+    spawn_sleepy_zs(p, s[0x21], *((char *)s + 0x88) ? 0.0f : 80.0f);
     break;
   }
   case 1:
@@ -58,7 +58,7 @@ void func_000294F0(int param_1)
       func_000912B0(p);
     }
     if (!func_000A1F50(s[7])) {
-      func_00091110(p, s[0x21], *((char *)s + 0x88) ? 0.0f : 80.0f);
+      spawn_sleepy_zs(p, s[0x21], *((char *)s + 0x88) ? 0.0f : 80.0f);
       func_000A1D10(s[7], 1, 9, 0x1c, 12.0f, 0.0f);
     }
     break;
