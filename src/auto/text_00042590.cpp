@@ -19,7 +19,7 @@ void func_0002DA10(int, int *); void func_00039190(int, int *); void func_000391
 void func_00039380(int, int *); void func_00039550(int, int *); void player_land_in_liquid(int, int *); void func_00039960(int, int *);
 void func_000399F0(int, int *); void func_00039AA0(int, int *); void func_00039C70(int, int *); void func_00039D30(int, int *);
 void func_00039F90(int, int *); void func_0003A470(int, int *); void func_0003A570(int, int *); void func_0003A630(int, int *);
-void Air_Update(int, int *); void func_0003AD10(int, int *); void func_0003AEB0(int, int *); void func_0003B8D0(int, int *);
+void Air_Update(int, int *); void StepUp_Init(int, int *); void func_0003AEB0(int, int *); void func_0003B8D0(int, int *);
 void func_0003B990(int, int *); void func_0003BBE0(int, int *); void func_0003BC70(int, int *); void func_0003BCD0(int, int *);
 void func_0003BD10(int, int *); void func_0003BED0(int, int *); void func_0003C710(int, int *); void func_0003C840(int, int *);
 void func_0003C960(int, int *); void func_0003CA30(int, int *); void func_0003CB30(int, int *); void func_0003CC40(int, int *);
@@ -161,7 +161,7 @@ void _func_00042590(int a)
     case 45: func_0003A570(a, s); break;
     case 46: func_0003A630(a, s); s[0] = 0x2f;
     case 47: Air_Update(a, s); break;
-    case 48: func_0003AD10(a, s); s[0] = 0x31;
+    case 48: StepUp_Init(a, s); s[0] = 0x31;
     case 49: func_0003AEB0(a, s); break;
     case 50: func_0003B8D0(a, s); s[0] = 0x33;
     case 51: func_0003B990(a, s); break;

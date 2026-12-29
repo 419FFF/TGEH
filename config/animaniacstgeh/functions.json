@@ -562227,6 +562227,7 @@
   "func_00034360": "Actor_UpdateAnim",
   "func_000397C0": "player_land_in_liquid",
   "func_0003A710": "Air_Update",
+  "func_0003AD10": "StepUp_Init",
   "func_00042150": "slide_state_update",
   "func_00043710": "update_player_guarded",
   "func_00043AB0": "path_update_follow",

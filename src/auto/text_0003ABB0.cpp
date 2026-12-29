@@ -56,7 +56,7 @@ void _func_0003AC60(int *param)
   _func_0013E469(local, &_D_001D4528, param[3]); object_activate(find_object_by_name(local));
 }
 
-void _func_0003AD10(int param_1, int param_2)
+void StepUp_Init(int param_1, int param_2)
 {
   struct Vec3 { int x, y, z; void Set(int a, int b, int c) { x = a; y = b; z = c; } };
   struct Mtx { float r[12]; Vec3 pos; float w; };
