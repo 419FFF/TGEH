@@ -220,7 +220,7 @@ void func_000A6A40(void)
 
 static __declspec(noinline) void func_000A6AA0(int texture, float x, float y, float w, float h)
 {
-  void func_00133F30(int *);
+  void render_apply_material(int *);
   void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
   void func_000688D0(void);
   float uv0[2], uv1[2], color[4];
@@ -243,7 +243,7 @@ static __declspec(noinline) void func_000A6AA0(int texture, float x, float y, fl
   state[18] = 6;
   state[17] = 0;
   state[19] = 2;
-  func_00133F30(state);
+  render_apply_material(state);
   func_0011E4A0(x, y, x + w, y + h, uv0, uv1, color, 1.0f);
   func_000688D0();
 }

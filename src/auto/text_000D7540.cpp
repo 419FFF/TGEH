@@ -10,7 +10,7 @@ extern int D_0031E508;
 extern unsigned char D_001E53A8[];
 void func_000D7540(int param_1, float *param_2, float *param_3, int param_4, int param_5, char param_6)
 {
-  int func_00133F30(...);
+  int render_apply_material(...);
   int render_disable_lights(...);
   float B[2], A[2];
   float p[2];
@@ -52,7 +52,7 @@ L1:
   t.f48 = 6;
   t.f44 = 0;
   t.f4c = 0;
-  func_00133F30(&t);
+  render_apply_material(&t);
   render_disable_lights();
   func_0011E4A0(p[0], p[1], p[0] + *param_3, p[1] + param_3[1], A, B, 0, 1.0f);
 }

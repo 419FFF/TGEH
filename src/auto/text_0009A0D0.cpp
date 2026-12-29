@@ -19,7 +19,7 @@ void func_0009A1E0(void)
   int render_disable_lights(...);
   int func_0012F120(...);
   int func_001364D0(...);
-  int func_00133F30(...);
+  int render_apply_material(...);
   int func_001378E0(...);
   int flush_vertex(...);
   int draw_quad(...);
@@ -44,7 +44,7 @@ void func_0009A1E0(void)
     render_state[0] = 0; render_state[1] = 0; render_state[2] = 0; render_state[6] = 0;
     render_state[10] = 4; render_state[11] = 5; render_state[12] = 0;
     render_state[18] = 6; render_state[17] = 0; render_state[19] = 2;
-    func_00133F30(render_state);
+    render_apply_material(render_state);
     fill_color[0] = 0.0f; fill_color[1] = 0.0f; fill_color[2] = 0.0f; fill_color[3] = 0.7f;
     func_001378E0(8, 3);
     flush_vertex();

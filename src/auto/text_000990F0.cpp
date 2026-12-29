@@ -188,7 +188,7 @@ void __cdecl _func_000996B0(void)
   void render_disable_lights(void);
   void func_00138440(int);
   void func_001364D0(void *);
-  void func_00133F30(void *);
+  void render_apply_material(void *);
   void func_0013C980(int, void *, int);
   struct R { static __forceinline float range(float lo, float hi) { return (hi - lo) * func_00131760() + lo; } };
   struct L { static __forceinline void mix(float &v, float t) { v = v * 0.9f + t * 0.1f; } };
@@ -316,7 +316,7 @@ void __cdecl _func_000996B0(void)
   render_disable_lights();
   func_00138440(0);
   func_001364D0(D_00307CB0->matrix);
-  func_00133F30(&D_00307CB0->material);
+  render_apply_material(&D_00307CB0->material);
   func_0013C980(D_00307CB0->buffer, D_00307CB0->verts, 0);
 }
 

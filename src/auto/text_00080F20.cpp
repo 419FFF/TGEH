@@ -488,7 +488,7 @@ void func_00081BD0(void)
   extern float D_00329324;
   extern float D_00329328;
   float func_0012EA60(...);
-  int func_00133F30(...);
+  int render_apply_material(...);
   int func_0013C980(...);
   PEMgr *mgr;
   unsigned index;
@@ -545,7 +545,7 @@ void func_00081BD0(void)
         out->s1 = 0.0f;
       }
     }
-    func_00133F30(&mgr->unk[0]);
+    render_apply_material(&mgr->unk[0]);
     func_0013C980(((PEMgr *)D_002FBB00)->h, &((PEMgr *)D_002FBB00)->o[0], 8);
   }
 }

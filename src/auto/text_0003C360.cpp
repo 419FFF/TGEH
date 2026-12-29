@@ -19,7 +19,7 @@ void func_0003C360(void)
     extern float D_002EE8C0;
     extern float g_vertex_x, g_vertex_y, g_vertex_z;
     extern char D_001D2B40[], D_001D2B30[];
-    void func_00133F30(void *);
+    void render_apply_material(void *);
     void func_00138440(int);
     void node_copy_front_matrix(int, void *);
     void func_00136480(int, void *);
@@ -63,7 +63,7 @@ void func_0003C360(void)
         msg.v[18] = 6;
         msg.v[17] = 0;
         msg.v[19] = 0;
-        func_00133F30(&msg);
+        render_apply_material(&msg);
         func_00138440(0);
         D_003292E4 = D_00313B60;
         node_copy_front_matrix(D_00313B60, &matrix);

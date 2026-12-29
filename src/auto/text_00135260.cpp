@@ -260,7 +260,7 @@ extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 void func_001357C0(int a,int b,int *v,int d,int e)
 {
- int func_00133F30(...);
+ int render_apply_material(...);
  unsigned int local[21];
  memset(local,0,sizeof(local));
  local[0]=a; local[1]=b;
@@ -272,7 +272,7 @@ void func_001357C0(int a,int b,int *v,int d,int e)
  local[12]=0;
  local[17]=(e==0);
  local[18]=0; local[19]=0;
- func_00133F30(local);
+ render_apply_material(local);
 }
 // Size in bytes of a texture resource: 0x80 byte header plus the pixels (doubled for mipmaps).
 static inline int TextureAllocSize(int width, int height, int format, bool mipmaps, int &size)

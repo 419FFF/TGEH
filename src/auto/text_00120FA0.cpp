@@ -217,7 +217,7 @@ void func_001215E0(unsigned int first, char *text)
     extern RenderState215E0 D_00329388;
     void func_00137060(int *, int *, int *, int *);
     void func_00137090(int, int, int, int);
-    void func_00133F30(RenderState215E0 *);
+    void render_apply_material(RenderState215E0 *);
     void func_001378E0(int, int);
     void func_00121140(unsigned char *);
     void end_vertex_batch(void);
@@ -251,7 +251,7 @@ void func_001215E0(unsigned int first, char *text)
         state.fields[10] = 0;
         state.fields[11] = 5;
         line_no = 0;
-        func_00133F30(&state);
+        render_apply_material(&state);
         func_001378E0(D_001E7D44, 7);
         D_0032B6EC = start_x + D_0032B704;
         D_0032B6F0 = start_y + D_0032B708;
@@ -274,7 +274,7 @@ void func_001215E0(unsigned int first, char *text)
         }
         end_vertex_batch();
     }
-    func_00133F30(&D_00329388);
+    render_apply_material(&D_00329388);
     func_001378E0(D_001E7D44, 7);
     line_no = 0;
     cur = text;

@@ -65,7 +65,7 @@ void func_0007EEE0(void)
     int f00, f04, f08, pad0c[3], f18, pad1c[3], f28, f2c, f30, pad34[4], f44, f48, f4c, pad50;
   };
   void render_disable_lights(void);
-  void func_00133F30(RenderState *);
+  void render_apply_material(RenderState *);
   void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
   unsigned int i;
 
@@ -98,7 +98,7 @@ void func_0007EEE0(void)
     state.f48 = 6;
     state.f44 = 0;
     state.f4c = 0;
-    func_00133F30(&state);
+    render_apply_material(&state);
     color[0] = r;
     color[1] = g;
     color[2] = b;

@@ -44,7 +44,7 @@ extern "C" void _ReadWriteBarrier(void);
 void func_00065420(void)
 {
   void render_disable_lights(void);
-  void func_00133F30(int *);
+  void render_apply_material(int *);
   void func_000688D0(void);
   void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
   void func_00120750(int, int);
@@ -67,7 +67,7 @@ void func_00065420(void)
       s[19] = 2;
       s[10] = 1;
       s[11] = 0;
-      func_00133F30(s);
+      render_apply_material(s);
       float c[4] = {0.0f, 0.0f, 0.0f, 0.0f};
       func_000688D0();
       func_0011E4A0(0.0f, 0.0f, 640.0f, 480.0f, b, a, c, 1.0f);
@@ -83,7 +83,7 @@ void func_00065420(void)
       s[19] = 2;
       s[10] = 0;
       s[11] = 1;
-      func_00133F30(s);
+      render_apply_material(s);
       float c[4] = {0.0f, 0.0f, 0.0f, 0.0f};
       func_000688D0();
       func_0011E4A0(0.0f, 0.0f, 640.0f, 480.0f, b, a, c, 1.0f);

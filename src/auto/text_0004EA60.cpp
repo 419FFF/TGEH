@@ -29,7 +29,7 @@ void draw_animated_object_lines(void)
   int matrix_multiply(...);
   int func_0012F7A0(...);
   int render_disable_lights(...);
-  int func_00133F30(...);
+  int render_apply_material(...);
   int func_00136AE0(...);
   __declspec(align(16)) int matrixOrRenderState[24];
   AnimatedObjectLine lines[MaxAnimatedObjectLines];
@@ -79,7 +79,7 @@ void draw_animated_object_lines(void)
       matrixOrRenderState[10] = 1;
       matrixOrRenderState[17] = 1;
       matrixOrRenderState[19] = 2;
-      func_00133F30(matrixOrRenderState);
+      render_apply_material(matrixOrRenderState);
       func_00136AE0(LineListPrimitive, lineCount * 2, lines);
     }
   }

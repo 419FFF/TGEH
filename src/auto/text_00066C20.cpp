@@ -27,7 +27,7 @@ extern float float_1_0, D_00329234, D_002F7790, D_002F7788, D_001D4210, D_002F77
 void func_00066C20(void)
 {
   int func_0011BDD0(int, int);
-  void func_00133F30(int *);
+  void render_apply_material(int *);
   void func_001378E0(int, int);
   void draw_quad_uv(float *, float *, float *, float *);
   void end_vertex_batch(void);
@@ -87,7 +87,7 @@ void func_00066C20(void)
   state[18] = 6;
   state[17] = 0;
   state[19] = 2;
-  func_00133F30(state);
+  render_apply_material(state);
   color[0] = 1.0f;
   color[1] = 1.0f;
   color[2] = 1.0f;
@@ -188,7 +188,7 @@ void func_00066C20(void)
   state2[18] = 6;
   state2[17] = 0;
   state2[19] = 2;
-  func_00133F30(state2);
+  render_apply_material(state2);
   func_001378E0(8, 7);
   color[0] = 1.0f;
   color[1] = 1.0f;

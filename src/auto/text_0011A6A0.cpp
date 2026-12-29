@@ -137,7 +137,7 @@ void func_0011AA30(int param_1, undefined4 layer, char second_pass)
   void func_001151F0(int, int, float *);
   void func_0012F730(float *, char *, float *);
   void func_00132D50(int, int);
-  void func_00133F30(void *);
+  void render_apply_material(void *);
   void func_0011A700(float *, int);
   void func_0011A7A0(int);
   void func_00133860(int, int);
@@ -289,7 +289,7 @@ void func_0011AA30(int param_1, undefined4 layer, char second_pass)
         }
       }
 
-      func_00133F30(entry->unk10);
+      render_apply_material(entry->unk10);
       for (j = 0; j < 4; j++)
       {
         Res_11AA30 *res = (Res_11AA30 *) entry->ids[j];

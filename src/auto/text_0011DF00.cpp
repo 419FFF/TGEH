@@ -332,7 +332,7 @@ void func_0011E690(int param_1, char *param_2, char param_3)
 {
   extern int D_0032924C;
   int func_0011FF70(...); int func_00115E70(...); int func_001364D0(...);
-  int func_0011BDD0(...); int func_00133F30(...); int func_0013C0F0(...);
+  int func_0011BDD0(...); int render_apply_material(...); int func_0013C0F0(...);
   void func_0012F120(void *);
   int n;
   int *p;
@@ -366,7 +366,7 @@ void func_0011E690(int param_1, char *param_2, char param_3)
       p++;
       n--;
     } while (n != 0);
-    func_00133F30(param_1 + 0xf4);
+    render_apply_material(param_1 + 0xf4);
     if (*(int *)(param_1 + 0xe4) != 0)
       *(short *)(*(int *)(param_1 + 0xe4) + 0x2a) -= 1;
     if (*(int *)(param_1 + 0xe8) != 0)

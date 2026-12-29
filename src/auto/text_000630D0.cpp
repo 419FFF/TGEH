@@ -8,7 +8,7 @@ void func_000630D0(void)
   extern char D_002EF470, D_002EF4C8;
   extern float D_002EF4D0, D_002EF4D4;
   int func_0011FED0(...);
-  int func_00133F30(...);
+  int render_apply_material(...);
   int render_disable_lights(...);
   int func_0011E4A0(float, float, float, float, float *, float *, int, float);
   __declspec(align(16)) float m[16];
@@ -35,7 +35,7 @@ void func_000630D0(void)
     cfg[18] = 6;
     cfg[17] = 0;
     cfg[19] = 0;
-    func_00133F30(cfg);
+    render_apply_material(cfg);
     render_disable_lights();
     x = pos.x + 32.0f;
     func_0011E4A0(x - 32.0f, pos.y, x + 32.0f, pos.y + 64.0f, uv, uv + 2, 0, 1.0f);

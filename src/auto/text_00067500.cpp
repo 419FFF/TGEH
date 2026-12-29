@@ -25,7 +25,7 @@ void text_scroll_draw(void) {
     void func_00066C20();
     void render_disable_lights();
     int func_0011BDD0(...);
-    void func_00133F30(...);
+    void render_apply_material(...);
     void func_0011E4A0(float, float, float, float, void *, void *, void *, float);
     void func_000688D0();
     void func_00120E00(int);
@@ -58,7 +58,7 @@ void text_scroll_draw(void) {
         draw_state[18] = 6;
         draw_state[17] = 0;
         draw_state[19] = 2;
-        func_00133F30(draw_state);
+        render_apply_material(draw_state);
         fade_color.x = 0.0f;
         fade_color.y = 0.0f;
         fade_color.z = 0.0f;
@@ -107,7 +107,7 @@ void text_scroll_draw(void) {
             draw_state[6] = 0;
             draw_state[10] = 4;
             draw_state[11] = 5;
-            func_00133F30(draw_state);
+            render_apply_material(draw_state);
             fade_color.w = 1.0f - D_002F7794;
             func_0011E4A0(0.0f, 0.0f, 640.0f, 480.0f, &quad_uv[0], &quad_uv[1], &fade_color, 1.0f);
         }

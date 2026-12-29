@@ -40,7 +40,7 @@ void _func_000F7790(void)
     extern volatile int D_003250F8;
     extern float D_001D56E8, D_001D31C8, D_001DCEC0;
     extern char D_001DCED0, D_001DCEC4;
-    void func_00133F30(int *);
+    void render_apply_material(int *);
     void func_0011E4A0(int, int, float, float, int, int, float *, float);
     void func_000688D0(void);
     void func_00120B60(unsigned int, int);
@@ -65,7 +65,7 @@ void _func_000F7790(void)
         s[0] = 0; s[1] = 0; s[2] = 0; s[6] = 0;
         s[10] = 4; s[11] = 1; s[12] = 0;
         s[18] = 6; s[17] = 1; s[19] = 2;
-        func_00133F30(s);
+        render_apply_material(s);
         color[0] = 1.0f;
         color[1] = 1.0f;
         color[2] = 1.0f;

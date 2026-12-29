@@ -251,7 +251,7 @@ void func_00093E00(int param_1)
   int render_disable_lights(...);
   int func_0012F120(...);
   int func_001364D0(...);
-  int func_00133F30(...);
+  int render_apply_material(...);
   int node_get_front_matrix(...);
   extern undefined4 D_00313B60;
   int func_001378E0(...);
@@ -281,7 +281,7 @@ void func_00093E00(int param_1)
   state[11]=0; state[12]=0; state[18]=0;
   state[17]=1;
   state[19]=2;
-  func_00133F30(state);
+  render_apply_material(state);
   node_get_front_matrix(D_00313B60,&frame);
   func_001378E0(3,5);
   float phase=*(float *)&D_00306E68->pad3;

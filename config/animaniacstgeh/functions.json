@@ -562451,6 +562451,7 @@
   "func_00132950": "mesh_buffers_alloc",
   "func_001329E0": "mesh_buffers_create",
   "func_00132FA0": "scene_lights_upload",
+  "func_00133F30": "render_apply_material",
   "func_00135280": "texture_load_desc",
   "func_00135BA0": "render_state_reset",
   "func_00136510": "camera_set_viewport",

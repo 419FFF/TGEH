@@ -926,7 +926,7 @@ static __declspec(noinline) void func_000EDBC0(float x1, float y1, float x2, flo
   extern char D_00324670;
   extern int D_001E59A4;
   extern int D_003246F8;
-  int _func_0011BDD0(...), _func_00133F30(...), _func_0011E4A0(...);
+  int _func_0011BDD0(...), render_apply_material(...), _func_0011E4A0(...);
   float color[4];
   int state[21];
   int mode;
@@ -943,7 +943,7 @@ static __declspec(noinline) void func_000EDBC0(float x1, float y1, float x2, flo
   state[18] = 6;
   state[17] = 0;
   state[19] = 2;
-  _func_00133F30(state);
+  render_apply_material(state);
   color[0] = 1.0f;
   color[1] = 1.0f;
   color[2] = 1.0f;

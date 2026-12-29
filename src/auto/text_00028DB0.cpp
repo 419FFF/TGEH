@@ -9,7 +9,7 @@ void func_00028DB0(int param_1, int param_2)
 {
   extern int D_0032924C;
   int func_0011BDD0(...); int func_0011F980(...); int func_0011FCC0(...);
-  int func_00136F80(...); int func_00133F30(...); int func_00133860(...);
+  int func_00136F80(...); int render_apply_material(...); int func_00133860(...);
   int iVar3, iVar6, uVar4;
   int *piVar8;
   unsigned int local_30, uVar7;
@@ -39,7 +39,7 @@ void func_00028DB0(int param_1, int param_2)
           }
           uVar7 = uVar7 + 1;
         } while (uVar7 < 2);
-        func_00133F30(piVar8 + 4);
+        render_apply_material(piVar8 + 4);
         if (*piVar8 != 0) {
           *(short *)(*piVar8 + 0x2a) -= 1;
         }

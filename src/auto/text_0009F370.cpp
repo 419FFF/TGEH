@@ -195,7 +195,7 @@ void func_0009F9C0(void)
   bool func_000B5650(int);
   void func_000688D0();
   void render_disable_lights();
-  void func_00133F30(int *);
+  void render_apply_material(int *);
   void func_0011E4A0(float, float, float, float, int, int, float *, float);
   extern int D_003115C0;
   float y;
@@ -218,7 +218,7 @@ void func_0009F9C0(void)
   state[18] = 6;
   state[17] = 0;
   state[19] = 2;
-  func_00133F30(state);
+  render_apply_material(state);
   if (D_003115C0 < 0x2c) {
     label_uv[0] = 0.75f;
     label_uv[1] = 0.0f;
@@ -263,7 +263,7 @@ float vec3_length(Vec3 *);
 void vec3_scale_in_place(Vec3 *, float);
 void vec3_cross(Vec3 *, Vec3 *, Vec3 *);
 float func_0012EA60(Vec3 *);
-void func_00133F30(int *);
+void render_apply_material(int *);
 void func_0012F120(void *);
 void func_001364D0(void *);
 void render_disable_lights(void);
@@ -323,7 +323,7 @@ void func_0009FB60(void)
         state[18] = 0;
         state[17] = 0;
         state[19] = 2;
-        func_00133F30(state);
+        render_apply_material(state);
         func_0012F120(mat);
         func_001364D0(mat);
         render_disable_lights();

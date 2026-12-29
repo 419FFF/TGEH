@@ -35,7 +35,7 @@ void func_0007E720(void)
   extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
   extern float g_vertex_x, g_vertex_y, g_vertex_z;
   int func_0011BDD0(int, int);
-  int func_00133F30(int *);
+  int render_apply_material(int *);
   int render_disable_lights(void);
   int func_0012F120(float *);
   int func_001364D0(float *);
@@ -80,7 +80,7 @@ void func_0007E720(void)
   cfg[18] = 0;
   cfg[17] = 0;
   cfg[19] = 0;
-  func_00133F30(cfg);
+  render_apply_material(cfg);
   render_disable_lights();
   func_0012F120(m);
   func_001364D0(m);

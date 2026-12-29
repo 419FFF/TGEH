@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 
 struct S14 { int a, b, c; short d; };
-int func_00133F30(int *);
+int render_apply_material(int *);
 int func_0011E4A0(int,int,int,int,int *,int *,int,int);
 int func_000688D0(void);
 extern unsigned char D_00313958;
@@ -125,7 +125,7 @@ void func_000AF3C0(int x)
     a[18] = 6;
     a[17] = 0;
     a[19] = 2;
-    func_00133F30(a);
+    render_apply_material(a);
     r[0] = 0.0f;
     r[1] = 0.0f;
     r[2] = 1.0f;

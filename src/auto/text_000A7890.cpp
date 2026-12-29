@@ -160,7 +160,7 @@ void func_000A7C00(void)
 {
   int func_000688D0(...);
   int render_disable_lights(...);
-  int func_00133F30(int *);
+  int render_apply_material(int *);
   void func_0011E4A0(int, float, float, float, int, int, int *, float);
   extern float D_00312D80;
   extern int D_00312D84;
@@ -190,7 +190,7 @@ void func_000A7C00(void)
     local[22] = 6;
     local[21] = 0;
     local[23] = 2;
-    func_00133F30(&local[4]);
+    render_apply_material(&local[4]);
     func_0011E4A0(0, 0.0f, 640.0f, (D_00312D80 - D_001D5444), 0, 0, local, 1.0f);
     func_0011E4A0(0, (D_001D5728 - D_00312D80), 640.0f, 480.0f, 0, 0, local, 1.0f);
     if (D_00312D84 == 3) {

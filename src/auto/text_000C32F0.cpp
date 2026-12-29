@@ -17,7 +17,7 @@ void func_000C32F0(void) {
     float Cos(float);
     float func_00131760(void);
     int func_0011BDD0(int, int);
-    int func_00133F30(void *);
+    int render_apply_material(void *);
     int render_disable_lights(void);
     int func_0012F120(void *);
     int func_001364D0(void *);
@@ -59,7 +59,7 @@ void func_000C32F0(void) {
     *(float *)&batch_desc[20] = 0.0f;
     batch_desc[2] = func_0011BDD0(D_0031609C, 0);
     batch_desc[6] = 0;
-    func_00133F30(batch_desc);
+    render_apply_material(batch_desc);
     render_disable_lights();
     func_0012F120(&view);
     func_001364D0(&view);

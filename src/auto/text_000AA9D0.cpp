@@ -25,7 +25,7 @@ void _func_000AA9D0(void)
   int func_00088610(...);
   int func_001206B0(...);
   int func_000688D0(...);
-  int func_00133F30(...);
+  int render_apply_material(...);
   int func_0012F120(...);
   int func_00136480(...);
   int func_001364D0(...);
@@ -75,7 +75,7 @@ void _func_000AA9D0(void)
     func_000688D0();
     cfg[0] = 0; cfg[1] = 0; cfg[2] = 0; cfg[6] = 0; cfg[10] = 0; cfg[11] = 1; cfg[12] = 0;
     cfg[18] = 6; cfg[17] = 1; cfg[19] = 2;
-    func_00133F30(cfg);
+    render_apply_material(cfg);
     func_0012F120(mat);
     func_00136480(D_00313B60, mat);
     func_001364D0(mat);
@@ -186,7 +186,7 @@ void stargate_draw_overlay(void)
   int func_00088610(...);
   int func_001206B0(...);
   int func_000688D0(...);
-  int func_00133F30(...);
+  int render_apply_material(...);
   int func_0012F120(...);
   int func_00136480(...);
   int func_001364D0(...);
@@ -230,7 +230,7 @@ void stargate_draw_overlay(void)
     func_000688D0();
     cfg[0] = 0; cfg[1] = 0; cfg[2] = 0; cfg[6] = 0;
     cfg[10] = 0; cfg[11] = 1; cfg[12] = 0; cfg[18] = 6; cfg[17] = 1; cfg[19] = 2;
-    func_00133F30(cfg);
+    render_apply_material(cfg);
     func_0012F120(world_mat);
     func_00136480(D_00313B60, world_mat);
     func_001364D0(world_mat);

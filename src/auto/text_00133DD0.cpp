@@ -102,7 +102,7 @@ void _func_00088F10(int idx, int value);
   #undef func_00133F30_SetState
   #define func_00133F30_SetState(stage, idx, value) SetCachedState(stage, idx, value)
 
-  /* func_00133F30 as the original's code reads: sets the texture stages and render states of a material.
+  /* render_apply_material as the original's code reads: sets the texture stages and render states of a material.
    Built with /O2 it's far closer than the body below, which is what the file's /Od gives best. */
   template <int SKIP> static __forceinline void ApplyMaterial(S_00133F30 *p)
 
@@ -568,7 +568,7 @@ void _func_00088F10(int idx, int value);
 /* ApplyMaterial above is an earlier draft of this function and isn't used. A mode neither switch lists leaves
    its count unset, as in the original. */
 
-void _func_00133F30(S_00133F30 *p)
+void render_apply_material(S_00133F30 *p)
 {
   unsigned int stages;
   unsigned int alphaStages;

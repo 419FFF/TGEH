@@ -164,7 +164,7 @@ void func_00072400(int a0, int a1, int a2, int a3, int a4) {
 // draws the quad in the dark (state[4..7]) or blue (state[0..3]) colour style.
 void Menu_DrawRects(void)
 {
-  int func_00133F30(...);
+  int render_apply_material(...);
   int func_001378E0(...);
   int flush_vertex(...);
   extern float g_vertex_x;
@@ -193,7 +193,7 @@ void Menu_DrawRects(void)
   *(float *)&state[1] = 0.5f;
   *(float *)&state[2] = 0.8f;
   *(float *)&state[3] = 0.6f;
-  func_00133F30(&state[8]);
+  render_apply_material(&state[8]);
   func_001378E0(8, 3);
   flush_vertex();
   g_vertex_x = 110.0f;

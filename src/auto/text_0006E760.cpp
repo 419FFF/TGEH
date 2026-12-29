@@ -8,7 +8,7 @@ void func_0006E760(void)
 {
     extern float D_002FA008;
     void render_disable_lights(void);
-    void func_00133F30(int *);
+    void render_apply_material(int *);
     void func_0011E4A0(int, int, float, float, float *, float *, float *, float);
     void func_000688D0(void);
     float scale[2];
@@ -31,7 +31,7 @@ void func_0006E760(void)
     state[18] = 6;
     state[17] = 0;
     state[19] = 2;
-    func_00133F30(state);
+    render_apply_material(state);
     f = D_002FA008;
     if (D_002FA008 < 0.0f)
         f = 0.0f;

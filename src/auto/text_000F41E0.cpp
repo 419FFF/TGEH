@@ -231,7 +231,7 @@ void func_000F46A0(void)
   char func_000B5650(...);
   int func_0012F120(...);
   int func_001364D0(...);
-  int func_00133F30(...);
+  int render_apply_material(...);
   int func_0013C980(...);
   extern int D_00324820;
   extern int D_00324824;
@@ -252,7 +252,7 @@ void func_000F46A0(void)
     t[18] = 0;
     t[17] = 0;
     t[19] = 0;
-    func_00133F30(t);
+    render_apply_material(t);
     if (D_00324824)
       func_0013C980(D_0032483C, D_00324828, 0);
   }

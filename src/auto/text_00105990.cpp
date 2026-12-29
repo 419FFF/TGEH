@@ -22,7 +22,7 @@ void func_00105990(void)
     extern int D_003250E8, D_003250F8;
     extern char D_00325098[];
     int func_0011BDD0(int, int);
-    void func_00133F30(int *);
+    void render_apply_material(int *);
     void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
     float tex_uv[4];
     float color[4];
@@ -46,7 +46,7 @@ void func_00105990(void)
     render_state[19] = 2;
     for (i = 0; i < D_003250F8; i++) {
         Glyph *g = (Glyph *)D_00325098 + i;
-        func_00133F30(render_state);
+        render_apply_material(render_state);
         switch (g->code) {
         case 'A': case 'a':
             tex_uv[0] = 0.75f; tex_uv[1] = 0.0f; tex_uv[2] = 1.0f; tex_uv[3] = 0.25f;

@@ -538,7 +538,7 @@ void _func_0006E3F0(void)
 }
 
 extern "C" void render_disable_lights(void);
-extern "C" void func_00133F30(int *);
+extern "C" void render_apply_material(int *);
 extern "C" void func_0011E4A0(int, int, float, float, float *, float *, float *, float);
 extern "C" void func_000688D0(void);
 extern "C" float D_002FA010;
@@ -547,7 +547,7 @@ void func_0006E680(void)
 {
     extern float D_002FA010;
     void render_disable_lights(void);
-    void func_00133F30(int *);
+    void render_apply_material(int *);
     void func_0011E4A0(int, int, float, float, float *, float *, float *, float);
     void func_000688D0(void);
     float scale[2];
@@ -569,7 +569,7 @@ void func_0006E680(void)
     state[18] = 6;
     state[17] = 0;
     state[19] = 2;
-    func_00133F30(state);
+    render_apply_material(state);
     color[0] = 0.0f;
     color[1] = 0.0f;
     color[2] = 0.0f;

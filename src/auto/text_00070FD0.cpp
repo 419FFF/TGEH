@@ -37,7 +37,7 @@ void func_00070FD0(void)
     extern int D_00312D74, D_002FA320;
     extern float D_002FA328[];
     int func_0011BDD0(int, int);
-    void func_00133F30(int *);
+    void render_apply_material(int *);
     void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
     float uv[4];
     float col[4];
@@ -56,7 +56,7 @@ void func_00070FD0(void)
     cfg[18] = 6;
     cfg[17] = 0;
     cfg[19] = 2;
-    func_00133F30(cfg);
+    render_apply_material(cfg);
     for (i = 0; i < D_002FA320; i++) {
         switch (*(char *)&D_002FA328[i * 5]) {
         case 'A': case 'a':

@@ -96,7 +96,7 @@ void _func_0006F990(void)
     int func_000688D0(...), func_00110330(...), func_0012F120(...), func_0012FE20(float *, float, float, float);
     int node_set_matrix(...), node_commit_matrix(...), func_00120B60(...), func_0011FED0(...), func_00136480(...);
     int camera_set_viewport(float, float, float, float), func_001364D0(...), render_disable_lights(...), func_00136FF0(...);
-    int func_0011BDD0(...), func_00133F30(...), func_00133860(...), func_00137030(...);
+    int func_0011BDD0(...), render_apply_material(...), func_00133860(...), func_00137030(...);
     __declspec(align(16)) float mtx[16];
     __declspec(align(16)) float view[16];
     unsigned int i;
@@ -137,7 +137,7 @@ void _func_0006F990(void)
                 int anim = *(int *)(item + 0x58);
                 if (anim != 0) {
                     *(int *)(*(int *)(*(int *)(anim + 8) + 0x28) + 0x18) = func_0011BDD0(**(int **)(*(int *)(anim + 8) + 0x28), 1);
-                    func_00133F30(*(int *)(*(int *)(anim + 8) + 0x28) + 0x10);
+                    render_apply_material(*(int *)(*(int *)(anim + 8) + 0x28) + 0x10);
                     --*(short *)(**(int **)(*(int *)(anim + 8) + 0x28) + 0x2a);
                     func_00133860(*(int *)(*(int *)(anim + 8) + 0x2c), 0xFFFF);
                 }

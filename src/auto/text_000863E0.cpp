@@ -18,7 +18,7 @@ void _func_0012F120(float *);
 void _func_001364D0(float *);
 void node_get_front_matrix(int, char **);
 int pack_argb(float, float, float, float);
-void _func_00133F30(int *);
+void render_apply_material(int *);
 void _func_001378E0(int, int);
 int _func_00136F80(char *, int);
 int _func_001313C0(float);
@@ -73,7 +73,7 @@ void func_000863E0(Model_000863E0 *model)
     opts[18] = 0;
     opts[17] = 1;
     opts[19] = 2;
-    _func_00133F30(opts);
+    render_apply_material(opts);
     _func_001378E0(3, 7);
     unsigned int i, j;
     int n;
@@ -106,7 +106,7 @@ void func_000863E0(Model_000863E0 *model)
     end_vertex_batch();
     opts[10] = 1;
     opts[11] = 1;
-    _func_00133F30(opts);
+    render_apply_material(opts);
     _func_001378E0(3, 7);
     for (i = 0; i < _D_002FDDBC->mesh->count; i++) {
         k = _func_00136F80(node + 0x30, i);

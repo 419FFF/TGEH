@@ -15,7 +15,7 @@ extern SlideItem D_002FA3D8[8];
 extern MenuEntry *D_002FA380[];
 extern char D_001D6154[], D_001D6148[], D_001D613C[], D_001D6128[], D_001D6118[];
 int func_0011BDD0(int, int);
-void func_00133F30(int *);
+void render_apply_material(int *);
 void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
 void func_000688D0(void);
 void func_00063F30(int, float, float);

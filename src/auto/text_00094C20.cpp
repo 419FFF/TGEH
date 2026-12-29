@@ -48,7 +48,7 @@ void trail_update_and_draw(void)
   void func_0012F120(void *);
   void func_001364D0(void *);
   void func_000688D0(void);
-  void func_00133F30(void *);
+  void render_apply_material(void *);
   void func_001378E0(int, int);
   void flush_vertex(void);
   void draw_quad(void *);
@@ -132,7 +132,7 @@ void trail_update_and_draw(void)
   draw_cfg[2] = D_00307B58;
   draw_cfg[6] = 0; draw_cfg[10] = 4; draw_cfg[11] = 5; draw_cfg[12] = 0;
   draw_cfg[18] = 0; draw_cfg[17] = 0;
-  func_00133F30(draw_cfg);
+  render_apply_material(draw_cfg);
   verts[4] = 1.0f; verts[0] = 1.0f;
   verts[5] = 1.0f; verts[1] = 1.0f;
   verts[6] = 0.2f; verts[2] = 0.2f;

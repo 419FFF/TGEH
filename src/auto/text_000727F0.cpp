@@ -235,7 +235,7 @@ bool func_000730B0(void)
   extern int D_002FA36C;
   void func_0009A1E0(void);
   Pad *func_000B06B0(void);
-  void func_00133F30(int *);
+  void render_apply_material(int *);
   void func_0011E4A0(float, float, float, float, float *, float *, int, float);
   Point pos(0.0f, 0.0f);
   Point scale(1.0f, 1.0f);
@@ -254,7 +254,7 @@ bool func_000730B0(void)
   state[11] = 5;
   state[2] = D_002FA36C;
   state[18] = 6;
-  func_00133F30(state);
+  render_apply_material(state);
   func_0011E4A0(352.0f, 0.0f, 608.0f, 256.0f, &pos.x, &scale.x, 0, 0.5f);
   return false;
 }

@@ -5,7 +5,7 @@
 extern int D_00313B60, D_00314DB8, D_00314DBC;
 extern void func_0011FED0(int, void*);
 extern int func_0011BDD0(int, int);
-extern void func_00133F30(void*);
+extern void render_apply_material(void*);
 struct BeamVec {
     float x, y, z;
     BeamVec &operator=(const BeamVec &v) { x = v.x; y = v.y; z = v.z; return *this; }
@@ -68,7 +68,7 @@ void func_000BE260(void) {
         state.unk_50 = 0.0f;
         state.texture = func_0011BDD0(D_00314DBC, 0);
         state.unk_18 = 0;
-        func_00133F30(&state);
+        render_apply_material(&state);
         func_001378E0(4, 7);
         i = 0;
         if (D_00314DB8 > 0) {
@@ -142,7 +142,7 @@ void func_000BE260(void) {
         state.unk_50 = 0.0f;
         state.texture = func_0011BDD0(texture, 0);
         state.unk_18 = 0;
-        func_00133F30(&state);
+        render_apply_material(&state);
         for (i = 0; i < 20; i += 10) {
             COPY_POINT(0); COPY_POINT(1); COPY_POINT(2); COPY_POINT(3); COPY_POINT(4);
             COPY_POINT(5); COPY_POINT(6); COPY_POINT(7); COPY_POINT(8); COPY_POINT(9);

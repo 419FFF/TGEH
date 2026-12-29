@@ -148,7 +148,7 @@ void draw_marks(void)
   int func_0012F120(...);
   int func_001364D0(...);
   int func_00138440(...);
-  int func_00133F30(...);
+  int render_apply_material(...);
   int func_001378E0(...);
   int pack_argb(float, float, float, float);
   int func_0012F610(...);
@@ -168,7 +168,7 @@ void draw_marks(void)
     func_0012F120(mtx);
     func_001364D0(mtx);
     func_00138440(0);
-    func_00133F30(&D_00303C28);
+    render_apply_material(&D_00303C28);
     func_001378E0(3, 7);
     for (i = 0; i < mark_count; i++) {
       if (last_type != marks[i].type) {

@@ -17,7 +17,7 @@ void func_0007D780(int obj, int param_2, char draw)
   void func_0011FF70(int, int);
   void render_disable_lights(void);
   int func_0011BDD0(int, int);
-  void func_00133F30(int *);
+  void render_apply_material(int *);
   void node_copy_front_matrix(int, float *);
   void MatrixStore(float *, int);
   void func_001364D0(float *);
@@ -63,7 +63,7 @@ void func_0007D780(int obj, int param_2, char draw)
   render_state[18] = 0;
   render_state[17] = 0;
   render_state[19] = 2;
-  func_00133F30(render_state);
+  render_apply_material(render_state);
   node_copy_front_matrix(D_00313B60, view_mtx);
   MatrixStore(world_mtx, param_2);
   world_mtx[0] = view_mtx[0]; world_mtx[1] = view_mtx[1]; world_mtx[2] = view_mtx[2];

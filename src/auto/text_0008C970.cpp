@@ -124,7 +124,7 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
   struct Emitter { short unk0; short count; float width; char unk8[0xc]; float threshold; char unk18[4]; Part *parts; unsigned char color; char unk21[3]; unsigned char mode; char unk25[3]; int *obj; };
   extern float D_002FE030[16];
   extern float D_002FE080[16];
-  void func_00133F30(int *);
+  void render_apply_material(int *);
   void func_001378E0(int, int);
   void end_vertex_batch(void);
   void func_0012F7A0(Vec4 *, float *);
@@ -138,7 +138,7 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
   int i;
 
   self->obj[12] = self->color;
-  func_00133F30(self->obj);
+  render_apply_material(self->obj);
   func_001378E0(4, 7);
   for (i = 0; i < self->count; i++) {
     Part *p = &self->parts[i];

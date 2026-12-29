@@ -28,7 +28,7 @@ void func_0008D870()
     extern float D_001D29F4, D_001D2CE0, D_001D66D8, D_001D6138, D_001D6F54, D_001D605C;
     extern char D_002FE0D0, D_003323A0;
     extern int D_00329240, D_00329244;
-    void func_00133F30(int *);
+    void render_apply_material(int *);
     void func_0011FED0(int, float *);
     float func_00131610(float, float);
     float fabs_f(float);
@@ -58,7 +58,7 @@ void func_0008D870()
     format[17] = 0;
     format[19] = 0;
     format[2] = D_003028D4;
-    func_00133F30(format);
+    render_apply_material(format);
     func_0011FED0(D_00313B60, view);
     float heading = func_00131610(view[5], view[9]);
     sincos_f(heading, &sine, &cosine);
@@ -866,14 +866,14 @@ void func_0008F070(void)
  extern int _D_00302A04;
  extern int _D_003029A0;
  extern int _D_003029B0;
- int func_0012F120(...),func_001364D0(...),func_0011FED0(...),func_00138440(...),func_00133F30(...),func_001378E0(...),end_vertex_batch(...);
+ int func_0012F120(...),func_001364D0(...),func_0011FED0(...),func_00138440(...),render_apply_material(...),func_001378E0(...),end_vertex_batch(...);
    __declspec(align(16)) int local90[16]; __declspec(align(16)) char local50[64];
   char *p=(char*)_D_00302A08;
   if(_D_00302A0C) {
    func_0012F120(local50); func_001364D0(local50);
    func_0011FED0(_D_00313B60,local90);
    _D_00302A04=local90[0]; _D_003029A0=local90[2];
-   func_00138440(0); func_00133F30(&_D_003029B0); func_001378E0(3,7);
+   func_00138440(0); render_apply_material(&_D_003029B0); func_001378E0(3,7);
    for(int i=0;i<_D_00302A0C;i++,p+=0x1c) func_0008EDF0((float*)p);
   end_vertex_batch(); func_00138440(1);
  }

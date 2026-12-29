@@ -12,7 +12,7 @@ struct EdgeSeg { char c; char pad[3]; int a, b, d, e; };
 struct PadButton_000708D0 { int pad0[4]; short value; short pad12; int pad14; };
 struct PadState_000708D0 { int pad0[4]; PadButton_000708D0 *buttons; };
 
-int func_00133F30(...);
+int render_apply_material(...);
 int func_001378E0(...);
 int func_0011E4A0(...);
 int func_000688D0(...);
@@ -69,7 +69,7 @@ void func_00070180(int a0) {
 }
 
 extern "C" void* __cdecl memset(void*, int, unsigned int);
-void func_00070190(void) { int a[21]; memset(a,0,sizeof(a)); a[0]=0;a[1]=0;a[2]=0;a[6]=0;a[12]=0;a[17]=0; a[10]=4;a[11]=5;a[18]=6;a[19]=2; func_00133F30(a);func_001378E0(8,3); }
+void func_00070190(void) { int a[21]; memset(a,0,sizeof(a)); a[0]=0;a[1]=0;a[2]=0;a[6]=0;a[12]=0;a[17]=0; a[10]=4;a[11]=5;a[18]=6;a[19]=2; render_apply_material(a);func_001378E0(8,3); }
 
 void func_00070200(float *param_1, float *param_2)
 {
@@ -127,7 +127,7 @@ void func_00070380(int x, int *p)
     a[11] = 5;
     a[18] = 6;
     a[19] = 2;
-    func_00133F30(a);
+    render_apply_material(a);
     r[0] = 0.0f;
     r[1] = 0.0f;
     r[2] = 1.0f;
@@ -155,7 +155,7 @@ void func_00070430(void)
   a[18] = 6;
   a[17] = 0;
   a[19] = 2;
-  func_00133F30(a);
+  render_apply_material(a);
   c.x = 0;
   c.y = 0;
   c.z = 0;

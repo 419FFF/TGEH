@@ -444,7 +444,7 @@ static __declspec(noinline) void _func_00133AB0(unsigned char stage, int texture
 }
 
 /* STAND-IN, not in the game: the two statics above are only emitted, with the original's register arguments, when
-   a caller is in the same file. Their real callers (_func_00133DD0 and _func_00133F30) were in this file in the
+   a caller is in the same file. Their real callers (_func_00133DD0 and render_apply_material) were in this file in the
    original, but the analysis put them in text_00133DD0.cpp and text_00133F30.cpp. Remove this function when those
    files are joined with this one. */
 static __declspec(noinline) void func_00133AD0(unsigned char idx, unsigned char flags, int v);

@@ -20,7 +20,7 @@ void func_0005B1E0(void)
   void render_disable_lights(void);
   void func_0012F120(float *);
   void func_001364D0(float *);
-  void func_00133F30(int *);
+  void render_apply_material(int *);
   void func_001378E0(int, int);
   void flush_vertex(void);
   extern float g_vertex_x;
@@ -91,7 +91,7 @@ void func_0005B1E0(void)
   c1[1] = 0.5f;
   c1[2] = 0.8f;
   c1[3] = 0.6f;
-  func_00133F30(info);
+  render_apply_material(info);
   func_001378E0(8, 3);
   flush_vertex(); g_vertex_x = 110.0f; g_vertex_y = 110.0f; g_vertex_z = 0.5f; draw_quad(c0);
   flush_vertex(); g_vertex_x = 110.0f; g_vertex_y = 370.0f; g_vertex_z = 0.5f; draw_quad(c1);

@@ -66,7 +66,7 @@ void path_build_route(PathHub *hub, char flag)
   extern int D_001E55D4[11];
   void render_disable_lights(void);
   int func_0011BDD0(int, int);
-  void func_00133F30(void *);
+  void render_apply_material(void *);
   void func_000E1910(void *, void *, float, float, int, float, float, void *);
   char *map = path_map;
   bool arrived = false;
@@ -88,7 +88,7 @@ void path_build_route(PathHub *hub, char flag)
     state.v4C = 0;
     state.v08 = func_0011BDD0(D_0031FEF0, 0);
     state.v18 = 0;
-    func_00133F30(&state);
+    render_apply_material(&state);
   } else {
     state.v00 = 0;
     state.v04 = 0;
@@ -97,7 +97,7 @@ void path_build_route(PathHub *hub, char flag)
     state.v48 = 0;
     state.v44 = 0;
     state.v4C = 0;
-    func_00133F30(&state);
+    render_apply_material(&state);
   }
   type = hub->target;
   hub->reached = 0;

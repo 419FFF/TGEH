@@ -103,7 +103,7 @@ void func_0007BE40(void)
   int func_0012F120(...);
   int func_001364D0(...);
   int func_00138440(...);
-  int func_00133F30(...);
+  int render_apply_material(...);
   int func_001378E0(...);
   float fabs_f(float);
   int pack_argb(float, float, float, int);
@@ -127,7 +127,7 @@ void func_0007BE40(void)
   func_0012F120(spin_b);
   func_001364D0(world);
   func_00138440(0);
-  func_00133F30(&D_002FA8A8);
+  render_apply_material(&D_002FA8A8);
   func_001378E0(3, 7);
   for (int i = 0; i < D_002FA71C; i++) {
     struct Seg *seg = (struct Seg *)&D_002FA900;

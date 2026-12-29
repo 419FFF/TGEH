@@ -150,7 +150,7 @@ void func_000A2F00(void *p,float x,int y) { *(float*)((char*)p+8)=x; *(int*)((ch
 
 void func_000A2F20(float *p)
 {
-    void func_00133F30(int *);
+    void render_apply_material(int *);
     void render_disable_lights(void);
     void func_0011E4A0(float, float, float, float, float *, float *, int, float);
     int state[21];
@@ -178,7 +178,7 @@ void func_000A2F20(float *p)
     top = p[5] * p[7] + y0;
     bottom = p[9] * p[5] + y0;
     b[1] = p[9];
-    func_00133F30(state);
+    render_apply_material(state);
     render_disable_lights();
     func_0011E4A0(left, top, right, bottom, a, b, 0, 1.0f);
 }

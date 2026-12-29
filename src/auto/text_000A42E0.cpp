@@ -56,7 +56,7 @@ void _func_00084110(float,float,float,float,float,float,float);
 void render_disable_lights(void);
 void _func_001364D0(void*);
 void _func_001378E0(int,int);
-void _func_00133F30(void*);
+void render_apply_material(void*);
 void _func_0011E4A0(int,int,float,float,int,int,float*,float);
 void _func_0014E4A0_24(int,int,int,int,float,int);
 void flush_vertex();
@@ -357,7 +357,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         opts[18]=6;
         opts[17]=0;
         opts[19]=2;
-        _func_00133F30(opts);
+        render_apply_material(opts);
         f[0] = 0.8f; f[1] = 0.8f; f[2] = 0.4f; f[3] = 1.0f;
         _func_0011E4A0(0,0,640.0f,480.0f,0,0,f,1.0f);
     }
@@ -739,7 +739,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         opts[18] = 0;
         opts[17] = 0;
         opts[19] = 2;
-        _func_00133F30(opts);
+        render_apply_material(opts);
         render_disable_lights();
         _func_001364D0(hud_clock.item.mtx);
         _func_001378E0(3,3);
