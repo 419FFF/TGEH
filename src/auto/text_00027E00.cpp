@@ -11,7 +11,7 @@ extern unsigned char _D_0031151C;
 void _func_000276E0(void*);
 void _func_000F4400(void*);
 void* _func_0008A190(void*,void*);
-void _func_0011DED0(int);
+void particle_system_restart(int);
 extern int _D_00308158;
 extern int _D_003251F0;
 void _func_00107C40(void*,int,int);
@@ -139,7 +139,7 @@ void _func_00027E00(void* arg)
                 _func_000F4400(p);
                 {
                     void *rr = _func_0008A190(*(void**)(p + 0x2c), p);
-                    if (rr) _func_0011DED0(*(int*)((char*)rr + 4));
+                    if (rr) particle_system_restart(*(int*)((char*)rr + 4));
                 }
                 _func_00107C40((void*)_D_003251F0, _D_00308158, (int)p);
                 _func_00107C40((void*)_D_003251F0, (int)p, (int)p);

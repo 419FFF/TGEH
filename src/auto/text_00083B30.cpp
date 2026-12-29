@@ -60,7 +60,7 @@ void func_00083CE0(void) {
 void func_00083D00(int param_1, int param_2)
 {
   int func_00116A90(...);
-  int func_0011DED0(...);
+  int particle_system_restart(...);
   undefined4 *puVar1;
   
   puVar1 = (undefined4 *)func_00116A90(0x10,1,0);
@@ -71,7 +71,7 @@ void func_00083D00(int param_1, int param_2)
   puVar1[3] = 0;
   *(undefined4 *)(param_2 + 0x11c) = 4;
   *(undefined4 *)(param_2 + 0x120) = 5;
-  func_0011DED0(param_1);
+  particle_system_restart(param_1);
   return;
 }
 

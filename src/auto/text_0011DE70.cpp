@@ -29,7 +29,7 @@ void func_0011DE70(int obj)
   }
 }
 
-void func_0011DED0(int param_1)
+void particle_system_restart(int param_1)
 {
   *(undefined4 *)(param_1 + 0x4c) = 2;
   *(undefined4 *)(param_1 + 0x54) = 0;

@@ -301,13 +301,13 @@ unsigned char func_000FD080(int param_1, int *param_2)
 {
   extern int D_003281F0;
   extern int D_003281E4;
-  int func_0011DED0(...);
+  int particle_system_restart(...);
   unsigned short *puVar1;
   
   if (*(unsigned char *)(*(int *)(*param_2 + 0x2c) + 0x22) == D_003281F0) {
     puVar1 = *(unsigned short **)(*(int *)(*param_2 + 0x2c) + 0x158);
     if (*puVar1 == D_003281E4) {
-      func_0011DED0(puVar1);
+      particle_system_restart(puVar1);
       return 1;
     }
     *(unsigned char *)(puVar1 + 0x26) = 1;

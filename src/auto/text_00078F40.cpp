@@ -86,7 +86,7 @@ void func_000790F0(int param_1, int param_2, int param_3)
   int func_00110330(int, int);
   int func_00096940(int);
   void func_0011DEF0(int);
-  void func_0011DED0(int);
+  void particle_system_restart(int);
   float func_00131760(void);
   void func_0011CE10(int, float);
   void func_0011CFC0(int, float);
@@ -113,7 +113,7 @@ void func_000790F0(int param_1, int param_2, int param_3)
   if (hit != 0 && func_00096940(hit) != 0)
     near_ = 0;
   if (near_ && !active)
-    func_0011DED0(param_1);
+    particle_system_restart(param_1);
   else if (!near_ && active)
     func_0011DEF0(param_1);
   if (near_) {
@@ -201,7 +201,7 @@ void func_000792C0(int *mesh_out, undefined4 handle){
 void func_00079470(int param_1, int param_2)
 {
   int func_00116A90(...);
-  int func_0011DED0(...);
+  int particle_system_restart(...);
   undefined4 *puVar1;
   
   puVar1 = (undefined4 *)func_00116A90(0x1c,1,0);
@@ -215,7 +215,7 @@ void func_00079470(int param_1, int param_2)
   puVar1[3] = 0;
   *(undefined4 *)(param_2 + 0x11c) = 4;
   *(undefined4 *)(param_2 + 0x120) = 5;
-  func_0011DED0(param_1);
+  particle_system_restart(param_1);
   return;
 }
 

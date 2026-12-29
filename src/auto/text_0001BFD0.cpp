@@ -89,7 +89,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void func_000A1D10(int, int, int, void *, float, float);
   int func_000A1F50(int);
   void func_0011DEF0(int);
-  void func_0011DED0(int);
+  void particle_system_restart(int);
   int sound_find(char *, void *);
   void func_00102E80(int);
   void sound_play(int, int);
@@ -312,7 +312,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       }
       if (*(char *)(s + 0x265))
       {
-        func_0011DED0(*(int *)(s + 0x260));
+        particle_system_restart(*(int *)(s + 0x260));
         sound_play(sound_find(o, &D_001D2F14), 1);
         *(char *)(s + 0x264) = 1;
       }
@@ -388,7 +388,7 @@ void _func_0001BFD0(char *o)
   void func_000A1D10(int, int, int, void *, float, float);
   int func_000A1F50(int);
   void func_0011DEF0(int);
-  void func_0011DED0(int);
+  void particle_system_restart(int);
   int sound_find(char *, void *);
   void func_00102E80(int);
   void sound_play(int, int);
@@ -611,7 +611,7 @@ void _func_0001BFD0(char *o)
       }
       if (*(char *)(s + 0x265))
       {
-        func_0011DED0(*(int *)(s + 0x260));
+        particle_system_restart(*(int *)(s + 0x260));
         sound_play(sound_find(o, &D_001D2F14), 1);
         *(char *)(s + 0x264) = 1;
       }
@@ -769,7 +769,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void func_000A1D10(int, int, int, void *, float, float);
   int func_000A1F50(int);
   void func_0011DEF0(int);
-  void func_0011DED0(int);
+  void particle_system_restart(int);
   int sound_find(char *, void *);
   void func_00102E80(int);
   void sound_play(int, int);
@@ -999,7 +999,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       }
       if (*(char *)(s + 0x265))
       {
-        func_0011DED0(*(int *)(s + 0x260));
+        particle_system_restart(*(int *)(s + 0x260));
         sound_play(sound_find(o, &D_001D2F14), 1);
         *(char *)(s + 0x264) = 1;
       }

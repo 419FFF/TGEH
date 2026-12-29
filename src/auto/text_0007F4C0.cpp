@@ -214,10 +214,10 @@ void func_0007F8D0(int *out, undefined4 obj)
 
 void func_0007FC90(undefined4 param_1, int param_2)
 {
-  int func_0011DED0(...);
+  int particle_system_restart(...);
   *(undefined4 *)(param_2 + 0x11c) = 1;
   *(undefined4 *)(param_2 + 0x120) = 1;
-  func_0011DED0(param_1);
+  particle_system_restart(param_1);
   return;
 }
 

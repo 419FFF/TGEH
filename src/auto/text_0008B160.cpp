@@ -135,10 +135,10 @@ void func_0008B2F0(int *param_1, int param_2)
 
 void func_0008B450(undefined4 param_1)
 {
-  int func_0011DED0(...);
+  int particle_system_restart(...);
   extern undefined4 D_002FE010;
   extern undefined4 g_game_time;
-  func_0011DED0(param_1);
+  particle_system_restart(param_1);
   D_002FE010 = g_game_time;
   return;
 }
@@ -148,7 +148,7 @@ void func_0008B470(int param_1, int param_2)
 {
   extern float D_002FE010, g_game_time;
   extern int g_player;
-  int func_0011DED0(...);
+  int particle_system_restart(...);
   int func_00115100(...);
   int mesh_get_bone_matrix(...);
   int func_0002F450(...);
@@ -157,7 +157,7 @@ void func_0008B470(int param_1, int param_2)
   __declspec(align(16)) float mat[16];
 
   if (D_002FE010 + 3.5f <= g_game_time) {
-    func_0011DED0(param_1);
+    particle_system_restart(param_1);
     D_002FE010 = g_game_time;
   }
   mesh_get_bone_matrix(*(int *)(g_player + 0x98), func_00115100(*(int *)(g_player + 0x98), D_001D29E4), mat);
@@ -483,7 +483,7 @@ void func_0008BDC0(int mode, float height)
   int func_0012F120(...);
   int func_0010FF70(...);
   int func_0011E3A0(...);
-  int func_0011DED0(...);
+  int particle_system_restart(...);
   int func_00115100(...);
   int mesh_get_bone_matrix(...);
   extern char D_002FE020, D_002FE02C, D_001D6EFC;
@@ -500,7 +500,7 @@ void func_0008BDC0(int mode, float height)
       transform[3][1] = height;
       func_0010FF70(D_002FE018, transform);
       func_0011E3A0(D_002FE01C, 1);
-      func_0011DED0(D_002FE01C);
+      particle_system_restart(D_002FE01C);
       D_002FE020 = 1;
     }
     break;
@@ -512,7 +512,7 @@ void func_0008BDC0(int mode, float height)
       transform[3][1] = height;
       func_0010FF70(D_002FE018, transform);
       func_0011E3A0(D_002FE01C, 0);
-      func_0011DED0(D_002FE01C);
+      particle_system_restart(D_002FE01C);
       D_002FE020 = 1;
     }
     break;
@@ -529,7 +529,7 @@ void func_0008BDC0(int mode, float height)
       else if (g_player == D_00307CFC)
         transform[3][1] += 15.0f;
       func_0010FF70(D_002FE024, transform);
-      func_0011DED0(D_002FE028);
+      particle_system_restart(D_002FE028);
       D_002FE02C = 1;
     }
     break;

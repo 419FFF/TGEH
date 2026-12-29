@@ -17,7 +17,7 @@ void func_000266A0(int obj)
   int node_set_matrix(...);
   int node_commit_matrix(...);
   int vec3_scale_in_place(...);
-  int func_0011DED0(...);
+  int particle_system_restart(...);
   int func_000A1D10(...);
   extern undefined D_0000FFFF;
   extern float frame_time;
@@ -57,7 +57,7 @@ void func_000266A0(int obj)
   if (*(char *)((int)latch + 0x19)) {
     if (!*(char *)(latch + 6)) {
       *(char *)(latch + 6) = 1;
-      func_0011DED0(latch[1]);
+      particle_system_restart(latch[1]);
       latch[4] = 0;
       func_000A1D10(latch[3], 2, 0, ((undefined *)&D_0000FFFF), 0x41c00000, 0x3e4ccccd);
     }

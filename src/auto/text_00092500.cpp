@@ -63,12 +63,12 @@ func_0011CDF0(emitter);func_0011CE20(emitter,0);func_0011CE10(emitter,0);func_00
 void func_000927D0(int param_1)
 {
   int func_0011CFC0(...);
-  int func_0011DED0(...);
+  int particle_system_restart(...);
   int func_00116A90(...);
   int iVar1;
   
   func_0011CFC0(param_1 + 0x54,0);
-  func_0011DED0(param_1);
+  particle_system_restart(param_1);
   iVar1 = func_00116A90(0x1c,1,0);
   *(int *)(param_1 + 0x17c) = iVar1;
   *(undefined4 *)(iVar1 + 4) = 0;
@@ -255,7 +255,7 @@ i+=16;
 func_0011CDF0(emitter);func_0011CE20(emitter,0);func_0011CE10(emitter,0);func_0011CE30(emitter,0x43fa0000,0x447a0000);func_0011CE50(emitter,0,0,0,0);func_0011CF30(emitter,0xc1c80000,0xc1c80000);func_0011CFC0(emitter,0x461c4000);func_0011CF90(emitter,0,0,0xc4bb8000,0);D_00306E51=0;
 }
 
-void _func_00092E20(int p){int _func_0011CFC0(...),_func_0011DED0(...),_func_00116A90(...);int v;_func_0011CFC0(p+0x54,0);_func_0011DED0(p);v=_func_00116A90(0x10,1,0);*(int*)(p+0x17c)=v;*(int*)(v+4)=0;*(int*)(v+8)=0;}
+void _func_00092E20(int p){int _func_0011CFC0(...),particle_system_restart(...),_func_00116A90(...);int v;_func_0011CFC0(p+0x54,0);particle_system_restart(p);v=_func_00116A90(0x10,1,0);*(int*)(p+0x17c)=v;*(int*)(v+4)=0;*(int*)(v+8)=0;}
 
 #pragma float_control(precise, on)
 // Per-frame update of a spark glow: `active` says whether the glow should be on (the player's

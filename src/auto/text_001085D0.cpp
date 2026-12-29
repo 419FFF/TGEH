@@ -367,7 +367,7 @@ void func_001093A0(int owner, int *path_in)
   extern int D_00325268[];
   int func_0011E480(...);
   extern int D_00325228[];
-  int func_0011DED0(...);
+  int particle_system_restart(...);
   int func_0011E830(...);
   int func_00110550(...);
   extern int D_003252A8;
@@ -412,7 +412,7 @@ void func_001093A0(int owner, int *path_in)
     *(short *)&attrs[2] = D_001DEB94;
     D_00325268[D_003252A8] = func_0011E840((s32)name, attrs);
     D_00325228[D_003252A8] = func_0011E480(name, 300);
-    func_0011DED0(D_00325228[D_003252A8]);
+    particle_system_restart(D_00325228[D_003252A8]);
     func_0011E830(D_00325268[D_003252A8], D_00325228[D_003252A8]);
     func_00110550(owner, D_00325268[D_003252A8], 8);
     D_003252A8 = D_003252A8 + 1;

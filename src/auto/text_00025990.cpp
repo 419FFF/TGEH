@@ -178,7 +178,7 @@ void func_00025C00(int param_1)
     int func_000A1E60(...);
     int func_0007C3F0(float, unsigned int, Obj25C00 *, int);
     int func_000A1F50(...);
-    int func_0011DED0(...);
+    int particle_system_restart(...);
     int func_0004ECA0(...);
     char func_00011D20(...);
     int node_copy_front_matrix(...);
@@ -286,7 +286,7 @@ void func_00025C00(int param_1)
         break;
     case 1:
         func_000A1D10(s->unk258, 1, 0, D_0000FFFF, 12.0f, 0.2f);
-        func_0011DED0(s->unk270);
+        particle_system_restart(s->unk270);
         s->mode = 2;
         s->timer = 0.0f;
         break;

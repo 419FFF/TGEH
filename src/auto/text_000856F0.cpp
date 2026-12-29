@@ -65,11 +65,11 @@ void _func_000856F0(int *param_1, undefined4 param_2)
 
 void func_00085870(undefined4 param_1, int param_2)
 {
-  int func_0011DED0(...);
+  int particle_system_restart(...);
   *(undefined4 *)(param_2 + 0x11c) = 4;
   *(undefined4 *)(param_2 + 0x120) = 5;
   *(uint *)(param_2 + 0x154) = *(uint *)(param_2 + 0x154) & 0xfffffffd;
-  func_0011DED0(param_1);
+  particle_system_restart(param_1);
   return;
 }
 
@@ -291,7 +291,7 @@ void func_00085FA0(int param_1, int param_2, int param_3)
   int node_get_scene(...);
   int node_link(...);
   int func_0011CFC0(...);
-  int func_0011DED0(...);
+  int particle_system_restart(...);
   extern int D_002FDDA8, D_002FDDAC, D_002FDDB0, D_002FDDB4, D_002FDDA4, D_002FDD9C, D_002FDD98;
   int iVar1;
   int iVar2;
@@ -320,7 +320,7 @@ void func_00085FA0(int param_1, int param_2, int param_3)
   D_002FDDB4 = param_3;
   func_0011CFC0(iVar1 + 0x54, 0x42480000);
   D_002FDD9C = 0;
-  func_0011DED0(D_002FDDA4);
+  particle_system_restart(D_002FDDA4);
   D_002FDD98 = 1;
 }
 

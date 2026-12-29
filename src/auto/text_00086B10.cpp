@@ -118,8 +118,8 @@ extern "C" void _WriteBarrier(void);
 #pragma optimize("y", on)
 #pragma intrinsic(_WriteBarrier)
 void func_00086E60(__int64 a0) {
-    int func_0011DED0(...);
-    func_0011DED0((int)a0);
+    int particle_system_restart(...);
+    particle_system_restart((int)a0);
 }
 #pragma optimize("", on)
 void _func_00086E70(void)

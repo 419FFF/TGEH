@@ -108,11 +108,11 @@ void func_00089B20(int *mesh, undefined4 obj)
 
 void func_00089CD0(undefined4 param_1, int param_2)
 {
-  int func_0011DED0(...);
+  int particle_system_restart(...);
   *(undefined4 *)(param_2 + 0x13c) = 6;
   *(undefined4 *)(param_2 + 0x11c) = 1;
   *(undefined4 *)(param_2 + 0x120) = 1;
-  func_0011DED0(param_1);
+  particle_system_restart(param_1);
   return;
 }
 
@@ -200,7 +200,7 @@ void _func_00089EE0(int param_1, int param_2, int param_3)
   float func_000957F0(int, int, int);
   unsigned char func_0011DF40(int);
   void func_0011DEF0(int);
-  void func_0011DED0(int);
+  void particle_system_restart(int);
   float func_00131760(void);
   void func_0011CE10(int, float);
   void func_0011CFC0(int, float);
@@ -212,7 +212,7 @@ void _func_00089EE0(int param_1, int param_2, int param_3)
   has = func_0011DF40(param_1);
   if (active) {
     if (has == 0) {
-      func_0011DED0(param_1);
+      particle_system_restart(param_1);
     }
   }
   else {

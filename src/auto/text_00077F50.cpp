@@ -222,8 +222,8 @@ void func_00078540(int *mesh, int emitter)
 
 void func_00078730(undefined4 param_1, int param_2)
 {
-  int func_0011DED0(...);
-  func_0011DED0(param_1);
+  int particle_system_restart(...);
+  particle_system_restart(param_1);
   *(uint *)(param_2 + 0x154) = *(uint *)(param_2 + 0x154) & 0xfffffffd;
   return;
 }
@@ -389,10 +389,10 @@ void node_set_matrix(void*,void*,int);
 void node_commit_matrix(void*);
 void* node_get_scene(void*);
 void node_link(void*,void*,int);
-void _func_0011DED0(void*);
+void particle_system_restart(void*);
 void _func_00078BC0(void* p) { __declspec(align(16)) float tmp[16]; int i=0; unsigned int off=0; do { if(*(float*)((char*)D_002FA628+off)+0.3f<g_game_time) goto found; off+=12; ++i; } while(off<0x60); return;
 found:
- node_copy_front_matrix(*(void**)((char*)p+0x2c),tmp); _func_0012F0F0(tmp); node_unlink(**(void***)((char*)((void**)D_002FA620)[i*3]+0x2c),((void**)D_002FA620)[i*3]); node_set_matrix(((void**)D_002FA620)[i*3],tmp,0); node_commit_matrix(((void**)D_002FA620)[i*3]); void* q=node_get_scene(*(void**)((char*)p+0x2c)); node_link(*(void**)((char*)q+0xe0),((void**)D_002FA620)[i*3],8); _func_0011DED0(((void**)D_002FA624)[i*3]); ((float*)D_002FA628)[i*3]=g_game_time; }
+ node_copy_front_matrix(*(void**)((char*)p+0x2c),tmp); _func_0012F0F0(tmp); node_unlink(**(void***)((char*)((void**)D_002FA620)[i*3]+0x2c),((void**)D_002FA620)[i*3]); node_set_matrix(((void**)D_002FA620)[i*3],tmp,0); node_commit_matrix(((void**)D_002FA620)[i*3]); void* q=node_get_scene(*(void**)((char*)p+0x2c)); node_link(*(void**)((char*)q+0xe0),((void**)D_002FA620)[i*3],8); particle_system_restart(((void**)D_002FA624)[i*3]); ((float*)D_002FA628)[i*3]=g_game_time; }
 
 /* Sets up a particle emitter: allocates its block into *emitter, fills the
    120-byte velocity table (random directions and speeds) and the 48-byte position

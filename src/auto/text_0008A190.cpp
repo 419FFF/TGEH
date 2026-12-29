@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 
-void *_func_0008A190(unsigned int p1,unsigned int p2){extern int D_002FDF78,D_002FDF70,D_002FDF74,D_002FDF7C;extern int D_0030809C;int _func_0012F120(...);int node_unlink(...);int node_set_matrix(...);int node_commit_matrix(...);int _func_00110550(...);int _func_0011DED0(...);__declspec(align(16)) char local[64];unsigned int i=0;int *q=&D_002FDF78;do{if(*q==0){int off;int *slot;_func_0012F120(local);off=i*16;slot=(int*)((char*)&D_002FDF70+off);node_unlink(D_0030809C,*slot);node_set_matrix(*slot,local,0);node_commit_matrix(*slot);_func_00110550(p1,*slot,8);_func_0011DED0(*(int*)((char*)&D_002FDF74+off));*(int*)((char*)&D_002FDF7C+off)=p2;*(int*)((char*)&D_002FDF78+off)=1;return slot;}i++;q+=4;}while(i<10);return 0;}
+void *_func_0008A190(unsigned int p1,unsigned int p2){extern int D_002FDF78,D_002FDF70,D_002FDF74,D_002FDF7C;extern int D_0030809C;int _func_0012F120(...);int node_unlink(...);int node_set_matrix(...);int node_commit_matrix(...);int _func_00110550(...);int particle_system_restart(...);__declspec(align(16)) char local[64];unsigned int i=0;int *q=&D_002FDF78;do{if(*q==0){int off;int *slot;_func_0012F120(local);off=i*16;slot=(int*)((char*)&D_002FDF70+off);node_unlink(D_0030809C,*slot);node_set_matrix(*slot,local,0);node_commit_matrix(*slot);_func_00110550(p1,*slot,8);particle_system_restart(*(int*)((char*)&D_002FDF74+off));*(int*)((char*)&D_002FDF7C+off)=p2;*(int*)((char*)&D_002FDF78+off)=1;return slot;}i++;q+=4;}while(i<10);return 0;}
 
 void func_0008A230(undefined4 param_1, int param_2)
 {

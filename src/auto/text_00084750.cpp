@@ -308,7 +308,7 @@ void func_000854E0(int param_1, int result)
   extern char D_002FDD64[], D_002FDD70[];
   extern unsigned int D_002FDD80, D_002FDD90, D_002FDD94, D_003080F4;
   extern char D_002FDD74, D_002FDD84;
-  int node_copy_front_matrix(...), node_unlink(...), node_set_matrix(...), node_commit_matrix(...), node_get_scene(...), node_link(...), func_0011E3A0(...), func_0011DED0(...);
+  int node_copy_front_matrix(...), node_unlink(...), node_set_matrix(...), node_commit_matrix(...), node_get_scene(...), node_link(...), func_0011E3A0(...), particle_system_restart(...);
   float func_00131760(void);
   extern float float_0_1, D_001D29D8, D_001D2C00, D_001D27EC, D_001D28C0, float_1_0;
   unsigned int best = 999999999;
@@ -336,7 +336,7 @@ void func_000854E0(int param_1, int result)
   owner = node_get_scene(*(int *)(param_1 + 0x2c));
   node_link(*(int *)(owner + 0xe0), *slot, 8);
   func_0011E3A0(slot[1], &result);
-  func_0011DED0(slot[1]);
+  particle_system_restart(slot[1]);
   slot[3] = D_002FDD94++;
   if (result) {
     int actor = slot[1];

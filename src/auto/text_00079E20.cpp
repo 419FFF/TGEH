@@ -238,7 +238,7 @@ int *_func_0007A4D0(int param_1, int param_2)
     int node_get_scene(...);
     void node_link(...);
     void func_0011E3A0(...);
-    void func_0011DED0(...);
+    void particle_system_restart(...);
     __declspec(align(16)) char local[64];
     unsigned int i;
     int iVar = func_00103210(&D_001D6598);
@@ -259,7 +259,7 @@ int *_func_0007A4D0(int param_1, int param_2)
             iVar = node_get_scene(*(int *)(param_1 + 0x2c));
             node_link(*(int *)(iVar + 0xe0), *p, 8);
             func_0011E3A0(*(int *)((char *)D_002FA68C + off), param_1);
-            func_0011DED0(*(int *)((char *)D_002FA68C + off));
+            particle_system_restart(*(int *)((char *)D_002FA68C + off));
             *(int *)((char *)D_002FA694 + off) = param_2;
             *(int *)((char *)D_002FA690 + off) = 1;
             return p;
