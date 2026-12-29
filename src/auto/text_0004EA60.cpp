@@ -30,7 +30,7 @@ void draw_animated_object_lines(void)
   int func_0012F7A0(...);
   int render_disable_lights(...);
   int render_apply_material(...);
-  int func_00136AE0(...);
+  int render_draw_vertices(...);
   __declspec(align(16)) int matrixOrRenderState[24];
   AnimatedObjectLine lines[MaxAnimatedObjectLines];
   int frontMatrix;
@@ -80,7 +80,7 @@ void draw_animated_object_lines(void)
       matrixOrRenderState[17] = 1;
       matrixOrRenderState[19] = 2;
       render_apply_material(matrixOrRenderState);
-      func_00136AE0(LineListPrimitive, lineCount * 2, lines);
+      render_draw_vertices(LineListPrimitive, lineCount * 2, lines);
     }
   }
 }

@@ -210,7 +210,7 @@ void camera_set_viewport(float x0, float x1, float y1, float y0)
   RtlLeaveCriticalSection(&g_texture_lock);
 }
 
-void func_00136AE0(void) {
+void render_draw_vertices(void) {
     int func_00137B20(...);
     func_00137B20();
 }
