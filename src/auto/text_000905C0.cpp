@@ -286,7 +286,7 @@ void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
   extern undefined g_sleepyZsSlot2;
   extern int g_sleepyZsSlot3Sequence;
   extern undefined g_sleepyZsSlot3;
-  extern int D_003041B4;
+  extern int g_sleepyZsSlot4Sequence;
   extern undefined g_sleepyZsSlot4;
   int mesh_get_bone_matrix(...);
   int node_copy_front_matrix(...);
@@ -319,8 +319,8 @@ void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
     oldest = g_sleepyZsSlot3Sequence;
     slot = (int *)&g_sleepyZsSlot3;
   }
-  if (D_003041B4 < oldest) {
-    oldest = D_003041B4;
+  if (g_sleepyZsSlot4Sequence < oldest) {
+    oldest = g_sleepyZsSlot4Sequence;
     slot = (int *)&g_sleepyZsSlot4;
   }
   mesh_get_bone_matrix(*(int *)(param_1 + 0x98), param_2, &bone);
