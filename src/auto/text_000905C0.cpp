@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include <string.h>
+#include "sleepy_zs.h"
 static int D_0030414C;
 
 // Places an effect emitter's spawn point above the source object and sets the particle
@@ -277,7 +278,8 @@ void func_00091050(void) { extern int g_sleepyZsSlots,D_003041BC; int func_00116
 
 void func_00091080(void) { extern int D_003041E0; extern unsigned char D_003041E4[]; extern int D_003041BC[]; extern float D_001D4210,D_001D27AC,D_001D2B64,D_001D27D4; float Sin(int); int func_001313C0(float); int i; if(D_003041E0){for(i=0;i<8;i++){float a=(float)D_003041BC[i]*D_001D27AC*D_001D4210;D_003041E4[i]=(unsigned char)((float)func_001313C0(Sin(*(int*)&a)*D_001D2B64)+D_001D27D4);if(++D_003041BC[i]>0x28)D_003041BC[i]=0;}}D_003041E0=0;}
 
-void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
+// Restart the lowest-sequence SleepyZs emitter above the actor's bone, keeping it upright.
+void spawn_sleepy_zs(int actor, unsigned int boneIndex, float heightOffset)
 {
   extern int g_sleepyZsSlot0Sequence;
   extern int g_sleepyZsSlot1Sequence;
@@ -294,39 +296,38 @@ void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
   int node_unlink(...), node_set_matrix(...), node_commit_matrix(...), node_get_scene(...), node_link(...), func_0011CFC0(...), particle_system_restart(...);
   extern int g_sleepyZsSequence;
   extern undefined g_sleepyZsSlots;
-  struct __declspec(align(16)) Mat { float m[4][4]; };
-  Mat world;
-  Mat parent;
-  Mat bone;
-  int *child;
+  SleepyZsMatrix world;
+  SleepyZsMatrix parent;
+  SleepyZsMatrix bone;
+  int *existingLink;
   int scene;
-  int *slot = 0;
-  int oldest = 999;
+  SleepyZsSlot *slot = 0;
+  int lowestSequence = 999;
 
-  if (g_sleepyZsSlot0Sequence < oldest) {
-    oldest = g_sleepyZsSlot0Sequence;
-    slot = (int *)&g_sleepyZsSlots;
+  if (g_sleepyZsSlot0Sequence < lowestSequence) {
+    lowestSequence = g_sleepyZsSlot0Sequence;
+    slot = (SleepyZsSlot *)&g_sleepyZsSlots;
   }
-  if (g_sleepyZsSlot1Sequence < oldest) {
-    oldest = g_sleepyZsSlot1Sequence;
-    slot = (int *)&g_sleepyZsSlot1;
+  if (g_sleepyZsSlot1Sequence < lowestSequence) {
+    lowestSequence = g_sleepyZsSlot1Sequence;
+    slot = (SleepyZsSlot *)&g_sleepyZsSlot1;
   }
-  if (g_sleepyZsSlot2Sequence < oldest) {
-    oldest = g_sleepyZsSlot2Sequence;
-    slot = (int *)&g_sleepyZsSlot2;
+  if (g_sleepyZsSlot2Sequence < lowestSequence) {
+    lowestSequence = g_sleepyZsSlot2Sequence;
+    slot = (SleepyZsSlot *)&g_sleepyZsSlot2;
   }
-  if (g_sleepyZsSlot3Sequence < oldest) {
-    oldest = g_sleepyZsSlot3Sequence;
-    slot = (int *)&g_sleepyZsSlot3;
+  if (g_sleepyZsSlot3Sequence < lowestSequence) {
+    lowestSequence = g_sleepyZsSlot3Sequence;
+    slot = (SleepyZsSlot *)&g_sleepyZsSlot3;
   }
-  if (g_sleepyZsSlot4Sequence < oldest) {
-    oldest = g_sleepyZsSlot4Sequence;
-    slot = (int *)&g_sleepyZsSlot4;
+  if (g_sleepyZsSlot4Sequence < lowestSequence) {
+    lowestSequence = g_sleepyZsSlot4Sequence;
+    slot = (SleepyZsSlot *)&g_sleepyZsSlot4;
   }
-  mesh_get_bone_matrix(*(int *)(param_1 + 0x98), param_2, &bone);
-  node_copy_front_matrix(*(int *)(param_1 + 0x2c), &parent);
+  mesh_get_bone_matrix(*(int *)(actor + 0x98), boneIndex, &bone);
+  node_copy_front_matrix(*(int *)(actor + 0x2c), &parent);
   matrix_multiply(&world, &bone, &parent);
-  world.m[3][1] += param_3;
+  world.m[3][1] += heightOffset;
   world.m[0][0] = 1.0f;
   world.m[0][1] = 0.0f;
   world.m[0][2] = 0.0f;
@@ -336,20 +337,20 @@ void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
   world.m[2][0] = 0.0f;
   world.m[2][1] = 0.0f;
   world.m[2][2] = 1.0f;
-  child = *(int **)(*slot + 0x2c);
-  if (child != 0)
-    node_unlink(*slot, *child);
-  node_set_matrix(*slot, &world, 0);
-  node_commit_matrix(*slot);
-  scene = node_get_scene(*(int *)(param_1 + 0x2c));
-  node_link(*(int *)(scene + 0xe0), *slot, 8);
-  slot[2] = param_1;
-  slot[3] = g_sleepyZsSequence;
-  slot[4] = 0;
-  func_0011CFC0(slot[1] + 0x54, 0x40800000);
-  particle_system_restart(slot[1]);
+  existingLink = *(int **)(slot->node + 0x2c);
+  if (existingLink != 0)
+    node_unlink(slot->node, *existingLink);
+  node_set_matrix(slot->node, &world, 0);
+  node_commit_matrix(slot->node);
+  scene = node_get_scene(*(int *)(actor + 0x2c));
+  node_link(*(int *)(scene + 0xe0), slot->node, 8);
+  slot->actor = actor;
+  slot->sequence = g_sleepyZsSequence;
+  slot->stopping = 0;
+  func_0011CFC0(slot->particles + 0x54, 0x40800000);
+  particle_system_restart(slot->particles);
   g_sleepyZsSequence++;
-  if (g_sleepyZsSequence > 5)
+  if (g_sleepyZsSequence > SLEEPY_ZS_SLOT_COUNT)
     g_sleepyZsSequence = 0;
 }
 
