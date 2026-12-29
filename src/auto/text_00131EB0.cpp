@@ -273,7 +273,7 @@ static __declspec(noinline) void mesh_fill_vertex_streams(MeshBuffers *buffers, 
 void *func_00116A90(int, int, int);
 void heap_free(void *);
 
-static __declspec(noinline) void func_001325C0(MeshData *mesh)
+static __declspec(noinline) void mesh_free_skin_copy(MeshData *mesh)
 {
   if (mesh->positions) heap_free(mesh->positions);
   if (mesh->normals) heap_free(mesh->normals);
@@ -401,7 +401,7 @@ int mesh_buffers_create(int *arg)
     mesh_init_vertex_streams(buffers, vertices);
     mesh_fill_vertex_streams(buffers, mesh);
     memcpy(buffers->indices, mesh->indices, mesh->indexCount * 2);
-    func_001325C0(mesh);
+    mesh_free_skin_copy(mesh);
   } else {
     char *vertices = mem + buffers->indexCount * 2;
     memcpy(mem, mesh->indices, buffers->indexCount * 2);
