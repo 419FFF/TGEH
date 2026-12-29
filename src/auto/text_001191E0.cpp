@@ -187,7 +187,7 @@ void set_blend_factors(int self, int *args)
 {
   int stricmp_ci(...);
   int str_to_int(...);
-  extern undefined str_blend_zero, str_blend_one, D_001DF4F8, D_001DF4E8, D_001DF4DC, D_001DF4D0, D_001DF4C4, D_001DF4B4;
+  extern undefined str_blend_zero, str_blend_one, str_blend_src_colour, D_001DF4E8, D_001DF4DC, D_001DF4D0, D_001DF4C4, D_001DF4B4;
   int mode;
   uint i;
 
@@ -195,7 +195,7 @@ void set_blend_factors(int self, int *args)
     for (i = 0; i < 2; i++) {
       if (stricmp_ci(args[i], &str_blend_zero) == 0) mode = 0;
       else if (stricmp_ci(args[i], &str_blend_one) == 0) mode = 1;
-      else if (stricmp_ci(args[i], &D_001DF4F8) == 0) mode = 2;
+      else if (stricmp_ci(args[i], &str_blend_src_colour) == 0) mode = 2;
       else if (stricmp_ci(args[i], &D_001DF4E8) == 0) mode = 3;
       else if (stricmp_ci(args[i], &D_001DF4DC) == 0) mode = 4;
       else if (stricmp_ci(args[i], &D_001DF4D0) == 0) mode = 5;
