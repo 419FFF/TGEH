@@ -486,7 +486,7 @@ void func_0004D990(int obj)
   int asset_list_load(...);
   int func_00048720(...);
   extern int D_00307D10;
-  extern int D_002EEB88, D_002EEB80;
+  extern int D_002EEB88, g_animated_object_capacity;
   extern int *D_002EEB84;
   int heap_realloc(...);
   int func_0013E469(...);
@@ -515,13 +515,13 @@ void func_0004D990(int obj)
   frames = params->duration / params->kind[0x1d];
   p[0x1b] = func_00048720(D_00307D10, (unsigned int)frames * 2, p[0x96], obj);
   p[0] = 0;
-  if (D_002EEB88 == D_002EEB80) {
-    D_002EEB84 = (int *)heap_realloc(D_002EEB84, D_002EEB80 * 4 + 4, 1, 1);
-    D_002EEB84[D_002EEB80] = obj;
-    D_002EEB80++;
+  if (D_002EEB88 == g_animated_object_capacity) {
+    D_002EEB84 = (int *)heap_realloc(D_002EEB84, g_animated_object_capacity * 4 + 4, 1, 1);
+    D_002EEB84[g_animated_object_capacity] = obj;
+    g_animated_object_capacity++;
     D_002EEB88++;
   } else {
-    for (i = 0; i < D_002EEB80; i++) {
+    for (i = 0; i < g_animated_object_capacity; i++) {
       if (D_002EEB84[i] == 0) {
         D_002EEB84[i] = obj;
         D_002EEB88++;

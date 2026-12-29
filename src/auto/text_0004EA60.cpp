@@ -20,7 +20,7 @@ extern float _D_001D505C;
 extern float _D_001D290C;
 void draw_animated_object_lines(void)
 {
-  extern int D_002EEB80;
+  extern int g_animated_object_capacity;
   extern int *D_002EEB84;
   char func_00089430(void);
   int func_001100A0(...);
@@ -42,8 +42,8 @@ void draw_animated_object_lines(void)
   int *p;
 
   local_c = 0;
-  if (D_002EEB80 != 0) {
-    for (i = 0; i != D_002EEB80; i++) {
+  if (g_animated_object_capacity != 0) {
+    for (i = 0; i != g_animated_object_capacity; i++) {
       obj = (int *)D_002EEB84[i];
       if (obj != 0) {
         piVar2 = *(int **)((char *)obj + 0x110);
