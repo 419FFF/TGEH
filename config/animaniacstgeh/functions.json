@@ -562391,6 +562391,7 @@
   "func_00131D60": "file_read",
   "func_00131FD0": "file_at_end",
   "func_001321C0": "mesh_stream_count",
+  "func_00132210": "mesh_init_vertex_streams",
   "func_00132660": "mesh_copy_skin_data",
   "func_00132890": "build_morph_buffers",
   "func_00132950": "mesh_buffers_alloc",

@@ -195,7 +195,7 @@ int C_001321C0::mesh_stream_count(void)
   return iVar1;
 }
 
-static __declspec(noinline) char *func_00132210(MeshBuffers *buffers, char *mem)
+static __declspec(noinline) char *mesh_init_vertex_streams(MeshBuffers *buffers, char *mem)
 {
   unsigned int i = (buffers->flags & 0x40000) ? 3 : 0;
   for (; i < buffers->streamCount; i++) {
@@ -398,14 +398,14 @@ int mesh_buffers_create(int *arg)
     memcpy(mem, mesh->indices, buffers->indexCount * 2);
     mesh = mesh_copy_skin_data(mesh);
     mesh_build_bone_groups(buffers, mesh);
-    func_00132210(buffers, vertices);
+    mesh_init_vertex_streams(buffers, vertices);
     func_00132350(buffers, mesh);
     memcpy(buffers->indices, mesh->indices, mesh->indexCount * 2);
     func_001325C0(mesh);
   } else {
     char *vertices = mem + buffers->indexCount * 2;
     memcpy(mem, mesh->indices, buffers->indexCount * 2);
-    func_00132210(buffers, vertices);
+    mesh_init_vertex_streams(buffers, vertices);
     func_00132350(buffers, mesh);
   }
   func_00136440();
