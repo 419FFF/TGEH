@@ -280,7 +280,7 @@ void func_00091080(void) { extern int D_003041E0; extern unsigned char D_003041E
 void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
 {
   extern int g_sleepyZsSlot0Sequence;
-  extern int D_00304178;
+  extern int g_sleepyZsSlot1Sequence;
   extern undefined g_sleepyZsSlot1;
   extern int D_0030418C;
   extern undefined D_00304180;
@@ -307,8 +307,8 @@ void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
     oldest = g_sleepyZsSlot0Sequence;
     slot = (int *)&g_sleepyZsSlots;
   }
-  if (D_00304178 < oldest) {
-    oldest = D_00304178;
+  if (g_sleepyZsSlot1Sequence < oldest) {
+    oldest = g_sleepyZsSlot1Sequence;
     slot = (int *)&g_sleepyZsSlot1;
   }
   if (D_0030418C < oldest) {
