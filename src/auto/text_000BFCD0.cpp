@@ -42,7 +42,7 @@ static __forceinline float *vec4_set(float *v, float x, float y, float z, float 
 void _func_000BFCD0(void)
 {
   extern char D_001D9794, D_001D9A04, D_0000FFFF, D_001D99E4, D_001D99D0, D_001D99AC, D_001D998C;
-  extern char D_001D9970, D_001D381C, D_001D9874, D_001D9860, D_001D984C, D_001D69C8, D_001D9958;
+  extern char D_001D9970, str_animation_frames_hit, D_001D9874, D_001D9860, D_001D984C, D_001D69C8, D_001D9958;
   extern char D_001D9894, D_001D993C, D_001D9888, D_001D9920, D_001D28FC, D_001D9904;
   extern char D_001E4824[];
   extern int D_00314D90, D_00314E44, D_00314D94, g_player, D_00314DE0, D_00314E4C, D_00314E40;
@@ -376,7 +376,7 @@ void _func_000BFCD0(void)
     case 0:
     case 2:
     case 4:
-      anim = object_get_property(object, &D_001D381C, 0);
+      anim = object_get_property(object, &str_animation_frames_hit, 0);
       break;
     }
     if (anim)
