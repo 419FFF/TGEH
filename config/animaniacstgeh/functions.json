@@ -562229,6 +562229,7 @@
   "func_00034360": "Actor_UpdateAnim",
   "func_000397C0": "player_land_in_liquid",
   "func_0003A710": "Air_Update",
+  "func_0003ABB0": "deactivate_hand_and_knee_suckers",
   "func_0003AD10": "StepUp_Init",
   "func_00042150": "slide_state_update",
   "func_00043710": "update_player_guarded",

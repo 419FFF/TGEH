@@ -33,7 +33,7 @@ struct TraceHit {
 struct V3_0003AD10 { int x, y, z; };
 #pragma optimize("y", on)
 
-void _func_0003ABB0(int *param)
+void deactivate_hand_and_knee_suckers(int *param)
 {
   int _func_0013E469(...); int find_object_by_name(...); int _func_0009D280(...);
   extern int _D_001D4564, _D_001D4550, _D_001D453C, _D_001D4528;
@@ -67,7 +67,7 @@ void StepUp_Init(int param_1, int param_2)
   int mesh_get_bone_matrix(...);
   int anim_play(...);
   int vec3_sub(...);
-  void _func_0003ABB0(int);
+  void deactivate_hand_and_knee_suckers(int);
   int *anims;
   Mover *mover = (Mover *)param_2;
   __declspec(align(16)) struct { Mtx start, end; } m;
@@ -100,7 +100,7 @@ void StepUp_Init(int param_1, int param_2)
   }
   mover->vel.Set(0, 0, 0);
   mover->alpha = 0x75;
-  _func_0003ABB0(param_1);
+  deactivate_hand_and_knee_suckers(param_1);
 }
 
 #pragma optimize("", on)
