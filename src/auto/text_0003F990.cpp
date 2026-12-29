@@ -112,7 +112,7 @@ void _func_0003FC90(int variant, char *actor)
   extern char D_001D4A80, D_001D4A74, D_001D4A68, D_001D4A5C, D_001D4A50, D_001D4A44, D_001D4A38, D_001D4A2C, D_001D4A20, D_001D4A14, D_001D4A08, D_001D49FC, D_001D49F0, D_001D49E4, D_001D49D8, D_001D49D0, D_001D49C4, D_001D49B8, D_001D49AC, D_001D49A0, D_001D498C, D_001D4980, D_001D4974, D_001D4968, D_001D4958, D_001D494C, D_001D493C, D_001D492C, D_001D491C, D_001D490C, D_001D4904, D_001D48FC, D_001D48F4, D_001D48E4, D_001D48D8, D_001D48C8, D_001D48C0;
   extern char D_001D461C, D_001D48B4, D_001D48A8, D_001D489C, D_001D488C, D_001D4880, D_001D29C7;
   extern int actor_build_anim_set(int, const char *);
-  extern void _func_00131990(const char *);
+  extern void set_asset_path(const char *);
   char name[64];
   char path[128];
   if (variant == D_003080B0) {
@@ -128,7 +128,7 @@ void _func_0003FC90(int variant, char *actor)
   strcpy(path, "models/");
   strcat(path, name);
   strcat(path, "/");
-  _func_00131990(path);
+  set_asset_path(path);
   *(int *)(actor + 0x238) = actor_build_anim_set(variant, &D_001D4A80);
   *(int *)(actor + 0x23c) = actor_build_anim_set(variant, &D_001D4A74);
   *(int *)(actor + 0x240) = actor_build_anim_set(variant, &D_001D4A68);
@@ -180,13 +180,13 @@ void _func_0003FC90(int variant, char *actor)
     *(int *)(actor + 0x2a8) = actor_build_anim_set(variant, &D_001D488C);
     *(int *)(actor + 0x2ac) = actor_build_anim_set(variant, &D_001D4880);
   }
-  _func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
 }
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 #pragma optimize("s", on)
-void _func_00040000(int key, char *self) { extern int D_00307D00, D_003080B0; extern char D_001D461C, D_001D48B4, D_001D48A8, D_001D489C, D_001D488C, D_001D4880, D_001D29C7; extern int actor_build_anim_set(int, const char *); extern void _func_00131990(const char *); if (key == D_00307D00) { int a = actor_build_anim_set(key,&D_001D461C); *(int *)(self+0x298) = a; int b = actor_build_anim_set(key,&D_001D48B4); *(int *)(self+0x2e0) = b; } if (key == D_003080B0) { int a = actor_build_anim_set(key,&D_001D48A8); *(int *)(self+0x2a0) = a; int b = actor_build_anim_set(key,&D_001D489C); *(int *)(self+0x2a4) = b; int c = actor_build_anim_set(key,&D_001D488C); *(int *)(self+0x2a8) = c; int d = actor_build_anim_set(key,&D_001D4880); *(int *)(self+0x2ac) = d; } _func_00131990(&D_001D29C7); }
+void _func_00040000(int key, char *self) { extern int D_00307D00, D_003080B0; extern char D_001D461C, D_001D48B4, D_001D48A8, D_001D489C, D_001D488C, D_001D4880, D_001D29C7; extern int actor_build_anim_set(int, const char *); extern void set_asset_path(const char *); if (key == D_00307D00) { int a = actor_build_anim_set(key,&D_001D461C); *(int *)(self+0x298) = a; int b = actor_build_anim_set(key,&D_001D48B4); *(int *)(self+0x2e0) = b; } if (key == D_003080B0) { int a = actor_build_anim_set(key,&D_001D48A8); *(int *)(self+0x2a0) = a; int b = actor_build_anim_set(key,&D_001D489C); *(int *)(self+0x2a4) = b; int c = actor_build_anim_set(key,&D_001D488C); *(int *)(self+0x2a8) = c; int d = actor_build_anim_set(key,&D_001D4880); *(int *)(self+0x2ac) = d; } set_asset_path(&D_001D29C7); }
 #pragma optimize("", on)
 void func_000400A0(char a0) {
     extern char D_002EEAA2;

@@ -497,7 +497,7 @@ void func_0004D990(int obj)
   float angle_from_xz(float, float);
   int set_actor_model_path(...);
   int actor_build_anim_set(...);
-  int func_00131990(...);
+  int set_asset_path(...);
   __declspec(align(16)) struct Matrix { float m[4][4]; };
   struct Params { float *kind; float duration; };
   Matrix matrix;
@@ -551,7 +551,7 @@ void func_0004D990(int obj)
   set_actor_model_path(obj);
   p[0x98] = actor_build_anim_set(obj, &D_001D2C10);
   p[0x99] = actor_build_anim_set(obj, &D_001D5024);
-  func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
   p[0x9a] = -1;
 }
 

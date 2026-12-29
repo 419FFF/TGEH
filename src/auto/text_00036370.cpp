@@ -81,7 +81,7 @@ struct S8 { char c[8]; };
 extern S10 D_001D42F8;
 extern S6 D_001D42F0;
 extern S8 D_001D2E34;
-int _func_00131990(...);
+int set_asset_path(...);
 int _func_00131310(...);
 int _func_0013E469(...);
 int actor_build_anim_set(...);
@@ -237,13 +237,13 @@ void __cdecl _func_00036820(int a, volatile int b)
   strcpy(buf, "models/");
   strcat(buf, name);
   strcat(buf, "/");
-  _func_00131990(buf);
+  set_asset_path(buf);
   n = (_func_00131310() & 3) + 1;
   _func_0013E469(buf, "idle%d", n);
   p[0xc4] = actor_build_anim_set(a, buf);
   _func_0013E469(buf, "AnimationFramesIdle%d", n);
   p[0xc6] = object_get_property(a, buf, 0);
-  _func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
 }
 
 void func_00036970(int param_1, int param_2)
@@ -274,13 +274,13 @@ void __cdecl _func_000369B0(int a, int *p)
   *(S8 *)buf = D_001D2E34;
   strcat(buf, name);
   strcat(buf, "/");
-  _func_00131990(buf);
+  set_asset_path(buf);
   unsigned n = _func_00131310();
   _func_0013E469(buf, "swimidle%d", (n & 3) + 1);
   q[0] = actor_build_anim_set(a, buf);
   _func_0013E469(buf, "AnimationFramesSwimIdle%d", (n & 3) + 1);
   q[2] = object_get_property(a, buf, 0);
-  _func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
 }
 
 void func_00036B00(int param_1, int param_2)

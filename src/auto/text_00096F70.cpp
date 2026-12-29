@@ -49,7 +49,7 @@ void _func_00096F70(MeshModel *model)
   MeshData *func_00096230(MeshRender *);
   void func_00096E40(MeshModel *);
   char **func_0009C7A0(MeshModel *, void *, int);
-  void func_00131990(void *);
+  void set_asset_path(void *);
   int func_0011BF40(char *, int);
   int func_0011BDD0(int, int);
   void node_copy_front_matrix(MeshRender *, MeshMatrix *);
@@ -100,10 +100,10 @@ void _func_00096F70(MeshModel *model)
     {
     }
   }
-  func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
   render->image = func_0011BF40(*name, 0);
   render->texture = func_0011BDD0(render->image, 0);
-  func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
   __imp__RtlLeaveCriticalSection(&g_texture_lock);
   node_copy_front_matrix(model->render, &matrix);
   render->height = matrix.m[3][1];

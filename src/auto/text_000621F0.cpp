@@ -475,7 +475,7 @@ void func_00063000(void)
   extern undefined4 D_00326110;
   extern undefined D_002EF4AC;
   int func_000688D0(...);
-  int func_00131990(...);
+  int set_asset_path(...);
   extern undefined D_001D54B8;
   extern undefined4 D_002EF480;
   int func_0011BF40(...);
@@ -489,12 +489,12 @@ void func_00063000(void)
   D_002EF494 = object_create(((undefined *)&D_001D54CC),D_00326110,0xe0);
   D_002EF4AC = 0;
   func_000688D0();
-  func_00131990(((undefined *)&D_001D54B8));
+  set_asset_path(((undefined *)&D_001D54B8));
   D_002EF480 = func_0011BF40(((undefined *)&D_001D54A8),0);
   D_002EF420 = func_0011BF40(((undefined *)&D_001D5498),0);
   D_002EF47C = func_0011BDD0(D_002EF480,0);
   D_002EF41C = func_0011BDD0(D_002EF420,0);
-  func_00131990(((undefined *)&D_001D29C7));
+  set_asset_path(((undefined *)&D_001D29C7));
   func_000688D0();
   return;
 }

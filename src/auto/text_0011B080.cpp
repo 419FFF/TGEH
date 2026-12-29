@@ -469,7 +469,7 @@ void func_0011BCA0(int param_1, char param_2)
   extern volatile int D_003278B0, D_003268E8;
   static int D_003278A4;
   int func_0013AF50(...), func_0013AF70(...), func_0011B690(...), func_0013B050(...), func_0013B280(...);
-  int func_001319B0(...), func_00131990(...), func_0011B760(...), func_0011C3E0(...);
+  int func_001319B0(...), set_asset_path(...), func_0011B760(...), func_0011C3E0(...);
   int v;
   char local_100[256];
 
@@ -500,9 +500,9 @@ void func_0011BCA0(int param_1, char param_2)
     }
     func_0013AF70(D_003278A8);
     func_001319B0(local_100, 0x100);
-    func_00131990(*(int *)(param_1 + 0x20));
+    set_asset_path(*(int *)(param_1 + 0x20));
     v = func_0011B760(v, param_1);
-    func_00131990(local_100);
+    set_asset_path(local_100);
     func_0013AF50(D_003278A8);
     *(int *)(param_1 + 0x24) = v;
     *(unsigned char *)(param_1 + 0x18) = 2;

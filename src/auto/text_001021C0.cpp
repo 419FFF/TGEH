@@ -29,7 +29,7 @@ extern int D_00324EA0;
 extern int D_00324EAC;
 extern char D_001D29C7[];
 int func_001286C0(char *);
-void func_00131990(int);
+void set_asset_path(int);
 void func_00128990(int, int);
 void func_00128780(int, int, void *);
 void func_00128710(int, int, void *);

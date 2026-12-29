@@ -562432,6 +562432,7 @@
   "func_00131250": "Cos",
   "func_00131260": "acos_f",
   "func_00131270": "sincos_f",
+  "func_00131990": "set_asset_path",
   "func_00131C80": "file_open",
   "func_00131D10": "file_close",
   "func_00131D60": "file_read",

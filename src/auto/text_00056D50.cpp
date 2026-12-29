@@ -231,7 +231,7 @@ void init_frenzy_enemy(int param_1)
   int func_0009C7A0(...);
   int set_actor_model_path(...);
   int actor_build_anim_set(...);
-  int func_00131990(...);
+  int set_asset_path(...);
   int func_0009CD40(...);
   int node_copy_front_matrix(...);
   float angle_from_xz(...);
@@ -250,7 +250,7 @@ void init_frenzy_enemy(int param_1)
   set_actor_model_path(param_1);
   p[6] = actor_build_anim_set(param_1, &D_001D519C);
   p[5] = actor_build_anim_set(param_1, &D_001D518C);
-  func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
   q = (int *)func_0009CD40(param_1, &D_001D2940);
   if (q != 0) {
     p[0x1c] = q[0x15];

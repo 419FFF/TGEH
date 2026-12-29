@@ -9,7 +9,7 @@ extern int sound_find(int, char *);
 extern int find_object_by_name(char *);
 extern int func_0009CBF0(int, char *);
 extern float *object_get_property(int, char *, int);
-extern void func_00131990(char *);
+extern void set_asset_path(char *);
 extern int actor_build_anim_set(int *, char *);
 extern void func_000B6600(int);
 extern void func_000B54A0(int);
@@ -267,31 +267,31 @@ void goat_game_init(void)
     if (saved_count < 3)
         place_goat_object(goat_game.goats[2].object, D_001D9548);
 
-    func_00131990(D_001D9534);
+    set_asset_path(D_001D9534);
     goat_game.goats[0].animGrabbed = actor_build_anim_set((int *)goat_game.goats[0].object, D_001D9464);
     goat_game.goats[0].animIdle = actor_build_anim_set((int *)goat_game.goats[0].object, D_001D9480);
     goat_game.goats[0].animPawing = actor_build_anim_set((int *)goat_game.goats[0].object, D_001D952C);
     goat_game.goats[0].animRun = actor_build_anim_set((int *)goat_game.goats[0].object, D_001D9528);
     goat_game.goats[0].animStand = actor_build_anim_set((int *)goat_game.goats[0].object, D_001D4F0C);
     goat_game.goats[0].animTakenAway = actor_build_anim_set((int *)goat_game.goats[0].object, D_001D951C);
-    func_00131990(D_001D29C7);
-    func_00131990(D_001D9508);
+    set_asset_path(D_001D29C7);
+    set_asset_path(D_001D9508);
     goat_game.goats[1].animGrabbed = actor_build_anim_set((int *)goat_game.goats[1].object, D_001D9464);
     goat_game.goats[1].animIdle = actor_build_anim_set((int *)goat_game.goats[1].object, D_001D9480);
     goat_game.goats[1].animPawing = actor_build_anim_set((int *)goat_game.goats[1].object, D_001D952C);
     goat_game.goats[1].animRun = actor_build_anim_set((int *)goat_game.goats[1].object, D_001D9528);
     goat_game.goats[1].animStand = actor_build_anim_set((int *)goat_game.goats[1].object, D_001D4F0C);
     goat_game.goats[1].animTakenAway = actor_build_anim_set((int *)goat_game.goats[1].object, D_001D951C);
-    func_00131990(D_001D29C7);
-    func_00131990(D_001D94F4);
+    set_asset_path(D_001D29C7);
+    set_asset_path(D_001D94F4);
     goat_game.goats[2].animGrabbed = actor_build_anim_set((int *)goat_game.goats[2].object, D_001D9464);
     goat_game.goats[2].animIdle = actor_build_anim_set((int *)goat_game.goats[2].object, D_001D9480);
     goat_game.goats[2].animPawing = actor_build_anim_set((int *)goat_game.goats[2].object, D_001D952C);
     goat_game.goats[2].animRun = actor_build_anim_set((int *)goat_game.goats[2].object, D_001D9528);
     goat_game.goats[2].animStand = actor_build_anim_set((int *)goat_game.goats[2].object, D_001D4F0C);
     goat_game.goats[2].animTakenAway = actor_build_anim_set((int *)goat_game.goats[2].object, D_001D951C);
-    func_00131990(D_001D29C7);
-    func_00131990(D_001D94E4);
+    set_asset_path(D_001D29C7);
+    set_asset_path(D_001D94E4);
     goat_game.troll.animAppear = actor_build_anim_set((int *)goat_game.troll.object, D_001D9444);
     goat_game.troll.animAttack = actor_build_anim_set((int *)goat_game.troll.object, D_001D943C);
     goat_game.troll.animGetHit = actor_build_anim_set((int *)goat_game.troll.object, D_001D9428);
@@ -300,7 +300,7 @@ void goat_game_init(void)
     goat_game.troll.animGrabGoat = actor_build_anim_set((int *)goat_game.troll.object, D_001D9414);
     goat_game.troll.animRetreatWithGoat = actor_build_anim_set((int *)goat_game.troll.object, D_001D94D4);
     goat_game.troll.animStand = actor_build_anim_set((int *)goat_game.troll.object, D_001D4F0C);
-    func_00131990(D_001D29C7);
+    set_asset_path(D_001D29C7);
 
     goat_game.state = 0;
     func_001007B0(*(int *)(g_player + 0x2c));

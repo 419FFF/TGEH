@@ -324,7 +324,7 @@ void func_000E9740(void)
   int find_object_by_name(...);
   void node_copy_front_matrix(int, float *);
   void node_set_matrix(int, const float *, int);
-  void func_00131990(...);
+  void set_asset_path(...);
   int actor_build_anim_set(...);
   void object_activate(...);
   float Cos(float);
@@ -355,18 +355,18 @@ void func_000E9740(void)
   node_copy_front_matrix(find_node(&D_001DC6BC), object_xform);
   node_set_matrix(object_node(obj), object_xform, 1);
 
-  func_00131990(&D_001D9508);
+  set_asset_path(&D_001D9508);
   D_00323E9C = actor_build_anim_set(D_00323E88, &D_001D9480);
   D_00323EA0 = actor_build_anim_set(D_00323E88, &D_001D9480);
   D_00323EA4 = actor_build_anim_set(D_00323E88, &D_001D9480);
   D_00323EA8 = actor_build_anim_set(D_00323E88, &D_001D9480);
-  func_00131990(&D_001D29C7);
-  func_00131990(&D_001D94E4);
+  set_asset_path(&D_001D29C7);
+  set_asset_path(&D_001D94E4);
   D_00323EB8 = actor_build_anim_set(D_00323EAC, &D_001D9480);
   D_00323EBC = actor_build_anim_set(D_00323EAC, &D_001DC6B0);
   D_00323EC0 = actor_build_anim_set(D_00323EAC, &D_001DC6B0);
   D_00323EC4 = actor_build_anim_set(D_00323EAC, &D_001D9480);
-  func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
 
   D_00323E84 = 0;
   D_00323E80 = 0;

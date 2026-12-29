@@ -30,7 +30,7 @@ void func_001085D0(void)
   extern char D_001D88E8;
   int func_00117130(...);
   int func_001319B0(...);
-  int func_00131990(...);
+  int set_asset_path(...);
   extern char D_001D74E0;
   int func_00125E80(...);
   extern char D_001DEB70;
@@ -169,9 +169,9 @@ void func_001085D0(void)
   func_00125D20(group, &D_001D8860, &func_00107410);
   func_00117130();
   func_001319B0(path, 0x80);
-  func_00131990(&D_001D74E0);
+  set_asset_path(&D_001D74E0);
   func_00125E80(&D_001DEB70, 0);
-  func_00131990(path);
+  set_asset_path(path);
   func_00125D90(root);
   D_00325210 = func_001076A0(&D_001DEB64, &func_00108090);
   D_00325178 = func_001076A0(&D_001DEB54, &func_00108120);

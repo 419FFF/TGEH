@@ -90,7 +90,7 @@ extern int _D_002FBA98[21];
 extern char _D_001D29C7[], _D_001D6788[];
 int _func_0013C000(...);
 int _func_000688D0(...);
-int _func_00131990(...);
+int set_asset_path(...);
 int _func_0011BF40(...);
 int _func_0011BDD0(...);
 void _func_00080BE0(void)
@@ -98,9 +98,9 @@ void _func_00080BE0(void)
     if (_D_002FBAF0 != 0 && _D_002FBA94 == 0) {
         _D_002FBA94 = _func_0013C000(_D_002FBAF0);
         _func_000688D0();
-        _func_00131990(_D_001D29C7);
+        set_asset_path(_D_001D29C7);
         _D_002FBAF4 = _func_0011BF40(_D_001D6788, 0);
-        _func_00131990(_D_001D29C7);
+        set_asset_path(_D_001D29C7);
         _D_002FBAEC = _func_0011BDD0(_D_002FBAF4, 0);
         _func_000688D0();
         memset(_D_002FBA98, 0, 0x54);

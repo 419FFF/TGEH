@@ -125,7 +125,7 @@ void _func_0011C1D0(void)
     extern void func_0013AF50(int);
     extern void func_0013AF70(int);
     extern int func_0011B690(int);
-    extern void func_00131990(int);
+    extern void set_asset_path(int);
     extern int func_0011B760(int, unsigned int);
     extern void func_0011B990(unsigned int);
     extern void func_0011BB00(unsigned int);
@@ -142,7 +142,7 @@ void _func_0011C1D0(void)
             if (st == 1) {
                 func_0013AF70(D_003278A8);
                 int r = func_0011B690(CUR->a);
-                func_00131990(CUR->b);
+                set_asset_path(CUR->b);
                 r = func_0011B760(r, D_00326900[0]);
                 func_0013AF50(D_003278A8);
                 CUR->c = r;

@@ -154,7 +154,7 @@ void _func_0006F990(void)
     }
 }
 
-void func_0006FC30(void) { extern char _func_00100D90(void); extern void _func_000688D0(void); extern int _func_00131990(int); extern int _func_0011BF40(int,int); extern int D_001E46C0; extern int D_001E3CE0[27][4]; extern int D_002FA0A8[135]; extern int D_002FA0AC[108]; extern int D_002FA2C4; extern char D_001D29C7; unsigned int i,j; int x; if(!_func_00100D90()) return; _func_000688D0(); _func_00131990(D_001E46C0); for(i=0;i<27;i++){ for(j=0;j<4;j++){ x=D_001E3CE0[i][j]; if(!x) break; D_002FA0AC[i*5+j]=_func_0011BF40(x,0); D_002FA0A8[i*5]=j+1; } } D_002FA2C4=0; _func_00131990((int)&D_001D29C7); _func_000688D0(); }
+void func_0006FC30(void) { extern char _func_00100D90(void); extern void _func_000688D0(void); extern int set_asset_path(int); extern int _func_0011BF40(int,int); extern int D_001E46C0; extern int D_001E3CE0[27][4]; extern int D_002FA0A8[135]; extern int D_002FA0AC[108]; extern int D_002FA2C4; extern char D_001D29C7; unsigned int i,j; int x; if(!_func_00100D90()) return; _func_000688D0(); set_asset_path(D_001E46C0); for(i=0;i<27;i++){ for(j=0;j<4;j++){ x=D_001E3CE0[i][j]; if(!x) break; D_002FA0AC[i*5+j]=_func_0011BF40(x,0); D_002FA0A8[i*5]=j+1; } } D_002FA2C4=0; set_asset_path((int)&D_001D29C7); _func_000688D0(); }
 
 void func_0006FCE0(void)
 {

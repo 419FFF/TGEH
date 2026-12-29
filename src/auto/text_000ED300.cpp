@@ -48,15 +48,15 @@ void func_000ED480(void)
   extern char D_001D29C7, D_001D5CC4, D_001D788C, D_001DC9E4, D_001DC9CC, D_001DC9B4, D_001DC99C, D_001DC984;
   extern int D_003245F0, D_003245CC, D_003245AC, D_003245D0, D_003245B0, D_003245D4, D_003245B4, D_003245D8, D_003245B8;
   extern int D_003245A8, D_003245EC, D_00313B00, D_003245A4;
-  int func_000688D0(...), func_00131780(...), func_00131990(...), func_00120BF0(...);
+  int func_000688D0(...), func_00131780(...), set_asset_path(...), func_00120BF0(...);
   int func_0011BF40(...), func_0011BDD0(...), func_0013B380(...), func_0006E860(...), func_0006E9B0(...);
   func_000688D0();
   func_00131780(&D_001D5CC4, &D_001D29C7);
   func_000688D0();
   func_000688D0();
-  func_00131990(&D_001D788C);
+  set_asset_path(&D_001D788C);
   D_003245F0 = func_00120BF0(&D_001DC9E4);
-  func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
   func_000688D0();
   func_000688D0();
   D_003245CC = func_0011BF40(&D_001DC9CC, 0);

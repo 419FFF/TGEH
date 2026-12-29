@@ -36,7 +36,7 @@ void _func_000990F0(void)
   int func_00116A90(int, int, int);
   void func_0012F120(void *);
   void func_000688D0(void);
-  void func_00131990(char *);
+  void set_asset_path(char *);
   int func_0011BF40(char *, int);
   int func_0011BDD0(int, int);
   int func_0013C000(int);
@@ -55,7 +55,7 @@ void _func_000990F0(void)
   D_00307CB0 = (Precip *)func_00116A90(sizeof(Precip), 1, 1);
   func_0012F120(D_00307CB0->matrix);
   func_000688D0();
-  func_00131990(D_001D29C7);
+  set_asset_path(D_001D29C7);
   int fileHandle;
   if (D_00313B54 == 7) {
     fileHandle = func_0011BF40(D_001D7268, 0);
@@ -67,7 +67,7 @@ void _func_000990F0(void)
     p->count = 200;
   }
   p->file = fileHandle;
-  func_00131990(D_001D29C7);
+  set_asset_path(D_001D29C7);
   D_00307CB0->texture = func_0011BDD0(D_00307CB0->file, 0);
   func_000688D0();
   p = D_00307CB0;

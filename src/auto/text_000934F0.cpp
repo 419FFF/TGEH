@@ -193,7 +193,7 @@ void func_00093CA0(int p)
     int func_00093BC0(...);
     int object_get_property(...);
     int func_000688D0(...);
-    int func_00131990(...);
+    int set_asset_path(...);
     int func_0011BF40(...);
     int func_0011BDD0(...);
     S_00306E68 *g;
@@ -210,13 +210,13 @@ void func_00093CA0(int p)
     func_00093BC0();
     object_get_property(p, D_001D6BFC, 0);
     func_000688D0();
-    func_00131990(D_001D29C7);
+    set_asset_path(D_001D29C7);
     if (*(int *)((char *)D_00306E68 + 0x508) == 0) {
         r = func_0011BF40(D_001D7184, 0);
         *(int *)((char *)D_00306E68 + 0x508) = r;
         *(int *)((char *)D_00306E68 + 0x50c) = func_0011BDD0(r, 0);
     }
-    func_00131990(D_001D29C7);
+    set_asset_path(D_001D29C7);
     func_000688D0();
 }
 
@@ -397,6 +397,6 @@ int func_00096230(undefined4);
 int func_00096E40(void*);
 int func_00093BC0();
 int object_get_property(void*, undefined*, int);
-int func_00131990(int);
+int set_asset_path(int);
 int func_0011BF40(int, int);
 int func_0011BDD0(int, int);

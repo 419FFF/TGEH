@@ -682,16 +682,16 @@ extern "C" char *strcat(char *, const char *);
 #pragma intrinsic(strcpy, strcat)
 void _func_0003BBE0(int a, undefined4 *p)
 {
-  int _func_00131990(...);
+  int set_asset_path(...);
   int actor_build_anim_set(...);
   extern char D_001D461C[];
   extern char D_001D29C7[];
   int buf[0x20];
   strcpy((char *)buf, "models/");
   strcat((char *)buf, "wakko/");
-  _func_00131990((char *)buf);
+  set_asset_path((char *)buf);
   p[0xa6] = actor_build_anim_set(a, D_001D461C);
-  _func_00131990(D_001D29C7);
+  set_asset_path(D_001D29C7);
   *p = 0x35;
 }
 void _func_0003BC70(int a, undefined4 *p) { char _func_000A21A0(...); int object_get_property(...); int _func_000A1D10(...); int find_object_by_name(...); int _func_0009D280(...); extern undefined D_001D462C,D_001D45E0; char c=_func_000A21A0(p[0xa6]); if(c) { int *q=(int*)object_get_property(a,&D_001D462C,0); _func_000A1D10(p[0xa6],1,q[0],q[1],0x41a00000,0); *p=0x36; _func_0009D280(find_object_by_name(&D_001D45E0)); } }

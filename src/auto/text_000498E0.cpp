@@ -216,7 +216,7 @@ void func_00049F90(int *p)
   void node_commit_matrix(int);
   void set_actor_model_path(int *);
   int actor_build_anim_set(int *, char *);
-  void func_00131990(char *);
+  void set_asset_path(char *);
   __declspec(align(16)) float m[16];
   int v[3];
   int *cfg = p + 0x17c / 4;
@@ -285,7 +285,7 @@ void func_00049F90(int *p)
   state[0x14] = actor_build_anim_set(p, D_001D4ED4);
   state[0x15] = actor_build_anim_set(p, D_001D4EC4);
   state[0x16] = actor_build_anim_set(p, D_001D4904);
-  func_00131990(D_001D29C7);
+  set_asset_path(D_001D29C7);
 }
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)

@@ -157,7 +157,7 @@ void func_000BBB90(void)
   int func_00110330(int, int);
   int vec3_sub(void *, void *, void *);
   float sqrt_f(float);
-  int func_00131990(...);
+  int set_asset_path(...);
   int actor_build_anim_set(int, void *);
   int object_activate(int);
   int func_0009CBF0(int, void *);
@@ -213,27 +213,27 @@ void func_000BBB90(void)
     *((float *) (((char *) (&D_0031450C)) + (i * 0x1f0))) = -sqrt_f((v[0] * v[0]) + (v[2] * v[2]));
     if (i == 0)
     {
-      func_00131990(&D_001D92F0);
+      set_asset_path(&D_001D92F0);
     }
     else
       if (i == 1)
     {
-      func_00131990(&D_001D92DC);
+      set_asset_path(&D_001D92DC);
     }
     else
       if (i == 2)
     {
-      func_00131990(&D_001D92C8);
+      set_asset_path(&D_001D92C8);
     }
     else
       if (i == 3)
     {
-      func_00131990(&D_001D92B4);
+      set_asset_path(&D_001D92B4);
     }
     SLOT(D_00314510, i) = actor_build_anim_set(SLOT(D_0031441C, i), &D_001D92A4);
     SLOT(D_00314514, i) = actor_build_anim_set(SLOT(D_0031441C, i), &D_001D9294);
     SLOT(D_00314518, i) = actor_build_anim_set(SLOT(D_0031441C, i), &D_001D9284);
-    func_00131990(&D_001D29C7);
+    set_asset_path(&D_001D29C7);
   }
 
   func_00110330(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3BB0, 0), 0);

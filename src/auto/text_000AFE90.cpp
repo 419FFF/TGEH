@@ -405,7 +405,7 @@ void func_000B0730(int config)
   extern int D_00313B1C;
   int func_00116A90(...);
   extern char D_0000FA00;
-  int func_00131990(...);
+  int set_asset_path(...);
   unsigned int zero;
   extern char D_001D788C;
   extern int D_00313A74;
@@ -477,11 +477,11 @@ void func_000B0730(int config)
   func_00100C10((float) (((double) ((int) D_00313A7C)) * float_0_1));
   D_00313B1C = func_00116A90(0xFA00, 1, 1);
   func_000688D0();
-  func_00131990(&D_001D788C);
+  set_asset_path(&D_001D788C);
   D_00313A74 = func_00120BF0(&D_001D8B38);
   D_00313AB8 = func_00120BF0(&D_001D8B2C);
   _ReadWriteBarrier();
-  func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
   func_000688D0();
   func_00120F80(0x40000000, 0x40000000);
   D_00313B60 = camera_create(&D_001D8B1C);

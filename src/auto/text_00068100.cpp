@@ -396,7 +396,7 @@ typedef struct {
 } S_D_002F7E58;
 
 // Global constants and data areas
-extern void _func_00131990(const char*);
+extern void set_asset_path(const char*);
 extern void _func_00067E30();
 extern int _func_00131A10(char buffer[128]);
 extern void _func_001392E0(char buffer[128], const void* ptr, int type, int v1, int v2);

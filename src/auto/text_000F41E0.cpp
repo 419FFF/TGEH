@@ -26,7 +26,7 @@ void func_000F41E0(void)
   extern int D_00324824;
   extern int D_0032483C;
   void func_000688D0(void);
-  int func_00131990(undefined1 *arg1);
+  int set_asset_path(undefined1 *arg1);
   extern undefined1 D_001D29C7;
   extern int D_0032482C;
   int func_0011BF40(undefined1 *arg1, int arg2);
@@ -45,9 +45,9 @@ void func_000F41E0(void)
   D_00324824 = 0;
   D_0032483C = 0;
   func_000688D0();
-  func_00131990((undefined1 *)(((undefined *)&D_001D29C7)));
+  set_asset_path((undefined1 *)(((undefined *)&D_001D29C7)));
   D_0032482C = func_0011BF40((undefined1 *)(((undefined *)&D_001DCDF8)), (int)(0));
-  func_00131990((undefined1 *)(((undefined *)&D_001D29C7)));
+  set_asset_path((undefined1 *)(((undefined *)&D_001D29C7)));
   D_00324820 = func_0011BDD0((int)(D_0032482C), (int)(0));
   func_000688D0();
   D_00324824 = 700;
@@ -278,7 +278,7 @@ void func_000F4760(void)
   void func_0012FE20(float *, float, float, float);
   void node_set_matrix(int, float *, int);
   void func_0010FB70(int, int, int);
-  void func_00131990(char *);
+  void set_asset_path(char *);
   Object *find_object_by_name(char *);
   int func_00110300(Frame *, char *, int);
   void node_unlink(int, Frame *);
@@ -315,7 +315,7 @@ void func_000F4760(void)
   }
   func_0010FB70(D_00324844, D_0032487C, 3);
   func_0010FB70(D_00324844, D_00324880, 3);
-  func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
   D_00324884 = find_object_by_name(&D_001DCE38);
   D_0032485C = find_object_by_name(&D_001DCE2C);
   D_00324888 = find_object_by_name(&D_001DCE24);
@@ -444,7 +444,7 @@ extern int D_00324830;
 
 // Function prototypes (assuming void return unless assembly suggests otherwise)
 void func_000688D0(void);
-int func_00131990(undefined1 *arg1);
+int set_asset_path(undefined1 *arg1);
 int func_0011BF40(undefined1 *arg1, int arg2);
 int func_0011BDD0(int arg1, int arg2);
 int func_00116A90(int arg1, int arg2, int arg3);

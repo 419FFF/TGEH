@@ -194,7 +194,7 @@ void _func_0009DAF0(int param_1)
   extern int D_001D28F0, D_003104B4, D_001D73F8;
   int *func_0009C7A0(...);
   int func_001319B0(...);
-  int func_00131990(...);
+  int set_asset_path(...);
   int model_load_file(...);
   int func_00110170(...);
   int func_0009C1F0(...);
@@ -216,7 +216,7 @@ void _func_0009DAF0(int param_1)
     strcat(path, *name);
     strcat(path, "/");
     func_001319B0(cwd, 0x80);
-    func_00131990(path);
+    set_asset_path(path);
     strcpy(path, *name);
     strcat(path, ".mdl");
     if (D_003104B4 == 0) {
@@ -230,7 +230,7 @@ void _func_0009DAF0(int param_1)
     obj[0x57] = params.type;
     *(int *)(obj + 0x2c) = params.mesh;
     func_00110170(params.mesh);
-    func_00131990(cwd);
+    set_asset_path(cwd);
     prop = (float *)func_0009C7A0(obj, &D_001D73F8, 0);
     if (prop != 0)
       func_0009C1F0(*(int *)(obj + 0x2c), (int)*prop);

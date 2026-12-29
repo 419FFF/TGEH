@@ -122,7 +122,7 @@ void _func_00131920(unsigned int a, char *p) {
     }
 }
 
-void func_00131990(char *param_1)
+void set_asset_path(char *param_1)
 {
   char *func_0013B1E0(...);
   char cVar1;

@@ -419,7 +419,7 @@ found:
 void func_00017840(int p)
 {
     int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
-    int set_actor_model_path(...); int actor_build_anim_set(...); int func_00131990(...);
+    int set_actor_model_path(...); int actor_build_anim_set(...); int set_asset_path(...);
     extern int D_00307D10;
     extern char D_001D2BEC, D_001D29C8, D_001D29C7;
     int *w = (int *)(p + 0x17c);
@@ -445,7 +445,7 @@ void func_00017840(int p)
     set_actor_model_path(p);
     x[0x96] = actor_build_anim_set(p, &D_001D2BEC);
     x[0x97] = actor_build_anim_set(p, &D_001D29C8);
-    func_00131990(&D_001D29C7);
+    set_asset_path(&D_001D29C7);
     x[0x9a] = 0xffffffff;
 }
 #pragma optimize("", on)
@@ -659,7 +659,7 @@ void object_setup_combat_state(int object)
   int func_0009CD40(...);
   int set_actor_model_path(...);
   int actor_build_anim_set(...);
-  int func_00131990(...);
+  int set_asset_path(...);
   int strnicmp_ci(...);
   int heap_realloc(...);
   int node_copy_front_matrix(...);
@@ -707,7 +707,7 @@ void object_setup_combat_state(int object)
   *(int *)(state + 8) = actor_build_anim_set(object, &D_001D2C2C);
   *(int *)(state + 0x10) = actor_build_anim_set(object, &D_001D2C1C);
   *(int *)(state + 0xc) = actor_build_anim_set(object, &D_001D2C10);
-  func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
   if (D_002EB5B0 == 0) {
     for (unsigned int i = 0; i < D_003104B4; i++) {
       int entry = g_objects[i];

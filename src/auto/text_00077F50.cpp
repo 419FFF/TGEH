@@ -34,7 +34,7 @@ void func_00077F50(void)
   int func_0011AF60(...);
   int anim_play(...);
   int func_000A22F0(...);
-  int func_00131990(...);
+  int set_asset_path(...);
   int actor_build_anim_set(...);
   int func_000A1D10(...);
   int func_001033B0(...);
@@ -159,13 +159,13 @@ void func_00077F50(void)
   func_000A22F0(D_002FA3CC + 100, 1);
   anim_play(D_002FA3C8 + 100, 2, 0x27, 0x32, 0x41c00000, 0);
   func_000A22F0(D_002FA3C8 + 100, 1);
-  func_00131990(D_001D6318);
+  set_asset_path(D_001D6318);
   D_002FA598 = actor_build_anim_set(D_002FA3C8, D_001D6304);
-  func_00131990(D_001D29C7);
+  set_asset_path(D_001D29C7);
   D_002FA57C = 0;
-  func_00131990(D_001D62F4);
+  set_asset_path(D_001D62F4);
   D_002FA540 = actor_build_anim_set(D_002FA564, D_001D62E8);
-  func_00131990(D_001D29C7);
+  set_asset_path(D_001D29C7);
   func_000A1D10(D_002FA540, 2, 0x7e, 0x11c, 0x41f00000, 0x3e4ccccd);
   D_002FA548 = func_001033B0(D_001D62D4);
   D_002FA59C = func_001033B0(D_001D62C0);

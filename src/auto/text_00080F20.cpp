@@ -389,7 +389,7 @@ static int D_002FBB00;
 
 void func_00081900(void)
 {
-  int func_00116A90(...); int func_000688D0(...); int func_00131990(...);
+  int func_00116A90(...); int func_000688D0(...); int set_asset_path(...);
   int func_0011BF40(...); int func_0011BDD0(...); int func_0013C000(...);
   extern int D_00313B54;
   extern char D_001D29C7, D_001D67C0;
@@ -397,9 +397,9 @@ void func_00081900(void)
   if (D_00313B54 == 5 || D_00313B54 == 3) {
     D_002FBB00 = func_00116A90(0x1464, 1, 1);
     func_000688D0();
-    func_00131990(&D_001D29C7);
+    set_asset_path(&D_001D29C7);
     ((PEMgr *)D_002FBB00)->image = func_0011BF40(&D_001D67C0, 0);
-    func_00131990(&D_001D29C7);
+    set_asset_path(&D_001D29C7);
     ((PEMgr *)D_002FBB00)->texture = func_0011BDD0(((PEMgr *)D_002FBB00)->image, 0);
     func_000688D0();
     PEMgr *m = (PEMgr *)D_002FBB00;

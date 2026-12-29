@@ -13,7 +13,7 @@ extern "C" void _ReadBarrier(void);
 
 extern "C" void *memset(void *,int,unsigned int);
 
-void _func_00094C20(void) { extern int trail_last_player,trail_head,D_00307BE8,D_00307B58; extern unsigned int trail_used[25]; extern char D_001D29C7,D_001D71DC; void _func_000688D0(void); int _func_00131990(const char *); int _func_0011BF40(const char *,int); int _func_0011BDD0(int,int); trail_last_player=0; trail_head=-1; memset(trail_used,0,100); _func_000688D0(); _func_00131990(&D_001D29C7); D_00307BE8=_func_0011BF40(&D_001D71DC,0); _func_00131990(&D_001D29C7); D_00307B58=_func_0011BDD0(D_00307BE8,0); _func_000688D0(); }
+void _func_00094C20(void) { extern int trail_last_player,trail_head,D_00307BE8,D_00307B58; extern unsigned int trail_used[25]; extern char D_001D29C7,D_001D71DC; void _func_000688D0(void); int set_asset_path(const char *); int _func_0011BF40(const char *,int); int _func_0011BDD0(int,int); trail_last_player=0; trail_head=-1; memset(trail_used,0,100); _func_000688D0(); set_asset_path(&D_001D29C7); D_00307BE8=_func_0011BF40(&D_001D71DC,0); set_asset_path(&D_001D29C7); D_00307B58=_func_0011BDD0(D_00307BE8,0); _func_000688D0(); }
 void func_00094C90(void)
 {
   extern undefined4 D_00307BE8;

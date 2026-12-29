@@ -124,7 +124,7 @@ void func_00025A70(int p)
 {
   int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
   int func_0009C6A0(...); int func_0011DF00(...);
-  int set_actor_model_path(...); int actor_build_anim_set(...); int func_00131990(...);
+  int set_actor_model_path(...); int actor_build_anim_set(...); int set_asset_path(...);
   extern undefined4 D_00307D10;
   extern undefined D_001D35EC, D_001D35E4, D_001D35D8, D_001D35C8, D_001D35BC, D_001D35B0, D_001D29C7;
   int *w = (int *)(p + 0x17c);
@@ -157,7 +157,7 @@ void func_00025A70(int p)
   x[0x98] = actor_build_anim_set(p, &D_001D35C8);
   x[0x99] = actor_build_anim_set(p, &D_001D35BC);
   x[0x9a] = actor_build_anim_set(p, &D_001D35B0);
-  func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
   x[0x9e] = 0xffffffff;
 }
 

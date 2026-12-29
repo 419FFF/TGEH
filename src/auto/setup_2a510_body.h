@@ -21,7 +21,7 @@
   float angle_from_xz(float, float);
   float sqrt_f(float);
   int sound_find(char *, void *);
-  void func_00131990(char *);
+  void set_asset_path(char *);
   void model_load_file(char *, ModelInfo *);
   void func_00110170(int);
   void func_00110330(int, int);
@@ -212,7 +212,7 @@
       strcpy(path, "models/");
       strcat(path, *name);
       strcat(path, "/");
-      func_00131990(path);
+      set_asset_path(path);
       strcpy(path, *name);
       strcat(path, ".mdl");
       memset(&info, 0, sizeof(info));
@@ -221,7 +221,7 @@
       *(int *)(s + 0x9c) = info.mesh;
       func_00110170(info.mesh);
       func_00110330(*(int *)(s + 0x9c), 0);
-      func_00131990(&D_001D29C7);
+      set_asset_path(&D_001D29C7);
     }
     s[0x84] = 0;
   }

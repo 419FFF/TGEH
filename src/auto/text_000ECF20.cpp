@@ -12,7 +12,7 @@ void Level_Load(char *name)
   extern char D_001DC94C[], D_001DC944[], D_001DC93C[], D_001DC934[], D_001DC92C[], D_001DC924[], D_001DC91C[], D_001DC914[];
   extern char D_001DC90C[], D_001DC904[], D_001DC8FC[], D_001DC8F4[], D_001DC8EC[], D_001DC8DC[], D_001D29C7[];
   int func_00101610(...), func_0009A0D0(...), func_00104190(...), func_00068800(...), stricmp_ci(...);
-  int func_00131990(...), func_00116A90(...), func_000ECE40(...), func_0013B7E0(...), func_00105D10(...);
+  int set_asset_path(...), func_00116A90(...), func_000ECE40(...), func_0013B7E0(...), func_00105D10(...);
   int heap_free(...), func_0009A160(...);
   int func_000ECB90(...);
   char buf[128];
@@ -46,7 +46,7 @@ void Level_Load(char *name)
   else if (!stricmp_ci(name, D_001DC8FC)) D_00311520 |= 0x200000;
   else if (!stricmp_ci(name, D_001DC8F4)) D_00311520 |= 0x400000;
   else if (!stricmp_ci(name, D_001DC8EC)) D_00311520 |= 0x800000;
-  func_00131990(D_001DC8DC);
+  set_asset_path(D_001DC8DC);
   D_0032459C = func_00116A90(4000, 1, 1);
   strcpy(buf, name);
   strcat(buf, ".sub");
@@ -54,10 +54,10 @@ void Level_Load(char *name)
   mode = 0;
   if (D_00313B6C == 1) mode = D_00313B6C;
   else if (D_00313B6C == 2) mode = D_00313B6C;
-  func_00131990(D_001DC8DC);
+  set_asset_path(D_001DC8DC);
   func_0013B7E0(buf, 0, mode, func_000ECB90);
-  func_00131990(D_001D29C7);
-  func_00131990(D_001D29C7);
+  set_asset_path(D_001D29C7);
+  set_asset_path(D_001D29C7);
   func_00105D10(D_001D29C7);
   heap_free(D_0032459C);
   if (D_00313B54 != 2 && D_00313B54 != 1) {

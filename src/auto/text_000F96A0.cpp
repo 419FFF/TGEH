@@ -122,7 +122,7 @@ void _func_000F9910(void)
     int func_00125D20(...);
     int func_00125D90(...);
     int func_00125E80(...);
-    int func_00131990(...);
+    int set_asset_path(...);
     int func_00136F80(...);
     int func_000F9760(...);
     int func_001073F0(...);
@@ -181,9 +181,9 @@ void _func_000F9910(void)
     func_00125D20(second_id, &D_001D88E8, func_001073F0);
     func_00125D20(second_id, &D_001DD124, func_000F97A0);
     func_00117130();
-    func_00131990(&D_001D74E0);
+    set_asset_path(&D_001D74E0);
     func_00125E80(&D_001DD114, 0);
-    func_00131990(&D_001D29C7);
+    set_asset_path(&D_001D29C7);
     func_00125D90(first_id);
 }
 

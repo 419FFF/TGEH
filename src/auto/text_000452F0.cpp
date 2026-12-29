@@ -277,7 +277,7 @@ unsigned char _func_00045A10(int s,int* b){int _func_00106070(...);int a=b[0];if
 extern unsigned int _D_001D2E34, _D_001D2E38;
 extern unsigned short _D_001D2E30;
 extern float float_0_0, _D_001D290C;
-void _func_00131990(char *);
+void set_asset_path(char *);
 void _func_000A2310(void *);
 void anim_play(void *, int, int, int, int, int, int);
 void _func_000A2350(void *, float);
@@ -287,11 +287,11 @@ extern unsigned int _D_001D2E38;
 extern "C" char *strcat(char *, const char *);
 #pragma intrinsic(strcat)
 void set_actor_model_path(void *p) {
- int func_00131990(...);
+ int set_asset_path(...);
  char s[128] = "models/";
  strcat(s, *(char **)((char*)p+0x70));
  strcat(s, "/");
- func_00131990(s);
+ set_asset_path(s);
 }
 
 void func_00045AF0(int p, unsigned int *c, char mode)

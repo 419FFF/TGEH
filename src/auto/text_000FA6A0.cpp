@@ -297,7 +297,7 @@ unsigned char _func_000FAEE0(undefined4 param_1, int *param_2)
   extern char D_001D28F0, D_001D29C7;
   int func_0009C7A0(...);
   int func_000A2230(...);
-  int func_00131990(...);
+  int set_asset_path(...);
   int actor_build_anim_set(...);
   char buf[0x40];
   char *name = *(char **)func_0009C7A0(*param_2, &D_001D28F0, 0);
@@ -305,11 +305,11 @@ unsigned char _func_000FAEE0(undefined4 param_1, int *param_2)
   strcat(buf, name);
   strcat(buf, "/");
   func_000A2230(*param_2 + 100, *(int *)param_2[3]);
-  func_00131990(buf);
+  set_asset_path(buf);
   short *r = (short *)actor_build_anim_set(*param_2, *(int *)param_2[3]);
   if (r)
     r[7] = 1;
-  func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
   return 1;
 }
 
@@ -614,7 +614,7 @@ extern u16 D_0000FFFF;
 extern int anim_play(int, int, int*, int, int, int);
 extern int func_000A2230(int, int*);
 extern int object_get_property(int, u16, int);
-extern void _func_00131990(void*);
+extern void set_asset_path(void*);
 extern int actor_build_anim_set(int*, u16);
 extern u16 _D_0000FFFF;
 extern u16 _D_001D28F0;
@@ -636,7 +636,7 @@ extern u16 _D_001D29C7;
 
 extern u32 object_get_property(u32, u32, u32);
 extern u32 _func_000A2230(u32, u32);
-extern void _func_00131990(u32*);
+extern void set_asset_path(u32*);
 extern u32 actor_build_anim_set(u32, u32);
 extern u16 _D_001D28F0;
 extern u16 _D_001D2E34;
@@ -648,7 +648,7 @@ extern u16 _D_002EECA0;
 
 extern int object_get_property(u16, u16, int);
 extern int _func_000A2230(u16, u16);
-extern int _func_00131990(u16);
+extern int set_asset_path(u16);
 extern int actor_build_anim_set(u16, u16);
 extern int _func_00061600();
 extern int _func_00061650(u16, u16, u16, u16, int);

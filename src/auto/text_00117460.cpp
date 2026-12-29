@@ -97,7 +97,7 @@ unsigned int _func_00117650(unsigned char *p)
 }
 
 void _func_00117710(int a, unsigned int *o) {
-  int _func_00116A90(...); int _func_001319B0(...); int _func_00131990(...); int _func_0011BF40(...);
+  int _func_00116A90(...); int _func_001319B0(...); int set_asset_path(...); int _func_0011BF40(...);
   extern char _D_001D54B8;
   int i, k, p, v;
   unsigned int n, off;
@@ -106,7 +106,7 @@ void _func_00117710(int a, unsigned int *o) {
   *o = n;
   o[10] = _func_00116A90(n * 100, 1, 1);
   _func_001319B0(buf, 0x80);
-  _func_00131990(&_D_001D54B8);
+  set_asset_path(&_D_001D54B8);
   n = 0;
   if (n < *o) {
     off = 0;
@@ -124,7 +124,7 @@ void _func_00117710(int a, unsigned int *o) {
       off += 100;
     } while (n < *o);
   }
-  _func_00131990(buf);
+  set_asset_path(buf);
 }
 
 #pragma optimize("", on)

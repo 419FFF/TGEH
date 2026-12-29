@@ -658,7 +658,7 @@ void func_000A75D0(void)
   void func_00131780(char *, char *);
   void func_00100790(undefined4);
   void func_00116780(unsigned char);
-  void func_00131990(char *);
+  void set_asset_path(char *);
   void *func_00120BF0(char *);
   int func_0011BF40(char *, int);
   int func_0011BDD0(int, char);
@@ -673,9 +673,9 @@ void func_000A75D0(void)
   func_00100790(0);
   func_00116780(1);
   func_000688D0();
-  func_00131990(D_001D788C);
+  set_asset_path(D_001D788C);
   D_00312B08 = (int)func_00120BF0(D_001D7880);
-  func_00131990(D_001D29C7);
+  set_asset_path(D_001D29C7);
   func_000688D0();
   func_000688D0();
   D_00312B10 = func_0011BF40(D_001D7864, 0);

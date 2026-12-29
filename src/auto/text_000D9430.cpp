@@ -11,7 +11,7 @@ struct D9430_Ent { int a, b, c, d, e; void Set(const D9430_Ent *o) { a = o->a; b
 extern "C" int func_0011BF40(...);
 extern "C" int func_0011BDD0(...);
 extern "C" int object_create(...);
-extern "C" void func_00131990(...);
+extern "C" void set_asset_path(...);
 extern "C" void func_000688D0(...);
 extern int D_00326110;
 extern char D_001DB1DC, D_001D29C7;
@@ -26,9 +26,9 @@ struct D9430_State {
 static __forceinline void D9430_Load(D9430_Ent *e, char *name)
 {
   func_000688D0();
-  func_00131990(&D_001DB1DC);
+  set_asset_path(&D_001DB1DC);
   e->a = func_0011BF40(name, 0);
-  func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
   e->b = func_0011BDD0(e->a, 0);
   e->c = object_create(name, D_00326110, 0xe0);
   func_000688D0();

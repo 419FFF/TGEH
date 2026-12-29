@@ -27,7 +27,7 @@ void _func_00023CF0(int self)
   int node_commit_matrix(...);
   int set_actor_model_path(...);
   int actor_build_anim_set(...);
-  int func_00131990(...);
+  int set_asset_path(...);
   extern int D_00308158;
   extern char D_001D3538[];
   int *path;
@@ -74,7 +74,7 @@ void _func_00023CF0(int self)
   path[0xc] = 0;
   set_actor_model_path(self);
   path[7] = actor_build_anim_set(self, "turn180");
-  func_00131990("");
+  set_asset_path("");
 }
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
@@ -454,7 +454,7 @@ void _func_00024620(int param_1)
   int func_00110330(...);
   int set_actor_model_path(...);
   int actor_build_anim_set(...);
-  int func_00131990(...);
+  int set_asset_path(...);
   int node_copy_front_matrix(...);
   float angle_from_xz(float, float);
   int func_0012F7A0(...);
@@ -498,7 +498,7 @@ void _func_00024620(int param_1)
   func_00110330(func_00110300(obj->node, &D_001D3578, 0x18), 0);
   set_actor_model_path(obj);
   state->unk25c = actor_build_anim_set(obj, &D_001D3570);
-  func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
   value = (float *) func_0009C7A0(obj, &D_001D3344, 0);
   if (value)
   {

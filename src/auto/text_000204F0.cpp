@@ -38,7 +38,7 @@ static __declspec(noinline) void func_000204F0(int p)
 void func_00020540(int p)
 {
     int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
-    int set_actor_model_path(...); int actor_build_anim_set(...); int func_00131990(...);
+    int set_actor_model_path(...); int actor_build_anim_set(...); int set_asset_path(...);
     extern int D_00307D10;
     extern char D_001D2BEC, D_001D3230, D_001D29C7;
     int *w = (int *)(p + 0x17c);
@@ -61,7 +61,7 @@ void func_00020540(int p)
     set_actor_model_path(p);
     x[0x9a] = actor_build_anim_set(p, &D_001D2BEC);
     x[0x9b] = actor_build_anim_set(p, &D_001D3230);
-    func_00131990(&D_001D29C7);
+    set_asset_path(&D_001D29C7);
     x[0x98] = 0xffffffff;
 }
 
@@ -370,7 +370,7 @@ int func_00020F20(char *name)
   extern int *g_model_cache;
   extern char D_001D29C7;
   int func_00116A90(...);
-  int func_00131990(...);
+  int set_asset_path(...);
   int model_load_file(...);
   int func_00110170(...);
   int func_00110330(...);
@@ -395,7 +395,7 @@ int func_00020F20(char *name)
   strcpy(path, "models/");
   strcat(path, name);
   strcat(path, "/");
-  func_00131990(path);
+  set_asset_path(path);
   strcpy(path, name);
   strcat(path, ".mdl");
   for (i = 0; i < 8; i++) {
@@ -409,7 +409,7 @@ int func_00020F20(char *name)
     func_00110170(params.mesh);
     func_00110330(*slot, 0);
   }
-  func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
   list_push_front(&g_model_cache, obj, obj);
   return obj;
 }

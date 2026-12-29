@@ -325,7 +325,7 @@ void func_000E87E0(void)
     extern struct Mat16 D_00323B10;
     extern int D_00323B68[];
     extern char D_00323E48, D_00323E49, D_00323E41;
-    int find_object_by_name(...), func_00131990(...), actor_build_anim_set(...), func_0013E469(...), func_0009CBE0(...);
+    int find_object_by_name(...), set_asset_path(...), actor_build_anim_set(...), func_0013E469(...), func_0009CBE0(...);
     int node_set_matrix(...), node_copy_front_matrix(...), object_activate(...), func_00103210(...), func_00110330(...);
     int node_unlink(...), node_link(...), func_0009D280(...), func_000687C0(...), func_000A0690(...);
     int func_0005CCC0(...), func_000E83C0(...);
@@ -337,9 +337,9 @@ void func_000E87E0(void)
     Slot *slots;
 
     D_003234E4 = find_object_by_name(&D_001D5448);
-    func_00131990(&D_001DC5A4);
+    set_asset_path(&D_001DC5A4);
     D_003234EC = actor_build_anim_set(D_003234E4, &D_001DC59C);
-    func_00131990(&D_001D29C7);
+    set_asset_path(&D_001D29C7);
     for (i = 0; i < 15; i++) {
         func_0013E469(buf, &D_001DC494, i + 1);
         obj = func_0009CBE0(buf);

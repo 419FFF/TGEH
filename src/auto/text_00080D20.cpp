@@ -13,7 +13,7 @@ extern int _D_002FBA98[21];
 extern char _D_001D29C7[], _D_001D6788[];
 int _func_0013C000(...);
 int _func_000688D0(...);
-int _func_00131990(...);
+int set_asset_path(...);
 int _func_0011BF40(...);
 int _func_0011BDD0(...);
 

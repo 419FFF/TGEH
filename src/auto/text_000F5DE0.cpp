@@ -73,7 +73,7 @@ void func_000F5F70(void)
   void func_0012FE20(float *, float, float, float);
   void node_set_matrix(int, float *, int);
   void func_0010FB70(int, int, int);
-  void func_00131990(char *);
+  void set_asset_path(char *);
   int find_object_by_name(char *);
   void node_unlink(int, F5Frame *);
   __declspec(align(16)) float m[16];
@@ -117,7 +117,7 @@ void func_000F5F70(void)
   D_00324938 = find_object_by_name(&D_001DCEDC);
   if (D_00324938 != 0 && ((F5Object *)D_00324938)->frame->parent != 0)
     node_unlink(*((F5Object *)D_00324938)->frame->parent, ((F5Object *)D_00324938)->frame);
-  func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
   D_003248C4 = 0;
   D_00324924 = 0;
 }

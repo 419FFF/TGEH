@@ -39,7 +39,7 @@ void _func_000BF2B0(void)
   int _func_00048720(int, int, int, int);
   int _func_00110300(int, char *, int);
   int *_func_0009C7A0(int, char *, int);
-  void _func_00131990(char *);
+  void set_asset_path(char *);
   int actor_build_anim_set(int, char *);
   int _func_0011BF40(char *, int);
   void _func_00116820(void);
@@ -103,10 +103,10 @@ void _func_000BF2B0(void)
   *(int *)(*(int *)(level_obj + 0x110) + 0x478) = *_func_0009C7A0(level_obj, &D_001D97F8, 0);
   D_00314D94 = 0;
   *(char *)(*(int *)(level_obj + 0x110) + 0x480) = 0;
-  _func_00131990(&D_001D97E0);
+  set_asset_path(&D_001D97E0);
   D_00314E40 = actor_build_anim_set(level_obj, &D_001D9688);
   D_00314DE0 = actor_build_anim_set(level_obj, &D_001D97D4);
-  _func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
   D_00314DBC = _func_0011BF40(&D_001D97BC, 0);
   _func_00116820();
   _ReadWriteBarrier();

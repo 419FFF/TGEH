@@ -154,7 +154,7 @@ int _func_00013E30(void *arg)
 void func_00013E50(int p)
 {
   int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
-  int set_actor_model_path(...); int actor_build_anim_set(...); int func_00131990(...); int object_get_property(...);
+  int set_actor_model_path(...); int actor_build_anim_set(...); int set_asset_path(...); int object_get_property(...);
   extern int D_00307D10;
   extern char D_001D29D0, D_001D29C8, D_001D29C7, D_001D29B0, D_001D2998, D_001D2980;
   int *w = (int*)(p + 0x17c);
@@ -180,7 +180,7 @@ void func_00013E50(int p)
   set_actor_model_path(p);
   x[0x99] = actor_build_anim_set(p, &D_001D29D0);
   x[0x9a] = actor_build_anim_set(p, &D_001D29C8);
-  func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
   x[0x96] = object_get_property(p, &D_001D29B0, 0);
   x[0x97] = object_get_property(p, &D_001D2998, 0);
   y = (unsigned int*)object_get_property(p, &D_001D2980, 0);

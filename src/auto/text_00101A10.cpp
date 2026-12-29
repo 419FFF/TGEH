@@ -226,7 +226,7 @@ extern int D_00324EA0;
 extern int D_00324EAC;
 extern char D_001D29C7[];
 int func_001286C0(char *);
-void func_00131990(int);
+void set_asset_path(int);
 void func_00128990(int, int);
 void func_00128780(int, int, void *);
 void func_00128710(int, int, void *);
@@ -252,7 +252,7 @@ void func_001020A0(int param_1, int *param_2, char *param_3, char param_4) {
             i++;
         } while (i < strlen(info.str));
     }
-    func_00131990(D_00324EAC);
+    set_asset_path(D_00324EAC);
     info.one = 0x3f800000;
     info.y = *(int *)(param_1 + 0x38);
     info.x = *(int *)(param_1 + 0x34);
@@ -261,5 +261,5 @@ void func_001020A0(int param_1, int *param_2, char *param_3, char param_4) {
         func_00128780(*param_2, 0, &info);
     else
         func_00128710(*param_2, 0, &info);
-    func_00131990((int)D_001D29C7);
+    set_asset_path((int)D_001D29C7);
 }

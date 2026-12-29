@@ -19,7 +19,7 @@ void _func_00105BE0(void)
   int func_0011BF40(...);
   int func_000844E0(...);
   int func_000EBA80(...);
-  int func_00131990(...);
+  int set_asset_path(...);
   int model_load_file(...);
   int func_000EBAE0(...);
   int func_00083DE0(...);
@@ -36,9 +36,9 @@ void _func_00105BE0(void)
     c[3] = (int)&D_001DE85C;
     func_000844E0();
     func_000EBA80(0x32);
-    func_00131990(&D_001DE84C);
+    set_asset_path(&D_001DE84C);
     model_load_file(&D_001DE840, s.a);
-    func_00131990(&D_001D29C7);
+    set_asset_path(&D_001D29C7);
     func_000EBAE0();
     D_003250FC = func_00083DE0(&D_001D6C80, c);
     node_link(D_003250FC, s.a[0], 0);

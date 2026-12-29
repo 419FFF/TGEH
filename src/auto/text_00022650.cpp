@@ -11,7 +11,7 @@ extern char _D_001D33EC,_D_001D33E4,_D_001D33D0,_D_001D33BC,_D_001D33A4,_D_001D3
 extern int _D_001D3364,_D_001D3368;
 extern short _D_001D336C;
 extern float float_1_0,_D_001D31C8;
-int _func_00116A90(...),asset_list_load(...),_func_00048720(...),object_get_property(...),strnicmp_ci(...),heap_realloc(...),node_copy_front_matrix(...),anim_play(...),mesh_get_bone_matrix(...),vec3_sub(...),_func_0009CC90(...),sound_find(...),set_actor_model_path(...),actor_build_anim_set(...),_func_00131990(...);
+int _func_00116A90(...),asset_list_load(...),_func_00048720(...),object_get_property(...),strnicmp_ci(...),heap_realloc(...),node_copy_front_matrix(...),anim_play(...),mesh_get_bone_matrix(...),vec3_sub(...),_func_0009CC90(...),sound_find(...),set_actor_model_path(...),actor_build_anim_set(...),set_asset_path(...);
 float angle_from_xz(...),_func_0009A8A0(...);
 
 void func_00022650(int param_1)
@@ -169,7 +169,7 @@ void Monkey_InitState(int a)
   set_actor_model_path(a);
   state[0xad] = actor_build_anim_set(a, &_D_001D3358);
   state[0xae] = actor_build_anim_set(a, &_D_001D3350);
-  _func_00131990(&_D_001D29C7);
+  set_asset_path(&_D_001D29C7);
   v = (int *) object_get_property(a, &_D_001D3344, 0);
   if (v)
   {

@@ -418,11 +418,11 @@ void _func_001052C0(void) {
 }
 
 void _func_001052F0(int a) {
- int func_00128DB0(...),func_00131990(...),func_00127200(...);
+ int func_00128DB0(...),set_asset_path(...),func_00127200(...);
  extern int D_001E46C0,D_00324BE8; extern float D_00324D20,D_00324D10; extern char D_001D29C7;
- func_00128DB0(1);func_00131990(D_001E46C0);D_00324BE8=func_00127200(a);
+ func_00128DB0(1);set_asset_path(D_001E46C0);D_00324BE8=func_00127200(a);
  *(float *)(D_00324BE8+0x15c)=(float)((double)D_00324D10*(double)D_00324D20);
- func_00131990(&D_001D29C7);func_00128DB0(0);
+ set_asset_path(&D_001D29C7);func_00128DB0(0);
 }
 
 void _func_00105340(int a, int b) {

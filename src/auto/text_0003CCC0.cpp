@@ -98,7 +98,7 @@ void func_0003CDA0(char *obj, LimboState *s)
   void vec3_scale_in_place(LimboVec *, float);
   float fabs_f(float);
   void func_0002D720(char *);
-  void func_00131990(const char *);
+  void set_asset_path(const char *);
   __declspec(align(16)) LimboQuery query;
   LimboVec velocity = { 0.0f, 0.0f, 0.0f };
   LimboAnim *anim;
@@ -254,7 +254,7 @@ void func_0003CDA0(char *obj, LimboState *s)
     func_000A2990(0);
     D_002EDCD0 = 0;
     func_00101970(0);
-    func_00131990("");
+    set_asset_path("");
     break;
   case 4:
     if (!func_000A1F50(s->anim)) {

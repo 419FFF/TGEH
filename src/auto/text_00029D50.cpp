@@ -98,7 +98,7 @@ extern short D_001D2E30;
 extern int D_001D2E28;
 extern char D_001D2E2C;
 int func_00116A90(...);
-int func_00131990(...);
+int set_asset_path(...);
 extern char D_001D29C7;
 int list_push_front(...);
 extern "C" void *memset(void *, int, unsigned int);
@@ -112,7 +112,7 @@ int func_00029F00(char *name, unsigned short count)
   extern int *model_cache_head;
   extern char D_001D29C7;
   int func_00116A90(...);
-  int func_00131990(...);
+  int set_asset_path(...);
   int model_load_file(...);
   int func_00110170(...);
   int func_00110330(...);
@@ -138,7 +138,7 @@ int func_00029F00(char *name, unsigned short count)
   strcpy(path, "models/");
   strcat(path, name);
   strcat(path, "/");
-  func_00131990(path);
+  set_asset_path(path);
   strcpy(path, name);
   strcat(path, ".mdl");
   for (i = 0; i < *(unsigned short *)(obj + 0x2e); i++) {
@@ -152,7 +152,7 @@ int func_00029F00(char *name, unsigned short count)
     func_00110170(params.mesh);
     func_00110330(*slot, 0);
   }
-  func_00131990(&D_001D29C7);
+  set_asset_path(&D_001D29C7);
   list_push_front(&model_cache_head, obj, obj);
   return obj;
 }

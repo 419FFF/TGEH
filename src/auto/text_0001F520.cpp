@@ -75,7 +75,7 @@ struct EnemyObject {
 void func_0001F520(int p)
 {
     int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
-    int set_actor_model_path(...); int actor_build_anim_set(...); int func_00131990(...);
+    int set_actor_model_path(...); int actor_build_anim_set(...); int set_asset_path(...);
     extern int D_00307D10;
     extern char D_001D31E4, D_001D31DC, D_001D31D4, D_001D29C7;
     int *w = (int *)(p + 0x17c);
@@ -96,7 +96,7 @@ void func_0001F520(int p)
     x[0x96] = actor_build_anim_set(p, &D_001D31E4);
     x[0x97] = actor_build_anim_set(p, &D_001D31DC);
     x[0x95] = actor_build_anim_set(p, &D_001D31D4);
-    func_00131990(&D_001D29C7);
+    set_asset_path(&D_001D29C7);
 }
 
 static __declspec(noinline) float func_0001F630(int param_1)

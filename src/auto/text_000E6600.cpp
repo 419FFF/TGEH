@@ -20,7 +20,7 @@ void func_000E6690(int a, char *state)
   extern char D_001DC2B8[], D_001DC2B0[], D_001DC2A8[];
   extern char D_001DC28C[], D_001DC270[], D_001DC254[], D_001DC238[], D_001DC21C[], D_001DC200[];
   int func_0009CBE0(char *);
-  int func_00131990(char *);
+  int set_asset_path(char *);
   int actor_build_anim_set(int, char *);
   int func_00115100(int, char *);
   int func_00110300(int, char *, int);
@@ -36,10 +36,10 @@ void func_000E6690(int a, char *state)
   *(int *)(state + 0xbc8) = func_0009CBE0(D_001DC328);
   *(int *)(state + 0xbcc) = func_0009CBE0(D_001DC308);
   *(char *)(state + 0xbd0) = 1;
-  func_00131990(D_001DC2F0);
+  set_asset_path(D_001DC2F0);
   *(int *)(state + 0xce4) = actor_build_anim_set(*(int *)(state + 0xba8), D_001DC2E4);
   *(int *)(state + 0xce8) = actor_build_anim_set(*(int *)(state + 0xba8), D_001DC2D8);
-  func_00131990(D_001D29C7);
+  set_asset_path(D_001D29C7);
   *(int *)(state + 0xec4) = func_00115100(*(int *)(*(int *)(state + 0xba8) + 0x98), D_001DC0FC);
   *(int *)(state + 0xec8) = func_00110300(*(int *)(*(int *)(state + 0xba8) + 0x2c), D_001DC2CC, 0);
   *(int *)(state + 0xecc) = func_00110300(*(int *)(*(int *)(state + 0xba8) + 0x2c), D_001DC2C0, 0);

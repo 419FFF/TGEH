@@ -26,7 +26,7 @@ void _func_00026510(int param_1)
   int node_commit_matrix(...);
   int set_actor_model_path(...);
   int actor_build_anim_set(...);
-  int func_00131990(...);
+  int set_asset_path(...);
   int *model = (int *)(param_1 + 0x2c);
   int *piVar1;
   int iVar2;
@@ -66,7 +66,7 @@ void _func_00026510(int param_1)
   set_actor_model_path(param_1);
   iVar2 = actor_build_anim_set(param_1, D_001D35E4);
   piVar1[3] = iVar2;
-  func_00131990(D_001D29C7);
+  set_asset_path(D_001D29C7);
   *(char *)(piVar1 + 6) = 1;
   piVar1[4] = 0x40a00000;
 }

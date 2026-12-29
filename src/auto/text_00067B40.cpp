@@ -121,12 +121,12 @@ extern "C" char *strcat(char *, const char *);
 void func_00067F50(int p, int i)
 {
     extern unsigned char D_001E5ECA; static int D_002F7EEC; extern int D_002F7B04;
-    extern int func_00131990(...);
+    extern int set_asset_path(...);
     extern int func_00131A10(...); extern int func_001392E0(...);
     void func_00067E60(int, int);
     char buf[128];
     if (D_001E5ECA && *(char **)(p + 0x2c + i * 4)) {
-        func_00131990("music\\");
+        set_asset_path("music\\");
         strcpy(buf, *(char **)(p + 0x2c + i * 4));
         strcat(buf, ".xst");
         *(int *)(p + 0x40 + i * 4) = func_00067E30();
@@ -142,7 +142,7 @@ void func_00067F50(int p, int i)
             *(float *)(p + 0x24 + i * 4) = 1.0f;
             func_00067E60(p, i);
         }
-        func_00131990("");
+        set_asset_path("");
     }
 }
 
