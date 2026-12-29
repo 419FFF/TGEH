@@ -47,7 +47,7 @@ extern void __cdecl func_000A1D10(int, int, int, void *, float, float);
 extern void __cdecl func_000A1E60(int);
 extern void __cdecl func_000A1F10(int, float);
 extern float __cdecl fabs_f(float);
-extern void __cdecl func_00115170(int, int, float *);
+extern void __cdecl mesh_get_bone_matrix(int, int, float *);
 extern void __cdecl func_0012F7A0(float *, float *);
 extern void __cdecl func_0012FE20(float *, float, float, int);
 extern void __cdecl vec3_rotate(float *, float *);
@@ -129,7 +129,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
                 D_002EEE80 = PF(0x318) + 0.43633232f;
             else
                 D_002EEE80 = 0.0f;
-            func_00115170(*(int *)(*(int *)(*(int *)(a + 0x84) + 0x18) + 0x34), PI(0x1d4), m1);
+            mesh_get_bone_matrix(*(int *)(*(int *)(*(int *)(a + 0x84) + 0x18) + 0x34), PI(0x1d4), m1);
             from.x = 90.0f;
             from.y = 32.0f;
             from.z = -22.0f;

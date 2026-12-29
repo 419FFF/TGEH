@@ -287,7 +287,7 @@ float func_00057610(int a, int p)
 {
   float angle_to_player(...);
   float func_00012070(float, float);
-  int func_0012F120(...), func_00115170(...), MatrixMultiplyInPlace(...), func_00068DA0(...), node_set_matrix(...);
+  int func_0012F120(...), mesh_get_bone_matrix(...), MatrixMultiplyInPlace(...), func_00068DA0(...), node_set_matrix(...);
   float t, d;
   __declspec(align(16)) float dir[4];
   __declspec(align(16)) float m[16];
@@ -319,7 +319,7 @@ float func_00057610(int a, int p)
   m[14] = *(float *)(p + 0x68);
   dir[3] = *(float *)(p + 0x8c);
   dir[0] = 0; dir[1] = 1.0f; dir[2] = 0;
-  func_00115170(*(int *)(a + 0x98), *(int *)(p + 0x90), rot);
+  mesh_get_bone_matrix(*(int *)(a + 0x98), *(int *)(p + 0x90), rot);
   MatrixMultiplyInPlace(rot, m);
   func_00068DA0(m, dir, 0);
   node_set_matrix(*(int *)(a + 0x2c), m, 0);

@@ -81,7 +81,7 @@ int anim_is_playing(int);
 void node_copy_front_matrix(int, float *);
 void func_000124E0(int, float *, float, float);
 int func_00115100(int, char *);
-void func_00115170(int, int, float *);
+void mesh_get_bone_matrix(int, int, float *);
 float vec3_length(Vec3_4BAA0 *);
 float func_00011D40(int);
 void func_00028B40(int);
@@ -427,7 +427,7 @@ void _func_0004BAA0(int o)
             STATE = 0xd;
             if (SI(0x9c) == -1)
                 SI(0x9c) = func_00115100(*(int *)(*(int *)(SI(0x44) + 0x18) + 0x34), D_001D4F74);
-            func_00115170(*(int *)(*(int *)(SI(0x44) + 0x18) + 0x34), SI(0x9c), mtx);
+            mesh_get_bone_matrix(*(int *)(*(int *)(SI(0x44) + 0x18) + 0x34), SI(0x9c), mtx);
             SI(0x64) = *(int *)&mtx[12];
             SI(0x68) = *(int *)&mtx[13];
             SI(0x6c) = *(int *)&mtx[14];
@@ -446,7 +446,7 @@ void _func_0004BAA0(int o)
         } else {
             __declspec(align(16)) float mtx[16];
             Vec3_4BAA0 step;
-            func_00115170(*(int *)(*(int *)(SI(0x44) + 0x18) + 0x34), SI(0x9c), mtx);
+            mesh_get_bone_matrix(*(int *)(*(int *)(SI(0x44) + 0x18) + 0x34), SI(0x9c), mtx);
             int *root = &SI(0x64);
             vec3_sub(&step, &mtx[12], root);
             root[0] = *(int *)&mtx[12];

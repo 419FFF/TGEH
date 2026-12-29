@@ -58,7 +58,7 @@ void _func_00018A40(int enemy, int data, int idx)
   int func_00110330(...);
   int node_copy_front_matrix(...);
   int func_00115100(...);
-  int func_00115170(...);
+  int mesh_get_bone_matrix(...);
   int MatrixMultiplyInPlace(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
@@ -86,7 +86,7 @@ void _func_00018A40(int enemy, int data, int idx)
     part->state = 2;
     node_copy_front_matrix(*(int *)(enemy + 0x2c), &part_mtx);
     node = func_00115100(*(int *)(enemy + 0x98), &D_001D2CA0);
-    func_00115170(*(int *)(enemy + 0x98), node, &bone_mtx);
+    mesh_get_bone_matrix(*(int *)(enemy + 0x98), node, &bone_mtx);
     MatrixMultiplyInPlace(&bone_mtx, &part_mtx);
     node_set_matrix(*(int *)(part->obj + 0x2c), &bone_mtx, 0);
     node_commit_matrix(*(int *)(part->obj + 0x2c));

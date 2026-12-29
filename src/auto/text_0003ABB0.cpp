@@ -64,7 +64,7 @@ void StepUp_Init(int param_1, int param_2)
   int MatrixStore(...);
   int *object_get_property(...);
   extern char str_animation_frames_step_up, str_animation_frames_step_up_lower;
-  int func_00115170(...);
+  int mesh_get_bone_matrix(...);
   int anim_play(...);
   int vec3_sub(...);
   void _func_0003ABB0(int);
@@ -87,14 +87,14 @@ void StepUp_Init(int param_1, int param_2)
   } else {
     *(int *)(param_2 + 0x310) = 0;
     anims = object_get_property(param_1, &str_animation_frames_step_up, 0);
-    func_00115170(*(int *)(param_1 + 0x98), 0, &m.start);
+    mesh_get_bone_matrix(*(int *)(param_1 + 0x98), 0, &m.start);
     mover->start.x = m.start.pos.x;
     mover->start.y = m.start.pos.y;
     mover->start.z = m.start.pos.z;
     anim_play(param_1 + 100, 1, anims[0], anims[0], 0, 0);
-    func_00115170(*(int *)(param_1 + 0x98), 0, &m.start);
+    mesh_get_bone_matrix(*(int *)(param_1 + 0x98), 0, &m.start);
     anim_play(param_1 + 100, 1, anims[1], anims[1], 0, 0);
-    func_00115170(*(int *)(param_1 + 0x98), 0, &m.end);
+    mesh_get_bone_matrix(*(int *)(param_1 + 0x98), 0, &m.end);
     vec3_sub(&mover->vel, &m.end.pos, &m.start.pos);
     anim_play(param_1 + 100, 1, anims[0], anims[1], anims[2], 0);
   }

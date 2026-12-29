@@ -106,7 +106,7 @@ void _func_0003DA60(char *a, char *b)
     void _func_0006D7A0(void*, void*, MoveQuery*); char *_func_0009CC90(void*, void*);
     void _func_0002D3E0(void*, int);
     int _func_00103210(void*); void _func_00103960(int, void*, int); void _func_000700B0(void*);
-    int _func_00115100(int, void*); void _func_00115170(int, int, float*); void _func_0012F7A0(float*, void*);
+    int _func_00115100(int, void*); void mesh_get_bone_matrix(int, int, float*); void _func_0012F7A0(float*, void*);
     void _func_0002CEF0(void*, float*); char _func_00011D20(void*);
     AlignedMtx m, m2;
     MoveQuery st;
@@ -255,8 +255,8 @@ void _func_0003DA60(char *a, char *b)
         __declspec(align(16)) float r[4];
         int h1 = _func_00115100(*(int*)(a + 0x98), _D_001D3D90);
         int h2 = _func_00115100(*(int*)(a + 0x98), _D_001D3D84);
-        _func_00115170(*(int*)(a + 0x98), h1, m2.m);
-        _func_00115170(*(int*)(a + 0x98), h2, m.m);
+        mesh_get_bone_matrix(*(int*)(a + 0x98), h1, m2.m);
+        mesh_get_bone_matrix(*(int*)(a + 0x98), h2, m.m);
         float *box = (float*)(_func_0009CC90(a, _D_001D2B50) + 0x54);
         r[1] = box[1];
         v[0] = *(float*)(a + 0xf4);
@@ -345,7 +345,7 @@ void _func_0003E540(int obj, int *actor)
     int node_copy_front_matrix(...);
     int func_001100A0(...);
     int func_0012F560(...);
-    int func_00115170(...);
+    int mesh_get_bone_matrix(...);
     int func_00115260(...);
     int MatrixMultiplyInPlace(...);
     int func_00116160(...);
@@ -389,7 +389,7 @@ void _func_0003E540(int obj, int *actor)
             node_copy_front_matrix(*(int *)(actor[0x6d] + 0x2c), pose_a);
             func_001100A0(*(int *)(obj + 0x2c), &node);
             func_0012F560(pose_a, node);
-            func_00115170(*(int *)(*(int *)(actor[0x8f] + 0x18) + 0x34), actor[0x76], pose_b);
+            mesh_get_bone_matrix(*(int *)(*(int *)(actor[0x8f] + 0x18) + 0x34), actor[0x76], pose_b);
             func_0012F560(pose_a, pose_b);
             func_00115260(*(int *)(*(int *)(actor[0x8f] + 0x18) + 0x34), actor[0x76], pose_b);
             MatrixMultiplyInPlace(pose_a, pose_b);

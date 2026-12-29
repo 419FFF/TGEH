@@ -25,7 +25,7 @@ void func_00032DB0(int obj, int s)
   extern int *object_get_property(int, void *, int);
   extern unsigned char D_001D3D68, D_001D3DE0;
   extern void func_000A1D10(int, int, int, int, int, int);
-  extern void func_00115170(int, int, void *);
+  extern void mesh_get_bone_matrix(int, int, void *);
   extern float D_001D27EC, float_0_0;
   extern void func_000A1F10(int, float);
   extern void anim_play(int, int, int, int, int, int);
@@ -46,8 +46,8 @@ void func_00032DB0(int obj, int s)
 
     p = object_get_property(obj, &D_001D3D68, 0);
     func_000A1D10(*(int *)(s + 0x238), 1, p[1], p[1], p[2], 0);
-    func_00115170(*(int *)(*(int *)(*(int *)(s + 0x238) + 0x18) + 0x34), *(int *)(s + 0x1cc), mtx_a);
-    func_00115170(*(int *)(*(int *)(*(int *)(s + 0x238) + 0x18) + 0x34), *(int *)(s + 0x1c8), mtx_b);
+    mesh_get_bone_matrix(*(int *)(*(int *)(*(int *)(s + 0x238) + 0x18) + 0x34), *(int *)(s + 0x1cc), mtx_a);
+    mesh_get_bone_matrix(*(int *)(*(int *)(*(int *)(s + 0x238) + 0x18) + 0x34), *(int *)(s + 0x1c8), mtx_b);
     *(float *)(s + 0xe0) = (mtx_b[12] + mtx_a[12]) * D_001D27EC;
     *(float *)(s + 0xe4) = (mtx_b[13] + mtx_a[13]) * D_001D27EC;
     *(float *)(s + 0xe8) = (mtx_b[14] + mtx_a[14]) * D_001D27EC;

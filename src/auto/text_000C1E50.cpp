@@ -82,7 +82,7 @@ void func_000C1E50(void)
     int func_000C1E00(int *);
     void anim_play(int, int, int, int, float, float);
     void func_000A1D10(int, int, int, int, float, float);
-    void func_00115170(int, int, void *);
+    void mesh_get_bone_matrix(int, int, void *);
     void vec3_sub(void *, void *, void *);
     void vec3_rotate(void *, void *);
     void func_0012E650(void *, void *);
@@ -309,11 +309,11 @@ void func_000C1E50(void)
         D_00314EDC = 0;
         node_copy_front_matrix(OI(0x2c), m2);
         if (SB(0x2d4)) {
-            func_00115170(OI(0x98), 0, m3);
+            mesh_get_bone_matrix(OI(0x98), 0, m3);
             g = object_get_property(obj, D_001D2968, 0);
             anim_play(obj + 0x64, 1, g[0], g[0], 0, 0);
             func_000A1D10(s[0xb1], 1, g[0], g[0], 0, 0);
-            func_00115170(OI(0x98), 0, m4);
+            mesh_get_bone_matrix(OI(0x98), 0, m4);
             vec3_sub(v, m4 + 12, m3 + 12);
             node_copy_front_matrix(OI(0x2c), m2);
             vec3_rotate(v, m2);

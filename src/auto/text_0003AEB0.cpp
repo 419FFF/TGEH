@@ -100,7 +100,7 @@ AnimProp *object_get_property(LadderObj *, void *, int);
 LadderBox *func_0009CC90(LadderObj *, void *);
 void func_0003AC60(LadderObj *);
 void func_0012E650(LadderVec *, LadderVec *);
-void func_00115170(int, int, LadderMtx *);
+void mesh_get_bone_matrix(int, int, LadderMtx *);
 int func_00115100(int, void *);
 void vec3_sub(LadderVec *, LadderVec *, LadderVec *);
 void func_0012F7A0(LadderVec *, float *);
@@ -156,18 +156,18 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
     if (stick.z > 0.5f) {
       anim = object_get_property(a, D_001D45B0, 0);
       anim_play(obj, 1, anim->start, anim->start, 0, 0);
-      func_00115170(a->skeleton, 0, &start);
+      mesh_get_bone_matrix(a->skeleton, 0, &start);
       anim_play(obj, 1, anim->end, anim->end, 0, 0);
-      func_00115170(a->skeleton, 0, &finish);
+      mesh_get_bone_matrix(a->skeleton, 0, &finish);
       vec3_sub(&delta, &finish.pos, &start.pos);
       dir = 'u';
     }
     if (stick.z < -0.5f) {
       anim = object_get_property(a, D_001D45B0, 0);
       anim_play(obj, 1, anim->start, anim->start, 0, 0);
-      func_00115170(a->skeleton, 0, &start);
+      mesh_get_bone_matrix(a->skeleton, 0, &start);
       anim_play(obj, 1, anim->end, anim->end, 0, 0);
-      func_00115170(a->skeleton, 0, &finish);
+      mesh_get_bone_matrix(a->skeleton, 0, &finish);
       vec3_sub(&delta, &start.pos, &finish.pos);
       flip = 1;
       dir = 'd';
@@ -214,13 +214,13 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
       LadderMtx bone, src, dst, m1, m2, out;
       PathBuf buf;
       int r0, r1;
-      func_00115170(a->skeleton, 0, &bone);
+      mesh_get_bone_matrix(a->skeleton, 0, &bone);
       MatrixStore(&src, p->mtx);
       MatrixStore(&dst, &src);
       int h1 = func_00115100(a->skeleton, D_001D3448);
       int h2 = func_00115100(a->skeleton, D_001D31B8);
-      func_00115170(a->skeleton, h1, &m1);
-      func_00115170(a->skeleton, h2, &m2);
+      mesh_get_bone_matrix(a->skeleton, h1, &m1);
+      mesh_get_bone_matrix(a->skeleton, h2, &m2);
       float d = ((m1.pos.y - p->foot0.y) + (m2.pos.y - p->foot1.y)) * 0.5f;
       buf.count = 0;
       src.pos.y -= d;
@@ -241,7 +241,7 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
       LadderVec diff;
       LadderPoint pos, end;
       LadderHit hit;
-      func_00115170(a->skeleton, 0, &bone);
+      mesh_get_bone_matrix(a->skeleton, 0, &bone);
       vec3_sub(&diff, &bone.pos, &p->root);
       pos = a->top;
       vec3_add_to(&pos, &diff);
@@ -274,11 +274,11 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
     if (anim_is_playing(obj) == 0) {
       LadderMtx m1, m2;
       LadderVec diff;
-      func_00115170(a->skeleton, 0, &m1);
+      mesh_get_bone_matrix(a->skeleton, 0, &m1);
       AnimProp *prop = object_get_property(a, D_001D3F2C, 0);
       AnimProp *prop2 = object_get_property(a, D_001D3F40, 0);
       anim_play(obj, 1, (int)*(float *)&prop2->start, prop->end, prop->speed, 0.2f);
-      func_00115170(a->skeleton, 0, &m2);
+      mesh_get_bone_matrix(a->skeleton, 0, &m2);
       vec3_sub(&diff, &m2.pos, &m1.pos);
       vec3_rotate(&diff, p->mtx);
       func_0012E650(&p->pos, &diff);
@@ -334,7 +334,7 @@ static void ladder_update_old(int a, char *p)
   void func_0012E650(void *, void *);
   void node_set_matrix(int, void *, int);
   void node_commit_matrix(int);
-  void func_00115170(int, int, float *);
+  void mesh_get_bone_matrix(int, int, float *);
   int func_00115100(int, void *);
   void vec3_sub(float *, float *, float *);
   void func_0012F7A0(float *, void *);
@@ -396,18 +396,18 @@ static void ladder_update_old(int a, char *p)
     if (speed > 0.5f) {
       anim = object_get_property(a, D_001D45B0, 0);
       anim_play(obj, 1, *(unsigned int *)&anim[0], *(unsigned int *)&anim[0], 0, 0);
-      func_00115170(*(int *)(a + 0x98), 0, m1);
+      mesh_get_bone_matrix(*(int *)(a + 0x98), 0, m1);
       anim_play(obj, 1, *(unsigned int *)&anim[1], *(unsigned int *)&anim[1], 0, 0);
-      func_00115170(*(int *)(a + 0x98), 0, m2);
+      mesh_get_bone_matrix(*(int *)(a + 0x98), 0, m2);
       vec3_sub(delta, &m2[12], &m1[12]);
       dir = 'u';
     }
     if (speed < D_001D288C) {
       anim = object_get_property(a, D_001D45B0, 0);
       anim_play(obj, 1, *(unsigned int *)&anim[0], *(unsigned int *)&anim[0], 0, 0);
-      func_00115170(*(int *)(a + 0x98), 0, m1);
+      mesh_get_bone_matrix(*(int *)(a + 0x98), 0, m1);
       anim_play(obj, 1, *(unsigned int *)&anim[1], *(unsigned int *)&anim[1], 0, 0);
-      func_00115170(*(int *)(a + 0x98), 0, m2);
+      mesh_get_bone_matrix(*(int *)(a + 0x98), 0, m2);
       vec3_sub(delta, &m1[12], &m2[12]);
       flip = 1;
       dir = 'd';
@@ -473,13 +473,13 @@ static void ladder_update_old(int a, char *p)
       int r0, r1;
       int h1, h2;
       float d;
-      func_00115170(*(int *)(a + 0x98), 0, bone);
+      mesh_get_bone_matrix(*(int *)(a + 0x98), 0, bone);
       MatrixStore(src, p + 0x10);
       MatrixStore(dst, src);
       h1 = func_00115100(*(int *)(a + 0x98), D_001D3448);
       h2 = func_00115100(*(int *)(a + 0x98), D_001D31B8);
-      func_00115170(*(int *)(a + 0x98), h1, m1);
-      func_00115170(*(int *)(a + 0x98), h2, m2);
+      mesh_get_bone_matrix(*(int *)(a + 0x98), h1, m1);
+      mesh_get_bone_matrix(*(int *)(a + 0x98), h2, m2);
       d = ((m2[13] - *(float *)(p + 0xcc)) + (m1[13] - *(float *)(p + 0xc0))) * 0.5f;
       buf.count = 0;
       src[13] = src[13] - d;
@@ -502,7 +502,7 @@ static void ladder_update_old(int a, char *p)
       float diff[3], pos[3], end[3];
       HitInfo hit;
       char *mtx;
-      func_00115170(*(int *)(a + 0x98), 0, bone);
+      mesh_get_bone_matrix(*(int *)(a + 0x98), 0, bone);
       vec3_sub(diff, &bone[12], (float *)(p + 0x370));
       pos[0] = *(float *)(a + 0xe8);
       pos[1] = *(float *)(a + 0xec);
@@ -542,11 +542,11 @@ static void ladder_update_old(int a, char *p)
     vec3_add_to(p + 0x40, vel);
     if (anim_is_playing(obj) != 0)
       return;
-    func_00115170(*(int *)(a + 0x98), 0, m1);
+    mesh_get_bone_matrix(*(int *)(a + 0x98), 0, m1);
     anim = object_get_property(a, D_001D3F2C, 0);
     anim2 = object_get_property(a, D_001D3F40, 0);
     anim_play(obj, 1, (unsigned int)anim2[0], *(unsigned int *)&anim[1], anim[2], 0.2f);
-    func_00115170(*(int *)(a + 0x98), 0, m2);
+    mesh_get_bone_matrix(*(int *)(a + 0x98), 0, m2);
     vec3_sub(diff, &m2[12], &m1[12]);
     vec3_rotate(diff, p + 0x10);
     func_0012E650(p + 0x40, diff);

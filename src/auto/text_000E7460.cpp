@@ -63,7 +63,7 @@ void func_000E7460(char* actor, char track)
     void func_00116800(int);
     void func_001155F0(int, int, void*);
     void func_00116820();
-    void func_00115170(int, int, void*);
+    void mesh_get_bone_matrix(int, int, void*);
     void func_0012F7A0(void*, void*);
     void vec3_sub(void*, void*, void*);
     float func_0012EA60(void*);
@@ -82,7 +82,7 @@ void func_000E7460(char* actor, char track)
     func_00116800(D_00307D04);
     func_001155F0(*(int*)(actor + 0x98), joint, frame.rotation);
     func_00116820();
-    func_00115170(*(int*)(actor + 0x98), joint, frame.jointMatrix);
+    mesh_get_bone_matrix(*(int*)(actor + 0x98), joint, frame.jointMatrix);
     node_copy_front_matrix(*(int*)(g_player + 0x2c), frame.playerMatrix);
     char* player = g_player;
     frame.playerPos[0] = *(int*)(player + 0xe8);
@@ -167,7 +167,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
   extern char D_001D29E4[], D_001DC4C8[], D_001DC4BC[], D_001DC4B0[];
   int func_00115100(...);
   float func_00131760(...);
-  int func_00115170(...);
+  int mesh_get_bone_matrix(...);
   int MatrixMultiplyInPlace(...);
   int vec3_rotate(...);
   int func_00068DA0(...);
@@ -202,7 +202,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
     a.w = r * 0.3490659f;
     a.y = 0.0f;
     a.z = 0.0f;
-    func_00115170(*(int *)(actor + 0x98), h, &m);
+    mesh_get_bone_matrix(*(int *)(actor + 0x98), h, &m);
     MatrixMultiplyInPlace(&m, param_2);
     vec3_rotate(&a, &m);
     func_00068DA0(&m, &a, 0);

@@ -210,7 +210,7 @@ unsigned char func_000124E0(int obj, undefined4 mtx, undefined4 name, float scal
   unsigned char func_00012120(int, int *, int *, int, unsigned char);
   extern undefined4 g_player;
   int func_0012F7A0(...);
-  int func_00115170(...);
+  int mesh_get_bone_matrix(...);
   int func_0012F310(...);
   int func_0012F120(...);
   int MatrixStore(...);
@@ -243,7 +243,7 @@ unsigned char func_000124E0(int obj, undefined4 mtx, undefined4 name, float scal
       m[12] = q[0];
       m[13] = q[1];
       m[14] = q[2];
-      func_00115170(*(undefined4 *)(obj + 0x98),iVar4,b);
+      mesh_get_bone_matrix(*(undefined4 *)(obj + 0x98),iVar4,b);
       p[0] = b[12];
       p[1] = b[13];
       p[2] = b[14];

@@ -17,7 +17,7 @@ void func_000C1B00(void)
   extern char D_001D9AAC;
   int find_object_by_name(...);
   int node_copy_front_matrix(...);
-  int func_00115170(...);
+  int mesh_get_bone_matrix(...);
   int MatrixMultiplyInPlace(...);
   int vec3_scale(...);
   int *new_var;
@@ -27,7 +27,7 @@ void func_000C1B00(void)
   D_00314E74 = find_object_by_name(&D_001D9AAC);
   new_var = &(*((int *) (D_00314E74 + 0x2c)));
   node_copy_front_matrix(*new_var, a);
-  func_00115170(*((int *) (D_00314E74 + 0x98)), 0, b);
+  mesh_get_bone_matrix(*((int *) (D_00314E74 + 0x98)), 0, b);
   MatrixMultiplyInPlace(b, a);
   D_00314EC4 = *((int *) (&b[12]));
   D_00314EC8 = ((double) b[13]) + D_001D35FC;
@@ -55,7 +55,7 @@ void func_000C1BD0(void)
   int node_set_matrix(...);
   int node_commit_matrix(...);
   int find_object_by_name(...);
-  int func_00115170(...);
+  int mesh_get_bone_matrix(...);
   int MatrixMultiplyInPlace(...);
   int func_0012ECA0(...);
   int vec3_add_to(...);
@@ -90,7 +90,7 @@ void func_000C1BD0(void)
   }
   D_00314E74 = find_object_by_name(&D_001D9AAC);
   node_copy_front_matrix(*(int *)(D_00314E74 + 0x2c), &cam);
-  func_00115170(*(int *)(D_00314E74 + 0x98), 0, &player_xf);
+  mesh_get_bone_matrix(*(int *)(D_00314E74 + 0x98), 0, &player_xf);
   MatrixMultiplyInPlace(&player_xf, &cam);
   func_0012ECA0(&D_00314EC4, 0x40800000);
   vec3_add_to(&D_00314EC4, &player_xf.pos);

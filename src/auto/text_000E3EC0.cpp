@@ -77,7 +77,7 @@ void func_000E3FF0(int owner, int target_obj)
   typedef struct { float x, y, z; } Vec3;
   int func_00115100(...);
   extern char D_001DC0FC;
-  int func_00115170(...);
+  int mesh_get_bone_matrix(...);
   int node_copy_front_matrix(...);
   int MatrixMultiplyInPlace(...);
   float sqrt_f(float);
@@ -105,7 +105,7 @@ void func_000E3FF0(int owner, int target_obj)
   float *p;
 
   func_00115100(*(int *)(*(int *)(*(int *)(owner + 0xce4) + 0x18) + 0x34), &D_001DC0FC);
-  func_00115170(*(int *)(*(int *)(*(int *)(owner + 0xce4) + 0x18) + 0x34),
+  mesh_get_bone_matrix(*(int *)(*(int *)(*(int *)(owner + 0xce4) + 0x18) + 0x34),
                 *(int *)(owner + 0xec4), (Mtx *)(owner + 0xe40));
   from = *(Mtx *)(owner + 0xe40);
   to = *(Mtx *)(owner + 0xe80);

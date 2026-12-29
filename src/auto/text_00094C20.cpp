@@ -41,7 +41,7 @@ void trail_update_and_draw(void)
   extern int g_vertex_x, g_vertex_y, g_vertex_z;
   int func_00115100(int, char *);
   int func_00110300(int, char *, int);
-  void func_00115170(int, int, void *);
+  void mesh_get_bone_matrix(int, int, void *);
   void node_copy_front_matrix(int, void *);
   void MatrixMultiplyInPlace(void *, void *);
   void func_001383B0(void);
@@ -81,8 +81,8 @@ void trail_update_and_draw(void)
   trail_last_player = g_player;
   if (trail_node_a == -1 || trail_node_b == -1)
     return;
-  func_00115170(*(int *)(g_player + 0x98), trail_node_a, node_mtx[0]);
-  func_00115170(*(int *)(g_player + 0x98), trail_node_b, node_mtx[1]);
+  mesh_get_bone_matrix(*(int *)(g_player + 0x98), trail_node_a, node_mtx[0]);
+  mesh_get_bone_matrix(*(int *)(g_player + 0x98), trail_node_b, node_mtx[1]);
   node_copy_front_matrix(*(int *)(g_player + 0x2c), owner_mtx);
   MatrixMultiplyInPlace(node_mtx[0], owner_mtx);
   MatrixMultiplyInPlace(node_mtx[1], owner_mtx);

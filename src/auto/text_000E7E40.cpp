@@ -201,7 +201,7 @@ undefined4 func_000E8390(void)
    target object at a distance that follows the joint, swings its heading toward the aim object,
    and stores the resulting view matrix in the global camera matrix. */
 void func_000E83C0(void) {
- void node_copy_front_matrix(int,void *); int func_00115100(int,void *);void func_00115170(int,int,void *);
+ void node_copy_front_matrix(int,void *); int func_00115100(int,void *);void mesh_get_bone_matrix(int,int,void *);
  void func_0012F250(void *,void *,void *);int find_object_by_name(void *);
  float func_00131610(float,float);float sqrt_f(float);float Sin(float);float Cos(float);
  void func_00130620(void *,void *,void *,int);
@@ -210,7 +210,7 @@ void func_000E83C0(void) {
  Mat16 cam, target, player_joint, aim, joint_local;
  node_copy_front_matrix(*(int *)(g_player+0x2c),&cam);
  int id=func_00115100(*(int *)(g_player+0x98),&D_001D5450);
- func_00115170(*(int *)(g_player+0x98),id,&joint_local);
+ mesh_get_bone_matrix(*(int *)(g_player+0x98),id,&joint_local);
  func_0012F250(&player_joint,&joint_local,&cam);
  int h=find_object_by_name(&D_001D5448);
  node_copy_front_matrix(*(int *)(h+0x2c),&target);

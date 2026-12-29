@@ -11,7 +11,7 @@ extern char _D_001D33EC,_D_001D33E4,_D_001D33D0,_D_001D33BC,_D_001D33A4,_D_001D3
 extern int _D_001D3364,_D_001D3368;
 extern short _D_001D336C;
 extern float float_1_0,_D_001D31C8;
-int _func_00116A90(...),asset_list_load(...),_func_00048720(...),object_get_property(...),strnicmp_ci(...),heap_realloc(...),node_copy_front_matrix(...),anim_play(...),_func_00115170(...),vec3_sub(...),_func_0009CC90(...),sound_find(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
+int _func_00116A90(...),asset_list_load(...),_func_00048720(...),object_get_property(...),strnicmp_ci(...),heap_realloc(...),node_copy_front_matrix(...),anim_play(...),mesh_get_bone_matrix(...),vec3_sub(...),_func_0009CC90(...),sound_find(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
 float angle_from_xz(...),_func_0009A8A0(...);
 
 void func_00022650(int param_1)
@@ -115,10 +115,10 @@ void Monkey_InitState(int a)
   *((float *) (state + 0xb7)) = f;
   int *v = (int *) object_get_property(a, &_D_001D33D0, 1);
   anim_play(a + 100, 1, v[1], v[1], v[2], 0);
-  _func_00115170(*((int *) (a + 0x98)), 0, m1);
+  mesh_get_bone_matrix(*((int *) (a + 0x98)), 0, m1);
   v = (int *) object_get_property(a, &_D_001D33BC, 1);
   anim_play(a + 100, 1, v[0], v[1], v[2], 0);
-  _func_00115170(*((int *) (a + 0x98)), 0, m2);
+  mesh_get_bone_matrix(*((int *) (a + 0x98)), 0, m2);
   vec3_sub(state + 0xa8, m2 + 48, m1 + 48);
   v = ((int *) _func_0009CC90(a, &_D_001D33A4)) + 21;
   state[28] = v[0];
@@ -203,7 +203,7 @@ float func_00022C10(int a, int p)
 {
   float angle_to_player(int);
   float func_00012070(float, float);
-  int func_0012F120(...), func_00115100(...), func_00115170(...), MatrixMultiplyInPlace(...), func_00068DA0(...), node_set_matrix(...);
+  int func_0012F120(...), func_00115100(...), mesh_get_bone_matrix(...), MatrixMultiplyInPlace(...), func_00068DA0(...), node_set_matrix(...);
   extern char D_001D3408;
   float t, d;
   __declspec(align(16)) float dir[4];
@@ -237,7 +237,7 @@ float func_00022C10(int a, int p)
   dir[0] = 0; dir[1] = 1.0f; dir[2] = 0;
   dir[3] = *(float *)(p + 0x2dc);
   int h = func_00115100(*(int *)(a + 0x98), &D_001D3408);
-  func_00115170(*(int *)(a + 0x98), h, rot);
+  mesh_get_bone_matrix(*(int *)(a + 0x98), h, rot);
   MatrixMultiplyInPlace(rot, m);
   func_00068DA0(m, dir, 0);
   node_set_matrix(*(int *)(a + 0x2c), m, 0);

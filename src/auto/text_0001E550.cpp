@@ -88,7 +88,7 @@ static __declspec(noinline) void func_0001E7F0(int p, int arm)
 {
   extern char _D_001D31B8[];
   extern int __cdecl _func_00115100(int, int);
-  extern void __cdecl _func_00115170(int, int, void *);
+  extern void __cdecl mesh_get_bone_matrix(int, int, void *);
   extern void __cdecl node_copy_front_matrix(int, void *);
   extern void __cdecl MatrixMultiplyInPlace(void *, void *);
   extern void __cdecl _func_00130590(void *);
@@ -98,7 +98,7 @@ static __declspec(noinline) void func_0001E7F0(int p, int arm)
   int *s = *(int **)(p + 0x110);
   if (s[0x288 / 4] == -1)
     s[0x288 / 4] = _func_00115100(*(int *)(*(int *)(s[0x264 / 4] + 0x18) + 0x34), (int)_D_001D31B8);
-  _func_00115170(*(int *)(*(int *)(s[0x264 / 4] + 0x18) + 0x34), s[0x288 / 4], a);
+  mesh_get_bone_matrix(*(int *)(*(int *)(s[0x264 / 4] + 0x18) + 0x34), s[0x288 / 4], a);
   node_copy_front_matrix(*(int *)(p + 0x2c), b);
   MatrixMultiplyInPlace(a, b);
   _func_00130590(a);
@@ -109,7 +109,7 @@ static __declspec(noinline) void func_0001E890(int p, int arm)
 {
   extern char _D_001D31B8[];
   extern int __cdecl _func_00115100(int, int);
-  extern void __cdecl _func_00115170(int, int, void *);
+  extern void __cdecl mesh_get_bone_matrix(int, int, void *);
   extern void __cdecl node_copy_front_matrix(int, void *);
   extern void __cdecl MatrixMultiplyInPlace(void *, void *);
   extern void __cdecl _func_00130590(void *);
@@ -119,7 +119,7 @@ static __declspec(noinline) void func_0001E890(int p, int arm)
   int *s = *(int **)(p + 0x110);
   if (s[0x288 / 4] == -1)
     s[0x288 / 4] = _func_00115100(*(int *)(*(int *)(s[0x260 / 4] + 0x18) + 0x34), (int)_D_001D31B8);
-  _func_00115170(*(int *)(*(int *)(s[0x260 / 4] + 0x18) + 0x34), s[0x288 / 4], a);
+  mesh_get_bone_matrix(*(int *)(*(int *)(s[0x260 / 4] + 0x18) + 0x34), s[0x288 / 4], a);
   node_copy_front_matrix(*(int *)(p + 0x2c), b);
   MatrixMultiplyInPlace(a, b);
   _func_00130590(a);

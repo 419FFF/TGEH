@@ -170,7 +170,7 @@ void func_00029200(int obj)
 float __cdecl _func_000293B0(int p, int q)
 {
   float angle_to_player(int); float func_00012070(float, float);
-  int func_0012F120(...); int func_00115170(...); int MatrixMultiplyInPlace(...);
+  int func_0012F120(...); int mesh_get_bone_matrix(...); int MatrixMultiplyInPlace(...);
   int func_00068DA0(...); int node_set_matrix(...);
   float f = angle_to_player(p);
   float d = func_00012070(f, *(float*)(q + 0x7c));
@@ -190,7 +190,7 @@ float __cdecl _func_000293B0(int p, int q)
   m[12] = *(int*)(q + 0x50); m[13] = *(int*)(q + 0x54); m[14] = *(int*)(q + 0x58);
   b[3] = *(int*)(q + 0x7c);
   b[0] = 0; b[1] = 0x3f800000; b[2] = 0;
-  func_00115170(*(int*)(p + 0x98), *(int*)(q + 0x80), t);
+  mesh_get_bone_matrix(*(int*)(p + 0x98), *(int*)(q + 0x80), t);
   MatrixMultiplyInPlace(t, m);
   func_00068DA0(m, b, 0);
   node_set_matrix(*(int*)(p + 0x2c), m, 0);

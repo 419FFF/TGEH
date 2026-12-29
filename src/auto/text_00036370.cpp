@@ -100,7 +100,7 @@ void func_00036370(int object, int* state)
     float func_0012EA60(void*);
     void vec3_scale(void*, void*, float);
     int func_00115100(...);
-    void func_00115170(...);
+    void mesh_get_bone_matrix(...);
     void func_0012F730(...);
     void func_0012F120(...);
     void vec3_cross(...);
@@ -143,7 +143,7 @@ void func_00036370(int object, int* state)
         if (state[199] == 2) {
             int bone = func_00115100(*(int*)(object + 0x98), &D_001D29E4);
             if (bone != -1) {
-                func_00115170(*(int*)(object + 0x98), bone, work.boneMatrix);
+                mesh_get_bone_matrix(*(int*)(object + 0x98), bone, work.boneMatrix);
                 func_0012F730(work.bonePoint, work.boneMatrix + 12, state + 4);
                 if (*(float*)&work.bonePoint[1] > *(float*)&height) {
                     func_0012F120(work.previous);

@@ -28,7 +28,7 @@ void func_00018200(int param_1)
   void func_000A1D10(int, int, int, int, float, float);
   void node_copy_front_matrix(int, float *);
   float func_000A1EE0(int);
-  void func_00115170(int, int, float *);
+  void mesh_get_bone_matrix(int, int, float *);
   void MatrixMultiplyInPlace(float *, float *);
   void func_00130590(float *);
   void func_00110420(int, int);
@@ -96,7 +96,7 @@ void func_00018200(int param_1)
         int shots[5];
         __declspec(align(16)) float matrix[16];
         int count = 0;
-        func_00115170(SKELETON(s->open), s->root, matrix);
+        mesh_get_bone_matrix(SKELETON(s->open), s->root, matrix);
         MatrixMultiplyInPlace(matrix, world);
         func_00130590(matrix);
         do {

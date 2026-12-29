@@ -288,7 +288,7 @@ void func_00091110(int param_1, undefined4 param_2, float param_3)
   extern undefined D_00304194;
   extern int D_003041B4;
   extern undefined D_003041A8;
-  int func_00115170(...);
+  int mesh_get_bone_matrix(...);
   int node_copy_front_matrix(...);
   int func_0012F250(...);
   int func_00110420(...), node_set_matrix(...), node_commit_matrix(...), func_000F8F40(...), func_00110480(...), func_0011CFC0(...), func_0011DED0(...);
@@ -323,7 +323,7 @@ void func_00091110(int param_1, undefined4 param_2, float param_3)
     oldest = D_003041B4;
     slot = (int *)&D_003041A8;
   }
-  func_00115170(*(int *)(param_1 + 0x98), param_2, &bone);
+  mesh_get_bone_matrix(*(int *)(param_1 + 0x98), param_2, &bone);
   node_copy_front_matrix(*(int *)(param_1 + 0x2c), &parent);
   func_0012F250(&world, &bone, &parent);
   world.m[3][1] += param_3;

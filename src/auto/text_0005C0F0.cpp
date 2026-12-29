@@ -527,7 +527,7 @@ void _func_0005CCF0(unsigned int *out)
     struct __declspec(align(16)) Matrix { Vec4 row[3]; Vec4 pos; };
     struct __declspec(align(16)) Offset { float v[4]; };
     struct Player { char pad0[0x2c]; int model; char pad30[4]; float height; char pad38[0x60]; int anim; };
-    int node_copy_front_matrix(...), func_00115170(...), MatrixMultiplyInPlace(...), func_0012F5B0(...), func_000A1F50(...), func_0012E590(...);
+    int node_copy_front_matrix(...), mesh_get_bone_matrix(...), MatrixMultiplyInPlace(...), func_0012F5B0(...), func_000A1F50(...), func_0012E590(...);
     extern int D_002EED64;
     extern int D_002EEC00, D_002EECA0;
     extern int D_00307DF8;
@@ -537,7 +537,7 @@ void _func_0005CCF0(unsigned int *out)
 
     ((int *)&old)[0] = out[0]; ((int *)&old)[1] = out[1]; ((int *)&old)[2] = out[2];
     node_copy_front_matrix(((Player *)D_002EED64)->model, &camera);
-    func_00115170(((Player *)D_002EED64)->anim, 0, &joint);
+    mesh_get_bone_matrix(((Player *)D_002EED64)->anim, 0, &joint);
     MatrixMultiplyInPlace(&joint, &camera);
     out[0] = *(int *)&joint.pos.x; out[1] = *(int *)&joint.pos.y; out[2] = *(int *)&joint.pos.z; out[3] = *(int *)&joint.pos.w;
     int *obj = *(int **)(D_00307DF8 + 0x110);

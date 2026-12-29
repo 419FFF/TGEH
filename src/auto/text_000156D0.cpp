@@ -19,7 +19,7 @@ void object_update_state(char* object)
     int* object_get_property(...);
     void anim_play(...);
     int anim_is_playing(...);
-    void func_00115170(...);
+    void mesh_get_bone_matrix(...);
     void func_0012E6D0(...);
     void node_copy_front_matrix(...);
     void func_0012F610(...);
@@ -77,9 +77,9 @@ void object_update_state(char* object)
             int* clip = object_get_property(object, &D_001D2A74, 0);
             state[0] = 5;
             anim_play(object + 0x64, 1, clip[0], clip[0], clip[2], 0);
-            func_00115170(*(int*)(object + 0x98), 0, start_pose);
+            mesh_get_bone_matrix(*(int*)(object + 0x98), 0, start_pose);
             anim_play(object + 0x64, 1, clip[1], clip[1], clip[2], 0);
-            func_00115170(*(int*)(object + 0x98), 0, end_pose);
+            mesh_get_bone_matrix(*(int*)(object + 0x98), 0, end_pose);
             func_0012E6D0(direction, end_pose + 12, start_pose + 12);
             node_copy_front_matrix(*(int*)(object + 0x2c), matrix);
             func_0012F610(direction, matrix);
@@ -173,7 +173,7 @@ void _func_00015BC0(int object)
   int object_get_property(...);
   extern char D_001D2940, D_001D2A60, D_001D2ACC, D_001D2AC0, D_001D2AB4, D_001D2AA4, D_001D2A8C;
   int anim_play(...);
-  int func_00115170(...);
+  int mesh_get_bone_matrix(...);
   int vec3_sub(...);
   __declspec(align(16)) struct Matrix { float m[4][4]; };
   Matrix start_pose, end_pose;
@@ -208,9 +208,9 @@ void _func_00015BC0(int object)
   move[4] = object_get_property(object, &D_001D2AA4, 0);
   clip = (int *)object_get_property(object, &D_001D2A8C, 0);
   anim_play(object + 0x64, 1, clip[0], clip[0], clip[2], 0);
-  func_00115170(*(int *)(object + 0x98), 0, &start_pose);
+  mesh_get_bone_matrix(*(int *)(object + 0x98), 0, &start_pose);
   anim_play(object + 0x64, 1, clip[1], clip[1], clip[2], 0);
-  func_00115170(*(int *)(object + 0x98), 0, &end_pose);
+  mesh_get_bone_matrix(*(int *)(object + 0x98), 0, &end_pose);
   vec3_sub(move + 0xc, end_pose.m[3], start_pose.m[3]);
   ((float *)move)[0x2a] = 250.0f;
   *(float *)(object + 0x17c) = 0.0f;

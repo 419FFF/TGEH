@@ -248,7 +248,7 @@ void witch_update(void)
   extern char D_003244C0, D_003241E0;
   char *func_0009C590(void *);
   void node_copy_front_matrix(int, void *);
-  void func_00115170(int, int, void *);
+  void mesh_get_bone_matrix(int, int, void *);
   void func_0012F7A0(void *, void *);
   float func_00131610(float, float);
   float sqrt_f(float);
@@ -273,7 +273,7 @@ void witch_update(void)
   witch = func_0009C590(&D_001DC750);
   node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &D_00323EE0);
   node_copy_front_matrix(*(int *)(witch + 0x2c), &D_00324520);
-  func_00115170(*(int *)(witch + 0x98), D_003244CC, &bone);
+  mesh_get_bone_matrix(*(int *)(witch + 0x98), D_003244CC, &bone);
   pos = bone.row[3];
   node_copy_front_matrix(*(int *)(witch + 0x2c), &world);
   func_0012F7A0(&pos, &world);
@@ -322,8 +322,8 @@ void witch_update(void)
       Vec4 mid;
       g_witch_state = 1;
       D_003241E0 = 0;
-      func_00115170(*(int *)(witch + 0x98), D_003244C8, &hand);
-      func_00115170(*(int *)(witch + 0x98), D_003244CC, &head);
+      mesh_get_bone_matrix(*(int *)(witch + 0x98), D_003244C8, &hand);
+      mesh_get_bone_matrix(*(int *)(witch + 0x98), D_003244CC, &head);
       Vec4 *head_pos = &head.row[3];
       func_0012E5F0(&mid, head_pos, head_pos);
       func_0012ECA0(&mid, 0.5f);

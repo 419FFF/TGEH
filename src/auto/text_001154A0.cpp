@@ -92,7 +92,7 @@ char func_001156F0(unsigned char *blend, unsigned char *inst)
   int func_00116490(...);
   int func_0012B140(...);
   int func_00110330(...);
-  int func_00115170(...);
+  int mesh_get_bone_matrix(...);
   int func_001151F0(...);
   int func_0012F250(...);
   int MatrixMultiplyInPlace(...);
@@ -153,7 +153,7 @@ char func_001156F0(unsigned char *blend, unsigned char *inst)
         count += 2;
       }
     }
-    func_00115170(*(int *)(blend + 0x1c), *(int *)(blend + 0x20), root_mat);
+    mesh_get_bone_matrix(*(int *)(blend + 0x1c), *(int *)(blend + 0x20), root_mat);
     MatrixMultiplyInPlace(blended, root_mat);
     func_0012F250(inst + (cur_slot + 1) * 0x40, blended, *(unsigned char **)model + (other_slot + 1) * 0x40);
     cur_slot = 1 - cur_slot;

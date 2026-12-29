@@ -45,7 +45,7 @@
     void func_0012ED20(WalkVec *, WalkVec *, float);
     void func_000120B0(char *, float, int, int);
     int func_00115100(int, char *);
-    void func_00115170(int, int, WalkMatrix *);
+    void mesh_get_bone_matrix(int, int, WalkMatrix *);
     int func_0009CC90(WalkObject *, char *);
     float fabs_f(float);
     void func_000700B0(int *);
@@ -348,8 +348,8 @@
             Box2End end; Box2Start start;
             int leftNode = func_00115100(object->model, D_001D3D90);
             int rightNode = func_00115100(object->model, D_001D3D84);
-            func_00115170(object->model, leftNode, &left);
-            func_00115170(object->model, rightNode, &right);
+            mesh_get_bone_matrix(object->model, leftNode, &left);
+            mesh_get_bone_matrix(object->model, rightNode, &right);
             WalkVec *box = &((WalkNode *)func_0009CC90(object, D_001D2B50))->size;
             COPY(start, *box);
             COPY(end, object->size);

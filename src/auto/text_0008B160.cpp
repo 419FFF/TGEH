@@ -12,7 +12,7 @@ void func_0011E3D0(int);
 int func_0009CBE0(char *);
 void func_0011CFC0(int, float);
 int func_00115100(int, char *);
-void func_00115170(int, int, float *);
+void mesh_get_bone_matrix(int, int, float *);
 void node_set_matrix(int, float *, int);
 float func_0012E7B0(float *, float *);
 #pragma optimize("p", on)
@@ -34,7 +34,7 @@ void func_0008B160(int param_1, int param_2, int param_3) {
     if (sweat != 0) {
         idx = func_00115100(*(int *)((char *)pinky + 0x98), D_001D29E4);
         if (idx != -1) {
-            func_00115170(*(int *)((char *)pinky + 0x98), idx, mat);
+            mesh_get_bone_matrix(*(int *)((char *)pinky + 0x98), idx, mat);
             mat[12] += *(float *)(*(int *)((char *)pinky + 0x2c) + 0x70);
             mat[13] += *(float *)(*(int *)((char *)pinky + 0x2c) + 0x74);
             mat[14] += *(float *)(*(int *)((char *)pinky + 0x2c) + 0x78);
@@ -150,7 +150,7 @@ void func_0008B470(int param_1, int param_2)
   extern int g_player;
   int func_0011DED0(...);
   int func_00115100(...);
-  int func_00115170(...);
+  int mesh_get_bone_matrix(...);
   int func_0002F450(...);
   int func_0011CFC0(...);
   int func_0010FF70(...);
@@ -160,7 +160,7 @@ void func_0008B470(int param_1, int param_2)
     func_0011DED0(param_1);
     D_002FE010 = g_game_time;
   }
-  func_00115170(*(int *)(g_player + 0x98), func_00115100(*(int *)(g_player + 0x98), D_001D29E4), mat);
+  mesh_get_bone_matrix(*(int *)(g_player + 0x98), func_00115100(*(int *)(g_player + 0x98), D_001D29E4), mat);
   switch (**(int **)(g_player + 0x110)) {
   case 3:
   case 0x15:
@@ -485,7 +485,7 @@ void func_0008BDC0(int mode, float height)
   int func_0011E3A0(...);
   int func_0011DED0(...);
   int func_00115100(...);
-  int func_00115170(...);
+  int mesh_get_bone_matrix(...);
   extern char D_002FE020, D_002FE02C, D_001D6EFC;
   extern unsigned int D_002FE018, D_002FE024;
   extern int D_002FE01C, D_002FE028, D_0030809C, g_player, D_003080B0, D_00307D00, D_00307CFC;
@@ -521,7 +521,7 @@ void func_0008BDC0(int mode, float height)
       int bone;
       func_00110480(*(int *)(g_player + 0x2c), D_002FE024, 8);
       bone = func_00115100(*(int *)(g_player + 0x98), &D_001D6EFC);
-      func_00115170(*(int *)(g_player + 0x98), bone, transform);
+      mesh_get_bone_matrix(*(int *)(g_player + 0x98), bone, transform);
       if (g_player == D_003080B0)
         transform[3][1] += 50.0f;
       else if (g_player == D_00307D00)

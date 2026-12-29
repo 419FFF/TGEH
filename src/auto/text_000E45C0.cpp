@@ -84,7 +84,7 @@ float func_000A1EE0(TrackE5 *);
 int func_000A1F50(TrackE5 *);
 void func_00115FC0(int, float);
 void func_00115100(int, char *);
-void func_00115170(int, int, MtxE5 *);
+void mesh_get_bone_matrix(int, int, MtxE5 *);
 void func_000E3FF0(ShowE5 *, ObjE5 *);
 void func_000E4340(ShowE5 *);
 void func_000E4430(ShowE5 *);
@@ -161,7 +161,7 @@ void func_000E45C0(int unused, ShowE5 *show)
         func_000A1D10(show->reach, 1, 10, 11, 24.0f, 0);
         func_00115FC0(show->reach->slots[0], 10.0f);
         func_00115100(show->reach->state->skeleton, D_001DC0FC);
-        func_00115170(show->reach->state->skeleton, show->bone, &show->grip);
+        mesh_get_bone_matrix(show->reach->state->skeleton, show->bone, &show->grip);
         show->idle = 1;
         show->event->state = 6;
         func_000A1D10(show->swing, 1, 0, (int)&_D_0000FFFF, 24.0f, 0);
