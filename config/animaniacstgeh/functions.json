@@ -562116,6 +562116,7 @@
   "D_001D87C0": "str_else",
   "D_001D87D0": "str_if",
   "D_001D87D4": "str_comment",
+  "D_001DF4C4": "str_blend_dest_colour",
   "D_001DF4D0": "str_blend_inv_src_alpha",
   "D_001DF4DC": "str_blend_src_alpha",
   "D_001DF4E8": "str_blend_inv_src_colour",
