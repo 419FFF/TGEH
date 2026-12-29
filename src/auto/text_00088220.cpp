@@ -198,13 +198,13 @@ void func_00088680(void)
 {
   int func_00089440(...);
   int func_00089430(...);
-  int func_0007EEE0(...);
+  int draw_screen_tint(...);
   char cVar1;
   
   func_00089440();
   cVar1 = func_00089430();
   if (cVar1 == '\0') {
-    func_0007EEE0();
+    draw_screen_tint();
     return;
   }
   return;

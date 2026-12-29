@@ -56,7 +56,7 @@ void func_0007ED60(void)
   }
 }
 
-void func_0007EEE0(void)
+void draw_screen_tint(void)
 {
   extern float float_0_0, float_1_0;
   extern V3_7ED60 D_002FB318[];

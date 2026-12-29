@@ -562290,6 +562290,7 @@
   "func_000708D0": "mode_frame_update",
   "func_00072430": "Menu_DrawRects",
   "func_000749F0": "save_menu_update",
+  "func_0007EEE0": "draw_screen_tint",
   "func_0007F4C0": "Burst_Spawn",
   "func_00080180": "flies_create",
   "func_00080F20": "glow_effect_update",
