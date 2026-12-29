@@ -63,7 +63,7 @@ void StepUp_Init(int param_1, int param_2)
   struct Mover { char pad0[0x360]; Vec3 vel; char alpha; char pad1[3]; Vec3 start; };
   int MatrixStore(...);
   int *object_get_property(...);
-  extern char D_001D3D50, D_001D4578;
+  extern char str_animation_frames_step_up, D_001D4578;
   int func_00115170(...);
   int anim_play(...);
   int vec3_sub(...);
@@ -86,7 +86,7 @@ void StepUp_Init(int param_1, int param_2)
     anim_play(param_1 + 100, 1, p[1], p[1], 0x3f800000, 0x3e4ccccd);
   } else {
     *(int *)(param_2 + 0x310) = 0;
-    anims = object_get_property(param_1, &D_001D3D50, 0);
+    anims = object_get_property(param_1, &str_animation_frames_step_up, 0);
     func_00115170(*(int *)(param_1 + 0x98), 0, &m.start);
     mover->start.x = m.start.pos.x;
     mover->start.y = m.start.pos.y;

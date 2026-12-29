@@ -642,7 +642,7 @@ void actor_update_ik_targets(int actor)
   extern char D_001D3D68;
   int func_000A1D10(...);
   extern float D_001D27EC;
-  extern char D_001D3D50;
+  extern char str_animation_frames_step_up;
   int vec3_add(...);
   int func_0012ECA0(...);
   extern float D_001D31C8;
@@ -711,7 +711,7 @@ void actor_update_ik_targets(int actor)
     *(float *)(iVar2 + 0xe8) = (rhand[14] + lhand[14]) * D_001D27EC;
   }
   /* body position: midpoint of the two feet, lifted by 10 units */
-  iVar8 = object_get_property(actor, &D_001D3D50, 0);
+  iVar8 = object_get_property(actor, &str_animation_frames_step_up, 0);
   anim_play(iVar1, 1, *(int *)(iVar8 + 4), *(int *)(iVar8 + 4), *(int *)(iVar8 + 8), 0);
   func_00115170(*(int *)(actor + 0x98), uVar5, m190);
   func_00115170(*(int *)(actor + 0x98), uVar6, m150);
