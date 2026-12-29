@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include "string.h"
+#include "frenzy_enemy.h"
 
 static inline unsigned int *NewState_56D50(int p)
 {
@@ -223,64 +224,65 @@ void func_00057430(int param_1)
   q[0x26] = 0xb;
 }
 
-void init_frenzy_enemy(int param_1)
+// Load the enemy animations and let SeenHeardAttack override the target or default ranges.
+void init_frenzy_enemy(int actor)
 {
-  extern undefined str_animation_frames_death, str_animation_frames_hit, str_animation_frames_alert, str_animation_frames_warning, str_attack_item, str_attack_length;
-  extern undefined str_attack_frenzy, str_sleep_to_awake, D_001D29C7, str_seen_heard_attack;
+  extern char str_animation_frames_death, str_animation_frames_hit, str_animation_frames_alert, str_animation_frames_warning, str_attack_item, str_attack_length;
+  extern char str_attack_frenzy, str_sleep_to_awake, D_001D29C7, str_seen_heard_attack;
   int func_00116A90(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   int set_actor_model_path(...);
   int actor_build_anim_set(...);
   int set_asset_path(...);
   int object_find_named_target(...);
   int node_copy_front_matrix(...);
-  float angle_from_xz(...);
-  int *t = (int *)(param_1 + 0x17c);
-  int *p = (int *)func_00116A90(0xa0, 1, 1);
-  int *q;
+  float angle_from_xz(float, float);
+  float *weights = (float *)(actor + 0x17c);
+  FrenzyEnemyState *enemy = (FrenzyEnemyState *)func_00116A90(sizeof(FrenzyEnemyState), 1, 1);
+  float *ranges;
 
-  *(int **)(param_1 + 0x110) = p;
-  memset(p, 0, 0xa0);
-  p[4] = func_0009C7A0(param_1, &str_animation_frames_death, 1);
-  p[3] = func_0009C7A0(param_1, &str_animation_frames_hit, 1);
-  p[1] = func_0009C7A0(param_1, &str_animation_frames_alert, 1);
-  p[2] = func_0009C7A0(param_1, &str_animation_frames_warning, 1);
-  p[7] = func_0009C7A0(param_1, &str_attack_item, 1);
-  p[8] = func_0009C7A0(param_1, &str_attack_length, 1);
-  set_actor_model_path(param_1);
-  p[6] = actor_build_anim_set(param_1, &str_attack_frenzy);
-  p[5] = actor_build_anim_set(param_1, &str_sleep_to_awake);
+  *(FrenzyEnemyState **)(actor + 0x110) = enemy;
+  memset(enemy, 0, sizeof(FrenzyEnemyState));
+  enemy->deathFrames = object_get_property(actor, &str_animation_frames_death, 1);
+  enemy->hitFrames = object_get_property(actor, &str_animation_frames_hit, 1);
+  enemy->alertFrames = object_get_property(actor, &str_animation_frames_alert, 1);
+  enemy->warningFrames = object_get_property(actor, &str_animation_frames_warning, 1);
+  enemy->attackItem = object_get_property(actor, &str_attack_item, 1);
+  enemy->attackLength = object_get_property(actor, &str_attack_length, 1);
+  set_actor_model_path(actor);
+  enemy->frenzyAnimation = actor_build_anim_set(actor, &str_attack_frenzy);
+  enemy->wakeAnimation = actor_build_anim_set(actor, &str_sleep_to_awake);
   set_asset_path(&D_001D29C7);
-  q = (int *)object_find_named_target(param_1, &str_seen_heard_attack);
-  if (q != 0) {
-    p[0x1c] = q[0x15];
-    p[0x1d] = q[0x16];
-    p[0x1e] = q[0x17];
+  ranges = (float *)object_find_named_target(actor, &str_seen_heard_attack);
+  if (ranges != 0) {
+    enemy->sightRange = ranges[0x15];
+    enemy->hearingRange = ranges[0x16];
+    enemy->attackRange = ranges[0x17];
   } else {
-    p[0x1c] = 0x44480000;
-    p[0x1d] = 0x44160000;
-    p[0x1e] = 0x43480000;
+    enemy->sightRange = 800.0f;
+    enemy->hearingRange = 600.0f;
+    enemy->attackRange = 200.0f;
   }
-  q = (int *)func_0009C7A0(param_1, &str_seen_heard_attack, 0);
-  if (q != 0) {
-    p[0x1c] = q[0];
-    p[0x1d] = q[1];
-    p[0x1e] = q[2];
+  ranges = (float *)object_get_property(actor, &str_seen_heard_attack, 0);
+  if (ranges != 0) {
+    enemy->sightRange = ranges[0];
+    enemy->hearingRange = ranges[1];
+    enemy->attackRange = ranges[2];
   }
-  t[1] = 0x3f800000;
-  t[2] = 0x3f800000;
-  t[3] = 0x3f800000;
-  t[4] = 0x3f800000;
-  t[5] = 0x3f800000;
-  t[6] = 0x3f800000;
-  t[7] = 0x3f800000;
-  t[8] = 0x3f800000;
-  t[0] = 0;
-  t[9] = 0;
-  p[0x24] = -1;
-  p[0x25] = -1;
-  node_copy_front_matrix(*(int *)(param_1 + 0x2c), p + 0xc);
-  *(float *)(p + 0x23) = angle_from_xz(p[0x14], p[0x16]);
+  weights[1] = 1.0f;
+  weights[2] = 1.0f;
+  weights[3] = 1.0f;
+  weights[4] = 1.0f;
+  weights[5] = 1.0f;
+  weights[6] = 1.0f;
+  weights[7] = 1.0f;
+  weights[8] = 1.0f;
+  weights[0] = 0;
+  weights[9] = 0;
+  enemy->unk_0x90 = -1;
+  enemy->unk_0x94 = -1;
+  node_copy_front_matrix(*(int *)(actor + 0x2c), enemy->initialTransform);
+  enemy->initialHeading = angle_from_xz(enemy->initialTransform[2][0], enemy->initialTransform[2][2]);
 }
 
 float func_00057610(int a, int p)
