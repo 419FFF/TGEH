@@ -11,7 +11,7 @@ void totem_knock_out_segment(void)
 {
   int node_copy_front_matrix(...);
   int find_object_by_name(...);
-  extern char D_001D8FF4;
+  extern char str_base_of_totem_pole;
   extern char D_001D7064;
   int func_00091F00(...);
   int effect_start(...);
@@ -43,7 +43,7 @@ void totem_knock_out_segment(void)
       menu->rows[2].saved = menu->rows[2].current;
     }
   }
-  node_copy_front_matrix(*(int *)(find_object_by_name(&D_001D8FF4) + 0x2c), &start);
+  node_copy_front_matrix(*(int *)(find_object_by_name(&str_base_of_totem_pole) + 0x2c), &start);
   start.y += 100.0f;
   start.x -= 100.0f;
   func_00091F00(&start);

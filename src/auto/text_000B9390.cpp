@@ -56,7 +56,7 @@ extern char D_001D904C[],
             D_001D908C[],
             D_001D9080[],
             D_001D8F20[],
-            D_001D8FF4[],
+            str_base_of_totem_pole[],
             D_001D9078[];
 extern float D_003142A0[], D_00313F30[], D_00314130[];
 extern float D_00314060[][16], D_00313F90[][16], D_00314180[][16];
@@ -423,7 +423,7 @@ void func_000B9690(void)
   func_0005CCC0(0xf);
   func_000B7190();
   D_002EEE40 = 60.0f;
-  object = find_object_by_name(D_001D8FF4);
+  object = find_object_by_name(str_base_of_totem_pole);
   func_001007B0(*(int *)(object + 0x2c));
   func_000B5520(1);
   func_000B54A0(1);
