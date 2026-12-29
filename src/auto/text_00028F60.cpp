@@ -134,13 +134,13 @@ void func_00029200(int obj)
 {
  int func_00116A90(...),object_get_property(...),object_find_named_target(...),set_actor_model_path(...),actor_build_anim_set(...),set_asset_path(...);
  void node_copy_front_matrix(...); float angle_from_xz(...);
- extern char str_animation_frames_alert,D_001D383C,D_001D2950,D_001D3830,D_001D2940,str_animation_frames_hit,D_001D3808,D_001D3800,D_001D29C7;
+ extern char str_animation_frames_alert,str_animation_frames_warning,D_001D2950,D_001D3830,D_001D2940,str_animation_frames_hit,D_001D3808,D_001D3800,D_001D29C7;
  int *trail = (int*)(obj + 0x17c);
  int *state = (int*)func_00116A90(0x90,1,1), *prop;
  *(int**)(obj + 0x110) = state;
  memset(state, 0, 0x90);
  state[1] = object_get_property(obj, &str_animation_frames_alert, 1);
- state[2] = object_get_property(obj, &D_001D383C, 1);
+ state[2] = object_get_property(obj, &str_animation_frames_warning, 1);
  state[3] = object_get_property(obj, &D_001D2950, 1);
  state[6] = object_get_property(obj, &D_001D3830, 1);
  prop = (int*)object_find_named_target(obj, &D_001D2940);

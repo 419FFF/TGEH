@@ -100,7 +100,7 @@ void asset_list_load(int loader, int obj)
   char *object_find_named_target(int, char *);
   int func_00115100(int, int);
   extern char str_animation_frames_death[], D_001D5124[], str_animation_frames_hit[], D_001D4DDC[], D_001D4DC4[], D_001D4DAC[];
-  extern char D_001D2ACC[], D_001D2968[], D_001D2A60[], D_001D383C[], D_001D3830[], D_001D2950[];
+  extern char D_001D2ACC[], D_001D2968[], D_001D2A60[], str_animation_frames_warning[], D_001D3830[], D_001D2950[];
   extern char D_001D3314[], D_001D2A30[], D_001D5114[], D_001D5108[], D_001D50F0[], D_001D50D8[];
   extern char D_001D50C0[], D_001D2940[], D_001D2AA4[], D_001D3304[], D_001D32F4[], D_001D50B4[];
   extern char D_001D5098[], D_001D507C[], D_001D4F48[], D_001D5074[], D_001D5060[], D_001D28FC[];
@@ -116,7 +116,7 @@ void asset_list_load(int loader, int obj)
   *(int **)(obj + 0x50) = func_0009C7A0(loader, D_001D2ACC, 0);
   *(int **)(obj + 0x4) = func_0009C7A0(loader, D_001D2968, 0);
   *(int **)(obj + 0x48) = func_0009C7A0(loader, D_001D2A60, 0);
-  *(int **)(obj + 0x14) = func_0009C7A0(loader, D_001D383C, 0);
+  *(int **)(obj + 0x14) = func_0009C7A0(loader, str_animation_frames_warning, 0);
   *(int **)(obj + 0x2c) = func_0009C7A0(loader, D_001D3830, 0);
   *(int **)(obj + 0x18) = func_0009C7A0(loader, D_001D2950, 0);
   *(int **)(obj + 0x54) = func_0009C7A0(loader, D_001D3314, 0);
