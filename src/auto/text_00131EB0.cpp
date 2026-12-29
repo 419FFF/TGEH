@@ -370,7 +370,7 @@ int mesh_buffers_create(int *arg)
   extern char g_texture_lock;
   extern int g_mesh_buffer_count;
   char mesh_format_is_static(unsigned int *);
-  void func_0013D0F0(VertexStream *, unsigned int);
+  void mesh_set_stream_strides(VertexStream *, unsigned int);
   void func_0013D7B0(MeshBuffers *, MeshData *);
   void func_00136440(void);
   MeshData *mesh = *(MeshData **)arg;
@@ -390,7 +390,7 @@ int mesh_buffers_create(int *arg)
   buffers->streams = (VertexStream *)mem;
   mem += buffers->streamCount * sizeof(VertexStream);
   memset(buffers->streams, 0, buffers->streamCount * sizeof(VertexStream));
-  func_0013D0F0(buffers->streams, buffers->flags);
+  mesh_set_stream_strides(buffers->streams, buffers->flags);
   if (buffers->flags & 0x40000) mem = build_morph_buffers(buffers, mesh, mem);
   buffers->indices = mem;
   if (buffers->flags & 0x20000) {

@@ -182,7 +182,7 @@ int func_0013D0A0(uint param_1)
   return iVar1;
 }
 
-void func_0013D0F0(int param_1, uint param_2)
+void mesh_set_stream_strides(int param_1, uint param_2)
 {
   int iVar1;
   
