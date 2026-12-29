@@ -116,19 +116,19 @@ void func_0004E9B0(int param) {
     int func_000A1C00(int);
     extern int D_00307D10;
     extern int g_animated_object_capacity;
-    extern int *D_002EEB84;
+    extern int *g_animated_objects;
     extern int D_002EEB88;
     int *obj = *(int **)(param + 0x110);
     int i;
     func_000487A0(D_00307D10, obj[0x6c/4]);
     for (i=0; i<g_animated_object_capacity; ++i) {
-        if (D_002EEB84[i] == param) {
-            D_002EEB84[i]=0;
+        if (g_animated_objects[i] == param) {
+            g_animated_objects[i]=0;
             --D_002EEB88;
             if (D_002EEB88 == 0) {
-                heap_free((int)D_002EEB84);
+                heap_free((int)g_animated_objects);
                 g_animated_object_capacity=0;
-                D_002EEB84=0;
+                g_animated_objects=0;
                 break;
             }
         }

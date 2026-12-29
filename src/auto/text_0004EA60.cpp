@@ -21,7 +21,7 @@ extern float _D_001D290C;
 void draw_animated_object_lines(void)
 {
   extern int g_animated_object_capacity;
-  extern int *D_002EEB84;
+  extern int *g_animated_objects;
   char func_00089430(void);
   int func_001100A0(...);
   int matrix_multiply(...);
@@ -44,7 +44,7 @@ void draw_animated_object_lines(void)
   local_c = 0;
   if (g_animated_object_capacity != 0) {
     for (i = 0; i != g_animated_object_capacity; i++) {
-      obj = (int *)D_002EEB84[i];
+      obj = (int *)g_animated_objects[i];
       if (obj != 0) {
         piVar2 = *(int **)((char *)obj + 0x110);
         if (*piVar2 == 2) {
@@ -52,12 +52,12 @@ void draw_animated_object_lines(void)
           if (func_00089430() != 0 || (*(unsigned char *)(iVar1 + 0x124) & 1) == 0) {
             B[local_c].v[0].color.set(0x3f000000);
             B[local_c].v[1].color.set(0x3f000000);
-            func_001100A0(*(int *)(D_002EEB84[i] + 0x2c), &local_8);
+            func_001100A0(*(int *)(g_animated_objects[i] + 0x2c), &local_8);
             matrix_multiply(A, piVar2 + 0xac, local_8);
             B[local_c].v[0].pos[0] = A[12];
             B[local_c].v[0].pos[1] = A[13];
             B[local_c].v[0].pos[2] = A[14];
-            p = (int *)(D_002EEB84[i] + 0xe8);
+            p = (int *)(g_animated_objects[i] + 0xe8);
             B[local_c].v[1].pos[0] = p[0];
             B[local_c].v[1].pos[1] = p[1];
             B[local_c].v[1].pos[2] = p[2];
