@@ -76,7 +76,7 @@ void update_pad_matrices(unsigned int count, char **objs)
  extern int _D_001E8988[], _D_001E8968[];
  extern unsigned char __cdecl _func_00133C60(float *, unsigned int);
  extern void __stdcall _func_00149F20(unsigned int, int);
- int MatrixStore(...), _func_0012F120(...), _func_0002CEB0(...), MatrixMultiplyInPlace(...), _func_0012F250(...);
+ int MatrixStore(...), _func_0012F120(...), _func_0002CEB0(...), MatrixMultiplyInPlace(...), matrix_multiply(...);
  __declspec(align(16)) float m20[16];
  __declspec(align(16)) float m60[16];
  __declspec(align(16)) float mA0[16];
@@ -113,13 +113,13 @@ void update_pad_matrices(unsigned int count, char **objs)
      MatrixMultiplyInPlace(m20, objs[i] + 0x10);
      if (ok) {
       MatrixStore(mA0, m20);
-      _func_0012F250(m20, mA0, m60);
+      matrix_multiply(m20, mA0, m60);
      }
      SetPadMatrix(i, m20);
      break;
     case 0: case 4: case 5: case 6:
      if (ok) {
-      _func_0012F250(m20, m60, objs[i] + 0x10);
+      matrix_multiply(m20, m60, objs[i] + 0x10);
       SetPadMatrix(i, m20);
      } else {
       SetPadMatrix(i, (float*)(objs[i] + 0x10));
@@ -216,7 +216,7 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
     extern int g_texture_lock, D_00329240, D_00329244;
     extern float D_003323A0[16], D_003326D0[16], D_001D2888;
     extern float D_001E89A8[][2];
-    int func_0012F250(...);
+    int matrix_multiply(...);
     int func_00116A90(...);
     int rnode_radix_sort(...);
     extern void _func_0013C050(void);
@@ -242,7 +242,7 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
         m20 = D_003323A0[8]; m21 = D_003323A0[9]; m22 = D_003323A0[10];
         m30 = D_003323A0[12]; m31 = D_003323A0[13]; m32 = D_003323A0[14];
     } else {
-        func_0012F250(m, D_003326D0, D_003323A0);
+        matrix_multiply(m, D_003326D0, D_003323A0);
         m00 = m[0]; m01 = m[1]; m02 = m[2];
         m10 = m[4]; m11 = m[5]; m12 = m[6];
         m20 = m[8]; m21 = m[9]; m22 = m[10];

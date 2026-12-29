@@ -263,7 +263,7 @@ void door_update_all()
     void node_copy_front_matrix(void *, void *);
     void func_0012F7A0(void *, void *);
     void func_0012F310(void *, void *);
-    void func_0012F250(void *, void *, void *);
+    void matrix_multiply(void *, void *, void *);
     bool obb_overlap_test(void *, void *, void *);
     void func_001100A0(void *, void **);
 
@@ -321,7 +321,7 @@ void door_update_all()
                             func_0012F7A0(&actor_pos, &actor_world);
                             copy_vec(actor_world.m[3], &actor_pos.x);
                             func_0012F310(&inv_world, &actor_world);
-                            func_0012F250(&rel_box, &door_box, &inv_world);
+                            matrix_multiply(&rel_box, &door_box, &inv_world);
                             half_size[0] = door_objects[j]->node->halfX * 0.55f;
                             half_size[2] = door_objects[j]->node->halfZ * 0.55f;
                             half_size[1] = door_objects[j]->node->halfY;

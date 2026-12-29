@@ -38,7 +38,7 @@ void func_0006D7A0(SweepObject *self, SweepMatrix *m, SweepQuery *query)
   int func_0012F7A0(...);
   float fabs_f(float);
   int func_0012F310(...);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   bool obb_overlap_test(...);
   int vec3_scale_in_place(void *, float);
   float Vec3Normalize(...);
@@ -105,7 +105,7 @@ void func_0006D7A0(SweepObject *self, SweepMatrix *m, SweepQuery *query)
           offset = list->entries[i].obj->offset;
           func_0012F7A0(&offset, &objMtx);
           objMtx.SetPos(offset);
-          func_0012F250(&mtx, &objMtx, &inverse);
+          matrix_multiply(&mtx, &objMtx, &inverse);
           if (!obb_overlap_test(&box, &mtx, &objPos)) {
             list->entries[i] = list->entries[list->count - 1];
             list->count--;

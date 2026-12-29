@@ -81,7 +81,7 @@ char _func_00061B20(void)
   extern float D_002EF444, D_002EF424, D_002EF448, D_002EF428, D_002EF44C, D_002EF42C;
   extern int D_00313B60;
   extern char D_002EF454, D_002EF498;
-  int _func_0012F120(...), _func_001308D0(...), _func_0012F250(...), node_set_matrix(...);
+  int _func_0012F120(...), _func_001308D0(...), matrix_multiply(...), node_set_matrix(...);
   int _func_001307B0(void *, void *, void *, float);
   float _func_0012E7B0(...);
   float t, f;
@@ -108,7 +108,7 @@ char _func_00061B20(void)
   _func_001308D0(q, m0);
   _func_0012F120(m1);
   m1[14] = -_func_0012E7B0(v, v + 3);
-  _func_0012F250(m0, m1, m0);
+  matrix_multiply(m0, m1, m0);
   m0[12] = v[0]; m0[13] = v[1]; m0[14] = v[2];
   node_set_matrix(D_00313B60, m0, 1);
   return r;
@@ -182,7 +182,7 @@ void _func_00061EF0(void)
 {
   extern int g_player, D_00313B60;
   extern char D_001D5450, D_001D5448;
-  int node_copy_front_matrix(...), _func_00115100(...), mesh_get_bone_matrix(...), _func_0012F250(...), find_object_by_name(...);
+  int node_copy_front_matrix(...), _func_00115100(...), mesh_get_bone_matrix(...), matrix_multiply(...), find_object_by_name(...);
   int _func_00130620(...), node_set_matrix(...), _func_0005CCC0(...);
   int uVar1, iVar2;
   int a[4], b[4];
@@ -193,7 +193,7 @@ void _func_00061EF0(void)
   node_copy_front_matrix(*(int *)(g_player + 0x2c), m0);
   uVar1 = _func_00115100(*(int *)(g_player + 0x98), &D_001D5450);
   mesh_get_bone_matrix(*(int *)(g_player + 0x98), uVar1, m3);
-  _func_0012F250(m1, m3, m0);
+  matrix_multiply(m1, m3, m0);
   iVar2 = find_object_by_name(&D_001D5448);
   node_copy_front_matrix(*(int *)(iVar2 + 0x2c), m2);
   a[0] = m1[12]; a[1] = m1[13]; a[2] = m1[14]; a[3] = 0x3f800000;

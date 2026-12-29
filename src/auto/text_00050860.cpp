@@ -100,7 +100,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
   void node_set_matrix(int, void *, int);
   void func_0004F310(Actor_50860 *, PathWalker_50860 *);
   int object_get_property(Actor_50860 *, const char *, int);
-  void func_0012F250(void *, void *, void *);
+  void matrix_multiply(void *, void *, void *);
   void vec3_cross(void *, void *, void *);
 
   Matrix_50860 playerMatrix, actorMatrix, playerLocal, matrix;
@@ -296,7 +296,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
     func_0004F310(actor, walker);
   if (D_003080FC == actor && object_get_property(actor, "playerstandon", 0)) {
     Matrix_50860 stand;
-    func_0012F250(&stand, &playerLocal, &matrix);
+    matrix_multiply(&stand, &playerLocal, &matrix);
     stand.m[4] = 0.0f;
     stand.m[5] = 1.0f;
     stand.m[6] = 0.0f;

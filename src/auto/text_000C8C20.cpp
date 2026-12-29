@@ -47,7 +47,7 @@ void _func_000C8C20(void)
     void func_0012F7A0(...);
     void func_0012F120(...);
     void func_0012FCF0(...);
-    void func_0012F250(...);
+    void matrix_multiply(...);
     void node_set_matrix(...);
     void func_0009D280(...);
     void node_commit_matrix(...);
@@ -71,7 +71,7 @@ void _func_000C8C20(void)
         func_0012F7A0(&pos, &mat);
         func_0012F120(&rot);
         func_0012FCF0(&rot, 0x3fc90fdb);
-        func_0012F250(&res, &rot, &mat);
+        matrix_multiply(&res, &rot, &mat);
         res.m[12] = pos.x;
         res.m[13] = pos.y;
         res.m[14] = pos.z;

@@ -3,7 +3,7 @@
 #include "ghidra.h"
 #include <xmmintrin.h>
 extern float D_001D3340; extern float float_1_0;
-void func_0012AE40(...); void func_0012FA20(...); void func_0012F160(...); void func_0012F730(...); void func_0012F270(...); void vec3_add_to(...); void func_0012F250(...);
+void func_0012AE40(...); void func_0012FA20(...); void func_0012F160(...); void func_0012F730(...); void func_0012F270(...); void vec3_add_to(...); void matrix_multiply(...);
 void func_0012E590(...);
 struct __declspec(align(16)) AnimMatrix { float m[4][4]; };
 struct AnimBone { char unk0[0x2C]; int parent; char unk30[0x40]; float inverse[16]; float local[16]; char unkF0[1]; };
@@ -178,7 +178,7 @@ void anim_blend_skin_matrices(unsigned int *model_ptr, int *bone_sets, unsigned 
     }
     for (i = 0; i < model->boneCount; i++) {
         float *out = &skin_out[i * 12];
-        func_0012F250(&result, model->bones[i].inverse, &world[i]);
+        matrix_multiply(&result, model->bones[i].inverse, &world[i]);
         out[0] = result.m[0][0]; out[1] = result.m[0][1]; out[2] = result.m[0][2];
         out[4] = result.m[1][0]; out[5] = result.m[1][1]; out[6] = result.m[1][2];
         out[8] = result.m[2][0]; out[9] = result.m[2][1]; out[10] = result.m[2][2];

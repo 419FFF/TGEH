@@ -538,7 +538,7 @@ void func_0012F160(float *param_1, float *param_2, float *param_3)
   return;
 }
 
-void func_0012F250(int a0, int a1, int a2) {
+void matrix_multiply(int a0, int a1, int a2) {
     int __stdcall func_0010F29B(int, int, int);
     func_0010F29B(a0, a1, a2);
 }

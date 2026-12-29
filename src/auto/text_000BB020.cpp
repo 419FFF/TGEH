@@ -275,7 +275,7 @@ void func_000BBAD0(void)
     extern float D_00314B5C, D_0031436C;
     extern char *D_00314414;
     extern int D_00313B60;
-    int node_copy_front_matrix(...), func_0012F0F0(...), func_0012FCF0(float *, float), func_0012F120(...), func_0012FC50(...), func_0012F250(...), node_set_matrix(...);
+    int node_copy_front_matrix(...), func_0012F0F0(...), func_0012FCF0(float *, float), func_0012F120(...), func_0012FC50(...), matrix_multiply(...), node_set_matrix(...);
     __declspec(align(16)) float m[16];
     __declspec(align(16)) float a[16];
     __declspec(align(16)) float out[16];
@@ -287,7 +287,7 @@ void func_000BBAD0(void)
     m[13] = 500.0f;
     m[14] = -1200.0f;
     func_0012FC50(m, 0x3e860a92);
-    func_0012F250(out, m, a);
+    matrix_multiply(out, m, a);
     node_set_matrix(D_00313B60, out, 0);
 }
 #pragma optimize("", on)

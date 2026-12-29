@@ -66,7 +66,7 @@ void _func_00018A40(int enemy, int data, int idx)
   int func_0012E590(...);
   int func_0012F7A0(...);
   int func_0012F420(...);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   char obb_overlap_test(...);
   char func_00011D20(...);
   extern float frame_time;
@@ -124,7 +124,7 @@ void _func_00018A40(int enemy, int data, int idx)
     ext.y = 40.0f;
     ext.z = 40.0f;
     func_0012F420(&part_mtx);
-    func_0012F250(&world, &bone_mtx, &part_mtx);
+    matrix_multiply(&world, &bone_mtx, &part_mtx);
     if (obb_overlap_test(&ext, &world, D_00307DF8 + 0xf4) && !func_00011D20(D_00307DF8)) {
       char *hit = (char *)(D_00307DF8 + 0x150);
       hit[0x24] = 1;

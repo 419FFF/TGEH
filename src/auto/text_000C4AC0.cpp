@@ -140,7 +140,7 @@ void func_000C5040(void)
 
 void func_0012F120(float *);
 void func_0012FE20(float *, float, float, float);
-void func_0012F250(float *, float *, float *);
+void matrix_multiply(float *, float *, float *);
 void node_set_matrix(int, float *, int);
 void node_commit_matrix(int);
 extern int D_00314FF4, D_00314FF8, D_00315000, D_00315010, D_00315014, D_00314F00;
@@ -188,7 +188,7 @@ void func_000C51B0(void)
         func_0012FE20(rot_a, 0.0f, D_00314FE0 * 8.0f, D_00314FE0);
         func_0012F120(rot_b);
         func_0012FE20(rot_b, D_00314FE0, 0.0f, 0.0f);
-        func_0012F250(m, rot_b, rot_a);
+        matrix_multiply(m, rot_b, rot_a);
     }
     *(Vec3 *)&m[12] = *(Vec3 *)&D_00314F60;
     node_set_matrix(*(int *)(D_00314FF8 + 0x2c), m, 0);
@@ -197,7 +197,7 @@ void func_000C51B0(void)
     func_0012FE20(rot_a, 0.0f, 0.0f, D_00314FDC * 0.5f);
     func_0012F120(rot_b);
     func_0012FE20(rot_b, D_00314FDC, D_00314FD8, 0.0f);
-    func_0012F250(m, rot_b, rot_a);
+    matrix_multiply(m, rot_b, rot_a);
     *(Vec3 *)&m[12] = *(Vec3 *)&D_00314F80;
     node_set_matrix(*(int *)(D_00315000 + 0x2c), m, 0);
 }

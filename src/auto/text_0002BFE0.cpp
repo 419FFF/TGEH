@@ -95,7 +95,7 @@ void func_0002C170(int object)
   void func_0012F7A0(int *, const int *);
   void node_copy_front_matrix(int, int *);
   void func_0012F420(int *);
-  void func_0012F250(int *, const int *, const int *);
+  void matrix_multiply(int *, const int *, const int *);
   char obb_overlap_test(int, const int *, int);
   char func_00011D20(int);
   float fraction;
@@ -174,7 +174,7 @@ void func_0002C170(int object)
       inverse[13] = playerPoint[1];
       inverse[14] = playerPoint[2];
       func_0012F420(inverse);
-      func_0012F250(combined, pose, inverse);
+      matrix_multiply(combined, pose, inverse);
       if (!obb_overlap_test(g_player + 0xf4, combined, state[1] + 0x10))
       {
         return;
@@ -317,7 +317,7 @@ void func_0002C770(int object)
   void func_0012F7A0(int *, const int *);
   void node_copy_front_matrix(int, int *);
   void func_0012F420(int *);
-  void func_0012F250(int *, const int *, const int *);
+  void matrix_multiply(int *, const int *, const int *);
   char obb_overlap_test(int, const int *, int);
   char func_00011D20(int);
   float fraction;
@@ -462,7 +462,7 @@ void func_0002C770(int object)
       inverse[13] = playerPoint[1];
       inverse[14] = playerPoint[2];
       func_0012F420(inverse);
-      func_0012F250(combined, pose, inverse);
+      matrix_multiply(combined, pose, inverse);
       if (!obb_overlap_test(g_player + 0xf4, combined, *(int *) (object + 0x2c) + 0x10))
       {
         return;

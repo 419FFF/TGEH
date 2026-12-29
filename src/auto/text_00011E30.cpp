@@ -116,7 +116,7 @@ unsigned char func_00012120(int obj, int *pos, int *arg, int transform, unsigned
  void func_0012F7A0(int *,int);
  void node_copy_front_matrix(int,void *);
  void func_0012F310(void *,void *);
- void func_0012F250(void *,void *,void *);
+ void matrix_multiply(void *,void *,void *);
  unsigned char obb_overlap_test(int *,void *,int *);
  void func_00107C40(int,int,int);
  int pv[4]; int *p=pv;
@@ -134,7 +134,7 @@ unsigned char func_00012120(int obj, int *pos, int *arg, int transform, unsigned
  ((int*)m)[12]=half_extents[0]; ((int*)m)[13]=half_extents[1]; ((int*)m)[14]=half_extents[2];
  delta[0]=*(int*)(g_player+0xf4); delta[1]=*(int*)(g_player+0xf8); delta[2]=*(int*)(g_player+0xfc);
  func_0012F310(t,m);
- func_0012F250(m,n,t);
+ matrix_multiply(m,n,t);
  if(obb_overlap_test(delta,m,box_extents)) {
  int *out=(int*)g_player;
  char flag=*((char*)out+0x175);

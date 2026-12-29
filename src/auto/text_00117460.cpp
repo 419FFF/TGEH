@@ -180,7 +180,7 @@ void func_001177F0(uint *param_1)
    into the output buffer at offset 24. */
 void func_00117A10(unsigned int tri_count, int positions, unsigned short *tri_indices, int uvs, int output)
 {
-    int func_0012F120(...), vec3_sub(...), vec3_cross(...), mat4_invert(...), func_0012F250(...);
+    int func_0012F120(...), vec3_sub(...), vec3_cross(...), mat4_invert(...), matrix_multiply(...);
     __declspec(align(16)) WeldVertex tri_uv[3], tri_pos[3], uv_basis[4], pos_basis[4], result[4], inv[4];
     unsigned int remaining;
     float *basis_out;
@@ -223,7 +223,7 @@ void func_00117A10(unsigned int tri_count, int positions, unsigned short *tri_in
             vec3_cross(&uv_basis[2], &uv_basis[0], &uv_basis[1]);
             uv_basis[3].x = tri_uv[0].x;
             uv_basis[3].y = tri_uv[0].y;
-            func_0012F250(result, inv, uv_basis);
+            matrix_multiply(result, inv, uv_basis);
             basis_out[-6] = result[0].x;
             basis_out[-5] = result[1].x;
             basis_out[-4] = result[2].x;

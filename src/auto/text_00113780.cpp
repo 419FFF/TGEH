@@ -3,7 +3,7 @@
 #include "ghidra.h"
 #include <xmmintrin.h>
 extern float D_001D3340; extern float float_1_0;
-void func_0012AE40(...); void func_0012FA20(...); void func_0012F160(...); void func_0012F730(...); void func_0012F270(...); void vec3_add_to(...); void func_0012F250(...);
+void func_0012AE40(...); void func_0012FA20(...); void func_0012F160(...); void func_0012F730(...); void func_0012F270(...); void vec3_add_to(...); void matrix_multiply(...);
 void func_0012E590(...);
 struct __declspec(align(16)) AnimMatrix { float m[4][4]; };
 struct AnimBone { char unk0[0x2C]; int parent; char unk30[0x40]; float inverse[16]; float local[16]; char unkF0[1]; };

@@ -298,7 +298,7 @@ void func_000CC300(int param_1)
   int node_copy_front_matrix(...);
   extern undefined4 D_00318D10;
   int func_0012F420(...);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   int func_0012F5B0(...);
   int vec3_add_to(...);
   int sound_find(...);
@@ -316,7 +316,7 @@ void func_000CC300(int param_1)
   node_copy_front_matrix(*(undefined4 *)(D_00318D10 + 0x2c), inverse);
   node_copy_front_matrix(object, world);
   func_0012F420(inverse);
-  func_0012F250(local, world, inverse);
+  matrix_multiply(local, world, inverse);
   BOARD->start[0] = local[12];
   BOARD->start[1] = local[13];
   BOARD->start[2] = local[14];

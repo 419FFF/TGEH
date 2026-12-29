@@ -18,13 +18,13 @@ void func_0002D030(...);
 void __cdecl _func_00032F90(int *object, int arg1, int arg2)
 {
   extern void __cdecl _func_0012F4C0(void *, int *, int);
-  extern void __cdecl _func_0012F250(int *, void *, int);
+  extern void __cdecl matrix_multiply(int *, void *, int);
   extern float __cdecl _func_0012EA60(void *);
   extern void __cdecl vec3_cross(int *, int *, int *);
   __m128 dummy = _mm_setzero_ps();
   unsigned char local[64];
   _func_0012F4C0(local, object, arg1);
-  _func_0012F250(object, local, arg2);
+  matrix_multiply(object, local, arg2);
   register int *edi = object + 4;
   register int *ebx = object + 8;
   edi[0] = 0;

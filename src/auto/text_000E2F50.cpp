@@ -99,7 +99,7 @@ void func_000E31C0(int param_1)
   extern int g_player;
   int func_0012F7A0(...);
   int func_0012F420(...);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   char obb_overlap_test(...);
   __declspec(align(16)) float out[16];
   __declspec(align(16)) float m1[16];
@@ -128,7 +128,7 @@ void func_000E31C0(int param_1)
     m2[13] = c[1];
     m2[14] = c[2];
     func_0012F420(m2);
-    func_0012F250(out, m1, m2);
+    matrix_multiply(out, m1, m2);
     if (obb_overlap_test(*(int *)(obj + 0xba8) + 0xf4, out, g_player + 0xf4) != 0) {
       char *s = (char *)g_player + 0x150;
       if (s[0x25] == 0) {

@@ -290,7 +290,7 @@ void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
   extern undefined D_003041A8;
   int mesh_get_bone_matrix(...);
   int node_copy_front_matrix(...);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   int func_00110420(...), node_set_matrix(...), node_commit_matrix(...), func_000F8F40(...), func_00110480(...), func_0011CFC0(...), func_0011DED0(...);
   extern int D_003041DC;
   extern undefined D_00304158;
@@ -325,7 +325,7 @@ void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
   }
   mesh_get_bone_matrix(*(int *)(param_1 + 0x98), param_2, &bone);
   node_copy_front_matrix(*(int *)(param_1 + 0x2c), &parent);
-  func_0012F250(&world, &bone, &parent);
+  matrix_multiply(&world, &bone, &parent);
   world.m[3][1] += param_3;
   world.m[0][0] = 1.0f;
   world.m[0][1] = 0.0f;

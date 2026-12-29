@@ -54,7 +54,7 @@ void _func_000D2040(void)
   int _func_0013E3F4(void);
   void node_copy_front_matrix(unsigned, float *);
   void _func_0012F310(float *, float *);
-  void _func_0012F250(float *, float *, float *);
+  void matrix_multiply(float *, float *, float *);
   void _func_0012E6D0(float *, float *, float *);
   void vec3_scale_in_place(float *, float);
   void _func_0012E5F0(float *, float *, float *);
@@ -157,7 +157,7 @@ void _func_000D2040(void)
       node_copy_front_matrix(target, view);
       node_copy_front_matrix(*((unsigned *) (D_00318D10 + 0x2c)), proj);
       _func_0012F310(mdl, proj);
-      _func_0012F250(blend, view, mdl);
+      matrix_multiply(blend, view, mdl);
       D_00318E04 = ((float_1_0 / ((float) frame_rate)) / D_00318E20) + D_00318E04;
       if (D_00318E04 >= float_1_0)
     {

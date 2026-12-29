@@ -24,7 +24,7 @@ void func_0004EA60(void)
   extern int *D_002EEB84;
   char func_00089430(void);
   int func_001100A0(...);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   int func_0012F7A0(...);
   int func_001383B0(...);
   int func_00133F30(...);
@@ -53,7 +53,7 @@ void func_0004EA60(void)
             B[local_c].v[0].color.set(0x3f000000);
             B[local_c].v[1].color.set(0x3f000000);
             func_001100A0(*(int *)(D_002EEB84[i] + 0x2c), &local_8);
-            func_0012F250(A, piVar2 + 0xac, local_8);
+            matrix_multiply(A, piVar2 + 0xac, local_8);
             B[local_c].v[0].pos[0] = A[12];
             B[local_c].v[0].pos[1] = A[13];
             B[local_c].v[0].pos[2] = A[14];

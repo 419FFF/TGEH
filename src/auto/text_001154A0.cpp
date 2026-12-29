@@ -94,7 +94,7 @@ char func_001156F0(unsigned char *blend, unsigned char *inst)
   int func_00110330(...);
   int mesh_get_bone_matrix(...);
   int func_001151F0(...);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   int MatrixMultiplyInPlace(...);
   __declspec(align(16)) float blended[16];
   __declspec(align(16)) float pose[16];
@@ -155,17 +155,17 @@ char func_001156F0(unsigned char *blend, unsigned char *inst)
     }
     mesh_get_bone_matrix(*(int *)(blend + 0x1c), *(int *)(blend + 0x20), root_mat);
     MatrixMultiplyInPlace(blended, root_mat);
-    func_0012F250(inst + (cur_slot + 1) * 0x40, blended, *(unsigned char **)model + (other_slot + 1) * 0x40);
+    matrix_multiply(inst + (cur_slot + 1) * 0x40, blended, *(unsigned char **)model + (other_slot + 1) * 0x40);
     cur_slot = 1 - cur_slot;
     if (*(int *)(*(unsigned char **)model + 0xd4) == D_00329238)
       other_slot = 1 - other_slot;
-    func_0012F250(inst + (cur_slot + 1) * 0x40, blended, *(unsigned char **)model + (other_slot + 1) * 0x40);
+    matrix_multiply(inst + (cur_slot + 1) * 0x40, blended, *(unsigned char **)model + (other_slot + 1) * 0x40);
     *(unsigned short *)(model + 6) &= ~1;
     return 1;
   }
   func_001151F0(*(int *)(blend + 0x1c), *(int *)(blend + 0x20), root_mat);
-  func_0012F250(inst + (cur_slot + 1) * 0x40, model + idx * 0x40 + 0x20, root_mat);
-  func_0012F250(inst + (2 - cur_slot) * 0x40, model + (1 - idx) * 0x40 + 0x20, root_mat);
+  matrix_multiply(inst + (cur_slot + 1) * 0x40, model + idx * 0x40 + 0x20, root_mat);
+  matrix_multiply(inst + (2 - cur_slot) * 0x40, model + (1 - idx) * 0x40 + 0x20, root_mat);
   int ofs = other_slot * 0x40;
   int &slot_ofs = ofs;
   unsigned char *m = *(unsigned char **)model;

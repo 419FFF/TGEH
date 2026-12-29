@@ -183,7 +183,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
   void vec3_scale(Vec16 *, Vec16 *, float);
   int vec3_add_to(...);
   int func_0012F420(...);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   char obb_overlap_test(...);
   char func_00011D20(...);
   int *object_get_property(...);
@@ -255,7 +255,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
       v0.z = 15.0f;
       node_copy_front_matrix(*(int *)(g_player + 0x2c), &m3);
       func_0012F420(&m3);
-      func_0012F250(&rot, &m2, &m3);
+      matrix_multiply(&rot, &m2, &m3);
       if (obb_overlap_test(&v0, &rot, g_player + 0xf4)) s->state = 3;
       HitTarget *r = D_00323500;
       do {

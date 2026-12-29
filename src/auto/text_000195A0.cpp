@@ -26,7 +26,7 @@ void _func_000195A0(int param_1)
     void func_0012F890(float *, float *);
     void func_0012F7A0(float *, float *);
     void func_0012F4C0(float *, float *, float *);
-    void func_0012F250(float *, float *, float *);
+    void matrix_multiply(float *, float *, float *);
     float func_0012EA60(float *);
     void vec3_cross(float *, float *, float *);
     __declspec(align(16)) struct Matrix { float m[4][4]; };
@@ -229,7 +229,7 @@ void _func_000195A0(int param_1)
         float *head;
         Matrix view;
         func_001100A0(s->top, &head);
-        func_0012F250(view.m[0], look.m[0], head);
+        matrix_multiply(view.m[0], look.m[0], head);
         view.m[1][0] = 0.0f;
         view.m[1][1] = 1.0f;
         view.m[1][2] = 0.0f;

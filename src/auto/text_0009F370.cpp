@@ -683,7 +683,7 @@ void func_000A0BA0(void)
     extern int func_00083200(int), func_00083210(int, void *), node_copy_front_matrix(int, void *), func_001100A0(int, float *);
     extern int func_0011FED0(int, void *), func_00136480(int, void *), camera_set_viewport(float, float, float, float);
     extern int func_00063090(void *), func_0009F890(float, float, void *);
-    extern int func_0012F250(void *, void *, void *), func_0012F7A0(void *, void *), func_0012F6D0(void *, float);
+    extern int matrix_multiply(void *, void *, void *), func_0012F7A0(void *, void *), func_0012F6D0(void *, float);
     extern int func_0012FE20(void *, float, float, float), func_0012E6D0(void *, void *, void *), vec3_scale_in_place(void *, float);
     extern float func_0012EA60(void *), func_00131550(float);
     extern int sparkle_effect_update(void *, void *);
@@ -736,7 +736,7 @@ void func_000A0BA0(void)
     turn[0] = D_001E4648;
     turn[5] = D_001E4648;
     turn[10] = D_001E4648;
-    func_0012F250(view, turn, view);
+    matrix_multiply(view, turn, view);
     func_00063090(mouse);
     if (!D_002EF4AC || func_000B5650(8)) {
         point[0] = mouse[0];
@@ -770,7 +770,7 @@ void func_000A0BA0(void)
     }
     func_0012F120(turn);
     func_0012FE20(turn, D_003115C4, D_003115B0, 0.0f);
-    func_0012F250(view, turn, view);
+    matrix_multiply(view, turn, view);
     func_00083210(D_00311554, view);
 
     func_0011FED0(D_00313B60, view);
@@ -791,7 +791,7 @@ void func_000A0BA0(void)
     turn[0] = D_001E4648;
     turn[5] = D_001E4648;
     turn[10] = D_001E4648;
-    func_0012F250(view, turn, view);
+    matrix_multiply(view, turn, view);
     func_00063090(mouse);
     if (!D_002EF4AC) {
         point[0] = mouse[0];
@@ -825,7 +825,7 @@ void func_000A0BA0(void)
     }
     func_0012F120(turn);
     func_0012FE20(turn, D_003115C4, D_003115B0, 0.0f);
-    func_0012F250(view, turn, view);
+    matrix_multiply(view, turn, view);
 
     if (D_00311548) {
         if (D_003115D4 < 0.0f) {

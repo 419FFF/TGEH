@@ -74,7 +74,7 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
   void func_0012FBD0(float *, float, float, float, float);
   void func_0012FB60(float *, float, float, float, float);
   int func_0012F310(...);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   int MatrixMultiplyInPlace(...);
   int func_0013BB50(...);
   int update_pad_matrices(...);
@@ -115,7 +115,7 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
   scale[13] = 0.5f;
   scale[14] = 1.0f;
   scale[15] = 1.0f;
-  func_0012F250(wvp, view, proj);
+  matrix_multiply(wvp, view, proj);
   MatrixMultiplyInPlace(wvp, scale);
   func_0013BB50(D_0033136C, wvp);
   int handle = D_0033136C;

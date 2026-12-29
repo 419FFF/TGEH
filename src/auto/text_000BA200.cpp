@@ -237,7 +237,7 @@ void func_000BA7E0(int slot)
   extern unsigned char D_0031444C, D_00314464, D_00314480, D_003144C0, D_00314378, D_00314414, D_00314418;
   int func_0012F120(...);
   int func_0012FCF0(...);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   extern float D_001D27EC, D_001D35FC;
   extern int D_00314B48[];
   float func_0012E7B0(...);
@@ -266,11 +266,11 @@ void func_000BA7E0(int slot)
   node_copy_front_matrix(*(int *)(*(int *)(&D_0031444C + slot) + 0x2c), base);
   func_0012F120(rot);
   func_0012FCF0(rot, 0xbfc90fdb);
-  func_0012F250(&D_00314480 + slot, rot, base);
+  matrix_multiply(&D_00314480 + slot, rot, base);
   node_copy_front_matrix(*(int *)(*(int *)(&D_00314464 + slot) + 0x2c), base);
   func_0012F120(rot);
   func_0012FCF0(rot, 0x3fc90fdb);
-  func_0012F250(&D_003144C0 + slot, rot, base);
+  matrix_multiply(&D_003144C0 + slot, rot, base);
   mid[0] = (m1[12] + m2[12]) * D_001D27EC;
   mid[1] = (m1[13] + m2[13]) * D_001D27EC;
   mid[2] = (m1[14] + m2[14]) * D_001D27EC;

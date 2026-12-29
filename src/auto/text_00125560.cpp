@@ -20,7 +20,7 @@ bool func_00125560(char *a, char *b)
   extern float g_time;
   int func_00110330(...);
   int func_0012F120(...);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   extern int D_00329238;
   float remaining = 1.0f;
   __declspec(align(16)) float accum[16];
@@ -79,7 +79,7 @@ bool func_00125560(char *a, char *b)
   if (*(unsigned char *)(a + 0x1c) & 1)
     { float *dst = (float *)(b + (i1 + 1) * 0x40); C16 }
   else
-    func_0012F250(b + (i1 + 1) * 0x40, s + 0x20 + i0 * 0x40, *(char **)s + (i2 + 1) * 0x40);
+    matrix_multiply(b + (i1 + 1) * 0x40, s + 0x20 + i0 * 0x40, *(char **)s + (i2 + 1) * 0x40);
   i1 = 1 - i1;
   if (*(int *)(s + 0x14) == D_00329238) i0 = 1 - i0;
   if (*(int *)(*(char **)s + 0xd4) == D_00329238) i2 = 1 - i2;
@@ -87,7 +87,7 @@ bool func_00125560(char *a, char *b)
   if (*(unsigned char *)(a + 0x1c) & 1)
     { float *dst = (float *)(b + (i1 + 1) * 0x40); C16 }
   else
-    func_0012F250(b + (i1 + 1) * 0x40, s + 0x20 + i0 * 0x40, *(char **)s + (i2 + 1) * 0x40);
+    matrix_multiply(b + (i1 + 1) * 0x40, s + 0x20 + i0 * 0x40, *(char **)s + (i2 + 1) * 0x40);
   ((Obj *)s)->dirty = 0;
   return true;
 }

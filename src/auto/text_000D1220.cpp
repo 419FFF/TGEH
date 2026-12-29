@@ -93,7 +93,7 @@ void _func_000D13B0(void)
   int func_001031C0(int, char *);
   void func_00103990(int, int);
   void node_copy_front_matrix(int, void *);
-  void func_0012F250(void *, void *, void *);
+  void matrix_multiply(void *, void *, void *);
   void node_set_matrix(int, void *, int);
   __declspec(align(16)) Mtx_D13B0 m;
   __declspec(align(16)) Mtx_D13B0 m2;
@@ -211,7 +211,7 @@ void _func_000D13B0(void)
   }
   node_copy_front_matrix(*(int *)(D_00318D10 + 0x2c), &view);
   for (i = 0; i < 7; i++) {
-    func_0012F250(&out, &D_0031AA80[i], &view);
+    matrix_multiply(&out, &D_0031AA80[i], &view);
     node_set_matrix(D_0031A96C[i], &out, 1);
     if (D_001E4AC0[i] < D_001D99CC || D_001E4AC0[i] > D_001D2808 ||
         D_001E4ADC[i] < D_001D99CC || D_001E4ADC[i] > D_001D2808)

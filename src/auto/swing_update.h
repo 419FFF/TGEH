@@ -39,7 +39,7 @@
     void vec3_cross(SwingVec *, SwingVec *, SwingVec *);
     void vec3_rotate(SwingVec *, SwingMtx *);
     void func_00068DA0(SwingMtx *, SwingVec4 *, SwingVec *);
-    void func_0012F250(SwingMtx *, SwingMtx *, SwingMtx *);
+    void matrix_multiply(SwingMtx *, SwingMtx *, SwingMtx *);
     float sqrt_f(float);
     float Sin(float);
     bool func_00011D20(SwingObject *);
@@ -271,7 +271,7 @@
         turn.w = self->roll;
         func_00068DA0(&rollMtx, &turn, &object->pos);
     }
-    func_0012F250(&world, &rollMtx, &base);
+    matrix_multiply(&world, &rollMtx, &base);
     func_00130590(&world);
     if (self->turning != 1 && (self->flags & 0x80)) {
         switch (self->wobbleState) {

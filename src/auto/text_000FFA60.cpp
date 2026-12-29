@@ -31,7 +31,7 @@ int node_copy_front_matrix(...);
 int func_0012F730(...);
 int func_0012F7A0(...);
 int func_0012F420(...);
-int func_0012F250(...);
+int matrix_multiply(...);
 bool obb_overlap_test(...);
 int func_00069540(SweepVec *, float, SweepList *, int *);
 bool func_0011AFD0(...);
@@ -128,7 +128,7 @@ void func_000FFAE0(void)
                 a.SetPos(from);
                 b.SetPos(to);
                 func_0012F420(&b);
-                func_0012F250(&c, &a, &b);
+                matrix_multiply(&c, &a, &b);
                 if (!obb_overlap_test((char *)g_player + 0xf4, &c, (char *)glide->frame + 0x10))
                     continue;
             }
@@ -137,7 +137,7 @@ void func_000FFAE0(void)
             SweepList list;
             func_001100A0(g_player[11], &old);
             func_001100A0(glide->frame, &now);
-            func_0012F250(&moved, &relative, now);
+            matrix_multiply(&moved, &relative, now);
             list.count = 0;
             list.count = func_00069540(&moved.pos, 250.0f, &list, g_scene);
             bool blocked = false;

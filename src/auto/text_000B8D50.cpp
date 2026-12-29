@@ -88,7 +88,7 @@ void func_001100A0(int, int *);
 void node_copy_front_matrix(int, SlideMtx *);
 void node_set_matrix(int, SlideMtx *, int);
 void func_0012F4C0(SlideMtx *, int, int);
-void func_0012F250(SlideMtx *, SlideMtx *, int);
+void matrix_multiply(SlideMtx *, SlideMtx *, int);
 void func_0012FE20(SlideMtx *, float, float, float);
 void func_000D5250(int, char *);
 void func_0005F310(int);
@@ -288,7 +288,7 @@ void slide_menu_update(void)
     if (D_003080FC == slot->object) {
       SlideMtx world;
       func_001100A0(*(int *)(slot->object + 0x2c), &root);
-      func_0012F250(&world, &parent_rel, root);
+      matrix_multiply(&world, &parent_rel, root);
       node_set_matrix(*(int *)(D_00307DF8 + 0x2c), &world, 0);
     }
   }

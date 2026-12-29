@@ -297,7 +297,7 @@ void func_00027160(int obj)
   int node_copy_front_matrix(...);
   int func_0012F7A0(...);
   int func_0012F420(...);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   char obb_overlap_test(...);
   int func_001100A0(...);
   float pos[4];
@@ -331,7 +331,7 @@ void func_00027160(int obj)
     obj_xform[13] = ((int *) pos)[1];
     obj_xform[14] = ((int *) pos)[2];
     func_0012F420(player_xform);
-    func_0012F250(rel_xform, obj_xform, player_xform);
+    matrix_multiply(rel_xform, obj_xform, player_xform);
     if (obb_overlap_test(D_00307DF8 + 0xf4, rel_xform, (*((int *) (obj + 0x110))) + 0x54))
     {
       char *h = (char *) (D_00307DF8 + 0x150);

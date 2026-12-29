@@ -37,7 +37,7 @@ void func_0008D870()
     void update_pad_matrices(int, int);
     void func_0013C050();
     void func_0013C0C0();
-    void func_0012F250(float *, const void *, const void *);
+    void matrix_multiply(float *, const void *, const void *);
     void __stdcall func_0014DD40(int);
     void __stdcall func_0014DCF0(int, unsigned int);
     void __stdcall func_0014DC50(int, float, float);
@@ -71,7 +71,7 @@ void func_0008D870()
     for (unsigned int i = 0; i < 12; i++) {
         if (((Grid *)&D_002FE0D0)[i].active) {
             unsigned int color = (((((func_00131460(((Grid *)&D_002FE0D0)[i].alpha * 255.0f) << 8) | (func_00131460(((Grid *)&D_002FE0D0)[i].red * 255.0f) & 0xff)) << 8) | (func_00131460(((Grid *)&D_002FE0D0)[i].green * 255.0f) & 0xff)) << 8) | (func_00131460(((Grid *)&D_002FE0D0)[i].blue * 255.0f) & 0xff);
-            func_0012F250(rotation, ((Grid *)&D_002FE0D0)[i].matrix, &D_003323A0);
+            matrix_multiply(rotation, ((Grid *)&D_002FE0D0)[i].matrix, &D_003323A0);
             float xx = rotation[0], xy = rotation[1], xz = rotation[2];
             float hx = rotation[4], hy = rotation[5], hz = rotation[6];
             float yx = rotation[8], yy = rotation[9], yz = rotation[10];

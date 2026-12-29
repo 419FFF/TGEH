@@ -122,7 +122,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void func_0010FBA0(int, int);
   void MatrixStore(float *, float *);
   void func_0012F310(float *, float *);
-  void func_0012F250(float *, float *, float *);
+  void matrix_multiply(float *, float *, float *);
   char obb_overlap_test(float *, float *, float *);
   char func_00011D20(char *);
   char *s = *(char **)(o + 0x110);
@@ -360,7 +360,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       playerSize[1] = *(float *)(g_player + 0xf8);
       playerSize[2] = *(float *)(g_player + 0xfc);
       func_0012F310(inverse, playerMatrix);
-      func_0012F250(playerMatrix, m, inverse);
+      matrix_multiply(playerMatrix, m, inverse);
       if (obb_overlap_test(playerSize, playerMatrix, size) && !func_00011D20(g_player))
       {
         int *cs = *(int **)(g_player + 0x110);
@@ -421,7 +421,7 @@ void _func_0001BFD0(char *o)
   void func_0010FBA0(int, int);
   void MatrixStore(float *, float *);
   void func_0012F310(float *, float *);
-  void func_0012F250(float *, float *, float *);
+  void matrix_multiply(float *, float *, float *);
   char obb_overlap_test(float *, float *, float *);
   char func_00011D20(char *);
   char *s = *(char **)(o + 0x110);
@@ -659,7 +659,7 @@ void _func_0001BFD0(char *o)
       playerSize[1] = *(float *)(g_player + 0xf8);
       playerSize[2] = *(float *)(g_player + 0xfc);
       func_0012F310(inverse, playerMatrix);
-      func_0012F250(playerMatrix, m, inverse);
+      matrix_multiply(playerMatrix, m, inverse);
       if (obb_overlap_test(playerSize, playerMatrix, size) && !func_00011D20(g_player))
       {
         int *cs = *(int **)(g_player + 0x110);
@@ -802,7 +802,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void func_0010FBA0(int, int);
   void MatrixStore(float *, float *);
   void func_0012F310(float *, float *);
-  void func_0012F250(float *, float *, float *);
+  void matrix_multiply(float *, float *, float *);
   char obb_overlap_test(float *, float *, float *);
   char func_00011D20(char *);
   char *s = *(char **)(o + 0x110);
@@ -1047,7 +1047,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       playerSize[1] = *(float *)(g_player + 0xf8);
       playerSize[2] = *(float *)(g_player + 0xfc);
       func_0012F310(inverse, playerMatrix);
-      func_0012F250(playerMatrix, m, inverse);
+      matrix_multiply(playerMatrix, m, inverse);
       if (obb_overlap_test(playerSize, playerMatrix, size) && !func_00011D20(g_player))
       {
         int *cs = *(int **)(g_player + 0x110);

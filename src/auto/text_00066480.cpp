@@ -47,7 +47,7 @@ void func_00066590(void)
   int node_copy_front_matrix(...);
   int func_00115100(...);
   int mesh_get_bone_matrix(...);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   void spline_eval(int, float, float *, float *);
   float func_0012EA60(...);
   int func_0012F120(...);
@@ -71,7 +71,7 @@ void func_00066590(void)
   node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), cam);
   bone = func_00115100(*(int *)(D_00307DF8 + 0x98), &D_001D5450);
   mesh_get_bone_matrix(*(int *)(D_00307DF8 + 0x98), bone, bonePose);
-  func_0012F250(boneMatrix, bonePose, cam);
+  matrix_multiply(boneMatrix, bonePose, cam);
   t = _func_00066480((unsigned int *)(D_002F776C + 4), (int)(boneMatrix + 12), 0x32);
   spline_eval(D_002F776C + 4, t, eye, dir);
   func_0012EA60(dir);
@@ -89,7 +89,7 @@ void func_00066590(void)
   func_00130620(lookRot, target, eye, 0);
   func_0012F120(tilt);
   func_0012FE20(tilt, D_001D2A10 * D_002F777C, 0, 0);
-  func_0012F250(cam, tilt, lookRot);
+  matrix_multiply(cam, tilt, lookRot);
   cam[12] = target[0];
   cam[13] = target[1];
   cam[14] = target[2];

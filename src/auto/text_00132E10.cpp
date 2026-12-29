@@ -148,15 +148,15 @@ static __declspec(noinline) void func_00133150(int *data)
 // lighting weights are loaded, and the fixed constants of slot 0x74 are written last.
 void func_00133220(S33860 *p) {
  extern int D_003323A0,D_003326D0,D_003321C0;
- void func_0012F250(int *,int *,int *);
+ void matrix_multiply(int *,int *,int *);
  void __fastcall func_0014CB90(int,int *); void __fastcall func_0014CB30(int,float *);
  int scene_lights_upload(int *);
  void __stdcall func_0014DCF0(int,int);
  __declspec(align(16)) struct {int out[16],view[16],proj[16];} mtx;
  int i;
  memset(mtx.out,0,64);
- func_0012F250(mtx.view,&D_003326D0,&D_003323A0);
- func_0012F250(mtx.proj,mtx.view,&D_003321C0);
+ matrix_multiply(mtx.view,&D_003326D0,&D_003323A0);
+ matrix_multiply(mtx.proj,mtx.view,&D_003321C0);
  mtx.out[0]=mtx.proj[0];
 mtx.out[1]=mtx.proj[4];
 mtx.out[2]=mtx.proj[8];

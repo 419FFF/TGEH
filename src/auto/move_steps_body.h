@@ -10,7 +10,7 @@
   int func_0012F7A0(...);
   float fabs_f(float);
   int func_0012F310(...);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   char obb_overlap_test(...);
   int vec3_scale_in_place(void *, float);
   float Vec3Normalize(...);
@@ -132,7 +132,7 @@
           omtx.m[12] = opt.x;
           omtx.m[13] = opt.y;
           omtx.m[14] = opt.z;
-          func_0012F250(&mtx, &omtx, &inv);
+          matrix_multiply(&mtx, &omtx, &inv);
           if (!obb_overlap_test(&box, &mtx, &opos)) {
             list->e[i] = list->e[list->count - 1];
             list->count--;

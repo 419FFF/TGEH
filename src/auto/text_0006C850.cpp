@@ -109,7 +109,7 @@ float func_0012EA60(void *);
 float fabs_f(float);
 float func_0012E8C0(void *, void *);
 void func_0012F420(void *);
-void func_0012F250(void *, void *, void *);
+void matrix_multiply(void *, void *, void *);
 char obb_overlap_test(int, void *, void *);
 char func_0006AC50(void *);
 void func_0006A1C0(int, void *, void *, int, int);
@@ -160,7 +160,7 @@ void func_0006C850(uint *param_1, int *param_2)
   float fabs_f(float);
   float func_0012E8C0(void *, void *);
   void func_0012F420(void *);
-  void func_0012F250(void *, void *, void *);
+  void matrix_multiply(void *, void *, void *);
   char obb_overlap_test(int, void *, void *);
   char func_0006AC50(void *);
   void func_0006A1C0(int, void *, void *, int, int);
@@ -422,7 +422,7 @@ void func_0006C850(uint *param_1, int *param_2)
             float top = box.m[13] + (*((float *) (owner + 0xf8)));
             M4 planes;
             func_0012F420(&box);
-            func_0012F250(&planes, &inv, &box);
+            matrix_multiply(&planes, &inv, &box);
             if (((top - (*((float *) ((*param_2) + 0x34)))) < (scale.y + scale.y)) && obb_overlap_test(((int) owner) + 0xf4, &planes, &scale))
             {
               *((float *) ((*param_2) + 0x34)) = top;

@@ -382,7 +382,7 @@ void func_000C85E0(void)
   int func_0012F120(...);
   void func_0012FCF0(void *, float);
   void func_0012FC50(void *, float);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   int func_0012F7A0(...);
   int node_set_matrix(...);
   int func_001031C0(...);
@@ -432,17 +432,17 @@ void func_000C85E0(void)
       m1.m[12] = origin[0] + pos[0];
       m1.m[13] = origin[1] + pos[1];
       m1.m[14] = origin[2] + pos[2];
-      func_0012F250(&m3, &m1, D_003161D0);
+      matrix_multiply(&m3, &m1, D_003161D0);
       m4 = D_00316180;
       func_0012F120(&m5);
       if (i >= 22)
         func_0012FCF0(&m5, 3.14159265f);
       else
         func_0012FCF0(&m5, 1.57079633f);
-      func_0012F250(&m6, &m5, &m4);
+      matrix_multiply(&m6, &m5, &m4);
       func_0012F120(&m5);
       func_0012FC50(&m5, Sin(D_003163F0[i].f8 * 0.004f) * 0.39269908f);
-      func_0012F250(&m7, &m5, &m6);
+      matrix_multiply(&m7, &m5, &m6);
       m7.m[12] = m3.m[12];
       m7.m[13] = m3.m[13];
       m7.m[14] = m3.m[14];
@@ -489,7 +489,7 @@ void func_000C8AA0(void)
   int func_0012F7A0(...);
   int func_0012F120(...);
   void func_0012FCF0(void *, float);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   int node_set_matrix(...);
   extern int D_00316928;
   __declspec(align(16)) Mtx_C85E0 m;
@@ -503,7 +503,7 @@ void func_000C8AA0(void)
   func_0012F7A0(v, &m);
   func_0012F120(b);
   func_0012FCF0(b, 0.0f);
-  func_0012F250(out, b, &m);
+  matrix_multiply(out, b, &m);
   *(float *)(out + 0x30) = v[0];
   *(float *)(out + 0x34) = v[1];
   *(float *)(out + 0x38) = v[2];
@@ -516,7 +516,7 @@ void func_000C8B60(void)
   int func_0012F7A0(...);
   int func_0012F120(...);
   void func_0012FCF0(void *, float);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   int node_set_matrix(...);
   extern int D_0031692C;
   __declspec(align(16)) Mtx_C85E0 m;
@@ -530,7 +530,7 @@ void func_000C8B60(void)
   func_0012F7A0(v, &m);
   func_0012F120(b);
   func_0012FCF0(b, 3.14159265f);
-  func_0012F250(out, b, &m);
+  matrix_multiply(out, b, &m);
   *(float *)(out + 0x30) = v[0];
   *(float *)(out + 0x34) = v[1];
   *(float *)(out + 0x38) = v[2];

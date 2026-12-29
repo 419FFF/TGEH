@@ -69,12 +69,12 @@ extern int D_00324620[];
 
 extern void __cdecl _func_0012F120(float *);
 extern void __cdecl _func_0012FE20(float *, float, int, int);
-extern void __cdecl _func_0012F250(float *, float *, float *);
+extern void __cdecl matrix_multiply(float *, float *, float *);
 extern void __cdecl vec3_add_to(float *, float *);
 extern void __cdecl node_set_matrix(int, float *, int);
 extern void __cdecl _func_0012F120(void *);
 extern void __cdecl _func_0012FE20(void *, int, int, int);
-extern void __cdecl _func_0012F250(void *, void *, void *);
+extern void __cdecl matrix_multiply(void *, void *, void *);
 extern void __cdecl vec3_add_to(void *, void *);
 extern void __cdecl node_set_matrix(int, void *, int);
 extern void __cdecl vec3_sub_in_place(void *, void *);
@@ -94,7 +94,7 @@ void __cdecl _func_000EE040(void)
   m90[13] = 0x437a0000;
   _func_0012F120(md0);
   _func_0012FE20(md0, 0xbfc90fd0, 0, 0);
-  _func_0012F250(s.a, m90, md0);
+  matrix_multiply(s.a, m90, md0);
   vec3_add_to(s.b, v);
   node_set_matrix(*(int *)(_D_00324620[_D_003246CC] + 0x2c), s.a, 0);
 }
@@ -149,7 +149,7 @@ static __declspec(noinline) void func_000EE290(bool animate)
   int object_activate(...);
   int func_00110420(...);
   int vec3_sub_in_place(...);
-  int func_0012F250(...);
+  int matrix_multiply(...);
   int func_0012E590(...);
   __declspec(align(16)) unsigned char frame[208];
   unsigned *offset=(unsigned*)(frame+4);
@@ -191,7 +191,7 @@ static __declspec(noinline) void func_000EE290(bool animate)
     func_0012FE20(spin_mtx,0xbfc90fd0,0,0);
     pos[1] = (float)-(double)pos[1];
   }
-  func_0012F250(result_mtx,base_mtx,spin_mtx);
+  matrix_multiply(result_mtx,base_mtx,spin_mtx);
   func_0012E590(out_vec,&offset[0]);
   node_set_matrix(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c),result_mtx,0);
   func_0012FE20(spin_mtx,0,0x40060a8b,0);
@@ -332,7 +332,7 @@ void __cdecl _func_000EE890(void)
         f = D_003246D4 * 1.57079506f;
         _func_0012F120(mb);
         _func_0012FE20(mb, f, 0, 0);
-        _func_0012F250(mc, ma, mb);
+        matrix_multiply(mc, ma, mb);
         vec3_add_to(md, v);
         node_set_matrix(*(int *)(_D_00324620[D_003246CC] + 0x2c), mc, 0);
         node_set_matrix(*(int *)(D_00324638 + 0x2c), mc, 0);
@@ -344,14 +344,14 @@ void __cdecl _func_000EE890(void)
         f = D_003246D4 * -1.57079506f;
         _func_0012F120(mb);
         _func_0012FE20(mb, f, 0, 0);
-        _func_0012F250(mc, ma, mb);
+        matrix_multiply(mc, ma, mb);
         vec3_add_to(md, v);
         node_set_matrix(*(int *)(_D_00324620[D_003246CC] + 0x2c), mc, 0);
         f = D_003246D4 * -1.57079506f;
         _func_0012F120(mb);
         _func_0012FE20(mb, f, 0, 0);
         ma[13] = (float)-(double)ma[13];
-        _func_0012F250(mc, ma, mb);
+        matrix_multiply(mc, ma, mb);
         vec3_add_to(md, v);
         node_set_matrix(*(int *)(D_0032463C + 0x2c), mc, 0);
         return;
@@ -362,7 +362,7 @@ void __cdecl _func_000EE890(void)
         f = D_003246D4 * 1.57079506f;
         _func_0012F120(mb);
         _func_0012FE20(mb, f, 0, 0);
-        _func_0012F250(mc, ma, mb);
+        matrix_multiply(mc, ma, mb);
         vec3_add_to(md, v);
         node_set_matrix(*(int *)(_D_00324620[r] + 0x2c), mc, 0);
         node_set_matrix(*(int *)(_D_00324620[D_003246CC] + 0x2c), mc, 0);
@@ -373,14 +373,14 @@ void __cdecl _func_000EE890(void)
     f = D_003246D4 * -1.57079506f;
     _func_0012F120(mb);
     _func_0012FE20(mb, f, 0, 0);
-    _func_0012F250(mc, ma, mb);
+    matrix_multiply(mc, ma, mb);
     vec3_add_to(md, v);
     node_set_matrix(*(int *)(_D_00324620[r] + 0x2c), mc, 0);
     f = D_003246D4 * -1.57079506f;
     _func_0012F120(mb);
     _func_0012FE20(mb, f, 0, 0);
     ma[13] = (float)-(double)ma[13];
-    _func_0012F250(mc, ma, mb);
+    matrix_multiply(mc, ma, mb);
     vec3_add_to(md, v);
     node_set_matrix(*(int *)(_D_00324620[D_003246CC] + 0x2c), mc, 0);
 }
@@ -416,7 +416,7 @@ void __cdecl _func_000EEC80(void)
   _func_0012F120(m50);
   _func_0012FE20(m50, 0x3fc90fd0, 0, 0);
   vec3_sub_in_place(s.b, v);
-  _func_0012F250(m90, s.a, m50);
+  matrix_multiply(m90, s.a, m50);
   vec3_add_to(&m90[12], v);
   node_set_matrix(*(int *)(D_00324638 + 0x2c), m90, 0);
 }
