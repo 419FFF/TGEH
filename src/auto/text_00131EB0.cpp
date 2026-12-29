@@ -290,7 +290,7 @@ static __declspec(noinline) void func_001325C0(MeshData *mesh)
 // Deep-copies a mesh: the MeshData struct and each array it holds (positions,
 // normals, tangents, weights, indices and the other vertex arrays) into fresh
 // heap blocks sized by its vertex, weight and index counts. Returns the copy.
-static __declspec(noinline) MeshData *func_00132660(MeshData *src)
+static __declspec(noinline) MeshData *mesh_copy_skin_data(MeshData *src)
 {
   MeshData *copy = (MeshData *)func_00116A90(sizeof(MeshData), 1, 0);
   memset(copy, 0, sizeof(MeshData));
@@ -396,7 +396,7 @@ int mesh_buffers_create(int *arg)
   if (buffers->flags & 0x20000) {
     char *vertices = mem + buffers->indexCount * 2;
     memcpy(mem, mesh->indices, buffers->indexCount * 2);
-    mesh = func_00132660(mesh);
+    mesh = mesh_copy_skin_data(mesh);
     mesh_build_bone_groups(buffers, mesh);
     func_00132210(buffers, vertices);
     func_00132350(buffers, mesh);
