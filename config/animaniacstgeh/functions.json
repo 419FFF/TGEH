@@ -562267,6 +562267,7 @@
   "func_0004FA80": "asset_list_load",
   "func_00052D00": "npc_patrol_update",
   "func_00056D50": "state_enter",
+  "func_00057480": "init_frenzy_enemy",
   "func_0005E1C0": "camera_apply_orbit_input",
   "func_0005E4B0": "camera_try_orbit_move",
   "func_0005EB20": "camera_update",

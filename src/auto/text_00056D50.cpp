@@ -223,7 +223,7 @@ void func_00057430(int param_1)
   q[0x26] = 0xb;
 }
 
-void func_00057480(int param_1)
+void init_frenzy_enemy(int param_1)
 {
   extern undefined D_001D2A3C, D_001D381C, D_001D3854, D_001D383C, D_001D3830, D_001D51AC;
   extern undefined D_001D519C, D_001D518C, D_001D29C7, D_001D2940;
