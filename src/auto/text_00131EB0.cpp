@@ -37,7 +37,7 @@ static inline void FillBuffer(void *buffer, void *src, unsigned int count, unsig
 static volatile int D_00331B70;
 
 struct C_001321C0 {
-    int func_001321C0(void);
+    int mesh_stream_count(void);
 };
 
 
@@ -162,7 +162,7 @@ void func_00132190(void)
   return;
 }
 
-int C_001321C0::func_001321C0(void)
+int C_001321C0::mesh_stream_count(void)
 {
   uint in_ECX = (uint)this;
   int iVar1;
@@ -356,7 +356,7 @@ __declspec(noinline) static MeshBuffers *mesh_buffers_alloc(MeshData *mesh)
   int func_0013D0A0(unsigned int);
   MeshData *new_var;
   int size = sizeof(MeshBuffers);
-  size += ((C_001321C0 *) (*mesh->format))->func_001321C0() * (sizeof(VertexStream));
+  size += ((C_001321C0 *) (*mesh->format))->mesh_stream_count() * (sizeof(VertexStream));
   new_var = mesh;
   size += new_var->morphCount * (sizeof(MorphBuffer));
   size += new_var->indexCount * 2;
@@ -385,7 +385,7 @@ int mesh_buffers_create(int *arg)
   buffers->vertexCount = (unsigned short)mesh->vertexCount;
   buffers->indexCount = mesh->indexCount;
   buffers->morphCount = (unsigned short)mesh->morphCount;
-  buffers->streamCount = ((C_001321C0 *)buffers->flags)->func_001321C0();
+  buffers->streamCount = ((C_001321C0 *)buffers->flags)->mesh_stream_count();
   buffers->type = mesh_format_is_static(mesh->format);
   buffers->streams = (VertexStream *)mem;
   mem += buffers->streamCount * sizeof(VertexStream);
