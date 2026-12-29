@@ -27,7 +27,7 @@ void func_0003BED0(int owner, int state)
   int func_0012E750(...);
   int func_00110420(...);
   int func_00110480(...);
-  extern float float_1_0, D_001D2BB4, frame_time, D_001D2E24, D_001D4270;
+  extern float float_1_0, D_001D2BB4, frame_time, float_30_0, D_001D4270;
   extern int D_00307DF8;
   float func_0012EA60(...);
   int vec3_scale_in_place(void *, float);
@@ -107,7 +107,7 @@ void func_0003BED0(int owner, int state)
     func_00110480(**(int **)(*(int *)(D_00307DF8 + 0x2c) + 0x2c), **(int **)(state + 0x324), 0);
     V3BD10 *src = **(V3BD10 ***)(state + 0x324);
     pos.v = *src;
-    pos.v.y -= D_001D2E24;
+    pos.v.y -= float_30_0;
     func_0012F7A0(&pos, &mtx);
     func_0012F5B0(angles, state + 0x104, state + 0x10);
     vec3_sub_in_place(&pos, angles);

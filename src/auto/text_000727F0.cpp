@@ -639,7 +639,7 @@ void _func_00073B40(unsigned char flags) {
 void func_00073DD0(void) {
  extern int D_002FA574;
  extern int D_002FA544; extern unsigned char D_002FA3D8[];
- extern float D_001D2E24;
+ extern float float_30_0;
  extern float D_001D2A24;
  extern float float_1_0;
  extern float D_001E3EF8;
@@ -653,7 +653,7 @@ void func_00073DD0(void) {
    if (((MenuEntry737 *)D_002FA380[D_002FA544])[i].text && ((MenuEntry737 *)D_002FA380[D_002FA544])[i].text[0] == '-') return;
    ((MenuMotion737 *)D_002FA3D8)[i].y = 980.0f; ((MenuMotion737 *)D_002FA3D8)[i].x = 235.0f;
    ((MenuMotion737 *)D_002FA3D8)[i].d = 0.0f; ((MenuMotion737 *)D_002FA3D8)[i].active = 0; ((MenuMotion737 *)D_002FA3D8)[i].enabled = 0;
-   ((MenuMotion737 *)D_002FA3D8)[i].a = i * D_001D2E24 + D_001D2A24;
+   ((MenuMotion737 *)D_002FA3D8)[i].a = i * float_30_0 + D_001D2A24;
    t = float_1_0 / D_001E3EF8;
    t = t * D_001D6018;
    ((MenuMotion737 *)D_002FA3D8)[i].b = t;

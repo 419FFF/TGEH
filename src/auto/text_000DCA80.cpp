@@ -80,11 +80,11 @@ void func_000DCB30(void)
 
 void _func_000DCC40(void)
 {
-  extern float D_0031EA84, D_001D313C, D_001D2E24, D_0031E880, float_0_0, D_001D28E0, D_001DB60C, D_001D5D00, D_0031E920, D_001D2BC0, D_001D27EC;
+  extern float D_0031EA84, D_001D313C, float_30_0, D_0031E880, float_0_0, D_001D28E0, D_001DB60C, D_001D5D00, D_0031E920, D_001D2BC0, D_001D27EC;
   extern float D_0031E820, D_0031E824, D_0031E828;
   int func_0012FCF0(char *, float); float func_0012EA60(void *); int func_0012FD80(char *, float);
   float *v = (float *)D_0031E800;
-  float x = (40.0f * D_0031EA84 + D_001D2E24) - D_0031E880;
+  float x = (40.0f * D_0031EA84 + float_30_0) - D_0031E880;
   if (x > float_0_0) {
     if (x > D_001D28E0) x = D_001D28E0;
   } else {
@@ -92,7 +92,7 @@ void _func_000DCC40(void)
   }
   x = x + D_0031E880;
   if (x > D_001D5D00) x = D_001D5D00;
-  else if (x < D_001D2E24) x = D_001D2E24;
+  else if (x < float_30_0) x = float_30_0;
   D_0031E880 = D_0031E920 = x;
   func_0012FCF0(D_0031E800, (float)((double)x * D_001D2BC0));
   func_0012EA60(D_0031E800);

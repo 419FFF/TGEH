@@ -9,7 +9,7 @@ void func_00087300(int *emitter, undefined4 ctx)
   int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
   float func_00131760(...),func_0012EA60(...);
   extern float D_001D27EC,D_001D411C,float_1_0,D_001D2B64;
-  extern float D_001D2E24;
+  extern float float_30_0;
   extern float D_001D4270;
   extern float D_001D2C00;
   float *pfVar1;
@@ -25,9 +25,9 @@ void func_00087300(int *emitter, undefined4 ctx)
  *(float *)(*(int *)(*emitter+4)+uVar4+4)=func_00131760()-D_001D27EC;
  *(float *)(*(int *)(*emitter+4)+uVar4+8)=func_00131760()-D_001D27EC;
  func_0012EA60((void *)(*(int *)(*emitter+4)+uVar4));
- *(float *)(*(int *)(*emitter+4)+uVar4)=func_00131760()**(float *)(*(int *)(*emitter+4)+uVar4)*D_001D2E24;
+ *(float *)(*(int *)(*emitter+4)+uVar4)=func_00131760()**(float *)(*(int *)(*emitter+4)+uVar4)*float_30_0;
  *(float *)(*(int *)(*emitter+4)+uVar4+4)=func_00131760()**(float *)(*(int *)(*emitter+4)+uVar4+4)*D_001D4270;
- *(float *)(*(int *)(*emitter+4)+uVar4+8)=func_00131760()**(float *)(*(int *)(*emitter+4)+uVar4+8)*D_001D2E24;
+ *(float *)(*(int *)(*emitter+4)+uVar4+8)=func_00131760()**(float *)(*(int *)(*emitter+4)+uVar4+8)*float_30_0;
  *(float *)(*(int *)(*emitter+4)+uVar4+4)=(float)((double)*(float *)(*(int *)(*emitter+4)+uVar4+4)+D_001D411C);
  }
  uVar4=0;

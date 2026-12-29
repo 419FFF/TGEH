@@ -15,7 +15,7 @@ void __cdecl _func_00067800(void)
 {
     extern int _D_002F77A8, _D_00313ABC, _D_00313B40;
     extern float _D_002F7794, _D_002F7780, _D_002F7788, _D_002F7790, _D_002F77A4;
-    extern float _D_001D2BF4, float_1_0, _D_001D27F4, _D_001D2E24, float_0_1, float_0_0;
+    extern float _D_001D2BF4, float_1_0, _D_001D27F4, float_30_0, float_0_1, float_0_0;
     extern char _D_002F778C;
     extern char *_D_00307D08;
     extern void __cdecl _func_000667E0(void);

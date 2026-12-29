@@ -21,7 +21,7 @@ void func_0003BD10(int actor, int self)
   int *func_0009C7A0(...);
   extern char D_001D4650;
   extern char D_001D4644;
-  extern float D_001D2E24;
+  extern float float_30_0;
   int func_000A22B0(...);
   int func_0012F7A0(...);
   int func_0012F5B0(...);

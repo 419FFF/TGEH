@@ -41,7 +41,7 @@ void func_00077F50(void)
   extern char D_001D64AC[], D_001D64A0[], D_001D6488[], D_001D6468[], D_001D6448[], D_001D6428[], D_001D6408[], D_001D63E8[], D_001D5238[], D_001D63D4[], D_001D63C4[], D_001D63B0[], D_001D63A8[], D_001D639C[];
   extern char D_001D6394[], D_001D638C[], D_001D6378[], D_001D6368[], D_001D6358[], D_001D6348[], D_001D6338[], D_001D6328[], D_001D6318[], D_001D6304[], D_001D29C7[], D_001D62F4[], D_001D62E8[], D_001D62D4[], D_001D62C0[];
   extern short D_00313A78;
-  extern float float_0_1, D_001D2E24, D_001D2E1C, D_001D290C, float_1_0, D_001D2A2C;
+  extern float float_0_1, float_30_0, D_001D2E1C, D_001D290C, float_1_0, D_001D2A2C;
   extern char D_002FA5B4, D_002FA51C, D_002FA57C;
   extern int D_002FA4FC, D_003291E0, D_002FA53C, D_002FA554, D_002FA37C, D_002FA590, D_002FA578, D_002FA54C, D_002FA3D0, D_002FA504, D_002FA594, D_002FA5A0, D_002FA56C;
   extern float D_002FA5A4, D_002FA508, D_002FA50C, D_002FA510, D_002FA514, D_002FA4F8;
@@ -99,7 +99,7 @@ void func_00077F50(void)
     ((Slot *)D_002FA3D8)[i].i14 = 0;
     ((Slot *)D_002FA3D8)[i].i1c = 0;
     ((Slot *)D_002FA3D8)[i].i20 = 0;
-    ((Slot *)D_002FA3D8)[i].z = (float)i * D_001D2E24 + D_001D2E1C;
+    ((Slot *)D_002FA3D8)[i].z = (float)i * float_30_0 + D_001D2E1C;
     if (*(void (**)(int))(D_002FA380 + i * 0xc + 8) != 0)
       (*(void (**)(int))(D_002FA380 + i * 0xc + 8))(-1);
   }

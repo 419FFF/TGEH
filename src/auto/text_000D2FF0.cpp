@@ -112,7 +112,7 @@ bool func_000D32B0(void) { extern int D_0031B900,D_0031B864,D_0031B8F0; float fu
    body completes ends the frame early. */
 void func_000D3300(void) {
     extern int D_0031AD00, D_0031AD04;
-    extern float D_001D3330, D_001D2E24, D_001D5420, D_001D35F8;
+    extern float D_001D3330, float_30_0, D_001D5420, D_001D35F8;
     extern D3300Slot D_0031B090[3];
     extern char D_0031AD9C;
     extern signed char D_0031ADB8;
@@ -162,7 +162,7 @@ void func_000D3300(void) {
             ((int *)cam_pos)[1] = *(int *)(slot->body.object + 0x44);
             ((int *)cam_pos)[2] = *(int *)(slot->body.object + 0x48);
             cam_pos[1] -= *(float *)(slot->body.object + 0x34);
-            cam_pos[2] += D_001D2E24;
+            cam_pos[2] += float_30_0;
             func_0012F7A0(cam_pos, matrix);
             func_000D5450(cam_pos, d);
             if (fabs_f(d[0] - c[0]) < D_001D5420 && fabs_f(d[1] - c[1]) < D_001D35F8) {

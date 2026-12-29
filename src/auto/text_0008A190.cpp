@@ -199,7 +199,7 @@ void _func_0008AA00(int *out, undefined4 effect)
     int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
     float func_00131760(...);
     float func_0012EA60(...);
-    extern float _D_001D27EC, _D_001D4270, float_1_0, _D_001D2E24;
+    extern float _D_001D27EC, _D_001D4270, float_1_0, float_30_0;
     unsigned int off;
 
     *out = mesh_alloc(20, 20, 1, 4, 1);
@@ -226,8 +226,8 @@ void _func_0008AA00(int *out, undefined4 effect)
     *(unsigned int *)(*(int *)(*out + 20) + 12) = 0x3f800000;
     off = 0;
     do {
-        *(float *)(*(int *)(*out + 28) + off) = func_00131760() * _D_001D4270 + _D_001D2E24;
-        float value = func_00131760() * _D_001D4270 + _D_001D2E24;
+        *(float *)(*(int *)(*out + 28) + off) = func_00131760() * _D_001D4270 + float_30_0;
+        float value = func_00131760() * _D_001D4270 + float_30_0;
         off += 8;
         *(float *)(*(int *)(*out + 28) + off - 4) = value;
     } while (off < 32);

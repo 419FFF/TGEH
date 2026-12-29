@@ -390,7 +390,7 @@ void _func_0007CA00(int *out, void *effect)
   int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...);
   float func_0012EA60(...);
-  extern float _D_001D27EC, _D_001D27D4, _D_001D28C0, _D_001D386C, _D_001D2E24, _D_001D2B60;
+  extern float _D_001D27EC, _D_001D27D4, _D_001D28C0, _D_001D386C, float_30_0, _D_001D2B60;
   unsigned int off;
 
   *out = mesh_alloc(20, 20, 1, 4, 1);
@@ -413,8 +413,8 @@ void _func_0007CA00(int *out, void *effect)
   *(unsigned int *)(*(int *)(*out + 20) + 8) = 0x3f800000;
   *(unsigned int *)(*(int *)(*out + 20) + 12) = 0x3f800000;
   for (off = 0; off < 32; off += 8) {
-    *(float *)(*(int *)(*out + 28) + off) = func_00131760() * _D_001D2E24 + _D_001D2B60;
-    *(float *)(*(int *)(*out + 28) + off + 4) = func_00131760() * _D_001D2E24 + _D_001D2B60;
+    *(float *)(*(int *)(*out + 28) + off) = func_00131760() * float_30_0 + _D_001D2B60;
+    *(float *)(*(int *)(*out + 28) + off + 4) = func_00131760() * float_30_0 + _D_001D2B60;
   }
   *(unsigned int *)(*(int *)(*out + 36)) = 0;
   *(unsigned int *)(*(int *)(*out + 36) + 4) = 0;

@@ -266,7 +266,7 @@ void __cdecl _func_000BECD0(void)
   }
 }
 
-extern float D_001D27D4, D_001D97B8, D_001D2BC0, D_001D2E24, float_0_0, D_001D35F8, D_001D97B4;
+extern float D_001D27D4, D_001D97B8, D_001D2BC0, float_30_0, float_0_0, D_001D35F8, D_001D97B4;
 extern char D_001D97A4[];
 extern void __cdecl vec3_rotate(void *, void *);
 extern void __cdecl vec3_sub_in_place(void *, void *);

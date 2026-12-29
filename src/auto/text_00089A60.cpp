@@ -43,7 +43,7 @@ void func_00089B20(int *mesh, undefined4 obj)
   int mesh_alloc(...);
   float func_00131760(void);
   extern float float_1_0;
-  extern float D_001D2E24;
+  extern float float_30_0;
   extern float D_001D2B60;
   int func_0011CDF0(...);
   int func_0011CE20(...);
@@ -74,7 +74,7 @@ void func_00089B20(int *mesh, undefined4 obj)
   do {
     r = (longdouble)func_00131760();
     *(float *)(*(int *)(*mesh + 0x1c) + 4 + off) =
-         (float)(r * (longdouble)D_001D2E24 + (longdouble)D_001D2B60);
+         (float)(r * (longdouble)float_30_0 + (longdouble)D_001D2B60);
     src = (undefined4 *)(*(int *)(*mesh + 0x1c) + 4 + off);
     dst = (undefined4 *)(*(int *)(*mesh + 0x1c) + off);
     off = off + 8;
