@@ -77,7 +77,7 @@ void func_000B7320(void)
 
 void func_000B7340(void)
 {
-  extern int D_00314240;
+  extern int g_totemState;
   extern char D_001D8EB8, D_001D8EC8;
   extern float D_001D27FC, D_001D3418, D_001D2868, D_001D42A0, D_001D27F8;
   int func_0012F120(...);
@@ -97,7 +97,7 @@ void func_000B7340(void)
   int i, iVar4;
   int *puVar5;
   float fVar1, ang, h;
-  iVar4 = D_00314240;
+  iVar4 = g_totemState;
   func_0012F120(m1);
   node_copy_front_matrix(*(int *)(find_object_by_name(&D_001D8EB8) + 0x2c), m2);
   i = 0;
@@ -125,13 +125,13 @@ void func_000B7340(void)
 void func_000B7480(void)
 {
     extern float frame_time, D_00314054, D_00314170, float_0_0;
-    extern int D_003142E4, D_00314240;
+    extern int D_003142E4, g_totemState;
     void func_000B54A0(int);
     void func_000B54B0(int);
     void func_000B7340(void);
     char *p;
 
-    p = (char *)D_00314240;
+    p = (char *)g_totemState;
     if ((D_00314054 += frame_time) > 0.0f) {
         switch (D_003142E4) {
         case 0:

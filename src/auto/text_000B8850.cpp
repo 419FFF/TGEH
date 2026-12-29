@@ -4,7 +4,7 @@
 
 #pragma optimize("y", on)
 
-unsigned char func_000B8850(void) { extern int D_00314240,D_00313F28; extern unsigned int func_0009A880(void); unsigned char indices[4]; signed char n=0; signed char i=0; D_00313F28=0xbf800000; for(;i<4;i++) if(*(unsigned char *)(D_00314240+0x16b4+i*0xa0)) indices[n++]=i; if(n>0) return indices[func_0009A880()%n]; return 0xff; }
+unsigned char func_000B8850(void) { extern int g_totemState,D_00313F28; extern unsigned int func_0009A880(void); unsigned char indices[4]; signed char n=0; signed char i=0; D_00313F28=0xbf800000; for(;i<4;i++) if(*(unsigned char *)(g_totemState+0x16b4+i*0xa0)) indices[n++]=i; if(n>0) return indices[func_0009A880()%n]; return 0xff; }
 
 #pragma optimize("y", on)
 void totem_knock_out_segment(void)
@@ -22,8 +22,8 @@ void totem_knock_out_segment(void)
   struct Slot { int unk0; int node; char pad8[0x134]; float y; char pad140[4]; int state; char pad148[0xc]; char active; char pad155[0xb]; };
   struct Row { volatile int current; char pad4[0x10]; volatile int saved; char pad18[0x24]; };
   struct Menu { char pad0[0x10]; Slot slots[3]; char pad430[0x1150]; Row rows[3]; char pad1634[0x26c]; int target; char pad18a4[0xf0c]; int slot; };
-  extern char *D_00314240;
-  Menu *menu = (Menu *)D_00314240;
+  extern char *g_totemState;
+  Menu *menu = (Menu *)g_totemState;
   Mtx start, mtx;
   int order[3];
   Slot *slot = &menu->slots[menu->slot];
@@ -60,13 +60,13 @@ void totem_knock_out_segment(void)
 #pragma optimize("y", on)
 bool _func_000B8A40(void)
 {
-  extern char *_D_00314240;
+  extern char *g_totemState;
   void node_copy_front_matrix(int, void *);
   void _func_0012FE20(void *, int, int, float);
   void node_set_matrix(int, void *, int);
   struct Slide { int a; int handle; char pad[0x88]; float value, limit, speed, velocity; };
   __declspec(align(16)) float m[16];
-  Slide *s = (Slide *)(_D_00314240 + 0x18a0);
+  Slide *s = (Slide *)(g_totemState + 0x18a0);
   if (s->value == s->limit)
     return true;
   s->velocity += s->speed;
@@ -153,15 +153,15 @@ void func_000B8C50(void)
 #pragma optimize("y", on)
 void func_000B8C70(int p) { extern int g_game_time,D_00313F28; *(int *)(p+0x140)=0; *(int *)(p+0x130)=0; *(int *)(p+0x12c)=0; *(int *)(p+0x128)=0; *(int *)(p+0x144)=0; *(int *)(p+0x150)=g_game_time; *(int *)(p+0x148)=g_game_time; D_00313F28=0xbf800000; }
 extern int g_game_time, D_00313F28;
-extern int D_001D8F64,D_001D8F58,D_001D8FB8,D_001D8FD4,D_00314240,D_003142E0;
+extern int D_001D8F64,D_001D8F58,D_001D8FB8,D_001D8FD4,g_totemState,D_003142E0;
 extern int find_object_by_name(...),func_000F9C00(...),func_00110330(...),func_00102E80(...),func_000400C0(...),func_000687F0(...),heap_free(...),func_001007B0(...);
 void func_000B8CC0(void) {
-extern int D_001D8F64,D_001D8F58,D_001D8FB8,D_001D8FD4,D_00314240,D_003142E0;
+extern int D_001D8F64,D_001D8F58,D_001D8FB8,D_001D8FD4,g_totemState,D_003142E0;
 extern int find_object_by_name(...),func_000F9C00(...),func_00110330(...),func_00102E80(...),func_000400C0(...),func_000687F0(...),heap_free(...),func_001007B0(...);
 int v;
 v=find_object_by_name(&D_001D8F64); func_000F9C00(v,&D_001D8F58);
 v=find_object_by_name(&D_001D8FB8); func_000F9C00(v,&D_001D8F58);
 v=find_object_by_name(&D_001D8FD4); func_000F9C00(v,&D_001D8F58);
-int p=D_00314240; *(char *)(p+0x1a81)=0;
-func_00110330(*(int *)(p+0x19f4),0); func_00102E80(D_003142E0); func_000400C0(0); func_000687F0(); heap_free(D_00314240); func_001007B0(0);
+int p=g_totemState; *(char *)(p+0x1a81)=0;
+func_00110330(*(int *)(p+0x19f4),0); func_00102E80(D_003142E0); func_000400C0(0); func_000687F0(); heap_free(g_totemState); func_001007B0(0);
 }

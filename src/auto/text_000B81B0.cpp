@@ -7,7 +7,7 @@ extern float float_0_0, D_001D2868, D_001D286C, D_001D8F48;
 #pragma optimize("", on)
 #pragma optimize("y", on)
 
-extern int D_00314240,D_003142E0;
+extern int g_totemState,D_003142E0;
 extern float D_0031405C;
 extern float D_001D29F4,g_totemFrameCounter,float_1_0,D_001D2808;
 extern int D_00314170;
@@ -59,7 +59,7 @@ void totem_update_steam(void)
   float pos[3];
   __declspec(align(16)) float mat[16];
 
-  base = (char *)D_00314240;
+  base = (char *)g_totemState;
   ent = base + *(int *)(base + 0x27b0) * 0x160 + 0x10;
   t = *(float *)(ent + 0x134) * 0.159154937f;
   saved = base;
@@ -112,7 +112,7 @@ void totem_update_steam(void)
             if (g_totemFrameCounter < D_001D2808)
               D_00314170 = 0x3f800000;
             sound_play(D_0031429C, 0);
-            char *game = (char *)D_00314240;
+            char *game = (char *)g_totemState;
             game[0x1a81] = 0;
             func_00110330(*(int *)(game + 0x19f4), 0);
             func_00102E80(D_003142E0);

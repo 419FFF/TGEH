@@ -4,7 +4,7 @@
 /* A race checkpoint: its transform, then the box a kart has to be in to pass it. */
 struct WheelDigit { char matrix[0x48]; float center[3]; float size[3]; };
 
-extern int D_00314240;
+extern int g_totemState;
 extern int D_003142E4;
 extern char D_003142FC;
 extern int D_00308158;
@@ -118,7 +118,7 @@ void lid_update(void)
   LidVec view;
   __declspec(align(16)) float view_mat[4][4];
   __declspec(align(16)) float lid_turn[4][4];
-  Lid *lid = (Lid *)(D_00314240 + 0x18a0);
+  Lid *lid = (Lid *)(g_totemState + 0x18a0);
   float step;
 
   switch (lid->state) {
@@ -277,7 +277,7 @@ void func_000B9690(void)
   D_003142F8 = 0;
   D_003142E8 = 0;
   Room *room = (Room *)func_00116A90(0x2810, 1, 1);
-  D_00314240 = (int)room;
+  g_totemState = (int)room;
 
   Totem *totem = &room->totems[0];
   D_0031428C = totem->body.object = func_0009CBE0(D_001D904C);
@@ -370,7 +370,7 @@ void func_000B9690(void)
   func_000F9C00(object, D_001D8F58);
   object = find_object_by_name(D_001D8FD4);
   func_000F9C00(object, D_001D8F58);
-  Room *current = (Room *)D_00314240;
+  Room *current = (Room *)g_totemState;
   current->unk1a81 = 0;
   func_00110330(current->laser.model, 0);
   func_00102E80(D_003142E0);
@@ -432,11 +432,11 @@ void func_000B9690(void)
 }
 
 void func_000B9E10(void) {
- int *p=(int*)D_00314240;
+ int *p=(int*)g_totemState;
  func_000B7480();
  if(D_003142E4!=0 && D_003142E4!=3 && D_003142E4!=6) { slide_menu_update(); lid_update(); func_000B8080(); totem_update_steam(); func_000B8570(); }
  func_000B75C0(); func_000B7680();
- int *q=(int*)D_00314240;
+ int *q=(int*)g_totemState;
  if(func_000D5120() && !D_003142FC) D_003142FC=1;
  if(D_003142FC && *(int*)((char*)q + q[0x27b0/4]*0x160 + 0x154)==2) totem_knock_out_segment();
  if(*(char*)p) { func_00107C40(D_00325144,D_00308158,D_00308158); func_000B6BE0(); }
@@ -550,7 +550,7 @@ int func_000BA0F0(void)
     }
     return -1;
 }
-extern int D_00314240;
+extern int g_totemState;
 extern int D_003142E4;
 extern char D_003142FC;
 extern int D_00308158;

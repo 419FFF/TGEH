@@ -32,7 +32,7 @@ float func_000B7840(float a, float b)
 unsigned char func_000B7950(char *param)
 {
   extern char *D_00307DF8;
-  extern char *D_00314240;
+  extern char *g_totemState;
   int node_copy_front_matrix(...);
   int func_0012E6D0(...);
   float func_00131610(float, float);
@@ -58,21 +58,21 @@ unsigned char func_000B7950(char *param)
   } else {
     result = 1;
   }
-  if (param == D_00314240 + 0x10) {
-    *(int *)(D_00314240 + 0x2a4) = *(int *)(D_00314240 + 0x144);
-    *(int *)(D_00314240 + 0x404) = *(int *)(D_00314240 + 0x144);
+  if (param == g_totemState + 0x10) {
+    *(int *)(g_totemState + 0x2a4) = *(int *)(g_totemState + 0x144);
+    *(int *)(g_totemState + 0x404) = *(int *)(g_totemState + 0x144);
   }
-  if (param == D_00314240 + 0x170) {
-    *(int *)(D_00314240 + 0x404) = *(int *)(D_00314240 + 0x2a4);
+  if (param == g_totemState + 0x170) {
+    *(int *)(g_totemState + 0x404) = *(int *)(g_totemState + 0x2a4);
   }
   return result;
 }
 
-extern int D_00314240,D_003142E0; extern void func_00110330(...); extern void func_00102E80(...); void func_000B7AB0(void){ int p=D_00314240; *(char*)(p+0x1a81)=0; func_00110330(*(int*)(p+0x19f4),0); func_00102E80(D_003142E0); }
+extern int g_totemState,D_003142E0; extern void func_00110330(...); extern void func_00102E80(...); void func_000B7AB0(void){ int p=g_totemState; *(char*)(p+0x1a81)=0; func_00110330(*(int*)(p+0x19f4),0); func_00102E80(D_003142E0); }
 
 void func_000B7AE0(char *param)
 {
-  extern int D_00314240;
+  extern int g_totemState;
   extern char D_001D8F4C;
   void func_0012E6D0(void *, void *, void *);
   void func_0012F610(void *, void *);
@@ -86,7 +86,7 @@ void func_000B7AE0(char *param)
   struct Vec { float x, y, z; };
   struct Mat { Vec right; float w0; Vec up; float w1; Vec at; float w2; Vec pos; float w3; };
   struct Game { char pad0[0x1950]; int *unk1950; int unk1954; char pad1958[8]; Mat mat; char pad19a0[0x40]; char unk19e0; };
-  Game *g = (Game *)D_00314240;
+  Game *g = (Game *)g_totemState;
   Vec vec;
   __declspec(align(16)) Mat mat;
   Mat *src;
@@ -131,7 +131,7 @@ void func_000B7C50(int arg)
 {
   extern int D_00307DF8;
   extern int D_003142F0;
-  extern int D_00314240;
+  extern int g_totemState;
   extern int D_003142E0;
   extern float D_0031405C;
   extern float frame_time;
@@ -169,7 +169,7 @@ void func_000B7C50(int arg)
   __declspec(align(16)) float rot[16];
   __declspec(align(16)) float mb[16];
   __declspec(align(16)) float ma[16];
-  state = D_00314240;
+  state = g_totemState;
   func_0012E6D0(vec, param + 0xd0, param + 0x80);
   src = param + 0x10;
   func_0012F610(vec, src);
@@ -201,7 +201,7 @@ void func_000B7C50(int arg)
     *((float *) (state + 0x1a84)) -= frame_time;
     if (*((float *) (state + 0x1a84)) < 0.0f)
     {
-      int p = D_00314240;
+      int p = g_totemState;
       *((char *) (p + 0x1a81)) = 1;
       func_00110330(*((int *) (p + 0x19f4)), 1);
       func_00103990(D_003142E0, 1);
@@ -259,7 +259,7 @@ void func_000B7C50(int arg)
   node_commit_matrix(*((int *) (state + 0x19f4)));
 }
 
-extern int D_00314240,D_003142E0,D_0031405C;
+extern int g_totemState,D_003142E0,D_0031405C;
 extern float D_001D29F4,g_totemFrameCounter,float_1_0,D_001D2808;
 extern int D_00314170;
 extern int find_object_by_name(...);
@@ -271,11 +271,11 @@ extern void sound_play(...);
 extern void node_copy_front_matrix(...);
 extern void func_000400C0(...);
 extern void node_set_matrix(...);
-extern int D_00314240;
+extern int g_totemState;
 extern int D_003142E0;
 extern int D_0031405C;
 #pragma optimize("y", on)
-void func_000B8010(int a){ int p=D_00314240; *(char*)(p+0x1a80)=1; *(char*)(p+0x1a81)=1; func_0009D280(*(int*)(p+0x19f0)); func_000B7C50(a); int q=*(int*)(p+0x19f4); *(unsigned char*)(q+0x20)=*(unsigned char*)(q+0x20)&0xfb; p=D_00314240; *(char*)(p+0x1a81)=1; func_00110330(*(int*)(p+0x19f4),1); sound_play(D_003142E0,1); D_0031405C=0; }
+void func_000B8010(int a){ int p=g_totemState; *(char*)(p+0x1a80)=1; *(char*)(p+0x1a81)=1; func_0009D280(*(int*)(p+0x19f0)); func_000B7C50(a); int q=*(int*)(p+0x19f4); *(unsigned char*)(q+0x20)=*(unsigned char*)(q+0x20)&0xfb; p=g_totemState; *(char*)(p+0x1a81)=1; func_00110330(*(int*)(p+0x19f4),1); sound_play(D_003142E0,1); D_0031405C=0; }
 #pragma optimize("", on)
 #pragma optimize("y", on)
 void func_000B8080(void)
@@ -291,7 +291,7 @@ void func_000B8080(void)
     char pad0[0x1560];
     Dropper droppers[3][3];
   };
-  Room *room = (Room *)D_00314240;
+  Room *room = (Room *)g_totemState;
   for (int i = 0; i < 3; i++) {
     for (int j = 0; j < 3; j++) {
       Dropper *d = &room->droppers[i][j];
@@ -315,7 +315,7 @@ void func_000B8080(void)
 }
 void func_000B8120(int a)
 {
-  int base = D_00314240;
+  int base = g_totemState;
   for (int r = 0; r < 3; r++)
   {
     for (int s = 0; s < 3; s++)

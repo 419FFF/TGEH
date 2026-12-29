@@ -562202,6 +562202,7 @@
   "D_003138EC": "door_open_progress",
   "D_00313918": "g_exitPromptKind",
   "D_00314058": "g_totemFrameCounter",
+  "D_00314240": "g_totemState",
   "D_00316058": "plasma_objs",
   "D_00316098": "plasma_inited",
   "D_0031691C": "g_anim_obj",

@@ -17,7 +17,7 @@
 #pragma optimize("y", on)
 
 extern int g_game_time, D_00313F28;
-extern int D_001D8F64,D_001D8F58,D_001D8FB8,D_001D8FD4,D_00314240,D_003142E0;
+extern int D_001D8F64,D_001D8F58,D_001D8FB8,D_001D8FD4,g_totemState,D_003142E0;
 extern int find_object_by_name(...),func_000F9C00(...),func_00110330(...),func_00102E80(...),func_000400C0(...),func_000687F0(...),heap_free(...),func_001007B0(...);
 
 #pragma optimize("ty", on)
@@ -113,7 +113,7 @@ static inline void slide_anim_set(char *player, int target)
 
 static inline void slide_menu_start(void)
 {
-  SlideMenu *menu = (SlideMenu *)D_00314240;
+  SlideMenu *menu = (SlideMenu *)g_totemState;
   menu->unk1b20 = 1;
   menu->unk1b21 = 1;
   menu->unk1b22 = 0;
@@ -123,7 +123,7 @@ static inline void slide_menu_start(void)
    raises, sets and lowers each slot, and the row and camera follow-up. */
 void slide_menu_update(void)
 {
-  SlideMenu *menu = (SlideMenu *)D_00314240;
+  SlideMenu *menu = (SlideMenu *)g_totemState;
   bool all_done = true;
   char i, j;
   int obj;

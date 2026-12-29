@@ -78,7 +78,7 @@ void func_000B8570(void)
   extern char D_001D8FB8;
   extern char D_001D8F58;
   extern int D_0031429C;
-  extern char *D_00314240;
+  extern char *g_totemState;
   int func_001313C0(float);
   int find_object_by_name(char *);
   void vec3_sub(float *, char *, char *);
@@ -104,7 +104,7 @@ void func_000B8570(void)
   float pos[3];
   __declspec(align(16)) float mat[16];
   float ang;
-  base = D_00314240;
+  base = g_totemState;
   ent = base + *(int *)(base + 0x27b0) * 0x160 + 0x10;
   t = (*(float *)(ent + 0x134)) * 0.159154937f;
   t = (float) (t + 0.1f);

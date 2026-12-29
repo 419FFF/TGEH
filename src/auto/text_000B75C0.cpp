@@ -8,11 +8,11 @@ void func_000B75C0(void)
   struct S24 { float v[9]; };
   struct Thing { char unk0[0xe4]; S24 m; __forceinline void get(S24 &d) const { d = m; } };
   struct Obj { char unk0[0x2c]; Thing *thing; };
-  extern int D_00314240;
+  extern int g_totemState;
   extern int find_object_by_name(...);
   extern char D_001D8F08, D_001D8EF0, D_001D8ED8;
   extern void func_0011F8D0(...);
-  int g = D_00314240;
+  int g = g_totemState;
   S24 s;
   Obj *o;
   o = (Obj *)find_object_by_name(&D_001D8F08);

@@ -77,9 +77,9 @@ void func_000B7810(void)
 {
   int sound_play(...);
   extern undefined4 D_0031429C;
-  extern undefined4 D_00314240;
+  extern undefined4 g_totemState;
   sound_play(D_0031429C,0);
-  *(undefined4 *)(D_00314240 + 0x19e4) = 0x40a00000;
+  *(undefined4 *)(g_totemState + 0x19e4) = 0x40a00000;
   return;
 }
 
