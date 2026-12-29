@@ -562246,6 +562246,7 @@
   "func_0004FA80": "asset_list_load",
   "func_00052D00": "npc_patrol_update",
   "func_00056D50": "state_enter",
+  "func_0005E4B0": "camera_try_orbit_move",
   "func_0005EB20": "camera_update",
   "func_0005FFD0": "span_visible_fraction",
   "func_00062B10": "camera_aim_update",

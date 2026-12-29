@@ -203,7 +203,7 @@ char func_0005E1C0()
     return 1;
 }
 
-char func_0005E4B0()
+char camera_try_orbit_move()
 {
     struct { V3 v; int unused; } probe;
     V3* p = &probe.v;
@@ -280,7 +280,7 @@ void func_0005E650()
     D_002EEEC8 = D_002EEEA0;
     func_0005CCF0(&D_002EEE94);
     func_00060980();
-    if (*player_state != 0x47 && !func_0005E4B0())
+    if (*player_state != 0x47 && !camera_try_orbit_move())
         return;
 
     func_0005DB00();
