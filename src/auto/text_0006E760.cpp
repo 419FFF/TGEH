@@ -9,7 +9,7 @@ void func_0006E760(void)
     extern float D_002FA008;
     void render_disable_lights(void);
     void render_apply_material(int *);
-    void func_0011E4A0(int, int, float, float, float *, float *, float *, float);
+    void draw_screen_quad(int, int, float, float, float *, float *, float *, float);
     void func_000688D0(void);
     float scale[2];
     float pos[2];
@@ -41,7 +41,7 @@ void func_0006E760(void)
     color[3] = 1.0f - f;
     if (color[3] < 0.0f)
         color[3] = 0.0f;
-    func_0011E4A0(0, 0, 640.0f, 480.0f, pos, scale, color, 1.0f);
+    draw_screen_quad(0, 0, 640.0f, 480.0f, pos, scale, color, 1.0f);
     func_000688D0();
 }
 

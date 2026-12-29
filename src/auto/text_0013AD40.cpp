@@ -369,7 +369,7 @@ int _func_00157EC0(void);
 void _func_0014AF70(void);
 void __stdcall _func_0014BB30(int, int);
 void _func_00088F10(int);
-void _func_0011E4A0(int, int, unsigned, unsigned, float*, float*, int, unsigned);
+void draw_screen_quad(int, int, unsigned, unsigned, float*, float*, int, unsigned);
 void _func_00136360(void);
 /* Sets up the 2D render state (texture, blend and stage states, viewport) and draws a
    width x height textured quad, then runs the draw callback. Returns 1 if the callback
@@ -406,7 +406,7 @@ static __declspec(noinline) char _func_0013B570(int texture, int surface, unsign
     func_00088F10(0x3b, 0);
     func_00088F10(0x3c, 0);
     func_00088F10(0x93, 0);
-    _func_0011E4A0(0, 0, 0x44200000, 0x43f00000, uvMin, uvMax, 0, 0x3f800000);
+    draw_screen_quad(0, 0, 0x44200000, 0x43f00000, uvMin, uvMax, 0, 0x3f800000);
     func_00088F10(0xa0, 0);
     if (drawCallback && ((bool (*)(void))drawCallback)()) { _func_00136360(); return 1; }
     _func_00136360();

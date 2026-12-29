@@ -607,7 +607,7 @@ extern u16 D_003252C0;
 void camera_set_viewport(unsigned int a, unsigned int b, unsigned int c, unsigned int d);
 int func_0011BDD0(u16* p1, int val);
 void render_apply_material(int* p);
-void func_0011E4A0(unsigned int a, unsigned int b, unsigned int c, unsigned int d, void* e, unsigned int f, unsigned int g, unsigned int h);
+void draw_screen_quad(unsigned int a, unsigned int b, unsigned int c, unsigned int d, void* e, unsigned int f, unsigned int g, unsigned int h);
 struct S_D_00109D13_arg1 {
     int field1; // +0x0
     int field2; // +0x4

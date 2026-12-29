@@ -38,7 +38,7 @@ void func_00070FD0(void)
     extern float D_002FA328[];
     int func_0011BDD0(int, int);
     void render_apply_material(int *);
-    void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
+    void draw_screen_quad(float, float, float, float, float *, float *, float *, float);
     float uv[4];
     float col[4];
     int cfg[21];
@@ -68,7 +68,7 @@ void func_00070FD0(void)
             uv[1] = 0.25f; uv[3] = 0.5f;
             break;
         }
-        func_0011E4A0(D_002FA328[i * 5 + 1], D_002FA328[i * 5 + 2], D_002FA328[i * 5 + 3], D_002FA328[i * 5 + 4] + 10.0f, uv, uv + 2, col, 1.0f);
+        draw_screen_quad(D_002FA328[i * 5 + 1], D_002FA328[i * 5 + 2], D_002FA328[i * 5 + 3], D_002FA328[i * 5 + 4] + 10.0f, uv, uv + 2, col, 1.0f);
     }
     *(short *)(D_00312D74 + 0x2a) -= 1;
 }

@@ -16,7 +16,7 @@ extern MenuEntry *D_002FA380[];
 extern char D_001D6154[], D_001D6148[], D_001D613C[], D_001D6128[], D_001D6118[];
 int func_0011BDD0(int, int);
 void render_apply_material(int *);
-void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
+void draw_screen_quad(float, float, float, float, float *, float *, float *, float);
 void func_000688D0(void);
 void func_00063F30(int, float, float);
 void func_0012F120(float *);

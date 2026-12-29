@@ -250,7 +250,7 @@ void func_0011E480(int a0, int a1) {
 // func_001378E0). Corners are (left, top) to (right, bottom) at depth z. color
 // (ARGB, packed once) and uv_top_left / uv_bottom_right (texture coordinates) are
 // optional: pass NULL to skip them.
-void func_0011E4A0(float left, float top, float right, float bottom, int *uv_top_left,
+void draw_screen_quad(float left, float top, float right, float bottom, int *uv_top_left,
                    int *uv_bottom_right, int *color, float z)
 {
   int pack_argb(int, int, int, int);

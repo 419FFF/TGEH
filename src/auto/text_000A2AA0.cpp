@@ -152,7 +152,7 @@ void func_000A2F20(float *p)
 {
     void render_apply_material(int *);
     void render_disable_lights(void);
-    void func_0011E4A0(float, float, float, float, float *, float *, int, float);
+    void draw_screen_quad(float, float, float, float, float *, float *, int, float);
     int state[21];
     float a[2];
     float b[2];
@@ -180,7 +180,7 @@ void func_000A2F20(float *p)
     b[1] = p[9];
     render_apply_material(state);
     render_disable_lights();
-    func_0011E4A0(left, top, right, bottom, a, b, 0, 1.0f);
+    draw_screen_quad(left, top, right, bottom, a, b, 0, 1.0f);
 }
 
 void func_000A3020(undefined4 *param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, undefined4 param_7, undefined4 param_8)

@@ -57,7 +57,7 @@ void render_disable_lights(void);
 void _func_001364D0(void*);
 void _func_001378E0(int,int);
 void render_apply_material(void*);
-void _func_0011E4A0(int,int,float,float,int,int,float*,float);
+void draw_screen_quad(int,int,float,float,int,int,float*,float);
 void _func_0014E4A0_24(int,int,int,int,float,int);
 void flush_vertex();
 void draw_quad(float *);
@@ -359,7 +359,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         opts[19]=2;
         render_apply_material(opts);
         f[0] = 0.8f; f[1] = 0.8f; f[2] = 0.4f; f[3] = 1.0f;
-        _func_0011E4A0(0,0,640.0f,480.0f,0,0,f,1.0f);
+        draw_screen_quad(0,0,640.0f,480.0f,0,0,f,1.0f);
     }
     func_0014E4A0(0,0,3,0,1.0f,0);
     if (param_1 == 1 && hud_idle()) {

@@ -66,7 +66,7 @@ void draw_screen_tint(void)
   };
   void render_disable_lights(void);
   void render_apply_material(RenderState *);
-  void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
+  void draw_screen_quad(float, float, float, float, float *, float *, float *, float);
   unsigned int i;
 
   queue_distance_tint();
@@ -103,7 +103,7 @@ void draw_screen_tint(void)
     color[1] = g;
     color[2] = b;
     color[3] = 1.0f;
-    func_0011E4A0(0.0f, 0.0f, 640.0f, 480.0f, uv0, uv1, color, 1.0f);
+    draw_screen_quad(0.0f, 0.0f, 640.0f, 480.0f, uv0, uv1, color, 1.0f);
   }
   g_screen_tint_count = 0;
 }

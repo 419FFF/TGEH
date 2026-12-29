@@ -723,7 +723,7 @@ void func_00089440(void)
   void __stdcall func_0014DF80(int);
   void camera_set_viewport(float, float, float, float);
   void render_apply_material(ScreenState *);
-  void func_0011E4A0(int, int, float, float, ScreenVec2 *, ScreenVec2 *, ScreenColor *, float);
+  void draw_screen_quad(int, int, float, float, ScreenVec2 *, ScreenVec2 *, ScreenColor *, float);
   ScreenVec2 uv0, uv1;
   ScreenColor color;
   ScreenState state;
@@ -879,7 +879,7 @@ void func_00089440(void)
     uv0.y = 0.0f;
     uv1.x = 1.0f;
     uv1.y = 1.0f;
-    func_0011E4A0(0, 0, 640.0f, 480.0f, &uv0, &uv1, &color, 1.0f);
+    draw_screen_quad(0, 0, 640.0f, 480.0f, &uv0, &uv1, &color, 1.0f);
     func_000688D0();
     (*(short *)(D_002FDF54 + 0x2a))--;
   }

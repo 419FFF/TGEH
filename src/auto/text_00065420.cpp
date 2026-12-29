@@ -46,7 +46,7 @@ void func_00065420(void)
   void render_disable_lights(void);
   void render_apply_material(int *);
   void func_000688D0(void);
-  void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
+  void draw_screen_quad(float, float, float, float, float *, float *, float *, float);
   void func_00120750(int, int);
   void func_001206B0(void);
   extern int keyframe_flag, keyframe_state, D_002F7718;
@@ -70,7 +70,7 @@ void func_00065420(void)
       render_apply_material(s);
       float c[4] = {0.0f, 0.0f, 0.0f, 0.0f};
       func_000688D0();
-      func_0011E4A0(0.0f, 0.0f, 640.0f, 480.0f, b, a, c, 1.0f);
+      draw_screen_quad(0.0f, 0.0f, 640.0f, 480.0f, b, a, c, 1.0f);
     }
     else {
       s[17] = 1;
@@ -86,7 +86,7 @@ void func_00065420(void)
       render_apply_material(s);
       float c[4] = {0.0f, 0.0f, 0.0f, 0.0f};
       func_000688D0();
-      func_0011E4A0(0.0f, 0.0f, 640.0f, 480.0f, b, a, c, 1.0f);
+      draw_screen_quad(0.0f, 0.0f, 640.0f, 480.0f, b, a, c, 1.0f);
     }
     func_000688D0();
     func_00120750(D_002F7718, 0);

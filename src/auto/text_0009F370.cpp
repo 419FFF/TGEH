@@ -196,7 +196,7 @@ void func_0009F9C0(void)
   void func_000688D0();
   void render_disable_lights();
   void render_apply_material(int *);
-  void func_0011E4A0(float, float, float, float, int, int, float *, float);
+  void draw_screen_quad(float, float, float, float, int, int, float *, float);
   extern int D_003115C0;
   float y;
   float label_uv[4];
@@ -242,8 +242,8 @@ void func_0009F9C0(void)
   y = 440.0f;
   if (func_000B5650(12))
     y = 400.0f;
-  func_0011E4A0(268.0f, y - 12.0f, 372.0f, y + 12.0f, 0, 0, label_uv, 1.0f);
-  func_0011E4A0(270.0f, y - 10.0f, D_003115C0 * 0.571428597f + 270.0f, y + 10.0f, 0, 0, bar_uv, 1.0f);
+  draw_screen_quad(268.0f, y - 12.0f, 372.0f, y + 12.0f, 0, 0, label_uv, 1.0f);
+  draw_screen_quad(270.0f, y - 10.0f, D_003115C0 * 0.571428597f + 270.0f, y + 10.0f, 0, 0, bar_uv, 1.0f);
 }
 
 /* 8 functions from 0x0009FB60 to 0x000A0778, found by Ghidra. */

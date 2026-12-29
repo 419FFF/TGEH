@@ -140,7 +140,7 @@ static __declspec(noinline) void _func_000EDBC0(float x1, float y1, float x2, fl
   extern float D_00324640, D_003246E0, float_1_0, D_001D27EC, D_001D31C8;
   extern char D_001E59B8, D_001E59B0, D_001E59A8, D_00324670;
   extern int D_001E59A4, D_003246F8;
-  int _func_0011BDD0(...), render_apply_material(...), _func_0011E4A0(...);
+  int _func_0011BDD0(...), render_apply_material(...), draw_screen_quad(...);
   float color[4];
   int state[21];
   int mode;
@@ -171,7 +171,7 @@ static __declspec(noinline) void _func_000EDBC0(float x1, float y1, float x2, fl
     y1 -= grow;
     y2 += grow;
   }
-  _func_0011E4A0(*(int *)&x1, *(int *)&y1, *(int *)&x2, *(int *)&y2, &D_001E59A8 + icon * 0x14, &D_001E59B0 + icon * 0x14, color, 0x3f800000);
+  draw_screen_quad(*(int *)&x1, *(int *)&y1, *(int *)&x2, *(int *)&y2, &D_001E59A8 + icon * 0x14, &D_001E59B0 + icon * 0x14, color, 0x3f800000);
   *(short *)(**(int **)(&D_001E59B8 + icon * 0x14) + 0x2a) -= 1;
 }
 

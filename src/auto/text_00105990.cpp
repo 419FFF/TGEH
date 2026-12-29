@@ -12,8 +12,8 @@ extern "C" void _ReadWriteBarrier(void);
 struct Glyph_105990 { char code; float x, y, w, h; char pad[3]; unsigned char alpha; };
 static __forceinline void PlaceGlyph(Glyph_105990 *g, float *uv, float *col)
 {
-    void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
-    func_0011E4A0(g->x, g->y, g->w, g->h + 10.0f, uv, uv + 2, col, 1.0f);
+    void draw_screen_quad(float, float, float, float, float *, float *, float *, float);
+    draw_screen_quad(g->x, g->y, g->w, g->h + 10.0f, uv, uv + 2, col, 1.0f);
 }
 
 void func_00105990(void)
@@ -23,7 +23,7 @@ void func_00105990(void)
     extern char D_00325098[];
     int func_0011BDD0(int, int);
     void render_apply_material(int *);
-    void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
+    void draw_screen_quad(float, float, float, float, float *, float *, float *, float);
     float tex_uv[4];
     float color[4];
     int render_state[21];
@@ -68,7 +68,7 @@ void func_00105990(void)
             break;
         }
         color[3] = g->alpha * (1.0f / 255.0f);
-        func_0011E4A0(((Glyph *)D_00325098)[i].x, ((Glyph *)D_00325098)[i].y, ((Glyph *)D_00325098)[i].w, ((Glyph *)D_00325098)[i].h + 10.0f, tex_uv, tex_uv + 2, color, 1.0f);
+        draw_screen_quad(((Glyph *)D_00325098)[i].x, ((Glyph *)D_00325098)[i].y, ((Glyph *)D_00325098)[i].w, ((Glyph *)D_00325098)[i].h + 10.0f, tex_uv, tex_uv + 2, color, 1.0f);
     }
     *(short *)(D_003250E8 + 0x2a) -= 1;
 }

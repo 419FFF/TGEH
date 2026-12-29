@@ -5,7 +5,7 @@
 
 struct S14 { int a, b, c; short d; };
 int render_apply_material(int *);
-int func_0011E4A0(int,int,int,int,int *,int *,int,int);
+int draw_screen_quad(int,int,int,int,int *,int *,int,int);
 int func_000688D0(void);
 extern unsigned char D_00313958;
 extern unsigned char D_00313960[256];
@@ -109,7 +109,7 @@ extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 static undefined4 D_0031392C;
 
-int func_0011E4A0(int,int,float,float,float *,float *,int,float);
+int draw_screen_quad(int,int,float,float,float *,float *,int,float);
 void func_000AF3C0(int x)
 {
     int a[21];
@@ -130,7 +130,7 @@ void func_000AF3C0(int x)
     r[1] = 0.0f;
     r[2] = 1.0f;
     r[3] = 1.0f;
-    func_0011E4A0(0, 0, 640.0f, 480.0f, r, r + 2, x, 1.0f);
+    draw_screen_quad(0, 0, 640.0f, 480.0f, r, r + 2, x, 1.0f);
     func_000688D0();
 }
 void func_000AF470(int ignored)

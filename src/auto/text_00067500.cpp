@@ -26,7 +26,7 @@ void text_scroll_draw(void) {
     void render_disable_lights();
     int func_0011BDD0(...);
     void render_apply_material(...);
-    void func_0011E4A0(float, float, float, float, void *, void *, void *, float);
+    void draw_screen_quad(float, float, float, float, void *, void *, void *, float);
     void func_000688D0();
     void func_00120E00(int);
     void func_00120EA0(int, int, int, int);
@@ -67,7 +67,7 @@ void text_scroll_draw(void) {
         quad_uv[0].y = 0.0f;
         quad_uv[1].x = 1.0f;
         quad_uv[1].y = 1.0f;
-        func_0011E4A0(0.0f, 0.0f, 640.0f, 480.0f, &quad_uv[0], &quad_uv[1], &fade_color, 1.0f);
+        draw_screen_quad(0.0f, 0.0f, 640.0f, 480.0f, &quad_uv[0], &quad_uv[1], &fade_color, 1.0f);
         --*(unsigned short *)(D_002F77AC + 0x2a);
         func_000688D0();
         if (D_002F77A8 != 6 && D_002F77A8 != 5) {
@@ -109,7 +109,7 @@ void text_scroll_draw(void) {
             draw_state[11] = 5;
             render_apply_material(draw_state);
             fade_color.w = 1.0f - D_002F7794;
-            func_0011E4A0(0.0f, 0.0f, 640.0f, 480.0f, &quad_uv[0], &quad_uv[1], &fade_color, 1.0f);
+            draw_screen_quad(0.0f, 0.0f, 640.0f, 480.0f, &quad_uv[0], &quad_uv[1], &fade_color, 1.0f);
         }
     }
 }

@@ -161,7 +161,7 @@ void func_000A7C00(void)
   int func_000688D0(...);
   int render_disable_lights(...);
   int render_apply_material(int *);
-  void func_0011E4A0(int, float, float, float, int, int, int *, float);
+  void draw_screen_quad(int, float, float, float, int, int, int *, float);
   extern float D_00312D80;
   extern int D_00312D84;
   extern float D_00312D88;
@@ -191,8 +191,8 @@ void func_000A7C00(void)
     local[21] = 0;
     local[23] = 2;
     render_apply_material(&local[4]);
-    func_0011E4A0(0, 0.0f, 640.0f, (D_00312D80 - D_001D5444), 0, 0, local, 1.0f);
-    func_0011E4A0(0, (D_001D5728 - D_00312D80), 640.0f, 480.0f, 0, 0, local, 1.0f);
+    draw_screen_quad(0, 0.0f, 640.0f, (D_00312D80 - D_001D5444), 0, 0, local, 1.0f);
+    draw_screen_quad(0, (D_001D5728 - D_00312D80), 640.0f, 480.0f, 0, 0, local, 1.0f);
     if (D_00312D84 == 3) {
       D_00312D80 -= (g_time - D_00312D88) * D_001D27D0;
       if (D_00312D80 <= float_0_0) {

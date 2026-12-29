@@ -41,7 +41,7 @@ void _func_000F7790(void)
     extern float D_001D56E8, D_001D31C8, D_001DCEC0;
     extern char D_001DCED0, D_001DCEC4;
     void render_apply_material(int *);
-    void func_0011E4A0(int, int, float, float, int, int, float *, float);
+    void draw_screen_quad(int, int, float, float, int, int, float *, float);
     void func_000688D0(void);
     void func_00120B60(unsigned int, int);
     void func_00120E00(unsigned int);
@@ -70,7 +70,7 @@ void _func_000F7790(void)
         color[1] = 1.0f;
         color[2] = 1.0f;
         color[3] = 0.0f;
-        func_0011E4A0(0, 0, 640.0f, 480.0f, 0, 0, color, 1.0f);
+        draw_screen_quad(0, 0, 640.0f, 480.0f, 0, 0, color, 1.0f);
         func_000688D0();
         func_00120B60(D_00324928, 0);
         func_000688D0();

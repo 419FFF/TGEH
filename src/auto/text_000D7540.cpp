@@ -3,7 +3,7 @@
 #include "ghidra.h"
 
 struct T_000D7540 { int f0, f4, f8, pc, p10, p14, f18, p1c, p20, p24, f28, f2c, f30, p34, p38, p3c, p40, f44, f48, f4c, p50; };
-void func_0011E4A0(float, float, float, float, void *, void *, int, float);
+void draw_screen_quad(float, float, float, float, void *, void *, int, float);
 struct E_001E5488 { unsigned char a, b; short x, y; unsigned char z, pad; };
 extern int D_001E54E8;
 extern int D_0031E508;
@@ -54,7 +54,7 @@ L1:
   t.f4c = 0;
   render_apply_material(&t);
   render_disable_lights();
-  func_0011E4A0(p[0], p[1], p[0] + *param_3, p[1] + param_3[1], A, B, 0, 1.0f);
+  draw_screen_quad(p[0], p[1], p[0] + *param_3, p[1] + param_3[1], A, B, 0, 1.0f);
 }
 
 extern "C" double __cdecl fabs(double);

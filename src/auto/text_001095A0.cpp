@@ -109,7 +109,7 @@ void _func_00109730(void)
   float b[2] = {0.0f, 0.0f};
   int func_0011BDD0(void *, int);
   void render_apply_material(int *);
-  void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
+  void draw_screen_quad(float, float, float, float, float *, float *, float *, float);
   float a[2] = {1.0f, 1.0f};
   float c[4] = {1.0f, 1.0f, 1.0f, 1.0f};
   int s[21];
@@ -125,7 +125,7 @@ void _func_00109730(void)
   s[17] = 0;
   s[19] = 2;
   render_apply_material(s);
-  func_0011E4A0(64.0f, -16.0f, 576.0f, 496.0f, b, a, c, 1.0f);
+  draw_screen_quad(64.0f, -16.0f, 576.0f, 496.0f, b, a, c, 1.0f);
   (*((short *) (D_003252C0 + 0x2a)))--;
 }
 
@@ -138,7 +138,7 @@ void _func_00109830(void)
   int func_000688D0(...);
   int render_disable_lights(...);
   int render_apply_material(...);
-  int func_0011E4A0(float, float, float, float, int, int, float *, float);
+  int draw_screen_quad(float, float, float, float, int, int, float *, float);
   int func_00109730(...);
   float color[4];
   int s[21];
@@ -169,8 +169,8 @@ void _func_00109830(void)
   s[19] = 2;
   render_apply_material(s);
   if (D_003252BC == 0) {
-    func_0011E4A0(0.0f, 0.0f, D_003252C4 * 320.0f, 480.0f, 0, 0, color, 1.0f);
-    func_0011E4A0(640.0f, 0.0f, 640.0f - D_003252C4 * 320.0f, 480.0f, 0, 0, color, 1.0f);
+    draw_screen_quad(0.0f, 0.0f, D_003252C4 * 320.0f, 480.0f, 0, 0, color, 1.0f);
+    draw_screen_quad(640.0f, 0.0f, 640.0f - D_003252C4 * 320.0f, 480.0f, 0, 0, color, 1.0f);
   }
   if (D_003252C4 == float_1_0)
     func_00109730();

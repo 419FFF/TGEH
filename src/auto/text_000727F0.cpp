@@ -236,7 +236,7 @@ bool func_000730B0(void)
   void func_0009A1E0(void);
   Pad *func_000B06B0(void);
   void render_apply_material(int *);
-  void func_0011E4A0(float, float, float, float, float *, float *, int, float);
+  void draw_screen_quad(float, float, float, float, float *, float *, int, float);
   Point pos(0.0f, 0.0f);
   Point scale(1.0f, 1.0f);
   int state[21];
@@ -255,7 +255,7 @@ bool func_000730B0(void)
   state[2] = D_002FA36C;
   state[18] = 6;
   render_apply_material(state);
-  func_0011E4A0(352.0f, 0.0f, 608.0f, 256.0f, &pos.x, &scale.x, 0, 0.5f);
+  draw_screen_quad(352.0f, 0.0f, 608.0f, 256.0f, &pos.x, &scale.x, 0, 0.5f);
   return false;
 }
 

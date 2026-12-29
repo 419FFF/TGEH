@@ -14,7 +14,7 @@ struct PadState_000708D0 { int pad0[4]; PadButton_000708D0 *buttons; };
 
 int render_apply_material(...);
 int func_001378E0(...);
-int func_0011E4A0(...);
+int draw_screen_quad(...);
 int func_000688D0(...);
 int func_00103440(...);
 int func_00103400(...);
@@ -132,7 +132,7 @@ void func_00070380(int x, int *p)
     r[1] = 0.0f;
     r[2] = 1.0f;
     r[3] = 1.0f;
-    func_0011E4A0(p[0], p[1], p[2], p[3], r, r + 2, x, 0x3f800000);
+    draw_screen_quad(p[0], p[1], p[2], p[3], r, r + 2, x, 0x3f800000);
     func_000688D0();
 }
 
@@ -171,7 +171,7 @@ void func_00070430(void)
   r[1] = 0;
   r[2] = 1.0f;
   r[3] = 1.0f;
-  func_0011E4A0(0, 0, 0x44200000, 0x43f00000, r, r + 2, &c, 0x3f800000);
+  draw_screen_quad(0, 0, 0x44200000, 0x43f00000, r, r + 2, &c, 0x3f800000);
   func_000688D0();
 }
 void func_00070560(int param_1)

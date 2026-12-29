@@ -6,7 +6,7 @@
 static __declspec(noinline) void func_000ED300(int texture, float x, float y, float w, float h)
 {
   void render_apply_material(int *);
-  void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
+  void draw_screen_quad(float, float, float, float, float *, float *, float *, float);
   void func_000688D0(void);
   float uv0[2], uv1[2], color[4];
   int state[21];
@@ -29,7 +29,7 @@ static __declspec(noinline) void func_000ED300(int texture, float x, float y, fl
   state[17] = 0;
   state[19] = 2;
   render_apply_material(state);
-  func_0011E4A0(x, y, x + w, y + h, uv0, uv1, color, 1.0f);
+  draw_screen_quad(x, y, x + w, y + h, uv0, uv1, color, 1.0f);
   func_000688D0();
 }
 
