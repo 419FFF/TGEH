@@ -229,7 +229,7 @@ void init_frenzy_enemy(int param_1)
   extern undefined D_001D519C, D_001D518C, D_001D29C7, D_001D2940;
   int func_00116A90(...);
   int func_0009C7A0(...);
-  int func_00045A60(...);
+  int set_actor_model_path(...);
   int func_000A1BB0(...);
   int func_00131990(...);
   int func_0009CD40(...);
@@ -247,7 +247,7 @@ void init_frenzy_enemy(int param_1)
   p[2] = func_0009C7A0(param_1, &D_001D383C, 1);
   p[7] = func_0009C7A0(param_1, &D_001D3830, 1);
   p[8] = func_0009C7A0(param_1, &D_001D51AC, 1);
-  func_00045A60(param_1);
+  set_actor_model_path(param_1);
   p[6] = func_000A1BB0(param_1, &D_001D519C);
   p[5] = func_000A1BB0(param_1, &D_001D518C);
   func_00131990(&D_001D29C7);

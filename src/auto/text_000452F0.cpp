@@ -286,7 +286,7 @@ extern unsigned int _D_001D2E34;
 extern unsigned int _D_001D2E38;
 extern "C" char *strcat(char *, const char *);
 #pragma intrinsic(strcat)
-void func_00045A60(void *p) {
+void set_actor_model_path(void *p) {
  int func_00131990(...);
  char s[128] = "models/";
  strcat(s, *(char **)((char*)p+0x70));

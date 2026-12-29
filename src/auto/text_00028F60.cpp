@@ -132,7 +132,7 @@ undefined4 func_000291F0(int param_1)
    buffer at obj+0x17c when the object is ready to move. */
 void func_00029200(int obj)
 {
- int func_00116A90(...),object_get_property(...),func_0009CD40(...),func_00045A60(...),func_000A1BB0(...),func_00131990(...);
+ int func_00116A90(...),object_get_property(...),func_0009CD40(...),set_actor_model_path(...),func_000A1BB0(...),func_00131990(...);
  void node_copy_front_matrix(...); float angle_from_xz(...);
  extern char D_001D3854,D_001D383C,D_001D2950,D_001D3830,D_001D2940,D_001D381C,D_001D3808,D_001D3800,D_001D29C7;
  int *trail = (int*)(obj + 0x17c);
@@ -153,7 +153,7 @@ void func_00029200(int obj)
  *(float*)(state + 0x1f) = angle_from_xz(state[0x10], state[0x12]);
  state[4] = object_get_property(obj, &D_001D381C, 0);
  state[5] = object_get_property(obj, &D_001D3808, 0);
- func_00045A60(obj);
+ set_actor_model_path(obj);
  state[7] = func_000A1BB0(obj, &D_001D3800);
  func_00131990(&D_001D29C7);
  state[0] = 0;

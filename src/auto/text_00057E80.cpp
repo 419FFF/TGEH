@@ -57,7 +57,7 @@ void _func_00058080(ActorBase *o)
   extern char D_001D2950, D_001D3830, D_001D5208, D_001D5200, D_001D51F8, D_001D51EC, D_001D29C7, D_001D2940, D_001D51DC, D_001D51D0;
   int func_00116A90(...);
   int object_get_property(...);
-  int func_00045A60(...);
+  int set_actor_model_path(...);
   int func_000A1BB0(...);
   int func_00131990(...);
   int func_0009CD40(...);
@@ -67,7 +67,7 @@ void _func_00058080(ActorBase *o)
   memset(p, 0, 0x30);
   p[1] = object_get_property(o, &D_001D2950, 1);
   p[6] = object_get_property(o, &D_001D3830, 1);
-  func_00045A60(o);
+  set_actor_model_path(o);
   p[5] = func_000A1BB0(o, &D_001D5208);
   p[4] = func_000A1BB0(o, &D_001D5200);
   p[2] = func_000A1BB0(o, &D_001D51F8);
@@ -210,7 +210,7 @@ void func_000584D0(int p) {
 void func_00058510(int p)
 {
     int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
-    int func_00045A60(...); int func_000A1BB0(...); int func_00131990(...);
+    int set_actor_model_path(...); int func_000A1BB0(...); int func_00131990(...);
     extern int D_00307D10;
     extern char D_001D5210, D_001D29C7;
     int *w = (int *)(p + 0x17c);
@@ -228,7 +228,7 @@ void func_00058510(int p)
     x[0x1b] = func_00048720(D_00307D10, n, x[0x1a], p);
     x[1] = 10;
     state_enter(p, x + 1);
-    func_00045A60(p);
+    set_actor_model_path(p);
     x[0x96] = func_000A1BB0(p, &D_001D5210);
     func_00131990(&D_001D29C7);
     x[0] = 0;

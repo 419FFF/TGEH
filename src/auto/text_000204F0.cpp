@@ -38,7 +38,7 @@ static __declspec(noinline) void func_000204F0(int p)
 void func_00020540(int p)
 {
     int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
-    int func_00045A60(...); int func_000A1BB0(...); int func_00131990(...);
+    int set_actor_model_path(...); int func_000A1BB0(...); int func_00131990(...);
     extern int D_00307D10;
     extern char D_001D2BEC, D_001D3230, D_001D29C7;
     int *w = (int *)(p + 0x17c);
@@ -58,7 +58,7 @@ void func_00020540(int p)
     x[1] = 10;
     state_enter(p, x + 1);
     x[0x96] = 0;
-    func_00045A60(p);
+    set_actor_model_path(p);
     x[0x9a] = func_000A1BB0(p, &D_001D2BEC);
     x[0x9b] = func_000A1BB0(p, &D_001D3230);
     func_00131990(&D_001D29C7);

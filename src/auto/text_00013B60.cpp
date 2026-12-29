@@ -154,7 +154,7 @@ int _func_00013E30(void *arg)
 void func_00013E50(int p)
 {
   int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
-  int func_00045A60(...); int func_000A1BB0(...); int func_00131990(...); int object_get_property(...);
+  int set_actor_model_path(...); int func_000A1BB0(...); int func_00131990(...); int object_get_property(...);
   extern int D_00307D10;
   extern char D_001D29D0, D_001D29C8, D_001D29C7, D_001D29B0, D_001D2998, D_001D2980;
   int *w = (int*)(p + 0x17c);
@@ -177,7 +177,7 @@ void func_00013E50(int p)
   x[1] = 5;
   state_enter(p, y);
   x[0x9c] = 0;
-  func_00045A60(p);
+  set_actor_model_path(p);
   x[0x99] = func_000A1BB0(p, &D_001D29D0);
   x[0x9a] = func_000A1BB0(p, &D_001D29C8);
   func_00131990(&D_001D29C7);

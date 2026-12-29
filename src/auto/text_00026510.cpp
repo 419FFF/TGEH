@@ -24,7 +24,7 @@ void _func_00026510(int param_1)
   int MatrixMultiplyInPlace(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
-  int func_00045A60(...);
+  int set_actor_model_path(...);
   int func_000A1BB0(...);
   int func_00131990(...);
   int *model = (int *)(param_1 + 0x2c);
@@ -63,7 +63,7 @@ void _func_00026510(int param_1)
   }
   iVar2 = object_get_property(param_1, D_001D2968, 0);
   piVar1[2] = iVar2;
-  func_00045A60(param_1);
+  set_actor_model_path(param_1);
   iVar2 = func_000A1BB0(param_1, D_001D35E4);
   piVar1[3] = iVar2;
   func_00131990(D_001D29C7);

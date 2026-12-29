@@ -562256,6 +562256,7 @@
   "func_00043710": "update_player_guarded",
   "func_00043AB0": "path_update_follow",
   "func_000452F0": "player_check_move_hits",
+  "func_00045A60": "set_actor_model_path",
   "func_000463C0": "path_update_target",
   "func_00046730": "path_find_to_target",
   "func_00047510": "angle_from_xz",

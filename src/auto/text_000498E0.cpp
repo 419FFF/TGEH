@@ -214,7 +214,7 @@ void func_00049F90(int *p)
   void func_000475E0(float *, int *, int *, float, int);
   void node_set_matrix(int, float *, int);
   void node_commit_matrix(int);
-  void func_00045A60(int *);
+  void set_actor_model_path(int *);
   int func_000A1BB0(int *, char *);
   void func_00131990(char *);
   __declspec(align(16)) float m[16];
@@ -276,7 +276,7 @@ void func_00049F90(int *p)
   cfg[8] = 0x3f800000;
   cfg[9] = 0x3f000000;
   state[0] = 0;
-  func_00045A60(p);
+  set_actor_model_path(p);
   state[0xf] = func_000A1BB0(p, D_001D4F14);
   state[0x10] = func_000A1BB0(p, D_001D4F0C);
   state[0x11] = func_000A1BB0(p, D_001D4F00);
