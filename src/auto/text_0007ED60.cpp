@@ -16,7 +16,7 @@ void func_0007ED60(void)
   extern float D_002F731C, camera_ground_dist, D_001E3F68, D_001E3F6C, D_001E3F70;
   void func_00095650(int, float);
   extern unsigned int D_002FB3D8;
-  extern V3_7ED60 D_002FB318[];
+  extern V3_7ED60 g_screen_tints[];
   V3_7ED60 color;
   float value;
 
@@ -33,9 +33,9 @@ void func_0007ED60(void)
   if (D_002FB3DC == 1) {
     if (value > 50.0f) {
       if (D_002FB3D8 < 0x10) {
-        D_002FB318[D_002FB3D8].x = D_001E3F68;
-        D_002FB318[D_002FB3D8].y = D_001E3F6C;
-        D_002FB318[D_002FB3D8].z = D_001E3F70;
+        g_screen_tints[D_002FB3D8].x = D_001E3F68;
+        g_screen_tints[D_002FB3D8].y = D_001E3F6C;
+        g_screen_tints[D_002FB3D8].z = D_001E3F70;
         D_002FB3D8++;
       }
     } else {
@@ -44,9 +44,9 @@ void func_0007ED60(void)
       color.y = (1.0f - D_001E3F6C) * t + D_001E3F6C;
       color.z = (1.0f - D_001E3F70) * t + D_001E3F70;
       if (D_002FB3D8 < 0x10) {
-        D_002FB318[D_002FB3D8].x = color.x;
-        D_002FB318[D_002FB3D8].y = color.y;
-        D_002FB318[D_002FB3D8].z = color.z;
+        g_screen_tints[D_002FB3D8].x = color.x;
+        g_screen_tints[D_002FB3D8].y = color.y;
+        g_screen_tints[D_002FB3D8].z = color.z;
         D_002FB3D8++;
       }
     }
@@ -59,7 +59,7 @@ void func_0007ED60(void)
 void draw_screen_tint(void)
 {
   extern float float_0_0, float_1_0;
-  extern V3_7ED60 D_002FB318[];
+  extern V3_7ED60 g_screen_tints[];
   extern unsigned int D_002FB3D8;
   struct RenderState {
     int f00, f04, f08, pad0c[3], f18, pad1c[3], f28, f2c, f30, pad34[4], f44, f48, f4c, pad50;
@@ -80,9 +80,9 @@ void draw_screen_tint(void)
     float uv1[2];
 
     for (i = 0; i < D_002FB3D8; i++) {
-      r += D_002FB318[i].x;
-      g += D_002FB318[i].y;
-      b += D_002FB318[i].z;
+      r += g_screen_tints[i].x;
+      g += g_screen_tints[i].y;
+      b += g_screen_tints[i].z;
     }
     r *= float_1_0 / D_002FB3D8;
     g *= float_1_0 / D_002FB3D8;
