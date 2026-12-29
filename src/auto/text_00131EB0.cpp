@@ -369,7 +369,7 @@ int mesh_buffers_create(int *arg)
 {
   extern char g_texture_lock;
   extern int g_mesh_buffer_count;
-  char func_0013E270(unsigned int *);
+  char mesh_format_is_static(unsigned int *);
   void func_0013D0F0(VertexStream *, unsigned int);
   void func_0013D7B0(MeshBuffers *, MeshData *);
   void func_00136440(void);
@@ -386,7 +386,7 @@ int mesh_buffers_create(int *arg)
   buffers->indexCount = mesh->indexCount;
   buffers->morphCount = (unsigned short)mesh->morphCount;
   buffers->streamCount = ((C_001321C0 *)buffers->flags)->func_001321C0();
-  buffers->type = func_0013E270(mesh->format);
+  buffers->type = mesh_format_is_static(mesh->format);
   buffers->streams = (VertexStream *)mem;
   mem += buffers->streamCount * sizeof(VertexStream);
   memset(buffers->streams, 0, buffers->streamCount * sizeof(VertexStream));

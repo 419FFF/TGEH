@@ -227,7 +227,7 @@ static __declspec(noinline) int func_0013E140(unsigned short key, S_0013E290 ver
   return node->handle;
 }
 
-unsigned char func_0013E270(unsigned int *a0) { return ((*a0 & 0x60000) == 0); }
+unsigned char mesh_format_is_static(unsigned int *a0) { return ((*a0 & 0x60000) == 0); }
 
 int func_0013E290(RenderKey *key)
 {
