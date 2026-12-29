@@ -169,7 +169,7 @@ static __declspec(noinline) void _func_001235F0(int *s)
     extern void __cdecl _func_001360A0(float *, int);
     extern void __cdecl _func_000688D0(int);
     extern void __cdecl _func_0011FD20(void);
-    extern void __cdecl _func_001383B0(void);
+    extern void __cdecl render_disable_lights(void);
     extern void __cdecl _func_00136480(int, int *);
     extern void __cdecl camera_set_viewport(float, float, float, float);
     extern void __cdecl _func_00133F30(int *);
@@ -204,7 +204,7 @@ static __declspec(noinline) void _func_001235F0(int *s)
     _func_001360A0(loc, s[3]);
     _func_000688D0(0);
     _func_0011FD20();
-    _func_001383B0();
+    render_disable_lights();
     _D_003292E4 = _D_00331510;
     _func_00136480(_D_00331510, &s[4]);
     camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);

@@ -43,7 +43,7 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 void func_00065420(void)
 {
-  void func_001383B0(void);
+  void render_disable_lights(void);
   void func_00133F30(int *);
   void func_000688D0(void);
   void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
@@ -55,7 +55,7 @@ void func_00065420(void)
     float b[2] = {0.0f, 0.0f};
     float a[2] = {1.0f, 1.0f};
     int s[21];
-    func_001383B0();
+    render_disable_lights();
     if (keyframe_state == 2) {
       s[17] = 1;
       s[0] = 0;

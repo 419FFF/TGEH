@@ -1109,7 +1109,7 @@ int func_0012F120(void *m);
 int func_0010FF70(int node, void *m);
 int func_000688D0(void);
 int func_00120B60(int a, int b);
-int func_001383B0(void);
+int render_disable_lights(void);
 void func_00120E70(float r, float g, float b, float a);
 char *get_localized_string(const char *id);
 void func_000EDAE0(float x0, float y0, float x1, float y1, float scale, const char *fmt, ...);
@@ -1190,7 +1190,7 @@ void func_000F0C60(void)
   func_000688D0();
   func_00120B60(D_003246F0, 0);
   func_000688D0();
-  func_001383B0();
+  render_disable_lights();
   switch (D_00324694) {
   case 2:
     func_00120E70(1.0f, 87 / 255.0f, 36 / 255.0f, 1.0f);

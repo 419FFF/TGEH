@@ -248,7 +248,7 @@ void func_00093E00(int param_1)
   static S_00306E68 *D_00306E68;
   static float D_00306E74;
   static int D_00306E78;
-  int func_001383B0(...);
+  int render_disable_lights(...);
   int func_0012F120(...);
   int func_001364D0(...);
   int func_00133F30(...);
@@ -270,7 +270,7 @@ void func_00093E00(int param_1)
   D_00306E68 = (S_00306E68 *)param_1;
   *(float *)&D_00306E68->pad3 = D_00306E74;
   D_00306E68->flag = D_00306E78;
-  func_001383B0();
+  render_disable_lights();
   func_0012F120(matrix);
   func_001364D0(matrix);
   memset(state, 0, sizeof(state));

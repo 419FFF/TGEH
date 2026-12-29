@@ -203,7 +203,7 @@ void exit_prompt_draw(void)
   extern int D_00313910, g_exitPromptKind, D_00313AB8;
   extern int g_vertex_x, g_vertex_y, g_vertex_z; // current immediate-mode vertex
   extern char D_001D871C, D_001D5400, D_001D870C, D_001D8700, D_001D86F4, D_001D86E8, D_001D86DC, D_001D86D0, D_001D86C4, D_001D86B8;
-  int func_000688D0(...); int func_001383B0(...); int func_0012F120(...); int func_001364D0(...);
+  int func_000688D0(...); int render_disable_lights(...); int func_0012F120(...); int func_001364D0(...);
   int func_00133F30(...); int func_001378E0(...); int flush_vertex(...); int draw_quad(...);
   int end_vertex_batch(...); int func_00120E00(...); int func_00120EA0(...); int func_00120ED0(...);
   int func_00120E20(...); int func_00120E70(...); int get_localized_string(...); int prompt_draw_text(...);
@@ -216,7 +216,7 @@ void exit_prompt_draw(void)
   func_000688D0();
   switch (D_00313910) {
   case 1:
-    func_001383B0();
+    render_disable_lights();
     func_0012F120(&identity);
     func_001364D0(&identity);
     renderState[0] = 0; renderState[1] = 0; renderState[2] = 0; renderState[6] = 0;

@@ -115,7 +115,7 @@ void func_00137400(void)
  extern int D_00332380, D_00332384, D_00332388, D_0033238C, D_00332458, D_00332490, D_00332488, D_00332508, D_003324A0, D_00332498, D_00332518;
  extern unsigned int D_00159EE8; extern int D_00159EF0, D_00159F28, D_00159F20, D_00159FA0, D_00159F38, D_00159F30, D_00159FB0;
  int func_0010BA93(void); void func_00136360(void); void *func_001373A0(void);
- void func_001360A0(...); void func_001383B0(void); int func_00157EC0(void); void func_0014AF70(void);
+ void func_001360A0(...); void render_disable_lights(void); int func_00157EC0(void); void func_0014AF70(void);
  void __stdcall func_0014BB30(int, int);
  unsigned int i; union { double d; float f[2]; } uv1; float uv0[2]; float rect[4]; int base;
  if (D_00332711) {
@@ -131,7 +131,7 @@ void func_00137400(void)
  base = (int)func_001373A0();
  while (1) {
   func_001360A0(rect, 0);
-  func_001383B0();
+  render_disable_lights();
   if (func_00157EC0() == 0) func_0014AF70();
   if (D_00332730 != 0 && !D_00332730()) {
    if (D_00332380 != base + 0x20) { func_0014BB30(0, base + 0x20); D_00332380 = base + 0x20; }

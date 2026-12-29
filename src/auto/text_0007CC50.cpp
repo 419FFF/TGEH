@@ -205,7 +205,7 @@ void _func_0007D1F0(void)
 {
   extern int g_player;
   extern float D_002FAC84, D_001E3F60, D_001E3F64, D_001E3F5C, D_001D2804, D_001D35F8;
-  int node_copy_front_matrix(...); int func_00133F30(...); int func_001364D0(...); int func_001383B0(...); int func_001378E0(...); int end_vertex_batch(...);
+  int node_copy_front_matrix(...); int func_00133F30(...); int func_001364D0(...); int render_disable_lights(...); int func_001378E0(...); int end_vertex_batch(...);
   struct __declspec(align(16)) Matrix { float m[4][4]; };
   struct __declspec(align(16)) Color { float r, g, b, a; };
   struct Light { unsigned int z[22]; };
@@ -235,7 +235,7 @@ void _func_0007D1F0(void)
     light.z[0] = 0; light.z[1] = 0; light.z[2] = 0; light.z[6] = 0; light.z[10] = 4; light.z[11] = 5; light.z[12] = 0; light.z[18] = 0; light.z[17] = 1; light.z[19] = 1;
     func_00133F30(&light);
     func_001364D0(&xform);
-    func_001383B0();
+    render_disable_lights();
     color.r = 1.0f; color.g = 1.0f; color.b = 1.0f; color.a = 1.0f;
     func_001378E0(3, 3);
     func_0007CFE0((int *)&color, 0, D_001E3F5C * 80.0f, 0.0f);

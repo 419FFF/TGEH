@@ -64,7 +64,7 @@ void path_build_route(PathHub *hub, char flag)
   extern int D_001E5598[7];
   extern int D_001E55B4[8];
   extern int D_001E55D4[11];
-  void func_001383B0(void);
+  void render_disable_lights(void);
   int func_0011BDD0(int, int);
   void func_00133F30(void *);
   void func_000E1910(void *, void *, float, float, int, float, float, void *);
@@ -75,7 +75,7 @@ void path_build_route(PathHub *hub, char flag)
   int type, steps, npts, i;
   int last_pt = 0;
 
-  func_001383B0();
+  render_disable_lights();
   memset(&state, 0, sizeof(state));
   state.v28 = 1;
   if (!flag) {

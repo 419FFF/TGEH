@@ -185,7 +185,7 @@ void __cdecl _func_000996B0(void)
   void node_get_front_matrix(void *, float **);
   unsigned char func_001313C0(float);
   float func_00131760(void);
-  void func_001383B0(void);
+  void render_disable_lights(void);
   void func_00138440(int);
   void func_001364D0(void *);
   void func_00133F30(void *);
@@ -313,7 +313,7 @@ void __cdecl _func_000996B0(void)
     if (p->colors[0][3] == 0.0f && p->colors[1][3] == 0.0f && p->colors[2][3] == 0.0f && p->colors[3][3] == 0.0f)
       return;
   }
-  func_001383B0();
+  render_disable_lights();
   func_00138440(0);
   func_001364D0(D_00307CB0->matrix);
   func_00133F30(&D_00307CB0->material);

@@ -16,7 +16,7 @@ void func_0009A1E0(void)
   extern float g_vertex_x, g_vertex_y, g_vertex_z;
   extern char D_001D727C;
   int func_000688D0(...);
-  int func_001383B0(...);
+  int render_disable_lights(...);
   int func_0012F120(...);
   int func_001364D0(...);
   int func_00133F30(...);
@@ -38,7 +38,7 @@ void func_0009A1E0(void)
   __declspec(align(16)) float view_matrix[16];
   if (D_00308153 != 0 && (D_00313B54 == 3 || D_00313B54 == 4 || D_00313B54 == 5 || D_00313B54 == 6 || D_00313B54 == 7 || D_00313B54 == 8)) {
     func_000688D0();
-    func_001383B0();
+    render_disable_lights();
     func_0012F120(view_matrix);
     func_001364D0(view_matrix);
     render_state[0] = 0; render_state[1] = 0; render_state[2] = 0; render_state[6] = 0;

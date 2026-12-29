@@ -44,7 +44,7 @@ void trail_update_and_draw(void)
   void mesh_get_bone_matrix(int, int, void *);
   void node_copy_front_matrix(int, void *);
   void MatrixMultiplyInPlace(void *, void *);
-  void func_001383B0(void);
+  void render_disable_lights(void);
   void func_0012F120(void *);
   void func_001364D0(void *);
   void func_000688D0(void);
@@ -124,7 +124,7 @@ void trail_update_and_draw(void)
         prev = cur;
     } while (prev->next != -1);
   }
-  func_001383B0();
+  render_disable_lights();
   func_0012F120(view_mtx);
   func_001364D0(view_mtx);
   func_000688D0();

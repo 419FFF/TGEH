@@ -136,7 +136,7 @@ void _func_00109830(void)
   extern int D_003252BC;
   extern float float_1_0;
   int func_000688D0(...);
-  int func_001383B0(...);
+  int render_disable_lights(...);
   int func_00133F30(...);
   int func_0011E4A0(float, float, float, float, int, int, float *, float);
   int func_00109730(...);
@@ -152,7 +152,7 @@ void _func_00109830(void)
   if (D_003252C4 > 1.0f)
     D_003252C4 = 1.0f;
   func_000688D0();
-  func_001383B0();
+  render_disable_lights();
   color[0] = 0.0f;
   color[1] = 0.0f;
   color[2] = 0.0f;

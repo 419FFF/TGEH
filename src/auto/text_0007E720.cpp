@@ -36,7 +36,7 @@ void func_0007E720(void)
   extern float g_vertex_x, g_vertex_y, g_vertex_z;
   int func_0011BDD0(int, int);
   int func_00133F30(int *);
-  int func_001383B0(void);
+  int render_disable_lights(void);
   int func_0012F120(float *);
   int func_001364D0(float *);
   int func_00136FF0(int);
@@ -81,7 +81,7 @@ void func_0007E720(void)
   cfg[17] = 0;
   cfg[19] = 0;
   func_00133F30(cfg);
-  func_001383B0();
+  render_disable_lights();
   func_0012F120(m);
   func_001364D0(m);
   func_00136FF0(100);

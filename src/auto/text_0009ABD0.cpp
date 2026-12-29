@@ -14,7 +14,7 @@ void _func_000630D0(void); void _func_000A0BA0(void); void __stdcall _func_0014F
 void _func_00088680(void); void _func_0009A030(void); void _func_000450F0(void); void _func_000A7C00(void); void __stdcall _func_0014B1D0(int, int);
 void _func_000D8370(void); void _func_000A6570(void); void _func_00109830(void); void _func_000B6D10(void); void _func_000C2C20(void);
 void text_scroll_draw(void); int _func_000679C0(void); void _func_000F0C60(void); void _func_00101250(void); void _func_000F5DE0(void); void _func_000F7790(void); void _func_0005B1E0(void);
-void _func_0009A1E0(void); void _func_001383B0(void); void _func_001357C0(int, int, int, int, int); void exit_prompt_draw(void);
+void _func_0009A1E0(void); void render_disable_lights(void); void _func_001357C0(int, int, int, int, int); void exit_prompt_draw(void);
 char _func_00061610(void); void _func_000AF3C0(float *); void _func_00065420(void); void _func_00120BA0(void); void _func_00067E00(void);
 void _func_0005C780(void); unsigned int _func_0013B380(int); void _func_0013B3F0(int, unsigned int); void _func_00100DA0(void);
 void _func_0011FE30(unsigned int); void _func_0011FE60(float); char *_func_000B06B0(void);
@@ -196,7 +196,7 @@ void func_0009ABD0(void)
         break;
     }
     _func_0009A1E0();
-    _func_001383B0();
+    render_disable_lights();
     _func_001357C0(0, 0, 0, 1, 0);
     if (D_003080AC == 5)
         exit_prompt_draw();

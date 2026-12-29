@@ -53,7 +53,7 @@ void _func_00084740(void);
 extern float _D_003115F0, _D_003115F4, _D_003115F8, _D_003115FC, _D_00311670;
 extern int _D_00311610;
 void _func_00084110(float,float,float,float,float,float,float);
-void _func_001383B0(void);
+void render_disable_lights(void);
 void _func_001364D0(void*);
 void _func_001378E0(int,int);
 void _func_00133F30(void*);
@@ -740,7 +740,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         opts[17] = 0;
         opts[19] = 2;
         _func_00133F30(opts);
-        _func_001383B0();
+        render_disable_lights();
         _func_001364D0(hud_clock.item.mtx);
         _func_001378E0(3,3);
         unsigned i;

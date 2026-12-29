@@ -23,7 +23,7 @@ void text_scroll_draw(void) {
     extern char *D_002F779C;
     extern char D_002F778C;
     void func_00066C20();
-    void func_001383B0();
+    void render_disable_lights();
     int func_0011BDD0(...);
     void func_00133F30(...);
     void func_0011E4A0(float, float, float, float, void *, void *, void *, float);
@@ -46,7 +46,7 @@ void text_scroll_draw(void) {
     float line_base;
 
     if (D_002F77AC) {
-        func_001383B0();
+        render_disable_lights();
         memset(draw_state, 0, sizeof(draw_state));
         draw_state[0] = 1;
         draw_state[1] = 1;

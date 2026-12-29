@@ -537,7 +537,7 @@ void _func_0006E3F0(void)
     }
 }
 
-extern "C" void func_001383B0(void);
+extern "C" void render_disable_lights(void);
 extern "C" void func_00133F30(int *);
 extern "C" void func_0011E4A0(int, int, float, float, float *, float *, float *, float);
 extern "C" void func_000688D0(void);
@@ -546,7 +546,7 @@ extern "C" float float_1_0;
 void func_0006E680(void)
 {
     extern float D_002FA010;
-    void func_001383B0(void);
+    void render_disable_lights(void);
     void func_00133F30(int *);
     void func_0011E4A0(int, int, float, float, float *, float *, float *, float);
     void func_000688D0(void);
@@ -558,7 +558,7 @@ void func_0006E680(void)
     pos[1] = 0.0f;
     scale[0] = 1.0f;
     scale[1] = 1.0f;
-    func_001383B0();
+    render_disable_lights();
     state[0] = 0;
     state[1] = 0;
     state[2] = 0;

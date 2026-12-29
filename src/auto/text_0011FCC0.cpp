@@ -11,13 +11,13 @@ struct Blk9 { int v[9]; };
 
 void func_0011FCC0(int *param_1, unsigned int param_2)
 {
-  int func_001383B0(...);
+  int render_disable_lights(...);
   void func_0011FED0(int, __m128 *);
   void func_00137EF0(int, __m128 *, int);
   unsigned int i;
   __m128 local[4];
 
-  func_001383B0();
+  render_disable_lights();
   for (i = 0; i < param_2; i++) {
     func_0011FED0(param_1[i], local);
     func_00137EF0(*(int *)(param_1[i] + 0xe0), local, 1);

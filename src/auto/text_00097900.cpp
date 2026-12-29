@@ -73,7 +73,7 @@ static float D_00307C98, D_00307C9C, D_00307CA4;
 extern float *D_00313B60, float_0_0, D_001D54E4;
 extern char D_001D723C[], D_001D7248[];
 
-void _func_001383B0();
+void render_disable_lights();
 void _func_0012F120(void *);
 void _func_001364D0(void *);
 int _func_0014B4A0();
@@ -144,7 +144,7 @@ static __forceinline void DrawShadows() {
   int determinant;
   int *lastMesh;
   if (!_D_00307C78) return;
-  _func_001383B0();
+  render_disable_lights();
   _func_0012F120(world.m);
   _func_001364D0(world.m);
   OPEN
@@ -526,7 +526,7 @@ void _func_00097900(void) {
   int *lastMesh;
 
   if (!_D_00307C78) return;
-  _func_001383B0();
+  render_disable_lights();
   _func_0012F120(world.m);
   _func_001364D0(world.m);
   {

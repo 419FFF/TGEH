@@ -194,7 +194,7 @@ void func_0009F9C0(void)
 {
   bool func_000B5650(int);
   void func_000688D0();
-  void func_001383B0();
+  void render_disable_lights();
   void func_00133F30(int *);
   void func_0011E4A0(float, float, float, float, int, int, float *, float);
   extern int D_003115C0;
@@ -206,7 +206,7 @@ void func_0009F9C0(void)
   if (func_000B5650(12))
     return;
   func_000688D0();
-  func_001383B0();
+  render_disable_lights();
   memset(state, 0, sizeof(state));
   state[0] = 0;
   state[1] = 0;
@@ -266,7 +266,7 @@ float func_0012EA60(Vec3 *);
 void func_00133F30(int *);
 void func_0012F120(void *);
 void func_001364D0(void *);
-void func_001383B0(void);
+void render_disable_lights(void);
 void func_001378E0(int, int);
 float func_00131760(void);
 int func_001313C0(float);
@@ -326,7 +326,7 @@ void func_0009FB60(void)
         func_00133F30(state);
         func_0012F120(mat);
         func_001364D0(mat);
-        func_001383B0();
+        render_disable_lights();
         tint.x = (61 / 255.0f) * (1.0f - D_003115CC) + D_003115CC * (173 / 255.0f);
         tint.y = (119 / 255.0f) * (1.0f - D_003115CC) + D_003115CC * (41 / 255.0f);
         tint.z = (185 / 255.0f) * (1.0f - D_003115CC) + D_003115CC * (54 / 255.0f);

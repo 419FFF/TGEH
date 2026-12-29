@@ -159,7 +159,7 @@ void func_000A7BE0(void)
 void func_000A7C00(void)
 {
   int func_000688D0(...);
-  int func_001383B0(...);
+  int render_disable_lights(...);
   int func_00133F30(int *);
   void func_0011E4A0(int, float, float, float, int, int, int *, float);
   extern float D_00312D80;
@@ -175,7 +175,7 @@ void func_000A7C00(void)
 
   if (D_00312D84 != 0) {
     func_000688D0();
-    func_001383B0();
+    render_disable_lights();
     local[0] = 0;
     local[1] = 0;
     local[2] = 0;

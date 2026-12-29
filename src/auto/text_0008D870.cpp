@@ -1000,7 +1000,7 @@ void func_0008F400(void)
   extern int D_00302DA4;
   extern float D_001D27FC;
   extern unsigned int D_00302A18[];
-  void func_001383B0(void);
+  void render_disable_lights(void);
   void func_00138440(int);
   void func_0012F120(float *);
   int func_00084080(int);
@@ -1027,7 +1027,7 @@ void func_0008F400(void)
 
   p = (Particle *)D_00302A18;
   if (D_00302DA8 != 0) {
-    func_001383B0();
+    render_disable_lights();
     func_00138440(1);
     func_0012F120(m);
     for (i = 0; i < D_00302DA8; i++, p++) {

@@ -64,7 +64,7 @@ void func_0007EEE0(void)
   struct RenderState {
     int f00, f04, f08, pad0c[3], f18, pad1c[3], f28, f2c, f30, pad34[4], f44, f48, f4c, pad50;
   };
-  void func_001383B0(void);
+  void render_disable_lights(void);
   void func_00133F30(RenderState *);
   void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
   unsigned int i;
@@ -87,7 +87,7 @@ void func_0007EEE0(void)
     r *= float_1_0 / D_002FB3D8;
     g *= float_1_0 / D_002FB3D8;
     b *= float_1_0 / D_002FB3D8;
-    func_001383B0();
+    render_disable_lights();
     state.f00 = 0;
     state.f04 = 0;
     state.f08 = 0;

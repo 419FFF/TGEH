@@ -7,7 +7,7 @@ struct Bitmap6EA30 { unsigned int *data; unsigned int size; };
 void func_0006E760(void)
 {
     extern float D_002FA008;
-    void func_001383B0(void);
+    void render_disable_lights(void);
     void func_00133F30(int *);
     void func_0011E4A0(int, int, float, float, float *, float *, float *, float);
     void func_000688D0(void);
@@ -20,7 +20,7 @@ void func_0006E760(void)
     pos[1] = 0.0f;
     scale[0] = 1.0f;
     scale[1] = 1.0f;
-    func_001383B0();
+    render_disable_lights();
     state[0] = 0;
     state[1] = 0;
     state[2] = 0;

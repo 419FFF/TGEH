@@ -5,7 +5,7 @@
   int determinant;
   int *lastMesh;
   if (!_D_00307C78) return;
-  _func_001383B0();
+  render_disable_lights();
   _func_0012F120(world.m);
   _func_001364D0(world.m);
   OPEN

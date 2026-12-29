@@ -28,7 +28,7 @@ void draw_animated_object_lines(void)
   int node_get_front_matrix(...);
   int matrix_multiply(...);
   int func_0012F7A0(...);
-  int func_001383B0(...);
+  int render_disable_lights(...);
   int func_00133F30(...);
   int func_00136AE0(...);
   __declspec(align(16)) int matrixOrRenderState[24];
@@ -68,7 +68,7 @@ void draw_animated_object_lines(void)
       }
     }
     if (lineCount != 0) {
-      func_001383B0();
+      render_disable_lights();
       matrixOrRenderState[0] = 0;
       matrixOrRenderState[1] = 0;
       matrixOrRenderState[2] = 0;

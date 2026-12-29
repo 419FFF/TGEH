@@ -25,7 +25,7 @@ void func_00116130(int, float);
 void func_000A2350(int, float);
 void node_set_matrix(int, void *, int);
 void func_00120B60(int, int);
-void func_001383B0(void);
+void render_disable_lights(void);
 void func_000737F0(char *, float, int, int);
 void func_00110330(int, int);
 void func_00120E00(int);
@@ -107,7 +107,7 @@ void func_00076760(void) {
     node_set_matrix(D_002FA55C, m, 0);
     func_00120B60(D_002FA55C, 0);
     D_002FA520 = menu_lerp(D_002FA538, D_002FA518, D_00329234);
-    func_001383B0();
+    render_disable_lights();
 
     for (i = 0; i < 8; i++) {
         if (D_002FA380[D_002FA544][i].name && *D_002FA380[D_002FA544][i].name == '-')

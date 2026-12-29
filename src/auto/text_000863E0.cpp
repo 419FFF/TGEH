@@ -13,7 +13,7 @@ static int _D_002FDDC4, _D_002FDDC8;
 extern int _D_00313B60;
 static float _D_002FDDD0, _D_002FDDD4;
 extern Vec3_000863E0 g_vertex_x;
-void _func_001383B0(void);
+void render_disable_lights(void);
 void _func_0012F120(float *);
 void _func_001364D0(float *);
 void node_get_front_matrix(int, char **);
@@ -54,7 +54,7 @@ void func_000863E0(Model_000863E0 *model)
     _D_002FDDBC = model;
     model->unkFC = _D_002FDDC4;
     model->unk104 = _D_002FDDC8;
-    _func_001383B0();
+    render_disable_lights();
     _func_0012F120(world.m);
     _func_001364D0(world.m);
     node_get_front_matrix(_D_00313B60, &node);

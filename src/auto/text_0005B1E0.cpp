@@ -17,7 +17,7 @@ void func_0005B1E0(void)
   extern int D_00313B54;
   extern int D_001E3AA0;
   extern int D_002EEBC8;
-  void func_001383B0(void);
+  void render_disable_lights(void);
   void func_0012F120(float *);
   void func_001364D0(float *);
   void func_00133F30(int *);
@@ -70,7 +70,7 @@ void func_0005B1E0(void)
     saved = D_002EEBC8;
     D_002EEBC8 = 0xf0f0f0f0;
   }
-  func_001383B0();
+  render_disable_lights();
   func_0012F120(m);
   func_001364D0(m);
   info[0] = 0;

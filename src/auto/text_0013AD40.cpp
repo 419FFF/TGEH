@@ -364,7 +364,7 @@ extern int _D_00332380, _D_00332458, _D_0033245C, _D_00332490, _D_00332494, _D_0
 extern int _D_00159EE8, _D_00159EF0, _D_00159EF4, _D_00159F28, _D_00159F2C, _D_00159F20, _D_00159FA0, _D_00159F38, _D_00159F3C, _D_00159F30, _D_00159FB0;
 void _func_001360A0(float*, int);
 void camera_set_viewport(unsigned, unsigned, unsigned, unsigned);
-void _func_001383B0(void);
+void render_disable_lights(void);
 int _func_00157EC0(void);
 void _func_0014AF70(void);
 void __stdcall _func_0014BB30(int, int);
@@ -385,7 +385,7 @@ static __declspec(noinline) char _func_0013B570(int texture, int surface, unsign
     uvMax[1] = (float)height;
     _func_001360A0(rect, 0);
     camera_set_viewport(0xbf800000, 0x3f800000, 0xbf800000, 0x3f800000);
-    _func_001383B0();
+    render_disable_lights();
     if (_func_00157EC0() == 0) _func_0014AF70();
     if (_D_00332380 != texture) { _func_0014BB30(0, texture); _D_00332380 = texture; }
     if (_D_00332458 != 3) { _D_00159EE8 |= 1; _D_00159EF0 = 3; _D_00332458 = 3; }

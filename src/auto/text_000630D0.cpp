@@ -9,7 +9,7 @@ void func_000630D0(void)
   extern float D_002EF4D0, D_002EF4D4;
   int func_0011FED0(...);
   int func_00133F30(...);
-  int func_001383B0(...);
+  int render_disable_lights(...);
   int func_0011E4A0(float, float, float, float, float *, float *, int, float);
   __declspec(align(16)) float m[16];
   struct { float x, y; } pos; float px, py;
@@ -36,7 +36,7 @@ void func_000630D0(void)
     cfg[17] = 0;
     cfg[19] = 0;
     func_00133F30(cfg);
-    func_001383B0();
+    render_disable_lights();
     x = pos.x + 32.0f;
     func_0011E4A0(x - 32.0f, pos.y, x + 32.0f, pos.y + 64.0f, uv, uv + 2, 0, 1.0f);
   }

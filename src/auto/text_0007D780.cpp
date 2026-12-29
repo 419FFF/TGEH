@@ -15,7 +15,7 @@ void func_0007D780(int obj, int param_2, char draw)
 {
   struct Spin { char unk0[0xe0]; float angle; float time; float size; };
   void func_0011FF70(int, int);
-  void func_001383B0(void);
+  void render_disable_lights(void);
   int func_0011BDD0(int, int);
   void func_00133F30(int *);
   void node_copy_front_matrix(int, float *);
@@ -52,7 +52,7 @@ void func_0007D780(int obj, int param_2, char draw)
   spin->angle += step;
   spin->time = g_time;
   if (spin->angle > D_001D2868) spin->angle -= D_001D2868;
-  func_001383B0();
+  render_disable_lights();
   memset(render_state, 0, sizeof(render_state));
   render_state[0] = 1;
   render_state[1] = 1;

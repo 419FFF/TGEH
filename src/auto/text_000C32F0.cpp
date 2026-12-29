@@ -18,7 +18,7 @@ void func_000C32F0(void) {
     float func_00131760(void);
     int func_0011BDD0(int, int);
     int func_00133F30(void *);
-    int func_001383B0(void);
+    int render_disable_lights(void);
     int func_0012F120(void *);
     int func_001364D0(void *);
     int func_001378E0(int, int);
@@ -60,7 +60,7 @@ void func_000C32F0(void) {
     batch_desc[2] = func_0011BDD0(D_0031609C, 0);
     batch_desc[6] = 0;
     func_00133F30(batch_desc);
-    func_001383B0();
+    render_disable_lights();
     func_0012F120(&view);
     func_001364D0(&view);
     func_001378E0(4, 7);

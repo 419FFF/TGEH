@@ -5,7 +5,7 @@ void func_000C2C20(void)
 {
     extern int D_00314EDC, D_00314EC0;
     extern float D_00314EF0, g_game_time, D_001D54D8, D_001D54D4, D_001D2800;
-    int func_001383B0(...);
+    int render_disable_lights(...);
     int func_00133F30(...);
     int func_0011E4A0(float, float, float, float, float *, float *, int, float);
     float B[2], A[2];
@@ -41,7 +41,7 @@ void func_000C2C20(void)
     cfg[19] = 2;
     cfg[10] = 4;
     cfg[11] = 5;
-    func_001383B0();
+    render_disable_lights();
     func_00133F30(cfg);
     a = (A[1] - B[1]) * D_001D54D8;
     b = (A[0] - B[0]) * D_001D54D4;

@@ -10,7 +10,7 @@ void draw_state_message(void)
   extern float D_00313EF8, D_00313EFC;
   extern char D_00313F0C, D_00313EE8;
   extern char D_001DA8BC, D_001DBB00, D_001DBAEC, D_001DBAE8, D_001D9B80, D_001DBAE0, D_001DBAD8, D_001D53CC, D_001D5400, D_001D5404;
-  int func_001383B0(...);
+  int render_disable_lights(...);
   int func_00120E00(...);
   int func_00120EA0(...);
   int func_00120ED0(...);
@@ -25,7 +25,7 @@ void draw_state_message(void)
   int get_localized_string(...);
   float alpha;
 
-  func_001383B0();
+  render_disable_lights();
   func_00120E00(D_00313AB8);
   func_00120EA0(1, 1, 0, 0);
   func_00120ED0(4, 5);
@@ -124,11 +124,11 @@ void draw_state_message(void)
 
 void func_000E1070(void) {
  extern int D_001E556C; extern int D_00313AB8; extern char D_001DBAE8;
- int func_001383B0(...); int func_00120E00(...); int func_00120EA0(...); int func_00120ED0(...);
+ int render_disable_lights(...); int func_00120E00(...); int func_00120EA0(...); int func_00120ED0(...);
  int func_00120E70(...); int func_00120F60(...); int func_00120F70(...); int func_00120F80(...);
  int func_00120E50(...); int func_00121990(...);
  if(D_001E556C==-1)return;
- func_001383B0(); func_00120E00(D_00313AB8);
+ render_disable_lights(); func_00120E00(D_00313AB8);
  func_00120EA0(1,1,0,0); func_00120ED0(4,5);
  func_00120E70(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
  func_00120F60(0x3fd9999a); func_00120F70(0x3fd9999a); func_00120F80(0x3fd9999a,0x3fd9999a);

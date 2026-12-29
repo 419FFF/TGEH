@@ -59,7 +59,7 @@ struct LightMatrix
 
 void func_00137EF0(Light *light, LightMatrix *matrix, bool on);
 
-void func_001383B0(void)
+void render_disable_lights(void)
 {
   extern unsigned char D_00332AA8;
   extern int D_00332A88[8];

@@ -397,7 +397,7 @@
         opts[17] = 0;
         opts[19] = 2;
         _func_00133F30(opts);
-        _func_001383B0();
+        render_disable_lights();
         _func_001364D0(&_D_00311610);
         _func_001378E0(3,3);
         for (unsigned i = 0; i < 60; ++i) {
