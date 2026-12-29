@@ -295,7 +295,7 @@ void func_0004A460(int param_1, int param_2, char param_3)
   struct Hit { char unused[0x4c]; float y; int pad; };
   struct List { char data[0x96c]; int count; };
   extern float frame_time;
-  int func_000F8F40(...);
+  int node_get_scene(...);
   int func_00069540(...);
   char func_00069E60(...);
   int func_000A1F80(...);
@@ -314,7 +314,7 @@ void func_0004A460(int param_1, int param_2, char param_3)
   *(volatile float *)&start.y = *(float *)(param_2 + 0x6c) + 100.0f;
   *(float *)&end.y = *(float *)(param_2 + 0x6c);
   *(float *)&end.z = *(float *)(param_2 + 0x70);
-  list.count = func_00069540(&start, 0x43480000, &list, func_000F8F40(**(int **)(*(int *)(param_1 + 0x2c) + 0x2c)));
+  list.count = func_00069540(&start, 0x43480000, &list, node_get_scene(**(int **)(*(int *)(param_1 + 0x2c) + 0x2c)));
   if (list.count && func_00069E60(&start, &end, &list, &hit, 0)) {
     *(float *)(param_2 + 0x6c) = hit.y;
     *(char *)(param_2 + 0xa8) = 1;

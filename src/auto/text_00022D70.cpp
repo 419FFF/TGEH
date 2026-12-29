@@ -9,7 +9,7 @@ int _func_00056C00(int,int*);
 extern int _D_001D2ACC,_D_001D3518,_D_001D3314,_D_001D2C3C,_D_001D2940;
 extern float frame_time,float_0_0,float_1_0;
 extern int _D_001D2950,_D_001D34FC,_D_001D34E0,_D_001D3448,_D_0000FFFF,_D_0030809C;
-int _func_00099EB0(...),_func_00022BD0(...),_func_000A1D10(...),node_unlink(...),_func_000F8F40(...),node_link(...),_func_000A1F50(...),anim_play(...),_func_00115100(...),mesh_get_bone_matrix(...),node_copy_front_matrix(...),MatrixMultiplyInPlace(...),_func_00130590(...),node_set_matrix(...),_func_00110330(...),node_commit_matrix(...),_func_000F8FA0(...),_func_00014DB0(...);
+int _func_00099EB0(...),_func_00022BD0(...),_func_000A1D10(...),node_unlink(...),node_get_scene(...),node_link(...),_func_000A1F50(...),anim_play(...),_func_00115100(...),mesh_get_bone_matrix(...),node_copy_front_matrix(...),MatrixMultiplyInPlace(...),_func_00130590(...),node_set_matrix(...),_func_00110330(...),node_commit_matrix(...),_func_000F8FA0(...),_func_00014DB0(...);
 float _func_000A1EE0(...);
 int _func_000120B0(...),_func_0004F290(...),_func_00014D90(...),enemy_sense_player(...),_func_0004F1D0(...),anim_is_playing(...),_func_000473B0(...),_func_0012F120(...),_func_00068DA0(...),_func_0013E469(...),_func_00103210(...),sound_play(...),_func_0012F5B0(...),vec3_add_to(...),_func_00069540(...),_func_0012F7A0(...),_func_00069E60(...),vec3_sub(...),vec3_rotate(...),vec3_sub_in_place(...);
 float _func_00011D40(...),_func_00022C10(...),_func_000A2310(...),_func_00012070(...),fabs_f(...);
@@ -110,7 +110,7 @@ void func_00022D70(int a, int *p)
             *(int *)(s + 0x48) = 0x3fa00000;
         }
         node_unlink(*(int *)(p[0xaf] + 0x2c), _D_0030809C);
-        s = _func_000F8F40(*(int *)(a + 0x2c));
+        s = node_get_scene(*(int *)(a + 0x2c));
         node_link(*(int *)(s + 0xe0), *(int *)(p[0xaf] + 0x2c), 8);
         p[0] = 8;
     case 8: {
@@ -202,7 +202,7 @@ void func_00022D70(int a, int *p)
         _func_0012F5B0(move, p + 0xa8, m1);
         vec3_add_to(m1 + 12, move);
         list.count = 0;
-        list.count = _func_00069540(m1 + 12, 0x43480000, &list, _func_000F8F40(**(int **)(*(int *)(a + 0x2c) + 0x2c)));
+        list.count = _func_00069540(m1 + 12, 0x43480000, &list, node_get_scene(**(int **)(*(int *)(a + 0x2c) + 0x2c)));
         from[0] = *(float *)(a + 0xe8);
         from[1] = *(float *)(a + 0xec);
         from[2] = *(float *)(a + 0xf0);
@@ -349,7 +349,7 @@ void func_00023720(int ent, int *ai)
         }
         _func_000A1D10(ai[0xad], 1, 0, &_D_0000FFFF, 0x41700000, 0x3e4ccccd);
         node_unlink(*(int *)(ai[0xaf] + 0x2c), _D_0030809C);
-        idx = _func_000F8F40(*(int *)(ent + 0x2c));
+        idx = node_get_scene(*(int *)(ent + 0x2c));
         node_link(*(int *)(idx + 0xe0), *(int *)(ai[0xaf] + 0x2c), 8);
         ai[39] = 108;
         break;

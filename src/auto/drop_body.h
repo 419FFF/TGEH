@@ -95,7 +95,7 @@
   extern char *g_player;
   extern void (*D_002EAF80)(int *);
   extern char D_001D5054[], D_001D34CC[];
-  int node_copy_front_matrix(...), func_0012F7A0(...), func_001031C0(...), func_00103990(...), func_000F8F40(...);
+  int node_copy_front_matrix(...), func_0012F7A0(...), func_001031C0(...), func_00103990(...), node_get_scene(...);
   int func_00069540(DropVec4 *, float, DropTris *, int);
   int MatrixStore(...), func_0012F120(...);
   int func_0012F610(...), vec3_sub(...), vec3_cross(...), vec3_sub_in_place(...), func_000473B0(...);
@@ -191,7 +191,7 @@
     RAYDECL
 #endif
     node_copy_front_matrix(*(int *)(p + 0x2c), &m);
-    tris.count = func_00069540(&m.row[3], 500.0f, &tris, func_000F8F40(**(int **)(*(int *)(p + 0x2c) + 0x2c)));
+    tris.count = func_00069540(&m.row[3], 500.0f, &tris, node_get_scene(**(int **)(*(int *)(p + 0x2c) + 0x2c)));
     COPY_VEC3(&v, p + 0xe8);
     func_0012F7A0(&v, &m);
     COPY_VEC3(&start, &v);
@@ -403,7 +403,7 @@
         *(int *)q = 3;
         *(float *)(q + 0x2b0) = 0.0f;
         node_copy_front_matrix(*(int *)(p + 0x2c), &m);
-        tris.count = func_00069540(&m.row[3], 500.0f, &tris, func_000F8F40(**(int **)(*(int *)(p + 0x2c) + 0x2c)));
+        tris.count = func_00069540(&m.row[3], 500.0f, &tris, node_get_scene(**(int **)(*(int *)(p + 0x2c) + 0x2c)));
 #ifdef RAYCODE
         RAYCODE
 #elif RAY == 0

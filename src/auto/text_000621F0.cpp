@@ -43,7 +43,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     void effect_start(char *, int, float *, int, int);
     short *func_0009CB40(int, char *);
     void func_00107BF0(void *, int);
-    int func_000F8F40(int);
+    int node_get_scene(int);
     void func_001100A0(int, int *);
     float func_0012E870(int, int);
     void func_00028AE0(char *);
@@ -126,7 +126,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                         obj += 0x150;
                         obj[0x24] = 1;
                         *(int *)(obj + 0x28) = 9;
-                        o = func_000F8F40(*(int *)(hit[0] + 0x2c));
+                        o = node_get_scene(*(int *)(hit[0] + 0x2c));
                         func_001100A0(*(int *)(hit[0] + 0x2c), &p28);
                         for (n = *(int **)(o + 0x2d0); n; n = (int *)*n) {
                             char *e = (char *)n[2];

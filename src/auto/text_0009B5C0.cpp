@@ -121,7 +121,7 @@ void func_0009B5C0(int param_1)
   int func_0006DF80(...);
   int func_000FA8D0(...);
   int func_00101110(...);
-  int func_000F8F40(...);
+  int node_get_scene(...);
   int stricmp_ci(...);
   int func_000F8870(...);
   int Camera_UpdateRooms(...);
@@ -319,7 +319,7 @@ void func_0009B5C0(int param_1)
   D_003080A0 = 5;
   D_003080A8 = 0xe;
   func_00101110(D_00313B54);
-  g_scene = func_000F8F40(((Node *)D_00307DF8)->node);
+  g_scene = node_get_scene(((Node *)D_00307DF8)->node);
   for (i = 0; i < ((Group *)g_scene)->count; i++) {
     if (D_00313B54 != 3 || stricmp_ci(((Group *)g_scene)->slots[i].item->sub->name, D_001D72DC))
       func_000F8870(((Group *)g_scene)->slots[i].item);

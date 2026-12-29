@@ -69,7 +69,7 @@ void _func_0007AF50(int s, int arg)
   extern unsigned int frame_rate;
   extern char D_002FA6D4;
   extern int D_002FA6C8, D_0030809C;
-  int func_000F8F40(...); int node_unlink(...); int node_link(...);
+  int node_get_scene(...); int node_unlink(...); int node_link(...);
   Obj *o = (Obj *)s;
   bool b = false;
   unsigned int i;
@@ -79,7 +79,7 @@ void _func_0007AF50(int s, int arg)
       o->items[i].unk_0x34 -= (1.0f / frame_rate) * 980.0f;
     }
     if (!b) {
-      int r = func_000F8F40(arg);
+      int r = node_get_scene(arg);
       node_unlink(*(int *)(r + 0xe0), D_002FA6C8);
       node_link(D_0030809C, D_002FA6C8, 8);
       D_002FA6D4 = 0;
@@ -211,7 +211,7 @@ void func_0007B3A0(void)
 void func_0007B3E0(int param_1)
 {
   int node_copy_front_matrix(...); int func_0012F120(...); int node_unlink(...);
-  int node_set_matrix(...); int node_commit_matrix(...); int func_000F8F40(...);
+  int node_set_matrix(...); int node_commit_matrix(...); int node_get_scene(...);
   int node_link(...); int func_0011E3A0(...); int func_0011DED0(...);
   extern int D_002FA6D8, D_002FA6DC, D_002FA6E0, D_002FA6C8, D_002FA6CC, D_002FA6D0;
   extern char D_002FA6D4;
@@ -230,7 +230,7 @@ void func_0007B3E0(int param_1)
   if (*(int **)(D_002FA6D8 + 0x2c) != 0) node_unlink(D_002FA6D8, **(int **)(D_002FA6D8 + 0x2c));
   node_set_matrix(D_002FA6D8, &B, 0);
   node_commit_matrix(D_002FA6D8);
-  iVar1 = func_000F8F40(*(int *)(param_1 + 0x2c));
+  iVar1 = node_get_scene(*(int *)(param_1 + 0x2c));
   node_link(*(int *)(iVar1 + 0xe0), D_002FA6D8, 8);
   D_002FA6E0 = param_1;
   func_0011E3A0(D_002FA6DC, 0);
@@ -238,7 +238,7 @@ void func_0007B3E0(int param_1)
   if (*(int **)(D_002FA6C8 + 0x2c) != 0) node_unlink(D_002FA6C8, **(int **)(D_002FA6C8 + 0x2c));
   node_set_matrix(D_002FA6C8, &B, 0);
   node_commit_matrix(D_002FA6C8);
-  iVar1 = func_000F8F40(*(int *)(param_1 + 0x2c));
+  iVar1 = node_get_scene(*(int *)(param_1 + 0x2c));
   node_link(*(int *)(iVar1 + 0xe0), D_002FA6C8, 8);
   D_002FA6D0 = param_1;
   func_0011E3A0(D_002FA6CC, 0);

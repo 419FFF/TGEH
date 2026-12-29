@@ -439,7 +439,7 @@ void func_00081A90(int obj, int key, int ent, float *pos)
 {
  extern int D_002FBB00;
  int strnicmp_ci(...);
- int func_000F8F40(...);
+ int node_get_scene(...);
  extern char D_001D67E4, D_001D67D8;
  PEMgr *m = (PEMgr *)D_002FBB00;
  unsigned i;
@@ -460,7 +460,7 @@ void func_00081A90(int obj, int key, int ent, float *pos)
    *(int *)&m->d[i] = 0x43020000;
   e = m->b[i];
   { PENode *r_ = (PENode *)m->b[i]; PENode **p = r_->parent; while (p && !(r_->flags & 8)) { r_ = *p; p = r_->parent; } m->e[i] = (int)r_; }
-  ((PEMgr *)D_002FBB00)->f[i] = func_000F8F40(e);
+  ((PEMgr *)D_002FBB00)->f[i] = node_get_scene(e);
  }
 }
 
@@ -482,7 +482,7 @@ void func_00081BD0(void)
 {
   extern int D_002FBB00;
   int func_000688D0(...);
-  int func_000F8F40(...);
+  int node_get_scene(...);
   int func_001100A0(...);
   extern float D_00329320;
   extern float D_00329324;
@@ -510,7 +510,7 @@ void func_00081BD0(void)
         } else {
           int node;
           mgr->e[index] = root;
-          node = func_000F8F40(mgr->b[index]);
+          node = node_get_scene(mgr->b[index]);
           mgr = (PEMgr *)D_002FBB00;
           mgr->f[index] = node;
           visible = *(char *)(node + 0x284);

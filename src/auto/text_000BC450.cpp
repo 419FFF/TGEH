@@ -116,7 +116,7 @@ void func_000BC4A0(void)
   int node_unlink(...);
   int node_link(...);
   int func_00012040(...);
-  int func_000F8F40(...);
+  int node_get_scene(...);
   int func_000F91D0(...);
   extern char D_001D93F8, D_001D2B50, D_0000FFFF;
   int func_000F86E0(...);
@@ -161,7 +161,7 @@ void func_000BC4A0(void)
   node_unlink(D_00313B60, **(int **)(D_00313B60 + 0x2c));
   node_link(handle, D_00313B60, 0);
   func_00012040(D_00307DF8, handle);
-  g_scene = func_000F8F40(*(int *)(D_00314B2C + 0x2c));
+  g_scene = node_get_scene(*(int *)(D_00314B2C + 0x2c));
   handle = func_000F91D0(&D_001D84D4);
   func_000F86E0(handle);
   func_0010F8A0();

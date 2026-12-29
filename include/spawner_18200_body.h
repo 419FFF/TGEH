@@ -18,7 +18,7 @@
   void MatrixMultiplyInPlace(float *, float *);
   void func_00130590(float *);
   void node_unlink(int, int);
-  int func_000F8F40(int);
+  int node_get_scene(int);
   void node_link(int, int, int);
   void node_set_matrix(int, float *, int);
   void node_commit_matrix(int);
@@ -120,9 +120,9 @@
           *(int *)(DATA + 0x54) = count;
           node_unlink(*(int *)(shot + 0x2c), D_0030809C);
 #if W(3)
-          node_link(*(int *)(func_000F8F40(MODEL) + 0xe0), *(int *)(shot + 0x2c), 8);
+          node_link(*(int *)(node_get_scene(MODEL) + 0xe0), *(int *)(shot + 0x2c), 8);
 #else
-          int object = func_000F8F40(MODEL);
+          int object = node_get_scene(MODEL);
           node_link(*(int *)(object + 0xe0), *(int *)(shot + 0x2c), 8);
 #endif
           node_copy_front_matrix(MODEL, unused);

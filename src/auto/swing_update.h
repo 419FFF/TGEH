@@ -3,7 +3,7 @@
     extern int D_00313B54, D_003251B8, D_00325200, D_00325150;
 #define PLAYER (*(SwingObject **)&g_player)
 #define HIT (*(SwingObject **)&D_003080FC)
-    int func_000F8F40(SwingNode *);
+    int node_get_scene(SwingNode *);
     void vec3_scale(SwingVec *, SwingVec *, float);
     void func_00048640(SwingPath **, float *, SwingVec *, SwingVec *, int, int);
     void vec3_add_to(SwingVec *, SwingVec *);
@@ -64,7 +64,7 @@
     float spin;
 
     if (self->root == 0)
-        self->root = func_000F8F40(object->node);
+        self->root = node_get_scene(object->node);
     dir.x = 0.0f;
     dir.y = 0.0f;
     dir.z = 0.0f;
@@ -358,7 +358,7 @@
             mtx.pos.x = axis.x;
             mtx.pos.y = axis.y;
             mtx.pos.z = axis.z;
-            hits.count = func_00069540(&axis, self->hitMask, &hits, func_000F8F40(object->node));
+            hits.count = func_00069540(&axis, self->hitMask, &hits, node_get_scene(object->node));
             for (int i = 0; i != hits.count; i++) {
                 if (hits.hits[i].node) {
                     bool touch;

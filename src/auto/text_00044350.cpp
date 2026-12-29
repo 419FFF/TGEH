@@ -481,7 +481,7 @@ void __cdecl func_00044C90(int p, float *v)
 {
   extern int D_00307DF8, D_00313B60, D_00313B54, D_002EEC00;
   extern char D_001D47D8, D_001D47C0, D_001D47A8;
-  int func_000F8F40(...);
+  int node_get_scene(...);
   int node_unlink(...);
   int node_link(...);
   int node_copy_front_matrix(...);
@@ -504,7 +504,7 @@ void __cdecl func_00044C90(int p, float *v)
   float pos[3];
   int x;
 
-  x = func_000F8F40(*(int *)(p + 0x2c));
+  x = node_get_scene(*(int *)(p + 0x2c));
   node_unlink(*(int *)(D_00307DF8 + 0x2c), **(int **)(*(int *)(D_00307DF8 + 0x2c) + 0x2c));
   node_link(*(int *)(x + 0xe0), *(int *)(D_00307DF8 + 0x2c), 8);
   node_unlink(D_00313B60, **(int **)(D_00313B60 + 0x2c));
@@ -574,7 +574,7 @@ void func_00044E50(void)
   func_00044C90(D_00324B08[row][nearest], offset);
 }
 
-void __cdecl func_00044F50(void *p) { extern int _D_002EEB04,_D_001D4D14; extern int __cdecl func_000F8F40(int); extern int __cdecl get_localized_string(int); volatile int *q=(volatile int*)p; q[0x110/4]=0; q[0x114/4]=func_000F8F40(q[0x2c/4]); if(!_D_002EEB04)_D_002EEB04=get_localized_string((int)&_D_001D4D14); }
+void __cdecl func_00044F50(void *p) { extern int _D_002EEB04,_D_001D4D14; extern int __cdecl node_get_scene(int); extern int __cdecl get_localized_string(int); volatile int *q=(volatile int*)p; q[0x110/4]=0; q[0x114/4]=node_get_scene(q[0x2c/4]); if(!_D_002EEB04)_D_002EEB04=get_localized_string((int)&_D_001D4D14); }
 
 void func_00044F90(void) {
     extern int D_002EEB70;

@@ -249,7 +249,7 @@ void mixer_update_voices()
     extern unsigned char D_00324D45, D_001E6231, D_001E6232, D_001E6233, D_001E6234;
     extern float D_00324D20, D_00324D10, D_00324D30, D_001D2B60;
     extern float float_0_0, float_1_0, D_001D29D8, D_001D314C;
-    int func_000F8F40(int);
+    int node_get_scene(int);
     int func_0011BDD0(...);
     void func_00128840(int, float);
     void func_00128A80(int, int, float);
@@ -273,7 +273,7 @@ void mixer_update_voices()
     for (Node* node = (Node*)D_00324F78; node; node = node->next) {
         Voice* voice = node->voice;
         if (!voice->bank)
-            voice->bank = func_000F8F40(voice->handle);
+            voice->bank = node_get_scene(voice->handle);
         if (voice->paused)
             continue;
         if (voice->pending) {

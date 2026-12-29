@@ -13,7 +13,7 @@ void _func_00026510(int param_1)
   int func_0009C6A0(...);
   extern char D_001D35EC[], D_001D3614[], D_001D3608[], D_001D2968[], D_001D35E4[], D_001D29C7[];
   int node_unlink(...);
-  int func_000F8F40(...);
+  int node_get_scene(...);
   int node_link(...);
   int func_0011DF00(...);
   int object_get_property(...);
@@ -41,7 +41,7 @@ void _func_00026510(int param_1)
   iVar2 = func_0009C6A0(param_1, D_001D35EC);
   *piVar1 = iVar2;
   node_unlink(*model, *(int *)(iVar2 + 0x2c));
-  iVar2 = func_000F8F40(*model);
+  iVar2 = node_get_scene(*model);
   node_link(*(int *)(iVar2 + 0xe0), *(int *)(*piVar1 + 0x2c), 8);
   iVar2 = *(int *)(*(int *)(*piVar1 + 0x2c) + 0x158);
   piVar1[1] = iVar2;

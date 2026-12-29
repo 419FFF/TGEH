@@ -206,7 +206,7 @@ void func_001039C0(void)
   extern int D_00324D34;
   extern int D_00324BD8;
   extern int D_00324BC8;
-  int func_000F8F40(int);
+  int node_get_scene(int);
   int func_00102EE0(int);
   int func_00102CB0(int);
   int func_00102C50(int);
@@ -273,7 +273,7 @@ void func_001039C0(void)
     target = *(int *)(obj + 0x7c);
     if (target != D_00308158) {
       if (target != D_00324BD8 && target != D_00324BC8)
-        *(int *)(obj + 0x84) = func_000F8F40(*(int *)(target + 0x2c));
+        *(int *)(obj + 0x84) = node_get_scene(*(int *)(target + 0x2c));
       else
         *(int *)(obj + 0x84) = D_00324D34;
     }

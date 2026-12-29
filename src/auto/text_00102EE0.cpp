@@ -141,19 +141,19 @@ _D_00324E98=0;_D_00324EA0=0;_D_00324D34=0;
 extern int D_00308158;
 extern unsigned char D_001E5EC9;
 extern int D_00324BCC;
-int _func_000F8F40(...);
+int node_get_scene(...);
 int _func_00128C50(int);
 int _func_0013F2E9(int, int);
 int find_object_by_name(char *);
-int _func_000F8F40(int);
-int _func_00103320(int p) { int x=*(int*)((char*)p+0x7c); if(x==D_00308158)return *(int*)((char*)p+0x84); return _func_000F8F40(*(int*)(x+0x2c)); }
+int node_get_scene(int);
+int _func_00103320(int p) { int x=*(int*)((char*)p+0x7c); if(x==D_00308158)return *(int*)((char*)p+0x84); return node_get_scene(*(int*)(x+0x2c)); }
 
 void _func_00103350(int p) {
     extern int _D_00308158;
     extern int _D_00324BD8;
     extern int _D_00324BC8;
     extern int _D_00324D34;
-    int _func_000F8F40(int);
+    int node_get_scene(int);
     int value = *(int *)(p + 0x7c);
 
     if (value == _D_00308158)
@@ -162,7 +162,7 @@ void _func_00103350(int p) {
         *(int *)(p + 0x84) = _D_00324D34;
         return;
     }
-    *(int *)(p + 0x84) = _func_000F8F40(*(int *)(value + 0x2c));
+    *(int *)(p + 0x84) = node_get_scene(*(int *)(value + 0x2c));
 }
 
 void func_001033A0(int a0) {

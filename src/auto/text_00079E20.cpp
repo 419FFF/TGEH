@@ -235,7 +235,7 @@ int *_func_0007A4D0(int param_1, int param_2)
     void node_unlink(...);
     void node_set_matrix(...);
     void node_commit_matrix(...);
-    int func_000F8F40(...);
+    int node_get_scene(...);
     void node_link(...);
     void func_0011E3A0(...);
     void func_0011DED0(...);
@@ -256,7 +256,7 @@ int *_func_0007A4D0(int param_1, int param_2)
             node_unlink(D_0030809C, *(int *)((char *)D_002FA688 + off));
             node_set_matrix(*p, local, 0);
             node_commit_matrix(*p);
-            iVar = func_000F8F40(*(int *)(param_1 + 0x2c));
+            iVar = node_get_scene(*(int *)(param_1 + 0x2c));
             node_link(*(int *)(iVar + 0xe0), *p, 8);
             func_0011E3A0(*(int *)((char *)D_002FA68C + off), param_1);
             func_0011DED0(*(int *)((char *)D_002FA68C + off));
@@ -270,7 +270,7 @@ int *_func_0007A4D0(int param_1, int param_2)
     return 0;
 }
 
-int _func_000F8F40(...);
+int node_get_scene(...);
 int node_unlink(...);
 int node_link(...);
 int _func_0011DEF0(...);
@@ -281,7 +281,7 @@ void _func_0007A5C0(int p1, int p2)
     unsigned int i;
     for (i = 0; i < 4; i++) {
         if (_D_002FA688[i].d == p2) {
-            int r = _func_000F8F40(p1);
+            int r = node_get_scene(p1);
             node_unlink(*(int *)(r + 0xe0), _D_002FA688[i].a);
             node_link(_D_0030809C, _D_002FA688[i].a, 8);
             _func_0011DEF0(_D_002FA688[i].b);

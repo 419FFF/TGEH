@@ -14,7 +14,7 @@ void func_00082820(int param_1, int param_2)
 {
   extern float float_0_0;
   extern int D_002FBB18, D_0030809C, D_002FBB14;
-  int func_000F8F40(...);
+  int node_get_scene(...);
   int node_unlink(...);
   int node_link(...);
   struct Target { char unk0[0x20]; float alive; char unk24[0x34]; };
@@ -26,7 +26,7 @@ void func_00082820(int param_1, int param_2)
         break;
     }
     if (i == *(unsigned int *)(param_1 + 0x15c)) {
-      int obj = func_000F8F40(param_2);
+      int obj = node_get_scene(param_2);
       node_unlink(*(int *)(obj + 0xe0), D_002FBB18);
       node_link(D_0030809C, D_002FBB18, 8);
       D_002FBB14 = 0;

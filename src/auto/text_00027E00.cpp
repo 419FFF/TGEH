@@ -60,7 +60,7 @@ void _func_00027E00(void* arg)
     void node_copy_front_matrix(void*, void*); void _func_0005C500(void*, int, void*, float); void vec3_scale_in_place(void*, float); float _func_00131760(void);
     float _func_0012EA60(void*); float _func_0012E8C0(void*, void*); void vec3_scale(void*, void*, float); void node_set_matrix(void*, void*, int);
     void _func_0005C520(void*, void*, void*, int, int, int); float _func_0012E7B0(void*, void*); void _func_0005C5E0(void*); void _func_0012F7A0(void*, void*);
-    float vec3_length(void*); void _func_0011C3E0(void*); char *_func_000F8F40(void*); void list_push_front(void*, void*, void*);
+    float vec3_length(void*); void _func_0011C3E0(void*); char *node_get_scene(void*); void list_push_front(void*, void*, void*);
     char *p = (char*)arg;
     char *obj;
     unsigned int i; int x; Vec4 pos, v1; float o[2]; char *b, *a, *b2;
@@ -294,7 +294,7 @@ done8:
         d = _func_0012E7B0(&v, &w);
         if (vec3_length(g_player + 0xf4) + *(float*)(*(char**)(p + 0x2c) + 0xd8) < d) {
             _func_0011C3E0(p);
-            list_push_front(_func_000F8F40(*(void**)(p + 0x2c)) + 0x2b8, p, p);
+            list_push_front(node_get_scene(*(void**)(p + 0x2c)) + 0x2b8, p, p);
             for (i = 0; i < *(unsigned int*)(*(char**)(p + 0x1c) + 0x14); i++)
                 *(short*)(*(char**)(p + 0x28) + i * 0x40) = 1;
             p[0x14] = 2;
@@ -370,7 +370,7 @@ void func_00028B40(int owner)
   float _func_00131760(void);
   void _func_0005C5E0(void *);
   void node_copy_front_matrix(void *, void *);
-  char *_func_000F8F40(void *);
+  char *node_get_scene(void *);
   void node_set_matrix(void *, void *, int);
   void _func_000F8FA0(void *);
   __declspec(align(16)) float xform[16];
@@ -408,7 +408,7 @@ void func_00028B40(int owner)
   ent->time = g_game_time + 10.0f;
   node_copy_front_matrix(*(char **)(owner + 0x2c), xform);
   xform[13] += 100.0f;
-  ent->f110 = _func_000F8F40(**(void ***)(*(char **)(owner + 0x2c) + 0x2c));
+  ent->f110 = node_get_scene(**(void ***)(*(char **)(owner + 0x2c) + 0x2c));
   node_set_matrix(ent->obj, xform, 0);
   _func_000F8FA0(ent);
 }

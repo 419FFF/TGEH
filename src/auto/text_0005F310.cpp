@@ -21,7 +21,7 @@ void func_0005F310(char param_1)
   extern float D_002EEEE0;
   extern float g_cameraMoveScale;
   extern undefined4 D_002EED18;
-  int func_000F8F40(...);
+  int node_get_scene(...);
   extern undefined4 D_00313B60;
   int node_copy_front_matrix(...);
   extern undefined4 D_002EED64;
@@ -94,7 +94,7 @@ void func_0005F310(char param_1)
   Work work;
   *(int *)&D_002EEEE0 = 0x40000000;
   *(int *)&g_cameraMoveScale = 0x3f800000;
-  D_002EED18 = func_000F8F40(**(undefined4 **)(D_00313B60 + 0x2c));
+  D_002EED18 = node_get_scene(**(undefined4 **)(D_00313B60 + 0x2c));
   node_copy_front_matrix(*(undefined4 *)(D_002EED64 + 0x2c),&work.follow);
   func_0005DB00();
   step = 0;
@@ -217,7 +217,7 @@ LAB_00002c2c:
         n = list[step];
         owner = *(int **)(n + 0x2c);
         if (((owner == (int *)0x0) || ((*(byte *)(*owner + 0x20) & 1) == 0)) &&
-           (n = func_000F8F40(n),
+           (n = node_get_scene(n),
            *(int *)(n + 0xe0) == **(int **)(D_00313B60 + 0x2c))) goto LAB_00002c2c;
         step = step + 1;
       }

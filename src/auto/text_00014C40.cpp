@@ -6,7 +6,7 @@
 
 float func_00014C40(int p, int q, int r)
 {
-  char func_00012120(...); int MatrixStore(...); int func_0012F7A0(...); int func_000F8F40(...);
+  char func_00012120(...); int MatrixStore(...); int func_0012F7A0(...); int node_get_scene(...);
   int func_00069540(...); int node_copy_front_matrix(...); char func_0011AFD0(...);
   extern float float_1_0; extern float float_0_0;
   V3 *ps = (V3*)(p + 0xf4); V3 *pd = (V3*)(p + 0xe8);
@@ -21,7 +21,7 @@ float func_00014C40(int p, int q, int r)
   *(V3*)b = *pd;
   func_0012F7A0(b, q);
   *(V3*)m[3] = *(V3*)b;
-  buf.n = func_00069540(q + 0x30, 0x42c80000, &buf, func_000F8F40(*(int*)(p + 0x2c)));
+  buf.n = func_00069540(q + 0x30, 0x42c80000, &buf, node_get_scene(*(int*)(p + 0x2c)));
   i = 0;
   if (buf.n != 0) {
     int *e = buf.list;

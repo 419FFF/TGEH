@@ -157,7 +157,7 @@ void Camera_UpdateRooms(char force_update, char keep_current)
   }
 }
 
-unsigned int func_000F8F40(int *p) {
+unsigned int node_get_scene(int *p) {
  extern unsigned int D_00324AF8;
  extern int *D_00324968[];
  unsigned int i;
@@ -183,7 +183,7 @@ char func_0009CE20(...);
 int strnicmp_ci(...);
 int func_00103320(...);
 int func_000291F0(...);
-int func_000F8F40(...);
+int node_get_scene(...);
 int func_0011C3E0(...);
 int list_push_front(...);
 int func_0009D780(...);
@@ -201,7 +201,7 @@ int owner;
 char kind=*(char*)(obj+0x13);
 if(kind==8) owner=func_00103320(obj);
 else if(kind==4 || kind==0x34) owner=func_000291F0(obj);
-else owner=func_000F8F40(*(int*)(obj+0x2c));
+else owner=node_get_scene(*(int*)(obj+0x2c));
 func_0011C3E0(obj);
 if(owner) {
  if(*(unsigned char*)(*(int*)(obj+0x2c)+0x20)&1) list_push_front(owner+0x2d0,obj,obj);

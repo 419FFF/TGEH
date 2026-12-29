@@ -288,7 +288,7 @@ void func_00085FA0(int param_1, int param_2, int param_3)
   int node_unlink(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
-  int func_000F8F40(...);
+  int node_get_scene(...);
   int node_link(...);
   int func_0011CFC0(...);
   int func_0011DED0(...);
@@ -312,7 +312,7 @@ void func_00085FA0(int param_1, int param_2, int param_3)
   }
   node_set_matrix(D_002FDDA0, local, 0);
   node_commit_matrix(D_002FDDA0);
-  iVar2 = func_000F8F40(*(int *)(param_1 + 0x2c));
+  iVar2 = node_get_scene(*(int *)(param_1 + 0x2c));
   node_link(*(int *)(iVar2 + 0xe0), D_002FDDA0, 8);
   D_002FDDA8 = param_1;
   D_002FDDAC = iVar2;

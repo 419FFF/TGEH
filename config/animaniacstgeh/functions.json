@@ -562329,6 +562329,7 @@
   "func_000ECF20": "Level_Load",
   "func_000EF5D0": "scene_init",
   "func_000F8B60": "Camera_UpdateRooms",
+  "func_000F8F40": "node_get_scene",
   "func_000F9440": "object_group_build",
   "func_000F9D00": "find_keyword",
   "func_00102870": "sound_emitter_update_position",

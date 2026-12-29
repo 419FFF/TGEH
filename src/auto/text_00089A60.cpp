@@ -10,7 +10,7 @@ void func_00089A60(void)
   extern char D_002FDF64;
   int func_00110760(...);
   int func_0011B990(...);
-  int func_000F8F40(...);
+  int node_get_scene(...);
   int node_unlink(...);
   int object_activate(...);
   int func_0013B380(...);
@@ -22,7 +22,7 @@ void func_00089A60(void)
   func_0011B990(D_002FDF50);
   func_0011B990(D_002FDF54);
   if (D_002FDF64) {
-    iVar1 = *(int *)(func_000F8F40(*(int *)(g_player + 0x2c)) + 0xe0);
+    iVar1 = *(int *)(node_get_scene(*(int *)(g_player + 0x2c)) + 0xe0);
     if (*(int *)(iVar1 + 0x2c)) {
       node_unlink(**(int **)(iVar1 + 0x2c), D_002FDF68);
     } else {

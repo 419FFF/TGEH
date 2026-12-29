@@ -336,7 +336,7 @@ void _func_000169D0(int obj)
   int node_copy_front_matrix(int, void *);
   int _func_00088A50(int, int, int);
   int _func_0012F7A0(void *, void *);
-  int _func_000F8F40(int);
+  int node_get_scene(int);
   int _func_0005C500(int *, int, void *, float);
   int *_func_0009C7A0(int, char *, int);
   int _func_0012F610(int *, void *);
@@ -358,7 +358,7 @@ void _func_000169D0(int obj)
   v[1] = *(int *)(obj + 0xec);
   v[2] = *(int *)(obj + 0xf0);
   _func_0012F7A0(v, m1);
-  _func_0005C500(&D_002EB038, _func_000F8F40(*(int *)(obj + 0x2c)), v, 200.0f);
+  _func_0005C500(&D_002EB038, node_get_scene(*(int *)(obj + 0x2c)), v, 200.0f);
   D_002EB038 = 0;
   D_002EB054 = 1;
   if (D_002EB06C) {

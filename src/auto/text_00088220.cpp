@@ -657,9 +657,9 @@ void func_00089220(void)
 
 void func_00089320(char a, char b) {
     extern int D_002FDF68, g_player, D_00313B00, D_001E46B4; extern char D_002FDF64; extern float D_002FDF5C, D_001D290C;
-    int func_000F8F40(...); int func_0010FB70(...); int node_unlink(...); int object_activate(...); int func_0013B380(...);
+    int node_get_scene(...); int func_0010FB70(...); int node_unlink(...); int object_activate(...); int func_0013B380(...);
     if (D_002FDF64 != a) {
-        int v = *(int *)(func_000F8F40(*(int *)(g_player + 0x2c)) + 0xe0);
+        int v = *(int *)(node_get_scene(*(int *)(g_player + 0x2c)) + 0xe0);
         int *p = *(int **)(v + 0x2c);
         if (a != 0) {
             if (p) func_0010FB70(*p, D_002FDF68, 3);

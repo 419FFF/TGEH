@@ -7,7 +7,7 @@ void func_000480E0(int param_1, float param_2)
   int node_copy_front_matrix(...);
   int func_0012F7A0(...);
   int func_0012E590(...);
-  int func_000F8F40(...);
+  int node_get_scene(...);
   int func_00069540(...);
   char func_00069E60(...);
   int func_0012F610(...);
@@ -33,7 +33,7 @@ void func_000480E0(int param_1, float param_2)
   func_0012F7A0(&pos, mtx);
   func_0012E590(&dir, &pos);
   tris.count = 0;
-  tris.count = func_00069540(&pos, 0x43fa0000, &tris, func_000F8F40(**(int **)(*(int *)(param_1 + 0x2c) + 0x2c)));
+  tris.count = func_00069540(&pos, 0x43fa0000, &tris, node_get_scene(**(int **)(*(int *)(param_1 + 0x2c) + 0x2c)));
   if (func_00069E60(&pos, &dir, &tris, &hit, 0)) {
     Vec p;
     Vec base;

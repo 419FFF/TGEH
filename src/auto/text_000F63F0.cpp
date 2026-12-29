@@ -96,7 +96,7 @@ void node_link(int, int, int);
 void vec3_rotate(float *, float *);
 void vec3_add_to(float *, float *);
 void node_commit_matrix(int);
-int func_000F8F40(int);
+int node_get_scene(int);
 void node_unlink(int, int);
 void func_000F8FA0(void *);
 int func_00103210(const char *);
@@ -336,7 +336,7 @@ void _func_000F63F0(void)
         break;
     case 6:
         mode = 1;
-        k = func_000F8F40(D_003248E8[sel]->node);
+        k = node_get_scene(D_003248E8[sel]->node);
         node_unlink(g_player->node, **(int **)(g_player->node + 0x2c));
         node_link(*(int *)(k + 0xe0), g_player->node, 8);
         node_unlink(D_00313B60, **(int **)(D_00313B60 + 0x2c));
@@ -361,7 +361,7 @@ void _func_000F63F0(void)
         D_0032492C -= 0.02f;
         if (D_0032492C < 0.0f) {
             D_0032492C = 0.0f;
-            if (func_000F8610(func_000F8F40(D_003248E8[sel]->node))) {
+            if (func_000F8610(node_get_scene(D_003248E8[sel]->node))) {
                 D_003248E0 = 8;
                 mode = 0;
                 if (D_00324964)

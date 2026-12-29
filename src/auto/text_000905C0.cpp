@@ -11,7 +11,7 @@ void func_000905C0(int emitter, int source)
 {
   extern float float_0_1, D_001D28C0, D_001D29D8, D_001D2C00, D_001D27EC, float_1_0;
   extern int D_003080F4, D_0030809C, D_00304154;
-  int func_000F8F40(...); int node_unlink(...); int node_link(...); int node_copy_front_matrix(...);
+  int node_get_scene(...); int node_unlink(...); int node_link(...); int node_copy_front_matrix(...);
   float func_00131760(void);
   __declspec(align(16)) float local[16];
   if (*(int *)(emitter + 0x4c) == 0) {
@@ -22,7 +22,7 @@ void func_000905C0(int emitter, int source)
         break;
     }
     if (i == n) {
-      int r = func_000F8F40(source);
+      int r = node_get_scene(source);
       node_unlink(*(int *)(r + 0xe0), D_0030414C);
       node_link(D_0030809C, D_0030414C, 8);
       return;
@@ -123,7 +123,7 @@ void func_00090A70(void)
   func_00110760(D_0030414C);
 }
 
-void func_00090A90(int param_1,int param_2) { extern int D_0030414C,D_00304150,D_00304154; int func_0012F120(...),node_unlink(...),node_set_matrix(...),node_commit_matrix(...),func_000F8F40(...),node_link(...),func_0011E3A0(...),func_0011DED0(...); __declspec(align(16)) char local[64]; func_0012F120(local); if (*(int **)(D_0030414C + 0x2c)) node_unlink(D_0030414C, **(int **)(D_0030414C + 0x2c)); node_set_matrix(D_0030414C,local,0);node_commit_matrix(D_0030414C); int r=func_000F8F40(*(int*)(param_1+0x2c));node_link(*(int*)(r+0xe0),D_0030414C,8);D_00304154=param_1;func_0011E3A0(D_00304150,param_2);func_0011DED0(D_00304150);}
+void func_00090A90(int param_1,int param_2) { extern int D_0030414C,D_00304150,D_00304154; int func_0012F120(...),node_unlink(...),node_set_matrix(...),node_commit_matrix(...),node_get_scene(...),node_link(...),func_0011E3A0(...),func_0011DED0(...); __declspec(align(16)) char local[64]; func_0012F120(local); if (*(int **)(D_0030414C + 0x2c)) node_unlink(D_0030414C, **(int **)(D_0030414C + 0x2c)); node_set_matrix(D_0030414C,local,0);node_commit_matrix(D_0030414C); int r=node_get_scene(*(int*)(param_1+0x2c));node_link(*(int*)(r+0xe0),D_0030414C,8);D_00304154=param_1;func_0011E3A0(D_00304150,param_2);func_0011DED0(D_00304150);}
 
 /* Creates a particle effect: allocates its mesh (15 vertices of random position,
    the colour table and the fade table), stores it in *out_effect, and applies the
@@ -178,7 +178,7 @@ void func_00090D00(int obj, int arg)
     extern int D_00304158[];
     extern unsigned char D_003041E4, D_003041E5, D_003041E6, D_003041E7, D_003041E8, D_003041E9, D_003041EA, D_003041EB;
     extern int D_003041E0, D_0030809C;
-    int func_000F8F40(...);
+    int node_get_scene(...);
     int node_unlink(...);
     int node_link(...);
     unsigned int i;
@@ -195,7 +195,7 @@ void func_00090D00(int obj, int arg)
                             break;
                     }
                     if (j == *(unsigned int *)(obj + 0x15c)) {
-                        int scene = func_000F8F40(arg);
+                        int scene = node_get_scene(arg);
                         node_unlink(*(int *)(scene + 0xe0), slot->object);
                         node_link(D_0030809C, slot->object, 8);
                     }
@@ -291,7 +291,7 @@ void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
   int mesh_get_bone_matrix(...);
   int node_copy_front_matrix(...);
   int matrix_multiply(...);
-  int node_unlink(...), node_set_matrix(...), node_commit_matrix(...), func_000F8F40(...), node_link(...), func_0011CFC0(...), func_0011DED0(...);
+  int node_unlink(...), node_set_matrix(...), node_commit_matrix(...), node_get_scene(...), node_link(...), func_0011CFC0(...), func_0011DED0(...);
   extern int D_003041DC;
   extern undefined D_00304158;
   struct __declspec(align(16)) Mat { float m[4][4]; };
@@ -341,7 +341,7 @@ void spawn_sleepy_zs(int param_1, undefined4 param_2, float param_3)
     node_unlink(*slot, *child);
   node_set_matrix(*slot, &world, 0);
   node_commit_matrix(*slot);
-  scene = func_000F8F40(*(int *)(param_1 + 0x2c));
+  scene = node_get_scene(*(int *)(param_1 + 0x2c));
   node_link(*(int *)(scene + 0xe0), *slot, 8);
   slot[2] = param_1;
   slot[3] = D_003041DC;

@@ -22,7 +22,7 @@ unsigned char func_000FB670(unsigned int a, int **p)
   extern float g_game_time;
   extern float D_001E3A48;
   int func_0009DAC0(...);
-  int *func_000F8F40(...);
+  int *node_get_scene(...);
   int node_copy_front_matrix(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
@@ -36,7 +36,7 @@ unsigned char func_000FB670(unsigned int a, int **p)
   {
     D_001E3A48 = g_game_time;
   }
-  int *r = func_000F8F40(func_0009DAC0(p[2]));
+  int *r = node_get_scene(func_0009DAC0(p[2]));
   node_copy_front_matrix(child, local);
   node_set_matrix(node, local, 0);
   node_commit_matrix(node);
@@ -353,7 +353,7 @@ unsigned char func_000FC560(void *unused, float **args)
     return 1;
 }
 
-bool func_000FC570(int p) { int func_000F8F40(int); int r = func_000F8F40(*(int *)(*(int *)(p + 0xc) + 0x2c)); *(unsigned char *)(r + 0x308) = 1; return 1; }
+bool func_000FC570(int p) { int node_get_scene(int); int r = node_get_scene(*(int *)(*(int *)(p + 0xc) + 0x2c)); *(unsigned char *)(r + 0x308) = 1; return 1; }
 
 unsigned char func_000FC590(int *p){extern unsigned int _D_00324840;int func_0009A0D0(...);_D_00324840=*(unsigned int*)((char*)p+0xc);func_0009A0D0(3);return 1;}
 

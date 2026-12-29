@@ -372,7 +372,7 @@ void _func_000129B0(void)
   int func_0012F5B0(void *, int, int);
   int vec3_add(void *, void *, int);
   int func_001060F0(void);
-  int func_000F8F40(int);
+  int node_get_scene(int);
   unsigned char func_000F8580(int);
   int func_00049D90(void);
   int func_000F8FA0(int);
@@ -403,7 +403,7 @@ void _func_000129B0(void)
   }
   _D_002EB02E = 0;
   unsigned char hitAny = 0;
-  int root = func_000F8F40(*(int *)(g_player + 0x2c));
+  int root = node_get_scene(*(int *)(g_player + 0x2c));
   for (unsigned int i = 0; i < *(unsigned int *)(g_scene + 0xe4); i++) {
     if (*(unsigned int *)(g_scene + i * 8 + 0xec) > 1) break;
     int actor = *(int *)(g_scene + i * 8 + 0xe8);
@@ -445,7 +445,7 @@ void _func_000129B0(void)
   func_00049D90();
   if (hitAny) {
     int player = g_player;
-    func_000F8F40(*(int *)(player + 0x2c));
+    node_get_scene(*(int *)(player + 0x2c));
     void (*onTouch)(int) = (void (*)(int))_D_001E3624[*(unsigned char *)(player + 0x15) * 3];
     if (onTouch) onTouch(player);
   }

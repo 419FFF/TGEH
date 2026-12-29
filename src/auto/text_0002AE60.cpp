@@ -137,7 +137,7 @@ static __forceinline void swing_die(SwingObject *object, Swing *self)
 
 #define PLAYER (*(SwingObject **)&g_player)
 #define HIT (*(SwingObject **)&D_003080FC)
-int func_000F8F40(SwingNode *);
+int node_get_scene(SwingNode *);
 void vec3_scale(SwingVec *, SwingVec *, float);
 void func_00048640(SwingPath **, float *, SwingVec *, SwingVec *, int, int);
 void vec3_add_to(SwingVec *, SwingVec *);
@@ -204,7 +204,7 @@ void func_0002AE60(SwingObject *object)
     float spin;
 
     if (self->root == 0)
-        self->root = func_000F8F40(object->node);
+        self->root = node_get_scene(object->node);
     dir.x = 0.0f;
     dir.y = 0.0f;
     dir.z = 0.0f;
@@ -504,7 +504,7 @@ void func_0002AE60(SwingObject *object)
             mtx.pos.x = axis.x;
             mtx.pos.y = axis.y;
             mtx.pos.z = axis.z;
-            hits.count = func_00069540(&axis, self->hitMask, &hits, func_000F8F40(object->node));
+            hits.count = func_00069540(&axis, self->hitMask, &hits, node_get_scene(object->node));
             int i = 0;
             if (hits.count != 0) do {
                 if (hits.hits[i].node) {

@@ -442,7 +442,7 @@ static __forceinline float approach(float cur, float target, float step)
    toward the target by at most lim per call; otherwise pos[1] takes it at once. */
 void object_snap_to_ground(int self, int body, float *pos, float dy, float *up, float lim, float turn)
 {
-    int vec3_add_to(...), _func_000F8F40(...);
+    int vec3_add_to(...), node_get_scene(...);
     bool _func_00069E60(...);
     int _func_00069540(float *, float, void *, int);
     struct {
@@ -465,7 +465,7 @@ void object_snap_to_ground(int self, int body, float *pos, float dy, float *up, 
     ray.ray_to[1] = -500.0f - dy;
     ray.ray_to[2] = 0.0f;
     vec3_add_to(ray.ray_to, ray.ray_from);
-    ray.found = _func_00069540(ray.ray_from, 500.0f, ray.query, _func_000F8F40(**(int **)(*(int *)(self + 0x2c) + 0x2c)));
+    ray.found = _func_00069540(ray.ray_from, 500.0f, ray.query, node_get_scene(**(int **)(*(int *)(self + 0x2c) + 0x2c)));
     if (ray.found) {
         if (_func_00069E60(ray.ray_from, ray.ray_to, ray.query, ray.hit_tri, 0)) {
             *(float *)(body + 0x34) = ray.hit_pos[0] + dy;

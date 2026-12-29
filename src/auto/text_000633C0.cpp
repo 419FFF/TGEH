@@ -347,7 +347,7 @@ void _func_00063C70(void)
   extern int D_002F731C;
   extern int *D_00307C08;
   int node_copy_front_matrix(...);
-  int func_000F8F40(...);
+  int node_get_scene(...);
   int func_0012E680(...);
   char func_0011B020(...);
   __declspec(align(16)) Matrix camera;
@@ -371,7 +371,7 @@ void _func_00063C70(void)
       for (i = 0; i < D_00307C04; i++) {
         int *parent = *(int **)(D_00307C08[i] + 0x2c);
         if (parent == 0 || (*(unsigned char *)(*parent + 0x20) & 1) == 0) {
-          if (func_000F8F40(D_00307C08[i]) == g_scene) {
+          if (node_get_scene(D_00307C08[i]) == g_scene) {
             node_copy_front_matrix(D_00307C08[i], &object);
             Vector start = camera.pos;
             Vector top = {camera.pos.x, camera.pos.y + 500.0f, camera.pos.z, camera.pos.w};

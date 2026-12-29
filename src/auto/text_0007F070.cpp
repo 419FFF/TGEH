@@ -62,7 +62,7 @@ void _func_0007F220(void)
     struct Effect { int entA, entB; Spark spark[16]; float time, step; int pad[2]; };
     extern char D_002FB3E8[];
     extern int D_0030809C;
-    int func_000F8F40(...), node_unlink(...), node_link(...);
+    int node_get_scene(...), node_unlink(...), node_link(...);
     Effect *fx = (Effect *)D_002FB3E8;
     int count = 2;
 
@@ -126,7 +126,7 @@ void _func_0007F220(void)
             if (t >= 2.0f) {
                 int ent = fx->entA;
                 fx->time = 0.0f;
-                int owner = func_000F8F40(ent);
+                int owner = node_get_scene(ent);
                 node_unlink(*(int *)(owner + 0xe0), ent);
                 node_link(D_0030809C, ent, 8);
                 ent = fx->entB;

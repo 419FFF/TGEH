@@ -8,7 +8,7 @@ extern E5C0 _D_002FA688[4];
 void *memset(void *, int, unsigned int);
 char *strcpy(char *, const char *);
 
-int _func_000F8F40(...);
+int node_get_scene(...);
 int node_unlink(...);
 int node_link(...);
 int _func_0011DEF0(...);
@@ -118,14 +118,14 @@ void func_0007AAA0(int *param_1, int param_2)
 extern float float_0_0;
 extern int D_002FA6D8;
 extern int D_0030809C;
-extern int _func_000F8F40(int);
+extern int node_get_scene(int);
 extern void node_unlink(int, int);
 extern void node_link(int, int, int);
 #pragma optimize("p", on)
 void _func_0007AC20(int param_1, int param_2, int param_3)
 {
   extern int D_002FA6D8, D_0030809C;
-  int func_000F8F40(...);
+  int node_get_scene(...);
   int node_unlink(...);
   int node_link(...);
   struct Target { char unk0[0x20]; float alive; char unk24[0x34]; };
@@ -137,7 +137,7 @@ void _func_0007AC20(int param_1, int param_2, int param_3)
         break;
     }
     if (i == *(unsigned int *)(param_1 + 0x15c)) {
-      int obj = func_000F8F40(param_2);
+      int obj = node_get_scene(param_2);
       node_unlink(*(int *)(obj + 0xe0), D_002FA6D8);
       node_link(D_0030809C, D_002FA6D8, 8);
     }
