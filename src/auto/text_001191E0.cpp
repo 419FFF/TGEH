@@ -1,6 +1,7 @@
 /* 19 functions from 0x001191E0 to 0x0011A18C, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include "mesh_parser.h"
 
 int str_to_int(int);
 float _func_0013E9E0(int);
@@ -183,43 +184,46 @@ void _func_00119A80(int a, int *b)
 
 void _func_00119B00(int a, int *b) { if (*(int *)(a+0xb0)) { unsigned int i=0; float *p=(float *)(a+0x8c); do { if (!b[i*2]) return; p[-1]=_func_0013E9E0(b[i*2]); p[0]=_func_0013E9E0(b[i*2+1]); ++i; p+=2; } while(i<4); } }
 
-void set_blend_factors(int self, int *args)
+// Parse the surface blend factors and mark only ONE/ZERO as opaque.
+void set_blend_factors(MeshParser *parser, const char **args)
 {
   int stricmp_ci(...);
   int str_to_int(...);
-  extern undefined str_blend_zero, str_blend_one, str_blend_src_colour, str_blend_inv_src_colour, str_blend_src_alpha, str_blend_inv_src_alpha, str_blend_dest_colour, str_blend_inv_dest_colour;
-  int mode;
-  uint i;
+  extern char str_blend_zero, str_blend_one, str_blend_src_colour, str_blend_inv_src_colour, str_blend_src_alpha, str_blend_inv_src_alpha, str_blend_dest_colour, str_blend_inv_dest_colour;
+  MeshBlendFactor factor;
+  uint index;
 
-  if (*(int *)(self + 0xb0) != 0) {
-    for (i = 0; i < 2; i++) {
-      if (stricmp_ci(args[i], &str_blend_zero) == 0) mode = 0;
-      else if (stricmp_ci(args[i], &str_blend_one) == 0) mode = 1;
-      else if (stricmp_ci(args[i], &str_blend_src_colour) == 0) mode = 2;
-      else if (stricmp_ci(args[i], &str_blend_inv_src_colour) == 0) mode = 3;
-      else if (stricmp_ci(args[i], &str_blend_src_alpha) == 0) mode = 4;
-      else if (stricmp_ci(args[i], &str_blend_inv_src_alpha) == 0) mode = 5;
-      else if (stricmp_ci(args[i], &str_blend_dest_colour) == 0) mode = 6;
-      else if (stricmp_ci(args[i], &str_blend_inv_dest_colour) == 0) mode = 7;
-      if (i == 0) {
-        if (mode != 1) {
-          *(int *)(*(int *)(self + 0xb0) + 0x44) = 0;
+  if (parser->surface != 0) {
+    for (index = 0; index < 2; index++) {
+      if (stricmp_ci(args[index], &str_blend_zero) == 0) factor = MESH_BLEND_ZERO;
+      else if (stricmp_ci(args[index], &str_blend_one) == 0) factor = MESH_BLEND_ONE;
+      else if (stricmp_ci(args[index], &str_blend_src_colour) == 0) factor = MESH_BLEND_SRC_COLOUR;
+      else if (stricmp_ci(args[index], &str_blend_inv_src_colour) == 0) factor = MESH_BLEND_INV_SRC_COLOUR;
+      else if (stricmp_ci(args[index], &str_blend_src_alpha) == 0) factor = MESH_BLEND_SRC_ALPHA;
+      else if (stricmp_ci(args[index], &str_blend_inv_src_alpha) == 0) factor = MESH_BLEND_INV_SRC_ALPHA;
+      else if (stricmp_ci(args[index], &str_blend_dest_colour) == 0) factor = MESH_BLEND_DEST_COLOUR;
+      else if (stricmp_ci(args[index], &str_blend_inv_dest_colour) == 0) factor = MESH_BLEND_INV_DEST_COLOUR;
+      if (index == 0) {
+        if (factor != MESH_BLEND_ONE) {
+          parser->surface->opaque = 0;
         } else {
-          *(int *)(*(int *)(self + 0xb0) + 0x44) = 1;
+          parser->surface->opaque = 1;
         }
-        *(int *)(*(int *)(self + 0xb0) + 0x28) = mode;
+        parser->surface->srcBlend = factor;
       } else {
-        *(int *)(*(int *)(self + 0xb0) + 0x2c) = mode;
-        if (*(int *)(*(int *)(self + 0xb0) + 0x28) == 1 && *(int *)(*(int *)(self + 0xb0) + 0x2c) != 0) *(int *)(*(int *)(self + 0xb0) + 0x44) = 0;
+        parser->surface->destBlend = factor;
+        if (parser->surface->srcBlend == MESH_BLEND_ONE && parser->surface->destBlend != MESH_BLEND_ZERO) {
+          parser->surface->opaque = 0;
+        }
       }
     }
     if (args[2] != 0) {
-      int value = str_to_int(args[2]);
-      if (value == 0) {
-        *(int *)(*(int *)(self + 0xb0) + 0x30) = value;
+      int flag = str_to_int(args[2]);
+      if (flag == 0) {
+        parser->surface->blendFlag = flag;
         return;
       }
-      *(int *)(*(int *)(self + 0xb0) + 0x30) = 1;
+      parser->surface->blendFlag = 1;
     }
   }
 }
