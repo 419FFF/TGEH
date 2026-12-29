@@ -17,7 +17,7 @@ void totem_knock_out_segment(void)
   int effect_start(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
-  extern int D_00314058;
+  extern int g_totemFrameCounter;
   struct __declspec(align(16)) Mtx { float m[12]; float x, y, z, w; };
   struct Slot { int unk0; int node; char pad8[0x134]; float y; char pad140[4]; int state; char pad148[0xc]; char active; char pad155[0xb]; };
   struct Row { volatile int current; char pad4[0x10]; volatile int saved; char pad18[0x24]; };
@@ -53,7 +53,7 @@ void totem_knock_out_segment(void)
   node_set_matrix(slot->node, &mtx, 0);
   node_commit_matrix(slot->node);
   slot->active = 0;
-  D_00314058 = 0;
+  g_totemFrameCounter = 0;
 }
 #pragma optimize("", on)
 

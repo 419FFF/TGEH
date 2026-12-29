@@ -9,7 +9,7 @@ extern float float_0_0, D_001D2868, D_001D286C, D_001D8F48;
 
 extern int D_00314240,D_003142E0;
 extern float D_0031405C;
-extern float D_001D29F4,D_00314058,float_1_0,D_001D2808;
+extern float D_001D29F4,g_totemFrameCounter,float_1_0,D_001D2808;
 extern int D_00314170;
 static __inline void Tick_B81B0(float *p, float d)
 {
@@ -108,8 +108,8 @@ void totem_update_steam(void)
             *(int *)(p + 4) = 2;
             func_000400C0(1);
             func_0001B520(*(int *)(p - 2), 0xff, 1);
-            D_00314058 = D_00314058 + float_1_0;
-            if (D_00314058 < D_001D2808)
+            g_totemFrameCounter = g_totemFrameCounter + float_1_0;
+            if (g_totemFrameCounter < D_001D2808)
               D_00314170 = 0x3f800000;
             sound_play(D_0031429C, 0);
             char *game = (char *)D_00314240;

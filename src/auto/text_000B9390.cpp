@@ -65,7 +65,7 @@ extern char D_003142E8;
 extern float D_00313F70[3], D_00313F80, D_00313F28, g_game_time;
 extern int D_003142E0, D_00314050, D_00313F24, D_0031429C, D_00313F20, D_00314174;
 extern int g_player;
-extern float D_00314054, D_00314170, D_00314058, D_00314298, D_002EEE40;
+extern float D_00314054, D_00314170, g_totemFrameCounter, D_00314298, D_002EEE40;
 
 extern int func_0009CBE0(...);
 extern int node_set_matrix(...);
@@ -418,7 +418,7 @@ void func_000B9690(void)
   D_003142E4 = 0;
   D_00314054 = -3.0f;
   D_00314170 = 0.0f;
-  D_00314058 = 0.0f;
+  g_totemFrameCounter = 0.0f;
   D_00314298 = 0.0f;
   func_0005CCC0(0xf);
   func_000B7190();
