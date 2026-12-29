@@ -20,7 +20,7 @@ extern void func_000B8570(void);
 extern void func_000B75C0(void);
 extern void func_000B7680(void);
 extern char func_000D5120(void);
-extern void func_000B88B0(void);
+extern void totem_knock_out_segment(void);
 extern void func_00107C40(int,int,int);
 extern void func_000B6BE0(void);
 extern char func_000400D0(void);
@@ -154,7 +154,7 @@ void lid_update(void)
       if (func_000B8A40()) {
         lid->state = 2;
         lid->speed = -0.034906585f;
-        func_000B88B0();
+        totem_knock_out_segment();
       }
     } else {
       D_00313F80 += frame_time;
@@ -438,7 +438,7 @@ void func_000B9E10(void) {
  func_000B75C0(); func_000B7680();
  int *q=(int*)D_00314240;
  if(func_000D5120() && !D_003142FC) D_003142FC=1;
- if(D_003142FC && *(int*)((char*)q + q[0x27b0/4]*0x160 + 0x154)==2) func_000B88B0();
+ if(D_003142FC && *(int*)((char*)q + q[0x27b0/4]*0x160 + 0x154)==2) totem_knock_out_segment();
  if(*(char*)p) { func_00107C40(D_00325144,D_00308158,D_00308158); func_000B6BE0(); }
  // two callbacks that do nothing: the linker gave both empty functions one address
  void func_000688D0(void), func_000688D0(int);
@@ -566,7 +566,7 @@ extern void func_000B8570(void);
 extern void func_000B75C0(void);
 extern void func_000B7680(void);
 extern char func_000D5120(void);
-extern void func_000B88B0(void);
+extern void totem_knock_out_segment(void);
 extern void func_00107C40(int,int,int);
 extern void func_000B6BE0(void);
 extern char func_000400D0(void);

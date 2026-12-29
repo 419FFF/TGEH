@@ -7,7 +7,7 @@
 unsigned char func_000B8850(void) { extern int D_00314240,D_00313F28; extern unsigned int func_0009A880(void); unsigned char indices[4]; signed char n=0; signed char i=0; D_00313F28=0xbf800000; for(;i<4;i++) if(*(unsigned char *)(D_00314240+0x16b4+i*0xa0)) indices[n++]=i; if(n>0) return indices[func_0009A880()%n]; return 0xff; }
 
 #pragma optimize("y", on)
-void func_000B88B0(void)
+void totem_knock_out_segment(void)
 {
   int node_copy_front_matrix(...);
   int find_object_by_name(...);
