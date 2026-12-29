@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include "string.h"
+#include "mesh_format.h"
 struct S_00132C60 { char pad0[0x18]; unsigned int flags; int pad1c, pad20; void *f24; unsigned short n; char pad2a[0x1a]; char *f44; int pad48; unsigned int cnt; char *f50; };
 extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void*);
@@ -365,7 +366,8 @@ __declspec(noinline) static MeshBuffers *mesh_buffers_alloc(MeshData *mesh)
   return (MeshBuffers *) func_00116A90(size, 1, 0);
 }
 
-int mesh_buffers_create(int *arg)
+// Pack streams and indices into one allocation, grouping skinned triangles on a private copy.
+int mesh_buffers_create(MeshData **source)
 {
   extern char g_texture_lock;
   extern int g_mesh_buffer_count;
@@ -373,13 +375,13 @@ int mesh_buffers_create(int *arg)
   void mesh_set_stream_strides(VertexStream *, unsigned int);
   void mesh_build_bone_groups(MeshBuffers *, MeshData *);
   void func_00136440(void);
-  MeshData *mesh = *(MeshData **)arg;
+  MeshData *mesh = *source;
   if (!mesh->indexCount || !mesh->vertexCount) return 0;
   RtlEnterCriticalSection(&g_texture_lock);
-  char *mem = (char *)mesh_buffers_alloc(mesh);
-  MeshBuffers *buffers = (MeshBuffers *)mem;
-  memset(mem, 0, sizeof(MeshBuffers));
-  mem += sizeof(MeshBuffers);
+  char *cursor = (char *)mesh_buffers_alloc(mesh);
+  MeshBuffers *buffers = (MeshBuffers *)cursor;
+  memset(cursor, 0, sizeof(MeshBuffers));
+  cursor += sizeof(MeshBuffers);
   buffers->flags = *mesh->format;
   buffers->format = mesh->format;
   buffers->vertexCount = (unsigned short)mesh->vertexCount;
@@ -387,24 +389,24 @@ int mesh_buffers_create(int *arg)
   buffers->morphCount = (unsigned short)mesh->morphCount;
   buffers->streamCount = ((C_001321C0 *)buffers->flags)->mesh_stream_count();
   buffers->type = mesh_format_is_static(mesh->format);
-  buffers->streams = (VertexStream *)mem;
-  mem += buffers->streamCount * sizeof(VertexStream);
+  buffers->streams = (VertexStream *)cursor;
+  cursor += buffers->streamCount * sizeof(VertexStream);
   memset(buffers->streams, 0, buffers->streamCount * sizeof(VertexStream));
   mesh_set_stream_strides(buffers->streams, buffers->flags);
-  if (buffers->flags & 0x40000) mem = build_morph_buffers(buffers, mesh, mem);
-  buffers->indices = mem;
-  if (buffers->flags & 0x20000) {
-    char *vertices = mem + buffers->indexCount * 2;
-    memcpy(mem, mesh->indices, buffers->indexCount * 2);
+  if (buffers->flags & MESH_FORMAT_MORPH) cursor = build_morph_buffers(buffers, mesh, cursor);
+  buffers->indices = cursor;
+  if (buffers->flags & MESH_FORMAT_SKINNED) {
+    char *vertices = cursor + buffers->indexCount * sizeof(unsigned short);
+    memcpy(cursor, mesh->indices, buffers->indexCount * sizeof(unsigned short));
     mesh = mesh_copy_skin_data(mesh);
     mesh_build_bone_groups(buffers, mesh);
     mesh_init_vertex_streams(buffers, vertices);
     mesh_fill_vertex_streams(buffers, mesh);
-    memcpy(buffers->indices, mesh->indices, mesh->indexCount * 2);
+    memcpy(buffers->indices, mesh->indices, mesh->indexCount * sizeof(unsigned short));
     mesh_free_skin_copy(mesh);
   } else {
-    char *vertices = mem + buffers->indexCount * 2;
-    memcpy(mem, mesh->indices, buffers->indexCount * 2);
+    char *vertices = cursor + buffers->indexCount * sizeof(unsigned short);
+    memcpy(cursor, mesh->indices, buffers->indexCount * sizeof(unsigned short));
     mesh_init_vertex_streams(buffers, vertices);
     mesh_fill_vertex_streams(buffers, mesh);
   }
