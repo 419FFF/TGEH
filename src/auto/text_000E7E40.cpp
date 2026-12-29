@@ -61,7 +61,7 @@ void func_000E7E40(Obj_E7E40 *o)
   int func_0012F730(...);
   int func_00102E80(...);
   int sound_play(...);
-  int func_00091F00(...);
+  int effect_set_x_rotation_minus_90(...);
   int effect_start(...);
   int func_00103210(...);
   int *object_get_property(...);
@@ -105,7 +105,7 @@ void func_000E7E40(Obj_E7E40 *o)
       draw_mat = o->mat;
       draw_mat.m[13] = draw_mat.m[13] - o->height;
       draw_mat.m[13] = draw_mat.m[13] - D_001D504C;
-      func_00091F00(&draw_mat);
+      effect_set_x_rotation_minus_90(&draw_mat);
       effect_start(&D_001D7074, D_003234E4, &draw_mat, 0, 0);
     }
     break;
@@ -132,7 +132,7 @@ void func_000E7E40(Obj_E7E40 *o)
       o->height = clamped;
       draw_mat = o->mat;
       draw_mat.m[13] = draw_mat.m[13] - clamped;
-      func_00091F00(&draw_mat);
+      effect_set_x_rotation_minus_90(&draw_mat);
       func_0001B520(o->ent, 0xff, 1);
       effect_start(&D_001D7074, D_003234E4, &draw_mat, 0, 0);
       o->state = 7;

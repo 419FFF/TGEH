@@ -382,7 +382,7 @@ void func_00091EA0(void)
     func_0011D0E0(D_001E3FE0[i * 11]);
 }
 
-void func_00091F00(int param_1)
+void effect_set_x_rotation_minus_90(int param_1)
 {
   int func_0012F0F0(...);
   int func_0012FC50(...);

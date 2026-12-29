@@ -244,7 +244,7 @@ void func_000BA7E0(int slot)
   int func_001031C0(...);
   extern char D_001D91C4, D_001D91B8, D_001D7040, D_001D7054;
   int func_00103990(...);
-  int func_00091F00(...);
+  int effect_set_x_rotation_minus_90(...);
   int effect_start(...);
   char was_near_a;
   char was_near_b;
@@ -295,16 +295,16 @@ void func_000BA7E0(int slot)
   if ((&D_0031453C)[slot] != 0 && was_near_a == 0) {
     func_00103990(func_001031C0(*(int *)(&D_00314414 + slot), &D_001D91C4), 0);
     (&D_0031453D)[slot] = 1;
-    func_00091F00(m1);
-    func_00091F00(m2);
+    effect_set_x_rotation_minus_90(m1);
+    effect_set_x_rotation_minus_90(m2);
     effect_start(&D_001D7040, *(int *)(&D_00314418 + slot), m1, 0, 0);
     effect_start(&D_001D7040, *(int *)(&D_00314418 + slot), m2, 0, 0);
   }
   if ((&D_0031453E)[slot] != 0 && was_near_b == 0) {
     func_00103990(func_001031C0(*(int *)(&D_00314414 + slot), &D_001D91B8), 0);
     (&D_00314540)[slot] = 1;
-    func_00091F00(m1);
-    func_00091F00(m2);
+    effect_set_x_rotation_minus_90(m1);
+    effect_set_x_rotation_minus_90(m2);
     effect_start(&D_001D7054, *(int *)(&D_00314418 + slot), m1, 0, 0);
     effect_start(&D_001D7054, *(int *)(&D_00314418 + slot), m2, 0, 0);
   }

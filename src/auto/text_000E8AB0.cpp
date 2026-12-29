@@ -26,7 +26,7 @@ void func_000E8AB0(void)
  typedef Mat_00323AB0 Mat;
  int func_000A1D10(int,int,int,void*,float,int); int node_set_matrix(...); int func_0009D280(...); int func_0001B3F0(...);
  float func_000A1EE0(int); int func_00103210(...); int sound_play(...); int node_copy_front_matrix(...);
- int func_00091F00(...); int effect_start(...); int func_00063F60(int,float,float); int sound_find(...);
+ int effect_set_x_rotation_minus_90(...); int effect_start(...); int func_00063F60(int,float,float); int sound_find(...);
  int func_001031A0(int,float); float func_00131760(void); int func_00110330(...); int *object_get_property(...);
  int anim_play(int,int,int,int,int,float); float func_000A2310(int); int func_00102E80(...); int func_000E7E00(int,int,float);
  int anim_is_playing(...); int func_0005CCC0(...); int func_00103F20(...); int func_000A05D0(...);
@@ -86,7 +86,7 @@ void func_000E8AB0(void)
   if (func_000A1EE0(D_003234EC) >= 22.0f) {
    sound_play(func_00103210(&D_001DC644), 0);
    node_copy_front_matrix(object_node(D_003234E4), a);
-   func_00091F00(a);
+   effect_set_x_rotation_minus_90(a);
    a[14] += a[10] * 100.0f - a[2] * 150.0f;
    effect_start(&D_001D70B4, D_003234E4, a, 0, 0);
    func_00063F60(0, 10.0f, 1.0f);

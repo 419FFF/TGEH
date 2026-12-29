@@ -380,7 +380,7 @@ void func_000D6E80()
     char func_000D5A30(), func_000D5120(), func_000D5C80(), func_000D5C00(char);
     int func_001031C0(int, char *);
     void func_00103990(int, int);
-    void func_000ECB20(int, float, float), node_copy_front_matrix(int, void *), func_00091F00(void *);
+    void func_000ECB20(int, float, float), node_copy_front_matrix(int, void *), effect_set_x_rotation_minus_90(void *);
     void func_0001B520(int, int, int), effect_start(char *, int, void *, int, int);
     void func_00090180(void *, float *, float, float, unsigned int, int);
 
@@ -458,7 +458,7 @@ void func_000D6E80()
                 __declspec(align(16)) float matrix[16];
                 struct __declspec(align(16)) Vector4 { float x, y, z, w; } rect;
                 node_copy_front_matrix(*(int *)(D_0031B864 + 0x2c), matrix);
-                func_00091F00(matrix);
+                effect_set_x_rotation_minus_90(matrix);
                 matrix[12] += 250.0f;
                 matrix[13] += 400.0f;
                 func_0001B520(D_0031BA60, 255, 1);

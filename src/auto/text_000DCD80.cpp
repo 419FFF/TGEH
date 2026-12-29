@@ -335,7 +335,7 @@ void func_000DD560(int *self)
     void func_000DCB30(void);
     char func_000DC740(int, void *, void *, int, void *);
     void func_0012ED20(void *, void *, float);
-    void func_00091F00(void *);
+    void effect_set_x_rotation_minus_90(void *);
     float func_0012E940(void *);
     void effect_start(void *, int, void *, int, int);
     float func_0012EA60(void *);
@@ -364,7 +364,7 @@ void func_000DD560(int *self)
         func_0012ED20(&hit, &obj->vel, -1.0f);
         node_copy_front_matrix(self[0x75], &matB);
         matB.m[3][1] -= D_001D9B68;
-        func_00091F00(&matB);
+        effect_set_x_rotation_minus_90(&matB);
         if (func_0012E940(&obj->vel) > D_001D31C8)
             effect_start(&D_001D70F8, D_0031E760, &matB, 0, 0);
         func_0012EA60(&v);
@@ -928,7 +928,7 @@ void func_000DE4F0(int *self)
   void vec3_add_to(void *, void *);
   char func_000DC740(int, void *, float *, int, float *);
   void func_000DCAE0(void);
-  void func_00091F00(void *);
+  void effect_set_x_rotation_minus_90(void *);
   float vec3_length(void *);
   void effect_start(char *, int, void *, int, int);
   float func_0012EA60(void *);
@@ -978,7 +978,7 @@ void func_000DE4F0(int *self)
     fx_mat[12] = contact_pos[0];
     fx_mat[13] = contact_pos[1];
     fx_mat[14] = contact_pos[2];
-    func_00091F00(fx_mat);
+    effect_set_x_rotation_minus_90(fx_mat);
     if (vec3_length(vel) > D_001D31C8)
       effect_start(&D_001D70F8, D_0031E760, fx_mat, 0, 0);
     func_0012EA60(contact);

@@ -203,7 +203,7 @@ void _func_000BDF50(int *p1, float *p2)
   extern char D_001D70C4;
   float func_00131760(void);
   int func_00090180(...);
-  int func_00091F00(...);
+  int effect_set_x_rotation_minus_90(...);
   int effect_start(...);
   float v[3];
   int m[16];
@@ -224,7 +224,7 @@ void _func_000BDF50(int *p1, float *p2)
       func_00090180(t, v, 0x43200000, 0x3ecccccd, 0xff7be2ee, 3);
       func_00090180(t, v, 0x42f00000, 0x3ecccccd, 0xff7be2ee, 3);
       func_00090180(t, v, 0x42a00000, 0x3ecccccd, 0xffffffff, 3);
-      func_00091F00(m);
+      effect_set_x_rotation_minus_90(m);
       m[12] = *(int *)&v[0]; m[13] = *(int *)&v[1]; m[14] = *(int *)&v[2];
       effect_start(&D_001D70C4, g_player, m, 0, 0);
       n = D_00314DB8;

@@ -13,7 +13,7 @@ void totem_knock_out_segment(void)
   int find_object_by_name(...);
   extern char str_base_of_totem_pole;
   extern char str_hammer_hit_totem;
-  int func_00091F00(...);
+  int effect_set_x_rotation_minus_90(...);
   int effect_start(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
@@ -46,7 +46,7 @@ void totem_knock_out_segment(void)
   node_copy_front_matrix(*(int *)(find_object_by_name(&str_base_of_totem_pole) + 0x2c), &start);
   start.y += 100.0f;
   start.x -= 100.0f;
-  func_00091F00(&start);
+  effect_set_x_rotation_minus_90(&start);
   effect_start(&str_hammer_hit_totem, menu->target, &start, 0, 0);
   node_copy_front_matrix(slot->node, &mtx);
   mtx.y -= 5000.0f;
