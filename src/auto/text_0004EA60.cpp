@@ -18,7 +18,7 @@ int angle_from_xz(...);
 extern int _D_00307D10;
 extern float _D_001D505C;
 extern float _D_001D290C;
-void func_0004EA60(void)
+void draw_animated_object_lines(void)
 {
   extern int D_002EEB80;
   extern int *D_002EEB84;

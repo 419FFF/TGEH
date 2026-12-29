@@ -7,7 +7,7 @@ void _func_000885C0(void); void _func_0008F780(void); void _func_00064180(void);
 void Scene_CollectVisibleObjects(void); void _func_00099EC0(void); void node_copy_front_matrix(int, void *); void _func_0012F120(float *);
 float _func_00131760(void); void _func_0012FE20(float *, float, float, float); void _func_0012F160(float *, void *, float *);
 void node_set_matrix(int, void *, int); void _func_00120B80(float *, int); void _func_000AA9D0(void); void stargate_draw_overlay(void);
-void _func_00120750(int, int); void _func_0004EA60(void); void _func_00088610(void); void _func_0008F7B0(void); void _func_001206B0(void);
+void _func_00120750(int, int); void draw_animated_object_lines(void); void _func_00088610(void); void _func_0008F7B0(void); void _func_001206B0(void);
 void _func_0003C360(void); void _func_000F46A0(void); void _func_00088630(void); void _func_000B6D90(void);
 void _func_00110330(int, int); void _func_0011FD20(void); int _func_0011F920(char *); void _func_000688D0(void); void _func_00095A30(int); void _func_0011F960(int);
 void _func_000630D0(void); void _func_000A0BA0(void); void __stdcall _func_0014F2F0(int); void __stdcall _func_0014BB30(int, int);
@@ -106,7 +106,7 @@ void func_0009ABD0(void)
     if (D_00313B54 == 6)
         stargate_draw_overlay();
     _func_00120750(D_00313B60, 0);
-    _func_0004EA60();
+    draw_animated_object_lines();
     _func_00088610();
     _func_0008F7B0();
     _func_001206B0();
