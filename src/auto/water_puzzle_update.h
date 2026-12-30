@@ -4,12 +4,12 @@
 #define LIGHT(f, m, o) \
   do { \
     f = (o); \
-    func_00110330(m, f); \
+    node_set_enabled(m, f); \
   } while (0)
 #endif
 #if K & 524288
 #undef LIGHT
-#define LIGHT(f, m, o) func_00110330(m, f = (o))
+#define LIGHT(f, m, o) node_set_enabled(m, f = (o))
 #endif
 #if K & 4096
 #undef FADE_DOOR
@@ -317,9 +317,9 @@
 #define LIGHT(f, m, o) \
   do { \
     f = (o); \
-    if (o) func_00110330(m, 1); else func_00110330(m, 0.0f); \
+    if (o) node_set_enabled(m, 1); else node_set_enabled(m, 0.0f); \
   } while (0)
-  void func_00110330(int, float);
+  void node_set_enabled(int, float);
 #endif
 #if K & 2097152
   void node_set_matrix(int, float *, float);

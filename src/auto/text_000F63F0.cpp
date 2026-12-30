@@ -106,7 +106,7 @@ void func_000F6360(void);
 void func_000F61E0(int);
 void func_00088940(int, int);
 void func_0009D620(void *);
-void func_00110330(int, bool);
+void node_set_enabled(int, bool);
 void func_0005F310(int);
 void func_0005CCC0(int);
 void func_0009A160(void);
@@ -409,9 +409,9 @@ void _func_000F63F0(void)
         func_0009D620(D_00324948);
         node_unlink(D_00324928, D_00324948->node);
         func_00088940(D_00324948->node, 1);
-        func_00110330(D_00324948->node, 1);
+        node_set_enabled(D_00324948->node, 1);
         if (D_00324940)
-            func_00110330(D_00324940, 1);
+            node_set_enabled(D_00324940, 1);
         func_0005F310(1);
         func_0005CCC0(1);
         func_0009A160();
@@ -421,9 +421,9 @@ void _func_000F63F0(void)
     }
     switch (mode) {
     case 0:
-        func_00110330(D_00324948->node, 0);
+        node_set_enabled(D_00324948->node, 0);
         for (i = 0; i < 3; i++) {
-            func_00110330(D_00324958[i], 0);
+            node_set_enabled(D_00324958[i], 0);
             MatrixScale(m2, 0.0f);
             node_set_matrix(D_00324958[i], m2, 0);
             if (D_003248E0 == 1)
@@ -431,10 +431,10 @@ void _func_000F63F0(void)
         }
         break;
     case 1:
-        func_00110330(D_00324948->node, 0);
+        node_set_enabled(D_00324948->node, 0);
         for (i = 0; i < 3; i++) {
             p = D_0032494C[i];
-            func_00110330(D_00324958[i], p && *p != 0.0f);
+            node_set_enabled(D_00324958[i], p && *p != 0.0f);
             func_0012F120(m2);
             func_0012FCF0(m2, 3.14159265f);
             MatrixScale(m2, D_0032492C);
@@ -448,10 +448,10 @@ void _func_000F63F0(void)
         }
         break;
     case 2:
-        func_00110330(D_00324958[0], 0);
-        func_00110330(D_0032495C, 0);
-        func_00110330(D_00324960, 0);
-        func_00110330(D_00324948->node, 1);
+        node_set_enabled(D_00324958[0], 0);
+        node_set_enabled(D_0032495C, 0);
+        node_set_enabled(D_00324960, 0);
+        node_set_enabled(D_00324948->node, 1);
         func_0012F120(m2);
         func_0012FD80(m2, (-D_003248E4) / 3.0f);
         MatrixScale(m2, D_0032492C);
@@ -470,9 +470,9 @@ void _func_000F63F0(void)
     func_00104770();
     if (D_003080AC != 4) {
         if (D_00324944)
-            func_00110330(D_00324948->node, 0);
+            node_set_enabled(D_00324948->node, 0);
         else
-            func_00110330(D_00324948->node, 1);
+            node_set_enabled(D_00324948->node, 1);
     }
 }
 #pragma optimize("y", off)

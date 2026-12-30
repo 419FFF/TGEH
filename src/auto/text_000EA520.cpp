@@ -18,7 +18,7 @@ void func_000EA520(char *p)
   extern float D_0032433C;
   extern unsigned int *D_00324200;
   extern int *D_0032424C;
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void object_deactivate(char *);
   void node_set_matrix(int, void *, int);
   void node_commit_matrix(int);
@@ -57,7 +57,7 @@ void func_000EA520(char *p)
 
   switch (g_witch_state) {
   case 1:
-    func_00110330(*(int *)(s + 0x2c), 1);
+    node_set_enabled(*(int *)(s + 0x2c), 1);
     object_deactivate(s);
     node_set_matrix(*(int *)(s + 0x2c), &D_003241A0, 0);
     node_commit_matrix(*(int *)(s + 0x2c));

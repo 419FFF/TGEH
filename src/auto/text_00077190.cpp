@@ -26,7 +26,7 @@ void node_set_matrix(int, void *, int);
 void func_00120B60(int, int);
 void render_disable_lights(void);
 void func_000737F0(char *, float, int, int);
-void func_00110330(int, int);
+void node_set_enabled(int, int);
 void func_00120E00(int);
 void func_00120EA0(int, int, int, int);
 void func_00120ED0(int, int);

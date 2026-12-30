@@ -130,7 +130,7 @@ void func_000E5960(undefined4 param_1, undefined4 param_2)
   int func_0013E469(...);
   extern undefined D_001DC158;
   int func_0009CBE0(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   extern undefined D_003234D4;
   int iVar1;
   undefined1 local_40 [64];
@@ -140,7 +140,7 @@ void func_000E5960(undefined4 param_1, undefined4 param_2)
   D_003234C8 = 0x44160000;
   func_0013E469(local_40,((undefined *)&D_001DC158),param_1);
   iVar1 = func_0009CBE0(local_40);
-  func_00110330(*(undefined4 *)(iVar1 + 0x2c),1);
+  node_set_enabled(*(undefined4 *)(iVar1 + 0x2c),1);
   D_003234D4 = 1;
   return;
 }

@@ -36,7 +36,7 @@ void func_000D9BF0(int);
 void func_000DA0A0(void);
 void func_0012F120(void *);
 int func_001313C0(float);
-void func_00110330(int, int);
+void node_set_enabled(int, int);
 void MatrixStore(float *, float *);
 void vec3_scale(float *, int, float);
 void func_0012F7A0(float *, float *);
@@ -290,15 +290,15 @@ void func_000DB0D0(Obj_DB0D0 *s)
         if (k < 2)
             k = 2;
         if (iv <= 200 && iv % k == 0) {
-            if (*(int *)(g + 0xc14)) func_00110330(*(int *)(g + 0xc14), 0);
-            if (*(int *)(g + 0xc1c)) func_00110330(*(int *)(g + 0xc1c), 0);
-            if (*(int *)(g + 0xc18)) func_00110330(*(int *)(g + 0xc18), 1);
-            if (*(int *)(g + 0xc20)) func_00110330(*(int *)(g + 0xc20), 1);
+            if (*(int *)(g + 0xc14)) node_set_enabled(*(int *)(g + 0xc14), 0);
+            if (*(int *)(g + 0xc1c)) node_set_enabled(*(int *)(g + 0xc1c), 0);
+            if (*(int *)(g + 0xc18)) node_set_enabled(*(int *)(g + 0xc18), 1);
+            if (*(int *)(g + 0xc20)) node_set_enabled(*(int *)(g + 0xc20), 1);
         } else {
-            if (*(int *)(g + 0xc14)) func_00110330(*(int *)(g + 0xc14), 1);
-            if (*(int *)(g + 0xc1c)) func_00110330(*(int *)(g + 0xc1c), 1);
-            if (*(int *)(g + 0xc18)) func_00110330(*(int *)(g + 0xc18), 0);
-            if (*(int *)(g + 0xc20)) func_00110330(*(int *)(g + 0xc20), 0);
+            if (*(int *)(g + 0xc14)) node_set_enabled(*(int *)(g + 0xc14), 1);
+            if (*(int *)(g + 0xc1c)) node_set_enabled(*(int *)(g + 0xc1c), 1);
+            if (*(int *)(g + 0xc18)) node_set_enabled(*(int *)(g + 0xc18), 0);
+            if (*(int *)(g + 0xc20)) node_set_enabled(*(int *)(g + 0xc20), 0);
         }
         if (s->ac > *(float *)(g + 0xbfc)) {
             func_000D9BF0(s->node);

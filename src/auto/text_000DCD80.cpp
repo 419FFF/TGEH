@@ -189,7 +189,7 @@ void func_000DD240(void)
   int func_000A29C0(...);
   int func_000A2840(...);
   extern undefined4 D_00312D8C;
-  int func_00110330(...);
+  int node_set_enabled(...);
   extern undefined D_0031E6C0;
   int func_00107C40(...);
   extern undefined4 D_003251B4;
@@ -227,7 +227,7 @@ void func_000DD240(void)
   func_000A29C0(0);
   func_000A2840();
   if (D_00312D8C != 0) {
-    func_00110330(D_00312D8C,1);
+    node_set_enabled(D_00312D8C,1);
   }
   if (D_0031E6C0 != '\0') {
     func_00107C40(D_003251B4,D_00308158,D_00308158);
@@ -237,7 +237,7 @@ void func_000DD240(void)
   func_00110760(D_0031FC40);
   D_0033116C = D_0031FC44;
   if (D_00312D8C != 0) {
-    func_00110330(D_00312D8C,1);
+    node_set_enabled(D_00312D8C,1);
   }
   func_00124AD0();
   uVar1 = find_object_by_name(((undefined *)&D_001D7908));
@@ -404,7 +404,7 @@ void func_000DD800(void)
     extern char *D_0031FB50;
     int func_00103210(char *);
     int func_001031A0(int, float);
-    int func_00110330(int, char);
+    int node_set_enabled(int, char);
     bool pos = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18) > D_001D27EC;
     float local = pos ? 1.0f : 0.0f;
     func_001031A0(func_00103210(&D_001DB640), local);
@@ -432,7 +432,7 @@ void func_000DD800(void)
             D_0031E9C0 = t;
         }
     }
-    func_00110330(D_0031E9D0, D_0031EA90);
+    node_set_enabled(D_0031E9D0, D_0031EA90);
 }
 
 #pragma optimize("a", off)
@@ -649,7 +649,7 @@ void _func_000DDB30(void) {
     int func_0006B5A0(int, char *);
     int func_00110300(int, char *, int);
     int func_000D5250(int, void *);
-    int func_00110330(int, int);
+    int node_set_enabled(int, int);
     int func_0013E469(char *, char *, ...);
     int func_0012E750(void *);
     int func_000D5130(int, void *);
@@ -720,7 +720,7 @@ void _func_000DDB30(void) {
     func_0006B5A0(D_0031E930, D_001D3CC4);
     D_0031E9D0 = func_00110300(D_0031E934, D_001DB794, 0x18);
     func_000D5250(D_0031E9D0, &D_0031E9E0);
-    func_00110330(D_0031E9D0, 0);
+    node_set_enabled(D_0031E9D0, 0);
     D_0031EA90 = 0;
     D_0031E7F0 = find_object_by_name(D_001DB770);
     func_0009C1F0(*(int *)(D_0031E7F0 + 0x2c), 0xfffffff);
@@ -786,7 +786,7 @@ void _func_000DDB30(void) {
     D_0031FC30 = 1;
     D_0031FCA4 = (func_00131760() + float_1_0) * D_001D2B64;
     if (D_00312D8C != 0)
-        func_00110330(D_00312D8C, 0);
+        node_set_enabled(D_00312D8C, 0);
     D_0031FC34 = func_0009CBE0(D_001DB680);
     {
     LightDesc s;
@@ -846,7 +846,7 @@ void _func_000DDB30(void) {
     D_0031FC44 = D_0033116C;
     D_0033116C = (int)&func_000DD4A0;
     if (D_00312D8C != 0)
-        func_00110330(D_00312D8C, 0);
+        node_set_enabled(D_00312D8C, 0);
     func_00110300(*(int *)(D_0031E7F0 + 0x2c), D_001DB764, 0x18);
     func_00110300(*(int *)(D_0031E760 + 0x2c), D_001DB758, 0x18);
     q = func_0009CC90(D_0031E6D0, D_001DB678);
@@ -1112,7 +1112,7 @@ void func_000DEA20(void)
   int func_000DCA80(...);
   int func_000DE4F0(...);
   int func_000DCE40(...);
-  void func_00110330(int, char);
+  void node_set_enabled(int, char);
   char *p = D_0031EA8C;
   char i;
   float *pf;
@@ -1144,7 +1144,7 @@ void func_000DEA20(void)
     } else {
       flag = 0;
     }
-    func_00110330(*(int *)(pf - 0x23), flag);
+    node_set_enabled(*(int *)(pf - 0x23), flag);
     i++;
     pf += 0xc4;
   } while (i < 5);

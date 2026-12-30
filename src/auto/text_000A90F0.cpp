@@ -76,7 +76,7 @@ void _func_000A92B0(void)
   int node_get_front_matrix(int, int *);
   int func_0011A600(int);
   int func_0009CBF0(int, const char *);
-  int func_00110330(int, int);
+  int node_set_enabled(int, int);
   int func_00103210(const char *);
   int func_00064190(void);
   extern char D_001D7CDC[], D_001D7CD4[], D_001D7CC0[], D_001D7CAC[], D_001D7CA0[], D_001D7C94[], D_001D7C88[], D_001D7C7C[], D_001D7C70[], D_001D7C64[], D_001D7C54[], D_001D7C44[], D_001D7C34[], D_001D7C2C[], D_001D7C24[], D_001D7C1C[], D_001D7C14[], D_001D7C0C[], D_001D7BFC[], D_001D7BF4[], D_001D7BEC[], D_001D7BE0[], D_001D7BD4[], D_001D7AB8[], D_001D697C[], D_001D7AAC[], D_001D7BC4[], D_001D7BBC[], D_001D7304[], D_001D7BAC[], D_001D7B9C[], D_001D7B8C[], D_001D7B74[];
@@ -137,7 +137,7 @@ void _func_000A92B0(void)
   func_0011A600(obj_data);
   D_00312E18 = find_object_by_name(D_001D7BAC);
   D_00313048 = func_0009CBF0(D_00308158, D_001D7B9C) + 4;
-  func_00110330(*(int *)(D_00312E18 + 0x2c), 0);
+  node_set_enabled(*(int *)(D_00312E18 + 0x2c), 0);
   D_00312DE0 = func_00103210(D_001D7B8C);
   D_00312DE4 = func_00103210(D_001D7B74);
   func_00064190();
@@ -156,7 +156,7 @@ void func_000A9660(void)
   void object_activate(...);
   void remove_area_link_by_name(...);
   void add_manual_area_link(...);
-  void func_00110330(...);
+  void node_set_enabled(...);
   void node_get_front_matrix(...);
   int func_0009CC90(...);
   void node_copy_front_matrix(...);
@@ -236,7 +236,7 @@ void func_000A9660(void)
   add_manual_area_link(find_area_by_name(D_001D7EA0), find_area_by_name(D_001D7E7C));
   add_manual_area_link(find_area_by_name(D_001D7E50), find_area_by_name(D_001D7E5C));
   char *snd = find_object_by_name(D_001D7E44);
-  func_00110330(*(int *)(snd + 0x2c), 0);
+  node_set_enabled(*(int *)(snd + 0x2c), 0);
   D_003130A4 = func_00110300(*(int *)(find_object_by_name(D_001D7E2C) + 0x2c), D_001D7E38, 0x18);
   D_00313164 = func_00110300(*(int *)(find_object_by_name(D_001D7E14) + 0x2c), D_001D7E20, 0x18);
   node_get_front_matrix(D_003130A4, &m);
@@ -291,7 +291,7 @@ void func_000A9660(void)
   node_get_front_matrix(*(int *)(find_object_by_name(D_001D7318) + 0x2c), &world);
   func_0011A600(world);
   int h = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7D08, 0);
-  func_00110330(h, 0);
+  node_set_enabled(h, 0);
   D_003130EC = *func_000F9280(D_001D7CF8);
   D_0031312C = find_area_by_name(D_001D7CF0);
   D_003130E8 = find_area_by_name(D_001D7CE8);

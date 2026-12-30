@@ -182,7 +182,7 @@ void func_0003A090(int owner, int *state, int *msg)
     int func_0006D7A0(int, int *, int *);
     unsigned func_00131310(void);
     void func_0008F380(void *);
-    void func_00110330(int, int);
+    void node_set_enabled(int, int);
     void func_0002D450(void *);
     int func_00103210(void *);
     void func_00103960(int, int, int);
@@ -245,7 +245,7 @@ void func_0003A090(int owner, int *state, int *msg)
         }
         if (((float *)state)[0x27] <= float_0_0 && *(float *)(owner + 0x34) * 1.5f < ((float *)msg)[0x24]) {
             state[0] = 0x10;
-            func_00110330(state[0x84], 0);
+            node_set_enabled(state[0x84], 0);
             *((char *)state + 0x1ac) = 0;
             func_0002D450(&D_001D44F8);
             return;

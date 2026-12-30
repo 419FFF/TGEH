@@ -187,7 +187,7 @@ void RotatingPlatform_Update(void)
     extern bool D_0031A9E6;
     extern char D_001DAB88;
     void object_activate(unsigned);
-    void func_00110330(unsigned, int);
+    void node_set_enabled(unsigned, int);
     void func_000CC8A0(void);
     void func_000CCB40(void);
     void func_000CB2F0(void);
@@ -207,7 +207,7 @@ void RotatingPlatform_Update(void)
     __declspec(align(16)) float mtx_a[16];
 
     object_activate(D_00307DF8);
-    func_00110330(*(unsigned *)(D_00307DF8 + 0x2c), 0);
+    node_set_enabled(*(unsigned *)(D_00307DF8 + 0x2c), 0);
     D_0031AC58 -= frame_time;
     if (D_0031AC58 < float_0_0)
         D_0031AC58 = 0.0f;
@@ -331,7 +331,7 @@ void _func_000D2750(void)
 {
     extern unsigned D_00308158, g_player;
     int func_00103210(...); int func_00102E80(...); int node_unlink(...); int node_link(...);
-    int func_00110330(...); int node_copy_front_matrix(...); int node_set_matrix(...); int node_commit_matrix(...);
+    int node_set_enabled(...); int node_copy_front_matrix(...); int node_set_matrix(...); int node_commit_matrix(...);
     int func_000CC130(...); int func_000CD0A0(...); int object_get_property(...); int func_000CC7C0(...);
     int func_0005CCC0(...); int func_0002D7B0(...); int object_activate(...); int func_001033A0(...);
     int func_000CCB10(...); int func_00100C30(...);
@@ -346,8 +346,8 @@ void _func_000D2750(void)
     func_00102E80(func_00103210(&D_001DAA80));
     if (**(unsigned **)(D_00313B60+0x2c)) node_unlink(**(unsigned **)(D_00313B60+0x2c),D_00313B60);
     node_link(**(unsigned **)(*(unsigned *)(D_00318D14+0x2c)+0x2c),D_00313B60,0);
-    func_00110330(*(unsigned *)(D_00318D14+0x2c),0);
-    func_00110330(*(unsigned *)(D_00318D10+0x2c),1);
+    node_set_enabled(*(unsigned *)(D_00318D14+0x2c),0);
+    node_set_enabled(*(unsigned *)(D_00318D10+0x2c),1);
     node_copy_front_matrix(*(unsigned *)(D_00318D10+0x2c),child_mtx);
     child_mtx[12]=0;child_mtx[13]=0;child_mtx[14]=0;
     node_set_matrix(*(unsigned *)(D_00318D10+0x2c),child_mtx,1);
@@ -377,7 +377,7 @@ void _func_000D2750(void)
     func_0002D7B0(g_player,1);
     D_0031151E|=8;
     object_activate(g_player);
-    func_00110330(*(unsigned *)(g_player+0x2c),0);
+    node_set_enabled(*(unsigned *)(g_player+0x2c),0);
     func_001033A0(&func_000CCB10);
     func_00100C30(0x3f000000);
 }

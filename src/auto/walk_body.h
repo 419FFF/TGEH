@@ -32,7 +32,7 @@
     int func_0002F450(WalkObject *, WalkState *);
     int func_0009C7A0(WalkObject *, char *, int);
     float func_000A2310(char *);
-    void func_00110330(int, int);
+    void node_set_enabled(int, int);
     void func_000A22B0(char *, int, int, int, float, float);
     void func_000A2350(char *, float);
     void func_000A1D10(int, int, int, int, float, float);
@@ -161,9 +161,9 @@
                 else
                     func_000A1D10(self->anims[0], 2, clip->start, clip->end, clip->speed, 0.2f);
 #endif
-                func_00110330(self->shadow, 1);
+                node_set_enabled(self->shadow, 1);
             } else {
-                func_00110330(self->shadow, 0);
+                node_set_enabled(self->shadow, 0);
                 func_000A22B0(object->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
                 if (self->gait == 0) {
                     clip = PROPERTY(D_001D4CA0);
@@ -311,10 +311,10 @@
                 stick.z = VALUE(D_00313AD0);
                 if (stick.x == 0.0f && stick.z == 0.0f && func_000302F0(object, self)) {
                     self->state = 8;
-                    func_00110330(self->shadow, 0);
+                    node_set_enabled(self->shadow, 0);
                     self->mtx = self->home;
                     walk_copy(&self->lastPos, &POS);
-                    func_00110330(self->shadow, 0);
+                    node_set_enabled(self->shadow, 0);
                 }
             }
             if (!self->onGround) {
@@ -335,7 +335,7 @@
             }
             if (query.surface.type == 0x13) {
                 self->state = 0x48;
-                func_00110330(self->shadow, 0);
+                node_set_enabled(self->shadow, 0);
                 self->carrying = 0;
             }
             self->floor = query.surface;
@@ -382,13 +382,13 @@
             if (self->dead) {
                 self->arg.i = func_0009C7A0(object, D_001D3FC4, 0);
                 self->state = 0x1e;
-                func_00110330(self->shadow, 0);
+                node_set_enabled(self->shadow, 0);
                 self->carrying = 0;
                 return;
             }
             if (self->unk1A1) {
                 self->state = 0x27;
-                func_00110330(self->shadow, 0);
+                node_set_enabled(self->shadow, 0);
                 self->carrying = 0;
             }
             func_0006E280();
@@ -406,7 +406,7 @@
             }
             if (self->vel.y <= 0.0f && object->height * 1.5f < query.ground) {
                 self->state = 0x10;
-                func_00110330(self->shadow, 0);
+                node_set_enabled(self->shadow, 0);
                 self->carrying = 0;
             }
         }
@@ -438,7 +438,7 @@
             self->arg.c = (query.flags >> 10) & 1;
             self->arg2.f = query.water;
             self->state = 0x4c;
-            func_00110330(self->shadow, 0);
+            node_set_enabled(self->shadow, 0);
             self->carrying = 0;
         }
         if (self->groundTime != -1) {
@@ -452,7 +452,7 @@
                 *((char *)self + 0x346) = 0;
                 self->state = 4;
                 *((char *)self + 0x347) = 0;
-                func_00110330(self->shadow, 0);
+                node_set_enabled(self->shadow, 0);
                 return;
             }
             grounded = 1;
@@ -482,7 +482,7 @@
                 self->arg.f = 1.0f;
                 self->state = 4;
                 *((char *)self + 0x347) = 0;
-                func_00110330(self->shadow, 0);
+                node_set_enabled(self->shadow, 0);
                 return;
             }
         }
@@ -491,7 +491,7 @@
             self->airTime = 0;
         } else if (self->vel.y < -2500.0f) {
             self->state = 0xa;
-            func_00110330(self->shadow, 0);
+            node_set_enabled(self->shadow, 0);
         }
         if (PRESSED(D_00313A88) && self->state != 0x1b && self->unk1F4 == 0.0f) {
             if (self->gait == 3) {
@@ -507,7 +507,7 @@
                 self->arg.i = 1;
                 self->state = 0x1a;
             }
-            func_00110330(self->shadow, 0);
+            node_set_enabled(self->shadow, 0);
         }
         for (unsigned int i = 0; i < D_00307D08->count; i++) {
             if (VALUE(i) != 0.0f)
@@ -527,14 +527,14 @@
             if (!((float)fabs(start.x) >= 0.5f || (float)fabs(start.z) >= 0.5f)) {
 #endif
                 self->state = 0x18;
-                func_00110330(self->shadow, 0);
+                node_set_enabled(self->shadow, 0);
             } else if (self->state == 3) {
                 if (self->gait == 3) {
                     self->state = 0x2b;
-                    func_00110330(self->shadow, 0);
+                    node_set_enabled(self->shadow, 0);
                 } else {
                     self->state = 0x18;
-                    func_00110330(self->shadow, 0);
+                    node_set_enabled(self->shadow, 0);
                 }
             }
         }
@@ -558,7 +558,7 @@
             if (stick.z < 0.0f && self->pushTime > 20 && !self->inWater && !self->wading) {
                 self->state = 0x29;
                 func_0002CEB0(&self->mtx, &self->home);
-                func_00110330(self->shadow, 0);
+                node_set_enabled(self->shadow, 0);
             }
         }
         if (self->gait == 3) {
@@ -624,7 +624,7 @@
         }
         if (func_0002D170(object, self)) {
             self->state = 0x30;
-            func_00110330(self->shadow, 0);
+            node_set_enabled(self->shadow, 0);
             self->carrying = 0;
         }
         if (query.flags & 0x20)

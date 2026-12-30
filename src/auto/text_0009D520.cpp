@@ -458,7 +458,7 @@ B9E *func_0009E3B0(B9E *p)
   void func_0009DAF0(...);
   int func_00110300(int, void *, int);
   void func_00100270(int, int, void *, float, int);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   extern char D_001D460C, D_001D7494;
   float local[4];
   B9E *b = (B9E *)func_00116A90(0x110, 1, 1);
@@ -467,7 +467,7 @@ B9E *func_0009E3B0(B9E *p)
   func_0009DAF0(b);
   local[0] = 0; local[1] = 0; local[2] = 0;
   func_00100270(func_00110300(*(int *)((char *)b + 0x2c), &D_001D460C, 0x18), 0, local, 1000.0f, 1);
-  func_00110330(func_00110300(*(int *)((char *)b + 0x2c), &D_001D7494, 0x18), 0);
+  node_set_enabled(func_00110300(*(int *)((char *)b + 0x2c), &D_001D7494, 0x18), 0);
   return b;
 }
 

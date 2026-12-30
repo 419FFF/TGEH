@@ -244,7 +244,7 @@ void func_000E9D90(void)
 
 void func_000EA0D0(int param_1)
 {
-  int func_00110330(...);
+  int node_set_enabled(...);
   extern int D_00324194;
   extern int D_00324198;
   int object_activate(...);
@@ -262,13 +262,13 @@ void func_000EA0D0(int param_1)
   int sound_play(...);
   __declspec(align(16)) int m[16];
   int h;
-  func_00110330(*(int *)(param_1 + 0x2c), 0);
-  func_00110330(*(int *)(D_00324194 + 0x2c), 1);
-  func_00110330(*(int *)(D_00324198 + 0x2c), 0);
+  node_set_enabled(*(int *)(param_1 + 0x2c), 0);
+  node_set_enabled(*(int *)(D_00324194 + 0x2c), 1);
+  node_set_enabled(*(int *)(D_00324198 + 0x2c), 0);
   object_activate(param_1);
   object_deactivate(D_00324194);
   object_activate(D_00324198);
-  func_00110330(func_00110300(*(int *)(D_00324194 + 0x2c), &D_001DC6F4, 0x18), 1);
+  node_set_enabled(func_00110300(*(int *)(D_00324194 + 0x2c), &D_001DC6F4, 0x18), 1);
   object_start_reaction_timer(param_1 + 0x150, 0xbf800000, 0, 1);
   node_copy_front_matrix(*(int *)(param_1 + 0x2c), m);
   node_set_matrix(*(int *)(D_00324194 + 0x2c), m, 0);
@@ -283,7 +283,7 @@ void func_000EA1C0(int param_1)
 {
   extern int g_player, D_00324194, D_00324198, g_witch_state, D_003241F8;
   extern char D_001DC6F4, D_001DC6E8, D_003241E8;
-  int func_0003F820(...), object_activate(...), object_deactivate(...), func_00110300(...), func_00110330(...);
+  int func_0003F820(...), object_activate(...), object_deactivate(...), func_00110300(...), node_set_enabled(...);
   int node_copy_front_matrix(...), func_0012F7A0(...), node_set_matrix(...), node_commit_matrix(...), sound_find(...), sound_play(...);
   int *state;
   int sound;
@@ -295,10 +295,10 @@ void func_000EA1C0(int param_1)
   *state = 1;
   object_activate(g_player);
   object_deactivate(D_00324194);
-  func_00110330(func_00110300(*(int *)(D_00324194 + 0x2c), &D_001DC6F4, 0x18), 0);
-  func_00110330(*(int *)(g_player + 0x2c), 0);
-  func_00110330(*(int *)(D_00324194 + 0x2c), 1);
-  func_00110330(*(int *)(D_00324198 + 0x2c), 0);
+  node_set_enabled(func_00110300(*(int *)(D_00324194 + 0x2c), &D_001DC6F4, 0x18), 0);
+  node_set_enabled(*(int *)(g_player + 0x2c), 0);
+  node_set_enabled(*(int *)(D_00324194 + 0x2c), 1);
+  node_set_enabled(*(int *)(D_00324198 + 0x2c), 0);
   node_copy_front_matrix(*(int *)(g_player + 0x2c), m);
   v[0] = *(float *)(g_player + 0xe8);
   v[1] = *(float *)(g_player + 0xec);
@@ -321,9 +321,9 @@ void func_000EA330(int param_1)
 {
   extern int g_player,D_00324194,D_00324514,D_00323F20,g_witch_state;
   extern char prop_current_health,D_003244D0;
-  int func_00110330(...),object_activate(...),object_deactivate(...),func_00012040(...),object_get_property(...),node_copy_front_matrix(...);
+  int node_set_enabled(...),object_activate(...),object_deactivate(...),func_00012040(...),object_get_property(...),node_copy_front_matrix(...);
   **(int **)(g_player+0x110)=2;
-  func_00110330(*(int*)(D_00324194+0x2c),0); func_00110330(*(int*)(g_player+0x2c),1);
+  node_set_enabled(*(int*)(D_00324194+0x2c),0); node_set_enabled(*(int*)(g_player+0x2c),1);
   object_activate(D_00324194); object_deactivate(g_player);
   D_00323F20=1; func_00012040(param_1,D_00324514); func_00012040(D_00324194,D_00324514);
   g_witch_state=0; int *p=(int*)object_get_property(param_1,&prop_current_health,0); *p=0x3f800000;
@@ -336,7 +336,7 @@ int func_00131460(float);
 void func_0012F120(void *);
 void func_0012FCF0(void *, float);
 void node_set_matrix(int, void *, int);
-void func_00110330(int, int);
+void node_set_enabled(int, int);
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 #pragma optimize("y", on)

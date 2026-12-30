@@ -289,7 +289,7 @@ void chase_enemy_update(int object)
   float func_000A2310(...);
   int func_00099EB0(...);
   int func_0007A4D0(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int func_0007A5C0(...);
   int object_activate(...);
   float angle_to_player(...);
@@ -395,7 +395,7 @@ void chase_enemy_update(int object)
     if (*(char *)(object + 0x175) == 0) {
       *enemy = CHASE_VANISHING;
       func_0007A4D0(object, object);
-      func_00110330(*(int *)(object + 0x2c), 0);
+      node_set_enabled(*(int *)(object + 0x2c), 0);
       *(float *)&enemy[CHASE_TIMER] = 2.0f;
     }
     break;

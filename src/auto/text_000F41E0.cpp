@@ -282,7 +282,7 @@ void func_000F4760(void)
   Object *find_object_by_name(char *);
   int func_00110300(Frame *, char *, int);
   void node_unlink(int, Frame *);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   __declspec(align(16)) float light_matrix[16];
 
   D_00324844 = camera_create(&D_001D5580);
@@ -320,7 +320,7 @@ void func_000F4760(void)
   D_0032485C = find_object_by_name(&D_001DCE2C);
   D_00324888 = find_object_by_name(&D_001DCE24);
   if (D_0032485C != 0)
-    func_00110330(func_00110300(D_0032485C->frame, &D_001DCE18, 0x18), 0);
+    node_set_enabled(func_00110300(D_0032485C->frame, &D_001DCE18, 0x18), 0);
   if (D_00324884 != 0 && D_00324884->frame->parent != 0)
     node_unlink(*D_00324884->frame->parent, D_00324884->frame);
   if (D_0032485C != 0 && D_0032485C->frame->parent != 0)

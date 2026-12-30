@@ -5,7 +5,7 @@
 #pragma intrinsic(memset)
 struct Vec3_3EC00 { float x, y, z; };
 
-void _func_0003EA60(int unused, int object) { extern int func_000A1F50(int); extern void func_00110330(int, int); extern void func_000A1D10(int, int, int, int, int, int); switch (*(int*)(object + 0x310)) { case 0: if (func_000A1F50(*(int*)(object + 0x25c)) == 0) { func_00110330(*(int*)(object + 0x210), 1); int* p = *(int**)(object + 0x300); func_000A1D10(*(int*)(object + 0x25c), 1, p[0], p[1], p[2], 0); *(int*)(object + 0x310) = 1; } break; case 1: if (func_000A1F50(*(int*)(object + 0x25c)) == 0) { *(int*)object = 2; *(unsigned char*)(object + 0x1ac) = 1; } break; } }
+void _func_0003EA60(int unused, int object) { extern int func_000A1F50(int); extern void node_set_enabled(int, int); extern void func_000A1D10(int, int, int, int, int, int); switch (*(int*)(object + 0x310)) { case 0: if (func_000A1F50(*(int*)(object + 0x25c)) == 0) { node_set_enabled(*(int*)(object + 0x210), 1); int* p = *(int**)(object + 0x300); func_000A1D10(*(int*)(object + 0x25c), 1, p[0], p[1], p[2], 0); *(int*)(object + 0x310) = 1; } break; case 1: if (func_000A1F50(*(int*)(object + 0x25c)) == 0) { *(int*)object = 2; *(unsigned char*)(object + 0x1ac) = 1; } break; } }
 
 void func_0003EAF0(undefined4 param_1, int param_2)
 {
@@ -19,7 +19,7 @@ void func_0003EAF0(undefined4 param_1, int param_2)
   return;
 }
 
-void _func_0003EB30(int unused, int object) { extern int func_000A1F50(int); extern void func_00110330(int, int); extern void func_000A1D10(int, int, int, int, int, int); switch (*(int*)(object + 0x314)) { case 0: if (func_000A1F50(*(int*)(object + 0x260)) == 0) { func_00110330(*(int*)(object + 0x210), 0); int* p = *(int**)(object + 0x308); func_000A1D10(*(int*)(object + 0x260), 1, p[0], p[1], p[2], 0); *(int*)(object + 0x314) = 1; } break; case 1: if (func_000A1F50(*(int*)(object + 0x260)) == 0) *(int*)object = *(int*)(object + 0x318); break; } }
+void _func_0003EB30(int unused, int object) { extern int func_000A1F50(int); extern void node_set_enabled(int, int); extern void func_000A1D10(int, int, int, int, int, int); switch (*(int*)(object + 0x314)) { case 0: if (func_000A1F50(*(int*)(object + 0x260)) == 0) { node_set_enabled(*(int*)(object + 0x210), 0); int* p = *(int**)(object + 0x308); func_000A1D10(*(int*)(object + 0x260), 1, p[0], p[1], p[2], 0); *(int*)(object + 0x314) = 1; } break; case 1: if (func_000A1F50(*(int*)(object + 0x260)) == 0) *(int*)object = *(int*)(object + 0x318); break; } }
 
 void _func_0003EBB0(int unused, int object)
 {
@@ -39,7 +39,7 @@ extern int _D_00311548;
 extern float _D_001D31CC;
 extern float __cdecl func_000A1EE0(int);
 extern int __cdecl func_000A1F50(int);
-extern void __cdecl func_00110330(int,int);
+extern void __cdecl node_set_enabled(int,int);
 extern void __cdecl func_000860B0(void);
 #pragma optimize("y", off)
 extern int g_player;

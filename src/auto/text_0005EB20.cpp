@@ -59,7 +59,7 @@ void camera_update(char smooth)
   int func_00089320(...);
   int func_0002D450(...);
   extern char D_001D3BE4[];
-  int func_00110330(...);
+  int node_set_enabled(...);
   int *playerState;
   int *property;
   int playerMatrix;
@@ -204,7 +204,7 @@ void camera_update(char smooth)
   playerState = *(int **)(g_player + 0x110);
   func_00089320(0, 1);
   func_0002D450(D_001D3BE4); // "nightvisionloop"
-  func_00110330(playerState[0x210 / 4], 0);
+  node_set_enabled(playerState[0x210 / 4], 0);
   *(char *)((char *)playerState + 0x1ac) = 0;
 }
 #pragma optimize("y", on)

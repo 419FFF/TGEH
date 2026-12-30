@@ -87,7 +87,7 @@ void func_00016B70(void *param_1)
   int func_0013F2E9(char *, const char *);
   void func_000B7810(void);
   int func_001313C0(float);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void node_set_matrix(int, void *, int);
 
   Dropper_16B70 *p = (Dropper_16B70 *)param_1;
@@ -222,15 +222,15 @@ void func_00016B70(void *param_1)
     if (period < 2)
       period = 2;
     if (ticks <= 200 && ticks % period == 0) {
-      if (p->lights[0]) func_00110330(p->lights[0], 0);
-      if (p->lights[2]) func_00110330(p->lights[2], 0);
-      if (p->lights[1]) func_00110330(p->lights[1], 1);
-      if (p->lights[3]) func_00110330(p->lights[3], 1);
+      if (p->lights[0]) node_set_enabled(p->lights[0], 0);
+      if (p->lights[2]) node_set_enabled(p->lights[2], 0);
+      if (p->lights[1]) node_set_enabled(p->lights[1], 1);
+      if (p->lights[3]) node_set_enabled(p->lights[3], 1);
     } else {
-      if (p->lights[0]) func_00110330(p->lights[0], 1);
-      if (p->lights[2]) func_00110330(p->lights[2], 1);
-      if (p->lights[1]) func_00110330(p->lights[1], 0);
-      if (p->lights[3]) func_00110330(p->lights[3], 0);
+      if (p->lights[0]) node_set_enabled(p->lights[0], 1);
+      if (p->lights[2]) node_set_enabled(p->lights[2], 1);
+      if (p->lights[1]) node_set_enabled(p->lights[1], 0);
+      if (p->lights[3]) node_set_enabled(p->lights[3], 0);
     }
     func_001031A0(p->sound, 1.0f - fade);
     *(Vec3_16B70 *)&matrix.m[0] = right;
@@ -251,7 +251,7 @@ int func_000172A0(int *p)
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
-void func_000172B0(int param_1) { int func_0005C5E0(...); int func_0012F120(...); int object_get_property(...); int func_0012FE20(void*,float,float,float); int func_00110330(...); int node_set_matrix(...); int node_commit_matrix(...); int func_00110550(...); int func_0010FBA0(...); int object_activate(...); extern int _D_002EB038; extern int _D_001D2BD8; extern int _D_001D2BC4; extern float _D_001D2BC0; extern int _D_002EB058; extern int _D_002EB060; extern int _D_002EB05C; extern int _D_002EB064; extern int _D_003080B0; __declspec(align(16)) float local[16]; func_0005C5E0(&_D_002EB038); func_0012F120(local); int *p=(int*)object_get_property(param_1,&_D_001D2BD8,0); ((int*)local) [12]=p[0]; ((int*)local) [13]=p[1]; ((int*)local) [14]=p[2]; float *q=(float*)object_get_property(param_1,&_D_001D2BC4,0); func_0012FE20(local,q[0] * 0.0174532942f,q[1] * 0.0174532942f,q[2] * 0.0174532942f); if (_D_002EB058) func_00110330(_D_002EB058,1); if (_D_002EB060) func_00110330(_D_002EB060,1); if (_D_002EB05C) func_00110330(_D_002EB05C,0); if (_D_002EB064) func_00110330(_D_002EB064,0); node_set_matrix(*(int*)(param_1+0x2c),local,0); node_commit_matrix(*(int*)(param_1+0x2c)); func_00110550(*(int*)(_D_003080B0+0x2c),*(int*)(param_1+0x2c),8); func_0010FBA0(*(int*)(param_1+0x2c),**(int**)(param_1+0x58)); object_activate(param_1); }
+void func_000172B0(int param_1) { int func_0005C5E0(...); int func_0012F120(...); int object_get_property(...); int func_0012FE20(void*,float,float,float); int node_set_enabled(...); int node_set_matrix(...); int node_commit_matrix(...); int func_00110550(...); int func_0010FBA0(...); int object_activate(...); extern int _D_002EB038; extern int _D_001D2BD8; extern int _D_001D2BC4; extern float _D_001D2BC0; extern int _D_002EB058; extern int _D_002EB060; extern int _D_002EB05C; extern int _D_002EB064; extern int _D_003080B0; __declspec(align(16)) float local[16]; func_0005C5E0(&_D_002EB038); func_0012F120(local); int *p=(int*)object_get_property(param_1,&_D_001D2BD8,0); ((int*)local) [12]=p[0]; ((int*)local) [13]=p[1]; ((int*)local) [14]=p[2]; float *q=(float*)object_get_property(param_1,&_D_001D2BC4,0); func_0012FE20(local,q[0] * 0.0174532942f,q[1] * 0.0174532942f,q[2] * 0.0174532942f); if (_D_002EB058) node_set_enabled(_D_002EB058,1); if (_D_002EB060) node_set_enabled(_D_002EB060,1); if (_D_002EB05C) node_set_enabled(_D_002EB05C,0); if (_D_002EB064) node_set_enabled(_D_002EB064,0); node_set_matrix(*(int*)(param_1+0x2c),local,0); node_commit_matrix(*(int*)(param_1+0x2c)); func_00110550(*(int*)(_D_003080B0+0x2c),*(int*)(param_1+0x2c),8); func_0010FBA0(*(int*)(param_1+0x2c),**(int**)(param_1+0x58)); object_activate(param_1); }
 #pragma optimize("y", on)
 void func_000173D0(int param_1) { int func_0006B5A0(int,int*); int node_copy_front_matrix(int,float*); int node_commit_matrix(int); int func_0012F7A0(int*,float*); int node_get_scene(int); int func_0005C500(int*,int,int*,float); int func_0012F610(...); int func_001031C0(int,int*); int func_00103990(...); int func_001031A0(...); int func_00016970(...); extern int _D_001D2B50; extern int g_totemState; extern int _D_002EB070; extern int _D_002EB078; extern int _D_002EB07C; extern int _D_002EB080; extern float g_game_time; extern float _D_001D2808; extern int _D_001D2B28; extern float _D_002EB074; extern int _D_002EB0A8; extern char _D_002EB094; extern char _D_002EB0AD; __declspec(align(16)) float m[16]; int v[4]; func_0006B5A0(param_1,&_D_001D2B50); *(char*)(g_totemState+0x19e0)=1; _D_002EB070=param_1; node_copy_front_matrix(*(int*)(param_1+0x2c),m); node_commit_matrix(*(int*)(param_1+0x2c)); v[0]=*(int*)(param_1+0xe8); v[1]=*(int*)(param_1+0xec); v[2]=*(int*)(param_1+0xf0); func_0012F7A0(v,m); func_0005C500(&_D_002EB078,node_get_scene(*(int*)(param_1+0x2c)),v,10000.0f); _D_002EB078=0; _D_002EB07C=0x41f00000; _D_002EB080=0x41900000; func_0012F610(&_D_002EB078,g_totemState+0x27c0); _D_002EB074=_D_001D2808+g_game_time; _D_002EB0A8=func_001031C0(param_1,&_D_001D2B28); func_00103990(_D_002EB0A8,1); func_001031A0(_D_002EB0A8,0); _D_002EB094=0; _D_002EB0AD=1; func_00016970(&_D_002EB070); }
 #pragma optimize("", on)

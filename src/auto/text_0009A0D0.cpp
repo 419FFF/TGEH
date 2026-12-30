@@ -91,7 +91,7 @@ void _func_0009A460(void)
   float func_0012E8C0(...);
   float vec3_length(...);
   float vec3_length_sq(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int camera;
   unsigned int layer;
   int obj_xform;
@@ -128,7 +128,7 @@ void _func_0009A460(void)
         if (dist_sq < 2250000.0f)
           continue;
       }
-      func_00110330(*(int *)(obj + 0x2c), 0);
+      node_set_enabled(*(int *)(obj + 0x2c), 0);
       *(&g_visible_objects + g_visible_count++) = obj;
       *(unsigned short *)(obj + 0x10) |= 0x10;
     }

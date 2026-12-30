@@ -72,7 +72,7 @@ void _func_0001ACC0(int effect)
 
 void model_release_animation_slot(int p) {
     int node_unlink(...);
-    int func_00110330(...);
+    int node_set_enabled(...);
     int func_00099EB0(...);
     struct Slot { int unk_0x00[16]; };
     struct Slots { Slot *base; int index; };
@@ -81,7 +81,7 @@ void model_release_animation_slot(int p) {
         Slot *slot = &slots.base[slots.index];
         int *object = (int *)slots.base[slots.index].unk_0x00[12];
         node_unlink(object, **(int **)((char *)object + 0x2c));
-        func_00110330(slot->unk_0x00[12], 1);
+        node_set_enabled(slot->unk_0x00[12], 1);
         slot->unk_0x00[27] = 0;
         *(int *)(p + 0x118) = 0xff;
         *(int *)(p + 0x2c) = *(int *)(p + 0x124);

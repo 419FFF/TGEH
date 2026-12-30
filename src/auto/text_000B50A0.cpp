@@ -241,7 +241,7 @@ bool func_000B5850(void) { extern int _D_00313ED8; if (_D_00313ED8) return false
 void func_000B5860(void)
 {
   extern undefined4 g_player;
-  int func_00110330(...);
+  int node_set_enabled(...);
   int func_0006F7F0(...);
   int func_0006F820(...);
   int func_00089410(...);
@@ -253,7 +253,7 @@ void func_000B5860(void)
   
   iVar1 = *(int *)(g_player + 0x110);
   *(undefined1 *)(iVar1 + 0x1ac) = 0;
-  func_00110330(*(undefined4 *)(iVar1 + 0x210),0);
+  node_set_enabled(*(undefined4 *)(iVar1 + 0x210),0);
   func_0006F7F0(2,0x42c84ccd);
   func_0006F820();
   func_00089410(0,1);

@@ -110,7 +110,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void func_00046F90(int, int, float, int, int, int);
   void func_00046EB0(int, int, float, int, float, float *);
   void func_0007A4D0(char *, char *);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void func_0007A5C0(int, char *);
   void object_activate(char *);
   int func_0004F910(char *, char *, int);
@@ -234,7 +234,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     {
       *(int *)s = 7;
       func_0007A4D0(o, o);
-      func_00110330(*(int *)(o + 0x2c), 0);
+      node_set_enabled(*(int *)(o + 0x2c), 0);
       *(float *)(s + 0x154) = 0.0f;
       *(float *)(s + 0x158) = 2.0f;
     }
@@ -409,7 +409,7 @@ void _func_0001BFD0(char *o)
   void func_00046F90(int, int, float, int, int, int);
   void func_00046EB0(int, int, float, int, float, float *);
   void func_0007A4D0(char *, char *);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void func_0007A5C0(int, char *);
   void object_activate(char *);
   int func_0004F910(char *, char *, int);
@@ -533,7 +533,7 @@ void _func_0001BFD0(char *o)
     {
       *(int *)s = 7;
       func_0007A4D0(o, o);
-      func_00110330(*(int *)(o + 0x2c), 0);
+      node_set_enabled(*(int *)(o + 0x2c), 0);
       *(float *)(s + 0x154) = 0.0f;
       *(float *)(s + 0x158) = 2.0f;
     }
@@ -790,7 +790,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void func_00046F90(int, int, float, int, int, int);
   void func_00046EB0(int, int, float, int, float, float *);
   void func_0007A4D0(char *, char *);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void func_0007A5C0(int, char *);
   void object_activate(char *);
   int func_0004F910(char *, char *, int);
@@ -921,7 +921,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     {
       *(int *)s = 7;
       func_0007A4D0(o, o);
-      func_00110330(*(int *)(o + 0x2c), 0);
+      node_set_enabled(*(int *)(o + 0x2c), 0);
       *(float *)(s + 0x154) = 0.0f;
       *(float *)(s + 0x158) = 2.0f;
     }

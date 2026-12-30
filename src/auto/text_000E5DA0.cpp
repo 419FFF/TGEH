@@ -4,7 +4,7 @@
 
 void func_000E5DA0(void) { extern char D_001D7BE0; extern int D_003227F0,D_00322820; int func_0009CBE0(...); int heap_free(...); int x=func_0009CBE0(&D_001D7BE0); x+=0x110; heap_free(*(int*)x); D_003227F0=0; D_00322820=0; }
 
-void func_000E5DD0(void *a, int *b) { extern char D_001DC18C; int func_0013E469(...); int func_0009C6A0(...); int func_0009D9E0(...); int func_00110330(...); char buf[104]; int i=0; char *p=(char*)b+0x4c; do { func_0013E469(buf,&D_001DC18C,i); int x=func_0009C6A0(a,buf); if(x){func_0009D9E0(x);func_00110330(*(int*)(x+0x2c),0);*(int*)(p-8)=x;*p=0;*(int*)(p-4)=i/10;p+=16;} ++i; }while(i!=0x50); }
+void func_000E5DD0(void *a, int *b) { extern char D_001DC18C; int func_0013E469(...); int func_0009C6A0(...); int func_0009D9E0(...); int node_set_enabled(...); char buf[104]; int i=0; char *p=(char*)b+0x4c; do { func_0013E469(buf,&D_001DC18C,i); int x=func_0009C6A0(a,buf); if(x){func_0009D9E0(x);node_set_enabled(*(int*)(x+0x2c),0);*(int*)(p-8)=x;*p=0;*(int*)(p-4)=i/10;p+=16;} ++i; }while(i!=0x50); }
 
 void func_000E5E60(void *a, char *b) { extern int D_001E57F0,D_001E583C; extern char D_001DC194; int func_0009CBE0(...); int func_0013E600(...); int *p=&D_001E57F0; char *q=b+0x350; do { int x=func_0009CBE0(*p); *(int*)(q-0x60)=x; int y=func_0013E600(*p,&D_001DC194); *q=(y!=0); ++p;q+=0x74;}while((int)p<(int)&D_001E583C); }
 
@@ -14,7 +14,7 @@ void func_000E5E60(void *a, char *b) { extern int D_001E57F0,D_001E583C; extern 
 // fixed (stationary, large).
 void func_000E5EB0(int unused, void *param)
 {
- int func_0009CBE0(...); void node_copy_front_matrix(...),func_000A2350(...),func_000A22D0(...),func_0012F120(...),func_0009D9E0(...),func_00110330(...),vec3_sub_in_place(...),node_set_matrix(...),node_commit_matrix(...);
+ int func_0009CBE0(...); void node_copy_front_matrix(...),func_000A2350(...),func_000A22D0(...),func_0012F120(...),func_0009D9E0(...),node_set_enabled(...),vec3_sub_in_place(...),node_set_matrix(...),node_commit_matrix(...);
  float func_00131760(void);
  extern char D_001DC1A4; extern float D_001DC1A0,g_trailOpacityStep;
  struct Vec { float x, y, z; };
@@ -37,7 +37,7 @@ void func_000E5EB0(int unused, void *param)
   }
   func_0012F120(&mtx);
   func_0009D9E0(scene->items[i].node);
-  func_00110330(scene->items[i].node->frame, 1);
+  node_set_enabled(scene->items[i].node->frame, 1);
   scene->items[i].active = 1;
   if (i > 0) {
    pos[2] += scene->items[i].node->height;

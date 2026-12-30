@@ -27,7 +27,7 @@ void __cdecl _func_00029BF0(int *object)
   extern float frame_time;
   extern int _D_003080FC;
   extern unsigned char _D_00307CF8;
-  extern void __cdecl _func_00110330(int, int);
+  extern void __cdecl node_set_enabled(int, int);
   extern void __cdecl object_start_reaction_timer(void *, unsigned int, int, int);
   int state = *(int *)((char *)object + 0x110);
   switch (state) {
@@ -49,7 +49,7 @@ void __cdecl _func_00029BF0(int *object)
   }
   case 2:
     if (*(unsigned char *)((char *)object + 0x175) == 0) {
-      _func_00110330(*(int *)((char *)object + 0x2c), 0);
+      node_set_enabled(*(int *)((char *)object + 0x2c), 0);
       *(int *)((char *)object + 0x110) = 3;
     }
     break;
@@ -59,7 +59,7 @@ void __cdecl _func_00029BF0(int *object)
 void _func_00029CB0(int p)
 {
   int node_unlink(...);
-  int _func_00110330(...);
+  int node_set_enabled(...);
   int node_set_opacity(...);
   struct Slot { int unk_0x00[16]; };
   struct Slots { Slot *base; int index; };
@@ -74,7 +74,7 @@ void _func_00029CB0(int p)
     if (entry != 0) {
       node_unlink(object, *entry);
     }
-    _func_00110330(slot->unk_0x00[12], 0);
+    node_set_enabled(slot->unk_0x00[12], 0);
     node_set_opacity(slot->unk_0x00[12], 0x3f800000, 1);
     slot->unk_0x00[27] = 0;
     *(int *)(self + 0xd0) = 0xff;

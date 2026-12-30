@@ -93,7 +93,7 @@ void _func_0006F990(void)
     extern int D_00307DF8, D_001E3CD8, D_002FA058, D_002FA068, D_002FA078, D_002FA064, D_002FA07C, D_00313B60, g_scene;
     extern float D_002FA080, D_002FA060, D_002FA06C, D_002FA070, D_002FA074;
     extern char D_002FA05C, D_0000FFFF;
-    int func_000688D0(...), func_00110330(...), func_0012F120(...), func_0012FE20(float *, float, float, float);
+    int func_000688D0(...), node_set_enabled(...), func_0012F120(...), func_0012FE20(float *, float, float, float);
     int node_set_matrix(...), node_commit_matrix(...), func_00120B60(...), func_0011FED0(...), func_00136480(...);
     int camera_set_viewport(float, float, float, float), func_001364D0(...), render_disable_lights(...), func_00136FF0(...);
     int func_0011BDD0(...), render_apply_material(...), func_00133860(...), func_00137030(...);
@@ -111,9 +111,9 @@ void _func_0006F990(void)
             return;
         func_000688D0();
         if (D_002FA058 != 0) {
-            func_00110330(D_002FA068, 0);
-            func_00110330(D_002FA078, 0);
-            func_00110330(D_002FA064, 1);
+            node_set_enabled(D_002FA068, 0);
+            node_set_enabled(D_002FA078, 0);
+            node_set_enabled(D_002FA064, 1);
             func_0012F120(mtx);
             func_0012FE20(mtx, 0, 3.14159f, 0);
             mtx[12] = D_002FA06C;
@@ -145,9 +145,9 @@ void _func_0006F990(void)
         }
         func_00137030();
         if (D_002FA058 != 0) {
-            func_00110330(D_002FA068, 1);
-            func_00110330(D_002FA078, 1);
-            func_00110330(D_002FA064, 0);
+            node_set_enabled(D_002FA068, 1);
+            node_set_enabled(D_002FA078, 1);
+            node_set_enabled(D_002FA064, 0);
             node_set_matrix(D_002FA07C, mtx, 0);
             func_00120B60(D_002FA07C, 0);
         }
@@ -198,7 +198,7 @@ void func_0006FE60(void)
     extern float float_0_0;
     char func_00100D90(void);
     char func_00081290(void);
-    void func_00110330(int, int);
+    void node_set_enabled(int, int);
     void func_0013ADF0(int);
     int func_0009A8D0(int, int);
     int func_0011BDD0(int, int);
@@ -238,7 +238,7 @@ void func_0006FE60(void)
             case 0x200:
                 obj = *(int *)(obj + 0x234);
                 if (obj != 0)
-                    func_00110330(*(int *)(obj + 0x2c), 1);
+                    node_set_enabled(*(int *)(obj + 0x2c), 1);
                 break;
             }
         }

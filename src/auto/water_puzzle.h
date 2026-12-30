@@ -5,7 +5,7 @@
 void func_000DEC50(int door, int b, int c, int d);
 void func_000DED00(undefined4 param_1);
 void func_000DF3F0(void);
-void func_00110330(int, int);
+void node_set_enabled(int, int);
 
 extern int g_waterPipes[], g_waterPipeSounds[];
 extern int D_0031FD00[], D_0031FD4C[], D_0031FDE8[];
@@ -49,7 +49,7 @@ extern int D_0031FD90, D_0031FD94, D_0031FD98, D_0031FD9C, D_0031FDA0, D_0031FDA
 #define LIGHT(flag, mesh, on) \
   do { \
     flag = (on); \
-    func_00110330(mesh, (on)); \
+    node_set_enabled(mesh, (on)); \
   } while (0)
 #endif
 

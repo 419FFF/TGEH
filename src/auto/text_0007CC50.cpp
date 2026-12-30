@@ -310,7 +310,7 @@ void __cdecl _func_0007D5E0(void)
     extern float D_002FAD68[], D_002FAD28[], D_002FAC98[];
     extern int D_002FACD8[];
     int func_00110300(int, char *, int);
-    void func_00110330(int, int);
+    void node_set_enabled(int, int);
     int func_0011BDD0(int, int);
     void func_0012F120(void *);
     float func_00131760(void);
@@ -322,12 +322,12 @@ void __cdecl _func_0007D5E0(void)
             if (h != 0) {
                 D_002FAD68[i] += 1.0f / 60.0f;
                 if (D_002FAD18[i] == 1 && D_002FAD68[i] > D_002FAD28[i]) {
-                    func_00110330(h, 0);
+                    node_set_enabled(h, 0);
                     D_002FAD18[i] = 0;
                     D_002FAD68[i] = 0;
                 }
                 if (D_002FAD18[i] == 0 && D_002FAD68[i] > D_002FAC98[i]) {
-                    func_00110330(h, 1);
+                    node_set_enabled(h, 1);
                     D_002FAD18[i] = 1;
                     D_002FAD68[i] = 0;
                 }

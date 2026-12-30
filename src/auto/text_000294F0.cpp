@@ -26,7 +26,7 @@ void func_000294F0(int param_1)
   void func_000124E0(int, float *, int, float);
   void object_start_reaction_timer(int, float, int, int);
   void func_0007A4D0(int, int);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void func_0007A5C0(int, int);
   int find_area_by_name(int);
   void node_unlink(int, int);
@@ -150,7 +150,7 @@ void func_000294F0(int param_1)
     if (!*(char *)(p + 0x175)) {
       s[0] = 0xb;
       func_0007A4D0(p, p);
-      func_00110330(*(int *)(p + 0x2c), 0);
+      node_set_enabled(*(int *)(p + 0x2c), 0);
       s[0x1d] = 0;
       s[0x1e] = 0x40000000;
     }

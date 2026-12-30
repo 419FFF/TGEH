@@ -56,7 +56,7 @@ void func_000D65D0(void)
   int func_000D51E0(...), func_000A2E30(...);
   int func_0013B380(...), func_00131370(...), func_000F86E0(...), func_000688D0(...);
   int func_0009D780(...), func_0011BED0(...), func_0009D9E0(...), func_000D52C0(...), func_0013E469(...);
-  int func_0009CBF0(...), func_00110300(...), func_000D5250(...), func_00110330(...);
+  int func_0009CBF0(...), func_00110300(...), func_000D5250(...), node_set_enabled(...);
   int func_00131310(...);
   int func_000D54E0(...), vec3_rotate(...), vec3_add(...), body_save_prev_matrices(...), object_get_property(...);
   int func_0002D7B0(...), node_unlink(...), node_link(...), func_000B5520(...), func_000687C0(...);
@@ -131,7 +131,7 @@ void func_000D65D0(void)
     node_copy_front_matrix(node, &matrix);
     func_000D5250(node, &D_0031D980[i].world);
     matrix_copy(D_0031D980[i].home.m, D_0031D980[i].world.m);
-    func_00110330(D_0031D980[i].node, 1);
+    node_set_enabled(D_0031D980[i].node, 1);
   }
   D_0031E4CC = 1000.0f;
   D_0031BB80.node = func_00110300(*(int *)(D_0031BA60 + 0x2c), &D_001DAEB0, 0x18);

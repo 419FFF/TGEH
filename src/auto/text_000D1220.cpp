@@ -288,7 +288,7 @@ void func_000D1AF0(void)
   extern char D_001DAA3C, D_001DAB78, D_001DAB68;
   void func_000CBAB0(void);
   char func_000CC4F0(int);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void func_000CBA10(int);
   int func_001031C0(int, void *);
   void func_00103990(int, int);
@@ -321,9 +321,9 @@ void func_000D1AF0(void)
       if (func_000CC4F0(cur[-3]) && i != D_0031A944[0] && !*(char *)(cur - 2)) {
         D_0031A9F5 = 1;
         _ReadWriteBarrier();
-        func_00110330(*cur, 0);
+        node_set_enabled(*cur, 0);
       } else
-        func_00110330(*cur, 1);
+        node_set_enabled(*cur, 1);
       cur += 0x30;
       i++;
     } while (cur != (int *)&D_0031A94C);

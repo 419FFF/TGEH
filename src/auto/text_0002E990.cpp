@@ -9,7 +9,7 @@ extern int _D_002EDBE0, _D_002EDBE4, _D_002EDBE8, _D_002EDBF0;
 
 #pragma optimize("y", on)
 extern void __cdecl _func_0009C1F0(int, int);
-extern void __cdecl _func_00110330(int, int);
+extern void __cdecl node_set_enabled(int, int);
 extern void __cdecl _func_00099EB0(int);
 extern void __cdecl node_set_opacity(int, float, int);
 extern void __cdecl anim_play(int, int, int, int, int, int);

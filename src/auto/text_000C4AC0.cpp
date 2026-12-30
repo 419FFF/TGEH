@@ -205,18 +205,18 @@ void func_000C51B0(void)
 #pragma optimize("", on)
 void func_000C54B0(void)
 {
-  int func_00110330(int, bool);
+  int node_set_enabled(int, bool);
   extern int D_003159A0, D_00314FF8, D_003159D0, D_00315A60, D_00315AF0, D_00315B80, D_00315C10, D_00315730, D_00315770, D_003157B0, D_003157F0, D_00315830, D_00315870, D_003158B0, D_003158F0, D_00315930, D_00315970;
   extern int D_00315030[]; extern char D_003159D4, D_00315CA4;
   int *e; char *s;
   if (D_003159A0 > 0) {
-    if (D_003159A0 & 2) func_00110330(*(int*)(D_00314FF8 + 0x2c), 0);
-    else func_00110330(*(int*)(D_00314FF8 + 0x2c), 1);
+    if (D_003159A0 & 2) node_set_enabled(*(int*)(D_00314FF8 + 0x2c), 0);
+    else node_set_enabled(*(int*)(D_00314FF8 + 0x2c), 1);
   }
   e = D_00315030; s = &D_003159D4;
   do {
-    func_00110330(e[-5], *(int*)(s - 4) == 0 && *s != 0);
-    func_00110330(e[0], *(int*)(s - 4) != 0 && *s != 0);
+    node_set_enabled(e[-5], *(int*)(s - 4) == 0 && *s != 0);
+    node_set_enabled(e[0], *(int*)(s - 4) != 0 && *s != 0);
     s += 0x90; e++;
   } while ((int)s < (int)&D_00315CA4);
   if (D_003159D0) D_003159D0--;

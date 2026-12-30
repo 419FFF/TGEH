@@ -54,7 +54,7 @@ void _func_00064F40(void)
   int func_001313C0(int);
   float Cos(float);
   float Sin(float);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int func_0012F120(...);
   int vec3_sub_in_place(...);
   int func_0012FE20(float *, float, float, float);
@@ -112,7 +112,7 @@ void _func_00064F40(void)
     if (keyframe_hold_timer < float_0_0) {
       keyframe_state = 0;
       keyframe_time = 0.0f;
-      func_00110330(*(int *)(keyframe_target + 0x2c), 1);
+      node_set_enabled(*(int *)(keyframe_target + 0x2c), 1);
     }
   } else if (keyframe_state == 0) {
     blend = 1.0f;
@@ -164,7 +164,7 @@ void _func_00064F40(void)
     keyframe_time = 0.0f;
     node_set_matrix(*(int *)(keyframe_target + 0x2c), D_002F76B0, 0);
     node_commit_matrix(*(int *)(keyframe_target + 0x2c));
-    func_00110330(*(int *)(keyframe_target + 0x2c), 0);
+    node_set_enabled(*(int *)(keyframe_target + 0x2c), 0);
     break;
   }
 }

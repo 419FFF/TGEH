@@ -27,7 +27,7 @@ void func_000F86E0(int param_1)
   int func_0001CB50(...);
   int func_00088940(...);
   int func_000F8680(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   undefined4 *puVar1;
   int iVar2;
   int iVar3;
@@ -59,7 +59,7 @@ void func_000F86E0(int param_1)
     } while (param_1 != 0);
     func_00088940(*(undefined4 *)(iVar3 + 0xe0),1);
     func_000F8680(*(undefined4 *)(iVar3 + 0xe0));
-    func_00110330(*(undefined4 *)(iVar3 + 0xe0),0);
+    node_set_enabled(*(undefined4 *)(iVar3 + 0xe0),0);
     *(undefined1 *)(iVar3 + 0x284) = 0;
     *(undefined1 *)(iVar3 + 0x285) = 0;
   }
@@ -135,7 +135,7 @@ void _func_000F8870(int group)
     int func_00013790(...);
     int heap_free(...);
     int func_000F8810(...);
-    int func_00110330(...);
+    int node_set_enabled(...);
     int **node;
     int item;
     int new_marker;
@@ -162,7 +162,7 @@ void _func_000F8870(int group)
             *(int *)(group + 0x278) = new_marker;
         }
         func_000F8810(*(int *)(group + 0xe0));
-        func_00110330(*(int *)(group + 0xe0), 1);
+        node_set_enabled(*(int *)(group + 0xe0), 1);
         list = (int *)(group + 0x294);
         pass = 6;
         do {

@@ -184,7 +184,7 @@ extern int _D_003104B4;
 extern int g_objects[];
 int strnicmp_ci(char *, char *, int);
 char _func_0009CE20(char *, int);
-void _func_00110330(int, int);
+void node_set_enabled(int, int);
 void _func_000F8FA0(int);
 void _func_0009D1A0(int p)
 {
@@ -204,7 +204,7 @@ void _func_0009D1A0(int p)
                 }
             }
         }
-        _func_00110330(*(int *)(p + 0x2c), 1);
+        node_set_enabled(*(int *)(p + 0x2c), 1);
         _func_000F8FA0(p);
     }
 }
@@ -215,7 +215,7 @@ void func_0009D2B0(int p)
 {
   extern unsigned int D_003104B4;
   extern int g_objects[];
-  int strnicmp_ci(...), func_0013E600(...), func_00110330(...), func_000F8FA0(...);
+  int strnicmp_ci(...), func_0013E600(...), node_set_enabled(...), func_000F8FA0(...);
   char buf[256];
   unsigned int i;
   strcpy(buf, *(char **)(p + 0xc));
@@ -232,7 +232,7 @@ void func_0009D2B0(int p)
       }
     }
   }
-  func_00110330(*(int *)(p + 0x2c), 0);
+  node_set_enabled(*(int *)(p + 0x2c), 0);
   func_000F8FA0(p);
 }
 

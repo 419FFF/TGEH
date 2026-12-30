@@ -56,7 +56,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     float func_0012E8C0(float *, float *);
     void vec3_scale(float *, float *, float);
     char segment_clip_aabb(float *, float *, float *, float *);
-    void func_00110330(int, int);
+    void node_set_enabled(int, int);
     void func_000ECB20(int, float, float);
     void func_0004F290(int);
     char func_00011D20(char *);
@@ -166,7 +166,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                                 if (segment_clip_aabb(v40, v50, v60, 0) && !(*(char *)(st[0x9d] + 0x20) & 1)) {
                                     D_002EF4C8 = 1;
                                     if (doit) {
-                                        func_00110330(st[0x9d], 0);
+                                        node_set_enabled(st[0x9d], 0);
                                         func_000ECB20(0, 60.0f, 0.2f);
                                         if (*(char *)(st[0x9c] + 0x20) & 1) {
                                             func_0004F290(hit[0]);
@@ -191,7 +191,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                                 if (segment_clip_aabb(v60, v50, v40, 0) && !(*(char *)(st[0x9c] + 0x20) & 1)) {
                                     D_002EF4C8 = 1;
                                     if (doit) {
-                                        func_00110330(st[0x9c], 0);
+                                        node_set_enabled(st[0x9c], 0);
                                         func_000ECB20(0, 60.0f, 0.2f);
                                         if (*(char *)(st[0x9d] + 0x20) & 1) {
                                             func_0004F290(hit[0]);

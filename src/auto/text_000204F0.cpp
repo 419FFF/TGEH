@@ -289,7 +289,7 @@ void func_00020CE0(int param_1)
 void func_00020D20(int p)
 {
   int node_unlink(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int node_set_opacity(...);
   struct Slot { int unk_0x00[16]; };
   struct Slots { Slot *base; int index; };
@@ -302,7 +302,7 @@ void func_00020D20(int p)
     if (entry != 0) {
       node_unlink(object, *entry);
     }
-    func_00110330(slot->unk_0x00[12], 0);
+    node_set_enabled(slot->unk_0x00[12], 0);
     node_set_opacity(slot->unk_0x00[12], 0x3f800000, 1);
     slot->unk_0x00[27] = 0;
     *(int *)(self + 0xc4) = 0xff;
@@ -319,7 +319,7 @@ void func_00020D20(int p)
 
 void func_00020DC0(int p)
 {
-  int func_00020D20(...); int node_copy_front_matrix(...); int func_00110330(...);
+  int func_00020D20(...); int node_copy_front_matrix(...); int node_set_enabled(...);
   float func_000A2310(...);
   int node_set_matrix(...); int node_commit_matrix(...); int node_link(...);
   int func_000A22B0(int *, int, int, int, float, int);
@@ -331,7 +331,7 @@ void func_00020DC0(int p)
   int parent = **(int **)(*(int *)(p + 0x2c) + 0x2c);
   SlotSet *set = *(SlotSet **)(ctx + 0xc0);
   node_copy_front_matrix(*(int *)(p + 0x2c), mtx);
-  func_00110330(*(int *)(p + 0x2c), 0);
+  node_set_enabled(*(int *)(p + 0x2c), 0);
   unsigned int best = 0xff;
   float bestTime = -1.0f;
   unsigned int i;
@@ -349,7 +349,7 @@ void func_00020DC0(int p)
   }
   set->slots[i].owner = p;
   *(unsigned int *)(ctx + 0xc4) = i;
-  func_00110330(set->slots[i].model, 1);
+  node_set_enabled(set->slots[i].model, 1);
   node_set_matrix(set->slots[i].model, mtx, 0);
   node_commit_matrix(set->slots[i].model);
   node_link(parent, set->slots[i].model, 8);
@@ -373,7 +373,7 @@ int func_00020F20(char *name)
   int set_asset_path(...);
   int model_load_file(...);
   int func_00110170(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int list_push_front(...);
   int stricmp_ci(...);
   int *node;
@@ -407,7 +407,7 @@ int func_00020F20(char *name)
     model_load_file(path, &params);
     *slot = params.mesh;
     func_00110170(params.mesh);
-    func_00110330(*slot, 0);
+    node_set_enabled(*slot, 0);
   }
   set_asset_path(&D_001D29C7);
   list_push_front(&g_model_cache, obj, obj);

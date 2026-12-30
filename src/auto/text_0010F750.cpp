@@ -490,7 +490,7 @@ int func_00110300(int param_1,int param_2,int param_3)
  return r;
 }
 
-void func_00110330(int p,unsigned char flag)
+void node_set_enabled(int p,unsigned char flag)
 {
  int node;
  if(flag) *(unsigned short *)(p+0x20) &= ~1; else *(unsigned short *)(p+0x20) |= 1;

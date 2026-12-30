@@ -9,7 +9,7 @@ int _func_00056C00(int,int*);
 extern int _D_001D2ACC,_D_001D3518,_D_001D3314,_D_001D2C3C,str_seen_heard_attack;
 extern float frame_time,float_0_0,float_1_0;
 extern int _D_001D2950,_D_001D34FC,_D_001D34E0,_D_001D3448,_D_0000FFFF,_D_0030809C;
-int _func_00099EB0(...),_func_00022BD0(...),_func_000A1D10(...),node_unlink(...),node_get_scene(...),node_link(...),_func_000A1F50(...),anim_play(...),_func_00115100(...),mesh_get_bone_matrix(...),node_copy_front_matrix(...),MatrixMultiplyInPlace(...),_func_00130590(...),node_set_matrix(...),_func_00110330(...),node_commit_matrix(...),_func_000F8FA0(...),_func_00014DB0(...);
+int _func_00099EB0(...),_func_00022BD0(...),_func_000A1D10(...),node_unlink(...),node_get_scene(...),node_link(...),_func_000A1F50(...),anim_play(...),_func_00115100(...),mesh_get_bone_matrix(...),node_copy_front_matrix(...),MatrixMultiplyInPlace(...),_func_00130590(...),node_set_matrix(...),node_set_enabled(...),node_commit_matrix(...),_func_000F8FA0(...),_func_00014DB0(...);
 float _func_000A1EE0(...);
 int object_start_reaction_timer(...),_func_0004F290(...),_func_00014D90(...),enemy_sense_player(...),_func_0004F1D0(...),anim_is_playing(...),_func_000473B0(...),_func_0012F120(...),_func_00068DA0(...),_func_0013E469(...),_func_00103210(...),sound_play(...),_func_0012F5B0(...),vec3_add_to(...),_func_00069540(...),_func_0012F7A0(...),_func_00069E60(...),vec3_sub(...),vec3_rotate(...),vec3_sub_in_place(...);
 float _func_00011D40(...),_func_00022C10(...),_func_000A2310(...),_func_00012070(...),fabs_f(...);
@@ -38,7 +38,7 @@ void func_00022D70(int a, int *p)
                 p[0] = 9;
                 if (p[0xaf]) {
                     _func_00014D90(p[0xaf]);
-                    _func_00110330(*(int *)(p[0xaf] + 0x2c), 0);
+                    node_set_enabled(*(int *)(p[0xaf] + 0x2c), 0);
                     p[0xaf] = 0;
                 }
             }
@@ -126,7 +126,7 @@ void func_00022D70(int a, int *p)
         _func_00130590(m1);
         node_set_matrix(*(int *)(p[0xaf] + 0x2c), m1, 0);
         if (t >= release && (*(unsigned char *)(*(int *)(p[0xaf] + 0x2c) + 0x20) & 1)) {
-            _func_00110330(*(int *)(p[0xaf] + 0x2c), 1);
+            node_set_enabled(*(int *)(p[0xaf] + 0x2c), 1);
             node_commit_matrix(*(int *)(p[0xaf] + 0x2c));
             _func_000F8FA0(p[0xaf]);
         }
@@ -320,7 +320,7 @@ void func_00023720(int ent, int *ai)
             _func_00130590(hand_mtx);
             node_set_matrix(*(int *)(ai[0xaf] + 0x2c), hand_mtx, 0);
             if (anim_t[0] >= anim_t[1] && (*(unsigned char *)(*(int *)(ai[0xaf] + 0x2c) + 0x20) & 1)) {
-                _func_00110330(*(int *)(ai[0xaf] + 0x2c), 1);
+                node_set_enabled(*(int *)(ai[0xaf] + 0x2c), 1);
                 node_commit_matrix(*(int *)(ai[0xaf] + 0x2c));
                 _func_000F8FA0(ai[0xaf]);
             }

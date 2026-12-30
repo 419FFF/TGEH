@@ -105,7 +105,7 @@ void func_000AC230(void)
     float *func_0009C7A0(int, char *, int);
     unsigned char func_0009F820(void);
     int *func_000F9280(char *);
-    int func_00110330(int, int);
+    int node_set_enabled(int, int);
     int find_area_by_name(char *);
     void remove_area_link_by_name(char *, char *);
     void add_manual_area_link(int, int);
@@ -145,14 +145,14 @@ void func_000AC230(void)
     D_003138D0[1] = func_000F9280(D_001D8514);
     D_003138D0[2] = func_000F9280(D_001D8504);
     D_003138D0[3] = func_000F9280(D_001D84F4);
-    func_00110330(*D_003138B8[0], 1);
-    func_00110330(*D_003138B8[1], 1);
-    func_00110330(*D_003138B8[2], 1);
-    func_00110330(*D_003138B8[3], 1);
-    func_00110330(*D_003138D0[0], 0);
-    func_00110330(*D_003138D0[1], 0);
-    func_00110330(*D_003138D0[2], 0);
-    func_00110330(*D_003138D0[3], 0);
+    node_set_enabled(*D_003138B8[0], 1);
+    node_set_enabled(*D_003138B8[1], 1);
+    node_set_enabled(*D_003138B8[2], 1);
+    node_set_enabled(*D_003138B8[3], 1);
+    node_set_enabled(*D_003138D0[0], 0);
+    node_set_enabled(*D_003138D0[1], 0);
+    node_set_enabled(*D_003138D0[2], 0);
+    node_set_enabled(*D_003138D0[3], 0);
     door_sfx_played[0] = 0;
     door_sfx_played[1] = 0;
     door_sfx_played[2] = 0;
@@ -221,8 +221,8 @@ void func_000AC230(void)
     D_003138B4 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D8338, 0);
     D_00313818 = 0;
     D_00313880 = 120;
-    func_00110330(D_00313800, 1);
-    func_00110330(D_003138B4, 0);
+    node_set_enabled(D_00313800, 1);
+    node_set_enabled(D_003138B4, 0);
     func_000CA850();
     func_0006FD50(D_001D8328);
     func_0006FD50(D_001D8318);
@@ -249,7 +249,7 @@ void door_update_all()
     extern char door_sfx_played[4];
     extern DoorActor *door_hit_actors[], *D_00307DF8;
     extern int D_00313908, door_hit_count;
-    int func_00110330(int, int);
+    int node_set_enabled(int, int);
     int func_00103990(int, int);
     void func_0012F120(void *);
     void vec3_sub_in_place(void *, void *);
@@ -279,8 +279,8 @@ void door_update_all()
                 D_00307DF4 = 0.01f;
                 if (D_00313908) func_00103990(D_00313908, 0);
             } else if (door_sfx_played[i] == 0 && door_open_progress[i] > 0.5f) {
-                func_00110330(*D_003138B8[i], 0);
-                func_00110330(*D_003138D0[i], 1);
+                node_set_enabled(*D_003138B8[i], 0);
+                node_set_enabled(*D_003138D0[i], 1);
                 door_sfx_played[i] = 1;
             }
             func_0012F120(&door_mtx);
@@ -373,13 +373,13 @@ void func_000ACE50(float *pos) {
 
 #pragma optimize("a", on)
 void func_000ACF20(void) {
- int func_001006C0(...); void door_update_all(void); int func_00110330(...);
+ int func_001006C0(...); void door_update_all(void); int node_set_enabled(...);
  extern int D_003138FC,D_00313880,D_00313818,D_00313800,D_003138B4,D_003138E8,g_scene;
  extern struct { char pad[0x20]; unsigned short flags; } *D_00313900;
  func_001006C0(D_003138FC); door_update_all();
  if (--D_00313880 == 0) { D_00313818 = (D_00313818 == 0); D_00313880=0x78;
-   if (!D_00313818) { func_00110330(D_00313800,D_00313818); func_00110330(D_003138B4,1); }
-   else { func_00110330(D_00313800,1); func_00110330(D_003138B4,0); }
+   if (!D_00313818) { node_set_enabled(D_00313800,D_00313818); node_set_enabled(D_003138B4,1); }
+   else { node_set_enabled(D_00313800,1); node_set_enabled(D_003138B4,0); }
  }
  if (g_scene == D_003138E8) { D_00313900->flags |= 1; return; }
  D_00313900->flags &= 0xfffe;

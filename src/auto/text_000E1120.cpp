@@ -13,7 +13,7 @@ void func_000E1120(void)
   extern char D_001DBB54, D_0031FE40, D_001DBB44, D_001DBB34, D_001DBB24, D_001DBB14, D_001DBB04;
   extern char D_001D6B24, D_001D6B1C, D_001D6B14, D_001D6B0C;
   extern unsigned short D_0031151E;
-  int func_00110300(...), node_copy_front_matrix(...), func_00103210(...), func_0009CBE0(...), func_00110330(...);
+  int func_00110300(...), node_copy_front_matrix(...), func_00103210(...), func_0009CBE0(...), node_set_enabled(...);
   int h, s;
   h = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBB54, 0);
   D_0031FE80 = h;
@@ -35,9 +35,9 @@ void func_000E1120(void)
   D_0031FE98 = func_00110300(s, &D_001D6B1C, 0);
   D_0031FE9C = func_00110300(s, &D_001D6B14, 0);
   D_0031FEA0 = func_00110300(s, &D_001D6B0C, 0);
-  func_00110330(D_0031FE94, 1);
-  func_00110330(D_0031FE98, 1);
-  func_00110330(D_0031FE9C, 1);
-  func_00110330(D_0031FEA0, 1);
+  node_set_enabled(D_0031FE94, 1);
+  node_set_enabled(D_0031FE98, 1);
+  node_set_enabled(D_0031FE9C, 1);
+  node_set_enabled(D_0031FEA0, 1);
 }
 #pragma optimize("", on)

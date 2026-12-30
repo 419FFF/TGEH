@@ -109,7 +109,7 @@ void func_000D3A60(void)
   int func_0009CBE0(const char *);
   int *func_0009C7A0(int, const char *, int);
   int func_00110300(int, const char *, int);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void func_000D5250(int, void *);
   void func_0012F120(void *);
   void func_0010FF70(int, void *);
@@ -177,7 +177,7 @@ void func_000D3A60(void)
   func_000D5250(D_0031AE80, D_0031AE90);
   D_0031B7D0 = *func_0009C7A0(magnet, "OnWobbleBase", 0);
   D_0031B7D4 = *func_0009C7A0(magnet, "OnWobbleRange", 0);
-  func_00110330(D_0031AE80, 0);
+  node_set_enabled(D_0031AE80, 0);
   node_copy_front_matrix(D_0031AD00, D_0031AD50);
   node_copy_front_matrix(D_0031ADF0, D_0031AE40);
   node_copy_front_matrix(D_0031AE80, D_0031AED0);

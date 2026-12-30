@@ -165,7 +165,7 @@ void func_000F6210(int p1)
   extern char D_001DCEA0[];
   int stricmp_ci(...);
   int func_0011BDD0(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   struct Node
   {
     int obj;
@@ -241,9 +241,9 @@ void func_000F6210(int p1)
 
     }
     --(*((unsigned short *) ((*pp) + 0x2a)));
-    func_00110330(D_00324924, 0);
+    node_set_enabled(D_00324924, 0);
   }
 }
 
-void __cdecl _func_000F6360(void) { extern int _D_00324924,_D_003248C4; extern int __cdecl _func_0011BDD0(int,int); extern void __cdecl _func_00110330(int,int); int *p; int r; unsigned int i; int j; if(!_D_00324924||!_D_003248C4)goto done; p=(int *)(_D_003248C4+0xe0); r=_func_0011BDD0(*p,0); if(r){ *(unsigned short *)(r+6)=0; for(i=0;i<*(unsigned short *)(r+4);i++){ j=*(int *)(*(int *)(r+8)+0x28+i*0x30); if(j)*(int *)(j+0x54)=1; } } *(short *)(*p+0x2a)-=1; _func_00110330(_D_00324924,1); done:_D_00324924=0;_D_003248C4=0; }
+void __cdecl _func_000F6360(void) { extern int _D_00324924,_D_003248C4; extern int __cdecl _func_0011BDD0(int,int); extern void __cdecl node_set_enabled(int,int); int *p; int r; unsigned int i; int j; if(!_D_00324924||!_D_003248C4)goto done; p=(int *)(_D_003248C4+0xe0); r=_func_0011BDD0(*p,0); if(r){ *(unsigned short *)(r+6)=0; for(i=0;i<*(unsigned short *)(r+4);i++){ j=*(int *)(*(int *)(r+8)+0x28+i*0x30); if(j)*(int *)(j+0x54)=1; } } *(short *)(*p+0x2a)-=1; node_set_enabled(_D_00324924,1); done:_D_00324924=0;_D_003248C4=0; }
 

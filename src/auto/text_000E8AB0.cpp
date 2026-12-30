@@ -27,7 +27,7 @@ void func_000E8AB0(void)
  int func_000A1D10(int,int,int,void*,float,int); int node_set_matrix(...); int object_deactivate(...); int func_0001B3F0(...);
  float func_000A1EE0(int); int func_00103210(...); int sound_play(...); int node_copy_front_matrix(...);
  int effect_set_x_rotation_minus_90(...); int effect_start(...); int func_00063F60(int,float,float); int sound_find(...);
- int func_001031A0(int,float); float func_00131760(void); int func_00110330(...); int *object_get_property(...);
+ int func_001031A0(int,float); float func_00131760(void); int node_set_enabled(...); int *object_get_property(...);
  int anim_play(int,int,int,int,int,float); float func_000A2310(int); int func_00102E80(...); int func_000E7E00(int,int,float);
  int anim_is_playing(...); int func_0005CCC0(...); int func_00103F20(...); int func_000A05D0(...);
  int func_0001B520(...); int node_commit_matrix(...); int func_000A0690(...); int func_00107C40(...);
@@ -99,7 +99,7 @@ void func_000E8AB0(void)
     sound_play(sound_find(D_00323500[i].obj, &D_001DC518), 1);
     D_00323500[i].f50 = func_00131760() * 500.0f;
     D_00323500[i].f54 = 0;
-    func_00110330(object_node(D_00323500[i].obj), 1);
+    node_set_enabled(object_node(D_00323500[i].obj), 1);
    }
    D_00323B00 = 0.0f;
   }

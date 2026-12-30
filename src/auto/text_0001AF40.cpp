@@ -12,7 +12,7 @@ struct Model_0001B0D0 { int unk0[3]; char name[32]; short refCount; unsigned sho
 void model_acquire_animation_slot(int param_1)
 {
   int node_copy_front_matrix(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   extern int D_003268B0;
   float func_000A2310(...);
   int model_release_animation_slot(...);
@@ -35,7 +35,7 @@ void model_acquire_animation_slot(int param_1)
   iVar5 = *(int *)(param_1 + 0x114);
   uVar1 = **(int **)(*(int *)(param_1 + 0x2c) + 0x2c);
   node_copy_front_matrix(*(int *)(param_1 + 0x2c), local_50);
-  func_00110330(*(int *)(param_1 + 0x2c), 0);
+  node_set_enabled(*(int *)(param_1 + 0x2c), 0);
   iVar2 = *(int *)(param_1 + 0x2c);
   if (*(unsigned char *)(iVar2 + 0x22) == D_003268B0) {
     local_60 = *(int *)(iVar2 + 0x124);
@@ -76,7 +76,7 @@ void model_acquire_animation_slot(int param_1)
   *(int *)(iVar5 + 0x6c) = param_1;
   *(unsigned int *)(param_1 + 0x118) = uVar4;
   func_0009C1F0(*(int *)(iVar5 + 0x30), local_60);
-  func_00110330(*(int *)(iVar5 + 0x30), 1);
+  node_set_enabled(*(int *)(iVar5 + 0x30), 1);
   node_set_matrix(*(int *)(iVar5 + 0x30), local_50, 0);
   node_commit_matrix(*(int *)(iVar5 + 0x30));
   node_link(uVar1, *(int *)(iVar5 + 0x30), 8);
@@ -98,7 +98,7 @@ int _func_0001B0D0(char *name, unsigned short count)
   int set_asset_path(...);
   int model_load_file(...);
   int func_00110170(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int list_push_front(...);
   int stricmp_ci(...);
   S_0001B0D0_node *node;
@@ -133,7 +133,7 @@ int _func_0001B0D0(char *name, unsigned short count)
     model_load_file(path, &params);
     part->mesh = params.mesh;
     func_00110170(params.mesh);
-    func_00110330(part->mesh, 0);
+    node_set_enabled(part->mesh, 0);
   }
   set_asset_path(&D_001D29C7);
   list_push_front(&g_model_list, model, model);

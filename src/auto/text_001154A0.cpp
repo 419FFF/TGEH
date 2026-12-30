@@ -91,7 +91,7 @@ char func_001156F0(unsigned char *blend, unsigned char *inst)
   int func_0011BDD0(...);
   int func_00116490(...);
   int func_0012B140(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int mesh_get_bone_matrix(...);
   int func_001151F0(...);
   int matrix_multiply(...);
@@ -143,9 +143,9 @@ char func_001156F0(unsigned char *blend, unsigned char *inst)
         blended[14] += pose[14] * s;
         if (node == *(int **)(blend + 4)) {
           if (*(char *)(key[0] + *(int *)(anim + 8)) != 0)
-            func_00110330(inst, 0);
+            node_set_enabled(inst, 0);
           else
-            func_00110330(inst, 1);
+            node_set_enabled(inst, 1);
         }
         --*(short *)(*(int *)(clip + 0x30) + 0x2a);
         if (weight <= 0.0f)

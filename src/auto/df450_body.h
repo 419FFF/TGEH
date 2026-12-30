@@ -11,7 +11,7 @@
   void MatrixMultiplyInPlace(void *, void *);
   void func_0012E590(void *, int);
   void node_set_matrix(int, void *, int);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void func_000F9C00(int, char *);
   void func_00116130(int, float);
   __declspec(align(16)) float rot[16];

@@ -151,7 +151,7 @@ void func_000E2870()
   };
   extern int path_map, D_00308158;
   extern char D_001DBD20, D_001DBD10, D_001DBCFC, D_001DBCEC, D_001DBCE0, D_001D5814, D_001DBCD8, D_001DBCD4, D_001DBCCC, D_001DBCC4, D_001DBCBC, D_001DBCB4, D_001DBCAC, D_001DBCA0, D_001DBC94;
-  int func_0013E469(...), func_0009CBE0(...), func_000D5360(...), func_00110300(...), node_copy_front_matrix(...), func_00110330(...);
+  int func_0013E469(...), func_0009CBE0(...), func_000D5360(...), func_00110300(...), node_copy_front_matrix(...), node_set_enabled(...);
   void func_000E25A0();
   char func_000D53E0(...);
   __declspec(align(16)) float matrix[4][4];
@@ -208,9 +208,9 @@ void func_000E2870()
   lights[0].glow = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBCAC, 0);
   lights[1].glow = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBCA0, 0);
   lights[2].glow = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBC94, 0);
-  func_00110330(lights[0].glow, 0);
-  func_00110330(lights[1].glow, 0);
-  func_00110330(lights[2].glow, 0);
+  node_set_enabled(lights[0].glow, 0);
+  node_set_enabled(lights[1].glow, 0);
+  node_set_enabled(lights[2].glow, 0);
 }
 
 void func_000E2BD0(void)

@@ -18,7 +18,7 @@ bool func_00125560(char *a, char *b)
   int func_00116490(...);
   int func_0012B140(...);
   extern float g_time;
-  int func_00110330(...);
+  int node_set_enabled(...);
   int func_0012F120(...);
   int matrix_multiply(...);
   extern int D_00329238;
@@ -53,9 +53,9 @@ bool func_00125560(char *a, char *b)
       total_weight += w;
       if (!(*(unsigned char *)(a + 0x1c) & 2) && entry == *(int ***)(a + 4)) {
         if (*((char *)bones[0] + *(int *)(anim + 8)))
-          func_00110330(b, 0);
+          node_set_enabled(b, 0);
         else
-          func_00110330(b, 1);
+          node_set_enabled(b, 1);
       }
       (*(short *)(*(char **)(clip + 0x30) + 0x2a))--;
       if (remaining <= 0.0f) break;

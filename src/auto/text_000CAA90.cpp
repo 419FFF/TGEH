@@ -60,7 +60,7 @@ void func_000CAC40(void)
 {
   int func_0013E469(...);
   int func_00110300(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int node_copy_front_matrix(...);
   extern char D_001DAA04;
   extern int D_00318D10;
@@ -77,7 +77,7 @@ void func_000CAC40(void)
     int k = i;
     func_0013E469(name, &D_001DAA04, i + 1);
     ((Blocks *)D_0031A96C)->obj[k] = func_00110300(*((int *) (D_00318D10 + 0x2c)), name, 0);
-    func_00110330(((Blocks *)D_0031A96C)->obj[k], 1);
+    node_set_enabled(((Blocks *)D_0031A96C)->obj[k], 1);
     ((Blocks *)D_0031A96C)->visible[k] = true;
   }
   for (i = 0; i < 7; i++)
@@ -247,7 +247,7 @@ void func_000CB2F0(void)
   extern int D_0031A96C[7];
   extern volatile char D_0031A9A4[7];
   extern int D_0031A9B0, D_0031A9C4, D_0031A9AC;
-  int node_set_opacity(...), func_00110330(...);
+  int node_set_opacity(...), node_set_enabled(...);
   struct Flag { bool b; };
   int i;
   Flag on;
@@ -272,7 +272,7 @@ void func_000CB2F0(void)
       val = 0x3f800000;
     }
     node_set_opacity(D_0031A96C[i], val, 1);
-    func_00110330(D_0031A96C[i], on);
+    node_set_enabled(D_0031A96C[i], on);
   }
 }
 

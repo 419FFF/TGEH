@@ -157,9 +157,9 @@ static __forceinline void turn_from(int door)
 
 extern int g_waterMeshes[];
 extern unsigned char g_waterMeshVisible[];
-extern "C++" void func_00110330(int, int);
+extern "C++" void node_set_enabled(int, int);
 
-#define show_water(n, on) (g_waterMeshVisible[n] = (on), func_00110330(g_waterMeshes[n], (on)))
+#define show_water(n, on) (g_waterMeshVisible[n] = (on), node_set_enabled(g_waterMeshes[n], (on)))
 
 extern int D_0031FD10, D_0031FD14, D_0031FE04, D_0031FE08, D_0031FE10, D_0031FE14;
 extern float D_0031FD34, D_0031FD38, D_0031FD40, D_0031FD44;
@@ -191,7 +191,7 @@ extern int D_0031FD90, D_0031FD94, D_0031FD98, D_0031FD9C, D_0031FDA0, D_0031FDA
 #define LIGHT(flag, snd, on) \
   do { \
     flag = (on); \
-    func_00110330(snd, (on)); \
+    node_set_enabled(snd, (on)); \
   } while (0)
 
 static __forceinline void fade_state(int &state, float &level, char on)
@@ -222,7 +222,7 @@ static __forceinline void fade_door(int &door, int &sb, float &lb, int &sc, floa
 static __forceinline void light_inline(char &flag, int mesh, int on)
 {
   flag = on;
-  func_00110330(mesh, on);
+  node_set_enabled(mesh, on);
 }
 
 /* old
@@ -300,7 +300,7 @@ static __forceinline void light_inline(char &flag, int mesh, int on)
   void MatrixMultiplyInPlace(void *, void *);
   void func_0012E590(void *, int);
   void node_set_matrix(int, void *, int);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void func_000F9C00(int, char *);
   void func_00116130(int, float);
   __m128 dummy = _mm_setzero_ps();

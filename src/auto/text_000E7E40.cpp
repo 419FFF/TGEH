@@ -18,7 +18,7 @@ extern char D_001DC58C, D_001DC578;
 extern int D_00323B68[];
 __forceinline void InitSlotsE87E0()
 {
-    int func_0013E469(...), func_0009CBE0(...), func_00103210(...), func_00110330(...);
+    int func_0013E469(...), func_0009CBE0(...), func_00103210(...), node_set_enabled(...);
     SlotE87E0 *slots = (SlotE87E0 *)D_00323B68;
     char buf[256];
     int i, obj;
@@ -27,7 +27,7 @@ __forceinline void InitSlotsE87E0()
         obj = func_0009CBE0(buf);
         slots[i].obj = obj;
         slots[i].value = 0.0f;
-        func_00110330(*(int *)(obj + 0x2c), 0);
+        node_set_enabled(*(int *)(obj + 0x2c), 0);
         func_0013E469(buf, &D_001DC578, i + 1);
         slots[i].tex = func_00103210(buf);
     }
@@ -240,7 +240,7 @@ void func_000E83C0(void) {
 
 void func_000E8630(void)
 {
-  int func_0005CCC0(...); int func_000E83C0(...); int func_00110330(...);
+  int func_0005CCC0(...); int func_000E83C0(...); int node_set_enabled(...);
   int node_set_matrix(...); int func_00086AA0(...); int object_get_property(...); int anim_play(...);
   extern int D_00323B6C[], D_00323E3C[];
   extern float D_003234E8, D_00323AA8, D_00323AF0, D_00323E44;
@@ -258,7 +258,7 @@ void func_000E8630(void)
   p = D_00323B6C;
   do {
     p[-1] = 0;
-    func_00110330(*(int *)(*p + 0x2c), 0);
+    node_set_enabled(*(int *)(*p + 0x2c), 0);
     p += 6;
   } while (p != D_00323E3C);
   D_00323B00 = 0.0f;
@@ -271,7 +271,7 @@ void func_000E8630(void)
     if (*p != 1) {
       *p = 8;
       p[1] = 0;
-      func_00110330(*(int *)(p[-1] + 0x2c), 0);
+      node_set_enabled(*(int *)(p[-1] + 0x2c), 0);
       D_003234E8 = 0.0f;
     }
     p += 0x18;
@@ -326,7 +326,7 @@ void func_000E87E0(void)
     extern int D_00323B68[];
     extern char D_00323E48, D_00323E49, D_00323E41;
     int find_object_by_name(...), set_asset_path(...), actor_build_anim_set(...), func_0013E469(...), func_0009CBE0(...);
-    int node_set_matrix(...), node_copy_front_matrix(...), object_activate(...), func_00103210(...), func_00110330(...);
+    int node_set_matrix(...), node_copy_front_matrix(...), object_activate(...), func_00103210(...), node_set_enabled(...);
     int node_unlink(...), node_link(...), object_deactivate(...), func_000687C0(...), func_000A0690(...);
     int func_0005CCC0(...), func_000E83C0(...);
     __declspec(align(16)) float m[16];
@@ -354,7 +354,7 @@ void func_000E87E0(void)
         node_copy_front_matrix(*(int *)(obj + 0x2c), m);
         game->targets[i].height = game->targets[i].m[13] - m[13];
         object_activate(obj);
-        func_00110330(*(int *)(obj + 0x2c), 0);
+        node_set_enabled(*(int *)(obj + 0x2c), 0);
     }
     D_00323AA0 = func_0009CBE0(&D_001DC474);
     D_00323AA4 = 4;
@@ -384,7 +384,7 @@ void func_000E87E0(void)
         obj = func_0009CBE0(buf2);
         slots->obj = obj;
         slots->value = 0.0f;
-        func_00110330(*(int *)(obj + 0x2c), 0);
+        node_set_enabled(*(int *)(obj + 0x2c), 0);
         func_0013E469(buf2, &D_001DC578, i);
         slots->tex = func_00103210(buf2);
         i++;

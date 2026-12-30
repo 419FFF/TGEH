@@ -20,7 +20,7 @@ struct ObjDesc { int f0, f4, f8; int name; unsigned char flags; char p11, p12; c
 extern unsigned D_003104B4, D_00308158, D_0030C498;
 extern SortEnt* g_objects[];
 extern int D_00313B54; extern int D_001D74D4; extern float float_0_0;
-int* object_get_property(...); void func_00110330(int, int);
+int* object_get_property(...); void node_set_enabled(int, int);
 int find_area_by_name(char*);
 static __forceinline int find_named(char* name) { return *name != 0 ? find_area_by_name(name) : 0; }
 extern "C" void _ReadWriteBarrier(void);
@@ -281,7 +281,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
     node_commit_matrix(*(int*)(obj + 0x2c));
   }
   p = (float*)object_get_property(obj, D_001D74A4, 0);
-  if (p && *p == 0.0f) func_00110330(*(int*)(obj + 0x2c), 0);
+  if (p && *p == 0.0f) node_set_enabled(*(int*)(obj + 0x2c), 0);
   unsigned int& i = (j = 0, j);
   for (; i < f->nchild; i++) {
     strcpy(buf, path);
@@ -335,7 +335,7 @@ unsigned int func_0009E450(unsigned int, unsigned int, char*, int, unsigned int)
 void func_000EBAE0(void);
 void func_0013E700(void*, unsigned, int, int (*)(const void*, const void*));
 int func_0009C2E0(const void*, const void*);
-void func_00110330(int, int);
+void node_set_enabled(int, int);
 void func_0009C300(void);
 void func_001053A0(void*);
 extern int D_00313B54; extern char D_003104D8[]; extern int D_001D74D4, D_001D32D8, D_001E39B0[]; extern float float_0_0;
@@ -369,7 +369,7 @@ void _func_0009EEA0(int a)
   func_0013E700(D_00308160, n, 4, func_0009C2E0);
   if (D_00324AF8 > 1) {
     for (i = 0; i < D_00324AF8; i++) {
-      if (D_00324968[i]->flag == 0) func_00110330(D_00324968[i]->h, 0);
+      if (D_00324968[i]->flag == 0) node_set_enabled(D_00324968[i]->h, 0);
     }
   }
   func_0009C300();

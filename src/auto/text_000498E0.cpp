@@ -368,7 +368,7 @@ void object_start_reaction_timer(void *, float, int, int);
 void func_000A22D0(int);
 void func_00099EB0(void *);
 void func_0007A4D0(int, int);
-void func_00110330(int, int);
+void node_set_enabled(int, int);
 void func_0007A5C0(int, int);
 int find_area_by_name(int);
 void node_unlink(int, int);
@@ -831,7 +831,7 @@ void _func_0004A580(int a)
     case 17:
         if (!CH(a, 0x175)) {
             func_0007A4D0(a, a);
-            func_00110330(IN(a, 0x2c), 0);
+            node_set_enabled(IN(a, 0x2c), 0);
             s->timer = 0.0f;
             s->duration = 2.0f;
             s->state = 18;

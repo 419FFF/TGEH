@@ -89,7 +89,7 @@ void object_start_reaction_timer(void *, float, int, int);
 void func_000A22D0(int);
 void func_0007A4D0(int, int);
 void func_0007A5C0(int, int);
-void func_00110330(int, int);
+void node_set_enabled(int, int);
 int find_area_by_name(int);
 void node_unlink(int, int);
 void node_link(int, int, int);
@@ -503,7 +503,7 @@ void _func_0004BAA0(int o)
     case 0x16:
         if (!*(char *)(o + 0x175)) {
             func_0007A4D0(o, o);
-            func_00110330(*(int *)(o + 0x2c), 0);
+            node_set_enabled(*(int *)(o + 0x2c), 0);
             SF(0x7c) = 0.0f;
             SF(0x80) = 2.0f;
             STATE = 0x17;

@@ -42,7 +42,7 @@ void func_000E5040(int trigger, int obj)
     void func_0012F610(void *, int);
     void node_set_matrix(int, void *, int);
     void node_commit_matrix(int);
-    void func_00110330(int, int);
+    void node_set_enabled(int, int);
     void node_copy_front_matrix(int, void *);
     float Vec3Normalize(void *, void *);
     void func_0012ED20(void *, void *, float);
@@ -75,7 +75,7 @@ void func_000E5040(int trigger, int obj)
             copyVecE5(&launch_mtx.m[12], &launch_pos);
             node_set_matrix(*(int *)(item->obj + 0x2c), &launch_mtx, 0);
             node_commit_matrix(*(int *)(item->obj + 0x2c));
-            func_00110330(*(int *)(item->obj + 0x2c), 1);
+            node_set_enabled(*(int *)(item->obj + 0x2c), 1);
         }
         case 2: {
             MtxE5 mtx;
@@ -107,7 +107,7 @@ void func_000E5040(int trigger, int obj)
             item->timer -= frame_time;
             if (item->timer < 0.0f) {
                 item->state = 0;
-                func_00110330(*(int *)(item->obj + 0x2c), 0);
+                node_set_enabled(*(int *)(item->obj + 0x2c), 0);
             }
             break;
         }
@@ -118,7 +118,7 @@ void func_000E5040(int trigger, int obj)
             item->timer -= frame_time;
             if (item->timer < 0.0f) {
                 item->state = 0;
-                func_00110330(*(int *)(item->obj + 0x2c), 0);
+                node_set_enabled(*(int *)(item->obj + 0x2c), 0);
             }
             node_copy_front_matrix(*(int *)(item->obj + 0x2c), &m);
             func_0012ED20(&tmp, &item->v, frame_time * item->speed);

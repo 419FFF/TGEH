@@ -9,7 +9,7 @@ float _func_00131760(void); void _func_0012FE20(float *, float, float, float); v
 void node_set_matrix(int, void *, int); void _func_00120B80(float *, int); void _func_000AA9D0(void); void stargate_draw_overlay(void);
 void _func_00120750(int, int); void draw_animated_object_lines(void); void _func_00088610(void); void _func_0008F7B0(void); void _func_001206B0(void);
 void _func_0003C360(void); void _func_000F46A0(void); void _func_00088630(void); void _func_000B6D90(void);
-void _func_00110330(int, int); void _func_0011FD20(void); int _func_0011F920(char *); void _func_000688D0(void); void _func_00095A30(int); void _func_0011F960(int);
+void node_set_enabled(int, int); void _func_0011FD20(void); int _func_0011F920(char *); void _func_000688D0(void); void _func_00095A30(int); void _func_0011F960(int);
 void _func_000630D0(void); void _func_000A0BA0(void); void __stdcall _func_0014F2F0(int); void __stdcall _func_0014BB30(int, int);
 void _func_00088680(void); void _func_0009A030(void); void _func_000450F0(void); void _func_000A7C00(void); void __stdcall _func_0014B1D0(int, int);
 void _func_000D8370(void); void _func_000A6570(void); void _func_00109830(void); void _func_000B6D10(void); void _func_000C2C20(void);
@@ -115,8 +115,8 @@ void func_0009ABD0(void)
     _func_00088630();
     _func_000B6D90();
     if (D_003248A0 && D_00324850) {
-        _func_00110330((int)D_003248A0, 1);
-        _func_00110330((int)D_00324850, 1);
+        node_set_enabled((int)D_003248A0, 1);
+        node_set_enabled((int)D_00324850, 1);
         n = 0;
         _func_0011FD20();
         for (p = D_003248A0; p; p = *(char **)p) {
@@ -131,12 +131,12 @@ void func_0009ABD0(void)
         _func_00095A30((int)D_003248A0);
         _func_000688D0();
         _func_0011F960(n);
-        _func_00110330((int)D_003248A0, 0);
-        _func_00110330((int)D_00324850, 0);
+        node_set_enabled((int)D_003248A0, 0);
+        node_set_enabled((int)D_00324850, 0);
     }
     if (D_00324924 && D_003248C4) {
-        _func_00110330((int)D_00324924, 1);
-        _func_00110330((int)D_003248C4, 1);
+        node_set_enabled((int)D_00324924, 1);
+        node_set_enabled((int)D_003248C4, 1);
         n = 0;
         _func_0011FD20();
         for (p = D_00324924; p; p = *(char **)p) {
@@ -151,8 +151,8 @@ void func_0009ABD0(void)
         _func_00095A30((int)D_00324924);
         _func_000688D0();
         _func_0011F960(n);
-        _func_00110330((int)D_00324924, 0);
-        _func_00110330((int)D_003248C4, 0);
+        node_set_enabled((int)D_00324924, 0);
+        node_set_enabled((int)D_003248C4, 0);
     }
     _func_000630D0();
     _func_000A0BA0();
@@ -221,7 +221,7 @@ void func_0009ABD0(void)
         node_get_front_matrix(D_00313B60, &cam);
     }
     for (k = 0; k < g_visible_count; k++)
-        _func_00110330(*(int *)(g_visible_objects[k] + 0x2c), 1);
+        node_set_enabled(*(int *)(g_visible_objects[k] + 0x2c), 1);
     _func_00067E00();
     if (door_settle_time > g_game_time)
         node_set_matrix(D_00313B60, D_00307D20, 0);

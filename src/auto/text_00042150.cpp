@@ -75,7 +75,7 @@ static __declspec(noinline) bool func_0002D4F0(SlideState *self)
     bool func_00089430(void);
     void func_00089320(int, int);
     void func_0002D450(char *);
-    void func_00110330(int, int);
+    void node_set_enabled(int, int);
 
     if (SLIDE_INPUT(D_00313B20).pressed && func_000B5850() && (func_0009F820() & 0x200)) {
         if (func_00089430()) {
@@ -111,7 +111,7 @@ static __declspec(noinline) bool func_0002D4F0(SlideState *self)
             self = *(SlideState **)(D_00307DF8 + 0x110);
             func_00089320(0, 1);
             func_0002D450(&D_001D3BE4);
-            func_00110330(self->shadow, 0);
+            node_set_enabled(self->shadow, 0);
             self->carrying = 0;
             self->state = 0x57;
             return true;
@@ -136,7 +136,7 @@ static __declspec(noinline) bool func_00040150(int gait, SlideState *self, char 
     void node_copy_front_matrix(int, void *);
     int func_00110300(int, char *, int);
     void func_00100270(int, int, Offset *, float, int);
-    void func_00110330(int, int);
+    void node_set_enabled(int, int);
     bool func_0003C260(char *, SlideState *, char *);
 
     if (gait == 0 && SLIDE_INPUT(D_00313AF4).pressed) {
@@ -160,12 +160,12 @@ static __declspec(noinline) bool func_00040150(int gait, SlideState *self, char 
                         offset.y = -60.0f;
                         offset.z = 0;
                         func_00100270(func_00110300(*(int *)(target + 0x2c), &D_001D460C, 0x18), 0, &offset, 0.8f, 0);
-                        func_00110330(self->shadow, 0);
+                        node_set_enabled(self->shadow, 0);
                         return true;
                     }
                 } else {
                     self->state = 0x34;
-                    func_00110330(self->shadow, 0);
+                    node_set_enabled(self->shadow, 0);
                 }
             }
         }
@@ -173,14 +173,14 @@ static __declspec(noinline) bool func_00040150(int gait, SlideState *self, char 
             char *target = find_object_by_name(&D_001D46D8);
             if ((*(char *)(*(int *)(target + 0x2c) + 0x20) & 1) && func_0003C260(object, self, target)) {
                 self->state = 0x39;
-                func_00110330(self->shadow, 0);
+                node_set_enabled(self->shadow, 0);
                 self->carrying = 0;
             }
         }
     }
     if (SLIDE_INPUT(D_00313AF4).pressed && (func_0009F820() & 4) && object == D_00307CFC) {
         self->state = 0x40;
-        func_00110330(self->shadow, 0);
+        node_set_enabled(self->shadow, 0);
         self->carrying = 0;
     }
     return false;
@@ -210,7 +210,7 @@ void slide_state_update(SlideObject *object, SlideState *self)
     void func_0002E300(void);
     void func_0006D7A0(SlideObject *, SlideMatrix *, SlideQuery *);
     bool func_00011D20(SlideObject *);
-    void func_00110330(int, int);
+    void node_set_enabled(int, int);
 
     switch (self->step) {
     case 0:
@@ -305,7 +305,7 @@ void slide_state_update(SlideObject *object, SlideState *self)
         self->arg.c = (query.flags >> 10) & 1;
         self->arg2 = query.water;
         self->state = 0x4c;
-        func_00110330(self->shadow, 0);
+        node_set_enabled(self->shadow, 0);
         self->carrying = 0;
     }
     moved = self->mtx.m[13] - moved;

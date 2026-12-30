@@ -133,7 +133,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
     void func_0002E300(void);
     void func_0006D7A0(SpinObject *, SpinMatrix *, SpinMove *);
     void MatrixStore(SpinMatrix *, SpinMatrix *);
-    void func_00110330(int, int);
+    void node_set_enabled(int, int);
     void object_start_reaction_timer(void *, float, int, int);
     int func_00103210(char *);
     void func_00103960(int, SpinObject *, int);
@@ -221,7 +221,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
                 state->velocity.y = 0;
                 state->velocity.z = 0;
                 _ReadWriteBarrier();
-                func_00110330(state->prop, 0);
+                node_set_enabled(state->prop, 0);
             }
             result = move.result;
         }
@@ -237,14 +237,14 @@ void func_00037780(SpinObject *hero, SpinState *state)
                 state->state = 4;
                 state->power = 1.0f;
                 SPIN_FROM_WATER(state) = 0;
-                func_00110330(state->prop, 0);
+                node_set_enabled(state->prop, 0);
                 return;
             }
         }
         if ((result & 0x10) && state->velocity.y < 0.0f && hero->size.y * 1.5f < move.ground) {
             state->ledgeHeight = move.ledge;
             state->state = 0x10;
-            func_00110330(state->prop, 0);
+            node_set_enabled(state->prop, 0);
             return;
         }
         if ((result & 0x200) && move.water - state->matrix.m[13] > 0.0f) {
@@ -299,7 +299,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
         }
         if (state->delay > 0.0f)
             MatrixStore(&state->matrix, &state->previous);
-        func_00110330(state->prop, 1);
+        node_set_enabled(state->prop, 1);
         if (D_00307D08->buttons[D_00313A88].pressed)
             state->idleTime = 0;
         state->idleTime += frame_time;
@@ -317,14 +317,14 @@ void func_00037780(SpinObject *hero, SpinState *state)
             func_0009C7A0(hero, D_001D43D4, 0);
             if (clip->start <= frame && clip->end + 1 > frame) {
                 if (frame >= 1952.0f && state->lastFrame < 1952.0f)
-                    func_00110330(state->prop, 0);
+                    node_set_enabled(state->prop, 0);
                 state->lastFrame = frame;
             }
         } else if (hero == D_00307CFC) {
             func_0009C7A0(hero, D_001D43D4, 0);
             if (clip->start <= frame && clip->end + 1 > frame) {
                 if (frame >= 1952.0f && state->lastFrame < 1855.0f)
-                    func_00110330(state->prop, 0);
+                    node_set_enabled(state->prop, 0);
                 state->lastFrame = frame;
             }
         }
@@ -335,7 +335,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
             if (state->stopping) {
                 if (!func_000A2370(anim)) {
                     state->state = 2;
-                    func_00110330(state->prop, 0);
+                    node_set_enabled(state->prop, 0);
                     func_00092300();
                     return;
                 }
@@ -357,7 +357,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
                     func_00092300();
                 } else {
                     state->state = 2;
-                    func_00110330(state->prop, 0);
+                    node_set_enabled(state->prop, 0);
                     clip = func_0009C7A0(hero, D_001D4380, 0);
                     func_000A22B0(anim, 2, clip->start, clip->end, clip->speed, 0);
                     func_00092300();
@@ -368,7 +368,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
         if (state->dizzy) {
             if (D_00307D08->buttons[D_00313B34].value != 0.0f || D_00307D08->buttons[D_00313AD0].value != 0.0f) {
                 state->state = 2;
-                func_00110330(state->prop, 0);
+                node_set_enabled(state->prop, 0);
                 return;
             }
         }
@@ -396,7 +396,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
         if (state->velocity.y < -3000.0f)
             state->velocity.y = -3000.0f;
         if (state->velocity.y < -2500.0f) {
-            func_00110330(state->prop, 0);
+            node_set_enabled(state->prop, 0);
             state->state = 0xa;
         }
         break;
@@ -464,7 +464,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
             state->thrown = 1;
         if (!func_000A2370(hero->anim)) {
             state->state = 2;
-            func_00110330(state->prop, 0);
+            node_set_enabled(state->prop, 0);
             state->velocity.y = 0.0f;
         }
         float x = D_002EE848;
@@ -481,7 +481,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
         if ((move.result & 0x10) && hero->size.y * 1.5f < move.ground) {
             state->ledgeHeight = move.ledge;
             state->state = 0x10;
-            func_00110330(state->prop, 0);
+            node_set_enabled(state->prop, 0);
             return;
         }
         if ((move.result & 0x200) && move.water - state->matrix.m[13] > 0.0f) {
@@ -530,7 +530,7 @@ void func_00038830(int param_1, int param_2)
   extern void anim_play(int, int, float, float, float, float);
   extern int func_00110300(int, void *, int);
   extern char D_001D3BBC[];
-  extern void func_00110330(int, int);
+  extern void node_set_enabled(int, int);
   float *v;
   int r;
   v = object_get_property(param_1, D_001D43EC, 0);
@@ -545,7 +545,7 @@ void func_00038830(int param_1, int param_2)
     *(float *)(param_2 + 0x9c) = *(float *)(param_2 + 0x9c) * 0.25f;
   r = func_00110300(*(int *)(param_1 + 0x2c), D_001D3BBC, 0);
   *(int *)(param_2 + 0x31c) = r;
-  func_00110330(r, 1);
+  node_set_enabled(r, 1);
 }
 
 extern "C" void *memset(void *, int, unsigned int);
@@ -671,7 +671,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
   char func_000B5650(int);
   void func_0006D7A0(HeroH *, MatrixH *, MoveH *);
   void MatrixStore(MatrixH *, MatrixH *);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   int func_00103210(char *);
   void func_00103960(int, HeroH *, int);
   char func_00011D20(HeroH *);
@@ -762,7 +762,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
   if ((move.result & 0x10) && state->velocity.y < 0.0f && hero->height * 1.5f < move.stepHeight) {
     state->state = 0x10;
     state->ledgeHeight = move.ledgeHeight;
-    func_00110330(state->prop, 0);
+    node_set_enabled(state->prop, 0);
     return;
   }
   if ((move.result & 0x200) && move.wallHeight - state->matrix.m[13] > 0.0f) {
@@ -773,7 +773,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
       state->velocity.y = 0;
       state->velocity.z = 0;
     }
-    func_00110330(state->prop, 0);
+    node_set_enabled(state->prop, 0);
     state->landed = 1;
     state->state = 2;
     return;
@@ -782,7 +782,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
     state->side = (move.result >> 10) & 1;
     state->wall.height = move.wallHeight;
     state->state = 0x4c;
-    func_00110330(state->prop, 0);
+    node_set_enabled(state->prop, 0);
     return;
   }
   if (move.result & 1) {
@@ -791,7 +791,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
     MatrixStore(&state->matrix410, &move.matrix);
     D_00307D0C = move.unk134;
     D_003080F8 = move.unk138;
-    func_00110330(state->prop, 0);
+    node_set_enabled(state->prop, 0);
     return;
   }
   switch (state->step) {
@@ -821,11 +821,11 @@ void func_00038900(HeroH *hero, HeroStateH *state)
       } else {
         state->state = 2;
         set_vec3h(&state->velocity, 0, 0, 0);
-        func_00110330(state->prop, 0);
+        node_set_enabled(state->prop, 0);
       }
     }
     if (D_00307D08->buttons[D_00313AF8].pressed) {
-      func_00110330(state->prop, 0);
+      node_set_enabled(state->prop, 0);
       D_002EEAA1 = 1;
       state->state = 4;
       state->time = 1.0f;
@@ -834,14 +834,14 @@ void func_00038900(HeroH *hero, HeroStateH *state)
       return;
     }
     if (D_00307D08->buttons[D_00313A88].value != 0.0f && state->state != 0x1b && state->delay == 0.0f) {
-      func_00110330(state->prop, 0);
+      node_set_enabled(state->prop, 0);
       state->state = 0x1a;
       state->interacting = 1;
       state->unk1f8 = 0;
       state->mode = 5;
     }
     if (func_0002D170(hero, state)) {
-      func_00110330(state->prop, 0);
+      node_set_enabled(state->prop, 0);
       state->state = 0x30;
       state->pushing = 1;
     }
@@ -850,7 +850,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
     state->moved = 1;
     state->velocity.x = state->velocity.y = state->velocity.z = 0;
     if (D_00307D08->buttons[D_00313AF8].pressed) {
-      func_00110330(state->prop, 0);
+      node_set_enabled(state->prop, 0);
       D_002EEAA1 = 1;
       state->state = 4;
       state->time = 1.0f;
@@ -868,11 +868,11 @@ void func_00038900(HeroH *hero, HeroStateH *state)
     }
     state->state = 2;
     state->velocity.y = 0;
-    func_00110330(state->prop, 0);
+    node_set_enabled(state->prop, 0);
     return;
   case 3:
     if (!func_000A2370(hero->anim)) {
-      func_00110330(state->prop, 0);
+      node_set_enabled(state->prop, 0);
       state->state = 2;
     }
     return;

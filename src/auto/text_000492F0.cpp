@@ -164,7 +164,7 @@ void func_000497B0(int param_1)
   int func_00068DA0(...);
   int node_set_matrix(...);
   int node_set_opacity(int, float, int);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int v[4];
   char a[12];
   float f;
@@ -185,7 +185,7 @@ void func_000497B0(int param_1)
   if (*(float *)(param_1 + 0x28) > float_1_0) {
     *(int *)(param_1 + 8) = 2;
     node_set_opacity(*(int *)(param_1 + 4), 1.0f, 1);
-    func_00110330(*(int *)(param_1 + 4), 0);
+    node_set_enabled(*(int *)(param_1 + 4), 0);
   } else {
     f = (float_1_0 - *(float *)(param_1 + 0x28)) * D_001D27F4;
     if (f < float_1_0)

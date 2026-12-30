@@ -19,7 +19,7 @@ void func_000A8AC0()
   extern float D_00313044, frame_time, D_001D27F4, float_0_0, float_1_0, D_001D4508;
   extern unsigned int *D_00313048;
   extern char D_001D7B64;
-  int func_00110330(...), sound_play(...), func_00048430(...), func_0012F120(...), vec3_scale_in_place(...), vec3_cross(...), node_commit_matrix(...), node_copy_front_matrix(...), node_set_matrix(...), func_00102E80(...), func_0009CB40(...), node_get_front_matrix(...);
+  int node_set_enabled(...), sound_play(...), func_00048430(...), func_0012F120(...), vec3_scale_in_place(...), vec3_cross(...), node_commit_matrix(...), node_copy_front_matrix(...), node_set_matrix(...), func_00102E80(...), func_0009CB40(...), node_get_front_matrix(...);
   float func_0012EA60(...);
   int func_001031A0(int, float);
   A8AC0Work work;
@@ -34,7 +34,7 @@ void func_000A8AC0()
     if (D_00313044 > D_001D27F4) {
       D_00313044 = 0;
       D_00313040 = 2;
-      func_00110330(*(int *)(D_00312E18 + 0x2c), 1);
+      node_set_enabled(*(int *)(D_00312E18 + 0x2c), 1);
       sound_play(D_00312DE4, 0);
       work.basis.time = 0;
       func_00048430(D_00313048, &work.basis.time, work.basis.position, work.basis.tangent, 0, 1);
@@ -65,7 +65,7 @@ void func_000A8AC0()
   case 2:
   moving:
     if ((float)*D_00313048 < D_00313044) {
-      func_00110330(*(int *)(D_00312E18 + 0x2c), 0);
+      node_set_enabled(*(int *)(D_00312E18 + 0x2c), 0);
       D_00313040 = 3;
       D_00313044 = float_0_0;
       goto ending;

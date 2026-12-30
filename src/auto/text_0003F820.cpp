@@ -10,7 +10,7 @@ extern int _D_00311548;
 extern float _D_001D31CC;
 extern float __cdecl func_000A1EE0(int);
 extern int __cdecl func_000A1F50(int);
-extern void __cdecl func_00110330(int,int);
+extern void __cdecl node_set_enabled(int,int);
 extern void __cdecl func_000860B0(void);
 #pragma optimize("y", off)
 extern int g_player;
@@ -71,7 +71,7 @@ void func_0003F820(int param_1, int *param_2)
     int object_activate(...);
     int func_000A2990(...);
     int func_00101970(...);
-    int func_00110330(...);
+    int node_set_enabled(...);
     int *p;
     int iVar1;
 
@@ -110,8 +110,8 @@ void func_0003F820(int param_1, int *param_2)
         func_0002D450(&D_001D44F8);
         return;
     case 0x58:
-        func_00110330(param_2[0x85], 0);
-        func_00110330(param_2[0x86], 0);
+        node_set_enabled(param_2[0x85], 0);
+        node_set_enabled(param_2[0x86], 0);
         return;
     case 0x3f:
         func_000A2990(0);

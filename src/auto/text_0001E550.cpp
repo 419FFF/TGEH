@@ -127,7 +127,7 @@ static __declspec(noinline) void func_0001E890(int p, int arm)
 }
 int _func_00115100(int, void *); void node_get_front_matrix(int, int *); void vec3_sub(float *, int, int); float vec3_length_sq(float *);
 void _func_0004F290(int); float _func_000A1EE0(int); int _ftol2(void); void _func_000A1D10(int, int, int, int, float, float); void _func_000A1F10(int, float);
-void _func_000204F0(int); void _func_0007C3F0(float, int, int, int); void _func_0001E500(int); int _func_000A1F50(int); void _func_00110330(int, int);
+void _func_000204F0(int); void _func_0007C3F0(float, int, int, int); void _func_0001E500(int); int _func_000A1F50(int); void node_set_enabled(int, int);
 char _func_0004F1D0(int); void anim_play(int, int, int, int, int, float); int anim_is_playing(int); void _func_00056C00(int, int *);
 float angle_to_player(int); float _func_00012070(float, float); void node_commit_matrix(int); void _func_000F8FA0(int); void _func_00014DB0(int);
 unsigned int enemy_sense_player(int, int *, int, int, int, int); int node_get_scene(int); void node_unlink(int, int); void node_link(int, int, int);
@@ -287,8 +287,8 @@ void func_0001EAC0(int p)
         goto draw;
     case 7:
         if ((*(unsigned char *)(s[0x9d] + 0x20) & 1) && _func_000A1EE0(s[0x9b]) >= 11.0f) {
-            _func_00110330(s[0x9d], 1);
-            _func_00110330(s[0x9c], 1);
+            node_set_enabled(s[0x9d], 1);
+            node_set_enabled(s[0x9c], 1);
         }
         o = _func_000A1F50(s[0x9b]);
         if (o == 0) {
@@ -350,8 +350,8 @@ void func_0001EAC0(int p)
                 _func_000A1D10(s[0x98], 1, 0, LAST_FRAME, 24.0f, 0.2f);
                 s[1] = 4;
             } else {
-                _func_00110330(s[0x9d], 1);
-                _func_00110330(s[0x9c], 1);
+                node_set_enabled(s[0x9d], 1);
+                node_set_enabled(s[0x9c], 1);
                 o = node_get_scene(*(int *)(p + 0x2c));
                 node_unlink(*(int *)(s[0x9f] + 0x2c), D_0030809C);
                 node_link(*(int *)(o + 0xe0), *(int *)(s[0x9f] + 0x2c), 8);
@@ -378,10 +378,10 @@ void func_0001EAC0(int p)
             case 1:
                 if (_func_000A1EE0(s[0x99]) >= 11.0f) {
                     func_0001E7F0(p, s[0x9f]);
-                    _func_00110330(*(int *)(s[0x9f] + 0x2c), 1);
+                    node_set_enabled(*(int *)(s[0x9f] + 0x2c), 1);
                     node_commit_matrix(*(int *)(s[0x9f] + 0x2c));
                     _func_000F8FA0(s[0x9f]);
-                    _func_00110330(s[0x9d], 0);
+                    node_set_enabled(s[0x9d], 0);
                     s[1] = 2;
                 }
                 break;
@@ -401,10 +401,10 @@ void func_0001EAC0(int p)
             case 4:
                 if (_func_000A1EE0(s[0x98]) >= 11.0f) {
                     func_0001E890(p, s[0x9e]);
-                    _func_00110330(*(int *)(s[0x9e] + 0x2c), 1);
+                    node_set_enabled(*(int *)(s[0x9e] + 0x2c), 1);
                     node_commit_matrix(*(int *)(s[0x9e] + 0x2c));
                     _func_000F8FA0(s[0x9e]);
-                    _func_00110330(s[0x9c], 0);
+                    node_set_enabled(s[0x9c], 0);
                     s[1] = 5;
                 }
                 break;

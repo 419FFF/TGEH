@@ -134,7 +134,7 @@ unsigned char func_000FCC00(unsigned int a,int* p){extern int func_001060A0(...)
 char func_000FCC40(void)
 {
   char _func_000F8580(int);
-  int _func_00110330(int, int);
+  int node_set_enabled(int, int);
   int _func_0002D030(int);
   int _func_0012F120(void *);
   int node_set_matrix(int, void *, int);
@@ -151,9 +151,9 @@ char func_000FCC40(void)
     flagsA = *(unsigned short *)(*(int *)(D_00324884 + 0x2c) + 0x20);
     flagsB = *(unsigned short *)(*(int *)(D_0032485C + 0x2c) + 0x20);
     flagsC = *(unsigned short *)(*(int *)(D_00324888 + 0x2c) + 0x20);
-    _func_00110330(*(int *)(D_00324884 + 0x2c), 1);
-    _func_00110330(*(int *)(D_0032485C + 0x2c), 1);
-    _func_00110330(*(int *)(D_00324888 + 0x2c), 1);
+    node_set_enabled(*(int *)(D_00324884 + 0x2c), 1);
+    node_set_enabled(*(int *)(D_0032485C + 0x2c), 1);
+    node_set_enabled(*(int *)(D_00324888 + 0x2c), 1);
     _func_0002D030(D_00324884);
     _func_0002D030(D_0032485C);
     _func_0002D030(D_00324888);
@@ -168,11 +168,11 @@ char func_000FCC40(void)
     _func_0009D9E0(D_0032485C);
     _func_0009D9E0(D_00324888);
     if (flagsA & 1)
-      _func_00110330(*(int *)(D_00324884 + 0x2c), 0);
+      node_set_enabled(*(int *)(D_00324884 + 0x2c), 0);
     if (flagsB & 1)
-      _func_00110330(*(int *)(D_0032485C + 0x2c), 0);
+      node_set_enabled(*(int *)(D_0032485C + 0x2c), 0);
     if (flagsC & 1)
-      _func_00110330(*(int *)(D_00324888 + 0x2c), 0);
+      node_set_enabled(*(int *)(D_00324888 + 0x2c), 0);
     _func_000F8FA0(D_00324884);
     _func_000F8FA0(D_0032485C);
     _func_000F8FA0(D_00324888);

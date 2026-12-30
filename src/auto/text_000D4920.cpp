@@ -64,7 +64,7 @@ void pulley_update(int mode)
     extern Vec3 D_0031ADAC, D_0031AD80, D_0031AF00, D_0031B820;
     extern float D_0031AD10[16], D_0031AE00[16], D_0031AE90[16];
     extern SceneObject *D_0031B7E8;
-    int func_00110330(int, bool);
+    int node_set_enabled(int, bool);
     void func_0012E590(float *, Vec3 *);
     void vec3_scale_in_place(Vec3 *, float);
     void func_000ECB20(int, float, float);
@@ -94,7 +94,7 @@ void pulley_update(int mode)
     maxY = anchor_mtx[13] + 610.0f;
     float midY = anchor_mtx[13] + 200.0f;
     D_0031AD9C = D_00307D08->sticks[D_00313AF8].value > 0.0f && D_0031AD44 >= midY && D_0031ADB8 <= 4;
-    func_00110330(D_0031AE80, D_0031AD9C);
+    node_set_enabled(D_0031AE80, D_0031AD9C);
 
     switch (mode) {
     case 0:

@@ -214,7 +214,7 @@ void _func_00013650(int param_1)
   extern void (*D_001E3698)(int);
   int func_000A2370(...);
   int func_0007A4D0(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int func_0007A5C0(...);
   int func_000F8FA0(...);
   int find_area_by_name(...);
@@ -227,7 +227,7 @@ void _func_00013650(int param_1)
   case 0:
     if (func_000A2370(param_1 + 100) == 0) {
       func_0007A4D0(param_1, param_1);
-      func_00110330(*(int *)(param_1 + 0x2c), 0);
+      node_set_enabled(*(int *)(param_1 + 0x2c), 0);
       *(float *)(param_1 + 0x118) = 0.0f;
       *(float *)(param_1 + 0x114) = 2.0f;
       *(unsigned char *)(param_1 + 0x110) = 1;

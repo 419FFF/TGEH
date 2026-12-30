@@ -199,7 +199,7 @@ void func_00025C00(int param_1)
     int func_0004ECC0(...);
     int object_start_reaction_timer(Msg25C00 *, float, int, int);
     int func_0007A4D0(...);
-    int func_00110330(...);
+    int node_set_enabled(...);
     int func_0007A5C0(...);
     int find_area_by_name(...);
     int node_unlink(...);
@@ -397,7 +397,7 @@ void func_00025C00(int param_1)
         if (!func_000A1F50(s->unk268)) {
             s->mode = 0xb;
             func_0007A4D0(obj, obj);
-            func_00110330(obj->frame, 0);
+            node_set_enabled(obj->frame, 0);
             s->timer = 2.0f;
         }
         break;

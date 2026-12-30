@@ -153,7 +153,7 @@ void node_link(int, SwingNode *, int);
 void node_copy_front_matrix(SwingNode *, SwingMtx *);
 void node_set_matrix(SwingNode *, SwingMtx *, int);
 void node_commit_matrix(SwingNode *);
-void func_00110330(SwingNode *, int);
+void node_set_enabled(SwingNode *, int);
 bool func_00103130(int);
 float Cos(float);
 int anim_is_playing(char *);
@@ -297,8 +297,8 @@ void func_0002AE60(SwingObject *object)
                 SwingNode *node = object->node;
                 object->node = self->otherNode;
                 self->otherNode = node;
-                func_00110330(object->node, 1);
-                func_00110330(self->otherNode, 0);
+                node_set_enabled(object->node, 1);
+                node_set_enabled(self->otherNode, 0);
             }
             break;
         case 4:
@@ -317,8 +317,8 @@ void func_0002AE60(SwingObject *object)
                 SwingNode *node = object->node;
                 object->node = self->otherNode;
                 self->otherNode = node;
-                func_00110330(object->node, 1);
-                func_00110330(self->otherNode, 0);
+                node_set_enabled(object->node, 1);
+                node_set_enabled(self->otherNode, 0);
             }
         case 5:
             self->sink += frame_time * self->riseSpeed;

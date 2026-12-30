@@ -22,7 +22,7 @@ void stargate_update(void)
   void func_000E1280(int, float, float);
   int func_00103960(int, int, int);
   int func_000F9C00(int, char *);
-  int func_00110330(int, int);
+  int node_set_enabled(int, int);
   float Sin(float);
   float Cos(float);
   int func_001031A0(int, float);
@@ -106,7 +106,7 @@ void stargate_update(void)
     if (D_0031FEC8 == 3) {
       idx = (int)(D_001D2A2C - (D_0031FEBC + D_0031FEBC));
       if (idx >= 0 && idx <= 3)
-        func_00110330(D_0031FE94[idx], 1);
+        node_set_enabled(D_0031FE94[idx], 1);
     }
     progress = D_0031FEBC / D_0031FE90;
     if (progress < float_0_0)
@@ -137,7 +137,7 @@ void stargate_update(void)
     case 1:
       func_00103960(D_0031FEDC, D_0031FEEC, 0);
       *(volatile int *)&D_0031FE8C = 2;
-      func_00110330(((volatile int *)D_0031FE94)[D_0031FECC], 0);
+      node_set_enabled(((volatile int *)D_0031FE94)[D_0031FECC], 0);
       D_0031FECC++;
       func_000E12E0();
       if (D_0031FECC == 4) {

@@ -22,7 +22,7 @@
   void node_link(int, int, int);
   void node_set_matrix(int, float *, int);
   void node_commit_matrix(int);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void func_000F8FA0(int);
   void func_00014DB0(int);
   int func_000A1F50(int);
@@ -128,7 +128,7 @@
           node_copy_front_matrix(MODEL, unused);
           node_set_matrix(*(int *)(shot + 0x2c), matrix, 0);
           node_commit_matrix(*(int *)(shot + 0x2c));
-          func_00110330(*(int *)(shot + 0x2c), 1);
+          node_set_enabled(*(int *)(shot + 0x2c), 1);
           func_000F8FA0(shot);
           func_00014DB0(shot);
         }
@@ -187,7 +187,7 @@
   case 5:
     if (!(*(unsigned char *)(MODEL + 0x20) & 1)) {
       if (func_000A1F50(s->death) == 0) {
-        func_00110330(MODEL, 0);
+        node_set_enabled(MODEL, 0);
         func_0007A4D0(param_1, param_1);
         s->timer = 2.0f;
       }

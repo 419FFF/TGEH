@@ -69,7 +69,7 @@ void node_get_front_matrix(void *, float **);
 void node_copy_front_matrix(int, MtxE5 *);
 void node_set_matrix(int, MtxE5 *, int);
 void node_commit_matrix(int);
-void func_00110330(int, int);
+void node_set_enabled(int, int);
 void func_0012F7A0(Vec3E5 *, float *);
 void func_0012F890(Vec3E5 *, float *);
 void func_0012F120(MtxE5 *);
@@ -150,7 +150,7 @@ void func_000E45C0(int unused, ShowE5 *show)
         started = true;
         anim = func_0009C7A0(show->hand, D_001DC118, 0);
         func_000A22B0(show->hand->anim, 1, anim->start, anim->end, anim->speed, 0);
-        func_00110330(show->hand->frame, 1);
+        node_set_enabled(show->hand->frame, 1);
         show->visible = 1;
         object_activate(show->shadow);
         show->hand->sphere.active = 0;
@@ -171,14 +171,14 @@ void func_000E45C0(int unused, ShowE5 *show)
       if (func_000A1EE0(show->swing) >= 8.0f) {
         show->spin = 0;
         show->event->state = 7;
-        func_00110330(show->openFrame, 0);
-        func_00110330(show->closedFrame, 1);
+        node_set_enabled(show->openFrame, 0);
+        node_set_enabled(show->closedFrame, 1);
       }
       break;
     case 7:
       if (func_000A1EE0(show->swing) >= 19.0f) {
-        func_00110330(show->openFrame, 0);
-        func_00110330(show->closedFrame, 0);
+        node_set_enabled(show->openFrame, 0);
+        node_set_enabled(show->closedFrame, 0);
         show->event->state = 8;
         object_deactivate(show->shadow);
         func_000E3FF0(show, D_00307DF8);
@@ -204,15 +204,15 @@ void func_000E45C0(int unused, ShowE5 *show)
       func_000E4340(show);
       if (func_000A1EE0(show->reach) > 10.0f) {
         object_activate(show->shadow);
-        func_00110330(show->openFrame, 0);
-        func_00110330(show->closedFrame, 1);
+        node_set_enabled(show->openFrame, 0);
+        node_set_enabled(show->closedFrame, 1);
         show->event->state = 11;
       }
       break;
     case 11:
       if (func_000A1EE0(show->reach) > 18.0f) {
-        func_00110330(show->openFrame, 1);
-        func_00110330(show->closedFrame, 0);
+        node_set_enabled(show->openFrame, 1);
+        node_set_enabled(show->closedFrame, 0);
         show->event->state = 12;
       }
       break;
@@ -230,7 +230,7 @@ void func_000E45C0(int unused, ShowE5 *show)
       }
       break;
     case 14:
-      func_00110330(show->hand->frame, 0);
+      node_set_enabled(show->hand->frame, 0);
       show->event->state = 15;
       show->event->timer = 0;
       func_000A22D0(show->actor->anim);

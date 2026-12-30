@@ -17,7 +17,7 @@ void func_000E2F50(void)
   int func_000B56D0(...);
   int func_00103990(...);
   int func_00103210(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int func_000E2E10(...);
   int func_00107C40(...);
   char *s;
@@ -32,17 +32,17 @@ void func_000E2F50(void)
   if (s[0x1f11] != 0 && s[0x1f12] == 0) {
     s[0x1f12] = 1;
     func_00103990(func_00103210(&D_001DBD74), 0);
-    func_00110330(*(int *)(s + 0x1f14), 1);
+    node_set_enabled(*(int *)(s + 0x1f14), 1);
   }
   if (s[0x1f59] != 0 && s[0x1f5a] == 0) {
     s[0x1f5a] = 1;
     func_00103990(func_00103210(&D_001DBD74), 0);
-    func_00110330(*(int *)(s + 0x1f5c), 1);
+    node_set_enabled(*(int *)(s + 0x1f5c), 1);
   }
   if (s[0x1fa1] != 0 && s[0x1fa2] == 0) {
     s[0x1fa2] = 1;
     func_00103990(func_00103210(&D_001DBD74), 0);
-    func_00110330(*(int *)(s + 0x1fa4), 1);
+    node_set_enabled(*(int *)(s + 0x1fa4), 1);
   }
   func_000E2E10();
   if (*s != 0) {
@@ -56,13 +56,13 @@ void func_000E2F50(void)
 
 void func_000E30B0(int param_1, unsigned int param_2)
 {
-    int func_00110330(...);
+    int node_set_enabled(...);
     unsigned int *node = *(unsigned int **)(param_1 + 0x28);
     while (node != 0) {
         func_000E30B0(*node, param_2);
         node = (unsigned int *)node[3];
     }
-    func_00110330(param_1, param_2);
+    node_set_enabled(param_1, param_2);
 }
 
 void func_000E30F0(void)
@@ -314,7 +314,7 @@ int func_000E37C0(unsigned int param_1)
 {
   int func_0009C6A0(...);
   int object_activate(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   float func_00131760(void);
   int object_deactivate(...);
   extern char D_001DC054, D_001DC04C, D_001DC044, D_001DC03C;
@@ -333,13 +333,13 @@ int func_000E37C0(unsigned int param_1)
     if (part)
     {
       object_activate(part);
-      func_00110330(*(int *)(part + 0x2c), 0);
+      node_set_enabled(*(int *)(part + 0x2c), 0);
       float roll = func_00131760();
       float chance = D_003234B8 * D_001D2C00;
       if (roll < chance)
       {
         shown += bit;
-        func_00110330(*(int *)(part + 0x2c), 1);
+        node_set_enabled(*(int *)(part + 0x2c), 1);
         object_deactivate(part);
       }
     }
@@ -351,7 +351,7 @@ int func_000E37C0(unsigned int param_1)
 void func_000E3880(int param_1, char *owner, int **item, int mode)
 {
     extern int D_001E5840;
-    int func_00110330(int, int);
+    int node_set_enabled(int, int);
     int node_copy_front_matrix(int, void *);
     int node_set_matrix(int, void *, int);
     int node_commit_matrix(int);
@@ -365,10 +365,10 @@ void func_000E3880(int param_1, char *owner, int **item, int mode)
     for (i = 0; i != D_001E5840 - 1; i++) {
         ((int ***)(owner + 0x2c4))[i] = ((int ***)(owner + 0x2c4))[i + 1];
     }
-    func_00110330(*(int *)(*old + 0x2c / 4), 0);
+    node_set_enabled(*(int *)(*old + 0x2c / 4), 0);
     *(char *)(old + 2) = 0;
     *(int ***)(owner + 0x2c0 + D_001E5840 * 4) = item;
-    func_00110330((*item)[0x2c / 4], 1);
+    node_set_enabled((*item)[0x2c / 4], 1);
     *(char *)(item + 2) = 1;
     *(int **)(owner + 0xb84) = item[1];
     node_copy_front_matrix((*(int ***)(owner + 0x2bc + D_001E5840 * 4))[0][0x2c / 4], m);

@@ -38,14 +38,14 @@ void func_000DCAE0(void)
   void func_000ECB60(void);
   int func_00103210(char *);
   void sound_play(int, int);
-  void func_00110330(int, unsigned char);
+  void node_set_enabled(int, unsigned char);
   if(D_0031EA8C){
     D_0031EA90=0;
     D_0031EA94=g_game_time;
     func_000ECB60();
     sound_play(func_00103210(&D_001DB5F4), 0);
   }
-  func_00110330(D_0031E9D0,D_0031EA90);
+  node_set_enabled(D_0031E9D0,D_0031EA90);
 }
 
 extern char D_0031E9B0[], D_0031E7E0[], D_0031E770[], D_0031E970[], D_0031E940[], D_0031E870[], D_0031E830[], D_0031E800[], D_0031E910[], D_0031E8D0[], D_0031E8A0[], D_0031EA74[], D_0031E7A0[];

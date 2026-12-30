@@ -68,7 +68,7 @@ unsigned char func_000B7950(char *param)
   return result;
 }
 
-extern int g_totemState,D_003142E0; extern void func_00110330(...); extern void func_00102E80(...); void func_000B7AB0(void){ int p=g_totemState; *(char*)(p+0x1a81)=0; func_00110330(*(int*)(p+0x19f4),0); func_00102E80(D_003142E0); }
+extern int g_totemState,D_003142E0; extern void node_set_enabled(...); extern void func_00102E80(...); void func_000B7AB0(void){ int p=g_totemState; *(char*)(p+0x1a81)=0; node_set_enabled(*(int*)(p+0x19f4),0); func_00102E80(D_003142E0); }
 
 void func_000B7AE0(char *param)
 {
@@ -150,7 +150,7 @@ void func_000B7C50(int arg)
   char func_000400F0(void);
   void func_000F9C00(int, char *);
   int find_object_by_name(...);
-  void func_00110330(...);
+  void node_set_enabled(...);
   void func_00103990(...);
   void node_copy_front_matrix(...);
   void node_set_matrix(...);
@@ -203,7 +203,7 @@ void func_000B7C50(int arg)
     {
       int p = g_totemState;
       *((char *) (p + 0x1a81)) = 1;
-      func_00110330(*((int *) (p + 0x19f4)), 1);
+      node_set_enabled(*((int *) (p + 0x19f4)), 1);
       func_00103990(D_003142E0, 1);
       D_0031405C = 0.0f;
     }
@@ -266,7 +266,7 @@ extern int find_object_by_name(...);
 extern void func_0011F8D0(...);
 extern void object_deactivate(...);
 extern void func_000B7C50(int);
-extern void func_00110330(...);
+extern void node_set_enabled(...);
 extern void sound_play(...);
 extern void node_copy_front_matrix(...);
 extern void func_000400C0(...);
@@ -275,7 +275,7 @@ extern int g_totemState;
 extern int D_003142E0;
 extern int D_0031405C;
 #pragma optimize("y", on)
-void func_000B8010(int a){ int p=g_totemState; *(char*)(p+0x1a80)=1; *(char*)(p+0x1a81)=1; object_deactivate(*(int*)(p+0x19f0)); func_000B7C50(a); int q=*(int*)(p+0x19f4); *(unsigned char*)(q+0x20)=*(unsigned char*)(q+0x20)&0xfb; p=g_totemState; *(char*)(p+0x1a81)=1; func_00110330(*(int*)(p+0x19f4),1); sound_play(D_003142E0,1); D_0031405C=0; }
+void func_000B8010(int a){ int p=g_totemState; *(char*)(p+0x1a80)=1; *(char*)(p+0x1a81)=1; object_deactivate(*(int*)(p+0x19f0)); func_000B7C50(a); int q=*(int*)(p+0x19f4); *(unsigned char*)(q+0x20)=*(unsigned char*)(q+0x20)&0xfb; p=g_totemState; *(char*)(p+0x1a81)=1; node_set_enabled(*(int*)(p+0x19f4),1); sound_play(D_003142E0,1); D_0031405C=0; }
 #pragma optimize("", on)
 #pragma optimize("y", on)
 void func_000B8080(void)

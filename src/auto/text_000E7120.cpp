@@ -29,7 +29,7 @@ void func_000E7120(void)
   extern unsigned int D_00323AF4;
   extern float D_00323AE4, D_00323AF8;
   int func_0013E469(...); int func_0009CBE0(...); int node_copy_front_matrix(...);
-  int object_activate(...); int func_00110330(...); int find_object_by_name(...); int func_000E7E40(...);
+  int object_activate(...); int node_set_enabled(...); int find_object_by_name(...); int func_000E7E40(...);
   __declspec(align(16)) float m[16];
   char buf[256];
   int obj, i;
@@ -49,7 +49,7 @@ void func_000E7120(void)
     node_copy_front_matrix(*(int *)(obj + 0x2c), m);
     game->targets[i].height = game->targets[i].m[13] - m[13];
     object_activate(obj);
-    func_00110330(*(int *)(obj + 0x2c), 0);
+    node_set_enabled(*(int *)(obj + 0x2c), 0);
   }
   D_00323AA0 = func_0009CBE0(&D_001DC474);
   D_00323AA4 = 4;
@@ -60,7 +60,7 @@ void func_000E7120(void)
   obj = func_0009CBE0(&D_001DC460);
   node_copy_front_matrix(*(int *)(obj + 0x2c), m);
   D_00323AF8 = D_00323AE4 - m[13];
-  func_00110330(*(int *)(obj + 0x2c), 0);
+  node_set_enabled(*(int *)(obj + 0x2c), 0);
   D_00323B04 = find_object_by_name(&D_001DC450);
   node_copy_front_matrix(*(int *)(D_00323B04 + 0x2c), &D_00323B10);
   target = game->targets;
@@ -90,7 +90,7 @@ void func_000E7300(void)
   extern int D_00323AA0, D_00323AA4, D_00323AA8, D_00323AF0, D_00323B04, D_003234E0, D_003234E8, D_00323B50, D_003234F0, D_00323E44;
   extern unsigned int D_00323AF4;
   int func_0013E469(...); int func_0009CBE0(...); int node_set_matrix(...); int node_copy_front_matrix(...);
-  int object_activate(...); int func_00110330(...); int find_object_by_name(...);
+  int object_activate(...); int node_set_enabled(...); int find_object_by_name(...);
   __declspec(align(16)) float m[16];
   char buf[256];
   int obj, i, cnt;
@@ -109,7 +109,7 @@ void func_000E7300(void)
     node_copy_front_matrix(*(int *)(obj + 0x2c), m);
     game->targets[i].height = game->targets[i].m[13] - m[13];
     object_activate(obj);
-    func_00110330(*(int *)(obj + 0x2c), 0);
+    node_set_enabled(*(int *)(obj + 0x2c), 0);
   }
   D_00323AA0 = func_0009CBE0(&D_001DC474);
   D_00323AA4 = 4;

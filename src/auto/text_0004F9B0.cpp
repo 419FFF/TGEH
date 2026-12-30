@@ -242,10 +242,10 @@ void func_0004FE30(int p, int q)
 void func_0004FEC0(int param_1, int param_2)
 {
   int func_0007A4D0(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   if (*(char *)(param_1 + 0x175) == '\0') {
     func_0007A4D0(param_1,param_1);
-    func_00110330(*(undefined4 *)(param_1 + 0x2c),0);
+    node_set_enabled(*(undefined4 *)(param_1 + 0x2c),0);
     *(undefined4 *)(param_2 + 0x150) = 0;
     *(undefined4 *)(param_2 + 0x154) = 0x40000000;
     *(undefined4 *)(param_2 + 0x98) = 0x83;

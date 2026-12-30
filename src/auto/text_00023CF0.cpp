@@ -451,7 +451,7 @@ void _func_00024620(int param_1)
   int func_0009C7A0(...);
   int func_00048720(...);
   int func_00110300(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int set_actor_model_path(...);
   int actor_build_anim_set(...);
   int set_asset_path(...);
@@ -495,7 +495,7 @@ void _func_00024620(int param_1)
   state->frames = frame_count;
   state->anim = (Anim *) func_00048720(D_00307D10, frame_count, state->info, obj);
   state->path = obj->path;
-  func_00110330(func_00110300(obj->node, &D_001D3578, 0x18), 0);
+  node_set_enabled(func_00110300(obj->node, &D_001D3578, 0x18), 0);
   set_actor_model_path(obj);
   state->unk25c = actor_build_anim_set(obj, &D_001D3570);
   set_asset_path(&D_001D29C7);

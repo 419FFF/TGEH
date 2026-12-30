@@ -430,7 +430,7 @@ void __cdecl _func_000EEC80(void)
 void _func_000EEDB0(void)
 {
   int func_00110300(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   extern int D_00324620;
   extern int D_00324624;
   extern int D_00324628;
@@ -459,25 +459,25 @@ void _func_000EEDB0(void)
   pages.epic = func_00110300(*(int *)(D_00324634 + 0x2c), &D_001DCAA4, 0);
   pages.skill = func_00110300(*(int *)(D_0032463C + 0x2c), &D_001DCA94, 0);
   main_page = func_00110300(*(int *)(D_00324638 + 0x2c), &D_001DCA88, 0);
-  func_00110330(hub, 0);
-  func_00110330(west, 0);
-  func_00110330(spook, 0);
-  func_00110330(pages.once, 0);
-  func_00110330(pages.king, 0);
-  func_00110330(pages.epic, 0);
-  func_00110330(pages.skill, 0);
+  node_set_enabled(hub, 0);
+  node_set_enabled(west, 0);
+  node_set_enabled(spook, 0);
+  node_set_enabled(pages.once, 0);
+  node_set_enabled(pages.king, 0);
+  node_set_enabled(pages.epic, 0);
+  node_set_enabled(pages.skill, 0);
   if (main_page != 0)
-    func_00110330(main_page, 0);
+    node_set_enabled(main_page, 0);
   switch (D_00324694) {
-  case 3: func_00110330(hub, 1); break;
-  case 4: func_00110330(west, 1); break;
-  case 5: func_00110330(spook, 1); break;
-  case 6: func_00110330(pages.once, 1); break;
-  case 7: func_00110330(pages.king, 1); break;
-  case 8: func_00110330(pages.epic, 1); break;
+  case 3: node_set_enabled(hub, 1); break;
+  case 4: node_set_enabled(west, 1); break;
+  case 5: node_set_enabled(spook, 1); break;
+  case 6: node_set_enabled(pages.once, 1); break;
+  case 7: node_set_enabled(pages.king, 1); break;
+  case 8: node_set_enabled(pages.epic, 1); break;
   case 9:
-  case 14: func_00110330(pages.skill, 1); break;
-  case 2: func_00110330(main_page, 1); break;
+  case 14: node_set_enabled(pages.skill, 1); break;
+  case 2: node_set_enabled(main_page, 1); break;
   }
 }
 
@@ -611,7 +611,7 @@ void scene_init(void)
   int light_create(void *, void *);
   void func_0010FB70(int, int, int);
   int func_00110300(int, void *, int);
-  void func_00110330(int, bool);
+  void node_set_enabled(int, bool);
   void func_000688D0(void);
   int func_0011BF40(void *, int);
   extern int D_00324624, D_00324628, D_0032462C, D_00324630, D_00324634, D_00324638, D_0032463C;
@@ -676,15 +676,15 @@ void scene_init(void)
   D_0032469C = func_00110300(*(int *)(D_00324638 + 0x2c), &D_001DCB30, 0);
   D_00324698 = func_00110300(*(int *)(D_00324638 + 0x2c), &D_001DCB20, 0);
   /* Only the selected one of each group of three is enabled. */
-  func_00110330(D_003246A8[0], D_003246FC == 0);
-  func_00110330(D_003246A8[1], D_003246FC == 1);
-  func_00110330(D_003246A8[2], D_003246FC == 2);
-  func_00110330(D_003245F4[0], D_00324700 == 0);
-  func_00110330(D_003245F4[1], D_00324700 == 1);
-  func_00110330(D_003245F4[2], D_00324700 == 2);
-  func_00110330(D_00324698, 1);
-  func_00110330(D_0032469C, 1);
-  func_00110330(D_003246A0, 1);
+  node_set_enabled(D_003246A8[0], D_003246FC == 0);
+  node_set_enabled(D_003246A8[1], D_003246FC == 1);
+  node_set_enabled(D_003246A8[2], D_003246FC == 2);
+  node_set_enabled(D_003245F4[0], D_00324700 == 0);
+  node_set_enabled(D_003245F4[1], D_00324700 == 1);
+  node_set_enabled(D_003245F4[2], D_00324700 == 2);
+  node_set_enabled(D_00324698, 1);
+  node_set_enabled(D_0032469C, 1);
+  node_set_enabled(D_003246A0, 1);
   func_000688D0();
   D_0032461C = func_0011BF40(&D_001D5694, 0);
   D_003246A4 = func_0011BF40(&D_001DCB08, 0);
@@ -791,7 +791,7 @@ extern int _D_003246D4;
 extern int _D_003245F4;
 extern int _D_003245F8;
 extern int _D_003245FC;
-extern void func_00110330(int, int);
+extern void node_set_enabled(int, int);
 extern float float_0_1;
 extern void func_00100BC0(float);
 extern void func_00100BE0(float);
@@ -1472,7 +1472,7 @@ static __declspec(noinline) void func_000EFBE0(bool a)
   void func_00100BC0(float);
   void func_00100BE0(float);
   void func_00100C10(float);
-  void func_00110330(int, bool);
+  void node_set_enabled(int, bool);
 
   if (a) {
     D_00324818 = D_00313A78;
@@ -1522,16 +1522,16 @@ static __declspec(noinline) void func_000EFBE0(bool a)
       if (--D_00324700 < 0)
         D_00324700 = 2;
       func_00103990(func_00103210(D_001D52B0), 0);
-      func_00110330(D_003245F4, D_00324700 == 0);
-      func_00110330(D_003245F8, D_00324700 == 1);
-      func_00110330(D_003245FC, D_00324700 == 2);
+      node_set_enabled(D_003245F4, D_00324700 == 0);
+      node_set_enabled(D_003245F8, D_00324700 == 1);
+      node_set_enabled(D_003245FC, D_00324700 == 2);
     } else if (D_00307D08->btn[D_00313A80].w != 0 || w == -1) {
       if (++D_00324700 > 2)
         D_00324700 = 0;
       func_00103990(func_00103210(D_001D52B0), 0);
-      func_00110330(D_003245F4, D_00324700 == 0);
-      func_00110330(D_003245F8, D_00324700 == 1);
-      func_00110330(D_003245FC, D_00324700 == 2);
+      node_set_enabled(D_003245F4, D_00324700 == 0);
+      node_set_enabled(D_003245F8, D_00324700 == 1);
+      node_set_enabled(D_003245FC, D_00324700 == 2);
     } else {
       int up = false;
       int down = 0;
@@ -1717,7 +1717,7 @@ void func_000F36C0(void)
     extern char D_001D52B0;
     extern char D_001D5298;
     int func_00103210(char *); int sound_play(...); int func_000F33C0(...); int func_000EDF00(...);
-    void func_00110330(int, bool); int func_000EFB20(...);
+    void node_set_enabled(int, bool); int func_000EFB20(...);
 
     if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313AC4 * 0x18) == -1) {
         sound_play(func_00103210(&D_001D52B0), 0);
@@ -1749,18 +1749,18 @@ void func_000F36C0(void)
         if (D_003246FC < 0)
             D_003246FC = 2;
         sound_play(func_00103210(&D_001D52B0), 0);
-        func_00110330(D_003246A8, D_003246FC == 0);
-        func_00110330(D_003246AC, D_003246FC == 1);
-        func_00110330(D_003246B0, D_003246FC == 2);
+        node_set_enabled(D_003246A8, D_003246FC == 0);
+        node_set_enabled(D_003246AC, D_003246FC == 1);
+        node_set_enabled(D_003246B0, D_003246FC == 2);
     } else if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313A80 * 0x18) != 0 ||
                *(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313A64 * 0x18) == -1) {
         D_003246FC++;
         if (D_003246FC > 2)
             D_003246FC = 0;
         sound_play(func_00103210(&D_001D52B0), 0);
-        func_00110330(D_003246A8, D_003246FC == 0);
-        func_00110330(D_003246AC, D_003246FC == 1);
-        func_00110330(D_003246B0, D_003246FC == 2);
+        node_set_enabled(D_003246A8, D_003246FC == 0);
+        node_set_enabled(D_003246AC, D_003246FC == 1);
+        node_set_enabled(D_003246B0, D_003246FC == 2);
     }
 }
 

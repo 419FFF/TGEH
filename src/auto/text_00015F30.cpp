@@ -74,7 +74,7 @@ void func_00015F30(char *a)
   void node_get_front_matrix(int, int *);
   char func_00045E00(char *, char *, float *, int, float, int, float, int);
   void func_0007A4D0(char *, char *);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void func_0007A5C0(int, char *);
   void object_activate(char *);
   char func_00048AE0(char *, float *, float *);
@@ -261,7 +261,7 @@ void func_00015F30(char *a)
     if (!a[0x175]) {
       s->state = 11;
       func_0007A4D0(a, a);
-      func_00110330(*(int *)(a + 0x2c), 0);
+      node_set_enabled(*(int *)(a + 0x2c), 0);
       s->timer = 2.0f;
     }
     break;

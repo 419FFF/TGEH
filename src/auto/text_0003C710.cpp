@@ -16,7 +16,7 @@ void func_0003C710(int param_1, int *param_2)
   int func_000A1D10(...);
   char func_00104600(...);
   int func_00101270(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int func_00110300(...);
   int func_0009C6A0(...);
   int object_deactivate(...);
@@ -32,22 +32,22 @@ void func_0003C710(int param_1, int *param_2)
   }
   *(char *)(param_2 + 0xc5) = 0;
   *((char *)param_2 + 0x315) = 1;
-  func_00110330(*(int *)(param_1 + 0x2c), 1);
+  node_set_enabled(*(int *)(param_1 + 0x2c), 1);
   iVar3 = func_00110300(*(int *)(param_1 + 0x2c), &D_001D2B20, 0);
   if (iVar3 != 0) {
-    func_00110330(iVar3, 1);
+    node_set_enabled(iVar3, 1);
   }
   iVar3 = func_00110300(*(int *)(param_1 + 0x2c), &D_001D2B18, 0x18);
   if (iVar3 != 0) {
-    func_00110330(iVar3, 0);
+    node_set_enabled(iVar3, 0);
   }
   iVar3 = func_00110300(*(int *)(param_1 + 0x2c), &D_001D2B10, 0x18);
   if (iVar3 != 0) {
-    func_00110330(iVar3, 1);
+    node_set_enabled(iVar3, 1);
   }
   iVar3 = func_00110300(*(int *)(param_1 + 0x2c), &D_001D2B08, 0x18);
   if (iVar3 != 0) {
-    func_00110330(iVar3, 0);
+    node_set_enabled(iVar3, 0);
   }
   object_deactivate(func_0009C6A0(param_1, &D_001D2B20));
   *(char *)(param_2 + 0xc5) = 1;

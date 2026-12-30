@@ -9,7 +9,7 @@ void _func_000CC9B0(void)
   extern bool D_00318D1C, D_00318E30, D_0031A9B4, D_0031A9E0;
   extern char D_001DAA94, D_0031AA18, D_0031AA40, D_001DAA80;
   extern float *func_0009C7A0(int, void *, int);
-  extern void func_00110330(int, bool);
+  extern void node_set_enabled(int, bool);
   extern void heap_free(int);
   extern void func_0005CCC0(int);
   extern void func_0002DF20(int);
@@ -29,8 +29,8 @@ void _func_000CC9B0(void)
     if (D_0031A9E0) f |= 8;
     *p = (float)f;
   }
-  func_00110330(*(int *)(D_00318D14 + 0x2c), true);
-  func_00110330(*(int *)(D_00318D10 + 0x2c), false);
+  node_set_enabled(*(int *)(D_00318D14 + 0x2c), true);
+  node_set_enabled(*(int *)(D_00318D10 + 0x2c), false);
   D_0031AC78 = D_002EB020;
   if (D_0031A9CC) heap_free(D_0031A9CC);
   D_0031A9CC = 0;
@@ -42,7 +42,7 @@ void _func_000CC9B0(void)
   func_000A2EE0(&D_0031AA18);
   func_000A2EE0(&D_0031AA40);
   object_deactivate(D_00307DF8);
-  func_00110330(*(int *)(D_00307DF8 + 0x2c), true);
+  node_set_enabled(*(int *)(D_00307DF8 + 0x2c), true);
   func_001033A0(0.0f);
   func_00100C30(1.0f);
   func_00103990(func_00103210(&D_001DAA80), 1);
@@ -57,7 +57,7 @@ void func_000CCB40(void)
   extern unsigned char D_00318D1D, D_00318D1C, D_00318E31, D_00318E30, D_0031A9E1, D_0031A9E0, D_0031A9B5, D_0031A9B4;
   extern int D_00318D14, D_00318D10;
   extern char D_001DAAE4, D_001DAAD8, D_001DAACC, D_001DAAC0, D_001DAAB4;
-  int sound_find(...); int sound_play(...); int func_00110300(...); int func_00110330(int, unsigned char);
+  int sound_find(...); int sound_play(...); int func_00110300(...); int node_set_enabled(int, unsigned char);
 
   if ((D_00318D1D == 0 & D_00318D1C) != 0) {
     D_00318D1D = 1;
@@ -75,10 +75,10 @@ void func_000CCB40(void)
     D_0031A9B5 = 1;
     sound_play(sound_find(D_00318D14, &D_001DAAE4), 0);
   }
-  func_00110330(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAAD8, 0), D_00318D1C);
-  func_00110330(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAACC, 0), D_00318E30);
-  func_00110330(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAAC0, 0), D_0031A9E0);
-  func_00110330(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAAB4, 0), D_0031A9B4);
+  node_set_enabled(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAAD8, 0), D_00318D1C);
+  node_set_enabled(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAACC, 0), D_00318E30);
+  node_set_enabled(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAAC0, 0), D_0031A9E0);
+  node_set_enabled(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAAB4, 0), D_0031A9B4);
 }
 
 void func_000CCCE0(void) {

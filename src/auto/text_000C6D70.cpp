@@ -29,7 +29,7 @@ void func_000C6D70(void)
   void func_000C4370(float, float, float);
   void particle_spawn(void);
   void Burst_Spawn(float, float *);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void func_00103990(int, int);
   void func_000C5040(void);
   void func_000C67C0(float *, int, float);
@@ -126,7 +126,7 @@ void func_000C6D70(void)
         if (D_00315710[i].active) {
           Burst_Spawn(500.0f, &D_00315710[i].pos.x);
           D_00315710[i].active = 0;
-          func_00110330(*(int *)(D_00315710[i].obj + 0x2c), 0);
+          node_set_enabled(*(int *)(D_00315710[i].obj + 0x2c), 0);
         }
       }
       D_00314F00 = 6;
@@ -430,7 +430,7 @@ void func_000C7D20(void)
 {
   int find_object_by_name(...);
   extern undefined D_001D7918;
-  int func_00110330(...);
+  int node_set_enabled(...);
   extern undefined4 D_00316050;
   int func_0011BF40(...);
   extern undefined D_001D9C38;
@@ -438,7 +438,7 @@ void func_000C7D20(void)
   extern undefined D_001D97BC;
   extern undefined plasma_inited;
 
-  func_00110330(*(undefined4 *)(find_object_by_name(&D_001D7918) + 0x2c), 0);
+  node_set_enabled(*(undefined4 *)(find_object_by_name(&D_001D7918) + 0x2c), 0);
   D_00316050 = func_0011BF40(((undefined *)&D_001D9C38),0);
   D_0031609C = func_0011BF40(((undefined *)&D_001D97BC),0);
   plasma_inited = 0;

@@ -699,7 +699,7 @@ void func_00089440(void)
   extern int D_003324AC, D_00159EE8, D_00159F44, D_003324C8, D_00332458, D_00159EF0, D_0033245C, D_00159EF4;
   extern int D_00332468, D_00159F00, D_00332464, D_00159EFC, D_00332248, D_00332200, D_001E82E0;
   unsigned int func_0013B380(int);
-  void func_00110330(int, bool);
+  void node_set_enabled(int, bool);
   void func_000688D0(void);
   int func_0014B4A0(void);
   void __stdcall func_0014E230(int, ScreenSurfaceDesc *);
@@ -740,7 +740,7 @@ void func_00089440(void)
     D_002FDF6C = (D_002FDF6C != 2) + 1;
   else
     D_002FDF6C = D_002FDF64 ? 2 : 0;
-  func_00110330(D_002FDF68, D_002FDF6C == 2);
+  node_set_enabled(D_002FDF68, D_002FDF6C == 2);
   if (D_002FDF6C == 2 || D_002FDF6C == 1)
     func_000688D0();
   if (D_002FDF6C == 2) {

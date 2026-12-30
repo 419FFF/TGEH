@@ -9,16 +9,16 @@ static __inline void set21500(float *d, float x, float y, float z) { d[0] = x; d
 
 void func_00021430(int param_1, char param_2)
 {
- int node_set_matrix(...),node_commit_matrix(...),func_00110330(...);
+ int node_set_matrix(...),node_commit_matrix(...),node_set_enabled(...);
  float func_00131760();
  float *p=*(float **)(param_1+0x110);
  if (!param_2) { node_set_matrix(*(int*)(param_1+0x2c),(int)(p+4),1);node_commit_matrix(*(int*)(param_1+0x2c)); }
  if (p[0x2a]>0.0f) {
-  if (*((char*)p+0xbc)) func_00110330(*(int*)(param_1+0x2c),0);
+  if (*((char*)p+0xbc)) node_set_enabled(*(int*)(param_1+0x2c),0);
   p[0x2b]=func_00131760()*p[0x2a]+p[0x29]; *(int*)p=0; return;
  }
  if (p[0x29]>0.0f) {
-  if (*((char*)p+0xbc)) func_00110330(*(int*)(param_1+0x2c),0);
+  if (*((char*)p+0xbc)) node_set_enabled(*(int*)(param_1+0x2c),0);
   p[0x2b]=p[0x29]; *(int*)p=0; return;
  }
  *(int*)p=1; *(int*)((char*)p+0xac)=0;
@@ -43,7 +43,7 @@ void func_00021500(int obj)
   extern float float_1_0;
   extern char D_001D32A0;
   extern int D_00307DF8;
-  int func_00110330(...);
+  int node_set_enabled(...);
   int *func_0009C7A0(...);
   float func_00131760();
   int func_0012ED20(void *, void *, float);
@@ -69,7 +69,7 @@ void func_00021500(int obj)
         if (!((s->timer -= frame_time) <= float_0_0))
           break;
         if (s->loud)
-          func_00110330(*(int *) (obj + 0x2c), 1);
+          node_set_enabled(*(int *) (obj + 0x2c), 1);
         s->state = 1;
       case 1:
       {
@@ -104,7 +104,7 @@ void func_00021500(int obj)
   {
     case 3:
       s->mode = 0;
-      func_00110330(*(int *) (obj + 0x2c), 1);
+      node_set_enabled(*(int *) (obj + 0x2c), 1);
       node_set_matrix(*(int *) (obj + 0x2c), s->mtx, 1);
       node_commit_matrix(*(int *) (obj + 0x2c));
       s->state = 1;
@@ -122,7 +122,7 @@ void func_00021500(int obj)
         {
           func_00020D20(obj);
           s->mode = 0;
-          func_00110330(*(int *) (obj + 0x2c), 1);
+          node_set_enabled(*(int *) (obj + 0x2c), 1);
           node_set_matrix(*(int *) (obj + 0x2c), s->mtx, 1);
           node_commit_matrix(*(int *) (obj + 0x2c));
         }

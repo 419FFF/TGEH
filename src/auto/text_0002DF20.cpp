@@ -28,7 +28,7 @@ extern int _D_002EDBE0, _D_002EDBE4, _D_002EDBE8, _D_002EDBF0;
 
 #pragma optimize("y", on)
 extern void __cdecl _func_0009C1F0(int, int);
-extern void __cdecl _func_00110330(int, int);
+extern void __cdecl node_set_enabled(int, int);
 extern void __cdecl _func_00099EB0(int);
 extern void __cdecl node_set_opacity(int, float, int);
 extern void __cdecl anim_play(int, int, int, int, int, int);
@@ -39,7 +39,7 @@ void __cdecl _func_0002DF20(int param_1)
   if (*(char *)(param_1 + 0x15) == 0x15 && *piVar1 == 0x43) {
     Blk2DF20 *dst;
     _func_0009C1F0(*(int *)(param_1 + 0x2c), piVar1[0xc5]);
-    _func_00110330(*(int *)(param_1 + 0x2c), 1);
+    node_set_enabled(*(int *)(param_1 + 0x2c), 1);
     *(char *)(param_1 + 0x175) = 0;
     *(char *)(param_1 + 0x14) = 2;
     _func_00099EB0(param_1 + 0x170);
@@ -194,7 +194,7 @@ extern int _D_002EDBE0, _D_002EDBE4, _D_002EDBE8, _D_002EDBF0;
 
 #pragma optimize("y", on)
 extern void __cdecl _func_0009C1F0(int, int);
-extern void __cdecl _func_00110330(int, int);
+extern void __cdecl node_set_enabled(int, int);
 extern void __cdecl _func_00099EB0(int);
 extern void __cdecl node_set_opacity(int, float, int);
 extern void __cdecl anim_play(int, int, int, int, int, int);
@@ -242,7 +242,7 @@ extern int _D_002EDBE0, _D_002EDBE4, _D_002EDBE8, _D_002EDBF0;
 
 #pragma optimize("y", on)
 extern void __cdecl _func_0009C1F0(int, int);
-extern void __cdecl _func_00110330(int, int);
+extern void __cdecl node_set_enabled(int, int);
 extern void __cdecl _func_00099EB0(int);
 extern void __cdecl node_set_opacity(int, float, int);
 extern void __cdecl anim_play(int, int, int, int, int, int);
@@ -290,7 +290,7 @@ extern int _D_002EDBE0, _D_002EDBE4, _D_002EDBE8, _D_002EDBF0;
 
 #pragma optimize("y", on)
 extern void __cdecl _func_0009C1F0(int, int);
-extern void __cdecl _func_00110330(int, int);
+extern void __cdecl node_set_enabled(int, int);
 extern void __cdecl _func_00099EB0(int);
 extern void __cdecl node_set_opacity(int, float, int);
 extern void __cdecl anim_play(int, int, int, int, int, int);

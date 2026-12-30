@@ -30,7 +30,7 @@ void func_0001A000(int p)
   float angle_to_player(int);
   float func_00012070(float, float);
   void func_0007A4D0(int, int);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void func_0007A5C0(int, int);
   void object_activate(int);
   char func_00048AE0(int *, int *, int *);
@@ -211,7 +211,7 @@ void func_0001A000(int p)
     {
       *s = 10;
       func_0007A4D0(p, p);
-      func_00110330(*(int *)(p + 0x2c), 0);
+      node_set_enabled(*(int *)(p + 0x2c), 0);
       ((float *)s)[0x54] = 2.0f;
     }
     break;

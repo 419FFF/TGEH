@@ -105,7 +105,7 @@ void __cdecl _func_000DA570(void)
     extern float D_001D27EC, float_1_0, D_001D2B64;
     float func_00131760(void);
     void object_deactivate(int);
-    void func_00110330(int, int);
+    void node_set_enabled(int, int);
     char *e = (char *)D_0031E514;
     int *volatile saved;
     __declspec(align(16)) M_000DA570 a;
@@ -142,7 +142,7 @@ selected:
         *(float *)&g[0xbfc / 4] = (func_00131760() + float_1_0) * D_001D2B64;
     }
     object_deactivate(*(int *)e);
-    func_00110330(*(int *)(e + 4), 1);
+    node_set_enabled(*(int *)(e + 4), 1);
     *(int *)(e + 0xb0) = 1;
     *(int *)(e + 0xac) = 0;
     *(int *)(e + 0xb8) = 0;

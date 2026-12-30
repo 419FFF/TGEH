@@ -247,18 +247,18 @@ void _func_00062110(void)
   extern int D_002EED64, D_002EF494, D_00313B60, D_002EF478;
   extern float D_002EF4BC, g_game_time, D_001D2A14, D_002EF4C4, D_002EF4CC;
   extern unsigned char D_002EF4C0;
-  int _func_00110330(...), _func_0012F120(...), node_set_matrix(...), node_copy_front_matrix(...), node_commit_matrix(...);
+  int node_set_enabled(...), _func_0012F120(...), node_set_matrix(...), node_copy_front_matrix(...), node_commit_matrix(...);
   float _func_00131610(float, float);
   char _func_000B5650(...);
   __declspec(align(16)) float m[16];
-  _func_00110330(*(int *)(D_002EED64 + 0x2c), 1);
+  node_set_enabled(*(int *)(D_002EED64 + 0x2c), 1);
   _func_0012F120(m);
   node_set_matrix(D_002EF494, m, 0);
   node_copy_front_matrix(D_00313B60, m);
   node_commit_matrix(D_00313B60);
   D_002EF4BC = _func_00131610(m[8], m[10]);
   D_002EF474 = 0;
-  _func_00110330(*(int *)(D_002EED64 + 0x2c), 0);
+  node_set_enabled(*(int *)(D_002EED64 + 0x2c), 0);
   D_002EF478 = _func_000B5650(0) == 0;
   D_002EF4C0 = 0;
   D_002EF4C4 = D_001D2A14 + g_game_time;
@@ -267,10 +267,10 @@ void _func_00062110(void)
 #pragma optimize("", on)
 void func_000621D0(void)
 {
-  int func_00110330(...);
+  int node_set_enabled(...);
   extern undefined4 D_002EED64;
   int func_000F8FA0(...);
-  func_00110330(*(undefined4 *)(D_002EED64 + 0x2c),1);
+  node_set_enabled(*(undefined4 *)(D_002EED64 + 0x2c),1);
   func_000F8FA0(D_002EED64);
   return;
 }

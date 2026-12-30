@@ -389,7 +389,7 @@ int *func_00096230(int *obj)
 }
 
 int func_00110760(int);
-int func_00110330(int, int);
+int node_set_enabled(int, int);
 extern int heap_free(int);
 void func_000968D0(int *p) {
     struct Entry { char pad0[0x20]; int unk20[1]; int unk24; int unk28[1]; int unk2C; };
@@ -615,7 +615,7 @@ void func_00096E40(int param_1) {
   p = *(int **)(*(int *)(param_1 + 0x2c) + 0x28);
   while (p) {
    if (((char (__cdecl *)(int))D_00307C10)(*p) == 0) func_00110760(*p);
-   else func_00110330(*p,0);
+   else node_set_enabled(*p,0);
    p=(int *)p[3];
   }
  }

@@ -83,7 +83,7 @@ void func_000790F0(int param_1, int param_2, int param_3)
   float func_000957F0(int, int *, int);
   unsigned char func_0011DF40(int);
   extern int D_00307DF8;
-  int func_00110330(int, int);
+  int node_set_enabled(int, int);
   int func_00096940(int);
   void func_0011DEF0(int);
   void particle_system_restart(int);
@@ -108,7 +108,7 @@ void func_000790F0(int param_1, int param_2, int param_3)
     int type = *state;
     near_ &= (type == 0x11 || type == 0x13);
     if (type != 0x11 && type != 0x13 && type != 0x12)
-      func_00110330(param_2, 0);
+      node_set_enabled(param_2, 0);
   }
   if (hit != 0 && func_00096940(hit) != 0)
     near_ = 0;

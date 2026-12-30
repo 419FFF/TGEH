@@ -82,7 +82,7 @@ extern void func_0012FE20(float *, float, float, float);
 extern void node_commit_matrix(int);
 extern int find_object_by_name(...);
 extern void func_000F9C00(int, char *);
-extern void func_00110330(int, int);
+extern void node_set_enabled(int, int);
 extern void func_00102E80(int);
 extern char func_000B8850();
 extern int func_00103210(...);
@@ -123,7 +123,7 @@ void lid_update(void)
 
   switch (lid->state) {
   case 0:
-    func_00110330(lid->model, 1);
+    node_set_enabled(lid->model, 1);
     lid->unk94 = 0.0f;
     lid->speed = 0.0f;
     lid->unk98 = 0.05235988f;
@@ -182,7 +182,7 @@ void lid_update(void)
     if (func_000B8A40()) {
       D_00313F80 = 0.0f;
       lid->state = 5;
-      func_00110330(lid->model, 0);
+      node_set_enabled(lid->model, 0);
     }
     break;
   case 5:
@@ -372,7 +372,7 @@ void func_000B9690(void)
   func_000F9C00(object, D_001D8F58);
   Room *current = (Room *)g_totemState;
   current->unk1a81 = 0;
-  func_00110330(current->laser.model, 0);
+  node_set_enabled(current->laser.model, 0);
   func_00102E80(D_003142E0);
   room->unk1b20 = 0;
   room->unk1b21 = 0;

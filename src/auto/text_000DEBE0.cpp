@@ -71,7 +71,7 @@ void water_puzzle_init(void)
   int func_001160E0(...);
   int func_00116110(...);
   int func_0011AF60(...);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   int func_0009C7A0(...);
   int find_object_by_name(...);
   extern int D_00308158;
@@ -135,7 +135,7 @@ void water_puzzle_init(void)
     func_0011AF60(g_waterPipes[i], g_waterPipeSounds[i]);
   }
   for (i = 0; i < 19; i++) {
-    func_00110330(g_waterMeshes[i], 0);
+    node_set_enabled(g_waterMeshes[i], 0);
     g_waterMeshVisible[i] = 0;
   }
   i = (int)*(float *)func_0009C7A0(D_00308158, &D_001DB88C, 0);
@@ -147,37 +147,37 @@ void water_puzzle_init(void)
   D_0031FD00[5] = 1;
   if (i == 1) {
     g_waterMeshVisible[9] = 1;
-    func_00110330(g_waterMeshes[9], 1);
+    node_set_enabled(g_waterMeshes[9], 1);
     D_0031FDE8[3] = 2;
     D_0031FD18[3] = 0.5f;
     g_waterMeshVisible[13] = 1;
     D_0031FDE8[12] = 2;
     D_0031FD18[12] = 0.5f;
-    func_00110330(g_waterMeshes[13], 1);
+    node_set_enabled(g_waterMeshes[13], 1);
     g_waterMeshVisible[12] = 1;
-    func_00110330(g_waterMeshes[12], 1);
+    node_set_enabled(g_waterMeshes[12], 1);
   } else if (i == 2) {
     g_waterMeshVisible[10] = 1;
-    func_00110330(g_waterMeshes[10], 1);
+    node_set_enabled(g_waterMeshes[10], 1);
     D_0031FDE8[4] = 2;
     D_0031FD18[4] = 0.5f;
     g_waterMeshVisible[14] = 1;
     D_0031FDE8[12] = 2;
     D_0031FD18[12] = 0.5f;
-    func_00110330(g_waterMeshes[14], 1);
+    node_set_enabled(g_waterMeshes[14], 1);
     g_waterMeshVisible[12] = 1;
-    func_00110330(g_waterMeshes[12], 1);
+    node_set_enabled(g_waterMeshes[12], 1);
   } else if (i == 3) {
     g_waterMeshVisible[11] = 1;
-    func_00110330(g_waterMeshes[11], 1);
+    node_set_enabled(g_waterMeshes[11], 1);
     D_0031FDE8[5] = 2;
     D_0031FD18[5] = 0.5f;
     g_waterMeshVisible[15] = 1;
     D_0031FDE8[12] = 2;
     D_0031FD18[12] = 0.5f;
-    func_00110330(g_waterMeshes[15], 1);
+    node_set_enabled(g_waterMeshes[15], 1);
     g_waterMeshVisible[12] = 1;
-    func_00110330(g_waterMeshes[12], 1);
+    node_set_enabled(g_waterMeshes[12], 1);
   }
   D_0031FE1C[0] = (float)(D_0031FD00[0] == 0 ? (double)D_001DB888 : (double)D_001DB884);
   D_0031FE1C[1] = (float)(D_0031FD00[1] == 0 ? (double)D_001DB888 : (double)D_001DB884);
@@ -302,9 +302,9 @@ static __forceinline void turn_from(int door)
 
 extern int g_waterMeshes[];
 extern unsigned char g_waterMeshVisible[];
-extern "C++" void func_00110330(int, int);
+extern "C++" void node_set_enabled(int, int);
 
-#define show_water(n, on) (g_waterMeshVisible[n] = (on), func_00110330(g_waterMeshes[n], (on)))
+#define show_water(n, on) (g_waterMeshVisible[n] = (on), node_set_enabled(g_waterMeshes[n], (on)))
 
 extern int D_0031FD10, D_0031FD14, D_0031FE04, D_0031FE08, D_0031FE10, D_0031FE14;
 extern float D_0031FD34, D_0031FD38, D_0031FD40, D_0031FD44;
@@ -336,7 +336,7 @@ extern int D_0031FD90, D_0031FD94, D_0031FD98, D_0031FD9C, D_0031FDA0, D_0031FDA
 #define LIGHT(flag, snd, on) \
   do { \
     flag = (on); \
-    func_00110330(snd, (on)); \
+    node_set_enabled(snd, (on)); \
   } while (0)
 
 /* old
@@ -414,7 +414,7 @@ extern int D_0031FD90, D_0031FD94, D_0031FD98, D_0031FD9C, D_0031FDA0, D_0031FDA
   void MatrixMultiplyInPlace(void *, void *);
   void func_0012E590(void *, int);
   void node_set_matrix(int, void *, int);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void func_000F9C00(int, char *);
   void func_00116130(int, float);
   __m128 dummy = _mm_setzero_ps();

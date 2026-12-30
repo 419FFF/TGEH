@@ -173,7 +173,7 @@ undefined1 func_000D5A30(void)
   extern undefined D_0031BCA4;
   int func_000D5950(...);
   extern int D_0031D464[3][0x6c];
-  int func_00110330(int, char);
+  int node_set_enabled(int, char);
   u32 iVar1;
   undefined1 uVar2;
   undefined4 *puVar3;
@@ -196,9 +196,9 @@ undefined1 func_000D5A30(void)
   iVar4 = 3;
   do {
     iVar1 = *piVar5;
-    func_00110330(D_0031D464[0][j], (char)(iVar1 == 1));
-    func_00110330(D_0031D464[1][j], (char)(iVar1 == 2));
-    func_00110330(D_0031D464[2][j], (char)(iVar1 == 3));
+    node_set_enabled(D_0031D464[0][j], (char)(iVar1 == 1));
+    node_set_enabled(D_0031D464[1][j], (char)(iVar1 == 2));
+    node_set_enabled(D_0031D464[2][j], (char)(iVar1 == 3));
     piVar5 = piVar5 + 1;
     j += 0x24;
     iVar4 = iVar4 + -1;
@@ -212,7 +212,7 @@ void func_000D5AD0(char *param_1)
   extern char * D_001E5340[];
   extern char D_0031BCC0[];
   extern char D_0031BCC4[];
-  int func_00110330(int, char);
+  int node_set_enabled(int, char);
   char cVar2;
   char cVar3;
   if (param_1 != 0) {
@@ -229,8 +229,8 @@ void func_000D5AD0(char *param_1)
         int uVar1 = *(int *)(local_8 + *pcVar7 * 0x90 + 0x3f4);
         cVar2 = *pcVar5 != -1 && cVar3 == *pcVar5;
         if (cVar2) pcVar5++;
-        func_00110330(uVar0, cVar2);
-        func_00110330(uVar1, cVar2 == 0);
+        node_set_enabled(uVar0, cVar2);
+        node_set_enabled(uVar1, cVar2 == 0);
         cVar3++;
         pcVar7++;
       } while (cVar3 < 7);
@@ -247,8 +247,8 @@ void func_000D5AD0(char *param_1)
     char *puVar8 = puVar6;
     do {
       int uVar1 = *(int *)(puVar8 + 0x3f0);
-      func_00110330(*(int *)puVar8, 0);
-      func_00110330(uVar1, 1);
+      node_set_enabled(*(int *)puVar8, 0);
+      node_set_enabled(uVar1, 1);
       puVar8 += 0x90;
       iVar4--;
     } while (iVar4 != 0);
@@ -298,7 +298,7 @@ char _func_000D5C80(void)
   void vec3_sub_in_place(void *, void *);
   void vec3_add(void *, void *, void *);
   void part_update_transform(void *, int);
-  void _func_00110330(int, int);
+  void node_set_enabled(int, int);
   char b1[16], b2[16];
   float f1, f2, t;
   char *p;
@@ -317,14 +317,14 @@ char _func_000D5C80(void)
   if (n > 0) {
     i = n;
     do {
-      _func_00110330(*(int *)(p + 4), 1);
+      node_set_enabled(*(int *)(p + 4), 1);
       p += 0x90;
     } while (--i);
   }
   if (n < 0x14) {
     int *q = (int *)(p + 4);
     for (i = n; i < 0x14; i++) {
-      _func_00110330(*q, 0);
+      node_set_enabled(*q, 0);
       q += 0x24;
     }
   }

@@ -16,7 +16,7 @@ extern int _D_00311548;
 extern float _D_001D31CC;
 extern float __cdecl func_000A1EE0(int);
 extern int __cdecl func_000A1F50(int);
-extern void __cdecl func_00110330(int,int);
+extern void __cdecl node_set_enabled(int,int);
 extern void __cdecl func_000860B0(void);
 #pragma optimize("y", off)
 extern int g_player;
@@ -84,16 +84,16 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
         if (!func_000A1F50(PI(0x2b8))) {
             *(int *)p = 2;
         } else if (!(*(unsigned char *)(PI(0x214) + 0x20) & 1) && func_000A1EE0(PI(0x2b8)) >= 11.0f) {
-            func_00110330(PI(0x214), 0);
-            func_00110330(PI(0x218), 0);
+            node_set_enabled(PI(0x214), 0);
+            node_set_enabled(PI(0x218), 0);
         }
         break;
     case 1:
         if (a[0x174]) {
             _D_00311548 = 0;
             func_000860B0();
-            func_00110330(PI(0x214), 0);
-            func_00110330(PI(0x218), 0);
+            node_set_enabled(PI(0x214), 0);
+            node_set_enabled(PI(0x218), 0);
             q = sound_find(g_player, &_D_001D486C);
             if (!(char)func_00103130(q)) {
                 func_00102E80(q);
@@ -218,8 +218,8 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
             p[0x31c] = 0;
             PI(0x310) = 1;
         } else if ((*(unsigned char *)(PI(0x214) + 0x20) & 1) && func_000A1EE0(PI(0x2b4)) >= 7.0f) {
-            func_00110330(PI(0x214), 1);
-            func_00110330(PI(0x218), 1);
+            node_set_enabled(PI(0x214), 1);
+            node_set_enabled(PI(0x218), 1);
         }
         break;
     }
@@ -244,8 +244,8 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
         if (p[0x1a0]) {
             _D_00311548 = 0;
             func_000860B0();
-            func_00110330(PI(0x214), 0);
-            func_00110330(PI(0x218), 0);
+            node_set_enabled(PI(0x214), 0);
+            node_set_enabled(PI(0x218), 0);
             q = sound_find(g_player, &_D_001D486C);
             if (!(char)func_00103130(q)) {
                 func_00102E80(q);
@@ -266,8 +266,8 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
     if ((move[0x10] & 0x480) && (D_00313B54 != 5 || !func_00011D20(a))) {
         _D_00311548 = 0;
         func_000860B0();
-        func_00110330(PI(0x214), 0);
-        func_00110330(PI(0x218), 0);
+        node_set_enabled(PI(0x214), 0);
+        node_set_enabled(PI(0x218), 0);
         q = sound_find(g_player, &_D_001D486C);
         if (!(char)func_00103130(q)) {
             func_00102E80(q);

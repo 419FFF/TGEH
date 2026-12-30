@@ -16,7 +16,7 @@ struct Emitter { int u0; float *pos; int u8; float *vel; int u10; float *col; in
 #pragma optimize("a", off)
 // Per-frame update of a glow effect: points its emitter at the target, sets the particle and
 // colour settings for the current mode (D_003080F4), and once no spark has been alive for 20
-// frames in a row, ends the effect through func_00110330.
+// frames in a row, ends the effect through node_set_enabled.
 void glow_effect_update(int p, int object, int frame)
 {
  struct Vec { float x,y,z; };
@@ -30,7 +30,7 @@ void glow_effect_update(int p, int object, int frame)
  int func_0011E3D0(...);
  float func_0012E7B0(...),func_00131760(void);
  void func_0011CE30(char*,float,float),func_0011CFC0(char*,float),func_0011CF30(char*,float,float);
- int func_00110330(...);
+ int node_set_enabled(...);
  extern unsigned int D_003080F4;
  Glow *obj=(Glow*)p;
  Target *target=(Target*)frame;
@@ -83,7 +83,7 @@ void glow_effect_update(int p, int object, int frame)
   }
   if(i==obj->count){
    if(D_002FBAFC>=20){
-    func_00110330(object,0);
+    node_set_enabled(object,0);
     D_002FBAFD=D_002FBAFC=0;
    }else{
     D_002FBAFC++;

@@ -253,7 +253,7 @@ void func_000C93F0(int level)
   void node_copy_front_matrix(...);
   void func_0012F120(void *);
   void func_00011E30(void *, void *, void *);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   int func_00110300(int, char *, int);
   float func_0012EA60(void *);
   void func_000B54A0(int);
@@ -310,9 +310,9 @@ void func_000C93F0(int level)
     k = i + 1;
     func_0013E469(object_name, &D_001DA93C, D_00316D58, k);
     D_00316968[i] = find_object_by_name(object_name);
-    func_00110330(*((int *) (D_00316968[i] + 0x2c)), 0);
-    func_00110330(func_00110300(*((int *) (D_00316968[i] + 0x2c)), &D_001DA92C, 0), 1);
-    func_00110330(func_00110300(*((int *) (D_00316968[i] + 0x2c)), &D_001DA920, 0), 0);
+    node_set_enabled(*((int *) (D_00316968[i] + 0x2c)), 0);
+    node_set_enabled(func_00110300(*((int *) (D_00316968[i] + 0x2c)), &D_001DA92C, 0), 1);
+    node_set_enabled(func_00110300(*((int *) (D_00316968[i] + 0x2c)), &D_001DA920, 0), 0);
     node_copy_front_matrix(*((int *) (D_00316968[i] + 0x2c)), p);
     p += 0x40;
     i = k;
@@ -325,7 +325,7 @@ void func_000C93F0(int level)
     {
       func_0013E469(object_name, &D_001DA93C, D_00316D58, (a + 1) + i);
       D_00316948[i] = find_object_by_name(object_name);
-      func_00110330(*((int *) (D_00316948[i] + 0x2c)), 1);
+      node_set_enabled(*((int *) (D_00316948[i] + 0x2c)), 1);
       i++;
     }
     while (i < D_00316B90);

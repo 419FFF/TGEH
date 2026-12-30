@@ -14,7 +14,7 @@ struct L29F00 { int a, b, c; int *p; char flag, z; short pad; };
 void func_00029D50(int actor)
 {
   int node_copy_front_matrix(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   extern unsigned int D_003268B0;
   float func_000A2310(...);
   int func_00029CB0(...);
@@ -37,7 +37,7 @@ void func_00029D50(int actor)
   list = *(int *)(state + 200);
   parent = **(int **)(*(int *)(actor + 0x2c) + 0x2c);
   node_copy_front_matrix(*(int *)(actor + 0x2c), &xform);
-  func_00110330(*(int *)(actor + 0x2c), 0);
+  node_set_enabled(*(int *)(actor + 0x2c), 0);
   obj = *(int *)(actor + 0x2c);
   if (*(unsigned char *)(obj + 0x22) == D_003268B0) {
     anim = *(int *)(obj + 0x124);
@@ -77,7 +77,7 @@ void func_00029D50(int actor)
   *(int *)(list + 0x6c) = actor;
   *(unsigned int *)(state + 0xd0) = slot;
   func_0009C1F0(*(int *)(list + 0x30), anim);
-  func_00110330(*(int *)(list + 0x30), 1);
+  node_set_enabled(*(int *)(list + 0x30), 1);
   node_set_matrix(*(int *)(list + 0x30), &xform, 0);
   node_commit_matrix(*(int *)(list + 0x30));
   node_link(parent, *(int *)(list + 0x30), 8);
@@ -115,7 +115,7 @@ int func_00029F00(char *name, unsigned short count)
   int set_asset_path(...);
   int model_load_file(...);
   int func_00110170(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int list_push_front(...);
   int stricmp_ci(...);
   int *node;
@@ -150,7 +150,7 @@ int func_00029F00(char *name, unsigned short count)
     model_load_file(path, &params);
     *slot = params.mesh;
     func_00110170(params.mesh);
-    func_00110330(*slot, 0);
+    node_set_enabled(*slot, 0);
   }
   set_asset_path(&D_001D29C7);
   list_push_front(&model_cache_head, obj, obj);
@@ -268,7 +268,7 @@ void func_0002A2C0(int obj)
     float func_0012EA60(float *);
     void func_00048640(int *, int *, int *, float *, int, int);
     float angle_from_xz(float, float);
-    void func_00110330(int, int);
+    void node_set_enabled(int, int);
     void func_00029CB0(int);
     void object_deactivate(int);
     void func_0012F120(float *);
@@ -327,7 +327,7 @@ void func_0002A2C0(int obj)
     state[0x1f] = 0;
     *(char *)(state + 0x21) = 0;
     if (state[0x27] != 0)
-        func_00110330(state[0x27], 0);
+        node_set_enabled(state[0x27], 0);
     state[0x30] = 0;
     state[0x2f] = 0;
     if (state[7] & 0x20) {
@@ -338,7 +338,7 @@ void func_0002A2C0(int obj)
     state[6] = 1;
     state[0x38] = 0;
     object_deactivate(obj);
-    func_00110330(*(int *)(obj + 0x2c), 1);
+    node_set_enabled(*(int *)(obj + 0x2c), 1);
     func_0012F120(world_mat);
     *(int *)&world_mat[12] = state[8];
     *(int *)&world_mat[13] = state[9];

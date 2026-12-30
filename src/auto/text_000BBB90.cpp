@@ -154,7 +154,7 @@ void func_000BBB90(void)
   int node_copy_front_matrix(int, void *);
   int func_001100D0(int, void *);
   int func_00110300(...);
-  int func_00110330(int, int);
+  int node_set_enabled(int, int);
   int vec3_sub(void *, void *, void *);
   float sqrt_f(float);
   int set_asset_path(...);
@@ -236,11 +236,11 @@ void func_000BBB90(void)
     set_asset_path(&D_001D29C7);
   }
 
-  func_00110330(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3BB0, 0), 0);
-  func_00110330(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3BC4, 0), 0);
-  func_00110330(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3BBC, 0), 0);
-  func_00110330(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3BA4, 0), 0);
-  func_00110330(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3B94, 0), 0);
+  node_set_enabled(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3BB0, 0), 0);
+  node_set_enabled(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3BC4, 0), 0);
+  node_set_enabled(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3BBC, 0), 0);
+  node_set_enabled(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3BA4, 0), 0);
+  node_set_enabled(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3B94, 0), 0);
   object_activate(func_0009C6A0(D_0031441C, &D_001D3B84));
   object_activate(func_0009C6A0(D_0031441C, &D_001D2B20));
   object_activate(func_0009C6A0(D_0031441C, &D_001D3B8C));
@@ -249,9 +249,9 @@ void func_000BBB90(void)
   object_activate(func_0009C6A0(D_0031441C, &D_001D3B54));
   object_activate(func_0009C6A0(D_0031441C, &D_001D3B44));
   object_activate(func_0009C6A0(D_0031441C, &D_001D3B3C));
-  func_00110330(func_00110300(*((int *) (D_0031460C + 0x2c)), &D_001D9278, 0), 0);
-  func_00110330(func_00110300(*((int *) (D_0031460C + 0x2c)), &D_001D926C, 0), 0);
-  func_00110330(func_00110300(*((int *) (D_003147FC + 0x2c)), &D_001D9264, 0), 0);
+  node_set_enabled(func_00110300(*((int *) (D_0031460C + 0x2c)), &D_001D9278, 0), 0);
+  node_set_enabled(func_00110300(*((int *) (D_0031460C + 0x2c)), &D_001D926C, 0), 0);
+  node_set_enabled(func_00110300(*((int *) (D_003147FC + 0x2c)), &D_001D9264, 0), 0);
   D_00314B20 = func_0009CBF0(root, &D_001D925C) + 4;
   D_003143C0 = 1500.0f;
   D_003145B0 = 1400.0f;

@@ -62,7 +62,7 @@ void func_000DA800(void)
   void node_unlink(int, int);
   void node_link(int, int, int);
   void vec3_scale_in_place(float *, float);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void func_000A29C0(int);
   void func_000A2810(void);
   void func_000687C0(const char *);
@@ -204,7 +204,7 @@ void func_000DA800(void)
     *(float *)(*(int *)(game + 0x5f4) + 0x18) *= 2.0f;
   }
   object_deactivate(*(int *)(game + 0x5f0));
-  func_00110330(*(int *)(game + 0x5f4), 1);
+  node_set_enabled(*(int *)(game + 0x5f4), 1);
   _func_000DA570();
   *(float *)(game + 0xbf8) = g_game_time;
   func_000A29C0(1);

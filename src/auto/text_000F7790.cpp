@@ -6,7 +6,7 @@ extern "C" void _ReadWriteBarrier(void);
 
 struct VarFlags_000F80F0 { char pad[0x20]; unsigned char on : 1; };
 extern "C" VarFlags_000F80F0 *func_00110300(...);
-extern "C" int func_00110330(...);
+extern "C" int node_set_enabled(...);
 extern int D_00308158;
 static inline bool getVar_000F80F0(char *name)
 {
@@ -14,7 +14,7 @@ static inline bool getVar_000F80F0(char *name)
 }
 static inline void setVar_000F80F0(char *name, bool on)
 {
-  func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), name, 0), on);
+  node_set_enabled(func_00110300(*(int *)(D_00308158 + 0x2c), name, 0), on);
 }
 
 static inline void clear10_000F7FB0(int *p)

@@ -603,7 +603,7 @@ void func_0003B990(int object, char *state)
   int *func_0009C7A0(int, void *, int);
   int find_object_by_name(...);
   int func_00110300(int, void *, int);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void node_copy_front_matrix(int, float *);
   void node_set_matrix(int, void *, int);
   void func_00028AE0(int);
@@ -643,7 +643,7 @@ void func_0003B990(int object, char *state)
       if (target[0x13] == 4) {
         /* Target is a physical object: move its matrix up by 50 and release it. */
         __declspec(align(16)) float matrix[16];
-        func_00110330(func_00110300(*(int *)(*(int *)(state + 0x360) + 0x2c), D_001D460C, 0x18), 0);
+        node_set_enabled(func_00110300(*(int *)(*(int *)(state + 0x360) + 0x2c), D_001D460C, 0x18), 0);
         node_copy_front_matrix(*(int *)(target + 0x2c), matrix);
         matrix[13] = matrix[13] + 50.0f;
         node_set_matrix(*(int *)(target + 0x2c), matrix, 0);

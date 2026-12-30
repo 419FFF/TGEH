@@ -107,7 +107,7 @@ void func_000C3E40(void)
     float ratio;
   };
   extern char D_00314F08[];
-  void func_00103990(int, int), func_00110330(int, int);
+  void func_00103990(int, int), node_set_enabled(int, int);
   int i;
 
   for (i = 0; i < 10; i++) {
@@ -121,7 +121,7 @@ void func_000C3E40(void)
       float hits = (float)((Game *)D_00314F08)->hits;
       float total = (float)((Game *)D_00314F08)->total;
       ((Game *)D_00314F08)->ratio = hits / total;
-      func_00110330(((Game *)D_00314F08)->targets[i].obj[11], 0);
+      node_set_enabled(((Game *)D_00314F08)->targets[i].obj[11], 0);
     }
   }
 }
@@ -129,7 +129,7 @@ void func_000C3E40(void)
 void func_000C3F00(void)
 {
   extern char D_001D7108[];
-  void func_00103990(int, int), Burst_Spawn(float, FlyVec *), func_00110330(int, int), effect_start(char *, int, int *, int, int);
+  void func_00103990(int, int), Burst_Spawn(float, FlyVec *), node_set_enabled(int, int), effect_start(char *, int, int *, int, int);
   int i;
 
   if (FLY->bombTimer != -1) {
@@ -144,8 +144,8 @@ void func_000C3F00(void)
           func_00103990(FLY->sfxDB8, 0);
           Burst_Spawn(500.0f, &FLY->rings[i].pos);
           FLY->rings[i].whole = 0;
-          func_00110330(FLY->rings[i].model, 0);
-          func_00110330(FLY->rings[i].obj2[11], 1);
+          node_set_enabled(FLY->rings[i].model, 0);
+          node_set_enabled(FLY->rings[i].obj2[11], 1);
           FLY->rings[i].unk38 = 0.0f;
           FLY->rings[i].unk3C = 500.0f;
         }
@@ -202,7 +202,7 @@ void func_000C4160(void)
 {
   extern float D_003151A8, D_00315468;
   extern float frame_time, D_00314F68, D_001D27F8;
-  int func_0012F120(...), func_0012FE20(...), func_0012F910(...), node_set_matrix(...), func_00110330(...);
+  int func_0012F120(...), func_0012FE20(...), func_0012F910(...), node_set_matrix(...), node_set_enabled(...);
   __declspec(align(16)) float m[16];
   float *v = &D_003151A8;
   do {
@@ -213,7 +213,7 @@ void func_000C4160(void)
       p->z = frame_time * p->vz + p->z;
       if (p->z < D_00314F68 - D_001D27F8) {
         p->on = 0;
-        func_00110330(*(int *)(p->obj + 0x2c), 0);
+        node_set_enabled(*(int *)(p->obj + 0x2c), 0);
       } else {
         func_0012F120(m);
         func_0012FE20(m, 0, 0, 0);
@@ -234,7 +234,7 @@ void func_000C4240(void)
   extern char D_00315720;
   extern float frame_time, D_00314F68, D_00314F60, D_00314F64, D_001D4EB0;
   extern int D_00315CBC;
-  int func_0012F120(...), func_0012FE20(...), func_0012F910(...), node_set_matrix(...), sound_play(...), Burst_Spawn(...), func_00110330(...);
+  int func_0012F120(...), func_0012FE20(...), func_0012F910(...), node_set_matrix(...), sound_play(...), Burst_Spawn(...), node_set_enabled(...);
   __declspec(align(16)) float m[16];
   char *position = &D_00315460;
   do {
@@ -254,7 +254,7 @@ void func_000C4240(void)
         sound_play(D_00315CBC, 0);
         Burst_Spawn(0x447a0000, &p->x);
         p->on = 0;
-        func_00110330(*(int *)(p->obj + 0x2c), 0);
+        node_set_enabled(*(int *)(p->obj + 0x2c), 0);
         if ((float)fabs(p->x - D_00314F60) < D_001D4EB0 && (float)fabs(p->y - D_00314F64) < D_001D4EB0)
           func_000C40A0();
       }
@@ -273,7 +273,7 @@ void func_000C4370(float param_1, float param_2, float param_3)
   int func_0012F120(...);
   int func_0012FE20(...);
   int node_set_matrix(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int node_commit_matrix(...);
   int sound_play(...);
   int i = 0;
@@ -298,7 +298,7 @@ void func_000C4370(float param_1, float param_2, float param_3)
       m[13] = *(float *)(&D_0031519C + i);
       m[14] = *(float *)(&D_003151A0 + i);
       node_set_matrix(*(int *)(*(int *)(&D_00315190 + i) + 0x2c), m, 0);
-      func_00110330(*(int *)(*(int *)(&D_00315190 + i) + 0x2c), 1);
+      node_set_enabled(*(int *)(*(int *)(&D_00315190 + i) + 0x2c), 1);
       node_commit_matrix(*(int *)(*(int *)(&D_00315190 + i) + 0x2c));
       sound_play(D_00315C9C, 0);
       return;
@@ -310,7 +310,7 @@ void func_000C4370(float param_1, float param_2, float param_3)
 #pragma optimize("", on)
 void func_000C44A0(float a, float b, int n)
 {
-  void func_0012F120(void *), func_0012FE20(void *, int, int, int), node_set_matrix(int, void *, int), func_00110330(int, int), node_commit_matrix(int), func_00103990(int, int);
+  void func_0012F120(void *), func_0012FE20(void *, int, int, int), node_set_matrix(int, void *, int), node_set_enabled(int, int), node_commit_matrix(int), func_00103990(int, int);
   __declspec(align(16)) struct { char pad[0x30]; FlyVec pos; } buf;
   int i;
 
@@ -333,7 +333,7 @@ void func_000C44A0(float a, float b, int n)
       buf.pos.y = FLY->shots[i].pos.y;
       buf.pos.z = FLY->shots[i].pos.z;
       node_set_matrix(FLY->shots[i].obj[11], &buf, 0);
-      func_00110330(FLY->shots[i].obj[11], 1);
+      node_set_enabled(FLY->shots[i].obj[11], 1);
       node_commit_matrix(FLY->shots[i].obj[11]);
       func_00103990(FLY->sfxDBC, 0);
       return;
@@ -351,7 +351,7 @@ void boss_spawn_radial_shots(void)
   extern char D_00314F08[];
   extern int D_00315CCC;
   float Sin(float), Cos(float), func_00131760(void);
-  int func_0012F120(void *), func_0012FE20(void *, int, int, int), node_set_matrix(int, void *, int), func_00110330(int, int), node_commit_matrix(int), func_00103990(int, int);
+  int func_0012F120(void *), func_0012FE20(void *, int, int, int), node_set_matrix(int, void *, int), node_set_enabled(int, int), node_commit_matrix(int), func_00103990(int, int);
   __declspec(align(16)) struct { char pad[0x30]; Vec pos; } xform;
   int ring, slot;
 
@@ -377,7 +377,7 @@ void boss_spawn_radial_shots(void)
         xform.pos.y = ((Game *)D_00314F08)->shots[slot].pos.y;
         xform.pos.z = ((Game *)D_00314F08)->shots[slot].pos.z;
         node_set_matrix(*(int *)(((Game *)D_00314F08)->shots[slot].obj + 0x2c), &xform, 0);
-        func_00110330(*(int *)(((Game *)D_00314F08)->shots[slot].obj + 0x2c), 1);
+        node_set_enabled(*(int *)(((Game *)D_00314F08)->shots[slot].obj + 0x2c), 1);
         node_commit_matrix(*(int *)(((Game *)D_00314F08)->shots[slot].obj + 0x2c));
         func_00103990(D_00315CCC, 0);
         break;

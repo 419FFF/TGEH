@@ -562429,6 +562429,7 @@
   "func_00110000": "node_commit_matrix",
   "func_00110060": "node_copy_front_matrix",
   "func_001100A0": "node_get_front_matrix",
+  "func_00110330": "node_set_enabled",
   "func_00110420": "node_unlink",
   "func_00110480": "node_link",
   "func_001105E0": "node_set_matrix",

@@ -17,7 +17,7 @@ static __inline void Tick_B81B0(float *p, float d)
     *p = 0.0f;
 }
 extern int find_object_by_name(char *);
-extern void func_00110330(int, int);
+extern void node_set_enabled(int, int);
 extern void sound_play(int, int);
 extern void func_000400C0(int);
 extern void node_set_matrix(int, float *, int);
@@ -114,7 +114,7 @@ void totem_update_steam(void)
             sound_play(D_0031429C, 0);
             char *game = (char *)g_totemState;
             game[0x1a81] = 0;
-            func_00110330(*(int *)(game + 0x19f4), 0);
+            node_set_enabled(*(int *)(game + 0x19f4), 0);
             func_00102E80(D_003142E0);
             D_0031405C = 0.0f;
             obj = find_object_by_name(&D_001D8F64);

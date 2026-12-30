@@ -110,7 +110,7 @@ void func_000E6540(undefined4 a, int p)
   int MatrixMultiplyInPlace(void *, int);
   int node_set_matrix(int, void *, int);
   int node_commit_matrix(int);
-  int func_00110330(int, int);
+  int node_set_enabled(int, int);
   struct Item
   {
     int *obj;
@@ -131,6 +131,6 @@ void func_000E6540(undefined4 a, int p)
     MatrixMultiplyInPlace(tmp, p);
     node_set_matrix(*((int *) (((char *) ((Item *) (p + 0x44))[i].obj) + 0x2c)), tmp, 0);
     node_commit_matrix(*((int *) (((char *) ((Item *) (p + 0x44))[i].obj) + 0x2c)));
-    func_00110330(*((int *) (((char *) ((Item *) (p + 0x44))[i].obj) + 0x2c)), 1);
+    node_set_enabled(*((int *) (((char *) ((Item *) (p + 0x44))[i].obj) + 0x2c)), 1);
   }
 }

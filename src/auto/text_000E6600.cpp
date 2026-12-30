@@ -24,7 +24,7 @@ void func_000E6690(int a, char *state)
   int actor_build_anim_set(int, char *);
   int func_00115100(int, char *);
   int func_00110300(int, char *, int);
-  int func_00110330(int, int);
+  int node_set_enabled(int, int);
   unsigned int func_00131310(void);
   int object_get_property(int, char *, int);
   int *slot;
@@ -43,9 +43,9 @@ void func_000E6690(int a, char *state)
   *(int *)(state + 0xec4) = func_00115100(*(int *)(*(int *)(state + 0xba8) + 0x98), D_001DC0FC);
   *(int *)(state + 0xec8) = func_00110300(*(int *)(*(int *)(state + 0xba8) + 0x2c), D_001DC2CC, 0);
   *(int *)(state + 0xecc) = func_00110300(*(int *)(*(int *)(state + 0xba8) + 0x2c), D_001DC2C0, 0);
-  func_00110330(*(int *)(state + 0xec8), 1);
-  func_00110330(*(int *)(state + 0xecc), 0);
-  func_00110330(*(int *)(*(int *)(state + 0xba8) + 0x2c), 0);
+  node_set_enabled(*(int *)(state + 0xec8), 1);
+  node_set_enabled(*(int *)(state + 0xecc), 0);
+  node_set_enabled(*(int *)(*(int *)(state + 0xba8) + 0x2c), 0);
   *(char *)(state + 0xcec) = 0;
   *(int *)(state + 0xcf4) = 0;
   *(char *)(state + 0xed4) = 0;
@@ -78,7 +78,7 @@ void func_000E6690(int a, char *state)
   } while (slot_count != 0);
 }
 
-void func_000E68E0(undefined4 a,int p){int func_0009CBE0(...);int func_0013E469(...);int func_00110330(...);int func_0009CBF0(...);extern char D_001DBD80,D_001DC3A4,D_001DC39C;char tmp[256];int base=func_0009CBE0(&D_001DBD80);int i=0;int*out=(int*)(p+0xd94);do{func_0013E469(tmp,&D_001DC3A4,i+1);int x=func_0009CBE0(tmp);out[1]=x;func_00110330(*(int*)(x+0x2c),0);out[0]=0;out+=10;i++;}while(i!=3);*(int*)(p+0xe18)=0x40a00000;i=0;out=(int*)(p+0xe0c);do{func_0013E469(tmp,&D_001DC39C,i+1);*out=func_0009CBF0(base,tmp)+4;out++;i++;}while(i!=3);}
+void func_000E68E0(undefined4 a,int p){int func_0009CBE0(...);int func_0013E469(...);int node_set_enabled(...);int func_0009CBF0(...);extern char D_001DBD80,D_001DC3A4,D_001DC39C;char tmp[256];int base=func_0009CBE0(&D_001DBD80);int i=0;int*out=(int*)(p+0xd94);do{func_0013E469(tmp,&D_001DC3A4,i+1);int x=func_0009CBE0(tmp);out[1]=x;node_set_enabled(*(int*)(x+0x2c),0);out[0]=0;out+=10;i++;}while(i!=3);*(int*)(p+0xe18)=0x40a00000;i=0;out=(int*)(p+0xe0c);do{func_0013E469(tmp,&D_001DC39C,i+1);*out=func_0009CBF0(base,tmp)+4;out++;i++;}while(i!=3);}
 
 void func_000E69A0(int param_1)
 {
@@ -213,7 +213,7 @@ void func_000E6C30(void)
   int func_0009CBE0(...);
   extern undefined D_001D7BE0;
   int func_000E30B0(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int func_000A27A0(...);
   int func_000A29C0(...);
   int func_000A2840(...);
@@ -234,7 +234,7 @@ void func_000E6C30(void)
       puVar2 = (undefined4 *)puVar2[3]) {
     func_000E30B0(*puVar2,1);
   }
-  func_00110330(iVar4,1);
+  node_set_enabled(iVar4,1);
   *(undefined4 *)(iVar1 + 0x40) = 0;
   func_000A27A0(0x32,0,0,0);
   func_000A29C0(0);

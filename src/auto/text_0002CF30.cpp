@@ -134,7 +134,7 @@ void func_0002CF30(undefined4 param_1)
   return;
 }
 
-void func_0002D030(int *param_1) { int func_00110300(...); int func_00110330(...); extern char D_001D3BC4,D_001D3BBC,D_001D3BB0,D_001D3BA4,D_001D3B94; int r; r=func_00110300(param_1[11],&D_001D3BC4,0); if(r)func_00110330(r,0); r=func_00110300(param_1[11],&D_001D3BBC,0); if(r)func_00110330(r,0); r=func_00110300(param_1[11],&D_001D3BB0,0); if(r)func_00110330(r,0); r=func_00110300(param_1[11],&D_001D3BA4,0); if(r)func_00110330(r,0); r=func_00110300(param_1[11],&D_001D3B94,0); if(r)func_00110330(r,0); }
+void func_0002D030(int *param_1) { int func_00110300(...); int node_set_enabled(...); extern char D_001D3BC4,D_001D3BBC,D_001D3BB0,D_001D3BA4,D_001D3B94; int r; r=func_00110300(param_1[11],&D_001D3BC4,0); if(r)node_set_enabled(r,0); r=func_00110300(param_1[11],&D_001D3BBC,0); if(r)node_set_enabled(r,0); r=func_00110300(param_1[11],&D_001D3BB0,0); if(r)node_set_enabled(r,0); r=func_00110300(param_1[11],&D_001D3BA4,0); if(r)node_set_enabled(r,0); r=func_00110300(param_1[11],&D_001D3B94,0); if(r)node_set_enabled(r,0); }
 
 unsigned char func_0002D0F0(int a, int b, int c, float radius)
 {
@@ -290,7 +290,7 @@ static __declspec(noinline) bool func_0002D4F0(MoveState *self)
   unsigned int func_0009F820(void);
   bool func_00089430(void);
   void func_00089320(int, int);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
 
   if (MOVE_INPUT(D_00313B20).pressed && func_000B5850() && (func_0009F820() & 0x200)) {
     if (func_00089430()) {
@@ -322,7 +322,7 @@ static __declspec(noinline) bool func_0002D4F0(MoveState *self)
       self = *(MoveState **)(D_00307DF8 + 0x110);
       func_00089320(0, 1);
       func_0002D450((int)&D_001D3BE4);
-      func_00110330(self->shadow, 0);
+      node_set_enabled(self->shadow, 0);
       self->carrying = 0;
       self->state = 0x57;
       return true;
@@ -411,7 +411,7 @@ void func_0002D7B0(int actor, char with_fade)
   extern int func_00099EB0(...);
   extern int node_set_opacity(...);
   extern int object_start_reaction_timer(...);
-  extern int func_00110330(...);
+  extern int node_set_enabled(...);
   extern int func_0013E469(...);
   extern float func_000A2310(...);
   extern unsigned char D_002ED780;
@@ -435,7 +435,7 @@ void func_0002D7B0(int actor, char with_fade)
     if (*state == 0x3f)
       func_0002D720(actor);
     *(char *)(state + 0x6b) = 0;
-    func_00110330(state[0x84], 0);
+    node_set_enabled(state[0x84], 0);
     func_0006F7F0(2, 0x3e19999a);
     *(State *)&D_002ED780 = *(State *)state;
     D_002EDBF0 = func_000A2310(actor + 0x64);
@@ -468,7 +468,7 @@ void func_0002D7B0(int actor, char with_fade)
     *state = 0x43;
     if (with_fade) {
       object_start_reaction_timer(actor + 0x150, 0xbf800000, 0, 1);
-      func_00110330(*(int *)(actor + 0x2c), 0);
+      node_set_enabled(*(int *)(actor + 0x2c), 0);
     }
     *(char *)(actor + 0x14) = 0;
     D_00307D6C = 1;

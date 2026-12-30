@@ -582,7 +582,7 @@ undefined1 func_000FB5A0(void)
 
 char _func_000FB5C0(void) { int func_000688D0(...); func_000688D0(); return 1; }
 
-unsigned char _func_000FB5D0(int a,int *p){int func_00110300(...);int func_00110330(...);extern float float_0_0;int x=func_00110300(*(int*)(p[0]+0x2c),*(int*)p[3],0);if(*(float*)p[5]==float_0_0){func_00110330(x,0);return 1;}func_00110330(x,1);return 1;}
+unsigned char _func_000FB5D0(int a,int *p){int func_00110300(...);int node_set_enabled(...);extern float float_0_0;int x=func_00110300(*(int*)(p[0]+0x2c),*(int*)p[3],0);if(*(float*)p[5]==float_0_0){node_set_enabled(x,0);return 1;}node_set_enabled(x,1);return 1;}
 
 extern int _func_00061540(int, int);
 extern int _func_00061570(int, int, int);

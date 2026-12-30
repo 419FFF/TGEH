@@ -284,7 +284,7 @@ void func_0001DFA0(int obj)
   int anim_is_playing(...);
   int func_00056C00(...);
   int func_0007A4D0(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int func_00099EB0(...);
   int func_000A1D10(int, int, int, void *, float, float);
   int node_get_front_matrix(...);
@@ -360,7 +360,7 @@ void func_0001DFA0(int obj)
   case 0x82:
     ctl[0x25] = 0;
     func_0007A4D0(obj, obj);
-    func_00110330(*(int *)(obj + 0x2c), 0);
+    node_set_enabled(*(int *)(obj + 0x2c), 0);
     *(float *)(self + 0x154) = 2.0f;
     *(int *)(self + 0x98) = 0x83;
     *(int *)(self + 0x150) = 0;

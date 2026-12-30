@@ -445,7 +445,7 @@ void func_00099EC0(void)
 }
 
 extern int g_scene;
-int func_00110330(int,int);
+int node_set_enabled(int,int);
 void func_0009A030(void)
 {
     int i;
@@ -459,7 +459,7 @@ void func_0009A030(void)
             else if (kind == 11) check = obj + 0x120;
             if (*(char *)(obj + 0x13) == '4') check = *(int *)(obj + 0x15c);
             if (check && ((*(unsigned char *)(check + 3) & 1) != 0) && ((*(unsigned char *)(check + 3) & 8) == 0))
-                func_00110330(*(int *)(obj + 0x2c), 1);
+                node_set_enabled(*(int *)(obj + 0x2c), 1);
             node = *(int **)node;
         }
     }

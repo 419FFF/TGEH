@@ -531,7 +531,7 @@ void func_0002FAB0(char *obj)
   int func_0009C7A0(...);
   int func_000A22B0(...);
   int func_00089320(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int func_000A4010(...);
   int object_start_reaction_timer(...);
   int node_set_opacity(...);
@@ -607,7 +607,7 @@ void func_0002FAB0(char *obj)
   func_00089320(0, 1);
   object_activate(*(int *)(data + 0x1b4));
   data[0x1ac] = 0;
-  func_00110330(*(int *)(data + 0x210), 0);
+  node_set_enabled(*(int *)(data + 0x210), 0);
   D_002EE758 = 0;
   memset(obj + 0x150, 0, 44);
   if (D_0031151C <= 0)

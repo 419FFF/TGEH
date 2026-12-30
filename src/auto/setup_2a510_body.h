@@ -24,7 +24,7 @@
   void set_asset_path(char *);
   void model_load_file(char *, ModelInfo *);
   void func_00110170(int);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   int func_00131460(int);
   float func_001312E0(float, float);
   int func_00029F00(int, int);
@@ -220,7 +220,7 @@
       model_load_file(path, &info);
       *(int *)(s + 0x9c) = info.mesh;
       func_00110170(info.mesh);
-      func_00110330(*(int *)(s + 0x9c), 0);
+      node_set_enabled(*(int *)(s + 0x9c), 0);
       set_asset_path(&D_001D29C7);
     }
     s[0x84] = 0;

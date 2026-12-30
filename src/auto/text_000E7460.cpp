@@ -179,7 +179,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
   int vec3_cross(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   void vec3_scale(Vec16 *, Vec16 *, float);
   int vec3_add_to(...);
   int func_0012F420(...);
@@ -239,7 +239,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
     m = rot;
     node_set_matrix(*(int *)(s->obj + 0x2c), &m, 0);
     node_commit_matrix(*(int *)(s->obj + 0x2c));
-    func_00110330(*(int *)(s->obj + 0x2c), 1);
+    node_set_enabled(*(int *)(s->obj + 0x2c), 1);
     s->t = 0.0f;
     s->state = 2;
   }
@@ -284,7 +284,7 @@ void slot_update_state(int actor, int param_2, int slot_index)
     }
   }
   case 4:
-    func_00110330(*(int *)(s->obj + 0x2c), 0);
+    node_set_enabled(*(int *)(s->obj + 0x2c), 0);
     s->state = 0;
     break;
   }

@@ -175,7 +175,7 @@
     plasma_init();
     for (i = 0; i < 16; i++) {
         D_00315190[i].flag = 0;
-        func_00110330(D_00315190[i].obj->model, 0);
+        node_set_enabled(D_00315190[i].obj->model, 0);
     }
     D_00315450[0].obj = find_object_by_name(D_001DA2E4);
     D_00315450[1].obj = find_object_by_name(D_001DA2CC);
@@ -195,7 +195,7 @@
     D_00315450[15].obj = find_object_by_name(D_001DA17C);
     for (i = 0; i < 16; i++) {
         D_00315450[i].flag = 0;
-        func_00110330(D_00315450[i].obj->model, 0);
+        node_set_enabled(D_00315450[i].obj->model, 0);
     }
 #if !(CUT & 2)
     D_00315710[0].obj = find_object_by_name(D_001DA164);
@@ -223,7 +223,7 @@
             D_00315710[i].tex[1] = func_00110300(D_00315710[i].part->model, D_001D9FA8, 0x18);
         }
         D_00315710[i].mesh = func_0009C6A0(D_00315710[i].obj, D_001D9F9C);
-        func_00110330(D_00315710[i].obj->model, 0);
+        node_set_enabled(D_00315710[i].obj->model, 0);
     }
 #endif
     D_003159A0[1].obj = func_0009C6A0(D_00315000, D_001D9F90);

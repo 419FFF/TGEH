@@ -276,7 +276,7 @@ void func_00034730(Entity34730 *entity, State34730 *state)
   extern float g_game_time;
   extern Vec34730 D_002EEA88;
   extern char D_001D41EC, D_001D41D8, D_001D3BBC, D_001D3BE4, D_001D3BCC, D_001D41B8, D_001D41A0;
-  int func_0013F2E9(...), node_copy_front_matrix(...), func_00110300(...), func_00089320(...), func_0013E469(...), func_00103210(...), func_00102E80(...), func_00103960(...), func_00110330(...);
+  int func_0013F2E9(...), node_copy_front_matrix(...), func_00110300(...), func_00089320(...), func_0013E469(...), func_00103210(...), func_00102E80(...), func_00103960(...), node_set_enabled(...);
   Entity34730 *func_0009CBE0(const char *);
   int func_001031A0(int, float);
   signed char func_0009F820();
@@ -329,11 +329,11 @@ void func_00034730(Entity34730 *entity, State34730 *state)
       func_00103960(sound, owner, 0);
     }
   }
-  if (state->parts[0]) func_00110330(state->parts[0]->h2c, 1);
-  if (state->parts[1]) func_00110330(state->parts[1]->h2c, 1);
-  if (state->parts[2]) func_00110330(state->parts[2]->h2c, 1);
-  if (state->parts[3]) func_00110330(state->parts[3]->h2c, 1);
-  if (state->parts[4]) func_00110330(state->parts[4]->h2c, 1);
+  if (state->parts[0]) node_set_enabled(state->parts[0]->h2c, 1);
+  if (state->parts[1]) node_set_enabled(state->parts[1]->h2c, 1);
+  if (state->parts[2]) node_set_enabled(state->parts[2]->h2c, 1);
+  if (state->parts[3]) node_set_enabled(state->parts[3]->h2c, 1);
+  if (state->parts[4]) node_set_enabled(state->parts[4]->h2c, 1);
 }
 #pragma optimize("y", on)
 #pragma optimize("p", off)

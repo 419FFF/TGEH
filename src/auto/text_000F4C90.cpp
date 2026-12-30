@@ -152,7 +152,7 @@ int *object_get_property(S_000F4C90_Obj *, char *, int);
 void anim_play(int *, int, int, int, int, int);
 int stricmp_ci(char *, char *);
 S_000F4C90_Geom *_func_0011BDD0(S_000F4C90_Anim *, int);
-void _func_00110330(S_000F4C90_Frame *, int);
+void node_set_enabled(S_000F4C90_Frame *, int);
 void node_copy_front_matrix(int, S_000F4C90_Mtx *);
 void node_copy_front_matrix(S_000F4C90_Frame *, S_000F4C90_Mtx *);
 void _func_00110140(S_000F4C90_Frame *, S_000F4C90_Vec3 *);
@@ -294,7 +294,7 @@ void _func_000F4C90(void)
                 }
             }
             (*anim)->unk_0x2A--;
-            _func_00110330(_D_003248A0, 0);
+            node_set_enabled(_D_003248A0, 0);
         }
 
         node_copy_front_matrix((S_000F4C90_Frame *)_D_00313B60, &m1);
@@ -503,11 +503,11 @@ void _func_000F4C90(void)
             _D_00324858 = 0.0f;
             if (_func_000F8580(g_player->unk_0x2C) && _func_000A24B0(&g_player->unk_0x64)) {
                 _D_00324848 = 7;
-                _func_00110330(g_player->unk_0x2C, 1);
+                node_set_enabled(g_player->unk_0x2C, 1);
                 _func_0009BF40(g_player);
                 _func_00012D60(g_player, 0x15);
                 _func_000F8FA0(g_player);
-                _func_00110330(g_player->unk_0x2C, 0);
+                node_set_enabled(g_player->unk_0x2C, 0);
             }
         }
         mode = 1;
@@ -562,7 +562,7 @@ void _func_000F4C90(void)
                 }
             }
             (*anim)->unk_0x2A--;
-            _func_00110330(_D_003248A0, 1);
+            node_set_enabled(_D_003248A0, 1);
         }
         _D_003248A0 = NULL;
         _D_00324850 = NULL;

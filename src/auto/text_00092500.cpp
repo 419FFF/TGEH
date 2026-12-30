@@ -101,7 +101,7 @@ void _func_00092830(int emitter_ptr, undefined4 sound_id, int place_ptr)
   extern float float_0_0;
   extern float D_001D4210;
   extern char D_00306E50;
-  int func_00110330(...);
+  int node_set_enabled(...);
   int func_0011CFC0(...);
   Emitter *emitter = (Emitter *)emitter_ptr;
   Place *place = (Place *)place_ptr;
@@ -165,7 +165,7 @@ void _func_00092830(int emitter_ptr, undefined4 sound_id, int place_ptr)
     i++;
   if (i == emitter->count) {
     if (D_00306E50 >= 20) {
-      func_00110330(sound_id, 0);
+      node_set_enabled(sound_id, 0);
       state->active = 0;
       D_00306E50 = 0;
     } else {
@@ -261,7 +261,7 @@ void _func_00092E20(int p){int _func_0011CFC0(...),particle_system_restart(...),
 // Per-frame update of a spark glow: `active` says whether the glow should be on (the player's
 // mode is one of the spark modes, and a probe toward the target isn't blocked). While it's on,
 // its fade timer is set; while it's off, the light goes out. Once no spark has been alive for
-// 20 frames in a row, the effect ends through func_00110330.
+// 20 frames in a row, the effect ends through node_set_enabled.
 void func_00092E60(int glow, undefined4 object, int target)
 {
   float func_000957F0(...);
@@ -270,7 +270,7 @@ void func_00092E60(int glow, undefined4 object, int target)
   extern float float_0_0;
   extern float D_001D4210;
   extern char D_00306E51;
-  int func_00110330(...);
+  int node_set_enabled(...);
   int func_0011CFC0(...);
   int state = *(int *)(glow + 0x17c);
   int hit;
@@ -313,7 +313,7 @@ void func_00092E60(int glow, undefined4 object, int target)
   }
   if (i == count) {
     if (D_00306E51 >= 20) {
-      func_00110330(object, 0);
+      node_set_enabled(object, 0);
       D_00306E51 = 0;
     } else {
       D_00306E51++;
@@ -422,7 +422,7 @@ void func_00093330(int obj, int arg)
     struct Target { char unk0[0x20]; float alive; char unk24[0x34]; };
     extern signed char D_00306E52;
     int func_0011CFC0(...);
-    int func_00110330(...);
+    int node_set_enabled(...);
     unsigned int i;
 
     func_0011CFC0(obj + 0x54, 0);
@@ -432,7 +432,7 @@ void func_00093330(int obj, int arg)
     }
     if (i == *(unsigned int *)(obj + 0x15c)) {
         if (D_00306E52 >= 20) {
-            func_00110330(arg, 0);
+            node_set_enabled(arg, 0);
             D_00306E52 = 0;
         } else {
             D_00306E52++;

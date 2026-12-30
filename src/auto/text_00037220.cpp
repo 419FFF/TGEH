@@ -21,7 +21,7 @@ extern int D_002EE754;
 extern int D_002EDDF0[];
 extern float D_001D35A4;
 int func_00110300(int, void*, int);
-int func_00110330(int, int);
+int node_set_enabled(int, int);
 V3* object_get_property(int, void*, int);
 int anim_play(void*, int, int, int, int, int);
 int func_00092240(int);
@@ -71,7 +71,7 @@ void func_00037220(int actor, int* data)
     timers[9] = timers[8];
     data[200] = data[0x104];
     data[0xca] = func_00110300(*(int*)(actor + 0x2c), &D_001D3BC4, 0);
-    func_00110330(data[0xca], 1);
+    node_set_enabled(data[0xca], 1);
     *(char*)(data + 0x6a) = 1;
     *(char*)(data + 0xc4) = 0;
     switch (data[200]) {

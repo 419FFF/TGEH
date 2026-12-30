@@ -159,7 +159,7 @@ void func_000A87A0(void)
   extern float D_00312DB0, D_001D27EC;
   extern char D_001D7AEC, D_001D7AD8;
   int func_000B57F0(...);
-  void func_00110330(int, int);
+  void node_set_enabled(int, int);
   void func_001006C0(int);
   int func_0009CBE0(...);
   void object_deactivate(...);
@@ -182,10 +182,10 @@ void func_000A87A0(void)
   int p;
 
   if (func_000B57F0() == 0) {
-    func_00110330(D_00312D8C, 1);
+    node_set_enabled(D_00312D8C, 1);
     func_001006C0(D_00312D8C);
   } else {
-    func_00110330(D_00312D8C, 0);
+    node_set_enabled(D_00312D8C, 0);
   }
   n = (int)(long double)*(float *)D_00312DAC;
   if (D_00312DA8 != n) {

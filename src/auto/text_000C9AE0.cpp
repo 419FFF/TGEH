@@ -75,7 +75,7 @@ void func_000C9AE0(void)
   int node_copy_front_matrix(...);
   void func_000C9A80(Mat16 *, float);
   int node_set_matrix(...);
-  int func_00110330(...);
+  int node_set_enabled(...);
   int func_000C9770(...);
   float Sin(float);
   float Cos(float);
@@ -138,7 +138,7 @@ void func_000C9AE0(void)
     {
       g.state = 5;
       g.timer = 0.0f;
-      func_00110330(NODE(g.marker), 0);
+      node_set_enabled(NODE(g.marker), 0);
     }
     break;
 
@@ -247,8 +247,8 @@ void func_000C9AE0(void)
     break;
 
   case 8:
-    func_00110330(func_00110300(NODE(g.cups[g.cursor]), &D_001DA92C, 0), 1);
-    func_00110330(func_00110300(NODE(g.cups[g.cursor]), &D_001DA920, 0), 0);
+    node_set_enabled(func_00110300(NODE(g.cups[g.cursor]), &D_001DA92C, 0), 1);
+    node_set_enabled(func_00110300(NODE(g.cups[g.cursor]), &D_001DA920, 0), 0);
     f = *(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313B34 * 0x18);
     if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x130) != 0)
       f = -1.0f;
@@ -264,14 +264,14 @@ void func_000C9AE0(void)
     }
     if (g.frame & 2)
     {
-      func_00110330(func_00110300(NODE(g.cups[g.cursor]), &D_001DA92C, 0), 0);
-      func_00110330(func_00110300(NODE(g.cups[g.cursor]), &D_001DA920, 0), 1);
+      node_set_enabled(func_00110300(NODE(g.cups[g.cursor]), &D_001DA92C, 0), 0);
+      node_set_enabled(func_00110300(NODE(g.cups[g.cursor]), &D_001DA920, 0), 1);
     }
     if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313AF8 * 0x18) != 0)
     {
-      func_00110330(func_00110300(NODE(g.cups[g.cursor]), &D_001DA92C, 0), 1);
-      func_00110330(func_00110300(NODE(g.cups[g.cursor]), &D_001DA920, 0), 0);
-      func_00110330(NODE(g.marker), 1);
+      node_set_enabled(func_00110300(NODE(g.cups[g.cursor]), &D_001DA92C, 0), 1);
+      node_set_enabled(func_00110300(NODE(g.cups[g.cursor]), &D_001DA920, 0), 0);
+      node_set_enabled(NODE(g.marker), 1);
       g.state = 9;
       node_copy_front_matrix(NODE(g.cups[g.cursor]), &g.saved);
       g.timer = 0.0f;
@@ -360,7 +360,7 @@ void func_000CA850(void)
 {
   int func_0013E469(char *, char *, ...);
   int find_object_by_name(char *);
-  int func_00110330(int, int);
+  int node_set_enabled(int, int);
   int func_00110300(int, char *, int);
   float *object_get_property(int, char *, int);
   extern char D_001DA93C;
@@ -381,9 +381,9 @@ void func_000CA850(void)
       int p;
       func_0013E469(buf, &D_001DA93C, i, j + 1);
       p = find_object_by_name(buf);
-      func_00110330(*((int *) (p + 0x2c)), 0);
-      func_00110330(func_00110300(*((int *) (p + 0x2c)), &D_001DA92C, 0), 1);
-      func_00110330(func_00110300(*((int *) (p + 0x2c)), &D_001DA920, 0), 0);
+      node_set_enabled(*((int *) (p + 0x2c)), 0);
+      node_set_enabled(func_00110300(*((int *) (p + 0x2c)), &D_001DA92C, 0), 1);
+      node_set_enabled(func_00110300(*((int *) (p + 0x2c)), &D_001DA920, 0), 0);
     }
     func_0013E469(buf, &D_001DA9D8, i);
     int k = (int)*object_get_property(D_00308158, buf, 0);
@@ -394,7 +394,7 @@ void func_000CA850(void)
       int q;
       func_0013E469(buf, &D_001DA93C, i, s + 1);
       q = find_object_by_name(buf);
-      func_00110330(*((int *) (q + 0x2c)), 1);
+      node_set_enabled(*((int *) (q + 0x2c)), 1);
     }
     i++;
     n--;

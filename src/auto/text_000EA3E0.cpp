@@ -59,7 +59,7 @@ int func_00131460(float);
 void func_0012F120(void *);
 void func_0012FCF0(void *, float);
 void node_set_matrix(int, void *, int);
-void func_00110330(int, int);
+void node_set_enabled(int, int);
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 #pragma optimize("y", on)
@@ -87,7 +87,7 @@ void func_000EA3E0(int param_1)
   m[13] = D_00324554;
   m[14] = D_00324558;
   node_set_matrix(*(int *)(param_1 + 0x2c), m, 0);
-  func_00110330(*(int *)(param_1 + 0x2c), 1);
+  node_set_enabled(*(int *)(param_1 + 0x2c), 1);
 }
 
 #pragma optimize("", on)
