@@ -1,6 +1,7 @@
 /* 6 functions from 0x000A90F0 to 0x000A9E04, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include "counter_wheels.h"
 
 #pragma optimize("y", on)
 void update_counter_digit_wheels(void)
