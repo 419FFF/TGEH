@@ -1,0 +1,10 @@
+#pragma once
+
+enum {
+    MODEL_SLOT_NONE = 0xff,
+    MODEL_SLOT_SIZE = 0x40,
+    MODEL_SLOT_COUNT_OFFSET = 0x2e,
+    MODEL_SLOT_MESH_OFFSET = 0x30,
+    MODEL_SLOT_ANIM_OFFSET = 0x34,
+    MODEL_SLOT_OWNER_OFFSET = 0x6c
+};
