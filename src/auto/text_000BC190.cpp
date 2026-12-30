@@ -8,7 +8,7 @@ extern int* D_00314414;
 extern int s_grind_wall_sfx;
 extern int D_003251A8;
 extern int D_00314BD4;
-extern int D_001D918C;
+extern int s_hippodrome;
 extern int D_001D8484;
 extern int D_001D84D4;
 extern int D_00313B60;

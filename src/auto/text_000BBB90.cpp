@@ -8,7 +8,7 @@ extern int* D_00314414;
 extern int s_grind_wall_sfx;
 extern int D_003251A8;
 extern int D_00314BD4;
-extern int D_001D918C;
+extern int s_hippodrome;
 extern int D_001D8484;
 extern int D_001D84D4;
 extern int D_00313B60;
@@ -175,7 +175,7 @@ void func_000BBB90(void)
   float m3[16];
   char buf[256];
   func_00116800(D_00307D04);
-  root = find_object_by_name(&D_001D918C);
+  root = find_object_by_name(&s_hippodrome);
   D_00314B2C = root;
   D_00314410 = find_object_by_name(&D_001D93B0);
   D_00314600 = find_object_by_name(&D_001D9398);

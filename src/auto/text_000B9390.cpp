@@ -464,7 +464,7 @@ void func_000B9EE0(int kart)
   float fabs_f(float);
   int sound_find_by_path(...);
   int func_00103990(...);
-  extern char D_001D918C, D_001D9168;
+  extern char s_hippodrome, D_001D9168;
   extern char D_00314414[];
   extern float D_00314338[];
   extern float D_001D2BB4, float_10_0;
@@ -474,7 +474,7 @@ void func_000B9EE0(int kart)
   float fraction;
   int lap, checkpoint, whole, i;
 
-  int track = find_object_by_name(&D_001D918C);
+  int track = find_object_by_name(&s_hippodrome);
   node_copy_front_matrix(*(int *)(track + 0x2c), &track_xf);
   node_copy_front_matrix(*(int *)(*(int *)(D_00314414 + kart * 0x1f0) + 0x2c), &kart_xf);
   vec3_sub_out(&kart_from_track, &kart_xf.pos, &track_xf.pos);

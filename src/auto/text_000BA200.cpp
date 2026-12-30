@@ -17,11 +17,11 @@ struct BA200_Ent {
 
 #pragma optimize("y", on)
 // Updates the sample record of one racer slot (0x1f0 bytes each) from the front matrix of the
-// object named by D_001D918C and the path spline. Slot 0 instead copies the path's current
+// object named by s_hippodrome and the path spline. Slot 0 instead copies the path's current
 // values into the table; the other slots take the spline position, its angle and a blend weight.
 void func_000BA200(int slot)
 {
-  extern unsigned char D_001D918C, D_00314B9C, D_00314374, D_00314B7C, D_003143A4, D_0031436C;
+  extern unsigned char s_hippodrome, D_00314B9C, D_00314374, D_00314B7C, D_003143A4, D_0031436C;
   extern unsigned int D_00314B20, D_00314B8C, D_00307D08, D_00313B34, D_00314360, D_00314364, D_00313AF8, D_00314368, D_00313AA8, D_00314B94;
   extern float D_00314B78, D_00314B74, D_001D8FB4, D_001D2868, D_00314B70, frame_time, float_1_0, D_001D2D4C;
   int find_object_by_name(...), node_copy_front_matrix(...), vec3_sub_out(...), spline_eval(unsigned int, float, void *, void *), func_00131460(float);
@@ -31,7 +31,7 @@ void func_000BA200(int slot)
   int object, offset;
   int turns;
   float angle, t;
-  object = find_object_by_name(&D_001D918C);
+  object = find_object_by_name(&s_hippodrome);
   node_copy_front_matrix(*(unsigned int*)((char*)object+0x2c), matrix);
   offset = slot*0x1f0;
   vec3_sub_out(&D_00314B9C,(char*)&D_00314374+offset,matrix + 12);
