@@ -269,7 +269,7 @@ int *_func_0009DD00(int *p)
 
 B9E *object_create_light(B9E *src)
 {
-  extern int s_propLightType, s_propDecayRate, s_propIntensity, s_propInnerCone, s_propOuterCone, D_001D7424, D_001D68E4, D_001D7418;
+  extern int s_propLightType, s_propDecayRate, s_propIntensity, s_propInnerCone, s_propOuterCone, s_propColour, D_001D68E4, D_001D7418;
   int func_00116A90(...);
   int *func_0009C7A0(...);
   int func_0012ED20(...);
@@ -298,7 +298,7 @@ B9E *object_create_light(B9E *src)
   if (p != 0) s[7] = *p;
   p = func_0009C7A0(obj, &s_propOuterCone, 0);
   if (p != 0) s[8] = *p;
-  p = func_0009C7A0(obj, &D_001D7424, 0);
+  p = func_0009C7A0(obj, &s_propColour, 0);
   if (p != 0) func_0012ED20(&s[1], p, 0x3b808081);
   obj->v[11] = light_create(&D_001D68E4, s);
   p = func_0009C7A0(obj, &D_001D7418, 0);
@@ -309,7 +309,7 @@ B9E *object_create_light(B9E *src)
 struct Int1 { int v; };
 struct Bit11 { char pad[0x11]; unsigned char b0:1; unsigned char b1:1; };
 void _func_000F4390(...);
-extern char _D_001D7474, _D_001D7424, _D_001D7468;
+extern char _D_001D7474, s_propColour, _D_001D7468;
 void _func_0009DF20(int p, int a)
 {
     int x[4];
@@ -317,14 +317,14 @@ void _func_0009DF20(int p, int a)
     float z;
     int *q=(int*)object_get_property(p,&_D_001D7474,0);
     x[0]=q[0]; x[1]=q[1]; x[2]=q[2]; x[3]=q[3];
-    q=(int*)object_get_property(p,&_D_001D7424,0);
+    q=(int*)object_get_property(p,&s_propColour,0);
     y[0]=q[0]; y[1]=q[1]; y[2]=q[2]; y[3]=q[3];
     z=*(float*)object_get_property(p,&_D_001D7468,0);
     ((void(*)(int,int*,int*,float))_func_000F4390)(a,x,y,z);
 }
 
 void _func_00080A70(...);
-extern char _D_001D7474, _D_001D7484, _D_001D7424;
+extern char _D_001D7474, _D_001D7484, s_propColour;
 void _func_0009DFB0(int p)
 {
     float a[4];
@@ -334,7 +334,7 @@ void _func_0009DFB0(int p)
     a[0]=x[0]; a[1]=x[1]; a[2]=x[2]; a[3]=x[3];
     x=(float*)object_get_property(p,&_D_001D7484,0);
     b[0]=x[0]; b[1]=x[1]; b[2]=x[2]; b[3]=x[3];
-    x=(float*)object_get_property(p,&_D_001D7424,0);
+    x=(float*)object_get_property(p,&s_propColour,0);
     c[0]=x[0]; c[1]=x[1]; c[2]=x[2]; c[3]=x[3];
     _func_00080A70(a,b,c);
 }
