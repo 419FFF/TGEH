@@ -325,7 +325,7 @@ void _func_00013A70(int param_1)
 {
   int func_00116A90(...);
   int object_get_property(...);
-  extern char D_001D2968, D_001D2950, str_seen_heard_attack, D_001D2934, D_001D2928;
+  extern char sAnimationFramesStand, D_001D2950, str_seen_heard_attack, D_001D2934, D_001D2928;
   int object_find_named_target(...);
   int func_0009CC90(...);
   int *puVar1;
@@ -338,7 +338,7 @@ void _func_00013A70(int param_1)
   *s = puVar1;
   param_1 = (int)s - 0x110;
   memset(puVar1, 0, 0x34);
-  uVar2 = object_get_property(param_1, &D_001D2968, 0);
+  uVar2 = object_get_property(param_1, &sAnimationFramesStand, 0);
   puVar1[2] = uVar2;
   uVar2 = object_get_property(param_1, &D_001D2950, 0);
   puVar1[1] = uVar2;

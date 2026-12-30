@@ -130,7 +130,7 @@ void func_000AA380(void)
   int func_0002D7B0(...);
   extern int g_player;
   int *object_get_property(...);
-  extern char D_001D2968;
+  extern char sAnimationFramesStand;
   int anim_play(...);
   int node_copy_front_matrix(...);
   extern int D_00313094;
@@ -143,7 +143,7 @@ void func_000AA380(void)
   __declspec(align(16)) float m[16];
 
   func_0002D7B0(g_player,0);
-  p = object_get_property(g_player,&D_001D2968,0);
+  p = object_get_property(g_player,&sAnimationFramesStand,0);
   anim_play(g_player + 100,2,p[0],p[1],p[2],0x3e4ccccd);
   node_copy_front_matrix(*(int *)(D_00313094 + 0x2c),m);
   v[0] = m[12];

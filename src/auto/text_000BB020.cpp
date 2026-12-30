@@ -93,14 +93,14 @@ void update_slot_anim(int slot)
     void anim_play(int, int, int, int, int, float);
     void func_000A23B0(int, float);
     int func_001313C0(float);
-    extern char D_00314414[], D_00314370[], D_00314394[], D_00314544[], D_001D2968[], D_001D2ACC[];
+    extern char D_00314414[], D_00314370[], D_00314394[], D_00314544[], sAnimationFramesStand[], D_001D2ACC[];
     extern float frame_time;
     struct Range { unsigned int start, end; int speed; } *range;
     int slot_off = slot * 0x1f0;
     float frame = func_000A2310(*(int *)(D_00314414 + slot_off) + 0x64);
 
     if (*(float *)(D_00314370 + slot_off) < 100.0f) {
-        range = (Range *)object_get_property(*(int *)(D_00314414 + slot_off), D_001D2968, 0);
+        range = (Range *)object_get_property(*(int *)(D_00314414 + slot_off), sAnimationFramesStand, 0);
         if ((float)range->start > frame || (float)range->end < frame)
             anim_play(*(int *)(D_00314414 + slot_off) + 0x64, 2, range->start, range->end, range->speed, 0.2f);
         return;

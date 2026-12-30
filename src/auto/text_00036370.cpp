@@ -250,12 +250,12 @@ void func_00036970(int param_1, int param_2)
 {
   int func_000A1C00(...);
   int object_get_property(...);
-  extern undefined D_001D2968;
+  extern undefined sAnimationFramesStand;
   int anim_play(...);
   undefined4 *puVar1;
   
   func_000A1C00(*(undefined4 *)(param_2 + 0x310));
-  puVar1 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D2968),0);
+  puVar1 = (undefined4 *)object_get_property(param_1,((undefined *)&sAnimationFramesStand),0);
   anim_play(param_1 + 100,1,*puVar1,puVar1[1],puVar1[2],0);
   return;
 }

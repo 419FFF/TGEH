@@ -195,7 +195,7 @@ void slide_state_update(SlideObject *object, SlideState *self)
     extern int D_00313AF8, D_00313A88, D_00313A68, D_00313B54, D_003080FC;
     extern unsigned int frame_rate;
     extern float frame_time, D_002EE848, D_002EE850;
-    extern char D_001D2968, D_002EDDE8;
+    extern char sAnimationFramesStand, D_002EDDE8;
     bool func_000A21A0(int);
     float func_000A2310(char *);
     void func_000A22B0(char *, int, int, int, float, float);
@@ -265,7 +265,7 @@ void slide_state_update(SlideObject *object, SlideState *self)
         changed = true;
     if (changed) {
         func_000A1C00(self->sound);
-        SlideClip *clip = func_0009C7A0(object, &D_001D2968, 0);
+        SlideClip *clip = func_0009C7A0(object, &sAnimationFramesStand, 0);
         func_000A22B0(object->anim, 1, clip->start, clip->end, clip->speed, 0);
         return;
     }
@@ -273,9 +273,9 @@ void slide_state_update(SlideObject *object, SlideState *self)
     func_0002D670(object);
     for (unsigned int i = 0; i < ((SlidePad *)D_00307D08)->count; i++) {
         if (SLIDE_INPUT(i).value != 0.0f) {
-            func_0009C7A0(object, &D_001D2968, 0);
+            func_0009C7A0(object, &sAnimationFramesStand, 0);
             func_000A1C00(self->sound);
-            SlideClip *clip = func_0009C7A0(object, &D_001D2968, 0);
+            SlideClip *clip = func_0009C7A0(object, &sAnimationFramesStand, 0);
             func_000A22B0(object->anim, 1, clip->start, clip->end, clip->speed, 0);
             self->state = 2;
             self->vel.y = 0;

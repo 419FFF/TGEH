@@ -238,7 +238,7 @@ void witch_update(void)
 {
   struct Vec4 { float x, y, z, w; };
   struct __declspec(align(16)) Matrix { Vec4 row[4]; };
-  extern char D_001DC750, D_00323EE0, D_00324520, D_00323F28, D_001D2968, D_001DC76C, D_001DC760, D_001DC758, D_003241A0;
+  extern char D_001DC750, D_00323EE0, D_00324520, D_00323F28, sAnimationFramesStand, D_001DC76C, D_001DC760, D_001DC758, D_003241A0;
   extern char *D_00307DF8;
   extern int D_003244CC, D_003244C8, D_00323F20, g_witch_state;
   extern float D_00324540, D_00324548, D_0032456C, D_00323F10, D_00323F18, D_00324570;
@@ -288,7 +288,7 @@ void witch_update(void)
     return;
   case 1:
     D_00323F20 = 2;
-    anim = func_0009C7A0(witch, &D_001D2968, 0);
+    anim = func_0009C7A0(witch, &sAnimationFramesStand, 0);
     func_000A22B0(witch + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
     D_00324568 = 0.0f;
     D_00324180 = 0.0f;
@@ -338,7 +338,7 @@ void witch_update(void)
       func_00103990(sound, 0);
     }
     if (func_000A2370(witch + 0x64) == 0) {
-      anim = func_0009C7A0(witch, &D_001D2968, 0);
+      anim = func_0009C7A0(witch, &sAnimationFramesStand, 0);
       func_000A22B0(witch + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
       D_00323F20 = 2;
       D_00324180 = 0.0f;

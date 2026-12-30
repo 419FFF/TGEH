@@ -20,7 +20,7 @@
     extern WalkMatrix D_00307D70;
     extern char D_00307CF8, D_002EDC00, D_002ED710, D_00311512;
     extern unsigned char D_0031151C;
-    extern char D_002EDDE8[], D_002EE7D0[], D_001D3E34[], D_001D4CB4[], D_001D4CCC[], D_001D2A60[], D_001D2968[], D_001D4CE8[];
+    extern char D_002EDDE8[], D_002EE7D0[], D_001D3E34[], D_001D4CB4[], D_001D4CCC[], D_001D2A60[], sAnimationFramesStand[], D_001D4CE8[];
     extern char D_001D3E04[], D_001D2ACC[], D_001D4CA0[], D_001D3D90[], D_001D3D84[], D_001D2B50[], D_001D3F60[], D_001D3F54[];
     extern char D_001D3FC4[], D_001D4C6C[], D_001D2DC0[], D_001D4C84[];
     void func_0002E300(void);
@@ -110,7 +110,7 @@
                 *(float *)func_0009C7A0(object, D_001D3E04, 0) = 1.0f;
                 break;
             default:
-                clip = self->carrying ? PROPERTY(D_001D4CE8) : PROPERTY(D_001D2968);
+                clip = self->carrying ? PROPERTY(D_001D4CE8) : PROPERTY(sAnimationFramesStand);
                 D_00307CF8 = 0;
                 *(float *)func_0009C7A0(object, D_001D3E04, 0) = 1.0f;
                 break;
@@ -131,7 +131,7 @@
             }
             switch (gait) {
             case 0:
-                clip = self->carrying ? PROPERTY(D_001D4CE8) : PROPERTY(D_001D2968);
+                clip = self->carrying ? PROPERTY(D_001D4CE8) : PROPERTY(sAnimationFramesStand);
                 index = 0;
                 D_00307CF8 = 0;
                 break;
@@ -571,7 +571,7 @@
         if (self->pushTime < 0)
             self->pushTime = 0;
         if (!self->inWater && !self->wading) {
-            WalkClip *clip = PROPERTY(D_001D2968);
+            WalkClip *clip = PROPERTY(sAnimationFramesStand);
             int moving = self->gait;
             switch (moving) {
             case 1:
@@ -603,7 +603,7 @@
                 func_0006FE60();
             self->stepPhase = phase;
         } else {
-            WalkClip *clip = PROPERTY(D_001D2968);
+            WalkClip *clip = PROPERTY(sAnimationFramesStand);
             int frame = (int)func_000A2310(object->anim);
             if (frame < (int)clip->start || frame > (int)clip->end) {
                 clip = 0;

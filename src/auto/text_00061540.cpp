@@ -59,7 +59,7 @@ void _func_00061650(int a, int b, int c, int d)
 {
     extern int D_002EEC00, D_002EECA0, D_002EEFE8, g_player;
     extern float D_002EF004, D_002EF000, g_game_time;
-    extern char D_002EEF90, D_001D2968;
+    extern char D_002EEF90, sAnimationFramesStand;
     extern Entry61 D_002EEFF8[];
     extern void func_0002D7B0(int, int);
     extern void node_copy_front_matrix(int, void *);
@@ -77,7 +77,7 @@ void _func_00061650(int a, int b, int c, int d)
         D_002EEFE8 = **(int **)(g_player + 0x110);
         func_0002D7B0(g_player, 0);
         node_copy_front_matrix(*(int *)(g_player + 0x2c), &D_002EEF90);
-        p = object_get_property(g_player, &D_001D2968, 0);
+        p = object_get_property(g_player, &sAnimationFramesStand, 0);
         anim_play(g_player + 100, 2, p[0], p[1], p[2], 0);
         n = D_002EEF80;
     }

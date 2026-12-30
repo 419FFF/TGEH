@@ -251,7 +251,7 @@ void func_00040390(int param_1)
   extern int D_00313B54;
   int func_0002F950(...);
   int func_0009CC90(...);
-  extern char D_001D3CC4, D_001D3CB8, D_001D2968, D_001D4C58, D_001D3B8C, D_001D4C38, D_001D4C18, D_001D4BFC, D_001D4BDC;
+  extern char D_001D3CC4, D_001D3CB8, sAnimationFramesStand, D_001D4C58, D_001D3B8C, D_001D4C38, D_001D4C18, D_001D4BFC, D_001D4BDC;
   extern char D_001D4BBC, D_001D4B9C, D_001D31B8, D_001D29E4, D_001D3BB0, D_001D4B7C, D_001D4B5C, D_001D4B3C, D_001D4B1C;
   extern char D_001D3BA4, D_001D3B94, D_001D4B08, D_001D4AF4, D_001D4AE0, D_001D4AD0, D_001D4ABC, D_001D4AA8, D_001D4A90;
   int *o;
@@ -311,7 +311,7 @@ void func_00040390(int param_1)
   *((char *)o + 0x1aa) = 1;
   D_002EEEE4 = 0;
   g_cameraLedgeBlend = 0;
-  r = (int *)object_get_property(param_1, &D_001D2968, 0);
+  r = (int *)object_get_property(param_1, &sAnimationFramesStand, 0);
   anim_play(param_1 + 100, 1, r[0], r[1], r[2], 0);
   D_00307D6C = 0;
   D_002EDCD0 = 0;

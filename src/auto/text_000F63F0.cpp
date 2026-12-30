@@ -60,7 +60,7 @@ extern float D_001D2BB4, D_001DCE94, D_001DCE90, D_001D35F8, D_001D2A2C, D_001D2
 extern float float_0_1, D_001DCE54, D_001D290C, D_001D27B4, D_001D54D8, D_001D2804, D_001D4EB0;
 extern float D_001D27FC, D_001D978C, D_001D7B70;
 extern char D_001DCF34[], D_001DCF20[], D_001DCF0C[], D_001D734C[], D_001D42F0[];
-extern char D_001DCE98[], D_001DCE88[], D_001D2968[], D_001D28E8[], D_001D47D8[];
+extern char D_001DCE98[], D_001DCE88[], sAnimationFramesStand[], D_001D28E8[], D_001D47D8[];
 
 extern "C" int atoi(const char *);
 extern "C" unsigned int strlen(const char *);
@@ -270,7 +270,7 @@ void _func_000F63F0(void)
             k = sound_find(D_003248E8[0], D_001DCE88);
             sound_play(k, 0);
             func_0009D500(D_00324948);
-            q = object_get_property(D_00324948, D_001D2968, 0);
+            q = object_get_property(D_00324948, sAnimationFramesStand, 0);
             anim_play(D_00324948->sub64, 2, q[0], q[1], q[2], 0);
             func_0002D030(D_00324948);
             func_000F61B0(D_003248E8[0]->node);

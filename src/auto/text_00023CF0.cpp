@@ -108,7 +108,7 @@ void func_00023F00(int param_1)
   extern float frame_time;
   extern char D_001D2ACC[];
   extern char D_001D3550[];
-  extern char D_001D2968[];
+  extern char sAnimationFramesStand[];
   struct Vec3 { float x, y, z; };
   struct __declspec(align(16)) Vec4 {
     float x, y, z;
@@ -266,7 +266,7 @@ void func_00023F00(int param_1)
       vec3_scale_in_place(mat.m[2], -1.0f);
       node_set_matrix(self->node, &mat, 1);
       node_commit_matrix(self->node);
-      float *frames = (float *)func_0009C7A0(self, D_001D2968, 0);
+      float *frames = (float *)func_0009C7A0(self, sAnimationFramesStand, 0);
       func_000A22B0(&self->anim, 2, frames[0], frames[1], frames[2], 0.0f);
     }
     break;

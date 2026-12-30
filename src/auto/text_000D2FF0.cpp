@@ -13,7 +13,7 @@ void _func_000D2FF0(void)
 {
     extern Position2FF0 D_0031B8F4, D_0031B8A0, D_0031AD40, D_0031AD90;
     extern int D_0031B900, D_0031B864, D_0031B914;
-    extern char D_001DAC20, D_001DAC04, D_0031B860, D_001DABE8, D_0031B910, D_001DABCC, D_001D2968, D_001DABB4, D_0031B870, D_0031B920;
+    extern char D_001DAC20, D_001DAC04, D_0031B860, D_001DABE8, D_0031B910, D_001DABCC, sAnimationFramesStand, D_001DABB4, D_0031B870, D_0031B920;
     extern int _func_000D2F90(int *);
     extern float _func_0012E780(void *, void *);
     extern char _func_000D4FB0(void *, void *, float, float, int, float);
@@ -45,8 +45,8 @@ void _func_000D2FF0(void)
         _func_000D4FB0(&D_0031B910, &D_001DABE8, dist, 5.0f, 1, 0.2f);
         break;
     case 6:
-        _func_000D50D0(&D_0031B860, &D_001D2968, 2);
-        _func_000D50D0(&D_0031B910, &D_001D2968, 2);
+        _func_000D50D0(&D_0031B860, &sAnimationFramesStand, 2);
+        _func_000D50D0(&D_0031B910, &sAnimationFramesStand, 2);
         break;
     case 7:
         _func_000D50D0(&D_0031B860, &D_001DABB4, 1);

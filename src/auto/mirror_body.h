@@ -152,7 +152,7 @@
             D_003248E0 = 3;
             SOUND(D_001DCE88);
             func_0009D500(D_00324948);
-            q = object_get_property(D_00324948, D_001D2968, 0);
+            q = object_get_property(D_00324948, sAnimationFramesStand, 0);
             anim_play(D_00324948->sub64, 2, q[0], q[1], q[2], 0);
             func_0002D030(D_00324948);
             func_000F61B0(D_003248E8[0]->node);

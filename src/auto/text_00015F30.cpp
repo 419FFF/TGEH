@@ -43,7 +43,7 @@ void func_00015F30(char *a)
 {
   extern char *g_player;
   extern float frame_time;
-  extern char D_001D2968[], D_001D2A8C[];
+  extern char sAnimationFramesStand[], D_001D2A8C[];
   void node_copy_front_matrix(int, float *);
   void func_0012F7A0(float *, float *);
   float *object_get_property(char *, char *, int);
@@ -106,7 +106,7 @@ void func_00015F30(char *a)
     float v[4];
     MoverVec w;
     __declspec(align(16)) float m[16];
-    anim = object_get_property(a, D_001D2968, 0);
+    anim = object_get_property(a, sAnimationFramesStand, 0);
     anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
     s->state = 1;
     node_copy_front_matrix(*(int *)(a + 0x2c), m);

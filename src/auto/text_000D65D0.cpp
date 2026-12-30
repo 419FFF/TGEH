@@ -254,7 +254,7 @@ void func_000D6C00(void)
   extern undefined4 D_0031B900;
   int func_000D50D0(...);
   extern undefined4 D_0031B860;
-  extern undefined D_001D2968;
+  extern undefined sAnimationFramesStand;
   extern undefined D_001DAFB8;
   extern undefined D_001DAF9C;
   float func_000A2310(...);
@@ -291,7 +291,7 @@ void func_000D6C00(void)
   }
   switch (D_0031B900) {
   case 0x1a:
-    func_000D50D0(((undefined *)&D_0031B860), ((undefined *)&D_001D2968), 2);
+    func_000D50D0(((undefined *)&D_0031B860), ((undefined *)&sAnimationFramesStand), 2);
     break;
   case 0x1b:
     func_000D50D0(((undefined *)&D_0031B860), ((undefined *)&D_001DAFB8), 2);
@@ -347,12 +347,12 @@ void func_000D6C00(void)
 
 extern undefined4 D_0031B9B0;
 extern undefined4 D_0031B900;
-extern undefined D_001D2968;
+extern undefined sAnimationFramesStand;
 extern undefined4 D_0031B860;
 extern int g_game_time;
 #define D_0031B9B0 (*(int *)&D_0031B9B0)
 #define D_0031B900 (*(int *)&D_0031B900)
-#define D_001D2968 (*(char *)&D_001D2968)
+#define sAnimationFramesStand (*(char *)&sAnimationFramesStand)
 #define D_0031B860 (*(char *)&D_0031B860)
 #define g_game_time (*(float *)&g_game_time)
 
@@ -397,7 +397,7 @@ void func_000D6E80()
         if (timer < 1)
             timer = 1;
         func_000D56C0(&D_001DB028, 0x13);
-        func_000D50D0(&D_0031B860, &D_001D2968, 2);
+        func_000D50D0(&D_0031B860, &sAnimationFramesStand, 2);
         func_000D58C0(&D_0031BCA0, timer, 1);
         func_000D5A30();
         if (!(++D_0031E504 & 1))
@@ -589,6 +589,6 @@ char func_000D7500(int param_1)
 #pragma optimize("", on)
 #undef D_0031B9B0
 #undef D_0031B900
-#undef D_001D2968
+#undef sAnimationFramesStand
 #undef D_0031B860
 #undef g_game_time

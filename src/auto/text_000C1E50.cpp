@@ -43,7 +43,7 @@ extern unsigned char D_00314ED8;
 extern unsigned char D_001E48B8[];
 extern unsigned char D_001E48BC[];
 extern char D_00314E80[];
-extern char D_001D2968[];
+extern char sAnimationFramesStand[];
 extern char D_001D4DDC[];
 extern char D_001D2ACC[];
 extern char D_001D3314[];
@@ -125,7 +125,7 @@ void func_000C1E50(void)
         node_set_matrix(OI(0x2c), D_00314E80, 0);
         node_commit_matrix(OI(0x2c));
         memset(s + 2, 0, 0x95 * 4);
-        s[3] = (int)object_get_property(obj, D_001D2968, 0);
+        s[3] = (int)object_get_property(obj, sAnimationFramesStand, 0);
         s[4] = (int)object_get_property(obj, D_001D4DDC, 0);
         s[2] = 0;
         state_enter(obj, s + 2);
@@ -310,7 +310,7 @@ void func_000C1E50(void)
         node_copy_front_matrix(OI(0x2c), m2);
         if (SB(0x2d4)) {
             mesh_get_bone_matrix(OI(0x98), 0, m3);
-            g = object_get_property(obj, D_001D2968, 0);
+            g = object_get_property(obj, sAnimationFramesStand, 0);
             anim_play(obj + 0x64, 1, g[0], g[0], 0, 0);
             func_000A1D10(s[0xb1], 1, g[0], g[0], 0, 0);
             mesh_get_bone_matrix(OI(0x98), 0, m4);
@@ -351,7 +351,7 @@ void func_000C1E50(void)
         s[0] = 4;
         break;
     case 0xa:
-        g = object_get_property(obj, D_001D2968, 0);
+        g = object_get_property(obj, sAnimationFramesStand, 0);
         anim_play(obj + 0x64, 2, g[0], g[1], ((float *)g)[2], 0.2f);
         func_000A1D10(s[0xb1], 1, g[0], g[1], ((float *)g)[2], 0.2f);
         SF(0x2c8) = 0.0f;

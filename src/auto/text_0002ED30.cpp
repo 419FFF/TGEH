@@ -268,7 +268,7 @@ int func_0002F450(int entity, char *state)
 {
   extern char *D_00307D08;
   extern int D_00313AD0, D_00313B34, D_00313B60;
-  extern char D_001D2968, D_001D3C70, D_001D2A30, D_001D3314;
+  extern char sAnimationFramesStand, D_001D3C70, D_001D2A30, D_001D3314;
   char func_000B5650(int);
   float fabs_f(float);
   float sqrt_f(float);
@@ -336,7 +336,7 @@ int func_0002F450(int entity, char *state)
   // Speed comes from the move mode's property (0 walk ... 3 run).
   switch (mode) {
   case 0:
-    object_get_property(entity, &D_001D2968, 0);
+    object_get_property(entity, &sAnimationFramesStand, 0);
   default:
     speed.i = 0;
     break;
@@ -521,7 +521,7 @@ void func_0002FAB0(char *obj)
   extern float D_002EE7CC, D_002F82F4;
   extern float D_002EEA60[10];
   extern int D_00307D0C;
-  extern char D_001D3CB8, D_001D2968;
+  extern char D_001D3CB8, sAnimationFramesStand;
   int func_00012D60(...);
   int func_0006B5A0(...);
   int func_0013E469(...);
@@ -600,7 +600,7 @@ void func_0002FAB0(char *obj)
   *(int *)(data + 0x1e8) = 0;
   *(int *)(data + 0x1c4) = -1;
   data[0x1aa] = 1;
-  pos = (int *)func_0009C7A0(obj, &D_001D2968, 0);
+  pos = (int *)func_0009C7A0(obj, &sAnimationFramesStand, 0);
   func_000A22B0(obj + 0x64, 1, pos[0], pos[1], pos[2], 0);
   D_00307D6C = 0;
   D_002EDCD0 = 0;

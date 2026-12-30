@@ -30,7 +30,7 @@ void _func_00033000(void *a, char *s)
   extern int D_002EE754;
   extern int D_002EDDEC[];
   extern char D_001D3D68;
-  extern char D_001D2968;
+  extern char sAnimationFramesStand;
   extern int g_cameraTargetPosition;
   extern char D_001D40FC;
   extern char D_001D40DC;
@@ -206,7 +206,7 @@ void _func_00033000(void *a, char *s)
       node_set_matrix(ILD(a, 0x2c), s + 0x10, 1);
       node_commit_matrix(ILD(a, 0x2c));
       func_0005CCF0(&g_cameraTargetPosition);
-      anim = object_get_property(a, &D_001D2968, 0);
+      anim = object_get_property(a, &sAnimationFramesStand, 0);
       anim_play((int)a + 0x64, 2, anim[0], anim[1], anim[2], 0);
       ILD(s, 0) = 2;
       D_00307D0C = 0;
