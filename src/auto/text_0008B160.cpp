@@ -371,7 +371,7 @@ void func_0008BAE0(void)
   extern undefined4 D_001D6EF8;
   int particle_mesh_create(...);
   extern undefined D_001D6ED4;
-  int func_0011DD60(...);
+  int particle_system_create(...);
   int func_0011E830(...);
   extern undefined D_001D6EC0;
   extern unsigned int D_002FE018,D_002FE024; extern int D_002FE01C,D_002FE028,D_0030809C;
@@ -412,7 +412,7 @@ void func_0008BAE0(void)
   *(short*)&params[4] = D_001D6EF8;
   params[59] = 0x58;
   D_002FE018 = particle_mesh_create(((undefined *)&D_001D6ED4),params);
-  D_002FE01C = func_0011DD60(((undefined *)&D_001D6E98),0x32,D_002FE018,*(undefined4 *)(D_002FE018 + 0x14c)
+  D_002FE01C = particle_system_create(((undefined *)&D_001D6E98),0x32,D_002FE018,*(undefined4 *)(D_002FE018 + 0x14c)
                                );
   func_0011E830(D_002FE018,D_002FE01C);
   func_0011DEF0(D_002FE01C);
@@ -448,7 +448,7 @@ void func_0008BAE0(void)
   *(short*)&params[4] = D_001D6EF8;
   params[59] = 0x58;
   D_002FE024 = particle_mesh_create(((undefined *)&D_001D6EC0),params);
-  D_002FE028 = func_0011DD60(((undefined *)&D_001D6EAC),0x32,D_002FE024,*(undefined4 *)(D_002FE024 + 0x14c)
+  D_002FE028 = particle_system_create(((undefined *)&D_001D6EAC),0x32,D_002FE024,*(undefined4 *)(D_002FE024 + 0x14c)
                                );
   func_0011E830(D_002FE024,D_002FE028);
   func_0011DEF0(D_002FE028);

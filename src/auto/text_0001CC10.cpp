@@ -71,7 +71,7 @@ void func_0001CC10(char *obj)
    instance setup. Returns the new object. */
 char *_func_0001CE80(char *input, int param)
 {
-    int func_00116A90(...), func_0009C7A0(...), func_001313C0(...), particle_mesh_create(...), stricmp_ci(...), func_0011E7E0(...), func_00117100(...), func_0011E800(...), func_00117130(...), func_0011DD60(...), func_0011E830(...), func_0001D2D0(...), func_0011E3A0(...), func_0011E9E0(...), func_0001CC10(...);
+    int func_00116A90(...), func_0009C7A0(...), func_001313C0(...), particle_mesh_create(...), stricmp_ci(...), func_0011E7E0(...), func_00117100(...), func_0011E800(...), func_00117130(...), particle_system_create(...), func_0011E830(...), func_0001D2D0(...), func_0011E3A0(...), func_0011E9E0(...), func_0001CC10(...);
     void func_0001C990(char *);
     extern char D_001D2DDC, D_001D302C, D_001D3024, D_001D301C, D_001D3014, D_001D3008, D_001D2F4C, D_001D2F40, D_001D2F38, D_001D2F30, D_001D2F28;
     extern float float_0_0;
@@ -99,7 +99,7 @@ char *_func_0001CE80(char *input, int param)
             func_0011E7E0(resource); func_00117100(); func_0011E800(resource); func_00117130();
         }
         *(int *)(obj + 0x2c) = resource;
-        int inst = func_0011DD60(name, state[25], resource, *(int *)(resource + 0x14c));
+        int inst = particle_system_create(name, state[25], resource, *(int *)(resource + 0x14c));
         *(int *)(obj + 0x110) = inst; func_0011E830(*(int *)(obj + 0x2c), inst);
         func_0001D2D0(obj); func_0011E3A0(*(int *)(obj + 0x110), param);
     } else {
@@ -123,7 +123,7 @@ Obj1D160 *func_0001D160(Obj1D160 *param_1)
   int func_000688D0(...);
   int func_0001CC10(...);
   extern int D_00306E54;
-  int func_0011DD60(...);
+  int particle_system_create(...);
   int func_0001D2D0(...);
   Obj1D160 *obj;
   int *prop;
@@ -145,9 +145,9 @@ Obj1D160 *func_0001D160(Obj1D160 *param_1)
     model = func_000934A0(&D_001D3014, &a);
     obj->f2c = model;
     if (*(unsigned char *)(model + 0x22) == D_00306E54)
-      obj->f110 = func_0011DD60(name, a.a, model, *(int *)(model + 0x14c));
+      obj->f110 = particle_system_create(name, a.a, model, *(int *)(model + 0x14c));
     else
-      obj->f110 = func_0011DD60(name, 0, model, 0);
+      obj->f110 = particle_system_create(name, 0, model, 0);
     func_000688D0(obj->f2c, obj->f110);
     if (obj->f110 != 0) {
       func_0001D2D0(obj);

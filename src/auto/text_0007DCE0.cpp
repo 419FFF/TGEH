@@ -128,7 +128,7 @@ void explosion_pool_init(void)
   extern int D_002FAE48;
   extern int D_0030809C;
   int particle_mesh_create(...);
-  int func_0011DD60(...);
+  int particle_system_create(...);
   int func_0011E830(...);
   int func_0011DEF0(...);
   int node_link(...);
@@ -165,7 +165,7 @@ void explosion_pool_init(void)
     a[59] = 0x58;
     r = particle_mesh_create(&D_001D66B8, a);
     *(int *)(D_002FADF8 + k) = r;
-    r = func_0011DD60(&D_001D66B0, 0x1e, r, *(int *)(r + 0x14c));
+    r = particle_system_create(&D_001D66B0, 0x1e, r, *(int *)(r + 0x14c));
     *(int *)(D_002FADFC + k) = r;
     func_0011E830(*(int *)(D_002FADF8 + k), r);
     func_0011DEF0(*(int *)(D_002FADFC + k));

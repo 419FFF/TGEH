@@ -422,7 +422,7 @@ int func_0002F450(int entity, char *state)
 
 void func_0002F950(int p1)
 {
-  int particle_mesh_create(...); int func_0011DD60(...); int func_0011E830(...); int node_link(...);
+  int particle_mesh_create(...); int particle_system_create(...); int func_0011E830(...); int node_link(...);
   union { double d; int a[61]; } u;
   int x = *(int*)(p1 + 0x110);
   int i, r;
@@ -439,7 +439,7 @@ void func_0002F950(int p1)
   a[59] = 0x58;
   r = particle_mesh_create("__playerbreathsmoke", a);
   *(int*)(x + 0x20c) = r;
-  *(int*)(x + 0x208) = func_0011DD60("PlayerBreathSmoke", 0x18, r, *(int*)(r + 0x14c));
+  *(int*)(x + 0x208) = particle_system_create("PlayerBreathSmoke", 0x18, r, *(int*)(r + 0x14c));
   func_0011E830(*(int*)(x + 0x20c), *(int*)(x + 0x208));
   node_link(*(int*)(p1 + 0x2c), *(int*)(x + 0x20c), 8);
 }

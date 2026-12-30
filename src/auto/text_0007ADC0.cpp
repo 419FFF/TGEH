@@ -154,7 +154,7 @@ void _func_0007B1D0(void)
   extern undefined D_001D65B8;
   extern int D_002FA6D8, D_002FA6DC, D_002FA6C8, D_002FA6CC, D_0030809C;
   extern char D_002FA6D4;
-  int particle_mesh_create(...); int func_0011DD60(...); int func_0011E830(...); int func_0011DEF0(...); int node_link(...);
+  int particle_mesh_create(...); int particle_system_create(...); int func_0011E830(...); int func_0011DEF0(...); int node_link(...);
   union { double align; int s[0x3d]; } u;
   int *settings = u.s;
   memset(settings, 0, 0xf4);
@@ -170,7 +170,7 @@ void _func_0007B1D0(void)
   strcpy((char *)settings, "sprites/whitecloud.tga");
   settings[0x3b] = 0x58;
   D_002FA6D8 = particle_mesh_create(&D_001D65D4, settings);
-  D_002FA6DC = func_0011DD60(&D_001D65C0, 10, D_002FA6D8, *(int *)(D_002FA6D8 + 0x14c));
+  D_002FA6DC = particle_system_create(&D_001D65C0, 10, D_002FA6D8, *(int *)(D_002FA6D8 + 0x14c));
   func_0011E830(D_002FA6D8, D_002FA6DC);
   func_0011DEF0(D_002FA6DC);
   node_link(D_0030809C, D_002FA6D8, 8);
@@ -186,7 +186,7 @@ void _func_0007B1D0(void)
   strcpy((char *)settings, "sprites/whitecloud.tga");
   settings[0x3b] = 0x58;
   D_002FA6C8 = particle_mesh_create(&D_001D65C8, settings);
-  D_002FA6CC = func_0011DD60(&D_001D65B8, 0x1e, D_002FA6C8, *(int *)(D_002FA6C8 + 0x14c));
+  D_002FA6CC = particle_system_create(&D_001D65B8, 0x1e, D_002FA6C8, *(int *)(D_002FA6C8 + 0x14c));
   func_0011E830(D_002FA6C8, D_002FA6CC);
   func_0011DEF0(D_002FA6CC);
   node_link(D_0030809C, D_002FA6C8, 8);
@@ -397,7 +397,7 @@ void _func_0007B900(void)
   extern short D_001D6630;
   extern char D_001D6610, D_001D65F8, D_002FA6E4[], D_002FA6E8[], D_002FA6F4[];
   extern int D_0030809C;
-  int particle_mesh_create(...); int func_0011DD60(...); int func_0011E830(...); int func_0011DEF0(...); int node_link(...);
+  int particle_mesh_create(...); int particle_system_create(...); int func_0011E830(...); int func_0011DEF0(...); int node_link(...);
   int a[61];
   unsigned int k;
   int r;
@@ -432,7 +432,7 @@ void _func_0007B900(void)
     a[59] = 0x58;
     r = particle_mesh_create(&D_001D6610, a);
     *(int *)(D_002FA6E4 + k) = r;
-    r = func_0011DD60(&D_001D65F8, 0x50, r, *(int *)(r + 0x14c));
+    r = particle_system_create(&D_001D65F8, 0x50, r, *(int *)(r + 0x14c));
     *(int *)(D_002FA6E8 + k) = r;
     func_0011E830(*(int *)(D_002FA6E4 + k), r);
     func_0011DEF0(*(int *)(D_002FA6E8 + k));

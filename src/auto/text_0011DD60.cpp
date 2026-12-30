@@ -118,7 +118,7 @@ static __forceinline void FreeEmitterData(int type)
 extern float float_0_0;
 extern float float_1_0;
 
-char *_func_0011DD60(int a, unsigned int count, int cbArg, char *buf)
+char *particle_system_create(int a, unsigned int count, int cbArg, char *buf)
 {
   extern int _D_003281E4;
   extern char *_func_0011D1E0(int);

@@ -242,8 +242,8 @@ void func_0011E3F0(void) { extern int D_003281EC,D_003281E4,D_003281D8,D_003281D
 void func_0011E450(void){extern int D_003281EC,D_003281D8,D_003281E4;int heap_free(...);int func_00115DD0(...);if(--D_003281EC==0){if(D_003281D8)heap_free(D_003281D8);func_00115DD0(D_003281E4);}}
 
 void func_0011E480(int a0, int a1) {
-    int func_0011DD60(...);
-    func_0011DD60(a0, a1, 0, 0);
+    int particle_system_create(...);
+    particle_system_create(a0, a1, 0, 0);
 }
 
 // Draws one quad as four vertices (a triangle strip or fan, as set up by

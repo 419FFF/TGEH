@@ -245,7 +245,7 @@ void func_00085E80(void)
     extern int D_001D6BA8;
     extern int D_002FDDA4, D_002FDD9C, D_002FDD98, D_0030809C;
     int particle_mesh_create(...);
-    int func_0011DD60(...);
+    int particle_system_create(...);
     int func_0011E830(...);
     int func_0011DEF0(...);
     int node_link(...);
@@ -263,7 +263,7 @@ void func_00085E80(void)
     strcpy((char *)s, "sprites/trail_grey.tga");
     s[0x3b] = 0x58;
     D_002FDDA0 = particle_mesh_create(&D_001D6BB4, s);
-    D_002FDDA4 = func_0011DD60(&D_001D6BA8, 0x1e, D_002FDDA0, *(int *)(D_002FDDA0 + 0x14c));
+    D_002FDDA4 = particle_system_create(&D_001D6BA8, 0x1e, D_002FDDA0, *(int *)(D_002FDDA0 + 0x14c));
     func_0011E830(D_002FDDA0, D_002FDDA4);
     func_0011DEF0(D_002FDDA4);
     node_link(D_0030809C, D_002FDDA0, 8);

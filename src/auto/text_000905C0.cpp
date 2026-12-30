@@ -86,7 +86,7 @@ void func_00090950(void)
     extern int D_001D6FBC, D_001D6FB0;
     extern int D_00304150, D_0030809C;
     int particle_mesh_create(...);
-    int func_0011DD60(...);
+    int particle_system_create(...);
     int func_0011E830(...);
     int func_0011DEF0(...);
     int node_link(...);
@@ -108,7 +108,7 @@ void func_00090950(void)
     s[4] = D_001D6FDC;
     s[0x3b] = 0x58;
     D_0030414C = particle_mesh_create(&D_001D6FBC, s);
-    D_00304150 = func_0011DD60(&D_001D6FB0, 0x14, D_0030414C, *(int *)(D_0030414C + 0x14c));
+    D_00304150 = particle_system_create(&D_001D6FB0, 0x14, D_0030414C, *(int *)(D_0030414C + 0x14c));
     func_0011E830(D_0030414C, D_00304150);
     func_0011DEF0(D_00304150);
     node_link(D_0030809C, D_0030414C, 8);
@@ -244,7 +244,7 @@ void func_00090F20(void)
   extern int D_001D6FF8, D_001D6FFC, D_001D7000, D_001D7004, D_0030809C, g_sleepyZsSequence, D_003041E0;
   extern char D_001D7008, D_001D6FEC, D_001D6FE0;
   extern int g_sleepyZsSlots[5][5];
-  int particle_mesh_create(...); int func_0011DD60(...); int func_0011E830(...); int func_0011DEF0(...); int node_link(...);
+  int particle_mesh_create(...); int particle_system_create(...); int func_0011E830(...); int func_0011DEF0(...); int node_link(...);
   int a[61];
   int i;
   memset(a, 0, sizeof(a));
@@ -263,7 +263,7 @@ void func_00090F20(void)
   for (i = 0; i < 5; i++) {
     int r = particle_mesh_create(&D_001D6FEC, a);
     g_sleepyZsSlots[i][0] = r;
-    g_sleepyZsSlots[i][1] = func_0011DD60(&D_001D6FE0, 8, r, *(int *)(r + 0x14c));
+    g_sleepyZsSlots[i][1] = particle_system_create(&D_001D6FE0, 8, r, *(int *)(r + 0x14c));
     func_0011E830(g_sleepyZsSlots[i][0], g_sleepyZsSlots[i][1]);
     func_0011DEF0(g_sleepyZsSlots[i][1]);
     node_link(D_0030809C, g_sleepyZsSlots[i][0], 8);
