@@ -4,6 +4,7 @@
 #include "counter_wheels.h"
 
 #pragma optimize("y", on)
+// Run each wheel backwards until it reaches its digit, allowing for wraparound at zero.
 void update_counter_digit_wheels(void)
 {
   extern unsigned int g_digitCounterValue;
@@ -14,27 +15,27 @@ void update_counter_digit_wheels(void)
   int object_pause_animation(int);
   int object_play_anim_range(int, int, int, int, float);
   int object_set_anim_frame(int, float);
-  float digits[3];
-  float pos, delta;
-  unsigned int i;
+  float targetPhase[COUNTER_DIGITS];
+  float phase, delta;
+  unsigned int wheel;
 
-  digits[0] = (float)((g_digitCounterValue / 100) % 10) * 0.1f;
-  digits[1] = (float)((g_digitCounterValue / 10) % 10) * 0.1f;
-  digits[2] = (float)(g_digitCounterValue % 10) * 0.1f;
-  for (i = 0; i < 3; i++) {
-    pos = object_get_anim_phase(g_counterDigitWheels[i]);
-    if (i == 0)
-      pos += 0.3f;
-    pos = pos - (float)floor_float_to_int(pos);
-    delta = pos - digits[i];
+  targetPhase[0] = (float)((g_digitCounterValue / 100) % 10) * COUNTER_DIGIT_STEP;
+  targetPhase[1] = (float)((g_digitCounterValue / 10) % 10) * COUNTER_DIGIT_STEP;
+  targetPhase[2] = (float)(g_digitCounterValue % 10) * COUNTER_DIGIT_STEP;
+  for (wheel = 0; wheel < COUNTER_DIGITS; wheel++) {
+    phase = object_get_anim_phase(g_counterDigitWheels[wheel]);
+    if (wheel == 0)
+      phase += COUNTER_HUNDREDS_OFFSET;
+    phase = phase - (float)floor_float_to_int(phase);
+    delta = phase - targetPhase[wheel];
     if (!(fabs_f(delta) < 0.02f) && !(fabs_f(delta) > 0.98f)) {
-      object_play_anim_range(g_counterDigitWheels[i], 5, 0, 100, 0.1f);
-      if (i == 0)
-        object_set_anim_frame(g_counterDigitWheels[0], (pos - 0.3f) * 100.0f);
+      object_play_anim_range(g_counterDigitWheels[wheel], COUNTER_LOOP_REVERSE, 0, COUNTER_LAST_FRAME, 0.1f);
+      if (wheel == 0)
+        object_set_anim_frame(g_counterDigitWheels[0], (phase - COUNTER_HUNDREDS_OFFSET) * 100.0f);
       else
-        object_set_anim_frame(g_counterDigitWheels[i], pos * 100.0f);
+        object_set_anim_frame(g_counterDigitWheels[wheel], phase * 100.0f);
     } else {
-      object_pause_animation(g_counterDigitWheels[i]);
+      object_pause_animation(g_counterDigitWheels[wheel]);
     }
   }
 }
