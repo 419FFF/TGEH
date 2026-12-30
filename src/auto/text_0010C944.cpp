@@ -750,7 +750,7 @@ unsigned char __stdcall func_0010D12C(Heap *heap, char *segment, unsigned char i
 
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-void * __stdcall func_0010D24A(Heap *heap, unsigned long size)
+void * __stdcall xbox_heap_extend(Heap *heap, unsigned long size)
 {
     unsigned long pages = (size + 0xfff) >> 12;
     unsigned long bytes = pages << 12;

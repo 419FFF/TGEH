@@ -228,7 +228,7 @@ EXTERN_C void *memset(void *, int, unsigned int);
 EXTERN_C __declspec(dllimport) long __stdcall NtAllocateVirtualMemory(void **base, unsigned long zeroBits, unsigned long *size, unsigned long type, unsigned long protect);
 EXTERN_C __declspec(dllimport) void __stdcall RtlRaiseException(HeapExceptionRecord *);
 signed char __fastcall func_0010EC50(unsigned long bits);
-HeapFreeEntry * __stdcall func_0010D24A(Heap *heap, unsigned long size);
+HeapFreeEntry * __stdcall xbox_heap_extend(Heap *heap, unsigned long size);
 
 void func_00040000(void); /* the constant 0x40000, which the analysis took for an address */
 void *func_0013EB10(void *, const void *, unsigned int);
@@ -582,7 +582,7 @@ LookInNonDedicatedList:
                     }
                 }
             }
-            freeBlock = func_0010D24A(heap, allocationSize);
+            freeBlock = xbox_heap_extend(heap, allocationSize);
             if (freeBlock != 0) {
                 RemoveEntryList(&freeBlock->FreeList);
                 goto SplitFreeBlock;
