@@ -179,7 +179,7 @@ void func_00077F50(void)
 // emitter by the func_0011CE* calls below.
 void func_00078540(int *mesh, int emitter)
 {
-  int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+  int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(void);
   float Sin(float);
   float Cos(float);
@@ -211,7 +211,7 @@ void func_00078540(int *mesh, int emitter)
   *(unsigned int *)(*(int *)(*mesh + 36) + 4) = 0;
   *(unsigned int *)(*(int *)(*mesh + 36) + 8) = 0x3f800000;
   *(unsigned int *)(*(int *)(*mesh + 36) + 12) = 0x3f800000;
-  func_0011CDF0(emitter);
+  particle_clear_channels(emitter);
   func_0011CE20(emitter, 0);
   func_0011CE10(emitter, 0);
   func_0011CE30(emitter, 0x40a00000, 0x41200000);
@@ -241,7 +241,7 @@ void func_000787A0(void) {
 // vertex), sets the emitter settings and the render state of q.
 void _func_000787B0(int *mesh, int q)
 {
-  int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CF30(...);
+  int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CF30(...);
   int func_0011CE50(int, float, float, float, float);
   int func_0011CFC0(int, float);
   float func_00131760(...);
@@ -279,7 +279,7 @@ void _func_000787B0(int *mesh, int q)
   *(int *)(*(int *)(*mesh + 36) + 4) = 0;
   *(int *)(*(int *)(*mesh + 36) + 8) = 0x3f800000;
   *(int *)(*(int *)(*mesh + 36) + 12) = 0x3f800000;
-  func_0011CDF0(q);
+  particle_clear_channels(q);
   func_0011CE20(q, *(int *)&frame_time);
   func_0011CE10(q, 0x3e99999a);
   func_0011CE30(q, 0x42200000, 0x42f00000);
@@ -400,7 +400,7 @@ found:
    the emitter's parameters to the handle. */
 void func_00078C90(int *emitter, int handle) {
     int mesh_alloc(...); float func_00131760(void); float func_0012EA60(...);
-    int func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+    int particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
     extern float float_1_0, D_001D2B64, D_001D2A14, D_001D2A2C, D_001D31C8;
     unsigned int i;
     *emitter = mesh_alloc(10, 4, 1, 1, 1);
@@ -429,7 +429,7 @@ void func_00078C90(int *emitter, int handle) {
     *(unsigned int *)(*(int *)(*emitter + 36) + 4) = 0;
     *(unsigned int *)(*(int *)(*emitter + 36) + 8) = 0x3f800000;
     *(unsigned int *)(*(int *)(*emitter + 36) + 12) = 0x3f800000;
-    func_0011CDF0(handle);
+    particle_clear_channels(handle);
     func_0011CE10(handle, 0);
     func_0011CE20(handle, 0);
     func_0011CE30(handle, 0x40000000, 0x40000000);

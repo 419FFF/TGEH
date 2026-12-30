@@ -11,7 +11,7 @@ extern E5C0 _D_002FA688[4];
    effect's render state is then initialized through the state helpers. */
 void func_00079E20(int *out_mesh, unsigned int state)
 {
-  int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+  int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...), func_0012EA60(...);
   extern float D_001D27EC, D_001D411C, float_1_0, D_001D2B64;
   extern float D_001D313C;
@@ -56,7 +56,7 @@ void func_00079E20(int *out_mesh, unsigned int state)
   *(unsigned int *)(*(int *)(*out_mesh + 0x24) + 4) = 0;
   *(unsigned int *)(*(int *)(*out_mesh + 0x24) + 8) = 0x3f800000;
   *(unsigned int *)(*(int *)(*out_mesh + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(state);
+  particle_clear_channels(state);
   func_0011CE10(state, 0);
   func_0011CE20(state, 0);
   func_0011CE30(state, 0x42200000, 0x42700000);
@@ -92,7 +92,7 @@ void func_0007A080(void) {
 // scales and colours, then sets the object's default parameters.
 void _func_0007A090(int *handle, void *obj)
 {
-  int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+  int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...), func_0012EA60(...);
   extern float float_1_0, _D_001D2B64;
   unsigned int i;
@@ -121,7 +121,7 @@ void _func_0007A090(int *handle, void *obj)
   *(unsigned int *)(*(int *)(*handle + 36) + 4) = 0;
   *(unsigned int *)(*(int *)(*handle + 36) + 8) = 0x3f800000;
   *(unsigned int *)(*(int *)(*handle + 36) + 12) = 0x3f800000;
-  func_0011CDF0(obj);
+  particle_clear_channels(obj);
   func_0011CE10(obj, 0);
   func_0011CE20(obj, 0);
   func_0011CE30(obj, 0x40400000, 0x40800000);
@@ -304,7 +304,7 @@ void func_0007A690(int *mesh, int state)
   int mesh_alloc(...);
   float func_00131760(void);
   extern float D_001D2804, D_001D313C, D_001D35F8, float_1_0, D_001D4270;
-  int func_0011CDF0(...); int func_0011CE20(...); int func_0011CE10(...);
+  int particle_clear_channels(...); int func_0011CE20(...); int func_0011CE10(...);
   int func_0011CE30(...); int func_0011CE50(...); int func_0011CF30(...); int func_0011CFC0(...);
   unsigned int i;
   int *src;
@@ -344,7 +344,7 @@ void func_0007A690(int *mesh, int state)
   *(int *)(*(int *)(*mesh+0x14)+36)=0x3e4ccccd;
   *(int *)(*(int *)(*mesh+0x14)+40)=0x3f800000;
   *(int *)(*(int *)(*mesh+0x14)+44)=0x3f000000;
-  func_0011CDF0(state);
+  particle_clear_channels(state);
   func_0011CE20(state,0x3dcccccd);
   func_0011CE10(state,0x40000000);
   func_0011CE30(state,0,0);

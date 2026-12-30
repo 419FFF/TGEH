@@ -562459,6 +562459,7 @@
   "func_0011B530": "strnicmp_ci",
   "func_0011C3B0": "list_push_front",
   "func_0011CD40": "mesh_alloc",
+  "func_0011CDF0": "particle_clear_channels",
   "func_0011DD60": "particle_system_create",
   "func_0011DED0": "particle_system_restart",
   "func_0011DEF0": "particle_system_stop",

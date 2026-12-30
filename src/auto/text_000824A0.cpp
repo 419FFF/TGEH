@@ -44,7 +44,7 @@ void func_000824C0(int p)
    positions with a fixed y, then normals), a colour block, a UV block, and a
    fixed index table; then applies the render state to obj. */
 void func_00082570(int *mesh, unsigned obj) {
- int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
+ int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
  float func_00131760(void); float Sin(float);float Cos(float);
  extern float float_0_1,D_001D4270,float_1_0,D_001D3F88,D_001D2A14;
  *mesh=mesh_alloc(20,20,1,10,4);
@@ -97,7 +97,7 @@ void func_00082570(int *mesh, unsigned obj) {
  *(unsigned*)(*(int*)(*mesh+36)+52)=0x3f000000;
  *(unsigned*)(*(int*)(*mesh+36)+56)=0x3f800000;
  *(unsigned*)(*(int*)(*mesh+36)+60)=0x3f800000;
- func_0011CDF0(obj);func_0011CE20(obj,0x3f000000);func_0011CE10(obj,0);func_0011CE30(obj,0x41f00000,0x41f00000);func_0011CE50(obj,0,0,0,0xbecccccd);func_0011CF30(obj,0x42200000,0x42200000);func_0011CFC0(obj,0x447a0000);
+ particle_clear_channels(obj);func_0011CE20(obj,0x3f000000);func_0011CE10(obj,0);func_0011CE30(obj,0x41f00000,0x41f00000);func_0011CE50(obj,0,0,0,0xbecccccd);func_0011CF30(obj,0x42200000,0x42200000);func_0011CFC0(obj,0x447a0000);
 }
 
 #pragma optimize("p", on)

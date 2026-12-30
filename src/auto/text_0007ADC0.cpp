@@ -19,7 +19,7 @@ void _func_0007ADC0(int *param_1, int param_2)
   extern float D_001D2A2C;
   extern float D_001D2A14;
   extern float D_001D2B64;
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE20(...);
   int func_0011CE10(...);
   int func_0011CE30(...);
@@ -53,7 +53,7 @@ void _func_0007ADC0(int *param_1, int param_2)
   *(int *)(*(int *)(*param_1 + 0x24) + 4) = 0;
   *(int *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
   *(int *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(param_2);
+  particle_clear_channels(param_2);
   func_0011CE20(param_2, 0x3f19999a);
   func_0011CE10(param_2, 0);
   func_0011CE30(param_2, 0x42200000, 0x42200000);
@@ -252,7 +252,7 @@ void func_0007B560(int *mesh_out, int handle)
 {
   int mesh_alloc(...);
   float func_00131760(void);
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
   int func_0011CE30(...);
@@ -285,7 +285,7 @@ void func_0007B560(int *mesh_out, int handle)
   (*(float **)(*mesh_out + 0x24))[1] = 0.0f;
   (*(float **)(*mesh_out + 0x24))[2] = 1.0f;
   (*(float **)(*mesh_out + 0x24))[3] = 1.0f;
-  func_0011CDF0(handle);
+  particle_clear_channels(handle);
   func_0011CE10(handle,0);
   func_0011CE20(handle,0);
   func_0011CE30(handle,0x42f00000,0x42f00000);
@@ -319,7 +319,7 @@ void func_0007B750(int *param_1, int param_2)
   extern float D_001D3E00;
   extern float D_001D2C00;
   extern float D_001D29F4;
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
   int func_0011CE30(...);
@@ -363,7 +363,7 @@ void func_0007B750(int *param_1, int param_2)
   *(int *)(*(int *)(*param_1 + 0x24) + 4) = 0;
   *(int *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
   *(int *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(param_2);
+  particle_clear_channels(param_2);
   func_0011CE10(param_2,0);
   func_0011CE20(param_2,0);
   func_0011CE30(param_2,0x43fa0000,0x43fa0000);

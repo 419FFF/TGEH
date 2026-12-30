@@ -14,7 +14,7 @@ struct S856F0 { int unk0; float *a; int unk8; int *b; int unk10; int *c; int unk
 void _func_000856F0(int *param_1, undefined4 param_2)
 {
   int mesh_alloc(...);
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
   int func_0011CE30(...);
@@ -54,7 +54,7 @@ void _func_000856F0(int *param_1, undefined4 param_2)
   *(undefined4 *)(*(int *)(*param_1 + 0x24) + 4) = 0;
   *(undefined4 *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
   *(undefined4 *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(param_2);
+  particle_clear_channels(param_2);
   func_0011CE10(param_2, 0);
   func_0011CE20(param_2, 0);
   func_0011CE30(param_2, 0x41700000, 0x41c80000);
@@ -101,7 +101,7 @@ void func_000858F0(void) {
    the UV/size table and the material. `gfx` is the render handle the setup calls use. */
 void func_00085900(int *mesh, unsigned gfx)
 {
- int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
+ int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
  float func_00131760(void);
  extern float D_001D27EC,D_001D2808,D_001D2A2C,D_001D2A14,D_001D54E4;
  *mesh=mesh_alloc(1,15,10,5,1);
@@ -159,7 +159,7 @@ offset=0;do{
  offset+=8;
  }while(offset<40);
  *(unsigned*)(*(int*)(*mesh+36))=0;*(unsigned*)(*(int*)(*mesh+36)+4)=0;*(unsigned*)(*(int*)(*mesh+36)+8)=0x3f800000;*(unsigned*)(*(int*)(*mesh+36)+12)=0x3f800000;
- func_0011CDF0(gfx);func_0011CE20(gfx,0);func_0011CE10(gfx,0x3f000000);func_0011CE30(gfx,0x42200000,0x42200000);func_0011CE50(gfx,0xc0400000,0xc0400000,0xc0400000,0xc0000000);func_0011CF30(gfx,0x41400000,0x41400000);func_0011CFC0(gfx,0x42480000);
+ particle_clear_channels(gfx);func_0011CE20(gfx,0);func_0011CE10(gfx,0x3f000000);func_0011CE30(gfx,0x42200000,0x42200000);func_0011CE50(gfx,0xc0400000,0xc0400000,0xc0400000,0xc0000000);func_0011CF30(gfx,0x41400000,0x41400000);func_0011CFC0(gfx,0x42480000);
 }
 
 // Updates a particle system for one frame: copies the anchor position into the

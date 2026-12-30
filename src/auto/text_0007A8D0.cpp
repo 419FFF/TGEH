@@ -72,7 +72,7 @@ void func_0007AAA0(int *param_1, int param_2)
   extern float float_1_0;
   extern float D_001D31C8;
   extern float D_001D2B64;
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE20(...);
   int func_0011CE10(...);
   int func_0011CE30(...);
@@ -106,7 +106,7 @@ void func_0007AAA0(int *param_1, int param_2)
   *(int *)(*(int *)(*param_1 + 0x24) + 4) = 0;
   *(int *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
   *(int *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(param_2);
+  particle_clear_channels(param_2);
   func_0011CE20(param_2, 0x3f19999a);
   func_0011CE10(param_2, 0);
   func_0011CE30(param_2, 0x42200000, 0x42200000);

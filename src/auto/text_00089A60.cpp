@@ -45,7 +45,7 @@ void func_00089B20(int *mesh, undefined4 obj)
   extern float float_1_0;
   extern float float_30_0;
   extern float D_001D2B60;
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE20(...);
   int func_0011CE10(...);
   int func_0011CE30(...);
@@ -96,7 +96,7 @@ void func_00089B20(int *mesh, undefined4 obj)
   *(undefined4 *)(*(int *)(*mesh + 0x14) + 0x24) = 0x3f000000;
   *(undefined4 *)(*(int *)(*mesh + 0x14) + 0x28) = 0x3f800000;
   *(undefined4 *)(*(int *)(*mesh + 0x14) + 0x2c) = 0x3f000000;
-  func_0011CDF0(obj);
+  particle_clear_channels(obj);
   func_0011CE20(obj,0);
   func_0011CE10(obj,0);
   func_0011CE30(obj,0,0);
@@ -144,7 +144,7 @@ void pickup_bubbles_init(int *param_1, int param_2)
   int mesh_alloc(...);
   float func_00131760(void);
   extern float D_001D27EC;
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE20(...);
   int func_0011CE10(...);
   int func_0011CE30(...);
@@ -184,7 +184,7 @@ void pickup_bubbles_init(int *param_1, int param_2)
   *(int *)(*(int *)(*param_1 + 0x24) + 4) = 0;
   *(int *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
   *(int *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(param_2);
+  particle_clear_channels(param_2);
   func_0011CE20(param_2, 0);
   func_0011CE10(param_2, 0);
   func_0011CE30(param_2, 0x42200000, 0x42700000);

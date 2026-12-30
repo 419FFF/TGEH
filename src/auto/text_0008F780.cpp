@@ -294,7 +294,7 @@ void emitter_setup(int *emitter, undefined4 object)
   float func_00131760(void);
   extern float float_1_0;
   extern float D_001D31C8;
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE20(...);
   int func_0011CE10(...);
   int func_0011CE30(...);
@@ -344,7 +344,7 @@ void emitter_setup(int *emitter, undefined4 object)
   *(int *)(*(int *)(*emitter + 36) + 52) = 0x3f000000;
   *(int *)(*(int *)(*emitter + 36) + 56) = 0x3f800000;
   *(int *)(*(int *)(*emitter + 36) + 60) = 0x3f800000;
-  func_0011CDF0(object);
+  particle_clear_channels(object);
   func_0011CE20(object,0x3f19999a);
   func_0011CE10(object,0);
   func_0011CE30(object,0x42200000,0x42200000);

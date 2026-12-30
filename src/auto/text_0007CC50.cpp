@@ -9,7 +9,7 @@
 void func_0007CC50(int *mesh_out, undefined4 ctx)
 {
   int mesh_alloc(...);
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
   int func_0011CE30(...);
@@ -58,7 +58,7 @@ void func_0007CC50(int *mesh_out, undefined4 ctx)
   *(undefined4 *)(*(int *)(*mesh_out + 0x24) + 4) = 0;
   *(undefined4 *)(*(int *)(*mesh_out + 0x24) + 8) = 0x3f800000;
   *(undefined4 *)(*(int *)(*mesh_out + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(ctx);
+  particle_clear_channels(ctx);
   func_0011CE10(ctx, 0);
   func_0011CE20(ctx, 0);
   func_0011CE30(ctx, 0x43c80000, 0x44480000);

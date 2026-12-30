@@ -22,7 +22,7 @@ void _func_00094380(Buf **out, int obj)
   Buf *mesh_alloc(int,int,int,int,int);
   float _func_00131760();
   float _func_0012EA60(...);
-  void _func_0011CDF0(...);
+  void particle_clear_channels(...);
   void _func_0011CE10(...);
   void _func_0011CE20(...);
   void _func_0011CE30(...);
@@ -70,7 +70,7 @@ void _func_00094380(Buf **out, int obj)
   /* uv rectangle (0, 0) to (1, 1) */
   ((int *)(*out)->e)[0] = 0; ((int *)(*out)->e)[1] = 0; ((int *)(*out)->e)[2] = 0x3f800000; ((int *)(*out)->e)[3] = 0x3f800000;
   /* emitter setup on obj */
-  _func_0011CDF0(obj);
+  particle_clear_channels(obj);
   _func_0011CE10(obj, 0);
   _func_0011CE20(obj, 0);
   _func_0011CE30(obj, 0x42700000, 0x42b40000);
@@ -133,7 +133,7 @@ void _func_000947E0(Buf **out, int obj)
   Buf *mesh_alloc(int,int,int,int,int);
   float _func_00131760();
   float _func_0012EA60(...);
-  void _func_0011CDF0(...);
+  void particle_clear_channels(...);
   void _func_0011CE10(...);
   void _func_0011CE20(...);
   void _func_0011CE30(...);
@@ -179,7 +179,7 @@ void _func_000947E0(Buf **out, int obj)
   }
   /* e: zero vector followed by (1, 1) */
   ((int *)(*out)->e)[0] = 0; ((int *)(*out)->e)[1] = 0; ((int *)(*out)->e)[2] = 0x3f800000; ((int *)(*out)->e)[3] = 0x3f800000;
-  _func_0011CDF0(obj);
+  particle_clear_channels(obj);
   _func_0011CE10(obj, 0);
   _func_0011CE20(obj, 0);
   _func_0011CE30(obj, 0x42700000, 0x42b40000);

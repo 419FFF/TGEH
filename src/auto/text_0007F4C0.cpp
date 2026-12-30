@@ -63,7 +63,7 @@ static __forceinline Burst *burst_find(void)
     if (_D_002FB3E8[i].time == 0.0f) return &_D_002FB3E8[i];
   return 0;
 }
-int mesh_alloc(...),_func_0011CDF0(...),_func_0011CE10(...),_func_0011CE20(...),_func_0011CE30(...),_func_0011CE50(...),_func_0011CF30(...),_func_0011CFC0(...);
+int mesh_alloc(...),particle_clear_channels(...),_func_0011CE10(...),_func_0011CE20(...),_func_0011CE30(...),_func_0011CE50(...),_func_0011CF30(...),_func_0011CFC0(...);
 
 
 // Spawns a particle burst at `pos` in the first free burst slot. Sixteen sprites on a
@@ -203,7 +203,7 @@ void func_0007F8D0(int *out, undefined4 obj)
   *(undefined4 *)(*(int *)(*out + 0x24) + 4) = 0;
   *(undefined4 *)(*(int *)(*out + 0x24) + 8) = 0x3f800000;
   *(undefined4 *)(*(int *)(*out + 0x24) + 0xc) = 0x3f800000;
-  _func_0011CDF0(obj);
+  particle_clear_channels(obj);
   _func_0011CE10(obj, 0);
   _func_0011CE20(obj, 0);
   _func_0011CE30(obj, 0x43200000, 0x432a0000);
@@ -260,7 +260,7 @@ void func_0007FD50(void) {
    vertex data with random offsets and scales, and configures the effect's parameters. */
 void func_0007FD60(int *effect, unsigned int handle)
 {
-  int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+  int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...), func_0012EA60(...);
   extern float D_001D27EC, D_001D4270, D_001D2BB4, float_1_0, D_001D313C;
   unsigned int i;
@@ -301,7 +301,7 @@ void func_0007FD60(int *effect, unsigned int handle)
   *(int *)(*(int *)(*effect + 36) + 4) = 0;
   *(int *)(*(int *)(*effect + 36) + 8) = 0x3f800000;
   *(int *)(*(int *)(*effect + 36) + 12) = 0x3f800000;
-  func_0011CDF0(handle);
+  particle_clear_channels(handle);
   func_0011CE10(handle, 0);
   func_0011CE20(handle, 0);
   func_0011CE30(handle, 0x43750000, 0x43750000);

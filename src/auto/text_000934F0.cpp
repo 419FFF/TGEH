@@ -61,7 +61,7 @@ void sparkle_emitter_init(Buf **buf, int obj)
   Buf *mesh_alloc(int,int,int,int,int);
   float _func_00131760();
   float _func_0012EA60(...);
-  void _func_0011CDF0(...);
+  void particle_clear_channels(...);
   void _func_0011CE10(...);
   void _func_0011CE20(...);
   void _func_0011CE30(...);
@@ -93,7 +93,7 @@ void sparkle_emitter_init(Buf **buf, int obj)
     *(float *)((char *)(*buf)->d + i + 4) = (_func_00131760() + float_1_0) * D_001D2B60;
   }
   ((int *)(*buf)->e)[0] = 0; ((int *)(*buf)->e)[1] = 0; ((int *)(*buf)->e)[2] = 0x3f800000; ((int *)(*buf)->e)[3] = 0x3f800000;
-  _func_0011CDF0(obj);
+  particle_clear_channels(obj);
   _func_0011CE10(obj, 0);
   _func_0011CE20(obj, 0);
   _func_0011CE30(obj, 0x42700000, 0x42b40000);

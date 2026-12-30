@@ -6,7 +6,7 @@
 // velocities, then the color and size buffers, then the emitter's render settings on ctx.
 void func_00087300(int *emitter, undefined4 ctx)
 {
-  int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
+  int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
   float func_00131760(...),func_0012EA60(...);
   extern float D_001D27EC,D_001D411C,float_1_0,D_001D2B64;
   extern float float_30_0;
@@ -53,7 +53,7 @@ void func_00087300(int *emitter, undefined4 ctx)
   *(undefined4 *)(*(int *)(*emitter + 0x24) + 4) = 0;
   *(undefined4 *)(*(int *)(*emitter + 0x24) + 8) = 0x3f800000;
   *(undefined4 *)(*(int *)(*emitter + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(ctx);
+  particle_clear_channels(ctx);
   func_0011CE10(ctx,0);
   func_0011CE20(ctx,0);
   func_0011CE30(ctx,0x42700000,0x42a00000);
@@ -249,7 +249,7 @@ void func_00087AF0(int *mesh_out, undefined4 ctx)
   float func_0012EA60(...);
   float func_00131760(...);
   int func_0011CFC0(...);
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
   int func_0011CE30(...);
@@ -285,7 +285,7 @@ void func_00087AF0(int *mesh_out, undefined4 ctx)
   *(undefined4 *)(*(int *)(*mesh_out + 0x24) + 4) = 0;
   *(undefined4 *)(*(int *)(*mesh_out + 0x24) + 8) = 0x3f800000;
   *(undefined4 *)(*(int *)(*mesh_out + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(ctx);
+  particle_clear_channels(ctx);
   func_0011CE10(ctx, 0);
   func_0011CE20(ctx, 0);
   func_0011CE30(ctx, 0x42a00000, 0x42a00000);

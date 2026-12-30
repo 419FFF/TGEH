@@ -32,7 +32,7 @@ void func_0007DD80(int param_1, float param_2) { double value=param_2; *(float*)
 void func_0007DD90(ParticleMesh **mesh_ref, undefined4 emitter)
 {
     ParticleMesh *mesh_alloc(...);
-    int func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CF90(...);
+    int particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CF90(...);
     float func_00131760(...);
     float func_0012EA60(...);
     extern float float_1_0, D_001D2B60, D_001D31C8, D_001D28C0, D_001D2C00, D_001D29D8, float_0_1, D_001D37AC;
@@ -87,7 +87,7 @@ void func_0007DD90(ParticleMesh **mesh_ref, undefined4 emitter)
     *(int *)((*mesh_ref)->uvs + 8) = 0x3f800000;
     *(int *)((*mesh_ref)->uvs + 12) = 0x3f800000;
 
-    func_0011CDF0(emitter);
+    particle_clear_channels(emitter);
     func_0011CE20(emitter, 0);
     func_0011CE10(emitter, 0);
     func_0011CE30(emitter, 0x442f0000, 0x44a28000);

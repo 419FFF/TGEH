@@ -93,7 +93,7 @@ void _func_00084E80(int *system, int emitter)
  int mesh_alloc(...);
  float func_00131760(void);
  extern float D_001D31C8,D_001D2A2C;
- int func_0011CDF0(...),func_0011CE20(...),func_0011CE10(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
+ int particle_clear_channels(...),func_0011CE20(...),func_0011CE10(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
  unsigned int i;
  float f;
  *system=mesh_alloc(20,20,1,5,4);
@@ -141,7 +141,7 @@ void _func_00084E80(int *system, int emitter)
  *(int *)(*(int *)(*system+36)+52)=0x3f000000;
  *(int *)(*(int *)(*system+36)+56)=0x3f800000;
  *(int *)(*(int *)(*system+36)+60)=0x3f800000;
- func_0011CDF0(emitter);
+ particle_clear_channels(emitter);
  func_0011CE20(emitter,0x3e99999a);
  func_0011CE10(emitter,0);
  func_0011CE30(emitter,0x42200000,0x42200000);

@@ -75,7 +75,7 @@ void func_0008A270(int param_1, int param_2)
    state of render_state. */
 void build_random_mesh(int *mesh_out, unsigned render_state)
 {
-  int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+  int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...);
   extern float D_001D27EC, D_001D35FC, D_001D35F8, D_001D2B64, float_1_0, D_001D313C, D_001D411C;
   unsigned i;
@@ -109,7 +109,7 @@ void build_random_mesh(int *mesh_out, unsigned render_state)
   *(unsigned *)(*(int *)(*mesh_out + 36) + 4) = 0;
   *(unsigned *)(*(int *)(*mesh_out + 36) + 8) = 0x3f800000;
   *(unsigned *)(*(int *)(*mesh_out + 36) + 12) = 0x3f800000;
-  func_0011CDF0(render_state);
+  particle_clear_channels(render_state);
   func_0011CE10(render_state, 0);
   func_0011CE20(render_state, 0);
   func_0011CE30(render_state, 0x42480000, 0x42c80000);
@@ -160,13 +160,13 @@ void func_0008A5A0(void) {
 /* Creates the emitter object at *emitter_ref and fills its buffers: 20 particles with random
    positions and velocities, unit colours, a random size table and the default state, then hands
    the emitter to the setup calls with the given handle. */
-void particle_emitter_init(int *emitter_ref, undefined4 handle){int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...); float func_00131760(...); float func_0012EA60(...); extern float _D_001D27EC,_D_001D5444,_D_001D4270,_D_001D3AE0,_D_001D313C,_D_001D6E28; unsigned int i; unsigned int j; *emitter_ref=mesh_alloc(20,20,1,4,1); for(i=0;i<240;i+=12){*(float *)(*(int *)(*emitter_ref+4)+i)=func_00131760()-_D_001D27EC;*(float *)(*(int *)(*emitter_ref+4)+i+4)=func_00131760()-_D_001D27EC;*(float *)(*(int *)(*emitter_ref+4)+i+8)=func_00131760()-_D_001D27EC;func_0012EA60((void *)(*(int *)(*emitter_ref+4)+i));*(float *)(*(int *)(*emitter_ref+4)+i)=func_00131760()**(float *)(*(int *)(*emitter_ref+4)+i)*_D_001D5444;*(float *)(*(int *)(*emitter_ref+4)+i+4)=func_00131760()**(float *)(*(int *)(*emitter_ref+4)+i+4)*_D_001D5444;*(float *)(*(int *)(*emitter_ref+4)+i+8)=func_00131760()**(float *)(*(int *)(*emitter_ref+4)+i+8)*_D_001D4270;}
+void particle_emitter_init(int *emitter_ref, undefined4 handle){int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...); float func_00131760(...); float func_0012EA60(...); extern float _D_001D27EC,_D_001D5444,_D_001D4270,_D_001D3AE0,_D_001D313C,_D_001D6E28; unsigned int i; unsigned int j; *emitter_ref=mesh_alloc(20,20,1,4,1); for(i=0;i<240;i+=12){*(float *)(*(int *)(*emitter_ref+4)+i)=func_00131760()-_D_001D27EC;*(float *)(*(int *)(*emitter_ref+4)+i+4)=func_00131760()-_D_001D27EC;*(float *)(*(int *)(*emitter_ref+4)+i+8)=func_00131760()-_D_001D27EC;func_0012EA60((void *)(*(int *)(*emitter_ref+4)+i));*(float *)(*(int *)(*emitter_ref+4)+i)=func_00131760()**(float *)(*(int *)(*emitter_ref+4)+i)*_D_001D5444;*(float *)(*(int *)(*emitter_ref+4)+i+4)=func_00131760()**(float *)(*(int *)(*emitter_ref+4)+i+4)*_D_001D5444;*(float *)(*(int *)(*emitter_ref+4)+i+8)=func_00131760()**(float *)(*(int *)(*emitter_ref+4)+i+8)*_D_001D4270;}
  for(j=0;j<20;j++){
   ((float *)*(int *)(*emitter_ref+12))[j*3]=(float)-((double)((float *)*(int *)(*emitter_ref+4))[j*3]*_D_001D3AE0);
   ((float *)*(int *)(*emitter_ref+12))[j*3+1]=(float)-((double)((float *)*(int *)(*emitter_ref+4))[j*3+1]*_D_001D3AE0);
   ((unsigned int *)*(int *)(*emitter_ref+12))[j*3+2]=0x3f800000;
  }
- *(unsigned int *)(*(int *)(*emitter_ref+20))=0x3f800000;*(unsigned int *)(*(int *)(*emitter_ref+20)+4)=0x3f800000;*(unsigned int *)(*(int *)(*emitter_ref+20)+8)=0x3f800000;*(unsigned int *)(*(int *)(*emitter_ref+20)+12)=0x3f800000; for(i=0;i<32;i+=8){*(float *)(*(int *)(*emitter_ref+28)+i)=func_00131760()*_D_001D313C+_D_001D6E28;*(float *)(*(int *)(*emitter_ref+28)+i+4)=func_00131760()*_D_001D313C+_D_001D6E28;} *(unsigned int *)(*(int *)(*emitter_ref+36))=0;*(unsigned int *)(*(int *)(*emitter_ref+36)+4)=0;*(unsigned int *)(*(int *)(*emitter_ref+36)+8)=0x3f800000;*(unsigned int *)(*(int *)(*emitter_ref+36)+12)=0x3f800000;func_0011CDF0(handle);func_0011CE10(handle,0);func_0011CE20(handle,0);func_0011CE30(handle,0x44960000,0x44988000);func_0011CE50(handle,0,0xbe800000,0xbe800000,0xbfc00000);func_0011CF30(handle,0xc28c0000,0xc2820000);func_0011CFC0(handle,0x42c80000);}
+ *(unsigned int *)(*(int *)(*emitter_ref+20))=0x3f800000;*(unsigned int *)(*(int *)(*emitter_ref+20)+4)=0x3f800000;*(unsigned int *)(*(int *)(*emitter_ref+20)+8)=0x3f800000;*(unsigned int *)(*(int *)(*emitter_ref+20)+12)=0x3f800000; for(i=0;i<32;i+=8){*(float *)(*(int *)(*emitter_ref+28)+i)=func_00131760()*_D_001D313C+_D_001D6E28;*(float *)(*(int *)(*emitter_ref+28)+i+4)=func_00131760()*_D_001D313C+_D_001D6E28;} *(unsigned int *)(*(int *)(*emitter_ref+36))=0;*(unsigned int *)(*(int *)(*emitter_ref+36)+4)=0;*(unsigned int *)(*(int *)(*emitter_ref+36)+8)=0x3f800000;*(unsigned int *)(*(int *)(*emitter_ref+36)+12)=0x3f800000;particle_clear_channels(handle);func_0011CE10(handle,0);func_0011CE20(handle,0);func_0011CE30(handle,0x44960000,0x44988000);func_0011CE50(handle,0,0xbe800000,0xbe800000,0xbfc00000);func_0011CF30(handle,0xc28c0000,0xc2820000);func_0011CFC0(handle,0x42c80000);}
 
 void _func_0008A9B0(void)
 {
@@ -196,7 +196,7 @@ void func_0008A9F0(void) {
 // Field offsets in the emitter: +4 positions, +12 velocities, +20 colours, +28 sizes, +36 texture.
 void _func_0008AA00(int *out, undefined4 effect)
 {
-    int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+    int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
     float func_00131760(...);
     float func_0012EA60(...);
     extern float _D_001D27EC, _D_001D4270, float_1_0, float_30_0;
@@ -235,7 +235,7 @@ void _func_0008AA00(int *out, undefined4 effect)
     *(unsigned int *)(*(int *)(*out + 36) + 4) = 0;
     *(unsigned int *)(*(int *)(*out + 36) + 8) = 0x3f800000;
     *(unsigned int *)(*(int *)(*out + 36) + 12) = 0x3f800000;
-    func_0011CDF0(effect);
+    particle_clear_channels(effect);
     func_0011CE10(effect, 0);
     func_0011CE20(effect, 0);
     func_0011CE30(effect, 0x43c80000, 0x43c80000);
@@ -288,7 +288,7 @@ void func_0008ACB0(void) {
    draw settings. Stores the mesh in *mesh. */
 void _func_0008ACC0(int *mesh, undefined4 obj)
 {
-    int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+    int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
     float func_00131760(...);
     float func_0012EA60(...);
     extern float float_1_0;
@@ -317,7 +317,7 @@ void _func_0008ACC0(int *mesh, undefined4 obj)
     *(unsigned int *)(*(int *)(*mesh + 36) + 4) = 0;
     *(unsigned int *)(*(int *)(*mesh + 36) + 8) = 0x3f800000;
     *(unsigned int *)(*(int *)(*mesh + 36) + 12) = 0x3f800000;
-    func_0011CDF0(obj);
+    particle_clear_channels(obj);
     func_0011CE10(obj,0);
     func_0011CE20(obj,0);
     func_0011CE30(obj,0x40400000,0x40800000);

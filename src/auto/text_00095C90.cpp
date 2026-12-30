@@ -415,7 +415,7 @@ undefined4 func_00096940(int param_1)
 
 void func_00096950(int *mesh_ref, int handle)
 {
-  int mesh_alloc(...), func_0011CDF0(...), func_0011CE20(...), func_0011CE10(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...), func_0011CF90(...), func_00131310(...);
+  int mesh_alloc(...), particle_clear_channels(...), func_0011CE20(...), func_0011CE10(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...), func_0011CF90(...), func_00131310(...);
   float func_00131760(...);
   extern float float_0_0, D_001D27EC, D_001D3418, D_001D27F4, float_1_0, D_001D515C, D_001D3F50, D_001D2C00, D_001D29D8, D_001D31C8, D_001D605C;
   unsigned int i;
@@ -476,7 +476,7 @@ void func_00096950(int *mesh_ref, int handle)
   *(int *)(*(int *)(*mesh_ref + 36) + 4) = 0;
   *(int *)(*(int *)(*mesh_ref + 36) + 8) = 0x3f800000;
   *(int *)(*(int *)(*mesh_ref + 36) + 12) = 0x3f4ccccd;
-  func_0011CDF0(handle);
+  particle_clear_channels(handle);
   func_0011CE20(handle, 0);
   func_0011CE10(handle, 0);
   func_0011CE30(handle, 0x430c0000, 0x43200000);
@@ -526,7 +526,7 @@ void func_00096BB0(int *effect_out, int handle)
   extern float D_001D29D8;
   extern float D_001D2B60;
   extern float D_001D4270;
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
   int func_0011CE30(...);
@@ -567,7 +567,7 @@ void func_00096BB0(int *effect_out, int handle)
   *(int *)&(*obj)->e[1] = 0;
   *(int *)&(*obj)->e[2] = 0x3f800000;
   *(int *)&(*obj)->e[3] = 0x3f800000;
-  func_0011CDF0(handle);
+  particle_clear_channels(handle);
   func_0011CE20(handle, 0);
   func_0011CE10(handle, 0);
   func_0011CE30(handle, 0x42480000, 0x42c80000);

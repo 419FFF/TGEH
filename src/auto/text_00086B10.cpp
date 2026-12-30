@@ -38,7 +38,7 @@ void func_00086C60(int *block, int param_2)
   extern float D_001D29D8;
   extern float D_001D2B60;
   extern float D_001D4270;
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE20(...);
   int func_0011CE10(...);
   int func_0011CE30(...);
@@ -102,7 +102,7 @@ void func_00086C60(int *block, int param_2)
   *((int *) ((*((int *) ((*block) + 0x24))) + 4)) = 0;
   *((int *) ((*((int *) ((*block) + 0x24))) + 8)) = 0x3f800000;
   *((int *) ((*((int *) ((*block) + 0x24))) + 0xc)) = 0x3f800000;
-  func_0011CDF0(param_2);
+  particle_clear_channels(param_2);
   func_0011CE20(param_2, ((((((((0 & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu);
   func_0011CE10(param_2, 0);
   func_0011CE30(param_2, 0x42480000, 0x42c80000);
@@ -148,7 +148,7 @@ void func_00086EB0(void) {
 // Builds the banner's cloth mesh: a 20-vertex grid with jittered positions, normals,
 // white vertex colours and UVs, then sets up the material on `material`.
 void Banner_InitMesh(int *mesh, int material) {
- int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
+ int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
  float func_00131760(...),func_0012EA60(...);
  extern float D_001D27EC,D_001D5444,D_001D4270,D_001D2BB4,D_001D313C,float_30_0;
  unsigned int i; unsigned int j;
@@ -173,7 +173,7 @@ void Banner_InitMesh(int *mesh, int material) {
  *(int*)(*(int*)(*mesh+28)+i+4)=*(int*)(*(int*)(*mesh+28)+i);
  }
  *(int*)(*(int*)(*mesh+36))=0;*(int*)(*(int*)(*mesh+36)+4)=0;*(int*)(*(int*)(*mesh+36)+8)=0x3f800000;*(int*)(*(int*)(*mesh+36)+12)=0x3f800000;
- func_0011CDF0(material);func_0011CE10(material,0);func_0011CE20(material,0);
+ particle_clear_channels(material);func_0011CE10(material,0);func_0011CE20(material,0);
  func_0011CE30(material,0x43200000,0x43200000);func_0011CE50(material,0,0xbe800000,0xbe800000,0);func_0011CF30(material,0xc2c80000,0xc2c80000);func_0011CFC0(material,0x420c0000);
 }
 

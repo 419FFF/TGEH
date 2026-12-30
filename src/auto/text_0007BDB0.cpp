@@ -6,7 +6,7 @@ struct S_0007C760 { int *f0; char *f4; int *f8; float *fc; int *f10; float *f14;
 extern struct S_0007C760 *__cdecl mesh_alloc(int, int, int, int, int);
 extern float __cdecl _func_00131760(void);
 extern float __cdecl _func_0012EA60(void *);
-extern void __cdecl _func_0011CDF0(int);
+extern void __cdecl particle_clear_channels(int);
 extern void __cdecl _func_0011CE10(int, int);
 extern void __cdecl _func_0011CE20(int, int);
 extern void __cdecl _func_0011CE30(int, int, int);
@@ -213,7 +213,7 @@ void func_0007C4C0(int p) { extern int D_002FA71C; extern char D_002FA900; exter
 // the emitter q with its fixed parameters.
 void _func_0007C520(int *mesh, void *emitter)
 {
-  int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+  int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...);
   float func_0012EA60(...);
   extern float _D_001D27EC, _D_001D4270, _D_001D2BB4, float_1_0, _D_001D5D00;
@@ -246,7 +246,7 @@ void _func_0007C520(int *mesh, void *emitter)
   *(unsigned int *)(*(int *)(*mesh + 36) + 4) = 0;
   *(unsigned int *)(*(int *)(*mesh + 36) + 8) = 0x3f800000;
   *(unsigned int *)(*(int *)(*mesh + 36) + 12) = 0x3f800000;
-  func_0011CDF0(emitter);
+  particle_clear_channels(emitter);
   func_0011CE10(emitter, 0);
   func_0011CE20(emitter, 0);
   func_0011CE30(emitter, 0x42fa0000, 0x42fa0000);
@@ -284,7 +284,7 @@ extern void __cdecl _func_0011CFC0(int, int);
 void _func_0007C760(int *param_1, undefined4 param_2)
 {
   int mesh_alloc(...);
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
   int func_0011CE30(...);
@@ -324,7 +324,7 @@ void _func_0007C760(int *param_1, undefined4 param_2)
   *(undefined4 *)(*(int *)(*param_1 + 0x24) + 4) = 0;
   *(undefined4 *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
   *(undefined4 *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(param_2);
+  particle_clear_channels(param_2);
   func_0011CE10(param_2, 0);
   func_0011CE20(param_2, 0);
   func_0011CE30(param_2, 0x442f0000, 0x44480000);
@@ -387,7 +387,7 @@ void func_0007C9F0(void) {
 // Field offsets in the emitter: +4 positions, +12 velocities, +20 colours, +28 sizes, +36 texture.
 void _func_0007CA00(int *out, void *effect)
 {
-  int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+  int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...);
   float func_0012EA60(...);
   extern float _D_001D27EC, _D_001D27D4, _D_001D28C0, _D_001D386C, float_30_0, _D_001D2B60;
@@ -420,7 +420,7 @@ void _func_0007CA00(int *out, void *effect)
   *(unsigned int *)(*(int *)(*out + 36) + 4) = 0;
   *(unsigned int *)(*(int *)(*out + 36) + 8) = 0x3f800000;
   *(unsigned int *)(*(int *)(*out + 36) + 12) = 0x3f800000;
-  func_0011CDF0(effect);
+  particle_clear_channels(effect);
   func_0011CE10(effect, 0);
   func_0011CE20(effect, 0);
   func_0011CE30(effect, 0x43df0000, 0x44030000);

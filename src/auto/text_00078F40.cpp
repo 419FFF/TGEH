@@ -28,7 +28,7 @@ void func_00078F40(void)
 void func_00078FA0(int *param_1, undefined4 param_2)
 {
   int mesh_alloc(...);
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE20(...);
   int func_0011CE10(...);
   int func_0011CE30(...);
@@ -62,7 +62,7 @@ void func_00078FA0(int *param_1, undefined4 param_2)
   *(undefined4 *)(*(int *)(*param_1 + 0x24) + 4) = 0;
   *(undefined4 *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
   *(undefined4 *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(param_2);
+  particle_clear_channels(param_2);
   func_0011CE20(param_2,0);
   func_0011CE10(param_2,0);
   func_0011CE30(param_2,0x42200000,0x42700000);
@@ -159,7 +159,7 @@ void func_000792B0(void) {
    (offset 4), a 4-vertex parameter block (offset 12), and the colour and size
    sets at offsets 20, 28 and 36. q is the effect handle. */
 void func_000792C0(int *mesh_out, undefined4 handle){
-  int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
+  int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
   float func_00131760(...);
   float func_0012EA60(...);
   extern float float_1_0,_D_001D3F8C;
@@ -189,7 +189,7 @@ void func_000792C0(int *mesh_out, undefined4 handle){
   *(unsigned int *)(*(int *)(*mesh_out + 36) + 4) = 0;
   *(unsigned int *)(*(int *)(*mesh_out + 36) + 8) = 0x3f800000;
   *(unsigned int *)(*(int *)(*mesh_out + 36) + 12) = 0x3f800000;
-  func_0011CDF0(handle);
+  particle_clear_channels(handle);
   func_0011CE10(handle,0);
   func_0011CE20(handle,0);
   func_0011CE30(handle,0x40c00000,0x40e00000);
@@ -266,7 +266,7 @@ void func_00079580(void) {
 void _func_00079590(Buf **out, int obj)
 {
   int mesh_alloc(...);
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
   int func_0011CE30(...);
@@ -320,7 +320,7 @@ void _func_00079590(Buf **out, int obj)
   /* uv rectangle (0, 0) to (1, 1) */
   ((int *)(*out)->e)[0] = 0; ((int *)(*out)->e)[1] = 0; ((int *)(*out)->e)[2] = 0x3f800000; ((int *)(*out)->e)[3] = 0x3f800000;
   /* emitter setup on obj */
-  func_0011CDF0(obj);
+  particle_clear_channels(obj);
   func_0011CE10(obj, 0);
   func_0011CE20(obj, 0);
   func_0011CE30(obj, 0x41c80000, 0x41f00000);
@@ -355,7 +355,7 @@ void func_00079990(void) {
 void _func_000799A0(int *param_1, undefined4 param_2)
 {
   int mesh_alloc(...);
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
   int func_0011CE30(...);
@@ -395,7 +395,7 @@ void _func_000799A0(int *param_1, undefined4 param_2)
   *(undefined4 *)(*(int *)(*param_1 + 0x24) + 4) = 0;
   *(undefined4 *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
   *(undefined4 *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(param_2);
+  particle_clear_channels(param_2);
   func_0011CE10(param_2, 0);
   func_0011CE20(param_2, 0);
   func_0011CE30(param_2, 0x41c80000, 0x41f00000);
@@ -431,7 +431,7 @@ void func_00079B50(void) {
 // colours, then sets the object's default parameters.
 void func_00079B60(int *handle, int obj)
 {
-  int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+  int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...);
   float func_0012EA60(...);
   extern float float_1_0, _D_001D2B64;
@@ -461,7 +461,7 @@ void func_00079B60(int *handle, int obj)
   *(unsigned int *)(*(int *)(*handle + 36) + 4) = 0;
   *(unsigned int *)(*(int *)(*handle + 36) + 8) = 0x3f800000;
   *(unsigned int *)(*(int *)(*handle + 36) + 12) = 0x3f800000;
-  func_0011CDF0(obj);
+  particle_clear_channels(obj);
   func_0011CE10(obj, 0);
   func_0011CE20(obj, 0);
   func_0011CE30(obj, 0x40400000, 0x40800000);

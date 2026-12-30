@@ -134,7 +134,7 @@ void _func_00090B30(int *out_effect, int object)
  int mesh_alloc(...); float func_00131760(void);
  extern float D_001D27EC,D_001D2808,float_1_0,D_001D27D4,D_001D2A2C;
  extern int D_003041BC,D_003041C0,D_003041C4,D_003041C8,D_003041CC,D_003041D0,D_003041D4,D_003041D8;
- int func_0011CDF0(...);int func_0011CE20(...);int func_0011CE10(...);int func_0011CE30(...);int func_0011CE50(...);int func_0011CF30(...);int func_0011CFC0(...);
+ int particle_clear_channels(...);int func_0011CE20(...);int func_0011CE10(...);int func_0011CE30(...);int func_0011CE50(...);int func_0011CF30(...);int func_0011CFC0(...);
  int mesh=mesh_alloc(1,15,1,5,1);
  *out_effect=mesh;
  **(int**)(mesh+4)=0;
@@ -160,7 +160,7 @@ void _func_00090B30(int *out_effect, int object)
  *(int*)(*(int*)(*out_effect+36)+8)=0x3f800000;
  *(int*)(*(int*)(*out_effect+36)+12)=0x3f800000;
  D_003041BC=0;D_003041C0=5;D_003041C4=10;D_003041C8=15;D_003041CC=20;D_003041D0=25;D_003041D4=30;D_003041D8=35;
- func_0011CDF0(object);
+ particle_clear_channels(object);
  func_0011CE20(object,0);
  func_0011CE10(object,0x40000000);
  func_0011CE30(object,0x42200000,0x42200000);

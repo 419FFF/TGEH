@@ -230,8 +230,8 @@ int func_000832D0(const char *s)
 }
 /* Builds the mesh of a 50x50 particle grid: positions, velocities and colours for 600/12 = 50 vertices,
    four texture-coordinate quads, the 4 corner positions and the 4 colour words, then sets up the render state
-   on ctx with the func_0011CDF0.. calls. */
-void func_000832F0(int *mesh, undefined4 ctx){int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CF90(...); float func_00131760(...); float func_0012EA60(...); extern float float_1_0,D_001D2B60,D_001D31C8,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC; unsigned int i; *mesh=mesh_alloc(0x32,0x32,4,4,1);
+   on ctx with the particle_clear_channels.. calls. */
+void func_000832F0(int *mesh, undefined4 ctx){int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CF90(...); float func_00131760(...); float func_0012EA60(...); extern float float_1_0,D_001D2B60,D_001D31C8,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC; unsigned int i; *mesh=mesh_alloc(0x32,0x32,4,4,1);
 for(i=0;i<600;){
 *(float *)(*(int *)(*mesh+4)+i)=func_00131760()*2-float_1_0;
 *(int *)(*(int *)(*mesh+4)+i+4)=0;
@@ -269,7 +269,7 @@ i+=16;
 *(int *)(*(int *)(*mesh+36)+4)=0;
 *(int *)(*(int *)(*mesh+36)+8)=0x3f800000;
 *(int *)(*(int *)(*mesh+36)+12)=0x3f800000;
-func_0011CDF0(ctx);func_0011CE20(ctx,0);func_0011CE10(ctx,0);func_0011CE30(ctx,0x442f0000,0x44a28000);func_0011CE50(ctx,0,0,0,0);func_0011CF30(ctx,0xc20c0000,0xc20c0000);func_0011CF90(ctx,0,0,0xc3fa0000,0);}
+particle_clear_channels(ctx);func_0011CE20(ctx,0);func_0011CE10(ctx,0);func_0011CE30(ctx,0x442f0000,0x44a28000);func_0011CE50(ctx,0,0,0,0);func_0011CF30(ctx,0xc20c0000,0xc20c0000);func_0011CF90(ctx,0,0,0xc3fa0000,0);}
 
 void func_00083550(int param_1)
 {

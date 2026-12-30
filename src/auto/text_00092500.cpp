@@ -17,7 +17,7 @@ void func_00092500(void)
 /* Sets up a spark effect (the sibling of func_00081FB0): allocates 50 particles
    with random velocities and colours, fills the colour and size keys, and
    configures the emitter. */
-void func_00092550(int *effect, undefined4 emitter){int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...),func_0011CF90(...); float func_00131760(...); float func_0012EA60(...); extern float float_1_0,D_001D2B60,D_001D35F8,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC; extern char D_00306E50; unsigned int i; *effect=mesh_alloc(0x32,0x32,4,4,1);
+void func_00092550(int *effect, undefined4 emitter){int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...),func_0011CF90(...); float func_00131760(...); float func_0012EA60(...); extern float float_1_0,D_001D2B60,D_001D35F8,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC; extern char D_00306E50; unsigned int i; *effect=mesh_alloc(0x32,0x32,4,4,1);
 /* 50 particles, 12 bytes of position (x, 0, z) each: random spread, then the velocity */
 for(i=0;i<600;){
 *(float *)(*(int *)(*effect+4)+i)=func_00131760()*2-float_1_0;
@@ -58,7 +58,7 @@ i+=16;
 *(int *)(*(int *)(*effect+36)+4)=0;
 *(int *)(*(int *)(*effect+36)+8)=0x3f800000;
 *(int *)(*(int *)(*effect+36)+12)=0x3f800000;
-func_0011CDF0(emitter);func_0011CE20(emitter,0);func_0011CE10(emitter,0);func_0011CE30(emitter,0x43960000,0x44480000);func_0011CE50(emitter,0,0,0,0);func_0011CF30(emitter,0xc1c80000,0xc1c80000);func_0011CFC0(emitter,0x461c4000);func_0011CF90(emitter,0,0,0xc47a0000,0);D_00306E50=0;}
+particle_clear_channels(emitter);func_0011CE20(emitter,0);func_0011CE10(emitter,0);func_0011CE30(emitter,0x43960000,0x44480000);func_0011CE50(emitter,0,0,0,0);func_0011CF30(emitter,0xc1c80000,0xc1c80000);func_0011CFC0(emitter,0x461c4000);func_0011CF90(emitter,0,0,0xc47a0000,0);D_00306E50=0;}
 
 void func_000927D0(int param_1)
 {
@@ -208,7 +208,7 @@ void func_00092BA0(void) {
 // start positions and velocities, plus its colour, size and texture-coordinate arrays,
 // then sets up the emitter `emitter` with its fixed parameters.
 void func_00092BB0(int *handle, undefined4 emitter){
-  int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...),func_0011CF90(...);
+  int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...),func_0011CF90(...);
   float func_00131760(...);
   float func_0012EA60(...);
   extern float float_1_0,D_001D2B60,D_001D31C8,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC;
@@ -252,7 +252,7 @@ i+=16;
 *(int *)(*(int *)(*handle+36)+4)=0;
 *(int *)(*(int *)(*handle+36)+8)=0x3f800000;
 *(int *)(*(int *)(*handle+36)+12)=0x3f800000;
-func_0011CDF0(emitter);func_0011CE20(emitter,0);func_0011CE10(emitter,0);func_0011CE30(emitter,0x43fa0000,0x447a0000);func_0011CE50(emitter,0,0,0,0);func_0011CF30(emitter,0xc1c80000,0xc1c80000);func_0011CFC0(emitter,0x461c4000);func_0011CF90(emitter,0,0,0xc4bb8000,0);D_00306E51=0;
+particle_clear_channels(emitter);func_0011CE20(emitter,0);func_0011CE10(emitter,0);func_0011CE30(emitter,0x43fa0000,0x447a0000);func_0011CE50(emitter,0,0,0,0);func_0011CF30(emitter,0xc1c80000,0xc1c80000);func_0011CFC0(emitter,0x461c4000);func_0011CF90(emitter,0,0,0xc4bb8000,0);D_00306E51=0;
 }
 
 void _func_00092E20(int p){int _func_0011CFC0(...),particle_system_restart(...),_func_00116A90(...);int v;_func_0011CFC0(p+0x54,0);particle_system_restart(p);v=_func_00116A90(0x10,1,0);*(int*)(p+0x17c)=v;*(int*)(v+4)=0;*(int*)(v+8)=0;}
@@ -356,7 +356,7 @@ void func_000930B0(int *out, int emitter)
   struct Vec4 { float x, y, z, w; };
   struct Particles { int unk_0x00; Vec3 *pos; int unk_0x08; Vec3 *vel; int unk_0x10; Vec4 *color; int unk_0x18; float *size; int unk_0x20; float *uv; };
   Particles *mesh_alloc(...);
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
   int func_0011CE30(...);
@@ -406,7 +406,7 @@ void func_000930B0(int *out, int emitter)
   (*data)->uv[1] = 0.0f;
   (*data)->uv[2] = 1.0f;
   (*data)->uv[3] = 1.0f;
-  func_0011CDF0(emitter);
+  particle_clear_channels(emitter);
   func_0011CE20(emitter, 0);
   func_0011CE10(emitter, 0);
   func_0011CE30(emitter, 0x42480000, 0x42c80000);

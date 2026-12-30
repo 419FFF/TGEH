@@ -8,7 +8,7 @@ static int D_002FBB18;
    colours, 4 random offsets, then the object's draw settings. Stores the mesh in *mesh. */
 void func_00081DC0(int *mesh, unsigned obj)
 {
-    int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+    int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
     float func_00131760(...);
     extern float D_001D27EC, D_001D5D00, D_001D28C0, D_001D31D0, D_001D31C8;
     unsigned idx;
@@ -35,7 +35,7 @@ void func_00081DC0(int *mesh, unsigned obj)
     *(unsigned *)(*(int *)(*mesh + 36) + 4) = 0;
     *(unsigned *)(*(int *)(*mesh + 36) + 8) = 0x3f800000;
     *(unsigned *)(*(int *)(*mesh + 36) + 12) = 0x3f800000;
-    func_0011CDF0(obj);
+    particle_clear_channels(obj);
     func_0011CE10(obj, 0);
     func_0011CE20(obj, 0);
     func_0011CE30(obj, 0x41f00000, 0x41b00000);
@@ -71,7 +71,7 @@ void func_00081FA0(void) {
    lays out the particles on a ring (positions, white colour), fills the
    four colour keys and the size and alpha curves, and configures the emitter. */
 void func_00081FB0(int *effect, unsigned int emitter) {
- int mesh_alloc(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
+ int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
  float func_00131760(void); float Sin(float);float Cos(float);
  *effect=mesh_alloc(64,20,1,10,1);
  unsigned int offset=0;
@@ -108,7 +108,7 @@ void func_00081FB0(int *effect, unsigned int emitter) {
  *(unsigned int *)(*(int *)(*effect+36)+4)=0;
  *(unsigned int *)(*(int *)(*effect+36)+8)=0x3f800000;
  *(unsigned int *)(*(int *)(*effect+36)+12)=0x3f800000;
- func_0011CDF0(emitter);func_0011CE20(emitter,0x3dcccccd);func_0011CE10(emitter,0);
+ particle_clear_channels(emitter);func_0011CE20(emitter,0x3dcccccd);func_0011CE10(emitter,0);
  func_0011CE30(emitter,0x42200000,0x42200000);func_0011CE50(emitter,0,0,0,0xbecccccd);
  func_0011CF30(emitter,0x41a00000,0x41a00000);func_0011CFC0(emitter,0x461c4000);
 }

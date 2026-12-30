@@ -141,7 +141,7 @@ void build_small_random_mesh(int *mesh_out, int render_state)
   extern float float_1_0;
   extern float D_001D28C0;
   extern float D_001D2A14;
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
   int func_0011CE30(...);
@@ -189,7 +189,7 @@ void build_small_random_mesh(int *mesh_out, int render_state)
   *(int *)(*(int *)(*mesh_out + 0x24) + 4) = 0;
   *(int *)(*(int *)(*mesh_out + 0x24) + 8) = 0x3f800000;
   *(int *)(*(int *)(*mesh_out + 0x24) + 0xc) = 0x3f800000;
-  func_0011CDF0(render_state);
+  particle_clear_channels(render_state);
   func_0011CE10(render_state, 0);
   func_0011CE20(render_state, 0);
   func_0011CE30(render_state, 0x43e10000, 0x43fa0000);
@@ -238,7 +238,7 @@ void _func_000814E0(Emitter **out, int effect)
     int mesh_alloc(...);
     float func_00131760(void);
     float func_0012EA60(...);
-    int func_0011CDF0(...);
+    int particle_clear_channels(...);
     int func_0011CE10(...);
     int func_0011CE20(...);
     int func_0011CE30(...);
@@ -283,7 +283,7 @@ void _func_000814E0(Emitter **out, int effect)
     *(int *)((*out)->tex + 1) = 0;
     *(int *)((*out)->tex + 2) = 0x3f800000;
     *(int *)((*out)->tex + 3) = 0x3f800000;
-    func_0011CDF0(effect);
+    particle_clear_channels(effect);
     func_0011CE10(effect, 0);
     func_0011CE20(effect, 0);
     func_0011CE30(effect, 0x41200000, 0x41a00000);
@@ -322,7 +322,7 @@ extern float D_001D3330;
 extern float D_001D3E00;
 extern float float_1_0;
 extern float D_001D31C8;
-int func_0011CDF0(...);
+int particle_clear_channels(...);
 int func_0011CE10(...);
 int func_0011CE20(...);
 int func_0011CE30(...);
@@ -352,7 +352,7 @@ void func_00081730(Emitter **out, int param_2)
   (*out)->tex[1] = 0.0f;
   (*out)->tex[2] = 1.0f;
   (*out)->tex[3] = 1.0f;
-  func_0011CDF0(param_2);
+  particle_clear_channels(param_2);
   func_0011CE10(param_2,0);
   func_0011CE20(param_2,0);
   func_0011CE30(param_2,0x41200000,0x41a00000);

@@ -21,7 +21,7 @@ int _func_0011BDD0(...);
    sets of the effect at offsets 12, 20, 28 and 36 of the mesh data. */
 void func_00080D20(int *mesh_out, unsigned emitter)
 {
-  int mesh_alloc(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
+  int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...);
   float Sin(float);
   float Cos(float);
@@ -53,7 +53,7 @@ void func_00080D20(int *mesh_out, unsigned emitter)
   *(unsigned *)(*(int *)(*mesh_out + 36) + 4) = 0;
   *(unsigned *)(*(int *)(*mesh_out + 36) + 8) = 0x3f800000;
   *(unsigned *)(*(int *)(*mesh_out + 36) + 12) = 0x3f800000;
-  func_0011CDF0(emitter);
+  particle_clear_channels(emitter);
   func_0011CE20(emitter, 0);
   func_0011CE10(emitter, 0);
   func_0011CE30(emitter, 0x40a00000, 0x420c0000);

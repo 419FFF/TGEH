@@ -77,7 +77,7 @@ void __cdecl effect_start(char *name, int owner, int *matrix, unsigned char has_
     extern char effect_slots[], D_00304260[];
     extern float D_001D7134, D_001D6008, D_001D286C, D_001D2868;
     float _func_00131760(...);
-    int func_0011CDF0(...);
+    int particle_clear_channels(...);
     int func_0011CE20(...);
     int func_0011CE10(...);
     int func_0011CE30(...);
@@ -166,7 +166,7 @@ void __cdecl effect_start(char *name, int owner, int *matrix, unsigned char has_
     *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 0x24) + 4) = 0.0f;
     *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 0x24) + 8) = 1.0f;
     *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(slot + 4) + 0x50) + 0x2c) + 0x24) + 0xc) = 1.0f;
-    func_0011CDF0(*(int *)(*(int *)(slot + 4) + 0x50) + 0x30);
+    particle_clear_channels(*(int *)(*(int *)(slot + 4) + 0x50) + 0x30);
     func_0011CE20(*(int *)(*(int *)(slot + 4) + 0x50) + 0x30, 0);
     func_0011CE10(*(int *)(*(int *)(slot + 4) + 0x50) + 0x30, 0x40a00000);
     func_0011CE30(*(int *)(*(int *)(slot + 4) + 0x50) + 0x30, *(int *)(D_001E40AC + def_off), *(int *)(D_001E40B0 + def_off));
@@ -401,7 +401,7 @@ void func_00091F30(int *param_1, int param_2)
   float func_00131760(void);
   extern float float_1_0;
   extern float D_001D31C8;
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE20(...);
   int func_0011CE10(...);
   int func_0011CE30(...);
@@ -443,7 +443,7 @@ void func_00091F30(int *param_1, int param_2)
   *(int *)(*(int *)(*param_1 + 0x24) + 0x34) = 0x3f000000;
   *(int *)(*(int *)(*param_1 + 0x24) + 0x38) = 0x3f800000;
   *(int *)(*(int *)(*param_1 + 0x24) + 0x3c) = 0x3f800000;
-  func_0011CDF0(param_2);
+  particle_clear_channels(param_2);
   func_0011CE20(param_2,0);
   func_0011CE10(param_2,0x3f000000);
   func_0011CE30(param_2,0x42200000,0x42200000);

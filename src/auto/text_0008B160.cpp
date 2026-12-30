@@ -85,7 +85,7 @@ void func_0008B2F0(int *param_1, int param_2)
   float func_00131760(void);
   extern float D_001D2C00;
   extern float D_001D29D8;
-  int func_0011CDF0(...);
+  int particle_clear_channels(...);
   int func_0011CE20(...);
   int func_0011CE10(...);
   int func_0011CE30(...);
@@ -124,7 +124,7 @@ void func_0008B2F0(int *param_1, int param_2)
   *(int *)(*(int *)(*param_1 + 0x14) + 4) = 0x3dcccccd;
   *(int *)(*(int *)(*param_1 + 0x14) + 8) = 0x3dcccccd;
   *(int *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3f800000;
-  func_0011CDF0(param_2);
+  particle_clear_channels(param_2);
   func_0011CE20(param_2,0x3fc00000);
   func_0011CE10(param_2,0x40000000);
   func_0011CE30(param_2,0x41f00000,0x42700000);
@@ -215,7 +215,7 @@ void func_0008B640(int *mesh_out, int ctx)
 {
   int mesh_alloc(...);
   float func_00131760(void);
-  int func_0011CDF0(...); int func_0011CE20(...); int func_0011CE10(...);
+  int particle_clear_channels(...); int func_0011CE20(...); int func_0011CE10(...);
   int func_0011CE30(...); int func_0011CE50(...); int func_0011CF30(...); int func_0011CFC0(...);
   extern float D_001D2804, D_001D313C, D_001D35F8, D_001D2A2C, D_001D29F4, float_1_0, D_001D2B60;
   extern int D_00313B54;
@@ -251,7 +251,7 @@ void func_0008B640(int *mesh_out, int ctx)
     *(int *)(*(int *)(*mesh_out + 0x14) + 8) = 0x3f800000;
     *(int *)(*(int *)(*mesh_out + 0x14) + 12) = 0x3f800000;
   }
-  func_0011CDF0(ctx);
+  particle_clear_channels(ctx);
   func_0011CE20(ctx, 0x3f800000);
   func_0011CE10(ctx, 0x3f800000);
   func_0011CE30(ctx, 0x41200000, 0x42c80000);
@@ -299,7 +299,7 @@ void func_0008B8F0(int *emitter, unsigned int param_2)
 {
   int mesh_alloc(...);
   float func_00131760(...);
-  int func_0011CDF0(...); int func_0011CE20(...); int func_0011CE10(...);
+  int particle_clear_channels(...); int func_0011CE20(...); int func_0011CE10(...);
   int func_0011CE30(...); int func_0011CE50(...); int func_0011CF30(...); int func_0011CFC0(...);
   extern float D_001D4270, D_001D31C8, D_001D2B64, D_001D2A2C, D_001D29F4, float_1_0;
   unsigned int i;
@@ -327,7 +327,7 @@ void func_0008B8F0(int *emitter, unsigned int param_2)
   *(int *)(*(int *)(*emitter + 0x14) + 4) = 0x3f800000;
   *(int *)(*(int *)(*emitter + 0x14) + 8) = 0x3f800000;
   *(int *)(*(int *)(*emitter + 0x14) + 12) = 0x3f800000;
-  func_0011CDF0(param_2);
+  particle_clear_channels(param_2);
   func_0011CE20(param_2, 0x3f800000);
   func_0011CE10(param_2, 0x3f800000);
   func_0011CE30(param_2, 0x41200000, 0x42c80000);

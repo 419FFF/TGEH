@@ -400,7 +400,7 @@ void ring_effect_setup(int *effect, int emitter)
   struct Uv { float u, v; };
   struct Mesh { int unk0; Vec3 *a; int unk8; Vec3 *b; int unk10; float *c; int unk18; Uv *d; int unk20; float *e; };
   int mesh_alloc(int, int, int, int, int);
-  void func_0011CDF0(int), func_0011CE10(int, float), func_0011CE20(int, float), func_0011CE30(int, float, float);
+  void particle_clear_channels(int), func_0011CE10(int, float), func_0011CE20(int, float), func_0011CE30(int, float, float);
   void func_0011CE50(int, float, float, float, float), func_0011CF30(int, float, float), func_0011CFC0(int, float);
   void sincos_f(float, float *, float *); float func_00131760();
   unsigned int i;
@@ -447,7 +447,7 @@ void ring_effect_setup(int *effect, int emitter)
   (*(Mesh **)effect)->e[1] = 0.0f;
   (*(Mesh **)effect)->e[2] = 1.0f;
   (*(Mesh **)effect)->e[3] = 1.0f;
-  func_0011CDF0(emitter);
+  particle_clear_channels(emitter);
   func_0011CE10(emitter, 1.0f);
   func_0011CE20(emitter, 0.0f);
   func_0011CE30(emitter, 250.0f, 300.0f);
