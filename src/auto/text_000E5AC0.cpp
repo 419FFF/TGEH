@@ -15,7 +15,7 @@ void _func_000E5AC0(void)
     void func_000E39C0(void);
     void func_00107C40(int, int, int);
     void func_000B6BE0(void);
-    int func_00103210(char *);
+    int sound_find_by_path(char *);
     void func_00103990(int, int);
     void node_copy_front_matrix(int, void *);
     void func_0007E330(void *);
@@ -67,7 +67,7 @@ void _func_000E5AC0(void)
     if (p[0x24] != 0) {
         __declspec(align(16)) float mtx[16];
 
-        handle = func_00103210(D_001DC170);
+        handle = sound_find_by_path(D_001DC170);
         p[0x24] = 0;
         switch (*(int *)(level + 0xb8c)) {
         case 3:

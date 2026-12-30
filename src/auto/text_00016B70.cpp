@@ -64,7 +64,7 @@ void func_00016B70(void *param_1)
   int node_get_scene(int);
   void func_0005C520(void *, void *, void *, int, int, float);
   int func_0013E469(char *, const char *, ...);
-  int func_00103210(char *);
+  int sound_find_by_path(char *);
   void func_001031A0(int, float);
   int sound_find(void *, const char *);
   void sound_play(int, int);
@@ -121,7 +121,7 @@ void func_00016B70(void *param_1)
       char name[50];
       p->dropSound = 1;
       func_0013E469(name, "%s.drop", p->actor->name);
-      int sound = func_00103210(name);
+      int sound = sound_find_by_path(name);
       float volume = p->speed * 0.02f;
       if (volume > 1.0f)
         volume = 1.0f;

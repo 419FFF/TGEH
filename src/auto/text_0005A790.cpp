@@ -19,12 +19,12 @@ void func_000688D0(int);
 void func_0009F370(void);
 void func_0009A160(void);
 void func_0009A0D0(int);
-int func_00103210(char *);
+int sound_find_by_path(char *);
 void sound_play(int, int);
 void func_00136F80(void *, int);
 
 #define PAD_VALUE(button) (D_00307D08->buttons[button].value)
-#define MENU_SOUND(name) sound_play(func_00103210(name), 0)
+#define MENU_SOUND(name) sound_play(sound_find_by_path(name), 0)
 /* moves the cursor of a menu whose last line is `last` */
 #define MENU_MOVE(goUp, goDown, last) \
     if ((goUp) && D_002EEBC8 > 0) { MENU_SOUND(D_001D52B0); D_002EEBC8--; } \

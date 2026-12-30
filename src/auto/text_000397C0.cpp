@@ -111,7 +111,7 @@ extern "C" void func_00039960(int param_1, int *param_2)
 }
 
 extern "C" void anim_play(int, int, int, int, int, int);
-extern "C" int func_00103210(void *);
+extern "C" int sound_find_by_path(void *);
 extern int D_00307CFC;
 extern char D_001D44E0;
 extern char D_001D44D4;
@@ -131,7 +131,7 @@ void func_000399F0(int param_1, int param_2)
   }
   *(int *)(param_2 + 0x310) = 0;
   *(float *)(param_2 + 0x31c) = g_game_time + 10.0f;
-  sound_play(func_00103210(&D_001D44D4), 0);
+  sound_play(sound_find_by_path(&D_001D44D4), 0);
 }
 
 /* Chase step for an enemy: while the player is within 0.3 units and in front of it, or

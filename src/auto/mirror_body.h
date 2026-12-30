@@ -231,7 +231,7 @@
         node_commit_matrix(g_player->node);
         func_0002D030(g_player);
         func_000F8FA0(g_player);
-        D_00324964 = func_00103210(D_001D47D8);
+        D_00324964 = sound_find_by_path(D_001D47D8);
         sound_play(D_00324964, 0);
         D_003248E0 = 7;
         break;

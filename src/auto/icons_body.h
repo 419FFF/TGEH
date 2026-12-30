@@ -3,7 +3,7 @@
     extern char D_001D27BC[];
     float Cos(float);
     float Sin(float);
-    int func_00103210(void *);
+    int sound_find_by_path(void *);
     void sound_play(int, int);
     int done = 0;
     float k;
@@ -156,7 +156,7 @@
         if (D_002EAEA8 == 1.0f) {
             done = 1;
             D_002EAF74->visible = 0;
-            sound_play(func_00103210(D_001D27BC), 0);
+            sound_play(sound_find_by_path(D_001D27BC), 0);
         }
         break;
     }

@@ -105,7 +105,7 @@ void _func_0003DA60(char *a, char *b)
     void _func_00068F90(void*, float*, void*); void _func_0012ED20(float*, float*, float); void _func_0002E300();
     void _func_0006D7A0(void*, void*, MoveQuery*); char *_func_0009CC90(void*, void*);
     void _func_0002D3E0(void*, int);
-    int _func_00103210(void*); void _func_00103960(int, void*, int); void _func_000700B0(void*);
+    int sound_find_by_path(void*); void _func_00103960(int, void*, int); void _func_000700B0(void*);
     int _func_00115100(int, void*); void mesh_get_bone_matrix(int, int, float*); void _func_0012F7A0(float*, void*);
     void _func_0002CEF0(void*, float*); char _func_00011D20(void*);
     AlignedMtx m, m2;
@@ -235,7 +235,7 @@ void _func_0003DA60(char *a, char *b)
                 _D_002EDC00 = 0;
             } else if ((st.hit & 0x200) && st.surfaceY - *(float*)(b + 0x44) > 0.0f) {
                 if (*(int*)(b + 0x1bc) == 0) {
-                    int sound = _func_00103210(_D_001D3F60);
+                    int sound = sound_find_by_path(_D_001D3F60);
                     _func_00103960(sound, a, 0);
                     *(float*)(b + 0x98) = 0.0f;
                     *(float*)(b + 0x9c) = 0.0f;

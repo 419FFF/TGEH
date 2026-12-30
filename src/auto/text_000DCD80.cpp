@@ -33,7 +33,7 @@ void func_000DCD80(void)
   extern float D_0031FC64;
   extern float D_0031FC68;
   float func_0012E780(float *, float *);
-  int func_00103210(void *);
+  int sound_find_by_path(void *);
   void func_00103990(int, int);
   float a[2];
   float b[2];
@@ -52,7 +52,7 @@ void func_000DCD80(void)
     D_0031EA8C = p;
     D_0031FC64 = D_0031EA74;
     D_0031FC68 = 0.0f;
-    func_00103990(func_00103210(&D_001DB610), 0);
+    func_00103990(sound_find_by_path(&D_001DB610), 0);
   }
 }
 #pragma optimize("", on)
@@ -64,7 +64,7 @@ void func_000DCE40(void)
   extern int D_0031FC84, D_0031FC78;
   static int D_0031FC10[3]; extern float D_001D35F8, g_game_time, D_0031E6C4;
   extern char D_001DB5F4;
-  float func_0012E7B0(...); int func_000DCA80(...), func_0012E6D0(...), func_0012E5F0(...), func_000D5170(...), func_00103210(...), func_00103990(...);
+  float func_0012E7B0(...); int func_000DCA80(...), func_0012E6D0(...), func_0012E5F0(...), func_000D5170(...), sound_find_by_path(...), func_00103990(...);
   Obj *p = (Obj *)D_0031FB50;
   if (p != 0 && D_0031EA90 == 0) {
     ((Vec*)&D_0031FC84)->x = p->pos.x;
@@ -86,7 +86,7 @@ void func_000DCE40(void)
       D_0031FB50 = 0;
       D_0031EA8C = 0;
       D_0031FC1C += 1;
-      func_00103990(func_00103210(&D_001DB5F4), 0);
+      func_00103990(sound_find_by_path(&D_001DB5F4), 0);
       if (D_0031FC1C == 5) D_0031E6C4 = g_game_time;
     }
   }
@@ -179,7 +179,7 @@ void func_000DD240(void)
 {
   int func_000A2780(...);
   int func_00136450(...);
-  int func_00103210(...);
+  int sound_find_by_path(...);
   extern undefined D_001DB640;
   int func_00102E80(...);
   extern undefined D_001DB628;
@@ -217,9 +217,9 @@ void func_000DD240(void)
   
   func_000A2780(0x39,0,0);
   func_00136450();
-  uVar1 = func_00103210(((undefined *)&D_001DB640));
+  uVar1 = sound_find_by_path(((undefined *)&D_001DB640));
   func_00102E80(uVar1);
-  uVar1 = func_00103210(((undefined *)&D_001DB628));
+  uVar1 = sound_find_by_path(((undefined *)&D_001DB628));
   func_00102E80(uVar1);
   func_0002DF20(g_player);
   D_002EECA0 = 1;
@@ -402,12 +402,12 @@ void func_000DD800(void)
     extern char D_0031EA90, D_001DB640;
     extern float float_half, float_0_0, D_0031E9C0, D_0031E9C4, D_0031E9C8, D_0031E9CC, g_game_time, D_0031EA94;
     extern char *D_0031FB50;
-    int func_00103210(char *);
+    int sound_find_by_path(char *);
     int func_001031A0(int, float);
     int node_set_enabled(int, char);
     bool pos = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18) > float_half;
     float local = pos ? 1.0f : 0.0f;
-    func_001031A0(func_00103210(&D_001DB640), local);
+    func_001031A0(sound_find_by_path(&D_001DB640), local);
     if (pos && D_0031E9C0 > float_0_0) {
         if (D_0031EA90 == 0) {
             if (g_game_time - D_0031EA94 > float_half) {
@@ -670,7 +670,7 @@ void _func_000DDB30(void) {
     char *func_0009CC90(int, char *);
     int node_get_front_matrix(int, int *);
     int func_0012F7A0(float *, int);
-    int func_00103210(char *);
+    int sound_find_by_path(char *);
     int sound_play(int, int);
     int func_001031A0(int, float);
     int func_000B54C0(int);
@@ -859,10 +859,10 @@ void _func_000DDB30(void) {
     D_0031FC74 = v[0] + *(float *)(q + 0x54);
     D_0031FC90 = v[1] - *(float *)(q + 0x58);
     D_0031FC94 = v[1] + *(float *)(q + 0x58);
-    sound_play(func_00103210(D_001DB628), 1);
-    func_001031A0(func_00103210(D_001DB628), 0.5f);
-    sound_play(func_00103210(D_001DB640), 1);
-    func_001031A0(func_00103210(D_001DB640), 0.0f);
+    sound_play(sound_find_by_path(D_001DB628), 1);
+    func_001031A0(sound_find_by_path(D_001DB628), 0.5f);
+    sound_play(sound_find_by_path(D_001DB640), 1);
+    func_001031A0(sound_find_by_path(D_001DB640), 0.0f);
     D_0031EA60 = 0x40000000;
     *(float *)&D_0031EA64 = 5.0f;
     D_0031FC28 = 0x3f733333;
@@ -916,7 +916,7 @@ void func_000DE4F0(int *self)
 
   float func_00131610(float, float);
   float fabs_f(float);
-  int func_00103210(char *);
+  int sound_find_by_path(char *);
   void sound_play(int, int);
   void func_001031A0(int, float);
   void node_copy_front_matrix(int, void *);
@@ -960,7 +960,7 @@ void func_000DE4F0(int *self)
     else if (swing < -15.0f)
       *(float *)&self[0xbd] = -15.0f;
     if (fabs_f(prev_swing) < D_001D2B64 && fabs_f(*(float *)&self[0xbd]) >= D_001D2B64)
-      sound_play(func_00103210(&D_001DB864), 0);
+      sound_play(sound_find_by_path(&D_001DB864), 0);
   }
   node_copy_front_matrix(self[1], xform);
   func_000DCA80(xform, self);
@@ -1024,8 +1024,8 @@ void func_000DE4F0(int *self)
     if (speed > float_10_0) {
       bounce = (speed - float_10_0) * D_001D2BF4;
       if (bounce > float_1_0) bounce = 1.0f;
-      func_001031A0(func_00103210(&D_001DB840), bounce);
-      sound_play(func_00103210(&D_001DB840), 0);
+      func_001031A0(sound_find_by_path(&D_001DB840), bounce);
+      sound_play(sound_find_by_path(&D_001DB840), 0);
       D_0031FCB4 = 0;
       goto done;
     }

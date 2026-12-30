@@ -55,7 +55,7 @@ void _func_00100E80(void)
   void _func_00100CA0(float);
   float _func_00100D60(void);
   void _func_00100D10(float);
-  int _func_00103210(int);
+  int sound_find_by_path(int);
   int _func_00116800(...);
   int sound_play(...);
   int _func_00116820(...);
@@ -89,7 +89,7 @@ void _func_00100E80(void)
             D_00324D70 = 1;
             D_00324D64 = 0;
           } else if (D_00324D64) {
-            sound = _func_00103210(D_001E5EDC[D_00324D68]);
+            sound = sound_find_by_path(D_001E5EDC[D_00324D68]);
             _func_00116800(D_00307D04);
             sound_play(sound, 0);
             _func_00116820();
@@ -193,18 +193,18 @@ void func_001015F0(undefined4 param_1)
 
 void func_00101610(void)
 {
-  int func_00103210(...);
+  int sound_find_by_path(...);
   extern undefined D_001DE51C;
   int func_00102E80(...);
   extern undefined D_001DE504;
   extern undefined D_001DE4F0;
   undefined4 uVar1;
   
-  uVar1 = func_00103210(((undefined *)&D_001DE51C));
+  uVar1 = sound_find_by_path(((undefined *)&D_001DE51C));
   func_00102E80(uVar1);
-  uVar1 = func_00103210(((undefined *)&D_001DE504));
+  uVar1 = sound_find_by_path(((undefined *)&D_001DE504));
   func_00102E80(uVar1);
-  uVar1 = func_00103210(((undefined *)&D_001DE4F0));
+  uVar1 = sound_find_by_path(((undefined *)&D_001DE4F0));
   func_00102E80(uVar1);
   return;
 }
@@ -291,7 +291,7 @@ void _func_001016A0(void)
   _func_00104AB0();
 }
 
-void _func_00101810(void) { extern int D_00324D48,D_00324D4C,D_00324D50,D_00324D54,D_00324D58,D_00324D84; extern char D_001DE5B0,D_001DE5A4,D_001DE590,D_001DE57C,D_001DE568,D_001DE554,D_001DE544,D_001DE534; int find_object_by_name(const char*); int _func_00100A20(int); int _func_00100A40(int); int _func_00103210(const char*); int _func_001031A0(int,int); int sound_play(int,int); _func_00100A20(find_object_by_name(&D_001DE5B0)); _func_00100A40(find_object_by_name(&D_001DE5A4)); D_00324D48=_func_00103210(&D_001DE590); D_00324D4C=_func_00103210(&D_001DE57C); D_00324D50=_func_00103210(&D_001DE568); D_00324D54=_func_00103210(&D_001DE554); D_00324D58=_func_00103210(&D_001DE544); D_00324D84=_func_00103210(&D_001DE534); if(D_00324D84){_func_001031A0(D_00324D84,0);sound_play(D_00324D84,1);} }
+void _func_00101810(void) { extern int D_00324D48,D_00324D4C,D_00324D50,D_00324D54,D_00324D58,D_00324D84; extern char D_001DE5B0,D_001DE5A4,D_001DE590,D_001DE57C,D_001DE568,D_001DE554,D_001DE544,D_001DE534; int find_object_by_name(const char*); int _func_00100A20(int); int _func_00100A40(int); int sound_find_by_path(const char*); int _func_001031A0(int,int); int sound_play(int,int); _func_00100A20(find_object_by_name(&D_001DE5B0)); _func_00100A40(find_object_by_name(&D_001DE5A4)); D_00324D48=sound_find_by_path(&D_001DE590); D_00324D4C=sound_find_by_path(&D_001DE57C); D_00324D50=sound_find_by_path(&D_001DE568); D_00324D54=sound_find_by_path(&D_001DE554); D_00324D58=sound_find_by_path(&D_001DE544); D_00324D84=sound_find_by_path(&D_001DE534); if(D_00324D84){_func_001031A0(D_00324D84,0);sound_play(D_00324D84,1);} }
 
 struct ByteFlag { bool on; };
 void _func_001018B0(void) { extern int D_00307D04,D_003080AC,D_00313910,D_00307DF8,D_002EED18,D_00313B60,D_00324D6C; extern float D_0031391C,D_001D2BF8; extern ByteFlag D_002F7318; unsigned char _func_00100D80(void); int _func_00116800(int); int _func_00100BC0(int),_func_00100BE0(int),_func_00100C10(int); int _func_00100770(int),_func_00100750(int),_func_00100790(int); void _func_001007D0(unsigned char); void _func_001009C0(ByteFlag); int _func_001009B0(int); void _func_00100E80(void),_func_00101430(void); int _func_00068740(void),_func_00116820(void); if(_func_00100D80()){_func_00116800(D_00307D04); if(D_003080AC==5 && D_00313910==4 && D_0031391C>D_001D2BF8){_func_00100BC0(0);_func_00100BE0(0);_func_00100C10(0);} _func_00100770(D_00307DF8);_func_00100750(D_002EED18);_func_00100790(D_00313B60);_func_001007D0(D_003080AC!=0);_func_001009C0(D_002F7318);_func_001009B0(D_00324D6C);_func_00100E80();_func_00101430();_func_00068740();_func_00116820();} }

@@ -109,7 +109,7 @@ void func_000AC230(void)
     int find_area_by_name(char *);
     void remove_area_link_by_name(char *, char *);
     void add_manual_area_link(int, int);
-    int func_00103210(char *);
+    int sound_find_by_path(char *);
     void func_000CA850(void);
     void func_0006FD50(char *);
     void func_00066200(void);
@@ -215,8 +215,8 @@ void func_000AC230(void)
     add_manual_area_link(find_area_by_name(D_001D8398), find_area_by_name(D_001D83D0));
     add_manual_area_link(find_area_by_name(D_001D8398), find_area_by_name(D_001D838C));
     add_manual_area_link(find_area_by_name(D_001D83A8), find_area_by_name(D_001D837C));
-    D_00313904 = func_00103210(D_001D836C);
-    D_00313908 = func_00103210(D_001D8358);
+    D_00313904 = sound_find_by_path(D_001D836C);
+    D_00313908 = sound_find_by_path(D_001D8358);
     D_00313800 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D8348, 0);
     D_003138B4 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D8338, 0);
     D_00313818 = 0;

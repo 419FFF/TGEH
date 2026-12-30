@@ -29,7 +29,7 @@ void _func_000A2850(int);
 void _func_000A40A0(int,int);
 extern int _D_001D37D4;
 void _func_000F3250(void);
-int _func_00103210(int,int);
+int sound_find_by_path(int,int);
 void sound_play(int);
 void _func_0009A0D0(int);
 void _func_00027C80(void*);
@@ -123,7 +123,7 @@ void _func_00027E00(void* arg)
                     case 19: _func_0009F840(1); _func_000F33B0(0x11); ((void(*)(int))_func_000F3250)(0x11); break;
                     case 20: _func_0009F840(8); _func_000F33B0(0x12); ((void(*)(int))_func_000F3250)(0x12); break;
                     }
-                    ((void(*)(int, int))sound_play)(((int(*)(void*))_func_00103210)(&_D_001D37D4), 0);
+                    ((void(*)(int, int))sound_play)(((int(*)(void*))sound_find_by_path)(&_D_001D37D4), 0);
                     _func_0009A0D0(2);
                     _func_00027C80(p);
                     _func_000F4400(p);

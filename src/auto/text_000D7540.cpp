@@ -382,7 +382,7 @@ extern int g_player, D_002EECA0, D_00308158, D_003251A4;
    object in its lists (freeing the ones that reach zero), and frees the level block. */
 void _func_000D8090(void)
 {
-    int func_00103210(...);
+    int sound_find_by_path(...);
     int func_001031A0(...);
     int func_001033A0(...);
     int sound_find(...);
@@ -403,8 +403,8 @@ void _func_000D8090(void)
     char *level = (char *)D_0031E508;
     int *entry, *item;
     int n, rows;
-    func_001031A0(func_00103210(&D_001DB228), 0x3f19999a);
-    func_001031A0(func_00103210(&D_001DB20C), 0x3ecccccd);
+    func_001031A0(sound_find_by_path(&D_001DB228), 0x3f19999a);
+    func_001031A0(sound_find_by_path(&D_001DB20C), 0x3ecccccd);
     func_001033A0(0);
     func_00102E80(sound_find(*(int *)(level + 0xefec), &D_001DB1E8));
     func_00136450();

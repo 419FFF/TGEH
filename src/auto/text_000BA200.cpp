@@ -115,7 +115,7 @@ void kart_physics_update(int index)
 {
     extern RaceBA3A0 D_00314338, D_00314330;
     extern float frame_time;
-    int func_00103210(const char*);
+    int sound_find_by_path(const char*);
     void func_00103990(int, int);
     void effect_start(const char*, void*, void*, int, int);
     void func_0012F0F0(MtxBA3A0*);
@@ -134,7 +134,7 @@ void kart_physics_update(int index)
     if (D_00314330.karts[index].boost && D_00314330.boosts) {
         D_00314330.boosts--;
         D_00314330.boostTimer = 2.5f;
-        func_00103990(func_00103210("Hippodrome.SFX_Boost"), 0);
+        func_00103990(sound_find_by_path("Hippodrome.SFX_Boost"), 0);
         effect_start("AxleSparks", D_00314330.karts[index].model, &D_00314330.karts[index].leftAxle, 1, 1);
         effect_start("AxleSparks", D_00314330.karts[index].model, &D_00314330.karts[index].rightAxle, 1, 1);
     }

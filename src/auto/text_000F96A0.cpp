@@ -345,7 +345,7 @@ void func_000FA2E0(int param_1, undefined4 param_2, undefined4 *param_3)
 {
     extern undefined4 D_00308158;
   int sound_find(...);
-  int func_00103210(...);
+  int sound_find_by_path(...);
   char cVar1;
   undefined4 uVar2;
   undefined1 local_80 [128];
@@ -356,7 +356,7 @@ void func_000FA2E0(int param_1, undefined4 param_2, undefined4 *param_3)
     *param_3 = uVar2;
     return;
   }
-  uVar2 = func_00103210(local_80);
+  uVar2 = sound_find_by_path(local_80);
   *param_3 = uVar2;
   return;
 }

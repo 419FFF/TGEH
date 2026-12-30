@@ -58,7 +58,7 @@
     void func_0002E300(void);
     void func_0006D7A0(JumpObject *, JumpMatrix *, JumpQuery *);
     void func_0013E469(char *, char *, int);
-    int func_00103210(char *);
+    int sound_find_by_path(char *);
     void func_00103990(int, int);
     void func_001031A0(int, float);
     bool func_0002D0F0(float *, float *, float *, float);
@@ -306,7 +306,7 @@
         char path[256];
         self->fromWater = 0;
         func_0013E469(path, D_001D3F94, *(int *)(D_00307DF8 + 0xc));
-        int effect = func_00103210(path);
+        int effect = sound_find_by_path(path);
         if (effect) {
             func_00103990(effect, 0);
             float scale = self->unk1EC / object->size.y;
@@ -452,7 +452,7 @@
     }
     if ((query.flags & 0x200) && query.water - self->mtx.m[13] > 0.0f) {
         if (!self->inWater) {
-            int sound = func_00103210(D_001D3F60);
+            int sound = sound_find_by_path(D_001D3F60);
             func_00103960(sound, object, 0);
         }
         self->inWater = 1;

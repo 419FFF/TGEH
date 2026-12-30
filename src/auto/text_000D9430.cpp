@@ -50,7 +50,7 @@ extern "C" void func_0002D7B0(...);
 extern "C" void func_000A2E30(...);
 extern "C" int sound_find(...);
 extern "C" void sound_play(...);
-extern "C" int func_00103210(...);
+extern "C" int sound_find_by_path(...);
 extern "C" void func_001031A0(...);
 extern "C" void func_001033A0(...);
 extern "C" void func_000B5520(...);
@@ -157,8 +157,8 @@ void func_000D9430(void)
   D_0031151E |= 0x40;
   func_000A2E30(1);
   func_00103990(func_001031C0(*(int *)(g + 0xefec), &D_001DB1E8), 1);
-  func_001031A0(func_00103210(&D_001DB228), 0);
-  func_001031A0(func_00103210(&D_001DB20C), 0);
+  func_001031A0(sound_find_by_path(&D_001DB228), 0);
+  func_001031A0(sound_find_by_path(&D_001DB20C), 0);
   func_001033A0(func_000D7500);
   func_000B5520(1);
 }

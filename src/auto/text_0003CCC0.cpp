@@ -286,7 +286,7 @@ void _func_0003D4F0(char *owner, char *state)
   extern char D_001D3FF0, D_001D47F0, D_001D47D8, D_001D47C0, D_001D47A8;
   extern float float_1_0, g_game_time, D_001D2808;
   extern int D_002EE848, D_002EE84C, D_002EE850;
-  int sound_find(...), func_00103210(...);
+  int sound_find(...), sound_find_by_path(...);
   void func_00103160(...), func_001031A0(...), sound_play(...);
   int *p = (int*)object_get_property(owner,&D_001D3FF0,0);
   anim_play(owner+0x64,2,p[0],p[1],p[2],0x3e4ccccd);
@@ -305,9 +305,9 @@ void _func_0003D4F0(char *owner, char *state)
   state[0x1ae]=0;
   *(int*)(state+0x320)=sound_find(g_player,&D_001D47F0);
   *(float*)(state+0x334)=g_game_time+3.0f;
-  *(int*)(state+0x324)=func_00103210(&D_001D47D8);
-  *(int*)(state+0x328)=func_00103210(&D_001D47C0);
-  *(int*)(state+0x32c)=func_00103210(&D_001D47A8);
+  *(int*)(state+0x324)=sound_find_by_path(&D_001D47D8);
+  *(int*)(state+0x328)=sound_find_by_path(&D_001D47C0);
+  *(int*)(state+0x32c)=sound_find_by_path(&D_001D47A8);
   func_00103160(*(int*)(state+0x324),0x3f800000);
   func_00103160(*(int*)(state+0x328),0x3f866666);
   func_00103160(*(int*)(state+0x32c),0x3f733333);
@@ -332,7 +332,7 @@ void _func_0003D6C0(int owner, char *proj)
   extern char func_0002E300;
   int node_commit_matrix(...);
   int func_00102E80(...);
-  int func_00103210(...);
+  int sound_find_by_path(...);
   int func_0009C7A0(...);
   void func_000A22B0(...);
   void func_00103990(...);
@@ -375,7 +375,7 @@ void _func_0003D6C0(int owner, char *proj)
       func_00102E80(*(int *)(proj + 0x324));
       func_00102E80(*(int *)(proj + 0x328));
       func_00102E80(*(int *)(proj + 0x32c));
-      snd = func_00103210(&D_001D47FC);
+      snd = sound_find_by_path(&D_001D47FC);
       func_00103990(snd, 0);
       *(float *)(proj + 0x334) = float_1_0 + g_game_time;
     }

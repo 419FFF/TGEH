@@ -85,7 +85,7 @@ extern void func_000F9C00(int, char *);
 extern void node_set_enabled(int, int);
 extern void func_00102E80(int);
 extern char func_000B8850();
-extern int func_00103210(...);
+extern int sound_find_by_path(...);
 extern int sound_play(...);
 extern void func_001031A0(int, int);
 extern void func_00044C90(int, float *);
@@ -400,12 +400,12 @@ void func_000B9690(void)
   room->unk27b4 = g_game_time;
   room->paused = 0;
 
-  D_00314050 = func_00103210(D_001D90B0);
-  D_00313F24 = func_00103210(D_001D90A4);
-  D_0031429C = func_00103210(D_001D9098);
-  D_00313F20 = func_00103210(D_001D9098);
-  D_003142E0 = func_00103210(D_001D908C);
-  D_00314174 = func_00103210(D_001D9080);
+  D_00314050 = sound_find_by_path(D_001D90B0);
+  D_00313F24 = sound_find_by_path(D_001D90A4);
+  D_0031429C = sound_find_by_path(D_001D9098);
+  D_00313F20 = sound_find_by_path(D_001D9098);
+  D_003142E0 = sound_find_by_path(D_001D908C);
+  D_00314174 = sound_find_by_path(D_001D9080);
   sound_play(D_00314174, 1);
   func_001031A0(D_00314174, 0);
 
@@ -462,7 +462,7 @@ void func_000B9EE0(int kart)
   int vec3_world_to_local(...);
   int func_001313C0(float);
   float fabs_f(float);
-  int func_00103210(...);
+  int sound_find_by_path(...);
   int func_00103990(...);
   extern char D_001D918C, D_001D9168;
   extern char D_00314414[];
@@ -495,7 +495,7 @@ void func_000B9EE0(int kart)
         if (checkpoint == 10) {
           checkpoint = 0;
           lap++;
-          if (kart == 0) func_00103990(func_00103210(&D_001D9168), 0);
+          if (kart == 0) func_00103990(sound_find_by_path(&D_001D9168), 0);
         }
       } else if (i - checkpoint == -1 || (i == 9 && checkpoint == 0)) {
         checkpoint--;

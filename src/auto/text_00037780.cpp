@@ -135,7 +135,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
     void MatrixStore(SpinMatrix *, SpinMatrix *);
     void node_set_enabled(int, int);
     void object_start_reaction_timer(void *, float, int, int);
-    int func_00103210(char *);
+    int sound_find_by_path(char *);
     void func_00103960(int, SpinObject *, int);
     char func_00011D20(SpinObject *);
     void func_000700B0(int *);
@@ -249,7 +249,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
         }
         if ((result & 0x200) && move.water - state->matrix.m[13] > 0.0f) {
             if (!state->landed) {
-                int sound = func_00103210(D_001D3F60);
+                int sound = sound_find_by_path(D_001D3F60);
                 func_00103960(sound, hero, 0);
                 result = move.result;
                 state->velocity.x = 0;
@@ -486,7 +486,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
         }
         if ((move.result & 0x200) && move.water - state->matrix.m[13] > 0.0f) {
             if (!state->landed) {
-                int sound = func_00103210(D_001D3F60);
+                int sound = sound_find_by_path(D_001D3F60);
                 func_00103960(sound, hero, 0);
                 state->velocity.x = 0;
                 state->velocity.y = 0;
@@ -672,7 +672,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
   void func_0006D7A0(HeroH *, MatrixH *, MoveH *);
   void MatrixStore(MatrixH *, MatrixH *);
   void node_set_enabled(int, int);
-  int func_00103210(char *);
+  int sound_find_by_path(char *);
   void func_00103960(int, HeroH *, int);
   char func_00011D20(HeroH *);
   int func_000A2370(void *);
@@ -767,7 +767,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
   }
   if ((move.result & 0x200) && move.wallHeight - state->matrix.m[13] > 0.0f) {
     if (!state->landed) {
-      int sound = func_00103210(D_001D3F60);
+      int sound = sound_find_by_path(D_001D3F60);
       func_00103960(sound, hero, 0);
       state->velocity.x = 0;
       state->velocity.y = 0;
@@ -1050,7 +1050,7 @@ void func_00039550(HeroH *hero, HeroStateH *state)
   float func_0012EA60(Vec3H *);
   void func_0008BFB0(int);
   char func_00011D20(HeroH *);
-  int func_00103210(char *);
+  int sound_find_by_path(char *);
   void func_00103960(int, HeroH *, int);
   extern float frame_time;
   extern int D_00313B54;
@@ -1094,7 +1094,7 @@ void func_00039550(HeroH *hero, HeroStateH *state)
   }
   if ((move.result & 0x200) && move.wallHeight - state->matrix.m[13] > 0.0f) {
     if (!state->landed) {
-      int sound = func_00103210(D_001D3F60);
+      int sound = sound_find_by_path(D_001D3F60);
       func_00103960(sound, hero, 0);
       state->velocity.x = 0;
       state->velocity.y = 0;

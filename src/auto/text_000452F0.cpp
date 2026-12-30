@@ -119,7 +119,7 @@ void _func_000455A0(int owner)
   int node_commit_matrix(...);
   float func_0012E7B0(...);
   int func_0013E469(...);
-  int func_00103210(...);
+  int sound_find_by_path(...);
   extern char D_001D4D9C, D_001D4D88, D_001D4D78, D_001D4D64;
   struct Vec3 { float x, y, z; };
   struct __declspec(align(16)) Mtx { float m[16]; };
@@ -158,13 +158,13 @@ void _func_000455A0(int owner)
   *(float *)(link + 9) = func_0012E7B0(*(int *)(*link + 4), *(int *)(*link + 4) + 0x10);
   *(char *)(link + 6) = 0;
   func_0013E469(path, &D_001D4D9C, *(int *)(owner + 0xc));
-  link[10] = func_00103210(path);
+  link[10] = sound_find_by_path(path);
   func_0013E469(path, &D_001D4D88, *(int *)(owner + 0xc));
-  link[12] = func_00103210(path);
+  link[12] = sound_find_by_path(path);
   func_0013E469(path, &D_001D4D78, *(int *)(owner + 0xc));
-  link[11] = func_00103210(path);
+  link[11] = sound_find_by_path(path);
   func_0013E469(path, &D_001D4D64, *(int *)(owner + 0xc));
-  link[13] = func_00103210(path);
+  link[13] = sound_find_by_path(path);
 }
 
 // Runs one step of a path-following mover (a moving platform). States: 0 = start, snap to the

@@ -18,7 +18,7 @@ extern char D_001DC58C, D_001DC578;
 extern int D_00323B68[];
 __forceinline void InitSlotsE87E0()
 {
-    int func_0013E469(...), func_0009CBE0(...), func_00103210(...), node_set_enabled(...);
+    int func_0013E469(...), func_0009CBE0(...), sound_find_by_path(...), node_set_enabled(...);
     SlotE87E0 *slots = (SlotE87E0 *)D_00323B68;
     char buf[256];
     int i, obj;
@@ -29,7 +29,7 @@ __forceinline void InitSlotsE87E0()
         slots[i].value = 0.0f;
         node_set_enabled(*(int *)(obj + 0x2c), 0);
         func_0013E469(buf, &D_001DC578, i + 1);
-        slots[i].tex = func_00103210(buf);
+        slots[i].tex = sound_find_by_path(buf);
     }
 }
 struct Obj_E7E40 {
@@ -63,7 +63,7 @@ void func_000E7E40(Obj_E7E40 *o)
   int sound_play(...);
   int effect_set_x_rotation_minus_90(...);
   int effect_start(...);
-  int func_00103210(...);
+  int sound_find_by_path(...);
   int *object_get_property(...);
   int anim_play(...);
   int func_0001B520(...);
@@ -118,12 +118,12 @@ void func_000E7E40(Obj_E7E40 *o)
     o->height = frame_time * o->vel + o->height;
     o->vel = frame_time * 1000.0f + o->vel;
     if (o->height > D_001D9B6C && D_003234E0 == 8) {
-      sound_play(func_00103210(&D_001DC4F4), 0);
+      sound_play(sound_find_by_path(&D_001DC4F4), 0);
       D_003234E0 = 9;
       int *anim_pos = object_get_property(D_003234E4, &D_001D5010, 0);
       anim_play(D_003234E4 + 100, 1, anim_pos[0], anim_pos[1], anim_pos[2], 0x3e4ccccd);
       D_003234E8 = 0.0f;
-      sound_play(func_00103210(&D_001DC4D8), 1);
+      sound_play(sound_find_by_path(&D_001DC4D8), 1);
       func_00102E80(sound_find(o->ent, &D_001DC518));
       sound_play(sound_find(o->ent, &D_001DC50C), 0);
     }
@@ -290,7 +290,7 @@ void func_000E8630(void)
 
 void func_000E8780(void)
 {
-  int func_00103210(...);
+  int sound_find_by_path(...);
   int func_00102E80(...);
   extern unsigned char D_0031151C;
   extern char D_001DC55C, D_001DC548;
@@ -301,7 +301,7 @@ void func_000E8780(void)
   float local[3];
   int b;
   int v;
-  func_00102E80(func_00103210(&D_001DC55C));
+  func_00102E80(sound_find_by_path(&D_001DC55C));
   b = D_0031151C;
   local[0] = 0.0f;
   local[1] = 0.0f;
@@ -326,7 +326,7 @@ void func_000E87E0(void)
     extern int D_00323B68[];
     extern char D_00323E48, D_00323E49, D_00323E41;
     int find_object_by_name(...), set_asset_path(...), actor_build_anim_set(...), func_0013E469(...), func_0009CBE0(...);
-    int node_set_matrix(...), node_copy_front_matrix(...), object_activate(...), func_00103210(...), node_set_enabled(...);
+    int node_set_matrix(...), node_copy_front_matrix(...), object_activate(...), sound_find_by_path(...), node_set_enabled(...);
     int node_unlink(...), node_link(...), object_deactivate(...), func_000687C0(...), func_000A0690(...);
     int func_0005CCC0(...), func_000E83C0(...);
     __declspec(align(16)) float m[16];
@@ -386,7 +386,7 @@ void func_000E87E0(void)
         slots->value = 0.0f;
         node_set_enabled(*(int *)(obj + 0x2c), 0);
         func_0013E469(buf2, &D_001DC578, i);
-        slots->tex = func_00103210(buf2);
+        slots->tex = sound_find_by_path(buf2);
         i++;
         slots++;
     } while (--n);

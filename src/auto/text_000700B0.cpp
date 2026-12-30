@@ -30,7 +30,7 @@ void _func_000700B0(int param_1)
   extern char D_001D5C94;
   extern float D_001D4EB0, D_001D41D4, D_001D333C, D_001D2C00;
   int func_0013E469(...);
-  int func_00103210(...);
+  int sound_find_by_path(...);
   void func_001031A0(int, float);
   void sound_play(int, int);
   float fVar1;
@@ -46,7 +46,7 @@ void _func_000700B0(int param_1)
   fVar1 = -*(float *)(param_1 + 4);
   if (D_001E3E90[idx] != 0) {
     func_0013E469(local_100, &D_001D5C94, D_001E3E90[idx]);
-    iVar2 = func_00103210(local_100);
+    iVar2 = sound_find_by_path(local_100);
     if (iVar2 != 0) {
       if (fVar1 < D_001D4EB0) {
         local_104 = 0.2f;

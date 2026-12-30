@@ -22,7 +22,7 @@ void func_000B6640(void)
   void func_000A0690(int);
   int func_00100A70(void);
   const char *func_00100A80(const char *);
-  int func_00103210(const char *);
+  int sound_find_by_path(const char *);
   void func_00103990(int, int);
   void func_000B6600(int);
   void func_000B65E0(int);
@@ -54,30 +54,30 @@ void func_000B6640(void)
       D_00313EF4 = 4;
       func_000A0690(1);
       if (func_00100A70() == 1)
-        func_00103990(func_00103210("extrasfxLS.SFX_Go"), 0);
+        func_00103990(sound_find_by_path("extrasfxLS.SFX_Go"), 0);
       else
-        func_00103990(func_00103210(func_00100A80("extrasfx.sfx_Go")), 0);
+        func_00103990(sound_find_by_path(func_00100A80("extrasfx.sfx_Go")), 0);
       D_00313EF8 = 0.0f;
       func_000B54D0(0);
     } else if (D_00313EF8 > D_00313F08) {
       if (D_00313F08 > 3.5f) {
         D_00313F08 = 5.0f;
         if (func_00100A70() == 1)
-          func_00103990(func_00103210("extrasfxLS.SFX_1"), 0);
+          func_00103990(sound_find_by_path("extrasfxLS.SFX_1"), 0);
         else
-          func_00103990(func_00103210(func_00100A80("extrasfx.sfx_1")), 0);
+          func_00103990(sound_find_by_path(func_00100A80("extrasfx.sfx_1")), 0);
       } else if (D_00313F08 > 2.5f) {
         D_00313F08 = 4.0f;
         if (func_00100A70() == 1)
-          func_00103990(func_00103210("extrasfxLS.SFX_2"), 0);
+          func_00103990(sound_find_by_path("extrasfxLS.SFX_2"), 0);
         else
-          func_00103990(func_00103210(func_00100A80("extrasfx.sfx_2")), 0);
+          func_00103990(sound_find_by_path(func_00100A80("extrasfx.sfx_2")), 0);
       } else {
         D_00313F08 = 3.0f;
         if (func_00100A70() == 1)
-          func_00103990(func_00103210("extrasfxLS.SFX_3"), 0);
+          func_00103990(sound_find_by_path("extrasfxLS.SFX_3"), 0);
         else
-          func_00103990(func_00103210(func_00100A80("extrasfx.sfx_3")), 0);
+          func_00103990(sound_find_by_path(func_00100A80("extrasfx.sfx_3")), 0);
       }
     }
     break;
@@ -123,16 +123,16 @@ void func_000B6640(void)
   case 8:
     if (D_00307D08->axes[D_00313AD0].value > 0.5f || D_00307D08->axes[10].value > 0.5f) {
       if (!D_00313F0C)
-        func_00103990(func_00103210("extrasfx.cursorsound"), 0);
+        func_00103990(sound_find_by_path("extrasfx.cursorsound"), 0);
       D_00313F0C = true;
     }
     if (D_00307D08->axes[D_00313AD0].value < -0.5f || D_00307D08->axes[11].value > 0.5f) {
       if (D_00313F0C)
-        func_00103990(func_00103210("extrasfx.cursorsound"), 0);
+        func_00103990(sound_find_by_path("extrasfx.cursorsound"), 0);
       D_00313F0C = false;
     }
     if (D_00307D08->axes[D_00313AF8].value > 0.0f) {
-      func_00103990(func_00103210("extrasfx.selectsound"), 0);
+      func_00103990(sound_find_by_path("extrasfx.selectsound"), 0);
       D_00313EF4 = 1;
       if (D_00313F0C) {
         int level = D_00313ED8;

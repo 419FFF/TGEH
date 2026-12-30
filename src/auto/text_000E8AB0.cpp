@@ -25,7 +25,7 @@ void func_000E8AB0(void)
  typedef Ent_00323500 Ent;
  typedef Mat_00323AB0 Mat;
  int func_000A1D10(int,int,int,void*,float,int); int node_set_matrix(...); int object_deactivate(...); int func_0001B3F0(...);
- float func_000A1EE0(int); int func_00103210(...); int sound_play(...); int node_copy_front_matrix(...);
+ float func_000A1EE0(int); int sound_find_by_path(...); int sound_play(...); int node_copy_front_matrix(...);
  int effect_set_x_rotation_minus_90(...); int effect_start(...); int func_00063F60(int,float,float); int sound_find(...);
  int func_001031A0(int,float); float func_00131760(void); int node_set_enabled(...); int *object_get_property(...);
  int anim_play(int,int,int,int,int,float); float func_000A2310(int); int func_00102E80(...); int func_000E7E00(int,int,float);
@@ -84,7 +84,7 @@ void func_000E8AB0(void)
   break;
  case 2:
   if (func_000A1EE0(D_003234EC) >= 22.0f) {
-   sound_play(func_00103210(&D_001DC644), 0);
+   sound_play(sound_find_by_path(&D_001DC644), 0);
    node_copy_front_matrix(object_node(D_003234E4), a);
    effect_set_x_rotation_minus_90(a);
    a[14] += a[10] * 100.0f - a[2] * 150.0f;
@@ -120,7 +120,7 @@ void func_000E8AB0(void)
   t = func_000A2310(D_003234E4 + 100);
   if (t >= D_00323B54) {
    if (D_00323B00 == float_0_0)
-    sound_play(func_00103210(&D_001DC55C), 1);
+    sound_play(sound_find_by_path(&D_001DC55C), 1);
    D_00323B00 += frame_time * 125.0f;
    if (D_00323B00 > 250.0f) {
     D_00323B00 = 250.0f;
@@ -128,7 +128,7 @@ void func_000E8AB0(void)
     D_003234E8 = 0.0f;
     D_00323E40 = 0;
     D_00323E34 = 0;
-    func_00102E80(func_00103210(&D_001DC55C));
+    func_00102E80(sound_find_by_path(&D_001DC55C));
    }
   }
   D_00323E41 = 0;
@@ -241,7 +241,7 @@ void func_000E8AB0(void)
    node_commit_matrix(object_node(D_00323AA0.obj));
   }
   if (D_00323B00 < 0.0f) {
-   func_00102E80(func_00103210(&D_001DC4D8));
+   func_00102E80(sound_find_by_path(&D_001DC4D8));
    D_00323B00 = 0.0f;
    D_003234E8 = 0.0f;
    for (i = 0; i < 15; i++) {
@@ -293,7 +293,7 @@ void func_000E8AB0(void)
  case 13:
   if (!D_00323E49) {
    func_00102E80(sound_find(D_00323AA0.obj, &D_001DC518));
-   func_00102E80(func_00103210(&D_001DC4D8));
+   func_00102E80(sound_find_by_path(&D_001DC4D8));
    for (i = 0; i < 15; i++)
     func_00102E80(sound_find(D_00323500[i].obj, &D_001DC518));
    func_00102E80(sound_find(D_003234E4, &D_001DC61C));

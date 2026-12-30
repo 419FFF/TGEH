@@ -63,7 +63,7 @@ void _func_00064F40(void)
   int func_0010FF70(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
-  int func_00103210(...);
+  int sound_find_by_path(...);
   int sound_play(...);
   float pos[4];
   float blend;
@@ -152,7 +152,7 @@ void _func_00064F40(void)
   case 0:
     keyframe_state = 1;
     keyframe_time = 0.0f;
-    seg = func_00103210(D_001D5598);
+    seg = sound_find_by_path(D_001D5598);
     sound_play(seg, 0);
     break;
   case 1:

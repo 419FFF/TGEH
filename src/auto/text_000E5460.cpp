@@ -17,7 +17,7 @@ void func_000E5460(int param_1)
   unsigned int func_00131310(void);
   void func_00103160(int, float);
   void func_001031A0(int, float);
-  int func_00103210(char *);
+  int sound_find_by_path(char *);
   struct Slot { int kind; char pad4[0x70]; };
   int i;
 
@@ -51,7 +51,7 @@ void func_000E5460(int param_1)
     if (rise > 1.0f) rise = 1.0f;
     volume = rise * fade;
   }
-  func_001031A0(func_00103210(D_001DC130), volume);
+  func_001031A0(sound_find_by_path(D_001DC130), volume);
 }
 
 // Moves the swinging rig: advances its swing angle by its speed, then places its two hanging

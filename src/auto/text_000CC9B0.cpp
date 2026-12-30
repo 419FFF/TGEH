@@ -17,7 +17,7 @@ void _func_000CC9B0(void)
   extern void object_deactivate(int);
   extern void func_001033A0(float);
   extern void func_00100C30(float);
-  extern int func_00103210(void *);
+  extern int sound_find_by_path(void *);
   extern void func_00103990(int, int);
   D_0031AC58 = 0.0f;
   float *p = func_0009C7A0(D_00308158, &D_001DAA94, 0);
@@ -45,7 +45,7 @@ void _func_000CC9B0(void)
   node_set_enabled(*(int *)(D_00307DF8 + 0x2c), true);
   func_001033A0(0.0f);
   func_00100C30(1.0f);
-  func_00103990(func_00103210(&D_001DAA80), 1);
+  func_00103990(sound_find_by_path(&D_001DAA80), 1);
 }
 
 char _func_000CCB10(int param) { extern int D_001DAAA0; extern int func_0013F2E9(int, int*); int p; if (param != 0 && (p=*(int*)(param+0x7c)) != 0 && func_0013F2E9(*(int*)(p+0xc),&D_001DAAA0) == 0) return 0; return 1; }

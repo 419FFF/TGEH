@@ -32,7 +32,7 @@ void _func_000BF860(int *mode)
   int node_copy_front_matrix(...);
   float func_0012EA60(...);
   float func_00131760(void);
-  int func_00103210(char *);
+  int sound_find_by_path(char *);
   void func_00103990(int, int);
   void func_000BE0C0(void);
   int find_object_by_name(...);
@@ -69,13 +69,13 @@ void _func_000BF860(int *mode)
       D_00314E64 = 1;
     }
     if (D_00314E68 > 0.6f && D_00314E65 == 0) {
-      func_00103990(func_00103210(&D_001D98E4), 0);
+      func_00103990(sound_find_by_path(&D_001D98E4), 0);
       D_00314E65 = 1;
       D_00314E6C = 1;
     }
     if (D_00314E68 > 1.2f) {
       if (D_00314E65 != 0) {
-        func_00103990(func_00103210(&D_001D98C8), 0);
+        func_00103990(sound_find_by_path(&D_001D98C8), 0);
         node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), cam.mtx);
         if ((float)fabs(cam.mtx[12] - D_00314E30) < 50.0f && (float)fabs(cam.mtx[14] - D_00314E38) < 50.0f) {
           char *p = D_00307DF8 + 0x150;

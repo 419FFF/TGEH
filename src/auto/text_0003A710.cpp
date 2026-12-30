@@ -41,7 +41,7 @@ void Air_Update(SweepObject *owner, AirState *air)
   extern char D_001D3F60;
   void func_0006D7A0(SweepObject *, SweepMatrix *, SweepQuery *);
   char func_00011D20(SweepObject *);
-  int func_00103210(void *);
+  int sound_find_by_path(void *);
   void func_00103960(int, SweepObject *, int);
   float fabs_f(float);
   void func_0012F7A0(float *, SweepMatrix *);
@@ -75,7 +75,7 @@ void Air_Update(SweepObject *owner, AirState *air)
   }
   if ((query.result & 0x200) && query.unk94 - air->mtx.pos.y > 0.0f) {
     if (air->splashed == 0) {
-      int splash = func_00103210(&D_001D3F60);
+      int splash = sound_find_by_path(&D_001D3F60);
       func_00103960(splash, owner, 0);
       air->speed.x = 0.0f;
       air->speed.y = 0.0f;

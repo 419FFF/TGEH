@@ -112,7 +112,7 @@ int sound_find(int key, int value)
 extern "C" char *strcpy(char *, const char *);
 extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strcpy, strlen)
-int func_00103210(char *path)
+int sound_find_by_path(char *path)
 {
     char local[128];
     int i;

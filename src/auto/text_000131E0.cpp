@@ -109,7 +109,7 @@ void func_00013350(int arg)
   int func_0013E469(char *, char *, ...);
   unsigned int new_var3;
   int *new_var;
-  int func_00103210(char *);
+  int sound_find_by_path(char *);
   char buf[0x80];
   float f;
   long double p;
@@ -137,9 +137,9 @@ void func_00013350(int arg)
   *((int *) (s + 0x44)) = 0;
   node_copy_front_matrix(*((int *) (s + 0x40)), s);
   func_0013E469(buf, &D_001D28D0, *((int *) new_var3));
-  *((int *) (s + 0x4c)) = func_00103210(buf);
+  *((int *) (s + 0x4c)) = sound_find_by_path(buf);
   func_0013E469(buf, &D_001D28C4, *new_var);
-  *((int *) (s + 0x50)) = func_00103210(buf);
+  *((int *) (s + 0x50)) = sound_find_by_path(buf);
   *((char *) (s + 0x54)) = 0;
 }
 

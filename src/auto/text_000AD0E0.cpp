@@ -19,7 +19,7 @@ char _func_000AD0E0(void)
   extern unsigned int D_00313914;
   extern float D_0031391C, frame_time;
   extern char D_001D52B0, D_001D5280, D_001D5298;
-  int func_00103210(...);
+  int sound_find_by_path(...);
   int sound_play(...);
   int func_0009A160(...);
   int func_000B57F0(...);
@@ -49,28 +49,28 @@ char _func_000AD0E0(void)
     break;
   case 1:
     if (left && D_00313914 > 0) {
-      sound_play(func_00103210(&D_001D52B0), 0);
+      sound_play(sound_find_by_path(&D_001D52B0), 0);
       D_00313914 = D_00313914 - 1;
     }
     if (right && D_00313914 < 1) {
-      sound_play(func_00103210(&D_001D52B0), 0);
+      sound_play(sound_find_by_path(&D_001D52B0), 0);
       D_00313914 = D_00313914 + 1;
     }
     items = *(int *)(D_00307D08 + 0x10);
     if (*(short *)(items + 0x10 + D_00313ABC * 0x18) == 0 &&
         *(short *)(items + 0x10 + D_00313A94 * 0x18) == 0) {
       if (*(short *)(items + 0x10 + D_00313B58 * 0x18) != 0) {
-        sound_play(func_00103210(&D_001D5298), 0);
+        sound_play(sound_find_by_path(&D_001D5298), 0);
         func_0009A160();
         return 0;
       }
     } else {
       if (D_00313914) {
-        sound_play(func_00103210(&D_001D5298), 0);
+        sound_play(sound_find_by_path(&D_001D5298), 0);
         func_0009A160();
         return 0;
       }
-      sound_play(func_00103210(&D_001D5280), 0);
+      sound_play(sound_find_by_path(&D_001D5280), 0);
       D_00313910 = 2;
       return 0;
     }

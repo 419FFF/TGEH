@@ -36,14 +36,14 @@ void func_000DCAE0(void)
   extern unsigned char D_0031EA90;
   extern char D_001DB5F4;
   void func_000ECB60(void);
-  int func_00103210(char *);
+  int sound_find_by_path(char *);
   void sound_play(int, int);
   void node_set_enabled(int, unsigned char);
   if(D_0031EA8C){
     D_0031EA90=0;
     D_0031EA94=g_game_time;
     func_000ECB60();
-    sound_play(func_00103210(&D_001DB5F4), 0);
+    sound_play(sound_find_by_path(&D_001DB5F4), 0);
   }
   node_set_enabled(D_0031E9D0,D_0031EA90);
 }

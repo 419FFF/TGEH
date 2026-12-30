@@ -11,7 +11,7 @@ void _func_000195A0(int param_1)
     void func_0010FF70(int, float *);
     void node_set_matrix(int, float *, int);
     int func_0013E469(char *, const char *, ...);
-    int func_00103210(char *);
+    int sound_find_by_path(char *);
     void func_00103990(int, int);
     unsigned int func_00131310();
     float Cos(float);
@@ -65,7 +65,7 @@ void _func_000195A0(int param_1)
         for (int i = 0; i != 3; i++) {
             char name[256];
             func_0013E469(name, "%s.twist%i", s->name, i + 1);
-            s->sounds[i] = func_00103210(name);
+            s->sounds[i] = sound_find_by_path(name);
         }
     }
 

@@ -92,7 +92,7 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
     void func_0012ED20(FallVec *, FallVec *, float);
     void func_0002E300(void);
     void func_0006D7A0(FallObject *, float *, FallQuery *);
-    int func_00103210(char *);
+    int sound_find_by_path(char *);
     void func_00103960(int, FallObject *, int);
     bool func_000B5650(int);
     bool func_00011D20(FallObject *);
@@ -148,7 +148,7 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
     CUT(2);
     if ((FLAGS & 0x200) && query.water - self->mtx[13] > 0.0f) {
         if (self->inWater == 0) {
-            int sound = func_00103210(D_001D3F60);
+            int sound = sound_find_by_path(D_001D3F60);
             func_00103960(sound, object, 0);
             if (BIT(1)) { self->vel.x = 0; self->vel.y = 0; self->vel.z = 0; }
             else if (BIT(2)) { int *v = (int *)&self->vel; v[0] = 0; v[1] = 0; v[2] = 0; }
@@ -331,7 +331,7 @@ void fall_update_airborne(FallObject *volatile object, FallState *self)
     void func_0012ED20(FallVec *, FallVec *, float);
     void func_0002E300(void);
     void func_0006D7A0(FallObject *, float *, FallQuery *);
-    int func_00103210(char *);
+    int sound_find_by_path(char *);
     void func_00103960(int, FallObject *, int);
     bool func_000B5650(int);
     bool func_00011D20(FallObject *);
@@ -368,7 +368,7 @@ void fall_update_airborne(FallObject *volatile object, FallState *self)
     }
     if ((flags & 0x200) && query.water - self->mtx[13] > 0.0f) {
         if (self->inWater == 0) {
-            int sound = func_00103210(D_001D3F60);
+            int sound = sound_find_by_path(D_001D3F60);
             func_00103960(sound, object, 0);
             int *v = (int *)&self->vel;
             v[0] = 0;

@@ -132,7 +132,7 @@ void func_000E6A20(void)
   int func_0012F7A0(...);
   int func_000A29C0(...);
   int func_000A2810(...);
-  int func_00103210(...);
+  int sound_find_by_path(...);
   int sound_play(...);
   int func_001031A0(...);
   int func_000687C0(...);
@@ -198,15 +198,15 @@ void func_000E6A20(void)
   D_003227C0 = t;
   func_000A29C0(1);
   func_000A2810();
-  sound_play(func_00103210(&D_001DC130), 1);
-  func_001031A0(func_00103210(&D_001DC130), 0);
+  sound_play(sound_find_by_path(&D_001DC130), 1);
+  func_001031A0(sound_find_by_path(&D_001DC130), 0);
   func_000687C0(&D_001DC3C0);
   func_000B5520(1);
 }
 
 void func_000E6C30(void)
 {
-  int func_00103210(...);
+  int sound_find_by_path(...);
   extern undefined D_001DC130;
   int func_00102E80(...);
   int func_000687F0(...);
@@ -222,7 +222,7 @@ void func_000E6C30(void)
   undefined4 uVar3;
   int iVar4;
   
-  uVar3 = func_00103210(((undefined *)&D_001DC130));
+  uVar3 = sound_find_by_path(((undefined *)&D_001DC130));
   func_00102E80(uVar3);
   func_000687F0();
   iVar4 = func_0009CBE0(((undefined *)&D_001D7BE0));

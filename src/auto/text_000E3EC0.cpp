@@ -14,7 +14,7 @@ void func_000E3EC0(void)
   int func_00116A90(...);
   int func_00116820(...);
   extern undefined4 D_003227D0;
-  int func_00103210(...);
+  int sound_find_by_path(...);
   extern undefined D_001DC0E4;
   extern undefined D_001DC0C4;
   extern undefined D_001DC0AC;
@@ -44,11 +44,11 @@ void func_000E3EC0(void)
   iVar1 = *(int *)(iVar2 + 0x110);
   *(undefined4 *)(iVar1 + 0x40) = 0;
   D_003227D0 = iVar2;
-  uVar3 = func_00103210(((undefined *)&D_001DC0E4));
+  uVar3 = sound_find_by_path(((undefined *)&D_001DC0E4));
   *(undefined4 *)(iVar1 + 0xe1c) = uVar3;
-  uVar3 = func_00103210(((undefined *)&D_001DC0C4));
+  uVar3 = sound_find_by_path(((undefined *)&D_001DC0C4));
   *(undefined4 *)(iVar1 + 0xe20) = uVar3;
-  uVar3 = func_00103210(((undefined *)&D_001DC0AC));
+  uVar3 = sound_find_by_path(((undefined *)&D_001DC0AC));
   *(undefined4 *)(iVar1 + 0xe2c) = uVar3;
   iVar4 = func_0009CBE0(((undefined *)&D_001DBD80));
   *(int *)(iVar1 + 0xba4) = iVar4;

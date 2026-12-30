@@ -375,7 +375,7 @@ void func_0001FEC0(int param_1)
 void init_actor_state(int actor)
 {
     int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int func_0012E750(...);
-    int object_get_property(...); int func_00103210(...); int func_0013E469(...);
+    int object_get_property(...); int sound_find_by_path(...); int func_0013E469(...);
     extern int D_00307D10;
     extern char D_001D321C, D_001D3214, D_001D320C, D_001D3204;
     char name_buf[256];
@@ -405,11 +405,11 @@ void init_actor_state(int actor)
     if (f) state[199] = (int)*f; else state[199] = 0;
     *(char *)(state + 200) = 0;
     func_0013E469(name_buf, &D_001D3214, *(int *)(q + 0xc));
-    state[0xc9] = func_00103210(name_buf);
+    state[0xc9] = sound_find_by_path(name_buf);
     func_0013E469(name_buf, &D_001D320C, *(int *)(q + 0xc));
-    state[0xca] = func_00103210(name_buf);
+    state[0xca] = sound_find_by_path(name_buf);
     func_0013E469(name_buf, &D_001D3204, *(int *)(q + 0xc));
-    state[0xcb] = func_00103210(name_buf);
+    state[0xcb] = sound_find_by_path(name_buf);
 }
 
 #pragma optimize("y", on)

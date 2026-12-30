@@ -78,7 +78,7 @@ static __forceinline void hud_init(const int N = 0)
     extern float D_00311AA0;
     void func_0012F120(void *);
     float func_00131760(void);
-    int func_00103210(char *);
+    int sound_find_by_path(char *);
     void func_000688D0(void);
     int func_0011BF40(char *, int);
     int func_0011BDD0(int, int);
@@ -319,7 +319,7 @@ done:
     func_0012F120(D_00311610);
     D_00311650 = func_00131760();
     D_00311674 = 60.0f;
-    D_00311678 = func_00103210(D_001D75C4);
+    D_00311678 = sound_find_by_path(D_001D75C4);
     if (D_00313B54 >= 3 && D_00313B54 <= 8)
         D_00311660 = 0x11;
     else

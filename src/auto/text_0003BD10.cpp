@@ -28,7 +28,7 @@ void func_0003BD10(int actor, int self)
   int vec3_sub_in_place(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
-  int func_00103210(...);
+  int sound_find_by_path(...);
   int path;
   int *prop;
   union { V3BD10 v; int w[4]; } pos;
@@ -65,5 +65,5 @@ void func_0003BD10(int actor, int self)
   *(int *)(self + 0x48) = pos.w[2];
   node_set_matrix(*(int *)(actor + 0x2c), self + 0x10, 1);
   node_commit_matrix(*(int *)(actor + 0x2c));
-  *(int *)(self + 0x380) = func_00103210(&D_001D4644);
+  *(int *)(self + 0x380) = sound_find_by_path(&D_001D4644);
 }

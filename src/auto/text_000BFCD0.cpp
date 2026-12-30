@@ -76,7 +76,7 @@ void _func_000BFCD0(void)
   void node_set_matrix(int, void *, int);
   void node_commit_matrix(int);
   int func_00110300(int, char *, int);
-  int func_00103210(char *);
+  int sound_find_by_path(char *);
   void sound_play(int, int);
   void func_00102E80(int);
   void func_00090180(void *, void *, float, float, int, int);
@@ -218,7 +218,7 @@ void _func_000BFCD0(void)
     {
       if (!D_00314E48)
       {
-        sound_play(func_00103210(&D_001D99E4), 1);
+        sound_play(sound_find_by_path(&D_001D99E4), 1);
         D_00314E48 = 1;
       }
       if (D_00314E4C == 0 || D_00314E4C == 2 || D_00314E4C == 4 || D_00314E4C == 6)
@@ -241,14 +241,14 @@ void _func_000BFCD0(void)
             BLD(hit, 0x24) = 1;
             ILD(hit, 0x28) = 0;
             FLD(hit, 0x1c) = 1.0f;
-            func_00102E80(func_00103210(&D_001D99E4));
+            func_00102E80(sound_find_by_path(&D_001D99E4));
             *s = 0x11;
           }
         }
       }
       else
       {
-        func_00102E80(func_00103210(&D_001D99E4));
+        func_00102E80(sound_find_by_path(&D_001D99E4));
         *s = BLD(s, 0x480) < 2 ? 11 : 8;
       }
     }
@@ -508,7 +508,7 @@ void _func_000BFCD0(void)
   case 0x16:
     func_000A1D10(D_00314E40, 2, 0, &D_0000FFFF, 4.0f, 0.0f);
     *s = 0x17;
-    sound_play(func_00103210(&s_scratchbrideRepelLoop), 1);
+    sound_play(sound_find_by_path(&s_scratchbrideRepelLoop), 1);
     D_00314E5C = 0.0f;
     break;
 
@@ -525,7 +525,7 @@ void _func_000BFCD0(void)
     else
     {
       scratchbride_update_repel(0);
-      func_00102E80(func_00103210(&s_scratchbrideRepelLoop));
+      func_00102E80(sound_find_by_path(&s_scratchbrideRepelLoop));
       *s = 0x11;
     }
     break;

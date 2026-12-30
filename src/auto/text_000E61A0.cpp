@@ -30,7 +30,7 @@ void _func_000E61A0(void)
   int object_deactivate(int);
   int node_copy_front_matrix(int, Mat *);
   int object_activate(int);
-  int func_00103210(char *);
+  int sound_find_by_path(char *);
   int func_00103990(int, int);
   Vec4 target = {0.0f, 0.0f, 0.0f, 0.0f};
   int angle;
@@ -98,7 +98,7 @@ void _func_000E61A0(void)
   if (!D_003227C8 || (D_003234A8++ & 8))
     object_activate(D_003227E4);
   if (visible & !D_003234AC)
-    func_00103990(func_00103210(D_001DC1D0), 0);
+    func_00103990(sound_find_by_path(D_001DC1D0), 0);
   D_003234AC = visible;
 }
 #pragma optimize("", on)

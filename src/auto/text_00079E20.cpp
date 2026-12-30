@@ -228,7 +228,7 @@ void func_0007A4A0(void)
 int *_func_0007A4D0(int param_1, int param_2)
 {
     extern int D_002FA688[], D_002FA68C[], D_002FA690[], D_002FA694[], g_sceneRootNode, D_001D6598;
-    int func_00103210(...);
+    int sound_find_by_path(...);
     void func_00103480(...);
     void func_00103960(...);
     void node_copy_front_matrix(...);
@@ -241,7 +241,7 @@ int *_func_0007A4D0(int param_1, int param_2)
     void particle_system_restart(...);
     __declspec(align(16)) char local[64];
     unsigned int i;
-    int iVar = func_00103210(&D_001D6598);
+    int iVar = sound_find_by_path(&D_001D6598);
     if (iVar != 0) {
         func_00103480(iVar, 1);
         func_00103960(iVar, param_1, 0);

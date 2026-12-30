@@ -114,7 +114,7 @@ void func_00049660(int param_1, int param_2)
   int vec3_cross(...);
   float func_00131760(...);
   int vec3_scale(void *, void *, float);
-  int func_00103210(...);
+  int sound_find_by_path(...);
   int func_00103960(...);
   extern float D_001D286C, D_001D2868, frame_time, D_001D4EB0, D_001D41D4;
   extern char D_001D4EA4;
@@ -150,7 +150,7 @@ void func_00049660(int param_1, int param_2)
   func_0012EA60(param_2 + 0x18);
   *(float *)(param_2 + 0x24) = (func_00131760() * D_001D286C + D_001D2868) * frame_time;
   vec3_scale((void *)(param_2 + 0xc), c, func_00131760() * D_001D4EB0 + D_001D41D4);
-  r = func_00103210(&D_001D4EA4);
+  r = sound_find_by_path(&D_001D4EA4);
   func_00103960(r, param_1, 0);
 }
 

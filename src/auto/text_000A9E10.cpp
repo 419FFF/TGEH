@@ -19,7 +19,7 @@ void func_000A9E10(void)
   int node_get_front_matrix(...); int func_00107C40(...); int object_activate(...); int func_0005CCC0(...);
   int node_unlink(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...);
   int node_link(...); int func_0005F7D0(...); int func_000F8FA0(...); int func_0002D7B0(...);
-  int func_00103210(...); int sound_play(...); int object_deactivate(...); int func_0002DF20(...);
+  int sound_find_by_path(...); int sound_play(...); int object_deactivate(...); int func_0002DF20(...);
   int func_0012F120(...); int func_0012FD80(void *, float); int vec3_sub_in_place(...); int MatrixMultiplyInPlace(...);
   int node_set_matrix(...);
   float speed;
@@ -93,8 +93,8 @@ void func_000A9E10(void)
     if (D_00313094 == D_003130F4) speed = float_1_0 - speed;
     D_003130AC = (speed - float_half) * D_001D7F9C;
     if (g_game_time > next_time) {
-      sound_play(func_00103210(&D_001D7F8C), 0);
-      sound_play(func_00103210(&D_001D7F7C), 0);
+      sound_play(sound_find_by_path(&D_001D7F8C), 0);
+      sound_play(sound_find_by_path(&D_001D7F7C), 0);
       state = 4;
     }
     break;

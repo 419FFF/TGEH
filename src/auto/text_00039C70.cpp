@@ -66,7 +66,7 @@ extern "C" int D_00324B30;
 extern "C" char D_0031151C;
 
 extern "C" void anim_play(int, int, int, int, int, int);
-extern "C" int func_00103210(void *);
+extern "C" int sound_find_by_path(void *);
 extern int D_00307CFC;
 extern char D_001D44E0;
 extern char D_001D44D4;
@@ -184,7 +184,7 @@ void func_0003A090(int owner, int *state, int *msg)
     void func_0008F380(void *);
     void node_set_enabled(int, int);
     void func_0002D450(void *);
-    int func_00103210(void *);
+    int sound_find_by_path(void *);
     void func_00103960(int, int, int);
     char func_00011D20(int);
     int func_0013E469(char *, void *, int, void *);
@@ -253,7 +253,7 @@ void func_0003A090(int owner, int *state, int *msg)
     }
     if ((msg[0x10] & 0x200) && ((float *)msg)[0x25] - ((float *)state)[0x11] > float_0_0) {
         if (state[0x6f] == 0) {
-            handle = func_00103210(&D_001D3F60);
+            handle = sound_find_by_path(&D_001D3F60);
             func_00103960(handle, owner, 0);
             state[0x26] = 0;
             state[0x27] = 0;
@@ -274,7 +274,7 @@ void func_0003A090(int owner, int *state, int *msg)
         state[0x105] = msg[0x25];
         state[0] = 0x4c;
         func_0013E469(name, &D_001D3BCC, *(int *)(g_player + 0xc), &D_001D44F8);
-        handle = func_00103210(name);
+        handle = sound_find_by_path(name);
         if (handle) func_00102E80(handle);
     }
 }

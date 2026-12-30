@@ -49,7 +49,7 @@
     int func_0009CC90(WalkObject *, char *);
     float fabs_f(float);
     void func_000700B0(int *);
-    int func_00103210(char *);
+    int sound_find_by_path(char *);
     void func_00103960(int, WalkObject *, int);
     void func_0002D3E0(char *, int);
     bool func_000302F0(WalkObject *, WalkState *);
@@ -323,7 +323,7 @@
                     D_002EDC00 = 0;
                 } else if ((query.flags & 0x200) && query.water - self->mtx.m[13] > 0.0f) {
                     if (!self->inWater) {
-                        int sound = func_00103210(D_001D3F60);
+                        int sound = sound_find_by_path(D_001D3F60);
                         func_00103960(sound, object, 0);
                         walk_zero(&self->vel);
                     }
@@ -412,7 +412,7 @@
         }
         if ((query.flags & 0x200) && query.water > self->mtx.m[13] && !query.hit && query.water - self->mtx.m[13] > 0.0f) {
             if (!self->inWater) {
-                int sound = func_00103210(D_001D3F60);
+                int sound = sound_find_by_path(D_001D3F60);
                 func_00103960(sound, object, 0);
                 walk_zero(&self->vel);
             }

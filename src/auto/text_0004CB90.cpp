@@ -491,7 +491,7 @@ void func_0004D990(int obj)
   int heap_realloc(...);
   int func_0013E469(...);
   extern char D_001D503C, D_001D5030, D_001D28FC, D_001D2C10, D_001D5024, D_001D29C7;
-  int func_00103210(...);
+  int sound_find_by_path(...);
   int object_get_property(...);
   int node_copy_front_matrix(...);
   float angle_from_xz(float, float);
@@ -530,9 +530,9 @@ void func_0004D990(int obj)
     }
   }
   func_0013E469(name, &D_001D503C, *(int *)(obj + 0xc));
-  p[0xc8] = func_00103210(name);
+  p[0xc8] = sound_find_by_path(name);
   func_0013E469(name, &D_001D5030, *(int *)(obj + 0xc));
-  p[0xc9] = func_00103210(name);
+  p[0xc9] = sound_find_by_path(name);
   *(char *)(p + 0xca) = 0;
   *(unsigned short *)(obj + 0x10) |= 0x80;
   t[0] = 0;
