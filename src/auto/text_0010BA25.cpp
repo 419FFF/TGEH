@@ -651,7 +651,7 @@ void *__stdcall func_0010C5E5(void *arg)
 #include "xbox_heap_segment.h"
 
 #pragma optimize("Ob1", on)
-void __stdcall func_0010C705(void *p, unsigned int *node) {
+void __stdcall xbox_heap_recycle_range(void *p, unsigned int *node) {
     unsigned int **head=(unsigned int **)((char *)p+0x18);
     unsigned int *old=(unsigned int *)((char *)*head+0x4c);
     *node=*old;
@@ -680,7 +680,7 @@ void __stdcall func_0010C726(void *p,char *addr,unsigned int b) {
             addr=n->start;
             b+=n->len;
             *link=n->next;
-            func_0010C705(p,(unsigned int*)n);
+            xbox_heap_recycle_range(p,(unsigned int*)n);
             seg->count--;
             if (b > seg->largest) seg->largest=b;
         } else {
@@ -753,7 +753,7 @@ HeapEntry * __stdcall xbox_heap_commit_pages(Heap *heap, HeapSegment *seg, unsig
           seg->lastEntry = seg->firstEntry;
         }
         *link = range->next;
-        func_0010C705(seg, (unsigned int *)range);
+        xbox_heap_recycle_range(seg, (unsigned int *)range);
         seg->rangeCount--;
       } else {
         first->flags = 0x10;

@@ -20,7 +20,7 @@ struct Heap {
     HeapList FreeLists[128];
 };
 void * __stdcall func_0010C5E5(HeapSegment *);
-void __stdcall func_0010C705(HeapSegment *,void *);
+void __stdcall xbox_heap_recycle_range(HeapSegment *,void *);
 static __forceinline void InsertHeapFreeEntry(Heap *heap,HeapFreeEntry *entry,unsigned short size)
 {
  HeapList *list;
@@ -866,7 +866,7 @@ void __stdcall func_0010D3D1(Heap *heap, HeapFreeEntry *block, unsigned long fre
     if (range)
     {
       long status = NtFreeVirtualMemory(&base, &size, 0x4000);
-      func_0010C705(seg, range);
+      xbox_heap_recycle_range(seg, range);
       if (status >= 0)
       {
         func_0010C726(seg, (unsigned long) base, size);
