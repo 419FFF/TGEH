@@ -1,14 +1,17 @@
 /* 4 functions from 0x000D1220 to 0x000D2034, found by Ghidra. */
 #include "common.h"
+#include "cube_trace.h"
 
 struct Mtx_D13B0 { float m[16]; };
 struct Ent_D13B0 { float f; int pad[3]; short s; short pad2; int pad3; };
 
+// Track the cursor along the cube trace line and return it to the start on a miss.
 void cube_update_trace_puzzle(void)
 {
   int cube_update_trace_animation(...);
   extern char D_0031A954, g_cube_trace_complete, g_cube_trace_at_reset;
-  extern int g_cube_puzzle_object, g_cube_sound_bank, g_cube_trace_state, D_0031A9D0, D_0031AA70, D_0031AA74, D_0031AA78;
+  extern CubePuzzleObject *g_cube_puzzle_object;
+  extern int g_cube_sound_bank, g_cube_trace_state, D_0031A9D0, D_0031AA70, D_0031AA74, D_0031AA78;
   extern float g_cube_trace_progress;
   extern char s_cube_buzzer, g_cube_trace_goal;
   int node_copy_front_matrix(int, void *);
@@ -19,42 +22,42 @@ void cube_update_trace_puzzle(void)
   int sound_play(int, int);
   float cube_nearest_trace_progress(float, float, float);
   float vec3_point_distance(void *, void *);
-  __declspec(align(16)) float matrix[16];
-  float target[4];
+  __declspec(align(16)) float cubeMatrix[16];
+  float hitPoint[4];
 
   cube_update_trace_animation();
   D_0031A954 = 1;
   if (!g_cube_trace_complete) {
-    node_copy_front_matrix(*(int *)(g_cube_puzzle_object + 0x2c), matrix);
+    node_copy_front_matrix(g_cube_puzzle_object->node, cubeMatrix);
     switch (g_cube_trace_state) {
-    case 1:
-      if (cube_pick_trace_line(target)) {
-        g_cube_trace_progress = cube_nearest_trace_progress(target[0], target[1], target[2]);
+    case CUBE_TRACE_TRACKING:
+      if (cube_pick_trace_line(hitPoint)) {
+        g_cube_trace_progress = cube_nearest_trace_progress(hitPoint[0], hitPoint[1], hitPoint[2]);
         g_cube_trace_at_reset = 0;
-        if (vec3_point_distance(target, &g_cube_trace_goal) < 1.5f) {
-          g_cube_trace_progress = 0.99f;
+        if (vec3_point_distance(hitPoint, &g_cube_trace_goal) < CUBE_TRACE_GOAL_RADIUS) {
+          g_cube_trace_progress = CUBE_TRACE_FINAL_PROGRESS;
           g_cube_trace_complete = 1;
         }
       } else {
-        int offset[4];
+        int startPoint[4];
         g_cube_trace_at_reset = 1;
         sound_play(sound_find(g_cube_sound_bank, &s_cube_buzzer), 0);
         g_cube_trace_progress = 0.0f;
-        offset[0] = D_0031AA70;
-        offset[1] = D_0031AA74;
-        offset[2] = D_0031AA78;
-        func_0012F7A0(offset, matrix);
-        cube_project_cursor_position(offset);
+        startPoint[0] = D_0031AA70;
+        startPoint[1] = D_0031AA74;
+        startPoint[2] = D_0031AA78;
+        func_0012F7A0(startPoint, cubeMatrix);
+        cube_project_cursor_position(startPoint);
       }
       break;
-    case 0: {
-      int offset[4];
-      g_cube_trace_state = 1;
-      offset[0] = D_0031AA70;
-      offset[1] = D_0031AA74;
-      offset[2] = D_0031AA78;
-      func_0012F7A0(offset, matrix);
-      cube_project_cursor_position(offset);
+    case CUBE_TRACE_INIT: {
+      int startPoint[4];
+      g_cube_trace_state = CUBE_TRACE_TRACKING;
+      startPoint[0] = D_0031AA70;
+      startPoint[1] = D_0031AA74;
+      startPoint[2] = D_0031AA78;
+      func_0012F7A0(startPoint, cubeMatrix);
+      cube_project_cursor_position(startPoint);
       g_cube_trace_at_reset = 1;
       D_0031A9D0 = 0;
       g_cube_trace_progress = 0.0f;
