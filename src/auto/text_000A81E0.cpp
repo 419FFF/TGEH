@@ -22,7 +22,7 @@ void func_000A81E0(void)
   extern undefined D_001D7A34;
   extern undefined D_001D7A28;
   extern undefined g_areaNameMineOff01;
-  extern undefined D_001D7A10;
+  extern undefined g_areaNameMineOff02;
   extern undefined D_001D7A04;
   extern undefined D_001D7960;
   extern undefined D_001D7968;
@@ -36,7 +36,7 @@ void func_000A81E0(void)
   remove_area_link_by_name(((undefined *)&D_001D7A34), ((undefined *)&D_001D7A3C));
   remove_area_link_by_name(((undefined *)&D_001D7A34), ((undefined *)&D_001D7A28));
   remove_area_link_by_name(((undefined *)&D_001D7A34), ((undefined *)&g_areaNameMineOff01));
-  remove_area_link_by_name(((undefined *)&D_001D7A34), ((undefined *)&D_001D7A10));
+  remove_area_link_by_name(((undefined *)&D_001D7A34), ((undefined *)&g_areaNameMineOff02));
   remove_area_link_by_name(((undefined *)&D_001D7A34), ((undefined *)&D_001D7A04));
   remove_area_link_by_name(((undefined *)&D_001D7A34), ((undefined *)&D_001D7960));
   remove_area_link_by_name(((undefined *)&D_001D7A34), ((undefined *)&D_001D7990));
@@ -56,7 +56,7 @@ void hub_update_mine_links(void)
   extern undefined g_areaNameCtoWestB;
   extern undefined g_areaNameMineOff01;
   extern undefined g_areaNameCSplitA;
-  extern undefined D_001D7A10;
+  extern undefined g_areaNameMineOff02;
   remove_area_link_by_name(&g_areaNameCtoMineA,&g_areaNameCSplitToOnce);
   remove_area_link_by_name(&g_areaNameCtoMineA,&g_areaNameMine);
   add_manual_area_link(find_area_by_name(&g_areaNameCtoMineA),find_area_by_name(&g_areaNameCenter));
@@ -66,10 +66,10 @@ void hub_update_mine_links(void)
   add_manual_area_link(find_area_by_name(&g_areaNameMineOff01),find_area_by_name(&g_areaNameCtoWestA));
   add_manual_area_link(find_area_by_name(&g_areaNameMineOff01),find_area_by_name(&g_areaNameCtoWestB));
   add_manual_area_link(find_area_by_name(&g_areaNameMineOff01),find_area_by_name(&g_areaNameCSplitA));
-  add_manual_area_link(find_area_by_name(&D_001D7A10),find_area_by_name(&g_areaNameCenter));
-  add_manual_area_link(find_area_by_name(&D_001D7A10),find_area_by_name(&g_areaNameCtoWestA));
-  add_manual_area_link(find_area_by_name(&D_001D7A10),find_area_by_name(&g_areaNameCtoWestB));
-  add_manual_area_link(find_area_by_name(&D_001D7A10),find_area_by_name(&g_areaNameCSplitA));
+  add_manual_area_link(find_area_by_name(&g_areaNameMineOff02),find_area_by_name(&g_areaNameCenter));
+  add_manual_area_link(find_area_by_name(&g_areaNameMineOff02),find_area_by_name(&g_areaNameCtoWestA));
+  add_manual_area_link(find_area_by_name(&g_areaNameMineOff02),find_area_by_name(&g_areaNameCtoWestB));
+  add_manual_area_link(find_area_by_name(&g_areaNameMineOff02),find_area_by_name(&g_areaNameCSplitA));
 }
 
 // Links the hierarchy of this model's parts: each link pairs two part slots with add_manual_area_link
