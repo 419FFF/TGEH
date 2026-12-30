@@ -126,7 +126,7 @@ static __declspec(noinline) void func_0001E890(int p, int arm)
   node_set_matrix(*(int *)(arm + 0x2c), a, 0);
 }
 int _func_00115100(int, void *); void node_get_front_matrix(int, int *); void vec3_sub(float *, int, int); float vec3_length_sq(float *);
-void _func_0004F290(int); float _func_000A1EE0(int); int _ftol2(void); void _func_000A1D10(int, int, int, int, float, float); void _func_000A1F10(int, float);
+void object_release_group_slot(int); float _func_000A1EE0(int); int _ftol2(void); void _func_000A1D10(int, int, int, int, float, float); void _func_000A1F10(int, float);
 void _func_000204F0(int); void _func_0007C3F0(float, int, int, int); void _func_0001E500(int); int _func_000A1F50(int); void node_set_enabled(int, int);
 char _func_0004F1D0(int); void anim_play(int, int, int, int, int, float); int anim_is_playing(int); void _func_00056C00(int, int *);
 float angle_to_player(int); float _func_00012070(float, float); void node_commit_matrix(int); void _func_000F8FA0(int); void _func_00014DB0(int);
@@ -189,7 +189,7 @@ static __declspec(noinline) void ginger_handle_hit(int p, int *s)
     event.object = p;
     g_objectEventCallback(&event);
   }
-  _func_0004F290(p);
+  object_release_group_slot(p);
   float damage = object_get_scaled_damage(p);
   *(int *)(body + 0x10) = 0;
   if (*health > -0.5f && damage > float_epsilon_1e_6) {
@@ -260,7 +260,7 @@ void func_0001EAC0(int p)
         } else {
             r = *(float *)&s[0x1f] * 6.0f;
             if (vec3_length_sq(d) <= r * r) {
-                _func_0004F290(p);
+                object_release_group_slot(p);
                 s[0] = 1;
             }
         }
@@ -424,7 +424,7 @@ void func_0001EAC0(int p)
             }
             if (s[1] == 0) {
                 if ((*(unsigned char *)(s[0x9c] + 0x20) & 1) && (*(unsigned char *)(s[0x9d] + 0x20) & 1)) {
-                    _func_0004F290(p);
+                    object_release_group_slot(p);
                     s[0] = 4;
                 } else {
                     int a, b;
@@ -434,7 +434,7 @@ void func_0001EAC0(int p)
                     vec3_sub(d, a + 0x30, b + 0x30);
                     r = *(float *)&s[0x1f] * 6.0f;
                     if (vec3_length_sq(d) <= r * r) {
-                        _func_0004F290(p);
+                        object_release_group_slot(p);
                         s[0] = 1;
                         goto draw;
                     }

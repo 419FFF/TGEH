@@ -157,7 +157,7 @@ void func_0001F710(EnemyObject *obj)
   int func_000A2370(char *);
   void func_000A1D10(EnemyAction *, int, int, int, float, float);
   int func_000A1F50(EnemyAction *);
-  void func_0004F290(EnemyObject *);
+  void object_release_group_slot(EnemyObject *);
   int func_0004F910(EnemyObject *, EnemyState *, EnemyPath *);
   void func_0004ECC0(EnemyObject *, EnemyState *);
   float func_0004EF90(EnemyObject *);
@@ -195,7 +195,7 @@ void func_0001F710(EnemyObject *obj)
   switch (s->state) {
   case 0x65:
     if (D_00307D6C) {
-      func_0004F290(obj);
+      object_release_group_slot(obj);
       s->state = 0x63;
       break;
     }
@@ -208,7 +208,7 @@ void func_0001F710(EnemyObject *obj)
       func_00046EB0(s->path, *s->runSpeed, frame_time, s->turnRate, 0.5f, &target);
       s->state = 0x66;
     } else {
-      func_0004F290(obj);
+      object_release_group_slot(obj);
       anim = s->walkAnim;
       func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
       s->state = 0x64;
@@ -216,7 +216,7 @@ void func_0001F710(EnemyObject *obj)
     break;
   case 0x66: {
     if (D_00307D6C) {
-      func_0004F290(obj);
+      object_release_group_slot(obj);
       s->state = 0x63;
       break;
     }
@@ -232,7 +232,7 @@ void func_0001F710(EnemyObject *obj)
         break;
       }
       if (D_00307DF8->hidden || !(senses & 0x20)) {
-        func_0004F290(obj);
+        object_release_group_slot(obj);
         s->state = 0x63;
       }
     }
@@ -249,7 +249,7 @@ void func_0001F710(EnemyObject *obj)
       if (!path_update_target(s->path, &target, s->radius)) {
         func_00046EB0(s->path, *s->runSpeed, frame_time, s->turnRate, 0.5f, &target);
       } else {
-        func_0004F290(obj);
+        object_release_group_slot(obj);
         s->state = 0x63;
       }
       break;
@@ -259,7 +259,7 @@ void func_0001F710(EnemyObject *obj)
   }
   case 0x67:
     if (D_00307D6C) {
-      func_0004F290(obj);
+      object_release_group_slot(obj);
       s->state = 0x63;
       break;
     }
@@ -268,7 +268,7 @@ void func_0001F710(EnemyObject *obj)
     break;
   case 0x68: {
     if (D_00307D6C) {
-      func_0004F290(obj);
+      object_release_group_slot(obj);
       s->state = 0x63;
       break;
     }
@@ -309,7 +309,7 @@ void func_0001F710(EnemyObject *obj)
           s->state = 0x66;
           break;
         }
-        func_0004F290(obj);
+        object_release_group_slot(obj);
       }
       anim = s->walkAnim;
       func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);

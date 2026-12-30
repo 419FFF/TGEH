@@ -496,7 +496,7 @@ void enemy_ai_update(int enemy)
   int func_000A1F50(...);
   extern char D_00307D6C;
   int anim_play(...);
-  int func_0004F290(...);
+  int object_release_group_slot(...);
   float angle_to_player(...);
   float func_00012070(...);
   int anim_is_playing(...);
@@ -552,7 +552,7 @@ void enemy_ai_update(int enemy)
   }
   case 4:
     if (D_00307D6C != 0) {
-      func_0004F290(enemy);
+      object_release_group_slot(enemy);
       *ai = 2;
     } else {
       anim = (int *)ai[7];
@@ -562,7 +562,7 @@ void enemy_ai_update(int enemy)
     break;
   case 5:
     if (D_00307D6C != 0) {
-      func_0004F290(enemy);
+      object_release_group_slot(enemy);
       func_000A1D10(ai[0x97], 1, 0, 7, 0x41c00000, 0x3dcccccd);
       *ai = 1;
       break;
@@ -583,7 +583,7 @@ void enemy_ai_update(int enemy)
       if (enemy_sense_player(enemy, ai + 0x1c, ai[0x25], 0, 1, 0) & 4) {
         *ai = 4;
       } else {
-        func_0004F290(enemy);
+        object_release_group_slot(enemy);
         func_000A1D10(ai[0x97], 1, 0, 7, 0x41c00000, 0x3dcccccd);
         *ai = 1;
       }

@@ -26,7 +26,7 @@ extern int func_00131310(void);
 extern void anim_play(int, int, float, float, float, float);
 extern int anim_is_playing(int);
 extern char func_0004F1D0(int);
-extern void func_0004F290(int);
+extern void object_release_group_slot(int);
 extern char func_0004F9B0(int, int, int);
 extern void func_00045CC0(int, void *);
 extern void func_00045D00(int, void *);
@@ -105,7 +105,7 @@ void _func_00051E50(int object, int q) {
                 QI(0x98) = QI(0x14) == 0 ? 0x16 : 0x14;
                 break;
             }
-            func_0004F290(object);
+            object_release_group_slot(object);
         }
         p = (float *)(q + 0x150);
         *p = frame_time + *p;
@@ -123,7 +123,7 @@ void _func_00051E50(int object, int q) {
                 QI(0x98) = QI(0x14) == 0 ? 0x16 : 0x14;
                 break;
             }
-            func_0004F290(object);
+            object_release_group_slot(object);
         }
         break;
     case 0x14:
@@ -159,7 +159,7 @@ void _func_00051E50(int object, int q) {
             }
             if (saved || !(flags & 0x20)) {
                 func_0004ECA0(object, q);
-                func_0004F290(object);
+                object_release_group_slot(object);
                 QI(0x98) = 0x1a;
             }
         }
@@ -172,7 +172,7 @@ void _func_00051E50(int object, int q) {
             if (path_update_target(Q68, &v, QI(0x188)) == 0) {
                 func_00046EB0(Q68, **(float **)(q + 0x54), frame_time, QI(0x88), 0.5f, &v);
             } else {
-                func_0004F290(object);
+                object_release_group_slot(object);
                 QI(0x98) = 0x1a;
             }
             break;
@@ -233,7 +233,7 @@ void _func_00051E50(int object, int q) {
                     break;
                 }
             }
-            func_0004F290(object);
+            object_release_group_slot(object);
         }
         switch (func_0004F910(object, q, Q68)) {
         case 2:
@@ -322,7 +322,7 @@ void _func_00051E50(int object, int q) {
                 QI(0x98) = 0x17;
                 break;
             }
-            func_0004F290(object);
+            object_release_group_slot(object);
         }
         QI(0x98) = 0x1a;
         break;

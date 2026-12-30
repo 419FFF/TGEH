@@ -68,7 +68,7 @@ int enemy_sense_player(int, void *, int, int, int, int);
 float func_00047C90(int, int, Vec3_4BAA0 *);
 void func_000A1D10(int, int, int, int, float, float);
 char func_0004F1D0(int);
-void func_0004F290(int);
+void object_release_group_slot(int);
 int func_000A1F50(int);
 float vec3_length_sq(Vec3_4BAA0 *);
 void vec3_scale_in_place(Vec3_4BAA0 *, float);
@@ -234,7 +234,7 @@ void _func_0004BAA0(int o)
                     STATE = 0xb;
                     break;
                 }
-                func_0004F290(o);
+                object_release_group_slot(o);
             }
             if (SC(0xa1))
                 vec3_scale_in_place(&toPlayer, -1.0f);
@@ -315,7 +315,7 @@ void _func_0004BAA0(int o)
         goto update;
     case 0x12:
         if (D_00307D6C) {
-            func_0004F290(o);
+            object_release_group_slot(o);
             STATE = 0x10;
             break;
         }
@@ -328,7 +328,7 @@ void _func_0004BAA0(int o)
         float target;
         float turn;
         if (D_00307D6C) {
-            func_0004F290(o);
+            object_release_group_slot(o);
             func_000A1D10(SI(0x38), 1, 0, 6, 24.0f, 0.1f);
             STATE = 0xf;
             break;
@@ -346,7 +346,7 @@ void _func_0004BAA0(int o)
                 STATE = 0x12;
                 break;
             }
-            func_0004F290(o);
+            object_release_group_slot(o);
             func_000A1D10(SI(0x38), 1, 0, 6, 24.0f, 0.1f);
             STATE = 0xf;
             break;
@@ -393,7 +393,7 @@ void _func_0004BAA0(int o)
                     STATE = 0xb;
                     break;
                 }
-                func_0004F290(o);
+                object_release_group_slot(o);
             }
         } else {
             STATE = 5;
@@ -405,7 +405,7 @@ void _func_0004BAA0(int o)
         break;
     case 0xb:
         if (D_00307D6C) {
-            func_0004F290(o);
+            object_release_group_slot(o);
             STATE = 5;
             break;
         }
@@ -422,7 +422,7 @@ void _func_0004BAA0(int o)
         func_0004B990(s, SF(0x98));
         if (func_000A1F50(SI(0x40)) == 0) {
             __declspec(align(16)) float mtx[16];
-            func_0004F290(o);
+            object_release_group_slot(o);
             func_000A1D10(SI(0x44), 1, 0, LAST_FRAME, 24.0f, 0.0f);
             STATE = 0xd;
             if (SI(0x9c) == -1)
@@ -557,7 +557,7 @@ update:
             event.object = o;
             g_objectEventCallback(&event);
         }
-        func_0004F290(o);
+        object_release_group_slot(o);
         damage = object_get_scaled_damage(o);
         taken->damage = 0.0f;
         p = SP(0x2c);

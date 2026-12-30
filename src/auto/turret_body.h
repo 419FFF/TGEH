@@ -78,7 +78,7 @@
         }
         if (!anim_is_playing(a + 0x64)) {
             b->state = 3;
-            func_0004F290(a);
+            object_release_group_slot(a);
         }
         break;
     case 8: {
@@ -166,7 +166,7 @@
         func_000124E0(a, matC, *b->aimBone, 15.0f);
         if (!anim_is_playing(a + 0x64)) {
             b->state = 3;
-            func_0004F290(a);
+            object_release_group_slot(a);
         }
         break;
     case 0x81:
@@ -217,7 +217,7 @@
         float *t;
         U8(a, 0x174) = 0;
         I32(a, 0x160) = 0;
-        func_0004F290(a);
+        object_release_group_slot(a);
         if (g_objectEventCallback) {
             CamEvent ev;
             *(int *)&ev.pos[0] = I32(a, 0x150);

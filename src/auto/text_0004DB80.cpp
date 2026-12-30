@@ -58,7 +58,7 @@ extern "C" float angle_from_xz(float, float);
 extern "C" void state_enter(char *, int *);
 extern "C" void _func_00056C00(char *, int *);
 extern "C" void _func_00106410(char *, float *, int *);
-extern "C" void _func_0004F290(char *);
+extern "C" void object_release_group_slot(char *);
 extern "C" void _func_000A1D10(int, int, int, int, int, int);
 extern "C" int _func_000A1F50(int);
 extern "C" void _func_0007C3F0(int, int, char *, int);

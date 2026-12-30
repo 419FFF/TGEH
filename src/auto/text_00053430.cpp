@@ -19,7 +19,7 @@ void func_00045CC0(int, void *);
 void func_00045D00(int, void *);
 void func_00045C20(int, int, int);
 int path_update_target(int, void *, int);
-void func_0004F290(int);
+void object_release_group_slot(int);
 char func_0004F9B0(int, char *, int);
 void func_0004F6A0(int, char *, void *);
 int anim_is_playing(int);
@@ -133,7 +133,7 @@ void _func_00053430(int a, char *s)
                 SI(0x98) = 0x30;
                 break;
             }
-            func_0004F290(a);
+            object_release_group_slot(a);
         }
         ENEMY->timer = frame_time + ENEMY->timer;
         if (ENEMY->timer > ENEMY->limit && func_0004F9B0(a, s, flags))
@@ -166,7 +166,7 @@ void _func_00053430(int a, char *s)
                 SI(0x98) = 0x30;
                 break;
             }
-            func_0004F290(a);
+            object_release_group_slot(a);
         }
         break;
     case 0x30:
@@ -177,7 +177,7 @@ void _func_00053430(int a, char *s)
         break;
     case 0x31:
         if (D_00307D6C) {
-            func_0004F290(a);
+            object_release_group_slot(a);
             goto to33;
         }
         func_00045D00(S68, s + 0x138);
@@ -190,7 +190,7 @@ void _func_00053430(int a, char *s)
             SI(0x98) = 0x32;
             break;
         }
-        func_0004F290(a);
+        object_release_group_slot(a);
         p = SP(0x48);
         anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
         SI(0x98) = 0x2d;
@@ -216,7 +216,7 @@ void _func_00053430(int a, char *s)
     case 0x32: {
         int flags2;
         if (D_00307D6C) {
-            func_0004F290(a);
+            object_release_group_slot(a);
             goto to33;
         }
         flags2 = enemy_sense_player(a, s + 0x6c, SI(0x90), SI(0x84), 1, 0);
@@ -239,7 +239,7 @@ void _func_00053430(int a, char *s)
                 break;
             }
             if (busy || !(flags2 & 0x20)) {
-                func_0004F290(a);
+                object_release_group_slot(a);
                 SI(0x98) = 0x33;
             }
         }
@@ -256,7 +256,7 @@ void _func_00053430(int a, char *s)
             if (path_update_target(S68, v, SI(0x74)) == 0) {
                 func_00046EB0(S68, *SP(0x54), frame_time, SI(0x88), 0.5f, v);
             } else {
-                func_0004F290(a);
+                object_release_group_slot(a);
                 SI(0x98) = 0x33;
             }
             break;
@@ -343,7 +343,7 @@ void _func_00053430(int a, char *s)
                     break;
                 }
             }
-            func_0004F290(a);
+            object_release_group_slot(a);
         }
         switch (func_0004F910(a, s, S68)) {
         case 2: {
@@ -373,7 +373,7 @@ void _func_00053430(int a, char *s)
         break;
     case 0x35:
         if (D_00307D6C) {
-            func_0004F290(a);
+            object_release_group_slot(a);
             goto to33;
         }
         p = SP(0x18);
@@ -385,7 +385,7 @@ void _func_00053430(int a, char *s)
         float target;
         float t;
         if (D_00307D6C) {
-            func_0004F290(a);
+            object_release_group_slot(a);
             goto to33;
         }
         target = angle_to_player(a);
@@ -413,7 +413,7 @@ void _func_00053430(int a, char *s)
     }
     case 0x3c:
         if (D_00307D6C) {
-            func_0004F290(a);
+            object_release_group_slot(a);
             goto to33;
         }
         {
@@ -432,7 +432,7 @@ void _func_00053430(int a, char *s)
         float W[3];
         float hit[3];
         if (D_00307D6C) {
-            func_0004F290(a);
+            object_release_group_slot(a);
             goto to33;
         }
         node_get_front_matrix(*(int *)(a + 0x2c), &mat);
@@ -471,7 +471,7 @@ void _func_00053430(int a, char *s)
                 SI(0x98) = 0x32;
                 break;
             }
-            func_0004F290(a);
+            object_release_group_slot(a);
         }
         func_00045AF0(a, SP(0x48), 1);
         goto to33;

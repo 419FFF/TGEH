@@ -357,7 +357,7 @@ float func_00047C90(int, int, int);
 float angle_to_player(int);
 float func_00012070(float, float);
 char func_0004F1D0(int);
-void func_0004F290(int);
+void object_release_group_slot(int);
 void anim_play(int, int, int, int, int, float);
 float func_000A2310(int);
 int anim_is_playing(int);
@@ -741,7 +741,7 @@ void _func_0004A580(int a)
         goto done;
     case 13:
         if (D_00307D6C) {
-            func_0004F290(a);
+            object_release_group_slot(a);
             s->state = 11;
         } else {
             int *v = (int *)s->unk28[2];
@@ -751,7 +751,7 @@ void _func_0004A580(int a)
         break;
     case 14:
         if (D_00307D6C) {
-            func_0004F290(a);
+            object_release_group_slot(a);
             s->angle = s->homeAngle;
             func_000A1D10(s->animAttack, 1, 0, 6, 24.0f, 0.1f);
             s->state = 10;
@@ -774,7 +774,7 @@ void _func_0004A580(int a)
                 if (enemy_sense_player(a, s->sense, s->unk7C, 0, 1, 0) & 4) {
                     s->state = 13;
                 } else {
-                    func_0004F290(a);
+                    object_release_group_slot(a);
                     func_000A1D10(s->animAttack, 1, 0, 6, 24.0f, 0.1f);
                     s->state = 10;
                     s->angle = s->homeAngle;
@@ -886,7 +886,7 @@ done:
             ev.actor = a;
             g_objectEventCallback(&ev);
         }
-        func_0004F290(a);
+        object_release_group_slot(a);
         f = object_get_scaled_damage(a);
         FL(q, 0x10) = 0.0f;
         if (*s->health > -0.5f && f > 1e-6f) {

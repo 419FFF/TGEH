@@ -26,7 +26,7 @@ void func_00057760(void *self)
   void func_0007C3F0(float, int, int, int);
   int func_000A2370(int);
   void func_000A1E60(int);
-  void func_0004F290(int);
+  void object_release_group_slot(int);
   void node_copy_front_matrix(int, float *);
   void func_000124E0(int, float *, int, float);
   void object_start_reaction_timer(int, float, int, int);
@@ -116,7 +116,7 @@ void func_00057760(void *self)
       } else {
         func_000A1E60(s[6]);
         s[0] = 2;
-        func_0004F290(p);
+        object_release_group_slot(p);
       }
     }
     break;
@@ -186,7 +186,7 @@ void func_00057760(void *self)
   if (*(char *)(p + 0x174)) {
     *(char *)(p + 0x174) = 0;
     *(int *)(p + 0x160) = 0;
-    func_0004F290(p);
+    object_release_group_slot(p);
     func_0007C4C0(p);
     func_000912B0(p);
     if (g_objectEventCallback) {

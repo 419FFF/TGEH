@@ -58,7 +58,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     char segment_clip_aabb(float *, float *, float *, float *);
     void node_set_enabled(int, int);
     void func_000ECB20(int, float, float);
-    void func_0004F290(int);
+    void object_release_group_slot(int);
     char func_00011D20(char *);
     void func_00085FA0(int, float *, int *);
     void func_000860B0(void);
@@ -169,7 +169,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                                         node_set_enabled(st[0x9d], 0);
                                         func_000ECB20(0, 60.0f, 0.2f);
                                         if (*(char *)(st[0x9c] + 0x20) & 1) {
-                                            func_0004F290(hit[0]);
+                                            object_release_group_slot(hit[0]);
                                             st[0] = 4;
                                         }
                                         found = 1;
@@ -194,7 +194,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                                         node_set_enabled(st[0x9c], 0);
                                         func_000ECB20(0, 60.0f, 0.2f);
                                         if (*(char *)(st[0x9d] + 0x20) & 1) {
-                                            func_0004F290(hit[0]);
+                                            object_release_group_slot(hit[0]);
                                             st[0] = 4;
                                         }
                                         found = 1;

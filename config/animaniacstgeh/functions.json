@@ -562352,6 +562352,7 @@
   "func_0004D320": "chase_enemy_update",
   "func_0004EA60": "draw_animated_object_lines",
   "func_0004EF90": "angle_to_player",
+  "func_0004F290": "object_release_group_slot",
   "func_0004FA80": "asset_list_load",
   "func_00052D00": "npc_patrol_update",
   "func_00056D50": "state_enter",

@@ -174,7 +174,7 @@ void func_00025C00(int param_1)
     int func_00047960(...);
     int particle_system_stop(...);
     int func_000A1D10(int, int, int, char *, float, float);
-    int func_0004F290(...);
+    int object_release_group_slot(...);
     int func_000A1E60(...);
     int func_0007C3F0(float, unsigned int, Obj25C00 *, int);
     int func_000A1F50(...);
@@ -257,7 +257,7 @@ void func_00025C00(int param_1)
     case 3:
         if (s->unk270)
             particle_system_stop(s->unk270);
-        func_0004F290(obj);
+        object_release_group_slot(obj);
         func_000A1D10(s->unk25C, 1, 0, D_0000FFFF, 24.0f, 0.2f);
         func_000A1E60(s->unk260);
         s->mode = 4;
@@ -293,7 +293,7 @@ void func_00025C00(int param_1)
     case 2:
         if (!func_000A1F50(s->unk258)) {
             particle_system_stop(s->unk270);
-            func_0004F290(obj);
+            object_release_group_slot(obj);
             func_0004ECA0(obj, s->unk4);
             s->mode = 7;
             break;
@@ -378,7 +378,7 @@ void func_00025C00(int param_1)
                 func_00046F90(s->path, *s->unk58, frame_time, s->unk8C, 10.0f, 0);
                 break;
             }
-            func_0004F290(obj);
+            object_release_group_slot(obj);
             func_0004ECA0(obj, s->unk4);
             s->action = 0x33;
             s->mode = 0;

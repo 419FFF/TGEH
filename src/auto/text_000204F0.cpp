@@ -79,7 +79,7 @@ void func_00020650(int p)
   float func_0004EF90(int);
   float func_00012070(float, float);
   int func_000A2370(int);
-  void func_0004F290(int);
+  void object_release_group_slot(int);
   void func_000A1D10(int, int, int, int, float, float);
   void func_00047040(int);
   void func_0012ED20(Vec *, int, float);
@@ -143,7 +143,7 @@ void func_00020650(int p)
     else
       *(float *)&s[0x57] = angle;
     if (func_000A2370(p + 0x64) == 0) {
-      func_0004F290(p);
+      object_release_group_slot(p);
       s[0] = 5;
     }
     break;
@@ -171,7 +171,7 @@ void func_00020650(int p)
       *(Vec *)&s[0x4f] = pos;
     if (func_000A1F50(s[0x9b]) == 0) {
       if (++s[0x97] == 3) {
-        func_0004F290(p);
+        object_release_group_slot(p);
         s[0] = 7;
       } else {
         func_000A1D10(s[0x9b], 1, 0, (int)&D_0000FFFF, 24.0f, 0.0f);
@@ -238,7 +238,7 @@ void func_00020650(int p)
         func_00046F90(s[0x1b], *(int *)s[0x16], frame_time, s[0x23], 10.0f, 0);
         break;
       }
-      func_0004F290(p);
+      object_release_group_slot(p);
       func_0004ECA0(p, s + 1);
       s[0x27] = 0x63;
       s[0] = 0;

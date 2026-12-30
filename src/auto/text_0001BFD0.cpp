@@ -57,11 +57,11 @@ static __forceinline void func_0001BFD0_slide(char *o, char *s, int up)
 
 static __forceinline void func_0001BFD0_state(char *o, char *s, int state)
 {
-  void func_0004F290(char *);
+  void object_release_group_slot(char *);
   void anim_play(char *, int, float, float, float, float);
   float *p = 0;
   if (state == 0x33)
-    func_0004F290(o);
+    object_release_group_slot(o);
   switch (state)
   {
   case 0x32: p = *(float **)(s + 0x54); break;
@@ -85,7 +85,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   extern float D_001D2F24, frame_time, float_0_0, float_0_1, float_half;
   extern char *g_player;
   int func_00115100(int, void *);
-  void func_0004F290(char *);
+  void object_release_group_slot(char *);
   void func_000A1D10(int, int, int, void *, float, float);
   int func_000A1F50(int);
   void particle_system_stop(int);
@@ -138,7 +138,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   switch (*(int *)s)
   {
   case 1:
-    func_0004F290(o);
+    object_release_group_slot(o);
     func_000A1D10(*(int *)(s + 0x270), 1, 0, &D_0000FFFF, 24.0f, 0.2f);
     *(int *)s = 2;
     *(float *)(s + 0x26c) = *(unsigned short *)(**(int **)(*(int *)(s + 0x270) + 0x10) + 0x1a) * D_001D2F24;
@@ -214,7 +214,7 @@ static __forceinline void func_0001BFD0_update(char *o)
             *(int *)(s + 0x9c) = 0x32;
             return;
           }
-          func_0004F290(o);
+          object_release_group_slot(o);
         }
       p = *(float **)(s + 0x4c);
       anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
@@ -285,7 +285,7 @@ static __forceinline void func_0001BFD0_update(char *o)
             func_00046EB0(*(int *)(s + 0x6c), **(int **)(s + 0x58), frame_time, *(int *)(s + 0x8c), 0.5f, v);
           else
           {
-            func_0004F290(o);
+            object_release_group_slot(o);
             *(int *)(s + 0x9c) = 0x33;
           }
         }
@@ -384,7 +384,7 @@ void _func_0001BFD0(char *o)
   extern float D_001D2F24, frame_time, float_0_0, float_0_1, float_half;
   extern char *g_player;
   int func_00115100(int, void *);
-  void func_0004F290(char *);
+  void object_release_group_slot(char *);
   void func_000A1D10(int, int, int, void *, float, float);
   int func_000A1F50(int);
   void particle_system_stop(int);
@@ -437,7 +437,7 @@ void _func_0001BFD0(char *o)
   switch (*(int *)s)
   {
   case 1:
-    func_0004F290(o);
+    object_release_group_slot(o);
     func_000A1D10(*(int *)(s + 0x270), 1, 0, &D_0000FFFF, 24.0f, 0.2f);
     *(int *)s = 2;
     *(float *)(s + 0x26c) = *(unsigned short *)(**(int **)(*(int *)(s + 0x270) + 0x10) + 0x1a) * D_001D2F24;
@@ -513,7 +513,7 @@ void _func_0001BFD0(char *o)
           *(int *)(s + 0x9c) = 0x32;
           return;
         }
-        func_0004F290(o);
+        object_release_group_slot(o);
       }
       p = *(float **)(s + 0x4c);
       anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
@@ -584,7 +584,7 @@ void _func_0001BFD0(char *o)
             func_00046EB0(*(int *)(s + 0x6c), **(int **)(s + 0x58), frame_time, *(int *)(s + 0x8c), 0.5f, v);
           else
           {
-            func_0004F290(o);
+            object_release_group_slot(o);
             *(int *)(s + 0x9c) = 0x33;
           }
         }
@@ -737,11 +737,11 @@ static __forceinline void func_0001BFD0_slide(char *o, char *s, int up)
 
 static __forceinline void func_0001BFD0_state(char *o, char *s, int state)
 {
-  void func_0004F290(char *);
+  void object_release_group_slot(char *);
   void anim_play(char *, int, float, float, float, float);
   float *p = 0;
   if (state == 0x33)
-    func_0004F290(o);
+    object_release_group_slot(o);
   switch (state)
   {
   case 0x32: p = *(float **)(s + 0x54); break;
@@ -765,7 +765,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   extern float D_001D2F24, frame_time, float_0_0, float_0_1, float_half;
   extern char *g_player;
   int func_00115100(int, void *);
-  void func_0004F290(char *);
+  void object_release_group_slot(char *);
   void func_000A1D10(int, int, int, void *, float, float);
   int func_000A1F50(int);
   void particle_system_stop(int);
@@ -818,7 +818,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   switch (*(int *)s)
   {
   case 1:
-    func_0004F290(o);
+    object_release_group_slot(o);
     func_000A1D10(*(int *)(s + 0x270), 1, 0, &D_0000FFFF, 24.0f, 0.2f);
     *(int *)s = 2;
     *(float *)(s + 0x26c) = *(unsigned short *)(**(int **)(*(int *)(s + 0x270) + 0x10) + 0x1a) * D_001D2F24;
@@ -897,7 +897,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       }
       else
       {
-        func_0004F290(o);
+        object_release_group_slot(o);
         p = *(float **)(s + 0x4c);
         anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
         *(int *)(s + 0x9c) = 0x33;
@@ -972,7 +972,7 @@ static __forceinline void func_0001BFD0_update(char *o)
             func_00046EB0(*(int *)(s + 0x6c), **(int **)(s + 0x58), frame_time, *(int *)(s + 0x8c), 0.5f, v);
           else
           {
-            func_0004F290(o);
+            object_release_group_slot(o);
             *(int *)(s + 0x9c) = 0x33;
           }
         }

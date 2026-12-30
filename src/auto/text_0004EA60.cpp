@@ -232,7 +232,7 @@ unsigned char func_0004F1D0(int p) {
  return 1;
 }
 
-void func_0004F290(int p) {
+void object_release_group_slot(int p) {
  extern int D_002EEB8C[3],D_002EEB98; extern unsigned char D_002EEB9C,D_002EEB9D;
  int i; unsigned char c;
  for(i=0;i<3;i++)if(D_002EEB8C[i]==p) {
@@ -278,7 +278,7 @@ void func_0004F310(int actor, int *st)
   int func_000471B0(int, int *, int);
   int func_00047040(int);
   int func_00012D60(int, int);
-  void func_0004F290(int);
+  void object_release_group_slot(int);
   float object_get_scaled_damage(int);
   int object_try_spawn_drop(int);
   int object_start_reaction_timer(int, float, int, int);
@@ -356,7 +356,7 @@ void func_0004F310(int actor, int *st)
       msg.obj = actor;
       g_objectEventCallback(&msg);
     }
-    func_0004F290(actor);
+    object_release_group_slot(actor);
     damage = object_get_scaled_damage(actor);
     *(int *)(actor + 0x160) = 0;
     if (*(float *)st[0x4d] > D_001D288C && damage > float_epsilon_1e_6) {

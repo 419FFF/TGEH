@@ -209,7 +209,7 @@ void func_00013FB0(int param_1)
   float object_get_scaled_damage(int);
   void anim_play(int, int, float, float, float, float);
   int anim_is_playing(int);
-  void func_0004F290(int);
+  void object_release_group_slot(int);
   void func_00056C00(int, int *);
   int func_000A1F50(int);
   void node_get_front_matrix(int, int *);
@@ -301,7 +301,7 @@ void func_00013FB0(int param_1)
         }
         else
         {
-          func_0004F290(param_1);
+          object_release_group_slot(param_1);
           s->state = 8;
           s->unk26C = 1.5f;
         }
@@ -380,7 +380,7 @@ void func_00013FB0(int param_1)
       {
         break;
       }
-      func_0004F290(param_1);
+      object_release_group_slot(param_1);
       s->state = 6;
       break;
     }
@@ -417,7 +417,7 @@ void func_00013FB0(int param_1)
       }
       if ((++s->count) == 4)
       {
-        func_0004F290(param_1);
+        object_release_group_slot(param_1);
         s->state = 8;
       }
       else
@@ -518,7 +518,7 @@ void func_00013FB0(int param_1)
       }
       else
       {
-        func_0004F290(param_1);
+        object_release_group_slot(param_1);
         func_0004ECA0(param_1, s->unk4);
         s->behaviour = 0x33;
         s->state = 0;

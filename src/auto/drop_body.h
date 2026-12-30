@@ -586,7 +586,7 @@
   case 5:
     if (*(char *)(p + 0x174) && *(int *)(p + 0x178) == 5)
     {
-      _func_0004F290(p);
+      object_release_group_slot(p);
       func_000A1D10(*(int *)(q + 0x260), 2, 0, (int)D_0000FFFF, 24.0f, 0.0f);
       *(float *)(q + 0x2b0) = 4.0f;
       *(int *)q = 6;

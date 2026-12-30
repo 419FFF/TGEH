@@ -147,7 +147,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
     void func_00045D00(GuardPath *, GuardVec *);
     void func_00045C20(GuardPath *, int, int);
     char func_0004F1D0(GuardObject *);
-    void func_0004F290(GuardObject *);
+    void object_release_group_slot(GuardObject *);
     void func_0004ECA0(GuardObject *, GuardState *);
     void func_0004ECC0(GuardObject *, GuardState *);
     int path_update_target(GuardPath *, void *, float);
@@ -233,7 +233,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
                 st->path->travelled = 0.0f;
                 break;
             }
-            func_0004F290(self);
+            object_release_group_slot(self);
         }
         if (!(self->flags & 0x20))
             st->idleTime += frame_time;
@@ -265,7 +265,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
                     break;
                 }
             }
-            func_0004F290(self);
+            object_release_group_slot(self);
         }
         if (!func_000A2370(self->anim)) {
             if (((unsigned int)func_00131310() % 3 == 0 || (self->flags & 0x20)) && st->idleClip) {
@@ -308,7 +308,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
                     break;
                 }
             }
-            func_0004F290(self);
+            object_release_group_slot(self);
         }
         if ((self->flags & 0x20) && st->idleClip) {
             func_00047040(st->path);
@@ -359,7 +359,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
             st->state = 0x66;
             func_00046EB0(st->path, *st->runSpeed, frame_time, st->turnRate, 0.5f, &player);
         } else {
-            func_0004F290(self);
+            object_release_group_slot(self);
             st->state = 0x63;
             break;
         }
@@ -382,7 +382,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
                 break;
             }
             if (func_00011D20(D_00307DF8) || !(flags & 0x20)) {
-                func_0004F290(self);
+                object_release_group_slot(self);
                 func_0004ECA0(self, st);
                 st->state = 0x63;
                 st->noticeTime = 0.0f;
@@ -405,7 +405,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
                         st->state = 0x66;
                         func_00046EB0(st->path, *st->runSpeed, frame_time, st->turnRate, 0.5f, &player);
                     } else {
-                        func_0004F290(self);
+                        object_release_group_slot(self);
                         func_0004ECA0(self, st);
                         st->state = 0x63;
                         st->noticeTime = 0.0f;
@@ -452,7 +452,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
                 func_000A22B0(self->anim, 1, clip->start, clip->end, clip->speed, 0.2f);
                 st->attackFacing = func_0004EF90(self);
             } else {
-                func_0004F290(self);
+                object_release_group_slot(self);
                 st->state = 0x63;
                 st->path->travelled = 0;
                 st->noticeTime = 0;
@@ -497,7 +497,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
                 st->state = 0x66;
                 break;
             }
-            func_0004F290(self);
+            object_release_group_slot(self);
         }
         if (path_find_to_target(st->path, &hit) == 0) {
             st->path->travelled = 0;

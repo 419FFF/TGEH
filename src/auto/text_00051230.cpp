@@ -65,7 +65,7 @@ void anim_play(char *, int, float, float, float, float);
 int anim_is_playing(char *);
 char func_0004F1D0(char *);
 char func_0004F9B0(char *, char *, int);
-void func_0004F290(char *);
+void object_release_group_slot(char *);
 void func_0004FE30(char *, char *);
 void func_0004FEC0(char *, char *);
 void func_0004FF10(char *, char *);
