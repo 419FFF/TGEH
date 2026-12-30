@@ -1,5 +1,6 @@
 /* 6 functions from 0x000BF200 to 0x000BFCCA, found by Ghidra. */
 #include "common.h"
+#include "scratchbride_repel.h"
 struct Mtx { __declspec(align(16)) float f[12]; };
 
 extern "C" void _ReadWriteBarrier(void);
@@ -14,7 +15,8 @@ extern "C" void _ReadWriteBarrier(void);
 extern "C" double fabs(double);
 #pragma optimize("y", on)
 
-void scratchbride_update_repel(char param_1)
+// Aim the repel effect horizontally at the player, or stop its loop and advance the boss state.
+void scratchbride_update_repel(char active)
 {
   int find_object_by_name(...);
   extern char s_scratchbrideName;
@@ -22,57 +24,58 @@ void scratchbride_update_repel(char param_1)
   int vec3_sub(...);
   double func_0012EA60(...);
   int vec3_cross(...);
-  extern unsigned int *g_scratchbrideRepel;
+  extern ScratchbrideRepel *g_scratchbrideRepel;
   extern int g_scratchbride, g_player;
   extern float float_150_0;
   int sound_find_by_path(...);
   extern char s_scratchbrideRepelLoop;
   int sound_stop(...);
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  __declspec(align(16)) float m2[16];
-  __declspec(align(16)) float m1[16];
-  float c[3];
-  unsigned int a[3];
-  unsigned int b[3];
-  double d, e;
+  unsigned int *actorState;
+  ScratchbrideRepel *effect;
+  unsigned int repelSound;
+  __declspec(align(16)) float playerMatrix[16];
+  __declspec(align(16)) float brideMatrix[16];
+  float right[3];
+  float forward[3];
+  float up[3];
+  double rightX, originY;
 
   find_object_by_name(&s_scratchbrideName);
-  puVar1 = *(unsigned int **)(g_scratchbride + 0x110);
-  node_copy_front_matrix(*(int *)(g_scratchbride + 0x2c), m1);
-  node_copy_front_matrix(*(int *)(g_player + 0x2c), m2);
-  if (param_1 != 0) {
-    vec3_sub(a, &m2[12], &m1[12]);
-    a[1] = 0;
-    func_0012EA60(a);
-    b[0] = 0;
-    b[1] = 0x3f800000;
-    b[2] = 0;
-    vec3_cross(c, b, a);
-    func_0012EA60(c);
-    vec3_cross(b, a, c);
-    func_0012EA60(b);
-    puVar1 = g_scratchbrideRepel;
-    d = c[0];
-    *(float *)&g_scratchbrideRepel[0x368] = (float)d;
-    puVar1[0x369] = ((unsigned int *)c)[1];
-    puVar1[0x36a] = ((unsigned int *)c)[2];
-    puVar1[0x36c] = b[0];
-    puVar1[0x36d] = b[1];
-    puVar1[0x36e] = b[2];
-    puVar1[0x370] = a[0];
-    puVar1[0x371] = a[1];
-    puVar1[0x372] = a[2];
-    puVar1[0x374] = ((unsigned int *)m1)[12];
-    e = m1[13];
-    e = e + float_150_0;
-    *(float *)&puVar1[0x375] = (float)e;
-    puVar1[0x376] = ((unsigned int *)m1)[14];
-    *puVar1 = 0x3f800000;
+  actorState = *(unsigned int **)(g_scratchbride + 0x110);
+  node_copy_front_matrix(*(int *)(g_scratchbride + 0x2c), brideMatrix);
+  node_copy_front_matrix(*(int *)(g_player + 0x2c), playerMatrix);
+  if (active != 0) {
+    vec3_sub(forward, &playerMatrix[12], &brideMatrix[12]);
+    forward[1] = 0;
+    func_0012EA60(forward);
+    up[0] = 0;
+    up[1] = 1.0f;
+    up[2] = 0;
+    vec3_cross(right, up, forward);
+    func_0012EA60(right);
+    vec3_cross(up, forward, right);
+    func_0012EA60(up);
+    effect = g_scratchbrideRepel;
+    rightX = right[0];
+    g_scratchbrideRepel->right[0] = (float)rightX;
+    effect->right[1] = right[1];
+    effect->right[2] = right[2];
+    effect->up[0] = up[0];
+    effect->up[1] = up[1];
+    effect->up[2] = up[2];
+    effect->forward[0] = forward[0];
+    effect->forward[1] = forward[1];
+    effect->forward[2] = forward[2];
+    effect->origin[0] = brideMatrix[12];
+    originY = brideMatrix[13];
+    originY = originY + float_150_0;
+    effect->origin[1] = (float)originY;
+    effect->origin[2] = brideMatrix[14];
+    effect->strength = 1.0f;
     return;
   }
-  uVar2 = sound_find_by_path(&s_scratchbrideRepelLoop);
-  sound_stop(uVar2);
-  *puVar1 = 0x11;
+  repelSound = sound_find_by_path(&s_scratchbrideRepelLoop);
+  sound_stop(repelSound);
+  *actorState = SCRATCHBRIDE_AFTER_REPEL;
 }
 #pragma optimize("", on)
