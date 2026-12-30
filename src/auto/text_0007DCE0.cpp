@@ -122,7 +122,7 @@ void func_0007E050(void) { extern int str_explode_system; int func_0011D0E0(...)
 
 void explosion_pool_init(void)
 {
-  extern int str_cloud_tga, str_cloud_tga_04, str_cloud_tga_08, D_001D66D0;
+  extern int str_cloud_tga, str_cloud_tga_04, str_cloud_tga_08, str_cloud_tga_0c;
   extern short D_001D66D4;
   extern char str_explosion_mesh, str_explode_system, g_explosionMeshes[], g_explosionSystems[], g_explosionLastUsed[], g_explosionActive[];
   extern int g_explosionSequence;
@@ -160,7 +160,7 @@ void explosion_pool_init(void)
     a[55] = 0;
     a[60] = 10;
     a[57] = 0x1e;
-    a[3] = D_001D66D0;
+    a[3] = str_cloud_tga_0c;
     *(short *)&a[4] = D_001D66D4;
     a[59] = 0x58;
     r = particle_mesh_create(&str_explosion_mesh, a);
