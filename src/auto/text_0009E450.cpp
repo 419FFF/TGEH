@@ -49,7 +49,7 @@ int stricmp_ci(char*, char*);
 void func_0009C8B0(ObjDesc*, char*, CfgVal);
 void func_0009C240(ObjDesc*);
 char* func_0009DD00(ObjDesc*);
-char* func_0009DD90(ObjDesc*);
+char* object_create_light(ObjDesc*);
 char* func_0009E050(ObjDesc*, unsigned int);
 char* func_0009E0D0(ObjDesc*);
 char* func_0009E190(ObjDesc*);
@@ -187,7 +187,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
     obj = func_0009DD00(&desc);
     break;
   case 9:
-    obj = func_0009DD90(&desc);
+    obj = object_create_light(&desc);
     break;
   case 6:
     obj = func_0001CE80(&desc, a);

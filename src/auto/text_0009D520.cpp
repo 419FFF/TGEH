@@ -267,7 +267,7 @@ int *_func_0009DD00(int *p)
     return (int *)q;
 }
 
-B9E *func_0009DD90(B9E *src)
+B9E *object_create_light(B9E *src)
 {
   extern int D_001D745C, D_001D7450, D_001D7444, D_001D7438, D_001D742C, D_001D7424, D_001D68E4, D_001D7418;
   int func_00116A90(...);

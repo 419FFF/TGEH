@@ -3,7 +3,7 @@
   extern int D_0030C4A0[]; extern int D_0030BFE8[]; int func_00116A90(int, int, int); int stricmp_ci(char*, char*);
   void func_0009C8B0(ObjDesc*, char*, CfgVal); extern char D_001D74C4[], D_001D74B4[]; int func_000F91D0(char*);
   char* func_0009DD00(ObjDesc*); char* func_0009E250(ObjDesc*); char* func_00027580(ObjDesc*, char*); char* func_0001CE80(ObjDesc*, unsigned int);
-  char* func_00101080(char*, ObjDesc*, unsigned int); char* func_0009DD90(ObjDesc*); void func_0009DF20(ObjDesc*, unsigned int); void func_0009C240(ObjDesc*);
+  char* func_00101080(char*, ObjDesc*, unsigned int); char* object_create_light(ObjDesc*); void func_0009DF20(ObjDesc*, unsigned int); void func_0009C240(ObjDesc*);
   char* func_0009E0D0(ObjDesc*); char* func_0009E190(ObjDesc*); char* func_0001A980(ObjDesc*); char* func_0001D160(ObjDesc*); char* func_0001B820(ObjDesc*);
   char* func_0009E050(ObjDesc*, unsigned int); char* func_0009E3B0(ObjDesc*); char* func_0001B2F0(ObjDesc*); char* func_001010A0(ObjDesc*, unsigned int);
   void func_0009DFB0(ObjDesc*, unsigned int); char* func_00019480(ObjDesc*); void func_000F7AC0(int, ObjDesc*);
@@ -179,7 +179,7 @@
   case 0: case 0x4f: case 0x60:
     obj = func_0009DD00(&desc); DONE;
   case 9:
-    obj = func_0009DD90(&desc); DONE;
+    obj = object_create_light(&desc); DONE;
   case 6:
     obj = func_0001CE80(&desc, a); DONE;
   case 0x18:
