@@ -43,7 +43,7 @@ void _func_000BFCD0(void)
 {
   extern char s_scratchbrideName, D_001D9A04, D_0000FFFF, D_001D99E4, D_001D99D0, D_001D99AC, D_001D998C;
   extern char D_001D9970, str_animation_frames_hit, D_001D9874, D_001D9860, D_001D984C, D_001D69C8, D_001D9958;
-  extern char D_001D9894, D_001D993C, D_001D9888, D_001D9920, D_001D28FC, s_scratchbrideRepelLoop;
+  extern char D_001D9894, D_001D993C, D_001D9888, D_001D9920, str_CurrentHealth, s_scratchbrideRepelLoop;
   extern char D_001E4824[];
   extern int g_scratchbride, D_00314E44, D_00314D94, g_player, D_00314DE0, D_00314E4C, D_00314E40;
   extern char D_00314E48;
@@ -484,7 +484,7 @@ void _func_000BFCD0(void)
     if (anim_is_playing(object + 0x64) == 0)
     {
       func_000B6600(9);
-      *(float *)object_get_property(object, &D_001D28FC, 0) = -1.0f;
+      *(float *)object_get_property(object, &str_CurrentHealth, 0) = -1.0f;
       *s = 0x14;
       object_start_reaction_timer(object + 0x150, 1.0f, 1, 1);
     }

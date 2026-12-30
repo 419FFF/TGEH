@@ -58,7 +58,7 @@ void func_00107720(void)
   extern PropertyGroup *g_objects[];
   extern int D_003251C8, D_00325214, D_00325220, D_00325174, D_00325140, D_003251C4;
   extern int D_00325150, D_00325184, D_00325188, D_003251AC, D_003251D4, D_00325200;
-  extern char D_001D28FC[], D_001D734C[];
+  extern char str_CurrentHealth[], D_001D734C[];
   int func_00116A90(...);
   int find_object_by_name(...);
   int func_0009CAA0(...);
@@ -112,7 +112,7 @@ void func_00107720(void)
             D_00325218[D_00325160]->value = 0;
           }
         } else if (D_00325218[D_00325160]->type == D_003251D4) {
-          D_00325218[D_00325160]->value = object_get_property(D_00325218[D_00325160]->name, D_001D28FC, 0);
+          D_00325218[D_00325160]->value = object_get_property(D_00325218[D_00325160]->name, str_CurrentHealth, 0);
         }
         if (D_00325218[D_00325160]->type == D_00325200 || D_00325218[D_00325160]->type == D_00325150) {
           D_00325218[D_00325160]->name = find_object_by_name(D_001D734C);

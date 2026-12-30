@@ -199,7 +199,7 @@ extern "C" void *memset(void *, int, unsigned int);
 // lookup values read from the object's tables.
 void func_00049F90(int *p)
 {
-  extern char str_animation_frames_hit[], str_attack_item[], D_001D2950[], D_001D2A30[], str_seen_heard_attack[], D_001D28FC[];
+  extern char str_animation_frames_hit[], str_attack_item[], D_001D2950[], D_001D2A30[], str_seen_heard_attack[], str_CurrentHealth[];
   extern float D_001D342C;
   extern char D_001D4F14[], D_001D4F0C[], D_001D4F00[], D_001D4EF0[], D_001D4EE4[], D_001D4ED4[], D_001D4EC4[], D_001D4904[], D_001D29C7[];
   int *func_00116A90(int, int, int);
@@ -247,7 +247,7 @@ void func_00049F90(int *p)
     state[0x18] = other[1];
     state[0x19] = other[2];
   }
-  state[14] = (int)func_0009C7A0(p, D_001D28FC, 3);
+  state[14] = (int)func_0009C7A0(p, str_CurrentHealth, 3);
   link = *(int **)(p[0x130 / 4] + 4);
   base = state + 1;
   func_00049DD0(base, (int)link, (int)link + 0x10);

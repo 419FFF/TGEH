@@ -137,7 +137,7 @@ extern char D_0000FFFF[];
 #define LAST_FRAME ((int)D_0000FFFF)
 extern char D_001D2CA0[]; extern int g_player; extern int g_sceneRootNode; extern float frame_time;
 float *_func_0009C7A0(int, void *, int); float object_get_scaled_damage(int); void object_try_spawn_drop(int); void object_start_reaction_timer(int, float, int, int);
-extern void (*g_objectEventCallback)(void *); extern char D_001D28FC[]; extern float float_epsilon_1e_6;
+extern void (*g_objectEventCallback)(void *); extern char str_CurrentHealth[]; extern float float_epsilon_1e_6;
 struct Vec3_1E930 { float x, y, z; };
 struct Range_1E930 { int start, end; float speed; };
 struct Event_1E930 { int id; int object; Vec3_1E930 pos; Vec3_1E930 dir; };
@@ -176,7 +176,7 @@ static __declspec(noinline) void ginger_handle_hit(int p, int *s)
 {
   int body = p + 0x150;
   *(char *)(body + 0x24) = 0;
-  float *health = _func_0009C7A0(p, D_001D28FC, 2);
+  float *health = _func_0009C7A0(p, str_CurrentHealth, 2);
   if (g_objectEventCallback != 0) {
     Event_1E930 event;
     event.pos.x = ((Vec3_1E930 *)body)->x;

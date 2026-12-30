@@ -562112,6 +562112,7 @@
   "D_001D27B8": "float_0_0",
   "D_001D27EC": "float_half",
   "D_001D280C": "float_epsilon_1e_6",
+  "D_001D28FC": "str_CurrentHealth",
   "D_001D2910": "prop_animation_frames_death",
   "D_001D2940": "str_seen_heard_attack",
   "D_001D29E0": "float_0_1",

@@ -99,7 +99,7 @@ void _func_00024910(char *o)
   float object_get_scaled_damage(char *);
   void object_try_spawn_drop(char *);
   void object_start_reaction_timer(char *, float, int, int);
-  extern char D_001D28FC[], D_0000FFFF;
+  extern char str_CurrentHealth[], D_0000FFFF;
   extern float frame_time;
   extern unsigned int frame_rate;
   extern char *D_00307DF8;
@@ -202,7 +202,7 @@ void _func_00024910(char *o)
       if (func_00045E00(s->mover, s->chase, &s->pos, mat->m[2], *s->speed, 0, s->step, 0)) {
         s->state = 16;
       } else {
-        *func_0009C7A0(o, D_001D28FC, 0) = 0;
+        *func_0009C7A0(o, str_CurrentHealth, 0) = 0;
         s->state = 12;
       }
     } else {
@@ -240,7 +240,7 @@ void _func_00024910(char *o)
         s->nextState = 15;
         s->state = 5;
       } else {
-        *func_0009C7A0(o, D_001D28FC, 0) = 0;
+        *func_0009C7A0(o, str_CurrentHealth, 0) = 0;
         s->state = 12;
       }
     }
@@ -478,7 +478,7 @@ void _func_00024910(char *o)
     func_00047040(s->mover);
     q[0x24] = 0;
     func_0007C4C0(o);
-    float *health = (float *)func_0009C7A0(o, D_001D28FC, 2);
+    float *health = (float *)func_0009C7A0(o, str_CurrentHealth, 2);
     if (health && g_objectEventCallback) {
       struct {
         int damage;

@@ -191,7 +191,7 @@ void func_000135A0(char *a)
   int anim_play(...);
   int func_00099E70(...);
   extern char prop_animation_frames_death;
-  extern char D_001D28FC;
+  extern char str_CurrentHealth;
   unsigned int *new_var;
   unsigned int *p = (unsigned int *) object_get_property(a, &prop_animation_frames_death, 0);
   anim_play(a + 100, 1, *(new_var = &p[0]), p[1], p[2], 0x3e4ccccd);
@@ -203,7 +203,7 @@ void func_000135A0(char *a)
   a[0x175] = 1;
   func_00099E70(a + 0x170, 0, 0);
   *((unsigned short *) (a + 0x10)) |= 0x80;
-  *((int *) object_get_property(a, &D_001D28FC, 3)) = 0;
+  *((int *) object_get_property(a, &str_CurrentHealth, 3)) = 0;
 }
 
 void _func_00013650(int param_1)

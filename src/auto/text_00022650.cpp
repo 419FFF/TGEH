@@ -7,7 +7,7 @@ extern int _D_00307D10;
 static int _D_002EB5D8,_D_002EB5DC,_D_002EB5E0;
 extern unsigned int _D_003104B4;
 extern int g_objects[];
-extern char _D_001D33EC,_D_001D33E4,_D_001D33D0,_D_001D33BC,_D_001D33A4,_D_001D338C,_D_001D337C,_D_001D2878,_D_001D3370,_D_001D28FC,_D_001D3358,_D_001D3350,_D_001D29C7,_D_001D3344;
+extern char _D_001D33EC,_D_001D33E4,_D_001D33D0,_D_001D33BC,_D_001D33A4,_D_001D338C,_D_001D337C,_D_001D2878,_D_001D3370,str_CurrentHealth,_D_001D3358,_D_001D3350,_D_001D29C7,_D_001D3344;
 extern int _D_001D3364,_D_001D3368;
 extern short _D_001D336C;
 extern float float_1_0,float_10_0;
@@ -163,7 +163,7 @@ void Monkey_InitState(int a)
     state[0xb0 + i] = sound_find(a, name);
   }
   *((float *) (state + 0xbc)) = (_func_0009A8A0() + 1.0f) * 10.0f;
-  v = (int *) object_get_property(a, &_D_001D28FC, 3);
+  v = (int *) object_get_property(a, &str_CurrentHealth, 3);
   state[0xac] = (int) v;
   *v = 0x40400000;
   set_actor_model_path(a);

@@ -230,7 +230,7 @@
             ev.obj = a;
             g_objectEventCallback(&ev);
         }
-        t = object_get_property(a, D_001D28FC, 2);
+        t = object_get_property(a, str_CurrentHealth, 2);
         if (t) {
             float dt = object_get_scaled_damage(a);
             if (*t > -0.5f && dt > 0.000001f) {

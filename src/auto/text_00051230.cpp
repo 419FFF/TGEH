@@ -54,7 +54,7 @@ extern float float_1_0, frame_time, D_001D286C, D_001D2868, D_001D2874, float_0_
 extern float D_001D288C, float_epsilon_1e_6, D_001D314C;
 extern int D_00307D04;
 extern void (*g_objectEventCallback)(CamEvent *);
-extern char D_001D28FC[];
+extern char str_CurrentHealth[];
 void func_0012F7A0(Vec3 *, void *);
 void vec3_sub(Vec3 *, Vec3 *, Vec3 *);
 void func_0012F6D0(Vec3 *, void *);

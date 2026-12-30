@@ -490,7 +490,7 @@ void func_0004D990(int obj)
   extern int *g_animated_objects;
   int heap_realloc(...);
   int func_0013E469(...);
-  extern char D_001D503C, D_001D5030, D_001D28FC, D_001D2C10, D_001D5024, D_001D29C7;
+  extern char D_001D503C, D_001D5030, str_CurrentHealth, D_001D2C10, D_001D5024, D_001D29C7;
   int sound_find_by_path(...);
   int object_get_property(...);
   int node_copy_front_matrix(...);
@@ -545,7 +545,7 @@ void func_0004D990(int obj)
   t[7] = 0x3f800000;
   t[8] = 0x3f800000;
   t[9] = 0x3f800000;
-  p[0x97] = object_get_property(obj, &D_001D28FC, 2);
+  p[0x97] = object_get_property(obj, &str_CurrentHealth, 2);
   node_copy_front_matrix(*(int *)(obj + 0x2c), &matrix);
   ((float *)p)[0xc6] = ((float *)p)[0xc5] = angle_from_xz(matrix.m[2][0], matrix.m[2][2]);
   set_actor_model_path(obj);

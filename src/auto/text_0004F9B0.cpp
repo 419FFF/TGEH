@@ -103,7 +103,7 @@ void asset_list_load(int loader, int obj)
   extern char D_001D2ACC[], D_001D2968[], D_001D2A60[], str_animation_frames_warning[], str_attack_item[], D_001D2950[];
   extern char D_001D3314[], D_001D2A30[], D_001D5114[], D_001D5108[], D_001D50F0[], D_001D50D8[];
   extern char D_001D50C0[], str_seen_heard_attack[], D_001D2AA4[], D_001D3304[], D_001D32F4[], D_001D50B4[];
-  extern char D_001D5098[], D_001D507C[], D_001D4F48[], D_001D5074[], D_001D5060[], D_001D28FC[];
+  extern char D_001D5098[], D_001D507C[], D_001D4F48[], D_001D5074[], D_001D5060[], str_CurrentHealth[];
   int *v;
   char *o;
 
@@ -192,7 +192,7 @@ void asset_list_load(int loader, int obj)
   if (v != 0 && *v == 0x3f800000)
     *(char *)(obj + 0x173) = 1;
 
-  *(int **)(obj + 0x134) = func_0009C7A0(loader, D_001D28FC, 2);
+  *(int **)(obj + 0x134) = func_0009C7A0(loader, str_CurrentHealth, 2);
   *(char *)(obj + 0x95) = 0;
   *(int *)(obj + 0x164) = 0;
   *(char *)(obj + 0x96) = 1;
