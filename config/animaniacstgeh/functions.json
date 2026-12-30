@@ -562487,6 +562487,7 @@
   "func_000C65F0": "particle_spawn",
   "func_000C7790": "draw_arc_strip",
   "func_000C7D90": "airship_draw_shot_and_rings",
+  "func_000D1220": "cube_update_trace_puzzle",
   "func_000D2360": "RotatingPlatform_Update",
   "func_000D44A0": "Piece_UpdateAll",
   "func_000D4920": "pulley_update",

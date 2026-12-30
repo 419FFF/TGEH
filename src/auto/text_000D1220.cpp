@@ -4,7 +4,7 @@
 struct Mtx_D13B0 { float m[16]; };
 struct Ent_D13B0 { float f; int pad[3]; short s; short pad2; int pad3; };
 
-void _func_000D1220(void)
+void cube_update_trace_puzzle(void)
 {
   int func_000CABE0(...);
   extern char D_0031A954, D_0031A9E0, D_0031AC84;

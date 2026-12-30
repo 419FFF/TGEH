@@ -195,7 +195,7 @@ void RotatingPlatform_Update(void)
     void func_000D2040(void);
     void func_000D1AF0(void);
     void func_000D13B0(void);
-    void func_000D1220(void);
+    void cube_update_trace_puzzle(void);
     void node_copy_front_matrix(unsigned, float *);
     void func_0012F120(float *);
     void func_0012FCF0(float *, float);
@@ -285,7 +285,7 @@ void RotatingPlatform_Update(void)
                 if (!D_001E4A3C) {
                     D_0031A9F4 = true;
                     D_0031A9F5 = true;
-                    func_000D1220();
+                    cube_update_trace_puzzle();
                 }
                 break;
             case 0:
