@@ -562125,6 +562125,7 @@
   "D_001D51AC": "str_attack_length",
   "D_001D7064": "str_hammer_hit_totem",
   "D_001D71B0": "float_13_0",
+  "D_001D742C": "s_propOuterCone",
   "D_001D7438": "s_propInnerCone",
   "D_001D7444": "s_propIntensity",
   "D_001D7450": "s_propDecayRate",
