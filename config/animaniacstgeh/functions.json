@@ -562139,6 +562139,7 @@
   "D_001D3830": "str_attack_item",
   "D_001D383C": "str_animation_frames_warning",
   "D_001D3854": "str_animation_frames_alert",
+  "D_001D3C00": "s_scared_light",
   "D_001D3D50": "str_animation_frames_step_up",
   "D_001D4578": "str_animation_frames_step_up_lower",
   "D_001D518C": "str_sleep_to_awake",

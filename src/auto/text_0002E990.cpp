@@ -71,7 +71,7 @@ void player_set_scared_light(int param_1, char param_2)
 {
   extern char g_scared_light_enabled;
   extern int g_scared_light;
-  extern char D_001D3C00;
+  extern char s_scared_light;
   extern int g_player;
   extern unsigned int g_meshNodeType;
   int light_create(...), light_set_mask(...), func_00088840(...), func_0010FB70(...);
@@ -90,7 +90,7 @@ void player_set_scared_light(int param_1, char param_2)
       loc.d = 1.0f;
       loc.e = 1.0f;
       loc.g = 0.4f;
-      g_scared_light = light_create(&D_001D3C00, &loc);
+      g_scared_light = light_create(&s_scared_light, &loc);
       light_set_mask(g_scared_light, 8);
     }
     if (param_2 != 0) {
