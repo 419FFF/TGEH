@@ -562507,6 +562507,7 @@
   "func_0011F960": "node_pop_render_attachments",
   "func_0011FD30": "light_set_mask",
   "func_0011FED0": "node_build_render_matrix",
+  "func_00120040": "node_box_in_clip_volumes",
   "func_00120170": "node_render_and_collect_portals",
   "func_00120FA0": "text_wrap_line",
   "func_00121FC0": "collide_segment_tree",

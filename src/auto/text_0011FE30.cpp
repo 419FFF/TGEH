@@ -89,7 +89,7 @@ void func_0011FF70(int a, int b)
     D_003292E0++;
 }
 
-bool func_00120040(char *obj, int arg, unsigned int n, unsigned int *counts, float *pts)
+bool node_box_in_clip_volumes(char *obj, int arg, unsigned int n, unsigned int *counts, float *pts)
 {
     void func_0012F4C0(float *, int *, int);
     void func_0012F5B0(float *, float *, float *);
@@ -123,7 +123,7 @@ int node_render_and_collect_portals(int param_1, int list, int count, int param_
   int node_build_render_matrix(...);
   int node_push_render_attachments(...);
   char node_sphere_in_clip_volumes(...);
-  char func_00120040(...);
+  char node_box_in_clip_volumes(...);
   int node_pop_render_attachments(...);
   __declspec(align(16)) struct Matrix { float m[4][4]; };
   Matrix local;
@@ -148,7 +148,7 @@ int node_render_and_collect_portals(int param_1, int list, int count, int param_
             goto done;
           }
         } else {
-          if (!func_00120040(param_1, matrix, param_4, param_5, param_6)) {
+          if (!node_box_in_clip_volumes(param_1, matrix, param_4, param_5, param_6)) {
             D_00329254++;
             goto done;
           }
