@@ -562324,6 +562324,7 @@
   "func_00064F40": "keyframe_path_update",
   "func_00066A50": "draw_quad_uv",
   "func_00067500": "text_scroll_draw",
+  "func_00067B00": "portal_list_from_area_prefix",
   "func_00067B40": "cull_collect_portals",
   "func_0006B640": "mat_set_from_direction",
   "func_000708D0": "mode_frame_update",

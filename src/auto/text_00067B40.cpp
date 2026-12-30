@@ -18,7 +18,7 @@ void cull_collect_portals(int param_1)
     extern unsigned int D_002F77B8;
     extern char D_001D5730;
     int func_0013F294(...);
-    int func_00067B00(...);
+    int portal_list_from_area_prefix(...);
 
     Model *model = *(Model **)(param_1 + 0x1c);
     if (D_002F77B8 == 0 || model == 0) return;
@@ -33,7 +33,7 @@ void cull_collect_portals(int param_1)
             while (*name && *name != '_') name++;
             if (*name) {
                 name++;
-                static List *list = (List *)func_00067B00(name);
+                static List *list = (List *)portal_list_from_area_prefix(name);
                 for (Node *node = list->first; node; node = node->next) {
                     if (strcmp(name, *(char **)((char *)node->object + 0x38) + 7) == 0) {
                         ((Entry *)D_002F77B0)[D_002F77B4].match = node;
