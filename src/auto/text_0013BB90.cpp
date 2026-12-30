@@ -181,7 +181,7 @@ void func_0013C020(int param_1)
 #pragma optimize("y", on)
 void _func_0013C050(void)
 {
-    extern int g_texture_lock, _D_001E82E0;
+    extern int g_texture_lock, g_current_vertex_shader;
     extern void (__stdcall * _imp__RtlEnterCriticalSection)(void*);
     extern void _func_0012F120(void*);
     extern void __stdcall _func_0014ADB0(int,int);
@@ -195,7 +195,7 @@ void _func_0013C050(void)
     _func_0014ADB0(0,(int)x);
     _func_00138440(0);
     _func_00138490(0);
-    if (_D_001E82E0 != 0x142) { _D_001E82E0=0x142; d3d_set_vertex_shader(0x142); }
+    if (g_current_vertex_shader != 0x142) { g_current_vertex_shader=0x142; d3d_set_vertex_shader(0x142); }
 }
 #pragma optimize("", on)
 void _func_0013C0C0(void)

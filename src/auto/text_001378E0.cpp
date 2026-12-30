@@ -22,7 +22,7 @@ extern "C" void *memset(void *, int, unsigned int);
 
 void func_001378E0(int a, unsigned int b)
 {
-    extern int D_00332744, D_00332248, D_00332200, D_001E82E0, D_001DF790[];
+    extern int D_00332744, D_00332248, D_00332200, g_current_vertex_shader, D_001DF790[];
     extern unsigned char D_00332734;
     void __stdcall func_0014ADB0(int, void *);
     void __stdcall func_0014CD60(int, int, int);
@@ -61,8 +61,8 @@ void func_001378E0(int a, unsigned int b)
         D_00332200 = 0;
         func_0014CD60(0, 0, 0);
     }
-    if (v != D_001E82E0) {
-        D_001E82E0 = v;
+    if (v != g_current_vertex_shader) {
+        g_current_vertex_shader = v;
         d3d_set_vertex_shader(v);
     }
     func_0014DD40(t);

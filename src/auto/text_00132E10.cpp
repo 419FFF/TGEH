@@ -325,7 +325,7 @@ static __declspec(noinline) void upload_skin_batch_matrices(int *s)
 void draw_indexed_mesh(RenderMesh *p)
 {
   extern char g_texture_lock;
-  extern int D_001E82E0, D_001E82A8;
+  extern int g_current_vertex_shader, D_001E82A8;
   extern unsigned int g_triangles_drawn, g_vertices_drawn;
   void update_pad_matrices(int, int *);
   void __stdcall d3d_set_vertex_shader(int);
@@ -347,8 +347,8 @@ void draw_indexed_mesh(RenderMesh *p)
   r = p->customVertexShader;
   if (r != 0) {
     flags = 0;
-    if (r != D_001E82E0) {
-      D_001E82E0 = r;
+    if (r != g_current_vertex_shader) {
+      g_current_vertex_shader = r;
       d3d_set_vertex_shader(r);
     }
     if (p->setupShader != 0)
@@ -356,8 +356,8 @@ void draw_indexed_mesh(RenderMesh *p)
   } else {
     flags = p->flags;
     r = func_0013E290(p->material);
-    if (r != D_001E82E0) {
-      D_001E82E0 = r;
+    if (r != g_current_vertex_shader) {
+      g_current_vertex_shader = r;
       d3d_set_vertex_shader(r);
     }
     if (p->kind != 0)

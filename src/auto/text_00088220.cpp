@@ -697,7 +697,7 @@ void func_00089440(void)
   extern float D_002FDF5C, D_001D28C0, D_001E3FA8;
   extern void *D_00332380;
   extern int D_003324AC, D_00159EE8, D_00159F44, D_003324C8, D_00332458, D_00159EF0, D_0033245C, D_00159EF4;
-  extern int D_00332468, D_00159F00, D_00332464, D_00159EFC, D_00332248, D_00332200, D_001E82E0;
+  extern int D_00332468, D_00159F00, D_00332464, D_00159EFC, D_00332248, D_00332200, g_current_vertex_shader;
   unsigned int func_0013B380(int);
   void node_set_enabled(int, bool);
   void func_000688D0(void);
@@ -819,8 +819,8 @@ void func_00089440(void)
       D_00332200 = 0;
       func_0014CD60(0, 0, 0);
     }
-    if (D_001E82E0 != 0x404) {
-      D_001E82E0 = 0x404;
+    if (g_current_vertex_shader != 0x404) {
+      g_current_vertex_shader = 0x404;
       d3d_set_vertex_shader(0x404);
     }
     func_0014DD40(5);
