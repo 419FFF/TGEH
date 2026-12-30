@@ -357,12 +357,12 @@ void func_0007A690(int *mesh, int state)
 void func_0007A850(int param_1)
 {
   int func_00131310(...); float func_00131760(...);
-  extern float D_001D541C; extern float D_001D5420; extern float D_001D35FC; extern float float_10_0;
+  extern float float_150_0; extern float D_001D5420; extern float D_001D35FC; extern float float_10_0;
   uint uVar1; int iVar2; int iVar3;
   iVar2=0xf;
   do { uVar1=func_00131310(); iVar3=(uVar1 % *(uint *)(param_1+0x15c))*0x58;
-    *(float *)(*(int *)(param_1+0x160)+0x30+iVar3)=func_00131760()*D_001D541C-D_001D5420;
+    *(float *)(*(int *)(param_1+0x160)+0x30+iVar3)=func_00131760()*float_150_0-D_001D5420;
     *(float *)(*(int *)(param_1+0x160)+0x34+iVar3)=func_00131760()*D_001D35FC-float_10_0;
-    iVar2--; *(float *)(*(int *)(param_1+0x160)+0x38+iVar3)=func_00131760()*D_001D541C-D_001D5420;
+    iVar2--; *(float *)(*(int *)(param_1+0x160)+0x38+iVar3)=func_00131760()*float_150_0-D_001D5420;
   } while(iVar2!=0);
 }

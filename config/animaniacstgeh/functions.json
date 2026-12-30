@@ -562128,6 +562128,7 @@
   "D_001D518C": "str_sleep_to_awake",
   "D_001D519C": "str_attack_frenzy",
   "D_001D51AC": "str_attack_length",
+  "D_001D541C": "float_150_0",
   "D_001D5730": "s_cullPortalPrefix",
   "D_001D66B0": "str_explode_system",
   "D_001D66B8": "str_explosion_mesh",

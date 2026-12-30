@@ -30,7 +30,7 @@ void func_00086C60(int *block, int param_2)
   int mesh_alloc(...);
   float func_00131760(void);
   extern float float_half;
-  extern float D_001D541C;
+  extern float float_150_0;
   extern float D_001D27FC;
   extern float float_1_0;
   extern float D_001D27F4;
@@ -56,11 +56,11 @@ void func_00086C60(int *block, int param_2)
   off = 0;
   do
   {
-    *((float *) (off + (*((int *) ((*block) + 4))))) = (func_00131760() - float_half) * D_001D541C;
+    *((float *) (off + (*((int *) ((*block) + 4))))) = (func_00131760() - float_half) * float_150_0;
     *((float *) (((*((int *) ((*block) + 4))) + 4) + off)) = (func_00131760() - float_half) * D_001D27FC;
     t = (double) func_00131760();
     off = off + 0xc;
-    *((float *) (((*((int *) ((*block) + 4))) + (-4)) + off)) = (float) ((t - ((double) float_half)) * ((double) D_001D541C));
+    *((float *) (((*((int *) ((*block) + 4))) + (-4)) + off)) = (float) ((t - ((double) float_half)) * ((double) float_150_0));
   }
   while (off < 0x1a4);
   off = 0;
