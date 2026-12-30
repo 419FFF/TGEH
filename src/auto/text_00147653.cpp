@@ -41,7 +41,7 @@ unsigned int __stdcall func_00147653(char *dir_path, int save_id, int mode, unsi
       int __stdcall func_00147D84(void *);
       int func_0013F32C(...);
       int func_0013F47C(...);
-      int __stdcall func_0010BB8D(char *, void *, int, int *, int);
+      int __stdcall xbox_write_file(char *, void *, int, int *, int);
       int __stdcall func_0010AA16(char *, char *, unsigned int);
       char wide_buf[0x130];
       char path_buf[0x104];
@@ -105,7 +105,7 @@ again:
           wide_bytes = func_0013F47C(wide_buf) * 2;
           if (wide_bytes != 0) {
             do {
-              if (func_0010BB8D(dir_path, wide_buf, wide_bytes, &save_id, 0) == 0) {
+              if (xbox_write_file(dir_path, wide_buf, wide_bytes, &save_id, 0) == 0) {
                 flags = func_0010AA7B();
                 func_0010B7F8((int)dir_path);
 undo:

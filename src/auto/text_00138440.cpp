@@ -249,7 +249,7 @@ int _func_00138BD0(int a1, int a2, int a3)
 {
   int __stdcall xbox_get_file_size(int, int);
   int __stdcall xbox_set_file_pointer(int, int, int, int);
-  int __stdcall _func_0010BB8D(int, void *, int, void *, int);
+  int __stdcall xbox_write_file(int, void *, int, void *, int);
   int __stdcall _func_0010F1F7(int, int, void *);
   void __stdcall _func_00147B97(void *, void *);
   int func_00138510(int, int, void *);
@@ -266,14 +266,14 @@ int _func_00138BD0(int a1, int a2, int a3)
     return 0xc;
   memset(&header, 0, sizeof(header));
   if (xbox_set_file_pointer(*(int *)(a1 + 0x1f4), 0, 0, 0) == -1) return 1;
-  if (!_func_0010BB8D(*(int *)(a1 + 0x1f4), &header, sizeof(header), &bytes, 0)) return 1;
+  if (!xbox_write_file(*(int *)(a1 + 0x1f4), &header, sizeof(header), &bytes, 0)) return 1;
   if (xbox_set_file_pointer(*(int *)(a1 + 0x1f4), sizeof(header), 0, 0) == -1) return 1;
-  if (!_func_0010BB8D(*(int *)(a1 + 0x1f4), (void *)a2, a3, &bytes, 0)) return 1;
+  if (!xbox_write_file(*(int *)(a1 + 0x1f4), (void *)a2, a3, &bytes, 0)) return 1;
   r = func_00138510(a2, a3, header.digest);
   header.size = size;
   if (r != 1) return 1;
   if (xbox_set_file_pointer(*(int *)(a1 + 0x1f4), 0, 0, 0) == -1) return 1;
-  if (!_func_0010BB8D(*(int *)(a1 + 0x1f4), &header, sizeof(header), &bytes, 0)) return 1;
+  if (!xbox_write_file(*(int *)(a1 + 0x1f4), &header, sizeof(header), &bytes, 0)) return 1;
   if (!_func_0010F1F7(a1, 0, &data)) return 1;
   _func_00147B97(data.written, time);
   *(short *)(a1 + 0x1fe) = time[3];
@@ -345,7 +345,7 @@ int _func_00138E80(int a0, char *file_name, int size, int *out, char **a4)
   int __stdcall func_00147653(void *, int *, int, int, int *, int);
   int __stdcall xbox_create_file_a(int *, int, int, int, int, int, int);
   int __stdcall xbox_set_file_pointer(int, int, int, int);
-  int __stdcall func_0010BB8D(int, void *, int, int *, int);
+  int __stdcall xbox_write_file(int, void *, int, int *, int);
   char *func_00116A90(int, int, int);
   void heap_free(void *);
   int func_00138510(void *, int, int *);
@@ -375,7 +375,7 @@ int _func_00138E80(int a0, char *file_name, int size, int *out, char **a4)
   memset(&hdr, 0, sizeof(hdr));
   if (xbox_set_file_pointer(handle, 0, 0, 0) == -1)
     return 1;
-  if (!func_0010BB8D(handle, &hdr, sizeof(hdr), &written, 0))
+  if (!xbox_write_file(handle, &hdr, sizeof(hdr), &written, 0))
     return 1;
   char *data = func_00116A90(size, 1, 1);
   memset(data, 0, size);
@@ -383,7 +383,7 @@ int _func_00138E80(int a0, char *file_name, int size, int *out, char **a4)
     heap_free(data);
     return 1;
   }
-  if (!func_0010BB8D(handle, data, size, &written, 0)) {
+  if (!xbox_write_file(handle, data, size, &written, 0)) {
     heap_free(data);
     return 1;
   }
@@ -397,7 +397,7 @@ int _func_00138E80(int a0, char *file_name, int size, int *out, char **a4)
     heap_free(data);
     return 1;
   }
-  if (!func_0010BB8D(handle, &hdr, sizeof(hdr), &written, 0)) {
+  if (!xbox_write_file(handle, &hdr, sizeof(hdr), &written, 0)) {
     heap_free(data);
     return 1;
   }

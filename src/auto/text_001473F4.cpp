@@ -11,7 +11,7 @@ extern int __stdcall func_0013F44A(void*,int);
 extern int __stdcall func_0010B7F8(int);
 extern int __stdcall func_0010AA7B(void);
 extern int __stdcall func_001647DD(int, int, int, int, int, int, int, int, void*, void*);
-extern int __stdcall func_0010BB8D(int, void*, int, void*, int);
+extern int __stdcall xbox_write_file(int, void*, int, void*, int);
 extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
 extern "C" void (__stdcall * __imp__RtlInitAnsiString)(void*, const char*);

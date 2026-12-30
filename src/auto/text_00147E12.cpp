@@ -11,7 +11,7 @@ extern int __stdcall func_0013F44A(void*,int);
 extern int __stdcall func_0010B7F8(int);
 extern int __stdcall func_0010AA7B(void);
 extern int __stdcall func_001647DD(int, int, int, int, int, int, int, int, void*, void*);
-extern int __stdcall func_0010BB8D(int, void*, int, void*, int);
+extern int __stdcall xbox_write_file(int, void*, int, void*, int);
 extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
 extern "C" void (__stdcall * __imp__RtlInitAnsiString)(void*, const char*);
@@ -122,32 +122,32 @@ int __stdcall func_00147E12(unsigned int *hdr, char *name, int asTexture)
   xhdr[0] = 0x30525058;
   xhdr[1] = size + 0x800;
   xhdr[2] = 0x800;
-  func_0010BB8D(file, xhdr, 0xc, &written, 0);
+  xbox_write_file(file, xhdr, 0xc, &written, 0);
   unsigned int word = hdr[0];
   if (type == 0x50000 && asTexture)
     word = (word & 0xfffcffff) | 0x40000;
   word &= 0xffffff;
-  func_0010BB8D(file, &word, 4, &written, 0);
+  xbox_write_file(file, &word, 4, &written, 0);
   int zero = 0;
-  func_0010BB8D(file, &zero, 4, &written, 0);
+  xbox_write_file(file, &zero, 4, &written, 0);
   zero = 0;
-  func_0010BB8D(file, &zero, 4, &written, 0);
-  func_0010BB8D(file, &hdr[3], 8, &written, 0);
+  xbox_write_file(file, &zero, 4, &written, 0);
+  xbox_write_file(file, &hdr[3], 8, &written, 0);
   char *data = (char *)(hdr[1] | 0x80000000);
   char pad[0x800];
   if (type != 0x40000 && !asTexture)
   {
     zero = 0;
-    func_0010BB8D(file, &zero, 4, &written, 0);
+    xbox_write_file(file, &zero, 4, &written, 0);
     zero = -1;
-    func_0010BB8D(file, &zero, 4, &written, 0);
-    func_0010BB8D(file, pad, 0x7d8, &written, 0);
+    xbox_write_file(file, &zero, 4, &written, 0);
+    xbox_write_file(file, pad, 0x7d8, &written, 0);
   }
   else
   {
     zero = -1;
-    func_0010BB8D(file, &zero, 4, &written, 0);
-    func_0010BB8D(file, pad, 0x7dc, &written, 0);
+    xbox_write_file(file, &zero, 4, &written, 0);
+    xbox_write_file(file, pad, 0x7dc, &written, 0);
   }
   while (size > 0)
   {
@@ -155,7 +155,7 @@ int __stdcall func_00147E12(unsigned int *hdr, char *name, int asTexture)
     if (size <= 0x800)
       chunk = size;
     memcpy(pad, data, chunk);
-    func_0010BB8D(file, pad, chunk, &written, 0);
+    xbox_write_file(file, pad, chunk, &written, 0);
     size -= chunk;
     data += chunk;
   }

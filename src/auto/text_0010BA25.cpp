@@ -107,7 +107,7 @@ int __stdcall func_0010BAA0(void *h, void *buf, unsigned long n, unsigned long *
 #pragma optimize("", on)
 extern "C" __declspec(dllimport) long __stdcall NtWriteFile(void*, void*, void*, void*, void*, void*, unsigned long, void*);
 extern "C" __declspec(dllimport) long __stdcall NtWaitForSingleObject(void*, int, void*);
-int __stdcall func_0010BB8D(void *h, void *buf, unsigned long n, unsigned long *written, unsigned long *ov)
+int __stdcall xbox_write_file(void *h, void *buf, unsigned long n, unsigned long *written, unsigned long *ov)
 {
     unsigned long off[2];
     unsigned long iosb[2];

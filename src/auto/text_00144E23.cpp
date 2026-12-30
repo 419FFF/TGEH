@@ -265,7 +265,7 @@ int __cdecl func_00145235(int fh, const char *buf, unsigned int cnt)
   int *func_001460DF(...);
   int func_001468B3(...);
   int func_001460E8(...);
-  int __stdcall func_0010BB8D(void *, const void *, unsigned long, int *, void *);
+  int __stdcall xbox_write_file(void *, const void *, unsigned long, int *, void *);
   unsigned long func_0010AA7B(...);
   int lfcount;
   int written;
@@ -299,7 +299,7 @@ int __cdecl func_00145235(int fh, const char *buf, unsigned int cnt)
         *out++ = c;
         n++;
       }
-      if (func_0010BB8D(*(void **)SLOT, tmp, out - tmp, &done, 0)) {
+      if (xbox_write_file(*(void **)SLOT, tmp, out - tmp, &done, 0)) {
         written += done;
         if (done < out - tmp)
           break;
@@ -309,7 +309,7 @@ int __cdecl func_00145235(int fh, const char *buf, unsigned int cnt)
       }
     }
   } else {
-    if (func_0010BB8D(*(void **)SLOT, buf, cnt, &done, 0)) {
+    if (xbox_write_file(*(void **)SLOT, buf, cnt, &done, 0)) {
       err = 0;
       written = done;
     } else {
