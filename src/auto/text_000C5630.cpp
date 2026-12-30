@@ -149,7 +149,7 @@ void func_000C48B0(void);
 unsigned int *func_0011BDD0(int *list, int a);
 void plasma_init(void);
 void node_set_enabled(Model *model, int a);
-Obj *func_0009C6A0(Obj *obj, const char *name);
+Obj *object_find_descendant(Obj *obj, const char *name);
 int func_0013F2E9(const char *a, const char *b);
 float *func_0009C7A0(Obj *obj, const char *name, int a);
 void func_000C51B0(void);

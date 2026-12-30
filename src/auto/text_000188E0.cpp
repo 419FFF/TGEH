@@ -14,7 +14,7 @@ void func_000188E0(int param_1)
   struct Part { int object; int state; int pad[3]; };
   struct Data { int state; char pad_4[0x7c]; char body[0x18]; int prop; char pad_9c[0x4c]; int unk_0xe8; char pad_ec[0x1e8]; int kind; int unk_0x2d8; int pad_2dc; Part parts[3]; int unk_0x31c; int unk_0x320; int anim[2]; char unk_0x32c; };
   int func_00116A90(...), asset_list_load(...), func_00048720(...), func_0009C7A0(...);
-  int func_0013E469(...), func_0009C6A0(...), node_set_enabled(...), node_unlink(...);
+  int func_0013E469(...), object_find_descendant(...), node_set_enabled(...), node_unlink(...);
   int node_link(...), func_00115100(...);
   extern int D_00307D10;
   extern char D_001D2CC4, D_001D2CB0, D_001D2CA8, D_001D2CA0, D_001D2C98;
@@ -31,7 +31,7 @@ void func_000188E0(int param_1)
   int parent = **(int **)(*(int *)(self + 0x2c) + 0x2c);
   for (int i = 0; i < 3; i++) {
     func_0013E469(name, &D_001D2CA8, i + 1);
-    int obj = func_0009C6A0(self, name);
+    int obj = object_find_descendant(self, name);
     node_set_enabled(*(int *)(obj + 0x2c), 0);
     d->parts[i].object = obj;
     d->parts[i].state = 0;

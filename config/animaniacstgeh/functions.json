@@ -562415,6 +562415,7 @@
   "func_0009BDB0": "node_expand_subtree_bounds",
   "func_0009C1F0": "mesh_set_subtree_field_124",
   "func_0009C590": "find_object_by_name",
+  "func_0009C6A0": "object_find_descendant",
   "func_0009C7A0": "object_get_property",
   "func_0009CD40": "object_find_named_target",
   "func_0009D280": "object_deactivate",

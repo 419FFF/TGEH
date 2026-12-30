@@ -150,7 +150,7 @@ void func_000BBB90(void)
   extern char D_001D9220;
   int func_00116800(int);
   int find_object_by_name(void *);
-  int func_0009C6A0(int, void *);
+  int object_find_descendant(int, void *);
   int node_copy_front_matrix(int, void *);
   int func_001100D0(int, void *);
   int func_00110300(...);
@@ -183,11 +183,11 @@ void func_000BBB90(void)
   D_003149E0 = find_object_by_name(&D_001D9368);
   for (i = 0; i < 4; i++)
   {
-    SLOT(D_0031441C, i) = func_0009C6A0(SLOT(D_00314410, i), &D_001D9360);
-    SLOT(D_00314414, i) = func_0009C6A0(SLOT(D_00314410, i), &D_001D9358);
-    SLOT(D_00314418, i) = func_0009C6A0(SLOT(D_00314410, i), &D_001D9350);
-    SLOT(D_00314420, i) = func_0009C6A0(SLOT(D_00314414, i), &D_001D9348);
-    SLOT(D_00314424, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9348);
+    SLOT(D_0031441C, i) = object_find_descendant(SLOT(D_00314410, i), &D_001D9360);
+    SLOT(D_00314414, i) = object_find_descendant(SLOT(D_00314410, i), &D_001D9358);
+    SLOT(D_00314418, i) = object_find_descendant(SLOT(D_00314410, i), &D_001D9350);
+    SLOT(D_00314420, i) = object_find_descendant(SLOT(D_00314414, i), &D_001D9348);
+    SLOT(D_00314424, i) = object_find_descendant(SLOT(D_00314418, i), &D_001D9348);
     node_copy_front_matrix(*((int *) (SLOT(D_00314414, i) + 0x2c)), (&D_003143D0) + (i * 0x1f0));
     *((char *) (SLOT(D_0031441C, i) + 0x14)) = 0;
     func_001100D0(*((int *) (SLOT(D_00314420, i) + 0x2c)), m1);
@@ -203,8 +203,8 @@ void func_000BBB90(void)
     /* the added and removed addresses only tell the compiler this load may alias the stores above */
     SLOT(D_00314448, i) = func_00110300(*((int *) (*(int *)((int)&SLOT(D_00314418, i) + (int)&D_0031443C - (int)&D_0031443C + (int)&D_00314440 - (int)&D_00314440 + (int)&D_00314444 - (int)&D_00314444) + 0x2c)), &D_001D9338, 0x18);
     SLOT(D_00314460, i) = func_00110300(*((int *) (SLOT(D_00314418, i) + 0x2c)), &D_001D9328, 0x18);
-    SLOT(D_0031444C, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9318);
-    SLOT(D_00314464, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9304);
+    SLOT(D_0031444C, i) = object_find_descendant(SLOT(D_00314418, i), &D_001D9318);
+    SLOT(D_00314464, i) = object_find_descendant(SLOT(D_00314418, i), &D_001D9304);
     node_copy_front_matrix(*((int *) (SLOT(D_00314424, i) + 0x2c)), m2);
     node_copy_front_matrix(*((int *) (SLOT(D_0031441C, i) + 0x2c)), m3);
     vec3_sub(v, &m3[12], &m2[12]);
@@ -241,14 +241,14 @@ void func_000BBB90(void)
   node_set_enabled(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3BBC, 0), 0);
   node_set_enabled(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3BA4, 0), 0);
   node_set_enabled(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3B94, 0), 0);
-  object_activate(func_0009C6A0(D_0031441C, &D_001D3B84));
-  object_activate(func_0009C6A0(D_0031441C, &D_001D2B20));
-  object_activate(func_0009C6A0(D_0031441C, &D_001D3B8C));
-  object_activate(func_0009C6A0(D_0031441C, &D_001D3B74));
-  object_activate(func_0009C6A0(D_0031441C, &D_001D3B64));
-  object_activate(func_0009C6A0(D_0031441C, &D_001D3B54));
-  object_activate(func_0009C6A0(D_0031441C, &D_001D3B44));
-  object_activate(func_0009C6A0(D_0031441C, &D_001D3B3C));
+  object_activate(object_find_descendant(D_0031441C, &D_001D3B84));
+  object_activate(object_find_descendant(D_0031441C, &D_001D2B20));
+  object_activate(object_find_descendant(D_0031441C, &D_001D3B8C));
+  object_activate(object_find_descendant(D_0031441C, &D_001D3B74));
+  object_activate(object_find_descendant(D_0031441C, &D_001D3B64));
+  object_activate(object_find_descendant(D_0031441C, &D_001D3B54));
+  object_activate(object_find_descendant(D_0031441C, &D_001D3B44));
+  object_activate(object_find_descendant(D_0031441C, &D_001D3B3C));
   node_set_enabled(func_00110300(*((int *) (D_0031460C + 0x2c)), &D_001D9278, 0), 0);
   node_set_enabled(func_00110300(*((int *) (D_0031460C + 0x2c)), &D_001D926C, 0), 0);
   node_set_enabled(func_00110300(*((int *) (D_003147FC + 0x2c)), &D_001D9264, 0), 0);

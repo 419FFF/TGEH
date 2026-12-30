@@ -80,7 +80,7 @@ static __forceinline float findWalkNode(PathWalker *s)
 
 void func_0002CF30(undefined4 param_1)
 {
-  int func_0009C6A0(...);
+  int object_find_descendant(...);
   int object_activate(...);
   extern undefined D_001D3B8C;
   extern undefined D_001D2B20;
@@ -94,39 +94,39 @@ void func_0002CF30(undefined4 param_1)
   int func_000B5860(...);
   int iVar1;
   
-  iVar1 = func_0009C6A0(param_1,((undefined *)&D_001D3B8C));
+  iVar1 = object_find_descendant(param_1,((undefined *)&D_001D3B8C));
   if (iVar1 != 0) {
     object_activate(iVar1);
   }
-  iVar1 = func_0009C6A0(param_1,((undefined *)&D_001D2B20));
+  iVar1 = object_find_descendant(param_1,((undefined *)&D_001D2B20));
   if (iVar1 != 0) {
     object_activate(iVar1);
   }
-  iVar1 = func_0009C6A0(param_1,((undefined *)&D_001D3B84));
+  iVar1 = object_find_descendant(param_1,((undefined *)&D_001D3B84));
   if (iVar1 != 0) {
     object_activate(iVar1);
   }
-  iVar1 = func_0009C6A0(param_1,((undefined *)&D_001D3B74));
+  iVar1 = object_find_descendant(param_1,((undefined *)&D_001D3B74));
   if (iVar1 != 0) {
     object_activate(iVar1);
   }
-  iVar1 = func_0009C6A0(param_1,((undefined *)&D_001D3B64));
+  iVar1 = object_find_descendant(param_1,((undefined *)&D_001D3B64));
   if (iVar1 != 0) {
     object_activate(iVar1);
   }
-  iVar1 = func_0009C6A0(param_1,((undefined *)&D_001D3B54));
+  iVar1 = object_find_descendant(param_1,((undefined *)&D_001D3B54));
   if (iVar1 != 0) {
     object_activate(iVar1);
   }
-  iVar1 = func_0009C6A0(param_1,((undefined *)&D_001D3B44));
+  iVar1 = object_find_descendant(param_1,((undefined *)&D_001D3B44));
   if (iVar1 != 0) {
     object_activate(iVar1);
   }
-  iVar1 = func_0009C6A0(param_1,((undefined *)&D_001D3B3C));
+  iVar1 = object_find_descendant(param_1,((undefined *)&D_001D3B3C));
   if (iVar1 != 0) {
     object_activate(iVar1);
   }
-  iVar1 = func_0009C6A0(param_1,((undefined *)&D_001D3B34));
+  iVar1 = object_find_descendant(param_1,((undefined *)&D_001D3B34));
   if (iVar1 != 0) {
     object_activate(iVar1);
   }

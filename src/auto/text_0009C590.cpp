@@ -37,7 +37,7 @@ int find_object_by_name(char *name)
   return 0;
 }
 
-int func_0009C6A0(int p, char *name)
+int object_find_descendant(int p, char *name)
 {
     extern unsigned int D_003104B4;
     extern int g_objects[];

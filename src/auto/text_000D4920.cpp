@@ -68,7 +68,7 @@ void pulley_update(int mode)
     void func_0012E590(float *, Vec3 *);
     void vec3_scale_in_place(Vec3 *, float);
     void func_000ECB20(int, float, float);
-    int func_0009C6A0(int, const char *);
+    int object_find_descendant(int, const char *);
     float fabs_f(float);
     void func_001031A0(int, float);
     void func_000D35B0(float *, float *, float *);
@@ -112,7 +112,7 @@ void pulley_update(int mode)
         break;
     }
 
-    int pulley = func_0009C6A0(D_0031ACB4, "shoepulley");
+    int pulley = object_find_descendant(D_0031ACB4, "shoepulley");
     float speed = fabs_f(D_0031ADA4 * 0.1f) - 0.1f;
     if (speed < 0.0f)
         speed = 0.0f;

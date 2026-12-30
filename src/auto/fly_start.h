@@ -209,7 +209,7 @@
     D_00315710[8].obj = find_object_by_name(D_001DA0A4);
     D_00315710[9].obj = find_object_by_name(D_001DA08C);
     for (i = 0; i < 10; i++) {
-        D_00315710[i].part = func_0009C6A0(D_00315710[i].obj, D_001DA080);
+        D_00315710[i].part = object_find_descendant(D_00315710[i].obj, D_001DA080);
         if (func_0013F2E9(*D_00315710[i].part->names, D_001DA068) == 0) {
             D_00315710[i].tex[0] = func_00110300(D_00315710[i].part->model, D_001DA050, 0x18);
             D_00315710[i].tex[1] = func_00110300(D_00315710[i].part->model, D_001DA038, 0x18);
@@ -222,14 +222,14 @@
             D_00315710[i].tex[0] = func_00110300(D_00315710[i].part->model, D_001D9FC0, 0x18);
             D_00315710[i].tex[1] = func_00110300(D_00315710[i].part->model, D_001D9FA8, 0x18);
         }
-        D_00315710[i].mesh = func_0009C6A0(D_00315710[i].obj, D_001D9F9C);
+        D_00315710[i].mesh = object_find_descendant(D_00315710[i].obj, D_001D9F9C);
         node_set_enabled(D_00315710[i].obj->model, 0);
     }
 #endif
-    D_003159A0[1].obj = func_0009C6A0(D_00315000, D_001D9F90);
-    D_003159A0[2].obj = func_0009C6A0(D_00315000, D_001D9F84);
-    D_003159A0[3].obj = func_0009C6A0(D_00315000, D_001D9F78);
-    D_003159A0[4].obj = func_0009C6A0(D_00315000, D_001D9F6C);
+    D_003159A0[1].obj = object_find_descendant(D_00315000, D_001D9F90);
+    D_003159A0[2].obj = object_find_descendant(D_00315000, D_001D9F84);
+    D_003159A0[3].obj = object_find_descendant(D_00315000, D_001D9F78);
+    D_003159A0[4].obj = object_find_descendant(D_00315000, D_001D9F6C);
     D_003159A0[5].obj = 0;
     for (i = 0; i < 10; i++)
         D_00315710[i].flag = 0;

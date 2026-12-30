@@ -10,7 +10,7 @@ struct S_00026510 {
 void gas_pump_init(int param_1)
 {
   int func_00116A90(...);
-  int func_0009C6A0(...);
+  int object_find_descendant(...);
   extern char str_gas_emitter[], sScaleMin[], sScaleMax[], sAnimationFramesStand[], str_pump_gas[], D_001D29C7[];
   int node_unlink(...);
   int node_get_scene(...);
@@ -38,7 +38,7 @@ void gas_pump_init(int param_1)
   piVar1 = (int *)func_00116A90(0x1c, 1, 1);
   *(int **)(param_1 + 0x110) = piVar1;
   memset(piVar1, 0, 0x1c);
-  iVar2 = func_0009C6A0(param_1, str_gas_emitter);
+  iVar2 = object_find_descendant(param_1, str_gas_emitter);
   *piVar1 = iVar2;
   node_unlink(*model, *(int *)(iVar2 + 0x2c));
   iVar2 = node_get_scene(*model);

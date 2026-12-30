@@ -98,7 +98,7 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
   void func_0006D7A0(Entity34E50 *, float *, Query34E50 *);
   void func_0002E000(State34E50 *, Vec34E50 *, Vec34E50 *, float, int);
   void func_0006E280();
-  void func_0009C6A0(int, const char *);
+  void object_find_descendant(int, const char *);
   void func_0002D410(const char *, int, int, float);
   void func_0012F7A0(float *, const float *);
   unsigned char func_00069E60(float *, float *, IgnoreList34E50 *, int *, int);
@@ -264,7 +264,7 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
       p->f410 = 1.0f;
       if (query.height > 0.0f) {
         p->c1a4 = 1;
-        func_0009C6A0(g_player, &D_001D3E34);
+        object_find_descendant(g_player, &D_001D3E34);
         p->f1ec = query.height;
       }
     }

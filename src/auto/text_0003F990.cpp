@@ -239,7 +239,7 @@ void func_00040390(int param_1)
   int object_get_property(...);
   int anim_play(...);
   extern char D_00307D6C, D_002EDCD0, D_002EE758;
-  int func_0009C6A0(...);
+  int object_find_descendant(...);
   int func_00089320(...);
   int heap_realloc(...);
   int func_000A1D10(...);
@@ -320,7 +320,7 @@ void func_00040390(int param_1)
     o[0x7c] = *r;
   else
     o[0x7c] = 0x40000000;
-  o[0x6d] = func_0009C6A0(param_1, &D_001D3B8C);
+  o[0x6d] = object_find_descendant(param_1, &D_001D3B8C);
   func_00089320(0, 1);
   o[0xb9] = object_get_property(param_1, &D_001D4C38, 0);
   o[0xba] = object_get_property(param_1, &D_001D4C18, 0);

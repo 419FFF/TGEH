@@ -18,7 +18,7 @@ void func_0003C710(int param_1, int *param_2)
   int func_00101270(...);
   int node_set_enabled(...);
   int func_00110300(...);
-  int func_0009C6A0(...);
+  int object_find_descendant(...);
   int object_deactivate(...);
   int *puVar2;
   int iVar3;
@@ -49,7 +49,7 @@ void func_0003C710(int param_1, int *param_2)
   if (iVar3 != 0) {
     node_set_enabled(iVar3, 0);
   }
-  object_deactivate(func_0009C6A0(param_1, &D_001D2B20));
+  object_deactivate(object_find_descendant(param_1, &D_001D2B20));
   *(char *)(param_2 + 0xc5) = 1;
 }
 

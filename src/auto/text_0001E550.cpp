@@ -10,7 +10,7 @@ void _func_0001E7F0(int); void _func_0001E890(int);
 void func_0001E550(int obj)
 {
     int _func_00116A90(int, int, int); void asset_list_load(int, int *); int _func_00048720(int, int, int, int);
-    void state_enter(int, int *); int _func_00110300(int, void *, int); int _func_0009C6A0(int, void *);
+    void state_enter(int, int *); int _func_00110300(int, void *, int); int object_find_descendant(int, void *);
     void set_actor_model_path(int); int actor_build_anim_set(int, void *); int set_asset_path(void *);
     float *_func_0009C7A0(int, void *, int);
     extern int D_00307D10;
@@ -39,8 +39,8 @@ void func_0001E550(int obj)
     state_enter(obj, state + 2);
     state[0x9c] = _func_00110300(*(int *)(obj + 0x2c), D_001D31AC, 0x18);
     state[0x9d] = _func_00110300(*(int *)(obj + 0x2c), D_001D31A0, 0x18);
-    state[0x9e] = _func_0009C6A0(obj, D_001D3198);
-    state[0x9f] = _func_0009C6A0(obj, D_001D3190);
+    state[0x9e] = object_find_descendant(obj, D_001D3198);
+    state[0x9f] = object_find_descendant(obj, D_001D3190);
     scale = _func_0009C7A0(obj, D_001D2878, 0);
     part = state[0x9e];
     data = *(int *)(part + 0x110);

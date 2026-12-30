@@ -273,7 +273,7 @@ void func_000E3690(int param_1, int param_2, float param_3)
   extern float float_0_0;
   int func_000E35C0(...);
   int func_0012F120(...);
-  int func_0009C6A0(...);
+  int object_find_descendant(...);
   int node_copy_front_matrix(...);
   int vec3_sub_in_place(...);
   int node_set_matrix(...);
@@ -289,7 +289,7 @@ void func_000E3690(int param_1, int param_2, float param_3)
   }
   func_000E35C0(param_1, param_2);
   func_0012F120(ma);
-  iVar2 = func_0009C6A0(*(int *)(param_2 + 0x10), &D_001DC034);
+  iVar2 = object_find_descendant(*(int *)(param_2 + 0x10), &D_001DC034);
   node_copy_front_matrix(*(int *)(iVar2 + 0x2c), mb);
   in[0] = *(int *)(D_00307DF8 + 0xe8);
   in[1] = *(int *)(D_00307DF8 + 0xec);
@@ -312,7 +312,7 @@ void func_000E3690(int param_1, int param_2, float param_3)
 #pragma optimize("", on)
 int func_000E37C0(unsigned int param_1)
 {
-  int func_0009C6A0(...);
+  int object_find_descendant(...);
   int object_activate(...);
   int node_set_enabled(...);
   float func_00131760(void);
@@ -321,10 +321,10 @@ int func_000E37C0(unsigned int param_1)
   extern int D_003234B8;
   extern float D_001D2C00;
   int parts[4];
-  parts[0] = func_0009C6A0(param_1, &D_001DC054);
-  parts[1] = func_0009C6A0(param_1, &D_001DC04C);
-  parts[2] = func_0009C6A0(param_1, &D_001DC044);
-  parts[3] = func_0009C6A0(param_1, &D_001DC03C);
+  parts[0] = object_find_descendant(param_1, &D_001DC054);
+  parts[1] = object_find_descendant(param_1, &D_001DC04C);
+  parts[2] = object_find_descendant(param_1, &D_001DC044);
+  parts[3] = object_find_descendant(param_1, &D_001DC03C);
   int shown = 0;
   int bit = 1;
   for (int i = 0; i != 4; i++)

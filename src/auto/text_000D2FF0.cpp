@@ -182,8 +182,8 @@ void func_000D35B0(float *a, float *b)
 {
   extern int D_0031ACB4; extern char D_001DAC3C[]; extern float D_0031ACAC, float_0_0, frame_time, D_0031B7D8;
   extern char D_0031AD9C; extern int D_0031ADC0, D_0031ADC4, D_0031ADC8;
-  int func_0009C6A0(int, char *); void func_000ECB20(int, int, int); void func_000ECB60(); void func_001031A0(int, float);
-  int h = func_0009C6A0(D_0031ACB4, D_001DAC3C);
+  int object_find_descendant(int, char *); void func_000ECB20(int, int, int); void func_000ECB60(); void func_001031A0(int, float);
+  int h = object_find_descendant(D_0031ACB4, D_001DAC3C);
   if (D_0031ACAC > float_0_0)
     D_0031ACAC = D_0031ACAC - frame_time;
   if (D_0031AD9C == 1) {
@@ -282,7 +282,7 @@ extern undefined4 _D_0031ADC0;
 extern undefined4 _D_0031B7D8;
 
 // Function prototypes (placeholders for now)
-void func_0009C6A0(undefined4 a, undefined4 b);
+void object_find_descendant(undefined4 a, undefined4 b);
 int func_000ECB20(undefined4 a, undefined4 b, undefined4 c);
 void func_001031A0(int a, int b);
 void func_000ECB60();

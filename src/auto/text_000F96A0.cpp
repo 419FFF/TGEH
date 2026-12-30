@@ -217,12 +217,12 @@ char func_000F9D50(int a, void *name, void *out)
     return 0;
 }
 
-void func_000F9E50(int *a,void *b,int *out){int func_0009C510(...),func_0009C6A0(...),find_object_by_name(...),object_get_property(...);char x[128],y[128],z[128];int v;if(func_000F9D50((int)a,(void *)b,z)){func_0009C510(b,x,y);v=func_0009C6A0(a[3],x);out[0]=v;out[1]=object_get_property(v,b,0);}else{func_0009C510(z,x,y);v=find_object_by_name(x);out[0]=v;out[1]=object_get_property(v,y,0);}}
+void func_000F9E50(int *a,void *b,int *out){int func_0009C510(...),object_find_descendant(...),find_object_by_name(...),object_get_property(...);char x[128],y[128],z[128];int v;if(func_000F9D50((int)a,(void *)b,z)){func_0009C510(b,x,y);v=object_find_descendant(a[3],x);out[0]=v;out[1]=object_get_property(v,b,0);}else{func_0009C510(z,x,y);v=find_object_by_name(x);out[0]=v;out[1]=object_get_property(v,y,0);}}
 
 void func_000F9F10(int *param_1, void *param_2, int *param_3)
 {
     extern int func_0009C510(...);
-  extern int func_0009C6A0(...);
+  extern int object_find_descendant(...);
   extern int find_object_by_name(...);
   extern int func_0009CBF0(...);
   extern int stricmp_ci(...);
@@ -235,7 +235,7 @@ void func_000F9F10(int *param_1, void *param_2, int *param_3)
   if (stricmp_ci(param_2, &D_001D29C7) && stricmp_ci(param_2, &D_001D574C)) {
     if (func_000F9D50((int)param_1,(void *)param_2,local_80)) {
       func_0009C510(param_2, local_180, local_100);
-      value = func_0009C6A0(param_1[3], local_180);
+      value = object_find_descendant(param_1[3], local_180);
       param_3[0] = value;
       param_3[1] = func_0009CBF0(value, param_2);
     } else {
@@ -250,7 +250,7 @@ void func_000F9F10(int *param_1, void *param_2, int *param_3)
 void func_000FA000(int *param_1, void *param_2, int *param_3)
 {
     extern int func_0009C510(...);
-  extern int func_0009C6A0(...);
+  extern int object_find_descendant(...);
   extern int find_object_by_name(...);
   extern int func_0009CB40(...);
   char local_80[0x80];
@@ -259,7 +259,7 @@ void func_000FA000(int *param_1, void *param_2, int *param_3)
   int value;
   if (func_000F9D50((int)param_1,(void *)param_2,local_80)) {
     func_0009C510(param_2, local_180, local_100);
-    value = func_0009C6A0(param_1[3], local_180);
+    value = object_find_descendant(param_1[3], local_180);
     param_3[0] = value;
     param_3[1] = func_0009CB40(value, param_2);
   } else {
@@ -273,7 +273,7 @@ void func_000FA000(int *param_1, void *param_2, int *param_3)
 void func_000FA0C0(int *param_1, void *param_2, int *param_3)
 {
     extern int func_0009C510(...);
-  extern int func_0009C6A0(...);
+  extern int object_find_descendant(...);
   extern int find_object_by_name(...);
   extern int func_0009CAA0(...);
   char local_80[0x80];
@@ -282,7 +282,7 @@ void func_000FA0C0(int *param_1, void *param_2, int *param_3)
   int value;
   if (func_000F9D50((int)param_1,(void *)param_2,local_80)) {
     func_0009C510(param_2, local_180, local_100);
-    value = func_0009C6A0(param_1[3], local_180);
+    value = object_find_descendant(param_1[3], local_180);
     param_3[0] = value;
     param_3[1] = func_0009CAA0(value, param_2);
   } else {
@@ -296,7 +296,7 @@ void func_000FA0C0(int *param_1, void *param_2, int *param_3)
 void func_000FA180(int *param_1, void *param_2, int *param_3)
 {
     extern int func_0009C510(...);
-  extern int func_0009C6A0(...);
+  extern int object_find_descendant(...);
   extern int find_object_by_name(...);
   extern int func_0009CC90(...);
   extern int stricmp_ci(...);
@@ -309,7 +309,7 @@ void func_000FA180(int *param_1, void *param_2, int *param_3)
   if (stricmp_ci(param_2, &D_001D29C7) && stricmp_ci(param_2, &D_001D574C)) {
     if (func_000F9D50((int)param_1,(void *)param_2,local_80)) {
       func_0009C510(param_2, local_180, local_100);
-      value = func_0009C6A0(param_1[3], local_180);
+      value = object_find_descendant(param_1[3], local_180);
       param_3[0] = value;
       param_3[1] = func_0009CC90(value, param_2);
     } else {
@@ -324,7 +324,7 @@ void func_000FA180(int *param_1, void *param_2, int *param_3)
 void func_000FA270(int param_1, undefined4 param_2, undefined4 *param_3)
 {
     extern undefined4 D_00308158;
-  int func_0009C6A0(...);
+  int object_find_descendant(...);
   int find_object_by_name(...);
   char cVar1;
   undefined4 uVar2;
@@ -332,7 +332,7 @@ void func_000FA270(int param_1, undefined4 param_2, undefined4 *param_3)
   
   cVar1 = func_000F9D50((int)param_1,(void *)param_2,local_80);
   if ((cVar1 != '\0') && (*(int *)(param_1 + 0xc) != D_00308158)) {
-    uVar2 = func_0009C6A0(*(int *)(param_1 + 0xc),param_2);
+    uVar2 = object_find_descendant(*(int *)(param_1 + 0xc),param_2);
     *param_3 = uVar2;
     return;
   }

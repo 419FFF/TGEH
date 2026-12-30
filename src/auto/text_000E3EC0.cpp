@@ -27,7 +27,7 @@ void func_000E3EC0(void)
   extern undefined4 D_00322820;
   extern undefined4 D_003227F0;
   extern undefined4 D_003227E4;
-  int func_0009C6A0(...);
+  int object_find_descendant(...);
   extern undefined D_001DC06C;
   extern undefined4 D_0032280C;
   extern undefined D_001DC05C;
@@ -63,8 +63,8 @@ void func_000E3EC0(void)
   *(undefined4 *)(iVar1 + 0xbbc) = 0;
   D_00322820 = iVar2;
   D_003227F0 = iVar1;
-  D_003227E4 = func_0009C6A0(iVar2,((undefined *)&D_001DC06C));
-  D_0032280C = func_0009C6A0(iVar2,((undefined *)&D_001DC05C));
+  D_003227E4 = object_find_descendant(iVar2,((undefined *)&D_001DC06C));
+  D_0032280C = object_find_descendant(iVar2,((undefined *)&D_001DC05C));
   return;
 }
 

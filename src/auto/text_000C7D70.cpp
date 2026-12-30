@@ -208,7 +208,7 @@ void _func_000C8180(int param_1)
   int spline_eval(int *, float, float *, float *);
   float func_0012E7B0(float *, float *);
   int func_0013E469(...);
-  GtObj *func_0009C6A0(GtObj *, char *);
+  GtObj *object_find_descendant(GtObj *, char *);
   int func_0013F2E9(char *, char *);
   int func_00088990(...);
   int func_000A29C0(...);
@@ -246,7 +246,7 @@ void _func_000C8180(int param_1)
   D_003161C8 = 75.0f;
   for (i = 0; i < 25; i++) {
     func_0013E469(name, D_001DA83C, i + 1);
-    D_003163F0[i].obj = func_0009C6A0(D_003161CC, name);
+    D_003163F0[i].obj = object_find_descendant(D_003161CC, name);
     D_003163F0[i].unk4 = 0;
     object_activate(D_003163F0[i].obj);
     D_003163F0[i].points = 0;
