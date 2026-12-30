@@ -562570,6 +562570,7 @@
   "func_00132FA0": "scene_lights_upload",
   "func_00133220": "set_mesh_shader_constants",
   "func_001334F0": "select_mesh_blend_weights",
+  "func_001336F0": "upload_skin_batch_matrices",
   "func_00133860": "draw_indexed_mesh",
   "func_00133F30": "render_apply_material",
   "func_00135280": "texture_load_desc",

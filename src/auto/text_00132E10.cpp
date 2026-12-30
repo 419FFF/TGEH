@@ -290,7 +290,7 @@ void select_mesh_blend_weights(S33860 *vtx)
   if (vtx->indices[3] == 0x41) vtx->indices[3] = vtx->indices[2];
 }
 
-static __declspec(noinline) void func_001336F0(int *s)
+static __declspec(noinline) void upload_skin_batch_matrices(int *s)
 {
   extern float *D_00331C84;
   extern signed char D_001E82AC[];
@@ -371,7 +371,7 @@ void draw_indexed_mesh(S33860 *p)
       func_0014CEF0(1);
     }
     for (k = 0; k < p->f20; k++) {
-      func_001336F0((int *)(p->f24 + k * 0x38));
+      upload_skin_batch_matrices((int *)(p->f24 + k * 0x38));
       func_0014D9F0(5, *(int *)(p->f24 + k * 0x38) * 3, p->f14 + n * 6);
       n += *(int *)(p->f24 + k * 0x38);
     }
