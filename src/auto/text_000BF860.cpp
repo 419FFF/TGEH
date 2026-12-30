@@ -43,7 +43,7 @@ void _func_000BF860(int *mode)
   extern float D_00314E30, D_00314E38;
   extern float D_00314D34;
   extern char D_00314E64, D_00314E65, D_00314E6C;
-  extern char D_00314E00, D_001D98E4, D_001D98C8, D_001D9794, D_00314D00, D_00314D50;
+  extern char D_00314E00, D_001D98E4, D_001D98C8, s_scratchbrideName, D_00314D00, D_00314D50;
   extern char *D_00307DF8;
   extern int g_scratchbride;
   struct Vec3 { float x, y, z; };
@@ -96,7 +96,7 @@ void _func_000BF860(int *mode)
   if (D_00314E65 != 0) {
     Vec3 a;
     float f;
-    int obj = find_object_by_name(&D_001D9794);
+    int obj = find_object_by_name(&s_scratchbrideName);
     node_copy_front_matrix(*(int *)(obj + 0x2c), &D_00314D00);
     node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &D_00314D50);
     f = func_00131760() * 6.2831855f;

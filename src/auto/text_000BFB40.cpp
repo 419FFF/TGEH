@@ -17,7 +17,7 @@ extern "C" double fabs(double);
 void scratchbride_update_repel(char param_1)
 {
   int find_object_by_name(...);
-  extern char D_001D9794;
+  extern char s_scratchbrideName;
   int node_copy_front_matrix(...);
   int vec3_sub(...);
   double func_0012EA60(...);
@@ -37,7 +37,7 @@ void scratchbride_update_repel(char param_1)
   unsigned int b[3];
   double d, e;
 
-  find_object_by_name(&D_001D9794);
+  find_object_by_name(&s_scratchbrideName);
   puVar1 = *(unsigned int **)(g_scratchbride + 0x110);
   node_copy_front_matrix(*(int *)(g_scratchbride + 0x2c), m1);
   node_copy_front_matrix(*(int *)(g_player + 0x2c), m2);

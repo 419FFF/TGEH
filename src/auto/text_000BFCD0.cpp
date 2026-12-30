@@ -41,7 +41,7 @@ static __forceinline float *vec4_set(float *v, float x, float y, float z, float 
 
 void _func_000BFCD0(void)
 {
-  extern char D_001D9794, D_001D9A04, D_0000FFFF, D_001D99E4, D_001D99D0, D_001D99AC, D_001D998C;
+  extern char s_scratchbrideName, D_001D9A04, D_0000FFFF, D_001D99E4, D_001D99D0, D_001D99AC, D_001D998C;
   extern char D_001D9970, str_animation_frames_hit, D_001D9874, D_001D9860, D_001D984C, D_001D69C8, D_001D9958;
   extern char D_001D9894, D_001D993C, D_001D9888, D_001D9920, D_001D28FC, s_scratchbrideRepelLoop;
   extern char D_001E4824[];
@@ -100,7 +100,7 @@ void _func_000BFCD0(void)
   __declspec(align(16)) BossMtx m2;
   __declspec(align(16)) BossMtx pm2;
 
-  object = find_object_by_name(&D_001D9794);
+  object = find_object_by_name(&s_scratchbrideName);
   s = (int *)ILD(g_scratchbride, 0x110);
   if (BLD(object, 0x175))
   {
@@ -538,7 +538,7 @@ void _func_000BFCD0(void)
 void func_000C0A50(void)
 {
   int find_object_by_name(...);
-  extern undefined D_001D9794;
+  extern undefined s_scratchbrideName;
   extern undefined4 g_scratchbride;
   int func_000487A0(...);
   extern undefined4 D_00307D10;
@@ -547,7 +547,7 @@ void func_000C0A50(void)
   extern undefined4 D_00314DBC;
   int iVar1;
   
-  find_object_by_name(((undefined *)&D_001D9794));
+  find_object_by_name(((undefined *)&s_scratchbrideName));
   iVar1 = *(int *)(g_scratchbride + 0x110);
   func_000487A0(D_00307D10,*(undefined4 *)(iVar1 + 0x16c));
   heap_free(iVar1);

@@ -27,7 +27,7 @@ void _func_000BF2B0(void)
 {
   int find_object_by_name(...);
   extern int g_scratchbride, D_00307D04, D_00307D10, D_00314D94, D_00314E40, D_00314DE0, D_00314DBC;
-  extern char D_001D9794, D_001D98B8, D_001D98AC, D_001D98A0, D_001D9894, D_001D9888, D_001D69C8;
+  extern char s_scratchbrideName, D_001D98B8, D_001D98AC, D_001D98A0, D_001D9894, D_001D9888, D_001D69C8;
   extern char D_001D9874, D_001D9860, D_001D984C, D_001D9830, D_001D9814, D_001D97F8, D_001D97E0;
   extern char D_001D9688, D_001D97D4, D_001D29C7, D_001D97BC, D_0000FFFE;
   void _func_00116800(int);
@@ -52,7 +52,7 @@ void _func_000BF2B0(void)
   int mask;
   char buf[104];
 
-  level_obj = find_object_by_name(&D_001D9794);
+  level_obj = find_object_by_name(&s_scratchbrideName);
   g_scratchbride = level_obj;
   _func_00116800(D_00307D04);
   level = (Data *)_func_00116A90(0x484, 1, 1);
