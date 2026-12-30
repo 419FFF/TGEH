@@ -172,7 +172,7 @@ static __declspec(noinline) void func_0001E500(int p)
   q[8] = 0x3f800000;
   q[9] = 0;
 }
-static __declspec(noinline) void func_0001E930(int p, int *s)
+static __declspec(noinline) void ginger_handle_hit(int p, int *s)
 {
   int body = p + 0x150;
   *(char *)(body + 0x24) = 0;
@@ -362,7 +362,7 @@ void func_0001EAC0(int p)
             if (*(char *)(p + 0x174)) {
                 if (*(int *)(p + 0x178) != 8)
                     *(char *)(p + 0x174) = 0;
-                func_0001E930(p, s);
+                ginger_handle_hit(p, s);
             }
             break;
         case 0x38: {
@@ -450,7 +450,7 @@ void func_0001EAC0(int p)
             if (*(char *)(p + 0x174)) {
                 if (*(int *)(p + 0x178) != 8)
                     *(char *)(p + 0x174) = 0;
-                func_0001E930(p, s);
+                ginger_handle_hit(p, s);
             }
             break;
         }
@@ -471,7 +471,7 @@ draw:
     _func_0004F0F0(p, m, s + 2);
     node_set_matrix(*(int *)(p + 0x2c), m, 1);
     if (*(char *)(p + 0x174)) {
-        func_0001E930(p, s);
+        ginger_handle_hit(p, s);
         _func_0007C4C0(p);
     }
 }

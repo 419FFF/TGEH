@@ -562322,6 +562322,7 @@
   "func_0001AED0": "model_release_animation_slot",
   "func_0001AF40": "model_acquire_animation_slot",
   "func_0001B0D0": "model_get_or_load",
+  "func_0001E930": "ginger_handle_hit",
   "func_0001FF10": "init_actor_state",
   "func_000200C0": "enemy_brain_update",
   "func_00022800": "Monkey_InitState",
