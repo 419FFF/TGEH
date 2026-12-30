@@ -562265,6 +562265,7 @@
   "D_0030809C": "g_sceneRootNode",
   "D_0030C630": "g_objects",
   "D_00312E1C": "g_fanTransformsCached",
+  "D_00312E20": "g_fanBaseMatrices",
   "D_003134A0": "g_spin_base_matrix",
   "D_003137D4": "g_spin_angle",
   "D_003137E4": "g_spin_obj",

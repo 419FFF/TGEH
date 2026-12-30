@@ -108,7 +108,7 @@ void __cdecl _func_000A8E00(void)
 void update_ceiling_fans(void)
 {
   extern int g_fanTransformsCached;
-  extern int D_00312E20[8][4][4];
+  extern int g_fanBaseMatrices[8][4][4];
   extern int D_00312DE8[8];
   extern float D_00313020[8], D_001E4680[8];
   int node_copy_front_matrix(...);
@@ -128,7 +128,7 @@ void update_ceiling_fans(void)
   if (g_fanTransformsCached == 0) {
     for (i = 0; i < 8; i++) {
       D_00313020[i] = 0.0f;
-      node_copy_front_matrix(D_00312DE8[i], D_00312E20[i]);
+      node_copy_front_matrix(D_00312DE8[i], g_fanBaseMatrices[i]);
     }
     g_fanTransformsCached = 1;
   }
@@ -141,7 +141,7 @@ void update_ceiling_fans(void)
     }
     func_0012F120(rot);
     func_0012FE20(rot, 0, *(int *)&D_00313020[i], 0);
-    src = D_00312E20[i][0];
+    src = g_fanBaseMatrices[i][0];
     m[0][0] = src[0];
     m[0][1] = src[1];
     m[0][2] = src[2];
