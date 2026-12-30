@@ -169,7 +169,7 @@ void __cdecl _func_0007A350(void)
     extern int D_0030809C;
     int particle_mesh_create(...);
     int particle_system_create(...);
-    int func_0011E830(...);
+    int particle_mesh_set_system(...);
     int func_0011DEF0(...);
     int node_link(...);
     union { double align; int s[0x3d]; } u;
@@ -200,7 +200,7 @@ void __cdecl _func_0007A350(void)
         s[0x3b] = 0x58;
         *(int *)(D_002FA688 + off) = particle_mesh_create(&D_001D6570, s);
         *(int *)(D_002FA68C + off) = particle_system_create(&D_001D6560, 100, *(int *)(D_002FA688 + off), *(int *)(*(int *)(D_002FA688 + off) + 0x14c));
-        func_0011E830(*(int *)(D_002FA688 + off), *(int *)(D_002FA68C + off));
+        particle_mesh_set_system(*(int *)(D_002FA688 + off), *(int *)(D_002FA68C + off));
         func_0011DEF0(*(int *)(D_002FA68C + off));
         *(int *)(D_002FA690 + off) = z;
         node_link(D_0030809C, *(int *)(D_002FA688 + off), 8);

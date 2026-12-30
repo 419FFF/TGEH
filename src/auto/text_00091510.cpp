@@ -477,7 +477,7 @@ void func_000920F0(void)
     extern int D_00306E3C, D_00306E40, D_00306E38, D_0030809C;
     int particle_mesh_create(...);
     int particle_system_create(...);
-    int func_0011E830(...);
+    int particle_mesh_set_system(...);
     int func_0011DEF0(...);
     int node_link(...);
     __declspec(align(8)) int s[0x3d];
@@ -499,7 +499,7 @@ void func_000920F0(void)
     s[0x3b] = 0x58;
     D_00306E3C = particle_mesh_create(&D_001D714C, s);
     D_00306E40 = particle_system_create(&D_001D7140, 0xf, D_00306E3C, *(int *)(D_00306E3C + 0x14c));
-    func_0011E830(D_00306E3C, D_00306E40);
+    particle_mesh_set_system(D_00306E3C, D_00306E40);
     func_0011DEF0(D_00306E40);
     node_link(D_0030809C, D_00306E3C, 8);
     D_00306E38 = 0;

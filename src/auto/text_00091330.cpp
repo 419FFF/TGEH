@@ -41,7 +41,7 @@ void _func_000913A0(int *p1, int *p2)
   extern char D_001D5814, D_001D712C;
   extern int D_00326110, D_0030809C;
   int object_create(...); int func_0013E469(...); int particle_mesh_create(...); int particle_system_create(...);
-  int func_0011E830(...); int func_0011DEF0(...); int node_link(...); int func_0012F120(...);
+  int particle_mesh_set_system(...); int func_0011DEF0(...); int node_link(...); int func_0012F120(...);
   int node_set_matrix(...); int node_commit_matrix(...);
   int a[61];
   char buf[256];
@@ -63,7 +63,7 @@ void _func_000913A0(int *p1, int *p2)
   func_0013E469(buf, &D_001D712C, p1[0] = p2[0]);
   p1[2] = particle_mesh_create(buf, a);
   p1[1] = p1[4] = particle_system_create(p1[0], p2[2], p1[2], *(int *)(p1[2] + 0x14c));
-  func_0011E830(p1[2], p1[1]);
+  particle_mesh_set_system(p1[2], p1[1]);
   func_0011DEF0(p1[4]);
   node_link(D_0030809C, p1[3], 8);
   node_link(p1[3], p1[2], 8);

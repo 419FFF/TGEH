@@ -368,7 +368,7 @@ void func_001093A0(int owner, int *path_in)
   int func_0011E480(...);
   extern int D_00325228[];
   int particle_system_restart(...);
-  int func_0011E830(...);
+  int particle_mesh_set_system(...);
   int func_00110550(...);
   extern int D_003252A8;
   int attrs[61];
@@ -413,7 +413,7 @@ void func_001093A0(int owner, int *path_in)
     D_00325268[D_003252A8] = particle_mesh_create((s32)name, attrs);
     D_00325228[D_003252A8] = func_0011E480(name, 300);
     particle_system_restart(D_00325228[D_003252A8]);
-    func_0011E830(D_00325268[D_003252A8], D_00325228[D_003252A8]);
+    particle_mesh_set_system(D_00325268[D_003252A8], D_00325228[D_003252A8]);
     func_00110550(owner, D_00325268[D_003252A8], 8);
     D_003252A8 = D_003252A8 + 1;
   }

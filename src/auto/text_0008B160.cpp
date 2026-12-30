@@ -372,7 +372,7 @@ void func_0008BAE0(void)
   int particle_mesh_create(...);
   extern undefined D_001D6ED4;
   int particle_system_create(...);
-  int func_0011E830(...);
+  int particle_mesh_set_system(...);
   extern undefined D_001D6EC0;
   extern unsigned int D_002FE018,D_002FE024; extern int D_002FE01C,D_002FE028,D_0030809C;
   extern char D_002FE020,D_002FE02C,D_001D6E98,D_001D6EAC;
@@ -414,7 +414,7 @@ void func_0008BAE0(void)
   D_002FE018 = particle_mesh_create(((undefined *)&D_001D6ED4),params);
   D_002FE01C = particle_system_create(((undefined *)&D_001D6E98),0x32,D_002FE018,*(undefined4 *)(D_002FE018 + 0x14c)
                                );
-  func_0011E830(D_002FE018,D_002FE01C);
+  particle_mesh_set_system(D_002FE018,D_002FE01C);
   func_0011DEF0(D_002FE01C);
   D_002FE020 = 0;
   node_link(D_0030809C,D_002FE018,8);
@@ -450,7 +450,7 @@ void func_0008BAE0(void)
   D_002FE024 = particle_mesh_create(((undefined *)&D_001D6EC0),params);
   D_002FE028 = particle_system_create(((undefined *)&D_001D6EAC),0x32,D_002FE024,*(undefined4 *)(D_002FE024 + 0x14c)
                                );
-  func_0011E830(D_002FE024,D_002FE028);
+  particle_mesh_set_system(D_002FE024,D_002FE028);
   func_0011DEF0(D_002FE028);
   D_002FE02C = 0;
   node_link(D_0030809C,D_002FE024,8);

@@ -562463,6 +562463,7 @@
   "func_0011DED0": "particle_system_restart",
   "func_0011DF50": "particle_emitter_update",
   "func_0011E4A0": "draw_screen_quad",
+  "func_0011E830": "particle_mesh_set_system",
   "func_0011E840": "particle_mesh_create",
   "func_0011F270": "spline_eval",
   "func_0011F890": "light_create",

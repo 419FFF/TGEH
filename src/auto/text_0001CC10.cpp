@@ -71,7 +71,7 @@ void func_0001CC10(char *obj)
    instance setup. Returns the new object. */
 char *_func_0001CE80(char *input, int param)
 {
-    int func_00116A90(...), func_0009C7A0(...), func_001313C0(...), particle_mesh_create(...), stricmp_ci(...), func_0011E7E0(...), func_00117100(...), func_0011E800(...), func_00117130(...), particle_system_create(...), func_0011E830(...), func_0001D2D0(...), func_0011E3A0(...), func_0011E9E0(...), func_0001CC10(...);
+    int func_00116A90(...), func_0009C7A0(...), func_001313C0(...), particle_mesh_create(...), stricmp_ci(...), func_0011E7E0(...), func_00117100(...), func_0011E800(...), func_00117130(...), particle_system_create(...), particle_mesh_set_system(...), func_0001D2D0(...), func_0011E3A0(...), func_0011E9E0(...), func_0001CC10(...);
     void func_0001C990(char *);
     extern char D_001D2DDC, D_001D302C, D_001D3024, D_001D301C, D_001D3014, D_001D3008, D_001D2F4C, D_001D2F40, D_001D2F38, D_001D2F30, D_001D2F28;
     extern float float_0_0;
@@ -100,14 +100,14 @@ char *_func_0001CE80(char *input, int param)
         }
         *(int *)(obj + 0x2c) = resource;
         int inst = particle_system_create(name, state[25], resource, *(int *)(resource + 0x14c));
-        *(int *)(obj + 0x110) = inst; func_0011E830(*(int *)(obj + 0x2c), inst);
+        *(int *)(obj + 0x110) = inst; particle_mesh_set_system(*(int *)(obj + 0x2c), inst);
         func_0001D2D0(obj); func_0011E3A0(*(int *)(obj + 0x110), param);
     } else {
         state[27] = 0x30;
         int resource = particle_mesh_create(&D_001D3014, config.bytes);
         *(int *)(obj + 0x2c) = resource; func_0011E7E0(resource); func_00117100(); func_0011E800(*(int *)(obj + 0x2c)); func_00117130();
         memset(&zero, 0, 132); zero.x[0] = state[25];
-        int inst = func_0011E9E0(&zero); *(int *)(obj + 0x110) = inst; func_0011E830(*(int *)(obj + 0x2c), inst); func_0001CC10(obj);
+        int inst = func_0011E9E0(&zero); *(int *)(obj + 0x110) = inst; particle_mesh_set_system(*(int *)(obj + 0x2c), inst); func_0001CC10(obj);
     }
     func_0001C990(obj); return obj;
 }

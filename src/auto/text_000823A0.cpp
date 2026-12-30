@@ -14,7 +14,7 @@ void func_000823A0(void)
   extern int D_001D67F8, D_0030809C;
   extern int D_002FBB0C;
   extern char D_002FBB04;
-  int particle_mesh_create(...), particle_system_create(...), func_0011E830(...), func_0011DEF0(...), node_link(...);
+  int particle_mesh_create(...), particle_system_create(...), particle_mesh_set_system(...), func_0011DEF0(...), node_link(...);
   __declspec(align(8)) int s[0x3d];
   memset(s, 0, sizeof(s));
   s[0x24] = 2;
@@ -30,7 +30,7 @@ void func_000823A0(void)
   s[0x3b] = 0x58;
   D_002FBB08 = particle_mesh_create("__GroundFallSmoke", s);
   D_002FBB0C = particle_system_create(&D_001D67F8, 0x28, D_002FBB08, *(int *)(D_002FBB08 + 0x14c));
-  func_0011E830(D_002FBB08, D_002FBB0C);
+  particle_mesh_set_system(D_002FBB08, D_002FBB0C);
   func_0011DEF0(D_002FBB0C);
   node_link(D_0030809C, D_002FBB08, 8);
   D_002FBB04 = 0;

@@ -398,7 +398,7 @@ void func_0011E800(int param_1)
   return;
 }
 
-void func_0011E830(int param_1, undefined4 param_2)
+void particle_mesh_set_system(int param_1, undefined4 param_2)
 {
   *(undefined4 *)(param_1 + 0x158) = param_2;
   return;
