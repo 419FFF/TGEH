@@ -5,6 +5,7 @@ extern "C" __declspec(dllimport) int __stdcall XeUnloadSection(int);
 extern "C" __declspec(dllimport) unsigned char XboxHDKey[];
 
 #include <string.h>
+#include "xbox_file.h"
 union LI64 { struct { unsigned long lo; long hi; } p; long long q; };
 typedef long (__stdcall *NtQueryFn)(void*, void*, unsigned long, unsigned long, unsigned long);
 typedef long (__stdcall *NtSetFn)(void*, void*, unsigned long, unsigned long, unsigned long);
@@ -302,72 +303,75 @@ int __stdcall func_0010BF0E(void *h,int *out){int __stdcall func_0010BED0(void*,
 typedef long (__stdcall *NtCreateFn)(void*, unsigned long, void*, void*, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long);
 extern "C" NtCreateFn __imp__NtCreateFile;
 #pragma optimize("s", on)
-unsigned int __stdcall xbox_create_file_a(const char *name, unsigned int access, unsigned int share, void *sa, int disp, unsigned int flags, void *tmpl)
+// Translate CreateFileA arguments to NtCreateFile and report Win32 errors for the resulting disposition.
+unsigned int __stdcall xbox_create_file_a(const char *name, unsigned int access, unsigned int share, void *securityAttributes, int disposition, unsigned int flags, void *templateFile)
 {
-  unsigned short ansi[4];
-  unsigned long attr[3];
-  unsigned long iosb[2];
+  XboxAnsiString ansi;
+  XboxObjectAttributes attr;
+  XboxIoStatusBlock iosb;
   unsigned long handle;
-  unsigned long opts;
+  unsigned long options;
   long status;
-  unsigned int create;
-  int slash;
-  switch (disp)
+  unsigned int ntDisposition;
+  int trailingSlash;
+  switch (disposition)
   {
-    case 1:
-      create = 2;
+    case X_CREATE_NEW:
+      ntDisposition = X_FILE_CREATE;
       break;
-    case 2:
-      create = 5;
+    case X_CREATE_ALWAYS:
+      ntDisposition = X_FILE_OVERWRITE_IF;
       break;
-    case 3:
-      create = 1;
+    case X_OPEN_EXISTING:
+      ntDisposition = X_FILE_OPEN;
       break;
-    case 4:
-      create = 3;
+    case X_OPEN_ALWAYS:
+      ntDisposition = X_FILE_OPEN_IF;
       break;
-    case 5:
-      create = 4;
-      if (access & 0x40000000)
+    case X_TRUNCATE_EXISTING:
+      ntDisposition = X_FILE_OVERWRITE;
+      if (access & X_GENERIC_WRITE)
         break;
     default:
-      xbox_set_last_nt_error(0xc000000d);
-      return 0xffffffff;
+      xbox_set_last_nt_error(X_STATUS_INVALID_PARAMETER);
+      return X_INVALID_HANDLE;
   }
 
-  RtlInitAnsiString(ansi, name);
-  if (ansi[0] > 1 && name[ansi[0] - 1] == '\\')
-    slash = 1;
+  RtlInitAnsiString(&ansi, name);
+  if (ansi.length > 1 && name[ansi.length - 1] == '\\')
+    trailingSlash = 1;
   else
-    slash = 0;
-  attr[0] = 0xfffffffd;
-  attr[1] = (unsigned long) ansi;
-  attr[2] = 0x40;
-  opts = ((((((((((flags >> 4) & 0x8000000) | (flags & 0x20000000)) >> 1) | (flags & 0x8000000)) >> 8) | (flags & 0x10000000)) >> 6) | (flags & 0x2000000)) >> 0xb) | ((~(flags >> 0x19)) & 0x20);
-  if (flags & 0x4000000)
+    trailingSlash = 0;
+  attr.rootDirectory = X_DOS_DEVICES_DIRECTORY;
+  attr.name = &ansi;
+  attr.attributes = X_OBJ_CASE_INSENSITIVE;
+  options = ((((((((((flags >> 4) & 0x8000000) | (flags & X_FLAG_NO_BUFFERING)) >> 1) | (flags & X_FLAG_SEQUENTIAL_SCAN)) >> 8) |
+             (flags & X_FLAG_RANDOM_ACCESS)) >> 6) | (flags & X_FLAG_BACKUP_SEMANTICS)) >> 0xb) |
+             ((~(flags >> 0x19)) & X_FILE_SYNCHRONOUS_IO_NONALERT);
+  if (flags & X_FLAG_DELETE_ON_CLOSE)
   {
-    opts |= 0x1000;
-    access |= 0x10000;
+    options |= X_FILE_DELETE_ON_CLOSE;
+    access |= X_DELETE;
   }
-  if (!(flags & 0x2000000))
-    opts |= 0x40;
-  status = __imp__NtCreateFile(&handle, access | 0x100080, attr, iosb, 0, flags & 0x7fa7, share, create, opts);
+  if (!(flags & X_FLAG_BACKUP_SEMANTICS))
+    options |= X_FILE_NON_DIRECTORY_FILE;
+  status = __imp__NtCreateFile(&handle, access | (X_SYNCHRONIZE | X_FILE_READ_ATTRIBUTES), &attr, &iosb, 0, flags & X_FILE_ATTRIBUTE_MASK, share, ntDisposition, options);
   if (status < 0)
   {
     xbox_set_last_nt_error(status);
-    if (status == 0xc0000035)
-      xbox_set_last_error(0x50);
-    else if (status == 0xc00000ba)
+    if (status == X_STATUS_OBJECT_NAME_COLLISION)
+      xbox_set_last_error(X_ERROR_FILE_EXISTS);
+    else if (status == X_STATUS_FILE_IS_A_DIRECTORY)
     {
-      if (slash)
-        xbox_set_last_error(3);
+      if (trailingSlash)
+        xbox_set_last_error(X_ERROR_PATH_NOT_FOUND);
       else
-        xbox_set_last_error(5);
+        xbox_set_last_error(X_ERROR_ACCESS_DENIED);
     }
-    return 0xffffffff;
+    return X_INVALID_HANDLE;
   }
-  if ((disp == 2 && iosb[1] == 3) || (disp == 4 && iosb[1] == 1))
-    xbox_set_last_error(0xb7);
+  if ((disposition == X_CREATE_ALWAYS && iosb.information == X_FILE_OVERWRITTEN) || (disposition == X_OPEN_ALWAYS && iosb.information == X_FILE_OPENED))
+    xbox_set_last_error(X_ERROR_ALREADY_EXISTS);
   else
     xbox_set_last_error(0);
   return handle;
