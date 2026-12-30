@@ -14,7 +14,7 @@ void func_000823A0(void)
   extern int D_001D67F8, D_0030809C;
   extern int D_002FBB0C;
   extern char D_002FBB04;
-  int func_0011E840(...), func_0011DD60(...), func_0011E830(...), func_0011DEF0(...), node_link(...);
+  int particle_mesh_create(...), func_0011DD60(...), func_0011E830(...), func_0011DEF0(...), node_link(...);
   __declspec(align(8)) int s[0x3d];
   memset(s, 0, sizeof(s));
   s[0x24] = 2;
@@ -28,7 +28,7 @@ void func_000823A0(void)
   s[0x39] = 0x28;
   strcpy((char *)s, "sprites/whitecloud.tga");
   s[0x3b] = 0x58;
-  D_002FBB08 = func_0011E840("__GroundFallSmoke", s);
+  D_002FBB08 = particle_mesh_create("__GroundFallSmoke", s);
   D_002FBB0C = func_0011DD60(&D_001D67F8, 0x28, D_002FBB08, *(int *)(D_002FBB08 + 0x14c));
   func_0011E830(D_002FBB08, D_002FBB0C);
   func_0011DEF0(D_002FBB0C);

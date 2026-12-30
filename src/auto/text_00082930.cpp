@@ -98,7 +98,7 @@ void func_00082B80(void)
     extern int D_001D670C, D_001D6710, D_001D6714, D_001D6718, D_001D671C;
     extern int D_001D6828, D_001D681C;
     extern int D_002FBB1C, D_002FBB20, D_002FBB14, D_0030809C;
-    int func_0011E840(...);
+    int particle_mesh_create(...);
     int func_0011DD60(...);
     int func_0011E830(...);
     int func_0011DEF0(...);
@@ -120,7 +120,7 @@ void func_00082B80(void)
     s[3] = D_001D6718;
     s[4] = D_001D671C;
     s[0x3b] = 0x58;
-    D_002FBB18 = func_0011E840(&D_001D6828, s);
+    D_002FBB18 = particle_mesh_create(&D_001D6828, s);
     D_002FBB1C = func_0011DD60(&D_001D681C, 0x14, D_002FBB18, *(int *)(D_002FBB18 + 0x14c));
     func_0011E830(D_002FBB18, D_002FBB1C);
     func_0011DEF0(D_002FBB1C);

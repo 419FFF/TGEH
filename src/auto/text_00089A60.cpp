@@ -262,7 +262,7 @@ void __cdecl _func_0008A000(void)
     extern char D_001D6E0C, D_001D6DF4;
     extern char D_002FDF70[], D_002FDF74[], D_002FDF78[];
     extern int D_0030809C;
-    int func_0011E840(...);
+    int particle_mesh_create(...);
     int func_0011DD60(...);
     int func_0011E830(...);
     int func_0011DEF0(...);
@@ -293,7 +293,7 @@ void __cdecl _func_0008A000(void)
         s[0x39] = 100;
         strcpy((char *)s, "sprites/trail_grey.tga");
         s[0x3b] = 0x58;
-        *(int *)(D_002FDF70 + off) = func_0011E840(&D_001D6E0C, s);
+        *(int *)(D_002FDF70 + off) = particle_mesh_create(&D_001D6E0C, s);
         *(int *)(D_002FDF74 + off) = func_0011DD60(&D_001D6DF4, 100, *(int *)(D_002FDF70 + off), *(int *)(*(int *)(D_002FDF70 + off) + 0x14c));
         func_0011E830(*(int *)(D_002FDF70 + off), *(int *)(D_002FDF74 + off));
         func_0011DEF0(*(int *)(D_002FDF74 + off));

@@ -341,7 +341,7 @@ void func_00083670(void)
   extern char D_001D6844, D_001D6840, D_002FBB38[], D_002FBB3C[], D_002FBB40[], D_002FBB44[];
   extern int D_002FBB88;
   extern int D_0030809C;
-  int func_0011E840(...);
+  int particle_mesh_create(...);
   int func_0011DD60(...);
   int func_0011E830(...);
   int func_0011DEF0(...);
@@ -377,7 +377,7 @@ void func_00083670(void)
     a[3] = D_001D6858;
     *(short *)&a[4] = D_001D685C;
     a[59] = 0x58;
-    r = func_0011E840(&D_001D6844, a);
+    r = particle_mesh_create(&D_001D6844, a);
     *(int *)(D_002FBB38 + k) = r;
     r = func_0011DD60(&D_001D6840, 0x1e, r, *(int *)(r + 0x14c));
     *(int *)(D_002FBB3C + k) = r;

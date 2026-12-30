@@ -404,7 +404,7 @@ void func_0011E830(int param_1, undefined4 param_2)
   return;
 }
 
-int func_0011E840(int param_1, char *param_2)
+int particle_mesh_create(int param_1, char *param_2)
 {
     extern int D_003281F0;
     int object_create(...);

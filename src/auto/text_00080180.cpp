@@ -26,7 +26,7 @@ int flies_create(int parent, int *pos, int *range)
   extern int D_002FBA00;
   int object_create(...);
   int func_00116A90(...);
-  int func_0011E840(...);
+  int particle_mesh_create(...);
   float func_00131760(void);
   int self;
   unsigned int i;
@@ -83,7 +83,7 @@ int flies_create(int parent, int *pos, int *range)
   s[3] = D_001D677C;
   *(short *)&s[4] = D_001D6780;
   s[0x3b] = 0;
-  *(int *)(self + 0x100) = func_0011E840(&D_001D6768, s);
+  *(int *)(self + 0x100) = particle_mesh_create(&D_001D6768, s);
   for (i = 0; i < 0x19; i++) {
     e = (unsigned char *)(*(int *)(*(int *)(self + 0x100) + 0x14c) + i * 0x30);
     *(int *)(e + 0x20) = 0x3fc00000;

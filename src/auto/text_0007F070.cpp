@@ -16,7 +16,7 @@ void func_0007F070(void)
   extern int D_002FB3E8[];
   extern char D_001D6720[];
   extern int D_001D670C, D_001D6710, D_001D6714, D_001D6718, D_001D671C;
-  int func_0011E840(...);
+  int particle_mesh_create(...);
   extern char D_001D6700, D_001D66F0;
   int node_link(...);
   extern int D_0030809C, D_002FB98C;
@@ -32,13 +32,13 @@ void func_0007F070(void)
   b[0x39] = 0x10; b[0] = D_001D670C; b[1] = D_001D6710; b[0x3a] = 0; b[2] = D_001D6714; b[3] = D_001D6718; b[4] = D_001D671C;
   p = &D_002FB3E8[1];
   do {
-    p[-1] = func_0011E840(&D_001D6700, a);
+    p[-1] = particle_mesh_create(&D_001D6700, a);
     *(int *)(p[-1] + 0xf4) = 2;
     *(int *)(p[-1] + 0xf8) = 2;
     *(int *)(p[-1] + 0x11c) = 1;
     *(int *)(p[-1] + 0x120) = 1;
     *(int *)(p[-1] + 0x10c) = 3;
-    p[0] = func_0011E840(&D_001D66F0, b);
+    p[0] = particle_mesh_create(&D_001D66F0, b);
     *(int *)(p[0] + 0xf4) = 2;
     *(int *)(p[0] + 0xf8) = 2;
     *(int *)(p[0] + 0x11c) = 4;

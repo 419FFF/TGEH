@@ -250,7 +250,7 @@ void func_00085370(void)
   extern int D_001D670C, D_001D6710, D_001D6714, D_001D6718, D_001D671C;
   extern char D_001D6B90, D_001D6B84, D_002FDD64[], D_002FDD68[], D_002FDD6C[], D_002FDD70[];
   extern int D_0030809C, D_002FDD94;
-  int func_0011E840(...); int func_0011DD60(...); int func_0011E830(...); int func_0011DEF0(...); int node_link(...);
+  int particle_mesh_create(...); int func_0011DD60(...); int func_0011E830(...); int func_0011DEF0(...); int node_link(...);
   int a[61];
   unsigned int k;
   int r;
@@ -273,7 +273,7 @@ void func_00085370(void)
   a[4] = D_001D671C;
   a[59] = 0x58;
   for (k = 0; k < 0x30; k += 0x10) {
-    r = func_0011E840(&D_001D6B90, a);
+    r = particle_mesh_create(&D_001D6B90, a);
     *(int *)(D_002FDD64 + k) = r;
     r = func_0011DD60(&D_001D6B84, 0x14, r, *(int *)(r + 0x14c));
     *(int *)(D_002FDD68 + k) = r;

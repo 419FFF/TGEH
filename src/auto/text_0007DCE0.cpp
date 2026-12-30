@@ -127,7 +127,7 @@ void explosion_pool_init(void)
   extern char D_001D66B8, D_001D66B0, D_002FADF8[], D_002FADFC[], D_002FAE00[], D_002FAE04[];
   extern int D_002FAE48;
   extern int D_0030809C;
-  int func_0011E840(...);
+  int particle_mesh_create(...);
   int func_0011DD60(...);
   int func_0011E830(...);
   int func_0011DEF0(...);
@@ -163,7 +163,7 @@ void explosion_pool_init(void)
     a[3] = D_001D66D0;
     *(short *)&a[4] = D_001D66D4;
     a[59] = 0x58;
-    r = func_0011E840(&D_001D66B8, a);
+    r = particle_mesh_create(&D_001D66B8, a);
     *(int *)(D_002FADF8 + k) = r;
     r = func_0011DD60(&D_001D66B0, 0x1e, r, *(int *)(r + 0x14c));
     *(int *)(D_002FADFC + k) = r;

@@ -21,7 +21,7 @@ void plasma_init(void)
   extern char D_001D9C28;
   extern int plasma_objs[];
   extern PlasmaSource D_00315190[];
-  int func_0011E840(...);
+  int particle_mesh_create(...);
   int node_link(...);
   int func_00131310(void);
   int desc[0x3d];
@@ -34,7 +34,7 @@ void plasma_init(void)
     desc[0x39] = 12;
     memcpy(desc, D_001D9C38, 25);
     for (plasma = 0; plasma < 16; plasma++) {
-      plasma_objs[plasma] = func_0011E840(&D_001D9C28, desc);
+      plasma_objs[plasma] = particle_mesh_create(&D_001D9C28, desc);
       *(int *)(plasma_objs[plasma] + 0xf4) = 2;
       *(int *)(plasma_objs[plasma] + 0xf8) = 2;
       *(int *)(plasma_objs[plasma] + 0x11c) = 1;
