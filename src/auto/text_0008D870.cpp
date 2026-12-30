@@ -27,7 +27,7 @@ void func_0008D870()
     extern unsigned char D_00334F50;
     extern float D_001D29F4, D_001D2CE0, D_001D66D8, D_001D6138, D_001D6F54, D_001D605C;
     extern char D_002FE0D0, D_003323A0;
-    extern int D_00329240, D_00329244;
+    extern int g_triangles_drawn, D_00329244;
     void render_apply_material(int *);
     void node_build_render_matrix(int, float *);
     float func_00131610(float, float);
@@ -109,7 +109,7 @@ void func_0008D870()
                 }
             }
             func_0014DD80();
-            D_00329240 += ((Grid *)&D_002FE0D0)[i].count * 200;
+            g_triangles_drawn += ((Grid *)&D_002FE0D0)[i].count * 200;
             D_00329244 += ((Grid *)&D_002FE0D0)[i].count * 400;
         }
     }

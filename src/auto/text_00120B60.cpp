@@ -31,7 +31,7 @@ void func_00120B80(undefined4 param_1, undefined4 param_2)
 void func_00120BA0(void)
 {
   int func_00136360(...);
-  extern undefined4 D_00329240;
+  extern undefined4 g_triangles_drawn;
   extern undefined4 D_00329244;
   extern undefined4 D_00329258;
   extern undefined4 D_00329268;
@@ -46,7 +46,7 @@ void func_00120BA0(void)
   extern undefined4 g_renderNodesSkipped;
   extern undefined4 g_renderNodesCulled;
   func_00136360();
-  D_00329240 = 0;
+  g_triangles_drawn = 0;
   D_00329244 = 0;
   D_00329258 = 0;
   D_00329268 = 0;
