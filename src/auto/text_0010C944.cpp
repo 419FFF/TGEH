@@ -265,7 +265,7 @@ void * __stdcall xbox_heap_coalesce_free_block(Heap *heap, void *block, unsigned
 }
 #pragma optimize("", on)
 
-void __stdcall func_0010CBE9(Heap *heap, HeapFreeEntry *block, unsigned long freeSize)
+void __stdcall xbox_heap_insert_free_block(Heap *heap, HeapFreeEntry *block, unsigned long freeSize)
 {
     unsigned short prevSize;
     unsigned long size;
@@ -442,7 +442,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
     freeFlags = freeBlock->Flags;
     if (freeSize + busy->Size < index)
     {
-      func_0010CBE9(heap, freeBlock, freeSize);
+      xbox_heap_insert_free_block(heap, freeBlock, freeSize);
       heap->TotalFreeSize += freeSize;
       return 0;
     }
@@ -531,7 +531,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
           heap->TotalFreeSize += freeSize;
         }
         else
-          func_0010CBE9(heap, split, freeSize);
+          xbox_heap_insert_free_block(heap, split, freeSize);
       }
     }
   }
@@ -573,7 +573,7 @@ static unsigned char __stdcall heap_grow_draft(Heap *heap, unsigned long flags, 
     freeFlags = freeBlock->Flags;
     if ((freeSize + busy->Size) < index)
     {
-      func_0010CBE9(heap, freeBlock, freeSize);
+      xbox_heap_insert_free_block(heap, freeBlock, freeSize);
       heap->TotalFreeSize += freeSize;
       return 0;
     }
@@ -676,7 +676,7 @@ static unsigned char __stdcall heap_grow_draft(Heap *heap, unsigned long flags, 
         }
         else
         {
-          func_0010CBE9(heap, split, freeSize);
+          xbox_heap_insert_free_block(heap, split, freeSize);
         }
       }
     }
@@ -744,7 +744,7 @@ unsigned char __stdcall func_0010D12C(Heap *heap, char *segment, unsigned char i
     ((HeapSegment *)segment)->LastEntry = first;
     first->PreviousSize = segSize;
     first->SegmentIndex = index;
-    func_0010CBE9(heap, first, (commit - (char *)first) >> 4);
+    xbox_heap_insert_free_block(heap, first, (commit - (char *)first) >> 4);
     return 1;
 }
 
@@ -771,7 +771,7 @@ void * __stdcall xbox_heap_extend(Heap *heap, unsigned long size)
                     void *r;
                     bytes >>= 4;
                     r = xbox_heap_coalesce_free_block(heap, blk, &bytes, 0);
-                    func_0010CBE9(heap, (HeapFreeEntry *)r, bytes);
+                    xbox_heap_insert_free_block(heap, (HeapFreeEntry *)r, bytes);
                     return r;
                 }
             }
@@ -814,12 +814,12 @@ void * __stdcall xbox_heap_extend(Heap *heap, unsigned long size)
 /* Frees a heap block. If the block covers whole pages that can go back to the
    system, those pages are decommitted (the free space around them is merged
    into the neighbouring free entries); otherwise the block goes to the normal
-   free path, func_0010CBE9. */
+   free path, xbox_heap_insert_free_block. */
 void __stdcall func_0010D3D1(Heap *heap, HeapFreeEntry *block, unsigned long freeSize)
 {
   if (*((int *) (((char *) heap) + 0x584)))
   {
-    func_0010CBE9(heap, block, freeSize);
+    xbox_heap_insert_free_block(heap, block, freeSize);
     return;
   }
   HeapFreeEntry *before = 0;
@@ -908,17 +908,17 @@ void __stdcall func_0010D3D1(Heap *heap, HeapFreeEntry *block, unsigned long fre
       }
       else
       {
-        func_0010CBE9(heap, block, freeSize);
+        xbox_heap_insert_free_block(heap, block, freeSize);
       }
     }
     else
     {
-      func_0010CBE9(heap, block, freeSize);
+      xbox_heap_insert_free_block(heap, block, freeSize);
     }
   }
   else
   {
-    func_0010CBE9(heap, block, freeSize);
+    xbox_heap_insert_free_block(heap, block, freeSize);
   }
 }
 #pragma optimize("", on)

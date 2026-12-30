@@ -562545,6 +562545,7 @@
   "func_0010C705": "xbox_heap_recycle_range",
   "func_0010C7B9": "xbox_heap_commit_pages",
   "func_0010C944": "xbox_heap_coalesce_free_block",
+  "func_0010CBE9": "xbox_heap_insert_free_block",
   "func_0010D24A": "xbox_heap_extend",
   "func_0010F1F7": "xbox_get_file_attributes_ex_a",
   "func_0010F726": "ExQueryNonVolatileSetting",

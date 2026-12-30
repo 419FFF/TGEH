@@ -91,7 +91,7 @@
     freeFlags = freeBlock->Flags;
     if (freeSize + busy->Size < index)
     {
-      func_0010CBE9(heap, freeBlock, freeSize);
+      xbox_heap_insert_free_block(heap, freeBlock, freeSize);
       heap->TotalFreeSize += freeSize;
       return 0;
     }
@@ -223,7 +223,7 @@
           heap->TotalFreeSize += freeSize;
         }
         else
-          func_0010CBE9(heap, split, freeSize);
+          xbox_heap_insert_free_block(heap, split, freeSize);
       }
     }
   }

@@ -123,7 +123,7 @@ EXTERN_C __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void *);
 EXTERN_C __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
 EXTERN_C __declspec(dllimport) long __stdcall NtFreeVirtualMemory(void **base, unsigned long *size, unsigned long type);
 void * __stdcall xbox_heap_coalesce_free_block(Heap *heap, void *block, unsigned long *size, char flags);
-void __stdcall func_0010CBE9(Heap *heap, HeapFreeEntry *block, unsigned long freeSize);
+void __stdcall xbox_heap_insert_free_block(Heap *heap, HeapFreeEntry *block, unsigned long freeSize);
 void __stdcall func_0010D3D1(Heap *heap, HeapFreeEntry *block, unsigned long freeSize);
 
 #define InsertTailList(head, entry) { \
@@ -542,7 +542,7 @@ SplitFreeBlock:
                                     InsertFreeBlock(heap, splitBlock, (unsigned short)freeSize);
                                     heap->TotalFreeSize += freeSize;
                                 } else {
-                                    func_0010CBE9(heap, splitBlock, freeSize);
+                                    xbox_heap_insert_free_block(heap, splitBlock, freeSize);
                                 }
                             }
                         }
@@ -672,7 +672,7 @@ unsigned char __stdcall func_0010E21A(void *heapHandle, unsigned long flags, voi
                     InsertNonDedicatedFreeBlock(heap, freeBlock, (unsigned short)freeSize);
                     heap->TotalFreeSize += freeSize;
                 } else {
-                    func_0010CBE9(heap, freeBlock, freeSize);
+                    xbox_heap_insert_free_block(heap, freeBlock, freeSize);
                 }
             } else {
                 func_0010D3D1(heap, freeBlock, freeSize);

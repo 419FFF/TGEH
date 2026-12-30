@@ -75,7 +75,7 @@ extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
 extern "C" __declspec(dllimport) long __stdcall NtFreeVirtualMemory(void **base, unsigned long *size, unsigned long type);
 extern "C" __declspec(dllimport) unsigned long __stdcall RtlCompareMemoryUlong(void *, unsigned long, unsigned long);
 extern "C" __declspec(dllimport) void __stdcall RtlRaiseException(HeapExceptionRecord *);
-void __stdcall func_0010CBE9(Heap *heap, HeapFreeEntry *block, unsigned long freeSize);
+void __stdcall xbox_heap_insert_free_block(Heap *heap, HeapFreeEntry *block, unsigned long freeSize);
 HeapEntryExtra *__stdcall func_0010CCE3(HeapFreeEntry *busy);
 unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeEntry *busy, unsigned long size, unsigned long index);
 void *__stdcall func_0010DA9F(void *heapHandle, unsigned long flags, unsigned long size);
