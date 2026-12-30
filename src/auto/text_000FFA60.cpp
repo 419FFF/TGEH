@@ -258,7 +258,7 @@ void func_00100400(undefined4 param_1, undefined2 param_2, undefined2 param_3)
 }
 
 #pragma optimize("y", on)
-unsigned char func_00100430(int a,int b){int func_0011BDD0(...);float func_001165C0(...);extern float D_001D314C;int func_00129C70(...);extern int D_00326898;int func_0012F120(...);int floor_float_to_int(float);int func_0013BB50(...);
+unsigned char func_00100430(int a,int b){int func_0011BDD0(...);float object_get_anim_phase(...);extern float D_001D314C;int func_00129C70(...);extern int D_00326898;int func_0012F120(...);int floor_float_to_int(float);int func_0013BB50(...);
   float value;
   __declspec(align(16)) float temp[16];
   int item;
@@ -266,7 +266,7 @@ unsigned char func_00100430(int a,int b){int func_0011BDD0(...);float func_00116
   float *slot;
   double d;
   item=*(int*)(func_0011BDD0(*(int*)(b+0xe0),0)+8)+*(int*)(a+0x4c)*0x30;
-  value=func_001165C0(a)*D_001D314C;
+  value=object_get_anim_phase(a)*D_001D314C;
   id=*(unsigned short*)(a+0x52);
   func_00129C70(*(int*)(item+4),id,((int*)&D_00326898)[id]);
   func_0012F120(temp);

@@ -7,7 +7,7 @@ void update_counter_digit_wheels(void)
 {
   extern unsigned int g_digitCounterValue;
   extern int g_counterDigitWheels[];
-  float func_001165C0(int);
+  float object_get_anim_phase(int);
   int floor_float_to_int(float);
   float fabs_f(float);
   int func_00116610(int);
@@ -21,7 +21,7 @@ void update_counter_digit_wheels(void)
   digits[1] = (float)((g_digitCounterValue / 10) % 10) * 0.1f;
   digits[2] = (float)(g_digitCounterValue % 10) * 0.1f;
   for (i = 0; i < 3; i++) {
-    pos = func_001165C0(g_counterDigitWheels[i]);
+    pos = object_get_anim_phase(g_counterDigitWheels[i]);
     if (i == 0)
       pos += 0.3f;
     pos = pos - (float)floor_float_to_int(pos);

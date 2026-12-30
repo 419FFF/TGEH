@@ -705,7 +705,7 @@ void _func_00116590(void *p, unsigned int value)
     _func_00115FC0(p, f);
 }
 
-float func_001165C0(char *p)
+float object_get_anim_phase(char *p)
 {
     char *o = *(char **)(p + 4);
     void *q = *(void **)(o + 8);

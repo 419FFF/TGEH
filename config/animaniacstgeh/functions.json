@@ -562531,6 +562531,7 @@
   "func_00113F50": "anim_blend_skin_matrices",
   "func_00115170": "mesh_get_bone_matrix",
   "func_001160E0": "object_play_anim_range",
+  "func_001165C0": "object_get_anim_phase",
   "func_00116E50": "heap_realloc",
   "func_00116FB0": "heap_free",
   "func_00117C70": "weld_model_build",

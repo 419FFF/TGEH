@@ -70,9 +70,9 @@ int func_00127A70(int p) { return *(int *)(*(int *)(p + 0xc) + 0x4c) - 1; }
 
 unsigned char func_00127A80(int param1, int param2)
 {
-  float func_001165C0(...);
+  float object_get_anim_phase(...);
   int func_00131460(float);
-  unsigned int index = func_00131460(func_001165C0(param1));
+  unsigned int index = func_00131460(object_get_anim_phase(param1));
   unsigned int count = *(unsigned int *)(param1 + 0x4c);
   if (index >= count) index = count - 1;
   *(unsigned short *)(param2 + 0xfc) = *(unsigned char *)(*(int *)(param1 + 0x50) + index);
