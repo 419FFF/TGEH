@@ -2,12 +2,15 @@
 #include "common.h"
 #include "ghidra.h"
 #include <string.h>
+#include "gas_pump.h"
+#include "node_hierarchy.h"
 struct S_00026510 {
   int a, b, c, d, e, f, g;
   void init() { a = 0; b = 0; c = 0; d = 0; e = 0; f = 0; g = 0; }
 };
 
-void gas_pump_init(int param_1)
+// Move the gas emitter to the scene root and randomize its offset when both scale limits are set.
+void gas_pump_init(int pump)
 {
   int func_00116A90(...);
   int object_find_descendant(...);
@@ -27,46 +30,46 @@ void gas_pump_init(int param_1)
   int set_actor_model_path(...);
   int actor_build_anim_set(...);
   int set_asset_path(...);
-  int *model = (int *)(param_1 + 0x2c);
-  int *piVar1;
-  int iVar2;
-  float *pfVar3;
-  float *pfVar4;
-  __declspec(align(16)) char local_90[64];
-  char local_50[64];
+  int *model = (int *)(pump + 0x2c);
+  GasPumpState *state;
+  int result;
+  float *minScale;
+  float *maxScale;
+  __declspec(align(16)) char emitterMatrix[64];
+  char pumpMatrix[64];
 
-  piVar1 = (int *)func_00116A90(0x1c, 1, 1);
-  *(int **)(param_1 + 0x110) = piVar1;
-  memset(piVar1, 0, 0x1c);
-  iVar2 = object_find_descendant(param_1, str_gas_emitter);
-  *piVar1 = iVar2;
-  node_unlink(*model, *(int *)(iVar2 + 0x2c));
-  iVar2 = node_get_scene(*model);
-  node_link(*(int *)(iVar2 + 0xe0), *(int *)(*piVar1 + 0x2c), 8);
-  iVar2 = *(int *)(*(int *)(*piVar1 + 0x2c) + 0x158);
-  piVar1[1] = iVar2;
-  emitter_reset(iVar2);
-  pfVar3 = (float *)object_get_property(param_1, sScaleMin, 0);
-  pfVar4 = (float *)object_get_property(param_1, sScaleMax, 0);
-  if (pfVar3 && pfVar4) {
-    node_copy_front_matrix(*model, local_50);
-    *(float *)&piVar1[5] = (*pfVar4 - *pfVar3) * func_00131760() + *pfVar3;
-    node_copy_front_matrix(*(int *)(*piVar1 + 0x2c), local_90);
-    matrix_multiply_inverse_rigid_in_place(local_90, local_50);
-    vec3_scale_in_place(local_90 + 0x30, piVar1[5]);
-    MatrixMultiplyInPlace(local_90, local_50);
-    node_set_matrix(*(int *)(*piVar1 + 0x2c), local_90, 0);
-    node_commit_matrix(*(int *)(*piVar1 + 0x2c));
-    *(char *)((int)piVar1 + 0x1a) = 0;
+  state = (GasPumpState *)func_00116A90(sizeof(GasPumpState), 1, 1);
+  *(GasPumpState **)(pump + 0x110) = state;
+  memset(state, 0, sizeof(GasPumpState));
+  result = object_find_descendant(pump, str_gas_emitter);
+  state->emitter = result;
+  node_unlink(*model, *(int *)(result + 0x2c));
+  result = node_get_scene(*model);
+  node_link(*(int *)(result + 0xe0), *(int *)(state->emitter + 0x2c), NODE_CHILD_SKIP_BOUNDS);
+  result = *(int *)(*(int *)(state->emitter + 0x2c) + 0x158);
+  state->emitterData = result;
+  emitter_reset(result);
+  minScale = (float *)object_get_property(pump, sScaleMin, 0);
+  maxScale = (float *)object_get_property(pump, sScaleMax, 0);
+  if (minScale && maxScale) {
+    node_copy_front_matrix(*model, pumpMatrix);
+    state->scale = (*maxScale - *minScale) * func_00131760() + *minScale;
+    node_copy_front_matrix(*(int *)(state->emitter + 0x2c), emitterMatrix);
+    matrix_multiply_inverse_rigid_in_place(emitterMatrix, pumpMatrix);
+    vec3_scale_in_place(emitterMatrix + 0x30, state->scaleBits);
+    MatrixMultiplyInPlace(emitterMatrix, pumpMatrix);
+    node_set_matrix(*(int *)(state->emitter + 0x2c), emitterMatrix, 0);
+    node_commit_matrix(*(int *)(state->emitter + 0x2c));
+    state->useDefaultScale = 0;
   } else {
-    *(char *)((int)piVar1 + 0x1a) = 1;
+    state->useDefaultScale = 1;
   }
-  iVar2 = object_get_property(param_1, sAnimationFramesStand, 0);
-  piVar1[2] = iVar2;
-  set_actor_model_path(param_1);
-  iVar2 = actor_build_anim_set(param_1, str_pump_gas);
-  piVar1[3] = iVar2;
+  result = object_get_property(pump, sAnimationFramesStand, 0);
+  state->standFrames = result;
+  set_actor_model_path(pump);
+  result = actor_build_anim_set(pump, str_pump_gas);
+  state->pumpAnimation = result;
   set_asset_path(D_001D29C7);
-  *(char *)(piVar1 + 6) = 1;
-  piVar1[4] = 0x40a00000;
+  state->active = 1;
+  *(int *)&state->unk_10 = 0x40a00000;
 }
