@@ -94,13 +94,13 @@ void func_000A8AC0()
 
 void __cdecl _func_000A8E00(void)
 {
-    extern int _D_00312E0C;
+    extern int g_counterDigitWheels;
     extern int _D_00312E10;
     extern int _D_00312E14;
     extern int _D_00312E08;
     extern int __cdecl _func_001160B0(int);
     extern int __cdecl _func_00100730(int);
-    _func_001160B0(_D_00312E0C);
+    _func_001160B0(g_counterDigitWheels);
     _func_001160B0(_D_00312E10);
     _func_001160B0(_D_00312E14);
     _func_00100730(_D_00312E08);
@@ -171,7 +171,7 @@ void __cdecl _func_000A8FD0(unsigned int v)
 {
     extern unsigned int g_digitCounterValue;
     extern float float_0_1, _D_001D28C0;
-    extern int _D_00312E0C, _D_00312E10, _D_00312E14;
+    extern int g_counterDigitWheels, _D_00312E10, _D_00312E14;
     extern int __cdecl _func_00116610(int);
     extern int __cdecl _func_00116130(int, float);
     float f[3];
@@ -179,10 +179,10 @@ void __cdecl _func_000A8FD0(unsigned int v)
     f[0] = (float)((v / 100) % 10) * float_0_1 - _D_001D28C0;
     f[1] = (float)((v / 10) % 10) * float_0_1;
     f[2] = (float)(v % 10) * float_0_1;
-    _func_00116610(_D_00312E0C);
+    _func_00116610(g_counterDigitWheels);
     _func_00116610(_D_00312E10);
     _func_00116610(_D_00312E14);
-    _func_00116130(_D_00312E0C, f[0] * 100.0f);
+    _func_00116130(g_counterDigitWheels, f[0] * 100.0f);
     _func_00116130(_D_00312E10, f[1] * 100.0f);
     _func_00116130(_D_00312E14, f[2] * 100.0f);
 }

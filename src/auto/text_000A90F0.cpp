@@ -6,7 +6,7 @@
 void update_counter_digit_wheels(void)
 {
   extern unsigned int g_digitCounterValue;
-  extern int D_00312E0C[];
+  extern int g_counterDigitWheels[];
   float func_001165C0(int);
   int func_001313C0(float);
   float fabs_f(float);
@@ -21,19 +21,19 @@ void update_counter_digit_wheels(void)
   digits[1] = (float)((g_digitCounterValue / 10) % 10) * 0.1f;
   digits[2] = (float)(g_digitCounterValue % 10) * 0.1f;
   for (i = 0; i < 3; i++) {
-    pos = func_001165C0(D_00312E0C[i]);
+    pos = func_001165C0(g_counterDigitWheels[i]);
     if (i == 0)
       pos += 0.3f;
     pos = pos - (float)func_001313C0(pos);
     delta = pos - digits[i];
     if (!(fabs_f(delta) < 0.02f) && !(fabs_f(delta) > 0.98f)) {
-      func_001160E0(D_00312E0C[i], 5, 0, 100, 0.1f);
+      func_001160E0(g_counterDigitWheels[i], 5, 0, 100, 0.1f);
       if (i == 0)
-        func_00116130(D_00312E0C[0], (pos - 0.3f) * 100.0f);
+        func_00116130(g_counterDigitWheels[0], (pos - 0.3f) * 100.0f);
       else
-        func_00116130(D_00312E0C[i], pos * 100.0f);
+        func_00116130(g_counterDigitWheels[i], pos * 100.0f);
     } else {
-      func_00116610(D_00312E0C[i]);
+      func_00116610(g_counterDigitWheels[i]);
     }
   }
 }
@@ -80,7 +80,7 @@ void _func_000A92B0(void)
   int sound_find_by_path(const char *);
   int func_00064190(void);
   extern char D_001D7CDC[], D_001D7CD4[], D_001D7CC0[], D_001D7CAC[], D_001D7CA0[], D_001D7C94[], D_001D7C88[], D_001D7C7C[], D_001D7C70[], D_001D7C64[], D_001D7C54[], D_001D7C44[], D_001D7C34[], D_001D7C2C[], D_001D7C24[], D_001D7C1C[], D_001D7C14[], D_001D7C0C[], D_001D7BFC[], D_001D7BF4[], D_001D7BEC[], D_001D7BE0[], D_001D7BD4[], D_001D7AB8[], D_001D697C[], D_001D7AAC[], D_001D7BC4[], D_001D7BBC[], D_001D7304[], D_001D7BAC[], D_001D7B9C[], D_001D7B8C[], D_001D7B74[];
-  extern int D_00308158, g_fanNodes, D_00312DEC, D_00312DF0, D_00312DF4, D_00312DF8, D_00312DFC, D_00312E00, D_00312E04, D_00312DD0, D_00312DD4, D_00312DD8, D_00312E0C, D_00312E10, D_00312E14, D_00312E08, D_0031304C, D_00313050, D_00313054, D_00313058, D_00312E18, D_00313048, D_00312DE0, D_00312DE4;
+  extern int D_00308158, g_fanNodes, D_00312DEC, D_00312DF0, D_00312DF4, D_00312DF8, D_00312DFC, D_00312E00, D_00312E04, D_00312DD0, D_00312DD4, D_00312DD8, g_counterDigitWheels, D_00312E10, D_00312E14, D_00312E08, D_0031304C, D_00313050, D_00313054, D_00313058, D_00312E18, D_00313048, D_00312DE0, D_00312DE4;
   extern float float_0_0;
   static int g_fanTransformsCached;
   int obj_id;
@@ -100,10 +100,10 @@ void _func_000A92B0(void)
   D_00312DD0 = func_00110300(*(int *)(D_00308158 + 0x2c), (g_fanTransformsCached = 0, D_001D7C54), 0);
   D_00312DD4 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7C44, 0);
   D_00312DD8 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7C34, 0);
-  D_00312E0C = func_00100400(0, 1, 0);
+  g_counterDigitWheels = func_00100400(0, 1, 0);
   D_00312E10 = func_00100400(0, 1, 0);
   D_00312E14 = func_00100400(0, 1, 0);
-  func_0011AF60(D_00312DD0, D_00312E0C);
+  func_0011AF60(D_00312DD0, g_counterDigitWheels);
   func_0011AF60(D_00312DD4, D_00312E10);
   func_0011AF60(D_00312DD8, D_00312E14);
   func_000A8FD0(0);

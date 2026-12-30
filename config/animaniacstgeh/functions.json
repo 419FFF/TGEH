@@ -562271,6 +562271,7 @@
   "D_0030C630": "g_objects",
   "D_00312DDC": "g_digitCounterValue",
   "D_00312DE8": "g_fanNodes",
+  "D_00312E0C": "g_counterDigitWheels",
   "D_00312E1C": "g_fanTransformsCached",
   "D_00312E20": "g_fanBaseMatrices",
   "D_00313020": "g_fanAngles",
