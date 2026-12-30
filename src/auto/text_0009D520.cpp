@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include <string.h>
+#include "object_light.h"
 
 struct B9E { unsigned int v[68]; };
 struct Flag11 { char pad[0x11]; unsigned char b0:1; unsigned char b1:1; };
@@ -267,42 +268,43 @@ int *_func_0009DD00(int *p)
     return (int *)q;
 }
 
-B9E *object_create_light(B9E *src)
+// Build a light from the object's properties and apply its optional light mask.
+LightObject *object_create_light(LightObject *descriptor)
 {
   extern int s_propLightType, s_propDecayRate, s_propIntensity, s_propInnerCone, s_propOuterCone, s_propColour, s_lightName, s_propLightMask;
   int func_00116A90(...);
   int *func_0009C7A0(...);
-  int func_0012ED20(...);
+  void func_0012ED20(float *, float *, float);
   int light_create(...);
   int light_set_mask(...);
-  B9E *obj;
-  int *p;
-  int s[9];
+  LightObject *obj;
+  int *property;
+  ObjectLightParams params;
 
-  obj = (B9E *)func_00116A90(0x110, 1, 1);
-  *obj = *src;
-  ((char *)obj)[0x12] = 8;
-  memset(s, 0, sizeof(s));
+  obj = (LightObject *)func_00116A90(sizeof(LightObject), 1, 1);
+  *obj = *descriptor;
+  obj->kind = OBJECT_KIND_LIGHT;
+  memset(&params, 0, sizeof(params));
   switch ((int)*(float *)func_0009C7A0(obj, &s_propLightType, 0)) {
-  case 0: s[0] = 0; break;
-  case 1: s[0] = 1; break;
-  case 2: s[0] = 2; break;
-  case 3: s[0] = 3; break;
-  case 4: s[0] = 4; break;
+  case 0: params.type = 0; break;
+  case 1: params.type = 1; break;
+  case 2: params.type = 2; break;
+  case 3: params.type = 3; break;
+  case 4: params.type = 4; break;
   }
-  p = func_0009C7A0(obj, &s_propDecayRate, 0);
-  if (p != 0) s[5] = (int)*(float *)p;
-  p = func_0009C7A0(obj, &s_propIntensity, 0);
-  if (p != 0) s[6] = *p;
-  p = func_0009C7A0(obj, &s_propInnerCone, 0);
-  if (p != 0) s[7] = *p;
-  p = func_0009C7A0(obj, &s_propOuterCone, 0);
-  if (p != 0) s[8] = *p;
-  p = func_0009C7A0(obj, &s_propColour, 0);
-  if (p != 0) func_0012ED20(&s[1], p, 0x3b808081);
-  obj->v[11] = light_create(&s_lightName, s);
-  p = func_0009C7A0(obj, &s_propLightMask, 0);
-  if (p != 0) light_set_mask(obj->v[11], (int)*(float *)p);
+  property = func_0009C7A0(obj, &s_propDecayRate, 0);
+  if (property != 0) params.decayRate = (int)*(float *)property;
+  property = func_0009C7A0(obj, &s_propIntensity, 0);
+  if (property != 0) params.intensity = *(float *)property;
+  property = func_0009C7A0(obj, &s_propInnerCone, 0);
+  if (property != 0) params.innerCone = *(float *)property;
+  property = func_0009C7A0(obj, &s_propOuterCone, 0);
+  if (property != 0) params.outerCone = *(float *)property;
+  property = func_0009C7A0(obj, &s_propColour, 0);
+  if (property != 0) func_0012ED20(params.colour, (float *)property, 1.0f / 255.0f);
+  obj->light = light_create(&s_lightName, &params);
+  property = func_0009C7A0(obj, &s_propLightMask, 0);
+  if (property != 0) light_set_mask(obj->light, (int)*(float *)property);
   return obj;
 }
 
