@@ -98,7 +98,7 @@ unsigned char func_00123190(float *node, float *lo, float *hi, int arg)
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-void _func_00123370(int *p, int q)
+void shadow_compute_bounds(int *p, int q)
 {
   extern float float_0_0, D_001DF674;
   static float D_001D27EC;

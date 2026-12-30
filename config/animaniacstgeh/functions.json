@@ -562447,6 +562447,7 @@
   "func_00120FA0": "text_wrap_line",
   "func_00121FC0": "collide_segment_tree",
   "func_001229B0": "camera_create",
+  "func_00123370": "shadow_compute_bounds",
   "func_00124330": "shadow_system_init",
   "func_00124570": "shadow_submit_caster",
   "func_00124BF0": "rnode_radix_sort",
