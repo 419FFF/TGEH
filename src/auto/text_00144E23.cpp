@@ -13,8 +13,7 @@ int __cdecl _func_00144BC6(unsigned int,unsigned int,unsigned int);
 int __cdecl _func_0014581B(...);
 struct _STRFLT_ { int sign; int decpt; int flag; char *mantissa; };
 struct Func144EDDArg { int a; int b; short c; };
-/* One open file of the C runtime's low-level I/O table. */
-struct ioinfo { int osfhnd; char osfile; char pipech; int lockinitflag; char lock[0x1c]; };
+#include "crt_io.h"
 
 extern double D_001DF1B0, D_001D3A30, D_002E8F10, D_002E8F18, D_002E8F30;
 #pragma optimize("s", on)
