@@ -8,7 +8,7 @@ void cube_update_trace_puzzle(void)
 {
   int cube_update_trace_animation(...);
   extern char D_0031A954, g_cube_trace_complete, g_cube_trace_at_reset;
-  extern int D_00318D10, D_00318D14, g_cube_trace_state, D_0031A9D0, D_0031AA70, D_0031AA74, D_0031AA78;
+  extern int g_cube_puzzle_object, D_00318D14, g_cube_trace_state, D_0031A9D0, D_0031AA70, D_0031AA74, D_0031AA78;
   extern float g_cube_trace_progress;
   extern char s_cube_buzzer, D_00317268;
   int node_copy_front_matrix(int, void *);
@@ -25,7 +25,7 @@ void cube_update_trace_puzzle(void)
   cube_update_trace_animation();
   D_0031A954 = 1;
   if (!g_cube_trace_complete) {
-    node_copy_front_matrix(*(int *)(D_00318D10 + 0x2c), matrix);
+    node_copy_front_matrix(*(int *)(g_cube_puzzle_object + 0x2c), matrix);
     switch (g_cube_trace_state) {
     case 1:
       if (cube_pick_trace_line(target)) {
@@ -77,7 +77,7 @@ void _func_000D13B0(void)
   extern float D_001E4AC0[], D_001E4ADC[];
   extern int D_0031A9B8, D_0031A9AC, D_0031A9F8, D_0031AA04;
   static int D_0031A9BC;
-  extern int D_00313A88, D_00313AF8, D_00313B34, D_00313AD0, D_00307D08, D_00318D14, D_00318D10;
+  extern int D_00313A88, D_00313AF8, D_00313B34, D_00313AD0, D_00307D08, D_00318D14, g_cube_puzzle_object;
   extern float D_00317658, D_00317640, D_0031AC40;
   extern int D_001E4BE0[5][11];
   extern int D_001E4B30[], D_001E4B14[], D_001E4AF8[];
@@ -209,7 +209,7 @@ void _func_000D13B0(void)
     }
     break;
   }
-  node_copy_front_matrix(*(int *)(D_00318D10 + 0x2c), &view);
+  node_copy_front_matrix(*(int *)(g_cube_puzzle_object + 0x2c), &view);
   for (i = 0; i < 7; i++) {
     matrix_multiply(&out, &D_0031AA80[i], &view);
     node_set_matrix(D_0031A96C[i], &out, 1);
@@ -283,7 +283,7 @@ void func_000D1AF0(void)
     float f; int pad2; unsigned char state; char pad3[7];
   };
   extern char D_00318E30, D_0031AC48, D_0031A954, D_0031A9F5, D_00318E44;
-  extern int D_00318E40, D_00318E4C, D_0031A940, D_0031A944[], D_0031A948, D_00313AF8, D_00307D08, D_00318D10, D_00318D14;
+  extern int D_00318E40, D_00318E4C, D_0031A940, D_0031A944[], D_0031A948, D_00313AF8, D_00307D08, g_cube_puzzle_object, D_00318D14;
   extern float D_0031A94C, D_001D4C68, D_001D3334, float_0_0, frame_time;
   extern char D_001DAA3C, D_001DAB78, D_001DAB68;
   void func_000CBAB0(void);
@@ -401,7 +401,7 @@ void func_000D1AF0(void)
         }
         break;
       }
-      node_copy_front_matrix(*(int *)(D_00318D10 + 0x2c), mat);
+      node_copy_front_matrix(*(int *)(g_cube_puzzle_object + 0x2c), mat);
       func_0012F5B0(axis, link->vec, mat);
       src = (unsigned *)link->obj; v1[0] = src[0]; v1[1] = src[1]; v1[2] = src[2];
       src = (unsigned *)link->obj2; v2[0] = src[0]; v2[1] = src[1]; v2[2] = src[2];

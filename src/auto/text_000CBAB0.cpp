@@ -23,7 +23,7 @@ void func_000CBAB0(void)
 {
   extern char D_00318E78, D_0031A978;
   extern unsigned D_001E4A30, D_001E4A34, D_001E4A38;
-  extern volatile int D_00318D10;
+  extern volatile int g_cube_puzzle_object;
   void node_copy_front_matrix(int, void *);
   void func_0012F5B0(void *, void *, void *);
   void func_0012F7A0(void *, void *);
@@ -75,7 +75,7 @@ void func_000CBAB0(void)
     ((volatile unsigned *)p)[-9] = x;
     ((volatile unsigned *)p)[-8] = y;
     ((volatile unsigned *)p)[-7] = z;
-    node_copy_front_matrix(*(int *)(D_00318D10 + 0x2c), mat);
+    node_copy_front_matrix(*(int *)(g_cube_puzzle_object + 0x2c), mat);
     func_0012F5B0(axis, p - 9, mat);
     unsigned *s = (unsigned *)p[-14];
     v1[0] = s[0];
@@ -137,7 +137,7 @@ int func_000CBE10(int obj, char *arr, int count)
 #pragma optimize("y", on)
 #pragma optimize("p", off)
 int func_000CBEB0(void) {
- extern int D_00318D10,D_00307D08,D_00313A90,D_001E4A3C,D_00318D14,D_00313B60,D_00318D18;
+ extern int g_cube_puzzle_object,D_00307D08,D_00313A90,D_001E4A3C,D_00318D14,D_00313B60,D_00318D18;
  extern unsigned char D_0031AC64;
  extern float D_0031AC68,float_0_0,frame_time,float_0_1,D_0031AC6C,float_1_0,D_001D2D4C;
  extern char D_001DAA4C,D_001E4A40;
@@ -150,7 +150,7 @@ int func_000CBEB0(void) {
     pad's left/right buttons) into an input value, decays the cooldown,
     and when the input passes the threshold starts a rotation about the
     chosen axis and plays its sound. */
- node_copy_front_matrix(*(int *)(D_00318D10+0x2c),&base);
+ node_copy_front_matrix(*(int *)(g_cube_puzzle_object+0x2c),&base);
  input=*(float *)(*(int *)(D_00307D08+0x10)+D_00313A90*24);
  if(*(short *)(*(int *)(D_00307D08+0x10)+0x130)) input=-1.0f;
  if(*(short *)(*(int *)(D_00307D08+0x10)+0x148)) input=1.0f;
@@ -202,7 +202,7 @@ void _func_000CC190(void)
     extern unsigned int D_001DAA5C, D_001DAA60;
     extern unsigned short D_001DAA64;
     extern char D_001DAA66;
-    extern int D_00318D10, D_00318D20[], D_00318D40[], D_00318DE0;
+    extern int g_cube_puzzle_object, D_00318D20[], D_00318D40[], D_00318DE0;
     extern char D_00318D1C;
     extern int func_00110300(int, char *, int);
     extern void node_copy_front_matrix(int, void *);
@@ -229,7 +229,7 @@ void _func_000CC190(void)
         suf.w = 0x31;
         suf.c[0] = (char)(i + 0x31);
         strcat(local.name.c, suf.c);
-        int h = func_00110300(*(int *)(D_00318D10 + 0x2c), local.name.c, 0x18);
+        int h = func_00110300(*(int *)(g_cube_puzzle_object + 0x2c), local.name.c, 0x18);
         D_00318D20[i] = h;
         node_copy_front_matrix(h, local.mat);
         D_00318D40[i * 5] = h;
@@ -296,7 +296,7 @@ void func_000CC300(int param_1)
     int end[3];
   };
   int node_copy_front_matrix(...);
-  extern undefined4 D_00318D10;
+  extern undefined4 g_cube_puzzle_object;
   int func_0012F420(...);
   int matrix_multiply(...);
   int func_0012F5B0(...);
@@ -313,7 +313,7 @@ void func_000CC300(int param_1)
 
   int from = BOARD->cells[param_1].from;
   int object = BOARD->cells[param_1].occupied;
-  node_copy_front_matrix(*(undefined4 *)(D_00318D10 + 0x2c), inverse);
+  node_copy_front_matrix(*(undefined4 *)(g_cube_puzzle_object + 0x2c), inverse);
   node_copy_front_matrix(object, world);
   func_0012F420(inverse);
   matrix_multiply(local, world, inverse);
@@ -424,7 +424,7 @@ bool func_000CC4F0(int param_1)
    1 on a hit; otherwise zeroes hit_point and returns 0. */
 char cube_pick_trace_line(float *hit_point)
 {
-    extern int D_00318D10, D_00313B60;
+    extern int g_cube_puzzle_object, D_00313B60;
     extern char D_001DA9F8;
     extern float D_0031AA0C, D_0031AA10;
     extern int _func_00110300(int, void *, int);
@@ -432,7 +432,7 @@ char cube_pick_trace_line(float *hit_point)
     extern int _func_0012F7A0(void *, void *);
     extern int _func_0012F890(void *, void *);
     extern char _func_0011B020(int, void *, void *, void *, int, void *);
-    int obj = _func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DA9F8, 0x18);
+    int obj = _func_00110300(*(int *)(g_cube_puzzle_object + 0x2c), &D_001DA9F8, 0x18);
     int cam = D_00313B60 + (int)&D_00313B60 - (int)&D_00313B60;
     MtxCC5F0 view, target_mtx, scratch;
     float near_pt[4], far_pt[4];
@@ -452,7 +452,7 @@ char cube_pick_trace_line(float *hit_point)
                 far_pt[1] = y * 10000.0f;
                 _func_0012F7A0(near_pt, &view);
                 _func_0012F7A0(far_pt, &view);
-                node_copy_front_matrix(*(int *)(D_00318D10 + 0x2c), &target_mtx);
+                node_copy_front_matrix(*(int *)(g_cube_puzzle_object + 0x2c), &target_mtx);
                 _func_0012F890(near_pt, &target_mtx);
                 _func_0012F890(far_pt, &target_mtx);
                 if (_func_0011B020(obj, near_pt, far_pt, hit, 0, &scratch)) {

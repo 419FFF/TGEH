@@ -4,7 +4,7 @@
 
 void _func_000CC9B0(void)
 {
-  extern int D_00308158, D_00318D14, D_00318D10, D_0031AC78, D_002EB020, D_0031A9CC, D_00307DF8;
+  extern int D_00308158, D_00318D14, g_cube_puzzle_object, D_0031AC78, D_002EB020, D_0031A9CC, D_00307DF8;
   extern float D_0031AC58, D_0031A9D0, g_cube_trace_progress, D_0031A9C8;
   extern bool D_00318D1C, D_00318E30, D_0031A9B4, g_cube_trace_complete;
   extern char D_001DAA94, D_0031AA18, D_0031AA40, D_001DAA80;
@@ -30,7 +30,7 @@ void _func_000CC9B0(void)
     *p = (float)f;
   }
   node_set_enabled(*(int *)(D_00318D14 + 0x2c), true);
-  node_set_enabled(*(int *)(D_00318D10 + 0x2c), false);
+  node_set_enabled(*(int *)(g_cube_puzzle_object + 0x2c), false);
   D_0031AC78 = D_002EB020;
   if (D_0031A9CC) heap_free(D_0031A9CC);
   D_0031A9CC = 0;
@@ -55,7 +55,7 @@ char _func_000CCB10(int param) { extern int D_001DAAA0; extern int func_0013F2E9
 void func_000CCB40(void)
 {
   extern unsigned char D_00318D1D, D_00318D1C, D_00318E31, D_00318E30, D_0031A9E1, g_cube_trace_complete, D_0031A9B5, D_0031A9B4;
-  extern int D_00318D14, D_00318D10;
+  extern int D_00318D14, g_cube_puzzle_object;
   extern char D_001DAAE4, D_001DAAD8, D_001DAACC, D_001DAAC0, D_001DAAB4;
   int sound_find(...); int sound_play(...); int func_00110300(...); int node_set_enabled(int, unsigned char);
 
@@ -75,10 +75,10 @@ void func_000CCB40(void)
     D_0031A9B5 = 1;
     sound_play(sound_find(D_00318D14, &D_001DAAE4), 0);
   }
-  node_set_enabled(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAAD8, 0), D_00318D1C);
-  node_set_enabled(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAACC, 0), D_00318E30);
-  node_set_enabled(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAAC0, 0), g_cube_trace_complete);
-  node_set_enabled(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAAB4, 0), D_0031A9B4);
+  node_set_enabled(func_00110300(*(int *)(g_cube_puzzle_object + 0x2c), &D_001DAAD8, 0), D_00318D1C);
+  node_set_enabled(func_00110300(*(int *)(g_cube_puzzle_object + 0x2c), &D_001DAACC, 0), D_00318E30);
+  node_set_enabled(func_00110300(*(int *)(g_cube_puzzle_object + 0x2c), &D_001DAAC0, 0), g_cube_trace_complete);
+  node_set_enabled(func_00110300(*(int *)(g_cube_puzzle_object + 0x2c), &D_001DAAB4, 0), D_0031A9B4);
 }
 
 void func_000CCCE0(void) {
@@ -94,7 +94,7 @@ void func_000CCDA0(void) {
 }
 
 #pragma optimize("y", on)
-/* Scene setup: clears the big state block at D_00318D10, looks up the two named objects, resets the
+/* Scene setup: clears the big state block at g_cube_puzzle_object, looks up the two named objects, resets the
    global counters and flags, copies the default table into place, initialises the sub-systems, and
    finally applies the scene's blend property (bits 1 and 3) to the output level. */
 void func_000CCDB0()
@@ -103,16 +103,16 @@ void func_000CCDB0()
  float* object_get_property(int,void*,int);
  void object_set_anim_frame(int,float);
  extern char D_001DAB0C,D_001DAAF8;extern unsigned char D_001DAA94;
- extern int D_00318D10,D_00318D14,D_001E4A3C,D_0031A950,D_0031765C,D_00317644,D_0031A9BC,D_0031AC54,D_0031AC4C,D_00308158,D_0031A9EC;
+ extern int g_cube_puzzle_object,D_00318D14,D_001E4A3C,D_0031A950,D_0031765C,D_00317644,D_0031A9BC,D_0031AC54,D_0031AC4C,D_00308158,D_0031A9EC;
  extern char D_00318D1D,D_00318E31,D_0031A9E1,D_0031A9B5,D_0031AC48,D_0031AC49,D_0031AC4A,D_0031AC4B,D_001E4F18,D_001E4B50;
  extern float D_0031AA08,D_0031AC68,D_0031AC58,g_cube_trace_progress,D_001D27F4,float_0_0,float_1_0,D_001D27FC;
  extern int D_001E4AC0,D_001E4ADC,D_001E4AC4,D_001E4AE0,D_001E4AC8,D_001E4AE4,D_001E4ACC,D_001E4AE8,D_001E4AD0,D_001E4AEC,D_001E4AD4,D_001E4AF0,D_001E4AD8,D_001E4AF4,D_001E4A88,D_001E4AA4,D_001E4A8C,D_001E4AA8,D_001E4A90,D_001E4AAC,D_001E4A94,D_001E4AB0,D_001E4A98,D_001E4AB4,D_001E4A9C,D_001E4AB8,D_001E4AA0,D_001E4ABC;
  __declspec(align(16)) int matrix[16];
- memset(&D_00318D10,0,0x1d60);
- D_00318D10=find_object_by_name(&D_001DAB0C);D_00318D14=find_object_by_name(&D_001DAAF8);
+ memset(&g_cube_puzzle_object,0,0x1d60);
+ g_cube_puzzle_object=find_object_by_name(&D_001DAB0C);D_00318D14=find_object_by_name(&D_001DAAF8);
  D_0031AA08=0;D_0031AC68=1.0f;D_001E4A3C=4;D_0031AC58=1.0f;D_0031A950=1;
  D_0031765C=0;D_00317644=0;
- func_0012F120(matrix);node_set_matrix(*(int*)(D_00318D10+44),matrix,1);node_commit_matrix(*(int*)(D_00318D10+44));
+ func_0012F120(matrix);node_set_matrix(*(int*)(g_cube_puzzle_object+44),matrix,1);node_commit_matrix(*(int*)(g_cube_puzzle_object+44));
  D_001E4AC0=D_001E4A88;
 D_001E4ADC=D_001E4AA4;
 D_001E4AC4=D_001E4A8C;

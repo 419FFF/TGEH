@@ -562313,6 +562313,7 @@
   "D_00316098": "plasma_inited",
   "D_0031691C": "g_anim_obj",
   "D_00316920": "g_anim_timer",
+  "D_00318D10": "g_cube_puzzle_object",
   "D_0031A9D8": "g_cube_trace_progress",
   "D_0031A9DC": "g_cube_trace_state",
   "D_0031A9E0": "g_cube_trace_complete",
