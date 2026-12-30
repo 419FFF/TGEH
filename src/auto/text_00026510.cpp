@@ -11,7 +11,7 @@ void gas_pump_init(int param_1)
 {
   int func_00116A90(...);
   int func_0009C6A0(...);
-  extern char str_gas_emitter[], D_001D3614[], D_001D3608[], D_001D2968[], str_pump_gas[], D_001D29C7[];
+  extern char str_gas_emitter[], sScaleMin[], D_001D3608[], D_001D2968[], str_pump_gas[], D_001D29C7[];
   int node_unlink(...);
   int node_get_scene(...);
   int node_link(...);
@@ -46,7 +46,7 @@ void gas_pump_init(int param_1)
   iVar2 = *(int *)(*(int *)(*piVar1 + 0x2c) + 0x158);
   piVar1[1] = iVar2;
   func_0011DF00(iVar2);
-  pfVar3 = (float *)object_get_property(param_1, D_001D3614, 0);
+  pfVar3 = (float *)object_get_property(param_1, sScaleMin, 0);
   pfVar4 = (float *)object_get_property(param_1, D_001D3608, 0);
   if (pfVar3 && pfVar4) {
     node_copy_front_matrix(*model, local_50);

@@ -562123,6 +562123,7 @@
   "D_001D31C8": "float_10_0",
   "D_001D35E4": "str_pump_gas",
   "D_001D35EC": "sGasEmitter",
+  "D_001D3614": "sScaleMin",
   "D_001D381C": "str_animation_frames_hit",
   "D_001D3830": "str_attack_item",
   "D_001D383C": "str_animation_frames_warning",
