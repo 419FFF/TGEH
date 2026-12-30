@@ -1,7 +1,7 @@
 /* 17 functions from 0x00081DC0 to 0x00082CBB, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
-extern float D_001D290C,D_001D2BF4,D_001D27AC,D_001D29D8,D_001D2C00,float_10_0,D_001D2B64;
+extern float D_001D290C,D_001D2BF4,D_001D27AC,D_001D29D8,D_001D2C00,float_10_0,float_5_0;
 static int D_002FBB18;
 static int D_002FBB08;
 

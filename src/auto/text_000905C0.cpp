@@ -59,7 +59,7 @@ void func_000905C0(int emitter, int source)
   }
 }
 
-void func_00090850(int param_1,float *param_2) { struct V3 { float x,y,z; }; float func_00131760(void); extern float float_half,D_001D2C00,D_001D2B64; int func_0011CFC0(...); V3 p; p.x=param_2[0]; p.z=param_2[2]; int root=*(int*)(*(int*)(param_1+0x50)+0x2c); int i=0; do {float v=func_00131760();*(float*)(*(int*)(root+0xc)+i)=((v-float_half)*D_001D2C00+p.x)*D_001D2B64;v=func_00131760();*(float*)(*(int*)(root+0xc)+i+4)=v+v;v=func_00131760();i+=0xc;*(float*)(*(int*)(root+0xc)+i-4)=((v-float_half)*D_001D2C00+p.z)*D_001D2B64;}while(i<0x3c);func_0011CFC0(param_1+0x54,0x42700000); }
+void func_00090850(int param_1,float *param_2) { struct V3 { float x,y,z; }; float func_00131760(void); extern float float_half,D_001D2C00,float_5_0; int func_0011CFC0(...); V3 p; p.x=param_2[0]; p.z=param_2[2]; int root=*(int*)(*(int*)(param_1+0x50)+0x2c); int i=0; do {float v=func_00131760();*(float*)(*(int*)(root+0xc)+i)=((v-float_half)*D_001D2C00+p.x)*float_5_0;v=func_00131760();*(float*)(*(int*)(root+0xc)+i+4)=v+v;v=func_00131760();i+=0xc;*(float*)(*(int*)(root+0xc)+i-4)=((v-float_half)*D_001D2C00+p.z)*float_5_0;}while(i<0x3c);func_0011CFC0(param_1+0x54,0x42700000); }
 
 void func_000908F0(void)
 {
@@ -276,7 +276,7 @@ void func_00090F20(void)
 
 void func_00091050(void) { extern int g_sleepyZsSlots,D_003041BC; int func_001160B0(...),func_00110760(...); int *p=&g_sleepyZsSlots; do {func_001160B0(p[1]);func_00110760(p[0]);p+=5;}while((int)p<(int)&D_003041BC); }
 
-void func_00091080(void) { extern int D_003041E0; extern unsigned char D_003041E4[]; extern int D_003041BC[]; extern float D_001D4210,D_001D27AC,D_001D2B64,float_6_0; float Sin(int); int func_001313C0(float); int i; if(D_003041E0){for(i=0;i<8;i++){float a=(float)D_003041BC[i]*D_001D27AC*D_001D4210;D_003041E4[i]=(unsigned char)((float)func_001313C0(Sin(*(int*)&a)*D_001D2B64)+float_6_0);if(++D_003041BC[i]>0x28)D_003041BC[i]=0;}}D_003041E0=0;}
+void func_00091080(void) { extern int D_003041E0; extern unsigned char D_003041E4[]; extern int D_003041BC[]; extern float D_001D4210,D_001D27AC,float_5_0,float_6_0; float Sin(int); int func_001313C0(float); int i; if(D_003041E0){for(i=0;i<8;i++){float a=(float)D_003041BC[i]*D_001D27AC*D_001D4210;D_003041E4[i]=(unsigned char)((float)func_001313C0(Sin(*(int*)&a)*float_5_0)+float_6_0);if(++D_003041BC[i]>0x28)D_003041BC[i]=0;}}D_003041E0=0;}
 
 // Restart the lowest-sequence SleepyZs emitter above the actor's bone, keeping it upright.
 void spawn_sleepy_zs(int actor, unsigned int boneIndex, float heightOffset)

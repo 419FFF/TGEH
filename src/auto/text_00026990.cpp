@@ -436,7 +436,7 @@ void func_00027600(int a0)
   func_0007E570(a0 + 0x160);
 }
 
-extern float float_1_0,D_001D37B4,D_001D2A28,D_001D37B0,D_001D37AC,D_001D2B64;
+extern float float_1_0,D_001D37B4,D_001D2A28,D_001D37B0,D_001D37AC,float_5_0;
 extern float Sin(int);
 void func_00027620(int a, float *p)
 {

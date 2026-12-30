@@ -198,7 +198,7 @@ void pickup_bubbles_init(ParticleEmitterMesh **outMesh, int settings)
 
 void _func_00089EE0(int param_1, int param_2, int param_3)
 {
-  extern float D_001D2B64, float_half, D_001D504C, D_001D411C;
+  extern float float_5_0, float_half, D_001D504C, D_001D411C;
   float func_000957F0(int, int, int);
   unsigned char func_0011DF40(int);
   void particle_system_stop(int);
@@ -210,7 +210,7 @@ void _func_00089EE0(int param_1, int param_2, int param_3)
   int active, has;
 
   fVar2 = func_000957F0(param_3 + 0x30, 0, 0);
-  active = fVar2 > D_001D2B64;
+  active = fVar2 > float_5_0;
   has = func_0011DF40(param_1);
   if (active) {
     if (has == 0) {

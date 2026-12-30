@@ -365,7 +365,7 @@ void _func_000799A0(int *param_1, undefined4 param_2)
   float func_00131760(...);
   float func_0012EA60(...);
   extern float float_1_0;
-  extern float D_001D2B64;
+  extern float float_5_0;
   unsigned int i;
   float f;
 
@@ -378,8 +378,8 @@ void _func_000799A0(int *param_1, undefined4 param_2)
     f = func_00131760();
     *(float *)(*(int *)(*param_1 + 4) + 8 + i) = f + f - float_1_0;
     func_0012EA60((float *)(*(int *)(*param_1 + 4) + i));
-    *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + i) * D_001D2B64;
-    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + 8 + i) * D_001D2B64;
+    *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + i) * float_5_0;
+    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + 8 + i) * float_5_0;
     i += 0xc;
   } while (i < 0x78);
   **(undefined4 **)(*param_1 + 0xc) = 0;
@@ -434,7 +434,7 @@ void func_00079B60(int *handle, int obj)
   int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...);
   float func_0012EA60(...);
-  extern float float_1_0, _D_001D2B64;
+  extern float float_1_0, float_5_0;
   unsigned int i;
 
   *handle = mesh_alloc(4, 4, 1, 1, 1);
@@ -443,8 +443,8 @@ void func_00079B60(int *handle, int obj)
     *(int *)(*(int *)(*handle + 4) + i + 4) = 0;
     *(float *)(*(int *)(*handle + 4) + i + 8) = func_00131760() * 2 - float_1_0;
     func_0012EA60((void *)(*(int *)(*handle + 4) + i));
-    *(float *)(*(int *)(*handle + 4) + i) = (func_00131760() * (*(float *)(*(int *)(*handle + 4) + i))) * _D_001D2B64;
-    *(float *)(*(int *)(*handle + 4) + i + 8) = (func_00131760() * (*(float *)(*(int *)(*handle + 4) + i + 8))) * _D_001D2B64;
+    *(float *)(*(int *)(*handle + 4) + i) = (func_00131760() * (*(float *)(*(int *)(*handle + 4) + i))) * float_5_0;
+    *(float *)(*(int *)(*handle + 4) + i + 8) = (func_00131760() * (*(float *)(*(int *)(*handle + 4) + i + 8))) * float_5_0;
   }
   for (i = 0; i < 48; i += 12) {
     *(float *)(*(int *)(*handle + 12) + i) = func_00131760();

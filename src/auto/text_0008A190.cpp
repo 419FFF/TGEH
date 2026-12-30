@@ -77,7 +77,7 @@ void build_random_mesh(int *mesh_out, unsigned render_state)
 {
   int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...);
-  extern float float_half, D_001D35FC, D_001D35F8, D_001D2B64, float_1_0, D_001D313C, D_001D411C;
+  extern float float_half, D_001D35FC, D_001D35F8, float_5_0, float_1_0, D_001D313C, D_001D411C;
   unsigned i;
 
   *mesh_out = mesh_alloc(20, 20, 1, 8, 1);
@@ -91,8 +91,8 @@ void build_random_mesh(int *mesh_out, unsigned render_state)
   } while (i < 240);
   i = 0;
   do {
-    *(float *)(*(int *)(*mesh_out + 12) + i) = (func_00131760() - float_half) * D_001D2B64;
-    float f = ((func_00131760() - float_half) + float_1_0) * D_001D2B64;
+    *(float *)(*(int *)(*mesh_out + 12) + i) = (func_00131760() - float_half) * float_5_0;
+    float f = ((func_00131760() - float_half) + float_1_0) * float_5_0;
     i += 12;
     *(float *)(*(int *)(*mesh_out + 12) + i - 8) = f;
     *(unsigned *)(*(int *)(*mesh_out + 12) + i - 4) = 0x40200000;

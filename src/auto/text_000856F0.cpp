@@ -24,7 +24,7 @@ void _func_000856F0(int *param_1, undefined4 param_2)
   float func_00131760(...);
   float func_0012EA60(...);
   extern float float_1_0;
-  extern float D_001D2B64;
+  extern float float_5_0;
   unsigned int i;
   float f;
 
@@ -37,8 +37,8 @@ void _func_000856F0(int *param_1, undefined4 param_2)
     f = func_00131760();
     *(float *)(*(int *)(*param_1 + 4) + 8 + i) = f + f - float_1_0;
     func_0012EA60((float *)(*(int *)(*param_1 + 4) + i));
-    *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + i) * D_001D2B64;
-    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + 8 + i) * D_001D2B64;
+    *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + i) * float_5_0;
+    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + 8 + i) * float_5_0;
     i += 0xc;
   } while (i < 0x78);
   **(undefined4 **)(*param_1 + 0xc) = 0;

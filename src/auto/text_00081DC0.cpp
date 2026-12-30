@@ -1,7 +1,7 @@
 /* 17 functions from 0x00081DC0 to 0x00082CBB, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
-extern float D_001D290C,D_001D2BF4,D_001D27AC,D_001D29D8,D_001D2C00,float_10_0,D_001D2B64;
+extern float D_001D290C,D_001D2BF4,D_001D27AC,D_001D29D8,D_001D2C00,float_10_0,float_5_0;
 static int D_002FBB18;
 
 /* Builds the mesh for one effect object: 32 randomly placed vertices, 10 more with fixed
@@ -99,7 +99,7 @@ void func_00081FB0(int *effect, unsigned int emitter) {
  offset=0;
  /* ten random values in a range, each stored at its slot and the one before it */
  do {
-   *(float *)(*(int *)(*effect+28)+offset+4)=func_00131760()*float_10_0+D_001D2B64;
+   *(float *)(*(int *)(*effect+28)+offset+4)=func_00131760()*float_10_0+float_5_0;
    *(unsigned int *)(*(int *)(*effect+28)+offset)=*(unsigned int *)(*(int *)(*effect+28)+offset+4);
    offset+=8;
  }while(offset<80);

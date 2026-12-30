@@ -6,7 +6,7 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
 extern float float_0_0;
-extern float D_001D2B64;
+extern float float_5_0;
 int func_00106AC0(...);
 int func_00026F50(...);
 int func_00026EA0(...);
@@ -550,7 +550,7 @@ bool func_00047050(int param_1, int param_2)
   int local_30[3];
   int buf[9];
 
-  n = (unsigned int)(*(float *)(param_2 + 0x1c) / *(float *)(param_1 + 0x74) * D_001D2B64);
+  n = (unsigned int)(*(float *)(param_2 + 0x1c) / *(float *)(param_1 + 0x74) * float_5_0);
   for (i = 0; i != n; i++) {
     func_00058B80(param_2,(float)(int)i / (float)(int)n,buf);
     local_30[0] = buf[6];

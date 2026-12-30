@@ -621,7 +621,7 @@ void _func_000DDB30(void) {
     extern int * D_0031FA90;
     extern float D_0031FCA4;
     extern float float_1_0;
-    extern float D_001D2B64;
+    extern float float_5_0;
     extern float D_0031FC70;
     extern float D_0031FC74;
     extern float D_0031FC90;
@@ -784,7 +784,7 @@ void _func_000DDB30(void) {
     D_0031E6C0 = 0;
     D_0031FC20 = 0xc59c4000;
     D_0031FC30 = 1;
-    D_0031FCA4 = (func_00131760() + float_1_0) * D_001D2B64;
+    D_0031FCA4 = (func_00131760() + float_1_0) * float_5_0;
     if (D_00312D8C != 0)
         node_set_enabled(D_00312D8C, 0);
     D_0031FC34 = func_0009CBE0(D_001DB680);
@@ -895,7 +895,7 @@ void func_000DE4F0(int *self)
   extern float D_001D38B8;
   extern float D_001D411C;
   extern float D_001DADD0;
-  extern float D_001D2B64;
+  extern float float_5_0;
   extern float float_10_0;
   extern float float_half;
   extern float D_001D27B8;
@@ -959,7 +959,7 @@ void func_000DE4F0(int *self)
       *(float *)&self[0xbd] = 15.0f;
     else if (swing < -15.0f)
       *(float *)&self[0xbd] = -15.0f;
-    if (fabs_f(prev_swing) < D_001D2B64 && fabs_f(*(float *)&self[0xbd]) >= D_001D2B64)
+    if (fabs_f(prev_swing) < float_5_0 && fabs_f(*(float *)&self[0xbd]) >= float_5_0)
       sound_play(sound_find_by_path(&D_001DB864), 0);
   }
   node_copy_front_matrix(self[1], xform);

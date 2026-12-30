@@ -153,7 +153,7 @@ void _func_00084E80(int *system, int emitter)
 void func_000850A0(int param_1, int *param_2)
 {
   extern float float_half;
-  extern float D_001D2B64;
+  extern float float_5_0;
   extern float float_8_0;
   extern float float_4_0;
   extern float float_10_0;
@@ -166,10 +166,10 @@ void func_000850A0(int param_1, int *param_2)
   {
     for (i = 0; i < 0xf0; i += 0xc)
     {
-      *((float *) (i + (*((int *) (iVar2 + 0xc))))) = (func_00131760() - float_half) * D_001D2B64;
+      *((float *) (i + (*((int *) (iVar2 + 0xc))))) = (func_00131760() - float_half) * float_5_0;
       float a = func_00131760();
       *((float *) (((*((int *) (iVar2 + 0xc))) + 4) + i)) = a + ((float) a);
-      *((float *) (((*((int *) (iVar2 + 0xc))) + 8) + i)) = (func_00131760() - float_half) * D_001D2B64;
+      *((float *) (((*((int *) (iVar2 + 0xc))) + 8) + i)) = (func_00131760() - float_half) * float_5_0;
     }
 
     for (i = 0; i < 0x28; i += 8)

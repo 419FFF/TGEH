@@ -8,7 +8,7 @@ void func_00087300(int *emitter, undefined4 ctx)
 {
   int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
   float func_00131760(...),func_0012EA60(...);
-  extern float float_half,D_001D411C,float_1_0,D_001D2B64;
+  extern float float_half,D_001D411C,float_1_0,float_5_0;
   extern float float_30_0;
   extern float D_001D4270;
   extern float D_001D2C00;
@@ -44,8 +44,8 @@ void func_00087300(int *emitter, undefined4 ctx)
   *(undefined4 *)(*(int *)(*emitter + 0x14) + 0xc) = 0x3f4ccccd;
  uVar4=0;
  do {
- *(float *)(*(int *)(*emitter+28)+uVar4)=(func_00131760()+float_1_0)*D_001D2B64;
- float f=(func_00131760()+float_1_0)*D_001D2B64;
+ *(float *)(*(int *)(*emitter+28)+uVar4)=(func_00131760()+float_1_0)*float_5_0;
+ float f=(func_00131760()+float_1_0)*float_5_0;
  uVar4+=8;
  *(float *)(*(int *)(*emitter+28)+uVar4-4)=f;
  }while(uVar4<32);
@@ -255,7 +255,7 @@ void func_00087AF0(int *mesh_out, undefined4 ctx)
   int func_0011CE30(...);
   int func_0011CE50(...);
   int func_0011CF30(...);
-  extern float float_1_0, D_001D2B64, float_4_0, D_001D29F4;
+  extern float float_1_0, float_5_0, float_4_0, D_001D29F4;
   unsigned int i;
 
   *mesh_out = mesh_alloc(10, 0x10, 1, 1, 1);
@@ -264,8 +264,8 @@ void func_00087AF0(int *mesh_out, undefined4 ctx)
     *(int *)(*(int *)(*mesh_out + 4) + i + 4) = 0;
     *(float *)(*(int *)(*mesh_out + 4) + i + 8) = func_00131760() * 2 - float_1_0;
     func_0012EA60((void *)(*(int *)(*mesh_out + 4) + i));
-    *(float *)(*(int *)(*mesh_out + 4) + i) = func_00131760() * *(float *)(*(int *)(*mesh_out + 4) + i) * D_001D2B64;
-    *(float *)(*(int *)(*mesh_out + 4) + i + 8) = func_00131760() * *(float *)(*(int *)(*mesh_out + 4) + i + 8) * D_001D2B64;
+    *(float *)(*(int *)(*mesh_out + 4) + i) = func_00131760() * *(float *)(*(int *)(*mesh_out + 4) + i) * float_5_0;
+    *(float *)(*(int *)(*mesh_out + 4) + i + 8) = func_00131760() * *(float *)(*(int *)(*mesh_out + 4) + i + 8) * float_5_0;
   }
   i = 0;
   do {

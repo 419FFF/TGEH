@@ -13,7 +13,7 @@ void func_00079E20(int *out_mesh, unsigned int state)
 {
   int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...), func_0012EA60(...);
-  extern float float_half, D_001D411C, float_1_0, D_001D2B64;
+  extern float float_half, D_001D411C, float_1_0, float_5_0;
   extern float D_001D313C;
   extern float D_001D4270;
   extern float D_001D2C00;
@@ -47,8 +47,8 @@ void func_00079E20(int *out_mesh, unsigned int state)
   *(unsigned int *)(*(int *)(*out_mesh + 0x14) + 0xc) = 0x3e99999a;
   offset = 0;
   do {
-    *(float *)(*(int *)(*out_mesh + 28) + offset) = (func_00131760() + float_1_0) * D_001D2B64;
-    f = (func_00131760() + float_1_0) * D_001D2B64;
+    *(float *)(*(int *)(*out_mesh + 28) + offset) = (func_00131760() + float_1_0) * float_5_0;
+    f = (func_00131760() + float_1_0) * float_5_0;
     offset += 8;
     *(float *)(*(int *)(*out_mesh + 28) + offset - 4) = f;
   } while (offset < 32);
@@ -94,7 +94,7 @@ void _func_0007A090(int *handle, void *obj)
 {
   int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...), func_0012EA60(...);
-  extern float float_1_0, _D_001D2B64;
+  extern float float_1_0, float_5_0;
   unsigned int i;
 
   *handle = mesh_alloc(10, 4, 1, 1, 1);
@@ -103,8 +103,8 @@ void _func_0007A090(int *handle, void *obj)
     *(int *)(*(int *)(*handle + 4) + i + 4) = 0;
     *(float *)(*(int *)(*handle + 4) + i + 8) = func_00131760() * 2 - float_1_0;
     func_0012EA60((void *)(*(int *)(*handle + 4) + i));
-    *(float *)(*(int *)(*handle + 4) + i) = (func_00131760() * (*(float *)(*(int *)(*handle + 4) + i))) * _D_001D2B64;
-    *(float *)(*(int *)(*handle + 4) + i + 8) = (func_00131760() * (*(float *)(*(int *)(*handle + 4) + i + 8))) * _D_001D2B64;
+    *(float *)(*(int *)(*handle + 4) + i) = (func_00131760() * (*(float *)(*(int *)(*handle + 4) + i))) * float_5_0;
+    *(float *)(*(int *)(*handle + 4) + i + 8) = (func_00131760() * (*(float *)(*(int *)(*handle + 4) + i + 8))) * float_5_0;
   }
   for (i = 0; i < 0x30; i += 12) {
     *(float *)(*(int *)(*handle + 12) + i) = func_00131760();
@@ -130,7 +130,7 @@ void _func_0007A090(int *handle, void *obj)
   func_0011CFC0(obj, 0x41f00000);
 }
 
-void func_0007A240(int p,undefined4 q,int v) { void func_0011E3D0(...); float func_0012E7B0(...); extern float D_001D2B64,D_001D411C; void func_0011CFC0(...); void func_0011CE50(...); int i; float d; func_0011E3D0(p);i=*(int *)(p+0x17c);d=func_0012E7B0((float *)(i+4),(float *)(v+0x30));p+=0x54;if(d<D_001D2B64){func_0011CFC0(p,0);}else if(d<D_001D411C){func_0011CFC0(p,0x40a00000);func_0011CE50(p,0,0,0,0xbf333333);}else{func_0011CFC0(p,0x41f00000);func_0011CE50(p,0,0,0,0xbf000000);}*(undefined4 *)(i+4)=*(undefined4 *)(v+0x30);*(undefined4 *)(i+8)=*(undefined4 *)(v+0x34);*(undefined4 *)(i+12)=*(undefined4 *)(v+0x38);}
+void func_0007A240(int p,undefined4 q,int v) { void func_0011E3D0(...); float func_0012E7B0(...); extern float float_5_0,D_001D411C; void func_0011CFC0(...); void func_0011CE50(...); int i; float d; func_0011E3D0(p);i=*(int *)(p+0x17c);d=func_0012E7B0((float *)(i+4),(float *)(v+0x30));p+=0x54;if(d<float_5_0){func_0011CFC0(p,0);}else if(d<D_001D411C){func_0011CFC0(p,0x40a00000);func_0011CE50(p,0,0,0,0xbf333333);}else{func_0011CFC0(p,0x41f00000);func_0011CE50(p,0,0,0,0xbf000000);}*(undefined4 *)(i+4)=*(undefined4 *)(v+0x30);*(undefined4 *)(i+8)=*(undefined4 *)(v+0x34);*(undefined4 *)(i+12)=*(undefined4 *)(v+0x38);}
 
 void func_0007A2E0(void) {
     extern int D_001D6554;

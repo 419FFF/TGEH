@@ -14,7 +14,7 @@ void func_000EA520(char *p)
   extern char *D_00324198, *D_00324194, *D_00324560, *D_00307DF8, *D_00307D08;
   extern char D_003241A0, D_003241E0, D_003241E8, D_003241EC, D_001D2A60, D_001D2AB4, D_00324204, D_00324458, D_001DC6FC;
   extern float D_003241E4, frame_time, D_001D27F4, float_3_0, D_001D41D4, D_001D5444, D_001D4524, D_001D5700;
-  extern float D_001D28E4, D_003241F8, D_001D2B64, D_003241FC, D_0032435C, D_00324180, D_001D288C, D_001D29F4, float_0_0;
+  extern float D_001D28E4, D_003241F8, float_5_0, D_003241FC, D_0032435C, D_00324180, D_001D288C, D_001D29F4, float_0_0;
   extern float D_0032433C;
   extern unsigned int *D_00324200;
   extern int *D_0032424C;
@@ -114,7 +114,7 @@ void func_000EA520(char *p)
     node_set_matrix(*(int *)(D_00324194 + 0x2c), &f, 1);
     node_set_matrix(*(int *)(D_00307DF8 + 0x2c), &f, 1);
     D_003241F8 += frame_time;
-    if (D_003241F8 > D_001D2B64) {
+    if (D_003241F8 > float_5_0) {
       func_000EA330(p);
       return;
     }

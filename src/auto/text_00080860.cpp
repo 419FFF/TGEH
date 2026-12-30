@@ -16,7 +16,7 @@ struct S80A70 { int p[3]; char r, g, b, a; int u[2]; int v[2]; int t[2]; int pad
 void __cdecl _func_00080860(void)
 {
     extern int D_002FBA84, D_002FBA80;
-    extern float float_10_0, D_001D2B64;
+    extern float float_10_0, float_5_0;
     extern float D_002FB988[10][3];
     extern int D_002FBA00[8][4];
     int func_00110370(...);
@@ -32,9 +32,9 @@ void __cdecl _func_00080860(void)
         s[2] = 0;
         D_002FBA80 = func_00110370(s);
         for (i = 0; i < 10; i++) {
-            D_002FB988[i][0] = func_00131760() * float_10_0 - D_001D2B64;
-            D_002FB988[i][1] = func_00131760() * float_10_0 - D_001D2B64;
-            D_002FB988[i][2] = func_00131760() * float_10_0 - D_001D2B64;
+            D_002FB988[i][0] = func_00131760() * float_10_0 - float_5_0;
+            D_002FB988[i][1] = func_00131760() * float_10_0 - float_5_0;
+            D_002FB988[i][2] = func_00131760() * float_10_0 - float_5_0;
         }
         for (i = 0; i < 8; i++)
             for (j = 0; j < 4; j++)

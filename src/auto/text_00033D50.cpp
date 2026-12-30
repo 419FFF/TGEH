@@ -21,13 +21,13 @@ void func_00033D50(int p1, int *p2)
   extern float _D_001D3B18;
   extern float _D_001D3AE0;
   extern float float_1_0;
-  extern float _D_001D2B64;
+  extern float float_5_0;
   int _func_000A4010(...);
   int object_start_reaction_timer(...);
   *((unsigned char *) (((char *) p2) + 0x330)) = 0;
   if ((D_00311512 & 2) == 0)
   {
-    float x = (float_1_0 - (*((float *) (((char *) p2) + 0x9c)) - _D_001D3B18) * _D_001D3AE0) * _D_001D2B64;
+    float x = (float_1_0 - (*((float *) (((char *) p2) + 0x9c)) - _D_001D3B18) * _D_001D3AE0) * float_5_0;
     if (x < float_1_0)
       x = float_1_0;
     _func_000A4010(D_0031151C - (unsigned int) x);

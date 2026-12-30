@@ -6,7 +6,7 @@
 #include "movement_tilt.h"
 extern int _D_00313A68,_D_00307D08,_D_001E3A90,_D_003080FC,_D_00313B54;
 extern unsigned int frame_rate;
-extern float float_0_0,frame_time,_D_001D39B4,_D_001D3B18,_D_002EE848,_D_001D3E00,_D_001D2B64,_D_002EE850,_D_001D3F90,_D_001D290C,_D_001D3B2C;
+extern float float_0_0,frame_time,_D_001D39B4,_D_001D3B18,_D_002EE848,_D_001D3E00,float_5_0,_D_002EE850,_D_001D3F90,_D_001D290C,_D_001D3B2C;
 extern char _D_002EDDE8,_D_001D3FC4;
 float _func_000A2310(...);
 int vec3_sub(...),vec3_scale_in_place(int*,float),vec3_add_to(...),anim_is_playing(...),anim_play(...),_func_0002E300(...),_func_0006D7A0(...);
@@ -203,7 +203,7 @@ void func_00036370(int object, int* state)
         state[0xe5] = 0;
         *(char*)(state + 0x6a) = 1;
     }
-    if (vec3_length(work.query.normal) > _D_001D2B64)
+    if (vec3_length(work.query.normal) > float_5_0)
         *(float*)(state + 0xc5) *= 0.8f;
     if ((work.query.flags & 0x40) && vec3_length(work.query.normal) > float_0_0)
         func_00034B80((char*)state, (char*)&work.query, object);
@@ -418,8 +418,8 @@ void func_00036DC0(int object, int* state)
         memset(query, 0, sizeof(query));
         query[0] = 0x79;
         *(float*)(query + 2) = frame_time * landing->fall_speed;
-        *(float*)(query + 5) = _D_001D3E00 * _D_002EE848 + _D_001D2B64;
-        *(float*)(query + 6) = _D_002EE850 * _D_001D3E00 + _D_001D2B64;
+        *(float*)(query + 5) = _D_001D3E00 * _D_002EE848 + float_5_0;
+        *(float*)(query + 6) = _D_002EE850 * _D_001D3E00 + float_5_0;
         query[80] = _D_001E3A90;
         query[82] = (int)&_func_0002E300;
         query[83] = (int)&_D_002EDDE8;

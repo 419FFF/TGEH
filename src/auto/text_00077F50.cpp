@@ -245,7 +245,7 @@ void _func_000787B0(int *mesh, int q)
   int func_0011CE50(int, float, float, float, float);
   int func_0011CFC0(int, float);
   float func_00131760(...);
-  extern float D_001D54E4, float_8_0, D_001D3F8C, float_1_0, float_3_0, float_0_1, float_half, D_001D2B64, frame_time, D_001D64CC, D_001D2B60;
+  extern float D_001D54E4, float_8_0, D_001D3F8C, float_1_0, float_3_0, float_0_1, float_half, float_5_0, frame_time, D_001D64CC, D_001D2B60;
   unsigned int i;
   float *c;
   *mesh = mesh_alloc(0x19, 0x19, 1, 5, 1);
@@ -271,7 +271,7 @@ void _func_000787B0(int *mesh, int q)
   *(int *)(*(int *)(*mesh + 20) + 12) = 0x3f800000;
   i = 0;
   do {
-    *(float *)(*(int *)(*mesh + 28) + 4 + i) = (func_00131760() + float_1_0) * D_001D2B64;
+    *(float *)(*(int *)(*mesh + 28) + 4 + i) = (func_00131760() + float_1_0) * float_5_0;
     *(int *)(*(int *)(*mesh + 28) + i) = *(int *)(*(int *)(*mesh + 28) + 4 + i);
     i += 8;
   } while (i < 0x28);
@@ -401,7 +401,7 @@ found:
 void func_00078C90(int *emitter, int handle) {
     int mesh_alloc(...); float func_00131760(void); float func_0012EA60(...);
     int particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
-    extern float float_1_0, D_001D2B64, float_8_0, float_4_0, float_10_0;
+    extern float float_1_0, float_5_0, float_8_0, float_4_0, float_10_0;
     unsigned int i;
     *emitter = mesh_alloc(10, 4, 1, 1, 1);
     for (i = 0; i < 120; i += 12) {
@@ -410,7 +410,7 @@ void func_00078C90(int *emitter, int handle) {
         *(float *)(*(int *)(*emitter + 4) + i + 8) = func_00131760() * 2 - float_1_0;
         func_0012EA60((void *)(*(int *)(*emitter + 4) + i));
         *(float *)(*(int *)(*emitter + 4) + i) = func_00131760() * *(float *)(*(int *)(*emitter + 4) + i) * 5.0f;
-        *(float *)(*(int *)(*emitter + 4) + i + 8) = func_00131760() * *(float *)(*(int *)(*emitter + 4) + i + 8) * D_001D2B64;
+        *(float *)(*(int *)(*emitter + 4) + i + 8) = func_00131760() * *(float *)(*(int *)(*emitter + 4) + i + 8) * float_5_0;
     }
     i = 0;
     do {
@@ -440,7 +440,7 @@ void func_00078C90(int *emitter, int handle) {
 
 void func_00078E60(int a,int b,int c){extern void func_0011E3D0(int);extern float func_0012E7B0(int,int);extern void func_0011CFC0(int,float);int p;int q;func_0011E3D0(a);q=c+0x30;p=*(int*)(a+0x17c);if(func_0012E7B0(p+4,q)<5.0f)func_0011CFC0(a+0x54,0.0f);else func_0011CFC0(a+0x54,5.0f);*(int*)(p+4)=*(int*)q;*(int*)(p+8)=*(int*)(c+0x34);*(int*)(p+12)=*(int*)(c+0x38);}
 
-extern int D_001D2B64;
+extern int float_5_0;
 void func_00078ED0(void) {
     extern int D_001D64EC;
     extern void func_00078C90(void);
@@ -476,6 +476,6 @@ int func_0011D0E0(...);
 extern int D_001D64BC;
 extern int D_001D64D0;
 extern int _D_001D64D0;
-extern int _D_001D2B64;
+extern int float_5_0;
 extern int _D_001D64EC;
 extern int D_001D64F4;

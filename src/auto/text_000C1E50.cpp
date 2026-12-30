@@ -21,7 +21,7 @@ extern float D_001E48AC;
 extern float float_half;
 extern float D_001D288C;
 extern float frame_time;
-extern float D_001D2B64;
+extern float float_5_0;
 extern float D_001D35F8;
 extern float D_001D341C;
 extern float D_001D27F8;

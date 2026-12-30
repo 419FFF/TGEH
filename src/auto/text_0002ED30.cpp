@@ -470,7 +470,7 @@ static inline void set_path_2FAB0(char *s, Vec3_2FAB0 from, Vec3_2FAB0 to, float
 extern float D_002EE848;
 extern float D_002EE850;
 extern float D_001D3E00;
-extern float D_001D2B64;
+extern float float_5_0;
 extern float float_0_0;
 extern float float_1_0;
 extern float D_001D290C;

@@ -252,7 +252,7 @@ void func_0005E650()
     extern unsigned int D_002EEF78, D_00307C04;
     extern char D_002EEF29, D_002EEEB0, D_002EEEA4;
     extern unsigned char D_002EEE84;
-    extern float D_001D2B64, D_001D32C4, D_002EEED0, D_001D4F8C, D_002EEE8C, D_002EEE90;
+    extern float float_5_0, D_001D32C4, D_002EEED0, D_001D4F8C, D_002EEE8C, D_002EEE90;
     extern float D_002EEE88;
     void func_0005CCF0(V3*);
     void func_00060980();

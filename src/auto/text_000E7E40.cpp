@@ -52,7 +52,7 @@ void func_000E7E40(Obj_E7E40 *o)
 {
   extern char D_001DC518, D_001DC50C, D_001D7074, D_001DC4F4, D_001D5010, D_001DC4D8;
   extern float float_1_0, D_001D2A18, frame_time, D_001D27F8, D_001D27FC, D_001D504C;
-  extern float D_001D2B64, float_0_0, D_001D9B6C, float_half, D_00323E44, float_10_0;
+  extern float float_5_0, float_0_0, D_001D9B6C, float_half, D_00323E44, float_10_0;
   extern int D_003234E4, D_003234E0;
   extern float D_003234E8;
   int sound_find(...);

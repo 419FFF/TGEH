@@ -14,7 +14,7 @@ void squisher_grinder_update(void)
   extern char *D_0031E514;
   extern char *D_00307D08;
   extern int D_00313A88, D_00313AF8;
-  extern float float_10_0, D_001D28E0, D_001D2B64, D_001D4270, D_001D2BC0;
+  extern float float_10_0, D_001D28E0, float_5_0, D_001D4270, D_001D2BC0;
   extern char D_001DB5D0, D_001DB5C4;
   int vec3_rotate(...);
   int vec3_add(...);
@@ -125,7 +125,7 @@ void squisher_grinder_update(void)
   case 2:
     vec3_sub(delta, arm + 0x120, arm + 0x40);
     vec3_scale(offset, delta, 0x3f000000);
-    if (vec3_length(offset) > D_001D2B64) {
+    if (vec3_length(offset) > float_5_0) {
       vec3_add_to(arm + 0x40, offset);
       vec3_add_to(arm + 0xd0, offset);
       *(float *)(squisher + 0x820) = offset[0];
@@ -175,7 +175,7 @@ void squisher_grinder_update(void)
   case 7:
     vec3_sub(delta, arm + 0x120, arm + 0x40);
     vec3_scale(offset, delta, 0x3f000000);
-    if (vec3_length(offset) > D_001D2B64) {
+    if (vec3_length(offset) > float_5_0) {
       vec3_add_to(arm + 0x40, offset);
       vec3_add_to(arm + 0xd0, offset);
     } else {

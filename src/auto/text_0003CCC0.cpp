@@ -324,7 +324,7 @@ void _func_0003D4F0(char *owner, char *state)
    and on the first hit marks it done and plays the impact sound and effect. */
 void _func_0003D6C0(int owner, char *proj)
 {
-  extern float float_0_0, frame_time, D_001D2A1C, D_001D39B4, D_001D3B18, D_001D3E00, D_001D2B64;
+  extern float float_0_0, frame_time, D_001D2A1C, D_001D39B4, D_001D3B18, D_001D3E00, float_5_0;
   extern float D_002EE848, D_002EE850, g_game_time, float_1_0;
   extern char D_002EDDE8, D_001D4008, D_001D47FC;
   int func_0012ED20(...);
@@ -355,11 +355,11 @@ void _func_0003D6C0(int owner, char *proj)
       *(float *)(proj + 0x9c) = -3000.0f;
     }
     func_0012ED20(&msg[1], proj + 0x98, *(int *)&frame_time);
-    ((float *)msg)[5] = D_001D3E00 * D_002EE848 + D_001D2B64;
+    ((float *)msg)[5] = D_001D3E00 * D_002EE848 + float_5_0;
     msg[83] = (unsigned int)&D_002EDDE8;
     msg[82] = (unsigned int)&func_0002E300;
     ((float *)msg)[4] = 30.0f;
-    ((float *)msg)[6] = D_002EE850 * D_001D3E00 + D_001D2B64;
+    ((float *)msg)[6] = D_002EE850 * D_001D3E00 + float_5_0;
     func_0006D7A0(owner, proj + 0x10, msg);
     if (msg[16] & 0x10) *(char *)(proj + 0x31c) = 1;
     if (msg[16] & 0x200) *(char *)(proj + 0x31c) = 1;

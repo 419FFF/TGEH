@@ -71,7 +71,7 @@ void func_0007AAA0(int *param_1, int param_2)
   extern float float_3_0;
   extern float float_1_0;
   extern float float_10_0;
-  extern float D_001D2B64;
+  extern float float_5_0;
   int particle_clear_channels(...);
   int func_0011CE20(...);
   int func_0011CE10(...);
@@ -98,7 +98,7 @@ void func_0007AAA0(int *param_1, int param_2)
   *(int *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3e19999a;
   uVar4 = 0;
   do {
-    *(float *)(*(int *)(*param_1 + 0x1c) + 4 + uVar4) = func_00131760() * float_10_0 + D_001D2B64;
+    *(float *)(*(int *)(*param_1 + 0x1c) + 4 + uVar4) = func_00131760() * float_10_0 + float_5_0;
     *(int *)(*(int *)(*param_1 + 0x1c) + uVar4) = *(int *)(*(int *)(*param_1 + 0x1c) + 4 + uVar4);
     uVar4 = uVar4 + 8;
   } while (uVar4 < 0x28);

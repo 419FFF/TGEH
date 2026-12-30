@@ -40,7 +40,7 @@ void func_000841F0(int param_1, int param_2)
   extern volatile D_002FBBE8[];
   int func_0011FD20(...);
   int node_push_render_attachments(...);
-  extern float D_001D2B64;
+  extern float float_5_0;
   int node_set_matrix(...);
   int node_commit_matrix(...);
   int func_00095B30(...);
@@ -61,8 +61,8 @@ void func_000841F0(int param_1, int param_2)
     uVar4 = node_push_render_attachments(iVar1);
     uVar2 = *(undefined4 *)(param_2 + 0x30);
     uVar3 = *(undefined4 *)(param_2 + 0x34);
-    *(float *)(param_2 + 0x30) = *(float *)(param_2 + 0x30) - D_001D2B64;
-    *(float *)(param_2 + 0x34) = *(float *)(param_2 + 0x34) - D_001D2B64;
+    *(float *)(param_2 + 0x30) = *(float *)(param_2 + 0x30) - float_5_0;
+    *(float *)(param_2 + 0x34) = *(float *)(param_2 + 0x34) - float_5_0;
     node_set_matrix(iVar1,param_2,0);
     node_commit_matrix(iVar1);
     *(undefined4 *)(param_2 + 0x30) = uVar2;

@@ -484,7 +484,7 @@ void _func_000BD440(int *seq)
 extern const float frame_time;
 extern float D_001E47FC[];
 extern int D_001E47E4[];
-extern const float D_001D2B64;
+extern const float float_5_0;
 extern const float D_001D2B60;
 extern const float D_001D9608;
 extern const float float_10_0;
@@ -526,7 +526,7 @@ void _func_000BD6E0(S_BD6E0 *seq)
       seq->state = 4;
       seq->f0c = 0.0f;
       func_000A1D10(seq->h24, 2, 0, &D_0000FFFF, 24.0f, 0);
-      D_00314CC8 = (D_001D2B64 / seq->f14) * D_001D2B60;
+      D_00314CC8 = (float_5_0 / seq->f14) * D_001D2B60;
       D_00314CCC = D_00314CC8 - ((float) D_001E47E4[D_00314C74]);
       D_00314CD0 = D_00314CCC - D_001D9608;
     }
@@ -534,7 +534,7 @@ void _func_000BD6E0(S_BD6E0 *seq)
 
     case 4:
       D_00314CC4 = D_00314CC4 + float_1_0;
-      total = D_001D2B64;
+      total = float_5_0;
       now = D_00314CC4;
       if (total == now)
     {

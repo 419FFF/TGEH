@@ -102,7 +102,7 @@ void func_000DA4E0(void) {
 void __cdecl _func_000DA570(void)
 {
     extern int *D_0031E514;
-    extern float float_half, float_1_0, D_001D2B64;
+    extern float float_half, float_1_0, float_5_0;
     float func_00131760(void);
     void object_deactivate(int);
     void node_set_enabled(int, int);
@@ -139,7 +139,7 @@ selected:
         g[0xc10 / 4]++;
     } else {
         g[0xc0c / 4]++;
-        *(float *)&g[0xbfc / 4] = (func_00131760() + float_1_0) * D_001D2B64;
+        *(float *)&g[0xbfc / 4] = (func_00131760() + float_1_0) * float_5_0;
     }
     object_deactivate(*(int *)e);
     node_set_enabled(*(int *)(e + 4), 1);
