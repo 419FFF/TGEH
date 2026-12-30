@@ -19,7 +19,7 @@ int MatrixStore(...);
 
 extern short D_00332320, D_00332318;
 extern float D_001DF788, D_001DF784, D_001DF780, float_1_0, float_half;
-extern int D_0033232C, D_0033228C, D_00332454, D_00332434, D_00332438, D_0033243C, D_00332440, D_00332444, D_00332448;
+extern int g_render_target_width, D_0033228C, D_00332454, D_00332434, D_00332438, D_0033243C, D_00332440, D_00332444, D_00332448;
 extern int D_003321C0;
 int floor_float_to_int(float);
 void func_0012F120(float *);
@@ -115,7 +115,7 @@ void camera_set_viewport(float x0, float x1, float y1, float y0)
     x1 = x1 + x;
     y0 = y0 * 0.9405f + y;
   }
-  int width = D_0033232C;
+  int width = g_render_target_width;
   int height = D_0033228C;
   if (D_0033244C != 0) {
     char *q = (char *)D_0033244C;
@@ -177,7 +177,7 @@ void camera_set_viewport(float x0, float x1, float y1, float y0)
     if ((unsigned int)D_0033243C <= 0) D_0033243C = 1;
     if ((unsigned int)D_00332440 <= 0) D_00332440 = 1;
   } else {
-    int a = floor_float_to_int((x0 + 1.0f) * (float)D_0033232C * 0.5f);
+    int a = floor_float_to_int((x0 + 1.0f) * (float)g_render_target_width * 0.5f);
     int b = floor_float_to_int((1.0f - y0) * (float)height * 0.5f);
     int r = floor_float_to_int((x1 + 1.0f) * (float)width * 0.5f) + 1;
     int t = floor_float_to_int((1.0f - y1) * (float)height * 0.5f) + 1;

@@ -11,7 +11,7 @@ extern "C" void *memset(void *, int, unsigned int);
 
 void func_00137090(unsigned int x, unsigned int y, int w, int h)
 {
-  extern unsigned int D_0033232C, D_0033228C, D_003326C8, D_003326A4, D_00332430, D_003323E0;
+  extern unsigned int g_render_target_width, D_0033228C, D_003326C8, D_003326A4, D_00332430, D_003323E0;
   extern float D_001D27D0, D_001D2A28, D_001D3320;
   extern int g_texture_lock;
   void __stdcall func_0014BF50(int, int, int *);
@@ -21,11 +21,11 @@ void func_00137090(unsigned int x, unsigned int y, int w, int h)
   if (x > 0x280) x = 0x280;
   if (x + w > 0x280) w = 0x280 - x;
   D_003326C8 = x;
-  r[0] = D_0033232C * x / 640;
+  r[0] = g_render_target_width * x / 640;
   D_003326A4 = y;
   D_00332430 = w;
   D_003323E0 = h;
-  r[2] = D_0033232C * (x + w) / 640;
+  r[2] = g_render_target_width * (x + w) / 640;
   r[1] = (int)((((float)y - D_001D27D0) * D_001D2A28 + D_001D27D0) * (float)D_0033228C * D_001D3320);
   r[3] = (int)((((float)(y + h) - D_001D27D0) * D_001D2A28 + D_001D27D0) * (float)D_0033228C * D_001D3320);
   __imp__RtlEnterCriticalSection(&g_texture_lock);
