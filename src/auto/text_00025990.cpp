@@ -120,7 +120,7 @@ static __declspec(noinline) void func_00025A20(int a)
     p[9] = 0;
 }
 
-void func_00025A70(int p)
+void gas_pumper_init(int p)
 {
   int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
   int func_0009C6A0(...); int func_0011DF00(...);
