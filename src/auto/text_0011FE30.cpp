@@ -21,6 +21,7 @@ static __inline bool TestFlags(const char* p, const unsigned char& mask)
     return (*(const unsigned char*)(p + 0x20) & mask) != 0;
 }
 #include "ghidra.h"
+#include "node_hierarchy.h"
 
 struct Ent { unsigned key; Ent *next; int obj; int pad; char m[0x40]; int unk50; char pad2[12]; };
 
@@ -116,7 +117,8 @@ bool node_box_in_clip_volumes(char *obj, int arg, unsigned int n, unsigned int *
 }
 
 #pragma optimize("y", on)
-int node_render_and_collect_portals(int param_1, int list, int count, int param_4, int param_5, int param_6, char *parent)
+// Render each node once and collect enabled portals for the next visibility pass.
+int node_render_and_collect_portals(int node, int portals, int count, int volumeCount, int planeCounts, int planes, char *parentMatrix)
 {
   extern int g_nodeTraversalStamp, g_renderNodesSkipped, g_renderNodesConsidered, g_renderTransformOverride, g_renderNodesCulled, D_003281D0;
   extern char g_nodeRenderCallbacks[], g_nodePostRenderCallbacks[];
@@ -125,58 +127,57 @@ int node_render_and_collect_portals(int param_1, int list, int count, int param_
   char node_sphere_in_clip_volumes(...);
   char node_box_in_clip_volumes(...);
   int node_pop_render_attachments(...);
-  __declspec(align(16)) struct Matrix { float m[4][4]; };
-  Matrix local;
+  NodeRenderMatrix localMatrix;
   void *matrix;
-  int saved;
-  int *link;
+  int attachmentCount;
+  NodeChildLink *link;
 
-  if (*(int *)(param_1 + 0x24) == g_nodeTraversalStamp)
+  if (((NodeHierarchy *)node)->traversalStamp == g_nodeTraversalStamp)
     return count;
-  *(int *)(param_1 + 0x24) = g_nodeTraversalStamp;
-  matrix = parent ? (void *)parent : (node_build_render_matrix(param_1, &local), (void *)&local);
-  saved = node_push_render_attachments(param_1);
-  if ((*(unsigned short *)(param_1 + 0x20) & 0x201) != 0) {
+  ((NodeHierarchy *)node)->traversalStamp = g_nodeTraversalStamp;
+  matrix = parentMatrix ? (void *)parentMatrix : (node_build_render_matrix(node, &localMatrix), (void *)&localMatrix);
+  attachmentCount = node_push_render_attachments(node);
+  if ((((NodeHierarchy *)node)->flags & (NODE_DISABLED | NODE_SKIP_RENDER)) != 0) {
     g_renderNodesSkipped++;
   } else {
     g_renderNodesConsidered++;
-    if (*(int *)(g_nodeRenderCallbacks + *(unsigned char *)(param_1 + 0x22) * 0x1c) != 0) {
-      if (g_renderTransformOverride == 0 && (*(unsigned short *)(param_1 + 0x20) & 0x804) != 0) {
-        if (*(unsigned short *)(param_1 + 0x20) & 0x800) {
-          if (!node_sphere_in_clip_volumes(param_1, matrix, param_4, param_5, param_6)) {
+    if (*(int *)(g_nodeRenderCallbacks + ((NodeHierarchy *)node)->type * NODE_CALLBACK_STRIDE) != 0) {
+      if (g_renderTransformOverride == 0 && (((NodeHierarchy *)node)->flags & (NODE_CULL_BOX | NODE_CULL_SPHERE)) != 0) {
+        if (((NodeHierarchy *)node)->flags & NODE_CULL_SPHERE) {
+          if (!node_sphere_in_clip_volumes(node, matrix, volumeCount, planeCounts, planes)) {
             g_renderNodesCulled++;
-            goto done;
+            goto visitLinks;
           }
         } else {
-          if (!node_box_in_clip_volumes(param_1, matrix, param_4, param_5, param_6)) {
+          if (!node_box_in_clip_volumes(node, matrix, volumeCount, planeCounts, planes)) {
             g_renderNodesCulled++;
-            goto done;
+            goto visitLinks;
           }
         }
       }
-      (*(void (**)(int, void *, int))(g_nodeRenderCallbacks + *(unsigned char *)(param_1 + 0x22) * 0x1c))(param_1, matrix, 0);
+      (*(NodeRenderCallback *)(g_nodeRenderCallbacks + ((NodeHierarchy *)node)->type * NODE_CALLBACK_STRIDE))(node, matrix, 0);
     }
   }
-done:
-  for (link = *(int **)(param_1 + 0x30); link != 0; link = (int *)link[3]) {
-    if ((*(unsigned short *)((char *)link + 6) & 0x10) == 0) {
-      int node = *link;
-      if ((*(unsigned short *)(node + 0x20) & 1) == 0 && *(unsigned char *)(node + 0x22) == D_003281D0)
-        ((int *)list)[count++] = node;
+visitLinks:
+  for (link = ((NodeHierarchy *)node)->connections; link != 0; link = link->next) {
+    if ((link->linkFlags & NODE_LINK_DISABLED) == 0) {
+      int portal = link->node;
+      if ((((NodeHierarchy *)portal)->flags & NODE_DISABLED) == 0 && ((NodeHierarchy *)portal)->type == D_003281D0)
+        ((int *)portals)[count++] = portal;
     }
   }
-  for (link = *(int **)(param_1 + 0x28); link != 0; link = (int *)link[3]) {
-    unsigned short flags = *(unsigned short *)((char *)link + 6);
-    if ((flags & 0x10) == 0) {
-      if (flags & 1)
-        count = node_render_and_collect_portals(*link, list, count, param_4, param_5, param_6, (char *)matrix);
+  for (link = ((NodeHierarchy *)node)->children; link != 0; link = link->next) {
+    unsigned short flags = link->linkFlags;
+    if ((flags & NODE_LINK_DISABLED) == 0) {
+      if (flags & NODE_CHILD_INHERIT_MATRIX)
+        count = node_render_and_collect_portals(link->node, portals, count, volumeCount, planeCounts, planes, (char *)matrix);
       else
-        count = node_render_and_collect_portals(*link, list, count, param_4, param_5, param_6, 0);
+        count = node_render_and_collect_portals(link->node, portals, count, volumeCount, planeCounts, planes, 0);
     }
   }
-  node_pop_render_attachments(saved);
-  if (*(int *)(g_nodePostRenderCallbacks + *(unsigned char *)(param_1 + 0x22) * 0x1c) != 0)
-    (*(void (**)(int))(g_nodePostRenderCallbacks + *(unsigned char *)(param_1 + 0x22) * 0x1c))(param_1);
+  node_pop_render_attachments(attachmentCount);
+  if (*(int *)(g_nodePostRenderCallbacks + ((NodeHierarchy *)node)->type * NODE_CALLBACK_STRIDE) != 0)
+    (*(NodePostRenderCallback *)(g_nodePostRenderCallbacks + ((NodeHierarchy *)node)->type * NODE_CALLBACK_STRIDE))(node);
   return count;
 }
 // Recursive sweep over the object tree under root: clips the segments of every
