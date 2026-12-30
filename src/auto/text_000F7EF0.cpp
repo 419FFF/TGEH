@@ -41,7 +41,7 @@ static __forceinline void visit_000F7E60(int root, int p, int mode)
 
 void *memset(void*,int,unsigned int);
 
-void func_000F7EF0(int a0, int a1) {
+void add_manual_area_link(int a0, int a1) {
     int func_000F7D70(...);
     func_000F7D70(a0, a1, 255);
 }

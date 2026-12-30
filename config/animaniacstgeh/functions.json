@@ -562377,6 +562377,7 @@
   "func_000EBB10": "model_load_file",
   "func_000ECF20": "Level_Load",
   "func_000EF5D0": "scene_init",
+  "func_000F7EF0": "add_manual_area_link",
   "func_000F8B60": "Camera_UpdateRooms",
   "func_000F8F40": "node_get_scene",
   "func_000F91D0": "find_area_by_name",

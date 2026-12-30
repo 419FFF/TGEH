@@ -61,7 +61,7 @@ void func_000A9280(void)
 void _func_000A92B0(void)
 {
   int find_area_by_name(const char *);
-  int func_000F7EF0(int, int);
+  int add_manual_area_link(int, int);
   int func_00110300(int, const char *, int);
   int func_00100400(int, int, int);
   int func_0011AF60(int, int);
@@ -87,8 +87,8 @@ void _func_000A92B0(void)
   int obj_data;
   long double ld;
 
-  func_000F7EF0(find_area_by_name(D_001D7CD4), find_area_by_name(D_001D7CDC));
-  func_000F7EF0(find_area_by_name(D_001D7CDC), find_area_by_name(D_001D7CD4));
+  add_manual_area_link(find_area_by_name(D_001D7CD4), find_area_by_name(D_001D7CDC));
+  add_manual_area_link(find_area_by_name(D_001D7CDC), find_area_by_name(D_001D7CD4));
   D_00312DE8 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7CC0, 0);
   D_00312DEC = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7CAC, 0);
   D_00312DF0 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7CA0, 0);
@@ -155,7 +155,7 @@ void func_000A9660(void)
   void func_0010FB70(...);
   void object_activate(...);
   void remove_area_link_by_name(...);
-  void func_000F7EF0(...);
+  void add_manual_area_link(...);
   void func_00110330(...);
   void node_get_front_matrix(...);
   int func_0009CC90(...);
@@ -230,11 +230,11 @@ void func_000A9660(void)
   remove_area_link_by_name(D_001D7F54, D_001D7EC4);
   remove_area_link_by_name(D_001D7F54, D_001D7EB8);
   remove_area_link_by_name(D_001D7F54, D_001D7EAC);
-  func_000F7EF0(find_area_by_name(D_001D7E9C), find_area_by_name(D_001D7EA0));
-  func_000F7EF0(find_area_by_name(D_001D7E88), find_area_by_name(D_001D7E90));
-  func_000F7EF0(find_area_by_name(D_001D7E70), find_area_by_name(D_001D7E7C));
-  func_000F7EF0(find_area_by_name(D_001D7EA0), find_area_by_name(D_001D7E7C));
-  func_000F7EF0(find_area_by_name(D_001D7E50), find_area_by_name(D_001D7E5C));
+  add_manual_area_link(find_area_by_name(D_001D7E9C), find_area_by_name(D_001D7EA0));
+  add_manual_area_link(find_area_by_name(D_001D7E88), find_area_by_name(D_001D7E90));
+  add_manual_area_link(find_area_by_name(D_001D7E70), find_area_by_name(D_001D7E7C));
+  add_manual_area_link(find_area_by_name(D_001D7EA0), find_area_by_name(D_001D7E7C));
+  add_manual_area_link(find_area_by_name(D_001D7E50), find_area_by_name(D_001D7E5C));
   char *snd = find_object_by_name(D_001D7E44);
   func_00110330(*(int *)(snd + 0x2c), 0);
   D_003130A4 = func_00110300(*(int *)(find_object_by_name(D_001D7E2C) + 0x2c), D_001D7E38, 0x18);
