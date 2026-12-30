@@ -1,5 +1,6 @@
 /* 8 functions from 0x0002DF20 to 0x0002ED28, found by Ghidra. */
 #include "common.h"
+#include "player_scared_light.h"
 
 struct V3_2E070 { float x, y, z; };
 struct Blk2DF20 { int d[0x118]; };
@@ -67,7 +68,8 @@ static __forceinline bool float_differs(const float &a, const float &b) { return
 #undef HIT_SEND
 #pragma optimize("p", off)
 
-void player_set_scared_light(int param_1, char param_2)
+// Attach the scared light and override the player mesh materials, or restore both.
+void player_set_scared_light(int unused, char enabled)
 {
   extern char g_scared_light_enabled;
   extern int g_scared_light;
@@ -76,53 +78,53 @@ void player_set_scared_light(int param_1, char param_2)
   extern unsigned int g_meshNodeType;
   int light_create(...), light_set_mask(...), mesh_create_material_copies(...), func_0010FB70(...);
   int mesh_set_subtree_field_124(...), mesh_free_material_copies(...), node_unlink(...);
-  int *piVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  struct { float a, b, c, d, e, f, g, h, i; } loc;
+  PlayerChildLink *child;
+  PlayerMeshNode *mesh;
+  unsigned int materialIndex;
+  int materialOffset;
+  ScaredLightParams light;
 
-  if (param_2 != g_scared_light_enabled) {
+  if (enabled != g_scared_light_enabled) {
     if (g_scared_light == 0) {
-      loc.a = 0.0f;
-      loc.b = 1.0f;
-      loc.c = 1.0f;
-      loc.d = 1.0f;
-      loc.e = 1.0f;
-      loc.g = 0.4f;
-      g_scared_light = light_create(&s_scared_light, &loc);
-      light_set_mask(g_scared_light, 8);
+      light.type = 0.0f;
+      light.red = 1.0f;
+      light.green = 1.0f;
+      light.blue = 1.0f;
+      light.alpha = 1.0f;
+      light.intensity = 0.4f;
+      g_scared_light = light_create(&s_scared_light, &light);
+      light_set_mask(g_scared_light, SCARED_LIGHT_MASK);
     }
-    if (param_2 != 0) {
-      for (piVar1 = *(int **)(*(int *)(g_player + 0x2c) + 0x28); piVar1 != 0; piVar1 = (int *)piVar1[3]) {
-        iVar2 = *piVar1;
-        if (*(unsigned char *)(iVar2 + 0x22) == g_meshNodeType) {
-          mesh_create_material_copies(iVar2);
-          if (*(int *)(iVar2 + 0x128) != 0) {
-            uVar3 = 0;
-            if (uVar3 < *(unsigned int *)(iVar2 + 0x128)) {
-              iVar4 = 0;
+    if (enabled != 0) {
+      for (child = ((PlayerModelOwner *)g_player)->model->children; child != 0; child = child->next) {
+        mesh = child->node;
+        if (mesh->type == g_meshNodeType) {
+          mesh_create_material_copies(mesh);
+          if (mesh->materialCount != 0) {
+            materialIndex = 0;
+            if (materialIndex < mesh->materialCount) {
+              materialOffset = 0;
               do {
-                *(int *)(*(int *)(iVar2 + 300) + 0x10 + iVar4) = 3;
-                uVar3 = uVar3 + 1;
-                iVar4 = iVar4 + 100;
-              } while (uVar3 < *(unsigned int *)(iVar2 + 0x128));
+                ((PlayerMeshMaterial *)((char *)mesh->materials + materialOffset))->unk_10 = 3;
+                materialIndex = materialIndex + 1;
+                materialOffset = materialOffset + sizeof(PlayerMeshMaterial);
+              } while (materialIndex < mesh->materialCount);
             }
           }
         }
       }
-      func_0010FB70(*(int *)(g_player + 0x2c), g_scared_light, 3);
-      mesh_set_subtree_field_124(*(int *)(g_player + 0x2c), -9);
+      func_0010FB70(((PlayerModelOwner *)g_player)->model, g_scared_light, 3);
+      mesh_set_subtree_field_124(((PlayerModelOwner *)g_player)->model, ~SCARED_LIGHT_MASK);
     } else {
-      for (piVar1 = *(int **)(*(int *)(g_player + 0x2c) + 0x28); piVar1 != 0; piVar1 = (int *)piVar1[3]) {
-        if (*(unsigned char *)(*piVar1 + 0x22) == g_meshNodeType) {
-          mesh_free_material_copies(*piVar1);
+      for (child = ((PlayerModelOwner *)g_player)->model->children; child != 0; child = child->next) {
+        if (child->node->type == g_meshNodeType) {
+          mesh_free_material_copies(child->node);
         }
       }
-      node_unlink(*(int *)(g_player + 0x2c), g_scared_light);
-      mesh_set_subtree_field_124(*(int *)(g_player + 0x2c), 0);
+      node_unlink(((PlayerModelOwner *)g_player)->model, g_scared_light);
+      mesh_set_subtree_field_124(((PlayerModelOwner *)g_player)->model, 0);
     }
-    g_scared_light_enabled = param_2;
+    g_scared_light_enabled = enabled;
   }
 }
 
