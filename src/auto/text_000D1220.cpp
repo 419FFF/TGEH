@@ -10,7 +10,7 @@ void cube_update_trace_puzzle(void)
   extern char D_0031A954, D_0031A9E0, D_0031AC84;
   extern int D_00318D10, D_00318D14, D_0031A9DC, D_0031A9D0, D_0031AA70, D_0031AA74, D_0031AA78;
   extern float D_0031A9D8;
-  extern char D_001DAB1C, D_00317268;
+  extern char s_cube_buzzer, D_00317268;
   int node_copy_front_matrix(int, void *);
   int func_0012F7A0(void *, void *);
   int cube_project_cursor_position(void *);
@@ -38,7 +38,7 @@ void cube_update_trace_puzzle(void)
       } else {
         int offset[4];
         D_0031AC84 = 1;
-        sound_play(sound_find(D_00318D14, &D_001DAB1C), 0);
+        sound_play(sound_find(D_00318D14, &s_cube_buzzer), 0);
         D_0031A9D8 = 0.0f;
         offset[0] = D_0031AA70;
         offset[1] = D_0031AA74;
