@@ -562125,6 +562125,7 @@
   "D_001D35D8": "str_flip_on_head",
   "D_001D35E4": "str_pump_gas",
   "D_001D35EC": "sGasEmitter",
+  "D_001D3608": "sScaleMax",
   "D_001D3614": "sScaleMin",
   "D_001D381C": "str_animation_frames_hit",
   "D_001D3830": "str_attack_item",
