@@ -120,7 +120,7 @@ void func_0007DFF0(void) {
 
 void func_0007E050(void) { extern int D_001D66B0; int func_0011D0E0(...); func_0011D0E0((int)&D_001D66B0); }
 
-void func_0007E060(void)
+void explosion_pool_init(void)
 {
   extern int D_001D66C4, D_001D66C8, D_001D66CC, D_001D66D0;
   extern short D_001D66D4;

@@ -435,7 +435,7 @@ void func_00087DB0(void)
   int func_00095620(...);
   int func_00094C20(...);
   int func_000942D0(...);
-  int func_0007E060(...);
+  int explosion_pool_init(...);
   int func_0007A350(...);
   int func_0008BAE0(...);
   int func_00078A10(...);
@@ -546,7 +546,7 @@ void func_00087DB0(void)
   func_00095620();
   func_00094C20();
   func_000942D0();
-  func_0007E060();
+  explosion_pool_init();
   func_0007A350();
   func_0008BAE0();
   func_00078A10();
