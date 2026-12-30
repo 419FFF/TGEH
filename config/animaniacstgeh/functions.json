@@ -562198,6 +562198,7 @@
   "D_002F77B8": "g_cullPortalCapacity",
   "D_002FA2EC": "mode_current",
   "D_002FA2F4": "mode_next",
+  "D_002FADF8": "g_explosionMeshes",
   "D_002FB318": "g_screen_tints",
   "D_002FB3D8": "g_screen_tint_count",
   "D_00302E20": "marks",
