@@ -20,7 +20,7 @@ void func_00057E80(int param_1)
 }
 
 void func_00057EB0(int p) {
- extern int D_00307D04,D_00307D10; extern char D_001D51C4,D_001D51BC,D_001D2AF8;
+ extern int D_00307D04,D_00307D10; extern char D_001D51C4,D_001D51BC,prop_current_health;
  int func_00116800(...),func_00116A90(...),func_001060A0(...),func_0013E531(...),asset_list_load(...),func_00048720(...),node_copy_front_matrix(...),object_get_property(...),func_00116820(...);
  int *f=(int*)(p+0x110);
  func_00116800(D_00307D04);
@@ -33,7 +33,7 @@ void func_00057EB0(int p) {
  int h=func_00048720(D_00307D10,0x32,b,p);
  *(int*)(s+0x68)=h; *(int*)(s+0x254)=0;
  node_copy_front_matrix(*(int*)(p+0x2c),s+0x260);
- int x=object_get_property(p,&D_001D2AF8,0);
+ int x=object_get_property(p,&prop_current_health,0);
  *(int*)(s+0x2a0)=x; func_00116820();
 }
 

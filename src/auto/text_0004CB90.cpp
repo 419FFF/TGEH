@@ -304,7 +304,7 @@ void chase_enemy_update(int object)
   extern undefined4 frame_time;
   extern float float_1_0, D_001D4270, float_0_0, float_0_1, D_001D29DC;
   extern void (*g_objectEventCallback)(int *);
-  extern int D_001D2AF8, D_001D5010, D_001D2910;
+  extern int prop_current_health, D_001D5010, D_001D2910;
   int *enemy;
   uint senses;
   uint *frames;
@@ -458,7 +458,7 @@ void chase_enemy_update(int object)
         event[1] = object;
         g_objectEventCallback(event);
       }
-      health = object_get_property(object, &D_001D2AF8, 2);
+      health = object_get_property(object, &prop_current_health, 2);
       if ((int)(*health -= float_1_0) != 0) {
         *enemy = CHASE_HURT;
         frames = (uint *)object_get_property(object, &D_001D5010, 0);

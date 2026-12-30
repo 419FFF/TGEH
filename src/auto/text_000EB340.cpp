@@ -161,7 +161,7 @@ void _func_000EB340(void)
   extern char D_001DC750;
   extern char D_001D31B8;
   extern char D_001D3448;
-  extern char D_001D2AF8;
+  extern char prop_current_health;
   extern char D_003244D0;
   extern int D_003244CC;
   extern int D_003244C8;
@@ -215,7 +215,7 @@ void _func_000EB340(void)
   object_activate(D_00324194);
   object_deactivate(D_00307DF8);
   g_witch_state = 0;
-  *func_0009C7A0(witch, &D_001D2AF8, 0) = 1.0f;
+  *func_0009C7A0(witch, &prop_current_health, 0) = 1.0f;
   node_copy_front_matrix(*(int *)(witch + 0x2c), &D_003244D0);
   D_00324564 = D_00324504;
 }
