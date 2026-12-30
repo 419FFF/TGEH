@@ -119,7 +119,7 @@ void func_00120E70(float,float,float,float);
 void func_00120ED0(int,int);
 void func_00120EA0(int,int,int,int);
 unsigned char func_000B5650(int);
-void func_00130620(float *, float *, float *, int);
+void matrix_build_look_at_axes(float *, float *, float *, int);
 void node_set_matrix(int, float *, int);
 void node_commit_matrix(int);
 int func_00110300(int, char *, int);
@@ -600,7 +600,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         src = ((HudMatrix *)D_00313B60)[1 + (unsigned char)D_00313B60[0x23]].m;
         COPY_MATRIX(second.m, src)
         func_0012F120(matrix.m);
-        func_00130620(matrix.m, first.m + 12, second.m + 12, 0);
+        matrix_build_look_at_axes(matrix.m, first.m + 12, second.m + 12, 0);
         matrix.m[12] = first.m[12];
         matrix.m[13] = first.m[13] + D_001D27FC;
         matrix.m[14] = first.m[14];

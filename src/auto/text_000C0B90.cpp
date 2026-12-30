@@ -340,7 +340,7 @@ void func_000C1570(void)
   int vec3_add(...);
   int vec3_scale_in_place(...);
   extern float D_001D9A58, D_00314DE8, D_001D9A54;
-  int func_00130620(...);
+  int matrix_build_look_at_axes(...);
   int func_00130590(...);
   int node_set_matrix(...);
   float *pa, *pb;
@@ -357,7 +357,7 @@ void func_000C1570(void)
   t[2] = pa[14] * 1.1f - pb[14] * 0.1f;
   if (t[2] > D_00314DE8 - D_001D9A54)
     t[2] = D_00314DE8 - D_001D9A54;
-  func_00130620(m, t, v, 0);
+  matrix_build_look_at_axes(m, t, v, 0);
   m[12] = t[0];
   m[13] = t[1];
   m[14] = t[2];

@@ -26,7 +26,7 @@ void update_totem_camera(void)
   float func_00131610(float, float);
   float Sin(float);
   float Cos(float);
-  int func_00130620(...);
+  int matrix_build_look_at_axes(...);
   CameraMatrix player;
   CameraMatrix target;
   CameraMatrix view;
@@ -53,7 +53,7 @@ void update_totem_camera(void)
   s = Cos(g_totemCameraYaw);
   eye.x += g_totemCameraDistance * c;
   eye.z += g_totemCameraDistance * s;
-  func_00130620(&view, &eye, &at, 0);
+  matrix_build_look_at_axes(&view, &eye, &at, 0);
   view.m[12] = eye.x;
   view.m[13] = eye.y;
   view.m[14] = eye.z;

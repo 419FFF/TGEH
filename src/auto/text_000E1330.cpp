@@ -301,7 +301,7 @@ bool _func_000E1EA0(int value)
 }
 
 extern unsigned char *path_map;
-void func_00130620(void *, void *, void *, int);
+void matrix_build_look_at_axes(void *, void *, void *, int);
 void MatrixStore(void *, void *);
 void node_set_matrix(int, void *, int);
 void func_000E1F20(char *p)
@@ -327,7 +327,7 @@ void func_000E1F20(char *p)
         v = *(V4_E1F20 *)(g + (c + 0x287) * 12);
     }
     v.y = *(int *)(p + 0x44);
-    func_00130620(p + 0xa0, p + 0x40, &v, 0);
+    matrix_build_look_at_axes(p + 0xa0, p + 0x40, &v, 0);
     MatrixStore(buf, p + 0xa0);
     node_set_matrix(*(int *)(p + 0x94), buf, 0);
 }

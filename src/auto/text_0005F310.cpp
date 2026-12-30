@@ -43,7 +43,7 @@ void func_0005F310(char param_1)
   extern undefined4 D_002EEF14;
   int vec3_rotate(...);
   int vec3_add_to(...);
-  int func_00130620(...);
+  int matrix_build_look_at_axes(...);
   extern undefined g_cameraLookAt;
   int node_set_matrix(...);
   int node_unlink(...);
@@ -128,7 +128,7 @@ store_n:
     D_002EEF14 = 0x3f800000;
     vec3_rotate(&g_cameraPosition,&work.follow);
     vec3_add_to(&g_cameraPosition,&g_cameraTargetPosition);
-    func_00130620(&work.view,&g_cameraPosition,((undefined *)&g_cameraLookAt),0);
+    matrix_build_look_at_axes(&work.view,&g_cameraPosition,((undefined *)&g_cameraLookAt),0);
     *(int *)&work.view.pos.x = *(int *)&g_cameraPosition;
     *(int *)&work.view.pos.y = *(int *)&D_002EEF0C;
     *(int *)&work.view.pos.z = *(int *)&D_002EEF10;

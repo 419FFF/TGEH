@@ -157,7 +157,7 @@ float span_visible_fraction(float *p1, float *p2, float *p3, int axis)
     extern SpanObj **D_002EEF74;
     float func_0012E7B0(float *, float *);
     void func_0012F120(void *);
-    void func_00130620(void *, float *, float *, float);
+    void matrix_build_look_at_axes(void *, float *, float *, float);
     void func_0012E5F0(void *, float *, float *);
     void vec3_scale_in_place(void *, float);
     void node_get_front_matrix(SpanObj *, int *);
@@ -187,7 +187,7 @@ float span_visible_fraction(float *p1, float *p2, float *p3, int axis)
     apex = num / den;
     span_list_init(D_00313B1C, 0x40, 1000, 1);
     func_0012F120(&mtx);
-    func_00130620(&mtx, p2, p1, 0.0f);
+    matrix_build_look_at_axes(&mtx, p2, p1, 0.0f);
     func_0012E5F0(&mtx.pos, p1, p2);
     vec3_scale_in_place(&mtx.pos, 0.5f);
     ext[0] = 0.0f;

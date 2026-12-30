@@ -204,7 +204,7 @@ void func_000E83C0(void) {
  void node_copy_front_matrix(int,void *); int func_00115100(int,void *);void mesh_get_bone_matrix(int,int,void *);
  void matrix_multiply(void *,void *,void *);int find_object_by_name(void *);
  float func_00131610(float,float);float sqrt_f(float);float Sin(float);float Cos(float);
- void func_00130620(void *,void *,void *,int);
+ void matrix_build_look_at_axes(void *,void *,void *,int);
  float dx,dz,angle,dist,sine;
  float eye[4],at[4];
  Mat16 cam, target, player_joint, aim, joint_local;
@@ -232,7 +232,7 @@ void func_000E83C0(void) {
  eye[0]=(float)sine*radius+at[0];eye[2]=radius*cosine+at[2];
  at[1]=(float)at[1]-D_001D2B98;
  eye[1]=(float)eye[1]+D_001D74E8;
- func_00130620(&cam,eye,at,0);
+ matrix_build_look_at_axes(&cam,eye,at,0);
  cam.a[12]=((int *)eye)[0];cam.a[13]=((int *)eye)[1];cam.a[14]=((int *)eye)[2];
  ((float *)cam.a)[3]=0.0f;((float *)cam.a)[7]=0.0f;((float *)cam.a)[11]=0.0f;((float *)cam.a)[15]=1.0f;
  D_002EED70=cam;

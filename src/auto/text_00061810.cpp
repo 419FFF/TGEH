@@ -183,7 +183,7 @@ void _func_00061EF0(void)
   extern int g_player, D_00313B60;
   extern char D_001D5450, D_001D5448;
   int node_copy_front_matrix(...), _func_00115100(...), mesh_get_bone_matrix(...), matrix_multiply(...), find_object_by_name(...);
-  int _func_00130620(...), node_set_matrix(...), _func_0005CCC0(...);
+  int matrix_build_look_at_axes(...), node_set_matrix(...), _func_0005CCC0(...);
   int uVar1, iVar2;
   int a[4], b[4];
   __declspec(align(16)) int m0[16];
@@ -198,7 +198,7 @@ void _func_00061EF0(void)
   node_copy_front_matrix(*(int *)(iVar2 + 0x2c), m2);
   a[0] = m1[12]; a[1] = m1[13]; a[2] = m1[14]; a[3] = 0x3f800000;
   b[0] = m2[12]; b[1] = m2[13]; b[2] = m2[14]; b[3] = 0x3f800000;
-  _func_00130620(m0, a, b, 0);
+  matrix_build_look_at_axes(m0, a, b, 0);
   m0[12] = a[0]; m0[13] = a[1]; m0[14] = a[2];
   m0[3] = 0; m0[7] = 0; m0[11] = 0; m0[15] = 0x3f800000;
   node_set_matrix(D_00313B60, m0, 0);

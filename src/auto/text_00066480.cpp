@@ -51,7 +51,7 @@ void func_00066590(void)
   void spline_eval(int, float, float *, float *);
   float func_0012EA60(...);
   int func_0012F120(...);
-  int func_00130620(...);
+  int matrix_build_look_at_axes(...);
   void matrix_set_euler_rotation(float *, float, int, int);
   extern int D_00307DF8;
   extern char D_001D5450;
@@ -86,7 +86,7 @@ void func_00066590(void)
   target[3] = 1.0f;
   eye[3] = 1.0f;
   func_0012F120(lookRot);
-  func_00130620(lookRot, target, eye, 0);
+  matrix_build_look_at_axes(lookRot, target, eye, 0);
   func_0012F120(tilt);
   matrix_set_euler_rotation(tilt, D_001D2A10 * D_002F777C, 0, 0);
   matrix_multiply(cam, tilt, lookRot);

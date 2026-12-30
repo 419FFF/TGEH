@@ -51,7 +51,7 @@ void func_000C1BD0(void)
   int func_0009CBF0(...);
   int node_copy_front_matrix(...);
   int func_0012F120(...);
-  int func_00130620(...);
+  int matrix_build_look_at_axes(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
   int find_object_by_name(...);
@@ -80,7 +80,7 @@ void func_000C1BD0(void)
     cam.pos = *pos;
     cam.pos.y += 150.0f;
     cam.pos.x += 200.0f;
-    func_00130620(&cam, &cam.pos, &player_xf.pos, 0);
+    matrix_build_look_at_axes(&cam, &cam.pos, &player_xf.pos, 0);
     node_set_matrix(D_00313B60, &cam, 0);
     if (D_00314ED4 == 1) {
       node_commit_matrix(D_00313B60);
@@ -103,7 +103,7 @@ void func_000C1BD0(void)
   vec3_add_to(&D_00314EE0, &look_offset);
   vec3_scale_in_place(&D_00314EE0, 0x3e4ccccd);
   func_0012F120(&cam);
-  func_00130620(&cam, &D_00314EE0, &D_00314EC4, 0);
+  matrix_build_look_at_axes(&cam, &D_00314EE0, &D_00314EC4, 0);
   cam.pos = D_00314EE0;
   node_set_matrix(D_00313B60, &cam, 0);
 }

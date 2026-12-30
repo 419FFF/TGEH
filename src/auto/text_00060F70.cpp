@@ -109,7 +109,7 @@ void func_00061130(void)
   int func_0012F7A0(...);
   int func_0012E590(...);
   int node_copy_front_matrix(...);
-  int func_00130620(...);
+  int matrix_build_look_at_axes(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
   int vec3_scale_in_place(void *, float);
@@ -170,7 +170,7 @@ void func_00061130(void)
   cam_pos.w = 1.0f;
   node_copy_front_matrix(*((int *) (D_002EEFFC + 0x2c)), view);
   func_0012F7A0(&cam_pos, view);
-  func_00130620(view, &cam_pos, &eye, 0);
+  matrix_build_look_at_axes(view, &cam_pos, &eye, 0);
   view[12] = cam_pos.x;
   view[13] = cam_pos.y;
   view[14] = cam_pos.z;

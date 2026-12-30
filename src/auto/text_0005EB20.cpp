@@ -10,7 +10,7 @@ void camera_update(char smooth)
   extern float D_002EEEB8;
   extern int g_player;
   int func_0012F120(...);
-  int func_00130620(...);
+  int matrix_build_look_at_axes(...);
   extern float g_cameraPosition, D_002EEF0C, D_002EEF10;
   extern float g_cameraTargetPosition, D_002EEE98, D_002EEE9C; // point the camera follows
   int node_get_front_matrix(...);
@@ -77,7 +77,7 @@ void camera_update(char smooth)
   playerState = *(int **)(g_player + 0x110);
   func_0012F120(cameraMatrix);
   func_0012F120(viewMatrix);
-  func_00130620(viewMatrix, &g_cameraPosition, &g_cameraTargetPosition, 0);
+  matrix_build_look_at_axes(viewMatrix, &g_cameraPosition, &g_cameraTargetPosition, 0);
   viewMatrix[12] = g_cameraPosition;
   viewMatrix[13] = D_002EEF0C;
   viewMatrix[14] = D_002EEF10;
@@ -234,7 +234,7 @@ void func_0005F110(void)
   int node_commit_matrix(...);
   void func_0012ED50(void *, void *, float);
   int func_0012E5C0(...);
-  int func_00130620(...);
+  int matrix_build_look_at_axes(...);
   float func_00131300(float);
   Matrix view;
   Matrix follow;
@@ -247,7 +247,7 @@ void func_0005F110(void)
     func_0012ED50(&g_cameraPosition, &follow.at, -D_002EEF00);
     func_0012E5C0(&g_cameraPosition, &follow.pos);
     D_002EEF0C += 300.0f;
-    func_00130620(&view, &g_cameraPosition, &follow.pos, 0);
+    matrix_build_look_at_axes(&view, &g_cameraPosition, &follow.pos, 0);
     *(int *)&view.pos.x = g_cameraPosition;
     *(int *)&view.pos.y = *(int *)&D_002EEF0C;
     *(int *)&view.pos.z = D_002EEF10;

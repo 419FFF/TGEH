@@ -1186,7 +1186,7 @@ void func_00130590(float *p)
   p[2] = (v[new_var3[0]] * u[1]) - (new_var2[new_var3[0]] * v[1]);
 }
 
-void func_00130620(float *m, float *a, float *b, int p)
+void matrix_build_look_at_axes(float *m, float *a, float *b, int p)
 {
   float func_0012EA60(float *);
   int func_0012FD80(float *, int);

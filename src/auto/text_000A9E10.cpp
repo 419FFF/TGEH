@@ -134,7 +134,7 @@ void func_000AA380(void)
   int anim_play(...);
   int node_copy_front_matrix(...);
   extern int D_00313094;
-  int func_00130620(...);
+  int matrix_build_look_at_axes(...);
   int node_set_matrix(...);
   extern int D_00313B60;
   int node_commit_matrix(...);
@@ -152,7 +152,7 @@ void func_000AA380(void)
   v[3] = m[15];
   m[13] = m[13] + 400.0f;
   m[14] = m[14] + 800.0f;
-  func_00130620(m,&m[12],v,0);
+  matrix_build_look_at_axes(m,&m[12],v,0);
   node_set_matrix(D_00313B60,m,0);
   node_commit_matrix(D_00313B60);
 }
