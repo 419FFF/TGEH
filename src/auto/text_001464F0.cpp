@@ -16,7 +16,7 @@ extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
 extern unsigned int _D_0037C2E0;
 extern unsigned int _D_0037C300[];
 extern int func_001414C5(...);
-extern int func_001460D6(...);
+extern int crt_errno_ptr(...);
 extern int func_001460DF(...);
 extern "C" int __stdcall func_0010BAA0(unsigned int, void *, unsigned int, unsigned int *, void *);
 extern int func_0010AA7B(...);
@@ -154,7 +154,7 @@ undefined4 func_00146767(uint param_1)
 {
   extern undefined4 D_0037C2E0;
   extern undefined D_0037C300;
-  extern int func_001460D6(...);
+  extern int crt_errno_ptr(...);
   extern int func_001460DF(...);
   int *piVar1;
   undefined4 *puVar2;
@@ -165,7 +165,7 @@ undefined4 func_00146767(uint param_1)
     *piVar1 = -1;
     return 0;
   }
-  puVar2 = (undefined4 *)func_001460D6();
+  puVar2 = (undefined4 *)crt_errno_ptr();
   *puVar2 = 9;
   puVar2 = (undefined4 *)func_001460DF();
   *puVar2 = 0;
@@ -176,7 +176,7 @@ undefined4 func_001467B0(uint param_1)
 {
   extern undefined4 D_0037C2E0;
   extern undefined D_0037C300;
-  extern int func_001460D6(...);
+  extern int crt_errno_ptr(...);
   extern int func_001460DF(...);
   undefined4 *puVar1;
   
@@ -186,7 +186,7 @@ undefined4 func_001467B0(uint param_1)
      (*(byte *)(puVar1 + 1) & 1) != 0)) {
     return *puVar1;
   }
-  puVar1 = (undefined4 *)func_001460D6();
+  puVar1 = (undefined4 *)crt_errno_ptr();
   *puVar1 = 9;
   puVar1 = (undefined4 *)func_001460DF();
   *puVar1 = 0;
@@ -221,7 +221,7 @@ int _func_001467F1(int fh)
 
 void _func_00146891(int n) { RtlLeaveCriticalSection((char*)_D_0037C300[n>>5]+(n&31)*40+12); }
 
-__int64 func_001468B3(int fh, int plo, int phi, int origin){struct PS{int lo;int hi;};int _func_001467B0(...);int _func_001460D6(...);int __stdcall xbox_set_file_pointer(int,int,int*,int);int _func_0010AA7B(...);int _func_001460E8(...);int h;int e;PS s;s.lo=plo;s.hi=phi;h=_func_001467B0(fh);if(h==-1){*(int*)_func_001460D6()=9;return -1;}s.lo=xbox_set_file_pointer(h,s.lo,&s.hi,origin);if(s.lo==-1&&(e=_func_0010AA7B())!=0){_func_001460E8(e);return -1;}OSFILE_00146E4B(fh)&=0xfd;return *(__int64*)&s;}
+__int64 func_001468B3(int fh, int plo, int phi, int origin){struct PS{int lo;int hi;};int _func_001467B0(...);int crt_errno_ptr(...);int __stdcall xbox_set_file_pointer(int,int,int*,int);int _func_0010AA7B(...);int _func_001460E8(...);int h;int e;PS s;s.lo=plo;s.hi=phi;h=_func_001467B0(fh);if(h==-1){*(int*)crt_errno_ptr()=9;return -1;}s.lo=xbox_set_file_pointer(h,s.lo,&s.hi,origin);if(s.lo==-1&&(e=_func_0010AA7B())!=0){_func_001460E8(e);return -1;}OSFILE_00146E4B(fh)&=0xfd;return *(__int64*)&s;}
 
 #pragma optimize("sy", on)
 int _func_00146934(int *stream)
@@ -276,11 +276,11 @@ int _func_001469D1(int fh)
 {
     int func_001467F1(...), func_001467B0(...), func_0010AA7B(...);
     int __stdcall _func_0010BEA9(int);
-    int func_001460D6(...), func_001460DF(...);
+    int crt_errno_ptr(...), func_001460DF(...);
     void func_00146891(int);
     int retcode;
     if ((unsigned int)fh >= _D_0037C2E0 || !(OSFILE_00146E4B(fh) & 1)) {
-        *(int *)func_001460D6() = 9;
+        *(int *)crt_errno_ptr() = 9;
         return -1;
     }
     func_001467F1(fh);
@@ -294,7 +294,7 @@ int _func_001469D1(int fh)
                 goto good;
             *(int *)func_001460DF() = retcode;
         }
-        *(int *)func_001460D6() = 9;
+        *(int *)crt_errno_ptr() = 9;
         retcode = -1;
 good:   ;
     }
@@ -312,9 +312,9 @@ void __fastcall func_00146A6F(int unused, int lock)
 
 #pragma optimize("sy", on)
 int _func_00146A77(void) {
-    int func_001460D6(...);
+    int crt_errno_ptr(...);
     int __fastcall func_0013EF1F(int);
-    *(int *)func_001460D6() = 9;
+    *(int *)crt_errno_ptr() = 9;
     return func_0013EF1F(-1);
 }
 #pragma optimize("", on)
@@ -551,7 +551,7 @@ int _func_00146E4B(int fh, char *buf, unsigned int cnt)
         if (!func_0010BAA0(HANDLE_00146E4B(fh), buffer, cnt, &num_read, 0)) {
             err = func_0010AA7B();
             if (err == 5) {
-                *(int *)func_001460D6() = 9;
+                *(int *)crt_errno_ptr() = 9;
                 *(int *)func_001460DF() = 5;
             } else {
                 if (err == 0x6d) return 0;
@@ -620,7 +620,7 @@ int _func_00147022(int fh, char *buf, unsigned int cnt)
             if (OSFILE_00146E4B(fh) & 1) {
                 r = _func_00146E4B(fh, buf, cnt);
             } else {
-                *(int *)func_001460D6() = 9;
+                *(int *)crt_errno_ptr() = 9;
                 *(int *)func_001460DF() = 0;
                 r = -1;
             }
@@ -630,7 +630,7 @@ int _func_00147022(int fh, char *buf, unsigned int cnt)
         }
         return r;
     }
-    *(int *)func_001460D6() = 9;
+    *(int *)crt_errno_ptr() = 9;
     *(int *)func_001460DF() = 0;
     return -1;
 }
@@ -644,13 +644,13 @@ void func_001470A9(void)
 #pragma optimize("", on)
 
 #pragma optimize("", on)
-int _func_001460D6(...);
+int crt_errno_ptr(...);
 int _func_001460DF(...);
 int _func_0013EF1F(...);
 #pragma optimize("s", on)
 int _func_001470B1(void)
 {
-  *(int *)_func_001460D6() = 9;
+  *(int *)crt_errno_ptr() = 9;
   *(int *)_func_001460DF() = 0;
   return -1;
 }
@@ -669,7 +669,7 @@ int _func_0014714E(int fh)
             if (OSFILE_00146E4B(fh) & 1) {
                 r = func_001470CD(fh);
             } else {
-                *(int *)func_001460D6() = 9;
+                *(int *)crt_errno_ptr() = 9;
                 r = -1;
             }
         }
@@ -678,7 +678,7 @@ int _func_0014714E(int fh)
         }
         return r;
     }
-    *(int *)func_001460D6() = 9;
+    *(int *)crt_errno_ptr() = 9;
     *(int *)func_001460DF() = 0;
     return -1;
 }
@@ -693,7 +693,7 @@ void __fastcall func_001471C5(int fh)
 int func_001471CD()
 {
     void func_0013EF1F();
-    *(int *)func_001460D6() = 9;
+    *(int *)crt_errno_ptr() = 9;
     *(int *)func_001460DF() = 0;
     return ((int (__fastcall *)(int))func_0013EF1F)(-1);
 }

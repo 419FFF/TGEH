@@ -165,7 +165,7 @@ int func_0014509D(unsigned int a, unsigned int b) { return func_0014506B(a, b & 
 int _func_001450B3(int fh, int off, int origin)
 {
   int _func_001467B0(...);
-  int *_func_001460D6(...);
+  int *crt_errno_ptr(...);
   int __stdcall xbox_set_file_pointer(int, int, int, int);
   int _func_0010AA7B(...);
   int _func_001460E8(...);
@@ -175,7 +175,7 @@ int _func_001450B3(int fh, int off, int origin)
   int e;
   h = _func_001467B0(fh);
   if (h == -1) {
-    *_func_001460D6() = 9;
+    *crt_errno_ptr() = 9;
     return -1;
   }
   r = xbox_set_file_pointer(h, off, 0, origin);
@@ -195,11 +195,11 @@ int _func_001450B3(int fh, int off, int origin)
 #pragma optimize("s", on)
 int _func_00145125(int fh, int off, int origin)
 {
- int _func_001467F1(...); int *_func_001460D6(...); int *_func_001460DF(...); int _func_00146891(...);
+ int _func_001467F1(...); int *crt_errno_ptr(...); int *_func_001460DF(...); int _func_00146891(...);
  extern unsigned int _D_0037C2E0; extern char *_D_0037C300[];
  int result;
  if ((unsigned int)fh >= _D_0037C2E0 || !(_D_0037C300[fh >> 5][(fh & 31) * 40 + 4] & 1)) {
-  *_func_001460D6() = 9;
+  *crt_errno_ptr() = 9;
   *_func_001460DF() = 0;
   return -1;
  }
@@ -208,7 +208,7 @@ int _func_00145125(int fh, int off, int origin)
   if (_D_0037C300[fh >> 5][(fh & 31) * 40 + 4] & 1)
    result = _func_001450B3(fh, off, origin);
   else {
-   *_func_001460D6() = 9;
+   *crt_errno_ptr() = 9;
    *_func_001460DF() = 0;
    result = -1;
   }
@@ -256,12 +256,12 @@ void _func_001451AC(void) {
   _func_00146891(-1);
 }
 
-void _func_001451B4(void) { int *_func_001460D6(...); int *_func_001460DF(...); int _func_0013EF1F(...); int _func_001439FB(...); extern int D_0037C300,D_0037C2E0; *_func_001460D6()=9; int *p=_func_001460DF(); *p=0; _func_0013EF1F(); if(_func_001439FB(0x500)) return; D_0037C300=0; D_0037C2E0=0x20; }
+void _func_001451B4(void) { int *crt_errno_ptr(...); int *_func_001460DF(...); int _func_0013EF1F(...); int _func_001439FB(...); extern int D_0037C300,D_0037C2E0; *crt_errno_ptr()=9; int *p=_func_001460DF(); *p=0; _func_0013EF1F(); if(_func_001439FB(0x500)) return; D_0037C300=0; D_0037C2E0=0x20; }
 
 int __cdecl crt_write_nolock(int fh, const char *buf, unsigned int cnt)
 {
   extern int D_0037C300[];
-  int *func_001460D6(...);
+  int *crt_errno_ptr(...);
   int *func_001460DF(...);
   int func_001468B3(...);
   int func_001460E8(...);
@@ -319,7 +319,7 @@ int __cdecl crt_write_nolock(int fh, const char *buf, unsigned int cnt)
   if (written == 0) {
     if (err != 0) {
       if (err == 5) {
-        *func_001460D6() = 9;
+        *crt_errno_ptr() = 9;
         *func_001460DF() = err;
       } else {
         func_001460E8(err);
@@ -327,7 +327,7 @@ int __cdecl crt_write_nolock(int fh, const char *buf, unsigned int cnt)
     } else if ((SLOT[4] & 0x40) && *buf == 0x1a) {
       return 0;
     } else {
-      *func_001460D6() = 0x1c;
+      *crt_errno_ptr() = 0x1c;
       *func_001460DF() = 0;
     }
     return -1;
@@ -339,11 +339,11 @@ int __cdecl crt_write_nolock(int fh, const char *buf, unsigned int cnt)
 #pragma optimize("s", on)
 int _func_001453C0(int fh, const char *buf, unsigned int cnt)
 {
- int _func_001467F1(...); int *_func_001460D6(...); int *_func_001460DF(...); int _func_00146891(...);
+ int _func_001467F1(...); int *crt_errno_ptr(...); int *_func_001460DF(...); int _func_00146891(...);
  extern unsigned int _D_0037C2E0; extern char *_D_0037C300[];
  int result;
  if ((unsigned int)fh >= _D_0037C2E0 || !(_D_0037C300[fh >> 5][(fh & 31) * 40 + 4] & 1)) {
-  *_func_001460D6() = 9;
+  *crt_errno_ptr() = 9;
   *_func_001460DF() = 0;
   return -1;
  }
@@ -352,7 +352,7 @@ int _func_001453C0(int fh, const char *buf, unsigned int cnt)
   if (_D_0037C300[fh >> 5][(fh & 31) * 40 + 4] & 1)
    result = crt_write_nolock(fh, buf, cnt);
   else {
-   *_func_001460D6() = 9;
+   *crt_errno_ptr() = 9;
    *_func_001460DF() = 0;
    result = -1;
   }
@@ -369,17 +369,17 @@ void func_00145447(void)
 }
 #pragma optimize("", on)
 
-int _func_001460D6(...);
+int crt_errno_ptr(...);
 int _func_001460DF(...);
 int _func_0013EF1F(...);
 
-int _func_0014544F(void) { *(int*)_func_001460D6()=9; *(volatile int*)_func_001460DF() &= 0; int result=-1; _func_0013EF1F(); return result; }
+int _func_0014544F(void) { *(int*)crt_errno_ptr()=9; *(volatile int*)_func_001460DF() &= 0; int result=-1; _func_0013EF1F(); return result; }
 
 void _func_0014546B(int *p) { extern int D_0037B9E8; int _func_001439FB(...); ++D_0037B9E8; int x=_func_001439FB(0x1000); p[2]=x; if(x){p[3]|=8;p[6]=0x1000;}else{p[3]|=4;p[2]=(int)(p+5);p[6]=2;} p[1]=0; *p=p[2]; }
 
 int _func_001454AF(int i) { extern unsigned int D_0037C2E0; extern int *D_0037C300[]; if((unsigned int)i>=D_0037C2E0)return 0; return ((signed char*)((char*)D_0037C300[i>>5]+4))[((i&31)*40)] & 0x40; }
 
-unsigned int _func_001454D9(unsigned char *p,unsigned short v) { int func_001460D6(...); if(!p)return 0; if(v>255){ *(int*)func_001460D6()=42; return 0xffffffff; } *p=(unsigned char)v; return 1; }
+unsigned int _func_001454D9(unsigned char *p,unsigned short v) { int crt_errno_ptr(...); if(!p)return 0; if(v>255){ *(int*)crt_errno_ptr()=42; return 0xffffffff; } *p=(unsigned char)v; return 1; }
 
 int __cdecl _func_00143109(int, void *, unsigned int);
 void __cdecl _func_00142E65(void *, unsigned int *, int, int, void *, void *);

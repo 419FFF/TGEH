@@ -16,7 +16,7 @@ extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
 extern unsigned int _D_0037C2E0;
 extern unsigned int _D_0037C300[];
 extern int func_001414C5(...);
-extern int func_001460D6(...);
+extern int crt_errno_ptr(...);
 extern int func_001460DF(...);
 extern "C" int __stdcall func_0010BAA0(unsigned int, void *, unsigned int, unsigned int *, void *);
 extern int func_0010AA7B(...);
@@ -62,9 +62,9 @@ void __fastcall func_00146A6F(int unused, int lock)
 
 #pragma optimize("sy", on)
 int _func_00146A77(void) {
-    int func_001460D6(...);
+    int crt_errno_ptr(...);
     int __fastcall func_0013EF1F(int);
-    *(int *)func_001460D6() = 9;
+    *(int *)crt_errno_ptr() = 9;
     return func_0013EF1F(-1);
 }
 #pragma optimize("", on)
@@ -84,13 +84,13 @@ void func_001470A9(void)
 #pragma optimize("", on)
 
 #pragma optimize("", on)
-int _func_001460D6(...);
+int crt_errno_ptr(...);
 int _func_001460DF(...);
 int _func_0013EF1F(...);
 #pragma optimize("s", on)
 int _func_001470B1(void)
 {
-  *(int *)_func_001460D6() = 9;
+  *(int *)crt_errno_ptr() = 9;
   *(int *)_func_001460DF() = 0;
   return -1;
 }
@@ -106,7 +106,7 @@ void __fastcall func_001471C5(int fh)
 int func_001471CD()
 {
     void func_0013EF1F();
-    *(int *)func_001460D6() = 9;
+    *(int *)crt_errno_ptr() = 9;
     *(int *)func_001460DF() = 0;
     return ((int (__fastcall *)(int))func_0013EF1F)(-1);
 }

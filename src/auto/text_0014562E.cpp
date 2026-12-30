@@ -7,7 +7,7 @@ struct CPinfo92 { unsigned int cp; unsigned int w[6]; unsigned char range[32]; }
 struct F92 { char *_ptr; int _cnt; char *_base; int _flag; int _file; int _charbuf; int _bufsiz; };
 struct IO92 { int h; unsigned char osfile; char pad[35]; };
 extern IO92 *D_0037C300[]; extern IO92 D_002E92A0;
-int func_001454D9(...); int func_0014063B(...); int func_00146D23(...); __declspec(noinline) int func_001460D6(void);
+int func_001454D9(...); int func_0014063B(...); int func_00146D23(...); __declspec(noinline) int crt_errno_ptr(void);
 
 extern int _D_001E2320; extern int _D_0037C414; extern int *_D_0037C410; int _func_0013EEE4(...); int _func_00143691(...); int _func_00146980(...); int _func_001436BF(...); void _func_001456A9(void); int _func_0013EF1F(...);
 #pragma optimize("s", on)
@@ -413,7 +413,7 @@ unsigned int _func_0014581B(void *result, const char **endptr, const char *str, 
   return result_flags;
 }
 #pragma optimize("", on)
-unsigned short func_00145C92(int ch, F92 *f) { int size, i; char mbc[8]; if(!(f->_flag&0x40) && ((f->_file!=-1?&D_0037C300[f->_file>>5][f->_file&0x1f]:(IO92*)&D_002E92A0)->osfile&0x80)){ if((size=func_001454D9(mbc,ch))==-1){ *(int*)func_001460D6()=0x2a; return 0xffff; } for(i=0;i<size;i++){ if((--f->_cnt>=0 ? 0xff & (*f->_ptr++=mbc[i]) : func_0014063B((int)mbc[i],f))==-1) return 0xffff; } return (unsigned short)ch; } if((f->_cnt-=2)>=0){ *(unsigned short*)f->_ptr=(unsigned short)ch; f->_ptr+=2; return (unsigned short)ch; } return (unsigned short)func_00146D23((unsigned short)ch,f); }
+unsigned short func_00145C92(int ch, F92 *f) { int size, i; char mbc[8]; if(!(f->_flag&0x40) && ((f->_file!=-1?&D_0037C300[f->_file>>5][f->_file&0x1f]:(IO92*)&D_002E92A0)->osfile&0x80)){ if((size=func_001454D9(mbc,ch))==-1){ *(int*)crt_errno_ptr()=0x2a; return 0xffff; } for(i=0;i<size;i++){ if((--f->_cnt>=0 ? 0xff & (*f->_ptr++=mbc[i]) : func_0014063B((int)mbc[i],f))==-1) return 0xffff; } return (unsigned short)ch; } if((f->_cnt-=2)>=0){ *(unsigned short*)f->_ptr=(unsigned short)ch; f->_ptr+=2; return (unsigned short)ch; } return (unsigned short)func_00146D23((unsigned short)ch,f); }
 #pragma optimize("", on)
 int _func_00145D57(unsigned short *out, unsigned char *s, int flag)
 {
@@ -610,7 +610,7 @@ void __stdcall func_001460AC(int param_1)
   }
 }
 
-int func_001460D6(void)
+int crt_errno_ptr(void)
 {
   int func_00142880(...);
   int iVar1;

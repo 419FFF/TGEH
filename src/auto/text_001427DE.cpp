@@ -264,7 +264,7 @@ double _func_00142D2C(double x, int exp) {
  return r;
 }
 
-int* _func_001460D6(void);
+int* crt_errno_ptr(void);
 int _func_00142D56(double x) {
     unsigned int *p = (unsigned int *)&x;
     unsigned short e;
@@ -461,10 +461,10 @@ void _func_001432F6(int n) {
  if (n != 1) {
   if (n <= 1) return;
   if (n > 3) return;
-  *_func_001460D6() = 0x22;
+  *crt_errno_ptr() = 0x22;
   return;
  }
- *_func_001460D6() = 0x21;
+ *crt_errno_ptr() = 0x21;
 }
 int _func_0014331E(unsigned int flags)
 {
@@ -516,11 +516,11 @@ double func_001433E9(int a, double x, int c) {
     extern int D_002E9688;
     extern char D_0000FFFF;
     double func_0014334B(int, int, double, double, double, int);
-    int *func_001460D6(void);
+    int *crt_errno_ptr(void);
     void func_001434F3(int, int);
     if (D_002E9688 == 0)
         return func_0014334B(1, a, x, 0.0, x, c);
-    *func_001460D6() = 0x21;
+    *crt_errno_ptr() = 0x21;
     func_001434F3(c, (int)&D_0000FFFF);
     return x;
 }
@@ -605,7 +605,7 @@ extern void _func_001436BF(int);
 extern void func_001436BF(int);
 extern void func_00143691(int);
 extern int func_001439FB(int);
-extern int *func_001460D6(void);
+extern int *crt_errno_ptr(void);
 extern int func_0014616E(int,int);
 extern void func_0013EEE4(void *,int);
 extern void func_0013EF1F(void);
@@ -635,7 +635,7 @@ void _func_001435DF(int a0) { _imp__RtlLeaveCriticalSection((void *)_D_002E9038[
 #pragma optimize("", on)
 extern int _func_001439FB(int);
 extern void _func_00143691(int);
-extern int *_func_001460D6(void);
+extern int *crt_errno_ptr(void);
 extern int _func_0014616E(int,int);
 extern void _func_0013EEE4(void *,int);
 extern void _func_0013EF1F(void);
@@ -651,7 +651,7 @@ int _func_001435F1(int index)
     if (*slot == 0) {
         lock = _func_001439FB(0x1c);
         if (lock == 0) {
-            *_func_001460D6() = 0xc;
+            *crt_errno_ptr() = 0xc;
             return 0;
         }
         _func_00143691(10);
@@ -659,7 +659,7 @@ int _func_001435F1(int index)
             if (*slot == 0) {
                 if (_func_0014616E(lock, 4000) == 0) {
                     _func_001436BF(lock);
-                    *_func_001460D6() = 0xc;
+                    *crt_errno_ptr() = 0xc;
                     return 0;
                 }
                 *slot = lock;
