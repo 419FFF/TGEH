@@ -43,7 +43,7 @@ void _func_000BFCD0(void)
 {
   extern char D_001D9794, D_001D9A04, D_0000FFFF, D_001D99E4, D_001D99D0, D_001D99AC, D_001D998C;
   extern char D_001D9970, str_animation_frames_hit, D_001D9874, D_001D9860, D_001D984C, D_001D69C8, D_001D9958;
-  extern char D_001D9894, D_001D993C, D_001D9888, D_001D9920, D_001D28FC, D_001D9904;
+  extern char D_001D9894, D_001D993C, D_001D9888, D_001D9920, D_001D28FC, s_scratchbrideRepelLoop;
   extern char D_001E4824[];
   extern int g_scratchbride, D_00314E44, D_00314D94, g_player, D_00314DE0, D_00314E4C, D_00314E40;
   extern char D_00314E48;
@@ -508,7 +508,7 @@ void _func_000BFCD0(void)
   case 0x16:
     func_000A1D10(D_00314E40, 2, 0, &D_0000FFFF, 4.0f, 0.0f);
     *s = 0x17;
-    sound_play(func_00103210(&D_001D9904), 1);
+    sound_play(func_00103210(&s_scratchbrideRepelLoop), 1);
     D_00314E5C = 0.0f;
     break;
 
@@ -525,7 +525,7 @@ void _func_000BFCD0(void)
     else
     {
       scratchbride_update_repel(0);
-      func_00102E80(func_00103210(&D_001D9904));
+      func_00102E80(func_00103210(&s_scratchbrideRepelLoop));
       *s = 0x11;
     }
     break;

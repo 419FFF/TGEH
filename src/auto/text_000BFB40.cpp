@@ -26,7 +26,7 @@ void scratchbride_update_repel(char param_1)
   extern int g_scratchbride, g_player;
   extern float D_001D541C;
   int func_00103210(...);
-  extern char D_001D9904;
+  extern char s_scratchbrideRepelLoop;
   int func_00102E80(...);
   unsigned int *puVar1;
   unsigned int uVar2;
@@ -71,7 +71,7 @@ void scratchbride_update_repel(char param_1)
     *puVar1 = 0x3f800000;
     return;
   }
-  uVar2 = func_00103210(&D_001D9904);
+  uVar2 = func_00103210(&s_scratchbrideRepelLoop);
   func_00102E80(uVar2);
   *puVar1 = 0x11;
 }
