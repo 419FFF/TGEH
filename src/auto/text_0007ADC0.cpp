@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include "string.h"
+#include "particle_emitter_mesh.h"
 
 static int D_002FA6D8;
 static int D_002FA6C8;
@@ -9,9 +10,10 @@ struct Blob22 { char c[23]; };
 struct RingVec { float x, y, z; };
 /* two concentric rings of 16 vertices, filled by func_0007BC40 */
 struct RingBuffer { int texture; int count; int image; int pad; RingVec verts[32]; };
-void particle_init_brown_spray(int *param_1, int param_2)
+// Give the spray five upward velocities and five square sizes, all sharing one brown tint.
+void particle_init_brown_spray(ParticleEmitterMesh **outMesh, int settings)
 {
-  int mesh_alloc(...);
+  ParticleEmitterMesh *mesh_alloc(...);
   float func_00131760(void);
   extern float float_half;
   extern float float_3_0;
@@ -20,46 +22,46 @@ void particle_init_brown_spray(int *param_1, int param_2)
   extern float float_8_0;
   extern float float_5_0;
   int particle_clear_channels(...);
-  int func_0011CE20(...);
-  int func_0011CE10(...);
-  int func_0011CE30(...);
-  int func_0011CE50(...);
-  int func_0011CF30(...);
-  int func_0011CFC0(...);
-  int iVar2;
-  unsigned int uVar4;
+  void func_0011CE20(int, float);
+  void func_0011CE10(int, float);
+  void func_0011CE30(int, float, float);
+  void func_0011CE50(int, float, float, float, float);
+  void func_0011CF30(int, float, float);
+  void func_0011CFC0(int, float);
+  ParticleEmitterMesh *mesh;
+  unsigned int offset;
 
-  iVar2 = mesh_alloc(1, 5, 1, 5, 1);
-  *param_1 = iVar2;
-  **(int **)(iVar2 + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 4) + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 4) + 8) = 0;
-  for (uVar4 = 0; uVar4 < 0x3c; uVar4 += 0xc) {
-    *(float *)(uVar4 + *(int *)(*param_1 + 0xc)) = (func_00131760() - float_half) * float_5_0;
-    *(float *)(*(int *)(*param_1 + 0xc) + 4 + uVar4) = func_00131760() * float_4_0 + float_8_0;
-    *(float *)(*(int *)(*param_1 + 0xc) + 8 + uVar4) = (func_00131760() - float_half) * float_5_0;
+  mesh = mesh_alloc(1, 5, 1, 5, 1);
+  *outMesh = mesh;
+  mesh->positions[0] = 0;
+  (*outMesh)->positions[1] = 0;
+  (*outMesh)->positions[2] = 0;
+  for (offset = 0; offset < 5 * 3 * sizeof(float); offset += 3 * sizeof(float)) {
+    *(float *)(offset + (char *)(*outMesh)->velocities) = (func_00131760() - float_half) * float_5_0;
+    *(float *)((char *)(*outMesh)->velocities + 4 + offset) = func_00131760() * float_4_0 + float_8_0;
+    *(float *)((char *)(*outMesh)->velocities + 8 + offset) = (func_00131760() - float_half) * float_5_0;
   }
-  **(int **)(*param_1 + 0x14) = 0x3f018182;
-  *(int *)(*(int *)(*param_1 + 0x14) + 4) = 0x3e949495;
-  *(int *)(*(int *)(*param_1 + 0x14) + 8) = 0x3d109091;
-  *(int *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3f333333;
-  uVar4 = 0;
+  (*outMesh)->colors[0] = 0.50588238f;
+  (*outMesh)->colors[1] = 0.29019609f;
+  (*outMesh)->colors[2] = 0.03529412f;
+  (*outMesh)->colors[3] = 0.7f;
+  offset = 0;
   do {
-    *(float *)(*(int *)(*param_1 + 0x1c) + 4 + uVar4) = func_00131760() * float_6_0 + float_3_0;
-    *(int *)(*(int *)(*param_1 + 0x1c) + uVar4) = *(int *)(*(int *)(*param_1 + 0x1c) + 4 + uVar4);
-    uVar4 = uVar4 + 8;
-  } while (uVar4 < 0x28);
-  **(int **)(*param_1 + 0x24) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
-  particle_clear_channels(param_2);
-  func_0011CE20(param_2, 0x3f19999a);
-  func_0011CE10(param_2, 0);
-  func_0011CE30(param_2, 0x42200000, 0x42200000);
-  func_0011CE50(param_2, 0, 0, 0, 0xbf800000);
-  func_0011CF30(param_2, 0x41400000, 0x41400000);
-  func_0011CFC0(param_2, 0x44fa0000);
+    *(float *)((char *)(*outMesh)->sizes + 4 + offset) = func_00131760() * float_6_0 + float_3_0;
+    *(float *)((char *)(*outMesh)->sizes + offset) = *(float *)((char *)(*outMesh)->sizes + 4 + offset);
+    offset = offset + 2 * sizeof(float);
+  } while (offset < 5 * 2 * sizeof(float));
+  (*outMesh)->uvs[0] = 0;
+  (*outMesh)->uvs[1] = 0;
+  (*outMesh)->uvs[2] = 1.0f;
+  (*outMesh)->uvs[3] = 1.0f;
+  particle_clear_channels(settings);
+  func_0011CE20(settings, 0.6f);
+  func_0011CE10(settings, 0.0f);
+  func_0011CE30(settings, 40.0f, 40.0f);
+  func_0011CE50(settings, 0.0f, 0.0f, 0.0f, -1.0f);
+  func_0011CF30(settings, 12.0f, 12.0f);
+  func_0011CFC0(settings, 2000.0f);
 }
 
 void _func_0007AF50(int s, int arg)
