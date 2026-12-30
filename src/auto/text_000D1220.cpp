@@ -13,7 +13,7 @@ void cube_update_trace_puzzle(void)
   extern char D_001DAB1C, D_00317268;
   int node_copy_front_matrix(int, void *);
   int func_0012F7A0(void *, void *);
-  int func_000CAA90(void *);
+  int cube_project_cursor_position(void *);
   char func_000CC5F0(void *);
   int sound_find(int, void *);
   int sound_play(int, int);
@@ -44,7 +44,7 @@ void cube_update_trace_puzzle(void)
         offset[1] = D_0031AA74;
         offset[2] = D_0031AA78;
         func_0012F7A0(offset, matrix);
-        func_000CAA90(offset);
+        cube_project_cursor_position(offset);
       }
       break;
     case 0: {
@@ -54,7 +54,7 @@ void cube_update_trace_puzzle(void)
       offset[1] = D_0031AA74;
       offset[2] = D_0031AA78;
       func_0012F7A0(offset, matrix);
-      func_000CAA90(offset);
+      cube_project_cursor_position(offset);
       D_0031AC84 = 1;
       D_0031A9D0 = 0;
       D_0031A9D8 = 0.0f;

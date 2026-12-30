@@ -5,7 +5,7 @@ struct Mat64 { float f[16]; };
 
 extern Mat64 D_0031AA80[];
 
-void func_000CAA90(float *param_1)
+void cube_project_cursor_position(float *param_1)
 {
  int func_00110300(...),node_copy_front_matrix(...),func_0012F890(...);
  extern int D_00318D10,D_00313B60,D_001DA9F0;
