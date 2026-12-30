@@ -6,7 +6,7 @@ void _func_000CC9B0(void)
 {
   extern int D_00308158, D_00318D14, D_00318D10, D_0031AC78, D_002EB020, D_0031A9CC, D_00307DF8;
   extern float D_0031AC58, D_0031A9D0, g_cube_trace_progress, D_0031A9C8;
-  extern bool D_00318D1C, D_00318E30, D_0031A9B4, D_0031A9E0;
+  extern bool D_00318D1C, D_00318E30, D_0031A9B4, g_cube_trace_complete;
   extern char D_001DAA94, D_0031AA18, D_0031AA40, D_001DAA80;
   extern float *func_0009C7A0(int, void *, int);
   extern void node_set_enabled(int, bool);
@@ -26,7 +26,7 @@ void _func_000CC9B0(void)
     if (D_00318D1C) f |= 1;
     if (D_00318E30) f |= 2;
     if (D_0031A9B4) f |= 4;
-    if (D_0031A9E0) f |= 8;
+    if (g_cube_trace_complete) f |= 8;
     *p = (float)f;
   }
   node_set_enabled(*(int *)(D_00318D14 + 0x2c), true);
@@ -54,7 +54,7 @@ char _func_000CCB10(int param) { extern int D_001DAAA0; extern int func_0013F2E9
 // four flags into the visibility of four child nodes of the scene object.
 void func_000CCB40(void)
 {
-  extern unsigned char D_00318D1D, D_00318D1C, D_00318E31, D_00318E30, D_0031A9E1, D_0031A9E0, D_0031A9B5, D_0031A9B4;
+  extern unsigned char D_00318D1D, D_00318D1C, D_00318E31, D_00318E30, D_0031A9E1, g_cube_trace_complete, D_0031A9B5, D_0031A9B4;
   extern int D_00318D14, D_00318D10;
   extern char D_001DAAE4, D_001DAAD8, D_001DAACC, D_001DAAC0, D_001DAAB4;
   int sound_find(...); int sound_play(...); int func_00110300(...); int node_set_enabled(int, unsigned char);
@@ -67,7 +67,7 @@ void func_000CCB40(void)
     D_00318E31 = 1;
     sound_play(sound_find(D_00318D14, &D_001DAAE4), 0);
   }
-  if ((D_0031A9E1 == 0 & D_0031A9E0) != 0) {
+  if ((D_0031A9E1 == 0 & g_cube_trace_complete) != 0) {
     D_0031A9E1 = 1;
     sound_play(sound_find(D_00318D14, &D_001DAAE4), 0);
   }
@@ -77,7 +77,7 @@ void func_000CCB40(void)
   }
   node_set_enabled(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAAD8, 0), D_00318D1C);
   node_set_enabled(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAACC, 0), D_00318E30);
-  node_set_enabled(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAAC0, 0), D_0031A9E0);
+  node_set_enabled(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAAC0, 0), g_cube_trace_complete);
   node_set_enabled(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAAB4, 0), D_0031A9B4);
 }
 

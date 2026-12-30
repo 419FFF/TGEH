@@ -7,7 +7,7 @@ struct Ent_D13B0 { float f; int pad[3]; short s; short pad2; int pad3; };
 void cube_update_trace_puzzle(void)
 {
   int cube_update_trace_animation(...);
-  extern char D_0031A954, D_0031A9E0, g_cube_trace_at_reset;
+  extern char D_0031A954, g_cube_trace_complete, g_cube_trace_at_reset;
   extern int D_00318D10, D_00318D14, g_cube_trace_state, D_0031A9D0, D_0031AA70, D_0031AA74, D_0031AA78;
   extern float g_cube_trace_progress;
   extern char s_cube_buzzer, D_00317268;
@@ -24,7 +24,7 @@ void cube_update_trace_puzzle(void)
 
   cube_update_trace_animation();
   D_0031A954 = 1;
-  if (!D_0031A9E0) {
+  if (!g_cube_trace_complete) {
     node_copy_front_matrix(*(int *)(D_00318D10 + 0x2c), matrix);
     switch (g_cube_trace_state) {
     case 1:
@@ -33,7 +33,7 @@ void cube_update_trace_puzzle(void)
         g_cube_trace_at_reset = 0;
         if (func_0012E7B0(target, &D_00317268) < 1.5f) {
           g_cube_trace_progress = 0.99f;
-          D_0031A9E0 = 1;
+          g_cube_trace_complete = 1;
         }
       } else {
         int offset[4];
