@@ -16,7 +16,7 @@ void func_000B7160(void)
 void update_totem_camera(void)
 {
   extern int g_player;
-  extern char D_001D8EB8;
+  extern char sBaseOfTotemPole;
   extern float D_001E4750;
   extern float D_001E4754;
   extern float D_00314120;
@@ -36,7 +36,7 @@ void update_totem_camera(void)
   int object;
 
   node_copy_front_matrix(*(int *)(g_player + 0x2c), &player);
-  object = find_object_by_name(&D_001D8EB8);
+  object = find_object_by_name(&sBaseOfTotemPole);
   node_copy_front_matrix(*(int *)(object + 0x2c), &target);
   eye.x = target.m[12];
   eye.y = D_001E4750 + target.m[13];
@@ -78,7 +78,7 @@ void func_000B7320(void)
 void func_000B7340(void)
 {
   extern int g_totemState;
-  extern char D_001D8EB8, D_001D8EC8;
+  extern char sBaseOfTotemPole, D_001D8EC8;
   extern float D_001D27FC, D_001D3418, D_001D2868, D_001D42A0, D_001D27F8;
   int func_0012F120(...);
   int find_object_by_name(...);
@@ -99,7 +99,7 @@ void func_000B7340(void)
   float fVar1, ang, h;
   iVar4 = g_totemState;
   func_0012F120(m1);
-  node_copy_front_matrix(*(int *)(find_object_by_name(&D_001D8EB8) + 0x2c), m2);
+  node_copy_front_matrix(*(int *)(find_object_by_name(&sBaseOfTotemPole) + 0x2c), m2);
   i = 0;
   puVar5 = (int *)(iVar4 + 0x1b34);
   do {

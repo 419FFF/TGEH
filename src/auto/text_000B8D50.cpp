@@ -82,7 +82,7 @@ extern int D_003080FC;
 extern char *D_00307DF8;
 extern float D_00314298, frame_time, D_003142EC;
 extern int D_003142E4;
-extern char D_001D8EB8, D_001D8FA4, D_001D9034;
+extern char sBaseOfTotemPole, D_001D8FA4, D_001D9034;
 extern "C" {
 void node_get_front_matrix(int, int *);
 void node_copy_front_matrix(int, SlideMtx *);
@@ -154,7 +154,7 @@ void slide_menu_update(void)
           { float t_ = frame_time; D_00314298 = t_ + D_00314298; }
           if (D_00314298 > 2.0f) {
             SlideMtx target;
-            node_copy_front_matrix(*(int *)(find_object_by_name(&D_001D8EB8) + 0x2c), &target);
+            node_copy_front_matrix(*(int *)(find_object_by_name(&sBaseOfTotemPole) + 0x2c), &target);
             D_003142E4 = 8;
             func_0005F310(0);
             func_0005CCC0(1);
