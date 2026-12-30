@@ -456,7 +456,7 @@ fail:
 int __stdcall xbox_compare_ansi_strings(unsigned int flags, unsigned char *s1, int n1, unsigned char *s2, int n2)
 {
     extern unsigned int g_ansiSortWeights[];
-    extern int _D_001E6730[];
+    extern int g_wordSortResults[];
     extern unsigned char _D_00010000; /* the constant 0x10000 (a type bit), which the analysis took for an address */
     const unsigned int symbolType = (unsigned int)&_D_00010000;
     unsigned int result = 0;
@@ -479,7 +479,7 @@ again:
         c1 = *s1;
         if (c1 == 0) {
             if (*s2 == 0)
-                return _D_001E6730[result];
+                return g_wordSortResults[result];
             return 1;
         }
         c2 = *s2;
@@ -553,7 +553,7 @@ next:
     }
 done:
     if (n1 == 0 && n2 == 0)
-        return _D_001E6730[result];
+        return g_wordSortResults[result];
     return n1 == 0 ? 3 : 1;
 }
 
