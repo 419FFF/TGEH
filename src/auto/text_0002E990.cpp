@@ -37,7 +37,7 @@ char _func_0007D5B0(int);
 void node_copy_front_matrix(int, void *);
 void node_get_front_matrix(int, float **);
 void _func_0012F7A0(float *, float *);
-void _func_0012F730(int, float *, void *);
+void vec3_local_to_world(int, float *, void *);
 void _func_0012E6D0(float *, float *, float *);
 void object_start_reaction_timer(int, float, int, int);
 int *_func_0009C7A0(int, char *, int);
@@ -50,7 +50,7 @@ void _func_00107C40(int, int, int);
     *(int *)(D_00307DF8 + 0x178) = kind; \
     COPY_POS(v, D_00307DF8) \
     node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), m); \
-    _func_0012F730(D_00307DF8 + 0x150, v, m);
+    vec3_local_to_world(D_00307DF8 + 0x150, v, m);
 #define HIT_NOTIFY() \
     _func_00107C40(D_003251B8, D_00307DF8, obj); \
     _func_00107C40(D_00325200, D_00307DF8, obj); \

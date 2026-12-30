@@ -117,7 +117,7 @@ void func_000D3A60(void)
   void func_0012FE20(void *, float, float, float);
   void func_000D2F90(void *);
   void func_000D51E0(void *, int);
-  void func_0012F730(void *, void *, void *);
+  void vec3_local_to_world(void *, void *, void *);
   void func_000D3780(int);
   int func_0013E469(char *, const char *, ...);
   void func_000A29C0(int);
@@ -196,7 +196,7 @@ void func_000D3A60(void)
     int peg = func_00110300(*(int *)(D_0031ACB4 + 0x2c), name, 0x18);
     D_0031AF10[i].handle = peg;
     node_copy_front_matrix(peg, matrix);
-    func_0012F730(&D_0031AF10[i].pos, (void *)peg, matrix);
+    vec3_local_to_world(&D_0031AF10[i].pos, (void *)peg, matrix);
     func_0013E469(name, "magnetroom.horseshoe%d", i + 1);
     int actor = func_0009CBE0(name);
     int shoe = func_00110300(*(int *)(actor + 0x2c), "horseshoe", 0x18);

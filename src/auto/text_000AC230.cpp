@@ -257,7 +257,7 @@ void door_update_all()
     void MatrixMultiplyInPlace(void *, void *);
     void func_0012E590(void *, void *);
     void node_set_matrix(void *, void *, int);
-    void func_0012F730(void *, void *, void *);
+    void vec3_local_to_world(void *, void *, void *);
     void MatrixStore(void *, void *);
     void func_000696A0(void *, float, void *, int);
     void node_copy_front_matrix(void *, void *);
@@ -290,7 +290,7 @@ void door_update_all()
             MatrixMultiplyInPlace(&door_mtx, &spin);
             func_0012E590(door_mtx.m[3], door_objects[i]->node->pos);
             node_set_matrix(door_objects[i]->node, &door_mtx, 0);
-            func_0012F730(door_objects[i]->extent, door_objects[i]->node, &door_mtx);
+            vec3_local_to_world(door_objects[i]->extent, door_objects[i]->node, &door_mtx);
 
             if (door_check_timer > 0.25f) {
                 DoorList hits;

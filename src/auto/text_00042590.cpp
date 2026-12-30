@@ -47,7 +47,7 @@ void node_get_front_matrix(int, int *);
 void vec3_rotate(float *, int);
 void vec3_add_to(void *, float *);
 float func_000E6D80(float);
-void func_0012F730(float *, int, int);
+void vec3_local_to_world(float *, int, int);
 void func_00099EB0(int);
 float *object_get_property(int, void *, int);
 void func_000454B0(int);
@@ -336,7 +336,7 @@ void _func_00042590(int a)
                     Vec4 local;
                     int h;
                     node_get_front_matrix(*(int *)(o + 0x2c), &h);
-                    func_0012F730(&local.x, *(int *)(a + 0x160) + 0xe8, h);
+                    vec3_local_to_world(&local.x, *(int *)(a + 0x160) + 0xe8, h);
                     if (((float *)s)[0x11] > local.y)
                         touched = 1;
                 }

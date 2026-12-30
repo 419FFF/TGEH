@@ -352,7 +352,7 @@ extern float __cdecl func_0012EA60(void*);
 extern void __cdecl vec3_scale_in_place(void*,int);
 extern void __cdecl func_0012F120(void*);
 extern void __cdecl func_0012FCF0(void*,int);
-extern void __cdecl func_0012F730(void*,void*,void*);
+extern void __cdecl vec3_local_to_world(void*,void*,void*);
 extern void __cdecl vec3_add_to(float*,void*);
 extern void __cdecl func_0008D820(int,float,float);
 extern void __cdecl vec3_sub_in_place(void*,void*);
@@ -400,7 +400,7 @@ static __declspec(noinline) void func_0008E590(ShadowEntry *entry, ShadowVec *ce
     vec3_scale_in_place(&step, 0x43480000);
     func_0012F120(&rotation);
     func_0012FCF0(&rotation, 0x3fc90fdb);
-    func_0012F730(&side, &step, &rotation);
+    vec3_local_to_world(&side, &step, &rotation);
     if (skipFirst) {
       count--;
       func_0012E590(from, &step);

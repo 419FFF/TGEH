@@ -3,7 +3,7 @@
 
 extern unsigned int D_003268B0;
 extern void node_copy_front_matrix(void *, void *);
-extern void _func_0012F730(void *, void *, void *);
+extern void vec3_local_to_world(void *, void *, void *);
 extern float _func_0012E870(void *, int);
 extern void _func_00117100(void);
 extern int heap_realloc(int, int, int, int);
@@ -324,7 +324,7 @@ void _func_0005BEF0(int param_1, int param_2, int param_3, float param_4)
     unsigned int *p;
     if (*(unsigned char *)(param_2 + 0x22) == D_003268B0 && !(*(unsigned char *)(param_2 + 0x20) & 1)) {
         node_copy_front_matrix((void *)param_2, m);
-        _func_0012F730(v, (void *)param_2, m);
+        vec3_local_to_world(v, (void *)param_2, m);
         float radius = param_4 + *(float *)(param_2 + 0xd8);
         if (_func_0012E870(v, param_3) <= radius * radius) {
             if (!(*(unsigned char *)(param_1 + 0x10) & 0x1f)) {

@@ -12,7 +12,7 @@ void func_00011E30(int parent, int *matrix, int *angles_in)
   float Sin(float);
   float Cos(float);
   int vec3_scale(void *, void *, float);
-  int func_0012F730(...);
+  int vec3_local_to_world(...);
   float func_0012EA60(void *);
   int vec3_rotate(...);
   struct Vec3 {
@@ -29,7 +29,7 @@ void func_00011E30(int parent, int *matrix, int *angles_in)
   forward.y = Cos(angles[1]);
   forward.z = Sin(angles[1]) * Sin(angles[2]);
   vec3_scale(&scaled, &forward, angles[0]);
-  func_0012F730(&pos, &scaled, parent);
+  vec3_local_to_world(&pos, &scaled, parent);
   matrix[0xc] = *(int *)&pos.x;
   matrix[0xd] = *(int *)&pos.y;
   matrix[0xe] = *(int *)&pos.z;

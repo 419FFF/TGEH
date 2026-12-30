@@ -27,7 +27,7 @@ void func_00060780(int param_2, int param_3, float param_4)
   extern int D_002EEF78;
   extern int D_002EEF74;
   void node_copy_front_matrix(void *, float *);
-  void func_0012F730(float *, void *, float *);
+  void vec3_local_to_world(float *, void *, float *);
   float func_0012E870(float *, int);
   void func_00117100(void);
   int heap_realloc(int, int, int, int);
@@ -38,7 +38,7 @@ void func_00060780(int param_2, int param_3, float param_4)
   if (!(*(unsigned char *)(param_2 + 0x20) & 1) && *(unsigned char *)(param_2 + 0x22) == D_003268B0)
   {
     node_copy_front_matrix((void *)param_2, m);
-    func_0012F730(v, (void *)param_2, m);
+    vec3_local_to_world(v, (void *)param_2, m);
     float radius = param_4 + *(float *)(param_2 + 0xd8);
     if (func_0012E870(v, param_3) <= radius * radius)
     {

@@ -26,7 +26,7 @@ void func_000F8A10(int p)
   int func_00110170(...);
   int func_000688D0(...);
   int node_get_front_matrix(...);
-  int func_0012F730(...);
+  int vec3_local_to_world(...);
   struct Ent { int obj; float sq; float v[4]; };
   int t;
   if (*(char *)(p + 0x284) && !*(char *)(p + 0x28c) && func_000F8580(*(int *)(p + 0xe0))) {
@@ -37,7 +37,7 @@ void func_000F8A10(int p)
     *(char *)(p + 0x28c) = 1;
     for (unsigned i = 0; i < *(unsigned *)(p + 0x27c); i++) {
       node_get_front_matrix((*(Ent **)(p + 0x280))[i].obj, &t);
-      func_0012F730((*(Ent **)(p + 0x280))[i].v, (*(Ent **)(p + 0x280))[i].obj, t);
+      vec3_local_to_world((*(Ent **)(p + 0x280))[i].v, (*(Ent **)(p + 0x280))[i].obj, t);
       float f = *(float *)((*(Ent **)(p + 0x280))[i].obj + 0xd8);
       (*(Ent **)(p + 0x280))[i].sq = f * f;
     }

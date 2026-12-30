@@ -28,7 +28,7 @@ int MatrixMultiplyInPlace(...);
 int vec3_add_to(...);
 int func_0010FF70(...);
 int node_copy_front_matrix(...);
-int func_0012F730(...);
+int vec3_local_to_world(...);
 int func_0012F7A0(...);
 int func_0012F420(...);
 int matrix_multiply(...);
@@ -113,7 +113,7 @@ void func_000FFAE0(void)
         if (glide->parent) {
             SweepMatrix local;
             node_copy_front_matrix(frame, &local);
-            func_0012F730(glide->parent + 8, frame, &local);
+            vec3_local_to_world(glide->parent + 8, frame, &local);
         }
         if (glide->solid) {
             if (D_00307DD8 != glide->frame) {

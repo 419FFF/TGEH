@@ -128,7 +128,7 @@ void func_000ABC40(void)
   int func_0012F270(...);
   int func_00130590(...);
   int func_0012F610(...);
-  int func_0012F730(...);
+  int vec3_local_to_world(...);
   int vec3_sub_in_place(...);
   int func_0012E590(...);
   int node_set_matrix(...);
@@ -187,7 +187,7 @@ void func_000ABC40(void)
     func_0012F610(m[3], m);
     func_0012E590(m[3], obj + 0xc0);
     node_set_matrix(obj, m, 0);
-    func_0012F730(&D_003135A0[D_003137C4[part]][2], obj, m);
+    vec3_local_to_world(&D_003135A0[D_003137C4[part]][2], obj, m);
   }
   if (g_game_time > D_00313498) D_003137D0 = -1;
 }
@@ -202,7 +202,7 @@ char __cdecl _func_000ABE30(int param_1)
   extern char _D_003135C0[];
   extern int **_D_003135A0[];
   extern void __cdecl node_copy_front_matrix(int *, void *);
-  extern int __cdecl _func_0012F730(void *, int *, void *);
+  extern int __cdecl vec3_local_to_world(void *, int *, void *);
   float values[4];
   unsigned int i;
   unsigned char *out;
@@ -215,7 +215,7 @@ char __cdecl _func_000ABE30(int param_1)
   for (i = 0, out = _D_003137C4; i < 8; i++)
   {
     node_copy_front_matrix(*_D_003135A0[i], _D_003135C0 + i * 0x40);
-    _func_0012F730(values, *_D_003135A0[i], _D_003135C0 + i * 0x40);
+    vec3_local_to_world(values, *_D_003135A0[i], _D_003135C0 + i * 0x40);
     if (values[_D_003137D0] > ((float *) (((char *) (*_D_003135A0[i])) + 0xc0))[_D_003137D0])
     {
       if (param_1 != 2)

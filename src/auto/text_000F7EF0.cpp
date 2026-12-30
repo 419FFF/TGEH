@@ -50,7 +50,7 @@ int func_000F7F10(int param_1, int param_2, int param_3)
 {
   extern undefined4 D_003268B0;
   int node_get_front_matrix(...);
-  int func_0012F730(...);
+  int vec3_local_to_world(...);
   undefined4 *puVar1;
   int iVar2;
   int iVar3;
@@ -61,7 +61,7 @@ int func_000F7F10(int param_1, int param_2, int param_3)
       node_get_front_matrix(param_1,&param_3);
       iVar3 = iVar2 * 0x18;
       *(int *)(iVar3 + *(int *)(param_2 + 0x280)) = param_1;
-      func_0012F730(*(int *)(param_2 + 0x280) + 8 + iVar3,param_1,param_3);
+      vec3_local_to_world(*(int *)(param_2 + 0x280) + 8 + iVar3,param_1,param_3);
       *(float *)(*(int *)(param_2 + 0x280) + 4 + iVar3) =
            *(float *)(param_1 + 0xd8) * *(float *)(param_1 + 0xd8);
     }

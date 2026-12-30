@@ -72,7 +72,7 @@ unsigned char _func_000FD950(int *p, int *q) { extern int D_003248E8, D_003248EC
 char func_000FD990(int param_1, int param_2)
 {
   extern int g_player, D_00308158;
-  char func_00011D20(...); int node_copy_front_matrix(...); int func_0012F730(...);
+  char func_00011D20(...); int node_copy_front_matrix(...); int vec3_local_to_world(...);
   int v[4];
   __declspec(align(16)) char m[0x40];
   if (func_00011D20(g_player) == 0) {
@@ -86,7 +86,7 @@ char func_000FD990(int param_1, int param_2)
     v[1] = *(int*)(g_player + 0xec);
     v[2] = *(int*)(g_player + 0xf0);
     node_copy_front_matrix(*(int*)(g_player + 0x2c), m);
-    func_0012F730(p, v, m);
+    vec3_local_to_world(p, v, m);
     p[7] = **(int**)(param_2 + 4);
   }
   return 1;

@@ -17,13 +17,13 @@ struct TalkingHead {
     int state;           /* 0xa0 */
 };
 void node_copy_front_matrix(int obj, void *data);
-void func_0012F730(float *out, int input1, void *data);
+void vec3_local_to_world(float *out, int input1, void *data);
 void func_000D51E0(int param1, int param2);
 static __forceinline void AttachHead(TalkingHead *head, SceneObject *object)
 {
     float v[4];
     node_copy_front_matrix(object->root, head->matrix);
-    func_0012F730(v, (int)object->pos, head->matrix);
+    vec3_local_to_world(v, (int)object->pos, head->matrix);
     float *origin = (float *)&head->origin;
     float *pos = (float *)&head->pos;
     origin[0] = v[0];
@@ -372,8 +372,8 @@ void func_000D51E0(int param1, int param2)
 #pragma optimize("", on)
 void func_000D5250(int param_1,int param_2)
 {
- int node_copy_front_matrix(...); int func_0012F730(...); int temp[4];
- node_copy_front_matrix(param_1,param_2); func_0012F730(temp,param_1,param_2);
+ int node_copy_front_matrix(...); int vec3_local_to_world(...); int temp[4];
+ node_copy_front_matrix(param_1,param_2); vec3_local_to_world(temp,param_1,param_2);
  *(int *)(param_2+0x30)=temp[0]; *(int *)(param_2+0x34)=temp[1]; *(int *)(param_2+0x38)=temp[2];
 }
 
@@ -389,7 +389,7 @@ void func_000D5290(int param_1)
 
 void func_000D52C0(int *param_1,unsigned int param_2,char *out)
 {
- int func_00110300(...); int node_copy_front_matrix(...); int func_0012F730(...); int MatrixStore(...); int func_0013E469(...); extern char D_001DAE24;
+ int func_00110300(...); int node_copy_front_matrix(...); int vec3_local_to_world(...); int MatrixStore(...); int func_0013E469(...); extern char D_001DAE24;
  __declspec(align(16)) int local[16];
  float v[4];
  char error[256];
@@ -400,7 +400,7 @@ void func_000D52C0(int *param_1,unsigned int param_2,char *out)
   node_copy_front_matrix(obj,local);
   m=out+0x10;
   node_copy_front_matrix(obj,m);
-  func_0012F730(v,obj,m);
+  vec3_local_to_world(v,obj,m);
   *(float *)(m+0x30)=v[0]; *(float *)(m+0x34)=v[1]; *(float *)(m+0x38)=v[2];
   MatrixStore(out+0x50,m);
   return;
@@ -444,7 +444,7 @@ void func_000D5450(int param_1, float *param_2)
   extern int D_00313B60;
   extern void node_copy_front_matrix(int, char *);
   extern void func_0012F310(char *, char *);
-  extern void func_0012F730(float *, int, char *);
+  extern void vec3_local_to_world(float *, int, char *);
   float v[4];
   float sx, sy;
   __declspec(align(16)) char m1[64];
@@ -454,7 +454,7 @@ void func_000D5450(int param_1, float *param_2)
   func_0012F310(m2, m1);
   sx = *(float *)(camera + 0xe4);
   sy = *(float *)(camera + 0xe8);
-  func_0012F730(v, param_1, m2);
+  vec3_local_to_world(v, param_1, m2);
   param_2[0] = v[0] * (1.0f / v[2]) * sx * 640.0f;
   param_2[1] = v[1] * (1.0f / v[2]) * sy * 480.0f;
 }

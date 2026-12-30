@@ -348,14 +348,14 @@ static __declspec(noinline) void _func_00121AD0(int a, int b, int c, unsigned in
 {
     extern unsigned char D_0032F720, D_0032F730;
     extern unsigned int D_0032F714, D_0032F718, D_0032F710, D_0032F71C, D_0032F724;
-    void _func_0012F730(...);
+    void vec3_local_to_world(...);
     if (D_0032F720) {
         if (D_0032F714 == D_0032F718) return;
         unsigned int triangle = D_0032F710 + D_0032F71C * D_0032F714;
         D_0032F714++;
-        _func_0012F730(triangle, a, matrix);
-        _func_0012F730(triangle + 0x10, b, matrix);
-        _func_0012F730(triangle + 0x20, c, matrix);
+        vec3_local_to_world(triangle, a, matrix);
+        vec3_local_to_world(triangle + 0x10, b, matrix);
+        vec3_local_to_world(triangle + 0x20, c, matrix);
         *(unsigned int *)(triangle + 0x3c) = flag;
         if (D_0032F714 != D_0032F724) return;
     }
@@ -368,14 +368,14 @@ static __declspec(noinline) void _func_00121AD0(int a, int b, int c, unsigned in
 char func_00121B50(short *coords, float *corners, int matrixSet, float scale)
 {
   extern float D_001E7D70[], D_001DF668, D_001DF664;
-  int func_0012F730(float *, float *, int);
+  int vec3_local_to_world(float *, float *, int);
   short func_001313C0(float);
   float m[8][4];
   float minDot, dot;
   int i;
   unsigned int off;
   for (i = 0; i < 8; i++) {
-    func_0012F730(m[i], corners, matrixSet);
+    vec3_local_to_world(m[i], corners, matrixSet);
     corners += 3;
   }
   for (off = 0; off < 0x138; off += 12) {

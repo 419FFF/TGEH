@@ -58,7 +58,7 @@ void func_000E7E40(Obj_E7E40 *o)
   int sound_find(...);
   int func_00103160(int, float);
   void node_copy_front_matrix(int, void *);
-  int func_0012F730(...);
+  int vec3_local_to_world(...);
   int func_00102E80(...);
   int sound_play(...);
   int effect_set_x_rotation_minus_90(...);
@@ -93,7 +93,7 @@ void func_000E7E40(Obj_E7E40 *o)
         pos[1] = *(float *)(g_player + 0xec);
         pos[2] = *(float *)(g_player + 0xf0);
         node_copy_front_matrix(*(int *)(g_player + 0x2c), target_mtx);
-        func_0012F730(g_player + 0x150, pos, target_mtx);
+        vec3_local_to_world(g_player + 0x150, pos, target_mtx);
         *(float *)(g_player + 0x16c) = 1.0f;
       }
     }

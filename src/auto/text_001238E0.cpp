@@ -456,7 +456,7 @@ void shadow_submit_caster(int *param_1, int param_2)
   };
   int node_get_front_matrix(...);
   int shadow_compute_bounds(...);
-  int func_0012F730(...);
+  int vec3_local_to_world(...);
   int vec3_world_to_local(...);
   extern char D_003292F0, D_00329280[][16];
   float func_0012E8E0(...);
@@ -481,7 +481,7 @@ void shadow_submit_caster(int *param_1, int param_2)
   p->radius = -1.0f;
   shadow_compute_bounds(p, m);
   if (p->radius < 0.0f) return;
-  func_0012F730(pos, p->center, m);
+  vec3_local_to_world(pos, p->center, m);
   vec3_world_to_local(plane, pos, &D_003292F0);
   for (i = 0; i < 6; i++) {
     if (func_0012E8E0(plane, D_00329280[i]) > p->radius) break;

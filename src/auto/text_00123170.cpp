@@ -224,7 +224,7 @@ void _func_001235F0_callers_stand_in(int *s)
 }
 
 int _func_0011FED0(...);
-int _func_0012F730(...);
+int vec3_local_to_world(...);
 float vec3_length_sq(...);
 float _func_0012EE40(...);
 int _func_00123760(unsigned char *p, int *out, unsigned int n, int a, int b, float r)
@@ -234,7 +234,7 @@ int _func_00123760(unsigned char *p, int *out, unsigned int n, int a, int b, flo
     if (*(unsigned short *)(p + 0x20) & 0x201) return n;
     if (*(unsigned short *)(p + 0x20) & 0x100) {
         _func_0011FED0(p, m);
-        _func_0012F730(v, p, m);
+        vec3_local_to_world(v, p, m);
         float d = vec3_length_sq(p + 0x10);
         if (_func_0012EE40(a, b, v) < r * r + d && n < 0x100) {
             out[n] = (int)p;
@@ -251,14 +251,14 @@ int _func_00123760(unsigned char *p, int *out, unsigned int n, int a, int b, flo
 int _func_00123830(unsigned char *p, int *out, unsigned int n, int a, float r)
 {
     int node_get_front_matrix(...);
-    int _func_0012F730(...);
+    int vec3_local_to_world(...);
     float vec3_length(...);
     float _func_0012E7B0(...);
     float v[4];
     if (p[0x21] & 1) {
         void *m;
         node_get_front_matrix(p, &m);
-        _func_0012F730(v, p, m);
+        vec3_local_to_world(v, p, m);
         float d = vec3_length(p + 0x10);
         if (_func_0012E7B0(a, v) < d + r && n < 0x100) {
             out[n] = (int)p;

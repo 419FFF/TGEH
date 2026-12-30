@@ -67,14 +67,14 @@ void func_0011FF70(int a, int b)
     extern int D_003292E0, D_00329330, D_003292F0;
     extern Ent *D_00329338;
     void MatrixStore(void *, int);
-    void func_0012F730(float *, int, int);
+    void vec3_local_to_world(float *, int, int);
     void func_0012F890(float *, int);
     float v[4];
     unsigned t;
     Ent *e;
     D_00329338[D_003292E0].obj = a;
     MatrixStore(D_00329338[D_003292E0].m, b);
-    func_0012F730(v, a, b);
+    vec3_local_to_world(v, a, b);
     func_0012F890(v, (int)&D_003292F0);
     D_00329338[D_003292E0].unk50 = D_00329330;
     e = &D_00329338[D_003292E0];

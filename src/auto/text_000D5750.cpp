@@ -18,13 +18,13 @@ struct TalkingHead {
     int state;           /* 0xa0 */
 };
 void node_copy_front_matrix(int obj, void *data);
-void func_0012F730(float *out, int input1, void *data);
+void vec3_local_to_world(float *out, int input1, void *data);
 void func_000D51E0(int param1, int param2);
 static __forceinline void AttachHead(TalkingHead *head, SceneObject *object)
 {
     float v[4];
     node_copy_front_matrix(object->root, head->matrix);
-    func_0012F730(v, (int)object->pos, head->matrix);
+    vec3_local_to_world(v, (int)object->pos, head->matrix);
     float *origin = (float *)&head->origin;
     float *pos = (float *)&head->pos;
     origin[0] = v[0];

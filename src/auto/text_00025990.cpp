@@ -183,7 +183,7 @@ void func_00025C00(int param_1)
     char func_00011D20(...);
     int node_copy_front_matrix(...);
     char func_0002EC40(float *, float, float, Obj25C00 *, int);
-    int func_0012F730(...);
+    int vec3_local_to_world(...);
     int *func_0009C7A0(...);
     int func_00045CC0(...);
     int func_00045D00(...);
@@ -314,7 +314,7 @@ void func_00025C00(int param_1)
                 v.z = D_00307DF8->pos.z;
                 Mtx25C00 pm;
                 node_copy_front_matrix(D_00307DF8->frame, &pm);
-                func_0012F730(&D_00307DF8->msg, &v, &pm);
+                vec3_local_to_world(&D_00307DF8->msg, &v, &pm);
                 int *p = func_0009C7A0(obj, D_001D2878, 0);
                 if (p)
                     D_00307DF8->msg.unk1C = *p;

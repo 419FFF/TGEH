@@ -23,7 +23,7 @@ unsigned func_0011F980(int listener, int listener_mtx, unsigned skip_mask, int *
   int node_get_front_matrix(...);
   int func_001151F0(...);
   int MatrixMultiplyInPlace(...);
-  int func_0012F730(...);
+  int vec3_local_to_world(...);
   float func_0012E7B0(...);
   struct Entity {
     char pad0[0x20]; unsigned char flags; char pad21[0xc3]; int type; char pad_e8[0x10];
@@ -66,12 +66,12 @@ unsigned func_0011F980(int listener, int listener_mtx, unsigned skip_mask, int *
           if ((*(unsigned char *)(listener + 0x21) & 8) && *(int *)(listener + 0xe4)) {
             func_001151F0(*(int *)(listener + 0xe4), 0, mat);
             MatrixMultiplyInPlace(mat, listener_mtx);
-            func_0012F730(vec, listener, mat);
+            vec3_local_to_world(vec, listener, mat);
           } else {
-            func_0012F730(vec, listener, listener_mtx);
+            vec3_local_to_world(vec, listener, listener_mtx);
           }
         } else {
-          func_0012F730(vec, listener, listener_mtx);
+          vec3_local_to_world(vec, listener, listener_mtx);
         }
         float dist = func_0012E7B0(vec, d4 + 0x30) - *(float *)(listener + 0xd8);
         if (dist > 1.0f) {

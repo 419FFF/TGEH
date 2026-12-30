@@ -101,7 +101,7 @@ void func_00036370(int object, int* state)
     void vec3_scale(void*, void*, float);
     int func_00115100(...);
     void mesh_get_bone_matrix(...);
-    void func_0012F730(...);
+    void vec3_local_to_world(...);
     void func_0012F120(...);
     void vec3_cross(...);
     void object_activate(...);
@@ -144,7 +144,7 @@ void func_00036370(int object, int* state)
             int bone = func_00115100(*(int*)(object + 0x98), &D_001D29E4);
             if (bone != -1) {
                 mesh_get_bone_matrix(*(int*)(object + 0x98), bone, work.boneMatrix);
-                func_0012F730(work.bonePoint, work.boneMatrix + 12, state + 4);
+                vec3_local_to_world(work.bonePoint, work.boneMatrix + 12, state + 4);
                 if (*(float*)&work.bonePoint[1] > *(float*)&height) {
                     func_0012F120(work.previous);
                     work.previous[8 + 0] = work.current[8];

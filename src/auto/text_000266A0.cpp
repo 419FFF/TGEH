@@ -30,7 +30,7 @@ void func_000266A0(int obj)
   char func_0002EC40(char *, float, float, int, int);
   extern float D_001D35FC;
   extern float D_001D35F8;
-  int func_0012F730(...);
+  int vec3_local_to_world(...);
   int *object_get_property(...);
   extern undefined D_001D2878;
   int *latch;
@@ -87,7 +87,7 @@ void func_000266A0(int obj)
         player_pos[1] = *(int *)(g_player + 0xec);
         player_pos[2] = *(int *)(g_player + 0xf0);
         node_copy_front_matrix(*(int *)(g_player + 0x2c), player_mtx);
-        func_0012F730(g_player + 0x150, player_pos, player_mtx);
+        vec3_local_to_world(g_player + 0x150, player_pos, player_mtx);
         prop = object_get_property(obj, ((undefined *)&D_001D2878), 0);
         if (prop != 0) {
           *(int *)(g_player + 0x16c) = *prop;

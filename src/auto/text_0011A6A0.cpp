@@ -80,7 +80,7 @@ static __forceinline Entry_11AA30 *entry_at_11AA30(char *entries, unsigned int i
 bool func_0011A930(char *obj, float *pos, unsigned int n, unsigned int *counts, float *pts)
 {
     void func_001151F0(int, int, float *);
-    void func_0012F730(float *, char *, float *);
+    void vec3_local_to_world(float *, char *, float *);
     void func_0012F7A0(float *, float *);
     void func_0012F890(float *, int *);
     float func_0012E8E0(float *, float *);
@@ -91,10 +91,10 @@ bool func_0011A930(char *obj, float *pos, unsigned int n, unsigned int *counts, 
 
     if (*(int *)(obj + 0xe4) != 0) {
         func_001151F0(*(int *)(obj + 0xe4), 0, m);
-        func_0012F730(v, obj, m);
+        vec3_local_to_world(v, obj, m);
         func_0012F7A0(v, pos);
     } else {
-        func_0012F730(v, obj, pos);
+        vec3_local_to_world(v, obj, pos);
     }
     func_0012F890(v, &D_003292F0);
     i = 0;
@@ -135,7 +135,7 @@ void func_0011AA30(int param_1, undefined4 layer, char second_pass)
   int func_00136F80(void *, int, int);
   Entry_11AA30 **entries_ptr;
   void func_001151F0(int, int, float *);
-  void func_0012F730(float *, char *, float *);
+  void vec3_local_to_world(float *, char *, float *);
   void func_00132D50(int, int);
   void render_apply_material(void *);
   void func_0011A700(float *, int);
@@ -228,7 +228,7 @@ void func_0011AA30(int param_1, undefined4 layer, char second_pass)
     __declspec(align(16)) float m[16];
     __declspec(align(16)) float v[4];
     func_001151F0(*((int *) (obj + 0xe4)), 0, m);
-    func_0012F730(v, obj, m);
+    vec3_local_to_world(v, obj, m);
     handle = func_00136F80(v, *((int *) (obj + 0xd8)), layer);
   }
   else
