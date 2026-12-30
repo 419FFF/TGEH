@@ -5,7 +5,7 @@
 void _func_000CC9B0(void)
 {
   extern int D_00308158, D_00318D14, D_00318D10, D_0031AC78, D_002EB020, D_0031A9CC, D_00307DF8;
-  extern float D_0031AC58, D_0031A9D0, D_0031A9D8, D_0031A9C8;
+  extern float D_0031AC58, D_0031A9D0, g_cube_trace_progress, D_0031A9C8;
   extern bool D_00318D1C, D_00318E30, D_0031A9B4, D_0031A9E0;
   extern char D_001DAA94, D_0031AA18, D_0031AA40, D_001DAA80;
   extern float *func_0009C7A0(int, void *, int);
@@ -35,7 +35,7 @@ void _func_000CC9B0(void)
   if (D_0031A9CC) heap_free(D_0031A9CC);
   D_0031A9CC = 0;
   D_0031A9D0 = 0.0f;
-  D_0031A9D8 = 0.0f;
+  g_cube_trace_progress = 0.0f;
   D_0031A9C8 = 0.0f;
   func_0005CCC0(1);
   func_0002DF20(D_00307DF8);
@@ -105,7 +105,7 @@ void func_000CCDB0()
  extern char D_001DAB0C,D_001DAAF8;extern unsigned char D_001DAA94;
  extern int D_00318D10,D_00318D14,D_001E4A3C,D_0031A950,D_0031765C,D_00317644,D_0031A9BC,D_0031AC54,D_0031AC4C,D_00308158,D_0031A9EC;
  extern char D_00318D1D,D_00318E31,D_0031A9E1,D_0031A9B5,D_0031AC48,D_0031AC49,D_0031AC4A,D_0031AC4B,D_001E4F18,D_001E4B50;
- extern float D_0031AA08,D_0031AC68,D_0031AC58,D_0031A9D8,D_001D27F4,float_0_0,float_1_0,D_001D27FC;
+ extern float D_0031AA08,D_0031AC68,D_0031AC58,g_cube_trace_progress,D_001D27F4,float_0_0,float_1_0,D_001D27FC;
  extern int D_001E4AC0,D_001E4ADC,D_001E4AC4,D_001E4AE0,D_001E4AC8,D_001E4AE4,D_001E4ACC,D_001E4AE8,D_001E4AD0,D_001E4AEC,D_001E4AD4,D_001E4AF0,D_001E4AD8,D_001E4AF4,D_001E4A88,D_001E4AA4,D_001E4A8C,D_001E4AA8,D_001E4A90,D_001E4AAC,D_001E4A94,D_001E4AB0,D_001E4A98,D_001E4AB4,D_001E4A9C,D_001E4AB8,D_001E4AA0,D_001E4ABC;
  __declspec(align(16)) int matrix[16];
  memset(&D_00318D10,0,0x1d60);
@@ -136,8 +136,8 @@ D_001E4AD4=D_001E4A9C;
   unsigned char bit3=(prop_flags>>3)&1;
   unsigned char bit1=(prop_flags>>1)&1;
   if(bit1)func_000CB540();
-  if(bit3)D_0031A9D8=0.99f;
-  float raw=D_001D27F4-D_0031A9D8;
+  if(bit3)g_cube_trace_progress=0.99f;
+  float raw=D_001D27F4-g_cube_trace_progress;
   double clamped;
   if(raw<float_0_0)clamped=float_0_0;
   else if(raw>float_1_0)clamped=float_1_0;

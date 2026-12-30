@@ -30,12 +30,12 @@ void cube_project_cursor_position(float *param_1)
 
 void func_000CAB50(void)
 {
- extern float D_0031A9D0,D_0031A9D8,D_0031A9C8,D_0031A9CC;
+ extern float D_0031A9D0,g_cube_trace_progress,D_0031A9C8,D_0031A9CC;
  extern int D_0031A9F0,D_00318D10,D_0031A9EC;
  extern char D_001DA9F8;
  int func_00110300(...),func_00100400(...),object_play_anim_range(int,int,int,int,float),func_00116110(...),func_0011AF60(...);
  D_0031A9D0=0.0f;
- D_0031A9D8=0.0f;
+ g_cube_trace_progress=0.0f;
  D_0031A9C8=0.0f;
  D_0031A9CC=0.0f;
  D_0031A9F0=func_00110300(*(int *)(D_00318D10+0x2c),&D_001DA9F8,0);
@@ -47,10 +47,10 @@ void func_000CAB50(void)
 
 void cube_update_trace_animation(void)
 {
- extern float D_001D27F4,D_0031A9D8,float_0_0,float_1_0;
+ extern float D_001D27F4,g_cube_trace_progress,float_0_0,float_1_0;
  extern int D_0031A9EC;
  int object_set_anim_frame(int,float);
- float value=D_001D27F4-D_0031A9D8;
+ float value=D_001D27F4-g_cube_trace_progress;
  if(value<float_0_0) value=float_0_0;
  else if(value>float_1_0) value=float_1_0;
  object_set_anim_frame(D_0031A9EC,value*100.0f);

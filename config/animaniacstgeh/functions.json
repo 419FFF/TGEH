@@ -562313,6 +562313,7 @@
   "D_00316098": "plasma_inited",
   "D_0031691C": "g_anim_obj",
   "D_00316920": "g_anim_timer",
+  "D_0031A9D8": "g_cube_trace_progress",
   "D_0031FCB8": "g_waterPipes",
   "D_0031FCEC": "g_waterMeshVisible",
   "D_0031FD68": "g_waterMeshes",

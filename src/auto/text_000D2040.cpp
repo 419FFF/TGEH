@@ -3,7 +3,7 @@
 #include "ghidra.h"
 #include <xmmintrin.h>
 static unsigned D_00311524;
-extern unsigned D_00313B60, D_00318D14, D_00318D10, D_0031A9AC, D_0031A9E8, D_0031A9D8;
+extern unsigned D_00313B60, D_00318D14, D_00318D10, D_0031A9AC, D_0031A9E8, g_cube_trace_progress;
 extern float D_0031A9B0, D_0031A9C4;
 extern bool D_0031A9F6, D_0031A9F4, D_0031A9F5, D_0031A954, D_0031A955, D_0031A9E4;
 extern char D_0031AC49, D_00318D1C, D_00318E30, D_0031A9B4, D_0031A9E0, D_001DAA80, D_001DAA94;
@@ -365,7 +365,7 @@ void _func_000D2750(void)
         unsigned flags=(int)*prop;
         D_00318D1C=flags&1;D_00318E30=(flags>>1)&1;D_0031A9B4=(flags>>2)&1;D_0031A9E0=(flags>>3)&1;
     }
-    if(D_0031A9E0) D_0031A9D8=0x3f7d70a4;
+    if(D_0031A9E0) g_cube_trace_progress=0x3f7d70a4;
     node_copy_front_matrix(*(unsigned *)(D_00318D14+0x2c),parent_mtx);
     node_copy_front_matrix(*(unsigned *)(D_00318D10+0x2c),cam_mtx);
     cam_mtx[12]=parent_mtx[12];cam_mtx[13]=parent_mtx[13];cam_mtx[14]=parent_mtx[14];
