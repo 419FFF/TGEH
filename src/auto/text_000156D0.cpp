@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include <xmmintrin.h>
+#include "object_damage.h"
 
 
 #pragma optimize("y", on)
@@ -224,46 +225,45 @@ void _func_00015BC0(int object)
   *(float *)(object + 0x198) = 1.0f;
   *(float *)(object + 0x1a0) = 1.0f;
 }
-void object_handle_damage_event(int param_1, int param_2)
+// Consume the pending hit and play the hit or death animation if the current state allows damage.
+void object_handle_damage_event(int object, int reaction)
 {
   int object_start_reaction_timer(int, float, int, int);
   int anim_play(...);
   int object_get_property(...);
   extern void (*g_objectEventCallback)(void *);
   extern undefined prop_current_health, prop_animation_frames_hit, prop_animation_frames_death;
-  struct Vec { float x, y, z; };
-  struct Range { unsigned int start, end; float speed; };
-  struct { int id; int object; Vec pos; Vec dir; } event;
-  int body = param_1 + 0x150;
+  ObjectPositionEvent event;
+  int body = object + 0x150;
 
-  if (*(int *)(param_2 + 0x20) == 6 || *(int *)(param_2 + 0x20) == 5) {
+  if (*(int *)(reaction + 0x20) == 6 || *(int *)(reaction + 0x20) == 5) {
     if (g_objectEventCallback != 0) {
-      event.pos.x = ((Vec *)body)->x;
-      event.pos.y = ((Vec *)body)->y;
-      event.pos.z = ((Vec *)body)->z;
+      event.pos.x = ((ObjectEventVector *)body)->x;
+      event.pos.y = ((ObjectEventVector *)body)->y;
+      event.pos.z = ((ObjectEventVector *)body)->z;
       event.dir.z = 0.0f;
       event.dir.y = 0.0f;
       event.dir.x = 0.0f;
-      event.id = *(int *)(param_1 + 0x160);
-      event.object = param_1;
+      event.id = *(int *)(object + 0x160);
+      event.object = object;
       g_objectEventCallback(&event);
     }
-    float *scale = (float *)object_get_property(param_1, &prop_current_health, 2);
-    if (*scale > 1.1f) {
-      *scale = *scale - 1.0f;
-      Range *range = (Range *)object_get_property(param_1, &prop_animation_frames_hit, 0);
-      anim_play(param_1 + 0x64, 1, range->start, range->end, *(int *)&range->speed, 0x3dcccccd);
-      object_start_reaction_timer(body, (float)(range->end - range->start) / range->speed, 1, 1);
-      *(int *)(param_2 + 0x20) = 9;
+    float *health = (float *)object_get_property(object, &prop_current_health, 2);
+    if (*health > 1.1f) {
+      *health = *health - 1.0f;
+      ReactionClip *clip = (ReactionClip *)object_get_property(object, &prop_animation_frames_hit, 0);
+      anim_play(object + 0x64, 1, clip->start, clip->end, *(int *)&clip->speed, 0x3dcccccd);
+      object_start_reaction_timer(body, (float)(clip->end - clip->start) / clip->speed, 1, 1);
+      *(int *)(reaction + 0x20) = DAMAGE_HIT;
       *(char *)(body + 0x24) = 0;
       return;
     } else {
-      Range *range = (Range *)object_get_property(param_1, &prop_animation_frames_death, 0);
-      anim_play(param_1 + 0x64, 1, range->start, range->end, *(int *)&range->speed, 0x3dcccccd);
-      object_start_reaction_timer(body, (float)(range->end - range->start) / range->speed, 0, 0);
-      *(int *)(param_2 + 0x20) = 10;
-      *scale = 0.0f;
-      *(unsigned short *)(param_1 + 0x10) |= 0x80;
+      ReactionClip *clip = (ReactionClip *)object_get_property(object, &prop_animation_frames_death, 0);
+      anim_play(object + 0x64, 1, clip->start, clip->end, *(int *)&clip->speed, 0x3dcccccd);
+      object_start_reaction_timer(body, (float)(clip->end - clip->start) / clip->speed, 0, 0);
+      *(int *)(reaction + 0x20) = DAMAGE_DEATH;
+      *health = 0.0f;
+      *(unsigned short *)(object + 0x10) |= 0x80;
     }
     *(char *)(body + 0x24) = 0;
     return;
