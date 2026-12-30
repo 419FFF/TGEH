@@ -49,7 +49,7 @@ void hub_update_mine_links(void)
 {
   int remove_area_link_by_name(...), find_area_by_name(...), add_manual_area_link(...);
   extern undefined g_areaNameCtoMineA;
-  extern undefined D_001D7A70;
+  extern undefined g_areaNameCSplitToOnce;
   extern undefined D_001D7A5C;
   extern undefined D_001D7940;
   extern undefined D_001D79C8;
@@ -57,7 +57,7 @@ void hub_update_mine_links(void)
   extern undefined D_001D7A1C;
   extern undefined D_001D7958;
   extern undefined D_001D7A10;
-  remove_area_link_by_name(&g_areaNameCtoMineA,&D_001D7A70);
+  remove_area_link_by_name(&g_areaNameCtoMineA,&g_areaNameCSplitToOnce);
   remove_area_link_by_name(&g_areaNameCtoMineA,&D_001D7A5C);
   add_manual_area_link(find_area_by_name(&g_areaNameCtoMineA),find_area_by_name(&D_001D7940));
   add_manual_area_link(find_area_by_name(&g_areaNameCtoMineA),find_area_by_name(&D_001D79C8));
