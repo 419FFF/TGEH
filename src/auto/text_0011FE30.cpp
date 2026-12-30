@@ -118,7 +118,7 @@ bool node_box_in_clip_volumes(char *obj, int arg, unsigned int n, unsigned int *
 #pragma optimize("y", on)
 int node_render_and_collect_portals(int param_1, int list, int count, int param_4, int param_5, int param_6, char *parent)
 {
-  extern int D_003291C0, D_00329250, D_00329248, D_00329330, D_00329254, D_003281D0;
+  extern int g_nodeTraversalStamp, D_00329250, D_00329248, D_00329330, D_00329254, D_003281D0;
   extern char D_00325314[], D_00325318[];
   int node_build_render_matrix(...);
   int node_push_render_attachments(...);
@@ -131,9 +131,9 @@ int node_render_and_collect_portals(int param_1, int list, int count, int param_
   int saved;
   int *link;
 
-  if (*(int *)(param_1 + 0x24) == D_003291C0)
+  if (*(int *)(param_1 + 0x24) == g_nodeTraversalStamp)
     return count;
-  *(int *)(param_1 + 0x24) = D_003291C0;
+  *(int *)(param_1 + 0x24) = g_nodeTraversalStamp;
   matrix = parent ? (void *)parent : (node_build_render_matrix(param_1, &local), (void *)&local);
   saved = node_push_render_attachments(param_1);
   if ((*(unsigned short *)(param_1 + 0x20) & 0x201) != 0) {
@@ -303,7 +303,7 @@ void func_00120750(char* camera, int* viewport)
     extern float D_003292B0, D_003292B4, D_003292B8, D_003292BC;
     extern float D_003292C0, D_003292C4, D_003292C8, D_003292CC;
     extern float D_003292D0, D_003292D4, D_003292D8, D_003292DC;
-    extern int g_cameraWorldMatrix, D_00329330, D_00329380, D_003291C0;
+    extern int g_cameraWorldMatrix, D_00329330, D_00329380, g_nodeTraversalStamp;
     float sqrt_f(float);
     float func_0012EA60(float*);
     void func_0010FC10();
@@ -399,7 +399,7 @@ void func_00120750(char* camera, int* viewport)
     }
     D_00329380 = 0;
     _func_00120300(camera, 1, &planeCount, &g_viewFrustumPlanes, (float*)bounds);
-    ++D_003291C0;
+    ++g_nodeTraversalStamp;
 }
 #pragma optimize("", on)
 

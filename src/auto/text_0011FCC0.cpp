@@ -59,7 +59,7 @@ char func_0011FD80(struct S6C_0011FD80 *p)
   int func_0013AEC0(...);
   int func_00117370(...);
   int render_init(...);
-  extern int D_003291C0;
+  extern int g_nodeTraversalStamp;
   int func_00128D90(...);
   extern int D_003291F4;
   extern int D_003291F0;
@@ -69,7 +69,7 @@ char func_0011FD80(struct S6C_0011FD80 *p)
   func_0013AEC0();
   func_00117370(&D_003291C8);
   render_init(&D_003291C8);
-  D_003291C0 = 1;
+  g_nodeTraversalStamp = 1;
   func_00128D90(D_003291F4);
   if (D_003291F0 == 0) {
     D_003291F0 = 0x400;

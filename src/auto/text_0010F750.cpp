@@ -282,13 +282,13 @@ void func_0010FC60(int param_1)
 /* Tests whether object 'from' can see object 'to' through the polygons of the
    objects linked to 'to': returns the first blocking object, or 0 when the
    line of sight is clear. Each object is visited once per pass (tagged with
-   the frame counter D_003291C0). */
+   the frame counter g_nodeTraversalStamp). */
 int func_0010FDA0(int from, int to, int view)
 {
     struct Poly { unsigned int n; float plane[4]; char (*v)[16]; };
     struct Obj { char pad[0xe0]; unsigned int count; Poly *polys; };
     struct Link { Obj *obj; unsigned short a, flags; int c; Link *next; };
-    extern int D_003291C0;
+    extern int g_nodeTraversalStamp;
     int func_0010FC60(...), vec3_world_to_local(...), func_0011CCD0(...);
     char func_00110A80(...);
     float func_0012E8C0(...);
@@ -297,9 +297,9 @@ int func_0010FDA0(int from, int to, int view)
 
     if (from == to)
         return 0;
-    if (*(int *)(to + 0x24) == D_003291C0)
+    if (*(int *)(to + 0x24) == g_nodeTraversalStamp)
         return 0;
-    *(int *)(to + 0x24) = D_003291C0;
+    *(int *)(to + 0x24) = g_nodeTraversalStamp;
     l = *(Link **)(to + 0x30);
     while (l != 0) {
         if (!(((unsigned char *)l)[6] & 0x10)) {
@@ -456,15 +456,15 @@ void func_00110170(int param_1)
 #pragma optimize("", on)
 int func_00110290(int param_1, undefined4 param_2, uint param_3)
 {
-  extern undefined4 D_003291C0;
+  extern undefined4 g_nodeTraversalStamp;
   int stricmp_ci(...);
   undefined4 *puVar1;
   int iVar2;
   
-  if (*(int *)(param_1 + 0x24) == D_003291C0) {
+  if (*(int *)(param_1 + 0x24) == g_nodeTraversalStamp) {
     return 0;
   }
-  *(int *)(param_1 + 0x24) = D_003291C0;
+  *(int *)(param_1 + 0x24) = g_nodeTraversalStamp;
   if ((*(int *)(param_1 + 0x38) != 0) &&
      (iVar2 = stricmp_ci(*(int *)(param_1 + 0x38),param_2), iVar2 == 0)) {
     return param_1;
@@ -483,10 +483,10 @@ int func_00110290(int param_1, undefined4 param_2, uint param_3)
 
 int func_00110300(int param_1,int param_2,int param_3)
 {
- extern int D_003291C0; int func_00110290(...); int r;
+ extern int g_nodeTraversalStamp; int func_00110290(...); int r;
  if(!param_1) return 0;
  r=func_00110290(param_1,param_2,param_3);
- D_003291C0++;
+ g_nodeTraversalStamp++;
  return r;
 }
 

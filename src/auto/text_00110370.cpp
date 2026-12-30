@@ -103,7 +103,7 @@ static void func_0010F930(Node_0010F930 *node)
 
 void node_set_matrix(S_1105E0 *obj, unsigned int *param_2, char param_3)
 {
-    extern int D_003291C0, D_00329238;
+    extern int g_nodeTraversalStamp, D_00329238;
     int func_0010FC60(...); int func_0010FDA0(...); int node_unlink(...); int node_link(...);
     int func_0010FBA0(...); int func_0012F4C0(...);
     int iVar2;
@@ -116,7 +116,7 @@ void node_set_matrix(S_1105E0 *obj, unsigned int *param_2, char param_3)
             iVar5 = 0;
             do {
                 p = obj->f2c;
-                obj->f24 = D_003291C0;
+                obj->f24 = g_nodeTraversalStamp;
                 while (p != 0) {
                     if ((*((unsigned char *)p + 6) & 0x10) == 0) {
                         iVar5 = func_0010FDA0(obj, *p, param_2);
@@ -133,7 +133,7 @@ void node_set_matrix(S_1105E0 *obj, unsigned int *param_2, char param_3)
                     }
                     p = (int *)p[3];
                 }
-                D_003291C0++;
+                g_nodeTraversalStamp++;
             } while (iVar5 != 0);
         }
         q = obj->f2c;
