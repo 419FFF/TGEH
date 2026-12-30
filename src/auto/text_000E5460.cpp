@@ -69,7 +69,7 @@ void func_000E5610(int rig)
   void MatrixMultiplyInPlace(float *, float *);
   void node_set_matrix(int, float *, int);
   void vec3_rotate(float *, float *);
-  float func_00131610(float, float);
+  float atan2_lookup(float, float);
   struct Vec3 { float x, y, z; };
   struct __declspec(align(16)) Vec4 { float x, y, z, w; };
   struct __declspec(align(16)) Matrix { float m[4][4]; };
@@ -110,7 +110,7 @@ void func_000E5610(int rig)
   vec3_add_to(matrix.m[3], (int)&offset);
   node_set_matrix(*(int *)(rig + 0xbb4), &matrix.m[0][0], 0);
   func_0012F120(&matrix.m[0][0]);
-  float angle = func_00131610(-offset.y, 80.0f);
+  float angle = atan2_lookup(-offset.y, 80.0f);
   matrix_set_euler_rotation(&matrix.m[0][0], angle, 0, 0);
   vec4_zero(&q.x);
   func_0012E680(&q.x, *(int *)(rig + 0xbb8) + 0xc0);

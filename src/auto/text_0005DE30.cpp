@@ -127,7 +127,7 @@ char camera_apply_orbit_input()
     extern float D_002EEE90;
     float func_0012E870(V3*, V3*);
     float fabs_f(float);
-    float func_00131610(float, float);
+    float atan2_lookup(float, float);
     void node_get_front_matrix(int, float*);
     void func_0012F6D0(V3*, float);
     void func_0012F120(float*);
@@ -173,7 +173,7 @@ char camera_apply_orbit_input()
         node_get_front_matrix(*(int*)(D_002EED64 + 0x2c), &mat0);
         func_0012E6D0(dir, &D_002EEF08, &g_cameraTargetPosition);
         func_0012F6D0(dir, mat0);
-        stick_x = func_00131610(dir->x, -dir->z) * D_001D3FA8;
+        stick_x = atan2_lookup(dir->x, -dir->z) * D_001D3FA8;
         if (stick_x < D_001D3324)
             stick_x = -2.0f;
         else if (stick_x > D_001D29F4)

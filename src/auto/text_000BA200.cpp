@@ -25,7 +25,7 @@ void func_000BA200(int slot)
   extern unsigned int D_00314B20, D_00314B8C, D_00307D08, D_00313B34, D_00314360, D_00314364, D_00313AF8, D_00314368, D_00313AA8, D_00314B94;
   extern float D_00314B78, D_00314B74, D_001D8FB4, D_001D2868, D_00314B70, frame_time, float_1_0, D_001D2D4C;
   int find_object_by_name(...), node_copy_front_matrix(...), vec3_sub_out(...), spline_eval(unsigned int, float, void *, void *), func_00131460(float);
-  float func_00131610(unsigned int, unsigned int), func_0011F7C0(...);
+  float atan2_lookup(unsigned int, unsigned int), func_0011F7C0(...);
   __m128 aligned = _mm_setzero_ps();
   float matrix[16];
   int object, offset;
@@ -45,7 +45,7 @@ void func_000BA200(int slot)
     D_00314368 = *(short *)(*(char **)(table + 16) + D_00313AA8 * 24 + 16);
     return;
   }
-  t=func_00131610(D_00314B8C,D_00314B94);
+  t=atan2_lookup(D_00314B8C,D_00314B94);
   D_00314B78=t;
   D_00314B74=t-*(float*)((char*)&D_0031436C+offset);
   angle=D_00314B74*0.159154937f;

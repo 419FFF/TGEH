@@ -17,7 +17,7 @@ extern int D_003159A0, D_00314FBC, D_00307D08, D_00313B34, D_00313AD0, D_0031603
 extern char D_00315C80;
 float Cos(float);
 float Sin(float);
-float func_00131610(float, float);
+float atan2_lookup(float, float);
 void func_001100D0(int, float *);
 void func_00022780(float *, void *, float *, float);
 void func_0010FF70(int, float *);
@@ -80,8 +80,8 @@ void stargate_animate(void)
   }
   a = D_00314FA8 * 4400.0f;
   b = D_00314FAC * 3300.0f;
-  D_00314F98 = func_00131610(a, 10000.0f);
-  D_00314F94 = -func_00131610(b, 10000.0f);
+  D_00314F98 = atan2_lookup(a, 10000.0f);
+  D_00314F94 = -atan2_lookup(b, 10000.0f);
   D_00314F9C = (D_00314F94 - D_00314F9C) * D_001D28C0 + D_00314F9C;
   D_00314FA0 = (D_00314F98 - D_00314FA0) * D_001D28C0 + D_00314FA0;
   D_00314FA4 = ((long double)D_00314FB4 - D_00314FC0) * D_001D9CE8;

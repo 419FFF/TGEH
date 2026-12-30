@@ -8,7 +8,7 @@
 // velocity to output and returns the flight time.
 float _func_00014A30(float *origin, float *basis, float *direction, float angle, float *output, float gravity)
 {
-  float fabs_f(float); float sqrt_f(float); float func_00131610(float, float); float func_00131300(float);
+  float fabs_f(float); float sqrt_f(float); float atan2_lookup(float, float); float func_00131300(float);
   void func_0012ED20(float *, float *, float); void func_0012E590(float *, float *); void func_0012E6D0(float *, float *, float *);
   float flight_time, dist_xz, prev_time = 0.0f, tangent, dy;
   float target_pos[3], to_target[3];
@@ -28,7 +28,7 @@ float _func_00014A30(float *origin, float *basis, float *direction, float angle,
     }
     dy = to_target[1];
     /* the launch pitch, clamped to 80 degrees, is kept in flight_time until the time is known */
-    flight_time = func_00131610(dy, dist_xz) + angle;
+    flight_time = atan2_lookup(dy, dist_xz) + angle;
     if (flight_time > 1.39626348f) flight_time = 1.39626348f;
     else if (flight_time < -1.39626348f) flight_time = -1.39626348f;
     tangent = func_00131300(flight_time);

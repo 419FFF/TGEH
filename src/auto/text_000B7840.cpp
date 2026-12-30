@@ -35,7 +35,7 @@ unsigned char func_000B7950(char *param)
   extern char *g_totemState;
   int node_copy_front_matrix(...);
   int func_0012E6D0(...);
-  float func_00131610(float, float);
+  float atan2_lookup(float, float);
   float fabs_f(float);
   float func_000B7840(float, float);
   float t;
@@ -49,7 +49,7 @@ unsigned char func_000B7950(char *param)
   node_copy_front_matrix(*(int *)(param + 4), mat1);
   node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), mat2);
   func_0012E6D0(diff, &mat2[12], &mat1[12]);
-  t = func_000B7840(*(float *)(param + 0x134), func_00131610(diff[0], diff[2]));
+  t = func_000B7840(*(float *)(param + 0x134), atan2_lookup(diff[0], diff[2]));
   if (t > 0.0f) {
     if (t < step) *(float *)(param + 0x134) = t + *(float *)(param + 0x134);
     else *(float *)(param + 0x134) += step;

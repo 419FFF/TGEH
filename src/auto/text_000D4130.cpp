@@ -93,7 +93,7 @@ void func_000D4130(int slot_index)
     char func_0011B020(int, void *, void *, void *, int, int);
     void vec3_sub_out(void *, void *, void *);
     float func_0012EBF0(void *, void *);
-    float func_00131610(float, float);
+    float atan2_lookup(float, float);
     void matrix_set_euler_rotation(void *, float, float, float);
     void func_00130590(void *);
     void node_set_matrix(int, void *, int);
@@ -148,7 +148,7 @@ void func_000D4130(int slot_index)
     func_0012F7A0(velocity, &m.world);
     vec3_sub_out(&m.cross, velocity, m.world.f[3]);
     func_0012EBF0(velocity, &m.cross);
-    t = func_00131610(m.cross.x, m.cross.z);
+    t = atan2_lookup(m.cross.x, m.cross.z);
     matrix_set_euler_rotation(&m.matrix, 0, t, 0);
     func_00130590(&m.matrix);
     node_set_matrix(*(int *)slot, &m.matrix, 0);

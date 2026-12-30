@@ -333,7 +333,7 @@ void goat_game_init(void)
 #pragma optimize("", on)
 
 extern void spline_eval(int, int, float *, float *);
-extern float func_00131610(float, float);
+extern float atan2_lookup(float, float);
 extern void func_0012FCF0(float *, float);
 extern void node_set_matrix(int, float *, int);
 #pragma optimize("y", on)
@@ -345,7 +345,7 @@ void func_000BD3B0(int param_1, int param_2, int param_3)
     __declspec(align(16)) float m[16];
 
     spline_eval(param_2 + 4, param_3, pos, dir);
-    f = func_00131610(dir[0], dir[2]);
+    f = atan2_lookup(dir[0], dir[2]);
     func_0012F120((unsigned *)m);
     func_0012FCF0(m, f);
     m[12] = pos[0];

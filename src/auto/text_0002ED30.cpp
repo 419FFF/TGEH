@@ -274,7 +274,7 @@ int func_0002F450(int entity, char *state)
   float sqrt_f(float);
   float Cos(float);
   float Sin(float);
-  float func_00131610(float, float);
+  float atan2_lookup(float, float);
   float func_0012E910(const float *);
   int func_0002F380(int, int, int, float);
   int *object_get_property(int, char *, int);
@@ -324,7 +324,7 @@ int func_0002F450(int entity, char *state)
         }
       }
     }
-    func_00131610(stick[0], stick[1]);
+    atan2_lookup(stick[0], stick[1]);
     angle = func_0012E910(stick);
   }
   mode = func_0002F380(entity, (int)state, *(int *)(state + 0x174), angle);
@@ -374,7 +374,7 @@ int func_0002F450(int entity, char *state)
     cam_dir[1] = 0.0f;
     func_0012EA60(dir);
     func_0012EA60(cam_dir);
-    amount = func_00131610(cam_dir[0], cam_dir[2]);
+    amount = atan2_lookup(cam_dir[0], cam_dir[2]);
     sign = amount < 0.0f ? -1.0f : 1.0f;
     amount = fabs_f(amount);
     // Cap the speed for each move mode.
@@ -408,7 +408,7 @@ int func_0002F450(int entity, char *state)
       amount *= 0.5f;
 
     func_0012F120(yaw_mtx);
-    matrix_set_euler_rotation(yaw_mtx, 0, func_00131610(*(float *)(state + 0x30), *(float *)(state + 0x38)) + sign * amount, 0);
+    matrix_set_euler_rotation(yaw_mtx, 0, atan2_lookup(*(float *)(state + 0x30), *(float *)(state + 0x38)) + sign * amount, 0);
     *(float *)(state + 0xb0) = dir[0] * speed.f;
     *(float *)(state + 0xb8) = dir[2] * speed.f;
     yaw_mtx[12] = *(float *)(state + 0x40);

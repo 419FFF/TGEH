@@ -273,8 +273,8 @@ extern void __cdecl vec3_sub_in_place(void *, void *);
 extern void __cdecl vec3_sub(void *, void *, void *);
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-extern float __cdecl _func_00131610(float, float, int);
-extern float __cdecl _func_00131610(float, float);
+extern float __cdecl atan2_lookup(float, float, int);
+extern float __cdecl atan2_lookup(float, float);
 extern void __cdecl matrix_set_euler_rotation(void *, float, float, float);
 struct ShotVec { float x, y, z; };
 struct ShotVec4 { float x, y, z, w; };
@@ -339,7 +339,7 @@ void __cdecl _func_000BEE40(char slot, float base_yaw)
         vec3_sub(&dir, &player_matrix.pos, &aim.pos);
         float zero = 0.0f;
         if (dir.z != zero)
-          matrix_set_euler_rotation(&aim, zero, _func_00131610(dir.x, dir.z) + ang, zero);
+          matrix_set_euler_rotation(&aim, zero, atan2_lookup(dir.x, dir.z) + ang, zero);
         else
           matrix_set_euler_rotation(&aim, zero, ang, zero);
         node_set_matrix(list->objs[i]->node, &aim, 0);

@@ -460,7 +460,7 @@ void _func_0006E3F0(void)
     extern float D_001D286C, D_001E3CCC;
     int func_0010FC60(...);
     int node_get_front_matrix(...);
-    double func_00131610(...);
+    double atan2_lookup(...);
     int func_0012F120(float *);
     int matrix_set_euler_rotation(float *, float, float, float);
     int node_copy_front_matrix(...);
@@ -495,7 +495,7 @@ void _func_0006E3F0(void)
 
                 if (state[i] == 1) {
                     node_get_front_matrix(D_00313B60, &ref_node);
-                    yaw = func_00131610(*(int *)(ref_node + 0x20), *(int *)(ref_node + 0x28)) + D_001D286C;
+                    yaw = atan2_lookup(*(int *)(ref_node + 0x20), *(int *)(ref_node + 0x28)) + D_001D286C;
                     func_0012F120(rot);
                     matrix_set_euler_rotation(rot, 0, yaw, 0);
                     node_copy_front_matrix(obj, pose);
@@ -514,9 +514,9 @@ void _func_0006E3F0(void)
 
                     func_0006E360(obj);
                     node_get_front_matrix(D_00313B60, &ref_node);
-                    yaw = -func_00131610(*(int *)(ref_node + 0x20), *(int *)(ref_node + 0x28));
+                    yaw = -atan2_lookup(*(int *)(ref_node + 0x20), *(int *)(ref_node + 0x28));
                     node_get_front_matrix(**(int **)(obj + 0x2c), &ref_node);
-                    yaw_delta = -func_00131610(*(int *)(ref_node + 0x20), *(int *)(ref_node + 0x28));
+                    yaw_delta = -atan2_lookup(*(int *)(ref_node + 0x20), *(int *)(ref_node + 0x28));
                     yaw_delta -= yaw;
                     yaw = D_001E3CCC + yaw_delta;
                     func_00110140(obj, &pos);

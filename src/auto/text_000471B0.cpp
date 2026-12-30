@@ -259,7 +259,7 @@ unsigned _func_00047960(int actor_addr, float *range, float lim_param, float eye
   float func_0012E940(Vec3 *);
   void vec3_scale_in_place(Vec3 *, float);
   float func_0012E8C0(float *, Vec3 *);
-  float func_00131610(float, float);
+  float atan2_lookup(float, float);
   char func_00011D20(int);
   float range_xz, range_y, dist, dot, near_range, facing_range, vert_gap;
   Vec4 self_pos4, player_pos4;
@@ -308,7 +308,7 @@ unsigned _func_00047960(int actor_addr, float *range, float lim_param, float eye
   self_pos.y = 0;
   player_pos.y = 0;
   func_0012E6D0(&to_player, &player_pos, &self_pos);
-  if (vert_gap < self->radius || func_00131610(vert_gap, func_0012E940(&to_player)) <= 0.174532935f)
+  if (vert_gap < self->radius || atan2_lookup(vert_gap, func_0012E940(&to_player)) <= 0.174532935f)
     result = 0x20;
   if ((flags & 8) || !func_00011D20(D_00307DF8)) {
     if (result & 0x20) {

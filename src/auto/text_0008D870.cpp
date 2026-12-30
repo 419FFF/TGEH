@@ -30,7 +30,7 @@ void func_0008D870()
     extern int g_triangles_drawn, g_vertices_drawn;
     void render_apply_material(int *);
     void node_build_render_matrix(int, float *);
-    float func_00131610(float, float);
+    float atan2_lookup(float, float);
     float fabs_f(float);
     int func_00131460(float);
     void sincos_f(float, float *, float *);
@@ -60,7 +60,7 @@ void func_0008D870()
     format[2] = D_003028D4;
     render_apply_material(format);
     node_build_render_matrix(D_00313B60, view);
-    float heading = func_00131610(view[5], view[9]);
+    float heading = atan2_lookup(view[5], view[9]);
     sincos_f(heading, &sine, &cosine);
     float halfWidth = fabs_f(sine) + D_001D29F4;
     float halfHeight = fabs_f(sine * 14.0f) + D_001D29F4;
@@ -294,7 +294,7 @@ static __declspec(noinline) void func_0008E140(int *entry, float *camera, char f
 {
   void MatrixStore(void *, int);
   int func_00131460(float);
-  float func_00131610(float, float);
+  float atan2_lookup(float, float);
   void sincos_f(float, float *, float *);
   void func_0008D760(int, void *);
   void func_0008D820(int, float, float);
@@ -326,7 +326,7 @@ static __declspec(noinline) void func_0008E140(int *entry, float *camera, char f
   world.row[3].x = cell_x * 200.0f + *(float *)(*entry + 0x48);
   world.row[3].z = cell_z * 200.0f + *(float *)(*entry + 0x50);
   func_0008D760(entry[5], &world);
-  heading = func_00131610(camera[8], camera[10]);
+  heading = atan2_lookup(camera[8], camera[10]);
   sincos_f(heading, &sine, &cosine);
   for (i = 0; i < 15; i++) {
     pos.x = sine * points[i].z + cosine * points[i].x;

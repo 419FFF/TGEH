@@ -49,7 +49,7 @@ static __inline void AbsInPlace(float &f) { f = (float)fabs(f); }
 static __inline float AbsParam(float f) { f = (float)fabs(f); return f; }
 extern "C" void _ReadWriteBarrier(void);
 #pragma optimize("p", on)
-float func_00131610(float a, float b)
+float atan2_lookup(float a, float b)
 {
   extern float *D_00331B2C;
   int func_00131460(float);

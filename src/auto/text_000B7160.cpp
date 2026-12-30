@@ -23,7 +23,7 @@ void update_totem_camera(void)
   extern CameraMatrix g_totemCameraMatrix;
   int node_copy_front_matrix(...);
   int find_object_by_name(...);
-  float func_00131610(float, float);
+  float atan2_lookup(float, float);
   float Sin(float);
   float Cos(float);
   int matrix_build_look_at_axes(...);
@@ -48,7 +48,7 @@ void update_totem_camera(void)
   at.w = 1.0f;
   dx = target.m[12] - player.m[12];
   dz = target.m[14] - player.m[14];
-  g_totemCameraYaw = func_00131610(dx, dz);
+  g_totemCameraYaw = atan2_lookup(dx, dz);
   c = Sin(g_totemCameraYaw);
   s = Cos(g_totemCameraYaw);
   eye.x += g_totemCameraDistance * c;

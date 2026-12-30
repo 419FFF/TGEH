@@ -14,11 +14,11 @@ extern "C" void *memcpy(void *, const void *, unsigned int);
 void func_000617A0(void) {
  extern int D_00313B60,D_002EF410,D_002EF414,D_002EF418;
  extern float D_002EF40C,D_002EF408;
- int node_copy_front_matrix(...); float func_00131610(float,float); float func_00131240(float);
+ int node_copy_front_matrix(...); float atan2_lookup(float,float); float func_00131240(float);
  __declspec(align(16)) float v[13];
  node_copy_front_matrix(D_00313B60,v);
  D_002EF410=*(int *)&v[12]; D_002EF414=*(int *)&v[13]; D_002EF418=*(int *)&v[14];
- D_002EF40C=func_00131610(v[8],v[10]);
+ D_002EF40C=atan2_lookup(v[8],v[10]);
  D_002EF408=-func_00131240(v[9]);
 }
 

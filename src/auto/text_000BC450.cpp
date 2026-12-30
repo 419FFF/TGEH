@@ -145,7 +145,7 @@ void func_000BC4A0(void)
   int func_001031A0(...);
   int func_0012E750(...);
   int node_copy_front_matrix(...);
-  float func_00131610(float, float);
+  float atan2_lookup(float, float);
   int func_000BB8E0(...);
   int func_000A1D10(...);
   int func_000BA0F0(...);
@@ -203,7 +203,7 @@ void func_000BC4A0(void)
     func_0012E750(&((Player *)&D_00314360)[i].f50);
     node_copy_front_matrix(*(int *)(((Player *)&D_00314360)[i].obj + 0x2c), m);
     Set::Vec(&((Player *)&D_00314360)[i].pos, m[3][0], m[3][1], m[3][2], m[3][3]);
-    ((Player *)&D_00314360)[i].angle = ((Player *)&D_00314360)[i].yaw = func_00131610(m[2][0], m[2][2]);
+    ((Player *)&D_00314360)[i].angle = ((Player *)&D_00314360)[i].yaw = atan2_lookup(m[2][0], m[2][2]);
     ((Player *)&D_00314360)[i].f38 = 0.0f;
     ((Player *)&D_00314360)[i].f3c = 1.0f;
     ((Player *)&D_00314360)[i].f40 = 0.0f;

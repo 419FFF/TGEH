@@ -250,7 +250,7 @@ void witch_update(void)
   void node_copy_front_matrix(int, void *);
   void mesh_get_bone_matrix(int, int, void *);
   void func_0012F7A0(void *, void *);
-  float func_00131610(float, float);
+  float atan2_lookup(float, float);
   float sqrt_f(float);
   void func_00056C00(char *, void *);
   int *func_0009C7A0(char *, void *, int);
@@ -277,8 +277,8 @@ void witch_update(void)
   pos = bone.row[3];
   node_copy_front_matrix(*(int *)(witch + 0x2c), &world);
   func_0012F7A0(&pos, &world);
-  D_0032456C = func_00131610(D_00324540, D_00324548);
-  D_00324570 = func_00131610(D_00323F10 - pos.x, D_00323F18 - pos.z);
+  D_0032456C = atan2_lookup(D_00324540, D_00324548);
+  D_00324570 = atan2_lookup(D_00323F10 - pos.x, D_00323F18 - pos.z);
   dz = D_00323F18 - D_00324558;
   dx = D_00323F10 - D_00324550;
   D_00324574 = sqrt_f(dx * dx + dz * dz);

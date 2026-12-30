@@ -11,7 +11,7 @@ static __declspec(noinline) void func_00034B80(char *state, char *query, int obj
     void vec3_cross(float *, const float *, const float *);
     float func_0012E8C0(const float *, const float *);
     float vec3_length(const float *);
-    float func_00131610(float, float);
+    float atan2_lookup(float, float);
     float fabs_f(float);
     float func_00131240(float);
     void func_0012F0F0(float *);
@@ -46,7 +46,7 @@ static __declspec(noinline) void func_00034B80(char *state, char *query, int obj
     b[1] = 1.0f;
     b[2] = 0.0f;
     vec3_cross(cr, v, b);
-    float angle = func_00131610(vec3_length(cr), func_0012E8C0(v, b));
+    float angle = atan2_lookup(vec3_length(cr), func_0012E8C0(v, b));
     if (fabs_f(angle) > D_001D421C && fabs_f(angle) < D_001D4218) {
         double turn = v[2];
         turn *= a[0];

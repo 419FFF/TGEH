@@ -245,14 +245,14 @@ void func_000A89C0(void)
 {
   extern int D_00313B60, D_00312DB4[];
   extern float D_001D286C;
-  int node_get_front_matrix(...); float func_00131610(...); void func_0012F120(...); void matrix_set_euler_rotation(...);
+  int node_get_front_matrix(...); float atan2_lookup(...); void func_0012F120(...); void matrix_set_euler_rotation(...);
   void vec3_sub_in_place(...); void MatrixMultiplyInPlace(...); void vec3_add_to(...); void node_set_matrix(...);
   struct { char a[0x30]; char b[16]; } s;
   __declspec(align(16)) char c[0x40];
   int p;
   float f;
   node_get_front_matrix(D_00313B60, &p);
-  f = func_00131610(*(int*)(p + 0x20), *(int*)(p + 0x28)) + D_001D286C;
+  f = atan2_lookup(*(int*)(p + 0x20), *(int*)(p + 0x28)) + D_001D286C;
   func_0012F120(c);
   matrix_set_euler_rotation(c, 0, *(int*)&f, 0);
   for (unsigned int i = 0; i < 0x18; i += 4) {

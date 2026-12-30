@@ -248,7 +248,7 @@ void _func_00062110(void)
   extern float D_002EF4BC, g_game_time, float_8_0, D_002EF4C4, D_002EF4CC;
   extern unsigned char D_002EF4C0;
   int node_set_enabled(...), _func_0012F120(...), node_set_matrix(...), node_copy_front_matrix(...), node_commit_matrix(...);
-  float _func_00131610(float, float);
+  float atan2_lookup(float, float);
   char _func_000B5650(...);
   __declspec(align(16)) float m[16];
   node_set_enabled(*(int *)(D_002EED64 + 0x2c), 1);
@@ -256,7 +256,7 @@ void _func_00062110(void)
   node_set_matrix(D_002EF494, m, 0);
   node_copy_front_matrix(D_00313B60, m);
   node_commit_matrix(D_00313B60);
-  D_002EF4BC = _func_00131610(m[8], m[10]);
+  D_002EF4BC = atan2_lookup(m[8], m[10]);
   D_002EF474 = 0;
   node_set_enabled(*(int *)(D_002EED64 + 0x2c), 0);
   D_002EF478 = _func_000B5650(0) == 0;

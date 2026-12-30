@@ -25,7 +25,7 @@ void func_000DA370(void)
   extern int D_00307D08, D_00313B34, D_00313AD0;
   extern char *D_0031E514;
   extern float g_game_time, float_0_0, D_001D6744, D_001D2BB4, D_001D28C0;
-  float func_00131610(float, float);
+  float atan2_lookup(float, float);
   float func_000DA320(float, float);
   S_000DA370 *p = (S_000DA370 *)(D_0031E514 + 0x910);
   float *tbl = *(float **)(D_00307D08 + 0x10);
@@ -36,8 +36,8 @@ void func_000DA370(void)
   values.s = 0.0f;
   float *q;
   int i;
-  values.a = func_00131610(p->x10, p->x14);
-  float c = func_000DA320(values.a, func_00131610(values.u1, values.u2));
+  values.a = atan2_lookup(p->x10, p->x14);
+  float c = func_000DA320(values.a, atan2_lookup(values.u1, values.u2));
   float dt = g_game_time - p->t18;
   if (dt > float_0_0) {
     values.r = c / dt;

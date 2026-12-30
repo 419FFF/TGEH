@@ -375,7 +375,7 @@ void func_000C85E0(void)
   int object_deactivate(...);
   float func_000C8100(float);
   int spline_eval(int, float, void *, int);
-  float func_00131610(float, float);
+  float atan2_lookup(float, float);
   float Sin(float);
   float func_00131760(void);
   int func_00131310(void);
@@ -420,7 +420,7 @@ void func_000C85E0(void)
       __declspec(align(16)) Mtx_C85E0 m5, m1, m7, m3, m2, m4, m6;
       float radius = func_000C8100(D_003163F0[i].f8);
       spline_eval(D_00316210 + 4, radius, origin, (int)dir);
-      float angle = func_00131610(dir[0], dir[2]);
+      float angle = atan2_lookup(dir[0], dir[2]);
       func_0012F120(&m1);
       func_0012FCF0(&m1, angle + 1.57079633f);
       pos[0] = D_003163F0[i].f10;

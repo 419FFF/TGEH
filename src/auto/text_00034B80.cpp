@@ -25,7 +25,7 @@ static __declspec(noinline) void func_00034B80(char *ground, char *state, int ob
     void vec3_cross(float *, const float *, const float *);
     float func_0012E8C0(const float *, const float *);
     float vec3_length(const float *);
-    float func_00131610(float, float);
+    float atan2_lookup(float, float);
     float fabs_f(float);
     float func_00131240(float);
     void func_0012F0F0(float *);
@@ -60,7 +60,7 @@ static __declspec(noinline) void func_00034B80(char *ground, char *state, int ob
     world_up[1] = 1.0f;
     world_up[2] = 0.0f;
     vec3_cross(cross, normal, world_up);
-    float tilt_angle = func_00131610(vec3_length(cross), func_0012E8C0(normal, world_up));
+    float tilt_angle = atan2_lookup(vec3_length(cross), func_0012E8C0(normal, world_up));
     if (fabs_f(tilt_angle) > D_001D421C && fabs_f(tilt_angle) < D_001D4218) {
         double turn = normal[2];
         turn *= up[0];

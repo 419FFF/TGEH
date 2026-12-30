@@ -203,7 +203,7 @@ undefined4 func_000E8390(void)
 void func_000E83C0(void) {
  void node_copy_front_matrix(int,void *); int func_00115100(int,void *);void mesh_get_bone_matrix(int,int,void *);
  void matrix_multiply(void *,void *,void *);int find_object_by_name(void *);
- float func_00131610(float,float);float sqrt_f(float);float Sin(float);float Cos(float);
+ float atan2_lookup(float,float);float sqrt_f(float);float Sin(float);float Cos(float);
  void matrix_build_look_at_axes(void *,void *,void *,int);
  float dx,dz,angle,dist,sine;
  float eye[4],at[4];
@@ -220,12 +220,12 @@ void func_000E83C0(void) {
  dz=(float)((float *)player_joint.a)[14]-((float *)target.a)[14];
  ((int *)eye)[0]=player_joint.a[12];((int *)eye)[1]=player_joint.a[13];((int *)eye)[2]=player_joint.a[14];eye[3]=1.0f;
  ((int *)at)[0]=target.a[12];((int *)at)[1]=target.a[13];((int *)at)[2]=target.a[14];at[3]=1.0f;
- angle=func_00131610(dx,dz);
+ angle=atan2_lookup(dx,dz);
  dist=sqrt_f((float)dx*dx+(float)dz*dz);
  if((float)dist>D_001D2888) dist=10000.0f;
  dx=(float)((float *)aim.a)[12]-at[0];
  dz=(float)((float *)aim.a)[14]-at[2];
- angle=((float)func_00131610(dx,dz)-angle)*D_001D28C0+angle;
+ angle=((float)atan2_lookup(dx,dz)-angle)*D_001D28C0+angle;
  sine=Sin(angle);
  float cosine=Cos(angle);
  float radius=*(volatile float *)&dist+D_001DC538;

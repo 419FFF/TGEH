@@ -1216,7 +1216,7 @@ void matrix_build_look_at_axes(float *m, float *a, float *b, int p)
   func_0012FD80(m, p);
 }
 
-void func_00130700(float *out, float *m) { extern float sqrt_f(float); extern float _func_00131610(float, float); extern float D_001DF750; float len = sqrt_f(m[4] * m[4] + m[0] * m[0]); if (len > D_001DF750) { out[0] = _func_00131610(-m[9], m[10]); out[1] = _func_00131610(m[8], len); out[2] = _func_00131610(-m[4], m[0]); } else { out[0] = _func_00131610(m[6], m[5]); out[1] = _func_00131610(m[8], len); out[2] = 0.0f; } }
+void func_00130700(float *out, float *m) { extern float sqrt_f(float); extern float atan2_lookup(float, float); extern float D_001DF750; float len = sqrt_f(m[4] * m[4] + m[0] * m[0]); if (len > D_001DF750) { out[0] = atan2_lookup(-m[9], m[10]); out[1] = atan2_lookup(m[8], len); out[2] = atan2_lookup(-m[4], m[0]); } else { out[0] = atan2_lookup(m[6], m[5]); out[1] = atan2_lookup(m[8], len); out[2] = 0.0f; } }
 
 void func_001307B0(float *out, float *a, float *b, float t)
 {

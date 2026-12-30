@@ -914,7 +914,7 @@ void func_000DE4F0(int *self)
   extern int D_0031F220;
   extern int D_0031F530;
 
-  float func_00131610(float, float);
+  float atan2_lookup(float, float);
   float fabs_f(float);
   int sound_find_by_path(char *);
   void sound_play(int, int);
@@ -953,7 +953,7 @@ void func_000DE4F0(int *self)
     prev_swing = *(float *)&self[0xbd];
     D_0031FC68 = ((D_0031EA74 - D_0031FC64) * D_001D4C68 + D_0031FC68) * D_001D29D8;
     D_0031FC64 = D_0031FC68 * 0.04f + D_0031FC64;
-    swing = func_00131610(D_0031FC64 - D_0031EA74, 1200.0f) * D_001D38B8;
+    swing = atan2_lookup(D_0031FC64 - D_0031EA74, 1200.0f) * D_001D38B8;
     *(float *)&self[0xbd] = swing;
     if (swing > 15.0f)
       *(float *)&self[0xbd] = 15.0f;

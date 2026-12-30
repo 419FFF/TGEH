@@ -40,7 +40,7 @@ int func_00033EB0(char *entity, char *state)
     extern char D_001D3CD4, D_001D4150, D_001D4144, D_001D4138;
     extern unsigned char D_00307CF8;
     float fabs_f(float);
-    float func_00131610(float, float);
+    float atan2_lookup(float, float);
     float func_0012E910(const float *);
     signed char func_0009F820(void);
     int func_0002F380(char *, char *, int, float);
@@ -73,7 +73,7 @@ int func_00033EB0(char *entity, char *state)
     } else {
         stick[0] = (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6];
         stick[1] = (*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6];
-        func_00131610(stick[0], stick[1]);
+        atan2_lookup(stick[0], stick[1]);
         stickAngle = func_0012E910(stick);
     }
     if (*(int *)(state + 0x324) == 0 && !(func_0009F820() & 0x80))
@@ -129,7 +129,7 @@ int func_00033EB0(char *entity, char *state)
     projected[1] = 0.0f;
     func_0012EA60(moveDir);
     func_0012EA60(projected);
-    stickMagnitude = func_00131610(projected[0], projected[2]);
+    stickMagnitude = atan2_lookup(projected[0], projected[2]);
     sign = stickMagnitude < 0.0f ? -1.0f : 1.0f;
     stickMagnitude = fabs_f(stickMagnitude);
     switch (moveMode) {
@@ -160,7 +160,7 @@ int func_00033EB0(char *entity, char *state)
     }
 
     func_0012F120(newMatrix);
-    matrix_set_euler_rotation(newMatrix, 0.0f, func_00131610(objMatrix[8], objMatrix[10]) + sign * stickMagnitude * 0.75f, 0.0f);
+    matrix_set_euler_rotation(newMatrix, 0.0f, atan2_lookup(objMatrix[8], objMatrix[10]) + sign * stickMagnitude * 0.75f, 0.0f);
     *(float *)(state + 0xb0) = moveDir[0] * speed;
     *(float *)(state + 0xb8) = moveDir[2] * speed;
     newMatrix[12] = objMatrix[12];
