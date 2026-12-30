@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include <string.h>
+#include "particle_emitter_mesh.h"
 
 void func_00089A60(void)
 {
@@ -139,59 +140,60 @@ void func_00089D40(void) {
     func_0011D0E0((int)&D_001D6DF4);
 }
 
-void pickup_bubbles_init(int *param_1, int param_2)
+// Initialize PickupBubbles with ten randomized upward velocities and four square sizes.
+void pickup_bubbles_init(ParticleEmitterMesh **outMesh, int settings)
 {
-  int mesh_alloc(...);
+  ParticleEmitterMesh *mesh_alloc(...);
   float func_00131760(void);
   extern float float_half;
   int particle_clear_channels(...);
   int func_0011CE20(...);
   int func_0011CE10(...);
-  int func_0011CE30(...);
+  void func_0011CE30(int, float, float);
   int func_0011CE50(...);
   int func_0011CF30(...);
-  int func_0011CFC0(...);
-  int particle_set_channel_range(...);
-  int iVar1;
-  unsigned int uVar2;
+  void func_0011CFC0(int, float);
+  void particle_set_channel_range(int, int, int, float, float);
+  ParticleEmitterMesh *mesh;
+  unsigned int offset;
 
-  iVar1 = mesh_alloc(1, 10, 1, 4, 1);
-  *param_1 = iVar1;
-  **(int **)(iVar1 + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 4) + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 4) + 8) = 0;
-  uVar2 = 0;
+  mesh = mesh_alloc(1, BUBBLE_VELOCITY_COUNT, 1, 4, 1);
+  *outMesh = mesh;
+  mesh->positions[0] = 0;
+  (*outMesh)->positions[1] = 0;
+  (*outMesh)->positions[2] = 0;
+  offset = 0;
   do {
-    *(float *)(uVar2 + *(int *)(*param_1 + 0xc)) = (func_00131760() - float_half) * float_half;
-    *(int *)(*(int *)(*param_1 + 0xc) + 4 + uVar2) = 0x3f800000;
-    double f = func_00131760() - float_half;
-    uVar2 = uVar2 + 0xc;
-    *(float *)(*(int *)(*param_1 + 0xc) + -4 + uVar2) = (float)(f * float_half);
-  } while (uVar2 < 0x78);
-  **(int **)(*param_1 + 0x14) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x14) + 4) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3f800000;
-  **(int **)(*param_1 + 0x1c) = 0x40800000;
-  *(int *)(*(int *)(*param_1 + 0x1c) + 4) = 0x40800000;
-  *(int *)(*(int *)(*param_1 + 0x1c) + 8) = 0x41000000;
-  *(int *)(*(int *)(*param_1 + 0x1c) + 0xc) = 0x41000000;
-  *(int *)(*(int *)(*param_1 + 0x1c) + 0x10) = 0x41400000;
-  *(int *)(*(int *)(*param_1 + 0x1c) + 0x14) = 0x41400000;
-  *(int *)(*(int *)(*param_1 + 0x1c) + 0x18) = 0x41800000;
-  *(int *)(*(int *)(*param_1 + 0x1c) + 0x1c) = 0x41800000;
-  **(int **)(*param_1 + 0x24) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
-  particle_clear_channels(param_2);
-  func_0011CE20(param_2, 0);
-  func_0011CE10(param_2, 0);
-  func_0011CE30(param_2, 0x42200000, 0x42700000);
-  func_0011CE50(param_2, 0, 0, 0, 0);
-  func_0011CF30(param_2, 0, 0);
-  func_0011CFC0(param_2, 0x41700000);
-  particle_set_channel_range(param_2, 0, 0, 0x42480000, 0x3f800000);
+    *(float *)(offset + (char *)(*outMesh)->velocities) = (func_00131760() - float_half) * float_half;
+    *(float *)((char *)(*outMesh)->velocities + 4 + offset) = 1.0f;
+    double randomZ = func_00131760() - float_half;
+    offset = offset + 0xc;
+    *(float *)((char *)(*outMesh)->velocities - 4 + offset) = (float)(randomZ * float_half);
+  } while (offset < BUBBLE_VELOCITY_COUNT * 3 * sizeof(float));
+  (*outMesh)->colors[0] = 1.0f;
+  (*outMesh)->colors[1] = 1.0f;
+  (*outMesh)->colors[2] = 1.0f;
+  (*outMesh)->colors[3] = 1.0f;
+  (*outMesh)->sizes[0] = 4.0f;
+  (*outMesh)->sizes[1] = 4.0f;
+  (*outMesh)->sizes[2] = 8.0f;
+  (*outMesh)->sizes[3] = 8.0f;
+  (*outMesh)->sizes[4] = 12.0f;
+  (*outMesh)->sizes[5] = 12.0f;
+  (*outMesh)->sizes[6] = 16.0f;
+  (*outMesh)->sizes[7] = 16.0f;
+  (*outMesh)->uvs[0] = 0;
+  (*outMesh)->uvs[1] = 0;
+  (*outMesh)->uvs[2] = 1.0f;
+  (*outMesh)->uvs[3] = 1.0f;
+  particle_clear_channels(settings);
+  func_0011CE20(settings, 0);
+  func_0011CE10(settings, 0);
+  func_0011CE30(settings, 40.0f, 60.0f);
+  func_0011CE50(settings, 0, 0, 0, 0);
+  func_0011CF30(settings, 0, 0);
+  func_0011CFC0(settings, 15.0f);
+  particle_set_channel_range(settings, 0, 0, 50.0f, 1.0f);
 }
 
 void _func_00089EE0(int param_1, int param_2, int param_3)
