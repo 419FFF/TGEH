@@ -562202,6 +562202,7 @@
   "D_002FADF8": "g_explosionMeshes",
   "D_002FADFC": "g_explosionSystems",
   "D_002FAE00": "g_explosionLastUsed",
+  "D_002FAE04": "g_explosionActive",
   "D_002FB318": "g_screen_tints",
   "D_002FB3D8": "g_screen_tint_count",
   "D_00302E20": "marks",
