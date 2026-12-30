@@ -83,7 +83,7 @@ bool func_0011A930(char *obj, float *pos, unsigned int n, unsigned int *counts, 
     void vec3_local_to_world(float *, char *, float *);
     void func_0012F7A0(float *, float *);
     void func_0012F890(float *, int *);
-    float func_0012E8E0(float *, float *);
+    float vec4_dot(float *, float *);
     extern int D_003292F0;
     unsigned int i, j, k;
     float v[4];
@@ -101,7 +101,7 @@ bool func_0011A930(char *obj, float *pos, unsigned int n, unsigned int *counts, 
     k = 0;
     while (i < n) {
         for (j = 0; j < *counts; j++, k++) {
-            if (func_0012E8E0(v, pts + k * 4) > *(float *)(obj + 0xd8))
+            if (vec4_dot(v, pts + k * 4) > *(float *)(obj + 0xd8))
                 break;
         }
         if (j >= *counts)
