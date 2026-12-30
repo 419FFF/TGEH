@@ -201,9 +201,9 @@ int func_0010A86C(void)
 }
 int __stdcall func_0010A9D1(const char *a, const char *b)
 {
-  int __stdcall func_0010C2B9(int, const char *, int, const char *, int);
+  int __stdcall xbox_compare_ansi_strings(int, const char *, int, const char *, int);
   int func_0013F2E9(const char *, const char *);
-  int r = func_0010C2B9(1, a, -1, b, -1);
+  int r = xbox_compare_ansi_strings(1, a, -1, b, -1);
   if (r == 0) {
     if (a != 0) {
       if (b != 0) return func_0013F2E9(a, b);

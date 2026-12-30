@@ -453,7 +453,7 @@ fail:
     return 0;
 }
 #pragma optimize("", on)
-int __stdcall func_0010C2B9(unsigned int flags, unsigned char *s1, int n1, unsigned char *s2, int n2)
+int __stdcall xbox_compare_ansi_strings(unsigned int flags, unsigned char *s1, int n1, unsigned char *s2, int n2)
 {
     extern unsigned int _D_001E6330[];
     extern int _D_001E6730[];
