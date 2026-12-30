@@ -92,7 +92,7 @@ void func_000AC230(void)
     extern char D_001D85B0[], D_001D85A8[], D_001D8018[], D_001D7AB8[], D_001D8594[], D_001D7AAC[], D_001D8588[], D_001D857C[];
     extern char D_001D8570[], D_001D8564[], D_001D8558[], D_001D854C[], D_001D8540[], D_001D8534[], D_001D8524[], D_001D8514[];
     extern char D_001D8504[], D_001D84F4[], D_001D84EC[], D_001D84D8[], D_001D84D4[], D_001D84CC[], D_001D84C4[], D_001D84B8[];
-    extern char D_001D84B0[], D_001D84A8[], D_001D84A0[], D_001D8498[], D_001D8490[], D_001D8484[], D_001D8478[], D_001D8470[];
+    extern char D_001D84B0[], D_001D84A8[], D_001D84A0[], D_001D8498[], D_001D8490[], s_cto_guard_a[], D_001D8478[], D_001D8470[];
     extern char D_001D8468[], D_001D8460[], D_001D8458[], D_001D8450[], D_001D8448[], D_001D8440[], D_001D8438[], D_001D8430[];
     extern char D_001D8428[], D_001D8420[], D_001D8418[], D_001D8410[], D_001D8404[], D_001D83FC[], D_001D83F4[], D_001D83E8[];
     extern char D_001D83DC[], D_001D83D0[], D_001D83C4[], D_001D83B8[], D_001D83A8[], D_001D8398[], D_001D838C[], D_001D837C[];
@@ -174,10 +174,10 @@ void func_000AC230(void)
     remove_area_link_by_name(D_001D84D4, D_001D84A8);
     remove_area_link_by_name(D_001D84D4, D_001D84A0);
     remove_area_link_by_name(D_001D84D4, D_001D84CC);
-    remove_area_link_by_name(D_001D84D4, D_001D8484);
+    remove_area_link_by_name(D_001D84D4, s_cto_guard_a);
     remove_area_link_by_name(D_001D84D4, D_001D84B8);
     remove_area_link_by_name(D_001D84D4, D_001D8478);
-    remove_area_link_by_name(D_001D8484, D_001D84D4);
+    remove_area_link_by_name(s_cto_guard_a, D_001D84D4);
     remove_area_link_by_name(D_001D84B8, D_001D84D4);
     remove_area_link_by_name(D_001D8478, D_001D84D4);
     remove_area_link_by_name(D_001D8468, D_001D8470);

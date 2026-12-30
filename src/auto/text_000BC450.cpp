@@ -9,7 +9,7 @@ extern int s_grind_wall_sfx;
 extern int D_003251A8;
 extern int D_00314BD4;
 extern int s_hippodrome;
-extern int D_001D8484;
+extern int s_cto_guard_a;
 extern int D_001D84D4;
 extern int D_00313B60;
 extern int D_00314300;
@@ -171,7 +171,7 @@ void func_000BC4A0(void)
   func_0011BE30();
   func_0011BE30();
   func_000688D0();
-  handle = find_area_by_name(&D_001D8484);
+  handle = find_area_by_name(&s_cto_guard_a);
   func_000F8870(handle);
   handle = find_object_by_name(&s_hippodrome);
   object_deactivate(handle);
@@ -254,7 +254,7 @@ void hippodrome_return_to_col_area(void)
   func_000687F0();
   func_00068800(1);
   func_00136450();
-  func_000F86E0(find_area_by_name((int)&D_001D8484));
+  func_000F86E0(find_area_by_name((int)&s_cto_guard_a));
   ent = find_area_by_name((int)&D_001D84D4);
   node_unlink(D_00313B60, **(int ***)(D_00313B60 + 0x2c));
   node_link(*(int **)(ent + 0xe0), D_00313B60, 0);
