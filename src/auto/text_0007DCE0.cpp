@@ -124,7 +124,7 @@ void explosion_pool_init(void)
 {
   extern int D_001D66C4, D_001D66C8, D_001D66CC, D_001D66D0;
   extern short D_001D66D4;
-  extern char D_001D66B8, D_001D66B0, g_explosionMeshes[], g_explosionSystems[], g_explosionLastUsed[], g_explosionActive[];
+  extern char str_explosion_mesh, D_001D66B0, g_explosionMeshes[], g_explosionSystems[], g_explosionLastUsed[], g_explosionActive[];
   extern int g_explosionSequence;
   extern int D_0030809C;
   int particle_mesh_create(...);
@@ -163,7 +163,7 @@ void explosion_pool_init(void)
     a[3] = D_001D66D0;
     *(short *)&a[4] = D_001D66D4;
     a[59] = 0x58;
-    r = particle_mesh_create(&D_001D66B8, a);
+    r = particle_mesh_create(&str_explosion_mesh, a);
     *(int *)(g_explosionMeshes + k) = r;
     r = particle_system_create(&D_001D66B0, 0x1e, r, *(int *)(r + 0x14c));
     *(int *)(g_explosionSystems + k) = r;
