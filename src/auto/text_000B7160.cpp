@@ -18,7 +18,7 @@ void update_totem_camera(void)
   extern int g_player;
   extern char sBaseOfTotemPole;
   extern float g_totemCameraHeight;
-  extern float D_001E4754;
+  extern float g_totemCameraDistance;
   extern float D_00314120;
   extern CameraMatrix D_002EEDC0;
   int node_copy_front_matrix(...);
@@ -51,8 +51,8 @@ void update_totem_camera(void)
   D_00314120 = func_00131610(dx, dz);
   c = Sin(D_00314120);
   s = Cos(D_00314120);
-  eye.x += D_001E4754 * c;
-  eye.z += D_001E4754 * s;
+  eye.x += g_totemCameraDistance * c;
+  eye.z += g_totemCameraDistance * s;
   func_00130620(&view, &eye, &at, 0);
   view.m[12] = eye.x;
   view.m[13] = eye.y;
