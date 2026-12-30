@@ -132,7 +132,7 @@ void func_000AAFC0(void)
     int find_object_by_name(...);
     int object_activate(...);
     int* func_000F9280(...);
-    int func_000F93A0(...);
+    int remove_area_link_by_name(...);
     D_00313440 = func_00100540(&D_001D80B8);
     *(int*)(func_000F91D0(&D_001D80A8) + 0x290) = 1;
     *(int*)(func_000F91D0(&D_001D8098) + 0x290) = 1;
@@ -150,9 +150,9 @@ void func_000AAFC0(void)
     D_0031344C = func_000F91D0(&D_001D7FFC);
     D_00313448 = func_000F91D0(&D_001D7FF4);
     D_00313444 = *func_000F9280(&D_001D7FE0);
-    func_000F93A0(&D_001D7FD0, &D_001D7FD8);
-    func_000F93A0(&D_001D7FD0, &D_001D7FC4);
-    func_000F93A0(&D_001D7FD0, &D_001D7FB8);
+    remove_area_link_by_name(&D_001D7FD0, &D_001D7FD8);
+    remove_area_link_by_name(&D_001D7FD0, &D_001D7FC4);
+    remove_area_link_by_name(&D_001D7FD0, &D_001D7FB8);
     D_00313454 = find_object_by_name(&D_001D7FB0);
 }
 

@@ -217,7 +217,7 @@ int func_000A7D70(void) {
 
 void func_000A7D80(void)
 {
-  int func_000F93A0(...);
+  int remove_area_link_by_name(...);
   extern undefined D_001D7940;
   extern undefined D_001D7948;
   extern undefined D_001D7934;
@@ -242,9 +242,9 @@ void func_000A7D80(void)
   undefined4 uVar1;
   int iVar2;
   
-  func_000F93A0(((undefined *)&D_001D7940),((undefined *)&D_001D7948));
-  func_000F93A0(((undefined *)&D_001D7940),((undefined *)&D_001D7934));
-  func_000F93A0(((undefined *)&D_001D7940),((undefined *)&D_001D7928));
+  remove_area_link_by_name(((undefined *)&D_001D7940),((undefined *)&D_001D7948));
+  remove_area_link_by_name(((undefined *)&D_001D7940),((undefined *)&D_001D7934));
+  remove_area_link_by_name(((undefined *)&D_001D7940),((undefined *)&D_001D7928));
   uVar1 = find_object_by_name(((undefined *)&D_001D7918));
   object_activate(uVar1);
   uVar1 = find_object_by_name(((undefined *)&D_001D7908));
@@ -261,7 +261,7 @@ void func_000A7D80(void)
 
 void func_000A7E60(void)
 {
-  int func_000F93A0(...);
+  int remove_area_link_by_name(...);
   int func_000F91D0(...);
   int func_000F7EF0(...);
   extern undefined D_001D7928;
@@ -276,13 +276,13 @@ void func_000A7E60(void)
   extern undefined D_001D7960;
   extern undefined D_001D7958;
 
-  func_000F93A0(((undefined *)&D_001D79A8), ((undefined *)&D_001D7928));
-  func_000F93A0(((undefined *)&D_001D79A8), ((undefined *)&D_001D799C));
+  remove_area_link_by_name(((undefined *)&D_001D79A8), ((undefined *)&D_001D7928));
+  remove_area_link_by_name(((undefined *)&D_001D79A8), ((undefined *)&D_001D799C));
   func_000F7EF0(func_000F91D0(((undefined *)&D_001D79A8)), func_000F91D0(((undefined *)&D_001D72DC)));
   func_000F7EF0(func_000F91D0(((undefined *)&D_001D79A8)), func_000F91D0(((undefined *)&D_001D7990)));
   func_000F7EF0(func_000F91D0(((undefined *)&D_001D79A8)), func_000F91D0(((undefined *)&D_001D7988)));
-  func_000F93A0(((undefined *)&D_001D7974), ((undefined *)&D_001D7980));
-  func_000F93A0(((undefined *)&D_001D7974), ((undefined *)&D_001D799C));
+  remove_area_link_by_name(((undefined *)&D_001D7974), ((undefined *)&D_001D7980));
+  remove_area_link_by_name(((undefined *)&D_001D7974), ((undefined *)&D_001D799C));
   func_000F7EF0(func_000F91D0(((undefined *)&D_001D7974)), func_000F91D0(((undefined *)&D_001D7968)));
   func_000F7EF0(func_000F91D0(((undefined *)&D_001D7974)), func_000F91D0(((undefined *)&D_001D7960)));
   func_000F7EF0(func_000F91D0(((undefined *)&D_001D7974)), func_000F91D0(((undefined *)&D_001D7958)));
@@ -294,23 +294,23 @@ void func_000A7E60(void)
 // each slot's record with func_000F91D0.
 void func_000A7FB0(void)
 {
-  int func_000F93A0(...);
+  int remove_area_link_by_name(...);
   int func_000F91D0(...);
   int func_000F7EF0(...);
   extern char D_001D7928, D_001D79F8, D_001D79EC, D_001D7990, D_001D7988, D_001D79E0, D_001D79D4, D_001D79C8, D_001D7960, D_001D7958, D_001D79BC, D_001D79B4, D_001D7940, D_001D72DC;
 
-  func_000F93A0(&D_001D79F8, &D_001D7928);
+  remove_area_link_by_name(&D_001D79F8, &D_001D7928);
   func_000F7EF0(func_000F91D0(&D_001D79F8), func_000F91D0(&D_001D79EC));
   func_000F7EF0(func_000F91D0(&D_001D79F8), func_000F91D0(&D_001D7990));
   func_000F7EF0(func_000F91D0(&D_001D79F8), func_000F91D0(&D_001D7988));
-  func_000F93A0(&D_001D79D4, &D_001D79E0);
+  remove_area_link_by_name(&D_001D79D4, &D_001D79E0);
   func_000F7EF0(func_000F91D0(&D_001D79D4), func_000F91D0(&D_001D79C8));
   func_000F7EF0(func_000F91D0(&D_001D79D4), func_000F91D0(&D_001D7960));
   func_000F7EF0(func_000F91D0(&D_001D79D4), func_000F91D0(&D_001D7958));
   func_000F7EF0(func_000F91D0(&D_001D79D4), func_000F91D0(&D_001D7990));
   func_000F7EF0(func_000F91D0(&D_001D79D4), func_000F91D0(&D_001D7988));
-  func_000F93A0(&D_001D79BC, &D_001D79E0);
-  func_000F93A0(&D_001D79BC, &D_001D79B4);
+  remove_area_link_by_name(&D_001D79BC, &D_001D79E0);
+  remove_area_link_by_name(&D_001D79BC, &D_001D79B4);
   func_000F7EF0(func_000F91D0(&D_001D79BC), func_000F91D0(&D_001D7940));
   func_000F7EF0(func_000F91D0(&D_001D79BC), func_000F91D0(&D_001D79C8));
   func_000F7EF0(func_000F91D0(&D_001D79BC), func_000F91D0(&D_001D7960));

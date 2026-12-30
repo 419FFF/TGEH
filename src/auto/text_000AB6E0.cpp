@@ -10,7 +10,7 @@ void func_000AB6E0() {
  extern int D_003135A0[],g_spin_angle[]; extern char g_spin_base_matrix[];
  static char D_003137D0;
  extern float float_0_0;
- int func_00100540(...),func_00110300(...),find_object_by_name(...),object_activate(...),func_000F9280(...),node_copy_front_matrix(...),func_000F93A0(...),func_000AC150(...);
+ int func_00100540(...),func_00110300(...),find_object_by_name(...),object_activate(...),func_000F9280(...),node_copy_front_matrix(...),remove_area_link_by_name(...),func_000AC150(...);
  unsigned char func_0009F820(...); float *func_0009C7A0(...);
  float *value; char *p; int i,j; char *m;
  D_003137C8=func_00100540(&D_001D82D0);
@@ -49,13 +49,13 @@ D_003137F0=func_00110300(*(int*)(D_00308158+44),&D_001D8150,0);
  do {node_copy_front_matrix(*(int*)((char*)&g_spin_obj+i),m);*(int*)((char*)g_spin_angle+i)=0;m+=64;i+=4;}while(--j);
  D_003137CC=find_object_by_name(&D_001D8138);D_0031349C=find_object_by_name(&D_001D8120);D_003137C0=find_object_by_name(&D_001D8108);
  object_activate(find_object_by_name(&D_001D80F8));
-func_000F93A0(&D_001D80E8,&D_001D80F0);
-func_000F93A0(&D_001D80E8,&D_001D80DC);
-func_000F93A0(&D_001D80E8,&D_001D80D4);
-func_000F93A0(&D_001D80E8,&D_001D80CC);
-func_000F93A0(&D_001D80C0,&D_001D80DC);
-func_000F93A0(&D_001D80C0,&D_001D80F0);
-func_000F93A0(&D_001D80C0,&D_001D80CC);
+remove_area_link_by_name(&D_001D80E8,&D_001D80F0);
+remove_area_link_by_name(&D_001D80E8,&D_001D80DC);
+remove_area_link_by_name(&D_001D80E8,&D_001D80D4);
+remove_area_link_by_name(&D_001D80E8,&D_001D80CC);
+remove_area_link_by_name(&D_001D80C0,&D_001D80DC);
+remove_area_link_by_name(&D_001D80C0,&D_001D80F0);
+remove_area_link_by_name(&D_001D80C0,&D_001D80CC);
 func_000AC150();
 }
 

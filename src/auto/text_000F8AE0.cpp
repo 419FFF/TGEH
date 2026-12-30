@@ -259,7 +259,7 @@ int _func_000F9280(int p){extern int g_scene,_D_00324AF8,_D_00324968[]; int _fun
 
 void _func_000F9330(int p){extern int _D_00324AF8,_D_00324968[]; int _func_000F7FB0(...),_func_0011CCD0(...); for(unsigned i=0;i<(unsigned)_D_00324AF8;i++)if(*(int*)(_D_00324968[i]+0xe0)==p)return; int x=_func_000F7FB0(p);*(char*)(x+0x284)=0;*(char*)(x+0x28c)=0; for(int* n=*(int**)(p+0x30);n;n=(int*)n[3])if(!(*(unsigned char*)(*n+0x20)&0x10))_func_000F9330(_func_0011CCD0(*n));}
 
-void func_000F93A0(int a,int b) {
+void remove_area_link_by_name(int a,int b) {
  int _func_000F91D0(...); int stricmp_ci(...);
  struct Ent { int *node; int extra; };
  char *p=(char *)_func_000F91D0(a); unsigned i=0;
