@@ -496,7 +496,7 @@ int __stdcall func_0010A2DC(char *param_1, int param_2, int *param_3)
 #pragma optimize("", on)
 int __stdcall xbox_create_file_a(int, int, int, int, int, int, int);
 int __stdcall _func_0010BAA0(int, void *, int, unsigned int *, int);
-int __stdcall _func_0010BCE7(int, unsigned int, int, int);
+int __stdcall xbox_set_file_pointer(int, unsigned int, int, int);
 void __stdcall xbox_set_last_error(int);
 int _func_0010AA7B(...);
 int __stdcall _func_0010B7F8(int);
@@ -512,7 +512,7 @@ unsigned int __stdcall func_0010A326(int path, void *dst)
     if (!_func_0010BAA0(h, buf, 0x178, (unsigned int *)&path, 0)) goto fail;
     if (path == 0x178 && *(unsigned int *)(buf + 0x118) >= *(unsigned int *)(buf + 0x104)) {
         path = *(unsigned int *)(buf + 0x118) - *(unsigned int *)(buf + 0x104);
-        if (!_func_0010BCE7(h, path, 0, 0)) goto fail;
+        if (!xbox_set_file_pointer(h, path, 0, 0)) goto fail;
         if (!_func_0010BAA0(h, dst, 0x1d0, (unsigned int *)&path, 0)) goto fail;
         if (path == 0x1d0) goto done;
     }

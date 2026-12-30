@@ -274,7 +274,7 @@ int file_read(char *p, char *dst, int n)
 {
   extern char D_00010000;
   int stream_read(int, char *, int);
-  int __stdcall func_0010BCE7(int, int, int, int);
+  int __stdcall xbox_set_file_pointer(int, int, int, int);
   int __stdcall func_0010BAA0(int, int, int, int *, int);
 #define busy D_00331B70
   int got;
@@ -289,7 +289,7 @@ int file_read(char *p, char *dst, int n)
       busy = 0;
       for (;;) {
         int off = *(int *)(p + 0x1c) << 16;
-        if (*(int *)(p + 0x18) == off || func_0010BCE7(*(int *)(p + 4), off, 0, 0) != -1) {
+        if (*(int *)(p + 0x18) == off || xbox_set_file_pointer(*(int *)(p + 4), off, 0, 0) != -1) {
           if (func_0010BAA0(*(int *)(p + 4), *(int *)(p + 0x28), (int)&D_00010000, &got, 0) == 1)
             break;
           if (_func_0010AA7B() == 0x26) return total;

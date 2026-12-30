@@ -35,7 +35,7 @@ int __stdcall func_001473F4(int h, unsigned short *name, unsigned short *out, in
   unsigned short *func_00148BC5(...);
   int func_0013EB10(...);
   int func_0013F492(...);
-  int __stdcall func_0010BCE7(int, int, int, int);
+  int __stdcall xbox_set_file_pointer(int, int, int, int);
   unsigned short buf[0x8c + 1];
   int found = 0;
   unsigned short *p = buf;
@@ -75,7 +75,7 @@ int __stdcall func_001473F4(int h, unsigned short *name, unsigned short *out, in
           out[n] = 0;
           off = ((char *)eol - (char *)buf) + 4;
           if (off < total)
-            func_0010BCE7(h, off - total, 0, 1);
+            xbox_set_file_pointer(h, off - total, 0, 1);
           found = 1;
           break;
         }

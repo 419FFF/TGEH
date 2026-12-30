@@ -166,7 +166,7 @@ int _func_001450B3(int fh, int off, int origin)
 {
   int _func_001467B0(...);
   int *_func_001460D6(...);
-  int __stdcall _func_0010BCE7(int, int, int, int);
+  int __stdcall xbox_set_file_pointer(int, int, int, int);
   int _func_0010AA7B(...);
   int _func_001460E8(...);
   extern char *_D_0037C300[];
@@ -178,7 +178,7 @@ int _func_001450B3(int fh, int off, int origin)
     *_func_001460D6() = 9;
     return -1;
   }
-  r = _func_0010BCE7(h, off, 0, origin);
+  r = xbox_set_file_pointer(h, off, 0, origin);
   if (r == -1)
     e = _func_0010AA7B();
   else

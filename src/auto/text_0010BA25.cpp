@@ -173,7 +173,7 @@ int __stdcall func_0010BC63(void *h)
 #pragma optimize("", on)
 
 #pragma optimize("s", on)
-unsigned long __stdcall func_0010BCE7(void *h, long off, long *hiPtr, int method)
+unsigned long __stdcall xbox_set_file_pointer(void *h, long off, long *hiPtr, int method)
 {
     unsigned long iosb[2];
     LI64 pos;
