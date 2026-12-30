@@ -5,7 +5,7 @@
 #pragma optimize("y", on)
 void update_counter_digit_wheels(void)
 {
-  extern unsigned int D_00312DDC;
+  extern unsigned int g_digitCounterValue;
   extern int D_00312E0C[];
   float func_001165C0(int);
   int func_001313C0(float);
@@ -17,9 +17,9 @@ void update_counter_digit_wheels(void)
   float pos, delta;
   unsigned int i;
 
-  digits[0] = (float)((D_00312DDC / 100) % 10) * 0.1f;
-  digits[1] = (float)((D_00312DDC / 10) % 10) * 0.1f;
-  digits[2] = (float)(D_00312DDC % 10) * 0.1f;
+  digits[0] = (float)((g_digitCounterValue / 100) % 10) * 0.1f;
+  digits[1] = (float)((g_digitCounterValue / 10) % 10) * 0.1f;
+  digits[2] = (float)(g_digitCounterValue % 10) * 0.1f;
   for (i = 0; i < 3; i++) {
     pos = func_001165C0(D_00312E0C[i]);
     if (i == 0)

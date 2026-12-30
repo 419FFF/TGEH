@@ -255,15 +255,15 @@ char func_000FC260(void *param_1, int *param_2)
 
 undefined1 func_000FC280(void)
 {
-  extern undefined4 D_00312DDC;
-  D_00312DDC = D_00312DDC + 1;
+  extern undefined4 g_digitCounterValue;
+  g_digitCounterValue = g_digitCounterValue + 1;
   return 1;
 }
 
 undefined1 func_000FC290(void)
 {
-  extern undefined4 D_00312DDC;
-  D_00312DDC = D_00312DDC + -1;
+  extern undefined4 g_digitCounterValue;
+  g_digitCounterValue = g_digitCounterValue + -1;
   return 1;
 }
 

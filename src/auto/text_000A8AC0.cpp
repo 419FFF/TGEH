@@ -169,13 +169,13 @@ void update_ceiling_fans(void)
 
 void __cdecl _func_000A8FD0(unsigned int v)
 {
-    extern unsigned int _D_00312DDC;
+    extern unsigned int g_digitCounterValue;
     extern float float_0_1, _D_001D28C0;
     extern int _D_00312E0C, _D_00312E10, _D_00312E14;
     extern int __cdecl _func_00116610(int);
     extern int __cdecl _func_00116130(int, float);
     float f[3];
-    _D_00312DDC = v;
+    g_digitCounterValue = v;
     f[0] = (float)((v / 100) % 10) * float_0_1 - _D_001D28C0;
     f[1] = (float)((v / 10) % 10) * float_0_1;
     f[2] = (float)(v % 10) * float_0_1;
