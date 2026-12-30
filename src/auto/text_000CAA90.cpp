@@ -33,14 +33,14 @@ void func_000CAB50(void)
  extern float D_0031A9D0,D_0031A9D8,D_0031A9C8,D_0031A9CC;
  extern int D_0031A9F0,D_00318D10,D_0031A9EC;
  extern char D_001DA9F8;
- int func_00110300(...),func_00100400(...),func_001160E0(int,int,int,int,float),func_00116110(...),func_0011AF60(...);
+ int func_00110300(...),func_00100400(...),object_play_anim_range(int,int,int,int,float),func_00116110(...),func_0011AF60(...);
  D_0031A9D0=0.0f;
  D_0031A9D8=0.0f;
  D_0031A9C8=0.0f;
  D_0031A9CC=0.0f;
  D_0031A9F0=func_00110300(*(int *)(D_00318D10+0x2c),&D_001DA9F8,0);
  D_0031A9EC=func_00100400(0,1,0);
- func_001160E0(D_0031A9EC,1,0,100,60.0f);
+ object_play_anim_range(D_0031A9EC,1,0,100,60.0f);
  func_00116110(D_0031A9EC,1);
  func_0011AF60(D_0031A9F0,D_0031A9EC);
 }

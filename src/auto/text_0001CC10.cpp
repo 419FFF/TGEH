@@ -21,7 +21,7 @@ void func_0001CC10(char *obj)
   struct Params { int flags; float scale[3]; Vec a, b; float f28, f2c, f30, f34; float color[3][4]; float f68, f6c, f70, f74, f78, f7c, f80; };
   void *func_0009C7A0(char *, void *, int);
   void func_0011EC30(int, void *);
-  void func_001160E0(int, int, int, int, int);
+  void object_play_anim_range(int, int, int, int, int);
   extern char D_001D2FFC, D_001D2FF0, D_001D2FDC, D_001D2FC4, D_001D2FB4, D_001D2FA0, D_001D2F98, D_001D2F8C, D_001D2F80, D_001D2F78, D_001D2F70, D_001D2F64, D_001D2F5C, D_001D2F54;
   extern float float_0_0;
   union { double align; Params p; } u;
@@ -60,9 +60,9 @@ void func_0001CC10(char *obj)
   u.p.f80 = 1.0f;
   func_0011EC30(*(int *)(obj + 0x110), &u.p);
   if ((long double)float_0_0 == (long double)time)
-    func_001160E0(*(int *)(obj + 0x110), 1, 0, 1, 0);
+    object_play_anim_range(*(int *)(obj + 0x110), 1, 0, 1, 0);
   else
-    func_001160E0(*(int *)(obj + 0x110), 1, 0, (int)time, 0);
+    object_play_anim_range(*(int *)(obj + 0x110), 1, 0, (int)time, 0);
 }
 
 /* Creates an object from the template `input` (copied into a new 0x120-byte object):

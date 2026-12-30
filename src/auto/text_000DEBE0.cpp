@@ -68,7 +68,7 @@ void water_puzzle_init(void)
 {
   int func_00110300(...);
   int func_00100400(...);
-  int func_001160E0(...);
+  int object_play_anim_range(...);
   int func_00116110(...);
   int func_0011AF60(...);
   void node_set_enabled(int, int);
@@ -130,7 +130,7 @@ void water_puzzle_init(void)
     D_0031FDE8[i] = 0;
     D_0031FD18[i] = 0.0f;
     g_waterPipeSounds[i] = func_00100400(0, 1, 0);
-    func_001160E0(g_waterPipeSounds[i], 1, 0, 100, 0x42700000);
+    object_play_anim_range(g_waterPipeSounds[i], 1, 0, 100, 0x42700000);
     func_00116110(g_waterPipeSounds[i], 1);
     func_0011AF60(g_waterPipes[i], g_waterPipeSounds[i]);
   }

@@ -11,7 +11,7 @@ void update_counter_digit_wheels(void)
   int floor_float_to_int(float);
   float fabs_f(float);
   int func_00116610(int);
-  int func_001160E0(int, int, int, int, float);
+  int object_play_anim_range(int, int, int, int, float);
   int func_00116130(int, float);
   float digits[3];
   float pos, delta;
@@ -27,7 +27,7 @@ void update_counter_digit_wheels(void)
     pos = pos - (float)floor_float_to_int(pos);
     delta = pos - digits[i];
     if (!(fabs_f(delta) < 0.02f) && !(fabs_f(delta) > 0.98f)) {
-      func_001160E0(g_counterDigitWheels[i], 5, 0, 100, 0.1f);
+      object_play_anim_range(g_counterDigitWheels[i], 5, 0, 100, 0.1f);
       if (i == 0)
         func_00116130(g_counterDigitWheels[0], (pos - 0.3f) * 100.0f);
       else

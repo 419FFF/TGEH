@@ -357,7 +357,7 @@ void _func_000128D0(int param_1)
   }
 }
 
-static __declspec(noinline) unsigned char func_00012900(int esi){extern int D_00307DF8;extern void* D_001E3624[];int func_00131310(...);int func_001160E0(int,int,int,int,float);int func_000120E0(...),func_000F8FA0(...);if(*(int*)(esi+0x5c)){int n=func_00131310();if(n%50==0)func_001160E0(**(int**)(esi+0x5c),1,0,5,25.0f);}if(*(unsigned char*)(esi+0x12)==1&&*(unsigned char*)(esi+0x175))func_000120E0(esi+0x150);if(D_00307DF8==esi)return 1;unsigned short flags=*(unsigned short*)(esi+0x10);if(!(flags&0x10)&&!(flags&0x800)){unsigned char state=*(unsigned char*)(esi+0x15);void(*f)(int)=(void(*)(int))D_001E3624[state*3];if(f){int old=**(int**)(*(int*)(esi+0x2c)+0x2c);f(esi);int cur=**(int**)(*(int*)(esi+0x2c)+0x2c);if(cur!=old)func_000F8FA0(esi);}}return 0;}
+static __declspec(noinline) unsigned char func_00012900(int esi){extern int D_00307DF8;extern void* D_001E3624[];int func_00131310(...);int object_play_anim_range(int,int,int,int,float);int func_000120E0(...),func_000F8FA0(...);if(*(int*)(esi+0x5c)){int n=func_00131310();if(n%50==0)object_play_anim_range(**(int**)(esi+0x5c),1,0,5,25.0f);}if(*(unsigned char*)(esi+0x12)==1&&*(unsigned char*)(esi+0x175))func_000120E0(esi+0x150);if(D_00307DF8==esi)return 1;unsigned short flags=*(unsigned short*)(esi+0x10);if(!(flags&0x10)&&!(flags&0x800)){unsigned char state=*(unsigned char*)(esi+0x15);void(*f)(int)=(void(*)(int))D_001E3624[state*3];if(f){int old=**(int**)(*(int*)(esi+0x2c)+0x2c);f(esi);int cur=**(int**)(*(int*)(esi+0x2c)+0x2c);if(cur!=old)func_000F8FA0(esi);}}return 0;}
 
 // Per-frame update of the player's surroundings: places the player's probe with
 // the player, ticks the countdown timers in _D_00307DC0, and runs the touch
