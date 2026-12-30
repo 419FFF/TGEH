@@ -17,7 +17,7 @@ void update_totem_camera(void)
 {
   extern int g_player;
   extern char sBaseOfTotemPole;
-  extern float D_001E4750;
+  extern float g_totemCameraHeight;
   extern float D_001E4754;
   extern float D_00314120;
   extern CameraMatrix D_002EEDC0;
@@ -39,7 +39,7 @@ void update_totem_camera(void)
   object = find_object_by_name(&sBaseOfTotemPole);
   node_copy_front_matrix(*(int *)(object + 0x2c), &target);
   eye.x = target.m[12];
-  eye.y = D_001E4750 + target.m[13];
+  eye.y = g_totemCameraHeight + target.m[13];
   eye.z = target.m[14];
   eye.w = 1.0f;
   at.x = player.m[12];

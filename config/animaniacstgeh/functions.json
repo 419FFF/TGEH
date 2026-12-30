@@ -562195,6 +562195,7 @@
   "D_001E4618": "frame_rate",
   "D_001E461C": "frame_time",
   "D_001E4680": "g_fanSpeeds",
+  "D_001E4750": "g_totemCameraHeight",
   "D_001E6330": "g_ansiSortWeights",
   "D_001E6730": "g_wordSortResults",
   "D_001E7D2C": "text_scale_x",
