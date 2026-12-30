@@ -464,7 +464,7 @@ void shadow_submit_caster(int *param_1, int param_2)
   extern unsigned D_00331508;
   extern int* D_003311D8[];
   ShadowSlot* func_00116A90(...);
-  int func_00135860(...);
+  int texture_create_2d(...);
   extern int D_00331520;
   Caster *p = (Caster *)param_1;
   float f;
@@ -498,7 +498,7 @@ void shadow_submit_caster(int *param_1, int param_2)
   size = p->size;
   s->owner = param_2;
   s->object = e;
-  s->texture = func_00135860(size, size, 0x10, 0, 0);
+  s->texture = texture_create_2d(size, size, 0x10, 0, 0);
   s->caster = p;
   s->unk_0x70 = 0;
   s->unk_0x6D = 1;

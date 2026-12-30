@@ -283,7 +283,7 @@ static inline int TextureAllocSize(int width, int height, int format, bool mipma
   return size + 0x80;
 }
 
-int *func_00135860(int width, int height, int format, bool mipmaps)
+int *texture_create_2d(int width, int height, int format, bool mipmaps)
 {
   int *func_00116A90(...);
   int func_00133CF0(...);
