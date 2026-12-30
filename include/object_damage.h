@@ -29,3 +29,17 @@ struct DamageState {
 };
 
 enum { DAMAGE_HIT = 9, DAMAGE_DEATH = 10 };
+enum GingerAction {
+    GINGER_IDLE = 0,
+    GINGER_HIT = 8
+};
+
+struct GingerState {
+    int action;
+    int unk04[8];
+    ReactionClip *hitClip;
+    int unk28[30];
+    int flags;
+};
+
+enum { GINGER_DEFEATED_FLAGS = 0x81 };
