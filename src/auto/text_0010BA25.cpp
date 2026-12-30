@@ -454,108 +454,109 @@ fail:
     return 0;
 }
 #pragma optimize("", on)
-int __stdcall xbox_compare_ansi_strings(unsigned int flags, unsigned char *s1, int n1, unsigned char *s2, int n2)
+// Compare ANSI sort weights, using punctuation as a tie-breaker in word sort mode.
+int __stdcall xbox_compare_ansi_strings(unsigned int flags, unsigned char *left, int leftLength, unsigned char *right, int rightLength)
 {
     extern unsigned int g_ansiSortWeights[];
     extern int g_wordSortResults[];
     extern unsigned char _D_00010000; /* the constant 0x10000 (a type bit), which the analysis took for an address */
-    const unsigned int symbolType = (unsigned int)&_D_00010000;
-    unsigned int result = 0;
-    int wordSort = !(flags & 0x1000);
-    int ignoreCase = flags & 1;
-    int ignoreSymbols = flags & 4;
-    if (s1 == 0 || s2 == 0 || n1 < -1 || n2 < -1) {
-        xbox_set_last_error(0x57);
+    const unsigned int wordMarkMask = (unsigned int)&_D_00010000;
+    unsigned int wordState = 0;
+    int wordSort = !(flags & X_STRING_SORT);
+    int ignoreCase = flags & X_IGNORE_CASE;
+    int ignoreSymbols = flags & X_IGNORE_SYMBOLS;
+    if (left == 0 || right == 0 || leftLength < -1 || rightLength < -1) {
+        xbox_set_last_error(X_ERROR_INVALID_PARAMETER);
         return 0;
     }
-    if (n1 == 0)
-        goto done;
-again:
+    if (leftLength == 0)
+        goto compareLengths;
+compareBytes:
     {
-        if (n2 == 0)
-            goto done;
-        unsigned char c1, c2;
-        unsigned short w1, w2;
-        unsigned int t1, t2;
-        c1 = *s1;
-        if (c1 == 0) {
-            if (*s2 == 0)
-                return g_wordSortResults[result];
-            return 1;
+        if (rightLength == 0)
+            goto compareLengths;
+        unsigned char leftByte, rightByte;
+        unsigned short leftCode, rightCode;
+        unsigned int leftWeight, rightWeight;
+        leftByte = *left;
+        if (leftByte == 0) {
+            if (*right == 0)
+                return g_wordSortResults[wordState];
+            return X_COMPARE_LESS;
         }
-        c2 = *s2;
-        if (c2 == 0)
-            return 3;
-        w1 = c1;
-        w2 = c2;
-        t1 = g_ansiSortWeights[w1];
-        t2 = g_ansiSortWeights[w2];
+        rightByte = *right;
+        if (rightByte == 0)
+            return X_COMPARE_GREATER;
+        leftCode = leftByte;
+        rightCode = rightByte;
+        leftWeight = g_ansiSortWeights[leftCode];
+        rightWeight = g_ansiSortWeights[rightCode];
         if (wordSort) {
-            if (t1 & symbolType) {
-                if (t2 & symbolType) {
-                    if (t1 < t2)
-                        result = 7;
-                    else if (t1 > t2)
-                        result = 0xb;
-                    s1++;
-                    n1--;
-                    s2++;
-                    n2--;
+            if (leftWeight & wordMarkMask) {
+                if (rightWeight & wordMarkMask) {
+                    if (leftWeight < rightWeight)
+                        wordState = X_MARK_LESS;
+                    else if (leftWeight > rightWeight)
+                        wordState = X_MARK_GREATER;
+                    left++;
+                    leftLength--;
+                    right++;
+                    rightLength--;
                 } else {
-                    if (result == 0)
-                        result = 4;
-                    result |= 1;
-                    s1++;
-                    n1--;
+                    if (wordState == 0)
+                        wordState = X_LEFT_MARK_FIRST;
+                    wordState |= X_LEFT_MARK;
+                    left++;
+                    leftLength--;
                 }
-                if (w2)
-                    goto next;
+                if (rightCode)
+                    goto advance;
                 else
-                    goto next;
+                    goto advance;
             }
-            if (t2 & symbolType) {
-                if (result == 0)
-                    result = 8;
-                result |= 2;
-                s2++;
-                n2--;
-                goto next;
+            if (rightWeight & wordMarkMask) {
+                if (wordState == 0)
+                    wordState = X_RIGHT_MARK_FIRST;
+                wordState |= X_RIGHT_MARK;
+                right++;
+                rightLength--;
+                goto advance;
             }
         }
         if (ignoreSymbols) {
-            if (t1 & 0x20000) {
-                s1++;
-                n1--;
-                goto next;
+            if (leftWeight & X_WEIGHT_SYMBOL) {
+                left++;
+                leftLength--;
+                goto advance;
             }
-            if (t2 & 0x20000) {
-                s2++;
-                n2--;
-                goto next;
+            if (rightWeight & X_WEIGHT_SYMBOL) {
+                right++;
+                rightLength--;
+                goto advance;
             }
         }
         if (ignoreCase) {
-            if (t1 & 0x100000)
-                t1 = (w1 + 0x20) | 0x80000;
-            if (t2 & 0x100000)
-                t2 = (w2 + 0x20) | 0x80000;
+            if (leftWeight & X_WEIGHT_UPPER)
+                leftWeight = (leftCode + 0x20) | X_WEIGHT_LOWER;
+            if (rightWeight & X_WEIGHT_UPPER)
+                rightWeight = (rightCode + 0x20) | X_WEIGHT_LOWER;
         }
-        if (t1 < t2)
-            return 1;
-        if (t1 > t2)
-            return 3;
-        s1++;
-        n1--;
-        s2++;
-        n2--;
-next:
-        if (n1 != 0)
-            goto again;
+        if (leftWeight < rightWeight)
+            return X_COMPARE_LESS;
+        if (leftWeight > rightWeight)
+            return X_COMPARE_GREATER;
+        left++;
+        leftLength--;
+        right++;
+        rightLength--;
+advance:
+        if (leftLength != 0)
+            goto compareBytes;
     }
-done:
-    if (n1 == 0 && n2 == 0)
-        return g_wordSortResults[result];
-    return n1 == 0 ? 3 : 1;
+compareLengths:
+    if (leftLength == 0 && rightLength == 0)
+        return g_wordSortResults[wordState];
+    return leftLength == 0 ? X_COMPARE_GREATER : X_COMPARE_LESS;
 }
 
 #pragma optimize("sy", on)
