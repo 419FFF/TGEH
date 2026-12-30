@@ -33,7 +33,7 @@ void func_000CBAB0(void)
   void node_set_matrix(int, void *, int);
   __declspec(align(16)) unsigned tmp[16], axis[4], v1[4], v2[4], mid[4], mat[16];
   extern unsigned char D_0031AC50, D_0031AC51, D_0031AC48;
-  extern int D_00318D14;
+  extern int g_cube_sound_bank;
   extern char D_001DAA3C;
   extern float frame_time, D_0031AC4C, float_half, D_001D6E94, float_1_0, float_4_0, float_0_0, D_001D286C, D_0031AC54;
   int sound_find(int, char *);
@@ -42,7 +42,7 @@ void func_000CBAB0(void)
   float f, delta;
 
   if (!D_0031AC50) {
-    sound_play(sound_find(D_00318D14, &D_001DAA3C), 0);
+    sound_play(sound_find(g_cube_sound_bank, &D_001DAA3C), 0);
     D_0031AC50 = 1;
   }
   D_0031AC4C = frame_time + D_0031AC4C;
@@ -52,7 +52,7 @@ void func_000CBAB0(void)
     f = float_1_0;
   else if (D_0031AC4C < float_4_0) {
     if (!D_0031AC51) {
-      sound_play(sound_find(D_00318D14, &D_001DAA3C), 0);
+      sound_play(sound_find(g_cube_sound_bank, &D_001DAA3C), 0);
       D_0031AC51 = 1;
     }
     f = float_1_0 - (D_0031AC4C - D_001D6E94) * 2;
@@ -137,7 +137,7 @@ int func_000CBE10(int obj, char *arr, int count)
 #pragma optimize("y", on)
 #pragma optimize("p", off)
 int func_000CBEB0(void) {
- extern int g_cube_puzzle_object,D_00307D08,D_00313A90,D_001E4A3C,D_00318D14,D_00313B60,D_00318D18;
+ extern int g_cube_puzzle_object,D_00307D08,D_00313A90,D_001E4A3C,g_cube_sound_bank,D_00313B60,D_00318D18;
  extern unsigned char D_0031AC64;
  extern float D_0031AC68,float_0_0,frame_time,float_0_1,D_0031AC6C,float_1_0,D_001D2D4C;
  extern char D_001DAA4C,D_001E4A40;
@@ -159,7 +159,7 @@ int func_000CBEB0(void) {
  else if(D_001E4A3C){--D_001E4A3C;input=1.0f;if(D_001E4A3C)D_0031AC68=0.5f;}
  }
  if(fabs_f(input)>float_0_1){
- D_0031AC6C=0.15f;sound_play(sound_find(D_00318D14,&D_001DAA4C),0);
+ D_0031AC6C=0.15f;sound_play(sound_find(g_cube_sound_bank,&D_001DAA4C),0);
  float old=input;input=1.0f;if(!(old>float_0_0))input=-1.0f;
  v[0]=0;v[1]=input;v[2]=0;
  if((double)float_1_0==(double)input){axis[0]=-1;axis[1]=0;axis[2]=0;}
@@ -302,14 +302,14 @@ void func_000CC300(int param_1)
   int func_0012F5B0(...);
   int vec3_add_to(...);
   int sound_find(...);
-  extern int D_00318D14;
+  extern int g_cube_sound_bank;
   extern undefined D_001DAA68;
   int sound_play(...);
   int offset[3];
   __declspec(align(16)) int local[16];
   __declspec(align(16)) int inverse[16];
   __declspec(align(16)) int world[16];
-#define BOARD ((Board *)&D_00318D14)
+#define BOARD ((Board *)&g_cube_sound_bank)
 
   int from = BOARD->cells[param_1].from;
   int object = BOARD->cells[param_1].occupied;
@@ -337,16 +337,16 @@ void func_000CC300(int param_1)
 void func_000CC440(void)
 {
   struct Cell { int occupied; int from; float dir[3]; };
-  extern int D_00318D14;
+  extern int g_cube_sound_bank;
   int i;
   int col;
   for (i = 0; i != 9; i++)
   {
-    ((struct Cell *)((char *)&D_00318D14 + 0x2c))[i].from = -1;
+    ((struct Cell *)((char *)&g_cube_sound_bank + 0x2c))[i].from = -1;
   }
   for (i = 0; i != 9; i++)
   {
-    struct Cell *cells = (struct Cell *)((char *)&D_00318D14 + 0x2c);
+    struct Cell *cells = (struct Cell *)((char *)&g_cube_sound_bank + 0x2c);
     if (cells[i].occupied == 0)
     {
       col = i % 3;

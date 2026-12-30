@@ -3,7 +3,7 @@
 #include "ghidra.h"
 #include <xmmintrin.h>
 static unsigned D_00311524;
-extern unsigned D_00313B60, D_00318D14, g_cube_puzzle_object, D_0031A9AC, D_0031A9E8, g_cube_trace_progress;
+extern unsigned D_00313B60, g_cube_sound_bank, g_cube_puzzle_object, D_0031A9AC, D_0031A9E8, g_cube_trace_progress;
 extern float D_0031A9B0, D_0031A9C4;
 extern bool D_0031A9F6, D_0031A9F4, D_0031A9F5, D_0031A954, D_0031A955, D_0031A9E4;
 extern char D_0031AC49, D_00318D1C, D_00318E30, D_0031A9B4, g_cube_trace_complete, D_001DAA80, D_001DAA94;
@@ -297,7 +297,7 @@ void RotatingPlatform_Update(void)
         }
         func_0012F120(mtx_a);
         func_0012FCF0(mtx_a, D_001D2A10 * D_001E4A2C + D_0031AA08);
-        node_copy_front_matrix(*(unsigned *)(D_00318D14 + 0x2c), mtx_c);
+        node_copy_front_matrix(*(unsigned *)(g_cube_sound_bank + 0x2c), mtx_c);
         mtx_a[12] = mtx_c[12];
         mtx_a[13] = mtx_c[13];
         mtx_a[14] = mtx_c[14];
@@ -315,7 +315,7 @@ void RotatingPlatform_Update(void)
             D_0031A9F6 = false;
             if (activeCount == 4) {
                 D_0031A9F6 = true;
-                func_00103990(func_001031C0(D_00318D14, &D_001DAB88), 0);
+                func_00103990(func_001031C0(g_cube_sound_bank, &D_001DAB88), 0);
             }
             if (*(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AF4 * 0x18) > float_0_0) {
                 D_0031A9E6 = activeCount > 0;
@@ -345,8 +345,8 @@ void _func_000D2750(void)
     D_00311524 |= 2;
     sound_stop(sound_find_by_path(&D_001DAA80));
     if (**(unsigned **)(D_00313B60+0x2c)) node_unlink(**(unsigned **)(D_00313B60+0x2c),D_00313B60);
-    node_link(**(unsigned **)(*(unsigned *)(D_00318D14+0x2c)+0x2c),D_00313B60,0);
-    node_set_enabled(*(unsigned *)(D_00318D14+0x2c),0);
+    node_link(**(unsigned **)(*(unsigned *)(g_cube_sound_bank+0x2c)+0x2c),D_00313B60,0);
+    node_set_enabled(*(unsigned *)(g_cube_sound_bank+0x2c),0);
     node_set_enabled(*(unsigned *)(g_cube_puzzle_object+0x2c),1);
     node_copy_front_matrix(*(unsigned *)(g_cube_puzzle_object+0x2c),child_mtx);
     child_mtx[12]=0;child_mtx[13]=0;child_mtx[14]=0;
@@ -354,7 +354,7 @@ void _func_000D2750(void)
     node_commit_matrix(*(unsigned *)(g_cube_puzzle_object+0x2c));
     unsigned parent=**(unsigned **)(*(unsigned *)(g_cube_puzzle_object+0x2c)+0x2c);
     if(parent) node_unlink(parent,*(unsigned *)(g_cube_puzzle_object+0x2c));
-    node_link(**(unsigned **)(*(unsigned *)(D_00318D14+0x2c)+0x2c),*(unsigned *)(g_cube_puzzle_object+0x2c),8);
+    node_link(**(unsigned **)(*(unsigned *)(g_cube_sound_bank+0x2c)+0x2c),*(unsigned *)(g_cube_puzzle_object+0x2c),8);
     func_000CC130();
     D_0031A9B0=0;D_0031A9C4=0;
     D_0031A9AC=((D_0031AC49!=0)-1)&2;
@@ -366,7 +366,7 @@ void _func_000D2750(void)
         D_00318D1C=flags&1;D_00318E30=(flags>>1)&1;D_0031A9B4=(flags>>2)&1;g_cube_trace_complete=(flags>>3)&1;
     }
     if(g_cube_trace_complete) g_cube_trace_progress=0x3f7d70a4;
-    node_copy_front_matrix(*(unsigned *)(D_00318D14+0x2c),parent_mtx);
+    node_copy_front_matrix(*(unsigned *)(g_cube_sound_bank+0x2c),parent_mtx);
     node_copy_front_matrix(*(unsigned *)(g_cube_puzzle_object+0x2c),cam_mtx);
     cam_mtx[12]=parent_mtx[12];cam_mtx[13]=parent_mtx[13];cam_mtx[14]=parent_mtx[14];
     node_set_matrix(*(unsigned *)(g_cube_puzzle_object+0x2c),cam_mtx,1);

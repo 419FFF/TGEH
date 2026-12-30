@@ -414,11 +414,11 @@ void func_000CA970(void) {
 
 #pragma optimize("y", on)
 void func_000CA9E0(void) {
- extern undefined4 g_cube_puzzle_object,D_00318D14,D_00313B60,D_001D9B70,D_001E4A2C,D_001D2A10;
+ extern undefined4 g_cube_puzzle_object,g_cube_sound_bank,D_00313B60,D_001D9B70,D_001E4A2C,D_001D2A10;
  int node_copy_front_matrix(...),func_0012F0F0(...),func_0012F7A0(...),func_00011E30(...),node_set_matrix(...);
  __declspec(align(16)) char a[64]; __declspec(align(16)) char tail[64]; __declspec(align(16)) unsigned int v[4]; float t[3];
  node_copy_front_matrix(*(int*)((char*)g_cube_puzzle_object+0x2c),a);func_0012F0F0(a);
- v[0]=*(unsigned int*)((char*)D_00318D14+0x40);v[1]=*(unsigned int*)((char*)D_00318D14+0x44);v[2]=*(unsigned int*)((char*)D_00318D14+0x48);
+ v[0]=*(unsigned int*)((char*)g_cube_sound_bank+0x40);v[1]=*(unsigned int*)((char*)g_cube_sound_bank+0x44);v[2]=*(unsigned int*)((char*)g_cube_sound_bank+0x48);
  func_0012F7A0(v,a);
  t[2]=(*(float*)&D_001D9B70-*(float*)&D_001E4A2C)*(*(float*)&D_001D2A10);
  *(unsigned int*)&t[0]=0x42e60000;*(unsigned int*)&t[1]=0x3fc90fdb;
