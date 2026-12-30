@@ -105,7 +105,7 @@ void __cdecl _func_000A8E00(void)
     _func_00100730(_D_00312E08);
 }
 
-void _func_000A8E40(void)
+void update_ceiling_fans(void)
 {
   extern int D_00312E1C;
   extern int D_00312E20[8][4][4];

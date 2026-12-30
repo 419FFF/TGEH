@@ -40,13 +40,13 @@ void _func_000A90F0(void)
 #pragma optimize("", on)
 void func_000A9280(void)
 {
-  int func_000A8E40(...);
+  int update_ceiling_fans(...);
   int func_000A90F0(...);
   int func_001006C0(...);
   extern undefined4 D_00312E08;
   int func_000A89C0(...);
   int func_000A8AC0(...);
-  func_000A8E40();
+  update_ceiling_fans();
   func_000A90F0();
   func_001006C0(D_00312E08);
   func_000A89C0();
