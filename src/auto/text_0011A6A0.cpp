@@ -84,7 +84,7 @@ bool func_0011A930(char *obj, float *pos, unsigned int n, unsigned int *counts, 
     void func_0012F7A0(float *, float *);
     void func_0012F890(float *, int *);
     float vec4_dot(float *, float *);
-    extern int D_003292F0;
+    extern int g_cameraWorldMatrix;
     unsigned int i, j, k;
     float v[4];
     __declspec(align(16)) float m[16];
@@ -96,7 +96,7 @@ bool func_0011A930(char *obj, float *pos, unsigned int n, unsigned int *counts, 
     } else {
         vec3_local_to_world(v, obj, pos);
     }
-    func_0012F890(v, &D_003292F0);
+    func_0012F890(v, &g_cameraWorldMatrix);
     i = 0;
     k = 0;
     while (i < n) {

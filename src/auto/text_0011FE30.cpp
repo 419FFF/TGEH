@@ -64,7 +64,7 @@ void func_0011FED0(int p,int q){extern int D_00329238,D_00329234,D_00329330;exte
 
 void func_0011FF70(int a, int b)
 {
-    extern int D_003292E0, D_00329330, D_003292F0;
+    extern int D_003292E0, D_00329330, g_cameraWorldMatrix;
     extern Ent *D_00329338;
     void MatrixStore(void *, int);
     void vec3_local_to_world(float *, int, int);
@@ -75,7 +75,7 @@ void func_0011FF70(int a, int b)
     D_00329338[D_003292E0].obj = a;
     MatrixStore(D_00329338[D_003292E0].m, b);
     vec3_local_to_world(v, a, b);
-    func_0012F890(v, (int)&D_003292F0);
+    func_0012F890(v, (int)&g_cameraWorldMatrix);
     D_00329338[D_003292E0].unk50 = D_00329330;
     e = &D_00329338[D_003292E0];
     {
@@ -95,13 +95,13 @@ bool func_00120040(char *obj, int arg, unsigned int n, unsigned int *counts, flo
     void func_0012F5B0(float *, float *, float *);
     float func_0012E8C0(float *, float *);
     float fabs_f(float);
-    extern int D_003292F0;
+    extern int g_cameraWorldMatrix;
     extern float float_0_0;
     unsigned int i, j, k;
     float v[4];
     __declspec(align(16)) float m[16];
 
-    func_0012F4C0(m, &D_003292F0, arg);
+    func_0012F4C0(m, &g_cameraWorldMatrix, arg);
     for (i = 0, k = 0; i < n; i++) {
         for (j = 0; j < counts[i]; j++, k++) {
             float *p = pts + k * 4;
@@ -303,7 +303,7 @@ void func_00120750(char* camera, int* viewport)
     extern float D_003292B0, D_003292B4, D_003292B8, D_003292BC;
     extern float D_003292C0, D_003292C4, D_003292C8, D_003292CC;
     extern float D_003292D0, D_003292D4, D_003292D8, D_003292DC;
-    extern int D_003292F0, D_00329330, D_00329380, D_003291C0;
+    extern int g_cameraWorldMatrix, D_00329330, D_00329380, D_003291C0;
     float sqrt_f(float);
     float func_0012EA60(float*);
     void func_0010FC10();
@@ -386,8 +386,8 @@ void func_00120750(char* camera, int* viewport)
     func_0010FC10();
     int saved = D_00329330;
     D_00329330 = 0;
-    func_0011FED0((int)camera, (int)&D_003292F0);
-    func_00136480(D_003292E4, &D_003292F0);
+    func_0011FED0((int)camera, (int)&g_cameraWorldMatrix);
+    func_00136480(D_003292E4, &g_cameraWorldMatrix);
     D_00329330 = saved;
     if (viewport) camera_set_viewport(viewport[0], viewport[1], viewport[2], viewport[3]);
     else camera_set_viewport(0xbf800000, 0x3f800000, 0xbf800000, 0x3f800000);

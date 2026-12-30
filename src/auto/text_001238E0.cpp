@@ -458,7 +458,7 @@ void shadow_submit_caster(int *param_1, int param_2)
   int shadow_compute_bounds(...);
   int vec3_local_to_world(...);
   int vec3_world_to_local(...);
-  extern char D_003292F0, D_00329280[][16];
+  extern char g_cameraWorldMatrix, D_00329280[][16];
   float vec4_dot(...);
   float func_0012E940(...);
   extern unsigned D_00331508;
@@ -482,7 +482,7 @@ void shadow_submit_caster(int *param_1, int param_2)
   shadow_compute_bounds(p, m);
   if (p->radius < 0.0f) return;
   vec3_local_to_world(pos, p->center, m);
-  vec3_world_to_local(plane, pos, &D_003292F0);
+  vec3_world_to_local(plane, pos, &g_cameraWorldMatrix);
   for (i = 0; i < 6; i++) {
     if (vec4_dot(plane, D_00329280[i]) > p->radius) break;
   }

@@ -91,7 +91,7 @@ unsigned int func_0011C8A0(int camera, MeshSrc *mesh, unsigned int planeCount,
     extern float D_003278B8[][4];
     extern float D_003280BC[4];
     extern float D_003280D0[];
-    extern float D_00329320[4], D_003292F0[4];
+    extern float D_00329320[4], g_cameraWorldMatrix[4];
     extern unsigned int D_003280B8;
     void func_0011FED0(int, void *), func_0012F5B0(float *, const void *, const void *);
     void vec3_local_to_world(float *, const void *, const void *), vec3_sub_in_place(float *, float *);
@@ -112,7 +112,7 @@ unsigned int func_0011C8A0(int camera, MeshSrc *mesh, unsigned int planeCount,
     unsigned int i;
     for (i = 0; i < mesh->count; i++) {
         vec3_local_to_world(D_003278B8[i], (const Vec4 *)mesh->verts + i, matrix);
-        func_0012F890(D_003278B8[i], D_003292F0);
+        func_0012F890(D_003278B8[i], g_cameraWorldMatrix);
     }
     D_003280B8 = mesh->count;
     for (unsigned int p = 0; p < planeCount; p++) {
