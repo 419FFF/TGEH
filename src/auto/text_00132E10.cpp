@@ -333,7 +333,7 @@ void draw_indexed_mesh(RenderMesh *p)
   void func_00138440(int);
   void __stdcall func_0014CEF0(int);
   void __stdcall d3d_draw_indexed_vertices(int, int, char *);
-  void func_0013BF80(void);
+  void reset_texture_stage_coords(void);
   unsigned int k = 0;
   unsigned int n = 0;
   unsigned int flags;
@@ -390,7 +390,7 @@ void draw_indexed_mesh(RenderMesh *p)
   }
   g_triangles_drawn += p->indexCount / 3;
   g_vertices_drawn += p->vertexCount;
-  func_0013BF80();
+  reset_texture_stage_coords();
   RtlLeaveCriticalSection(&g_texture_lock);
 }
 

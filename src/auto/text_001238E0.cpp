@@ -58,7 +58,7 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
   float func_0012EA60(...);
   float func_0012E8C0(const float *, const float *);
   void end_vertex_batch(void);
-  void func_0013BF80(void);
+  void reset_texture_stage_coords(void);
   extern int D_0033136C, D_00331188;
   extern char D_00331180;
   extern float D_001E7D50, D_001E7D54, D_001E7D58;
@@ -164,7 +164,7 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
     }
   }
   if (!s->unk_0x6D) end_vertex_batch();
-  func_0013BF80();
+  reset_texture_stage_coords();
 }
 
 
