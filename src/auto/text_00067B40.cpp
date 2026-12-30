@@ -15,15 +15,15 @@ void cull_collect_portals(int param_1)
     struct Part { char unk0[0x40]; char *name; char unk44[0x2c]; };
     struct Model { char unk0[0x24]; unsigned int count; Part *parts; };
     struct Entry { Node *match; Part *part; int used; };
-    extern unsigned int D_002F77B8;
+    extern unsigned int g_cullPortalCapacity;
     extern char D_001D5730;
     int crt_strnicmp(...);
     int portal_list_from_area_prefix(...);
 
     Model *model = *(Model **)(param_1 + 0x1c);
-    if (D_002F77B8 == 0 || model == 0) return;
+    if (g_cullPortalCapacity == 0 || model == 0) return;
     for (unsigned int i = 0; i < model->count; i++) {
-        if (g_cullPortalCount > D_002F77B8) return;
+        if (g_cullPortalCount > g_cullPortalCapacity) return;
         Part *part = &model->parts[i];
         ((Entry *)g_cullPortals)[g_cullPortalCount].match = 0;
         ((Entry *)g_cullPortals)[g_cullPortalCount].part = part;
@@ -46,20 +46,20 @@ void cull_collect_portals(int param_1)
     }
 }
 
-void func_00067CD0(void){extern int D_00308158; extern int D_001D573C; extern unsigned int g_cullPortalCount; extern int *g_cullPortals; extern unsigned int D_002F77B8; float *object_get_property(int,void*,int); int func_00116A90(int,int,int); void cull_collect_portals(int); g_cullPortalCount=0;D_002F77B8=0;g_cullPortals=0; float *x=object_get_property(D_00308158,&D_001D573C,0); if(x){D_002F77B8=(unsigned int)*x;} unsigned int n=D_002F77B8; if(n>0)g_cullPortals=(int*)func_00116A90(n*12,1,1); cull_collect_portals(D_00308158);}
+void func_00067CD0(void){extern int D_00308158; extern int D_001D573C; extern unsigned int g_cullPortalCount; extern int *g_cullPortals; extern unsigned int g_cullPortalCapacity; float *object_get_property(int,void*,int); int func_00116A90(int,int,int); void cull_collect_portals(int); g_cullPortalCount=0;g_cullPortalCapacity=0;g_cullPortals=0; float *x=object_get_property(D_00308158,&D_001D573C,0); if(x){g_cullPortalCapacity=(unsigned int)*x;} unsigned int n=g_cullPortalCapacity; if(n>0)g_cullPortals=(int*)func_00116A90(n*12,1,1); cull_collect_portals(D_00308158);}
 
 void func_00067D50(void)
 {
   extern int *g_cullPortals;
   int heap_free(...);
   extern undefined4 g_cullPortalCount;
-  extern undefined4 D_002F77B8;
+  extern undefined4 g_cullPortalCapacity;
   if (g_cullPortals != 0) {
     heap_free(g_cullPortals);
   }
   g_cullPortals = 0;
   g_cullPortalCount = 0;
-  D_002F77B8 = 0;
+  g_cullPortalCapacity = 0;
   return;
 }
 

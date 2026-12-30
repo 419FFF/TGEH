@@ -562194,6 +562194,7 @@
   "D_002F7730": "keyframe_node",
   "D_002F77B0": "g_cullPortals",
   "D_002F77B4": "g_cullPortalCount",
+  "D_002F77B8": "g_cullPortalCapacity",
   "D_002FA2EC": "mode_current",
   "D_002FA2F4": "mode_next",
   "D_002FB318": "g_screen_tints",
