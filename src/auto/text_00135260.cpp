@@ -398,7 +398,7 @@ void render_setup_present_parameters(P_00135A10 *param_1)
 {
   extern int g_present_params[17];
   extern int D_00332404, D_003323FC, D_003323EC, D_00332408, D_00332410, D_00332414, D_003323F0, D_0033240C, D_003323F4, D_00332418, D_003323F8;
-  extern int g_render_requested_width, D_00332324, D_003326C8, D_003326A4, D_00332430, D_003323E0;
+  extern int g_render_requested_width, g_render_requested_height, D_003326C8, D_003326A4, D_00332430, D_003323E0;
   extern unsigned xbox_get_video_flags(void);
   extern int xbox_get_video_standard(void);
   extern int __stdcall d3d_check_device_multisample_type(int, int, int, int, int);
@@ -467,7 +467,7 @@ void render_setup_present_parameters(P_00135A10 *param_1)
     D_003323F8 = 0x11;
   }
   g_render_requested_width = param_1->w;
-  D_00332324 = param_1->h;
+  g_render_requested_height = param_1->h;
   D_0033232C = param_1->w;
   D_0033228C = param_1->h;
   D_003326C8 = 0;
