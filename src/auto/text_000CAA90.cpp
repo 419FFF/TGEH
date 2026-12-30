@@ -49,11 +49,11 @@ void func_000CABE0(void)
 {
  extern float D_001D27F4,D_0031A9D8,float_0_0,float_1_0;
  extern int D_0031A9EC;
- int func_00116130(int,float);
+ int object_set_anim_frame(int,float);
  float value=D_001D27F4-D_0031A9D8;
  if(value<float_0_0) value=float_0_0;
  else if(value>float_1_0) value=float_1_0;
- func_00116130(D_0031A9EC,value*100.0f);
+ object_set_anim_frame(D_0031A9EC,value*100.0f);
 }
 
 void func_000CAC40(void)

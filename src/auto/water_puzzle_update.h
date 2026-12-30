@@ -338,7 +338,7 @@
   void node_set_matrix(int, float *, int);
 #endif
   void func_000F9C00(int, char *);
-  void func_00116130(int, float);
+  void object_set_anim_frame(int, float);
 #if K & 1
   __declspec(align(16)) float m[16];
 #else
@@ -628,7 +628,7 @@
 #define M89 m[8] = 0.0f; m[9] = 0.0f;
 #endif
     M89
-    func_00116130(g_waterPipeSounds[i], (float_1_0 - D_0031FD18[i]) * D_001D27FC);
+    object_set_anim_frame(g_waterPipeSounds[i], (float_1_0 - D_0031FD18[i]) * D_001D27FC);
 #ifndef L3DEC
 #define L3DEC (*(short *)(*(int *)(pipe + 0xe0) + 0x2a))--;
 #endif

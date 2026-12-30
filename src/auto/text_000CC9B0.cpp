@@ -101,7 +101,7 @@ void func_000CCDB0()
 {
  int find_object_by_name(...),func_0012F120(...),node_set_matrix(...),node_commit_matrix(...),func_000CB7B0(...),func_000CC190(...),func_000CAC40(...),func_000CAB50(...),func_000CB540(...);
  float* object_get_property(int,void*,int);
- void func_00116130(int,float);
+ void object_set_anim_frame(int,float);
  extern char D_001DAB0C,D_001DAAF8;extern unsigned char D_001DAA94;
  extern int D_00318D10,D_00318D14,D_001E4A3C,D_0031A950,D_0031765C,D_00317644,D_0031A9BC,D_0031AC54,D_0031AC4C,D_00308158,D_0031A9EC;
  extern char D_00318D1D,D_00318E31,D_0031A9E1,D_0031A9B5,D_0031AC48,D_0031AC49,D_0031AC4A,D_0031AC4B,D_001E4F18,D_001E4B50;
@@ -142,7 +142,7 @@ D_001E4AD4=D_001E4A9C;
   if(raw<float_0_0)clamped=float_0_0;
   else if(raw>float_1_0)clamped=float_1_0;
   else clamped=raw;
-  func_00116130(D_0031A9EC,clamped*D_001D27FC);
+  object_set_anim_frame(D_0031A9EC,clamped*D_001D27FC);
  }
 }
 #pragma optimize("", on)

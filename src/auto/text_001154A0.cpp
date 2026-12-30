@@ -439,7 +439,7 @@ void object_play_anim_range(int param_1, undefined4 param_2, undefined4 param_3,
 
 void _func_00116110(void *obj, int flag) { int _func_00115F60(...); _func_00115F60(*(void **)(*(char **) ((char *)obj + 4) + 8), flag); }
 
-void _func_00116130(void *obj, int flag) { int _func_00115FC0(...); _func_00115FC0(*(void **)(*(char **) ((char *)obj + 4) + 8), flag); }
+void object_set_anim_frame(void *obj, int flag) { int _func_00115FC0(...); _func_00115FC0(*(void **)(*(char **) ((char *)obj + 4) + 8), flag); }
 
 void func_00116150(void) {
     extern int D_00326788;

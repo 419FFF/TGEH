@@ -173,7 +173,7 @@ void __cdecl _func_000A8FD0(unsigned int v)
     extern float float_0_1, _D_001D28C0;
     extern int g_counterDigitWheels, _D_00312E10, _D_00312E14;
     extern int __cdecl _func_00116610(int);
-    extern int __cdecl _func_00116130(int, float);
+    extern int __cdecl object_set_anim_frame(int, float);
     float f[3];
     g_digitCounterValue = v;
     f[0] = (float)((v / 100) % 10) * float_0_1 - _D_001D28C0;
@@ -182,8 +182,8 @@ void __cdecl _func_000A8FD0(unsigned int v)
     _func_00116610(g_counterDigitWheels);
     _func_00116610(_D_00312E10);
     _func_00116610(_D_00312E14);
-    _func_00116130(g_counterDigitWheels, f[0] * 100.0f);
-    _func_00116130(_D_00312E10, f[1] * 100.0f);
-    _func_00116130(_D_00312E14, f[2] * 100.0f);
+    object_set_anim_frame(g_counterDigitWheels, f[0] * 100.0f);
+    object_set_anim_frame(_D_00312E10, f[1] * 100.0f);
+    object_set_anim_frame(_D_00312E14, f[2] * 100.0f);
 }
 

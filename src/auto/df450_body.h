@@ -13,7 +13,7 @@
   void node_set_matrix(int, void *, int);
   void node_set_enabled(int, int);
   void func_000F9C00(int, char *);
-  void func_00116130(int, float);
+  void object_set_anim_frame(int, float);
   __declspec(align(16)) float rot[16];
   __declspec(align(16)) float m[16];
   unsigned int i;
@@ -166,7 +166,7 @@
 
     m[8] = 0.0f;
     m[9] = 0.0f;
-    func_00116130(g_waterPipeSounds[i], (1.0f - D_0031FD18[i]) * 100.0f);
+    object_set_anim_frame(g_waterPipeSounds[i], (1.0f - D_0031FD18[i]) * 100.0f);
     (*(short *)(*(int *)(obj + 0xe0) + 0x2a))--;
   }
 

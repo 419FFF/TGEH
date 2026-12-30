@@ -302,7 +302,7 @@ static __forceinline void light_inline(char &flag, int mesh, int on)
   void node_set_matrix(int, void *, int);
   void node_set_enabled(int, int);
   void func_000F9C00(int, char *);
-  void func_00116130(int, float);
+  void object_set_anim_frame(int, float);
   __m128 dummy = _mm_setzero_ps();
   unsigned int i;
   int obj;
@@ -592,7 +592,7 @@ static __forceinline void light_inline(char &flag, int mesh, int on)
 
     m[8] = 0.0f;
     m[9] = 0.0f;
-    func_00116130(D_0031FDB4[i], (float_1_0 - D_0031FD18[i]) * D_001D27FC);
+    object_set_anim_frame(D_0031FDB4[i], (float_1_0 - D_0031FD18[i]) * D_001D27FC);
     (*((short *) ((*((int *) (obj + 0xe0))) + 0x2a)))--;
   }
 

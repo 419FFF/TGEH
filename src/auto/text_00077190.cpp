@@ -20,7 +20,7 @@ void draw_screen_quad(float, float, float, float, float *, float *, float *, flo
 void func_000688D0(void);
 void func_00063F30(int, float, float);
 void func_0012F120(float *);
-void func_00116130(int, float);
+void object_set_anim_frame(int, float);
 void func_000A2350(int, float);
 void node_set_matrix(int, void *, int);
 void func_00120B60(int, int);
