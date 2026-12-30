@@ -11,7 +11,7 @@ struct LDX_ { unsigned short pad; unsigned int lo; unsigned int hi; unsigned sho
 #pragma pack(pop)
 
 struct C_00147245 { unsigned int func_00147245(void); };
-struct C_0014726E { unsigned int func_0014726E(void); };
+struct C_0014726E { unsigned int xbox_get_video_flags(void); };
 extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
 extern unsigned int _D_0037C2E0;
 extern unsigned int _D_0037C300[];
