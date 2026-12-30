@@ -562364,6 +562364,7 @@
   "func_00091510": "effect_start",
   "func_00091B50": "particle_trail_update",
   "func_00091F00": "effect_set_x_rotation_minus_90",
+  "func_00091F30": "spin_attack_particles_init",
   "func_000935A0": "sparkle_emitter_init",
   "func_00094CB0": "trail_update_and_draw",
   "func_000951D0": "particle_emitter_init_alt",

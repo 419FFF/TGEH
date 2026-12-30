@@ -395,7 +395,7 @@ void effect_set_x_rotation_minus_90(int param_1)
   return;
 }
 
-void func_00091F30(int *param_1, int param_2)
+void spin_attack_particles_init(int *param_1, int param_2)
 {
   int mesh_alloc(...);
   float func_00131760(void);
