@@ -48,7 +48,7 @@ void func_000A81E0(void)
 void hub_update_mine_links(void)
 {
   int remove_area_link_by_name(...), find_area_by_name(...), add_manual_area_link(...);
-  extern undefined D_001D7A64;
+  extern undefined g_areaNameCtoMineA;
   extern undefined D_001D7A70;
   extern undefined D_001D7A5C;
   extern undefined D_001D7940;
@@ -57,11 +57,11 @@ void hub_update_mine_links(void)
   extern undefined D_001D7A1C;
   extern undefined D_001D7958;
   extern undefined D_001D7A10;
-  remove_area_link_by_name(&D_001D7A64,&D_001D7A70);
-  remove_area_link_by_name(&D_001D7A64,&D_001D7A5C);
-  add_manual_area_link(find_area_by_name(&D_001D7A64),find_area_by_name(&D_001D7940));
-  add_manual_area_link(find_area_by_name(&D_001D7A64),find_area_by_name(&D_001D79C8));
-  add_manual_area_link(find_area_by_name(&D_001D7A64),find_area_by_name(&D_001D79EC));
+  remove_area_link_by_name(&g_areaNameCtoMineA,&D_001D7A70);
+  remove_area_link_by_name(&g_areaNameCtoMineA,&D_001D7A5C);
+  add_manual_area_link(find_area_by_name(&g_areaNameCtoMineA),find_area_by_name(&D_001D7940));
+  add_manual_area_link(find_area_by_name(&g_areaNameCtoMineA),find_area_by_name(&D_001D79C8));
+  add_manual_area_link(find_area_by_name(&g_areaNameCtoMineA),find_area_by_name(&D_001D79EC));
   add_manual_area_link(find_area_by_name(&D_001D7A1C),find_area_by_name(&D_001D7940));
   add_manual_area_link(find_area_by_name(&D_001D7A1C),find_area_by_name(&D_001D79C8));
   add_manual_area_link(find_area_by_name(&D_001D7A1C),find_area_by_name(&D_001D79EC));
