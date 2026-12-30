@@ -10,7 +10,7 @@ void cube_update_trace_puzzle(void)
   extern char D_0031A954, g_cube_trace_complete, g_cube_trace_at_reset;
   extern int g_cube_puzzle_object, g_cube_sound_bank, g_cube_trace_state, D_0031A9D0, D_0031AA70, D_0031AA74, D_0031AA78;
   extern float g_cube_trace_progress;
-  extern char s_cube_buzzer, D_00317268;
+  extern char s_cube_buzzer, g_cube_trace_goal;
   int node_copy_front_matrix(int, void *);
   int func_0012F7A0(void *, void *);
   int cube_project_cursor_position(void *);
@@ -31,7 +31,7 @@ void cube_update_trace_puzzle(void)
       if (cube_pick_trace_line(target)) {
         g_cube_trace_progress = cube_nearest_trace_progress(target[0], target[1], target[2]);
         g_cube_trace_at_reset = 0;
-        if (vec3_point_distance(target, &D_00317268) < 1.5f) {
+        if (vec3_point_distance(target, &g_cube_trace_goal) < 1.5f) {
           g_cube_trace_progress = 0.99f;
           g_cube_trace_complete = 1;
         }
