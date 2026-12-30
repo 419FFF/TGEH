@@ -92,7 +92,7 @@ void update_slot_anim(int slot)
     int object_get_property(...);
     void anim_play(int, int, int, int, int, float);
     void func_000A23B0(int, float);
-    int func_001313C0(float);
+    int floor_float_to_int(float);
     extern char D_00314414[], D_00314370[], D_00314394[], D_00314544[], sAnimationFramesStand[], D_001D2ACC[];
     extern float frame_time;
     struct Range { unsigned int start, end; int speed; } *range;
@@ -115,7 +115,7 @@ void update_slot_anim(int slot)
     *(float *)(D_00314394 + slot_off) += speed * frame_time;
     if (*(float *)(D_00314394 + slot_off) > 1000.0f)
         *(float *)(D_00314394 + slot_off) -= 1000.0f;
-    int step = func_001313C0(*(float *)(D_00314394 + slot_off) * 0.004f);
+    int step = floor_float_to_int(*(float *)(D_00314394 + slot_off) * 0.004f);
     if (step != *(int *)(D_00314544 + slot_off)) {
         *(int *)(D_00314544 + slot_off) = step;
         func_000BB220(slot);

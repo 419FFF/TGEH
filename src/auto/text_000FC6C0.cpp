@@ -257,7 +257,7 @@ unsigned char func_000FCF70(undefined4 param_1, int *param_2)
 unsigned char func_000FCFA0(int unused, int *msg)
 {
   void node_copy_front_matrix(int, void *);
-  unsigned int func_001313C0(int);
+  unsigned int floor_float_to_int(int);
   void func_00115E70(int, int, void *);
   extern float g_time;
   __m128 dummy = _mm_setzero_ps();
@@ -266,7 +266,7 @@ unsigned char func_000FCFA0(int unused, int *msg)
   int state = *(int *)(obj + 0x158);
   node_copy_front_matrix(obj, matrix);
   float saved = g_time;
-  for (unsigned int i = 0; i < func_001313C0(*(int *)msg[3]); ++i) {
+  for (unsigned int i = 0; i < floor_float_to_int(*(int *)msg[3]); ++i) {
     func_00115E70(state, obj, matrix);
     g_time += 1.0f / 60.0f;
   }
@@ -565,10 +565,10 @@ unsigned char func_000FD510(int unused, int **msg)
 
 unsigned char func_000FD5D0(int unused, int **msg)
 {
-  int func_001313C0(int);
+  int floor_float_to_int(int);
   void func_000F3250(int);
   void func_0009A0D0(int);
-  func_000F3250(func_001313C0(*msg[1]));
+  func_000F3250(floor_float_to_int(*msg[1]));
   func_0009A0D0(2);
   return 1;
 }

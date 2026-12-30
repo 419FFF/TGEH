@@ -350,7 +350,7 @@ void func_000862D0(void)
 {
   extern float D_001E3F94, g_time, D_002FDDC4, D_002FDDC8, D_002FDDD0, D_002FDDD4;
   extern int D_002FDDCC;
-  int func_001313C0(float);
+  int floor_float_to_int(float);
   float Sin(float);
   float Cos(float);
   float dt;
@@ -366,7 +366,7 @@ void func_000862D0(void)
     dt = 0.0f;
     D_001E3F94 = g_time;
   }
-  D_002FDDCC = func_001313C0(D_002FDDC4);
+  D_002FDDCC = floor_float_to_int(D_002FDDC4);
   D_002FDDC8 += dt * 0.1f;
   if (D_002FDDC8 > 1.0f) {
     D_002FDDC8 -= 1.0f;

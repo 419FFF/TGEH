@@ -167,7 +167,7 @@ void func_000AA470(void)
   extern float D_00313088, D_0031309C;
   extern int D_003130A4, D_00313164;
   extern char D_00313168, D_003130B8;
-  int func_001313C0(float);
+  int floor_float_to_int(float);
   int func_0012F120(...);
   int func_0012FD80(void *, float);
   int vec3_sub_in_place(...);
@@ -179,9 +179,9 @@ void func_000AA470(void)
 
   if (D_003130F8 != 0 && D_003080AC == 1) {
     D_00313088 = D_0031309C * 0.04f + D_00313088;
-    float turns = (float)func_001313C0(D_00313088 * (1.0f / 60.0f));
+    float turns = (float)floor_float_to_int(D_00313088 * (1.0f / 60.0f));
     float minutes = D_00313088 - turns * 60.0f;
-    turns = (float)func_001313C0(D_00313088 * (1.0f / 720.0f));
+    turns = (float)floor_float_to_int(D_00313088 * (1.0f / 720.0f));
     float hours = D_00313088 * (1.0f / 60.0f) - turns * 12.0f;
     func_0012F120(rot);
     func_0012FD80(rot, (minutes + 30.0f) * 0.104719755f);
@@ -203,13 +203,13 @@ void func_000AA470(void)
 }
 
 void _func_000AA640(unsigned int *out1,unsigned int *out2){
- int func_001313C0(float); int func_00131460(float);
+ int floor_float_to_int(float); int func_00131460(float);
  extern float D_00313088; extern unsigned char D_003130F8;
- float r=D_00313088-(float)func_001313C0(D_00313088*0.016666668f)*60.0f;
- float n=(float)func_001313C0(D_00313088*0.0013888889f);
+ float r=D_00313088-(float)floor_float_to_int(D_00313088*0.016666668f)*60.0f;
+ float n=(float)floor_float_to_int(D_00313088*0.0013888889f);
  float c=D_00313088*0.016666668f-n*12.0f;
  *out1=func_00131460(r);
- *out2=func_001313C0(c);
+ *out2=floor_float_to_int(c);
  D_003130F8=0;
 }
 void _func_000AA6E0(int value)

@@ -20,7 +20,7 @@ void draw_state_message(void)
   void func_00120F80(float, float);
   char func_000B5650(int);
   void func_00120E50(float, float);
-  int func_001313C0(float);
+  int floor_float_to_int(float);
   int func_00121990(...);
   int get_localized_string(...);
   float alpha;
@@ -41,7 +41,7 @@ void draw_state_message(void)
         func_00120E50(320.0f, 184.0f);
       else
         func_00120E50(320.0f, 232.0f);
-      func_00121990(&D_001DA8BC, func_001313C0(6.0f - D_00313EF8));
+      func_00121990(&D_001DA8BC, floor_float_to_int(6.0f - D_00313EF8));
     }
     break;
   case 4:
@@ -61,7 +61,7 @@ void draw_state_message(void)
     if (D_00313EFC > start + 2.67f)
       alpha = (end - D_00313EFC) * length;
     else if (D_00313EFC > start + 0.33f)
-      alpha = (float)(func_001313C0((D_00313EFC - 0.33f) * 6.41025591f) & 1);
+      alpha = (float)(floor_float_to_int((D_00313EFC - 0.33f) * 6.41025591f) & 1);
     else if (D_00313EFC > start)
       alpha = (D_00313EFC - start) * length;
     if (alpha > 0.01f) {
@@ -80,7 +80,7 @@ void draw_state_message(void)
     }
     if (D_00313EFC < 3.0f) {
       func_00120E50(320.0f, 232.0f);
-      func_00121990(&D_001DBAE8, func_001313C0(D_00313EFC + 0.999f));
+      func_00121990(&D_001DBAE8, floor_float_to_int(D_00313EFC + 0.999f));
     }
     break;
   }

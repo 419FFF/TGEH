@@ -516,7 +516,7 @@ unsigned char _func_000FB360(int a, int *p)
     return 1;
 }
 
-unsigned char _func_000FB380(int a,int*p){int func_001313C0(unsigned int);int func_0009A8D0(int,int);extern float D_001D290C;int x=func_001313C0(*(unsigned int*)p[1]);int y=func_001313C0(*(unsigned int*)p[3]);int z=func_0009A8D0(y,x);*(float*)p[1]=(unsigned int)z;return 1;}
+unsigned char _func_000FB380(int a,int*p){int floor_float_to_int(unsigned int);int func_0009A8D0(int,int);extern float D_001D290C;int x=floor_float_to_int(*(unsigned int*)p[1]);int y=floor_float_to_int(*(unsigned int*)p[3]);int z=func_0009A8D0(y,x);*(float*)p[1]=(unsigned int)z;return 1;}
 
 bool func_000FB3D0(int p, int q)
 {

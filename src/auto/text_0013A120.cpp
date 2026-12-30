@@ -29,7 +29,7 @@ extern "C" double __cdecl pow(double, double);
 
 static __declspec(noinline) void _func_0013A120(S960 *s, float p)
 {
-  int _func_001313C0(float);
+  int floor_float_to_int(float);
   void __stdcall _func_001AF961(int, int);
   float v;
 
@@ -43,7 +43,7 @@ static __declspec(noinline) void _func_0013A120(S960 *s, float p)
       else if (v < -10000.0f)
         v = -10000.0f;
     }
-    _func_001AF961(s->g, _func_001313C0(v));
+    _func_001AF961(s->g, floor_float_to_int(v));
   }
 }
 

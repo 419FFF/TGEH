@@ -153,7 +153,7 @@ void func_00021900(int obj)
 {
  extern char str_seen_heard_attack, D_001D3314, D_001D2A30, D_001D2AA4, D_001D3304, D_001D32F4, D_001D32E4, D_001D32D8, D_001D32CC, D_0000FFFF; extern int D_00307D10;
  int *func_00116A90(...); int node_copy_front_matrix(...); float angle_from_xz(float, float); int func_0012F7A0(...); int *object_find_named_target(...); int *func_0009C7A0(...);
- int func_00048720(...); int func_00048820(...); int func_00045CC0(...); float func_0012EA60(...); int func_000A22B0(int, int, int, int, float, int); int func_001313C0(...); int func_00110300(...);
+ int func_00048720(...); int func_00048820(...); int func_00045CC0(...); float func_0012EA60(...); int func_000A22B0(int, int, int, int, float, int); int floor_float_to_int(...); int func_00110300(...);
  struct Vec { float x, y, z;
   __forceinline void set(float a, float b, float c) { x = a; y = b; z = c; }
   __forceinline void copy(const Vec &v) { x = v.x; y = v.y; z = v.z; } };
@@ -204,7 +204,7 @@ void func_00021900(int obj)
  if (found) len = *(float *)found; else len = 24.0f;
  func_000A22B0(obj + 0x64, 2, 0, (int)&D_0000FFFF, len, 0);
  found = func_0009C7A0(obj, &D_001D32D8, 0);
- state[0x1a] = func_001313C0(*found);
+ state[0x1a] = floor_float_to_int(*found);
  n = (Node *)func_00110300(*(int *)(obj + 0x2c), &D_001D32CC, 0);
  n->flags &= 0xfffb;
 }

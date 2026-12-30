@@ -224,7 +224,7 @@ void _func_00093D80(void)
 {
     extern float D_001E45FC, g_time, D_00306E74;
     extern int D_00306E78;
-    int func_001313C0(float);
+    int floor_float_to_int(float);
 
     if (D_001E45FC >= 0.0f) {
         float dt = g_time - D_001E45FC;
@@ -236,7 +236,7 @@ void _func_00093D80(void)
     } else {
         D_001E45FC = g_time;
     }
-    D_00306E78 = func_001313C0(D_00306E74);
+    D_00306E78 = floor_float_to_int(D_00306E74);
 }
 
 #pragma optimize("y", on)
@@ -260,7 +260,7 @@ void func_00093E00(int param_1)
   extern float D_001D2BF4;
   float Cos(float);
   extern float float_4_0;
-  int func_001313C0(float);
+  int floor_float_to_int(float);
   int flush_vertex(...);
   extern S_00306E68_row g_vertex_x;
   int func_00137A90(float,float);
@@ -307,7 +307,7 @@ void func_00093E00(int param_1)
       y=Cos(y*0.0245436728f)*D_001D2BF4;
       float ua=(x+uv[a*2])*float_4_0;
       float va=(y+uv[a*2+1])*float_4_0;
-      float originU=(float)func_001313C0(ua), originV=(float)func_001313C0(va);
+      float originU=(float)floor_float_to_int(ua), originV=(float)floor_float_to_int(va);
       x=xs[b]+phase;
       if(x>255.0f) x-=255.0f;
       y=ys[b]+phase;

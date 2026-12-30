@@ -41,7 +41,7 @@ extern "C" double __cdecl tan(double);
 #pragma optimize("p", on)
 
 #pragma optimize("p", off)
-int func_001313C0(float x) {
+int floor_float_to_int(float x) {
     unsigned int u = *(unsigned int *)&x;
     int sh = 0x9d - ((u >> 23) & 0xff);
     if ((unsigned int)sh > 0x1f) sh = 0x1f;

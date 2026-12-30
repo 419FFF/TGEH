@@ -55,7 +55,7 @@ unsigned char func_000FB720(unsigned int param_1, int p) { int find_area_by_name
 
 unsigned char func_000FB760(unsigned int param_1,int *p) { int func_00124BE0(...); int a=*p,b=*(int*)(a+0x60); if(b)func_00124BE0(b,*(int*)p[3]); return 1; }
 
-unsigned char func_000FB780(unsigned int param_1,int *p){int func_001313C0(...),func_00124BB0(...);int v=func_001313C0(*(int*)p[3]);if(v==0){func_00124BB0(*(int*)(*p+0x60),0);return 1;}func_00124BB0(*(int*)(*p+0x60),1);return 1;}
+unsigned char func_000FB780(unsigned int param_1,int *p){int floor_float_to_int(...),func_00124BB0(...);int v=floor_float_to_int(*(int*)p[3]);if(v==0){func_00124BB0(*(int*)(*p+0x60),0);return 1;}func_00124BB0(*(int*)(*p+0x60),1);return 1;}
 
 unsigned char func_000FB7C0(int param_1, int *param_2)
 {
@@ -247,9 +247,9 @@ unsigned char func_000FC220(unsigned int a,int *p){int func_001060A0(...);int fu
 
 char func_000FC260(void *param_1, int *param_2)
 {
-  int func_001313C0(int);
+  int floor_float_to_int(int);
   int func_000A8FD0(int);
-  func_000A8FD0(func_001313C0(*(int *)*(int **)((char *)param_2 + 4)));
+  func_000A8FD0(floor_float_to_int(*(int *)*(int **)((char *)param_2 + 4)));
   return 1;
 }
 
@@ -285,7 +285,7 @@ char func_000FC320(int unused, int **args)
     void func_00099D70(int, int, int, int);
     void func_00099DA0(int, int, int, int);
     void func_00099DD0(int, int, int, int);
-    int func_001313C0(int);
+    int floor_float_to_int(int);
     volatile int c;
     volatile int b;
     volatile int a;
@@ -293,7 +293,7 @@ char func_000FC320(int unused, int **args)
     b = *args[5];
     c = *args[7];
     volatile int d = *args[9];
-    switch (func_001313C0(*args[1])) {
+    switch (floor_float_to_int(*args[1])) {
     case 1: func_00099D40(a, b, c, d); return 1;
     case 2: func_00099D70(a, b, c, d); return 1;
     case 3: func_00099DA0(a, b, c, d); return 1;

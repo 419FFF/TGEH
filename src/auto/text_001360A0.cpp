@@ -21,7 +21,7 @@ extern short D_00332320, D_00332318;
 extern float D_001DF788, D_001DF784, D_001DF780, float_1_0, float_half;
 extern int D_0033232C, D_0033228C, D_00332454, D_00332434, D_00332438, D_0033243C, D_00332440, D_00332444, D_00332448;
 extern int D_003321C0;
-int func_001313C0(float);
+int floor_float_to_int(float);
 void func_0012F120(float *);
 void __stdcall func_0014B4E0(void*);
 int func_00131460(float);

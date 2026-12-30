@@ -34,7 +34,7 @@ extern "C" void func_000A40A0(int, int);
 extern "C" void func_000A2890(int);
 extern "C" void func_000A2850(int);
 extern "C" void func_00021F20(int);
-extern "C" int func_001313C0(float);
+extern "C" int floor_float_to_int(float);
 extern "C" void func_000A4120(int);
 extern "C" void func_00107C40(int, int, int);
 extern "C" void func_0008A230(int, int);
@@ -231,7 +231,7 @@ void func_00022020(int actor)
             func_000A40A0(walk[0x1a] - 4, 2);
             break;
           case 2:
-            func_000A4120(func_001313C0(count));
+            func_000A4120(floor_float_to_int(count));
             break;
         }
       }

@@ -71,7 +71,7 @@ void func_0001CC10(char *obj)
    instance setup. Returns the new object. */
 char *_func_0001CE80(char *input, int param)
 {
-    int func_00116A90(...), func_0009C7A0(...), func_001313C0(...), particle_mesh_create(...), stricmp_ci(...), func_0011E7E0(...), func_00117100(...), func_0011E800(...), func_00117130(...), particle_system_create(...), particle_mesh_set_system(...), func_0001D2D0(...), func_0011E3A0(...), func_0011E9E0(...), func_0001CC10(...);
+    int func_00116A90(...), func_0009C7A0(...), floor_float_to_int(...), particle_mesh_create(...), stricmp_ci(...), func_0011E7E0(...), func_00117100(...), func_0011E800(...), func_00117130(...), particle_system_create(...), particle_mesh_set_system(...), func_0001D2D0(...), func_0011E3A0(...), func_0011E9E0(...), func_0001CC10(...);
     void func_0001C990(char *);
     extern char D_001D2DDC, D_001D302C, D_001D3024, D_001D301C, D_001D3014, D_001D3008, D_001D2F4C, D_001D2F40, D_001D2F38, D_001D2F30, D_001D2F28;
     extern float float_0_0;
@@ -86,7 +86,7 @@ char *_func_0001CE80(char *input, int param)
     state[0] = 0; state[1] = 0; state[2] = 0; state[3] = 0; state[10] = 3; state[11] = 3; state[12] = 3; state[13] = 3; state[16] = 0; state[22] = 0; state[21] = 0; state[23] = 0;
     char *src = *(char **)func_0009C7A0(obj, &D_001D2DDC, 0), *dst = config.bytes;
     char c; do { c = *src++; *dst++ = c; } while (c);
-    state[25] = func_001313C0(*(int *)func_0009C7A0(obj, &D_001D302C, 0));
+    state[25] = floor_float_to_int(*(int *)func_0009C7A0(obj, &D_001D302C, 0));
     state[28] = 10;
     float *v = (float *)func_0009C7A0(obj, &D_001D3024, 0);
     if (v) { double value = *v; if (float_0_0 != value) state[28] &= ~8; }
@@ -117,7 +117,7 @@ Obj1D160 *func_0001D160(Obj1D160 *param_1)
   int func_00116A90(...);
   int func_0009C7A0(...);
   extern char D_001D302C, D_001D301C, D_001D3008, D_001D3014;
-  int func_001313C0(...);
+  int floor_float_to_int(...);
   int func_000934A0(...);
   int func_0011E9E0(...);
   int func_000688D0(...);
@@ -136,7 +136,7 @@ Obj1D160 *func_0001D160(Obj1D160 *param_1)
   *(Base1D160 *)obj = *(Base1D160 *)param_1;
   obj->b12 = 4;
   memset(&a, 0, sizeof(a));
-  a.a = func_001313C0(*(int *)func_0009C7A0(obj, &D_001D302C, 0));
+  a.a = floor_float_to_int(*(int *)func_0009C7A0(obj, &D_001D302C, 0));
   a.d = 10;
   prop = (int *)func_0009C7A0(obj, &D_001D301C, 0);
   if (prop != 0 && *prop == 0x40000000) {

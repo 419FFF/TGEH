@@ -276,7 +276,7 @@ void func_00090F20(void)
 
 void func_00091050(void) { extern int g_sleepyZsSlots,D_003041BC; int func_001160B0(...),func_00110760(...); int *p=&g_sleepyZsSlots; do {func_001160B0(p[1]);func_00110760(p[0]);p+=5;}while((int)p<(int)&D_003041BC); }
 
-void func_00091080(void) { extern int D_003041E0; extern unsigned char D_003041E4[]; extern int D_003041BC[]; extern float D_001D4210,D_001D27AC,float_5_0,float_6_0; float Sin(int); int func_001313C0(float); int i; if(D_003041E0){for(i=0;i<8;i++){float a=(float)D_003041BC[i]*D_001D27AC*D_001D4210;D_003041E4[i]=(unsigned char)((float)func_001313C0(Sin(*(int*)&a)*float_5_0)+float_6_0);if(++D_003041BC[i]>0x28)D_003041BC[i]=0;}}D_003041E0=0;}
+void func_00091080(void) { extern int D_003041E0; extern unsigned char D_003041E4[]; extern int D_003041BC[]; extern float D_001D4210,D_001D27AC,float_5_0,float_6_0; float Sin(int); int floor_float_to_int(float); int i; if(D_003041E0){for(i=0;i<8;i++){float a=(float)D_003041BC[i]*D_001D27AC*D_001D4210;D_003041E4[i]=(unsigned char)((float)floor_float_to_int(Sin(*(int*)&a)*float_5_0)+float_6_0);if(++D_003041BC[i]>0x28)D_003041BC[i]=0;}}D_003041E0=0;}
 
 // Restart the lowest-sequence SleepyZs emitter above the actor's bone, keeping it upright.
 void spawn_sleepy_zs(int actor, unsigned int boneIndex, float heightOffset)

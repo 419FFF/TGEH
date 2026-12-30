@@ -221,7 +221,7 @@ void func_001215E0(unsigned int first, char *text)
     void func_001378E0(int, int);
     void func_00121140(unsigned char *);
     void end_vertex_batch(void);
-    void func_001313C0(float);
+    void floor_float_to_int(float);
     int left, top, right, bottom;
     float line_width;
     float start_x, start_y;
@@ -232,7 +232,7 @@ void func_001215E0(unsigned int first, char *text)
 
     func_00137060(&left, &top, &right, &bottom);
     func_00137090((int)D_0032B6E4, (int)D_0032B6E8, (int)*(float *)&text_wrap_width, (int)D_001E7D3C);
-    func_001313C0(D_001E7D3C / line_height());
+    floor_float_to_int(D_001E7D3C / line_height());
     if (D_0032B6FC == 1 || D_0032B6FC == 2) {
         line_no = 0;
         for (cur = text; cur != 0; line_no++) {
@@ -369,7 +369,7 @@ char func_00121B50(short *coords, float *corners, int matrixSet, float scale)
 {
   extern float D_001E7D70[], D_001DF668, D_001DF664;
   int vec3_local_to_world(float *, float *, int);
-  short func_001313C0(float);
+  short floor_float_to_int(float);
   float m[8][4];
   float minDot, dot;
   int i;
@@ -390,7 +390,7 @@ char func_00121B50(short *coords, float *corners, int matrixSet, float scale)
     minDot = minDot * scale;
     if (minDot > D_001DF668) return 0;
     if (minDot < D_001DF664) minDot = -32767.0f;
-    *coords = func_001313C0(minDot);
+    *coords = floor_float_to_int(minDot);
     coords++;
   }
   return 1;
@@ -425,9 +425,9 @@ static __declspec(noinline) void box_corners(float *src, float *dst)
 /* The callers below pass _func_00121AD0 its matrix in edi, as the compiler does for a static. */
 #define add_hit_triangle _func_00121AD0
 
-unsigned char func_00121DB0(short*out,float bias,int *v,float scale){extern float D_001E7D70,D_001E7D74,D_001E7D78,D_001DF668,D_001DF664;int func_001313C0(float);float x=*(float*)((char*)v+0x30),y=*(float*)((char*)v+0x34),z=*(float*)((char*)v+0x38);for(unsigned i=0;i<0x138;i+=12){float q=(z*(*(float*)((char*)&D_001E7D78+i))+y*(*(float*)((char*)&D_001E7D74+i))+x*(*(float*)((char*)&D_001E7D70+i))-bias)*scale;if(q>D_001DF668)return 0;if(q<D_001DF664)q=-32767.0f;*out++=(short)func_001313C0(q);}return 1;}
+unsigned char func_00121DB0(short*out,float bias,int *v,float scale){extern float D_001E7D70,D_001E7D74,D_001E7D78,D_001DF668,D_001DF664;int floor_float_to_int(float);float x=*(float*)((char*)v+0x30),y=*(float*)((char*)v+0x34),z=*(float*)((char*)v+0x38);for(unsigned i=0;i<0x138;i+=12){float q=(z*(*(float*)((char*)&D_001E7D78+i))+y*(*(float*)((char*)&D_001E7D74+i))+x*(*(float*)((char*)&D_001E7D70+i))-bias)*scale;if(q>D_001DF668)return 0;if(q<D_001DF664)q=-32767.0f;*out++=(short)floor_float_to_int(q);}return 1;}
 
-unsigned char func_00121E60(short*out,float*a,float*b,float scale){extern float D_001E7D70[],D_001E7D74[],D_001E7D78[],D_001DF668,D_001DF664;extern short func_001313C0(float);
+unsigned char func_00121E60(short*out,float*a,float*b,float scale){extern float D_001E7D70[],D_001E7D74[],D_001E7D78[],D_001DF668,D_001DF664;extern short floor_float_to_int(float);
  for(unsigned i=0;i<0x138;i+=12){
   float vx=*(float*)((char*)D_001E7D70+i);
   float vy=*(float*)((char*)D_001E7D74+i);
@@ -440,7 +440,7 @@ unsigned char func_00121E60(short*out,float*a,float*b,float scale){extern float 
   v*=scale;
   if(v>D_001DF668) return 0;
   if(v<D_001DF664) v=-32767.0f;
-  *out++=func_001313C0(v);
+  *out++=floor_float_to_int(v);
  }
  return 1;}
 

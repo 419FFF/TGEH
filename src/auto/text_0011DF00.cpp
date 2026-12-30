@@ -130,7 +130,7 @@ bool particle_emitter_update(void* instance, void* model, float* pose)
     extern char D_003281E8;
     extern float g_time;
     void func_0011D450(void*, unsigned, float, float*, void*);
-    int func_001313C0(float);
+    int floor_float_to_int(float);
     void func_0011D310(float*, int, float*);
     void vec3_rotate(void*, const void*);
     void vec3_scale(float*, const float*, float);
@@ -167,7 +167,7 @@ bool particle_emitter_update(void* instance, void* model, float* pose)
                     *(float*)(emitter + 0x178) -= delta;
                 } else {
                     remaining = delta - *(float*)(emitter + 0x178);
-                    int spawned = func_001313C0(remaining * *(float*)(emitter + 0x148)) + 1;
+                    int spawned = floor_float_to_int(remaining * *(float*)(emitter + 0x148)) + 1;
                     *(float*)(emitter + 0x178) = spawned * *(float*)(emitter + 0x14c) + *(float*)(emitter + 0x178) - delta;
                 }
             }

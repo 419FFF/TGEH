@@ -36,7 +36,7 @@ void totem_update_steam(void)
   extern char D_001D8F64, D_001D8FA4, D_001D8F58;
   extern int D_0031429C, D_00314174;
   void sound_stop(...);
-  int func_001313C0(float);
+  int floor_float_to_int(float);
   void vec3_sub(float *, char *, char *);
   void vec3_rotate(float *, char *);
   void vec3_add_to(float *, char *);
@@ -64,7 +64,7 @@ void totem_update_steam(void)
   t = *(float *)(ent + 0x134) * 0.159154937f;
   saved = base;
   t = t + float_0_1;
-  t = t - func_001313C0(t);
+  t = t - floor_float_to_int(t);
   reset = 1;
   if (*(int *)(base + 0x27b0) == 1) {
     p = (float *)(base + 0x157c);

@@ -51,7 +51,7 @@ void _func_00064F40(void)
   extern float D_001D55AC, float_1_0, float_0_0;
   extern int keyframe_target, keyframe_node;
   extern char D_001E3B48[], D_001E3C00[], D_001D5598[], D_002F76B0[];
-  int func_001313C0(int);
+  int floor_float_to_int(int);
   float Cos(float);
   float Sin(float);
   int node_set_enabled(...);
@@ -82,7 +82,7 @@ void _func_00064F40(void)
       keyframe_time += 0.0299999993f;
       if (keyframe_time > float_1_0) keyframe_time = 1.0f;
       blend = keyframe_time * 4.0f;
-      seg = func_001313C0(*(int *)&blend);
+      seg = floor_float_to_int(*(int *)&blend);
       seg_clamped = seg + 1;
       if (seg_clamped > 4) seg_clamped = 4;
       blend = blend - (float)(unsigned int)seg;

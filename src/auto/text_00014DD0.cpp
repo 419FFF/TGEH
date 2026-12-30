@@ -29,7 +29,7 @@ void func_00014DD0(char *obj)
   void func_0012E6D0(void *, void *, void *);
   float func_0012E940(void *);
   float sqrt_f(float);
-  int func_001313C0(float);
+  int floor_float_to_int(float);
   void MatrixStore(void *, void *);
   void func_0012F120(void *);
   void matrix_set_euler_rotation(void *, float, float, float);
@@ -85,7 +85,7 @@ void func_00014DD0(char *obj)
     }
     s->timer -= frame_time;
     if (s->timer <= 0.0f) {
-      int n = func_001313C0(func_0012E940(&step) / *(float *)(obj + 0xf8) * 0.95f) + 1;
+      int n = floor_float_to_int(func_0012E940(&step) / *(float *)(obj + 0xf8) * 0.95f) + 1;
       MatrixStore(&m3, &m);
       func_0012ED20(&dstep, &step, 1.0f / (float)n);
       for (int i = 0; i < n; i++) {
@@ -190,7 +190,7 @@ void func_00014DD0(char *obj)
     }
     s->timer -= frame_time;
     if (s->timer <= 0.0f) {
-      int n = func_001313C0(func_0012E940(&step) / *(float *)(obj + 0xfc) * 0.95f) + 1;
+      int n = floor_float_to_int(func_0012E940(&step) / *(float *)(obj + 0xfc) * 0.95f) + 1;
       MatrixStore(&m4, &m);
       func_0012ED20(&dstep, &step, 1.0f / (float)n);
       for (int i = 0; i < n; i++) {

@@ -271,12 +271,12 @@ void func_0013B280(undefined4 *param_1, char param_2)
 int _func_0013B2B0(int *param_1, float param_2)
 {
     int __stdcall func_00109CF3(int, int);
-    int func_001313C0(float);
+    int floor_float_to_int(float);
     if (param_2 < 0.0f) {
         func_00109CF3(*param_1, -1);
         return 0;
     }
-    return func_00109CF3(*param_1, func_001313C0(param_2 * 1000.0f)) == 0x102;
+    return func_00109CF3(*param_1, floor_float_to_int(param_2 * 1000.0f)) == 0x102;
 }
 
 void func_0013B300(undefined4 *param_1)
@@ -513,13 +513,13 @@ extern "C" double __cdecl pow(double, double);
 #pragma intrinsic(pow)
 void func_0013BA90(float x) {
     extern int _D_00334E34;
-    int _func_001313C0(float);
+    int floor_float_to_int(float);
     x = -(float)pow(10.0, 3.80618f - x * 3.80618f);
     if (x > 0.0f)
         x = 0.0f;
     else if (x < -10000.0f)
         x = -10000.0f;
-    _D_00334E34 = _func_001313C0(x);
+    _D_00334E34 = floor_float_to_int(x);
     if (_D_00334E34 > 0)
         _D_00334E34 = 0;
     else if (_D_00334E34 < -10000)

@@ -158,11 +158,11 @@ float func_000C8100(float x)
   extern float D_0031625C[];
   float new_var;
   extern float D_00316260[];
-  int func_001313C0(float);
+  int floor_float_to_int(float);
   int i;
   float d;
   x = x / D_00316218;
-  d = (x - func_001313C0(x)) * D_00316218;
+  d = (x - floor_float_to_int(x)) * D_00316218;
   i = 0;
   if (D_00316214 > 0)
   {

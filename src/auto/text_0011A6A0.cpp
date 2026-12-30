@@ -16,7 +16,7 @@ extern int g_meshNodeType;
 void func_0011A6A0(char on) { extern unsigned char D_003268C4; extern float g_time; extern float D_003268CC; extern float D_003268C8; if(on) { if(D_003268C4==0) { int t=*(int*)&g_time; D_003268C4=1; *(int*)&D_003268CC=t; D_003268C8=0; return; } } else if(D_003268C4==1) { D_003268C8=g_time-D_003268CC; D_003268C4=0; D_003268CC=0; } }
 
 #pragma optimize("y", on)
-void _func_0011A700(float *p,int q){extern char D_003268C4;extern float D_003268CC,g_time,D_003268C8;extern void _func_0012F120(void*);extern int _func_001313C0(float);extern void _func_0013BB50(...);float f;__declspec(align(16)) float m[16];if(D_003268C4)f=D_003268CC;else f=g_time-D_003268C8;_func_0012F120(m);m[8]=f*p[0];m[9]=f*p[1];m[8]-=(float)_func_001313C0(m[8]);m[9]-=(float)_func_001313C0(m[9]);_func_0013BB50(q,m);}
+void _func_0011A700(float *p,int q){extern char D_003268C4;extern float D_003268CC,g_time,D_003268C8;extern void _func_0012F120(void*);extern int floor_float_to_int(float);extern void _func_0013BB50(...);float f;__declspec(align(16)) float m[16];if(D_003268C4)f=D_003268CC;else f=g_time-D_003268C8;_func_0012F120(m);m[8]=f*p[0];m[9]=f*p[1];m[8]-=(float)floor_float_to_int(m[8]);m[9]-=(float)floor_float_to_int(m[9]);_func_0013BB50(q,m);}
 void func_0011A7A0(int param_1)
 {
     int func_0012F120(...);

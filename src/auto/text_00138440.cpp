@@ -535,7 +535,7 @@ void func_00139460(int p, float v)
     extern float D_001DF7D8;
     extern double D_001DF7E0;
     float func_0013ADC0(int);
-    int func_001313C0(float);
+    int floor_float_to_int(float);
     void __stdcall func_001AFA11(int, int);
     if (v < float_0_0) {
         v = 0.0f;
@@ -560,7 +560,7 @@ void func_00139460(int p, float v)
             v = -10000.0f;
         }
     }
-    func_001AFA11(*(int *)(p + 0x9c), func_001313C0(v));
+    func_001AFA11(*(int *)(p + 0x9c), floor_float_to_int(v));
 }
 
 int func_00139570(int param_1)

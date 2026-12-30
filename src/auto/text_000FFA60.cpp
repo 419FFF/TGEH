@@ -258,7 +258,7 @@ void func_00100400(undefined4 param_1, undefined2 param_2, undefined2 param_3)
 }
 
 #pragma optimize("y", on)
-unsigned char func_00100430(int a,int b){int func_0011BDD0(...);float func_001165C0(...);extern float D_001D314C;int func_00129C70(...);extern int D_00326898;int func_0012F120(...);int func_001313C0(float);int func_0013BB50(...);
+unsigned char func_00100430(int a,int b){int func_0011BDD0(...);float func_001165C0(...);extern float D_001D314C;int func_00129C70(...);extern int D_00326898;int func_0012F120(...);int floor_float_to_int(float);int func_0013BB50(...);
   float value;
   __declspec(align(16)) float temp[16];
   int item;
@@ -272,7 +272,7 @@ unsigned char func_00100430(int a,int b){int func_0011BDD0(...);float func_00116
   func_0012F120(temp);
   slot=&temp[8+*(unsigned short*)(a+0x50)];
   *slot=value;
-  d=func_001313C0(value);
+  d=floor_float_to_int(value);
   temp[8+*(unsigned short*)(a+0x50)]=(float)(*slot-d);
   func_0013BB50(*(int*)(*(int*)(item+4)+8+*(unsigned short*)(a+0x52)*4),temp);
   --*(short*)(*(int*)(b+0xe0)+0x2a);

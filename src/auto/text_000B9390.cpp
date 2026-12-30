@@ -460,7 +460,7 @@ void func_000B9EE0(int kart)
   int node_copy_front_matrix(...);
   int vec3_sub_out(...);
   int vec3_world_to_local(...);
-  int func_001313C0(float);
+  int floor_float_to_int(float);
   float fabs_f(float);
   int sound_find_by_path(...);
   int func_00103990(...);
@@ -478,7 +478,7 @@ void func_000B9EE0(int kart)
   node_copy_front_matrix(*(int *)(track + 0x2c), &track_xf);
   node_copy_front_matrix(*(int *)(*(int *)(D_00314414 + kart * 0x1f0) + 0x2c), &kart_xf);
   vec3_sub_out(&kart_from_track, &kart_xf.pos, &track_xf.pos);
-  whole = func_001313C0(D_00314338[kart]);
+  whole = floor_float_to_int(D_00314338[kart]);
   checkpoint = whole % 10;
   lap = (whole - checkpoint) / 10;
   fraction = D_00314338[kart] - (float)whole + D_001D2BB4;

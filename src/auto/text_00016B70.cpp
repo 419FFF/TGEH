@@ -86,7 +86,7 @@ void func_00016B70(void *param_1)
   void func_0001B520(void *, int, int);
   int func_0013F2E9(char *, const char *);
   void func_000B7810(void);
-  int func_001313C0(float);
+  int floor_float_to_int(float);
   void node_set_enabled(int, int);
   void node_set_matrix(int, void *, int);
 
@@ -214,7 +214,7 @@ void func_00016B70(void *param_1)
     extern float D_001D27B4, float_5_0, D_001D2B60;
     float left = p->dropTime - g_game_time;
     float fade = left * D_001D27B4;
-    int ticks = func_001313C0(left * D_001D2B60 * float_5_0);
+    int ticks = floor_float_to_int(left * D_001D2B60 * float_5_0);
     int period = 1;
     while (period < ticks)
       period += period;

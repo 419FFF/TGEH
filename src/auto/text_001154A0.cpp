@@ -482,7 +482,7 @@ float _func_001161D0(int handle, int dt)
     extern float g_time;
     extern unsigned char D_00326194;
     extern int D_0000FFFF;
-    int func_001313C0(float);
+    int floor_float_to_int(float);
     AnimPlay_001161D0 *play = (AnimPlay_001161D0 *)handle;
     float pos;
     float range;
@@ -512,11 +512,11 @@ float _func_001161D0(int handle, int dt)
                 pos = range;
             break;
         case 2:
-            pos = pos - func_001313C0(pos / range) * range;
+            pos = pos - floor_float_to_int(pos / range) * range;
             break;
         case 3: {
             float twice = range + range;
-            pos = pos - func_001313C0(pos / twice) * twice;
+            pos = pos - floor_float_to_int(pos / twice) * twice;
             if (pos > range)
                 pos = twice - pos;
             break;
@@ -529,7 +529,7 @@ float _func_001161D0(int handle, int dt)
                 pos = range;
             break;
         case 5:
-            pos = range - (pos - func_001313C0(pos / range) * range);
+            pos = range - (pos - floor_float_to_int(pos / range) * range);
             break;
         }
     } else {
@@ -670,7 +670,7 @@ static inline void HFree(HHeap *h, HNode *n)
 }
 extern float _func_001161D0(void *, int);
 extern void _func_00115FC0(void *, float);
-unsigned int func_001313C0(float v);
+unsigned int floor_float_to_int(float v);
 extern float D_001D2D4C;
 extern float float_1_0;
 extern "C" void *__cdecl memset(void *, int, unsigned int);
@@ -687,8 +687,8 @@ void func_00116490(int obj, unsigned int n, unsigned int *out)
     return;
   }
   b = _func_001161D0(obj, 1);
-  out[0] = func_001313C0(a);
-  out[1] = func_001313C0(b);
+  out[0] = floor_float_to_int(a);
+  out[1] = floor_float_to_int(b);
   *(float *)&out[2] = float_1_0 - (a - (float)out[0]);
   if (*(int *)(obj + 0x10) == 4 || *(int *)(obj + 0x10) == 5)
     *(float *)&out[2] = float_1_0 - *(float *)&out[2];

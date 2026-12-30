@@ -9,13 +9,13 @@ extern "C" void _ReadWriteBarrier(void);
    position to pos (if not NULL) and its derivative to dir (if not NULL). */
 void spline_eval(int *spline, float t, float *pos, float *dir)
 {
-    int func_001313C0(float);
+    int floor_float_to_int(float);
     int count = *spline;
     if (!*(char *)(spline + 2)) {
         if (t < 0.0f) t = 0;
         if (t > (float)(count - 1)) t = (float)(count - 1);
     }
-    int seg = func_001313C0(t);
+    int seg = floor_float_to_int(t);
     t = t - (float)seg;
     int base = seg;
     int prev = base - 1, next = base + 1, next2 = base + 2;

@@ -282,7 +282,7 @@ void func_00108220(int state)
 {
   int stricmp_ci(...);
   float func_00116480(...);
-  int func_001313C0(float);
+  int floor_float_to_int(float);
   int actor, info, clip, n, tag;
   float dir, lo, end, limit, mark;
   char name[128];
@@ -305,7 +305,7 @@ void func_00108220(int state)
       dir = 1.0f;
       if (*(int *)(clip + 0x10) == 4 || *(int *)(clip + 0x10) == 5)
         dir = -1.0f;
-      n = func_001313C0(func_00116480(clip));
+      n = floor_float_to_int(func_00116480(clip));
       end = (float)n;
       lo = (float)*(unsigned short *)(clip + 0x18);
       if (lo > *(float *)(state + 0x14) ||

@@ -8,7 +8,7 @@ void update_counter_digit_wheels(void)
   extern unsigned int g_digitCounterValue;
   extern int g_counterDigitWheels[];
   float func_001165C0(int);
-  int func_001313C0(float);
+  int floor_float_to_int(float);
   float fabs_f(float);
   int func_00116610(int);
   int func_001160E0(int, int, int, int, float);
@@ -24,7 +24,7 @@ void update_counter_digit_wheels(void)
     pos = func_001165C0(g_counterDigitWheels[i]);
     if (i == 0)
       pos += 0.3f;
-    pos = pos - (float)func_001313C0(pos);
+    pos = pos - (float)floor_float_to_int(pos);
     delta = pos - digits[i];
     if (!(fabs_f(delta) < 0.02f) && !(fabs_f(delta) > 0.98f)) {
       func_001160E0(g_counterDigitWheels[i], 5, 0, 100, 0.1f);

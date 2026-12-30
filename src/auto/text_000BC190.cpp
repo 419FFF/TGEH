@@ -71,7 +71,7 @@ void func_000BC190(void)
   extern float D_00314338, float_0_1;
   extern char D_001D93F4, D_001D93E8, D_001D93E0, D_001D93D8, D_001D93D4, D_001D93D0, D_001D93CC, D_001D93C8;
   int func_000A2560(...), func_0013E469(...);
-  int func_001313C0(float);
+  int floor_float_to_int(float);
   int get_localized_string(...);
   int func_00120E50(...), func_00120EA0(...), func_00121990(...), func_000A2E40(...);
   int level;
@@ -79,7 +79,7 @@ void func_000BC190(void)
 
   if (D_00314B2C != 0 && D_00313B54 == 8 && D_003080AC != 2) {
     func_000A2560(0x3f99999a);
-    level = func_001313C0((float)((double)float_0_1 * D_00314338)) + 1;
+    level = floor_float_to_int((float)((double)float_0_1 * D_00314338)) + 1;
     if (level > 7)
       level = 7;
     func_0013E469(buf, &D_001D93E8, get_localized_string(&D_001D93F4), level, 7);

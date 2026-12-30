@@ -16,7 +16,7 @@ int func_00088220(int obj)
   extern undefined D_001D28A0;
   undefined4 func_000886A0(undefined4);
   int object_get_property(...);
-  int func_001313C0(...);
+  int floor_float_to_int(...);
   int stricmp_ci(...);
   extern undefined D_001D6CC0;
   extern undefined D_001D6CA8;
@@ -47,7 +47,7 @@ int func_00088220(int obj)
   result = func_000886A0(obj);
   if (result == 0) {
     prop = (undefined4 *)object_get_property(obj, ((undefined *)&D_001D28A0), 0);
-    type = func_001313C0(*prop);
+    type = floor_float_to_int(*prop);
     switch (type) {
     case 0x42:
       result = func_00093C50(((undefined *)&D_001D6CCC), obj, 1);

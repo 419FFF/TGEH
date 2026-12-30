@@ -35,7 +35,7 @@ float func_0012E7B0(float *, float *);
 void func_000D9BF0(int);
 void func_000DA0A0(void);
 void func_0012F120(void *);
-int func_001313C0(float);
+int floor_float_to_int(float);
 void node_set_enabled(int, int);
 void MatrixStore(float *, float *);
 void vec3_scale(float *, int, float);
@@ -282,7 +282,7 @@ void func_000DB0D0(Obj_DB0D0 *s)
     }
 
     if (s->b4 == 1) {
-        iv = func_001313C0((*(float *)(g + 0xbfc) - s->ac) * 25.0f);
+        iv = floor_float_to_int((*(float *)(g + 0xbfc) - s->ac) * 25.0f);
         k = 1;
         while (k < iv)
             k += k;

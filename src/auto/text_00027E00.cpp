@@ -55,7 +55,7 @@ void _func_00027E00(void* arg)
     extern float *_D_002ED37C[]; extern char *g_scene; extern int _D_00325164; extern int _D_00313B54; extern float _D_002ED3E0[];
     void node_get_front_matrix(void*, void*); float _func_0012E870(void*, void*); float _func_0012EE40(void*, void*, void*);
     char *_func_000F9C00(void*, void*); void _func_000FA660(void*, int); void _func_0006E240(int); void _func_000A4260(int);
-    void _func_00027CE0(void*); void _func_00099E70(void*, int, int); int _func_001313C0(float); void _func_000A40E0(int); int _func_000A27D0(void);
+    void _func_00027CE0(void*); void _func_00099E70(void*, int, int); int floor_float_to_int(float); void _func_000A40E0(int); int _func_000A27D0(void);
     void _func_0006E160(int, int); void _func_000A4120(int); void _func_000A4010(int); void _func_0008A230(void*, void*); void _func_0008A270(void*, void*);
     void node_copy_front_matrix(void*, void*); void _func_0005C500(void*, int, void*, float); void vec3_scale_in_place(void*, float); float _func_00131760(void);
     float _func_0012EA60(void*); float _func_0012E8C0(void*, void*); void vec3_scale(void*, void*, float); void node_set_matrix(void*, void*, int);
@@ -200,11 +200,11 @@ void _func_00027E00(void* arg)
                 *q = f;
                 switch (*(int*)(p + 0x118)) {
                 case 1:
-                    _func_000A40E0(_func_001313C0(f));
+                    _func_000A40E0(floor_float_to_int(f));
                     if (_func_000A27D0() == 300) _func_0006E160(1, *(int*)(g_scene + 0x38));
                     else if (_func_000A27D0() == 125) _func_0006E160(0, *(int*)(g_scene + 0x38));
                     break;
-                case 2: _func_000A4120(_func_001313C0(f)); break;
+                case 2: _func_000A4120(floor_float_to_int(f)); break;
                 case 4: case 5: case 6: case 7: _func_000A40A0(*(int*)(p + 0x118) - 4, 2); break;
                 case 14: _func_000A4010(_D_0031151C + 3); break;
                 }
@@ -307,35 +307,35 @@ done8:
 #pragma optimize("", on)
 void func_00028960(void)
 {
-  int func_001313C0(...); int func_000A4060(...);
+  int floor_float_to_int(...); int func_000A4060(...);
   extern int D_00313B54;
   extern int *D_002ED39C, *D_002ED3A0, *D_002ED3A4, *D_002ED3A8, *D_002ED3AC, *D_002ED3B0, *D_002ED3D4;
   switch (D_00313B54) {
   case 4:
-    func_000A4060(0, func_001313C0(*D_002ED39C));
+    func_000A4060(0, floor_float_to_int(*D_002ED39C));
     return;
   case 5:
-    func_000A4060(0, func_001313C0(*D_002ED39C));
-    func_000A4060(1, func_001313C0(*D_002ED3A0));
+    func_000A4060(0, floor_float_to_int(*D_002ED39C));
+    func_000A4060(1, floor_float_to_int(*D_002ED3A0));
     return;
   case 6:
-    func_000A4060(0, func_001313C0(*D_002ED3A0));
-    func_000A4060(1, func_001313C0(*D_002ED39C));
-    func_000A4060(2, func_001313C0(*D_002ED3A4));
+    func_000A4060(0, floor_float_to_int(*D_002ED3A0));
+    func_000A4060(1, floor_float_to_int(*D_002ED39C));
+    func_000A4060(2, floor_float_to_int(*D_002ED3A4));
     return;
   case 7:
-    func_000A4060(0, func_001313C0(*D_002ED39C));
-    func_000A4060(1, func_001313C0(*D_002ED3A0));
-    func_000A4060(2, func_001313C0(*D_002ED3A4));
+    func_000A4060(0, floor_float_to_int(*D_002ED39C));
+    func_000A4060(1, floor_float_to_int(*D_002ED3A0));
+    func_000A4060(2, floor_float_to_int(*D_002ED3A4));
     return;
   case 8:
-    func_000A4060(0, func_001313C0(*D_002ED39C));
-    func_000A4060(6, func_001313C0(*D_002ED3A0));
-    func_000A4060(1, func_001313C0(*D_002ED3A4));
-    func_000A4060(2, func_001313C0(*D_002ED3A8));
-    func_000A4060(3, func_001313C0(*D_002ED3AC));
-    func_000A4060(4, func_001313C0(*D_002ED3B0));
-    func_000A4060(5, func_001313C0(*D_002ED3D4));
+    func_000A4060(0, floor_float_to_int(*D_002ED39C));
+    func_000A4060(6, floor_float_to_int(*D_002ED3A0));
+    func_000A4060(1, floor_float_to_int(*D_002ED3A4));
+    func_000A4060(2, floor_float_to_int(*D_002ED3A8));
+    func_000A4060(3, floor_float_to_int(*D_002ED3AC));
+    func_000A4060(4, floor_float_to_int(*D_002ED3B0));
+    func_000A4060(5, floor_float_to_int(*D_002ED3D4));
   default:
     return;
   }

@@ -382,7 +382,7 @@
     }
 
     if (s->b4 == 1) {
-        iv = func_001313C0((*(float *)(g + 0xbfc) - s->ac) * 25.0f);
+        iv = floor_float_to_int((*(float *)(g + 0xbfc) - s->ac) * 25.0f);
         k = 1;
         while (k < iv)
             k += k;

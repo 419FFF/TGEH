@@ -79,7 +79,7 @@ void func_000B8570(void)
   extern char D_001D8F58;
   extern int D_0031429C;
   extern char *g_totemState;
-  int func_001313C0(float);
+  int floor_float_to_int(float);
   int find_object_by_name(char *);
   void vec3_sub(float *, char *, char *);
   void vec3_rotate(float *, char *);
@@ -108,7 +108,7 @@ void func_000B8570(void)
   ent = base + *(int *)(base + 0x27b0) * 0x160 + 0x10;
   t = (*(float *)(ent + 0x134)) * 0.159154937f;
   t = (float) (t + 0.1f);
-  t = (float) (t - func_001313C0(t));
+  t = (float) (t - floor_float_to_int(t));
   no_hit = 1;
   if (*(int *)(base + 0x27b0) == 2 && base[0x1b22])
   {

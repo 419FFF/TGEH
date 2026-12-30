@@ -269,7 +269,7 @@ void func_001364D0(void *);
 void render_disable_lights(void);
 void func_001378E0(int, int);
 float func_00131760(void);
-int func_001313C0(float);
+int floor_float_to_int(float);
 void flush_vertex(void);
 void draw_quad(Color4 *);
 void func_00137A90(float, float);
@@ -411,7 +411,7 @@ void func_0009FB60(void)
 
             u0 = t0 * D_00311558 * 0.000133333335f + base;
             u1 = t1 * D_00311558 * 0.000133333335f + base;
-            whole = (float)func_001313C0(u0);
+            whole = (float)floor_float_to_int(u0);
             u0 -= whole;
             u1 -= whole;
             BEAM_VERTEX(l0, colPrev, 0.0f, u0)
@@ -423,7 +423,7 @@ void func_0009FB60(void)
 
             u0 = t0 * D_00311558 * 0.000133333335f + base;
             u1 = t1 * D_00311558 * 0.000133333335f + base;
-            whole = (float)func_001313C0(u0);
+            whole = (float)floor_float_to_int(u0);
             u0 -= whole;
             u1 -= whole;
             BEAM_VERTEX(l1, colPrev, 0.0f, u0)

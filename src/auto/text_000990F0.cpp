@@ -40,7 +40,7 @@ void _func_000990F0(void)
   int func_0011BF40(char *, int);
   int func_0011BDD0(int, int);
   int func_0013C000(int);
-  unsigned char func_001313C0(float);
+  unsigned char floor_float_to_int(float);
   float func_00131760(void);
   struct R { static __forceinline float range(float lo, float hi) { return (hi - lo) * func_00131760() + lo; } };
   unsigned int i;
@@ -127,7 +127,7 @@ void _func_000990F0(void)
   for (i = 0; i < 4; i++) {
     for (int j = 0; j < 4; j++) {
       p->colors2[i][j] = p->colors[i][j];
-      D_00307CB0->byteColors[i][j] = func_001313C0(p->colors[i][j] * 255.0f);
+      D_00307CB0->byteColors[i][j] = floor_float_to_int(p->colors[i][j] * 255.0f);
       p = D_00307CB0;
     }
   }
@@ -183,7 +183,7 @@ void __cdecl _func_000996B0(void)
   extern char *D_00307DF8;
   extern void *D_00313B60;
   void node_get_front_matrix(void *, float **);
-  unsigned char func_001313C0(float);
+  unsigned char floor_float_to_int(float);
   float func_00131760(void);
   void render_disable_lights(void);
   void func_00138440(int);
@@ -222,7 +222,7 @@ void __cdecl _func_000996B0(void)
     if (changed) {
       for (int i = 0; i < 4; i++) {
         for (int j = 0; j < 4; j++) {
-          D_00307CB0->byteColors[i][j] = func_001313C0(p->colors[i][j] * 255.0f);
+          D_00307CB0->byteColors[i][j] = floor_float_to_int(p->colors[i][j] * 255.0f);
           p = D_00307CB0;
         }
       }
