@@ -6,7 +6,7 @@
 extern "C" int __cdecl strcmp(const char *, const char *);
 /* table of { object, position, type }, private to this file, and how many are in it */
 static int *g_cullPortals;
-static unsigned int D_002F77B4;
+static unsigned int g_cullPortalCount;
 
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);

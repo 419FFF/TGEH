@@ -6,7 +6,7 @@
 extern "C" int __cdecl strcmp(const char *, const char *);
 /* table of { object, position, type }, private to this file, and how many are in it */
 static int *g_cullPortals;
-static unsigned int D_002F77B4;
+static unsigned int g_cullPortalCount;
 
 void cull_collect_portals(int param_1)
 {
@@ -23,12 +23,12 @@ void cull_collect_portals(int param_1)
     Model *model = *(Model **)(param_1 + 0x1c);
     if (D_002F77B8 == 0 || model == 0) return;
     for (unsigned int i = 0; i < model->count; i++) {
-        if (D_002F77B4 > D_002F77B8) return;
+        if (g_cullPortalCount > D_002F77B8) return;
         Part *part = &model->parts[i];
-        ((Entry *)g_cullPortals)[D_002F77B4].match = 0;
-        ((Entry *)g_cullPortals)[D_002F77B4].part = part;
+        ((Entry *)g_cullPortals)[g_cullPortalCount].match = 0;
+        ((Entry *)g_cullPortals)[g_cullPortalCount].part = part;
         if (crt_strnicmp(&D_001D5730, part->name, 10) == 0) {
-            ((Entry *)g_cullPortals)[D_002F77B4].used = 1;
+            ((Entry *)g_cullPortals)[g_cullPortalCount].used = 1;
             char *name = part->name;
             while (*name && *name != '_') name++;
             if (*name) {
@@ -36,29 +36,29 @@ void cull_collect_portals(int param_1)
                 static List *list = (List *)portal_list_from_area_prefix(name);
                 for (Node *node = list->first; node; node = node->next) {
                     if (strcmp(name, *(char **)((char *)node->object + 0x38) + 7) == 0) {
-                        ((Entry *)g_cullPortals)[D_002F77B4].match = node;
+                        ((Entry *)g_cullPortals)[g_cullPortalCount].match = node;
                         break;
                     }
                 }
-                D_002F77B4++;
+                g_cullPortalCount++;
             }
         }
     }
 }
 
-void func_00067CD0(void){extern int D_00308158; extern int D_001D573C; extern unsigned int D_002F77B4; extern int *g_cullPortals; extern unsigned int D_002F77B8; float *object_get_property(int,void*,int); int func_00116A90(int,int,int); void cull_collect_portals(int); D_002F77B4=0;D_002F77B8=0;g_cullPortals=0; float *x=object_get_property(D_00308158,&D_001D573C,0); if(x){D_002F77B8=(unsigned int)*x;} unsigned int n=D_002F77B8; if(n>0)g_cullPortals=(int*)func_00116A90(n*12,1,1); cull_collect_portals(D_00308158);}
+void func_00067CD0(void){extern int D_00308158; extern int D_001D573C; extern unsigned int g_cullPortalCount; extern int *g_cullPortals; extern unsigned int D_002F77B8; float *object_get_property(int,void*,int); int func_00116A90(int,int,int); void cull_collect_portals(int); g_cullPortalCount=0;D_002F77B8=0;g_cullPortals=0; float *x=object_get_property(D_00308158,&D_001D573C,0); if(x){D_002F77B8=(unsigned int)*x;} unsigned int n=D_002F77B8; if(n>0)g_cullPortals=(int*)func_00116A90(n*12,1,1); cull_collect_portals(D_00308158);}
 
 void func_00067D50(void)
 {
   extern int *g_cullPortals;
   int heap_free(...);
-  extern undefined4 D_002F77B4;
+  extern undefined4 g_cullPortalCount;
   extern undefined4 D_002F77B8;
   if (g_cullPortals != 0) {
     heap_free(g_cullPortals);
   }
   g_cullPortals = 0;
-  D_002F77B4 = 0;
+  g_cullPortalCount = 0;
   D_002F77B8 = 0;
   return;
 }
@@ -67,13 +67,13 @@ void func_00067D90(void)
 {
   struct Entry { int object; int position; int type; };
   extern int D_00313B60;
-  extern unsigned int D_002F77B4;
+  extern unsigned int g_cullPortalCount;
   int node_get_front_matrix(int, int *);
   unsigned char func_000679D0(int, int);
   int player = 0;
   if (D_00313B60 != 0) {
     node_get_front_matrix(D_00313B60, &player);
-    for (unsigned int i = 0; i < D_002F77B4; i++) {
+    for (unsigned int i = 0; i < g_cullPortalCount; i++) {
       switch (((Entry *)g_cullPortals)[i].type) {
       case 1:
         if (func_000679D0(((Entry *)g_cullPortals)[i].position, player + 0x30))
@@ -84,7 +84,7 @@ void func_00067D90(void)
   }
 }
 
-void func_00067E00(void){extern unsigned int D_002F77B4; extern int *g_cullPortals; unsigned int n=D_002F77B4; if(n>0){int *base=g_cullPortals; unsigned int i; for(i=0;i<n;i++){int *entry=(int*)((char*)base+i*12); switch(entry[2]){case 1:*(unsigned char*)(entry[0]+6)&=0xef;break;}}}}
+void func_00067E00(void){extern unsigned int g_cullPortalCount; extern int *g_cullPortals; unsigned int n=g_cullPortalCount; if(n>0){int *base=g_cullPortals; unsigned int i; for(i=0;i<n;i++){int *entry=(int*)((char*)base+i*12); switch(entry[2]){case 1:*(unsigned char*)(entry[0]+6)&=0xef;break;}}}}
 
 int func_00067E30(void){extern int D_002F7EF0; extern unsigned char D_002F7E50[]; for(int i=0;i<D_002F7EF0;i++)if(!D_002F7E50[i]){D_002F7E50[i]=1;return i;}return 0;}
 
