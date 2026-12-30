@@ -62,7 +62,7 @@ void func_0011A7A0(int param_1)
     func_0013BB50(D_00326890, m);
 }
 
-void _func_0011A8B0(int a,int *p,int *q,int d){extern int _func_00136B70(...),vec3_sub_in_place(...);extern float _func_0012E940(...);extern void _func_00133860(...);extern float D_001E7D20;extern float D_003268C0;int x[6];x[0]=p[12];x[1]=p[13];x[2]=p[14];int z=_func_00136B70();x[3]=*(int*)((char*)z+0x30);x[4]=*(int*)((char*)z+0x34);x[5]=*(int*)((char*)z+0x38);vec3_sub_in_place(x,x+3);float y=_func_0012E940(x);D_003268C0=D_001E7D20*y;_func_00133860(*(int*)((char*)q+0x2c),d);D_003268C0=0;}
+void _func_0011A8B0(int a,int *p,int *q,int d){extern int _func_00136B70(...),vec3_sub_in_place(...);extern float _func_0012E940(...);extern void draw_indexed_mesh(...);extern float D_001E7D20;extern float D_003268C0;int x[6];x[0]=p[12];x[1]=p[13];x[2]=p[14];int z=_func_00136B70();x[3]=*(int*)((char*)z+0x30);x[4]=*(int*)((char*)z+0x34);x[5]=*(int*)((char*)z+0x38);vec3_sub_in_place(x,x+3);float y=_func_0012E940(x);D_003268C0=D_001E7D20*y;draw_indexed_mesh(*(int*)((char*)q+0x2c),d);D_003268C0=0;}
 
 struct Res_11AA30 { char pad[0x2a]; short refs; };
 struct State_11AA30 { unsigned char flags; char pad1[3]; unsigned short first; unsigned short last; char *frames; };
@@ -140,7 +140,7 @@ void func_0011AA30(int param_1, undefined4 layer, char second_pass)
   void render_apply_material(void *);
   void func_0011A700(float *, int);
   void func_0011A7A0(int);
-  void func_00133860(int, int);
+  void draw_indexed_mesh(int, int);
   void func_0011A8B0(char *, int, Frame_11AA30 *, int);
   char *obj = (char *) param_1;
   State_11AA30 *state;
@@ -322,7 +322,7 @@ void func_0011AA30(int param_1, undefined4 layer, char second_pass)
     }
     for (j = 0; j < D_001E7D24; j++)
     {
-      func_00133860(frame->unk2c, handle);
+      draw_indexed_mesh(frame->unk2c, handle);
     }
 
     if (frame->info->tex[0] == D_00326890)

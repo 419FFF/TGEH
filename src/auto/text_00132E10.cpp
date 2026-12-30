@@ -322,7 +322,7 @@ static __declspec(noinline) void func_001336F0(int *s)
   }
 }
 
-void func_00133860(S33860 *p)
+void draw_indexed_mesh(S33860 *p)
 {
   extern char g_texture_lock;
   extern int D_001E82E0, D_001E82A8;

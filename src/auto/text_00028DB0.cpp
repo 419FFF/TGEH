@@ -9,7 +9,7 @@ void func_00028DB0(int param_1, int param_2)
 {
   extern int D_0032924C;
   int func_0011BDD0(...); int func_0011F980(...); int func_0011FCC0(...);
-  int func_00136F80(...); int render_apply_material(...); int func_00133860(...);
+  int func_00136F80(...); int render_apply_material(...); int draw_indexed_mesh(...);
   int iVar3, iVar6, uVar4;
   int *piVar8;
   unsigned int local_30, uVar7;
@@ -46,7 +46,7 @@ void func_00028DB0(int param_1, int param_2)
         if (piVar8[1] != 0) {
           *(short *)(piVar8[1] + 0x2a) -= 1;
         }
-        func_00133860(*(int *)(iVar6 + 0x2c), uVar4);
+        draw_indexed_mesh(*(int *)(iVar6 + 0x2c), uVar4);
         local_30 = local_30 + 1;
         off = off + 0x30;
       } while (local_30 < *(unsigned short *)(iVar3 + 4));
