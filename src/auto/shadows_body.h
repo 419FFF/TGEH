@@ -76,7 +76,7 @@
   for (unsigned i = 0; i < _D_00307C78; i++) {
     lastMesh = D_00307C18[i];
     func_0014CD60(0, lastMesh[62], 16);
-    func_0014D160(0x42);
+    d3d_set_vertex_shader(0x42);
     func_0014BD70(lastMesh[63], 0);
     func_0014D9F0(5, lastMesh[66] / 3 * 3, D_00159EE4);
   }
@@ -128,7 +128,7 @@
     func_0014B060(&offset.x, &offset.y);
     func_0014C250(0.0f, 0.0f);
     func_00088F10(143, 0);
-    func_0014D160(260);
+    d3d_set_vertex_shader(260);
     func_0014D880(9, 4, quad, 24);
     func_0014C250(offset.x, offset.y);
     func_0014DF80(destination);
@@ -202,7 +202,7 @@
     func_001339F0(0, 3, 1);
     CUT(10)
     func_00088F10(143, 0);
-    func_0014D160(516);
+    d3d_set_vertex_shader(516);
     func_0014D880(9, 4, quad2, 32);
     func_001339F0(0, 4, 2);
     func_001339F0(0, 3, 2);
@@ -521,7 +521,7 @@
 #endif
     lastMesh = D_00307C18[i];
     func_0014CD60(0, lastMesh[62], 16);
-    func_0014D160(0x42);
+    d3d_set_vertex_shader(0x42);
     func_0014BD70(lastMesh[63], 0);
     func_0014D9F0(5, lastMesh[66] / 3 * 3, D_00159EE4);
   }
@@ -614,7 +614,7 @@
     func_0014C250(0, 0);
 #endif
     func_00088F10(143, 0);
-    func_0014D160(260);
+    d3d_set_vertex_shader(260);
     func_0014D880(9, 4, quad, 24);
 #if B(0)
     func_0014C250(offset.x, offset.y);
@@ -705,7 +705,7 @@
   func_001339F0(0, 4, 1);
   func_001339F0(0, 3, 1);
   func_00088F10(143, 0);
-  func_0014D160(516);
+  d3d_set_vertex_shader(516);
   func_0014D880(9, 4, quad2, 32);
   func_001339F0(0, 4, 2);
   func_001339F0(0, 3, 2);

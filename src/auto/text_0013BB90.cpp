@@ -187,7 +187,7 @@ void _func_0013C050(void)
     extern void __stdcall _func_0014ADB0(int,int);
     extern void _func_00138440(int);
     extern void _func_00138490(int);
-    extern void __stdcall _func_0014D160(int);
+    extern void __stdcall d3d_set_vertex_shader(int);
     __declspec(align(16)) int x[16];
     _imp__RtlEnterCriticalSection(&g_texture_lock);
     _func_0012F120(x);
@@ -195,7 +195,7 @@ void _func_0013C050(void)
     _func_0014ADB0(0,(int)x);
     _func_00138440(0);
     _func_00138490(0);
-    if (_D_001E82E0 != 0x142) { _D_001E82E0=0x142; _func_0014D160(0x142); }
+    if (_D_001E82E0 != 0x142) { _D_001E82E0=0x142; d3d_set_vertex_shader(0x142); }
 }
 #pragma optimize("", on)
 void _func_0013C0C0(void)

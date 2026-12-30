@@ -715,7 +715,7 @@ void func_00089440(void)
   void func_001359E0(unsigned int *, unsigned int *);
   float func_00131760(void);
   void __stdcall func_0014CD60(int, int, int);
-  void __stdcall func_0014D160(int);
+  void __stdcall d3d_set_vertex_shader(int);
   void __stdcall func_0014DD40(int);
   void __stdcall func_0014DC50(int, float, float);
   void __stdcall func_0014DC90(int, float, float, float, float);
@@ -821,7 +821,7 @@ void func_00089440(void)
     }
     if (D_001E82E0 != 0x404) {
       D_001E82E0 = 0x404;
-      func_0014D160(0x404);
+      d3d_set_vertex_shader(0x404);
     }
     func_0014DD40(5);
     func_0014DC50(9, 0.0f, 0.0f);

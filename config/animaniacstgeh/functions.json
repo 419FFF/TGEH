@@ -562602,6 +562602,7 @@
   "func_0013F294": "crt_strnicmp",
   "func_001480BA": "RtlUnwind",
   "func_00148220": "archive_open",
-  "func_00148800": "stream_read"
+  "func_00148800": "stream_read",
+  "func_0014D160": "d3d_set_vertex_shader"
  }
 }

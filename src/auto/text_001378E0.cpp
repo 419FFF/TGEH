@@ -26,7 +26,7 @@ void func_001378E0(int a, unsigned int b)
     extern unsigned char D_00332734;
     void __stdcall func_0014ADB0(int, void *);
     void __stdcall func_0014CD60(int, int, int);
-    void __stdcall func_0014D160(int);
+    void __stdcall d3d_set_vertex_shader(int);
     void __stdcall func_0014DD40(int);
     unsigned int v;
     int t;
@@ -63,7 +63,7 @@ void func_001378E0(int a, unsigned int b)
     }
     if (v != D_001E82E0) {
         D_001E82E0 = v;
-        func_0014D160(v);
+        d3d_set_vertex_shader(v);
     }
     func_0014DD40(t);
 }
