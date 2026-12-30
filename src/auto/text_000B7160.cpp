@@ -13,7 +13,7 @@ void func_000B7160(void)
         D_00314170 = 1.0f;
 }
 
-void func_000B7190(void)
+void update_totem_camera(void)
 {
   extern int g_player;
   extern char D_001D8EB8;
@@ -67,10 +67,10 @@ void func_000B7190(void)
 void func_000B7320(void)
 {
   int func_0005CCC0(...);
-  int func_000B7190(...);
+  int update_totem_camera(...);
   extern undefined4 D_002EEE40;
   func_0005CCC0(0xf);
-  func_000B7190();
+  update_totem_camera();
   D_002EEE40 = 0x42700000;
   return;
 }

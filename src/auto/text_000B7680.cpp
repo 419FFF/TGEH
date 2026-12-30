@@ -26,7 +26,7 @@ void func_000B7680(void)
   int func_000A4010(...);
   extern int D_003142E4;
   int func_0005CCC0(...);
-  int func_000B7190(...);
+  int update_totem_camera(...);
   extern int D_002EEE40;
   int obj;
   unsigned int n;
@@ -63,7 +63,7 @@ void func_000B7680(void)
       func_000A4010(n - 1);
       if (D_003142E4 == 1 || D_003142E4 == 4 || D_003142E4 == 7) {
         func_0005CCC0(0xf);
-        func_000B7190();
+        update_totem_camera();
         D_002EEE40 = 0x42700000;
       }
       if (D_0031151C <= 0) {

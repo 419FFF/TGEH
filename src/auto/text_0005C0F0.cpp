@@ -325,7 +325,7 @@ void func_0005C800()
     extern unsigned char D_002EECB0;
     float func_00131300(float);
     void node_set_matrix(int, void *, int), node_commit_matrix(int), func_00122780(int), func_001227E0(int);
-    void func_000B7190(), func_000E83C0(), func_000C76E0(), func_00066590();
+    void update_totem_camera(), func_000E83C0(), func_000C76E0(), func_00066590();
     void func_000615C0(), func_000621D0(), func_000C16B0(), func_000688D0(), func_00063340(), func_0005F2F0();
     void _func_000688D0();
     void func_0005F110(), func_00061E60(), func_00062040(), func_00062110(), func_00060F60();
@@ -343,7 +343,7 @@ void func_0005C800()
             D_002EEC50 = (float)scale;
             D_002EECA8 = (float)((double)D_001D5410 * scale);
         } else if (mode == 0xf) {
-            func_000B7190();
+            update_totem_camera();
             float scale = float_1_0 / func_00131300((double)D_002EEE40 * D_001D2A0C);
             D_002EEC50 = (float)scale;
             D_002EECA8 = (float)((double)D_001D5410 * scale);

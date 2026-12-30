@@ -90,7 +90,7 @@ extern int sound_play(...);
 extern void func_001031A0(int, int);
 extern void func_00044C90(int, float *);
 extern void func_0005CCC0(int);
-extern void func_000B7190();
+extern void update_totem_camera();
 extern void func_001007B0(int);
 extern void func_000B5520(int);
 extern void func_000B54A0(int);
@@ -421,7 +421,7 @@ void func_000B9690(void)
   g_totemFrameCounter = 0.0f;
   D_00314298 = 0.0f;
   func_0005CCC0(0xf);
-  func_000B7190();
+  update_totem_camera();
   D_002EEE40 = 60.0f;
   object = find_object_by_name(str_base_of_totem_pole);
   func_001007B0(*(int *)(object + 0x2c));
