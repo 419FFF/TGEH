@@ -9,7 +9,7 @@ struct Blob22 { char c[23]; };
 struct RingVec { float x, y, z; };
 /* two concentric rings of 16 vertices, filled by func_0007BC40 */
 struct RingBuffer { int texture; int count; int image; int pad; RingVec verts[32]; };
-void _func_0007ADC0(int *param_1, int param_2)
+void particle_init_brown_spray(int *param_1, int param_2)
 {
   int mesh_alloc(...);
   float func_00131760(void);
@@ -118,7 +118,7 @@ void func_0007B110(void)
   int func_0011D2D0(...);
   int func_0007AD30(...);
   extern undefined D_001D65B8;
-  int func_0007ADC0(...);
+  int particle_init_brown_spray(...);
   int func_0007AF50(...);
   int func_0007B080(...);
   func_0011D000(((undefined *)&D_001D65C0),&func_0007AAA0);
@@ -126,7 +126,7 @@ void func_0007B110(void)
   func_0011D290(((undefined *)&D_001D65C0),&func_00085E20);
   func_0011D2B0(((undefined *)&D_001D65C0),&func_0007AC20);
   func_0011D2D0(((undefined *)&D_001D65C0),&func_0007AD30);
-  func_0011D000(((undefined *)&D_001D65B8),&func_0007ADC0);
+  func_0011D000(((undefined *)&D_001D65B8),&particle_init_brown_spray);
   func_0011D270(((undefined *)&D_001D65B8),&func_00078730);
   func_0011D290(((undefined *)&D_001D65B8),&func_00085E20);
   func_0011D2B0(((undefined *)&D_001D65B8),&func_0007AF50);
