@@ -160,7 +160,7 @@ int func_00138950(int unused, char *s, int *out)
     int __stdcall func_00147ADC(int, int, char *, int, char *, int);
     int __stdcall func_00147653(int *, char *, int, int, char *, int);
     int __stdcall xbox_create_file_a(char *, int, int, int, int, int, int);
-    int __stdcall func_0010F1F7(char *, int, void *);
+    int __stdcall xbox_get_file_attributes_ex_a(char *, int, void *);
     int __stdcall func_00147B97(void *, void *);
     int func_00116A90(...);
     unsigned short st[8];
@@ -177,7 +177,7 @@ int func_00138950(int unused, char *s, int *out)
     h = xbox_create_file_a(path, 0xc0000000, 0, 0, 3, 0x80, 0);
     if (h == -1)
         return 1;
-    if (func_0010F1F7(path, 0, info) == 0)
+    if (xbox_get_file_attributes_ex_a(path, 0, info) == 0)
         return 1;
     func_00147B97(info + 0x14, st);
     obj = (char *)func_00116A90(0x204, 1, 1);
@@ -250,7 +250,7 @@ int _func_00138BD0(int a1, int a2, int a3)
   int __stdcall xbox_get_file_size(int, int);
   int __stdcall xbox_set_file_pointer(int, int, int, int);
   int __stdcall xbox_write_file(int, void *, int, void *, int);
-  int __stdcall _func_0010F1F7(int, int, void *);
+  int __stdcall xbox_get_file_attributes_ex_a(int, int, void *);
   void __stdcall _func_00147B97(void *, void *);
   int func_00138510(int, int, void *);
   struct FileData { int attributes; int created[2]; int accessed[2]; int written[2]; int size[2]; };
@@ -274,7 +274,7 @@ int _func_00138BD0(int a1, int a2, int a3)
   if (r != 1) return 1;
   if (xbox_set_file_pointer(*(int *)(a1 + 0x1f4), 0, 0, 0) == -1) return 1;
   if (!xbox_write_file(*(int *)(a1 + 0x1f4), &header, sizeof(header), &bytes, 0)) return 1;
-  if (!_func_0010F1F7(a1, 0, &data)) return 1;
+  if (!xbox_get_file_attributes_ex_a(a1, 0, &data)) return 1;
   _func_00147B97(data.written, time);
   *(short *)(a1 + 0x1fe) = time[3];
   *(short *)(a1 + 0x200) = time[1];
@@ -350,7 +350,7 @@ int _func_00138E80(int a0, char *file_name, int size, int *out, char **a4)
   void heap_free(void *);
   int func_00138510(void *, int, int *);
   void func_00138650(int *, char *, char *);
-  int __stdcall func_0010F1F7(char *, int, void *);
+  int __stdcall xbox_get_file_attributes_ex_a(char *, int, void *);
   void __stdcall func_00147B97(void *, void *);
   int wide_name[0x83];
   int dir_path[0x80];
@@ -407,7 +407,7 @@ int _func_00138E80(int a0, char *file_name, int size, int *out, char **a4)
   char *record = func_00116A90(0x204, 1, 1);
   strcpy(record, (char *)full_path);
   *(int *)(record + 0x1f4) = handle;
-  if (!func_0010F1F7(record, 0, &info))
+  if (!xbox_get_file_attributes_ex_a(record, 0, &info))
     return 1;
   func_00147B97(info.written, &st);
   *(unsigned short *)(record + 0x1fe) = st.day;
