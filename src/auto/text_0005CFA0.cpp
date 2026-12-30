@@ -61,7 +61,7 @@ void func_0005CFA0(void)
   bool func_0011B020(FadeObj *, FadeVec *, FadeVec *, FadeVec *, int, int);
   bool segment_clip_aabb(FadeVec *, FadeVec *, float *, FadeVec *);
   void mesh_create_material_copies(FadeObj *);
-  void func_00088900(FadeObj *);
+  void mesh_free_material_copies(FadeObj *);
   int heap_free(...);
   static FadeNode *D_002EEE50;
   FadeMat m;
@@ -137,7 +137,7 @@ void func_0005CFA0(void)
       FadeObj *obj = node->obj;
       if (obj->skinCount) {
         if (obj->skins[0].alpha >= 1.0f) {
-          func_00088900(obj);
+          mesh_free_material_copies(obj);
           func_0011C3E0(node);
           heap_free(node);
         } else {

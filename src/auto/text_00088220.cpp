@@ -321,7 +321,7 @@ void mesh_create_material_copies(unsigned int p) {
  }
 }
 
-void _func_00088900(int p) {
+void mesh_free_material_copies(int p) {
  int func_000B5350(...); extern int D_002FDF4C;
  if(*(int*)(p+0x128)){func_000B5350(D_002FDF4C,*(int*)(p+0x12c),*(int*)(p+0x128));*(int*)(p+0x128)=0;*(int*)(p+0x12c)=0;}
 }
@@ -329,11 +329,11 @@ void _func_00088900(int p) {
 void func_00088940(int param_1, undefined4 param_2)
 {
   extern undefined4 g_meshNodeType;
-  int func_00088900(...);
+  int mesh_free_material_copies(...);
   undefined4 *puVar1;
   
   if ((*(byte *)(param_1 + 0x22) == g_meshNodeType) && (*(int *)(param_1 + 0x128) != 0)) {
-    func_00088900(param_1);
+    mesh_free_material_copies(param_1);
   }
   puVar1 = *(undefined4 **)(param_1 + 0x28);
   while ((puVar1 != (undefined4 *)0x0 && ((char)param_2 != '\0'))) {
@@ -355,7 +355,7 @@ void _func_00088990(int p,unsigned int a,int b,unsigned char c) {
 void node_set_opacity(int p, float f, char c)
 {
   extern unsigned int g_meshNodeType;
-  int mesh_create_material_copies(...); int func_00088900(...);
+  int mesh_create_material_copies(...); int mesh_free_material_copies(...);
   struct Track { char pad0[0x38]; int unk38; int unk3C; char pad40[0x14]; int unk54; char pad58[8]; float unk60; };
   struct Link { int child; int pad4[2]; Link *next; };
   struct Node { char pad0[0x22]; unsigned char unk22; char pad23[5]; Link *links; char pad2C[0xa4]; unsigned short flags; char padD2[0x56]; unsigned int count; Track *tracks; };
@@ -379,7 +379,7 @@ void node_set_opacity(int p, float f, char c)
       }
       for (i = 0; i < n->count; i++) n->tracks[i].unk60 = f;
     } else if (n->flags & 8) {
-      func_00088900(n);
+      mesh_free_material_copies(n);
       n->flags &= ~8;
     } else {
       for (i = 0; i < n->count; i++) n->tracks[i].unk60 = f;

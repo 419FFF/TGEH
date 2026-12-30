@@ -562446,6 +562446,7 @@
   "func_00086EC0": "Banner_InitMesh",
   "func_000876D0": "sparkle_effect_update",
   "func_00088840": "mesh_create_material_copies",
+  "func_00088900": "mesh_free_material_copies",
   "func_00088A50": "node_set_opacity",
   "func_00088BB0": "ring_effect_setup",
   "func_00089D50": "pickup_bubbles_init",
