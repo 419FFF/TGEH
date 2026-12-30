@@ -169,7 +169,7 @@ unsigned char render_init(int *renderer) {
   int __stdcall func_0014E4A0(int,int,int,int,float,int), __stdcall func_0014F2F0(int), __stdcall func_0014AF50(int), __stdcall func_0014B100(void*);
   int xbox_get_video_standard(void),render_setup_present_parameters(...),render_state_reset(void),func_00137C50(void),func_001314C0(void),func_000688D0(void),func_0014B4A0(void),func_0014B4C0(void),camera_set_viewport(...);
 
-  extern int g_texture_lock,D_0033231C,D_00332288,D_00332290,D_003323E8,D_003323F4,D_00332334,D_00332240,D_003326A0,D_00332328;
+  extern int g_texture_lock,D_0033231C,D_00332288,D_00332290,g_present_params,D_003323F4,D_00332334,D_00332240,D_003326A0,D_00332328;
   extern unsigned char D_00332710; extern unsigned short D_00332320,D_00332318;
   extern int D_00332658[10];
   void func_00135990(void);
@@ -182,7 +182,7 @@ unsigned char render_init(int *renderer) {
   xbox_get_video_standard();render_setup_present_parameters(renderer);
   func_00157D40(0,1,device_caps);
   if(renderer[15])func_00157DF0(renderer[15],0x20000);
-  func_00157E10(0,1,0,0x40,&D_003323E8,&D_00332290);
+  func_00157E10(0,1,0,0x40,&g_present_params,&D_00332290);
   for(i=0;i<=D_003323F4+1;i++){func_0014E4A0(0,0,0xf3,0,1.0f,0);func_0014F2F0(0);}
   render_state_reset();func_00137C50();func_001314C0();func_000688D0();func_000688D0();
   D_00332334=func_0014B4A0();D_00332240=func_0014B4C0();

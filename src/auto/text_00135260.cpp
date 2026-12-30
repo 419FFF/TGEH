@@ -396,7 +396,7 @@ void func_001359E0(undefined4 *param_1, undefined4 *param_2)
 
 void render_setup_present_parameters(P_00135A10 *param_1)
 {
-  extern int D_003323E8[17];
+  extern int g_present_params[17];
   extern int D_00332404, D_003323FC, D_003323EC, D_00332408, D_00332410, D_00332414, D_003323F0, D_0033240C, D_003323F4, D_00332418, D_003323F8;
   extern int D_00332330, D_00332324, D_003326C8, D_003326A4, D_00332430, D_003323E0;
   extern unsigned xbox_get_video_flags(void);
@@ -406,20 +406,20 @@ void render_setup_present_parameters(P_00135A10 *param_1)
   unsigned uVar1;
   int iVar2;
 
-  memset(D_003323E8, 0, 0x44);
+  memset(g_present_params, 0, 0x44);
   if (*(unsigned char *)param_1 & 1)
     D_00332404 = 1;
   else
     D_00332404 = 0;
   uVar1 = xbox_get_video_flags();
   D_003323FC = 2;
-  D_003323E8[0] = param_1->w;
+  g_present_params[0] = param_1->w;
   D_003323EC = param_1->h;
   D_00332408 = 1;
   D_00332410 = 0x100;
   iVar2 = xbox_get_video_standard();
   if ((iVar2 == 3) && ((uVar1 & 0x40) != 0)) {
-    D_003323E8[0] = 0x280;
+    g_present_params[0] = 0x280;
     D_003323EC = 0x1e0;
     D_00332414 = 0x3c;
   }
