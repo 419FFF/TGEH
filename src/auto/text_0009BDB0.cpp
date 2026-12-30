@@ -37,7 +37,7 @@ extern "C" void *memset(void *, int, unsigned int);
 
 void node_expand_subtree_bounds(int param_1, float *param_2, float *param_3, undefined4 param_4)
 {
-  extern undefined D_00325320;
+  extern undefined g_nodeBoundsCallbacks;
   int node_copy_front_matrix(...);
   int matrix_multiply_inverse_rigid_in_place(...);
   int func_0012F7A0(...);
@@ -58,7 +58,7 @@ void node_expand_subtree_bounds(int param_1, float *param_2, float *param_3, und
   lo.x = 3.402823466e+38f;
   lo.y = 3.402823466e+38f;
   lo.z = 3.402823466e+38f;
-  bounds = *(BoundsFunc *)(&D_00325320 + *(unsigned char *)(param_1 + 0x22) * 0x1c);
+  bounds = *(BoundsFunc *)(&g_nodeBoundsCallbacks + *(unsigned char *)(param_1 + 0x22) * 0x1c);
   if (bounds != 0) {
     bounds(param_1, &lo, &hi);
     node_copy_front_matrix(param_1, &matrix);

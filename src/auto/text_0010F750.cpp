@@ -410,7 +410,7 @@ void func_00110140(int param_1, undefined4 *param_2)
 #pragma optimize("p", off)
 void func_00110170(int param_1)
 {
-  extern char D_00325320[];
+  extern char g_nodeBoundsCallbacks[];
   int func_0012E750(...);
   int func_0012E6D0(...);
   int vec3_scale_in_place(...);
@@ -435,7 +435,7 @@ void func_00110170(int param_1)
       }
     }
     typedef char (*Fn)(int, float *, float *);
-    Fn fn = *(Fn *)(D_00325320 + *(unsigned char *)(param_1 + 0x22) * 0x1c);
+    Fn fn = *(Fn *)(g_nodeBoundsCallbacks + *(unsigned char *)(param_1 + 0x22) * 0x1c);
     if (fn != 0 && fn(param_1, local_20, local_10)) {
       *(unsigned char *)(param_1 + 0x21) |= 4;
     }
