@@ -648,24 +648,7 @@ void *__stdcall func_0010C5E5(void *arg)
     return node;
 }
 
-struct HeapEntry { unsigned short size, prevSize; unsigned char segment, flags; unsigned char pad[10]; };
-struct HeapRange { HeapRange *next; unsigned int address; unsigned int size; };
-struct HeapSegment {
-    char pad00[0x1c];
-    unsigned int largestRange;
-    char pad20[8];
-    HeapEntry *firstEntry;
-    HeapEntry *lastValidEntry;
-    unsigned int uncommittedPages;
-    int rangeCount;
-    HeapRange *ranges;
-    int pad3c;
-    HeapEntry *lastEntry;
-};
-struct Heap {
-    char pad000[0x584];
-    int (__stdcall *commit)(Heap *heap, unsigned int *address, unsigned int *size);
-};
+#include "xbox_heap_segment.h"
 
 #pragma optimize("Ob1", on)
 void __stdcall func_0010C705(void *p, unsigned int *node) {
