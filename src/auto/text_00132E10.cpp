@@ -229,7 +229,7 @@ static __declspec(noinline) void func_00133490(S33860 *p)
 // Picks the vertex's four biggest blend weights and scales them to add up to 1.
 // Vertices with no weight table fall back to func_00133490; slots still empty
 // after the search (index 0x41) take the default weights and bones.
-void func_001334F0(S33860 *vtx)
+void select_mesh_blend_weights(S33860 *vtx)
 {
   extern float *D_00331C88;
   if (!(vtx->f18 & 0x40000))
@@ -342,7 +342,7 @@ void draw_indexed_mesh(S33860 *p)
   if (p == 0) return;
   RtlEnterCriticalSection(&g_texture_lock);
   update_pad_matrices(p->f1c[1], p->f1c + 2);
-  func_001334F0(p);
+  select_mesh_blend_weights(p);
   func_00132E10(p);
   r = p->f4;
   if (r != 0) {
