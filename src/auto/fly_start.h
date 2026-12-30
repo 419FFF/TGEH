@@ -108,7 +108,7 @@
     object_activate(D_00307DF8);
 #if !(CUT & 8)
     D_00314FF8 = find_object_by_name(D_001DA658);
-    D_00315004 = find_object_by_name(D_001DA630);
+    g_airship_shoot_dummy = find_object_by_name(D_001DA630);
     D_00316030 = func_00110300(D_00314FF8->model, D_001DA61C, 0x18);
     D_00316034 = func_00110300(D_00314FF8->model, D_001DA608, 0x18);
     D_00316038 = func_00110300(D_00314FF8->model, D_001DA5F4, 0x18);

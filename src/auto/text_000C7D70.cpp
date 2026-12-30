@@ -43,7 +43,7 @@ extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 void airship_draw_shot_and_rings(void)
 {
-  extern int D_003159A4, D_00315004;
+  extern int D_003159A4, g_airship_shoot_dummy;
   extern float D_001E4928[], D_001E493C[], D_00314F70, D_00314F74, D_00314F78;
   int render_apply_material(...);
   int node_copy_front_matrix(...);
@@ -66,7 +66,7 @@ void airship_draw_shot_and_rings(void)
     render_apply_material(a);
     float t0 = D_001E4928[D_003159A4];
     float t1 = D_001E493C[D_003159A4];
-    node_copy_front_matrix(*(int *)(D_00315004 + 0x2c), m);
+    node_copy_front_matrix(*(int *)(g_airship_shoot_dummy + 0x2c), m);
     float b[4] = {0.0f, 1.0f, 0.0f, 1.0f};
     c0[0] = m[12] * (1.0f - t0) + D_00314F70 * t0;
     c0[1] = m[13] * (1.0f - t0) + D_00314F74 * t0;
