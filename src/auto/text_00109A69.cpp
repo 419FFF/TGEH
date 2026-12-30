@@ -120,7 +120,7 @@ int __stdcall func_00109BBE(int a, int b, int c, int d)
 {
   int __stdcall func_0010AB4D(int *, int *, int);
   int __stdcall func_0010AAA3(int);
-  int __stdcall func_0010AAD1(int);
+  int __stdcall xbox_set_last_nt_error(int);
   int u[3];
   int v[2];
   int p = d ? func_0010AB4D(u, v, d) : 0;
@@ -132,17 +132,17 @@ int __stdcall func_00109BBE(int a, int b, int c, int d)
       func_0010AAA3(0);
     return d;
   }
-  func_0010AAD1(r);
+  xbox_set_last_nt_error(r);
   return 0;
 }
 #pragma optimize("y", on)
 int __stdcall func_00109C1F(void *h)
 {
-  int __stdcall func_0010AAD1(int);
+  int __stdcall xbox_set_last_nt_error(int);
   long status = NtSetEvent(h, 0);
   if (status >= 0)
     return 1;
-  func_0010AAD1(status);
+  xbox_set_last_nt_error(status);
   return 0;
 }
 #pragma optimize("", on)
@@ -150,11 +150,11 @@ extern "C" __declspec(dllimport) int __stdcall NtClearEvent(int);
 #pragma optimize("s", on)
 int __stdcall func_00109C3F(int event)
 {
-    int __stdcall func_0010AAD1(int);
+    int __stdcall xbox_set_last_nt_error(int);
     long status = NtClearEvent(event);
     if (status >= 0)
         return 1;
-    func_0010AAD1(status);
+    xbox_set_last_nt_error(status);
     return 0;
 }
 #pragma optimize("", on)
@@ -164,13 +164,13 @@ int __stdcall _func_0010AB75(int *, int);
 #pragma optimize("s", on)
 int __stdcall func_00109C5D(int handle, int timeout, int alertable)
 {
-  int __stdcall func_0010AAD1(int);
+  int __stdcall xbox_set_last_nt_error(int);
   int r;
   int buf[2];
   int *p = (int *)_func_0010AB75(buf, timeout);
   do {
     r = NtWaitForSingleObjectEx(handle, 1, alertable, p);
-    if (r < 0) { func_0010AAD1(r); return -1; }
+    if (r < 0) { xbox_set_last_nt_error(r); return -1; }
   } while (alertable && r == 0x101);
   return r;
 }
@@ -210,7 +210,7 @@ void __stdcall func_00109D05(int a0)
 #pragma optimize("s", on)
 int __stdcall func_00109D13(int path, unsigned long long *freeToCaller, unsigned long long *total, unsigned long long *freeTotal)
 {
-    int __stdcall func_0010AAD1(int);
+    int __stdcall xbox_set_last_nt_error(int);
     int func_0010AA7B(void);
     int __stdcall func_0010AAA3(int);
     unsigned long long __stdcall func_0013EEB0(unsigned long long, unsigned long long);
@@ -227,7 +227,7 @@ int __stdcall func_00109D13(int path, unsigned long long *freeToCaller, unsigned
         r = NtOpenFile(&path, 0x100001, oa, io, 3, 0x800021);
     }
     if (r < 0) {
-        func_0010AAD1(r);
+        xbox_set_last_nt_error(r);
         if (func_0010AA7B() == 2)
             func_0010AAA3(3);
         return 0;
@@ -235,7 +235,7 @@ int __stdcall func_00109D13(int path, unsigned long long *freeToCaller, unsigned
     r = NtQueryVolumeInformationFile(path, io, info, 0x18, 3);
     NtClose(path);
     if (r < 0) {
-        func_0010AAD1(r);
+        xbox_set_last_nt_error(r);
         return 0;
     }
     {
@@ -337,7 +337,7 @@ int __stdcall func_0010A052(int p)
     int __stdcall func_00109E07(int, int*, int*);
     int __stdcall func_0010B32A(void*, int);
     int __stdcall func_0010AC5D(void*, int);
-    void __stdcall func_0010AAD1(int);
+    void __stdcall xbox_set_last_nt_error(int);
     int func_0013F116(...);
     extern unsigned int D_00010124;
     extern char D_001DECD0[], D_001DECC0[];
@@ -370,10 +370,10 @@ int __stdcall func_0010A052(int p)
             r = IoCreateSymbolicLink(D_001DECC0, &blk[2]);
         ok = r >= 0;
         if (!ok)
-            func_0010AAD1(r);
+            xbox_set_last_nt_error(r);
     } else {
         ok = 0;
-        func_0010AAD1(r);
+        xbox_set_last_nt_error(r);
     }
 done:
     return ok;
@@ -391,7 +391,7 @@ int __stdcall func_0010A157(const char *path)
     extern int (__stdcall * __imp__NtOpenFile)(void*, unsigned int, void*, void*, unsigned int, unsigned int);
     extern int (__stdcall * __imp__NtQueryVolumeInformationFile)(void*, void*, void*, unsigned int, unsigned int);
     extern int (__stdcall * __imp__NtClose)(void*);
-    extern void __stdcall _func_0010AAD1(int);
+    extern void __stdcall xbox_set_last_nt_error(int);
     extern int _func_0010AA7B(void);
     extern void __stdcall _func_0010AAA3(int);
     int status;
@@ -401,7 +401,7 @@ int __stdcall func_0010A157(const char *path)
     l.attr = 0x40;
     status = __imp__NtOpenFile(&path, 0x100001, &l.root, l.io, 3, 0x800021);
     if (status < 0) {
-        _func_0010AAD1(status);
+        xbox_set_last_nt_error(status);
         if (_func_0010AA7B() == 2)
             _func_0010AAA3(3);
         return 0;
@@ -409,7 +409,7 @@ int __stdcall func_0010A157(const char *path)
     status = __imp__NtQueryVolumeInformationFile((void*)path, l.io, l.info, 0x18, 3);
     __imp__NtClose((void*)path);
     if (status < 0) {
-        _func_0010AAD1(status);
+        xbox_set_last_nt_error(status);
         return 0;
     }
     return l.info[5] * l.info[4];

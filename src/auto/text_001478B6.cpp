@@ -324,7 +324,7 @@ int __stdcall func_00147D18(const char *name, void *unused)
     extern void (__stdcall * __imp__RtlInitAnsiString)(void*, const char*);
     extern int (__stdcall * __imp__NtCreateFile)(void*, unsigned int, void*, void*, void*, unsigned int, unsigned int, unsigned int, unsigned int);
     extern int (__stdcall * __imp__NtClose)(void*);
-    extern void __stdcall _func_0010AAD1(int);
+    extern void __stdcall xbox_set_last_nt_error(int);
     int status;
     __imp__RtlInitAnsiString(l.ansi, name);
     l.ansiPtr = l.ansi;
@@ -335,7 +335,7 @@ int __stdcall func_00147D18(const char *name, void *unused)
         __imp__NtClose((void*)name);
         return 1;
     }
-    _func_0010AAD1(status);
+    xbox_set_last_nt_error(status);
     return 0;
 }
 
@@ -346,7 +346,7 @@ int __stdcall func_00147D84(const char *name)
     extern int (__stdcall * __imp__NtOpenFile)(void*, unsigned int, void*, void*, unsigned int, unsigned int);
     extern int (__stdcall * __imp__NtSetInformationFile)(void*, void*, void*, unsigned int, unsigned int);
     extern int (__stdcall * __imp__NtClose)(void*);
-    extern void __stdcall _func_0010AAD1(int);
+    extern void __stdcall xbox_set_last_nt_error(int);
     extern int node_commit_matrix;
     void *handle;
     int status;
@@ -356,7 +356,7 @@ int __stdcall func_00147D84(const char *name)
     l.attr = 0x40;
     status = __imp__NtOpenFile(&handle, (unsigned int)&node_commit_matrix, &l.root, l.io, 7, 0x4021);
     if (status < 0) {
-        _func_0010AAD1(status);
+        xbox_set_last_nt_error(status);
         return 0;
     }
     *(unsigned char *)((char *)&name + 3) = 1;
@@ -364,7 +364,7 @@ int __stdcall func_00147D84(const char *name)
     __imp__NtClose(handle);
     if (status >= 0)
         return 1;
-    _func_0010AAD1(status);
+    xbox_set_last_nt_error(status);
     return 0;
 }
 

@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 extern "C" __declspec(dllimport) long __stdcall NtClose(void *);
-void __stdcall _func_0010AAD1(int);
+void __stdcall xbox_set_last_nt_error(int);
 extern "C" void (__stdcall *_imp__RtlEnterCriticalSection)(void *);
 extern "C" void (__stdcall *_imp__RtlLeaveCriticalSection)(void *);
 extern "C" void *_imp__PsThreadObjectType;
@@ -44,20 +44,20 @@ int __stdcall func_0010B32A(void *name, unsigned long clusterSize)
   oa.attributes = 0x40;
   status = NtOpenFile(&file, 0x100003, &oa, iosb, 0, 0x18);
   if (status < 0) {
-    _func_0010AAD1(status);
+    xbox_set_last_nt_error(status);
     return 0;
   }
   status = NtDeviceIoControlFile(file, 0, 0, 0, iosb, 0x70000, 0, 0, &geometry, sizeof(geometry));
   if (status < 0) {
     NtClose(file);
-    _func_0010AAD1(status);
+    xbox_set_last_nt_error(status);
     return 0;
   }
   unsigned long shift = func_0010EC50(geometry.bytesPerSector);
   status = NtDeviceIoControlFile(file, 0, 0, 0, iosb, 0x74004, 0, 0, &partition, sizeof(partition));
   if (status < 0) {
     NtClose(file);
-    _func_0010AAD1(status);
+    xbox_set_last_nt_error(status);
     return 0;
   }
   unsigned long pageSize = (geometry.bytesPerSector + 0xfff) & 0xfffff000;
@@ -99,7 +99,7 @@ int __stdcall func_0010B32A(void *name, unsigned long clusterSize)
   void *buffer = _func_0010ABA3(pageSize, 0x24830000);
   if (buffer == 0) {
     NtClose(file);
-    _func_0010AAD1(0xc000009a);
+    xbox_set_last_nt_error(0xc000009a);
     return 0;
   }
   memset(buffer, 0xff, pageSize);
@@ -159,7 +159,7 @@ dismount:
   NtClose(file);
   if (status >= 0)
     return 1;
-  _func_0010AAD1(status);
+  xbox_set_last_nt_error(status);
   return 0;
 }
 #pragma optimize("", on)
@@ -235,7 +235,7 @@ int __stdcall func_0010B7F8(void *h)
     long status = NtClose(h);
     if (status >= 0)
         return 1;
-    _func_0010AAD1(status);
+    xbox_set_last_nt_error(status);
     return 0;
 }
 
@@ -271,7 +271,7 @@ int __stdcall func_0010B84E(void *handle, int priority)
     _imp__ObfDereferenceObject(handle);
     return 1;
   }
-  _func_0010AAD1(status);
+  xbox_set_last_nt_error(status);
   return 0;
 }
 #pragma optimize("", on)

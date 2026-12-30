@@ -14,7 +14,7 @@ typedef long (__stdcall *NtReadFn)(void*, void*, void*, void*, void*, void*, uns
 extern "C" NtReadFn __imp__NtReadFile;
 extern "C" __declspec(dllimport) long __stdcall NtReadFile(void*, void*, void*, void*, void*, void*, unsigned long, void*);
 extern "C" __declspec(dllimport) long __stdcall NtWaitForSingleObject(void*, int, void*);
-extern void __stdcall _func_0010AAD1(long);
+extern void __stdcall xbox_set_last_nt_error(long);
 extern void __stdcall func_0010AAA3(long);
 extern "C" __declspec(dllimport) void __stdcall RtlInitAnsiString(void *, const char *);
 extern "C" __declspec(dllimport) unsigned char __stdcall RtlEqualString(void *, void *, unsigned char);
@@ -31,7 +31,7 @@ int __stdcall func_0010BA25(int a, int stack, int c, int d, unsigned int flags, 
   extern long (__stdcall *__imp__PsCreateSystemThreadEx)(int *, int, int, int, int, int, int, int, int, int);
   extern int D_00010130;
   extern int D_0037C07C;
-  void __stdcall func_0010AAD1(long);
+  void __stdcall xbox_set_last_nt_error(long);
   long r;
   int s = stack;
   if (s == 0)
@@ -49,7 +49,7 @@ int __stdcall func_0010BA25(int a, int stack, int c, int d, unsigned int flags, 
       unsigned long thread = __readfsdword(0x28);
       if ((*((int *) (thread + 0x28))) != 0)
       {
-        func_0010AAD1(r);
+        xbox_set_last_nt_error(r);
         _ReadWriteBarrier();
         return 0;
       }
@@ -77,10 +77,10 @@ int __stdcall func_0010BAA0(void *h, void *buf, unsigned long n, unsigned long *
             return 1;
         } else if (status == (long)0xc0000011) {
             if (nread != 0) *nread = 0;
-            _func_0010AAD1(status);
+            xbox_set_last_nt_error(status);
             return 0;
         } else {
-            _func_0010AAD1(status);
+            xbox_set_last_nt_error(status);
             return 0;
         }
     } else {
@@ -97,7 +97,7 @@ int __stdcall func_0010BAA0(void *h, void *buf, unsigned long n, unsigned long *
             return 1;
         } else {
             if ((status & 0xc0000000) == 0x80000000) *nread = iosb[1];
-            _func_0010AAD1(status);
+            xbox_set_last_nt_error(status);
             return 0;
         }
     }
@@ -120,7 +120,7 @@ int __stdcall func_0010BB8D(void *h, void *buf, unsigned long n, unsigned long *
             if (written != 0) *written = ov[1];
             return 1;
         } else {
-            _func_0010AAD1(status);
+            xbox_set_last_nt_error(status);
             return 0;
         }
     } else {
@@ -134,7 +134,7 @@ int __stdcall func_0010BB8D(void *h, void *buf, unsigned long n, unsigned long *
             return 1;
         } else {
             if ((status & 0xc0000000) == 0x80000000) *written = iosb[1];
-            _func_0010AAD1(status);
+            xbox_set_last_nt_error(status);
             return 0;
         }
     }
@@ -151,7 +151,7 @@ int __stdcall func_0010BC63(void *h)
     NtSetFn pSet;
     status = __imp__NtQueryInformationFile(h, io, (unsigned long)pos, 8, 0xe);
     if (status < 0) {
-        _func_0010AAD1(status);
+        xbox_set_last_nt_error(status);
         return 0;
     }
     pSet = __imp__NtSetInformationFile;
@@ -165,7 +165,7 @@ int __stdcall func_0010BC63(void *h)
         if (status >= 0)
             return 1;
     }
-    _func_0010AAD1(status);
+    xbox_set_last_nt_error(status);
     return 0;
 }
 #pragma optimize("", on)
@@ -213,14 +213,14 @@ unsigned long __stdcall func_0010BCE7(void *h, long off, long *hiPtr, int method
         if (pos.p.lo == 0xffffffff) func_0010AAA3(0);
         return pos.p.lo;
     }
-    _func_0010AAD1(status);
+    xbox_set_last_nt_error(status);
     ret = 0xffffffff;
     if (hiPtr != 0) *hiPtr = ret;
     return ret;
 bad:
     return 0xffffffff;
 fail:
-    _func_0010AAD1(status);
+    xbox_set_last_nt_error(status);
     return 0xffffffff;
 }
 
@@ -258,7 +258,7 @@ int __stdcall func_0010BDE1(void *h, long long dist, long long *newPos, int meth
         return 1;
     }
 fail:
-    _func_0010AAD1(status);
+    xbox_set_last_nt_error(status);
     return 0;
 }
 
@@ -270,14 +270,14 @@ extern "C" NtQueryFn __imp__NtQueryInformationFile;
 extern "C" NtSetFn __imp__NtSetInformationFile;
 extern void __stdcall func_0010AAA3(long);
 extern NtFlushFn __imp__NtFlushBuffersFile;
-extern void __stdcall _func_0010AAD1(long);
+extern void __stdcall xbox_set_last_nt_error(long);
 int __stdcall func_0010BEA9(void *h)
 {
     unsigned int io[2];
     long status = __imp__NtFlushBuffersFile(h, io);
     if (status >= 0)
         return 1;
-    _func_0010AAD1(status);
+    xbox_set_last_nt_error(status);
     return 0;
 }
 
@@ -288,7 +288,7 @@ int __stdcall func_0010BED0(void *h, int *out)
     long status;
     status = __imp__NtQueryInformationFile(h, io, (unsigned long)info, 0x38, 0x22);
     if (status < 0) {
-        _func_0010AAD1(status);
+        xbox_set_last_nt_error(status);
         return 0;
     }
     out[0] = *(int *)(info + 0x28);
@@ -331,7 +331,7 @@ unsigned int __stdcall xbox_create_file_a(const char *name, unsigned int access,
       if (access & 0x40000000)
         break;
     default:
-      _func_0010AAD1(0xc000000d);
+      xbox_set_last_nt_error(0xc000000d);
       return 0xffffffff;
   }
 
@@ -354,7 +354,7 @@ unsigned int __stdcall xbox_create_file_a(const char *name, unsigned int access,
   status = __imp__NtCreateFile(&handle, access | 0x100080, attr, iosb, 0, flags & 0x7fa7, share, create, opts);
   if (status < 0)
   {
-    _func_0010AAD1(status);
+    xbox_set_last_nt_error(status);
     if (status == 0xc0000035)
       func_0010AAA3(0x50);
     else if (status == 0xc00000ba)
@@ -380,7 +380,7 @@ int __stdcall func_0010C0F3(int hFile, int p2, unsigned int *p3, int p4) {
     void __stdcall func_0010EC79(void*, int, void*);
     void __stdcall func_0010ECDB(void*, void*, unsigned int);
     void __stdcall func_0010ECE0(void*, void*, int, int);
-    void __stdcall func_0010AAD1(int);
+    void __stdcall xbox_set_last_nt_error(int);
     extern int (__stdcall *_imp__NtReadFile)(int,int,int,int,void*,void*,unsigned int,int);
     unsigned char hdr[0x74], tmp[20], buf[512]; int io[2];
     unsigned int n, total, chunk;
@@ -397,8 +397,8 @@ int __stdcall func_0010C0F3(int hFile, int p2, unsigned int *p3, int p4) {
             chunk = 0x200;
             if (total < chunk) chunk = total;
             st = _imp__NtReadFile(hFile, 0, 0, 0, io, buf, chunk, 0);
-            if (st < 0) { func_0010AAD1(st); return 0; }
-            if (io[1] != chunk) { func_0010AAD1(0xc0000011); return 0; }
+            if (st < 0) { xbox_set_last_nt_error(st); return 0; }
+            if (io[1] != chunk) { xbox_set_last_nt_error(0xc0000011); return 0; }
             func_0010ECDB(hdr, buf, chunk);
             total -= chunk;
         }
@@ -407,7 +407,7 @@ int __stdcall func_0010C0F3(int hFile, int p2, unsigned int *p3, int p4) {
     return 1;
 }
 #pragma optimize("", on)
-extern void __stdcall func_0010AAD1(long);
+extern void __stdcall xbox_set_last_nt_error(long);
 extern void __stdcall func_0010AAA3(long);
 extern int __stdcall func_0010C0F3(int, int, int *, int *);
 #pragma optimize("s", on)
@@ -445,7 +445,7 @@ bad:
     }
     return 1;
 fail:
-    func_0010AAD1(r);
+    xbox_set_last_nt_error(r);
     return 0;
 }
 #pragma optimize("", on)
@@ -575,11 +575,11 @@ void *__stdcall func_0010C4DD(unsigned int a,unsigned int b,unsigned int c,unsig
 
 unsigned int __stdcall func_0010C510(char*name) { extern int D_0001011C;extern unsigned int D_00010120;unsigned char n[8],v[8];unsigned char*p;unsigned char*end;RtlInitAnsiString(n,name);p=(unsigned char*)D_00010120;end=p+D_0001011C*0x38;for(;p<end;p+=0x38){RtlInitAnsiString(v,*(char**)(p+0x14));if(RtlEqualString(n,v,1))return(unsigned int)p;}func_0010AAA3(0x490);return 0xffffffff;}
 
-unsigned int __stdcall func_0010C577(int p){extern void __stdcall func_0010AAD1(int);int r=XeLoadSection(p);if(r<0){func_0010AAD1(r);r=0;goto done;}r=*(int*)(p+4);done:return r;}
+unsigned int __stdcall func_0010C577(int p){extern void __stdcall xbox_set_last_nt_error(int);int r=XeLoadSection(p);if(r<0){xbox_set_last_nt_error(r);r=0;goto done;}r=*(int*)(p+4);done:return r;}
 
 extern "C" __declspec(dllimport) int __stdcall XeLoadSection(int);
 extern "C" __declspec(dllimport) int __stdcall XeUnloadSection(int);
-int __stdcall func_0010C598(int p){extern void __stdcall func_0010AAD1(int);int r=XeUnloadSection(p);if(r<0){func_0010AAD1(r);return 0;}goto yes;yes:return 1;}
+int __stdcall func_0010C598(int p){extern void __stdcall xbox_set_last_nt_error(int);int r=XeUnloadSection(p);if(r<0){xbox_set_last_nt_error(r);return 0;}goto yes;yes:return 1;}
 
 #pragma optimize("y", on)
 void *__stdcall func_0010C5B6(void *arg) { return *(void **)((char *)arg + 8); }
