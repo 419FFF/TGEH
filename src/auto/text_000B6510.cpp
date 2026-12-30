@@ -17,7 +17,7 @@ extern undefined D_001D8DA0;
 /* Each state has its own handler per event; the linker folded all the empty ones into func_000688D0. */
 template <int State, int Event> struct EmptyHandler { static void func_000688D0(); };
 int func_000DD510(...); int func_000DD240(...); int func_000DEB50(...); int func_000DDB30(...);
-int func_000C7D70(...); int func_000C7D90(...); int func_000C76D0(...); int func_000C39F0(...);
+int func_000C7D70(...); int airship_draw_shot_and_rings(...); int func_000C76D0(...); int func_000C39F0(...);
 int func_000C6D70(...); int func_000C5630(...); int func_000C7D20(...);
 int func_000D3A20(...); int func_000D2A00(...); int func_000D4DC0(...); int func_000D3A60(...);
 int func_000C2F00(...); int func_000C2DA0(...); int func_000C19D0(...); int func_000C1E50(...);

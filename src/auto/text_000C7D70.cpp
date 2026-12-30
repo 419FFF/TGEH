@@ -41,7 +41,7 @@ void func_000C7D70(void)
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-void func_000C7D90(void)
+void airship_draw_shot_and_rings(void)
 {
   extern int D_003159A4, D_00315004;
   extern float D_001E4928[], D_001E493C[], D_00314F70, D_00314F74, D_00314F78;
