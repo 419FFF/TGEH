@@ -205,7 +205,7 @@ undefined4 func_00083200(int param_1)
   return *(undefined4 *)(((undefined *)&D_002FBB30) + param_1 * 8);
 }
 
-void func_00083210(int a, int b) { extern int D_002FBB30,D_00308158; int func_0011FD20(...); int node_push_render_attachments(...); int node_set_matrix(...); int func_00095A30(...); int func_001206B0(...); int func_0011F960(...); int p=((int*)&D_002FBB30)[a*2]; if(p){func_0011FD20(); int q=node_push_render_attachments(*(int*)(D_00308158+0x2c)); node_set_matrix(p,b,0);func_00095A30(p);func_001206B0();func_0011F960(q);} }
+void func_00083210(int a, int b) { extern int D_002FBB30,D_00308158; int func_0011FD20(...); int node_push_render_attachments(...); int node_set_matrix(...); int func_00095A30(...); int func_001206B0(...); int node_pop_render_attachments(...); int p=((int*)&D_002FBB30)[a*2]; if(p){func_0011FD20(); int q=node_push_render_attachments(*(int*)(D_00308158+0x2c)); node_set_matrix(p,b,0);func_00095A30(p);func_001206B0();node_pop_render_attachments(q);} }
 
 void func_00083260(void) { extern int D_002FBB2C,D_002FBB28,D_002FBB30,D_002FBB34; int func_00110370(...); if(D_002FBB2C==0){int local[7];local[4]=0;local[3]=(int)func_000831E0;local[1]=0;local[2]=0;D_002FBB28=func_00110370(local);D_002FBB30=0;D_002FBB34=0;} D_002FBB2C++; }
 

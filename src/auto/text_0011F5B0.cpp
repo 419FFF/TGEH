@@ -139,7 +139,7 @@ int __cdecl node_push_render_attachments(int a)
   return n;
 }
 
-void func_0011F960(int param_1)
+void node_pop_render_attachments(int param_1)
 {
   extern int _D_003291B8;
   _D_003291B8 -= param_1;

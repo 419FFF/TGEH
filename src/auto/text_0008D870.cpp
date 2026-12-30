@@ -1015,7 +1015,7 @@ void func_0008F400(void)
   int func_00096940(int);
   void func_00095A30(int);
   void func_001206B0(void);
-  void func_0011F960(int);
+  void node_pop_render_attachments(int);
   void node_unlink(int, int);
   unsigned int i;
   Particle *p;
@@ -1067,7 +1067,7 @@ void func_0008F400(void)
             func_00095A30(obj);
             func_001206B0();
           }
-          func_0011F960(h);
+          node_pop_render_attachments(h);
           node_unlink(obj, D_00302DA4);
         }
       }

@@ -45,7 +45,7 @@ void func_000841F0(int param_1, int param_2)
   int node_commit_matrix(...);
   int func_00095B30(...);
   int func_001206B0(...);
-  int func_0011F960(...);
+  int node_pop_render_attachments(...);
   int node_unlink(...);
   int iVar1;
   undefined4 uVar2;
@@ -69,7 +69,7 @@ void func_000841F0(int param_1, int param_2)
     *(undefined4 *)(param_2 + 0x34) = uVar3;
     func_00095B30(iVar1);
     func_001206B0();
-    func_0011F960(uVar4);
+    node_pop_render_attachments(uVar4);
     node_unlink(iVar1,*(undefined4 *)(((undefined *)&D_002FBBE8) + iVar5));
   }
   return;
@@ -88,7 +88,7 @@ void func_000842B0(int param_1, int param_2)
   int node_commit_matrix(...);
   int func_00095A30(...);
   int func_001206B0(...);
-  int func_0011F960(...);
+  int node_pop_render_attachments(...);
   int node_unlink(...);
   int iVar1;
   undefined4 uVar2;
@@ -113,7 +113,7 @@ void func_000842B0(int param_1, int param_2)
     }
     func_00095A30(iVar1);
     func_001206B0();
-    func_0011F960(uVar2);
+    node_pop_render_attachments(uVar2);
     if ((param_1 != 4) && (param_1 != 0x18)) {
       node_unlink(iVar1,*(undefined4 *)(((undefined *)&D_002FBBE4) + iVar3));
       node_unlink(iVar1,*(undefined4 *)(((undefined *)&D_002FBBE0) + iVar3));

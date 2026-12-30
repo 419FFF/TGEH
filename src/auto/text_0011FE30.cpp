@@ -124,7 +124,7 @@ int node_render_and_collect_portals(int param_1, int list, int count, int param_
   int node_push_render_attachments(...);
   char func_0011A930(...);
   char func_00120040(...);
-  int func_0011F960(...);
+  int node_pop_render_attachments(...);
   __declspec(align(16)) struct Matrix { float m[4][4]; };
   Matrix local;
   void *matrix;
@@ -174,7 +174,7 @@ done:
         count = node_render_and_collect_portals(*link, list, count, param_4, param_5, param_6, 0);
     }
   }
-  func_0011F960(saved);
+  node_pop_render_attachments(saved);
   if (*(int *)(D_00325318 + *(unsigned char *)(param_1 + 0x22) * 0x1c) != 0)
     (*(void (**)(int))(D_00325318 + *(unsigned char *)(param_1 + 0x22) * 0x1c))(param_1);
   return count;
