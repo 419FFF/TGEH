@@ -562486,6 +562486,7 @@
   "func_00118DC0": "texture_table_add_names",
   "func_00119250": "material_parse_keywords",
   "func_00119B50": "set_blend_factors",
+  "func_0011A930": "node_sphere_in_clip_volumes",
   "func_0011B080": "ui_tree_init",
   "func_0011B4F0": "stricmp_ci",
   "func_0011B530": "strnicmp_ci",

@@ -122,7 +122,7 @@ int node_render_and_collect_portals(int param_1, int list, int count, int param_
   extern char D_00325314[], D_00325318[];
   int node_build_render_matrix(...);
   int node_push_render_attachments(...);
-  char func_0011A930(...);
+  char node_sphere_in_clip_volumes(...);
   char func_00120040(...);
   int node_pop_render_attachments(...);
   __declspec(align(16)) struct Matrix { float m[4][4]; };
@@ -143,7 +143,7 @@ int node_render_and_collect_portals(int param_1, int list, int count, int param_
     if (*(int *)(D_00325314 + *(unsigned char *)(param_1 + 0x22) * 0x1c) != 0) {
       if (D_00329330 == 0 && (*(unsigned short *)(param_1 + 0x20) & 0x804) != 0) {
         if (*(unsigned short *)(param_1 + 0x20) & 0x800) {
-          if (!func_0011A930(param_1, matrix, param_4, param_5, param_6)) {
+          if (!node_sphere_in_clip_volumes(param_1, matrix, param_4, param_5, param_6)) {
             D_00329254++;
             goto done;
           }

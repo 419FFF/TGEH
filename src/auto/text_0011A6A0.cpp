@@ -77,7 +77,7 @@ static __forceinline Entry_11AA30 *entry_at_11AA30(char *entries, unsigned int i
     return (Entry_11AA30 *)entries + n - 1;
 }
 
-bool func_0011A930(char *obj, float *pos, unsigned int n, unsigned int *counts, float *pts)
+bool node_sphere_in_clip_volumes(char *obj, float *pos, unsigned int n, unsigned int *counts, float *pts)
 {
     void func_001151F0(int, int, float *);
     void vec3_local_to_world(float *, char *, float *);
