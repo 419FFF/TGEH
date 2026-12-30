@@ -125,7 +125,7 @@ void func_0007CED0(void)
 {
   extern int g_player, D_001D44F8, D_001D3BC4;
   int sound_find(...);
-  int func_00102E80(...);
+  int sound_stop(...);
   int func_00110300(...);
   int node_copy_front_matrix(int, void *);
   int node_set_matrix(int, void *, int);
@@ -134,7 +134,7 @@ void func_0007CED0(void)
   float a[16];
   int *object = (int *)(g_player + 44);
   int node = *object;
-  func_00102E80(sound_find(g_player, &D_001D44F8));
+  sound_stop(sound_find(g_player, &D_001D44F8));
   node_copy_front_matrix(node, a);
   a[13] += 10000.0f;
   node_set_matrix(node, a, 0);

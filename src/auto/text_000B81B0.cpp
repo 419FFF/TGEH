@@ -35,7 +35,7 @@ void totem_update_steam(void)
   extern float D_001E4758[], D_001E4764[];
   extern char D_001D8F64, D_001D8FA4, D_001D8F58;
   extern int D_0031429C, D_00314174;
-  void func_00102E80(...);
+  void sound_stop(...);
   int func_001313C0(float);
   void vec3_sub(float *, char *, char *);
   void vec3_rotate(float *, char *);
@@ -115,7 +115,7 @@ void totem_update_steam(void)
             char *game = (char *)g_totemState;
             game[0x1a81] = 0;
             node_set_enabled(*(int *)(game + 0x19f4), 0);
-            func_00102E80(D_003142E0);
+            sound_stop(D_003142E0);
             D_0031405C = 0.0f;
             obj = find_object_by_name(&D_001D8F64);
             func_000F9C00(obj, &D_001D8F58);

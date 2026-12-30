@@ -27,7 +27,7 @@ void scratchbride_update_repel(char param_1)
   extern float float_150_0;
   int sound_find_by_path(...);
   extern char s_scratchbrideRepelLoop;
-  int func_00102E80(...);
+  int sound_stop(...);
   unsigned int *puVar1;
   unsigned int uVar2;
   __declspec(align(16)) float m2[16];
@@ -72,7 +72,7 @@ void scratchbride_update_repel(char param_1)
     return;
   }
   uVar2 = sound_find_by_path(&s_scratchbrideRepelLoop);
-  func_00102E80(uVar2);
+  sound_stop(uVar2);
   *puVar1 = 0x11;
 }
 #pragma optimize("", on)

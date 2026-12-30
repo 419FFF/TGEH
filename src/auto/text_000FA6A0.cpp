@@ -565,7 +565,7 @@ unsigned char _func_000FB4C0(int p,undefined4 *q){unsigned char func_00100D80(..
 
 unsigned char _func_000FB510(int p,int q){unsigned char func_00100D80(...);int sound_find_by_path(...);int func_00103960(...);extern float float_0_0;if(func_00100D80()){if(**(float**)(q+0xc)==float_0_0){func_00103960(sound_find_by_path(**(int**)(q+4)),*(int*)(p+0xc),0);return 1;}func_00103960(sound_find_by_path(**(int**)(q+4)),*(int*)(p+0xc),1);}return 1;}
 
-unsigned char _func_000FB580(int p,undefined4 *q){unsigned char func_00100D80(...);int func_00102E80(...);if(func_00100D80())func_00102E80(*q);return 1;}
+unsigned char _func_000FB580(int p,undefined4 *q){unsigned char func_00100D80(...);int sound_stop(...);if(func_00100D80())sound_stop(*q);return 1;}
 
 undefined1 func_000FB5A0(void)
 {

@@ -22,7 +22,7 @@ void _func_001034C0(int* sound, int queued)
     char _func_00102810(int*);
     void sound_emitter_update_position(int*);
     float _func_001019D0(int*);
-    void _func_00102E80(int*);
+    void sound_stop(int*);
     void sound_emitter_update(int*);
     char _func_00103130(int*);
     void _func_00102A20(int*);
@@ -87,7 +87,7 @@ void _func_001034C0(int* sound, int queued)
     sound_emitter_update_position(sound);
     if (_func_001019D0(sound) >= *(float*)(sound[0x1e] + 0x38))
         return;
-    _func_00102E80(sound);
+    sound_stop(sound);
     if (!sound[0x2e]) {
         float loudness = _func_001019D0(sound);
         int* node = *(int**)(sound[0x1e] + 8);
@@ -115,7 +115,7 @@ void _func_001034C0(int* sound, int queued)
         }
         if (!selected)
             return;
-        _func_00102E80(selected);
+        sound_stop(selected);
         sound[0x2e] = selected[0x2e];
         selected[0x2e] = 0;
         int* previous = selected + 0x2f;
@@ -369,7 +369,7 @@ void func_001039C0(void)
   }
 }
 
-void _func_00103F20(int *p, char flag) { extern char D_001E5EC9; extern int _func_00128C50(int); extern void _func_001034C0(int*,int); extern void _func_00102E80(int*); if(!p) return; if(flag) { if(!D_001E5EC9) return; int a=*(int*)((char*)p+0xb8); if(a && _func_00128C50(a)) return; if(D_001E5EC9) { *(int*)((char*)p+0x80)=0; _func_001034C0(p,1); } return; } if(D_001E5EC9) { int a=*(int*)((char*)p+0xb8); if(a && _func_00128C50(a)) _func_00102E80(p); } }
+void _func_00103F20(int *p, char flag) { extern char D_001E5EC9; extern int _func_00128C50(int); extern void _func_001034C0(int*,int); extern void sound_stop(int*); if(!p) return; if(flag) { if(!D_001E5EC9) return; int a=*(int*)((char*)p+0xb8); if(a && _func_00128C50(a)) return; if(D_001E5EC9) { *(int*)((char*)p+0x80)=0; _func_001034C0(p,1); } return; } if(D_001E5EC9) { int a=*(int*)((char*)p+0xb8); if(a && _func_00128C50(a)) sound_stop(p); } }
 
 void func_00103FA0(void)
 {

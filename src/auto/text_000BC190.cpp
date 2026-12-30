@@ -104,7 +104,7 @@ void func_000BC190(void)
 }
 
 int sound_find(int a, int b);
-int func_00102E80(int);
+int sound_stop(int);
 int find_object_by_name(int);
 void func_000687F0();
 void func_00068800(int);

@@ -330,7 +330,7 @@ void RotatingPlatform_Update(void)
 void _func_000D2750(void)
 {
     extern unsigned D_00308158, g_player;
-    int sound_find_by_path(...); int func_00102E80(...); int node_unlink(...); int node_link(...);
+    int sound_find_by_path(...); int sound_stop(...); int node_unlink(...); int node_link(...);
     int node_set_enabled(...); int node_copy_front_matrix(...); int node_set_matrix(...); int node_commit_matrix(...);
     int func_000CC130(...); int func_000CD0A0(...); int object_get_property(...); int func_000CC7C0(...);
     int func_0005CCC0(...); int func_0002D7B0(...); int object_activate(...); int func_001033A0(...);
@@ -343,7 +343,7 @@ void _func_000D2750(void)
        table, then makes the player active. */
     D_0031A9F6=0; D_0031A9F4=1; D_0031A9F5=0;
     D_00311524 |= 2;
-    func_00102E80(sound_find_by_path(&D_001DAA80));
+    sound_stop(sound_find_by_path(&D_001DAA80));
     if (**(unsigned **)(D_00313B60+0x2c)) node_unlink(**(unsigned **)(D_00313B60+0x2c),D_00313B60);
     node_link(**(unsigned **)(*(unsigned *)(D_00318D14+0x2c)+0x2c),D_00313B60,0);
     node_set_enabled(*(unsigned *)(D_00318D14+0x2c),0);

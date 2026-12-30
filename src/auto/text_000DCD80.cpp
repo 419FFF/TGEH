@@ -181,7 +181,7 @@ void func_000DD240(void)
   int func_00136450(...);
   int sound_find_by_path(...);
   extern undefined D_001DB640;
-  int func_00102E80(...);
+  int sound_stop(...);
   extern undefined D_001DB628;
   int func_0002DF20(...);
   extern undefined4 g_player;
@@ -218,9 +218,9 @@ void func_000DD240(void)
   func_000A2780(0x39,0,0);
   func_00136450();
   uVar1 = sound_find_by_path(((undefined *)&D_001DB640));
-  func_00102E80(uVar1);
+  sound_stop(uVar1);
   uVar1 = sound_find_by_path(((undefined *)&D_001DB628));
-  func_00102E80(uVar1);
+  sound_stop(uVar1);
   func_0002DF20(g_player);
   D_002EECA0 = 1;
   func_000DD1F0();

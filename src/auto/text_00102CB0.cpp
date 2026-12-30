@@ -57,7 +57,7 @@ void _func_00102E40(void *arg)
   }
 }
 
-void func_00102E80(int param_1)
+void sound_stop(int param_1)
 {
   extern unsigned char D_001E5EC9;
   int func_0011C3E0(...);

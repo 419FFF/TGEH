@@ -562444,6 +562444,7 @@
   "func_000F9D00": "find_keyword",
   "func_00102870": "sound_emitter_update_position",
   "func_00102A80": "sound_emitter_update",
+  "func_00102E80": "sound_stop",
   "func_001031C0": "sound_find",
   "func_00103210": "sound_find_by_path",
   "func_00103990": "sound_play",

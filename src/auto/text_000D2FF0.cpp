@@ -242,14 +242,14 @@ void func_000D3A20(void)
   int sound_find(...);
   extern undefined4 D_0031ACB4;
   extern undefined D_001DAC4C;
-  int func_00102E80(...);
+  int sound_stop(...);
   extern undefined D_001DAC3C;
   undefined4 uVar1;
   
   uVar1 = sound_find(D_0031ACB4,((undefined *)&D_001DAC4C));
-  func_00102E80(uVar1);
+  sound_stop(uVar1);
   uVar1 = sound_find(D_0031ACB4,((undefined *)&D_001DAC3C));
-  func_00102E80(uVar1);
+  sound_stop(uVar1);
   return;
 }
 extern void __cdecl node_copy_front_matrix(void* arg1, undefined* arg2);

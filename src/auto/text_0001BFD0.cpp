@@ -91,7 +91,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void particle_system_stop(int);
   void particle_system_restart(int);
   int sound_find(char *, void *);
-  void func_00102E80(int);
+  void sound_stop(int);
   void sound_play(int, int);
   void func_0007C3F0(float, int, char *, int);
   void node_copy_front_matrix(int, float *);
@@ -145,7 +145,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     if (*(char *)(s + 0x264))
     {
       particle_system_stop(*(int *)(s + 0x260));
-      func_00102E80(sound_find(o, &D_001D2F14));
+      sound_stop(sound_find(o, &D_001D2F14));
       *(char *)(s + 0x264) = 0;
     }
     break;
@@ -322,7 +322,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       if (*(char *)(s + 0x264))
       {
         particle_system_stop(*(int *)(s + 0x260));
-        func_00102E80(sound_find(o, &D_001D2F14));
+        sound_stop(sound_find(o, &D_001D2F14));
         *(char *)(s + 0x264) = 0;
       }
       func_00056C00(o, s + 4);
@@ -390,7 +390,7 @@ void _func_0001BFD0(char *o)
   void particle_system_stop(int);
   void particle_system_restart(int);
   int sound_find(char *, void *);
-  void func_00102E80(int);
+  void sound_stop(int);
   void sound_play(int, int);
   void func_0007C3F0(float, int, char *, int);
   void node_copy_front_matrix(int, float *);
@@ -444,7 +444,7 @@ void _func_0001BFD0(char *o)
     if (*(char *)(s + 0x264))
     {
       particle_system_stop(*(int *)(s + 0x260));
-      func_00102E80(sound_find(o, &D_001D2F14));
+      sound_stop(sound_find(o, &D_001D2F14));
       *(char *)(s + 0x264) = 0;
     }
     break;
@@ -621,7 +621,7 @@ void _func_0001BFD0(char *o)
       if (*(char *)(s + 0x264))
       {
         particle_system_stop(*(int *)(s + 0x260));
-        func_00102E80(sound_find(o, &D_001D2F14));
+        sound_stop(sound_find(o, &D_001D2F14));
         *(char *)(s + 0x264) = 0;
       }
       func_00056C00(o, s + 4);
@@ -771,7 +771,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void particle_system_stop(int);
   void particle_system_restart(int);
   int sound_find(char *, void *);
-  void func_00102E80(int);
+  void sound_stop(int);
   void sound_play(int, int);
   void func_0007C3F0(float, int, char *, int);
   void node_copy_front_matrix(int, float *);
@@ -825,7 +825,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     if (*(char *)(s + 0x264))
     {
       particle_system_stop(*(int *)(s + 0x260));
-      func_00102E80(sound_find(o, &D_001D2F14));
+      sound_stop(sound_find(o, &D_001D2F14));
       *(char *)(s + 0x264) = 0;
     }
     break;
@@ -1009,7 +1009,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       if (*(char *)(s + 0x264))
       {
         particle_system_stop(*(int *)(s + 0x260));
-        func_00102E80(sound_find(o, &D_001D2F14));
+        sound_stop(sound_find(o, &D_001D2F14));
         *(char *)(s + 0x264) = 0;
       }
       func_00056C00(o, s + 4);

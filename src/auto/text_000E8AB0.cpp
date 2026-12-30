@@ -28,7 +28,7 @@ void func_000E8AB0(void)
  float func_000A1EE0(int); int sound_find_by_path(...); int sound_play(...); int node_copy_front_matrix(...);
  int effect_set_x_rotation_minus_90(...); int effect_start(...); int func_00063F60(int,float,float); int sound_find(...);
  int func_001031A0(int,float); float func_00131760(void); int node_set_enabled(...); int *object_get_property(...);
- int anim_play(int,int,int,int,int,float); float func_000A2310(int); int func_00102E80(...); int func_000E7E00(int,int,float);
+ int anim_play(int,int,int,int,int,float); float func_000A2310(int); int sound_stop(...); int func_000E7E00(int,int,float);
  int anim_is_playing(...); int func_0005CCC0(...); int func_00103F20(...); int func_000A05D0(...);
  int func_0001B520(...); int node_commit_matrix(...); int func_000A0690(...); int func_00107C40(...);
  int func_000B6600(...); int func_000E72A0(...); int find_object_by_name(...); int func_000E8A70(...);
@@ -128,7 +128,7 @@ void func_000E8AB0(void)
     D_003234E8 = 0.0f;
     D_00323E40 = 0;
     D_00323E34 = 0;
-    func_00102E80(sound_find_by_path(&D_001DC55C));
+    sound_stop(sound_find_by_path(&D_001DC55C));
    }
   }
   D_00323E41 = 0;
@@ -143,7 +143,7 @@ void func_000E8AB0(void)
     func_000E7E00(D_003234E4, 1, (t - D_00323B54) / (D_00323B58 - D_00323B54));
   } else if (D_00323B5C) {
    D_00323B5C = 0;
-   func_00102E80(sound_find(D_003234E4, &D_001DC61C));
+   sound_stop(sound_find(D_003234E4, &D_001DC61C));
   }
   break;
  case 5:
@@ -241,7 +241,7 @@ void func_000E8AB0(void)
    node_commit_matrix(object_node(D_00323AA0.obj));
   }
   if (D_00323B00 < 0.0f) {
-   func_00102E80(sound_find_by_path(&D_001DC4D8));
+   sound_stop(sound_find_by_path(&D_001DC4D8));
    D_00323B00 = 0.0f;
    D_003234E8 = 0.0f;
    for (i = 0; i < 15; i++) {
@@ -292,11 +292,11 @@ void func_000E8AB0(void)
   break;
  case 13:
   if (!D_00323E49) {
-   func_00102E80(sound_find(D_00323AA0.obj, &D_001DC518));
-   func_00102E80(sound_find_by_path(&D_001DC4D8));
+   sound_stop(sound_find(D_00323AA0.obj, &D_001DC518));
+   sound_stop(sound_find_by_path(&D_001DC4D8));
    for (i = 0; i < 15; i++)
-    func_00102E80(sound_find(D_00323500[i].obj, &D_001DC518));
-   func_00102E80(sound_find(D_003234E4, &D_001DC61C));
+    sound_stop(sound_find(D_00323500[i].obj, &D_001DC518));
+   sound_stop(sound_find(D_003234E4, &D_001DC61C));
    func_00107C40(D_00325168, D_00308158, D_00308158);
    D_00323E49 = 1;
    func_000B6600(0xc);

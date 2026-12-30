@@ -88,8 +88,8 @@ void func_000A2810(void) { extern int D_00311678; extern int D_00311674; extern 
 
 void func_000A2840(void) {
     extern int D_00311678;
-    int func_00102E80(...);
-    func_00102E80(D_00311678);
+    int sound_stop(...);
+    sound_stop(D_00311678);
 }
 
 void func_000A2850(int param_1)

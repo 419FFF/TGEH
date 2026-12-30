@@ -208,7 +208,7 @@ void func_000E6C30(void)
 {
   int sound_find_by_path(...);
   extern undefined D_001DC130;
-  int func_00102E80(...);
+  int sound_stop(...);
   int func_000687F0(...);
   int func_0009CBE0(...);
   extern undefined D_001D7BE0;
@@ -223,11 +223,11 @@ void func_000E6C30(void)
   int iVar4;
   
   uVar3 = sound_find_by_path(((undefined *)&D_001DC130));
-  func_00102E80(uVar3);
+  sound_stop(uVar3);
   func_000687F0();
   iVar4 = func_0009CBE0(((undefined *)&D_001D7BE0));
   iVar1 = *(int *)(iVar4 + 0x110);
-  func_00102E80(*(undefined4 *)(iVar1 + 0xe1c));
+  sound_stop(*(undefined4 *)(iVar1 + 0xe1c));
   *(undefined4 *)(iVar1 + 0x40) = 0;
   iVar4 = *(int *)(iVar4 + 0x2c);
   for (puVar2 = *(undefined4 **)(iVar4 + 0x28); puVar2 != (undefined4 *)0x0;

@@ -68,7 +68,7 @@ unsigned char func_000B7950(char *param)
   return result;
 }
 
-extern int g_totemState,D_003142E0; extern void node_set_enabled(...); extern void func_00102E80(...); void func_000B7AB0(void){ int p=g_totemState; *(char*)(p+0x1a81)=0; node_set_enabled(*(int*)(p+0x19f4),0); func_00102E80(D_003142E0); }
+extern int g_totemState,D_003142E0; extern void node_set_enabled(...); extern void sound_stop(...); void func_000B7AB0(void){ int p=g_totemState; *(char*)(p+0x1a81)=0; node_set_enabled(*(int*)(p+0x19f4),0); sound_stop(D_003142E0); }
 
 void func_000B7AE0(char *param)
 {

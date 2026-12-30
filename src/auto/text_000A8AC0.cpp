@@ -19,7 +19,7 @@ void func_000A8AC0()
   extern float D_00313044, frame_time, D_001D27F4, float_0_0, float_1_0, D_001D4508;
   extern unsigned int *D_00313048;
   extern char D_001D7B64;
-  int node_set_enabled(...), sound_play(...), func_00048430(...), func_0012F120(...), vec3_scale_in_place(...), vec3_cross(...), node_commit_matrix(...), node_copy_front_matrix(...), node_set_matrix(...), func_00102E80(...), func_0009CB40(...), node_get_front_matrix(...);
+  int node_set_enabled(...), sound_play(...), func_00048430(...), func_0012F120(...), vec3_scale_in_place(...), vec3_cross(...), node_commit_matrix(...), node_copy_front_matrix(...), node_set_matrix(...), sound_stop(...), func_0009CB40(...), node_get_front_matrix(...);
   float func_0012EA60(...);
   int func_001031A0(int, float);
   A8AC0Work work;
@@ -78,7 +78,7 @@ void func_000A8AC0()
   ending:
     D_00313044 += frame_time;
     if (D_00313044 > D_001D27F4) {
-      func_00102E80(D_00312DE0);
+      sound_stop(D_00312DE0);
       *(short *)func_0009CB40(D_00308158, &D_001D7B64) = 1;
     } else {
       func_001031A0(D_00312DE0, (D_001D27F4 - D_00313044) * D_001D4508);

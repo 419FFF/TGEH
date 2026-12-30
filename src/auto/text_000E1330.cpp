@@ -30,7 +30,7 @@ void stargate_update(void)
   int func_0012F7A0(float *, float *);
   int func_00068DA0(float *, float *, float *);
   void node_set_matrix(int, float *, int);
-  int func_00102E80(int);
+  int sound_stop(int);
   int func_000E12E0(void);
   int func_00107C40(int, int, int);
   int func_000B6600(int);
@@ -131,7 +131,7 @@ void stargate_update(void)
     node_set_matrix((int)D_0031FE80, view_mat, 0);
     if (!(D_0031FEBC >= D_0031FE90))
       return;
-    func_00102E80(D_0031FEE4);
+    sound_stop(D_0031FEE4);
     D_0031FE84 = D_0031FE88;
     switch (D_0031FEC8) {
     case 1:

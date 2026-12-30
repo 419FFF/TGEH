@@ -27,7 +27,7 @@ extern int D_003251A8;
 #pragma optimize("y", on)
 
 int sound_find(int a, int b);
-int func_00102E80(int);
+int sound_stop(int);
 int find_object_by_name(int);
 void func_000687F0();
 void func_00068800(int);
@@ -247,7 +247,7 @@ void func_000BC800(void)
 
   p = (int *)&D_00314414;
   do {
-    func_00102E80(sound_find(*p, &D_001D9210));
+    sound_stop(sound_find(*p, &D_001D9210));
     p += 0x7c;
   } while ((int)p < (int)&D_00314BD4);
   obj = find_object_by_name((int)&D_001D918C);

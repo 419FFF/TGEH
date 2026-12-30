@@ -38,7 +38,7 @@ void func_0003BED0(int owner, int state)
   int func_0012F7A0(...);
   int func_0012F5B0(...);
   int vec3_sub_in_place(...);
-  int func_00102E80(...);
+  int sound_stop(...);
   int node_get_front_matrix(...);
 
   switch (*(int *)(state + 0x320))
@@ -118,7 +118,7 @@ void func_0003BED0(int owner, int state)
     if (*(float *)(state + 0x318) - D_001D4270 < dist)
     {
       *(int *)(state + 0x320) = 2;
-      func_00102E80(*(int *)(state + 0x380));
+      sound_stop(*(int *)(state + 0x380));
       int *prop = func_0009C7A0(owner, &D_001D466C, 0);
       func_000A22B0(owner + 0x64, 1, prop[0], prop[1], prop[2], 0x3e4ccccd);
     }

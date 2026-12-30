@@ -101,7 +101,7 @@ void node_unlink(int, int);
 void func_000F8FA0(void *);
 int sound_find_by_path(const char *);
 char func_000F8610(int);
-void func_00102E80(int);
+void sound_stop(int);
 void func_000F6360(void);
 void func_000F61E0(int);
 void func_00088940(int, int);
@@ -365,7 +365,7 @@ void _func_000F63F0(void)
                 D_003248E0 = 8;
                 mode = 0;
                 if (D_00324964)
-                    func_00102E80(D_00324964);
+                    sound_stop(D_00324964);
                 D_00324964 = 0;
             }
         }

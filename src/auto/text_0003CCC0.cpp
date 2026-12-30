@@ -331,7 +331,7 @@ void _func_0003D6C0(int owner, char *proj)
   int func_0006D7A0(...);
   extern char func_0002E300;
   int node_commit_matrix(...);
-  int func_00102E80(...);
+  int sound_stop(...);
   int sound_find_by_path(...);
   int func_0009C7A0(...);
   void func_000A22B0(...);
@@ -372,9 +372,9 @@ void _func_0003D6C0(int owner, char *proj)
       node_commit_matrix(*(int *)(owner + 0x2c));
       pos = (int *)func_0009C7A0(owner, &D_001D4008, 0);
       func_000A22B0(owner + 100, 1, pos[0], pos[1], pos[2], 0);
-      func_00102E80(*(int *)(proj + 0x324));
-      func_00102E80(*(int *)(proj + 0x328));
-      func_00102E80(*(int *)(proj + 0x32c));
+      sound_stop(*(int *)(proj + 0x324));
+      sound_stop(*(int *)(proj + 0x328));
+      sound_stop(*(int *)(proj + 0x32c));
       snd = sound_find_by_path(&D_001D47FC);
       func_00103990(snd, 0);
       *(float *)(proj + 0x334) = float_1_0 + g_game_time;

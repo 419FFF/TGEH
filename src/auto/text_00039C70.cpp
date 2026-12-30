@@ -188,7 +188,7 @@ void func_0003A090(int owner, int *state, int *msg)
     void func_00103960(int, int, int);
     char func_00011D20(int);
     int func_0013E469(char *, void *, int, void *);
-    void func_00102E80(int);
+    void sound_stop(int);
     struct MsgPos {
         int x, y, z;
         __forceinline void set(const float *v) { x = *(const int *)&v[0]; y = *(const int *)&v[1]; z = *(const int *)&v[2]; }
@@ -275,7 +275,7 @@ void func_0003A090(int owner, int *state, int *msg)
         state[0] = 0x4c;
         func_0013E469(name, &D_001D3BCC, *(int *)(g_player + 0xc), &D_001D44F8);
         handle = sound_find_by_path(name);
-        if (handle) func_00102E80(handle);
+        if (handle) sound_stop(handle);
     }
 }
 

@@ -18,7 +18,7 @@
 
 extern int g_game_time, D_00313F28;
 extern int D_001D8F64,D_001D8F58,D_001D8FB8,D_001D8FD4,g_totemState,D_003142E0;
-extern int find_object_by_name(...),func_000F9C00(...),node_set_enabled(...),func_00102E80(...),func_000400C0(...),func_000687F0(...),heap_free(...),func_001007B0(...);
+extern int find_object_by_name(...),func_000F9C00(...),node_set_enabled(...),sound_stop(...),func_000400C0(...),func_000687F0(...),heap_free(...),func_001007B0(...);
 
 #pragma optimize("ty", on)
 

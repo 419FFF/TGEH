@@ -499,7 +499,7 @@ void __cdecl func_00044C90(int p, float *v)
   int func_0005CCC0(...);
   int func_0005DA70(...);
   int sound_find_by_path(...);
-  int func_00102E80(...);
+  int sound_stop(...);
   __declspec(align(16)) float matrix[16];
   float pos[3];
   int x;
@@ -529,9 +529,9 @@ void __cdecl func_00044C90(int p, float *v)
   func_0005F310(v[0] != 0.0f || v[1] != 0.0f || v[2] != 0.0f);
   func_0005CCC0(1);
   func_0005DA70(0);
-  func_00102E80(sound_find_by_path(&D_001D47D8));
-  func_00102E80(sound_find_by_path(&D_001D47C0));
-  func_00102E80(sound_find_by_path(&D_001D47A8));
+  sound_stop(sound_find_by_path(&D_001D47D8));
+  sound_stop(sound_find_by_path(&D_001D47C0));
+  sound_stop(sound_find_by_path(&D_001D47A8));
 }
 
 void func_00044E50(void)

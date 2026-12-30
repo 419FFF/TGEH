@@ -80,7 +80,7 @@ void func_000C9AE0(void)
   float Sin(float);
   float Cos(float);
   int func_001031C0(...);
-  int func_00102E80(...);
+  int sound_stop(...);
   int node_commit_matrix(...);
   int func_00110300(...);
   int func_00107C40(...);
@@ -182,7 +182,7 @@ void func_000C9AE0(void)
     }
     if (g.timer > g.duration)
     {
-      func_00102E80(func_001031C0(g.cups[g.selected], &D_001DA990));
+      sound_stop(func_001031C0(g.cups[g.selected], &D_001DA990));
       g.state = 6;
       g.timer = 0.0f;
       node_set_matrix(NODE(g.cups[g.swapA]), &g.matA, 0);

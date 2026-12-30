@@ -86,7 +86,7 @@ void func_0002C170(int object)
   int sound_find(int, char *);
   void sound_play(int, int);
   void node_get_front_matrix(int, int **);
-  void func_00102E80(int);
+  void sound_stop(int);
   void vec3_scale(int *, int *, float);
   void MatrixStore(int *, const int *);
   void vec3_add_to(int *, const int *);
@@ -146,7 +146,7 @@ void func_0002C170(int object)
         fraction = 1.0f;
         state[0] = 2;
         sound_play(sound_find(object, &D_001D3A9C), 0);
-        func_00102E80(sound_find(object, &D_001D3AA8));
+        sound_stop(sound_find(object, &D_001D3AA8));
         state[0x1c] = 0;
       }
       vec3_scale(offset, state + 0x14, fraction * timers[0x1b]);
@@ -236,7 +236,7 @@ void func_0002C170(int object)
       state[0x1c] = 0;
       state[0] = 0;
       sound_play(sound_find(object, &D_001D3A90), 0);
-      func_00102E80(sound_find(object, &D_001D3AA8));
+      sound_stop(sound_find(object, &D_001D3AA8));
     }
       vec3_scale(returnMovement, state + 0x14, fraction * timers[0x1b]);
       MatrixStore(returnPose, state + 4);
@@ -307,7 +307,7 @@ void func_0002C770(int object)
   int sound_find(int, char *);
   void sound_play(int, int);
   void node_get_front_matrix(int, int **);
-  void func_00102E80(int);
+  void sound_stop(int);
   float func_00047C90(int, int, int);
   void vec3_scale(int *, int *, float);
   void MatrixStore(int *, const int *);
@@ -413,7 +413,7 @@ void func_0002C770(int object)
           {
             state[0] = 4;
             sound_play(sound_find(object, &D_001D3A9C), 0);
-            func_00102E80(sound_find(object, &D_001D3AA8));
+            sound_stop(sound_find(object, &D_001D3AA8));
           }
           else
           {
@@ -526,7 +526,7 @@ void func_0002C770(int object)
           state[0x1c] = 0;
           state[0] = 0;
           sound_play(sound_find(object, &D_001D3A90), 0);
-          func_00102E80(sound_find(object, &D_001D3AA8));
+          sound_stop(sound_find(object, &D_001D3AA8));
         }
         else
         {

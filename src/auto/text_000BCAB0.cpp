@@ -4,7 +4,7 @@
 extern int g_player;
 extern char D_001D44F8[];
 extern void func_0005CCC0(int);
-extern void func_00102E80(int);
+extern void sound_stop(int);
 extern int sound_find(int, char *);
 extern int find_object_by_name(char *);
 extern int func_0009CBF0(int, char *);
@@ -232,7 +232,7 @@ void goat_game_init(void)
 
     func_0005CCC0(0x10);
     **(int **)(g_player + 0x110) = 2;
-    func_00102E80(sound_find(g_player, D_001D44F8));
+    sound_stop(sound_find(g_player, D_001D44F8));
     node_copy_front_matrix(((GoatObject *)find_object_by_name(D_001D95D0))->node, start_mtx);
     func_000BC9D0(0.0f);
 

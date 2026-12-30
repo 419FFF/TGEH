@@ -247,7 +247,7 @@ void func_0002D410(undefined4 param_1, undefined4 param_2, undefined4 param_3, u
   return;
 }
 
-void func_0002D450(int param_1) { extern int g_player; extern char D_001D3BCC; int func_0013E469(...); int sound_find_by_path(...); int func_00102E80(...); char buf[256]; func_0013E469(buf,&D_001D3BCC,*(int *)((char *)g_player+0xc),param_1); int r=sound_find_by_path(buf); if(r)func_00102E80(r); }
+void func_0002D450(int param_1) { extern int g_player; extern char D_001D3BCC; int func_0013E469(...); int sound_find_by_path(...); int sound_stop(...); char buf[256]; func_0013E469(buf,&D_001D3BCC,*(int *)((char *)g_player+0xc),param_1); int r=sound_find_by_path(buf); if(r)sound_stop(r); }
 
 void func_0002D4A0(void)
 {
@@ -407,7 +407,7 @@ void func_0002D7B0(int actor, char with_fade)
   extern int func_00089430(...);
   extern int func_00089320(...);
   extern int sound_find_by_path(...);
-  extern int func_00102E80(...);
+  extern int sound_stop(...);
   extern int func_00099EB0(...);
   extern int node_set_opacity(...);
   extern int object_start_reaction_timer(...);
@@ -461,7 +461,7 @@ void func_0002D7B0(int actor, char with_fade)
     func_0013E469(name, &D_001D3BCC, *(int *)(D_00307DF8 + 0xc), &D_001D3BE4);
     sound = sound_find_by_path(name);
     if (sound)
-      func_00102E80(sound);
+      sound_stop(sound);
     func_00099EB0(actor + 0x170);
     node_set_opacity(*(int *)(actor + 0x2c), 0x3f800000, 1);
     state[0xc4] = *state;

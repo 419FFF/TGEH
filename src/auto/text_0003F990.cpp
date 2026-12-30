@@ -17,7 +17,7 @@ void func_0003F990(int actor)
   int func_00089320(...);
   int func_0013E469(...);
   int sound_find_by_path(...);
-  int func_00102E80(...);
+  int sound_stop(...);
   extern undefined4 D_00313B54;
   int func_001160B0(...);
   int func_00110760(...);
@@ -84,7 +84,7 @@ void func_0003F990(int actor)
   func_0013E469(path,&D_001D3BCC,*(undefined4 *)(g_player + 0xc),&D_001D3BE4);
   sound = sound_find_by_path(path);
   if (sound != 0) {
-    func_00102E80(sound);
+    sound_stop(sound);
   }
   if ((D_00313B54 == 5) || (D_00313B54 == 9)) {
     sound = *(int *)(actor + 0x110);

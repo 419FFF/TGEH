@@ -83,7 +83,7 @@ extern void node_commit_matrix(int);
 extern int find_object_by_name(...);
 extern void func_000F9C00(int, char *);
 extern void node_set_enabled(int, int);
-extern void func_00102E80(int);
+extern void sound_stop(int);
 extern char func_000B8850();
 extern int sound_find_by_path(...);
 extern int sound_play(...);
@@ -373,7 +373,7 @@ void func_000B9690(void)
   Room *current = (Room *)g_totemState;
   current->unk1a81 = 0;
   node_set_enabled(current->laser.model, 0);
-  func_00102E80(D_003142E0);
+  sound_stop(D_003142E0);
   room->unk1b20 = 0;
   room->unk1b21 = 0;
   room->unk1b22 = 0;

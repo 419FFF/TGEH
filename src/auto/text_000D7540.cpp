@@ -256,7 +256,7 @@ void func_000D7C70(void){extern void func_000688D0(...); extern void func_000D75
 
 void func_000D7CF0(void) {
     extern E_001E5488 D_001E5488[]; extern char D_001DB1F4;
-    int sound_find(...); int func_000688D0(...); int func_00103130(...); int sound_play(...); int func_00102E80(...);
+    int sound_find(...); int func_000688D0(...); int func_00103130(...); int sound_play(...); int sound_stop(...);
     void func_000D7540(int param_1, float *param_2, float *param_3, int param_4, int param_5, char param_6);
     char *g = (char *)D_0031E508;
     bool done = false;
@@ -278,7 +278,7 @@ void func_000D7CF0(void) {
         } while ((++e)->a != 0xff);
         if (done) return;
     }
-    func_00102E80(h);
+    sound_stop(h);
 }
 
 void func_000D7DE0(void)
@@ -386,7 +386,7 @@ void _func_000D8090(void)
     int func_001031A0(...);
     int func_001033A0(...);
     int sound_find(...);
-    int func_00102E80(...);
+    int sound_stop(...);
     int func_00136450(...);
     int func_000688D0(...);
     int func_0011B990(...);
@@ -406,7 +406,7 @@ void _func_000D8090(void)
     func_001031A0(sound_find_by_path(&D_001DB228), 0x3f19999a);
     func_001031A0(sound_find_by_path(&D_001DB20C), 0x3ecccccd);
     func_001033A0(0);
-    func_00102E80(sound_find(*(int *)(level + 0xefec), &D_001DB1E8));
+    sound_stop(sound_find(*(int *)(level + 0xefec), &D_001DB1E8));
     func_00136450();
     entry = (int *)(level + 0xdaa4);
     n = 5;

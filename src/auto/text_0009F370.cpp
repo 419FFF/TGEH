@@ -462,7 +462,7 @@ extern int sound_find(int, const void *);
 extern int _func_00103480(int, int);
 extern int sound_play(int, int);
 extern int _func_001031A0(int, int);
-extern int _func_00102E80(int);
+extern int sound_stop(int);
 extern int g_player;
 extern unsigned char D_003115D8;
 extern char D_001D750C, D_001D486C, D_001D4858;
@@ -484,7 +484,7 @@ void _func_000A05D0(char param_1)
             goto done;
     }
     if (!param_1) {
-        _func_00102E80(b);
+        sound_stop(b);
         sound_play(c, 0);
         _func_001031A0(c, 0x3f800000);
     }

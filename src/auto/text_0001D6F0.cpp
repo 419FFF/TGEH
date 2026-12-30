@@ -294,7 +294,7 @@ void func_0001DFA0(int obj)
   float func_0012EA00(...);
   int node_set_opacity(int, float, int);
   char func_00103130(...);
-  int func_00102E80(...);
+  int sound_stop(...);
   int self;
   char *ctl;
   float *energy;
@@ -423,7 +423,7 @@ void func_0001DFA0(int obj)
     }
   }
   if (func_00103130(*(int *)(self + 0x270)) == 0 && *(int *)(obj + 0x84) != *(int *)(self + 0x254))
-    func_00102E80(*(int *)(self + 0x270));
+    sound_stop(*(int *)(self + 0x270));
 }
 
 #pragma optimize("", on)

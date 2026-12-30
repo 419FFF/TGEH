@@ -276,7 +276,7 @@ void func_00034730(Entity34730 *entity, State34730 *state)
   extern float g_game_time;
   extern Vec34730 D_002EEA88;
   extern char D_001D41EC, D_001D41D8, D_001D3BBC, D_001D3BE4, D_001D3BCC, D_001D41B8, D_001D41A0;
-  int func_0013F2E9(...), node_copy_front_matrix(...), func_00110300(...), func_00089320(...), func_0013E469(...), sound_find_by_path(...), func_00102E80(...), func_00103960(...), node_set_enabled(...);
+  int func_0013F2E9(...), node_copy_front_matrix(...), func_00110300(...), func_00089320(...), func_0013E469(...), sound_find_by_path(...), sound_stop(...), func_00103960(...), node_set_enabled(...);
   Entity34730 *func_0009CBE0(const char *);
   int func_001031A0(int, float);
   signed char func_0009F820();
@@ -296,7 +296,7 @@ void func_00034730(Entity34730 *entity, State34730 *state)
   func_00089320(0, 1);
   func_0013E469(soundName, &D_001D3BCC, *(int *)(g_player + 12), &D_001D3BE4);
   sound = sound_find_by_path(soundName);
-  if (sound) func_00102E80(sound);
+  if (sound) sound_stop(sound);
   state->i324 = 0;
   state->i3b0 = 0;
   state->i310 = -1;

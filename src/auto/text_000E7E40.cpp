@@ -59,7 +59,7 @@ void func_000E7E40(Obj_E7E40 *o)
   int func_00103160(int, float);
   void node_copy_front_matrix(int, void *);
   int vec3_local_to_world(...);
-  int func_00102E80(...);
+  int sound_stop(...);
   int sound_play(...);
   int effect_set_x_rotation_minus_90(...);
   int effect_start(...);
@@ -100,7 +100,7 @@ void func_000E7E40(Obj_E7E40 *o)
     if (o->height > o->maxHeight) {
       o->height = o->maxHeight;
       o->state = 3;
-      func_00102E80(sound_find(o->ent, &D_001DC518));
+      sound_stop(sound_find(o->ent, &D_001DC518));
       sound_play(sound_find(o->ent, &D_001DC50C), 0);
       draw_mat = o->mat;
       draw_mat.m[13] = draw_mat.m[13] - o->height;
@@ -124,7 +124,7 @@ void func_000E7E40(Obj_E7E40 *o)
       anim_play(D_003234E4 + 100, 1, anim_pos[0], anim_pos[1], anim_pos[2], 0x3e4ccccd);
       D_003234E8 = 0.0f;
       sound_play(sound_find_by_path(&D_001DC4D8), 1);
-      func_00102E80(sound_find(o->ent, &D_001DC518));
+      sound_stop(sound_find(o->ent, &D_001DC518));
       sound_play(sound_find(o->ent, &D_001DC50C), 0);
     }
     if (o->height > o->maxHeight) {
@@ -291,7 +291,7 @@ void func_000E8630(void)
 void func_000E8780(void)
 {
   int sound_find_by_path(...);
-  int func_00102E80(...);
+  int sound_stop(...);
   extern unsigned char D_0031151C;
   extern char D_001DC55C, D_001DC548;
   int find_object_by_name(...);
@@ -301,7 +301,7 @@ void func_000E8780(void)
   float local[3];
   int b;
   int v;
-  func_00102E80(sound_find_by_path(&D_001DC55C));
+  sound_stop(sound_find_by_path(&D_001DC55C));
   b = D_0031151C;
   local[0] = 0.0f;
   local[1] = 0.0f;

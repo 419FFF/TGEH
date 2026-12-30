@@ -84,7 +84,7 @@ void _func_000C9000(void)
     void func_000C8C20(...);
     float func_00131760(...);
     int sound_find(...);
-    void func_00102E80(...);
+    void sound_stop(...);
 
     D_003161C4 += 0.0399999991f;
     func_000A27E0((D_001D5420 - D_003161C8) * D_001D429C * 100.0f);
@@ -133,11 +133,11 @@ void _func_000C9000(void)
         func_000C8C20();
     }
     if (func_00131760() < 0.01f) {
-        func_00102E80(sound_find(D_00316928, &D_001DA870));
+        sound_stop(sound_find(D_00316928, &D_001DA870));
     }
 }
 
-void func_000C91C0(void){int sound_find(...);extern int D_00316928;extern char D_001DA8A4;int func_00102E80(...);int func_000A29C0(...);int func_000A2840(...);int object_deactivate(...);extern int g_player;int func_0005CCE0(...);int func_0005F310(...);int func_0005CCC0(...);extern int D_00316930;int find_object_by_name(...);extern char D_001DA894,D_001DA880;int func_00044C90(...);int v[3];int x=sound_find(D_00316928,&D_001DA8A4);func_00102E80(x);func_000A29C0(0);func_000A2840();object_deactivate(g_player);func_0005CCE0(0);func_0005F310(0);func_0005CCC0(1);v[2]=0x42c80000;v[1]=0;v[0]=0;if(D_00316930==0){x=find_object_by_name(&D_001DA894);func_00044C90(x,v);return;}x=find_object_by_name(&D_001DA880);func_00044C90(x,v);}
+void func_000C91C0(void){int sound_find(...);extern int D_00316928;extern char D_001DA8A4;int sound_stop(...);int func_000A29C0(...);int func_000A2840(...);int object_deactivate(...);extern int g_player;int func_0005CCE0(...);int func_0005F310(...);int func_0005CCC0(...);extern int D_00316930;int find_object_by_name(...);extern char D_001DA894,D_001DA880;int func_00044C90(...);int v[3];int x=sound_find(D_00316928,&D_001DA8A4);sound_stop(x);func_000A29C0(0);func_000A2840();object_deactivate(g_player);func_0005CCE0(0);func_0005F310(0);func_0005CCC0(1);v[2]=0x42c80000;v[1]=0;v[0]=0;if(D_00316930==0){x=find_object_by_name(&D_001DA894);func_00044C90(x,v);return;}x=find_object_by_name(&D_001DA880);func_00044C90(x,v);}
 
 void func_000C9270(void)
 {

@@ -70,7 +70,7 @@ void func_00016B70(void *param_1)
   void sound_play(int, int);
   void func_0012F5B0(void *, void *, void *);
   void vec3_sub_in_place(void *, void *);
-  void func_00102E80(int);
+  void sound_stop(int);
   void node_get_front_matrix(int, void *);
   void Burst_Spawn(float, void *);
   char func_00011D20(void *);
@@ -137,7 +137,7 @@ void func_00016B70(void *param_1)
   if (p->dropTime < g_game_time) {
     char *model;
     char *other;
-    func_00102E80(p->sound);
+    sound_stop(p->sound);
     int sound = sound_find(p->actor, "explode");
     sound_play(sound, 0);
     node_get_front_matrix(p->actor->node, &model);

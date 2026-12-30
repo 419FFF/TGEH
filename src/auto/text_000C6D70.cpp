@@ -36,7 +36,7 @@ void func_000C6D70(void)
   float Sin(float);
   float Cos(float);
   void func_001031A0(int, float);
-  void func_00102E80(int);
+  void sound_stop(int);
   void func_000B6BE0(void);
   void func_000B6C80(void);
   void node_copy_front_matrix(int, float *);
@@ -255,7 +255,7 @@ void func_000C6D70(void)
       D_00314F00 = 13;
       D_00314F04 = 0.0f;
       func_00103990(D_00315CEC, 0);
-      func_00102E80(D_00314FE8);
+      sound_stop(D_00314FE8);
     }
     break;
   case 12:

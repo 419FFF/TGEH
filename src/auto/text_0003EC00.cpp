@@ -24,7 +24,7 @@ extern char _D_001D486C;
 extern char _D_001D4858;
 extern int __cdecl sound_find(int,const void*);
 extern int __cdecl func_00103130(int);
-extern int __cdecl func_00102E80(int);
+extern int __cdecl sound_stop(int);
 extern int __cdecl sound_play(int,int);
 #pragma optimize("y", off)
 extern int D_00307D08;
@@ -96,7 +96,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
             node_set_enabled(PI(0x218), 0);
             q = sound_find(g_player, &_D_001D486C);
             if (!(char)func_00103130(q)) {
-                func_00102E80(q);
+                sound_stop(q);
                 q = sound_find(g_player, &_D_001D4858);
                 if (q)
                     sound_play(q, 0);
@@ -248,7 +248,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
             node_set_enabled(PI(0x218), 0);
             q = sound_find(g_player, &_D_001D486C);
             if (!(char)func_00103130(q)) {
-                func_00102E80(q);
+                sound_stop(q);
                 q = sound_find(g_player, &_D_001D4858);
                 if (q)
                     sound_play(q, 0);
@@ -270,7 +270,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
         node_set_enabled(PI(0x218), 0);
         q = sound_find(g_player, &_D_001D486C);
         if (!(char)func_00103130(q)) {
-            func_00102E80(q);
+            sound_stop(q);
             q = sound_find(g_player, &_D_001D4858);
             if (q)
                 sound_play(q, 0);

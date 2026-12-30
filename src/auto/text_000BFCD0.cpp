@@ -78,7 +78,7 @@ void _func_000BFCD0(void)
   int func_00110300(int, char *, int);
   int sound_find_by_path(char *);
   void sound_play(int, int);
-  void func_00102E80(int);
+  void sound_stop(int);
   void func_00090180(void *, void *, float, float, int, int);
   void object_start_reaction_timer(int, float, int, int);
   int func_0009CBE0(char *);
@@ -241,14 +241,14 @@ void _func_000BFCD0(void)
             BLD(hit, 0x24) = 1;
             ILD(hit, 0x28) = 0;
             FLD(hit, 0x1c) = 1.0f;
-            func_00102E80(sound_find_by_path(&D_001D99E4));
+            sound_stop(sound_find_by_path(&D_001D99E4));
             *s = 0x11;
           }
         }
       }
       else
       {
-        func_00102E80(sound_find_by_path(&D_001D99E4));
+        sound_stop(sound_find_by_path(&D_001D99E4));
         *s = BLD(s, 0x480) < 2 ? 11 : 8;
       }
     }
@@ -525,7 +525,7 @@ void _func_000BFCD0(void)
     else
     {
       scratchbride_update_repel(0);
-      func_00102E80(sound_find_by_path(&s_scratchbrideRepelLoop));
+      sound_stop(sound_find_by_path(&s_scratchbrideRepelLoop));
       *s = 0x11;
     }
     break;
