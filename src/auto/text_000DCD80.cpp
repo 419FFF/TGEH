@@ -593,7 +593,7 @@ void _func_000DDB30(void) {
     extern char D_001DB690[];
     extern char D_001DAC74[];
     extern char D_001DB680[];
-    extern char D_001D68E4[];
+    extern char s_lightName[];
     extern char D_001DB678[];
     extern int D_0031E6D0;
     extern int D_0031E6D4;
@@ -799,7 +799,7 @@ void _func_000DDB30(void) {
     s.r = 1.0f;
     s.g = 1.0f;
     s.b = 1.0f;
-    D_0031FC38 = light_create(D_001D68E4, &s);
+    D_0031FC38 = light_create(s_lightName, &s);
     light_set_mask(D_0031FC38, 0x10000000);
     }
     func_0012F120(m);
@@ -813,7 +813,7 @@ void _func_000DDB30(void) {
     s2.r = 0.2f;
     s2.g = 0.2f;
     s2.b = 0.3f;
-    D_0031FC3C = light_create(D_001D68E4, &s2);
+    D_0031FC3C = light_create(s_lightName, &s2);
     light_set_mask(D_0031FC3C, 0x20000000);
     }
     {
@@ -827,7 +827,7 @@ void _func_000DDB30(void) {
     s3.r = 1.0f;
     s3.g = 1.0f;
     s3.b = 1.0f;
-    D_0031FC40 = light_create(D_001D68E4, &s3);
+    D_0031FC40 = light_create(s_lightName, &s3);
     light_set_mask(D_0031FC40, 0x10000000);
     }
     func_0012F120(m);

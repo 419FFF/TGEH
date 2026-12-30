@@ -599,7 +599,7 @@ void scene_init(void)
   extern int D_003246A8[], D_003245F4[], D_003246A0, D_0032469C, D_00324698;
   extern int D_0032461C, D_003246A4, D_003246B4, D_00324694, D_003246B8;
   extern char D_001DCBD4, D_001DCBC8, D_001DCBBC, D_001DCBB0, D_001DCBA4, D_001DCB98, D_001DCB8C, D_001DCB80;
-  extern char D_001D581C, D_001D5814, D_001D68E4;
+  extern char D_001D581C, D_001D5814, s_lightName;
   extern char D_001DCB78, D_001DCB70, D_001DCB68, D_001DCB60, D_001DCB58, D_001DCB50, D_001DCB40, D_001DCB30, D_001DCB20;
   extern char D_001D5694, D_001DCB08, D_001DCAF0;
   int find_object_by_name(void *);
@@ -650,7 +650,7 @@ void scene_init(void)
   light.g = 1.0f;
   light.b = 1.0f;
   light.unk10 = 0.0f;
-  D_00324600[0] = light_create(&D_001D68E4, &light);
+  D_00324600[0] = light_create(&s_lightName, &light);
   /* Light 1: a dim ambient light. */
   memset(&light, 0, sizeof(light));
   light.type = 0;
@@ -659,7 +659,7 @@ void scene_init(void)
   light.g = 0.3f;
   light.b = 0.3f;
   light.unk10 = 1.0f;
-  D_00324600[1] = light_create(&D_001D68E4, &light);
+  D_00324600[1] = light_create(&s_lightName, &light);
   func_0010FB70(D_003246D0, D_00324600[0], 3);
   func_0010FB70(D_003246D0, D_00324600[1], 3);
   D_003246BC = -0.3f;

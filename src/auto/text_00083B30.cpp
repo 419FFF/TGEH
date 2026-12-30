@@ -118,7 +118,7 @@ int func_00083DE0(int param_1, int param_2)
   struct Material { int texture; float r, g, b, a; int pipeline; float ambient, specular, diffuse; };
   extern int D_002FC150;
   extern int D_002FBBD8[];
-  extern char D_001D68E4;
+  extern char s_lightName;
   int object_create(...);
   int func_00084750(...);
   int light_create(...);
@@ -148,7 +148,7 @@ int func_00083DE0(int param_1, int param_2)
         mat.r = 1.0f;
         mat.g = 1.0f;
         mat.b = 1.0f;
-        D_002FBBD8[*(int *)(obj + 0xe0) * 5 + 2] = light_create(&D_001D68E4, &mat);
+        D_002FBBD8[*(int *)(obj + 0xe0) * 5 + 2] = light_create(&s_lightName, &mat);
         func_0012F120(m);
         func_0012FE20(m, 2.7488914f, -0.7853975f, 0.0f);
         node_set_matrix(D_002FBBD8[*(int *)(obj + 0xe0) * 5 + 2], m, 0);
@@ -158,7 +158,7 @@ int func_00083DE0(int param_1, int param_2)
         mat.r = 0.3f;
         mat.g = 0.3f;
         mat.b = 0.4f;
-        D_002FBBD8[*(int *)(obj + 0xe0) * 5 + 3] = light_create(&D_001D68E4, &mat);
+        D_002FBBD8[*(int *)(obj + 0xe0) * 5 + 3] = light_create(&s_lightName, &mat);
       }
       memset(&mat, 0, sizeof(mat));
       mat.texture = 0;
@@ -166,7 +166,7 @@ int func_00083DE0(int param_1, int param_2)
       mat.r = 0.0f;
       mat.g = 0.0f;
       mat.b = 0.0f;
-      D_002FBBD8[*(int *)(obj + 0xe0) * 5 + 4] = light_create(&D_001D68E4, &mat);
+      D_002FBBD8[*(int *)(obj + 0xe0) * 5 + 4] = light_create(&s_lightName, &mat);
     }
   }
   return obj;

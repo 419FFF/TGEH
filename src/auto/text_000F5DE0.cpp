@@ -64,7 +64,7 @@ void func_000F5DE0(void)
 void func_000F5F70(void)
 {
   struct LightParams { int kind; float color[3]; int flags[2]; float scale; int tail[2]; };
-  extern char D_001D5580, D_001D68E4, D_001DCEFC, D_001DCEEC, D_001DCEDC, D_001D29C7;
+  extern char D_001D5580, s_lightName, D_001DCEFC, D_001DCEEC, D_001DCEDC, D_001D29C7;
   extern int D_00324928, D_0032491C, D_00324920, D_00324930, D_00324934, D_00324938, D_003248C4, D_00324924;
   int camera_create(char *);
   void func_00063F30(int, float, float);
@@ -91,7 +91,7 @@ void func_000F5F70(void)
     light.color[0] = 1.0f;
     light.color[1] = 1.0f;
     light.color[2] = 1.0f;
-    D_0032491C = light_create(&D_001D68E4, &light);
+    D_0032491C = light_create(&s_lightName, &light);
   }
   func_0012F120(m);
   func_0012FE20(m, -2.74889125f, 2.3561925f, 0.0f);
@@ -104,7 +104,7 @@ void func_000F5F70(void)
     light.color[0] = 0.3f;
     light.color[1] = 0.3f;
     light.color[2] = 0.4f;
-    D_00324920 = light_create(&D_001D68E4, &light);
+    D_00324920 = light_create(&s_lightName, &light);
   }
   func_0010FB70(D_00324928, D_0032491C, 3);
   func_0010FB70(D_00324928, D_00324920, 3);

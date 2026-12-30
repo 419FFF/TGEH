@@ -60,7 +60,7 @@ void func_000BC360(void)
   int func_0012FE20(...);
   int node_set_matrix(...);
   int func_0009C1F0(...);
-  extern char D_001D68E4;
+  extern char s_lightName;
   extern int D_00314B30;
   extern int D_0033116C;
   int func_000BC340(int, int, int, int *);
@@ -77,7 +77,7 @@ void func_000BC360(void)
   a.color[0] = 1.0f;
   a.color[1] = 1.0f;
   a.color[2] = 1.0f;
-  D_00314B38 = light_create(&D_001D68E4, &a);
+  D_00314B38 = light_create(&s_lightName, &a);
   func_0012F120(m);
   func_0012FE20(m, 0x3fc90fd0, 0, 0);
   node_set_matrix(D_00314B38, m, 0);

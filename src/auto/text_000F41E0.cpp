@@ -267,7 +267,7 @@ void func_000F4760(void)
   struct Params { int kind; float color[3]; int flags[2]; float scale; int tail[2]; };
   typedef F4Frame Frame;
   typedef F4Object Object;
-  extern char D_001D5580, D_001D68E4, D_001D29C7, D_001DCE38, D_001DCE2C, D_001DCE24, D_001DCE18;
+  extern char D_001D5580, s_lightName, D_001D29C7, D_001DCE38, D_001DCE2C, D_001DCE24, D_001DCE18;
   extern int D_00324844, D_0032487C, D_00324880;
   extern F4Object *D_00324884, *D_0032485C, *D_00324888;
   extern int D_00324848, D_00324850, D_003248A0;
@@ -298,7 +298,7 @@ void func_000F4760(void)
     light.color[0] = 1.0f;
     light.color[1] = 1.0f;
     light.color[2] = 1.0f;
-    D_0032487C = light_create(&D_001D68E4, &light);
+    D_0032487C = light_create(&s_lightName, &light);
   }
   func_0012F120(light_matrix);
   func_0012FE20(light_matrix, -2.74889125f, 2.3561925f, 0.0f);
@@ -311,7 +311,7 @@ void func_000F4760(void)
     fill.color[0] = 0.3f;
     fill.color[1] = 0.3f;
     fill.color[2] = 0.4f;
-    D_00324880 = light_create(&D_001D68E4, &fill);
+    D_00324880 = light_create(&s_lightName, &fill);
   }
   func_0010FB70(D_00324844, D_0032487C, 3);
   func_0010FB70(D_00324844, D_00324880, 3);
