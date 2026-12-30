@@ -562121,6 +562121,7 @@
   "D_001D2AF8": "prop_current_health",
   "D_001D2E24": "float_30_0",
   "D_001D31C8": "float_10_0",
+  "D_001D35BC": "str_flip_upright",
   "D_001D35C8": "str_head_struggle",
   "D_001D35D8": "str_flip_on_head",
   "D_001D35E4": "str_pump_gas",
