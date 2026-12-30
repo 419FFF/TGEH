@@ -562674,6 +562674,7 @@
   "func_00133F30": "render_apply_material",
   "func_00135280": "texture_load_desc",
   "func_00135860": "texture_create_2d",
+  "func_00135A10": "render_setup_present_parameters",
   "func_00135BA0": "render_state_reset",
   "func_00136510": "camera_set_viewport",
   "func_00136AE0": "render_draw_vertices",

@@ -394,7 +394,7 @@ void func_001359E0(undefined4 *param_1, undefined4 *param_2)
   return;
 }
 
-void _func_00135A10(P_00135A10 *param_1)
+void render_setup_present_parameters(P_00135A10 *param_1)
 {
   extern int D_003323E8[17];
   extern int D_00332404, D_003323FC, D_003323EC, D_00332408, D_00332410, D_00332414, D_003323F0, D_0033240C, D_003323F4, D_00332418, D_003323F8;
