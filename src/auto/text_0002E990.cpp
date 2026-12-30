@@ -70,7 +70,7 @@ static __forceinline bool float_differs(const float &a, const float &b) { return
 void player_set_scared_light(int param_1, char param_2)
 {
   extern char g_scared_light_enabled;
-  extern int D_002EEAB8;
+  extern int g_scared_light;
   extern char D_001D3C00;
   extern int g_player;
   extern unsigned int g_meshNodeType;
@@ -83,15 +83,15 @@ void player_set_scared_light(int param_1, char param_2)
   struct { float a, b, c, d, e, f, g, h, i; } loc;
 
   if (param_2 != g_scared_light_enabled) {
-    if (D_002EEAB8 == 0) {
+    if (g_scared_light == 0) {
       loc.a = 0.0f;
       loc.b = 1.0f;
       loc.c = 1.0f;
       loc.d = 1.0f;
       loc.e = 1.0f;
       loc.g = 0.4f;
-      D_002EEAB8 = light_create(&D_001D3C00, &loc);
-      light_set_mask(D_002EEAB8, 8);
+      g_scared_light = light_create(&D_001D3C00, &loc);
+      light_set_mask(g_scared_light, 8);
     }
     if (param_2 != 0) {
       for (piVar1 = *(int **)(*(int *)(g_player + 0x2c) + 0x28); piVar1 != 0; piVar1 = (int *)piVar1[3]) {
@@ -111,7 +111,7 @@ void player_set_scared_light(int param_1, char param_2)
           }
         }
       }
-      func_0010FB70(*(int *)(g_player + 0x2c), D_002EEAB8, 3);
+      func_0010FB70(*(int *)(g_player + 0x2c), g_scared_light, 3);
       mesh_set_subtree_field_124(*(int *)(g_player + 0x2c), -9);
     } else {
       for (piVar1 = *(int **)(*(int *)(g_player + 0x2c) + 0x28); piVar1 != 0; piVar1 = (int *)piVar1[3]) {
@@ -119,7 +119,7 @@ void player_set_scared_light(int param_1, char param_2)
           func_00088900(*piVar1);
         }
       }
-      node_unlink(*(int *)(g_player + 0x2c), D_002EEAB8);
+      node_unlink(*(int *)(g_player + 0x2c), g_scared_light);
       mesh_set_subtree_field_124(*(int *)(g_player + 0x2c), 0);
     }
     g_scared_light_enabled = param_2;
