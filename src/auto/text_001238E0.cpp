@@ -425,35 +425,9 @@ void shadow_system_init(int texture, int size)
 void _func_001244D0(void){ extern unsigned char D_0033151C; extern int D_00331514,D_0033136C; extern ShadowCamera *D_00331368,*D_0033150C; extern unsigned g_shadowSlotCount,D_00331518; extern int g_shadowSlots[]; if(D_0033151C)heap_free(D_00331514);func_00129C90(D_0033136C);func_00110760((int)D_00331368);func_00110760((int)D_0033150C);for(unsigned i=0;i<g_shadowSlotCount;i++){int p=g_shadowSlots[i];if(*(int*)(p+0x70))heap_free(*(int*)(p+0x70));func_00133BB0(*(int*)(p+0xc));*(int*)(p+0xc)=0;heap_free(p);}g_shadowSlotCount=0;D_00331518=0;}
 
 #pragma optimize("y", on)
-void shadow_submit_caster(int *param_1, int param_2)
+// Cull the caster against the view frustum and distance limit, then refresh or allocate its shadow slot.
+void shadow_submit_caster(Caster *source, int ownerId)
 {
-  struct Caster {
-    int object;
-    int unk_0x4;
-    float maxDist;
-    int unk_0xC;
-    unsigned short size;
-    char unk_0x12;
-    char flags;
-    float unk_0x14[4];
-    float center[4];
-    float radius;
-  };
-  struct ShadowSlot {
-    int owner;
-    int object;
-    int frame;
-    int texture;
-    int unk_0x10[17];
-    Caster *caster;
-    float pos[3];
-    float dist;
-    int unk_0x68;
-    char unk_0x6C;
-    char unk_0x6D;
-    int unk_0x70;
-    int unk_0x74[3];
-  };
   int node_get_front_matrix(...);
   int shadow_compute_bounds(...);
   int vec3_local_to_world(...);
@@ -462,54 +436,54 @@ void shadow_submit_caster(int *param_1, int param_2)
   float vec4_dot(...);
   float func_0012E940(...);
   extern unsigned g_shadowSlotCount;
-  extern int* g_shadowSlots[];
+  extern ShadowSlot* g_shadowSlots[];
   ShadowSlot* func_00116A90(...);
   int texture_create_2d(...);
   extern int g_shadowFrame;
-  Caster *p = (Caster *)param_1;
-  float f;
-  int m;
+  Caster *caster = source;
+  float distance;
+  int worldMatrix;
   int size;
-  float pos[4];
-  float plane[4];
+  float worldCenter[4];
+  float viewCenter[4];
   unsigned i;
-  ShadowSlot *s;
-  int e;
+  ShadowSlot *slot;
+  int object;
 
-  if (p == 0) return;
-  node_get_front_matrix(p->object, &m);
-  p->radius = -1.0f;
-  shadow_compute_bounds(p, m);
-  if (p->radius < 0.0f) return;
-  vec3_local_to_world(pos, p->center, m);
-  vec3_world_to_local(plane, pos, &g_cameraWorldMatrix);
+  if (caster == 0) return;
+  node_get_front_matrix(caster->object, &worldMatrix);
+  caster->radius = -1.0f;
+  shadow_compute_bounds(caster, worldMatrix);
+  if (caster->radius < 0.0f) return;
+  vec3_local_to_world(worldCenter, caster->center, worldMatrix);
+  vec3_world_to_local(viewCenter, worldCenter, &g_cameraWorldMatrix);
   for (i = 0; i < 6; i++) {
-    if (vec4_dot(plane, g_viewFrustumPlanes[i]) > p->radius) break;
+    if (vec4_dot(viewCenter, g_viewFrustumPlanes[i]) > caster->radius) break;
   }
   if (i < 6) return;
-  f = func_0012E940(plane);
-  if (!(p->flags & 0x10) && f > p->maxDist) return;
-  e = p->object;
+  distance = func_0012E940(viewCenter);
+  if (!(caster->flags & SHADOW_IGNORE_DISTANCE) && distance > caster->maxDist) return;
+  object = caster->object;
   for (i = 0; i < g_shadowSlotCount; i++) {
-    s = (ShadowSlot *)g_shadowSlots[i];
-    if (s->owner == param_2 && s->object == e) goto found;
+    slot = g_shadowSlots[i];
+    if (slot->owner == ownerId && slot->object == object) goto found;
   }
-  s = func_00116A90(0x80, 1, 1);
-  size = p->size;
-  s->owner = param_2;
-  s->object = e;
-  s->texture = texture_create_2d(size, size, 0x10, 0, 0);
-  s->caster = p;
-  s->unk_0x70 = 0;
-  s->unk_0x6D = 1;
-  s->dist = 1000000.0f;
-  g_shadowSlots[i] = (int *)s;
+  slot = func_00116A90(sizeof(ShadowSlot), 1, 1);
+  size = caster->size;
+  slot->owner = ownerId;
+  slot->object = object;
+  slot->texture = texture_create_2d(size, size, SHADOW_TEXTURE_FORMAT, 0, 0);
+  slot->caster = caster;
+  slot->verts = 0;
+  slot->unk_0x6D = 1;
+  slot->dist = 1000000.0f;
+  g_shadowSlots[i] = slot;
   g_shadowSlotCount++;
 found:
-  s->frame = g_shadowFrame;
-  s->dist = f;
-  s->pos[0] = pos[0];
-  s->pos[1] = pos[1];
-  s->pos[2] = pos[2];
+  slot->frame = g_shadowFrame;
+  slot->dist = distance;
+  slot->pos[0] = worldCenter[0];
+  slot->pos[1] = worldCenter[1];
+  slot->pos[2] = worldCenter[2];
 }
 #pragma optimize("y", off)
