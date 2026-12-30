@@ -5,7 +5,7 @@
 extern int _D_0000FFFF;
 extern int g_meshNodeType;
 void _func_00027A70(void*);
-void _func_00088840(void*);
+void mesh_create_material_copies(void*);
 void _func_00088900(void*);
 extern unsigned char _D_0031151C;
 void _func_000276E0(void*);
@@ -69,7 +69,7 @@ void _func_00027E00(void* arg)
     if (*(unsigned char*)(obj + 0x22) == g_meshNodeType) {
         if (obj[0x124] & 1) {
             if (*(unsigned int*)(obj + 0x128) == 0) {
-                _func_00088840(obj);
+                mesh_create_material_copies(obj);
                 for (i = 0; i < *(unsigned int*)(obj + 0x128); i++)
                     *(int*)(*(char**)(obj + 0x12c) + i * 0x64 + 0x10) = 2;
             }

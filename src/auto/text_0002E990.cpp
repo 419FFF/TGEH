@@ -74,7 +74,7 @@ void player_set_scared_light(int param_1, char param_2)
   extern char s_scared_light;
   extern int g_player;
   extern unsigned int g_meshNodeType;
-  int light_create(...), light_set_mask(...), func_00088840(...), func_0010FB70(...);
+  int light_create(...), light_set_mask(...), mesh_create_material_copies(...), func_0010FB70(...);
   int mesh_set_subtree_field_124(...), func_00088900(...), node_unlink(...);
   int *piVar1;
   int iVar2;
@@ -97,7 +97,7 @@ void player_set_scared_light(int param_1, char param_2)
       for (piVar1 = *(int **)(*(int *)(g_player + 0x2c) + 0x28); piVar1 != 0; piVar1 = (int *)piVar1[3]) {
         iVar2 = *piVar1;
         if (*(unsigned char *)(iVar2 + 0x22) == g_meshNodeType) {
-          func_00088840(iVar2);
+          mesh_create_material_copies(iVar2);
           if (*(int *)(iVar2 + 0x128) != 0) {
             uVar3 = 0;
             if (uVar3 < *(unsigned int *)(iVar2 + 0x128)) {

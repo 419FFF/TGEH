@@ -301,7 +301,7 @@ void func_00088820(void)
 }
 
 void *memcpy(void *,const void *,unsigned int);
-void _func_00088840(unsigned int p) {
+void mesh_create_material_copies(unsigned int p) {
  int func_0011BDD0(...),func_000B5240(...); extern int D_002FDF4C;
  int s;
  unsigned int i;
@@ -344,9 +344,9 @@ void func_00088940(int param_1, undefined4 param_2)
 }
 
 void _func_00088990(int p,unsigned int a,int b,unsigned char c) {
- extern int g_meshNodeType; int func_0011BDD0(...),func_00088840(...);
+ extern int g_meshNodeType; int func_0011BDD0(...),mesh_create_material_copies(...);
  if(*(unsigned char*)(p+0x22)==g_meshNodeType && func_0011BDD0(*(int*)(p+0xe0),1)){
-  if(!*(int*)(p+0x128)){func_00088840(p);for(unsigned int i=0;i<(unsigned int)*(int*)(p+0x128);i++){*(int*)(*(int*)(p+0x12c)+i*100+0x54)=(unsigned char)a;*(int*)(*(int*)(p+0x12c)+i*100+0x58)=b;}}
+  if(!*(int*)(p+0x128)){mesh_create_material_copies(p);for(unsigned int i=0;i<(unsigned int)*(int*)(p+0x128);i++){*(int*)(*(int*)(p+0x12c)+i*100+0x54)=(unsigned char)a;*(int*)(*(int*)(p+0x12c)+i*100+0x58)=b;}}
   --*(short*)(*(int*)(p+0xe0)+0x2a);
  }
  int q=*(int*)(p+0x28);while(q&&c){int f=*(int*)q;_func_00088990(f,a,b,c);q=*(int*)(q+0xc);}
@@ -355,7 +355,7 @@ void _func_00088990(int p,unsigned int a,int b,unsigned char c) {
 void node_set_opacity(int p, float f, char c)
 {
   extern unsigned int g_meshNodeType;
-  int func_00088840(...); int func_00088900(...);
+  int mesh_create_material_copies(...); int func_00088900(...);
   struct Track { char pad0[0x38]; int unk38; int unk3C; char pad40[0x14]; int unk54; char pad58[8]; float unk60; };
   struct Link { int child; int pad4[2]; Link *next; };
   struct Node { char pad0[0x22]; unsigned char unk22; char pad23[5]; Link *links; char pad2C[0xa4]; unsigned short flags; char padD2[0x56]; unsigned int count; Track *tracks; };
@@ -366,7 +366,7 @@ void node_set_opacity(int p, float f, char c)
     if (f < 1.0f) {
       if (n->count == 0 || !(n->flags & 8)) {
         if (n->count == 0) {
-          func_00088840(n);
+          mesh_create_material_copies(n);
           n->flags |= 8;
         }
         for (i = 0; i < n->count; i++) {
