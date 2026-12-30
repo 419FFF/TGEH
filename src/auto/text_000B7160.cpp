@@ -13,6 +13,7 @@ void func_000B7160(void)
         D_00314170 = 1.0f;
 }
 
+// Position the camera above the totem base, offset away from the player, and aim it at the player.
 void update_totem_camera(void)
 {
   extern int g_player;
@@ -27,41 +28,41 @@ void update_totem_camera(void)
   float Sin(float);
   float Cos(float);
   int matrix_build_look_at_axes(...);
-  CameraMatrix player;
-  CameraMatrix target;
-  CameraMatrix view;
+  CameraMatrix playerMatrix;
+  CameraMatrix baseMatrix;
+  CameraMatrix cameraMatrix;
   CameraPoint eye;
-  CameraPoint at;
-  float dx, dz, c, s;
-  int object;
+  CameraPoint lookAt;
+  float dx, dz, sinYaw, cosYaw;
+  int totemBase;
 
-  node_copy_front_matrix(*(int *)(g_player + 0x2c), &player);
-  object = find_object_by_name(&sBaseOfTotemPole);
-  node_copy_front_matrix(*(int *)(object + 0x2c), &target);
-  eye.x = target.m[12];
-  eye.y = g_totemCameraHeight + target.m[13];
-  eye.z = target.m[14];
+  node_copy_front_matrix(*(int *)(g_player + 0x2c), &playerMatrix);
+  totemBase = find_object_by_name(&sBaseOfTotemPole);
+  node_copy_front_matrix(*(int *)(totemBase + 0x2c), &baseMatrix);
+  eye.x = baseMatrix.m[12];
+  eye.y = g_totemCameraHeight + baseMatrix.m[13];
+  eye.z = baseMatrix.m[14];
   eye.w = 1.0f;
-  at.x = player.m[12];
-  at.y = player.m[13];
-  at.z = player.m[14];
-  at.w = 1.0f;
-  dx = target.m[12] - player.m[12];
-  dz = target.m[14] - player.m[14];
+  lookAt.x = playerMatrix.m[12];
+  lookAt.y = playerMatrix.m[13];
+  lookAt.z = playerMatrix.m[14];
+  lookAt.w = 1.0f;
+  dx = baseMatrix.m[12] - playerMatrix.m[12];
+  dz = baseMatrix.m[14] - playerMatrix.m[14];
   g_totemCameraYaw = atan2_lookup(dx, dz);
-  c = Sin(g_totemCameraYaw);
-  s = Cos(g_totemCameraYaw);
-  eye.x += g_totemCameraDistance * c;
-  eye.z += g_totemCameraDistance * s;
-  matrix_build_look_at_axes(&view, &eye, &at, 0);
-  view.m[12] = eye.x;
-  view.m[13] = eye.y;
-  view.m[14] = eye.z;
-  view.m[3] = 0.0f;
-  view.m[7] = 0.0f;
-  view.m[11] = 0.0f;
-  view.m[15] = 1.0f;
-  g_totemCameraMatrix = view;
+  sinYaw = Sin(g_totemCameraYaw);
+  cosYaw = Cos(g_totemCameraYaw);
+  eye.x += g_totemCameraDistance * sinYaw;
+  eye.z += g_totemCameraDistance * cosYaw;
+  matrix_build_look_at_axes(&cameraMatrix, &eye, &lookAt, 0);
+  cameraMatrix.m[12] = eye.x;
+  cameraMatrix.m[13] = eye.y;
+  cameraMatrix.m[14] = eye.z;
+  cameraMatrix.m[3] = 0.0f;
+  cameraMatrix.m[7] = 0.0f;
+  cameraMatrix.m[11] = 0.0f;
+  cameraMatrix.m[15] = 1.0f;
+  g_totemCameraMatrix = cameraMatrix;
 }
 
 void func_000B7320(void)
