@@ -2,6 +2,7 @@
 #include "ghidra.h"
 #include <string.h>
 #include "render_state.h"
+#include "save_file.h"
 
 /* 19 functions from 0x00137EF0 to 0x00138E7C, found by Ghidra. */
 
@@ -245,44 +246,53 @@ int func_00138AD0(int p, void *buf, unsigned int got)
   } while (0);
 }
 
-int save_overwrite_file(int a1, int a2, int a3)
+// Overwrite a same-size save, sign its payload and record the last write time.
+int save_overwrite_file(SaveFileInfo *file, int payload, int payloadSize)
 {
   int __stdcall xbox_get_file_size(int, int);
   int __stdcall xbox_set_file_pointer(int, int, int, int);
   int __stdcall xbox_write_file(int, void *, int, void *, int);
-  int __stdcall xbox_get_file_attributes_ex_a(int, int, void *);
-  void __stdcall xbox_file_time_to_system_time(void *, void *);
+  int __stdcall xbox_get_file_attributes_ex_a(char *, int, void *);
+  int __stdcall xbox_file_time_to_system_time(void *, void *);
   int save_compute_signature(int, int, void *);
-  struct FileData { int attributes; int created[2]; int accessed[2]; int written[2]; int size[2]; };
-  struct Header { int size; int digest[5]; };
-  FileData data;
-  Header header;
-  short time[8];
-  int bytes;
-  int size = a3 + sizeof(Header);
-  int r;
+  XboxFileAttributes attributes;
+  SaveFileHeader header;
+  XboxSystemTime written;
+  int bytesWritten;
+  int totalSize = payloadSize + sizeof(SaveFileHeader);
+  int signedOk;
 
-  if (size != xbox_get_file_size(*(int *)(a1 + 0x1f4), 0))
-    return 0xc;
+  if (totalSize != xbox_get_file_size(file->handle, 0))
+    return SAVE_FILE_INVALID;
   memset(&header, 0, sizeof(header));
-  if (xbox_set_file_pointer(*(int *)(a1 + 0x1f4), 0, 0, 0) == -1) return 1;
-  if (!xbox_write_file(*(int *)(a1 + 0x1f4), &header, sizeof(header), &bytes, 0)) return 1;
-  if (xbox_set_file_pointer(*(int *)(a1 + 0x1f4), sizeof(header), 0, 0) == -1) return 1;
-  if (!xbox_write_file(*(int *)(a1 + 0x1f4), (void *)a2, a3, &bytes, 0)) return 1;
-  r = save_compute_signature(a2, a3, header.digest);
-  header.size = size;
-  if (r != 1) return 1;
-  if (xbox_set_file_pointer(*(int *)(a1 + 0x1f4), 0, 0, 0) == -1) return 1;
-  if (!xbox_write_file(*(int *)(a1 + 0x1f4), &header, sizeof(header), &bytes, 0)) return 1;
-  if (!xbox_get_file_attributes_ex_a(a1, 0, &data)) return 1;
-  xbox_file_time_to_system_time(data.written, time);
-  *(short *)(a1 + 0x1fe) = time[3];
-  *(short *)(a1 + 0x200) = time[1];
-  *(short *)(a1 + 0x202) = time[0];
-  *(short *)(a1 + 0x1fc) = time[4];
-  *(short *)(a1 + 0x1fa) = time[5];
-  *(short *)(a1 + 0x1f8) = time[6];
-  return 0;
+  if (xbox_set_file_pointer(file->handle, 0, 0, 0) == -1)
+    return SAVE_FILE_ERROR;
+  if (!xbox_write_file(file->handle, &header, sizeof(header), &bytesWritten, 0))
+    return SAVE_FILE_ERROR;
+  if (xbox_set_file_pointer(file->handle, sizeof(header), 0, 0) == -1)
+    return SAVE_FILE_ERROR;
+  if (!xbox_write_file(file->handle, (void *)payload, payloadSize, &bytesWritten, 0))
+    return SAVE_FILE_ERROR;
+
+  signedOk = save_compute_signature(payload, payloadSize, header.digest);
+  header.size = totalSize;
+  if (signedOk != 1)
+    return SAVE_FILE_ERROR;
+  if (xbox_set_file_pointer(file->handle, 0, 0, 0) == -1)
+    return SAVE_FILE_ERROR;
+  if (!xbox_write_file(file->handle, &header, sizeof(header), &bytesWritten, 0))
+    return SAVE_FILE_ERROR;
+
+  if (!xbox_get_file_attributes_ex_a(file->path, 0, &attributes))
+    return SAVE_FILE_ERROR;
+  xbox_file_time_to_system_time(attributes.written, &written);
+  file->day = written.day;
+  file->month = written.month;
+  file->year = written.year;
+  file->hour = written.hour;
+  file->minute = written.minute;
+  file->second = written.second;
+  return SAVE_FILE_OK;
 }
 
 int func_00138D60(int p){int __stdcall func_0010B7F8(int);int heap_free(...);if(p){int x=*(int*)(p+0x1f4);if(x!=-1)func_0010B7F8(x);heap_free(p);}return 0;}
