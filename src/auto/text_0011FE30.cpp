@@ -116,7 +116,7 @@ bool func_00120040(char *obj, int arg, unsigned int n, unsigned int *counts, flo
 }
 
 #pragma optimize("y", on)
-int func_00120170(int param_1, int list, int count, int param_4, int param_5, int param_6, char *parent)
+int node_render_and_collect_portals(int param_1, int list, int count, int param_4, int param_5, int param_6, char *parent)
 {
   extern int D_003291C0, D_00329250, D_00329248, D_00329330, D_00329254, D_003281D0;
   extern char D_00325314[], D_00325318[];
@@ -169,9 +169,9 @@ done:
     unsigned short flags = *(unsigned short *)((char *)link + 6);
     if ((flags & 0x10) == 0) {
       if (flags & 1)
-        count = func_00120170(*link, list, count, param_4, param_5, param_6, (char *)matrix);
+        count = node_render_and_collect_portals(*link, list, count, param_4, param_5, param_6, (char *)matrix);
       else
-        count = func_00120170(*link, list, count, param_4, param_5, param_6, 0);
+        count = node_render_and_collect_portals(*link, list, count, param_4, param_5, param_6, 0);
     }
   }
   func_0011F960(saved);
@@ -215,7 +215,7 @@ void _func_00120300(char *root, unsigned int n, unsigned int *counts, float *pts
     func_0011F920(child);
   }
   D_00329380++;
-  count = func_00120170((int)root, (int)list, 0, n, (int)counts, (int)pts, 0);
+  count = node_render_and_collect_portals((int)root, (int)list, 0, n, (int)counts, (int)pts, 0);
   for (i = 0; i < count; i++) {
     float rect[4];
     obj = (char *)list[i];
