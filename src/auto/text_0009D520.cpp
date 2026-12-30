@@ -269,7 +269,7 @@ int *_func_0009DD00(int *p)
 
 B9E *object_create_light(B9E *src)
 {
-  extern int s_propLightType, s_propDecayRate, s_propIntensity, D_001D7438, D_001D742C, D_001D7424, D_001D68E4, D_001D7418;
+  extern int s_propLightType, s_propDecayRate, s_propIntensity, s_propInnerCone, D_001D742C, D_001D7424, D_001D68E4, D_001D7418;
   int func_00116A90(...);
   int *func_0009C7A0(...);
   int func_0012ED20(...);
@@ -294,7 +294,7 @@ B9E *object_create_light(B9E *src)
   if (p != 0) s[5] = (int)*(float *)p;
   p = func_0009C7A0(obj, &s_propIntensity, 0);
   if (p != 0) s[6] = *p;
-  p = func_0009C7A0(obj, &D_001D7438, 0);
+  p = func_0009C7A0(obj, &s_propInnerCone, 0);
   if (p != 0) s[7] = *p;
   p = func_0009C7A0(obj, &D_001D742C, 0);
   if (p != 0) s[8] = *p;
