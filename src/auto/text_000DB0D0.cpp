@@ -20,7 +20,7 @@ struct Obj_DB0D0 {
 };
 void func_0012E750(void*);
 void part_update_transform(int,void*);
-extern float D_001D7B70, D_001D27D4, float_1_0;
+extern float D_001D7B70, float_6_0, float_1_0;
 int func_000DA570(...);
 extern int D_0031E514,D_0031E518,D_0031E51C,D_0031E520;
 extern float D_001DB5B4, D_001D2B64, D_001D28E4, D_001D2A28, D_001D7FA0, D_001D3AE4, D_001D27F8, float_0_0, D_001D4270, D_001D288C, D_001D2B60;
@@ -321,7 +321,7 @@ void func_000DB0D0(Obj_DB0D0 *s)
 }
 
 #pragma optimize("", on)
-extern float D_001D7B70, D_001D27D4, float_1_0;
+extern float D_001D7B70, float_6_0, float_1_0;
 extern char D_001DB5B8[];
 int vec3_add_to(...);
 int func_0012FE20(...);
@@ -349,7 +349,7 @@ void func_000DBCB0(void)
       break;
     case 3:
       *((float *) (s + 0x820)) *= 0.98f;
-      *((float *) (s + 0x824)) -= D_001D27D4;
+      *((float *) (s + 0x824)) -= float_6_0;
       vec3_add_to(s + 0x7d0, s + 0x820);
       func_0012FD80(s + 0x7a0, *((int *) (s + 0x82c)));
       if (*((float *) (s + 0x7d4)) < *((float *) (s + 0xb14)))

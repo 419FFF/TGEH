@@ -482,7 +482,7 @@ void enemy_ai_update(int enemy)
   int func_00115100(...);
   extern char D_001D29E4[];
   int enemy_sense_player(...);
-  extern float D_001D2BF8, D_001D27D4, D_001D2C04, D_001D2C00, D_001D2BFC, frame_time, D_001D29F4, D_001D2868;
+  extern float D_001D2BF8, float_6_0, D_001D2C04, D_001D2C00, D_001D2BFC, frame_time, D_001D29F4, D_001D2868;
   int func_000A1D10(int, int, unsigned int, ...);
   int func_00056C00(...);
   float func_00047C90(...);
@@ -529,7 +529,7 @@ void enemy_ai_update(int enemy)
     dist = func_00048A60(ai + 0x57, dir, 0x3e4ccccd);
     func_00017960((char *)ai, dist);
     dist = func_000A1EE0(ai[0x97]);
-    if (dist >= D_001D27D4) {
+    if (dist >= float_6_0) {
       func_000A1D10(ai[0x97], 2, 6, 0xc, 0x41000000, 0);
       func_000A1F10(ai[0x97], *(int *)&dist);
       *ai = 2;

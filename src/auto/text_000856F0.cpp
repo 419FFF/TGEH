@@ -6,7 +6,7 @@ static int D_002FDDBC;
 static int D_002FDDB0,D_002FDDB4,D_002FDD9C,D_002FDD98;
 extern int D_002FDDAC,g_sceneRootNode;
 extern unsigned int frame_rate;
-extern float float_0_0,D_001D290C,float_1_0,D_001D65B0,float_half,float_3_0,D_001D27D4;
+extern float float_0_0,D_001D290C,float_1_0,D_001D65B0,float_half,float_3_0,float_6_0;
 struct TrailParticle { char unk0[0x20]; float alive; char unk24[0xc]; float velocity[3]; char unk3C[0x1c]; };
 static __forceinline float FrameTime(void) { return 1.0f / frame_rate; }
 struct S856F0 { int unk0; float *a; int unk8; int *b; int unk10; int *c; int unk18; int *d; int unk20; int *e; };

@@ -183,7 +183,7 @@ void func_00078540(int *mesh, int emitter)
   float func_00131760(void);
   float Sin(float);
   float Cos(float);
-  extern float D_001D27AC, D_001D4270, float_10_0, D_001D27D4, float_3_0, float_1_0, D_001D2A14;
+  extern float D_001D27AC, D_001D4270, float_10_0, float_6_0, float_3_0, float_1_0, D_001D2A14;
   extern float float_0_1, D_001D29D8, float_half, D_001D2C00;
   unsigned int i;
 
@@ -195,7 +195,7 @@ void func_00078540(int *mesh, int emitter)
     *(float *)(*(int *)(*mesh + 4) + i + 8) = Cos(angle) * func_00131760() * float_10_0;
   }
   for (i = 0; i < 120; i += 12) {
-    *(float *)(*(int *)(*mesh + 12) + i) = func_00131760() * D_001D27D4 - float_3_0;
+    *(float *)(*(int *)(*mesh + 12) + i) = func_00131760() * float_6_0 - float_3_0;
     *(unsigned int *)(*(int *)(*mesh + 12) + i + 4) = 0x3f800000;
     *(unsigned int *)(*(int *)(*mesh + 12) + i + 8) = 0x40800000;
   }

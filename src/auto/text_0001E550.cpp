@@ -223,7 +223,7 @@ static __declspec(noinline) void ginger_handle_hit(int object, int *state)
 }
 #pragma optimize("", on)
 
-extern float D_001D27D4;
+extern float float_6_0;
 extern float D_001D31D0;
 extern float D_001D2A2C;
 extern float D_001D31CC;

@@ -15,7 +15,7 @@ void particle_init_brown_spray(int *param_1, int param_2)
   float func_00131760(void);
   extern float float_half;
   extern float float_3_0;
-  extern float D_001D27D4;
+  extern float float_6_0;
   extern float D_001D2A2C;
   extern float D_001D2A14;
   extern float D_001D2B64;
@@ -45,7 +45,7 @@ void particle_init_brown_spray(int *param_1, int param_2)
   *(int *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3f333333;
   uVar4 = 0;
   do {
-    *(float *)(*(int *)(*param_1 + 0x1c) + 4 + uVar4) = func_00131760() * D_001D27D4 + float_3_0;
+    *(float *)(*(int *)(*param_1 + 0x1c) + 4 + uVar4) = func_00131760() * float_6_0 + float_3_0;
     *(int *)(*(int *)(*param_1 + 0x1c) + uVar4) = *(int *)(*(int *)(*param_1 + 0x1c) + 4 + uVar4);
     uVar4 = uVar4 + 8;
   } while (uVar4 < 0x28);

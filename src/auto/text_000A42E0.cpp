@@ -70,7 +70,7 @@ extern unsigned D_003116A0, D_003119DC[], D_00311B30[];
 extern int D_003119C0[], D_003119F8[], D_00311A14[], D_00311D00[];
 extern float D_00311710[], D_00311B40[], D_00311BB0[], D_00311C20[], D_00311C90[];
 extern float D_001D27B4, D_001D27AC, D_001D3F8C, D_001D75F8, D_001D54E4, D_001D2A14, D_001D32C8, D_001D3F88;
-extern float D_001D28E4, float_30_0, D_001D313C, float_10_0, D_001D37AC, D_001D27D4, D_001D4270, D_001D2A2C;
+extern float D_001D28E4, float_30_0, D_001D313C, float_10_0, D_001D37AC, float_6_0, D_001D4270, D_001D2A2C;
 extern char D_001D75F4[], D_001D2E30[], D_001D75DC[], D_001D75E4[];
 extern char D_002EB02E, D_003128A0, D_003127A4, D_00311DD8, D_00312824, D_00312584;
 extern int D_002EEC00, D_00313AB8;
@@ -661,7 +661,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             func_00120E50(price1.item.x - D_001D313C - D_001D2A14 + D_001D2A14, price1.item.y - D_001D4270);
             func_00121990(D_001D75F4, price1.value);
             HUD_FONT(0)
-            func_00120E50(price1.item.x - D_001D313C - D_001D2A14 + D_001D27D4, price1.item.y - D_001D2A14);
+            func_00120E50(price1.item.x - D_001D313C - D_001D2A14 + float_6_0, price1.item.y - D_001D2A14);
             func_00121990(D_001D2E30);
             func_00120E50(price1.item.x - D_001D313C - D_001D2A14 + D_001D3F88, price1.item.y + 4.0f);
             func_00121990(D_001D75F4, 1);
@@ -674,7 +674,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             func_00120E50(price3.item.x - _D_001D5444 - D_001D2A14 + D_001D2A14, price3.item.y - D_001D4270);
             func_00121990(D_001D75F4, price3.value);
             HUD_FONT(0)
-            func_00120E50(price3.item.x - _D_001D5444 - D_001D2A14 + D_001D27D4, price3.item.y - D_001D2A14);
+            func_00120E50(price3.item.x - _D_001D5444 - D_001D2A14 + float_6_0, price3.item.y - D_001D2A14);
             func_00121990(D_001D2E30);
             func_00120E50(price3.item.x - _D_001D5444 - D_001D2A14 + D_001D3F88, *(volatile float *)&price3.item.y + D_001D2A2C);
             func_00121990(D_001D75F4, 3);
