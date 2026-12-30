@@ -297,10 +297,10 @@ void func_000A7FB0(void)
   int remove_area_link_by_name(...);
   int find_area_by_name(...);
   int add_manual_area_link(...);
-  extern char D_001D7928, D_001D79F8, D_001D79EC, D_001D7990, D_001D7988, D_001D79E0, D_001D79D4, g_areaNameCtoWestA, D_001D7960, D_001D7958, D_001D79BC, D_001D79B4, g_areaNameCenter, D_001D72DC;
+  extern char D_001D7928, D_001D79F8, g_areaNameCtoWestB, D_001D7990, D_001D7988, D_001D79E0, D_001D79D4, g_areaNameCtoWestA, D_001D7960, D_001D7958, D_001D79BC, D_001D79B4, g_areaNameCenter, D_001D72DC;
 
   remove_area_link_by_name(&D_001D79F8, &D_001D7928);
-  add_manual_area_link(find_area_by_name(&D_001D79F8), find_area_by_name(&D_001D79EC));
+  add_manual_area_link(find_area_by_name(&D_001D79F8), find_area_by_name(&g_areaNameCtoWestB));
   add_manual_area_link(find_area_by_name(&D_001D79F8), find_area_by_name(&D_001D7990));
   add_manual_area_link(find_area_by_name(&D_001D79F8), find_area_by_name(&D_001D7988));
   remove_area_link_by_name(&D_001D79D4, &D_001D79E0);
