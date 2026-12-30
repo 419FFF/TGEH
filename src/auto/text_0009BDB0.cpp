@@ -35,7 +35,7 @@ extern "C" int __stdcall func_0014E1A0(int, int, int, int);
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 
-void func_0009BDB0(int param_1, float *param_2, float *param_3, undefined4 param_4)
+void node_expand_subtree_bounds(int param_1, float *param_2, float *param_3, undefined4 param_4)
 {
   extern undefined D_00325320;
   int node_copy_front_matrix(...);
@@ -93,7 +93,7 @@ void func_0009BDB0(int param_1, float *param_2, float *param_3, undefined4 param
   }
   for (child = *(int **)(param_1 + 0x28); child != 0; child = (int *)child[3]) {
     if ((*((unsigned char *)child + 6) & 8) == 0)
-      func_0009BDB0(*child, param_2, param_3, param_4);
+      node_expand_subtree_bounds(*child, param_2, param_3, param_4);
   }
 }
 
@@ -119,7 +119,7 @@ void _func_0009BF40(BoundsObj *obj)
     hi.x = -3.402823466e+38f;
     hi.y = -3.402823466e+38f;
     hi.z = -3.402823466e+38f;
-    func_0009BDB0(obj->node, (float *)&lo, (float *)&hi, (undefined4)&matrix);
+    node_expand_subtree_bounds(obj->node, (float *)&lo, (float *)&hi, (undefined4)&matrix);
     switch (obj->type) {
     case 2:
     case 4: {
