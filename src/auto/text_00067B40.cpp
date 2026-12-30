@@ -1,6 +1,7 @@
 /* 25 functions from 0x00067B40 to 0x00068AB3, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include "cull_portal.h"
 
 #pragma intrinsic(strcmp)
 extern "C" int __cdecl strcmp(const char *, const char *);
@@ -8,35 +9,31 @@ extern "C" int __cdecl strcmp(const char *, const char *);
 static int *g_cullPortals;
 static unsigned int g_cullPortalCount;
 
-void cull_collect_portals(int param_1)
+// Match cullportal parts to area portals by the suffix after the first underscore.
+void cull_collect_portals(int sceneObject)
 {
-    struct Node { int *object; int unk4, unk8; Node *next; };
-    struct List { char unk0[0x30]; Node *first; };
-    struct Part { char unk0[0x40]; char *name; char unk44[0x2c]; };
-    struct Model { char unk0[0x24]; unsigned int count; Part *parts; };
-    struct Entry { Node *match; Part *part; int used; };
     extern unsigned int g_cullPortalCapacity;
     extern char s_cullPortalPrefix;
     int crt_strnicmp(...);
     int portal_list_from_area_prefix(...);
 
-    Model *model = *(Model **)(param_1 + 0x1c);
+    CullModel *model = *(CullModel **)(sceneObject + 0x1c);
     if (g_cullPortalCapacity == 0 || model == 0) return;
     for (unsigned int i = 0; i < model->count; i++) {
         if (g_cullPortalCount > g_cullPortalCapacity) return;
-        Part *part = &model->parts[i];
-        ((Entry *)g_cullPortals)[g_cullPortalCount].match = 0;
-        ((Entry *)g_cullPortals)[g_cullPortalCount].part = part;
-        if (crt_strnicmp(&s_cullPortalPrefix, part->name, 10) == 0) {
-            ((Entry *)g_cullPortals)[g_cullPortalCount].used = 1;
-            char *name = part->name;
-            while (*name && *name != '_') name++;
-            if (*name) {
-                name++;
-                static List *list = (List *)portal_list_from_area_prefix(name);
-                for (Node *node = list->first; node; node = node->next) {
-                    if (strcmp(name, *(char **)((char *)node->object + 0x38) + 7) == 0) {
-                        ((Entry *)g_cullPortals)[g_cullPortalCount].match = node;
+        CullPart *part = &model->parts[i];
+        ((CullPortalEntry *)g_cullPortals)[g_cullPortalCount].match = 0;
+        ((CullPortalEntry *)g_cullPortals)[g_cullPortalCount].part = part;
+        if (crt_strnicmp(&s_cullPortalPrefix, part->name, CULL_PORTAL_PREFIX_LENGTH) == 0) {
+            ((CullPortalEntry *)g_cullPortals)[g_cullPortalCount].used = 1;
+            char *suffix = part->name;
+            while (*suffix && *suffix != '_') suffix++;
+            if (*suffix) {
+                suffix++;
+                static PortalList *list = (PortalList *)portal_list_from_area_prefix(suffix);
+                for (PortalNode *node = list->first; node; node = node->next) {
+                    if (strcmp(suffix, node->object->name + PORTAL_PREFIX_LENGTH) == 0) {
+                        ((CullPortalEntry *)g_cullPortals)[g_cullPortalCount].match = node;
                         break;
                     }
                 }
