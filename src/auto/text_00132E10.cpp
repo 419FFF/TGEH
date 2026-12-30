@@ -325,7 +325,7 @@ static __declspec(noinline) void upload_skin_batch_matrices(int *s)
 void draw_indexed_mesh(RenderMesh *p)
 {
   extern char g_texture_lock;
-  extern int g_current_vertex_shader, D_001E82A8;
+  extern int g_current_vertex_shader, g_shader_constant_mode;
   extern unsigned int g_triangles_drawn, g_vertices_drawn;
   void update_pad_matrices(int, int *);
   void __stdcall d3d_set_vertex_shader(int);
@@ -366,8 +366,8 @@ void draw_indexed_mesh(RenderMesh *p)
       set_mesh_shader_constants(p);
   }
   if (flags & 0x20000) {
-    if (D_001E82A8 != 1) {
-      D_001E82A8 = 1;
+    if (g_shader_constant_mode != 1) {
+      g_shader_constant_mode = 1;
       d3d_set_shader_constant_mode(1);
     }
     for (k = 0; k < p->batchCount; k++) {
@@ -375,15 +375,15 @@ void draw_indexed_mesh(RenderMesh *p)
       d3d_draw_indexed_vertices(5, *(int *)(p->batches + k * 0x38) * 3, p->indexData + n * 6);
       n += *(int *)(p->batches + k * 0x38);
     }
-    if (D_001E82A8 != 0) {
-      D_001E82A8 = 0;
+    if (g_shader_constant_mode != 0) {
+      g_shader_constant_mode = 0;
       d3d_set_shader_constant_mode(0);
     }
   } else {
     d3d_draw_indexed_vertices(5, p->indexCount, p->indexData);
     if (p->customVertexShader != 0) {
-      if (D_001E82A8 != 0) {
-        D_001E82A8 = 0;
+      if (g_shader_constant_mode != 0) {
+        g_shader_constant_mode = 0;
         d3d_set_shader_constant_mode(0);
       }
     }
