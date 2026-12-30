@@ -698,7 +698,7 @@ void __stdcall func_0010C726(void *p,char *addr,unsigned int b) {
     }
 }
 
-HeapEntry * __stdcall func_0010C7B9(Heap *heap, HeapSegment *seg, unsigned int *size, unsigned int wanted)
+HeapEntry * __stdcall xbox_heap_commit_pages(Heap *heap, HeapSegment *seg, unsigned int *size, unsigned int wanted)
 {
   int status;
   unsigned int address;

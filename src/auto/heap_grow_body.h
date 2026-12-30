@@ -83,7 +83,7 @@
   {
     freeSize = (index - busy->Size) << 4;
     freeSize = (freeSize + 0xfff) & ~0xfff;
-    freeBlock = (HeapFreeEntry *)func_0010C7B9(heap, heap->Segments[busy->SegmentIndex], &freeSize, (int)freeBlock);
+    freeBlock = (HeapFreeEntry *)xbox_heap_commit_pages(heap, heap->Segments[busy->SegmentIndex], &freeSize, (int)freeBlock);
     if (freeBlock == 0)
       return 0;
     freeSize >>= 4;

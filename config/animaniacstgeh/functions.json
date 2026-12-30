@@ -562459,6 +562459,7 @@
   "func_0010BF49": "xbox_create_file_a",
   "func_0010C2B9": "xbox_compare_ansi_strings",
   "func_0010C50A": "MmFreeContiguousMemory",
+  "func_0010C7B9": "xbox_heap_commit_pages",
   "func_0010F726": "ExQueryNonVolatileSetting",
   "func_0010F72C": "XcSHAFinal",
   "func_0010F732": "XcSHAUpdate",

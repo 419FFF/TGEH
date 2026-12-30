@@ -78,7 +78,7 @@ static __forceinline void InsertHeapFreeEntry(Heap *heap,HeapFreeEntry *entry,un
 extern "C" __declspec(dllimport) long __stdcall NtAllocateVirtualMemory(char **base, unsigned long zeroBits, unsigned long *size, unsigned long type, unsigned long protect);
 void __stdcall func_0010C726(void *p, unsigned int a, unsigned int b);
 extern "C" __declspec(dllimport) long __stdcall NtFreeVirtualMemory(char **base, unsigned long *size, unsigned long type);
-void * __stdcall func_0010C7B9(Heap *heap, HeapSegment *seg, unsigned long *size, int flags);
+void * __stdcall xbox_heap_commit_pages(Heap *heap, HeapSegment *seg, unsigned long *size, int flags);
 void * __stdcall func_0010C944(Heap *heap, void *block, unsigned long *size, char flags);
 extern "C" unsigned long (__stdcall *__imp__RtlCompareMemoryUlong)(void *, unsigned long, unsigned long);
 #define RtlCompareMemoryUlong __imp__RtlCompareMemoryUlong
@@ -434,7 +434,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   {
     freeSize = (index - busy->Size) << 4;
     freeSize = (freeSize + 0xfff) & ~0xfff;
-    freeBlock = (HeapFreeEntry *)func_0010C7B9(heap, heap->Segments[busy->SegmentIndex], &freeSize, (int)freeBlock);
+    freeBlock = (HeapFreeEntry *)xbox_heap_commit_pages(heap, heap->Segments[busy->SegmentIndex], &freeSize, (int)freeBlock);
     if (freeBlock == 0)
       return 0;
     freeSize >>= 4;
@@ -562,7 +562,7 @@ static unsigned char __stdcall heap_grow_draft(Heap *heap, unsigned long flags, 
   {
     freeSize = (index - busy->Size) << 4;
     freeSize = (freeSize + 0xfff) & (~0xfff);
-    freeBlock = (HeapFreeEntry *) func_0010C7B9(heap, heap->Segments[busy->SegmentIndex], &freeSize, (int) freeBlock);
+    freeBlock = (HeapFreeEntry *) xbox_heap_commit_pages(heap, heap->Segments[busy->SegmentIndex], &freeSize, (int) freeBlock);
     if (freeBlock == 0)
     {
       return 0;
@@ -766,7 +766,7 @@ void * __stdcall func_0010D24A(Heap *heap, unsigned long size)
         seg = (char *)heap->Segments[i];
         if (seg != 0) {
             if (pages <= *(unsigned long *)(seg + 0x30) && bytes <= *(unsigned long *)(seg + 0x1c)) {
-                void *blk = func_0010C7B9(heap, (HeapSegment *)seg, &bytes, 0);
+                void *blk = xbox_heap_commit_pages(heap, (HeapSegment *)seg, &bytes, 0);
                 if (blk) {
                     void *r;
                     bytes >>= 4;
