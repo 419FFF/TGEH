@@ -4,7 +4,7 @@
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 #pragma optimize("y", off)
-extern int __stdcall func_0010BF49(int,int,int,int,int,int,int);
+extern int __stdcall xbox_create_file_a(int,int,int,int,int,int,int);
 extern int __stdcall func_001473AC(int,int);
 extern int __stdcall func_001473F4(int,int,void*,int);
 extern int __stdcall func_0013F44A(void*,int);
@@ -97,7 +97,7 @@ int __stdcall func_00147577(int a, int b)
   int new_var2;
   int r = 0;
   int new_var5;
-  int h = func_0010BF49(a, 0x80100000, r, r, 4, 4, r);
+  int h = xbox_create_file_a(a, 0x80100000, r, r, 4, 4, r);
   int (*new_var3)(void *, int);
   if (h != (-1))
   {
@@ -131,7 +131,7 @@ void __stdcall func_001475F7(int name)
 {
     int info[10];
     int iosb[2];
-    int h = func_0010BF49(name, 0xc0000000, 3, 0, 3, 0x2000000, 0);
+    int h = xbox_create_file_a(name, 0xc0000000, 3, 0, 3, 0x2000000, 0);
     if (h != -1) {
         memset(info, 0, sizeof(info));
         __imp__KeQuerySystemTime(&info[4]);

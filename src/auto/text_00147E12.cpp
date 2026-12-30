@@ -4,7 +4,7 @@
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 #pragma optimize("y", off)
-extern int __stdcall func_0010BF49(int,int,int,int,int,int,int);
+extern int __stdcall xbox_create_file_a(int,int,int,int,int,int,int);
 extern int __stdcall func_001473AC(int,int);
 extern int __stdcall func_001473F4(int,int,void*,int);
 extern int __stdcall func_0013F44A(void*,int);
@@ -111,7 +111,7 @@ int __stdcall func_00147E12(unsigned int *hdr, char *name, int asTexture)
     }
   }
   unsigned int written;
-  int file = func_0010BF49((int)name, 0x40000000, 0, 0, 2, 0, 0);
+  int file = xbox_create_file_a((int)name, 0x40000000, 0, 0, 2, 0, 0);
   if (file == -1)
   {
     char msg[0x100];

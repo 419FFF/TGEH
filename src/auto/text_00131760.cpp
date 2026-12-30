@@ -153,7 +153,7 @@ extern char *D_00331B74;
 extern void _func_001318D0(unsigned int, char *);
 extern int _func_00131850(char *);
 extern void _func_00131920(unsigned int, char *);
-extern "C" int __stdcall func_0010BF49(char *, int, int, int, int, int, int);
+extern "C" int __stdcall xbox_create_file_a(char *, int, int, int, int, int, int);
 extern int _func_0010AA7B(void);
 extern void _func_00137400(int);
 extern "C" void __stdcall func_0010B7F8(int);
@@ -166,14 +166,14 @@ bool _func_00131A10(unsigned int a) {
     if (_func_00131850(buf) == 0) {
         _func_00131920(a, buf);
         D_00331B70 = 0;
-        h = func_0010BF49(buf, 0, 0, 0, 3, 0x28000000, 0);
+        h = xbox_create_file_a(buf, 0, 0, 0, 3, 0x28000000, 0);
         while (h == -1) {
             code = _func_0010AA7B();
             if (code == 2 || code == 3) return false;
             D_00331B70 = 5;
             D_00331B74 = buf;
             _func_00137400(5);
-            h = func_0010BF49(buf, 0, 0, 0, 3, 0x28000000, 0);
+            h = xbox_create_file_a(buf, 0, 0, 0, 3, 0x28000000, 0);
         }
         D_00331B70 = 0;
         D_00331B74 = 0;
@@ -217,13 +217,13 @@ void *_func_00131B80(unsigned int a) {
     _func_00131920(a, buf);
     D_00331B70 = 0;
     D_00331B74 = buf;
-    h = func_0010BF49(buf, 0x80000000, 0, 0, 3, 0x28000000, 0);
+    h = xbox_create_file_a(buf, 0x80000000, 0, 0, 3, 0x28000000, 0);
     while (h == -1) {
         code = _func_0010AA7B();
         if (code == 2 || code == 3) return 0;
         D_00331B70 = 5;
         _func_00137400(5);
-        h = func_0010BF49(buf, 0x80000000, 0, 0, 3, 0x28000000, 0);
+        h = xbox_create_file_a(buf, 0x80000000, 0, 0, 3, 0x28000000, 0);
     }
     D_00331B70 = 0;
     D_00331B74 = 0;
@@ -245,7 +245,7 @@ void *file_open(unsigned int a)
   extern volatile int _D_00331B70;
   extern int _D_003291C8;
   void _func_00131920(unsigned int, char *);
-  int __stdcall _func_0010BF49(int, int, int, int, int, int, int);
+  int __stdcall xbox_create_file_a(int, int, int, int, int, int, int);
   void __stdcall _func_0010B7F8(int);
   void *_func_00131B80(unsigned int);
   void *_func_00131B00(unsigned int);
@@ -255,7 +255,7 @@ void *file_open(unsigned int a)
     ;
   if (_D_003291C8 & 2) {
     _func_00131920(a, path);
-    int file = _func_0010BF49((int)path, 0, 0, 0, 3, 0x28000000, 0);
+    int file = xbox_create_file_a((int)path, 0, 0, 0, 3, 0x28000000, 0);
     if (file != -1) {
       _func_0010B7F8(file);
       return _func_00131B80(a);

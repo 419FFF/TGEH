@@ -302,7 +302,7 @@ int __stdcall func_0010BF0E(void *h,int *out){int __stdcall func_0010BED0(void*,
 typedef long (__stdcall *NtCreateFn)(void*, unsigned long, void*, void*, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long);
 extern "C" NtCreateFn __imp__NtCreateFile;
 #pragma optimize("s", on)
-unsigned int __stdcall func_0010BF49(const char *name, unsigned int access, unsigned int share, void *sa, int disp, unsigned int flags, void *tmpl)
+unsigned int __stdcall xbox_create_file_a(const char *name, unsigned int access, unsigned int share, void *sa, int disp, unsigned int flags, void *tmpl)
 {
   unsigned short ansi[4];
   unsigned long attr[3];

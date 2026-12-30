@@ -4,7 +4,7 @@
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 #pragma optimize("y", off)
-extern int __stdcall func_0010BF49(int,int,int,int,int,int,int);
+extern int __stdcall xbox_create_file_a(int,int,int,int,int,int,int);
 extern int __stdcall func_001473AC(int,int);
 extern int __stdcall func_001473F4(int,int,void*,int);
 extern int __stdcall func_0013F44A(void*,int);

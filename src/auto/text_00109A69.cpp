@@ -494,7 +494,7 @@ int __stdcall func_0010A2DC(char *param_1, int param_2, int *param_3)
   return 1;
 }
 #pragma optimize("", on)
-int __stdcall _func_0010BF49(int, int, int, int, int, int, int);
+int __stdcall xbox_create_file_a(int, int, int, int, int, int, int);
 int __stdcall _func_0010BAA0(int, void *, int, unsigned int *, int);
 int __stdcall _func_0010BCE7(int, unsigned int, int, int);
 void __stdcall _func_0010AAA3(int);
@@ -507,7 +507,7 @@ unsigned int __stdcall func_0010A326(int path, void *dst)
     unsigned char buf[0x184];
     int h;
     result = 0;
-    h = _func_0010BF49(path, 0x80000000, 0, 0, 3, 0x8000080, 0);
+    h = xbox_create_file_a(path, 0x80000000, 0, 0, 3, 0x8000080, 0);
     if (h == -1) goto fail;
     if (!_func_0010BAA0(h, buf, 0x178, (unsigned int *)&path, 0)) goto fail;
     if (path == 0x178 && *(unsigned int *)(buf + 0x118) >= *(unsigned int *)(buf + 0x104)) {

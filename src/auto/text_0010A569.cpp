@@ -37,7 +37,7 @@ int __stdcall func_0010A569(char *name, int tid, int id, int unused)
 {
   extern char D_001DED64[];
   int __stdcall func_0010A2DC(char *, char *, unsigned int *);
-  int __stdcall func_0010BF49(char *, int, int, int, int, int, int);
+  int __stdcall xbox_create_file_a(char *, int, int, int, int, int, int);
   int __stdcall func_0010C1D8(int, int, int, void *);
   int __stdcall func_0010BAA0(int, void *, unsigned int, unsigned int *, void *);
   int __stdcall func_0010A326(char *, void *);
@@ -59,7 +59,7 @@ int __stdcall func_0010A569(char *name, int tid, int id, int unused)
   int result;
   size = 260;
   if (!func_0010A2DC(D_001DED64, path, &size)) goto fail;
-  h = func_0010BF49(path, 0x80000000, 1, 0, 3, 0, 0);
+  h = xbox_create_file_a(path, 0x80000000, 1, 0, 3, 0, 0);
   if (h == -1) goto fail;
   if (!func_0010C1D8(h, tid, 1, &hdr)) goto fail;
   if (!(hdr.flags & 1)) goto fail;

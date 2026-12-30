@@ -46,18 +46,18 @@ int func_00138510(int a,int b,int c){int __stdcall func_0010EF64(int);int __stdc
 
 static __declspec(noinline) int func_00138560(char *s)
 {
-  int __stdcall func_0010BF49(char *, int, int, int, int, int, int);
+  int __stdcall xbox_create_file_a(char *, int, int, int, int, int, int);
   int __stdcall func_0010B7F8(int);
   char path[0x200];
   int h;
 
   strcpy(path, s);
   strcat(path, "SaveImage.xbx");
-  h = func_0010BF49(path, 0x80000000, 0, 0, 3, 0x80, 0);
+  h = xbox_create_file_a(path, 0x80000000, 0, 0, 3, 0x80, 0);
   if (h == -1) {
     strcpy(path, s);
     strcat(path, "SaveMeta.xbx");
-    h = func_0010BF49(path, 0x80000000, 0, 0, 3, 0x80, 0);
+    h = xbox_create_file_a(path, 0x80000000, 0, 0, 3, 0x80, 0);
   }
   if (h != -1) {
     func_0010B7F8(h);
@@ -119,7 +119,7 @@ int func_001387F0(int unused, char *s)
   extern int D_001D89C0;
   int __stdcall func_00147ADC(int, int, char *, int, char *, int);
   int __stdcall func_00147653(int *, char *, int, int, char *, int);
-  int __stdcall func_0010BF49(char *, int, int, int, int, int, int);
+  int __stdcall xbox_create_file_a(char *, int, int, int, int, int, int);
   int __stdcall func_0010B7F8(int);
   char wide[0x20c];
   char out[0x200];
@@ -136,7 +136,7 @@ int func_001387F0(int unused, char *s)
     return 9;
   strcpy(path, out);
   strcat(path, s);
-  h = func_0010BF49(path, 0x80000000, 0, 0, 3, 0x80, 0);
+  h = xbox_create_file_a(path, 0x80000000, 0, 0, 3, 0x80, 0);
   if (h == -1)
     return (func_00138560(out) != 0 ? 3 : 0) + 9;
   func_0010B7F8(h);
@@ -159,7 +159,7 @@ int func_00138950(int unused, char *s, int *out)
     extern int D_001D89C0;
     int __stdcall func_00147ADC(int, int, char *, int, char *, int);
     int __stdcall func_00147653(int *, char *, int, int, char *, int);
-    int __stdcall func_0010BF49(char *, int, int, int, int, int, int);
+    int __stdcall xbox_create_file_a(char *, int, int, int, int, int, int);
     int __stdcall func_0010F1F7(char *, int, void *);
     int __stdcall func_00147B97(void *, void *);
     int func_00116A90(...);
@@ -174,7 +174,7 @@ int func_00138950(int unused, char *s, int *out)
     if (func_00147653(&D_001D89C0, wide, 3, 0, path, 0x200) != 0)
         return 1;
     strcat(path, s);
-    h = func_0010BF49(path, 0xc0000000, 0, 0, 3, 0x80, 0);
+    h = xbox_create_file_a(path, 0xc0000000, 0, 0, 3, 0x80, 0);
     if (h == -1)
         return 1;
     if (func_0010F1F7(path, 0, info) == 0)
@@ -343,7 +343,7 @@ int _func_00138E80(int a0, char *file_name, int size, int *out, char **a4)
   int func_00138DC0(...);
   int __stdcall func_00147ADC(int, int, char *, int, int *, int);
   int __stdcall func_00147653(void *, int *, int, int, int *, int);
-  int __stdcall func_0010BF49(int *, int, int, int, int, int, int);
+  int __stdcall xbox_create_file_a(int *, int, int, int, int, int, int);
   int __stdcall func_0010BCE7(int, int, int, int);
   int __stdcall func_0010BB8D(int, void *, int, int *, int);
   char *func_00116A90(int, int, int);
@@ -369,7 +369,7 @@ int _func_00138E80(int a0, char *file_name, int size, int *out, char **a4)
     return err == 0x52 ? 0xc : 1;
   strcpy((char *)full_path, (char *)dir_path);
   strcat((char *)full_path, file_name);
-  int handle = func_0010BF49(full_path, 0xc0000000, 0, 0, 2, 0x80, 0);
+  int handle = xbox_create_file_a(full_path, 0xc0000000, 0, 0, 2, 0x80, 0);
   if (handle == -1)
     return func_00138560((char *)dir_path) ? 0xc : 9;
   memset(&hdr, 0, sizeof(hdr));

@@ -562447,6 +562447,7 @@
   "func_00104D10": "mixer_update_voices",
   "func_001053E0": "string_pool_add",
   "func_00105510": "text_draw_char",
+  "func_0010BF49": "xbox_create_file_a",
   "func_0010C50A": "MmFreeContiguousMemory",
   "func_0010F726": "ExQueryNonVolatileSetting",
   "func_0010F72C": "XcSHAFinal",
