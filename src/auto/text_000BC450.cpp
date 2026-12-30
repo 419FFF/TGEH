@@ -237,29 +237,32 @@ void func_000BC4A0(void)
   *(float *)&D_00314358 = 0.0f;
   func_000B5520(1);
 }
+// Stop the karts' wall sounds and return the camera and player to the col area.
 void hippodrome_return_to_col_area(void)
 {
   extern int D_00324884, D_0032485C, D_00324888;
   int sound_find(...);
   int object_reparent_node(...);
-  int *p;
-  int obj;
-  int ent;
+  HippodromeRacer *racer;
+  int hippodrome;
+  HippodromeArea *colArea;
 
-  p = (int *)&g_hippodrome_kart_object;
+  racer = (HippodromeRacer *)&g_hippodrome_kart_object;
   do {
-    sound_stop(sound_find(*p, &s_grind_wall_sfx));
-    p += 0x7c;
-  } while ((int)p < (int)&D_00314BD4);
-  obj = find_object_by_name((int)&s_hippodrome);
+    sound_stop(sound_find(racer->kartObject, &s_grind_wall_sfx));
+    ++racer;
+  } while ((int)racer < (int)&D_00314BD4);
+
+  hippodrome = find_object_by_name((int)&s_hippodrome);
   func_000687F0();
   func_00068800(1);
   func_00136450();
   func_000F86E0(find_area_by_name((int)&s_cto_guard_a));
-  ent = find_area_by_name((int)&s_col_area);
+
+  colArea = (HippodromeArea *)find_area_by_name((int)&s_col_area);
   node_unlink(D_00313B60, **(int ***)(D_00313B60 + 0x2c));
-  node_link(*(int **)(ent + 0xe0), D_00313B60, 0);
-  g_scene = ent;
+  node_link(colArea->rootNode, D_00313B60, 0);
+  g_scene = (int)colArea;
   g_scene_callback = g_hippodrome_saved_callback;
   func_00124AD0();
   func_00110760(D_00314B38);
@@ -267,10 +270,11 @@ void hippodrome_return_to_col_area(void)
   func_0008F740(1);
   func_0005CCC0(1);
   func_0002DF20(g_player);
-  object_reparent_node(g_player, *(int *)(ent + 0xe0));
-  g_hippodrome_state = 2;
-  object_activate(obj);
-  func_0009D640(obj);
+  object_reparent_node(g_player, (int)colArea->rootNode);
+  g_hippodrome_state = HIPPODROME_RETURNED;
+
+  object_activate(hippodrome);
+  func_0009D640(hippodrome);
   func_0010F8A0();
   func_0010F8A0();
   func_0010F8A0();
@@ -279,7 +283,7 @@ void hippodrome_return_to_col_area(void)
   func_0011BE30();
   Camera_UpdateRooms(1, 0);
   func_000F9700();
-  if (*(char *)(g_scene + 0x308)) {
+  if (((HippodromeArea *)g_scene)->unk_0x308) {
     func_000F9610(*(int **)(D_00324884 + 0x2c));
     func_000F9610(*(int **)(D_0032485C + 0x2c));
     func_000F9610(*(int **)(D_00324888 + 0x2c));
