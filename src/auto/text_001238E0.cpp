@@ -11,35 +11,7 @@ void vec3_rotate(float*, float);
 void func_0012F6D0(float*, int);
 float fabs_f(float);
 extern float D_001E7D68;
-struct Caster {
-  int object;
-  int unk_0x4;
-  float maxDist;
-  int unk_0xC;
-  unsigned short size;
-  char unk_0x12;
-  unsigned char flags;
-  float unk_0x14[4];
-  float center[4];
-  float radius;
-};
-struct ShadowSlot {
-  int owner;
-  int object;
-  int frame;
-  int texture;
-  float matrix[16];
-  float radius;
-  Caster *caster;
-  float pos[3];
-  float dist;
-  float fade;
-  char unk_0x6C;
-  char unk_0x6D;
-  unsigned short triCount;
-  float *verts;
-  float savedPos[3];
-};
+#include "shadow_slot.h"
 extern float g_vertex_x, g_vertex_y, g_vertex_z;
 extern "C" void *memset(void *, int, unsigned int);
 extern "C" void *memcpy(void *, const void *, unsigned int);
