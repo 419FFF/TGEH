@@ -698,7 +698,7 @@ int __stdcall func_0010D0FD(int a,int b,int c) { unsigned char f=*(unsigned char
 
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-unsigned char __stdcall func_0010D12C(Heap *heap, char *segment, unsigned char index, unsigned long flags, char *base, char *commit, char *reserveEnd)
+unsigned char __stdcall xbox_heap_initialize_segment(Heap *heap, char *segment, unsigned char index, unsigned long flags, char *base, char *commit, char *reserveEnd)
 {
     HeapFreeEntry *first;
     unsigned short prevSize;
@@ -799,7 +799,7 @@ void * __stdcall xbox_heap_extend(Heap *heap, unsigned long size)
             commit = *(unsigned long *)((char *)heap + 0x24);
         status = NtAllocateVirtualMemory(&seg, 0, &commit, 0x1000, 4);
         if (status >= 0) {
-            if (!func_0010D12C(heap, seg, *(unsigned char *)&found, 0, seg, seg + commit, seg + req))
+            if (!xbox_heap_initialize_segment(heap, seg, *(unsigned char *)&found, 0, seg, seg + commit, seg + req))
                 status = 0xc0000017;
             if (status >= 0)
                 return *(void **)(seg + 0x28);
