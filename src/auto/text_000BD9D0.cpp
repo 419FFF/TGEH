@@ -153,7 +153,7 @@ void func_000BDE10(void)
   extern int D_00314E58;
   extern int D_00314DB8;
   struct V { float x, y, z; };
-  static int *D_00314E54;
+  static int *g_scratchbrideRepel;
   extern float D_001D9788;
   extern float D_001D286C;
   extern float float_half;
@@ -167,8 +167,8 @@ void func_000BDE10(void)
   {
     D_00314DB8 = 0;
     D_00314E58 = func_00116A90(0xb4, 1, 1);
-    D_00314E54 = (int *) func_00116A90(0xde0, 1, 1);
-    *D_00314E54 = 0;
+    g_scratchbrideRepel = (int *) func_00116A90(0xde0, 1, 1);
+    *g_scratchbrideRepel = 0;
     int i = 1;
     do
     {
@@ -180,8 +180,8 @@ void func_000BDE10(void)
       {
         float b = (((float) j) * D_001D2BF4) * D_001D2868;
         float x = (Sin(b) * s) * 120.0f;
-        ((V *) D_00314E54)[i * 20 + j - 10].x = x;
-        V *p = &((V *) D_00314E54)[i * 20 + j];
+        ((V *) g_scratchbrideRepel)[i * 20 + j - 10].x = x;
+        V *p = &((V *) g_scratchbrideRepel)[i * 20 + j];
         extern float D_001D5700;
         float y = (Cos(b) * s) * D_001D5700;
         *(volatile int *)&p[-10].z = *(int *)&c;
@@ -192,7 +192,7 @@ void func_000BDE10(void)
       i++;
     }
     while (i < 14);
-    func_0012F120(D_00314E54 + 0x368);
+    func_0012F120(g_scratchbrideRepel + 0x368);
   }
 }
 
@@ -238,11 +238,11 @@ void _func_000BDF50(int *p1, float *p2)
    the trail's history of 16 values one step and fades the head toward 1.0. */
 void __cdecl _func_000BE0C0(void)
 {
-    extern float *_D_00314E54;
+    extern float *g_scratchbrideRepel;
     extern Part *_D_00314E58;
     extern int _D_00314DB8;
     extern float float_1_0, _D_001D9790, _D_001D333C, float_0_1, float_0_0;
-    float *trail = _D_00314E54;
+    float *trail = g_scratchbrideRepel;
     if (trail) {
         int idx = 0;
         int count = _D_00314DB8;

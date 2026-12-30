@@ -21,7 +21,7 @@ struct BeamTunnel {
 };
 struct BeamState { int mode[2]; int texture; int unk_0C[3]; int unk_18; int unk_1C[3]; int unk_28, unk_2C, unk_30; int unk_34[4]; int unk_44, unk_48, unk_4C; float unk_50; };
 extern Beam *D_00314E58;
-extern BeamTunnel *D_00314E54;
+extern BeamTunnel *g_scratchbrideRepel;
 extern float D_00329234;
 extern float g_vertex_x, g_vertex_y, g_vertex_z;
 extern void func_001364D0(void*);
@@ -33,9 +33,9 @@ extern void func_00137A90(float, float);
 extern void end_vertex_batch(void);
 extern float func_00131760(void);
 #define COPY_POINT(n) \
-    points[i + n].x = D_00314E54->rings[0][i + n].x; \
-    points[i + n].y = D_00314E54->rings[0][i + n].y; \
-    points[i + n].z = D_00314E54->rings[0][i + n].z
+    points[i + n].x = g_scratchbrideRepel->rings[0][i + n].x; \
+    points[i + n].y = g_scratchbrideRepel->rings[0][i + n].y; \
+    points[i + n].z = g_scratchbrideRepel->rings[0][i + n].z
 static __forceinline void beamVertex(float x, float y, float z) {
     flush_vertex();
     g_vertex_x = x;
@@ -129,7 +129,7 @@ void func_000BE260(void) {
     } else {
         texture = D_00314DBC;
     }
-    if (D_00314E54->alpha > 0.001f) {
+    if (g_scratchbrideRepel->alpha > 0.001f) {
         memset(&state, 0, sizeof(state));
         state.unk_28 = 1;
         state.unk_2C = 1;
@@ -147,11 +147,11 @@ void func_000BE260(void) {
             COPY_POINT(0); COPY_POINT(1); COPY_POINT(2); COPY_POINT(3); COPY_POINT(4);
             COPY_POINT(5); COPY_POINT(6); COPY_POINT(7); COPY_POINT(8); COPY_POINT(9);
         }
-        func_001364D0(D_00314E54->matrix);
+        func_001364D0(g_scratchbrideRepel->matrix);
         func_001378E0(4, 7);
         t = 0.0f;
-        float alpha = D_00329234 * D_00314E54->alpha + (1.0f - D_00329234) * D_00314E54->prevAlpha;
-        float b = ((1.0f - D_00329234) * D_00314E54->prevBright[0] + D_00329234 * D_00314E54->bright[0]) * 0.9f + 0.1f;
+        float alpha = D_00329234 * g_scratchbrideRepel->alpha + (1.0f - D_00329234) * g_scratchbrideRepel->prevAlpha;
+        float b = ((1.0f - D_00329234) * g_scratchbrideRepel->prevBright[0] + D_00329234 * g_scratchbrideRepel->bright[0]) * 0.9f + 0.1f;
         float fade = (1.0f - t) * alpha;
         unsigned int color = pack_argb(fade * b, fade * b, fade * b, 1.0f);
         for (i = 0; i < 20; i++) {
@@ -168,7 +168,7 @@ void func_000BE260(void) {
         }
         t += 1.0f / 14.0f;
         for (j = 1; j < 14; j++) {
-            BeamVec *ring = (BeamVec *)D_00314E54;
+            BeamVec *ring = (BeamVec *)g_scratchbrideRepel;
             t += 1.0f / 14.0f;
             float b = (1.0f - D_00329234) * ((BeamTunnel *)ring)->prevBright[j] + D_00329234 * ((BeamTunnel *)ring)->bright[j];
             ring = ((BeamTunnel *)ring)->rings[j];

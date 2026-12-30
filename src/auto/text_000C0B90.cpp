@@ -313,7 +313,7 @@ void func_000C14F0(void)
   int func_0005F310(...);
   int heap_free(...);
   extern undefined4 D_00314E58;
-  extern undefined4 D_00314E54;
+  extern undefined4 g_scratchbrideRepel;
   undefined4 uVar1;
   
   func_000A2780(0x33,0,0);
@@ -326,8 +326,8 @@ void func_000C14F0(void)
     D_00314D94 = 2;
     heap_free(D_00314E58);
     D_00314E58 = 0;
-    heap_free(D_00314E54);
-    D_00314E54 = 0;
+    heap_free(g_scratchbrideRepel);
+    g_scratchbrideRepel = 0;
   }
   return;
 }
