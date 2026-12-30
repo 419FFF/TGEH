@@ -562340,6 +562340,7 @@
   "func_000A22B0": "anim_play",
   "func_000A2370": "anim_is_playing",
   "func_000A7270": "menu_frame_update",
+  "func_000A8340": "hub_update_mine_links",
   "func_000AB140": "stargate_draw_overlay",
   "func_000AC9C0": "door_update_all",
   "func_000AD2F0": "prompt_draw_text",

@@ -45,7 +45,7 @@ void func_000A81E0(void)
   func_000F7EF0(func_000F91D0(((undefined *)&D_001D7A34)), func_000F91D0(((undefined *)&D_001D79EC)));
 }
 
-void func_000A8340(void)
+void hub_update_mine_links(void)
 {
   int func_000F93A0(...), func_000F91D0(...), func_000F7EF0(...);
   extern undefined D_001D7A64;
@@ -120,7 +120,7 @@ void _func_000A86D0(void)
   void func_000A7E60(void);
   void func_000A7FB0(void);
   void func_000A81E0(void);
-  void func_000A8340(void);
+  void hub_update_mine_links(void);
   void func_000A84D0(void);
   void node_get_front_matrix(int, int *);
   void func_0011A600(int);
@@ -137,7 +137,7 @@ void _func_000A86D0(void)
   func_000A7E60();
   func_000A7FB0();
   func_000A81E0();
-  func_000A8340();
+  hub_update_mine_links();
   func_000A84D0();
   node_get_front_matrix(*(int *)(find_object_by_name(&D_001D7318) + 0x2c), &local_4);
   func_0011A600(local_4);
