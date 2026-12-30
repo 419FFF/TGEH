@@ -465,7 +465,7 @@ void shadow_submit_caster(int *param_1, int param_2)
   extern int* g_shadowSlots[];
   ShadowSlot* func_00116A90(...);
   int texture_create_2d(...);
-  extern int D_00331520;
+  extern int g_shadowFrame;
   Caster *p = (Caster *)param_1;
   float f;
   int m;
@@ -506,7 +506,7 @@ void shadow_submit_caster(int *param_1, int param_2)
   g_shadowSlots[i] = (int *)s;
   g_shadowSlotCount++;
 found:
-  s->frame = D_00331520;
+  s->frame = g_shadowFrame;
   s->dist = f;
   s->pos[0] = pos[0];
   s->pos[1] = pos[1];
