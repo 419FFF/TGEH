@@ -48,7 +48,7 @@ void airship_draw_shot_and_rings(void)
   int render_apply_material(...);
   int node_copy_front_matrix(...);
   int draw_arc_strip(...);
-  int func_000C32F0(...);
+  int airship_draw_rotating_rings(...);
   if (D_003159A4 != -1) {
     __declspec(align(16)) float m[16];
     int a[21];
@@ -76,7 +76,7 @@ void airship_draw_shot_and_rings(void)
     c1[2] = m[14] * (1.0f - t1) + D_00314F78 * t1;
     draw_arc_strip(c0, c1, 0x41200000, 0x42200000, 6, 0, 0x40c90fdb, b);
   }
-  func_000C32F0();
+  airship_draw_rotating_rings();
 }
 unsigned char func_000C7F20(unsigned char param_1)
 {

@@ -9,7 +9,7 @@ extern "C" void _ReadWriteBarrier(void);
 /* Draws the spinning ring effect: builds a circle of 24 points once, then each frame moves
    its rotation angles on and draws the top and bottom rings of a strip in two passes (the
    second with the x and z axes swapped), sent as one vertex batch. */
-void func_000C32F0(void) {
+void airship_draw_rotating_rings(void) {
     extern char D_00316178;
     extern float D_003160B0, D_003160AC, D_003160A8, D_00316118[], D_003160B8[];
     extern int D_0031609C;
