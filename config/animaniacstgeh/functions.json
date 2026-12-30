@@ -562608,6 +562608,7 @@
   "func_0013E4F0": "__chkstk",
   "func_0013E9DB": "str_to_int",
   "func_0013F294": "crt_strnicmp",
+  "func_00147B97": "xbox_file_time_to_system_time",
   "func_001480BA": "RtlUnwind",
   "func_00148220": "archive_open",
   "func_00148800": "stream_read",

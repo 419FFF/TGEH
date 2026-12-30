@@ -257,7 +257,7 @@ int __stdcall func_00147ADC(unsigned int cp, int flags, char *src, int len, unsi
   return 0;
 }
 #pragma optimize("", on)
-int __stdcall func_00147B97(int* a, unsigned short* b) { extern void (__stdcall *__imp__RtlTimeToTimeFields)(void*,void*); unsigned short tf[8]; int t[2]; t[0]=a[0]; t[1]=a[1]; __imp__RtlTimeToTimeFields(t,tf); b[0]=tf[0]; b[1]=tf[1]; b[3]=tf[2]; b[2]=tf[7]; b[4]=tf[3]; b[5]=tf[4]; b[6]=tf[5]; b[7]=tf[6]; return 1; }
+int __stdcall xbox_file_time_to_system_time(int* a, unsigned short* b) { extern void (__stdcall *__imp__RtlTimeToTimeFields)(void*,void*); unsigned short tf[8]; int t[2]; t[0]=a[0]; t[1]=a[1]; __imp__RtlTimeToTimeFields(t,tf); b[0]=tf[0]; b[1]=tf[1]; b[3]=tf[2]; b[2]=tf[7]; b[4]=tf[3]; b[5]=tf[4]; b[6]=tf[5]; b[7]=tf[6]; return 1; }
 
 void _func_00147C02(char *message)
 {
