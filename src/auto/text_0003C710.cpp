@@ -120,7 +120,7 @@ void func_0003CA30(int param_1, int *param_2)
 void func_0003CB30(int param_1, int *param_2)
 {
   extern int D_002EDDE8, D_00307DF8, D_002EB038;
-  extern float D_001D2808, D_002EE8C0, D_002EB03C, D_002EB040;
+  extern float float_3_0, D_002EE8C0, D_002EB03C, D_002EB040;
   extern char D_002EB06C, D_001D46D8, D_001D2B40, D_001D2B30;
   int func_0006D7A0(...), find_object_by_name(...), func_00012D60(...);
   float func_000A1EE0(...);
@@ -138,7 +138,7 @@ void func_0003CB30(int param_1, int *param_2)
   d[0x52] = (int)func_0002E300;
   d[4] = 0x41f00000;
   func_0006D7A0(param_1, param_2 + 4, d);
-  if (func_000A1EE0(param_2[0xab]) >= D_001D2808) {
+  if (func_000A1EE0(param_2[0xab]) >= float_3_0) {
     D_002EB06C = 1;
     tmp = find_object_by_name(&D_001D46D8);
     func_00012D60(tmp, 0x1d);

@@ -68,7 +68,7 @@ void func_0007AAA0(int *param_1, int param_2)
   int mesh_alloc(...);
   float func_00131760(void);
   extern float float_half;
-  extern float D_001D2808;
+  extern float float_3_0;
   extern float float_1_0;
   extern float float_10_0;
   extern float D_001D2B64;
@@ -88,9 +88,9 @@ void func_0007AAA0(int *param_1, int param_2)
   *(int *)(*(int *)(*param_1 + 4) + 4) = 0;
   *(int *)(*(int *)(*param_1 + 4) + 8) = 0;
   for (uVar4 = 0; uVar4 < 0x3c; uVar4 += 0xc) {
-    *(float *)(uVar4 + *(int *)(*param_1 + 0xc)) = (func_00131760() - float_half) * D_001D2808;
+    *(float *)(uVar4 + *(int *)(*param_1 + 0xc)) = (func_00131760() - float_half) * float_3_0;
     *(float *)(*(int *)(*param_1 + 0xc) + 4 + uVar4) = (func_00131760() + float_1_0) * 2.0f;
-    *(float *)(*(int *)(*param_1 + 0xc) + 8 + uVar4) = (func_00131760() - float_half) * D_001D2808;
+    *(float *)(*(int *)(*param_1 + 0xc) + 8 + uVar4) = (func_00131760() - float_half) * float_3_0;
   }
   **(int **)(*param_1 + 0x14) = 0x3f018182;
   *(int *)(*(int *)(*param_1 + 0x14) + 4) = 0x3e949495;

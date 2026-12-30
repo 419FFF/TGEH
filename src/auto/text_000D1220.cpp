@@ -72,7 +72,7 @@ void _func_000D13B0(void)
 {
   extern char D_0031A9B4, D_0031A954, D_0031A9F4, D_0031A9F5, D_0031AC49;
   extern char D_0031A9A4[];
-  extern float D_0031A9B0, frame_time, D_001D2808, D_001D99CC, D_001D28E4, D_0031A9FC, D_0031AA00;
+  extern float D_0031A9B0, frame_time, float_3_0, D_001D99CC, D_001D28E4, D_0031A9FC, D_0031AA00;
   extern float D_0031AC70, D_0031AC74, float_half, D_001D288C;
   extern float D_001E4AC0[], D_001E4ADC[];
   extern int D_0031A9B8, D_0031A9AC, D_0031A9F8, D_0031AA04;
@@ -127,7 +127,7 @@ void _func_000D13B0(void)
     for (i = 0; i < 7; i++) {
       if (func_000CAD00(i, 0, 1, 0, 1)) {
         m = D_0031AA80[i];
-        m.m[14] -= D_001D2808;
+        m.m[14] -= float_3_0;
         D_0031AA80[i] = m;
         func_000CAD00(i, 0, 1, 0, 0);
         D_0031A9AC = 1;
@@ -200,7 +200,7 @@ void _func_000D13B0(void)
       which = D_0031A9BC;
       if (which != -1 && func_000CAD00(which, 0, 1, 0, 1)) {
         m2 = D_0031AA80[which];
-        m2.m[14] -= D_001D2808;
+        m2.m[14] -= float_3_0;
         D_0031AA80[which] = m2;
         func_000CAD00(which, 0, 1, 0, 0);
         D_0031A9AC = 1;
@@ -213,8 +213,8 @@ void _func_000D13B0(void)
   for (i = 0; i < 7; i++) {
     matrix_multiply(&out, &D_0031AA80[i], &view);
     node_set_matrix(D_0031A96C[i], &out, 1);
-    if (D_001E4AC0[i] < D_001D99CC || D_001E4AC0[i] > D_001D2808 ||
-        D_001E4ADC[i] < D_001D99CC || D_001E4ADC[i] > D_001D2808)
+    if (D_001E4AC0[i] < D_001D99CC || D_001E4AC0[i] > float_3_0 ||
+        D_001E4ADC[i] < D_001D99CC || D_001E4ADC[i] > float_3_0)
       D_0031A9A4[i] = 0;
     else
       D_0031A9A4[i] = 1;

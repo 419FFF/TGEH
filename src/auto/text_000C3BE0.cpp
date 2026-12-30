@@ -389,15 +389,15 @@ void boss_spawn_radial_shots(void)
 void func_000C47A0(void)
 {
     extern unsigned char D_00315C90;
-    extern float D_00316020, D_00314FA8, D_00316024, D_00314FAC, frame_time, D_001D2808, float_1_0, D_001D2D4C;
+    extern float D_00316020, D_00314FA8, D_00316024, D_00314FAC, frame_time, float_3_0, float_1_0, D_001D2D4C;
     
     extern int D_00313B34, D_00313AD0;
     extern char* D_00307D08;
     if (D_00315C90) {
         D_00316020 = D_00314FA8;
         D_00316024 = D_00314FAC;
-        D_00314FA8 += D_001D2808 * *(float*)(*(char**)(D_00307D08 + 0x10) + D_00313B34 * 0x18) * frame_time;
-        D_00314FAC += D_001D2808 * *(float*)(*(char**)(D_00307D08 + 0x10) + D_00313AD0 * 0x18) * frame_time;
+        D_00314FA8 += float_3_0 * *(float*)(*(char**)(D_00307D08 + 0x10) + D_00313B34 * 0x18) * frame_time;
+        D_00314FAC += float_3_0 * *(float*)(*(char**)(D_00307D08 + 0x10) + D_00313AD0 * 0x18) * frame_time;
         D_00314FA8 *= 0.965f;
         D_00314FAC *= 0.965f;
         if (D_00314FA8 > float_1_0)

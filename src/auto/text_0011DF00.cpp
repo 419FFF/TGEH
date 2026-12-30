@@ -5,7 +5,7 @@
 
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 extern float D_001D2A2C;
-extern float D_001D2808;
+extern float float_3_0;
 struct FBox { float v; FBox(float x) : v(x) {} };
 static __forceinline void Hermite3(float *o, float a, float b, FBox cb)
 {
@@ -16,7 +16,7 @@ static __forceinline void Hermite3(float *o, float a, float b, FBox cb)
   long double t = lc * D_001D2A2C;
   long double s = lb + la;
   o[0] = (float)((s + s) - t);
-  o[1] = (float)(t - (la + lb * (long double)(float)D_001D2808));
+  o[1] = (float)(t - (la + lb * (long double)(float)float_3_0));
   o[2] = (float)lb;
 }
 static __forceinline void QuadraticCoefficients(float *out, float p0, float p1, float p2);

@@ -348,7 +348,7 @@ static void ladder_update_old(int a, char *p)
   void func_0002E000(char *, float *, float *, float, int);
   extern int D_00313B60, D_00313A68, D_00313AD0, D_00313AE4, D_00307D0C, D_003080F8;
   extern char *D_00307D08;
-  extern float D_001D2808, D_001D288C, frame_time, D_001D4594, D_001D4590, D_001D27F4;
+  extern float float_3_0, D_001D288C, frame_time, D_001D4594, D_001D4590, D_001D27F4;
   extern char D_001D45C8[], D_001D45B0[], D_001D3448[], D_001D31B8[], D_001D4598[], D_001D3F2C[], D_001D3F40[], D_001D3EE0[], D_001D2B50[], D_001D2C4C[];
   extern char D_002EDDE8[];
 
@@ -388,7 +388,7 @@ static void ladder_update_old(int a, char *p)
       node_set_matrix(*(int *)(a + 0x2c), p + 0x10, 1);
       node_commit_matrix(*(int *)(a + 0x2c));
       anim = object_get_property(a, D_001D45C8, 0);
-      anim_play(obj, 1, *(unsigned int *)&anim[0], *(unsigned int *)&anim[1], anim[2] * D_001D2808, 0);
+      anim_play(obj, 1, *(unsigned int *)&anim[0], *(unsigned int *)&anim[1], anim[2] * float_3_0, 0);
       *(int *)(p + 0x310) = 4;
       func_0003AC60(a);
       return;

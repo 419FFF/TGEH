@@ -324,7 +324,7 @@ undefined1 func_00062AB0(undefined4 param_1, undefined4 param_2, undefined4 para
    player's state. */
 void camera_aim_update()
 {
-    extern float g_game_time, D_002EF4C4, D_001D2A14, D_001D2808;
+    extern float g_game_time, D_002EF4C4, D_001D2A14, float_3_0;
     extern float D_002EF4D0, D_002EF4D4, D_001D2800, D_001D27D0;
     extern float D_002EF4BC, D_002EF474, D_001D2BF4, D_001D4270;
     extern float D_001D5494, D_001D5490, D_001D2BE8, D_001D35FC, D_001D548C, D_001D5488;

@@ -260,7 +260,7 @@ void func_000B7C50(int arg)
 }
 
 extern int g_totemState,D_003142E0,D_0031405C;
-extern float D_001D29F4,g_totemFrameCounter,float_1_0,D_001D2808;
+extern float D_001D29F4,g_totemFrameCounter,float_1_0,float_3_0;
 extern int D_00314170;
 extern int find_object_by_name(...);
 extern void func_0011F8D0(...);
@@ -327,7 +327,7 @@ void func_000B8120(int a)
         ((int (*)[3][5])(base + 0x1560))[r][2][1] = 2;
         func_000400C0(1);
         g_totemFrameCounter += 1.0f;
-        if (g_totemFrameCounter < D_001D2808)
+        if (g_totemFrameCounter < float_3_0)
         {
           D_00314170 = 0x3f800000;
         }

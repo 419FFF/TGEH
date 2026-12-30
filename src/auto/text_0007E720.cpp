@@ -28,7 +28,7 @@ void func_0007E720(void)
   extern int D_002FB308;
   extern unsigned int D_002FB30C;
   extern int D_002FAE58[];
-  extern float D_001D333C, D_001D2B60, D_001D2BF4, D_001D2808, float_1_0, float_half;
+  extern float D_001D333C, D_001D2B60, D_001D2BF4, float_3_0, float_1_0, float_half;
   extern int D_00313B1C;
   extern char D_0032F720, D_0032F728, D_0032F730;
   extern int D_0032F724, D_0032F72C, D_0032F710, D_0032F718, D_0032F71C, D_0032F714;

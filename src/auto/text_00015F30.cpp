@@ -329,7 +329,7 @@ void _func_000169D0(int obj)
   extern char D_001D2B50, D_001D2B40, D_001D2B30, D_001D2B28;
   extern int D_002EB030, D_002EB038, D_002EB03C, D_002EB040, D_002EB068, g_scene, D_00307DF8;
   extern char D_002EB054, D_002EB06C, D_002EB06D;
-  extern float D_002EB034, g_game_time, D_001D2808;
+  extern float D_002EB034, g_game_time, float_3_0;
   int _func_0006B5A0(int, char *);
   int node_unlink(int, int);
   int node_link(int, int, int);

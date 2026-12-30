@@ -262,7 +262,7 @@ extern float D_0031B7E8;
 extern float D_0031B830;
 extern float D_001D37D0;
 extern float D_0031B834;
-extern float D_001D2808;
+extern float float_3_0;
 extern float D_0031B838;
 // Structs
 struct S_D_000D35B0_arg0 { float f32; };

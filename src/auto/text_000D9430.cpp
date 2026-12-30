@@ -165,7 +165,7 @@ void func_000D9430(void)
 
 void __cdecl _func_000D9B60(void) {
   extern int _D_0031E508;
-  extern float g_game_time, _D_001D2808;
+  extern float g_game_time, float_3_0;
   extern void __cdecl _func_000D8EC0(void);
   extern void __cdecl _func_000D8C60(void);
   extern void __cdecl _func_000D92E0(void);
@@ -179,7 +179,7 @@ void __cdecl _func_000D9B60(void) {
   _func_000D8C60();
   _func_000D92E0();
   _func_000D76B0();
-  if (!p[0xda98] && g_game_time - *(float *)(p + 0xda9c) > _D_001D2808) {
+  if (!p[0xda98] && g_game_time - *(float *)(p + 0xda9c) > float_3_0) {
     --*(int *)(p + 0xdaa0);
     _func_000D9230();
   }
@@ -256,7 +256,7 @@ void _func_000D9FB0(void)
 {
   extern D9FB0_Obj *D_0031E514;
   extern D9FB0_Ent D_0031E570[10];
-  extern float frame_time, D_001D3AE4, D_001D2808;
+  extern float frame_time, D_001D3AE4, float_3_0;
   extern void func_0012F120(D9FB0_Mat *);
   extern void func_0012FE20(D9FB0_Mat *, int, int, int);
   extern void MatrixMultiplyInPlace(D9FB0_Mat *, D9FB0_Obj *);
@@ -276,7 +276,7 @@ void _func_000D9FB0(void)
     *(D9FB0_Mat *)e->obj = m;
     part_update_transform(e->obj, e->d);
   }
-  if (g->f4 > D_001D2808) g->flag = 1;
+  if (g->f4 > float_3_0) g->flag = 1;
 }
 
 void __cdecl _func_000DA0A0(void) { extern int _D_0031E514; extern char _D_001DB34C; extern float _D_001DB348; extern int __cdecl sound_find(int,void*); extern void __cdecl sound_play(int,int); extern void __cdecl _func_000D9C50(void); int p=_D_0031E514; sound_play(sound_find(*(int *)(p+0x10),&_D_001DB34C),0); float *t=(float *)(p+0xc08); *t-=_D_001DB348; if(*t<0.0f){ *t=0.0f; _func_000D9C50(); } }

@@ -8,8 +8,8 @@ struct __declspec(align(16)) CameraMatrix { float m[16]; };
 void func_000B7160(void)
 {
     extern float g_totemFrameCounter, D_00314170;
-    extern float float_1_0, D_001D2808;
-    if ((g_totemFrameCounter = 1.0f + g_totemFrameCounter) < D_001D2808)
+    extern float float_1_0, float_3_0;
+    if ((g_totemFrameCounter = 1.0f + g_totemFrameCounter) < float_3_0)
         D_00314170 = 1.0f;
 }
 

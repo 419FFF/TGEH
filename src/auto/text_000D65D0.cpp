@@ -250,7 +250,7 @@ void func_000D6C00(void)
   extern undefined4 D_0031B8A8;
   float func_0012E780(...);
   extern undefined4 D_0031B8F4;
-  extern float D_001D2808;
+  extern float float_3_0;
   extern undefined4 D_0031B900;
   int func_000D50D0(...);
   extern undefined4 D_0031B860;
@@ -286,7 +286,7 @@ void func_000D6C00(void)
   pos[1] = D_0031B8A4;
   pos[2] = D_0031B8A8;
   distance = func_0012E780(&pos[0], ((undefined *)&D_0031B8F4));
-  if (distance < D_001D2808) {
+  if (distance < float_3_0) {
     distance = 0.0;
   }
   switch (D_0031B900) {

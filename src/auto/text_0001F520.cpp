@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 extern void (*g_objectEventCallback)(void*);
 extern int _D_00313B54;
-extern float _D_001D2808,_D_001D322C,frame_time;
+extern float float_3_0,_D_001D322C,frame_time;
 extern char _D_00307CF8,str_seen_heard_attack;
 char _func_0007D5B0(...),_func_000471B0(...),_func_0004F7D0(...);
 unsigned int _func_00131310(...);
@@ -504,7 +504,7 @@ void enemy_brain_update(int self)
         brain->state = 1;
     case 1: {
         if (*(int *)((char *)brain + 0x270) != (int)0xbf800000) {
-            if ((*(float *)((char *)brain + 0x270) = frame_time + *(float *)((char *)brain + 0x270)) > _D_001D2808) {
+            if ((*(float *)((char *)brain + 0x270) = frame_time + *(float *)((char *)brain + 0x270)) > float_3_0) {
                 *(int *)((char *)brain + 0x270) = 0xbf800000;
                 *(int *)((char *)brain + 0x260) = 0x3f800000;
                 if (_D_00313B54 != 8) {

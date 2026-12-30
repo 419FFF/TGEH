@@ -245,7 +245,7 @@ void _func_000814E0(Emitter **out, int effect)
     int func_0011CE50(...);
     int func_0011CF30(...);
     int func_0011CFC0(...);
-    extern float float_half, D_001D2B64, D_001D3330, D_001D67AC, D_001D3E00, D_001D2808;
+    extern float float_half, D_001D2B64, D_001D3330, D_001D67AC, D_001D3E00, float_3_0;
     unsigned int off;
     float r;
 
@@ -274,10 +274,10 @@ void _func_000814E0(Emitter **out, int effect)
     off = 0;
     do {
         r = func_00131760();
-        *(float *)(off + (int)(*out)->size) = r + r + D_001D2808;
+        *(float *)(off + (int)(*out)->size) = r + r + float_3_0;
         r = func_00131760();
         off += 8;
-        *(float *)((int)(*out)->size + off - 4) = r + r + D_001D2808;
+        *(float *)((int)(*out)->size + off - 4) = r + r + float_3_0;
     } while (off < 0x20);
     *(int *)((*out)->tex) = 0;
     *(int *)((*out)->tex + 1) = 0;

@@ -284,7 +284,7 @@ void _func_0003D4F0(char *owner, char *state)
   int object_get_property(...); void anim_play(...);
   float func_0012E910(...); void func_0012EC80(int*, float);
   extern char D_001D3FF0, D_001D47F0, D_001D47D8, D_001D47C0, D_001D47A8;
-  extern float float_1_0, g_game_time, D_001D2808;
+  extern float float_1_0, g_game_time, float_3_0;
   extern int D_002EE848, D_002EE84C, D_002EE850;
   int sound_find(...), sound_find_by_path(...);
   void func_00103160(...), func_001031A0(...), sound_play(...);
