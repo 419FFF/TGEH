@@ -45,31 +45,35 @@ void func_000A81E0(void)
   add_manual_area_link(find_area_by_name(((undefined *)&D_001D7A34)), find_area_by_name(((undefined *)&g_areaNameCtoWestB)));
 }
 
+// Remove two links from the mine approach and connect it and both MineOff areas to the central hub.
 void hub_update_mine_links(void)
 {
   int remove_area_link_by_name(...), find_area_by_name(...), add_manual_area_link(...);
-  extern undefined g_areaNameCtoMineA;
-  extern undefined g_areaNameCSplitToOnce;
-  extern undefined g_areaNameMine;
-  extern undefined g_areaNameCenter;
-  extern undefined g_areaNameCtoWestA;
-  extern undefined g_areaNameCtoWestB;
-  extern undefined g_areaNameMineOff01;
-  extern undefined g_areaNameCSplitA;
-  extern undefined g_areaNameMineOff02;
-  remove_area_link_by_name(&g_areaNameCtoMineA,&g_areaNameCSplitToOnce);
-  remove_area_link_by_name(&g_areaNameCtoMineA,&g_areaNameMine);
-  add_manual_area_link(find_area_by_name(&g_areaNameCtoMineA),find_area_by_name(&g_areaNameCenter));
-  add_manual_area_link(find_area_by_name(&g_areaNameCtoMineA),find_area_by_name(&g_areaNameCtoWestA));
-  add_manual_area_link(find_area_by_name(&g_areaNameCtoMineA),find_area_by_name(&g_areaNameCtoWestB));
-  add_manual_area_link(find_area_by_name(&g_areaNameMineOff01),find_area_by_name(&g_areaNameCenter));
-  add_manual_area_link(find_area_by_name(&g_areaNameMineOff01),find_area_by_name(&g_areaNameCtoWestA));
-  add_manual_area_link(find_area_by_name(&g_areaNameMineOff01),find_area_by_name(&g_areaNameCtoWestB));
-  add_manual_area_link(find_area_by_name(&g_areaNameMineOff01),find_area_by_name(&g_areaNameCSplitA));
-  add_manual_area_link(find_area_by_name(&g_areaNameMineOff02),find_area_by_name(&g_areaNameCenter));
-  add_manual_area_link(find_area_by_name(&g_areaNameMineOff02),find_area_by_name(&g_areaNameCtoWestA));
-  add_manual_area_link(find_area_by_name(&g_areaNameMineOff02),find_area_by_name(&g_areaNameCtoWestB));
-  add_manual_area_link(find_area_by_name(&g_areaNameMineOff02),find_area_by_name(&g_areaNameCSplitA));
+  extern char g_areaNameCtoMineA[];
+  extern char g_areaNameCSplitToOnce[];
+  extern char g_areaNameMine[];
+  extern char g_areaNameCenter[];
+  extern char g_areaNameCtoWestA[];
+  extern char g_areaNameCtoWestB[];
+  extern char g_areaNameMineOff01[];
+  extern char g_areaNameCSplitA[];
+  extern char g_areaNameMineOff02[];
+  remove_area_link_by_name(g_areaNameCtoMineA, g_areaNameCSplitToOnce);
+  remove_area_link_by_name(g_areaNameCtoMineA, g_areaNameMine);
+
+  add_manual_area_link(find_area_by_name(g_areaNameCtoMineA), find_area_by_name(g_areaNameCenter));
+  add_manual_area_link(find_area_by_name(g_areaNameCtoMineA), find_area_by_name(g_areaNameCtoWestA));
+  add_manual_area_link(find_area_by_name(g_areaNameCtoMineA), find_area_by_name(g_areaNameCtoWestB));
+
+  add_manual_area_link(find_area_by_name(g_areaNameMineOff01), find_area_by_name(g_areaNameCenter));
+  add_manual_area_link(find_area_by_name(g_areaNameMineOff01), find_area_by_name(g_areaNameCtoWestA));
+  add_manual_area_link(find_area_by_name(g_areaNameMineOff01), find_area_by_name(g_areaNameCtoWestB));
+  add_manual_area_link(find_area_by_name(g_areaNameMineOff01), find_area_by_name(g_areaNameCSplitA));
+
+  add_manual_area_link(find_area_by_name(g_areaNameMineOff02), find_area_by_name(g_areaNameCenter));
+  add_manual_area_link(find_area_by_name(g_areaNameMineOff02), find_area_by_name(g_areaNameCtoWestA));
+  add_manual_area_link(find_area_by_name(g_areaNameMineOff02), find_area_by_name(g_areaNameCtoWestB));
+  add_manual_area_link(find_area_by_name(g_areaNameMineOff02), find_area_by_name(g_areaNameCSplitA));
 }
 
 // Links the hierarchy of this model's parts: each link pairs two part slots with add_manual_area_link
