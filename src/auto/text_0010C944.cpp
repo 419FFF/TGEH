@@ -1,5 +1,6 @@
 /* 8 functions from 0x0010C944 to 0x0010D67B, found by Ghidra. */
 #include "common.h"
+#include "xbox_heap_free_list.h"
 
 struct HeapList { HeapList *Flink; HeapList *Blink; };
 struct HeapFreeEntry {
@@ -750,61 +751,70 @@ unsigned char __stdcall xbox_heap_initialize_segment(Heap *heap, char *segment, 
 
 #pragma optimize("y", off)
 #pragma optimize("s", on)
+// Commit space in an existing segment or reserve a new one for a growable heap.
 void * __stdcall xbox_heap_extend(Heap *heap, unsigned long size)
 {
-    unsigned long pages = (size + 0xfff) >> 12;
-    unsigned long bytes = pages << 12;
-    unsigned long found;
-    unsigned char i;
-    char *seg;
-    unsigned long req;
-    unsigned long commit;
+    unsigned long pageCount = (size + (XBOX_PAGE_SIZE - 1)) >> XBOX_PAGE_SHIFT;
+    unsigned long blockSize = pageCount << XBOX_PAGE_SHIFT;
+    unsigned long freeSlot;
+    unsigned char slot;
+    char *segment;
+    unsigned long reserveSize;
+    unsigned long commitSize;
     long status;
-    *(unsigned char *)&found = 0x40;
-    i = 0;
+    HeapGrowthHeader *growth = (HeapGrowthHeader *)heap;
+
+    *(unsigned char *)&freeSlot = HEAP_MAX_SEGMENTS;
+    slot = 0;
     do {
-        seg = (char *)heap->Segments[i];
-        if (seg != 0) {
-            if (pages <= *(unsigned long *)(seg + 0x30) && bytes <= *(unsigned long *)(seg + 0x1c)) {
-                void *blk = xbox_heap_commit_pages(heap, (HeapSegment *)seg, &bytes, 0);
-                if (blk) {
-                    void *r;
-                    bytes >>= 4;
-                    r = xbox_heap_coalesce_free_block(heap, blk, &bytes, 0);
-                    xbox_heap_insert_free_block(heap, (HeapFreeEntry *)r, bytes);
-                    return r;
+        segment = (char *)heap->Segments[slot];
+        if (segment != 0) {
+            if (pageCount <= ((HeapSegment *)segment)->UnCommittedPages &&
+                blockSize <= ((HeapSegmentHeader *)segment)->LargestUnCommittedRange) {
+                void *block = xbox_heap_commit_pages(heap, (HeapSegment *)segment, &blockSize, 0);
+                if (block) {
+                    void *mergedBlock;
+                    blockSize >>= HEAP_ENTRY_SHIFT;
+                    mergedBlock = xbox_heap_coalesce_free_block(heap, block, &blockSize, 0);
+                    xbox_heap_insert_free_block(heap, (HeapFreeEntry *)mergedBlock, blockSize);
+                    return mergedBlock;
                 }
             }
         } else {
-            if (*(unsigned char *)&found == 0x40)
-                *(unsigned char *)&found = i;
+            if (*(unsigned char *)&freeSlot == HEAP_MAX_SEGMENTS)
+                *(unsigned char *)&freeSlot = slot;
         }
-        i++;
-    } while (i < 0x40);
-    if (*(unsigned char *)&found != 0x40 && (*(unsigned char *)((char *)heap + 0x14) & 2)) {
-        seg = 0;
-        req = size + 0x1000 > *(unsigned long *)((char *)heap + 0x20) ? size + 0x1000 : *(unsigned long *)((char *)heap + 0x20);
-        size += 0x1000;
-        status = NtAllocateVirtualMemory(&seg, 0, &req, 0x2000, 4);
+        slot++;
+    } while (slot < HEAP_MAX_SEGMENTS);
+
+    if (*(unsigned char *)&freeSlot != HEAP_MAX_SEGMENTS && ((unsigned char)growth->Flags & HEAP_GROWABLE)) {
+        segment = 0;
+        reserveSize = size + XBOX_PAGE_SIZE > growth->SegmentReserve
+            ? size + XBOX_PAGE_SIZE : growth->SegmentReserve;
+        size += XBOX_PAGE_SIZE;
+        status = NtAllocateVirtualMemory(&segment, 0, &reserveSize, XBOX_MEM_RESERVE, XBOX_PAGE_READWRITE);
         while (status < 0) {
-            if (req == size) break;
-            req >>= 1;
-            if (req < size) req = size;
-            status = NtAllocateVirtualMemory(&seg, 0, &req, 0x2000, 4);
+            if (reserveSize == size)
+                break;
+            reserveSize >>= 1;
+            if (reserveSize < size)
+                reserveSize = size;
+            status = NtAllocateVirtualMemory(&segment, 0, &reserveSize, XBOX_MEM_RESERVE, XBOX_PAGE_READWRITE);
         }
-        if (status < 0) return 0;
-        *(unsigned long *)((char *)heap + 0x20) += req;
-        commit = size;
-        if (size <= *(unsigned long *)((char *)heap + 0x24))
-            commit = *(unsigned long *)((char *)heap + 0x24);
-        status = NtAllocateVirtualMemory(&seg, 0, &commit, 0x1000, 4);
+        if (status < 0)
+            return 0;
+        growth->SegmentReserve += reserveSize;
+        commitSize = size;
+        if (size <= growth->SegmentCommit)
+            commitSize = growth->SegmentCommit;
+        status = NtAllocateVirtualMemory(&segment, 0, &commitSize, XBOX_MEM_COMMIT, XBOX_PAGE_READWRITE);
         if (status >= 0) {
-            if (!xbox_heap_initialize_segment(heap, seg, *(unsigned char *)&found, 0, seg, seg + commit, seg + req))
-                status = 0xc0000017;
+            if (!xbox_heap_initialize_segment(heap, segment, *(unsigned char *)&freeSlot, 0, segment, segment + commitSize, segment + reserveSize))
+                status = XBOX_STATUS_NO_MEMORY;
             if (status >= 0)
-                return *(void **)(seg + 0x28);
+                return ((HeapSegmentHeader *)segment)->FirstEntry;
         }
-        NtFreeVirtualMemory(&seg, &req, 0x8000);
+        NtFreeVirtualMemory(&segment, &reserveSize, XBOX_MEM_RELEASE);
     }
     return 0;
 }
