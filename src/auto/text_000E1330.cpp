@@ -36,7 +36,7 @@ void stargate_update(void)
   int func_000B6600(int);
   extern int D_00308158, D_00307DF8;
   extern char D_001DBBE0[], D_001DBBD0[], D_001DBBC0[], D_001DBBB0[], D_001DBB94[], D_001DBB7C[];
-  extern float float_0_0, frame_time, D_001D35F8, D_001D28E4, D_001D2A2C, float_1_0, D_001D342C, float_half, D_001DBB78;
+  extern float float_0_0, frame_time, D_001D35F8, D_001D28E4, float_4_0, float_1_0, D_001D342C, float_half, D_001DBB78;
   extern float D_0031FEBC, D_0031FE90;
   extern int D_0031FE8C, D_0031FEC8, D_0031FECC, D_0031FEAC, D_0031FEC4, D_0031FEE0, D_0031FEEC, D_0031FE84, D_0031FE88;
   extern int D_0031FEE4, D_0031FEDC, D_0031FEE8, D_0032520C;
@@ -104,7 +104,7 @@ void stargate_update(void)
     }
   case 5:
     if (D_0031FEC8 == 3) {
-      idx = (int)(D_001D2A2C - (D_0031FEBC + D_0031FEBC));
+      idx = (int)(float_4_0 - (D_0031FEBC + D_0031FEBC));
       if (idx >= 0 && idx <= 3)
         node_set_enabled(D_0031FE94[idx], 1);
     }

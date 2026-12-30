@@ -116,7 +116,7 @@ void func_000C2F80(float *inner_ring, float *outer_ring)
   extern char D_00315715, D_00315995;
   void node_build_render_matrix(int, float (*)[4]);
   void func_00137A90(float, float);
-  extern float D_001D2F24, D_001D2A2C;
+  extern float D_001D2F24, float_4_0;
   __declspec(align(16)) float transform[4][4];
   C2FVec corners[2];
   char *slot = &D_00315715;
@@ -138,7 +138,7 @@ void func_000C2F80(float *inner_ring, float *outer_ring)
         float u;
         const C2FVec *inner = (C2FVec *)inner_ring + (i + 1);
         Draw::xyz(transform[3][0] + inner->x, transform[3][1] + inner->y, transform[3][2] + inner->z);
-        u = (float)i * D_001D2A2C * D_001D2F24;
+        u = (float)i * float_4_0 * D_001D2F24;
         func_00137A90(u, 0.0f);
         const C2FVec *outer = (C2FVec *)outer_ring + (i + 1);
         Draw::xyz(transform[3][0] + outer->x, transform[3][1] + outer->y, transform[3][2] + outer->z);

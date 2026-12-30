@@ -35,7 +35,7 @@ void func_000CBAB0(void)
   extern unsigned char D_0031AC50, D_0031AC51, D_0031AC48;
   extern int D_00318D14;
   extern char D_001DAA3C;
-  extern float frame_time, D_0031AC4C, float_half, D_001D6E94, float_1_0, D_001D2A2C, float_0_0, D_001D286C, D_0031AC54;
+  extern float frame_time, D_0031AC4C, float_half, D_001D6E94, float_1_0, float_4_0, float_0_0, D_001D286C, D_0031AC54;
   int sound_find(int, char *);
   void sound_play(int, int);
   unsigned *p;
@@ -50,7 +50,7 @@ void func_000CBAB0(void)
     f = D_0031AC4C + D_0031AC4C;
   else if (D_0031AC4C < D_001D6E94)
     f = float_1_0;
-  else if (D_0031AC4C < D_001D2A2C) {
+  else if (D_0031AC4C < float_4_0) {
     if (!D_0031AC51) {
       sound_play(sound_find(D_00318D14, &D_001DAA3C), 0);
       D_0031AC51 = 1;

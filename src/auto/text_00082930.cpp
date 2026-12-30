@@ -18,7 +18,7 @@ struct Emitter823A0 { char pad[0x14c]; int frames; };
 // by one step per point and wraps every 10 points.
 void func_00082930(int *emitter, int *reset)
 {
-  extern float float_0_1, D_001D27AC, D_001D29D8, D_001D2C00, D_001D2A2C;
+  extern float float_0_1, D_001D27AC, D_001D29D8, D_001D2C00, float_4_0;
   extern float float_1_0, D_001D2A14, float_10_0, D_001D3F88;
   float func_00131760(...);
   float Sin(float);
@@ -60,7 +60,7 @@ void func_00082930(int *emitter, int *reset)
   Point *&points = particles->points;
   for (i = 0; i < 20; i++) {
     angle = (float)ring_step * D_001D27AC * float_0_1;
-    speed = (func_00131760() * D_001D29D8 + D_001D2C00) * D_001D2A2C;
+    speed = (func_00131760() * D_001D29D8 + D_001D2C00) * float_4_0;
     points[i].x = Sin(angle) * speed;
     points[i].y = func_00131760() + float_1_0;
     points[i].z = Cos(angle) * speed;
@@ -69,7 +69,7 @@ void func_00082930(int *emitter, int *reset)
       ring_step = 0;
   }
   for (i = 0; i < 10; i++) {
-    particles->sizes[i].height = func_00131760() * D_001D2A14 + D_001D2A2C;
+    particles->sizes[i].height = func_00131760() * D_001D2A14 + float_4_0;
     particles->sizes[i].width = particles->sizes[i].height;
   }
   func_0011CF30((char *)emitter + 0x54, 0x42200000, 0x42200000);

@@ -21,7 +21,7 @@ void func_000266A0(int obj)
   int func_000A1D10(...);
   extern undefined D_0000FFFF;
   extern float frame_time;
-  extern float D_001D2A2C;
+  extern float float_4_0;
   int particle_system_stop(...);
   int anim_play(...);
   char func_00011D20(...);
@@ -68,7 +68,7 @@ void func_000266A0(int obj)
   }
   if (*(char *)(latch + 6)) {
     *(float *)&latch[4] = frame_time + *(float *)&latch[4];
-    if (*(float *)&latch[4] > D_001D2A2C) {
+    if (*(float *)&latch[4] > float_4_0) {
       particle_system_stop(latch[1]);
       *(char *)(latch + 6) = 0;
       prop = (int *)latch[2];

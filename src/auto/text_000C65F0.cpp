@@ -37,7 +37,7 @@ void particle_spawn(void)
   extern volatile int D_00314F80, D_00314F84;
   extern volatile float D_00314F88;
   extern int D_00315710, D_00315734, D_00315738, D_00315740, D_00315744, D_00315CD0;
-  extern float D_00315728, D_001D2A2C, D_001D341C;
+  extern float D_00315728, float_4_0, D_001D341C;
   extern float D_00315724, float_1_0, D_001D28E0;
   extern const float float_half;
   double func_00131760(void);
@@ -71,7 +71,7 @@ found:
   *(volatile int *)((char *)&D_00315718 + slot_index) = D_00314F80;
   *(volatile int *)((char *)&D_0031571C + slot_index) = D_00314F84;
   *(float *)((char *)&D_00315720 + slot_index) = D_00314F88 + D_001D341C;
-  *(float *)((char *)&D_00315728 + slot_index) = func_00131760() * D_001D2A2C;
+  *(float *)((char *)&D_00315728 + slot_index) = func_00131760() * float_4_0;
   *(float *)((char *)&D_00315724 + slot_index) = (func_00131760() + float_1_0) * D_001D28E0;
   if ((float)func_00131760() > float_half) {
     *(float *)((char *)&D_00315724 + slot_index) *= -1.0f;

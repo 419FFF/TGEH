@@ -259,7 +259,7 @@ void func_00093E00(int param_1)
   float Sin(float);
   extern float D_001D2BF4;
   float Cos(float);
-  extern float D_001D2A2C;
+  extern float float_4_0;
   int func_001313C0(float);
   int flush_vertex(...);
   extern S_00306E68_row g_vertex_x;
@@ -305,8 +305,8 @@ void func_00093E00(int param_1)
       if(y>255.0f) y-=255.0f;
       x=Sin(x*0.0245436728f)*D_001D2BF4;
       y=Cos(y*0.0245436728f)*D_001D2BF4;
-      float ua=(x+uv[a*2])*D_001D2A2C;
-      float va=(y+uv[a*2+1])*D_001D2A2C;
+      float ua=(x+uv[a*2])*float_4_0;
+      float va=(y+uv[a*2+1])*float_4_0;
       float originU=(float)func_001313C0(ua), originV=(float)func_001313C0(va);
       x=xs[b]+phase;
       if(x>255.0f) x-=255.0f;
@@ -314,8 +314,8 @@ void func_00093E00(int param_1)
       if(y>255.0f) y-=255.0f;
       x=Sin(x*0.0245436728f)*D_001D2BF4;
       y=Cos(y*0.0245436728f)*D_001D2BF4;
-      float ub=(x+uv[b*2])*D_001D2A2C;
-      float vb=(y+uv[b*2+1])*D_001D2A2C;
+      float ub=(x+uv[b*2])*float_4_0;
+      float vb=(y+uv[b*2+1])*float_4_0;
 
       x=xs[c]+phase;
       if(x>255.0f) x-=255.0f;
@@ -323,8 +323,8 @@ void func_00093E00(int param_1)
       if(y>255.0f) y-=255.0f;
       x=Sin(x*0.0245436728f)*D_001D2BF4;
       y=Cos(y*0.0245436728f)*D_001D2BF4;
-      float uc=(x+uv[c*2])*D_001D2A2C;
-      float vc=(y+uv[c*2+1])*D_001D2A2C;
+      float uc=(x+uv[c*2])*float_4_0;
+      float vc=(y+uv[c*2+1])*float_4_0;
 
       uc-=originU; vc-=originV;
       {

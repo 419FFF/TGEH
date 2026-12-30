@@ -132,7 +132,7 @@ void func_00090A90(int param_1,int param_2) { extern int D_0030414C,D_00304150,D
 void _func_00090B30(int *out_effect, int object)
 {
  int mesh_alloc(...); float func_00131760(void);
- extern float float_half,float_3_0,float_1_0,float_6_0,D_001D2A2C;
+ extern float float_half,float_3_0,float_1_0,float_6_0,float_4_0;
  extern int D_003041BC,D_003041C0,D_003041C4,D_003041C8,D_003041CC,D_003041D0,D_003041D4,D_003041D8;
  int particle_clear_channels(...);int func_0011CE20(...);int func_0011CE10(...);int func_0011CE30(...);int func_0011CE50(...);int func_0011CF30(...);int func_0011CFC0(...);
  int mesh=mesh_alloc(1,15,1,5,1);
@@ -151,7 +151,7 @@ void _func_00090B30(int *out_effect, int object)
  *(int*)(*(int*)(*out_effect+20)+8)=0x3f800000;
  *(int*)(*(int*)(*out_effect+20)+12)=0x3f800000;
  offset=0;do{
- *(float*)(*(int*)(*out_effect+28)+offset+4)=func_00131760()*float_6_0+D_001D2A2C;
+ *(float*)(*(int*)(*out_effect+28)+offset+4)=func_00131760()*float_6_0+float_4_0;
  *(int*)(*(int*)(*out_effect+28)+offset)=*(int*)(*(int*)(*out_effect+28)+offset+4);
  offset+=8;
  }while(offset<40);

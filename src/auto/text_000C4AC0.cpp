@@ -9,7 +9,7 @@ void boss_spawn_radial_shots(void);
 #pragma optimize("gy", off)
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
-extern float D_00314FB4, D_00314FC0, D_00314F04, D_001D2A2C, D_00314FEC, float_6_0, D_00314FF0, D_00314F98, D_00314FA0, D_00314F94, D_00314F9C;
+extern float D_00314FB4, D_00314FC0, D_00314F04, float_4_0, D_00314FEC, float_6_0, D_00314FF0, D_00314F98, D_00314FA0, D_00314F94, D_00314F9C;
 extern float D_00314FA8, D_00314FAC, D_00314FB8, D_001D55B8, D_001D9CBC, D_001D9CC0, D_001D28C0, D_001D9CE8, D_00314FA4, D_001D5420, D_001D2BB4, D_001D2868;
 extern float D_001D31D0, D_001D54DC, D_001D9CEC, D_00314FC4, D_00314FC8, float_0_1, D_00315FA4, D_001D9CE4, D_001D9CE0, D_001D9CDC, D_00315C94, D_001D515C;
 extern unsigned char D_0031151C, D_00315C90;
@@ -43,7 +43,7 @@ void stargate_animate(void)
 
   *(int *)&D_00314FC0 = *(int *)&D_00314FB4;
   if (D_0031151C == 0) {
-    D_00314FEC = ((long double)Cos(D_001D2A2C * (long double)D_00314F04) + float_1_0) * float_half;
+    D_00314FEC = ((long double)Cos(float_4_0 * (long double)D_00314F04) + float_1_0) * float_half;
     D_00314FF0 = ((long double)Cos(D_00314F04 * 6.0f) + float_1_0) * float_half;
     goto draw;
   }

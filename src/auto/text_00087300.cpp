@@ -255,7 +255,7 @@ void func_00087AF0(int *mesh_out, undefined4 ctx)
   int func_0011CE30(...);
   int func_0011CE50(...);
   int func_0011CF30(...);
-  extern float float_1_0, D_001D2B64, D_001D2A2C, D_001D29F4;
+  extern float float_1_0, D_001D2B64, float_4_0, D_001D29F4;
   unsigned int i;
 
   *mesh_out = mesh_alloc(10, 0x10, 1, 1, 1);
@@ -269,9 +269,9 @@ void func_00087AF0(int *mesh_out, undefined4 ctx)
   }
   i = 0;
   do {
-    *(float *)(*(int *)(*mesh_out + 12) + i) = func_00131760() * D_001D2A2C - D_001D29F4;
-    *(float *)(*(int *)(*mesh_out + 12) + i + 4) = func_00131760() * D_001D2A2C - D_001D29F4;
-    float f = func_00131760() * D_001D2A2C - D_001D29F4;
+    *(float *)(*(int *)(*mesh_out + 12) + i) = func_00131760() * float_4_0 - D_001D29F4;
+    *(float *)(*(int *)(*mesh_out + 12) + i + 4) = func_00131760() * float_4_0 - D_001D29F4;
+    float f = func_00131760() * float_4_0 - D_001D29F4;
     i += 12;
     *(float *)(*(int *)(*mesh_out + 12) + i - 4) = f;
   } while (i < 192);

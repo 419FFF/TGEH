@@ -225,7 +225,7 @@ static __declspec(noinline) void ginger_handle_hit(int object, int *state)
 
 extern float float_6_0;
 extern float D_001D31D0;
-extern float D_001D2A2C;
+extern float float_4_0;
 extern float D_001D31CC;
 extern float float_10_0;
 extern float D_001D31C4;

@@ -349,7 +349,7 @@ char _func_00110CD0(int param_1, int param_2, int param_3, float param_4, int pa
   int func_0012E6D0(...);
   int func_0012ED20(int, float *, float);
   int func_0012E590(...);
-  extern float D_001D2A2C;
+  extern float float_4_0;
   extern float float_0_0;
   extern float D_001D2D4C;
   extern float float_1_0;
