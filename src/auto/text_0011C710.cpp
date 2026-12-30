@@ -93,7 +93,7 @@ unsigned int func_0011C8A0(int camera, MeshSrc *mesh, unsigned int planeCount,
     extern float D_003280D0[];
     extern float D_00329320[4], g_cameraWorldMatrix[4];
     extern unsigned int D_003280B8;
-    void func_0011FED0(int, void *), func_0012F5B0(float *, const void *, const void *);
+    void node_build_render_matrix(int, void *), func_0012F5B0(float *, const void *, const void *);
     void vec3_local_to_world(float *, const void *, const void *), vec3_sub_in_place(float *, float *);
     void func_0012F890(float *, float *), vec3_cross(float *, float *, float *);
     float func_0012E8C0(float *, float *), func_0012E870(float *, float *), func_0012EA60(float *);
@@ -102,7 +102,7 @@ unsigned int func_0011C8A0(int camera, MeshSrc *mesh, unsigned int planeCount,
 
     __m128 matrix[4];
     float point[4], direction[4];
-    func_0011FED0(camera, matrix);
+    node_build_render_matrix(camera, matrix);
     func_0012F5B0(direction, mesh->pos, matrix);
     vec3_local_to_world(point, mesh->verts, matrix);
     vec3_sub_in_place(point, D_00329320);

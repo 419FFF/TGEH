@@ -114,7 +114,7 @@ void func_000C2F80(float *inner_ring, float *outer_ring)
     }
   };
   extern char D_00315715, D_00315995;
-  void func_0011FED0(int, float (*)[4]);
+  void node_build_render_matrix(int, float (*)[4]);
   void func_00137A90(float, float);
   extern float D_001D2F24, D_001D2A2C;
   __declspec(align(16)) float transform[4][4];
@@ -123,7 +123,7 @@ void func_000C2F80(float *inner_ring, float *outer_ring)
   int i;
   do {
     if (slot[-1] != 0 && slot[0] == 0) {
-      func_0011FED0(*(int *)(*(int *)(slot + 0x23) + 0x2c), transform);
+      node_build_render_matrix(*(int *)(*(int *)(slot + 0x23) + 0x2c), transform);
       Draw::add(&corners[0], transform, inner_ring);
       Draw::pos(&corners[0]);
       func_00137A90(0.0f, 0.0f);

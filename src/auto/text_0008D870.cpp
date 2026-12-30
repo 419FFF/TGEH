@@ -29,7 +29,7 @@ void func_0008D870()
     extern char D_002FE0D0, D_003323A0;
     extern int D_00329240, D_00329244;
     void render_apply_material(int *);
-    void func_0011FED0(int, float *);
+    void node_build_render_matrix(int, float *);
     float func_00131610(float, float);
     float fabs_f(float);
     int func_00131460(float);
@@ -59,7 +59,7 @@ void func_0008D870()
     format[19] = 0;
     format[2] = D_003028D4;
     render_apply_material(format);
-    func_0011FED0(D_00313B60, view);
+    node_build_render_matrix(D_00313B60, view);
     float heading = func_00131610(view[5], view[9]);
     sincos_f(heading, &sine, &cosine);
     float halfWidth = fabs_f(sine) + D_001D29F4;
@@ -431,7 +431,7 @@ void func_0008E780(void)
   extern int g_player;
   extern ShadowEntry D_003028D8[8];
   int func_0012F120(...);
-  int func_0011FED0(...);
+  int node_build_render_matrix(...);
   int func_00136480(...);
   int camera_set_viewport(float, float, float, float);
   int func_0008F1F0(...);
@@ -456,7 +456,7 @@ void func_0008E780(void)
     unsigned int i;
 
     func_0012F120(&identity);
-    func_0011FED0(D_00313B60, &camera);
+    node_build_render_matrix(D_00313B60, &camera);
     func_00136480(D_00313B60, &camera);
     camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
     func_0008F1F0(0);
@@ -495,7 +495,7 @@ void func_0008E780(void)
           func_0008DEC0((char *)entry->object, (float *)corners, (int)&camera.row[3]);
           func_0008E590(entry, &camera.row[3], &corners[0], &corners[1], 0);
           func_0008E590(entry, &camera.row[3], &corners[1], &corners[2], 1);
-          func_0011FED0(*(int *)(g_player + 0x2c), &player);
+          node_build_render_matrix(*(int *)(g_player + 0x2c), &player);
           if (_func_0008DD60(entry->object, (int)&player.row[3], 100.0f))
             func_0008F1F0(1);
           vec3_sub_out(&delta, &camera.row[3], entry->object + 0x48);
@@ -534,7 +534,7 @@ void func_0008E780(void)
   extern float D_003028E4;
   extern int D_003028EC;
   int func_0012F120(float *);
-  int func_0011FED0(int, float *);
+  int node_build_render_matrix(int, float *);
   int func_00136480(int, float *);
   int camera_set_viewport(float, float, float, float);
   int func_0008F1F0(int);
@@ -567,7 +567,7 @@ void func_0008E780(void)
     unsigned int i;
 
     func_0012F120(proj);
-    func_0011FED0(D_00313B60, view);
+    node_build_render_matrix(D_00313B60, view);
     func_00136480(D_00313B60, view);
     camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
     func_0008F1F0(0);
@@ -611,7 +611,7 @@ void func_0008E780(void)
           func_0008DEC0(pos);
           func_0008E590(pos, vecE0, vecD0, 0);
           func_0008E590(pos, vecD0, vecC0, 1);
-          func_0011FED0(*(int *)(D_00307DF8 + 0x2c), mtx);
+          node_build_render_matrix(*(int *)(D_00307DF8 + 0x2c), mtx);
           if (func_0008DD60(*c, hit, 100.0f))
             func_0008F1F0(1);
           vec3_sub_out(dv, pos, *c + 0x48);
@@ -866,12 +866,12 @@ void func_0008F070(void)
  extern int _D_00302A04;
  extern int _D_003029A0;
  extern int _D_003029B0;
- int func_0012F120(...),func_001364D0(...),func_0011FED0(...),func_00138440(...),render_apply_material(...),func_001378E0(...),end_vertex_batch(...);
+ int func_0012F120(...),func_001364D0(...),node_build_render_matrix(...),func_00138440(...),render_apply_material(...),func_001378E0(...),end_vertex_batch(...);
    __declspec(align(16)) int local90[16]; __declspec(align(16)) char local50[64];
   char *p=(char*)_D_00302A08;
   if(_D_00302A0C) {
    func_0012F120(local50); func_001364D0(local50);
-   func_0011FED0(_D_00313B60,local90);
+   node_build_render_matrix(_D_00313B60,local90);
    _D_00302A04=local90[0]; _D_003029A0=local90[2];
    func_00138440(0); render_apply_material(&_D_003029B0); func_001378E0(3,7);
    for(int i=0;i<_D_00302A0C;i++,p+=0x1c) func_0008EDF0((float*)p);

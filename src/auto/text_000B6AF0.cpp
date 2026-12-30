@@ -50,7 +50,7 @@ void func_000B6C80(void) { extern unsigned int g_player,D_00313EF8,D_00313EF4,D_
 
 void func_000B6D10(void) {
   extern unsigned int D_00313B60, D_00313ED8;
-  int func_0011FED0(int, void*);
+  int node_build_render_matrix(int, void*);
   int func_00136480(int, void*);
   int camera_set_viewport(float, float, float, float);
   int func_0012F120(void*);
@@ -61,7 +61,7 @@ void func_000B6D10(void) {
 
   __declspec(align(16)) char local[0x40];
 
-  func_0011FED0(D_00313B60, local);
+  node_build_render_matrix(D_00313B60, local);
   func_00136480(D_00313B60, local);
   camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
   func_0012F120(local);
@@ -73,14 +73,14 @@ void func_000B6D10(void) {
 
 void func_000B6D90(void) {
   extern unsigned int D_00313B60, D_00313ED8;
-  int func_0011FED0(int, void*);
+  int node_build_render_matrix(int, void*);
   int func_00136480(int, void*);
   int camera_set_viewport(float, float, float, float);
   int func_0012F120(void*);
   int func_001364D0(void*);
   int func_000B58C0(int, int);
   __declspec(align(16)) char local[0x40];
-  func_0011FED0(D_00313B60, local);
+  node_build_render_matrix(D_00313B60, local);
   func_00136480(D_00313B60, local);
   camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
   func_0012F120(local);

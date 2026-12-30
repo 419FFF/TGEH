@@ -17,4 +17,4 @@ int set_asset_path(...);
 int _func_0011BF40(...);
 int _func_0011BDD0(...);
 
-void func_00080CB0(void){extern int D_002FBAF0,D_00313B60,D_002FBA90,D_002FBA94; extern char D_002FBA98; void func_0011FED0(...);void func_00136480(...);void func_0012F120(...);void func_001364D0(...);void render_apply_material(...);void func_0013C980(...); __declspec(align(16)) char a[0x40]; __declspec(align(16)) char b[0x40]; if(D_002FBAF0){func_0011FED0(D_00313B60,a);func_00136480(D_00313B60,a);func_0012F120(b);func_001364D0(b);render_apply_material(&D_002FBA98);func_0013C980(D_002FBA94,D_002FBA90,0);}}
+void func_00080CB0(void){extern int D_002FBAF0,D_00313B60,D_002FBA90,D_002FBA94; extern char D_002FBA98; void node_build_render_matrix(...);void func_00136480(...);void func_0012F120(...);void func_001364D0(...);void render_apply_material(...);void func_0013C980(...); __declspec(align(16)) char a[0x40]; __declspec(align(16)) char b[0x40]; if(D_002FBAF0){node_build_render_matrix(D_00313B60,a);func_00136480(D_00313B60,a);func_0012F120(b);func_001364D0(b);render_apply_material(&D_002FBA98);func_0013C980(D_002FBA94,D_002FBA90,0);}}

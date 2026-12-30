@@ -60,7 +60,7 @@ void func_0011FEA0(int param_1)
   return;
 }
 
-void func_0011FED0(int p,int q){extern int D_00329238,D_00329234,D_00329330;extern float float_1_0;extern int D_00329340;int func_0010FC60(int),MatrixStore(int,int),func_0012FA20(int,int,float,int,float),MatrixMultiplyInPlace(int,int);if(*(unsigned char*)(p+0x20)&2)func_0010FC60(p);if(*(int*)(p+0xd4)!=D_00329238)MatrixStore(q,p+((unsigned char)*(char*)(p+0x23)+1)*64);else {int a=(unsigned char)*(char*)(p+0x23);float x=float_1_0-*(float*)&D_00329234;func_0012FA20(q,p+(2-a)*64,x,p+(a+1)*64,*(float*)&D_00329234);}if((unsigned)D_00329330>0)MatrixMultiplyInPlace(q,(int)&D_00329340);}
+void node_build_render_matrix(int p,int q){extern int D_00329238,D_00329234,D_00329330;extern float float_1_0;extern int D_00329340;int func_0010FC60(int),MatrixStore(int,int),func_0012FA20(int,int,float,int,float),MatrixMultiplyInPlace(int,int);if(*(unsigned char*)(p+0x20)&2)func_0010FC60(p);if(*(int*)(p+0xd4)!=D_00329238)MatrixStore(q,p+((unsigned char)*(char*)(p+0x23)+1)*64);else {int a=(unsigned char)*(char*)(p+0x23);float x=float_1_0-*(float*)&D_00329234;func_0012FA20(q,p+(2-a)*64,x,p+(a+1)*64,*(float*)&D_00329234);}if((unsigned)D_00329330>0)MatrixMultiplyInPlace(q,(int)&D_00329340);}
 
 void func_0011FF70(int a, int b)
 {
@@ -120,7 +120,7 @@ int node_render_and_collect_portals(int param_1, int list, int count, int param_
 {
   extern int D_003291C0, D_00329250, D_00329248, D_00329330, D_00329254, D_003281D0;
   extern char D_00325314[], D_00325318[];
-  int func_0011FED0(...);
+  int node_build_render_matrix(...);
   int func_0011F920(...);
   char func_0011A930(...);
   char func_00120040(...);
@@ -134,7 +134,7 @@ int node_render_and_collect_portals(int param_1, int list, int count, int param_
   if (*(int *)(param_1 + 0x24) == D_003291C0)
     return count;
   *(int *)(param_1 + 0x24) = D_003291C0;
-  matrix = parent ? (void *)parent : (func_0011FED0(param_1, &local), (void *)&local);
+  matrix = parent ? (void *)parent : (node_build_render_matrix(param_1, &local), (void *)&local);
   saved = func_0011F920(param_1);
   if ((*(unsigned short *)(param_1 + 0x20) & 0x201) != 0) {
     D_00329250++;
@@ -386,7 +386,7 @@ void func_00120750(char* camera, int* viewport)
     func_0010FC10();
     int saved = D_00329330;
     D_00329330 = 0;
-    func_0011FED0((int)camera, (int)&g_cameraWorldMatrix);
+    node_build_render_matrix((int)camera, (int)&g_cameraWorldMatrix);
     func_00136480(D_003292E4, &g_cameraWorldMatrix);
     D_00329330 = saved;
     if (viewport) camera_set_viewport(viewport[0], viewport[1], viewport[2], viewport[3]);

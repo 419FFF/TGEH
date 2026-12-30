@@ -222,7 +222,7 @@ void _func_00123F90(ShadowSlot *shadow)
   extern CollisionList123 D_0032F710;
   extern int D_00331514, D_00331174;
   extern int (*D_0033116C)(Caster *, int *, unsigned, int *, unsigned, int, V3i123 *, float *, float);
-  int func_0011FED0(...);
+  int node_build_render_matrix(...);
   int func_0011BDD0(...);
   int func_00110930(...);
 
@@ -301,7 +301,7 @@ void _func_00123F90(ShadowSlot *shadow)
       if (j < num) {
        do {
         if (items[j]) {
-          func_0011FED0(items[j], hit);
+          node_build_render_matrix(items[j], hit);
           int item = items[j];
           int r = func_0011BDD0(*(int *)(item + 0xe0), 0);
           if (r) {

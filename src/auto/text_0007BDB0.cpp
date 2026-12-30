@@ -108,7 +108,7 @@ void func_0007BE40(void)
   float fabs_f(float);
   int pack_argb(float, float, float, int);
   int mesh_get_bone_matrix(...);
-  int func_0011FED0(...);
+  int node_build_render_matrix(...);
   int matrix_multiply(...);
   int func_0012FCF0(void *, float);
   int func_0012F5B0(...);
@@ -137,7 +137,7 @@ void func_0007BE40(void)
     float fade = 1.0f - wave;
     int color = pack_argb(fade * seg[i].r, fade * seg[i].g, fade * seg[i].b, 0x3f800000);
     mesh_get_bone_matrix(*(int *)(seg[i].o + 0x98), seg[i].a, obj_mtx);
-    func_0011FED0(*(int *)(seg[i].o + 0x2c), parent_mtx);
+    node_build_render_matrix(*(int *)(seg[i].o + 0x2c), parent_mtx);
     matrix_multiply(world, obj_mtx, parent_mtx);
     func_0012FCF0(spin_a, phase * 12.5663605f);
     func_0012FCF0(spin_b, (1.0f - phase) * 12.5663605f);

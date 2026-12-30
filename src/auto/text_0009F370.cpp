@@ -681,7 +681,7 @@ void func_000A0BA0(void)
     extern float D_003115B0, D_003115C4, D_003115D4, g_time;
     extern unsigned char func_0009F820();
     extern int func_00083200(int), func_00083210(int, void *), node_copy_front_matrix(int, void *), node_get_front_matrix(int, float *);
-    extern int func_0011FED0(int, void *), func_00136480(int, void *), camera_set_viewport(float, float, float, float);
+    extern int node_build_render_matrix(int, void *), func_00136480(int, void *), camera_set_viewport(float, float, float, float);
     extern int func_00063090(void *), func_0009F890(float, float, void *);
     extern int matrix_multiply(void *, void *, void *), func_0012F7A0(void *, void *), func_0012F6D0(void *, float);
     extern int func_0012FE20(void *, float, float, float), func_0012E6D0(void *, void *, void *), vec3_scale_in_place(void *, float);
@@ -729,7 +729,7 @@ void func_000A0BA0(void)
     view[12] += view[8] * D_001E464C;
     view[13] += view[9] * D_001E464C;
     view[14] += view[10] * D_001E464C;
-    func_0011FED0(D_00313B60, camera);
+    node_build_render_matrix(D_00313B60, camera);
     func_00136480(D_00313B60, camera);
     camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
     func_0012F120(turn);
@@ -773,7 +773,7 @@ void func_000A0BA0(void)
     matrix_multiply(view, turn, view);
     func_00083210(D_00311554, view);
 
-    func_0011FED0(D_00313B60, view);
+    node_build_render_matrix(D_00313B60, view);
     _ReadWriteBarrier();
     view[12] += view[0] * D_003115E8;
     view[13] += view[1] * D_003115E8;
@@ -784,7 +784,7 @@ void func_000A0BA0(void)
     view[12] += view[8] * D_001E464C;
     view[13] += view[9] * D_001E464C;
     view[14] += view[10] * D_001E464C;
-    func_0011FED0(D_00313B60, camera);
+    node_build_render_matrix(D_00313B60, camera);
     func_00136480(D_00313B60, camera);
     camera_set_viewport(-1.0f, 1.0f, -1.0f, 1.0f);
     func_0012F120(turn);

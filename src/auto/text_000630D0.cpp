@@ -7,7 +7,7 @@ void func_000630D0(void)
   extern int D_002EEC00, D_003080AC, D_002EF494, D_002EF47C, D_002EF41C;
   extern char D_002EF470, D_002EF4C8;
   extern float D_002EF4D0, D_002EF4D4;
-  int func_0011FED0(...);
+  int node_build_render_matrix(...);
   int render_apply_material(...);
   int render_disable_lights(...);
   int draw_screen_quad(float, float, float, float, float *, float *, int, float);
@@ -18,7 +18,7 @@ void func_000630D0(void)
   float x;
 
   if (D_002EEC00 == 4 && D_002EF470 != 0 && D_003080AC != 2) {
-    func_0011FED0(D_002EF494, m);
+    node_build_render_matrix(D_002EF494, m);
     px = D_002EF4D0 + m[12]; py = D_002EF4D4 + m[13]; pos.x = px - 32.0f + 320.0f;
     pos.y = py - 32.0f + 240.0f;
     uv[0] = 0.0f;

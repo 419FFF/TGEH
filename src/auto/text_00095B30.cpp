@@ -19,7 +19,7 @@ void _func_00095B30(int p) {
  struct Entry { int pad0[10]; Object *object; int pad2c; };
  struct Group { int pad0; unsigned short count; Entry *entries; };
  extern int D_00325314[]; extern int g_meshNodeType;
- int _func_0011BDD0(int,int); int _func_0011FED0(int,char*);
+ int _func_0011BDD0(int,int); int node_build_render_matrix(int,char*);
  unsigned char *s=(unsigned char*)p;
  int i=s[0x22];
  __declspec(align(16)) char b[0x40]; int sa[32]; int sb[32];
@@ -38,7 +38,7 @@ void _func_00095B30(int p) {
    }
    (*(unsigned short*)(*(int*)(s+0xe0)+0x2a))--;
   }
-  _func_0011FED0(p,b);
+  node_build_render_matrix(p,b);
   ((void (*)(int,char*,int))D_00325314[s[0x22]*7])(p,b,0);
   if(group) {
    int k=0;

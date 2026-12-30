@@ -3,7 +3,7 @@
 #include <string.h>
 
 extern int D_00313B60, D_00314DB8, D_00314DBC;
-extern void func_0011FED0(int, void*);
+extern void node_build_render_matrix(int, void*);
 extern int func_0011BDD0(int, int);
 extern void render_apply_material(void*);
 struct BeamVec {
@@ -52,7 +52,7 @@ void func_000BE260(void) {
     int i, j;
     int texture;
     float t;
-    func_0011FED0(D_00313B60, camera);
+    node_build_render_matrix(D_00313B60, camera);
     right.x = camera[0];
     right.z = camera[2];
     if (D_00314DB8 != 0) {

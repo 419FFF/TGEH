@@ -139,7 +139,7 @@ void func_00123570(int p)
   extern int g_meshNodeType;
   extern int D_00329248;
   extern int D_00331170;
-  int func_0011FED0(int, char *);
+  int node_build_render_matrix(int, char *);
   int func_001234D0(int, char *);
   int n;
   unsigned short f;
@@ -149,7 +149,7 @@ void func_00123570(int p)
       __m128 dummy = _mm_setzero_ps();
       char b[0x40];
       D_00329248++;
-      func_0011FED0(p, b);
+      node_build_render_matrix(p, b);
       func_001234D0(p, b);
       D_00331170++;
     }
@@ -223,7 +223,7 @@ void _func_001235F0_callers_stand_in(int *s)
     _func_001235F0(s);
 }
 
-int _func_0011FED0(...);
+int node_build_render_matrix(...);
 int vec3_local_to_world(...);
 float vec3_length_sq(...);
 float _func_0012EE40(...);
@@ -233,7 +233,7 @@ int _func_00123760(unsigned char *p, int *out, unsigned int n, int a, int b, flo
     float m[16];
     if (*(unsigned short *)(p + 0x20) & 0x201) return n;
     if (*(unsigned short *)(p + 0x20) & 0x100) {
-        _func_0011FED0(p, m);
+        node_build_render_matrix(p, m);
         vec3_local_to_world(v, p, m);
         float d = vec3_length_sq(p + 0x10);
         if (_func_0012EE40(a, b, v) < r * r + d && n < 0x100) {

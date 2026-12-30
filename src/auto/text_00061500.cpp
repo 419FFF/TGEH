@@ -18,13 +18,13 @@ extern "C" void *memcpy(void *, const void *, unsigned int);
 
 void func_00061500(void)
 {
-  int func_0011FED0(int, float *);
+  int node_build_render_matrix(int, float *);
   extern int D_002EEFF0;
   extern float D_002EEC50, D_002EECA8;
   extern const float D_001D5434, D_001D5430;
   __declspec(align(16)) float mat[16];
 
-  func_0011FED0(D_002EEFF0, mat);
+  node_build_render_matrix(D_002EEFF0, mat);
   double x = mat[0];
   D_002EEC50 = x * D_001D5434;
   x = mat[0];

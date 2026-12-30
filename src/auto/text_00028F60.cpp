@@ -41,7 +41,7 @@ void func_00028F60(int world)
     extern char D_00325314[];
     extern unsigned int g_meshNodeType;
     int func_0012F120(...);
-    int func_0011FED0(...);
+    int node_build_render_matrix(...);
     int func_00027620(...);
     int func_00027950(...);
     int func_0012E6D0(...);
@@ -68,7 +68,7 @@ void func_00028F60(int world)
             object->lastTime = g_time;
         }
         if (object->type != (int)&D_0000FFFF) {
-            func_0011FED0(object->model, &matrix);
+            node_build_render_matrix(object->model, &matrix);
             switch (object->type) {
             case 0:
                 object->angle += dt * 4.0f;

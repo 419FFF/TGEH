@@ -33,7 +33,7 @@ void _func_000AA9D0(void)
   int flush_vertex(...);
   int draw_quad(...);
   int end_vertex_batch(...);
-  int func_0011FED0(...);
+  int node_build_render_matrix(...);
   int iVar1, iVar2;
   struct V { float x, y, z; V &operator=(const V &o) { x = o.x; y = o.y; z = o.z; return *this; } };
   struct { float p[4], col[4], v[4][4]; } f;
@@ -48,10 +48,10 @@ void _func_000AA9D0(void)
   if (g_scene == D_0031312C || g_scene == D_003130E8) {
     if (D_002EEC00 == 4) node_set_enabled(*(int *)(g_player + 0x2c), 1);
     n[0] = 0; n[1] = 0; n[2] = 1.0f;
-    func_0011FED0(D_003130EC, mat);
+    node_build_render_matrix(D_003130EC, mat);
     *(struct V *)p = *(struct V *)D_003130EC;
     p[2] = (D_003130EC[6] - float_1_0) + p[2];
-    func_0011FED0(D_003130EC, mat);
+    node_build_render_matrix(D_003130EC, mat);
     p[0] += mat[12];
     p[1] += mat[13];
     p[2] = *(volatile float *)&mat[14] + p[2];
@@ -99,7 +99,7 @@ void _func_000AA9D0(void)
     end_vertex_batch();
     func_000688D0();
     D_00329330 = 0;
-    func_0011FED0(D_00313B60, mat);
+    node_build_render_matrix(D_00313B60, mat);
     func_00136480(D_00313B60, mat);
     func_0012F120(mat);
     func_001364D0(mat);
@@ -194,7 +194,7 @@ void stargate_draw_overlay(void)
   int flush_vertex(...);
   int draw_quad(...);
   int end_vertex_batch(...);
-  int func_0011FED0(...);
+  int node_build_render_matrix(...);
   struct V { float x, y, z; V &operator=(const V &o) { x = o.x; y = o.y; z = o.z; return *this; } };
   struct V4 { float x, y, z, w; };
   struct Flags { unsigned short pad : 9, visible : 1; };
@@ -254,7 +254,7 @@ void stargate_draw_overlay(void)
     end_vertex_batch();
     func_000688D0();
     D_00329330 = 0;
-    func_0011FED0(D_00313B60, world_mat);
+    node_build_render_matrix(D_00313B60, world_mat);
     func_00136480(D_00313B60, world_mat);
     func_0012F120(world_mat);
     func_001364D0(world_mat);
