@@ -562282,6 +562282,7 @@
   "D_00324D80": "ambient_next_tick",
   "D_003252D4": "_tls_index",
   "D_00325314": "g_nodeRenderCallbacks",
+  "D_00325318": "g_nodePostRenderCallbacks",
   "D_00325320": "g_nodeBoundsCallbacks",
   "D_003268B0": "g_meshNodeType",
   "D_003291C0": "g_nodeTraversalStamp",

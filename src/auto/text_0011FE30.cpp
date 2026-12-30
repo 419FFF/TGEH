@@ -119,7 +119,7 @@ bool node_box_in_clip_volumes(char *obj, int arg, unsigned int n, unsigned int *
 int node_render_and_collect_portals(int param_1, int list, int count, int param_4, int param_5, int param_6, char *parent)
 {
   extern int g_nodeTraversalStamp, g_renderNodesSkipped, g_renderNodesConsidered, g_renderTransformOverride, g_renderNodesCulled, D_003281D0;
-  extern char g_nodeRenderCallbacks[], D_00325318[];
+  extern char g_nodeRenderCallbacks[], g_nodePostRenderCallbacks[];
   int node_build_render_matrix(...);
   int node_push_render_attachments(...);
   char node_sphere_in_clip_volumes(...);
@@ -175,8 +175,8 @@ done:
     }
   }
   node_pop_render_attachments(saved);
-  if (*(int *)(D_00325318 + *(unsigned char *)(param_1 + 0x22) * 0x1c) != 0)
-    (*(void (**)(int))(D_00325318 + *(unsigned char *)(param_1 + 0x22) * 0x1c))(param_1);
+  if (*(int *)(g_nodePostRenderCallbacks + *(unsigned char *)(param_1 + 0x22) * 0x1c) != 0)
+    (*(void (**)(int))(g_nodePostRenderCallbacks + *(unsigned char *)(param_1 + 0x22) * 0x1c))(param_1);
   return count;
 }
 // Recursive sweep over the object tree under root: clips the segments of every
