@@ -126,7 +126,7 @@ void gas_pumper_init(int p)
   int func_0009C6A0(...); int func_0011DF00(...);
   int set_actor_model_path(...); int actor_build_anim_set(...); int set_asset_path(...);
   extern undefined4 D_00307D10;
-  extern undefined str_gas_emitter, str_pump_gas, str_flip_on_head, D_001D35C8, D_001D35BC, D_001D35B0, D_001D29C7;
+  extern undefined str_gas_emitter, str_pump_gas, str_flip_on_head, str_head_struggle, D_001D35BC, D_001D35B0, D_001D29C7;
   int *w = (int *)(p + 0x17c);
   unsigned int *x = (unsigned int *)func_00116A90(0x27c, 1, 1);
   int n;
@@ -154,7 +154,7 @@ void gas_pumper_init(int p)
   if (x[0x9b] != 0)
     x[0x96] = actor_build_anim_set(p, &str_pump_gas);
   x[0x97] = actor_build_anim_set(p, &str_flip_on_head);
-  x[0x98] = actor_build_anim_set(p, &D_001D35C8);
+  x[0x98] = actor_build_anim_set(p, &str_head_struggle);
   x[0x99] = actor_build_anim_set(p, &D_001D35BC);
   x[0x9a] = actor_build_anim_set(p, &D_001D35B0);
   set_asset_path(&D_001D29C7);
