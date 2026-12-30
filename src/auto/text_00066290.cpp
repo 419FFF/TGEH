@@ -12,11 +12,11 @@ struct Fader66290 { int obj; float alpha; unsigned char hidden; };
 // Fades the four occluder objects: each is hidden while the line from the camera
 // to the player (or to either side of the player, 100 units out) is blocked, and
 // its alpha then eases toward 0.4 over ten frames, otherwise back toward 1.0.
-// Only runs when func_0013F294 reports this name isn't in the list at D_001D55E4.
+// Only runs when crt_strnicmp reports this name isn't in the list at D_001D55E4.
 void func_00066290(int name)
 {
   struct Vec { float x, y, z; };
-  int func_0013F294(...);
+  int crt_strnicmp(...);
   void node_copy_front_matrix(...);
   char func_0011B020(...);
   void node_set_opacity(int, float, int);
@@ -28,7 +28,7 @@ void func_00066290(int name)
   Vec player_pos, camera_pos, left_pos, right_pos, hit_point;
   int i;
 
-  if (func_0013F294(name, D_001D55E4, 14) == 0) {
+  if (crt_strnicmp(name, D_001D55E4, 14) == 0) {
     node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), m);
     player_pos.x = m[12];
     player_pos.y = m[13];

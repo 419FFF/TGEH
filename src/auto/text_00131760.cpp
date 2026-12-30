@@ -80,7 +80,7 @@ void _func_001317D0(char *name) {
 int *_func_00131850(void *name)
 {
   extern int *D_00331B64;
-  extern int _func_0013F294(...);
+  extern int crt_strnicmp(...);
   extern int _func_001486F0(...);
   extern void _func_0011C3E0(int);
   extern void list_push_front(...);
@@ -90,7 +90,7 @@ int *_func_00131850(void *name)
   {
     char *s = ((char *) node) + 0xc;
     int len = strlen(s);
-    if (len > -1 && _func_0013F294(name, s, len) == 0 && (char) _func_001486F0(node[0x23], name))
+    if (len > -1 && crt_strnicmp(name, s, len) == 0 && (char) _func_001486F0(node[0x23], name))
     {
       _func_0011C3E0((int) node);
       list_push_front(&D_00331B64, node, node);

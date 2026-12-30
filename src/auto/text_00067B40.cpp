@@ -17,7 +17,7 @@ void cull_collect_portals(int param_1)
     struct Entry { Node *match; Part *part; int used; };
     extern unsigned int D_002F77B8;
     extern char D_001D5730;
-    int func_0013F294(...);
+    int crt_strnicmp(...);
     int portal_list_from_area_prefix(...);
 
     Model *model = *(Model **)(param_1 + 0x1c);
@@ -27,7 +27,7 @@ void cull_collect_portals(int param_1)
         Part *part = &model->parts[i];
         ((Entry *)D_002F77B0)[D_002F77B4].match = 0;
         ((Entry *)D_002F77B0)[D_002F77B4].part = part;
-        if (func_0013F294(&D_001D5730, part->name, 10) == 0) {
+        if (crt_strnicmp(&D_001D5730, part->name, 10) == 0) {
             ((Entry *)D_002F77B0)[D_002F77B4].used = 1;
             char *name = part->name;
             while (*name && *name != '_') name++;

@@ -148,7 +148,7 @@ pad:
 }
 
 #pragma optimize("", on)
-int func_0013F294(const unsigned char *dst, const unsigned char *src, unsigned int n)
+int crt_strnicmp(const unsigned char *dst, const unsigned char *src, unsigned int n)
 {
   extern int D_0037B9FC;
   int func_001416D0(const unsigned char *, const unsigned char *, unsigned int);

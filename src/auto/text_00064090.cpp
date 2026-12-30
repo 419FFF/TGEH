@@ -63,7 +63,7 @@ void _func_00064190(void) { extern int D_00308158; extern char D_001D54FC,D_001D
 void func_00064210(int path_name)
 {
   struct Vec { float x, y, z; };
-  int func_0013F294(...);
+  int crt_strnicmp(...);
   void node_copy_front_matrix(...);
   char func_0011B020(...);
   void node_set_opacity(int, float, int);
@@ -75,7 +75,7 @@ void func_00064210(int path_name)
   Vec player, camera, left, right, below, point;
   int i;
 
-  if (func_0013F294(path_name, D_001D5510, 20) == 0) {
+  if (crt_strnicmp(path_name, D_001D5510, 20) == 0) {
     node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), m);
     player.x = m[12];
     player.y = m[13];

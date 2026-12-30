@@ -152,7 +152,7 @@ int func_0010A86C(void)
   extern char D_001DED7C[], D_001DED74[], D_001E62C8[];
   int __stdcall func_0010A3F2(char **, int *, char *);
   void __stdcall func_0010A456(char *, int);
-  int func_0013F294(...);
+  int crt_strnicmp(...);
   int func_0013F170(...);
   int func_0013F116(...);
   int __stdcall func_0010A569(char *, int, int, int);
@@ -179,7 +179,7 @@ int func_0010A86C(void)
     }
     len = strlen(nm);
     if (__imp__XeImageFileName->Length > (unsigned)len) {
-      if (func_0013F294(__imp__XeImageFileName->Buffer, nm, len) == 0) {
+      if (crt_strnicmp(__imp__XeImageFileName->Buffer, nm, len) == 0) {
         len++;
         func_0013F170(bufD, __imp__XeImageFileName->Buffer + len, __imp__XeImageFileName->Length - len);
         bufD[__imp__XeImageFileName->Length - len] = 0;
