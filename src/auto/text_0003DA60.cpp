@@ -97,7 +97,7 @@ void _func_0003DA60(char *a, char *b)
     extern char _D_001D2B50[], _D_001D3F54[], _D_001D3F60[], _D_001D3D90[], _D_001D3D84[];
     extern const float float_0_0;
     extern float _D_002EE850, _D_002EE848;
-    void _func_0002E990(void*, int); void sincos_f(float, float*, float*); int _func_000A1F50(int);
+    void player_set_scared_light(void*, int); void sincos_f(float, float*, float*); int _func_000A1F50(int);
     float *_func_0009C7A0(void*, void*, int); void _func_0012F670(float*, float*, void*); float _func_0012EA60(float*);
     float atan2_lookup(float, float); float fabs_f(float); void _func_0012F120(float*);
     void matrix_set_euler_rotation(float*, int, float, int); void MatrixStore(void*, void*); void _func_000A1D10(int, int, int, void*, float, int);
@@ -115,7 +115,7 @@ void _func_0003DA60(char *a, char *b)
     *(float*)(b + 0x370) -= frame_time;
     if (*(float*)(b + 0x370) <= 0.0f) {
         _D_002EDCD0 = 0;
-        _func_0002E990(a, 0);
+        player_set_scared_light(a, 0);
         *(int*)b = 2;
         return;
     }

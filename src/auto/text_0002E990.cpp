@@ -67,7 +67,7 @@ static __forceinline bool float_differs(const float &a, const float &b) { return
 #undef HIT_SEND
 #pragma optimize("p", off)
 
-void func_0002E990(int param_1, char param_2)
+void player_set_scared_light(int param_1, char param_2)
 {
   extern char D_002EEABC;
   extern int D_002EEAB8;

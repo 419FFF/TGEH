@@ -392,7 +392,7 @@ void _func_0003D8E0(char *obj, char *s)
   int func_0002CF30(...);
   int func_000A1E60(...);
   int func_000A1D10(...);
-  int func_0002E990(...);
+  int player_set_scared_light(...);
   *(float *)(s + 0x90) = D_002EE848 * 0.4f + 5.0f;
   *(float *)(s + 0x94) = D_002EE850 * 0.4f + 5.0f;
   char *t = func_0009CC90(obj, &D_001D3CC4);
@@ -415,6 +415,6 @@ void _func_0003D8E0(char *obj, char *s)
   func_000A1D10(*(int *)(s + 0x26c), 1, 0, &D_0000FFFF, 0x41c00000, 0);
   D_002EDCD0 = 1;
   D_00307CF8 = 1;
-  func_0002E990(obj, 1);
+  player_set_scared_light(obj, 1);
 }
 
