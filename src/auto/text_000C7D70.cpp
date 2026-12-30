@@ -44,7 +44,7 @@ extern "C" void *memset(void *, int, unsigned int);
 void airship_draw_shot_and_rings(void)
 {
   extern int g_airship_shot_frame, g_airship_shoot_dummy;
-  extern float g_airship_shot_start_fraction[], D_001E493C[], D_00314F70, D_00314F74, D_00314F78;
+  extern float g_airship_shot_start_fraction[], g_airship_shot_end_fraction[], D_00314F70, D_00314F74, D_00314F78;
   int render_apply_material(...);
   int node_copy_front_matrix(...);
   int draw_arc_strip(...);
@@ -65,7 +65,7 @@ void airship_draw_shot_and_rings(void)
     a[19] = 0;
     render_apply_material(a);
     float t0 = g_airship_shot_start_fraction[g_airship_shot_frame];
-    float t1 = D_001E493C[g_airship_shot_frame];
+    float t1 = g_airship_shot_end_fraction[g_airship_shot_frame];
     node_copy_front_matrix(*(int *)(g_airship_shoot_dummy + 0x2c), m);
     float b[4] = {0.0f, 1.0f, 0.0f, 1.0f};
     c0[0] = m[12] * (1.0f - t0) + D_00314F70 * t0;
