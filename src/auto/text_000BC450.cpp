@@ -10,7 +10,7 @@ extern int D_003251A8;
 extern int D_00314BD4;
 extern int s_hippodrome;
 extern int s_cto_guard_a;
-extern int D_001D84D4;
+extern int s_col_area;
 extern int D_00313B60;
 extern int D_00314300;
 extern int g_scene;
@@ -162,7 +162,7 @@ void func_000BC4A0(void)
   node_link(handle, D_00313B60, 0);
   func_00012040(D_00307DF8, handle);
   g_scene = node_get_scene(*(int *)(D_00314B2C + 0x2c));
-  handle = find_area_by_name(&D_001D84D4);
+  handle = find_area_by_name(&s_col_area);
   func_000F86E0(handle);
   func_0010F8A0();
   func_0010F8A0();
@@ -255,7 +255,7 @@ void hippodrome_return_to_col_area(void)
   func_00068800(1);
   func_00136450();
   func_000F86E0(find_area_by_name((int)&s_cto_guard_a));
-  ent = find_area_by_name((int)&D_001D84D4);
+  ent = find_area_by_name((int)&s_col_area);
   node_unlink(D_00313B60, **(int ***)(D_00313B60 + 0x2c));
   node_link(*(int **)(ent + 0xe0), D_00313B60, 0);
   g_scene = ent;

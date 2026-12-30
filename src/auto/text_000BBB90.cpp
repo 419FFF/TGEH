@@ -10,7 +10,7 @@ extern int D_003251A8;
 extern int D_00314BD4;
 extern int s_hippodrome;
 extern int s_cto_guard_a;
-extern int D_001D84D4;
+extern int s_col_area;
 extern int D_00313B60;
 extern int D_00314300;
 extern int g_scene;
