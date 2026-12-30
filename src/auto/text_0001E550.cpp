@@ -1,5 +1,6 @@
 /* 6 functions from 0x0001E550 to 0x0001F512, found by Ghidra. */
 #include "common.h"
+#include "object_damage.h"
 void _func_0001E7F0(int); void _func_0001E890(int);
 
 #pragma optimize("y", on)
@@ -172,52 +173,53 @@ static __declspec(noinline) void func_0001E500(int p)
   q[8] = 0x3f800000;
   q[9] = 0;
 }
-static __declspec(noinline) void ginger_handle_hit(int p, int *s)
+// Apply Ginger's pending hit and either start her defeat sequence or play the hit reaction.
+static __declspec(noinline) void ginger_handle_hit(int object, int *state)
 {
-  int body = p + 0x150;
+  int body = object + 0x150;
   *(char *)(body + 0x24) = 0;
-  float *health = _func_0009C7A0(p, str_CurrentHealth, 2);
+  float *health = _func_0009C7A0(object, str_CurrentHealth, 2);
   if (g_objectEventCallback != 0) {
-    Event_1E930 event;
-    event.pos.x = ((Vec3_1E930 *)body)->x;
-    event.pos.y = ((Vec3_1E930 *)body)->y;
-    event.pos.z = ((Vec3_1E930 *)body)->z;
+    ObjectPositionEvent event;
+    event.pos.x = ((ObjectEventVector *)body)->x;
+    event.pos.y = ((ObjectEventVector *)body)->y;
+    event.pos.z = ((ObjectEventVector *)body)->z;
     event.dir.z = 0.0f;
     event.dir.y = 0.0f;
     event.dir.x = 0.0f;
     event.id = *(int *)(body + 0x10);
-    event.object = p;
+    event.object = object;
     g_objectEventCallback(&event);
   }
-  object_release_group_slot(p);
-  float damage = object_get_scaled_damage(p);
+  object_release_group_slot(object);
+  float damage = object_get_scaled_damage(object);
   *(int *)(body + 0x10) = 0;
   if (*health > -0.5f && damage > float_epsilon_1e_6) {
     *health = *health - damage;
     if (*health < 0.01f) {
-      object_try_spawn_drop(p);
-      s[0] = 0;
-      s[0x28] = 0x81;
+      object_try_spawn_drop(object);
+      state[0] = GINGER_RUN_SUBSTATE;
+      state[0x28] = GINGER_DEFEATED;
       object_start_reaction_timer(body, -1.0f, 0, 0);
       *health = 0.0f;
       return;
     }
   }
-  Range_1E930 *range = (Range_1E930 *)s[9];
-  anim_play(p + 0x64, 1, range->start, range->end, *(int *)&range->speed, 0.2f);
-  range = (Range_1E930 *)s[9];
-  s[0] = 8;
-  object_start_reaction_timer(body, (float)(unsigned int)(range->end - range->start) / range->speed, 1, 1);
-  *(float *)(p + 0x17c) = 0.0f;
-  *(float *)(p + 0x180) = 1.0f;
-  *(float *)(p + 0x184) = 0.0f;
-  *(float *)(p + 0x188) = 0.0f;
-  *(float *)(p + 0x18c) = 0.0f;
-  *(float *)(p + 0x190) = 0.0f;
-  *(float *)(p + 0x194) = 0.0f;
-  *(float *)(p + 0x198) = 0.0f;
-  *(float *)(p + 0x19c) = 1.0f;
-  *(float *)(p + 0x1a0) = 0.0f;
+  Range_1E930 *clip = (Range_1E930 *)state[9];
+  anim_play(object + 0x64, 1, clip->start, clip->end, *(int *)&clip->speed, 0.2f);
+  clip = (Range_1E930 *)state[9];
+  state[0] = GINGER_HIT;
+  object_start_reaction_timer(body, (float)(unsigned int)(clip->end - clip->start) / clip->speed, 1, 1);
+  *(float *)(object + 0x17c) = 0.0f;
+  *(float *)(object + 0x180) = 1.0f;
+  *(float *)(object + 0x184) = 0.0f;
+  *(float *)(object + 0x188) = 0.0f;
+  *(float *)(object + 0x18c) = 0.0f;
+  *(float *)(object + 0x190) = 0.0f;
+  *(float *)(object + 0x194) = 0.0f;
+  *(float *)(object + 0x198) = 0.0f;
+  *(float *)(object + 0x19c) = 1.0f;
+  *(float *)(object + 0x1a0) = 0.0f;
 }
 #pragma optimize("", on)
 
