@@ -46,7 +46,6 @@ enum { GINGER_DEFEATED = 0x81 };
 
 struct GingerDamage {
     DamagePlayback playback;
-    char unk25[3];
     int hitType;
     float multiplier[10];
 };
