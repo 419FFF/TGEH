@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 #include "string.h"
+#include "model_slots.h"
+#include "node_hierarchy.h"
 
 struct S_0001B0D0_node { S_0001B0D0_node *next; int unk4; char *data; };
 struct Block1B820 { unsigned int w[0x44]; };
@@ -9,7 +11,8 @@ struct S_0001B0D0_st { int a, b, c; void *p; char flag; char z; };
 struct ModelPart_0001B0D0 { int mesh; int skin[15]; };
 struct Model_0001B0D0 { int unk0[3]; char name[32]; short refCount; unsigned short partCount; ModelPart_0001B0D0 parts[1]; };
 
-void model_acquire_animation_slot(int param_1)
+// Swap in a pooled mesh, reusing the eligible slot furthest through its animation if the pool is full.
+void model_acquire_animation_slot(int object)
 {
   int node_copy_front_matrix(...);
   int node_set_enabled(...);
@@ -22,67 +25,67 @@ void model_acquire_animation_slot(int param_1)
   int node_link(...);
   int anim_play(...);
   extern char D_0000FFFF;
-  int uVar1;
-  int iVar2;
-  unsigned int uVar4;
-  int iVar5;
-  int *piVar3;
-  int local_64;
-  int local_60;
-  float local_5c;
-  __declspec(align(16)) char local_50[64];
+  int parent;
+  int originalNode;
+  unsigned int slotIndex;
+  int slotBase;
+  int *owner;
+  int reuseIndex;
+  int meshField124;
+  float latestFrame;
+  __declspec(align(16)) char worldMatrix[64];
 
-  iVar5 = *(int *)(param_1 + 0x114);
-  uVar1 = **(int **)(*(int *)(param_1 + 0x2c) + 0x2c);
-  node_copy_front_matrix(*(int *)(param_1 + 0x2c), local_50);
-  node_set_enabled(*(int *)(param_1 + 0x2c), 0);
-  iVar2 = *(int *)(param_1 + 0x2c);
-  if (*(unsigned char *)(iVar2 + 0x22) == g_meshNodeType) {
-    local_60 = *(int *)(iVar2 + 0x124);
+  slotBase = *(int *)(object + 0x114);
+  parent = **(int **)(*(int *)(object + 0x2c) + 0x2c);
+  node_copy_front_matrix(*(int *)(object + 0x2c), worldMatrix);
+  node_set_enabled(*(int *)(object + 0x2c), 0);
+  originalNode = *(int *)(object + 0x2c);
+  if (*(unsigned char *)(originalNode + 0x22) == g_meshNodeType) {
+    meshField124 = *(int *)(originalNode + 0x124);
   } else {
-    int p = *(int *)(iVar2 + 0x28);
-    local_60 = 0;
-    while (p != 0) {
-      if (*(unsigned char *)(*(int *)p + 0x22) == g_meshNodeType) {
-        local_60 = *(int *)(*(int *)p + 0x124);
+    NodeChildLink *link = ((NodeHierarchy *)originalNode)->children;
+    meshField124 = 0;
+    while (link != 0) {
+      if (*(unsigned char *)(link->node + 0x22) == g_meshNodeType) {
+        meshField124 = *(int *)(link->node + 0x124);
         break;
       }
-      p = *(int *)(p + 0xc);
+      link = link->next;
     }
   }
-  local_64 = 0xff;
-  local_5c = -1.0f;
-  uVar4 = 0;
-  if (uVar4 < *(unsigned short *)(iVar5 + 0x2e)) {
-    piVar3 = (int *)(iVar5 + 0x6c);
+  reuseIndex = MODEL_SLOT_NONE;
+  latestFrame = -1.0f;
+  slotIndex = 0;
+  if (slotIndex < *(unsigned short *)(slotBase + MODEL_SLOT_COUNT_OFFSET)) {
+    owner = (int *)(slotBase + MODEL_SLOT_OWNER_OFFSET);
     do {
-      if (*piVar3 == 0) break;
-      if (*(int *)(*piVar3 + 0x140) == 0) {
-        float f = func_000A2310(piVar3 - 0xe);
-        if (f > local_5c) {
-          local_5c = f;
-          local_64 = uVar4;
+      if (*owner == 0) break;
+      if (*(int *)(*owner + 0x140) == 0) {
+        float frame = func_000A2310(owner - 0xe);
+        if (frame > latestFrame) {
+          latestFrame = frame;
+          reuseIndex = slotIndex;
         }
       }
-      uVar4 = uVar4 + 1;
-      piVar3 = piVar3 + 0x10;
-    } while (uVar4 < *(unsigned short *)(iVar5 + 0x2e));
+      slotIndex = slotIndex + 1;
+      owner = owner + 0x10;
+    } while (slotIndex < *(unsigned short *)(slotBase + MODEL_SLOT_COUNT_OFFSET));
   }
-  if (uVar4 >= *(unsigned short *)(iVar5 + 0x2e)) {
-    model_release_animation_slot(*(int *)(local_64 * 0x40 + 0x6c + iVar5));
-    uVar4 = local_64;
+  if (slotIndex >= *(unsigned short *)(slotBase + MODEL_SLOT_COUNT_OFFSET)) {
+    model_release_animation_slot(*(int *)(reuseIndex * MODEL_SLOT_SIZE + MODEL_SLOT_OWNER_OFFSET + slotBase));
+    slotIndex = reuseIndex;
   }
-  iVar5 = iVar5 + uVar4 * 0x40;
-  *(int *)(iVar5 + 0x6c) = param_1;
-  *(unsigned int *)(param_1 + 0x118) = uVar4;
-  mesh_set_subtree_field_124(*(int *)(iVar5 + 0x30), local_60);
-  node_set_enabled(*(int *)(iVar5 + 0x30), 1);
-  node_set_matrix(*(int *)(iVar5 + 0x30), local_50, 0);
-  node_commit_matrix(*(int *)(iVar5 + 0x30));
-  node_link(uVar1, *(int *)(iVar5 + 0x30), 8);
-  anim_play(iVar5 + 0x34, 1, 1, &D_0000FFFF, 0x41c00000, 0);
-  *(int *)(param_1 + 0x124) = *(int *)(param_1 + 0x2c);
-  *(int *)(param_1 + 0x2c) = *(int *)(iVar5 + 0x30);
+  slotBase = slotBase + slotIndex * MODEL_SLOT_SIZE;
+  *(int *)(slotBase + MODEL_SLOT_OWNER_OFFSET) = object;
+  *(unsigned int *)(object + 0x118) = slotIndex;
+  mesh_set_subtree_field_124(*(int *)(slotBase + MODEL_SLOT_MESH_OFFSET), meshField124);
+  node_set_enabled(*(int *)(slotBase + MODEL_SLOT_MESH_OFFSET), 1);
+  node_set_matrix(*(int *)(slotBase + MODEL_SLOT_MESH_OFFSET), worldMatrix, 0);
+  node_commit_matrix(*(int *)(slotBase + MODEL_SLOT_MESH_OFFSET));
+  node_link(parent, *(int *)(slotBase + MODEL_SLOT_MESH_OFFSET), 8);
+  anim_play(slotBase + MODEL_SLOT_ANIM_OFFSET, 1, 1, &D_0000FFFF, 0x41c00000, 0);
+  *(int *)(object + 0x124) = *(int *)(object + 0x2c);
+  *(int *)(object + 0x2c) = *(int *)(slotBase + MODEL_SLOT_MESH_OFFSET);
 }
 
 #pragma intrinsic(strcpy, strcat)
