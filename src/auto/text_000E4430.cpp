@@ -19,7 +19,7 @@ struct Trail
 };
 
 #pragma optimize("y", on)
-void func_000E4430(void *param)
+void trail_update(void *param)
 {
   int node_copy_front_matrix(...);
   int node_set_matrix(...);

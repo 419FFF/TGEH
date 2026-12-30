@@ -87,7 +87,7 @@ void func_00115100(int, char *);
 void mesh_get_bone_matrix(int, int, MtxE5 *);
 void func_000E3FF0(ShowE5 *, ObjE5 *);
 void func_000E4340(ShowE5 *);
-void func_000E4430(ShowE5 *);
+void trail_update(ShowE5 *);
 float angle_from_xz(float, float);
 void func_000475E0(MtxE5 *, Vec3E5 *, Vec3E5 *, float, float);
 char func_00040110();
@@ -246,7 +246,7 @@ void func_000E45C0(int unused, ShowE5 *show)
       }
       break;
     }
-    func_000E4430(show);
+    trail_update(show);
     if (show->visible) {
       Vec3E5 dir;
       float *frame;
