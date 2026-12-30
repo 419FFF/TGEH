@@ -3,7 +3,7 @@
 #include "ghidra.h"
 
 #pragma optimize("y", on)
-void _func_000A90F0(void)
+void update_counter_digit_wheels(void)
 {
   extern unsigned int D_00312DDC;
   extern int D_00312E0C[];
@@ -41,13 +41,13 @@ void _func_000A90F0(void)
 void func_000A9280(void)
 {
   int update_ceiling_fans(...);
-  int func_000A90F0(...);
+  int update_counter_digit_wheels(...);
   int func_001006C0(...);
   extern undefined4 D_00312E08;
   int func_000A89C0(...);
   int func_000A8AC0(...);
   update_ceiling_fans();
-  func_000A90F0();
+  update_counter_digit_wheels();
   func_001006C0(D_00312E08);
   func_000A89C0();
   func_000A8AC0();
