@@ -229,7 +229,7 @@ static __declspec(noinline) int func_0013E140(unsigned short key, S_0013E290 ver
 
 unsigned char mesh_format_is_static(unsigned int *a0) { return ((*a0 & 0x60000) == 0); }
 
-int func_0013E290(RenderKey *key)
+int get_mesh_vertex_shader(RenderKey *key)
 {
   unsigned short shader = func_0013DF30(key);
   unsigned int flags = key->flags;

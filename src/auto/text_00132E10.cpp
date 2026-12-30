@@ -329,7 +329,7 @@ void draw_indexed_mesh(RenderMesh *p)
   extern unsigned int g_triangles_drawn, g_vertices_drawn;
   void update_pad_matrices(int, int *);
   void __stdcall d3d_set_vertex_shader(int);
-  int func_0013E290(int *);
+  int get_mesh_vertex_shader(int *);
   void func_00138440(int);
   void __stdcall func_0014CEF0(int);
   void __stdcall func_0014D9F0(int, int, char *);
@@ -355,7 +355,7 @@ void draw_indexed_mesh(RenderMesh *p)
       p->setupShader(p, p->shaderData);
   } else {
     flags = p->flags;
-    r = func_0013E290(p->material);
+    r = get_mesh_vertex_shader(p->material);
     if (r != g_current_vertex_shader) {
       g_current_vertex_shader = r;
       d3d_set_vertex_shader(r);
