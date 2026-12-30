@@ -103,7 +103,7 @@ void _func_00024910(char *o)
   extern float frame_time;
   extern unsigned int frame_rate;
   extern char *D_00307DF8;
-  extern void (*D_002EAF80)(void *);
+  extern void (*g_objectEventCallback)(void *);
   Guard_24910 *s = *(Guard_24910 **)(o + 0x110);
   Matrix_24910 world;
   Matrix_24910 *playerMat;
@@ -479,7 +479,7 @@ void _func_00024910(char *o)
     q[0x24] = 0;
     func_0007C4C0(o);
     float *health = (float *)func_0009C7A0(o, D_001D28FC, 2);
-    if (health && D_002EAF80) {
+    if (health && g_objectEventCallback) {
       struct {
         int damage;
         char *actor;
@@ -492,7 +492,7 @@ void _func_00024910(char *o)
       ev.push.x = ev.push.y = ev.push.z = 0.0f;
       ev.damage = *(int *)(q + 0x10);
       ev.actor = o;
-      D_002EAF80(&ev);
+      g_objectEventCallback(&ev);
     }
     float damage = func_00011D40(o);
     *(float *)(q + 0x10) = 0.0f;

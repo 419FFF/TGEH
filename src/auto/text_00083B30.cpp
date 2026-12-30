@@ -51,9 +51,9 @@ void Mesh_UpdateUvsAndColors(int *self)
 #pragma optimize("s", on)
 void func_00083CE0(void) {
     extern void func_00083930(float);
-    extern void (*D_002EAF80)(float);
+    extern void (*g_objectEventCallback)(float);
     extern void (*D_001E4774)(int *);
-    D_002EAF80 = func_00083930;
+    g_objectEventCallback = func_00083930;
     D_001E4774 = Mesh_UpdateUvsAndColors;
 }
 #pragma optimize("", on)

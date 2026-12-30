@@ -93,7 +93,7 @@
 #endif
 #endif
   extern char *g_player;
-  extern void (*D_002EAF80)(int *);
+  extern void (*g_objectEventCallback)(int *);
   extern char D_001D5054[], D_001D34CC[];
   int node_copy_front_matrix(...), func_0012F7A0(...), func_001031C0(...), func_00103990(...), node_get_scene(...);
   int func_00069540(DropVec4 *, float, DropTris *, int);
@@ -377,7 +377,7 @@
 #else
         object_start_reaction_timer(p + 0x150, 1.0f, 1, 1);
 #endif
-        if (D_002EAF80)
+        if (g_objectEventCallback)
         {
           int matrix;
 #ifdef MSGDECL
@@ -398,7 +398,7 @@
           COPY_VEC3(&msg.pos, &b);
           msg.from = g_player;
           msg.to = p;
-          D_002EAF80((int *)&msg);
+          g_objectEventCallback((int *)&msg);
         }
         *(int *)q = 3;
         *(float *)(q + 0x2b0) = 0.0f;
@@ -609,7 +609,7 @@
     if (damage[0x24])
     {
       _func_0007C4C0(p);
-      if (D_002EAF80)
+      if (g_objectEventCallback)
       {
 #ifdef MSGDECL6
         MSGDECL6
@@ -618,7 +618,7 @@
         msg.dir.x = msg.dir.y = msg.dir.z = 0.0f;
         msg.from = *(char **)(p + 0x160);
         msg.to = p;
-        D_002EAF80((int *)&msg);
+        g_objectEventCallback((int *)&msg);
       }
       float amount = _func_00011D40(p);
       *(int *)(p + 0x160) = 0;

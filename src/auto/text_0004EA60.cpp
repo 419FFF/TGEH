@@ -271,7 +271,7 @@ void func_0004F310(int actor, int *st)
   typedef struct { float x, y, z; } Vec3;
   typedef struct { int type; int obj; Vec3 pos; Vec3 dir; } Msg;
   typedef struct { unsigned int start; unsigned int end; float fps; } Anim;
-  extern void (*D_002EAF80)(Msg *);
+  extern void (*g_objectEventCallback)(Msg *);
   extern float D_001D288C;
   extern float D_001D280C;
   extern float D_001D314C;
@@ -345,7 +345,7 @@ void func_0004F310(int actor, int *st)
   if (st[0x4d] != 0) {
     float damage;
 
-    if (D_002EAF80 != 0) {
+    if (g_objectEventCallback != 0) {
       Msg msg;
 
       msg.dir.x = msg.dir.y = msg.dir.z = 0.0f;
@@ -354,7 +354,7 @@ void func_0004F310(int actor, int *st)
       msg.pos.z = ((Vec3 *)(actor + 0x150))->z;
       msg.type = *(int *)(actor + 0x160);
       msg.obj = actor;
-      D_002EAF80(&msg);
+      g_objectEventCallback(&msg);
     }
     func_0004F290(actor);
     damage = func_00011D40(actor);

@@ -334,7 +334,7 @@ extern int g_player;
 extern float float_0_0, D_001D4788, D_001D4F2C, frame_time, D_001D27EC, D_001D2F24, D_001D2C00, D_001D29D8, D_001D39B4, D_001D290C, D_001D31C8, D_001D27F4, D_001D313C, D_001D2CE0, D_001D3F8C, D_001D2B64, float_0_1, D_001D37AC, D_001D4F28, D_001D4F24, D_001D4F20, D_001D29DC, D_001D288C, D_001D280C, D_001D314C;
 extern unsigned int frame_rate;
 extern char D_00307D6C;
-extern void (*D_002EAF80)(void *);
+extern void (*g_objectEventCallback)(void *);
 void node_get_front_matrix(int, void *);
 void node_copy_front_matrix(int, void *);
 void vec3_sub(float *, void *, void *);
@@ -876,7 +876,7 @@ done:
     q = (char *)(a + 0x150);
     if (q[0x24]) {
         q[0x24] = 0;
-        if (D_002EAF80) {
+        if (g_objectEventCallback) {
             struct { int damage; int actor; int pos[3]; float push[3]; } ev;
             ev.pos[0] = IN(q, 0);
             ev.pos[1] = IN(q, 4);
@@ -884,7 +884,7 @@ done:
             ev.push[0] = ev.push[1] = ev.push[2] = 0.0f;
             ev.damage = IN(q, 0x10);
             ev.actor = a;
-            D_002EAF80(&ev);
+            g_objectEventCallback(&ev);
         }
         func_0004F290(a);
         f = func_00011D40(a);

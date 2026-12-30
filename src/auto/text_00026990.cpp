@@ -293,7 +293,7 @@ void func_00027160(int obj)
 {
   extern float float_0_0;
   extern int D_00307DF8;
-  extern void (*D_002EAF80)(int *);
+  extern void (*g_objectEventCallback)(int *);
   int node_copy_front_matrix(...);
   int func_0012F7A0(...);
   int func_0012F420(...);
@@ -340,7 +340,7 @@ void func_00027160(int obj)
         h[0x24] = 1;
         *((int *) (h + 0x18)) = *(*((int **) (obj + 0x118)));
         *((int *) (h + 0x28)) = 1;
-        if (D_002EAF80 != 0)
+        if (g_objectEventCallback != 0)
         {
           s.c = 0.0f;
           s.b = 0.0f;
@@ -355,7 +355,7 @@ void func_00027160(int obj)
           s.z = player_pos[2];
           s.obj = obj;
           s.player = D_00307DF8;
-          D_002EAF80((int *) &s);
+          g_objectEventCallback((int *) &s);
         }
       }
     }

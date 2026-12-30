@@ -562165,6 +562165,7 @@
   "D_001E7D38": "text_wrap_width",
   "D_001E7D40": "text_wrap_enabled",
   "D_001E7D4C": "g_hit_hold_time",
+  "D_002EAF80": "g_objectEventCallback",
   "D_002EB5C0": "g_model_list",
   "D_002EB5CC": "g_model_cache",
   "D_002ED3EC": "model_cache_head",

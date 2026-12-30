@@ -218,7 +218,7 @@
         U8(a, 0x174) = 0;
         I32(a, 0x160) = 0;
         func_0004F290(a);
-        if (D_002EAF80) {
+        if (g_objectEventCallback) {
             CamEvent ev;
             *(int *)&ev.pos[0] = I32(a, 0x150);
             *(int *)&ev.pos[1] = I32(a, 0x154);
@@ -228,7 +228,7 @@
             ev.zero[0] = 0.0f;
             ev.id = I32(a, 0x160);
             ev.obj = a;
-            D_002EAF80(&ev);
+            g_objectEventCallback(&ev);
         }
         t = object_get_property(a, D_001D28FC, 2);
         if (t) {

@@ -74,7 +74,7 @@ extern float D_001D288C;
 extern float D_001D280C;
 extern float D_001D314C;
 extern char D_0000FFFF[];
-extern void (*D_002EAF80)(int *);
+extern void (*g_objectEventCallback)(int *);
 
 struct DropVec3 { float x, y, z; };
 struct DropVec4 { float x, y, z, w; };

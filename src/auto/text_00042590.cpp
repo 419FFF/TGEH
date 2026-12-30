@@ -68,7 +68,7 @@ extern int g_player, D_003227D0, D_003080FC;
 extern float frame_time, D_001D27EC, float_0_0, float_1_0, D_001D2B64, g_game_time, D_002EEA9C, D_001D3B18, D_001E3A48, D_001D2808, D_001D29F4, D_001D290C;
 extern char D_002EE758, D_00307CF8, D_002EEAAC, D_002EDDA0;
 extern unsigned char D_0031151C, D_00311512;
-extern void (*D_002EAF80)(void *);
+extern void (*g_objectEventCallback)(void *);
 extern unsigned int frame_rate;
 extern int D_002EDCB0, D_002EDCB4, D_002EDCB8;
 extern float D_002EDCA0, D_002EDCA4, D_002EDCA8;
@@ -244,7 +244,7 @@ void _func_00042590(int a)
                 *((char *)s + 0x1a0) = 1;
             if (!*((char *)s + 0x1a0))
                 object_start_reaction_timer(b, 0.5f, 1, 1);
-            if (D_002EAF80) {
+            if (g_objectEventCallback) {
                 Message msg;
                 msg.pos.x = *(float *)(a + 0x150);
                 msg.pos.y = *(float *)(a + 0x154);
@@ -254,7 +254,7 @@ void _func_00042590(int a)
                 msg.zero[0] = 0.0f;
                 msg.who = *(int *)(a + 0x160);
                 msg.obj = a;
-                D_002EAF80(&msg);
+                g_objectEventCallback(&msg);
             }
             break;
         case 0x3f:
@@ -268,7 +268,7 @@ void _func_00042590(int a)
                 *((char *)s + 0x1a0) = 1;
             if (!*((char *)s + 0x1a0))
                 object_start_reaction_timer((void *)(a + 0x150), 0.5f, 1, 1);
-            if (D_002EAF80) {
+            if (g_objectEventCallback) {
                 Message msg;
                 msg.pos.x = *(float *)(a + 0x150);
                 msg.pos.y = *(float *)(a + 0x154);
@@ -278,7 +278,7 @@ void _func_00042590(int a)
                 msg.zero[0] = 0.0f;
                 msg.who = *(int *)(a + 0x160);
                 msg.obj = a;
-                D_002EAF80(&msg);
+                g_objectEventCallback(&msg);
             }
             break;
         case 0x44:
@@ -349,7 +349,7 @@ void _func_00042590(int a)
                     object_start_reaction_timer(b, 2.0f, 1, 1);
                 else
                     object_start_reaction_timer(b, 2.0f, 0, 0);
-                if (D_002EAF80) {
+                if (g_objectEventCallback) {
                     Message msg;
                     msg.pos.x = ((float *)b)[0];
                     msg.pos.y = ((float *)b)[1];
@@ -359,7 +359,7 @@ void _func_00042590(int a)
                     msg.zero[0] = 0.0f;
                     msg.who = b[4];
                     msg.obj = a;
-                    D_002EAF80(&msg);
+                    g_objectEventCallback(&msg);
                 }
                 } else {
                     func_00099EB0(a + 0x170);

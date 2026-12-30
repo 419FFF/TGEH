@@ -33,7 +33,7 @@ void object_update_state(char* object)
     float func_00011D40(char*);
     extern char D_001D2A74, D_001D2A60, D_001D2A54, str_animation_frames_death;
     extern float D_001D27F4, frame_time, D_001D28E4, float_0_0, D_001D290C;
-    extern void (*D_002EAF80)(void*);
+    extern void (*g_objectEventCallback)(void*);
 
     __m128 aligned = _mm_setzero_ps();
     int* state = *(int**)(object + 0x110);
@@ -51,7 +51,7 @@ void object_update_state(char* object)
             state[0] = 3;
             object_start_reaction_timer(playback, 2.0f, 1, 1);
             playback[0x24] = 0;
-            if (D_002EAF80) {
+            if (g_objectEventCallback) {
                 int event[8];
                 event[2] = ((int*)playback)[0];
                 event[3] = ((int*)playback)[1];
@@ -59,7 +59,7 @@ void object_update_state(char* object)
                 ((float*)event)[5] = ((float*)event)[6] = ((float*)event)[7] = 0.0f;
                 event[0] = *(int*)(object + 0x160);
                 event[1] = (int)object;
-                D_002EAF80(event);
+                g_objectEventCallback(event);
             }
         }
         break;
@@ -138,7 +138,7 @@ void object_update_state(char* object)
                 object_start_reaction_timer(object + 0x150, duration / *(float*)(clip + 2), 0, 0);
                 state[0] = 6;
             }
-            if (D_002EAF80) {
+            if (g_objectEventCallback) {
                 int event[8];
                 event[2] = *(int*)(object + 0x150);
                 event[3] = *(int*)(object + 0x154);
@@ -146,7 +146,7 @@ void object_update_state(char* object)
                 ((float*)event)[5] = ((float*)event)[6] = ((float*)event)[7] = 0.0f;
                 event[0] = *(int*)(object + 0x160);
                 event[1] = (int)object;
-                D_002EAF80(event);
+                g_objectEventCallback(event);
             }
         }
         break;
@@ -229,7 +229,7 @@ void object_handle_damage_event(int param_1, int param_2)
   int object_start_reaction_timer(int, float, int, int);
   int anim_play(...);
   int object_get_property(...);
-  extern void (*D_002EAF80)(void *);
+  extern void (*g_objectEventCallback)(void *);
   extern undefined D_001D2AF8, D_001D2AE0, D_001D2910;
   struct Vec { float x, y, z; };
   struct Range { unsigned int start, end; float speed; };
@@ -237,7 +237,7 @@ void object_handle_damage_event(int param_1, int param_2)
   int body = param_1 + 0x150;
 
   if (*(int *)(param_2 + 0x20) == 6 || *(int *)(param_2 + 0x20) == 5) {
-    if (D_002EAF80 != 0) {
+    if (g_objectEventCallback != 0) {
       event.pos.x = ((Vec *)body)->x;
       event.pos.y = ((Vec *)body)->y;
       event.pos.z = ((Vec *)body)->z;
@@ -246,7 +246,7 @@ void object_handle_damage_event(int param_1, int param_2)
       event.dir.x = 0.0f;
       event.id = *(int *)(param_1 + 0x160);
       event.object = param_1;
-      D_002EAF80(&event);
+      g_objectEventCallback(&event);
     }
     float *scale = (float *)object_get_property(param_1, &D_001D2AF8, 2);
     if (*scale > 1.1f) {

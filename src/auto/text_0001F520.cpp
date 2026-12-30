@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include <xmmintrin.h>
-extern void (*_D_002EAF80)(void*);
+extern void (*g_objectEventCallback)(void*);
 extern int _D_00313B54;
 extern float _D_001D2808,_D_001D322C,frame_time;
 extern char _D_00307CF8,str_seen_heard_attack;
@@ -456,7 +456,7 @@ void enemy_brain_update(int self)
     if (*(char *)(self + 0x174)) {
         if (*(int *)(brain->unk70 + 0x604) != 0 || _func_000471B0(brain->unk70, (char *)brain + 0x140, 1)) {
             object_start_reaction_timer(msg, 0x3f800000, 0, 0);
-            if (_D_002EAF80) {
+            if (g_objectEventCallback) {
                 Event ev;
                 ev.pos.x = msg->pos.x;
                 ev.pos.y = msg->pos.y;
@@ -464,7 +464,7 @@ void enemy_brain_update(int self)
                 ev.dir.x = ev.dir.y = ev.dir.z = 0.0f;
                 ev.id = *(int *)(self + 0x160);
                 ev.obj = self;
-                _D_002EAF80(&ev);
+                g_objectEventCallback(&ev);
             }
             Anim *a = brain->hitAnim;
             if (a) {

@@ -9,7 +9,7 @@ void func_00057760(void *self)
 {
   struct Event { int msg; int obj; int pos[3]; float vel[3]; };
   typedef void (*Handler)(Event *);
-  extern Handler D_002EAF80;
+  extern Handler g_objectEventCallback;
   extern char D_001D387C[], D_001D2CA0[], D_001D28FC[];
   extern float frame_time, D_001D3F8C, float_0_0, D_001D288C, D_001D280C, D_001D314C, D_001D27EC;
   int *func_0009C7A0(int, void *, int);
@@ -189,7 +189,7 @@ void func_00057760(void *self)
     func_0004F290(p);
     func_0007C4C0(p);
     func_000912B0(p);
-    if (D_002EAF80) {
+    if (g_objectEventCallback) {
       Event e;
       e.pos[0] = *(int *)(p + 0x150);
       e.pos[1] = *(int *)(p + 0x154);
@@ -199,7 +199,7 @@ void func_00057760(void *self)
       e.vel[0] = 0;
       e.msg = *(int *)(p + 0x160);
       e.obj = p;
-      D_002EAF80(&e);
+      g_objectEventCallback(&e);
     }
     float damage = func_00011D40(p);
     float *health = (float *)func_0009C7A0(p, D_001D28FC, 0);

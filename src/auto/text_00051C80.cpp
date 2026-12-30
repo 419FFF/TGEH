@@ -53,7 +53,7 @@ struct CamEvent { int id; char *obj; float pos[3]; float zero[3]; };
 extern float float_1_0, frame_time, D_001D286C, D_001D2868, D_001D2874, float_0_0;
 extern float D_001D288C, D_001D280C, D_001D314C;
 extern int D_00307D04;
-extern void (*D_002EAF80)(CamEvent *);
+extern void (*g_objectEventCallback)(CamEvent *);
 extern char D_001D28FC[];
 void func_0012F7A0(Vec3 *, void *);
 void vec3_sub(Vec3 *, Vec3 *, Vec3 *);

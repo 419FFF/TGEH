@@ -56,7 +56,7 @@ extern char D_00307D6C;
 extern char D_001D4F74[];
 extern char D_0000FFFF[];
 #define LAST_FRAME ((int)D_0000FFFF)
-extern void (*D_002EAF80)(Event_4BAA0 *);
+extern void (*g_objectEventCallback)(Event_4BAA0 *);
 float func_0012E910(Vec2_4BAA0 *);
 void node_get_front_matrix(int, int *);
 void vec3_sub(Vec3_4BAA0 *, void *, void *);
@@ -545,7 +545,7 @@ update:
     if (taken->fired) {
         float damage;
         taken->fired = 0;
-        if (D_002EAF80) {
+        if (g_objectEventCallback) {
             Event_4BAA0 event;
             event.pos[0] = taken->pos[0];
             event.pos[1] = taken->pos[1];
@@ -555,7 +555,7 @@ update:
             event.unk_0x14 = 0.0f;
             event.damage = taken->damage;
             event.object = o;
-            D_002EAF80(&event);
+            g_objectEventCallback(&event);
         }
         func_0004F290(o);
         damage = func_00011D40(o);

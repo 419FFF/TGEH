@@ -137,7 +137,7 @@ extern char D_0000FFFF[];
 #define LAST_FRAME ((int)D_0000FFFF)
 extern char D_001D2CA0[]; extern int g_player; extern int D_0030809C; extern float frame_time;
 float *_func_0009C7A0(int, void *, int); float _func_00011D40(int); void _func_00028B40(int); void object_start_reaction_timer(int, float, int, int);
-extern void (*D_002EAF80)(void *); extern char D_001D28FC[]; extern float D_001D280C;
+extern void (*g_objectEventCallback)(void *); extern char D_001D28FC[]; extern float D_001D280C;
 struct Vec3_1E930 { float x, y, z; };
 struct Range_1E930 { int start, end; float speed; };
 struct Event_1E930 { int id; int object; Vec3_1E930 pos; Vec3_1E930 dir; };
@@ -177,7 +177,7 @@ static __declspec(noinline) void func_0001E930(int p, int *s)
   int body = p + 0x150;
   *(char *)(body + 0x24) = 0;
   float *health = _func_0009C7A0(p, D_001D28FC, 2);
-  if (D_002EAF80 != 0) {
+  if (g_objectEventCallback != 0) {
     Event_1E930 event;
     event.pos.x = ((Vec3_1E930 *)body)->x;
     event.pos.y = ((Vec3_1E930 *)body)->y;
@@ -187,7 +187,7 @@ static __declspec(noinline) void func_0001E930(int p, int *s)
     event.dir.x = 0.0f;
     event.id = *(int *)(body + 0x10);
     event.object = p;
-    D_002EAF80(&event);
+    g_objectEventCallback(&event);
   }
   _func_0004F290(p);
   float damage = _func_00011D40(p);

@@ -104,7 +104,7 @@ void _func_00058200(int actor)
     extern float frame_time, float_0_0, D_001D280C;
     struct Event { int msg; int obj; int pos[3]; float vel[3]; };
     typedef void (*Handler)(Event *);
-    extern Handler D_002EAF80;
+    extern Handler g_objectEventCallback;
     extern char D_0000FFFF;
     /* state block: [0] current state id, [1] pending target, [2]/[3]/[4]/[5] anim
        handles, [6] matrix source, [7] pointer to a Vec3, [8..] range data */
@@ -175,12 +175,12 @@ void _func_00058200(int actor)
     }
 
     /* A pending hit (flag at +0x174) that is far enough away fires the
-       callback in D_002EAF80 and starts the return sequence (state 6). */
+       callback in g_objectEventCallback and starts the return sequence (state 6). */
     if (*(char *)(actor + 0x174)) {
         *(char *)(actor + 0x174) = 0;
         *(int *)(actor + 0x160) = 0;
         if (func_00011D40(actor) > D_001D280C) {
-            if (D_002EAF80) {
+            if (g_objectEventCallback) {
                 Event e;
                 e.pos[0] = *(int *)(actor + 0x150);
                 e.pos[1] = *(int *)(actor + 0x154);
@@ -190,7 +190,7 @@ void _func_00058200(int actor)
                 e.vel[0] = 0;
                 e.msg = *(int *)(actor + 0x160);
                 e.obj = actor;
-                D_002EAF80(&e);
+                g_objectEventCallback(&e);
             }
             func_000A1D10(state[4], 1, 0, 0x14, 24.0f, 0.2f);
             state[0] = 6;
