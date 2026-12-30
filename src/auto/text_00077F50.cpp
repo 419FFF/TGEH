@@ -183,7 +183,7 @@ void func_00078540(int *mesh, int emitter)
   float func_00131760(void);
   float Sin(float);
   float Cos(float);
-  extern float D_001D27AC, D_001D4270, float_10_0, float_6_0, float_3_0, float_1_0, D_001D2A14;
+  extern float D_001D27AC, D_001D4270, float_10_0, float_6_0, float_3_0, float_1_0, float_8_0;
   extern float float_0_1, D_001D29D8, float_half, D_001D2C00;
   unsigned int i;
 
@@ -204,7 +204,7 @@ void func_00078540(int *mesh, int emitter)
   *(float *)(*(int *)(*mesh + 20) + 8) = func_00131760() * float_0_1 + float_half;
   *(float *)(*(int *)(*mesh + 20) + 12) = (func_00131760() + float_1_0) * D_001D2C00;
   for (i = 0; i < 40; i += 8) {
-    *(float *)(*(int *)(*mesh + 28) + i + 4) = (func_00131760() + float_1_0) * D_001D2A14;
+    *(float *)(*(int *)(*mesh + 28) + i + 4) = (func_00131760() + float_1_0) * float_8_0;
     *(float *)(*(int *)(*mesh + 28) + i) = *(float *)(*(int *)(*mesh + 28) + i + 4);
   }
   *(unsigned int *)(*(int *)(*mesh + 36)) = 0;
@@ -245,15 +245,15 @@ void _func_000787B0(int *mesh, int q)
   int func_0011CE50(int, float, float, float, float);
   int func_0011CFC0(int, float);
   float func_00131760(...);
-  extern float D_001D54E4, D_001D2A14, D_001D3F8C, float_1_0, float_3_0, float_0_1, float_half, D_001D2B64, frame_time, D_001D64CC, D_001D2B60;
+  extern float D_001D54E4, float_8_0, D_001D3F8C, float_1_0, float_3_0, float_0_1, float_half, D_001D2B64, frame_time, D_001D64CC, D_001D2B60;
   unsigned int i;
   float *c;
   *mesh = mesh_alloc(0x19, 0x19, 1, 5, 1);
   i = 0;
   do {
-    *(float *)(*(int *)(*mesh + 4) + i) = func_00131760() * D_001D54E4 - D_001D2A14;
+    *(float *)(*(int *)(*mesh + 4) + i) = func_00131760() * D_001D54E4 - float_8_0;
     *(float *)(*(int *)(*mesh + 4) + i + 4) = func_00131760() * D_001D3F8C;
-    float f = func_00131760() * D_001D54E4 - D_001D2A14;
+    float f = func_00131760() * D_001D54E4 - float_8_0;
     i += 12;
     *(float *)(*(int *)(*mesh + 4) + i - 4) = f;
   } while (i < 300);
@@ -401,7 +401,7 @@ found:
 void func_00078C90(int *emitter, int handle) {
     int mesh_alloc(...); float func_00131760(void); float func_0012EA60(...);
     int particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
-    extern float float_1_0, D_001D2B64, D_001D2A14, float_4_0, float_10_0;
+    extern float float_1_0, D_001D2B64, float_8_0, float_4_0, float_10_0;
     unsigned int i;
     *emitter = mesh_alloc(10, 4, 1, 1, 1);
     for (i = 0; i < 120; i += 12) {
@@ -414,9 +414,9 @@ void func_00078C90(int *emitter, int handle) {
     }
     i = 0;
     do {
-        *(float *)(*(int *)(*emitter + 12) + i) = func_00131760() * D_001D2A14 - float_4_0;
+        *(float *)(*(int *)(*emitter + 12) + i) = func_00131760() * float_8_0 - float_4_0;
         *(float *)(*(int *)(*emitter + 12) + i + 4) = func_00131760() * float_10_0;
-        *(float *)(*(int *)(*emitter + 12) + i + 8) = func_00131760() * D_001D2A14 - float_4_0;
+        *(float *)(*(int *)(*emitter + 12) + i + 8) = func_00131760() * float_8_0 - float_4_0;
         i += 12;
     } while (i < 48);
     *(unsigned int *)(*(int *)(*emitter + 20)) = 0x3f19999a;

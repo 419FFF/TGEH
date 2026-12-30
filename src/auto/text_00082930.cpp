@@ -19,7 +19,7 @@ struct Emitter823A0 { char pad[0x14c]; int frames; };
 void func_00082930(int *emitter, int *reset)
 {
   extern float float_0_1, D_001D27AC, D_001D29D8, D_001D2C00, float_4_0;
-  extern float float_1_0, D_001D2A14, float_10_0, D_001D3F88;
+  extern float float_1_0, float_8_0, float_10_0, D_001D3F88;
   float func_00131760(...);
   float Sin(float);
   float Cos(float);
@@ -51,7 +51,7 @@ void func_00082930(int *emitter, int *reset)
         ring_step = 0;
     }
     for (i = 0; i < 10; i++) {
-      particles->sizes[i].height = func_00131760() * D_001D3F88 + D_001D2A14;
+      particles->sizes[i].height = func_00131760() * D_001D3F88 + float_8_0;
       particles->sizes[i].width = particles->sizes[i].height;
     }
     func_0011CF30((char *)emitter + 0x54, 0x42b40000, 0x42b40000);
@@ -69,7 +69,7 @@ void func_00082930(int *emitter, int *reset)
       ring_step = 0;
   }
   for (i = 0; i < 10; i++) {
-    particles->sizes[i].height = func_00131760() * D_001D2A14 + float_4_0;
+    particles->sizes[i].height = func_00131760() * float_8_0 + float_4_0;
     particles->sizes[i].width = particles->sizes[i].height;
   }
   func_0011CF30((char *)emitter + 0x54, 0x42200000, 0x42200000);

@@ -103,13 +103,13 @@ void func_00085900(int *mesh, unsigned gfx)
 {
  int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
  float func_00131760(void);
- extern float float_half,float_3_0,float_4_0,D_001D2A14,D_001D54E4;
+ extern float float_half,float_3_0,float_4_0,float_8_0,D_001D54E4;
  *mesh=mesh_alloc(1,15,10,5,1);
  *(unsigned*)(*(int*)(*mesh+4))=0;*(unsigned*)(*(int*)(*mesh+4)+4)=0;*(unsigned*)(*(int*)(*mesh+4)+8)=0;
  unsigned offset=0;
  do{
  *(float*)(*(int*)(*mesh+12)+offset)=(func_00131760()-float_half)*float_3_0;
- *(float*)(*(int*)(*mesh+12)+offset+4)=func_00131760()*float_4_0+D_001D2A14;
+ *(float*)(*(int*)(*mesh+12)+offset+4)=func_00131760()*float_4_0+float_8_0;
  *(float*)(*(int*)(*mesh+12)+offset+8)=(func_00131760()-float_half)*float_3_0;
  offset+=12;
  }while(offset<180);
@@ -154,7 +154,7 @@ void func_00085900(int *mesh, unsigned gfx)
 *(unsigned*)(*(int*)(*mesh+20)+152)=0x3f79f9fa;
 *(unsigned*)(*(int*)(*mesh+20)+156)=0x3f800000;
 offset=0;do{
- *(float*)(*(int*)(*mesh+28)+offset+4)=func_00131760()*D_001D54E4+D_001D2A14;
+ *(float*)(*(int*)(*mesh+28)+offset+4)=func_00131760()*D_001D54E4+float_8_0;
  *(unsigned*)(*(int*)(*mesh+28)+offset)=*(unsigned*)(*(int*)(*mesh+28)+offset+4);
  offset+=8;
  }while(offset<40);

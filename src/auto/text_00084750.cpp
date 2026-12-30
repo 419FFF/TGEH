@@ -154,7 +154,7 @@ void func_000850A0(int param_1, int *param_2)
 {
   extern float float_half;
   extern float D_001D2B64;
-  extern float D_001D2A14;
+  extern float float_8_0;
   extern float float_4_0;
   extern float float_10_0;
   extern float D_001D54E4;
@@ -174,7 +174,7 @@ void func_000850A0(int param_1, int *param_2)
 
     for (i = 0; i < 0x28; i += 8)
     {
-      *((float *) ((i + (*((int *) (iVar2 + 0x1c)))) + 4)) = (func_00131760() * D_001D2A14) + float_4_0;
+      *((float *) ((i + (*((int *) (iVar2 + 0x1c)))) + 4)) = (func_00131760() * float_8_0) + float_4_0;
       *((int *) ((*((int *) (iVar2 + 0x1c))) + i)) = *((int *) (((*((int *) (iVar2 + 0x1c))) + 4) + i));
     }
 
@@ -191,7 +191,7 @@ void func_000850A0(int param_1, int *param_2)
 
   for (i = 0; i < 0x28; i += 8)
   {
-    *((float *) ((i + (*((int *) (iVar2 + 0x1c)))) + 4)) = (func_00131760() * D_001D54E4) + D_001D2A14;
+    *((float *) ((i + (*((int *) (iVar2 + 0x1c)))) + 4)) = (func_00131760() * D_001D54E4) + float_8_0;
     *((int *) ((*((int *) (iVar2 + 0x1c))) + i)) = *((int *) (((*((int *) (iVar2 + 0x1c))) + 4) + i));
   }
 

@@ -562119,6 +562119,7 @@
   "D_001D2940": "str_seen_heard_attack",
   "D_001D2968": "sAnimationFramesStand",
   "D_001D29E0": "float_0_1",
+  "D_001D2A14": "float_8_0",
   "D_001D2A2C": "float_4_0",
   "D_001D2A3C": "str_animation_frames_death",
   "D_001D2AE0": "prop_animation_frames_hit",

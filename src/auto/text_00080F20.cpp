@@ -140,7 +140,7 @@ void build_small_random_mesh(int *mesh_out, int render_state)
   extern float D_001D2C00;
   extern float float_1_0;
   extern float D_001D28C0;
-  extern float D_001D2A14;
+  extern float float_8_0;
   int particle_clear_channels(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
@@ -179,7 +179,7 @@ void build_small_random_mesh(int *mesh_out, int render_state)
   *(int *)(*(int *)(*mesh_out + 0x14) + 0xc) = 0x3f000000;
   off = 0;
   do {
-    *(float *)(off + *(int *)(*mesh_out + 0x1c)) = (func_00131760() + float_1_0) * D_001D2A14;
+    *(float *)(off + *(int *)(*mesh_out + 0x1c)) = (func_00131760() + float_1_0) * float_8_0;
     src = (int *)(*(int *)(*mesh_out + 0x1c) + off);
     handle = *(int *)(*mesh_out + 0x1c) + off;
     off = off + 8;

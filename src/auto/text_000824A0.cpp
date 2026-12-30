@@ -46,7 +46,7 @@ void func_000824C0(int p)
 void func_00082570(int *mesh, unsigned obj) {
  int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
  float func_00131760(void); float Sin(float);float Cos(float);
- extern float float_0_1,D_001D4270,float_1_0,D_001D3F88,D_001D2A14;
+ extern float float_0_1,D_001D4270,float_1_0,D_001D3F88,float_8_0;
  *mesh=mesh_alloc(20,20,1,10,4);
  float angle; volatile float row=0; int i=0;unsigned offset=0;
  do {
@@ -77,7 +77,7 @@ void func_00082570(int *mesh, unsigned obj) {
  *(unsigned*)(*(int*)(*mesh+20)+12)=0x3e99999a;
  offset=0;
  do {
- *(float*)(*(int*)(*mesh+28)+offset+4)=func_00131760()*D_001D3F88+D_001D2A14;
+ *(float*)(*(int*)(*mesh+28)+offset+4)=func_00131760()*D_001D3F88+float_8_0;
  *(unsigned*)(*(int*)(*mesh+28)+offset)=*(unsigned*)(*(int*)(*mesh+28)+offset+4);
  offset+=8;
  }while(offset<80);

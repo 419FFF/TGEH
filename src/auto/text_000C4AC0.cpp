@@ -145,7 +145,7 @@ void node_set_matrix(int, float *, int);
 void node_commit_matrix(int);
 extern int D_00314FF4, D_00314FF8, D_00315000, D_00315010, D_00315014, D_00314F00;
 extern float D_00314FE4, float_0_0, D_001D9CF4, D_001D9CF0, D_00314F60, D_00314F64, D_00314F68, D_00314F80, D_00314F84, D_00314F88;
-extern float D_00314FB4, D_00314FB8, D_00314FBC_f, D_00314FCC, D_00314FD0, D_00314FD4, D_001D9CC8, D_001D41D4, D_001D5050, D_001D9CC4, D_00314FE0, D_001D2A14, D_00314F9C, D_00314FA0, D_00314FA4, D_00314FDC, D_00314FD8, float_half;
+extern float D_00314FB4, D_00314FB8, D_00314FBC_f, D_00314FCC, D_00314FD0, D_00314FD4, D_001D9CC8, D_001D41D4, D_001D5050, D_001D9CC4, D_00314FE0, float_8_0, D_00314F9C, D_00314FA0, D_00314FA4, D_00314FDC, D_00314FD8, float_half;
 extern char D_0000FFFB[];
 // Per-frame update of the transforms of the scene's moving objects: aims the two first objects
 // at their positions (their sway is in D_00314FE4), sets the others from the animated offsets and
