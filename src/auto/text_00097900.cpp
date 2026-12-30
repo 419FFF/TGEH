@@ -89,7 +89,7 @@ void __stdcall func_0014B4E0(int *);
 void __stdcall func_0014CD60(int, int, int);
 void __stdcall d3d_set_vertex_shader(int);
 void __stdcall func_0014BD70(int, int);
-void __stdcall func_0014D9F0(int, int, int);
+void __stdcall d3d_draw_indexed_vertices(int, int, int);
 void __stdcall func_0014DF80(int);
 int __stdcall func_0014B450(int);
 void __stdcall func_0014E230(int, unsigned *);
@@ -203,7 +203,7 @@ static __forceinline void DrawShadows() {
     func_0014CD60(0, lastMesh[62], 16);
     d3d_set_vertex_shader(0x42);
     func_0014BD70(lastMesh[63], 0);
-    func_0014D9F0(5, lastMesh[66] / 3 * 3, D_00159EE4);
+    d3d_draw_indexed_vertices(5, lastMesh[66] / 3 * 3, D_00159EE4);
   }
   CUT(4)
   SET_RS(D_00332468, D_00159F00, 1, 2)
@@ -586,7 +586,7 @@ void _func_00097900(void) {
       func_0014CD60(0, lastMesh[62], 16);
       d3d_set_vertex_shader(0x42);
       func_0014BD70(lastMesh[63], 0);
-      func_0014D9F0(5, lastMesh[66] / 3 * 3, D_00159EE4);
+      d3d_draw_indexed_vertices(5, lastMesh[66] / 3 * 3, D_00159EE4);
     }
     SET_RS(D_00332468, D_00159F00, 1, 2)
     SET_RS(D_00332464, D_00159EFC, 1, 2)

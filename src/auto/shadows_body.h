@@ -78,7 +78,7 @@
     func_0014CD60(0, lastMesh[62], 16);
     d3d_set_vertex_shader(0x42);
     func_0014BD70(lastMesh[63], 0);
-    func_0014D9F0(5, lastMesh[66] / 3 * 3, D_00159EE4);
+    d3d_draw_indexed_vertices(5, lastMesh[66] / 3 * 3, D_00159EE4);
   }
   CUT(4)
   SET_RS(D_00332468, D_00159F00, 1, 2)
@@ -523,7 +523,7 @@
     func_0014CD60(0, lastMesh[62], 16);
     d3d_set_vertex_shader(0x42);
     func_0014BD70(lastMesh[63], 0);
-    func_0014D9F0(5, lastMesh[66] / 3 * 3, D_00159EE4);
+    d3d_draw_indexed_vertices(5, lastMesh[66] / 3 * 3, D_00159EE4);
   }
   SET_RS(D_00332468, D_00159F00, 1, 2)
   SET_RS(D_00332464, D_00159EFC, 1, 2)

@@ -332,7 +332,7 @@ void draw_indexed_mesh(RenderMesh *p)
   int get_mesh_vertex_shader(int *);
   void func_00138440(int);
   void __stdcall func_0014CEF0(int);
-  void __stdcall func_0014D9F0(int, int, char *);
+  void __stdcall d3d_draw_indexed_vertices(int, int, char *);
   void func_0013BF80(void);
   unsigned int k = 0;
   unsigned int n = 0;
@@ -372,7 +372,7 @@ void draw_indexed_mesh(RenderMesh *p)
     }
     for (k = 0; k < p->batchCount; k++) {
       upload_skin_batch_matrices((int *)(p->batches + k * 0x38));
-      func_0014D9F0(5, *(int *)(p->batches + k * 0x38) * 3, p->indexData + n * 6);
+      d3d_draw_indexed_vertices(5, *(int *)(p->batches + k * 0x38) * 3, p->indexData + n * 6);
       n += *(int *)(p->batches + k * 0x38);
     }
     if (D_001E82A8 != 0) {
@@ -380,7 +380,7 @@ void draw_indexed_mesh(RenderMesh *p)
       func_0014CEF0(0);
     }
   } else {
-    func_0014D9F0(5, p->indexCount, p->indexData);
+    d3d_draw_indexed_vertices(5, p->indexCount, p->indexData);
     if (p->customVertexShader != 0) {
       if (D_001E82A8 != 0) {
         D_001E82A8 = 0;
