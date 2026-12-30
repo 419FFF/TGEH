@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include <xmmintrin.h>
+#include "explosion_pool.h"
 struct V3 { float x, y, z; };
 /* The mesh_alloc() block for particles: five (count, array) pairs. */
 struct ParticleMesh {
@@ -120,6 +121,7 @@ void func_0007DFF0(void) {
 
 void func_0007E050(void) { extern int str_explode_system; int func_0011D0E0(...); func_0011D0E0((int)&str_explode_system); }
 
+// Prepare five inactive explosion meshes with a separate cloud particle system for each.
 void explosion_pool_init(void)
 {
   extern int str_cloud_tga, str_cloud_tga_04, str_cloud_tga_08, str_cloud_tga_0c;
@@ -132,46 +134,48 @@ void explosion_pool_init(void)
   int particle_mesh_set_system(...);
   int particle_system_stop(...);
   int node_link(...);
-  int a[61];
-  unsigned int k;
-  int r;
-  for (k = 0; k < 0x50; k += 0x10) {
-    int *p = a;
-    for (r = 0x3d; r != 0; r--)
-      *p++ = 0;
-    a[36] = 2;
-    a[37] = 2;
-    a[0] = str_cloud_tga;
-    a[1] = str_cloud_tga_04;
-    a[2] = str_cloud_tga_08;
-    a[46] = 4;
-    a[47] = 5;
-    a[32] = 0;
-    a[33] = 0;
-    a[34] = 0;
-    a[35] = 0;
-    a[42] = 3;
-    a[43] = 3;
-    a[44] = 3;
-    a[45] = 3;
-    a[48] = 0;
-    a[54] = 0;
-    a[53] = 0;
-    a[55] = 0;
-    a[60] = 10;
-    a[57] = 0x1e;
-    a[3] = str_cloud_tga_0c;
-    *(short *)&a[4] = str_cloud_tga_10;
-    a[59] = 0x58;
-    r = particle_mesh_create(&str_explosion_mesh, a);
-    *(int *)(g_explosionMeshes + k) = r;
-    r = particle_system_create(&str_explode_system, 0x1e, r, *(int *)(r + 0x14c));
-    *(int *)(g_explosionSystems + k) = r;
-    particle_mesh_set_system(*(int *)(g_explosionMeshes + k), r);
-    particle_system_stop(*(int *)(g_explosionSystems + k));
-    *(int *)(g_explosionLastUsed + k) = 1;
-    *(int *)(g_explosionActive + k) = 0;
-    node_link(g_sceneRootNode, *(int *)(g_explosionMeshes + k), 8);
+  int config[PARTICLE_MESH_CONFIG_WORDS];
+  unsigned int offset;
+  int result;
+
+  for (offset = 0; offset < sizeof(ExplosionSlot) * EXPLOSION_SLOT_COUNT; offset += sizeof(ExplosionSlot)) {
+    int *word = config;
+    for (result = PARTICLE_MESH_CONFIG_WORDS; result != 0; result--)
+      *word++ = 0;
+    config[36] = 2;
+    config[37] = 2;
+    config[0] = str_cloud_tga;
+    config[1] = str_cloud_tga_04;
+    config[2] = str_cloud_tga_08;
+    config[46] = 4;
+    config[47] = 5;
+    config[32] = 0;
+    config[33] = 0;
+    config[34] = 0;
+    config[35] = 0;
+    config[42] = 3;
+    config[43] = 3;
+    config[44] = 3;
+    config[45] = 3;
+    config[48] = 0;
+    config[54] = 0;
+    config[53] = 0;
+    config[55] = 0;
+    config[60] = 10;
+    config[PARTICLE_MESH_COUNT] = EXPLOSION_PARTICLE_COUNT;
+    config[3] = str_cloud_tga_0c;
+    *(short *)&config[4] = str_cloud_tga_10;
+    config[PARTICLE_MESH_STRIDE] = EXPLOSION_PARTICLE_SIZE;
+
+    result = particle_mesh_create(&str_explosion_mesh, config);
+    *(int *)(g_explosionMeshes + offset) = result;
+    result = particle_system_create(&str_explode_system, EXPLOSION_PARTICLE_COUNT, result, *(int *)(result + 0x14c));
+    *(int *)(g_explosionSystems + offset) = result;
+    particle_mesh_set_system(*(int *)(g_explosionMeshes + offset), result);
+    particle_system_stop(*(int *)(g_explosionSystems + offset));
+    *(int *)(g_explosionLastUsed + offset) = 1;
+    *(int *)(g_explosionActive + offset) = 0;
+    node_link(g_sceneRootNode, *(int *)(g_explosionMeshes + offset), 8);
   }
   g_explosionSequence = 1;
 }
