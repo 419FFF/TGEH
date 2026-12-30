@@ -230,7 +230,7 @@ void object_handle_damage_event(int param_1, int param_2)
   int anim_play(...);
   int object_get_property(...);
   extern void (*g_objectEventCallback)(void *);
-  extern undefined prop_current_health, D_001D2AE0, D_001D2910;
+  extern undefined prop_current_health, prop_animation_frames_hit, D_001D2910;
   struct Vec { float x, y, z; };
   struct Range { unsigned int start, end; float speed; };
   struct { int id; int object; Vec pos; Vec dir; } event;
@@ -251,7 +251,7 @@ void object_handle_damage_event(int param_1, int param_2)
     float *scale = (float *)object_get_property(param_1, &prop_current_health, 2);
     if (*scale > 1.1f) {
       *scale = *scale - 1.0f;
-      Range *range = (Range *)object_get_property(param_1, &D_001D2AE0, 0);
+      Range *range = (Range *)object_get_property(param_1, &prop_animation_frames_hit, 0);
       anim_play(param_1 + 0x64, 1, range->start, range->end, *(int *)&range->speed, 0x3dcccccd);
       object_start_reaction_timer(body, (float)(range->end - range->start) / range->speed, 1, 1);
       *(int *)(param_2 + 0x20) = 9;
