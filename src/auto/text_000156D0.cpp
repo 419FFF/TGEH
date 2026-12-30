@@ -224,7 +224,7 @@ void _func_00015BC0(int object)
   *(float *)(object + 0x198) = 1.0f;
   *(float *)(object + 0x1a0) = 1.0f;
 }
-void _func_00015DA0(int param_1, int param_2)
+void object_handle_damage_event(int param_1, int param_2)
 {
   int func_000120B0(int, float, int, int);
   int anim_play(...);

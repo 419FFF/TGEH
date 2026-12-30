@@ -80,7 +80,7 @@ void func_00015F30(char *a)
   char func_00048AE0(char *, float *, float *);
   void func_000475E0(float *, float *, float *, float, int);
   void object_snap_to_ground(char *, float *, float *, int, int, float, int);
-  void func_00015DA0(char *, Mover *);
+  void object_handle_damage_event(char *, Mover *);
   void func_000476A0(char *, float *, float *);
   __declspec(align(16)) float camMtx[16];
   __declspec(align(16)) float out[16];
@@ -313,7 +313,7 @@ void func_00015F30(char *a)
   }
   node_set_matrix(*(int *)(a + 0x2c), out, 1);
   if (a[0x174])
-    func_00015DA0(a, s);
+    object_handle_damage_event(a, s);
 }
 
 void _func_00016940(int param_1) { extern int D_00307D10; int _func_000487A0(int,int); int heap_free(int); int object=*(int *)(param_1+0x110); _func_000487A0(D_00307D10,*(int *)(object+0x3c)); heap_free(object); }

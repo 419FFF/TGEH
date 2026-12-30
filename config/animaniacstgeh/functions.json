@@ -562267,6 +562267,7 @@
   "func_00011CB0": "MatrixStore",
   "func_00012DC0": "init_actor_states",
   "func_000156D0": "object_update_state",
+  "func_00015DA0": "object_handle_damage_event",
   "func_00017A20": "enemy_ai_update",
   "func_00017FF0": "object_setup_combat_state",
   "func_00018EB0": "enemy_watch_update",
