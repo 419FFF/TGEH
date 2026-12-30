@@ -422,7 +422,7 @@ void shadow_system_init(int texture, int size)
   D_003311D0 = 1.0f;
 }
 #pragma optimize("y", off)
-void _func_001244D0(void){ extern unsigned char D_0033151C; extern int D_00331514,D_0033136C; extern ShadowCamera *D_00331368,*D_0033150C; extern unsigned g_shadowSlotCount,D_00331518; extern int D_003311D8[]; if(D_0033151C)heap_free(D_00331514);func_00129C90(D_0033136C);func_00110760((int)D_00331368);func_00110760((int)D_0033150C);for(unsigned i=0;i<g_shadowSlotCount;i++){int p=D_003311D8[i];if(*(int*)(p+0x70))heap_free(*(int*)(p+0x70));func_00133BB0(*(int*)(p+0xc));*(int*)(p+0xc)=0;heap_free(p);}g_shadowSlotCount=0;D_00331518=0;}
+void _func_001244D0(void){ extern unsigned char D_0033151C; extern int D_00331514,D_0033136C; extern ShadowCamera *D_00331368,*D_0033150C; extern unsigned g_shadowSlotCount,D_00331518; extern int g_shadowSlots[]; if(D_0033151C)heap_free(D_00331514);func_00129C90(D_0033136C);func_00110760((int)D_00331368);func_00110760((int)D_0033150C);for(unsigned i=0;i<g_shadowSlotCount;i++){int p=g_shadowSlots[i];if(*(int*)(p+0x70))heap_free(*(int*)(p+0x70));func_00133BB0(*(int*)(p+0xc));*(int*)(p+0xc)=0;heap_free(p);}g_shadowSlotCount=0;D_00331518=0;}
 
 #pragma optimize("y", on)
 void shadow_submit_caster(int *param_1, int param_2)
@@ -462,7 +462,7 @@ void shadow_submit_caster(int *param_1, int param_2)
   float vec4_dot(...);
   float func_0012E940(...);
   extern unsigned g_shadowSlotCount;
-  extern int* D_003311D8[];
+  extern int* g_shadowSlots[];
   ShadowSlot* func_00116A90(...);
   int texture_create_2d(...);
   extern int D_00331520;
@@ -491,7 +491,7 @@ void shadow_submit_caster(int *param_1, int param_2)
   if (!(p->flags & 0x10) && f > p->maxDist) return;
   e = p->object;
   for (i = 0; i < g_shadowSlotCount; i++) {
-    s = (ShadowSlot *)D_003311D8[i];
+    s = (ShadowSlot *)g_shadowSlots[i];
     if (s->owner == param_2 && s->object == e) goto found;
   }
   s = func_00116A90(0x80, 1, 1);
@@ -503,7 +503,7 @@ void shadow_submit_caster(int *param_1, int param_2)
   s->unk_0x70 = 0;
   s->unk_0x6D = 1;
   s->dist = 1000000.0f;
-  D_003311D8[i] = (int *)s;
+  g_shadowSlots[i] = (int *)s;
   g_shadowSlotCount++;
 found:
   s->frame = D_00331520;
