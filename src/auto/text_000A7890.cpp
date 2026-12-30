@@ -218,7 +218,7 @@ int func_000A7D70(void) {
 void func_000A7D80(void)
 {
   int remove_area_link_by_name(...);
-  extern undefined D_001D7940;
+  extern undefined g_areaNameCenter;
   extern undefined D_001D7948;
   extern undefined D_001D7934;
   extern undefined D_001D7928;
@@ -242,9 +242,9 @@ void func_000A7D80(void)
   undefined4 uVar1;
   int iVar2;
   
-  remove_area_link_by_name(((undefined *)&D_001D7940),((undefined *)&D_001D7948));
-  remove_area_link_by_name(((undefined *)&D_001D7940),((undefined *)&D_001D7934));
-  remove_area_link_by_name(((undefined *)&D_001D7940),((undefined *)&D_001D7928));
+  remove_area_link_by_name(((undefined *)&g_areaNameCenter),((undefined *)&D_001D7948));
+  remove_area_link_by_name(((undefined *)&g_areaNameCenter),((undefined *)&D_001D7934));
+  remove_area_link_by_name(((undefined *)&g_areaNameCenter),((undefined *)&D_001D7928));
   uVar1 = find_object_by_name(((undefined *)&D_001D7918));
   object_activate(uVar1);
   uVar1 = find_object_by_name(((undefined *)&D_001D7908));
@@ -297,7 +297,7 @@ void func_000A7FB0(void)
   int remove_area_link_by_name(...);
   int find_area_by_name(...);
   int add_manual_area_link(...);
-  extern char D_001D7928, D_001D79F8, D_001D79EC, D_001D7990, D_001D7988, D_001D79E0, D_001D79D4, D_001D79C8, D_001D7960, D_001D7958, D_001D79BC, D_001D79B4, D_001D7940, D_001D72DC;
+  extern char D_001D7928, D_001D79F8, D_001D79EC, D_001D7990, D_001D7988, D_001D79E0, D_001D79D4, D_001D79C8, D_001D7960, D_001D7958, D_001D79BC, D_001D79B4, g_areaNameCenter, D_001D72DC;
 
   remove_area_link_by_name(&D_001D79F8, &D_001D7928);
   add_manual_area_link(find_area_by_name(&D_001D79F8), find_area_by_name(&D_001D79EC));
@@ -311,7 +311,7 @@ void func_000A7FB0(void)
   add_manual_area_link(find_area_by_name(&D_001D79D4), find_area_by_name(&D_001D7988));
   remove_area_link_by_name(&D_001D79BC, &D_001D79E0);
   remove_area_link_by_name(&D_001D79BC, &D_001D79B4);
-  add_manual_area_link(find_area_by_name(&D_001D79BC), find_area_by_name(&D_001D7940));
+  add_manual_area_link(find_area_by_name(&D_001D79BC), find_area_by_name(&g_areaNameCenter));
   add_manual_area_link(find_area_by_name(&D_001D79BC), find_area_by_name(&D_001D79C8));
   add_manual_area_link(find_area_by_name(&D_001D79BC), find_area_by_name(&D_001D7960));
   add_manual_area_link(find_area_by_name(&D_001D79BC), find_area_by_name(&D_001D7958));
