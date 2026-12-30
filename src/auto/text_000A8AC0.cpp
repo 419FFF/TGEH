@@ -6,6 +6,7 @@ union A8AC0Work {
  int pointer;
 };
 #include "ghidra.h"
+#include "ceiling_fans.h"
 
 // Drives a moving platform along its rail path (D_00313048). State 1 waits for the
 // trigger timer, then starts the ride: it builds the frame at the start of the path
@@ -105,12 +106,13 @@ void __cdecl _func_000A8E00(void)
     _func_00100730(_D_00312E08);
 }
 
+// Spin each fan about its pivot using the original transform to avoid accumulating drift.
 void update_ceiling_fans(void)
 {
   extern int g_fanTransformsCached;
-  extern int g_fanBaseMatrices[8][4][4];
-  extern int g_fanNodes[8];
-  extern float g_fanAngles[8], g_fanSpeeds[8];
+  extern int g_fanBaseMatrices[CEILING_FAN_COUNT][4][4];
+  extern int g_fanNodes[CEILING_FAN_COUNT];
+  extern float g_fanAngles[CEILING_FAN_COUNT], g_fanSpeeds[CEILING_FAN_COUNT];
   int node_copy_front_matrix(...);
   int func_0012F120(...);
   int matrix_set_euler_rotation(...);
@@ -118,50 +120,50 @@ void update_ceiling_fans(void)
   int MatrixMultiplyInPlace(...);
   int func_0012E590(...);
   int node_set_matrix(...);
-  unsigned int i;
-  int *src;
-  volatile float angle;
-  float sum;
-  __declspec(align(16)) int m[4][4];
-  char rot[64];
+  unsigned int fan;
+  int *base;
+  volatile float angleBeforeWrap;
+  float nextAngle;
+  __declspec(align(16)) int transform[4][4];
+  char rotation[64];
 
   if (g_fanTransformsCached == 0) {
-    for (i = 0; i < 8; i++) {
-      g_fanAngles[i] = 0.0f;
-      node_copy_front_matrix(g_fanNodes[i], g_fanBaseMatrices[i]);
+    for (fan = 0; fan < CEILING_FAN_COUNT; fan++) {
+      g_fanAngles[fan] = 0.0f;
+      node_copy_front_matrix(g_fanNodes[fan], g_fanBaseMatrices[fan]);
     }
     g_fanTransformsCached = 1;
   }
-  for (i = 0; i < 8; i++) {
-    sum = g_fanSpeeds[i] * 0.08f + g_fanAngles[i];
-    angle = sum;
-    g_fanAngles[i] = sum;
-    if (angle > 6.28318548f) {
-      g_fanAngles[i] = angle - 6.28318548f;
+  for (fan = 0; fan < CEILING_FAN_COUNT; fan++) {
+    nextAngle = g_fanSpeeds[fan] * 0.08f + g_fanAngles[fan];
+    angleBeforeWrap = nextAngle;
+    g_fanAngles[fan] = nextAngle;
+    if (angleBeforeWrap > 6.28318548f) {
+      g_fanAngles[fan] = angleBeforeWrap - 6.28318548f;
     }
-    func_0012F120(rot);
-    matrix_set_euler_rotation(rot, 0, *(int *)&g_fanAngles[i], 0);
-    src = g_fanBaseMatrices[i][0];
-    m[0][0] = src[0];
-    m[0][1] = src[1];
-    m[0][2] = src[2];
-    m[0][3] = src[3];
-    m[1][0] = src[4];
-    m[1][1] = src[5];
-    m[1][2] = src[6];
-    m[1][3] = src[7];
-    m[2][0] = src[8];
-    m[2][1] = src[9];
-    m[2][2] = src[10];
-    m[2][3] = src[11];
-    m[3][0] = src[12];
-    m[3][1] = src[13];
-    m[3][2] = src[14];
-    m[3][3] = src[15];
-    vec3_sub_in_place(m[3], g_fanNodes[i]);
-    MatrixMultiplyInPlace(m, rot);
-    func_0012E590(m[3], g_fanNodes[i]);
-    node_set_matrix(g_fanNodes[i], m, 0);
+    func_0012F120(rotation);
+    matrix_set_euler_rotation(rotation, 0, *(int *)&g_fanAngles[fan], 0);
+    base = g_fanBaseMatrices[fan][0];
+    transform[0][0] = base[0];
+    transform[0][1] = base[1];
+    transform[0][2] = base[2];
+    transform[0][3] = base[3];
+    transform[1][0] = base[4];
+    transform[1][1] = base[5];
+    transform[1][2] = base[6];
+    transform[1][3] = base[7];
+    transform[2][0] = base[8];
+    transform[2][1] = base[9];
+    transform[2][2] = base[10];
+    transform[2][3] = base[11];
+    transform[3][0] = base[12];
+    transform[3][1] = base[13];
+    transform[3][2] = base[14];
+    transform[3][3] = base[15];
+    vec3_sub_in_place(transform[3], g_fanNodes[fan]);
+    MatrixMultiplyInPlace(transform, rotation);
+    func_0012E590(transform[3], g_fanNodes[fan]);
+    node_set_matrix(g_fanNodes[fan], transform, 0);
   }
 }
 
