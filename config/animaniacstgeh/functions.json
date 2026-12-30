@@ -562197,6 +562197,7 @@
   "D_001E4680": "g_fanSpeeds",
   "D_001E4750": "g_totemCameraHeight",
   "D_001E4754": "g_totemCameraDistance",
+  "D_001E4928": "g_airship_shot_start_fraction",
   "D_001E6330": "g_ansiSortWeights",
   "D_001E6730": "g_wordSortResults",
   "D_001E7D2C": "text_scale_x",
