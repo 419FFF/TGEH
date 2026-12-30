@@ -245,7 +245,7 @@ int func_00138AD0(int p, void *buf, unsigned int got)
   } while (0);
 }
 
-int _func_00138BD0(int a1, int a2, int a3)
+int save_overwrite_file(int a1, int a2, int a3)
 {
   int __stdcall xbox_get_file_size(int, int);
   int __stdcall xbox_set_file_pointer(int, int, int, int);

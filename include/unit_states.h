@@ -145,7 +145,7 @@
                 }
             } else {
                 memset(D_00313BAC, 0, 0x3144);
-                r = func_00138BD0(buf, D_00313BAC, 0x3144);
+                r = save_overwrite_file(buf, D_00313BAC, 0x3144);
                 if (r != 0) {
                     switch (r) {
                     CASE_DAMAGED
@@ -284,7 +284,7 @@
                           }
                       } else {
                           memset(SAVE_SLOT(D_00313BA8), 0, 0x106c);
-                                                    r = func_00138BD0(file, D_00313BAC, 0x3144);
+                                                    r = save_overwrite_file(file, D_00313BAC, 0x3144);
                           if (r != 0) {
                               UNIT_ERROR(r)
                           } else {
@@ -343,7 +343,7 @@
                       } else {
                           func_0009F010();
                           func_0009F850(SAVE_SLOT(D_00313BA8));
-                          r = func_00138BD0(buf, D_00313BAC, 0x3144);
+                          r = save_overwrite_file(buf, D_00313BAC, 0x3144);
                           if (r != 0) {
                               UNIT_ERROR(r)
                           } else {
@@ -484,7 +484,7 @@
                             }
                         } else {
                             func_0009F850(SAVE_SLOT(D_00313BA8));
-                            r = func_00138BD0(buf, D_00313BAC, 0x3144);
+                            r = save_overwrite_file(buf, D_00313BAC, 0x3144);
                             if (r != 0) {
                                 UNIT_ERROR(r)
                             } else {
@@ -797,7 +797,7 @@
                     } else {
                         func_0009F010();
                         func_0009F850(SAVE_SLOT(D_00313BA8));
-                        r = func_00138BD0(buf, SAVE_SLOT(D_00313BA8), 0x106c);
+                        r = save_overwrite_file(buf, SAVE_SLOT(D_00313BA8), 0x106c);
                         if (r != 0) {
                             UNIT_ERROR(r)
                         } else {
@@ -915,7 +915,7 @@
                     }
                 } else {
                     func_0009F850(SAVE_SLOT(D_00313BA8));
-                    r = func_00138BD0(buf, SAVE_SLOT(D_00313BA8), 0x106c);
+                    r = save_overwrite_file(buf, SAVE_SLOT(D_00313BA8), 0x106c);
                     if (r != 0) {
                         switch (r) {
                         case 12:
