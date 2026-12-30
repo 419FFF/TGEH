@@ -87,7 +87,7 @@
     if (freeBlock == 0)
       return 0;
     freeSize >>= 4;
-    freeBlock = (HeapFreeEntry *)func_0010C944(heap, freeBlock, &freeSize, 0);
+    freeBlock = (HeapFreeEntry *)xbox_heap_coalesce_free_block(heap, freeBlock, &freeSize, 0);
     freeFlags = freeBlock->Flags;
     if (freeSize + busy->Size < index)
     {

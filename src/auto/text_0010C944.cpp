@@ -79,7 +79,7 @@ extern "C" __declspec(dllimport) long __stdcall NtAllocateVirtualMemory(char **b
 void __stdcall func_0010C726(void *p, unsigned int a, unsigned int b);
 extern "C" __declspec(dllimport) long __stdcall NtFreeVirtualMemory(char **base, unsigned long *size, unsigned long type);
 void * __stdcall xbox_heap_commit_pages(Heap *heap, HeapSegment *seg, unsigned long *size, int flags);
-void * __stdcall func_0010C944(Heap *heap, void *block, unsigned long *size, char flags);
+void * __stdcall xbox_heap_coalesce_free_block(Heap *heap, void *block, unsigned long *size, char flags);
 extern "C" unsigned long (__stdcall *__imp__RtlCompareMemoryUlong)(void *, unsigned long, unsigned long);
 #define RtlCompareMemoryUlong __imp__RtlCompareMemoryUlong
 extern "C" void *memset(void *, int, unsigned int);
@@ -223,7 +223,7 @@ static __forceinline void InsertHeapFreeBlockBit(Heap *heap,HeapFreeEntry *entry
 // Coalesces a freed heap block with the free neighbours before and after it (up to the
 // 0xFF00-byte block limit). *size is the block's size in bytes and is updated to the merged
 // size; returns the start of the merged block.
-void * __stdcall func_0010C944(Heap *heap, void *block, unsigned long *size, char in_free_list)
+void * __stdcall xbox_heap_coalesce_free_block(Heap *heap, void *block, unsigned long *size, char in_free_list)
 {
  HeapFreeEntry *entry=(HeapFreeEntry*)block;
  HeapFreeEntry *adj=entry-entry->PreviousSize;
@@ -438,7 +438,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
     if (freeBlock == 0)
       return 0;
     freeSize >>= 4;
-    freeBlock = (HeapFreeEntry *)func_0010C944(heap, freeBlock, &freeSize, 0);
+    freeBlock = (HeapFreeEntry *)xbox_heap_coalesce_free_block(heap, freeBlock, &freeSize, 0);
     freeFlags = freeBlock->Flags;
     if (freeSize + busy->Size < index)
     {
@@ -569,7 +569,7 @@ static unsigned char __stdcall heap_grow_draft(Heap *heap, unsigned long flags, 
       freeSize = 0;
     }
     freeSize >>= 4;
-    freeBlock = (HeapFreeEntry *) func_0010C944(heap, freeBlock, &freeSize, 0);
+    freeBlock = (HeapFreeEntry *) xbox_heap_coalesce_free_block(heap, freeBlock, &freeSize, 0);
     freeFlags = freeBlock->Flags;
     if ((freeSize + busy->Size) < index)
     {
@@ -770,7 +770,7 @@ void * __stdcall xbox_heap_extend(Heap *heap, unsigned long size)
                 if (blk) {
                     void *r;
                     bytes >>= 4;
-                    r = func_0010C944(heap, blk, &bytes, 0);
+                    r = xbox_heap_coalesce_free_block(heap, blk, &bytes, 0);
                     func_0010CBE9(heap, (HeapFreeEntry *)r, bytes);
                     return r;
                 }
