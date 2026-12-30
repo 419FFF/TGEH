@@ -19,7 +19,7 @@ inline void SetStreamSource(int stream, int buffer, int stride)
 }
 
 /* Binds the mesh's vertex streams (the four blended ones first, when it has them) and clears the rest. */
-static __declspec(noinline) void func_00132E10(S33860 *p)
+static __declspec(noinline) void bind_mesh_vertex_streams(S33860 *p)
 {
   unsigned int i = 0;
   if (p->f18 & 0x40000) {
@@ -343,7 +343,7 @@ void draw_indexed_mesh(S33860 *p)
   RtlEnterCriticalSection(&g_texture_lock);
   update_pad_matrices(p->f1c[1], p->f1c + 2);
   select_mesh_blend_weights(p);
-  func_00132E10(p);
+  bind_mesh_vertex_streams(p);
   r = p->f4;
   if (r != 0) {
     flags = 0;

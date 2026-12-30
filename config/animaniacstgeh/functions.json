@@ -562563,6 +562563,7 @@
   "func_00132890": "build_morph_buffers",
   "func_00132950": "mesh_buffers_alloc",
   "func_001329E0": "mesh_buffers_create",
+  "func_00132E10": "bind_mesh_vertex_streams",
   "func_00132FA0": "scene_lights_upload",
   "func_001334F0": "select_mesh_blend_weights",
   "func_00133860": "draw_indexed_mesh",
