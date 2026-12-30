@@ -45,7 +45,7 @@ void func_00086C60(int *block, int param_2)
   int func_0011CE50(...);
   int func_0011CF30(...);
   int func_0011CFC0(...);
-  int func_0011CF90(...);
+  int particle_set_channel_range(...);
   int *dst;
   int *src;
   int alloc;
@@ -109,7 +109,7 @@ void func_00086C60(int *block, int param_2)
   func_0011CE50(param_2, 0, 0, 0, 0xbf19999a);
   func_0011CF30(param_2, 0x42200000, 0x42200000);
   func_0011CFC0(param_2, 0x41f00000);
-  func_0011CF90(param_2, 0, 0, 0xc3340000, 0);
+  particle_set_channel_range(param_2, 0, 0, 0xc3340000, 0);
   return;
 }
 

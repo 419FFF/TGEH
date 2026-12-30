@@ -259,7 +259,7 @@ void func_0007B560(int *mesh_out, int handle)
   int func_0011CE50(...);
   int func_0011CF30(...);
   int func_0011CFC0(...);
-  int func_0011CF90(...);
+  int particle_set_channel_range(...);
   unsigned int i;
 
   *mesh_out = mesh_alloc(10,0x19,1,10,1);
@@ -292,7 +292,7 @@ void func_0007B560(int *mesh_out, int handle)
   func_0011CE50(handle,0xbdcccccd,0xbdcccccd,0xbe4ccccd,0xbeb33333);
   func_0011CF30(handle,0x41700000,0x41700000);
   func_0011CFC0(handle,0x42200000);
-  func_0011CF90(handle,0,0,0,0);
+  particle_set_channel_range(handle,0,0,0,0);
 }
 
 void _func_0007B710(void)
@@ -326,7 +326,7 @@ void func_0007B750(int *param_1, int param_2)
   int func_0011CE50(...);
   int func_0011CF30(...);
   int func_0011CFC0(...);
-  int func_0011CF90(...);
+  int particle_set_channel_range(...);
   int *puVar1;
   int iVar2;
   unsigned int uVar3;
@@ -370,7 +370,7 @@ void func_0007B750(int *param_1, int param_2)
   func_0011CE50(param_2,0,0,0,0x3f800000);
   func_0011CF30(param_2,0,0);
   func_0011CFC0(param_2,0x42200000);
-  func_0011CF90(param_2,0,0,0xc3c80000,0);
+  particle_set_channel_range(param_2,0,0,0xc3c80000,0);
   func_0011CE10(param_2,0x3f19999a);
 }
 

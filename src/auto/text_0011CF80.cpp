@@ -14,7 +14,7 @@ void func_0011CF80(int param_1, float param_2)
   *(float *)(param_1 + 0x30) = (float)value;
 }
 
-void func_0011CF90(int param_1, int param_2, int param_3, int param_4, int param_5)
+void particle_set_channel_range(int param_1, int param_2, int param_3, int param_4, int param_5)
 {
   int iVar1 = param_1 + (param_2 * 0x30);
   *((int *) ((param_1 + (param_2 * 0x30)) + 0x38)) = param_3;

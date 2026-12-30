@@ -415,7 +415,7 @@ undefined4 func_00096940(int param_1)
 
 void func_00096950(int *mesh_ref, int handle)
 {
-  int mesh_alloc(...), particle_clear_channels(...), func_0011CE20(...), func_0011CE10(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...), func_0011CF90(...), func_00131310(...);
+  int mesh_alloc(...), particle_clear_channels(...), func_0011CE20(...), func_0011CE10(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...), particle_set_channel_range(...), func_00131310(...);
   float func_00131760(...);
   extern float float_0_0, D_001D27EC, D_001D3418, D_001D27F4, float_1_0, D_001D515C, D_001D3F50, D_001D2C00, D_001D29D8, D_001D31C8, D_001D605C;
   unsigned int i;
@@ -483,7 +483,7 @@ void func_00096950(int *mesh_ref, int handle)
   func_0011CE50(handle, 0, 0, 0, 0xbeb33333);
   func_0011CF30(handle, 0, 0);
   func_0011CFC0(handle, 0x42340000);
-  func_0011CF90(handle, 0, 0, 0xc3340000, 0);
+  particle_set_channel_range(handle, 0, 0, 0xc3340000, 0);
 }
 
 void _func_00096B60(void)
@@ -533,7 +533,7 @@ void func_00096BB0(int *effect_out, int handle)
   int func_0011CE50(...);
   int func_0011CF30(...);
   int func_0011CFC0(...);
-  int func_0011CF90(...);
+  int particle_set_channel_range(...);
   unsigned int i;
   PObj **obj = (PObj **)effect_out;
 
@@ -574,7 +574,7 @@ void func_00096BB0(int *effect_out, int handle)
   func_0011CE50(handle, 0, 0, 0, 0xbf19999a);
   func_0011CF30(handle, 0x42200000, 0x42200000);
   func_0011CFC0(handle, 0x41f00000);
-  func_0011CF90(handle, 0, 0, 0xc3340000, 0);
+  particle_set_channel_range(handle, 0, 0, 0xc3340000, 0);
 }
 
 void _func_00096DE0(void)

@@ -151,7 +151,7 @@ void pickup_bubbles_init(int *param_1, int param_2)
   int func_0011CE50(...);
   int func_0011CF30(...);
   int func_0011CFC0(...);
-  int func_0011CF90(...);
+  int particle_set_channel_range(...);
   int iVar1;
   unsigned int uVar2;
 
@@ -191,7 +191,7 @@ void pickup_bubbles_init(int *param_1, int param_2)
   func_0011CE50(param_2, 0, 0, 0, 0);
   func_0011CF30(param_2, 0, 0);
   func_0011CFC0(param_2, 0x41700000);
-  func_0011CF90(param_2, 0, 0, 0x42480000, 0x3f800000);
+  particle_set_channel_range(param_2, 0, 0, 0x42480000, 0x3f800000);
 }
 
 void _func_00089EE0(int param_1, int param_2, int param_3)

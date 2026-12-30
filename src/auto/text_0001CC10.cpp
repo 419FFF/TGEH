@@ -176,7 +176,7 @@ void func_0001D2D0(int object)
   void func_0011CE50(void *, float, float, float, float);
   void func_0011CF30(void *, float, float);
   void func_0011CF80(void *, float);
-  void func_0011CF90(void *, unsigned, float, float, float);
+  void particle_set_channel_range(void *, unsigned, float, float, float);
   void func_0011CFC0(void *, float);
   extern char D_001D30A4, D_001D3098, D_001D308C, D_001D3080, D_001D307C, D_001D3078, D_001D3074, D_001D3070;
   extern char D_001D306C, D_001D3068, D_001D3064, D_001D305C, D_001D3054, D_001D304C, D_001D3044, D_001D303C;
@@ -234,7 +234,7 @@ void func_0001D2D0(int object)
       PropReader::Get(object, name, &b);
       func_0013E469(name, &D_001D3044, i);
       PropReader::Get(object, name, &c);
-      func_0011CF90(emitter + 0x54, i, a, b, c);
+      particle_set_channel_range(emitter + 0x54, i, a, b, c);
     }
   }
   if (PropReader::Get(object, &D_001D303C, &a))

@@ -35,7 +35,7 @@ void func_00078FA0(int *param_1, undefined4 param_2)
   int func_0011CE50(...);
   int func_0011CF30(...);
   int func_0011CFC0(...);
-  int func_0011CF90(...);
+  int particle_set_channel_range(...);
   int iVar1;
   
   iVar1 = mesh_alloc(1,1,1,4,1);
@@ -69,7 +69,7 @@ void func_00078FA0(int *param_1, undefined4 param_2)
   func_0011CE50(param_2,0,0,0,0);
   func_0011CF30(param_2,0,0);
   func_0011CFC0(param_2,0x40f00000);
-  func_0011CF90(param_2,0,0,0x42480000,0x3f800000);
+  particle_set_channel_range(param_2,0,0,0x42480000,0x3f800000);
   return;
 }
 

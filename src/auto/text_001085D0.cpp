@@ -291,7 +291,7 @@ void func_001090B0(Buf1090B0 **particles, int emitter)
     int func_0011CE50(...);
     int func_0011CF30(...);
     int func_0011CFC0(...);
-    int func_0011CF90(...);
+    int particle_set_channel_range(...);
     unsigned int count;
     unsigned int i, n, j, k;
     float *from, *to;
@@ -343,7 +343,7 @@ void func_001090B0(Buf1090B0 **particles, int emitter)
     func_0011CE50(emitter, 0, 0, 0, 0);
     func_0011CF30(emitter, 0, 0x41700000);
     func_0011CFC0(emitter, 0x40800000);
-    func_0011CF90(emitter, 0, 0, 0xc2c80000, 0);
+    particle_set_channel_range(emitter, 0, 0, 0xc2c80000, 0);
 }
 
 // Sets up a new path-following effect for `owner` along `path`: records the path's total length

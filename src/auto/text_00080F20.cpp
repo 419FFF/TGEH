@@ -148,7 +148,7 @@ void build_small_random_mesh(int *mesh_out, int render_state)
   int func_0011CE50(...);
   int func_0011CF30(...);
   int func_0011CFC0(...);
-  int func_0011CF90(...);
+  int particle_set_channel_range(...);
   int *src;
   int handle;
   unsigned int off;
@@ -196,7 +196,7 @@ void build_small_random_mesh(int *mesh_out, int render_state)
   func_0011CE50(render_state, 0, 0, 0, 0xbeb33333);
   func_0011CF30(render_state, 0x42480000, 0x42480000);
   func_0011CFC0(render_state, 0x42700000);
-  func_0011CF90(render_state, 0, 0, 0xc4bb8000, 0);
+  particle_set_channel_range(render_state, 0, 0, 0xc4bb8000, 0);
 }
 
 void func_00081460(undefined4 param_1, int param_2)
