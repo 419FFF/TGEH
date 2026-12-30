@@ -269,7 +269,7 @@ int *_func_0009DD00(int *p)
 
 B9E *object_create_light(B9E *src)
 {
-  extern int s_propLightType, s_propDecayRate, s_propIntensity, s_propInnerCone, s_propOuterCone, s_propColour, s_lightName, D_001D7418;
+  extern int s_propLightType, s_propDecayRate, s_propIntensity, s_propInnerCone, s_propOuterCone, s_propColour, s_lightName, s_propLightMask;
   int func_00116A90(...);
   int *func_0009C7A0(...);
   int func_0012ED20(...);
@@ -301,7 +301,7 @@ B9E *object_create_light(B9E *src)
   p = func_0009C7A0(obj, &s_propColour, 0);
   if (p != 0) func_0012ED20(&s[1], p, 0x3b808081);
   obj->v[11] = light_create(&s_lightName, s);
-  p = func_0009C7A0(obj, &D_001D7418, 0);
+  p = func_0009C7A0(obj, &s_propLightMask, 0);
   if (p != 0) light_set_mask(obj->v[11], (int)*(float *)p);
   return obj;
 }

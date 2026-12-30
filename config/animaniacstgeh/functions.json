@@ -562126,6 +562126,7 @@
   "D_001D68E4": "s_lightName",
   "D_001D7064": "str_hammer_hit_totem",
   "D_001D71B0": "float_13_0",
+  "D_001D7418": "s_propLightMask",
   "D_001D7424": "s_propColour",
   "D_001D742C": "s_propOuterCone",
   "D_001D7438": "s_propInnerCone",
