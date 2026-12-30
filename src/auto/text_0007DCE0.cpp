@@ -97,7 +97,7 @@ void func_0007DD90(ParticleMesh **mesh_ref, undefined4 emitter)
 }
 
 void func_0007DFF0(void) {
-    extern int D_001D66B0;
+    extern int str_explode_system;
     extern void func_0007DD90(void);
     extern void func_00083550(void);
     extern void func_00079D10(void);
@@ -110,21 +110,21 @@ void func_0007DFF0(void) {
     extern void func_0011D2B0(...);
     extern void func_0011D2D0(...);
     extern void func_0011D2F0(...);
-    func_0011D000(&D_001D66B0, func_0007DD90);
-    func_0011D270(&D_001D66B0, func_00083550);
-    func_0011D290(&D_001D66B0, func_00079D10);
-    func_0011D2B0(&D_001D66B0, func_00083590);
-    func_0011D2D0(&D_001D66B0, func_00092810);
-    func_0011D2F0(&D_001D66B0, func_00083D60);
+    func_0011D000(&str_explode_system, func_0007DD90);
+    func_0011D270(&str_explode_system, func_00083550);
+    func_0011D290(&str_explode_system, func_00079D10);
+    func_0011D2B0(&str_explode_system, func_00083590);
+    func_0011D2D0(&str_explode_system, func_00092810);
+    func_0011D2F0(&str_explode_system, func_00083D60);
 }
 
-void func_0007E050(void) { extern int D_001D66B0; int func_0011D0E0(...); func_0011D0E0((int)&D_001D66B0); }
+void func_0007E050(void) { extern int str_explode_system; int func_0011D0E0(...); func_0011D0E0((int)&str_explode_system); }
 
 void explosion_pool_init(void)
 {
   extern int D_001D66C4, D_001D66C8, D_001D66CC, D_001D66D0;
   extern short D_001D66D4;
-  extern char str_explosion_mesh, D_001D66B0, g_explosionMeshes[], g_explosionSystems[], g_explosionLastUsed[], g_explosionActive[];
+  extern char str_explosion_mesh, str_explode_system, g_explosionMeshes[], g_explosionSystems[], g_explosionLastUsed[], g_explosionActive[];
   extern int g_explosionSequence;
   extern int D_0030809C;
   int particle_mesh_create(...);
@@ -165,7 +165,7 @@ void explosion_pool_init(void)
     a[59] = 0x58;
     r = particle_mesh_create(&str_explosion_mesh, a);
     *(int *)(g_explosionMeshes + k) = r;
-    r = particle_system_create(&D_001D66B0, 0x1e, r, *(int *)(r + 0x14c));
+    r = particle_system_create(&str_explode_system, 0x1e, r, *(int *)(r + 0x14c));
     *(int *)(g_explosionSystems + k) = r;
     particle_mesh_set_system(*(int *)(g_explosionMeshes + k), r);
     particle_system_stop(*(int *)(g_explosionSystems + k));
