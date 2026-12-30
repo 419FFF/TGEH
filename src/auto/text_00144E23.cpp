@@ -263,7 +263,7 @@ int __cdecl crt_write_nolock(int fh, const char *buf, unsigned int cnt)
   extern int D_0037C300[];
   int *crt_errno_ptr(...);
   int *crt_doserrno_ptr(...);
-  int func_001468B3(...);
+  int crt_lseeki64_nolock(...);
   int func_001460E8(...);
   int __stdcall xbox_write_file(void *, const void *, unsigned long, int *, void *);
   unsigned long func_0010AA7B(...);
@@ -282,7 +282,7 @@ int __cdecl crt_write_nolock(int fh, const char *buf, unsigned int cnt)
     return 0;
 #define SLOT (*(char **)((char *)D_0037C300 + (fh >> 5) * 4) + (fh & 0x1f) * 0x28)
   if (SLOT[4] & 0x20)
-    func_001468B3(fh, 0, 0, 2);
+    crt_lseeki64_nolock(fh, 0, 0, 2);
   if (SLOT[4] & 0x80) {
     p = buf;
     err = 0;

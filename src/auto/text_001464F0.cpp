@@ -221,7 +221,7 @@ int _func_001467F1(int fh)
 
 void _func_00146891(int n) { RtlLeaveCriticalSection((char*)_D_0037C300[n>>5]+(n&31)*40+12); }
 
-__int64 func_001468B3(int fh, int plo, int phi, int origin){struct PS{int lo;int hi;};int _func_001467B0(...);int crt_errno_ptr(...);int __stdcall xbox_set_file_pointer(int,int,int*,int);int _func_0010AA7B(...);int _func_001460E8(...);int h;int e;PS s;s.lo=plo;s.hi=phi;h=_func_001467B0(fh);if(h==-1){*(int*)crt_errno_ptr()=9;return -1;}s.lo=xbox_set_file_pointer(h,s.lo,&s.hi,origin);if(s.lo==-1&&(e=_func_0010AA7B())!=0){_func_001460E8(e);return -1;}OSFILE_00146E4B(fh)&=0xfd;return *(__int64*)&s;}
+__int64 crt_lseeki64_nolock(int fh, int plo, int phi, int origin){struct PS{int lo;int hi;};int _func_001467B0(...);int crt_errno_ptr(...);int __stdcall xbox_set_file_pointer(int,int,int*,int);int _func_0010AA7B(...);int _func_001460E8(...);int h;int e;PS s;s.lo=plo;s.hi=phi;h=_func_001467B0(fh);if(h==-1){*(int*)crt_errno_ptr()=9;return -1;}s.lo=xbox_set_file_pointer(h,s.lo,&s.hi,origin);if(s.lo==-1&&(e=_func_0010AA7B())!=0){_func_001460E8(e);return -1;}OSFILE_00146E4B(fh)&=0xfd;return *(__int64*)&s;}
 
 #pragma optimize("sy", on)
 int _func_00146934(int *stream)
