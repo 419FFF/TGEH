@@ -3,7 +3,7 @@
 extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void*);
 
-struct S33860 { char kind; char pad[3]; int f4; void (__cdecl *f8)(S33860 *, int); int fc; unsigned int f10; char *f14; unsigned int f18; int *f1c; unsigned int f20; char *f24; unsigned short f28; unsigned short indices[4]; unsigned short f32; float weights[4]; int f44; unsigned short f48; unsigned int streamCount; struct VertexStream *streams; };
+#include "render_mesh.h"
 /* A vertex buffer (12 bytes) and its stride. */
 struct VertexStream { int f0, f4, f8; int stride; };
 extern int D_00332248[16];
@@ -19,14 +19,14 @@ inline void SetStreamSource(int stream, int buffer, int stride)
 }
 
 /* Binds the mesh's vertex streams (the four blended ones first, when it has them) and clears the rest. */
-static __declspec(noinline) void bind_mesh_vertex_streams(S33860 *p)
+static __declspec(noinline) void bind_mesh_vertex_streams(RenderMesh *p)
 {
   unsigned int i = 0;
-  if (p->f18 & 0x40000) {
-    SetStreamSource(0, p->f44 + p->indices[0] * 12, p->streams->stride);
-    SetStreamSource(1, p->f44 + p->indices[1] * 12, p->streams->stride);
-    SetStreamSource(2, p->f44 + p->indices[2] * 12, p->streams->stride);
-    SetStreamSource(3, p->f44 + p->indices[3] * 12, p->streams->stride);
+  if (p->flags & MESH_BLEND_STREAMS) {
+    SetStreamSource(0, p->blendBuffers + p->indices[0] * 12, p->streams->stride);
+    SetStreamSource(1, p->blendBuffers + p->indices[1] * 12, p->streams->stride);
+    SetStreamSource(2, p->blendBuffers + p->indices[2] * 12, p->streams->stride);
+    SetStreamSource(3, p->blendBuffers + p->indices[3] * 12, p->streams->stride);
     i = 4;
   }
   for (; i < p->streamCount; i++)
@@ -143,10 +143,10 @@ static __declspec(noinline) void func_00133150(int *data)
 }
 
 #pragma optimize("p", on)
-// Sets up the render matrices for one S33860 block: the view and projection matrices (transposed,
+// Sets up the render matrices for one RenderMesh block: the view and projection matrices (transposed,
 // as the device wants them) go to slots 0x60 and 0x64, then the block's own matrix and the
 // lighting weights are loaded, and the fixed constants of slot 0x74 are written last.
-void set_mesh_shader_constants(S33860 *p) {
+void set_mesh_shader_constants(RenderMesh *p) {
  extern int D_003323A0,D_003326D0,D_003321C0;
  void matrix_multiply(int *,int *,int *);
  void __fastcall func_0014CB90(int,int *); void __fastcall func_0014CB30(int,float *);
@@ -192,7 +192,7 @@ mtx.out[14]=mtx.view[11];
 mtx.out[15]=mtx.view[15];
  func_0014CB90(0x64,mtx.out);
  scene_lights_upload(&D_003326D0);
- func_00133150(p->f1c);
+ func_00133150(p->material);
  func_0014CB30(0x87,p->weights);
  mtx.out[0]=0x3f800000;mtx.out[1]=0x40000000;mtx.out[2]=0x47800000;mtx.out[3]=0;
  func_0014CB30(0x74,(float *)mtx.out);
@@ -214,7 +214,7 @@ static float D_001E82DC = 1.0f;
 static float D_00331D68, D_00331D6C, D_00331D70;
 static unsigned short D_00331D74, D_00331D78, D_00331D7C, D_00331D80;
 
-static __declspec(noinline) void func_00133490(S33860 *p)
+static __declspec(noinline) void func_00133490(RenderMesh *p)
 {
   p->weights[0] = D_001E82DC;
   p->weights[1] = D_00331D68;
@@ -229,10 +229,10 @@ static __declspec(noinline) void func_00133490(S33860 *p)
 // Picks the vertex's four biggest blend weights and scales them to add up to 1.
 // Vertices with no weight table fall back to func_00133490; slots still empty
 // after the search (index 0x41) take the default weights and bones.
-void select_mesh_blend_weights(S33860 *vtx)
+void select_mesh_blend_weights(RenderMesh *vtx)
 {
   extern float *D_00331C88;
-  if (!(vtx->f18 & 0x40000))
+  if (!(vtx->flags & MESH_BLEND_STREAMS))
     return;
   float *blend_weights = D_00331C88;
   if (!blend_weights) {
@@ -243,7 +243,7 @@ void select_mesh_blend_weights(S33860 *vtx)
   vtx->indices[1] = 0x41;
   vtx->indices[2] = 0x41;
   vtx->indices[3] = 0x41;
-  for (unsigned int i = 0; i < vtx->f28; i++) {
+  for (unsigned int i = 0; i < vtx->blendCount; i++) {
     if (blend_weights[i] != 0.0f) {
       if (func_00133430((int *)blend_weights, i, vtx->indices[0]) > 0) {
         vtx->indices[3] = vtx->indices[2];
@@ -322,7 +322,7 @@ static __declspec(noinline) void upload_skin_batch_matrices(int *s)
   }
 }
 
-void draw_indexed_mesh(S33860 *p)
+void draw_indexed_mesh(RenderMesh *p)
 {
   extern char g_texture_lock;
   extern int D_001E82E0, D_001E82A8;
@@ -341,27 +341,27 @@ void draw_indexed_mesh(S33860 *p)
 
   if (p == 0) return;
   RtlEnterCriticalSection(&g_texture_lock);
-  update_pad_matrices(p->f1c[1], p->f1c + 2);
+  update_pad_matrices(p->material[1], p->material + 2);
   select_mesh_blend_weights(p);
   bind_mesh_vertex_streams(p);
-  r = p->f4;
+  r = p->customVertexShader;
   if (r != 0) {
     flags = 0;
     if (r != D_001E82E0) {
       D_001E82E0 = r;
       func_0014D160(r);
     }
-    if (p->f8 != 0)
-      p->f8(p, p->fc);
+    if (p->setupShader != 0)
+      p->setupShader(p, p->shaderData);
   } else {
-    flags = p->f18;
-    r = func_0013E290(p->f1c);
+    flags = p->flags;
+    r = func_0013E290(p->material);
     if (r != D_001E82E0) {
       D_001E82E0 = r;
       func_0014D160(r);
     }
     if (p->kind != 0)
-      func_00138440((int)(p->f18 >> 4) & 0xffffff01);
+      func_00138440((int)(p->flags >> 4) & 0xffffff01);
     else
       set_mesh_shader_constants(p);
   }
@@ -370,26 +370,26 @@ void draw_indexed_mesh(S33860 *p)
       D_001E82A8 = 1;
       func_0014CEF0(1);
     }
-    for (k = 0; k < p->f20; k++) {
-      upload_skin_batch_matrices((int *)(p->f24 + k * 0x38));
-      func_0014D9F0(5, *(int *)(p->f24 + k * 0x38) * 3, p->f14 + n * 6);
-      n += *(int *)(p->f24 + k * 0x38);
+    for (k = 0; k < p->batchCount; k++) {
+      upload_skin_batch_matrices((int *)(p->batches + k * 0x38));
+      func_0014D9F0(5, *(int *)(p->batches + k * 0x38) * 3, p->indexData + n * 6);
+      n += *(int *)(p->batches + k * 0x38);
     }
     if (D_001E82A8 != 0) {
       D_001E82A8 = 0;
       func_0014CEF0(0);
     }
   } else {
-    func_0014D9F0(5, p->f10, p->f14);
-    if (p->f4 != 0) {
+    func_0014D9F0(5, p->indexCount, p->indexData);
+    if (p->customVertexShader != 0) {
       if (D_001E82A8 != 0) {
         D_001E82A8 = 0;
         func_0014CEF0(0);
       }
     }
   }
-  g_triangles_drawn += p->f10 / 3;
-  g_vertices_drawn += p->f48;
+  g_triangles_drawn += p->indexCount / 3;
+  g_vertices_drawn += p->vertexCount;
   func_0013BF80();
   RtlLeaveCriticalSection(&g_texture_lock);
 }
