@@ -109,7 +109,7 @@ void update_ceiling_fans(void)
 {
   extern int g_fanTransformsCached;
   extern int g_fanBaseMatrices[8][4][4];
-  extern int D_00312DE8[8];
+  extern int g_fanNodes[8];
   extern float D_00313020[8], D_001E4680[8];
   int node_copy_front_matrix(...);
   int func_0012F120(...);
@@ -128,7 +128,7 @@ void update_ceiling_fans(void)
   if (g_fanTransformsCached == 0) {
     for (i = 0; i < 8; i++) {
       D_00313020[i] = 0.0f;
-      node_copy_front_matrix(D_00312DE8[i], g_fanBaseMatrices[i]);
+      node_copy_front_matrix(g_fanNodes[i], g_fanBaseMatrices[i]);
     }
     g_fanTransformsCached = 1;
   }
@@ -158,10 +158,10 @@ void update_ceiling_fans(void)
     m[3][1] = src[13];
     m[3][2] = src[14];
     m[3][3] = src[15];
-    vec3_sub_in_place(m[3], D_00312DE8[i]);
+    vec3_sub_in_place(m[3], g_fanNodes[i]);
     MatrixMultiplyInPlace(m, rot);
-    func_0012E590(m[3], D_00312DE8[i]);
-    node_set_matrix(D_00312DE8[i], m, 0);
+    func_0012E590(m[3], g_fanNodes[i]);
+    node_set_matrix(g_fanNodes[i], m, 0);
   }
 }
 
