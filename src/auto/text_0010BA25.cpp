@@ -298,7 +298,7 @@ int __stdcall func_0010BED0(void *h, int *out)
     return 1;
 }
 
-int __stdcall func_0010BF0E(void *h,int *out){int __stdcall func_0010BED0(void*,int*);void __stdcall xbox_set_last_error(unsigned int);int local[2];if(func_0010BED0(h,local)){if(out)*out=local[1];if(local[0]==-1)xbox_set_last_error(0);}else local[0]=-1;return local[0];}
+int __stdcall xbox_get_file_size(void *h,int *out){int __stdcall func_0010BED0(void*,int*);void __stdcall xbox_set_last_error(unsigned int);int local[2];if(func_0010BED0(h,local)){if(out)*out=local[1];if(local[0]==-1)xbox_set_last_error(0);}else local[0]=-1;return local[0];}
 
 #pragma optimize("s", on)
 typedef long (__stdcall *NtCreateFn)(void*, unsigned long, void*, void*, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long);

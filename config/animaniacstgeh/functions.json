@@ -562466,6 +562466,7 @@
   "func_00105510": "text_draw_char",
   "func_0010AAA3": "xbox_set_last_error",
   "func_0010AAD1": "xbox_set_last_nt_error",
+  "func_0010BF0E": "xbox_get_file_size",
   "func_0010BF49": "xbox_create_file_a",
   "func_0010C2B9": "xbox_compare_ansi_strings",
   "func_0010C50A": "MmFreeContiguousMemory",

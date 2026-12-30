@@ -193,7 +193,7 @@ int func_00138950(int unused, char *s, int *out)
     return 0;
 }
 
-int __stdcall func_0010BF0E(int, int);
+int __stdcall xbox_get_file_size(int, int);
 int __stdcall func_0010BCE7(int, int, int, int);
 int __stdcall func_0010BAA0(int, void *, unsigned int, unsigned int *, int);
 int func_00138510(void *, unsigned int, unsigned int *);
@@ -206,7 +206,7 @@ int func_00138AD0(int p, void *buf, unsigned int got)
 
   do
   {
-    if (size + 0x18 != func_0010BF0E(*(int *)(p + 0x1f4), 0))
+    if (size + 0x18 != xbox_get_file_size(*(int *)(p + 0x1f4), 0))
       return 0xc;
   } while (0);
   do
@@ -247,7 +247,7 @@ int func_00138AD0(int p, void *buf, unsigned int got)
 
 int _func_00138BD0(int a1, int a2, int a3)
 {
-  int __stdcall _func_0010BF0E(int, int);
+  int __stdcall xbox_get_file_size(int, int);
   int __stdcall _func_0010BCE7(int, int, int, int);
   int __stdcall _func_0010BB8D(int, void *, int, void *, int);
   int __stdcall _func_0010F1F7(int, int, void *);
@@ -262,7 +262,7 @@ int _func_00138BD0(int a1, int a2, int a3)
   int size = a3 + sizeof(Header);
   int r;
 
-  if (size != _func_0010BF0E(*(int *)(a1 + 0x1f4), 0))
+  if (size != xbox_get_file_size(*(int *)(a1 + 0x1f4), 0))
     return 0xc;
   memset(&header, 0, sizeof(header));
   if (_func_0010BCE7(*(int *)(a1 + 0x1f4), 0, 0, 0) == -1) return 1;

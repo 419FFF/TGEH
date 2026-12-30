@@ -44,7 +44,7 @@ struct C_001321C0 {
 
 int func_00131EB0(char *f, int off, int whence)
 {
-  int __stdcall func_0010BF0E(int, int);
+  int __stdcall xbox_get_file_size(int, int);
   int __stdcall func_0010BCE7(int, int, int, int);
   int func_0010AA7B(void);
   void func_00137400(int);
@@ -67,12 +67,12 @@ int func_00131EB0(char *f, int off, int whence)
     case 2:
       if (*(int *)(f + 0x24) == -1) {
         D_00331B70 = 0;
-        h = func_0010BF0E(*(int *)(f + 4), 0);
+        h = xbox_get_file_size(*(int *)(f + 4), 0);
         h = func_0010BCE7(*(int *)(f + 4), h, 0, 0);
         while (h == -1 && func_0010AA7B()) {
           D_00331B70 = 5;
           func_00137400(5);
-          h = func_0010BF0E(*(int *)(f + 4), 0);
+          h = xbox_get_file_size(*(int *)(f + 4), 0);
           h = func_0010BCE7(*(int *)(f + 4), h, 0, 0);
         }
         *(int *)(f + 0x24) = h;
@@ -96,10 +96,10 @@ int func_00131FB0(int p)
 
 bool file_at_end(int p)
 {
- extern volatile int D_00331B70; bool func_00148AF0(...); int __stdcall func_0010BF0E(int,int);
+ extern volatile int D_00331B70; bool func_00148AF0(...); int __stdcall xbox_get_file_size(int,int);
  while(D_00331B70) ;
  int v=*(int *)(p+8); if(v)return func_00148AF0(v);
- if(*(int *)(p+0x24)==-1) *(int *)(p+0x24)=func_0010BF0E(*(int *)(p+4),0);
+ if(*(int *)(p+0x24)==-1) *(int *)(p+0x24)=xbox_get_file_size(*(int *)(p+4),0);
  return (bool)(*(int *)(p+0x14)>=*(int *)(p+0x24));
 }
 
@@ -121,10 +121,10 @@ int func_00132010(int p,int *out)
 
 int func_001320D0(int p,int *out)
 {
- int file_open(...); int __stdcall func_0010BF0E(int,int); int func_00116A90(...); int file_read(...); int file_close(...);
+ int file_open(...); int __stdcall xbox_get_file_size(int,int); int func_00116A90(...); int file_read(...); int file_close(...);
  int obj=file_open(p,0);
  if(!obj)return 0;
- int v=func_0010BF0E(*(int *)(obj+4),0);
+ int v=xbox_get_file_size(*(int *)(obj+4),0);
  if(!v)return 0;
  int alloc=func_00116A90(v,1,1);
  if(!alloc)return 0;
