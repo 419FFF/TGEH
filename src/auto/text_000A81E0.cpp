@@ -26,7 +26,7 @@ void func_000A81E0(void)
   extern undefined D_001D7A04;
   extern undefined D_001D7960;
   extern undefined D_001D7968;
-  extern undefined D_001D79C8;
+  extern undefined g_areaNameCtoWestA;
 
   remove_area_link_by_name(((undefined *)&D_001D7A54), ((undefined *)&D_001D7928));
   remove_area_link_by_name(((undefined *)&D_001D7A54), ((undefined *)&D_001D7A44));
@@ -41,7 +41,7 @@ void func_000A81E0(void)
   remove_area_link_by_name(((undefined *)&D_001D7A34), ((undefined *)&D_001D7960));
   remove_area_link_by_name(((undefined *)&D_001D7A34), ((undefined *)&D_001D7990));
   add_manual_area_link(find_area_by_name(((undefined *)&D_001D7A34)), find_area_by_name(((undefined *)&D_001D7968)));
-  add_manual_area_link(find_area_by_name(((undefined *)&D_001D7A34)), find_area_by_name(((undefined *)&D_001D79C8)));
+  add_manual_area_link(find_area_by_name(((undefined *)&D_001D7A34)), find_area_by_name(((undefined *)&g_areaNameCtoWestA)));
   add_manual_area_link(find_area_by_name(((undefined *)&D_001D7A34)), find_area_by_name(((undefined *)&D_001D79EC)));
 }
 
@@ -52,7 +52,7 @@ void hub_update_mine_links(void)
   extern undefined g_areaNameCSplitToOnce;
   extern undefined g_areaNameMine;
   extern undefined g_areaNameCenter;
-  extern undefined D_001D79C8;
+  extern undefined g_areaNameCtoWestA;
   extern undefined D_001D79EC;
   extern undefined D_001D7A1C;
   extern undefined D_001D7958;
@@ -60,14 +60,14 @@ void hub_update_mine_links(void)
   remove_area_link_by_name(&g_areaNameCtoMineA,&g_areaNameCSplitToOnce);
   remove_area_link_by_name(&g_areaNameCtoMineA,&g_areaNameMine);
   add_manual_area_link(find_area_by_name(&g_areaNameCtoMineA),find_area_by_name(&g_areaNameCenter));
-  add_manual_area_link(find_area_by_name(&g_areaNameCtoMineA),find_area_by_name(&D_001D79C8));
+  add_manual_area_link(find_area_by_name(&g_areaNameCtoMineA),find_area_by_name(&g_areaNameCtoWestA));
   add_manual_area_link(find_area_by_name(&g_areaNameCtoMineA),find_area_by_name(&D_001D79EC));
   add_manual_area_link(find_area_by_name(&D_001D7A1C),find_area_by_name(&g_areaNameCenter));
-  add_manual_area_link(find_area_by_name(&D_001D7A1C),find_area_by_name(&D_001D79C8));
+  add_manual_area_link(find_area_by_name(&D_001D7A1C),find_area_by_name(&g_areaNameCtoWestA));
   add_manual_area_link(find_area_by_name(&D_001D7A1C),find_area_by_name(&D_001D79EC));
   add_manual_area_link(find_area_by_name(&D_001D7A1C),find_area_by_name(&D_001D7958));
   add_manual_area_link(find_area_by_name(&D_001D7A10),find_area_by_name(&g_areaNameCenter));
-  add_manual_area_link(find_area_by_name(&D_001D7A10),find_area_by_name(&D_001D79C8));
+  add_manual_area_link(find_area_by_name(&D_001D7A10),find_area_by_name(&g_areaNameCtoWestA));
   add_manual_area_link(find_area_by_name(&D_001D7A10),find_area_by_name(&D_001D79EC));
   add_manual_area_link(find_area_by_name(&D_001D7A10),find_area_by_name(&D_001D7958));
 }
@@ -86,7 +86,7 @@ extern char D_001D7A98;
 extern char D_001D7A8C;
 extern char D_001D7968;
 extern char D_001D7958;
-extern char D_001D79C8;
+extern char g_areaNameCtoWestA;
 extern char D_001D7A80;
 extern char g_areaNameCenter;
 remove_area_link_by_name(&D_001D7960,&D_001D7928);
@@ -96,14 +96,14 @@ add_manual_area_link(find_area_by_name(&D_001D7960), find_area_by_name(&D_001D79
 remove_area_link_by_name(&D_001D7A8C,&D_001D7A98);
 add_manual_area_link(find_area_by_name(&D_001D7A8C), find_area_by_name(&D_001D7968));
 add_manual_area_link(find_area_by_name(&D_001D7A8C), find_area_by_name(&D_001D7958));
-add_manual_area_link(find_area_by_name(&D_001D7A8C), find_area_by_name(&D_001D79C8));
+add_manual_area_link(find_area_by_name(&D_001D7A8C), find_area_by_name(&g_areaNameCtoWestA));
 add_manual_area_link(find_area_by_name(&D_001D7A8C), find_area_by_name(&D_001D72DC));
 add_manual_area_link(find_area_by_name(&D_001D7A8C), find_area_by_name(&D_001D79EC));
 remove_area_link_by_name(&D_001D7A80,&D_001D7A98);
 add_manual_area_link(find_area_by_name(&D_001D7A80), find_area_by_name(&g_areaNameCenter));
 add_manual_area_link(find_area_by_name(&D_001D7A80), find_area_by_name(&D_001D7968));
 add_manual_area_link(find_area_by_name(&D_001D7A80), find_area_by_name(&D_001D7958));
-add_manual_area_link(find_area_by_name(&D_001D7A80), find_area_by_name(&D_001D79C8));
+add_manual_area_link(find_area_by_name(&D_001D7A80), find_area_by_name(&g_areaNameCtoWestA));
 add_manual_area_link(find_area_by_name(&D_001D7A80), find_area_by_name(&D_001D72DC));
 add_manual_area_link(find_area_by_name(&D_001D7A80), find_area_by_name(&D_001D79EC));
 }
