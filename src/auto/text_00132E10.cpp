@@ -322,7 +322,8 @@ static __declspec(noinline) void upload_skin_batch_matrices(int *s)
   }
 }
 
-void draw_indexed_mesh(RenderMesh *p)
+// Draw the mesh in one pass or upload a bone palette for each skinned batch.
+void draw_indexed_mesh(RenderMesh *mesh)
 {
   extern char g_texture_lock;
   extern int g_current_vertex_shader, g_shader_constant_mode;
@@ -334,62 +335,64 @@ void draw_indexed_mesh(RenderMesh *p)
   void __stdcall d3d_set_shader_constant_mode(int);
   void __stdcall d3d_draw_indexed_vertices(int, int, char *);
   void reset_texture_stage_coords(void);
-  unsigned int k = 0;
-  unsigned int n = 0;
+  unsigned int batchIndex = 0;
+  unsigned int firstTriangle = 0;
   unsigned int flags;
-  int r;
+  int vertexShader;
 
-  if (p == 0) return;
+  if (mesh == 0) return;
   RtlEnterCriticalSection(&g_texture_lock);
-  update_pad_matrices(p->material[1], p->material + 2);
-  select_mesh_blend_weights(p);
-  bind_mesh_vertex_streams(p);
-  r = p->customVertexShader;
-  if (r != 0) {
+  update_pad_matrices(mesh->material[1], mesh->material + 2);
+  select_mesh_blend_weights(mesh);
+  bind_mesh_vertex_streams(mesh);
+  vertexShader = mesh->customVertexShader;
+  if (vertexShader != 0) {
     flags = 0;
-    if (r != g_current_vertex_shader) {
-      g_current_vertex_shader = r;
-      d3d_set_vertex_shader(r);
+    if (vertexShader != g_current_vertex_shader) {
+      g_current_vertex_shader = vertexShader;
+      d3d_set_vertex_shader(vertexShader);
     }
-    if (p->setupShader != 0)
-      p->setupShader(p, p->shaderData);
+    if (mesh->setupShader != 0)
+      mesh->setupShader(mesh, mesh->shaderData);
   } else {
-    flags = p->flags;
-    r = get_mesh_vertex_shader(p->material);
-    if (r != g_current_vertex_shader) {
-      g_current_vertex_shader = r;
-      d3d_set_vertex_shader(r);
+    flags = mesh->flags;
+    vertexShader = get_mesh_vertex_shader(mesh->material);
+    if (vertexShader != g_current_vertex_shader) {
+      g_current_vertex_shader = vertexShader;
+      d3d_set_vertex_shader(vertexShader);
     }
-    if (p->kind != 0)
-      func_00138440((int)(p->flags >> 4) & 0xffffff01);
+    if (mesh->kind != 0)
+      func_00138440((int)(mesh->flags >> 4) & 0xffffff01);
     else
-      set_mesh_shader_constants(p);
+      set_mesh_shader_constants(mesh);
   }
-  if (flags & 0x20000) {
+  if (flags & MESH_SKINNED) {
     if (g_shader_constant_mode != 1) {
       g_shader_constant_mode = 1;
       d3d_set_shader_constant_mode(1);
     }
-    for (k = 0; k < p->batchCount; k++) {
-      upload_skin_batch_matrices((int *)(p->batches + k * 0x38));
-      d3d_draw_indexed_vertices(5, *(int *)(p->batches + k * 0x38) * 3, p->indexData + n * 6);
-      n += *(int *)(p->batches + k * 0x38);
+    for (batchIndex = 0; batchIndex < mesh->batchCount; batchIndex++) {
+      upload_skin_batch_matrices((int *)&((SkinBatch *)mesh->batches)[batchIndex]);
+      d3d_draw_indexed_vertices(MESH_TRIANGLE_LIST,
+          ((SkinBatch *)mesh->batches)[batchIndex].triangleCount * 3,
+          mesh->indexData + firstTriangle * 6);
+      firstTriangle += ((SkinBatch *)mesh->batches)[batchIndex].triangleCount;
     }
     if (g_shader_constant_mode != 0) {
       g_shader_constant_mode = 0;
       d3d_set_shader_constant_mode(0);
     }
   } else {
-    d3d_draw_indexed_vertices(5, p->indexCount, p->indexData);
-    if (p->customVertexShader != 0) {
+    d3d_draw_indexed_vertices(MESH_TRIANGLE_LIST, mesh->indexCount, mesh->indexData);
+    if (mesh->customVertexShader != 0) {
       if (g_shader_constant_mode != 0) {
         g_shader_constant_mode = 0;
         d3d_set_shader_constant_mode(0);
       }
     }
   }
-  g_triangles_drawn += p->indexCount / 3;
-  g_vertices_drawn += p->vertexCount;
+  g_triangles_drawn += mesh->indexCount / 3;
+  g_vertices_drawn += mesh->vertexCount;
   reset_texture_stage_coords();
   RtlLeaveCriticalSection(&g_texture_lock);
 }
