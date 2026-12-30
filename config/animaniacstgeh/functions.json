@@ -562211,6 +562211,7 @@
   "D_002ED3EC": "model_cache_head",
   "D_002EEB80": "g_animated_object_capacity",
   "D_002EEB84": "g_animated_objects",
+  "D_002EEDC0": "g_totemCameraMatrix",
   "D_002EEE58": "g_cameraMoveDelta",
   "D_002EEE70": "g_cameraLookAt",
   "D_002EEE94": "g_cameraTargetPosition",

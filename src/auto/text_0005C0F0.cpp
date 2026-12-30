@@ -321,7 +321,7 @@ void func_0005C800()
 {
     extern int D_002EED14, D_002EEC00, D_002EECA0, D_002EEC04, D_00313B60, D_002EED60, g_player;
     extern float D_002EED00, D_002EEE40, D_001D2A0C, float_1_0, D_001D5410, D_002EEC50, D_002EECA8;
-    extern char D_002EED20, D_002EEDC0, D_002EED70, D_002EEC60, D_002EEC10, D_002EEE00, D_002EECC0;
+    extern char D_002EED20, g_totemCameraMatrix, D_002EED70, D_002EEC60, D_002EEC10, D_002EEE00, D_002EECC0;
     extern unsigned char D_002EECB0;
     float func_00131300(float);
     void node_set_matrix(int, void *, int), node_commit_matrix(int), func_00122780(int), func_001227E0(int);
@@ -347,7 +347,7 @@ void func_0005C800()
             float scale = float_1_0 / func_00131300((double)D_002EEE40 * D_001D2A0C);
             D_002EEC50 = (float)scale;
             D_002EECA8 = (float)((double)D_001D5410 * scale);
-            node_set_matrix(D_00313B60, &D_002EEDC0, 0);
+            node_set_matrix(D_00313B60, &g_totemCameraMatrix, 0);
         } else if (mode == 0x14) {
             func_000E83C0();
             node_set_matrix(D_00313B60, &D_002EED70, 0);

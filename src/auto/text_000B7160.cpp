@@ -20,7 +20,7 @@ void update_totem_camera(void)
   extern float g_totemCameraHeight;
   extern float g_totemCameraDistance;
   extern float g_totemCameraYaw;
-  extern CameraMatrix D_002EEDC0;
+  extern CameraMatrix g_totemCameraMatrix;
   int node_copy_front_matrix(...);
   int find_object_by_name(...);
   float func_00131610(float, float);
@@ -61,7 +61,7 @@ void update_totem_camera(void)
   view.m[7] = 0.0f;
   view.m[11] = 0.0f;
   view.m[15] = 1.0f;
-  D_002EEDC0 = view;
+  g_totemCameraMatrix = view;
 }
 
 void func_000B7320(void)
