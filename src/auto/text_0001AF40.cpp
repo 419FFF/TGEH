@@ -15,7 +15,7 @@ void model_acquire_animation_slot(int param_1)
   int func_00110330(...);
   extern int D_003268B0;
   float func_000A2310(...);
-  int func_0001AED0(...);
+  int model_release_animation_slot(...);
   int func_0009C1F0(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
@@ -69,7 +69,7 @@ void model_acquire_animation_slot(int param_1)
     } while (uVar4 < *(unsigned short *)(iVar5 + 0x2e));
   }
   if (uVar4 >= *(unsigned short *)(iVar5 + 0x2e)) {
-    func_0001AED0(*(int *)(local_64 * 0x40 + 0x6c + iVar5));
+    model_release_animation_slot(*(int *)(local_64 * 0x40 + 0x6c + iVar5));
     uVar4 = local_64;
   }
   iVar5 = iVar5 + uVar4 * 0x40;
@@ -141,14 +141,14 @@ int _func_0001B0D0(char *name, unsigned short count)
 }
 short func_0001B280(int p)
 {
-    int func_0001AED0(int);
+    int model_release_animation_slot(int);
     int func_00088940(int, int);
     int func_0009CDE0(int);
     int func_000A1CB0(int);
     int func_0011C3E0(int);
     short heap_free(int);
     char *b = *(char **)(p + 0x114);
-    func_0001AED0(p);
+    model_release_animation_slot(p);
     if (--*(short *)(b + 0x2c) == 0) {
         unsigned int i;
         for (i = 0; i < *(unsigned short *)(b + 0x2e); ++i) {
@@ -208,7 +208,7 @@ void _func_0001B400(int param_1)
   extern float g_game_time;
   extern int g_objects[];
   void node_set_opacity(int, float, ...);
-  int _func_0001AED0(...);
+  int model_release_animation_slot(...);
   int object_activate(...);
   unsigned int i;
   int iVar2;
@@ -220,7 +220,7 @@ void _func_0001B400(int param_1)
   case 2:
     if (*(float *)(param_1 + 0x11c) < g_game_time) {
       node_set_opacity(*(int *)(param_1 + 0x2c), 1.0f, 1);
-      _func_0001AED0(param_1);
+      model_release_animation_slot(param_1);
       return;
     }
     node_set_opacity(*(int *)(param_1 + 0x2c), *(float *)(param_1 + 0x11c) - g_game_time, 1);

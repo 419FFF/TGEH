@@ -70,7 +70,7 @@ void _func_0001ACC0(int effect)
   o->z = pos.z;
 }
 
-void func_0001AED0(int p) {
+void model_release_animation_slot(int p) {
     int node_unlink(...);
     int func_00110330(...);
     int func_00099EB0(...);
