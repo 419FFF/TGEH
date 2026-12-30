@@ -3,7 +3,7 @@
 Started from scratch with [decompdecomp](https://github.com/n-delic/decompdecomp): the game's functions, found by Ghidra, are cut out of your
 copy of its program and compared with what `src/` compiles to, function by function, with objdiff.
 
-## Progress (27 December 2026)
+## Progress (30 December 2026)
 
 | | Functions | Bytes of code |
 |---|---|---|
