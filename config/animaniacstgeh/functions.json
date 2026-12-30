@@ -562192,6 +562192,7 @@
   "D_002F7714": "keyframe_flag",
   "D_002F7720": "keyframe_target",
   "D_002F7730": "keyframe_node",
+  "D_002F77B0": "g_cullPortals",
   "D_002FA2EC": "mode_current",
   "D_002FA2F4": "mode_next",
   "D_002FB318": "g_screen_tints",

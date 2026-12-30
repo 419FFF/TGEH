@@ -5,7 +5,7 @@
 #pragma intrinsic(strcmp)
 extern "C" int __cdecl strcmp(const char *, const char *);
 /* table of { object, position, type }, private to this file, and how many are in it */
-static int *D_002F77B0;
+static int *g_cullPortals;
 static unsigned int D_002F77B4;
 
 extern "C" char *strcpy(char *, const char *);
