@@ -9,7 +9,7 @@ struct S_0001B0D0_st { int a, b, c; void *p; char flag; char z; };
 struct ModelPart_0001B0D0 { int mesh; int skin[15]; };
 struct Model_0001B0D0 { int unk0[3]; char name[32]; short refCount; unsigned short partCount; ModelPart_0001B0D0 parts[1]; };
 
-void func_0001AF40(int param_1)
+void model_acquire_animation_slot(int param_1)
 {
   int node_copy_front_matrix(...);
   int func_00110330(...);
@@ -323,7 +323,7 @@ void _func_0001B520(int actor, int kind, int state)
             node_copy_front_matrix(*(int *)(actor + 0x2c), mtx);
             func_0008F900(mtx[3]);
         }
-        func_0001AF40(actor);
+        model_acquire_animation_slot(actor);
         if (func_000B5650(0xe)) {
             func_000B8120(actor);
         }
