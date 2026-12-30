@@ -662,7 +662,7 @@ void _func_000DDB30(void) {
     float func_00131760(void);
     int func_0009CBE0(char *);
     int light_create(char *, void *);
-    int func_0011FD30(int, int);
+    int light_set_mask(int, int);
     int func_0012F120(float *);
     int func_0012FE20(float *, int, int, float);
     int node_set_matrix(int, float *, int);
@@ -800,7 +800,7 @@ void _func_000DDB30(void) {
     s.g = 1.0f;
     s.b = 1.0f;
     D_0031FC38 = light_create(D_001D68E4, &s);
-    func_0011FD30(D_0031FC38, 0x10000000);
+    light_set_mask(D_0031FC38, 0x10000000);
     }
     func_0012F120(m);
     func_0012FE20(m, D_001E555C, D_001E5560, 0);
@@ -814,7 +814,7 @@ void _func_000DDB30(void) {
     s2.g = 0.2f;
     s2.b = 0.3f;
     D_0031FC3C = light_create(D_001D68E4, &s2);
-    func_0011FD30(D_0031FC3C, 0x20000000);
+    light_set_mask(D_0031FC3C, 0x20000000);
     }
     {
     LightDesc s3;
@@ -828,7 +828,7 @@ void _func_000DDB30(void) {
     s3.g = 1.0f;
     s3.b = 1.0f;
     D_0031FC40 = light_create(D_001D68E4, &s3);
-    func_0011FD30(D_0031FC40, 0x10000000);
+    light_set_mask(D_0031FC40, 0x10000000);
     }
     func_0012F120(m);
     func_0012FE20(m, D_001E5554, D_001E5558, 0);

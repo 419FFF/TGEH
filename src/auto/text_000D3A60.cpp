@@ -126,7 +126,7 @@ void func_000D3A60(void)
   void func_0002D7B0(int, int);
   void func_0009C1F0(int, int);
   int light_create(const char *, void *);
-  void func_0011FD30(int, int);
+  void light_set_mask(int, int);
   int func_001031C0(int, const char *);
   void func_001031A0(int, float);
   void func_00103990(int, int);
@@ -253,7 +253,7 @@ void func_000D3A60(void)
   light.g = 1.0f;
   light.b = 1.0f;
   D_0031B844 = light_create("light", &light);
-  func_0011FD30(D_0031B844, 0x10000000);
+  light_set_mask(D_0031B844, 0x10000000);
   func_0012F120(lightMatrix);
   func_0012FE20(lightMatrix, D_001E52E4, D_001E52E8, 0.0f);
   node_set_matrix(D_0031B844, lightMatrix, 0);

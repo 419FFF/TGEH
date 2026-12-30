@@ -562414,6 +562414,7 @@
   "func_0011E4A0": "draw_screen_quad",
   "func_0011F270": "spline_eval",
   "func_0011F890": "light_create",
+  "func_0011FD30": "light_set_mask",
   "func_00120FA0": "text_wrap_line",
   "func_00121FC0": "collide_segment_tree",
   "func_001229B0": "camera_create",
