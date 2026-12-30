@@ -85,7 +85,7 @@ void _func_000BFCD0(void)
   void func_000BEB80(int);
   void func_000B6600(int);
   void object_activate(int);
-  void func_000BFB40(int);
+  void scratchbride_update_repel(int);
   void func_000BF730(int *);
   void func_000BF860(int *);
   void *node;
@@ -520,11 +520,11 @@ void _func_000BFCD0(void)
     D_00314E5C += frame_time;
     if (D_00314E5C < 3.0f)
     {
-      func_000BFB40(1);
+      scratchbride_update_repel(1);
     }
     else
     {
-      func_000BFB40(0);
+      scratchbride_update_repel(0);
       func_00102E80(func_00103210(&D_001D9904));
       *s = 0x11;
     }

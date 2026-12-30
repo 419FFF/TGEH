@@ -14,7 +14,7 @@ extern "C" void _ReadWriteBarrier(void);
 extern "C" double fabs(double);
 #pragma optimize("y", on)
 
-void func_000BFB40(char param_1)
+void scratchbride_update_repel(char param_1)
 {
   int find_object_by_name(...);
   extern char D_001D9794;

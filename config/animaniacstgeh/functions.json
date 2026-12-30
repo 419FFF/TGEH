@@ -562407,6 +562407,7 @@
   "func_000BA3A0": "kart_physics_update",
   "func_000BB2C0": "update_slot_anim",
   "func_000BCDB0": "goat_game_init",
+  "func_000BFB40": "scratchbride_update_repel",
   "func_000C35B0": "plasma_init",
   "func_000C4600": "boss_spawn_radial_shots",
   "func_000C4AC0": "stargate_animate",
