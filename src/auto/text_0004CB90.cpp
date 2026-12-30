@@ -304,7 +304,7 @@ void chase_enemy_update(int object)
   extern undefined4 frame_time;
   extern float float_1_0, D_001D4270, float_0_0, float_0_1, D_001D29DC;
   extern void (*g_objectEventCallback)(int *);
-  extern int prop_current_health, D_001D5010, D_001D2910;
+  extern int prop_current_health, D_001D5010, prop_animation_frames_death;
   int *enemy;
   uint senses;
   uint *frames;
@@ -465,7 +465,7 @@ void chase_enemy_update(int object)
         anim_play(object + 100, 1, frames[0], frames[1], frames[2], 0x3e4ccccd);
         object_start_reaction_timer(hitbox, 0xbf800000, 1, 1);
       } else {
-        frames = (uint *)object_get_property(object, &D_001D2910, 0);
+        frames = (uint *)object_get_property(object, &prop_animation_frames_death, 0);
         anim_play(object + 100, 1, frames[0], frames[1], frames[2], 0x3e4ccccd);
         *enemy = CHASE_DYING;
         object_start_reaction_timer(hitbox, 0xbf800000, 0, 0);

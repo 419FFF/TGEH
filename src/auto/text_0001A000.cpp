@@ -9,7 +9,7 @@ void func_0001A000(int p)
   struct Vec3i { int x, y, z; void Copy(const Vec3i *from) { x = from->x; y = from->y; z = from->z; } };
   extern float frame_time;
   extern int g_player;
-  extern char prop_current_health, D_001D2910, prop_animation_frames_hit;
+  extern char prop_current_health, prop_animation_frames_death, prop_animation_frames_hit;
   int enemy_sense_player(int, int *, int, int, int, int);
   void node_get_front_matrix(int, void *);
   void func_0012F7A0(void *, int);
@@ -267,7 +267,7 @@ void func_0001A000(int p)
     float *health = (float *)object_get_property(p, &prop_current_health, 2);
     if (*health < 1.5f)
     {
-      unsigned int *anim = (unsigned int *)object_get_property(p, &D_001D2910, 0);
+      unsigned int *anim = (unsigned int *)object_get_property(p, &prop_animation_frames_death, 0);
       object_start_reaction_timer(actor, (float)(anim[1] - anim[0]) / ((float *)anim)[2], 0, 0);
       anim_play(p + 100, 1, ((float *)anim)[0], ((float *)anim)[1], ((float *)anim)[2], 0.1f);
       *s = 9;
