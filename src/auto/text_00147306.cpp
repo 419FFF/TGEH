@@ -20,7 +20,7 @@ extern int crt_errno_ptr(...);
 extern int crt_doserrno_ptr(...);
 extern "C" int __stdcall func_0010BAA0(unsigned int, void *, unsigned int, unsigned int *, void *);
 extern int func_0010AA7B(...);
-extern int func_001460E8(...);
+extern int crt_dosmaperr(...);
 extern int func_001450B3(...);
 #define OSFILE_00146E4B(fh) (*((unsigned char *)_D_0037C300[(fh) >> 5] + ((fh) & 31) * 40 + 4))
 #define PIPECH_00146E4B(fh) (*((char *)_D_0037C300[(fh) >> 5] + ((fh) & 31) * 40 + 5))

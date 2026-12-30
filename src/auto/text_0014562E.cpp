@@ -628,7 +628,7 @@ int crt_doserrno_ptr(void)
   return iVar1 + 0xc;
 }
 
-void _func_001460E8(unsigned int value) { extern int func_00142880(void); extern unsigned int _D_002E9520[45],_D_002E9524[45]; int *state=(int*)func_00142880(); state[3]=value; unsigned int i; for(i=0;i<45;i++) if(value==_D_002E9520[i*2]) { state=(int*)func_00142880(); state[2]=_D_002E9524[i*2]; return; } if(value>=0x13 && value<=0x24){state=(int*)func_00142880();state[2]=13;return;} if(value>=0xbc && value<=0xca){state=(int*)func_00142880();state[2]=8;return;} state=(int*)func_00142880();state[2]=22; }
+void crt_dosmaperr(unsigned int value) { extern int func_00142880(void); extern unsigned int _D_002E9520[45],_D_002E9524[45]; int *state=(int*)func_00142880(); state[3]=value; unsigned int i; for(i=0;i<45;i++) if(value==_D_002E9520[i*2]) { state=(int*)func_00142880(); state[2]=_D_002E9524[i*2]; return; } if(value>=0x13 && value<=0x24){state=(int*)func_00142880();state[2]=13;return;} if(value>=0xbc && value<=0xca){state=(int*)func_00142880();state[2]=8;return;} state=(int*)func_00142880();state[2]=22; }
 
 int func_0014615B(void) {
     return 0;

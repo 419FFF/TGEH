@@ -168,7 +168,7 @@ int _func_001450B3(int fh, int off, int origin)
   int *crt_errno_ptr(...);
   int __stdcall xbox_set_file_pointer(int, int, int, int);
   int _func_0010AA7B(...);
-  int _func_001460E8(...);
+  int crt_dosmaperr(...);
   extern char *_D_0037C300[];
   int h;
   int r;
@@ -184,7 +184,7 @@ int _func_001450B3(int fh, int off, int origin)
   else
     e = 0;
   if (e) {
-    _func_001460E8(e);
+    crt_dosmaperr(e);
     return -1;
   }
   _D_0037C300[fh >> 5][(fh & 31) * 40 + 4] &= 0xfd;
@@ -264,7 +264,7 @@ int __cdecl crt_write_nolock(int fh, const char *buf, unsigned int cnt)
   int *crt_errno_ptr(...);
   int *crt_doserrno_ptr(...);
   int crt_lseeki64_nolock(...);
-  int func_001460E8(...);
+  int crt_dosmaperr(...);
   int __stdcall xbox_write_file(void *, const void *, unsigned long, int *, void *);
   unsigned long func_0010AA7B(...);
   int lfcount;
@@ -322,7 +322,7 @@ int __cdecl crt_write_nolock(int fh, const char *buf, unsigned int cnt)
         *crt_errno_ptr() = 9;
         *crt_doserrno_ptr() = err;
       } else {
-        func_001460E8(err);
+        crt_dosmaperr(err);
       }
     } else if ((SLOT[4] & 0x40) && *buf == 0x1a) {
       return 0;

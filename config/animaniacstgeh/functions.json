@@ -562619,6 +562619,7 @@
   "func_00145235": "crt_write_nolock",
   "func_001460D6": "crt_errno_ptr",
   "func_001460DF": "crt_doserrno_ptr",
+  "func_001460E8": "crt_dosmaperr",
   "func_001468B3": "crt_lseeki64_nolock",
   "func_00147B97": "xbox_file_time_to_system_time",
   "func_001480BA": "RtlUnwind",
