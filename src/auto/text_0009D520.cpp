@@ -269,7 +269,7 @@ int *_func_0009DD00(int *p)
 
 B9E *object_create_light(B9E *src)
 {
-  extern int D_001D745C, D_001D7450, D_001D7444, D_001D7438, D_001D742C, D_001D7424, D_001D68E4, D_001D7418;
+  extern int s_propLightType, D_001D7450, D_001D7444, D_001D7438, D_001D742C, D_001D7424, D_001D68E4, D_001D7418;
   int func_00116A90(...);
   int *func_0009C7A0(...);
   int func_0012ED20(...);
@@ -283,7 +283,7 @@ B9E *object_create_light(B9E *src)
   *obj = *src;
   ((char *)obj)[0x12] = 8;
   memset(s, 0, sizeof(s));
-  switch ((int)*(float *)func_0009C7A0(obj, &D_001D745C, 0)) {
+  switch ((int)*(float *)func_0009C7A0(obj, &s_propLightType, 0)) {
   case 0: s[0] = 0; break;
   case 1: s[0] = 1; break;
   case 2: s[0] = 2; break;
