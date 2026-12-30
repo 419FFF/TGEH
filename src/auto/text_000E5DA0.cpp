@@ -67,7 +67,7 @@ void func_000E5EB0(int unused, void *param)
 
 void func_000E60A0(undefined4 param_1, int param_2)
 {
-  int func_000F91D0(...);
+  int find_area_by_name(...);
   extern undefined D_001DC1C4;
   int func_00012040(...);
   extern undefined4 g_player;
@@ -84,7 +84,7 @@ void func_000E60A0(undefined4 param_1, int param_2)
   int iVar1;
   undefined4 local_14;
   undefined4 local_10[4];
-  iVar1 = func_000F91D0(((undefined *)&D_001DC1C4));
+  iVar1 = find_area_by_name(((undefined *)&D_001DC1C4));
   func_00012040(g_player,*(undefined4 *)(iVar1 + 0xe0));
   node_copy_front_matrix(*(undefined4 *)(g_player + 0x2c),param_2 + 0xd10);
   func_000E3690(param_2,param_2 + 0x2e0,0);

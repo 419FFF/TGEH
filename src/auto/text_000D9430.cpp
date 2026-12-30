@@ -34,7 +34,7 @@ static __forceinline void D9430_Load(D9430_Ent *e, char *name)
   func_000688D0();
 }
 
-extern "C" int func_000F91D0(...);
+extern "C" int find_area_by_name(...);
 extern "C" void func_000F86E0(...);
 extern "C" void func_0010F8A0(...);
 extern "C" void func_0011BE30(...);
@@ -76,12 +76,12 @@ void func_000D9430(void)
   unsigned int k;
   char buf[256];
 
-  func_000F86E0(func_000F91D0(&D_001DB330));
-  func_000F86E0(func_000F91D0(&D_001D7F04));
-  func_000F86E0(func_000F91D0(&D_001DB324));
-  func_000F86E0(func_000F91D0(&D_001DB318));
-  func_000F86E0(func_000F91D0(&D_001D7F1C));
-  func_000F86E0(func_000F91D0(&D_001DB30C));
+  func_000F86E0(find_area_by_name(&D_001DB330));
+  func_000F86E0(find_area_by_name(&D_001D7F04));
+  func_000F86E0(find_area_by_name(&D_001DB324));
+  func_000F86E0(find_area_by_name(&D_001DB318));
+  func_000F86E0(find_area_by_name(&D_001D7F1C));
+  func_000F86E0(find_area_by_name(&D_001DB30C));
   func_0010F8A0();
   func_0010F8A0();
   func_0010F8A0();

@@ -262,7 +262,7 @@ void func_000A7D80(void)
 void func_000A7E60(void)
 {
   int remove_area_link_by_name(...);
-  int func_000F91D0(...);
+  int find_area_by_name(...);
   int func_000F7EF0(...);
   extern undefined D_001D7928;
   extern undefined D_001D79A8;
@@ -278,45 +278,45 @@ void func_000A7E60(void)
 
   remove_area_link_by_name(((undefined *)&D_001D79A8), ((undefined *)&D_001D7928));
   remove_area_link_by_name(((undefined *)&D_001D79A8), ((undefined *)&D_001D799C));
-  func_000F7EF0(func_000F91D0(((undefined *)&D_001D79A8)), func_000F91D0(((undefined *)&D_001D72DC)));
-  func_000F7EF0(func_000F91D0(((undefined *)&D_001D79A8)), func_000F91D0(((undefined *)&D_001D7990)));
-  func_000F7EF0(func_000F91D0(((undefined *)&D_001D79A8)), func_000F91D0(((undefined *)&D_001D7988)));
+  func_000F7EF0(find_area_by_name(((undefined *)&D_001D79A8)), find_area_by_name(((undefined *)&D_001D72DC)));
+  func_000F7EF0(find_area_by_name(((undefined *)&D_001D79A8)), find_area_by_name(((undefined *)&D_001D7990)));
+  func_000F7EF0(find_area_by_name(((undefined *)&D_001D79A8)), find_area_by_name(((undefined *)&D_001D7988)));
   remove_area_link_by_name(((undefined *)&D_001D7974), ((undefined *)&D_001D7980));
   remove_area_link_by_name(((undefined *)&D_001D7974), ((undefined *)&D_001D799C));
-  func_000F7EF0(func_000F91D0(((undefined *)&D_001D7974)), func_000F91D0(((undefined *)&D_001D7968)));
-  func_000F7EF0(func_000F91D0(((undefined *)&D_001D7974)), func_000F91D0(((undefined *)&D_001D7960)));
-  func_000F7EF0(func_000F91D0(((undefined *)&D_001D7974)), func_000F91D0(((undefined *)&D_001D7958)));
-  func_000F7EF0(func_000F91D0(((undefined *)&D_001D7974)), func_000F91D0(((undefined *)&D_001D72DC)));
-  func_000F7EF0(func_000F91D0(((undefined *)&D_001D7974)), func_000F91D0(((undefined *)&D_001D7988)));
+  func_000F7EF0(find_area_by_name(((undefined *)&D_001D7974)), find_area_by_name(((undefined *)&D_001D7968)));
+  func_000F7EF0(find_area_by_name(((undefined *)&D_001D7974)), find_area_by_name(((undefined *)&D_001D7960)));
+  func_000F7EF0(find_area_by_name(((undefined *)&D_001D7974)), find_area_by_name(((undefined *)&D_001D7958)));
+  func_000F7EF0(find_area_by_name(((undefined *)&D_001D7974)), find_area_by_name(((undefined *)&D_001D72DC)));
+  func_000F7EF0(find_area_by_name(((undefined *)&D_001D7974)), find_area_by_name(((undefined *)&D_001D7988)));
 }
 
 // Links the hierarchy of this model's parts: each link pairs two part slots with func_000F7EF0 after looking up
-// each slot's record with func_000F91D0.
+// each slot's record with find_area_by_name.
 void func_000A7FB0(void)
 {
   int remove_area_link_by_name(...);
-  int func_000F91D0(...);
+  int find_area_by_name(...);
   int func_000F7EF0(...);
   extern char D_001D7928, D_001D79F8, D_001D79EC, D_001D7990, D_001D7988, D_001D79E0, D_001D79D4, D_001D79C8, D_001D7960, D_001D7958, D_001D79BC, D_001D79B4, D_001D7940, D_001D72DC;
 
   remove_area_link_by_name(&D_001D79F8, &D_001D7928);
-  func_000F7EF0(func_000F91D0(&D_001D79F8), func_000F91D0(&D_001D79EC));
-  func_000F7EF0(func_000F91D0(&D_001D79F8), func_000F91D0(&D_001D7990));
-  func_000F7EF0(func_000F91D0(&D_001D79F8), func_000F91D0(&D_001D7988));
+  func_000F7EF0(find_area_by_name(&D_001D79F8), find_area_by_name(&D_001D79EC));
+  func_000F7EF0(find_area_by_name(&D_001D79F8), find_area_by_name(&D_001D7990));
+  func_000F7EF0(find_area_by_name(&D_001D79F8), find_area_by_name(&D_001D7988));
   remove_area_link_by_name(&D_001D79D4, &D_001D79E0);
-  func_000F7EF0(func_000F91D0(&D_001D79D4), func_000F91D0(&D_001D79C8));
-  func_000F7EF0(func_000F91D0(&D_001D79D4), func_000F91D0(&D_001D7960));
-  func_000F7EF0(func_000F91D0(&D_001D79D4), func_000F91D0(&D_001D7958));
-  func_000F7EF0(func_000F91D0(&D_001D79D4), func_000F91D0(&D_001D7990));
-  func_000F7EF0(func_000F91D0(&D_001D79D4), func_000F91D0(&D_001D7988));
+  func_000F7EF0(find_area_by_name(&D_001D79D4), find_area_by_name(&D_001D79C8));
+  func_000F7EF0(find_area_by_name(&D_001D79D4), find_area_by_name(&D_001D7960));
+  func_000F7EF0(find_area_by_name(&D_001D79D4), find_area_by_name(&D_001D7958));
+  func_000F7EF0(find_area_by_name(&D_001D79D4), find_area_by_name(&D_001D7990));
+  func_000F7EF0(find_area_by_name(&D_001D79D4), find_area_by_name(&D_001D7988));
   remove_area_link_by_name(&D_001D79BC, &D_001D79E0);
   remove_area_link_by_name(&D_001D79BC, &D_001D79B4);
-  func_000F7EF0(func_000F91D0(&D_001D79BC), func_000F91D0(&D_001D7940));
-  func_000F7EF0(func_000F91D0(&D_001D79BC), func_000F91D0(&D_001D79C8));
-  func_000F7EF0(func_000F91D0(&D_001D79BC), func_000F91D0(&D_001D7960));
-  func_000F7EF0(func_000F91D0(&D_001D79BC), func_000F91D0(&D_001D7958));
-  func_000F7EF0(func_000F91D0(&D_001D79BC), func_000F91D0(&D_001D7990));
-  func_000F7EF0(func_000F91D0(&D_001D79BC), func_000F91D0(&D_001D7988));
-  func_000F7EF0(func_000F91D0(&D_001D79B4), func_000F91D0(&D_001D72DC));
+  func_000F7EF0(find_area_by_name(&D_001D79BC), find_area_by_name(&D_001D7940));
+  func_000F7EF0(find_area_by_name(&D_001D79BC), find_area_by_name(&D_001D79C8));
+  func_000F7EF0(find_area_by_name(&D_001D79BC), find_area_by_name(&D_001D7960));
+  func_000F7EF0(find_area_by_name(&D_001D79BC), find_area_by_name(&D_001D7958));
+  func_000F7EF0(find_area_by_name(&D_001D79BC), find_area_by_name(&D_001D7990));
+  func_000F7EF0(find_area_by_name(&D_001D79BC), find_area_by_name(&D_001D7988));
+  func_000F7EF0(find_area_by_name(&D_001D79B4), find_area_by_name(&D_001D72DC));
 }
 

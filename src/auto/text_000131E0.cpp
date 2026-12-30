@@ -217,7 +217,7 @@ void _func_00013650(int param_1)
   int func_00110330(...);
   int func_0007A5C0(...);
   int func_000F8FA0(...);
-  int func_000F91D0(...);
+  int find_area_by_name(...);
   int node_unlink(...);
   int node_link(...);
   int object_activate(...);
@@ -248,7 +248,7 @@ void _func_00013650(int param_1)
             D_001E3698(param_1);
           func_000F8FA0(param_1);
         }
-        anim = func_000F91D0(*(int *)(*(int *)(param_1 + 0x20) + 8));
+        anim = find_area_by_name(*(int *)(*(int *)(param_1 + 0x20) + 8));
         node_unlink(*(int *)(param_1 + 0x2c), **(int **)(*(int *)(param_1 + 0x2c) + 0x2c));
         node_link(*(int *)(anim + 0xe0), *(int *)(param_1 + 0x2c), 8);
         object_activate(param_1);

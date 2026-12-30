@@ -32,7 +32,7 @@ int find_object_by_name(int);
 void func_000687F0();
 void func_00068800(int);
 void func_00136450();
-int func_000F91D0(int);
+int find_area_by_name(int);
 int func_000F86E0(int);
 void node_unlink(int, int*);
 void node_link(int*, int, int);
@@ -117,7 +117,7 @@ void func_000BC4A0(void)
   int node_link(...);
   int func_00012040(...);
   int node_get_scene(...);
-  int func_000F91D0(...);
+  int find_area_by_name(...);
   extern char D_001D93F8, D_001D2B50, D_0000FFFF;
   int func_000F86E0(...);
   int func_0010F8A0(...);
@@ -162,7 +162,7 @@ void func_000BC4A0(void)
   node_link(handle, D_00313B60, 0);
   func_00012040(D_00307DF8, handle);
   g_scene = node_get_scene(*(int *)(D_00314B2C + 0x2c));
-  handle = func_000F91D0(&D_001D84D4);
+  handle = find_area_by_name(&D_001D84D4);
   func_000F86E0(handle);
   func_0010F8A0();
   func_0010F8A0();
@@ -171,7 +171,7 @@ void func_000BC4A0(void)
   func_0011BE30();
   func_0011BE30();
   func_000688D0();
-  handle = func_000F91D0(&D_001D8484);
+  handle = find_area_by_name(&D_001D8484);
   func_000F8870(handle);
   handle = find_object_by_name(&D_001D918C);
   func_0009D280(handle);
@@ -254,8 +254,8 @@ void func_000BC800(void)
   func_000687F0();
   func_00068800(1);
   func_00136450();
-  func_000F86E0(func_000F91D0((int)&D_001D8484));
-  ent = func_000F91D0((int)&D_001D84D4);
+  func_000F86E0(find_area_by_name((int)&D_001D8484));
+  ent = find_area_by_name((int)&D_001D84D4);
   node_unlink(D_00313B60, **(int ***)(D_00313B60 + 0x2c));
   node_link(*(int **)(ent + 0xe0), D_00313B60, 0);
   g_scene = ent;

@@ -229,7 +229,7 @@ if(owner) {
 } else if(obj!=D_00308158) list_push_front(D_00308158,obj,obj);
 }
 
-undefined4 func_000F91D0(undefined4 param_1)
+undefined4 find_area_by_name(undefined4 param_1)
 {
   extern uint D_00324AF8;
   int stricmp_ci(...);
@@ -260,9 +260,9 @@ int _func_000F9280(int p){extern int g_scene,_D_00324AF8,_D_00324968[]; int _fun
 void _func_000F9330(int p){extern int _D_00324AF8,_D_00324968[]; int _func_000F7FB0(...),_func_0011CCD0(...); for(unsigned i=0;i<(unsigned)_D_00324AF8;i++)if(*(int*)(_D_00324968[i]+0xe0)==p)return; int x=_func_000F7FB0(p);*(char*)(x+0x284)=0;*(char*)(x+0x28c)=0; for(int* n=*(int**)(p+0x30);n;n=(int*)n[3])if(!(*(unsigned char*)(*n+0x20)&0x10))_func_000F9330(_func_0011CCD0(*n));}
 
 void remove_area_link_by_name(int a,int b) {
- int _func_000F91D0(...); int stricmp_ci(...);
+ int find_area_by_name(...); int stricmp_ci(...);
  struct Ent { int *node; int extra; };
- char *p=(char *)_func_000F91D0(a); unsigned i=0;
+ char *p=(char *)find_area_by_name(a); unsigned i=0;
  if(i>=*(unsigned *)(p+0xe4))return;
  {
    Ent *cur=(Ent *)(p+0xe8);

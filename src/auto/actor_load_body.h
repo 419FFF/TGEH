@@ -1,7 +1,7 @@
   CfgFile* func_0011BDD0(unsigned int, int); int string_pool_add(int, char*); extern int g_string_pool;
   int func_0013F2E9(char*, void*); extern CfgVal D_0030C178[]; extern char D_001D7474[]; extern char D_001D32A0[];
   extern int D_0030C4A0[]; extern int D_0030BFE8[]; int func_00116A90(int, int, int); int stricmp_ci(char*, char*);
-  void func_0009C8B0(ObjDesc*, char*, CfgVal); extern char D_001D74C4[], D_001D74B4[]; int func_000F91D0(char*);
+  void func_0009C8B0(ObjDesc*, char*, CfgVal); extern char D_001D74C4[], D_001D74B4[]; int find_area_by_name(char*);
   char* func_0009DD00(ObjDesc*); char* func_0009E250(ObjDesc*); char* func_00027580(ObjDesc*, char*); char* func_0001CE80(ObjDesc*, unsigned int);
   char* func_00101080(char*, ObjDesc*, unsigned int); char* object_create_light(ObjDesc*); void func_0009DF20(ObjDesc*, unsigned int); void func_0009C240(ObjDesc*);
   char* func_0009E0D0(ObjDesc*); char* func_0009E190(ObjDesc*); char* func_0001A980(ObjDesc*); char* func_0001D160(ObjDesc*); char* func_0001B820(ObjDesc*);
@@ -146,7 +146,7 @@
 #if V & 1048576
         find_named(((CfgChild*)d)->str) != 0)
 #else
-        *((CfgChild*)d)->str != 0 && func_000F91D0(((CfgChild*)d)->str) != 0)
+        *((CfgChild*)d)->str != 0 && find_area_by_name(((CfgChild*)d)->str) != 0)
 #endif
       mode = 3;
   }
@@ -198,7 +198,7 @@
         int t = find_named(((CfgChild*)d)->str);
 #else
       if (*((CfgChild*)d)->str != 0) {
-        int t = func_000F91D0(((CfgChild*)d)->str);
+        int t = find_area_by_name(((CfgChild*)d)->str);
 #endif
         if (t != 0) {
         func_000F7AC0(t, &desc);
@@ -338,7 +338,7 @@ created:
           if (0)
   #elif V & 268435456
           if (obj == (char*)D_00308158 && *C.str != 0) {
-            t = func_000F91D0(C.str);
+            t = find_area_by_name(C.str);
             if (t == 0) goto own;
             parent = *(int*)(t + 0xe0);
           } else
@@ -348,7 +348,7 @@ created:
           if (obj == (char*)D_00308158 && (t = find_named(C.str)) != 0)
 #elif V & 524288
         if (obj == (char*)D_00308158 && *C.str != 0) {
-          t = func_000F91D0(C.str);
+          t = find_area_by_name(C.str);
           if (t != 0) parent = *(int*)(t + 0xe0);
           else parent = *(int*)(obj + 0x2c);
         } else parent = *(int*)(obj + 0x2c);
@@ -356,7 +356,7 @@ created:
 #elif V & 262144
         if (obj == (char*)D_00308158) {
           if (*C.str != 0) {
-            t = func_000F91D0(C.str);
+            t = find_area_by_name(C.str);
             if (t != 0) parent = *(int*)(t + 0xe0);
             else parent = *(int*)(obj + 0x2c);
           } else parent = *(int*)(obj + 0x2c);
@@ -364,9 +364,9 @@ created:
         if (0)
 #elif V & 1024
         char* s;
-      if (obj == (char*)D_00308158 && *(s = C.str) != 0 && (t = func_000F91D0(s)) != 0)
+      if (obj == (char*)D_00308158 && *(s = C.str) != 0 && (t = find_area_by_name(s)) != 0)
 #else
-      if (obj == (char*)D_00308158 && *C.str != 0 && (t = func_000F91D0(C.str)) != 0)
+      if (obj == (char*)D_00308158 && *C.str != 0 && (t = find_area_by_name(C.str)) != 0)
 #endif
                   parent = *(int*)(t + 0xe0);
   #if !(V & (262144 | 524288 | 67108864 | 134217728 | 268435456))

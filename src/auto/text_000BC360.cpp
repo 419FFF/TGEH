@@ -32,7 +32,7 @@ int find_object_by_name(int);
 void func_000687F0();
 void func_00068800(int);
 void func_00136450();
-int func_000F91D0(int);
+int find_area_by_name(int);
 int func_000F86E0(int);
 void node_unlink(int, int*);
 void node_link(int*, int, int);

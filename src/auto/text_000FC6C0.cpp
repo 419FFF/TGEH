@@ -209,25 +209,25 @@ unsigned char func_000FCE40(void)
 
 char func_000FCED0(void *param_1, int *param_2)
 {
-  int func_000F91D0(int);
+  int find_area_by_name(int);
   int func_000F8870(int);
-  func_000F8870(func_000F91D0(*(int *)*(int **)((char *)param_2 + 4)));
+  func_000F8870(find_area_by_name(*(int *)*(int **)((char *)param_2 + 4)));
   return 1;
 }
 
 char func_000FCEF0(void *param_1, int *param_2)
 {
-  int func_000F91D0(int);
+  int find_area_by_name(int);
   int func_000F86E0(int);
-  func_000F86E0(func_000F91D0(*(int *)*(int **)((char *)param_2 + 4)));
+  func_000F86E0(find_area_by_name(*(int *)*(int **)((char *)param_2 + 4)));
   return 1;
 }
 
 unsigned char func_000FCF10(void *param_1, int *param_2)
 {
-  int func_000F91D0(int);
+  int find_area_by_name(int);
   char func_000F8610(int);
-  return func_000F8610(func_000F91D0(*(int *)param_2[1])) != 0;
+  return func_000F8610(find_area_by_name(*(int *)param_2[1])) != 0;
 }
 
 unsigned char func_000FCF30(void)
@@ -417,7 +417,7 @@ unsigned char func_000FD2D0(int unused, int *args)
   return 1;
 }
 
-unsigned char func_000FD330(unsigned int a,int* p){extern float float_0_0;extern int func_000F91D0(int);extern int func_0008EAD0(...);int v=func_000F91D0(*(int*)p[3]);volatile bool b=true;if((long double)float_0_0==(long double)*(float*)p[5])b=false;func_0008EAD0(p[1],v,*(volatile int*)&b,*(int*)p[7]);return 1;}
+unsigned char func_000FD330(unsigned int a,int* p){extern float float_0_0;extern int find_area_by_name(int);extern int func_0008EAD0(...);int v=find_area_by_name(*(int*)p[3]);volatile bool b=true;if((long double)float_0_0==(long double)*(float*)p[5])b=false;func_0008EAD0(p[1],v,*(volatile int*)&b,*(int*)p[7]);return 1;}
 
 unsigned char func_000FD380(int unused, float **msg)
 {
@@ -532,7 +532,7 @@ unsigned char func_000FD500(void)
 unsigned char func_000FD510(int unused, int **msg)
 {
   extern int D_002EEA60[10];
-  int *func_000F91D0(char *);
+  int *find_area_by_name(char *);
   char buffer[512];
   char name[64];
   strcpy(buffer, *(char **)msg[1]);
@@ -553,7 +553,7 @@ unsigned char func_000FD510(int unused, int **msg)
         *dst = 0;
       } while (c);
     }
-    int *entry = func_000F91D0(name);
+    int *entry = find_area_by_name(name);
     if (entry)
       *out++ = entry[0x38];
     if (!*p)

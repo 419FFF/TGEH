@@ -52,7 +52,7 @@ Obj21C0 *__cdecl _func_001021C0(char *name, Obj21C0 *src, unsigned int kind)
   extern char D_001DE724[];
   extern char D_001DE71C[];
   extern float float_0_0;
-  int func_000F91D0(...);
+  int find_area_by_name(...);
   Obj21C0 *func_00116A90(...);
   void func_0011C410(...);
   int object_create(...);
@@ -66,7 +66,7 @@ Obj21C0 *__cdecl _func_001021C0(char *name, Obj21C0 *src, unsigned int kind)
   existing = 0;
   if ((*name) != 0)
   {
-    existing = func_000F91D0(name);
+    existing = find_area_by_name(name);
   }
   if (((kind == D_00308158) && (*(int *)&src->flags10 & 1)) && (existing == 0))
   {

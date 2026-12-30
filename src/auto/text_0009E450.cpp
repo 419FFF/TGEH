@@ -21,14 +21,14 @@ extern unsigned D_003104B4, D_00308158, D_0030C498;
 extern SortEnt* g_objects[];
 extern int D_00313B54; extern int D_001D74D4; extern float float_0_0;
 int* object_get_property(...); void func_00110330(int, int);
-int func_000F91D0(char*);
-static __forceinline int find_named(char* name) { return *name != 0 ? func_000F91D0(name) : 0; }
+int find_area_by_name(char*);
+static __forceinline int find_named(char* name) { return *name != 0 ? find_area_by_name(name) : 0; }
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 static __forceinline int attach_model(char* obj, char* name)
 {
   if (obj == (char*)D_00308158 && *name != 0) {
-    int t = func_000F91D0(name);
+    int t = find_area_by_name(name);
     if (t != 0) return *(int*)(t + 0xe0);
   }
   return *(int*)(obj + 0x2c);
@@ -36,7 +36,7 @@ static __forceinline int attach_model(char* obj, char* name)
 static __forceinline int attach_model_child(char* obj, CfgChild* c)
 {
   if (obj == (char*)D_00308158 && *c->str != 0) {
-    int t = func_000F91D0(c->str);
+    int t = find_area_by_name(c->str);
     if (t != 0) return *(int*)(t + 0xe0);
   }
   return *(int*)(obj + 0x2c);
@@ -170,7 +170,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
   else {
     mode = 0;
     if (D_003104B4 > 0 && D_00313B54 != 2 && desc.type != 0xc && desc.type != 0x42 &&
-        *((CfgChild*)d)->str != 0 && func_000F91D0(((CfgChild*)d)->str) != 0)
+        *((CfgChild*)d)->str != 0 && find_area_by_name(((CfgChild*)d)->str) != 0)
       mode = 3;
   }
   unsigned int flags = e;
@@ -205,7 +205,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
     break;
   case 0x5d:
     if (*((CfgChild*)d)->str != 0) {
-      int t = func_000F91D0(((CfgChild*)d)->str);
+      int t = find_area_by_name(((CfgChild*)d)->str);
       if (t != 0) {
         func_000F7AC0(t, &desc);
         func_0009C240(&desc);
@@ -293,7 +293,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
       list_push_front(D_00308158, sub, sub);
       int parent;
       int t;
-      if (obj == (char*)D_00308158 && *f->child[i].str != 0 && (t = func_000F91D0(f->child[i].str)) != 0)
+      if (obj == (char*)D_00308158 && *f->child[i].str != 0 && (t = find_area_by_name(f->child[i].str)) != 0)
         parent = *(int*)(t + 0xe0);
       else
         parent = *(int*)(obj + 0x2c);

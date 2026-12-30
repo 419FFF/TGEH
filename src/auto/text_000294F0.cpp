@@ -28,7 +28,7 @@ void func_000294F0(int param_1)
   void func_0007A4D0(int, int);
   void func_00110330(int, int);
   void func_0007A5C0(int, int);
-  int func_000F91D0(int);
+  int find_area_by_name(int);
   void node_unlink(int, int);
   void node_link(int, int, int);
   void object_activate(int);
@@ -161,7 +161,7 @@ void func_000294F0(int param_1)
       if (*(float *)&s[0x1d] > *(float *)&s[0x1e]) {
         func_0007A5C0(*(int *)(p + 0x2c), p);
         s[0x1e] = 0xbf800000;
-        int model = func_000F91D0(*(int *)(*(int *)(p + 0x20) + 8));
+        int model = find_area_by_name(*(int *)(*(int *)(p + 0x20) + 8));
         int object = *(int *)(p + 0x2c);
         node_unlink(object, **(int **)(object + 0x2c));
         node_link(*(int *)(model + 0xe0), *(int *)(p + 0x2c), 8);

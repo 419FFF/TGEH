@@ -201,7 +201,7 @@ void func_00025C00(int param_1)
     int func_0007A4D0(...);
     int func_00110330(...);
     int func_0007A5C0(...);
-    int func_000F91D0(...);
+    int find_area_by_name(...);
     int node_unlink(...);
     int node_link(...);
     int object_activate(...);
@@ -407,7 +407,7 @@ void func_00025C00(int param_1)
             if (s->timer <= 0.0f) {
                 func_0007A5C0(obj->frame, obj);
                 s->timer = -1.0f;
-                int q = func_000F91D0(*(int *)(obj->unk20 + 8));
+                int q = find_area_by_name(*(int *)(obj->unk20 + 8));
                 node_unlink(obj->frame, **(int **)(obj->frame + 0x2c));
                 node_link(*(int *)(q + 0xe0), obj->frame, 8);
                 object_activate(obj);

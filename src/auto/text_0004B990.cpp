@@ -90,7 +90,7 @@ void func_000A22D0(int);
 void func_0007A4D0(int, int);
 void func_0007A5C0(int, int);
 void func_00110330(int, int);
-int func_000F91D0(int);
+int find_area_by_name(int);
 void node_unlink(int, int);
 void node_link(int, int, int);
 void object_activate(int);
@@ -516,7 +516,7 @@ void _func_0004BAA0(int o)
                 int fragment;
                 func_0007A5C0(*(int *)(o + 0x2c), o);
                 SF(0x80) = -1.0f;
-                fragment = func_000F91D0(*(int *)(*(int *)(o + 0x20) + 8));
+                fragment = find_area_by_name(*(int *)(*(int *)(o + 0x20) + 8));
                 node_unlink(*(int *)(o + 0x2c), **(int **)(*(int *)(o + 0x2c) + 0x2c));
                 node_link(*(int *)(fragment + 0xe0), *(int *)(o + 0x2c), 8);
                 object_activate(o);

@@ -60,7 +60,7 @@ void func_000A9280(void)
 // that the level's state asks for before the scene is loaded.
 void _func_000A92B0(void)
 {
-  int func_000F91D0(const char *);
+  int find_area_by_name(const char *);
   int func_000F7EF0(int, int);
   int func_00110300(int, const char *, int);
   int func_00100400(int, int, int);
@@ -87,8 +87,8 @@ void _func_000A92B0(void)
   int obj_data;
   long double ld;
 
-  func_000F7EF0(func_000F91D0(D_001D7CD4), func_000F91D0(D_001D7CDC));
-  func_000F7EF0(func_000F91D0(D_001D7CDC), func_000F91D0(D_001D7CD4));
+  func_000F7EF0(find_area_by_name(D_001D7CD4), find_area_by_name(D_001D7CDC));
+  func_000F7EF0(find_area_by_name(D_001D7CDC), find_area_by_name(D_001D7CD4));
   D_00312DE8 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7CC0, 0);
   D_00312DEC = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7CAC, 0);
   D_00312DF0 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7CA0, 0);
@@ -108,12 +108,12 @@ void _func_000A92B0(void)
   func_0011AF60(D_00312DD8, D_00312E14);
   func_000A8FD0(0);
   remove_area_link_by_name(D_001D7CDC, D_001D7C2C);
-  *(int *)(func_000F91D0(D_001D7C24) + 0x290) = 1;
-  *(int *)(func_000F91D0(D_001D7C1C) + 0x290) = 1;
-  *(int *)(func_000F91D0(D_001D7C14) + 0x290) = 1;
-  *(int *)(func_000F91D0(D_001D7C0C) + 0x290) = 1;
-  *(int *)(func_000F91D0(D_001D7BFC) + 0x290) = 1;
-  *(int *)(func_000F91D0(D_001D7BF4) + 0x290) = 1;
+  *(int *)(find_area_by_name(D_001D7C24) + 0x290) = 1;
+  *(int *)(find_area_by_name(D_001D7C1C) + 0x290) = 1;
+  *(int *)(find_area_by_name(D_001D7C14) + 0x290) = 1;
+  *(int *)(find_area_by_name(D_001D7C0C) + 0x290) = 1;
+  *(int *)(find_area_by_name(D_001D7BFC) + 0x290) = 1;
+  *(int *)(find_area_by_name(D_001D7BF4) + 0x290) = 1;
   D_00312E08 = func_00100540(D_001D7BEC);
   if (func_0009CBE0(D_001D7BE0) != 0) {
     object_activate(find_object_by_name(D_001D7BE0));
@@ -130,7 +130,7 @@ void _func_000A92B0(void)
   }
   func_000A8930();
   D_0031304C = 0;
-  D_00313050 = func_000F91D0(D_001D7BC4);
+  D_00313050 = find_area_by_name(D_001D7BC4);
   D_00313054 = find_object_by_name(D_001D7BBC);
   D_00313058 = 1;
   node_get_front_matrix(*(int *)(find_object_by_name(D_001D7304) + 0x2c), &obj_data);
@@ -148,7 +148,7 @@ void func_000A9660(void)
   int func_00110300(...);
   void func_000F8810(...);
   void node_unlink(...);
-  char *func_000F91D0(...);
+  char *find_area_by_name(...);
   void node_link(...);
   void func_0009C1F0(...);
   char *find_object_by_name(...);
@@ -194,8 +194,8 @@ void func_000A9660(void)
   D_00313158 = (char *)func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7F74, 0);
   func_000F8810(D_00313158);
   node_unlink(D_00313158, **(int **)(D_00313158 + 0x2c));
-  node_link(*(int *)(func_000F91D0(D_001D7F70) + 0xe0), D_00313158, 8);
-  node_link(*(int *)(func_000F91D0(D_001D289C) + 0xe0), D_00313158, 8);
+  node_link(*(int *)(find_area_by_name(D_001D7F70) + 0xe0), D_00313158, 8);
+  node_link(*(int *)(find_area_by_name(D_001D289C) + 0xe0), D_00313158, 8);
   func_0009C1F0(D_00313158, -5);
   char *obj = find_object_by_name(D_001D7F58);
   int tex = *(int *)(find_object_by_name(D_001D7F58) + 0x2c);
@@ -203,8 +203,8 @@ void func_000A9660(void)
   object_activate(obj);
   for (i = 0; i < D_00324AF8; i++)
     *(int *)(D_00324968[i] + 0x290) = 1;
-  *(int *)(func_000F91D0(D_001D7F70) + 0x290) = 0;
-  *(int *)(func_000F91D0(D_001D289C) + 0x290) = 0;
+  *(int *)(find_area_by_name(D_001D7F70) + 0x290) = 0;
+  *(int *)(find_area_by_name(D_001D289C) + 0x290) = 0;
   remove_area_link_by_name(D_001D7F54, D_001D7F70);
   remove_area_link_by_name(D_001D7F70, D_001D7F54);
   remove_area_link_by_name(D_001D7F40, D_001D7F48);
@@ -230,11 +230,11 @@ void func_000A9660(void)
   remove_area_link_by_name(D_001D7F54, D_001D7EC4);
   remove_area_link_by_name(D_001D7F54, D_001D7EB8);
   remove_area_link_by_name(D_001D7F54, D_001D7EAC);
-  func_000F7EF0(func_000F91D0(D_001D7E9C), func_000F91D0(D_001D7EA0));
-  func_000F7EF0(func_000F91D0(D_001D7E88), func_000F91D0(D_001D7E90));
-  func_000F7EF0(func_000F91D0(D_001D7E70), func_000F91D0(D_001D7E7C));
-  func_000F7EF0(func_000F91D0(D_001D7EA0), func_000F91D0(D_001D7E7C));
-  func_000F7EF0(func_000F91D0(D_001D7E50), func_000F91D0(D_001D7E5C));
+  func_000F7EF0(find_area_by_name(D_001D7E9C), find_area_by_name(D_001D7EA0));
+  func_000F7EF0(find_area_by_name(D_001D7E88), find_area_by_name(D_001D7E90));
+  func_000F7EF0(find_area_by_name(D_001D7E70), find_area_by_name(D_001D7E7C));
+  func_000F7EF0(find_area_by_name(D_001D7EA0), find_area_by_name(D_001D7E7C));
+  func_000F7EF0(find_area_by_name(D_001D7E50), find_area_by_name(D_001D7E5C));
   char *snd = find_object_by_name(D_001D7E44);
   func_00110330(*(int *)(snd + 0x2c), 0);
   D_003130A4 = func_00110300(*(int *)(find_object_by_name(D_001D7E2C) + 0x2c), D_001D7E38, 0x18);
@@ -252,8 +252,8 @@ void func_000A9660(void)
   D_00313088 = 0.0f;
   D_003130F8 = 1;
   D_0031309C = 60.0f;
-  D_003130A8 = func_000F91D0(D_001D7EC4);
-  D_0031308C = func_000F91D0(D_001D7E04);
+  D_003130A8 = find_area_by_name(D_001D7EC4);
+  D_0031308C = find_area_by_name(D_001D7E04);
   D_003130D4 = func_0009CC90(D_00308158, D_001D7DF8);
   D_003130D0 = func_0009CC90(D_00308158, D_001D7DEC);
   D_003130F4 = find_object_by_name(D_001D7DE0);
@@ -293,9 +293,9 @@ void func_000A9660(void)
   int h = func_00110300(*(int *)(D_00308158 + 0x2c), D_001D7D08, 0);
   func_00110330(h, 0);
   D_003130EC = *func_000F9280(D_001D7CF8);
-  D_0031312C = func_000F91D0(D_001D7CF0);
-  D_003130E8 = func_000F91D0(D_001D7CE8);
-  D_00313098 = func_000F91D0(D_001D7CE4);
+  D_0031312C = find_area_by_name(D_001D7CF0);
+  D_003130E8 = find_area_by_name(D_001D7CE8);
+  D_00313098 = find_area_by_name(D_001D7CE4);
 }
 #pragma optimize("", on)
 void func_000A9D70(void)

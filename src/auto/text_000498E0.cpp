@@ -370,7 +370,7 @@ void func_00099EB0(void *);
 void func_0007A4D0(int, int);
 void func_00110330(int, int);
 void func_0007A5C0(int, int);
-int func_000F91D0(int);
+int find_area_by_name(int);
 void node_unlink(int, int);
 void node_link(int, int, int);
 void object_activate(int);
@@ -844,7 +844,7 @@ void _func_0004A580(int a)
                 int r;
                 func_0007A5C0(IN(a, 0x2c), a);
                 s->duration = -1.0f;
-                r = func_000F91D0(IN(IN(a, 0x20), 8));
+                r = find_area_by_name(IN(IN(a, 0x20), 8));
                 node_unlink(IN(a, 0x2c), *(int *)IN(IN(a, 0x2c), 0x2c));
                 node_link(IN(r, 0xe0), IN(a, 0x2c), 8);
                 object_activate(a);
