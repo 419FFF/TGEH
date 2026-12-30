@@ -69,7 +69,7 @@ static __forceinline bool float_differs(const float &a, const float &b) { return
 
 void player_set_scared_light(int param_1, char param_2)
 {
-  extern char D_002EEABC;
+  extern char g_scared_light_enabled;
   extern int D_002EEAB8;
   extern char D_001D3C00;
   extern int g_player;
@@ -82,7 +82,7 @@ void player_set_scared_light(int param_1, char param_2)
   int iVar4;
   struct { float a, b, c, d, e, f, g, h, i; } loc;
 
-  if (param_2 != D_002EEABC) {
+  if (param_2 != g_scared_light_enabled) {
     if (D_002EEAB8 == 0) {
       loc.a = 0.0f;
       loc.b = 1.0f;
@@ -122,7 +122,7 @@ void player_set_scared_light(int param_1, char param_2)
       node_unlink(*(int *)(g_player + 0x2c), D_002EEAB8);
       mesh_set_subtree_field_124(*(int *)(g_player + 0x2c), 0);
     }
-    D_002EEABC = param_2;
+    g_scared_light_enabled = param_2;
   }
 }
 
