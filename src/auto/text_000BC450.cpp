@@ -5,7 +5,7 @@
 struct Plr { int d[0x7c]; };
 struct BC360Params { int kind; float color[3]; int flags0; float flags1; float scale; float tail[2]; };
 extern int* D_00314414;
-extern int D_001D9210;
+extern int s_grind_wall_sfx;
 extern int D_003251A8;
 extern int D_00314BD4;
 extern int D_001D918C;
@@ -196,8 +196,8 @@ void func_000BC4A0(void)
   node_commit_matrix(D_00313B60);
   func_000BC360();
   for (i = 0; i < 4; i++) {
-    func_00103990(func_001031C0(((Player *)&D_00314360)[i].obj, &D_001D9210), 1);
-    func_001031A0(func_001031C0(((Player *)&D_00314360)[i].obj, &D_001D9210), 0);
+    func_00103990(func_001031C0(((Player *)&D_00314360)[i].obj, &s_grind_wall_sfx), 1);
+    func_001031A0(func_001031C0(((Player *)&D_00314360)[i].obj, &s_grind_wall_sfx), 0);
     ((Player *)&D_00314360)[i].f10 = 0;
     *(int *)&((Player *)&D_00314360)[i].yaw = 0;
     func_0012E750(&((Player *)&D_00314360)[i].f50);
@@ -247,7 +247,7 @@ void hippodrome_return_to_col_area(void)
 
   p = (int *)&D_00314414;
   do {
-    sound_stop(sound_find(*p, &D_001D9210));
+    sound_stop(sound_find(*p, &s_grind_wall_sfx));
     p += 0x7c;
   } while ((int)p < (int)&D_00314BD4);
   obj = find_object_by_name((int)&D_001D918C);
