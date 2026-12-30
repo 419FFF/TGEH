@@ -10,7 +10,7 @@ struct TextureFormatHeader {
 };
 struct P_00135A10 { bool flag; int w; int h; int bpp; unsigned cnt; int fmt; int mode; };
 static undefined4 g_render_target_width;
-static undefined4 D_0033228C;
+static undefined4 g_render_target_height;
 
 extern "C" void (__stdcall *_imp__RtlEnterCriticalSection)(void*);
 extern "C" void (__stdcall *_imp__RtlLeaveCriticalSection)(void*);
@@ -384,12 +384,12 @@ void func_001359C0(undefined4 param_1)
 void func_001359E0(undefined4 *param_1, undefined4 *param_2)
 {
   extern undefined4 g_render_target_width;
-  extern undefined4 D_0033228C;
+  extern undefined4 g_render_target_height;
   if (param_1 != (undefined4 *)0x0) {
     *param_1 = g_render_target_width;
   }
   if (param_2 != (undefined4 *)0x0) {
-    *param_2 = D_0033228C;
+    *param_2 = g_render_target_height;
   }
   return;
 }
@@ -469,7 +469,7 @@ void render_setup_present_parameters(P_00135A10 *param_1)
   g_render_requested_width = param_1->w;
   g_render_requested_height = param_1->h;
   g_render_target_width = param_1->w;
-  D_0033228C = param_1->h;
+  g_render_target_height = param_1->h;
   D_003326C8 = 0;
   D_003326A4 = 0;
   D_00332430 = 0x280;

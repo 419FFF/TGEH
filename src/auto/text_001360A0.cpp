@@ -19,7 +19,7 @@ int MatrixStore(...);
 
 extern short D_00332320, D_00332318;
 extern float D_001DF788, D_001DF784, D_001DF780, float_1_0, float_half;
-extern int g_render_target_width, D_0033228C, D_00332454, D_00332434, D_00332438, D_0033243C, D_00332440, D_00332444, D_00332448;
+extern int g_render_target_width, g_render_target_height, D_00332454, D_00332434, D_00332438, D_0033243C, D_00332440, D_00332444, D_00332448;
 extern int D_003321C0;
 int floor_float_to_int(float);
 void func_0012F120(float *);
@@ -39,7 +39,7 @@ static inline unsigned int pack_color_001360A0(float *color) {
 // and `clear_color` (or NULL) clears it. Stores the target's size and current texture.
 void func_001360A0(float *clear_color, int *target)
 {
-  extern int D_00332454, D_003326A8, g_render_target_width, D_0033228C, D_003291CC, D_003291D0;
+  extern int D_00332454, D_003326A8, g_render_target_width, g_render_target_height, D_003291CC, D_003291D0;
   extern int D_003326A0, D_00332328, D_00332434, D_00332714;
   extern char D_00332711;
   int __stdcall func_0014E340(int *, int);
@@ -59,11 +59,11 @@ void func_001360A0(float *clear_color, int *target)
     D_003326A8 = tex;
     func_0014B1D0(D_00332454, tex);
     g_render_target_width = target[0];
-    D_0033228C = target[1];
+    g_render_target_height = target[1];
   } else {
     D_00332454 = 0;
     g_render_target_width = D_003291CC;
-    D_0033228C = D_003291D0;
+    g_render_target_height = D_003291D0;
   }
   if (clear_color) {
     if (target) {

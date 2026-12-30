@@ -562361,6 +562361,7 @@
   "D_00331540": "g_key_value_list",
   "D_00331D64": "g_mesh_buffer_count",
   "D_00331DB4": "g_texture_count",
+  "D_0033228C": "g_render_target_height",
   "D_00332324": "g_render_requested_height",
   "D_0033232C": "g_render_target_width",
   "D_00332330": "g_render_requested_width",
