@@ -257,6 +257,7 @@ void _func_001451AC(void) {
 
 void _func_001451B4(void) { int *crt_errno_ptr(...); int *crt_doserrno_ptr(...); int _func_0013EF1F(...); int _func_001439FB(...); extern int D_0037C300,D_0037C2E0; *crt_errno_ptr()=9; int *p=crt_doserrno_ptr(); *p=0; _func_0013EF1F(); if(_func_001439FB(0x500)) return; D_0037C300=0; D_0037C2E0=0x20; }
 
+// Write to an unlocked descriptor, expanding text newlines to CRLF and counting only input bytes.
 int __cdecl crt_write_nolock(int fd, const char *buffer, unsigned int count)
 {
   extern int D_0037C300[];
