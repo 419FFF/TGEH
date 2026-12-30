@@ -1,5 +1,6 @@
 /* 31 functions from 0x0010BA25 to 0x0010C944, found by Ghidra. */
 #include "common.h"
+#include "xbox_compare.h"
 extern "C" __declspec(dllimport) int __stdcall XeLoadSection(int);
 extern "C" __declspec(dllimport) int __stdcall XeUnloadSection(int);
 extern "C" __declspec(dllimport) unsigned char XboxHDKey[];
