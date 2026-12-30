@@ -1,6 +1,7 @@
 /* 15 functions from 0x00091510 to 0x000924F6, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include "particle_emitter_mesh.h"
 static int D_00306E3C;
 static int D_00306E38;
 struct S91DE0_E { char pad[0x20]; int a; int b; char pad2[0x58-0x28]; };
@@ -395,61 +396,61 @@ void effect_set_x_rotation_minus_90(int param_1)
   return;
 }
 
-void spin_attack_particles_init(int *param_1, int param_2)
+// Set up SpinAttack particles with five random square sizes and four texture quadrants.
+void spin_attack_particles_init(ParticleEmitterMesh **outMesh, int settings)
 {
-  int mesh_alloc(...);
+  ParticleEmitterMesh *mesh_alloc(...);
   float func_00131760(void);
-  extern float float_1_0;
   extern float float_10_0;
   int particle_clear_channels(...);
-  int func_0011CE20(...);
-  int func_0011CE10(...);
-  int func_0011CE30(...);
-  int func_0011CE50(...);
-  int func_0011CF30(...);
-  int func_0011CFC0(...);
-  int iVar3;
-  unsigned int uVar4;
+  void func_0011CE20(int, float);
+  void func_0011CE10(int, float);
+  void func_0011CE30(int, float, float);
+  void func_0011CE50(int, float, float, float, float);
+  void func_0011CF30(int, float, float);
+  void func_0011CFC0(int, float);
+  ParticleEmitterMesh *mesh;
+  unsigned int offset;
 
-  iVar3 = mesh_alloc(1,1,1,5,4);
-  *param_1 = iVar3;
-  **(int **)(iVar3 + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 4) + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 4) + 8) = 0;
-  **(int **)(*param_1 + 0xc) = 0;
-  *(int *)(*(int *)(*param_1 + 0xc) + 4) = 0x40000000;
-  *(int *)(*(int *)(*param_1 + 0xc) + 8) = 0;
-  **(int **)(*param_1 + 0x14) = 0x3f4ccccd;
-  *(int *)(*(int *)(*param_1 + 0x14) + 4) = 0x3f4ccccd;
-  *(int *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f4ccccd;
-  *(int *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3ecccccd;
-  for (uVar4 = 0; uVar4 < 0x28; uVar4 += 8) {
-    *(float *)(*(int *)(*param_1 + 0x1c) + 4 + uVar4) = func_00131760() * float_10_0 + float_10_0;
-    *(int *)(*(int *)(*param_1 + 0x1c) + uVar4) = *(int *)(*(int *)(*param_1 + 0x1c) + 4 + uVar4);
+  mesh = mesh_alloc(1, 1, 1, 5, 4);
+  *outMesh = mesh;
+  mesh->positions[0] = 0;
+  (*outMesh)->positions[1] = 0;
+  (*outMesh)->positions[2] = 0;
+  (*outMesh)->velocities[0] = 0;
+  (*outMesh)->velocities[1] = 2.0f;
+  (*outMesh)->velocities[2] = 0;
+  (*outMesh)->colors[0] = 0.8f;
+  (*outMesh)->colors[1] = 0.8f;
+  (*outMesh)->colors[2] = 0.8f;
+  (*outMesh)->colors[3] = 0.4f;
+  for (offset = 0; offset < 5 * 2 * sizeof(float); offset += 2 * sizeof(float)) {
+    *(float *)((char *)(*outMesh)->sizes + 4 + offset) = func_00131760() * float_10_0 + float_10_0;
+    *(int *)((char *)(*outMesh)->sizes + offset) = *(int *)((char *)(*outMesh)->sizes + 4 + offset);
   }
-  **(int **)(*param_1 + 0x24) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f000000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f000000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0x10) = 0x3f000000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0x14) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0x18) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0x1c) = 0x3f000000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0x20) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0x24) = 0x3f000000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0x28) = 0x3f000000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0x2c) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0x30) = 0x3f000000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0x34) = 0x3f000000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0x38) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0x3c) = 0x3f800000;
-  particle_clear_channels(param_2);
-  func_0011CE20(param_2,0);
-  func_0011CE10(param_2,0x3f000000);
-  func_0011CE30(param_2,0x42200000,0x42200000);
-  func_0011CE50(param_2,0,0,0,0xbf800000);
-  func_0011CF30(param_2,0x42c80000,0x42c80000);
-  func_0011CFC0(param_2,0x42700000);
+  (*outMesh)->uvs[0] = 0;
+  (*outMesh)->uvs[1] = 0;
+  (*outMesh)->uvs[2] = 0.5f;
+  (*outMesh)->uvs[3] = 0.5f;
+  (*outMesh)->uvs[4] = 0.5f;
+  (*outMesh)->uvs[5] = 0;
+  (*outMesh)->uvs[6] = 1.0f;
+  (*outMesh)->uvs[7] = 0.5f;
+  (*outMesh)->uvs[8] = 0;
+  (*outMesh)->uvs[9] = 0.5f;
+  (*outMesh)->uvs[10] = 0.5f;
+  (*outMesh)->uvs[11] = 1.0f;
+  (*outMesh)->uvs[12] = 0.5f;
+  (*outMesh)->uvs[13] = 0.5f;
+  (*outMesh)->uvs[14] = 1.0f;
+  (*outMesh)->uvs[15] = 1.0f;
+  particle_clear_channels(settings);
+  func_0011CE20(settings, 0);
+  func_0011CE10(settings, 0.5f);
+  func_0011CE30(settings, 40.0f, 40.0f);
+  func_0011CE50(settings, 0, 0, 0, -1.0f);
+  func_0011CF30(settings, 100.0f, 100.0f);
+  func_0011CFC0(settings, 60.0f);
 }
 
 void func_000920C0(void)
