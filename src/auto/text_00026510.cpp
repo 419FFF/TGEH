@@ -19,7 +19,7 @@ void _func_00026510(int param_1)
   int object_get_property(...);
   int node_copy_front_matrix(...);
   float func_00131760(void);
-  int func_0012F560(...);
+  int matrix_multiply_inverse_rigid_in_place(...);
   int vec3_scale_in_place(...);
   int MatrixMultiplyInPlace(...);
   int node_set_matrix(...);
@@ -52,7 +52,7 @@ void _func_00026510(int param_1)
     node_copy_front_matrix(*model, local_50);
     *(float *)&piVar1[5] = (*pfVar4 - *pfVar3) * func_00131760() + *pfVar3;
     node_copy_front_matrix(*(int *)(*piVar1 + 0x2c), local_90);
-    func_0012F560(local_90, local_50);
+    matrix_multiply_inverse_rigid_in_place(local_90, local_50);
     vec3_scale_in_place(local_90 + 0x30, piVar1[5]);
     MatrixMultiplyInPlace(local_90, local_50);
     node_set_matrix(*(int *)(*piVar1 + 0x2c), local_90, 0);

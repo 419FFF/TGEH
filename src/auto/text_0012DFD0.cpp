@@ -657,7 +657,7 @@ void func_0012F4F0(unsigned int *matrix, unsigned int transform)
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
-void _func_0012F560(void *a,void *b){__declspec(align(16)) float t[16];__declspec(align(16)) float r[16];void _func_0012F310(void *,void *);void __stdcall _func_0010F29B(void *,void *,void *);void MatrixStore(void *,void *);_func_0012F310(t,b);_func_0010F29B(r,a,t);MatrixStore(a,r);}
+void matrix_multiply_inverse_rigid_in_place(void *a,void *b){__declspec(align(16)) float t[16];__declspec(align(16)) float r[16];void _func_0012F310(void *,void *);void __stdcall _func_0010F29B(void *,void *,void *);void MatrixStore(void *,void *);_func_0012F310(t,b);_func_0010F29B(r,a,t);MatrixStore(a,r);}
 #pragma optimize("", on)
 
 /* 34 functions from 0x0012EF70 to 0x0012FF3B, found by Ghidra. */

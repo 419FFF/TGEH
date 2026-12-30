@@ -344,7 +344,7 @@ void _func_0003E540(int obj, int *actor)
     int sound_play(...);
     int node_copy_front_matrix(...);
     int node_get_front_matrix(...);
-    int func_0012F560(...);
+    int matrix_multiply_inverse_rigid_in_place(...);
     int mesh_get_bone_matrix(...);
     int func_00115260(...);
     int MatrixMultiplyInPlace(...);
@@ -388,9 +388,9 @@ void _func_0003E540(int obj, int *actor)
             if (handle != 0) sound_play(handle, 1);
             node_copy_front_matrix(*(int *)(actor[0x6d] + 0x2c), pose_a);
             node_get_front_matrix(*(int *)(obj + 0x2c), &node);
-            func_0012F560(pose_a, node);
+            matrix_multiply_inverse_rigid_in_place(pose_a, node);
             mesh_get_bone_matrix(*(int *)(*(int *)(actor[0x8f] + 0x18) + 0x34), actor[0x76], pose_b);
-            func_0012F560(pose_a, pose_b);
+            matrix_multiply_inverse_rigid_in_place(pose_a, pose_b);
             func_00115260(*(int *)(*(int *)(actor[0x8f] + 0x18) + 0x34), actor[0x76], pose_b);
             MatrixMultiplyInPlace(pose_a, pose_b);
             MatrixMultiplyInPlace(pose_a, node);

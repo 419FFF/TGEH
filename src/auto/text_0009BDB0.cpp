@@ -39,7 +39,7 @@ void node_expand_subtree_bounds(int param_1, float *param_2, float *param_3, und
 {
   extern undefined D_00325320;
   int node_copy_front_matrix(...);
-  int func_0012F560(...);
+  int matrix_multiply_inverse_rigid_in_place(...);
   int func_0012F7A0(...);
   struct __declspec(align(16)) Vec { float x, y, z; };
   struct __declspec(align(16)) Mat { float m[16]; };
@@ -62,7 +62,7 @@ void node_expand_subtree_bounds(int param_1, float *param_2, float *param_3, und
   if (bounds != 0) {
     bounds(param_1, &lo, &hi);
     node_copy_front_matrix(param_1, &matrix);
-    func_0012F560(&matrix, param_4);
+    matrix_multiply_inverse_rigid_in_place(&matrix, param_4);
     for (i = 0; i < 8; i++) {
       if (i & 1)
         corner.x = hi.x;
