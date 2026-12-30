@@ -562534,6 +562534,7 @@
   "func_001160E0": "object_play_anim_range",
   "func_00116130": "object_set_anim_frame",
   "func_001165C0": "object_get_anim_phase",
+  "func_00116610": "object_pause_animation",
   "func_00116E50": "heap_realloc",
   "func_00116FB0": "heap_free",
   "func_00117C70": "weld_model_build",

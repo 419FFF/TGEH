@@ -10,7 +10,7 @@ void update_counter_digit_wheels(void)
   float object_get_anim_phase(int);
   int floor_float_to_int(float);
   float fabs_f(float);
-  int func_00116610(int);
+  int object_pause_animation(int);
   int object_play_anim_range(int, int, int, int, float);
   int object_set_anim_frame(int, float);
   float digits[3];
@@ -33,7 +33,7 @@ void update_counter_digit_wheels(void)
       else
         object_set_anim_frame(g_counterDigitWheels[i], pos * 100.0f);
     } else {
-      func_00116610(g_counterDigitWheels[i]);
+      object_pause_animation(g_counterDigitWheels[i]);
     }
   }
 }

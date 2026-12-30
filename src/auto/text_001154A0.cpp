@@ -720,7 +720,7 @@ void _func_001165E0(void *p)
     }
 }
 
-void _func_00116610(void *p)
+void object_pause_animation(void *p)
 {
     void *q = *(void **)((char *)*(void **)((char *)p + 4) + 8);
     if (*(int *)((char *)q + 0x10) != 0) {
