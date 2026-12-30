@@ -258,7 +258,7 @@ void _func_001451AC(void) {
 
 void _func_001451B4(void) { int *_func_001460D6(...); int *_func_001460DF(...); int _func_0013EF1F(...); int _func_001439FB(...); extern int D_0037C300,D_0037C2E0; *_func_001460D6()=9; int *p=_func_001460DF(); *p=0; _func_0013EF1F(); if(_func_001439FB(0x500)) return; D_0037C300=0; D_0037C2E0=0x20; }
 
-int __cdecl func_00145235(int fh, const char *buf, unsigned int cnt)
+int __cdecl crt_write_nolock(int fh, const char *buf, unsigned int cnt)
 {
   extern int D_0037C300[];
   int *func_001460D6(...);
@@ -350,7 +350,7 @@ int _func_001453C0(int fh, const char *buf, unsigned int cnt)
  _func_001467F1(fh);
  __try {
   if (_D_0037C300[fh >> 5][(fh & 31) * 40 + 4] & 1)
-   result = func_00145235(fh, buf, cnt);
+   result = crt_write_nolock(fh, buf, cnt);
   else {
    *_func_001460D6() = 9;
    *_func_001460DF() = 0;
