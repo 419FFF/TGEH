@@ -146,7 +146,7 @@ static __declspec(noinline) void func_00133150(int *data)
 // Sets up the render matrices for one S33860 block: the view and projection matrices (transposed,
 // as the device wants them) go to slots 0x60 and 0x64, then the block's own matrix and the
 // lighting weights are loaded, and the fixed constants of slot 0x74 are written last.
-void func_00133220(S33860 *p) {
+void set_mesh_shader_constants(S33860 *p) {
  extern int D_003323A0,D_003326D0,D_003321C0;
  void matrix_multiply(int *,int *,int *);
  void __fastcall func_0014CB90(int,int *); void __fastcall func_0014CB30(int,float *);
@@ -363,7 +363,7 @@ void draw_indexed_mesh(S33860 *p)
     if (p->kind != 0)
       func_00138440((int)(p->f18 >> 4) & 0xffffff01);
     else
-      func_00133220(p);
+      set_mesh_shader_constants(p);
   }
   if (flags & 0x20000) {
     if (D_001E82A8 != 1) {
