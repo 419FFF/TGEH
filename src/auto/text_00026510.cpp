@@ -11,7 +11,7 @@ void _func_00026510(int param_1)
 {
   int func_00116A90(...);
   int func_0009C6A0(...);
-  extern char D_001D35EC[], D_001D3614[], D_001D3608[], D_001D2968[], D_001D35E4[], D_001D29C7[];
+  extern char str_gas_emitter[], D_001D3614[], D_001D3608[], D_001D2968[], D_001D35E4[], D_001D29C7[];
   int node_unlink(...);
   int node_get_scene(...);
   int node_link(...);
@@ -38,7 +38,7 @@ void _func_00026510(int param_1)
   piVar1 = (int *)func_00116A90(0x1c, 1, 1);
   *(int **)(param_1 + 0x110) = piVar1;
   memset(piVar1, 0, 0x1c);
-  iVar2 = func_0009C6A0(param_1, D_001D35EC);
+  iVar2 = func_0009C6A0(param_1, str_gas_emitter);
   *piVar1 = iVar2;
   node_unlink(*model, *(int *)(iVar2 + 0x2c));
   iVar2 = node_get_scene(*model);

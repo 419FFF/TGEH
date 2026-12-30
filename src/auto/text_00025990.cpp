@@ -126,7 +126,7 @@ void gas_pumper_init(int p)
   int func_0009C6A0(...); int func_0011DF00(...);
   int set_actor_model_path(...); int actor_build_anim_set(...); int set_asset_path(...);
   extern undefined4 D_00307D10;
-  extern undefined D_001D35EC, D_001D35E4, D_001D35D8, D_001D35C8, D_001D35BC, D_001D35B0, D_001D29C7;
+  extern undefined str_gas_emitter, D_001D35E4, D_001D35D8, D_001D35C8, D_001D35BC, D_001D35B0, D_001D29C7;
   int *w = (int *)(p + 0x17c);
   unsigned int *x = (unsigned int *)func_00116A90(0x27c, 1, 1);
   int n;
@@ -144,7 +144,7 @@ void gas_pumper_init(int p)
   x[0x19] = *(unsigned int *)(p + 0x130);
   x[1] = 5;
   state_enter(p, x + 1);
-  x[0x9b] = func_0009C6A0(p, &D_001D35EC);
+  x[0x9b] = func_0009C6A0(p, &str_gas_emitter);
   if (x[0x9b] != 0) {
     x[0x9c] = *(unsigned int *)(*(int *)(x[0x9b] + 0x2c) + 0x158);
     func_0011DF00(x[0x9c]);
