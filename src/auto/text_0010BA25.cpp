@@ -699,84 +699,85 @@ void __stdcall func_0010C726(void *p,char *addr,unsigned int b) {
     }
 }
 
-HeapEntry * __stdcall xbox_heap_commit_pages(Heap *heap, HeapSegment *seg, unsigned int *size, unsigned int wanted)
+// Commit pages at the start of a suitable range and repair the surrounding heap entry links.
+HeapEntry * __stdcall xbox_heap_commit_pages(Heap *heap, HeapSegment *segment, unsigned int *byteCount, unsigned int requestedAddress)
 {
   int status;
   unsigned int address;
-  HeapEntry *first, *entry, *before, *last;
-  HeapRange *range, *prev, **link;
+  HeapEntry *newEntry, *entry, *previousEntry, *lastEntry;
+  HeapRange *range, *previousRange, **rangeLink;
 
-  prev = 0;
-  link = &seg->ranges;
-  while ((range = *link) != 0) {
-    if (range->size >= *size && (wanted == 0 || range->address == wanted)) {
+  previousRange = 0;
+  rangeLink = &segment->ranges;
+  while ((range = *rangeLink) != 0) {
+    if (range->size >= *byteCount && (requestedAddress == 0 || range->address == requestedAddress)) {
       address = range->address;
       if (heap->commit != 0)
-        status = heap->commit(heap, &address, size);
+        status = heap->commit(heap, &address, byteCount);
       else
-        status = _imp__NtAllocateVirtualMemory(&address, 0, size, 0x1000, 4);
+        status = _imp__NtAllocateVirtualMemory(&address, 0, byteCount, XBOX_MEM_COMMIT, XBOX_PAGE_READWRITE);
       if (status < 0)
         return 0;
-      seg->uncommittedPages -= *size >> 12;
-      if (seg->largestRange == range->size)
-        seg->largestRange = 0;
-      first = (HeapEntry *)address;
-      last = seg->lastEntry;
-      if (!(last->flags & 0x10) || (unsigned int)(last + last->size) != range->address) {
-        if (prev == 0)
-          entry = seg->firstEntry;
+      segment->uncommittedPages -= *byteCount >> XBOX_PAGE_SHIFT;
+      if (segment->largestRange == range->size)
+        segment->largestRange = 0;
+      newEntry = (HeapEntry *)address;
+      lastEntry = segment->lastEntry;
+      if (!(lastEntry->flags & HEAP_ENTRY_LAST) || (unsigned int)(lastEntry + lastEntry->size) != range->address) {
+        if (previousRange == 0)
+          entry = segment->firstEntry;
         else
         {
-          entry = (HeapEntry *)prev->size;
-          entry = (HeapEntry *)((char *)entry + (*(HeapRange * volatile *)&prev)->address);
+          entry = (HeapEntry *)previousRange->size;
+          entry = (HeapEntry *)((char *)entry + (*(HeapRange * volatile *)&previousRange)->address);
         }
-        while (!(entry->flags & 0x10)) {
-          before = entry;
+        while (!(entry->flags & HEAP_ENTRY_LAST)) {
+          previousEntry = entry;
           entry += entry->size;
-          if (entry >= seg->lastValidEntry || entry->size == 0) {
+          if (entry >= segment->lastValidEntry || entry->size == 0) {
             if (entry != (HeapEntry *)address)
               return 0;
-            entry = before;
+            entry = previousEntry;
             break;
           }
         }
-        last = entry;
+        lastEntry = entry;
       }
-      last->flags &= ~0x10;
-      range->address += *size;
-      range->size -= *size;
+      lastEntry->flags &= ~HEAP_ENTRY_LAST;
+      range->address += *byteCount;
+      range->size -= *byteCount;
       if (range->size == 0) {
-        if (range->address == (unsigned int)seg->lastValidEntry) {
-          first->flags = 0x10;
-          seg->lastEntry = first;
+        if (range->address == (unsigned int)segment->lastValidEntry) {
+          newEntry->flags = HEAP_ENTRY_LAST;
+          segment->lastEntry = newEntry;
         } else {
-          first->flags = 0;
-          seg->lastEntry = seg->firstEntry;
+          newEntry->flags = 0;
+          segment->lastEntry = segment->firstEntry;
         }
-        *link = range->next;
-        xbox_heap_recycle_range(seg, (unsigned int *)range);
-        seg->rangeCount--;
+        *rangeLink = range->next;
+        xbox_heap_recycle_range(segment, (unsigned int *)range);
+        segment->rangeCount--;
       } else {
-        first->flags = 0x10;
-        seg->lastEntry = first;
+        newEntry->flags = HEAP_ENTRY_LAST;
+        segment->lastEntry = newEntry;
       }
-      first->segment = last->segment;
-      first->size = (unsigned short)(*size >> 4);
-      first->prevSize = last->size;
-      if (!(first->flags & 0x10))
-        (first + first->size)->prevSize = first->size;
-      if (seg->largestRange == 0) {
-        range = seg->ranges;
+      newEntry->segment = lastEntry->segment;
+      newEntry->size = (unsigned short)(*byteCount >> HEAP_ENTRY_SHIFT);
+      newEntry->prevSize = lastEntry->size;
+      if (!(newEntry->flags & HEAP_ENTRY_LAST))
+        (newEntry + newEntry->size)->prevSize = newEntry->size;
+      if (segment->largestRange == 0) {
+        range = segment->ranges;
         while (range != 0) {
-          if (range->size >= seg->largestRange)
-            seg->largestRange = range->size;
+          if (range->size >= segment->largestRange)
+            segment->largestRange = range->size;
           range = range->next;
         }
       }
-      return first;
+      return newEntry;
     }
-    prev = range;
-    link = &range->next;
+    previousRange = range;
+    rangeLink = &range->next;
   }
   return 0;
 }
