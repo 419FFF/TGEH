@@ -562300,6 +562300,7 @@
   "D_00314E54": "g_scratchbrideRepel",
   "D_00314F70": "g_airship_shot_target_x",
   "D_00314F74": "g_airship_shot_target_y",
+  "D_00314F78": "g_airship_shot_target_z",
   "D_00315004": "g_airship_shoot_dummy",
   "D_003159A4": "g_airship_shot_frame",
   "D_00316058": "plasma_objs",
