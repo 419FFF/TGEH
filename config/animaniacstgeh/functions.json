@@ -562295,6 +562295,7 @@
   "D_00314D90": "g_scratchbride",
   "D_00314E54": "g_scratchbrideRepel",
   "D_00315004": "g_airship_shoot_dummy",
+  "D_003159A4": "g_airship_shot_frame",
   "D_00316058": "plasma_objs",
   "D_00316098": "plasma_inited",
   "D_0031691C": "g_anim_obj",

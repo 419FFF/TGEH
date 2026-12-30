@@ -172,18 +172,18 @@ void func_000C3F00(void)
 
 void func_000C4020(void)
 {
-  extern int D_00315F9C, D_003159A4, D_00313A88, D_00307D08, D_00315CA4;
+  extern int D_00315F9C, g_airship_shot_frame, D_00313A88, D_00307D08, D_00315CA4;
   extern unsigned char D_00315C90;
   int func_00103990(...);
   if (D_00315F9C != 0)
     D_00315F9C--;
-  if (D_00315C90 && (D_003159A4 == -1 || D_003159A4 == 4))
+  if (D_00315C90 && (g_airship_shot_frame == -1 || g_airship_shot_frame == 4))
   {
     char *entry = *(char **)(D_00307D08 + 0x10) + D_00313A88 * 0x18;
     if (*(short *)(entry + 0x10) != 0 || (*(float *)entry != 0.0f && D_00315F9C == 0))
     {
       func_00103990(D_00315CA4, 0);
-      D_003159A4 = 0;
+      g_airship_shot_frame = 0;
       D_00315F9C = 10;
     }
   }
