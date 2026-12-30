@@ -154,7 +154,7 @@ extern void _func_001318D0(unsigned int, char *);
 extern int _func_00131850(char *);
 extern void _func_00131920(unsigned int, char *);
 extern "C" int __stdcall xbox_create_file_a(char *, int, int, int, int, int, int);
-extern int _func_0010AA7B(void);
+extern int xbox_get_last_error(void);
 extern void _func_00137400(int);
 extern "C" void __stdcall func_0010B7F8(int);
 bool _func_00131A10(unsigned int a) {
@@ -168,7 +168,7 @@ bool _func_00131A10(unsigned int a) {
         D_00331B70 = 0;
         h = xbox_create_file_a(buf, 0, 0, 0, 3, 0x28000000, 0);
         while (h == -1) {
-            code = _func_0010AA7B();
+            code = xbox_get_last_error();
             if (code == 2 || code == 3) return false;
             D_00331B70 = 5;
             D_00331B74 = buf;
@@ -219,7 +219,7 @@ void *_func_00131B80(unsigned int a) {
     D_00331B74 = buf;
     h = xbox_create_file_a(buf, 0x80000000, 0, 0, 3, 0x28000000, 0);
     while (h == -1) {
-        code = _func_0010AA7B();
+        code = xbox_get_last_error();
         if (code == 2 || code == 3) return 0;
         D_00331B70 = 5;
         _func_00137400(5);
@@ -292,7 +292,7 @@ int file_read(char *p, char *dst, int n)
         if (*(int *)(p + 0x18) == off || xbox_set_file_pointer(*(int *)(p + 4), off, 0, 0) != -1) {
           if (func_0010BAA0(*(int *)(p + 4), *(int *)(p + 0x28), (int)&D_00010000, &got, 0) == 1)
             break;
-          if (_func_0010AA7B() == 0x26) return total;
+          if (xbox_get_last_error() == 0x26) return total;
         }
         busy = 5;
         _func_00137400(5);

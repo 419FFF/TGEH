@@ -22,7 +22,7 @@ extern int (__stdcall * __imp__RtlNtStatusToDosError)(int);
 #pragma intrinsic(strlen, strcpy)
 #pragma optimize("y", off)
 int __stdcall func_0010B7F8(int);
-int __stdcall func_0010AA7B(void);
+int __stdcall xbox_get_last_error(void);
 #pragma optimize("s", on)
 
 // Creates (or validates) the save directory for save_id under dir_path and returns 0 or the error code.
@@ -71,7 +71,7 @@ again:
         if (header_status != 0) { ret = header_status; if ((int)&ansi_path - (int)&ansi_path) goto again; goto leave; }
       } else {
         if (func_00147D18(path_buf, 0) == 0) {
-          last_error = func_0010AA7B();
+          last_error = xbox_get_last_error();
           file_exists = 0x491;
           if (last_error == 0xb7) {
             dst = path_buf + path_len;
@@ -106,7 +106,7 @@ again:
           if (wide_bytes != 0) {
             do {
               if (xbox_write_file(dir_path, wide_buf, wide_bytes, &save_id, 0) == 0) {
-                flags = func_0010AA7B();
+                flags = xbox_get_last_error();
                 func_0010B7F8((int)dir_path);
 undo:
                 func_00147D84(path_buf);

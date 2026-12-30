@@ -19,7 +19,7 @@ extern int func_001414C5(...);
 extern int crt_errno_ptr(...);
 extern int crt_doserrno_ptr(...);
 extern "C" int __stdcall func_0010BAA0(unsigned int, void *, unsigned int, unsigned int *, void *);
-extern int func_0010AA7B(...);
+extern int xbox_get_last_error(...);
 extern int crt_dosmaperr(...);
 extern int func_001450B3(...);
 #define OSFILE_00146E4B(fh) (*((unsigned char *)_D_0037C300[(fh) >> 5] + ((fh) & 31) * 40 + 4))
@@ -221,7 +221,7 @@ int _func_001467F1(int fh)
 
 void _func_00146891(int n) { RtlLeaveCriticalSection((char*)_D_0037C300[n>>5]+(n&31)*40+12); }
 
-__int64 crt_lseeki64_nolock(int fh, int plo, int phi, int origin){struct PS{int lo;int hi;};int _func_001467B0(...);int crt_errno_ptr(...);int __stdcall xbox_set_file_pointer(int,int,int*,int);int _func_0010AA7B(...);int crt_dosmaperr(...);int h;int e;PS s;s.lo=plo;s.hi=phi;h=_func_001467B0(fh);if(h==-1){*(int*)crt_errno_ptr()=9;return -1;}s.lo=xbox_set_file_pointer(h,s.lo,&s.hi,origin);if(s.lo==-1&&(e=_func_0010AA7B())!=0){crt_dosmaperr(e);return -1;}OSFILE_00146E4B(fh)&=0xfd;return *(__int64*)&s;}
+__int64 crt_lseeki64_nolock(int fh, int plo, int phi, int origin){struct PS{int lo;int hi;};int _func_001467B0(...);int crt_errno_ptr(...);int __stdcall xbox_set_file_pointer(int,int,int*,int);int xbox_get_last_error(...);int crt_dosmaperr(...);int h;int e;PS s;s.lo=plo;s.hi=phi;h=_func_001467B0(fh);if(h==-1){*(int*)crt_errno_ptr()=9;return -1;}s.lo=xbox_set_file_pointer(h,s.lo,&s.hi,origin);if(s.lo==-1&&(e=xbox_get_last_error())!=0){crt_dosmaperr(e);return -1;}OSFILE_00146E4B(fh)&=0xfd;return *(__int64*)&s;}
 
 #pragma optimize("sy", on)
 int _func_00146934(int *stream)
@@ -274,7 +274,7 @@ void _func_001469C9(void) { func_001414C5(0); }
 #pragma optimize("s", on)
 int _func_001469D1(int fh)
 {
-    int func_001467F1(...), func_001467B0(...), func_0010AA7B(...);
+    int func_001467F1(...), func_001467B0(...), xbox_get_last_error(...);
     int __stdcall _func_0010BEA9(int);
     int crt_errno_ptr(...), crt_doserrno_ptr(...);
     void func_00146891(int);
@@ -287,7 +287,7 @@ int _func_001469D1(int fh)
     __try {
         if (OSFILE_00146E4B(fh) & 1) {
             if (!_func_0010BEA9(func_001467B0(fh)))
-                retcode = func_0010AA7B();
+                retcode = xbox_get_last_error();
             else
                 retcode = 0;
             if (retcode == 0)
@@ -549,7 +549,7 @@ int _func_00146E4B(int fh, char *buf, unsigned int cnt)
             PIPECH_00146E4B(fh) = '\n';
         }
         if (!func_0010BAA0(HANDLE_00146E4B(fh), buffer, cnt, &num_read, 0)) {
-            err = func_0010AA7B();
+            err = xbox_get_last_error();
             if (err == 5) {
                 *(int *)crt_errno_ptr() = 9;
                 *(int *)crt_doserrno_ptr() = 5;
@@ -582,7 +582,7 @@ int _func_00146E4B(int fh, char *buf, unsigned int cnt)
                     }
                 } else {
                     src++;
-                    if ((func_0010BAA0(HANDLE_00146E4B(fh), &peekchr, 1, &num_read, 0) || func_0010AA7B() == 0) && num_read != 0) {
+                    if ((func_0010BAA0(HANDLE_00146E4B(fh), &peekchr, 1, &num_read, 0) || xbox_get_last_error() == 0) && num_read != 0) {
                         if (OSFILE_00146E4B(fh) & 0x48) {
                             if (peekchr == '\n') {
                                 *dst++ = '\n';
@@ -655,7 +655,7 @@ int _func_001470B1(void)
   return -1;
 }
 #pragma optimize("", on)
-int func_001470CD(int fh){int _func_001467B0(...);int __stdcall _func_0010B7F8(int);int _func_0010AA7B(...);int _func_00146767(...);int crt_dosmaperr(...);int doserr;if(_func_001467B0(fh)==-1||((fh==1||fh==2)&&_func_001467B0(1)==_func_001467B0(2)))doserr=0;else if(_func_0010B7F8(_func_001467B0(fh))==0)doserr=_func_0010AA7B();else doserr=0;_func_00146767(fh);OSFILE_00146E4B(fh)=0;if(doserr){crt_dosmaperr(doserr);return -1;}return 0;}
+int func_001470CD(int fh){int _func_001467B0(...);int __stdcall _func_0010B7F8(int);int xbox_get_last_error(...);int _func_00146767(...);int crt_dosmaperr(...);int doserr;if(_func_001467B0(fh)==-1||((fh==1||fh==2)&&_func_001467B0(1)==_func_001467B0(2)))doserr=0;else if(_func_0010B7F8(_func_001467B0(fh))==0)doserr=xbox_get_last_error();else doserr=0;_func_00146767(fh);OSFILE_00146E4B(fh)=0;if(doserr){crt_dosmaperr(doserr);return -1;}return 0;}
 
 int _func_0014714E(int fh)
 {

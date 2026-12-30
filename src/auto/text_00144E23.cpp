@@ -167,7 +167,7 @@ int _func_001450B3(int fh, int off, int origin)
   int _func_001467B0(...);
   int *crt_errno_ptr(...);
   int __stdcall xbox_set_file_pointer(int, int, int, int);
-  int _func_0010AA7B(...);
+  int xbox_get_last_error(...);
   int crt_dosmaperr(...);
   extern char *_D_0037C300[];
   int h;
@@ -180,7 +180,7 @@ int _func_001450B3(int fh, int off, int origin)
   }
   r = xbox_set_file_pointer(h, off, 0, origin);
   if (r == -1)
-    e = _func_0010AA7B();
+    e = xbox_get_last_error();
   else
     e = 0;
   if (e) {
@@ -266,7 +266,7 @@ int __cdecl crt_write_nolock(int fh, const char *buf, unsigned int cnt)
   int crt_lseeki64_nolock(...);
   int crt_dosmaperr(...);
   int __stdcall xbox_write_file(void *, const void *, unsigned long, int *, void *);
-  unsigned long func_0010AA7B(...);
+  unsigned long xbox_get_last_error(...);
   int lfcount;
   int written;
   unsigned long err;
@@ -304,7 +304,7 @@ int __cdecl crt_write_nolock(int fh, const char *buf, unsigned int cnt)
         if (done < out - tmp)
           break;
       } else {
-        err = func_0010AA7B();
+        err = xbox_get_last_error();
         break;
       }
     }
@@ -313,7 +313,7 @@ int __cdecl crt_write_nolock(int fh, const char *buf, unsigned int cnt)
       err = 0;
       written = done;
     } else {
-      err = func_0010AA7B();
+      err = xbox_get_last_error();
     }
   }
   if (written == 0) {

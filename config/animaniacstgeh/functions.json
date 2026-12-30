@@ -562471,6 +562471,7 @@
   "func_00104D10": "mixer_update_voices",
   "func_001053E0": "string_pool_add",
   "func_00105510": "text_draw_char",
+  "func_0010AA7B": "xbox_get_last_error",
   "func_0010AAA3": "xbox_set_last_error",
   "func_0010AAD1": "xbox_set_last_nt_error",
   "func_0010BB8D": "xbox_write_file",

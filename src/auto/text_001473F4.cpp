@@ -9,7 +9,7 @@ extern int __stdcall func_001473AC(int,int);
 extern int __stdcall func_001473F4(int,int,void*,int);
 extern int __stdcall func_0013F44A(void*,int);
 extern int __stdcall func_0010B7F8(int);
-extern int __stdcall func_0010AA7B(void);
+extern int __stdcall xbox_get_last_error(void);
 extern int __stdcall func_001647DD(int, int, int, int, int, int, int, int, void*, void*);
 extern int __stdcall xbox_write_file(int, void*, int, void*, int);
 extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
@@ -119,7 +119,7 @@ int __stdcall func_00147577(int a, int b)
   else
   {
  dummy_label_463518: ;
-    r = func_0010AA7B();
+    r = xbox_get_last_error();
   }
   new_var5 = r;
   return new_var5;

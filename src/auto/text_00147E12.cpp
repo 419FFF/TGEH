@@ -9,7 +9,7 @@ extern int __stdcall func_001473AC(int,int);
 extern int __stdcall func_001473F4(int,int,void*,int);
 extern int __stdcall func_0013F44A(void*,int);
 extern int __stdcall func_0010B7F8(int);
-extern int __stdcall func_0010AA7B(void);
+extern int __stdcall xbox_get_last_error(void);
 extern int __stdcall func_001647DD(int, int, int, int, int, int, int, int, void*, void*);
 extern int __stdcall xbox_write_file(int, void*, int, void*, int);
 extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
@@ -115,7 +115,7 @@ int __stdcall func_00147E12(unsigned int *hdr, char *name, int asTexture)
   if (file == -1)
   {
     char msg[0x100];
-    func_0013E469(msg, D_001E299C, name, func_0010AA7B());
+    func_0013E469(msg, D_001E299C, name, xbox_get_last_error());
     return 0x80004005;
   }
   int xhdr[3];

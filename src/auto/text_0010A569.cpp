@@ -42,7 +42,7 @@ int __stdcall func_0010A569(char *name, int tid, int id, int unused)
   int __stdcall func_0010BAA0(int, void *, unsigned int, unsigned int *, void *);
   int __stdcall func_0010A326(char *, void *);
   void __stdcall func_0010B7F8(int);
-  int func_0010AA7B(void);
+  int xbox_get_last_error(void);
   void __stdcall XcSHAInit(void *);
   void __stdcall XcSHAUpdate(void *, void *, unsigned int);
   void __stdcall XcSHAFinal(void *, void *);
@@ -78,8 +78,8 @@ int __stdcall func_0010A569(char *name, int tid, int id, int unused)
   if (n == blk.count) goto fail;
   size = 260;
   if (!func_0010A2DC(name, path, &size)) {
-    func_0010AA7B();
-    func_0010AA7B();
+    xbox_get_last_error();
+    xbox_get_last_error();
     goto fail;
   }
   result = func_0010A326(path, &info);
@@ -246,7 +246,7 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 static __forceinline unsigned char current_irql(void) { unsigned long v = __readfsbyte(0x24); _ReadWriteBarrier(); return (unsigned char)v; }
 static __forceinline unsigned long current_thread(void) { unsigned long v = __readfsdword(0x28); _ReadWriteBarrier(); return v; }
-int func_0010AA7B(void)
+int xbox_get_last_error(void)
 {
   if (current_irql() < 2)
   {

@@ -283,7 +283,7 @@ fail:
 extern "C" int __stdcall func_0010ECE0(void*,int,int,void*);
 extern "C" int __stdcall func_0010ED52(unsigned int*,unsigned char*,unsigned char*);
 extern "C" void __stdcall func_0010AC43(void*,int);
-extern "C" int func_0010AA7B();
+extern "C" int xbox_get_last_error();
 #pragma optimize("s", on)
 int __stdcall func_0010EE47(unsigned int*p,unsigned char*out){
     unsigned char buf[20];
@@ -295,7 +295,7 @@ int __stdcall func_0010EE47(unsigned int*p,unsigned char*out){
     }
     func_0010AC43(p, 0x24830000);
     if (r) return 0;
-    return func_0010AA7B();
+    return xbox_get_last_error();
 }
 #pragma optimize("", on)
 

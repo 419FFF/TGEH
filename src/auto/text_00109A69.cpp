@@ -211,7 +211,7 @@ void __stdcall func_00109D05(int a0)
 int __stdcall func_00109D13(int path, unsigned long long *freeToCaller, unsigned long long *total, unsigned long long *freeTotal)
 {
     int __stdcall xbox_set_last_nt_error(int);
-    int func_0010AA7B(void);
+    int xbox_get_last_error(void);
     int __stdcall xbox_set_last_error(int);
     unsigned long long __stdcall func_0013EEB0(unsigned long long, unsigned long long);
     unsigned long long info[3];
@@ -228,7 +228,7 @@ int __stdcall func_00109D13(int path, unsigned long long *freeToCaller, unsigned
     }
     if (r < 0) {
         xbox_set_last_nt_error(r);
-        if (func_0010AA7B() == 2)
+        if (xbox_get_last_error() == 2)
             xbox_set_last_error(3);
         return 0;
     }
@@ -392,7 +392,7 @@ int __stdcall func_0010A157(const char *path)
     extern int (__stdcall * __imp__NtQueryVolumeInformationFile)(void*, void*, void*, unsigned int, unsigned int);
     extern int (__stdcall * __imp__NtClose)(void*);
     extern void __stdcall xbox_set_last_nt_error(int);
-    extern int _func_0010AA7B(void);
+    extern int xbox_get_last_error(void);
     extern void __stdcall xbox_set_last_error(int);
     int status;
     __imp__RtlInitAnsiString(l.ansi, path);
@@ -402,7 +402,7 @@ int __stdcall func_0010A157(const char *path)
     status = __imp__NtOpenFile(&path, 0x100001, &l.root, l.io, 3, 0x800021);
     if (status < 0) {
         xbox_set_last_nt_error(status);
-        if (_func_0010AA7B() == 2)
+        if (xbox_get_last_error() == 2)
             xbox_set_last_error(3);
         return 0;
     }
@@ -498,7 +498,7 @@ int __stdcall xbox_create_file_a(int, int, int, int, int, int, int);
 int __stdcall _func_0010BAA0(int, void *, int, unsigned int *, int);
 int __stdcall xbox_set_file_pointer(int, unsigned int, int, int);
 void __stdcall xbox_set_last_error(int);
-int _func_0010AA7B(...);
+int xbox_get_last_error(...);
 int __stdcall _func_0010B7F8(int);
 #pragma optimize("s", on)
 unsigned int __stdcall func_0010A326(int path, void *dst)
@@ -518,10 +518,10 @@ unsigned int __stdcall func_0010A326(int path, void *dst)
     }
     xbox_set_last_error(0xd);
 fail:
-    if (_func_0010AA7B() <= 0)
-        result = _func_0010AA7B();
+    if (xbox_get_last_error() <= 0)
+        result = xbox_get_last_error();
     else
-        result = (_func_0010AA7B() & 0xffff) | 0x80070000;
+        result = (xbox_get_last_error() & 0xffff) | 0x80070000;
 done:
     if (h != -1) _func_0010B7F8(h);
     return result;
