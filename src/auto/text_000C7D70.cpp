@@ -24,6 +24,7 @@ struct Pt_C84C0 { float x, y, vx, vy; int score; float timer; char active; };
 struct Board_C84C0 { int total; char pad[0x5e0]; Pt_C84C0 popups[8]; };
 struct Ent_C85E0 { int obj; char active; char pad[3]; float f8, fC, f10, f14, f18, f1C, f20, f24, f28; };
 #include <math.h>
+#include "airship_shot.h"
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
@@ -41,42 +42,47 @@ void func_000C7D70(void)
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
+// Draw the active section of the airship beam, then draw the rotating rings.
 void airship_draw_shot_and_rings(void)
 {
-  extern int g_airship_shot_frame, g_airship_shoot_dummy;
-  extern float g_airship_shot_start_fraction[], g_airship_shot_end_fraction[], g_airship_shot_target_x, g_airship_shot_target_y, g_airship_shot_target_z;
-  int render_apply_material(...);
-  int node_copy_front_matrix(...);
-  int draw_arc_strip(...);
-  int airship_draw_rotating_rings(...);
-  if (g_airship_shot_frame != -1) {
-    __declspec(align(16)) float m[16];
-    int a[21];
-    float c0[3];
-    float c1[3];
-    memset(a, 0, sizeof(a));
-    a[0] = 0;
-    a[1] = 0;
-    a[10] = 1;
-    a[11] = 0;
-    a[12] = 0;
-    a[18] = 0;
-    a[17] = 0;
-    a[19] = 0;
-    render_apply_material(a);
-    float t0 = g_airship_shot_start_fraction[g_airship_shot_frame];
-    float t1 = g_airship_shot_end_fraction[g_airship_shot_frame];
-    node_copy_front_matrix(*(int *)(g_airship_shoot_dummy + 0x2c), m);
-    float b[4] = {0.0f, 1.0f, 0.0f, 1.0f};
-    c0[0] = m[12] * (1.0f - t0) + g_airship_shot_target_x * t0;
-    c0[1] = m[13] * (1.0f - t0) + g_airship_shot_target_y * t0;
-    c0[2] = m[14] * (1.0f - t0) + g_airship_shot_target_z * t0;
-    c1[0] = m[12] * (1.0f - t1) + g_airship_shot_target_x * t1;
-    c1[1] = m[13] * (1.0f - t1) + g_airship_shot_target_y * t1;
-    c1[2] = m[14] * (1.0f - t1) + g_airship_shot_target_z * t1;
-    draw_arc_strip(c0, c1, 0x41200000, 0x42200000, 6, 0, 0x40c90fdb, b);
-  }
-  airship_draw_rotating_rings();
+    extern int g_airship_shot_frame;
+    extern AirshipShotSource *g_airship_shoot_dummy;
+    extern float g_airship_shot_start_fraction[], g_airship_shot_end_fraction[];
+    extern float g_airship_shot_target_x, g_airship_shot_target_y, g_airship_shot_target_z;
+    int render_apply_material(...);
+    int node_copy_front_matrix(...);
+    void draw_arc_strip(float *, float *, float, float, int, float, float, float *);
+    void airship_draw_rotating_rings(void);
+
+    if (g_airship_shot_frame != AIRSHIP_SHOT_INACTIVE) {
+        __declspec(align(16)) float transform[16];
+        RenderMaterialDesc material;
+        float start[3];
+        float end[3];
+        memset(&material, 0, sizeof(material));
+        material.colorMode = 0;
+        material.alphaMode = 0;
+        material.srcBlend = 1;
+        material.dstBlend = 0;
+        material.unk_0x30[0] = 0;
+        material.unk_0x48 = 0;
+        material.unk_0x44 = 0;
+        material.cullMode = 0;
+        render_apply_material(&material);
+
+        float startT = g_airship_shot_start_fraction[g_airship_shot_frame];
+        float endT = g_airship_shot_end_fraction[g_airship_shot_frame];
+        node_copy_front_matrix(g_airship_shoot_dummy->node, transform);
+        float green[4] = {0.0f, 1.0f, 0.0f, 1.0f};
+        start[0] = transform[12] * (1.0f - startT) + g_airship_shot_target_x * startT;
+        start[1] = transform[13] * (1.0f - startT) + g_airship_shot_target_y * startT;
+        start[2] = transform[14] * (1.0f - startT) + g_airship_shot_target_z * startT;
+        end[0] = transform[12] * (1.0f - endT) + g_airship_shot_target_x * endT;
+        end[1] = transform[13] * (1.0f - endT) + g_airship_shot_target_y * endT;
+        end[2] = transform[14] * (1.0f - endT) + g_airship_shot_target_z * endT;
+        draw_arc_strip(start, end, 10.0f, 40.0f, AIRSHIP_SHOT_SIDES, 0.0f, 6.2831853f, green);
+    }
+    airship_draw_rotating_rings();
 }
 unsigned char func_000C7F20(unsigned char param_1)
 {
