@@ -31,7 +31,7 @@ void object_update_state(char* object)
     void func_00047DA0(void*, int, float, int, int, void*);
     void func_000476A0(...);
     void func_000475E0(...);
-    float func_00011D40(char*);
+    float object_get_scaled_damage(char*);
     extern char D_001D2A74, D_001D2A60, D_001D2A54, str_animation_frames_death;
     extern float D_001D27F4, frame_time, D_001D28E4, float_0_0, D_001D290C;
     extern void (*g_objectEventCallback)(void*);
@@ -131,7 +131,7 @@ void object_update_state(char* object)
         matrix[13] = state[0xb5];
         node_set_matrix(*(int*)(object + 0x2c), matrix, 0);
         if (object[0x174]) {
-            if (func_00011D40(object) != float_0_0) {
+            if (object_get_scaled_damage(object) != float_0_0) {
                 int* clip = object_get_property(object, &str_animation_frames_death, 0);
                 anim_play(object + 0x64, 1, clip[0], clip[1], clip[2], 0x3e4ccccd);
                 unsigned int frames = clip[1] - clip[0];

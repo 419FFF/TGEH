@@ -35,7 +35,7 @@ void MatrixStore(undefined4 *param_1, undefined4 *param_2)
 
 unsigned char func_00011D20(char* p) { if (p[0x175] != 0 || p[0x174] != 0) return 1; return 0; }
 
-long double func_00011D40(int param_1)
+long double object_get_scaled_damage(int param_1)
 {
   extern float D_001D280C;
   extern char D_002EB02D;

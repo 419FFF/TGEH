@@ -83,7 +83,7 @@ void func_000124E0(int, float *, float, float);
 int func_00115100(int, char *);
 void mesh_get_bone_matrix(int, int, float *);
 float vec3_length(Vec3_4BAA0 *);
-float func_00011D40(int);
+float object_get_scaled_damage(int);
 void func_00028B40(int);
 void object_start_reaction_timer(void *, float, int, int);
 void func_000A22D0(int);
@@ -465,7 +465,7 @@ void _func_0004BAA0(int o)
         if (hit->fired) {
             hit->fired = 0;
             if (hit->kind == 9) {
-                float damage = func_00011D40(o);
+                float damage = object_get_scaled_damage(o);
                 hit->damage = 0.0f;
                 p = SP(0x2c);
                 if (*p > -0.5f && damage > 0.000001f) {
@@ -558,7 +558,7 @@ update:
             g_objectEventCallback(&event);
         }
         func_0004F290(o);
-        damage = func_00011D40(o);
+        damage = object_get_scaled_damage(o);
         taken->damage = 0.0f;
         p = SP(0x2c);
         if (*p > -0.5f && damage > 0.000001f) {

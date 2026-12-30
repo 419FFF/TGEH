@@ -171,7 +171,7 @@ void func_0001F710(EnemyObject *obj)
   void func_0004F0F0(EnemyObject *, EnemyMatrix *, EnemyState *);
   void node_set_matrix(int, EnemyMatrix *, int);
   void func_0004ED30(EnemyObject *, EnemyState *, bool);
-  float func_00011D40(EnemyObject *);
+  float object_get_scaled_damage(EnemyObject *);
   void func_0004F310(EnemyObject *, EnemyState *);
   __declspec(align(16)) EnemyMatrix matrix;
   EnemyState *s = obj->state;
@@ -339,7 +339,7 @@ void func_0001F710(EnemyObject *obj)
     if (s->weapon)
       func_0004ED30(obj, s, sensed);
     if (obj->shadow) {
-      if (func_00011D40(obj) >= 0.00001)
+      if (object_get_scaled_damage(obj) >= 0.00001)
         func_0004F310(obj, s);
       else
         obj->shadow = 0;

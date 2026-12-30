@@ -72,7 +72,7 @@ void func_0004FF10(char *, char *);
 float func_00131760(void);
 void node_copy_front_matrix(int, void *);
 char func_00011D20(int);
-float func_00011D40(char *);
+float object_get_scaled_damage(char *);
 float func_00012070(float, float);
 float angle_from_xz(float, float);
 int func_00115100(int, int);

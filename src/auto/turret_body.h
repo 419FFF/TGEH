@@ -232,7 +232,7 @@
         }
         t = object_get_property(a, D_001D28FC, 2);
         if (t) {
-            float dt = func_00011D40(a);
+            float dt = object_get_scaled_damage(a);
             if (*t > -0.5f && dt > 0.000001f) {
                 *t -= dt;
                 if (*t < 0.01f) {

@@ -362,7 +362,7 @@ void anim_play(int, int, int, int, int, float);
 float func_000A2310(int);
 int anim_is_playing(int);
 void func_000124E0(int, void *, int, float);
-float func_00011D40(int);
+float object_get_scaled_damage(int);
 void func_00028B40(int);
 void object_start_reaction_timer(void *, float, int, int);
 void func_000A22D0(int);
@@ -790,7 +790,7 @@ void _func_0004A580(int a)
         if (q[0x24]) {
             q[0x24] = 0;
             if (IN(q, 0x28) == 9) {
-                f = func_00011D40(a);
+                f = object_get_scaled_damage(a);
                 FL(q, 0x10) = 0.0f;
                 if (*s->health > -0.5f && f > 1e-6f) {
                     *s->health -= f;
@@ -887,7 +887,7 @@ done:
             g_objectEventCallback(&ev);
         }
         func_0004F290(a);
-        f = func_00011D40(a);
+        f = object_get_scaled_damage(a);
         FL(q, 0x10) = 0.0f;
         if (*s->health > -0.5f && f > 1e-6f) {
             s->lastHealth = *s->health;

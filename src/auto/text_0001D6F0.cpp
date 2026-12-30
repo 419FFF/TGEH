@@ -276,7 +276,7 @@ void func_0001DFA0(int obj)
   extern float float_0_0, frame_time, float_half, D_001D288C, D_001D280C, D_001D314C, D_001D27FC, D_001D313C;
   extern char D_00307D6C, D_002EDCD0, D_0000FFFF, D_001D3140;
   extern int g_player;
-  float func_00011D40(...);
+  float object_get_scaled_damage(...);
   int func_00028B40(...);
   int sound_play(...);
   int object_start_reaction_timer(char *, float, int, int);
@@ -323,7 +323,7 @@ void func_0001DFA0(int obj)
   switch (*(int *)(self + 0x98)) {
   case 0xf:
     if (ctl[0x24] != 0 && (ctl[0x24] = 0, *(int *)(ctl + 0x28) == 9)) {
-      t = func_00011D40(obj);
+      t = object_get_scaled_damage(obj);
       *(int *)(ctl + 0x10) = 0;
       energy = *(float **)(self + 0x25c);
       if (*energy > D_001D288C && t > D_001D280C) {

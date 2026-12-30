@@ -354,12 +354,12 @@
       char *damage = p + 0x150;
 #endif
 #if HP == 1
-      float amount = _func_00011D40(p);
+      float amount = object_get_scaled_damage(p);
       **(float **)(q + 0x25c) -= amount;
 #elif HP == 2
-      **(float **)(q + 0x25c) = **(float **)(q + 0x25c) - _func_00011D40(p);
+      **(float **)(q + 0x25c) = **(float **)(q + 0x25c) - object_get_scaled_damage(p);
 #else
-      **(float **)(q + 0x25c) -= _func_00011D40(p);
+      **(float **)(q + 0x25c) -= object_get_scaled_damage(p);
 #endif
       if (**(float **)(q + 0x25c) <= 1.0f)
       {
@@ -620,7 +620,7 @@
         msg.to = p;
         g_objectEventCallback((int *)&msg);
       }
-      float amount = _func_00011D40(p);
+      float amount = object_get_scaled_damage(p);
       *(int *)(p + 0x160) = 0;
       if (**(float **)(q + 0x25c) > -0.5f && amount > 0.000001f)
       {

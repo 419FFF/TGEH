@@ -206,7 +206,7 @@ void func_00013FB0(int param_1)
   int enemy_sense_player(int, int *, int, int, int, int);
   int func_00131310();
   void func_000A1D10(int, int, int, char *, float, float);
-  float func_00011D40(int);
+  float object_get_scaled_damage(int);
   void anim_play(int, int, float, float, float, float);
   int anim_is_playing(int);
   void func_0004F290(int);
@@ -307,7 +307,7 @@ void func_00013FB0(int param_1)
         }
       }
       else
-        if (func_00011D40(param_1) < D_001D280C)
+        if (object_get_scaled_damage(param_1) < D_001D280C)
       {
         func_000A1D10(s->unk268, 1, 0, D_0000FFFF, 24.0f, 0.05f);
         s->state = 0xd;

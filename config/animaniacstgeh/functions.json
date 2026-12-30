@@ -562312,6 +562312,7 @@
   "D_0033273C": "g_vertex_y",
   "D_00332740": "g_vertex_z",
   "func_00011CB0": "MatrixStore",
+  "func_00011D40": "object_get_scaled_damage",
   "func_000120B0": "object_start_reaction_timer",
   "func_00012DC0": "init_actor_states",
   "func_000156D0": "object_update_state",

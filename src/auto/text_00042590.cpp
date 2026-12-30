@@ -35,7 +35,7 @@ void node_set_opacity(int, float, int);
 int sound_find(int, void *);
 void sound_play(int, int);
 float func_00011D80(int);
-float func_00011D40(int);
+float object_get_scaled_damage(int);
 void func_000A4010(int);
 void func_000ECB20(int, float, float);
 void object_start_reaction_timer(void *, float, int, int);
@@ -317,7 +317,7 @@ void _func_00042590(int a)
                     func_000ECB20(0, 60.0f, 0.2f);
                     bl = 1;
                 }
-                n = (unsigned char)func_00011D40(a);
+                n = (unsigned char)object_get_scaled_damage(a);
                 if (n) {
                     if (!(D_00311512 & 2))
                         func_000A4010(D_0031151C - n);

@@ -279,7 +279,7 @@ void func_0004F310(int actor, int *st)
   int func_00047040(int);
   int func_00012D60(int, int);
   void func_0004F290(int);
-  float func_00011D40(int);
+  float object_get_scaled_damage(int);
   int func_00028B40(int);
   int object_start_reaction_timer(int, float, int, int);
   int func_000A22B0(int, int, unsigned int, unsigned int, float, float);
@@ -357,7 +357,7 @@ void func_0004F310(int actor, int *st)
       g_objectEventCallback(&msg);
     }
     func_0004F290(actor);
-    damage = func_00011D40(actor);
+    damage = object_get_scaled_damage(actor);
     *(int *)(actor + 0x160) = 0;
     if (*(float *)st[0x4d] > D_001D288C && damage > D_001D280C) {
       st[0x5a] = *(int *)st[0x4d];

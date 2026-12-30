@@ -97,7 +97,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void node_copy_front_matrix(int, float *);
   void node_set_matrix(int, float *, int);
   void func_0007C4C0(char *);
-  float func_00011D40(char *);
+  float object_get_scaled_damage(char *);
   float *object_get_property(char *, void *, int);
   void object_start_reaction_timer(char *, float, int, int);
   void node_get_front_matrix(int, float **);
@@ -180,7 +180,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       {
         b[0x24] = 0;
         func_0007C4C0(o);
-        float f = func_00011D40(o);
+        float f = object_get_scaled_damage(o);
         p = object_get_property(o, &D_001D28FC, 2);
         *p = *p - f;
         if (*p <= float_0_1)
@@ -396,7 +396,7 @@ void _func_0001BFD0(char *o)
   void node_copy_front_matrix(int, float *);
   void node_set_matrix(int, float *, int);
   void func_0007C4C0(char *);
-  float func_00011D40(char *);
+  float object_get_scaled_damage(char *);
   float *object_get_property(char *, void *, int);
   void object_start_reaction_timer(char *, float, int, int);
   void node_get_front_matrix(int, float **);
@@ -479,7 +479,7 @@ void _func_0001BFD0(char *o)
       {
         b[0x24] = 0;
         func_0007C4C0(o);
-        float f = func_00011D40(o);
+        float f = object_get_scaled_damage(o);
         p = object_get_property(o, &D_001D28FC, 2);
         *p = *p - f;
         if (*p <= float_0_1)
@@ -777,7 +777,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void node_copy_front_matrix(int, float *);
   void node_set_matrix(int, float *, int);
   void func_0007C4C0(char *);
-  float func_00011D40(char *);
+  float object_get_scaled_damage(char *);
   float *object_get_property(char *, void *, int);
   void object_start_reaction_timer(char *, float, int, int);
   void node_get_front_matrix(int, float **);
@@ -861,7 +861,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       {
         b[0x24] = 0;
         func_0007C4C0(o);
-        float f = func_00011D40(o);
+        float f = object_get_scaled_damage(o);
         p = object_get_property(o, &D_001D28FC, 2);
         *p = *p - f;
         if (*p <= float_0_1)

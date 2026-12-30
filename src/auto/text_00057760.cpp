@@ -38,7 +38,7 @@ void func_00057760(void *self)
   void node_link(int, int, int);
   void object_activate(int);
   void func_0007C4C0(int);
-  float func_00011D40(int);
+  float object_get_scaled_damage(int);
   void func_00028B40(int);
   int p = (int)self;
   int *s = *(int **)(p + 0x110);
@@ -201,7 +201,7 @@ void func_00057760(void *self)
       e.obj = p;
       g_objectEventCallback(&e);
     }
-    float damage = func_00011D40(p);
+    float damage = object_get_scaled_damage(p);
     float *health = (float *)func_0009C7A0(p, D_001D28FC, 0);
     if (health && *health > D_001D288C && damage > D_001D280C) {
       *health -= damage;

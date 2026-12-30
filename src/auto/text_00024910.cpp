@@ -96,7 +96,7 @@ void _func_00024910(char *o)
   void func_0004ED30(char *, void *, int);
   void func_00047040(int);
   void func_0007C4C0(char *);
-  float func_00011D40(char *);
+  float object_get_scaled_damage(char *);
   void func_00028B40(char *);
   void object_start_reaction_timer(char *, float, int, int);
   extern char D_001D28FC[], D_0000FFFF;
@@ -494,7 +494,7 @@ void _func_00024910(char *o)
       ev.actor = o;
       g_objectEventCallback(&ev);
     }
-    float damage = func_00011D40(o);
+    float damage = object_get_scaled_damage(o);
     *(float *)(q + 0x10) = 0.0f;
     if (*health > -0.5f && damage > 1e-6f && (*health -= damage) < 0.01f) {
       func_00028B40(o);

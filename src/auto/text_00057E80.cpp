@@ -99,7 +99,7 @@ void _func_00058200(int actor)
     int node_copy_front_matrix(...);
     int func_000124E0(int, float *, int, float);
     int func_000A2370(...);
-    float func_00011D40(...);
+    float object_get_scaled_damage(...);
     void object_start_reaction_timer(int, float, int, int);
     extern float frame_time, float_0_0, D_001D280C;
     struct Event { int msg; int obj; int pos[3]; float vel[3]; };
@@ -179,7 +179,7 @@ void _func_00058200(int actor)
     if (*(char *)(actor + 0x174)) {
         *(char *)(actor + 0x174) = 0;
         *(int *)(actor + 0x160) = 0;
-        if (func_00011D40(actor) > D_001D280C) {
+        if (object_get_scaled_damage(actor) > D_001D280C) {
             if (g_objectEventCallback) {
                 Event e;
                 e.pos[0] = *(int *)(actor + 0x150);
