@@ -12,7 +12,7 @@ extern int s_hippodrome;
 extern int s_cto_guard_a;
 extern int s_col_area;
 extern int D_00313B60;
-extern int D_00314300;
+extern int g_hippodrome_saved_callback;
 extern int g_scene;
 extern int g_scene_callback;
 extern int D_00314B38;
