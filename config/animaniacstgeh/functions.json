@@ -562287,6 +562287,7 @@
   "D_003291C0": "g_nodeTraversalStamp",
   "D_0032923C": "g_time",
   "D_00329240": "g_triangles_drawn",
+  "D_00329244": "g_vertices_drawn",
   "D_00329248": "g_renderNodesConsidered",
   "D_00329250": "g_renderNodesSkipped",
   "D_00329254": "g_renderNodesCulled",

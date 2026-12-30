@@ -326,7 +326,7 @@ void draw_indexed_mesh(S33860 *p)
 {
   extern char g_texture_lock;
   extern int D_001E82E0, D_001E82A8;
-  extern unsigned int g_triangles_drawn, D_00329244;
+  extern unsigned int g_triangles_drawn, g_vertices_drawn;
   void update_pad_matrices(int, int *);
   void __stdcall func_0014D160(int);
   int func_0013E290(int *);
@@ -389,7 +389,7 @@ void draw_indexed_mesh(S33860 *p)
     }
   }
   g_triangles_drawn += p->f10 / 3;
-  D_00329244 += p->f48;
+  g_vertices_drawn += p->f48;
   func_0013BF80();
   RtlLeaveCriticalSection(&g_texture_lock);
 }

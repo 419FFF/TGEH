@@ -213,7 +213,7 @@ void _func_0013C0C0(void)
 void func_0013C0F0(int *self, char *verts, int flags, int stride)
 {
     extern unsigned char _D_00334F50;
-    extern int g_texture_lock, g_triangles_drawn, D_00329244;
+    extern int g_texture_lock, g_triangles_drawn, g_vertices_drawn;
     extern float D_003323A0[16], D_003326D0[16], D_001D2888;
     extern float D_001E89A8[][2];
     int matrix_multiply(...);
@@ -297,7 +297,7 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
                     t &= 0x1f;
                 }
                 g_triangles_drawn += 2;
-                D_00329244 += 4;
+                g_vertices_drawn += 4;
                 if (t != 0) {
                     hw = D_001E89A8[t][0] * *(float *)(p + 0x20);
                     hh = D_001E89A8[t][1] * *(float *)(p + 0x24);
