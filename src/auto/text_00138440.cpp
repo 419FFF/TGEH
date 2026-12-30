@@ -42,7 +42,7 @@ void _func_00138490(unsigned char a)
 
 void func_001384D0(int p){extern int g_texture_lock;extern void __stdcall RtlEnterCriticalSection(void*);extern void __stdcall RtlLeaveCriticalSection(void*);void func_00137EF0(...);int heap_free(...);extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);__imp__RtlEnterCriticalSection(&g_texture_lock);func_00137EF0(p,0,0);__imp__RtlLeaveCriticalSection(&g_texture_lock);heap_free(p);}
 
-int func_00138510(int a,int b,int c){int __stdcall func_0010EF64(int);int __stdcall func_0010EF78(int,int,int);int __stdcall func_0010EFC6(int,int);register int result=1;int s=func_0010EF64(0);if(s==-1)return 0;if(func_0010EF78(s,a,b))result=0;int r=result;if(func_0010EFC6(s,c))r=0;return r;}
+int save_compute_signature(int a,int b,int c){int __stdcall func_0010EF64(int);int __stdcall func_0010EF78(int,int,int);int __stdcall func_0010EFC6(int,int);register int result=1;int s=func_0010EF64(0);if(s==-1)return 0;if(func_0010EF78(s,a,b))result=0;int r=result;if(func_0010EFC6(s,c))r=0;return r;}
 
 static __declspec(noinline) int func_00138560(char *s)
 {
@@ -196,7 +196,7 @@ int func_00138950(int unused, char *s, int *out)
 int __stdcall xbox_get_file_size(int, int);
 int __stdcall xbox_set_file_pointer(int, int, int, int);
 int __stdcall func_0010BAA0(int, void *, unsigned int, unsigned int *, int);
-int func_00138510(void *, unsigned int, unsigned int *);
+int save_compute_signature(void *, unsigned int, unsigned int *);
 int func_00138AD0(int p, void *buf, unsigned int got)
 {
   unsigned int digest[5];
@@ -239,7 +239,7 @@ int func_00138AD0(int p, void *buf, unsigned int got)
   } while (0);
   do
   {
-    if (!func_00138510(buf, size, digest))
+    if (!save_compute_signature(buf, size, digest))
       return 1;
     return memcmp(&hdr[1], digest, 0x14) == 0 ? 0 : 0xc;
   } while (0);
@@ -252,7 +252,7 @@ int _func_00138BD0(int a1, int a2, int a3)
   int __stdcall xbox_write_file(int, void *, int, void *, int);
   int __stdcall xbox_get_file_attributes_ex_a(int, int, void *);
   void __stdcall xbox_file_time_to_system_time(void *, void *);
-  int func_00138510(int, int, void *);
+  int save_compute_signature(int, int, void *);
   struct FileData { int attributes; int created[2]; int accessed[2]; int written[2]; int size[2]; };
   struct Header { int size; int digest[5]; };
   FileData data;
@@ -269,7 +269,7 @@ int _func_00138BD0(int a1, int a2, int a3)
   if (!xbox_write_file(*(int *)(a1 + 0x1f4), &header, sizeof(header), &bytes, 0)) return 1;
   if (xbox_set_file_pointer(*(int *)(a1 + 0x1f4), sizeof(header), 0, 0) == -1) return 1;
   if (!xbox_write_file(*(int *)(a1 + 0x1f4), (void *)a2, a3, &bytes, 0)) return 1;
-  r = func_00138510(a2, a3, header.digest);
+  r = save_compute_signature(a2, a3, header.digest);
   header.size = size;
   if (r != 1) return 1;
   if (xbox_set_file_pointer(*(int *)(a1 + 0x1f4), 0, 0, 0) == -1) return 1;
@@ -348,7 +348,7 @@ int _func_00138E80(int a0, char *file_name, int size, int *out, char **a4)
   int __stdcall xbox_write_file(int, void *, int, int *, int);
   char *func_00116A90(int, int, int);
   void heap_free(void *);
-  int func_00138510(void *, int, int *);
+  int save_compute_signature(void *, int, int *);
   void func_00138650(int *, char *, char *);
   int __stdcall xbox_get_file_attributes_ex_a(char *, int, void *);
   void __stdcall xbox_file_time_to_system_time(void *, void *);
@@ -387,7 +387,7 @@ int _func_00138E80(int a0, char *file_name, int size, int *out, char **a4)
     heap_free(data);
     return 1;
   }
-  int checksum_ok = func_00138510(data, size, hdr.sig);
+  int checksum_ok = save_compute_signature(data, size, hdr.sig);
   hdr.size = total;
   if (!checksum_ok) {
     heap_free(data);

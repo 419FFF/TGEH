@@ -562597,6 +562597,7 @@
   "func_00137A70": "draw_quad",
   "func_00137AB0": "end_vertex_batch",
   "func_001383B0": "render_disable_lights",
+  "func_00138510": "save_compute_signature",
   "func_0013BB90": "update_pad_matrices",
   "func_0013BF80": "reset_texture_stage_coords",
   "func_0013D0F0": "mesh_set_stream_strides",
