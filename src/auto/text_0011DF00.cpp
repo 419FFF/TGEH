@@ -106,7 +106,7 @@ template<int K, int T = 0> struct CurveSetterB {
 struct Blk100 { int d[25]; };
 struct Blk30 { int d[12]; };
 
-void func_0011DF00(int param_1)
+void emitter_reset(int param_1)
 {
   uint i;
   *(volatile int *)(param_1 + 0x4c) = 0;

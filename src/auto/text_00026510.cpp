@@ -15,7 +15,7 @@ void gas_pump_init(int param_1)
   int node_unlink(...);
   int node_get_scene(...);
   int node_link(...);
-  int func_0011DF00(...);
+  int emitter_reset(...);
   int object_get_property(...);
   int node_copy_front_matrix(...);
   float func_00131760(void);
@@ -45,7 +45,7 @@ void gas_pump_init(int param_1)
   node_link(*(int *)(iVar2 + 0xe0), *(int *)(*piVar1 + 0x2c), 8);
   iVar2 = *(int *)(*(int *)(*piVar1 + 0x2c) + 0x158);
   piVar1[1] = iVar2;
-  func_0011DF00(iVar2);
+  emitter_reset(iVar2);
   pfVar3 = (float *)object_get_property(param_1, sScaleMin, 0);
   pfVar4 = (float *)object_get_property(param_1, sScaleMax, 0);
   if (pfVar3 && pfVar4) {

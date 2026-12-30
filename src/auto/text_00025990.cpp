@@ -123,7 +123,7 @@ static __declspec(noinline) void func_00025A20(int a)
 void gas_pumper_init(int p)
 {
   int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
-  int object_find_descendant(...); int func_0011DF00(...);
+  int object_find_descendant(...); int emitter_reset(...);
   int set_actor_model_path(...); int actor_build_anim_set(...); int set_asset_path(...);
   extern undefined4 D_00307D10;
   extern undefined str_gas_emitter, str_pump_gas, str_flip_on_head, str_head_struggle, str_flip_upright, str_squash_death, D_001D29C7;
@@ -147,7 +147,7 @@ void gas_pumper_init(int p)
   x[0x9b] = object_find_descendant(p, &str_gas_emitter);
   if (x[0x9b] != 0) {
     x[0x9c] = *(unsigned int *)(*(int *)(x[0x9b] + 0x2c) + 0x158);
-    func_0011DF00(x[0x9c]);
+    emitter_reset(x[0x9c]);
     x[0xd] = 0;
   }
   set_actor_model_path(p);

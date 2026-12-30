@@ -478,14 +478,14 @@ int* func_0007BAC0(int param_1,int param_2) {
 void func_0007BB70(int param_1, int param_2)
 {
   extern int D_002FA6F8[], D_002FA6E4[], D_002FA6E8[], D_002FA6F4[], g_sceneRootNode;
-  int node_unlink(...); int node_link(...); int func_0011DF00(...); int func_0011D310(...);
+  int node_unlink(...); int node_link(...); int emitter_reset(...); int func_0011D310(...);
   int i = 0; unsigned int off = 0;
   do {
     if (*(int*)((char*)D_002FA6F8 + off) == param_2) {
       int o = i * 0x18;
       node_unlink(param_1, *(int*)((char*)D_002FA6E4 + o));
       node_link(g_sceneRootNode, *(int*)((char*)D_002FA6E4 + o), 8);
-      func_0011DF00(*(int*)((char*)D_002FA6E8 + o));
+      emitter_reset(*(int*)((char*)D_002FA6E8 + o));
       int p = *(int*)((char*)D_002FA6E8 + o);
       unsigned int j = 0;
       if (*(unsigned int*)(p + 0x15c) > 0) {

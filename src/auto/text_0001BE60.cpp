@@ -40,7 +40,7 @@ void func_0001BE60(int p)
 {
   int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
   int set_actor_model_path(...); int actor_build_anim_set(...); int set_asset_path(...); int object_find_descendant(...);
-  int func_0011DF00(...);
+  int emitter_reset(...);
   extern int D_00307D10;
   extern char D_001D2EF8, D_001D2EEC, D_001D2EDC, D_001D2ED0, D_001D29C7, D_001D2EC4;
   int *w = (int*)(p + 0x17c);
@@ -69,7 +69,7 @@ void func_0001BE60(int p)
   set_asset_path(&D_001D29C7);
   x[0x97] = object_find_descendant(p, &D_001D2EC4);
   x[0x98] = *(unsigned int*)(*(int*)(x[0x97] + 0x2c) + 0x158);
-  func_0011DF00(x[0x98]);
+  emitter_reset(x[0x98]);
   *((char*)x + 0x264) = 0;
   *((char*)x + 0x265) = 0;
   x[0x9a] = 0xffffffff;
