@@ -321,7 +321,7 @@ extern float D_001D67AC;
 extern float D_001D3330;
 extern float D_001D3E00;
 extern float float_1_0;
-extern float D_001D31C8;
+extern float float_10_0;
 int particle_clear_channels(...);
 int func_0011CE10(...);
 int func_0011CE20(...);

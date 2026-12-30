@@ -83,7 +83,7 @@ void func_000E68E0(undefined4 a,int p){int func_0009CBE0(...);int func_0013E469(
 void func_000E69A0(int param_1)
 {
   extern int * volatile g_player;
-  extern float D_001D31C8;
+  extern float float_10_0;
   int node_copy_front_matrix(int,void*);
   int node_set_matrix(int,void*,int);
   int node_commit_matrix(int);
@@ -96,7 +96,7 @@ void func_000E69A0(int param_1)
   node_set_matrix(*(int *)(*(int *)(param_1 + 0xe1c) + 0x2c),local,0);
   node_commit_matrix(*(int *)(*(int *)(param_1 + 0xe1c) + 0x2c));
   sound_play(*(int *)(param_1 + 0xe1c),1);
-  f = func_00131760() * D_001D31C8;
+  f = func_00131760() * float_10_0;
   *(int *)(param_1 + 0xe28) = 1;
   *(float *)(param_1 + 0xe24) = f;
 }

@@ -1,7 +1,7 @@
 /* 17 functions from 0x00081DC0 to 0x00082CBB, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
-extern float D_001D290C,D_001D2BF4,D_001D27AC,D_001D29D8,D_001D2C00,D_001D31C8,D_001D2B64;
+extern float D_001D290C,D_001D2BF4,D_001D27AC,D_001D29D8,D_001D2C00,float_10_0,D_001D2B64;
 static int D_002FBB18;
 
 extern "C" void *memset(void *, int, unsigned int);
@@ -19,7 +19,7 @@ struct Emitter823A0 { char pad[0x14c]; int frames; };
 void func_00082930(int *emitter, int *reset)
 {
   extern float float_0_1, D_001D27AC, D_001D29D8, D_001D2C00, D_001D2A2C;
-  extern float float_1_0, D_001D2A14, D_001D31C8, D_001D3F88;
+  extern float float_1_0, D_001D2A14, float_10_0, D_001D3F88;
   float func_00131760(...);
   float Sin(float);
   float Cos(float);
@@ -41,7 +41,7 @@ void func_00082930(int *emitter, int *reset)
   if (*reset == 0) {
     for (i = 0; i < 20; i++) {
       angle = (float)ring_step * D_001D27AC * float_0_1;
-      speed = (func_00131760() * D_001D29D8 + D_001D2C00) * D_001D31C8;
+      speed = (func_00131760() * D_001D29D8 + D_001D2C00) * float_10_0;
       Point *&points = particles->points;
       points[i].x = Sin(angle) * speed;
       points[i].y = (func_00131760() + float_1_0) * 2.0f;

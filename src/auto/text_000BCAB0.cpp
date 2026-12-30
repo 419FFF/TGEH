@@ -105,7 +105,7 @@ struct S_BD6E0 {
     int a4;     /* passed to func_000BD3B0 each frame */
     int state;
     float f0c;  /* step timer */
-    float f10;  /* progress, compared against D_001D31C8 / D_001D31CC */
+    float f10;  /* progress, compared against float_10_0 / D_001D31CC */
     float f14;  /* speed factor */
     int h18;
     int h1c;
@@ -487,7 +487,7 @@ extern int D_001E47E4[];
 extern const float D_001D2B64;
 extern const float D_001D2B60;
 extern const float D_001D9608;
-extern const float D_001D31C8;
+extern const float float_10_0;
 extern const float D_001D31CC;
 extern const float D_001D3F8C;
 extern void func_000BC9D0(float);
@@ -541,7 +541,7 @@ void _func_000BD6E0(S_BD6E0 *seq)
       func_000BC9D0(1.0f);
     }
       seq->f10 = (frame_time * seq->f14) + seq->f10;
-      if (seq->f10 > D_001D31C8)
+      if (seq->f10 > float_10_0)
     {
       seq->state = 7;
     }

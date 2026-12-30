@@ -467,7 +467,7 @@ void func_000B9EE0(int kart)
   extern char D_001D918C, D_001D9168;
   extern char D_00314414[];
   extern float D_00314338[];
-  extern float D_001D2BB4, D_001D31C8;
+  extern float D_001D2BB4, float_10_0;
   extern WheelDigit *D_00314310[];
   Vec in_checkpoint, from_checkpoint, kart_from_track;
   Matrix track_xf, kart_xf;
@@ -511,7 +511,7 @@ void func_000B9EE0(int kart)
       }
     }
   }
-  D_00314338[kart] = (float)lap * D_001D31C8 + (float)checkpoint + fraction;
+  D_00314338[kart] = (float)lap * float_10_0 + (float)checkpoint + fraction;
 }
 
 extern "C" void * __cdecl memset(void *, int, unsigned int);

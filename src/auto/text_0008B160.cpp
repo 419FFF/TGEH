@@ -301,14 +301,14 @@ void func_0008B8F0(int *emitter, unsigned int param_2)
   float func_00131760(...);
   int particle_clear_channels(...); int func_0011CE20(...); int func_0011CE10(...);
   int func_0011CE30(...); int func_0011CE50(...); int func_0011CF30(...); int func_0011CFC0(...);
-  extern float D_001D4270, D_001D31C8, D_001D2B64, D_001D2A2C, D_001D29F4, float_1_0;
+  extern float D_001D4270, float_10_0, D_001D2B64, D_001D2A2C, D_001D29F4, float_1_0;
   unsigned int i;
 
   *emitter = mesh_alloc(0x14, 0x14, 1, 4, 1);
   for (i = 0; i < 0xf0; i += 12) {
-    *(float *)(*(int *)(*emitter + 4) + i) = func_00131760() * D_001D4270 - D_001D31C8;
+    *(float *)(*(int *)(*emitter + 4) + i) = func_00131760() * D_001D4270 - float_10_0;
     *(float *)(*(int *)(*emitter + 4) + i + 4) = func_00131760() * D_001D2B64;
-    *(float *)(*(int *)(*emitter + 4) + i + 8) = func_00131760() * D_001D4270 - D_001D31C8;
+    *(float *)(*(int *)(*emitter + 4) + i + 8) = func_00131760() * D_001D4270 - float_10_0;
   }
   for (i = 0; i < 0xf0; i += 12) {
     *(float *)(*(int *)(*emitter + 0xc) + i) = func_00131760() * D_001D2A2C - D_001D29F4;
@@ -316,7 +316,7 @@ void func_0008B8F0(int *emitter, unsigned int param_2)
     *(float *)(*(int *)(*emitter + 0xc) + i + 8) = func_00131760() * D_001D2A2C - D_001D29F4;
   }
   for (i = 0; i < 0x20; i += 8) {
-    *(float *)(*(int *)(*emitter + 0x1c) + i + 4) = (func_00131760() + float_1_0) * D_001D31C8;
+    *(float *)(*(int *)(*emitter + 0x1c) + i + 4) = (func_00131760() + float_1_0) * float_10_0;
     *(int *)(*(int *)(*emitter + 0x1c) + i) = *(int *)(*(int *)(*emitter + 0x1c) + i + 4);
   }
   *(int *)(*(int *)(*emitter + 0x24)) = 0;

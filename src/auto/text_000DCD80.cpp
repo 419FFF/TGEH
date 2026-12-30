@@ -329,7 +329,7 @@ void func_000DD560(int *self)
 {
     extern int D_0031E760, D_0031EA8C, D_0031EA6C;
     extern char D_001D70F8;
-    extern float D_001D9B68, D_001D31C8, D_001D35F8;
+    extern float D_001D9B68, float_10_0, D_001D35F8;
     void node_copy_front_matrix(int, void *);
     void func_0012E590(void *, void *);
     void func_000DCB30(void);
@@ -365,7 +365,7 @@ void func_000DD560(int *self)
         node_copy_front_matrix(self[0x75], &matB);
         matB.m[3][1] -= D_001D9B68;
         effect_set_x_rotation_minus_90(&matB);
-        if (func_0012E940(&obj->vel) > D_001D31C8)
+        if (func_0012E940(&obj->vel) > float_10_0)
             effect_start(&D_001D70F8, D_0031E760, &matB, 0, 0);
         func_0012EA60(&v);
         vec3_scale_in_place(&v, 10.0f);
@@ -896,7 +896,7 @@ void func_000DE4F0(int *self)
   extern float D_001D411C;
   extern float D_001DADD0;
   extern float D_001D2B64;
-  extern float D_001D31C8;
+  extern float float_10_0;
   extern float float_half;
   extern float D_001D27B8;
   extern float D_0031FC98;
@@ -979,7 +979,7 @@ void func_000DE4F0(int *self)
     fx_mat[13] = contact_pos[1];
     fx_mat[14] = contact_pos[2];
     effect_set_x_rotation_minus_90(fx_mat);
-    if (vec3_length(vel) > D_001D31C8)
+    if (vec3_length(vel) > float_10_0)
       effect_start(&D_001D70F8, D_0031E760, fx_mat, 0, 0);
     func_0012EA60(contact);
     vec3_scale_in_place(contact, 5.0f);
@@ -994,7 +994,7 @@ void func_000DE4F0(int *self)
   }
   func_000DC610(self, xform);
   if (D_0031FCA8 != 0) {
-    if (-((float *)self)[0x9c] > D_001D31C8) {
+    if (-((float *)self)[0x9c] > float_10_0) {
       D_0031FC98 = *(float *)&self[0x10];
       D_0031FC9C = *(float *)&self[0x11];
       D_0031FCA0 = *(float *)&self[0x12];
@@ -1021,8 +1021,8 @@ void func_000DE4F0(int *self)
     speed = -((float *)self)[0x9c];
     ((float *)self)[0x9c] = 0.0f;
     D_0031FCB4 = 1;
-    if (speed > D_001D31C8) {
-      bounce = (speed - D_001D31C8) * D_001D2BF4;
+    if (speed > float_10_0) {
+      bounce = (speed - float_10_0) * D_001D2BF4;
       if (bounce > float_1_0) bounce = 1.0f;
       func_001031A0(func_00103210(&D_001DB840), bounce);
       sound_play(func_00103210(&D_001DB840), 0);

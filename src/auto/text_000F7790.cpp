@@ -38,7 +38,7 @@ void _func_000F7790(void)
 {
     extern unsigned int D_003248E0, D_00324928, D_00313A74;
     extern volatile int D_003250F8;
-    extern float D_001D56E8, D_001D31C8, D_001DCEC0;
+    extern float D_001D56E8, float_10_0, D_001DCEC0;
     extern char D_001DCED0, D_001DCEC4;
     void render_apply_material(int *);
     void draw_screen_quad(int, int, float, float, int, int, float *, float);

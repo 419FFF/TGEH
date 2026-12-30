@@ -225,7 +225,7 @@ extern float D_001D27D4;
 extern float D_001D31D0;
 extern float D_001D2A2C;
 extern float D_001D31CC;
-extern float D_001D31C8;
+extern float float_10_0;
 extern float D_001D31C4;
 extern float float_0_1;
 extern float D_001D29DC;

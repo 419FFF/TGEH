@@ -1,7 +1,7 @@
 /* 17 functions from 0x00081DC0 to 0x00082CBB, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
-extern float D_001D290C,D_001D2BF4,D_001D27AC,D_001D29D8,D_001D2C00,D_001D31C8,D_001D2B64;
+extern float D_001D290C,D_001D2BF4,D_001D27AC,D_001D29D8,D_001D2C00,float_10_0,D_001D2B64;
 static int D_002FBB18;
 
 /* Builds the mesh for one effect object: 32 randomly placed vertices, 10 more with fixed
@@ -10,7 +10,7 @@ void func_00081DC0(int *mesh, unsigned obj)
 {
     int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
     float func_00131760(...);
-    extern float float_half, D_001D5D00, D_001D28C0, D_001D31D0, D_001D31C8;
+    extern float float_half, D_001D5D00, D_001D28C0, D_001D31D0, float_10_0;
     unsigned idx;
     *mesh = mesh_alloc(32, 10, 1, 4, 1);
     for (idx = 0; idx < 384; idx += 12) {
@@ -28,8 +28,8 @@ void func_00081DC0(int *mesh, unsigned obj)
     *(unsigned *)(*(int *)(*mesh + 20) + 8) = 0x3f4ccccd;
     *(unsigned *)(*(int *)(*mesh + 20) + 12) = 0x3e99999a;
     for (idx = 0; idx < 32; idx += 8) {
-        *(float *)(*(int *)(*mesh + 28) + idx) = func_00131760() * D_001D31D0 + D_001D31C8;
-        *(float *)(*(int *)(*mesh + 28) + idx + 4) = func_00131760() * D_001D31D0 + D_001D31C8;
+        *(float *)(*(int *)(*mesh + 28) + idx) = func_00131760() * D_001D31D0 + float_10_0;
+        *(float *)(*(int *)(*mesh + 28) + idx + 4) = func_00131760() * D_001D31D0 + float_10_0;
     }
     *(unsigned *)(*(int *)(*mesh + 36)) = 0;
     *(unsigned *)(*(int *)(*mesh + 36) + 4) = 0;
@@ -99,7 +99,7 @@ void func_00081FB0(int *effect, unsigned int emitter) {
  offset=0;
  /* ten random values in a range, each stored at its slot and the one before it */
  do {
-   *(float *)(*(int *)(*effect+28)+offset+4)=func_00131760()*D_001D31C8+D_001D2B64;
+   *(float *)(*(int *)(*effect+28)+offset+4)=func_00131760()*float_10_0+D_001D2B64;
    *(unsigned int *)(*(int *)(*effect+28)+offset)=*(unsigned int *)(*(int *)(*effect+28)+offset+4);
    offset+=8;
  }while(offset<80);

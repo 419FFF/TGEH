@@ -293,7 +293,7 @@ void emitter_setup(int *emitter, undefined4 object)
   int mesh_alloc(...);
   float func_00131760(void);
   extern float float_1_0;
-  extern float D_001D31C8;
+  extern float float_10_0;
   int particle_clear_channels(...);
   int func_0011CE20(...);
   int func_0011CE10(...);
@@ -322,7 +322,7 @@ void emitter_setup(int *emitter, undefined4 object)
   *(int *)(*(int *)(*emitter + 20) + 12) = 0x3e800000;
   i = 0;
   do {
-    *(float *)(*(int *)(*emitter + 28) + i + 4) = (func_00131760() + float_1_0) * D_001D31C8;
+    *(float *)(*(int *)(*emitter + 28) + i + 4) = (func_00131760() + float_1_0) * float_10_0;
     int *q = (int *)(*(int *)(*emitter + 28) + i + 4);
     int *p = (int *)(*(int *)(*emitter + 28) + i);
     i += 8;

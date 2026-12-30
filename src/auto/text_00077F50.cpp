@@ -183,7 +183,7 @@ void func_00078540(int *mesh, int emitter)
   float func_00131760(void);
   float Sin(float);
   float Cos(float);
-  extern float D_001D27AC, D_001D4270, D_001D31C8, D_001D27D4, D_001D2808, float_1_0, D_001D2A14;
+  extern float D_001D27AC, D_001D4270, float_10_0, D_001D27D4, D_001D2808, float_1_0, D_001D2A14;
   extern float float_0_1, D_001D29D8, float_half, D_001D2C00;
   unsigned int i;
 
@@ -192,7 +192,7 @@ void func_00078540(int *mesh, int emitter)
     float angle = func_00131760() * D_001D27AC;
     *(float *)(*(int *)(*mesh + 4) + i) = Sin(angle) * func_00131760() * D_001D4270;
     *(unsigned int *)(*(int *)(*mesh + 4) + i + 4) = 0;
-    *(float *)(*(int *)(*mesh + 4) + i + 8) = Cos(angle) * func_00131760() * D_001D31C8;
+    *(float *)(*(int *)(*mesh + 4) + i + 8) = Cos(angle) * func_00131760() * float_10_0;
   }
   for (i = 0; i < 120; i += 12) {
     *(float *)(*(int *)(*mesh + 12) + i) = func_00131760() * D_001D27D4 - D_001D2808;
@@ -401,7 +401,7 @@ found:
 void func_00078C90(int *emitter, int handle) {
     int mesh_alloc(...); float func_00131760(void); float func_0012EA60(...);
     int particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
-    extern float float_1_0, D_001D2B64, D_001D2A14, D_001D2A2C, D_001D31C8;
+    extern float float_1_0, D_001D2B64, D_001D2A14, D_001D2A2C, float_10_0;
     unsigned int i;
     *emitter = mesh_alloc(10, 4, 1, 1, 1);
     for (i = 0; i < 120; i += 12) {
@@ -415,7 +415,7 @@ void func_00078C90(int *emitter, int handle) {
     i = 0;
     do {
         *(float *)(*(int *)(*emitter + 12) + i) = func_00131760() * D_001D2A14 - D_001D2A2C;
-        *(float *)(*(int *)(*emitter + 12) + i + 4) = func_00131760() * D_001D31C8;
+        *(float *)(*(int *)(*emitter + 12) + i + 4) = func_00131760() * float_10_0;
         *(float *)(*(int *)(*emitter + 12) + i + 8) = func_00131760() * D_001D2A14 - D_001D2A2C;
         i += 12;
     } while (i < 48);

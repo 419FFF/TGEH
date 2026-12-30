@@ -400,7 +400,7 @@ void spin_attack_particles_init(int *param_1, int param_2)
   int mesh_alloc(...);
   float func_00131760(void);
   extern float float_1_0;
-  extern float D_001D31C8;
+  extern float float_10_0;
   int particle_clear_channels(...);
   int func_0011CE20(...);
   int func_0011CE10(...);
@@ -424,7 +424,7 @@ void spin_attack_particles_init(int *param_1, int param_2)
   *(int *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f4ccccd;
   *(int *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3ecccccd;
   for (uVar4 = 0; uVar4 < 0x28; uVar4 += 8) {
-    *(float *)(*(int *)(*param_1 + 0x1c) + 4 + uVar4) = func_00131760() * D_001D31C8 + D_001D31C8;
+    *(float *)(*(int *)(*param_1 + 0x1c) + 4 + uVar4) = func_00131760() * float_10_0 + float_10_0;
     *(int *)(*(int *)(*param_1 + 0x1c) + uVar4) = *(int *)(*(int *)(*param_1 + 0x1c) + 4 + uVar4);
   }
   **(int **)(*param_1 + 0x24) = 0;

@@ -1,7 +1,7 @@
 /* 17 functions from 0x00081DC0 to 0x00082CBB, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
-extern float D_001D290C,D_001D2BF4,D_001D27AC,D_001D29D8,D_001D2C00,D_001D31C8,D_001D2B64;
+extern float D_001D290C,D_001D2BF4,D_001D27AC,D_001D29D8,D_001D2C00,float_10_0,D_001D2B64;
 static int D_002FBB18;
 
 extern "C" void *memset(void *, int, unsigned int);
@@ -64,7 +64,7 @@ void func_00082570(int *mesh, unsigned obj) {
  do{
  float radius;
  angle=i*D_001D27AC*float_0_1;
- radius=(func_00131760()*D_001D29D8+D_001D2C00)*D_001D31C8;
+ radius=(func_00131760()*D_001D29D8+D_001D2C00)*float_10_0;
  *(float*)(*(int*)(*mesh+12)+offset)=Sin(angle)*radius;
  *(unsigned*)(*(int*)(*mesh+12)+offset+4)=0x3f800000;
  *(float*)(*(int*)(*mesh+12)+offset+8)=Cos(angle)*radius;

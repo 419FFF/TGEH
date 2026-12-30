@@ -52,7 +52,7 @@ void func_00082CC0(int param_1)
   int node_get_scene(...);
   int func_0011E3A0(...);
   extern int D_002FBB1C;
-  extern float D_001D31C8;
+  extern float float_10_0;
   int func_00090180(...);
   extern int D_003080F4;
   float func_00131760(void);
@@ -79,7 +79,7 @@ void func_00082CC0(int param_1)
   func_0011E3A0(D_002FBB1C, &hit_index);
   particle_system_restart(D_002FBB1C);
   double height = mtx[13];
-  pos[1] = height + D_001D31C8;
+  pos[1] = height + float_10_0;
   *(int *)&pos[0] = *(int *)&mtx[12];
   colour[0] = 0;
   colour[1] = 0x3f800000;
@@ -231,7 +231,7 @@ int func_000832D0(const char *s)
 /* Builds the mesh of a 50x50 particle grid: positions, velocities and colours for 600/12 = 50 vertices,
    four texture-coordinate quads, the 4 corner positions and the 4 colour words, then sets up the render state
    on ctx with the particle_clear_channels.. calls. */
-void func_000832F0(int *mesh, undefined4 ctx){int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),particle_set_channel_range(...); float func_00131760(...); float func_0012EA60(...); extern float float_1_0,D_001D2B60,D_001D31C8,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC; unsigned int i; *mesh=mesh_alloc(0x32,0x32,4,4,1);
+void func_000832F0(int *mesh, undefined4 ctx){int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),particle_set_channel_range(...); float func_00131760(...); float func_0012EA60(...); extern float float_1_0,D_001D2B60,float_10_0,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC; unsigned int i; *mesh=mesh_alloc(0x32,0x32,4,4,1);
 for(i=0;i<600;){
 *(float *)(*(int *)(*mesh+4)+i)=func_00131760()*2-float_1_0;
 *(int *)(*(int *)(*mesh+4)+i+4)=0;
@@ -241,7 +241,7 @@ func_0012EA60((void *)(*(int *)(*mesh+4)+i));
 *(int *)(*(int *)(*mesh+12)+i+4)=0x3e99999a;
 *(int *)(*(int *)(*mesh+12)+i+8)=*(int *)(*(int *)(*mesh+4)+i+8);
 *(float *)(*(int *)(*mesh+4)+i)=func_00131760()**(float *)(*(int *)(*mesh+4)+i)*D_001D2B60;
-*(float *)(*(int *)(*mesh+4)+i+4)=(float)((long double)*(float *)(*(int *)(*mesh+4)+i+4)-D_001D31C8);
+*(float *)(*(int *)(*mesh+4)+i+4)=(float)((long double)*(float *)(*(int *)(*mesh+4)+i+4)-float_10_0);
 *(float *)(*(int *)(*mesh+4)+i+8)=func_00131760()**(float *)(*(int *)(*mesh+4)+i+8)*D_001D2B60;
 *(float *)(*(int *)(*mesh+12)+i)=(float)((long double)*(float *)(*(int *)(*mesh+12)+i)*D_001D28C0);
 float *a=(float *)(*(int *)(*mesh+12)+8+i);

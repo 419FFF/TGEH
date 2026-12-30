@@ -211,7 +211,7 @@ void func_00092BB0(int *handle, undefined4 emitter){
   int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...),particle_set_channel_range(...);
   float func_00131760(...);
   float func_0012EA60(...);
-  extern float float_1_0,D_001D2B60,D_001D31C8,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC;
+  extern float float_1_0,D_001D2B60,float_10_0,D_001D28C0,D_001D2C00,D_001D29D8,float_0_1,D_001D37AC;
   extern char D_00306E51;
   unsigned int i;
   *handle=mesh_alloc(0x32,0x32,4,4,1);
@@ -224,7 +224,7 @@ func_0012EA60((void *)(*(int *)(*handle+4)+i));
 *(int *)(*(int *)(*handle+12)+i+4)=0x3f800000;
 *(int *)(*(int *)(*handle+12)+i+8)=*(int *)(*(int *)(*handle+4)+i+8);
 *(float *)(*(int *)(*handle+4)+i)=func_00131760()**(float *)(*(int *)(*handle+4)+i)*D_001D2B60;
-*(float *)(*(int *)(*handle+4)+i+4)=(float)((long double)*(float *)(*(int *)(*handle+4)+i+4)-D_001D31C8);
+*(float *)(*(int *)(*handle+4)+i+4)=(float)((long double)*(float *)(*(int *)(*handle+4)+i+4)-float_10_0);
 *(float *)(*(int *)(*handle+4)+i+8)=func_00131760()**(float *)(*(int *)(*handle+4)+i+8)*D_001D2B60;
 *(float *)(*(int *)(*handle+12)+i)=(float)((long double)*(float *)(*(int *)(*handle+12)+i)*D_001D28C0);
 float *a=(float *)(*(int *)(*handle+12)+8+i);

@@ -14,7 +14,7 @@ void squisher_grinder_update(void)
   extern char *D_0031E514;
   extern char *D_00307D08;
   extern int D_00313A88, D_00313AF8;
-  extern float D_001D31C8, D_001D28E0, D_001D2B64, D_001D4270, D_001D2BC0;
+  extern float float_10_0, D_001D28E0, D_001D2B64, D_001D4270, D_001D2BC0;
   extern char D_001DB5D0, D_001DB5C4;
   int vec3_rotate(...);
   int vec3_add(...);
@@ -46,7 +46,7 @@ void squisher_grinder_update(void)
   case 1:
     vec3_sub(delta, squisher + 0x490, squisher + 0x440);
     vec3_scale(offset, delta, 0x3f000000);
-    if (vec3_length(offset) > D_001D31C8) {
+    if (vec3_length(offset) > float_10_0) {
       vec3_add_to(squisher + 0x440, offset);
     } else {
       *(int *)(squisher + 0x49c) = 2;
@@ -68,7 +68,7 @@ void squisher_grinder_update(void)
   case 4:
     vec3_sub(delta, squisher + 0x490, squisher + 0x440);
     vec3_scale(offset, delta, 0x3f000000);
-    if (vec3_length(offset) > D_001D31C8) {
+    if (vec3_length(offset) > float_10_0) {
       vec3_add_to(squisher + 0x440, offset);
     } else {
       sound_play(sound_find(*(int *)(D_0031E514 + 0x10), &D_001DB5D0), 0);
@@ -144,7 +144,7 @@ void squisher_grinder_update(void)
     *(int *)(arm + 0x134) = 4;
     if (*(int *)(squisher + 0x830) == 2) {
       *(int *)(squisher + 0x830) = 3;
-      *(float *)(squisher + 0x82c) = (-(func_0009A8A0() * 20.0f + D_001D31C8)) * D_001D2BC0;
+      *(float *)(squisher + 0x82c) = (-(func_0009A8A0() * 20.0f + float_10_0)) * D_001D2BC0;
       {
         float *v = (float *)(squisher + 0x820);
         v[0] = -15.0f;

@@ -70,7 +70,7 @@ extern unsigned D_003116A0, D_003119DC[], D_00311B30[];
 extern int D_003119C0[], D_003119F8[], D_00311A14[], D_00311D00[];
 extern float D_00311710[], D_00311B40[], D_00311BB0[], D_00311C20[], D_00311C90[];
 extern float D_001D27B4, D_001D27AC, D_001D3F8C, D_001D75F8, D_001D54E4, D_001D2A14, D_001D32C8, D_001D3F88;
-extern float D_001D28E4, float_30_0, D_001D313C, D_001D31C8, D_001D37AC, D_001D27D4, D_001D4270, D_001D2A2C;
+extern float D_001D28E4, float_30_0, D_001D313C, float_10_0, D_001D37AC, D_001D27D4, D_001D4270, D_001D2A2C;
 extern char D_001D75F4[], D_001D2E30[], D_001D75DC[], D_001D75E4[];
 extern char D_002EB02E, D_003128A0, D_003127A4, D_00311DD8, D_00312824, D_00312584;
 extern int D_002EEC00, D_00313AB8;
@@ -511,7 +511,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         timer.item.mtx[10] = timer.item.mtx[0];
         HUD_DRAW(timer.item, timer.item.x - timer.offset)
         HUD_FONT(1)
-        func_00120E50(timer.item.x+30.0f-timer.offset-D_001D31C8,timer.item.y+40.0f);
+        func_00120E50(timer.item.x+30.0f-timer.offset-float_10_0,timer.item.y+40.0f);
         func_00121990(D_001D75F4,timer.value);
     }
     switch (lives.state) {
@@ -533,7 +533,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         func_000A2620(&lives.item.x);
         HUD_DRAW(lives.item, lives.item.x - lives.offset)
         HUD_FONT(0)
-        func_00120E50(lives.item.x + 30.0f - lives.offset - D_001D31C8, lives.item.y + 30.0f);
+        func_00120E50(lives.item.x + 30.0f - lives.offset - float_10_0, lives.item.y + 30.0f);
         func_00121990(D_001D75F4, lives.value);
     }
     switch (coins.state) {
@@ -555,7 +555,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         func_000A2620(&coins.item.x);
         HUD_DRAW(coins.item, coins.item.x - coins.offset)
         HUD_FONT(0)
-        func_00120E50(*(volatile float *)&coins.item.x + float_30_0 - coins.offset - D_001D31C8, *(volatile float *)&coins.item.y + D_001D313C);
+        func_00120E50(*(volatile float *)&coins.item.x + float_30_0 - coins.offset - float_10_0, *(volatile float *)&coins.item.y + D_001D313C);
         func_00121990(D_001D75F4, coins.value);
     }
     switch (sign.state) {

@@ -919,7 +919,7 @@ static __declspec(noinline) void func_000EDBC0(float x1, float y1, float x2, flo
 {
   extern float float_1_0;
   extern float float_half;
-  extern float D_001D31C8;
+  extern float float_10_0;
   extern char D_001E59B8;
   extern char D_001E59B0;
   extern char D_001E59A8;

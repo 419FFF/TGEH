@@ -71,7 +71,7 @@ extern int D_00307CFC;
 extern char D_001D44E0;
 extern char D_001D44D4;
 extern float g_game_time;
-extern float D_001D31C8;
+extern float float_10_0;
 
 #pragma optimize("", on)
 

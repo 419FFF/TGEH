@@ -20,7 +20,7 @@ void func_000F5DE0(void)
   extern char D_001DCED0, D_001DCEC4;
   float func_001219C0(int);
   void func_00120E50(float, float);
-  extern float D_001D56E8, D_001D31C8, D_001DCEC0;
+  extern float D_001D56E8, float_10_0, D_001DCEC0;
   void func_00121990(int);
   void func_001054C0(int, unsigned int *, int, int);
   void func_001054B0(int);
@@ -47,7 +47,7 @@ void func_000F5DE0(void)
       r[2] = 0x44188000;
       r[3] = 0x43c60000;
       func_001054C0(0, r, 0x6a, -1);
-      f[1] = (long double)*(volatile float *)&f[3] + D_001D31C8;
+      f[1] = (long double)*(volatile float *)&f[3] + float_10_0;
       f[3] = (long double)*(volatile float *)&f[1] + D_001DCEC0;
       r[0] = 0x44110000;
       r[2] = 0x44188000;

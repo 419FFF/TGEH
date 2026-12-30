@@ -417,7 +417,7 @@ void func_00096950(int *mesh_ref, int handle)
 {
   int mesh_alloc(...), particle_clear_channels(...), func_0011CE20(...), func_0011CE10(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...), particle_set_channel_range(...), func_00131310(...);
   float func_00131760(...);
-  extern float float_0_0, float_half, D_001D3418, D_001D27F4, float_1_0, D_001D515C, D_001D3F50, D_001D2C00, D_001D29D8, D_001D31C8, D_001D605C;
+  extern float float_0_0, float_half, D_001D3418, D_001D27F4, float_1_0, D_001D515C, D_001D3F50, D_001D2C00, D_001D29D8, float_10_0, D_001D605C;
   unsigned int i;
   /* Builds a particle effect: allocates its mesh block, then fills the vertex,
      index, colour and UV arrays with random values and sets its default state. */
@@ -467,7 +467,7 @@ void func_00096950(int *mesh_ref, int handle)
   i = 0;
   do
   {
-    *(float *)(*(int *)(*mesh_ref + 28) + 4 + i) = func_00131760() * D_001D31C8 + D_001D605C;
+    *(float *)(*(int *)(*mesh_ref + 28) + 4 + i) = func_00131760() * float_10_0 + D_001D605C;
     *(int *)(*(int *)(*mesh_ref + 28) + i) = *(int *)(*(int *)(*mesh_ref + 28) + 4 + i);
     i += 8;
   }

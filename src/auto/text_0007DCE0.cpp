@@ -35,7 +35,7 @@ void func_0007DD90(ParticleMesh **mesh_ref, undefined4 emitter)
     int particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), particle_set_channel_range(...);
     float func_00131760(...);
     float func_0012EA60(...);
-    extern float float_1_0, D_001D2B60, D_001D31C8, D_001D28C0, D_001D2C00, D_001D29D8, float_0_1, D_001D37AC;
+    extern float float_1_0, D_001D2B60, float_10_0, D_001D28C0, D_001D2C00, D_001D29D8, float_0_1, D_001D37AC;
     unsigned int i;
     float *a, *b, f;
 
@@ -51,7 +51,7 @@ void func_0007DD90(ParticleMesh **mesh_ref, undefined4 emitter)
         *(int *)((*mesh_ref)->normals + i + 4) = 0x3e99999a; /* 0.3f */
         *(int *)((*mesh_ref)->normals + i + 8) = *(int *)((*mesh_ref)->positions + i + 8);
         *(float *)((*mesh_ref)->positions + i) = func_00131760() * *(float *)((*mesh_ref)->positions + i) * D_001D2B60;
-        *(float *)((*mesh_ref)->positions + i + 4) = (float)((long double)*(float *)((*mesh_ref)->positions + i + 4) - D_001D31C8);
+        *(float *)((*mesh_ref)->positions + i + 4) = (float)((long double)*(float *)((*mesh_ref)->positions + i + 4) - float_10_0);
         *(float *)((*mesh_ref)->positions + i + 8) = func_00131760() * *(float *)((*mesh_ref)->positions + i + 8) * D_001D2B60;
         *(float *)((*mesh_ref)->normals + i) = (float)((long double)*(float *)((*mesh_ref)->normals + i) * D_001D28C0);
         a = (float *)((*mesh_ref)->normals + 8 + i);

@@ -10,7 +10,7 @@ extern int g_objects[];
 extern char _D_001D33EC,_D_001D33E4,_D_001D33D0,_D_001D33BC,_D_001D33A4,_D_001D338C,_D_001D337C,_D_001D2878,_D_001D3370,_D_001D28FC,_D_001D3358,_D_001D3350,_D_001D29C7,_D_001D3344;
 extern int _D_001D3364,_D_001D3368;
 extern short _D_001D336C;
-extern float float_1_0,_D_001D31C8;
+extern float float_1_0,float_10_0;
 int _func_00116A90(...),asset_list_load(...),_func_00048720(...),object_get_property(...),strnicmp_ci(...),heap_realloc(...),node_copy_front_matrix(...),anim_play(...),mesh_get_bone_matrix(...),vec3_sub(...),_func_0009CC90(...),sound_find(...),set_actor_model_path(...),actor_build_anim_set(...),set_asset_path(...);
 float angle_from_xz(...),_func_0009A8A0(...);
 

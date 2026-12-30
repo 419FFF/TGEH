@@ -645,7 +645,7 @@ void actor_update_ik_targets(int actor)
   extern char str_animation_frames_step_up;
   int vec3_add(...);
   int vec3_scale_in_place(...);
-  extern float D_001D31C8;
+  extern float float_10_0;
   extern char D_001D3D3C;
   extern char D_001D3D28;
   extern char D_001D3D0C;
