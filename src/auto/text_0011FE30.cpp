@@ -118,7 +118,7 @@ bool node_box_in_clip_volumes(char *obj, int arg, unsigned int n, unsigned int *
 #pragma optimize("y", on)
 int node_render_and_collect_portals(int param_1, int list, int count, int param_4, int param_5, int param_6, char *parent)
 {
-  extern int g_nodeTraversalStamp, D_00329250, D_00329248, D_00329330, D_00329254, D_003281D0;
+  extern int g_nodeTraversalStamp, g_renderNodesSkipped, D_00329248, D_00329330, D_00329254, D_003281D0;
   extern char D_00325314[], D_00325318[];
   int node_build_render_matrix(...);
   int node_push_render_attachments(...);
@@ -137,7 +137,7 @@ int node_render_and_collect_portals(int param_1, int list, int count, int param_
   matrix = parent ? (void *)parent : (node_build_render_matrix(param_1, &local), (void *)&local);
   saved = node_push_render_attachments(param_1);
   if ((*(unsigned short *)(param_1 + 0x20) & 0x201) != 0) {
-    D_00329250++;
+    g_renderNodesSkipped++;
   } else {
     D_00329248++;
     if (*(int *)(D_00325314 + *(unsigned char *)(param_1 + 0x22) * 0x1c) != 0) {

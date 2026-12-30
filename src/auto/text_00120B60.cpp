@@ -43,7 +43,7 @@ void func_00120BA0(void)
   extern undefined4 D_00329274;
   extern undefined4 D_0032924C;
   extern undefined4 D_00329248;
-  extern undefined4 D_00329250;
+  extern undefined4 g_renderNodesSkipped;
   extern undefined4 D_00329254;
   func_00136360();
   D_00329240 = 0;
@@ -58,7 +58,7 @@ void func_00120BA0(void)
   D_00329274 = 0;
   D_0032924C = 0;
   D_00329248 = 0;
-  D_00329250 = 0;
+  g_renderNodesSkipped = 0;
   D_00329254 = 0;
   return;
 }
