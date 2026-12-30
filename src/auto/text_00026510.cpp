@@ -11,7 +11,7 @@ void gas_pump_init(int param_1)
 {
   int func_00116A90(...);
   int func_0009C6A0(...);
-  extern char str_gas_emitter[], D_001D3614[], D_001D3608[], D_001D2968[], D_001D35E4[], D_001D29C7[];
+  extern char str_gas_emitter[], D_001D3614[], D_001D3608[], D_001D2968[], str_pump_gas[], D_001D29C7[];
   int node_unlink(...);
   int node_get_scene(...);
   int node_link(...);
@@ -64,7 +64,7 @@ void gas_pump_init(int param_1)
   iVar2 = object_get_property(param_1, D_001D2968, 0);
   piVar1[2] = iVar2;
   set_actor_model_path(param_1);
-  iVar2 = actor_build_anim_set(param_1, D_001D35E4);
+  iVar2 = actor_build_anim_set(param_1, str_pump_gas);
   piVar1[3] = iVar2;
   set_asset_path(D_001D29C7);
   *(char *)(piVar1 + 6) = 1;

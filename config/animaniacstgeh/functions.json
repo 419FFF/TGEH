@@ -562121,6 +562121,7 @@
   "D_001D2AF8": "prop_current_health",
   "D_001D2E24": "float_30_0",
   "D_001D31C8": "float_10_0",
+  "D_001D35E4": "str_pump_gas",
   "D_001D35EC": "sGasEmitter",
   "D_001D381C": "str_animation_frames_hit",
   "D_001D3830": "str_attack_item",
