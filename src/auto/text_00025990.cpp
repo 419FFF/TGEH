@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include <string.h>
+#include "gas_pumper.h"
 struct S_00026510 {
   int a, b, c, d, e, f, g;
   void init() { a = 0; b = 0; c = 0; d = 0; e = 0; f = 0; g = 0; }
@@ -120,45 +121,60 @@ static __declspec(noinline) void func_00025A20(int a)
     p[9] = 0;
 }
 
-void gas_pumper_init(int p)
+// Set up the gas pumper's movement, optional gas emitter and animation sets.
+void gas_pumper_init(int actor)
 {
-  int func_00116A90(...); int asset_list_load(...); int func_00048720(...); int state_enter(...);
-  int object_find_descendant(...); int emitter_reset(...);
-  int set_actor_model_path(...); int actor_build_anim_set(...); int set_asset_path(...);
+  int func_00116A90(...);
+  int asset_list_load(...);
+  int func_00048720(...);
+  int state_enter(...);
+  int object_find_descendant(...);
+  int emitter_reset(...);
+  int set_actor_model_path(...);
+  int actor_build_anim_set(...);
+  int set_asset_path(...);
   extern undefined4 D_00307D10;
   extern undefined str_gas_emitter, str_pump_gas, str_flip_on_head, str_head_struggle, str_flip_upright, str_squash_death, D_001D29C7;
-  int *w = (int *)(p + 0x17c);
-  unsigned int *x = (unsigned int *)func_00116A90(0x27c, 1, 1);
-  int n;
-  *(unsigned int **)(p + 0x110) = x;
-  for (int i = 0; i < 0x9f; i++) x[i] = 0;
-  asset_list_load(p, x + 1);
-  w[0] = 0;
-  w[1] = 0x3f800000; w[2] = 0; w[3] = 0; w[4] = 0x3f800000; w[5] = 0; w[6] = 0; w[7] = 0; w[8] = 0x3f800000; w[9] = 0;
-  *((char *)x + 0x99) = 0;
-  *((char *)x + 0x9a) = 0;
-  x[0x1a] = *(unsigned int *)(p + 0x134);
-  n = (int)((long double)*(float *)(p + 0x138) / *(float *)(x[0x1a] + 0x74)) << 1;
-  x[0x21] = n;
-  x[0x1b] = func_00048720(D_00307D10, n, x[0x1a], p);
-  x[0x19] = *(unsigned int *)(p + 0x130);
-  x[1] = 5;
-  state_enter(p, x + 1);
-  x[0x9b] = object_find_descendant(p, &str_gas_emitter);
-  if (x[0x9b] != 0) {
-    x[0x9c] = *(unsigned int *)(*(int *)(x[0x9b] + 0x2c) + 0x158);
-    emitter_reset(x[0x9c]);
-    x[0xd] = 0;
+  int *transform = (int *)(actor + 0x17c);
+  GasPumperState *data = (GasPumperState *)func_00116A90(sizeof(GasPumperState), 1, 1);
+  int sampleCount;
+  *(GasPumperState **)(actor + 0x110) = data;
+  for (int i = 0; i < sizeof(GasPumperState) / sizeof(unsigned int); i++) ((unsigned int *)data)[i] = 0;
+  asset_list_load(actor, &data->state);
+  transform[0] = 0;
+  transform[1] = 0x3f800000;
+  transform[2] = 0;
+  transform[3] = 0;
+  transform[4] = 0x3f800000;
+  transform[5] = 0;
+  transform[6] = 0;
+  transform[7] = 0;
+  transform[8] = 0x3f800000;
+  transform[9] = 0;
+  data->unk_0x99 = 0;
+  data->unk_0x9a = 0;
+  data->path = *(unsigned int *)(actor + 0x134);
+  sampleCount = (int)((long double)*(float *)(actor + 0x138) / *(float *)(data->path + 0x74)) << 1;
+  data->sampleCount = sampleCount;
+  data->controller = func_00048720(D_00307D10, sampleCount, data->path, actor);
+  data->param0 = *(unsigned int *)(actor + 0x130);
+  data->state = GAS_PUMPER_INITIAL_STATE;
+  state_enter(actor, &data->state);
+  data->emitterObject = object_find_descendant(actor, &str_gas_emitter);
+  if (data->emitterObject != 0) {
+    data->emitter = *(unsigned int *)(*(int *)(data->emitterObject + 0x2c) + 0x158);
+    emitter_reset(data->emitter);
+    data->unk_0x34 = 0;
   }
-  set_actor_model_path(p);
-  if (x[0x9b] != 0)
-    x[0x96] = actor_build_anim_set(p, &str_pump_gas);
-  x[0x97] = actor_build_anim_set(p, &str_flip_on_head);
-  x[0x98] = actor_build_anim_set(p, &str_head_struggle);
-  x[0x99] = actor_build_anim_set(p, &str_flip_upright);
-  x[0x9a] = actor_build_anim_set(p, &str_squash_death);
+  set_actor_model_path(actor);
+  if (data->emitterObject != 0)
+    data->pumpGas = actor_build_anim_set(actor, &str_pump_gas);
+  data->flipOnHead = actor_build_anim_set(actor, &str_flip_on_head);
+  data->headStruggle = actor_build_anim_set(actor, &str_head_struggle);
+  data->flipUpright = actor_build_anim_set(actor, &str_flip_upright);
+  data->squashDeath = actor_build_anim_set(actor, &str_squash_death);
   set_asset_path(&D_001D29C7);
-  x[0x9e] = 0xffffffff;
+  data->unk_0x278 = 0xffffffff;
 }
 
 extern "C" void *memset(void *, int, unsigned int);
