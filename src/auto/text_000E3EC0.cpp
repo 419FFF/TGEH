@@ -89,7 +89,7 @@ void func_000E3FF0(int owner, int target_obj)
   extern float D_0032282C[];
   extern float D_001D286C;
   extern float D_001D2868;
-  extern float D_001DBF48;
+  extern float g_trailOpacityStep;
   extern float D_001D54DC;
   extern int D_003234BC;
   Mtx world;
@@ -139,9 +139,9 @@ void func_000E3FF0(int owner, int target_obj)
       D_0032282C[i * 4] = side.y * b * D_001D54DC + ((end.y - from.m[3][1]) * a + (from.m[3][1] - world.m[3][1]));
       D_0032282C[i * 4 + 1] = side.z * b * D_001D54DC + ((end.z - from.m[3][2]) * a + (from.m[3][2] - world.m[3][2]));
     } else {
-      D_0032282C[i * 4 - 1] = side.x * b * D_001DBF48 + ((end.x - to.m[3][0]) * a + (to.m[3][0] - world.m[3][0]));
-      D_0032282C[i * 4] = side.y * b * D_001DBF48 + ((end.y - to.m[3][1]) * a + (to.m[3][1] - world.m[3][1]));
-      D_0032282C[i * 4 + 1] = side.z * b * D_001DBF48 + ((end.z - to.m[3][2]) * a + (to.m[3][2] - world.m[3][2]));
+      D_0032282C[i * 4 - 1] = side.x * b * g_trailOpacityStep + ((end.x - to.m[3][0]) * a + (to.m[3][0] - world.m[3][0]));
+      D_0032282C[i * 4] = side.y * b * g_trailOpacityStep + ((end.y - to.m[3][1]) * a + (to.m[3][1] - world.m[3][1]));
+      D_0032282C[i * 4 + 1] = side.z * b * g_trailOpacityStep + ((end.z - to.m[3][2]) * a + (to.m[3][2] - world.m[3][2]));
     }
   }
   D_003234BC = 0;

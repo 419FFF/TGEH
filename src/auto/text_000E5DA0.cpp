@@ -16,7 +16,7 @@ void func_000E5EB0(int unused, void *param)
 {
  int func_0009CBE0(...); void node_copy_front_matrix(...),func_000A2350(...),func_000A22D0(...),func_0012F120(...),func_0009D9E0(...),func_00110330(...),vec3_sub_in_place(...),node_set_matrix(...),node_commit_matrix(...);
  float func_00131760(void);
- extern char D_001DC1A4; extern float D_001DC1A0,D_001DBF48;
+ extern char D_001DC1A4; extern float D_001DC1A0,g_trailOpacityStep;
  struct Vec { float x, y, z; };
  struct __declspec(align(16)) Mtx { float m[3][4]; float x, y, z, w; };
  struct Node { char pad0[0x2c]; int frame; char pad30[8]; float height; char pad3c[4]; Vec dir; char pad4c[0x18]; int anim[8]; int playing; };
@@ -56,7 +56,7 @@ void func_000E5EB0(int unused, void *param)
   if (i != 18) {
    scene->items[i].speed = (func_00131760() + 1.0f) * D_001DC1A0;
    scene->items[i].phase = func_00131760();
-   scene->items[i].size = (func_00131760() + 1.0f) * D_001DBF48;
+   scene->items[i].size = (func_00131760() + 1.0f) * g_trailOpacityStep;
   } else {
    scene->items[18].speed = 0;
    scene->items[18].size = 10000.0f;
