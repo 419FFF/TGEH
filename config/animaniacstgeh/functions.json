@@ -562331,6 +562331,7 @@
   "func_000200C0": "enemy_brain_update",
   "func_00022800": "Monkey_InitState",
   "func_00025A70": "gas_pumper_init",
+  "func_00026510": "gas_pump_init",
   "func_00026990": "path_flood_fill",
   "func_000273C0": "spline_track_update",
   "func_00028B40": "object_try_spawn_drop",

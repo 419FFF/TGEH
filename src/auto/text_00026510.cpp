@@ -7,7 +7,7 @@ struct S_00026510 {
   void init() { a = 0; b = 0; c = 0; d = 0; e = 0; f = 0; g = 0; }
 };
 
-void _func_00026510(int param_1)
+void gas_pump_init(int param_1)
 {
   int func_00116A90(...);
   int func_0009C6A0(...);
