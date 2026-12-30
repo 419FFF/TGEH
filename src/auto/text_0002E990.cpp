@@ -73,7 +73,7 @@ void func_0002E990(int param_1, char param_2)
   extern int D_002EEAB8;
   extern char D_001D3C00;
   extern int g_player;
-  extern unsigned int D_003268B0;
+  extern unsigned int g_meshNodeType;
   int light_create(...), light_set_mask(...), func_00088840(...), func_0010FB70(...);
   int func_0009C1F0(...), func_00088900(...), node_unlink(...);
   int *piVar1;
@@ -96,7 +96,7 @@ void func_0002E990(int param_1, char param_2)
     if (param_2 != 0) {
       for (piVar1 = *(int **)(*(int *)(g_player + 0x2c) + 0x28); piVar1 != 0; piVar1 = (int *)piVar1[3]) {
         iVar2 = *piVar1;
-        if (*(unsigned char *)(iVar2 + 0x22) == D_003268B0) {
+        if (*(unsigned char *)(iVar2 + 0x22) == g_meshNodeType) {
           func_00088840(iVar2);
           if (*(int *)(iVar2 + 0x128) != 0) {
             uVar3 = 0;
@@ -115,7 +115,7 @@ void func_0002E990(int param_1, char param_2)
       func_0009C1F0(*(int *)(g_player + 0x2c), -9);
     } else {
       for (piVar1 = *(int **)(*(int *)(g_player + 0x2c) + 0x28); piVar1 != 0; piVar1 = (int *)piVar1[3]) {
-        if (*(unsigned char *)(*piVar1 + 0x22) == D_003268B0) {
+        if (*(unsigned char *)(*piVar1 + 0x22) == g_meshNodeType) {
           func_00088900(*piVar1);
         }
       }

@@ -162,7 +162,7 @@ void func_000F4400(int param_1)
  * transform, shaded by a lookup table, and dies when the phase passes 1. */
 void func_000F4460(void)
 {
-  extern int D_003268B0;
+  extern int g_meshNodeType;
   extern float D_00329310, D_00329314, D_00329318;
   extern float D_001E5DE8[];
   void node_get_front_matrix(F4Owner *, float **);
@@ -174,7 +174,7 @@ void func_000F4460(void)
     F4Obj *obj = ent->obj;
     if (obj->type == 4 || obj->type == 0x34) {
       char hidden = 0;
-      if (obj->owner->id == D_003268B0 && (obj->owner->flags & 1))
+      if (obj->owner->id == g_meshNodeType && (obj->owner->flags & 1))
         hidden = 1;
       if (obj->link == 0 || obj->link->active == 0 || obj->busy != 0 || (obj->flags & 2) != 0 || hidden != 0)
         goto cleanup;

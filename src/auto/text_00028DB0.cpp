@@ -57,12 +57,12 @@ void func_00028DB0(int param_1, int param_2)
 
 void func_00028EF0(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4)
 {
-  extern undefined4 D_003268B0;
+  extern undefined4 g_meshNodeType;
   int func_00028DB0(...);
   extern undefined D_00325314;
   undefined4 *puVar1;
   
-  if (*(byte *)(param_1 + 0x22) == D_003268B0) {
+  if (*(byte *)(param_1 + 0x22) == g_meshNodeType) {
     if ((char)param_3 != '\0') {
       func_00028DB0(param_1,param_2,param_4);
     }

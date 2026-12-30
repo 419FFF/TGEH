@@ -91,14 +91,14 @@ void func_000F87B0(void)
 
 void func_000F8810(int param_1)
 {
-  extern unsigned int D_003268B0;
+  extern unsigned int g_meshNodeType;
   extern int D_003080AC;
   int func_0011A5E0(...);
   int func_000F8810(...);
   unsigned int *node;
 
   if ((*(unsigned char *)(param_1 + 0xd0) & 1) == 0) {
-    if (*(unsigned char *)(param_1 + 0x22) == D_003268B0) {
+    if (*(unsigned char *)(param_1 + 0x22) == g_meshNodeType) {
       if (D_003080AC != 0) {
         func_0011A5E0(param_1, 1);
       } else {

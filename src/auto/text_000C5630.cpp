@@ -94,7 +94,7 @@ extern char D_001DA61C[], D_001DA630[], D_001DA658[], D_001DA674[];
 extern Obj *D_00307DF8;
 extern unsigned char D_0031151C;
 extern Pairs *g_scene;
-extern int D_003268B0;
+extern int g_meshNodeType;
 
 extern int D_00314F00;
 extern float D_00314F04;

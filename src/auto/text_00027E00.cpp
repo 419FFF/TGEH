@@ -3,7 +3,7 @@
 #include <string.h>
 
 extern int _D_0000FFFF;
-extern int _D_003268B0;
+extern int g_meshNodeType;
 void _func_00027A70(void*);
 void _func_00088840(void*);
 void _func_00088900(void*);
@@ -66,7 +66,7 @@ void _func_00027E00(void* arg)
     unsigned int i; int x; Vec4 pos, v1; float o[2]; char *b, *a, *b2;
     if (*(int*)(p + 0x114) == (int)&_D_0000FFFF) _func_00027A70(p);
     obj = *(char**)(p + 0x2c);
-    if (*(unsigned char*)(obj + 0x22) == _D_003268B0) {
+    if (*(unsigned char*)(obj + 0x22) == g_meshNodeType) {
         if (obj[0x124] & 1) {
             if (*(unsigned int*)(obj + 0x128) == 0) {
                 _func_00088840(obj);

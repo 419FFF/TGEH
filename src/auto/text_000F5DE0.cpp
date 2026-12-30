@@ -160,7 +160,7 @@ void func_000F6210(int p1)
 {
   extern int D_00324924;
   extern int D_003248C4;
-  extern unsigned int D_003268B0;
+  extern unsigned int g_meshNodeType;
   extern char D_001D2E7C[];
   extern char D_001DCEA0[];
   int stricmp_ci(...);
@@ -210,7 +210,7 @@ void func_000F6210(int p1)
   for (i = 0; i < n; i++)
   {
     int o = stk[i];
-    if ((*((unsigned char *) (o + 0x22))) == D_003268B0)
+    if ((*((unsigned char *) (o + 0x22))) == g_meshNodeType)
     {
       if (stricmp_ci(*((int *) (o + 0x38)), D_001DCEA0) == 0)
       {

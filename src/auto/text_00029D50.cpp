@@ -15,7 +15,7 @@ void func_00029D50(int actor)
 {
   int node_copy_front_matrix(...);
   int node_set_enabled(...);
-  extern unsigned int D_003268B0;
+  extern unsigned int g_meshNodeType;
   float func_000A2310(...);
   int func_00029CB0(...);
   int func_0009C1F0(...);
@@ -39,14 +39,14 @@ void func_00029D50(int actor)
   node_copy_front_matrix(*(int *)(actor + 0x2c), &xform);
   node_set_enabled(*(int *)(actor + 0x2c), 0);
   obj = *(int *)(actor + 0x2c);
-  if (*(unsigned char *)(obj + 0x22) == D_003268B0) {
+  if (*(unsigned char *)(obj + 0x22) == g_meshNodeType) {
     anim = *(int *)(obj + 0x124);
   }
   else {
     int p = *(int *)(obj + 0x28);
     anim = 0;
     while (p != 0) {
-      if (*(unsigned char *)(*(int *)p + 0x22) == D_003268B0) {
+      if (*(unsigned char *)(*(int *)p + 0x22) == g_meshNodeType) {
         anim = *(int *)(*(int *)p + 0x124);
         break;
       }

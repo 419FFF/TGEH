@@ -14,7 +14,7 @@ void ui_tree_init(int capacity)
 {
   int func_00118D20(...);
     typedef void (*Callback)();
-    extern int D_003268D0, D_003268B0, D_0032688C, D_003268AC, D_003268A8, D_003268BC;
+    extern int D_003268D0, g_meshNodeType, D_0032688C, D_003268AC, D_003268A8, D_003268BC;
     extern int D_00326898, D_0032689C, D_003268A0, D_003268A4, D_00326890, D_003268B4;
     extern void *D_00326894;
     extern char D_001DF628, D_001DF618, D_001DC864, D_001DF60C, D_001DF600;
@@ -50,7 +50,7 @@ void ui_tree_init(int capacity)
         callbacks[3] = func_0011A570;
         callbacks[1] = func_0011AA30;
         callbacks[2] = 0;
-        D_003268B0 = func_00110370(callbacks);
+        g_meshNodeType = func_00110370(callbacks);
         func_0011B5C0(&D_001DF644, func_00118240, func_00118A80);
         D_0032688C = func_00125BC0(0, &D_001DF63C, func_00118B70, func_00118BA0);
         func_00125D20(D_0032688C, &D_001DF634, func_00118CB0);

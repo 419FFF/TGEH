@@ -48,7 +48,7 @@ void add_manual_area_link(int a0, int a1) {
 
 int func_000F7F10(int param_1, int param_2, int param_3)
 {
-  extern undefined4 D_003268B0;
+  extern undefined4 g_meshNodeType;
   int node_get_front_matrix(...);
   int vec3_local_to_world(...);
   undefined4 *puVar1;
@@ -56,7 +56,7 @@ int func_000F7F10(int param_1, int param_2, int param_3)
   int iVar3;
   
   iVar2 = param_3;
-  if (*(byte *)(param_1 + 0x22) == D_003268B0) {
+  if (*(byte *)(param_1 + 0x22) == g_meshNodeType) {
     if (param_2 != 0) {
       node_get_front_matrix(param_1,&param_3);
       iVar3 = iVar2 * 0x18;

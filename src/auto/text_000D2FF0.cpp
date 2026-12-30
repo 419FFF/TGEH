@@ -235,7 +235,7 @@ unsigned char func_000D3880(void) {
 
 bool func_000D3960(void){extern float g_game_time,D_0031ACA8,D_0031ACA4,D_001D27FC;void func_000B6C80(void);void func_000A27E0(float);void func_000B55C0(float);float delta=g_game_time-D_0031ACA8;bool b=false;float x=(delta/D_0031ACA4)*D_001D27FC;if(x>D_001D27FC){x=100.0f;b=true;func_000B6C80();}else{func_000B55C0(D_0031ACA4-delta);}func_000A27E0(x);return b;}
 
-int func_000D39E0(int a,int b,int c,int *out) { extern int D_0031ACB0; extern int D_003268B0; int n=0; int *p; for(p=*(int **)(D_0031ACB0+0x28);p;p=(int *)p[3]){ if((*(unsigned short *)((char *)p+6)&0x18)==0){int obj=*p; if(*(unsigned char *)(obj+0x22)==D_003268B0){out[n]=obj;++n;}}} return n; }
+int func_000D39E0(int a,int b,int c,int *out) { extern int D_0031ACB0; extern int g_meshNodeType; int n=0; int *p; for(p=*(int **)(D_0031ACB0+0x28);p;p=(int *)p[3]){ if((*(unsigned short *)((char *)p+6)&0x18)==0){int obj=*p; if(*(unsigned char *)(obj+0x22)==g_meshNodeType){out[n]=obj;++n;}}} return n; }
 
 void func_000D3A20(void)
 {

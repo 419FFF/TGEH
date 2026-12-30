@@ -562256,6 +562256,7 @@
   "D_00324D80": "ambient_next_tick",
   "D_003252D4": "_tls_index",
   "D_00325320": "g_nodeBoundsCallbacks",
+  "D_003268B0": "g_meshNodeType",
   "D_0032923C": "g_time",
   "D_00329280": "g_viewFrustumPlanes",
   "D_003292F0": "g_cameraWorldMatrix",

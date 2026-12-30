@@ -18,12 +18,12 @@ void _func_00095B30(int p) {
  struct Object { int pad0[4]; int state; int pad14[16]; int next; };
  struct Entry { int pad0[10]; Object *object; int pad2c; };
  struct Group { int pad0; unsigned short count; Entry *entries; };
- extern int D_00325314[]; extern int D_003268B0;
+ extern int D_00325314[]; extern int g_meshNodeType;
  int _func_0011BDD0(int,int); int _func_0011FED0(int,char*);
  unsigned char *s=(unsigned char*)p;
  int i=s[0x22];
  __declspec(align(16)) char b[0x40]; int sa[32]; int sb[32];
- if(D_00325314[i*7] && !(s[0x20]&1) && i==D_003268B0) {
+ if(D_00325314[i*7] && !(s[0x20]&1) && i==g_meshNodeType) {
   Group *group=(Group*)_func_0011BDD0(*(int*)(s+0xe0),0);
   if(group) {
    int k=0;

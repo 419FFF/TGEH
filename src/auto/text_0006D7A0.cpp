@@ -16,7 +16,7 @@ extern int D_002F9E10;
 extern int D_002F9FA0;
 extern int D_001D30FC;
 extern int D_00325314;
-extern int D_003268B0;
+extern int g_meshNodeType;
 
 extern int stricmp_ci(int, int);
 extern int func_00110300(int, int, int);
@@ -193,7 +193,7 @@ extern int D_002F9E10;
 extern int D_002F9FA0;
 extern int D_001D30FC;
 extern int D_00325314;
-extern int D_003268B0;
+extern int g_meshNodeType;
 
 extern int stricmp_ci(int, int);
 extern int func_00110300(int, int, int);
@@ -211,7 +211,7 @@ extern int D_002F9E10;
 extern int D_002F9FA0;
 extern int D_001D30FC;
 extern int D_00325314;
-extern int D_003268B0;
+extern int g_meshNodeType;
 
 extern int stricmp_ci(int, int);
 extern int func_00110300(int, int, int);
@@ -232,7 +232,7 @@ extern int D_002F9E10;
 extern int D_002F9FA0;
 extern int D_001D30FC;
 extern int D_00325314;
-extern int D_003268B0;
+extern int g_meshNodeType;
 
 extern int stricmp_ci(int, int);
 extern int func_00110300(int, int, int);
@@ -437,7 +437,7 @@ void func_0006E360(int p)
 {
     unsigned int idx = *(unsigned char *)(p + 0x22);
     int **n;
-    if ((&D_00325314)[idx * 7] != 0 && idx == D_003268B0) {
+    if ((&D_00325314)[idx * 7] != 0 && idx == g_meshNodeType) {
         int r = func_0011BDD0(*(int *)(p + 0xe0), 0);
         if (r) {
             *(int *)(*(int *)(*(int *)(r + 8) + 0x28) + 0x10) = 1;
@@ -588,10 +588,10 @@ extern int D_002F9E10;
 extern int D_002F9FA0;
 extern int D_001D30FC;
 extern int D_00325314;
-extern int D_003268B0;
+extern int g_meshNodeType;
 
 extern int D_00325314;
-extern int D_003268B0;
+extern int g_meshNodeType;
 
 typedef struct {
     unsigned char pad1[0x22];
@@ -611,8 +611,8 @@ extern int D_002F9E10;
 extern int D_002F9FA0;
 extern int D_001D30FC;
 extern int D_00325314;
-extern int D_003268B0;
+extern int g_meshNodeType;
 
 extern int D_00325314;
-extern int D_003268B0;
+extern int g_meshNodeType;
 extern int func_0011BDD0(int, int);

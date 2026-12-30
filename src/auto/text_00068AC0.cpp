@@ -393,7 +393,7 @@ int _func_00069540(int a, int b, int c, int ctx)
 
 void func_000695A0(float *pos, float radius, int *obj, int a4, int a5, int *out, int *count)
 {
-    extern unsigned int D_003268B0;
+    extern unsigned int g_meshNodeType;
     void node_get_front_matrix(int *, int *);
     void func_0012F7A0(int *, int);
     float func_0012E870(float *, int *);
@@ -406,7 +406,7 @@ void func_000695A0(float *pos, float radius, int *obj, int a4, int a5, int *out,
         if ((*((unsigned char *)child + 6) & 0x18) == 0)
             func_000695A0(pos, radius, (int *)child[0], a4, a5, out, count);
     }
-    if (*((unsigned char *)obj + 0x22) == D_003268B0 && *count != 200) {
+    if (*((unsigned char *)obj + 0x22) == g_meshNodeType && *count != 200) {
         r2 = radius * radius + *(float *)&obj[0x36] * *(float *)&obj[0x36];
         node_get_front_matrix(obj, &mat);
         v[0] = obj[0];

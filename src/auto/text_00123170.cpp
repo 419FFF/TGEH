@@ -42,7 +42,7 @@ void func_00123170(int a0, int a1, int a2) {
 // is visited. Returns 0 if a child is rejected, 1 otherwise.
 unsigned char func_00123190(float *node, float *lo, float *hi, int arg)
 {
-  extern int D_003268B0;
+  extern int g_meshNodeType;
   extern int D_00325314[];
   int node_get_front_matrix(...);
   int func_001151F0(...);
@@ -59,7 +59,7 @@ unsigned char func_00123190(float *node, float *lo, float *hi, int arg)
   unsigned char *child;
   unsigned int kind = ((unsigned char *)node)[0x22];
 
-  if (D_00325314[kind * 7] != 0 && (((unsigned short *)node)[0x10] & 0x201) == 0 && kind == D_003268B0) {
+  if (D_00325314[kind * 7] != 0 && (((unsigned short *)node)[0x10] & 0x201) == 0 && kind == g_meshNodeType) {
     if ((((unsigned short *)node)[0x10] & 0x400) == 0)
       return 0;
     node_get_front_matrix(node, &world);
@@ -136,14 +136,14 @@ void func_001234D0(int p,void* arg){int func_0011BDD0(...);int func_001364D0(...
 #pragma optimize("y", on)
 void func_00123570(int p)
 {
-  extern int D_003268B0;
+  extern int g_meshNodeType;
   extern int D_00329248;
   extern int D_00331170;
   int func_0011FED0(int, char *);
   int func_001234D0(int, char *);
   int n;
   unsigned short f;
-  if (*(unsigned char *)(p + 0x22) == D_003268B0) {
+  if (*(unsigned char *)(p + 0x22) == g_meshNodeType) {
     f = *(unsigned short *)(p + 0x20);
     if ((f & 0x80) && !(f & 0x201)) {
       __m128 dummy = _mm_setzero_ps();

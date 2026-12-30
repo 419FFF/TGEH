@@ -223,7 +223,7 @@ int *func_00096230(int *obj)
   struct Vec { float x, y, z; };
   struct Part { float pos[3]; float center[3]; float radius; int vertexCount[1]; unsigned short *indices[1]; unsigned int count[1]; int pad28[2]; };
   struct Mesh { Part *parts; unsigned int part_max; unsigned int part_count; unsigned int used; unsigned int total; Vec *vertices; Vec max; Vec min; };
-  extern int D_003268B0;
+  extern int g_meshNodeType;
   extern char D_0032F720, D_0032F728, D_0032F730;
   extern float *D_0032F710;
   extern unsigned int D_0032F714;
@@ -273,7 +273,7 @@ int *func_00096230(int *obj)
   extent[1] = 100000.0f;
   extent[2] = 100000.0f;
   for (node = *(Node **)((char *)obj + 0x28); node != 0; node = node->next) {
-    if (node->ent->kind == D_003268B0) {
+    if (node->ent->kind == g_meshNodeType) {
       node_copy_front_matrix(node->ent, &local);
       if (node->ent->flags & 0x4000) {
         func_0011A5E0(node->ent, 0);

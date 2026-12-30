@@ -421,11 +421,11 @@ void _func_001040C0(void) { extern int D_00324EB4; extern void _func_000688D0(in
 
 void func_001040E0(int param_1, undefined4 param_2)
 {
-  extern undefined4 D_003268B0;
+  extern undefined4 g_meshNodeType;
   int func_0011AF40(...);
   undefined4 *puVar1;
   
-  if (*(byte *)(param_1 + 0x22) == D_003268B0) {
+  if (*(byte *)(param_1 + 0x22) == g_meshNodeType) {
     func_0011AF40(param_1,param_2);
   }
   for (puVar1 = *(undefined4 **)(param_1 + 0x28); puVar1 != (undefined4 *)0x0;

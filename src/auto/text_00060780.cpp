@@ -23,7 +23,7 @@ void func_0005F310(int);
 
 void func_00060780(int param_2, int param_3, float param_4)
 {
-  extern int D_003268B0;
+  extern int g_meshNodeType;
   extern int D_002EEF78;
   extern int D_002EEF74;
   void node_copy_front_matrix(void *, float *);
@@ -35,7 +35,7 @@ void func_00060780(int param_2, int param_3, float param_4)
   __declspec(align(16)) float v[4];
   float m[16];
   unsigned int *p;
-  if (!(*(unsigned char *)(param_2 + 0x20) & 1) && *(unsigned char *)(param_2 + 0x22) == D_003268B0)
+  if (!(*(unsigned char *)(param_2 + 0x20) & 1) && *(unsigned char *)(param_2 + 0x22) == g_meshNodeType)
   {
     node_copy_front_matrix((void *)param_2, m);
     vec3_local_to_world(v, (void *)param_2, m);
@@ -150,6 +150,6 @@ void func_00060AA0(void)
   D_002EEF78 = 0;
   return;
 }
-extern unsigned int D_003268B0;
+extern unsigned int g_meshNodeType;
 extern unsigned int D_002EEF78;
 extern unsigned int D_002EEF74;

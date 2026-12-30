@@ -168,7 +168,7 @@
     D_00314FA4 = 0.0f;
     for (i = 0; i < 16; i++) {
         Model *model = D_00315190[i].obj->model;
-        if (model->id == D_003268B0) {
+        if (model->id == g_meshNodeType) {
             FLAGS
         }
     }

@@ -284,7 +284,7 @@ void object_group_build(int object)
   struct Node { int object; char pad4[2]; unsigned char flags; char pad7[5]; Node *next; };
   extern unsigned int D_00324AF8;
   extern Group *D_00324968[];
-  extern unsigned int D_003268B0;
+  extern unsigned int g_meshNodeType;
   int func_000F9330(...);
   int func_000F7DE0(...);
   int func_000F7E60(...);
@@ -323,7 +323,7 @@ void object_group_build(int object)
   for (i = 0; i < D_00324AF8; i++) {
     int root = D_00324968[i]->root;
     int total = 0;
-    if (*(unsigned char *)(root + 0x22) == D_003268B0)
+    if (*(unsigned char *)(root + 0x22) == g_meshNodeType)
       total = 1;
     for (node = *(Node **)(root + 0x28); node; node = node->next) {
       if (!(node->flags & 8))

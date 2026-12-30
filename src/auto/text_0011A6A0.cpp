@@ -9,7 +9,7 @@ float func_0013E9E0(int);
 int object_create(int, int, int);
 int func_0011B820(int);
 int func_0011BF40(int, int);
-extern int D_003268B0;
+extern int g_meshNodeType;
 
 #pragma optimize("y", on)
 

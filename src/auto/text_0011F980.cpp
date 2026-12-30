@@ -18,7 +18,7 @@ unsigned func_0011F980(int listener, int listener_mtx, unsigned skip_mask, int *
 {
   extern int D_00328208[];
   extern unsigned D_003291B8;
-  extern unsigned D_003268B0;
+  extern unsigned g_meshNodeType;
   extern unsigned D_00329230;
   int node_get_front_matrix(...);
   int func_001151F0(...);
@@ -62,7 +62,7 @@ unsigned func_0011F980(int listener, int listener_mtx, unsigned skip_mask, int *
     case 3:
       pri = 1;
       if (e->kind > 0 && e->kind <= 2) {
-        if (*(unsigned char *)(listener + 0x22) == D_003268B0) {
+        if (*(unsigned char *)(listener + 0x22) == g_meshNodeType) {
           if ((*(unsigned char *)(listener + 0x21) & 8) && *(int *)(listener + 0xe4)) {
             func_001151F0(*(int *)(listener + 0xe4), 0, mat);
             MatrixMultiplyInPlace(mat, listener_mtx);

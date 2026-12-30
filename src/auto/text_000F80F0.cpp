@@ -77,7 +77,7 @@ void func_000F80F0(char enable)
   }
 }
 
-unsigned char func_000F8580(int p){extern int D_003268B0,D_00331ADC;int func_0011BDD0(...);if((*(unsigned char*)(p+0xd0)&1)!=0)return 1;int x=*(unsigned char*)(p+0x22);if(x==D_003268B0){if(!func_0011BDD0(*(int*)(p+0xe0),0))return 0;--*(short*)(*(int*)(p+0xe0)+0x2a);}else if(x==D_00331ADC){if(!func_0011BDD0(*(int*)(p+0xec),0))return 0;--*(short*)(*(int*)(p+0xec)+0x2a);}for(int q=*(int*)(p+0x28);q;q=*(int*)(q+0xc))if((*(unsigned char*)(q+6)&8)==0&&!func_000F8580(*(int*)q))return 0;return 1;}
+unsigned char func_000F8580(int p){extern int g_meshNodeType,D_00331ADC;int func_0011BDD0(...);if((*(unsigned char*)(p+0xd0)&1)!=0)return 1;int x=*(unsigned char*)(p+0x22);if(x==g_meshNodeType){if(!func_0011BDD0(*(int*)(p+0xe0),0))return 0;--*(short*)(*(int*)(p+0xe0)+0x2a);}else if(x==D_00331ADC){if(!func_0011BDD0(*(int*)(p+0xec),0))return 0;--*(short*)(*(int*)(p+0xec)+0x2a);}for(int q=*(int*)(p+0x28);q;q=*(int*)(q+0xc))if((*(unsigned char*)(q+6)&8)==0&&!func_000F8580(*(int*)q))return 0;return 1;}
 
 char func_000F8610(int p)
 {
@@ -95,10 +95,10 @@ char func_000F8610(int p)
 }
 
 void func_000F8680(int param_1) {
-  extern int D_003268B0, D_003080AC;
+  extern int g_meshNodeType, D_003080AC;
   void func_0011A5A0(...); void func_0011A5C0(...);
   if ((*(unsigned char *)(param_1+0xd0)&1)==0) {
-    if (*(unsigned char *)(param_1+0x22)==D_003268B0) {
+    if (*(unsigned char *)(param_1+0x22)==g_meshNodeType) {
       if (D_003080AC) func_0011A5C0(param_1,3); else func_0011A5A0(param_1);
     }
     for (int p=*(int*)(param_1+0x28); p; p=*(int*)(p+0xc))

@@ -13,7 +13,7 @@ void model_acquire_animation_slot(int param_1)
 {
   int node_copy_front_matrix(...);
   int node_set_enabled(...);
-  extern int D_003268B0;
+  extern int g_meshNodeType;
   float func_000A2310(...);
   int model_release_animation_slot(...);
   int func_0009C1F0(...);
@@ -37,13 +37,13 @@ void model_acquire_animation_slot(int param_1)
   node_copy_front_matrix(*(int *)(param_1 + 0x2c), local_50);
   node_set_enabled(*(int *)(param_1 + 0x2c), 0);
   iVar2 = *(int *)(param_1 + 0x2c);
-  if (*(unsigned char *)(iVar2 + 0x22) == D_003268B0) {
+  if (*(unsigned char *)(iVar2 + 0x22) == g_meshNodeType) {
     local_60 = *(int *)(iVar2 + 0x124);
   } else {
     int p = *(int *)(iVar2 + 0x28);
     local_60 = 0;
     while (p != 0) {
-      if (*(unsigned char *)(*(int *)p + 0x22) == D_003268B0) {
+      if (*(unsigned char *)(*(int *)p + 0x22) == g_meshNodeType) {
         local_60 = *(int *)(*(int *)p + 0x124);
         break;
       }

@@ -39,7 +39,7 @@ void func_00028F60(int world)
     extern float D_00329320, D_00329310;
     extern char D_0000FFFF;
     extern char D_00325314[];
-    extern unsigned int D_003268B0;
+    extern unsigned int g_meshNodeType;
     int func_0012F120(...);
     int func_0011FED0(...);
     int func_00027620(...);
@@ -95,7 +95,7 @@ void func_00028F60(int world)
                 func_001364D0(&matrix);
                 if (object->type == 2 || object->type == 3) {
                     model = object->model;
-                    if (*(unsigned char *)(model + 0x22) != D_003268B0 &&
+                    if (*(unsigned char *)(model + 0x22) != g_meshNodeType &&
                         *(void **)(D_00325314 + *(unsigned char *)(model + 0x22) * 0x1c) != 0) {
                         (*(void (**)(int, Matrix *, int))(D_00325314 + *(unsigned char *)(model + 0x22) * 0x1c))(model, &matrix, 0);
                     }

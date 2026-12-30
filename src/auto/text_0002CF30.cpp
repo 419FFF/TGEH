@@ -421,7 +421,7 @@ void func_0002D7B0(int actor, char with_fade)
   extern unsigned D_002EDBE0;
   extern unsigned D_002EDBE4;
   extern unsigned D_002EDBE8;
-  extern unsigned D_003268B0;
+  extern unsigned g_meshNodeType;
   extern float D_002EDBF0;
   extern int D_00307DF8;
   extern int D_001D3BE4;
@@ -444,12 +444,12 @@ void func_0002D7B0(int actor, char with_fade)
     D_002EDBE8 = *(int *)(**(int **)(*(int *)(actor + 0x84) + 0x10) + 0x1c);
     D_002EDBF4 = *(int *)(**(int **)(*(int *)(actor + 0x84) + 0x10) + 0x10) == 2;
     node = *(int *)(actor + 0x2c);
-    if (*(unsigned char *)(node + 0x22) == D_003268B0) {
+    if (*(unsigned char *)(node + 0x22) == g_meshNodeType) {
       state[0xc5] = *(int *)(node + 0x124);
     } else {
       int *p;
       for (p = *(int **)(node + 0x28); p; p = (int *)p[3]) {
-        if (!(*((unsigned char *)p + 6) & 8) && *(unsigned char *)(*p + 0x22) == D_003268B0) {
+        if (!(*((unsigned char *)p + 6) & 8) && *(unsigned char *)(*p + 0x22) == g_meshNodeType) {
           state[0xc5] = *(int *)(*p + 0x124);
           break;
         }

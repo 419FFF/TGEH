@@ -93,7 +93,7 @@ extern S_000F4C90_Frame *_D_003248A0;
 extern float _D_003248A4;
 extern S_000F4C90_Vec3 _D_003248A8;
 extern S_000F4C90_Vec3 _D_003248B8;
-extern unsigned int _D_003268B0;
+extern unsigned int g_meshNodeType;
 extern int _D_00313B60;
 extern S_000F4C90_Input *_D_00307D08;
 extern int _D_00313AC0;
@@ -270,7 +270,7 @@ void _func_000F4C90(void)
         _D_003248A0 = NULL;
         for (i = 0; i < count; i++) {
             frame = list[i];
-            if (frame->unk_0x22 == _D_003268B0) {
+            if (frame->unk_0x22 == g_meshNodeType) {
                 if (stricmp_ci(frame->unk_0x38, _D_001DCEA0) == 0) {
                     _D_00324850 = frame;
                 }
