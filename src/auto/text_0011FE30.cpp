@@ -118,7 +118,7 @@ bool node_box_in_clip_volumes(char *obj, int arg, unsigned int n, unsigned int *
 #pragma optimize("y", on)
 int node_render_and_collect_portals(int param_1, int list, int count, int param_4, int param_5, int param_6, char *parent)
 {
-  extern int g_nodeTraversalStamp, g_renderNodesSkipped, g_renderNodesConsidered, D_00329330, D_00329254, D_003281D0;
+  extern int g_nodeTraversalStamp, g_renderNodesSkipped, g_renderNodesConsidered, D_00329330, g_renderNodesCulled, D_003281D0;
   extern char D_00325314[], D_00325318[];
   int node_build_render_matrix(...);
   int node_push_render_attachments(...);
@@ -144,12 +144,12 @@ int node_render_and_collect_portals(int param_1, int list, int count, int param_
       if (D_00329330 == 0 && (*(unsigned short *)(param_1 + 0x20) & 0x804) != 0) {
         if (*(unsigned short *)(param_1 + 0x20) & 0x800) {
           if (!node_sphere_in_clip_volumes(param_1, matrix, param_4, param_5, param_6)) {
-            D_00329254++;
+            g_renderNodesCulled++;
             goto done;
           }
         } else {
           if (!node_box_in_clip_volumes(param_1, matrix, param_4, param_5, param_6)) {
-            D_00329254++;
+            g_renderNodesCulled++;
             goto done;
           }
         }
