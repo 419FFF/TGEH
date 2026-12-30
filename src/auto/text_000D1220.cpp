@@ -6,7 +6,7 @@ struct Ent_D13B0 { float f; int pad[3]; short s; short pad2; int pad3; };
 
 void cube_update_trace_puzzle(void)
 {
-  int func_000CABE0(...);
+  int cube_update_trace_animation(...);
   extern char D_0031A954, D_0031A9E0, D_0031AC84;
   extern int D_00318D10, D_00318D14, D_0031A9DC, D_0031A9D0, D_0031AA70, D_0031AA74, D_0031AA78;
   extern float D_0031A9D8;
@@ -22,7 +22,7 @@ void cube_update_trace_puzzle(void)
   __declspec(align(16)) float matrix[16];
   float target[4];
 
-  func_000CABE0();
+  cube_update_trace_animation();
   D_0031A954 = 1;
   if (!D_0031A9E0) {
     node_copy_front_matrix(*(int *)(D_00318D10 + 0x2c), matrix);

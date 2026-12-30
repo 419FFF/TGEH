@@ -45,7 +45,7 @@ void func_000CAB50(void)
  func_0011AF60(D_0031A9F0,D_0031A9EC);
 }
 
-void func_000CABE0(void)
+void cube_update_trace_animation(void)
 {
  extern float D_001D27F4,D_0031A9D8,float_0_0,float_1_0;
  extern int D_0031A9EC;
