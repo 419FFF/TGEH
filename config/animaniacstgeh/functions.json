@@ -562289,6 +562289,7 @@
   "D_003138EC": "door_open_progress",
   "D_00313918": "g_exitPromptKind",
   "D_00314058": "g_totemFrameCounter",
+  "D_00314120": "g_totemCameraYaw",
   "D_00314240": "g_totemState",
   "D_00314D90": "g_scratchbride",
   "D_00314E54": "g_scratchbrideRepel",
