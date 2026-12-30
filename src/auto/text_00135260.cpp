@@ -492,11 +492,11 @@ void render_state_reset(void)
     extern unsigned int D_00159F7C, D_00159F80, D_00159F84, D_00159F70, D_00159F74, D_00159FA0;
     extern unsigned int D_00159FFC, D_0015A000, D_0015A004, D_00159FF0, D_00159FF4, D_0015A020;
     extern unsigned int D_0015A07C, D_0015A080, D_0015A084, D_0015A070, D_0015A074, D_0015A0A0;
-    void __stdcall func_0014CEF0(int);
+    void __stdcall d3d_set_shader_constant_mode(int);
     void __stdcall func_00149F20(int, int);
     void __stdcall func_0014B9D0(int, int);
 
-    func_0014CEF0(0);
+    d3d_set_shader_constant_mode(0);
     memset(D_00331DC0, 0xff, 0x400);
     memset(&D_00332458, 0xff, 0x200);
     memset(D_00332380, 0xff, sizeof(D_00332380));

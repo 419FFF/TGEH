@@ -562607,6 +562607,7 @@
   "func_001480BA": "RtlUnwind",
   "func_00148220": "archive_open",
   "func_00148800": "stream_read",
+  "func_0014CEF0": "d3d_set_shader_constant_mode",
   "func_0014D160": "d3d_set_vertex_shader",
   "func_0014D9F0": "d3d_draw_indexed_vertices"
  }
