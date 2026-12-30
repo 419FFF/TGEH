@@ -562126,7 +562126,7 @@
   "D_001D35BC": "str_flip_upright",
   "D_001D35C8": "str_head_struggle",
   "D_001D35D8": "str_flip_on_head",
-  "D_001D35E4": "str_pump_gas",
+  "D_001D35E4": "sPumpGas",
   "D_001D35EC": "sGasEmitter",
   "D_001D3608": "sScaleMax",
   "D_001D3614": "sScaleMin",
