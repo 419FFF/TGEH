@@ -257,7 +257,7 @@ void _func_001451AC(void) {
 
 void _func_001451B4(void) { int *crt_errno_ptr(...); int *crt_doserrno_ptr(...); int _func_0013EF1F(...); int _func_001439FB(...); extern int D_0037C300,D_0037C2E0; *crt_errno_ptr()=9; int *p=crt_doserrno_ptr(); *p=0; _func_0013EF1F(); if(_func_001439FB(0x500)) return; D_0037C300=0; D_0037C2E0=0x20; }
 
-int __cdecl crt_write_nolock(int fh, const char *buf, unsigned int cnt)
+int __cdecl crt_write_nolock(int fd, const char *buffer, unsigned int count)
 {
   extern int D_0037C300[];
   int *crt_errno_ptr(...);
@@ -266,72 +266,72 @@ int __cdecl crt_write_nolock(int fh, const char *buf, unsigned int cnt)
   int crt_dosmaperr(...);
   int __stdcall xbox_write_file(void *, const void *, unsigned long, int *, void *);
   unsigned long xbox_get_last_error(...);
-  int lfcount;
+  int insertedCRs;
   int written;
-  unsigned long err;
-  int n;
-  int done;
-  const char *p;
-  char c;
-  char tmp[0x401];
+  unsigned long osError;
+  int chunkSize;
+  int bytesWritten;
+  const char *src;
+  char ch;
+  char translated[CRT_TEXT_CHUNK + 1];
   char *out;
 
-  lfcount = written = 0;
-  if (cnt == 0)
+  insertedCRs = written = 0;
+  if (count == 0)
     return 0;
-#define SLOT (*(char **)((char *)D_0037C300 + (fh >> 5) * 4) + (fh & 0x1f) * 0x28)
-  if (SLOT[4] & 0x20)
-    crt_lseeki64_nolock(fh, 0, 0, 2);
-  if (SLOT[4] & 0x80) {
-    p = buf;
-    err = 0;
-    while ((unsigned int)(p - buf) < cnt) {
-      out = tmp;
-      n = 0;
-      while (n < 0x400 && (unsigned int)(p - buf) < cnt) {
-        c = *p++;
-        if (c == '\n') {
-          lfcount++;
+#define SLOT ((ioinfo *)D_0037C300[fd >> 5] + (fd & (CRT_FD_BLOCK_SIZE - 1)))
+  if (SLOT->osfile & CRT_FAPPEND)
+    crt_lseeki64_nolock(fd, 0, 0, CRT_SEEK_END);
+  if (SLOT->osfile & CRT_FTEXT) {
+    src = buffer;
+    osError = 0;
+    while ((unsigned int)(src - buffer) < count) {
+      out = translated;
+      chunkSize = 0;
+      while (chunkSize < CRT_TEXT_CHUNK && (unsigned int)(src - buffer) < count) {
+        ch = *src++;
+        if (ch == '\n') {
+          insertedCRs++;
           *out++ = '\r';
-          n++;
+          chunkSize++;
         }
-        *out++ = c;
-        n++;
+        *out++ = ch;
+        chunkSize++;
       }
-      if (xbox_write_file(*(void **)SLOT, tmp, out - tmp, &done, 0)) {
-        written += done;
-        if (done < out - tmp)
+      if (xbox_write_file((void *)SLOT->osfhnd, translated, out - translated, &bytesWritten, 0)) {
+        written += bytesWritten;
+        if (bytesWritten < out - translated)
           break;
       } else {
-        err = xbox_get_last_error();
+        osError = xbox_get_last_error();
         break;
       }
     }
   } else {
-    if (xbox_write_file(*(void **)SLOT, buf, cnt, &done, 0)) {
-      err = 0;
-      written = done;
+    if (xbox_write_file((void *)SLOT->osfhnd, buffer, count, &bytesWritten, 0)) {
+      osError = 0;
+      written = bytesWritten;
     } else {
-      err = xbox_get_last_error();
+      osError = xbox_get_last_error();
     }
   }
   if (written == 0) {
-    if (err != 0) {
-      if (err == 5) {
-        *crt_errno_ptr() = 9;
-        *crt_doserrno_ptr() = err;
+    if (osError != 0) {
+      if (osError == CRT_ACCESS_DENIED) {
+        *crt_errno_ptr() = CRT_EBADF;
+        *crt_doserrno_ptr() = osError;
       } else {
-        crt_dosmaperr(err);
+        crt_dosmaperr(osError);
       }
-    } else if ((SLOT[4] & 0x40) && *buf == 0x1a) {
+    } else if ((SLOT->osfile & CRT_FDEV) && *buffer == CRT_CTRL_Z) {
       return 0;
     } else {
-      *crt_errno_ptr() = 0x1c;
+      *crt_errno_ptr() = CRT_ENOSPC;
       *crt_doserrno_ptr() = 0;
     }
     return -1;
   }
-  return written - lfcount;
+  return written - insertedCRs;
 #undef SLOT
 }
 
