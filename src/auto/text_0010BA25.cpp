@@ -455,7 +455,7 @@ fail:
 #pragma optimize("", on)
 int __stdcall xbox_compare_ansi_strings(unsigned int flags, unsigned char *s1, int n1, unsigned char *s2, int n2)
 {
-    extern unsigned int _D_001E6330[];
+    extern unsigned int g_ansiSortWeights[];
     extern int _D_001E6730[];
     extern unsigned char _D_00010000; /* the constant 0x10000 (a type bit), which the analysis took for an address */
     const unsigned int symbolType = (unsigned int)&_D_00010000;
@@ -487,8 +487,8 @@ again:
             return 3;
         w1 = c1;
         w2 = c2;
-        t1 = _D_001E6330[w1];
-        t2 = _D_001E6330[w2];
+        t1 = g_ansiSortWeights[w1];
+        t2 = g_ansiSortWeights[w2];
         if (wordSort) {
             if (t1 & symbolType) {
                 if (t2 & symbolType) {

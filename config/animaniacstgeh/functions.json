@@ -562177,6 +562177,7 @@
   "D_001E40B4": "particle_kinds",
   "D_001E4618": "frame_rate",
   "D_001E461C": "frame_time",
+  "D_001E6330": "g_ansiSortWeights",
   "D_001E7D2C": "text_scale_x",
   "D_001E7D38": "text_wrap_width",
   "D_001E7D40": "text_wrap_enabled",
