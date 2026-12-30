@@ -71,7 +71,7 @@ extern float frame_time;
 extern float D_001D341C;
 extern float float_0_0;
 extern float D_001D288C;
-extern float D_001D280C;
+extern float float_epsilon_1e_6;
 extern float D_001D314C;
 extern char D_0000FFFF[];
 extern void (*g_objectEventCallback)(int *);

@@ -199,7 +199,7 @@ void func_00013FB0(int param_1)
 {
   extern char D_001D29E4[];
   extern char D_0000FFFF[];
-  extern float D_001D280C;
+  extern float float_epsilon_1e_6;
   extern float frame_time;
   extern int g_player;
   int func_00115100(int, char *);
@@ -307,7 +307,7 @@ void func_00013FB0(int param_1)
         }
       }
       else
-        if (object_get_scaled_damage(param_1) < D_001D280C)
+        if (object_get_scaled_damage(param_1) < float_epsilon_1e_6)
       {
         func_000A1D10(s->unk268, 1, 0, D_0000FFFF, 24.0f, 0.05f);
         s->state = 0xd;

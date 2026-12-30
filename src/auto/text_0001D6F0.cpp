@@ -273,7 +273,7 @@ void func_0001DE40(int p)
 // player when the player is within range and the enemy is free to attack.
 void func_0001DFA0(int obj)
 {
-  extern float float_0_0, frame_time, float_half, D_001D288C, D_001D280C, D_001D314C, D_001D27FC, D_001D313C;
+  extern float float_0_0, frame_time, float_half, D_001D288C, float_epsilon_1e_6, D_001D314C, D_001D27FC, D_001D313C;
   extern char D_00307D6C, D_002EDCD0, D_0000FFFF, D_001D3140;
   extern int g_player;
   float object_get_scaled_damage(...);
@@ -326,7 +326,7 @@ void func_0001DFA0(int obj)
       t = object_get_scaled_damage(obj);
       *(int *)(ctl + 0x10) = 0;
       energy = *(float **)(self + 0x25c);
-      if (*energy > D_001D288C && t > D_001D280C) {
+      if (*energy > D_001D288C && t > float_epsilon_1e_6) {
         *energy = *energy - t;
         if (**(float **)(self + 0x25c) < D_001D314C) {
           func_00028B40(obj);

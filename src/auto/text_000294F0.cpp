@@ -11,7 +11,7 @@ void func_000294F0(int param_1)
   typedef void (*Handler)(Event *);
   extern Handler g_objectEventCallback;
   extern char D_001D387C[], D_001D3870[], D_001D28FC[];
-  extern float frame_time, D_001D27B4, float_0_0, D_001D288C, D_001D280C, D_001D314C;
+  extern float frame_time, D_001D27B4, float_0_0, D_001D288C, float_epsilon_1e_6, D_001D314C;
   int func_0007E470(...);
   int *func_0009C7A0(int, void *, int);
   int func_00115100(int, int);
@@ -192,7 +192,7 @@ void func_000294F0(int param_1)
       float *health = (float *)func_0009C7A0(p, D_001D28FC, 0);
       if (health) {
         float damage = object_get_scaled_damage(p);
-        if (*health > D_001D288C && damage > D_001D280C) {
+        if (*health > D_001D288C && damage > float_epsilon_1e_6) {
           *health -= damage;
           if (*health < D_001D314C) {
             func_00028B40(p);

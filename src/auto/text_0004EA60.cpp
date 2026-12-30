@@ -191,7 +191,7 @@ void _func_0004F060(int p,int q){ int t; int m[3]; int v[4]; node_get_front_matr
 void func_0004F0F0(int a, int b, int c)
 {
   int node_copy_front_matrix(...); int vec3_sub(...); float vec3_length_sq(...);
-  extern float D_001D280C; int object_snap_to_ground(...); int func_00048240(...);
+  extern float float_epsilon_1e_6; int object_snap_to_ground(...); int func_00048240(...);
   __declspec(align(16)) float m[16];
   float v[3];
   int t;
@@ -273,7 +273,7 @@ void func_0004F310(int actor, int *st)
   typedef struct { unsigned int start; unsigned int end; float fps; } Anim;
   extern void (*g_objectEventCallback)(Msg *);
   extern float D_001D288C;
-  extern float D_001D280C;
+  extern float float_epsilon_1e_6;
   extern float D_001D314C;
   int func_000471B0(int, int *, int);
   int func_00047040(int);
@@ -359,7 +359,7 @@ void func_0004F310(int actor, int *st)
     func_0004F290(actor);
     damage = object_get_scaled_damage(actor);
     *(int *)(actor + 0x160) = 0;
-    if (*(float *)st[0x4d] > D_001D288C && damage > D_001D280C) {
+    if (*(float *)st[0x4d] > D_001D288C && damage > float_epsilon_1e_6) {
       st[0x5a] = *(int *)st[0x4d];
       *(float *)st[0x4d] -= damage;
       if (*(float *)st[0x4d] < D_001D314C) {

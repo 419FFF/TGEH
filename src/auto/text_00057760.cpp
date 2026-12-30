@@ -11,7 +11,7 @@ void func_00057760(void *self)
   typedef void (*Handler)(Event *);
   extern Handler g_objectEventCallback;
   extern char D_001D387C[], D_001D2CA0[], D_001D28FC[];
-  extern float frame_time, D_001D3F8C, float_0_0, D_001D288C, D_001D280C, D_001D314C, float_half;
+  extern float frame_time, D_001D3F8C, float_0_0, D_001D288C, float_epsilon_1e_6, D_001D314C, float_half;
   int *func_0009C7A0(int, void *, int);
   int func_00115100(int, int);
   void spawn_sleepy_zs(int, int, int);
@@ -203,7 +203,7 @@ void func_00057760(void *self)
     }
     float damage = object_get_scaled_damage(p);
     float *health = (float *)func_0009C7A0(p, D_001D28FC, 0);
-    if (health && *health > D_001D288C && damage > D_001D280C) {
+    if (health && *health > D_001D288C && damage > float_epsilon_1e_6) {
       *health -= damage;
       if (*health < D_001D314C) {
         func_00028B40(p);

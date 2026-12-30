@@ -37,9 +37,9 @@ unsigned char func_00011D20(char* p) { if (p[0x175] != 0 || p[0x174] != 0) retur
 
 long double object_get_scaled_damage(int param_1)
 {
-  extern float D_001D280C;
+  extern float float_epsilon_1e_6;
   extern char D_002EB02D;
-  if (((*((int *) (param_1 + 0x178))) == 9) && ((*((float *) (param_1 + 0x1a0))) < D_001D280C))
+  if (((*((int *) (param_1 + 0x178))) == 9) && ((*((float *) (param_1 + 0x1a0))) < float_epsilon_1e_6))
   {
     D_002EB02D = 1;
   }

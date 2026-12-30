@@ -52,7 +52,7 @@ extern "C" unsigned int frame_rate;
 extern "C" float D_001D2BF8;
 extern "C" float float_1_0;
 extern "C" float D_001D3330;
-extern "C" float D_001D280C;
+extern "C" float float_epsilon_1e_6;
 extern "C" float *D_002ED37C[];
 extern "C" int D_00325164;
 extern "C" int D_00308158;
