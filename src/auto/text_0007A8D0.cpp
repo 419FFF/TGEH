@@ -11,7 +11,7 @@ char *strcpy(char *, const char *);
 int node_get_scene(...);
 int node_unlink(...);
 int node_link(...);
-int _func_0011DEF0(...);
+int particle_system_stop(...);
 int _func_0011D310(...);
 extern int _D_0030809C;
 

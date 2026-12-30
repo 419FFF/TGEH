@@ -210,8 +210,8 @@ void func_00085BF0(int system)
 }
 
 void func_00085E20(void) {
-    int func_0011DEF0(...);
-    func_0011DEF0();
+    int particle_system_stop(...);
+    particle_system_stop();
 }
 
 void _func_00085E30(void)
@@ -247,7 +247,7 @@ void func_00085E80(void)
     int particle_mesh_create(...);
     int particle_system_create(...);
     int particle_mesh_set_system(...);
-    int func_0011DEF0(...);
+    int particle_system_stop(...);
     int node_link(...);
     __declspec(align(8)) int s[0x3d];
     memset(s, 0, sizeof(s));
@@ -265,7 +265,7 @@ void func_00085E80(void)
     D_002FDDA0 = particle_mesh_create(&D_001D6BB4, s);
     D_002FDDA4 = particle_system_create(&D_001D6BA8, 0x1e, D_002FDDA0, *(int *)(D_002FDDA0 + 0x14c));
     particle_mesh_set_system(D_002FDDA0, D_002FDDA4);
-    func_0011DEF0(D_002FDDA4);
+    particle_system_stop(D_002FDDA4);
     node_link(D_0030809C, D_002FDDA0, 8);
     D_002FDD9C = 0;
     D_002FDD98 = 0;

@@ -317,7 +317,7 @@ void _func_00078A10(void)
   extern short D_001D3CB4;
   extern char D_001D64DC, D_001D64D0, D_002FA620[], D_002FA624[], D_002FA628[];
   extern int D_0030809C;
-  int particle_mesh_create(...); int particle_system_create(...); int particle_mesh_set_system(...); int func_0011DEF0(...); int node_link(...);
+  int particle_mesh_create(...); int particle_system_create(...); int particle_mesh_set_system(...); int particle_system_stop(...); int node_link(...);
   int a[61];
   unsigned int k;
   int r;
@@ -354,7 +354,7 @@ void _func_00078A10(void)
     r = particle_system_create(&D_001D64D0, 0x19, r, *(int *)(r + 0x14c));
     *(int *)(D_002FA624 + k) = r;
     particle_mesh_set_system(*(int *)(D_002FA620 + k), r);
-    func_0011DEF0(*(int *)(D_002FA624 + k));
+    particle_system_stop(*(int *)(D_002FA624 + k));
     *(int *)(D_002FA628 + k) = 0;
     node_link(D_0030809C, *(int *)(D_002FA620 + k), 8);
   }

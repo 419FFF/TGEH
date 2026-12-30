@@ -37,7 +37,7 @@ void particle_system_restart(int param_1)
   return;
 }
 
-void func_0011DEF0(int param_1)
+void particle_system_stop(int param_1)
 {
   *(undefined4 *)(param_1 + 0x4c) = 0;
   return;

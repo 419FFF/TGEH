@@ -7,7 +7,7 @@ void *_func_0008A190(unsigned int p1,unsigned int p2){extern int D_002FDF78,D_00
 void func_0008A230(undefined4 param_1, int param_2)
 {
   extern undefined D_002FDF7C;
-  int func_0011DEF0(...);
+  int particle_system_stop(...);
   extern undefined D_002FDF74;
   uint uVar1;
   int *piVar2;
@@ -16,7 +16,7 @@ void func_0008A230(undefined4 param_1, int param_2)
   piVar2 = (int *)((undefined *)&D_002FDF7C);
   do {
     if (*piVar2 == param_2) {
-      func_0011DEF0(*(undefined4 *)(((undefined *)&D_002FDF74) + uVar1 * 0x10));
+      particle_system_stop(*(undefined4 *)(((undefined *)&D_002FDF74) + uVar1 * 0x10));
       return;
     }
     uVar1 = uVar1 + 1;
@@ -35,7 +35,7 @@ void func_0008A270(int param_1, int param_2)
   int node_unlink(...);
   int node_link(...);
   char *new_var;
-  int func_0011DEF0(...);
+  int particle_system_stop(...);
   int func_0011D310(...);
   unsigned int i = 0;
   int *q = D_002FDF7C;
@@ -47,7 +47,7 @@ void func_0008A270(int param_1, int param_2)
       node_unlink(param_1, *((int *) (((char *) D_002FDF70) + o)));
       node_link(D_0030809C, *((int *) (((char *) D_002FDF70) + o)), 8);
       new_var = (char *) D_002FDF74;
-      func_0011DEF0(*((int *) (((char *) D_002FDF74) + o)));
+      particle_system_stop(*((int *) (((char *) D_002FDF74) + o)));
       int p = *((int *) (new_var + o));
       unsigned int j = 0;
       if ((*((unsigned int *) (p + 0x15c))) > 0)

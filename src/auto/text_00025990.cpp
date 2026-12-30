@@ -172,7 +172,7 @@ void func_00025C00(int param_1)
 {
     int func_00115100(...);
     int func_00047960(...);
-    int func_0011DEF0(...);
+    int particle_system_stop(...);
     int func_000A1D10(int, int, int, char *, float, float);
     int func_0004F290(...);
     int func_000A1E60(...);
@@ -222,12 +222,12 @@ void func_00025C00(int param_1)
         switch (s->action) {
         case 0x81:
             if (s->unk270)
-                func_0011DEF0(s->unk270);
+                particle_system_stop(s->unk270);
             s->mode = 9;
             break;
         case 0x39:
             if (s->unk270)
-                func_0011DEF0(s->unk270);
+                particle_system_stop(s->unk270);
             break;
         case 0x32:
             if (s->unk26C) {
@@ -256,7 +256,7 @@ void func_00025C00(int param_1)
     switch (s->mode) {
     case 3:
         if (s->unk270)
-            func_0011DEF0(s->unk270);
+            particle_system_stop(s->unk270);
         func_0004F290(obj);
         func_000A1D10(s->unk25C, 1, 0, D_0000FFFF, 24.0f, 0.2f);
         func_000A1E60(s->unk260);
@@ -292,7 +292,7 @@ void func_00025C00(int param_1)
         break;
     case 2:
         if (!func_000A1F50(s->unk258)) {
-            func_0011DEF0(s->unk270);
+            particle_system_stop(s->unk270);
             func_0004F290(obj);
             func_0004ECA0(obj, s->unk4);
             s->mode = 7;

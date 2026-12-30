@@ -199,7 +199,7 @@ void _func_00089EE0(int param_1, int param_2, int param_3)
   extern float D_001D2B64, D_001D27EC, D_001D504C, D_001D411C;
   float func_000957F0(int, int, int);
   unsigned char func_0011DF40(int);
-  void func_0011DEF0(int);
+  void particle_system_stop(int);
   void particle_system_restart(int);
   float func_00131760(void);
   void func_0011CE10(int, float);
@@ -217,7 +217,7 @@ void _func_00089EE0(int param_1, int param_2, int param_3)
   }
   else {
     if (has != 0) {
-      func_0011DEF0(param_1);
+      particle_system_stop(param_1);
     }
   }
   if (active) {
@@ -265,7 +265,7 @@ void __cdecl _func_0008A000(void)
     int particle_mesh_create(...);
     int particle_system_create(...);
     int particle_mesh_set_system(...);
-    int func_0011DEF0(...);
+    int particle_system_stop(...);
     int node_link(...);
     union { double align; int s[0x3d]; } u;
     int *s = u.s;
@@ -296,7 +296,7 @@ void __cdecl _func_0008A000(void)
         *(int *)(D_002FDF70 + off) = particle_mesh_create(&D_001D6E0C, s);
         *(int *)(D_002FDF74 + off) = particle_system_create(&D_001D6DF4, 100, *(int *)(D_002FDF70 + off), *(int *)(*(int *)(D_002FDF70 + off) + 0x14c));
         particle_mesh_set_system(*(int *)(D_002FDF70 + off), *(int *)(D_002FDF74 + off));
-        func_0011DEF0(*(int *)(D_002FDF74 + off));
+        particle_system_stop(*(int *)(D_002FDF74 + off));
         *(int *)(D_002FDF78 + off) = z;
         node_link(D_0030809C, *(int *)(D_002FDF70 + off), 8);
         off += 0x10;

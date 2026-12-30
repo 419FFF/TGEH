@@ -75,8 +75,8 @@ void func_00078FA0(int *param_1, undefined4 param_2)
 
 void func_000790E0(__int64 a0)
 {
-  extern void func_0011DEF0(...);
-  func_0011DEF0((int)a0);
+  extern void particle_system_stop(...);
+  particle_system_stop((int)a0);
 }
 void func_000790F0(int param_1, int param_2, int param_3)
 {
@@ -85,7 +85,7 @@ void func_000790F0(int param_1, int param_2, int param_3)
   extern int D_00307DF8;
   int node_set_enabled(int, int);
   int func_00096940(int);
-  void func_0011DEF0(int);
+  void particle_system_stop(int);
   void particle_system_restart(int);
   float func_00131760(void);
   void func_0011CE10(int, float);
@@ -115,7 +115,7 @@ void func_000790F0(int param_1, int param_2, int param_3)
   if (near_ && !active)
     particle_system_restart(param_1);
   else if (!near_ && active)
-    func_0011DEF0(param_1);
+    particle_system_stop(param_1);
   if (near_) {
     v = func_00131760() + 0.5f;
     if (dist < 150.0f)
@@ -470,7 +470,7 @@ void func_00079B60(int *handle, int obj)
   func_0011CFC0(obj, 0x41f00000);
 }
 
-extern void func_0011DEF0(int);
+extern void particle_system_stop(int);
 extern undefined4 D_002FA680;
 extern undefined4 D_001D4F8C;
 extern undefined4 D_002FA684;
@@ -480,9 +480,9 @@ int sound_play(undefined);
 extern undefined4 D_00079D10_arg0;
 void func_00079D10(void *a)
 {
- extern int func_0011DEF0(...);
+ extern int particle_system_stop(...);
  extern void heap_free(...);
- func_0011DEF0(a);
+ particle_system_stop(a);
  heap_free(*(int *)((unsigned char *)a+0x17c));
 }
 

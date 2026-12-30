@@ -376,7 +376,7 @@ void func_0008BAE0(void)
   extern undefined D_001D6EC0;
   extern unsigned int D_002FE018,D_002FE024; extern int D_002FE01C,D_002FE028,D_0030809C;
   extern char D_002FE020,D_002FE02C,D_001D6E98,D_001D6EAC;
-  int func_0011DEF0(...); int node_link(...);
+  int particle_system_stop(...); int node_link(...);
   double storage[31];
   unsigned int *params=(unsigned int*)storage;
   int i;
@@ -415,7 +415,7 @@ void func_0008BAE0(void)
   D_002FE01C = particle_system_create(((undefined *)&D_001D6E98),0x32,D_002FE018,*(undefined4 *)(D_002FE018 + 0x14c)
                                );
   particle_mesh_set_system(D_002FE018,D_002FE01C);
-  func_0011DEF0(D_002FE01C);
+  particle_system_stop(D_002FE01C);
   D_002FE020 = 0;
   node_link(D_0030809C,D_002FE018,8);
   cursor = params;
@@ -451,7 +451,7 @@ void func_0008BAE0(void)
   D_002FE028 = particle_system_create(((undefined *)&D_001D6EAC),0x32,D_002FE024,*(undefined4 *)(D_002FE024 + 0x14c)
                                );
   particle_mesh_set_system(D_002FE024,D_002FE028);
-  func_0011DEF0(D_002FE028);
+  particle_system_stop(D_002FE028);
   D_002FE02C = 0;
   node_link(D_0030809C,D_002FE024,8);
   return;
@@ -542,7 +542,7 @@ void func_0008BFB0(int param_1)
   extern int g_player;
   int node_link(...);
   extern int D_0030809C;
-  int func_0011DEF0(...);
+  int particle_system_stop(...);
   int func_0011D310(...);
   extern unsigned int D_002FE018, D_002FE024;
   extern int D_002FE01C, D_002FE028;
@@ -562,14 +562,14 @@ void func_0008BFB0(int param_1)
       if (param_1 == 2) {
         node_unlink(*(int *)(g_player + 0x2c),D_002FE024);
         node_link(D_0030809C,D_002FE024,8);
-        func_0011DEF0(D_002FE028);
+        particle_system_stop(D_002FE028);
         ((R *)D_002FE028)->reset();
         D_002FE02C = 0;
       }
     } else {
       node_unlink(*(int *)(g_player + 0x2c),D_002FE018);
       node_link(D_0030809C,D_002FE018,8);
-      func_0011DEF0(D_002FE01C);
+      particle_system_stop(D_002FE01C);
       ((R *)D_002FE01C)->reset();
       D_002FE020 = 0;
     }

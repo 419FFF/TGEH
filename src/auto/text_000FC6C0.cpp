@@ -281,13 +281,13 @@ unsigned char func_000FD040(int param_1, int *param_2)
 {
   extern int D_003281F0;
   extern int D_003281E4;
-  int func_0011DEF0(...);
+  int particle_system_stop(...);
   int obj = *(int *)(*param_2 + 0x2c);
   if (*(unsigned char *)(obj + 0x22) == D_003281F0) {
     unsigned short *entry = *(unsigned short **)(obj + 0x158);
     if (entry) {
       if (*entry == D_003281E4) {
-        func_0011DEF0(entry);
+        particle_system_stop(entry);
         return 1;
       }
       *(unsigned char *)(entry + 0x26) = 0;
