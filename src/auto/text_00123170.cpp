@@ -137,7 +137,7 @@ void func_001234D0(int p,void* arg){int func_0011BDD0(...);int func_001364D0(...
 void func_00123570(int p)
 {
   extern int g_meshNodeType;
-  extern int D_00329248;
+  extern int g_renderNodesConsidered;
   extern int D_00331170;
   int node_build_render_matrix(int, char *);
   int func_001234D0(int, char *);
@@ -148,7 +148,7 @@ void func_00123570(int p)
     if ((f & 0x80) && !(f & 0x201)) {
       __m128 dummy = _mm_setzero_ps();
       char b[0x40];
-      D_00329248++;
+      g_renderNodesConsidered++;
       node_build_render_matrix(p, b);
       func_001234D0(p, b);
       D_00331170++;
