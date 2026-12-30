@@ -28,7 +28,7 @@ int __stdcall func_0010B32A(void *name, unsigned long clusterSize)
   struct Partition { unsigned __int64 start, length; char rest[0x10]; };
   struct FatHeader { unsigned long magic, time, sectorsPerCluster, rootCluster; unsigned short unk10; };
   unsigned char __fastcall func_0010EC50(unsigned long);
-  void __stdcall _func_0010AAA3(int);
+  void __stdcall xbox_set_last_error(int);
   void *__stdcall _func_0010ABA3(unsigned long, unsigned long);
   void __stdcall _func_0010AC43(void *, unsigned long);
   void *file;
@@ -72,7 +72,7 @@ int __stdcall func_0010B32A(void *name, unsigned long clusterSize)
   unsigned __int64 length = partition.length;
   if (superSize >= length) {
     NtClose(file);
-    _func_0010AAA3(0x70);
+    xbox_set_last_error(0x70);
     return 0;
   }
   unsigned long clusters = (unsigned long)(length / clusterSize) + 1;
@@ -87,13 +87,13 @@ int __stdcall func_0010B32A(void *name, unsigned long clusterSize)
   unsigned __int64 remaining = length - superSize;
   if (fatSize > remaining) {
     NtClose(file);
-    _func_0010AAA3(0x70);
+    xbox_set_last_error(0x70);
     return 0;
   }
   remaining -= fatSize;
   if (clusterSize > remaining) {
     NtClose(file);
-    _func_0010AAA3(0x70);
+    xbox_set_last_error(0x70);
     return 0;
   }
   void *buffer = _func_0010ABA3(pageSize, 0x24830000);

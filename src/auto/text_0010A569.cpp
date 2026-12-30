@@ -262,7 +262,7 @@ int func_0010AA7B(void)
   return *(int *)(slots[index] + (int)&D_00000008);
 }
 
-void __stdcall func_0010AAA3(int value)
+void __stdcall xbox_set_last_error(int value)
 {
   if (current_irql() < 2)
   {
@@ -293,14 +293,14 @@ unsigned char __stdcall func_0010AA16(char*, char*, int);
 void *__stdcall func_0010C577(int);
 unsigned int __stdcall func_0010C5B6(int);
 void __stdcall func_0010C598(int);
-void __stdcall func_0010AAA3(int);
+void __stdcall xbox_set_last_error(int);
 int __stdcall xbox_set_last_nt_error(int);
 #pragma optimize("sy", on)
-int __stdcall xbox_set_last_nt_error(int s) { int e=RtlNtStatusToDosError(s); func_0010AAA3(e); return e; }
+int __stdcall xbox_set_last_nt_error(int s) { int e=RtlNtStatusToDosError(s); xbox_set_last_error(e); return e; }
 #pragma optimize("", on)
 
 #pragma optimize("s", on)
-int __stdcall func_0010AAE8(int a0, int *a1, int *out, int a3) { int e; if(a1[0]==0x103){ if(a3!=0){ e=a1[4]; if(e==0)e=*(volatile int*)&a0; e=func_00109CF3(e,-1); } else e=0x102; if(e==0x102){func_0010AAA3(0x3e4);return 0;} if(e!=0)return 0; } *out=a1[1]; e=a1[0]; if(e>=0) return 1; xbox_set_last_nt_error(e); return 0; }
+int __stdcall func_0010AAE8(int a0, int *a1, int *out, int a3) { int e; if(a1[0]==0x103){ if(a3!=0){ e=a1[4]; if(e==0)e=*(volatile int*)&a0; e=func_00109CF3(e,-1); } else e=0x102; if(e==0x102){xbox_set_last_error(0x3e4);return 0;} if(e!=0)return 0; } *out=a1[1]; e=a1[0]; if(e>=0) return 1; xbox_set_last_nt_error(e); return 0; }
 #pragma optimize("", on)
 void __stdcall func_0010AB4D(void *a0, void *a1, const char *a2)
 {

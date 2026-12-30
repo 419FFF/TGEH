@@ -644,7 +644,7 @@ extern "C" void * __cdecl _exception_info(void);
 int _func_0014616E(int a, int b)
 {
   extern int (__stdcall *D_0037BCB4)(void *, int);
-  extern void __stdcall _func_0010AAA3(int);
+  extern void __stdcall xbox_set_last_error(int);
   int __stdcall func_0014615E(void *a, int b);
   int r;
   unsigned long code;
@@ -654,7 +654,7 @@ int _func_0014616E(int a, int b)
     r = D_0037BCB4((void *)a, b);
   } __except (code = **(unsigned long **)_exception_info(), 1) {
     if (code == 0xc0000017)
-      _func_0010AAA3(8);
+      xbox_set_last_error(8);
     r = 0;
   }
   return r;

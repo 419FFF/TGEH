@@ -61,7 +61,7 @@ unsigned char __stdcall func_0010AA16(char*, char*, int);
 void *__stdcall func_0010C577(int);
 unsigned int __stdcall func_0010C5B6(int);
 void __stdcall func_0010C598(int);
-void __stdcall func_0010AAA3(int);
+void __stdcall xbox_set_last_error(int);
 int __stdcall xbox_set_last_nt_error(int);
 #pragma optimize("sy", on)
 

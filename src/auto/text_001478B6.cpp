@@ -85,7 +85,7 @@ int __stdcall func_00147986(unsigned char *src, int len, int used, int max)
   extern int D_002E9AE4;
   extern int D_002E9AE8;
   extern int D_002E9AEC;
-  extern int __stdcall func_0010AAA3(int);
+  extern int __stdcall xbox_set_last_error(int);
   unsigned short *dst = (unsigned short *) used;
   int count = 0;
   unsigned char *p = src;
@@ -195,7 +195,7 @@ int __stdcall func_00147986(unsigned char *src, int len, int used, int max)
     return count;
   if (max < count)
   {
-    func_0010AAA3(0x7a);
+    xbox_set_last_error(0x7a);
     return 0;
   }
   return count;
@@ -213,7 +213,7 @@ int __stdcall func_00147ADC(unsigned int cp, int flags, char *src, int len, unsi
   };
   extern int (__stdcall *__imp__RtlAnsiStringToUnicodeString)(S *, S *, int);
   extern int (__stdcall *__imp__RtlNtStatusToDosError)(int);
-  extern void __stdcall _func_0010AAA3(int);
+  extern void __stdcall xbox_set_last_error(int);
   extern int __stdcall _func_00147986(char *, int, unsigned short *, int);
   S u;
   S a;
@@ -221,7 +221,7 @@ int __stdcall func_00147ADC(unsigned int cp, int flags, char *src, int len, unsi
   unsigned short m;
   if (cp == 65000)
   {
-    _func_0010AAA3(0x57);
+    xbox_set_last_error(0x57);
     return 0;
   }
   if (cp == 65001)
@@ -235,7 +235,7 @@ int __stdcall func_00147ADC(unsigned int cp, int flags, char *src, int len, unsi
   }
   if (dlen < m)
   {
-    _func_0010AAA3(0x7a);
+    xbox_set_last_error(0x7a);
     return 0;
   }
   if (m) _ReadWriteBarrier(); else _ReadWriteBarrier();
@@ -253,7 +253,7 @@ int __stdcall func_00147ADC(unsigned int cp, int flags, char *src, int len, unsi
   {
     return m;
   }
-  _func_0010AAA3(__imp__RtlNtStatusToDosError(status));
+  xbox_set_last_error(__imp__RtlNtStatusToDosError(status));
   return 0;
 }
 #pragma optimize("", on)

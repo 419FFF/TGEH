@@ -246,7 +246,7 @@ int __stdcall func_0010ED52(unsigned char*ctx,unsigned char*data,void*out){exter
 extern "C" unsigned char *_imp__XboxSignatureKey;
 extern "C" unsigned char *_imp__XboxAlternateSignatureKeys;
 extern "C" void *__stdcall func_0010ABA3(unsigned int, unsigned int);
-extern "C" void __stdcall func_0010AAA3(int);
+extern "C" void __stdcall xbox_set_last_error(int);
 void __stdcall func_0010EC79(unsigned char *data,unsigned int len,void *ctx);
 void *__stdcall func_0010EDC7(unsigned int a,unsigned int b){
     extern unsigned char *_D_00010118;
@@ -255,7 +255,7 @@ void *__stdcall func_0010EDC7(unsigned int a,unsigned int b){
     unsigned int i;
     h = (unsigned int *)func_0010ABA3(0x7c, 0x24830000);
     if (h == 0) {
-        func_0010AAA3(8);
+        xbox_set_last_error(8);
         goto fail;
     }
     h[0] = a;
@@ -267,7 +267,7 @@ void *__stdcall func_0010EDC7(unsigned int a,unsigned int b){
         }
         if (i >= 0x40) {
 bad:
-            func_0010AAA3(5);
+            xbox_set_last_error(5);
 fail:
             return (void *)-1;
         }
@@ -300,7 +300,7 @@ int __stdcall func_0010EE47(unsigned int*p,unsigned char*out){
 #pragma optimize("", on)
 
 #pragma optimize("s", on)
-unsigned int *func_0010EEA9(void){extern void *__stdcall func_0010ABA3(unsigned int,unsigned int);extern void __stdcall func_0010AAA3(unsigned int);extern void __stdcall XcSHAInit(void*);unsigned int *p=(unsigned int*)func_0010ABA3(0x7c,0x24830000);if(!p){func_0010AAA3(8);return (unsigned int*)-1;}p[1]=0;p[0]=2;XcSHAInit(p+2);return p;}
+unsigned int *func_0010EEA9(void){extern void *__stdcall func_0010ABA3(unsigned int,unsigned int);extern void __stdcall xbox_set_last_error(unsigned int);extern void __stdcall XcSHAInit(void*);unsigned int *p=(unsigned int*)func_0010ABA3(0x7c,0x24830000);if(!p){xbox_set_last_error(8);return (unsigned int*)-1;}p[1]=0;p[0]=2;XcSHAInit(p+2);return p;}
 #pragma optimize("", on)
 #pragma auto_inline(off)
 int __stdcall func_0010EEDF_md(int *ctx,int data,int n){extern void __stdcall XcSHAUpdate(int,int,unsigned int);XcSHAUpdate((int)(ctx+2),data,n);return 0;}
@@ -310,13 +310,13 @@ int __stdcall func_0010EEDF(int *ctx,int data,int n){extern void __stdcall XcSHA
 int __stdcall func_0010EEF9(void*a,void*b){extern void __stdcall XcSHAFinal(void*,void*);extern int __stdcall func_0010AC43(void*,unsigned int);if(b)XcSHAFinal((char*)a+8,b);func_0010AC43(a,0x24830000);return 0;}
 
 #pragma optimize("s", on)
-int __stdcall func_0010EF23(unsigned int a, unsigned int b){extern void __stdcall func_0010AAA3(unsigned int);extern int D_003252D8;
+int __stdcall func_0010EF23(unsigned int a, unsigned int b){extern void __stdcall xbox_set_last_error(unsigned int);extern int D_003252D8;
 int r;
 switch(a){
 case 0: case 1: r=(int)func_0010EDC7(a,b); break;
 case 2: case 4: r=(int)func_0010EEA9(); break;
 case 8: r=((int (__stdcall *)(unsigned int))D_003252D8)(a); break;
-default: func_0010AAA3(0x32); r=-1;}
+default: xbox_set_last_error(0x32); r=-1;}
 return r;}
 #pragma optimize("", on)
 

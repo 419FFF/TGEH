@@ -15,7 +15,7 @@ extern "C" NtReadFn __imp__NtReadFile;
 extern "C" __declspec(dllimport) long __stdcall NtReadFile(void*, void*, void*, void*, void*, void*, unsigned long, void*);
 extern "C" __declspec(dllimport) long __stdcall NtWaitForSingleObject(void*, int, void*);
 extern void __stdcall xbox_set_last_nt_error(long);
-extern void __stdcall func_0010AAA3(long);
+extern void __stdcall xbox_set_last_error(long);
 extern "C" __declspec(dllimport) void __stdcall RtlInitAnsiString(void *, const char *);
 extern "C" __declspec(dllimport) unsigned char __stdcall RtlEqualString(void *, void *, unsigned char);
 extern "C" __declspec(dllimport) void *__stdcall MmAllocateContiguousMemoryEx(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
@@ -200,17 +200,17 @@ unsigned long __stdcall func_0010BCE7(void *h, long off, long *hiPtr, int method
         break;
     }
     if (pos.q < 0) {
-        func_0010AAA3(0x83);
+        xbox_set_last_error(0x83);
         goto bad;
     }
     if (hiPtr == 0 && (pos.p.hi & 0x7fffffff) != 0) {
-        func_0010AAA3(0x57);
+        xbox_set_last_error(0x57);
         goto bad;
     }
     status = __imp__NtSetInformationFile(h, iosb, (unsigned long)&pos, 8, 0xe);
     if (status >= 0) {
         if (hiPtr != 0) *hiPtr = pos.p.hi;
-        if (pos.p.lo == 0xffffffff) func_0010AAA3(0);
+        if (pos.p.lo == 0xffffffff) xbox_set_last_error(0);
         return pos.p.lo;
     }
     xbox_set_last_nt_error(status);
@@ -249,7 +249,7 @@ int __stdcall func_0010BDE1(void *h, long long dist, long long *newPos, int meth
         break;
     }
     if (pos.q < 0) {
-        func_0010AAA3(0x83);
+        xbox_set_last_error(0x83);
         return 0;
     }
     status = __imp__NtSetInformationFile(h, iosb, (unsigned long)&pos, 8, 0xe);
@@ -268,7 +268,7 @@ typedef long (__stdcall *NtSetFn)(void*, void*, unsigned long, unsigned long, un
 typedef long (__stdcall *NtFlushFn)(void*, void*);
 extern "C" NtQueryFn __imp__NtQueryInformationFile;
 extern "C" NtSetFn __imp__NtSetInformationFile;
-extern void __stdcall func_0010AAA3(long);
+extern void __stdcall xbox_set_last_error(long);
 extern NtFlushFn __imp__NtFlushBuffersFile;
 extern void __stdcall xbox_set_last_nt_error(long);
 int __stdcall func_0010BEA9(void *h)
@@ -296,7 +296,7 @@ int __stdcall func_0010BED0(void *h, int *out)
     return 1;
 }
 
-int __stdcall func_0010BF0E(void *h,int *out){int __stdcall func_0010BED0(void*,int*);void __stdcall func_0010AAA3(unsigned int);int local[2];if(func_0010BED0(h,local)){if(out)*out=local[1];if(local[0]==-1)func_0010AAA3(0);}else local[0]=-1;return local[0];}
+int __stdcall func_0010BF0E(void *h,int *out){int __stdcall func_0010BED0(void*,int*);void __stdcall xbox_set_last_error(unsigned int);int local[2];if(func_0010BED0(h,local)){if(out)*out=local[1];if(local[0]==-1)xbox_set_last_error(0);}else local[0]=-1;return local[0];}
 
 #pragma optimize("s", on)
 typedef long (__stdcall *NtCreateFn)(void*, unsigned long, void*, void*, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long);
@@ -356,20 +356,20 @@ unsigned int __stdcall xbox_create_file_a(const char *name, unsigned int access,
   {
     xbox_set_last_nt_error(status);
     if (status == 0xc0000035)
-      func_0010AAA3(0x50);
+      xbox_set_last_error(0x50);
     else if (status == 0xc00000ba)
     {
       if (slash)
-        func_0010AAA3(3);
+        xbox_set_last_error(3);
       else
-        func_0010AAA3(5);
+        xbox_set_last_error(5);
     }
     return 0xffffffff;
   }
   if ((disp == 2 && iosb[1] == 3) || (disp == 4 && iosb[1] == 1))
-    func_0010AAA3(0xb7);
+    xbox_set_last_error(0xb7);
   else
-    func_0010AAA3(0);
+    xbox_set_last_error(0);
   return handle;
 }
 void __stdcall func_0010C0D4(int a,int b){extern void __stdcall XcHMAC(void*,unsigned int,void*,unsigned int,unsigned int,unsigned int,int);XcHMAC(XboxHDKey,0x10,&a,4,0,0,b);}
@@ -408,7 +408,7 @@ int __stdcall func_0010C0F3(int hFile, int p2, unsigned int *p3, int p4) {
 }
 #pragma optimize("", on)
 extern void __stdcall xbox_set_last_nt_error(long);
-extern void __stdcall func_0010AAA3(long);
+extern void __stdcall xbox_set_last_error(long);
 extern int __stdcall func_0010C0F3(int, int, int *, int *);
 #pragma optimize("s", on)
 int __stdcall func_0010C1D8(int h, int b, int check, int *buf) {
@@ -431,7 +431,7 @@ bad:
         goto fail;
     }
     if (buf[5] != 0x46534358) {
-        func_0010AAA3(0xd);
+        xbox_set_last_error(0xd);
         return 0;
     }
     if (size < 0x88)
@@ -439,7 +439,7 @@ bad:
     if (check != 0) {
         if (!func_0010C0F3(h, b, buf, tmp)) return 0;
         if (memcmp(tmp, buf, 20) != 0) {
-            func_0010AAA3(5);
+            xbox_set_last_error(5);
             return 0;
         }
     }
@@ -460,7 +460,7 @@ int __stdcall func_0010C2B9(unsigned int flags, unsigned char *s1, int n1, unsig
     int ignoreCase = flags & 1;
     int ignoreSymbols = flags & 4;
     if (s1 == 0 || s2 == 0 || n1 < -1 || n2 < -1) {
-        func_0010AAA3(0x57);
+        xbox_set_last_error(0x57);
         return 0;
     }
     if (n1 == 0)
@@ -569,11 +569,11 @@ unsigned int __stdcall func_0010C47C(unsigned int p)
   return (((unsigned char) func_0010E21A(_D_0037C074, 0, p)) != 0) ? (0) : (p);
 }
 
-void *__stdcall func_0010C49A(unsigned int a,unsigned int b,unsigned int c,unsigned int d) { extern void *(__stdcall *__imp__MmAllocateContiguousMemoryEx)(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int); void __stdcall func_0010AAA3(int); unsigned int lo,hi; void*p; if(b!=0xffffffff){c=0;lo=b;hi=a+b-1;}else{lo=0;hi=0xffffffff;}p=__imp__MmAllocateContiguousMemoryEx(a,lo,hi,c,d);if(!p)func_0010AAA3(8);return p;}
+void *__stdcall func_0010C49A(unsigned int a,unsigned int b,unsigned int c,unsigned int d) { extern void *(__stdcall *__imp__MmAllocateContiguousMemoryEx)(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int); void __stdcall xbox_set_last_error(int); unsigned int lo,hi; void*p; if(b!=0xffffffff){c=0;lo=b;hi=a+b-1;}else{lo=0;hi=0xffffffff;}p=__imp__MmAllocateContiguousMemoryEx(a,lo,hi,c,d);if(!p)xbox_set_last_error(8);return p;}
 
-void *__stdcall func_0010C4DD(unsigned int a,unsigned int b,unsigned int c,unsigned int d,unsigned int e) { void*p=MmAllocateContiguousMemoryEx(a,b,c,d,e);if(!p)func_0010AAA3(8);return p;}
+void *__stdcall func_0010C4DD(unsigned int a,unsigned int b,unsigned int c,unsigned int d,unsigned int e) { void*p=MmAllocateContiguousMemoryEx(a,b,c,d,e);if(!p)xbox_set_last_error(8);return p;}
 
-unsigned int __stdcall func_0010C510(char*name) { extern int D_0001011C;extern unsigned int D_00010120;unsigned char n[8],v[8];unsigned char*p;unsigned char*end;RtlInitAnsiString(n,name);p=(unsigned char*)D_00010120;end=p+D_0001011C*0x38;for(;p<end;p+=0x38){RtlInitAnsiString(v,*(char**)(p+0x14));if(RtlEqualString(n,v,1))return(unsigned int)p;}func_0010AAA3(0x490);return 0xffffffff;}
+unsigned int __stdcall func_0010C510(char*name) { extern int D_0001011C;extern unsigned int D_00010120;unsigned char n[8],v[8];unsigned char*p;unsigned char*end;RtlInitAnsiString(n,name);p=(unsigned char*)D_00010120;end=p+D_0001011C*0x38;for(;p<end;p+=0x38){RtlInitAnsiString(v,*(char**)(p+0x14));if(RtlEqualString(n,v,1))return(unsigned int)p;}xbox_set_last_error(0x490);return 0xffffffff;}
 
 unsigned int __stdcall func_0010C577(int p){extern void __stdcall xbox_set_last_nt_error(int);int r=XeLoadSection(p);if(r<0){xbox_set_last_nt_error(r);r=0;goto done;}r=*(int*)(p+4);done:return r;}
 

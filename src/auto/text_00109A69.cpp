@@ -119,7 +119,7 @@ unsigned int _func_00109B91(void)
 int __stdcall func_00109BBE(int a, int b, int c, int d)
 {
   int __stdcall func_0010AB4D(int *, int *, int);
-  int __stdcall func_0010AAA3(int);
+  int __stdcall xbox_set_last_error(int);
   int __stdcall xbox_set_last_nt_error(int);
   int u[3];
   int v[2];
@@ -127,9 +127,9 @@ int __stdcall func_00109BBE(int a, int b, int c, int d)
   int r = NtCreateEvent(&d, p, b == 0, c);
   if (r >= 0) {
     if (r == 0x40000000)
-      func_0010AAA3(0xb7);
+      xbox_set_last_error(0xb7);
     else
-      func_0010AAA3(0);
+      xbox_set_last_error(0);
     return d;
   }
   xbox_set_last_nt_error(r);
@@ -212,7 +212,7 @@ int __stdcall func_00109D13(int path, unsigned long long *freeToCaller, unsigned
 {
     int __stdcall xbox_set_last_nt_error(int);
     int func_0010AA7B(void);
-    int __stdcall func_0010AAA3(int);
+    int __stdcall xbox_set_last_error(int);
     unsigned long long __stdcall func_0013EEB0(unsigned long long, unsigned long long);
     unsigned long long info[3];
     int oa[3];
@@ -229,7 +229,7 @@ int __stdcall func_00109D13(int path, unsigned long long *freeToCaller, unsigned
     if (r < 0) {
         xbox_set_last_nt_error(r);
         if (func_0010AA7B() == 2)
-            func_0010AAA3(3);
+            xbox_set_last_error(3);
         return 0;
     }
     r = NtQueryVolumeInformationFile(path, io, info, 0x18, 3);
@@ -393,7 +393,7 @@ int __stdcall func_0010A157(const char *path)
     extern int (__stdcall * __imp__NtClose)(void*);
     extern void __stdcall xbox_set_last_nt_error(int);
     extern int _func_0010AA7B(void);
-    extern void __stdcall _func_0010AAA3(int);
+    extern void __stdcall xbox_set_last_error(int);
     int status;
     __imp__RtlInitAnsiString(l.ansi, path);
     l.ansiPtr = l.ansi;
@@ -403,7 +403,7 @@ int __stdcall func_0010A157(const char *path)
     if (status < 0) {
         xbox_set_last_nt_error(status);
         if (_func_0010AA7B() == 2)
-            _func_0010AAA3(3);
+            xbox_set_last_error(3);
         return 0;
     }
     status = __imp__NtQueryVolumeInformationFile((void*)path, l.io, l.info, 0x18, 3);
@@ -482,12 +482,12 @@ int __stdcall func_0010A2DC(char *param_1, int param_2, int *param_3)
 {
   int func_0013F116(...);
   extern char D_001DED48[];
-  int __stdcall func_0010AAA3(int);
+  int __stdcall xbox_set_last_error(int);
   int iVar3;
   iVar3 = func_0013F116(param_2, *param_3, D_001DED48, param_1);
   if (iVar3 < 0) {
     *param_3 = strlen(param_1) + 7;
-    func_0010AAA3(0x7a);
+    xbox_set_last_error(0x7a);
     return 0;
   }
   *param_3 = iVar3 + 1;
@@ -497,7 +497,7 @@ int __stdcall func_0010A2DC(char *param_1, int param_2, int *param_3)
 int __stdcall xbox_create_file_a(int, int, int, int, int, int, int);
 int __stdcall _func_0010BAA0(int, void *, int, unsigned int *, int);
 int __stdcall _func_0010BCE7(int, unsigned int, int, int);
-void __stdcall _func_0010AAA3(int);
+void __stdcall xbox_set_last_error(int);
 int _func_0010AA7B(...);
 int __stdcall _func_0010B7F8(int);
 #pragma optimize("s", on)
@@ -516,7 +516,7 @@ unsigned int __stdcall func_0010A326(int path, void *dst)
         if (!_func_0010BAA0(h, dst, 0x1d0, (unsigned int *)&path, 0)) goto fail;
         if (path == 0x1d0) goto done;
     }
-    _func_0010AAA3(0xd);
+    xbox_set_last_error(0xd);
 fail:
     if (_func_0010AA7B() <= 0)
         result = _func_0010AA7B();
