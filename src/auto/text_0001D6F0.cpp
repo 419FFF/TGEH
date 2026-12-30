@@ -277,7 +277,7 @@ void func_0001DFA0(int obj)
   extern char D_00307D6C, D_002EDCD0, D_0000FFFF, D_001D3140;
   extern int g_player;
   float object_get_scaled_damage(...);
-  int func_00028B40(...);
+  int object_try_spawn_drop(...);
   int sound_play(...);
   int object_start_reaction_timer(char *, float, int, int);
   int anim_play(int, int, int, int, int, float);
@@ -329,7 +329,7 @@ void func_0001DFA0(int obj)
       if (*energy > D_001D288C && t > float_epsilon_1e_6) {
         *energy = *energy - t;
         if (**(float **)(self + 0x25c) < D_001D314C) {
-          func_00028B40(obj);
+          object_try_spawn_drop(obj);
           *(int *)(self + 0x98) = 0x81;
           sound_play(*(int *)(self + 0x274), 0);
           object_start_reaction_timer(ctl, -1.0f, 0, 0);

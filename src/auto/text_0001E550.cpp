@@ -136,7 +136,7 @@ void _func_0012F120(float *); void _func_000475E0(float *, int *, int *, int, in
 extern char D_0000FFFF[];
 #define LAST_FRAME ((int)D_0000FFFF)
 extern char D_001D2CA0[]; extern int g_player; extern int g_sceneRootNode; extern float frame_time;
-float *_func_0009C7A0(int, void *, int); float object_get_scaled_damage(int); void _func_00028B40(int); void object_start_reaction_timer(int, float, int, int);
+float *_func_0009C7A0(int, void *, int); float object_get_scaled_damage(int); void object_try_spawn_drop(int); void object_start_reaction_timer(int, float, int, int);
 extern void (*g_objectEventCallback)(void *); extern char D_001D28FC[]; extern float float_epsilon_1e_6;
 struct Vec3_1E930 { float x, y, z; };
 struct Range_1E930 { int start, end; float speed; };
@@ -195,7 +195,7 @@ static __declspec(noinline) void ginger_handle_hit(int p, int *s)
   if (*health > -0.5f && damage > float_epsilon_1e_6) {
     *health = *health - damage;
     if (*health < 0.01f) {
-      _func_00028B40(p);
+      object_try_spawn_drop(p);
       s[0] = 0;
       s[0x28] = 0x81;
       object_start_reaction_timer(body, -1.0f, 0, 0);

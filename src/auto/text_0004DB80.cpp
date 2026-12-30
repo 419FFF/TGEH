@@ -64,7 +64,7 @@ extern "C" int _func_000A1F50(int);
 extern "C" void _func_0007C3F0(int, int, char *, int);
 extern "C" void _func_0007C4C0(char *);
 extern "C" float object_get_scaled_damage(char *);
-extern "C" void _func_00028B40(char *);
+extern "C" void object_try_spawn_drop(char *);
 extern "C" void object_start_reaction_timer(char *, float, int, int);
 extern char D_001D2CA0[];
 extern float frame_time;

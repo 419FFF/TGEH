@@ -84,7 +84,7 @@ int func_00115100(int, char *);
 void mesh_get_bone_matrix(int, int, float *);
 float vec3_length(Vec3_4BAA0 *);
 float object_get_scaled_damage(int);
-void func_00028B40(int);
+void object_try_spawn_drop(int);
 void object_start_reaction_timer(void *, float, int, int);
 void func_000A22D0(int);
 void func_0007A4D0(int, int);
@@ -471,7 +471,7 @@ void _func_0004BAA0(int o)
                 if (*p > -0.5f && damage > 0.000001f) {
                     *p = *p - damage;
                     if (*SP(0x2c) < 0.01f) {
-                        func_00028B40(o);
+                        object_try_spawn_drop(o);
                         STATE = 0x15;
                         object_start_reaction_timer(hit, -1.0f, 0, 0);
                         *SP(0x2c) = 0.0f;
@@ -565,7 +565,7 @@ update:
             SF(0x8c) = *p;
             *p = *p - damage;
             if (*SP(0x2c) < 0.01f) {
-                func_00028B40(o);
+                object_try_spawn_drop(o);
                 STATE = 0x15;
                 object_start_reaction_timer(taken, -1.0f, 0, 0);
                 *SP(0x2c) = 0.0f;

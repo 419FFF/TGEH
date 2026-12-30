@@ -363,7 +363,7 @@ float func_000A2310(int);
 int anim_is_playing(int);
 void func_000124E0(int, void *, int, float);
 float object_get_scaled_damage(int);
-void func_00028B40(int);
+void object_try_spawn_drop(int);
 void object_start_reaction_timer(void *, float, int, int);
 void func_000A22D0(int);
 void func_00099EB0(void *);
@@ -795,7 +795,7 @@ void _func_0004A580(int a)
                 if (*s->health > -0.5f && f > 1e-6f) {
                     *s->health -= f;
                     if (*s->health < 0.01f) {
-                        func_00028B40(a);
+                        object_try_spawn_drop(a);
                         s->state = 16;
                         object_start_reaction_timer(q, -1.0f, 0, 0);
                         *s->health = 0.0f;
@@ -893,7 +893,7 @@ done:
             s->lastHealth = *s->health;
             *s->health -= f;
             if (*s->health < 0.01f) {
-                func_00028B40(a);
+                object_try_spawn_drop(a);
                 s->state = 16;
                 object_start_reaction_timer(q, -1.0f, 0, 0);
                 *s->health = 0.0f;

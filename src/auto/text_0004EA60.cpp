@@ -280,7 +280,7 @@ void func_0004F310(int actor, int *st)
   int func_00012D60(int, int);
   void func_0004F290(int);
   float object_get_scaled_damage(int);
-  int func_00028B40(int);
+  int object_try_spawn_drop(int);
   int object_start_reaction_timer(int, float, int, int);
   int func_000A22B0(int, int, unsigned int, unsigned int, float, float);
   int func_000A22D0(int);
@@ -363,7 +363,7 @@ void func_0004F310(int actor, int *st)
       st[0x5a] = *(int *)st[0x4d];
       *(float *)st[0x4d] -= damage;
       if (*(float *)st[0x4d] < D_001D314C) {
-        func_00028B40(actor);
+        object_try_spawn_drop(actor);
         st[0x26] = 0x81;
         object_start_reaction_timer(actor + 0x150, -1.0f, 0, 0);
         *(float *)st[0x4d] = 0.0f;

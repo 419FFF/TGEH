@@ -627,7 +627,7 @@
         **(float **)(q + 0x25c) -= amount;
         if (**(float **)(q + 0x25c) < 0.01f)
         {
-          _func_00028B40(p);
+          object_try_spawn_drop(p);
           *(int *)q = 5;
           *(int *)(q + 0x9c) = 0x81;
           object_start_reaction_timer(damage, -1.0f, 0, 0);

@@ -236,7 +236,7 @@
             if (*t > -0.5f && dt > 0.000001f) {
                 *t -= dt;
                 if (*t < 0.01f) {
-                    func_00028B40(a);
+                    object_try_spawn_drop(a);
                     b->state = 0x81;
                     object_start_reaction_timer(a + 0x150, -1.0f, 0, 0);
                     *t = 0.0f;

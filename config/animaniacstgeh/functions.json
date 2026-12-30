@@ -562330,6 +562330,7 @@
   "func_00022800": "Monkey_InitState",
   "func_00026990": "path_flood_fill",
   "func_000273C0": "spline_track_update",
+  "func_00028B40": "object_try_spawn_drop",
   "func_0002FD50": "actor_update_ik_targets",
   "func_000328C0": "fall_update_airborne",
   "func_00034360": "Actor_UpdateAnim",

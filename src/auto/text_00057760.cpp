@@ -39,7 +39,7 @@ void func_00057760(void *self)
   void object_activate(int);
   void func_0007C4C0(int);
   float object_get_scaled_damage(int);
-  void func_00028B40(int);
+  void object_try_spawn_drop(int);
   int p = (int)self;
   int *s = *(int **)(p + 0x110);
 
@@ -206,7 +206,7 @@ void func_00057760(void *self)
     if (health && *health > D_001D288C && damage > float_epsilon_1e_6) {
       *health -= damage;
       if (*health < D_001D314C) {
-        func_00028B40(p);
+        object_try_spawn_drop(p);
         s[0] = 9;
         object_start_reaction_timer(p + 0x150, -1.0f, 0, 0);
         *health = 0;

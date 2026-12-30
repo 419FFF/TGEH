@@ -97,7 +97,7 @@ void _func_00024910(char *o)
   void func_00047040(int);
   void func_0007C4C0(char *);
   float object_get_scaled_damage(char *);
-  void func_00028B40(char *);
+  void object_try_spawn_drop(char *);
   void object_start_reaction_timer(char *, float, int, int);
   extern char D_001D28FC[], D_0000FFFF;
   extern float frame_time;
@@ -497,7 +497,7 @@ void _func_00024910(char *o)
     float damage = object_get_scaled_damage(o);
     *(float *)(q + 0x10) = 0.0f;
     if (*health > -0.5f && damage > 1e-6f && (*health -= damage) < 0.01f) {
-      func_00028B40(o);
+      object_try_spawn_drop(o);
       s->state = 12;
       object_start_reaction_timer(q, -1.0f, 0, 0);
       *health = 0.0f;

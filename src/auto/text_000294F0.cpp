@@ -33,7 +33,7 @@ void func_000294F0(int param_1)
   void node_link(int, int, int);
   void object_activate(int);
   float object_get_scaled_damage(int);
-  void func_00028B40(int);
+  void object_try_spawn_drop(int);
   int p = param_1;
   int *s = *(int **)(p + 0x110);
 
@@ -195,7 +195,7 @@ void func_000294F0(int param_1)
         if (*health > D_001D288C && damage > float_epsilon_1e_6) {
           *health -= damage;
           if (*health < D_001D314C) {
-            func_00028B40(p);
+            object_try_spawn_drop(p);
             s[0] = 9;
             object_start_reaction_timer(p + 0x150, -1.0f, 0, 0);
             *health = 0;

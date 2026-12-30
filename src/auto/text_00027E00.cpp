@@ -360,7 +360,7 @@ void _func_00028AE0(int param_1)
 // Recycles a type-'4' effect object for the owner at `owner`: when every object is in use,
 // the one whose timer runs out first is reset. The chosen object goes 10 seconds on
 // with its transform lifted 100 units above the owner.
-void func_00028B40(int owner)
+void object_try_spawn_drop(int owner)
 {
   struct Ent { char pad0[0x13]; char type; char pad14[0x18]; char *obj; char pad30[0xe0]; char *f110; int state; char pad118[0x20]; float time; char pad13c[4]; char f140[4]; };
   extern unsigned char _D_0031151C, D_0031151D;
