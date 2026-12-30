@@ -190,7 +190,7 @@ void func_000684F0(void)
   extern Clip *D_002EED18, *D_002F7EE8, *D_002F7EFC;
   static Channel *D_002F7B10, *D_002F7B00;
   extern Clip D_002F77D0;
-  extern float D_002F7EF4, frame_time, D_00324D30, D_001D29F4, D_001D27EC;
+  extern float D_002F7EF4, frame_time, D_00324D30, D_001D29F4, float_half;
   int func_0013F2E9(const char *, const char *);
   void func_00067E60(Channel *, int);
   void func_00067EF0(Channel *, int);
@@ -246,7 +246,7 @@ void func_000684F0(void)
   old->state = 0;
   if (stereo) {
     int index = 0;
-    if (D_00324D30 > D_001D27EC)
+    if (D_00324D30 > float_half)
       index = 1;
     if (current->buffers[index]) {
       func_00067E60(current, index);

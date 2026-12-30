@@ -33,15 +33,15 @@ struct S7300 { int h; int one; int z; float m[16]; int pad0; int z2; int z3; flo
 
 #pragma optimize("y", on)
 
-extern "C" float frame_time, D_001D27EC;
+extern "C" float frame_time, float_half;
 static __forceinline void approachAngle(float& angle, float desired, char& done)
 {
     if (angle < desired) {
-        angle += frame_time * D_001D27EC;
+        angle += frame_time * float_half;
         if (angle > desired) angle = desired;
     }
     if (angle > desired) {
-        angle -= frame_time * D_001D27EC;
+        angle -= frame_time * float_half;
         if (angle < desired) angle = desired;
     }
     if (desired != angle) done = 0;
@@ -56,7 +56,7 @@ void func_000E7460(char* actor, char track)
     extern char D_00323E40, D_001DC4A8;
     extern int D_00307D04;
     extern char* g_player;
-    extern float D_00323E38, D_00323E3C, float_0_0, frame_time, D_001D27EC, D_001DC4A4, D_001DC4A0;
+    extern float D_00323E38, D_00323E3C, float_0_0, frame_time, float_half, D_001DC4A4, D_001DC4A0;
     void node_copy_front_matrix(int, void*);
     void func_0012F120(void*);
     int func_00115100(int, const char*);
@@ -102,11 +102,11 @@ void func_000E7460(char* actor, char track)
     float desired = func_00131550(-(frame.direction[0] / frame.direction[2]));
     if (!track) desired = float_0_0;
     if (D_00323E38 < desired) {
-        D_00323E38 += D_001D27EC * frame_time;
+        D_00323E38 += float_half * frame_time;
         if (D_00323E38 > desired) D_00323E38 = desired;
     }
     if (D_00323E38 > desired) {
-        D_00323E38 -= D_001D27EC * frame_time;
+        D_00323E38 -= float_half * frame_time;
         if (D_00323E38 < desired) D_00323E38 = desired;
     }
     if (D_00323E38 != desired) D_00323E40 = 0;
@@ -130,11 +130,11 @@ void func_000E7460(char* actor, char track)
     float desired = func_00131550(frame.direction[1] / frame.direction[2]);
     if (!track) desired = float_0_0;
     if (D_00323E3C < desired) {
-        D_00323E3C += D_001D27EC * frame_time;
+        D_00323E3C += float_half * frame_time;
         if (D_00323E3C > desired) D_00323E3C = desired;
     }
     if (D_00323E3C > desired) {
-        D_00323E3C -= D_001D27EC * frame_time;
+        D_00323E3C -= float_half * frame_time;
         if (D_00323E3C < desired) D_00323E3C = desired;
     }
     if (D_00323E3C != desired) D_00323E40 = 0;

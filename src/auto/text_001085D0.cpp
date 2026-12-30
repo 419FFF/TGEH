@@ -283,7 +283,7 @@ void func_001090B0(Buf1090B0 **particles, int emitter)
     float func_00131760(void);
     float func_0012E7F0(float *, float *);
     extern Pts1090B0 *D_003252AC;
-    extern float D_003252B0, D_001D27FC, D_001D2C00, D_001D29D8, float_1_0, D_001D27EC, D_001D28C0, D_001D5444;
+    extern float D_003252B0, D_001D27FC, D_001D2C00, D_001D29D8, float_1_0, float_half, D_001D28C0, D_001D5444;
     int particle_clear_channels(...);
     int func_0011CE20(...);
     int func_0011CE10(...);

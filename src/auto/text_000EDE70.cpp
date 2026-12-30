@@ -18,7 +18,7 @@
 #pragma optimize("", on)
 void _func_000EDBC0(float, float, float, float, char);
 
-extern undefined4 D_001D27EC;
+extern undefined4 float_half;
 extern undefined4 D_003246D4;
 extern undefined4 float_1_0;
 extern undefined4 D_001D27AC;

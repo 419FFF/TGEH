@@ -102,7 +102,7 @@ void func_000DA4E0(void) {
 void __cdecl _func_000DA570(void)
 {
     extern int *D_0031E514;
-    extern float D_001D27EC, float_1_0, D_001D2B64;
+    extern float float_half, float_1_0, D_001D2B64;
     float func_00131760(void);
     void object_deactivate(int);
     void node_set_enabled(int, int);
@@ -120,7 +120,7 @@ void __cdecl _func_000DA570(void)
         e += 0x5f0;
         goto selected;
     }
-    if (func_00131760() > D_001D27EC) {
+    if (func_00131760() > float_half) {
         e += 0x5f0;
         goto selected;
     }

@@ -143,7 +143,7 @@ void pickup_bubbles_init(int *param_1, int param_2)
 {
   int mesh_alloc(...);
   float func_00131760(void);
-  extern float D_001D27EC;
+  extern float float_half;
   int particle_clear_channels(...);
   int func_0011CE20(...);
   int func_0011CE10(...);
@@ -162,11 +162,11 @@ void pickup_bubbles_init(int *param_1, int param_2)
   *(int *)(*(int *)(*param_1 + 4) + 8) = 0;
   uVar2 = 0;
   do {
-    *(float *)(uVar2 + *(int *)(*param_1 + 0xc)) = (func_00131760() - D_001D27EC) * D_001D27EC;
+    *(float *)(uVar2 + *(int *)(*param_1 + 0xc)) = (func_00131760() - float_half) * float_half;
     *(int *)(*(int *)(*param_1 + 0xc) + 4 + uVar2) = 0x3f800000;
-    double f = func_00131760() - D_001D27EC;
+    double f = func_00131760() - float_half;
     uVar2 = uVar2 + 0xc;
-    *(float *)(*(int *)(*param_1 + 0xc) + -4 + uVar2) = (float)(f * D_001D27EC);
+    *(float *)(*(int *)(*param_1 + 0xc) + -4 + uVar2) = (float)(f * float_half);
   } while (uVar2 < 0x78);
   **(int **)(*param_1 + 0x14) = 0x3f800000;
   *(int *)(*(int *)(*param_1 + 0x14) + 4) = 0x3f800000;
@@ -196,7 +196,7 @@ void pickup_bubbles_init(int *param_1, int param_2)
 
 void _func_00089EE0(int param_1, int param_2, int param_3)
 {
-  extern float D_001D2B64, D_001D27EC, D_001D504C, D_001D411C;
+  extern float D_001D2B64, float_half, D_001D504C, D_001D411C;
   float func_000957F0(int, int, int);
   unsigned char func_0011DF40(int);
   void particle_system_stop(int);
@@ -221,7 +221,7 @@ void _func_00089EE0(int param_1, int param_2, int param_3)
     }
   }
   if (active) {
-    fVar3 = func_00131760() + D_001D27EC;
+    fVar3 = func_00131760() + float_half;
     if (fVar2 < D_001D504C) {
       scale = fVar2 * 0.004f;
       fVar3 = scale * fVar3;

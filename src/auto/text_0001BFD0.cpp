@@ -82,7 +82,7 @@ static __forceinline float *func_0001BFD0_world(int node)
 static __forceinline void func_0001BFD0_update(char *o)
 {
   extern char D_001D2CA0, D_0000FFFF, D_001D2F14, D_001D28FC, D_001D2F04, D_001D2878;
-  extern float D_001D2F24, frame_time, float_0_0, float_0_1, D_001D27EC;
+  extern float D_001D2F24, frame_time, float_0_0, float_0_1, float_half;
   extern char *g_player;
   int func_00115100(int, void *);
   void func_0004F290(char *);
@@ -381,7 +381,7 @@ static __forceinline void func_0001BFD0_update(char *o)
 void _func_0001BFD0(char *o)
 {
   extern char D_001D2CA0, D_0000FFFF, D_001D2F14, D_001D28FC, D_001D2F04, D_001D2878;
-  extern float D_001D2F24, frame_time, float_0_0, float_0_1, D_001D27EC;
+  extern float D_001D2F24, frame_time, float_0_0, float_0_1, float_half;
   extern char *g_player;
   int func_00115100(int, void *);
   void func_0004F290(char *);
@@ -762,7 +762,7 @@ static __forceinline float *func_0001BFD0_world(int node)
 static __forceinline void func_0001BFD0_update(char *o)
 {
   extern char D_001D2CA0, D_0000FFFF, D_001D2F14, D_001D28FC, D_001D2F04, D_001D2878;
-  extern float D_001D2F24, frame_time, float_0_0, float_0_1, D_001D27EC;
+  extern float D_001D2F24, frame_time, float_0_0, float_0_1, float_half;
   extern char *g_player;
   int func_00115100(int, void *);
   void func_0004F290(char *);

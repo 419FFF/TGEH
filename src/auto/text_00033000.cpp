@@ -26,7 +26,7 @@ void _func_00033000(void *a, char *s)
   extern int D_00313AF8;
   extern int D_00313B34;
   extern float D_001D288C;
-  extern float D_001D27EC;
+  extern float float_half;
   extern int D_002EE754;
   extern int D_002EDDEC[];
   extern char D_001D3D68;
@@ -151,7 +151,7 @@ void _func_00033000(void *a, char *s)
       D_00307D0C = 0;
       return;
     }
-    if (*(short *)(pad + D_00313AF8 * 0x18 + 0x10) == 0 && !(*stick > D_001D27EC))
+    if (*(short *)(pad + D_00313AF8 * 0x18 + 0x10) == 0 && !(*stick > float_half))
       goto side;
     if (D_003080F8 && BLD(D_003080F8, 0x13) == 0x51)
       goto side;
@@ -183,7 +183,7 @@ void _func_00033000(void *a, char *s)
   side:
     old44 = *(float *)((char *)ILD(D_00307D08, 0x10) + D_00313B34 * 0x18);
     BLD(s, 0x3a0) = 0;
-    if (old44 > D_001D27EC)
+    if (old44 > float_half)
       BLD(s, 0x3a0) = 'r';
     if (old44 < D_001D288C)
       BLD(s, 0x3a0) = 'l';

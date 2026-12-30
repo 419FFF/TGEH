@@ -11,7 +11,7 @@ void func_00057760(void *self)
   typedef void (*Handler)(Event *);
   extern Handler g_objectEventCallback;
   extern char D_001D387C[], D_001D2CA0[], D_001D28FC[];
-  extern float frame_time, D_001D3F8C, float_0_0, D_001D288C, D_001D280C, D_001D314C, D_001D27EC;
+  extern float frame_time, D_001D3F8C, float_0_0, D_001D288C, D_001D280C, D_001D314C, float_half;
   int *func_0009C7A0(int, void *, int);
   int func_00115100(int, int);
   void spawn_sleepy_zs(int, int, int);

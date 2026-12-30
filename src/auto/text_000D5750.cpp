@@ -282,7 +282,7 @@ char _func_000D5C80(void)
   extern float D_0031E4C0;
   extern float D_0031E4CC;
   extern float D_001D290C;
-  extern float D_001D27EC;
+  extern float float_half;
   extern float float_0_0;
   extern float D_001D2BB4;
   extern float D_001D4F88;
@@ -306,7 +306,7 @@ char _func_000D5C80(void)
   f1 = g_game_time - D_0031E4E8 + D_0031E4C8;
   p = &D_0031D980;
   t = (float)*(unsigned int *)(D_0031E4D0 + 4);
-  t = t / D_0031E4C0 * f1 - D_001D27EC;
+  t = t / D_0031E4C0 * f1 - float_half;
   f2 = t < float_0_0 ? 0.0f : t;
   spline_eval((int *)(D_0031E4D0 + 4), 0.0f, b1, 0);
   spline_eval((int *)(D_0031E4D0 + 4), f2, b2, 0);

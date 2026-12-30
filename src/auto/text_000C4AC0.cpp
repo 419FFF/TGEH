@@ -2,7 +2,7 @@
 #include "common.h"
 #include <xmmintrin.h>
 
-extern float D_00314F0C, frame_time, D_001D29F4, float_1_0, D_001D27EC, D_001D2D4C, D_00314FCC, float_0_0, D_00314FD0, D_00315990, D_00315994, D_00315F98, D_00314FD4, D_001D39B4;
+extern float D_00314F0C, frame_time, D_001D29F4, float_1_0, float_half, D_001D2D4C, D_00314FCC, float_0_0, D_00314FD0, D_00315990, D_00315994, D_00315F98, D_00314FD4, D_001D39B4;
 extern int D_00314F08;
 extern float func_00131760(void);
 void boss_spawn_radial_shots(void);
@@ -43,8 +43,8 @@ void stargate_animate(void)
 
   *(int *)&D_00314FC0 = *(int *)&D_00314FB4;
   if (D_0031151C == 0) {
-    D_00314FEC = ((long double)Cos(D_001D2A2C * (long double)D_00314F04) + float_1_0) * D_001D27EC;
-    D_00314FF0 = ((long double)Cos(D_00314F04 * 6.0f) + float_1_0) * D_001D27EC;
+    D_00314FEC = ((long double)Cos(D_001D2A2C * (long double)D_00314F04) + float_1_0) * float_half;
+    D_00314FF0 = ((long double)Cos(D_00314F04 * 6.0f) + float_1_0) * float_half;
     goto draw;
   }
   if (D_003159A0 > 0) D_003159A0--;
@@ -120,17 +120,17 @@ void func_000C5040(void)
     float a, b;
     D_00314F0C += 0.0399999991f;
     if (D_00314F0C > D_001D29F4) {
-        a = (func_00131760() + float_1_0) * D_001D27EC;
-        b = (func_00131760() + float_1_0) * D_001D27EC;
-        if (func_00131760() < D_001D27EC) a = a * -1.0f;
-        if (func_00131760() < D_001D27EC) b = b * -1.0f;
+        a = (func_00131760() + float_1_0) * float_half;
+        b = (func_00131760() + float_1_0) * float_half;
+        if (func_00131760() < float_half) a = a * -1.0f;
+        if (func_00131760() < float_half) b = b * -1.0f;
         if (D_00314FCC * a > float_0_0 && D_00314FD0 * b > float_0_0) {
             a = a * -1.0f;
             b = b * -1.0f;
         }
         D_00314F0C = 0.0f;
-        D_00315990 = (a - D_00314FCC) * D_001D27EC;
-        D_00315994 = (b - D_00314FD0) * D_001D27EC;
+        D_00315990 = (a - D_00314FCC) * float_half;
+        D_00315994 = (b - D_00314FD0) * float_half;
     }
     D_00314FCC = D_00315990 * 0.0399999991f + D_00314FCC;
     D_00314FD0 = D_00315994 * 0.0399999991f + D_00314FD0;
@@ -145,7 +145,7 @@ void node_set_matrix(int, float *, int);
 void node_commit_matrix(int);
 extern int D_00314FF4, D_00314FF8, D_00315000, D_00315010, D_00315014, D_00314F00;
 extern float D_00314FE4, float_0_0, D_001D9CF4, D_001D9CF0, D_00314F60, D_00314F64, D_00314F68, D_00314F80, D_00314F84, D_00314F88;
-extern float D_00314FB4, D_00314FB8, D_00314FBC_f, D_00314FCC, D_00314FD0, D_00314FD4, D_001D9CC8, D_001D41D4, D_001D5050, D_001D9CC4, D_00314FE0, D_001D2A14, D_00314F9C, D_00314FA0, D_00314FA4, D_00314FDC, D_00314FD8, D_001D27EC;
+extern float D_00314FB4, D_00314FB8, D_00314FBC_f, D_00314FCC, D_00314FD0, D_00314FD4, D_001D9CC8, D_001D41D4, D_001D5050, D_001D9CC4, D_00314FE0, D_001D2A14, D_00314F9C, D_00314FA0, D_00314FA4, D_00314FDC, D_00314FD8, float_half;
 extern char D_0000FFFB[];
 // Per-frame update of the transforms of the scene's moving objects: aims the two first objects
 // at their positions (their sway is in D_00314FE4), sets the others from the animated offsets and

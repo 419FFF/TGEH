@@ -209,7 +209,7 @@ void func_000D4DC0(void) {
     extern int D_0031B9B0, D_0031ACA8, g_game_time, D_0031ACB0, D_0031B834, D_0031B830, D_0031B838;
     extern char D_001DADE8, D_0031ADAC, D_0031ACA0;
     extern signed char D_0031B7C8;
-    extern float D_001D27EC, D_0031AD40, D_001DADB0, D_001D35F8;
+    extern float float_half, D_0031AD40, D_001DADB0, D_001D35F8;
     __declspec(align(16)) char matrix[64];
 
     switch (D_0031B9B0) {
@@ -223,7 +223,7 @@ void func_000D4DC0(void) {
             D_0031B9B0 = 9;
         break;
     case 9:
-        if (vec3_length(&D_0031ADAC) > D_001D27EC)
+        if (vec3_length(&D_0031ADAC) > float_half)
             pulley_update(3);
         else {
             func_0012E750(&D_0031ADAC);

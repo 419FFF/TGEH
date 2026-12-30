@@ -101,7 +101,7 @@ extern "C" void _ReadWriteBarrier(void);
 void shadow_compute_bounds(int *p, int q)
 {
   extern float float_0_0, D_001DF674;
-  static float D_001D27EC;
+  static float float_half;
   char func_00123190(...);
   float func_0012E940(...);
   float *f = (float *)p;
@@ -116,13 +116,13 @@ void shadow_compute_bounds(int *p, int q)
     b[2] = -3.4028235e+38f;
     *(int *)&b[3] = 0x3f800000;
     if (func_00123190(*p, a, b, q) && !(a[0] > D_001DF674)) {
-      f[9] = (b[0] + a[0]) * D_001D27EC;
+      f[9] = (b[0] + a[0]) * float_half;
       *(int *)&f[12] = 0x3f800000;
-      f[10] = (b[1] + a[1]) * D_001D27EC;
-      f[11] = (b[2] + a[2]) * D_001D27EC;
-      f[5] = (b[0] - a[0]) * D_001D27EC;
-      f[6] = (b[1] - a[1]) * D_001D27EC;
-      f[7] = (b[2] - a[2]) * D_001D27EC;
+      f[10] = (b[1] + a[1]) * float_half;
+      f[11] = (b[2] + a[2]) * float_half;
+      f[5] = (b[0] - a[0]) * float_half;
+      f[6] = (b[1] - a[1]) * float_half;
+      f[7] = (b[2] - a[2]) * float_half;
       f[13] = func_0012E940(f + 5);
     }
   }

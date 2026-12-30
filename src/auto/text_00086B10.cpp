@@ -29,7 +29,7 @@ void func_00086C60(int *block, int param_2)
 {
   int mesh_alloc(...);
   float func_00131760(void);
-  extern float D_001D27EC;
+  extern float float_half;
   extern float D_001D541C;
   extern float D_001D27FC;
   extern float float_1_0;
@@ -56,11 +56,11 @@ void func_00086C60(int *block, int param_2)
   off = 0;
   do
   {
-    *((float *) (off + (*((int *) ((*block) + 4))))) = (func_00131760() - D_001D27EC) * D_001D541C;
-    *((float *) (((*((int *) ((*block) + 4))) + 4) + off)) = (func_00131760() - D_001D27EC) * D_001D27FC;
+    *((float *) (off + (*((int *) ((*block) + 4))))) = (func_00131760() - float_half) * D_001D541C;
+    *((float *) (((*((int *) ((*block) + 4))) + 4) + off)) = (func_00131760() - float_half) * D_001D27FC;
     t = (double) func_00131760();
     off = off + 0xc;
-    *((float *) (((*((int *) ((*block) + 4))) + (-4)) + off)) = (float) ((t - ((double) D_001D27EC)) * ((double) D_001D541C));
+    *((float *) (((*((int *) ((*block) + 4))) + (-4)) + off)) = (float) ((t - ((double) float_half)) * ((double) D_001D541C));
   }
   while (off < 0x1a4);
   off = 0;
@@ -68,11 +68,11 @@ void func_00086C60(int *block, int param_2)
   {
     func_00131760();
     t = (double) func_00131760();
-    *((float *) (off + (*((int *) ((*block) + 0xc))))) = (float) ((t - ((double) D_001D27EC)) + (t - ((double) D_001D27EC)));
+    *((float *) (off + (*((int *) ((*block) + 0xc))))) = (float) ((t - ((double) float_half)) + (t - ((double) float_half)));
     *((float *) (((*((int *) ((*block) + 0xc))) + 4) + off)) = (func_00131760() + float_1_0) * D_001D27F4;
     t = (double) func_00131760();
     off = off + 0xc;
-    *((float *) (((*((int *) ((*block) + 0xc))) + (-4)) + off)) = (float) ((t - ((double) D_001D27EC)) + (t - ((double) D_001D27EC)));
+    *((float *) (((*((int *) ((*block) + 0xc))) + (-4)) + off)) = (float) ((t - ((double) float_half)) + (t - ((double) float_half)));
   }
   while (off < 0x78);
   off = 0;
@@ -150,13 +150,13 @@ void func_00086EB0(void) {
 void Banner_InitMesh(int *mesh, int material) {
  int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
  float func_00131760(...),func_0012EA60(...);
- extern float D_001D27EC,D_001D5444,D_001D4270,D_001D2BB4,D_001D313C,float_30_0;
+ extern float float_half,D_001D5444,D_001D4270,D_001D2BB4,D_001D313C,float_30_0;
  unsigned int i; unsigned int j;
  *mesh=mesh_alloc(20,20,1,4,1);
  for(i=0;i<0xf0;i+=12) {
- *(float*)(*(int*)(*mesh+4)+i)=(double)func_00131760()-D_001D27EC;
- *(float*)(*(int*)(*mesh+4)+i+4)=(double)func_00131760()-D_001D27EC;
- *(float*)(*(int*)(*mesh+4)+i+8)=(double)func_00131760()-D_001D27EC;
+ *(float*)(*(int*)(*mesh+4)+i)=(double)func_00131760()-float_half;
+ *(float*)(*(int*)(*mesh+4)+i+4)=(double)func_00131760()-float_half;
+ *(float*)(*(int*)(*mesh+4)+i+8)=(double)func_00131760()-float_half;
  func_0012EA60((float*)(*(int*)(*mesh+4)+i));
  *(float*)(*(int*)(*mesh+4)+i)=(double)func_00131760()* *(float*)(*(int*)(*mesh+4)+i)*D_001D5444;
  *(float*)(*(int*)(*mesh+4)+i+4)=(double)func_00131760()* *(float*)(*(int*)(*mesh+4)+i+4)*D_001D4270;

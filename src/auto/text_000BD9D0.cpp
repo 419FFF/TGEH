@@ -31,7 +31,7 @@ int __ftol2(...);
  * cues, and then updates each active slot and the sequence's display. */
 void func_000BD9D0(void)
 {
-    extern float frame_time, D_001D29F4, float_1_0, D_001D27EC;
+    extern float frame_time, D_001D29F4, float_1_0, float_half;
     extern float D_00314BB0;
     extern unsigned int D_00314BB4;
     extern Slot_BD9D0 D_00314BB8[];
@@ -99,7 +99,7 @@ void func_000BD9D0(void)
         }
         break;
     case 3:
-        if (D_00314BB0 > D_001D27EC) {
+        if (D_00314BB0 > float_half) {
             func_000B6600(0xb);
             if (D_00314C74 == 0) func_000F9C00(D_00308158, D_001D9634);
             if (D_00314C74 == 1) func_000F9C00(D_00308158, D_001D9620);
@@ -156,7 +156,7 @@ void func_000BDE10(void)
   static int *D_00314E54;
   extern float D_001D9788;
   extern float D_001D286C;
-  extern float D_001D27EC;
+  extern float float_half;
   extern float D_001D2BF4;
   extern float D_001D2868;
   int func_00116A90(...);
@@ -172,7 +172,7 @@ void func_000BDE10(void)
     int i = 1;
     do
     {
-      float a = ((((float) i) * D_001D9788) * D_001D286C) * D_001D27EC;
+      float a = ((((float) i) * D_001D9788) * D_001D286C) * float_half;
       float s = Sin(a);
       float c = Cos(a) * 120.0f;
       int j = 0;

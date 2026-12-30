@@ -128,15 +128,15 @@ void func_000E7300(void)
   D_00323E41 = 0;
   D_00323E48 = 0;
 }
-extern "C" float frame_time, D_001D27EC;
+extern "C" float frame_time, float_half;
 static __forceinline void approachAngle(float& angle, float desired, char& done)
 {
     if (angle < desired) {
-        angle += frame_time * D_001D27EC;
+        angle += frame_time * float_half;
         if (angle > desired) angle = desired;
     }
     if (angle > desired) {
-        angle -= frame_time * D_001D27EC;
+        angle -= frame_time * float_half;
         if (angle < desired) angle = desired;
     }
     if (angle != desired) done = 0;

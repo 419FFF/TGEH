@@ -67,7 +67,7 @@ void func_0007AAA0(int *param_1, int param_2)
 {
   int mesh_alloc(...);
   float func_00131760(void);
-  extern float D_001D27EC;
+  extern float float_half;
   extern float D_001D2808;
   extern float float_1_0;
   extern float D_001D31C8;
@@ -88,9 +88,9 @@ void func_0007AAA0(int *param_1, int param_2)
   *(int *)(*(int *)(*param_1 + 4) + 4) = 0;
   *(int *)(*(int *)(*param_1 + 4) + 8) = 0;
   for (uVar4 = 0; uVar4 < 0x3c; uVar4 += 0xc) {
-    *(float *)(uVar4 + *(int *)(*param_1 + 0xc)) = (func_00131760() - D_001D27EC) * D_001D2808;
+    *(float *)(uVar4 + *(int *)(*param_1 + 0xc)) = (func_00131760() - float_half) * D_001D2808;
     *(float *)(*(int *)(*param_1 + 0xc) + 4 + uVar4) = (func_00131760() + float_1_0) * 2.0f;
-    *(float *)(*(int *)(*param_1 + 0xc) + 8 + uVar4) = (func_00131760() - D_001D27EC) * D_001D2808;
+    *(float *)(*(int *)(*param_1 + 0xc) + 8 + uVar4) = (func_00131760() - float_half) * D_001D2808;
   }
   **(int **)(*param_1 + 0x14) = 0x3f018182;
   *(int *)(*(int *)(*param_1 + 0x14) + 4) = 0x3e949495;
@@ -146,18 +146,18 @@ void _func_0007AC20(int param_1, int param_2, int param_3)
 #pragma optimize("", on)
 void func_0007AD30(int param_1) {
  int node_copy_front_matrix(...); extern int D_002FA6E0;
- float func_00131760(void); extern float D_001D27EC,D_001D3E00;
+ float func_00131760(void); extern float float_half,D_001D3E00;
  int iVar1=*(int*)(*(int*)(param_1+0x50)+0x2c);
  __declspec(align(16)) struct { char pad0[32]; float first; char pad[4]; float second; char rest[12]; } local;
  node_copy_front_matrix(*(int*)(D_002FA6E0+0x2c),&local);
  int i=0; do {
   float v=func_00131760();
-  float r=(v-D_001D27EC)*D_001D3E00+local.first;
+  float r=(v-float_half)*D_001D3E00+local.first;
   *(float*)(*(int*)(iVar1+0xc)+i)=r+r;
   r=func_00131760()+1.0f;
   *(float*)(*(int*)(iVar1+0xc)+i+4)=r+r;
   v=func_00131760(); i+=0xc;
-  r=(v-D_001D27EC)*D_001D3E00+local.second;
+  r=(v-float_half)*D_001D3E00+local.second;
   *(float*)(*(int*)(iVar1+0xc)+i-4)=r+r;
  } while(i<0x3c);
 }

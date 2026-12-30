@@ -245,15 +245,15 @@ void _func_000814E0(Emitter **out, int effect)
     int func_0011CE50(...);
     int func_0011CF30(...);
     int func_0011CFC0(...);
-    extern float D_001D27EC, D_001D2B64, D_001D3330, D_001D67AC, D_001D3E00, D_001D2808;
+    extern float float_half, D_001D2B64, D_001D3330, D_001D67AC, D_001D3E00, D_001D2808;
     unsigned int off;
     float r;
 
     *out = (Emitter *)mesh_alloc(10, 10, 1, 4, 1);
     for (off = 0; off < 0x78; off += 0xc) {
-        *(float *)((int)(*out)->pos + off) = func_00131760() - D_001D27EC;
-        *(float *)((int)(*out)->pos + off + 4) = func_00131760() - D_001D27EC;
-        *(float *)((int)(*out)->pos + off + 8) = func_00131760() - D_001D27EC;
+        *(float *)((int)(*out)->pos + off) = func_00131760() - float_half;
+        *(float *)((int)(*out)->pos + off + 4) = func_00131760() - float_half;
+        *(float *)((int)(*out)->pos + off + 8) = func_00131760() - float_half;
         func_0012EA60((void *)((int)(*out)->pos + off));
         *(float *)((int)(*out)->pos + off) = func_00131760() * *(float *)((int)(*out)->pos + off) * D_001D2B64;
         *(float *)((int)(*out)->pos + off + 4) = func_00131760() * *(float *)((int)(*out)->pos + off + 4) * D_001D2B64;

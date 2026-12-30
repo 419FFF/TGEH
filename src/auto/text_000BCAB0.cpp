@@ -151,7 +151,7 @@ extern int D_00314CF4;
 extern int D_00314CF0;
 extern float D_00314CF8;
 extern const float D_001D314C;
-extern const float D_001D27EC;
+extern const float float_half;
 extern const float float_1_0;
 extern const float float_0_0;
 extern const float D_001D286C;
@@ -188,7 +188,7 @@ void func_000BCBB0(void)
 
     if (D_00314CF4 == 2) {
         D_00314CF8 -= D_001D314C;
-        if (D_00314CF8 < D_001D27EC)
+        if (D_00314CF8 < float_half)
             D_00314CF8 = 0.5f;
         node_copy_front_matrix(D_00314BB8[D_00314CF0 * 12][0x2c / 4], pose);
         _func_000BCAB0(D_002EEC10, D_00314CE0, &pose[12], D_00314CF8);
@@ -206,7 +206,7 @@ void func_000BCBB0(void)
     }
     progress = D_00314CD8;
     func_0012F120((unsigned *)view);
-    ease = (Sin((progress - D_001D27EC) * D_001D286C) + float_1_0) * D_001D27EC;
+    ease = (Sin((progress - float_half) * D_001D286C) + float_1_0) * float_half;
     from = D_00314CF0;
     to = D_00314CF4;
     pos[2] = 4.88692191f;

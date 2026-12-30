@@ -8,7 +8,7 @@ void func_00087300(int *emitter, undefined4 ctx)
 {
   int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
   float func_00131760(...),func_0012EA60(...);
-  extern float D_001D27EC,D_001D411C,float_1_0,D_001D2B64;
+  extern float float_half,D_001D411C,float_1_0,D_001D2B64;
   extern float float_30_0;
   extern float D_001D4270;
   extern float D_001D2C00;
@@ -21,9 +21,9 @@ void func_00087300(int *emitter, undefined4 ctx)
   iVar3 = mesh_alloc(10,10,1,4,1);
   *emitter = iVar3;
  for(uVar4=0;uVar4<120;uVar4+=12) {
- *(float *)(*(int *)(*emitter+4)+uVar4)=func_00131760()-D_001D27EC;
- *(float *)(*(int *)(*emitter+4)+uVar4+4)=func_00131760()-D_001D27EC;
- *(float *)(*(int *)(*emitter+4)+uVar4+8)=func_00131760()-D_001D27EC;
+ *(float *)(*(int *)(*emitter+4)+uVar4)=func_00131760()-float_half;
+ *(float *)(*(int *)(*emitter+4)+uVar4+4)=func_00131760()-float_half;
+ *(float *)(*(int *)(*emitter+4)+uVar4+8)=func_00131760()-float_half;
  func_0012EA60((void *)(*(int *)(*emitter+4)+uVar4));
  *(float *)(*(int *)(*emitter+4)+uVar4)=func_00131760()**(float *)(*(int *)(*emitter+4)+uVar4)*float_30_0;
  *(float *)(*(int *)(*emitter+4)+uVar4+4)=func_00131760()**(float *)(*(int *)(*emitter+4)+uVar4+4)*D_001D4270;
@@ -32,9 +32,9 @@ void func_00087300(int *emitter, undefined4 ctx)
  }
  uVar4=0;
  do {
- *(float *)(*(int *)(*emitter+12)+uVar4)=(func_00131760()-D_001D27EC)*D_001D2C00;
+ *(float *)(*(int *)(*emitter+12)+uVar4)=(func_00131760()-float_half)*D_001D2C00;
  *(int *)(*(int *)(*emitter+12)+uVar4+4)=0x3f800000;
- float f=(func_00131760()-D_001D27EC)*D_001D2C00;
+ float f=(func_00131760()-float_half)*D_001D2C00;
  uVar4+=12;
  *(float *)(*(int *)(*emitter+12)+uVar4-4)=f;
  }while(uVar4<120);
@@ -97,7 +97,7 @@ extern void func_0011D290(void (*)(void), int *);
 extern void func_0011D2B0(void (*)(void), int *);
 extern void func_0011D2D0(void (*)(void), int *);
 extern void func_0011D2F0(void (*)(void), int *);
-extern float D_001D6160, D_001D6C2C, D_001D27EC, D_001D2A1C;
+extern float D_001D6160, D_001D6C2C, float_half, D_001D2A1C;
 extern unsigned char D_002FDE6C[12][8];
 extern float D_002FDE68[12][2];
 extern unsigned char D_002FDE6D[12][8];
@@ -107,8 +107,8 @@ void func_00087570(void) {
     int i;
     for (i = 0; i < 12; ++i) {
         D_002FDE6C[i][0] = (unsigned char)(int)(func_00131760() * 31.0f);
-        D_002FDE68[i][0] = (i * D_001D6C2C - D_001D27EC) * D_001D2A1C;
-        D_002FDE6D[i][0] = func_00131760() < D_001D27EC ? 1 : -1;
+        D_002FDE68[i][0] = (i * D_001D6C2C - float_half) * D_001D2A1C;
+        D_002FDE6D[i][0] = func_00131760() < float_half ? 1 : -1;
     }
 }
 

@@ -73,7 +73,7 @@ void _func_000D13B0(void)
   extern char D_0031A9B4, D_0031A954, D_0031A9F4, D_0031A9F5, D_0031AC49;
   extern char D_0031A9A4[];
   extern float D_0031A9B0, frame_time, D_001D2808, D_001D99CC, D_001D28E4, D_0031A9FC, D_0031AA00;
-  extern float D_0031AC70, D_0031AC74, D_001D27EC, D_001D288C;
+  extern float D_0031AC70, D_0031AC74, float_half, D_001D288C;
   extern float D_001E4AC0[], D_001E4ADC[];
   extern int D_0031A9B8, D_0031A9AC, D_0031A9F8, D_0031AA04;
   static int D_0031A9BC;
@@ -158,7 +158,7 @@ void _func_000D13B0(void)
       D_0031AC70 += D_0031A9FC * 0.25f;
       D_0031AC74 += D_0031AA00 * 0.25f;
     }
-    if ((float)(*(Ent_D13B0 **)(D_00307D08 + 0x10))[D_00313A88].s > D_001D27EC)
+    if ((float)(*(Ent_D13B0 **)(D_00307D08 + 0x10))[D_00313A88].s > float_half)
       func_000CB1F0(D_0031A9BC);
     if (D_0031A9F8 != 0)
       break;
@@ -172,11 +172,11 @@ void _func_000D13B0(void)
     }
     if (D_0031A9F8 != 0)
       break;
-    if ((*(Ent_D13B0 **)(D_00307D08 + 0x10))[D_00313B34].f > D_001D27EC)
+    if ((*(Ent_D13B0 **)(D_00307D08 + 0x10))[D_00313B34].f > float_half)
       func_000CAFA0(D_0031A9BC, -1, 0);
     else if ((*(Ent_D13B0 **)(D_00307D08 + 0x10))[D_00313B34].f < D_001D288C)
       func_000CAFA0(D_0031A9BC, 1, 0);
-    else if ((*(Ent_D13B0 **)(D_00307D08 + 0x10))[D_00313AD0].f > D_001D27EC)
+    else if ((*(Ent_D13B0 **)(D_00307D08 + 0x10))[D_00313AD0].f > float_half)
       func_000CAFA0(D_0031A9BC, 0, -1);
     else if ((*(Ent_D13B0 **)(D_00307D08 + 0x10))[D_00313AD0].f < D_001D288C)
       func_000CAFA0(D_0031A9BC, 0, 1);

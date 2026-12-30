@@ -1,7 +1,7 @@
 /* 12 functions from 0x0007F4C0 to 0x0008017C, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
-extern float _D_001D27EC,_D_001D4270,_D_001D2BB4,float_1_0,_D_001D2804;
+extern float float_half,_D_001D4270,_D_001D2BB4,float_1_0,_D_001D2804;
 longdouble _func_00131760(...);
 float _func_0012EA60(...);
 struct SpVert { float pos[3]; unsigned char col[4]; unsigned q[4]; float f20, f24; int i28; int pad; };
@@ -166,9 +166,9 @@ void func_0007F8D0(int *out, undefined4 obj)
 
   *out = mesh_alloc(10, 10, 1, 4, 1);
   for (off = 0; off < 0x78; off += 0xc) {
-    *(float *)(off + *(int *)(*out + 4)) = (float)_func_00131760() - _D_001D27EC;
-    *(float *)(*(int *)(*out + 4) + 4 + off) = (float)_func_00131760() - _D_001D27EC;
-    *(float *)(*(int *)(*out + 4) + 8 + off) = (float)_func_00131760() - _D_001D27EC;
+    *(float *)(off + *(int *)(*out + 4)) = (float)_func_00131760() - float_half;
+    *(float *)(*(int *)(*out + 4) + 4 + off) = (float)_func_00131760() - float_half;
+    *(float *)(*(int *)(*out + 4) + 8 + off) = (float)_func_00131760() - float_half;
     _func_0012EA60((float *)(*(int *)(*out + 4) + off));
     *(float *)(*(int *)(*out + 4) + off) = (float)_func_00131760() * *(float *)(*(int *)(*out + 4) + off) * _D_001D4270;
     *(float *)(*(int *)(*out + 4) + 4 + off) = (float)_func_00131760() * *(float *)(*(int *)(*out + 4) + 4 + off) * _D_001D4270;
@@ -262,7 +262,7 @@ void func_0007FD60(int *effect, unsigned int handle)
 {
   int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...), func_0012EA60(...);
-  extern float D_001D27EC, D_001D4270, D_001D2BB4, float_1_0, D_001D313C;
+  extern float float_half, D_001D4270, D_001D2BB4, float_1_0, D_001D313C;
   unsigned int i;
 #define SRC(o) (*(float *)(*(int *)(*effect + 4) + (o)))
 #define DST(o) (*(float *)(*(int *)(*effect + 12) + (o)))
@@ -272,9 +272,9 @@ void func_0007FD60(int *effect, unsigned int handle)
 #define ONE(n) *(int *)&DST((n) * 4) = 0x3f800000;
   *effect = mesh_alloc(10, 10, 1, 4, 1);
   for (i = 0; i < 0x78; i += 0xc) {
-    SRC(i) = func_00131760() - D_001D27EC;
-    SRC(i + 4) = func_00131760() - D_001D27EC;
-    SRC(i + 8) = func_00131760() - D_001D27EC;
+    SRC(i) = func_00131760() - float_half;
+    SRC(i + 4) = func_00131760() - float_half;
+    SRC(i + 8) = func_00131760() - float_half;
     func_0012EA60(*(int *)(*effect + 4) + i);
     SRC(i) = (float)(func_00131760() * (double)SRC(i) * D_001D4270);
     SRC(i + 4) = (float)(func_00131760() * (double)SRC(i + 4) * D_001D4270);

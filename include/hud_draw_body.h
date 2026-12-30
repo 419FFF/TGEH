@@ -266,7 +266,7 @@
         node_set_matrix(obj, matrix.m, 0);
         node_commit_matrix(obj);
         float local[4], offset[4];
-        local[0] = (D_00312740 - D_001D27EC) * D_001D27FC;
+        local[0] = (D_00312740 - float_half) * D_001D27FC;
         local[1] = 0;
         local[2] = 0;
         local[3] = 1;

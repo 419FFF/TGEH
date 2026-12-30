@@ -152,7 +152,7 @@ void _func_00084E80(int *system, int emitter)
 #pragma optimize("", on)
 void func_000850A0(int param_1, int *param_2)
 {
-  extern float D_001D27EC;
+  extern float float_half;
   extern float D_001D2B64;
   extern float D_001D2A14;
   extern float D_001D2A2C;
@@ -166,10 +166,10 @@ void func_000850A0(int param_1, int *param_2)
   {
     for (i = 0; i < 0xf0; i += 0xc)
     {
-      *((float *) (i + (*((int *) (iVar2 + 0xc))))) = (func_00131760() - D_001D27EC) * D_001D2B64;
+      *((float *) (i + (*((int *) (iVar2 + 0xc))))) = (func_00131760() - float_half) * D_001D2B64;
       float a = func_00131760();
       *((float *) (((*((int *) (iVar2 + 0xc))) + 4) + i)) = a + ((float) a);
-      *((float *) (((*((int *) (iVar2 + 0xc))) + 8) + i)) = (func_00131760() - D_001D27EC) * D_001D2B64;
+      *((float *) (((*((int *) (iVar2 + 0xc))) + 8) + i)) = (func_00131760() - float_half) * D_001D2B64;
     }
 
     for (i = 0; i < 0x28; i += 8)
@@ -183,10 +183,10 @@ void func_000850A0(int param_1, int *param_2)
   }
   for (i = 0; i < 0xf0; i += 0xc)
   {
-    *((float *) (i + (*((int *) (iVar2 + 0xc))))) = (func_00131760() - D_001D27EC) * D_001D31C8;
+    *((float *) (i + (*((int *) (iVar2 + 0xc))))) = (func_00131760() - float_half) * D_001D31C8;
     float a = func_00131760();
     *((float *) (((*((int *) (iVar2 + 0xc))) + 4) + i)) = a + a;
-    *((float *) (((*((int *) (iVar2 + 0xc))) + 8) + i)) = (func_00131760() - D_001D27EC) * D_001D31C8;
+    *((float *) (((*((int *) (iVar2 + 0xc))) + 8) + i)) = (func_00131760() - float_half) * D_001D31C8;
   }
 
   for (i = 0; i < 0x28; i += 8)
@@ -310,7 +310,7 @@ void func_000854E0(int param_1, int result)
   extern char D_002FDD74, D_002FDD84;
   int node_copy_front_matrix(...), node_unlink(...), node_set_matrix(...), node_commit_matrix(...), node_get_scene(...), node_link(...), func_0011E3A0(...), particle_system_restart(...);
   float func_00131760(void);
-  extern float float_0_1, D_001D29D8, D_001D2C00, D_001D27EC, D_001D28C0, float_1_0;
+  extern float float_0_1, D_001D29D8, D_001D2C00, float_half, D_001D28C0, float_1_0;
   unsigned int best = 999999999;
   int *slot = 0;
   __declspec(align(16)) char xform[64];
@@ -353,13 +353,13 @@ void func_000854E0(int param_1, int result)
     case 10:
       *(int *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 0) = 0x3f800000;
       *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 4) = func_00131760() * float_0_1 + D_001D29D8;
-      *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 8) = func_00131760() * float_0_1 + D_001D27EC;
+      *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 8) = func_00131760() * float_0_1 + float_half;
       *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 12) = func_00131760() * D_001D2C00 + float_0_1;
       break;
     default:
-      *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 0) = func_00131760() * D_001D2C00 + D_001D27EC;
-      *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 4) = func_00131760() * D_001D2C00 + D_001D27EC;
-      *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 8) = func_00131760() * D_001D2C00 + D_001D27EC;
+      *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 0) = func_00131760() * D_001D2C00 + float_half;
+      *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 4) = func_00131760() * D_001D2C00 + float_half;
+      *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 8) = func_00131760() * D_001D2C00 + float_half;
       *(float *)(*(int *)(*(int *)(*(int *)(actor + 0x50) + 0x2c) + 0x14) + 12) = func_00131760() * D_001D2C00 + float_0_1;
       break;
     }

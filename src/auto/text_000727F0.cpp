@@ -476,7 +476,7 @@ extern float D_002FA520;
 extern float D_001D3E00;
 extern float D_001D2C00;
 extern float float_1_0;
-extern float D_001D27EC;
+extern float float_half;
 extern unsigned char D_002FA5BB;
 extern char D_001D4E88;
 
@@ -508,7 +508,7 @@ void _func_000737F0(void *label, float x, float y, int selected)
   }
   str += 2;
  } else if (selected) {
-  _func_00120E70(1,(float)(((longdouble)*(volatile float *)&D_002FA520+float_1_0)*D_001D27EC),(float)((longdouble)*(volatile float *)&D_002FA520*D_001D3E00+D_001D2C00),.7f);
+  _func_00120E70(1,(float)(((longdouble)*(volatile float *)&D_002FA520+float_1_0)*float_half),(float)((longdouble)*(volatile float *)&D_002FA520*D_001D3E00+D_001D2C00),.7f);
   D_002FA524 = selected;
  }
  _func_00121990(&D_001D4E88,str); D_0032B70C = 0; _func_000688D0(); D_002FA5BB = 0;

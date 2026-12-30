@@ -52,7 +52,7 @@ void func_000E7E40(Obj_E7E40 *o)
 {
   extern char D_001DC518, D_001DC50C, D_001D7074, D_001DC4F4, D_001D5010, D_001DC4D8;
   extern float float_1_0, D_001D2A18, frame_time, D_001D27F8, D_001D27FC, D_001D504C;
-  extern float D_001D2B64, float_0_0, D_001D9B6C, D_001D27EC, D_00323E44, D_001D31C8;
+  extern float D_001D2B64, float_0_0, D_001D9B6C, float_half, D_00323E44, D_001D31C8;
   extern int D_003234E4, D_003234E0;
   extern float D_003234E8;
   int sound_find(...);
@@ -139,16 +139,16 @@ void func_000E7E40(Obj_E7E40 *o)
     }
     break;
   case 8:
-    if (o->timer > D_001D27EC)
+    if (o->timer > float_half)
       o->state = 0;
     break;
   }
   draw_mat = o->mat;
   draw_mat.m[13] = draw_mat.m[13] - o->height;
   if (o->state == 4 && D_00323E44 > float_0_0) {
-    draw_mat.m[12] = (func_00131760() - D_001D27EC) * D_00323E44 * 10.0f + draw_mat.m[12];
-    draw_mat.m[13] = (func_00131760() - D_001D27EC) * D_00323E44 * 10.0f + draw_mat.m[13];
-    draw_mat.m[14] = (func_00131760() - D_001D27EC) * D_00323E44 * 10.0f + draw_mat.m[14];
+    draw_mat.m[12] = (func_00131760() - float_half) * D_00323E44 * 10.0f + draw_mat.m[12];
+    draw_mat.m[13] = (func_00131760() - float_half) * D_00323E44 * 10.0f + draw_mat.m[13];
+    draw_mat.m[14] = (func_00131760() - float_half) * D_00323E44 * 10.0f + draw_mat.m[14];
   }
   node_set_matrix(*(int *)(o->ent + 0x2c), &draw_mat, 0);
 }

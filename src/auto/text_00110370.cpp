@@ -507,7 +507,7 @@ bool func_00111380(undefined4 transform, int param_2, undefined4 *param_3)
   extern unsigned char D_001E7CB0;
   char func_00110940(float,float,float,float);
   void vec3_scale(void*,void*,float);
-  extern float D_001D27EC;
+  extern float float_half;
   TriVec *box = (TriVec *)param_2;
   TriVec *boxAxes = (TriVec *)&D_001E7CB0;
   TriVec4 *tri = (TriVec4 *)param_3;

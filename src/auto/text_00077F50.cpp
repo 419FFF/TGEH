@@ -184,7 +184,7 @@ void func_00078540(int *mesh, int emitter)
   float Sin(float);
   float Cos(float);
   extern float D_001D27AC, D_001D4270, D_001D31C8, D_001D27D4, D_001D2808, float_1_0, D_001D2A14;
-  extern float float_0_1, D_001D29D8, D_001D27EC, D_001D2C00;
+  extern float float_0_1, D_001D29D8, float_half, D_001D2C00;
   unsigned int i;
 
   *mesh = mesh_alloc(15, 10, 1, 5, 1);
@@ -201,7 +201,7 @@ void func_00078540(int *mesh, int emitter)
   }
   *(unsigned int *)(*(int *)(*mesh + 20)) = 0x3f800000;
   *(float *)(*(int *)(*mesh + 20) + 4) = func_00131760() * float_0_1 + D_001D29D8;
-  *(float *)(*(int *)(*mesh + 20) + 8) = func_00131760() * float_0_1 + D_001D27EC;
+  *(float *)(*(int *)(*mesh + 20) + 8) = func_00131760() * float_0_1 + float_half;
   *(float *)(*(int *)(*mesh + 20) + 12) = (func_00131760() + float_1_0) * D_001D2C00;
   for (i = 0; i < 40; i += 8) {
     *(float *)(*(int *)(*mesh + 28) + i + 4) = (func_00131760() + float_1_0) * D_001D2A14;
@@ -245,7 +245,7 @@ void _func_000787B0(int *mesh, int q)
   int func_0011CE50(int, float, float, float, float);
   int func_0011CFC0(int, float);
   float func_00131760(...);
-  extern float D_001D54E4, D_001D2A14, D_001D3F8C, float_1_0, D_001D2808, float_0_1, D_001D27EC, D_001D2B64, frame_time, D_001D64CC, D_001D2B60;
+  extern float D_001D54E4, D_001D2A14, D_001D3F8C, float_1_0, D_001D2808, float_0_1, float_half, D_001D2B64, frame_time, D_001D64CC, D_001D2B60;
   unsigned int i;
   float *c;
   *mesh = mesh_alloc(0x19, 0x19, 1, 5, 1);
@@ -266,7 +266,7 @@ void _func_000787B0(int *mesh, int q)
     *(float *)(*(int *)(*mesh + 12) + i - 4) = f;
   } while (i < 300);
   *(int *)(*(int *)(*mesh + 20)) = 0x3f19999a;
-  *(float *)(*(int *)(*mesh + 20) + 4) = func_00131760() * float_0_1 + D_001D27EC;
+  *(float *)(*(int *)(*mesh + 20) + 4) = func_00131760() * float_0_1 + float_half;
   *(float *)(*(int *)(*mesh + 20) + 8) = (func_00131760() + float_1_0) * float_0_1;
   *(int *)(*(int *)(*mesh + 20) + 12) = 0x3f800000;
   i = 0;

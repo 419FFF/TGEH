@@ -216,14 +216,14 @@ void _func_0007C520(int *mesh, void *emitter)
   int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...);
   float func_0012EA60(...);
-  extern float _D_001D27EC, _D_001D4270, _D_001D2BB4, float_1_0, _D_001D5D00;
+  extern float float_half, _D_001D4270, _D_001D2BB4, float_1_0, _D_001D5D00;
   unsigned int i;
 
   *mesh = mesh_alloc(10, 10, 1, 4, 1);
   for (i = 0; i < 120; i += 12) {
-    *(float *)(*(int *)(*mesh + 4) + i) = func_00131760() - _D_001D27EC;
-    *(float *)(*(int *)(*mesh + 4) + i + 4) = func_00131760() - _D_001D27EC;
-    *(float *)(*(int *)(*mesh + 4) + i + 8) = func_00131760() - _D_001D27EC;
+    *(float *)(*(int *)(*mesh + 4) + i) = func_00131760() - float_half;
+    *(float *)(*(int *)(*mesh + 4) + i + 4) = func_00131760() - float_half;
+    *(float *)(*(int *)(*mesh + 4) + i + 8) = func_00131760() - float_half;
     func_0012EA60((void *)(*(int *)(*mesh + 4) + i));
     *(float *)(*(int *)(*mesh + 4) + i) = func_00131760() * *(float *)(*(int *)(*mesh + 4) + i) * _D_001D4270;
     *(float *)(*(int *)(*mesh + 4) + i + 4) = func_00131760() * *(float *)(*(int *)(*mesh + 4) + i + 4) * _D_001D4270;
@@ -390,14 +390,14 @@ void _func_0007CA00(int *out, void *effect)
   int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...);
   float func_0012EA60(...);
-  extern float _D_001D27EC, _D_001D27D4, _D_001D28C0, _D_001D386C, float_30_0, _D_001D2B60;
+  extern float float_half, _D_001D27D4, _D_001D28C0, _D_001D386C, float_30_0, _D_001D2B60;
   unsigned int off;
 
   *out = mesh_alloc(20, 20, 1, 4, 1);
   for (off = 0; off < 240; off += 12) {
-    *(float *)(*(int *)(*out + 4) + off) = func_00131760() - _D_001D27EC;
-    *(float *)(*(int *)(*out + 4) + off + 4) = func_00131760() - _D_001D27EC;
-    *(float *)(*(int *)(*out + 4) + off + 8) = func_00131760() - _D_001D27EC;
+    *(float *)(*(int *)(*out + 4) + off) = func_00131760() - float_half;
+    *(float *)(*(int *)(*out + 4) + off + 4) = func_00131760() - float_half;
+    *(float *)(*(int *)(*out + 4) + off + 8) = func_00131760() - float_half;
     func_0012EA60((void *)(*(int *)(*out + 4) + off));
     *(float *)(*(int *)(*out + 4) + off) = func_00131760() * *(float *)(*(int *)(*out + 4) + off) * _D_001D27D4;
     *(float *)(*(int *)(*out + 4) + off + 4) = func_00131760() * *(float *)(*(int *)(*out + 4) + off + 4) * _D_001D27D4;

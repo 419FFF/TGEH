@@ -65,7 +65,7 @@ extern float D_002EE848, D_002EE84C, D_002EEA88, D_002EEA8C, D_002EEA90;
 extern int D_002EE850;
 extern int D_003080B8[16];
 extern int g_player, D_003227D0, D_003080FC;
-extern float frame_time, D_001D27EC, float_0_0, float_1_0, D_001D2B64, g_game_time, D_002EEA9C, D_001D3B18, D_001E3A48, D_001D2808, D_001D29F4, D_001D290C;
+extern float frame_time, float_half, float_0_0, float_1_0, D_001D2B64, g_game_time, D_002EEA9C, D_001D3B18, D_001E3A48, D_001D2808, D_001D29F4, D_001D290C;
 extern char D_002EE758, D_00307CF8, D_002EEAAC, D_002EDDA0;
 extern unsigned char D_0031151C, D_00311512;
 extern void (*g_objectEventCallback)(void *);
@@ -108,7 +108,7 @@ void _func_00042590(int a)
     MatrixStore(s + 0x14, s + 4);
     if (s[0x77] != (int)0xbf800000) {
         ((float *)s)[0x77] = frame_time + ((float *)s)[0x77];
-        if (((float *)s)[0x77] > D_001D27EC)
+        if (((float *)s)[0x77] > float_half)
             s[0x77] = 0xbf800000;
     }
     func_000696A0(s + 0x10, 500.0f, &D_002EDDE8, a);

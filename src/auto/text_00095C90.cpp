@@ -417,7 +417,7 @@ void func_00096950(int *mesh_ref, int handle)
 {
   int mesh_alloc(...), particle_clear_channels(...), func_0011CE20(...), func_0011CE10(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...), particle_set_channel_range(...), func_00131310(...);
   float func_00131760(...);
-  extern float float_0_0, D_001D27EC, D_001D3418, D_001D27F4, float_1_0, D_001D515C, D_001D3F50, D_001D2C00, D_001D29D8, D_001D31C8, D_001D605C;
+  extern float float_0_0, float_half, D_001D3418, D_001D27F4, float_1_0, D_001D515C, D_001D3F50, D_001D2C00, D_001D29D8, D_001D31C8, D_001D605C;
   unsigned int i;
   /* Builds a particle effect: allocates its mesh block, then fills the vertex,
      index, colour and UV arrays with random values and sets its default state. */
@@ -429,7 +429,7 @@ void func_00096950(int *mesh_ref, int handle)
     do
       f -= func_00131760();
     while (f > float_0_0);
-    *(float *)(*(int *)(*mesh_ref + 4) + i) = (func_00131760() - D_001D27EC) * D_001D3418;
+    *(float *)(*(int *)(*mesh_ref + 4) + i) = (func_00131760() - float_half) * D_001D3418;
     i += 12;
     *(int *)(*(int *)(*mesh_ref + 4) + i - 8) = 0;
     *(int *)(*(int *)(*mesh_ref + 4) + i - 4) = 0;
@@ -443,7 +443,7 @@ void func_00096950(int *mesh_ref, int handle)
     {
       *(int *)(*(int *)(*mesh_ref + 12) + i) = 0;
       *(float *)(*(int *)(*mesh_ref + 12) + i + 4) = func_00131760() * D_001D27F4 + float_1_0;
-      *(float *)(*(int *)(*mesh_ref + 12) + i + 8) = func_00131760() * D_001D515C + D_001D27EC;
+      *(float *)(*(int *)(*mesh_ref + 12) + i + 8) = func_00131760() * D_001D515C + float_half;
     }
     else
     {
@@ -517,7 +517,7 @@ void func_00096BB0(int *effect_out, int handle)
   float func_00131760(void);
   float Cos(float);
   extern float float_0_0;
-  extern float D_001D27EC;
+  extern float float_half;
   extern float D_001D27FC;
   extern float D_001D27AC;
   extern float float_1_0;
@@ -543,7 +543,7 @@ void func_00096BB0(int *effect_out, int handle)
     do {
       t = t - func_00131760();
     } while (t > float_0_0);
-    (*obj)->a[i].x = (func_00131760() - D_001D27EC) * D_001D27FC;
+    (*obj)->a[i].x = (func_00131760() - float_half) * D_001D27FC;
     *(int *)&(*obj)->a[i].y = 0;
     *(int *)&(*obj)->a[i].z = 0;
   }

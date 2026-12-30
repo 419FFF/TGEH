@@ -156,7 +156,7 @@ void func_000A8790(void) {
 void func_000A87A0(void)
 {
   extern int D_00312D8C, D_00312DAC, D_00312DA8, D_00312DA4, D_00312D90;
-  extern float D_00312DB0, D_001D27EC;
+  extern float D_00312DB0, float_half;
   extern char D_001D7AEC, D_001D7AD8;
   int func_000B57F0(...);
   void node_set_enabled(int, int);

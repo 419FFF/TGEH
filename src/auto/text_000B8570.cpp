@@ -66,7 +66,7 @@ static __forceinline char *CurEnt_B8570(char *base)
 void func_000B8570(void)
 {
   extern float frame_time;
-  extern float D_001D27EC;
+  extern float float_half;
   extern float D_001D8FAC;
   extern float D_001D4C98;
   extern float D_001E4758[];
@@ -119,7 +119,7 @@ void func_000B8570(void)
       {
         D_003142EC = (float) (frame_time + D_003142EC);
         no_hit = 0;
-        if (!D_003142E8 && D_003142EC > D_001D27EC)
+        if (!D_003142E8 && D_003142EC > float_half)
         {
           D_003142E8 = 1;
           marker = find_object_by_name(&D_001D8FD4);

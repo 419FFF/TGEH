@@ -6,7 +6,7 @@ extern int g_player;
 extern float float_0_0;
 extern float frame_time;
 extern float D_001D505C;
-extern float D_001D27EC;
+extern float float_half;
 extern float D_001D35A0;
 extern float D_001D359C;
 extern float float_0_1;
@@ -187,7 +187,7 @@ void _func_00051E50(int object, int q) {
     case 0x80:
         d = func_00012070(QF(0x158), QF(0x130));
         if (!*(char *)(q + 0x12d))
-            d = d * D_001D27EC;
+            d = d * float_half;
         if (d > D_001D35A0)
             QF(0x158) = QF(0x158) + 0.16f;
         else if (d < D_001D359C)

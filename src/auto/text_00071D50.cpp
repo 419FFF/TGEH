@@ -19,7 +19,7 @@ static __declspec(noinline) void func_000598D0(const char *a, const char *b, con
 
 extern float _D_001D527C;
 extern float _D_001D27B4;
-extern float _D_001D27EC;
+extern float float_half;
 extern float _D_001D2E1C;
 extern void func_00120F60(float);
 extern void func_00120F70(float);

@@ -47,7 +47,7 @@ void _func_00064F40(void)
 {
   extern float float_0_1, D_001D55C0, D_002F7700, D_002F7704, D_002F7708;
   extern float D_002F7724, D_002F7728, D_002F772C, D_002F76F0, D_002F76F4, D_002F76F8, D_001D27F0, D_001E3CA4;
-  extern float D_001E3BEC, D_001D27EC, D_001D55BC, D_001D55B8, D_001E3BE0, D_001D31C8, D_001D55B4, D_001D55B0;
+  extern float D_001E3BEC, float_half, D_001D55BC, D_001D55B8, D_001E3BE0, D_001D31C8, D_001D55B4, D_001D55B0;
   extern float D_001D55AC, float_1_0, float_0_0;
   extern int keyframe_target, keyframe_node;
   extern char D_001E3B48[], D_001E3C00[], D_001D5598[], D_002F76B0[];
@@ -102,9 +102,9 @@ void _func_00064F40(void)
     } else {
       keyframe_time += 0.0299999993f;
       if (keyframe_time > float_1_0) keyframe_time = 1.0f;
-      float t = (Cos((keyframe_time + 1.0f) * D_001D27F0) + float_1_0) * D_001D27EC;
+      float t = (Cos((keyframe_time + 1.0f) * D_001D27F0) + float_1_0) * float_half;
       D_002F7708 = (D_001E3CA4 - D_001E3BEC) * t + D_001E3BEC;
-      D_002F772C = (Cos(keyframe_time * 3.14159012f - D_001D55BC) + float_1_0) * D_001D27EC * 0.0700000003f + D_001E3BE0;
+      D_002F772C = (Cos(keyframe_time * 3.14159012f - D_001D55BC) + float_1_0) * float_half * 0.0700000003f + D_001E3BE0;
     }
   }
   if (keyframe_state == 3) {

@@ -13,7 +13,7 @@ void _func_0007ADC0(int *param_1, int param_2)
 {
   int mesh_alloc(...);
   float func_00131760(void);
-  extern float D_001D27EC;
+  extern float float_half;
   extern float D_001D2808;
   extern float D_001D27D4;
   extern float D_001D2A2C;
@@ -35,9 +35,9 @@ void _func_0007ADC0(int *param_1, int param_2)
   *(int *)(*(int *)(*param_1 + 4) + 4) = 0;
   *(int *)(*(int *)(*param_1 + 4) + 8) = 0;
   for (uVar4 = 0; uVar4 < 0x3c; uVar4 += 0xc) {
-    *(float *)(uVar4 + *(int *)(*param_1 + 0xc)) = (func_00131760() - D_001D27EC) * D_001D2B64;
+    *(float *)(uVar4 + *(int *)(*param_1 + 0xc)) = (func_00131760() - float_half) * D_001D2B64;
     *(float *)(*(int *)(*param_1 + 0xc) + 4 + uVar4) = func_00131760() * D_001D2A2C + D_001D2A14;
-    *(float *)(*(int *)(*param_1 + 0xc) + 8 + uVar4) = (func_00131760() - D_001D27EC) * D_001D2B64;
+    *(float *)(*(int *)(*param_1 + 0xc) + 8 + uVar4) = (func_00131760() - float_half) * D_001D2B64;
   }
   **(int **)(*param_1 + 0x14) = 0x3f018182;
   *(int *)(*(int *)(*param_1 + 0x14) + 4) = 0x3e949495;
@@ -92,15 +92,15 @@ void _func_0007AF50(int s, int arg)
 
 void func_0007B080(int param_1) {
  int node_copy_front_matrix(...); extern int D_002FA6D0;
- float func_00131760(void); extern float D_001D27EC,D_001D3E00,D_001D65B4;
+ float func_00131760(void); extern float float_half,D_001D3E00,D_001D65B4;
  int iVar1=*(int*)(*(int*)(param_1+0x50)+0x2c);
  __declspec(align(16)) struct { float first; char pad[4]; float second; char rest[48]; } local;
  node_copy_front_matrix(*(int*)(D_002FA6D0+0x2c),&local.first);
  int i=0; do {
  float v=func_00131760();
- *(float*)(*(int*)(iVar1+0xc)+i)=((v-D_001D27EC)*D_001D3E00+local.first)*D_001D65B4;
+ *(float*)(*(int*)(iVar1+0xc)+i)=((v-float_half)*D_001D3E00+local.first)*D_001D65B4;
  v=func_00131760(); i+=0xc;
- *(float*)(*(int*)(iVar1+0xc)+i-4)=((v-D_001D27EC)*D_001D3E00+local.second)*D_001D65B4;
+ *(float*)(*(int*)(iVar1+0xc)+i-4)=((v-float_half)*D_001D3E00+local.second)*D_001D65B4;
  } while(i<0x3c);
 }
 

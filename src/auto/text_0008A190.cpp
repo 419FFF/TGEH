@@ -77,22 +77,22 @@ void build_random_mesh(int *mesh_out, unsigned render_state)
 {
   int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...);
-  extern float D_001D27EC, D_001D35FC, D_001D35F8, D_001D2B64, float_1_0, D_001D313C, D_001D411C;
+  extern float float_half, D_001D35FC, D_001D35F8, D_001D2B64, float_1_0, D_001D313C, D_001D411C;
   unsigned i;
 
   *mesh_out = mesh_alloc(20, 20, 1, 8, 1);
   i = 0;
   do {
-    *(float *)(*(int *)(*mesh_out + 4) + i) = (func_00131760() - D_001D27EC) * D_001D35FC;
-    float f = (func_00131760() - D_001D27EC) * D_001D35FC + D_001D35F8;
+    *(float *)(*(int *)(*mesh_out + 4) + i) = (func_00131760() - float_half) * D_001D35FC;
+    float f = (func_00131760() - float_half) * D_001D35FC + D_001D35F8;
     i += 12;
     *(float *)(*(int *)(*mesh_out + 4) + i - 8) = f;
     *(unsigned *)(*(int *)(*mesh_out + 4) + i - 4) = 0;
   } while (i < 240);
   i = 0;
   do {
-    *(float *)(*(int *)(*mesh_out + 12) + i) = (func_00131760() - D_001D27EC) * D_001D2B64;
-    float f = ((func_00131760() - D_001D27EC) + float_1_0) * D_001D2B64;
+    *(float *)(*(int *)(*mesh_out + 12) + i) = (func_00131760() - float_half) * D_001D2B64;
+    float f = ((func_00131760() - float_half) + float_1_0) * D_001D2B64;
     i += 12;
     *(float *)(*(int *)(*mesh_out + 12) + i - 8) = f;
     *(unsigned *)(*(int *)(*mesh_out + 12) + i - 4) = 0x40200000;
@@ -160,7 +160,7 @@ void func_0008A5A0(void) {
 /* Creates the emitter object at *emitter_ref and fills its buffers: 20 particles with random
    positions and velocities, unit colours, a random size table and the default state, then hands
    the emitter to the setup calls with the given handle. */
-void particle_emitter_init(int *emitter_ref, undefined4 handle){int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...); float func_00131760(...); float func_0012EA60(...); extern float _D_001D27EC,_D_001D5444,_D_001D4270,_D_001D3AE0,_D_001D313C,_D_001D6E28; unsigned int i; unsigned int j; *emitter_ref=mesh_alloc(20,20,1,4,1); for(i=0;i<240;i+=12){*(float *)(*(int *)(*emitter_ref+4)+i)=func_00131760()-_D_001D27EC;*(float *)(*(int *)(*emitter_ref+4)+i+4)=func_00131760()-_D_001D27EC;*(float *)(*(int *)(*emitter_ref+4)+i+8)=func_00131760()-_D_001D27EC;func_0012EA60((void *)(*(int *)(*emitter_ref+4)+i));*(float *)(*(int *)(*emitter_ref+4)+i)=func_00131760()**(float *)(*(int *)(*emitter_ref+4)+i)*_D_001D5444;*(float *)(*(int *)(*emitter_ref+4)+i+4)=func_00131760()**(float *)(*(int *)(*emitter_ref+4)+i+4)*_D_001D5444;*(float *)(*(int *)(*emitter_ref+4)+i+8)=func_00131760()**(float *)(*(int *)(*emitter_ref+4)+i+8)*_D_001D4270;}
+void particle_emitter_init(int *emitter_ref, undefined4 handle){int mesh_alloc(...),particle_clear_channels(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...); float func_00131760(...); float func_0012EA60(...); extern float float_half,_D_001D5444,_D_001D4270,_D_001D3AE0,_D_001D313C,_D_001D6E28; unsigned int i; unsigned int j; *emitter_ref=mesh_alloc(20,20,1,4,1); for(i=0;i<240;i+=12){*(float *)(*(int *)(*emitter_ref+4)+i)=func_00131760()-float_half;*(float *)(*(int *)(*emitter_ref+4)+i+4)=func_00131760()-float_half;*(float *)(*(int *)(*emitter_ref+4)+i+8)=func_00131760()-float_half;func_0012EA60((void *)(*(int *)(*emitter_ref+4)+i));*(float *)(*(int *)(*emitter_ref+4)+i)=func_00131760()**(float *)(*(int *)(*emitter_ref+4)+i)*_D_001D5444;*(float *)(*(int *)(*emitter_ref+4)+i+4)=func_00131760()**(float *)(*(int *)(*emitter_ref+4)+i+4)*_D_001D5444;*(float *)(*(int *)(*emitter_ref+4)+i+8)=func_00131760()**(float *)(*(int *)(*emitter_ref+4)+i+8)*_D_001D4270;}
  for(j=0;j<20;j++){
   ((float *)*(int *)(*emitter_ref+12))[j*3]=(float)-((double)((float *)*(int *)(*emitter_ref+4))[j*3]*_D_001D3AE0);
   ((float *)*(int *)(*emitter_ref+12))[j*3+1]=(float)-((double)((float *)*(int *)(*emitter_ref+4))[j*3+1]*_D_001D3AE0);
@@ -199,14 +199,14 @@ void _func_0008AA00(int *out, undefined4 effect)
     int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
     float func_00131760(...);
     float func_0012EA60(...);
-    extern float _D_001D27EC, _D_001D4270, float_1_0, float_30_0;
+    extern float float_half, _D_001D4270, float_1_0, float_30_0;
     unsigned int off;
 
     *out = mesh_alloc(20, 20, 1, 4, 1);
     for (off = 0; off < 240; off += 12) {
-        *(float *)(*(int *)(*out + 4) + off) = func_00131760() - _D_001D27EC;
-        *(float *)(*(int *)(*out + 4) + off + 4) = func_00131760() - _D_001D27EC;
-        *(float *)(*(int *)(*out + 4) + off + 8) = func_00131760() - _D_001D27EC;
+        *(float *)(*(int *)(*out + 4) + off) = func_00131760() - float_half;
+        *(float *)(*(int *)(*out + 4) + off + 4) = func_00131760() - float_half;
+        *(float *)(*(int *)(*out + 4) + off + 8) = func_00131760() - float_half;
         func_0012EA60((void *)(*(int *)(*out + 4) + off));
         *(float *)(*(int *)(*out + 4) + off) = func_00131760() * *(float *)(*(int *)(*out + 4) + off) * _D_001D4270;
         *(float *)(*(int *)(*out + 4) + off + 4) = func_00131760() * *(float *)(*(int *)(*out + 4) + off + 4) * _D_001D4270;

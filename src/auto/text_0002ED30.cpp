@@ -641,7 +641,7 @@ void actor_update_ik_targets(int actor)
   char func_000A21A0(...);
   extern char D_001D3D68;
   int func_000A1D10(...);
-  extern float D_001D27EC;
+  extern float float_half;
   extern char str_animation_frames_step_up;
   int vec3_add(...);
   int vec3_scale_in_place(...);
@@ -705,10 +705,10 @@ void actor_update_ik_targets(int actor)
     func_000A1D10(*(int *)(iVar2 + 0x238), 1, *(int *)(iVar8 + 4), *(int *)(iVar8 + 4), *(int *)(iVar8 + 8), 0);
     mesh_get_bone_matrix(*(int *)(*(int *)(*(int *)(iVar2 + 0x238) + 0x18) + 0x34), *(int *)(iVar2 + 0x1cc), lhand);
     mesh_get_bone_matrix(*(int *)(*(int *)(*(int *)(iVar2 + 0x238) + 0x18) + 0x34), *(int *)(iVar2 + 0x1c8), rhand);
-    /* hand midpoint, scaled by D_001D27EC */
-    *(float *)(iVar2 + 0xe0) = (rhand[12] + lhand[12]) * D_001D27EC;
-    *(float *)(iVar2 + 0xe4) = (rhand[13] + lhand[13]) * D_001D27EC;
-    *(float *)(iVar2 + 0xe8) = (rhand[14] + lhand[14]) * D_001D27EC;
+    /* hand midpoint, scaled by float_half */
+    *(float *)(iVar2 + 0xe0) = (rhand[12] + lhand[12]) * float_half;
+    *(float *)(iVar2 + 0xe4) = (rhand[13] + lhand[13]) * float_half;
+    *(float *)(iVar2 + 0xe8) = (rhand[14] + lhand[14]) * float_half;
   }
   /* body position: midpoint of the two feet, lifted by 10 units */
   iVar8 = object_get_property(actor, &str_animation_frames_step_up, 0);

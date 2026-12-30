@@ -247,7 +247,7 @@ int _func_00058C80(int param_1, float *p)
   float acos_f(float);
   float Cos(float);
   float Sin(float);
-  extern float float_0_0, D_001D286C, D_001D5234, D_001D27EC, float_1_0;
+  extern float float_0_0, D_001D286C, D_001D5234, float_half, float_1_0;
   S *s = (S *)param_1;
   CurveVec2 v[3];
   CurveVec2 &v1 = v[0];
@@ -321,7 +321,7 @@ int _func_00058C80(int param_1, float *p)
     break;
   }
   case 1: {
-    float h = func_0012E780(&s->x0, &s->x1) * D_001D27EC;
+    float h = func_0012E780(&s->x0, &s->x1) * float_half;
     if (fabs_f(h) < s->r)
       return 2;
     float a = acos_f(s->r / h);
@@ -352,7 +352,7 @@ int _func_00058C80(int param_1, float *p)
     break;
   }
   case 2: {
-    float h = func_0012E780(&s->x0, &s->x1) * D_001D27EC;
+    float h = func_0012E780(&s->x0, &s->x1) * float_half;
     if (fabs_f(h) < s->r)
       return 2;
     float a = acos_f(s->r / h);

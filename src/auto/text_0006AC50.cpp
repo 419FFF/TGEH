@@ -68,7 +68,7 @@ bool func_0006AC50(Motion6AC50 *motion)
     extern int D_00313B1C, D_0032F724, D_0032F72C, D_0032F710, D_0032F718, D_0032F71C, D_0032F714;
     extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
     extern unsigned char D_0032F720, D_0032F728, D_0032F730;
-    extern float float_0_0, D_001D579C, D_001D3FA8, D_001D27EC, D_001D57A0;
+    extern float float_0_0, D_001D579C, D_001D3FA8, float_half, D_001D57A0;
     extern Obstacle6AC50 *D_00307DC0;
     extern unsigned D_00307DC4;
     void func_00112FA0(float *, float);
@@ -249,7 +249,7 @@ bool func_0006AC50(Motion6AC50 *motion)
                             } else {
                                 if (horizontal < D_001D3FA8) horizontal = -10.0f;
                                 func_0012EA00(dir);
-                                func_0012EC80(dir, horizontal - D_001D27EC);
+                                func_0012EC80(dir, horizontal - float_half);
                                 p->matrix[12] += dir[0];
                                 p->matrix[14] += dir[1];
                             }

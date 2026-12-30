@@ -31,7 +31,7 @@ extern void node_set_matrix(int, float *, int);
 void totem_update_steam(void)
 {
   extern float D_001D8FB4, float_0_1, D_001D2BB4, float_0_0, D_001D8FB0, D_001D4F8C;
-  extern float D_001D8FAC, D_001D286C, frame_time, D_001D27EC;
+  extern float D_001D8FAC, D_001D286C, frame_time, float_half;
   extern float D_001E4758[], D_001E4764[];
   extern char D_001D8F64, D_001D8FA4, D_001D8F58;
   extern int D_0031429C, D_00314174;

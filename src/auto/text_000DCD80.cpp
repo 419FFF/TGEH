@@ -400,17 +400,17 @@ void func_000DD800(void)
 {
     extern int D_00307D08, D_00313AF8, D_0031E9D0;
     extern char D_0031EA90, D_001DB640;
-    extern float D_001D27EC, float_0_0, D_0031E9C0, D_0031E9C4, D_0031E9C8, D_0031E9CC, g_game_time, D_0031EA94;
+    extern float float_half, float_0_0, D_0031E9C0, D_0031E9C4, D_0031E9C8, D_0031E9CC, g_game_time, D_0031EA94;
     extern char *D_0031FB50;
     int func_00103210(char *);
     int func_001031A0(int, float);
     int node_set_enabled(int, char);
-    bool pos = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18) > D_001D27EC;
+    bool pos = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18) > float_half;
     float local = pos ? 1.0f : 0.0f;
     func_001031A0(func_00103210(&D_001DB640), local);
     if (pos && D_0031E9C0 > float_0_0) {
         if (D_0031EA90 == 0) {
-            if (g_game_time - D_0031EA94 > D_001D27EC) {
+            if (g_game_time - D_0031EA94 > float_half) {
                 D_0031EA90 = 1;
             }
         } else {
@@ -897,7 +897,7 @@ void func_000DE4F0(int *self)
   extern float D_001DADD0;
   extern float D_001D2B64;
   extern float D_001D31C8;
-  extern float D_001D27EC;
+  extern float float_half;
   extern float D_001D27B8;
   extern float D_0031FC98;
   extern float D_0031FCA0;

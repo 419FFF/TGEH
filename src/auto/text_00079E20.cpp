@@ -13,7 +13,7 @@ void func_00079E20(int *out_mesh, unsigned int state)
 {
   int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
   float func_00131760(...), func_0012EA60(...);
-  extern float D_001D27EC, D_001D411C, float_1_0, D_001D2B64;
+  extern float float_half, D_001D411C, float_1_0, D_001D2B64;
   extern float D_001D313C;
   extern float D_001D4270;
   extern float D_001D2C00;
@@ -24,9 +24,9 @@ void func_00079E20(int *out_mesh, unsigned int state)
   mesh = mesh_alloc(10, 10, 1, 4, 1);
   *out_mesh = mesh;
   for (offset = 0; offset < 120; offset += 12) {
-    *(float *)(*(int *)(*out_mesh + 4) + offset) = func_00131760() - D_001D27EC;
-    *(float *)(*(int *)(*out_mesh + 4) + offset + 4) = func_00131760() - D_001D27EC;
-    *(float *)(*(int *)(*out_mesh + 4) + offset + 8) = func_00131760() - D_001D27EC;
+    *(float *)(*(int *)(*out_mesh + 4) + offset) = func_00131760() - float_half;
+    *(float *)(*(int *)(*out_mesh + 4) + offset + 4) = func_00131760() - float_half;
+    *(float *)(*(int *)(*out_mesh + 4) + offset + 8) = func_00131760() - float_half;
     func_0012EA60((void *)(*(int *)(*out_mesh + 4) + offset));
     *(float *)(*(int *)(*out_mesh + 4) + offset) = func_00131760() * *(float *)(*(int *)(*out_mesh + 4) + offset) * D_001D313C;
     *(float *)(*(int *)(*out_mesh + 4) + offset + 4) = func_00131760() * *(float *)(*(int *)(*out_mesh + 4) + offset + 4) * D_001D4270;
@@ -35,9 +35,9 @@ void func_00079E20(int *out_mesh, unsigned int state)
   }
   offset = 0;
   do {
-    *(float *)(*(int *)(*out_mesh + 12) + offset) = (func_00131760() - D_001D27EC) * D_001D2C00;
+    *(float *)(*(int *)(*out_mesh + 12) + offset) = (func_00131760() - float_half) * D_001D2C00;
     *(int *)(*(int *)(*out_mesh + 12) + offset + 4) = 0x3f800000;
-    f = (func_00131760() - D_001D27EC) * D_001D2C00;
+    f = (func_00131760() - float_half) * D_001D2C00;
     offset += 12;
     *(float *)(*(int *)(*out_mesh + 12) + offset - 4) = f;
   } while (offset < 120);

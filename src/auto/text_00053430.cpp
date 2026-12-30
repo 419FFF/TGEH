@@ -89,7 +89,7 @@ void func_0004ED30(int, char *, char);
 void func_0004F310(int, char *);
 extern int g_player;
 extern char D_00307D6C;
-extern float float_0_0, frame_time, D_001D27EC, D_001D35A0, D_001D359C, D_001D29D8, D_001D290C, float_0_1, D_001D29DC;
+extern float float_0_0, frame_time, float_half, D_001D35A0, D_001D359C, D_001D29D8, D_001D290C, float_0_1, D_001D29DC;
 
 void _func_00053430(int a, char *s)
 {

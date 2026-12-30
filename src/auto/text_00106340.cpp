@@ -7,7 +7,7 @@ int func_00131460(float);
 int func_0012F7A0(...);
 unsigned char func_00106340(int p, int *cell, float *out)
 {
-  extern float D_001D27EC;
+  extern float float_half;
   int func_0012F7A0(...);
   float v[4];
   int width = *(int *)(p + 0x68);
@@ -16,11 +16,11 @@ unsigned char func_00106340(int p, int *cell, float *out)
   int idx = row * width + col;
   if ((*(unsigned char *)(idx + *(int *)(p + 0xc4)) & 3) != 3)
     return 0;
-  v[0] = (float)col + D_001D27EC;
+  v[0] = (float)col + float_half;
   v[1] = (float)*(short *)(*(int *)(p + 0xc0) + idx * 2);
-  v[2] = (float)row + D_001D27EC;
-  v[0] = v[0] - (float)width * D_001D27EC;
-  v[2] = v[2] - (float)*(int *)(p + 0x6c) * D_001D27EC;
+  v[2] = (float)row + float_half;
+  v[0] = v[0] - (float)width * float_half;
+  v[2] = v[2] - (float)*(int *)(p + 0x6c) * float_half;
   v[0] *= *(float *)(p + 0x74);
   v[2] *= *(float *)(p + 0x74);
   func_0012F7A0(v, p + 0x80);
@@ -30,7 +30,7 @@ unsigned char func_00106340(int p, int *cell, float *out)
   return 1;
 }
 
-void func_00106410(int p, float *in, int *out) { float v[4]; extern float float_1_0; extern float D_001D27EC; v[0]=in[0];v[1]=in[1];v[2]=in[2];v[3]=1.0f;func_0012F890(v,(char*)p+0x80);float scale=float_1_0/ *(float*)((char*)p+0x74);v[0]*=scale;v[2]*=scale;v[0]=(float)*(int*)((char*)p+0x68)*D_001D27EC-D_001D27EC+v[0];v[2]=(float)*(int*)((char*)p+0x6c)*D_001D27EC-D_001D27EC+v[2];out[0]=func_00131460(v[0]);out[1]=func_00131460(v[2]);}
+void func_00106410(int p, float *in, int *out) { float v[4]; extern float float_1_0; extern float float_half; v[0]=in[0];v[1]=in[1];v[2]=in[2];v[3]=1.0f;func_0012F890(v,(char*)p+0x80);float scale=float_1_0/ *(float*)((char*)p+0x74);v[0]*=scale;v[2]*=scale;v[0]=(float)*(int*)((char*)p+0x68)*float_half-float_half+v[0];v[2]=(float)*(int*)((char*)p+0x6c)*float_half-float_half+v[2];out[0]=func_00131460(v[0]);out[1]=func_00131460(v[2]);}
 
 struct NavPoint { int x, y; };
 static inline bool nav_in_range(int value, int count) { return value >= 0 && value < count; }

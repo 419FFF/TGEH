@@ -342,7 +342,7 @@ static __declspec(noinline) void func_0008E140(int *entry, float *camera, char f
       func_0008D820(entry[5], pos.x - world.row[3].x, pos.z - world.row[3].z);
   }
 }
-extern float D_001D3ADC,D_001D27EC,float_0_0;
+extern float D_001D3ADC,float_half,float_0_0;
 extern void __cdecl MatrixStore(void*,int);
 extern void __cdecl func_0008D760(int,void*);
 extern void __cdecl vec3_sub(void*,float*,float*);
@@ -394,7 +394,7 @@ static __declspec(noinline) void func_0008E590(ShadowEntry *entry, ShadowVec *ce
     world.row[3].z = *(float *)(object + 0x50);
     func_0008D760(entry->handle, &world);
     func_0012E6D0(&step, to, from);
-    count = func_00131460(func_0012E940(&step) * D_001D3ADC + D_001D27EC);
+    count = func_00131460(func_0012E940(&step) * D_001D3ADC + float_half);
     func_0012EA60(&step);
     step.y = 0.0f;
     vec3_scale_in_place(&step, 0x43480000);

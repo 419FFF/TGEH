@@ -148,7 +148,7 @@ static __declspec(noinline) void _func_000598D0(int a, int b, int c, int d, int 
 extern int _D_002EEBC8;
 extern float _D_002FA028;
 extern float float_1_0;
-extern float _D_001D27EC;
+extern float float_half;
 extern float _D_001D37AC;
 extern float _D_001D527C;
 extern float _D_001D27B4;

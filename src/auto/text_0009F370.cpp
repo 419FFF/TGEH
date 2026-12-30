@@ -255,7 +255,7 @@ extern int D_00311548, D_00311538;
 extern Vec3 D_003115A0, D_003115B4;
 extern float D_00311558, D_003115CC, D_00329234, D_00311534, D_003115AC;
 extern float float_1_0, D_001D7508, D_001D7504, D_001D7500, D_001D74FC, D_001D74F8, D_001D74F4;
-extern float D_001D2A1C, D_001D2BB4, D_001D27EC, D_001D313C, D_001D386C, D_001D2808, D_001D2B64, D_001D74F0;
+extern float D_001D2A1C, D_001D2BB4, float_half, D_001D313C, D_001D386C, D_001D2808, D_001D2B64, D_001D74F0;
 extern Vec3 g_vertex_x;
 extern int g_vertex_y, g_vertex_z;
 void vec3_sub(Vec3 *, Vec3 *, Vec3 *);

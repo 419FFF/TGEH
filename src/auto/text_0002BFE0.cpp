@@ -290,7 +290,7 @@ void func_0002C770(int object)
   extern float D_001D3AE0;
   extern float D_001D3ADC;
   extern float D_001D314C;
-  extern float D_001D27EC;
+  extern float float_half;
   extern float D_001D28C0;
   extern float door_settle_time;
   extern float g_game_time;
@@ -390,11 +390,11 @@ void func_0002C770(int object)
           if (distance <= D_001D27F8)
           {
             D_00307DF4 = 0.005f;
-            door_settle_time = D_001D27EC + g_game_time;
+            door_settle_time = float_half + g_game_time;
           }
           else if (distance < D_001D3AE4)
           {
-            door_settle_time = D_001D27EC + g_game_time;
+            door_settle_time = float_half + g_game_time;
             D_00307DF4 = (float_1_0 - (distance - D_001D27F8) * D_001D3AE0) * D_001D3ADC;
           }
         }

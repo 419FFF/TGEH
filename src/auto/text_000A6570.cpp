@@ -73,7 +73,7 @@ void func_000A66A0(void)
   extern int D_00312A20;
   extern char D_00312AB0[], D_00312A30[], D_00312950[], D_003129C0[];
   extern unsigned char D_001E48B8[], D_00314ED8;
-  extern float D_00314E78, D_001D2800, D_001D27EC, D_00312A80;
+  extern float D_00314E78, D_001D2800, float_half, D_00312A80;
   extern float D_00312930, D_003129A0;
   extern float D_00312934, D_00312938, D_0031293C;
   extern int D_00312940;
@@ -106,7 +106,7 @@ void func_000A66A0(void)
       half_count = (float)half;
       row.start = half * D_00314E78;
       double adjustment = D_00314E78;
-      adjustment *= D_001D27EC;
+      adjustment *= float_half;
       row.start = D_001D2800 - row.start + adjustment;
     }
     for (row.index = 0; row.index < count; row.index++) {

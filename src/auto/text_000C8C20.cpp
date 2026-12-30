@@ -13,7 +13,7 @@ extern char D_00316850;
 struct Unk316850 { float x0; float y0; int u8; int uc; int s; float v; char on; char pad[3]; };
 extern Unk316850 D_0031683C[];
 #pragma optimize("y", on)
-extern const float D_001D27EC;
+extern const float float_half;
 extern char D_001DA8BC;
 extern char D_001DA8B4;
 extern int D_00316258;

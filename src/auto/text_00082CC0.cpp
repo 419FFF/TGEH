@@ -22,19 +22,19 @@ static __forceinline void tintRed82CC0(Tint82CC0 &t)
 static __forceinline void tintGold82CC0(Tint82CC0 &t)
 {
   float func_00131760(void);
-  extern float float_0_1, D_001D29D8, D_001D27EC, D_001D2C00;
+  extern float float_0_1, D_001D29D8, float_half, D_001D2C00;
   t.one(0);
   t.set(1, func_00131760() * float_0_1 + D_001D29D8);
-  t.set(2, func_00131760() * float_0_1 + D_001D27EC);
+  t.set(2, func_00131760() * float_0_1 + float_half);
   t.set(3, func_00131760() * D_001D2C00 + float_0_1);
 }
 static __forceinline void tintPlain82CC0(Tint82CC0 &t)
 {
   float func_00131760(void);
-  extern float float_0_1, D_001D27EC, D_001D2C00;
-  t.set(0, func_00131760() * D_001D2C00 + D_001D27EC);
-  t.set(1, func_00131760() * D_001D2C00 + D_001D27EC);
-  t.set(2, func_00131760() * D_001D2C00 + D_001D27EC);
+  extern float float_0_1, float_half, D_001D2C00;
+  t.set(0, func_00131760() * D_001D2C00 + float_half);
+  t.set(1, func_00131760() * D_001D2C00 + float_half);
+  t.set(2, func_00131760() * D_001D2C00 + float_half);
   t.set(3, func_00131760() * D_001D2C00 + float_0_1);
 }
 extern "C" void _ReadWriteBarrier(void);
@@ -56,7 +56,7 @@ void func_00082CC0(int param_1)
   int func_00090180(...);
   extern int D_003080F4;
   float func_00131760(void);
-  extern float float_0_1, D_001D29D8, D_001D2C00, D_001D27EC, D_001D28C0, float_1_0;
+  extern float float_0_1, D_001D29D8, D_001D2C00, float_half, D_001D28C0, float_1_0;
   int node_set_matrix(...);
   int node_link(...);
   int particle_system_restart(...);
@@ -104,15 +104,15 @@ void func_00082CC0(int param_1)
     if ((int)effect & (int)x) _ReadWriteBarrier(); else _ReadWriteBarrier();
     *(int *)(*(int *)(*(int *)(*x+0x2c)+0x14)+0)=0x3f800000;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+4)=func_00131760()*float_0_1+D_001D29D8;
-    *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+8)=func_00131760()*float_0_1+D_001D27EC;
+    *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+8)=func_00131760()*float_0_1+float_half;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+12)=func_00131760()*D_001D2C00+float_0_1;
     break;
   default:
     x = effect + 0x14;
     if ((int)effect & (int)x) _ReadWriteBarrier(); else _ReadWriteBarrier();
-    *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+0)=func_00131760()*D_001D2C00+D_001D27EC;
-    *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+4)=func_00131760()*D_001D2C00+D_001D27EC;
-    *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+8)=func_00131760()*D_001D2C00+D_001D27EC;
+    *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+0)=func_00131760()*D_001D2C00+float_half;
+    *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+4)=func_00131760()*D_001D2C00+float_half;
+    *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+8)=func_00131760()*D_001D2C00+float_half;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+12)=func_00131760()*D_001D2C00+float_0_1;
     break;
   }
@@ -126,7 +126,7 @@ void func_00082F00(int obj)
   extern int D_002FBB14, D_002FBB18, D_002FBB1C, D_003080F4;
   int node_copy_front_matrix(...), node_unlink(...), node_set_matrix(...), node_commit_matrix(...), node_get_scene(...), node_link(...), func_0011E3A0(...), particle_system_restart(...), func_00090180(...);
   float func_00131760(void);
-  extern float float_0_1, D_001D29D8, D_001D2C00, D_001D27EC, D_001D28C0, float_1_0;
+  extern float float_0_1, D_001D29D8, D_001D2C00, float_half, D_001D28C0, float_1_0;
   __declspec(align(16)) float m[16];
   float v[3];
   int w[4];
@@ -174,15 +174,15 @@ void func_00082F00(int obj)
       if (part) _ReadWriteBarrier(); else _ReadWriteBarrier();
       (*(float **)(*(int *)(*part + 0x2c) + 0x14))[0] = 1.0f;
       (*(float **)(*(int *)(*part + 0x2c) + 0x14))[1] = func_00131760() * float_0_1 + D_001D29D8;
-      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[2] = func_00131760() * float_0_1 + D_001D27EC;
+      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[2] = func_00131760() * float_0_1 + float_half;
       (*(float **)(*(int *)(*part + 0x2c) + 0x14))[3] = func_00131760() * D_001D2C00 + float_0_1;
       break;
     default:
       part = (int *)(state + 0x50);
       if (part) _ReadWriteBarrier(); else _ReadWriteBarrier();
-      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[0] = func_00131760() * D_001D2C00 + D_001D27EC;
-      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[1] = func_00131760() * D_001D2C00 + D_001D27EC;
-      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[2] = func_00131760() * D_001D2C00 + D_001D27EC;
+      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[0] = func_00131760() * D_001D2C00 + float_half;
+      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[1] = func_00131760() * D_001D2C00 + float_half;
+      (*(float **)(*(int *)(*part + 0x2c) + 0x14))[2] = func_00131760() * D_001D2C00 + float_half;
       (*(float **)(*(int *)(*part + 0x2c) + 0x14))[3] = func_00131760() * D_001D2C00 + float_0_1;
       break;
     }

@@ -148,7 +148,7 @@ extern "C" void* memcpy(void*, const void*, unsigned);
 /* Per-frame update of an actor that moves along a path: state 14 waits for the current animation to finish and then starts the next one; state 13 advances along the path while the animation runs, and state 11 picks the nearest path point to the actor's transform and starts from there. Then it builds the actor's matrix from its position and direction and sets it on the actor's transform. */
 void func_000567A0(char* actor)
 {
-    extern float frame_time, D_001D5164, D_001D5160, D_001D515C, D_001D4F88, D_001D27EC;
+    extern float frame_time, D_001D5164, D_001D5160, D_001D515C, D_001D4F88, float_half;
     int anim_is_playing(void*);
     void anim_play(void*, int, unsigned, unsigned, unsigned, float);
     float func_000A2310(void*);

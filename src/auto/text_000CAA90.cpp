@@ -376,7 +376,7 @@ void func_000CB7B0(void) {
   extern char D_00318E30, D_00318E40, D_00319500, D_0031A940;
   extern int D_00318D10, D_0031A944, D_0031A948, D_0031AC44;
   extern unsigned char D_00318D04, D_0031AC50, D_0031AC51, D_0031A954;
-  extern float D_001D27EC;
+  extern float float_half;
   int func_0013E469(char *, const char *, ...);
   int func_00110300(int, char *, int);
   void func_0012F120(void *);
@@ -401,7 +401,7 @@ void func_000CB7B0(void) {
     *(int *)entry = func_00110300(*(int *)(D_00318D10 + 0x2c), name, 0x18);
     func_0012F120(mat);
     node_set_matrix(*(int *)entry, mat, 1);
-    *(int *)(entry + 8) = (int)((double)(i - 1) * D_001D27EC);
+    *(int *)(entry + 8) = (int)((double)(i - 1) * float_half);
     strcat(name, "b");
     int butt = func_00110300(*(int *)(D_00318D10 + 0x2c), name, 0x18);
     *(int *)(entry + 0xc) = butt;

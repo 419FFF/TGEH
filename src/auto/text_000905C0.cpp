@@ -10,7 +10,7 @@ static int D_0030414C;
 // are idle, the source's sound/effect entry is stopped instead.
 void func_000905C0(int emitter, int source)
 {
-  extern float float_0_1, D_001D28C0, D_001D29D8, D_001D2C00, D_001D27EC, float_1_0;
+  extern float float_0_1, D_001D28C0, D_001D29D8, D_001D2C00, float_half, float_1_0;
   extern int D_003080F4, D_0030809C, D_00304154;
   int node_get_scene(...); int node_unlink(...); int node_link(...); int node_copy_front_matrix(...);
   float func_00131760(void);
@@ -47,19 +47,19 @@ void func_000905C0(int emitter, int source)
   case 10:
     (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[0] = 1.0f;
     (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[1] = func_00131760() * float_0_1 + D_001D29D8;
-    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[2] = func_00131760() * float_0_1 + D_001D27EC;
+    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[2] = func_00131760() * float_0_1 + float_half;
     (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[3] = func_00131760() * D_001D2C00 + float_0_1;
     break;
   default:
-    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[0] = func_00131760() * D_001D2C00 + D_001D27EC;
-    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[1] = func_00131760() * D_001D2C00 + D_001D27EC;
-    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[2] = func_00131760() * D_001D2C00 + D_001D27EC;
+    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[0] = func_00131760() * D_001D2C00 + float_half;
+    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[1] = func_00131760() * D_001D2C00 + float_half;
+    (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[2] = func_00131760() * D_001D2C00 + float_half;
     (*(float **)(*(int *)(*(int *)(emitter + 0x50) + 0x2c) + 0x14))[3] = func_00131760() * D_001D2C00 + float_0_1;
     break;
   }
 }
 
-void func_00090850(int param_1,float *param_2) { struct V3 { float x,y,z; }; float func_00131760(void); extern float D_001D27EC,D_001D2C00,D_001D2B64; int func_0011CFC0(...); V3 p; p.x=param_2[0]; p.z=param_2[2]; int root=*(int*)(*(int*)(param_1+0x50)+0x2c); int i=0; do {float v=func_00131760();*(float*)(*(int*)(root+0xc)+i)=((v-D_001D27EC)*D_001D2C00+p.x)*D_001D2B64;v=func_00131760();*(float*)(*(int*)(root+0xc)+i+4)=v+v;v=func_00131760();i+=0xc;*(float*)(*(int*)(root+0xc)+i-4)=((v-D_001D27EC)*D_001D2C00+p.z)*D_001D2B64;}while(i<0x3c);func_0011CFC0(param_1+0x54,0x42700000); }
+void func_00090850(int param_1,float *param_2) { struct V3 { float x,y,z; }; float func_00131760(void); extern float float_half,D_001D2C00,D_001D2B64; int func_0011CFC0(...); V3 p; p.x=param_2[0]; p.z=param_2[2]; int root=*(int*)(*(int*)(param_1+0x50)+0x2c); int i=0; do {float v=func_00131760();*(float*)(*(int*)(root+0xc)+i)=((v-float_half)*D_001D2C00+p.x)*D_001D2B64;v=func_00131760();*(float*)(*(int*)(root+0xc)+i+4)=v+v;v=func_00131760();i+=0xc;*(float*)(*(int*)(root+0xc)+i-4)=((v-float_half)*D_001D2C00+p.z)*D_001D2B64;}while(i<0x3c);func_0011CFC0(param_1+0x54,0x42700000); }
 
 void func_000908F0(void)
 {
@@ -132,7 +132,7 @@ void func_00090A90(int param_1,int param_2) { extern int D_0030414C,D_00304150,D
 void _func_00090B30(int *out_effect, int object)
 {
  int mesh_alloc(...); float func_00131760(void);
- extern float D_001D27EC,D_001D2808,float_1_0,D_001D27D4,D_001D2A2C;
+ extern float float_half,D_001D2808,float_1_0,D_001D27D4,D_001D2A2C;
  extern int D_003041BC,D_003041C0,D_003041C4,D_003041C8,D_003041CC,D_003041D0,D_003041D4,D_003041D8;
  int particle_clear_channels(...);int func_0011CE20(...);int func_0011CE10(...);int func_0011CE30(...);int func_0011CE50(...);int func_0011CF30(...);int func_0011CFC0(...);
  int mesh=mesh_alloc(1,15,1,5,1);
@@ -142,9 +142,9 @@ void _func_00090B30(int *out_effect, int object)
  *(int*)(*(int*)(*out_effect+4)+8)=0;
  unsigned int offset;
  for(offset=0;offset<0xb4;offset+=12){
- *(float*)(*(int*)(*out_effect+12)+offset)=(func_00131760()-D_001D27EC)*D_001D2808;
+ *(float*)(*(int*)(*out_effect+12)+offset)=(func_00131760()-float_half)*D_001D2808;
  *(float*)(*(int*)(*out_effect+12)+offset+4)=(func_00131760()+float_1_0)*2.0f;
- *(float*)(*(int*)(*out_effect+12)+offset+8)=(func_00131760()-D_001D27EC)*D_001D2808;
+ *(float*)(*(int*)(*out_effect+12)+offset+8)=(func_00131760()-float_half)*D_001D2808;
  }
  **(int**)(*out_effect+20)=0x3f800000;
  *(int*)(*(int*)(*out_effect+20)+4)=0x3f800000;

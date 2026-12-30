@@ -29,7 +29,7 @@ void func_0005F310(char param_1)
   int func_000606C0(...);
   extern float g_cameraTargetPosition;
   extern float D_002EEE6C;
-  extern float D_001D27EC;
+  extern float float_half;
   extern float D_002EEEF8;
   extern float D_002EEEE8;
   extern float D_002EEF0C;

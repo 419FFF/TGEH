@@ -85,7 +85,7 @@ void func_000E3FF0(int owner, int target_obj)
   float Sin(float);
   extern int D_003234C0;
   extern float D_001D4EB0;
-  extern float D_001D27EC;
+  extern float float_half;
   extern float D_0032282C[];
   extern float D_001D286C;
   extern float D_001D2868;
@@ -129,7 +129,7 @@ void func_000E3FF0(int owner, int target_obj)
   up.x = 0.0f;
   up.y = 1.0f;
   up.z = 0.0f;
-  end.y = (from.m[3][1] + to.m[3][1]) * D_001D27EC;
+  end.y = (from.m[3][1] + to.m[3][1]) * float_half;
   vec3_cross(&side, &up, &delta);
   for (i = 0; i < D_003234C0; i++) {
     float a = Sin((float)i * D_001D286C / (float)D_003234C0);

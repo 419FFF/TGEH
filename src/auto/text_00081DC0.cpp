@@ -10,18 +10,18 @@ void func_00081DC0(int *mesh, unsigned obj)
 {
     int mesh_alloc(...), particle_clear_channels(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
     float func_00131760(...);
-    extern float D_001D27EC, D_001D5D00, D_001D28C0, D_001D31D0, D_001D31C8;
+    extern float float_half, D_001D5D00, D_001D28C0, D_001D31D0, D_001D31C8;
     unsigned idx;
     *mesh = mesh_alloc(32, 10, 1, 4, 1);
     for (idx = 0; idx < 384; idx += 12) {
-        *(float *)(*(int *)(*mesh + 4) + idx) = (func_00131760() - D_001D27EC) * D_001D5D00;
+        *(float *)(*(int *)(*mesh + 4) + idx) = (func_00131760() - float_half) * D_001D5D00;
         *(unsigned *)(*(int *)(*mesh + 4) + idx + 4) = 0;
-        *(float *)(*(int *)(*mesh + 4) + idx + 8) = (func_00131760() - D_001D27EC) * D_001D5D00;
+        *(float *)(*(int *)(*mesh + 4) + idx + 8) = (func_00131760() - float_half) * D_001D5D00;
     }
     for (idx = 0; idx < 120; idx += 12) {
-        *(float *)(*(int *)(*mesh + 12) + idx) = (func_00131760() - D_001D27EC) * D_001D28C0;
+        *(float *)(*(int *)(*mesh + 12) + idx) = (func_00131760() - float_half) * D_001D28C0;
         *(unsigned *)(*(int *)(*mesh + 12) + idx + 4) = 0x3f800000;
-        *(float *)(*(int *)(*mesh + 12) + idx + 8) = (func_00131760() - D_001D27EC) * D_001D28C0;
+        *(float *)(*(int *)(*mesh + 12) + idx + 8) = (func_00131760() - float_half) * D_001D28C0;
     }
     *(unsigned *)(*(int *)(*mesh + 20)) = 0x3f4ccccd;
     *(unsigned *)(*(int *)(*mesh + 20) + 4) = 0x3f4ccccd;

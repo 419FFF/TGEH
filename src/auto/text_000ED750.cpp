@@ -137,7 +137,7 @@ void func_000EDAE0(float x1, float y1, float x2, float y2, float scale, const ch
 #pragma optimize("", on)
 static __declspec(noinline) void _func_000EDBC0(float x1, float y1, float x2, float y2, int dimmed, int icon)
 {
-  extern float D_00324640, D_003246E0, float_1_0, D_001D27EC, D_001D31C8;
+  extern float D_00324640, D_003246E0, float_1_0, float_half, D_001D31C8;
   extern char D_001E59B8, D_001E59B0, D_001E59A8, D_00324670;
   extern int D_001E59A4, D_003246F8;
   int _func_0011BDD0(...), render_apply_material(...), draw_screen_quad(...);
@@ -175,7 +175,7 @@ static __declspec(noinline) void _func_000EDBC0(float x1, float y1, float x2, fl
   *(short *)(**(int **)(&D_001E59B8 + icon * 0x14) + 0x2a) -= 1;
 }
 
-extern undefined4 D_001D27EC;
+extern undefined4 float_half;
 extern undefined4 D_003246D4;
 extern undefined4 float_1_0;
 extern undefined4 D_001D27AC;

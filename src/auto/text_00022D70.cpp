@@ -16,7 +16,7 @@ float _func_00011D40(...),_func_00022C10(...),_func_000A2310(...),_func_00012070
 extern int D_001D34CC,D_001D34B4,D_001D3498,D_001D347C,D_001D3468,D_001D3454,D_001D3430,D_001D3408,D_001D3420,D_001D2B50,D_001D2C4C;
 struct S70 { int d[0x1c]; };
 struct EnemyVec { float x, y, z; };
-extern float D_001D27EC,D_001D342C,D_001D286C,D_001D341C,D_001D3418;
+extern float float_half,D_001D342C,D_001D286C,D_001D341C,D_001D3418;
 
 #pragma optimize("y", on)
 void func_00022D70(int a, int *p)
@@ -79,7 +79,7 @@ void func_00022D70(int a, int *p)
         *(float *)&p[0xb5] += frame_time;
         r = enemy_sense_player(a, p + 0x1c, 0, 0, 0xb, 0);
         if (!(r & 3)) {
-            if (*(float *)&p[0xb5] >= D_001D27EC) {
+            if (*(float *)&p[0xb5] >= float_half) {
                 _func_0004F290(a);
                 p[0] = 5;
                 return;

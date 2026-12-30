@@ -80,7 +80,7 @@ void func_000DCB30(void)
 
 void _func_000DCC40(void)
 {
-  extern float D_0031EA84, D_001D313C, float_30_0, D_0031E880, float_0_0, D_001D28E0, D_001DB60C, D_001D5D00, D_0031E920, D_001D2BC0, D_001D27EC;
+  extern float D_0031EA84, D_001D313C, float_30_0, D_0031E880, float_0_0, D_001D28E0, D_001DB60C, D_001D5D00, D_0031E920, D_001D2BC0, float_half;
   extern float D_0031E820, D_0031E824, D_0031E828;
   int func_0012FCF0(char *, float); float func_0012EA60(void *); int func_0012FD80(char *, float);
   float *v = (float *)D_0031E800;
@@ -97,12 +97,12 @@ void _func_000DCC40(void)
   func_0012FCF0(D_0031E800, (float)((double)x * D_001D2BC0));
   func_0012EA60(D_0031E800);
   func_0012EA60(&D_0031E820);
-  v[0] = v[0] * D_001D27EC;
-  v[1] = v[1] * D_001D27EC;
-  v[2] = v[2] * D_001D27EC;
+  v[0] = v[0] * float_half;
+  v[1] = v[1] * float_half;
+  v[2] = v[2] * float_half;
   D_0031E820 = 0.5f * D_0031E820;
-  D_0031E824 = D_0031E824 * D_001D27EC;
-  D_0031E828 = D_0031E828 * D_001D27EC;
+  D_0031E824 = D_0031E824 * float_half;
+  D_0031E828 = D_0031E828 * float_half;
   func_0012FD80(D_0031E8A0, 0.0174532942f * D_0031E920);
 }
 
