@@ -167,7 +167,7 @@ unsigned char render_init(int *renderer) {
   int func_00116A90(...); void func_00040000(void);
   int __stdcall func_00157D30(int), __stdcall func_00157D40(int,int,void*), __stdcall func_00157DF0(int,int), __stdcall func_00157E10(int,int,int,int,void*,void*);
   int __stdcall func_0014E4A0(int,int,int,int,float,int), __stdcall func_0014F2F0(int), __stdcall func_0014AF50(int), __stdcall func_0014B100(void*);
-  int func_00147245(void),render_setup_present_parameters(...),render_state_reset(void),func_00137C50(void),func_001314C0(void),func_000688D0(void),func_0014B4A0(void),func_0014B4C0(void),camera_set_viewport(...);
+  int xbox_get_video_standard(void),render_setup_present_parameters(...),render_state_reset(void),func_00137C50(void),func_001314C0(void),func_000688D0(void),func_0014B4A0(void),func_0014B4C0(void),camera_set_viewport(...);
 
   extern int g_texture_lock,D_0033231C,D_00332288,D_00332290,D_003323E8,D_003323F4,D_00332334,D_00332240,D_003326A0,D_00332328;
   extern unsigned char D_00332710; extern unsigned short D_00332320,D_00332318;
@@ -179,7 +179,7 @@ unsigned char render_init(int *renderer) {
   D_00332288=func_00157D30(0);
   if(!D_00332288)return 0;
   renderer[12]=3;renderer[26]=8;
-  func_00147245();render_setup_present_parameters(renderer);
+  xbox_get_video_standard();render_setup_present_parameters(renderer);
   func_00157D40(0,1,device_caps);
   if(renderer[15])func_00157DF0(renderer[15],0x20000);
   func_00157E10(0,1,0,0x40,&D_003323E8,&D_00332290);

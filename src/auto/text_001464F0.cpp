@@ -10,7 +10,7 @@ struct LD12_ { unsigned char b[12]; };
 struct LDX_ { unsigned short pad; unsigned int lo; unsigned int hi; unsigned short exp; };
 #pragma pack(pop)
 
-struct C_00147245 { unsigned int func_00147245(void); };
+struct C_00147245 { unsigned int xbox_get_video_standard(void); };
 struct C_0014726E { unsigned int xbox_get_video_flags(void); };
 extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
 extern unsigned int _D_0037C2E0;
@@ -712,10 +712,10 @@ int __stdcall func_00147231(int *p){p[1]=0;p[0]=0x2bb5c755;return 1;}
 extern "C" int __stdcall _ExQueryNonVolatileSetting(int, void *, void *, int, int);
 extern int func_00147D10(void);
 #pragma optimize("y", off)
-unsigned int C_00147245::func_00147245(void) { unsigned int local_8; unsigned int local_4; if(_ExQueryNonVolatileSetting(0x103,&local_8,&local_4,4,0)>=0) return ((local_4>>8)&0xff); return 0; }
+unsigned int C_00147245::xbox_get_video_standard(void) { unsigned int local_8; unsigned int local_4; if(_ExQueryNonVolatileSetting(0x103,&local_8,&local_4,4,0)>=0) return ((local_4>>8)&0xff); return 0; }
 #pragma optimize("", on)
-extern int func_00147245(void);
-unsigned int xbox_get_video_flags(void) { int local_8; int local_4; if(_ExQueryNonVolatileSetting(8,&local_8,&local_4,4,0)>=0) local_4=((unsigned int)local_4>>16)&0x5f; else local_4=0; if(func_00147D10()-1!=0 || func_00147245()==3) local_4&=0xfffffff1; return local_4; }
+extern int xbox_get_video_standard(void);
+unsigned int xbox_get_video_flags(void) { int local_8; int local_4; if(_ExQueryNonVolatileSetting(8,&local_8,&local_4,4,0)>=0) local_4=((unsigned int)local_4>>16)&0x5f; else local_4=0; if(func_00147D10()-1!=0 || xbox_get_video_standard()==3) local_4&=0xfffffff1; return local_4; }
 
 extern void* __imp__MmQueryStatistics;
 void __stdcall func_001472B7(int *out) { int data[9]; data[0]=0x24; ((void (__stdcall *)(void*))__imp__MmQueryStatistics)(data); out[1]=0; out[4]=0; out[5]=0; out[2]=data[1]<<12; out[3]=data[2]<<12; out[6]=0x7ffe0000; out[7]=0x7ffe0000-data[4]; out[0]=0x20; }

@@ -10,7 +10,7 @@ struct LD12_ { unsigned char b[12]; };
 struct LDX_ { unsigned short pad; unsigned int lo; unsigned int hi; unsigned short exp; };
 #pragma pack(pop)
 
-struct C_00147245 { unsigned int func_00147245(void); };
+struct C_00147245 { unsigned int xbox_get_video_standard(void); };
 struct C_0014726E { unsigned int xbox_get_video_flags(void); };
 extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
 extern unsigned int _D_0037C2E0;
@@ -126,7 +126,7 @@ extern int func_00147D10(void);
 #pragma optimize("y", off)
 
 #pragma optimize("", on)
-extern int func_00147245(void);
+extern int xbox_get_video_standard(void);
 
 extern void* __imp__MmQueryStatistics;
 

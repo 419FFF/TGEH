@@ -400,7 +400,7 @@ void render_setup_present_parameters(P_00135A10 *param_1)
   extern int D_00332404, D_003323FC, D_003323EC, D_00332408, D_00332410, D_00332414, D_003323F0, D_0033240C, D_003323F4, D_00332418, D_003323F8;
   extern int D_00332330, D_00332324, D_003326C8, D_003326A4, D_00332430, D_003323E0;
   extern unsigned xbox_get_video_flags(void);
-  extern int func_00147245(void);
+  extern int xbox_get_video_standard(void);
   extern int __stdcall func_00157D70(int, int, int, int, int);
   struct Flags { unsigned interlaced : 1; };
   unsigned uVar1;
@@ -417,7 +417,7 @@ void render_setup_present_parameters(P_00135A10 *param_1)
   D_003323EC = param_1->h;
   D_00332408 = 1;
   D_00332410 = 0x100;
-  iVar2 = func_00147245();
+  iVar2 = xbox_get_video_standard();
   if ((iVar2 == 3) && ((uVar1 & 0x40) != 0)) {
     D_003323E8[0] = 0x280;
     D_003323EC = 0x1e0;
