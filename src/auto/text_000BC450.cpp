@@ -236,7 +236,7 @@ void func_000BC4A0(void)
   *(float *)&D_00314358 = 0.0f;
   func_000B5520(1);
 }
-void func_000BC800(void)
+void hippodrome_return_to_col_area(void)
 {
   extern int D_00324884, D_0032485C, D_00324888;
   int sound_find(...);

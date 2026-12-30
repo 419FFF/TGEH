@@ -562463,6 +562463,7 @@
   "func_000B9390": "lid_update",
   "func_000BA3A0": "kart_physics_update",
   "func_000BB2C0": "update_slot_anim",
+  "func_000BC800": "hippodrome_return_to_col_area",
   "func_000BCDB0": "goat_game_init",
   "func_000BFB40": "scratchbride_update_repel",
   "func_000C32F0": "airship_draw_rotating_rings",

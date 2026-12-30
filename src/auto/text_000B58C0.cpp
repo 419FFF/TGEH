@@ -40,7 +40,7 @@ int func_000D65B0(...); int func_000D6AB0(...); int func_000D6E80(...); int func
 int func_000B8C50(...); int func_000B8CC0(...); int func_000B9E10(...); int func_000B9690(...);
 int func_000B8B30(...);
 int func_000CA970(...); int func_000C9AE0(...); int func_000C93F0(...);
-int func_000BC190(...); int func_000BC800(...); int func_000BBA00(...); int func_000BC4A0(...);
+int func_000BC190(...); int hippodrome_return_to_col_area(...); int func_000BBA00(...); int func_000BC4A0(...);
 int func_000BBB90(...);
 int func_000E2D70(...); int func_000E2D30(...); int func_000E2C40(...); int func_000E2F50(...);
 int func_000E2BD0(...); int func_000E2C60(...);
@@ -190,7 +190,7 @@ void func_000B58C0(int param_1, int param_2)
     else if (b0) func_000BBB90();
     else if (b1) func_000BC4A0();
     else if (b2) func_000BBA00();
-    else if (b5) func_000BC800();
+    else if (b5) hippodrome_return_to_col_area();
     else if (b6) EmptyHandler<16, 6>::func_000688D0();
     else if (b3) func_000BC190();
     break;
