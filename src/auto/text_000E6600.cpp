@@ -112,7 +112,7 @@ void func_000E6A20(void)
   extern char D_001D7BE0, D_001D3A20, D_001DC130, D_001DC3C0;
   int func_0009CBE0(...);
   int node_copy_front_matrix(...);
-  int func_00012040(...);
+  int object_reparent_node(...);
   int object_deactivate(...);
   int func_0009D780(...);
   int func_0009D8D0(...);
@@ -150,7 +150,7 @@ void func_000E6A20(void)
   node_copy_front_matrix(*(int *)(obj + 0x2c), state + 0xd50);
   D_003227F4 = 0;
   D_00322498 = 0;
-  func_00012040(g_player, **(int **)(*(int *)(obj + 0x2c) + 0x2c));
+  object_reparent_node(g_player, **(int **)(*(int *)(obj + 0x2c) + 0x2c));
   object_deactivate(obj);
   func_0009D780(obj);
   func_0009D8D0(obj);

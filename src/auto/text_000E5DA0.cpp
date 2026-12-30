@@ -69,7 +69,7 @@ void func_000E60A0(undefined4 param_1, int param_2)
 {
   int find_area_by_name(...);
   extern undefined D_001DC1C4;
-  int func_00012040(...);
+  int object_reparent_node(...);
   extern undefined4 g_player;
   int node_copy_front_matrix(...);
   int func_000E3690(...);
@@ -85,7 +85,7 @@ void func_000E60A0(undefined4 param_1, int param_2)
   undefined4 local_14;
   undefined4 local_10[4];
   iVar1 = find_area_by_name(((undefined *)&D_001DC1C4));
-  func_00012040(g_player,*(undefined4 *)(iVar1 + 0xe0));
+  object_reparent_node(g_player,*(undefined4 *)(iVar1 + 0xe0));
   node_copy_front_matrix(*(undefined4 *)(g_player + 0x2c),param_2 + 0xd10);
   func_000E3690(param_2,param_2 + 0x2e0,0);
   node_get_front_matrix(*(undefined4 *)(g_player + 0x2c),&local_14);

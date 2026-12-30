@@ -321,11 +321,11 @@ void func_000EA330(int param_1)
 {
   extern int g_player,D_00324194,D_00324514,D_00323F20,g_witch_state;
   extern char prop_current_health,D_003244D0;
-  int node_set_enabled(...),object_activate(...),object_deactivate(...),func_00012040(...),object_get_property(...),node_copy_front_matrix(...);
+  int node_set_enabled(...),object_activate(...),object_deactivate(...),object_reparent_node(...),object_get_property(...),node_copy_front_matrix(...);
   **(int **)(g_player+0x110)=2;
   node_set_enabled(*(int*)(D_00324194+0x2c),0); node_set_enabled(*(int*)(g_player+0x2c),1);
   object_activate(D_00324194); object_deactivate(g_player);
-  D_00323F20=1; func_00012040(param_1,D_00324514); func_00012040(D_00324194,D_00324514);
+  D_00323F20=1; object_reparent_node(param_1,D_00324514); object_reparent_node(D_00324194,D_00324514);
   g_witch_state=0; int *p=(int*)object_get_property(param_1,&prop_current_health,0); *p=0x3f800000;
   node_copy_front_matrix(*(int*)(param_1+0x2c),&D_003244D0);
 }

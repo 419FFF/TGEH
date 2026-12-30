@@ -116,7 +116,7 @@ void func_000BC4A0(void)
   extern int D_00314B2C;
   int node_unlink(...);
   int node_link(...);
-  int func_00012040(...);
+  int object_reparent_node(...);
   int node_get_scene(...);
   int find_area_by_name(...);
   extern char D_001D93F8, D_001D2B50, D_0000FFFF;
@@ -161,7 +161,7 @@ void func_000BC4A0(void)
   handle = **(int **)(*(int *)(D_00314B2C + 0x2c) + 0x2c);
   node_unlink(D_00313B60, **(int **)(D_00313B60 + 0x2c));
   node_link(handle, D_00313B60, 0);
-  func_00012040(D_00307DF8, handle);
+  object_reparent_node(D_00307DF8, handle);
   g_scene = node_get_scene(*(int *)(D_00314B2C + 0x2c));
   handle = find_area_by_name(&s_col_area);
   func_000F86E0(handle);
@@ -241,7 +241,7 @@ void hippodrome_return_to_col_area(void)
 {
   extern int D_00324884, D_0032485C, D_00324888;
   int sound_find(...);
-  int func_00012040(...);
+  int object_reparent_node(...);
   int *p;
   int obj;
   int ent;
@@ -267,7 +267,7 @@ void hippodrome_return_to_col_area(void)
   func_0008F740(1);
   func_0005CCC0(1);
   func_0002DF20(g_player);
-  func_00012040(g_player, *(int *)(ent + 0xe0));
+  object_reparent_node(g_player, *(int *)(ent + 0xe0));
   g_hippodrome_state = 2;
   object_activate(obj);
   func_0009D640(obj);

@@ -57,7 +57,7 @@ void func_00011E30(int parent, int *matrix, int *angles_in)
   matrix[10] = *(int *)&back.z;
 }
 
-void func_00012040(int param_1, undefined4 param_2)
+void object_reparent_node(int param_1, undefined4 param_2)
 {
   int node_unlink(...);
   int node_link(...);

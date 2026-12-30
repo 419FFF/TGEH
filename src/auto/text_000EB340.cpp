@@ -180,7 +180,7 @@ void _func_000EB340(void)
   int func_00115100(int, void *);
   void func_000696A0(void *, float, void *, int);
   char func_00069E60(void *, void *, void *, void *, int);
-  void func_00012040(int, int);
+  void object_reparent_node(int, int);
   void object_activate(int);
   void object_deactivate(int);
   float *func_0009C7A0(int, void *, int);
@@ -210,8 +210,8 @@ void _func_000EB340(void)
       spot.x = hit.pos[0]; spot.y = hit.pos[1]; spot.z = hit.pos[2];
     }
   }
-  func_00012040(witch, D_00324514);
-  func_00012040(D_00324194, D_00324514);
+  object_reparent_node(witch, D_00324514);
+  object_reparent_node(D_00324194, D_00324514);
   object_activate(D_00324194);
   object_deactivate(D_00307DF8);
   g_witch_state = 0;

@@ -77,12 +77,12 @@ void func_000C2F40(void)
 {
   int func_000F49D0(...);
   extern undefined D_001D42F0;
-  int func_00012040(...);
+  int object_reparent_node(...);
   extern undefined4 g_player;
   extern undefined4 D_00314E7C;
   int func_000B6510(...);
   func_000F49D0(((undefined *)&D_001D42F0),1);
-  func_00012040(g_player,**(undefined4 **)(*(int *)(D_00314E7C + 0x2c) + 0x2c));
+  object_reparent_node(g_player,**(undefined4 **)(*(int *)(D_00314E7C + 0x2c) + 0x2c));
   func_000B6510(4,0);
   return;
 }
