@@ -263,7 +263,7 @@ void func_0002A2C0(int obj)
     int object_get_property(...);
     extern char D_001D2BD8, D_001D2BC4;
     void func_0012F0F0(float *);
-    void func_0012FE20(float *, float, float, float);
+    void matrix_set_euler_rotation(float *, float, float, float);
     int func_000482B0(int, int *);
     float func_0012EA60(float *);
     void func_00048640(int *, int *, int *, float *, int, int);
@@ -295,7 +295,7 @@ void func_0002A2C0(int obj)
     rot_prop = (int *)object_get_property(obj, &D_001D2BC4, 0);
     if (rot_prop != 0) {
         float *rot_f = (float *)rot_prop;
-        func_0012FE20(local_mat, rot_f[0] * 0.0174532942f, rot_f[1] * 0.0174532942f, rot_f[2] * 0.0174532942f);
+        matrix_set_euler_rotation(local_mat, rot_f[0] * 0.0174532942f, rot_f[1] * 0.0174532942f, rot_f[2] * 0.0174532942f);
     } else {
         func_0012F0F0(local_mat);
     }

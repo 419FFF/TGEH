@@ -462,7 +462,7 @@ void _func_0006E3F0(void)
     int node_get_front_matrix(...);
     double func_00131610(...);
     int func_0012F120(float *);
-    int func_0012FE20(float *, float, float, float);
+    int matrix_set_euler_rotation(float *, float, float, float);
     int node_copy_front_matrix(...);
     int node_set_matrix(...);
     void func_0006E360(int);
@@ -497,7 +497,7 @@ void _func_0006E3F0(void)
                     node_get_front_matrix(D_00313B60, &ref_node);
                     yaw = func_00131610(*(int *)(ref_node + 0x20), *(int *)(ref_node + 0x28)) + D_001D286C;
                     func_0012F120(rot);
-                    func_0012FE20(rot, 0, yaw, 0);
+                    matrix_set_euler_rotation(rot, 0, yaw, 0);
                     node_copy_front_matrix(obj, pose);
                     pose[0] = rot[0];
                     pose[1] = rot[1];
@@ -525,7 +525,7 @@ void _func_0006E3F0(void)
                     rot[13] = -pos.y;
                     rot[14] = -pos.z;
                     func_0012F120(pose);
-                    func_0012FE20(pose, 0, yaw, 0);
+                    matrix_set_euler_rotation(pose, 0, yaw, 0);
                     MatrixMultiplyInPlace(rot, pose);
                     rot[12] += pos.x;
                     rot[13] += pos.y;

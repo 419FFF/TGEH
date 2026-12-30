@@ -5,7 +5,7 @@ void _func_00067D90(void); void _func_0006F410(void); void _func_0005A6F0(void);
 void node_get_front_matrix(int, int *); void _func_0007E5C0(int, char *, int); void shadow_submit_caster(int, int);
 void _func_000885C0(void); void _func_0008F780(void); void _func_00064180(void); void _func_00091E60(void); void _func_0005CC80(void);
 void Scene_CollectVisibleObjects(void); void _func_00099EC0(void); void node_copy_front_matrix(int, void *); void _func_0012F120(float *);
-float _func_00131760(void); void _func_0012FE20(float *, float, float, float); void _func_0012F160(float *, void *, float *);
+float _func_00131760(void); void matrix_set_euler_rotation(float *, float, float, float); void _func_0012F160(float *, void *, float *);
 void node_set_matrix(int, void *, int); void _func_00120B80(float *, int); void _func_000AA9D0(void); void stargate_draw_overlay(void);
 void _func_00120750(int, int); void draw_animated_object_lines(void); void _func_00088610(void); void _func_0008F7B0(void); void _func_001206B0(void);
 void _func_0003C360(void); void _func_000F46A0(void); void _func_00088630(void); void _func_000B6D90(void);
@@ -92,7 +92,7 @@ void func_0009ABD0(void)
     if (D_003080AC != 2 && door_settle_time > g_game_time) {
         node_copy_front_matrix(D_00313B60, D_00307D20);
         _func_0012F120(m1);
-        _func_0012FE20(m1, _func_00131760() * D_00307DF4, _func_00131760() * D_00307DF4, _func_00131760() * D_00307DF4);
+        matrix_set_euler_rotation(m1, _func_00131760() * D_00307DF4, _func_00131760() * D_00307DF4, _func_00131760() * D_00307DF4);
         _func_0012F120(m2);
         _func_0012F160(m2, D_00307D20, m1);
         m2[12] = D_00307D50;

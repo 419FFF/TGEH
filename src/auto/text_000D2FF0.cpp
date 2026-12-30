@@ -217,7 +217,7 @@ void func_000D36B0(void) {
 
 void func_000D3780(undefined4 p){int node_copy_front_matrix(...);int node_set_matrix(...);int node_commit_matrix(...);extern int D_0031ACB0;extern float D_001D3418;__declspec(align(16)) float b[16];__declspec(align(16)) float a[16];node_copy_front_matrix(D_0031ACB0,a);node_copy_front_matrix(p,b);b[12]=a[12];b[13]=a[13]-D_001D3418;b[14]=a[14];node_set_matrix(p,b,0);node_commit_matrix(p);}
 
-unsigned char func_000D37F0(void){int node_set_enabled(...);int func_0012FE20(void*,float,float,int);int part_update_transform(...);extern int D_0031AE80,D_0031AD10,D_0031AD00;extern unsigned char D_0031AD9C;extern float D_0031ADDC,D_0031ADD8;unsigned char result=0;D_0031AD9C=result;node_set_enabled(D_0031AE80,0);D_0031ADDC+=0.02f;D_0031ADD8+=D_0031ADDC;if(D_0031ADD8>1.5707964f){D_0031ADD8=1.5707964f;result=1;}func_0012FE20(&D_0031AD10,D_0031ADD8+3.1415927f,3.1415927f,0);part_update_transform(&D_0031AD10,D_0031AD00);return result;}
+unsigned char func_000D37F0(void){int node_set_enabled(...);int matrix_set_euler_rotation(void*,float,float,int);int part_update_transform(...);extern int D_0031AE80,D_0031AD10,D_0031AD00;extern unsigned char D_0031AD9C;extern float D_0031ADDC,D_0031ADD8;unsigned char result=0;D_0031AD9C=result;node_set_enabled(D_0031AE80,0);D_0031ADDC+=0.02f;D_0031ADD8+=D_0031ADDC;if(D_0031ADD8>1.5707964f){D_0031ADD8=1.5707964f;result=1;}matrix_set_euler_rotation(&D_0031AD10,D_0031ADD8+3.1415927f,3.1415927f,0);part_update_transform(&D_0031AD10,D_0031AD00);return result;}
 
 unsigned char func_000D3880(void) {
  extern int D_0031ACB0; extern int D_0031B7E8; extern float D_0031B830,D_0031B834,D_0031B838;

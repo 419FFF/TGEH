@@ -228,7 +228,7 @@ void _func_000AA700(void)
     extern int D_00313130[10];
     extern int D_00313180[10][4][4];
     int func_0012F120(...);
-    int func_0012FE20(void *, float, float, float);
+    int matrix_set_euler_rotation(void *, float, float, float);
     int vec3_sub_in_place(...);
     int MatrixMultiplyInPlace(...);
     int func_0012E590(...);
@@ -264,7 +264,7 @@ void _func_000AA700(void)
         if (D_00313060[i] > 3.14159274f) D_00313060[i] -= 6.28318548f;
         if (D_00313060[i] < -3.14159274f) D_00313060[i] += 6.28318548f;
         func_0012F120(rot);
-        func_0012FE20(rot, D_003130FC[i], D_00313400[i], D_00313060[i]);
+        matrix_set_euler_rotation(rot, D_003130FC[i], D_00313400[i], D_00313060[i]);
         base = D_00313180[i][0];
         mtx[0][0] = base[0];
         mtx[0][1] = base[1];

@@ -93,7 +93,7 @@ void _func_0006F990(void)
     extern int D_00307DF8, D_001E3CD8, D_002FA058, D_002FA068, D_002FA078, D_002FA064, D_002FA07C, D_00313B60, g_scene;
     extern float D_002FA080, D_002FA060, D_002FA06C, D_002FA070, D_002FA074;
     extern char D_002FA05C, D_0000FFFF;
-    int func_000688D0(...), node_set_enabled(...), func_0012F120(...), func_0012FE20(float *, float, float, float);
+    int func_000688D0(...), node_set_enabled(...), func_0012F120(...), matrix_set_euler_rotation(float *, float, float, float);
     int node_set_matrix(...), node_commit_matrix(...), func_00120B60(...), node_build_render_matrix(...), func_00136480(...);
     int camera_set_viewport(float, float, float, float), func_001364D0(...), render_disable_lights(...), func_00136FF0(...);
     int func_0011BDD0(...), render_apply_material(...), draw_indexed_mesh(...), func_00137030(...);
@@ -115,7 +115,7 @@ void _func_0006F990(void)
             node_set_enabled(D_002FA078, 0);
             node_set_enabled(D_002FA064, 1);
             func_0012F120(mtx);
-            func_0012FE20(mtx, 0, 3.14159f, 0);
+            matrix_set_euler_rotation(mtx, 0, 3.14159f, 0);
             mtx[12] = D_002FA06C;
             mtx[13] = D_002FA070;
             mtx[14] = D_002FA074;

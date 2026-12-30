@@ -258,7 +258,7 @@ void _func_000D9FB0(void)
   extern D9FB0_Ent D_0031E570[10];
   extern float frame_time, D_001D3AE4, float_3_0;
   extern void func_0012F120(D9FB0_Mat *);
-  extern void func_0012FE20(D9FB0_Mat *, int, int, int);
+  extern void matrix_set_euler_rotation(D9FB0_Mat *, int, int, int);
   extern void MatrixMultiplyInPlace(D9FB0_Mat *, D9FB0_Obj *);
   extern void part_update_transform(D9FB0_Obj *, int);
   D9FB0_Mat m;
@@ -271,7 +271,7 @@ void _func_000D9FB0(void)
     e->obj->f34 = frame_time * e->vy + e->obj->f34;
     e->obj->f38 = frame_time * e->vz + e->obj->f38;
     func_0012F120(&m);
-    func_0012FE20(&m, e->a, e->b, e->c);
+    matrix_set_euler_rotation(&m, e->a, e->b, e->c);
     MatrixMultiplyInPlace(&m, e->obj);
     *(D9FB0_Mat *)e->obj = m;
     part_update_transform(e->obj, e->d);
@@ -326,7 +326,7 @@ void __cdecl _func_000DA100(void)
     }
 }
 
-unsigned char func_000DA2A0(char *p) { extern float D_001D27F4,D_001D3ADC; extern float fabs_f(float); extern void func_0012FE20(void*,int,int,float); extern int part_update_transform(...); float f=(*(float *)(p+0x130)-*(float *)(p+0x12c))*D_001D27F4; if(fabs_f(f)>D_001D3ADC) { f=f+*(float *)(p+0x12c); *(float *)(p+0x12c)=f; func_0012FE20(p+0xa0,0,0,f); part_update_transform(p+0xa0,*(int *)(p+0x94)); return 0; } return 1; }
+unsigned char func_000DA2A0(char *p) { extern float D_001D27F4,D_001D3ADC; extern float fabs_f(float); extern void matrix_set_euler_rotation(void*,int,int,float); extern int part_update_transform(...); float f=(*(float *)(p+0x130)-*(float *)(p+0x12c))*D_001D27F4; if(fabs_f(f)>D_001D3ADC) { f=f+*(float *)(p+0x12c); *(float *)(p+0x12c)=f; matrix_set_euler_rotation(p+0xa0,0,0,f); part_update_transform(p+0xa0,*(int *)(p+0x94)); return 0; } return 1; }
 
 float __cdecl _func_000DA320(float a,float b) { extern float _D_001D286C,_D_001D2868; if(b>a){ float d=b-a; if(d<_D_001D286C) return d; return d-_D_001D2868; } if(a-b<_D_001D286C) return b-a; return (b-a)+_D_001D2868; }
 

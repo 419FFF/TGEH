@@ -393,8 +393,8 @@ void _func_000AEB00(float *out, int *args)
 void func_000AEB40(float *m, int *args)
 {
     extern float func_0013E9E0(int);
-    void func_0012FE20(float *, float, float, float);
-    func_0012FE20(m, func_0013E9E0(args[0]), func_0013E9E0(args[1]), func_0013E9E0(args[2]));
+    void matrix_set_euler_rotation(float *, float, float, float);
+    matrix_set_euler_rotation(m, func_0013E9E0(args[0]), func_0013E9E0(args[1]), func_0013E9E0(args[2]));
 }
 
 void _func_000AEB80(float *out, int *v)

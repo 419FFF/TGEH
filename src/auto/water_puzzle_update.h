@@ -330,7 +330,7 @@
   typedef int Zero;
 #endif
   void func_0012F120(float *);
-  void func_0012FE20(float *, float, float, float);
+  void matrix_set_euler_rotation(float *, float, float, float);
   void vec3_sub_in_place(float *, int);
   void MatrixMultiplyInPlace(float *, float *);
   void func_0012E590(float *, int);
@@ -417,7 +417,7 @@
       }
     }
     func_0012F120(rot);
-    func_0012FE20(rot, D_0031FE1C[i], ZERO1, ZARG);
+    matrix_set_euler_rotation(rot, D_0031FE1C[i], ZERO1, ZARG);
     func_0012F120(m);
     vec3_sub_in_place(&m[12], D_0031FD4C[i]);
     MatrixMultiplyInPlace(m, rot);

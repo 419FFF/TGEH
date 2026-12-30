@@ -32,7 +32,7 @@ void func_00014DD0(char *obj)
   int func_001313C0(float);
   void MatrixStore(void *, void *);
   void func_0012F120(void *);
-  void func_0012FE20(void *, float, float, float);
+  void matrix_set_euler_rotation(void *, float, float, float);
   void matrix_multiply(void *, void *, void *);
   void MatrixMultiplyInPlace(void *, void *);
   void func_0012F910(void *, float);
@@ -109,7 +109,7 @@ void func_00014DD0(char *obj)
     func_0012ED20(m4.m[3], *(void **)(obj + 0x2c), -1.0f);
     func_0012F120(&m5);
     func_0012E590(&s->rot, &s->spin);
-    func_0012FE20(&m5, s->rot.x, s->rot.y, s->rot.z);
+    matrix_set_euler_rotation(&m5, s->rot.x, s->rot.y, s->rot.z);
     func_0012F120(&m2);
     ((Vec3f *)m2.m[3])->Copy(s->pos);
     matrix_multiply(&m, &m4, &m5);
@@ -168,7 +168,7 @@ void func_00014DD0(char *obj)
         break;
       }
       func_0012F120(&m4);
-      func_0012FE20(&m4, pitch, yaw, 0.0f);
+      matrix_set_euler_rotation(&m4, pitch, yaw, 0.0f);
     }
     func_0012F610(&s->vel, &m4);
     Vec3Normalize(m.m[2], &s->vel);

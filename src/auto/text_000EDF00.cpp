@@ -68,12 +68,12 @@ extern int D_00324620[];
 
 
 extern void __cdecl _func_0012F120(float *);
-extern void __cdecl _func_0012FE20(float *, float, int, int);
+extern void __cdecl matrix_set_euler_rotation(float *, float, int, int);
 extern void __cdecl matrix_multiply(float *, float *, float *);
 extern void __cdecl vec3_add_to(float *, float *);
 extern void __cdecl node_set_matrix(int, float *, int);
 extern void __cdecl _func_0012F120(void *);
-extern void __cdecl _func_0012FE20(void *, int, int, int);
+extern void __cdecl matrix_set_euler_rotation(void *, int, int, int);
 extern void __cdecl matrix_multiply(void *, void *, void *);
 extern void __cdecl vec3_add_to(void *, void *);
 extern void __cdecl node_set_matrix(int, void *, int);
@@ -93,7 +93,7 @@ void __cdecl _func_000EE040(void)
   _func_0012F120(m90);
   m90[13] = 0x437a0000;
   _func_0012F120(md0);
-  _func_0012FE20(md0, 0xbfc90fd0, 0, 0);
+  matrix_set_euler_rotation(md0, 0xbfc90fd0, 0, 0);
   matrix_multiply(s.a, m90, md0);
   vec3_add_to(s.b, v);
   node_set_matrix(*(int *)(_D_00324620[_D_003246CC] + 0x2c), s.a, 0);
@@ -145,7 +145,7 @@ void __cdecl _func_000EE120(void)
 static __declspec(noinline) void func_000EE290(bool animate)
 {
   extern int D_00324638,D_0032463C,D_003246D0;
-  int object_deactivate(...); int node_link(...); int func_0012F120(...); int func_0012FE20(...); int node_set_matrix(...); int node_commit_matrix(...);
+  int object_deactivate(...); int node_link(...); int func_0012F120(...); int matrix_set_euler_rotation(...); int node_set_matrix(...); int node_commit_matrix(...);
   int object_activate(...);
   int node_unlink(...);
   int vec3_sub_in_place(...);
@@ -185,18 +185,18 @@ static __declspec(noinline) void func_000EE290(bool animate)
   node_link(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c),8);
   func_0012F120(spin_mtx);
   if (D_003246CC == 6) {
-    func_0012FE20(spin_mtx,0x3fc90fd0,0,0);
+    matrix_set_euler_rotation(spin_mtx,0x3fc90fd0,0,0);
   }
   else {
-    func_0012FE20(spin_mtx,0xbfc90fd0,0,0);
+    matrix_set_euler_rotation(spin_mtx,0xbfc90fd0,0,0);
     pos[1] = (float)-(double)pos[1];
   }
   matrix_multiply(result_mtx,base_mtx,spin_mtx);
   func_0012E590(out_vec,&offset[0]);
   node_set_matrix(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c),result_mtx,0);
-  func_0012FE20(spin_mtx,0,0x40060a8b,0);
+  matrix_set_euler_rotation(spin_mtx,0,0x40060a8b,0);
   node_set_matrix(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246F4 * 4) + 0x2c),spin_mtx,0);
-  func_0012FE20(spin_mtx,0,0xc0060a8b,0);
+  matrix_set_euler_rotation(spin_mtx,0,0xc0060a8b,0);
   node_set_matrix(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c),spin_mtx,0);
   node_commit_matrix(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246F4 * 4) + 0x2c));
   node_commit_matrix(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c));
@@ -210,7 +210,7 @@ void func_000EE570(void)
   int node_link(...);
   int func_0012F120(...);
   int node_set_matrix(...);
-  int func_0012FE20(...);
+  int matrix_set_euler_rotation(...);
   int node_commit_matrix(...);
   extern char D_0031125C;
   extern char D_00310FA8;
@@ -275,9 +275,9 @@ LAB_00002725:
   node_link(D_003246D0,*(int *)(D_00324620[D_003246E8] + 0x2c),8);
   func_0012F120(matrix);
   node_set_matrix(*(int *)(D_00324620[D_003246CC] + 0x2c),matrix,0);
-  func_0012FE20(matrix,0,0x40060a8b,0);
+  matrix_set_euler_rotation(matrix,0,0x40060a8b,0);
   node_set_matrix(*(int *)(D_00324620[D_003246F4] + 0x2c),matrix,0);
-  func_0012FE20(matrix,0,0xc0060a8b,0);
+  matrix_set_euler_rotation(matrix,0,0xc0060a8b,0);
   node_set_matrix(*(int *)(D_00324620[D_003246E8] + 0x2c),matrix,0);
   node_commit_matrix(*(int *)(D_00324620[D_003246F4] + 0x2c));
   node_commit_matrix(*(int *)(D_00324620[D_003246CC] + 0x2c));
@@ -288,7 +288,7 @@ LAB_00002725:
 void func_000EE7B0(void)
 {
   void func_0012F120(void *);
-  void func_0012FE20(void *, int, float, int);
+  void matrix_set_euler_rotation(void *, int, float, int);
   void node_set_matrix(int, void *, int);
   extern float D_003246DC, D_003246D4, D_001DCA80;
   extern int D_003246CC, D_003246F4, D_003246E8;
@@ -297,11 +297,11 @@ void func_000EE7B0(void)
   float f = (float)((long double)D_001DCA80 * (long double)D_003246D4 * (long double)D_003246DC);
 
   func_0012F120(local);
-  func_0012FE20(local, 0, f, 0);
+  matrix_set_euler_rotation(local, 0, f, 0);
   node_set_matrix(*(int *)(D_00324620[D_003246CC] + 0x2c), local, 0);
-  func_0012FE20(local, 0, f + 2.09439349f, 0);
+  matrix_set_euler_rotation(local, 0, f + 2.09439349f, 0);
   node_set_matrix(*(int *)(D_00324620[D_003246F4] + 0x2c), local, 0);
-  func_0012FE20(local, 0, (float)((long double)f - (long double)D_001DCA80), 0);
+  matrix_set_euler_rotation(local, 0, (float)((long double)f - (long double)D_001DCA80), 0);
   node_set_matrix(*(int *)(D_00324620[D_003246E8] + 0x2c), local, 0);
 }
 
@@ -331,7 +331,7 @@ void __cdecl _func_000EE890(void)
         vec3_sub_in_place(&ma[12], v);
         f = D_003246D4 * 1.57079506f;
         _func_0012F120(mb);
-        _func_0012FE20(mb, f, 0, 0);
+        matrix_set_euler_rotation(mb, f, 0, 0);
         matrix_multiply(mc, ma, mb);
         vec3_add_to(md, v);
         node_set_matrix(*(int *)(_D_00324620[D_003246CC] + 0x2c), mc, 0);
@@ -343,13 +343,13 @@ void __cdecl _func_000EE890(void)
         vec3_sub_in_place(&ma[12], v);
         f = D_003246D4 * -1.57079506f;
         _func_0012F120(mb);
-        _func_0012FE20(mb, f, 0, 0);
+        matrix_set_euler_rotation(mb, f, 0, 0);
         matrix_multiply(mc, ma, mb);
         vec3_add_to(md, v);
         node_set_matrix(*(int *)(_D_00324620[D_003246CC] + 0x2c), mc, 0);
         f = D_003246D4 * -1.57079506f;
         _func_0012F120(mb);
-        _func_0012FE20(mb, f, 0, 0);
+        matrix_set_euler_rotation(mb, f, 0, 0);
         ma[13] = (float)-(double)ma[13];
         matrix_multiply(mc, ma, mb);
         vec3_add_to(md, v);
@@ -361,7 +361,7 @@ void __cdecl _func_000EE890(void)
         vec3_sub_in_place(&ma[12], v);
         f = D_003246D4 * 1.57079506f;
         _func_0012F120(mb);
-        _func_0012FE20(mb, f, 0, 0);
+        matrix_set_euler_rotation(mb, f, 0, 0);
         matrix_multiply(mc, ma, mb);
         vec3_add_to(md, v);
         node_set_matrix(*(int *)(_D_00324620[r] + 0x2c), mc, 0);
@@ -372,13 +372,13 @@ void __cdecl _func_000EE890(void)
     vec3_sub_in_place(&ma[12], v);
     f = D_003246D4 * -1.57079506f;
     _func_0012F120(mb);
-    _func_0012FE20(mb, f, 0, 0);
+    matrix_set_euler_rotation(mb, f, 0, 0);
     matrix_multiply(mc, ma, mb);
     vec3_add_to(md, v);
     node_set_matrix(*(int *)(_D_00324620[r] + 0x2c), mc, 0);
     f = D_003246D4 * -1.57079506f;
     _func_0012F120(mb);
-    _func_0012FE20(mb, f, 0, 0);
+    matrix_set_euler_rotation(mb, f, 0, 0);
     ma[13] = (float)-(double)ma[13];
     matrix_multiply(mc, ma, mb);
     vec3_add_to(md, v);
@@ -389,7 +389,7 @@ extern int D_003246D8;
 extern float D_001D27F0;
 extern int D_001E5BC4, D_001E5BC0, D_001E5BBC;
 extern int D_00324638;
-extern void __cdecl _func_0012FE20(void *, float, int, int);
+extern void __cdecl matrix_set_euler_rotation(void *, float, int, int);
 extern void __cdecl _func_0012FE20b(void *, int, int, int);
 extern void __cdecl vec3_sub_in_place(void *, void *);
 extern void __cdecl MatrixMultiplyInPlace(void *, void *);
@@ -403,7 +403,7 @@ void __cdecl _func_000EEC80(void)
   if (D_003246D8 == 2)
     f = f + (long double)D_001D27F0;
   _func_0012F120(m90);
-  _func_0012FE20(m90, *(int *)&f, 0, 0);
+  matrix_set_euler_rotation(m90, *(int *)&f, 0, 0);
   v[0] = 0;
   v[1] = D_001E5BC4;
   v[2] = D_001E5BC0;
@@ -414,7 +414,7 @@ void __cdecl _func_000EEC80(void)
   v[1] = D_001E5BBC;
   v[2] = 0;
   _func_0012F120(m50);
-  _func_0012FE20(m50, 0x3fc90fd0, 0, 0);
+  matrix_set_euler_rotation(m50, 0x3fc90fd0, 0, 0);
   vec3_sub_in_place(s.b, v);
   matrix_multiply(m90, s.a, m50);
   vec3_add_to(&m90[12], v);

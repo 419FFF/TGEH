@@ -684,7 +684,7 @@ void func_000A0BA0(void)
     extern int node_build_render_matrix(int, void *), func_00136480(int, void *), camera_set_viewport(float, float, float, float);
     extern int func_00063090(void *), func_0009F890(float, float, void *);
     extern int matrix_multiply(void *, void *, void *), func_0012F7A0(void *, void *), func_0012F6D0(void *, float);
-    extern int func_0012FE20(void *, float, float, float), func_0012E6D0(void *, void *, void *), vec3_scale_in_place(void *, float);
+    extern int matrix_set_euler_rotation(void *, float, float, float), func_0012E6D0(void *, void *, void *), vec3_scale_in_place(void *, float);
     extern float func_0012EA60(void *), func_00131550(float);
     extern int sparkle_effect_update(void *, void *);
     __declspec(align(16)) float world[16];
@@ -769,7 +769,7 @@ void func_000A0BA0(void)
         D_003115C4 = pitch;
     }
     func_0012F120(turn);
-    func_0012FE20(turn, D_003115C4, D_003115B0, 0.0f);
+    matrix_set_euler_rotation(turn, D_003115C4, D_003115B0, 0.0f);
     matrix_multiply(view, turn, view);
     func_00083210(D_00311554, view);
 
@@ -824,7 +824,7 @@ void func_000A0BA0(void)
         D_003115C4 = pitch;
     }
     func_0012F120(turn);
-    func_0012FE20(turn, D_003115C4, D_003115B0, 0.0f);
+    matrix_set_euler_rotation(turn, D_003115C4, D_003115B0, 0.0f);
     matrix_multiply(view, turn, view);
 
     if (D_00311548) {

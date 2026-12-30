@@ -130,7 +130,7 @@ void func_000BB480(int slot)
   extern undefined D_0031444C;
   int func_0012E6D0(...);
   extern char D_00314370[];
-  int node_copy_front_matrix(...),func_0012F120(...),func_0012FE20(float *, float, float, float);
+  int node_copy_front_matrix(...),func_0012F120(...),matrix_set_euler_rotation(float *, float, float, float);
   int func_000473B0(...);
   int func_00110140(...);
   extern undefined D_00314448;
@@ -165,7 +165,7 @@ void func_000BB480(int slot)
   xform[13] = -pivot[1];
   xform[14] = -pivot[2];
   func_0012F120(rot);
-  func_0012FE20(rot, *angle, 0, 0);
+  matrix_set_euler_rotation(rot, *angle, 0, 0);
   MatrixMultiplyInPlace(xform, rot);
   xform[12] = xform[12] + pivot[0];
   xform[13] = xform[13] + pivot[1];
@@ -190,7 +190,7 @@ void func_000BB480(int slot)
   xform[13] = -pivot[1];
   xform[14] = -pivot[2];
   func_0012F120(rot);
-  func_0012FE20(rot, *angle, 0, 0);
+  matrix_set_euler_rotation(rot, *angle, 0, 0);
   MatrixMultiplyInPlace(xform, rot);
   xform[12] = xform[12] + pivot[0];
   xform[13] = xform[13] + pivot[1];
@@ -207,7 +207,7 @@ void func_000BB480(int slot)
 void _func_000BB700(int index)
 {
     int node_copy_front_matrix(...), node_set_matrix(...);
-    int func_0012FE20(float *, float, float, float);
+    int matrix_set_euler_rotation(float *, float, float, float);
     int func_0012F5B0(float *, void *, float *);
     int vec3_add(float *, float *, float *);
     int func_000A1D10(int, int, int, void *, float, float);
@@ -226,7 +226,7 @@ void _func_000BB700(int index)
     int o = index * 0x1f0;
 
     node_copy_front_matrix(*(int *)(*(int *)(D_0031441C + o) + 0x2c), m);
-    func_0012FE20(m, 0.0f, *(float *)(D_003143AC + o), 0.0f);
+    matrix_set_euler_rotation(m, 0.0f, *(float *)(D_003143AC + o), 0.0f);
     node_copy_front_matrix(*(int *)(*(int *)(D_00314424 + o) + 0x2c), parent);
     func_0012F5B0(offset, D_00314504 + o, parent);
     vec3_add(&m[12], offset, &parent[12]);

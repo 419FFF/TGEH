@@ -253,7 +253,7 @@ void door_update_all()
     int func_00103990(int, int);
     void func_0012F120(void *);
     void vec3_sub_in_place(void *, void *);
-    void func_0012FE20(void *, float, float, float);
+    void matrix_set_euler_rotation(void *, float, float, float);
     void MatrixMultiplyInPlace(void *, void *);
     void func_0012E590(void *, void *);
     void node_set_matrix(void *, void *, int);
@@ -286,7 +286,7 @@ void door_update_all()
             func_0012F120(&door_mtx);
             vec3_sub_in_place(door_mtx.m[3], door_objects[i]->node->pos);
             func_0012F120(&spin);
-            func_0012FE20(&spin, 0, 0, door_open_progress[i] * 1.5707964f);
+            matrix_set_euler_rotation(&spin, 0, 0, door_open_progress[i] * 1.5707964f);
             MatrixMultiplyInPlace(&door_mtx, &spin);
             func_0012E590(door_mtx.m[3], door_objects[i]->node->pos);
             node_set_matrix(door_objects[i]->node, &door_mtx, 0);

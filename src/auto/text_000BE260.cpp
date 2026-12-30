@@ -275,7 +275,7 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 extern float __cdecl _func_00131610(float, float, int);
 extern float __cdecl _func_00131610(float, float);
-extern void __cdecl _func_0012FE20(void *, float, float, float);
+extern void __cdecl matrix_set_euler_rotation(void *, float, float, float);
 struct ShotVec { float x, y, z; };
 struct ShotVec4 { float x, y, z, w; };
 struct ShotMatrix { float m[3][4]; ShotVec pos; float w; };
@@ -298,7 +298,7 @@ extern float __cdecl _func_0012EA60(void *);
 extern void __cdecl vec3_scale(void *, void *, int);
 extern int * __cdecl object_get_property(int, void *, int);
 #pragma optimize("y", on)
-extern void __cdecl _func_0012FE20(void *, int, float, int);
+extern void __cdecl matrix_set_euler_rotation(void *, int, float, int);
 /* Fires one shot from the first free slot (index 15..59) of the owner's shot list: aims it
    from the owner's gun position at the player, sets its velocity and damage (1 on the
    higher levels), and marks it live (state 13). `slot` picks the spread angle, `base_yaw` offsets it. */
@@ -339,15 +339,15 @@ void __cdecl _func_000BEE40(char slot, float base_yaw)
         vec3_sub(&dir, &player_matrix.pos, &aim.pos);
         float zero = 0.0f;
         if (dir.z != zero)
-          _func_0012FE20(&aim, zero, _func_00131610(dir.x, dir.z) + ang, zero);
+          matrix_set_euler_rotation(&aim, zero, _func_00131610(dir.x, dir.z) + ang, zero);
         else
-          _func_0012FE20(&aim, zero, ang, zero);
+          matrix_set_euler_rotation(&aim, zero, ang, zero);
         node_set_matrix(list->objs[i]->node, &aim, 0);
         node_commit_matrix(list->objs[i]->node);
         if (vec3_length(&dir) > 50.0f)
           vec3_length(&dir);
         _func_0012F0F0(&spread);
-        _func_0012FE20(&spread, 0.0f, ang, 0.0f);
+        matrix_set_euler_rotation(&spread, 0.0f, ang, 0.0f);
         vec3_rotate(&dir, &spread);
         _func_0012EA60(&dir);
         vec3_scale(&shot->velocity, &dir, (*owner)->speeds[(*owner)->speed]);

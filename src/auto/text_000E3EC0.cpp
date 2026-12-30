@@ -152,7 +152,7 @@ void func_000E4340(int param_1)
 {
   int node_copy_front_matrix(...);
   int func_0012F120(...);
-  int func_0012FE20(...);
+  int matrix_set_euler_rotation(...);
   int MatrixStore(...);
   extern int D_003234BC;
   extern float D_00322838[];
@@ -163,7 +163,7 @@ void func_000E4340(int param_1)
   node_copy_front_matrix(*(int *)(*(int *)(param_1 + 0xba8) + 0x2c),l.a90);
   *(float *)(param_1 + 0xed0) = *(float *)(param_1 + 0xed0) + 0.25f;
   func_0012F120(l.b50);
-  func_0012FE20(l.b50,0,*(int *)(param_1 + 0xed0),0);
+  matrix_set_euler_rotation(l.b50,0,*(int *)(param_1 + 0xed0),0);
   MatrixStore(l.d0,l.b50);
   l.d0[12] = l.a90[12] + D_00322838[D_003234BC*4];
   l.d0[13] = l.a90[13] + D_00322838[D_003234BC*4+1];

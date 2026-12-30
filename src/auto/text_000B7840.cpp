@@ -141,7 +141,7 @@ void func_000B7C50(int arg)
   void func_0012F610(float *, char *);
   void func_0012E590(float *, void *);
   void func_000D5170(float *, int);
-  void func_0012FE20(void *, float, float, float);
+  void matrix_set_euler_rotation(void *, float, float, float);
   void func_0012F160(void *, void *, void *);
   float func_0012E7B0(void *, void *);
   void func_0012F120(void *);
@@ -192,9 +192,9 @@ void func_000B7C50(int arg)
   ((int *) mtx)[8] = *((int *) (src + 0x20));
   ((int *) mtx)[9] = *((int *) (src + 0x24));
   ((int *) mtx)[10] = *((int *) (src + 0x28));
-  func_0012FE20(mtx, 0.0f, *((float *) (param + 0x134)) - 1.5707964f, 0.0f);
-  func_0012FE20(ma, 1.5707964f, 0.0f, 0.0f);
-  func_0012FE20(mb, 0.0f, *((float *) (param + 0x134)) - 1.5707964f, 0.0f);
+  matrix_set_euler_rotation(mtx, 0.0f, *((float *) (param + 0x134)) - 1.5707964f, 0.0f);
+  matrix_set_euler_rotation(ma, 1.5707964f, 0.0f, 0.0f);
+  matrix_set_euler_rotation(mb, 0.0f, *((float *) (param + 0x134)) - 1.5707964f, 0.0f);
   func_0012F160(mtx, ma, mb);
   if ((*((char *) (state + 0x1a81))) == 0)
   {

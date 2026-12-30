@@ -78,7 +78,7 @@ extern int *object_get_property(int, char *, int);
 extern void node_get_front_matrix(int, int *);
 extern void func_0012F7A0(float *, int);
 extern int node_copy_front_matrix(...);
-extern void func_0012FE20(float *, float, float, float);
+extern void matrix_set_euler_rotation(float *, float, float, float);
 extern void node_commit_matrix(int);
 extern int find_object_by_name(...);
 extern void func_000F9C00(int, char *);
@@ -165,7 +165,7 @@ void lid_update(void)
     lid->angle = step + lid->angle;
     lid->speed = lid->speed < 0.0f ? -lid->speed : lid->speed * -0.8f;
     node_copy_front_matrix(lid->model, lid_turn);
-    func_0012FE20(&lid_turn[0][0], 0.0f, 0.0f, lid->angle);
+    matrix_set_euler_rotation(&lid_turn[0][0], 0.0f, 0.0f, lid->angle);
     node_set_matrix(lid->model, lid_turn, 0);
     if (fabs_f(lid->speed) < 0.01f) {
       lid->state = 3;
@@ -325,7 +325,7 @@ void func_000B9690(void)
   malletMatrix.x = position.local.x;
   malletMatrix.y = position.local.y;
   malletMatrix.z = position.local.z;
-  func_0012FE20((float *)&malletMatrix, 0.0f, 0.0f, room->mallet.angle);
+  matrix_set_euler_rotation((float *)&malletMatrix, 0.0f, 0.0f, room->mallet.angle);
   node_set_matrix(room->mallet.body.model, &malletMatrix, 0);
   node_commit_matrix(room->mallet.body.model);
 

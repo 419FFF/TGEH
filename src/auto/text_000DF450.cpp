@@ -295,7 +295,7 @@ static __forceinline void light_inline(char &flag, int mesh, int on)
   extern const float D_001D3ADC;
   int func_0011BDD0(int, int);
   void func_0012F120(void *);
-  void func_0012FE20(void *, float, float, float);
+  void matrix_set_euler_rotation(void *, float, float, float);
   void vec3_sub_in_place(void *, int);
   void MatrixMultiplyInPlace(void *, void *);
   void func_0012E590(void *, int);
@@ -352,7 +352,7 @@ static __forceinline void light_inline(char &flag, int mesh, int on)
       }
     }
     func_0012F120(rot);
-    func_0012FE20(rot, D_0031FE1C[i], 0, 0);
+    matrix_set_euler_rotation(rot, D_0031FE1C[i], 0, 0);
     func_0012F120(m);
     vec3_sub_in_place(&m[12], D_0031FD4C[i]);
     MatrixMultiplyInPlace(m, rot);

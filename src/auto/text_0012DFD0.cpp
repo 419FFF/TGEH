@@ -980,7 +980,7 @@ void sincos_f(float a, float *s, float *c);
 
 extern "C" void sincos_f(float, float *, float *);
 
-extern "C" void func_0012FE20(float *m, float x, float y, float z)
+extern "C" void matrix_set_euler_rotation(float *m, float x, float y, float z)
 {
     float sx, cx, sz, cz, sy, cy;
     sincos_f(x, &sx, &cx);

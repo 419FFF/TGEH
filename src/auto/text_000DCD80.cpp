@@ -446,7 +446,7 @@ void func_000DD930(void)
  extern float D_0031EA80,D_0031EA84,D_0031EA60,D_0031EA64,D_0031EA68,D_0031EA6C,D_0031EA70,D_0031FC2C,D_0031EA88,float_0_1,D_001D29D8;
  extern unsigned char D_0031E770,D_0031E760;
  int func_000A29C0(...); void func_000DD800(void);
- int func_000ECB20(...); int vec3_scale_in_place(...);int func_0012F0F0(...);int func_0012FE20(...);int part_update_transform(...); int func_000DD560(...);
+ int func_000ECB20(...); int vec3_scale_in_place(...);int func_0012F0F0(...);int matrix_set_euler_rotation(...);int part_update_transform(...); int func_000DD560(...);
  int *old=(int*)D_0031EA8C;
  float amount=1.0f;
  func_000A29C0(1);
@@ -472,7 +472,7 @@ void func_000DD930(void)
  if(D_0031EA88>0.69813174f) D_0031EA88=0.69813174f;
  else if(D_0031EA88<-0.69813174f) D_0031EA88=-0.69813174f;
  func_0012F0F0(&D_0031E770);
- func_0012FE20(&D_0031E770,0,*(int*)&D_0031EA88,0);
+ matrix_set_euler_rotation(&D_0031E770,0,*(int*)&D_0031EA88,0);
  part_update_transform(&D_0031E770,D_0031E764);
  if(!old){
   func_000DD560(&D_0031E760);func_000DCD80();return;
@@ -664,7 +664,7 @@ void _func_000DDB30(void) {
     int light_create(char *, void *);
     int light_set_mask(int, int);
     int func_0012F120(float *);
-    int func_0012FE20(float *, int, int, float);
+    int matrix_set_euler_rotation(float *, int, int, float);
     int node_set_matrix(int, float *, int);
     int func_0010FB70(int, int, int);
     char *func_0009CC90(int, char *);
@@ -803,7 +803,7 @@ void _func_000DDB30(void) {
     light_set_mask(D_0031FC38, 0x10000000);
     }
     func_0012F120(m);
-    func_0012FE20(m, D_001E555C, D_001E5560, 0);
+    matrix_set_euler_rotation(m, D_001E555C, D_001E5560, 0);
     node_set_matrix(D_0031FC38, m, 0);
     {
     LightDesc s2;
@@ -831,7 +831,7 @@ void _func_000DDB30(void) {
     light_set_mask(D_0031FC40, 0x10000000);
     }
     func_0012F120(m);
-    func_0012FE20(m, D_001E5554, D_001E5558, 0);
+    matrix_set_euler_rotation(m, D_001E5554, D_001E5558, 0);
     node_set_matrix(D_0031FC40, m, 0);
     p = (char *)&D_0031EC00;
     for (int j = 0; j < 5; ++j) {

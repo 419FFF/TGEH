@@ -32,7 +32,7 @@
     void func_0012F120(SwingMtx *);
     void func_0012F0F0(SwingMtx *);
     void func_0012FCF0(SwingMtx *, float);
-    void func_0012FE20(SwingMtx *, float, float, float);
+    void matrix_set_euler_rotation(SwingMtx *, float, float, float);
     void func_0012F160(SwingMtx *, SwingMtx *, SwingMtx *);
     void func_00130590(SwingMtx *);
     float func_0012EA60(SwingVec *);
@@ -251,7 +251,7 @@
     if (D_00313B54 != 5 || !(self->flags & 0x40))
         func_0012FCF0(&yaw, -self->yaw);
     func_0012F0F0(&tilt);
-    func_0012FE20(&tilt, self->angleX, 0.0f, self->angleZ);
+    matrix_set_euler_rotation(&tilt, self->angleX, 0.0f, self->angleZ);
     func_0012F160(&base, &tilt, &yaw);
     func_0012F120(&rollMtx);
     if (self->roll != 0.0f) {
@@ -281,10 +281,10 @@
                 self->wobble = 0.0f;
             if (self->wobbleSide) {
                 D_002ED404 += frame_time;
-                func_0012FE20(&world, Sin(sqrt_f(self->wobbleRate * object->size.y) * D_002ED404) * self->wobble + self->wobbleX, 0.0f, 0.0f);
+                matrix_set_euler_rotation(&world, Sin(sqrt_f(self->wobbleRate * object->size.y) * D_002ED404) * self->wobble + self->wobbleX, 0.0f, 0.0f);
             } else {
                 D_002ED400 += frame_time;
-                func_0012FE20(&world, 0.0f, -self->yaw, Sin(sqrt_f(self->wobbleRate * object->size.y) * D_002ED400) * self->wobble + self->wobbleZ);
+                matrix_set_euler_rotation(&world, 0.0f, -self->yaw, Sin(sqrt_f(self->wobbleRate * object->size.y) * D_002ED400) * self->wobble + self->wobbleZ);
             }
             break;
         case 0:
@@ -293,10 +293,10 @@
                 self->wobble = self->wobbleMax;
             if (self->wobbleSide) {
                 D_002ED3FC += frame_time;
-                func_0012FE20(&world, Sin(sqrt_f(self->wobbleRate * object->size.y) * D_002ED3FC) * self->wobble + self->wobbleX, 0.0f, 0.0f);
+                matrix_set_euler_rotation(&world, Sin(sqrt_f(self->wobbleRate * object->size.y) * D_002ED3FC) * self->wobble + self->wobbleX, 0.0f, 0.0f);
             } else {
                 D_002ED3F8 += frame_time;
-                func_0012FE20(&world, 0.0f, 0.0f, Sin(sqrt_f(self->wobbleRate * object->size.y) * D_002ED3F8) * self->wobble + self->wobbleZ);
+                matrix_set_euler_rotation(&world, 0.0f, 0.0f, Sin(sqrt_f(self->wobbleRate * object->size.y) * D_002ED3F8) * self->wobble + self->wobbleZ);
             }
             break;
         }

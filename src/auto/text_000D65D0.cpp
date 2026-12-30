@@ -262,7 +262,7 @@ void func_000D6C00(void)
   extern undefined4 D_0031B8F0;
   char func_000D4FB0(void *,void *,float,float,int,float);
   extern undefined D_001DAC04;
-  int func_0012FE20(...);
+  int matrix_set_euler_rotation(...);
   extern undefined D_0031B870;
   int func_000D6490(...);
   int func_000D51E0(...);
@@ -306,7 +306,7 @@ void func_000D6C00(void)
     float end = (float)*(unsigned int *)(D_0031B8F0 + 4);
     if (frame >= end) {
       func_000D4FB0(((undefined *)&D_0031B860), ((undefined *)&D_001DAC04), 0.1f, 6.0f, 1, 0.0f);
-      func_0012FE20(((undefined *)&D_0031B870), 0, 0x3fc90fdb, 0);
+      matrix_set_euler_rotation(((undefined *)&D_0031B870), 0, 0x3fc90fdb, 0);
       offset[0] = 0;
       offset[1] = 0;
       offset[2] = 0xc32a0000; /* (0, 0, -42.5): drop below the origin */

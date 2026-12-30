@@ -61,7 +61,7 @@ void func_000E5610(int rig)
 {
   void node_copy_front_matrix(int, float *);
   void func_0012F120(float *);
-  void func_0012FE20(float *, float, int, int);
+  void matrix_set_euler_rotation(float *, float, int, int);
   void vec4_zero(float *);
   void func_0012E680(float *, int);
   void func_0012F7A0(float *, float *);
@@ -81,7 +81,7 @@ void func_000E5610(int rig)
   *(float *)(rig + 0xbbc) += *(float *)(rig + 0xb80) * 0.0003f;
   node_copy_front_matrix(*(int *)(*(int *)(rig + 0xba4) + 0x2c), &parent.m[0][0]);
   func_0012F120(&matrix.m[0][0]);
-  func_0012FE20(&matrix.m[0][0], -*(float *)(rig + 0xbbc), 0, 0);
+  matrix_set_euler_rotation(&matrix.m[0][0], -*(float *)(rig + 0xbbc), 0, 0);
   vec4_zero(&q.x);
   func_0012E680(&q.x, *(int *)(rig + 0xbac) + 0xc0);
   func_0012F7A0(&q.x, &matrix.m[0][0]);
@@ -90,7 +90,7 @@ void func_000E5610(int rig)
   MatrixMultiplyInPlace(&matrix.m[0][0], &parent.m[0][0]);
   node_set_matrix(*(int *)(rig + 0xbac), &matrix.m[0][0], 0);
   func_0012F120(&matrix.m[0][0]);
-  func_0012FE20(&matrix.m[0][0], -*(float *)(rig + 0xbbc), 0, 0);
+  matrix_set_euler_rotation(&matrix.m[0][0], -*(float *)(rig + 0xbbc), 0, 0);
   vec4_zero(&q.x);
   func_0012E680(&q.x, *(int *)(rig + 0xbb0) + 0xc0);
   func_0012F7A0(&q.x, &matrix.m[0][0]);
@@ -102,7 +102,7 @@ void func_000E5610(int rig)
   offset.y = 14.06f;
   offset.z = 0.0f;
   func_0012F120(&matrix.m[0][0]);
-  func_0012FE20(&matrix.m[0][0], -*(float *)(rig + 0xbbc), 0, 0);
+  matrix_set_euler_rotation(&matrix.m[0][0], -*(float *)(rig + 0xbbc), 0, 0);
   vec3_rotate(&offset.x, &matrix.m[0][0]);
   offset.y += 14.06f;
   vec3_rotate(&offset.x, &parent.m[0][0]);
@@ -111,7 +111,7 @@ void func_000E5610(int rig)
   node_set_matrix(*(int *)(rig + 0xbb4), &matrix.m[0][0], 0);
   func_0012F120(&matrix.m[0][0]);
   float angle = func_00131610(-offset.y, 80.0f);
-  func_0012FE20(&matrix.m[0][0], angle, 0, 0);
+  matrix_set_euler_rotation(&matrix.m[0][0], angle, 0, 0);
   vec4_zero(&q.x);
   func_0012E680(&q.x, *(int *)(rig + 0xbb8) + 0xc0);
   func_0012F7A0(&q.x, &matrix.m[0][0]);

@@ -72,7 +72,7 @@ extern void __cdecl func_000A1F10(int, float);
 extern float __cdecl fabs_f(float);
 extern void __cdecl mesh_get_bone_matrix(int, int, float *);
 extern void __cdecl func_0012F7A0(float *, float *);
-extern void __cdecl func_0012FE20(float *, float, float, int);
+extern void __cdecl matrix_set_euler_rotation(float *, float, float, int);
 extern void __cdecl vec3_rotate(float *, float *);
 extern void __cdecl vec3_add_to(float *, float *);
 extern void __cdecl func_0012E730(float *);

@@ -284,7 +284,7 @@ int func_0002F450(int entity, char *state)
   void func_0012F670(float *, const float *, const float *);
   float func_0012EA60(float *);
   void func_0012F120(float *);
-  void func_0012FE20(float *, int, float, int);
+  void matrix_set_euler_rotation(float *, int, float, int);
   void MatrixStore(float *, const float *);
   union Speed { int i; float f; };
   float amount;
@@ -408,7 +408,7 @@ int func_0002F450(int entity, char *state)
       amount *= 0.5f;
 
     func_0012F120(yaw_mtx);
-    func_0012FE20(yaw_mtx, 0, func_00131610(*(float *)(state + 0x30), *(float *)(state + 0x38)) + sign * amount, 0);
+    matrix_set_euler_rotation(yaw_mtx, 0, func_00131610(*(float *)(state + 0x30), *(float *)(state + 0x38)) + sign * amount, 0);
     *(float *)(state + 0xb0) = dir[0] * speed.f;
     *(float *)(state + 0xb8) = dir[2] * speed.f;
     yaw_mtx[12] = *(float *)(state + 0x40);

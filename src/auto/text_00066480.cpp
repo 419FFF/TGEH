@@ -52,7 +52,7 @@ void func_00066590(void)
   float func_0012EA60(...);
   int func_0012F120(...);
   int func_00130620(...);
-  void func_0012FE20(float *, float, int, int);
+  void matrix_set_euler_rotation(float *, float, int, int);
   extern int D_00307DF8;
   extern char D_001D5450;
   extern int D_002F776C;
@@ -88,7 +88,7 @@ void func_00066590(void)
   func_0012F120(lookRot);
   func_00130620(lookRot, target, eye, 0);
   func_0012F120(tilt);
-  func_0012FE20(tilt, D_001D2A10 * D_002F777C, 0, 0);
+  matrix_set_euler_rotation(tilt, D_001D2A10 * D_002F777C, 0, 0);
   matrix_multiply(cam, tilt, lookRot);
   cam[12] = target[0];
   cam[13] = target[1];

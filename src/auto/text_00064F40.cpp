@@ -57,7 +57,7 @@ void _func_00064F40(void)
   int node_set_enabled(...);
   int func_0012F120(...);
   int vec3_sub_in_place(...);
-  int func_0012FE20(float *, float, float, float);
+  int matrix_set_euler_rotation(float *, float, float, float);
   int MatrixMultiplyInPlace(...);
   int vec3_add_to(...);
   int func_0010FF70(...);
@@ -132,7 +132,7 @@ void _func_00064F40(void)
   func_0012F120(xf);
   vec3_sub_in_place(&xf[12], pos);
   func_0012F120(rot);
-  func_0012FE20(rot, 0, 0, blend);
+  matrix_set_euler_rotation(rot, 0, 0, blend);
   MatrixMultiplyInPlace(xf, rot);
   vec3_add_to(&xf[12], pos);
   func_0010FF70(keyframe_node, xf);
@@ -141,7 +141,7 @@ void _func_00064F40(void)
   xf[5] = D_002F76F4;
   xf[10] = D_002F76F8;
   func_0012F120(rot);
-  func_0012FE20(rot, D_002F7724, D_002F7728 + 3.14159012f, D_002F772C);
+  matrix_set_euler_rotation(rot, D_002F7724, D_002F7728 + 3.14159012f, D_002F772C);
   MatrixMultiplyInPlace(xf, rot);
   xf[13] = D_002F7704 - D_001D55AC;
   xf[12] = D_002F7700;

@@ -324,7 +324,7 @@ void func_000DB0D0(Obj_DB0D0 *s)
 extern float D_001D7B70, float_6_0, float_1_0;
 extern char D_001DB5B8[];
 int vec3_add_to(...);
-int func_0012FE20(...);
+int matrix_set_euler_rotation(...);
 int func_0012FD80(...);
 int sound_find(...);
 int sound_play(...);
@@ -341,7 +341,7 @@ void func_000DBCB0(void)
       *((int *) (s + 0x7d0)) = D_0031E518;
       *((int *) (s + 0x7d4)) = D_0031E51C;
       *((int *) (s + 0x7d8)) = D_0031E520;
-      func_0012FE20(s + 0x7a0, 0, 0, 0);
+      matrix_set_euler_rotation(s + 0x7a0, 0, 0, 0);
       b = 1;
       break;
     case 1:

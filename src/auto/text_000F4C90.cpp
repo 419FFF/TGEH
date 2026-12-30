@@ -163,7 +163,7 @@ void node_commit_matrix(S_000F4C90_Frame *);
 void _func_00130F00(float *, S_000F4C90_Mtx *);
 void _func_0012F5B0(S_000F4C90_Vec3 *, int *, S_000F4C90_Mtx *);
 void _func_0012F120(S_000F4C90_Mtx *);
-void _func_0012FE20(S_000F4C90_Mtx *, float, float, float);
+void matrix_set_euler_rotation(S_000F4C90_Mtx *, float, float, float);
 void MatrixMultiplyInPlace(S_000F4C90_Mtx *, S_000F4C90_Mtx *);
 void _func_0012FCF0(S_000F4C90_Mtx *, float);
 void MatrixScale(S_000F4C90_Mtx *, float);
@@ -306,7 +306,7 @@ void _func_000F4C90(void)
         _D_003248B8.y = m1.m[9] * 200.0f + _D_003248B8.y + m1.pos.y;
         _D_003248B8.z = m1.m[10] * 200.0f + _D_003248B8.z + m1.pos.z;
         _func_0012F120(&m2);
-        _func_0012FE20(&m2, 0.0f, 3.14159f, 0.0f);
+        matrix_set_euler_rotation(&m2, 0.0f, 3.14159f, 0.0f);
         MatrixMultiplyInPlace(&m2, &m1);
         _func_00130F00(_D_0032488C, &m2);
         if (_D_00324860[0] * _D_0032488C[0] + _D_00324860[1] * _D_0032488C[1] + _D_00324860[2] * _D_0032488C[2] + _D_00324860[3] * _D_0032488C[3] < 0.0f) {
@@ -357,7 +357,7 @@ void _func_000F4C90(void)
         m1.pos.y = -v0.y;
         m1.pos.z = -v0.z;
         _func_0012F120(&m2);
-        _func_0012FE20(&m2, 0.0f, _D_003248A4 * -1.8849541f, 0.0f);
+        matrix_set_euler_rotation(&m2, 0.0f, _D_003248A4 * -1.8849541f, 0.0f);
         MatrixMultiplyInPlace(&m1, &m2);
         m1.pos.x = v0.x + m1.pos.x;
         m1.pos.y = v0.y + m1.pos.y;
@@ -534,7 +534,7 @@ void _func_000F4C90(void)
         m1.pos.y = -v0.y;
         m1.pos.z = -v0.z;
         _func_0012F120(&m2);
-        _func_0012FE20(&m2, 0.0f, _D_003248A4 * -1.256636f, 0.0f);
+        matrix_set_euler_rotation(&m2, 0.0f, _D_003248A4 * -1.256636f, 0.0f);
         MatrixMultiplyInPlace(&m1, &m2);
         m1.pos.x = v0.x + m1.pos.x;
         m1.pos.y = v0.y + m1.pos.y;

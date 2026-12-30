@@ -19,7 +19,7 @@ void _func_00061810(void)
   extern int D_00313AC4, D_00313A90, D_00313B34, D_00313AD0, D_00313A6C;
   extern float D_002EF408, D_002EF40C, D_002EF410, D_002EF414, D_002EF418;
   void func_00060980(void), func_00060AA0(void);
-  void node_copy_front_matrix(int, void *), func_0012F120(void *), func_0012FE20(void *, float, float, float);
+  void node_copy_front_matrix(int, void *), func_0012F120(void *), matrix_set_euler_rotation(void *, float, float, float);
   void func_0012F610(Vec3 *, void *), vec3_rotate_axis(void *, void *, Vec3 *, float);
   void node_set_matrix(void *, void *, int), func_0012F0F0(void *);
   void node_unlink(void *, int), node_link(int, void *, int), node_commit_matrix(void *), func_000F8FA0(int);
@@ -50,7 +50,7 @@ void _func_00061810(void)
   float pz = camMatrix[0][2] * strafe + D_002EF418;
   D_002EF418 = pz + camMatrix[2][2] * walk;
   func_0012F120(camMatrix);
-  func_0012FE20(camMatrix, 0.0f, D_002EF40C, 0.0f);
+  matrix_set_euler_rotation(camMatrix, 0.0f, D_002EF40C, 0.0f);
   axis.x = -1.0f;
   axis.y = 0.0f;
   axis.z = 0.0f;

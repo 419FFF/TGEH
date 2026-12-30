@@ -57,7 +57,7 @@ void func_000BC360(void)
 {
   int light_create(...);
   int func_0012F120(...);
-  int func_0012FE20(...);
+  int matrix_set_euler_rotation(...);
   int node_set_matrix(...);
   int mesh_set_subtree_field_124(...);
   extern char s_lightName;
@@ -79,7 +79,7 @@ void func_000BC360(void)
   a.color[2] = 1.0f;
   D_00314B38 = light_create(&s_lightName, &a);
   func_0012F120(m);
-  func_0012FE20(m, 0x3fc90fd0, 0, 0);
+  matrix_set_euler_rotation(m, 0x3fc90fd0, 0, 0);
   node_set_matrix(D_00314B38, m, 0);
   func_00124AD0();
   D_00314300 = D_0033116C;

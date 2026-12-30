@@ -49,7 +49,7 @@ extern void __cdecl func_000A1F10(int, float);
 extern float __cdecl fabs_f(float);
 extern void __cdecl mesh_get_bone_matrix(int, int, float *);
 extern void __cdecl func_0012F7A0(float *, float *);
-extern void __cdecl func_0012FE20(float *, float, float, int);
+extern void __cdecl matrix_set_euler_rotation(float *, float, float, int);
 extern void __cdecl vec3_rotate(float *, float *);
 extern void __cdecl vec3_add_to(float *, float *);
 extern void __cdecl func_0012E730(float *);
@@ -138,7 +138,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
             to.x = 0.0f;
             to.y = 0.0f;
             to.z = 5000.0f;
-            func_0012FE20(m2, PF(0x318) - 0.0872664675f, PF(0x314), 0);
+            matrix_set_euler_rotation(m2, PF(0x318) - 0.0872664675f, PF(0x314), 0);
             vec3_rotate(&to.x, m2);
             vec3_add_to(&to.x, &from.x);
             to.w = 1.0f;

@@ -515,10 +515,10 @@ void func_000D6490(int a,int b,int c) {
  extern int D_0031B9D4;
  extern int D_0031B870;
  extern int D_0031BB30;
- int node_copy_front_matrix(...),func_0012FE20(...),func_0012F5B0(...),vec3_add(...);
+ int node_copy_front_matrix(...),matrix_set_euler_rotation(...),func_0012F5B0(...),vec3_add(...);
  __declspec(align(16)) char local[0x40]; char small[12];
  node_copy_front_matrix(D_0031B9D4,local);
- func_0012FE20(&D_0031B870,0,c,0);
+ matrix_set_euler_rotation(&D_0031B870,0,c,0);
  func_0012F5B0(small,b,&D_0031B870);
  vec3_add(a,&D_0031BB30,small);
 }

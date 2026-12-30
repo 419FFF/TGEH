@@ -42,7 +42,7 @@ void particle_spawn(void)
   extern const float float_half;
   double func_00131760(void);
   int func_0012F120(void *);
-  int func_0012FE20(void *, int, int, int);
+  int matrix_set_euler_rotation(void *, int, int, int);
   int node_set_enabled(int, int);
   int node_set_opacity(int, float, int);
   int sound_play(int, int);
@@ -78,7 +78,7 @@ found:
   }
   *(int *)((char *)&D_0031572C + slot_index) = 0;
   func_0012F120(&start_pos);
-  func_0012FE20(&start_pos, 0, 0, 0);
+  matrix_set_euler_rotation(&start_pos, 0, 0, 0);
   start_pos.x = *(int *)((char *)&D_00315718 + slot_index);
   start_pos.y = *(int *)((char *)&D_0031571C + slot_index);
   start_pos.z = *(int *)((char *)&D_00315720 + slot_index);
@@ -204,7 +204,7 @@ void _func_000C6A00(void)
     extern float frame_time;
     float func_001312C0(float, float), Sin(float), Cos(float);
     double func_00131760(void);
-    int func_0012F120(void *), func_0012FE20(void *, float, float, float), node_set_matrix(int, void *, int), func_0012F910(void *, float), node_set_opacity(int, float, int), func_000C44A0(int, int, int);
+    int func_0012F120(void *), matrix_set_euler_rotation(void *, float, float, float), node_set_matrix(int, void *, int), func_0012F910(void *, float), node_set_opacity(int, float, int), func_000C44A0(int, int, int);
     int i;
 
     for (i = 0; i < 10; i++) {
@@ -233,7 +233,7 @@ void _func_000C6A00(void)
                 __declspec(align(16)) struct { char pad[0x30]; float x, y, z; } mtx;
 
                 func_0012F120(&mtx);
-                func_0012FE20(&mtx, 0.0f, 3.1415927f, 0.0f);
+                matrix_set_euler_rotation(&mtx, 0.0f, 3.1415927f, 0.0f);
                 mtx.x = ((PieceGame *)D_00314F08)->pieces[i].x;
                 mtx.y = ((PieceGame *)D_00314F08)->pieces[i].y;
                 mtx.z = ((PieceGame *)D_00314F08)->pieces[i].z;

@@ -50,7 +50,7 @@ int func_00033EB0(char *entity, char *state)
     void func_0012F670(float *, const float *, const float *);
     float func_0012EA60(float *);
     void func_0012F120(float *);
-    void func_0012FE20(float *, float, float, float);
+    void matrix_set_euler_rotation(float *, float, float, float);
     void node_set_matrix(int, const float *, int);
     void MatrixStore(char *, const float *);
     void func_0012FCF0(float *, float);
@@ -160,7 +160,7 @@ int func_00033EB0(char *entity, char *state)
     }
 
     func_0012F120(newMatrix);
-    func_0012FE20(newMatrix, 0.0f, func_00131610(objMatrix[8], objMatrix[10]) + sign * stickMagnitude * 0.75f, 0.0f);
+    matrix_set_euler_rotation(newMatrix, 0.0f, func_00131610(objMatrix[8], objMatrix[10]) + sign * stickMagnitude * 0.75f, 0.0f);
     *(float *)(state + 0xb0) = moveDir[0] * speed;
     *(float *)(state + 0xb8) = moveDir[2] * speed;
     newMatrix[12] = objMatrix[12];

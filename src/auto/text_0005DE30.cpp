@@ -131,7 +131,7 @@ char camera_apply_orbit_input()
     void node_get_front_matrix(int, float*);
     void func_0012F6D0(V3*, float);
     void func_0012F120(float*);
-    void func_0012FE20(float*, float, float, float);
+    void matrix_set_euler_rotation(float*, float, float, float);
     void func_0012F5B0(V3*, V3*, float*);
     void func_0012E590(V3*, V3*);
     void func_0005DBE0(V3*);
@@ -184,7 +184,7 @@ char camera_apply_orbit_input()
     } else if (Cmp::differs(stick_x, 0.0f)) {
         func_0012E6D0(dir, &D_002EEF08, &g_cameraTargetPosition);
         func_0012F120(mat);
-        func_0012FE20(mat, 0.0f, stick_x * -0.05f, 0.0f);
+        matrix_set_euler_rotation(mat, 0.0f, stick_x * -0.05f, 0.0f);
         func_0012F5B0(rot, dir, mat);
         vec3_sub_in_place(rot, dir);
         func_0012E590(&g_cameraMoveDelta, rot);

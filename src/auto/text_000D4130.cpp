@@ -94,7 +94,7 @@ void func_000D4130(int slot_index)
     void vec3_sub_out(void *, void *, void *);
     float func_0012EBF0(void *, void *);
     float func_00131610(float, float);
-    void func_0012FE20(void *, float, float, float);
+    void matrix_set_euler_rotation(void *, float, float, float);
     void func_00130590(void *);
     void node_set_matrix(int, void *, int);
     void node_commit_matrix(int);
@@ -149,7 +149,7 @@ void func_000D4130(int slot_index)
     vec3_sub_out(&m.cross, velocity, m.world.f[3]);
     func_0012EBF0(velocity, &m.cross);
     t = func_00131610(m.cross.x, m.cross.z);
-    func_0012FE20(&m.matrix, 0, t, 0);
+    matrix_set_euler_rotation(&m.matrix, 0, t, 0);
     func_00130590(&m.matrix);
     node_set_matrix(*(int *)slot, &m.matrix, 0);
     node_commit_matrix(*(int *)slot);
@@ -188,7 +188,7 @@ void Piece_UpdateAll(void)
   extern float D_0031B7CC, D_0031ADAC[3], D_0031ADA0;
   extern char D_0031AD10[], D_001DADD4[], D_001DADC0[], D_001DADB4[];
   void vec3_add(Vec3_000D44A0 *, Vec3_000D44A0 *, Vec3_000D44A0 *);
-  void func_0012FE20(float *, float, float, float);
+  void matrix_set_euler_rotation(float *, float, float, float);
   void vec3_add_to(Vec3_000D44A0 *, Vec3_000D44A0 *);
   void vec3_sub(Vec3_000D44A0 *, Vec3_000D44A0 *, Vec3_000D44A0 *);
   float Vec3Normalize(Vec3_000D44A0 *, Vec3_000D44A0 *);
@@ -226,7 +226,7 @@ void Piece_UpdateAll(void)
       Vec3_000D44A0 diff, dir;
       float len;
       p->angle += (p->targetAngle - p->angle) * 0.2f;
-      func_0012FE20(world, p->angle, p->axisY, p->axisZ);
+      matrix_set_euler_rotation(world, p->angle, p->axisY, p->axisZ);
       push.x = 0.0f;
       push.y = 0.0f;
       push.z = D_0031B7CC;
@@ -311,7 +311,7 @@ void Piece_UpdateAll(void)
     case 5:
       p->spinSpeed += p->spin < 0.0f ? 0.02f : -0.02f;
       p->spin += p->spinSpeed;
-      func_0012FE20(world, 0.0f, 0.0f, p->spin);
+      matrix_set_euler_rotation(world, 0.0f, 0.0f, p->spin);
       D_0031B7C8++;
       break;
     default:

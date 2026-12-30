@@ -72,7 +72,7 @@ void node_copy_front_matrix(int, float*);
 void node_set_matrix(int, float*, int);
 void func_00110550(int, int, int);
 void func_0010FB70(int, int, int);
-void func_0012FE20(float*, float, float, float);
+void matrix_set_euler_rotation(float*, float, float, float);
 void func_0011C3E0(char*);
 void list_push_front(unsigned, char*, char*);
 void func_00088520(char*);
@@ -276,7 +276,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
   p = (float*)object_get_property(obj, D_001D2BC4, 0);
   if (p) {
     node_copy_front_matrix(*(int*)(obj + 0x2c), m);
-    func_0012FE20(m, p[0] * 0.0174532938f, p[1] * 0.0174532938f, p[2] * 0.0174532938f);
+    matrix_set_euler_rotation(m, p[0] * 0.0174532938f, p[1] * 0.0174532938f, p[2] * 0.0174532938f);
     node_set_matrix(*(int*)(obj + 0x2c), m, 0);
     node_commit_matrix(*(int*)(obj + 0x2c));
   }

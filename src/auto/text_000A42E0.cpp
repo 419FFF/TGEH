@@ -307,11 +307,11 @@ extern HudIcon __D_00311A40;
 #define PANEL_IN(p, width, stay)  HUD_SLIDE_IN(p.state, p.slide, p.offset, width, stay)
 #define PANEL_OUT(p, width, away) HUD_SLIDE_OUT(p.state, p.slide, p.offset, width, p.offset = away;)
 
-void func_0012FE20(float *,float,float,float);
+void matrix_set_euler_rotation(float *,float,float,float);
 #define TWO_PI 6.28318023681640625f
 /* Turns an icon (as floats: 8 its matrix, 24 its angle) to its angle. The float pointer matters to the compiler. */
 static inline void spin_floats(float *p) {
-    func_0012FE20(p + 8, 0, p[24] * TWO_PI, 0);
+    matrix_set_euler_rotation(p + 8, 0, p[24] * TWO_PI, 0);
 }
 #define COUNTER counters.items[i]
 /* One vertex of an immediate-mode primitive. */
@@ -570,7 +570,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         sign.item.icon = sign.icon;
         HUD_TURN(sign.item.angle)
         float angle = func_00095C80(sign.item.angle * 6.28318023681640625f) * D_001D28E4;
-        func_0012FE20(sign.item.mtx, angle, HUD_TILT, angle);
+        matrix_set_euler_rotation(sign.item.mtx, angle, HUD_TILT, angle);
         HUD_DRAW(sign.item, sign.item.x - sign.offset)
     }
     switch (actor_sign.state) {

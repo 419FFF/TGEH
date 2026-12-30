@@ -8,7 +8,7 @@ void __cdecl func_00011000(float param_1)
   extern undefined4 D_002EAF68;
   extern undefined4 D_002EAF6C;
   extern undefined4 D_002EAF70;
-  int func_0012FE20(void *, int, float, int);
+  int matrix_set_euler_rotation(void *, int, float, int);
   char *p;
   float v;
   param_1 = param_1 * 0.33333334f;
@@ -16,22 +16,22 @@ void __cdecl func_00011000(float param_1)
   v = param_1 + *(float *)(p + 0x60);
   *(float *)(p + 0x60) = v;
   if (v > 1.0f) *(float *)(p + 0x60) = v - 1.0f;
-  func_0012FE20(p + 0x20, 0, *(float *)(p + 0x60) * 6.28318024f, 0);
+  matrix_set_euler_rotation(p + 0x20, 0, *(float *)(p + 0x60) * 6.28318024f, 0);
   p = (char *)D_002EAF68;
   v = param_1 + *(float *)(p + 0x60);
   *(float *)(p + 0x60) = v;
   if (v > 1.0f) *(float *)(p + 0x60) = v - 1.0f;
-  func_0012FE20(p + 0x20, 0, *(float *)(p + 0x60) * 6.28318024f, 0);
+  matrix_set_euler_rotation(p + 0x20, 0, *(float *)(p + 0x60) * 6.28318024f, 0);
   p = (char *)D_002EAF6C;
   v = param_1 + *(float *)(p + 0x60);
   *(float *)(p + 0x60) = v;
   if (v > 1.0f) *(float *)(p + 0x60) = v - 1.0f;
-  func_0012FE20(p + 0x20, 0, *(float *)(p + 0x60) * 6.28318024f, 0);
+  matrix_set_euler_rotation(p + 0x20, 0, *(float *)(p + 0x60) * 6.28318024f, 0);
   p = (char *)D_002EAF70;
   v = param_1 + *(float *)(p + 0x60);
   *(float *)(p + 0x60) = v;
   if (v > 1.0f) *(float *)(p + 0x60) = v - 1.0f;
-  func_0012FE20(p + 0x20, 0, *(float *)(p + 0x60) * 6.28318024f, 0);
+  matrix_set_euler_rotation(p + 0x20, 0, *(float *)(p + 0x60) * 6.28318024f, 0);
 }
 
 void func_00011130(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5)

@@ -563,7 +563,7 @@ char _func_000D2DF0(int *pos, int *dst)
     extern S_0031B3C0 D_0031B7C0[];
     void node_copy_front_matrix(unsigned, float *);
     float _func_0009A8A0(void);
-    void _func_0012FE20(float *, float, float, float);
+    void matrix_set_euler_rotation(float *, float, float, float);
     void node_set_matrix(unsigned, float *, int);
     void node_commit_matrix(unsigned);
     __declspec(align(16)) float m[16];
@@ -574,7 +574,7 @@ char _func_000D2DF0(int *pos, int *dst)
             ((int *)m)[12] = pos[0]; ((int *)m)[13] = pos[1]; ((int *)m)[14] = pos[2];
             e->spin.set(0.0f, 0.0f, _func_0009A8A0() * 6.2831855f - 3.1415927f);
             e->angles.set(1.5707964f, 0.0f, _func_0009A8A0() * 6.2831855f - 3.1415927f);
-            _func_0012FE20(m, e->angles.x, e->angles.y, e->angles.z);
+            matrix_set_euler_rotation(m, e->angles.x, e->angles.y, e->angles.z);
             node_set_matrix(e->key, m, 0);
             node_commit_matrix(e->key);
             ((int *)&e->pos)[0] = dst[0]; ((int *)&e->pos)[1] = dst[1]; ((int *)&e->pos)[2] = dst[2];
@@ -590,7 +590,7 @@ char _func_000D2DF0(int *pos, int *dst)
 void func_000D2ED0(void* obj,void* out) {
  extern char _D_0031AF24[],_D_0031B0A4[],_D_0031AF14[];
  extern float _D_001D29FC,_D_001DABB0,float_0_0,_D_001DABAC,_D_001DABA8;
- float _func_0009A8A0(...); void _func_0012FE20(...);
+ float _func_0009A8A0(...); void matrix_set_euler_rotation(...);
  char *p; int i; int idx=-1; float *f; int *s;
  i=0; p=_D_0031AF24;
  do { if (!*p) { idx=i; break; } p+=0x18; i++; } while ((int)p < (int)_D_0031B0A4);
@@ -598,7 +598,7 @@ void func_000D2ED0(void* obj,void* out) {
  f=(float*)((char*)obj+0x38);
  *f=_func_0009A8A0()*_D_001D29FC-_D_001DABB0;
  *f += (*f < 0.0f) ? _D_001DABAC : _D_001DABA8;
- ((void(*)(void*,int,int,float))_func_0012FE20)(out,0,0,*f);
+ ((void(*)(void*,int,int,float))matrix_set_euler_rotation)(out,0,0,*f);
  s=(int*)(_D_0031AF14+i*0x18);
  *(int*)((char*)out+0x30)=s[0];
  *(int*)((char*)out+0x34)=s[1];

@@ -139,7 +139,7 @@ void func_000C5040(void)
 }
 
 void func_0012F120(float *);
-void func_0012FE20(float *, float, float, float);
+void matrix_set_euler_rotation(float *, float, float, float);
 void matrix_multiply(float *, float *, float *);
 void node_set_matrix(int, float *, int);
 void node_commit_matrix(int);
@@ -158,9 +158,9 @@ void func_000C51B0(void)
     __declspec(align(16)) float rot_b[16];
 
     func_0012F120(m);
-    func_0012FE20(m, -0.15f, 3.1415927f, 0.0f);
+    matrix_set_euler_rotation(m, -0.15f, 3.1415927f, 0.0f);
     func_0012F120(m);
-    func_0012FE20(m, 0.0f, 3.1415927f, 0.0f);
+    matrix_set_euler_rotation(m, 0.0f, 3.1415927f, 0.0f);
     m[12] = 0.0f;
     m[13] = -3000.0f;
     m[14] = 85000.0f;
@@ -181,22 +181,22 @@ void func_000C51B0(void)
     D_00314F88 = D_00314FD4 + 50000.0f;
     if (D_00314F00 != 0xb) {
         func_0012F120(m);
-        func_0012FE20(m, D_00314F9C, D_00314FA0, D_00314FA4);
+        matrix_set_euler_rotation(m, D_00314F9C, D_00314FA0, D_00314FA4);
     } else {
         func_0012F120(m);
         func_0012F120(rot_a);
-        func_0012FE20(rot_a, 0.0f, D_00314FE0 * 8.0f, D_00314FE0);
+        matrix_set_euler_rotation(rot_a, 0.0f, D_00314FE0 * 8.0f, D_00314FE0);
         func_0012F120(rot_b);
-        func_0012FE20(rot_b, D_00314FE0, 0.0f, 0.0f);
+        matrix_set_euler_rotation(rot_b, D_00314FE0, 0.0f, 0.0f);
         matrix_multiply(m, rot_b, rot_a);
     }
     *(Vec3 *)&m[12] = *(Vec3 *)&D_00314F60;
     node_set_matrix(*(int *)(D_00314FF8 + 0x2c), m, 0);
     func_0012F120(m);
     func_0012F120(rot_a);
-    func_0012FE20(rot_a, 0.0f, 0.0f, D_00314FDC * 0.5f);
+    matrix_set_euler_rotation(rot_a, 0.0f, 0.0f, D_00314FDC * 0.5f);
     func_0012F120(rot_b);
-    func_0012FE20(rot_b, D_00314FDC, D_00314FD8, 0.0f);
+    matrix_set_euler_rotation(rot_b, D_00314FDC, D_00314FD8, 0.0f);
     matrix_multiply(m, rot_b, rot_a);
     *(Vec3 *)&m[12] = *(Vec3 *)&D_00314F80;
     node_set_matrix(*(int *)(D_00315000 + 0x2c), m, 0);

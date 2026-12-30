@@ -11,7 +11,7 @@
   char *func_00116A90(int, int, int);
   void func_00116820(void);
   void *object_get_property(char *, void *, int);
-  void func_0012FE20(float *, float, float, float);
+  void matrix_set_euler_rotation(float *, float, float, float);
   void func_0012F0F0(float *);
   int func_0009CBF0(int, char *);
   unsigned int func_000482B0(int, char *);
@@ -74,7 +74,7 @@
   }
   f = (float *)object_get_property(o, &D_001D2BC4, 0);
   if (f)
-    func_0012FE20(m1, f[0] * 0.0174532942f, f[1] * 0.0174532942f, f[2] * 0.0174532942f);
+    matrix_set_euler_rotation(m1, f[0] * 0.0174532942f, f[1] * 0.0174532942f, f[2] * 0.0174532942f);
   else
     func_0012F0F0(m1);
   name = (char **)object_get_property(o, &D_001D3A28, 0);

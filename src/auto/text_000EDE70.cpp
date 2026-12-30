@@ -30,19 +30,19 @@ void func_000EDBC0(float param_1, float param_2, float param_3, float param_4, i
 
 void func_000EDE70(void)
 {
-  void func_0012F120(...), func_0012FE20(...), node_set_matrix(...);
+  void func_0012F120(...), matrix_set_euler_rotation(...), node_set_matrix(...);
   extern int D_003246C0, D_003246C4, D_003246C8, D_003246F0;
   extern int D_0032460C, D_003246BC, D_00324600;
   __declspec(align(16)) char local[0x40];
 
   func_0012F120(local);
-  func_0012FE20(local, 0, 0x40490fd0, 0);
+  matrix_set_euler_rotation(local, 0, 0x40490fd0, 0);
   *(int *)(local + 0x30) = D_003246C0;
   *(int *)(local + 0x34) = D_003246C4;
   *(int *)(local + 0x38) = D_003246C8;
   node_set_matrix(D_003246F0, local, 0);
   func_0012F120(local);
-  func_0012FE20(local, D_003246BC, D_0032460C, 0);
+  matrix_set_euler_rotation(local, D_003246BC, D_0032460C, 0);
   node_set_matrix(D_00324600, local, 0);
 }
 

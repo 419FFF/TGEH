@@ -36,7 +36,7 @@ void _func_000BF860(int *mode)
   void func_00103990(int, int);
   void func_000BE0C0(void);
   int find_object_by_name(...);
-  void func_0012FE20(void *, int, float, int);
+  void matrix_set_euler_rotation(void *, int, float, int);
   void func_0012F910(void *, float);
   void func_000BDF50(void *, void *);
   extern float D_00314E68, D_00314D30, D_00314D80, D_00314D38, D_00314D88;
@@ -100,7 +100,7 @@ void _func_000BF860(int *mode)
     node_copy_front_matrix(*(int *)(obj + 0x2c), &D_00314D00);
     node_copy_front_matrix(*(int *)(D_00307DF8 + 0x2c), &D_00314D50);
     f = func_00131760() * 6.2831855f;
-    func_0012FE20(&cam.m, 0, f, 0);
+    matrix_set_euler_rotation(&cam.m, 0, f, 0);
     BARRIER32 BARRIER16 BARRIER8 BARRIER1
     func_0012F910(&cam.m, 0.6f);
     cam.b.x = D_00314E30;

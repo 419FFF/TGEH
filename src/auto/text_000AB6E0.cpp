@@ -70,7 +70,7 @@ void _func_000ABAD0(void)
 {
   extern int _D_00313B60, _D_003137F4;
   extern float _D_001D286C;
-  int node_get_front_matrix(...); float _func_00131610(...); void _func_0012F120(...); void _func_0012FE20(...);
+  int node_get_front_matrix(...); float _func_00131610(...); void _func_0012F120(...); void matrix_set_euler_rotation(...);
   void vec3_sub_in_place(...); void MatrixMultiplyInPlace(...); void vec3_add_to(...); void node_set_matrix(...);
   struct { char a[0x30]; char b[16]; } s;
   __declspec(align(16)) char c[0x40];
@@ -79,7 +79,7 @@ void _func_000ABAD0(void)
   node_get_front_matrix(_D_00313B60, &p);
   f = _func_00131610(*(int*)(p + 0x20), *(int*)(p + 0x28)) + _D_001D286C;
   _func_0012F120(c);
-  _func_0012FE20(c, 0, *(int*)&f, 0);
+  matrix_set_euler_rotation(c, 0, *(int*)&f, 0);
   _func_0012F120(s.a);
   vec3_sub_in_place(s.b, _D_003137F4);
   MatrixMultiplyInPlace(s.a, c);
@@ -91,7 +91,7 @@ void func_000ABB80(void)
 {
   extern int D_00313B60, D_00313460[];
   extern float D_001D286C;
-  int node_get_front_matrix(...); float func_00131610(...); void func_0012F120(...); void func_0012FE20(...);
+  int node_get_front_matrix(...); float func_00131610(...); void func_0012F120(...); void matrix_set_euler_rotation(...);
   void vec3_sub_in_place(...); void MatrixMultiplyInPlace(...); void vec3_add_to(...); void node_set_matrix(...);
   struct { char a[0x30]; char b[16]; } s;
   __declspec(align(16)) char c[0x40];
@@ -100,7 +100,7 @@ void func_000ABB80(void)
   node_get_front_matrix(D_00313B60, &p);
   f = func_00131610(*(int*)(p + 0x20), *(int*)(p + 0x28)) + D_001D286C;
   func_0012F120(c);
-  func_0012FE20(c, 0, *(int*)&f, 0);
+  matrix_set_euler_rotation(c, 0, *(int*)&f, 0);
   for (unsigned int i = 0; i < 0x38; i += 4) {
     func_0012F120(s.a);
     vec3_sub_in_place(s.b, *(int*)((char*)D_00313460 + i));

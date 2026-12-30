@@ -234,7 +234,7 @@
         D_00311F10 = D_00311F70;
         HUD_TURN(D_00311F60)
         float angle = func_00095C80(D_00311F60 * 6.28318023681640625f) * D_001D28E4;
-        func_0012FE20(D_00311F20, angle, HUD_TILT, angle);
+        matrix_set_euler_rotation(D_00311F20, angle, HUD_TILT, angle);
         func_000845F0(D_00311F00[0] - _D_00311F7C, D_00311F04, D_00311F08, D_00311F0C, HUD_FOV, 1000, HUD_ASPECT, D_00311F10, D_00311F20, 1);
     }
     switch (_D_00312734) {

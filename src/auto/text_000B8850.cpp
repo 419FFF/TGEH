@@ -60,7 +60,7 @@ bool _func_000B8A40(void)
 {
   extern char *g_totemState;
   void node_copy_front_matrix(int, void *);
-  void _func_0012FE20(void *, int, int, float);
+  void matrix_set_euler_rotation(void *, int, int, float);
   void node_set_matrix(int, void *, int);
   struct Slide { int a; int handle; char pad[0x88]; float value, limit, speed, velocity; };
   __declspec(align(16)) float m[16];
@@ -77,7 +77,7 @@ bool _func_000B8A40(void)
       s->value = s->limit;
   }
   node_copy_front_matrix(s->handle, m);
-  _func_0012FE20(m, 0, 0, s->value);
+  matrix_set_euler_rotation(m, 0, 0, s->value);
   node_set_matrix(s->handle, m, 0);
   return false;
 }

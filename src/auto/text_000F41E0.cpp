@@ -275,7 +275,7 @@ void func_000F4760(void)
   void func_00063F30(int, float, float);
   int light_create(char *, Params *);
   void func_0012F120(float *);
-  void func_0012FE20(float *, float, float, float);
+  void matrix_set_euler_rotation(float *, float, float, float);
   void node_set_matrix(int, float *, int);
   void func_0010FB70(int, int, int);
   void set_asset_path(char *);
@@ -301,7 +301,7 @@ void func_000F4760(void)
     D_0032487C = light_create(&s_lightName, &light);
   }
   func_0012F120(light_matrix);
-  func_0012FE20(light_matrix, -2.74889125f, 2.3561925f, 0.0f);
+  matrix_set_euler_rotation(light_matrix, -2.74889125f, 2.3561925f, 0.0f);
   node_set_matrix(D_0032487C, light_matrix, 0);
   {
     Params fill;

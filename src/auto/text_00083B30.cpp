@@ -123,7 +123,7 @@ int func_00083DE0(int param_1, int param_2)
   int func_00084750(...);
   int light_create(...);
   int func_0012F120(...);
-  void func_0012FE20(float *, float, float, float);
+  void matrix_set_euler_rotation(float *, float, float, float);
   int node_set_matrix(...);
   int obj;
   int id;
@@ -150,7 +150,7 @@ int func_00083DE0(int param_1, int param_2)
         mat.b = 1.0f;
         D_002FBBD8[*(int *)(obj + 0xe0) * 5 + 2] = light_create(&s_lightName, &mat);
         func_0012F120(m);
-        func_0012FE20(m, 2.7488914f, -0.7853975f, 0.0f);
+        matrix_set_euler_rotation(m, 2.7488914f, -0.7853975f, 0.0f);
         node_set_matrix(D_002FBBD8[*(int *)(obj + 0xe0) * 5 + 2], m, 0);
         memset(&mat, 0, sizeof(mat));
         mat.texture = 0;

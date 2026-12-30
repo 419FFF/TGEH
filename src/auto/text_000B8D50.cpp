@@ -89,7 +89,7 @@ void node_copy_front_matrix(int, SlideMtx *);
 void node_set_matrix(int, SlideMtx *, int);
 void func_0012F4C0(SlideMtx *, int, int);
 void matrix_multiply(SlideMtx *, SlideMtx *, int);
-void func_0012FE20(SlideMtx *, float, float, float);
+void matrix_set_euler_rotation(SlideMtx *, float, float, float);
 void func_000D5250(int, char *);
 void func_0005F310(int);
 void func_0005CCC0(int);
@@ -282,7 +282,7 @@ void slide_menu_update(void)
     }
 
     node_copy_front_matrix(slot->node, &slot_mtx);
-    func_0012FE20(&slot_mtx, 0, slot->angle, 0);
+    matrix_set_euler_rotation(&slot_mtx, 0, slot->angle, 0);
     node_set_matrix(slot->node, &slot_mtx, 0);
     func_000D5250(slot->node, slot->body);
     if (D_003080FC == slot->object) {

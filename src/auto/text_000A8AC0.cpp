@@ -113,7 +113,7 @@ void update_ceiling_fans(void)
   extern float g_fanAngles[8], g_fanSpeeds[8];
   int node_copy_front_matrix(...);
   int func_0012F120(...);
-  int func_0012FE20(...);
+  int matrix_set_euler_rotation(...);
   int vec3_sub_in_place(...);
   int MatrixMultiplyInPlace(...);
   int func_0012E590(...);
@@ -140,7 +140,7 @@ void update_ceiling_fans(void)
       g_fanAngles[i] = angle - 6.28318548f;
     }
     func_0012F120(rot);
-    func_0012FE20(rot, 0, *(int *)&g_fanAngles[i], 0);
+    matrix_set_euler_rotation(rot, 0, *(int *)&g_fanAngles[i], 0);
     src = g_fanBaseMatrices[i][0];
     m[0][0] = src[0];
     m[0][1] = src[1];

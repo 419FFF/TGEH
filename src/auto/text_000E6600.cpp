@@ -242,7 +242,7 @@ void func_000E6C30(void)
   return;
 }
 
-void func_000E6CD0(void) { extern int * volatile D_00307DF8; extern int D_00313B34, D_00307D08; extern float float_0_0; int node_copy_front_matrix(int,void*); int func_0012FE20(void*,int,int,int); int node_set_matrix(int,void*,int); __declspec(align(16)) char buf[64]; node_copy_front_matrix(D_00307DF8[0x2c/4],buf); if(*(float*)(*(int*)(D_00307D08+0x10)+D_00313B34*0x18)>float_0_0)func_0012FE20(buf,0,0,0); if(*(float*)(*(int*)(D_00307D08+0x10)+D_00313B34*0x18)<float_0_0)func_0012FE20(buf,0,0x40490fdb,0); node_set_matrix(D_00307DF8[0x2c/4],buf,0); }
+void func_000E6CD0(void) { extern int * volatile D_00307DF8; extern int D_00313B34, D_00307D08; extern float float_0_0; int node_copy_front_matrix(int,void*); int matrix_set_euler_rotation(void*,int,int,int); int node_set_matrix(int,void*,int); __declspec(align(16)) char buf[64]; node_copy_front_matrix(D_00307DF8[0x2c/4],buf); if(*(float*)(*(int*)(D_00307D08+0x10)+D_00313B34*0x18)>float_0_0)matrix_set_euler_rotation(buf,0,0,0); if(*(float*)(*(int*)(D_00307D08+0x10)+D_00313B34*0x18)<float_0_0)matrix_set_euler_rotation(buf,0,0x40490fdb,0); node_set_matrix(D_00307DF8[0x2c/4],buf,0); }
 
 // Per-frame update of the camera's stage tracking: records which of the 19 object
 // slots the player is in, advances the stage timers, and returns value clamped to

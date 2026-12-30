@@ -49,7 +49,7 @@ void func_00021500(int obj)
   int func_0012ED20(void *, void *, float);
   int func_0012E590(...);
   int func_0012F120(...);
-  int func_0012FE20(...);
+  int matrix_set_euler_rotation(...);
   int node_set_matrix(...);
   void func_00021410(int);
   void func_00020D20(int);
@@ -85,7 +85,7 @@ void func_00021500(int obj)
         *(float *) &s->speed.y -= frame_time * s->gravity;
         func_0012F120(mtx);
         func_0012E590(&s->rotation, s->spin);
-        func_0012FE20(mtx, s->rotation.x, s->rotation.y, s->rotation.z);
+        matrix_set_euler_rotation(mtx, s->rotation.x, s->rotation.y, s->rotation.z);
         *(Vector21500 *) (mtx + 12) = s->position;
         node_set_matrix(*(int *) (obj + 0x2c), mtx, 1);
         func_0012ED20(aim, (void *) (obj + 0x30), 1.05f);

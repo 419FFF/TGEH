@@ -6,7 +6,7 @@ void func_000A2620(float *p)
 {
     float func_00095C80(float);
     void func_0012F120(float *);
-    void func_0012FE20(float *, float, float, float);
+    void matrix_set_euler_rotation(float *, float, float, float);
     void matrix_multiply(float *, float *, float *);
     __declspec(align(16)) float m1[16];
     __declspec(align(16)) float m2[16];
@@ -18,7 +18,7 @@ void func_000A2620(float *p)
     m1[10] = p[8];
     func_0012F120(m2);
     s = s * 0.25f;
-    func_0012FE20(m2, s, s, s);
+    matrix_set_euler_rotation(m2, s, s, s);
     matrix_multiply(p + 8, m2, m1);
 }
 
@@ -28,7 +28,7 @@ void func_000A26C0(float *p)
 {
     float func_00095C80(float);
     void func_0012F120(float *);
-    void func_0012FE20(float *, float, float, float);
+    void matrix_set_euler_rotation(float *, float, float, float);
     void matrix_multiply(float *, float *, float *);
     __declspec(align(16)) float m1[16];
     __declspec(align(16)) float m2[16];
@@ -39,7 +39,7 @@ void func_000A26C0(float *p)
     m1[5] = D_00311610;
     m1[10] = D_00311610;
     func_0012F120(m2);
-    func_0012FE20(m2, 0, 0, s * 0.25f + 3.14159012f);
+    matrix_set_euler_rotation(m2, 0, 0, s * 0.25f + 3.14159012f);
     matrix_multiply(p + 8, m2, m1);
 }
 

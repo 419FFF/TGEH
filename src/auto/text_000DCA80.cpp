@@ -55,7 +55,7 @@ extern float D_0031E974, D_0031E7A4;
 void vec3_sub_out(void*, void*, void*);
 void vec3_local_to_world(void*, void*, void*);
 void part_update_transform(void*, int);
-void func_0012FE20(void*, int, int, int);
+void matrix_set_euler_rotation(void*, int, int, int);
 void vec3_add(void*, void*, void*);
 void func_000DCB30(void)
 {
@@ -69,7 +69,7 @@ void func_000DCB30(void)
     part_update_transform(D_0031E800, D_0031E7F4);
     vec3_sub_out(local, D_0031E910, D_0031E7E0);
     vec3_local_to_world(D_0031E8D0, local, D_0031E770);
-    func_0012FE20(D_0031E8A0, 0, D_0031EA88, 0);
+    matrix_set_euler_rotation(D_0031E8A0, 0, D_0031EA88, 0);
     part_update_transform(D_0031E8A0, D_0031E894);
     float t = (float)((double)D_0031E974 - D_0031E7A4 - *(float*)(D_0031E934 + 0x14));
     v.x = 0;

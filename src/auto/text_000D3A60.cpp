@@ -114,7 +114,7 @@ void func_000D3A60(void)
   void func_0012F120(void *);
   void func_0010FF70(int, void *);
   void func_000D54E0(int, int, int);
-  void func_0012FE20(void *, float, float, float);
+  void matrix_set_euler_rotation(void *, float, float, float);
   void func_000D2F90(void *);
   void func_000D51E0(void *, int);
   void vec3_local_to_world(void *, void *, void *);
@@ -185,7 +185,7 @@ void func_000D3A60(void)
   D_0031B7C0 = func_00110300(*(int *)(D_0031ACB4 + 0x2c), "town", 0x18);
   func_000D5250(*(int *)(D_0031ACB4 + 0x2c), D_0031ACC0);
   func_000D54E0(D_0031ACB4, 6, 8);
-  func_0012FE20(D_0031B870, 0.0f, -1.5707964f, 0.0f);
+  matrix_set_euler_rotation(D_0031B870, 0.0f, -1.5707964f, 0.0f);
   func_000D2F90(&D_0031B8A0);
   D_0031B8F4 = D_0031B8A0;
   func_000D51E0(D_0031B870, D_0031B864);
@@ -255,7 +255,7 @@ void func_000D3A60(void)
   D_0031B844 = light_create("light", &light);
   light_set_mask(D_0031B844, 0x10000000);
   func_0012F120(lightMatrix);
-  func_0012FE20(lightMatrix, D_001E52E4, D_001E52E8, 0.0f);
+  matrix_set_euler_rotation(lightMatrix, D_001E52E4, D_001E52E8, 0.0f);
   node_set_matrix(D_0031B844, lightMatrix, 0);
   D_0031B848 = D_0033116C;
   D_0033116C = func_000D39E0;

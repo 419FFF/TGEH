@@ -73,7 +73,7 @@ int func_0012ADA0(undefined4 param_1, unsigned int param_2)
    values are packed 16-bit or full floats. */
 void _func_0012AE40(char *anim_data, int frame, float *out)
 {
-  void func_0012FE20(float *, float, float, float);
+  void matrix_set_euler_rotation(float *, float, float, float);
   void vec3_scale_in_place(float *, float);
   AnimData12AE40 *anim = (AnimData12AE40 *) anim_data;
   unsigned int rot_idx;
@@ -133,7 +133,7 @@ void _func_0012AE40(char *anim_data, int frame, float *out)
   }
   else
   {
-    func_0012FE20(out, ((unsigned short (*)[3]) anim->rotation)[rot_idx][0] * (3.14159265f / 32767.0f), ((unsigned short (*)[3]) anim->rotation)[rot_idx][1] * (3.14159265f / 32767.0f), ((unsigned short (*)[3]) anim->rotation)[rot_idx][2] * (3.14159265f / 32767.0f));
+    matrix_set_euler_rotation(out, ((unsigned short (*)[3]) anim->rotation)[rot_idx][0] * (3.14159265f / 32767.0f), ((unsigned short (*)[3]) anim->rotation)[rot_idx][1] * (3.14159265f / 32767.0f), ((unsigned short (*)[3]) anim->rotation)[rot_idx][2] * (3.14159265f / 32767.0f));
     if (anim->flags & 2)
     {
       vec3_scale_in_place(out, ((float (*)[3]) anim->size)[scale_idx][0]);

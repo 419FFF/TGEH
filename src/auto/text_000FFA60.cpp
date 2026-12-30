@@ -23,7 +23,7 @@ int func_0012F4C0(...);
 int func_0011C3E0(...);
 int list_push_front(...);
 int vec3_sub_in_place(...);
-int func_0012FE20(void *, float, float, float);
+int matrix_set_euler_rotation(void *, float, float, float);
 int MatrixMultiplyInPlace(...);
 int vec3_add_to(...);
 int func_0010FF70(...);
@@ -105,7 +105,7 @@ void func_000FFAE0(void)
         SweepMatrix mtx;
         mtx = glide->base;
         vec3_sub_in_place(&mtx.pos, (char *)frame + 0xc0);
-        func_0012FE20(&rot, glide->angle.x, glide->angle.y, glide->angle.z);
+        matrix_set_euler_rotation(&rot, glide->angle.x, glide->angle.y, glide->angle.z);
         MatrixMultiplyInPlace(&mtx, &rot);
         vec3_add_to(&mtx.pos, (char *)frame + 0xc0);
         vec3_add_to(&mtx.pos, &glide->offset);

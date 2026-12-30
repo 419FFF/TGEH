@@ -202,7 +202,7 @@ void func_000C4160(void)
 {
   extern float D_003151A8, D_00315468;
   extern float frame_time, D_00314F68, D_001D27F8;
-  int func_0012F120(...), func_0012FE20(...), func_0012F910(...), node_set_matrix(...), node_set_enabled(...);
+  int func_0012F120(...), matrix_set_euler_rotation(...), func_0012F910(...), node_set_matrix(...), node_set_enabled(...);
   __declspec(align(16)) float m[16];
   float *v = &D_003151A8;
   do {
@@ -216,7 +216,7 @@ void func_000C4160(void)
         node_set_enabled(*(int *)(p->obj + 0x2c), 0);
       } else {
         func_0012F120(m);
-        func_0012FE20(m, 0, 0, 0);
+        matrix_set_euler_rotation(m, 0, 0, 0);
         m[12] = p->x;
         m[13] = p->y;
         m[14] = p->z;
@@ -234,7 +234,7 @@ void func_000C4240(void)
   extern char D_00315720;
   extern float frame_time, D_00314F68, D_00314F60, D_00314F64, D_001D4EB0;
   extern int D_00315CBC;
-  int func_0012F120(...), func_0012FE20(...), func_0012F910(...), node_set_matrix(...), sound_play(...), Burst_Spawn(...), node_set_enabled(...);
+  int func_0012F120(...), matrix_set_euler_rotation(...), func_0012F910(...), node_set_matrix(...), sound_play(...), Burst_Spawn(...), node_set_enabled(...);
   __declspec(align(16)) float m[16];
   char *position = &D_00315460;
   do {
@@ -244,7 +244,7 @@ void func_000C4240(void)
       p->y = frame_time * p->vy + p->y;
       p->z = frame_time * p->vz + p->z;
       func_0012F120(m);
-      func_0012FE20(m, 0, 0x40490fdb, 0);
+      matrix_set_euler_rotation(m, 0, 0x40490fdb, 0);
       func_0012F910(m, 0x3fc00000);
       m[12] = p->x;
       m[13] = p->y;
@@ -271,7 +271,7 @@ void func_000C4370(float param_1, float param_2, float param_3)
   extern char D_00315198, D_0031519C, D_003151A0, D_003151A4, D_003151A8, D_003151AC;
   extern int D_00315C9C;
   int func_0012F120(...);
-  int func_0012FE20(...);
+  int matrix_set_euler_rotation(...);
   int node_set_matrix(...);
   int node_set_enabled(...);
   int node_commit_matrix(...);
@@ -293,7 +293,7 @@ void func_000C4370(float param_1, float param_2, float param_3)
       ((char *)&D_00314F80)[i + 0x214] = 1;
       *(volatile float *)(&D_003151AC + i) = fv * param_3;
       func_0012F120(m);
-      func_0012FE20(m, 0, 0, 0);
+      matrix_set_euler_rotation(m, 0, 0, 0);
       m[12] = *(float *)(&D_00315198 + i);
       m[13] = *(float *)(&D_0031519C + i);
       m[14] = *(float *)(&D_003151A0 + i);
@@ -310,7 +310,7 @@ void func_000C4370(float param_1, float param_2, float param_3)
 #pragma optimize("", on)
 void func_000C44A0(float a, float b, int n)
 {
-  void func_0012F120(void *), func_0012FE20(void *, int, int, int), node_set_matrix(int, void *, int), node_set_enabled(int, int), node_commit_matrix(int), func_00103990(int, int);
+  void func_0012F120(void *), matrix_set_euler_rotation(void *, int, int, int), node_set_matrix(int, void *, int), node_set_enabled(int, int), node_commit_matrix(int), func_00103990(int, int);
   __declspec(align(16)) struct { char pad[0x30]; FlyVec pos; } buf;
   int i;
 
@@ -328,7 +328,7 @@ void func_000C44A0(float a, float b, int n)
       FLY->shots[i].speed.x = dx * inv * -5000.0f;
       FLY->shots[i].speed.y = dy * inv * -5000.0f;
       func_0012F120(&buf);
-      func_0012FE20(&buf, 0, 0, 0);
+      matrix_set_euler_rotation(&buf, 0, 0, 0);
       buf.pos.x = FLY->shots[i].pos.x;
       buf.pos.y = FLY->shots[i].pos.y;
       buf.pos.z = FLY->shots[i].pos.z;
@@ -351,7 +351,7 @@ void boss_spawn_radial_shots(void)
   extern char D_00314F08[];
   extern int D_00315CCC;
   float Sin(float), Cos(float), func_00131760(void);
-  int func_0012F120(void *), func_0012FE20(void *, int, int, int), node_set_matrix(int, void *, int), node_set_enabled(int, int), node_commit_matrix(int), func_00103990(int, int);
+  int func_0012F120(void *), matrix_set_euler_rotation(void *, int, int, int), node_set_matrix(int, void *, int), node_set_enabled(int, int), node_commit_matrix(int), func_00103990(int, int);
   __declspec(align(16)) struct { char pad[0x30]; Vec pos; } xform;
   int ring, slot;
 
@@ -372,7 +372,7 @@ void boss_spawn_radial_shots(void)
         ((Game *)D_00314F08)->shots[slot].vy = dy * inv * -2000.0f;
         ((Game *)D_00314F08)->shots[slot].w = func_00131760() * 1000.0f - 500.0f;
         func_0012F120(&xform);
-        func_0012FE20(&xform, 0, 0, 0);
+        matrix_set_euler_rotation(&xform, 0, 0, 0);
         xform.pos.x = ((Game *)D_00314F08)->shots[slot].pos.x;
         xform.pos.y = ((Game *)D_00314F08)->shots[slot].pos.y;
         xform.pos.z = ((Game *)D_00314F08)->shots[slot].pos.z;

@@ -155,7 +155,7 @@ void func_000DA6A0(void)
   extern float g_game_time, D_001D27FC, float_0_0, D_001D4DFC;
   extern char D_001DB3D0, D_0031E530;
   int func_000A27E0(float); int func_000B55C0(float); int func_001031C0(...); int func_00103990(...);
-  int func_0012F120(...); int func_0012FE20(void *, int, int, float); int func_0012F5B0(...);
+  int func_0012F120(...); int matrix_set_euler_rotation(void *, int, int, float); int func_0012F5B0(...);
   int MatrixStore(...); int vec3_sub_in_place(...); int func_0012E590(...); int func_000D5170(...);
   char *p = D_0031E514;
   float f, g;
@@ -175,7 +175,7 @@ void func_000DA6A0(void)
     }
     g = (f / *(float *)(p + 0xc)) * D_001D4DFC;
     func_0012F120(r);
-    func_0012FE20(r, 0, 0, g);
+    matrix_set_euler_rotation(r, 0, 0, g);
     v[0] = 0.0f;
     v[1] = 2000.0f;
     v[2] = 0.0f;

@@ -74,7 +74,7 @@ void node_copy_front_matrix(int, float *);
 void func_00130F00(float *, float *);
 void func_0012F5B0(float *, float *, float *);
 void func_0012F120(float *);
-void func_0012FE20(float *, float, float, float);
+void matrix_set_euler_rotation(float *, float, float, float);
 void MatrixMultiplyInPlace(float *, float *);
 void object_activate(void *);
 void func_000B5860(void);
@@ -197,7 +197,7 @@ void _func_000F63F0(void)
         D_003248D8 = mtx[9] * 200.0f + D_003248D8 + mtx[13];
         D_003248DC = mtx[10] * 200.0f + D_003248DC + mtx[14];
         func_0012F120(rot);
-        func_0012FE20(rot, 0.0f, 3.1415901f, 0.0f);
+        matrix_set_euler_rotation(rot, 0.0f, 3.1415901f, 0.0f);
         MatrixMultiplyInPlace(rot, mtx);
         func_00130F00(&D_003248F4, rot);
         if (D_003248F4 * D_00324904 + D_00324908 * D_003248F8 + D_0032490C * D_003248FC + D_00324910 * D_00324900 < 0.0f) {
@@ -247,7 +247,7 @@ void _func_000F63F0(void)
         mtx[13] = -v[1];
         mtx[14] = -v[2];
         func_0012F120(rot);
-        func_0012FE20(rot, 0.0f, D_00324918 * -1.8849541f, 0.0f);
+        matrix_set_euler_rotation(rot, 0.0f, D_00324918 * -1.8849541f, 0.0f);
         MatrixMultiplyInPlace(mtx, rot);
         mtx[12] = v[0] + mtx[12];
         mtx[13] = v[1] + mtx[13];
@@ -383,7 +383,7 @@ void _func_000F63F0(void)
         mtx[13] = -v[1];
         mtx[14] = -v[2];
         func_0012F120(rot);
-        func_0012FE20(rot, 0.0f, D_00324918 * -1.256636f, 0.0f);
+        matrix_set_euler_rotation(rot, 0.0f, D_00324918 * -1.256636f, 0.0f);
         MatrixMultiplyInPlace(mtx, rot);
         mtx[12] = v[0] + mtx[12];
         mtx[13] = v[1] + mtx[13];
