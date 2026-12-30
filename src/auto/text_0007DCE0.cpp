@@ -124,7 +124,7 @@ void explosion_pool_init(void)
 {
   extern int D_001D66C4, D_001D66C8, D_001D66CC, D_001D66D0;
   extern short D_001D66D4;
-  extern char D_001D66B8, D_001D66B0, g_explosionMeshes[], g_explosionSystems[], D_002FAE00[], D_002FAE04[];
+  extern char D_001D66B8, D_001D66B0, g_explosionMeshes[], g_explosionSystems[], g_explosionLastUsed[], D_002FAE04[];
   extern int D_002FAE48;
   extern int D_0030809C;
   int particle_mesh_create(...);
@@ -169,7 +169,7 @@ void explosion_pool_init(void)
     *(int *)(g_explosionSystems + k) = r;
     particle_mesh_set_system(*(int *)(g_explosionMeshes + k), r);
     particle_system_stop(*(int *)(g_explosionSystems + k));
-    *(int *)(D_002FAE00 + k) = 1;
+    *(int *)(g_explosionLastUsed + k) = 1;
     *(int *)(D_002FAE04 + k) = 0;
     node_link(D_0030809C, *(int *)(g_explosionMeshes + k), 8);
   }
@@ -193,7 +193,7 @@ void func_0007E1F0(void)
   return;
 }
 
-void *_func_0007E220(int a,int *b){int node_unlink(...);int _func_0012F120(...);int node_set_matrix(...);int node_commit_matrix(...);int _func_00110550(...);int particle_system_restart(...);int _func_00083650(...);extern unsigned int _D_002FAE00[20],_D_002FAE48;extern int g_explosionMeshes[20],_D_002FAE04[20],g_explosionSystems[20];register unsigned int v=0xffffffffu,slot=0,t=_D_002FAE00[0];if(t<=v){v=t;slot=0;}t=_D_002FAE00[4];if(t<=v){v=t;slot=1;}t=_D_002FAE00[8];if(t<=v){v=t;slot=2;}t=_D_002FAE00[12];if(t<=v){v=t;slot=3;}t=_D_002FAE00[16];if(t<=(int)v)slot=4;int *p=&g_explosionMeshes[slot*4];int *o=*(int**)(p[0]+0x2c);node_unlink(*o,p[0]);_D_002FAE04[slot*4]=0;__declspec(align(16)) char local[64];_func_0012F120(local);*(int*)(local+48)=b[0];*(int*)(local+52)=b[1];*(int*)(local+56)=b[2];node_set_matrix(p[0],local,0);node_commit_matrix(p[0]);_func_00110550(a,p[0],8);_D_002FAE04[slot*4]=1;particle_system_restart(g_explosionSystems[slot*4]);_D_002FAE00[slot*4]=_D_002FAE48;++_D_002FAE48;_func_00083650(p[0]);return p;}
+void *_func_0007E220(int a,int *b){int node_unlink(...);int _func_0012F120(...);int node_set_matrix(...);int node_commit_matrix(...);int _func_00110550(...);int particle_system_restart(...);int _func_00083650(...);extern unsigned int g_explosionLastUsed[20],_D_002FAE48;extern int g_explosionMeshes[20],_D_002FAE04[20],g_explosionSystems[20];register unsigned int v=0xffffffffu,slot=0,t=g_explosionLastUsed[0];if(t<=v){v=t;slot=0;}t=g_explosionLastUsed[4];if(t<=v){v=t;slot=1;}t=g_explosionLastUsed[8];if(t<=v){v=t;slot=2;}t=g_explosionLastUsed[12];if(t<=v){v=t;slot=3;}t=g_explosionLastUsed[16];if(t<=(int)v)slot=4;int *p=&g_explosionMeshes[slot*4];int *o=*(int**)(p[0]+0x2c);node_unlink(*o,p[0]);_D_002FAE04[slot*4]=0;__declspec(align(16)) char local[64];_func_0012F120(local);*(int*)(local+48)=b[0];*(int*)(local+52)=b[1];*(int*)(local+56)=b[2];node_set_matrix(p[0],local,0);node_commit_matrix(p[0]);_func_00110550(a,p[0],8);_D_002FAE04[slot*4]=1;particle_system_restart(g_explosionSystems[slot*4]);g_explosionLastUsed[slot*4]=_D_002FAE48;++_D_002FAE48;_func_00083650(p[0]);return p;}
 
 void _func_0007E330(int *param)
 {
