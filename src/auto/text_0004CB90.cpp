@@ -300,7 +300,7 @@ void chase_enemy_update(int object)
   int object_snap_to_ground(...);
   int node_set_matrix(...);
   float *object_get_property(...);
-  int func_000120B0(...);
+  int object_start_reaction_timer(...);
   extern undefined4 frame_time;
   extern float float_1_0, D_001D4270, float_0_0, float_0_1, D_001D29DC;
   extern void (*D_002EAF80)(int *);
@@ -463,12 +463,12 @@ void chase_enemy_update(int object)
         *enemy = CHASE_HURT;
         frames = (uint *)object_get_property(object, &D_001D5010, 0);
         anim_play(object + 100, 1, frames[0], frames[1], frames[2], 0x3e4ccccd);
-        func_000120B0(hitbox, 0xbf800000, 1, 1);
+        object_start_reaction_timer(hitbox, 0xbf800000, 1, 1);
       } else {
         frames = (uint *)object_get_property(object, &D_001D2910, 0);
         anim_play(object + 100, 1, frames[0], frames[1], frames[2], 0x3e4ccccd);
         *enemy = CHASE_DYING;
-        func_000120B0(hitbox, 0xbf800000, 0, 0);
+        object_start_reaction_timer(hitbox, 0xbf800000, 0, 0);
       }
     }
     *(char *)(hitbox + 9) = 0;

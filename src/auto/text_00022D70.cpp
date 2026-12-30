@@ -11,7 +11,7 @@ extern float frame_time,float_0_0,float_1_0;
 extern int _D_001D2950,_D_001D34FC,_D_001D34E0,_D_001D3448,_D_0000FFFF,_D_0030809C;
 int _func_00099EB0(...),_func_00022BD0(...),_func_000A1D10(...),node_unlink(...),node_get_scene(...),node_link(...),_func_000A1F50(...),anim_play(...),_func_00115100(...),mesh_get_bone_matrix(...),node_copy_front_matrix(...),MatrixMultiplyInPlace(...),_func_00130590(...),node_set_matrix(...),_func_00110330(...),node_commit_matrix(...),_func_000F8FA0(...),_func_00014DB0(...);
 float _func_000A1EE0(...);
-int _func_000120B0(...),_func_0004F290(...),_func_00014D90(...),enemy_sense_player(...),_func_0004F1D0(...),anim_is_playing(...),_func_000473B0(...),_func_0012F120(...),_func_00068DA0(...),_func_0013E469(...),_func_00103210(...),sound_play(...),_func_0012F5B0(...),vec3_add_to(...),_func_00069540(...),_func_0012F7A0(...),_func_00069E60(...),vec3_sub(...),vec3_rotate(...),vec3_sub_in_place(...);
+int object_start_reaction_timer(...),_func_0004F290(...),_func_00014D90(...),enemy_sense_player(...),_func_0004F1D0(...),anim_is_playing(...),_func_000473B0(...),_func_0012F120(...),_func_00068DA0(...),_func_0013E469(...),_func_00103210(...),sound_play(...),_func_0012F5B0(...),vec3_add_to(...),_func_00069540(...),_func_0012F7A0(...),_func_00069E60(...),vec3_sub(...),vec3_rotate(...),vec3_sub_in_place(...);
 float _func_00011D40(...),_func_00022C10(...),_func_000A2310(...),_func_00012070(...),fabs_f(...);
 extern int D_001D34CC,D_001D34B4,D_001D3498,D_001D347C,D_001D3468,D_001D3454,D_001D3430,D_001D3408,D_001D3420,D_001D2B50,D_001D2C4C;
 struct S70 { int d[0x1c]; };
@@ -30,7 +30,7 @@ void func_00022D70(int a, int *p)
         s = a + 0x150;
         if (*(char *)(s + 0x24)) {
             *(char *)(s + 0x24) = 0;
-            _func_000120B0(s, 0x3f800000, 1, 1);
+            object_start_reaction_timer(s, 0x3f800000, 1, 1);
             float d = _func_00011D40(a);
             *(float *)p[0xac] = *(float *)p[0xac] - d;
             if (*(float *)p[0xac] <= 2.0f) {
@@ -180,7 +180,7 @@ void func_00022D70(int a, int *p)
         p[0] = 10;
         _func_0013E469(name, &D_001D3420, *(int *)(a + 0xc));
         s = _func_00103210(name);
-        _func_000120B0(a + 0x150, 0x40000000, 1, 1);
+        object_start_reaction_timer(a + 0x150, 0x40000000, 1, 1);
         sound_play(s, 0);
         return;
     }

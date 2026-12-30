@@ -15,7 +15,7 @@ void object_update_state(char* object)
     void state_enter(...);
     void func_00056C00(...);
     void func_00047960(...);
-    void func_000120B0(void*, float, int, int);
+    void object_start_reaction_timer(void*, float, int, int);
     int* object_get_property(...);
     void anim_play(...);
     int anim_is_playing(...);
@@ -49,7 +49,7 @@ void object_update_state(char* object)
         char* playback = object + 0x150;
         if (playback[0x24]) {
             state[0] = 3;
-            func_000120B0(playback, 2.0f, 1, 1);
+            object_start_reaction_timer(playback, 2.0f, 1, 1);
             playback[0x24] = 0;
             if (D_002EAF80) {
                 int event[8];
@@ -135,7 +135,7 @@ void object_update_state(char* object)
                 anim_play(object + 0x64, 1, clip[0], clip[1], clip[2], 0x3e4ccccd);
                 unsigned int frames = clip[1] - clip[0];
                 float duration = (float)frames;
-                func_000120B0(object + 0x150, duration / *(float*)(clip + 2), 0, 0);
+                object_start_reaction_timer(object + 0x150, duration / *(float*)(clip + 2), 0, 0);
                 state[0] = 6;
             }
             if (D_002EAF80) {
@@ -226,7 +226,7 @@ void _func_00015BC0(int object)
 }
 void object_handle_damage_event(int param_1, int param_2)
 {
-  int func_000120B0(int, float, int, int);
+  int object_start_reaction_timer(int, float, int, int);
   int anim_play(...);
   int object_get_property(...);
   extern void (*D_002EAF80)(void *);
@@ -253,14 +253,14 @@ void object_handle_damage_event(int param_1, int param_2)
       *scale = *scale - 1.0f;
       Range *range = (Range *)object_get_property(param_1, &D_001D2AE0, 0);
       anim_play(param_1 + 0x64, 1, range->start, range->end, *(int *)&range->speed, 0x3dcccccd);
-      func_000120B0(body, (float)(range->end - range->start) / range->speed, 1, 1);
+      object_start_reaction_timer(body, (float)(range->end - range->start) / range->speed, 1, 1);
       *(int *)(param_2 + 0x20) = 9;
       *(char *)(body + 0x24) = 0;
       return;
     } else {
       Range *range = (Range *)object_get_property(param_1, &D_001D2910, 0);
       anim_play(param_1 + 0x64, 1, range->start, range->end, *(int *)&range->speed, 0x3dcccccd);
-      func_000120B0(body, (float)(range->end - range->start) / range->speed, 0, 0);
+      object_start_reaction_timer(body, (float)(range->end - range->start) / range->speed, 0, 0);
       *(int *)(param_2 + 0x20) = 10;
       *scale = 0.0f;
       *(unsigned short *)(param_1 + 0x10) |= 0x80;

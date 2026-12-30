@@ -85,7 +85,7 @@ void func_001156D0(int);
 void func_000124E0(char *, void *, int, float);
 float *object_get_property(char *, char *, int);
 void func_00028B40(char *);
-void func_000120B0(char *, float, int, int);
+void object_start_reaction_timer(char *, float, int, int);
 /* Turns the turret's head bone to its current angle. */
 static inline int same_float(float x, float y) { return x == y; }
 static inline void set_bone_matrix(int skeleton, int bone, void *matrix)

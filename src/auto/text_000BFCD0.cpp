@@ -80,7 +80,7 @@ void _func_000BFCD0(void)
   void sound_play(int, int);
   void func_00102E80(int);
   void func_00090180(void *, void *, float, float, int, int);
-  void func_000120B0(int, float, int, int);
+  void object_start_reaction_timer(int, float, int, int);
   int func_0009CBE0(char *);
   void func_000BEB80(int);
   void func_000B6600(int);
@@ -305,7 +305,7 @@ void _func_000BFCD0(void)
     {
       BLD(object, 0x174) = 0;
       ILD(object, 0x160) = 0;
-      func_000120B0(object + 0x150, 1.5f, 1, 1);
+      object_start_reaction_timer(object + 0x150, 1.5f, 1, 1);
       _ReadWriteBarrier();
       D_00314E44 = 0x20;
       *s = 13;
@@ -382,7 +382,7 @@ void _func_000BFCD0(void)
     if (anim)
     {
       anim_play(object + 0x64, 1, anim[0], anim[1], anim[2], 0.2f);
-      func_000120B0(D_00314D90 + 0x150, 1.5f, 1, 1);
+      object_start_reaction_timer(D_00314D90 + 0x150, 1.5f, 1, 1);
       BLD(s, 0x100) = 1;
     }
     else
@@ -486,7 +486,7 @@ void _func_000BFCD0(void)
       func_000B6600(9);
       *(float *)object_get_property(object, &D_001D28FC, 0) = -1.0f;
       *s = 0x14;
-      func_000120B0(object + 0x150, 1.0f, 1, 1);
+      object_start_reaction_timer(object + 0x150, 1.0f, 1, 1);
     }
     break;
 

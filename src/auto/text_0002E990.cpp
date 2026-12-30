@@ -39,7 +39,7 @@ void node_get_front_matrix(int, float **);
 void _func_0012F7A0(float *, float *);
 void _func_0012F730(int, float *, void *);
 void _func_0012E6D0(float *, float *, float *);
-void _func_000120B0(int, float, int, int);
+void object_start_reaction_timer(int, float, int, int);
 int *_func_0009C7A0(int, char *, int);
 void _func_00107C40(int, int, int);
 #define COPY_POS(d, s) d[0] = *(float *)((s) + 0xe8); d[1] = *(float *)((s) + 0xec); d[2] = *(float *)((s) + 0xf0);

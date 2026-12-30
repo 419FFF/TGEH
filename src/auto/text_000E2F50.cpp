@@ -278,7 +278,7 @@ void func_000E3690(int param_1, int param_2, float param_3)
   int vec3_sub_in_place(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
-  int func_000120B0(int, float, int, int);
+  int object_start_reaction_timer(int, float, int, int);
   int iVar2;
   int in[3];
   __declspec(align(16)) int mb[16];
@@ -306,7 +306,7 @@ void func_000E3690(int param_1, int param_2, float param_3)
   D_003080FC = *(int *)(param_2 + 0x10);
   *(int *)(param_1 + 0xb88) = param_2;
   if (param_3 != zero) {
-    func_000120B0(D_00307DF8 + 0x150, param_3, 1, 1);
+    object_start_reaction_timer(D_00307DF8 + 0x150, param_3, 1, 1);
   }
 }
 #pragma optimize("", on)

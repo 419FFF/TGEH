@@ -23,7 +23,7 @@ void func_00033D50(int p1, int *p2)
   extern float float_1_0;
   extern float _D_001D2B64;
   int _func_000A4010(...);
-  int _func_000120B0(...);
+  int object_start_reaction_timer(...);
   *((unsigned char *) (((char *) p2) + 0x330)) = 0;
   if ((D_00311512 & 2) == 0)
   {
@@ -32,10 +32,10 @@ void func_00033D50(int p1, int *p2)
       x = float_1_0;
     _func_000A4010(D_0031151C - (unsigned int) x);
     if (D_0031151C != 0)
-      _func_000120B0(p1 + 0x150, 0x3f800000, 1, 1);
+      object_start_reaction_timer(p1 + 0x150, 0x3f800000, 1, 1);
   }
   else
-    _func_000120B0(p1 + 0x150, 0x3f800000, 1, 1);
+    object_start_reaction_timer(p1 + 0x150, 0x3f800000, 1, 1);
   *((int *) (((char *) p2) + 0xa0)) = 0;
   *((int *) (((char *) p2) + 0x9c)) = 0;
   *((int *) (((char *) p2) + 0x98)) = 0;

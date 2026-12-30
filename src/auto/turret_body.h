@@ -238,7 +238,7 @@
                 if (*t < 0.01f) {
                     func_00028B40(a);
                     b->state = 0x81;
-                    func_000120B0(a + 0x150, -1.0f, 0, 0);
+                    object_start_reaction_timer(a + 0x150, -1.0f, 0, 0);
                     *t = 0.0f;
                 }
             }
@@ -248,10 +248,10 @@
             if (p) {
                 anim_play(a + 0x64, 1, p[0], p[1], p[2], 0.2f);
                 b->state = 10;
-                func_000120B0(a + 0x150, -1.0f, 0, 0);
+                object_start_reaction_timer(a + 0x150, -1.0f, 0, 0);
                 return;
             }
             b->state = 3;
-            func_000120B0(a + 0x150, 0.5f, 1, 1);
+            object_start_reaction_timer(a + 0x150, 0.5f, 1, 1);
         }
     }

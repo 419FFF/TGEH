@@ -251,7 +251,7 @@ void func_000EA0D0(int param_1)
   int object_deactivate(...);
   int func_00110300(...);
   extern char D_001DC6F4;
-  int func_000120B0(...);
+  int object_start_reaction_timer(...);
   int node_copy_front_matrix(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
@@ -269,7 +269,7 @@ void func_000EA0D0(int param_1)
   object_deactivate(D_00324194);
   object_activate(D_00324198);
   func_00110330(func_00110300(*(int *)(D_00324194 + 0x2c), &D_001DC6F4, 0x18), 1);
-  func_000120B0(param_1 + 0x150, 0xbf800000, 0, 1);
+  object_start_reaction_timer(param_1 + 0x150, 0xbf800000, 0, 1);
   node_copy_front_matrix(*(int *)(param_1 + 0x2c), m);
   node_set_matrix(*(int *)(D_00324194 + 0x2c), m, 0);
   node_commit_matrix(*(int *)(D_00324194 + 0x2c));

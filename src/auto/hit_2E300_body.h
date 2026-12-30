@@ -127,7 +127,7 @@
             _func_0012E6D0(diff, v, v2);
             if (diff[1] > 0.0f) {
                 *st = 1;
-                _func_000120B0(obj + 0x150, 0.25f, 0, 0);
+                object_start_reaction_timer(obj + 0x150, 0.25f, 0, 0);
                 return;
             }
         }

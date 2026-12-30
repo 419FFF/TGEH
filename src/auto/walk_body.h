@@ -43,7 +43,7 @@
     void func_0012EC80(WalkVec2 *, float);
     void func_00068F90(WalkSurface *, WalkVec *, char *);
     void func_0012ED20(WalkVec *, WalkVec *, float);
-    void func_000120B0(char *, float, int, int);
+    void object_start_reaction_timer(char *, float, int, int);
     int func_00115100(int, char *);
     void mesh_get_bone_matrix(int, int, WalkMatrix *);
     int func_0009CC90(WalkObject *, char *);
@@ -283,7 +283,7 @@
                 if (kind == 0x17) {
                     if (*query.hit->data == 0) {
                         *query.hit->data = 1;
-                        func_000120B0(query.hit->effect, 0.25f, 0, 0);
+                        object_start_reaction_timer(query.hit->effect, 0.25f, 0, 0);
                     } else if (*query.hit->data == 4) {
                         walk_throw(self, 600.0f);
                         return;
@@ -423,7 +423,7 @@
             if (query.water - object->size.y * 1.8f > self->mtx.m[13] && !func_00011D20(object)) {
                 func_000ECB20(0, 60.0f, 0.2f);
                 if (walk_lose_life()) {
-                    func_000120B0(object->effect, 1.0f, 1, 1);
+                    object_start_reaction_timer(object->effect, 1.0f, 1, 1);
                 } else {
                     self->dead = 1;
                     self->arg.i = func_0009C7A0(object, D_001D3FC4, 0);

@@ -91,7 +91,7 @@ void trail_update(ShowE5 *);
 float angle_from_xz(float, float);
 void func_000475E0(MtxE5 *, Vec3E5 *, Vec3E5 *, float, float);
 char func_00040110();
-void func_000120B0(SphereE5 *, float, int, int);
+void object_start_reaction_timer(SphereE5 *, float, int, int);
 void func_0007E330(float *);
 int _func_00131310(...);
 struct EntE5 { int state; int obj; int arg; float f; Vec3E5 v; float timer; float speed; float scale; };
@@ -281,7 +281,7 @@ void func_000E45C0(int unused, ShowE5 *show)
         }
         SphereE5 *sphere = &show->hand->sphere;
         if (hit) {
-          func_000120B0(sphere, 0.5f, 1, 1);
+          object_start_reaction_timer(sphere, 0.5f, 1, 1);
           sphere->active = 0;
           show->event->state = 13;
           anim = func_0009C7A0(show->hand, D_001DC118, 0);

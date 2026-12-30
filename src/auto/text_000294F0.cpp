@@ -24,7 +24,7 @@ void func_000294F0(int param_1)
   int func_000A2370(int);
   void node_copy_front_matrix(int, float *);
   void func_000124E0(int, float *, int, float);
-  void func_000120B0(int, float, int, int);
+  void object_start_reaction_timer(int, float, int, int);
   void func_0007A4D0(int, int);
   void func_00110330(int, int);
   void func_0007A5C0(int, int);
@@ -141,7 +141,7 @@ void func_000294F0(int param_1)
     int *a = (int *)s[5];
     func_000A22B0(p + 0x64, 1, a[0], a[1], a[2], 0.2f);
     a = (int *)s[5];
-    func_000120B0(p + 0x150, (float)(unsigned int)(a[1] - a[0]) / *(float *)&a[2], 0, 0);
+    object_start_reaction_timer(p + 0x150, (float)(unsigned int)(a[1] - a[0]) / *(float *)&a[2], 0, 0);
     *(unsigned short *)(p + 0x10) |= 0x80;
     s[0] = 0xa;
     break;
@@ -197,7 +197,7 @@ void func_000294F0(int param_1)
           if (*health < D_001D314C) {
             func_00028B40(p);
             s[0] = 9;
-            func_000120B0(p + 0x150, -1.0f, 0, 0);
+            object_start_reaction_timer(p + 0x150, -1.0f, 0, 0);
             *health = 0;
           }
         }
@@ -206,7 +206,7 @@ void func_000294F0(int param_1)
         int *a = (int *)s[4];
         func_000A22B0(p + 0x64, 1, a[0], a[1], a[2], 0.2f);
         s[0] = 8;
-        func_000120B0(p + 0x150, -1.0f, 0, 0);
+        object_start_reaction_timer(p + 0x150, -1.0f, 0, 0);
       }
     }
   } else {

@@ -12,7 +12,7 @@ int func_0012EA60(...);
 int vec3_scale(...);
 int func_00068DA0(...);
 int vec3_scale_in_place(...);
-int func_000120B0(...);
+int object_start_reaction_timer(...);
 int func_0012F7A0(...);
 int vec3_sub(...);
 int vec3_length(...);
@@ -75,7 +75,7 @@ float func_0012EA60(GhostVec3 *);
 float func_0012E940(const GhostVec3 *);
 float Vec3Normalize(GhostVec3 *, const GhostVec3 *);
 void func_00068DA0(GhostMtx *, GhostColor *, int);
-void func_000120B0(int *, float, int, int);
+void object_start_reaction_timer(int *, float, int, int);
 void object_deactivate(Ghost *);
 void object_activate(Ghost *);
 void func_000696A0(GhostVec3 *, float, void *, Ghost *);
@@ -132,7 +132,7 @@ void func_000C0B90(Ghost *ghost)
     case 4: {
         GhostTimer *anim = (GhostTimer *)ghost->anim;
         if (anim->done && ghost->ready) {
-            func_000120B0((int *)anim, -1.0f, 1, 1);
+            object_start_reaction_timer((int *)anim, -1.0f, 1, 1);
             ghost->state = 5;
             return;
         }

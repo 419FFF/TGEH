@@ -28,7 +28,7 @@ void __cdecl _func_00029BF0(int *object)
   extern int _D_003080FC;
   extern unsigned char _D_00307CF8;
   extern void __cdecl _func_00110330(int, int);
-  extern void __cdecl _func_000120B0(void *, unsigned int, int, int);
+  extern void __cdecl object_start_reaction_timer(void *, unsigned int, int, int);
   int state = *(int *)((char *)object + 0x110);
   switch (state) {
   case 0:
@@ -42,7 +42,7 @@ void __cdecl _func_00029BF0(int *object)
     float time = frame_time + *(float *)((char *)object + 0x118);
     *(float *)((char *)object + 0x118) = time;
     if (time > **(float **)((char *)object + 0x114)) {
-      _func_000120B0((char *)object + 0x150, 0x3f000000, 1, 1);
+      object_start_reaction_timer((char *)object + 0x150, 0x3f000000, 1, 1);
       *(int *)((char *)object + 0x110) = 2;
     }
     break;

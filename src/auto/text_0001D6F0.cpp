@@ -61,7 +61,7 @@ void func_0001D6F0(int p)
   void node_set_matrix(int, float *, int);
   void func_0004F310(int, int *);
   void func_0007C4C0(int);
-  void func_000120B0(int, float, int, int);
+  void object_start_reaction_timer(int, float, int, int);
   int *s;
   int *v;
   __declspec(align(16)) float m[16];
@@ -224,7 +224,7 @@ void func_0001D6F0(int p)
       s[0] = 0;
       if (s[0x27] == 0x81) {
         func_000A1D10(s[0x9a], 1, 0, (int)&D_0000FFFF, 24.0f, 0.2f);
-        func_000120B0(p + 0x150, *(unsigned short *)(**(int **)(s[0x9a] + 0x10) + 0x1a) / 24.0f, 0, 0);
+        object_start_reaction_timer(p + 0x150, *(unsigned short *)(**(int **)(s[0x9a] + 0x10) + 0x1a) / 24.0f, 0, 0);
         struct Flags { unsigned char low : 7; unsigned char high : 1; };
         *(unsigned short *)(p + 0x10) |= 0x80;
         s[0x27] = 0x82;
@@ -279,7 +279,7 @@ void func_0001DFA0(int obj)
   float func_00011D40(...);
   int func_00028B40(...);
   int sound_play(...);
-  int func_000120B0(char *, float, int, int);
+  int object_start_reaction_timer(char *, float, int, int);
   int anim_play(int, int, int, int, int, float);
   int anim_is_playing(...);
   int func_00056C00(...);
@@ -332,7 +332,7 @@ void func_0001DFA0(int obj)
           func_00028B40(obj);
           *(int *)(self + 0x98) = 0x81;
           sound_play(*(int *)(self + 0x274), 0);
-          func_000120B0(ctl, -1.0f, 0, 0);
+          object_start_reaction_timer(ctl, -1.0f, 0, 0);
           **(int **)(self + 0x25c) = 0;
         }
       }

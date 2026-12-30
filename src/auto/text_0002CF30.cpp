@@ -410,7 +410,7 @@ void func_0002D7B0(int actor, char with_fade)
   extern int func_00102E80(...);
   extern int func_00099EB0(...);
   extern int node_set_opacity(...);
-  extern int func_000120B0(...);
+  extern int object_start_reaction_timer(...);
   extern int func_00110330(...);
   extern int func_0013E469(...);
   extern float func_000A2310(...);
@@ -467,7 +467,7 @@ void func_0002D7B0(int actor, char with_fade)
     state[0xc4] = *state;
     *state = 0x43;
     if (with_fade) {
-      func_000120B0(actor + 0x150, 0xbf800000, 0, 1);
+      object_start_reaction_timer(actor + 0x150, 0xbf800000, 0, 1);
       func_00110330(*(int *)(actor + 0x2c), 0);
     }
     *(char *)(actor + 0x14) = 0;

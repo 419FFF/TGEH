@@ -100,7 +100,7 @@ void _func_00058200(int actor)
     int func_000124E0(int, float *, int, float);
     int func_000A2370(...);
     float func_00011D40(...);
-    void func_000120B0(int, float, int, int);
+    void object_start_reaction_timer(int, float, int, int);
     extern float frame_time, float_0_0, D_001D280C;
     struct Event { int msg; int obj; int pos[3]; float vel[3]; };
     typedef void (*Handler)(Event *);
@@ -194,7 +194,7 @@ void _func_00058200(int actor)
             }
             func_000A1D10(state[4], 1, 0, 0x14, 24.0f, 0.2f);
             state[0] = 6;
-            func_000120B0(actor + 0x150, -1.0f, 0, 0);
+            object_start_reaction_timer(actor + 0x150, -1.0f, 0, 0);
         }
     }
 }

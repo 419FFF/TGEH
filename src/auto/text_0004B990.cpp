@@ -85,7 +85,7 @@ void mesh_get_bone_matrix(int, int, float *);
 float vec3_length(Vec3_4BAA0 *);
 float func_00011D40(int);
 void func_00028B40(int);
-void func_000120B0(void *, float, int, int);
+void object_start_reaction_timer(void *, float, int, int);
 void func_000A22D0(int);
 void func_0007A4D0(int, int);
 void func_0007A5C0(int, int);
@@ -473,7 +473,7 @@ void _func_0004BAA0(int o)
                     if (*SP(0x2c) < 0.01f) {
                         func_00028B40(o);
                         STATE = 0x15;
-                        func_000120B0(hit, -1.0f, 0, 0);
+                        object_start_reaction_timer(hit, -1.0f, 0, 0);
                         *SP(0x2c) = 0.0f;
                     }
                 }
@@ -496,7 +496,7 @@ void _func_0004BAA0(int o)
         break;
     case 0x15:
         func_000A1D10(SI(0x30), 1, 0, LAST_FRAME, 24.0f, 0.1f);
-        func_000120B0(hit, *(unsigned short *)(**(int **)(SI(0x30) + 0x10) + 0x1a) * (1.0f / 24.0f), 0, 0);
+        object_start_reaction_timer(hit, *(unsigned short *)(**(int **)(SI(0x30) + 0x10) + 0x1a) * (1.0f / 24.0f), 0, 0);
         *(unsigned short *)(o + 0x10) |= 0x80;
         STATE = 0x16;
         break;
@@ -567,7 +567,7 @@ update:
             if (*SP(0x2c) < 0.01f) {
                 func_00028B40(o);
                 STATE = 0x15;
-                func_000120B0(taken, -1.0f, 0, 0);
+                object_start_reaction_timer(taken, -1.0f, 0, 0);
                 *SP(0x2c) = 0.0f;
             }
         }
@@ -581,7 +581,7 @@ update:
                 p = SP(8);
                 anim_play(o + 0x64, 1, p[0], p[1], p[2], 0.2f);
                 STATE = 0x14;
-                func_000120B0(taken, -1.0f, 1, 1);
+                object_start_reaction_timer(taken, -1.0f, 1, 1);
             }
         }
     }

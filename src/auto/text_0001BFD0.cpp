@@ -99,7 +99,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void func_0007C4C0(char *);
   float func_00011D40(char *);
   float *object_get_property(char *, void *, int);
-  void func_000120B0(char *, float, int, int);
+  void object_start_reaction_timer(char *, float, int, int);
   void node_get_front_matrix(int, float **);
   void func_0012F7A0(float *, float *);
   void func_00045D00(int, char *);
@@ -186,7 +186,7 @@ static __forceinline void func_0001BFD0_update(char *o)
         if (*p <= float_0_1)
           *(int *)s = 5;
         else
-          func_000120B0(b, 1.0f, 1, 1);
+          object_start_reaction_timer(b, 1.0f, 1, 1);
       }
     }
     break;
@@ -225,7 +225,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     break;
   case 5:
     func_000A1D10(*(int *)(s + 0x27c), 1, 0, &D_0000FFFF, 24.0f, 0.2f);
-    func_000120B0(o + 0x150, *(unsigned short *)(**(int **)(*(int *)(s + 0x27c) + 0x10) + 0x1a) * D_001D2F24, 0, 0);
+    object_start_reaction_timer(o + 0x150, *(unsigned short *)(**(int **)(*(int *)(s + 0x27c) + 0x10) + 0x1a) * D_001D2F24, 0, 0);
     *(int *)s = 6;
     *(unsigned short *)(o + 0x10) |= 0x80;
     break;
@@ -398,7 +398,7 @@ void _func_0001BFD0(char *o)
   void func_0007C4C0(char *);
   float func_00011D40(char *);
   float *object_get_property(char *, void *, int);
-  void func_000120B0(char *, float, int, int);
+  void object_start_reaction_timer(char *, float, int, int);
   void node_get_front_matrix(int, float **);
   void func_0012F7A0(float *, float *);
   void func_00045D00(int, char *);
@@ -485,7 +485,7 @@ void _func_0001BFD0(char *o)
         if (*p <= float_0_1)
           *(int *)s = 5;
         else
-          func_000120B0(b, 1.0f, 1, 1);
+          object_start_reaction_timer(b, 1.0f, 1, 1);
       }
     }
     break;
@@ -524,7 +524,7 @@ void _func_0001BFD0(char *o)
     break;
   case 5:
     func_000A1D10(*(int *)(s + 0x27c), 1, 0, &D_0000FFFF, 24.0f, 0.2f);
-    func_000120B0(o + 0x150, *(unsigned short *)(**(int **)(*(int *)(s + 0x27c) + 0x10) + 0x1a) * D_001D2F24, 0, 0);
+    object_start_reaction_timer(o + 0x150, *(unsigned short *)(**(int **)(*(int *)(s + 0x27c) + 0x10) + 0x1a) * D_001D2F24, 0, 0);
     *(int *)s = 6;
     *(unsigned short *)(o + 0x10) |= 0x80;
     break;
@@ -779,7 +779,7 @@ static __forceinline void func_0001BFD0_update(char *o)
   void func_0007C4C0(char *);
   float func_00011D40(char *);
   float *object_get_property(char *, void *, int);
-  void func_000120B0(char *, float, int, int);
+  void object_start_reaction_timer(char *, float, int, int);
   void node_get_front_matrix(int, float **);
   void func_0012F7A0(float *, float *);
   void func_00045D00(int, char *);
@@ -867,7 +867,7 @@ static __forceinline void func_0001BFD0_update(char *o)
         if (*p <= float_0_1)
           *(int *)s = 5;
         else
-          func_000120B0(b, 1.0f, 1, 1);
+          object_start_reaction_timer(b, 1.0f, 1, 1);
       }
     }
     break;
@@ -912,7 +912,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     break;
   case 5:
     func_000A1D10(*(int *)(s + 0x27c), 1, 0, &D_0000FFFF, 24.0f, 0.2f);
-    func_000120B0(o + 0x150, *(unsigned short *)(**(int **)(*(int *)(s + 0x27c) + 0x10) + 0x1a) * D_001D2F24, 0, 0);
+    object_start_reaction_timer(o + 0x150, *(unsigned short *)(**(int **)(*(int *)(s + 0x27c) + 0x10) + 0x1a) * D_001D2F24, 0, 0);
     *(int *)s = 6;
     *(unsigned short *)(o + 0x10) |= 0x80;
     break;

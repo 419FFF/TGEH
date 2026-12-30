@@ -38,7 +38,7 @@ float func_00011D80(int);
 float func_00011D40(int);
 void func_000A4010(int);
 void func_000ECB20(int, float, float);
-void func_000120B0(void *, float, int, int);
+void object_start_reaction_timer(void *, float, int, int);
 void func_0003F820(int, int *);
 char func_000B5650(int);
 void func_0012F7A0(float *, int);
@@ -243,7 +243,7 @@ void _func_00042590(int a)
             if (!D_0031151C)
                 *((char *)s + 0x1a0) = 1;
             if (!*((char *)s + 0x1a0))
-                func_000120B0(b, 0.5f, 1, 1);
+                object_start_reaction_timer(b, 0.5f, 1, 1);
             if (D_002EAF80) {
                 Message msg;
                 msg.pos.x = *(float *)(a + 0x150);
@@ -267,7 +267,7 @@ void _func_00042590(int a)
             if (!D_0031151C)
                 *((char *)s + 0x1a0) = 1;
             if (!*((char *)s + 0x1a0))
-                func_000120B0((void *)(a + 0x150), 0.5f, 1, 1);
+                object_start_reaction_timer((void *)(a + 0x150), 0.5f, 1, 1);
             if (D_002EAF80) {
                 Message msg;
                 msg.pos.x = *(float *)(a + 0x150);
@@ -288,7 +288,7 @@ void _func_00042590(int a)
             if (!D_0031151C)
                 *((char *)s + 0x1a0) = 1;
             if (!*((char *)s + 0x1a0))
-                func_000120B0((void *)(a + 0x150), 2.0f, 1, 1);
+                object_start_reaction_timer((void *)(a + 0x150), 2.0f, 1, 1);
             func_000ECB20(0, 60.0f, 0.2f);
             break;
         default:
@@ -346,9 +346,9 @@ void _func_00042590(int a)
                     break;
                 b = (int *)(a + 0x150);
                 if (!*((char *)s + 0x1a0))
-                    func_000120B0(b, 2.0f, 1, 1);
+                    object_start_reaction_timer(b, 2.0f, 1, 1);
                 else
-                    func_000120B0(b, 2.0f, 0, 0);
+                    object_start_reaction_timer(b, 2.0f, 0, 0);
                 if (D_002EAF80) {
                     Message msg;
                     msg.pos.x = ((float *)b)[0];

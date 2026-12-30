@@ -9,7 +9,7 @@ extern char _D_00307CF8,str_seen_heard_attack;
 char _func_0007D5B0(...),_func_000471B0(...),_func_0004F7D0(...);
 unsigned int _func_00131310(...);
 float _func_0012E840(...);
-int sound_play(...),_func_000120B0(...),anim_play(...),state_enter(...),_func_00056C00(...),anim_is_playing(...),_func_0009CC90(...),_func_00047DA0(...),_func_0012F120(...),_func_000475E0(...),_func_0004F0F0(...),node_set_matrix(...);
+int sound_play(...),object_start_reaction_timer(...),anim_play(...),state_enter(...),_func_00056C00(...),anim_is_playing(...),_func_0009CC90(...),_func_00047DA0(...),_func_0012F120(...),_func_000475E0(...),_func_0004F0F0(...),node_set_matrix(...);
 
 
 struct V4_1FF10 { unsigned int a, b, c, d; };
@@ -164,7 +164,7 @@ void func_0001F710(EnemyObject *obj)
   float func_00012070(float, float);
   void func_000124E0(EnemyObject *, EnemyMatrix *, float, float);
   bool func_0004F1D0(EnemyObject *);
-  void func_000120B0(char *, float, int, int);
+  void object_start_reaction_timer(char *, float, int, int);
   void func_00056C00(EnemyObject *, EnemyState *);
   void func_0012F120(EnemyMatrix *);
   void func_000475E0(EnemyMatrix *, EnemyVec *, EnemyVec *, float, EnemyVec *);
@@ -319,7 +319,7 @@ void func_0001F710(EnemyObject *obj)
   case 0x81:
     obj->flags |= 0x80;
     func_000A1D10(s->vanish, 1, 0, 0xffff, 24.0f, 0.2f);
-    func_000120B0(obj->fader, (float)(*s->vanish->clip)->frames * (1.0f / 24.0f), 0, 0);
+    object_start_reaction_timer(obj->fader, (float)(*s->vanish->clip)->frames * (1.0f / 24.0f), 0, 0);
     s->state = 0x82;
     break;
   default:
@@ -346,7 +346,7 @@ void func_0001F710(EnemyObject *obj)
       if (s->state != 0x81) {
         s->state = 0x6d;
         func_000A1D10(s->fade, 1, 0, 0xffff, 24.0f, 0.0f);
-        func_000120B0(obj->fader, (float)(*s->fade->clip)->frames * (1.0f / 24.0f), 1, 1);
+        object_start_reaction_timer(obj->fader, (float)(*s->fade->clip)->frames * (1.0f / 24.0f), 1, 1);
       }
     }
   }
@@ -455,7 +455,7 @@ void enemy_brain_update(int self)
     Msg *msg = (Msg *)(self + 0x150);
     if (*(char *)(self + 0x174)) {
         if (*(int *)(brain->unk70 + 0x604) != 0 || _func_000471B0(brain->unk70, (char *)brain + 0x140, 1)) {
-            _func_000120B0(msg, 0x3f800000, 0, 0);
+            object_start_reaction_timer(msg, 0x3f800000, 0, 0);
             if (_D_002EAF80) {
                 Event ev;
                 ev.pos.x = msg->pos.x;

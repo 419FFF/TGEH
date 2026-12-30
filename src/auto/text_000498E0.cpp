@@ -364,7 +364,7 @@ int anim_is_playing(int);
 void func_000124E0(int, void *, int, float);
 float func_00011D40(int);
 void func_00028B40(int);
-void func_000120B0(void *, float, int, int);
+void object_start_reaction_timer(void *, float, int, int);
 void func_000A22D0(int);
 void func_00099EB0(void *);
 void func_0007A4D0(int, int);
@@ -797,7 +797,7 @@ void _func_0004A580(int a)
                     if (*s->health < 0.01f) {
                         func_00028B40(a);
                         s->state = 16;
-                        func_000120B0(q, -1.0f, 0, 0);
+                        object_start_reaction_timer(q, -1.0f, 0, 0);
                         *s->health = 0.0f;
                     }
                 }
@@ -823,7 +823,7 @@ void _func_0004A580(int a)
         int n;
         func_000A1D10(s->animDie, 1, 0, (int)0xFFFF, 24.0f, 0.1f);
         n = *(unsigned short *)(**(int **)(s->animDie + 0x10) + 0x1a);
-        func_000120B0(q, n * 0.041666668f, 0, 0);
+        object_start_reaction_timer(q, n * 0.041666668f, 0, 0);
         *(unsigned short *)(a + 0x10) |= 0x80;
         s->state = 17;
         break;
@@ -895,7 +895,7 @@ done:
             if (*s->health < 0.01f) {
                 func_00028B40(a);
                 s->state = 16;
-                func_000120B0(q, -1.0f, 0, 0);
+                object_start_reaction_timer(q, -1.0f, 0, 0);
                 *s->health = 0.0f;
             }
         }
@@ -909,7 +909,7 @@ done:
                 int *v = (int *)s->unk28[0];
                 anim_play(a + 0x64, 1, v[0], v[1], v[2], 0.2f);
                 s->state = 15;
-                func_000120B0(q, -1.0f, 1, 1);
+                object_start_reaction_timer(q, -1.0f, 1, 1);
                 s->lastHealth = *s->health;
             }
         }

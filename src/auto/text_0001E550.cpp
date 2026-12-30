@@ -136,7 +136,7 @@ void _func_0012F120(float *); void _func_000475E0(float *, int *, int *, int, in
 extern char D_0000FFFF[];
 #define LAST_FRAME ((int)D_0000FFFF)
 extern char D_001D2CA0[]; extern int g_player; extern int D_0030809C; extern float frame_time;
-float *_func_0009C7A0(int, void *, int); float _func_00011D40(int); void _func_00028B40(int); void _func_000120B0(int, float, int, int);
+float *_func_0009C7A0(int, void *, int); float _func_00011D40(int); void _func_00028B40(int); void object_start_reaction_timer(int, float, int, int);
 extern void (*D_002EAF80)(void *); extern char D_001D28FC[]; extern float D_001D280C;
 struct Vec3_1E930 { float x, y, z; };
 struct Range_1E930 { int start, end; float speed; };
@@ -198,7 +198,7 @@ static __declspec(noinline) void func_0001E930(int p, int *s)
       _func_00028B40(p);
       s[0] = 0;
       s[0x28] = 0x81;
-      _func_000120B0(body, -1.0f, 0, 0);
+      object_start_reaction_timer(body, -1.0f, 0, 0);
       *health = 0.0f;
       return;
     }
@@ -207,7 +207,7 @@ static __declspec(noinline) void func_0001E930(int p, int *s)
   anim_play(p + 0x64, 1, range->start, range->end, *(int *)&range->speed, 0.2f);
   range = (Range_1E930 *)s[9];
   s[0] = 8;
-  _func_000120B0(body, (float)(unsigned int)(range->end - range->start) / range->speed, 1, 1);
+  object_start_reaction_timer(body, (float)(unsigned int)(range->end - range->start) / range->speed, 1, 1);
   *(float *)(p + 0x17c) = 0.0f;
   *(float *)(p + 0x180) = 1.0f;
   *(float *)(p + 0x184) = 0.0f;

@@ -103,7 +103,7 @@
   void func_0012FCF0(DropMatrix *, float);
   void func_000A22B0(char *, int, float, float, float, float);
   void func_000A1D10(int, int, int, int, float, float);
-  void func_000120B0(char *, float, int, int);
+  void object_start_reaction_timer(char *, float, int, int);
   bool func_00069E60(DropVec4 *, DropVec4 *, DropTris *, DropHit *, int);
   float *func_0009C7A0(char *, void *, int);
   float func_0012E870(...), func_0012EA60(...);
@@ -368,14 +368,14 @@
         DAMAGE
 #elif DMG == 1
         char *damage = p + 0x150;
-        func_000120B0(damage, 1.0f, 1, 1);
+        object_start_reaction_timer(damage, 1.0f, 1, 1);
 #elif DMG == 2 || DMG == 4 || DMG == 5
-        func_000120B0(damage, 1.0f, 1, 1);
+        object_start_reaction_timer(damage, 1.0f, 1, 1);
 #elif DMG == 3
         float full = 1.0f;
-        func_000120B0(p + 0x150, full, 1, 1);
+        object_start_reaction_timer(p + 0x150, full, 1, 1);
 #else
-        func_000120B0(p + 0x150, 1.0f, 1, 1);
+        object_start_reaction_timer(p + 0x150, 1.0f, 1, 1);
 #endif
         if (D_002EAF80)
         {
@@ -630,7 +630,7 @@
           _func_00028B40(p);
           *(int *)q = 5;
           *(int *)(q + 0x9c) = 0x81;
-          func_000120B0(damage, -1.0f, 0, 0);
+          object_start_reaction_timer(damage, -1.0f, 0, 0);
           **(float **)(q + 0x25c) = 0.0f;
           break;
         }

@@ -197,7 +197,7 @@ void func_00025C00(int param_1)
     int func_0004F910(...);
     float angle_from_xz(...);
     int func_0004ECC0(...);
-    int func_000120B0(Msg25C00 *, float, int, int);
+    int object_start_reaction_timer(Msg25C00 *, float, int, int);
     int func_0007A4D0(...);
     int func_00110330(...);
     int func_0007A5C0(...);
@@ -390,7 +390,7 @@ void func_00025C00(int param_1)
     case 9:
         obj->flags |= 0x80;
         func_000A1D10(s->unk268, 1, 0, D_0000FFFF, 18.0f, 0);
-        func_000120B0(msg, -1.0f, 0, 0);
+        object_start_reaction_timer(msg, -1.0f, 0, 0);
         s->mode = 10;
         break;
     case 10:

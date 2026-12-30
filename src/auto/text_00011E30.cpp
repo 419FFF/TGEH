@@ -84,7 +84,7 @@ float func_00012070(float a, float b)
     return d;
 }
 
-void func_000120B0(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4)
+void object_start_reaction_timer(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4)
 {
   int func_00099E70(...);
   *(undefined4 *)(param_1 + 0x14) = param_2;

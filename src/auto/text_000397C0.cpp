@@ -36,7 +36,7 @@ void __cdecl player_land_in_liquid(int player, int *state)
     extern void __cdecl _func_000A4010(int);
     extern char __cdecl _func_00011D20(int);
     extern void __cdecl _func_000ECB20(int, int, int);
-    extern void __cdecl _func_000120B0(int, int, int, int);
+    extern void __cdecl object_start_reaction_timer(int, int, int, int);
     extern void __cdecl _func_0002D030(int);
     extern void __cdecl _func_0008BDC0(int, int);
     int *frames;
@@ -62,7 +62,7 @@ void __cdecl player_land_in_liquid(int player, int *state)
             if ((_D_00311512 & 2) == 0)
                 _func_000A4010(_D_0031151C - 3);
             _func_000ECB20(0, 0x42700000, 0x3e4ccccd);
-            _func_000120B0(player + 0x150, 0x3f800000, 1, 1);
+            object_start_reaction_timer(player + 0x150, 0x3f800000, 1, 1);
         }
         state[0] = 2;
     } else {

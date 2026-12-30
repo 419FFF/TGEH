@@ -19,7 +19,7 @@ void _func_000E5AC0(void)
     void func_00103990(int, int);
     void node_copy_front_matrix(int, void *);
     void func_0007E330(void *);
-    void func_000120B0(char *, float, int, int);
+    void object_start_reaction_timer(char *, float, int, int);
     void func_000E45C0(int, int);
     void func_000E3C00(int, int);
     int node_get_front_matrix(int, void *);
@@ -101,7 +101,7 @@ void _func_000E5AC0(void)
         }
         node_copy_front_matrix(*(int *)(level + 0xb90), mtx);
         func_0007E330(&mtx[12]);
-        func_000120B0(p, -1.0f, 0, 0);
+        object_start_reaction_timer(p, -1.0f, 0, 0);
         *(int *)(level + 0xba0) = 0;
     }
     link = *(int *)(level + 0xb88);

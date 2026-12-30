@@ -39,7 +39,7 @@ void func_0001A000(int p)
   void func_000475E0(void *, void *, int *, float, int);
   void node_set_matrix(int, void *, int);
   void *object_get_property(int, char *, int);
-  void func_000120B0(int, float, int, int);
+  void object_start_reaction_timer(int, float, int, int);
   int *s = *(int **)(p + 0x110);
   float target = ((float *)s)[0x2a];
   float rate = *(float *)s[5] * 0.5f;
@@ -268,7 +268,7 @@ void func_0001A000(int p)
     if (*health < 1.5f)
     {
       unsigned int *anim = (unsigned int *)object_get_property(p, &D_001D2910, 0);
-      func_000120B0(actor, (float)(anim[1] - anim[0]) / ((float *)anim)[2], 0, 0);
+      object_start_reaction_timer(actor, (float)(anim[1] - anim[0]) / ((float *)anim)[2], 0, 0);
       anim_play(p + 100, 1, ((float *)anim)[0], ((float *)anim)[1], ((float *)anim)[2], 0.1f);
       *s = 9;
     }
@@ -278,7 +278,7 @@ void func_0001A000(int p)
       *s = 8;
       unsigned int *anim = (unsigned int *)object_get_property(p, &D_001D2AE0, 0);
       anim_play(p + 100, 1, ((float *)anim)[0], ((float *)anim)[1], ((float *)anim)[2], 0.1f);
-      func_000120B0(actor, (float)(anim[1] - anim[0]) / ((float *)anim)[2], 1, 1);
+      object_start_reaction_timer(actor, (float)(anim[1] - anim[0]) / ((float *)anim)[2], 1, 1);
     }
   }
 }

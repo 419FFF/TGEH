@@ -281,7 +281,7 @@ void func_0004F310(int actor, int *st)
   void func_0004F290(int);
   float func_00011D40(int);
   int func_00028B40(int);
-  int func_000120B0(int, float, int, int);
+  int object_start_reaction_timer(int, float, int, int);
   int func_000A22B0(int, int, unsigned int, unsigned int, float, float);
   int func_000A22D0(int);
   int hurtAnim;
@@ -365,7 +365,7 @@ void func_0004F310(int actor, int *st)
       if (*(float *)st[0x4d] < D_001D314C) {
         func_00028B40(actor);
         st[0x26] = 0x81;
-        func_000120B0(actor + 0x150, -1.0f, 0, 0);
+        object_start_reaction_timer(actor + 0x150, -1.0f, 0, 0);
         *(float *)st[0x4d] = 0.0f;
         return;
       }
@@ -379,15 +379,15 @@ void func_0004F310(int actor, int *st)
       st[0x26] = hurtAnim;
       rate = (float)(((Anim *)st[7])->end - ((Anim *)st[7])->start) / ((Anim *)st[7])->fps;
       if (*(float *)st[0x4d] > D_001D288C)
-        func_000120B0(actor + 0x150, rate, 1, 1);
+        object_start_reaction_timer(actor + 0x150, rate, 1, 1);
       else
-        func_000120B0(actor + 0x150, rate, 0, 0);
+        object_start_reaction_timer(actor + 0x150, rate, 0, 0);
     } else {
       st[0x26] = idleAnim;
       if (*(float *)st[0x4d] > D_001D288C)
-        func_000120B0(actor + 0x150, 1.0f, 1, 1);
+        object_start_reaction_timer(actor + 0x150, 1.0f, 1, 1);
       else
-        func_000120B0(actor + 0x150, 1.0f, 0, 0);
+        object_start_reaction_timer(actor + 0x150, 1.0f, 0, 0);
       func_000A22D0(actor + 0x64);
     }
   }

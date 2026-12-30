@@ -46,7 +46,7 @@ void func_00018200(int param_1)
   void func_0007A4D0(int, int);
   void func_0007A5C0(int, int);
   void object_activate(int);
-  void func_000120B0(int, float, int, int);
+  void object_start_reaction_timer(int, float, int, int);
   void func_0007C4C0(int);
 #define MODEL (*(int *)(param_1 + 0x2c))
 #define SKELETON(anim) (*(int *)(*(int *)((anim) + 0x18) + 0x34))
@@ -195,7 +195,7 @@ void func_00018200(int param_1)
     *(char *)(hit + 0x24) = 0;
     if (*(int *)(hit + 0x28) == 8 || s->state == 3 || s->state == 4) {
       *s->unk14 = 0;
-      func_000120B0(hit, -1.0f, 0, 0);
+      object_start_reaction_timer(hit, -1.0f, 0, 0);
       func_000A1D10(s->death, 1, 0, (int)D_0000FFFF, 24.0f, 0.2f);
       s->state = 5;
       func_0007C4C0(param_1);

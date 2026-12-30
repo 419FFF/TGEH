@@ -85,7 +85,7 @@ void func_001156D0(int);
 void func_000124E0(char *, void *, int, float);
 float *object_get_property(char *, char *, int);
 void func_00028B40(char *);
-void func_000120B0(char *, float, int, int);
+void object_start_reaction_timer(char *, float, int, int);
 /* Runs a turret enemy's state machine and turns its head to the player. */
 void func_00051230(int p1, int p2)
 {

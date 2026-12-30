@@ -533,7 +533,7 @@ void func_0002FAB0(char *obj)
   int func_00089320(...);
   int func_00110330(...);
   int func_000A4010(...);
-  int func_000120B0(...);
+  int object_start_reaction_timer(...);
   int node_set_opacity(...);
   int func_0009C1F0(...);
   int func_0006EC00(...);
@@ -612,7 +612,7 @@ void func_0002FAB0(char *obj)
   memset(obj + 0x150, 0, 44);
   if (D_0031151C <= 0)
     func_000A4010(9);
-  func_000120B0(obj + 0x150, 0x3f800000, 0, 0);
+  object_start_reaction_timer(obj + 0x150, 0x3f800000, 0, 0);
   node_set_opacity(*(int *)(obj + 0x2c), 0x3f800000, 1);
   func_0009C1F0(*(int *)(obj + 0x2c), 0);
   func_0006EC00(0x40000000);
@@ -974,7 +974,7 @@ extern char * D_003080FC;
 /* 5 functions from 0x00030A80 to 0x00030F05, found by Ghidra. */
 
 extern int func_000A1F50(int);
-extern int func_000120B0(int *, unsigned int, int, int);
+extern int object_start_reaction_timer(int *, unsigned int, int, int);
 extern int vec3_scale(int *, int *, float);
 
 float sqrt_f(float);
@@ -1046,7 +1046,7 @@ char func_00030C70(int param_1, int *param_2, int *param_3, int param_4)
 {
   extern int D_00307DF0;
   int func_000A1F50(...);
-  int func_000120B0(...);
+  int object_start_reaction_timer(...);
   int vec3_scale(...);
   char cVar1;
   int iVar2;
@@ -1066,7 +1066,7 @@ char func_00030C70(int param_1, int *param_2, int *param_3, int param_4)
       iVar2 = **(int **)(iVar3 + 0x110);
       if (iVar2 == 0) {
         **(int **)(iVar3 + 0x110) = 1;
-        func_000120B0(*(int *)(param_4 + 0xec) + 0x150, 0x3e800000, 0, 0);
+        object_start_reaction_timer(*(int *)(param_4 + 0xec) + 0x150, 0x3e800000, 0, 0);
       }
       else if (iVar2 == 4) {
         *param_2 = 4;
@@ -1098,7 +1098,7 @@ char func_00030C70(int param_1, int *param_2, int *param_3, int param_4)
 /* 5 functions from 0x00030A80 to 0x00030F05, found by Ghidra. */
 
 extern int func_000A1F50(int);
-extern int func_000120B0(int *, unsigned int, int, int);
+extern int object_start_reaction_timer(int *, unsigned int, int, int);
 extern int vec3_scale(int *, int *, float);
 
 float sqrt_f(float);

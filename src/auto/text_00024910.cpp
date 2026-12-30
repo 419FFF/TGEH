@@ -98,7 +98,7 @@ void _func_00024910(char *o)
   void func_0007C4C0(char *);
   float func_00011D40(char *);
   void func_00028B40(char *);
-  void func_000120B0(char *, float, int, int);
+  void object_start_reaction_timer(char *, float, int, int);
   extern char D_001D28FC[], D_0000FFFF;
   extern float frame_time;
   extern unsigned int frame_rate;
@@ -499,13 +499,13 @@ void _func_00024910(char *o)
     if (*health > -0.5f && damage > 1e-6f && (*health -= damage) < 0.01f) {
       func_00028B40(o);
       s->state = 12;
-      func_000120B0(q, -1.0f, 0, 0);
+      object_start_reaction_timer(q, -1.0f, 0, 0);
       *health = 0.0f;
     } else {
       float blend = s->fallBlend ? 0.2f : 0.0f;
       anim_play((int)(o + 0x64), 1, s->fallClip->start, s->fallClip->end, s->fallClip->rate, blend);
       s->state = 11;
-      func_000120B0(q, (float)(s->fallClip->end - s->fallClip->start) / s->fallClip->rate, 1, 1);
+      object_start_reaction_timer(q, (float)(s->fallClip->end - s->fallClip->start) / s->fallClip->rate, 1, 1);
     }
   }
 }

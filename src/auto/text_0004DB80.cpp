@@ -65,7 +65,7 @@ extern "C" void _func_0007C3F0(int, int, char *, int);
 extern "C" void _func_0007C4C0(char *);
 extern "C" float _func_00011D40(char *);
 extern "C" void _func_00028B40(char *);
-extern "C" void _func_000120B0(char *, float, int, int);
+extern "C" void object_start_reaction_timer(char *, float, int, int);
 extern char D_001D2CA0[];
 extern float frame_time;
 extern float D_001D341C;
