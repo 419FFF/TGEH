@@ -17,7 +17,7 @@ extern int g_scene;
 extern int D_0033116C;
 extern int D_00314B38;
 extern int g_player;
-extern int D_00314B28;
+extern int g_hippodrome_state;
 extern int D_00314B24;
 extern int D_00308158;
 extern int D_003251A8;

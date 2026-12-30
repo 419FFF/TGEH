@@ -17,7 +17,7 @@ extern int g_scene;
 extern int D_0033116C;
 extern int D_00314B38;
 extern int g_player;
-extern int D_00314B28;
+extern int g_hippodrome_state;
 extern int D_00314B24;
 extern int D_00308158;
 extern int D_003251A8;
@@ -277,5 +277,5 @@ void func_000BBB90(void)
   }
 
   func_00116820();
-  *((float *) (&D_00314B28)) = 0.0f;
+  *((float *) (&g_hippodrome_state)) = 0.0f;
 }

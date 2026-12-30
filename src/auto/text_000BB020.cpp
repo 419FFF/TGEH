@@ -200,7 +200,7 @@ void func_000BB480(int slot)
 }
 
 // Per-frame update of one entry in the per-entry arrays (0x1f0 bytes per entry):
-// moves the entry's node to its anchor, and while the game flag D_00314B28 is 1
+// moves the entry's node to its anchor, and while the game flag g_hippodrome_state is 1
 // counts down the entry's timer. At the end of the countdown it plays the
 // animation and a sound and re-arms the timer with a random delay; between
 // those, the animation is played at a lower speed.
@@ -218,7 +218,7 @@ void _func_000BB700(int index)
     int sound_play(...);
     extern char D_0031441C[], D_003143AC[], D_00314424[], D_00314504[], D_0031451C[], D_00314518[], D_00314514[], D_00314414[];
     extern char D_0000FFFF[], D_001D9204[];
-    extern int D_00314B28;
+    extern int g_hippodrome_state;
     extern float frame_time;
     float offset[4];
     __declspec(align(16)) float m[16];
@@ -231,7 +231,7 @@ void _func_000BB700(int index)
     func_0012F5B0(offset, D_00314504 + o, parent);
     vec3_add(&m[12], offset, &parent[12]);
     node_set_matrix(*(int *)(*(int *)(D_0031441C + o) + 0x2c), m, 0);
-    if (D_00314B28 == 1) {
+    if (g_hippodrome_state == 1) {
         if (*(float *)(D_0031451C + o) < 0.0f) {
             if (func_000A1F50(*(int *)(D_00314518 + o)) == 0) {
                 if (*(float *)(D_0031451C + o) > -1.5f) {
@@ -267,7 +267,7 @@ void func_000BB9B0(void)
   } while ((int)p < (int)&D_00314BDC);
 }
 
-void func_000BBA00(void) { extern float D_00314358,frame_time,D_00314B58,float_0_0; extern int D_00314B28,D_00314B24; extern float D_00314500[]; extern char D_00314CC0; int func_000BA200(int),kart_physics_update(int),func_000BA7E0(int),func_000BAD30(int),func_000BA0F0(void),func_000B6BE0(void),func_000B6C80(void); D_00314358=0.0399999991f+D_00314358; D_00314B58=D_00314B58-frame_time; if(D_00314B58<float_0_0)D_00314B58=0; switch(D_00314B28){ case 1: { int i=0; float *p=D_00314500; do{ float f=*p-frame_time; *p=f; if(f<float_0_0)*p=0; func_000BA200(i);kart_physics_update(i);func_000BA7E0(i);func_000BAD30(i);func_000BB8E0(i); p+=0x7c; i++; }while((int)p<(int)&D_00314CC0); D_00314B24=func_000BA0F0(); if(D_00314B24>-1){ if(D_00314B24==0){func_000BB9B0();func_000B6BE0();return;} func_000BB9B0(); func_000B6C80(); return; } } } }
+void func_000BBA00(void) { extern float D_00314358,frame_time,D_00314B58,float_0_0; extern int g_hippodrome_state,D_00314B24; extern float D_00314500[]; extern char D_00314CC0; int func_000BA200(int),kart_physics_update(int),func_000BA7E0(int),func_000BAD30(int),func_000BA0F0(void),func_000B6BE0(void),func_000B6C80(void); D_00314358=0.0399999991f+D_00314358; D_00314B58=D_00314B58-frame_time; if(D_00314B58<float_0_0)D_00314B58=0; switch(g_hippodrome_state){ case 1: { int i=0; float *p=D_00314500; do{ float f=*p-frame_time; *p=f; if(f<float_0_0)*p=0; func_000BA200(i);kart_physics_update(i);func_000BA7E0(i);func_000BAD30(i);func_000BB8E0(i); p+=0x7c; i++; }while((int)p<(int)&D_00314CC0); D_00314B24=func_000BA0F0(); if(D_00314B24>-1){ if(D_00314B24==0){func_000BB9B0();func_000B6BE0();return;} func_000BB9B0(); func_000B6C80(); return; } } } }
 
 #pragma optimize("y", on)
 void func_000BBAD0(void)

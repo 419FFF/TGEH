@@ -562298,6 +562298,7 @@
   "D_00314058": "g_totemFrameCounter",
   "D_00314120": "g_totemCameraYaw",
   "D_00314240": "g_totemState",
+  "D_00314B28": "g_hippodrome_state",
   "D_00314D90": "g_scratchbride",
   "D_00314E54": "g_scratchbrideRepel",
   "D_00314F70": "g_airship_shot_target_x",

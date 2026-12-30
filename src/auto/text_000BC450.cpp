@@ -18,7 +18,7 @@ extern int g_scene;
 extern int D_0033116C;
 extern int D_00314B38;
 extern int g_player;
-extern int D_00314B28;
+extern int g_hippodrome_state;
 extern int D_00314B24;
 extern int D_00308158;
 extern int D_003251A8;
@@ -59,11 +59,11 @@ void func_000BC450(void) {
 
 unsigned char func_000BC460(int *out)
 {
-  extern int D_00314B28;
+  extern int g_hippodrome_state;
   extern int D_00314B24;
-  if (D_00314B28 == 2)
+  if (g_hippodrome_state == 2)
   {
-    D_00314B28 = 0;
+    g_hippodrome_state = 0;
     if (D_00314B24 == 0)
     {
       *out = 0x3f800000;
@@ -233,7 +233,7 @@ void func_000BC4A0(void)
   func_000687C0(&D_001D93F8);
   D_00314B34 = 3;
   D_00314B24 = 0xffffffff;
-  D_00314B28 = 1;
+  g_hippodrome_state = 1;
   *(float *)&D_00314358 = 0.0f;
   func_000B5520(1);
 }
@@ -268,7 +268,7 @@ void hippodrome_return_to_col_area(void)
   func_0005CCC0(1);
   func_0002DF20(g_player);
   func_00012040(g_player, *(int *)(ent + 0xe0));
-  D_00314B28 = 2;
+  g_hippodrome_state = 2;
   object_activate(obj);
   func_0009D640(obj);
   func_0010F8A0();
