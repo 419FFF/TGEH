@@ -247,7 +247,7 @@ void func_000CB2F0(void)
   extern int D_0031A96C[7];
   extern volatile char D_0031A9A4[7];
   extern int D_0031A9B0, D_0031A9C4, D_0031A9AC;
-  int func_00088A50(...), func_00110330(...);
+  int node_set_opacity(...), func_00110330(...);
   struct Flag { bool b; };
   int i;
   Flag on;
@@ -271,7 +271,7 @@ void func_000CB2F0(void)
       on.b = true;
       val = 0x3f800000;
     }
-    func_00088A50(D_0031A96C[i], val, 1);
+    node_set_opacity(D_0031A96C[i], val, 1);
     func_00110330(D_0031A96C[i], on);
   }
 }

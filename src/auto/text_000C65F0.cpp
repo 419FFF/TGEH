@@ -44,7 +44,7 @@ void particle_spawn(void)
   int func_0012F120(void *);
   int func_0012FE20(void *, int, int, int);
   int func_00110330(int, int);
-  int func_00088A50(int, float, int);
+  int node_set_opacity(int, float, int);
   int sound_play(int, int);
   int node_set_matrix(int, void *, int);
   int node_commit_matrix(int);
@@ -84,7 +84,7 @@ found:
   start_pos.z = *(int *)((char *)&D_00315720 + slot_index);
   func_00110330(*(int *)(*(int *)((char *)&D_00315710 + slot_index) + 0x2c), 1);
   func_00110330(*(int *)(*(int *)((char *)&D_00315734 + slot_index) + 0x2c), 1);
-  func_00088A50(*(int *)(*(int *)((char *)&D_00315734 + slot_index) + 0x2c), 1.0f, 1);
+  node_set_opacity(*(int *)(*(int *)((char *)&D_00315734 + slot_index) + 0x2c), 1.0f, 1);
   func_00110330(*(int *)(*(int *)((char *)&D_00315738 + slot_index) + 0x2c), 0);
   func_00110330(*(int *)((char *)&D_00315740 + slot_index), 1);
   func_00110330(*(int *)((char *)&D_00315744 + slot_index), 1);
@@ -204,7 +204,7 @@ void _func_000C6A00(void)
     extern float frame_time;
     float func_001312C0(float, float), Sin(float), Cos(float);
     double func_00131760(void);
-    int func_0012F120(void *), func_0012FE20(void *, float, float, float), node_set_matrix(int, void *, int), func_0012F910(void *, float), func_00088A50(int, float, int), func_000C44A0(int, int, int);
+    int func_0012F120(void *), func_0012FE20(void *, float, float, float), node_set_matrix(int, void *, int), func_0012F910(void *, float), node_set_opacity(int, float, int), func_000C44A0(int, int, int);
     int i;
 
     for (i = 0; i < 10; i++) {
@@ -251,7 +251,7 @@ void _func_000C6A00(void)
                     fade = 1.0f - ((PieceGame *)D_00314F08)->pieces[i].drop * 0.0005f;
                     if (fade < 0.0f)
                         fade = 0.0f;
-                    func_00088A50(((PieceGame *)D_00314F08)->pieces[i].shadow->node, fade, 1);
+                    node_set_opacity(((PieceGame *)D_00314F08)->pieces[i].shadow->node, fade, 1);
                     mtx.y -= ((PieceGame *)D_00314F08)->pieces[i].drop;
                     func_0012F910(&mtx, 4.0f);
                     node_set_matrix(((PieceGame *)D_00314F08)->pieces[i].shadow->node, &mtx, 0);

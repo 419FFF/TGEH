@@ -114,7 +114,7 @@ void func_000452E0(void);
 void MatrixScale(float *, float);
 void func_0012FCF0(float *, float);
 void func_0012FD80(float *, float);
-void func_00088A50(int, float, int);
+void node_set_opacity(int, float, int);
 void func_0009A0D0(int);
 void func_000450D0(void);
 void func_00104770(void);
@@ -459,7 +459,7 @@ void _func_000F63F0(void)
         m2[13] = 32.0f - Cos((-D_003248E4) / 3.0f) * D_0032492C * 200.0f;
         m2[14] = D_0032492C * 100.0f + 220.0f;
         node_set_matrix(D_00324948->node, m2, 0);
-        func_00088A50(D_00324948->node, D_0032492C, 1);
+        node_set_opacity(D_00324948->node, D_0032492C, 1);
         if (D_0032492C >= 0.98f)
             node_commit_matrix(D_00324948->node);
         break;

@@ -409,7 +409,7 @@ void func_0002D7B0(int actor, char with_fade)
   extern int func_00103210(...);
   extern int func_00102E80(...);
   extern int func_00099EB0(...);
-  extern int func_00088A50(...);
+  extern int node_set_opacity(...);
   extern int func_000120B0(...);
   extern int func_00110330(...);
   extern int func_0013E469(...);
@@ -463,7 +463,7 @@ void func_0002D7B0(int actor, char with_fade)
     if (sound)
       func_00102E80(sound);
     func_00099EB0(actor + 0x170);
-    func_00088A50(*(int *)(actor + 0x2c), 0x3f800000, 1);
+    node_set_opacity(*(int *)(actor + 0x2c), 0x3f800000, 1);
     state[0xc4] = *state;
     *state = 0x43;
     if (with_fade) {

@@ -358,7 +358,7 @@
 #undef NEG
         m2[14] = D_0032492C * 100.0f + 220.0f;
         node_set_matrix(D_00324948->node, m2, 0);
-        func_00088A50(D_00324948->node, D_0032492C, 1);
+        node_set_opacity(D_00324948->node, D_0032492C, 1);
         if (D_0032492C >= 0.98f)
             node_commit_matrix(D_00324948->node);
         break;

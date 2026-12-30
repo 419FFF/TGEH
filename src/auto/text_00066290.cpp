@@ -19,7 +19,7 @@ void func_00066290(int name)
   int func_0013F294(...);
   void node_copy_front_matrix(...);
   char func_0011B020(...);
-  void func_00088A50(int, float, int);
+  void node_set_opacity(int, float, int);
   extern char D_001D55E4[];
   extern int D_00307DF8, D_00313B60;
   extern Fader66290 D_002F773C[4];
@@ -56,7 +56,7 @@ void func_00066290(int name)
         D_002F773C[i].alpha += 0.1f;
         if (D_002F773C[i].alpha > 1.0f) D_002F773C[i].alpha = 1.0f;
       }
-      func_00088A50(D_002F773C[i].obj, D_002F773C[i].alpha, 1);
+      node_set_opacity(D_002F773C[i].obj, D_002F773C[i].alpha, 1);
     }
   }
 }

@@ -207,7 +207,7 @@ void _func_0001B400(int param_1)
   int _func_000A2370(...);
   extern float g_game_time;
   extern int g_objects[];
-  void _func_00088A50(int, float, ...);
+  void node_set_opacity(int, float, ...);
   int _func_0001AED0(...);
   int object_activate(...);
   unsigned int i;
@@ -219,11 +219,11 @@ void _func_0001B400(int param_1)
     return;
   case 2:
     if (*(float *)(param_1 + 0x11c) < g_game_time) {
-      _func_00088A50(*(int *)(param_1 + 0x2c), 1.0f, 1);
+      node_set_opacity(*(int *)(param_1 + 0x2c), 1.0f, 1);
       _func_0001AED0(param_1);
       return;
     }
-    _func_00088A50(*(int *)(param_1 + 0x2c), *(float *)(param_1 + 0x11c) - g_game_time, 1);
+    node_set_opacity(*(int *)(param_1 + 0x2c), *(float *)(param_1 + 0x11c) - g_game_time, 1);
     return;
   case 1:
     if (_func_000A2370(*(int *)(param_1 + 0x118) * 0x40 + 0x34 + *(int *)(param_1 + 0x114)) == 0) {

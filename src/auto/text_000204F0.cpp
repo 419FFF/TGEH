@@ -290,7 +290,7 @@ void func_00020D20(int p)
 {
   int node_unlink(...);
   int func_00110330(...);
-  int func_00088A50(...);
+  int node_set_opacity(...);
   struct Slot { int unk_0x00[16]; };
   struct Slots { Slot *base; int index; };
   char *self = *(char **)(p + 0x110);
@@ -303,7 +303,7 @@ void func_00020D20(int p)
       node_unlink(object, *entry);
     }
     func_00110330(slot->unk_0x00[12], 0);
-    func_00088A50(slot->unk_0x00[12], 0x3f800000, 1);
+    node_set_opacity(slot->unk_0x00[12], 0x3f800000, 1);
     slot->unk_0x00[27] = 0;
     *(int *)(self + 0xc4) = 0xff;
     if (*(int *)(self + 0xc8) != 0) {

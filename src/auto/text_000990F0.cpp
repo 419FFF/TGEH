@@ -384,7 +384,7 @@ void func_00099EC0(void)
   struct Entry { char *obj; int type; };
   struct Scene { char pad[0xe4]; int count; Entry entries[1]; };
   extern int g_scene;
-  int func_00088A50(...);
+  int node_set_opacity(...);
   unsigned char bVar1, bVar2, bVar4;
   unsigned char *pbVar6;
   int iVar5;
@@ -407,7 +407,7 @@ void func_00099EC0(void)
         }
         if (pbVar6 != 0) {
           if ((pbVar6[3] & 4) != 0) {
-            func_00088A50(*(int *)(iVar5 + 0x2c), 0x3f800000, 1);
+            node_set_opacity(*(int *)(iVar5 + 0x2c), 0x3f800000, 1);
             pbVar6[3] = pbVar6[3] & 0xfa;
           } else {
             bVar4 = pbVar6[3] & 0xf7;
@@ -431,9 +431,9 @@ void func_00099EC0(void)
                 pbVar6[2] = 0;
               }
               if ((pbVar6[3] & 2) == 0) {
-                func_00088A50(*(int *)(iVar5 + 0x2c), 0x3e4ccccd, 1);
+                node_set_opacity(*(int *)(iVar5 + 0x2c), 0x3e4ccccd, 1);
               } else {
-                func_00088A50(*(int *)(iVar5 + 0x2c), 0x3f4ccccd, 1);
+                node_set_opacity(*(int *)(iVar5 + 0x2c), 0x3f4ccccd, 1);
               }
             }
           }

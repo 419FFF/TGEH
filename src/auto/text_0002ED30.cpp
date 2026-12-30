@@ -534,7 +534,7 @@ void func_0002FAB0(char *obj)
   int func_00110330(...);
   int func_000A4010(...);
   int func_000120B0(...);
-  int func_00088A50(...);
+  int node_set_opacity(...);
   int func_0009C1F0(...);
   int func_0006EC00(...);
   int node_copy_front_matrix(...);
@@ -613,7 +613,7 @@ void func_0002FAB0(char *obj)
   if (D_0031151C <= 0)
     func_000A4010(9);
   func_000120B0(obj + 0x150, 0x3f800000, 0, 0);
-  func_00088A50(*(int *)(obj + 0x2c), 0x3f800000, 1);
+  node_set_opacity(*(int *)(obj + 0x2c), 0x3f800000, 1);
   func_0009C1F0(*(int *)(obj + 0x2c), 0);
   func_0006EC00(0x40000000);
   node_copy_front_matrix(*(int *)(obj + 0x2c), data + 0x10);

@@ -66,7 +66,7 @@ void func_00064210(int path_name)
   int func_0013F294(...);
   void node_copy_front_matrix(...);
   char func_0011B020(...);
-  void func_00088A50(int, float, int);
+  void node_set_opacity(int, float, int);
   extern char D_001D5510[];
   extern int D_00307DF8;
   extern Ent_00064210 D_002F7348[71];
@@ -107,7 +107,7 @@ void func_00064210(int path_name)
         D_002F7348[i].f += 0.1f;
         if (D_002F7348[i].f > 1.0f) D_002F7348[i].f = 1.0f;
       }
-      func_00088A50(D_002F7348[i].obj, D_002F7348[i].f, 1);
+      node_set_opacity(D_002F7348[i].obj, D_002F7348[i].f, 1);
     }
   }
 }

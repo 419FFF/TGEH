@@ -292,7 +292,7 @@ void func_0001DFA0(int obj)
   float vec3_length_sq(...);
   int *object_get_property(...);
   float func_0012EA00(...);
-  int func_00088A50(int, float, int);
+  int node_set_opacity(int, float, int);
   char func_00103130(...);
   int func_00102E80(...);
   int self;
@@ -402,7 +402,7 @@ void func_0001DFA0(int obj)
   energy = *(float **)(self + 0x25c);
   if (*energy < *(float *)(self + 0x260)) {
     t = *energy / *(float *)(self + 0x260);
-    func_00088A50(*(int *)(obj + 0x2c), t, 1);
+    node_set_opacity(*(int *)(obj + 0x2c), t, 1);
     if (*(int *)(self + 0x268) != 0 && *(int *)(self + 0x26c) != 0) {
       (*(char **)(self + 0x268))[1] = (unsigned char)(t * 100.0f);
       **(char **)(self + 0x268) = (*(char **)(self + 0x268))[1];
@@ -412,7 +412,7 @@ void func_0001DFA0(int obj)
       (*(char **)(self + 0x268))[2] = (*(char **)(self + 0x26c))[2];
     }
   } else if (*(int *)(*(int *)(obj + 0x2c) + 0x128) != 0) {
-    func_00088A50(*(int *)(obj + 0x2c), 1.0f, 1);
+    node_set_opacity(*(int *)(obj + 0x2c), 1.0f, 1);
     if (*(int *)(self + 0x268) != 0 && *(int *)(self + 0x26c) != 0) {
       (*(char **)(self + 0x268))[1] = 100;
       **(char **)(self + 0x268) = 100;

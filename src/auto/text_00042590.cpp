@@ -31,7 +31,7 @@ void func_00045550(int, int *); void func_0003EBB0(int, int *); void func_0003EC
 void func_0006F7F0(int, float);
 void func_0006F820(void);
 void func_00092300(void);
-void func_00088A50(int, float, int);
+void node_set_opacity(int, float, int);
 int sound_find(int, void *);
 void sound_play(int, int);
 float func_00011D80(int);
@@ -214,7 +214,7 @@ void _func_00042590(int a)
         func_00092300();
     if (D_0031151C > 0) {
         if (s[0] == 0x43 || D_002EEAAC) {
-            func_00088A50(*(int *)(a + 0x2c), 1.0f, 1);
+            node_set_opacity(*(int *)(a + 0x2c), 1.0f, 1);
             memset(b, 0, 0x2c);
         }
         if (*(char *)(b + 9)) {

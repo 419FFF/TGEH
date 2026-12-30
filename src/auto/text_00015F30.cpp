@@ -334,7 +334,7 @@ void _func_000169D0(int obj)
   int node_unlink(int, int);
   int node_link(int, int, int);
   int node_copy_front_matrix(int, void *);
-  int _func_00088A50(int, int, int);
+  int node_set_opacity(int, int, int);
   int _func_0012F7A0(void *, void *);
   int node_get_scene(int);
   int _func_0005C500(int *, int, void *, float);
@@ -353,7 +353,7 @@ void _func_000169D0(int obj)
   node_link(*(int *)(g_scene + 0xe0), *(int *)(obj + 0x2c), 8);
   node_copy_front_matrix(*(int *)(obj + 0x2c), m1);
   *(unsigned short *)(obj + 0x10) |= 0x80;
-  _func_00088A50(*(int *)(obj + 0x2c), 0x3f800000, 1);
+  node_set_opacity(*(int *)(obj + 0x2c), 0x3f800000, 1);
   v[0] = *(int *)(obj + 0xe8);
   v[1] = *(int *)(obj + 0xec);
   v[2] = *(int *)(obj + 0xf0);

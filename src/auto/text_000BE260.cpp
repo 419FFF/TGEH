@@ -215,7 +215,7 @@ void func_000BEB80(int param_1)
 #pragma optimize("y", off)
 
 #pragma optimize("y", on)
-void __cdecl _func_000BEC50(void) { extern char *_D_00314D98[]; extern float _D_00314DC0[]; extern void __cdecl _func_00088A50(char *,float,int); int i; for (i = 0; i < 8; i++) { char *p = _D_00314D98[i]; if (p) { double d = _D_00314DC0[i] - 0.08f; float f = (float)d; _D_00314DC0[i] = (float)d; if (f > 0.0f) { _func_00088A50(p, f, 1); } else { _func_00088A50(p, 1.0f, 1); *(unsigned short *)(_D_00314D98[i] + 0x20) |= 1; _D_00314D98[i] = 0; } } } }
+void __cdecl _func_000BEC50(void) { extern char *_D_00314D98[]; extern float _D_00314DC0[]; extern void __cdecl node_set_opacity(char *,float,int); int i; for (i = 0; i < 8; i++) { char *p = _D_00314D98[i]; if (p) { double d = _D_00314DC0[i] - 0.08f; float f = (float)d; _D_00314DC0[i] = (float)d; if (f > 0.0f) { node_set_opacity(p, f, 1); } else { node_set_opacity(p, 1.0f, 1); *(unsigned short *)(_D_00314D98[i] + 0x20) |= 1; _D_00314D98[i] = 0; } } } }
 
 extern float g_game_time, D_00314DE4, D_001D28E0, D_001D28C0;
 extern int g_player, D_00314D90;

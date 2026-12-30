@@ -115,10 +115,10 @@
     D_0031603C = func_00110300(D_00314FF8->model, D_001DA5E0, 0x18);
     D_00316040 = func_00110300(D_00314FF8->model, D_001DA5CC, 0x18);
     D_00316044 = func_00110300(D_00314FF8->model, D_001DA5B8, 0x18);
-    func_00088A50(D_00316034, 0.5f, 1);
-    func_00088A50(D_00316038, 0.25f, 1);
-    func_00088A50(D_00316040, 0.5f, 1);
-    func_00088A50(D_00316044, 0.25f, 1);
+    node_set_opacity(D_00316034, 0.5f, 1);
+    node_set_opacity(D_00316038, 0.25f, 1);
+    node_set_opacity(D_00316040, 0.5f, 1);
+    node_set_opacity(D_00316044, 0.25f, 1);
     D_00314FF4 = find_object_by_name(D_001DA59C);
     D_00314FFC = find_object_by_name(D_001DA584);
     D_00315000 = find_object_by_name(D_001DA56C);

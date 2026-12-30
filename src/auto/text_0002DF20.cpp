@@ -30,7 +30,7 @@ extern int _D_002EDBE0, _D_002EDBE4, _D_002EDBE8, _D_002EDBF0;
 extern void __cdecl _func_0009C1F0(int, int);
 extern void __cdecl _func_00110330(int, int);
 extern void __cdecl _func_00099EB0(int);
-extern void __cdecl _func_00088A50(int, float, int);
+extern void __cdecl node_set_opacity(int, float, int);
 extern void __cdecl anim_play(int, int, int, int, int, int);
 extern void __cdecl _func_000A2350(int, int);
 void __cdecl _func_0002DF20(int param_1)
@@ -43,7 +43,7 @@ void __cdecl _func_0002DF20(int param_1)
     *(char *)(param_1 + 0x175) = 0;
     *(char *)(param_1 + 0x14) = 2;
     _func_00099EB0(param_1 + 0x170);
-    _func_00088A50(*(int *)(param_1 + 0x2c), 1.0f, 1);
+    node_set_opacity(*(int *)(param_1 + 0x2c), 1.0f, 1);
     dst = *(Blk2DF20 **)(param_1 + 0x110);
     *dst = _D_002ED780;
     if (_D_002EDBF4 != 0)
@@ -196,7 +196,7 @@ extern int _D_002EDBE0, _D_002EDBE4, _D_002EDBE8, _D_002EDBF0;
 extern void __cdecl _func_0009C1F0(int, int);
 extern void __cdecl _func_00110330(int, int);
 extern void __cdecl _func_00099EB0(int);
-extern void __cdecl _func_00088A50(int, float, int);
+extern void __cdecl node_set_opacity(int, float, int);
 extern void __cdecl anim_play(int, int, int, int, int, int);
 extern void __cdecl _func_000A2350(int, int);
 
@@ -244,7 +244,7 @@ extern int _D_002EDBE0, _D_002EDBE4, _D_002EDBE8, _D_002EDBF0;
 extern void __cdecl _func_0009C1F0(int, int);
 extern void __cdecl _func_00110330(int, int);
 extern void __cdecl _func_00099EB0(int);
-extern void __cdecl _func_00088A50(int, float, int);
+extern void __cdecl node_set_opacity(int, float, int);
 extern void __cdecl anim_play(int, int, int, int, int, int);
 extern void __cdecl _func_000A2350(int, int);
 
@@ -292,7 +292,7 @@ extern int _D_002EDBE0, _D_002EDBE4, _D_002EDBE8, _D_002EDBF0;
 extern void __cdecl _func_0009C1F0(int, int);
 extern void __cdecl _func_00110330(int, int);
 extern void __cdecl _func_00099EB0(int);
-extern void __cdecl _func_00088A50(int, float, int);
+extern void __cdecl node_set_opacity(int, float, int);
 extern void __cdecl anim_play(int, int, int, int, int, int);
 extern void __cdecl _func_000A2350(int, int);
 

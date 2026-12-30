@@ -370,7 +370,7 @@ void func_000C85E0(void)
   extern float D_003161D0[16];
   extern Mtx_C85E0 D_00316180;
   extern Ent_C85E0 D_003163F0[25];
-  void func_00088A50(int, float, int);
+  void node_set_opacity(int, float, int);
   int object_activate(...);
   int object_deactivate(...);
   float func_000C8100(float);
@@ -410,7 +410,7 @@ void func_000C85E0(void)
       D_003163F0[i].f18 = -(float)fabs(D_003163F0[i].f18);
     }
     if (D_0031621C > D_003163F0[i].f8) {
-      func_00088A50(*(int *)(D_003163F0[i].obj + 0x2c), 1.0f, 1);
+      node_set_opacity(*(int *)(D_003163F0[i].obj + 0x2c), 1.0f, 1);
       D_003163F0[i].active = 0;
       object_activate(D_003163F0[i].obj);
     } else {
@@ -452,7 +452,7 @@ void func_000C85E0(void)
         alpha = 0.01f;
       else if (alpha > 1.0f)
         alpha = 1.0f;
-      func_00088A50(*(int *)(D_003163F0[i].obj + 0x2c), alpha, 1);
+      node_set_opacity(*(int *)(D_003163F0[i].obj + 0x2c), alpha, 1);
     }
   }
   D_003163EC += frame_time;
@@ -476,7 +476,7 @@ void func_000C85E0(void)
       int obj = D_003163F0[i].obj;
       int anim = func_001031C0(obj, D_001D9444);
       func_00103990(anim, 0);
-      func_00088A50(*(int *)(D_003163F0[i].obj + 0x2c), 0.01f, 1);
+      node_set_opacity(*(int *)(D_003163F0[i].obj + 0x2c), 0.01f, 1);
     }
   }
 }

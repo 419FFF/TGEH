@@ -352,7 +352,7 @@ void _func_00088990(int p,unsigned int a,int b,unsigned char c) {
  int q=*(int*)(p+0x28);while(q&&c){int f=*(int*)q;_func_00088990(f,a,b,c);q=*(int*)(q+0xc);}
 }
 
-void func_00088A50(int p, float f, char c)
+void node_set_opacity(int p, float f, char c)
 {
   extern unsigned int D_003268B0;
   int func_00088840(...); int func_00088900(...);
@@ -385,7 +385,7 @@ void func_00088A50(int p, float f, char c)
       for (i = 0; i < n->count; i++) n->tracks[i].unk60 = f;
     }
   }
-  for (l = n->links; l && c; l = l->next) func_00088A50(l->child, f, c);
+  for (l = n->links; l && c; l = l->next) node_set_opacity(l->child, f, c);
 }
 
 /*

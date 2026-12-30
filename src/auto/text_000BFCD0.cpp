@@ -52,7 +52,7 @@ void _func_000BFCD0(void)
   static float D_00314E50, D_00314E60;
   extern float frame_time, D_00314E5C, g_game_time;
   int find_object_by_name(char *);
-  void func_00088A50(int, float, int);
+  void node_set_opacity(int, float, int);
   void func_000BEC50(void);
   void state_enter(int, int *);
   void func_00056C00(int, int *);
@@ -106,13 +106,13 @@ void _func_000BFCD0(void)
   {
     D_00314E44--;
     if (D_00314E44 & 2)
-      func_00088A50(NODE(object), 0.8f, 1);
+      node_set_opacity(NODE(object), 0.8f, 1);
     else
-      func_00088A50(NODE(object), 0.2f, 1);
+      node_set_opacity(NODE(object), 0.2f, 1);
   }
   if (D_00314E44 == 0)
   {
-    func_00088A50(NODE(object), 1.0f, 1);
+    node_set_opacity(NODE(object), 1.0f, 1);
     BLD(object, 0x175) = 0;
   }
   if (D_00314D94 != 1)

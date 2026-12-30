@@ -25,7 +25,7 @@ void trail_update(void *param)
   int node_set_matrix(...);
   int object_activate(...);
   int object_deactivate(...);
-  int func_00088A50(int, float, int);
+  int node_set_opacity(int, float, int);
   extern float frame_time;
   extern float D_001DBF48;
   Trail *trail = (Trail *)param;
@@ -50,7 +50,7 @@ void trail_update(void *param)
       object_deactivate(trail->nodes[k]);
     else
       object_activate(trail->nodes[k]);
-    func_00088A50(trail->nodes[k]->frame, (i + 1.0f) * D_001DBF48, 1);
+    node_set_opacity(trail->nodes[k]->frame, (i + 1.0f) * D_001DBF48, 1);
   }
   trail->mats[0] = local;
   trail->visible[0] = ~(trail->nodes[0]->flags >> 1) & 1;

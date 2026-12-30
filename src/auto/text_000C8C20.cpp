@@ -51,7 +51,7 @@ void _func_000C8C20(void)
     void node_set_matrix(...);
     void object_deactivate(...);
     void node_commit_matrix(...);
-    void func_00088A50(...);
+    void node_set_opacity(...);
     void object_activate(...);
     struct V { float x, y, z, w; };
     struct __declspec(align(16)) M { float m[16]; };
@@ -79,7 +79,7 @@ void _func_000C8C20(void)
         if (D_00316924) {
             object_deactivate(g_anim_obj);
             node_commit_matrix(*(int *)(g_anim_obj + 0x2c));
-            func_00088A50(*(int *)(g_anim_obj + 0x2c), 0x3f800000, 1);
+            node_set_opacity(*(int *)(g_anim_obj + 0x2c), 0x3f800000, 1);
             D_00316924 = 0;
         }
         if (g_anim_timer > 3.0f) {

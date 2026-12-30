@@ -143,7 +143,7 @@ void func_0009D9E0(Obj *obj);
 void node_copy_front_matrix(Model *model, void *out);
 void object_activate(Obj *obj);
 int func_00110300(Model *model, const char *name, int flags);
-void func_00088A50(int a, float b, int c);
+void node_set_opacity(int a, float b, int c);
 void func_001100D0(int a, void *out);
 void func_000C48B0(void);
 unsigned int *func_0011BDD0(int *list, int a);

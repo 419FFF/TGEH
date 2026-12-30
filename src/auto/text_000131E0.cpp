@@ -268,7 +268,7 @@ void func_00013790(Actor13790 *actor)
   char func_0009D110(Actor13790 *, float *);
   int node_set_matrix(...);
   int node_commit_matrix(...);
-  int func_00088A50(...);
+  int node_set_opacity(...);
   int object_deactivate(...);
   extern Slots13790 *D_00308158;
   extern int D_003251D4;
@@ -309,7 +309,7 @@ void func_00013790(Actor13790 *actor)
     node_commit_matrix(actor->model);
   }
   memset(actor->unk150, 0, sizeof(actor->unk150));
-  func_00088A50(actor->model, 0x3f800000, 1);
+  node_set_opacity(actor->model, 0x3f800000, 1);
   object_deactivate(actor);
   set_state_13790(actor, *(volatile unsigned char *)&actor->state);
   actor->flags &= ~1;

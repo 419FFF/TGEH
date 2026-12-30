@@ -55,7 +55,7 @@ void func_00021500(int obj)
   void func_00020D20(int);
   int node_commit_matrix(...);
   int func_000A2370(...);
-  int func_00088A50(int, float, int);
+  int node_set_opacity(int, float, int);
   float func_000A2310(...);
   State21500 *s = *(State21500 **) (obj + 0x110);
   if (s->mode == 0 && ((long double) float_0_0 != (long double) *(float *) &s->velocity.x || (long double) float_0_0 != (long double) *(float *) &s->velocity.y || (long double) float_0_0 != (long double) *(float *) &s->velocity.z))
@@ -131,7 +131,7 @@ void func_00021500(int obj)
       {
         float t = (D_001D32C8 - func_000A2310(s->bank->voices[s->voice].sound)) * D_001D32C4;
         if (t < float_1_0)
-          func_00088A50(s->bank->voices[s->voice].obj, t, 1);
+          node_set_opacity(s->bank->voices[s->voice].obj, t, 1);
       }
   }
 }

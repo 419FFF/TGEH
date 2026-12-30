@@ -159,7 +159,7 @@ float Cos(float);
 int anim_is_playing(char *);
 float func_000A2310(char *);
 void func_00029CB0(SwingObject *);
-void func_00088A50(int, float, int);
+void node_set_opacity(int, float, int);
 void object_activate(SwingObject *);
 float *object_get_property(SwingObject *, char *, int);
 void func_000ECB20(int, float, float);
@@ -354,7 +354,7 @@ void func_0002AE60(SwingObject *object)
         } else {
             float alpha = (self->dieTime - g_game_time) * 4.0f;
             if (alpha < 1.0f)
-                func_00088A50(self->anims[self->anim].node, alpha, 1);
+                node_set_opacity(self->anims[self->anim].node, alpha, 1);
         }
         break;
     case 1:
@@ -368,7 +368,7 @@ void func_0002AE60(SwingObject *object)
         } else if (self->fade) {
             float alpha = (24.0f - func_000A2310(self->anims[self->anim].anim)) * 0.16666667f;
             if (alpha < 1.0f)
-                func_00088A50(self->anims[self->anim].node, alpha, 1);
+                node_set_opacity(self->anims[self->anim].node, alpha, 1);
         }
         break;
     }
