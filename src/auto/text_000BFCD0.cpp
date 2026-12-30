@@ -45,7 +45,7 @@ void _func_000BFCD0(void)
   extern char D_001D9970, str_animation_frames_hit, D_001D9874, D_001D9860, D_001D984C, D_001D69C8, D_001D9958;
   extern char D_001D9894, D_001D993C, D_001D9888, D_001D9920, D_001D28FC, D_001D9904;
   extern char D_001E4824[];
-  extern int D_00314D90, D_00314E44, D_00314D94, g_player, D_00314DE0, D_00314E4C, D_00314E40;
+  extern int g_scratchbride, D_00314E44, D_00314D94, g_player, D_00314DE0, D_00314E4C, D_00314E40;
   extern char D_00314E48;
   extern int *D_00314D40;
   extern BossVec3 D_00314DE8;
@@ -101,7 +101,7 @@ void _func_000BFCD0(void)
   __declspec(align(16)) BossMtx pm2;
 
   object = find_object_by_name(&D_001D9794);
-  s = (int *)ILD(D_00314D90, 0x110);
+  s = (int *)ILD(g_scratchbride, 0x110);
   if (BLD(object, 0x175))
   {
     D_00314E44--;
@@ -117,7 +117,7 @@ void _func_000BFCD0(void)
   }
   if (D_00314D94 != 1)
     return;
-  D_00314D90 = object;
+  g_scratchbride = object;
   func_000BEC50();
   switch (*s)
   {
@@ -206,7 +206,7 @@ void _func_000BFCD0(void)
 
   case 7:
   {
-    int *boss = (int *)(D_00314D90 + (int)&D_00314DE0 - (int)&D_00314DE0 + (int)&D_00314E40 - (int)&D_00314E40);
+    int *boss = (int *)(g_scratchbride + (int)&D_00314DE0 - (int)&D_00314DE0 + (int)&D_00314E40 - (int)&D_00314E40);
     D_00314E60 += frame_time;
     up[0] = 0.0f;
     up[1] = 1.0f;
@@ -237,7 +237,7 @@ void _func_000BFCD0(void)
           int hit = g_player + 0x150;
           if (!BLD(hit, 0x25))
           {
-            ILD(hit, 0x10) = D_00314D90;
+            ILD(hit, 0x10) = g_scratchbride;
             BLD(hit, 0x24) = 1;
             ILD(hit, 0x28) = 0;
             FLD(hit, 0x1c) = 1.0f;
@@ -382,7 +382,7 @@ void _func_000BFCD0(void)
     if (anim)
     {
       anim_play(object + 0x64, 1, anim[0], anim[1], anim[2], 0.2f);
-      object_start_reaction_timer(D_00314D90 + 0x150, 1.5f, 1, 1);
+      object_start_reaction_timer(g_scratchbride + 0x150, 1.5f, 1, 1);
       BLD(s, 0x100) = 1;
     }
     else
@@ -515,7 +515,7 @@ void _func_000BFCD0(void)
   case 0x17:
   {
     func_000BF580(s, 0.5f);
-    node_copy_front_matrix(NODE(D_00314D90), &m2);
+    node_copy_front_matrix(NODE(g_scratchbride), &m2);
     node_copy_front_matrix(NODE(g_player), &pm2);
     D_00314E5C += frame_time;
     if (D_00314E5C < 3.0f)
@@ -539,7 +539,7 @@ void func_000C0A50(void)
 {
   int find_object_by_name(...);
   extern undefined D_001D9794;
-  extern undefined4 D_00314D90;
+  extern undefined4 g_scratchbride;
   int func_000487A0(...);
   extern undefined4 D_00307D10;
   int heap_free(...);
@@ -548,7 +548,7 @@ void func_000C0A50(void)
   int iVar1;
   
   find_object_by_name(((undefined *)&D_001D9794));
-  iVar1 = *(int *)(D_00314D90 + 0x110);
+  iVar1 = *(int *)(g_scratchbride + 0x110);
   func_000487A0(D_00307D10,*(undefined4 *)(iVar1 + 0x16c));
   heap_free(iVar1);
   func_0011B990(D_00314DBC);
@@ -569,7 +569,7 @@ void _func_000C0AB0(void **p)
 {
   struct Link { int a, b; char *scene; };
   struct Args { char *self; Link *link; };
-  static int D_00314D90;
+  static int g_scratchbride;
   extern int D_00307DF8;
   unsigned char _func_000400F0(void);
   void _func_000BF200(void);
@@ -584,7 +584,7 @@ void _func_000C0AB0(void **p)
     *state = 10;
   } else {
     if (*state == 6) {
-      g = D_00314D90;
+      g = g_scratchbride;
       if ((int)scene == g) {
         *state = 10;
         q = *(int **)(g + 0x110);
@@ -608,7 +608,7 @@ void _func_000C0AB0(void **p)
             scene[0x24] = 1;
             *(void **)(scene + 0x10) = args->self;
             _func_000BF200();
-            q = *(int **)((char *)D_00314D90 + 0x110);
+            q = *(int **)((char *)g_scratchbride + 0x110);
             *q = 0;
           }
         }

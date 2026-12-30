@@ -45,7 +45,7 @@ void _func_000BF860(int *mode)
   extern char D_00314E64, D_00314E65, D_00314E6C;
   extern char D_00314E00, D_001D98E4, D_001D98C8, D_001D9794, D_00314D00, D_00314D50;
   extern char *D_00307DF8;
-  extern int D_00314D90;
+  extern int g_scratchbride;
   struct Vec3 { float x, y, z; };
   struct Vec4 { float x, y, z, w; };
   struct { Mtx m; Vec4 b; __declspec(align(16)) float mtx[16]; } cam;
@@ -80,7 +80,7 @@ void _func_000BF860(int *mode)
         if ((float)fabs(cam.mtx[12] - D_00314E30) < 50.0f && (float)fabs(cam.mtx[14] - D_00314E38) < 50.0f) {
           char *p = D_00307DF8 + 0x150;
           if (p[0x25] == 0) {
-            *(int *)(p + 0x10) = D_00314D90;
+            *(int *)(p + 0x10) = g_scratchbride;
             p[0x24] = 1;
             *(int *)(p + 0x28) = 0;
             *(float *)(p + 0x1c) = 1.0f;

@@ -196,7 +196,7 @@ void func_000BE260(void) {
     }
 }
 
-void __cdecl _func_000BEB30(void) { extern char _D_001D9794[]; extern int _D_003080AC; extern int _D_00314D90; extern float _D_001D32C4; extern void __cdecl find_object_by_name(void*); extern void __cdecl _func_000A2780(int,int,float); find_object_by_name(_D_001D9794); if (_D_003080AC != 2) { char *q = *(char **)(_D_00314D90 + 0x110); double v = *(int *)(q + 0xfc) * (double)_D_001D32C4; _func_000A2780(0x33, 1, 1.0f - (float)v); } }
+void __cdecl _func_000BEB30(void) { extern char _D_001D9794[]; extern int _D_003080AC; extern int g_scratchbride; extern float _D_001D32C4; extern void __cdecl find_object_by_name(void*); extern void __cdecl _func_000A2780(int,int,float); find_object_by_name(_D_001D9794); if (_D_003080AC != 2) { char *q = *(char **)(g_scratchbride + 0x110); double v = *(int *)(q + 0xfc) * (double)_D_001D32C4; _func_000A2780(0x33, 1, 1.0f - (float)v); } }
 
 #pragma optimize("y", on)
 void func_000BEB80(int param_1)
@@ -218,7 +218,7 @@ void func_000BEB80(int param_1)
 void __cdecl _func_000BEC50(void) { extern char *_D_00314D98[]; extern float _D_00314DC0[]; extern void __cdecl node_set_opacity(char *,float,int); int i; for (i = 0; i < 8; i++) { char *p = _D_00314D98[i]; if (p) { double d = _D_00314DC0[i] - 0.08f; float f = (float)d; _D_00314DC0[i] = (float)d; if (f > 0.0f) { node_set_opacity(p, f, 1); } else { node_set_opacity(p, 1.0f, 1); *(unsigned short *)(_D_00314D98[i] + 0x20) |= 1; _D_00314D98[i] = 0; } } } }
 
 extern float g_game_time, D_00314DE4, D_001D28E0, D_001D28C0;
-extern int g_player, D_00314D90;
+extern int g_player, g_scratchbride;
 extern char D_001D29E4[];
 extern void __cdecl object_deactivate(int);
 extern int __cdecl _func_00115100(int, void *);
@@ -234,7 +234,7 @@ void __cdecl _func_000BECD0(void)
 {
   __declspec(align(16)) float m[16];
   __declspec(align(16)) float v[4];
-  int *list = *(int **)(D_00314D90 + 0x110);
+  int *list = *(int **)(g_scratchbride + 0x110);
   int i;
   int *s;
   int r;
@@ -310,7 +310,7 @@ void __cdecl _func_000BEE40(char slot, float base_yaw)
   ShotVec4 origin;
   BeamVec beam;
   ShotVec dir;
-  ShotList **owner = &((ShotOwner *)D_00314D90)->list;
+  ShotList **owner = &((ShotOwner *)g_scratchbride)->list;
   ShotList *list = *owner;
   int i;
   for (i = 15; i < 60; i++) {
@@ -320,11 +320,11 @@ void __cdecl _func_000BEE40(char slot, float base_yaw)
         float c = slot;
         float ang = (c * 6.0f - 45.0f) * 0.0174532942f + base_yaw;
         object_deactivate((int)list->objs[i]);
-        node_copy_front_matrix(((ShotOwner *)D_00314D90)->node, &aim);
-        origin.x = ((ShotOwner *)D_00314D90)->pos.x;
-        origin.y = ((ShotOwner *)D_00314D90)->pos.y;
-        origin.z = ((ShotOwner *)D_00314D90)->pos.z;
-        origin.z += ((ShotOwner *)D_00314D90)->radius * 2.0f;
+        node_copy_front_matrix(((ShotOwner *)g_scratchbride)->node, &aim);
+        origin.x = ((ShotOwner *)g_scratchbride)->pos.x;
+        origin.y = ((ShotOwner *)g_scratchbride)->pos.y;
+        origin.z = ((ShotOwner *)g_scratchbride)->pos.z;
+        origin.z += ((ShotOwner *)g_scratchbride)->radius * 2.0f;
         _func_0012F7A0(&origin, &aim);
         beam = *(BeamVec *)&list->objs[i]->pos;
         aim.pos.x = origin.x;
@@ -367,8 +367,8 @@ void __cdecl _func_000BEE40(char slot, float base_yaw)
 }
 void func_000BF130(void)
 {
-  extern int D_00314D90;
-  int *p = (int *)(*(int *)(D_00314D90 + 0x110) + 8);
+  extern int g_scratchbride;
+  int *p = (int *)(*(int *)(g_scratchbride + 0x110) + 8);
   int i, j;
   for (i = 0; i < 10; i++)
   {

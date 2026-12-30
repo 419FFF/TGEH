@@ -23,7 +23,7 @@ void scratchbride_update_repel(char param_1)
   double func_0012EA60(...);
   int vec3_cross(...);
   extern unsigned int *g_scratchbrideRepel;
-  extern int D_00314D90, g_player;
+  extern int g_scratchbride, g_player;
   extern float D_001D541C;
   int func_00103210(...);
   extern char D_001D9904;
@@ -38,8 +38,8 @@ void scratchbride_update_repel(char param_1)
   double d, e;
 
   find_object_by_name(&D_001D9794);
-  puVar1 = *(unsigned int **)(D_00314D90 + 0x110);
-  node_copy_front_matrix(*(int *)(D_00314D90 + 0x2c), m1);
+  puVar1 = *(unsigned int **)(g_scratchbride + 0x110);
+  node_copy_front_matrix(*(int *)(g_scratchbride + 0x2c), m1);
   node_copy_front_matrix(*(int *)(g_player + 0x2c), m2);
   if (param_1 != 0) {
     vec3_sub(a, &m2[12], &m1[12]);

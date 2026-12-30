@@ -3,8 +3,8 @@
 struct Mtx { __declspec(align(16)) float f[12]; };
 
 void _func_000BF200(void){
- extern int D_00314D90;
- int *p=(int *)(*(int *)(D_00314D90+0x110)+8);
+ extern int g_scratchbride;
+ int *p=(int *)(*(int *)(g_scratchbride+0x110)+8);
  int n=3;
  do{
   int *q=p-1;
@@ -26,7 +26,7 @@ extern "C" void _ReadWriteBarrier(void);
 void _func_000BF2B0(void)
 {
   int find_object_by_name(...);
-  extern int D_00314D90, D_00307D04, D_00307D10, D_00314D94, D_00314E40, D_00314DE0, D_00314DBC;
+  extern int g_scratchbride, D_00307D04, D_00307D10, D_00314D94, D_00314E40, D_00314DE0, D_00314DBC;
   extern char D_001D9794, D_001D98B8, D_001D98AC, D_001D98A0, D_001D9894, D_001D9888, D_001D69C8;
   extern char D_001D9874, D_001D9860, D_001D984C, D_001D9830, D_001D9814, D_001D97F8, D_001D97E0;
   extern char D_001D9688, D_001D97D4, D_001D29C7, D_001D97BC, D_0000FFFE;
@@ -53,7 +53,7 @@ void _func_000BF2B0(void)
   char buf[104];
 
   level_obj = find_object_by_name(&D_001D9794);
-  D_00314D90 = level_obj;
+  g_scratchbride = level_obj;
   _func_00116800(D_00307D04);
   level = (Data *)_func_00116A90(0x484, 1, 1);
   *(Data **)(level_obj + 0x110) = level;
@@ -123,7 +123,7 @@ int func_000BF580(int param_1, float max_turn)
   struct State { char pad0[0x23c]; Vec pos; char pad248[0x14]; float angle; };
   struct Placement { Vec pos; __declspec(align(16)) float mat[16]; };
   extern int D_00307DF8;
-  extern int D_00314D90;
+  extern int g_scratchbride;
   int node_get_front_matrix(...);
   int func_0012F7A0(...);
   float func_0012EA60(...);
@@ -154,18 +154,18 @@ int func_000BF580(int param_1, float max_turn)
   Object *obj;
   if (s > max_turn) {
     state->angle += max_turn;
-    obj = (Object *)D_00314D90;
+    obj = (Object *)g_scratchbride;
   } else if (s < -max_turn) {
     state->angle -= max_turn;
-    obj = (Object *)D_00314D90;
+    obj = (Object *)g_scratchbride;
   } else {
     state->angle = r;
-    obj = (Object *)D_00314D90;
+    obj = (Object *)g_scratchbride;
   }
   up.x = 0.0f;
   up.y = 1.0f;
   up.z = 0.0f;
-  p.set(((Object *)D_00314D90)->pos);
+  p.set(((Object *)g_scratchbride)->pos);
   p.y = 0.0f;
   func_000475E0(target.mat, &p, &state->pos, state->angle, &up);
   node_set_matrix(obj->model, target.mat, 0);
@@ -179,7 +179,7 @@ int func_000BF580(int param_1, float max_turn)
 #pragma optimize("y", on)
 void _func_000BF730(int *p)
 {
-  extern int D_00314D90;
+  extern int g_scratchbride;
   extern int g_player;
   extern float D_00314E50;
   extern float D_001D322C;
@@ -189,7 +189,7 @@ void _func_000BF730(int *p)
   __declspec(align(16)) float b[16];
   int s;
   if (p[0x3f] < 6) {
-    node_copy_front_matrix(*(int *)(D_00314D90 + 0x2c), a);
+    node_copy_front_matrix(*(int *)(g_scratchbride + 0x2c), a);
     node_copy_front_matrix(*(int *)(g_player + 0x2c), b);
     s = *p;
     if (s != 0xc && s != 0xb && s != 0x17 && s != 0 && s != 1 && s != 0xe && s != 0x13 &&
@@ -204,7 +204,7 @@ void _func_000BF730(int *p)
         c = q[0x25];
         D_00314E5C = 0.0f;
         if (c == 0) {
-          *(int *)(q + 0x10) = D_00314D90;
+          *(int *)(q + 0x10) = g_scratchbride;
           q[0x24] = 1;
           *(float *)(q + 0x28) = 0.0f;
           *(float *)(q + 0x1c) = 1.0f;

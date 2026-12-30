@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include <string.h>
 
-extern int g_player, D_00314D90;
+extern int g_player, g_scratchbride;
 extern float g_game_time, float_1_0, float_0_0, D_001D27F8, D_001D35F8, frame_time, D_001D2B64, D_001D35FC, D_001D4EB0, D_001D2C00, float_half, D_001D9A24, D_001D5D00;
 int node_copy_front_matrix(...);
 int vec3_add_to(...);
@@ -95,7 +95,7 @@ void func_000C0B90(Ghost *ghost)
     GhostVec4 accel;
     node_copy_front_matrix(ghost->model, &m);
     node_copy_front_matrix(D_00307DF8->model, &playerMtx);
-    node_copy_front_matrix(((GhostPlayer *)D_00314D90)->model, &targetMtx);
+    node_copy_front_matrix(((GhostPlayer *)g_scratchbride)->model, &targetMtx);
     switch (ghost->state) {
     case 13:
         func_0012E590(&m.pos, &ghost->drift);
@@ -164,11 +164,11 @@ void func_000C0B90(Ghost *ghost)
     case 6: {
         GhostColor up = { 0.0f, 1.0f, 0.0f, 0.3f };
         func_00068DA0(&m, &up, 0);
-        node_copy_front_matrix(((GhostPlayer *)D_00314D90)->model, &root);
+        node_copy_front_matrix(((GhostPlayer *)g_scratchbride)->model, &root);
         GhostVec4 center;
-        center.x = ((GhostPlayer *)D_00314D90)->center.x;
-        center.y = ((GhostPlayer *)D_00314D90)->center.y;
-        center.z = ((GhostPlayer *)D_00314D90)->center.z;
+        center.x = ((GhostPlayer *)g_scratchbride)->center.x;
+        center.y = ((GhostPlayer *)g_scratchbride)->center.y;
+        center.z = ((GhostPlayer *)g_scratchbride)->center.z;
         func_0012F7A0(&center, &root);
         func_0012E6D0(&dir, &center, &m.pos);
         func_0012EA60(&dir);
@@ -336,7 +336,7 @@ void func_000C14F0(void)
 void func_000C1570(void)
 {
   int node_get_front_matrix(...);
-  extern int g_player, D_00314D90, D_00313B60;
+  extern int g_player, g_scratchbride, D_00313B60;
   int vec3_add(...);
   int vec3_scale_in_place(...);
   extern float D_001D9A58, D_00314DE8, D_001D9A54;
@@ -348,7 +348,7 @@ void func_000C1570(void)
   float v[4];
   __declspec(align(16)) float m[16];
   node_get_front_matrix(*(int *)(g_player + 0x2c), &pa);
-  node_get_front_matrix(*(int *)(D_00314D90 + 0x2c), &pb);
+  node_get_front_matrix(*(int *)(g_scratchbride + 0x2c), &pb);
   vec3_add(v, pa + 12, pb + 12);
   vec3_scale_in_place(v, 0x3f000000);
   v[1] = v[1] + 200.0f;
@@ -397,7 +397,7 @@ void func_000C1730(void)
   return;
 }
 
-void func_000C1740(void) { extern char D_001D9794,D_001D9904; int find_object_by_name(...),func_00103210(...),func_00102E80(...); __m128 a[4]; __m128 b[4]; int *s; find_object_by_name(&D_001D9794); s=*(int**)(D_00314D90+0x110); node_copy_front_matrix(*(int*)(D_00314D90+0x2c),a); node_copy_front_matrix(*(int*)(g_player+0x2c),b); func_00102E80(func_00103210(&D_001D9904)); *s=0x11; find_object_by_name(&D_001D9794); **(int**)(D_00314D90+0x110)=0x11; }
+void func_000C1740(void) { extern char D_001D9794,D_001D9904; int find_object_by_name(...),func_00103210(...),func_00102E80(...); __m128 a[4]; __m128 b[4]; int *s; find_object_by_name(&D_001D9794); s=*(int**)(g_scratchbride+0x110); node_copy_front_matrix(*(int*)(g_scratchbride+0x2c),a); node_copy_front_matrix(*(int*)(g_player+0x2c),b); func_00102E80(func_00103210(&D_001D9904)); *s=0x11; find_object_by_name(&D_001D9794); **(int**)(g_scratchbride+0x110)=0x11; }
 
 void func_000C17C0(void) { extern int D_00313B60,D_00308158; extern char D_001D7E9C,D_001D9A6C,D_001D9A5C,D_001D7D08; int find_area_by_name(...),node_unlink(...),node_link(...),node_commit_matrix(...),func_00110300(...),node_set_enabled(...); void func_000C1570(...); int p=find_area_by_name(&D_001D7E9C); node_unlink(D_00313B60,**(int**)(D_00313B60+0x2c)); node_link(*(int*)(p+0xe0),D_00313B60,8); func_000C1570(); node_commit_matrix(D_00313B60); node_set_enabled(func_00110300(*(int*)(D_00308158+0x2c),&D_001D9A6C,0x18),0); node_set_enabled(func_00110300(*(int*)(D_00308158+0x2c),&D_001D9A5C,0x18),0); int c=func_00110300(*(int*)(D_00308158+0x2c),&D_001D7D08,0x18); node_set_enabled(c,1); }
 
