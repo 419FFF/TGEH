@@ -159,12 +159,12 @@ int func_000959D0(int param_1, undefined4 param_2)
 }
 
 #pragma optimize("y", on)
-void _func_00095A30(int p) { unsigned char *s=(unsigned char*)p; extern int D_00325314[]; int node_build_render_matrix(int,char*); if(D_00325314[s[0x22]*7] && !(s[0x20]&1)){ __m128 dummy = _mm_setzero_ps(); char b[0x40]; node_build_render_matrix(p,b); ((void (*)(int,char*,int))D_00325314[s[0x22]*7])(p,b,0); } int n=*(int*)(s+0x28); while(n){ if(!(*(unsigned char*)(n+6)&1)) _func_00095A30(*(int*)n); n=*(int*)(n+0xc); } }
+void _func_00095A30(int p) { unsigned char *s=(unsigned char*)p; extern int g_nodeRenderCallbacks[]; int node_build_render_matrix(int,char*); if(g_nodeRenderCallbacks[s[0x22]*7] && !(s[0x20]&1)){ __m128 dummy = _mm_setzero_ps(); char b[0x40]; node_build_render_matrix(p,b); ((void (*)(int,char*,int))g_nodeRenderCallbacks[s[0x22]*7])(p,b,0); } int n=*(int*)(s+0x28); while(n){ if(!(*(unsigned char*)(n+6)&1)) _func_00095A30(*(int*)n); n=*(int*)(n+0xc); } }
 #pragma optimize("", on)
 void _func_00095AA0(int p) {
- unsigned char *s=(unsigned char*)p; extern int D_00325314[]; extern int g_meshNodeType;
+ unsigned char *s=(unsigned char*)p; extern int g_nodeRenderCallbacks[]; extern int g_meshNodeType;
  int i=s[0x22]; int _func_0011BDD0(int,int);
- if(D_00325314[i*7] && !(s[0x20]&1) && i==g_meshNodeType) {
+ if(g_nodeRenderCallbacks[i*7] && !(s[0x20]&1) && i==g_meshNodeType) {
   int a=_func_0011BDD0(*(int*)(s+0xe0),0);
   if(a) {
    for(unsigned int j=0; j<*(unsigned short*)(a+4); j++) { int c=*(int*)(*(int*)(a+8)+j*0x30+0x28); if(c) *(int*)(c+0x54)=0; }

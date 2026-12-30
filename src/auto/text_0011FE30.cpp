@@ -119,7 +119,7 @@ bool node_box_in_clip_volumes(char *obj, int arg, unsigned int n, unsigned int *
 int node_render_and_collect_portals(int param_1, int list, int count, int param_4, int param_5, int param_6, char *parent)
 {
   extern int g_nodeTraversalStamp, g_renderNodesSkipped, g_renderNodesConsidered, g_renderTransformOverride, g_renderNodesCulled, D_003281D0;
-  extern char D_00325314[], D_00325318[];
+  extern char g_nodeRenderCallbacks[], D_00325318[];
   int node_build_render_matrix(...);
   int node_push_render_attachments(...);
   char node_sphere_in_clip_volumes(...);
@@ -140,7 +140,7 @@ int node_render_and_collect_portals(int param_1, int list, int count, int param_
     g_renderNodesSkipped++;
   } else {
     g_renderNodesConsidered++;
-    if (*(int *)(D_00325314 + *(unsigned char *)(param_1 + 0x22) * 0x1c) != 0) {
+    if (*(int *)(g_nodeRenderCallbacks + *(unsigned char *)(param_1 + 0x22) * 0x1c) != 0) {
       if (g_renderTransformOverride == 0 && (*(unsigned short *)(param_1 + 0x20) & 0x804) != 0) {
         if (*(unsigned short *)(param_1 + 0x20) & 0x800) {
           if (!node_sphere_in_clip_volumes(param_1, matrix, param_4, param_5, param_6)) {
@@ -154,7 +154,7 @@ int node_render_and_collect_portals(int param_1, int list, int count, int param_
           }
         }
       }
-      (*(void (**)(int, void *, int))(D_00325314 + *(unsigned char *)(param_1 + 0x22) * 0x1c))(param_1, matrix, 0);
+      (*(void (**)(int, void *, int))(g_nodeRenderCallbacks + *(unsigned char *)(param_1 + 0x22) * 0x1c))(param_1, matrix, 0);
     }
   }
 done:
@@ -267,7 +267,7 @@ void func_001206B0(void)
 {
     extern int D_003292E0, g_renderTransformOverride;
     extern char *D_00329338;
-    extern char D_00325314[];
+    extern char g_nodeRenderCallbacks[];
     int func_000688D0(...);
     char *rnode_radix_sort(...);
     char *p;
@@ -278,9 +278,9 @@ void func_001206B0(void)
         *(int *)(D_00329338 + D_003292E0 * 0x60 - 0x5c) = 0;
         for (p = rnode_radix_sort(D_00329338); p != 0; p = *(char **)(p + 4)) {
             char *o = *(char **)(p + 8);
-            if (*(int *)(D_00325314 + *(unsigned char *)(o + 0x22) * 0x1c) != 0) {
+            if (*(int *)(g_nodeRenderCallbacks + *(unsigned char *)(o + 0x22) * 0x1c) != 0) {
                 g_renderTransformOverride = *(int *)(p + 0x50);
-                (*(void (**)(char *, char *, int))(D_00325314 + *(unsigned char *)(o + 0x22) * 0x1c))(o, p + 0x10, 1);
+                (*(void (**)(char *, char *, int))(g_nodeRenderCallbacks + *(unsigned char *)(o + 0x22) * 0x1c))(o, p + 0x10, 1);
                 func_000688D0();
             }
         }

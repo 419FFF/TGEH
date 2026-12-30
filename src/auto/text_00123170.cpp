@@ -43,7 +43,7 @@ void func_00123170(int a0, int a1, int a2) {
 unsigned char func_00123190(float *node, float *lo, float *hi, int arg)
 {
   extern int g_meshNodeType;
-  extern int D_00325314[];
+  extern int g_nodeRenderCallbacks[];
   int node_get_front_matrix(...);
   int func_001151F0(...);
   int MatrixMultiplyInPlace(...);
@@ -59,7 +59,7 @@ unsigned char func_00123190(float *node, float *lo, float *hi, int arg)
   unsigned char *child;
   unsigned int kind = ((unsigned char *)node)[0x22];
 
-  if (D_00325314[kind * 7] != 0 && (((unsigned short *)node)[0x10] & 0x201) == 0 && kind == g_meshNodeType) {
+  if (g_nodeRenderCallbacks[kind * 7] != 0 && (((unsigned short *)node)[0x10] & 0x201) == 0 && kind == g_meshNodeType) {
     if ((((unsigned short *)node)[0x10] & 0x400) == 0)
       return 0;
     node_get_front_matrix(node, &world);
@@ -127,9 +127,9 @@ void shadow_compute_bounds(int *p, int q)
     }
   }
 }
-extern int D_00325314;
+extern int g_nodeRenderCallbacks;
 void func_00123480(int,int);
-void func_00123480(int p,int flag){int idx;int x;int child;idx=*(unsigned char*)(p+0x22);x=*(int*)((char*)&D_00325314+idx*0x1c);if(x){if(flag)*(unsigned short*)(p+0x20)|=0x80;else *(unsigned short*)(p+0x20)&=~0x80;}child=*(int*)(p+0x28);while(child){func_00123480(*(int*)child,flag);child=*(int*)(child+0xc);}}
+void func_00123480(int p,int flag){int idx;int x;int child;idx=*(unsigned char*)(p+0x22);x=*(int*)((char*)&g_nodeRenderCallbacks+idx*0x1c);if(x){if(flag)*(unsigned short*)(p+0x20)|=0x80;else *(unsigned short*)(p+0x20)&=~0x80;}child=*(int*)(p+0x28);while(child){func_00123480(*(int*)child,flag);child=*(int*)(child+0xc);}}
 
 void func_001234D0(int p,void* arg){int func_0011BDD0(...);int func_001364D0(...);int func_00132D50(...);int draw_indexed_mesh(...);int h=func_0011BDD0(*(int*)(p+0xe0),0);if(!h)return;if(*(short*)(h+6)==0){(*(short*)(*(int*)(p+0xe0)+0x2a))--;return;}func_001364D0((int)arg);func_00132D50(*(int*)(p+0xe4),*(int*)(p+0xe8));for(unsigned int i=0;i<(unsigned short)*(short*)(h+6);i++)draw_indexed_mesh(*(int*)(*(int*)(h+8)+0x2c+i*0x30),0);func_00132D50(0,0);(*(short*)(*(int*)(p+0xe0)+0x2a))--;}
 

@@ -38,7 +38,7 @@ void func_00028F60(int world)
     extern float g_time, D_001D27AC, D_001D2888, float_0_0;
     extern float D_00329320, D_00329310;
     extern char D_0000FFFF;
-    extern char D_00325314[];
+    extern char g_nodeRenderCallbacks[];
     extern unsigned int g_meshNodeType;
     int func_0012F120(...);
     int node_build_render_matrix(...);
@@ -96,8 +96,8 @@ void func_00028F60(int world)
                 if (object->type == 2 || object->type == 3) {
                     model = object->model;
                     if (*(unsigned char *)(model + 0x22) != g_meshNodeType &&
-                        *(void **)(D_00325314 + *(unsigned char *)(model + 0x22) * 0x1c) != 0) {
-                        (*(void (**)(int, Matrix *, int))(D_00325314 + *(unsigned char *)(model + 0x22) * 0x1c))(model, &matrix, 0);
+                        *(void **)(g_nodeRenderCallbacks + *(unsigned char *)(model + 0x22) * 0x1c) != 0) {
+                        (*(void (**)(int, Matrix *, int))(g_nodeRenderCallbacks + *(unsigned char *)(model + 0x22) * 0x1c))(model, &matrix, 0);
                     }
                     for (child = *(int **)(model + 0x28); child != 0; child = (int *)child[3]) {
                         func_00028EF0(*child, (unsigned int)&matrix, 0, 0);

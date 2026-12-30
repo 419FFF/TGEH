@@ -59,7 +59,7 @@ void func_00028EF0(int param_1, undefined4 param_2, undefined4 param_3, undefine
 {
   extern undefined4 g_meshNodeType;
   int func_00028DB0(...);
-  extern undefined D_00325314;
+  extern undefined g_nodeRenderCallbacks;
   undefined4 *puVar1;
   
   if (*(byte *)(param_1 + 0x22) == g_meshNodeType) {
@@ -67,8 +67,8 @@ void func_00028EF0(int param_1, undefined4 param_2, undefined4 param_3, undefine
       func_00028DB0(param_1,param_2,param_4);
     }
   }
-  else if (*(code **)(((undefined *)&D_00325314) + (uint)*(byte *)(param_1 + 0x22) * 0x1c) != (code *)0x0) {
-    (**(code **)(((undefined *)&D_00325314) + (uint)*(byte *)(param_1 + 0x22) * 0x1c))(param_1,param_2,0);
+  else if (*(code **)(((undefined *)&g_nodeRenderCallbacks) + (uint)*(byte *)(param_1 + 0x22) * 0x1c) != (code *)0x0) {
+    (**(code **)(((undefined *)&g_nodeRenderCallbacks) + (uint)*(byte *)(param_1 + 0x22) * 0x1c))(param_1,param_2,0);
   }
   for (puVar1 = *(undefined4 **)(param_1 + 0x28); puVar1 != (undefined4 *)0x0;
       puVar1 = (undefined4 *)puVar1[3]) {
