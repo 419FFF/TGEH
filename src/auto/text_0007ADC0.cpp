@@ -68,7 +68,7 @@ void _func_0007AF50(int s, int arg)
   struct Obj { char pad_0[0x4c]; int unk_0x4c; char pad_50[0x10c]; unsigned int count; Elem *items; };
   extern unsigned int frame_rate;
   extern char D_002FA6D4;
-  extern int D_002FA6C8, D_0030809C;
+  extern int D_002FA6C8, g_sceneRootNode;
   int node_get_scene(...); int node_unlink(...); int node_link(...);
   Obj *o = (Obj *)s;
   bool b = false;
@@ -81,7 +81,7 @@ void _func_0007AF50(int s, int arg)
     if (!b) {
       int r = node_get_scene(arg);
       node_unlink(*(int *)(r + 0xe0), D_002FA6C8);
-      node_link(D_0030809C, D_002FA6C8, 8);
+      node_link(g_sceneRootNode, D_002FA6C8, 8);
       D_002FA6D4 = 0;
     }
   } else {
@@ -152,7 +152,7 @@ void _func_0007B1D0(void)
   extern undefined D_001D65C8;
   extern undefined D_001D65C0;
   extern undefined D_001D65B8;
-  extern int D_002FA6D8, D_002FA6DC, D_002FA6C8, D_002FA6CC, D_0030809C;
+  extern int D_002FA6D8, D_002FA6DC, D_002FA6C8, D_002FA6CC, g_sceneRootNode;
   extern char D_002FA6D4;
   int particle_mesh_create(...); int particle_system_create(...); int particle_mesh_set_system(...); int particle_system_stop(...); int node_link(...);
   union { double align; int s[0x3d]; } u;
@@ -173,7 +173,7 @@ void _func_0007B1D0(void)
   D_002FA6DC = particle_system_create(&D_001D65C0, 10, D_002FA6D8, *(int *)(D_002FA6D8 + 0x14c));
   particle_mesh_set_system(D_002FA6D8, D_002FA6DC);
   particle_system_stop(D_002FA6DC);
-  node_link(D_0030809C, D_002FA6D8, 8);
+  node_link(g_sceneRootNode, D_002FA6D8, 8);
   settings[0x2e] = 4;
   settings[0x2f] = 5;
   settings[0x24] = 2;
@@ -189,7 +189,7 @@ void _func_0007B1D0(void)
   D_002FA6CC = particle_system_create(&D_001D65B8, 0x1e, D_002FA6C8, *(int *)(D_002FA6C8 + 0x14c));
   particle_mesh_set_system(D_002FA6C8, D_002FA6CC);
   particle_system_stop(D_002FA6CC);
-  node_link(D_0030809C, D_002FA6C8, 8);
+  node_link(g_sceneRootNode, D_002FA6C8, 8);
   D_002FA6D4 = 0;
 }
 
@@ -396,7 +396,7 @@ void _func_0007B900(void)
   extern int D_001D661C, D_001D6620, D_001D6624, D_001D6628, D_001D662C;
   extern short D_001D6630;
   extern char D_001D6610, D_001D65F8, D_002FA6E4[], D_002FA6E8[], D_002FA6F4[];
-  extern int D_0030809C;
+  extern int g_sceneRootNode;
   int particle_mesh_create(...); int particle_system_create(...); int particle_mesh_set_system(...); int particle_system_stop(...); int node_link(...);
   int a[61];
   unsigned int k;
@@ -437,7 +437,7 @@ void _func_0007B900(void)
     particle_mesh_set_system(*(int *)(D_002FA6E4 + k), r);
     particle_system_stop(*(int *)(D_002FA6E8 + k));
     *(int *)(D_002FA6F4 + k) = 0;
-    node_link(D_0030809C, *(int *)(D_002FA6E4 + k), 8);
+    node_link(g_sceneRootNode, *(int *)(D_002FA6E4 + k), 8);
   }
 }
 
@@ -459,7 +459,7 @@ void func_0007BA90(void)
 }
 
 int* func_0007BAC0(int param_1,int param_2) {
- extern int _D_002FA6F4[],_D_002FA6E4[],_D_002FA6E8[],_D_002FA6F8[],_D_0030809C;
+ extern int _D_002FA6F4[],_D_002FA6E4[],_D_002FA6E8[],_D_002FA6F8[],g_sceneRootNode;
  int node_unlink(...); void _func_0012F120(...); void node_set_matrix(...);
  void node_commit_matrix(...); void _func_00110550(...); void particle_system_restart(...);
  __declspec(align(16)) char local[64]; int i=0; unsigned int offset=0;
@@ -467,7 +467,7 @@ int* func_0007BAC0(int param_1,int param_2) {
  return 0;
  found:
  { int* p=&_D_002FA6E4[i*6];
- node_unlink(_D_0030809C,*p); _func_0012F120(local);
+ node_unlink(g_sceneRootNode,*p); _func_0012F120(local);
  node_set_matrix(*p,local,0); node_commit_matrix(*p);
  _func_00110550(param_1,*p,8); node_commit_matrix(*p);
  particle_system_restart(_D_002FA6E8[i*6]);
@@ -477,14 +477,14 @@ int* func_0007BAC0(int param_1,int param_2) {
 
 void func_0007BB70(int param_1, int param_2)
 {
-  extern int D_002FA6F8[], D_002FA6E4[], D_002FA6E8[], D_002FA6F4[], D_0030809C;
+  extern int D_002FA6F8[], D_002FA6E4[], D_002FA6E8[], D_002FA6F4[], g_sceneRootNode;
   int node_unlink(...); int node_link(...); int func_0011DF00(...); int func_0011D310(...);
   int i = 0; unsigned int off = 0;
   do {
     if (*(int*)((char*)D_002FA6F8 + off) == param_2) {
       int o = i * 0x18;
       node_unlink(param_1, *(int*)((char*)D_002FA6E4 + o));
-      node_link(D_0030809C, *(int*)((char*)D_002FA6E4 + o), 8);
+      node_link(g_sceneRootNode, *(int*)((char*)D_002FA6E4 + o), 8);
       func_0011DF00(*(int*)((char*)D_002FA6E8 + o));
       int p = *(int*)((char*)D_002FA6E8 + o);
       unsigned int j = 0;

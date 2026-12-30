@@ -39,7 +39,7 @@ void func_00091380(undefined4 *param_1)
 void _func_000913A0(int *p1, int *p2)
 {
   extern char D_001D5814, D_001D712C;
-  extern int D_00326110, D_0030809C;
+  extern int D_00326110, g_sceneRootNode;
   int object_create(...); int func_0013E469(...); int particle_mesh_create(...); int particle_system_create(...);
   int particle_mesh_set_system(...); int particle_system_stop(...); int node_link(...); int func_0012F120(...);
   int node_set_matrix(...); int node_commit_matrix(...);
@@ -65,7 +65,7 @@ void _func_000913A0(int *p1, int *p2)
   p1[1] = p1[4] = particle_system_create(p1[0], p2[2], p1[2], *(int *)(p1[2] + 0x14c));
   particle_mesh_set_system(p1[2], p1[1]);
   particle_system_stop(p1[4]);
-  node_link(D_0030809C, p1[3], 8);
+  node_link(g_sceneRootNode, p1[3], 8);
   node_link(p1[3], p1[2], 8);
   func_0012F120(mat);
   node_set_matrix(p1[2], mat, 0);

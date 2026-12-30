@@ -562243,6 +562243,7 @@
   "D_00307DD0": "g_visible_count",
   "D_00307DF8": "g_player",
   "D_00307F08": "g_visible_objects",
+  "D_0030809C": "g_sceneRootNode",
   "D_0030C630": "g_objects",
   "D_003134A0": "g_spin_base_matrix",
   "D_003137D4": "g_spin_angle",

@@ -13,7 +13,7 @@ struct Emitter823A0 { char pad[0x14c]; int frames; };
 void func_00082820(int param_1, int param_2)
 {
   extern float float_0_0;
-  extern int D_002FBB18, D_0030809C, D_002FBB14;
+  extern int D_002FBB18, g_sceneRootNode, D_002FBB14;
   int node_get_scene(...);
   int node_unlink(...);
   int node_link(...);
@@ -28,7 +28,7 @@ void func_00082820(int param_1, int param_2)
     if (i == *(unsigned int *)(param_1 + 0x15c)) {
       int obj = node_get_scene(param_2);
       node_unlink(*(int *)(obj + 0xe0), D_002FBB18);
-      node_link(D_0030809C, D_002FBB18, 8);
+      node_link(g_sceneRootNode, D_002FBB18, 8);
       D_002FBB14 = 0;
     }
   }

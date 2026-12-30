@@ -15,7 +15,7 @@ static undefined4 D_002EB5B4;
 void func_00018200(int param_1)
 {
   extern char D_001D2C90[], D_001D2C88[], D_001D2C80[], D_001D2C78[], D_001D2C70[], D_0000FFFF[];
-  extern int D_0030809C;
+  extern int g_sceneRootNode;
   extern float frame_time;
   void anim_play(int, int, float, float, float, float);
   int func_00115100(int, char *);
@@ -114,7 +114,7 @@ void func_00018200(int param_1)
           *(float *)(data + 0x48) = 2.0f;
           *(int *)(data + 0x50) = shots[0];
           *(int *)(data + 0x54) = count;
-          node_unlink(*(int *)(shot + 0x2c), D_0030809C);
+          node_unlink(*(int *)(shot + 0x2c), g_sceneRootNode);
           int object = node_get_scene(MODEL);
           node_link(*(int *)(object + 0xe0), *(int *)(shot + 0x2c), 8);
           node_copy_front_matrix(MODEL, unused);

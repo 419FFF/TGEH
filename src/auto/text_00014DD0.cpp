@@ -10,7 +10,7 @@ extern "C" void _ReadWriteBarrier(void);
 void func_00014DD0(char *obj)
 {
   extern char *D_00307DF8;
-  extern int D_0030809C;
+  extern int g_sceneRootNode;
   extern float frame_time;
   void node_copy_front_matrix(int, void *);
   void node_set_matrix(int, void *, int);
@@ -77,7 +77,7 @@ void func_00014DD0(char *obj)
     s->life -= frame_time;
     if (s->life <= 0.0f) {
       node_unlink(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
-      node_link(D_0030809C, *(int *)(obj + 0x2c), 8);
+      node_link(g_sceneRootNode, *(int *)(obj + 0x2c), 8);
       node_set_enabled(*(int *)(obj + 0x2c), 0);
       func_000F8FA0(obj);
       s->state = 0;
@@ -94,7 +94,7 @@ void func_00014DD0(char *obj)
           func_00078BC0(obj);
           if (s->sound != 0) func_00103990(s->sound, 0);
           node_unlink(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
-          node_link(D_0030809C, *(int *)(obj + 0x2c), 8);
+          node_link(g_sceneRootNode, *(int *)(obj + 0x2c), 8);
           node_set_enabled(*(int *)(obj + 0x2c), 0);
           func_000F8FA0(obj);
           s->state = 0;
@@ -182,7 +182,7 @@ void func_00014DD0(char *obj)
     s->life -= frame_time;
     if (s->life <= 0.0f) {
       node_unlink(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
-      node_link(D_0030809C, *(int *)(obj + 0x2c), 8);
+      node_link(g_sceneRootNode, *(int *)(obj + 0x2c), 8);
       node_set_enabled(*(int *)(obj + 0x2c), 0);
       func_000F8FA0(obj);
       s->state = 0;
@@ -199,7 +199,7 @@ void func_00014DD0(char *obj)
           func_00078BC0(obj);
           if (s->sound != 0) func_00103990(s->sound, 0);
           node_unlink(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
-          node_link(D_0030809C, *(int *)(obj + 0x2c), 8);
+          node_link(g_sceneRootNode, *(int *)(obj + 0x2c), 8);
           node_set_enabled(*(int *)(obj + 0x2c), 0);
           func_000F8FA0(obj);
           s->state = 0;

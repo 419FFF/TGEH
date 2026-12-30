@@ -51,7 +51,7 @@ void _func_00014930(char *p)
   extern int node_link(...);
   extern int node_set_enabled(...);
   extern char D_001D29EC;
-  extern int D_0030809C;
+  extern int g_sceneRootNode;
   float *params = (float *)(p + 0x130);
   char *q = (char *)func_00116A90(0x60, 1, 1);
   *(char **)(p + 0x110) = q;
@@ -67,6 +67,6 @@ void _func_00014930(char *p)
   *(float *)q = 0.0f;
   *(int *)(q + 0x58) = func_001031C0(p, &D_001D29EC);
   node_unlink(*(int *)(p + 0x2c), **(int **)(*(int *)(p + 0x2c) + 0x2c));
-  node_link(D_0030809C, *(int *)(p + 0x2c), 8);
+  node_link(g_sceneRootNode, *(int *)(p + 0x2c), 8);
   node_set_enabled(*(int *)(p + 0x2c), 0);
 }

@@ -4,7 +4,7 @@
 static undefined4 D_002FDDA0;
 static int D_002FDDBC;
 static int D_002FDDB0,D_002FDDB4,D_002FDD9C,D_002FDD98;
-extern int D_002FDDAC,D_0030809C;
+extern int D_002FDDAC,g_sceneRootNode;
 extern unsigned int frame_rate;
 extern float float_0_0,D_001D290C,float_1_0,D_001D65B0,float_half,D_001D2808,D_001D27D4;
 struct TrailParticle { char unk0[0x20]; float alive; char unk24[0xc]; float velocity[3]; char unk3C[0x1c]; };
@@ -192,7 +192,7 @@ void func_00085BF0(int system)
       D_002FDD9C = 0;
       D_002FDD98 = 0;
       node_unlink(*handle, D_002FDDA0);
-      node_link(D_0030809C, D_002FDDA0, 8);
+      node_link(g_sceneRootNode, D_002FDDA0, 8);
     }
   }
   for (i = 0; i < (*((int *) (system + 0x15c))); i++)
@@ -243,7 +243,7 @@ void func_00085E80(void)
 {
     extern char D_001D6BB4;
     extern int D_001D6BA8;
-    extern int D_002FDDA4, D_002FDD9C, D_002FDD98, D_0030809C;
+    extern int D_002FDDA4, D_002FDD9C, D_002FDD98, g_sceneRootNode;
     int particle_mesh_create(...);
     int particle_system_create(...);
     int particle_mesh_set_system(...);
@@ -266,7 +266,7 @@ void func_00085E80(void)
     D_002FDDA4 = particle_system_create(&D_001D6BA8, 0x1e, D_002FDDA0, *(int *)(D_002FDDA0 + 0x14c));
     particle_mesh_set_system(D_002FDDA0, D_002FDDA4);
     particle_system_stop(D_002FDDA4);
-    node_link(D_0030809C, D_002FDDA0, 8);
+    node_link(g_sceneRootNode, D_002FDDA0, 8);
     D_002FDD9C = 0;
     D_002FDD98 = 0;
 }

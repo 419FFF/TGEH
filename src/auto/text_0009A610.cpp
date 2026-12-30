@@ -69,7 +69,7 @@ void func_0009A610(void)
   extern undefined4 g_string_pool;
   int func_001052C0(...);
   int func_00110760(...);
-  extern undefined4 D_0030809C;
+  extern undefined4 g_sceneRootNode;
   int func_0010F8A0(...);
   int func_0011BE30(...);
   int func_0006F670(...);
@@ -160,8 +160,8 @@ void func_0009A610(void)
   func_0011E450();
   func_001053A0(g_string_pool);
   func_001052C0();
-  func_00110760(D_0030809C);
-  D_0030809C = 0;
+  func_00110760(g_sceneRootNode);
+  g_sceneRootNode = 0;
   func_0010F8A0();
   func_0010F8A0();
   func_0010F8A0();

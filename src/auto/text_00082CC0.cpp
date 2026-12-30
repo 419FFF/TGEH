@@ -340,7 +340,7 @@ void func_00083670(void)
   extern short D_001D685C;
   extern char D_001D6844, D_001D6840, D_002FBB38[], D_002FBB3C[], D_002FBB40[], D_002FBB44[];
   extern int D_002FBB88;
-  extern int D_0030809C;
+  extern int g_sceneRootNode;
   int particle_mesh_create(...);
   int particle_system_create(...);
   int particle_mesh_set_system(...);
@@ -385,7 +385,7 @@ void func_00083670(void)
     particle_system_stop(*(int *)(D_002FBB3C + k));
     *(int *)(D_002FBB40 + k) = 1;
     *(int *)(D_002FBB44 + k) = 0;
-    node_link(D_0030809C, *(int *)(D_002FBB38 + k), 8);
+    node_link(g_sceneRootNode, *(int *)(D_002FBB38 + k), 8);
   }
   D_002FBB88 = 1;
 }

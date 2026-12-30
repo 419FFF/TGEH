@@ -263,7 +263,7 @@ void __cdecl _func_0008A000(void)
 {
     extern char D_001D6E0C, D_001D6DF4;
     extern char D_002FDF70[], D_002FDF74[], D_002FDF78[];
-    extern int D_0030809C;
+    extern int g_sceneRootNode;
     int particle_mesh_create(...);
     int particle_system_create(...);
     int particle_mesh_set_system(...);
@@ -300,7 +300,7 @@ void __cdecl _func_0008A000(void)
         particle_mesh_set_system(*(int *)(D_002FDF70 + off), *(int *)(D_002FDF74 + off));
         particle_system_stop(*(int *)(D_002FDF74 + off));
         *(int *)(D_002FDF78 + off) = z;
-        node_link(D_0030809C, *(int *)(D_002FDF70 + off), 8);
+        node_link(g_sceneRootNode, *(int *)(D_002FDF70 + off), 8);
         off += 0x10;
     } while (off < 0xa0);
 }

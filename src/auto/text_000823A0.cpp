@@ -11,7 +11,7 @@ struct Emitter823A0 { char pad[0x14c]; int frames; };
 
 void func_000823A0(void)
 {
-  extern int D_001D67F8, D_0030809C;
+  extern int D_001D67F8, g_sceneRootNode;
   extern int D_002FBB0C;
   extern char D_002FBB04;
   int particle_mesh_create(...), particle_system_create(...), particle_mesh_set_system(...), particle_system_stop(...), node_link(...);
@@ -32,6 +32,6 @@ void func_000823A0(void)
   D_002FBB0C = particle_system_create(&D_001D67F8, 0x28, D_002FBB08, *(int *)(D_002FBB08 + 0x14c));
   particle_mesh_set_system(D_002FBB08, D_002FBB0C);
   particle_system_stop(D_002FBB0C);
-  node_link(D_0030809C, D_002FBB08, 8);
+  node_link(g_sceneRootNode, D_002FBB08, 8);
   D_002FBB04 = 0;
 }

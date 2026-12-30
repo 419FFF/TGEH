@@ -1,7 +1,7 @@
 /* body of func_00018200 for scoring spellings: the bits of W pick between them */
 #define W(n) ((WAY >> (n)) & 1)
   extern char D_001D2C90[], D_001D2C88[], D_001D2C80[], D_001D2C78[], D_001D2C70[], D_0000FFFF[];
-  extern int D_0030809C;
+  extern int g_sceneRootNode;
   extern float frame_time;
   void anim_play(int, int, float, float, float, float);
   int func_00115100(int, char *);
@@ -118,7 +118,7 @@
           *(float *)(DATA + 0x48) = 2.0f;
           *(int *)(DATA + 0x50) = shots[0];
           *(int *)(DATA + 0x54) = count;
-          node_unlink(*(int *)(shot + 0x2c), D_0030809C);
+          node_unlink(*(int *)(shot + 0x2c), g_sceneRootNode);
 #if W(3)
           node_link(*(int *)(node_get_scene(MODEL) + 0xe0), *(int *)(shot + 0x2c), 8);
 #else

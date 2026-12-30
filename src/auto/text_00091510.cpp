@@ -475,7 +475,7 @@ void func_000920F0(void)
 {
     extern int D_001D6FCC, D_001D6FD0, D_001D6FD4, D_001D6FD8, D_001D6FDC;
     extern char D_001D714C, D_001D7140;
-    extern int D_00306E3C, D_00306E40, D_00306E38, D_0030809C;
+    extern int D_00306E3C, D_00306E40, D_00306E38, g_sceneRootNode;
     int particle_mesh_create(...);
     int particle_system_create(...);
     int particle_mesh_set_system(...);
@@ -502,7 +502,7 @@ void func_000920F0(void)
     D_00306E40 = particle_system_create(&D_001D7140, 0xf, D_00306E3C, *(int *)(D_00306E3C + 0x14c));
     particle_mesh_set_system(D_00306E3C, D_00306E40);
     particle_system_stop(D_00306E40);
-    node_link(D_0030809C, D_00306E3C, 8);
+    node_link(g_sceneRootNode, D_00306E3C, 8);
     D_00306E38 = 0;
 }
 void func_00092220(void)
@@ -536,7 +536,7 @@ void func_00092300(void)
    and starts the follow timer (10 frames) unless the player is in state 0x1b. */
 void _func_00092330(int obj)
 {
-    extern int D_00306E4C, g_player, D_00306E38, D_00306E3C, D_00306E48, D_0030809C, D_00306E40;
+    extern int D_00306E4C, g_player, D_00306E38, D_00306E3C, D_00306E48, g_sceneRootNode, D_00306E40;
     int mesh_get_bone_matrix(...), node_copy_front_matrix(...), MatrixMultiplyInPlace(...), node_unlink(...), node_link(...), func_0011CFC0(...);
     __declspec(align(16)) float bone[16];
     __declspec(align(16)) float world[16];
@@ -556,7 +556,7 @@ void _func_00092330(int obj)
         if (i == *(unsigned int *)(obj + 0x15c)) {
             D_00306E38 = 0;
             node_unlink(*(int *)(D_00306E48 + 0xe0), D_00306E3C);
-            node_link(D_0030809C, D_00306E3C, 8);
+            node_link(g_sceneRootNode, D_00306E3C, 8);
         }
     }
     if (**(int **)(g_player + 0x110) != 0x1b && D_00306E38 == 0) {

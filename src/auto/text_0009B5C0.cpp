@@ -27,7 +27,7 @@ void func_0009B5C0(int param_1)
   struct Group { char pad0[0xe4]; unsigned int count; Slot slots[1]; };
   struct Timer { char pad0[0x10]; int base; char pad14[0xbc]; int unkD0; char padD4[4]; int offset; };
   extern unsigned char D_00308150, D_00308151, D_00308152;
-  extern int D_00307DC4, D_00307DC0, D_00313B54, D_00326880, D_00307D04, D_00307CF4, D_00326110, D_0030809C;
+  extern int D_00307DC4, D_00307DC0, D_00313B54, D_00326880, D_00307D04, D_00307CF4, D_00326110, g_sceneRootNode;
   extern int D_003080AC, D_00307DC8, D_00307DD4, g_string_pool, D_003080A4, D_00313B1C;
   extern int D_00331504, D_00307DCC, D_00307CC4, D_00307DF8, D_00313B00, D_00308098, g_scene, D_00307D08;
   extern int D_003080A0, D_003080A8, D_00307D68, D_00307D00, D_00308158;
@@ -166,7 +166,7 @@ void func_0009B5C0(int param_1)
   func_00116780(1);
   func_00106880();
   D_00307D10 = func_000486B0();
-  D_0030809C = object_create(D_001D73C0, D_00326110, 0xe0);
+  g_sceneRootNode = object_create(D_001D73C0, D_00326110, 0xe0);
   D_003080AC = 0;
   D_00307D64 = frame_rate;
   func_0011FDF0((float)D_00307D64);

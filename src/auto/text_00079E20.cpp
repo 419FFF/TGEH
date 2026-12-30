@@ -166,7 +166,7 @@ void __cdecl _func_0007A350(void)
 {
     extern char D_001D6570, D_001D6560;
     extern char D_002FA688[], D_002FA68C[], D_002FA690[];
-    extern int D_0030809C;
+    extern int g_sceneRootNode;
     int particle_mesh_create(...);
     int particle_system_create(...);
     int particle_mesh_set_system(...);
@@ -203,7 +203,7 @@ void __cdecl _func_0007A350(void)
         particle_mesh_set_system(*(int *)(D_002FA688 + off), *(int *)(D_002FA68C + off));
         particle_system_stop(*(int *)(D_002FA68C + off));
         *(int *)(D_002FA690 + off) = z;
-        node_link(D_0030809C, *(int *)(D_002FA688 + off), 8);
+        node_link(g_sceneRootNode, *(int *)(D_002FA688 + off), 8);
         off += 0x10;
     } while (off < 0x40);
 }
@@ -227,7 +227,7 @@ void func_0007A4A0(void)
 
 int *_func_0007A4D0(int param_1, int param_2)
 {
-    extern int D_002FA688[], D_002FA68C[], D_002FA690[], D_002FA694[], D_0030809C, D_001D6598;
+    extern int D_002FA688[], D_002FA68C[], D_002FA690[], D_002FA694[], g_sceneRootNode, D_001D6598;
     int func_00103210(...);
     void func_00103480(...);
     void func_00103960(...);
@@ -253,7 +253,7 @@ int *_func_0007A4D0(int param_1, int param_2)
             node_copy_front_matrix(*(int *)(param_1 + 0x2c), local);
             int off = i * 0x10;
             int *p = (int *)((char *)D_002FA688 + off);
-            node_unlink(D_0030809C, *(int *)((char *)D_002FA688 + off));
+            node_unlink(g_sceneRootNode, *(int *)((char *)D_002FA688 + off));
             node_set_matrix(*p, local, 0);
             node_commit_matrix(*p);
             iVar = node_get_scene(*(int *)(param_1 + 0x2c));
@@ -275,7 +275,7 @@ int node_unlink(...);
 int node_link(...);
 int particle_system_stop(...);
 int _func_0011D310(...);
-extern int _D_0030809C;
+extern int g_sceneRootNode;
 void _func_0007A5C0(int p1, int p2)
 {
     unsigned int i;
@@ -283,7 +283,7 @@ void _func_0007A5C0(int p1, int p2)
         if (_D_002FA688[i].d == p2) {
             int r = node_get_scene(p1);
             node_unlink(*(int *)(r + 0xe0), _D_002FA688[i].a);
-            node_link(_D_0030809C, _D_002FA688[i].a, 8);
+            node_link(g_sceneRootNode, _D_002FA688[i].a, 8);
             particle_system_stop(_D_002FA688[i].b);
             unsigned char *e = _D_002FA688[i].b;
             unsigned int j;

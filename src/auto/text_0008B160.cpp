@@ -374,7 +374,7 @@ void func_0008BAE0(void)
   int particle_system_create(...);
   int particle_mesh_set_system(...);
   extern undefined D_001D6EC0;
-  extern unsigned int D_002FE018,D_002FE024; extern int D_002FE01C,D_002FE028,D_0030809C;
+  extern unsigned int D_002FE018,D_002FE024; extern int D_002FE01C,D_002FE028,g_sceneRootNode;
   extern char D_002FE020,D_002FE02C,D_001D6E98,D_001D6EAC;
   int particle_system_stop(...); int node_link(...);
   double storage[31];
@@ -417,7 +417,7 @@ void func_0008BAE0(void)
   particle_mesh_set_system(D_002FE018,D_002FE01C);
   particle_system_stop(D_002FE01C);
   D_002FE020 = 0;
-  node_link(D_0030809C,D_002FE018,8);
+  node_link(g_sceneRootNode,D_002FE018,8);
   cursor = params;
   for (i = 0x3d; i != 0; i = i + -1) {
     *cursor = 0;
@@ -453,7 +453,7 @@ void func_0008BAE0(void)
   particle_mesh_set_system(D_002FE024,D_002FE028);
   particle_system_stop(D_002FE028);
   D_002FE02C = 0;
-  node_link(D_0030809C,D_002FE024,8);
+  node_link(g_sceneRootNode,D_002FE024,8);
   return;
 }
 #pragma optimize("", on)
@@ -488,13 +488,13 @@ void func_0008BDC0(int mode, float height)
   int mesh_get_bone_matrix(...);
   extern char D_002FE020, D_002FE02C, D_001D6EFC;
   extern unsigned int D_002FE018, D_002FE024;
-  extern int D_002FE01C, D_002FE028, D_0030809C, g_player, D_003080B0, D_00307D00, D_00307CFC;
+  extern int D_002FE01C, D_002FE028, g_sceneRootNode, g_player, D_003080B0, D_00307D00, D_00307CFC;
   __declspec(align(16)) float transform[4][4];
 
   switch (mode) {
   case 0:
     if (!D_002FE020) {
-      node_unlink(D_0030809C, D_002FE018);
+      node_unlink(g_sceneRootNode, D_002FE018);
       node_link(*(int *)(g_player + 0x2c), D_002FE018, 8);
       func_0012F120(transform);
       transform[3][1] = height;
@@ -506,7 +506,7 @@ void func_0008BDC0(int mode, float height)
     break;
   case 1:
     if (!D_002FE020) {
-      node_unlink(D_0030809C, D_002FE018);
+      node_unlink(g_sceneRootNode, D_002FE018);
       node_link(*(int *)(g_player + 0x2c), D_002FE018, 8);
       func_0012F120(transform);
       transform[3][1] = height;
@@ -541,7 +541,7 @@ void func_0008BFB0(int param_1)
   int node_unlink(...);
   extern int g_player;
   int node_link(...);
-  extern int D_0030809C;
+  extern int g_sceneRootNode;
   int particle_system_stop(...);
   int func_0011D310(...);
   extern unsigned int D_002FE018, D_002FE024;
@@ -561,14 +561,14 @@ void func_0008BFB0(int param_1)
     if (param_1 > 1) {
       if (param_1 == 2) {
         node_unlink(*(int *)(g_player + 0x2c),D_002FE024);
-        node_link(D_0030809C,D_002FE024,8);
+        node_link(g_sceneRootNode,D_002FE024,8);
         particle_system_stop(D_002FE028);
         ((R *)D_002FE028)->reset();
         D_002FE02C = 0;
       }
     } else {
       node_unlink(*(int *)(g_player + 0x2c),D_002FE018);
-      node_link(D_0030809C,D_002FE018,8);
+      node_link(g_sceneRootNode,D_002FE018,8);
       particle_system_stop(D_002FE01C);
       ((R *)D_002FE01C)->reset();
       D_002FE020 = 0;

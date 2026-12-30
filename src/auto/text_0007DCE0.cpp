@@ -126,7 +126,7 @@ void explosion_pool_init(void)
   extern short str_cloud_tga_10;
   extern char str_explosion_mesh, str_explode_system, g_explosionMeshes[], g_explosionSystems[], g_explosionLastUsed[], g_explosionActive[];
   extern int g_explosionSequence;
-  extern int D_0030809C;
+  extern int g_sceneRootNode;
   int particle_mesh_create(...);
   int particle_system_create(...);
   int particle_mesh_set_system(...);
@@ -171,7 +171,7 @@ void explosion_pool_init(void)
     particle_system_stop(*(int *)(g_explosionSystems + k));
     *(int *)(g_explosionLastUsed + k) = 1;
     *(int *)(g_explosionActive + k) = 0;
-    node_link(D_0030809C, *(int *)(g_explosionMeshes + k), 8);
+    node_link(g_sceneRootNode, *(int *)(g_explosionMeshes + k), 8);
   }
   g_explosionSequence = 1;
 }

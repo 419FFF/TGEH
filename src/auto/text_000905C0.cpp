@@ -11,7 +11,7 @@ static int D_0030414C;
 void func_000905C0(int emitter, int source)
 {
   extern float float_0_1, D_001D28C0, D_001D29D8, D_001D2C00, float_half, float_1_0;
-  extern int D_003080F4, D_0030809C, D_00304154;
+  extern int D_003080F4, g_sceneRootNode, D_00304154;
   int node_get_scene(...); int node_unlink(...); int node_link(...); int node_copy_front_matrix(...);
   float func_00131760(void);
   __declspec(align(16)) float local[16];
@@ -25,7 +25,7 @@ void func_000905C0(int emitter, int source)
     if (i == n) {
       int r = node_get_scene(source);
       node_unlink(*(int *)(r + 0xe0), D_0030414C);
-      node_link(D_0030809C, D_0030414C, 8);
+      node_link(g_sceneRootNode, D_0030414C, 8);
       return;
     }
   }
@@ -84,7 +84,7 @@ void func_00090950(void)
 {
     extern int D_001D6FCC, D_001D6FD0, D_001D6FD4, D_001D6FD8, D_001D6FDC;
     extern int D_001D6FBC, D_001D6FB0;
-    extern int D_00304150, D_0030809C;
+    extern int D_00304150, g_sceneRootNode;
     int particle_mesh_create(...);
     int particle_system_create(...);
     int particle_mesh_set_system(...);
@@ -111,7 +111,7 @@ void func_00090950(void)
     D_00304150 = particle_system_create(&D_001D6FB0, 0x14, D_0030414C, *(int *)(D_0030414C + 0x14c));
     particle_mesh_set_system(D_0030414C, D_00304150);
     particle_system_stop(D_00304150);
-    node_link(D_0030809C, D_0030414C, 8);
+    node_link(g_sceneRootNode, D_0030414C, 8);
 }
 
 void func_00090A70(void)
@@ -178,7 +178,7 @@ void func_00090D00(int obj, int arg)
     struct Target { char unk0[0x20]; float alive; char unk24[0x34]; };
     extern int g_sleepyZsSlots[];
     extern unsigned char D_003041E4, D_003041E5, D_003041E6, D_003041E7, D_003041E8, D_003041E9, D_003041EA, D_003041EB;
-    extern int D_003041E0, D_0030809C;
+    extern int D_003041E0, g_sceneRootNode;
     int node_get_scene(...);
     int node_unlink(...);
     int node_link(...);
@@ -198,7 +198,7 @@ void func_00090D00(int obj, int arg)
                     if (j == *(unsigned int *)(obj + 0x15c)) {
                         int scene = node_get_scene(arg);
                         node_unlink(*(int *)(scene + 0xe0), slot->object);
-                        node_link(D_0030809C, slot->object, 8);
+                        node_link(g_sceneRootNode, slot->object, 8);
                     }
                 }
             }
@@ -241,7 +241,7 @@ void func_00090F10(void) {
 
 void func_00090F20(void)
 {
-  extern int D_001D6FF8, D_001D6FFC, D_001D7000, D_001D7004, D_0030809C, g_sleepyZsSequence, D_003041E0;
+  extern int D_001D6FF8, D_001D6FFC, D_001D7000, D_001D7004, g_sceneRootNode, g_sleepyZsSequence, D_003041E0;
   extern char D_001D7008, D_001D6FEC, D_001D6FE0;
   extern int g_sleepyZsSlots[5][5];
   int particle_mesh_create(...); int particle_system_create(...); int particle_mesh_set_system(...); int particle_system_stop(...); int node_link(...);
@@ -266,7 +266,7 @@ void func_00090F20(void)
     g_sleepyZsSlots[i][1] = particle_system_create(&D_001D6FE0, 8, r, *(int *)(r + 0x14c));
     particle_mesh_set_system(g_sleepyZsSlots[i][0], g_sleepyZsSlots[i][1]);
     particle_system_stop(g_sleepyZsSlots[i][1]);
-    node_link(D_0030809C, g_sleepyZsSlots[i][0], 8);
+    node_link(g_sceneRootNode, g_sleepyZsSlots[i][0], 8);
     g_sleepyZsSlots[i][3] = 0;
     g_sleepyZsSlots[i][4] = 0;
   }

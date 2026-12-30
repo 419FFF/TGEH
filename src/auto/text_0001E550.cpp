@@ -135,7 +135,7 @@ void _func_0012F120(float *); void _func_000475E0(float *, int *, int *, int, in
 /* The end frame 0xFFFF (play to the last frame); the target's analysis read the constant as an address. */
 extern char D_0000FFFF[];
 #define LAST_FRAME ((int)D_0000FFFF)
-extern char D_001D2CA0[]; extern int g_player; extern int D_0030809C; extern float frame_time;
+extern char D_001D2CA0[]; extern int g_player; extern int g_sceneRootNode; extern float frame_time;
 float *_func_0009C7A0(int, void *, int); float _func_00011D40(int); void _func_00028B40(int); void object_start_reaction_timer(int, float, int, int);
 extern void (*g_objectEventCallback)(void *); extern char D_001D28FC[]; extern float D_001D280C;
 struct Vec3_1E930 { float x, y, z; };
@@ -339,13 +339,13 @@ void func_0001EAC0(int p)
         case 0x37:
             if (!(*(unsigned char *)(s[0x9d] + 0x20) & 1)) {
                 o = node_get_scene(*(int *)(p + 0x2c));
-                node_unlink(*(int *)(s[0x9f] + 0x2c), D_0030809C);
+                node_unlink(*(int *)(s[0x9f] + 0x2c), g_sceneRootNode);
                 node_link(*(int *)(o + 0xe0), *(int *)(s[0x9f] + 0x2c), 8);
                 _func_000A1D10(s[0x99], 1, 0, LAST_FRAME, 24.0f, 0.2f);
                 s[1] = 1;
             } else if (!(*(unsigned char *)(s[0x9c] + 0x20) & 1)) {
                 o = node_get_scene(*(int *)(p + 0x2c));
-                node_unlink(*(int *)(s[0x9e] + 0x2c), D_0030809C);
+                node_unlink(*(int *)(s[0x9e] + 0x2c), g_sceneRootNode);
                 node_link(*(int *)(o + 0xe0), *(int *)(s[0x9e] + 0x2c), 8);
                 _func_000A1D10(s[0x98], 1, 0, LAST_FRAME, 24.0f, 0.2f);
                 s[1] = 4;
@@ -353,7 +353,7 @@ void func_0001EAC0(int p)
                 node_set_enabled(s[0x9d], 1);
                 node_set_enabled(s[0x9c], 1);
                 o = node_get_scene(*(int *)(p + 0x2c));
-                node_unlink(*(int *)(s[0x9f] + 0x2c), D_0030809C);
+                node_unlink(*(int *)(s[0x9f] + 0x2c), g_sceneRootNode);
                 node_link(*(int *)(o + 0xe0), *(int *)(s[0x9f] + 0x2c), 8);
                 _func_000A1D10(s[0x99], 1, 0, LAST_FRAME, 24.0f, 0.2f);
                 s[1] = 1;

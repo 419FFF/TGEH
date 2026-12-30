@@ -7,7 +7,7 @@ static int D_002FBB18;
 void func_00082230(int param_1, int param_2)
 {
   extern float float_0_0;
-  extern int D_002FBB08, D_0030809C;
+  extern int D_002FBB08, g_sceneRootNode;
   extern char D_002FBB04;
   int node_get_scene(...);
   int node_unlink(...);
@@ -23,7 +23,7 @@ void func_00082230(int param_1, int param_2)
     if (i == *(unsigned int *)(param_1 + 0x15c)) {
       int obj = node_get_scene(param_2);
       node_unlink(*(int *)(obj + 0xe0), D_002FBB08);
-      node_link(D_0030809C, D_002FBB08, 8);
+      node_link(g_sceneRootNode, D_002FBB08, 8);
       D_002FBB04 = 0;
     }
   }

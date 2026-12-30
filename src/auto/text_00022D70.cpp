@@ -8,7 +8,7 @@ int state_enter(int,int*);
 int _func_00056C00(int,int*);
 extern int _D_001D2ACC,_D_001D3518,_D_001D3314,_D_001D2C3C,str_seen_heard_attack;
 extern float frame_time,float_0_0,float_1_0;
-extern int _D_001D2950,_D_001D34FC,_D_001D34E0,_D_001D3448,_D_0000FFFF,_D_0030809C;
+extern int _D_001D2950,_D_001D34FC,_D_001D34E0,_D_001D3448,_D_0000FFFF,g_sceneRootNode;
 int _func_00099EB0(...),_func_00022BD0(...),_func_000A1D10(...),node_unlink(...),node_get_scene(...),node_link(...),_func_000A1F50(...),anim_play(...),_func_00115100(...),mesh_get_bone_matrix(...),node_copy_front_matrix(...),MatrixMultiplyInPlace(...),_func_00130590(...),node_set_matrix(...),node_set_enabled(...),node_commit_matrix(...),_func_000F8FA0(...),_func_00014DB0(...);
 float _func_000A1EE0(...);
 int object_start_reaction_timer(...),_func_0004F290(...),_func_00014D90(...),enemy_sense_player(...),_func_0004F1D0(...),anim_is_playing(...),_func_000473B0(...),_func_0012F120(...),_func_00068DA0(...),_func_0013E469(...),_func_00103210(...),sound_play(...),_func_0012F5B0(...),vec3_add_to(...),_func_00069540(...),_func_0012F7A0(...),_func_00069E60(...),vec3_sub(...),vec3_rotate(...),vec3_sub_in_place(...);
@@ -109,7 +109,7 @@ void func_00022D70(int a, int *p)
             *(char *)(s + 0x5c) = *((char *)p + 0x2f5);
             *(int *)(s + 0x48) = 0x3fa00000;
         }
-        node_unlink(*(int *)(p[0xaf] + 0x2c), _D_0030809C);
+        node_unlink(*(int *)(p[0xaf] + 0x2c), g_sceneRootNode);
         s = node_get_scene(*(int *)(a + 0x2c));
         node_link(*(int *)(s + 0xe0), *(int *)(p[0xaf] + 0x2c), 8);
         p[0] = 8;
@@ -348,7 +348,7 @@ void func_00023720(int ent, int *ai)
             *(int *)(idx + 0x48) = 0x3fa00000;
         }
         _func_000A1D10(ai[0xad], 1, 0, &_D_0000FFFF, 0x41700000, 0x3e4ccccd);
-        node_unlink(*(int *)(ai[0xaf] + 0x2c), _D_0030809C);
+        node_unlink(*(int *)(ai[0xaf] + 0x2c), g_sceneRootNode);
         idx = node_get_scene(*(int *)(ent + 0x2c));
         node_link(*(int *)(idx + 0xe0), *(int *)(ai[0xaf] + 0x2c), 8);
         ai[39] = 108;
