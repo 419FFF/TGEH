@@ -19,7 +19,8 @@ struct Trail
 };
 
 #pragma optimize("y", on)
-void trail_update(void *param)
+// Shift the previous transforms and visibility down the trail, drifting each copy along Z.
+void trail_update(Trail *state)
 {
   int node_copy_front_matrix(...);
   int node_set_matrix(...);
@@ -28,31 +29,31 @@ void trail_update(void *param)
   int node_set_opacity(int, float, int);
   extern float frame_time;
   extern float g_trailOpacityStep;
-  Trail *trail = (Trail *)param;
-  TrailMtx local;
-  int i;
+  Trail *trail = state;
+  TrailMtx headMatrix;
+  int step;
 
-  node_copy_front_matrix(trail->nodes[0]->frame, &local);
+  node_copy_front_matrix(trail->nodes[0]->frame, &headMatrix);
   if (trail->reset) {
-    for (i = 0; i < 4; i++) {
-      trail->mats[i] = local;
-      trail->visible[i] = 0;
+    for (step = 0; step < 4; step++) {
+      trail->mats[step] = headMatrix;
+      trail->visible[step] = 0;
     }
     trail->reset = 0;
   }
-  for (i = 0; i < 3; i++) {
-    int k = 3 - i;
-    trail->mats[k] = trail->mats[k - 1];
-    trail->mats[k].m[14] += trail->speed * frame_time;
-    trail->visible[k] = trail->visible[k - 1];
-    node_set_matrix(trail->nodes[k]->frame, &trail->mats[k], 0);
-    if (trail->visible[k])
-      object_deactivate(trail->nodes[k]);
+  for (step = 0; step < 3; step++) {
+    int segment = 3 - step;
+    trail->mats[segment] = trail->mats[segment - 1];
+    trail->mats[segment].m[14] += trail->speed * frame_time;
+    trail->visible[segment] = trail->visible[segment - 1];
+    node_set_matrix(trail->nodes[segment]->frame, &trail->mats[segment], 0);
+    if (trail->visible[segment])
+      object_deactivate(trail->nodes[segment]);
     else
-      object_activate(trail->nodes[k]);
-    node_set_opacity(trail->nodes[k]->frame, (i + 1.0f) * g_trailOpacityStep, 1);
+      object_activate(trail->nodes[segment]);
+    node_set_opacity(trail->nodes[segment]->frame, (step + 1.0f) * g_trailOpacityStep, 1);
   }
-  trail->mats[0] = local;
+  trail->mats[0] = headMatrix;
   trail->visible[0] = ~(trail->nodes[0]->flags >> 1) & 1;
 }
 #pragma optimize("", on)
