@@ -22,6 +22,7 @@ void vec3_sub(BoundsVec &, const BoundsVec &, const BoundsVec &);
 void vec3_scale_in_place(BoundsVec &, float);
 float vec3_length(const BoundsVec &);
 #include "ghidra.h"
+#include "node_hierarchy.h"
 extern "C" void _WriteBarrier(void);
 #pragma intrinsic(_WriteBarrier)
 
@@ -35,65 +36,62 @@ extern "C" int __stdcall func_0014E1A0(int, int, int, int);
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 
-void node_expand_subtree_bounds(int param_1, float *param_2, float *param_3, undefined4 param_4)
+// Expand the bounds in reference space using all eight corners of each node's local box.
+void node_expand_subtree_bounds(int node, float *minBounds, float *maxBounds, undefined4 referenceMatrix)
 {
   extern undefined g_nodeBoundsCallbacks;
-  int node_copy_front_matrix(...);
   int matrix_multiply_inverse_rigid_in_place(...);
-  int func_0012F7A0(...);
-  struct __declspec(align(16)) Vec { float x, y, z; };
-  struct __declspec(align(16)) Mat { float m[16]; };
-  typedef void (*BoundsFunc)(int, Vec *, Vec *);
-  Vec corner;
-  Vec hi;
-  Vec lo;
-  Mat matrix;
-  BoundsFunc bounds;
+  typedef void (*BoundsFunc)(int, BoundsVec *, BoundsVec *);
+  BoundsVec corner;
+  BoundsVec localMax;
+  BoundsVec localMin;
+  BoxMat matrix;
+  BoundsFunc getBounds;
   unsigned int i;
-  int *child;
+  NodeChildLink *child;
 
-  hi.x = -3.402823466e+38f;
-  hi.y = -3.402823466e+38f;
-  hi.z = -3.402823466e+38f;
-  lo.x = 3.402823466e+38f;
-  lo.y = 3.402823466e+38f;
-  lo.z = 3.402823466e+38f;
-  bounds = *(BoundsFunc *)(&g_nodeBoundsCallbacks + *(unsigned char *)(param_1 + 0x22) * 0x1c);
-  if (bounds != 0) {
-    bounds(param_1, &lo, &hi);
-    node_copy_front_matrix(param_1, &matrix);
-    matrix_multiply_inverse_rigid_in_place(&matrix, param_4);
+  localMax.x = -3.402823466e+38f;
+  localMax.y = -3.402823466e+38f;
+  localMax.z = -3.402823466e+38f;
+  localMin.x = 3.402823466e+38f;
+  localMin.y = 3.402823466e+38f;
+  localMin.z = 3.402823466e+38f;
+  getBounds = *(BoundsFunc *)(&g_nodeBoundsCallbacks + ((NodeHierarchy *)node)->type * NODE_CALLBACK_STRIDE);
+  if (getBounds != 0) {
+    getBounds(node, &localMin, &localMax);
+    node_copy_front_matrix(node, matrix);
+    matrix_multiply_inverse_rigid_in_place(&matrix, referenceMatrix);
     for (i = 0; i < 8; i++) {
       if (i & 1)
-        corner.x = hi.x;
+        corner.x = localMax.x;
       else
-        corner.x = lo.x;
+        corner.x = localMin.x;
       if (i & 2)
-        corner.y = hi.y;
+        corner.y = localMax.y;
       else
-        corner.y = lo.y;
+        corner.y = localMin.y;
       if (i & 4)
-        corner.z = hi.z;
+        corner.z = localMax.z;
       else
-        corner.z = lo.z;
-      func_0012F7A0(&corner, &matrix);
-      if (param_3[0] < corner.x)
-        param_3[0] = corner.x;
-      if (param_3[1] < corner.y)
-        param_3[1] = corner.y;
-      if (param_3[2] < corner.z)
-        param_3[2] = corner.z;
-      if (param_2[0] > corner.x)
-        param_2[0] = corner.x;
-      if (param_2[1] > corner.y)
-        param_2[1] = corner.y;
-      if (param_2[2] > corner.z)
-        param_2[2] = corner.z;
+        corner.z = localMin.z;
+      func_0012F7A0(corner, matrix);
+      if (maxBounds[0] < corner.x)
+        maxBounds[0] = corner.x;
+      if (maxBounds[1] < corner.y)
+        maxBounds[1] = corner.y;
+      if (maxBounds[2] < corner.z)
+        maxBounds[2] = corner.z;
+      if (minBounds[0] > corner.x)
+        minBounds[0] = corner.x;
+      if (minBounds[1] > corner.y)
+        minBounds[1] = corner.y;
+      if (minBounds[2] > corner.z)
+        minBounds[2] = corner.z;
     }
   }
-  for (child = *(int **)(param_1 + 0x28); child != 0; child = (int *)child[3]) {
-    if ((*((unsigned char *)child + 6) & 8) == 0)
-      node_expand_subtree_bounds(*child, param_2, param_3, param_4);
+  for (child = ((NodeHierarchy *)node)->children; child != 0; child = child->next) {
+    if ((child->flags & NODE_CHILD_SKIP_BOUNDS) == 0)
+      node_expand_subtree_bounds(child->node, minBounds, maxBounds, referenceMatrix);
   }
 }
 
