@@ -1127,19 +1127,19 @@ int func_0008F620(int param_1, int p2, int p3, int p4, int p5, int p6, int p7, i
 
 void _func_0008F740(int value)
 {
-    extern int _D_0033116C;
-    _D_0033116C = (value == 0) ? 0 : (int)&func_0008F620;
+    extern int g_scene_callback;
+    g_scene_callback = (value == 0) ? 0 : (int)&func_0008F620;
 }
 
 void func_0008F760(void)
 {
-  extern int _D_0033116C;
-  _D_0033116C = (int)&func_0008F620;
+  extern int g_scene_callback;
+  g_scene_callback = (int)&func_0008F620;
 }
 
 void func_0008F770(void) {
-    extern int D_0033116C;
-    D_0033116C = 0;
+    extern int g_scene_callback;
+    g_scene_callback = 0;
 }
 extern unsigned int D_00302A14;
 extern unsigned int D_001D27AC;

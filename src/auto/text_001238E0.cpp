@@ -221,7 +221,7 @@ void _func_00123F90(ShadowSlot *shadow)
   int func_00123760(int, int *, unsigned, V3i123 *, float *, float);
   extern CollisionList123 D_0032F710;
   extern int D_00331514, D_00331174;
-  extern int (*D_0033116C)(Caster *, int *, unsigned, int *, unsigned, int, V3i123 *, float *, float);
+  extern int (*g_scene_callback)(Caster *, int *, unsigned, int *, unsigned, int, V3i123 *, float *, float);
   int node_build_render_matrix(...);
   int func_0011BDD0(...);
   int func_00110930(...);
@@ -270,8 +270,8 @@ void _func_00123F90(ShadowSlot *shadow)
       unsigned int num = 0;
       for (unsigned int i = 0; i < count; i++)
         num = func_00123760(nodes[i], items, num, &base, radius, limit);
-      if (D_0033116C)
-        num = D_0033116C(caster, nodes, count, items, num, 0x100, &base, radius, limit);
+      if (g_scene_callback)
+        num = g_scene_callback(caster, nodes, count, items, num, 0x100, &base, radius, limit);
       extern char D_0032F720, D_0032F728, D_0032F730;
       extern int D_0032F718, D_0032F724, D_0032F72C, D_0032F71C, D_0032F714;
       extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
@@ -359,7 +359,7 @@ void shadow_system_init(int texture, int size)
   extern int D_00331180[0x15];
   extern int g_shadowSlotCount, D_00331518;
   extern float D_001E7D50, D_001E7D54, D_001E7D58, D_001E7D60;
-  extern int D_0033116C, D_00331504, D_00331140, D_00331144, D_0033111C, D_0033115C, D_00331148, D_00331160, D_00331164;
+  extern int g_scene_callback, D_00331504, D_00331140, D_00331144, D_0033111C, D_0033115C, D_00331148, D_00331160, D_00331164;
   extern int D_0033136C, D_00331514, D_00331174;
   extern int D_003311A8, D_003311C8, D_003311CC, D_00331184, D_00331198, D_003311AC;
   extern float D_003311D0;
@@ -378,7 +378,7 @@ void shadow_system_init(int texture, int size)
   D_001E7D54 = 0.5f;
   D_001E7D58 = 0.5f;
   D_001E7D60 = 5.0f;
-  D_0033116C = 0;
+  g_scene_callback = 0;
   D_00331504 = 0;
   D_00331140 = 1;
   D_00331144 = 0;

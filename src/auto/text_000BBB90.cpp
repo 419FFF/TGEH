@@ -14,7 +14,7 @@ extern int s_col_area;
 extern int D_00313B60;
 extern int D_00314300;
 extern int g_scene;
-extern int D_0033116C;
+extern int g_scene_callback;
 extern int D_00314B38;
 extern int g_player;
 extern int g_hippodrome_state;

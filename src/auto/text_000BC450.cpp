@@ -15,7 +15,7 @@ extern int s_col_area;
 extern int D_00313B60;
 extern int D_00314300;
 extern int g_scene;
-extern int D_0033116C;
+extern int g_scene_callback;
 extern int D_00314B38;
 extern int g_player;
 extern int g_hippodrome_state;
@@ -260,7 +260,7 @@ void hippodrome_return_to_col_area(void)
   node_unlink(D_00313B60, **(int ***)(D_00313B60 + 0x2c));
   node_link(*(int **)(ent + 0xe0), D_00313B60, 0);
   g_scene = ent;
-  D_0033116C = D_00314300;
+  g_scene_callback = D_00314300;
   func_00124AD0();
   func_00110760(D_00314B38);
   func_0008F610(1);

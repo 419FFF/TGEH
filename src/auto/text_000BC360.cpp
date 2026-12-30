@@ -14,7 +14,7 @@ extern int s_col_area;
 extern int D_00313B60;
 extern int D_00314300;
 extern int g_scene;
-extern int D_0033116C;
+extern int g_scene_callback;
 extern int D_00314B38;
 extern int g_player;
 extern int g_hippodrome_state;
@@ -62,7 +62,7 @@ void func_000BC360(void)
   int mesh_set_subtree_field_124(...);
   extern char s_lightName;
   extern int D_00314B30;
-  extern int D_0033116C;
+  extern int g_scene_callback;
   int func_000BC340(int, int, int, int *);
   __declspec(align(16)) char m[64];
   func_0008F610(0);
@@ -82,7 +82,7 @@ void func_000BC360(void)
   matrix_set_euler_rotation(m, 0x3fc90fd0, 0, 0);
   node_set_matrix(D_00314B38, m, 0);
   func_00124AD0();
-  D_00314300 = D_0033116C;
-  D_0033116C = (int)&func_000BC340;
+  D_00314300 = g_scene_callback;
+  g_scene_callback = (int)&func_000BC340;
   mesh_set_subtree_field_124(D_00314B30, -1);
 }

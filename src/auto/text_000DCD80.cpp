@@ -198,7 +198,7 @@ void func_000DD240(void)
   extern undefined4 D_0031FC38;
   extern undefined4 D_0031FC3C;
   extern undefined4 D_0031FC40;
-  extern undefined4 D_0033116C;
+  extern undefined4 g_scene_callback;
   extern undefined4 D_0031FC44;
   int func_00124AD0(...);
   int find_object_by_name(...);
@@ -235,7 +235,7 @@ void func_000DD240(void)
   func_00110760(D_0031FC38);
   func_00110760(D_0031FC3C);
   func_00110760(D_0031FC40);
-  D_0033116C = D_0031FC44;
+  g_scene_callback = D_0031FC44;
   if (D_00312D8C != 0) {
     node_set_enabled(D_00312D8C,1);
   }
@@ -519,7 +519,7 @@ extern undefined4 D_0031FC38;
 extern undefined4 D_0031FC3C;
 extern undefined4 D_0031FC40;
 extern undefined4 D_0031FC44;
-extern undefined4 D_0033116C;
+extern undefined4 g_scene_callback;
 #define D_001D7908 ((char *)&D_001D7908)
 #define D_001DB628 ((char *)&D_001DB628)
 #define D_001DB640 ((char *)&D_001DB640)
@@ -555,7 +555,7 @@ extern undefined4 D_0033116C;
 #define D_0031FC3C (*(int *)&D_0031FC3C)
 #define D_0031FC40 (*(int *)&D_0031FC40)
 #define D_0031FC44 (*(int *)&D_0031FC44)
-#define D_0033116C (*(int *)&D_0033116C)
+#define g_scene_callback (*(int *)&g_scene_callback)
 /* 2 functions from 0x000DDB30 to 0x000DEA15, found by Ghidra. */
 struct V3_000DDB30 { int x, y, z; };
 
@@ -843,8 +843,8 @@ void _func_000DDB30(void) {
     obj = *(int *)(D_0031E760 + 0x2c);
     func_0010FB70(obj, D_0031FC38, 3);
     func_0010FB70(obj, D_0031FC3C, 3);
-    D_0031FC44 = D_0033116C;
-    D_0033116C = (int)&func_000DD4A0;
+    D_0031FC44 = g_scene_callback;
+    g_scene_callback = (int)&func_000DD4A0;
     if (D_00312D8C != 0)
         node_set_enabled(D_00312D8C, 0);
     func_00110300(*(int *)(D_0031E7F0 + 0x2c), D_001DB764, 0x18);
@@ -1086,7 +1086,7 @@ done:
 #undef D_0031FC3C
 #undef D_0031FC40
 #undef D_0031FC44
-#undef D_0033116C
+#undef g_scene_callback
 
 extern float D_0031EA70;
 #define D_0031EA8C (*(char * *)&D_0031EA8C)

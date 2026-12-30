@@ -94,7 +94,7 @@ void func_000D3A60(void)
   extern int D_0031ADC0, D_0031ADC4, D_0031ADC8, D_0031ADD0, D_0031ADD4;
   extern float D_0031ADCC, D_0031ACAC;
   // the hook that lists what a caster may hit; the old one is kept to put back later
-  extern int (*D_0033116C)(int, int, int, int *), (*D_0031B848)(int, int, int, int *);
+  extern int (*g_scene_callback)(int, int, int, int *), (*D_0031B848)(int, int, int, int *);
   int func_000D39E0(int, int, int, int *);
   extern int D_0031B7D0, D_0031B7D4, D_0031B7E0, D_0031B7E4, D_0031B7E8, D_0031B7CC, D_0031ACA4, D_0031ACA8;
   extern int D_0031B7DC, D_0031B7D8, D_0031B7C4, D_0031ADDC, D_0031ADD8, D_0031ADE4, D_0031ADE0;
@@ -257,8 +257,8 @@ void func_000D3A60(void)
   func_0012F120(lightMatrix);
   matrix_set_euler_rotation(lightMatrix, D_001E52E4, D_001E52E8, 0.0f);
   node_set_matrix(D_0031B844, lightMatrix, 0);
-  D_0031B848 = D_0033116C;
-  D_0033116C = func_000D39E0;
+  D_0031B848 = g_scene_callback;
+  g_scene_callback = func_000D39E0;
 
   sound = func_001031C0(D_0031ACB4, "shoepulley");
   func_001031A0(sound, 0);

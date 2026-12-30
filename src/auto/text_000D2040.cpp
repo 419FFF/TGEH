@@ -408,7 +408,7 @@ void func_000D2A00(void)
   extern undefined4 D_00308158;
   int func_00110760(...);
   extern undefined4 D_0031B844;
-  extern undefined4 D_0033116C;
+  extern undefined4 g_scene_callback;
   extern undefined4 D_0031B848;
   int func_00124AD0(...);
   int func_00101110(...);
@@ -435,7 +435,7 @@ void func_000D2A00(void)
     func_00107C40(D_003251DC,D_00308158,D_00308158);
   }
   func_00110760(D_0031B844);
-  D_0033116C = D_0031B848;
+  g_scene_callback = D_0031B848;
   func_00124AD0();
   func_00101110(D_00313B54);
   func_001052A0();
