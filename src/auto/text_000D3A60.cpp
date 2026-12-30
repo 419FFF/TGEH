@@ -124,7 +124,7 @@ void func_000D3A60(void)
   void func_000A2810(void);
   void func_0012E750(void *);
   void func_0002D7B0(int, int);
-  void func_0009C1F0(int, int);
+  void mesh_set_subtree_field_124(int, int);
   int light_create(const char *, void *);
   void light_set_mask(int, int);
   int func_001031C0(int, const char *);
@@ -239,7 +239,7 @@ void func_000D3A60(void)
   func_0002D7B0(D_00307DF8, 1);
   *(unsigned short *)&D_0031151E |= 2;
   D_002EECA0 = 0;
-  func_0009C1F0(D_0031ACB0, -1);
+  mesh_set_subtree_field_124(D_0031ACB0, -1);
 
   void *memset(void *, int, unsigned int);
   Light_000D3A60 light;

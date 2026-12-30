@@ -150,7 +150,7 @@ void func_000A9660(void)
   void node_unlink(...);
   char *find_area_by_name(...);
   void node_link(...);
-  void func_0009C1F0(...);
+  void mesh_set_subtree_field_124(...);
   char *find_object_by_name(...);
   void func_0010FB70(...);
   void object_activate(...);
@@ -196,7 +196,7 @@ void func_000A9660(void)
   node_unlink(D_00313158, **(int **)(D_00313158 + 0x2c));
   node_link(*(int *)(find_area_by_name(D_001D7F70) + 0xe0), D_00313158, 8);
   node_link(*(int *)(find_area_by_name(D_001D289C) + 0xe0), D_00313158, 8);
-  func_0009C1F0(D_00313158, -5);
+  mesh_set_subtree_field_124(D_00313158, -5);
   char *obj = find_object_by_name(D_001D7F58);
   int tex = *(int *)(find_object_by_name(D_001D7F58) + 0x2c);
   func_0010FB70(D_00313158, tex, 3);

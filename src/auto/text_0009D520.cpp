@@ -198,7 +198,7 @@ void _func_0009DAF0(int param_1)
   int set_asset_path(...);
   int model_load_file(...);
   int func_00110170(...);
-  int func_0009C1F0(...);
+  int mesh_set_subtree_field_124(...);
   char **name;
   float *prop;
   LoadParams params;
@@ -234,15 +234,15 @@ void _func_0009DAF0(int param_1)
     set_asset_path(cwd);
     prop = (float *)func_0009C7A0(obj, &D_001D73F8, 0);
     if (prop != 0)
-      func_0009C1F0(*(int *)(obj + 0x2c), (int)*prop);
+      mesh_set_subtree_field_124(*(int *)(obj + 0x2c), (int)*prop);
     if (params.keep == 0)
       func_00110170(*(int *)(obj + 0x2c));
     prop = (float *)func_0009C7A0(obj, &D_001D73F8, 0);
     if (prop != 0) {
       if (*prop < 0.5f)
-        func_0009C1F0(*(int *)(obj + 0x2c), -1);
+        mesh_set_subtree_field_124(*(int *)(obj + 0x2c), -1);
       else
-        func_0009C1F0(*(int *)(obj + 0x2c), (int)*prop);
+        mesh_set_subtree_field_124(*(int *)(obj + 0x2c), (int)*prop);
     }
   }
 }

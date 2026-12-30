@@ -16,7 +16,7 @@ void model_acquire_animation_slot(int param_1)
   extern int g_meshNodeType;
   float func_000A2310(...);
   int model_release_animation_slot(...);
-  int func_0009C1F0(...);
+  int mesh_set_subtree_field_124(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
   int node_link(...);
@@ -75,7 +75,7 @@ void model_acquire_animation_slot(int param_1)
   iVar5 = iVar5 + uVar4 * 0x40;
   *(int *)(iVar5 + 0x6c) = param_1;
   *(unsigned int *)(param_1 + 0x118) = uVar4;
-  func_0009C1F0(*(int *)(iVar5 + 0x30), local_60);
+  mesh_set_subtree_field_124(*(int *)(iVar5 + 0x30), local_60);
   node_set_enabled(*(int *)(iVar5 + 0x30), 1);
   node_set_matrix(*(int *)(iVar5 + 0x30), local_50, 0);
   node_commit_matrix(*(int *)(iVar5 + 0x30));

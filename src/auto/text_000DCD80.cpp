@@ -643,7 +643,7 @@ void _func_000DDB30(void) {
     int func_0009D780(int);
     int func_0011BED0(void);
     int func_0009D9E0(int);
-    int func_0009C1F0(int, int);
+    int mesh_set_subtree_field_124(int, int);
     int func_000D52C0(void *, char *, void *);
     int *object_get_property(int, char *, int);
     int func_0006B5A0(int, char *);
@@ -702,20 +702,20 @@ void _func_000DDB30(void) {
     func_0009D9E0(find_object_by_name(D_001D7908));
     func_000688D0();
     D_0031E6D0 = find_object_by_name(D_001DB830);
-    func_0009C1F0(*(int *)(D_0031E6D0 + 0x2c), 0xfffffff);
+    mesh_set_subtree_field_124(*(int *)(D_0031E6D0 + 0x2c), 0xfffffff);
     func_000D52C0(&D_0031E6D0, D_001DB820, &D_0031E6D0);
     D_0031FC28 = *object_get_property(D_0031E6D0, D_001DB814, 0);
     D_0031FC2C = *object_get_property(D_0031E6D0, D_001D32B4, 0);
     D_0031FB80 = find_object_by_name(D_001DB7F8);
     func_000D52C0(&D_0031FB80, D_001D5814, &D_0031FB80);
     D_0031E760 = find_object_by_name(D_001DB7E0);
-    func_0009C1F0(*(int *)(D_0031E760 + 0x2c), 0xfffffff);
+    mesh_set_subtree_field_124(*(int *)(D_0031E760 + 0x2c), 0xfffffff);
     func_000D52C0(&D_0031E760, D_001D748C, &D_0031E760);
     func_0006B5A0(D_0031E760, D_001D3CC4);
     D_0031EA60 = *object_get_property(D_0031E760, D_001DB7D8, 0);
     D_0031EA64 = *object_get_property(D_0031E760, D_001DB7D0, 0);
     D_0031E930 = find_object_by_name(D_001DB7AC);
-    func_0009C1F0(*(int *)(D_0031E930 + 0x2c), 0xfffffff);
+    mesh_set_subtree_field_124(*(int *)(D_0031E930 + 0x2c), 0xfffffff);
     func_000D52C0(&D_0031E930, D_001DB7A0, &D_0031E930);
     func_0006B5A0(D_0031E930, D_001D3CC4);
     D_0031E9D0 = func_00110300(D_0031E934, D_001DB794, 0x18);
@@ -723,7 +723,7 @@ void _func_000DDB30(void) {
     node_set_enabled(D_0031E9D0, 0);
     D_0031EA90 = 0;
     D_0031E7F0 = find_object_by_name(D_001DB770);
-    func_0009C1F0(*(int *)(D_0031E7F0 + 0x2c), 0xfffffff);
+    mesh_set_subtree_field_124(*(int *)(D_0031E7F0 + 0x2c), 0xfffffff);
     func_000D52C0(&D_0031E7F0, D_001DB764, &D_0031E7F0);
     func_000D52C0(&D_0031E760, D_001DB758, &D_0031E890);
     func_0006B5A0(D_0031E7F0, D_001D3CC4);
@@ -733,7 +733,7 @@ void _func_000DDB30(void) {
     do {
         func_0013E469(buf, D_001DB740, i);
         *(int *)p = find_object_by_name(buf);
-        func_0009C1F0(*(int *)(*(int *)p + 0x2c), 0xfffffff);
+        mesh_set_subtree_field_124(*(int *)(*(int *)p + 0x2c), 0xfffffff);
         func_0013E469(buf, D_001D748C);
         func_000D52C0(p, buf, p);
         func_0006B5A0(*(int *)p, D_001D3CC4);

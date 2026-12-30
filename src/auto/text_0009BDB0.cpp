@@ -163,7 +163,7 @@ void _func_0009BF40(BoundsObj *obj)
     obj->radius = vec3_length(obj->size);
 }
 
-void func_0009C1F0(int param_1, undefined4 param_2)
+void mesh_set_subtree_field_124(int param_1, undefined4 param_2)
 {
   extern undefined4 g_meshNodeType;
   int func_0011AF70(...);
@@ -175,7 +175,7 @@ void func_0009C1F0(int param_1, undefined4 param_2)
   for (puVar1 = *(undefined4 **)(param_1 + 0x28); puVar1 != (undefined4 *)0x0;
       puVar1 = (undefined4 *)puVar1[3]) {
     if ((*(byte *)((int)puVar1 + 6) & 8) == 0) {
-      func_0009C1F0(*puVar1,param_2);
+      mesh_set_subtree_field_124(*puVar1,param_2);
     }
   }
   return;

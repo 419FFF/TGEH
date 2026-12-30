@@ -403,7 +403,7 @@ void func_0002D7B0(int actor, char with_fade)
 {
   extern int func_0002D720(...);
   extern int func_0006F7F0(...);
-  extern int func_0009C1F0(...);
+  extern int mesh_set_subtree_field_124(...);
   extern int func_00089430(...);
   extern int func_00089320(...);
   extern int func_00103210(...);
@@ -455,7 +455,7 @@ void func_0002D7B0(int actor, char with_fade)
         }
       }
     }
-    func_0009C1F0(*(int *)(actor + 0x2c), 0);
+    mesh_set_subtree_field_124(*(int *)(actor + 0x2c), 0);
     D_002EDBF5 = func_00089430();
     func_00089320(0, 1);
     func_0013E469(name, &D_001D3BCC, *(int *)(D_00307DF8 + 0xc), &D_001D3BE4);

@@ -59,7 +59,7 @@ void func_000BC360(void)
   int func_0012F120(...);
   int func_0012FE20(...);
   int node_set_matrix(...);
-  int func_0009C1F0(...);
+  int mesh_set_subtree_field_124(...);
   extern char s_lightName;
   extern int D_00314B30;
   extern int D_0033116C;
@@ -84,5 +84,5 @@ void func_000BC360(void)
   func_00124AD0();
   D_00314300 = D_0033116C;
   D_0033116C = (int)&func_000BC340;
-  func_0009C1F0(D_00314B30, -1);
+  mesh_set_subtree_field_124(D_00314B30, -1);
 }

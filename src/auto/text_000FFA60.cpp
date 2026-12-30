@@ -289,7 +289,7 @@ int __cdecl func_00100540(int arg)
     int __cdecl node_unlink(int, int);
     int __cdecl func_0011BDD0(int, int);
     int __cdecl node_link(int, int, int);
-    int __cdecl func_0009C1F0(int, int);
+    int __cdecl mesh_set_subtree_field_124(int, int);
     int __cdecl func_0013EB10(int, int, int);
     unsigned int i, j, k;
     int *s;
@@ -313,7 +313,7 @@ int __cdecl func_00100540(int arg)
     (*(short *)(*(int *)(e + 0xe0) + 0x2a))--;
     for (k = 0; k < D_00324AF8; k++)
         node_link(*(int *)((char *)D_00324968[k] + 0xe0), e, 8);
-    func_0009C1F0(e, -1);
+    mesh_set_subtree_field_124(e, -1);
     func_0013EB10(s[0x280 / 4] + j * 0x18, s[0x280 / 4] + j * 0x18 + 0x18, (s[0x27c / 4] - j - 1) * 0x18);
     s[0x27c / 4]--;
     return e;

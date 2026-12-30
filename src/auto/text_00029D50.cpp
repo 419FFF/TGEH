@@ -18,7 +18,7 @@ void func_00029D50(int actor)
   extern unsigned int g_meshNodeType;
   float func_000A2310(...);
   int func_00029CB0(...);
-  int func_0009C1F0(...);
+  int mesh_set_subtree_field_124(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
   int node_link(...);
@@ -76,7 +76,7 @@ void func_00029D50(int actor)
   list = list + slot * 0x40;
   *(int *)(list + 0x6c) = actor;
   *(unsigned int *)(state + 0xd0) = slot;
-  func_0009C1F0(*(int *)(list + 0x30), anim);
+  mesh_set_subtree_field_124(*(int *)(list + 0x30), anim);
   node_set_enabled(*(int *)(list + 0x30), 1);
   node_set_matrix(*(int *)(list + 0x30), &xform, 0);
   node_commit_matrix(*(int *)(list + 0x30));

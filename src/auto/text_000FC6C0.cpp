@@ -373,8 +373,8 @@ unsigned char func_000FD1B0(unsigned int a,int* p){extern int func_001060A0(...)
 
 unsigned char func_000FD1F0(int unused, int **args)
 {
-    void func_0009C1F0(int, unsigned int);
-    func_0009C1F0(*(int *)(*args + 0x2c / 4), (unsigned int)*(float *)args[3]);
+    void mesh_set_subtree_field_124(int, unsigned int);
+    mesh_set_subtree_field_124(*(int *)(*args + 0x2c / 4), (unsigned int)*(float *)args[3]);
     return 1;
 }
 

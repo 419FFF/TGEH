@@ -8,7 +8,7 @@ extern char _D_002EDBF4, _D_002EDBF5, _D_00307D6C;
 extern int _D_002EDBE0, _D_002EDBE4, _D_002EDBE8, _D_002EDBF0;
 
 #pragma optimize("y", on)
-extern void __cdecl _func_0009C1F0(int, int);
+extern void __cdecl mesh_set_subtree_field_124(int, int);
 extern void __cdecl node_set_enabled(int, int);
 extern void __cdecl _func_00099EB0(int);
 extern void __cdecl node_set_opacity(int, float, int);
@@ -75,7 +75,7 @@ void func_0002E990(int param_1, char param_2)
   extern int g_player;
   extern unsigned int g_meshNodeType;
   int light_create(...), light_set_mask(...), func_00088840(...), func_0010FB70(...);
-  int func_0009C1F0(...), func_00088900(...), node_unlink(...);
+  int mesh_set_subtree_field_124(...), func_00088900(...), node_unlink(...);
   int *piVar1;
   int iVar2;
   unsigned int uVar3;
@@ -112,7 +112,7 @@ void func_0002E990(int param_1, char param_2)
         }
       }
       func_0010FB70(*(int *)(g_player + 0x2c), D_002EEAB8, 3);
-      func_0009C1F0(*(int *)(g_player + 0x2c), -9);
+      mesh_set_subtree_field_124(*(int *)(g_player + 0x2c), -9);
     } else {
       for (piVar1 = *(int **)(*(int *)(g_player + 0x2c) + 0x28); piVar1 != 0; piVar1 = (int *)piVar1[3]) {
         if (*(unsigned char *)(*piVar1 + 0x22) == g_meshNodeType) {
@@ -120,7 +120,7 @@ void func_0002E990(int param_1, char param_2)
         }
       }
       node_unlink(*(int *)(g_player + 0x2c), D_002EEAB8);
-      func_0009C1F0(*(int *)(g_player + 0x2c), 0);
+      mesh_set_subtree_field_124(*(int *)(g_player + 0x2c), 0);
     }
     D_002EEABC = param_2;
   }

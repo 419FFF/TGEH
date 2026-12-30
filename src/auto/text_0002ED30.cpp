@@ -535,7 +535,7 @@ void func_0002FAB0(char *obj)
   int func_000A4010(...);
   int object_start_reaction_timer(...);
   int node_set_opacity(...);
-  int func_0009C1F0(...);
+  int mesh_set_subtree_field_124(...);
   int func_0006EC00(...);
   int node_copy_front_matrix(...);
   int MatrixStore(...);
@@ -614,7 +614,7 @@ void func_0002FAB0(char *obj)
     func_000A4010(9);
   object_start_reaction_timer(obj + 0x150, 0x3f800000, 0, 0);
   node_set_opacity(*(int *)(obj + 0x2c), 0x3f800000, 1);
-  func_0009C1F0(*(int *)(obj + 0x2c), 0);
+  mesh_set_subtree_field_124(*(int *)(obj + 0x2c), 0);
   func_0006EC00(0x40000000);
   node_copy_front_matrix(*(int *)(obj + 0x2c), data + 0x10);
   MatrixStore(data + 0x50, data + 0x10);
