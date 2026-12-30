@@ -17,7 +17,7 @@ extern unsigned int _D_0037C2E0;
 extern unsigned int _D_0037C300[];
 extern int func_001414C5(...);
 extern int crt_errno_ptr(...);
-extern int func_001460DF(...);
+extern int crt_doserrno_ptr(...);
 extern "C" int __stdcall func_0010BAA0(unsigned int, void *, unsigned int, unsigned int *, void *);
 extern int func_0010AA7B(...);
 extern int func_001460E8(...);
@@ -85,13 +85,13 @@ void func_001470A9(void)
 
 #pragma optimize("", on)
 int crt_errno_ptr(...);
-int _func_001460DF(...);
+int crt_doserrno_ptr(...);
 int _func_0013EF1F(...);
 #pragma optimize("s", on)
 int _func_001470B1(void)
 {
   *(int *)crt_errno_ptr() = 9;
-  *(int *)_func_001460DF() = 0;
+  *(int *)crt_doserrno_ptr() = 0;
   return -1;
 }
 #pragma optimize("", on)
@@ -107,7 +107,7 @@ int func_001471CD()
 {
     void func_0013EF1F();
     *(int *)crt_errno_ptr() = 9;
-    *(int *)func_001460DF() = 0;
+    *(int *)crt_doserrno_ptr() = 0;
     return ((int (__fastcall *)(int))func_0013EF1F)(-1);
 }
 #pragma optimize("", on)

@@ -562614,6 +562614,7 @@
   "func_0013F294": "crt_strnicmp",
   "func_00145235": "crt_write_nolock",
   "func_001460D6": "crt_errno_ptr",
+  "func_001460DF": "crt_doserrno_ptr",
   "func_00147B97": "xbox_file_time_to_system_time",
   "func_001480BA": "RtlUnwind",
   "func_00148220": "archive_open",

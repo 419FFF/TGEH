@@ -619,7 +619,7 @@ int crt_errno_ptr(void)
   return iVar1 + 8;
 }
 
-int func_001460DF(void)
+int crt_doserrno_ptr(void)
 {
   int func_00142880(...);
   int iVar1;
