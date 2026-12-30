@@ -4,7 +4,7 @@
 
 struct Plr { int d[0x7c]; };
 struct BC360Params { int kind; float color[3]; int flags0; float flags1; float scale; float tail[2]; };
-extern int* D_00314414;
+extern int* g_hippodrome_kart_object;
 extern int s_grind_wall_sfx;
 extern int D_003251A8;
 extern int D_00314BD4;
@@ -184,11 +184,11 @@ void func_000BBB90(void)
   for (i = 0; i < 4; i++)
   {
     SLOT(D_0031441C, i) = object_find_descendant(SLOT(D_00314410, i), &D_001D9360);
-    SLOT(D_00314414, i) = object_find_descendant(SLOT(D_00314410, i), &D_001D9358);
+    SLOT(g_hippodrome_kart_object, i) = object_find_descendant(SLOT(D_00314410, i), &D_001D9358);
     SLOT(D_00314418, i) = object_find_descendant(SLOT(D_00314410, i), &D_001D9350);
-    SLOT(D_00314420, i) = object_find_descendant(SLOT(D_00314414, i), &D_001D9348);
+    SLOT(D_00314420, i) = object_find_descendant(SLOT(g_hippodrome_kart_object, i), &D_001D9348);
     SLOT(D_00314424, i) = object_find_descendant(SLOT(D_00314418, i), &D_001D9348);
-    node_copy_front_matrix(*((int *) (SLOT(D_00314414, i) + 0x2c)), (&D_003143D0) + (i * 0x1f0));
+    node_copy_front_matrix(*((int *) (SLOT(g_hippodrome_kart_object, i) + 0x2c)), (&D_003143D0) + (i * 0x1f0));
     *((char *) (SLOT(D_0031441C, i) + 0x14)) = 0;
     func_001100D0(*((int *) (SLOT(D_00314420, i) + 0x2c)), m1);
     SLOT(D_00314428, i) = *((int *) (&m1[12]));

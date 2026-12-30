@@ -8,7 +8,7 @@
 // resulting matrices back to the two linked nodes.
 static __declspec(noinline) void func_000BB020(int index)
 {
-    extern char D_00314374[], D_0031436C[], D_00314398[], D_00314414[], D_00314420[], D_003143AC[], D_00314438[], D_00314418[];
+    extern char D_00314374[], D_0031436C[], D_00314398[], g_hippodrome_kart_object[], D_00314420[], D_003143AC[], D_00314438[], D_00314418[];
     extern char D_0031443C[], D_00314440[];
     int func_000475E0(float *, float *, void *, float, void *);
     int node_set_matrix(...), node_copy_front_matrix(...), func_0012F120(...), func_0012FCF0(float *, float);
@@ -27,7 +27,7 @@ static __declspec(noinline) void func_000BB020(int index)
     v[1] = 0.0f;
     v[2] = 0.0f;
     func_000475E0(m, v, D_00314374 + off, -*(float *)(D_0031436C + off), D_00314398 + off);
-    node_set_matrix(*(int *)(*(int *)(D_00314414 + off) + 0x2c), m, 0);
+    node_set_matrix(*(int *)(*(int *)(g_hippodrome_kart_object + off) + 0x2c), m, 0);
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 0.0f;
@@ -64,7 +64,7 @@ static __declspec(noinline) void func_000BB020(int index)
 }
 void func_000BB220(int i)
 {
-    extern char D_00314370[], D_00314544[], D_003143A4[], D_00314414[];
+    extern char D_00314370[], D_00314544[], D_003143A4[], g_hippodrome_kart_object[];
     extern char D_001D91F4[], D_001D91E4[];
     int sound_find(...);
     int sound_play(...);
@@ -76,10 +76,10 @@ void func_000BB220(int i)
         return;
     }
     if (*(float *)(D_003143A4 + o) >= 4.0f && *(float *)(D_003143A4 + o) <= 7.0f) {
-        sound_play(sound_find(*(int *)(D_00314414 + o), D_001D91F4), 0);
+        sound_play(sound_find(*(int *)(g_hippodrome_kart_object + o), D_001D91F4), 0);
         return;
     }
-    sound_play(sound_find(*(int *)(D_00314414 + o), D_001D91E4), 0);
+    sound_play(sound_find(*(int *)(g_hippodrome_kart_object + o), D_001D91E4), 0);
 }
 #pragma optimize("", on)
 
@@ -93,22 +93,22 @@ void update_slot_anim(int slot)
     void anim_play(int, int, int, int, int, float);
     void func_000A23B0(int, float);
     int floor_float_to_int(float);
-    extern char D_00314414[], D_00314370[], D_00314394[], D_00314544[], sAnimationFramesStand[], D_001D2ACC[];
+    extern char g_hippodrome_kart_object[], D_00314370[], D_00314394[], D_00314544[], sAnimationFramesStand[], D_001D2ACC[];
     extern float frame_time;
     struct Range { unsigned int start, end; int speed; } *range;
     int slot_off = slot * 0x1f0;
-    float frame = func_000A2310(*(int *)(D_00314414 + slot_off) + 0x64);
+    float frame = func_000A2310(*(int *)(g_hippodrome_kart_object + slot_off) + 0x64);
 
     if (*(float *)(D_00314370 + slot_off) < 100.0f) {
-        range = (Range *)object_get_property(*(int *)(D_00314414 + slot_off), sAnimationFramesStand, 0);
+        range = (Range *)object_get_property(*(int *)(g_hippodrome_kart_object + slot_off), sAnimationFramesStand, 0);
         if ((float)range->start > frame || (float)range->end < frame)
-            anim_play(*(int *)(D_00314414 + slot_off) + 0x64, 2, range->start, range->end, range->speed, 0.2f);
+            anim_play(*(int *)(g_hippodrome_kart_object + slot_off) + 0x64, 2, range->start, range->end, range->speed, 0.2f);
         return;
     }
-    range = (Range *)object_get_property(*(int *)(D_00314414 + slot_off), D_001D2ACC, 0);
+    range = (Range *)object_get_property(*(int *)(g_hippodrome_kart_object + slot_off), D_001D2ACC, 0);
     if ((float)range->start > frame || (float)range->end < frame)
-        anim_play(*(int *)(D_00314414 + slot_off) + 0x64, 2, range->start, range->end, range->speed, 0.2f);
-    func_000A23B0(*(int *)(D_00314414 + slot_off) + 0x64, *(float *)(D_00314370 + slot_off) * 0.01f);
+        anim_play(*(int *)(g_hippodrome_kart_object + slot_off) + 0x64, 2, range->start, range->end, range->speed, 0.2f);
+    func_000A23B0(*(int *)(g_hippodrome_kart_object + slot_off) + 0x64, *(float *)(D_00314370 + slot_off) * 0.01f);
     float speed = *(float *)(D_00314370 + slot_off);
     if (speed > 2000.0f)
         speed = 2000.0f;
@@ -216,7 +216,7 @@ void _func_000BB700(int index)
     float func_00131760(void);
     int sound_find(...);
     int sound_play(...);
-    extern char D_0031441C[], D_003143AC[], D_00314424[], D_00314504[], D_0031451C[], D_00314518[], D_00314514[], D_00314414[];
+    extern char D_0031441C[], D_003143AC[], D_00314424[], D_00314504[], D_0031451C[], D_00314518[], D_00314514[], g_hippodrome_kart_object[];
     extern char D_0000FFFF[], D_001D9204[];
     extern int g_hippodrome_state;
     extern float frame_time;
@@ -237,7 +237,7 @@ void _func_000BB700(int index)
                 if (*(float *)(D_0031451C + o) > -1.5f) {
                     func_000A1D10(*(int *)(D_00314514 + o), 2, 0, D_0000FFFF, 30.0f, 0.0f);
                     *(float *)(D_0031451C + o) = func_00131760() * 5.0f + 3.0f;
-                    sound_play(sound_find(*(int *)(D_00314414 + o), D_001D9204), 0);
+                    sound_play(sound_find(*(int *)(g_hippodrome_kart_object + o), D_001D9204), 0);
                 } else {
                     func_000A1D10(*(int *)(D_00314518 + o), 1, 0, D_0000FFFF, 24.0f, 0.0f);
                     *(float *)(D_0031451C + o) += 1.0f;
@@ -253,7 +253,7 @@ void _func_000BB700(int index)
     }
 }
 
-void func_000BB8E0(int index) { extern char D_00314B60, D_0031453F[], D_003143B0[], D_00314414[], D_00314418[], D_0031441C[], s_grind_wall_sfx[]; extern float D_001D333C, float_1_0; int node_commit_matrix(...); float vec3_length(...); int func_001031A0(int, float); int sound_find(...); float v; func_000BB020(index); update_slot_anim(index); func_000BB480(index); _func_000BB700(index); if (D_00314B60) { int o = index * 0x1f0; node_commit_matrix(*(int *)(*(int *)(D_00314414 + o) + 0x2c)); node_commit_matrix(*(int *)(*(int *)(D_00314418 + o) + 0x2c)); node_commit_matrix(*(int *)(*(int *)(D_0031441C + o) + 0x2c)); } index *= 0x1f0; if (D_0031453F[index]) { v = vec3_length(D_003143B0 + index) * D_001D333C; if (v > float_1_0) v = 1.0f; } else v = 0.0f; func_001031A0(sound_find(*(int *)(D_00314414 + index), s_grind_wall_sfx), v); }
+void func_000BB8E0(int index) { extern char D_00314B60, D_0031453F[], D_003143B0[], g_hippodrome_kart_object[], D_00314418[], D_0031441C[], s_grind_wall_sfx[]; extern float D_001D333C, float_1_0; int node_commit_matrix(...); float vec3_length(...); int func_001031A0(int, float); int sound_find(...); float v; func_000BB020(index); update_slot_anim(index); func_000BB480(index); _func_000BB700(index); if (D_00314B60) { int o = index * 0x1f0; node_commit_matrix(*(int *)(*(int *)(g_hippodrome_kart_object + o) + 0x2c)); node_commit_matrix(*(int *)(*(int *)(D_00314418 + o) + 0x2c)); node_commit_matrix(*(int *)(*(int *)(D_0031441C + o) + 0x2c)); } index *= 0x1f0; if (D_0031453F[index]) { v = vec3_length(D_003143B0 + index) * D_001D333C; if (v > float_1_0) v = 1.0f; } else v = 0.0f; func_001031A0(sound_find(*(int *)(g_hippodrome_kart_object + index), s_grind_wall_sfx), v); }
 
 void func_000BB9B0(void)
 {
@@ -273,14 +273,14 @@ void func_000BBA00(void) { extern float D_00314358,frame_time,D_00314B58,float_0
 void func_000BBAD0(void)
 {
     extern float D_00314B5C, D_0031436C;
-    extern char *D_00314414;
+    extern char *g_hippodrome_kart_object;
     extern int D_00313B60;
     int node_copy_front_matrix(...), func_0012F0F0(...), func_0012FCF0(float *, float), func_0012F120(...), func_0012FC50(...), matrix_multiply(...), node_set_matrix(...);
     __declspec(align(16)) float m[16];
     __declspec(align(16)) float a[16];
     __declspec(align(16)) float out[16];
     D_00314B5C = (D_0031436C - D_00314B5C) * 0.2f + D_00314B5C;
-    node_copy_front_matrix(*(int *)(D_00314414 + 0x2c), a);
+    node_copy_front_matrix(*(int *)(g_hippodrome_kart_object + 0x2c), a);
     func_0012F0F0(a);
     func_0012FCF0(a, D_00314B5C);
     func_0012F120(m);

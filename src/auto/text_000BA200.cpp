@@ -234,7 +234,7 @@ void func_000BA7E0(int slot)
 {
   extern unsigned char D_0031453C, D_0031453E, D_0031453D, D_00314540;
   int node_copy_front_matrix(...);
-  extern unsigned char D_0031444C, D_00314464, D_00314480, D_003144C0, D_00314378, D_00314414, D_00314418;
+  extern unsigned char D_0031444C, D_00314464, D_00314480, D_003144C0, D_00314378, g_hippodrome_kart_object, D_00314418;
   int func_0012F120(...);
   int func_0012FCF0(...);
   int matrix_multiply(...);
@@ -293,7 +293,7 @@ void func_000BA7E0(int slot)
   (&D_0031453D)[slot] = 0;
   (&D_00314540)[slot] = 0;
   if ((&D_0031453C)[slot] != 0 && was_near_a == 0) {
-    func_00103990(func_001031C0(*(int *)(&D_00314414 + slot), &D_001D91C4), 0);
+    func_00103990(func_001031C0(*(int *)(&g_hippodrome_kart_object + slot), &D_001D91C4), 0);
     (&D_0031453D)[slot] = 1;
     effect_set_x_rotation_minus_90(m1);
     effect_set_x_rotation_minus_90(m2);
@@ -301,7 +301,7 @@ void func_000BA7E0(int slot)
     effect_start(&D_001D7040, *(int *)(&D_00314418 + slot), m2, 0, 0);
   }
   if ((&D_0031453E)[slot] != 0 && was_near_b == 0) {
-    func_00103990(func_001031C0(*(int *)(&D_00314414 + slot), &D_001D91B8), 0);
+    func_00103990(func_001031C0(*(int *)(&g_hippodrome_kart_object + slot), &D_001D91B8), 0);
     (&D_00314540)[slot] = 1;
     effect_set_x_rotation_minus_90(m1);
     effect_set_x_rotation_minus_90(m2);
@@ -311,7 +311,7 @@ void func_000BA7E0(int slot)
 }
 
 #pragma optimize("p", on)
-void func_000BAAF0(int p,unsigned char flag){extern unsigned char D_00314500; extern float D_003143B0,D_003143B8; extern int D_00314B54,D_00314414,D_001D91D4; int sound_find(...); int sound_play(...); if(!*(float*)((char*)&D_00314500+p*0x1f0)){*(float*)((char*)&D_003143B0+p*0x1f0)*=0.9f; *(u32*)((char*)&D_00314500+p*0x1f0)=0x3f800000; *(float*)((char*)&D_003143B8+p*0x1f0)*=0.9f; if(flag)sound_play(sound_find(*(int*)((char*)&D_00314414+D_00314B54*0x1f0),&D_001D91D4),0);}}
+void func_000BAAF0(int p,unsigned char flag){extern unsigned char D_00314500; extern float D_003143B0,D_003143B8; extern int D_00314B54,g_hippodrome_kart_object,D_001D91D4; int sound_find(...); int sound_play(...); if(!*(float*)((char*)&D_00314500+p*0x1f0)){*(float*)((char*)&D_003143B0+p*0x1f0)*=0.9f; *(u32*)((char*)&D_00314500+p*0x1f0)=0x3f800000; *(float*)((char*)&D_003143B8+p*0x1f0)*=0.9f; if(flag)sound_play(sound_find(*(int*)((char*)&g_hippodrome_kart_object+D_00314B54*0x1f0),&D_001D91D4),0);}}
 #pragma optimize("", on)
 void func_000BAB70(int a, int b)
 {

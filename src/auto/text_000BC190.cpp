@@ -4,7 +4,7 @@
 
 struct Plr { int d[0x7c]; };
 struct BC360Params { int kind; float color[3]; int flags0; float flags1; float scale; float tail[2]; };
-extern int* D_00314414;
+extern int* g_hippodrome_kart_object;
 extern int s_grind_wall_sfx;
 extern int D_003251A8;
 extern int D_00314BD4;

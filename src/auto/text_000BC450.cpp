@@ -5,7 +5,7 @@
 
 struct Plr { int d[0x7c]; };
 struct BC360Params { int kind; float color[3]; int flags0; float flags1; float scale; float tail[2]; };
-extern int* D_00314414;
+extern int* g_hippodrome_kart_object;
 extern int s_grind_wall_sfx;
 extern int D_003251A8;
 extern int D_00314BD4;
@@ -184,7 +184,7 @@ void func_000BC4A0(void)
     node_set_matrix(*(int *)(((Player *)&D_00314360)[i].obj + 0x2c), ((Player *)&D_00314360)[i].mtx, 0);
     node_commit_matrix(*(int *)(((Player *)&D_00314360)[i].obj + 0x2c));
   }
-  func_0006B5A0(D_00314414, &D_001D2B50);
+  func_0006B5A0(g_hippodrome_kart_object, &D_001D2B50);
   func_0006B5A0(D_00314418, &D_001D2B50);
   func_0006B5A0(D_00314604, &D_001D2B50);
   func_0006B5A0(D_003147F4, &D_001D2B50);
@@ -246,7 +246,7 @@ void hippodrome_return_to_col_area(void)
   int obj;
   int ent;
 
-  p = (int *)&D_00314414;
+  p = (int *)&g_hippodrome_kart_object;
   do {
     sound_stop(sound_find(*p, &s_grind_wall_sfx));
     p += 0x7c;
