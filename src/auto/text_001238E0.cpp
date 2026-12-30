@@ -357,7 +357,7 @@ void shadow_system_init(int texture, int size)
 {
   extern int D_00331118[0x15];
   extern int D_00331180[0x15];
-  extern int D_00331508, D_00331518;
+  extern int g_shadowSlotCount, D_00331518;
   extern float D_001E7D50, D_001E7D54, D_001E7D58, D_001E7D60;
   extern int D_0033116C, D_00331504, D_00331140, D_00331144, D_0033111C, D_0033115C, D_00331148, D_00331160, D_00331164;
   extern int D_0033136C, D_00331514, D_00331174;
@@ -372,7 +372,7 @@ void shadow_system_init(int texture, int size)
   ShadowCamera *other;
 
   memset(D_00331118, 0, 0x54);
-  D_00331508 = 0;
+  g_shadowSlotCount = 0;
   D_00331518 = 0;
   D_001E7D50 = 0.5f;
   D_001E7D54 = 0.5f;
@@ -422,7 +422,7 @@ void shadow_system_init(int texture, int size)
   D_003311D0 = 1.0f;
 }
 #pragma optimize("y", off)
-void _func_001244D0(void){ extern unsigned char D_0033151C; extern int D_00331514,D_0033136C; extern ShadowCamera *D_00331368,*D_0033150C; extern unsigned D_00331508,D_00331518; extern int D_003311D8[]; if(D_0033151C)heap_free(D_00331514);func_00129C90(D_0033136C);func_00110760((int)D_00331368);func_00110760((int)D_0033150C);for(unsigned i=0;i<D_00331508;i++){int p=D_003311D8[i];if(*(int*)(p+0x70))heap_free(*(int*)(p+0x70));func_00133BB0(*(int*)(p+0xc));*(int*)(p+0xc)=0;heap_free(p);}D_00331508=0;D_00331518=0;}
+void _func_001244D0(void){ extern unsigned char D_0033151C; extern int D_00331514,D_0033136C; extern ShadowCamera *D_00331368,*D_0033150C; extern unsigned g_shadowSlotCount,D_00331518; extern int D_003311D8[]; if(D_0033151C)heap_free(D_00331514);func_00129C90(D_0033136C);func_00110760((int)D_00331368);func_00110760((int)D_0033150C);for(unsigned i=0;i<g_shadowSlotCount;i++){int p=D_003311D8[i];if(*(int*)(p+0x70))heap_free(*(int*)(p+0x70));func_00133BB0(*(int*)(p+0xc));*(int*)(p+0xc)=0;heap_free(p);}g_shadowSlotCount=0;D_00331518=0;}
 
 #pragma optimize("y", on)
 void shadow_submit_caster(int *param_1, int param_2)
@@ -461,7 +461,7 @@ void shadow_submit_caster(int *param_1, int param_2)
   extern char g_cameraWorldMatrix, g_viewFrustumPlanes[][16];
   float vec4_dot(...);
   float func_0012E940(...);
-  extern unsigned D_00331508;
+  extern unsigned g_shadowSlotCount;
   extern int* D_003311D8[];
   ShadowSlot* func_00116A90(...);
   int texture_create_2d(...);
@@ -490,7 +490,7 @@ void shadow_submit_caster(int *param_1, int param_2)
   f = func_0012E940(plane);
   if (!(p->flags & 0x10) && f > p->maxDist) return;
   e = p->object;
-  for (i = 0; i < D_00331508; i++) {
+  for (i = 0; i < g_shadowSlotCount; i++) {
     s = (ShadowSlot *)D_003311D8[i];
     if (s->owner == param_2 && s->object == e) goto found;
   }
@@ -504,7 +504,7 @@ void shadow_submit_caster(int *param_1, int param_2)
   s->unk_0x6D = 1;
   s->dist = 1000000.0f;
   D_003311D8[i] = (int *)s;
-  D_00331508++;
+  g_shadowSlotCount++;
 found:
   s->frame = D_00331520;
   s->dist = f;

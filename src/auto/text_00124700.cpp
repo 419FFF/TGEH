@@ -21,7 +21,7 @@ extern unsigned char D_001DF6BC;
 void _func_00124700(void)
 {
   extern SortGroup *D_00331504;
-  extern unsigned int D_00331508;
+  extern unsigned int g_shadowSlotCount;
   extern int D_00331520, D_00331518, D_001E7D64;
   extern void *D_00331120;
   extern SortItem *D_003311D8[];
@@ -35,7 +35,7 @@ void _func_00124700(void)
   if (D_00331504 == 0)
     return;
 
-  for (i = 0; i < (int)D_00331508; i++) {
+  for (i = 0; i < (int)g_shadowSlotCount; i++) {
     SortItem *item = D_003311D8[i];
     if ((unsigned int)(D_00331520 - item->frame) > 2) {
       if (item->extra)
@@ -43,14 +43,14 @@ void _func_00124700(void)
       func_00133BB0(item->data);
       item->data = 0;
       heap_free(item);
-      for (j = i; j < (int)D_00331508 - 1; j++)
+      for (j = i; j < (int)g_shadowSlotCount - 1; j++)
         D_003311D8[j] = D_003311D8[j + 1];
-      D_00331508--;
+      g_shadowSlotCount--;
     }
   }
 
-  if ((unsigned int)D_00331508 > 1) {
-    last = D_00331508 - 1;
+  if ((unsigned int)g_shadowSlotCount > 1) {
+    last = g_shadowSlotCount - 1;
     for (i = 0; i < last; i++) {
       for (j = 0; j < last - i; j++) {
         SortItem *next = D_003311D8[j + 1];
@@ -61,7 +61,7 @@ void _func_00124700(void)
         }
       }
     }
-    for (i = D_00331508 - 1; i >= 0; i--) {
+    for (i = g_shadowSlotCount - 1; i >= 0; i--) {
       if (D_003311D8[i]->info && (D_003311D8[i]->info->flags & 0x10)) {
         for (j = i; j >= 1; j--) {
           SortItem *tmp = D_003311D8[j - 1];
@@ -74,7 +74,7 @@ void _func_00124700(void)
 
   void *batch = func_0011BDD0(D_00331504, 0);
   if (batch) {
-    int visible = D_00331508;
+    int visible = g_shadowSlotCount;
     if (visible > D_001E7D64)
       visible = D_001E7D64;
     D_00331518 = 0;
@@ -96,18 +96,18 @@ void _func_00124700(void)
       }
     }
     D_00331504->count--;
-    for (i = 0; i < (int)D_00331508; i++)
+    for (i = 0; i < (int)g_shadowSlotCount; i++)
       D_003311D8[i]->depth = 100000000.0f;
   }
 }
 
 #pragma optimize("y", on)
-void func_00124A10(void){extern unsigned int D_00331518,D_00331508,D_00331500,D_00331178,D_00331370[],D_00331520; extern float D_001E7D60,D_001D27FC; void render_disable_lights(void); void func_00138440(int); void func_00138490(int); void func_0012F120(void*); void func_001364D0(void*); void func_00136FF0(unsigned int); void func_00123F90(int); void func_00137030(void); struct __declspec(align(16)) M { float m[16]; } buf; if(D_00331518>0){render_disable_lights();func_00138440(0);func_00138490(0);func_0012F120(&buf);func_001364D0(&buf);} D_00331500=D_00331518;D_00331178=D_00331508;func_00136FF0((unsigned int)(D_001D27FC*D_001E7D60)); for(unsigned i=0;i<D_00331518;++i){int ptr=D_00331370[i];func_00123F90(ptr);*(int*)(ptr+8)=D_00331520;}func_00137030();D_00331520++;}
-void func_00124AD0(void){extern unsigned D_00331508,D_00331518; extern int D_003311D8[]; void func_00133BB0(int); void heap_free(int); for(unsigned i=0;i<D_00331508;i++){int p=D_003311D8[i];if(*(int*)(p+0x70))heap_free(*(int*)(p+0x70));func_00133BB0(*(int*)(p+0xc));*(int*)(p+0xc)=0;heap_free(p);}D_00331508=0;D_00331518=0;}
+void func_00124A10(void){extern unsigned int D_00331518,g_shadowSlotCount,D_00331500,D_00331178,D_00331370[],D_00331520; extern float D_001E7D60,D_001D27FC; void render_disable_lights(void); void func_00138440(int); void func_00138490(int); void func_0012F120(void*); void func_001364D0(void*); void func_00136FF0(unsigned int); void func_00123F90(int); void func_00137030(void); struct __declspec(align(16)) M { float m[16]; } buf; if(D_00331518>0){render_disable_lights();func_00138440(0);func_00138490(0);func_0012F120(&buf);func_001364D0(&buf);} D_00331500=D_00331518;D_00331178=g_shadowSlotCount;func_00136FF0((unsigned int)(D_001D27FC*D_001E7D60)); for(unsigned i=0;i<D_00331518;++i){int ptr=D_00331370[i];func_00123F90(ptr);*(int*)(ptr+8)=D_00331520;}func_00137030();D_00331520++;}
+void func_00124AD0(void){extern unsigned g_shadowSlotCount,D_00331518; extern int D_003311D8[]; void func_00133BB0(int); void heap_free(int); for(unsigned i=0;i<g_shadowSlotCount;i++){int p=D_003311D8[i];if(*(int*)(p+0x70))heap_free(*(int*)(p+0x70));func_00133BB0(*(int*)(p+0xc));*(int*)(p+0xc)=0;heap_free(p);}g_shadowSlotCount=0;D_00331518=0;}
 
 void func_00124B30(int a,int b,int c,unsigned short d){int func_00116A90(int,int,int); unsigned char *p=(unsigned char*)func_00116A90(0x38,1,1);*(int*)p=a;*(int*)(p+4)=b;*(int*)(p+8)=c;*(unsigned short*)(p+0x10)=d;*(unsigned*)(p+0xc)=0x3f800000; p[0x13]=4;*(unsigned*)(p+0x34)=0xbf800000;}
 
-void func_00124B70(int p) { extern unsigned int D_00331508; extern int D_003311D8[]; int heap_free(...); unsigned int i; int q; for(i=0;i<D_00331508;i++){ q=D_003311D8[i]; if(*(int *)(q+0x54)==p) *(int *)(q+0x54)=0; } heap_free(p); }
+void func_00124B70(int p) { extern unsigned int g_shadowSlotCount; extern int D_003311D8[]; int heap_free(...); unsigned int i; int q; for(i=0;i<g_shadowSlotCount;i++){ q=D_003311D8[i]; if(*(int *)(q+0x54)==p) *(int *)(q+0x54)=0; } heap_free(p); }
 
 void func_00124BB0(int p,int flag){if(flag){*(unsigned char*)(p+0x12)=1;*(unsigned char*)(p+0x13)|=8;}else{*(unsigned char*)(p+0x12)=1;*(unsigned char*)(p+0x13)&=0xf7;}}
 

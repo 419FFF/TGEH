@@ -562263,6 +562263,7 @@
   "D_0032B710": "g_hit_strips",
   "D_0032F750": "g_hit_strip_count",
   "D_0032F910": "g_prev_chans",
+  "D_00331508": "g_shadowSlotCount",
   "D_00331540": "g_key_value_list",
   "D_00331D64": "g_mesh_buffer_count",
   "D_00331DB4": "g_texture_count",
