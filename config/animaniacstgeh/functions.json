@@ -562618,6 +562618,7 @@
   "func_0012E6D0": "vec3_sub",
   "func_0012E700": "vec3_sub_out",
   "func_0012E760": "vec4_zero",
+  "func_0012E7B0": "vec3_point_distance",
   "func_0012E8E0": "vec4_dot",
   "func_0012E940": "vec3_length",
   "func_0012E9D0": "vec3_length_sq",

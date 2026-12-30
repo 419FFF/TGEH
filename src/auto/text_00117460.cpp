@@ -138,7 +138,7 @@ void func_001177F0(uint *param_1)
   void func_0012E5F0(float *, float *, float *);
   void vec3_scale_in_place(float *, float);
   void func_0012E6D0(float *, float *, float *);
-  float func_0012E7B0(float *, float *);
+  float vec3_point_distance(float *, float *);
   Model *model = (Model *)param_1;
   float lo[4];
   float hi[4];
@@ -166,9 +166,9 @@ void func_001177F0(uint *param_1)
   model->radius = 0.0f;
   for (unsigned int k = 0; k < model->numMeshes; k++) {
     for (unsigned int l = 0; l < model->meshes[k].info->num; l++) {
-      float d = func_0012E7B0(model->center, model->meshes[k].info->verts[l]);
+      float d = vec3_point_distance(model->center, model->meshes[k].info->verts[l]);
       if (d > model->radius) {
-        model->radius = func_0012E7B0(model->center, model->meshes[k].info->verts[l]);
+        model->radius = vec3_point_distance(model->center, model->meshes[k].info->verts[l]);
       }
     }
   }

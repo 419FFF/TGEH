@@ -12,7 +12,7 @@ float _func_0011F5B0(unsigned int *t, unsigned int n, unsigned int a, unsigned i
     struct Vec3 { float x, y, z; };
     struct Point { Vec3 v; float w; };
     extern void spline_eval(unsigned int*, float, Point*, int);
-    extern float _func_0012E7B0(Point*, Point*);
+    extern float vec3_point_distance(Point*, Point*);
     unsigned int *spline = t;
     Point prev, cur;
     float total;
@@ -25,7 +25,7 @@ float _func_0011F5B0(unsigned int *t, unsigned int n, unsigned int a, unsigned i
         if (u >= *spline) u -= *spline;
         for (i = 0; i != n; i++) {
             spline_eval(spline, (float)i / (float)n + (float)u, &cur, 0);
-            total += _func_0012E7B0(&prev, &cur);
+            total += vec3_point_distance(&prev, &cur);
             prev.v = cur.v;
         }
     }
@@ -37,7 +37,7 @@ float func_0011F6C0(int *spline, unsigned int steps)
     struct Vec3 { float x, y, z; };
     struct Point { Vec3 v; float w; };
     void spline_eval(int *, float, Point *, int);
-    float func_0012E7B0(Point *, Point *);
+    float vec3_point_distance(Point *, Point *);
     unsigned int count = spline[0];
     unsigned int i, j;
     float len;
@@ -49,7 +49,7 @@ float func_0011F6C0(int *spline, unsigned int steps)
     for (i = 0; i != count; i++) {
         for (j = 0; j != steps; j++) {
             spline_eval(spline, (float)j / (float)steps + (float)i, &cur, 0);
-            len += func_0012E7B0(&prev, &cur);
+            len += vec3_point_distance(&prev, &cur);
             prev.v = cur.v;
         }
     }

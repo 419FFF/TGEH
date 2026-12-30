@@ -358,7 +358,7 @@ int func_000D5E00(void)
     extern char D_0031BB70;
     extern Piece D_0031D460[3][3], D_0031BCC0[3][2][7], D_0031D980[20];
     void func_000D5170(void *, int);
-    float func_0012E7B0(void *, void *);
+    float vec3_point_distance(void *, void *);
     float scroll_step;
     int i, j;
     Piece *piece, *row;
@@ -402,7 +402,7 @@ int func_000D5E00(void)
     }
     D_0031BC50 += scroll_step;
     func_000D5170(&D_0031BC20, D_0031BC14);
-    if (func_0012E7B0(&D_0031BB30, &D_0031BB70) > D_001DAE68)
+    if (vec3_point_distance(&D_0031BB30, &D_0031BB70) > D_001DAE68)
         return 1;
     return 0;
 }

@@ -119,7 +119,7 @@ void func_000C6810(void)
   extern char D_00315C80[], D_00314F80[], D_00315D00[];
   int node_copy_front_matrix(...);
   void func_001031A0(int, float);
-  float func_0012E7B0(...);
+  float vec3_point_distance(...);
   int vec3_add(...);
   int func_001100D0(...);
   int func_00022780(...);
@@ -140,7 +140,7 @@ void func_000C6810(void)
     }
     if (ent->e0 != 0) {
       node_copy_front_matrix(*obj_slot, &pos);
-      falloff = (float_1_0 - func_0012E7B0(&pos.x, D_00315C80) * D_001D715C);
+      falloff = (float_1_0 - vec3_point_distance(&pos.x, D_00315C80) * D_001D715C);
       if (falloff < float_0_0) falloff = float_0_0;
       else if (falloff > float_1_0) falloff = float_1_0;
       volume = D_00315C94 * falloff;

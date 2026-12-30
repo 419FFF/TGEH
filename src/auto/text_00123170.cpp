@@ -253,14 +253,14 @@ int _func_00123830(unsigned char *p, int *out, unsigned int n, int a, float r)
     int node_get_front_matrix(...);
     int vec3_local_to_world(...);
     float vec3_length(...);
-    float _func_0012E7B0(...);
+    float vec3_point_distance(...);
     float v[4];
     if (p[0x21] & 1) {
         void *m;
         node_get_front_matrix(p, &m);
         vec3_local_to_world(v, p, m);
         float d = vec3_length(p + 0x10);
-        if (_func_0012E7B0(a, v) < d + r && n < 0x100) {
+        if (vec3_point_distance(a, v) < d + r && n < 0x100) {
             out[n] = (int)p;
             n++;
         }

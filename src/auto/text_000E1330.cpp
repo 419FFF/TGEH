@@ -168,7 +168,7 @@ void stargate_update(void)
 // as textured quads with the texture scrolling along its length.
 void func_000E1910(float *p0, float *p1, float r0, float r1, int segments, float angle0, float angle1, undefined4 flags)
 {
-  float func_0012E7B0(float *, float *);
+  float vec3_point_distance(float *, float *);
   void vec3_cross(StageVec *, StageVec *, StageVec *);
   float func_0012EA60(StageVec *);
   void func_001378E0(int, int);
@@ -187,7 +187,7 @@ void func_000E1910(float *p0, float *p1, float r0, float r1, int segments, float
   StageVec dir;
   StageVec sq[1];
   StageVec &side = sq[0];
-  length = func_0012E7B0(p0, p1);
+  length = vec3_point_distance(p0, p1);
   {
   up.x = p0[0] - p1[0];
   float dy = p0[1] - p1[1];

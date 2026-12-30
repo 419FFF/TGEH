@@ -62,7 +62,7 @@
     void func_00103990(int, int);
     void func_001031A0(int, float);
     bool func_0002D0F0(float *, float *, float *, float);
-    float func_0012E7B0(JumpVec *, float *);
+    float vec3_point_distance(JumpVec *, float *);
     void func_00103960(int, JumpObject *, int);
     bool func_00030C70(JumpObject *, JumpState *, Jump *, JumpQuery *);
     void func_00030DD0(JumpObject *, JumpState *, Jump *, float);
@@ -341,7 +341,7 @@
         func_000459C0(&normal.x, query.surface.m);
         if (normal.y < D_002EE7CC && normal.y > 0.0f && (!query.hit || query.hit->kind != 'N') &&
             !func_0002D0F0(query.surface.m[0], query.surface.m[1], query.surface.m[2], 20.0f) &&
-            func_0012E7B0(&self->takeoff, &self->mtx.m[12]) > 50.0f) {
+            vec3_point_distance(&self->takeoff, &self->mtx.m[12]) > 50.0f) {
             self->state = 0x2e;
             self->onRamp = 1;
             self->jump.state = *(int *)&self->move.x;

@@ -63,7 +63,7 @@ void func_0005F310(char param_1)
   int func_0005E650(...);
   extern float D_002EEE98;
   extern float D_001D35F8;
-  float func_0012E7B0(float *, float *);
+  float vec3_point_distance(float *, float *);
   extern float D_001D27FC;
   int node_commit_matrix(...);
   extern undefined4 D_002EEF78;
@@ -169,7 +169,7 @@ store_n:
     } while (n != 0);
     hit2 = func_00060B60(&g_cameraTargetPosition,&g_cameraPosition,&g_cameraPosition);
     if (!hit2 && D_002EEF0C > D_002EEE98 - D_001D35F8 &&
-        func_0012E7B0(&g_cameraPosition, &g_cameraTargetPosition) > D_001D27FC)
+        vec3_point_distance(&g_cameraPosition, &g_cameraTargetPosition) > D_001D27FC)
       break;
   } while (++step < 5);
   *(int *)&g_cameraMoveScale = 0x3f800000;

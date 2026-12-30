@@ -83,7 +83,7 @@ char _func_00061B20(void)
   extern char D_002EF454, D_002EF498;
   int _func_0012F120(...), _func_001308D0(...), matrix_multiply(...), node_set_matrix(...);
   int _func_001307B0(void *, void *, void *, float);
-  float _func_0012E7B0(...);
+  float vec3_point_distance(...);
   float t, f;
   char r;
   float v[6];
@@ -107,7 +107,7 @@ char _func_00061B20(void)
   _func_001307B0(q, &D_002EF498, &D_002EF454, t);
   _func_001308D0(q, m0);
   _func_0012F120(m1);
-  m1[14] = -_func_0012E7B0(v, v + 3);
+  m1[14] = -vec3_point_distance(v, v + 3);
   matrix_multiply(m0, m1, m0);
   m0[12] = v[0]; m0[13] = v[1]; m0[14] = v[2];
   node_set_matrix(D_00313B60, m0, 1);

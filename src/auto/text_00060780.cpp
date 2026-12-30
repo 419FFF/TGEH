@@ -95,7 +95,7 @@ void func_00060880(char *p, int pos, float r)
 
 #pragma optimize("y", on)
 void _func_00060980(void) {
-    float func_0012E7B0(float *, float *);
+    float vec3_point_distance(float *, float *);
     void vec3_add(float *, float *, float *);
     void vec3_scale_in_place(float *, float);
     void func_00060880(void *, float *, float);
@@ -108,7 +108,7 @@ void _func_00060980(void) {
     float dist;
     unsigned int i;
 
-    dist = func_0012E7B0((float *)&g_cameraTargetPosition, (float *)&g_cameraPosition);
+    dist = vec3_point_distance((float *)&g_cameraTargetPosition, (float *)&g_cameraPosition);
     vec3_add(vec, (float *)&g_cameraTargetPosition, (float *)&g_cameraPosition);
     vec3_scale_in_place(vec, 0.5f);
     for (i = 0; i < D_002EED18->count; i++) {

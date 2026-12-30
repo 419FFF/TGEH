@@ -55,7 +55,7 @@ static __forceinline float *setWalkNode(PathWalker *s, float *node, int nearest)
 }
 static __forceinline float findWalkNode(PathWalker *s)
 {
-  float func_0012E7B0(WalkVec4 *, WalkVec3 *);
+  float vec3_point_distance(WalkVec4 *, WalkVec3 *);
   int nearest = -1;
   if (!s->path->closed) {
     nearest = 0;
@@ -64,7 +64,7 @@ static __forceinline float findWalkNode(PathWalker *s)
     float scale = 2.0f;
     for (;;) {
       for (int i = 0; i != s->path->count; i++) {
-        float dist = func_0012E7B0(&s->path->nodes[i], &s->position);
+        float dist = vec3_point_distance(&s->path->nodes[i], &s->position);
         if (dist < best && dist > scale * s->radius) {
           best = dist;
           nearest = i;
@@ -347,7 +347,7 @@ void func_0002D670(int param_1)
   extern int **D_00325218;
   extern int D_003251A0;
   int node_get_front_matrix(int, int *);
-  float func_0012E7B0(int, int);
+  float vec3_point_distance(int, int);
   void func_00107BF0(int, int);
   int a;
   int b;
@@ -361,7 +361,7 @@ void func_0002D670(int param_1)
       node_get_front_matrix(*(int *)(*(int *)((int)((int *volatile *)D_00325218)[u] + 4) + 0x2c), &a);
       node_get_front_matrix(*(int *)(p + 0x2c), &b);
       int *x = D_00325218[u];
-      if (func_0012E7B0(a + 0x30, b + 0x30) < ((float *)x)[8])
+      if (vec3_point_distance(a + 0x30, b + 0x30) < ((float *)x)[8])
         func_00107BF0((int)x, 0);
     }
   }
@@ -507,7 +507,7 @@ void func_0002DA10(int obj, PathWalker *walker)
   void func_00048430(WalkPath *, float *, WalkVec3 *, WalkVec3 *, float, int);
   float func_0012EA60(WalkVec3 *);
   float angle_from_xz(float, float);
-  float func_0012E7B0(WalkVec4 *, WalkVec3 *);
+  float vec3_point_distance(WalkVec4 *, WalkVec3 *);
   float func_0012E840(WalkVec2 *, WalkVec2 *);
   void func_000A22B0(int, int, float, float, float, float);
   void func_00059610(char *, CurveEnds *);
@@ -552,7 +552,7 @@ void func_0002DA10(int obj, PathWalker *walker)
       float scale = 2.0f;
       for (;;) {
         for (int i = 0; i != walker->path->count; i++) {
-          float dist = func_0012E7B0(&walker->path->nodes[i], &walker->position);
+          float dist = vec3_point_distance(&walker->path->nodes[i], &walker->position);
           if (dist < best && dist > scale * walker->radius) {
             best = dist;
             nearest = i;

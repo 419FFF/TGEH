@@ -486,7 +486,7 @@ void func_00079D10(void *a)
  heap_free(*(int *)((unsigned char *)a+0x17c));
 }
 
-void func_00079D30(int a,int b,int c){extern void func_0011E3D0(int);extern float func_0012E7B0(int,int);extern void func_0011CFC0(int,float);extern float _D_001D6534;func_0011E3D0(a);int p=*(int*)(a+0x17c);int q=c+0x30;int r=p+4;float d=func_0012E7B0(r,q);if(*(float*)(c+0x34)>_D_001D6534)func_0011CFC0(a+0x54,0.0f);else func_0011CFC0(a+0x54,d*4.0f);*(int*)r=*(int*)q;*(int*)(p+8)=*(int*)(c+0x34);*(int*)(p+12)=*(int*)(c+0x38);}
+void func_00079D30(int a,int b,int c){extern void func_0011E3D0(int);extern float vec3_point_distance(int,int);extern void func_0011CFC0(int,float);extern float _D_001D6534;func_0011E3D0(a);int p=*(int*)(a+0x17c);int q=c+0x30;int r=p+4;float d=vec3_point_distance(r,q);if(*(float*)(c+0x34)>_D_001D6534)func_0011CFC0(a+0x54,0.0f);else func_0011CFC0(a+0x54,d*4.0f);*(int*)r=*(int*)q;*(int*)(p+8)=*(int*)(c+0x34);*(int*)(p+12)=*(int*)(c+0x38);}
 
 void func_00079DB0(void) {
     extern int D_001D6538;

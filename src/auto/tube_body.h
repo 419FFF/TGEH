@@ -61,7 +61,7 @@
     float u[2]; float u0, u1; float ang[2]; float a0, a1; \
     float s[2]; float c[2]; float s0, c0, s1, c1;
 #endif
-    float func_0012E7B0(float *, float *);
+    float vec3_point_distance(float *, float *);
     void vec3_cross(float *, float *, float *);
     float func_0012EA60(float *);
     void func_001378E0(int, int);
@@ -95,7 +95,7 @@
     float dir[3];
 #endif
 
-    dist = func_0012E7B0(a, b);
+    dist = vec3_point_distance(a, b);
     {
 #if !(T & 128)
         float dir[3];

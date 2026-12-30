@@ -31,7 +31,7 @@ void vec3_add(float *, float *, float *);
 void vec3_add_to(float *, float *);
 void func_000696A0(float *, float, int *, int);
 char func_00069E60(float *, float *, int *, float *, int);
-float func_0012E7B0(float *, float *);
+float vec3_point_distance(float *, float *);
 void func_000D9BF0(int);
 void func_000DA0A0(void);
 void func_0012F120(void *);
@@ -225,7 +225,7 @@ void func_000DB0D0(Obj_DB0D0 *s)
                 s->pos[1] += *(float *)(s->node + 0x14);
                 s->vel[1] *= -0.35f;
                 vp[0] *= 0.95f;
-                if (func_0012E7B0(v1, v3) < 5.0f) {
+                if (vec3_point_distance(v1, v3) < 5.0f) {
                     s->state = 6;
                     PLAY(D_001DB5A8);
                 }

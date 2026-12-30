@@ -13,7 +13,7 @@ void func_00104610(void)
     int func_0013E600(char *, char *);
     int find_object_by_name(char *);
     void node_copy_front_matrix(int, void *);
-    float func_0012E7B0(float *, float *);
+    float vec3_point_distance(float *, float *);
     void func_00128840(int, float);
     void func_000FA700(char *);
     void func_000F9C00(int, char *);
@@ -31,7 +31,7 @@ void func_00104610(void)
         return;
     node_copy_front_matrix(*(int *)(find_object_by_name(&D_001DE78C) + 0x2c), mat2);
     node_copy_front_matrix(D_00313B60, mat1);
-    x = func_0012E7B0((float *)(mat2 + 0x30), (float *)(mat1 + 0x30));
+    x = vec3_point_distance((float *)(mat2 + 0x30), (float *)(mat1 + 0x30));
     if (x < 100.0f)
         x = 1.0f;
     else if (x > 1500.0f)

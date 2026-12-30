@@ -84,7 +84,7 @@ void func_00023F00(int param_1)
   int node_copy_front_matrix(...);
   float func_0012E870(...);
   float func_0012EA60(...);
-  float func_0012E7B0(...);
+  float vec3_point_distance(...);
   int func_0012E6D0(...);
   int func_0012E5F0(...);
   int func_0012F7A0(...);
@@ -196,14 +196,14 @@ void func_00023F00(int param_1)
     Vec3 target;
     if (state->reverse) {
       func_000484A0(state->path, &state->pos, &target, &dir, state->speed, 3);
-      if (func_0012E7B0(state->path->points, &target) < state->speed * frame_time) {
+      if (vec3_point_distance(state->path->points, &target) < state->speed * frame_time) {
         state->state = 3;
         Vec3 *end = state->path->points;
         target = *end;
       }
     } else {
       func_00048430(state->path, &state->pos, &target, &dir, state->speed, 3);
-      if (func_0012E7B0(&state->path->points[state->path->count - 1], &target) < state->speed * frame_time) {
+      if (vec3_point_distance(&state->path->points[state->path->count - 1], &target) < state->speed * frame_time) {
         state->state = 3;
         Vec3 *end = &state->path->points[state->path->count - 1];
         target = *end;

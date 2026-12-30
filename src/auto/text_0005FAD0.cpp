@@ -155,7 +155,7 @@ float span_visible_fraction(float *p1, float *p2, float *p3, int axis)
     extern SpanEntry *D_00313B1C;
     extern unsigned int D_002EEF78;
     extern SpanObj **D_002EEF74;
-    float func_0012E7B0(float *, float *);
+    float vec3_point_distance(float *, float *);
     void func_0012F120(void *);
     void matrix_build_look_at_axes(void *, float *, float *, float);
     void func_0012E5F0(void *, float *, float *);
@@ -180,8 +180,8 @@ float span_visible_fraction(float *p1, float *p2, float *p3, int axis)
     unsigned int i, n, count;
     SpanEntry *entries;
 
-    dist = func_0012E7B0(p2, p3);
-    depth = func_0012E7B0(p1, p2) - 30.0f;
+    dist = vec3_point_distance(p2, p3);
+    depth = vec3_point_distance(p1, p2) - 30.0f;
     float num = depth * dist;
     float den = dist - 30.0f;
     apex = num / den;

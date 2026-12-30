@@ -64,14 +64,14 @@ void func_000DCE40(void)
   extern int D_0031FC84, D_0031FC78;
   static int D_0031FC10[3]; extern float D_001D35F8, g_game_time, D_0031E6C4;
   extern char D_001DB5F4;
-  float func_0012E7B0(...); int func_000DCA80(...), func_0012E6D0(...), func_0012E5F0(...), func_000D5170(...), sound_find_by_path(...), func_00103990(...);
+  float vec3_point_distance(...); int func_000DCA80(...), func_0012E6D0(...), func_0012E5F0(...), func_000D5170(...), sound_find_by_path(...), func_00103990(...);
   Obj *p = (Obj *)D_0031FB50;
   if (p != 0 && D_0031EA90 == 0) {
     ((Vec*)&D_0031FC84)->x = p->pos.x;
     ((Vec*)&D_0031FC84)->y = p->pos.y;
     ((Vec*)&D_0031FC84)->z = p->pos.z;
     *(Vec*)&D_0031FC78 = *(Vec*)&D_0031FC10;
-    if (func_0012E7B0(&p->pos, &D_0031FC10) < D_001D35F8) {
+    if (vec3_point_distance(&p->pos, &D_0031FC10) < D_001D35F8) {
       Vec a, c;
       p->unk2f4 = 0;
       func_000DCA80(p->sub, p);

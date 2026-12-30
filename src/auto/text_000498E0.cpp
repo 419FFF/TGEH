@@ -14,7 +14,7 @@ void _func_000498E0(int self)
   int node_set_matrix(...);
   int node_commit_matrix(...);
   extern int g_player;
-  float func_0012E7B0(...);
+  float vec3_point_distance(...);
   extern float D_001D3418;
   int func_00049660(...);
   int node_get_front_matrix(...);
@@ -79,7 +79,7 @@ void _func_000498E0(int self)
     local_11c[2] = *(int *)(g_player + 0xf0);
     func_0012F7A0(local_104, m3);
     func_0012F7A0(local_11c, m2);
-    if (func_0012E7B0(local_104, local_11c) < D_001D3418) {
+    if (vec3_point_distance(local_104, local_11c) < D_001D3418) {
       *state = 1;
       return;
     }
@@ -428,7 +428,7 @@ static float func_0004A210(Patrol *s, PatrolVec &nearest)
     void func_0004FDE0(V *);
     float func_0012E8A0(void *, V2 *);
     void func_0012ED00(V2 *, void *, float);
-    float func_0012E7B0(float *, void *);
+    float vec3_point_distance(float *, void *);
     V c;
     V2 a;
     func_0004FDE0(&c);
@@ -441,7 +441,7 @@ static float func_0004A210(Patrol *s, PatrolVec &nearest)
     out[2] = c.z;
     out[1] = *(float *)(obj + 0x6c);
     out[2] = a.z + c.z;
-    return func_0012E7B0(out, (void *)(obj + 0x68));
+    return vec3_point_distance(out, (void *)(obj + 0x68));
 }
 
 /* Starts a jump or a walk towards the player; false when the player is in reach already. */

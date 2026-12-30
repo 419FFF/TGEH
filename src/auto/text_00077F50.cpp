@@ -438,7 +438,7 @@ void func_00078C90(int *emitter, int handle) {
     func_0011CFC0(handle, 0x41200000);
 }
 
-void func_00078E60(int a,int b,int c){extern void func_0011E3D0(int);extern float func_0012E7B0(int,int);extern void func_0011CFC0(int,float);int p;int q;func_0011E3D0(a);q=c+0x30;p=*(int*)(a+0x17c);if(func_0012E7B0(p+4,q)<5.0f)func_0011CFC0(a+0x54,0.0f);else func_0011CFC0(a+0x54,5.0f);*(int*)(p+4)=*(int*)q;*(int*)(p+8)=*(int*)(c+0x34);*(int*)(p+12)=*(int*)(c+0x38);}
+void func_00078E60(int a,int b,int c){extern void func_0011E3D0(int);extern float vec3_point_distance(int,int);extern void func_0011CFC0(int,float);int p;int q;func_0011E3D0(a);q=c+0x30;p=*(int*)(a+0x17c);if(vec3_point_distance(p+4,q)<5.0f)func_0011CFC0(a+0x54,0.0f);else func_0011CFC0(a+0x54,5.0f);*(int*)(p+4)=*(int*)q;*(int*)(p+8)=*(int*)(c+0x34);*(int*)(p+12)=*(int*)(c+0x38);}
 
 extern int float_5_0;
 void func_00078ED0(void) {

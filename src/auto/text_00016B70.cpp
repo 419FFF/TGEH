@@ -74,7 +74,7 @@ void func_00016B70(void *param_1)
   void node_get_front_matrix(int, void *);
   void Burst_Spawn(float, void *);
   char func_00011D20(void *);
-  float func_0012E7B0(void *, void *);
+  float vec3_point_distance(void *, void *);
   void func_00107C40(int, void *, int);
   void func_000ECB20(int, float, float);
   short *func_0009CB40(int, const char *);
@@ -165,7 +165,7 @@ void func_00016B70(void *param_1)
               float range = 300.0f;
               if (actor->unk_0x13 == 0x57)
                 range = 800.0f;
-              if (func_0012E7B0(model + 0x30, &pos) < range) {
+              if (vec3_point_distance(model + 0x30, &pos) < range) {
                 func_00107C40(D_003251B8, actor, g_player);
                 Vec3_16B70 *hit = &actor->hitPos;
                 memset(hit, 0, 0x2c);
@@ -190,7 +190,7 @@ void func_00016B70(void *param_1)
           }
         } else if (actor->kind == 0xb) {
           node_get_front_matrix(actor->node, &other);
-          if (func_0012E7B0(model + 0x30, other + 0x30) < 300.0f) {
+          if (vec3_point_distance(model + 0x30, other + 0x30) < 300.0f) {
             if (!func_000B5650(0xe)) {
               func_00107C40(D_003251B8, actor, g_player);
               func_0001B520(actor, 2, 8);

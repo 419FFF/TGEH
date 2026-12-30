@@ -321,7 +321,7 @@ void _func_000C76E0(void)
 // r_from at `from` and r_to at `to`, all drawn with the given color.
 void draw_arc_strip(float *from, float *to, float r_from, float r_to, int segments, float angle_start, float angle_end, undefined4 color)
 {
-  float func_0012E7B0(float *, float *);
+  float vec3_point_distance(float *, float *);
   void vec3_cross(StageVec *, StageVec *, StageVec *);
   float func_0012EA60(StageVec *);
   void func_001378E0(int, int);
@@ -341,7 +341,7 @@ void draw_arc_strip(float *from, float *to, float r_from, float r_to, int segmen
   StageVec sides[1];
   StageVec &side = sides[0];
 
-  length = func_0012E7B0(from, to);
+  length = vec3_point_distance(from, to);
   {
   up.x = from[0] - to[0];
   float dy = from[1] - to[1];

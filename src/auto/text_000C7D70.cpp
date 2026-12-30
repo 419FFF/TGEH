@@ -212,7 +212,7 @@ void _func_000C8180(int param_1)
   int func_0005CCC0(...);
   int func_0005CCE0(...);
   int spline_eval(int *, float, float *, float *);
-  float func_0012E7B0(float *, float *);
+  float vec3_point_distance(float *, float *);
   int func_0013E469(...);
   GtObj *object_find_descendant(GtObj *, char *);
   int func_0013F2E9(char *, char *);
@@ -244,7 +244,7 @@ void _func_000C8180(int param_1)
     spline_eval(&D_00316210->count, (float)i, a, 0);
     spline_eval(&D_00316210->count, (float)((i + 1) % D_00316214), b, 0);
     D_0031625C[i] = total;
-    total += func_0012E7B0(a, b);
+    total += vec3_point_distance(a, b);
   }
   D_0031625C[i] = total;
   *(float *)&D_00316218 = total;

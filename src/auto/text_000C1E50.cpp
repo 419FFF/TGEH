@@ -74,7 +74,7 @@ void func_000C1E50(void)
     void func_00056C00(int, int *);
     float func_00131760(void);
     unsigned int func_00131310(void);
-    float func_0012E7B0(void *, void *);
+    float vec3_point_distance(void *, void *);
     void func_00047DA0(int *, int, float, int, float, void *);
     char func_00047840(int *, void *);
     void func_000480E0(int, int);
@@ -175,7 +175,7 @@ void func_000C1E50(void)
         for (i = 0; i < 100; i++) {
             idx = func_00131310();
             idx %= *(unsigned int *)s[0xb4];
-            float dist = func_0012E7B0(&m[12], (void *)(((int *)s[0xb4])[1] + idx * 16));
+            float dist = vec3_point_distance(&m[12], (void *)(((int *)s[0xb4])[1] + idx * 16));
             src = (int *)(((int *)s[0xb4])[1] + idx * 16);
             dst = *(int **)(s[0xb3] + 4);
             dst[0] = src[0];
@@ -198,7 +198,7 @@ void func_000C1E50(void)
                 do {
                     idx = func_00131310();
                     idx %= *(unsigned int *)s[0xb4];
-                    dist = func_0012E7B0(&m[12], (void *)(((int *)s[0xb4])[1] + idx * 16));
+                    dist = vec3_point_distance(&m[12], (void *)(((int *)s[0xb4])[1] + idx * 16));
                 } while (!(dist > 550.0f));
                 src = (int *)(((int *)s[0xb4])[1] + idx * 16);
                 dst = *(int **)(s[0xb3] + 4);

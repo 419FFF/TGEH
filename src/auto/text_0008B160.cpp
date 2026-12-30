@@ -14,7 +14,7 @@ void func_0011CFC0(int, float);
 int func_00115100(int, char *);
 void mesh_get_bone_matrix(int, int, float *);
 void node_set_matrix(int, float *, int);
-float func_0012E7B0(float *, float *);
+float vec3_point_distance(float *, float *);
 #pragma optimize("p", on)
 void func_0008B160(int param_1, int param_2, int param_3) {
     int *obj;
@@ -42,7 +42,7 @@ void func_0008B160(int param_1, int param_2, int param_3) {
             node_set_matrix(*(int *)((char *)sweat + 0x2c), mat, 1);
         }
         {
-            float dist = func_0012E7B0((float *)(obj + 1), (float *)(param_3 + 0x30));
+            float dist = vec3_point_distance((float *)(obj + 1), (float *)(param_3 + 0x30));
             func_0011CFC0(param_1 + 0x54, dist);
         }
         obj[1] = *(int *)(param_3 + 0x30);

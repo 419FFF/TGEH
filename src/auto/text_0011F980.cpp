@@ -24,7 +24,7 @@ unsigned func_0011F980(int listener, int listener_mtx, unsigned skip_mask, int *
   int func_001151F0(...);
   int MatrixMultiplyInPlace(...);
   int vec3_local_to_world(...);
-  float func_0012E7B0(...);
+  float vec3_point_distance(...);
   struct Entity {
     char pad0[0x20]; unsigned char flags; char pad21[0xc3]; int type; char pad_e8[0x10];
     unsigned kind; float range; char pad100[8]; unsigned mask;
@@ -73,7 +73,7 @@ unsigned func_0011F980(int listener, int listener_mtx, unsigned skip_mask, int *
         } else {
           vec3_local_to_world(vec, listener, listener_mtx);
         }
-        float dist = func_0012E7B0(vec, d4 + 0x30) - *(float *)(listener + 0xd8);
+        float dist = vec3_point_distance(vec, d4 + 0x30) - *(float *)(listener + 0xd8);
         if (dist > 1.0f) {
           if (e->kind == 1)
             w = w / dist;

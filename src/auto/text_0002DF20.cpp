@@ -73,7 +73,7 @@ void __cdecl _func_0002E070(int entity, int path)
     int func_0012E5F0(...);
     float sqrt_f(int);
     int func_0006D7A0(...);
-    float func_0012E7B0(...);
+    float vec3_point_distance(...);
     __declspec(align(16)) int S[0x58];
     V3_2E070 mid, dir;
     float savedT;
@@ -130,7 +130,7 @@ void __cdecl _func_0002E070(int entity, int path)
         dir.y = d->y;
         dir.z = d->z;
         func_0006D7A0(entity, path + 0x10, S);
-        func_0012E7B0(d, &dir);
+        vec3_point_distance(d, &dir);
         if (*((unsigned char *)S + 0x40) & 0x20) {
             if (newp.x > oldp.x || newp.z > oldp.z || newp.y > oldp.y) {
                 *(float *)(entity + 0xf4) = oldp.x;

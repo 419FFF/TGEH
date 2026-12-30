@@ -117,7 +117,7 @@ void _func_000455A0(int owner)
   int vec3_cross(...);
   int node_set_matrix(...);
   int node_commit_matrix(...);
-  float func_0012E7B0(...);
+  float vec3_point_distance(...);
   int func_0013E469(...);
   int sound_find_by_path(...);
   extern char D_001D4D9C, D_001D4D88, D_001D4D78, D_001D4D64;
@@ -155,7 +155,7 @@ void _func_000455A0(int owner)
   node_commit_matrix(*(int *)(owner + 0x2c));
   link[7] = **(int **)(*(int *)(owner + 0x2c) + 0x2c);
   link[3] = 0;
-  *(float *)(link + 9) = func_0012E7B0(*(int *)(*link + 4), *(int *)(*link + 4) + 0x10);
+  *(float *)(link + 9) = vec3_point_distance(*(int *)(*link + 4), *(int *)(*link + 4) + 0x10);
   *(char *)(link + 6) = 0;
   func_0013E469(path, &D_001D4D9C, *(int *)(owner + 0xc));
   link[10] = sound_find_by_path(path);

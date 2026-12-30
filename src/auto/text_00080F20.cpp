@@ -28,7 +28,7 @@ void glow_effect_update(int p, int object, int frame)
  struct Glow { char unk0[0x50]; Model *model; char particles[0x108]; unsigned int count; Spark *sparks; char unk164[0x14]; float rate; Emitter *emitter; };
  struct Target { char unk0[0x30]; Vec pos; };
  int func_0011E3D0(...);
- float func_0012E7B0(...),func_00131760(void);
+ float vec3_point_distance(...),func_00131760(void);
  void func_0011CE30(char*,float,float),func_0011CFC0(char*,float),func_0011CF30(char*,float,float);
  int node_set_enabled(...);
  extern unsigned int D_003080F4;
@@ -37,7 +37,7 @@ void glow_effect_update(int p, int object, int frame)
  func_0011E3D0(obj);
  bool idle=false;
  Emitter *emitter=obj->emitter;
- float scale=func_0012E7B0(&emitter->pos,&target->pos)*0.05f;
+ float scale=vec3_point_distance(&emitter->pos,&target->pos)*0.05f;
  if(scale>1.0f)scale=1.0f;
  switch(D_003080F4){
  case 1:case 2:case 3:case 5:case 6:case 10:case 12:case 13:case 14:case 0x200:

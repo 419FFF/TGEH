@@ -76,7 +76,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
   void func_0006B5A0(Actor_50860 *, void *);
   float func_0012E910(void *);
   void node_get_front_matrix(int, float **);
-  float func_0012E7B0(void *, void *);
+  float vec3_point_distance(void *, void *);
   void func_00048430(Path_50860 *, float *, void *, void *, float, int);
   float func_0012EA60(void *);
   float func_0012E840(void *, void *);
@@ -135,7 +135,7 @@ void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
       float scaleMin = 2.0f;
       while (1) {
         for (unsigned int i = 0; i != walker->path->count; i++) {
-          float distance = func_0012E7B0(&walker->path->points[i], model + 12);
+          float distance = vec3_point_distance(&walker->path->points[i], model + 12);
           if (distance < best && distance > scaleMin * walker->turnSize) {
             best = distance;
             nearest = i;

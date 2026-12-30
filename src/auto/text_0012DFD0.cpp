@@ -263,7 +263,7 @@ void vec4_zero(undefined4 *param_1)
 
 void func_0012E780(float *p,float *q) { void sqrt_f(float); float y=p[1]-q[1], x=*p-*q; sqrt_f(y*y+x*x); }
 
-void func_0012E7B0(float *p,float *q) { void sqrt_f(float); float z=p[2]-q[2], y=p[1]-q[1], x=*p-*q; sqrt_f(z*z+y*y+x*x); }
+void vec3_point_distance(float *p,float *q) { void sqrt_f(float); float z=p[2]-q[2], y=p[1]-q[1], x=*p-*q; sqrt_f(z*z+y*y+x*x); }
 
 void func_0012E7F0(float *p,float *q) { void sqrt_f(float); float w=p[3]-q[3], z=p[2]-q[2], y=p[1]-q[1], x=*p-*q; sqrt_f(w*w+z*z+y*y+x*x); }
 

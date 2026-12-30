@@ -159,7 +159,7 @@ void func_000567A0(char* actor)
     float func_0012EA60(float*);
     float angle_from_xz(float, float);
     void node_get_front_matrix(int, char**);
-    float func_0012E7B0(char*, char*);
+    float vec3_point_distance(char*, char*);
     void func_0012E750(void*);
     void func_000475E0(void*, void*, void*, float, void*);
     void node_set_matrix(int, void*, int);
@@ -224,7 +224,7 @@ void func_000567A0(char* actor)
         float radius = 2.0f;
         do {
             for (int i = 0; i != **(int**)(state + 0x60); i++) {
-                float distance = func_0012E7B0(*(char**)(*(char**)(state + 0x60) + 4) + i * 0x10, transform + 0x30);
+                float distance = vec3_point_distance(*(char**)(*(char**)(state + 0x60) + 4) + i * 0x10, transform + 0x30);
                 if (distance < best && distance > radius * *(float*)(state + 0x88)) {
                     best = distance;
                     nearest = i;

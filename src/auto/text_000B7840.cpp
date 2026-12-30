@@ -143,7 +143,7 @@ void func_000B7C50(int arg)
   void func_000D5170(float *, int);
   void matrix_set_euler_rotation(void *, float, float, float);
   void func_0012F160(void *, void *, void *);
-  float func_0012E7B0(void *, void *);
+  float vec3_point_distance(void *, void *);
   void func_0012F120(void *);
   void func_0012FCF0(void *, float);
   void vec3_scale_in_place(float *, float);
@@ -211,7 +211,7 @@ void func_000B7C50(int arg)
   node_copy_front_matrix(*((int *) (D_00307DF8 + 0x2c)), mat1);
   prev_y = mat1[13];
   mat1[13] = vec[1];
-  dist = func_0012E7B0(&mat1[12], vec);
+  dist = vec3_point_distance(&mat1[12], vec);
   func_0012F120(rot);
   func_0012FCF0(rot, *((float *) (param + 0x134)));
   v2[0] = rot[8];
@@ -219,7 +219,7 @@ void func_000B7C50(int arg)
   v2[2] = rot[10];
   vec3_scale_in_place(v2, dist);
   func_0012E590(v2, vec);
-  dist_to_target = func_0012E7B0(v2, &mat1[12]);
+  dist_to_target = vec3_point_distance(v2, &mat1[12]);
   if (func_000400F0() == 0 && prev_y < vec[1] && dist_to_target < 50.0f && *((char *) (state + 0x1a81)) != 0)
   {
     D_003142F0 = D_003142F0 + 1;

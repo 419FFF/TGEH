@@ -59,7 +59,7 @@ void _func_00027E00(void* arg)
     void _func_0006E160(int, int); void _func_000A4120(int); void _func_000A4010(int); void _func_0008A230(void*, void*); void _func_0008A270(void*, void*);
     void node_copy_front_matrix(void*, void*); void _func_0005C500(void*, int, void*, float); void vec3_scale_in_place(void*, float); float _func_00131760(void);
     float _func_0012EA60(void*); float _func_0012E8C0(void*, void*); void vec3_scale(void*, void*, float); void node_set_matrix(void*, void*, int);
-    void _func_0005C520(void*, void*, void*, int, int, int); float _func_0012E7B0(void*, void*); void _func_0005C5E0(void*); void _func_0012F7A0(void*, void*);
+    void _func_0005C520(void*, void*, void*, int, int, int); float vec3_point_distance(void*, void*); void _func_0005C5E0(void*); void _func_0012F7A0(void*, void*);
     float vec3_length(void*); void _func_0011C3E0(void*); char *node_get_scene(void*); void list_push_front(void*, void*, void*);
     char *p = (char*)arg;
     char *obj;
@@ -268,7 +268,7 @@ void _func_00027E00(void* arg)
         memset(o, 0, sizeof(o));
         o[0] = -5.0f; o[1] = 30.0f;
         _func_0005C520(p + 0x140, o, &m[12], 0, 0, 0);
-        if (_func_0012E7B0(&pos, &m[12]) <= 5.0f) keep = 0;
+        if (vec3_point_distance(&pos, &m[12]) <= 5.0f) keep = 0;
         *(float*)(p + 0x11c) += frame_time;
         if (*(float*)(p + 0x11c) > 3.0f) keep = 0;
         if (m[13] < *(float*)(p + 0x13c)) {
@@ -291,7 +291,7 @@ done8:
         w.x = *(float*)(obj + 0); w.y = *(float*)(obj + 4); w.z = *(float*)(obj + 8);
         node_get_front_matrix(obj, &b2);
         _func_0012F7A0(&w, b2);
-        d = _func_0012E7B0(&v, &w);
+        d = vec3_point_distance(&v, &w);
         if (vec3_length(g_player + 0xf4) + *(float*)(*(char**)(p + 0x2c) + 0xd8) < d) {
             _func_0011C3E0(p);
             list_push_front(node_get_scene(*(void**)(p + 0x2c)) + 0x2b8, p, p);

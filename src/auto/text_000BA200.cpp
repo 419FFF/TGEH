@@ -240,7 +240,7 @@ void func_000BA7E0(int slot)
   int matrix_multiply(...);
   extern float float_half, D_001D35FC;
   extern int D_00314B48[];
-  float func_0012E7B0(...);
+  float vec3_point_distance(...);
   int func_001031C0(...);
   extern char D_001D91C4, D_001D91B8, D_001D7040, D_001D7054;
   int func_00103990(...);
@@ -278,14 +278,14 @@ void func_000BA7E0(int slot)
     if (D_00314B48[i - 3] != 0) {
       node_copy_front_matrix(*(int *)(D_00314B48[i - 3] + 0x2c), target);
       target[13] = *(float *)(&D_00314378 + slot);
-      if (func_0012E7B0(&target[12], mid) < D_001D35FC) {
+      if (vec3_point_distance(&target[12], mid) < D_001D35FC) {
         (&D_0031453C)[slot] = 1;
       }
     }
     if (D_00314B48[i] != 0) {
       node_copy_front_matrix(*(int *)(D_00314B48[i] + 0x2c), target);
       target[13] = *(float *)(&D_00314378 + slot);
-      if (func_0012E7B0(&target[12], mid) < D_001D35FC) {
+      if (vec3_point_distance(&target[12], mid) < D_001D35FC) {
         (&D_0031453E)[slot] = 1;
       }
     }

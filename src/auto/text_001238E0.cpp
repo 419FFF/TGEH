@@ -41,7 +41,7 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
 static __forceinline void func_001238E0(float *verts, unsigned int count, float *vec, char flag, ShadowSlot *slot) { func_001238E0(slot, verts, count, vec, flag); }
 static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned int n, float *b, char c)
 {
-  float func_0012E7B0(float *, float *);
+  float vec3_point_distance(float *, float *);
   float func_00131550(float);
   void func_0012FBD0(float *, float, float, float, float);
   void func_0012FB60(float *, float, float, float, float);
@@ -74,7 +74,7 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
   int type = *(int *)(s->owner + 0xe4);
   if (type != 1 && type != 5 && type != 6) {
     float size = s->radius * 0.5f;
-    float angle = func_00131550(size / func_0012E7B0(m + 12, s->pos)) * 2.0f;
+    float angle = func_00131550(size / vec3_point_distance(m + 12, s->pos)) * 2.0f;
     func_0012FBD0(proj, angle, 1.0f, 10.0f, 1000000.0f);
   } else {
     func_0012FB60(proj, s->radius, 1.0f, 10.0f, 1000000.0f);

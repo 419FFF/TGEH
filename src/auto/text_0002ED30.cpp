@@ -763,7 +763,7 @@ bool func_000302F0(char *a, char *b)
     void node_copy_front_matrix(int, float *);
     void func_0012F7A0(float *, float *);
     char func_00069E60(float *, float *, int *, unsigned char *, int);
-    float func_0012E7B0(float *, char *);
+    float vec3_point_distance(float *, char *);
     float v1[8];
     float v2[8];
     __declspec(align(16)) float m[16];
@@ -784,7 +784,7 @@ bool func_000302F0(char *a, char *b)
     *(int *)&v2[2] = *(int *)&v1[2];
     if (func_00069E60(v1, v2, &D_002EDDE8, buf, 0))
         return false;
-    if (func_0012E7B0(&m[12], b + 0x11c) > D_001D35F8)
+    if (vec3_point_distance(&m[12], b + 0x11c) > D_001D35F8)
         return true;
     return false;
 }

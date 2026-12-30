@@ -343,7 +343,7 @@ unsigned char func_00110A80(float *ray_from, float *ray_to, float *a, float *b, 
 #pragma optimize("", on)
 char _func_00110CD0(int param_1, int param_2, int param_3, float param_4, int param_5)
 {
-  float func_0012E7B0(...);
+  float vec3_point_distance(...);
   float func_0012E8C0(...);
   float sqrt_f(float);
   int func_0012E6D0(...);
@@ -361,7 +361,7 @@ char _func_00110CD0(int param_1, int param_2, int param_3, float param_4, int pa
   float c;
   float disc;
   float t;
-  if (!(func_0012E7B0(param_1, param_3) <= param_4))
+  if (!(vec3_point_distance(param_1, param_3) <= param_4))
   {
     func_0012E6D0(d, param_2, param_1);
     func_0012E6D0(m, param_1, param_3);

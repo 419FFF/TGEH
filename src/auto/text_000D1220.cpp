@@ -18,7 +18,7 @@ void cube_update_trace_puzzle(void)
   int sound_find(int, void *);
   int sound_play(int, int);
   float cube_nearest_trace_progress(float, float, float);
-  float func_0012E7B0(void *, void *);
+  float vec3_point_distance(void *, void *);
   __declspec(align(16)) float matrix[16];
   float target[4];
 
@@ -31,7 +31,7 @@ void cube_update_trace_puzzle(void)
       if (cube_pick_trace_line(target)) {
         g_cube_trace_progress = cube_nearest_trace_progress(target[0], target[1], target[2]);
         g_cube_trace_at_reset = 0;
-        if (func_0012E7B0(target, &D_00317268) < 1.5f) {
+        if (vec3_point_distance(target, &D_00317268) < 1.5f) {
           g_cube_trace_progress = 0.99f;
           g_cube_trace_complete = 1;
         }
