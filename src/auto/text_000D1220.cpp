@@ -8,7 +8,7 @@ void cube_update_trace_puzzle(void)
 {
   int cube_update_trace_animation(...);
   extern char D_0031A954, D_0031A9E0, D_0031AC84;
-  extern int D_00318D10, D_00318D14, D_0031A9DC, D_0031A9D0, D_0031AA70, D_0031AA74, D_0031AA78;
+  extern int D_00318D10, D_00318D14, g_cube_trace_state, D_0031A9D0, D_0031AA70, D_0031AA74, D_0031AA78;
   extern float g_cube_trace_progress;
   extern char s_cube_buzzer, D_00317268;
   int node_copy_front_matrix(int, void *);
@@ -26,7 +26,7 @@ void cube_update_trace_puzzle(void)
   D_0031A954 = 1;
   if (!D_0031A9E0) {
     node_copy_front_matrix(*(int *)(D_00318D10 + 0x2c), matrix);
-    switch (D_0031A9DC) {
+    switch (g_cube_trace_state) {
     case 1:
       if (cube_pick_trace_line(target)) {
         g_cube_trace_progress = cube_nearest_trace_progress(target[0], target[1], target[2]);
@@ -49,7 +49,7 @@ void cube_update_trace_puzzle(void)
       break;
     case 0: {
       int offset[4];
-      D_0031A9DC = 1;
+      g_cube_trace_state = 1;
       offset[0] = D_0031AA70;
       offset[1] = D_0031AA74;
       offset[2] = D_0031AA78;

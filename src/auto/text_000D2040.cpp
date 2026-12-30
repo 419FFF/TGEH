@@ -182,7 +182,7 @@ void RotatingPlatform_Update(void)
 {
     extern unsigned D_00307DF8, D_00307D08;
     extern float D_0031AC58, frame_time, float_0_0, D_00317260, D_0031AC6C, D_00317274, D_0031AA08;
-    extern float D_00318D00, D_0031857C, D_0031A9DC, D_001E4A2C, D_001D2A10;
+    extern float D_00318D00, D_0031857C, g_cube_trace_state, D_001E4A2C, D_001D2A10;
     extern int D_00318D18, D_001E4A3C, D_0031A950, D_00313AF4;
     extern bool D_0031A9E6;
     extern char D_001DAB88;
@@ -253,7 +253,7 @@ void RotatingPlatform_Update(void)
                     break;
                 case 4:
                     D_0031A950 = 4;
-                    D_0031A9DC = 0.0f;
+                    g_cube_trace_state = 0.0f;
                     D_0031AA08 = 4.712389f;
                     break;
                 }
