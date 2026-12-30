@@ -422,7 +422,7 @@ bool func_000CC4F0(int param_1)
    3x3 grid of rays from the camera through the screen (normalised coordinates,
    the lattice points) against it. Writes the hit point to hit_point and returns
    1 on a hit; otherwise zeroes hit_point and returns 0. */
-char _func_000CC5F0(float *hit_point)
+char cube_pick_trace_line(float *hit_point)
 {
     extern int D_00318D10, D_00313B60;
     extern char D_001DA9F8;

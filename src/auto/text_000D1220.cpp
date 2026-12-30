@@ -14,7 +14,7 @@ void cube_update_trace_puzzle(void)
   int node_copy_front_matrix(int, void *);
   int func_0012F7A0(void *, void *);
   int cube_project_cursor_position(void *);
-  char func_000CC5F0(void *);
+  char cube_pick_trace_line(void *);
   int sound_find(int, void *);
   int sound_play(int, int);
   float func_000CD020(float, float, float);
@@ -28,7 +28,7 @@ void cube_update_trace_puzzle(void)
     node_copy_front_matrix(*(int *)(D_00318D10 + 0x2c), matrix);
     switch (D_0031A9DC) {
     case 1:
-      if (func_000CC5F0(target)) {
+      if (cube_pick_trace_line(target)) {
         D_0031A9D8 = func_000CD020(target[0], target[1], target[2]);
         D_0031AC84 = 0;
         if (func_0012E7B0(target, &D_00317268) < 1.5f) {

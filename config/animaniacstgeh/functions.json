@@ -562492,6 +562492,7 @@
   "func_000C7D90": "airship_draw_shot_and_rings",
   "func_000CAA90": "cube_project_cursor_position",
   "func_000CABE0": "cube_update_trace_animation",
+  "func_000CC5F0": "cube_pick_trace_line",
   "func_000D1220": "cube_update_trace_puzzle",
   "func_000D2360": "RotatingPlatform_Update",
   "func_000D44A0": "Piece_UpdateAll",
