@@ -72,7 +72,7 @@ struct S_00133F30 {
 extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
 extern int g_texture_lock;
-extern int _D_00329330;
+extern int g_renderTransformOverride;
 extern int _D_00159EE8;
 extern int _D_00159F20[][32];
 extern int _D_00332488[][32];
@@ -547,7 +547,7 @@ void _func_00088F10(int idx, int value);
         func_00088F10(0x93, 0);
       break;
     case 1:
-      if (_D_00329330 == 0)
+      if (g_renderTransformOverride == 0)
         func_00088F10(0x93, 0x900);
       else
         func_00088F10(0x93, 0x901);
@@ -555,7 +555,7 @@ void _func_00088F10(int idx, int value);
           case 0:
       {
         int value = 0x901;
-        if (_D_00329330 != 0)
+        if (g_renderTransformOverride != 0)
           value = 0x900;
         func_00088F10(0x93, value);
         break;
@@ -984,7 +984,7 @@ void render_apply_material(S_00133F30 *p)
       func_00088F10(0x93, 0);
       break;
     case 1:
-      if (_D_00329330 == 0)
+      if (g_renderTransformOverride == 0)
         func_00088F10(0x93, 0x900);
       else
         func_00088F10(0x93, 0x901);
@@ -992,7 +992,7 @@ void render_apply_material(S_00133F30 *p)
     case 0:
     {
       int value = 0x901;
-      if (_D_00329330 != 0)
+      if (g_renderTransformOverride != 0)
         value = 0x900;
       func_00088F10(0x93, value);
       break;

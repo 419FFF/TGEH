@@ -21,10 +21,10 @@ void func_00120B80(undefined4 param_1, undefined4 param_2)
 {
   int func_001360A0(...);
   extern undefined4 D_003292E0;
-  extern undefined4 D_00329330;
+  extern undefined4 g_renderTransformOverride;
   func_001360A0(param_1,param_2);
   D_003292E0 = 0;
-  D_00329330 = 0;
+  g_renderTransformOverride = 0;
   return;
 }
 

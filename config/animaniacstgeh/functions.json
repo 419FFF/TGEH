@@ -562290,6 +562290,7 @@
   "D_00329254": "g_renderNodesCulled",
   "D_00329280": "g_viewFrustumPlanes",
   "D_003292F0": "g_cameraWorldMatrix",
+  "D_00329330": "g_renderTransformOverride",
   "D_0032B700": "text_uppercase",
   "D_0032B710": "g_hit_strips",
   "D_0032F750": "g_hit_strip_count",

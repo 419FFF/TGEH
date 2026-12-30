@@ -126,7 +126,7 @@ bool func_0011DF40(int param_1)
 // Returns true when the frame was handled.
 bool particle_emitter_update(void* instance, void* model, float* pose)
 {
-    extern int D_00329330;
+    extern int g_renderTransformOverride;
     extern char D_003281E8;
     extern float g_time;
     void func_0011D450(void*, unsigned, float, float*, void*);
@@ -141,7 +141,7 @@ bool particle_emitter_update(void* instance, void* model, float* pose)
     char* emitter = (char*)instance;
     char* render = (char*)model;
     float remaining = 0.0f;
-    if (D_00329330 != 0) return true;
+    if (g_renderTransformOverride != 0) return true;
     if (*(float*)(emitter + 0x168) < 0.0f) {
         *(float*)(emitter + 0x168) = g_time;
         if (*(int*)(emitter + 0x4c) == 2) *(int*)(emitter + 0x4c) = 1;

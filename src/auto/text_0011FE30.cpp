@@ -60,11 +60,11 @@ void func_0011FEA0(int param_1)
   return;
 }
 
-void node_build_render_matrix(int p,int q){extern int D_00329238,D_00329234,D_00329330;extern float float_1_0;extern int D_00329340;int func_0010FC60(int),MatrixStore(int,int),func_0012FA20(int,int,float,int,float),MatrixMultiplyInPlace(int,int);if(*(unsigned char*)(p+0x20)&2)func_0010FC60(p);if(*(int*)(p+0xd4)!=D_00329238)MatrixStore(q,p+((unsigned char)*(char*)(p+0x23)+1)*64);else {int a=(unsigned char)*(char*)(p+0x23);float x=float_1_0-*(float*)&D_00329234;func_0012FA20(q,p+(2-a)*64,x,p+(a+1)*64,*(float*)&D_00329234);}if((unsigned)D_00329330>0)MatrixMultiplyInPlace(q,(int)&D_00329340);}
+void node_build_render_matrix(int p,int q){extern int D_00329238,D_00329234,g_renderTransformOverride;extern float float_1_0;extern int D_00329340;int func_0010FC60(int),MatrixStore(int,int),func_0012FA20(int,int,float,int,float),MatrixMultiplyInPlace(int,int);if(*(unsigned char*)(p+0x20)&2)func_0010FC60(p);if(*(int*)(p+0xd4)!=D_00329238)MatrixStore(q,p+((unsigned char)*(char*)(p+0x23)+1)*64);else {int a=(unsigned char)*(char*)(p+0x23);float x=float_1_0-*(float*)&D_00329234;func_0012FA20(q,p+(2-a)*64,x,p+(a+1)*64,*(float*)&D_00329234);}if((unsigned)g_renderTransformOverride>0)MatrixMultiplyInPlace(q,(int)&D_00329340);}
 
 void func_0011FF70(int a, int b)
 {
-    extern int D_003292E0, D_00329330, g_cameraWorldMatrix;
+    extern int D_003292E0, g_renderTransformOverride, g_cameraWorldMatrix;
     extern Ent *D_00329338;
     void MatrixStore(void *, int);
     void vec3_local_to_world(float *, int, int);
@@ -76,7 +76,7 @@ void func_0011FF70(int a, int b)
     MatrixStore(D_00329338[D_003292E0].m, b);
     vec3_local_to_world(v, a, b);
     func_0012F890(v, (int)&g_cameraWorldMatrix);
-    D_00329338[D_003292E0].unk50 = D_00329330;
+    D_00329338[D_003292E0].unk50 = g_renderTransformOverride;
     e = &D_00329338[D_003292E0];
     {
         union { float f; unsigned u; } k;
@@ -118,7 +118,7 @@ bool node_box_in_clip_volumes(char *obj, int arg, unsigned int n, unsigned int *
 #pragma optimize("y", on)
 int node_render_and_collect_portals(int param_1, int list, int count, int param_4, int param_5, int param_6, char *parent)
 {
-  extern int g_nodeTraversalStamp, g_renderNodesSkipped, g_renderNodesConsidered, D_00329330, g_renderNodesCulled, D_003281D0;
+  extern int g_nodeTraversalStamp, g_renderNodesSkipped, g_renderNodesConsidered, g_renderTransformOverride, g_renderNodesCulled, D_003281D0;
   extern char D_00325314[], D_00325318[];
   int node_build_render_matrix(...);
   int node_push_render_attachments(...);
@@ -141,7 +141,7 @@ int node_render_and_collect_portals(int param_1, int list, int count, int param_
   } else {
     g_renderNodesConsidered++;
     if (*(int *)(D_00325314 + *(unsigned char *)(param_1 + 0x22) * 0x1c) != 0) {
-      if (D_00329330 == 0 && (*(unsigned short *)(param_1 + 0x20) & 0x804) != 0) {
+      if (g_renderTransformOverride == 0 && (*(unsigned short *)(param_1 + 0x20) & 0x804) != 0) {
         if (*(unsigned short *)(param_1 + 0x20) & 0x800) {
           if (!node_sphere_in_clip_volumes(param_1, matrix, param_4, param_5, param_6)) {
             g_renderNodesCulled++;
@@ -265,7 +265,7 @@ void _func_00120300(char *root, unsigned int n, unsigned int *counts, float *pts
 
 void func_001206B0(void)
 {
-    extern int D_003292E0, D_00329330;
+    extern int D_003292E0, g_renderTransformOverride;
     extern char *D_00329338;
     extern char D_00325314[];
     int func_000688D0(...);
@@ -274,17 +274,17 @@ void func_001206B0(void)
     int saved;
     func_000688D0();
     if (D_003292E0 != 0) {
-        saved = D_00329330;
+        saved = g_renderTransformOverride;
         *(int *)(D_00329338 + D_003292E0 * 0x60 - 0x5c) = 0;
         for (p = rnode_radix_sort(D_00329338); p != 0; p = *(char **)(p + 4)) {
             char *o = *(char **)(p + 8);
             if (*(int *)(D_00325314 + *(unsigned char *)(o + 0x22) * 0x1c) != 0) {
-                D_00329330 = *(int *)(p + 0x50);
+                g_renderTransformOverride = *(int *)(p + 0x50);
                 (*(void (**)(char *, char *, int))(D_00325314 + *(unsigned char *)(o + 0x22) * 0x1c))(o, p + 0x10, 1);
                 func_000688D0();
             }
         }
-        D_00329330 = saved;
+        g_renderTransformOverride = saved;
         D_003292E0 = 0;
     }
 }
@@ -303,7 +303,7 @@ void func_00120750(char* camera, int* viewport)
     extern float D_003292B0, D_003292B4, D_003292B8, D_003292BC;
     extern float D_003292C0, D_003292C4, D_003292C8, D_003292CC;
     extern float D_003292D0, D_003292D4, D_003292D8, D_003292DC;
-    extern int g_cameraWorldMatrix, D_00329330, D_00329380, g_nodeTraversalStamp;
+    extern int g_cameraWorldMatrix, g_renderTransformOverride, D_00329380, g_nodeTraversalStamp;
     float sqrt_f(float);
     float func_0012EA60(float*);
     void func_0010FC10();
@@ -384,11 +384,11 @@ void func_00120750(char* camera, int* viewport)
         D_003292DC = -*(float*)(D_003292E4 + 0xf0);
     }
     func_0010FC10();
-    int saved = D_00329330;
-    D_00329330 = 0;
+    int saved = g_renderTransformOverride;
+    g_renderTransformOverride = 0;
     node_build_render_matrix((int)camera, (int)&g_cameraWorldMatrix);
     func_00136480(D_003292E4, &g_cameraWorldMatrix);
-    D_00329330 = saved;
+    g_renderTransformOverride = saved;
     if (viewport) camera_set_viewport(viewport[0], viewport[1], viewport[2], viewport[3]);
     else camera_set_viewport(0xbf800000, 0x3f800000, 0xbf800000, 0x3f800000);
 

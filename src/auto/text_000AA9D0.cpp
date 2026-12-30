@@ -12,7 +12,7 @@ extern "C" void _ReadWriteBarrier(void);
 // player's camera, draws the quads, then restores the view.
 void _func_000AA9D0(void)
 {
-  extern int g_scene, D_0031312C, D_003130E8, D_002EEC00, g_player, D_00313B60, D_00313098, D_00329330;
+  extern int g_scene, D_0031312C, D_003130E8, D_002EEC00, g_player, D_00313B60, D_00313098, g_renderTransformOverride;
   extern float *D_003130EC;
   extern float float_1_0, D_001D7134, D_001D2D4C;
   extern char D_00329340[];
@@ -55,7 +55,7 @@ void _func_000AA9D0(void)
     p[0] += mat[12];
     p[1] += mat[13];
     p[2] = *(volatile float *)&mat[14] + p[2];
-    D_00329330 = 1;
+    g_renderTransformOverride = 1;
     func_001309B0(D_00329340, n, p);
     iVar1 = *(int *)(D_0031312C + 0xe0);
     iVar2 = **(int **)(D_00313B60 + 0x2c);
@@ -98,7 +98,7 @@ void _func_000AA9D0(void)
     flush_vertex(); g_vertex_x = v[3][0]; g_vertex_y = v[3][1]; g_vertex_z = 100000.0f; draw_quad(col);
     end_vertex_batch();
     func_000688D0();
-    D_00329330 = 0;
+    g_renderTransformOverride = 0;
     node_build_render_matrix(D_00313B60, mat);
     func_00136480(D_00313B60, mat);
     func_0012F120(mat);
@@ -173,7 +173,7 @@ void func_000AB130(void) {
 // frame and its handle lines each frame, and sets the overlay object's visible flag.
 void stargate_draw_overlay(void)
 {
-  extern int g_scene, D_0031344C, D_00313448, D_002EEC00, D_00307DF8, D_00313B60, D_00313444, D_00329330;
+  extern int g_scene, D_0031344C, D_00313448, D_002EEC00, D_00307DF8, D_00313B60, D_00313444, g_renderTransformOverride;
   extern float *D_00313450;
   extern float float_1_0, D_001D27FC, D_001D7134, D_001D2D4C;
   extern char D_00329340[];
@@ -212,7 +212,7 @@ void stargate_draw_overlay(void)
     normal.x = 0.0f; normal.y = 0.0f; normal.z = 1.0f;
     *(struct V *)&center = *(struct V *)D_00313450;
     center.z = center.z + D_00313450[6] + 1.0f;
-    D_00329330 = 1;
+    g_renderTransformOverride = 1;
     func_001309B0(D_00329340, &normal, &center);
     tex = *(int *)(D_0031344C + 0xe0);
     old_tex = **(int **)(D_00313B60 + 0x2c);
@@ -253,7 +253,7 @@ void stargate_draw_overlay(void)
     flush_vertex(); g_vertex_x = corners[3].x; g_vertex_y = corners[3].y; g_vertex_z = 100000.0f; draw_quad(color);
     end_vertex_batch();
     func_000688D0();
-    D_00329330 = 0;
+    g_renderTransformOverride = 0;
     node_build_render_matrix(D_00313B60, world_mat);
     func_00136480(D_00313B60, world_mat);
     func_0012F120(world_mat);
