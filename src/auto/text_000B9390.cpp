@@ -69,7 +69,7 @@ extern float D_00314054, D_00314170, g_totemFrameCounter, D_00314298, D_002EEE40
 
 extern int func_0009CBE0(...);
 extern int node_set_matrix(...);
-extern int func_0009D280(int);
+extern int object_deactivate(int);
 extern int func_0001B3F0(int);
 extern int func_0013E469(...);
 extern char *func_00116A90(int, int, int);
@@ -257,19 +257,19 @@ void func_000B9690(void)
     func_0013E469(name, D_001D9024, i + 1);
     object = func_0009CBE0(name);
     node_set_matrix(*(int *)(object + 0x2c), D_00314060[i], 0);
-    func_0009D280(object);
+    object_deactivate(object);
     func_0001B3F0(object);
     *(char *)(object + 0x14) = 2;
     func_0013E469(name, D_001D9014, i + 1);
     object = func_0009CBE0(name);
     node_set_matrix(*(int *)(object + 0x2c), D_00313F90[i], 0);
-    func_0009D280(object);
+    object_deactivate(object);
     func_0001B3F0(object);
     *(char *)(object + 0x14) = 2;
     func_0013E469(name, D_001D9004, i + 1);
     object = func_0009CBE0(name);
     node_set_matrix(*(int *)(object + 0x2c), D_00314180[i], 0);
-    func_0009D280(object);
+    object_deactivate(object);
     func_0001B3F0(object);
     *(char *)(object + 0x14) = 2;
   }

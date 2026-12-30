@@ -69,7 +69,7 @@ void func_000E30F0(void)
 {
   extern int g_player;
   extern int D_0032280C;
-  int func_0009D280(...);
+  int object_deactivate(...);
   int node_copy_front_matrix(...);
   int node_set_matrix(...);
   int object_activate(...);
@@ -79,7 +79,7 @@ void func_000E30F0(void)
   char *s = (char *)g_player + 0x150;
   if (s[0x25] == 0) {
     s[0x24] = 1;
-    func_0009D280(D_0032280C);
+    object_deactivate(D_0032280C);
     node_copy_front_matrix(*(int *)(g_player + 0x2c), a);
     node_copy_front_matrix(*(int *)(D_0032280C + 0x2c), b);
     b[12] = a[12];
@@ -316,7 +316,7 @@ int func_000E37C0(unsigned int param_1)
   int object_activate(...);
   int func_00110330(...);
   float func_00131760(void);
-  int func_0009D280(...);
+  int object_deactivate(...);
   extern char D_001DC054, D_001DC04C, D_001DC044, D_001DC03C;
   extern int D_003234B8;
   extern float D_001D2C00;
@@ -340,7 +340,7 @@ int func_000E37C0(unsigned int param_1)
       {
         shown += bit;
         func_00110330(*(int *)(part + 0x2c), 1);
-        func_0009D280(part);
+        object_deactivate(part);
       }
     }
     bit += bit;

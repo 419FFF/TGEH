@@ -308,14 +308,14 @@ void func_0006DF80(void)
 void func_0006E060(void)
 {
     extern int D_002F9C04, D_00313B54, D_002F9C1C, D_002F9C18;
-    int func_0009D280(...), object_activate(...);
+    int object_deactivate(...), object_activate(...);
 
     for (int *p = (int *)D_002F9C04; p; p = (int *)p[4]) {
         int offset = ((D_00313B54 - 3) * 9 + p[0]) * 8;
         if (p[1] == *(int *)((char *)&D_002F9C1C + offset) &&
             *(int *)((char *)&D_002F9C18 + offset) == 1) {
             if (p[2])
-                func_0009D280(p[2]);
+                object_deactivate(p[2]);
         } else {
             if (p[2])
                 object_activate(p[2]);
@@ -369,7 +369,7 @@ void func_0006E180(int idx, int name)
     extern int D_002F9C04, D_00313B54, D_002F9C1C, D_002F9C18;
     extern char D_002EEFD0;
     extern int D_001D57BC, D_001D57B0;
-    int func_0009D280(...);
+    int object_deactivate(...);
     int object_get_property(...);
     int func_000F9C00(...);
     int *p;
@@ -383,7 +383,7 @@ void func_0006E180(int idx, int name)
             if (p[0] == idx && p[1] == id) {
                 int obj = p[2];
                 if (obj) {
-                    func_0009D280(obj);
+                    object_deactivate(obj);
                     if (idx == 0 || idx == 1) {
                         int *v = (int *)object_get_property(obj, &D_001D57BC, 0);
                         if (v && *v == 0x3f800000)

@@ -125,7 +125,7 @@ void func_000BC4A0(void)
   int func_000688D0(...);
   int func_000F8870(...);
   int find_object_by_name(...);
-  int func_0009D280(...);
+  int object_deactivate(...);
   int func_0009D780(...);
   int func_0011BED0(...);
   int func_0009D9E0(...);
@@ -174,7 +174,7 @@ void func_000BC4A0(void)
   handle = find_area_by_name(&D_001D8484);
   func_000F8870(handle);
   handle = find_object_by_name(&D_001D918C);
-  func_0009D280(handle);
+  object_deactivate(handle);
   func_0009D780(handle);
   func_0011BED0();
   func_0009D9E0(handle);

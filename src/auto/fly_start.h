@@ -63,7 +63,7 @@
 #endif
 #ifndef START
 #define START \
-    func_0009D280(find_object_by_name(D_001D7918)); \
+    object_deactivate(find_object_by_name(D_001D7918)); \
     Vec3 pos; \
     pos.x = 0.0f; \
     pos.y = 0.0f; \
@@ -99,7 +99,7 @@
     func_0011BE30();
     func_0011BE30();
     func_000688D0();
-    func_0009D280(D_00314F14);
+    object_deactivate(D_00314F14);
     func_0009D780(D_00314F14);
     func_0011BED0();
     func_0009D9E0(D_00314F14);

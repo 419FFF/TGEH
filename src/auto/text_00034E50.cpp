@@ -87,7 +87,7 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
   float func_0012E8C0(const float *, const float *);
   void func_0013E469(...);
   int find_object_by_name(char *);
-  void func_0009D280(int);
+  void object_deactivate(int);
   void Actor_UpdateAnim(Entity34E50 *, State34E50 *);
   void vec3_add_to(Vec34E50 *, const Vec34E50 *);
   void node_get_front_matrix(int, char **);
@@ -163,7 +163,7 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
         *(float *)((char *)p + 0x35c) = angle;
         *(float *)((char *)p + 0x358) = 0.0f;
         func_0013E469(name, &D_001D3CB8, self->hc);
-        func_0009D280(find_object_by_name(name));
+        object_deactivate(find_object_by_name(name));
         return;
       }
       if (p->f9c < 0.0f) {

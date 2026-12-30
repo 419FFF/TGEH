@@ -239,7 +239,7 @@
     }
     switch (_D_00312734) {
     case 2:
-        _func_0009D280(_D_00312744);
+        object_deactivate(_D_00312744);
         HUD_SLIDE_IN(_D_00312734, _D_00312738, _D_0031273C, _D_001D5444, )
         break;
     case 3:

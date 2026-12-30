@@ -41,7 +41,7 @@
                 p = object_get_property(D_00308158, D_001DCF0C, 0);
                 if (p) {
                     *p = 1.0f;
-                    func_0009D280(D_003248E8[i]);
+                    object_deactivate(D_003248E8[i]);
                 }
                 break;
             case 1:
@@ -272,7 +272,7 @@
         break;
     case 99:
         mode = 0;
-        func_0009D280(g_player);
+        object_deactivate(g_player);
         func_000F6360();
         func_000F61E0(D_003248E8[0]->node);
         func_000F61E0(D_003248EC->node);

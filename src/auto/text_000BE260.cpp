@@ -220,7 +220,7 @@ void __cdecl _func_000BEC50(void) { extern char *_D_00314D98[]; extern float _D_
 extern float g_game_time, D_00314DE4, D_001D28E0, D_001D28C0;
 extern int g_player, D_00314D90;
 extern char D_001D29E4[];
-extern void __cdecl _func_0009D280(int);
+extern void __cdecl object_deactivate(int);
 extern int __cdecl _func_00115100(int, void *);
 extern void __cdecl _func_001151F0(int, int, void *);
 extern void __cdecl _func_0012F7A0(void *, void *);
@@ -243,7 +243,7 @@ void __cdecl _func_000BECD0(void)
   for (i = 0; i < 14; i++) {
     s = (int *)(list[i + 1] + 0x110);
     if (*s == 0) {
-      _func_0009D280(list[i + 1]);
+      object_deactivate(list[i + 1]);
       v[0] = 0.0f;
       v[1] = *(float *)(g_player + 0x34) * 0.75f + *(float *)(g_player + 0x44);
       v[2] = 0.0f;
@@ -319,7 +319,7 @@ void __cdecl _func_000BEE40(char slot, float base_yaw)
       if (shot != 0) {
         float c = slot;
         float ang = (c * 6.0f - 45.0f) * 0.0174532942f + base_yaw;
-        _func_0009D280((int)list->objs[i]);
+        object_deactivate((int)list->objs[i]);
         node_copy_front_matrix(((ShotOwner *)D_00314D90)->node, &aim);
         origin.x = ((ShotOwner *)D_00314D90)->pos.x;
         origin.y = ((ShotOwner *)D_00314D90)->pos.y;

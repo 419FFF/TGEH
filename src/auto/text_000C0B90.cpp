@@ -76,7 +76,7 @@ float func_0012E940(const GhostVec3 *);
 float Vec3Normalize(GhostVec3 *, const GhostVec3 *);
 void func_00068DA0(GhostMtx *, GhostColor *, int);
 void func_000120B0(int *, float, int, int);
-void func_0009D280(Ghost *);
+void object_deactivate(Ghost *);
 void object_activate(Ghost *);
 void func_000696A0(GhostVec3 *, float, void *, Ghost *);
 void func_0006A4A0(Ghost *, GhostMtx *, void *, void *, void *, int, int, void *);
@@ -103,7 +103,7 @@ void func_000C0B90(Ghost *ghost)
         node_set_matrix(ghost->model, &m, 0);
         break;
     case 1:
-        func_0009D280(ghost);
+        object_deactivate(ghost);
         ghost->state = 2;
         ghost->timer = g_game_time + 1.0f;
         ghost->velocity.set(m.m[2][0], m.m[2][1], m.m[2][2]);
@@ -204,7 +204,7 @@ void func_000C0B90(Ghost *ghost)
         break;
     case 11: {
         float func_00131760();
-        func_0009D280(ghost);
+        object_deactivate(ghost);
         ghost->velocity.set(func_00131760() - 0.5f, 1.0f, func_00131760() - 0.5f);
         ghost->timer = g_game_time + 1.0f;
         ghost->state = 12;
@@ -308,7 +308,7 @@ void func_000C14F0(void)
   int func_000687F0(...);
   int find_object_by_name(...);
   extern undefined D_001D9A40;
-  int func_0009D280(...);
+  int object_deactivate(...);
   int func_0005CCC0(...);
   int func_0005F310(...);
   int heap_free(...);
@@ -320,7 +320,7 @@ void func_000C14F0(void)
   if (D_00314D94 == 1) {
     func_000687F0();
     uVar1 = find_object_by_name(((undefined *)&D_001D9A40));
-    func_0009D280(uVar1);
+    object_deactivate(uVar1);
     func_0005CCC0(1);
     func_0005F310(0);
     D_00314D94 = 2;

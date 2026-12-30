@@ -13,7 +13,7 @@ void func_000EDF00(void)
   extern undefined4 D_00313B54;
   extern undefined4 D_003246E8;
   extern undefined4 D_003246D8;
-  int func_0009D280(...);
+  int object_deactivate(...);
   extern undefined D_00324620;
   extern undefined4 D_003246CC;
   int node_link(...);
@@ -45,8 +45,8 @@ void func_000EDF00(void)
     D_003246E8 = 5;
     D_003246D8 = 8;
   }
-  func_0009D280(*(undefined4 *)(((undefined *)&D_00324620) + D_003246CC * 4));
-  func_0009D280(*(undefined4 *)(((undefined *)&D_00324620) + D_003246E8 * 4));
+  object_deactivate(*(undefined4 *)(((undefined *)&D_00324620) + D_003246CC * 4));
+  object_deactivate(*(undefined4 *)(((undefined *)&D_00324620) + D_003246E8 * 4));
   node_link(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c),8);
   node_link(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c),8);
   node_commit_matrix(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c));
@@ -56,7 +56,7 @@ void func_000EDF00(void)
 
 extern int _D_003246CC, _D_003246D0;
 extern int _D_00324620[];
-extern void __cdecl _func_0009D280(int);
+extern void __cdecl object_deactivate(int);
 extern void __cdecl node_link(int, int, int);
 extern float D_003246DC;
 extern float D_003246D4;
@@ -85,7 +85,7 @@ void __cdecl _func_000EE040(void)
   __declspec(align(16)) int m90[16];
   __declspec(align(16)) int md0[16];
   int v[3];
-  _func_0009D280(_D_00324620[_D_003246CC]);
+  object_deactivate(_D_00324620[_D_003246CC]);
   node_link(_D_003246D0, *(int *)(_D_00324620[_D_003246CC] + 0x2c), 8);
   v[0] = 0;
   v[1] = 0x437a0000;
@@ -122,8 +122,8 @@ void __cdecl _func_000EE120(void)
     D_003246E8 = r;
   else if (r == 7)
     D_003246E8 = r;
-  _func_0009D280(_D_00324620[c]);
-  _func_0009D280(_D_00324620[D_003246E8]);
+  object_deactivate(_D_00324620[c]);
+  object_deactivate(_D_00324620[D_003246E8]);
   node_link(_D_003246D0, *(int *)(_D_00324620[D_003246CC] + 0x2c), 8);
   node_link(_D_003246D0, *(int *)(_D_00324620[D_003246E8] + 0x2c), 8);
   _func_0012F120(m);
@@ -145,7 +145,7 @@ void __cdecl _func_000EE120(void)
 static __declspec(noinline) void func_000EE290(bool animate)
 {
   extern int D_00324638,D_0032463C,D_003246D0;
-  int func_0009D280(...); int node_link(...); int func_0012F120(...); int func_0012FE20(...); int node_set_matrix(...); int node_commit_matrix(...);
+  int object_deactivate(...); int node_link(...); int func_0012F120(...); int func_0012FE20(...); int node_set_matrix(...); int node_commit_matrix(...);
   int object_activate(...);
   int node_unlink(...);
   int vec3_sub_in_place(...);
@@ -179,7 +179,7 @@ static __declspec(noinline) void func_000EE290(bool animate)
   else {
     D_003246E8 = 0;
   }
-  func_0009D280(*(undefined4 *)(((undefined *)&D_00324620) + D_003246CC * 4));
+  object_deactivate(*(undefined4 *)(((undefined *)&D_00324620) + D_003246CC * 4));
   node_link(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246F4 * 4) + 0x2c),8);
   node_link(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c),8);
   node_link(D_003246D0,*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246E8 * 4) + 0x2c),8);
@@ -206,7 +206,7 @@ static __declspec(noinline) void func_000EE290(bool animate)
 
 void func_000EE570(void)
 {
-  int func_0009D280(...);
+  int object_deactivate(...);
   int node_link(...);
   int func_0012F120(...);
   int node_set_matrix(...);
@@ -267,9 +267,9 @@ LAB_00002725:
   if (cur == D_003246E8) {
     D_003246E8 = 0;
   }
-  func_0009D280(D_00324620[D_003246F4]);
-  func_0009D280(D_00324620[D_003246CC]);
-  func_0009D280(D_00324620[D_003246E8]);
+  object_deactivate(D_00324620[D_003246F4]);
+  object_deactivate(D_00324620[D_003246CC]);
+  object_deactivate(D_00324620[D_003246E8]);
   node_link(D_003246D0,*(int *)(D_00324620[D_003246F4] + 0x2c),8);
   node_link(D_003246D0,*(int *)(D_00324620[D_003246CC] + 0x2c),8);
   node_link(D_003246D0,*(int *)(D_00324620[D_003246E8] + 0x2c),8);

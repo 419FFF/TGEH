@@ -104,7 +104,7 @@ void __cdecl _func_000DA570(void)
     extern int *D_0031E514;
     extern float D_001D27EC, float_1_0, D_001D2B64;
     float func_00131760(void);
-    void func_0009D280(int);
+    void object_deactivate(int);
     void func_00110330(int, int);
     char *e = (char *)D_0031E514;
     int *volatile saved;
@@ -141,7 +141,7 @@ selected:
         g[0xc0c / 4]++;
         *(float *)&g[0xbfc / 4] = (func_00131760() + float_1_0) * D_001D2B64;
     }
-    func_0009D280(*(int *)e);
+    object_deactivate(*(int *)e);
     func_00110330(*(int *)(e + 4), 1);
     *(int *)(e + 0xb0) = 1;
     *(int *)(e + 0xac) = 0;
@@ -191,7 +191,7 @@ void func_000DA6A0(void)
 extern int _D_001D8018;
 extern int _D_0031E510;
 extern int find_object_by_name(int);
-extern void func_0009D280(int);
+extern void object_deactivate(int);
 extern void func_0009D780(int);
 extern void func_0009D8D0(int);
 extern void func_0009D9E0(int);

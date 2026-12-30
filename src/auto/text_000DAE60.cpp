@@ -23,7 +23,7 @@ struct Samples_000DA370 { float samples[16]; char idx; };
 extern int _D_001D8018;
 extern int _D_0031E510;
 extern int find_object_by_name(int);
-extern void func_0009D280(int);
+extern void object_deactivate(int);
 extern void func_0009D780(int);
 extern void func_0009D8D0(int);
 extern void func_0009D9E0(int);

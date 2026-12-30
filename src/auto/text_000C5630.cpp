@@ -128,7 +128,7 @@ extern float D_00316018, D_0031601C, D_00316028, D_0031602C;
 extern int D_00316030, D_00316034, D_00316038, D_0031603C, D_00316040, D_00316044;
 
 Obj *find_object_by_name(const char *name);
-void func_0009D280(Obj *obj);
+void object_deactivate(Obj *obj);
 void func_00044C90(Obj *obj, Vec3 *pos);
 void func_000A4010(int a);
 void func_00091DE0(void);
@@ -166,7 +166,7 @@ void func_000B5520(int a);
 void func_000C5630(void)
 {
 #define START \
-    func_0009D280(find_object_by_name(D_001D7918)); \
+    object_deactivate(find_object_by_name(D_001D7918)); \
     Vec3 pos; \
     pos.x = 0.0f; \
     pos.y = 0.0f; \

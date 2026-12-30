@@ -372,7 +372,7 @@ void func_000C85E0(void)
   extern Ent_C85E0 D_003163F0[25];
   void func_00088A50(int, float, int);
   int object_activate(...);
-  int func_0009D280(...);
+  int object_deactivate(...);
   float func_000C8100(float);
   int spline_eval(int, float, void *, int);
   float func_00131610(float, float);
@@ -459,7 +459,7 @@ void func_000C85E0(void)
   if (D_003163EC > 0.5f) {
     i = (func_00131310() & 0x7fff) % 25;
     if (!D_003163F0[i].active) {
-      func_0009D280(D_003163F0[i].obj);
+      object_deactivate(D_003163F0[i].obj);
       D_003163F0[i].f8 = D_0031621C + 2500.0f;
       D_003163F0[i].fC = func_00131760() * 200.0f;
       D_003163F0[i].f10 = func_00131760() * 100.0f - 50.0f;

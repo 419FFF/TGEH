@@ -270,7 +270,7 @@ void func_0002A2C0(int obj)
     float angle_from_xz(float, float);
     void func_00110330(int, int);
     void func_00029CB0(int);
-    void func_0009D280(int);
+    void object_deactivate(int);
     void func_0012F120(float *);
     void func_0012FCF0(float *, float);
     void func_00130590(float *);
@@ -337,7 +337,7 @@ void func_0002A2C0(int obj)
     state[5] = 0;
     state[6] = 1;
     state[0x38] = 0;
-    func_0009D280(obj);
+    object_deactivate(obj);
     func_00110330(*(int *)(obj + 0x2c), 1);
     func_0012F120(world_mat);
     *(int *)&world_mat[12] = state[8];

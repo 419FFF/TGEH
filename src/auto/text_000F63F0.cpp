@@ -67,7 +67,7 @@ extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strlen)
 int str_to_int(const char *);
 float *object_get_property(void *, const char *, int);
-void func_0009D280(void *);
+void object_deactivate(void *);
 int stricmp_ci(const char *, const char *);
 void func_000F6210(void *);
 void node_copy_front_matrix(int, float *);
@@ -158,7 +158,7 @@ void _func_000F63F0(void)
                 p = object_get_property(D_00308158, D_001DCF0C, 0);
                 if (p) {
                     *p = 1.0f;
-                    func_0009D280(D_003248E8[i]);
+                    object_deactivate(D_003248E8[i]);
                 }
                 break;
             case 1:
@@ -392,7 +392,7 @@ void _func_000F63F0(void)
         break;
     case 99:
         mode = 0;
-        func_0009D280(g_player);
+        object_deactivate(g_player);
         func_000F6360();
         func_000F61E0(D_003248E8[0]->node);
         func_000F61E0(D_003248EC->node);

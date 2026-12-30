@@ -36,13 +36,13 @@ struct V3_0003AD10 { int x, y, z; };
 
 void deactivate_hand_and_knee_suckers(int *param)
 {
-  int _func_0013E469(...); int find_object_by_name(...); int _func_0009D280(...);
+  int _func_0013E469(...); int find_object_by_name(...); int object_deactivate(...);
   extern int _D_001D4564, _D_001D4550, _D_001D453C, _D_001D4528;
   char local[128];
-  _func_0013E469(local, &_D_001D4564, param[3]); _func_0009D280(find_object_by_name(local));
-  _func_0013E469(local, &_D_001D4550, param[3]); _func_0009D280(find_object_by_name(local));
-  _func_0013E469(local, &_D_001D453C, param[3]); _func_0009D280(find_object_by_name(local));
-  _func_0013E469(local, &_D_001D4528, param[3]); _func_0009D280(find_object_by_name(local));
+  _func_0013E469(local, &_D_001D4564, param[3]); object_deactivate(find_object_by_name(local));
+  _func_0013E469(local, &_D_001D4550, param[3]); object_deactivate(find_object_by_name(local));
+  _func_0013E469(local, &_D_001D453C, param[3]); object_deactivate(find_object_by_name(local));
+  _func_0013E469(local, &_D_001D4528, param[3]); object_deactivate(find_object_by_name(local));
 }
 
 #pragma optimize("y", on)

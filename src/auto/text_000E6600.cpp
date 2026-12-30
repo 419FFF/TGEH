@@ -113,7 +113,7 @@ void func_000E6A20(void)
   int func_0009CBE0(...);
   int node_copy_front_matrix(...);
   int func_00012040(...);
-  int func_0009D280(...);
+  int object_deactivate(...);
   int func_0009D780(...);
   int func_0009D8D0(...);
   int func_0009D9E0(...);
@@ -151,7 +151,7 @@ void func_000E6A20(void)
   D_003227F4 = 0;
   D_00322498 = 0;
   func_00012040(g_player, **(int **)(*(int *)(obj + 0x2c) + 0x2c));
-  func_0009D280(obj);
+  object_deactivate(obj);
   func_0009D780(obj);
   func_0009D8D0(obj);
   func_0009D9E0(obj);

@@ -95,7 +95,7 @@ void func_000C1E50(void)
     void func_0012FCF0(void *, float);
     void func_000A1C00(int);
     void func_0002DF20(int);
-    void func_0009D280(int);
+    void object_deactivate(int);
     int obj;
     int *s;
     int i;
@@ -417,7 +417,7 @@ void func_000C1E50(void)
         o[0x28] = 0;
         x = find_object_by_name(D_001D9AF4);
         if (x)
-            func_0009D280(x);
+            object_deactivate(x);
     case 0xf:
         o = *(int **)(g_player + 0x110);
         if (o[0] == 0xb) {

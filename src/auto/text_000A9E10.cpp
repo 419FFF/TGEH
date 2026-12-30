@@ -19,7 +19,7 @@ void func_000A9E10(void)
   int node_get_front_matrix(...); int func_00107C40(...); int object_activate(...); int func_0005CCC0(...);
   int node_unlink(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...);
   int node_link(...); int func_0005F7D0(...); int func_000F8FA0(...); int func_0002D7B0(...);
-  int func_00103210(...); int sound_play(...); int func_0009D280(...); int func_0002DF20(...);
+  int func_00103210(...); int sound_play(...); int object_deactivate(...); int func_0002DF20(...);
   int func_0012F120(...); int func_0012FD80(void *, float); int vec3_sub_in_place(...); int MatrixMultiplyInPlace(...);
   int node_set_matrix(...);
   float speed;
@@ -99,8 +99,8 @@ void func_000A9E10(void)
     }
     break;
   case 4:
-    func_0009D280(D_003130F4);
-    func_0009D280(D_003130A0);
+    object_deactivate(D_003130F4);
+    object_deactivate(D_003130A0);
     func_00107C40(D_0032518C, D_00313124, D_00313124);
     next_time = g_game_time + 1.5f;
     state = 5;

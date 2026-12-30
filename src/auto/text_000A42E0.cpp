@@ -42,7 +42,7 @@ extern float _D_00311DB8, _D_00311DBC, _D_00311DC0, _D_001D4EB0, _D_00311F78, _D
 extern float _D_00311F78, _D_00311F7C, _D_001D5728, _D_00311668, _D_0031166C, _D_00311670, _D_001D4EB0;
 extern float _D_00312738, _D_0031273C, _D_001D5444;
 extern int _D_00312744;
-void _func_0009D280(int);
+void object_deactivate(int);
 void object_activate(int);
 extern unsigned char _D_0031151C, _D_0031151D;
 int _func_00011190(float, float);
@@ -575,7 +575,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
     }
     switch (actor_sign.state) {
     case 2: {
-        _func_0009D280(actor_sign.actor);
+        object_deactivate(actor_sign.actor);
         float slide = actor_sign.slide - dt * 5.0f;
         actor_sign.slide = slide;
         actor_sign.offset = _D_001D5444 * slide;

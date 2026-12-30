@@ -27,7 +27,7 @@ void _func_000E61A0(void)
   int func_0012F120(Mat *);
   int func_00011E30(Mat *, Mat *, float *);
   int node_set_matrix(int, Mat *, int);
-  int func_0009D280(int);
+  int object_deactivate(int);
   int node_copy_front_matrix(int, Mat *);
   int object_activate(int);
   int func_00103210(char *);
@@ -84,7 +84,7 @@ void _func_000E61A0(void)
   func_00011E30(&view_mat, &proj_mat, proj_params);
   node_set_matrix(D_00313B60, &proj_mat, 0);
   *(float *)(*view_obj + 0xe38) = -30.0f;
-  func_0009D280(D_003227E4);
+  object_deactivate(D_003227E4);
   node_copy_front_matrix(*(int *)(D_003227E4 + 0x2c), &marker_mat);
   marker_mat.m[3][0] = target.x - 200.0f;
   marker_mat.m[0][0] = -0.4f;

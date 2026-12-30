@@ -327,7 +327,7 @@ void func_000E87E0(void)
     extern char D_00323E48, D_00323E49, D_00323E41;
     int find_object_by_name(...), set_asset_path(...), actor_build_anim_set(...), func_0013E469(...), func_0009CBE0(...);
     int node_set_matrix(...), node_copy_front_matrix(...), object_activate(...), func_00103210(...), func_00110330(...);
-    int node_unlink(...), node_link(...), func_0009D280(...), func_000687C0(...), func_000A0690(...);
+    int node_unlink(...), node_link(...), object_deactivate(...), func_000687C0(...), func_000A0690(...);
     int func_0005CCC0(...), func_000E83C0(...);
     __declspec(align(16)) float m[16];
     char buf[256];
@@ -397,7 +397,7 @@ void func_000E87E0(void)
     func_0005CCC0(0x14);
     func_000E83C0();
     D_00323E49 = 0;
-    func_0009D280(find_object_by_name(&D_001DC524));
+    object_deactivate(find_object_by_name(&D_001DC524));
     func_000687C0(&D_001D9CF8);
     func_000A0690(1);
 }

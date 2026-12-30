@@ -257,7 +257,7 @@ void _func_0001B520(int actor, int kind, int state)
     float *func_0009C7A0(...);
     int func_000ECB20(int, float, float);
     int func_00028AE0(...);
-    int func_0009D280(...);
+    int object_deactivate(...);
     int func_000120B0(int, float, int, int);
     int node_get_front_matrix(int, float *);
     int func_0012F7A0(float *, float);
@@ -291,7 +291,7 @@ void _func_0001B520(int actor, int kind, int state)
         for (i = 0; i < *(unsigned int *)(actor + 0x140); i++) {
             if (((short *)(actor + 0x144))[i] != -1) {
                 int obj = g_objects[((short *)(actor + 0x144))[i]];
-                func_0009D280(obj);
+                object_deactivate(obj);
                 func_000120B0(obj + 0x150, 0.5f, 0, 0);
                 *(char *)(obj + 0x14) = 0;
                 node_get_front_matrix(*(int *)(obj + 0x2c), &angle1);

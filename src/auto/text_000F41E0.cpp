@@ -358,7 +358,7 @@ void _func_000F49D0(int char_name, char activate)
   void object_activate(F4Object *);
   void node_unlink(int, F4Frame *);
   int stricmp_ci(int, char *);
-  void func_0009D280(F4Object *);
+  void object_deactivate(F4Object *);
   void func_0009D780(F4Object *);
   void node_set_matrix(F4Frame *, float *, int);
   void node_commit_matrix(F4Frame *);
@@ -405,7 +405,7 @@ void _func_000F49D0(int char_name, char activate)
   else
     g_player = D_00307CFC;
   if (activate)
-    func_0009D280(g_player);
+    object_deactivate(g_player);
   func_0009D780(g_player);
   node_set_matrix(g_player->frame, matrix, 0);
   node_commit_matrix(g_player->frame);

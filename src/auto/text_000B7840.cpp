@@ -264,7 +264,7 @@ extern float D_001D29F4,g_totemFrameCounter,float_1_0,D_001D2808;
 extern int D_00314170;
 extern int find_object_by_name(...);
 extern void func_0011F8D0(...);
-extern void func_0009D280(...);
+extern void object_deactivate(...);
 extern void func_000B7C50(int);
 extern void func_00110330(...);
 extern void sound_play(...);
@@ -275,7 +275,7 @@ extern int g_totemState;
 extern int D_003142E0;
 extern int D_0031405C;
 #pragma optimize("y", on)
-void func_000B8010(int a){ int p=g_totemState; *(char*)(p+0x1a80)=1; *(char*)(p+0x1a81)=1; func_0009D280(*(int*)(p+0x19f0)); func_000B7C50(a); int q=*(int*)(p+0x19f4); *(unsigned char*)(q+0x20)=*(unsigned char*)(q+0x20)&0xfb; p=g_totemState; *(char*)(p+0x1a81)=1; func_00110330(*(int*)(p+0x19f4),1); sound_play(D_003142E0,1); D_0031405C=0; }
+void func_000B8010(int a){ int p=g_totemState; *(char*)(p+0x1a80)=1; *(char*)(p+0x1a81)=1; object_deactivate(*(int*)(p+0x19f0)); func_000B7C50(a); int q=*(int*)(p+0x19f4); *(unsigned char*)(q+0x20)=*(unsigned char*)(q+0x20)&0xfb; p=g_totemState; *(char*)(p+0x1a81)=1; func_00110330(*(int*)(p+0x19f4),1); sound_play(D_003142E0,1); D_0031405C=0; }
 #pragma optimize("", on)
 #pragma optimize("y", on)
 void func_000B8080(void)

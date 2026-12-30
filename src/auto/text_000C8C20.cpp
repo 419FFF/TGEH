@@ -49,7 +49,7 @@ void _func_000C8C20(void)
     void func_0012FCF0(...);
     void matrix_multiply(...);
     void node_set_matrix(...);
-    void func_0009D280(...);
+    void object_deactivate(...);
     void node_commit_matrix(...);
     void func_00088A50(...);
     void object_activate(...);
@@ -77,7 +77,7 @@ void _func_000C8C20(void)
         res.m[14] = pos.z;
         node_set_matrix(*(int *)(g_anim_obj + 0x2c), &res, 0);
         if (D_00316924) {
-            func_0009D280(g_anim_obj);
+            object_deactivate(g_anim_obj);
             node_commit_matrix(*(int *)(g_anim_obj + 0x2c));
             func_00088A50(*(int *)(g_anim_obj + 0x2c), 0x3f800000, 1);
             D_00316924 = 0;

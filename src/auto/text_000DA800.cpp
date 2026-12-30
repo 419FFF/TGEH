@@ -24,7 +24,7 @@ extern void _func_000DA570(void);
 extern int _D_001D8018;
 extern int _D_0031E510;
 extern int find_object_by_name(int);
-extern void func_0009D280(int);
+extern void object_deactivate(int);
 extern void func_0009D780(int);
 extern void func_0009D8D0(int);
 extern void func_0009D9E0(int);
@@ -41,7 +41,7 @@ void func_000DA800(void)
   extern unsigned short D_0031151E;
   int find_object_by_name(const char *);
   int func_0009CBE0(const char *);
-  void func_0009D280(int);
+  void object_deactivate(int);
   void func_0009D780(int);
   void func_0009D8D0(int);
   void func_0009D9E0(int);
@@ -71,7 +71,7 @@ void func_000DA800(void)
   void _func_000DA570(void);
 
   D_0031E510 = 0;
-  func_0009D280(find_object_by_name("patbglassroom"));
+  object_deactivate(find_object_by_name("patbglassroom"));
   func_0009D780(find_object_by_name("patbglassroom"));
   func_0009D8D0(find_object_by_name("patbglassroom"));
   func_0009D9E0(find_object_by_name("patbglassroom"));
@@ -203,7 +203,7 @@ void func_000DA800(void)
     *(float *)(*(int *)(game + 0x5f4) + 0x14) *= 2.0f;
     *(float *)(*(int *)(game + 0x5f4) + 0x18) *= 2.0f;
   }
-  func_0009D280(*(int *)(game + 0x5f0));
+  object_deactivate(*(int *)(game + 0x5f0));
   func_00110330(*(int *)(game + 0x5f4), 1);
   _func_000DA570();
   *(float *)(game + 0xbf8) = g_game_time;

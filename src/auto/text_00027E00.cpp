@@ -33,7 +33,7 @@ int _func_00103210(int,int);
 void sound_play(int);
 void _func_0009A0D0(int);
 void _func_00027C80(void*);
-void _func_0009D280(void*);
+void object_deactivate(void*);
 void object_activate(void*);
 void _func_0009F840(int);
 void _func_000F33B0(int);
@@ -108,7 +108,7 @@ void _func_00027E00(void* arg)
                     _func_000FA660(e, 1);
                     _func_00027C80(p);
                     _func_000F4400(p);
-                    _func_0009D280(p);
+                    object_deactivate(p);
                     _func_00107C40((void*)_D_003251F0, _D_00308158, (int)p);
                     _func_00107C40((void*)_D_003251F0, (int)p, (int)p);
                     object_activate(p);
@@ -127,7 +127,7 @@ void _func_00027E00(void* arg)
                     _func_0009A0D0(2);
                     _func_00027C80(p);
                     _func_000F4400(p);
-                    _func_0009D280(p);
+                    object_deactivate(p);
                     _func_00107C40((void*)_D_003251F0, _D_00308158, (int)p);
                     _func_00107C40((void*)_D_003251F0, (int)p, (int)p);
                     object_activate(p);
@@ -344,9 +344,9 @@ void func_00028960(void)
 #pragma optimize("y", on)
 void _func_00028AE0(int param_1)
 {
-  extern void func_0009D280(int);
+  extern void object_deactivate(int);
   if (*(int *)(param_1 + 0x114) == 6) {
-    func_0009D280(param_1);
+    object_deactivate(param_1);
     char type = *(char *)(param_1 + 0x12);
     *(int *)(param_1 + 0x114) = 7;
     if (type == 0x15) {
@@ -403,7 +403,7 @@ void func_00028B40(int owner)
     _func_0005C5E0(ent->f140);
     ent->state = 0;
   }
-  _func_0009D280(ent);
+  object_deactivate(ent);
   ent->state = 7;
   ent->time = g_game_time + 10.0f;
   node_copy_front_matrix(*(char **)(owner + 0x2c), xform);

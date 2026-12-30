@@ -19,7 +19,7 @@ void func_0003C710(int param_1, int *param_2)
   int func_00110330(...);
   int func_00110300(...);
   int func_0009C6A0(...);
-  int func_0009D280(...);
+  int object_deactivate(...);
   int *puVar2;
   int iVar3;
 
@@ -49,7 +49,7 @@ void func_0003C710(int param_1, int *param_2)
   if (iVar3 != 0) {
     func_00110330(iVar3, 0);
   }
-  func_0009D280(func_0009C6A0(param_1, &D_001D2B20));
+  object_deactivate(func_0009C6A0(param_1, &D_001D2B20));
   *(char *)(param_2 + 0xc5) = 1;
 }
 

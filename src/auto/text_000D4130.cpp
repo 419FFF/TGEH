@@ -37,7 +37,7 @@ extern float D_001D3418;
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(memset, _ReadWriteBarrier)
-extern "C++" void func_0009D280(int);
+extern "C++" void object_deactivate(int);
 extern "C++" void func_0009D780(int);
 extern "C++" void func_0009D8D0(int);
 extern "C++" void func_0009D9E0(int);

@@ -158,7 +158,7 @@ void func_000A87A0(void)
   void func_00110330(int, int);
   void func_001006C0(int);
   int func_0009CBE0(...);
-  void func_0009D280(...);
+  void object_deactivate(...);
   void object_activate(...);
   int func_0013E469(char *, char *, ...);
   void node_copy_front_matrix(int, void *);
@@ -187,7 +187,7 @@ void func_000A87A0(void)
   if (D_00312DA8 != n) {
     D_00312DA8 = n;
     if (n != 0) {
-      func_0009D280(func_0009CBE0(&D_001D7AEC));
+      object_deactivate(func_0009CBE0(&D_001D7AEC));
       n = 0;
       do {
         func_0013E469(buf, &D_001D7AD8, n + 1);

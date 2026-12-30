@@ -14,7 +14,7 @@ void _func_000CC9B0(void)
   extern void func_0005CCC0(int);
   extern void func_0002DF20(int);
   extern void func_000A2EE0(void *);
-  extern void func_0009D280(int);
+  extern void object_deactivate(int);
   extern void func_001033A0(float);
   extern void func_00100C30(float);
   extern int func_00103210(void *);
@@ -41,7 +41,7 @@ void _func_000CC9B0(void)
   func_0002DF20(D_00307DF8);
   func_000A2EE0(&D_0031AA18);
   func_000A2EE0(&D_0031AA40);
-  func_0009D280(D_00307DF8);
+  object_deactivate(D_00307DF8);
   func_00110330(*(int *)(D_00307DF8 + 0x2c), true);
   func_001033A0(0.0f);
   func_00100C30(1.0f);

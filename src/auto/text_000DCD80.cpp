@@ -639,7 +639,7 @@ void _func_000DDB30(void) {
     int func_0008F740(int);
     int func_000688D0(void);
     int find_object_by_name(char *);
-    int func_0009D280(int);
+    int object_deactivate(int);
     int func_0009D780(int);
     int func_0011BED0(void);
     int func_0009D9E0(int);
@@ -696,7 +696,7 @@ void _func_000DDB30(void) {
     func_0008F610(0);
     func_0008F740(0);
     func_000688D0();
-    func_0009D280(find_object_by_name(D_001D7908));
+    object_deactivate(find_object_by_name(D_001D7908));
     func_0009D780(find_object_by_name(D_001D7908));
     func_0011BED0();
     func_0009D9E0(find_object_by_name(D_001D7908));

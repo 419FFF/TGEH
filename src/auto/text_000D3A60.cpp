@@ -36,7 +36,7 @@ extern int D_0031ACB0;
 extern float D_001D3418;
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-extern "C++" void func_0009D280(int);
+extern "C++" void object_deactivate(int);
 extern "C++" void func_0009D780(int);
 extern "C++" void func_0009D8D0(int);
 extern "C++" void func_0009D9E0(int);
@@ -143,7 +143,7 @@ void func_000D3A60(void)
   int i;
   int sound;
 
-  func_0009D280(find_object_by_name("magnetroom"));
+  object_deactivate(find_object_by_name("magnetroom"));
   func_0009D780(find_object_by_name("magnetroom"));
   func_0009D8D0(find_object_by_name("magnetroom"));
   func_0009D9E0(find_object_by_name("magnetroom"));

@@ -85,7 +85,7 @@ void func_000C9AE0(void)
   int func_00110300(...);
   int func_00107C40(...);
   float *func_0009C7A0(int, char *, int);
-  int func_0009D280(...);
+  int object_deactivate(...);
   int func_000B6600(...);
   __declspec(align(16)) Mat16 rot;
   __declspec(align(16)) Mat16 m;
@@ -340,7 +340,7 @@ void func_000C9AE0(void)
         *func_0009C7A0(D_00308158, &D_001DA9B0, 0) += 1.0f;
       if (*func_0009C7A0(D_00308158, &D_001DA960, 0) == 0.0f)
         *func_0009C7A0(D_00308158, &D_001DA99C, 0) += 1.0f;
-      func_0009D280(D_00307DF8);
+      object_deactivate(D_00307DF8);
       func_000B6600(15);
     }
     break;
@@ -348,7 +348,7 @@ void func_000C9AE0(void)
   case 13:
     if (g.timer > 3.0f)
     {
-      func_0009D280(D_00307DF8);
+      object_deactivate(D_00307DF8);
       func_000B6600(15);
     }
     break;

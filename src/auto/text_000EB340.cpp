@@ -182,7 +182,7 @@ void _func_000EB340(void)
   char func_00069E60(void *, void *, void *, void *, int);
   void func_00012040(int, int);
   void object_activate(int);
-  void func_0009D280(int);
+  void object_deactivate(int);
   float *func_0009C7A0(int, void *, int);
   __declspec(align(16)) Matrix witch_mat;
   __declspec(align(16)) Matrix hand_mat;
@@ -213,7 +213,7 @@ void _func_000EB340(void)
   func_00012040(witch, D_00324514);
   func_00012040(D_00324194, D_00324514);
   object_activate(D_00324194);
-  func_0009D280(D_00307DF8);
+  object_deactivate(D_00307DF8);
   g_witch_state = 0;
   *func_0009C7A0(witch, &D_001D2AF8, 0) = 1.0f;
   node_copy_front_matrix(*(int *)(witch + 0x2c), &D_003244D0);

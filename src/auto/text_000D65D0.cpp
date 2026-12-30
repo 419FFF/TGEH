@@ -50,7 +50,7 @@ void func_000D65D0(void)
   extern unsigned char D_0031BCB0[3];
   extern int D_0031B8A0, D_0031B864, g_game_time, g_player, D_002EECA0, D_0031BB30;
   extern char D_0031B870;
-  int func_00136450(...), func_0010F8A0(...), func_0011BE30(...), find_object_by_name(...), func_0009D280(...);
+  int func_00136450(...), func_0010F8A0(...), func_0011BE30(...), find_object_by_name(...), object_deactivate(...);
   void node_copy_front_matrix(int, void *);
   char func_000D5A30();
   int func_000D51E0(...), func_000A2E30(...);
@@ -94,7 +94,7 @@ void func_000D65D0(void)
   func_0011BE30();
   func_0011BE30();
   func_000688D0();
-  func_0009D280(find_object_by_name(&D_001D80F8));
+  object_deactivate(find_object_by_name(&D_001D80F8));
   func_0009D780(find_object_by_name(&D_001D80F8));
   func_0011BED0();
   func_0009D9E0(find_object_by_name(&D_001D80F8));
@@ -174,7 +174,7 @@ void func_000D65D0(void)
 
 void func_000D6AB0(void)
 {
-  int func_0009D280(...);
+  int object_deactivate(...);
   extern undefined4 D_0031BA60;
   int func_0001B3F0(...);
   int func_00136450(...);
@@ -199,7 +199,7 @@ void func_000D6AB0(void)
   int func_000A2E30(...);
   undefined4 uVar1;
   
-  func_0009D280(D_0031BA60);
+  object_deactivate(D_0031BA60);
   func_0001B3F0(D_0031BA60);
   func_00136450();
   func_000D6390();

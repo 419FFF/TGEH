@@ -143,7 +143,7 @@ extern const float _D_001DCE94; /* -1.8849541f */
 
 bool _func_00104600(void);
 void _func_00101270(char *, char *, char *);
-void _func_0009D280(S_000F4C90_Obj *);
+void object_deactivate(S_000F4C90_Obj *);
 void object_activate(S_000F4C90_Obj *);
 void _func_0002D030(S_000F4C90_Obj *);
 void node_link(int, S_000F4C90_Frame *, int);
@@ -239,11 +239,11 @@ void _func_000F4C90(void)
         if (!_func_00104600()) {
             _func_00101270(_D_001E5E80, _D_001E5E94, _D_001E5EA8);
         }
-        _func_0009D280(_D_00324884);
+        object_deactivate(_D_00324884);
         _func_0002D030(_D_00324884);
-        _func_0009D280(_D_0032485C);
+        object_deactivate(_D_0032485C);
         _func_0002D030(_D_0032485C);
-        _func_0009D280(_D_00324888);
+        object_deactivate(_D_00324888);
         _func_0002D030(_D_00324888);
         node_link(_D_00324844, _D_00324884->unk_0x2C, 8);
         node_link(_D_00324844, _D_0032485C->unk_0x2C, 8);
@@ -544,7 +544,7 @@ void _func_000F4C90(void)
         break;
 
     case 0x63:
-        _func_0009D280(g_player);
+        object_deactivate(g_player);
         node_unlink(_D_00324844, _D_00324884->unk_0x2C);
         node_unlink(_D_00324844, _D_0032485C->unk_0x2C);
         node_unlink(_D_00324844, _D_00324888->unk_0x2C);
@@ -585,7 +585,7 @@ void _func_000F4C90(void)
     } else {
         for (i = 0; i < 3; i++) {
             obj = objs[i];
-            _func_0009D280(obj);
+            object_deactivate(obj);
             _func_0012F120(&m4);
             _func_0012FCF0(&m4, 3.1415927f);
             MatrixScale(&m4, _D_00324858);

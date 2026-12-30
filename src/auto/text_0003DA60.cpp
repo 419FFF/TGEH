@@ -338,7 +338,7 @@ void _func_0003E540(int obj, int *actor)
 {
     int func_000A1F50(...);
     int func_000A1D10(...);
-    int func_0009D280(...);
+    int object_deactivate(...);
     int func_00089320(...);
     int sound_find(...);
     int sound_play(...);
@@ -366,7 +366,7 @@ void _func_0003E540(int obj, int *actor)
         if (func_000A1F50(actor[0x8f]) == 0) {
             pos = (int *)actor[0xba];
             func_000A1D10(actor[0x8f], 1, pos[0], pos[1], pos[2], 0);
-            func_0009D280(actor[0x6d]);
+            object_deactivate(actor[0x6d]);
             func_00116160(*(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4));
             handle = func_00115AB0(*(int *)(*(int *)(actor[0x8f] + 0x18) + 0x34), actor[0x75]);
             *(int *)(*(int *)(actor[0x6d] + 0x58) + actor[0x74] * 4) = handle;

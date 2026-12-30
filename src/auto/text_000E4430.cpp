@@ -24,7 +24,7 @@ void trail_update(void *param)
   int node_copy_front_matrix(...);
   int node_set_matrix(...);
   int object_activate(...);
-  int func_0009D280(...);
+  int object_deactivate(...);
   int func_00088A50(int, float, int);
   extern float frame_time;
   extern float D_001DBF48;
@@ -47,7 +47,7 @@ void trail_update(void *param)
     trail->visible[k] = trail->visible[k - 1];
     node_set_matrix(trail->nodes[k]->frame, &trail->mats[k], 0);
     if (trail->visible[k])
-      func_0009D280(trail->nodes[k]);
+      object_deactivate(trail->nodes[k]);
     else
       object_activate(trail->nodes[k]);
     func_00088A50(trail->nodes[k]->frame, (i + 1.0f) * D_001DBF48, 1);

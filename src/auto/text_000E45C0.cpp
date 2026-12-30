@@ -78,7 +78,7 @@ void func_0012E6D0(Vec3E5 *, Vec3E5 *, Vec3E5 *);
 float func_0012EA60(Vec3E5 *);
 AnimE5 *func_0009C7A0(ObjE5 *, char *, int);
 void object_activate(int);
-void func_0009D280(int);
+void object_deactivate(int);
 void func_000A1D10(TrackE5 *, int, int, int, float, float);
 float func_000A1EE0(TrackE5 *);
 int func_000A1F50(TrackE5 *);
@@ -180,7 +180,7 @@ void func_000E45C0(int unused, ShowE5 *show)
         func_00110330(show->openFrame, 0);
         func_00110330(show->closedFrame, 0);
         show->event->state = 8;
-        func_0009D280(show->shadow);
+        object_deactivate(show->shadow);
         func_000E3FF0(show, D_00307DF8);
         func_000E4340(show);
         show->thrown = 1;
