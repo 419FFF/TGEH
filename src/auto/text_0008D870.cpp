@@ -1008,7 +1008,7 @@ void func_0008F400(void)
   void func_0011F8D0(int, Light *);
   void func_0010FB70(int, int, int);
   void func_0011FD20(void);
-  int func_0011F920(int);
+  int node_push_render_attachments(int);
   float func_000957F0(float *, int *, int);
   void node_set_matrix(int, float *, int);
   void node_commit_matrix(int);
@@ -1053,7 +1053,7 @@ void func_0008F400(void)
           func_0011F8D0(D_00302DA4, &light);
           func_0010FB70(obj, D_00302DA4, 3);
           func_0011FD20();
-          h = func_0011F920(obj);
+          h = node_push_render_attachments(obj);
           m[0] = p->t;
           m[5] = p->t;
           m[10] = p->t;

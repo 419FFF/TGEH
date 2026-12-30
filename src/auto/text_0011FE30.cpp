@@ -121,7 +121,7 @@ int node_render_and_collect_portals(int param_1, int list, int count, int param_
   extern int D_003291C0, D_00329250, D_00329248, D_00329330, D_00329254, D_003281D0;
   extern char D_00325314[], D_00325318[];
   int node_build_render_matrix(...);
-  int func_0011F920(...);
+  int node_push_render_attachments(...);
   char func_0011A930(...);
   char func_00120040(...);
   int func_0011F960(...);
@@ -135,7 +135,7 @@ int node_render_and_collect_portals(int param_1, int list, int count, int param_
     return count;
   *(int *)(param_1 + 0x24) = D_003291C0;
   matrix = parent ? (void *)parent : (node_build_render_matrix(param_1, &local), (void *)&local);
-  saved = func_0011F920(param_1);
+  saved = node_push_render_attachments(param_1);
   if ((*(unsigned short *)(param_1 + 0x20) & 0x201) != 0) {
     D_00329250++;
   } else {
@@ -185,7 +185,7 @@ done:
 void _func_00120300(char *root, unsigned int n, unsigned int *counts, float *pts, float *bounds)
 {
   int func_0011FD20(...);
-  int func_0011F920(...);
+  int node_push_render_attachments(...);
   int func_0011CCD0(...);
   unsigned int func_0011C8A0(...);
   int vec3_world_to_local(...);
@@ -212,7 +212,7 @@ void _func_00120300(char *root, unsigned int n, unsigned int *counts, float *pts
   func_0011FD20();
   for (node = *(int **)(root + 0x2c); node != 0; node = *(int **)(child + 0x2c)) {
     child = (char *)*node;
-    func_0011F920(child);
+    node_push_render_attachments(child);
   }
   D_00329380++;
   count = node_render_and_collect_portals((int)root, (int)list, 0, n, (int)counts, (int)pts, 0);

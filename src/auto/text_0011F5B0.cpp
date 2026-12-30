@@ -115,7 +115,7 @@ int func_0011F900(int *param_1)
   return func_001384D0(param_1[0x38]);
 }
 
-int __cdecl _func_0011F920(int a)
+int __cdecl node_push_render_attachments(int a)
 {
   extern int _D_003291B8;
   extern int _D_00328208;

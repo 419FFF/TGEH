@@ -9,7 +9,7 @@ float _func_00131760(void); void _func_0012FE20(float *, float, float, float); v
 void node_set_matrix(int, void *, int); void _func_00120B80(float *, int); void _func_000AA9D0(void); void stargate_draw_overlay(void);
 void _func_00120750(int, int); void draw_animated_object_lines(void); void _func_00088610(void); void _func_0008F7B0(void); void _func_001206B0(void);
 void _func_0003C360(void); void _func_000F46A0(void); void _func_00088630(void); void _func_000B6D90(void);
-void node_set_enabled(int, int); void _func_0011FD20(void); int _func_0011F920(char *); void _func_000688D0(void); void _func_00095A30(int); void _func_0011F960(int);
+void node_set_enabled(int, int); void _func_0011FD20(void); int node_push_render_attachments(char *); void _func_000688D0(void); void _func_00095A30(int); void _func_0011F960(int);
 void _func_000630D0(void); void _func_000A0BA0(void); void __stdcall _func_0014F2F0(int); void __stdcall _func_0014BB30(int, int);
 void _func_00088680(void); void _func_0009A030(void); void _func_000450F0(void); void _func_000A7C00(void); void __stdcall _func_0014B1D0(int, int);
 void _func_000D8370(void); void _func_000A6570(void); void _func_00109830(void); void _func_000B6D10(void); void _func_000C2C20(void);
@@ -120,7 +120,7 @@ void func_0009ABD0(void)
         n = 0;
         _func_0011FD20();
         for (p = D_003248A0; p; p = *(char **)p) {
-            n += _func_0011F920(p);
+            n += node_push_render_attachments(p);
             p = *(char **)(p + 0x2c);
             if (!p)
                 break;
@@ -140,7 +140,7 @@ void func_0009ABD0(void)
         n = 0;
         _func_0011FD20();
         for (p = D_00324924; p; p = *(char **)p) {
-            n += _func_0011F920(p);
+            n += node_push_render_attachments(p);
             p = *(char **)(p + 0x2c);
             if (!p)
                 break;

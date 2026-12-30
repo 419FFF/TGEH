@@ -39,7 +39,7 @@ void func_000841F0(int param_1, int param_2)
   int func_0010FB70(...);
   extern volatile D_002FBBE8[];
   int func_0011FD20(...);
-  int func_0011F920(...);
+  int node_push_render_attachments(...);
   extern float D_001D2B64;
   int node_set_matrix(...);
   int node_commit_matrix(...);
@@ -58,7 +58,7 @@ void func_000841F0(int param_1, int param_2)
   if (((iVar1 != 0) && (param_1 != 4)) && (param_1 != 0x18)) {
     func_0010FB70(iVar1,*(undefined4 *)(((undefined *)&D_002FBBE8) + iVar5),3);
     func_0011FD20();
-    uVar4 = func_0011F920(iVar1);
+    uVar4 = node_push_render_attachments(iVar1);
     uVar2 = *(undefined4 *)(param_2 + 0x30);
     uVar3 = *(undefined4 *)(param_2 + 0x34);
     *(float *)(param_2 + 0x30) = *(float *)(param_2 + 0x30) - D_001D2B64;
@@ -82,7 +82,7 @@ void func_000842B0(int param_1, int param_2)
   extern volatile D_002FBBE4[];
   extern volatile D_002FBBE0[];
   int func_0011FD20(...);
-  int func_0011F920(...);
+  int node_push_render_attachments(...);
   extern float D_001E3F90;
   int node_set_matrix(...);
   int node_commit_matrix(...);
@@ -102,7 +102,7 @@ void func_000842B0(int param_1, int param_2)
       func_0010FB70(iVar1,*(undefined4 *)(((undefined *)&D_002FBBE0) + iVar3),3);
     }
     func_0011FD20();
-    uVar2 = func_0011F920(iVar1);
+    uVar2 = node_push_render_attachments(iVar1);
     if (param_1 == 5) {
       *(float *)(param_2 + 0x38) = *(float *)(param_2 + 0x38) - D_001E3F90;
     }
